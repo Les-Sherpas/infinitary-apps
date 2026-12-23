@@ -988,6 +988,7 @@ describe("ipc contract", () => {
       "inf:work:sign-ins",
       "inf:work:speed",
       "inf:work:speed-note",
+      "inf:work:sql",
       "inf:work:start-program",
       "inf:work:tailscale",
       "inf:work:task-command-facts",

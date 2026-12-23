@@ -3,10 +3,12 @@ import type { SqlAnswer, SqlParam, SqlRefusal, SqlValue } from "@shared/personal
 import { isAgentView, isPublishedView, SQL_LIMITS, type SqlRequest, sqlRefusal } from "@shared/sql";
 import {
   type AgentHeld,
+  agentHeldMark,
   agentViewSql,
   registerAgentViewFunctions,
   registerViewFunctions,
 } from "../storage/views";
+import type { AgentHolds } from "./sqlProtocol";
 
 /**
  * The query engine behind the `sql` read (plugin data surface, Phase B). It
@@ -48,7 +50,10 @@ import {
  * and its scratch schema makes its tables TEMP too, so the name proof
  * refuses `main.v_tasks_v1`, which on the real connection would read the
  * published view with the reader's words in it. Which tasks' words are held
- * comes with each query (`held`), worked out by the core.
+ * comes with each query (`holds`), worked out by the core, with the mark of
+ * the record it read them from; the query runs in one read with a fresh look
+ * at that mark, and a mark that moved answers "stale", since a reader's
+ * follow-up filed in between would read unheld.
  */
 
 const JSON_TABLE_FUNCTIONS: ReadonlySet<string> = new Set(["json_each", "json_tree"]);
@@ -123,11 +128,35 @@ export class SqlEngine {
     this.db.close();
   }
 
-  /**
-   * `held`: in the agents' form, the tasks whose words this query holds back
-   * (`READER_HOLD`); the panels' form reads none.
-   */
-  query(request: SqlRequest, held?: Readonly<Record<string, number>>): SqlAnswer {
+  /** A panel's query; the agents' form answers only `agentQuery`. */
+  query(request: SqlRequest): SqlAnswer {
+    if (this.form === "agents") {
+      throw new Error("an agents' query carries the tasks whose words it holds back");
+    }
+    return this.answer(request, undefined);
+  }
+
+  /** An agent's query, holding back the words of the tasks `holds` names (`READER_HOLD`). */
+  agentQuery(request: SqlRequest, holds: AgentHolds): SqlAnswer | "stale" {
+    if (this.form !== "agents") throw new Error("only the agents' form holds words back");
+    // One read: the mark and the query see the same snapshot, which BEGIN
+    // takes at its first read, the mark's.
+    this.internal = true;
+    this.db.exec("BEGIN");
+    try {
+      if (agentHeldMark(this.db) !== holds.mark) return "stale";
+      return this.answer(request, holds.held);
+    } finally {
+      this.internal = true;
+      // A read SQLite ended itself, as an interrupted statement may, has nothing to commit.
+      if (this.db.isTransaction) this.db.exec("COMMIT");
+    }
+  }
+
+  private answer(
+    request: SqlRequest,
+    held: Readonly<Record<string, number>> | undefined,
+  ): SqlAnswer {
     const declared = [...new Set(request.views)].sort();
     const params = request.params ?? [];
     const version = this.pragmaDataVersion();

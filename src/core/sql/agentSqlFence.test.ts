@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import { type AppDatabase, openDatabase } from "../storage/db";
+import { agentHeldMark } from "../storage/views";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { AgentSql } from "./agentSql";
@@ -53,10 +54,18 @@ afterEach(() => {
   core.close();
 });
 
+/** The agents' query as the app wires it, with the engine answering where its process would. */
 function agentSql(): AgentSql {
   return new AgentSql({
-    service: { query: async (request, held) => agents.query(request, held) },
-    held: () => tasks.graph.readerHeld(),
+    service: {
+      query: async (request, holds) => {
+        if (!holds) throw new Error("an agents' query carries its holds");
+        const answer = agents.agentQuery(request, holds());
+        if (answer === "stale") throw new Error("the holds were worked out from an older record");
+        return answer;
+      },
+    },
+    holds: () => ({ held: tasks.graph.readerHeld(), mark: agentHeldMark(core) }),
   });
 }
 
@@ -101,7 +110,9 @@ describe("the agents' name proof", () => {
           cases++;
           const query = shape(`${qualifier}${name}`);
           const answer = await sql.query({ query });
-          const admitted = qualifier !== "main." && AGENT_VIEWS.includes(name);
+          // A CTE that names itself is circular, which SQLite refuses.
+          const circular = shape === shapes[6] && qualifier === "" && name === "v_tasks_v1";
+          const admitted = qualifier !== "main." && AGENT_VIEWS.includes(name) && !circular;
           expect("refused" in answer ? "refused" : "answered", query).toBe(
             admitted ? "answered" : "refused",
           );
@@ -161,15 +172,17 @@ function buildRecord(seed: number): Built {
   }
   for (const readerId of built.readers) {
     for (let i = 0; i < 1 + pick(3); i++) {
-      // A follow-up an unsafe data reader filed: its title is the reader's words.
+      // A follow-up an unsafe data reader filed, through the path its filing takes: its title,
+      // goal and why are the reader's words, and its filing note quotes the why.
       const title = `Look into ${reader()}`;
-      const task = seedTask(tasks, {
+      const { record: task } = tasks.fileFollowup({
         id: id("followup"),
+        originId: readerId,
         title,
         goal: `Answer ${reader()}`,
-        status: "queued",
+        why: `The page asked for ${reader()}`,
+        prompt: "Look into what the page asked for.",
       });
-      tasks.graph.link(task.id, readerId, "discovered-from", "crewmate");
       tasks.note(task.id, `Picked up ${title}`, { news: false });
       tasks.note(task.id, "Waiting for the captain", { news: false });
       built.followUps.push(task.id);

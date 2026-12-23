@@ -488,7 +488,7 @@ export class CrewToolHooks {
     taskId: string,
     spec: Pick<
       import("../session/session").SessionSpec,
-      "tools" | "appCommands" | "appCommandTool" | "shell" | "cwd"
+      "tools" | "appCommands" | "appCommandTool" | "shellCommands" | "shell" | "cwd"
     >,
     commitName?: (
       cwd: string,
@@ -500,8 +500,12 @@ export class CrewToolHooks {
     // Commands its command tool runs are granted to no shell.
     if (taskCommands?.grantAppTools && !spec.appCommandTool) {
       // Served commands, it holds them only in its shell; otherwise its
-      // shell is granted the bridged tools it is also served.
-      const bridged = spec.appCommands ?? spec.tools.filter((tool) => isBridgedAppTool(tool.name));
+      // shell is granted the bridged tools it is also served, and the
+      // command-only ones it holds there alone.
+      const bridged = spec.appCommands ?? [
+        ...spec.tools.filter((tool) => isBridgedAppTool(tool.name)),
+        ...(spec.shellCommands ?? []),
+      ];
       if (bridged.length > 0)
         shell = taskCommands.grantAppTools(taskId, bridged, (command) =>
           this.appCommandHome(taskId, command),

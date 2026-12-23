@@ -8,6 +8,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
 import type { SessionSpec } from "../session/session";
+import { AgentSql } from "../sql/agentSql";
 import { seedProject } from "../workspace/seedProject";
 
 // Intent: INF-9584's approved plan, part 6 (`switch`): the first mate keeps
@@ -221,5 +222,49 @@ describe("the first mate's reads of a project", () => {
     expect(typed.tools.map((tool) => tool.name)).not.toContain("read_project_file");
     expect(typed.tools.map((tool) => tool.name)).not.toContain("search_project");
     expect(typed.instructions.base).not.toContain("infinitary-project-axi");
+  });
+});
+
+// Intent: INF-16650's plan, part 1 (`agent-sql`): the first mate holds `infinitary-task-axi sql`
+// only where its seat serves commands, with no `--out` and no typed tool.
+describe("the first mate's record query", () => {
+  const agentSql = new AgentSql({
+    service: {
+      query: async () => ({
+        columns: ["project_key", "merged"],
+        rows: [
+          { project_key: "INF", merged: 41 },
+          { project_key: "MTR", merged: 3 },
+        ],
+        truncated: false,
+        elapsedMs: 9,
+      }),
+    },
+    holds: () => ({ held: {}, mark: "" }),
+  });
+
+  it("is a verb of its command tool that answers a table, and absent without commands", async () => {
+    const on = setup({ appToolCommands: () => true, agentSql });
+    await on.agent.converse("how many tasks merged last week in each project?");
+    const spec = on.specs[0] as SessionSpec;
+    expect(spec.instructions.base).toContain("`infinitary-task-axi sql --query");
+    expect(spec.tools.map((tool) => tool.name)).not.toContain("sql");
+    const command = spec.tools.find((tool) => tool.name === "app_command");
+    const answer = await command?.run({
+      command:
+        "infinitary-task-axi sql --query \"SELECT project_key, COUNT(*) AS merged FROM v_tasks_v1 WHERE closed_reason = 'merged' GROUP BY project_key\"",
+    });
+    expect(answer?.text).toContain("row_count: 2");
+    expect(answer?.text).toContain("rows[2]{project_key,merged}:");
+    expect(answer?.text).toContain("INF,41");
+    await expect(
+      command?.run({ command: "infinitary-task-axi sql --query 'SELECT 1 AS n' --out rows.jsonl" }),
+    ).rejects.toThrow("Unknown flag: --out");
+
+    const off = setup({ appToolCommands: () => false, agentSql });
+    await off.agent.converse("how many tasks merged last week in each project?");
+    const typed = off.specs[0] as SessionSpec;
+    expect(typed.tools.map((tool) => tool.name)).not.toContain("sql");
+    expect(typed.instructions.base).not.toContain("infinitary-task-axi sql");
   });
 });

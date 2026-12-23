@@ -1,6 +1,7 @@
 import type { SqlAnswer } from "@shared/personal/contracts";
 import { SQL_AGENT_VIEWS, sqlQuerySchema, sqlRefusal } from "@shared/sql";
 import { boundParams } from "./agentSqlAnswers";
+import type { AgentHolds } from "./sqlProtocol";
 import type { SqlService } from "./sqlService";
 
 /**
@@ -8,8 +9,9 @@ import type { SqlService } from "./sqlService";
  * (docs/ui-plugins.md, "Agents' queries"): one SELECT, run on the agents'
  * own query process (`SqlService`, form "agents"), reaching every view an
  * agent may read (`SQL_AGENT_VIEWS`) and no other. Which tasks' words the
- * views hold back is worked out here, at each query, by the task graph that
- * owns the rule (`TaskGraph.readerHeld`), and goes with the query.
+ * views hold back is worked out as each query is sent, by the task graph that
+ * owns the rule (`TaskGraph.readerHeld`), with the mark of the record it
+ * read (`agentHeldMark`), and goes with the query.
  */
 export type AgentSqlInput = {
   /** The one SELECT. */
@@ -22,7 +24,7 @@ export class AgentSql {
   constructor(
     private readonly options: {
       service: Pick<SqlService, "query">;
-      held: () => Record<string, number>;
+      holds: () => AgentHolds;
     },
   ) {}
 
@@ -37,7 +39,7 @@ export class AgentSql {
     }
     return this.options.service.query(
       { sql: parsed.data.sql, params: parsed.data.params ?? [], views: [...SQL_AGENT_VIEWS] },
-      this.options.held(),
+      this.options.holds,
     );
   }
 }

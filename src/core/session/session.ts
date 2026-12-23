@@ -343,6 +343,11 @@ export type SessionSpec = {
    * channel"): its shell, if any, is granted none of them.
    */
   appCommandTool?: true;
+  /**
+   * Command-only app tools (`COMMAND_ONLY_TOOLS`) a session on tools holds in
+   * its shell alone: its shell is granted them beside the bridged ones among `tools`.
+   */
+  shellCommands?: readonly BoundTool[];
   shape: SessionShape;
   bounds?: SessionBounds;
   /**

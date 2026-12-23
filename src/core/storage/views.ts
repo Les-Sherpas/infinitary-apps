@@ -136,7 +136,7 @@ const NO_TAG_ROWS =
 /**
  * The values an agent's form of a view holds back (`agentViewSql`), written
  * in place of these markers: as stored in the published view, and in the
- * agents' form as `READER_WORDS` when an unsafe data reader wrote them.
+ * agents' form as `readerWords` when an unsafe data reader wrote them.
  */
 const TASK_TITLE = "/* task title */";
 const TASK_GOAL = "/* task goal */";
@@ -681,13 +681,18 @@ const WORDS_HELD = (id: string) => `(fm_reader_hold(${id}) & ${READER_HOLD.words
 // i18n-exempt: SQL, never words a person reads
 const LINKED_FROM =
   "CASE WHEN json_valid(e.data_json) THEN json_extract(e.data_json, '$.fromId') END";
+// i18n-exempt: SQL, never words a person reads
+const FILED_FROM =
+  "CASE WHEN json_valid(e.data_json) THEN json_extract(e.data_json, '$.originId') END";
 
 /**
  * Each held value in an agent's form. A reader's task's every timeline text
- * goes; on a task whose title a reader wrote, its title, goal and branch go,
- * and so does a timeline line that names the title; and a link line naming a
- * task whose title a reader wrote goes wherever it shows, as the by-key read
- * marks it (`servedLinkEvent`).
+ * goes, and so does a line on another task's timeline that points at a
+ * reader's task, by its `ref` or its filing origin, since a follow-up's filing
+ * note quotes the reader's why; on a task whose title a reader wrote, its
+ * title, goal and branch go, and so does a timeline line that names the
+ * title; and a link line naming a task whose title a reader wrote goes
+ * wherever it shows, as the by-key read marks it (`servedLinkEvent`).
  */
 const FOR_AGENTS: Held = {
   // i18n-exempt: SQL, never words a person reads
@@ -698,7 +703,7 @@ const FOR_AGENTS: Held = {
   [TASK_BRANCH]: `CASE WHEN ${TITLE_HELD("t.id")} THEN ${readerWords("t.key")} ELSE NULLIF(t.branch, '') END`,
   // i18n-exempt: SQL, never words a person reads
   [EVENT_TEXT]: `CASE
-    WHEN ${WORDS_HELD("e.task_id")} THEN ${readerWords("t.key")}
+    WHEN ${WORDS_HELD("e.task_id")} OR ${WORDS_HELD("e.ref")} OR ${WORDS_HELD(FILED_FROM)} THEN ${readerWords("t.key")}
     WHEN e.kind IN ('linked', 'unlinked') AND ${TITLE_HELD(LINKED_FROM)} THEN ${readerWords("t.key")}
     WHEN ${TITLE_HELD("e.task_id")} AND length(t.title) > 0 AND instr(e.text, t.title) > 0 THEN ${readerWords("t.key")}
     ELSE ${STORED[EVENT_TEXT]} END`,
@@ -731,6 +736,29 @@ export function agentViewSql(db: SchemaReader): { name: SqlAgentViewName; sql: s
 
 /** The task ids whose words an agent's query holds back, with their `READER_HOLD` bits. */
 export type AgentHeld = ReadonlyMap<string, number>;
+
+/** The unsafe data readers' task ids, as `task_contracts_reader` indexes them (`queryIndexes.ts`). */
+// i18n-exempt: SQL, never shown to a person
+export const READER_TASKS_SQL =
+  "SELECT task_id FROM task_contracts WHERE json_extract(value_json, '$.unsafe_data_reader') = 1";
+
+/**
+ * What the held tasks were worked out from: the readers, the newest link
+ * row and the newest timeline line. A new reader, a follow-up filed from one
+ * (its discovered-from link and filing note) or its replacement each move
+ * it, and task_events' ids are never reused. The core reads it with the
+ * holds; the agents' query process reads it again in the same read as the
+ * query, and a mark that moved means holds worked out before that read
+ * (`SqlEngine.query`).
+ */
+// i18n-exempt: SQL, never shown to a person
+const AGENT_HELD_MARK_SQL = `SELECT COALESCE((SELECT group_concat(task_id) FROM (${READER_TASKS_SQL} ORDER BY task_id)), '')
+  || ':' || COALESCE((SELECT MAX(rowid) FROM task_links), 0)
+  || ':' || COALESCE((SELECT MAX(id) FROM task_events), 0) AS mark`;
+
+export function agentHeldMark(db: { prepare(sql: string): { get(): unknown } }): string {
+  return String((db.prepare(AGENT_HELD_MARK_SQL).get() as { mark: unknown }).mark);
+}
 
 /**
  * `fm_reader_hold(task_id)`: the `READER_HOLD` bits of a task, from the held

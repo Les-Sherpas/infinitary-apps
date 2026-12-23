@@ -6,6 +6,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { bundleSqlProcess } from "../../../tests/helpers/sqlProcessBundle";
 import { type AppDatabase, openDatabase } from "../storage/db";
+import { agentHeldMark } from "../storage/views";
 import { forkChildProcess } from "./forkChildProcess";
 import { SqlService } from "./sqlService";
 
@@ -173,13 +174,16 @@ describe("the agents' query process", () => {
     agentLogs.length = 0;
   });
 
+  /** No reader in this record, so nothing is held, read as the app reads it. */
+  const holds = () => ({ held: {}, mark: agentHeldMark(core) });
+
   it("answers a panel's query while an agent's query runs to its 2,000 ms stop", async () => {
     const agents = agentService(60_000);
-    await agents.query(request("SELECT 1 AS warm", []));
+    await agents.query(request("SELECT 1 AS warm", []), holds);
     await service.query(request("SELECT 1 AS warm", []));
     const order: string[] = [];
     const started = performance.now();
-    const agent = agents.query(request(RUNAWAY, [])).then((answer) => {
+    const agent = agents.query(request(RUNAWAY, []), holds).then((answer) => {
       order.push("agent");
       return { answer, ms: performance.now() - started };
     });
@@ -204,14 +208,54 @@ describe("the agents' query process", () => {
     const agents = agentService(200, (line) => {
       if (line.includes("no query for")) stopped();
     });
-    await agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"));
+    await agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"), holds);
     const first = agents.pid;
     expect(alive(first)).toBe(true);
     await idle;
     await exitOf(first);
-    expect(await agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"))).toMatchObject({
+    expect(
+      await agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"), holds),
+    ).toMatchObject({
       rows: [{ n: 1 }],
     });
     expect(agents.processesStarted).toBe(2);
+  });
+
+  // Intent: the plan's reader fence, from its review: holds worked out before a follow-up was
+  // filed must not answer a read that sees the follow-up, so the query process checks the
+  // holds' mark in its own read and the service works the holds out again once.
+  it("works the holds out again when the record moved after they were read", async () => {
+    const agents = agentService(60_000);
+    let reads = 0;
+    const filedBetween = () => {
+      reads += 1;
+      const read = holds();
+      // A line written between the core's read and the query's, as a filing note is.
+      if (reads === 1) {
+        core
+          .prepare(
+            "INSERT INTO task_events (task_id, at, actor, kind, text) VALUES ('firstmate', 2000, 'crewmate', 'note', 'filed while working')",
+          )
+          .run();
+      }
+      return read;
+    };
+    expect(
+      await agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"), filedBetween),
+    ).toMatchObject({ rows: [{ n: 1 }] });
+    expect(reads).toBe(2);
+    // A record that moves every time answers a refusal, never a read on stale holds.
+    const everyTime = () => {
+      const read = holds();
+      core
+        .prepare(
+          "INSERT INTO task_events (task_id, at, actor, kind, text) VALUES ('firstmate', 3000, 'crewmate', 'note', 'filed again')",
+        )
+        .run();
+      return read;
+    };
+    expect(
+      await agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"), everyTime),
+    ).toMatchObject({ refused: "sql_timeout" });
   });
 });

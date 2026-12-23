@@ -986,6 +986,22 @@ describe("the Secrets command's disposable operation proof", () => {
         expected: { since: "7", limit: 20 },
       },
       {
+        command: "infinitary-task-axi",
+        verb: "sql",
+        tool: "sql",
+        argv: [
+          "--query",
+          "SELECT project_key, COUNT(*) AS merged FROM v_tasks_v1 WHERE closed_at > ? GROUP BY project_key",
+          "--param",
+          "1797379200000",
+        ],
+        expected: {
+          query:
+            "SELECT project_key, COUNT(*) AS merged FROM v_tasks_v1 WHERE closed_at > ? GROUP BY project_key",
+          param: ["1797379200000"],
+        },
+      },
+      {
         command: "infinitary-card-axi",
         verb: "emit",
         tool: "emit_card",

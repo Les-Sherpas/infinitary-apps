@@ -69,11 +69,14 @@ port.listen((message) => {
     return;
   }
   try {
-    port.send({
-      type: "answer",
-      id: message.id,
-      answer: engine.query(message.request, message.held),
-    });
+    const answer = message.holds
+      ? engine.agentQuery(message.request, message.holds)
+      : engine.query(message.request);
+    port.send(
+      answer === "stale"
+        ? { type: "stale", id: message.id }
+        : { type: "answer", id: message.id, answer },
+    );
   } catch (error) {
     port.send({
       type: "error",

@@ -1,6 +1,7 @@
 import type { WorkShape } from "@shared/routingPolicy";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
+import { READER_TASKS_SQL } from "./views";
 
 /** Each remaining shape field's typed owner; the composed WorkShape remains a compatible read. */
 export const CONTRACT_FIELDS = [
@@ -124,13 +125,7 @@ export class TaskOwnedShapeStore {
    */
   readerTasks(): string[] {
     if (!this.exists()) return [];
-    return prepared(
-      this.db,
-      // i18n-exempt: SQL, never shown to a person
-      "SELECT task_id FROM task_contracts WHERE json_extract(value_json, '$.unsafe_data_reader') = 1",
-    )
-      .pluck()
-      .all() as string[];
+    return prepared(this.db, READER_TASKS_SQL).pluck().all() as string[];
   }
 
   /**

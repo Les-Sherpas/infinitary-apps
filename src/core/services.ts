@@ -130,6 +130,7 @@ import { DecisionStore } from "./storage/decisionStore";
 import { usageReads } from "./storage/homeUsage";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "./storage/inboxStore";
 import { JobStore } from "./storage/jobStore";
+import { agentHeldMark } from "./storage/views";
 import { startHomeTailscale } from "./tailscale/homeTailscale";
 import { CrewLiveText } from "./tasks/crewTranscript";
 import { startHomeCrewRecords } from "./tasks/homeCrewRecords";
@@ -357,7 +358,10 @@ export async function createServices(
     readFacts: (read) => readTaskFacts(read),
   });
   attachHomeProjectGit(gitRoute, tasks, repos);
-  const agentSql = new AgentSql({ service: agentSqlService, held: () => tasks.graph.readerHeld() });
+  const agentSql = new AgentSql({
+    service: agentSqlService,
+    holds: () => ({ held: tasks.graph.readerHeld(), mark: agentHeldMark(db) }),
+  });
   const cardStore = new CardStore(db);
   const preferences = new ShellPreferencesService(settings, emit);
   // Boot recovery and the inbox below word their turns in the captain's choice.

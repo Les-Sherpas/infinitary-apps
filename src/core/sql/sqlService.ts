@@ -2,7 +2,7 @@ import type { SqlAnswer } from "@shared/personal/contracts";
 import { SQL_LIMITS, type SqlRequest, sqlRefusal } from "@shared/sql";
 import type { HostChildProcess, HostChildSpawner } from "../host";
 import type { SqlForm } from "./sqlEngine";
-import type { SqlChildMessage, SqlParentMessage } from "./sqlProtocol";
+import type { AgentHolds, SqlChildMessage, SqlParentMessage } from "./sqlProtocol";
 
 /**
  * The core's side of the `sql` read (plugin data surface, Phase B): owns the
@@ -33,9 +33,19 @@ import type { SqlChildMessage, SqlParentMessage } from "./sqlProtocol";
 
 const OPEN_TIMEOUT_MS = 10_000;
 
+/** An agents' query whose record moved past its holds twice before its read began. */
+const MOVED = sqlRefusal(
+  "sql_timeout",
+  // i18n-exempt: served to agents in English
+  "the record changed twice while this query waited to run; run it again",
+);
+
 type Pending = {
   request: SqlRequest;
-  held: Record<string, number> | undefined;
+  /** An agents' query's holds, worked out as it is sent (`AgentHolds`). */
+  holds: (() => AgentHolds) | undefined;
+  /** Sent once already with holds the record had moved past. */
+  stale: boolean;
   resolve: (answer: SqlAnswer) => void;
   reject: (error: Error) => void;
 };
@@ -82,14 +92,17 @@ export class SqlService {
     return this.child?.process.pid;
   }
 
-  /** `held`: an agents' query's held tasks (`SqlParentMessage`). */
-  query(request: SqlRequest, held?: Record<string, number>): Promise<SqlAnswer> {
+  /**
+   * `holds`: an agents' query's held tasks, read when the query is sent, and
+   * once more if the record moved past them before its read began.
+   */
+  query(request: SqlRequest, holds?: () => AgentHolds): Promise<SqlAnswer> {
     if (this.disposed) return Promise.reject(new Error("the query process is shut down"));
     if (!this.options.spawner) {
       return Promise.reject(new Error("this host has no query process"));
     }
     return new Promise((resolve, reject) => {
-      this.queue.push({ request, held, resolve, reject });
+      this.queue.push({ request, holds, stale: false, resolve, reject });
       this.pump();
     });
   }
@@ -122,7 +135,7 @@ export class SqlService {
       type: "query",
       id,
       request: pending.request,
-      ...(pending.held ? { held: pending.held } : {}),
+      ...(pending.holds ? { holds: pending.holds() } : {}),
     };
     child.process.postMessage(message);
   }
@@ -196,6 +209,16 @@ export class SqlService {
         clearTimeout(openTimer);
         this.failChild(child, `the query process could not open the record: ${message.message}`);
         return;
+      case "stale": {
+        if (!this.inFlight || this.inFlight.id !== message.id) return;
+        const { pending, timer } = this.inFlight;
+        clearTimeout(timer);
+        this.inFlight = null;
+        if (pending.stale) pending.resolve(MOVED);
+        else this.queue.unshift({ ...pending, stale: true });
+        this.pump();
+        return;
+      }
       case "answer":
       case "error": {
         if (!this.inFlight || this.inFlight.id !== message.id) return;

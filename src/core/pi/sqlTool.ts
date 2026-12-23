@@ -18,7 +18,7 @@ import { PUBLISHED_VIEWS } from "../storage/views";
  * `sql`: one read-only SELECT over the record's views, for the first mate and
  * crewmates (docs/ui-plugins.md, "Agents' queries"). It is served only as a
  * command, `infinitary-task-axi sql`, never as a typed tool: a crewmate on
- * tools is not served it (`COMMAND_ONLY_TOOLS`), and the first mate holds it
+ * tools holds it in its shell alone (`COMMAND_ONLY_TOOLS`), and the first mate holds it
  * only where its seat serves commands, as it does its project reads. When to
  * call it, rather than the tasks query, is said once, in its description.
  */
@@ -46,19 +46,19 @@ const DESCRIPTION = () =>
 // i18n-exempt: served to agents in English
 const QUERY_DESCRIPTION = () =>
   [
-    "One SELECT, at most 4 KB, naming each view exactly as written below, with ? for each param.",
-    `It runs for at most 2 seconds and answers at most ${servedNumber(SQL_LIMITS.rows)} rows or ${SQL_LIMITS.resultBytes / 1024} KB.`,
+    "One SELECT, ? per param.",
+    `It is at most 4 KB, names each view exactly as written below, runs for at most 2 seconds and answers at most ${servedNumber(SQL_LIMITS.rows)} rows or ${SQL_LIMITS.resultBytes / 1024} KB.`,
     "Times are milliseconds since 1970 (closed_at > ? with a param), and a value an unsafe data reader wrote reads (reader words: read <KEY> by key).",
     `The views and their columns: ${viewCatalog()}.`,
   ].join(" ");
 
 const PARAM_DESCRIPTION =
   // i18n-exempt: served to agents in English
-  "A value for each ? in the query, in order: one that reads as a plain number with no leading zero, such as 7 or -1.5, binds as a number, and any other as text.";
+  "A value for each ?, in order. One that reads as a plain number with no leading zero, such as 7 or -1.5, binds as a number, and any other as text.";
 
 const OUT_DESCRIPTION =
   // i18n-exempt: served to agents in English
-  "Write every row the query answered to this file, as JSON lines, instead of showing them: a path inside your working copy or your temporary folder.";
+  "A file for every row, as JSON lines. The query writes every row it answered there instead of showing them, at a path inside your working copy or your temporary folder.";
 
 function parameters(files: boolean) {
   return Type.Object({
