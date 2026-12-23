@@ -1755,14 +1755,17 @@ An unread run list, a record or comparison that cannot be read, or a failed requ
 A passing request that kept passes is the change's proof together with the failed request whose passes it kept, as a request after a pass is with its pass ("What a task branch requests"); a request that names its parts or runs every part keeps nothing.
 `tests/phone-kept-passes.test.ts` holds the finder and the keep rule, and `tests/phone-ci.test.ts` the records' names, paths and conditions.
 
-On a `tmp/` branch, `phone.yml` and `android.yml` refuse a repeat whole request after a failure (fix 4 of the Dec 22 daily velocity review, the captain's pick "Repo rule: phone requests refuse a repeat whole request after a failure": one diagnostic branch sent the whole affected selection five times after its first failure, 283 phone Mac minutes, while other requests waited 213 job minutes).
+On every branch but `main`, `phone.yml` and `android.yml` refuse a whole request that repeats one at the same version (fix 3 of the Dec 23 daily velocity review, the captain's pick "Repo rule: refuse a same-head whole phone request on any branch": one task branch sent its affected request again at the version where it had just failed, holding phone Macs 73.8 minutes while other phone jobs waited 671 job minutes).
+On a `tmp/` branch they also refuse a repeat whole request after a failure at any version (fix 4 of the Dec 22 daily velocity review, the captain's pick "Repo rule: phone requests refuse a repeat whole request after a failure": one diagnostic branch sent the whole affected selection five times after its first failure, 283 phone Mac minutes, while other requests waited 213 job minutes).
 `run-name` titles a request of no named parts `phone · affected request` or `phone · whole request`, and `android · affected request` or `android · whole request` when it runs the journeys; other runs keep the workflow's name.
-For such a request on a `tmp/` branch, the `request` job's `repeat-guard` step (`scripts/phone-repeat-request.ts`) reads the branch's earlier runs under those titles, newest first, passing over cancelled runs and runs that failed only in a request job, such as an earlier refusal.
-When the run it stops at failed, the step fails before the chooser, naming that run, up to four of its failed jobs, the one-part form with `parts` (and `device` on the phone), and the run's `rerun-failed-jobs` request; when it passed, or none is found, the request runs.
+For such a request on a branch other than `main`, the `request` job's `repeat-guard` step (`scripts/phone-repeat-request.ts`) reads the branch's earlier runs under those titles, newest first, passing over cancelled runs and runs that failed only in a request job, such as an earlier refusal.
+First it reads those at the request's own version that carry the request's mark, the name the `replace-older-request` job gives its branch and inputs (`.github/actions/replace-older-request/request-mark.mjs`, kept a week): when the newest decided one passed, the step fails before the chooser, naming that run as the version's proof; when it failed, the step fails naming that run, up to four of its failed jobs, its `rerun-failed-jobs` request and the one-part form with `parts` (and `device` on the phone).
+A request of other inputs at the same version, such as one device or one named part, runs.
+On a `tmp/` branch the step then reads the newest whole request at any version: when it failed, the step fails the same way, with the one-part form after a repair and the rerun with nothing to repair; when it passed, or none is found, the request runs.
 An unread record refuses nothing and leaves a warning.
 On the phone the refusal comes before a phone Mac is taken; on Android it stops the emulator journeys, while the `checks` job and the release bundle's launch, which do not wait on `request`, still run.
-A task's own branch is never refused, since its whole selection runs once at the final version and again after a repair there.
-`tests/phone-repeat-request.test.ts` holds the titles, the step's conditions and the refusal against that branch's runs.
+A task's own branch is refused only at a version it already checked: its whole selection runs once at the final version and again after a repair there, which makes a new version.
+`tests/phone-repeat-request.test.ts` holds the titles, the step's conditions and both refusals against recorded branches' runs.
 
 ## Journeys on the pull request
 

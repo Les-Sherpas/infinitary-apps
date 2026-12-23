@@ -237,6 +237,7 @@ export const ANDROID_LANE_FILES = [
   "scripts/android-doze-post.sh",
   "scripts/phone-test-home.ts",
   "scripts/phone-repeat-request.ts",
+  ".github/actions/replace-older-request/request-mark.mjs",
   "scripts/phone-last-pass.ts",
   "scripts/android-alignment.ts",
   "scripts/android-release-launch.ts",
