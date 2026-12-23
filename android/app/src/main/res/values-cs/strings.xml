@@ -7552,6 +7552,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s přepíná do textové konzole</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s zadává znak podle jeho kódu</string>
     <string name="settingsKeyboardJobUndoes">%1$s vrací akci zpět</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl nebo Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ nebo ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ nebo ⌃</string>

@@ -1529,6 +1529,7 @@
   "settingsKeyboardJobTextConsole": "{key} ينتقل إلى وحدة تحكم نصية",
   "settingsKeyboardJobTypesByCode": "{key} يكتب حرفًا برمزه",
   "settingsKeyboardJobUndoes": "{key} يتراجع",
+  "settingsKeyboardKeyCap": "{keys}",
   "settingsKeyboardKeysAnywhereCtrl": "Ctrl أو Alt",
   "settingsKeyboardKeysAnywhereMac": "⌘ أو ⌃ أو ⌥",
   "settingsKeyboardKeysCommandMac": "⌘ أو ⌃",

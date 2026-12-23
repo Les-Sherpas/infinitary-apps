@@ -6115,6 +6115,7 @@
 "settingsKeyboardJobTextConsole" = "Сочетание %1$@ переключает на текстовую консоль";
 "settingsKeyboardJobTypesByCode" = "Сочетание %1$@ вводит символ по его коду";
 "settingsKeyboardJobUndoes" = "Сочетание %1$@ отменяет действие";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl или Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ или ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ или ⌃";

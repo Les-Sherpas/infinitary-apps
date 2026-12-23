@@ -6115,6 +6115,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ wechselt zu einer Textkonsole";
 "settingsKeyboardJobTypesByCode" = "%1$@ tippt ein Zeichen über seinen Code";
 "settingsKeyboardJobUndoes" = "%1$@ macht rückgängig";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl oder Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ oder ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ oder ⌃";

@@ -1467,6 +1467,7 @@
   "settingsKeyboardJobTextConsole": "{key} přepíná do textové konzole",
   "settingsKeyboardJobTypesByCode": "{key} zadává znak podle jeho kódu",
   "settingsKeyboardJobUndoes": "{key} vrací akci zpět",
+  "settingsKeyboardKeyCap": "{keys}",
   "settingsKeyboardKeysAnywhereCtrl": "Ctrl nebo Alt",
   "settingsKeyboardKeysAnywhereMac": "⌘, ⌃ nebo ⌥",
   "settingsKeyboardKeysCommandMac": "⌘ nebo ⌃",

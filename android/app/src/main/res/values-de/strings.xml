@@ -7074,6 +7074,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s wechselt zu einer Textkonsole</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s tippt ein Zeichen über seinen Code</string>
     <string name="settingsKeyboardJobUndoes">%1$s macht rückgängig</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl oder Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ oder ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ oder ⌃</string>

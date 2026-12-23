@@ -6115,6 +6115,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ 用於切換到文字主控台";
 "settingsKeyboardJobTypesByCode" = "%1$@ 用於以字碼輸入字元";
 "settingsKeyboardJobUndoes" = "%1$@ 用於還原";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl 或 Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘、⌃ 或 ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ 或 ⌃";

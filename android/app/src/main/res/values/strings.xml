@@ -7074,6 +7074,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s switches to a text console</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s types a character by its code</string>
     <string name="settingsKeyboardJobUndoes">%1$s undoes</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl or Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ or ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ or ⌃</string>

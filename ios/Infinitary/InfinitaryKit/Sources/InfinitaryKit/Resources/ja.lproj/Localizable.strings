@@ -6115,6 +6115,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ はテキストコンソールに切り替えます";
 "settingsKeyboardJobTypesByCode" = "%1$@ は文字をコードで入力します";
 "settingsKeyboardJobUndoes" = "%1$@ は取り消します";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl か Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘、⌃、⌥ のいずれか";
 "settingsKeyboardKeysCommandMac" = "⌘ か ⌃";

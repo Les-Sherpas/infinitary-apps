@@ -6115,6 +6115,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ přepíná do textové konzole";
 "settingsKeyboardJobTypesByCode" = "%1$@ zadává znak podle jeho kódu";
 "settingsKeyboardJobUndoes" = "%1$@ vrací akci zpět";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl nebo Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ nebo ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ nebo ⌃";

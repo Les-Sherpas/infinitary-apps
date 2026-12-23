@@ -6115,6 +6115,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ cambia a una consola de texto";
 "settingsKeyboardJobTypesByCode" = "%1$@ escribe un carácter por su código";
 "settingsKeyboardJobUndoes" = "%1$@ deshace";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl o Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ o ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ o ⌃";

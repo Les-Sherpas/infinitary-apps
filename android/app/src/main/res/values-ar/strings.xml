@@ -8030,6 +8030,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s ينتقل إلى وحدة تحكم نصية</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s يكتب حرفًا برمزه</string>
     <string name="settingsKeyboardJobUndoes">%1$s يتراجع</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl أو Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘ أو ⌃ أو ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ أو ⌃</string>

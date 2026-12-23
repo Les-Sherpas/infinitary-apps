@@ -6835,6 +6835,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s 用于切换到文本控制台</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s 用于按编码输入字符</string>
     <string name="settingsKeyboardJobUndoes">%1$s 用于撤销</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl 或 Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘、⌃ 或 ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ 或 ⌃</string>

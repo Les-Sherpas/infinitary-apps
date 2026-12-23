@@ -1374,6 +1374,7 @@
   "settingsKeyboardJobTextConsole": "{key} 用於切換到文字主控台",
   "settingsKeyboardJobTypesByCode": "{key} 用於以字碼輸入字元",
   "settingsKeyboardJobUndoes": "{key} 用於還原",
+  "settingsKeyboardKeyCap": "{keys}",
   "settingsKeyboardKeysAnywhereCtrl": "Ctrl 或 Alt",
   "settingsKeyboardKeysAnywhereMac": "⌘、⌃ 或 ⌥",
   "settingsKeyboardKeysCommandMac": "⌘ 或 ⌃",

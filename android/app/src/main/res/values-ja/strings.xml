@@ -6835,6 +6835,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s はテキストコンソールに切り替えます</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s は文字をコードで入力します</string>
     <string name="settingsKeyboardJobUndoes">%1$s は取り消します</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl か Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘、⌃、⌥ のいずれか</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ か ⌃</string>

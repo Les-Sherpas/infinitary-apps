@@ -1405,6 +1405,7 @@
   "settingsKeyboardJobTextConsole": "{key} switches to a text console",
   "settingsKeyboardJobTypesByCode": "{key} types a character by its code",
   "settingsKeyboardJobUndoes": "{key} undoes",
+  "settingsKeyboardKeyCap": "{keys}",
   "settingsKeyboardKeysAnywhereCtrl": "Ctrl or Alt",
   "settingsKeyboardKeysAnywhereMac": "⌘, ⌃ or ⌥",
   "settingsKeyboardKeysCommandMac": "⌘ or ⌃",

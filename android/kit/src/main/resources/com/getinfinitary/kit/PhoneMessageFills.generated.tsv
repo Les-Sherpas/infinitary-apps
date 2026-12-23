@@ -6353,6 +6353,7 @@ settingsKeyboardJobSwitchesWorkspaces	key
 settingsKeyboardJobTextConsole	key	
 settingsKeyboardJobTypesByCode	key	
 settingsKeyboardJobUndoes	key	
+settingsKeyboardKeyCap	keys	
 settingsKeyboardKeysAnywhereCtrl		
 settingsKeyboardKeysAnywhereMac		
 settingsKeyboardKeysCommandMac		

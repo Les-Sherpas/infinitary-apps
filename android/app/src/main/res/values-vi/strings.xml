@@ -6835,6 +6835,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s chuyển sang console văn bản</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s nhập một ký tự theo mã của nó</string>
     <string name="settingsKeyboardJobUndoes">%1$s hoàn tác</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl hoặc Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ hoặc ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ hoặc ⌃</string>

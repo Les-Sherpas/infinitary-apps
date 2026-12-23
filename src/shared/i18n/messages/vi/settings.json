@@ -1374,6 +1374,7 @@
   "settingsKeyboardJobTextConsole": "{key} chuyển sang console văn bản",
   "settingsKeyboardJobTypesByCode": "{key} nhập một ký tự theo mã của nó",
   "settingsKeyboardJobUndoes": "{key} hoàn tác",
+  "settingsKeyboardKeyCap": "{keys}",
   "settingsKeyboardKeysAnywhereCtrl": "Ctrl hoặc Alt",
   "settingsKeyboardKeysAnywhereMac": "⌘, ⌃ hoặc ⌥",
   "settingsKeyboardKeysCommandMac": "⌘ hoặc ⌃",

@@ -198361,6 +198361,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${key} undoes`;
   }
+  function settingsKeyboardKeyCap(input2) {
+    const keys = input2.keys;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${keys}`;
+      case "cs":
+        return `${keys}`;
+      case "de":
+        return `${keys}`;
+      case "es":
+        return `${keys}`;
+      case "fr":
+        return `${keys}`;
+      case "ja":
+        return `${keys}`;
+      case "ko":
+        return `${keys}`;
+      case "pl":
+        return `${keys}`;
+      case "pt-BR":
+        return `${keys}`;
+      case "ru":
+        return `${keys}`;
+      case "vi":
+        return `${keys}`;
+      case "zh-Hans":
+        return `${keys}`;
+      case "zh-Hant":
+        return `${keys}`;
+      case "en-XA":
+        return `[${keys} ]`;
+      case "ar-XB":
+        return `${keys}`;
+    }
+    return `${keys}`;
+  }
   function settingsKeyboardKeysAnywhereCtrl() {
     switch (currentLanguage()) {
       case "ar":
@@ -295198,6 +295234,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardJobTextConsole,
     settingsKeyboardJobTypesByCode,
     settingsKeyboardJobUndoes,
+    settingsKeyboardKeyCap,
     settingsKeyboardKeysAnywhereCtrl,
     settingsKeyboardKeysAnywhereMac,
     settingsKeyboardKeysCommandMac,
@@ -302577,6 +302614,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardJobTextConsole": ["key"],
     "settingsKeyboardJobTypesByCode": ["key"],
     "settingsKeyboardJobUndoes": ["key"],
+    "settingsKeyboardKeyCap": ["keys"],
     "settingsKeyboardKeysAnywhereCtrl": [],
     "settingsKeyboardKeysAnywhereMac": [],
     "settingsKeyboardKeysCommandMac": [],

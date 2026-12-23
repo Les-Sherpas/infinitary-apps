@@ -1374,6 +1374,7 @@
   "settingsKeyboardJobTextConsole": "{key} はテキストコンソールに切り替えます",
   "settingsKeyboardJobTypesByCode": "{key} は文字をコードで入力します",
   "settingsKeyboardJobUndoes": "{key} は取り消します",
+  "settingsKeyboardKeyCap": "{keys}",
   "settingsKeyboardKeysAnywhereCtrl": "Ctrl か Alt",
   "settingsKeyboardKeysAnywhereMac": "⌘、⌃、⌥ のいずれか",
   "settingsKeyboardKeysCommandMac": "⌘ か ⌃",

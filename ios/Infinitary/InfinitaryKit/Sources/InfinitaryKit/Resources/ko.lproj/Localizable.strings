@@ -6115,6 +6115,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@은(는) 텍스트 콘솔로 전환해요";
 "settingsKeyboardJobTypesByCode" = "%1$@은(는) 코드로 문자를 입력해요";
 "settingsKeyboardJobUndoes" = "%1$@은(는) 실행 취소해요";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl 또는 Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ 또는 ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ 또는 ⌃";

@@ -7313,6 +7313,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s passe à une console texte</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s saisit un caractère par son code</string>
     <string name="settingsKeyboardJobUndoes">%1$s annule</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl ou Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ ou ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ ou ⌃</string>

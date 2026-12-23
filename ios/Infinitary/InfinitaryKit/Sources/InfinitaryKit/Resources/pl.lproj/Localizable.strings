@@ -6115,6 +6115,7 @@
 "settingsKeyboardJobTextConsole" = "Skrót %1$@ przełącza na konsolę tekstową";
 "settingsKeyboardJobTypesByCode" = "Skrót %1$@ wpisuje znak według jego kodu";
 "settingsKeyboardJobUndoes" = "Skrót %1$@ cofa";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl lub Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ lub ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ lub ⌃";

@@ -6359,6 +6359,7 @@ object PhoneMessages {
     fun `settingsKeyboardJobTextConsole`(`key`: String): String = PhoneWords.format("settingsKeyboardJobTextConsole", listOf(`key`))
     fun `settingsKeyboardJobTypesByCode`(`key`: String): String = PhoneWords.format("settingsKeyboardJobTypesByCode", listOf(`key`))
     fun `settingsKeyboardJobUndoes`(`key`: String): String = PhoneWords.format("settingsKeyboardJobUndoes", listOf(`key`))
+    fun `settingsKeyboardKeyCap`(`keys`: String): String = PhoneWords.format("settingsKeyboardKeyCap", listOf(`keys`))
     fun `settingsKeyboardKeysAnywhereCtrl`(): String = PhoneWords.format("settingsKeyboardKeysAnywhereCtrl", listOf())
     fun `settingsKeyboardKeysAnywhereMac`(): String = PhoneWords.format("settingsKeyboardKeysAnywhereMac", listOf())
     fun `settingsKeyboardKeysCommandMac`(): String = PhoneWords.format("settingsKeyboardKeysCommandMac", listOf())

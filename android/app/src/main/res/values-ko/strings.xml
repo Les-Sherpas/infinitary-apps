@@ -6835,6 +6835,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s은(는) 텍스트 콘솔로 전환해요</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s은(는) 코드로 문자를 입력해요</string>
     <string name="settingsKeyboardJobUndoes">%1$s은(는) 실행 취소해요</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl 또는 Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ 또는 ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ 또는 ⌃</string>

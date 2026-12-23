@@ -6115,6 +6115,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ ينتقل إلى وحدة تحكم نصية";
 "settingsKeyboardJobTypesByCode" = "%1$@ يكتب حرفًا برمزه";
 "settingsKeyboardJobUndoes" = "%1$@ يتراجع";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl أو Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘ أو ⌃ أو ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ أو ⌃";

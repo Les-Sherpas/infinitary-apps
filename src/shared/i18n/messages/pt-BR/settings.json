@@ -1436,6 +1436,7 @@
   "settingsKeyboardJobTextConsole": "{key} muda para um console de texto",
   "settingsKeyboardJobTypesByCode": "{key} digita um caractere pelo código",
   "settingsKeyboardJobUndoes": "{key} desfaz",
+  "settingsKeyboardKeyCap": "{keys}",
   "settingsKeyboardKeysAnywhereCtrl": "Ctrl ou Alt",
   "settingsKeyboardKeysAnywhereMac": "⌘, ⌃ ou ⌥",
   "settingsKeyboardKeysCommandMac": "⌘ ou ⌃",

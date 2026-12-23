@@ -5443,6 +5443,7 @@
   {"said":{"m":"settingsKeyboardJobTextConsole","a":{"key":"‹key›"}},"words":"‹key› switches to a text console"},
   {"said":{"m":"settingsKeyboardJobTypesByCode","a":{"key":"‹key›"}},"words":"‹key› types a character by its code"},
   {"said":{"m":"settingsKeyboardJobUndoes","a":{"key":"‹key›"}},"words":"‹key› undoes"},
+  {"said":{"m":"settingsKeyboardKeyCap","a":{"keys":"‹keys›"}},"words":"‹keys›"},
   {"said":{"m":"settingsKeyboardKeysAnywhereCtrl"},"words":"Ctrl or Alt"},
   {"said":{"m":"settingsKeyboardKeysAnywhereMac"},"words":"⌘, ⌃ or ⌥"},
   {"said":{"m":"settingsKeyboardKeysCommandMac"},"words":"⌘ or ⌃"},

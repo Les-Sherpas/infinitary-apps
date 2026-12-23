@@ -6115,6 +6115,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ chuyển sang console văn bản";
 "settingsKeyboardJobTypesByCode" = "%1$@ nhập một ký tự theo mã của nó";
 "settingsKeyboardJobUndoes" = "%1$@ hoàn tác";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl hoặc Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ hoặc ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ hoặc ⌃";
