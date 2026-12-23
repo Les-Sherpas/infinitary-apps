@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import type { ChangeRecord } from "@shared/change";
 import { sameRequestLink } from "@shared/forge";
-import { changeRequestHost, changeRequestKind } from "@shared/forgeKinds";
+import { type ChangeRequestKind, changeRequestKind } from "@shared/forgeKinds";
 import { notSignedInText } from "@shared/forges";
 import { acceptedValidation } from "@shared/liveValidation";
 import { MERGE_REVIEW_CAP, type MergeReview } from "@shared/mergeReview";
@@ -48,6 +48,21 @@ import { mergesInOwnBatch } from "./workShape";
  * request, which the next fetch of it moves.
  */
 const REQUEST_HEAD_REF = "refs/infinitary/request-head/";
+
+/**
+ * The ref each kind of host keeps in the project's own repository at a
+ * numbered change's newest version, which git fetches from there whichever
+ * repository the change comes from, a contributor's fork included; null
+ * where the host keeps none git can fetch. Only `reviewHeadHome` reads it,
+ * so it is this file's record keyed by kind (docs/forge.md, "What each kind
+ * of host owns").
+ */
+const REQUEST_HEAD_REFS: Readonly<Record<ChangeRequestKind, ((number: number) => string) | null>> =
+  {
+    github: (number) => `refs/pull/${number}/head`,
+    gitlab: (number) => `refs/merge-requests/${number}/head`,
+    bitbucket: null,
+  };
 
 /**
  * What every owner of a task's change shares (`./changeDelivery.ts`): the
@@ -506,7 +521,7 @@ export class ChangeContext {
   async reviewHeadHome(record: TaskRecord, dir: string, head: string): Promise<string | undefined> {
     const review = record.delivery?.checkTarget;
     if (!review || !isForkReview(review)) return undefined;
-    const ref = changeRequestHost(review.kind)?.requestHeadRef?.(review.number);
+    const ref = REQUEST_HEAD_REFS[review.kind]?.(review.number);
     const id = head.trim();
     if (!ref || !id) return undefined;
     const here = await git(dir, ["cat-file", "-e", `${id}^{commit}`]).then(
