@@ -1556,13 +1556,10 @@ struct PhoneCardPane: View {
             // INF-16705: someone else's pull request the card is about, named by its author, as the Mac's head names it.
             if let theirs = PhoneTheirs.of(card.value) {
                 // It shortens before the bar's controls do, after the place, so a long handle never pushes the minus off.
-                Text(theirs.label).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary).lineLimit(1)
-                    .truncationMode(.middle)
+                Text(theirs.label).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary).lineLimit(1).truncationMode(.middle)
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .overlay { Capsule().strokeBorder(PhoneTheme.line) }
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(theirs.label)
-                    .accessibilityHint(theirs.rest)
+                    .accessibilityElement(children: .ignore).accessibilityLabel(theirs.label).accessibilityHint(theirs.rest)
                     .accessibilityIdentifier("card-theirs")
             }
             if let task {

@@ -1200,7 +1200,7 @@ internal fun CardPage(
             }
         } else if (carefulAsk != null && carefulWords != null && back == showsBack && shown && !card.isPast) {
             ConfirmQuestion(carefulWords, PhoneMessages.`cardCarefulConfirmYes`(), danger = false, tag = "card-careful",
-                enabled = enabled && revealed && !carry.holds) { confirm ->
+                enabled = enabled && draw.ready && !carry.holds) { confirm ->
                 careful = null
                 if (confirm) prepareChoice(carefulAsk)?.let(::pressNow)
             }

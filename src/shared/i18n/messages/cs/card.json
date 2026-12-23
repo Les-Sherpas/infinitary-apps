@@ -180,6 +180,8 @@
   "cardBrowserUnansweredWorking": "Na adrese {site} nic neodpovídá a člen posádky teď pracuje. Stránka se tu zobrazí, jakmile začne odpovídat.",
   "cardBrowserWord": "Prohlížeč",
   "cardCaptainStepsLead": "Kroky, které můžete udělat jen vy",
+  "cardCarefulConfirm": "Podle vlastního záznamu Infinitary uživatele @{handle} už tato verze prošla pečlivým posouzením. Přesto ji znovu pečlivě posoudit?",
+  "cardCarefulConfirmYes": "Posoudit znovu",
   "cardCarriedNotes": {
     "plural": "count",
     "one": "{count} připomínka",
@@ -871,6 +873,9 @@
   "cardStandingStripNote": "Pozdější zápisy, na které se vztahuje, proběhnou bez dotazu. Chcete-li ji zrušit, požádejte o to svého prvního důstojníka.",
   "cardStandingYes": "Ano, a nastavit natrvalo",
   "cardTabStripLabel": "Karta úkolu",
+  "cardTheirMergeRequest": "Merge request uživatele @{handle}",
+  "cardTheirPullRequest": "Pull request uživatele @{handle}",
+  "cardTheirRest": "Otevřeno uživatelem @{handle} na serveru {host}, žádným z vašich přihlášení tam.",
   "cardThreadAddFiles": "Přidat soubory k této odpovědi",
   "cardThreadCard": "karta",
   "cardThreadCardUpdated": "aktualizováno",
