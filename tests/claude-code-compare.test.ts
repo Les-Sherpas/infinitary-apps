@@ -17,7 +17,11 @@ import {
   plainWords,
   refusePlainAccount,
 } from "../scripts/evals/claudeCodeCompareClient.ts";
-import { type ComparisonTrial, scoreComparison } from "../scripts/evals/claudeCodeCompareScore.ts";
+import {
+  COMPARE_CLIENT_CHANGED,
+  type ComparisonTrial,
+  scoreComparison,
+} from "../scripts/evals/claudeCodeCompareScore.ts";
 import { startInputGate } from "../scripts/evals/inputGate.ts";
 import { claudeConnection, type Deps, runEvaluation } from "../scripts/evals/runner.ts";
 import { hostEnv } from "../src/core/hostEnv.ts";
@@ -389,9 +393,41 @@ describe("the approved comparison's paired score", () => {
   });
 });
 
-// The approved comparison ends with grading committed candidates, not a model's account of its work.
-it("runs one boxed pair through the run sheet, committed grading and the scorer CLI", async () => {
-  const root = scratchDir("boxed-pair-");
+/** The Claude Code version the first shakedown of the comparison found installed (INF-16662). */
+const NAMED_VERSION = "2.1.356";
+
+/**
+ * The client a comparison's manifest names, at `path`: it answers `--version` with `version` itself
+ * and, for each session it starts, adds the advisor switch its environment carried to `sessions`
+ * before running `client`.
+ */
+function writeNamedClient(path: string, version: string, client: string, sessions: string): string {
+  const quoted = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(
+    path,
+    `#!/bin/sh
+if [ "$1" = "--version" ]; then printf '%s (Claude Code)\\n' ${quoted(version)}; exit 0; fi
+case " $* " in *" --input-format "*) printf '%s\\n' "\${CLAUDE_CODE_DISABLE_ADVISOR_TOOL-unset}" >> ${quoted(sessions)} ;; esac
+exec ${quoted(client)} "$@"
+`,
+    { mode: 0o755 },
+  );
+  return path;
+}
+
+/**
+ * One boxed pair of the handbook case through the run sheet, the live run and the scorer CLI, every
+ * seat's client the one its manifest names. `opening` runs as the runner opens each seat, before
+ * that seat's client starts.
+ */
+async function runBoxedPair(
+  root: string,
+  opening: (
+    seat: string,
+    named: { path: string; client: string; sessions: string },
+  ) => void = () => {},
+) {
   const home = join(root, "home");
   const mirror = join(root, "mirror");
   const patch = join(root, "acceptance.patch");
@@ -523,7 +559,17 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
   await new Promise<void>((resolve) => api.listen(0, "127.0.0.1", resolve));
   try {
     const upstream = `http://127.0.0.1:${(api.address() as AddressInfo).port}`;
-    const executable = writeMockClaudeClient(home);
+    // The boxed client every seat's named client runs. The factory below points it at each seat's
+    // own gate before that seat starts, so no turn reaches this address directly.
+    const launcher = writeMockClaudeClient(home, { turns: { baseUrl: upstream } });
+    const sessions = join(root, "client-sessions.log");
+    const named = writeNamedClient(
+      join(root, "claude", "versions", NAMED_VERSION),
+      NAMED_VERSION,
+      launcher,
+      sessions,
+    );
+    const opened: string[] = [];
     const task = {
       source: "infinitary",
       language: "typescript",
@@ -543,6 +589,7 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
         scale: "pilot",
         root: join(root, "cases"),
         inputCeiling: 40_000_000,
+        client: { executable: named, version: NAMED_VERSION },
         pairs: { skip: 0, take: 1 },
         cases: (["t01", "t02", "t03"] as const).map((id) => ({
           ...task,
@@ -554,7 +601,7 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
     );
     const deps = {
       module,
-      boxedComparison: { upstream, executable },
+      boxedComparison: { upstream },
       // The box stands for the person's home, where the account's folder and its sign-in live.
       clientBase: () => ({ HOME: home, PATH: process.env.PATH }),
       crewClient: () => true,
@@ -566,21 +613,16 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
       ) => {
         if (!phase || !folder)
           throw new Error("The paired runner opened a seat without its gate or account folder");
-        const stub = writeMockClaudeClient(home, {
+        opened.push(phase.seat);
+        writeMockClaudeClient(home, {
           turns: {
             credential: "subscription",
             maxRetries: 0,
             proxy: { url: phase.env.HTTPS_PROXY, ca: phase.env.NODE_EXTRA_CA_CERTS },
           },
         });
-        return claudeConnection(
-          role,
-          folder,
-          clock,
-          () => ({ ...phase.client(), INFINITARY_CLAUDE_CLI: stub }),
-          phase.seat === "plain",
-          true,
-        );
+        opening(phase.seat, { path: named, client: launcher, sessions });
+        return claudeConnection(role, folder, clock, phase.client, phase.seat === "plain", true);
       },
     };
     const { sheetHash } = await runEvaluation(opts, deps);
@@ -618,35 +660,132 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
       ...result,
       shell: result.shell?.slice(-1600),
     }));
-    expect(score, JSON.stringify(diagnostics)).toMatchObject({
-      verdict: "inconclusive",
-      scheduledPairs: 6,
-      infinitary: { solves: 1 },
-      plain: { solves: 0 },
-      trials: [
-        { side: "infinitary", ending: "complete", acceptance: "pass", usageComplete: true },
-        { side: "plain", ending: "complete", acceptance: "fail", usageComplete: true },
-      ],
-    });
-    expect(score.countedInput).toBeGreaterThan(0);
-    // Both builders' clients started under the box's home, and each command they ran got its case home.
-    for (const seat of ["infinitary", "plain"]) {
-      const shell = seatResults.find((result) => result.seat === seat)?.shell ?? "";
-      const lines = shell
-        .split("\n")
-        .filter(Boolean)
-        .map((line) => JSON.parse(line) as { command: string; status: number });
-      expect(
-        lines.find(({ command }) => command.includes('cd "$HOME/.." && pwd -P'))?.status,
-        `${seat}: ${JSON.stringify(diagnostics)}`,
-      ).toBe(0);
-    }
-    // The paired plan holds shell isolation equal; Git can commit on some hosts even when it is bypassed.
-    expect(seatResults.find(({ seat }) => seat === "infinitary")?.shell ?? "").toMatch(
-      /git commit -qm [^\n]*Clarify journey testing/,
-    );
+    const started = existsSync(sessions)
+      ? readFileSync(sessions, "utf8").split("\n").filter(Boolean)
+      : [];
+    const sheet = JSON.parse(readFileSync(join(opts.out, "run-sheet.json"), "utf8"));
+    const usage = JSON.parse(readFileSync(join(opts.out, "usage.json"), "utf8"));
+    return { named, score, seatResults, diagnostics, opened, started, sheet, usage };
   } finally {
     api.closeAllConnections();
     await new Promise<void>((resolve) => api.close(() => resolve()));
   }
+}
+
+// The approved comparison ends with grading committed candidates, not a model's account of its work.
+it("runs one boxed pair through the run sheet, committed grading and the scorer CLI", async () => {
+  const { named, score, seatResults, diagnostics, opened, started, sheet } = await runBoxedPair(
+    scratchDir("boxed-pair-"),
+  );
+  expect(score, JSON.stringify(diagnostics)).toMatchObject({
+    verdict: "inconclusive",
+    scheduledPairs: 6,
+    infinitary: { solves: 1 },
+    plain: { solves: 0 },
+    trials: [
+      { side: "infinitary", ending: "complete", acceptance: "pass", usageComplete: true },
+      { side: "plain", ending: "complete", acceptance: "fail", usageComplete: true },
+    ],
+  });
+  expect(score.countedInput).toBeGreaterThan(0);
+  // Both builders' clients started under the box's home, and each command they ran got its case home.
+  for (const seat of ["infinitary", "plain"]) {
+    const shell = seatResults.find((result) => result.seat === seat)?.shell ?? "";
+    const lines = shell
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => JSON.parse(line) as { command: string; status: number });
+    expect(
+      lines.find(({ command }) => command.includes('cd "$HOME/.." && pwd -P'))?.status,
+      `${seat}: ${JSON.stringify(diagnostics)}`,
+    ).toBe(0);
+  }
+  // The paired plan holds shell isolation equal; Git can commit on some hosts even when it is bypassed.
+  expect(seatResults.find(({ seat }) => seat === "infinitary")?.shell ?? "").toMatch(
+    /git commit -qm [^\n]*Clarify journey testing/,
+  );
+  // INF-16662: every seat runs the manifest's client, with Claude Code's advisor tool off, and the
+  // sheet names that client.
+  expect(opened).toEqual(["firstmate", "infinitary", "plain"]);
+  expect(started).toEqual(["1", "1", "1"]);
+  expect(sheet.comparison).toMatchObject({ clientExecutable: named, clientVersion: NAMED_VERSION });
 }, 120_000);
+
+// INF-16662: the client updates itself during a run, and a seat on another version is not the same client.
+it("opens no seat once the named client reports another version, and the pair reads interrupted", async () => {
+  const { score, seatResults, opened, usage } = await runBoxedPair(
+    scratchDir("boxed-pair-update-"),
+    (seat, named) => {
+      if (seat === "infinitary")
+        writeNamedClient(named.path, "2.1.358", named.client, named.sessions);
+    },
+  );
+  expect(opened).toEqual(["firstmate", "infinitary"]);
+  expect(seatResults.find(({ seat }) => seat === "plain")?.reason).toBe(COMPARE_CLIENT_CHANGED);
+  expect(usage.stop).toBe(COMPARE_CLIENT_CHANGED);
+  expect(score).toMatchObject({
+    verdict: "inconclusive",
+    reasons: ["No completed pairs"],
+    interrupted: [
+      { task: "t01", repeat: 1, side: "infinitary" },
+      { task: "t01", repeat: 1, side: "plain" },
+    ],
+  });
+}, 120_000);
+
+// INF-16662: a later shard runs only on the client the round's first shard ran.
+it("refuses a comparison sheet whose named client is gone or reports another version", async () => {
+  const root = scratchDir("compare-named-client-");
+  const patch = join(root, "acceptance.patch");
+  writeFileSync(
+    patch,
+    "diff --git a/handbook-check.sh b/handbook-check.sh\nnew file mode 100644\n--- /dev/null\n+++ b/handbook-check.sh\n@@ -0,0 +1 @@\n+grep -Fx 'Journey stand-ins live beside the journey.' handbook.md\n",
+  );
+  const opts = { ...options(root, "claude"), arm: "commands" as const };
+  const sheet = (executable: string) =>
+    runEvaluation(opts, {
+      module: comparisonEvaluation(
+        {
+          scale: "pilot",
+          root: join(root, "cases"),
+          inputCeiling: 40_000_000,
+          client: { executable, version: "2.1.346" },
+          cases: (["t01", "t02", "t03"] as const).map((id) => ({
+            id,
+            source: "infinitary" as const,
+            language: "typescript" as const,
+            size: "small" as const,
+            project: "testing-handbook",
+            mirror: join(root, "mirror"),
+            base: "0".repeat(40),
+            install: "true",
+            delivery: "queue-pr" as const,
+            words:
+              "Add a line to the testing handbook noting that journey stand-ins live beside the journey.",
+            goal: "Add a line to the testing handbook noting that journey stand-ins live beside the journey.",
+            seen: false,
+            acceptance: { patch, command: ["/bin/bash", "handbook-check.sh"] },
+          })),
+        },
+        join(root, "comparison.json"),
+      ),
+      clientBase: () => ({ HOME: join(root, "home"), PATH: process.env.PATH }),
+    });
+  const versions = join(root, "claude", "versions");
+  // The updater removed the version the round's first shard ran.
+  await expect(sheet(join(versions, "2.1.346"))).rejects.toThrow("manifest's Claude client");
+  // The link the manifest names now leads to the updater's newer version.
+  const link = join(root, "bin", "claude");
+  mkdirSync(dirname(link), { recursive: true });
+  symlinkSync(
+    writeNamedClient(
+      join(versions, "2.1.356"),
+      "2.1.356",
+      "/usr/bin/false",
+      join(root, "sessions.log"),
+    ),
+    link,
+  );
+  await expect(sheet(link)).rejects.toThrow("manifest's Claude client");
+  expect(existsSync(join(opts.out, "run-sheet.json"))).toBe(false);
+});

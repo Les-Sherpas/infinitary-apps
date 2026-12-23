@@ -57,7 +57,7 @@ import {
 } from "./toolArm.ts";
 import type { ComparisonReceipt } from "./claudeCodeCompareRecords.ts";
 import { type CompareCase, type MeteredPhase, checkCompareRoles, comparisonMeter } from "./claudeCodeCompareRuntime.ts";
-import { COMPARE_LIMITS } from "./claudeCodeCompareScore.ts";
+import { COMPARE_CLIENT_CHANGED, COMPARE_LIMITS } from "./claudeCodeCompareScore.ts";
 import { plainClaudeQuery, refusePlainAccount } from "./claudeCodeCompareClient.ts";
 import { sumUsage, type TokenUsage, tokenUsage, turnUsage } from "./usage.ts";
 
@@ -154,7 +154,14 @@ export type Sheet = {
   }[];
   maximumCalls: number;
   maximumInputTokens: number;
-  comparison?: { clientVersion: string; cases: CompareCase[]; design: string; expectedPairs: number };
+  comparison?: {
+    clientVersion: string;
+    /** The one Claude client every seat runs (`comparisonClientEnv`). */
+    clientExecutable: string;
+    cases: CompareCase[];
+    design: string;
+    expectedPairs: number;
+  };
 };
 export type EvalHost = Awaited<ReturnType<typeof approvalHost>>;
 /** What a whole-task module's host adds: its working copy, made only for a live run, and its end. */
@@ -202,8 +209,17 @@ export type EvaluationModule = {
   providerReruns?: number;
   /** Whole-task cases: coding tools in a working copy, under these limits instead of byte reservations. */
   workspace?: WorkspaceLimits;
-  comparison?: { cases: CompareCase[]; roundInput: number; design: string; expectedPairs: number; continuation: boolean };
+  comparison?: {
+    client: ComparisonClient;
+    cases: CompareCase[];
+    roundInput: number;
+    design: string;
+    expectedPairs: number;
+    continuation: boolean;
+  };
 };
+/** The Claude client a comparison's manifest names, and the version it must report. */
+export type ComparisonClient = { executable: string; version: string };
 export const approvalEvaluation: EvaluationModule = {
   name: "approval-handoff",
   cases: approvalCases,
@@ -238,7 +254,7 @@ export type Deps = {
   crewClient?: () => boolean;
   /** The Claude folder that client runs in (`claudeCrewFolder`). */
   crewFolder?: string;
-  boxedComparison?: { upstream: string; executable: string };
+  boxedComparison?: { upstream: string };
   /**
    * The environment a comparison's Claude clients start from: `hostEnv()`, whose home folder holds
    * each account's folder and its sign-in, unless a boxed run names its box's.
@@ -640,13 +656,37 @@ export function workspaceClaudeEnv(base: NodeJS.ProcessEnv = hostEnv()): NodeJS.
  * the client cannot reach it and answers "Not logged in" before any request. The case home is the HOME
  * of each command the client runs, through the case's shell prefix (`shellPrograms`), and the
  * Infinitary builder's personal folder (`personalRoot`).
+ *
+ * Every seat runs the manifest's client: unnamed, each would resolve the newest one installed, and the
+ * client updates itself. Every seat turns the client's advisor off: Claude Code 2.1.356 adds it to
+ * each Opus 5.5 request as a server tool, which the gate refuses (`inputBound`): only `max_uses`
+ * bounds a server tool's calls, and the client sends none.
  */
 export function comparisonClientEnv(
   gate: MeteredPhase["env"],
   out: string,
+  client: string,
   base: NodeJS.ProcessEnv = hostEnv(),
 ): NodeJS.ProcessEnv {
-  return { ...workspaceClaudeEnv(base), ...gate, INFINITARY_DATA: join(out, ".no-app") };
+  return {
+    ...workspaceClaudeEnv(base),
+    ...gate,
+    INFINITARY_DATA: join(out, ".no-app"),
+    INFINITARY_CLAUDE_CLI: client,
+    CLAUDE_CODE_DISABLE_ADVISOR_TOOL: "1",
+  };
+}
+/**
+ * Whether the manifest's client is still there and reports the manifest's version. A sheet, its live
+ * run and each seat ask before they go on, so a client that updated or was removed since stops the
+ * round instead of serving one seat or shard another version.
+ */
+export async function comparisonClientHolds(
+  client: ComparisonClient,
+  base: NodeJS.ProcessEnv = hostEnv(),
+): Promise<boolean> {
+  const check = await checkClaudeClient({ ...workspaceClaudeEnv(base), INFINITARY_CLAUDE_CLI: client.executable });
+  return check.state === "ready" && check.version === client.version;
 }
 export function evaluationLimits(evaluation: EvaluationModule): Limits {
   return {
@@ -705,15 +745,13 @@ export async function runEvaluation(
   const evaluation = deps.module ?? approvalEvaluation;
   const comparison = evaluation.comparison;
   let limits = evaluationLimits(evaluation);
-  let clientVersion: string | undefined;
   if (comparison) {
     checkCompareRoles(options.roles);
     if (options.arm !== "commands" || comparison.cases.length !== evaluation.cases.length ||
       limits.providerReruns !== 0 || hash(limits.workspace) !== hash(COMPARE_LIMITS))
       throw new Error("The Claude comparison needs the commands arm and matched workspace limits without retries");
-    const client = await checkClaudeClient({ ...workspaceClaudeEnv(deps.clientBase?.()), ...(deps.boxedComparison ? { INFINITARY_CLAUDE_CLI: deps.boxedComparison.executable } : {}) });
-    if (client.state !== "ready" || !client.version) throw new Error("The comparison needs a versioned Claude client");
-    clientVersion = client.version;
+    if (!(await comparisonClientHolds(comparison.client, deps.clientBase?.())))
+      throw new Error("The comparison needs its manifest's Claude client, reporting the manifest's version");
   }
   if (
     !Number.isSafeInteger(limits.toolResultBytes) ||
@@ -850,7 +888,17 @@ export async function runEvaluation(
       ? new Set(comparison.cases.map(({ group }) => group)).size * COMPARE_LIMITS.requests
       : prepared.reduce((sum, row) => sum + row.calls, 0),
     maximumInputTokens: comparison?.roundInput ?? prepared.reduce((sum, row) => sum + row.inputTokens, 0),
-    ...(comparison && clientVersion ? { comparison: { clientVersion, cases: comparison.cases, design: comparison.design, expectedPairs: comparison.expectedPairs } } : {}),
+    ...(comparison
+      ? {
+          comparison: {
+            clientVersion: comparison.client.version,
+            clientExecutable: comparison.client.executable,
+            cases: comparison.cases,
+            design: comparison.design,
+            expectedPairs: comparison.expectedPairs,
+          },
+        }
+      : {}),
   };
   const sheetHash = hash(sheet);
   if (options.live && (!saved || !options.approvedHash || options.approvedHash !== sheetHash))
@@ -1012,6 +1060,8 @@ export async function runEvaluation(
             bounded = phase ? phase.ending() : "round input limit";
           }
           if (comparison && !bounded) await (host as WorkspaceHost).prepare?.();
+          if (comparison && !bounded && !(await comparisonClientHolds(comparison.client, deps.clientBase?.())))
+            bounded = COMPARE_CLIENT_CHANGED;
           if (!bounded) {
             // Until the client reports usage, an attempted case has unknown consumption.
             caseUsage = tokenUsage(undefined);
@@ -1019,7 +1069,10 @@ export async function runEvaluation(
             const role = options.roles[test.role];
             const folder = folders[test.role];
             const gate = phase?.env;
-            const seatEnv = gate ? () => comparisonClientEnv(gate, out, deps.clientBase?.()) : undefined;
+            const seatEnv =
+              gate && comparison
+                ? () => comparisonClientEnv(gate, out, comparison.client.executable, deps.clientBase?.())
+                : undefined;
             const connect = deps.factory
               ? await deps.factory(role, dir, clock, folder, compareCase && gate && seatEnv ? { seat: compareCase.seat, env: gate, client: seatEnv } : undefined)
               : await productionFactory(
@@ -1300,7 +1353,11 @@ export async function runEvaluation(
             session.dispose();
             await session.closed();
           }
-          if (bounded && (!comparison || bounded === CLIENT_ENDED || bounded === "round input limit")) cut(bounded);
+          if (
+            bounded &&
+            (!comparison || [CLIENT_ENDED, COMPARE_CLIENT_CHANGED, "round input limit"].includes(bounded))
+          )
+            cut(bounded);
           responses[test.id] = {
             endedNormally: !bounded,
             calls,

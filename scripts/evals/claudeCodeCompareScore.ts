@@ -2,6 +2,8 @@ import { LIST_PRICES } from "./listPrices.ts";
 
 export const COMPARE_MODEL = "claude-opus-5-5";
 export const COMPARE_LIMITS = { requests: 250, inputTokens: 40_000_000, caseMs: 90 * 60_000 };
+/** Why a seat did not open and its run stopped: the manifest's client was gone or reported another version. */
+export const COMPARE_CLIENT_CHANGED = "Claude client changed";
 export const BOOTSTRAP_SEED = 15991;
 export const BOOTSTRAP_RESAMPLES = 10_000;
 export type Side = "infinitary" | "plain";
