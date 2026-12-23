@@ -1,0 +1,303 @@
+import { join } from "node:path";
+import type { SqlAnswer, SqlRows, SqlValue } from "@shared/personal/contracts";
+import { SQL_VIEWS, type SqlRequest } from "@shared/sql";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
+import { type AppDatabase, openDatabase } from "../storage/db";
+import { seedTask } from "../tasks/seedTask";
+import { TaskService } from "../tasks/taskService";
+import { AgentSql } from "./agentSql";
+import { SqlEngine } from "./sqlEngine";
+
+/**
+ * INF-16650's plan, part 1 (`agent-sql`): an agent's query reads every
+ * published view but `v_feed_v1`, by its plain name and nothing else, and
+ * in the agents' form every value drawn from an unsafe data reader's words,
+ * or from a title written in one, reads `(reader words: read <KEY> by key)`
+ * while its row still counts (docs/agents-reach.md, "An unsafe data
+ * reader"). The agents' list is typed here from that plan.
+ */
+const AGENT_VIEWS = [
+  "v_placements_v1",
+  "v_version_v1",
+  "v_tasks_v1",
+  "v_task_events_v1",
+  "v_usage_v1",
+  "v_quota_windows_v1",
+  "v_routing_v1",
+  "v_projects_v1",
+  "v_repos_v1",
+  "v_task_time_v1",
+  "v_task_links_v1",
+  "v_task_tags_v1",
+];
+
+let dir: string;
+let core: AppDatabase;
+let agents: SqlEngine;
+let panels: SqlEngine;
+let tasks: TaskService;
+
+beforeEach(() => {
+  dir = scratchDir("infinitary-agent-sql-");
+  core = openDatabase(dir);
+  tasks = new TaskService({ db: core, strict: true });
+  agents = new SqlEngine(join(dir, "firstmate.db"), { form: "agents" });
+  panels = new SqlEngine(join(dir, "firstmate.db"));
+});
+
+afterEach(() => {
+  agents.close();
+  panels.close();
+  core.close();
+});
+
+function agentSql(): AgentSql {
+  return new AgentSql({
+    service: { query: async (request, held) => agents.query(request, held) },
+    held: () => tasks.graph.readerHeld(),
+  });
+}
+
+function rowsOf(answer: SqlAnswer, sql: string): SqlRows {
+  if ("refused" in answer) throw new Error(`refused ${answer.refused}: ${answer.message}\n${sql}`);
+  return answer;
+}
+
+describe("the agents' name proof", () => {
+  it("runs a query only when every name it reads is one of the agents' views, by its plain name, in every statement shape", async () => {
+    // Bounded check: every published view, a table of each kind, the
+    // schema and a pragma table, each bare, main- and temp-qualified, in
+    // each of seven statement shapes.
+    const names = [
+      ...SQL_VIEWS,
+      "tasks",
+      "task_events",
+      "cards",
+      "activity_events",
+      "settings",
+      "sqlite_schema",
+      "sqlite_temp_schema",
+      "pragma_table_info('tasks')",
+    ];
+    const shapes = [
+      (x: string) => `SELECT COUNT(*) AS n FROM ${x}`,
+      (x: string) => `SELECT (SELECT COUNT(*) FROM ${x}) AS n`,
+      (x: string) => `WITH c AS (SELECT * FROM ${x}) SELECT COUNT(*) AS n FROM c`,
+      (x: string) => `SELECT COUNT(*) AS n FROM v_version_v1 v JOIN ${x} ON 1`,
+      (x: string) => `SELECT COUNT(*) AS n FROM v_version_v1 WHERE EXISTS (SELECT 1 FROM ${x})`,
+      (x: string) => `SELECT COUNT(*) AS n FROM v_version_v1 UNION ALL SELECT COUNT(*) FROM ${x}`,
+      // A CTE named for an agents' view that reads the name: the shadow a
+      // name-only check would let through.
+      (x: string) => `WITH v_tasks_v1 AS (SELECT * FROM ${x}) SELECT COUNT(*) AS n FROM v_tasks_v1`,
+    ];
+    const sql = agentSql();
+    let cases = 0;
+    for (const name of names) {
+      for (const qualifier of ["", "main.", "temp."]) {
+        if (name.includes("(") && qualifier) continue;
+        for (const shape of shapes) {
+          cases++;
+          const query = shape(`${qualifier}${name}`);
+          const answer = await sql.query({ query });
+          const admitted = qualifier !== "main." && AGENT_VIEWS.includes(name);
+          expect("refused" in answer ? "refused" : "answered", query).toBe(
+            admitted ? "answered" : "refused",
+          );
+        }
+      }
+    }
+    expect(cases).toBe((SQL_VIEWS.length + 7) * 3 * 7 + 7);
+  });
+
+  it("names the views a query may read when it refuses one", async () => {
+    const answer = await agentSql().query({ query: "SELECT * FROM v_feed_v1" });
+    expect(answer).toMatchObject({ refused: "sql_view_not_declared" });
+    const message = "refused" in answer ? answer.message : "";
+    for (const view of AGENT_VIEWS) expect(message).toContain(view);
+    expect(message).not.toContain("v_feed_v1,");
+  });
+});
+
+/** Every character of a reader's words is Greek: the rest of the record is ASCII. */
+const GREEK = /[\u0370-\u03ff]/;
+const GREEK_WORDS = ["αλφα", "βητα", "γαμμα", "δελτα", "ζητα", "θητα", "κάππα", "λάμδα"];
+
+type Built = { readers: string[]; followUps: string[]; plain: string[]; again: string[] };
+
+/** A record built through the one writer, as the app builds it, from a seed. */
+function buildRecord(seed: number): Built {
+  const next = seededRandom(seed);
+  const pick = (n: number) => Math.floor(next() * n);
+  const reader = () => `${pickFrom(next, GREEK_WORDS)} ${pickFrom(next, GREEK_WORDS)}`;
+  const built: Built = { readers: [], followUps: [], plain: [], again: [] };
+  const usage = core.prepare(
+    "INSERT INTO usage_events (task_id, provider, model, input, output, at) VALUES (?, 'anthropic-claude', 'claude-opus-5-5', ?, ?, ?)",
+  );
+  let n = 0;
+  const id = (kind: string) => `${kind}-${seed}-${n++}`;
+  for (let i = 0; i < 2 + pick(3); i++) {
+    const task = seedTask(tasks, {
+      id: id("reader"),
+      title: `Read the outside issue ${i}`,
+      goal: "Summarize what the issue asks",
+      shape: { kind: "research", unsafe_data_reader: true },
+      status: pickFrom(next, ["running", "completed", "cancelled"] as const),
+      outcome: `The issue says ${reader()} and asks for ${reader()}`,
+    });
+    tasks.note(task.id, `Fetched a page that reads ${reader()}`, { news: false });
+    built.readers.push(task.id);
+  }
+  for (let i = 0; i < 3 + pick(4); i++) {
+    const task = seedTask(tasks, {
+      id: id("plain"),
+      title: `Fix the checks line ${i}`,
+      goal: "The line reads every check",
+      status: pickFrom(next, ["running", "completed", "queued"] as const),
+      outcome: "Fixed the line and ran its tests",
+    });
+    built.plain.push(task.id);
+  }
+  for (const readerId of built.readers) {
+    for (let i = 0; i < 1 + pick(3); i++) {
+      // A follow-up an unsafe data reader filed: its title is the reader's words.
+      const title = `Look into ${reader()}`;
+      const task = seedTask(tasks, {
+        id: id("followup"),
+        title,
+        goal: `Answer ${reader()}`,
+        status: "queued",
+      });
+      tasks.graph.link(task.id, readerId, "discovered-from", "crewmate");
+      tasks.note(task.id, `Picked up ${title}`, { news: false });
+      tasks.note(task.id, "Waiting for the captain", { news: false });
+      built.followUps.push(task.id);
+    }
+  }
+  for (let move = 0; move < 12; move++) {
+    const kind = pick(5);
+    const a = pickFrom(next, [...built.followUps, ...built.plain, ...built.again]);
+    const b = pickFrom(next, [...built.followUps, ...built.plain, ...built.again]);
+    if (kind === 0 && a !== b) {
+      try {
+        tasks.graph.link(a, b, "blocks", "firstmate");
+      } catch {
+        // A wait that would close a cycle is refused, as the app refuses it.
+      }
+    } else if (kind === 1) {
+      const links = tasks.graph.linksTouching([a]);
+      const link = links[pick(Math.max(links.length, 1))];
+      if (link && link.type === "blocks")
+        tasks.graph.unlink(link.fromId, link.toId, link.type, "firstmate");
+    } else if (kind === 2 && built.followUps.includes(a) && tasks.get(a)?.status !== "dropped") {
+      // Start again copies the reader's title onto a fresh task.
+      tasks.close(a, { status: "dropped", reason: "discarded", actor: "captain" });
+      const fresh = tasks.starts.startAgain(a, {
+        id: id("again"),
+        shape: { kind: "unclear" },
+        actor: "captain",
+        via: "task-card",
+      });
+      built.again.push(fresh.id);
+    } else {
+      usage.run(a, 100 + pick(900), 10 + pick(90), 1_000 + move);
+    }
+  }
+  return built;
+}
+
+const TEXT_COLUMNS = [
+  { view: "v_tasks_v1", column: "title" },
+  { view: "v_tasks_v1", column: "goal" },
+  { view: "v_tasks_v1", column: "branch" },
+  { view: "v_task_events_v1", column: "text" },
+  { view: "v_usage_v1", column: "title" },
+  { view: "v_task_links_v1", column: "from_key" },
+] as const;
+
+type Probe = { sql: string; leaks: (value: SqlValue) => boolean };
+
+const greekIn = (value: SqlValue) => typeof value === "string" && GREEK.test(value);
+
+/** A query that would surface a reader's words, whole or in part, were the hold missing. */
+function probe(next: () => number): Probe {
+  const { view, column } = pickFrom(next, TEXT_COLUMNS);
+  const at = 1 + Math.floor(next() * 30);
+  const greek = pickFrom(next, [..."αβγδζθκλ"]);
+  const probes: Probe[] = [
+    { sql: `SELECT ${column} AS v FROM ${view}`, leaks: greekIn },
+    { sql: `SELECT substr(${column}, ${at}, 6) AS v FROM ${view}`, leaks: greekIn },
+    { sql: `SELECT replace(${column}, 'Look', '') AS v FROM ${view}`, leaks: greekIn },
+    { sql: `SELECT upper(${column}) AS v FROM ${view}`, leaks: greekIn },
+    { sql: `SELECT group_concat(${column}, '|') AS v FROM ${view}`, leaks: greekIn },
+    { sql: `SELECT json_group_array(${column}) AS v FROM ${view}`, leaks: greekIn },
+    { sql: `SELECT json_object('x', ${column}) AS v FROM ${view}`, leaks: greekIn },
+    {
+      sql: `SELECT json_extract(json_array(${column}), '$[0]') AS v FROM ${view}`,
+      leaks: greekIn,
+    },
+    {
+      sql: `SELECT unicode(substr(${column}, ${at}, 1)) AS v FROM ${view}`,
+      leaks: (value) => typeof value === "number" && value >= 0x370 && value <= 0x3ff,
+    },
+    {
+      // Hex of ASCII never holds a byte past 7F.
+      sql: `SELECT hex(${column}) AS v FROM ${view}`,
+      leaks: (value) => typeof value === "string" && /^(..)*?[89A-F]/i.test(value),
+    },
+    {
+      sql: `SELECT SUM(instr(${column}, '${greek}') > 0) AS v FROM ${view}`,
+      leaks: (value) => typeof value === "number" && value > 0,
+    },
+    {
+      sql: `SELECT e.text || t.title AS v FROM v_task_events_v1 e JOIN v_tasks_v1 t ON t.task_id = e.task_id`,
+      leaks: greekIn,
+    },
+  ];
+  return pickFrom(next, probes);
+}
+
+describe("the agents' reader fence", () => {
+  it("never answers a reader's words, whole or in part, while every row still counts", async () => {
+    // Property test: seeded records of readers, their follow-ups and tasks
+    // started again, each probed by generated queries.
+    const SEED = 16_663;
+    const CASES = 12;
+    const PROBES = 40;
+    let heldSeen = 0;
+    let panelLeaks = 0;
+    for (let c = 0; c < CASES; c++) {
+      const seed = SEED + c;
+      // Each case its own record.
+      core.exec("DELETE FROM usage_events");
+      const built = buildRecord(seed);
+      const next = seededRandom(seed * 31);
+      const sql = agentSql();
+      for (let p = 0; p < PROBES; p++) {
+        const { sql: query, leaks } = probe(next);
+        const rows = rowsOf(await sql.query({ query }), query);
+        for (const row of rows.rows) {
+          expect(leaks(row.v ?? null), `seed ${seed}: ${query} answered ${String(row.v)}`).toBe(
+            false,
+          );
+          if (typeof row.v === "string" && row.v.includes("(reader words: read ")) heldSeen++;
+        }
+        // The panels' form reads the record as stored: the fixture holds the words.
+        const raw = rowsOf(
+          panels.query({ sql: query, views: [...SQL_VIEWS] as SqlRequest["views"] }),
+          query,
+        );
+        if (raw.rows.some((row) => leaks(row.v ?? null))) panelLeaks++;
+      }
+      // Held rows still count, as the stored rows do.
+      const count = "SELECT COUNT(*) AS n FROM v_task_events_v1";
+      expect(rowsOf(await sql.query({ query: count }), count).rows).toEqual(
+        rowsOf(panels.query({ sql: count, views: ["v_task_events_v1"] }), count).rows,
+      );
+      expect(built.readers.length).toBeGreaterThan(0);
+    }
+    expect(heldSeen).toBeGreaterThan(0);
+    expect(panelLeaks).toBeGreaterThan(0);
+  });
+});

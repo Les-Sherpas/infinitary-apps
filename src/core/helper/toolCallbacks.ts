@@ -484,7 +484,7 @@ export function toolCallbacks(
               : sqlRefusal(
                   "sql_invalid",
                   // i18n-exempt: served to the crewmate as a tool answer
-                  `${HOME.the} runs an older Infinitary that cannot run queries yet. Nothing was read.`,
+                  `Refused: ${HOME.the} runs an older Infinitary that cannot run queries yet. Nothing was read.`,
                 ),
         }
       : {}),

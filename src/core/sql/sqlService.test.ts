@@ -143,3 +143,75 @@ describe("the query process", () => {
     await expect(service.query(request("SELECT 1 AS x", []))).rejects.toThrow("shut down");
   });
 });
+
+/**
+ * INF-16650's plan, part 1 (`agent-sql`): agents' queries run in a second
+ * query process of their own, stopped at 2,000 ms and after 60 s idle, so a
+ * slow agent query never holds a panel's query, whose service is unchanged.
+ */
+describe("the agents' query process", () => {
+  let agents: SqlService | undefined;
+  const agentLogs: string[] = [];
+
+  function agentService(idleMs: number, onLog?: (line: string) => void): SqlService {
+    agents = new SqlService({
+      spawner: forkChildProcess(entry),
+      databasePath: join(dir, "firstmate.db"),
+      form: "agents",
+      timeMs: 2_000,
+      idleMs,
+      log: (line) => {
+        agentLogs.push(line);
+        onLog?.(line);
+      },
+    });
+    return agents;
+  }
+
+  afterEach(() => {
+    agents?.dispose();
+    agentLogs.length = 0;
+  });
+
+  it("answers a panel's query while an agent's query runs to its 2,000 ms stop", async () => {
+    const agents = agentService(60_000);
+    await agents.query(request("SELECT 1 AS warm", []));
+    await service.query(request("SELECT 1 AS warm", []));
+    const order: string[] = [];
+    const started = performance.now();
+    const agent = agents.query(request(RUNAWAY, [])).then((answer) => {
+      order.push("agent");
+      return { answer, ms: performance.now() - started };
+    });
+    const panel = service.query(request("SELECT key, input FROM v_usage_v1")).then((answer) => {
+      order.push("panel");
+      return { answer, ms: performance.now() - started };
+    });
+    const [agentDone, panelDone] = await Promise.all([agent, panel]);
+    expect(panelDone.answer).toMatchObject({ rows: [{ key: "FIRSTMATE", input: 40 }] });
+    expect(agentDone.answer).toMatchObject({ refused: "sql_timeout" });
+    expect(order).toEqual(["panel", "agent"]);
+    // The agents' stop is 2,000 ms, not the panels' 250 ms.
+    expect(agentDone.ms).toBeGreaterThanOrEqual(2_000);
+    expect(service.processesStarted).toBe(1);
+  });
+
+  it("stops its process after its idle time and starts a fresh one for the next query", async () => {
+    let stopped: () => void = () => {};
+    const idle = new Promise<void>((resolve) => {
+      stopped = resolve;
+    });
+    const agents = agentService(200, (line) => {
+      if (line.includes("no query for")) stopped();
+    });
+    await agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"));
+    const first = agents.pid;
+    expect(alive(first)).toBe(true);
+    await idle;
+    await exitOf(first);
+    expect(await agents.query(request("SELECT COUNT(*) AS n FROM v_usage_v1"))).toMatchObject({
+      rows: [{ n: 1 }],
+    });
+    expect(agents.processesStarted).toBe(2);
+  });
+});
