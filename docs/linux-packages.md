@@ -214,6 +214,7 @@ The runner itself needs only Xvfb for the virtual screen, which GitHub's hosted 
 
 A container stands in for a clean copy of its system.
 Each container check restores its system's filled image from the Actions cache through `.github/actions/linux-check-image`, taken from the workflow's own commit like the other actions, so a stable built from an older alpha restores the same way.
+The action names the image to the cache by one path on every runner, so a check reads the image a fill saved on another kind of runner (`docs/testing.md`, "One cache path on every runner").
 The image holds the system's package lists and every package the check installs, so the check reads no registry and no mirror: apt installs with `--no-download`, dnf with `--cacheonly`, zypper with `--no-refresh` from the packages it kept, and pacman from lists it synced and a configuration whose transfer command fails.
 Each system's package manager still resolves the package's dependencies against those lists, so a dependency the repositories no longer carry fails the check, and a package the fill did not download fails it too.
 A call has a five-minute limit and one try: a failed or timed-out call is the check's failure, not a mirror to move on from.
