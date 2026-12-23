@@ -365,7 +365,10 @@ test.describe("the surface", () => {
         ).toBeVisible();
       }
       await expect(group.getByRole("radio")).toHaveCount(2);
-      await regionShot(group, test.info().outputPath("decisions-every-choice.png"));
+      await regionShot(
+        group.locator('[data-decision-provider="openrouter"]'),
+        test.info().outputPath("decisions-every-choice.png"),
+      );
     });
 
     await test.step("Connect OpenRouter opens OpenRouter's Add account in Intelligence", async () => {
@@ -514,7 +517,10 @@ test.describe("the surface", () => {
     await expect(group.locator('[data-decision-row="answerer"]')).toContainText(
       m.settingsDecisionsWaitsKey({ model: "Jev" }),
     );
-    await regionShot(group, test.info().outputPath("decisions-saved-choice-waits.png"));
+    await regionShot(
+      group.locator('[data-decision-row="answerer"]'),
+      test.info().outputPath("decisions-saved-choice-waits.png"),
+    );
     await group
       .getByRole("button", { name: m.settingsDecisionsAddKey({ vendor: "TypeSafe" }) })
       .click();
@@ -1303,7 +1309,7 @@ test("an OpenRouter sign-in turned on with Settings open turns its decision mode
     await test.step("turning the sign-in on lists its decision models without reopening Settings", async () => {
       await page.evaluate((id) => window.infinitary.accounts.setEnabled(id, true), accountId);
       await expect(openrouter).toHaveAttribute("data-state", "ready", { timeout: 20_000 });
-      await regionShot(group, test.info().outputPath("decisions-openrouter-ready.png"));
+      await regionShot(openrouter, test.info().outputPath("decisions-openrouter-ready.png"));
     });
 
     await test.step("its row opens the grouped list, and a pick asks its test question before it answers", async () => {
