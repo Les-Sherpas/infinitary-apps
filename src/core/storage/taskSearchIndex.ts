@@ -155,9 +155,9 @@ export const TASK_SEARCH_FILL_TASKS = 25;
 export const TASK_SEARCH_DRAIN_ROWS = 200;
 /**
  * Characters of words one step writes before it stops at the end of a part,
- * so a long task no longer makes one step long: on a real record of 22,000
- * tasks a step took about 9 ms at the median. A step can still pass the
- * freeze line (docs/freeze-recorder.md) when SQLite checkpoints or merges.
+ * so a long task never makes one step long: each step holds the record's
+ * write lock, which the main process's writes wait on, and on a real record
+ * of 22,000 tasks a step took about 9 ms at the median.
  */
 export const TASK_SEARCH_STEP_MAX_CHARS = 50_000;
 /**

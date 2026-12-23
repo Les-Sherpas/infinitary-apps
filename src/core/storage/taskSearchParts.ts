@@ -63,8 +63,9 @@ export type TaskSearchPartWords = TaskSearchPartKey & {
 /**
  * Characters of one report, message, reply, answer or card body the index
  * reads. A few cards hold megabytes of pasted logs, and indexing one whole
- * keeps the main thread past the freeze line (docs/freeze-recorder.md); a
- * search finds the words in a part's first characters. A title and a goal
+ * took a third of a second, all of it holding the record's write lock the
+ * main process's writes wait on; a search finds the words in a part's first
+ * characters. A title and a goal
  * stay whole, since today's title and goal search reads them whole.
  */
 export const TASK_SEARCH_PART_MAX_CHARS = 50_000;
