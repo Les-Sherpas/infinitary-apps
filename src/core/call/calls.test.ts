@@ -740,7 +740,7 @@ describe("a call's moves on the card stack", () => {
     calls.moved(callId, press, { ran: true, cardId: RELEASE_NOTE.id });
     const output = await until(() => resultOf(press), "the move's result");
     expect(output).toBe(
-      'Done: show the next card. The card in front now: "Release 0.29 is out". That move is done; do not call it again. Say what moved in a few words.',
+      'Done: show the next card. The card in front now: "Release 0.29 is out". Say what moved in a few words.',
     );
     expect(standIn.instructions()).toContain("Release 0.29 is out");
     calls.end(callId);
@@ -765,7 +765,7 @@ describe("a call's moves on the card stack", () => {
     await until(() => movesHeard()[0], "the move pushed to the window");
     calls.moved(callId, press, { ran: true, cardId: RELEASE_NOTE.id, from: "aside" });
     expect(await until(() => resultOf(press), "the move's result")).toBe(
-      'Done: go to a card by its title. The card in front now: "Release 0.29 is out". It was put aside; it is back on the stack now. Say where it was. That move is done; do not call it again. Say what moved in a few words.',
+      'Done: go to a card by its title. The card in front now: "Release 0.29 is out". It was put aside; it is back on the stack now. Say where it was. Say what moved in a few words.',
     );
     calls.end(callId);
   });

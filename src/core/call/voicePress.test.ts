@@ -2,10 +2,15 @@ import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type WebSocket, WebSocketServer } from "ws";
 import type { NovaEvent } from "../pi/bedrockVoice";
-import { MARKING_INSTRUCTIONS, MOVING_CALL_SETUP } from "../prompts/liveVoiceCall";
+import {
+  MARKING_INSTRUCTIONS,
+  MOVING_CALL_SETUP,
+  REPEATED_CALL_RESULT,
+} from "../prompts/liveVoiceCall";
 import { openGptLiveVoice } from "./gptLiveVoice";
 import { openNovaVoice } from "./novaVoice";
 import {
+  GEMINI_REPEATED_CALL,
   GROK_REALTIME,
   OPENAI_REALTIME,
   openGeminiVoice,
@@ -175,9 +180,7 @@ describe("Gemini Live", () => {
 
     session.sendResult("g-1", "Done: show the next card.", true);
     session.sendResult("g-2", "Three tasks are open.", false);
-    await vi.waitFor(() =>
-      expect(sent.filter((message) => message.toolResponse)).toHaveLength(2),
-    );
+    await vi.waitFor(() => expect(sent.filter((message) => message.toolResponse)).toHaveLength(2));
     const answered = sent
       .filter((message) => message.toolResponse)
       .map(
@@ -199,6 +202,63 @@ describe("Gemini Live", () => {
         scheduling: "SILENT",
       },
     ]);
+  });
+
+  it("answers a call made again before the captain spoke without running it", async () => {
+    const traced: string[] = [];
+    session = await openGeminiVoice({
+      url: gemini,
+      model: "gemini-live",
+      token: "one-session-token",
+      setup: MOVING_CALL_SETUP,
+      events: { ...events(), provider: (event) => traced.push(event.type) },
+    });
+    const call = (id: string, name: string, args: Record<string, unknown>) =>
+      client?.send(JSON.stringify({ toolCall: { functionCalls: [{ id, name, args }] } }));
+    const responseTo = (id: string) =>
+      sent
+        .flatMap(
+          (message) =>
+            (message.toolResponse as { functionResponses?: Record<string, unknown>[] } | undefined)
+              ?.functionResponses ?? [],
+        )
+        .find((response) => response.id === id);
+
+    call("g-1", "press", { move: "card.press", button: "save", version: "offer/1" });
+    await vi.waitFor(() => expect(pressed).toHaveLength(1), { timeout: 4_000 });
+    session.sendResult(
+      "g-1",
+      'Pressed "Save the name". Say in a few words what you pressed.',
+      true,
+    );
+    call("g-2", "press", { version: "offer/1", button: "save", move: "card.press" });
+    call("g-3", "work", { request: "Stop the sign-in fix." });
+    await vi.waitFor(() => expect(work).toHaveLength(1), { timeout: 4_000 });
+    call("g-4", "work", { request: "Stop the sign-in fix." });
+    await vi.waitFor(() => expect(responseTo("g-4")).toBeDefined(), { timeout: 4_000 });
+
+    expect(responseTo("g-2")).toEqual({
+      id: "g-2",
+      name: "press",
+      response: { result: REPEATED_CALL_RESULT },
+      scheduling: "SILENT",
+    });
+    expect(responseTo("g-4")).toMatchObject({ name: "work", scheduling: "SILENT" });
+    expect(pressed.map((one) => one.id)).toEqual(["g-1"]);
+    expect(work.map((one) => one.id)).toEqual(["g-3"]);
+    expect(traced.filter((type) => type === GEMINI_REPEATED_CALL)).toHaveLength(2);
+
+    // Gemini 3 and later say when the captain starts talking; Gemini 2.5 only writes out their words.
+    client?.send(JSON.stringify({ voiceActivity: { type: "ACTIVITY_START" } }));
+    call("g-5", "press", { move: "card.press", button: "save", version: "offer/1" });
+    await vi.waitFor(() => expect(pressed).toHaveLength(2), { timeout: 4_000 });
+    client?.send(
+      JSON.stringify({ serverContent: { inputTranscription: { text: "Stop the sign-in fix." } } }),
+    );
+    call("g-6", "work", { request: "Stop the sign-in fix." });
+    await vi.waitFor(() => expect(work).toHaveLength(2), { timeout: 4_000 });
+    expect(pressed.map((one) => one.id)).toEqual(["g-1", "g-5"]);
+    expect(work.map((one) => one.id)).toEqual(["g-3", "g-6"]);
   });
 });
 
