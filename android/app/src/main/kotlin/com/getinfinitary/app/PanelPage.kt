@@ -168,6 +168,7 @@ class PanelPage(
                 assets?.serve(library.files, files.files)
                 val fields = mutableMapOf<String, JsonElement>(
                     "mount" to JsonPrimitive(mount),
+                    "language" to JsonPrimitive(view?.context?.getString(R.string.catalog_language) ?: return@launch),
                     "site" to JsonPrimitive(SITE),
                     "panel" to PhoneJson.obj(
                         "id" to JsonPrimitive(panel.id), "source" to JsonPrimitive(panel.filesSource), "title" to JsonPrimitive(panel.title),

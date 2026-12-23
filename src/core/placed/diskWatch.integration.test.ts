@@ -122,7 +122,10 @@ it("reports work locations on the same real filesystem once, in bytes", async ()
     .update(`${metadata.dev}:${metadata.ino}:${metadata.birthtimeNs}`)
     .digest("hex");
   const before = await statfs(root, { bigint: true });
-  const actual = await new DiskVolumeReader(await realMounts([root, work])).read([
+  const discovery = await realMounts([root, work]);
+  // The panel needs the probe’s label to survive grouping, even when scratch lives off startup.
+  const diskName = (await discovery([root]))?.get(root)?.diskName;
+  const actual = await new DiskVolumeReader(discovery).read([
     { path: root, location: { kind: "app-data" } },
     { path: work, location: { kind: "work-area" } },
     { path: root, location: { kind: "app-data" } },
@@ -133,6 +136,7 @@ it("reports work locations on the same real filesystem once, in bytes", async ()
     volumes: [
       {
         device: (await stat(work, { bigint: true })).dev,
+        diskName,
         location: { kind: "app-data" },
         mountIdentity: expect.any(String),
         volumeIdentity: identity,
