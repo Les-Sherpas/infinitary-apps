@@ -16,7 +16,12 @@ import type { LimitRefusal } from "@shared/signIns";
 import { AntigravityHome } from "../antigravity/antigravityHome";
 import type { ClaudeAccess } from "../claude/claudeAccess";
 import type { ClaudeRateLimit } from "../claude/claudeEvents";
-import { claudeCredentialStamp, clearKeychainLock, readClaudeStore } from "../claude/claudeQuota";
+import {
+  claudeCredentialStamp,
+  clearKeychainLock,
+  heldClaudeLogin,
+  readClaudeStore,
+} from "../claude/claudeQuota";
 import type { HostKeychain } from "../host";
 import {
   type AccountStore,
@@ -105,7 +110,7 @@ export type OwnClaude = {
    * said at the home in words for a computer.
    */
   mayAsk: boolean;
-  /** The installed client can read its own plan without giving this app Keychain access. */
+  /** When supplied for a read, the client replaces any need to acquire a new credential. */
   clientUsage?: (dir: string) => ManagedAuth["clientUsage"];
   /** Runs an allowance reader (`runAllowanceReader`); a test stands in its own. */
   reader?: AllowanceReaderRun;
@@ -400,16 +405,20 @@ export function ownAllowance(
       return undefined;
     }
     const clientUsage = claude.clientUsage?.(dir);
-    if (clientUsage) {
+    if (!claude.mayAsk) clearKeychainLock(dir);
+    // Only the client needs an exclusive lease. A session can keep running
+    // while the ordinary web meter reads with the login we already hold.
+    const read = clientUsage
+      ? await heldClaudeLogin(dir, claude.keychain)
+      : await readClaudeStore(dir, {
+          keychain: claude.keychain,
+          allowPrompt: claude.mayAsk ? asked?.allowPrompt : false,
+          ...(claude.mayAsk ? {} : { persistLock: false }),
+        });
+    if (!read) {
       unread.delete(accountId);
       return { usingOAuth: true, clientUsage };
     }
-    if (!claude.mayAsk) clearKeychainLock(dir);
-    const read = await readClaudeStore(dir, {
-      keychain: claude.keychain,
-      allowPrompt: claude.mayAsk ? asked?.allowPrompt : false,
-      ...(claude.mayAsk ? {} : { persistLock: false }),
-    });
     vault.noteCredentialRead(
       accountId,
       claudeCredentialStamp(read),

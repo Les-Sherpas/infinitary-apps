@@ -840,7 +840,8 @@ Two things kept turning that into a repeat ask on a Mac whose Claude login lives
   Without the cache every quota tick - five minutes, plus window focus, resume and startup - spent its own VALUE read, so a grant that did not stick bought exactly one measurement and the meter failed again inside the same launch.
   The credential is never persisted, logged, or sent across the preload boundary.
   Health shares the same reader and cache; the one idle renewal bypasses the cache before and after running so a rewrite inside the modification date’s resolution remains observable.
-  A user-initiated read (Retry, or the reading asked for once a sign-in ends) bypasses it too - "look again" is what the click means.
+  A user-initiated allowance read on the attended Mac itself (Retry, or the reading asked for once a sign-in ends) bypasses it too.
+  A paired or unattended request instead checks the held login against the same store metadata, using the installed client if none matches (`docs/quota.md`).
 - **A suppressed dialog is not an absent session.**
   Background reads pass `interactive: false`, so macOS refuses an item Infinitary has not been granted access to with the same status an SSH session gets.
   The classifier cannot tell those apart from the status, but the caller can - it chose - so `interactionFailure` reinterprets it as `keychain_needs_grant` whenever we were the ones who suppressed the dialog.
@@ -854,7 +855,7 @@ Two things kept turning that into a repeat ask on a Mac whose Claude login lives
 
 ### 16.6 A locked store unlocks from a fresh process (2026-09-22)
 
-A locked login keychain must still offer its unlock dialog on Retry.
+A locked login keychain must still offer its unlock dialog on Retry at the Mac itself.
 
 - **The latch.**
   Security.framework settles, per process and per store, whether that process may ever show the store's unlock dialog.
@@ -874,7 +875,7 @@ A locked login keychain must still offer its unlock dialog on Retry.
   It reports `keychain_locked` without the VALUE read, the one call that could show a dialog if a launch ever latched the other way.
   The reason is never held in `keychainLocks`, so an unlock done anywhere else heals the next tick.
 - **Every operation owns a fresh process.**
-  A user-initiated read (Retry, or the reading asked for once a sign-in ends) on a locked store calls the host's `unlockKeychain`.
+  Only an interactive read on the attended Mac itself calls the host's `unlockKeychain` for a locked store.
   - The desktop host and work-computer host fork `src/main/host/keychainProcessMain.ts` as a utility process for each operation.
     The process doing an explicit unlock enables interaction before its first presence query or store open, then calls `SecKeychainUnlock` for that item's store.
   - A value read uses a separate fresh process; the usual Claude item uses Apple's already-trusted reader, not an Infinitary grant.
