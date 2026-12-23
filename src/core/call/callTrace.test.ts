@@ -6,6 +6,7 @@ import {
   buildCallTraces,
   callTraces,
   END_WORDS_CHARS,
+  ERROR_LINES,
   pieceDb,
   pruneCallTraces,
 } from "./callTrace";
@@ -17,6 +18,8 @@ import {
  * of each session a quiet call reopens, kept a week, never words or audio.
  * INF-16639: it also keeps when and why every call ended, however long it
  * ran, since a call that dropped after eight minutes left no line saying why.
+ * INF-16701: and each error the provider sent, however late, since the error
+ * a realtime provider sends just before it closes a call names the drop.
  */
 
 let dir: string;
@@ -155,6 +158,74 @@ describe("call trace", () => {
     expect(error).toMatch(/^unreachable network: connect to wss:\/\/voice\.example\.test\/live\?/);
     expect(error).not.toContain("sk-live-0123456789abcdef");
     expect(error).toHaveLength(END_WORDS_CHARS);
+  });
+
+  it("keeps an error the provider sent minutes in, its words without credentials, and no other late event", async () => {
+    let now = 0;
+    const trace = callTraces(dir, () => now).open("7a4d9eb2-0000-4000-8000-000000000000");
+    now = 300_000;
+    trace.session("speech", 299_500);
+    now = 470_000;
+    trace.provider({ type: "response.done" });
+    trace.provider({
+      type: "error",
+      error: {
+        type: "invalid_request_error",
+        code: "session_expired",
+        message: `Your session hit its limit; reconnect to wss://voice.example.test/live?access_token=sk-live-0123456789abcdef ${"x".repeat(400)}`,
+      },
+    });
+    now = 470_400;
+    await trace.end("provider-closed", { code: 1000 });
+
+    const written = await lines();
+    expect(written.slice(-2)).toMatchObject([
+      {
+        ms: 170_000,
+        event: "provider",
+        type: "error",
+        error: { type: "invalid_request_error", code: "session_expired" },
+      },
+      { ms: 170_400, event: "end", why: "provider-closed", callMs: 470_400, code: 1000 },
+    ]);
+    expect(written.map((line) => line.type)).not.toContain("response.done");
+    const error = written.at(-2)?.error as { message?: unknown } | undefined;
+    const message = String(error?.message);
+    expect(message).toMatch(
+      /^Your session hit its limit; reconnect to wss:\/\/voice\.example\.test\/live\?/,
+    );
+    expect(message).not.toContain("sk-live-0123456789abcdef");
+    expect(message).toHaveLength(END_WORDS_CHARS);
+  });
+
+  it("writes at most ERROR_LINES errors past the traced stretches, and its end counts the rest", async () => {
+    let now = 0;
+    const trace = callTraces(dir, () => now).open("8b5eafc3-0000-4000-8000-000000000000");
+    const rejected = { type: "error", error: { code: "invalid_value" } };
+    // An error inside the first 20 s is written as every event there is, and counts toward no limit.
+    now = 1_000;
+    trace.provider(rejected);
+    now = 60_000;
+    for (let n = 0; n < ERROR_LINES + 3; n += 1) trace.provider(rejected);
+    now = 61_000;
+    await trace.end("hung-up");
+    trace.provider(rejected);
+
+    const written = await lines();
+    expect(written.filter((line) => line.event === "provider")).toHaveLength(ERROR_LINES + 1);
+    expect(written[1]).toEqual({
+      ms: 1_000,
+      event: "provider",
+      type: "error",
+      error: { code: "invalid_value" },
+    });
+    expect(written.at(-1)).toEqual({
+      ms: 61_000,
+      event: "end",
+      why: "hung-up",
+      callMs: 61_000,
+      errorsLeftOut: 3,
+    });
   });
 
   it("deletes traces older than a week and keeps newer ones and other logs", async () => {
