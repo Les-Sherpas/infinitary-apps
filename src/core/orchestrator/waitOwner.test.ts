@@ -19,7 +19,7 @@ import {
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
 import { seedTask } from "../tasks/seedTask";
-import { IDLE_IGNORED_MS, STALL_WAKE_MS } from "./idleLadder";
+import { IDLE_IGNORED_MS, JOB_BOUND_MS, STALL_WAKE_MS } from "./idleLadder";
 import { nextMoveCardId } from "./nextMove";
 
 fakeCrewTimersEachTest();
@@ -210,5 +210,36 @@ describe("a waiter behind a chain is read through to the chain's end (INF-15889)
     const near = await h.supervisor.starts.startQueuedNow("owner");
     expect(near).toContain(`it waits on ${h.key("schema")} "Settle the owner's schema".`);
     expect(near).not.toContain("the end of the chain");
+  });
+});
+
+// Review finding at the second version: the check-back rule reached the
+// backlog, where on main a timed gate keeps parked work quiet.
+describe("a check-back past a job's bound leaves no owner only on started work outside the backlog (INF-15889)", () => {
+  const { clock, clockedSetup } = idleLadderHarness();
+
+  it("keeps parked work with its crewmate's check-back quiet past the bound", async () => {
+    const h = wakesThroughInbox(clockedSetup(fakeCrewmate()));
+    const start = clock.now;
+    seedTask(h.tasks, { id: "parked", title: "Tidy the export", status: "idle", createdAt: start });
+    h.tasks.turns.recordReport("parked", {
+      text: "Waiting on the nightly run.",
+      declared: { checkBack: { minutes: 24 * 60, waitingFor: "the nightly run" } },
+    });
+    h.supervisor.hostOps.moveToBacklog("parked", {
+      actor: "firstmate",
+      via: "tool",
+      decision: null,
+    });
+    await settle();
+    expect(h.tasks.get("parked")?.backlogSince).not.toBeNull();
+    for (let pass = 0; pass <= 8; pass += 1) {
+      clock.now = start + JOB_BOUND_MS + STALL_WAKE_MS + pass * IDLE_IGNORED_MS;
+      h.supervisor.watch.reconcileIdle(clock.now);
+      await settle();
+    }
+    const key = h.tasks.get("parked")?.key;
+    expect(h.ops.filter((line) => line.includes(`task ${key} "`))).toEqual([]);
+    expect(h.cards().filter((card) => card.taskId === "parked")).toEqual([]);
   });
 });

@@ -549,7 +549,7 @@ A state answers it, never a turn ending: the card comes down at the next pass on
 ### Who owns a wait
 
 INF-15889's plan, part owner-first, on the captain's words that the first mate resolves such gaps itself rather than letting a meaningless decision reach them: a question reaches the captain only when the captain owns the wait.
-One reader names each task's owner (`WaitOwners.ownerOf` in `src/core/orchestrator/waitOwner.ts`), and the next-move check, the idle ladder's third rung and the repeats of the waits on the first mate's go read it; the close refusals read a gate's owner through its `gateOwner` (`gateOwnerWords`), and the start refusals its chain end (`chainHead`).
+One reader names each task's owner (`WaitOwners.ownerOf` in `src/core/orchestrator/waitOwner.ts`), and the next-move check, the idle ladder's third rung and the repeats of the waits on the first mate's go read it; the close refusals read a captain gate's owner through its `gateOwner` (`gateOwnerWords`), while their quota-reset and check-back words keep their own reading, and the start refusals read its chain end (`chainHead`).
 Each owner is read in this order:
 
 1. The captain: they stopped it or a parent above it, a card of it asks them, a first mate question names it, they put it off, a marked saved answer waits, or their hands hold its browser.
@@ -558,7 +558,7 @@ Each owner is read in this order:
 2. Another task: it waits on other work (`TaskGraph.waitingOn`), any wait on open work and only a live one in the backlog, since on open work a wait that can never clear has its own wake (`dead-gate`), which reads no started work.
    The owner names the chain's end (`chainHead`): following the first live wait at each step to a task that waits on none, so a waiter behind a chain is read through to the one task whose move ends every wait behind it (#1250).
 3. A gate's owner (`gateOwner`): a time, an app update or a quota reset on open work is a timer's, which the gate sweep ends; its crewmate's check-back is the job's inside the bound a job has; a captain gate naming a card held from the captain is theirs.
-   A check-back past that bound with nothing running has no owner, so the ladder's backstop for it still reaches the captain after the first mate's silence (`checkBackPastBound`, INF-1244).
+   On started work outside the backlog, the idle ladder's own work, a check-back past that bound with nothing running has no owner, so the ladder's backstop for it still reaches the captain after the first mate's silence (`checkBackPastBound`, INF-1244); in the backlog a timed gate keeps its owner.
    Nothing ends a quota-reset gate on started work, and a captain gate naming the host's own next-move or last-part card is the question this reading decides (the ladder gates started work on every decision card about it), so neither has an owner.
 4. A job running for it inside the job bound (`IdleLadder.jobInBound`), whose exit is news the first mate hears.
 5. Its crew stop's owner (`docs/task-board.md`, "A stop the crew declared"): the first mate, or someone outside.

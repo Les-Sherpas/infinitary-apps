@@ -1,3 +1,4 @@
+import { CAPTAIN_PART_REF } from "@shared/tasks";
 import { describe, expect, it, vi } from "vitest";
 import {
   drained,
@@ -13,6 +14,14 @@ import { carryWaitsOn } from "./startWakes";
 import { renderWake, type TypedWake } from "./wakes";
 
 fakeClockEachTest();
+
+/** The captain outcomes recorded on a task's timeline, oldest first. */
+function captainPartLines(f: { tasks: ReturnType<typeof setup>["tasks"] }, id: string) {
+  return f.tasks
+    .timeline(id)
+    .filter((line) => line.ref === CAPTAIN_PART_REF)
+    .map((line) => line.data?.captainPart);
+}
 
 /**
  * The wakes about begun work that stands list only the moves the tools take
@@ -225,7 +234,7 @@ describe("the moves a wake names on standing work are ones the tools take", () =
     expect(await f.run("update_task", { task: "draft", captain_part: "consent" })).toContain(
       `Cannot record captain_part on ${f.key("draft")}: no decision card asks the captain about it.`,
     );
-    expect(f.tasks.starts.captainPartOf("draft")).toBeUndefined();
+    expect(captainPartLines(f, "draft")).toEqual([]);
     const asked = f.supervisor.cards.addFirstmateCard({
       taskId: "draft",
       title: "Send the reply from your account?",
@@ -238,7 +247,7 @@ describe("the moves a wake names on standing work are ones the tools take", () =
     expect(await f.run("update_task", { task: "draft", captain_part: "consent" })).toContain(
       `Recorded that ${f.key("draft")} waits on the captain's consent, asked on your card ${asked}`,
     );
-    expect(f.tasks.starts.captainPartOf("draft")).toMatchObject({ gives: "consent", card: asked });
+    expect(captainPartLines(f, "draft")).toEqual([{ gives: "consent", card: asked }]);
   });
 
   // INF-16227's finding on INF-16204: the first mate may not put a card
@@ -292,7 +301,7 @@ describe("the moves a wake names on standing work are ones the tools take", () =
     expect(await f.run("update_task", { task: "draft", captain_part: "consent" })).toContain(
       `Recorded that ${f.key("draft")} waits on the captain's consent, asked on its crewmate's card ${crew}`,
     );
-    expect(f.tasks.starts.captainPartOf("draft")).toMatchObject({ gives: "consent", card: crew });
+    expect(captainPartLines(f, "draft")).toEqual([{ gives: "consent", card: crew }]);
   });
 
   it("names no start for a tag-moment task with nothing merged, whose start is refused", async () => {

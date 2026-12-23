@@ -176,8 +176,8 @@ export class NextMove {
       found.at,
       tasks.graph.latestBlockerClose(record.id) ?? 0,
     );
-    // The close of the card a captain outcome named (`captainPartOf`) is
-    // one of these ends: the captain's answer is news the first mate acts
+    // The close of the card a captain outcome named (`update_task`
+    // captain_part) is one of these ends: the captain's answer is news the first mate acts
     // on before any card of the host's, so the count of unanswered wakes
     // starts again there.
     const settledFrom = Math.max(

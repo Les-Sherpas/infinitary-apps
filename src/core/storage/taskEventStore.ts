@@ -845,17 +845,6 @@ export class TaskEventStore {
     return new Map(rows.flatMap((row) => (row.at == null ? [] : [[row.task_id, row.at] as const])));
   }
 
-  /** The newest line of `kind` on the task saved under `ref`, if any. */
-  latestForRef(taskId: string, kind: TaskEventKind, ref: string): TaskEvent | undefined {
-    const row = this.db
-      .prepare(
-        // i18n-exempt: SQL, never shown to a person
-        "SELECT * FROM task_events WHERE task_id = ? AND kind = ? AND ref = ? ORDER BY at DESC, id DESC LIMIT 1",
-      )
-      .get(taskId, kind, ref) as Row | undefined;
-    return row ? fromRow(row) : undefined;
-  }
-
   latestAtForRef(taskId: string, kind: TaskEventKind, ref: string): number | undefined {
     const row = this.db
       .prepare("SELECT MAX(at) AS at FROM task_events WHERE task_id = ? AND kind = ? AND ref = ?")

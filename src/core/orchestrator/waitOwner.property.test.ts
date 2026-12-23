@@ -252,7 +252,7 @@ describe("no card asks the captain about a wait another owner holds (property, I
       if (!card && h.cards().some((shown) => shown.id === nextMoveCardId("part")))
         card = { at: pass, wakes: wakes() };
     }
-    return { card, wakes: wakes(), captainPart: h.tasks.starts.captainPartOf("part") };
+    return { card, wakes: wakes() };
   }
 
   it(`raises the standing-still card only with no owner, after two unanswered wakes, in ${NEXT_MOVE_CASES} generated cases (seed ${SEED})`, async () => {
@@ -261,7 +261,7 @@ describe("no card asks the captain about a wait another owner holds (property, I
       const owner = ownerOf(c);
       const run = await runNextMove(c);
       const label = `case ${index} ${JSON.stringify({ ...c, passes: c.passes.length })} owner=${owner}`;
-      if (owner !== "none" && run.card && !run.captainPart)
+      if (owner !== "none" && run.card)
         found.push(`${label}: card at ${run.card.at}m though ${owner} holds the wait`);
       if (owner === "none" && run.card && run.card.wakes < 2)
         found.push(`${label}: card at ${run.card.at}m after ${run.card.wakes} wake(s)`);
@@ -280,8 +280,12 @@ describe("no card asks the captain about a wait another owner holds (property, I
     /** Work it waits on: running, or filed on request and never started, which only a start begins. */
     blocker: "none" | "running" | "unstarted";
     job: boolean;
-    /** Its gate: a time, or its crewmate's own check-back, which a job's bound ends (INF-1244). */
-    gate: "none" | "timed" | "check-back";
+    /**
+     * Its gate: a time, or its crewmate's own check-back, which a job's bound
+     * ends (INF-1244); `check-back-wait` also declares a work wait with an
+     * end, so no nudge goes and the ladder's rung 3 alone reads the bound.
+     */
+    gate: "none" | "timed" | "check-back" | "check-back-wait";
     passes: number[];
   };
 
@@ -290,16 +294,16 @@ describe("no card asks the captain about a wait another owner holds (property, I
     return Array.from({ length: LADDER_CASES }, () => ({
       blocker: r.chance(0.5) ? "none" : r.pick(["running", "unstarted"] as const),
       job: r.chance(0.25),
-      gate: r.chance(0.4) ? "none" : r.pick(["timed", "check-back"] as const),
+      gate: r.chance(0.4) ? "none" : r.pick(["timed", "check-back", "check-back-wait"] as const),
       passes: passTimes(r, LADDER_HORIZON_MINUTES),
     }));
   }
 
   /**
    * Another owner holds the idle task: live work it waits on, a running job,
-   * or a time. A check-back with nothing running is the job's only inside
-   * the bound a job has, and nothing reaches rung 3 inside it, so past it the
-   * task has no owner and the captain's backstop stands.
+   * or a time. A check-back with nothing running is a job's only inside the
+   * bound a job has; past it, on this started work, the task has no owner and
+   * the captain's backstop stands, nudged or not.
    */
   const othersHold = (c: LadderCase) => c.blocker !== "none" || c.job || c.gate === "timed";
 
@@ -324,10 +328,21 @@ describe("no card asks the captain about a wait another owner holds (property, I
           until: h.idleSince + 24 * 60 * minutes(1),
           reason: "the nightly run",
         });
-      if (c.gate === "check-back")
+      if (c.gate === "check-back" || c.gate === "check-back-wait")
         h.tasks.turns.recordReport(h.taskId, {
           text: "Waiting on the nightly run.",
-          declared: { checkBack: { minutes: 24 * 60, waitingFor: "the nightly run" } },
+          declared: {
+            checkBack: { minutes: 24 * 60, waitingFor: "the nightly run" },
+            ...(c.gate === "check-back-wait"
+              ? {
+                  workWait: {
+                    observation: "The nightly run has not finished",
+                    end: "The nightly run finishes",
+                    cheapestWay: "Run the release checks by hand",
+                  },
+                }
+              : {}),
+          },
         });
       if (c.job) running.add(h.taskId);
       let card: { at: number; wakes: number } | undefined;

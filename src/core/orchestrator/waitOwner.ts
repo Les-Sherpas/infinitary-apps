@@ -23,8 +23,9 @@ import { asksAbout, questionsNaming } from "./reviewCard";
  *   task whose own move ends every wait behind it.
  * - `timer`: a time, a quota reset or an app update ends its gate.
  * - `job`: a running job's end, or a check-back inside the bound a job has,
- *   ends it; a check-back past that bound with nothing running has no owner,
- *   so the ladder's backstop still reaches it (`checkBackPastBound`).
+ *   ends it; on started work outside the backlog, a check-back past that
+ *   bound with nothing running has no owner, so the ladder's backstop still
+ *   reaches it (`checkBackPastBound`).
  * - `outside`: its crew stop said someone outside the captain and crew ends it.
  * - `firstmate`: the first mate's own move ends it - work assigned to it, a
  *   crew stop naming it, or the go a queued task waits for.
@@ -77,8 +78,9 @@ export function ownerPass(): OwnerPass {
  * quota reset on started work has no owner, since only open work's start
  * sweep reads one. `kept` says whether the card a captain gate names is
  * still held for the captain; a gate naming a card off their stack is no
- * next move they can take, so it has no owner. The one reading of a gate's
- * owner: the close refusals word it (`gateOwnerWords`).
+ * next move they can take, so it has no owner. The close refusals word a
+ * captain gate through it (`gateOwnerWords`); their quota-reset and
+ * check-back words keep their own reading.
  */
 export function gateOwner(
   record: Pick<TaskRecord, "gate" | "status" | "delivery">,
@@ -201,7 +203,10 @@ export class WaitOwners {
       return { kind: "task", head: chainHead(graph, record) ?? first };
     // The ladder gates started work on every decision card about it
     // (`IdleLadder.syncCaptainGate`), the host's own cards included (`keptFor`).
-    const gate = this.checkBackPast(record, now)
+    // A check-back past a job's bound loses its owner only on the ladder's
+    // own work, started and outside the backlog, where INF-1244's backstop
+    // lives; in the backlog any timed gate keeps the work quiet, as before.
+    const gate = this.ladderPastBound(record, now)
       ? undefined
       : gateOwner(
           record,
@@ -209,6 +214,12 @@ export class WaitOwners {
         );
     if (gate) return gate === "captain" ? { kind: "captain" } : { kind: gate };
     return this.jobRuns(record.id, now) ? { kind: "job" } : undefined;
+  }
+
+  private ladderPastBound(record: TaskRecord, now: number): boolean {
+    return (
+      record.status === "active" && record.backlogSince == null && this.checkBackPast(record, now)
+    );
   }
 
   /**
