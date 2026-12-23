@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "2c18959d14c9e39d"
+    "5d320561078ec620"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#let-heavy-runs-wait-their-turn":
@@ -185,6 +185,9 @@ Sau đó giao cho nó một dự án.
 
 Trong Cài đặt → **Dự án**, mở một dự án và đặt **Chạy trên**: **Tự động**, **Máy tính này**, tức là máy tính nơi thuyền phó của bạn sống, hoặc một trong **Máy tính của bạn**.
 Khi máy tính đó ở ngoài tầm với, các tác vụ của dự án sẽ chờ, và không bao giờ chạy trên máy tính nơi thuyền phó của bạn sống thay thế.
+
+Một dự án chỉ có trên máy tính nơi thuyền phó của bạn sống cũng có thể chạy trên các máy tính khác của bạn.
+Infinitary gửi cho máy tính đó lịch sử của dự án, và công việc của mỗi tác vụ quay về để hợp nhất vào thư mục của dự án.
 
 Với **Tự động**, các chỉ dẫn cố định của bạn có thể nói máy tính nào nhận công việc, và khi nào, chẳng hạn “chỉ dùng MacBook từ 2 đến 8 giờ sáng” hoặc “đừng dùng khi tôi đang dùng nó”.
 Tự động đối chiếu chúng với giờ địa phương của bạn và việc có ai đang dùng từng máy tính hay không, và một tác vụ sẽ chờ đến khung giờ của một máy tính khi một chỉ dẫn tạm thời không cho công việc mới chạy trên máy đó.
