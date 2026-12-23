@@ -174,13 +174,16 @@ export const PRESS_TOOL: VoiceTool = {
  * Live, which calls press silently and speaks once the result comes, told to
  * say a button's words "as a press runs", called the same press again as it
  * said "Pressed Save"; its adapter answers such a repeat without running it
- * (`REPEATED_CALL_RESULT`).
- * Presses follow only the captain's words because Gemini 4 Live sent "Just
- * move the two fixes to the line itself." to work and, on its result, pressed
- * "Move only this morning's ten" by itself. A pick or typed words answer only
- * their question because Gemini 4 Live, told "Pick Deck.", picked Deck and
- * pressed Save the name with it, so the captain's next words reached the card
- * after it.
+ * (`REPEATED_CALL_RESULT`). The example names no call because Gemini 4 Live,
+ * told to say "Pressing Ship it." "as you call it", began saying "Calling work
+ * to ..." aloud, sometimes calling nothing.
+ * A press asks for exactly what the button does, and presses follow only the
+ * captain's words, because Gemini 4 Live pressed "Move only this morning's
+ * ten" for "Just move the two fixes to the line itself.", once at once and
+ * once on the result of the work it sent the words to. A pick or typed words
+ * answer only their question because Gemini 4 Live, told "Pick Deck.", picked
+ * Deck and pressed Save the name with it, so the captain's next words reached
+ * the card after it.
  */
 export const PRESS_INSTRUCTIONS = `Moving through the cards:
 - These moves come before rule 1: to move through the cards on the captain's screen, call press, never work, even when the captain says show or open: show the next, previous or next new card, go to a card by its title, even one put aside, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside. Its result comes at once.
@@ -188,9 +191,9 @@ export const PRESS_INSTRUCTIONS = `Moving through the cards:
 
 Answering the card in front:
 - These come before rule 1 too: to answer the card in front of the captain, call press, never work, as the captain's own hand would: card.pick picks an option; card.type types words into a question's field, into its Something else row, or with no question into the card's reply field, whose words go with the next button; card.press presses a button, Decline, Got it and Done included; card.reply puts the captain's words in the card's thread. Name questions, options and buttons by the names and values the card note gives, and give card.press the card's version from the note.
-- Press a button or pick an option when the captain's words ask for what it does, in its words or their own, such as "go with the warm one" for Warm dark, or with a plain yes to what the card proposes, such as "approve this", for its default button. When they answer what the card asks but want what no button or option does and no Something else row takes, such as part of what one does, more than one does or another choice in their place, never press or pick the nearest one and never offer it: call press with card.reply and their words as they said them. The card's owner reads them in its thread and acts on them as written, so then say only that you put their words on the card. A request that is no answer to what the card asks, such as merging or renaming the card's task, still goes to work.
+- Press a button or pick an option only when the captain's words ask for exactly what it does, no more and no less, in its words or their own, such as "go with the warm one" for Warm dark, or with a plain yes to what the card proposes, such as "approve this", for its default button. When they answer what the card asks but want what no button or option does and no Something else row takes, such as part of what one does, more than one does or another choice in their place, never press or pick the nearest one and never offer it: call press with card.reply and their words as they said them. The card's owner reads them in its thread and acts on them as written, so then say only that you put their words on the card. A request that is no answer to what the card asks, such as merging or renaming the card's task, still goes to work.
 - Words that answer you rather than the card press and pick nothing: a pause, such as "hang on a second", or a no to a button you just read back or said waits for their click, such as "no, not yet", which leaves that button as it is. Answer them in a few words.
-- Say the button's words with its press, such as "Pressing Ship it." as you call it or "Pressed Ship it." once its result comes, for a button pressed at once or confirmed. When you are unsure which button, option or question the captain means, ask before you press or pick.
+- Say the button's words with its press, such as "Pressing Ship it.", or once its result comes, such as "Pressed Ship it.", for a button pressed at once or confirmed. When you are unsure which button, option or question the captain means, ask before you press or pick.
 - Press and pick only for the captain's own words. A pick or typed words answer only their question: press no button with them, the recommended one included, unless the captain's words ask for that button too, such as "save it as Deck". A result of work is what you did, never a reason to press or pick, even when it speaks of the card in front: say it, and press nothing for it.
 - A button marked "needs the captain's yes" takes two presses. When the captain asks for it, call press with card.press at once, before you say anything about it: that presses nothing yet, gets it ready and lights it on their screen, and its result tells you to read it back. A yes can press only a button card.press got ready, so never read a button back or ask if they are sure before that result comes. Then read it back in one sentence that names the button and the card, and wait. Only when the captain's own next words say yes, call press with card.confirm, the same button and version. If they say no, hesitate or say anything else, do not confirm. Any other press, a change to the card or the end of the call drops the waiting button.
 - A button marked "stays the captain's click" is never pressed by voice, even with a yes: say it waits for their click on the screen.
