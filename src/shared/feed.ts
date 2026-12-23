@@ -129,6 +129,27 @@ function panelFill(panel: string, panelSaid: SaidPart | undefined): string | Sai
 }
 
 /**
+ * A change's whole Activity line, led by who made it and, for the captain's,
+ * the panel it was made in (docs/ui-plugins.md, "Changing settings"): `text`
+ * is the change's English, or its fact (`donePart` on the action), so the
+ * change's words follow the reader's language beside the panel's title.
+ */
+export function changeLineSaid(
+  actor: string | undefined,
+  text: string | SaidPart,
+  panel?: string,
+  panelSaid?: SaidPart,
+): Said {
+  return actor === "captain"
+    ? panel
+      ? said("feedCaptainSetInPanel", { text, panel: panelFill(panel, panelSaid) })
+      : said("feedCaptainSet", { text })
+    : actor
+      ? said("feedFirstMateSet", { text })
+      : said("feedPersonalized", { text });
+}
+
+/**
  * A whole line the captain's change in a panel made, led by who and the panel
  * (docs/ui-plugins.md, "Changing settings"): its fact worded where it is shown
  * when it is one level deep, else its English.
@@ -147,7 +168,8 @@ function inPanel(panel: string | SaidPart, text: string, fact?: Said): Omit<Feed
 /**
  * Who set a fact, as a line's lead ("Captain · "); none when the app did. The
  * lead fills a blank of the line's own fact, and a fill holds one level, so
- * the panel it names is the title as written, never the title's fact.
+ * the panel it names is the title as written, never the title's fact; a line
+ * whose fact fills the lead's blank instead names it (`changeLineSaid`).
  */
 export function byWho(actor: string | undefined, panel?: string): string | SaidPart {
   return actor === "captain"
@@ -243,19 +265,7 @@ export function feedLineFrom(event: FmEvent): Omit<FeedLine, "at"> | null {
     case "personalized":
       if (event.said) return line("info", event.said);
       // Tier A of talk-to-personalize: the change is the line, no card.
-      return line(
-        "info",
-        event.actor === "captain"
-          ? event.panel
-            ? said("feedCaptainSetInPanel", {
-                text: event.text,
-                panel: panelFill(event.panel, event.panelSaid),
-              })
-            : said("feedCaptainSet", { text: event.text })
-          : event.actor
-            ? said("feedFirstMateSet", { text: event.text })
-            : said("feedPersonalized", { text: event.text }),
-      );
+      return line("info", changeLineSaid(event.actor, event.text, event.panel, event.panelSaid));
     case "user_turn": {
       const preview = reportSummary(event.text);
       return line("you", preview ? said("feedCaptainSaid", { preview }) : said("feedCaptainImage"));

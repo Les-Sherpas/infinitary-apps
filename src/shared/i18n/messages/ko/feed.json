@@ -9,9 +9,19 @@
   "feedAnswered": "답변함",
   "feedAnsweredWith": "답변함: {answer}",
   "feedAsksFirst": "먼저 물어봄",
+  "feedBatchAnswerSendBack": {
+    "plural": "count",
+    "other": "보류된 일괄 끌어오기 요청에서 변경 {count}개를 돌려보냈어요"
+  },
+  "feedBatchAnswerTryAgain": "보류된 일괄 끌어오기 요청을 다시 시도하도록 요청했어요",
   "feedBatchBlocked": "{project}: {label}은(는) 검사를 통과했지만, {place}이(가) 필수 검토나 기본 분기의 다른 규칙 때문에 보류하고 있어요. 그 규칙이 허용하면 병합돼요.",
   "feedBatchBlockedHost": "{project}: {label}은(는) 검사를 통과했지만, 프로젝트 호스트가 필수 검토나 기본 분기의 다른 규칙 때문에 보류하고 있어요. 그 규칙이 허용하면 병합돼요.",
   "feedBatchChecksNotCancelled": "{project}: {label}을(를) 중지했지만, 실행 중인 검사를 프로젝트가 있는 곳에서 취소하지 못해 끝날 때까지 실행돼요: {detail}",
+  "feedBatchControlPause": "{project}의 새 일괄 끌어오기 요청을 일시 정지했어요",
+  "feedBatchControlResume": "{project}의 새 일괄 끌어오기 요청을 재개했어요",
+  "feedBatchControlStartNow": "{project}의 다음 일괄 끌어오기 요청을 지금 시작했어요",
+  "feedBatchControlStop": "{project}의 일괄 끌어오기 요청 #{number}을(를) 중지했어요. 변경은 대기로 돌아가 일시 정지됐어요",
+  "feedBatchControlStopOpen": "{project}의 열린 일괄 끌어오기 요청을 중지했어요. 변경은 대기로 돌아가 일시 정지됐어요",
   "feedBatchCreditMissing": "{project}: \"{title}\"이(가) 병합됐지만, 그 커밋에 {people}의 크레딧이 없어요.",
   "feedBatchFixClosed": "{project}: 기다리던 복구가 수정이 승인되기 전에 닫혀서 {label}은(는) 계속 보류돼요. 다른 복구의 수정이나 다시 시도로 보류가 풀려요.",
   "feedBatchFormedMany": {

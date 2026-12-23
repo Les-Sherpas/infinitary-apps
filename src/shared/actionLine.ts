@@ -104,6 +104,16 @@ export type ActionLine = {
     lead: { who: string | SaidPart; computer?: string },
   ) => Said | undefined;
   /**
+   * `done` as a fact for a line without `doneSaid`, filled only with words,
+   * counts and times, which the trail leads with who changed it as Activity
+   * leads `done` (`changeLineSaid`): the lead's panel, which `doneSaid`'s
+   * `who` can only name in English, is a fact of its own beside it, so a
+   * change from one of the app's own panels reads wholly in its reader's
+   * language. A line naming another computer's window stays `done` in
+   * English, since this fact has no blank for it.
+   */
+  donePart?: (value: Record<string, unknown>) => SaidPart;
+  /**
    * A setting with a scale: the words of the captain's settled run
    * (docs/orchestrator-contract.md, "Settled runs"), from the value where
    * the run started to the value where it settled, each as `readValue`

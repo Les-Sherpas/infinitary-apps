@@ -1587,6 +1587,24 @@
       <string>%1$ld projetos</string>
     </dict>
   </dict>
+  <key>feedBatchAnswerSendBack</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld alteração do lote retido devolvida</string>
+      <key>many</key>
+      <string>%1$ld alterações do lote retido devolvidas</string>
+      <key>other</key>
+      <string>%1$ld alterações do lote retido devolvidas</string>
+    </dict>
+  </dict>
   <key>feedBatchFormedMany</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -9,9 +9,19 @@
   "feedAnswered": "已回答",
   "feedAnsweredWith": "已回答：{answer}",
   "feedAsksFirst": "先問過你",
+  "feedBatchAnswerSendBack": {
+    "plural": "count",
+    "other": "從暫緩的批次退回了 {count} 項變更"
+  },
+  "feedBatchAnswerTryAgain": "要求再試一次暫緩的批次",
   "feedBatchBlocked": "{project}：{label} 已通過檢查，但 {place} 因必要的審查或主分支的其他規則擋下它。等這條規則放行後，它就會合併。",
   "feedBatchBlockedHost": "{project}：{label} 已通過檢查，但專案的主機因必要的審查或主分支的其他規則擋下它。等這條規則放行後，它就會合併。",
   "feedBatchChecksNotCancelled": "{project}：{label} 已停止，但在專案所在之處仍在執行的檢查未能取消，它們會執行到結束：{detail}",
+  "feedBatchControlPause": "暫停了 {project} 的新批次",
+  "feedBatchControlResume": "繼續了 {project} 的新批次",
+  "feedBatchControlStartNow": "立即開始了 {project} 的下一個批次",
+  "feedBatchControlStop": "停止了 {project} 的批次 #{number}；它的變更回到等待中，已暫停",
+  "feedBatchControlStopOpen": "停止了 {project} 開著的批次；它的變更回到等待中，已暫停",
   "feedBatchCreditMissing": "{project}：「{title}」已合併，但它的提交不再署名 {people}。",
   "feedBatchFixClosed": "{project}：它等待的修復在修正核准前就關閉了，所以 {label} 仍暫緩。另一個修復的修正，或「再試一次」，會解除暫緩。",
   "feedBatchFormedMany": {

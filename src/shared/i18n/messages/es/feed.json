@@ -9,9 +9,21 @@
   "feedAnswered": "Respondida",
   "feedAnsweredWith": "Respuesta: {answer}",
   "feedAsksFirst": "pregunta antes",
+  "feedBatchAnswerSendBack": {
+    "plural": "count",
+    "one": "se devolvió {count} cambio del lote retenido",
+    "many": "se devolvieron {count} de cambios del lote retenido",
+    "other": "se devolvieron {count} cambios del lote retenido"
+  },
+  "feedBatchAnswerTryAgain": "se pidió volver a intentar el lote retenido",
   "feedBatchBlocked": "{project}: {label} superó sus comprobaciones, y {place} lo retiene por una revisión obligatoria u otra regla de la rama principal. Se fusiona en cuanto esa regla lo permita.",
   "feedBatchBlockedHost": "{project}: {label} superó sus comprobaciones, y el sitio que aloja el proyecto lo retiene por una revisión obligatoria u otra regla de la rama principal. Se fusiona en cuanto esa regla lo permita.",
   "feedBatchChecksNotCancelled": "{project}: {label} se detuvo, pero las comprobaciones que seguían en marcha no se cancelaron donde vive el proyecto, así que siguen hasta terminar: {detail}",
+  "feedBatchControlPause": "se pausaron los lotes nuevos de {project}",
+  "feedBatchControlResume": "se reanudaron los lotes nuevos de {project}",
+  "feedBatchControlStartNow": "se empezó ahora el siguiente lote de {project}",
+  "feedBatchControlStop": "se detuvo el lote #{number} de {project}; sus cambios vuelven a la espera, en pausa",
+  "feedBatchControlStopOpen": "se detuvo el lote abierto de {project}; sus cambios vuelven a la espera, en pausa",
   "feedBatchCreditMissing": "{project}: «{title}» se fusionó, y su confirmación ya no acredita a {people}.",
   "feedBatchFixClosed": "{project}: {label} sigue retenido porque la reparación que esperaba se cerró antes de que se aprobara su corrección. La corrección de otra reparación, o Volver a intentar, termina la retención.",
   "feedBatchFormedMany": {

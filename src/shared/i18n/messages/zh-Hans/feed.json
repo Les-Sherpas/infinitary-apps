@@ -9,9 +9,19 @@
   "feedAnswered": "已回答",
   "feedAnsweredWith": "已回答：{answer}",
   "feedAsksFirst": "先询问",
+  "feedBatchAnswerSendBack": {
+    "plural": "count",
+    "other": "从暂缓的这批改动中退回了 {count} 个改动"
+  },
+  "feedBatchAnswerTryAgain": "要求重试暂缓的这批改动",
   "feedBatchBlocked": "{project}：{label} 已通过检查，但 {place} 因必需的审查或主分支的其他规则暂缓了它。等这条规则放行后，它就会合并。",
   "feedBatchBlockedHost": "{project}：{label} 已通过检查，但项目的托管平台因必需的审查或主分支的其他规则暂缓了它。等这条规则放行后，它就会合并。",
   "feedBatchChecksNotCancelled": "{project}：{label} 已停止，但在项目所在之处仍在运行的检查未能取消，它们会运行到结束：{detail}",
+  "feedBatchControlPause": "暂停了 {project} 新的一批",
+  "feedBatchControlResume": "恢复了 {project} 新的一批",
+  "feedBatchControlStartNow": "立即开始了 {project} 的下一批",
+  "feedBatchControlStop": "停止了 {project} 的第 #{number} 批；它的改动回到等待中，已暂停",
+  "feedBatchControlStopOpen": "停止了 {project} 开着的这批改动；它的改动回到等待中，已暂停",
   "feedBatchCreditMissing": "{project}：“{title}”已合并，但它的提交不再署名 {people}。",
   "feedBatchFixClosed": "{project}：它等待的修复在修正获批前就关闭了，所以 {label} 仍暂缓。另一个修复的修正，或“重试”，会解除暂缓。",
   "feedBatchFormedMany": {

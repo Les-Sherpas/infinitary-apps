@@ -9,9 +9,20 @@
   "feedAnswered": "Beantwortet",
   "feedAnsweredWith": "Beantwortet: {answer}",
   "feedAsksFirst": "fragt vorher",
+  "feedBatchAnswerSendBack": {
+    "plural": "count",
+    "one": "{count} Änderung des angehaltenen Bündels zurückgeschickt",
+    "other": "{count} Änderungen des angehaltenen Bündels zurückgeschickt"
+  },
+  "feedBatchAnswerTryAgain": "um einen neuen Versuch des angehaltenen Bündels gebeten",
   "feedBatchBlocked": "{project}: {label} hat seine Überprüfungen bestanden, und {place} hält ihn für ein erforderliches Review oder eine andere Regel des Hauptbranchs zurück. Er wird zusammengeführt, sobald diese Regel ihn durchlässt.",
   "feedBatchBlockedHost": "{project}: {label} hat seine Überprüfungen bestanden, und der Host des Projekts hält ihn für ein erforderliches Review oder eine andere Regel des Hauptbranchs zurück. Er wird zusammengeführt, sobald diese Regel ihn durchlässt.",
   "feedBatchChecksNotCancelled": "{project}: {label} wurde gestoppt, aber die noch laufenden Überprüfungen wurden dort, wo das Projekt liegt, nicht abgebrochen und laufen bis zu ihrem Ende weiter: {detail}",
+  "feedBatchControlPause": "neue Bündel von {project} pausiert",
+  "feedBatchControlResume": "neue Bündel von {project} fortgesetzt",
+  "feedBatchControlStartNow": "nächstes Bündel von {project} jetzt gestartet",
+  "feedBatchControlStop": "Bündel #{number} von {project} gestoppt; seine Änderungen warten wieder, pausiert",
+  "feedBatchControlStopOpen": "offenes Bündel von {project} gestoppt; seine Änderungen warten wieder, pausiert",
   "feedBatchCreditMissing": "{project}: „{title}“ wurde zusammengeführt, und sein Commit nennt {people} nicht mehr.",
   "feedBatchFixClosed": "{project}: {label} bleibt angehalten, weil die Reparatur, auf die es wartete, geschlossen wurde, bevor ihre Korrektur bestätigt war. Die Korrektur einer anderen Reparatur oder „Erneut versuchen“ beendet das Anhalten.",
   "feedBatchFormedMany": {

@@ -9,9 +9,20 @@
   "feedAnswered": "Answered",
   "feedAnsweredWith": "Answered: {answer}",
   "feedAsksFirst": "asks first",
+  "feedBatchAnswerSendBack": {
+    "plural": "count",
+    "one": "sent {count} of the held batch's changes back",
+    "other": "sent {count} of the held batch's changes back"
+  },
+  "feedBatchAnswerTryAgain": "asked for the held batch to be tried again",
   "feedBatchBlocked": "{project}: {label} passed its checks, and {place} holds it for a required review or another rule on the main branch. It merges once that rule lets it through.",
   "feedBatchBlockedHost": "{project}: {label} passed its checks, and the project's host holds it for a required review or another rule on the main branch. It merges once that rule lets it through.",
   "feedBatchChecksNotCancelled": "{project}: {label} stopped, but the checks still running for it were not cancelled where the project lives, so they run until they finish: {detail}",
+  "feedBatchControlPause": "paused new batches of {project}",
+  "feedBatchControlResume": "resumed new batches of {project}",
+  "feedBatchControlStartNow": "started the next batch of {project} now",
+  "feedBatchControlStop": "stopped batch #{number} of {project}; its changes wait in line, paused",
+  "feedBatchControlStopOpen": "stopped the open batch of {project}; its changes wait in line, paused",
   "feedBatchCreditMissing": "{project}: \"{title}\" merged, and its commit no longer credits {people}.",
   "feedBatchFixClosed": "{project}: {label} stays held because the repair it waited for closed before its fix was approved. Another repair's fix, or Try again, ends the hold.",
   "feedBatchFormedMany": {
