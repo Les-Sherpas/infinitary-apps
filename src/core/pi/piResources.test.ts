@@ -618,9 +618,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     expect(CARD_AUTHORING).not.toContain("statusStrip");
     expect(CARD_AUTHORING).not.toContain("quotaMeter");
     expect(CARD_AUTHORING).toContain("Draw whatever figure the explanation calls for.");
-    expect(CARD_AUTHORING).toContain(
-      "Answers, plans, decisions and notes may include demos",
-    );
+    expect(CARD_AUTHORING).toContain("Answers, plans, decisions and notes may include demos");
     expect(CARD_AUTHORING).toContain("Draw figures as inline <svg>");
     expect(CARD_AUTHORING).toContain("A full-width drawing is 750 units wide");
     expect(CARD_AUTHORING).not.toContain("350px");
