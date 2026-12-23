@@ -332,6 +332,9 @@ describe("release.yml stops the cut at its first failed job", () => {
         ),
         // Only a stable reads Play's production track, so an alpha skips the Play job.
         play: { result: "skipped" },
+        // A cut with no main run to reuse runs every lane itself, and so not
+        // the live pi.dev catalog job.
+        "live-catalog": { result: "skipped" },
         build: {
           ...pass,
           outputs: {

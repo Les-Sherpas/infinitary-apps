@@ -1274,6 +1274,8 @@ describe("a release's hosted machines", () => {
       "journeys.yml:linux-overflow",
       "main.yml:verify",
       "release.yml:linux",
+      // The alpha's own live pi.dev catalog probe on GitHub's Mac.
+      "release.yml:live-catalog",
       "release.yml:mac-retry",
       "release.yml:verify",
       "verify.yml:linux-e2e",
