@@ -752,7 +752,7 @@ jobs:
   # It waits for the phone check, as the Linux packages do, so a failed phone
   # check spends no desktop check minutes.
   verify:
-    if: ${{ needs.resolve.outputs.verify_required == 'true' && needs.resolve.outputs.main_journeys != 'true' }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.notes.result == 'success' && needs.phone.result == 'success' && needs.resolve.outputs.verify_required == 'true' && needs.resolve.outputs.main_journeys != 'true' }}
     needs: [resolve, notes, phone]
     name: ${{ format('{0} · Desktop checks', needs.resolve.outputs.trigger) }}
     uses: ./.github/workflows/verify.yml
@@ -863,6 +863,7 @@ jobs:
   # the packages and their install checks, which could never publish.
   linux:
     needs: [resolve, notes, phone]
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.notes.result == 'success' && needs.phone.result == 'success' }}
     name: ${{ format('{0} · Linux packages', needs.resolve.outputs.trigger) }}
     uses: ./.github/workflows/linux-packages.yml
     with:
@@ -941,6 +942,7 @@ jobs:
   # the Linux packages do, so a failed one spends no Windows place.
   windows:
     needs: [resolve, notes, phone]
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.notes.result == 'success' && needs.phone.result == 'success' }}
     name: ${{ format('{0} · Windows installer', needs.resolve.outputs.trigger) }}
     uses: ./.github/workflows/windows.yml
     with:
@@ -1015,6 +1017,10 @@ jobs:
     name: ${{ format('{0} · Check compatible phone release', needs.resolve.outputs.trigger) }}
     needs: [resolve, play]
     # An alpha skips the Play job; a stable's phone check runs only on its reading.
+    # A condition with no status function is read as success(), which fails
+    # when any job above, at any depth, was skipped, so every job after this
+    # one names its own needs' results with !cancelled() or always() instead:
+    # otherwise an alpha's skipped Play job skips it and nothing publishes.
     if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.skip != 'true' && (needs.play.result == 'success' || needs.play.result == 'skipped') }}
     # A release's Linux jobs run on GitHub's hosted machines (docs/testing.md, "A release's hosted machines").
     runs-on: ubuntu-24.04
@@ -1836,7 +1842,7 @@ jobs:
   signed-installer:
     name: ${{ format('{0} · Signed installer publication gate', needs.resolve.outputs.trigger) }}
     needs: [resolve, notes, phone]
-    if: ${{ needs.resolve.outputs.installer_source != '' }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.notes.result == 'success' && needs.phone.result == 'success' && needs.resolve.outputs.installer_source != '' }}
     uses: ./.github/workflows/mac-installer.yml
     permissions:
       contents: read
@@ -1933,9 +1939,9 @@ jobs:
   # mac-installer.yml's build and mac-update.yml's update. The cut never
   # requests reused installer copies, so their separate check needs no stop.
   # The resolve, phone and notes jobs end before any of these start, the
-  # verification request ends in seconds, and the upload and publication
-  # never start after a failure, so none has a stop. Each stop passes, so
-  # the stops add no red line of their own.
+  # verification request ends in seconds, and the upload, the publication
+  # and the last job never start after a failure, so none has a stop. Each
+  # stop passes, so the stops add no red line of their own.
   stop:
     needs: [resolve, watch]
     if: ${{ !cancelled() && needs.watch.outputs.stop == 'failed' }}
@@ -3129,3 +3135,25 @@ jobs:
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # A run the gate did not skip either publishes, a rehearsal's publication
+  # checking every copy, or fails. A job skipped where it should have run,
+  # as the stable-only Play job once skipped every alpha's Linux and Windows
+  # jobs, skips the upload and the publication with nothing failed, and the
+  # run would end green without a release; this job fails it instead. Every
+  # job the publication waits for is above this one, so failure() holds when
+  # one of them failed, and the run is already red without this job.
+  published:
+    name: ${{ format('{0} · Fail a release that skipped its publication', needs.resolve.outputs.trigger) }}
+    needs: [resolve, publish]
+    if: ${{ !cancelled() && !failure() && needs.resolve.result == 'success' && needs.resolve.outputs.skip != 'true' && needs.publish.result != 'success' }}
+    # A release's Linux jobs run on GitHub's hosted machines (docs/testing.md, "A release's hosted machines").
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - env:
+          PUBLISH: ${{ needs.publish.result }}
+        run: |
+          echo "::error title=Nothing published::No job failed, yet the publication job's result is ${PUBLISH:-unknown}, so this run published nothing. A job it waits for was skipped; the run's graph shows which."
+          exit 1
