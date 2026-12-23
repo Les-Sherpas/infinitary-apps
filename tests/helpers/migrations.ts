@@ -99,8 +99,11 @@ const REVERSE_PANEL_STOPS = "DROP TABLE IF EXISTS panel_stops;\n";
 /** INF-3131's cost limits and the holds they place, undone: its two tables. */
 export const REVERSE_COST_LIMITS =
   "DROP TABLE IF EXISTS cost_holds; DROP TABLE IF EXISTS cost_limits;\n";
+/** The task markers table, undone: its one table, which names `tasks`. */
+const REVERSE_TASK_MARKERS = "DROP TABLE IF EXISTS task_markers;\n";
 /** INF-1296 pieces 3 and 4's records, undone, newest first, after the later tables over them. */
 export const REVERSE_RUNNING_WORK =
+  REVERSE_TASK_MARKERS +
   REVERSE_COST_LIMITS +
   REVERSE_PANEL_STOPS +
   REVERSE_CHANGES +
