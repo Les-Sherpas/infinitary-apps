@@ -617,6 +617,7 @@ internal fun CardPage(
     val bodyRead: (JsonElement) -> Unit = { reading = it }
     val inputMode = LocalInputModeManager.current
     val scroll = rememberScrollState()
+    val scrollMeasuresAgain = remember { MeasuresAgain() }
     val callArmed = session.call.shown.collectAsState().value.armed
     val voiceScroll = rememberCoroutineScope()
     // A call's voice scrolls the shown card most of a screen, as the Mac's scroll keys do (docs/live-voice.md, "From a phone").
@@ -1270,7 +1271,7 @@ internal fun CardPage(
         ) {
             if (barStays) bar()
             Column(Modifier.weight(1f).fillMaxWidth().underBar(scroll, barStays, palette.line).verticalScroll(scroll).testTag("card-scroll")
-                .onPlaced { content[0] = it }) {
+                .onPlaced { content[0] = it }.measuresAgain(scrollMeasuresAgain)) {
                 if (!barStays) bar()
                 Column(Modifier.fillMaxWidth().tapPutsKeyboardDown(keyboardNow, keyboardDown)
                     .padding(start = PhoneTheme.space4, end = PhoneTheme.space4, bottom = PhoneTheme.space2)) {
@@ -1313,8 +1314,7 @@ internal fun CardPage(
                 if (!keepsBody) Box(placesBody.fillMaxWidth().height(maxOf(bodyHeight, bodyPlace)).testTag("card-body-held"))
                 else if (stopped) CardStopped(saved = reading["of"].numeric != null, enabled = !busy) { reading = null; retries += 1 }
                 // The key wraps the Box holding the body and the note editor, so a body drawn again replaces the whole Box in the
-                // column. A Box that stayed while its keyed body left it crashed Compose's next placement ("LayoutNode should be
-                // attached to an owner") as a card drew its body again.
+                // card's scroll, the layout that measures again once the body is released (`MeasuresAgain`).
                 else if (CardBody.supported) key(bodyKey) { Box(placesBody.fillMaxWidth().heightIn(min = bodyPlace)
                     .then(if (height > 0) Modifier.testTag("card-body-laid-out") else Modifier)) { AndroidView(
                     modifier = Modifier.fillMaxWidth().height(bodyHeight).padding(horizontal = PhoneTheme.space4)
@@ -1381,6 +1381,7 @@ internal fun CardPage(
                         drawnBody.compareAndSet(body, null)
                         if (keeper?.park(card.id, bodyKey, body, wanted = keeps) != true) { body.detach?.invoke(); body.close() }
                         bodyFocused(null)
+                        scrollMeasuresAgain.now()
                     },
                 )
                     // The note editor sits inside the card under the part it notes, as wide as the card's field (INF-3746).
