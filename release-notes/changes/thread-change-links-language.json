@@ -9,7 +9,7 @@
       "picture": {
         "dark": "thread-change-links-language-dark.webp",
         "light": "thread-change-links-language-light.webp",
-        "alt": "A card's thread in German: a saved line reads überarbeitet: and the card's title, and the newest revision's links read Titel, Änderung 1 and Schaltflächen."
+        "alt": "A card's thread in German: a line saved before reads überarbeitet: Earlier project checks, a revision's links read Titel, Änderung 1 and Schaltflächen, and a later revision's link keeps its heading, Checks, as written."
       },
       "noDocsSite": "The docs site's cards page says a thread notes each revision but does not name the change links' words, so no page changes.",
       "provenance": {
