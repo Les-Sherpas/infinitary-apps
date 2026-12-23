@@ -12,6 +12,8 @@ import { openRecovery, type RecoveryFiles } from "@core/secrets/recoveryArchive"
 import { SecretsSettings } from "@core/secrets/settings";
 import { CARD_FILE_PIECE_BYTES } from "@shared/cardFiles";
 import type { Card } from "@shared/cards";
+import { HOME } from "@shared/deviceNames";
+import * as m from "@shared/i18n/messages.generated";
 import {
   type RecoveryAnswer,
   type RecoveryAsk,
@@ -394,11 +396,17 @@ it("refuses a usable reset and never recovers from pairing alone after a cold st
   f.custody.slots.delete("root");
   const cold = f.reopen();
   for (const kind of ["restore-recovery", "start-over"] as const) {
+    let asks = 0;
     const result = await f.fromAir(() =>
       cold.action({ kind }, async () => {
-        throw new Error("No request may reach this window");
+        asks++;
+        return { step: "refused" };
       }),
     );
+    expect(asks, kind).toBe(0);
+    // An inner refusal also leaves custody unchanged. Only the controller's
+    // enrollment check rejects the action before it enters recovery.
+    expect(result.message, kind).toBe(m.settingsSecretsOnlyThere({ mac: HOME.the }));
     expect(result.availability).toBe("lost");
     expect(result.devices).toEqual([]);
     expect(f.custody.slots.has("root")).toBe(false);
