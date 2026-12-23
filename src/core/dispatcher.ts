@@ -60,6 +60,7 @@ import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import { answerBrowserFrames, pairedBrowserHandlers } from "./dispatcher/pairedBrowserHandlers";
 import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
@@ -204,8 +205,6 @@ const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first 
 /** Whether a window is in front or someone is at its computer, said by something that is not a window. */
 // i18n-exempt: an error for a caller that is not a window, never shown
 const WINDOW_ONLY = "Only a window says whether it is in front or someone is at its computer.";
-// i18n-exempt: a refusal only a hand-made call meets; a paired browser's own page names it
-const BROWSER_FRAMES_ONLY = "Only a paired browser draws the first mate's frames through its door.";
 // i18n-exempt: a refusal only a hand-made call meets; a window's own connection names it
 const CALL_WINDOW_ONLY = "Only a window holds a call: it plays the voice and hears the microphone.";
 
@@ -659,18 +658,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // Every build offers them on the Mac where Firstmate lives, + A phone
     // included (docs/devices.md, "Settings -> Devices").
     "inf:devices:shown": () => ({ shown: true }),
-    // Settings -> Devices' browsers (docs/browser-door.md).
-    "inf:browsers:list": () => services.pairedBrowsers.view(),
-    "inf:browsers:invite": () => services.pairedBrowsers.invite(),
-    "inf:browsers:stop": (handle) => {
-      services.pairedBrowsers.pairing.stop(handle);
-      return { ok: true as const };
-    },
-    "inf:browsers:remove": (id) => {
-      services.pairedBrowsers.pairing.remove(id);
-      return { ok: true as const };
-    },
-    "inf:browsers:tailscale-certificate": () => services.pairedBrowsers.fetchTailscaleCertificate(),
+    ...pairedBrowserHandlers(services),
     "inf:devices:stop": (linkId) => {
       services.devices.stop(linkId);
       return { ok: true as const };
@@ -1026,8 +1014,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:call:moved": refuse(CALL_WINDOW_ONLY),
     "inf:call:output": refuse(CALL_WINDOW_ONLY),
     "inf:call:end": refuse(CALL_WINDOW_ONLY),
-    "inf:browsers:frame-mount": refuse(BROWSER_FRAMES_ONLY),
-    "inf:browsers:frame-unmount": refuse(BROWSER_FRAMES_ONLY),
     ...localYesHandlers(services),
 
     "inf:update:check": () => services.updateChecker.checkNow(),
@@ -1611,33 +1597,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     return services.placed.answer(actor.deviceId, channel, request);
   };
 
-  /**
-   * A paired browser's frames, asked on its own connection: a window or
-   * device that is no paired browser is refused, and a browser's mounts go
-   * when its connection does.
-   */
-  const answerBrowserFrames = async (
-    channel: "inf:browsers:frame-mount" | "inf:browsers:frame-unmount",
-    rawArgs: unknown,
-    viewer: BrowserViewer,
-  ): Promise<unknown> => {
-    const browserId = viewer.browser;
-    const frames = browserId ? services.pairedBrowsers.framesFor(browserId) : null;
-    if (!browserId || !frames) throw new Error(BROWSER_FRAMES_ONLY);
-    if (channel === "inf:browsers:frame-unmount") {
-      const [mountId] = parseInvokeRequest("inf:browsers:frame-unmount", rawArgs);
-      frames.unmount(browserId, mountId);
-      return { ok: true };
-    }
-    const [request] = parseInvokeRequest("inf:browsers:frame-mount", rawArgs);
-    const answer = await frames.mount(browserId, request);
-    if ("mountId" in answer) {
-      const { mountId } = answer;
-      viewer.onGone(() => frames.unmount(browserId, mountId));
-    }
-    return answer;
-  };
-
   // A view's watch of a task's browser (docs/task-browser.md, "The view"):
   // the captain's alone, wherever they sit, and its pictures go back to the
   // window or connection that asked.
@@ -1647,7 +1606,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     viewer: BrowserViewer,
   ): Promise<unknown> => {
     if (channel === "inf:browsers:frame-mount" || channel === "inf:browsers:frame-unmount")
-      return answerBrowserFrames(channel, rawArgs, viewer);
+      return answerBrowserFrames(services, channel, rawArgs, viewer);
     if (channel === "inf:browser:watch") {
       const [taskId] = parseInvokeRequest("inf:browser:watch", rawArgs);
       return browserViews.watch(viewer, taskId);
