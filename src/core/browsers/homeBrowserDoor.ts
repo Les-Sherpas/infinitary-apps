@@ -40,8 +40,8 @@ export type ServingDoor = { reconcile(): Promise<void>; serves(address: string):
 export type HomeBrowserDoorOptions = {
   /** `userData/browsers`: the list, and the Tailscale certificate the door serves. */
   dir: string;
-  /** The Tailscale app's command on this computer, or null where none is installed. */
-  tailscaleCommand: string | null;
+  /** The Tailscale app's command on this computer, or null where none is installed, looked for off the main thread. */
+  tailscaleCommand: Promise<string | null>;
   /** Whether the organization's policy allows other computers' windows, which a browser is, here or over Tailscale. */
   allows: () => boolean;
   emit: (view: BrowsersView) => void;
@@ -172,12 +172,13 @@ export class HomeBrowserDoor {
   /** The captain's press after the public-logs notice: asks Tailscale for this computer's certificate. */
   async fetchTailscaleCertificate(): Promise<BrowsersView> {
     const reading = this.reading;
-    const command = this.options.tailscaleCommand;
-    if (reading.state !== "ready" || !command || this.fetching) return this.view();
+    if (reading.state !== "ready" || this.fetching) return this.view();
     this.fetching = true;
     this.failed = false;
     this.changed();
     try {
+      const command = await this.options.tailscaleCommand;
+      if (!command) throw new Error("the Tailscale app is not installed");
       this.certificate = await fetchCertificate(command, reading.name, this.options.dir);
     } catch (error) {
       this.failed = true;
@@ -215,12 +216,12 @@ export class HomeBrowserDoor {
     // Only while the door may listen: a computer with no browser paired and no
     // link open never runs the Tailscale app's command line.
     this.reading = this.pairing.any()
-      ? await readTailscaleApp(this.options.tailscaleCommand)
+      ? await readTailscaleApp(await this.options.tailscaleCommand)
       : { state: "none" };
     const reading = this.reading;
     if (reading.state === "ready") {
       if (this.certificate?.name !== reading.name)
-        this.certificate = keptCertificate(this.options.dir, reading.name, this.now());
+        this.certificate = await keptCertificate(this.options.dir, reading.name, this.now());
       if (this.certificate && certificateDue(this.certificate, this.now()) && !this.fetching)
         void this.fetchTailscaleCertificate();
     }

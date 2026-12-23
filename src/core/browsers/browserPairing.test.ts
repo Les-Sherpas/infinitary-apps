@@ -64,22 +64,24 @@ describe("browser pairing", () => {
     pairing.close();
   });
 
-  it("keeps a paired browser across a restart, in a file only its owner reads", () => {
+  it("keeps a paired browser across a restart, in a file only its owner reads", async () => {
     const dir = scratchDir("browser-pairing-");
     const key = publicKey();
     const pairing = new BrowserPairing({ dir });
     const claim = pairing.claim({ code: pairing.invite().code, publicKey: key, name: "Safari" });
     if (!claim.ok) throw new Error(claim.refused);
+    await pairing.saved();
     pairing.close();
 
     const again = new BrowserPairing({ dir });
+    await again.loaded;
     expect(again.keyOf(claim.browserId)).toBe(key);
     if (process.platform !== "win32")
       expect(statSync(join(dir, "browsers.json")).mode & 0o077).toBe(0);
     again.close();
   });
 
-  it("takes a removed browser's key off before any listener hears, and keeps it off", () => {
+  it("takes a removed browser's key off before any listener hears, and keeps it off", async () => {
     const dir = scratchDir("browser-pairing-");
     const pairing = new BrowserPairing({ dir });
     const claim = pairing.claim({
@@ -95,7 +97,10 @@ describe("browser pairing", () => {
     pairing.subscribe(() => heard.push(pairing.keyOf(claim.browserId)));
     expect(pairing.remove(claim.browserId)).toBe(true);
     expect(heard).toEqual([undefined]);
+    await pairing.saved();
     pairing.close();
-    expect(new BrowserPairing({ dir }).holds(claim.browserId)).toBe(false);
+    const again = new BrowserPairing({ dir });
+    await again.loaded;
+    expect(again.holds(claim.browserId)).toBe(false);
   });
 });

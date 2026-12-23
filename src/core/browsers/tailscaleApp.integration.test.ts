@@ -112,13 +112,13 @@ describe.skipIf(process.platform === "win32")("the Tailscale app's reading", () 
     });
   });
 
-  it("lets an unpackaged run name its stand-in, or no app", () => {
-    expect(tailscaleAppCommand(false, { INFINITARY_TAILSCALE_APP_BIN: "none" })).toBeNull();
-    expect(tailscaleAppCommand(false, { INFINITARY_TAILSCALE_APP_BIN: "/opt/stand-in" })).toBe(
-      "/opt/stand-in",
-    );
+  it("lets an unpackaged run name its stand-in, or no app", async () => {
+    expect(await tailscaleAppCommand(false, { INFINITARY_TAILSCALE_APP_BIN: "none" })).toBeNull();
     expect(
-      tailscaleAppCommand(true, { INFINITARY_TAILSCALE_APP_BIN: "none" }, "freebsd"),
+      await tailscaleAppCommand(false, { INFINITARY_TAILSCALE_APP_BIN: "/opt/stand-in" }),
+    ).toBe("/opt/stand-in");
+    expect(
+      await tailscaleAppCommand(true, { INFINITARY_TAILSCALE_APP_BIN: "none" }, "freebsd"),
     ).toBeNull();
   });
 
@@ -133,9 +133,9 @@ describe.skipIf(process.platform === "win32")("the Tailscale app's reading", () 
     expect(certificate.cert).toBe(readFileSync(join(made, "cert.pem"), "utf8"));
     expect(certificate.key).toBe(readFileSync(join(made, "key.pem"), "utf8"));
     expect(statSync(join(kept, "tailscale-key.pem")).mode & 0o077).toBe(0);
-    expect(keptCertificate(kept, NAME)?.validTo).toBe(certificate.validTo);
-    expect(keptCertificate(kept, "other.tail4f2a9c.ts.net")).toBeNull();
-    expect(keptCertificate(kept, NAME, certificate.validTo)).toBeNull();
+    expect((await keptCertificate(kept, NAME))?.validTo).toBe(certificate.validTo);
+    expect(await keptCertificate(kept, "other.tail4f2a9c.ts.net")).toBeNull();
+    expect(await keptCertificate(kept, NAME, certificate.validTo)).toBeNull();
   });
 });
 
@@ -161,7 +161,7 @@ describe.skipIf(process.platform === "win32")("the browser door at the Tailscale
   function door(command: string, dir: string) {
     const home = new HomeBrowserDoor({
       dir,
-      tailscaleCommand: command,
+      tailscaleCommand: Promise.resolve(command),
       allows: () => true,
       emit: () => {},
       port: 47_624,

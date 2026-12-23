@@ -1,5 +1,5 @@
 import { constants as cryptoConstants } from "node:crypto";
-import { readFileSync, statSync } from "node:fs";
+import { readFile, stat } from "node:fs/promises";
 import {
   createServer as createHttpServer,
   type IncomingMessage,
@@ -194,7 +194,7 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
     });
 
   /** A file of the window's build, never one outside its folder. */
-  const fileIn = (folder: string, path: string): Buffer | null => {
+  const fileIn = async (folder: string, path: string): Promise<Buffer | null> => {
     let decoded: string;
     try {
       decoded = decodeURIComponent(path);
@@ -205,29 +205,28 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
     const at = normalize(join(folder, decoded));
     if (!at.startsWith(folder.endsWith(sep) ? folder : `${folder}${sep}`)) return null;
     try {
-      if (!statSync(at).isFile()) return null;
-      return readFileSync(at);
+      if (!(await stat(at)).isFile()) return null;
+      return await readFile(at);
     } catch {
       return null;
     }
   };
 
-  const page = (response: ServerResponse, own: DoorOrigin) => {
+  const page = async (response: ServerResponse, own: DoorOrigin) => {
     const files = options.files();
     if (!files) return send(response, 503, "");
-    if (!entry || entry.renderer !== files.renderer) {
+    let read = entry?.renderer === files.renderer ? entry.read : null;
+    if (!read) {
       try {
-        entry = {
-          renderer: files.renderer,
-          read: pageEntryOf(readFileSync(join(files.renderer, "index.html"), "utf8")),
-        };
+        read = pageEntryOf(await readFile(join(files.renderer, "index.html"), "utf8"));
+        entry = { renderer: files.renderer, read };
       } catch (error) {
         // i18n-exempt: the home's log line, which only a developer reads
         onProblem(`the window's page could not be read: ${(error as Error).message}`);
         return send(response, 503, "");
       }
     }
-    const made = browserPage(entry.read, own.origin, options.facts());
+    const made = browserPage(read, own.origin, options.facts());
     send(response, 200, made.html, {
       // i18n-exempt: HTTP header values and status lines, which no person reads
       "Content-Type": "text/html; charset=utf-8",
@@ -329,17 +328,23 @@ export function startBrowserDoor(options: BrowserDoorOptions): BrowserDoor {
     if (path === CONNECTION_PATH) return send(response, 426, "");
     if (asked.method !== "GET" && asked.method !== "HEAD") return send(response, 405, "");
     if (path === "/" || path === "/index.html" || path === BROWSER_LINK_PATH)
-      return page(response, own);
+      return void page(response, own).catch((error: unknown) => {
+        // i18n-exempt: the home's log line, which only a developer reads
+        onProblem(`the window's page could not be answered: ${(error as Error).message}`);
+        if (!response.headersSent) send(response, 500, "");
+      });
     const files = options.files();
-    const bytes = !files
-      ? null
+    const reading = !files
+      ? Promise.resolve(null)
       : path.startsWith("/web/")
         ? fileIn(files.web, path.slice("/web/".length))
         : fileIn(files.renderer, path.slice(1));
-    if (!bytes) return send(response, 404, "");
-    send(response, 200, asked.method === "HEAD" ? "" : bytes, {
-      "Content-Type": TYPES[extname(path).toLowerCase()] ?? "application/octet-stream",
-      "Cache-Control": "no-cache",
+    void reading.then((bytes) => {
+      if (!bytes) return send(response, 404, "");
+      send(response, 200, asked.method === "HEAD" ? "" : bytes, {
+        "Content-Type": TYPES[extname(path).toLowerCase()] ?? "application/octet-stream",
+        "Cache-Control": "no-cache",
+      });
     });
   };
 

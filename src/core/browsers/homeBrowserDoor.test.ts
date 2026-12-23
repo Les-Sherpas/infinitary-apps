@@ -14,10 +14,10 @@ function publicKey(): string {
 }
 
 describe("HomeBrowserDoor frames", () => {
-  it("serves frames to a paired browser alone, and forgets them once it is removed", () => {
+  it("serves frames to a paired browser alone, and forgets them once it is removed", async () => {
     const home = new HomeBrowserDoor({
       dir: join(scratchDir("home-browser-frames-"), "browsers"),
-      tailscaleCommand: null,
+      tailscaleCommand: Promise.resolve(null),
       allows: () => true,
       emit: () => {},
       onProblem: () => {},
@@ -41,6 +41,7 @@ describe("HomeBrowserDoor frames", () => {
       expect(forgotten).toEqual([claim.browserId]);
       expect(home.framesFor(claim.browserId)).toBeNull();
     } finally {
+      await home.pairing.saved();
       home.close();
     }
   });

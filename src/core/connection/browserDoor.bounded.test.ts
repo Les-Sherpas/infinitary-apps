@@ -59,7 +59,7 @@ const SIGNERS = [
 ] as const;
 
 describe("the browser door's admission rule, every case up to the bound", () => {
-  it("lets a browser in exactly when its key is paired now, its Origin is the door's own and it signs that origin's fresh challenge", () => {
+  it("lets a browser in exactly when its key is paired now, its Origin is the door's own and it signs that origin's fresh challenge", async () => {
     const dir = scratchDir("browser-admission-");
     let now = 1_800_000_000_000;
     const pairing = new BrowserPairing({ dir, now: () => now });
@@ -202,6 +202,7 @@ describe("the browser door's admission rule, every case up to the bound", () => 
     expect(cases).toBe(5 * 5 * 2 * 6 * 4 * 5);
     // Each door's own origin, with everything else right: the loopback and the tailnet name.
     expect(admitted).toBe(2);
+    await pairing.saved();
     pairing.close();
   });
 });

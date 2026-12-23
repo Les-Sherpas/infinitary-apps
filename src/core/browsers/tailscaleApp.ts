@@ -1,13 +1,14 @@
 import { execFile } from "node:child_process";
 import { X509Certificate } from "node:crypto";
-import { accessSync, constants, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { constants } from "node:fs";
+import { access, mkdir, readFile } from "node:fs/promises";
 import { isIP } from "node:net";
 import { join, resolve } from "node:path";
 import { settingFrom } from "@shared/envSettings";
 import { z } from "zod";
-import { writePrivate } from "../devices/identity";
 import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
+import { writePrivateFile } from "../secrets/custody";
 
 /**
  * The Tailscale app on this computer, as the browser door reads it
@@ -37,17 +38,16 @@ const COMMAND_PLACES: Record<string, readonly string[]> = {
  * unpackaged run reads `INFINITARY_TAILSCALE_APP_BIN` instead (`none` for no
  * app), so no test reads the Tailscale app of the computer it runs on.
  */
-export function tailscaleAppCommand(
+export async function tailscaleAppCommand(
   packaged: boolean,
   env: NodeJS.ProcessEnv = process.env,
   platform: string = hostPlatform(),
-): string | null {
+): Promise<string | null> {
   const standIn = packaged ? undefined : settingFrom(env, "TAILSCALE_APP_BIN")?.trim();
   if (standIn !== undefined && standIn !== "") return standIn === "none" ? null : resolve(standIn);
   for (const place of COMMAND_PLACES[platform] ?? []) {
     try {
-      if (platform !== "win32") accessSync(place, constants.X_OK);
-      else if (!existsSync(place)) continue;
+      await access(place, platform === "win32" ? constants.F_OK : constants.X_OK);
       return place;
     } catch {
       // Not here; the next place.
@@ -127,14 +127,14 @@ const CERT_FILE = "tailscale-cert.pem";
 const KEY_FILE = "tailscale-key.pem";
 
 /** The certificate kept in `dir` for `name`, or null when there is none for it or it has run out. */
-export function keptCertificate(
+export async function keptCertificate(
   dir: string,
   name: string,
   now = Date.now(),
-): DoorCertificate | null {
+): Promise<DoorCertificate | null> {
   try {
-    const cert = readFileSync(join(dir, CERT_FILE), "utf8");
-    const key = readFileSync(join(dir, KEY_FILE), "utf8");
+    const cert = await readFile(join(dir, CERT_FILE), "utf8");
+    const key = await readFile(join(dir, KEY_FILE), "utf8");
     const read = new X509Certificate(cert);
     const validTo = Date.parse(read.validTo);
     if (!read.checkHost(name) || !(validTo > now)) return null;
@@ -171,11 +171,11 @@ export async function fetchCertificate(
   const key = blocks.filter((block) => /PRIVATE KEY-----/.test(block)).join("");
   const cert = blocks.filter((block) => block.startsWith("-----BEGIN CERTIFICATE-----")).join("");
   if (!key || !cert) throw new Error("Tailscale answered no certificate.");
-  mkdirSync(dir, { recursive: true, mode: 0o700 });
-  writePrivate(join(dir, CERT_FILE), cert);
+  await mkdir(dir, { recursive: true, mode: 0o700 });
+  await writePrivateFile(join(dir, CERT_FILE), cert);
   // The key lands last, as the device door's own does: a key always has its certificate.
-  writePrivate(join(dir, KEY_FILE), key);
-  const kept = keptCertificate(dir, name);
+  await writePrivateFile(join(dir, KEY_FILE), key);
+  const kept = await keptCertificate(dir, name);
   if (!kept) throw new Error(`Tailscale's certificate does not name ${name}.`);
   return kept;
 }

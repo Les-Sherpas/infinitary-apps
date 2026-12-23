@@ -289,7 +289,7 @@ describe("the browser door", () => {
     const root = scratchDir("browser-door-held-");
     const home = new HomeBrowserDoor({
       dir: join(root, "browsers"),
-      tailscaleCommand: null,
+      tailscaleCommand: Promise.resolve(null),
       allows: () => true,
       emit: () => {},
       port,

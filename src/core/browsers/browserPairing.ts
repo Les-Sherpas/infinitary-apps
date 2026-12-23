@@ -1,5 +1,5 @@
 import { createHash, createPublicKey, randomBytes, randomUUID } from "node:crypto";
-import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { chmod, copyFile, mkdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import {
   type BrowserId,
@@ -9,7 +9,7 @@ import {
   browserPublicKeySchema,
 } from "@shared/browsers";
 import { z } from "zod";
-import { writePrivate } from "../devices/identity";
+import { writePrivateFile } from "../secrets/custody";
 
 /** How long a link + A browser made stays open, as a device's does (docs/devices.md, "The link"). */
 export const BROWSER_LINK_MS = 10 * 60_000;
@@ -71,29 +71,53 @@ export class BrowserPairing {
   private readonly links = new Map<string, Link>();
   private readonly listeners = new Set<() => void>();
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
+  private readonly onProblem: ((text: string) => void) | undefined;
+  /** The saved list's writes, one after another in the order they were asked. */
+  private writing: Promise<void>;
+  /** The saved list, read once off the main thread; its listeners hear when it is in. */
+  readonly loaded: Promise<void>;
 
   constructor(options: { dir: string; now?: () => number; onProblem?: (text: string) => void }) {
     this.dir = options.dir;
     this.now = options.now ?? Date.now;
+    this.onProblem = options.onProblem;
     this.browsers = [];
+    this.loaded = this.load();
+    // A write waits for the read, so a pairing made before it is in never saves over the list.
+    this.writing = this.loaded;
+  }
+
+  private async load(): Promise<void> {
     const path = join(this.dir, BROWSERS_FILE);
-    if (existsSync(path)) {
+    let text: string;
+    try {
+      text = await readFile(path, "utf8");
+    } catch {
+      return;
+    }
+    try {
+      const saved = savedFileSchema.parse(JSON.parse(text)).browsers;
+      const ids = new Set(saved.map((browser) => browser.id));
+      this.browsers = [...saved, ...this.browsers.filter((browser) => !ids.has(browser.id))];
+      this.tell();
+    } catch (error) {
+      // An unreadable list pairs nothing: every browser pairs again, and none
+      // is let in on a guess. A copy stays beside it for a person to look at,
+      // since the next pairing or removal saves over the list itself.
+      // i18n-exempt: the home's log line, which only a developer reads
+      this.onProblem?.(`the browsers list could not be read: ${(error as Error).message}`);
       try {
-        this.browsers = savedFileSchema.parse(JSON.parse(readFileSync(path, "utf8"))).browsers;
-      } catch (error) {
-        // An unreadable list pairs nothing: every browser pairs again, and none
-        // is let in on a guess. A copy stays beside it for a person to look at,
-        // since the next pairing or removal saves over the list itself.
+        await copyFile(path, `${path}.unreadable`);
+      } catch (copying) {
         // i18n-exempt: the home's log line, which only a developer reads
-        options.onProblem?.(`the browsers list could not be read: ${(error as Error).message}`);
-        try {
-          copyFileSync(path, `${path}.unreadable`);
-        } catch (copying) {
-          // i18n-exempt: the home's log line, which only a developer reads
-          options.onProblem?.(`its copy could not be kept: ${(copying as Error).message}`);
-        }
+        this.onProblem?.(`its copy could not be kept: ${(copying as Error).message}`);
       }
     }
+  }
+
+  /** Once every write asked so far is on disk. */
+  saved(): Promise<void> {
+    return this.writing;
   }
 
   /** Each paired browser, oldest first. */
@@ -193,16 +217,24 @@ export class BrowserPairing {
     this.links.clear();
   }
 
+  /** The list changes at once, so the door and the connection read it in the same call; its file follows. */
   private save(browsers: SavedBrowser[]): void {
-    mkdirSync(this.dir, { recursive: true, mode: 0o700 });
-    chmodSync(this.dir, 0o700);
-    if (browsers.length === 0) rmSync(join(this.dir, BROWSERS_FILE), { force: true });
-    else
-      writePrivate(
-        join(this.dir, BROWSERS_FILE),
-        `${JSON.stringify(savedFileSchema.parse({ version: 1, browsers }), null, 2)}\n`,
-      );
+    savedFileSchema.parse({ version: 1, browsers });
     this.browsers = browsers;
+    this.writing = this.writing.then(async () => {
+      // The list as it stands when its turn comes, which holds the saved one once it is read.
+      const now = this.browsers;
+      const text = `${JSON.stringify({ version: 1, browsers: now }, null, 2)}\n`;
+      try {
+        await mkdir(this.dir, { recursive: true, mode: 0o700 });
+        await chmod(this.dir, 0o700);
+        if (now.length === 0) await rm(join(this.dir, BROWSERS_FILE), { force: true });
+        else await writePrivateFile(join(this.dir, BROWSERS_FILE), text);
+      } catch (error) {
+        // i18n-exempt: the home's log line, which only a developer reads
+        this.onProblem?.(`the browsers list could not be saved: ${(error as Error).message}`);
+      }
+    });
   }
 
   private tell(): void {
