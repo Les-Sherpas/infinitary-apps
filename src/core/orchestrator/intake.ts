@@ -515,7 +515,7 @@ export class TaskIntake {
       input.merging === "unsaid" && boundRepoId !== null
         ? effectiveTaskPolicies(
             { kind: "work", status: "open", shape },
-            this.options.tasks.repoOf(boundRepoId),
+            this.options.repos.get(boundRepoId),
           )?.autonomy
         : undefined;
     if (
