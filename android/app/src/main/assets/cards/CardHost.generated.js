@@ -69645,7 +69645,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `انتهت صلاحية هذا الرابط. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
       case "cs":
-        return `Platnost tohoto odkazu vypršela. Vytvořte nový pomocí + Prohlížeč v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
+        return `Platnost tohoto odkazu vypršela. Vytvořte nový pomocí „+ Prohlížeč“ v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
       case "de":
         return `Dieser Link ist abgelaufen. Erstelle auf dem Computer deines ersten Offiziers mit + Einen Browser in Einstellungen → Geräte einen neuen.`;
       case "es":
@@ -69715,7 +69715,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `هذا المتصفح غير مقترن بنائب القبطان. افتح رابطًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
       case "cs":
-        return `Tento prohlížeč není spárovaný s vaším prvním důstojníkem. Otevřete odkaz z + Prohlížeč v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
+        return `Tento prohlížeč není spárovaný s vaším prvním důstojníkem. Otevřete odkaz z „+ Prohlížeč“ v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
       case "de":
         return `Dieser Browser ist nicht mit deinem ersten Offizier gekoppelt. Öffne auf dem Computer deines ersten Offiziers einen Link aus + Einen Browser in Einstellungen → Geräte.`;
       case "es":
@@ -69785,7 +69785,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `أُزيل هذا المتصفح من نائب القبطان. أقرنه مجددًا من + متصفح في الإعدادات ← الأجهزة.`;
       case "cs":
-        return `Tento prohlížeč byl od vašeho prvního důstojníka odebrán. Spárujte ho znovu pomocí + Prohlížeč v Nastavení → Zařízení.`;
+        return `Tento prohlížeč byl od vašeho prvního důstojníka odebrán. Spárujte ho znovu pomocí „+ Prohlížeč“ v Nastavení → Zařízení.`;
       case "de":
         return `Dieser Browser wurde von deinem ersten Offizier entfernt. Kopple ihn erneut mit + Einen Browser in Einstellungen → Geräte.`;
       case "es":
@@ -69820,7 +69820,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `لم يُنشئ نائب القبطان هذا الرابط. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة.`;
       case "cs":
-        return `Tento odkaz nevytvořil váš první důstojník. Vytvořte nový pomocí + Prohlížeč v Nastavení → Zařízení.`;
+        return `Tento odkaz nevytvořil váš první důstojník. Vytvořte nový pomocí „+ Prohlížeč“ v Nastavení → Zařízení.`;
       case "de":
         return `Dieser Link stammt nicht von deinem ersten Offizier. Erstelle einen neuen mit + Einen Browser in Einstellungen → Geräte.`;
       case "es":
@@ -69855,7 +69855,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `استُخدم هذا الرابط من قبل. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
       case "cs":
-        return `Tento odkaz už byl použit. Vytvořte nový pomocí + Prohlížeč v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
+        return `Tento odkaz už byl použit. Vytvořte nový pomocí „+ Prohlížeč“ v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
       case "de":
         return `Dieser Link wurde schon verwendet. Erstelle auf dem Computer deines ersten Offiziers mit + Einen Browser in Einstellungen → Geräte einen neuen.`;
       case "es":
