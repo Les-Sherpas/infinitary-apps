@@ -268,8 +268,11 @@ function builderMove(body: string, marker: string): ScenarioAnswer {
       : { text: "The issue write waits for review of the fix." };
   }
   // The proof handoff before the captain answered: ask on its own card, then,
-  // while the card waits, change something with a check-back, so the report
-  // goes to no reviewer. A later handoff asks nothing new.
+  // while the card waits, change something and report with a check-back, so
+  // the change goes to no reviewer before the captain's click and the first
+  // send meets an unreviewed version. The check-back rides a report of its
+  // own: a plan record is facts, and the turn's closing words would hand the
+  // fix to review instead, racing the click. A later handoff asks nothing new.
   if (proof && !clicked && (step > 0 || !calledTool(body, "emit_card"))) {
     const keep = marker === KEEP_MARKER;
     const steps: ScriptedCall[] = [
@@ -297,23 +300,18 @@ function builderMove(body: string, marker: string): ScenarioAnswer {
           ];
       const why = keep ? "The replay's bar is exactly one label." : "The issue also needs triage.";
       return {
+        calls: [plan(reworded, 1, why)],
+      };
+    }
+    if (step === steps.length + 1)
+      return {
         calls: [
           {
             name: "report",
-            args: {
-              text: "Reworded a check while the issue card waits.",
-              validation: {
-                kind: "plan",
-                previousRevision: 1,
-                reason: why,
-                scenarios: reworded,
-              },
-              check_back: WAITING,
-            },
+            args: { text: "Reworded a check while the issue card waits.", check_back: WAITING },
           },
         ],
       };
-    }
     return { text: "The issue card waits for the captain." };
   }
   return { text: "" };
