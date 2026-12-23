@@ -322,14 +322,12 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
       index.empty();
       const before = mainWrites();
       let cancel = () => {};
-      await new Promise<void>((resolve) => {
+      await new Promise<void>((resolve, reject) => {
         cancel = scheduleTaskSearchIndex(index, {
           idleMs: 60_000,
-          step: async () => {
-            const more = await w.reader.indexStep();
-            if (!more) resolve();
-            return more;
-          },
+          step: () => w.reader.indexStep(),
+          log: (line) =>
+            line.includes("took in every task") ? resolve() : reject(new Error(line)),
         });
       });
       cancel();
