@@ -550,6 +550,7 @@ it("words a revised card's thread line in the window's language, its English sav
   expect(line(inLanguage("de", () => wordedActivity(record)))).toEqual([
     ["Titel und Auswahl geändert", "Titel und Auswahl geändert"],
   ]);
+  world.cards.dispose();
   world.db.close();
 });
 
