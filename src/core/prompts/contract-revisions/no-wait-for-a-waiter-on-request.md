@@ -21,5 +21,5 @@ Both sentences are served only in guides read on demand, the delivery guide and 
 1. Plans guide, altered.
    - Before: "An explicit hold remains a hold: resolve its concrete prerequisite, record link_tasks blocks from it to the successor in this turn, and keep the successor on request."
    - After: "A hold the captain stated remains a hold: resolve its concrete prerequisite, record link_tasks blocks from it to the successor in this turn, and keep the successor on request."
-   - Marked: kept, narrowed to a hold the captain stated.
+   - Marked: dropped, quoting the cut words "An explicit hold", replaced by "A hold the captain stated": a hold that only a report or another task states, such as "the fix waits", is no longer a hold the first mate records.
 2. Delivery guide, added after "If only part would, split it or fold the waiter into it."; no sentence removed.
