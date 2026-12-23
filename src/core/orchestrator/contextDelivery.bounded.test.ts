@@ -193,10 +193,9 @@ describe("context delivery across reopens (INF-16813 part 2)", () => {
     delivery.expect("first");
     delivery.read(createHash("sha256").update("first").digest("hex"));
     delivery.attach("claude:7a1f03c2");
-    expect(delivery.render(sections(FACTS[1] as Facts))).toMatchObject({
-      complete: false,
-      payload: {},
-    });
+    const reopened = delivery.render(sections(FACTS[1] as Facts));
+    expect(reopened.complete).toBe(false);
+    expect(reopened.payload).toEqual({});
     delivery.attach("claude:0c55e2d9");
     expect(delivery.render(sections(FACTS[1] as Facts)).complete).toBe(true);
   });

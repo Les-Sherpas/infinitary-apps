@@ -880,6 +880,8 @@ describe("words from outside in saved conversations", () => {
     );
     w.append(liveTranscript, JSON.stringify({ type: "user", sessionId: liveSession }));
     const live = [liveFile, liveTranscript].map((file) => readFileSync(file, "utf8"));
+    // The seat holds its session open between turns, as the live first mate does.
+    w.holding.add(FIRSTMATE_READER);
 
     w.clock.now += 11 * DAY;
     await w.saved.sweep();
@@ -935,6 +937,34 @@ describe("words from outside in saved conversations", () => {
     expect(w.logged).toEqual([
       `[outside-data] ${FIRSTMATE_READER}: let go of its conversation to rewrite 1 of its files (1 due)`,
     ]);
+  });
+
+  it("leave every first mate file as it was when a turn opens the live conversation before the pass renames", async () => {
+    const w = await world();
+    const read = await w.service.call(
+      { kind: "firstmate" },
+      "Google",
+      "read_message",
+      { id: w.google.deliver(LENA) },
+      CALL_REASON,
+    );
+    const earlierFile = join(w.paths.firstmateSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
+    const liveFile = join(w.paths.firstmateSessionsDir, "2026-09-20T16-30-00-000Z_4e7a.jsonl");
+    w.append(earlierFile, w.piTurn("call-1", read.text));
+    w.append(liveFile, w.piTurn("call-2", read.text));
+    w.firstmate.sessionFile = liveFile;
+    const before = [earlierFile, liveFile].map((file) => readFileSync(file, "utf8"));
+    // A turn opens the conversation as the pass lets go of it, before any file is renamed.
+    w.lettingGo.push(() => {
+      w.holding.add(FIRSTMATE_READER);
+    });
+
+    w.clock.now += 31 * DAY;
+    await w.saved.sweep();
+
+    expect(w.released).toEqual([FIRSTMATE_READER]);
+    expect([earlierFile, liveFile].map((file) => readFileSync(file, "utf8"))).toEqual(before);
+    expect(w.reads.due(w.clock.now)).toContain(FIRSTMATE_READER);
   });
 
   // INF-14728: a busy first mate is visited again each minute, so the pass

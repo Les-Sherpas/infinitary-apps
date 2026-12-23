@@ -6,7 +6,7 @@ import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
-import { latestServedTurn, servedContext } from "./providerRequest";
+import { latestServedTurn, providerMessages, servedContext } from "./providerRequest";
 
 /**
  * INF-16813's approved plan, part 2: "Reopening the same conversation no
@@ -25,7 +25,7 @@ async function servedFor(
   page: Page,
   provider: MockProviderServer,
   words: string,
-): Promise<{ delivery: unknown; model: unknown }> {
+): Promise<{ delivery: unknown; model: unknown; history: string[] }> {
   const before = provider.requestBodies().length;
   await askFirstmate(page, words);
   const body = provider
@@ -40,6 +40,9 @@ async function servedFor(
   return {
     delivery: servedContext(body)?.delivery,
     model: (JSON.parse(body) as { model?: unknown }).model,
+    history: providerMessages(body)
+      .filter((message) => message.role === "user")
+      .map((message) => message.text),
   };
 }
 
@@ -55,12 +58,18 @@ test("the first mate's context carries only changes across a reopen of the same 
     });
     return JSON.stringify(config);
   };
-  const seen: { step: string; delivery: unknown; model: unknown }[] = [];
+  const seen: { step: string; delivery: unknown; model: unknown; userMessages: number }[] = [];
   const record = async (page: Page, step: string, words: string) => {
     const served = await servedFor(page, provider, words);
-    seen.push({ step, ...served });
+    seen.push({
+      step,
+      delivery: served.delivery,
+      model: served.model,
+      userMessages: served.history.length,
+    });
     return served;
   };
+  const firstWords = "hello, first mate";
   let launched: LaunchedApp | undefined;
   try {
     launched = await launchApp({ reuseMockProvider: provider, userDataDir, modelsJson });
@@ -69,7 +78,7 @@ test("the first mate's context carries only changes across a reopen of the same 
       ({ provider, id }) => window.infinitary.settings.setFirstmateModel({ provider, id }),
       { provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID },
     );
-    expect((await record(page, "first", "hello, first mate")).delivery).toBe(DELIVERY_COMPLETE);
+    expect((await record(page, "first", firstWords)).delivery).toBe(DELIVERY_COMPLETE);
     expect((await record(page, "second", "anything new?")).delivery).toBe(DELIVERY_CHANGES);
 
     await page.evaluate(
@@ -79,6 +88,11 @@ test("the first mate's context carries only changes across a reopen of the same 
     const reopened = await record(page, "after the reopen", "still with me after the switch?");
     expect(reopened.model).toBe(NEXT_MODEL);
     expect(reopened.delivery).toBe(DELIVERY_CHANGES);
+    // The changes rest on the conversation the session reopened: its first
+    // message, with the complete context it carried, is still in what the model reads.
+    const opening = reopened.history.find((text) => text.includes(firstWords));
+    expect(opening).toBeDefined();
+    expect(opening).toContain(DELIVERY_COMPLETE);
 
     await launched.close();
     launched = undefined;
