@@ -50,6 +50,13 @@ import Observation
     public var projectPills: PhoneProjectFocus.Pills { homeReadings.projectPills }
     /// Whether the bar offers Filter, apart from the pills' counts, which change far more often.
     public var projectFilterShown: Bool { homeReadings.projectFilterShown }
+    /// What the widget shows of this computer (`PhoneGlance.of`), stamped with no time or colors; nil before the board
+    /// is read. It changes only when the record would, so its reader draws again only then, not at every board push.
+    public var glance: PhoneGlance? {
+        guard var glance = homeReadings.glance else { return nil }
+        glance.computer = .init(pin: mac.pin, name: mac.name)
+        return glance
+    }
     public private(set) var lastTurn: PhoneLastTurn? {
         didSet { call.turned(from: oldValue, to: lastTurn) }
     }
@@ -738,7 +745,12 @@ import Observation
         if !show && ledger.intents.isEmpty { return }
         let before = ledger.intents.map(\.id)
         // A push the welcome replays can predate a change whose result was lost, so it settles only what it holds.
-        let contradicted = ledger.saw(snapshot, welcome: replayed ? Int.min : welcomes)
+        var settled = ledger
+        let contradicted = settled.saw(snapshot, welcome: replayed ? Int.min : welcomes)
+        // A write of the ledger tells every reader, even one that changes nothing, and Home's root reads it
+        // (`messageSending`), so a snapshot that settles nothing leaves it unwritten: written, every board push drew
+        // all of Home again (docs/ios.md, "Smooth while the crew works"). Settling only ever takes intents out.
+        if settled.intents.count != ledger.intents.count { ledger = settled }
         for intent in contradicted {
             restorers.removeValue(forKey: intent.id)?()
             say(PhoneError.unconfirmed.localizedDescription, at: intent)
