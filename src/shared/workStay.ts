@@ -56,11 +56,15 @@ export function staleStayWords(task: string, verdict: StaleVerdict): string {
 
 /** The typed refusal of an order, request, event or claim for a stay that is not current. */
 export class StaleStay extends Error {
-  constructor(
-    readonly task: string,
-    readonly verdict: StaleVerdict,
-  ) {
+  // Fields, not constructor parameter properties: plain Node's type stripping
+  // refuses those, and scripts run under it import this file.
+  readonly task: string;
+  readonly verdict: StaleVerdict;
+
+  constructor(task: string, verdict: StaleVerdict) {
     super(staleStayWords(task, verdict));
+    this.task = task;
+    this.verdict = verdict;
     this.name = "StaleStay";
   }
 }
