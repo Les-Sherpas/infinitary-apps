@@ -174,7 +174,7 @@ export function appCommandLines(
       verbs.map(({ entry }) => entry.verb),
     );
     const templates = verbs.map(({ entry, tool }) => {
-      const template = `  - \`${verbCallTemplate(def.command, entry.verb, tool.parameters as JsonSchema, entry.shows, entry.showsWhenNeeded, files)}\``;
+      const template = `  - \`${verbCallTemplate(def.command, entry.verb, tool.parameters as JsonSchema, entry.shows, entry.showsWhenNeeded, files, dropped)}\``;
       const under = [
         ...(entry.describedWhole ? [tool.description] : []),
         ...(entry.rulesUnder ?? []).flatMap((rule) => ruleSentence(tool, rule) ?? []),
