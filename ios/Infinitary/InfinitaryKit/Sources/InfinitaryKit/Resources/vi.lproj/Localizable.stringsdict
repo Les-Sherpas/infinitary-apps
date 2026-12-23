@@ -2999,6 +2999,20 @@
       <string>%1$ld nhãn phù hợp</string>
     </dict>
   </dict>
+  <key>settingsDecisionsModelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld mô hình quyết định</string>
+    </dict>
+  </dict>
   <key>settingsDevicesCarryAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

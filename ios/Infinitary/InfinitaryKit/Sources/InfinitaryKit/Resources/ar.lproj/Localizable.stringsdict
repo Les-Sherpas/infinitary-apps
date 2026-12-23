@@ -5139,6 +5139,30 @@
       <string>%1$ld وسم يناسب</string>
     </dict>
   </dict>
+  <key>settingsDecisionsModelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld نموذج قرارات</string>
+      <key>one</key>
+      <string>نموذج قرارات واحد</string>
+      <key>two</key>
+      <string>نموذجا قرارات</string>
+      <key>few</key>
+      <string>%1$ld نماذج قرارات</string>
+      <key>many</key>
+      <string>%1$ld نموذجًا للقرارات</string>
+      <key>other</key>
+      <string>%1$ld نموذج قرارات</string>
+    </dict>
+  </dict>
   <key>settingsDevicesCarryAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -84,9 +84,12 @@ export function ModelsSection({
   onRemoveDecisionKey,
   onSetDecisionUse,
   accountsKey,
+  decisionsError,
 }: {
   /** The accounts as they stand, whose change has Live voice read its list again. */
   accountsKey: string;
+  /** A refused decisions write's words, which the Decisions group draws beside its rows. */
+  decisionsError?: string | null;
   saving?: boolean;
   slots: ModelSlotsView | null;
   routing: RoutingSettings | null;
@@ -211,6 +214,19 @@ export function ModelsSection({
         style={{ padding: "0 18px 12px" }}
       >
         <p>{m.settingsModelsAutomaticChoice()}</p>
+        {/* The board is disabled while a write is out, so it says why (INF-10279). */}
+        <p
+          role="status"
+          data-models-saving=""
+          style={{
+            margin: 0,
+            fontFamily: "var(--font-mono)",
+            fontSize: "var(--text-xs)",
+            color: "var(--fg-2)",
+          }}
+        >
+          {saving ? m.settingsModelsSaving() : null}
+        </p>
         {dormant.length > 0 && (
           <div data-dormant-pins="">
             <p>{m.settingsModelsDormantPins()}</p>
@@ -254,6 +270,8 @@ export function ModelsSection({
             <DecisionsGroup
               decisions={decisions}
               slots={slots}
+              saving={saving}
+              error={decisionsError ?? null}
               onSetDecisions={onSetDecisions}
               onSetDecisionKey={onSetDecisionKey}
               onRemoveDecisionKey={onRemoveDecisionKey}

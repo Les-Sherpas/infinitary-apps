@@ -4283,6 +4283,26 @@
       <string>подходят %1$ld метки</string>
     </dict>
   </dict>
+  <key>settingsDecisionsModelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld модель решений</string>
+      <key>few</key>
+      <string>%1$ld модели решений</string>
+      <key>many</key>
+      <string>%1$ld моделей решений</string>
+      <key>other</key>
+      <string>%1$ld модели решений</string>
+    </dict>
+  </dict>
   <key>settingsDevicesCarryAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

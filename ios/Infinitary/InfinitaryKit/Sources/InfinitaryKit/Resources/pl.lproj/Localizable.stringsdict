@@ -4283,6 +4283,26 @@
       <string>pasuje %1$ld etykiety</string>
     </dict>
   </dict>
+  <key>settingsDecisionsModelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld model decyzji</string>
+      <key>few</key>
+      <string>%1$ld modele decyzji</string>
+      <key>many</key>
+      <string>%1$ld modeli decyzji</string>
+      <key>other</key>
+      <string>%1$ld modelu decyzji</string>
+    </dict>
+  </dict>
   <key>settingsDevicesCarryAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
