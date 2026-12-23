@@ -3310,6 +3310,7 @@
     <string name="mergeHeldOther">Another pull request became this task\'s current change after this card went up. Merge returns when this card shows it.</string>
     <string name="mergeHeldPushed">A newer version was pushed after this card went up. Merge returns when this card shows the newer version.</string>
     <string name="mergeHeldUnpushed">This task\'s branch has newer commits that were not pushed. Merge returns when the crewmate pushes them and shows this card again.</string>
+    <string name="mergeLocalConflict">Cannot merge: conflict with newer work in %1$s (%2$s). The crewmate is bringing the change up to date.</string>
     <string name="mergeReadingAllLow">A direction merges a change only when every risk is rated low.</string>
     <string name="mergeReadingAskAnyHigh">A direction leaves a change with any risk rated high to you.</string>
     <string name="mergeReadingAskHigh">A direction leaves a change rated high on %1$s to you.</string>

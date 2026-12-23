@@ -70,7 +70,7 @@ import type { ProjectFilter } from "./projectFilter";
 import { reviewedTaskOf } from "./reviewCard";
 import { reviewHistory } from "./reviewHistory";
 import { decliningAction, parseRunCardArg, rowOwnAnswers } from "./runCards";
-import { holdsMerge, type MergeBehind } from "./settleCardFacts";
+import { holdsMerge, localConflictFills, type MergeBehind } from "./settleCardFacts";
 import { type ChoiceSource, clickOnlyForVoice } from "./voiceClickOnly";
 import type { TypedWake } from "./wakes";
 
@@ -121,6 +121,7 @@ function throughFact(): { through?: MarkedThrough } {
  * redraws the card at once.
  */
 function mergeBehindRefusal(behind: MergeBehind | undefined): string {
+  if (behind?.conflict) return m.mergeLocalConflict(localConflictFills(behind.conflict));
   if (behind?.why === "earlier") return m.mergeRefusedEarlier();
   if (behind?.why === "unpushed") return m.mergeRefusedUnpushed();
   if (behind?.why === "committed") return m.mergeRefusedCommitted();

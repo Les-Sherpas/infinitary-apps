@@ -141,7 +141,8 @@ export type MergeBehind = {
    * `committed`: a local-only change's working copy is at a newer commit
    * than the card's version (#483), which no push ever names.
    */
-  why: "pushed" | "other" | "earlier" | "unpushed" | "committed" | "story";
+  why: "conflict" | "pushed" | "other" | "earlier" | "unpushed" | "committed" | "story";
+  conflict?: { into: string; files: string[] };
   /** The version the card showed. */
   shown?: string;
   /** The change's version now, when the record names one. */
@@ -157,23 +158,30 @@ export function holdsMerge(behind: MergeBehind | null | undefined): behind is Me
   return behind != null && behind.why !== "story";
 }
 
+export function localConflictFills(conflict: { into: string; files: string[] }) {
+  return { branch: conflict.into, files: conflict.files.join(", ") };
+}
+
 /** The held line itself, keeping the merges it took off. */
 export function heldLine(
-  why: "pushed" | "other" | "earlier" | "unpushed" | "committed",
+  why: Exclude<MergeBehind["why"], "story">,
   merges: Card["actions"],
+  conflict?: MergeBehind["conflict"],
 ): string {
   const kept = escapeCardText(JSON.stringify(merges));
-  const words = said(
-    why === "pushed"
-      ? "mergeHeldPushed"
-      : why === "earlier"
-        ? "mergeHeldEarlier"
-        : why === "unpushed"
-          ? "mergeHeldUnpushed"
-          : why === "committed"
-            ? "mergeHeldCommitted"
-            : "mergeHeldOther",
-  );
+  const words = conflict
+    ? said("mergeLocalConflict", localConflictFills(conflict))
+    : said(
+        why === "pushed"
+          ? "mergeHeldPushed"
+          : why === "earlier"
+            ? "mergeHeldEarlier"
+            : why === "unpushed"
+              ? "mergeHeldUnpushed"
+              : why === "committed"
+                ? "mergeHeldCommitted"
+                : "mergeHeldOther",
+      );
   return `<p class="inf-panel" ${MERGE_HELD_MARK}="${kept}">${saidMark(words, "strong")}</p>`;
 }
 
@@ -233,7 +241,9 @@ export function settleCardFacts(card: Card, read: SettleFactsReading): Card {
     // card held for unpushed commits says a newer version was pushed once
     // the push lands, never that the commits still need pushing.
     const why = behind.why === "story" ? "pushed" : behind.why;
-    const body = card.body.replace(HELD_LINE, () => heldLine(why, heldMerges(card.body) ?? []));
+    const body = card.body.replace(HELD_LINE, () =>
+      heldLine(why, heldMerges(card.body) ?? [], behind.conflict),
+    );
     if (body !== card.body) card = { ...card, body };
   } else if (holdsMerge(behind) && card.actions.some(merges)) {
     const taken = card.actions.filter(merges);
@@ -241,7 +251,7 @@ export function settleCardFacts(card: Card, read: SettleFactsReading): Card {
       ...card,
       body: line
         ? card.body
-        : `${heldLine(behind.why === "story" ? "pushed" : behind.why, taken)}${card.body}`,
+        : `${heldLine(behind.why === "story" ? "pushed" : behind.why, taken, behind.conflict)}${card.body}`,
       actions: card.actions.filter((action) => !merges(action) && action.passes !== "checks"),
     };
   }
