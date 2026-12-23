@@ -176,6 +176,12 @@ public struct PhoneCard: Decodable, Identifiable, Sendable {
     public var taskID: String? { value["taskId"].text }
     public var awaiting: String? { value["awaiting"].text }
     public var sentBackAt: Double? { value["sentBackAt"].numeric }
+    /// A crewmate's open card held for its close-out, a plan card away for its critique among them: off the stack, yet
+    /// the computer's bring forward (`ReadOnlySession.bringForward`) puts it on the stack now, as the Mac's
+    /// `CardRelease.shown` does.
+    public var comesForward: Bool {
+        author == "crewmate" && awaiting == "close-out" && sentBackAt == nil && !isPast && value["ended"] == .null
+    }
     public var body: String { value["body"].text! }
     public var offerID: String? { value["offerId"].text }
     public var lifecycleID: String? { value["lifecycleId"].text }

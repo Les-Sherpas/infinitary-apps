@@ -8602,6 +8602,7 @@
     <string name="shellCardNotesFirst">先にメモを返信として送ってください</string>
     <string name="shellCardResize">カードのサイズを変更</string>
     <string name="shellCardSearchAside">脇に置いたカード</string>
+    <string name="shellCardSearchAway">批評中で離れています</string>
     <string name="shellCardSearchGroup">カード</string>
     <string name="shellCardSearchHeld">別のプロジェクト</string>
     <string name="shellCardSearchLabel">開いているカードを検索</string>

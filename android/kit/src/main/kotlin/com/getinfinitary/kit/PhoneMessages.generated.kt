@@ -8054,6 +8054,7 @@ object PhoneMessages {
     fun `shellCardNotesFirst`(): String = PhoneWords.format("shellCardNotesFirst", listOf())
     fun `shellCardResize`(): String = PhoneWords.format("shellCardResize", listOf())
     fun `shellCardSearchAside`(): String = PhoneWords.format("shellCardSearchAside", listOf())
+    fun `shellCardSearchAway`(): String = PhoneWords.format("shellCardSearchAway", listOf())
     fun `shellCardSearchGroup`(): String = PhoneWords.format("shellCardSearchGroup", listOf())
     fun `shellCardSearchHeld`(): String = PhoneWords.format("shellCardSearchHeld", listOf())
     fun `shellCardSearchLabel`(): String = PhoneWords.format("shellCardSearchLabel", listOf())

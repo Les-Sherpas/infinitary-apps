@@ -1519,6 +1519,14 @@ class PhoneSession(
         change(PhoneIntent.Kind.BringBack(card), PhoneCardRequest.`minimize`, listOf(JsonPrimitive(card), JsonPrimitive(false)))
     }
 
+    /**
+     * Brings a card held off the stack forward (`PhoneCard.comesForward`): the computer puts it on the stack on every
+     * screen and turns Home to it (`open_card_shown`), as a window's bring forward does.
+     */
+    suspend fun bringForward(card: String) {
+        change(PhoneCardRequest.`show`, listOf(JsonPrimitive(card)))
+    }
+
     /** Words the phone itself says in the change notice, such as an answer the card needs before its default choice. */
     fun say(words: String, place: String? = null) {
         _changeNotice.value = PhoneChangeNotice(words, place)

@@ -8877,6 +8877,7 @@
     <string name="shellCardNotesFirst">Sende die Notizen zuerst als Antwort</string>
     <string name="shellCardResize">Kartengröße ändern</string>
     <string name="shellCardSearchAside">Beiseitegelegt</string>
+    <string name="shellCardSearchAway">Weg für die Kritik</string>
     <string name="shellCardSearchGroup">Karten</string>
     <string name="shellCardSearchHeld">Anderes Projekt</string>
     <string name="shellCardSearchLabel">Offene Karten suchen</string>

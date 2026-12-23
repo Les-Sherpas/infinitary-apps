@@ -8602,6 +8602,7 @@
     <string name="shellCardNotesFirst">Hãy gửi các ghi chú dưới dạng phản hồi trước</string>
     <string name="shellCardResize">Đổi kích thước thẻ</string>
     <string name="shellCardSearchAside">Đã gác lại</string>
+    <string name="shellCardSearchAway">Đang vắng chờ phản biện</string>
     <string name="shellCardSearchGroup">Thẻ</string>
     <string name="shellCardSearchHeld">Dự án khác</string>
     <string name="shellCardSearchLabel">Tìm trong các thẻ đang mở</string>

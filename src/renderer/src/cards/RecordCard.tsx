@@ -14,6 +14,7 @@ import { presentTask } from "@shared/taskWaiting";
 import { taskWaitStatus } from "@shared/taskWaits";
 import { RIGOR_LABELS } from "@shared/vocabulary";
 import { type ComponentProps, type RefObject, useEffect, useMemo, useRef, useState } from "react";
+import { bringForwardHeld } from "../app/bringForwardHeld";
 import { focusPanelCard } from "../app/shellCommands";
 import type { RecordView } from "../app/stack";
 import { useShellStore } from "../app/store";
@@ -266,6 +267,7 @@ export function RecordCard({
     const shell = useShellStore.getState();
     const { waitingCardId } = presentTask(fresh, shell.cards);
     if (waitingCardId) shell.focusCard(waitingCardId);
+    else if (fresh.awayCardId) await bringForwardHeld(fresh.awayCardId);
   };
   // A Cards row link: an open card is focused where it is; a closed one is
   // brought forward through the shared show-card door as the read-only past
@@ -300,7 +302,10 @@ export function RecordCard({
   const openListedCard = async (cardId: string) => {
     const listed = detailRef.current?.cards.find((card) => card.id === cardId);
     if (!listed) return;
-    if (listed.state === "open") useShellStore.getState().focusCard(cardId);
+    // A plan card away for its critique is open but off the stack: it comes forward now.
+    if (listed.state === "open" && detailRef.current?.awayCardId === cardId)
+      await bringForwardHeld(cardId);
+    else if (listed.state === "open") useShellStore.getState().focusCard(cardId);
     else await window.infinitary.cards.showPast(cardId).catch(() => {});
   };
   const [optimisticStart, setOptimisticStart] = useState(false);

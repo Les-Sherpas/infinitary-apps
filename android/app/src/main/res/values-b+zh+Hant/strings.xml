@@ -8602,6 +8602,7 @@
     <string name="shellCardNotesFirst">請先把筆記當作回覆送出</string>
     <string name="shellCardResize">調整卡片大小</string>
     <string name="shellCardSearchAside">已擱置</string>
+    <string name="shellCardSearchAway">評審中，暫時移開</string>
     <string name="shellCardSearchGroup">卡片</string>
     <string name="shellCardSearchHeld">其他專案</string>
     <string name="shellCardSearchLabel">搜尋開啟的卡片</string>

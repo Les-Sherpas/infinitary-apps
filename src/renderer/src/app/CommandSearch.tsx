@@ -152,7 +152,12 @@ function SearchPanel({
         (card) => {
           const task = cardTaskOf(card);
           return task
-            ? { project: projectNames.get(task.projectId), key: task.key, taskTitle: task.title }
+            ? {
+                project: projectNames.get(task.projectId),
+                key: task.key,
+                taskTitle: task.title,
+                away: task.awayCardId === card.id,
+              }
             : {};
         },
         placed,

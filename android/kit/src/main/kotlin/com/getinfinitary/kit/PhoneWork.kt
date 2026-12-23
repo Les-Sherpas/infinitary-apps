@@ -136,6 +136,8 @@ data class PhoneTask(
     val moves: Map<String, PhoneMove>? = null,
     val outcomeSummary: String? = null,
     val waitingCardId: String? = null,
+    /** Its plan card away for its critique (the Mac's `awayCardId`): off the stack, though opening the task brings it forward now. */
+    val awayCardId: String? = null,
     val answerNoteId: String? = null,
     val answerSince: Double? = null,
     val assignee: String? = null,
@@ -599,6 +601,7 @@ data class PhoneTask(
                 moves = f.mapOr("moves", PhoneMove::read),
                 outcomeSummary = f.stringOr("outcomeSummary"),
                 waitingCardId = f.stringOr("waitingCardId"),
+                awayCardId = f.stringOr("awayCardId"),
                 answerNoteId = f.stringOr("answerNoteId"),
                 answerSince = f.doubleOr("answerSince"),
                 assignee = f.stringOr("assignee"),
@@ -678,7 +681,7 @@ data class PhoneTask(
 sealed interface PhoneRowOpening {
     /** This card, on Home. */
     data class card(val id: String) : PhoneRowOpening
-    /** The card of a required step put off, which the Mac's `show-card` move puts up again. */
+    /** The card of a required step put off, or a plan card away for its critique, which the Mac's `show-card` move puts up again. */
     data object showCard : PhoneRowOpening
     data object record : PhoneRowOpening
 }
@@ -911,6 +914,8 @@ data class PhoneBoard(
             if (waiting == null && task.status == "open" && canChange && (step == "ready" || step == "deferred")) {
                 return PhoneRowOpening.showCard
             }
+            // A plan card away for its critique comes forward through the same move, as the Mac's row brings it.
+            if (waiting == null && canChange && task.awayCardId != null) return PhoneRowOpening.showCard
             fun created(card: PhoneCard): Double = card.value["createdAt"].numeric ?: 0.0
             var newest: PhoneCard? = null
             for (card in stack) {

@@ -261377,6 +261377,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Put aside`;
   }
+  function shellCardSearchAway() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعيدة حتى يصل الانتقاد`;
+      case "cs":
+        return `Pryč kvůli kritice`;
+      case "de":
+        return `Weg für die Kritik`;
+      case "es":
+        return `Fuera por la crítica`;
+      case "fr":
+        return `Partie pour la critique`;
+      case "ja":
+        return `批評中で離れています`;
+      case "ko":
+        return `비평 중이라 빠져 있음`;
+      case "pl":
+        return `Odesłana na czas krytyki`;
+      case "pt-BR":
+        return `Fora durante a crítica`;
+      case "ru":
+        return `Убрана на время критики`;
+      case "vi":
+        return `Đang vắng chờ phản biện`;
+      case "zh-Hans":
+        return `评审中，暂时移开`;
+      case "zh-Hant":
+        return `評審中，暫時移開`;
+      case "en-XA":
+        return `[Åŵáý ƒöŕ îţš çŕîţîǫûé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Away for its critique‬`;
+    }
+    return `Away for its critique`;
+  }
   function shellCardSearchGroup() {
     switch (currentLanguage()) {
       case "ar":
@@ -297572,6 +297607,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellCardNotesFirst,
     shellCardResize,
     shellCardSearchAside,
+    shellCardSearchAway,
     shellCardSearchGroup,
     shellCardSearchHeld,
     shellCardSearchLabel,
@@ -304975,6 +305011,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellCardNotesFirst": [],
     "shellCardResize": [],
     "shellCardSearchAside": [],
+    "shellCardSearchAway": [],
     "shellCardSearchGroup": [],
     "shellCardSearchHeld": [],
     "shellCardSearchLabel": [],
@@ -330395,6 +330432,12 @@ ${startersHtml()}`;
     outcomeSummary: string().nullable(),
     /** Reachable shown ready decision on a live task; not durable attention/holds. */
     waitingCardId: string().nullable(),
+    /**
+     * Its plan card away for its critique (docs/delivery-rigor.md, "Critiquing
+     * a plan"): off the stack and not the captain's turn, though opening it
+     * brings it forward now (`inf:cards:show`). Absent otherwise.
+     */
+    awayCardId: string().optional(),
     /** A saved answer note ready for the captain’s explicit Done, even after reading it. */
     answerNoteId: string().optional(),
     answerSince: number().optional(),
@@ -332293,10 +332336,14 @@ ${startersHtml()}`;
     const backlog = task.status === "active" && task.backlogSince !== void 0;
     const blocked = !backlog && (task.blockedBy.length > 0 || task.flags.blocked);
     const startable = backlog || task.status === "open" && !parent && task.firstmate !== "handed" && (task.startPolicy === "on-request" || blocked);
-    const next2 = mark === "waiting" ? task.waitingCardId || task.requiredAction && task.requiredAction.state !== "blocked" ? "show-card" : null : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : (
-      // A held turn crashed the app twice: Continue would replay it, and the
-      // first mate chooses the way on (docs/inbox.md, "A turn the app stops under twice").
-      mark === "interrupted" && !task.workPosture?.crashHeld ? "continue" : null
+    const next2 = mark === "waiting" ? task.waitingCardId || task.requiredAction && task.requiredAction.state !== "blocked" ? "show-card" : null : (
+      // A plan card away for its critique comes forward early from its record
+      // (docs/delivery-rigor.md, "Critiquing a plan").
+      task.awayCardId ? "show-card" : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : (
+        // A held turn crashed the app twice: Continue would replay it, and the
+        // first mate chooses the way on (docs/inbox.md, "A turn the app stops under twice").
+        mark === "interrupted" && !task.workPosture?.crashHeld ? "continue" : null
+      )
     );
     return {
       end: mark === "starting" ? null : end,

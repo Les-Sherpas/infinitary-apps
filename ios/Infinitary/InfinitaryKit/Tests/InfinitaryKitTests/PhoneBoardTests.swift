@@ -66,10 +66,12 @@ struct PhoneBoardTests {
 
     // INF-3588, the captain's report on INF-3586: a task's row should show its latest available card, and open the task
     // only when no card is up. The row follows the Mac's `openTask` order (src/renderer/src/plugins/point/openTask.ts).
-    private func row(_ id: String, kind: String = "work", status: String, waiting: String? = nil, step: String? = nil) throws -> PhoneTask {
+    private func row(_ id: String, kind: String = "work", status: String, waiting: String? = nil, step: String? = nil,
+                     away: String? = nil) throws -> PhoneTask {
         var row = task(id, key: "INF-21", title: "Explain the harbour launch window", status: status, activity: "idle")
         row["kind"] = kind
         if let waiting { row["waitingCardId"] = waiting }
+        if let away { row["awayCardId"] = away }
         if let step { row["requiredAction"] = ["state": step] }
         return try #require(try board([row]).tasks.first)
     }
@@ -135,6 +137,21 @@ struct PhoneBoardTests {
         #expect(PhoneBoard.opening(task, in: cards, canChange: true) == .showCard)
         #expect(PhoneBoard.opening(task, in: cards, canChange: false) == .card("c-answer"))
         #expect(PhoneBoard.opening(try row("t-harbour", status: "open", step: "blocked"), in: [], canChange: true) == .record)
+    }
+
+    /// INF-16580, the captain's "dismiss the plan card and let it come back when critique is done"; its plan: opening the
+    /// card early from its task on a phone shows it. Its row asks the computer's show-card move, which brings it forward.
+    @Test func aPlanAwayForItsCritiqueComesForwardFromItsRow() throws {
+        let task = try row("t-harbour", status: "active", away: "c-plan")
+        let cards = [
+            try shown("c-plan", task: "t-harbour", at: 1_793_000_001_000, actions: true, extra: ["awaiting": .string("close-out")]),
+            try shown("c-note", task: "t-harbour", at: 1_793_000_000_000),
+        ]
+        #expect(cards[0].comesForward)
+        #expect(!cards[1].comesForward)
+        #expect(PhoneBoard.opening(task, in: cards, canChange: true) == .showCard)
+        // Out of reach, the move cannot run, so the row shows what is on the stack.
+        #expect(PhoneBoard.opening(task, in: cards, canChange: false) == .card("c-note"))
     }
 
     /// INF-2928 piece 1, the captain's pick, until INF-2941: a first mate question's card names no task, so its row opens

@@ -9152,6 +9152,7 @@
     <string name="shellCardNotesFirst">Primero envía las notas como respuesta</string>
     <string name="shellCardResize">Cambiar el tamaño de la tarjeta</string>
     <string name="shellCardSearchAside">Apartada</string>
+    <string name="shellCardSearchAway">Fuera por la crítica</string>
     <string name="shellCardSearchGroup">Tarjetas</string>
     <string name="shellCardSearchHeld">Otro proyecto</string>
     <string name="shellCardSearchLabel">Buscar tarjetas abiertas</string>

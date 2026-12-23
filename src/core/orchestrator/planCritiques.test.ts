@@ -350,7 +350,7 @@ describe("Critique on a ready plan card", () => {
     expect(stacked(h.shown())).toBe(true);
   });
 
-  it("leaves Waiting on you while away, and the idle ladder still counts the card as up", async () => {
+  it("leaves Waiting on you while away, names the away card, and the idle ladder still counts the card as up", async () => {
     const h = await planned();
     const options = {
       tasks: h.tasks,
@@ -365,15 +365,20 @@ describe("Critique on a ready plan card", () => {
       return viewOf(options, record, graphFor(options, [record]), new Map(), NO_FACTS);
     };
     expect(view().flags.needsYou).toBe(true);
+    const plan = h.shown()?.id as string;
+    expect(view().awayCardId).toBeUndefined();
     h.press();
     await briefed(h.critic);
     expect(view().flags.needsYou).toBe(false);
+    // The task names its away card, so its row, record and phones bring it forward when opened.
+    expect(view().awayCardId).toBe(plan);
     expect(h.supervisor.waits.witnesses(h.taskId, Date.now()).decisionCardOpen).toBe(true);
     await h.verdict();
     await endTurn(h.planner, h.taskId, "Read the critique.");
     await tick();
     expect(stacked(h.shown())).toBe(true);
     expect(view().flags.needsYou).toBe(true);
+    expect(view().awayCardId).toBeUndefined();
     // Back on the stack, the card is no longer away: a reply under it keeps Waiting on you, as on any card.
     const cardId = h.shown()?.id as string;
     expect(h.tasks.get(h.taskId)?.delivery?.planCritique?.run?.awayAt).toBeUndefined();

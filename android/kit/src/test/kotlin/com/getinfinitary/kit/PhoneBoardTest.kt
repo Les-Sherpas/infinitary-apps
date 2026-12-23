@@ -1,6 +1,7 @@
 package com.getinfinitary.kit
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -74,10 +75,11 @@ class PhoneBoardTest {
 
     // INF-3588, the captain's report on INF-3586: a task's row should show its latest available card, and open the task
     // only when no card is up. The row follows the Mac's `openTask` order (src/renderer/src/plugins/point/openTask.ts).
-    private fun row(id: String, kind: String = "work", status: String, waiting: String? = null, step: String? = null): PhoneTask {
+    private fun row(id: String, kind: String = "work", status: String, waiting: String? = null, step: String? = null, away: String? = null): PhoneTask {
         val row = task(id, "INF-21", "Explain the harbour launch window", status, "idle")
         row["kind"] = kind
         if (waiting != null) row["waitingCardId"] = waiting
+        if (away != null) row["awayCardId"] = away
         if (step != null) row["requiredAction"] = mapOf("state" to step)
         return board(listOf(row)).tasks.first()
     }
@@ -143,6 +145,23 @@ class PhoneBoardTest {
         assertEquals(PhoneRowOpening.showCard, PhoneBoard.opening(task, cards, canChange = true))
         assertEquals(PhoneRowOpening.card("c-answer"), PhoneBoard.opening(task, cards, canChange = false))
         assertEquals(PhoneRowOpening.record, PhoneBoard.opening(row("t-harbour", status = "open", step = "blocked"), emptyList(), canChange = true))
+    }
+
+    /**
+     * INF-16580, the captain's "dismiss the plan card and let it come back when critique is done"; its plan: opening the
+     * card early from its task on a phone shows it. Its row asks the computer's show-card move, which brings it forward.
+     */
+    @Test fun aPlanAwayForItsCritiqueComesForwardFromItsRow() {
+        val task = row("t-harbour", status = "active", away = "c-plan")
+        val cards = listOf(
+            shown("c-plan", "t-harbour", 1_793_000_001_000, actions = true, extra = mapOf("awaiting" to "close-out")),
+            shown("c-note", "t-harbour", 1_793_000_000_000),
+        )
+        assertTrue(cards[0].comesForward)
+        assertFalse(cards[1].comesForward)
+        assertEquals(PhoneRowOpening.showCard, PhoneBoard.opening(task, cards, canChange = true))
+        // Out of reach, the move cannot run, so the row shows what is on the stack.
+        assertEquals(PhoneRowOpening.card("c-note"), PhoneBoard.opening(task, cards, canChange = false))
     }
 
     /**

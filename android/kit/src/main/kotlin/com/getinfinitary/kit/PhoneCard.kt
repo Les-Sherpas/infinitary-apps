@@ -78,6 +78,12 @@ class PhoneCard private constructor(val value: JsonObject) {
     val aboutTaskId: String? get() = if (isFirstmateOwn) null else taskId ?: reviewTaskId
     val awaiting: String? get() = value["awaiting"].text
     val sentBackAt: Double? get() = value["sentBackAt"].numeric
+    /**
+     * A crewmate's open card held for its close-out, a plan card away for its critique among them: off the stack, yet the
+     * computer's bring forward (`PhoneSession.bringForward`) puts it on the stack now, as the Mac's `CardRelease.shown` does.
+     */
+    val comesForward: Boolean get() =
+        author == "crewmate" && awaiting == "close-out" && sentBackAt == null && !isPast && value["ended"].isNull
     val offerId: String? get() = value["offerId"].text
     val lifecycleId: String? get() = value["lifecycleId"].text
     val currentUpdateId: String? get() = value["currentUpdateId"].text

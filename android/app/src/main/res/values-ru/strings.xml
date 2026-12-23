@@ -9427,6 +9427,7 @@
     <string name="shellCardNotesFirst">Сначала отправьте пометки ответом</string>
     <string name="shellCardResize">Изменить размер карточки</string>
     <string name="shellCardSearchAside">В стороне</string>
+    <string name="shellCardSearchAway">Убрана на время критики</string>
     <string name="shellCardSearchGroup">Карточки</string>
     <string name="shellCardSearchHeld">Другой проект</string>
     <string name="shellCardSearchLabel">Поиск открытых карточек</string>

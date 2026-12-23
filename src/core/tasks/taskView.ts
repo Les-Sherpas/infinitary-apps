@@ -71,6 +71,8 @@ export type Graph = {
   openCardIds: Set<string>;
   /** Plan cards away for their critique (`critiqueHolds`). */
   awayCardIds: Set<string>;
+  /** Each task's plan card away for its critique, by task id. */
+  awayCards: Map<string, string>;
   durableDecisions: Set<string>;
   /** What carries each dropped or superseded row's work on (`TaskService.graph.replacementsOf`). */
   replacedBy: Map<string, string>;
@@ -194,6 +196,7 @@ export function graphOf(
   const durableDecisions = new Set<string>();
   const openCardIds = new Set<string>();
   const awayCardIds = new Set<string>();
+  const awayCards = new Map<string, string>();
   for (const card of options.cards.listOpen()) {
     // A plan card away for its critique is not the captain's turn - as its
     // task, a gate or a captain wait naming it - until it returns.
@@ -202,6 +205,7 @@ export function graphOf(
       critiqueHolds(byId.get(card.taskId), card, false, (options.now ?? Date.now)())
     ) {
       awayCardIds.add(card.id);
+      awayCards.set(card.taskId, card.id);
       continue;
     }
     openCardIds.add(card.id);
@@ -230,6 +234,7 @@ export function graphOf(
     durableDecisions,
     openCardIds,
     awayCardIds,
+    awayCards,
     replacedBy,
   };
 }
@@ -323,6 +328,7 @@ export function viewOf(
     ? (options.cards.shownAs?.(waitingCard.id) ?? waitingCard.id)
     : null;
   const answerNote = options.cards.answerNoteForTask?.(record.id);
+  const awayCard = graph.awayCards.get(record.id);
   const crewStop =
     record.status === "active" && record.backlogSince != null
       ? options.tasks.starts.crewStopOf(record)
@@ -424,6 +430,7 @@ export function viewOf(
     ),
     outcomeSummary: outcomeHeadline(record),
     waitingCardId,
+    ...(awayCard && !TaskService.isClosed(record) ? { awayCardId: awayCard } : {}),
     ...(answerNote ? { answerNoteId: answerNote.id, answerSince: answerNote.createdAt } : {}),
     ...(record.delivery?.captainAction
       ? {

@@ -8877,6 +8877,7 @@
     <string name="shellCardNotesFirst">Send the notes as a reply first</string>
     <string name="shellCardResize">Resize card</string>
     <string name="shellCardSearchAside">Put aside</string>
+    <string name="shellCardSearchAway">Away for its critique</string>
     <string name="shellCardSearchGroup">Cards</string>
     <string name="shellCardSearchHeld">Other project</string>
     <string name="shellCardSearchLabel">Search open cards</string>

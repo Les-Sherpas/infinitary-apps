@@ -8602,6 +8602,7 @@
     <string name="shellCardNotesFirst">먼저 메모를 답장으로 보내세요</string>
     <string name="shellCardResize">카드 크기 조절</string>
     <string name="shellCardSearchAside">따로 둠</string>
+    <string name="shellCardSearchAway">비평 중이라 빠져 있음</string>
     <string name="shellCardSearchGroup">카드</string>
     <string name="shellCardSearchHeld">다른 프로젝트</string>
     <string name="shellCardSearchLabel">열린 카드 검색</string>
