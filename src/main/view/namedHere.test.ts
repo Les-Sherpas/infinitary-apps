@@ -202,8 +202,8 @@ describe("a card line the first mate's computer recorded, on a computer that con
 
 // INF-16993: Automatic's line saying it chose the first mate's own computer saves that computer as
 // a place. In a record's Activity on a computer that controls it, the line and the reading drawn
-// in its place name that computer in the window's language, as their English named it before the
-// line saved a fact.
+// in its place, its summary and its text, name that computer in the window's language, as their
+// English named it before the line saved a fact.
 describe("Automatic's choice of the first mate's computer, in a record on a computer that controls it", () => {
   it("names that computer in the window's language", () => {
     const db = openInMemoryDatabase();
@@ -229,12 +229,12 @@ describe("Automatic's choice of the first mate's computer, in a record on a comp
       const worded = inLanguage(language, () => wordedActivity(record));
       const line = worded.activityLog.find((row) => row.text.includes("MacBook Pro"));
       const reading = worded.timeline?.find((one) => one.entry.content.kind === "note");
-      return [line?.text, reading?.entry.summary];
+      return [line?.text, reading?.entry.summary, reading?.text];
     };
     const english = "Automatic chose MacBook Pro: it can run this project and had room to start.";
-    expect(shown("en")).toEqual([english, english]);
+    expect(shown("en")).toEqual([english, english, english]);
     const german =
       "Automatisch hat die Aufgabe MacBook Pro zugewiesen: Dort läuft dieses Projekt, und es gab Platz zum Starten.";
-    expect(shown("de")).toEqual([german, german]);
+    expect(shown("de")).toEqual([german, german, german]);
   });
 });

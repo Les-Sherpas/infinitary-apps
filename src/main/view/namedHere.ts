@@ -163,7 +163,8 @@ const AS_SERVED: ReadonlySet<TimelineContentKind> = new Set(["brief", "decision"
 
 /**
  * A timeline reading in the first mate's computer's own words, named as its
- * Activity line is: its summary, its whole text and its retained details.
+ * Activity line is: its summary, its whole text and its retained details,
+ * and the facts the window words its summary and text from.
  */
 function namedReading(reading: TimelineReading, name: string): TimelineReading {
   if (
@@ -174,19 +175,60 @@ function namedReading(reading: TimelineReading, name: string): TimelineReading {
   const summary = hereAs(reading.entry.summary, name);
   const text = reading.text === null ? null : hereAs(reading.text, name);
   const details = reading.details === undefined ? undefined : hereAs(reading.details, name);
-  if (summary === reading.entry.summary && text === reading.text && details === reading.details)
+  const textRenamed = text !== reading.text;
+  const summarySaid =
+    reading.summarySaid && placedFact(reading.summarySaid, summary !== reading.entry.summary, name);
+  const textSaid = reading.textSaid && placedFact(reading.textSaid, textRenamed, name);
+  const textParts = reading.textParts && placedParts(reading.textParts, textRenamed, name);
+  if (
+    summary === reading.entry.summary &&
+    text === reading.text &&
+    details === reading.details &&
+    summarySaid === reading.summarySaid &&
+    textSaid === reading.textSaid &&
+    textParts === reading.textParts
+  )
     return reading;
-  // A fact would word this computer again; the named English stands without it.
-  const { summarySaid, textSaid, textParts, ...rest } = reading;
+  const { summarySaid: _summary, textSaid: _opening, textParts: _parts, ...rest } = reading;
   return {
     ...rest,
     entry: { ...reading.entry, summary },
-    ...(summarySaid && summary === reading.entry.summary ? { summarySaid } : {}),
+    ...(summarySaid ? { summarySaid } : {}),
     text,
-    ...(textParts && text === reading.text ? { textParts } : {}),
-    ...(textSaid && text === reading.text ? { textSaid } : {}),
+    ...(textParts ? { textParts } : {}),
+    ...(textSaid ? { textSaid } : {}),
     ...(details === undefined ? {} : { details }),
   };
+}
+
+/**
+ * A reading's fact with the places it saves named (`placesAs`), so the
+ * window words the named computer in its own language. A fact that saves no
+ * place goes once its English was named, and so does one whose words would
+ * still say this computer: either would word this computer again, so the
+ * named English stands without it.
+ */
+function placedFact(fact: Said, renamed: boolean, name: string): Said | undefined {
+  const placed = placesAs(fact, name);
+  if (placed === fact && renamed) return undefined;
+  const english = englishOf(placed);
+  return hereAs(english, name) === english ? placed : undefined;
+}
+
+/** A reading text's parts named as `placedFact` names a fact, or none when one part cannot be. */
+function placedParts(
+  parts: NonNullable<TimelineReading["textParts"]>,
+  renamed: boolean,
+  name: string,
+): TimelineReading["textParts"] {
+  const named: (string | Said)[] = [];
+  for (const part of parts) {
+    const one = typeof part === "string" ? hereAs(part, name) : placedFact(part, false, name);
+    if (one === undefined) return undefined;
+    named.push(one);
+  }
+  if (named.every((part, at) => part === parts[at])) return renamed ? undefined : parts;
+  return named;
 }
 
 function namedActivity<L extends TaskActivityLine>(line: L, name: string): L {
