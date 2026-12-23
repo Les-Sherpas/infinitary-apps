@@ -59,6 +59,9 @@ import {
 } from "./providerRequest";
 import { starterFor } from "./starters";
 
+/** The token use the stand-in provider reports for every request it answers. */
+export const MOCK_USAGE = { prompt_tokens: 42, completion_tokens: 17, total_tokens: 59 };
+
 /**
  * A minimal OpenAI-completions-compatible server so e2e runs exercise the
  * real Pi pipeline (session -> provider request -> streamed deltas -> card)
@@ -679,7 +682,7 @@ export async function startMockProvider(
           body.lastIndexOf('"role": "user"'),
         );
         const latestUserTail = lastUserIndex >= 0 ? body.slice(lastUserIndex) : body;
-        const usage = { prompt_tokens: 42, completion_tokens: 17, total_tokens: 59 };
+        const usage = MOCK_USAGE;
         const hasToolResults =
           latestUserTail.includes('"tool_call_id"') ||
           latestUserTail.includes('"tool_use_id"') ||

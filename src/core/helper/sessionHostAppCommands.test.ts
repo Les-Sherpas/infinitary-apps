@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { placed, sessionHostHooks } from "../../../tests/helpers/sessionHostWorld";
 import { isBridgedAppTool } from "../axi/appToolRegistry";
-import { sandboxedCrewSpec } from "../axi/crewCommandTool";
+import { READER_RECORD_REFUSAL, sandboxedCrewSpec } from "../axi/crewCommandTool";
 import { CONTRACT_CHANGES, changesWithout } from "../connection/contractChanges";
 import type { BoundTool } from "../session/tools";
 import type { SessionHostOptions } from "./sessionHost";
@@ -137,6 +137,30 @@ describe("a bare task command on a computer that runs work", () => {
     };
     expect(await bare(false)).toContain("Fix the footer");
     expect(await bare(true)).not.toContain("Fix the footer");
+  });
+
+  // Intent: INF-16678's approved plan, part review-window-reads: "An unsafe data reader is
+  // refused both reads, and the refusal says what passes", at the seat a computer that runs
+  // work wires for it.
+  it("refuses a reader's review window reads through its command tool there", async () => {
+    const at = await placed({ homeChanges: CONTRACT_CHANGES.names });
+    at.home.answer("inf:work:task-command-facts", { facts: FACTS });
+    at.spec.appCommandTool = true;
+    at.spec.fenced = true;
+    await at.open();
+    const tool = at.opened[0]?.tools?.find((each) => each.name === "app_command");
+    if (!tool) throw new Error("no command tool");
+    for (const command of [
+      "infinitary-task-axi conversation --since 7",
+      "infinitary-task-axi tasks --since 7",
+    ]) {
+      const answer = await tool.run({ command }, new AbortController().signal).then(
+        (done) => done.text,
+        (error: unknown) => (error instanceof Error ? error.message : String(error)),
+      );
+      expect(answer, command).toContain(READER_RECORD_REFUSAL);
+      expect(answer, command).toContain("code: REFUSED");
+    }
   });
 
   it("serves only the verbs when the home is older", async () => {

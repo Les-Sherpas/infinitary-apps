@@ -927,8 +927,9 @@ describe("ipc contract", () => {
    * home, the private sites list and the home's browser engine key it reads,
    * an unsafe data reader's integrations and web reads, which the home answers
    * under the reader's own fences (docs/agents-reach.md, "An unsafe data
-   * reader"), what a bare task command shows of its task (docs/axi-commands.md),
-   * and nothing a view or the window asks.
+   * reader"), what a bare task command shows of its task and the captain's
+   * conversation in a review window (docs/axi-commands.md), and nothing a view
+   * or the window asks.
    */
   it("lets a computer that runs work ask only the work requests", () => {
     expect([...WORK_INVOKE_CHANNELS].sort()).toEqual([
@@ -943,6 +944,7 @@ describe("ipc contract", () => {
       "inf:work:card-refused",
       "inf:work:check-change",
       "inf:work:close-card",
+      "inf:work:conversation",
       "inf:work:copy-file",
       "inf:work:download-artifact",
       "inf:work:events",
