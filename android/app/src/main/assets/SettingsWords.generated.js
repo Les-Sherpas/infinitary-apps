@@ -18804,6 +18804,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `${computer}: ${why}`;
+      case "cs":
+        return `${computer}: ${why}`;
       case "de":
         return `${computer}: ${why}`;
       case "es":
@@ -18837,6 +18839,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `الحواسيب`;
+      case "cs":
+        return `Počítače`;
       case "de":
         return `Computer`;
       case "es":
