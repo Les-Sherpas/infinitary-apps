@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { homedir } from "node:os";
 import type { AttachmentRef } from "@shared/attachments";
 import { shownToCaptain } from "@shared/cardPlace";
 import { type CardMutation, TURN_IMAGES_MAX, type TurnImage } from "@shared/cards";
@@ -9,6 +10,8 @@ import { shortTaskTitle } from "@shared/taskTitle";
 import { loadImages } from "../attachments";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { CoreDispatch } from "../dispatcher";
+import { protectedPlaces } from "../files/fileReach";
+import { hostEnv } from "../hostEnv";
 import {
   KNOWLEDGE_TOOL,
   knowledgeBinding,
@@ -1421,6 +1424,10 @@ function firstmateCardFolders(host: FirstmateToolHost, refs: string[]): Firstmat
   });
   return {
     tasks: named,
+    protectedPlaces: protectedPlaces({
+      userData: paths.userData,
+      home: hostEnv().HOME ?? homedir(),
+    }),
     ...(mediaProbe ? { probe: mediaProbe } : {}),
     ...(typefaceProbe ? { typefaceProbe } : {}),
   };

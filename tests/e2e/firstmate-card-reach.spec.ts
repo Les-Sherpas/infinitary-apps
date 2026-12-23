@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { CARD_PICTURE_HOST } from "../../src/shared/cardPictures";
 import { APP_FRAME_SCHEME } from "../../src/shared/csp";
+import { DEMO_POSTER, DEMO_RECORDING } from "./demoFixtures";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -11,10 +12,12 @@ import { promptInput } from "./prompt";
 import {
   FM_REACH_ALT,
   FM_REACH_CARD_TITLE,
+  FM_REACH_DEMO,
   FM_REACH_END_MARKER,
   FM_REACH_LOG,
   FM_REACH_OUTSIDE_MARKER,
   FM_REACH_PICTURE,
+  FM_REACH_POSTER,
   FM_REACH_PROMPT_MARKER,
   FM_REACH_REFUSED_TITLE,
   firstmateCardReach,
@@ -28,7 +31,8 @@ import { expectCardSeen, expectEndedCard, showCard, shownCard } from "./stack";
  *
  * Promised result: a first mate card naming a task reads the record live
  * through the reads it declared and refuses one it did not; it shows a
- * picture and keeps a file from that task's evidence folder, each copy
+ * picture and a demo recording, which the host's own decoder played, and
+ * keeps a file from that task's evidence folder, each copy
  * under that task's id; once the first mate ends it, it stops updating and
  * keeps what it drew; a picture outside that folder is refused with words
  * naming the folder it accepts. Data: the app's own record, its tasks made
@@ -90,9 +94,11 @@ test("the first mate's card reads live, shows a task's picture and file, and sto
     writeFileSync(join(evidence, FM_REACH_PICTURE), png);
     writeFileSync(join(folder, "temp", FM_REACH_PICTURE), png);
     writeFileSync(join(evidence, FM_REACH_LOG), "run 1: 12 passed, 0 failed\n");
+    writeFileSync(join(evidence, FM_REACH_DEMO), DEMO_RECORDING.bytes);
+    writeFileSync(join(evidence, FM_REACH_POSTER), DEMO_POSTER.bytes);
   });
 
-  await test.step("the first mate's card draws the task count, its picture and its file", async () => {
+  await test.step("the first mate's card draws the task count, its picture, its demo and its file", async () => {
     await send(page, `${FM_REACH_PROMPT_MARKER} ${taskId} in ${evidence}.`);
     await expect(() => showCard(page, FM_REACH_CARD_TITLE)).toPass({ timeout: 45_000 });
     await expect.poll(async () => (await liveLines(page)).count).toBeGreaterThan(0);
@@ -105,6 +111,14 @@ test("the first mate's card reads live, shows a task's picture and file, and sto
     await expect
       .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
       .toBe(320);
+    // The demo passed the host's decoder and is served under the task's id.
+    const demo = cardBody(page, FM_REACH_CARD_TITLE).locator("figure[data-inf-demo]");
+    await expect(demo).toHaveAttribute(
+      "data-inf-demo",
+      new RegExp(`^${APP_FRAME_SCHEME}://media/${taskId}-[0-9a-f]{32}\\.mp4$`),
+    );
+    await expect(demo.getByRole("img", { name: DEMO_POSTER.alt })).toBeVisible();
+    await expect(demo.getByRole("button", { name: /^Play the demo/ })).toBeVisible();
     const row = shownCard(page, FM_REACH_CARD_TITLE).locator("[data-card-file]");
     await expect(row).toHaveCount(1);
     await expect(row.getByText(FM_REACH_LOG, { exact: true })).toBeVisible();

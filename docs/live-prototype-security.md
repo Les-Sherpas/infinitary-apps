@@ -36,7 +36,7 @@ Tokens, helper classes and on-brand prose are now an authoring PREFERENCE that t
 - **`img-src data: app-frame:`.**
   A body may carry its own image inline - `<img src="data:...">`, `<svg><image href="data:...">`.
   A `data:` URI names no host and opens no network path, and the 64KB body cap bounds its size.
-  The one other source is the shell's own frame scheme, for pictures by reference (card pictures, phase 2; the fonts precedent): its `images` host serves only the host's copy of a picture it verified in a crewmate's working copy, by a name the core minted (`<taskId>-<32 hex>.<ext>`, parsed by `@shared/cardPictures`) - no path segments, no listing, nothing outside `crewmates/<taskId>/cards/`.
+  The one other source is the shell's own frame scheme, for pictures by reference (card pictures, phase 2; the fonts precedent): its `images` host serves only the host's copy of a picture it verified in a crewmate's working copy or evidence folder, by a name the core minted (`<taskId>-<32 hex>.<ext>`, parsed by `@shared/cardPictures`) - no path segments, no listing, nothing outside `crewmates/<taskId>/cards/`.
   It opens no network path either, and a body that names another picture's URL reaches only a picture the captain already has.
   Every other image source stays refused, and `containment.test.ts` pins both.
 
@@ -85,7 +85,7 @@ Such an action runs no effect and authorizes nothing (script-triggered actions a
 - Who may declare.
   A crewmate's `emit_card` and the first mate's offer `reads` and `sql`; the host's own cards stay static.
   The first mate's reach came with INF-16652's approved plan, on the captain's "your cards should be able to, like, pretty much do everything the crewmate's cards can do", which reversed point 7 of INF-5531's plan (reads on crewmate cards only).
-  Its grant is the crewmate's in every step below: the same check at emit, the same saved lists, the same mount, the same open-card gate (`openCardGrant` in `src/shared/cardReads.ts`), checked across every declaration, author, state and ask by `tests/card-read-grant.test.ts`.
+  Its grant is the crewmate's in every step below: the same check at emit, the same saved lists, the same mount, the same open-card gate (`openCardGrant` in `src/shared/cardReads.ts`), checked by `tests/card-read-grant.test.ts` for every subset of three reads and two views, both authors, open and ended, and five asks (640 cases).
   The home checks every name against the panels' list and the published views at emit and refuses any other, so a card can never name a read a custom panel could not (account ids, paths, settings, memories and cards themselves stay unpublished, as the record's SQL section says in `docs/ui-plugins.md`).
 - Where the grant comes from.
   The window passes the card's saved lists to its frame as that mount's declared reads and `ReadGrant`, the same seam a personal panel's mount uses (`frameReads`); the script never supplies a grant, and the executor adds the views to each `sql` request as it does for a panel.
@@ -186,7 +186,7 @@ A card's copy reaches every view of the card - the person's other computers and 
 - What lies there is what that task's crewmate saved as evidence, which the crewmate could already show on its own card; nothing new becomes reachable.
 - The copy goes under the task whose folder held the file (`<taskId>-<32 hex>`), in that task's `cards` folder, as its crewmate's would; the frame scheme serves it by that minted name alone.
 - A task whose crewmate runs on another computer keeps its files there; the home never reads them, and a path in that folder is refused with the way out: that task's crewmate shows it on its own card.
-- `tests/card-read-grant.test.ts` and `src/core/pi/firstmateCardFiles.test.ts` check across every case that a card reads only what it declared while open and keeps a file only from a named task's evidence folder.
+- `src/core/pi/firstmateCardFiles.test.ts` checks that a first mate card keeps a file only from a named task's evidence folder for eleven places a path can point, eight sets of named tasks and three ways to name a file (264 cases), and that a hard link there to the app's own sign-ins or keys is refused; `tests/card-read-grant.test.ts` checks the read grant within the bound above.
 
 **Residuals.**
 
@@ -239,7 +239,7 @@ A phone's host tells the frame `press-moved` when its own scroller or swipe take
 The sandbox and the policy are unchanged, the message vocabulary gains only that host-to-frame word, and `FRAME_BRIDGE_SHA256` moved with the bridge.
 A draft only fills the message box, which sends nothing until the captain does, and a task key opens a record only when it names a task the phone was given.
 A settle card's fact strip is drawn by a second host of the same kind, read-only and with no actions.
-A crewmate's open card's live reads (INF-5531 piece 2) cross the same boundary as a panel's on the phone: the sandboxed body still asks only its parent, through bridge v2's `subscribe` and `unsubscribe`, and the parent answers with the Mac's own subscription owner (`FrameSubscriptions`), catalog and `ReadExecutor`, held to the reads and views the card declared.
+An open card's live reads, the crewmate's or the first mate's (INF-5531 piece 2, INF-16652), cross the same boundary as a panel's on the phone: the sandboxed body still asks only its parent, through bridge v2's `subscribe` and `unsubscribe`, and the parent answers with the Mac's own subscription owner (`FrameSubscriptions`), catalog and `ReadExecutor`, held to the reads and views the card declared.
 The parent's one new native word is `ask`, which native code passes only while the card grants a read and only on a read's channel (`PhonePanelRequest.cardReads`: the panels' reads, the record's `sql` read and the card list its board read is presented against), never a change, a panel's store, files, background work or integrations.
 Native code decides the grant from the card itself (`CardWebHost.liveReads`): the card's crewmate's declaration while the card is neither past nor ended, and none for a fact strip or a cover; when a card ends, its body loses each subscription at once, whether it is shown or kept loaded beside the shown card (`PhoneCardBodies.declare`).
 Android's card page holds the same grant and passes `ask` on the same channels (the kit's `PhoneCardReads`, `CardBody`), admitting messages only from its own origin's main frame (`docs/android.md`, "Home").

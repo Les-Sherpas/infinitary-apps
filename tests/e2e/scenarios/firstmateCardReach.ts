@@ -1,3 +1,4 @@
+import { DEMO_CAPTION, DEMO_POSTER } from "../demoFixtures";
 import type { Scenario } from "../mockProvider";
 import { providerMessages } from "../providerRequest";
 
@@ -5,7 +6,8 @@ import { providerMessages } from "../providerRequest";
  * Marker prompts (INF-16652's approved plan, part 1;
  * `tests/e2e/firstmate-card-reach.spec.ts`): the mock first mate emits one
  * card whose own script reads the record live, whose body shows a picture
- * from a task's evidence folder and whose files hold that task's log; then
+ * and a demo recording from a task's evidence folder and whose files hold
+ * that task's log; then
  * ends it; then tries a picture from outside every folder it may name.
  */
 export const FM_REACH_PROMPT_MARKER = "show the crew's proof live for task";
@@ -25,12 +27,15 @@ export const FM_REACH_UNDECLARED = "quota.snapshot";
 export const FM_REACH_PICTURE = "settings-after.png";
 export const FM_REACH_LOG = "check-run.log";
 export const FM_REACH_ALT = "The settings screen after the change";
+export const FM_REACH_DEMO = "drag-demo.mp4";
+export const FM_REACH_POSTER = "drag-demo.png";
 
 function reachBody(evidence: string): string {
   const [view] = FM_REACH_DECLARED.sql;
   return (
     "<p>Tasks on the record: <b data-count>-</b></p>" +
     `<img src="${evidence}/${FM_REACH_PICTURE}" alt="${FM_REACH_ALT}">` +
+    `<figure data-inf-demo="${evidence}/${FM_REACH_DEMO}"><img src="${evidence}/${FM_REACH_POSTER}" alt="${DEMO_POSTER.alt}"><figcaption>${DEMO_CAPTION}</figcaption></figure>` +
     "<figure aria-label='Live reads'>" +
     "<p>Answers: <span data-updates>0</span></p>" +
     "<p>Undeclared read: <span data-undeclared>pending</span></p>" +

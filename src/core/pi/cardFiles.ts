@@ -78,7 +78,7 @@ export async function keepCardFiles(
  */
 export async function keepFirstmateCardFiles(
   paths: readonly string[],
-  folders: Pick<FirstmateCardFolders, "tasks">,
+  folders: Pick<FirstmateCardFolders, "tasks" | "protectedPlaces">,
 ): Promise<CardFile[]> {
   if (paths.length === 0) return [];
   const tasks = await resolvedTasks(folders);
@@ -93,14 +93,14 @@ export async function keepFirstmateCardFiles(
       worktree: owner.realEvidence ?? owner.dir,
       dir: owner.dir,
       taskId: owner.taskId,
-      protectedPlaces: [],
+      protectedPlaces: folders.protectedPlaces ?? [],
     };
     kept.push(await keepNamedFile(file, root, kept, CARD_REFUSED));
   }
   return kept;
 }
 
-// i18n-exempt: refusal words served only to the crewmate's model
+// i18n-exempt: refusal words served only to the model that emits the card
 const CARD_REFUSED = {
   prefix: "Card refused:",
   again: "emit the card again",

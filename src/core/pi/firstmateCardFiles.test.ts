@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { linkSync, mkdirSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -176,15 +176,21 @@ function keptIds(card: EmittedCard, field: Field): string[] {
   );
 }
 
-function tool(world: Fleet, onCard: (card: EmittedCard) => string) {
+function tool(
+  world: Fleet,
+  onCard: (card: EmittedCard) => string,
+  protectedPlaces?: readonly string[],
+) {
   return piToolOf(
     createEmitCardTool(onCard, undefined, {
       role: "firstmate",
-      folders: (refs) =>
-        foldersFor(
+      folders: (refs) => ({
+        ...foldersFor(
           world,
           refs.map((ref) => (ref === "INF-7" ? "R" : (ref as "A" | "B"))),
         ),
+        ...(protectedPlaces ? { protectedPlaces } : {}),
+      }),
     }),
   ) as unknown as AnyTool;
 }
@@ -247,6 +253,29 @@ describe("a first mate card's files", () => {
     ).rejects.toThrow(
       `Card refused: ${join(world.remoteEvidence, "run.log")} is kept on the MacBook, where INF-7's crewmate runs; ask that task's crewmate to show it on its own card.`,
     );
+  });
+
+  // A crewmate's card file is never one of the app's own sign-ins or keys
+  // (keepCardFiles, protectedPlaces); a first mate card's file is held to the
+  // same, so a hard link to one left in a named task's evidence is refused.
+  it("refuses a file in a named task's evidence that is a hard link to the app's own keys", async () => {
+    const world = fleet();
+    const keys = join(scratchDir("fm-card-files-app-"), "secrets.json");
+    writeFileSync(keys, '{"token":"stand-in"}');
+    const linked = join(world.a.evidence, "keys.log");
+    linkSync(keys, linked);
+    const onCard = vi.fn((_card: EmittedCard) => "card-fm-1");
+    await expect(
+      tool(world, onCard, [keys]).execute("t1", {
+        title: "Proof",
+        task_id: "A",
+        body: "<p>Log.</p>",
+        files: [linked],
+      }),
+    ).rejects.toThrow(
+      `Card refused: ${linked} holds the app's own sign-ins or keys, which a card never carries.`,
+    );
+    expect(onCard).not.toHaveBeenCalled();
   });
 
   /**

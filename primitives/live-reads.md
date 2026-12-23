@@ -51,7 +51,7 @@ Views are derived, so they are re-created rather than altered: every migration a
 ## Authority
 
 Reads are read-only; no read changes state.
-Access is declared, and the host enforces it: a plugin manifest's `capabilities.reads`, a panel `manifest.json`'s `reads` (a subset of `PANEL_READ_NAMES`), a crewmate card's `reads` and `sql` on `emit_card` (the same subset and published views, checked when the card is emitted and granted only while it is open), and the `sql` grant naming the views a query may reach.
+Access is declared, and the host enforces it: a plugin manifest's `capabilities.reads`, a panel `manifest.json`'s `reads` (a subset of `PANEL_READ_NAMES`), a card's `reads` and `sql` on `emit_card`, the crewmate's or the first mate's (the same subset and published views, checked when the card is emitted and granted only while it is open), and the `sql` grant naming the views a query may reach.
 The grant is added by the host from the manifest or the card's saved lists (`ReadGrant`, passed to `toRequest`), never by the subscriber, whose args are strict.
 The host also marks every frame that is not the app's own (`panel`), and its `feed.recent` and `tasks.detail` then name each Claude account without its sign-in email, as `v_feed_v1` does.
 An undeclared read throws at the call in one wording for both realms (`undeclaredReadMessage`), and a frame's undeclared read is refused as `read_not_declared`.
@@ -61,7 +61,7 @@ The catalog deliberately has no card-content read (a plugin must not read other 
 
 - Panels declare reads and receive them as `PanelProps.reads` ([panels.md](panels.md)).
 - Frames (card bodies, Observe, framed panels) subscribe over the bridge's `inf.subscribe` ([cards-and-consent.md](cards-and-consent.md) for the card side).
-  A crewmate's card mounts with the reads and views it declared while it is open, through the same `frameReads` shaping a framed panel uses; an ended or past card mounts with none ([the UI plugin system](../docs/ui-plugins.md), "A card's reads").
+  A card, the crewmate's or the first mate's, mounts with the reads and views it declared while it is open, through the same `frameReads` shaping a framed panel uses; an ended or past card mounts with none ([the UI plugin system](../docs/ui-plugins.md), "A card's reads").
 - Paired views and a home on another computer reach the same channels by their declared `reach` ([connection](../docs/connection.md)).
 - The task record's facts come from their one writer ([tasks.md](tasks.md)); a read only projects them.
 
@@ -94,7 +94,7 @@ Unknown values stay unknown in a read and in a view column (a count nobody recor
 - [`../src/renderer/src/plugins/reads/executor.test.ts`](../src/renderer/src/plugins/reads/executor.test.ts), [`appExecutor.test.ts`](../src/renderer/src/plugins/reads/appExecutor.test.ts) and [`sharedPush.test.ts`](../src/renderer/src/plugins/reads/sharedPush.test.ts): coalescing, deltas, staleness and shared pushes.
 - [`../src/core/sql/sqlEngine.test.ts`](../src/core/sql/sqlEngine.test.ts) and [`../src/core/sql/sqlService.test.ts`](../src/core/sql/sqlService.test.ts): name proving, read-only refusal and the timeout kill.
 - [`../tests/e2e/token-dashboard.spec.ts`](../tests/e2e/token-dashboard.spec.ts): a turn's usage reaching a painted panel through the views.
-- [`../tests/card-read-grant.test.ts`](../tests/card-read-grant.test.ts): a card's frame reads only what its open card declared, for every declaration, author, state and ask.
+- [`../tests/card-read-grant.test.ts`](../tests/card-read-grant.test.ts): a card's frame reads only what its open card declared, for every subset of three reads and two views, both authors, open and ended, and five asks.
 
 ## Where the detail lives
 

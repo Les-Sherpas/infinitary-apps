@@ -870,14 +870,14 @@ export function cardReadsOf(
   const unknownRead = named.find((read) => !(PANEL_READ_NAMES as readonly string[]).includes(read));
   if (unknownRead !== undefined)
     throw cardReadsRefusal(
-      // i18n-exempt: a refusal served only to the crewmate's model
+      // i18n-exempt: a refusal served only to the model that emits the card
       `reads names "${unknownRead}", which is not a read a card may use: name only ${PANEL_READ_NAMES.join(", ")}, and emit it again.`,
     );
   const views = [...new Set((sql ?? []).map((view) => view.trim()).filter(Boolean))];
   const unknownView = views.find((view) => !isPublishedView(view));
   if (unknownView !== undefined)
     throw cardReadsRefusal(
-      // i18n-exempt: a refusal served only to the crewmate's model
+      // i18n-exempt: a refusal served only to the model that emits the card
       `sql names "${unknownView}", which is not a view this version publishes: name only ${SQL_VIEWS.join(", ")}, and emit it again.`,
     );
   return {

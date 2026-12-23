@@ -236,6 +236,12 @@ export function cardPictureRoot(spec: {
 export type FirstmateCardFolders = {
   /** Each task the card names, in the order it names them. */
   tasks: FirstmateCardTask[];
+  /**
+   * The app's own sign-ins and keys on this computer (`protectedPlaces`): a
+   * card file that reaches one, a hard link in a named evidence folder
+   * included, is refused as a crewmate's is.
+   */
+  protectedPlaces?: readonly string[];
   probe?: MediaProbe;
   typefaceProbe?: TypefaceProbe;
 };
@@ -455,7 +461,9 @@ function crewmateHomes(homes: PictureHomes, owner: CopyOwner): Homes {
 /** A task the first mate's card names, its evidence folder resolved through every symlink. */
 export type ResolvedTask = FirstmateCardTask & { realEvidence?: string };
 
-export async function resolvedTasks(folders: Pick<FirstmateCardFolders, "tasks">): Promise<ResolvedTask[]> {
+export async function resolvedTasks(
+  folders: Pick<FirstmateCardFolders, "tasks">,
+): Promise<ResolvedTask[]> {
   return Promise.all(
     folders.tasks.map(async (task) => {
       if (task.elsewhere !== undefined || !task.evidenceDir) return task;
@@ -1074,7 +1082,11 @@ export async function verifyCardImages(
             : `${DATA_REFUSED}: there is no working copy here to name a data file from; put the data in the body instead.`,
     );
   }
-  if ("tasks" in root ? root.tasks.some((task) => !isPictureTaskId(task.taskId)) : !isPictureTaskId(root.taskId)) {
+  if (
+    "tasks" in root
+      ? root.tasks.some((task) => !isPictureTaskId(task.taskId))
+      : !isPictureTaskId(root.taskId)
+  ) {
     throw new Error(
       sounds.length > 0
         ? `${SOUND_REFUSED}: this task cannot keep sound clips.`
