@@ -24,6 +24,12 @@ type InstallerRun = (
 ) => Promise<unknown>;
 const vendor = { claude: "https://claude.ai/install", codex: "https://chatgpt.com/codex/install" };
 
+const runUnattended: InstallerRun = (command, args, options) => {
+  const done = exec(command, args, options);
+  done.child.stdin?.end();
+  return done;
+};
+
 export async function missingClients(): Promise<SetupClient[]> {
   const [claude, codex] = await Promise.all([checkClaudeClient(), checkCodexCli()]);
   const missing: SetupClient[] = [];
@@ -35,13 +41,15 @@ export async function missingClients(): Promise<SetupClient[]> {
 /** The order selects a vendor, never a URL, path or command. Fetch the entire installer before starting it. */
 export async function runClientInstaller(
   client: SetupClient,
-  run: InstallerRun = exec,
+  run: InstallerRun = runUnattended,
   platform = hostPlatform(),
 ): Promise<void> {
   const windows = platform === "win32";
   const file = windows ? "install.ps1" : "install.sh";
   const cwd = await mkdtemp(join(tmpdir(), "infinitary-setup-"));
-  const options = { cwd, env: hostEnv(), windowsHide: true, timeout: 5 * 60_000 };
+  // Codex also reads /dev/tty when Infinitary runs from a terminal, even with stdin closed.
+  const env = hostEnv(client === "codex" ? { CODEX_NON_INTERACTIVE: "1" } : {});
+  const options = { cwd, env, windowsHide: true, timeout: 5 * 60_000 };
   try {
     await run(
       windows ? "curl.exe" : "curl",
@@ -94,6 +102,25 @@ export function installClient(
   return done;
 }
 
+const SETUP_PREFIX = "client-setup-";
+
+function finishSetup(tasks: TaskService, id: string, ok: boolean): void {
+  tasks.close(id, {
+    actor: "host",
+    status: ok ? "done" : "dropped",
+    reason: ok ? "settled" : "failed",
+    said: said(ok ? "accountsClientReady" : "accountsInstallFailed"),
+  });
+}
+
+/** Only this home held the install reply, even when a work computer ran the command. */
+export function closeInterruptedSetups(tasks: TaskService): void {
+  for (const task of tasks.listActive()) {
+    if (task.kind === "operation" && task.id.startsWith(SETUP_PREFIX))
+      finishSetup(tasks, task.id, false);
+  }
+}
+
 /** A setup operation needs no model account: the missing client may be the person's first. */
 export function clientSetup(services: {
   tasks: TaskService;
@@ -119,7 +146,7 @@ export function clientSetup(services: {
       const key = JSON.stringify([client, device]);
       const existing = running.get(key);
       if (existing) return existing;
-      const id = `client-setup-${randomUUID()}`;
+      const id = SETUP_PREFIX + randomUUID();
       const title = client === "claude" ? m.accountsInstallClaude() : m.accountsInstallCodex();
       tasks.create({
         id,
@@ -139,13 +166,7 @@ export function clientSetup(services: {
         } catch {
           ok = false;
         }
-        if (tasks.get(id)?.status === "active")
-          tasks.close(id, {
-            actor: "host",
-            status: ok ? "done" : "dropped",
-            reason: ok ? "settled" : "failed",
-            said: said(ok ? "accountsClientReady" : "accountsInstallFailed"),
-          });
+        if (tasks.get(id)?.status === "active") finishSetup(tasks, id, ok);
         return ok;
       })().finally(() => running.delete(key));
       running.set(key, run);

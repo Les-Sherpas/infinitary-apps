@@ -3,8 +3,14 @@ import { PROTOCOL_VERSION } from "@shared/ipc";
 import { expect, it } from "vitest";
 import { DeviceSignIns } from "../devices/deviceSignIns";
 import { openInMemoryDatabase } from "../storage/db";
+import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { clientSetup, installClient, runClientInstaller } from "./clientSetup";
+import {
+  clientSetup,
+  closeInterruptedSetups,
+  installClient,
+  runClientInstaller,
+} from "./clientSetup";
 
 // docs/subscriptions-tab.md: an Install click may only start that client's own user installer, then check it again.
 it("runs a single fixed installer only for a missing client and confirms its result", async () => {
@@ -16,11 +22,13 @@ it("runs a single fixed installer only for a missing client and confirms its res
         const prefix = client === "claude" ? "https://claude.ai/" : "https://chatgpt.com/codex/";
         const commands: string[][] = [];
         const folders = new Set<string>();
+        let nonInteractive: string | undefined;
         const run = () =>
           runClientInstaller(
             client,
-            async (program, args, { cwd }) => {
+            async (program, args, { cwd, env }) => {
               folders.add(cwd);
+              if (program === "sh") nonInteractive = env.CODEX_NON_INTERACTIVE;
               commands.push([program, ...args]);
               if (state === "download failed") throw new Error("Could not download the installer");
             },
@@ -46,10 +54,49 @@ it("runs a single fixed installer only for a missing client and confirms its res
             windows ? "powershell.exe" : client === "claude" ? "bash" : "sh",
           );
           expect(commands[1]?.at(-1)).toBe(file);
+          // Codex can read the controlling terminal even without stdin (docs/run.md).
+          if (client === "codex" && !windows) expect(nonInteractive).toBe("1");
         }
         expect(folders.size).toBe(1);
         for (const folder of folders) expect(existsSync(folder)).toBe(false);
       }
+});
+
+// A restarted home cannot resume an installer, even if the command ran elsewhere (docs/subscriptions-tab.md).
+it("drops only active setup operations on restart, with a translatable failure", () => {
+  const db = openInMemoryDatabase();
+  try {
+    const before = new TaskService({ db, strict: true });
+    const dropped: string[] = [];
+    const kept: string[] = [];
+    for (const deviceId of [undefined, "studio"])
+      for (const kind of ["operation", "work"] as const)
+        for (const setup of [false, true]) {
+          const id = `${setup ? "client-setup" : "project-setup"}-${kind}-${deviceId ?? "home"}`;
+          seedTask(before, {
+            id,
+            kind,
+            title: setup ? "Install Codex CLI" : "Set up a project",
+            status: "running",
+            ...(deviceId ? { deviceId } : {}),
+          });
+          (kind === "operation" && setup ? dropped : kept).push(id);
+        }
+    const after = new TaskService({ db, strict: true });
+    closeInterruptedSetups(after);
+    for (const id of dropped) {
+      expect(after.get(id)).toMatchObject({ status: "dropped", closedReason: "failed" });
+      expect(after.timeline(id).at(-1)?.data?.said).toEqual({ m: "accountsInstallFailed" });
+    }
+    expect(
+      after
+        .listActive()
+        .map((task) => task.id)
+        .sort(),
+    ).toEqual(kept.sort());
+  } finally {
+    db.close();
+  }
 });
 
 // docs/subscriptions-tab.md: a missing client is installed on the named computer, with a task and a fresh reading.

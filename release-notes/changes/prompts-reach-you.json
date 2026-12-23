@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "devices",
       "title": "Answer more requests from another computer",
-      "body": "Choose a file for a task’s browser in the window you’re using. If macOS asks about another app’s data, stop the command from the task or open Screen Sharing from a Mac. Settings names the Mac that needs Local Network access and lets you install Claude Code or the Codex CLI on the computer that needs it.",
+      "body": "Choose a file for a task’s browser in the window you’re using. If macOS asks about another app’s data, stop the command from the task or open Screen Sharing from another Mac. Settings names the Mac that needs Local Network access and lets you install Claude Code or the Codex CLI on the computer that needs it.",
       "picture": {
         "dark": "prompts-reach-you-dark.webp",
         "light": "prompts-reach-you-light.webp",

@@ -192,7 +192,10 @@ While that computer runs an older Infinitary, the chip stays and reads "update I
 In **Add account**, every desktop window offers **Install Claude Code** or **Install Codex CLI** for a missing client on the computer named by that group.
 A click starts a setup task, an operation that needs no model account, and runs the vendor’s own installer as that computer’s user without asking for administrator rights.
 The installer is fixed by the choice of client; the window sends no command, path or URL.
+The installer gets no input, and `CODEX_NON_INTERACTIVE=1` keeps Codex from asking to start on the terminal that launched Infinitary.
 A fresh client check and a new reading of the group follow installation; signing in is a separate choice.
+A first mate that restarts before it hears the result closes the setup task as failed, even for an install on another computer.
+It cannot resume the installer, and a new click checks for the client before running it again.
 Codex subscriptions still work without the CLI, which is needed for saved resets.
 An older work computer keeps the installation note and receives no install order.
 The sign-in runs there and is drawn by the same sign-in step under the row or foot that started it, headed "Sign in to Codex on Mac mini": a code to read with Copy code and Copy code and open, and Get a new code once it runs out, a code to paste back, the address the browser ends on, or a key, with "It goes to Mac mini once.

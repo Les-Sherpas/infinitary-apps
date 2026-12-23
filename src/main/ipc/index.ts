@@ -29,6 +29,7 @@ import {
 import { isMoveCommand } from "@shared/keyboard";
 import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import type { ResetAnswer } from "@shared/reset";
+import { screenSharingHost } from "@shared/thisMac";
 import type { RecognizerClient, RecognizerPlace } from "@shared/voiceRecognizer";
 import {
   app,
@@ -188,22 +189,11 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:devices:this-mac", rendererSource, () => shell.thisMac());
   // Never accept a URL from the page or widen the general external-link gate to VNC.
   handleInvoke("inf:devices:screen-sharing", rendererSource, async () => {
-    if (hostPlatform() !== "darwin") return false;
-    const window = shell.thisMac();
-    // Prefer the address that brought the window to this Mac, even across networks.
-    const { current, name } =
-      window.role === "view"
-        ? { current: window.address, name: window.address }
-        : await shell.dispatch("inf:devices:addresses", []);
-    const address =
-      current && isIP(current)
-        ? isIP(current) === 6
-          ? `[${current}]`
-          : current
-        : name && /^[a-z0-9-]+(?:\.[a-z0-9-]+)+\.?$/i.test(name)
-          ? name
-          : null;
-    if (!address) return false;
+    const target = screenSharingHost(shell.thisMac(), hostPlatform() === "darwin");
+    if (!target) return false;
+    const ip = isIP(target);
+    if (!ip && !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+\.?$/i.test(target)) return false;
+    const address = ip === 6 ? `[${target}]` : target;
     await host.openExternal(`vnc://${address}`);
     return true;
   });

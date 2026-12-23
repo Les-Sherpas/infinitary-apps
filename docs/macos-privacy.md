@@ -44,8 +44,9 @@ An earlier line in the record never lets a window stop a later command.
 
 In Settings → Devices, the first mate’s Mac checks Local Network access with a short Bonjour browse.
 Only a policy denial names that Mac as needing permission in System Settings → Privacy & Security → Local Network.
-For either question a Mac window offers **Open Screen Sharing**: the window opens `vnc://` for the first mate’s address, not an address a page supplies.
-The other Mac must already allow Screen Sharing, and the person answers macOS there.
+For either question, a window on another Mac offers **Open Screen Sharing** for the address it paired with, never an address a page supplies.
+The first mate’s Mac must already allow Screen Sharing.
+On its own screen the person can answer macOS directly, so the window offers no button and refuses to open `vnc://` to itself.
 
 What it does not cover:
 

@@ -1,11 +1,15 @@
 import * as m from "@shared/i18n/messages.generated";
+import { screenSharingHost } from "@shared/thisMac";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 
 /** Only a live read can offer Stop. A task's older timeline lines outlive its command. */
 export function MacPrompt({ task }: { task?: { id: string } }) {
   const taskId = task?.id;
+  const mac = thisDesktop().mac;
+  const share = useShellStore((s) => screenSharingHost(s.thisMac, mac));
   const [prompt, setPrompt] = useState<{ computer: string; token?: string } | null>(null);
   const [failed, setFailed] = useState(false);
   const latest = useRef(0);
@@ -36,26 +40,28 @@ export function MacPrompt({ task }: { task?: { id: string } }) {
       <span>
         {taskId ? m.accountsPrivacyOn({ computer }) : m.accountsLocalNetworkOn({ computer })}
       </span>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
-        {taskId && token && (
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => void act(window.infinitary.devices.stopCommand(taskId, token))}
-          >
-            {m.accountsStopCommand()}
-          </Button>
-        )}
-        {thisDesktop().mac && (
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => void act(window.infinitary.devices.screenSharing())}
-          >
-            {m.accountsOpenScreenSharing()}
-          </Button>
-        )}
-      </div>
+      {(share || (taskId && token)) && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
+          {taskId && token && (
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => void act(window.infinitary.devices.stopCommand(taskId, token))}
+            >
+              {m.accountsStopCommand()}
+            </Button>
+          )}
+          {share && (
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => void act(window.infinitary.devices.screenSharing())}
+            >
+              {m.accountsOpenScreenSharing()}
+            </Button>
+          )}
+        </div>
+      )}
       {failed && <span>{m.accountsMacPromptFailed({ computer })}</span>}
     </div>
   );
