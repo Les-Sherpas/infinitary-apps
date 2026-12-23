@@ -1210,6 +1210,7 @@
 "cardWhyOnlyYou" = "為什麼只能由你完成：%1$@";
 "cardWordingAfter" = "建議措辭";
 "cardWordingBefore" = "目前措辭";
+"cardWorkingCueLabel" = "船員處理中，顯示其對話";
 "closeYourFirstMate" = "你的大副：「%1$@」";
 "closedDropped" = "%1$@ 已放棄";
 "closedFinished" = "%1$@ 已完成";

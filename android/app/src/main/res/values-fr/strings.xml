@@ -1593,6 +1593,7 @@
     <string name="cardWhyOnlyYou">Pourquoi vous seul : %1$s</string>
     <string name="cardWordingAfter">Formulation proposée</string>
     <string name="cardWordingBefore">Formulation actuelle</string>
+    <string name="cardWorkingCueLabel">Équipier au travail, afficher sa conversation</string>
     <string name="closeYourFirstMate">Votre second : « %1$s »</string>
     <string name="closedDropped">%1$s écartée</string>
     <string name="closedFinished">%1$s terminée</string>

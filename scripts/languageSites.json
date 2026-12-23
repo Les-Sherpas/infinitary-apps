@@ -684,6 +684,7 @@
           "ar-XB home/card-overlay-no-view-switch",
           "ar-XB home/card-overlay-stays",
           "ar-XB home/card-overlay-thread",
+          "ar-XB home/card-working-before-thread",
           "ar-XB home/keep-cards-maximized",
           "ar-XB home/phase4-cards",
           "pl home/card-list-room",
@@ -693,6 +694,7 @@
           "pl home/card-overlay-no-view-switch",
           "pl home/card-overlay-stays",
           "pl home/card-overlay-thread",
+          "pl home/card-working-before-thread",
           "pl home/keep-cards-maximized",
           "pl home/phase4-cards"
         ],
@@ -2030,6 +2032,7 @@
       },
       {
         "on": [
+          "en-XA home/card-working-before-thread",
           "en-XA home/phase4-cards"
         ],
         "issues": [

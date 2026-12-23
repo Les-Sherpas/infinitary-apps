@@ -1669,6 +1669,7 @@
     <string name="cardWhyOnlyYou">Dlaczego tylko ty: %1$s</string>
     <string name="cardWordingAfter">Proponowane brzmienie</string>
     <string name="cardWordingBefore">Obecne brzmienie</string>
+    <string name="cardWorkingCueLabel">Członek załogi pracuje, pokaż jego rozmowę</string>
     <string name="closeYourFirstMate">Twój pierwszy oficer: „%1$s”</string>
     <string name="closedDropped">Zadanie %1$s porzucone</string>
     <string name="closedFinished">Zadanie %1$s ukończone</string>

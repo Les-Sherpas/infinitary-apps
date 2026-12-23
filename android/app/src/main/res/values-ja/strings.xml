@@ -1441,6 +1441,7 @@
     <string name="cardWhyOnlyYou">あなたにしかできない理由：%1$s</string>
     <string name="cardWordingAfter">提案する文言</string>
     <string name="cardWordingBefore">現在の文言</string>
+    <string name="cardWorkingCueLabel">乗組員が作業中、会話を表示</string>
     <string name="closeYourFirstMate">一等航海士：「%1$s」</string>
     <string name="closedDropped">%1$s 取りやめ</string>
     <string name="closedFinished">%1$s 完了</string>

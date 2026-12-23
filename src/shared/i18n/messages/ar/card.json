@@ -1003,5 +1003,6 @@
   "cardUseSavedResets": "استخدام إعادات التعيين المحفوظة تلقائيًا",
   "cardWhyOnlyYou": "لماذا أنت وحدك: {reason}",
   "cardWordingAfter": "الصياغة المقترحة",
-  "cardWordingBefore": "الصياغة الحالية"
+  "cardWordingBefore": "الصياغة الحالية",
+  "cardWorkingCueLabel": "فرد الطاقم يعمل، اعرض محادثته"
 }

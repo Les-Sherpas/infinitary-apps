@@ -1210,6 +1210,7 @@
 "cardWhyOnlyYou" = "선장님만 할 수 있는 이유: %1$@";
 "cardWordingAfter" = "제안하는 문구";
 "cardWordingBefore" = "현재 문구";
+"cardWorkingCueLabel" = "선원 작업 중, 선원의 대화 보기";
 "closeYourFirstMate" = "일등항해사: “%1$@”";
 "closedDropped" = "%1$@ 중단됨";
 "closedFinished" = "%1$@ 끝남";

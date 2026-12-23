@@ -1669,6 +1669,7 @@
     <string name="cardWhyOnlyYou">Почему только вы: %1$s</string>
     <string name="cardWordingAfter">Предлагаемая формулировка</string>
     <string name="cardWordingBefore">Текущая формулировка</string>
+    <string name="cardWorkingCueLabel">Член экипажа работает, показать его разговор</string>
     <string name="closeYourFirstMate">Ваш старпом: «%1$s»</string>
     <string name="closedDropped">Задача %1$s снята</string>
     <string name="closedFinished">Задача %1$s завершена</string>

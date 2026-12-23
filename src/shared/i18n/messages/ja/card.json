@@ -778,5 +778,6 @@
   "cardUseSavedResets": "保存済みのリセットを自動で使う",
   "cardWhyOnlyYou": "あなたにしかできない理由：{reason}",
   "cardWordingAfter": "提案する文言",
-  "cardWordingBefore": "現在の文言"
+  "cardWordingBefore": "現在の文言",
+  "cardWorkingCueLabel": "乗組員が作業中、会話を表示"
 }

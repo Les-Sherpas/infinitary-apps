@@ -913,5 +913,6 @@
   "cardUseSavedResets": "Uplatňovat uložené resety automaticky",
   "cardWhyOnlyYou": "Proč jen vy: {reason}",
   "cardWordingAfter": "Navrhované znění",
-  "cardWordingBefore": "Současné znění"
+  "cardWordingBefore": "Současné znění",
+  "cardWorkingCueLabel": "Člen posádky pracuje, zobrazit jeho konverzaci"
 }

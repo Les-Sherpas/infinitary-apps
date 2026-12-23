@@ -823,5 +823,6 @@
   "cardUseSavedResets": "Use saved resets on their own",
   "cardWhyOnlyYou": "Why only you: {reason}",
   "cardWordingAfter": "Proposed wording",
-  "cardWordingBefore": "Current wording"
+  "cardWordingBefore": "Current wording",
+  "cardWorkingCueLabel": "Crewmate working, show its conversation"
 }

@@ -778,5 +778,6 @@
   "cardUseSavedResets": "自動使用已儲存的重設",
   "cardWhyOnlyYou": "為什麼只能由你完成：{reason}",
   "cardWordingAfter": "建議措辭",
-  "cardWordingBefore": "目前措辭"
+  "cardWordingBefore": "目前措辭",
+  "cardWorkingCueLabel": "船員處理中，顯示其對話"
 }

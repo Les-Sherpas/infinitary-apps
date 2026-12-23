@@ -1210,6 +1210,7 @@
 "cardWhyOnlyYou" = "Dlaczego tylko ty: %1$@";
 "cardWordingAfter" = "Proponowane brzmienie";
 "cardWordingBefore" = "Obecne brzmienie";
+"cardWorkingCueLabel" = "Członek załogi pracuje, pokaż jego rozmowę";
 "closeYourFirstMate" = "Twój pierwszy oficer: „%1$@”";
 "closedDropped" = "Zadanie %1$@ porzucone";
 "closedFinished" = "Zadanie %1$@ ukończone";
