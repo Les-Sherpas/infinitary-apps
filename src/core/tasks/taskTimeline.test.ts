@@ -511,7 +511,9 @@ it("words a revised card's thread line in the window's language, its English sav
     status: "idle",
     intent: { goal: "The practice release passes.", userWords: "check the practice release" },
   });
-  world.cards.emitCrewmateCard("revised", decision, "Practice", "GPT-6 Sol");
+  const cardId = world.cards.emitCrewmateCard("revised", decision, "Practice", "GPT-6 Sol");
+  // A revision writes its line only into a thread that already has one.
+  world.cards.addMessage(cardId, "captain", "does the Linux run change which fix to keep?");
   world.cards.emitCrewmateCard(
     "revised",
     {
@@ -534,7 +536,10 @@ it("words a revised card's thread line in the window's language, its English sav
   }).detail("revised");
   const line = (detail: TaskDetail) =>
     detail.timeline
-      ?.filter((reading) => reading.entry.content.kind === "card-message")
+      ?.filter(
+        (reading) =>
+          reading.entry.content.kind === "card-message" && reading.entry.actor?.kind === "host",
+      )
       .map((reading) => [reading.entry.summary, reading.text]);
   expect(line(record)).toEqual([
     ["Changed the title and the choices", "Changed the title and the choices"],
