@@ -76,8 +76,10 @@ The same Claude account cannot connect twice: a sign-in whose login (the account
 Disconnecting an account signs its own folder out with the client's `auth logout` and removes the folder; the Terminal's login is never touched.
 
 Every session, the allowance meter and each health read of an account use its folder (`configDirOf`, `claudeStoreDirOf`).
-The meter asks Anthropic's usage endpoint with the account's own login. Keychain reads name its exact item and accept only Claude Code's own item names (`isClaudeCodeService`).
-On a first mate's Mac, paired and unattended reads use only a login the app already holds and can still match to the store. Otherwise the installed client reads the allowance when the folder is free (`docs/quota.md`).
+The meter asks Anthropic's usage endpoint with the account's own login.
+Keychain reads name its exact item and accept only Claude Code's own item names (`isClaudeCodeService`).
+On a first mate's Mac, paired and unattended reads use only a login the app already holds and can still match to the store.
+Otherwise the installed client reads the allowance when the folder is free (`docs/quota.md`).
 Who is signed in and which plan come from the client's own status of that folder.
 The person's own `~/.claude` still supplies their instructions, skills, plugins and company setup: the app reads those from `~/.claude` itself and serves them, sessions run with `settingSources: []`, and access and company settings are read from `~/.claude/settings.json`, whichever folder holds the login.
 
