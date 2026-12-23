@@ -106,7 +106,11 @@ describe("a terminal step as each window reads it", () => {
 // reads stays as it was.
 
 /** A push recorded as the connection records one, with the Activity stamp an event that changes Activity carries. */
-function recorded(channel: string, payload: unknown, stamp: { changesFeed?: true } = {}): JournalEntry {
+function recorded(
+  channel: string,
+  payload: unknown,
+  stamp: { changesFeed?: true } = {},
+): JournalEntry {
   return new EventJournal().record(
     (seq) => JSON.stringify({ t: "push", seq, channel, payload, ...stamp }),
     channel,
@@ -225,52 +229,52 @@ describe("formal verification: every window reads a push as if its frame were re
     let cases = 0;
     for (const [name, payload] of payloads)
       for (const stamp of stamps)
-      for (const run of runs) {
-        const expected = (entry: JournalEntry) =>
-          run.map((window) => eachWindowAlone(cardText(entry, window), window.reads));
-        const pushThenCatchUp = recorded("inf:cards", payload, stamp);
-        const pushed = terminalStepFrames(pushThenCatchUp, { payload, ...stamp });
-        const sent = run.map((window) =>
-          pushed(cardText(pushThenCatchUp, window), window.spelling, window.reads),
-        );
-        const caughtUp = run.map((window) =>
-          terminalStepFrames(pushThenCatchUp)(
-            cardText(pushThenCatchUp, window),
-            window.spelling,
-            window.reads,
-          ),
-        );
-        const catchUpThenPush = recorded("inf:cards", payload, stamp);
-        const caughtUpFirst = run.map((window) =>
-          terminalStepFrames(catchUpThenPush)(
-            cardText(catchUpThenPush, window),
-            window.spelling,
-            window.reads,
-          ),
-        );
-        const pushedLater = terminalStepFrames(catchUpThenPush, { payload, ...stamp });
-        const sentLater = run.map((window) =>
-          pushedLater(cardText(catchUpThenPush, window), window.spelling, window.reads),
-        );
-        const want = expected(pushThenCatchUp);
-        const wantLater = expected(catchUpThenPush);
-        if (
-          sent.some((text, i) => text !== want[i]) ||
-          caughtUp.some((text, i) => text !== want[i]) ||
-          caughtUpFirst.some((text, i) => text !== wantLater[i]) ||
-          sentLater.some((text, i) => text !== wantLater[i])
-        )
-          expect({ name, stamp, run, sent, caughtUp, caughtUpFirst, sentLater }).toEqual({
-            name,
-            stamp,
-            run,
-            sent: want,
-            caughtUp: want,
-            caughtUpFirst: wantLater,
-            sentLater: wantLater,
-          });
-        cases++;
-      }
+        for (const run of runs) {
+          const expected = (entry: JournalEntry) =>
+            run.map((window) => eachWindowAlone(cardText(entry, window), window.reads));
+          const pushThenCatchUp = recorded("inf:cards", payload, stamp);
+          const pushed = terminalStepFrames(pushThenCatchUp, { payload, ...stamp });
+          const sent = run.map((window) =>
+            pushed(cardText(pushThenCatchUp, window), window.spelling, window.reads),
+          );
+          const caughtUp = run.map((window) =>
+            terminalStepFrames(pushThenCatchUp)(
+              cardText(pushThenCatchUp, window),
+              window.spelling,
+              window.reads,
+            ),
+          );
+          const catchUpThenPush = recorded("inf:cards", payload, stamp);
+          const caughtUpFirst = run.map((window) =>
+            terminalStepFrames(catchUpThenPush)(
+              cardText(catchUpThenPush, window),
+              window.spelling,
+              window.reads,
+            ),
+          );
+          const pushedLater = terminalStepFrames(catchUpThenPush, { payload, ...stamp });
+          const sentLater = run.map((window) =>
+            pushedLater(cardText(catchUpThenPush, window), window.spelling, window.reads),
+          );
+          const want = expected(pushThenCatchUp);
+          const wantLater = expected(catchUpThenPush);
+          if (
+            sent.some((text, i) => text !== want[i]) ||
+            caughtUp.some((text, i) => text !== want[i]) ||
+            caughtUpFirst.some((text, i) => text !== wantLater[i]) ||
+            sentLater.some((text, i) => text !== wantLater[i])
+          )
+            expect({ name, stamp, run, sent, caughtUp, caughtUpFirst, sentLater }).toEqual({
+              name,
+              stamp,
+              run,
+              sent: want,
+              caughtUp: want,
+              caughtUpFirst: wantLater,
+              sentLater: wantLater,
+            });
+          cases++;
+        }
     expect(cases).toBe(payloads.length * stamps.length * (24 + 24 ** 2));
   });
 });

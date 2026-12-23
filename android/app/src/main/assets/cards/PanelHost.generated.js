@@ -325805,7 +325805,13 @@ ${FRAME_KEYBOARD_SCRIPT}
       t: literal("push"),
       seq: number().int().positive(),
       channel: string(),
-      payload: unknown()
+      payload: unknown(),
+      /**
+       * On an `inf:event` push whose event changes what Activity holds
+       * (`changesFeed`, `src/shared/feed.ts`), from a home with
+       * `feed-push-stamp`; absent on every other push.
+       */
+      changesFeed: literal(true).optional()
     }),
     /**
      * A push for this connection alone, such as a picture of a task's page it
