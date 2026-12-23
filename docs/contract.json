@@ -143435,6 +143435,29 @@
                       "type": "string",
                       "const": "heartbeat"
                     },
+                    "runbook": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "brought": {
+                          "type": "boolean"
+                        },
+                        "builtin": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "brought"
+                      ]
+                    },
                     "source": {
                       "type": "object",
                       "properties": {
@@ -144301,6 +144324,29 @@
                     "brought": {
                       "type": "string",
                       "const": "heartbeat"
+                    },
+                    "runbook": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "brought": {
+                          "type": "boolean"
+                        },
+                        "builtin": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "brought"
+                      ]
                     },
                     "source": {
                       "type": "object",
@@ -146049,6 +146095,29 @@
             "type": "string",
             "const": "heartbeat"
           },
+          "runbook": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "brought": {
+                "type": "boolean"
+              },
+              "builtin": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "brought"
+            ]
+          },
           "source": {
             "type": "object",
             "properties": {
@@ -146630,6 +146699,29 @@
               "brought": {
                 "type": "string",
                 "const": "heartbeat"
+              },
+              "runbook": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "brought": {
+                    "type": "boolean"
+                  },
+                  "builtin": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "brought"
+                ]
               },
               "source": {
                 "type": "object",
@@ -147218,6 +147310,29 @@
           "brought": {
             "type": "string",
             "const": "heartbeat"
+          },
+          "runbook": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "brought": {
+                "type": "boolean"
+              },
+              "builtin": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "brought"
+            ]
           },
           "source": {
             "type": "object",

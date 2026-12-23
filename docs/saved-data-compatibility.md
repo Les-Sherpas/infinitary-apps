@@ -1413,3 +1413,13 @@ It never rewrites the label, a free note, or an offer.
 Views read no new column.
 The migration history guard refuses an older build.
 Undoing this change requires restoring the pre-upgrade copy, since new observations can also hold the fact.
+
+## The runbook a rule comes with
+
+A migration adds nullable `schedules.runbook_id` and `schedules.runbook_key`: the runbook a rule comes with, and the key of the rule file that brought it, left empty for a rule the first mate tied to the runbook (`docs/automation.md`, "Rules a runbook brings"; `src/core/storage/runbookRuleMigration.ts`).
+The same migration marks a saved `heartbeat` rule as the Heartbeat runbook's own, so it keeps its id, runs, notes and paused state; every other saved rule keeps null and is nobody's runbook rule.
+The Scheduler is the columns' only writer.
+An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
+An older side reading the automation list still sees the heartbeat rule as brought through `brought`, and the new `runbook` field is optional, so it shows every other runbook rule as an ordinary rule whose edit the home refuses.
+A runbook folder on disk is read in a new way too: a `rules` folder in a personal runbook must now hold valid `<key>.json` and `<key>.md` pairs, or that runbook reads as unreadable until it is repaired, and an added or project runbook holding one reads as unreadable (`docs/runbooks.md`, "Rules a runbook brings"); no file is rewritten, and an older build ignores the folder.
+No published view reads the columns; undoing it drops both columns and removes the migration's history row.
