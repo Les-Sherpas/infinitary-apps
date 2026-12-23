@@ -57,6 +57,7 @@
   "feedCaptainSaid": "船长：{preview}",
   "feedCaptainSet": "船长 · {text}",
   "feedCaptainSetInPanel": "船长，在 {panel} 面板中 · {text}",
+  "feedCardView": "{who}{computer} · {view}",
   "feedCareQuick": "快速",
   "feedCareReviewed": "谨慎",
   "feedCareStandard": "默认",

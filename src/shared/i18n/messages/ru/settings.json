@@ -65,6 +65,8 @@
   "settingsAppearanceCardSizeDescription": "Выберите, каким размером открываются карточки. Размер каждой карточки можно изменить и потом.",
   "settingsAppearanceCardUsual": "Обычный",
   "settingsAppearanceCardWide": "Широкий",
+  "settingsAppearanceCardsList": "Карточки показаны списком",
+  "settingsAppearanceCardsStack": "Карточки показаны стопкой",
   "settingsAppearanceCrewGroupedByComputer": "Анимация экипажа сгруппирована по компьютерам",
   "settingsAppearanceCrewGroupedByProject": "Анимация экипажа сгруппирована по проектам",
   "settingsAppearanceCrewGrouping": "Группировать анимацию экипажа",

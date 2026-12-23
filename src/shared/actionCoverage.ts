@@ -624,10 +624,6 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     ],
   },
   "inf:settings:appearance:set": {
-    cardView: [
-      "window",
-      "Captain-only card presentation: the stack or the list, picked by the switch beside the pager or its key; it changes no card",
-    ],
     usageWrapped: [
       "window",
       "The Wrapped picture's look, colors, name and order of numbers, picked in Usage's Wrapped view; it changes nothing but that picture",

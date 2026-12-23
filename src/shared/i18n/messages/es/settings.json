@@ -63,6 +63,8 @@
   "settingsAppearanceCardSizeDescription": "Elige cómo se abren las tarjetas. Igual puedes cambiar el tamaño de cada una.",
   "settingsAppearanceCardUsual": "Habitual",
   "settingsAppearanceCardWide": "Ancha",
+  "settingsAppearanceCardsList": "Tarjetas en lista",
+  "settingsAppearanceCardsStack": "Tarjetas en pila",
   "settingsAppearanceCrewGroupedByComputer": "Animación de la tripulación agrupada por computadora",
   "settingsAppearanceCrewGroupedByProject": "Animación de la tripulación agrupada por proyecto",
   "settingsAppearanceCrewGrouping": "Agrupar la animación de la tripulación",

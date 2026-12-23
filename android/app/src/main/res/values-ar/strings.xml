@@ -2792,6 +2792,7 @@
     <string name="feedCaptainSaid">القبطان: %1$s</string>
     <string name="feedCaptainSet">القبطان · %1$s</string>
     <string name="feedCaptainSetInPanel">القبطان، في لوحة %1$s · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">سريع</string>
     <string name="feedCareReviewed">متأنٍّ</string>
     <string name="feedCareStandard">افتراضي</string>
@@ -4149,6 +4150,7 @@
     <string name="panelChangeAutomationPauseAll">إيقاف كل الأتمتة مؤقتًا</string>
     <string name="panelChangeAutomationState">إيقاف أتمتة مؤقتًا أو استئنافها</string>
     <string name="panelChangeCardSize">حجم البطاقات</string>
+    <string name="panelChangeCardView">عرض البطاقات المنتظرة في كومة أو قائمة</string>
     <string name="panelChangeCopyStop">إيقاف الاحتفاظ بنسخة على حاسوب آخر</string>
     <string name="panelChangeCostLimit">متى تسأل المهمة قبل أن تنفق أكثر</string>
     <string name="panelChangeCrewGrouping">كيف تجمّع رسوم الطاقم المتحركة الطاقم</string>
@@ -6583,6 +6585,8 @@
     <string name="settingsAppearanceCardSizeDescription">اختر كيف تُفتح البطاقات. يظل بإمكانك تغيير حجم كل بطاقة.</string>
     <string name="settingsAppearanceCardUsual">عادي</string>
     <string name="settingsAppearanceCardWide">عريض</string>
+    <string name="settingsAppearanceCardsList">عرض البطاقات في قائمة</string>
+    <string name="settingsAppearanceCardsStack">عرض البطاقات في كومة</string>
     <string name="settingsAppearanceCrewGroupedByComputer">جُمّعت رسوم الطاقم المتحركة حسب الحاسوب</string>
     <string name="settingsAppearanceCrewGroupedByProject">جُمّعت رسوم الطاقم المتحركة حسب المشروع</string>
     <string name="settingsAppearanceCrewGrouping">تجميع رسوم الطاقم المتحركة</string>

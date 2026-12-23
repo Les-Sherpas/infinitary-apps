@@ -84105,6 +84105,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Captain, in the ${panel} panel · ${text}`;
   }
+  function feedCardView(input2) {
+    const computer = input2.computer;
+    const view = input2.view;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${who}${computer} · ${view}`;
+      case "de":
+        return `${who}${computer} · ${view}`;
+      case "es":
+        return `${who}${computer} · ${view}`;
+      case "fr":
+        return `${who}${computer} · ${view}`;
+      case "ja":
+        return `${who}${computer} · ${view}`;
+      case "ko":
+        return `${who}${computer} · ${view}`;
+      case "pl":
+        return `${who}${computer} · ${view}`;
+      case "pt-BR":
+        return `${who}${computer} · ${view}`;
+      case "ru":
+        return `${who}${computer} · ${view}`;
+      case "vi":
+        return `${who}${computer} · ${view}`;
+      case "zh-Hans":
+        return `${who}${computer} · ${view}`;
+      case "zh-Hant":
+        return `${who}${computer} · ${view}`;
+      case "en-XA":
+        return `[${who}${computer} · ${view} ~]`;
+      case "ar-XB":
+        return `${who}${computer}‮ · ‬${view}`;
+    }
+    return `${who}${computer} · ${view}`;
+  }
   function feedCareQuick() {
     switch (currentLanguage()) {
       case "ar":
@@ -110110,6 +110146,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Card size‬`;
     }
     return `Card size`;
+  }
+  function panelChangeCardView() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض البطاقات المنتظرة في كومة أو قائمة`;
+      case "de":
+        return `Wartende Karten als Stapel oder Liste anzeigen`;
+      case "es":
+        return `Mostrar las tarjetas en espera en una pila o una lista`;
+      case "fr":
+        return `Afficher les cartes en attente en pile ou en liste`;
+      case "ja":
+        return `待っているカードをスタックまたはリストで表示`;
+      case "ko":
+        return `대기 중인 카드를 스택이나 목록으로 표시`;
+      case "pl":
+        return `Pokazuj oczekujące karty jako stos lub listę`;
+      case "pt-BR":
+        return `Mostrar os cartões em espera em pilha ou lista`;
+      case "ru":
+        return `Показывать ждущие карточки стопкой или списком`;
+      case "vi":
+        return `Hiển thị các thẻ đang chờ dạng xếp chồng hoặc danh sách`;
+      case "zh-Hans":
+        return `以卡片堆或列表显示等待中的卡片`;
+      case "zh-Hant":
+        return `以卡片堆或清單顯示等待中的卡片`;
+      case "en-XA":
+        return `[Šĥöŵ ŵáîţîñĝ çáŕðš áš á šţáçķ öŕ á ļîšţ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show waiting cards as a stack or a list‬`;
+    }
+    return `Show waiting cards as a stack or a list`;
   }
   function panelChangeCopyStop() {
     switch (currentLanguage()) {
@@ -151237,6 +151306,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Wide‬`;
     }
     return `Wide`;
+  }
+  function settingsAppearanceCardsList() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض البطاقات في قائمة`;
+      case "de":
+        return `Karten als Liste angezeigt`;
+      case "es":
+        return `Tarjetas en lista`;
+      case "fr":
+        return `Cartes affichées en liste`;
+      case "ja":
+        return `カードをリストで表示`;
+      case "ko":
+        return `카드를 목록으로 표시`;
+      case "pl":
+        return `Karty wyświetlane jako lista`;
+      case "pt-BR":
+        return `Cartões em lista`;
+      case "ru":
+        return `Карточки показаны списком`;
+      case "vi":
+        return `Hiển thị thẻ dưới dạng danh sách`;
+      case "zh-Hans":
+        return `卡片以列表显示`;
+      case "zh-Hant":
+        return `卡片以清單顯示`;
+      case "en-XA":
+        return `[Çáŕðš šĥöŵñ áš á ļîšţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cards shown as a list‬`;
+    }
+    return `Cards shown as a list`;
+  }
+  function settingsAppearanceCardsStack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض البطاقات في كومة`;
+      case "de":
+        return `Karten als Stapel angezeigt`;
+      case "es":
+        return `Tarjetas en pila`;
+      case "fr":
+        return `Cartes affichées en pile`;
+      case "ja":
+        return `カードをスタックで表示`;
+      case "ko":
+        return `카드를 스택으로 표시`;
+      case "pl":
+        return `Karty wyświetlane jako stos`;
+      case "pt-BR":
+        return `Cartões em pilha`;
+      case "ru":
+        return `Карточки показаны стопкой`;
+      case "vi":
+        return `Hiển thị thẻ dạng xếp chồng`;
+      case "zh-Hans":
+        return `卡片以卡片堆显示`;
+      case "zh-Hant":
+        return `卡片以卡片堆顯示`;
+      case "en-XA":
+        return `[Çáŕðš šĥöŵñ áš á šţáçķ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cards shown as a stack‬`;
+    }
+    return `Cards shown as a stack`;
   }
   function settingsAppearanceCrewGroupedByComputer() {
     switch (currentLanguage()) {
@@ -289337,6 +289472,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedCaptainSaid,
     feedCaptainSet,
     feedCaptainSetInPanel,
+    feedCardView,
     feedCareQuick,
     feedCareReviewed,
     feedCareStandard,
@@ -290035,6 +290171,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAutomationPauseAll,
     panelChangeAutomationState,
     panelChangeCardSize,
+    panelChangeCardView,
     panelChangeCopyStop,
     panelChangeCostLimit,
     panelChangeCrewGrouping,
@@ -291052,6 +291189,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCardSizeDescription,
     settingsAppearanceCardUsual,
     settingsAppearanceCardWide,
+    settingsAppearanceCardsList,
+    settingsAppearanceCardsStack,
     settingsAppearanceCrewGroupedByComputer,
     settingsAppearanceCrewGroupedByProject,
     settingsAppearanceCrewGrouping,
@@ -296644,6 +296783,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedCaptainSaid": ["preview"],
     "feedCaptainSet": ["text"],
     "feedCaptainSetInPanel": ["panel", "text"],
+    "feedCardView": ["computer", "view", "who"],
     "feedCareQuick": [],
     "feedCareReviewed": [],
     "feedCareStandard": [],
@@ -297342,6 +297482,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAutomationPauseAll": [],
     "panelChangeAutomationState": [],
     "panelChangeCardSize": [],
+    "panelChangeCardView": [],
     "panelChangeCopyStop": [],
     "panelChangeCostLimit": [],
     "panelChangeCrewGrouping": [],
@@ -298359,6 +298500,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCardSizeDescription": [],
     "settingsAppearanceCardUsual": [],
     "settingsAppearanceCardWide": [],
+    "settingsAppearanceCardsList": [],
+    "settingsAppearanceCardsStack": [],
     "settingsAppearanceCrewGroupedByComputer": [],
     "settingsAppearanceCrewGroupedByProject": [],
     "settingsAppearanceCrewGrouping": [],
@@ -311303,6 +311446,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "crew-labels": true,
     "crew-grouping": true,
     "side-by-side-views": true,
+    "card-view": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
     "ambient-own-style": true,

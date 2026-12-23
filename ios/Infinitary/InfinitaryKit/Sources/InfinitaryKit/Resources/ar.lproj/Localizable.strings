@@ -2077,6 +2077,7 @@
 "feedCaptainSaid" = "القبطان: %1$@";
 "feedCaptainSet" = "القبطان · %1$@";
 "feedCaptainSetInPanel" = "القبطان، في لوحة %1$@ · %2$@";
+"feedCardView" = "%3$@%1$@ · %2$@";
 "feedCareQuick" = "سريع";
 "feedCareReviewed" = "متأنٍّ";
 "feedCareStandard" = "افتراضي";
@@ -3122,6 +3123,7 @@
 "panelChangeAutomationPauseAll" = "إيقاف كل الأتمتة مؤقتًا";
 "panelChangeAutomationState" = "إيقاف أتمتة مؤقتًا أو استئنافها";
 "panelChangeCardSize" = "حجم البطاقات";
+"panelChangeCardView" = "عرض البطاقات المنتظرة في كومة أو قائمة";
 "panelChangeCopyStop" = "إيقاف الاحتفاظ بنسخة على حاسوب آخر";
 "panelChangeCostLimit" = "متى تسأل المهمة قبل أن تنفق أكثر";
 "panelChangeCrewGrouping" = "كيف تجمّع رسوم الطاقم المتحركة الطاقم";
@@ -4900,6 +4902,8 @@
 "settingsAppearanceCardSizeDescription" = "اختر كيف تُفتح البطاقات. يظل بإمكانك تغيير حجم كل بطاقة.";
 "settingsAppearanceCardUsual" = "عادي";
 "settingsAppearanceCardWide" = "عريض";
+"settingsAppearanceCardsList" = "عرض البطاقات في قائمة";
+"settingsAppearanceCardsStack" = "عرض البطاقات في كومة";
 "settingsAppearanceCrewGroupedByComputer" = "جُمّعت رسوم الطاقم المتحركة حسب الحاسوب";
 "settingsAppearanceCrewGroupedByProject" = "جُمّعت رسوم الطاقم المتحركة حسب المشروع";
 "settingsAppearanceCrewGrouping" = "تجميع رسوم الطاقم المتحركة";

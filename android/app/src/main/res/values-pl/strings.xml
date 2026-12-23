@@ -2614,6 +2614,7 @@
     <string name="feedCaptainSaid">Kapitan: %1$s</string>
     <string name="feedCaptainSet">Kapitan · %1$s</string>
     <string name="feedCaptainSetInPanel">Kapitan, w panelu %1$s · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">Szybko</string>
     <string name="feedCareReviewed">Starannie</string>
     <string name="feedCareStandard">Standardowo</string>
@@ -3893,6 +3894,7 @@
     <string name="panelChangeAutomationPauseAll">Zapauzowanie wszystkich automatyzacji</string>
     <string name="panelChangeAutomationState">Zapauzowanie lub wznowienie automatyzacji</string>
     <string name="panelChangeCardSize">Rozmiar karty</string>
+    <string name="panelChangeCardView">Pokazuj oczekujące karty jako stos lub listę</string>
     <string name="panelChangeCopyStop">Zakończenie przechowywania kopii na innym komputerze</string>
     <string name="panelChangeCostLimit">Kiedy zadanie pyta, zanim wyda więcej</string>
     <string name="panelChangeCrewGrouping">Jak animacja załogi grupuje załogę</string>
@@ -6163,6 +6165,8 @@
     <string name="settingsAppearanceCardSizeDescription">Wybierz, jak otwierają się karty. Rozmiar każdej karty nadal możesz zmienić.</string>
     <string name="settingsAppearanceCardUsual">Zwykła</string>
     <string name="settingsAppearanceCardWide">Szeroka</string>
+    <string name="settingsAppearanceCardsList">Karty wyświetlane jako lista</string>
+    <string name="settingsAppearanceCardsStack">Karty wyświetlane jako stos</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animacja załogi pogrupowana według komputerów</string>
     <string name="settingsAppearanceCrewGroupedByProject">Animacja załogi pogrupowana według projektów</string>
     <string name="settingsAppearanceCrewGrouping">Grupuj animację załogi</string>

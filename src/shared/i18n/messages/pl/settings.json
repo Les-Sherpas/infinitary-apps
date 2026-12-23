@@ -65,6 +65,8 @@
   "settingsAppearanceCardSizeDescription": "Wybierz, jak otwierają się karty. Rozmiar każdej karty nadal możesz zmienić.",
   "settingsAppearanceCardUsual": "Zwykła",
   "settingsAppearanceCardWide": "Szeroka",
+  "settingsAppearanceCardsList": "Karty wyświetlane jako lista",
+  "settingsAppearanceCardsStack": "Karty wyświetlane jako stos",
   "settingsAppearanceCrewGroupedByComputer": "Animacja załogi pogrupowana według komputerów",
   "settingsAppearanceCrewGroupedByProject": "Animacja załogi pogrupowana według projektów",
   "settingsAppearanceCrewGrouping": "Grupuj animację załogi",

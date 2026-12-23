@@ -2077,6 +2077,7 @@
 "feedCaptainSaid" = "Capitán: %1$@";
 "feedCaptainSet" = "Capitán · %1$@";
 "feedCaptainSetInPanel" = "Capitán, en el panel %1$@ · %2$@";
+"feedCardView" = "%3$@%1$@ · %2$@";
 "feedCareQuick" = "Rápido";
 "feedCareReviewed" = "Cuidadoso";
 "feedCareStandard" = "Predeterminado";
@@ -3122,6 +3123,7 @@
 "panelChangeAutomationPauseAll" = "Pausar todas las automatizaciones";
 "panelChangeAutomationState" = "Pausar o reanudar una automatización";
 "panelChangeCardSize" = "Tamaño de las tarjetas";
+"panelChangeCardView" = "Mostrar las tarjetas en espera en una pila o una lista";
 "panelChangeCopyStop" = "Dejar de guardar una copia en otra computadora";
 "panelChangeCostLimit" = "Cuándo una tarea pregunta antes de gastar más";
 "panelChangeCrewGrouping" = "Cómo agrupa la animación a la tripulación";
@@ -4900,6 +4902,8 @@
 "settingsAppearanceCardSizeDescription" = "Elige cómo se abren las tarjetas. Igual puedes cambiar el tamaño de cada una.";
 "settingsAppearanceCardUsual" = "Habitual";
 "settingsAppearanceCardWide" = "Ancha";
+"settingsAppearanceCardsList" = "Tarjetas en lista";
+"settingsAppearanceCardsStack" = "Tarjetas en pila";
 "settingsAppearanceCrewGroupedByComputer" = "Animación de la tripulación agrupada por computadora";
 "settingsAppearanceCrewGroupedByProject" = "Animación de la tripulación agrupada por proyecto";
 "settingsAppearanceCrewGrouping" = "Agrupar la animación de la tripulación";

@@ -63,6 +63,8 @@
   "settingsAppearanceCardSizeDescription": "Choisissez comment les cartes s’ouvrent. Vous pouvez toujours redimensionner chaque carte.",
   "settingsAppearanceCardUsual": "Habituelle",
   "settingsAppearanceCardWide": "Large",
+  "settingsAppearanceCardsList": "Cartes affichées en liste",
+  "settingsAppearanceCardsStack": "Cartes affichées en pile",
   "settingsAppearanceCrewGroupedByComputer": "Animation de l’équipage groupée par ordinateur",
   "settingsAppearanceCrewGroupedByProject": "Animation de l’équipage groupée par projet",
   "settingsAppearanceCrewGrouping": "Grouper l’animation de l’équipage",

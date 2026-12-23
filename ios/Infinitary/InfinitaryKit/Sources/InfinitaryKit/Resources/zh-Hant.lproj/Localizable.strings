@@ -2077,6 +2077,7 @@
 "feedCaptainSaid" = "船長：%1$@";
 "feedCaptainSet" = "船長 · %1$@";
 "feedCaptainSetInPanel" = "船長，在 %1$@ 面板中 · %2$@";
+"feedCardView" = "%3$@%1$@ · %2$@";
 "feedCareQuick" = "快速";
 "feedCareReviewed" = "謹慎";
 "feedCareStandard" = "預設";
@@ -3122,6 +3123,7 @@
 "panelChangeAutomationPauseAll" = "暫停所有自動化";
 "panelChangeAutomationState" = "暫停或恢復自動化";
 "panelChangeCardSize" = "卡片大小";
+"panelChangeCardView" = "以卡片堆或清單顯示等待中的卡片";
 "panelChangeCopyStop" = "停止在另一台電腦上保留副本";
 "panelChangeCostLimit" = "任務何時在多花之前詢問";
 "panelChangeCrewGrouping" = "船員動畫如何分組船員";
@@ -4900,6 +4902,8 @@
 "settingsAppearanceCardSizeDescription" = "選擇卡片開啟時的大小。你仍然可以調整每張卡片的大小。";
 "settingsAppearanceCardUsual" = "一般";
 "settingsAppearanceCardWide" = "寬";
+"settingsAppearanceCardsList" = "卡片以清單顯示";
+"settingsAppearanceCardsStack" = "卡片以卡片堆顯示";
 "settingsAppearanceCrewGroupedByComputer" = "船員動畫已按電腦分組";
 "settingsAppearanceCrewGroupedByProject" = "船員動畫已按專案分組";
 "settingsAppearanceCrewGrouping" = "分組船員動畫";

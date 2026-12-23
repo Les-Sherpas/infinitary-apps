@@ -2614,6 +2614,7 @@
     <string name="feedCaptainSaid">Капитан: %1$s</string>
     <string name="feedCaptainSet">Капитан · %1$s</string>
     <string name="feedCaptainSetInPanel">Капитан, в панели %1$s · %2$s</string>
+    <string name="feedCardView">%3$s%1$s · %2$s</string>
     <string name="feedCareQuick">Быстро</string>
     <string name="feedCareReviewed">Тщательно</string>
     <string name="feedCareStandard">Стандартно</string>
@@ -3893,6 +3894,7 @@
     <string name="panelChangeAutomationPauseAll">Поставить на паузу все автоматизации</string>
     <string name="panelChangeAutomationState">Поставить на паузу или возобновить автоматизацию</string>
     <string name="panelChangeCardSize">Размер карточек</string>
+    <string name="panelChangeCardView">Показывать ждущие карточки стопкой или списком</string>
     <string name="panelChangeCopyStop">Перестать хранить копию на другом компьютере</string>
     <string name="panelChangeCostLimit">Когда задача спрашивает, прежде чем потратить больше</string>
     <string name="panelChangeCrewGrouping">Как анимация группирует экипаж</string>
@@ -6163,6 +6165,8 @@
     <string name="settingsAppearanceCardSizeDescription">Выберите, каким размером открываются карточки. Размер каждой карточки можно изменить и потом.</string>
     <string name="settingsAppearanceCardUsual">Обычный</string>
     <string name="settingsAppearanceCardWide">Широкий</string>
+    <string name="settingsAppearanceCardsList">Карточки показаны списком</string>
+    <string name="settingsAppearanceCardsStack">Карточки показаны стопкой</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Анимация экипажа сгруппирована по компьютерам</string>
     <string name="settingsAppearanceCrewGroupedByProject">Анимация экипажа сгруппирована по проектам</string>
     <string name="settingsAppearanceCrewGrouping">Группировать анимацию экипажа</string>

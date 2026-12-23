@@ -57,6 +57,7 @@
   "feedCaptainSaid": "선장: {preview}",
   "feedCaptainSet": "선장 · {text}",
   "feedCaptainSetInPanel": "선장, {panel} 패널에서 · {text}",
+  "feedCardView": "{who}{computer} · {view}",
   "feedCareQuick": "빠르게",
   "feedCareReviewed": "신중하게",
   "feedCareStandard": "기본",
