@@ -55,24 +55,19 @@ function sequences(): Step[][] {
   return all;
 }
 
-function named(step: Step): string {
-  return step.kind === "attach"
-    ? `message ${step.ask} attached to task ${step.task}`
-    : `task ${step.task} erased`;
-}
-
 /**
- * One test per first step, each over its own record, so each stays well
- * inside a unit test's time; together they cover every sequence.
+ * One test per task the first step names, each over its own record, so
+ * each stays well inside a unit test's time; together they cover every
+ * sequence, the empty one with the first.
  */
 const GROUPS = new Map<string, Step[][]>();
 for (const sequence of sequences()) {
-  const first = sequence[0] ? named(sequence[0]) : "no step";
+  const first = `task ${sequence[0]?.task ?? 0}`;
   GROUPS.set(first, [...(GROUPS.get(first) ?? []), sequence]);
 }
 
 it.each([...GROUPS])(
-  "first step %s: no message names an erased task, and the record imports",
+  "sequences whose first step names %s: no message names an erased task, and the record imports",
   (_, cases) => {
     const db = openInMemoryDatabase();
     seedProject(db, {
