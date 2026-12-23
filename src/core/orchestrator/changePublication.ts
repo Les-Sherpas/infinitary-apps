@@ -17,6 +17,7 @@ import {
   AttachmentUploadError,
   CONTRIBUTION_DELIVERY_WORDS,
   changeTitle,
+  contributionCredit,
   type Forge,
   type ForgeChange,
   ForgeError,
@@ -26,6 +27,7 @@ import {
   isSignInForgeFailure,
   PresentationAroundError,
   presentationLines,
+  uncreditedCommitWords,
   whichIs,
 } from "../forge";
 import { currentChange, storyNeverSent } from "../storage/changeProjection";
@@ -844,7 +846,7 @@ export class ChangePublication {
       // The route determines which commit range this change carries:
       // a held batch's fix from its held version only where its batch carries it as its own
       // difference; any other route opens a pull request that merges the branch whole.
-      await this.context.validateRange(
+      const range = await this.context.checkRange(
         record,
         branch,
         forge,
@@ -854,6 +856,12 @@ export class ChangePublication {
         // goes onto, so its range starts there.
         onto.base,
       );
+      // A contribution opens whatever its commits credit, as the captain chose for this
+      // check ("warn"); its card and this answer say how many credit nobody.
+      const credit =
+        contributesUpstream(current.delivery?.contribution) && range.rangeBase
+          ? await contributionCredit(range.dir, range.rangeBase, read)
+          : undefined;
       if (batchRoute) {
         if (input.around) return BATCH_OPEN_WORDS.around;
         const confirmed = await presentations.confirmBranch(
@@ -1033,7 +1041,10 @@ export class ChangePublication {
         });
       else if (!own) await this.selectOpened(record, forge, change, base);
       this.checks.noteChange(record.id, { change, forge });
+      if (credit)
+        this.options.tasks.delivery.recordChangeEvidence(taskId, { contributionCredit: credit });
       const next = [
+        credit?.uncredited ? uncreditedCommitWords(credit) : "",
         contributesUpstream(current.delivery?.contribution)
           ? CONTRIBUTION_DELIVERY_WORDS
           : `Read its checks with ${appTool("check_change")}. If the rest of your work needs this merged first, list it in the story's afterMerge and end this task with the merge card after the checks pass.`,

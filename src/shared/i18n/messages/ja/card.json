@@ -264,6 +264,10 @@
   },
   "cardConsentUsesLine": "{integration} を使用: {names}",
   "cardConsentUsesWhy": "理由（パネル自身の言葉）:「{why}」",
+  "cardContributionUncredited": {
+    "plural": "count",
+    "other": "{count} 件のコミットは誰の功績にもなりません。作成者またはコミッターのアドレスがどの人にも結び付いていません"
+  },
   "cardCreditsKeepWaiting": "このまま待つ",
   "cardCrewRefusedHeld": "再開するまで、このアカウントでは新しい乗組員の作業は始まらず、すでに動いている乗組員の作業も待機します。アカウントの一時停止や削除は引き続き設定で行います。",
   "cardCrewRefusedKeep": "保留のままにする",

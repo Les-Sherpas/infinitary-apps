@@ -963,6 +963,26 @@
       <string>%2$@, события %3$@.</string>
     </dict>
   </dict>
+  <key>cardContributionUncredited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld коммит никому не засчитан: его адрес автора или коммитера не принадлежит ни одному человеку</string>
+      <key>few</key>
+      <string>%1$ld коммита никому не засчитаны: их адрес автора или коммитера не принадлежит ни одному человеку</string>
+      <key>many</key>
+      <string>%1$ld коммитов никому не засчитаны: их адрес автора или коммитера не принадлежит ни одному человеку</string>
+      <key>other</key>
+      <string>%1$ld коммита никому не засчитаны: их адрес автора или коммитера не принадлежит ни одному человеку</string>
+    </dict>
+  </dict>
   <key>cardFilesAll</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -734,6 +734,7 @@
         "!src/core/workspace/gitFetchLocks.integration.test.ts",
         "!src/core/workspace/projectTags.integration.test.ts",
         "!src/core/workspace/projectTags.bounded.test.ts",
+        "!src/core/forge/contributionCredit.bounded.test.ts",
         "!src/core/workspace/projectFilesHeads.integration.test.ts",
         "!src/core/workspace/projectFilesHeads.bounded.test.ts",
         "!src/core/workspace/tagReader.integration.test.ts",

@@ -963,6 +963,26 @@
       <string>%2$@, zdarzenia %3$@.</string>
     </dict>
   </dict>
+  <key>cardContributionUncredited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld commit nie przypisuje zasługi nikomu: jego adres autora lub zatwierdzającego nie należy do żadnej osoby</string>
+      <key>few</key>
+      <string>%1$ld commity nie przypisują zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby</string>
+      <key>many</key>
+      <string>%1$ld commitów nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby</string>
+      <key>other</key>
+      <string>%1$ld commita nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby</string>
+    </dict>
+  </dict>
   <key>cardFilesAll</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

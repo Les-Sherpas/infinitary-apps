@@ -510,6 +510,11 @@ export type TaskDelivery = {
   contribution?: import("@shared/contributions").ContributionRoute;
   contributionState?: import("@shared/contributions").ContributionState;
   /**
+   * Whom a contribution's own commits credit, read as its pull request opened: the card
+   * says how many credit nobody (docs/forge.md, "Contributing through an owned fork").
+   */
+  contributionCredit?: import("@shared/contributions").ContributionCredit;
+  /**
    * Whether a person's review still holds the task's pull request, as its
    * host last read it with the pull request (docs/forge.md, "A review the
    * host requires"): the merge card's words and Approval state, and the

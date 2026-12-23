@@ -340,7 +340,10 @@ export function hasMergeLine(body: string): boolean {
   return MERGE_LINE.test(body);
 }
 
-/** A contribution's read-only status, using the existing story-note status line. */
+/**
+ * A contribution's read-only status, using the existing story-note status line, and how many
+ * of its own commits credit nobody when any do (`contributionCredit`).
+ */
 export function contributionStatusLine(record: TaskRecord): string {
   const state =
     record.delivery?.ci === "merged" || record.closedReason === "merged"
@@ -358,7 +361,11 @@ export function contributionStatusLine(record: TaskRecord): string {
     url && /^https:\/\//.test(url) && change !== undefined
       ? ` · <a class="inf-mono" href="${escapeCardText(url)}">${escapeCardText(changeName(record, change))}</a>`
       : "";
-  return `${MERGE_LINE_OPEN}<strong>${words}</strong>${link}</p>`;
+  const uncredited = record.delivery?.contributionCredit?.uncredited ?? 0;
+  const credit = uncredited
+    ? `<br>${saidMark(said("cardContributionUncredited", { count: uncredited }))}`
+    : "";
+  return `${MERGE_LINE_OPEN}<strong>${words}</strong>${link}${credit}</p>`;
 }
 
 export function withMergeLine(body: string, line: string): string {
