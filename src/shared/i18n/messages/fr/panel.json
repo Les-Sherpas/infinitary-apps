@@ -162,5 +162,10 @@
   "panelSettingsUsage": "Utilisation",
   "panelStillWorking": "Toujours en cours",
   "panelStoppedLine": "Ce panneau a cessé de s’afficher.",
+  "panelTitleActivity": "Activité",
+  "panelTitleAutomation": "Automatisation",
+  "panelTitleBatches": "Lots",
+  "panelTitleKnowledge": "Connaissances",
+  "panelTitleTasks": "Tâches",
   "panelUnresponsiveLine": "Ce panneau ne répond plus."
 }

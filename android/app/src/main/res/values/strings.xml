@@ -3783,6 +3783,11 @@
     <string name="panelSettingsUsage">Usage</string>
     <string name="panelStillWorking">Still working on this</string>
     <string name="panelStoppedLine">This panel stopped drawing.</string>
+    <string name="panelTitleActivity">Activity</string>
+    <string name="panelTitleAutomation">Automation</string>
+    <string name="panelTitleBatches">Batches</string>
+    <string name="panelTitleKnowledge">Knowledge</string>
+    <string name="panelTitleTasks">Tasks</string>
     <string name="panelUnresponsiveLine">This panel stopped responding.</string>
     <string name="pastEndingAnOption">an option</string>
     <string name="pastEndingAuthorWithdrawal">Withdrawn by its author</string>
@@ -7847,7 +7852,6 @@
     <string name="settingsRunbookArchitectureName">Advanced architecture</string>
     <string name="settingsRunbookBatchesDescription">Merge your approved changes together as one batch pull request, so their checks run once. Turn it on to choose it for a project.</string>
     <string name="settingsRunbookBatchesName">Batched pull requests</string>
-    <string name="settingsRunbookBatchesPanel">Batches</string>
     <string name="settingsRunbookBringSecretsDescription">How a crewmate moves secrets from another tool, such as Automic Vault, a .env file or the macOS Keychain, into Secrets without any agent seeing a value. Read only during a move.</string>
     <string name="settingsRunbookBringSecretsName">Moving secrets in</string>
     <string name="settingsRunbookCareDescription">What each rigor level asks of a change: Quick, Default and Careful.</string>

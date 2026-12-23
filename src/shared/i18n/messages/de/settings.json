@@ -2197,7 +2197,6 @@
   "settingsRunbookArchitectureName": "Erweiterte Architektur",
   "settingsRunbookBatchesDescription": "Merge deine freigegebenen Änderungen zusammen als einen gebündelten Pull Request, damit ihre Prüfungen einmal laufen. Schalte es ein, um es für ein Projekt zu wählen.",
   "settingsRunbookBatchesName": "Gebündelte Pull Requests",
-  "settingsRunbookBatchesPanel": "Bündel",
   "settingsRunbookBringSecretsDescription": "Wie ein Crewmitglied Geheimnisse aus einem anderen Werkzeug, etwa Automic Vault, einer .env-Datei oder dem macOS-Schlüsselbund, in Geheimnisse übernimmt, ohne dass ein Agent einen Wert sieht. Wird nur während einer Übernahme gelesen.",
   "settingsRunbookBringSecretsName": "Geheimnisse übernehmen",
   "settingsRunbookCareDescription": "Was jede Sorgfaltsstufe von einer Änderung verlangt: Schnell, Standard und Sorgfältig.",

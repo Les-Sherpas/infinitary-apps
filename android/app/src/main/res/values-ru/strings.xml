@@ -4043,6 +4043,11 @@
     <string name="panelSettingsUsage">Использование</string>
     <string name="panelStillWorking">Работа ещё идёт</string>
     <string name="panelStoppedLine">Эта панель перестала отображаться.</string>
+    <string name="panelTitleActivity">Активность</string>
+    <string name="panelTitleAutomation">Автоматизация</string>
+    <string name="panelTitleBatches">Пакеты</string>
+    <string name="panelTitleKnowledge">Знания</string>
+    <string name="panelTitleTasks">Задачи</string>
     <string name="panelUnresponsiveLine">Эта панель перестала отвечать.</string>
     <string name="pastEndingAnOption">один из вариантов</string>
     <string name="pastEndingAuthorWithdrawal">Отозвана автором</string>
@@ -8361,7 +8366,6 @@
     <string name="settingsRunbookArchitectureName">Расширенная архитектура</string>
     <string name="settingsRunbookBatchesDescription">Сливайте одобренные изменения вместе одним пакетным пул-реквестом, чтобы их проверки выполнялись один раз. Включите руководство, чтобы выбрать это для проекта.</string>
     <string name="settingsRunbookBatchesName">Пакетные пул-реквесты</string>
-    <string name="settingsRunbookBatchesPanel">Пакеты</string>
     <string name="settingsRunbookBringSecretsDescription">Как член экипажа переносит секреты из другого инструмента, например Automic Vault, файла .env или связки ключей macOS, в Секреты так, что ни один агент не видит их значений. Читается только во время переноса.</string>
     <string name="settingsRunbookBringSecretsName">Перенос секретов</string>
     <string name="settingsRunbookCareDescription">Чего каждый уровень тщательности требует от изменения: Быстро, Стандартно и Тщательно.</string>

@@ -158,5 +158,10 @@
   "panelSettingsUsage": "Sử dụng",
   "panelStillWorking": "Vẫn đang xử lý",
   "panelStoppedLine": "Bảng này đã ngừng hiển thị.",
+  "panelTitleActivity": "Hoạt động",
+  "panelTitleAutomation": "Tự động hóa",
+  "panelTitleBatches": "Lô gộp",
+  "panelTitleKnowledge": "Kiến thức",
+  "panelTitleTasks": "Tác vụ",
   "panelUnresponsiveLine": "Bảng này đã ngừng phản hồi."
 }
