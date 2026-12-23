@@ -41,6 +41,8 @@ export function startHomeCardLinks(options: {
   computerNames: () => string[];
   /** The running build's version; an alpha version (`isAlphaVersion`) reads the share service's alpha open. */
   version: string;
+  /** Create link made a new link (`CardLinksDeps.created`). */
+  created: () => void;
   /** A stand-in share service's address, read only in an unpackaged build (`standIns.ts`). */
   serviceAddress?: string;
 }): { cardLinks: CardLinks; cardLinkInput: CardLinkInput } {
@@ -94,6 +96,7 @@ export function startHomeCardLinks(options: {
       // A link made, ended or forgotten opens or closes its owner connection.
       input.sync();
     },
+    created: options.created,
     shared: (row, copy) => input.shared(row, copy),
     cardsGone: () => input.forgetGoneCards(),
   });

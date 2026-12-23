@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "d43c69e1be589710"
+    "9862e3f1b1330650"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -201,6 +201,7 @@ Gemini 金鑰留在你電腦上的[機密](/zh-hant/secrets/)中，Infinitary �
 - 程式開啟，
 - 大副完成或未能完成一輪對話，只附上失敗的種類，
 - 第一次設定進行到哪裡，
+- 你用**建立連結**分享了一張卡片，不附上卡片或連結的任何內容，
 - 以及從你加入的 iPhone、iPad 或 Android 手機：程式開啟、完成設定、傳送訊息和回答卡片。
 
 Android 手機還會傳送船員場景穩定下來的畫質等級：完整、輕量或精簡。

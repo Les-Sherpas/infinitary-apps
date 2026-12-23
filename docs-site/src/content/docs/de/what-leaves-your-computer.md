@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "d43c69e1be589710"
+    "9862e3f1b1330650"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -200,6 +200,7 @@ Die Diagnose sendet anonyme Nutzungsereignisse:
 - dass die App geöffnet wurde,
 - dass dein erster Offizier einen Zug beendet hat oder daran gescheitert ist, mit nur der Art des Fehlers,
 - wie weit die Ersteinrichtung gekommen ist,
+- dass du eine Karte mit **Link erstellen** geteilt hast, ohne etwas von der Karte oder dem Link,
 - und von einem iPhone, iPad oder Android-Telefon, das du hinzugefügt hast, dass die App geöffnet wurde, dass sie eingerichtet wurde, dass eine Nachricht gesendet und eine Karte beantwortet wurde.
 
 Ein Android-Telefon sendet außerdem die Qualitätsstufe, auf der sich die Crew-Szene eingependelt hat: voll, leicht oder sparsam.

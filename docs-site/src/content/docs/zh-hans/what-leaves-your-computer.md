@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "d43c69e1be589710"
+    "9862e3f1b1330650"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -201,6 +201,7 @@ Gemini 密钥留在你电脑上的[机密](/zh-hans/secrets/)中，Infinitary �
 - 应用打开，
 - 你的大副完成或未能完成一轮工作，只带有失败的类型，
 - 首次设置进行到了哪一步，
+- 你用**创建链接**分享了一张卡片，不带卡片或链接的任何内容，
 - 以及，来自你添加的 iPhone、iPad 或 Android 手机：应用打开、完成设置、发送了一条消息，以及回答了一张卡片。
 
 Android 手机还会发送船员场景稳定下来的画质级别：完整、轻量或精简。

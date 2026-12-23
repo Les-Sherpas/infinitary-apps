@@ -66,6 +66,11 @@ export type CardLinksDeps = {
    * against it (`CardLinkInput.shared`).
    */
   shared?: (row: CardLinkRow, copy: Pick<SharedCard, "html" | "buttons">) => Promise<void>;
+  /**
+   * Create link made a new link, whichever window or phone pressed it: Diagnostics' `card_link_created`, which carries
+   * nothing of the card or the link (docs/card-links.md, "What is counted").
+   */
+  created?: () => void;
   /** Purge task data removed cards: what came in for them goes too (`CardLinkInput.forgetGoneCards`). */
   cardsGone?: () => void;
 };
@@ -275,6 +280,7 @@ export class CardLinks {
       };
       this.deps.store.add(row);
       this.deps.store.firstLinkMade(at);
+      this.deps.created?.();
       await this.deps.shared?.(row, sealed.shared);
       // A past card shared after it was answered: its page closes voting from the start.
       const answered = this.deps.answeredWith(cardId);
