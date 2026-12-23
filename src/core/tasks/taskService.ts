@@ -738,6 +738,16 @@ export class TaskService {
     return this.writer.events.listFor(id);
   }
 
+  /** The task's events of `kind` dated inside [since, until], decoding no other. */
+  eventsOfKindBetween(
+    id: string,
+    kind: TaskEvent["kind"],
+    since: number,
+    until: number,
+  ): TaskEvent[] {
+    return this.writer.events.listOfKindBetween(id, kind, since, until);
+  }
+
   /** The task's oldest event of `kind` holding an object under `key` (and text under `textKey`), decoding no other. */
   firstWithObject(
     id: string,

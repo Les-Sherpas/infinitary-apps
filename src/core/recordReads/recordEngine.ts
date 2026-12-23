@@ -101,6 +101,8 @@ export class RecordReadEngine {
         });
       case "costLimitRecent":
         return this.costLimits.recent(request.input.limitUsd, request.input.since);
+      case "windowUsage":
+        return this.usage.windowUsage(request.input);
       case "savedWork":
         return savedWorkPage(this.db, request.input.after, request.input.limit);
       case "warmTable":
