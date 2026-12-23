@@ -760,10 +760,14 @@ export class RepoRegistry {
                 ? repo.fileSettings.saved.rigor
                 : repo.rigor
               : changes.rigor,
-            origin && repo.kind === "project"
-              ? repo.origin
-                ? repo.runsOn
-                : AUTOMATIC_COMPUTER
+            // A project that gains its first origin starts on Automatic, as
+            // a new one with an origin does, unless a computer was chosen for
+            // it; one that loses its origin keeps where it runs, since its
+            // history then crosses from here (docs/helper.md, "Runs on").
+            repo.kind === "project"
+              ? origin && !repo.origin && repo.runsOn === null
+                ? AUTOMATIC_COMPUTER
+                : repo.runsOn
               : null,
             JSON.stringify(
               changes.placementRequirements === undefined
