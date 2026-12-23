@@ -1188,6 +1188,13 @@ export function declareMergeRepair(
       text: `Repair declaration refused: a repair starts from ${tip}, the newest head ${approvalOwner(authorization.issuer)} approval covers. Declare the repair from that head, or changed-work if the work changed.`,
     };
   }
+  // An already-undecided repair prevents reconciliation; a later unknown must not start an assessment here either.
+  if (retired)
+    return {
+      read: false,
+      // i18n-exempt: a declaration refusal served to the crewmate
+      text: `Repair declaration refused: the rebuild on ${step.newBase} is no longer needed. The approval still covers ${tip}, not the late push. Keep the approved version published; if the branch has moved, report it rather than replacing the approval.`,
+    };
   // A batch whose checks run carries the approved version: moving the approval now would take
   // the change out of it and combine the rest again, so a passing run could not land (INF-16913:
   // a rebuild declared a minute before its batch passed cost that run). changed-work, above,
@@ -1198,13 +1205,6 @@ export function declareMergeRepair(
       read: false,
       // i18n-exempt: a declaration refusal served to the crewmate
       text: REPAIR_WHILE_BATCH_RUNS(tip, step.toHead),
-    };
-  // An already-undecided repair prevents reconciliation; a later unknown must not start an assessment here either.
-  if (retired)
-    return {
-      read: false,
-      // i18n-exempt: a declaration refusal served to the crewmate
-      text: `Repair declaration refused: the rebuild on ${step.newBase} is no longer needed. The approval still covers ${tip}, not the late push. Keep the approved version published; if the branch has moved, report it rather than replacing the approval.`,
     };
   if (!facts.known) {
     return {
