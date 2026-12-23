@@ -14,7 +14,10 @@ const KEY_PREFIX = "infShare.viewer.";
 function cardReads(page: Page): (string | null)[] {
   const marks: (string | null)[] = [];
   page.on("request", (request) => {
-    if (request.method() === "GET" && /\/v1\/links\/[^/]+\/card$/.test(new URL(request.url()).pathname))
+    if (
+      request.method() === "GET" &&
+      /\/v1\/links\/[^/]+\/card$/.test(new URL(request.url()).pathname)
+    )
       marks.push(request.headers()["share-first-open"] ?? null);
   });
   return marks;
@@ -53,14 +56,16 @@ test("another browser's first open of the same link marks its read too", async (
   }
 });
 
-test("a kept value that is not a key counts as no key, and the page replaces it", async ({ page }) => {
+test("a kept value that is not a key counts as no key, and the page replaces it", async ({
+  page,
+}) => {
   const shared = await share(envelope(1));
   await page.goto(`${SHARE_TEST.page}/c/`);
-  await page.evaluate(([name]) => localStorage.setItem(name, "not-a-key"), [KEY_PREFIX + shared.id]);
+  await page.evaluate((name) => localStorage.setItem(name, "not-a-key"), KEY_PREFIX + shared.id);
   const marks = cardReads(page);
   await open(page, shared.url);
   await expect.poll(() => marks).toEqual(["1"]);
-  const kept = await page.evaluate(([name]) => localStorage.getItem(name), [KEY_PREFIX + shared.id]);
+  const kept = await page.evaluate((name) => localStorage.getItem(name), KEY_PREFIX + shared.id);
   expect(kept).toMatch(/^[A-Za-z0-9_-]{43}$/);
 });
 

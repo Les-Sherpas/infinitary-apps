@@ -13,7 +13,7 @@ source:
   "#free-links":
     "f0e2ca74a5aec849"
   "#sealed-so-we-cannot-read-it":
-    "2d608dd67a1b25da"
+    "e02914792330f886"
 title: カードをリンクで共有する
 description: カードを誰にでもウェブページとして送り、読んでもらい、投票やメモを残してもらい、その内容を Infinitary で確かめ、用が済んだらリンクを終了します。
 ---

@@ -13,7 +13,7 @@ source:
   "#free-links":
     "f0e2ca74a5aec849"
   "#sealed-so-we-cannot-read-it":
-    "2d608dd67a1b25da"
+    "e02914792330f886"
 title: Eine Karte als Link teilen
 description: Schick eine Karte an wen du willst, als Webseite, die man lesen, auf der man abstimmen und Notizen hinterlassen kann, sieh in Infinitary, was die anderen gesagt haben, und beende den Link, wenn du fertig bist.
 ---

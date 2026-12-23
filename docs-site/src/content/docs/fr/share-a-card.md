@@ -13,7 +13,7 @@ source:
   "#free-links":
     "f0e2ca74a5aec849"
   "#sealed-so-we-cannot-read-it":
-    "2d608dd67a1b25da"
+    "e02914792330f886"
 title: Partager une carte sous forme de lien
 description: Envoyez une carte à qui vous voulez, sous forme de page web qu’on peut lire, où l’on peut voter et laisser des notes, voyez ce qu’on y a dit dans Infinitary, et mettez fin au lien quand vous avez terminé.
 ---

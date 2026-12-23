@@ -13,7 +13,7 @@ source:
   "#free-links":
     "f0e2ca74a5aec849"
   "#sealed-so-we-cannot-read-it":
-    "2d608dd67a1b25da"
+    "e02914792330f886"
 title: 以連結分享卡片
 description: 把一張卡片當成網頁傳給任何人，讓對方閱讀、投票、留下筆記，在 Infinitary 裡看到他們說了什麼，用完後結束連結。
 ---

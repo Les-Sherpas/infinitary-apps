@@ -13,7 +13,7 @@ source:
   "#free-links":
     "f0e2ca74a5aec849"
   "#sealed-so-we-cannot-read-it":
-    "2d608dd67a1b25da"
+    "e02914792330f886"
 title: Chia sẻ thẻ dưới dạng liên kết
 description: Gửi một thẻ cho bất kỳ ai dưới dạng trang web họ có thể đọc, bình chọn và để lại ghi chú, xem trong Infinitary những gì họ nói, rồi kết thúc liên kết khi bạn xong việc.
 ---

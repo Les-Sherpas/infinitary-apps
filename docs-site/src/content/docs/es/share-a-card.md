@@ -13,7 +13,7 @@ source:
   "#free-links":
     "f0e2ca74a5aec849"
   "#sealed-so-we-cannot-read-it":
-    "2d608dd67a1b25da"
+    "e02914792330f886"
 title: Compartir una tarjeta como enlace
 description: Envía una tarjeta a quien quieras como una página web que puede leer, en la que puede votar y dejar notas, ve en Infinitary lo que dijeron y termina el enlace cuando acabes.
 ---
