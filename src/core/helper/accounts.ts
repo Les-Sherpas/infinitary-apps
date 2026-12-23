@@ -3,6 +3,7 @@ import type { AllowanceReaderCheck } from "@shared/allowanceReader";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CutOff } from "@shared/authFailure";
 import type { CrewSpeed } from "@shared/crewSpeed";
+import type { ModelCheck } from "@shared/modelCheck";
 import type { ProviderView } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { AntigravityMoved, LimitRefusal } from "@shared/signIns";
@@ -104,6 +105,13 @@ export type ComputerAccounts = {
   limitRefused?: (accountId: string) => Promise<void>;
   /** Check now in the allowance reader's sheet, run here (`OwnAllowance.checkReader`). */
   checkReader?: (command: string) => Promise<AllowanceReaderCheck>;
+  /**
+   * Check for new models on one account here, as the home's own rows check
+   * theirs (`AccountStore.checkAccount`, Antigravity's offer check
+   * included). This computer keeps no Models board, so the answer names no
+   * new models; the home adds them.
+   */
+  checkModels?: (accountId: string) => Promise<ModelCheck>;
   /** Saves or removes an account's allowance reader here, and reads its allowance with it. */
   setAllowanceReader?: (accountId: string, command: string | undefined) => void;
   /**
@@ -376,6 +384,7 @@ export async function startComputerAccounts(
     antigravitySessions: antigravity.sessions(options.clientVersion ?? "0.0.0", served),
     antigravityMoved: () => antigravity.moved(),
     readModels: readAccount,
+    checkModels: own.checkAccount,
     setKeepGoingOnCredits: (accountId, on) =>
       sensor.setKeepGoingOnCredits(accountId, on, stamped()),
     noteCutOff,

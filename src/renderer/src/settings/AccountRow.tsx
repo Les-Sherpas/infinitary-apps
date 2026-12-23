@@ -265,6 +265,7 @@ export function AccountRow({
   onShowModels,
   onResetSlots,
   onCheckModels,
+  checkModelsOff,
   modelCheck,
   useOn,
   onAnswerUseOn,
@@ -323,6 +324,8 @@ export function AccountRow({
    * row offers none.
    */
   onCheckModels?: () => void;
+  /** Why Check for new models is dim: its computer cannot take the check yet. */
+  checkModelsOff?: string;
   /** How this account's last Check for new models stands, told under the row. */
   modelCheck?: ModelCheckLine;
   /** Its Use on item and projects picker (docs/subscriptions-tab.md, "Use on"); absent where the row offers none. */
@@ -443,7 +446,8 @@ export function AccountRow({
         ? {
             id: "check-models",
             label: m.settingsSubscriptionsMenuCheckModels(),
-            detail: m.settingsSubscriptionsMenuCheckModelsDetail(),
+            detail: checkModelsOff ?? m.settingsSubscriptionsMenuCheckModelsDetail(),
+            ...(checkModelsOff ? { disabled: true } : {}),
             onSelect: onCheckModels,
           }
         : null,

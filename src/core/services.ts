@@ -223,6 +223,13 @@ export async function createServices(
   // A sign-in or sign-out first holds the Firstmate's seat off the account
   // it rewrites (W1 S9); late-bound because the agent is built below.
   let holdSeat: ((accountId: string) => Promise<() => void>) | undefined;
+  // A check answers only once the news has taken its read in, so it names
+  // the models the board marks new by then: this computer's own accounts'
+  // and, from their rows, a computer that runs work's.
+  const boardNewModels = async (providerId: string) => {
+    await modelNews();
+    return slots.newModels(providerId);
+  };
   const { own, claudeBackend } = startHomeAccounts({
     host,
     paths,
@@ -232,12 +239,7 @@ export async function createServices(
     protectedIds: (providerId) => slots.protectedIds(providerId),
     holdSeat: (accountId) => holdSeat?.(accountId),
     onCatalogSettled: () => onCatalogSettled(),
-    // A check answers only once the news has taken its read in, so it names
-    // the models the board marks new by then.
-    newModels: async (providerId) => {
-      await modelNews();
-      return slots.newModels(providerId);
-    },
+    newModels: boardNewModels,
   });
   const { vault, served, checkAccount, readStale, antigravity } = own;
   startTimings.mark("pi-accounts");
@@ -1461,6 +1463,7 @@ export async function createServices(
     homeDevices,
     placedCopies: placed.copies,
     saidPolicies,
+    newModels: boardNewModels,
   });
   if (!options.paused) ticker.start();
   // R2 wakes: the agent through its inbox (origin the `agent` stamp), a crewmate's next turn.

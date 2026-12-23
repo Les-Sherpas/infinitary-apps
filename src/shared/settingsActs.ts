@@ -16,6 +16,7 @@ import type { SecretsView } from "./secrets";
 import { runsForAnotherFirstmate } from "./sshConnection";
 import type { StandbyViews } from "./standby";
 import { type UpdateStatus, updateChannelSchema } from "./update";
+import { withOptional } from "./withOptional";
 
 /**
  * Settings' one-off acts and undos the first mate runs too
@@ -114,10 +115,10 @@ export const settingsActs = {
     tier: "asked",
     change: "inf:models:check",
     current: "inf:accounts:list",
-    value: z.strictObject({ accountId: idSchema }),
+    value: z.strictObject({ accountId: idSchema, deviceId: idSchema.optional() }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Check one account for new models now, as its row's Check for new models does, when asked: reads that account's model list with no model turn and answers how it ended (checked, busy, signed-out, timed-out, missing, failed, or none when the account offers no check). A checked answer may also carry newModels: each model of the account's provider the Models board marks new, with the levels it takes (none means not in use until given a level), empty when none is new; client and clientVersion: the program whose version the list was asked as (codex: Codex leaves out models a newer client needs; claude-code: Claude Code lists only the models its installed version knows); when the model catalog Infinitary runs from was published (catalogAt), cannotRun: models a Codex account offers that this catalog cannot run yet, and failsWithChatGpt: models a Codex account offers that never run with a ChatGPT account, so no newer catalog brings them. When a model is missing, name the one of these that holds it back. If none does and the answer carries catalogAt without cannotRun, the check did not compare the list with the catalog, so say it cannot tell whether the account's list or the catalog (published catalogAt) leaves the model out; otherwise say the account's list does not offer it.",
-    toRequest: (v) => [v.accountId],
+    line: "Check one account for new models now, as its row's Check for new models does, when asked: reads that account's model list with no model turn and answers how it ended (checked, busy, signed-out, timed-out, missing, failed, or none when the account offers no check). For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id, and that computer reads the list there. A checked answer may also carry newModels: each model of the account's provider the Models board marks new, with the levels it takes (none means not in use until given a level), empty when none is new; client and clientVersion: the program whose version the list was asked as (codex: Codex leaves out models a newer client needs; claude-code: Claude Code lists only the models its installed version knows); when the model catalog Infinitary runs from was published (catalogAt), cannotRun: models a Codex account offers that this catalog cannot run yet, and failsWithChatGpt: models a Codex account offers that never run with a ChatGPT account, so no newer catalog brings them. When a model is missing, name the one of these that holds it back. If none does and the answer carries catalogAt without cannotRun, the check did not compare the list with the catalog, so say it cannot tell whether the account's list or the catalog (published catalogAt) leaves the model out; otherwise say the account's list does not offer it.",
+    toRequest: (v) => withOptional([v.accountId], v.deviceId),
     readValue: (current) => ({
       accounts: (current as AccountView[]).map((a) => ({
         id: a.id,

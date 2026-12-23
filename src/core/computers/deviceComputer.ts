@@ -1,8 +1,10 @@
 import { standingCutOff } from "@shared/accounts";
 import type { ComputerReach } from "@shared/devices";
+import type { ModelCheckList } from "@shared/modelCheck";
 import type { ComputerSignIns } from "@shared/signIns";
 import { listsChange } from "../connection/contractChanges";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
+import { withNewModels } from "../models/accountStore";
 import type { PlacedCopies } from "../placed/placedCopies";
 import type { WorkDevices } from "../placed/workDevices";
 import type { SaidPolicies } from "../policy/computerPolicies";
@@ -19,6 +21,12 @@ export type DeviceComputerOptions = {
   copies: Pick<PlacedCopies, "copiesOn">;
   /** What each computer last said of its administrator's policy. */
   policies: Pick<SaidPolicies, "of">;
+  /**
+   * The models of a provider the home's Models board marks new once the
+   * model news has taken every computer's lists in (`ModelSlots.newModels`):
+   * a computer keeps no board, so a check there is told them here.
+   */
+  newModels?: (providerId: string) => Promise<ModelCheckList["newModels"]>;
   now: () => number;
 };
 
@@ -78,6 +86,13 @@ export function deviceComputer(options: DeviceComputerOptions, deviceId: string)
         await setThere(signIns, deviceId, change);
       },
       checkReader: (command) => signIns.checkAllowanceReader(deviceId, command),
+      checkModels: async (accountId) => {
+        const check = await signIns.checkModels(deviceId, accountId);
+        const providerId = signIns
+          .lastSaid(deviceId)
+          ?.accounts.find((account) => account.id === accountId)?.providerId;
+        return withNewModels(check, providerId, options.newModels);
+      },
       add: (providerId, type, addOptions) =>
         signIns.start(
           deviceId,

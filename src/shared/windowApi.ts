@@ -1190,8 +1190,11 @@ export type FirstmateApi = {
     /** Re-read model/use/readiness state after any confirmed model mutation. */
     onChanged: (listener: () => void) => () => void;
     available: () => Promise<PiModelRefView[]>;
-    /** Check for new models: one account's model list read now, with no model turn. */
-    check: (accountId: string) => Promise<ModelCheck>;
+    /**
+     * Check for new models: one account's model list read now, with no model
+     * turn, on the computer that runs work `deviceId` names, else this home.
+     */
+    check: (accountId: string, deviceId?: string) => Promise<ModelCheck>;
     /** The slot-first Settings board. */
     slots: () => Promise<ModelSlotsView>;
     /** Adds or removes one slot from an offering's membership; returns the refreshed view. */

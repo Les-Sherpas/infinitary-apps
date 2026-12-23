@@ -5,7 +5,10 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import type { ClaudeAuthBackendOptions } from "../../src/core/claude/claudeAuth";
 import { NO_BROWSER } from "../../src/core/claude/claudeCli";
+import type { ClaudeModelRow } from "../../src/core/claude/claudeModelCatalog";
+import { CLAUDE_MODELS } from "../../src/core/claude/claudeModels";
 import { keychainServiceFor } from "../../src/core/claude/claudeQuota";
+import { acquireSessionLease } from "../../src/core/claude/claudeStoreLease";
 import { startComputerAccounts } from "../../src/core/helper/accounts";
 import { joinHome } from "../../src/core/helper/join";
 import { startSignIns } from "../../src/core/helper/signIns";
@@ -401,6 +404,8 @@ async function homeAndComputer(
     sameVersion?: true;
     /** Lays out that computer's data folder before it starts, such as its saved accounts. */
     prepare?: (dataDir: string) => void;
+    /** What Claude's client there lists, read in each account's folder; none otherwise. */
+    claudeList?: { read: (configDir: string) => Promise<ClaudeModelRow[]>; version: string };
   } = {},
 ) {
   process.env.PI_OFFLINE = "1";
@@ -457,11 +462,16 @@ async function homeAndComputer(
             claude: options.claude ?? { available: () => false },
             // Its model list is never this Mac's own client's: the script answers
             // none, so a Claude account there lists Claude's shipped catalog.
-            claudeList: {
-              read: async () => {
-                throw new Error(CLAUDE_CLIENT_MISSING_TEXT);
-              },
-            },
+            claudeList: options.claudeList
+              ? {
+                  read: options.claudeList.read,
+                  clientVersion: async () => options.claudeList?.version,
+                }
+              : {
+                  read: async () => {
+                    throw new Error(CLAUDE_CLIENT_MISSING_TEXT);
+                  },
+                },
           }),
       }),
   });
@@ -824,6 +834,90 @@ test("a computer's own Claude account keeps going on credits, turned on by keys 
   await expect(item).toHaveAttribute("aria-checked", "true");
   await expect(item).toBeFocused();
   await page.keyboard.press("Escape");
+});
+
+// The check-other-computers part of the approved plan for checking new
+// models while the fleet works ("allow model catalog update to happen even
+// if the account is being used ... a consistent experience across all
+// providers"): a Claude row on a computer that runs work offers Check for
+// new models as this Mac's rows do, its client there is asked while a
+// session there holds the account's store, and the row names the model it
+// gained; the first mate's models-check reaches that row the same way.
+test("a computer's Claude row checks for new models there while a session uses the account, from its menu here or the first mate", async () => {
+  const claude = scriptedClaude();
+  const saved = savedPasswords(true, claude.holds);
+  // The client there before and after a new Sonnet shipped: the shipped
+  // catalog, by id alone as model-lists.spec.ts's stand-in answers.
+  const current: ClaudeModelRow[] = CLAUDE_MODELS.map((model) => ({ value: model.id }));
+  // The next Sonnet after the catalog's newest, which the catalog cannot name yet.
+  const sonnet = CLAUDE_MODELS.find((model) => model.id.includes("sonnet"));
+  const [major, minor] = (sonnet?.name.match(/(\d+)\.(\d+)$/) ?? []).slice(1).map(Number);
+  if (!sonnet || major === undefined || minor === undefined)
+    throw new Error("the shipped catalog names no Sonnet");
+  const gained = {
+    id: sonnet.id.replace(/\d+-\d+$/, `${major}-${minor + 1}`),
+    name: sonnet.name.replace(/\d+\.\d+$/, `${major}.${minor + 1}`),
+  };
+  const listed = { rows: current, folders: [] as string[] };
+  const { app, page, deviceId } = await homeAndComputer({
+    claude: claude.options,
+    keychain: saved.keychain,
+    claudeList: {
+      read: async (configDir) => {
+        listed.folders.push(configDir);
+        return listed.rows;
+      },
+      version: "2.1.356",
+    },
+  });
+  await openIntelligence(page, deviceId);
+  const claudeRow = await signInClaudeThere(page, deviceId);
+  await expect.poll(() => listed.folders.length, { timeout: 25_000 }).toBeGreaterThanOrEqual(1);
+  const accountId = await claudeRow.getAttribute("data-account-row");
+  if (!accountId) throw new Error("the Claude row there names no account");
+  const folder = listed.folders[0];
+  if (!folder) throw new Error("the client there read no list");
+  listed.rows = [{ value: gained.id }, ...current];
+  // A crewmate's session there holds the account's store for the whole press.
+  const release = await acquireSessionLease(folder);
+  try {
+    const before = listed.folders.length;
+    const kebab = claudeRow.getByRole("button", { name: /actions$/ });
+    await pressKey(kebab, "Enter");
+    const item = page.getByRole("menuitem", {
+      name: new RegExp(m.settingsSubscriptionsMenuCheckModels()),
+    });
+    await expect(item).toContainText(m.settingsSubscriptionsMenuCheckModelsDetail());
+    const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+    await regionShot(group, test.info().outputPath("evidence", "computer-row-menu.png"));
+    await focusOn(item);
+    await pressKey(item, "Enter");
+    const line = group.locator(`[data-model-check="${accountId}"]`);
+    await expect(line).toContainText(
+      m.settingsSubscriptionsModelCheckDoneClaude({ version: "2.1.356" }),
+      { timeout: 25_000 },
+    );
+    await expect(line).toContainText(
+      m.settingsSubscriptionsModelCheckNewNotInUse({ model: gained.name }),
+    );
+    expect(listed.folders.length).toBeGreaterThan(before);
+    // Focus returns to the row's menu button when the menu closes, and its
+    // label on rest would hang over the hero picture's edge.
+    await kebab.evaluate((button) => button.blur());
+    await expect(page.locator("[data-icon-label]")).toBeHidden();
+    await heroShot(app.app, page, {
+      region: group.locator(`[data-account-block="${accountId}"]`),
+      anchors: [page.locator(`[data-computer-tab="${deviceId}"]`)],
+      name: "model-check-on-computers",
+      dir: test.info().outputPath("evidence"),
+    });
+
+    const pressed = listed.folders.length;
+    await ask(page, "models-check", { accountId, deviceId });
+    await expect.poll(() => listed.folders.length, { timeout: 25_000 }).toBeGreaterThan(pressed);
+  } finally {
+    release();
+  }
 });
 
 test("a computer's own account is preferred, renamed and paused by keys from its row here, and saved only there", async () => {

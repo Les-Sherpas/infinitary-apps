@@ -470,7 +470,7 @@
     {
       "from": "computers",
       "to": "models",
-      "why": "reports what each account's served models list"
+      "why": "reports what each account's served models list and adds the board's new models to a computer's model check"
     },
     {
       "from": "computers",

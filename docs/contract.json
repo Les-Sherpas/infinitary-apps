@@ -29824,6 +29824,9 @@
             "autoSavedResets": {
               "type": "boolean"
             },
+            "modelCheck": {
+              "type": "boolean"
+            },
             "useOn": {
               "type": "boolean"
             },
@@ -74156,11 +74159,16 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
           }
         ],
         "items": false,
         "minItems": 1,
-        "maxItems": 1
+        "maxItems": 2
       },
       "response": {
         "type": "object",
@@ -197145,6 +197153,9 @@
             "autoSavedResets": {
               "type": "boolean"
             },
+            "modelCheck": {
+              "type": "boolean"
+            },
             "useOn": {
               "type": "boolean"
             },
@@ -210720,6 +210731,143 @@
                 "reason"
               ]
             }
+          ]
+        }
+      },
+      "inf:sign-ins:model-check": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "accountId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "accountId"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "checked",
+                "busy",
+                "signed-out",
+                "timed-out",
+                "missing",
+                "failed",
+                "none"
+              ]
+            },
+            "list": {
+              "type": "object",
+              "properties": {
+                "client": {
+                  "type": "string",
+                  "enum": [
+                    "codex",
+                    "claude-code"
+                  ]
+                },
+                "clientVersion": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "newModels": {
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "name": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "slots": {
+                        "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "premium",
+                            "high",
+                            "medium",
+                            "low"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "slots"
+                    ]
+                  }
+                },
+                "catalogAt": {
+                  "type": "number"
+                },
+                "cannotRun": {
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "name": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "failsWithChatGpt": {
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "name": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "outcome"
           ]
         }
       },

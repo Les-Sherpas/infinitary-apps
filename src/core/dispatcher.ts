@@ -1126,8 +1126,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return (await services.allowanceOpened?.()) ?? services.quota.latest() ?? null;
     },
 
-    "inf:models:check": async (accountId) =>
-      (await services.checkModels?.(accountId)) ?? { outcome: "none" },
+    // A computer that runs work checks its own account (`model-check-on-computers`).
+    "inf:models:check": async (accountId, deviceId) =>
+      deviceId
+        ? services.computerPort.at(deviceId).signIns.checkModels(accountId)
+        : ((await services.checkModels?.(accountId)) ?? { outcome: "none" }),
 
     "inf:quota:models": () => services.quota.latestModels() ?? null,
 

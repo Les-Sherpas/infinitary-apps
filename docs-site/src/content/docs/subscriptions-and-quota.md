@@ -188,6 +188,8 @@ For a Codex or Grok account, it also gives the date of Infinitary's list of mode
 For a Codex account, it names the Codex version Infinitary asked as, any model your account offers that Infinitary can't run yet, and any that never runs with a ChatGPT account, such as GPT-5.5.
 For a Claude account, it names the Claude Code version that answered.
 For every account, it names each model that is new on the **Models** board and where it sits, or says there are no new models.
+An account signed in on another of your computers that runs work offers the same item on that computer's tab, and the check runs on that computer.
+If that computer's Infinitary is older, the item says to update Infinitary there first.
 
 ## Crew speed
 

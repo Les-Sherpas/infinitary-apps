@@ -15,6 +15,7 @@ import {
   isForgeHostName,
 } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
+import { checksModelsFree, type ModelCheck } from "@shared/modelCheck";
 import { catalogEntry, keepsOneAccount } from "@shared/providers";
 import type { SavedResetResult } from "@shared/savedResets";
 import {
@@ -73,6 +74,8 @@ const ALLOW_NEW_PROJECT = contractChange("project-setup-account-choices");
 const USE_SAVED_RESET = contractChange("use-saved-reset");
 /** A computer that takes Use saved resets on their own for its own accounts (`auto-saved-resets.md`). */
 const AUTO_SAVED_RESETS = contractChange("auto-saved-resets");
+/** A computer that checks its own accounts for new models on the home's order (`model-check-on-computers.md`). */
+const MODEL_CHECK_ON_COMPUTERS = contractChange("model-check-on-computers");
 /** A computer that renames, pauses and prefers its own accounts and reads its allowance on request. */
 const COMPUTER_ACCOUNT_SETTINGS = contractChange("computer-account-settings");
 /** A computer that holds and resumes its own account's refusal on the home's order (`computer-account-refusal.md`). */
@@ -208,6 +211,7 @@ export class DeviceSignIns {
         ...(this.takesSavedReset(device.id) ? { savedReset: true } : {}),
         ...(this.takesAutoSavedResets(device.id) ? { autoSavedResets: true } : {}),
         accountSettings: this.takesAccountSettings(device.id),
+        ...(this.takesModelCheck(device.id) ? { modelCheck: true } : {}),
         signIns: this.narrowed(said?.signIns ?? null),
         flows: [...this.running.values()]
           .filter((flow) => flow.deviceId === device.id)
@@ -724,6 +728,43 @@ export class DeviceSignIns {
     if (!this.takesAllowanceReader(deviceId))
       throw new Error(`Update Infinitary on ${who} to read an allowance there.`);
     return this.send(deviceId, "inf:sign-ins:allowance-reader-check", [{ command }], who);
+  }
+
+  /**
+   * Check for new models on one of that computer's own accounts
+   * (docs/model-lists.md, "Checking one account now"): the account's list
+   * is read there now, as its own row's press reads one, and this resolves
+   * once that computer's rows have come back with what the read put in its
+   * lists. A computer too old to take the order is sent nothing and is
+   * refused in the update line; one out of reach, or whose link drops,
+   * answers `failed`, as a read that could not answer does.
+   */
+  async checkModels(deviceId: string, accountId: string): Promise<ModelCheck> {
+    this.computer(deviceId);
+    const account = this.said
+      .get(deviceId)
+      ?.signIns?.accounts.find((entry) => entry.id === accountId);
+    if (!account?.enabled || !checksModelsFree(account.providerId)) return { outcome: "none" };
+    if (!this.takesModelCheck(deviceId))
+      throw new Error(m.viewModelCheckUpdateThere({ mac: this.who(deviceId) }));
+    if (!this.options.work.inReach(deviceId)) return { outcome: "failed" };
+    let answer: unknown;
+    try {
+      answer = await this.options.work.ask(deviceId, "inf:sign-ins:model-check", [{ accountId }]);
+    } catch {
+      return { outcome: "failed" };
+    }
+    const parsed = signInOrders["inf:sign-ins:model-check"].response.safeParse(answer);
+    if (!parsed.success) return { outcome: "failed" };
+    // Its lists reach the home's board only in its rows, so a read that
+    // landed is told once the home has heard them.
+    if (parsed.data.outcome === "checked") await this.refresh(deviceId);
+    return parsed.data;
+  }
+
+  /** Whether that computer takes `inf:sign-ins:model-check` (`model-check-on-computers.md`). */
+  takesModelCheck(deviceId: string): boolean {
+    return listsChange(this.options.work.version(deviceId)?.changes, MODEL_CHECK_ON_COMPUTERS);
   }
 
   /** Whether that computer takes `inf:sign-ins:allowance-reader` (`allowance-reader.md`). */

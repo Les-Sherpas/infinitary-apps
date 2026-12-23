@@ -681,13 +681,22 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
       () => openSettingsAt("subscriptions", "[data-account-row]"),
     );
   },
-  // Every row that offers Check for new models checks, and Subscriptions
-  // opens on the first so each row's line is in view.
+  // Every row that offers Check for new models checks, this Mac's and each
+  // computer that runs work's that can take it, and Subscriptions opens on
+  // the first so each row's line is in view.
   "models.check": () => {
     openSettingsAt("subscriptions", "[data-account-row]");
     void window.infinitary.accounts.list().then(
       (accounts) => {
         for (const account of accounts.filter(offersModelCheck)) void checkModels(account);
+      },
+      () => {},
+    );
+    void window.infinitary.devices.signIns().then(
+      (devices) => {
+        for (const device of devices.filter((entry) => entry.modelCheck))
+          for (const account of (device.signIns?.accounts ?? []).filter(offersModelCheck))
+            void checkModels(account, device.deviceId);
       },
       () => {},
     );

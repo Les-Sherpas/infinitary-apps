@@ -17,6 +17,7 @@ import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskService } from "../tasks/taskService";
 import type { WorkspaceService } from "../workspace/workspaceService";
 import { computerPortOf, homeCopiesOf } from "./computers";
+import type { DeviceComputerOptions } from "./deviceComputer";
 
 /**
  * The home's computer port over this computer and paired computers that run
@@ -42,8 +43,9 @@ export function startHomeComputerPort({
   homeDevices,
   placedCopies,
   saidPolicies,
+  newModels,
 }: {
-  own: Pick<OwnAccounts, "vault" | "served" | "antigravity" | "allowance">;
+  own: Pick<OwnAccounts, "vault" | "served" | "antigravity" | "allowance" | "checkAccount">;
   auth: PiAuthService;
   claudeBackend: ClaudeAuthBackend;
   forgeSignIns: ForgeSignIns;
@@ -61,6 +63,8 @@ export function startHomeComputerPort({
   homeDevices: Pick<HomeDevices, "signIns" | "reachOf" | "work">;
   placedCopies: PlacedSessions["copies"];
   saidPolicies: SaidPolicies;
+  /** The models the home's board marks new for a provider, once the news took every list in. */
+  newModels: NonNullable<DeviceComputerOptions["newModels"]>;
 }) {
   const { vault, served, antigravity } = own;
   const { quota } = homeQuota;
@@ -78,6 +82,7 @@ export function startHomeComputerPort({
         },
       },
       upkeep: { served, settings, slots, firstmate, sessions: supervisor.sessions, emit },
+      checkModels: own.checkAccount,
       firstRun,
       now,
       copies: homeCopiesOf(tasks, workspace),
@@ -90,6 +95,7 @@ export function startHomeComputerPort({
       versions: homeDevices.work,
       copies: placedCopies,
       policies: saidPolicies,
+      newModels,
     },
   );
   return { providerViews, computerPort };

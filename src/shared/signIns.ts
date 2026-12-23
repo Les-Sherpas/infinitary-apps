@@ -40,6 +40,7 @@ import {
   forgeSignInStateSchema,
 } from "./forges";
 import * as m from "./i18n/messages.generated.ts";
+import { modelCheckSchema } from "./modelCheck";
 import { listedIds } from "./modelListing";
 import { reasoningCapabilitiesSchema } from "./modelSlots";
 import { authNoticeSchema, authPromptSchema, providerViewSchema } from "./providers";
@@ -579,6 +580,19 @@ export const signInOrders = {
     request: z.tuple([z.object({ command: allowanceReaderCommandSchema })]),
     response: allowanceReaderCheckSchema,
   },
+  /**
+   * Check for new models on one of that computer's own accounts
+   * (docs/model-lists.md, "Checking one account now"): it reads that
+   * account's model list there now, with no model turn, and answers how the
+   * read ended and what it found, from the contract change
+   * `model-check-on-computers`. That computer keeps no Models board, so the
+   * home adds the models its board marks new.
+   */
+  "inf:sign-ins:model-check": {
+    effect: "change",
+    request: z.tuple([z.object({ accountId: z.string().min(1).max(256) })]),
+    response: modelCheckSchema,
+  },
   /** Extends a limited account’s list on its own computer (`project-setup-account-choices`). */
   "inf:sign-ins:allow-new-project": {
     effect: "change",
@@ -800,6 +814,12 @@ export const deviceSignInsSchema = z.object({
    * item stays dim.
    */
   autoSavedResets: z.boolean().optional(),
+  /**
+   * It checks its own accounts for new models on the home's order (the
+   * contract change `model-check-on-computers`). Absent means it does not,
+   * so the item stays dim.
+   */
+  modelCheck: z.boolean().optional(),
   /**
    * It takes Use on for its own accounts (the contract change
    * `account-use-on`). Absent means it does not, so the item stays dim.

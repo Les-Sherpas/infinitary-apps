@@ -28014,6 +28014,35 @@ ${events}` : prompt;
     const further = FURTHER_KEY.exec(key);
     return further !== null && isForgeHostName(further[1]);
   }
+  const MODEL_CHECK_OUTCOMES = [
+    "checked",
+    "busy",
+    "signed-out",
+    "timed-out",
+    "missing",
+    "failed",
+    "none"
+  ];
+  const MODEL_CHECK_CLIENTS = ["codex", "claude-code"];
+  const modelCheckListSchema = object({
+    client: _enum(MODEL_CHECK_CLIENTS).optional(),
+    clientVersion: string().max(40).optional(),
+    newModels: array(
+      object({
+        id: string().max(200),
+        name: string().max(200).optional(),
+        slots: array(slotSchema).max(4)
+      })
+    ).max(200).optional(),
+    catalogAt: number().optional(),
+    cannotRun: array(object({ id: string().max(200), name: string().max(200).optional() })).max(200).optional(),
+    failsWithChatGpt: array(object({ id: string().max(200), name: string().max(200).optional() })).max(200).optional()
+  });
+  object({
+    outcome: _enum(MODEL_CHECK_OUTCOMES),
+    /** Only on a `checked` answer. */
+    list: modelCheckListSchema.optional()
+  });
   const savedResetResultSchema = object({
     outcome: _enum(["used", "nothing-to-reset", "none-left"]),
     left: number().int().nonnegative().optional()
@@ -28395,6 +28424,17 @@ ${events}` : prompt;
     "inf:sign-ins:allowance-reader-check": {
       request: tuple([object({ command: allowanceReaderCommandSchema })])
     },
+    /**
+     * Check for new models on one of that computer's own accounts
+     * (docs/model-lists.md, "Checking one account now"): it reads that
+     * account's model list there now, with no model turn, and answers how the
+     * read ended and what it found, from the contract change
+     * `model-check-on-computers`. That computer keeps no Models board, so the
+     * home adds the models its board marks new.
+     */
+    "inf:sign-ins:model-check": {
+      request: tuple([object({ accountId: string().min(1).max(256) })])
+    },
     /** Extends a limited account’s list on its own computer (`project-setup-account-choices`). */
     "inf:sign-ins:allow-new-project": {
       request: tuple([
@@ -28563,6 +28603,12 @@ ${events}` : prompt;
      * item stays dim.
      */
     autoSavedResets: boolean().optional(),
+    /**
+     * It checks its own accounts for new models on the home's order (the
+     * contract change `model-check-on-computers`). Absent means it does not,
+     * so the item stays dim.
+     */
+    modelCheck: boolean().optional(),
     /**
      * It takes Use on for its own accounts (the contract change
      * `account-use-on`). Absent means it does not, so the item stays dim.
