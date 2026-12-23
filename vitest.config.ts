@@ -62,6 +62,10 @@ const isolatedUnit = [
   "src/core/runbooks/runbooks.scanReads.test.ts",
   "src/core/tasks/keptJobs.reads.test.ts",
   "src/core/userBin.keptLookup.test.ts",
+  // Reads the app's synchronous writes through vi.mock("node:fs", { spy: true }),
+  // which puts spies on Node's own fs objects in place: with ReadStream.prototype.open
+  // spied, every later createReadStream in the worker waits for an open that never comes.
+  "src/core/integrations/savedOutsideData.test.ts",
   // Reads as Windows by mocking ../platform, which a shared worker may
   // already hold through another file's import.
   "src/core/claude/claudeCli.windowsHome.test.ts",

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "saved-outside-data-test-isolated",
+      "reason": "Test setup only: the saved outside data test, whose spying mock of Node's file module is left on Node's own objects, now runs in the isolated unit cohort, so a later test file in the same worker can read files again; nothing in the app changes."
+    }
+  ]
+}
