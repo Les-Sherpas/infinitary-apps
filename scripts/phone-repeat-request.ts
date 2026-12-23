@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { requestMark } from "../.github/actions/replace-older-request/request-mark.mjs";
 import { NO_PARTS_REQUEST_TITLES } from "./phone-last-pass.ts";
+import { checkJobFailures, type RunJob } from "./phone-request-jobs.ts";
 
 /**
  * Fix 4 of the Dec 22 daily velocity review (the captain's pick "Repo rule: phone requests refuse a repeat whole
@@ -22,13 +23,6 @@ export const WHOLE_REQUEST_TITLES = {
 
 export type Check = keyof typeof WHOLE_REQUEST_TITLES;
 
-// The jobs that only check or record a request: their failure is a refused or unreadable request, never a part that
-// failed, so a run that failed in them alone is passed over.
-const REQUEST_JOBS: Record<Check, readonly string[]> = {
-  phone: ["Check phone check request", "Replace an older request of the same phone check"],
-  android: ["Choose the Android journeys (Linux)", "Replace an older request of the same Android check"],
-};
-
 export type RequestRun = {
   id: number;
   head_sha: string;
@@ -37,7 +31,7 @@ export type RequestRun = {
   conclusion: string | null;
   html_url?: string;
 };
-export type RunJob = { name: string; conclusion: string | null; html_url?: string };
+export type { RunJob };
 /**
  * Why a request is refused: `tmp-failure` when a `tmp/` branch's newest whole request failed, at any version, and
  * `same-head` when an earlier request of the same inputs already checked this version, passed (no `failed` jobs) or
@@ -59,9 +53,7 @@ async function newestDecided(
   for (const run of [...candidates].sort((a, b) => b.id - a.id)) {
     if (run.conclusion === "success") return { run, failed: [] };
     if (!FAILED.has(run.conclusion ?? "")) continue;
-    const failed = (await readJobs(run.id)).filter(
-      (job) => FAILED.has(job.conclusion ?? "") && !REQUEST_JOBS[check].some((name) => job.name.endsWith(`· ${name}`)),
-    );
+    const failed = checkJobFailures(check, await readJobs(run.id));
     if (failed.length) return { run, failed };
   }
   return undefined;

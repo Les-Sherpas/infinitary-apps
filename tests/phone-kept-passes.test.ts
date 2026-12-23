@@ -47,24 +47,64 @@ describe("a phone request finding the failed request before it", () => {
     run(46974709317, "9f74931a814210031e75483074bfb30113b22f1d", "success"),
   ];
 
-  it("takes the newest earlier request when it failed, and none when it passed", () => {
-    expect(lastFailure(runs, 46991078644)).toEqual({ commit: failed.head_sha, run: failed.id });
-    expect(lastFailure(runs, 47020608648)).toBeUndefined();
-    expect(lastFailure(runs.slice(3), 47020608648)).toBeUndefined();
+  // A failed request's jobs as GitHub lists them: run 51214190918 failed in one iPhone job, and run 51427902621, a
+  // repeat the guard refused (scripts/phone-repeat-request.ts), failed only in its request job.
+  const partFailed = [
+    {
+      name: "Manual request · Replace an older request of the same phone check",
+      conclusion: "success",
+    },
+    { name: "Manual request · Check phone check request", conclusion: "success" },
+    { name: "Manual request · Phone checks (job 6 of 14: iPhone)", conclusion: "failure" },
+  ];
+  const refused = [
+    {
+      name: "Manual request · Replace an older request of the same phone check",
+      conclusion: "success",
+    },
+    { name: "Manual request · Check phone check request", conclusion: "failure" },
+  ];
+  const jobsOf = (table: Record<number, typeof partFailed>) => async (id: number) =>
+    table[id] ?? partFailed;
+
+  it("takes the newest earlier request when it failed, and none when it passed", async () => {
+    expect(await lastFailure(runs, 46991078644, jobsOf({}))).toEqual({
+      commit: failed.head_sha,
+      run: failed.id,
+    });
+    expect(await lastFailure(runs, 47020608648, jobsOf({}))).toBeUndefined();
+    expect(await lastFailure(runs.slice(3), 47020608648, jobsOf({}))).toBeUndefined();
   });
 
-  it("passes over a cancelled request and a run of named parts, and takes a whole request's failure", () => {
+  it("passes over a cancelled request and a run of named parts, and takes a whole request's failure", async () => {
     const newer = [
       run(46991078644, "30cb6fda0c11c28207e3beb90cedfb5760a757f8", "cancelled"),
       run(46991078000, "30cb6fda0c11c28207e3beb90cedfb5760a757f8", "success", "phone"),
     ];
-    expect(lastFailure([...newer, failed], 47020608648)).toEqual({
+    expect(await lastFailure([...newer, failed], 47020608648, jobsOf({}))).toEqual({
       commit: failed.head_sha,
       run: failed.id,
     });
     const whole = { ...failed, display_title: "phone · whole request", conclusion: "timed_out" };
-    expect(lastFailure([whole], 47020608648)).toEqual({ commit: failed.head_sha, run: failed.id });
-    expect(lastFailure([{ ...failed, display_title: "phone" }], 47020608648)).toBeUndefined();
+    expect(await lastFailure([whole], 47020608648, jobsOf({}))).toEqual({
+      commit: failed.head_sha,
+      run: failed.id,
+    });
+    expect(
+      await lastFailure([{ ...failed, display_title: "phone" }], 47020608648, jobsOf({})),
+    ).toBeUndefined();
+  });
+
+  it("passes over a repeat the guard refused, so the failure before it keeps its passes", async () => {
+    // Fix 3 of the Dec 23 daily velocity review refuses a repeat at the same version on any branch; the refused run
+    // ran no part, so the request after it keeps the passes of the failed request it repeated.
+    const repeat = run(46991060000, failed.head_sha, "failure");
+    expect(
+      await lastFailure([repeat, failed], 47020608648, jobsOf({ [repeat.id]: refused })),
+    ).toEqual({ commit: failed.head_sha, run: failed.id });
+    expect(
+      await lastFailure([repeat], 47020608648, jobsOf({ [repeat.id]: refused })),
+    ).toBeUndefined();
   });
 });
 
