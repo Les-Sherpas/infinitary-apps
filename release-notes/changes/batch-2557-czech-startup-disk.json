@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "batch-2557-czech-startup-disk",
+      "reason": "Fixes a check where changes in one batch met: the batch carries a Czech translation of the startup disk label without the change that adds the label in English, so the catalog check refuses it. No code in the batch reads the label, so nothing people see changes; the change that adds the label brings its own Czech word."
+    }
+  ]
+}
