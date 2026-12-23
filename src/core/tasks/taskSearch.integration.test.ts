@@ -362,7 +362,7 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
         w.db.prepare("SELECT COUNT(*) AS n FROM tasks").get();
         try {
           writer
-            .prepare("INSERT OR IGNORE INTO task_search_queue (kind, ref) VALUES ('task', 'probe')")
+            .prepare("INSERT OR IGNORE INTO task_search_queue (kind, ref) VALUES ('task', 'gone')")
             .run();
         } catch {
           writerCommitted = false;
