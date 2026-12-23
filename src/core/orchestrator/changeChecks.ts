@@ -303,6 +303,12 @@ export class ChangeChecks {
           change: words,
           pending: named(checks.items.filter((check) => check.state === "pending")),
           ...(noneStarted(checks) ? { noneStarted: true } : {}),
+          ...(checks.items.some(
+            (check) =>
+              check.name !== BATCH_CHECK && check.state !== "pending" && check.state !== "skipped",
+          )
+            ? { someFinished: true as const }
+            : {}),
           ...(change.number === undefined ? { branch: true as const } : {}),
           ...(failing.length > 0 ? { failing } : {}),
           ...(batch ? { batch } : {}),

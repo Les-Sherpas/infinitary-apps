@@ -64,7 +64,7 @@ describe("RunWatcher on a spent allowance (INF-2149)", () => {
         conclusion: "success",
         url: "https://github.com/kunchenguid/infinitary/actions/runs/18993001244",
       },
-      list: { jobs, total: jobs.length, complete: true },
+      list: { jobs: [], total: 0, complete: true },
     });
     await watcher.poll(resetAt);
     expect(reads).toHaveLength(2);
@@ -251,7 +251,7 @@ describe("RunWatcher while its run waits in its CI's queue", () => {
       url: `https://github.com/octo/app/actions/runs/${runId}`,
     },
     // A run its concurrency group holds has no job yet.
-    list: { jobs: [], total: 0, complete: true },
+    list: { jobs, total: jobs.length, complete: true },
   });
   function setup(others: boolean) {
     let now = start;

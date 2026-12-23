@@ -904,6 +904,22 @@ describe("CheckWatcher while its run waits in its CI's queue", () => {
     expect(watch()).toBeUndefined();
   });
 
+  // The captain's choice on the review of the CI queue reading: a two-job run whose light job
+  // passed while its heavy job waits counts as waiting, but it did start, so its wake says the
+  // checks are still going and names the wait, never that they have not started.
+  it("does not say checks have not started when one of the version's checks already finished", async () => {
+    const { start, answer, at, steers } = setup({ othersRunning: async () => false });
+    answer({
+      ...(queued(start) as Extract<WatchedReading, { kind: "pending" }>),
+      someFinished: true,
+    });
+    for (let minute = 1; minute <= 120; minute++) await at(minutes(minute));
+    expect(steers).toHaveLength(1);
+    expect(renderWake(steers[0] as TypedWake)).toBe(
+      "The checks on PR #7 at cafe000 are still running after 2h (waited 2h in its CI's queue): linux-checks (pending). The app stopped watching them: read them with check_change, and report a blocker if they never finish.",
+    );
+  });
+
   it("names the wait apart from the run when a run that waited behind another runs past its bound", async () => {
     const { start, answer, at, steers } = setup({ othersRunning: async () => true });
     answer(queued(start));

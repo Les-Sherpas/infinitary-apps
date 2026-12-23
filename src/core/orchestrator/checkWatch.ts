@@ -123,6 +123,11 @@ export type WatchedReading =
       pending: WatchedCheck[];
       /** A complete reading where no check ran: none reported, or every one skipped. */
       noneStarted?: boolean;
+      /**
+       * A check of the version's own, not the batch's, already finished, so
+       * its run started even while every pending check waits in its CI's queue.
+       */
+      someFinished?: true;
       /** The change is a pushed branch with no pull request of its own, which joins a batch. */
       branch?: true;
       /** Red checks seen while others still run. Absent when none are red. */
@@ -652,7 +657,10 @@ export class CheckWatcher {
               checks: read.pending,
               waitedMs: now - current.since,
               ...(queue.waitedMs > 0
-                ? { queuedMs: queue.waitedMs, ...(waiting ? { notStarted: true } : {}) }
+                ? {
+                    queuedMs: queue.waitedMs,
+                    ...(waiting && !read.someFinished ? { notStarted: true } : {}),
+                  }
                 : {}),
               ...(read.noneStarted ? { noneStarted: true } : {}),
               ...(read.branch ? { branch: true } : {}),
