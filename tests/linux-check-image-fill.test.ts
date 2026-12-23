@@ -21,28 +21,53 @@ function stand(root: string, programs: Record<string, string>) {
   return bin;
 }
 
+// INF-16777: apt-get --no-download takes only what apt's archives folder holds under apt's own name, so in the
+// filled Ubuntu images it refused the package file itself ("Internal Error, Pathname to install is not absolute
+// 'infinitary_0.8.21~alpha.247_amd64.deb'", exit 100) after installing every dependency.
 it("installs a store case's packages with nothing left to download", () => {
   const root = scratchDir("inf-store-case-");
   const calls = join(root, "calls");
   const installed = join(root, "installed");
+  const archives = join(root, "archives");
+  mkdirSync(archives);
   writeFileSync(installed, "");
+  // The published alpha 247 package, as apt read it in that image: infinitary amd64 0.8.21~alpha.247.
+  const deb = join(root, "infinitary-0.8.21-alpha.247-linux-amd64.deb");
+  writeFileSync(deb, "the package's own bytes");
   const bin = stand(root, {
-    // The image's lists name kwallet6; apt-get records what it installs, as dpkg would.
+    // The image's lists name kwallet6; apt-get records what it installs, as dpkg would, and what the archives
+    // folder holds when it installs a package file.
     "apt-cache": '[[ "$3" == kwallet6 ]]',
-    "apt-get": 'echo "apt-get $*" >> "$CALLS"; echo "${@: -1}" >> "$INSTALLED"',
+    "apt-config": "echo \"archives='$ARCHIVES/'\"",
+    "apt-get": [
+      'echo "apt-get $*" >> "$CALLS"; echo "${@: -1}" >> "$INSTALLED"',
+      'if [[ "$*" == *.deb ]]; then ls "$ARCHIVES" >> "$CALLS"; fi',
+    ].join("\n"),
+    "dpkg-deb":
+      'case "$3" in Package) echo infinitary ;; Version) echo 0.8.21~alpha.247 ;; Architecture) echo amd64 ;; esac',
     "dpkg-query": 'grep -qx "${@: -1}" "$INSTALLED" && printf "ii " || printf "un "',
   });
-  const result = spawnSync("bash", [STORE_CASE, "/packages/infinitary.deb", "kwallet"], {
+  const result = spawnSync("bash", [STORE_CASE, deb, "kwallet"], {
     encoding: "utf8",
-    env: { ...hostEnv(), PATH: `${bin}:${hostEnv().PATH}`, CALLS: calls, INSTALLED: installed },
+    env: {
+      ...hostEnv(),
+      PATH: `${bin}:${hostEnv().PATH}`,
+      CALLS: calls,
+      INSTALLED: installed,
+      ARCHIVES: archives,
+    },
     timeout: 10_000,
   });
   expect(result.error).toBeUndefined();
   expect(result.stderr).toBe("");
   expect(readFileSync(calls, "utf8").trim().split("\n")).toEqual([
     "apt-get install -y --no-download --no-install-recommends kwallet6",
-    "apt-get install -y --no-download /packages/infinitary.deb",
+    `apt-get install -y --no-download ${deb}`,
+    "infinitary_0.8.21~alpha.247_amd64.deb",
   ]);
+  expect(readFileSync(join(archives, "infinitary_0.8.21~alpha.247_amd64.deb"), "utf8")).toBe(
+    "the package's own bytes",
+  );
   expect(result.stdout).toBe("store: kwallet6\nbefore: kwallet6\nafter: kwallet6\n");
 });
 
