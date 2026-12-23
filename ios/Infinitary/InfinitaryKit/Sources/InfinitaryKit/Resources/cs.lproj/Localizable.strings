@@ -6223,7 +6223,7 @@
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
 "settingsLiveVoiceAddKey" = "Přidat klíč Gemini";
 "settingsLiveVoiceCallsOff" = "Hovory vypnuty";
-"settingsLiveVoiceCallsOffNote" = "Volání nic neudělá, dokud nevyberete hlas";
+"settingsLiveVoiceCallsOffNote" = "Hovor nezačne, dokud nevyberete hlas";
 "settingsLiveVoiceCannotCall" = "nedokáže vést hovor";
 "settingsLiveVoiceCheckLimited" = "Model %1$@ je teď omezený · nic se nezměnilo";
 "settingsLiveVoiceCheckNetwork" = "S modelem %1$@ se nepodařilo spojit · nic se nezměnilo";
@@ -6266,6 +6266,7 @@
 "settingsLiveVoicePriceGrok" = "čerpá limit vašeho předplatného Grok";
 "settingsLiveVoicePriceOpenai" = "OpenAI účtuje na účet vašeho klíče";
 "settingsLiveVoicePriceOpenrouter" = "čerpá váš zůstatek v OpenRouter";
+"settingsLiveVoiceProviderName" = "%1$@";
 "settingsLiveVoiceRemoveKey" = "Odebrat klíč Gemini";
 "settingsLiveVoiceReplaceKey" = "Nahradit klíč Gemini";
 "settingsLiveVoiceShared" = "Během hovoru se modelu %1$@ od poskytovatele %2$@ posílá to, co říkáte, nadpis, text a volby karty, kterou máte před sebou, a mluvené odpovědi vašeho prvního důstojníka. Zvuk se na tomto počítači nikdy neuchovává.";
@@ -6284,6 +6285,8 @@
 "settingsLiveVoiceUseModels" = "Načíst seznam modelů živého hlasu dostupných s vaším klíčem Gemini";
 "settingsLiveVoiceUseResult" = "Seznam modelů od Googlu, nebo jednorázový token pro hovor";
 "settingsLiveVoiceUseToken" = "Zahájit hovor s modelem živého hlasu Gemini";
+"settingsLiveVoiceVoiceList" = "%1$@";
+"settingsLiveVoiceVoiceName" = "%1$@";
 "settingsLiveVoiceWhyBedrockAddress" = "Vaše přihlášení k Amazon Bedrock používá vlastní adresu vaší organizace, přes kterou Nova Sonic nefunguje.";
 "settingsLiveVoiceWhyKeyOnly" = "Váš klíč API pro Grok nezahrnuje Grok Voice.";
 "settingsLiveVoiceWhyNoProfile" = "Vaše přihlášení k Amazon Bedrock používá klíč Bedrock, ale Nova Sonic přijímá jen profil AWS.";

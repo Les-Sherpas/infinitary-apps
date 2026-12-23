@@ -6266,6 +6266,7 @@
 "settingsLiveVoicePriceGrok" = "uses your Grok subscription's allowance";
 "settingsLiveVoicePriceOpenai" = "OpenAI bills your key's account";
 "settingsLiveVoicePriceOpenrouter" = "uses your OpenRouter balance";
+"settingsLiveVoiceProviderName" = "%1$@";
 "settingsLiveVoiceRemoveKey" = "Remove the Gemini key";
 "settingsLiveVoiceReplaceKey" = "Replace the Gemini key";
 "settingsLiveVoiceShared" = "While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to %2$@'s %1$@. Audio is never kept on this computer.";
@@ -6284,6 +6285,8 @@
 "settingsLiveVoiceUseModels" = "List the live voice models your Gemini key reaches";
 "settingsLiveVoiceUseResult" = "Google's model list, or a call token that works once";
 "settingsLiveVoiceUseToken" = "Open a call with a Gemini live voice model";
+"settingsLiveVoiceVoiceList" = "%1$@";
+"settingsLiveVoiceVoiceName" = "%1$@";
 "settingsLiveVoiceWhyBedrockAddress" = "Your Amazon Bedrock sign-in uses your organization's own address, which does not carry Nova Sonic.";
 "settingsLiveVoiceWhyKeyOnly" = "Your Grok API key does not include Grok Voice.";
 "settingsLiveVoiceWhyNoProfile" = "Your Amazon Bedrock sign-in uses a Bedrock key, and Nova Sonic takes only an AWS profile.";

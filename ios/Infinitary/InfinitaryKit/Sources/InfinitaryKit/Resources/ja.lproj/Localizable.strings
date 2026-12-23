@@ -6266,6 +6266,7 @@
 "settingsLiveVoicePriceGrok" = "Grok サブスクリプションの利用枠を使います";
 "settingsLiveVoicePriceOpenai" = "OpenAI がキーのアカウントに請求します";
 "settingsLiveVoicePriceOpenrouter" = "OpenRouter の残高を使います";
+"settingsLiveVoiceProviderName" = "%1$@";
 "settingsLiveVoiceRemoveKey" = "Gemini キーを削除";
 "settingsLiveVoiceReplaceKey" = "Gemini キーを置き換える";
 "settingsLiveVoiceShared" = "通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、一等航海士の音声での返答が %2$@ の %1$@ に送られます。音声がこのコンピューターに保存されることはありません。";
@@ -6284,6 +6285,8 @@
 "settingsLiveVoiceUseModels" = "Gemini キーで使えるライブ音声モデルを一覧する";
 "settingsLiveVoiceUseResult" = "Google のモデル一覧、または1回だけ使える通話トークン";
 "settingsLiveVoiceUseToken" = "Gemini のライブ音声モデルで通話を開く";
+"settingsLiveVoiceVoiceList" = "%1$@";
+"settingsLiveVoiceVoiceName" = "%1$@";
 "settingsLiveVoiceWhyBedrockAddress" = "Amazon Bedrock のサインインは組織独自のアドレスを使っており、そこでは Nova Sonic を使えません。";
 "settingsLiveVoiceWhyKeyOnly" = "お使いの Grok API キーには Grok Voice が含まれていません。";
 "settingsLiveVoiceWhyNoProfile" = "Amazon Bedrock のサインインは Bedrock キーを使っていますが、Nova Sonic は AWS プロファイルしか受け付けません。";

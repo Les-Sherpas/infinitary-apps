@@ -73,7 +73,7 @@ function lineOf(model: Pick<LiveVoiceModel, "name" | "source">): string {
 function nameOf(source: LiveVoiceSource, voice: Pick<LiveVoiceCatalogVoice, "name">): string {
   return source === "openrouter"
     ? m.settingsLiveVoiceThrough({ model: voice.name, provider: liveVoiceSourceName(source) })
-    : voice.name;
+    : m.settingsLiveVoiceVoiceName({ model: voice.name });
 }
 
 const MOVES: Record<LiveVoiceMoves, () => string> = {
@@ -407,7 +407,7 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 24 }}>
-                <span style={LABEL_STYLE}>{provider}</span>
+                <span style={LABEL_STYLE}>{m.settingsLiveVoiceProviderName({ provider })}</span>
                 <span
                   style={{
                     ...NOTE_STYLE,
@@ -474,7 +474,11 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
                   reason={entry.reason}
                   names={
                     entry.voices.length
-                      ? formatList(entry.voices.map((voice) => nameOf(entry.source, voice)))
+                      ? m.settingsLiveVoiceVoiceList({
+                          names: formatList(
+                            entry.voices.map((voice) => nameOf(entry.source, voice)),
+                          ),
+                        })
                       : m.settingsLiveVoiceGeminiVoices()
                   }
                   pickGone={pickedHere}

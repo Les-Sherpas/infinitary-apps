@@ -7459,6 +7459,7 @@
     <string name="settingsLiveVoicePriceGrok">usa a franquia da sua assinatura do Grok</string>
     <string name="settingsLiveVoicePriceOpenai">a OpenAI cobra na conta da sua chave</string>
     <string name="settingsLiveVoicePriceOpenrouter">usa seu saldo do OpenRouter</string>
+    <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Remover a chave do Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Substituir a chave do Gemini</string>
     <string name="settingsLiveVoiceShared">Durante uma ligação, o que você diz, o título, o texto e as opções do cartão à sua frente e as respostas faladas do seu imediato vão para o %1$s do %2$s. O áudio nunca fica guardado neste computador.</string>
@@ -7477,6 +7478,8 @@
     <string name="settingsLiveVoiceUseModels">Listar os modelos de voz ao vivo que sua chave do Gemini alcança</string>
     <string name="settingsLiveVoiceUseResult">A lista de modelos do Google ou um token de ligação que vale uma vez</string>
     <string name="settingsLiveVoiceUseToken">Abrir uma ligação com um modelo de voz ao vivo do Gemini</string>
+    <string name="settingsLiveVoiceVoiceList">%1$s</string>
+    <string name="settingsLiveVoiceVoiceName">%1$s</string>
     <string name="settingsLiveVoiceWhyBedrockAddress">Seu login do Amazon Bedrock usa o endereço próprio da sua organização, que não oferece o Nova Sonic.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">Sua chave de API do Grok não inclui o Grok Voice.</string>
     <string name="settingsLiveVoiceWhyNoProfile">Seu login do Amazon Bedrock usa uma chave do Bedrock, e o Nova Sonic só aceita um perfil da AWS.</string>

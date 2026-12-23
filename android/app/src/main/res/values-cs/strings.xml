@@ -7654,7 +7654,7 @@
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
     <string name="settingsLiveVoiceAddKey">Přidat klíč Gemini</string>
     <string name="settingsLiveVoiceCallsOff">Hovory vypnuty</string>
-    <string name="settingsLiveVoiceCallsOffNote">Volání nic neudělá, dokud nevyberete hlas</string>
+    <string name="settingsLiveVoiceCallsOffNote">Hovor nezačne, dokud nevyberete hlas</string>
     <string name="settingsLiveVoiceCannotCall">nedokáže vést hovor</string>
     <string name="settingsLiveVoiceCheckLimited">Model %1$s je teď omezený · nic se nezměnilo</string>
     <string name="settingsLiveVoiceCheckNetwork">S modelem %1$s se nepodařilo spojit · nic se nezměnilo</string>
@@ -7697,6 +7697,7 @@
     <string name="settingsLiveVoicePriceGrok">čerpá limit vašeho předplatného Grok</string>
     <string name="settingsLiveVoicePriceOpenai">OpenAI účtuje na účet vašeho klíče</string>
     <string name="settingsLiveVoicePriceOpenrouter">čerpá váš zůstatek v OpenRouter</string>
+    <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Odebrat klíč Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Nahradit klíč Gemini</string>
     <string name="settingsLiveVoiceShared">Během hovoru se modelu %1$s od poskytovatele %2$s posílá to, co říkáte, nadpis, text a volby karty, kterou máte před sebou, a mluvené odpovědi vašeho prvního důstojníka. Zvuk se na tomto počítači nikdy neuchovává.</string>
@@ -7715,6 +7716,8 @@
     <string name="settingsLiveVoiceUseModels">Načíst seznam modelů živého hlasu dostupných s vaším klíčem Gemini</string>
     <string name="settingsLiveVoiceUseResult">Seznam modelů od Googlu, nebo jednorázový token pro hovor</string>
     <string name="settingsLiveVoiceUseToken">Zahájit hovor s modelem živého hlasu Gemini</string>
+    <string name="settingsLiveVoiceVoiceList">%1$s</string>
+    <string name="settingsLiveVoiceVoiceName">%1$s</string>
     <string name="settingsLiveVoiceWhyBedrockAddress">Vaše přihlášení k Amazon Bedrock používá vlastní adresu vaší organizace, přes kterou Nova Sonic nefunguje.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">Váš klíč API pro Grok nezahrnuje Grok Voice.</string>
     <string name="settingsLiveVoiceWhyNoProfile">Vaše přihlášení k Amazon Bedrock používá klíč Bedrock, ale Nova Sonic přijímá jen profil AWS.</string>

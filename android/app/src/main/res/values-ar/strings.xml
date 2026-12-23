@@ -8173,6 +8173,7 @@
     <string name="settingsLiveVoicePriceGrok">يستهلك رصيد اشتراكك في Grok</string>
     <string name="settingsLiveVoicePriceOpenai">تحاسب OpenAI حساب مفتاحك</string>
     <string name="settingsLiveVoicePriceOpenrouter">يستهلك رصيدك في OpenRouter</string>
+    <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">إزالة مفتاح Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">استبدال مفتاح Gemini</string>
     <string name="settingsLiveVoiceShared">أثناء المكالمة، يذهب ما تقوله، وعنوان البطاقة التي أمامك ونصها وخياراتها، وردود نائب القبطان المنطوقة إلى %1$s من %2$s. لا يُحفظ الصوت أبدًا على هذا الحاسوب.</string>
@@ -8191,6 +8192,8 @@
     <string name="settingsLiveVoiceUseModels">عرض نماذج الصوت المباشر التي يصل إليها مفتاح Gemini</string>
     <string name="settingsLiveVoiceUseResult">قائمة نماذج Google، أو رمز مكالمة يعمل مرة واحدة</string>
     <string name="settingsLiveVoiceUseToken">فتح مكالمة مع نموذج صوت مباشر من Gemini</string>
+    <string name="settingsLiveVoiceVoiceList">%1$s</string>
+    <string name="settingsLiveVoiceVoiceName">%1$s</string>
     <string name="settingsLiveVoiceWhyBedrockAddress">يستخدم تسجيل دخولك إلى Amazon Bedrock عنوانًا خاصًا بمؤسستك لا يتيح Nova Sonic.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">لا يشمل مفتاح API الخاص بك في Grok خدمة Grok Voice.</string>
     <string name="settingsLiveVoiceWhyNoProfile">يستخدم تسجيل دخولك إلى Amazon Bedrock مفتاح Bedrock، ولا يقبل Nova Sonic إلا ملف تعريف AWS.</string>

@@ -6983,6 +6983,7 @@
     <string name="settingsLiveVoicePriceGrok">dùng hạn mức của gói đăng ký Grok của bạn</string>
     <string name="settingsLiveVoicePriceOpenai">OpenAI tính phí vào tài khoản của khóa của bạn</string>
     <string name="settingsLiveVoicePriceOpenrouter">dùng số dư OpenRouter của bạn</string>
+    <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Gỡ bỏ khóa Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Thay khóa Gemini</string>
     <string name="settingsLiveVoiceShared">Trong lúc gọi, những gì bạn nói, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, cùng các câu trả lời bằng lời của thuyền phó sẽ được gửi đến %1$s của %2$s. Âm thanh không bao giờ được giữ trên máy tính này.</string>
@@ -7001,6 +7002,8 @@
     <string name="settingsLiveVoiceUseModels">Liệt kê các mô hình giọng nói trực tiếp mà khóa Gemini của bạn dùng được</string>
     <string name="settingsLiveVoiceUseResult">Danh sách mô hình của Google, hoặc một mã cuộc gọi chỉ dùng được một lần</string>
     <string name="settingsLiveVoiceUseToken">Mở cuộc gọi với một mô hình giọng nói trực tiếp của Gemini</string>
+    <string name="settingsLiveVoiceVoiceList">%1$s</string>
+    <string name="settingsLiveVoiceVoiceName">%1$s</string>
     <string name="settingsLiveVoiceWhyBedrockAddress">Đăng nhập Amazon Bedrock của bạn dùng địa chỉ riêng của tổ chức bạn, nơi không có Nova Sonic.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">Khóa API Grok của bạn không bao gồm Grok Voice.</string>
     <string name="settingsLiveVoiceWhyNoProfile">Đăng nhập Amazon Bedrock của bạn dùng khóa Bedrock, còn Nova Sonic chỉ nhận hồ sơ AWS.</string>

@@ -6503,6 +6503,7 @@ settingsLiveVoicePriceGemini
 settingsLiveVoicePriceGrok		
 settingsLiveVoicePriceOpenai		
 settingsLiveVoicePriceOpenrouter		
+settingsLiveVoiceProviderName	provider	
 settingsLiveVoiceRemoveKey		
 settingsLiveVoiceReplaceKey		
 settingsLiveVoiceShared	model,provider	
@@ -6521,6 +6522,8 @@ settingsLiveVoiceUnlockOpenrouter
 settingsLiveVoiceUseModels		
 settingsLiveVoiceUseResult		
 settingsLiveVoiceUseToken		
+settingsLiveVoiceVoiceList	names	
+settingsLiveVoiceVoiceName	model	
 settingsLiveVoiceWhyBedrockAddress		
 settingsLiveVoiceWhyKeyOnly		
 settingsLiveVoiceWhyNoProfile		

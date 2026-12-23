@@ -202085,7 +202085,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `لا يفعل الاتصال شيئًا حتى تختار صوتًا`;
       case "cs":
-        return `Volání nic neudělá, dokud nevyberete hlas`;
+        return `Hovor nezačne, dokud nevyberete hlas`;
       case "de":
         return `Anrufen geht erst, wenn du eine Stimme wählst`;
       case "es":
@@ -203598,6 +203598,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `uses your OpenRouter balance`;
   }
+  function settingsLiveVoiceProviderName(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${provider}`;
+      case "cs":
+        return `${provider}`;
+      case "de":
+        return `${provider}`;
+      case "es":
+        return `${provider}`;
+      case "fr":
+        return `${provider}`;
+      case "ja":
+        return `${provider}`;
+      case "ko":
+        return `${provider}`;
+      case "pl":
+        return `${provider}`;
+      case "pt-BR":
+        return `${provider}`;
+      case "ru":
+        return `${provider}`;
+      case "vi":
+        return `${provider}`;
+      case "zh-Hans":
+        return `${provider}`;
+      case "zh-Hant":
+        return `${provider}`;
+      case "en-XA":
+        return `[${provider} ]`;
+      case "ar-XB":
+        return `${provider}`;
+    }
+    return `${provider}`;
+  }
   function settingsLiveVoiceRemoveKey() {
     switch (currentLanguage()) {
       case "ar":
@@ -204234,6 +204270,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Open a call with a Gemini live voice model‬`;
     }
     return `Open a call with a Gemini live voice model`;
+  }
+  function settingsLiveVoiceVoiceList(input2) {
+    const names = input2.names;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${names}`;
+      case "cs":
+        return `${names}`;
+      case "de":
+        return `${names}`;
+      case "es":
+        return `${names}`;
+      case "fr":
+        return `${names}`;
+      case "ja":
+        return `${names}`;
+      case "ko":
+        return `${names}`;
+      case "pl":
+        return `${names}`;
+      case "pt-BR":
+        return `${names}`;
+      case "ru":
+        return `${names}`;
+      case "vi":
+        return `${names}`;
+      case "zh-Hans":
+        return `${names}`;
+      case "zh-Hant":
+        return `${names}`;
+      case "en-XA":
+        return `[${names} ]`;
+      case "ar-XB":
+        return `${names}`;
+    }
+    return `${names}`;
+  }
+  function settingsLiveVoiceVoiceName(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${model}`;
+      case "cs":
+        return `${model}`;
+      case "de":
+        return `${model}`;
+      case "es":
+        return `${model}`;
+      case "fr":
+        return `${model}`;
+      case "ja":
+        return `${model}`;
+      case "ko":
+        return `${model}`;
+      case "pl":
+        return `${model}`;
+      case "pt-BR":
+        return `${model}`;
+      case "ru":
+        return `${model}`;
+      case "vi":
+        return `${model}`;
+      case "zh-Hans":
+        return `${model}`;
+      case "zh-Hant":
+        return `${model}`;
+      case "en-XA":
+        return `[${model} ]`;
+      case "ar-XB":
+        return `${model}`;
+    }
+    return `${model}`;
   }
   function settingsLiveVoiceWhyBedrockAddress() {
     switch (currentLanguage()) {
@@ -293750,6 +293858,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLiveVoicePriceGrok,
     settingsLiveVoicePriceOpenai,
     settingsLiveVoicePriceOpenrouter,
+    settingsLiveVoiceProviderName,
     settingsLiveVoiceRemoveKey,
     settingsLiveVoiceReplaceKey,
     settingsLiveVoiceShared,
@@ -293768,6 +293877,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLiveVoiceUseModels,
     settingsLiveVoiceUseResult,
     settingsLiveVoiceUseToken,
+    settingsLiveVoiceVoiceList,
+    settingsLiveVoiceVoiceName,
     settingsLiveVoiceWhyBedrockAddress,
     settingsLiveVoiceWhyKeyOnly,
     settingsLiveVoiceWhyNoProfile,
@@ -301087,6 +301198,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLiveVoicePriceGrok": [],
     "settingsLiveVoicePriceOpenai": [],
     "settingsLiveVoicePriceOpenrouter": [],
+    "settingsLiveVoiceProviderName": ["provider"],
     "settingsLiveVoiceRemoveKey": [],
     "settingsLiveVoiceReplaceKey": [],
     "settingsLiveVoiceShared": ["model", "provider"],
@@ -301105,6 +301217,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLiveVoiceUseModels": [],
     "settingsLiveVoiceUseResult": [],
     "settingsLiveVoiceUseToken": [],
+    "settingsLiveVoiceVoiceList": ["names"],
+    "settingsLiveVoiceVoiceName": ["model"],
     "settingsLiveVoiceWhyBedrockAddress": [],
     "settingsLiveVoiceWhyKeyOnly": [],
     "settingsLiveVoiceWhyNoProfile": [],

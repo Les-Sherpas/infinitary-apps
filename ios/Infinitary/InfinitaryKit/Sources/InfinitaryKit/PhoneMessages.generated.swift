@@ -6509,6 +6509,7 @@ public enum PhoneMessages {
     public static func `settingsLiveVoicePriceGrok`() -> String { PhoneWords.format("settingsLiveVoicePriceGrok", []) }
     public static func `settingsLiveVoicePriceOpenai`() -> String { PhoneWords.format("settingsLiveVoicePriceOpenai", []) }
     public static func `settingsLiveVoicePriceOpenrouter`() -> String { PhoneWords.format("settingsLiveVoicePriceOpenrouter", []) }
+    public static func `settingsLiveVoiceProviderName`(`provider`: String) -> String { PhoneWords.format("settingsLiveVoiceProviderName", [`provider`]) }
     public static func `settingsLiveVoiceRemoveKey`() -> String { PhoneWords.format("settingsLiveVoiceRemoveKey", []) }
     public static func `settingsLiveVoiceReplaceKey`() -> String { PhoneWords.format("settingsLiveVoiceReplaceKey", []) }
     public static func `settingsLiveVoiceShared`(`model`: String, `provider`: String) -> String { PhoneWords.format("settingsLiveVoiceShared", [`model`, `provider`]) }
@@ -6527,6 +6528,8 @@ public enum PhoneMessages {
     public static func `settingsLiveVoiceUseModels`() -> String { PhoneWords.format("settingsLiveVoiceUseModels", []) }
     public static func `settingsLiveVoiceUseResult`() -> String { PhoneWords.format("settingsLiveVoiceUseResult", []) }
     public static func `settingsLiveVoiceUseToken`() -> String { PhoneWords.format("settingsLiveVoiceUseToken", []) }
+    public static func `settingsLiveVoiceVoiceList`(`names`: String) -> String { PhoneWords.format("settingsLiveVoiceVoiceList", [`names`]) }
+    public static func `settingsLiveVoiceVoiceName`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceVoiceName", [`model`]) }
     public static func `settingsLiveVoiceWhyBedrockAddress`() -> String { PhoneWords.format("settingsLiveVoiceWhyBedrockAddress", []) }
     public static func `settingsLiveVoiceWhyKeyOnly`() -> String { PhoneWords.format("settingsLiveVoiceWhyKeyOnly", []) }
     public static func `settingsLiveVoiceWhyNoProfile`() -> String { PhoneWords.format("settingsLiveVoiceWhyNoProfile", []) }
@@ -15245,6 +15248,7 @@ extension PhoneWords {
         "settingsLiveVoicePriceGrok": [],
         "settingsLiveVoicePriceOpenai": [],
         "settingsLiveVoicePriceOpenrouter": [],
+        "settingsLiveVoiceProviderName": ["provider"],
         "settingsLiveVoiceRemoveKey": [],
         "settingsLiveVoiceReplaceKey": [],
         "settingsLiveVoiceShared": ["model", "provider"],
@@ -15263,6 +15267,8 @@ extension PhoneWords {
         "settingsLiveVoiceUseModels": [],
         "settingsLiveVoiceUseResult": [],
         "settingsLiveVoiceUseToken": [],
+        "settingsLiveVoiceVoiceList": ["names"],
+        "settingsLiveVoiceVoiceName": ["model"],
         "settingsLiveVoiceWhyBedrockAddress": [],
         "settingsLiveVoiceWhyKeyOnly": [],
         "settingsLiveVoiceWhyNoProfile": [],

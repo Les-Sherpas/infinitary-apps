@@ -6983,6 +6983,7 @@
     <string name="settingsLiveVoicePriceGrok">使用你的 Grok 訂閱方案額度</string>
     <string name="settingsLiveVoicePriceOpenai">OpenAI 向你的金鑰所屬帳號收費</string>
     <string name="settingsLiveVoicePriceOpenrouter">使用你的 OpenRouter 餘額</string>
+    <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">移除 Gemini 金鑰</string>
     <string name="settingsLiveVoiceReplaceKey">更換 Gemini 金鑰</string>
     <string name="settingsLiveVoiceShared">通話期間，你說的話、你面前卡片的標題、文字和選項，以及你的大副的語音回覆，都會傳送給 %2$s 的 %1$s。音訊絕不會保存在這台電腦上。</string>
@@ -7001,6 +7002,8 @@
     <string name="settingsLiveVoiceUseModels">列出你的 Gemini 金鑰可用的即時語音模型</string>
     <string name="settingsLiveVoiceUseResult">Google 的模型清單，或一個只能使用一次的通話權杖</string>
     <string name="settingsLiveVoiceUseToken">與 Gemini 即時語音模型開啟通話</string>
+    <string name="settingsLiveVoiceVoiceList">%1$s</string>
+    <string name="settingsLiveVoiceVoiceName">%1$s</string>
     <string name="settingsLiveVoiceWhyBedrockAddress">你的 Amazon Bedrock 登入使用的是你所屬組織自己的位址，該位址不提供 Nova Sonic。</string>
     <string name="settingsLiveVoiceWhyKeyOnly">你的 Grok API 金鑰不包含 Grok Voice。</string>
     <string name="settingsLiveVoiceWhyNoProfile">你的 Amazon Bedrock 登入使用的是 Bedrock 金鑰，而 Nova Sonic 只接受 AWS 設定檔。</string>

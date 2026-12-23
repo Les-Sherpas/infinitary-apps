@@ -7459,6 +7459,7 @@
     <string name="settingsLiveVoicePriceGrok">décompté de l’allocation de votre abonnement Grok</string>
     <string name="settingsLiveVoicePriceOpenai">OpenAI facture le compte de votre clé</string>
     <string name="settingsLiveVoicePriceOpenrouter">débité de votre solde OpenRouter</string>
+    <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Retirer la clé Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Remplacer la clé Gemini</string>
     <string name="settingsLiveVoiceShared">Pendant un appel, ce que vous dites, le titre, le texte et les choix de la carte devant vous, ainsi que les réponses parlées de votre second, vont à %1$s de %2$s. L’audio n’est jamais gardé sur cet ordinateur.</string>
@@ -7477,6 +7478,8 @@
     <string name="settingsLiveVoiceUseModels">Lister les modèles de voix en direct accessibles avec votre clé Gemini</string>
     <string name="settingsLiveVoiceUseResult">La liste des modèles de Google, ou un jeton d’appel valable une fois</string>
     <string name="settingsLiveVoiceUseToken">Ouvrir un appel avec un modèle de voix en direct Gemini</string>
+    <string name="settingsLiveVoiceVoiceList">%1$s</string>
+    <string name="settingsLiveVoiceVoiceName">%1$s</string>
     <string name="settingsLiveVoiceWhyBedrockAddress">Votre connexion Amazon Bedrock utilise l’adresse propre à votre organisation, qui ne propose pas Nova Sonic.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">Votre clé API Grok n’inclut pas Grok Voice.</string>
     <string name="settingsLiveVoiceWhyNoProfile">Votre connexion Amazon Bedrock utilise une clé Bedrock, et Nova Sonic n’accepte qu’un profil AWS.</string>

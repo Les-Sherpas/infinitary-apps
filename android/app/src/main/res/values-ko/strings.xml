@@ -6983,6 +6983,7 @@
     <string name="settingsLiveVoicePriceGrok">Grok 구독의 사용 한도를 써요</string>
     <string name="settingsLiveVoicePriceOpenai">OpenAI가 키의 계정에 청구해요</string>
     <string name="settingsLiveVoicePriceOpenrouter">OpenRouter 잔액을 써요</string>
+    <string name="settingsLiveVoiceProviderName">%1$s</string>
     <string name="settingsLiveVoiceRemoveKey">Gemini 키 제거</string>
     <string name="settingsLiveVoiceReplaceKey">Gemini 키 바꾸기</string>
     <string name="settingsLiveVoiceShared">통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 일등항해사가 말로 한 답이 %2$s의 %1$s에 전달돼요. 음성은 이 컴퓨터에 절대 보관하지 않아요.</string>
@@ -7001,6 +7002,8 @@
     <string name="settingsLiveVoiceUseModels">Gemini 키로 쓸 수 있는 실시간 음성 모델 목록 가져오기</string>
     <string name="settingsLiveVoiceUseResult">Google의 모델 목록 또는 한 번만 쓸 수 있는 통화 토큰</string>
     <string name="settingsLiveVoiceUseToken">Gemini 실시간 음성 모델로 통화 열기</string>
+    <string name="settingsLiveVoiceVoiceList">%1$s</string>
+    <string name="settingsLiveVoiceVoiceName">%1$s</string>
     <string name="settingsLiveVoiceWhyBedrockAddress">Amazon Bedrock 로그인이 조직 자체 주소를 쓰고 있는데, 그 주소로는 Nova Sonic을 쓸 수 없어요.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">Grok API 키에는 Grok Voice가 포함되지 않아요.</string>
     <string name="settingsLiveVoiceWhyNoProfile">Amazon Bedrock 로그인이 Bedrock 키를 쓰고 있는데, Nova Sonic은 AWS 프로필만 받아요.</string>

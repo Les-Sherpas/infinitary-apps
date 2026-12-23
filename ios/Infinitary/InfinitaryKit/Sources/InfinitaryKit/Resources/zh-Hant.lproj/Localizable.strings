@@ -6266,6 +6266,7 @@
 "settingsLiveVoicePriceGrok" = "使用你的 Grok 訂閱方案額度";
 "settingsLiveVoicePriceOpenai" = "OpenAI 向你的金鑰所屬帳號收費";
 "settingsLiveVoicePriceOpenrouter" = "使用你的 OpenRouter 餘額";
+"settingsLiveVoiceProviderName" = "%1$@";
 "settingsLiveVoiceRemoveKey" = "移除 Gemini 金鑰";
 "settingsLiveVoiceReplaceKey" = "更換 Gemini 金鑰";
 "settingsLiveVoiceShared" = "通話期間，你說的話、你面前卡片的標題、文字和選項，以及你的大副的語音回覆，都會傳送給 %2$@ 的 %1$@。音訊絕不會保存在這台電腦上。";
@@ -6284,6 +6285,8 @@
 "settingsLiveVoiceUseModels" = "列出你的 Gemini 金鑰可用的即時語音模型";
 "settingsLiveVoiceUseResult" = "Google 的模型清單，或一個只能使用一次的通話權杖";
 "settingsLiveVoiceUseToken" = "與 Gemini 即時語音模型開啟通話";
+"settingsLiveVoiceVoiceList" = "%1$@";
+"settingsLiveVoiceVoiceName" = "%1$@";
 "settingsLiveVoiceWhyBedrockAddress" = "你的 Amazon Bedrock 登入使用的是你所屬組織自己的位址，該位址不提供 Nova Sonic。";
 "settingsLiveVoiceWhyKeyOnly" = "你的 Grok API 金鑰不包含 Grok Voice。";
 "settingsLiveVoiceWhyNoProfile" = "你的 Amazon Bedrock 登入使用的是 Bedrock 金鑰，而 Nova Sonic 只接受 AWS 設定檔。";
