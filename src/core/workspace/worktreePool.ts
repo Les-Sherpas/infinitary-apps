@@ -197,6 +197,11 @@ export class WorktreePool {
       // -x: ignored files go too (build output, .env, reports from the last
       // task); -e keeps every node_modules, at any depth, out of the clean.
       await git(staging, ["clean", "-ffdxq", "-e", KEPT_DIR]);
+      // The next task reads this tree's HEAD log as its own, to tell the
+      // commits it made from the ones it only checked out (`unmergedWork`,
+      // #1600); the task before it already had its work saved. Only this
+      // tree's log goes: a linked worktree's HEAD log is its own.
+      await git(staging, ["reflog", "expire", "--expire=all", "--expire-unreachable=all", "HEAD"]);
       await this.serial(async () => {
         if (!(await isPristineSlot(staging, common))) {
           await this.retire(staging);
