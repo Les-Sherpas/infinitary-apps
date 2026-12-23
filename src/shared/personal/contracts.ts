@@ -92,7 +92,7 @@ export type PanelReadName =
 
 /**
  * Physical-system observations, not task limits or available scheduling capacity.
- * A panel sees installed memory, the one memory-used figure and Mac pressure.
+ * A panel sees installed memory, the one memory-used figure, Mac pressure and known disks.
  * It does not see the raw counts, so it cannot compute its own RAM used.
  * Unknown never means zero usage. A missing figure is unknown, never zero.
  * Ages come from the home's receiver, not a computer's wall clock.
@@ -104,6 +104,8 @@ export type PanelComputerResourceReading =
       ageMs: number;
       /** Bytes of installed memory counted as used. Absent means unknown, never zero. */
       memoryUsedBytes?: number;
+      /** The localized startup disk name and working-copy disk names with their byte counts. A missing list or disk means unknown, never zero. */
+      disks?: { name: string; freeBytes: number; totalBytes: number }[];
       observation: {
         status: "sampled";
         epoch: string;
