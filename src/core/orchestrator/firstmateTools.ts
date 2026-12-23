@@ -20,7 +20,7 @@ import {
 import { crewmateCardPicturesDir, crewmateEvidenceDir } from "../paths";
 import { createAppTools } from "../pi/appTools";
 import { createSayOnCallTool } from "../pi/callTool";
-import type { FirstmateCardFolders } from "../pi/cardImages";
+import type { FirstmateCardFolders, FirstmateCardTask } from "../pi/cardImages";
 import { lintFirstmateCard, steerNotAnswerRefusal } from "../pi/cardLint";
 import {
   createCloseCardTool,
@@ -1404,7 +1404,7 @@ function stringParam(value: unknown): string | undefined {
 function firstmateCardFolders(host: FirstmateToolHost, refs: string[]): FirstmateCardFolders {
   const { paths, tasks, supervisor, mediaProbe, typefaceProbe } = host.options;
   const seen = new Set<string>();
-  const named = refs.flatMap((ref) => {
+  const named = refs.flatMap((ref): FirstmateCardTask[] => {
     const record = tasks.resolve(ref);
     if (!record || seen.has(record.id)) return [];
     seen.add(record.id);

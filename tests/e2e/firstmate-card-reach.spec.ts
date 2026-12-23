@@ -95,6 +95,7 @@ test("the first mate's card reads live, shows a task's picture and file, and sto
     writeFileSync(join(folder, "temp", FM_REACH_PICTURE), png);
     writeFileSync(join(evidence, FM_REACH_LOG), "run 1: 12 passed, 0 failed\n");
     writeFileSync(join(evidence, FM_REACH_DEMO), DEMO_RECORDING.bytes);
+    if (!DEMO_POSTER.bytes) throw new Error("The demo poster fixture has no bytes");
     writeFileSync(join(evidence, FM_REACH_POSTER), DEMO_POSTER.bytes);
   });
 
