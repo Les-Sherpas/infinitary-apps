@@ -130,13 +130,12 @@ describe("ContextDelivery", () => {
   // a changed row carries its key and only its changed fields.
   const task = (fields: Record<string, unknown>, same?: Record<string, unknown>) => ({
     id: "t1",
-    value: { task_id: "t1", key: "INF-7", ...fields },
+    value: { task_id: "t1", ...fields },
     ...(same ? { same } : {}),
   });
   const roster = (...rows: ReturnType<typeof task>[]): ContextSection => ({
     kind: "rows",
     rows,
-    keys: ["task_id", "key"],
   });
 
   it("sends a changed row's id fields and changed fields alone, and an emptied field as empty", () => {
@@ -148,10 +147,10 @@ describe("ContextDelivery", () => {
       serve(delivery, {
         crew: roster(task({ status: "idle", title: "Fix the meter", graph: "under INF-2" })),
       }),
-    ).toEqual({ crew: { changed: [{ task_id: "t1", key: "INF-7", status: "idle" }] } });
+    ).toEqual({ crew: { changed: [{ task_id: "t1", status: "idle" }] } });
     expect(
       serve(delivery, { crew: roster(task({ status: "idle", title: "Fix the meter" })) }),
-    ).toEqual({ crew: { changed: [{ task_id: "t1", key: "INF-7", graph: "" }] } });
+    ).toEqual({ crew: { changed: [{ task_id: "t1", graph: "" }] } });
   });
 
   it("sends a row whole when the model has not read it since its complete context", () => {
@@ -189,7 +188,6 @@ describe("ContextDelivery", () => {
         changed: [
           {
             task_id: "t1",
-            key: "INF-7",
             status: "idle",
             check_back: "2026-12-22T09:11:10.002Z: the replay gate",
           },

@@ -37,7 +37,6 @@ const keyOf = (field: string, value: string | undefined) =>
 function section(state: readonly Row[], ids: readonly string[]): ContextSection {
   return {
     kind: "rows",
-    keys: ["task_id"],
     rows: state.flatMap((row, at) => {
       if (!row) return [];
       const id = ids[at] as string;
@@ -132,9 +131,10 @@ const decided = (row: Record<string, unknown> | undefined) =>
     : "none";
 
 /**
- * Every three-state sequence, the middle read at once, never, or late - built
- * before the last and read just ahead of it, then settled by one more wake;
- * the failures, at most three.
+ * Every three-state sequence, the middle read at once, never, late - built
+ * before the last and read just ahead of it - or reversed - built before the
+ * last and read just after it - the late and reversed orders settled by one
+ * more wake; the failures, at most three.
  */
 function check(states: readonly (readonly Row[])[], ids: readonly string[]) {
   let cases = 0;
@@ -144,7 +144,7 @@ function check(states: readonly (readonly Row[])[], ids: readonly string[]) {
   };
   for (const first of states)
     for (const middle of states)
-      for (const mode of ["read", "unread", "late"] as const)
+      for (const mode of ["read", "unread", "late", "reversed"] as const)
         for (const last of states) {
           const delivery = new ContextDelivery();
           let held: HeldContext = {};
@@ -168,11 +168,11 @@ function check(states: readonly (readonly Row[])[], ids: readonly string[]) {
           held = readContext(held, serve(delivery, first, ids, true), SHAPE);
           take(first);
           compare("first");
-          if (mode === "late") {
+          if (mode === "late" || mode === "reversed") {
             const early = build(delivery, middle, ids);
             const later = build(delivery, last, ids);
-            held = readContext(held, early.read(), SHAPE);
-            held = readContext(held, later.read(), SHAPE);
+            for (const input of mode === "late" ? [early, later] : [later, early])
+              held = readContext(held, input.read(), SHAPE);
             // Read out of order of their building, a fact the earlier one put back
             // goes again in the next input: one wake settles it.
             held = readContext(held, serve(delivery, last, ids, true), SHAPE);
@@ -182,7 +182,7 @@ function check(states: readonly (readonly Row[])[], ids: readonly string[]) {
               const now = row ? { task_id: id, ...row } : undefined;
               if (decided(rows.get(id)) !== decided(now))
                 fail(
-                  `late ${JSON.stringify([first, middle, last])} ${id}: held ${JSON.stringify(rows.get(id))}, now ${JSON.stringify(now)}`,
+                  `${mode} ${JSON.stringify([first, middle, last])} ${id}: held ${JSON.stringify(rows.get(id))}, now ${JSON.stringify(now)}`,
                 );
             }
           } else {
@@ -208,7 +208,7 @@ describe("a reader of the delivery rule gets the crew back (bounded check)", () 
       for (const reported_at of TIMES) rows.push({ ...(status ? { status } : {}), reported_at });
     const states = rows.flatMap((a) => rows.map((b) => [a, b]));
     const { cases, failures } = check(states, ["t1", "t2"]);
-    expect(cases).toBe(states.length ** 3 * 3);
+    expect(cases).toBe(states.length ** 3 * 4);
     expect(failures).toEqual([]);
   });
 
@@ -228,7 +228,7 @@ describe("a reader of the delivery rule gets the crew back (bounded check)", () 
           });
     const states = rows.map((row) => [row]);
     const { cases, failures } = check(states, ["t1"]);
-    expect(cases).toBe(states.length ** 3 * 3);
+    expect(cases).toBe(states.length ** 3 * 4);
     expect(failures).toEqual([]);
   });
 });

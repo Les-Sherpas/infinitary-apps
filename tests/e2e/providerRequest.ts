@@ -31,6 +31,7 @@ export type ProviderContext = {
   crew: Array<{ task_id: string; title: string; status: string; model?: string }>;
   /** Unstarted work is a count per project; the tasks query reads it. */
   backlog?: Array<{ project: string; unstarted: number; on_request?: number }>;
+  project_filter?: string;
 };
 
 /**

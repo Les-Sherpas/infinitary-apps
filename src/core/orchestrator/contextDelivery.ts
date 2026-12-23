@@ -21,8 +21,6 @@ export type ContextSection =
   | {
       kind: "rows";
       rows: ReadonlyArray<ContextRow>;
-      /** Fields a changed row always carries beside any field equal to its id, so its reader knows the row. */
-      keys?: readonly string[];
       /**
        * Rows leave without being named removed: the section adds its new rows as they come and
        * its oldest drop off unannounced, as a recent-outcomes list does.
@@ -130,8 +128,7 @@ export class ContextDelivery {
       for (const row of section.rows) {
         const now = rowView(row);
         const held = prior.get(row.id);
-        const diff =
-          held === undefined ? { kind: "whole" as const } : rowDiff(row, section.keys, held, now);
+        const diff = held === undefined ? { kind: "whole" as const } : rowDiff(row, held, now);
         if (diff === "same") {
           if (held !== undefined) rows.set(row.id, held);
         } else if (diff.kind === "whole" || held === undefined) {
@@ -238,7 +235,6 @@ function rowView(row: ContextRow): RowView {
  */
 function rowDiff(
   row: ContextRow,
-  keys: readonly string[] | undefined,
   held: RowView,
   now: RowView,
 ):
@@ -257,9 +253,8 @@ function rowDiff(
   }
   if (fields.size === 0) return "same";
   const payload: Record<string, unknown> = {};
-  for (const name of Object.keys(value))
-    if (value[name] !== undefined && (keys?.includes(name) || value[name] === row.id))
-      payload[name] = value[name];
+  // The field equal to the row's id goes first, so its reader knows the row.
+  for (const name of Object.keys(value)) if (value[name] === row.id) payload[name] = value[name];
   for (const [name, is] of fields) payload[name] = is.raw === undefined ? "" : value[name];
   return { kind: "fields", fields, payload };
 }
@@ -298,11 +293,11 @@ function applyChanges(view: View, changes: Map<string, Change>): void {
         );
         continue;
       }
-      // Fields for a row the model no longer holds, or holds whole: it cannot place them, so
-      // the row is forgotten and goes whole next time.
+      // Fields for a row the model no longer holds, as when an input that removed it was read
+      // first: its reader keeps them as a fragment, so the view keeps them too, and the next
+      // input removes the row or sends what it lacks.
       const held = rows.get(id);
-      if (held instanceof Map) rows.set(id, withFields(held, row.fields));
-      else rows.delete(id);
+      rows.set(id, withFields(held instanceof Map ? held : new Map(), row.fields));
     }
     view.set(name, rows);
   }

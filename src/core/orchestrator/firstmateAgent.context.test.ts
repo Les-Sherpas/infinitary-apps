@@ -5,6 +5,7 @@ import { DECLINE_ACTION_ID, DECLINE_LABEL } from "@shared/cardLeave";
 import type { LoadRun } from "@shared/load";
 import type { ModelsCatalogView, Slot } from "@shared/quota";
 import { describe, expect, it, vi } from "vitest";
+import { CONTEXT_TURN_ONLY } from "../../../tests/helpers/contextReader";
 import {
   crewCard,
   decodeContext,
@@ -597,6 +598,54 @@ describe("INF-1712: a context carries what changed, and a fold reads open work b
     const next = await turn(fixture, "and then?");
     expect(next).not.toHaveProperty("recovery");
     expect(next).not.toHaveProperty("repos");
+  });
+
+  // INF-16819, the captain's "need to make sure after compact the first mate still has at
+  // least the same instructions as a fresh new session": after changes went field by field,
+  // the first context after a fold is the one a new session starts on.
+  it("serves after a fold the same delivery words and saved sections a new session starts on", async () => {
+    const seats = {
+      seedTasks: [
+        { id: "t1", title: "Steady the meter", status: "running" },
+        { id: "t2", title: "Fix the gauge", status: "idle" },
+        { id: "later", title: "Polish the dial", status: "queued" },
+      ] satisfies TaskSeed[],
+      appToolCommands: () => true,
+      now: () => Date.parse("2026-12-22T08:43:41.544Z"),
+    };
+    const history = setup(seats);
+    await history.repos.setup({ kind: "adopt", path: process.cwd() });
+    await turn(history, "what is going on?");
+    history.tasks.close("t2", { status: "done", reason: "merged", actor: "captain" });
+    expect((await turn(history, "anything new?")).delivery).toBe(DELIVERY_CHANGES);
+    history.session.emit({ type: "context_compacted" });
+    const folded = await turn(history, "after the fold");
+
+    const fresh = setup(seats);
+    await fresh.repos.setup({ kind: "adopt", path: process.cwd() });
+    fresh.tasks.close("t2", { status: "done", reason: "merged", actor: "captain" });
+    const first = await turn(fresh, "after the fold");
+
+    // Open asks list the conversation's own messages, which only the longer one has; each
+    // setup has its own home folder and repository id.
+    const saved = (context: Record<string, unknown>) => {
+      let text = JSON.stringify(
+        Object.fromEntries(
+          Object.entries(context).filter(
+            ([name]) => !CONTEXT_TURN_ONLY.includes(name) && !name.startsWith("open_asks"),
+          ),
+        ),
+      );
+      const repos = context.repos as { repo_id: string }[];
+      for (const { repo_id } of repos) text = text.replaceAll(repo_id, "the-repo");
+      text = text.replaceAll(dirname(String(context.self_source)), "the-home");
+      return JSON.parse(text) as Record<string, unknown>;
+    };
+    expect(folded.delivery).toBe(first.delivery);
+    expect(folded.delivery).not.toBe(DELIVERY_COMPLETE);
+    expect(saved(folded)).toEqual(saved(first));
+    for (const name of ["project_scopes", "repos", "crew", "backlog", "quota", "self_source"])
+      expect(saved(first)).toHaveProperty(name);
   });
 
   it("steers the recovery into a turn a fold interrupts, and never redelivers it as the captain's words", async () => {
