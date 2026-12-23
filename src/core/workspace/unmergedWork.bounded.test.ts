@@ -190,7 +190,13 @@ async function check(
     }
   }
   if (c.checkoutCommit)
-    await commitFile(cwd, "reading.md", `read by ${task}\n`, "docs: what the reading found", CREWMATE);
+    await commitFile(
+      cwd,
+      "reading.md",
+      `read by ${task}\n`,
+      "docs: what the reading found",
+      CREWMATE,
+    );
   if (c.revisit) {
     await git(cwd, ["checkout", "--quiet", branch]);
     await git(cwd, ["checkout", "--quiet", "-"]);
@@ -254,9 +260,7 @@ describe("#1600: a working copy's unmerged commits are those it made, never thos
         if (c.copy === "pooled") {
           primer = `hp${index}-${n}`;
           const made = await workspace.createTaskWorktree(primer, home);
-          await primeAndRetire(made.cwd, primer, sideOf(made), home, () =>
-            workspace.poolSettled(),
-          );
+          await primeAndRetire(made.cwd, primer, sideOf(made), home, () => workspace.poolSettled());
         }
         const made = await workspace.createTaskWorktree(task, home);
         await check(c, task, made.cwd, sideOf(made), home, primer);

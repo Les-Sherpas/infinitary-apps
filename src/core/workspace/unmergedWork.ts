@@ -124,11 +124,10 @@ async function ownCommits(
   not: readonly string[],
 ): Promise<number> {
   const [checkout] = tips;
-  const onDisk = Boolean(copy.cwd) && existsSync(copy.cwd);
-  // With no folder, or a checkout on its own branch, the branch is all there is to count.
-  const branchTip =
-    tips.length > 1 ? (tips[1] ?? null) : onDisk ? await commitAt(copy.repoDir, copy.branch) : null;
-  const taken = checkout && onDisk && checkout !== branchTip ? await takenIn(copy.cwd) : [];
+  // A lone tip is the branch's own head, with or without a folder, or a
+  // folder's checkout whose branch is gone; only the last can have taken in.
+  const branchTip = tips.length > 1 ? (tips[1] ?? null) : await commitAt(copy.repoDir, copy.branch);
+  const taken = checkout && copy.cwd && checkout !== branchTip ? await takenIn(copy.cwd) : [];
   if (!checkout || taken.length === 0) return countCommits(copy.repoDir, tips, not);
   const ofBranch = branchTip ? await countCommits(copy.repoDir, [branchTip], not) : 0;
   return (
@@ -158,6 +157,7 @@ async function takenIn(cwd: string): Promise<string[]> {
   for (const line of log.split("\n")) {
     const [sha, subject = ""] = line.split("\t");
     if (!sha) continue;
+    // i18n-exempt: git's own words for a checkout and a reset in the HEAD log, never shown to a person
     if (subject.startsWith("checkout: moving from ") || subject.startsWith("reset: moving to "))
       moved.add(sha);
     else made.add(sha);
