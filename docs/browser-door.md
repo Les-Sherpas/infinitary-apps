@@ -38,8 +38,8 @@ An unpackaged run reads `INFINITARY_TAILSCALE_APP_BIN` in place of the installed
 ## Pairing
 
 + A browser in Settings -> Devices makes a one-use link, open ten minutes: `http://localhost:47624/pair#<code>` on the first mate's computer, and the same at the Tailscale name, with its code to scan, while the door serves that name.
-The code rides the fragment, which no browser sends to a server.
-A view on another computer offers only the Tailscale link, since localhost there names that computer.
+  The code rides the fragment, which no browser sends to a server.
+  A view on another computer offers only the Tailscale link, since localhost there names that computer.
 
 The page the link opens makes a P-256 key with WebCrypto, non-extractable, keeps it in the origin's IndexedDB (`src/web/browserKey.ts`), and sends its public half with the code and its own name, such as "Chrome on a Mac", to `POST /browser/pair` (`BrowserPairing.claim`, `src/core/browsers/browserPairing.ts`).
 `BrowserPairing` is the one writer of `userData/browsers/browsers.json`, which keeps each browser's id, name, public key and when it paired; a link is kept in memory as its code's SHA-256 alone.
@@ -95,9 +95,12 @@ The key is random, made by the home for that browser while it is paired, and sai
 Removing the browser forgets its key and ends its mounts; the app's next start makes a new one.
 
 - A card body with a script or a project's typeface, and a panel, mount through `inf:browsers:frame-mount` and `inf:browsers:frame-unmount` on the browser's own connection: the window's frame mounts (`FrameMountRegistry`), held by that browser, which alone reaches them, and ended when its connection drops.
-- A served document keeps the desktop's policy with each scheme address at the browser's base, its inline scripts' hashes made again for the addresses they now name, and `sandbox allow-scripts` in its policy, so it has no origin even opened outside its frame. Its import map keeps the scheme's addresses its modules import, which map to the base; module bytes are never changed, so their integrity pins hold.
+- A served document keeps the desktop's policy with each scheme address at the browser's base, its inline scripts' hashes made again for the addresses they now name, and `sandbox allow-scripts` in its policy, so it has no origin even opened outside its frame.
+  Its import map keeps the scheme's addresses its modules import, which map to the base; module bytes are never changed, so their integrity pins hold.
 - A `srcdoc` card body the window writes itself (`windowFrameDocument`, `src/shared/browserFrames.ts`) loads its pictures, typefaces and policy from the base, while its scripts and `data-inf-` names stay at the scheme, so their hashes and the names they match hold.
-- A frame's message reads its addresses back at the scheme (`windowFrameMessage`), and the window maps one again only where it loads it: the picture viewer, a sound clip, a mount's frame.
+- A frame's message reads its addresses back at the scheme (`windowFrameMessage`), and the window maps one again only where it loads it (`windowFrameText`): the picture viewer, the task files, a marked copy, a sound clip, a mount's frame.
+- Every message the window sends a frame goes through `postToFrame` (`src/renderer/src/plugins/frames/postToFrame.ts`), which maps each scheme address it names to the base, so a panel loads the pictures its reads name.
+  `scripts/frame-addresses.ts`, part of `pnpm check`, refuses a load site or a frame post that skips the mapping.
 
 Every frame answer says `nosniff` and `cross-origin` for its resources, so the frames' opaque origin reads it, and comes only to a request whose `Origin` is the frames' `null`, the door's own or absent.
 The file viewer is the desktop program's still: a card file a browser opens says it cannot be viewed here.
