@@ -1477,6 +1477,7 @@ This placement applies in every build, without a development gate.
   The brief names the builder's evidence folder on the computer both crewmates use.
   A new review turn reads the builder's latest target and refreshes the reviewer's clean working copy before delivering the new assignment.
   Edits or commits beyond its previously assigned base refuse the refresh, never disappear.
+  A copy the reviewer left detached on exactly that base, as its own `git checkout <sha>` of the version leaves it, is checked out on its branch again and refreshed; detached at any other commit, it refuses the refresh.
   Mid-turn guidance waits for the next turn so no checkout changes under a running review; the computer also refuses a base change while its conversation is running.
   The review task records its assigned commit in `delivery.headSha`; a verdict uses that assignment, never a newer builder head that arrived while it was reading.
   A review from an older version with no assigned commit cannot pass until a new turn records one.
