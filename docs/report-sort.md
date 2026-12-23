@@ -504,7 +504,7 @@ A part whose wait has an owner other than the captain is not read either, the sa
 - an uncleared wait on other work (`TaskGraph.waitingOn`), which moves once that work closes (#1250); on open work a wait that can never clear has its own wake (`dead-gate`), which reads no started work, so in the backlog only a wait on live work holds; or
 - a job running for it inside the job bound (`IdleLadder.jobInBound`), whose exit is news the first mate hears.
 
-The first mate's `update_task start_now` of started work in the backlog with a wait not closed done is refused as open work's start is, naming that work (`HostOps.backlogStartRefusal`); the captain's own Start still starts it.
+The first mate's `update_task start_now` of started work in the backlog with a wait not closed done is refused as open work's start is, naming that work (`HostOps.startRefusal`); the captain's own Start still starts it.
 Such a part is begun work when, at its own level or at any level of its live parents above it:
 
 - that parent or another part under it started building work (a task that delivers an answer, `shape.deliverable` `answer`, is not building work, and a dropped part does not count), so a part under a sub-task of begun work is begun too;

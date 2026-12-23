@@ -55,7 +55,7 @@ import {
   excerptOf,
 } from "./answerDelivery";
 import type { AnswerDeliveryCheck } from "./answerDeliveryCheck";
-import { type HeldSources, withAskAttribution } from "./askAttribution";
+import { callSource, type HeldSources, withAskAttribution } from "./askAttribution";
 import type { AskCapture } from "./askCapture";
 import {
   cancelWhyRefusal,
@@ -77,7 +77,7 @@ import { readOpenWork } from "./openWork";
 import { servedTaskTitle } from "./readerData";
 import { startedReply } from "./replyLine";
 import { writeStartedLine } from "./startedFromCard";
-import { creditedAsks, takenBackOf, takenBackRefusalText } from "./takeBack";
+import { takenBackOf, takenBackRefusalText } from "./takeBack";
 import { intoChecker } from "./taskInto";
 import { unheardDirectionNotice } from "./unheardDirection";
 
@@ -1159,7 +1159,10 @@ export function buildFirstmateTools(
         if (!ANSWER_ONLY_REFUSED_TOOLS.has(tool.name)) return attributed.run(params, signal);
         if (host.delivery.outputOnly)
           return Promise.resolve({ text: seatWords(ANSWER_ONLY_REFUSAL) });
-        const takenBack = takenBackOf(host.options.tasks, creditedAsks(params, host.turn.read));
+        const takenBack = takenBackOf(
+          host.options.tasks,
+          host.asks.credited(host.turn.read, callSource(params)),
+        );
         return takenBack
           ? Promise.resolve({ text: takenBackRefusalText(takenBack) })
           : attributed.run(params, signal);

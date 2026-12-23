@@ -159,7 +159,7 @@ In such a card's body, after the plan's own words and questions and before its t
 It is a chart: one row per part with the moment the graph would start what `startPlan` files for it, one per step with when its card shows, plus a part's or step's `when` condition in the option's own words, whether it plans first, and for another answer part that it finds the answer and changes nothing, and one per outside event or existing task a part waits on; beside each row's words, a bar of one length starts where its last wait clears, a dashed line runs from each wait to it, and the rows run in the order they start.
 The bars are all one length because the app knows the order parts start in, never how long one takes, and the chart is drawn in markup alone, so the Mac and the phone draw the same body.
 When every part and step starts as the captain approves, every bar would start at one place, so the host leaves the chart out: the rows keep their words, conditions and careful review ticks in a plain numbered list with no track, key or bar note, and an existing task already done, the only wait that clears that soon, gets no row of its own, since the waiting part's words name it (`rowList`).
-A wait on an existing task already done clears before the part is filed, so its row still names that task while the bar it starts sits where the captain approves (`TaskService.blockerCleared`).
+A wait on an existing task already done clears before the part is filed, so its row still names that task while the bar it starts sits where the captain approves (`blockerCleared`).
 Lines leaving one place from different rows step back into their own source, so each reaches the bar it starts however narrow the track.
 A line from an outside wait leaves its mark, and a part and a step waiting on one task's merge share that task's one row.
 A part's careful review tick sits in its own row, under its words, and stepping to a tick from the keyboard highlights and scrolls to that row, never the whole strip (`frameQuestionScript`).
@@ -341,7 +341,7 @@ That version is stored with an unknown repair when it is declared, and the repai
 ## Gates on active rows
 
 The gate is one hold, read by every reader of "is this task moving, and whose turn is it" (the primitives review's P2, captain-approved 2026-09-26).
-It holds an **active** row as it holds an open one: `flagsOf` and the board's view both report `held` whenever `gate` is set, and the board's `needsYou` counts a `captain` gate whose ref is a durable open card.
+On an **active** row, `flagsOf` and the board's view both report `held` for a live gate, never for an old allowance gate, and the board's `needsYou` counts a `captain` gate whose ref is a durable open card.
 `waitingCardId` is separate: only an eligible shown ready decision, not the gate itself (`docs/task-record.md`, "Ready waiting is a presentation projection").
 On an active work row the `captain` gate is written in one place, `IdleLadder.syncCaptainGate` (`src/core/orchestrator/idleLadder.ts`), from a card with actions up about it (on it, or its reviewer's question card about it, INF-5004; the one the gate already names while it stays up, else the newest), or a wait on the captain its crewmate declared.
 Every card placement and departure, cap and answer runs it; a change on an idle record restarts its idle clock (`docs/report-sort.md`).
@@ -357,7 +357,7 @@ It has two writers on an active row: a crewmate's report that names `check_back`
 Any turn's start clears it (`TaskService.turns.clearDeclaration`), with the rest of a report's declaration: the task is moving again, so its idle reminders count from that turn.
 A hold that ends sooner on an event names its Automation rule in the gate's `ref`, and that rule's run ends it as its time would (`docs/automation.md`, "A rule that ends a hold").
 A crewmate declares a wait with `waiting_on_captain` (`docs/report-sort.md`); the host does not parse a free-text wait.
-A `quota-reset` gate on an active row still reads held, but nothing ends it: the sweep reads an allowance reset only on open rows, so the next-move check gives it no owner and it holds nothing on the first mate's close (`gateOwnerWords`, `docs/task-record.md` "One close as done") or on a merge the captain did not click (`gateHoldWords`, `docs/delivery-rigor.md`, "The holds").
+A `quota-reset` gate on an active row names no wait and leaves the row free (`liveGate` in `src/core/tasks/taskHolds.ts`): the sweep reads an allowance reset only on open rows, so the next-move check gives it no owner and it holds nothing on the first mate's close (`gateOwnerWords`, `docs/task-record.md` "One close as done") or on a merge the captain did not click (`decisionsHold` and `gateHoldWords`, `docs/delivery-rigor.md`, "The holds").
 
 A host card with actions and no task files an open `operation` row, `captain` gate ref = the card id (`TaskService.capture.fileHostCardTask`), so the host's own asks count as waiting on the captain while their shown decisions are ready, like every other card.
 An explicit choice closes the row `done/answered`; host withdrawal records `dropped/superseded`, and a recorded terminal dismissal records `dropped/cancelled`, with no feed line (host bookkeeping).

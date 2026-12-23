@@ -2153,11 +2153,16 @@ The ledger's `shapes` lists each such area's stores by name: the account vault's
 A line outside the four adapter folders that reads one of them fails the check, except a read the ledger holds with a listed reason, such as Settings drawing the home's own rows, or with the part that merges it.
 Like the baseline readings, a file's reads may fall but never rise, so a new rule reads the shape through the port instead.
 
+The `holds` area of `shapes` checks task gates in every folder, including adapters, outside `src/core/tasks/taskHolds.ts`.
+Use `taskHolds` for an action or `liveGate` and `liveGates` for live gate facts.
+`scripts/hold-reads.ts` counts lines that test a raw gate’s presence, read its kind or pass it to another helper, including through local aliases.
+The ledger allows a raw read only for `hold storage` (saving or reading a record), `hold writer` (setting or comparing a gate) or `hold wording` (describing a saved or proposed gate).
+
 Three more readings hold today's counts per file in the ledger's `flags`, `names` and `twins`, each slice with a listed reason or the part of INF-11366's plan that removes it, and refuse only a rise, so a change that removes one still passes; the refusal names the slice that would pass.
 `flags` counts the later lines of a file that read a flag derived from a place branch: after `const placed = machine !== LOCAL_MACHINE_ID;`, every line that names `placed`.
 `names` counts the other lines that name a place: `placed` and `elsewhere` in a file that handles a computer's id, and `computerId` compared with `null` or `undefined`; a file where those two words mean something else lists why in `wordsOnly`.
 `twins` counts the stems exported both as `<stem>Here` and as `<stem>There`, such as `noModelHere` and `noModelThere`, whose base names differ so the place-named copy rule above does not see them.
-A slice that stands names one of the seven reasons; the first change to carry the baselines sets them against a base that holds none, and later changes never raise what a part merges.
+A slice that stands names one of the seven reasons for a difference between computers or, for `holds` only, one of the three hold reasons; the first change to carry the baselines sets them against a base that holds none, and later changes never raise what a part merges.
 
 ## The checks
 

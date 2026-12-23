@@ -31,6 +31,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { alreadyAllowed } from "../tasks/alreadyAllowed";
 import { crewFilingStateOf, hasStartQueueWait, queueWaitOf } from "../tasks/queueWait";
 import { servedHoldWords } from "../tasks/servedHold";
+import { liveGate } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { crewTally } from "../tasks/workPresentation";
 import { carefulReviewStatus } from "./carefulReview";
@@ -738,14 +739,13 @@ export class CrewFacts {
         ? `assesses ${builder?.key || record.parentId}'s repair`
         : `reviews ${builder?.key || record.parentId}${sizeAt(record.delivery?.headSha, record.delivery?.reviewLines)}`;
     }
-    const owed = this.core.ladder.carefulUnreviewed(record);
+    const {
+      carefulUnreviewed: owed,
+      unstartedReview: unstarted,
+      reviewHeld,
+    } = this.core.ladder.reviewHolds(record, this.core.now());
     if (owed) {
-      const unstarted = this.core.ladder.unstartedReview(record, this.core.now());
-      // Unread proof keeps the plain line, as its report wake keeps the
-      // plain words: row 0d asks for the review that reads the proof.
-      const held =
-        this.core.tasks.get(record.id)?.workRuns === true && !this.core.ladder.proofUnread(record);
-      return carefulReviewStatus(owed, unstarted, held);
+      return carefulReviewStatus(owed, unstarted, reviewHeld);
     }
     // A review happens at any care (INF-1875).
     const verdict = record.delivery?.reviewVerdict;
@@ -876,13 +876,17 @@ export class CrewFacts {
       const reportText = runtime?.lastCompleteText || record.outcome || "";
       const lastReport = reportText ? capWithOverflow(reportText, "crew-status-report") : undefined;
       const starting = this.core.options.tasks.starts.startAttemptOf(record.id);
+      const start =
+        !starting && (record.status === "open" || record.backlogSince != null)
+          ? this.core.options.tasks.graph.requestedStartHolds(record, "tool")
+          : undefined;
       const queueWait =
         starting || !hasStartQueueWait(record)
           ? undefined
           : inLanguage(SOURCE_LANGUAGE, () =>
               queueWaitOf(
                 record,
-                this.core.options.tasks.graph.blockers(record.id),
+                start?.queueWaits ?? [],
                 this.core.options.tasks.graph.linksTo(record.id),
                 this.core.options.tasks.graph.children(record.id),
                 this.core.options.tasks.graph.awaitsFirstmateGo(record),
@@ -894,24 +898,25 @@ export class CrewFacts {
                 ),
               ),
             );
-      // A started task in the backlog (INF-2062) waits for start_now, with how long it has.
       // A stop its crew declared (#357) names who, why and until, and what a start rests on.
       const stop = this.core.options.tasks.starts.crewStopOf(record);
+      const dependency = start?.blockers.length ? blockedText(start.blockers) : undefined;
       // i18n-exempt: crew_status, served only to the first mate's model
       const backlog =
         record.status === "active" && record.backlogSince != null
           ? stop
-            ? `stopped by ${stop.by === "review" ? `its review ${stop.review ?? ""}` : "its crewmate"}, in the backlog ${formatDurationShort(Math.max(0, this.core.now() - record.backlogSince))}: ${stop.why}; until ${stop.until}. start_now picks it up with from naming the captain's words to start it, or reason naming what cleared`
-            : `started, in the backlog ${formatDurationShort(Math.max(0, this.core.now() - record.backlogSince))}; start_now picks it up`
+            ? `stopped by ${stop.by === "review" ? `its review ${stop.review ?? ""}` : "its crewmate"}, in the backlog ${formatDurationShort(Math.max(0, this.core.now() - record.backlogSince))}: ${stop.why}; until ${stop.until}${dependency ? `; ${dependency}` : ""}`
+            : `started, in the backlog ${formatDurationShort(Math.max(0, this.core.now() - record.backlogSince))}${dependency ? `; ${dependency}` : ""}`
           : undefined;
+      const queuedGate = liveGate(record);
       const gate = starting
         ? undefined
         : (backlog ??
           queueWait?.line ??
           (record.status === "open"
-            ? record.gate
-              ? gateText(record.gate)
-              : (this.waitingOnBlockers(record) ??
+            ? queuedGate
+              ? gateText(queuedGate)
+              : (dependency ??
                 (record.startPolicy === "on-request" ? "starts on request" : undefined))
             : undefined));
       const hold = starting ? undefined : servedHoldWords(record);
@@ -1118,13 +1123,6 @@ export class CrewFacts {
     const place = this.core.placement.taskPlace(record);
     if (place) return place.name;
     return record.status === "open" ? undefined : HERE.this;
-  }
-
-  private waitingOnBlockers(record: TaskRecord): string | undefined {
-    const waiting = this.core.options.tasks.graph
-      .blockers(record.id)
-      .filter((blocker) => !TaskService.blockerCleared(blocker));
-    return waiting.length > 0 ? blockedText(waiting) : undefined;
   }
 
   /**
