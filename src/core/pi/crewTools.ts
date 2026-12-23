@@ -193,7 +193,7 @@ export type CrewStatusEntry = {
      * When its waiting heavy run joined its computer's line, on this computer's
      * clock. No place in line: the count moves with every run admitted ahead,
      * and each move would resend the whole crew row (INF-14700); crew_status's
-     * `line` words and the line-wait wake keep the count.
+     * `line` words keep the count.
      */
     line?: { since: number; computer: string };
   };

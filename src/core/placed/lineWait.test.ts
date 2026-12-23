@@ -398,9 +398,12 @@ it("offers every long wait in a computer's line on one card, each destination as
     ]);
     const kept = new Set<string>();
     let thirdMoves = false;
+    // The card store's read of the line's card id, which a reading inside the bound skips.
+    const cardId = vi.fn((stable: string) => stable);
     const watch = new LineWait({
       task: (id) => ({ key: keys.get(id) ?? id, taskState: "open" }),
       takesWork: () => true,
+      cardId,
       // The third task's move checks fail at first, as while its crewmate holds a browser.
       moveDestinations: async (task, computers) =>
         task !== "7a5c7a5c" || thirdMoves ? computers : [],
@@ -438,9 +441,11 @@ it("offers every long wait in a computer's line on one card, each destination as
     // bound; the first reading past it names all three once.
     thirdMoves = true;
     now += WAIT - 1;
+    const cardReads = cardId.mock.calls.length;
     watch.observe(view());
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(notify).toHaveBeenCalledTimes(1);
+    expect(cardId).toHaveBeenCalledTimes(cardReads);
     now += 1;
     watch.observe(view());
     await vi.waitFor(() => expect(notify).toHaveBeenCalledTimes(2));

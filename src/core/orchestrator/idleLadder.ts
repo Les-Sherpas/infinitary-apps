@@ -153,6 +153,8 @@ export type IdleLadderHost = Pick<
   hasRunningJobs?: (taskId: string) => boolean;
   oldestRunningJob?: (taskId: string) => RunningJob | undefined;
   oldestBoundJob?: (taskId: string, now: number) => BoundJob | undefined;
+  /** A run of the task waits in its computer's heavy-run line (`CrewSupervisorOptions.lineRun`). */
+  lineWaiting?: (taskId: string) => boolean;
   openCards(): Iterable<Card>;
   /** Where a card stands for the captain (`CardService.place`); on the stack when absent. */
   place?(id: string): CardPlace | undefined;
@@ -937,12 +939,13 @@ export class IdleLadder {
    */
   private checkJobBound(record: TaskRecord, now: number): void {
     if (this.host.hasRunningJobs?.(record.id) !== true) return;
-    const bound: BoundJob | undefined =
+    // While a run of the task waits in its line, any job past the bound is
+    // usually the shell or client job wrapping that run: the line's wake tells
+    // it, and only when the task can move (`LineWait`). The bound still ends
+    // the count as moving (`jobInBound`).
+    if (this.host.lineWaiting?.(record.id) === true) return;
+    const job =
       this.host.oldestBoundJob?.(record.id, now) ?? this.host.oldestRunningJob?.(record.id);
-    // A run still waiting in its line is the line's wake to tell, and only when
-    // the task can move (`LineWait`); the bound still ends its count as moving
-    // (`jobInBound`). A shell job past the bound keeps its own wake.
-    const job = bound?.lineState === "waiting" ? this.host.oldestRunningJob?.(record.id) : bound;
     if (!job || now - job.startedAt < JOB_BOUND_MS) return;
     if (this.host.inbox.woken(record.id, jobBoundOnce(job))) return;
     const wake = jobBoundWake(record, job, now);

@@ -119,7 +119,7 @@ function readTold(names: string[]): Map<string, Told> {
 
 /**
  * One wake per computer's line, and only for a choice the first mate has not
- * heard (docs/heavy-runs.md, "A wait in the line"): a task past the bound that
+ * heard (docs/heavy-runs.md, "Capacity and pressure"): a task past the bound that
  * another computer with room takes, whose move checks pass and that the
  * captain did not keep there, or a run its low disk holds. A line whose
  * waiting tasks cannot move or are all kept wakes nobody; a run holding the
@@ -178,12 +178,17 @@ export class LineWait {
     return this.options.kept?.(wait.run.taskId, wait.computerId) === true;
   }
 
-  /** Whether a wake for these members now would tell the line something new, inside no earlier wake's bound. */
-  private news(computerId: string | null, card: string, members: Set<string>): boolean {
+  /**
+   * Whether a wake for these members now would tell the line something new,
+   * inside no earlier wake's bound. The card is read last: it reads the card
+   * store, and every resource reading asks this.
+   */
+  private news(computerId: string | null, card: () => string, members: Set<string>): boolean {
+    if (members.size === 0) return false;
     const told = this.told.get(lineName(computerId));
-    if (!told) return members.size > 0;
+    if (!told) return true;
     if (this.now() - told.at < LINE_WAIT_BOUND_MS) return false;
-    if (told.card !== card) return members.size > 0;
+    if (told.card !== card()) return true;
     return [...members].some((member) => !told.members.has(member));
   }
 
@@ -197,7 +202,7 @@ export class LineWait {
       ...(disk ? [DISK_MEMBER] : []),
     ]);
     // Before any move check: a line with nothing new it could name stays quiet.
-    if (!this.news(computerId, this.card(computerId), hoped)) return;
+    if (!this.news(computerId, () => this.card(computerId), hoped)) return;
     const key = [...hoped].sort().join("+");
     const last = this.checked.get(computer);
     if (last?.key === key && this.now() - last.at < LINE_WAIT_BOUND_MS) return;
@@ -246,7 +251,7 @@ export class LineWait {
       ...(held ? [DISK_MEMBER] : []),
     ]);
     const card = this.card(computerId);
-    if (!this.news(computerId, card, members)) return;
+    if (!this.news(computerId, () => card, members)) return;
     const first = current[0];
     if (!first) return;
     const room = this.lineRoom(computerId, this.options.snapshot());
