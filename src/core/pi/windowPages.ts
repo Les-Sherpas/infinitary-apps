@@ -1,18 +1,23 @@
 import { type ReviewWindow, reviewWindowWords } from "@shared/reviewWindow";
+import { windowPagePrintsWhole } from "../axi/appToolAnswers";
+import { TASK_AXI_COMMAND } from "../axi/appToolRegistry";
 import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
 import type { TaskQueryRow } from "../tasks/taskQuery";
 import type { TaskWindowSummary } from "../tasks/taskWindow";
 
 /**
  * A review window's pages (docs/axi-commands.md, "Reading a review window"):
- * each page holds as many whole items as fit the band a crewmate's tool
- * hands its model whole, in characters and UTF-8 bytes, so no page goes to
- * a file and no item is split between pages.
+ * each page holds as many whole items as fit both bands a crewmate reads it
+ * through, so no page is cut or goes to a file and no item is split between
+ * pages: the typed tool's whole answer, in characters and UTF-8 bytes, and
+ * the shell's, which is smaller, as the command prints the page shaped.
  */
 export const WINDOW_PAGE_CHARACTERS = ANSWER_WHOLE_MAX_CHARACTERS;
 
 export function fitsWindowPage(text: string): boolean {
-  return text.length <= WINDOW_PAGE_CHARACTERS && Buffer.byteLength(text) <= WINDOW_PAGE_CHARACTERS;
+  if (text.length > WINDOW_PAGE_CHARACTERS || Buffer.byteLength(text) > WINDOW_PAGE_CHARACTERS)
+    return false;
+  return windowPagePrintsWhole(TASK_AXI_COMMAND, text);
 }
 
 /**

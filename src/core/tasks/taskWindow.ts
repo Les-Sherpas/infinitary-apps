@@ -85,40 +85,42 @@ function heaviest<T extends WindowTokens>(rows: Iterable<T>): T[] {
   return [...rows].sort((a, b) => size(b) - size(a));
 }
 
-/** The rule a task's work came from, a program part's through its program (`automationStart`). */
+/** The rule a task's work came from, a program part's through its program, in one origin read. */
 export function windowRuleOf(tasks: TaskService, taskId: string): TaskWindowFields["rule"] {
-  const run = tasks.capture.automationStart(taskId);
+  const run = tasks.capture.automationRunKept(taskId)?.run;
   if (!run) return undefined;
-  const name = tasks.capture.automationRun(taskId)?.name;
-  return { id: run.ruleId, ...(name ? { name } : {}) };
+  return { id: run.ruleId, ...(run.name ? { name: run.name } : {}) };
 }
 
-/** The task's decisions dated inside the window, served as a by-key read serves them. */
-export function windowDecisions(
+/**
+ * A closed card as every task read serves it: a reader's card words marked
+ * as a reader's, and without the card evidence alias a newer event carries
+ * (`observation`), which is the unified timeline's, not the reader's.
+ */
+export function servedDecision(
   record: TaskRecord,
-  history: readonly TaskEvent[],
-  window: ReviewWindow,
-): TaskWindowFields["decisions"] {
-  const reader = record.shape?.unsafe_data_reader === true;
-  return history
-    .filter(
-      (event) =>
-        event.kind === "card_resolved" && event.at >= window.since && event.at <= window.until,
-    )
-    .map((event) => (reader ? readerResolvedEvent(record.id, event) : event))
-    .map((event) => ({
-      event_id: event.id,
-      at: new Date(event.at).toISOString(),
-      text: event.text,
-      by: event.actor,
-      data: withoutObservation(event.data),
-    }));
+  resolved: TaskEvent,
+): Omit<TaskWindowFields["decisions"][number], "at"> {
+  const event =
+    record.shape?.unsafe_data_reader === true ? readerResolvedEvent(record.id, resolved) : resolved;
+  return { event_id: event.id, text: event.text, by: event.actor, data: decisionData(event.data) };
 }
 
-function withoutObservation(data: Record<string, unknown> | null): Record<string, unknown> | null {
+function decisionData(data: Record<string, unknown> | null): Record<string, unknown> | null {
   if (!data || !("observation" in data)) return data;
   const { observation: _alias, ...rest } = data;
   return rest;
+}
+
+/** The task's decisions dated inside the window, read by its kind and time index. */
+export function windowDecisions(
+  tasks: TaskService,
+  record: TaskRecord,
+  window: ReviewWindow,
+): TaskWindowFields["decisions"] {
+  return tasks
+    .eventsOfKindBetween(record.id, "card_resolved", window.since, window.until)
+    .map((event) => ({ ...servedDecision(record, event), at: new Date(event.at).toISOString() }));
 }
 
 /** Each task's token use by model, from the window's ledger rows. */

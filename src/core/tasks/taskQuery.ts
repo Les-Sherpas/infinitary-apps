@@ -9,7 +9,7 @@ import { taskChangeOf } from "@shared/taskFacts";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";
 import type { TaskTime } from "@shared/taskTime";
 import { attachmentPath } from "../attachments";
-import { readerResolvedEvent, readerTimeline, servedTaskTitle } from "../orchestrator/readerData";
+import { readerTimeline, servedTaskTitle } from "../orchestrator/readerData";
 import type { CardResolution } from "../storage/cardStore";
 import { currentReceipt } from "../storage/changeProjection";
 import type { TaskEventActor } from "../storage/taskEventStore";
@@ -25,6 +25,7 @@ import { servedHoldWords } from "./servedHold";
 import { TaskService } from "./taskService";
 import type { TaskTimeline } from "./taskTimeline";
 import {
+  servedDecision,
   type TaskWindowFields,
   type TaskWindowSummary,
   windowDecisions,
@@ -708,7 +709,7 @@ function windowRow(
   const rule = windowRuleOf(tasks, record.id);
   return {
     ...row,
-    decisions: windowDecisions(record, tasks.timeline(record.id), window),
+    decisions: windowDecisions(tasks, record, window),
     ...(rule ? { rule } : {}),
     ...(record.outcomeSummary ? { outcome_summary: record.outcomeSummary } : {}),
   };
@@ -749,16 +750,9 @@ function toRow(
   const result = cardBody ? tasks.latestResult(record.id) : undefined;
   const briefed = history.filter((event) => event.kind === "briefed").at(-1);
   const brief = briefed ? tasks.servedBrief(briefed) : undefined;
-  const reader = record.shape?.unsafe_data_reader === true;
   const decisions = history
     .filter((event) => event.kind === "card_resolved")
-    .map((event) => (reader ? readerResolvedEvent(record.id, event) : event))
-    .map((event) => ({
-      event_id: event.id,
-      text: event.text,
-      by: event.actor,
-      data: decisionData(event.data),
-    }));
+    .map((event) => servedDecision(record, event));
   const flags = tasks.graph.flagsOf(record);
   const parent = record.parentId ? tasks.get(record.parentId) : undefined;
   // An active row names what holds it now, by the board's own rule
@@ -951,15 +945,4 @@ function body(
 ): { card: string } | undefined {
   const card = cardBody(taskId);
   return card ? { card } : undefined;
-}
-
-/**
- * A decision's data as the by-key read has always shown it: the card
- * evidence alias a newer event carries (`observation`) is the unified
- * timeline's, not the reader's.
- */
-function decisionData(data: Record<string, unknown> | null): Record<string, unknown> | null {
-  if (!data || !("observation" in data)) return data;
-  const { observation: _alias, ...rest } = data;
-  return rest;
 }

@@ -90,6 +90,17 @@ function fitsShellWhole(shaped: ShapedAppAnswer): boolean {
   return printed <= SHELL_WHOLE_MAX_CHARACTERS - EARLIER_LEAD_ROOM;
 }
 
+/**
+ * Whether a review window's page prints whole through the shell once shaped
+ * (`shapeWindowAnswer`), as its pages are packed to (src/core/pi/windowPages.ts).
+ */
+export function windowPagePrintsWhole(commandName: string, rawText: string): boolean {
+  const shaped =
+    shapeWindowAnswer(commandName, "tasks", rawText) ??
+    shapeWindowAnswer(commandName, "conversation", rawText);
+  return shaped !== undefined && fitsShellWhole(shaped);
+}
+
 function countBy(values: Iterable<string>): Record<string, number> {
   const counts: Record<string, number> = {};
   for (const v of values) {

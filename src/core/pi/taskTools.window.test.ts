@@ -1,4 +1,8 @@
+import { decode } from "@toon-format/toon";
 import { describe, expect, it } from "vitest";
+import { SHELL_WHOLE_MAX_CHARACTERS } from "../axi/appToolAnswers";
+import { renderAppToolReply } from "../axi/appToolCommands";
+import { TASK_AXI_COMMAND } from "../axi/appToolRegistry";
 import { openInMemoryDatabase } from "../storage/db";
 import { UsageStore } from "../storage/usageStore";
 import { seedTask } from "../tasks/seedTask";
@@ -196,6 +200,19 @@ describe("a review window's task pages", () => {
       expect([...shown].sort()).toEqual(want);
       expect(newestFirst(shown, updated, keyOf)).toBe(true);
       for (const page of pages) expect(fitsWindowPage(page.text)).toBe(true);
+      // A crewmate on commands reads each page through its shell, whose cut is the smaller band.
+      for (const page of pages) {
+        const printed = renderAppToolReply(
+          TASK_AXI_COMMAND,
+          "tasks",
+          { kind: "answer", answer: { text: page.text } },
+          [],
+          { toolName: "tasks", params: { since: "7" } },
+        );
+        expect(printed.length).toBeLessThanOrEqual(SHELL_WHOLE_MAX_CHARACTERS);
+        const shown = decode(printed) as { tasks: { key: string }[] };
+        expect(shown.tasks.map((row) => row.key)).toEqual(page.keys);
+      }
     } finally {
       db.close();
     }

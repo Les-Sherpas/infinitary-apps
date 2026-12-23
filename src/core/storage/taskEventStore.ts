@@ -1052,6 +1052,22 @@ export class TaskEventStore {
     return runTaskIds(this.db, ruleId, run, partsInProgramTable);
   }
 
+  /** A task's events of `kind` dated inside [since, until], oldest first, by its kind and time index. */
+  listOfKindBetween(
+    taskId: string,
+    kind: TaskEventKind,
+    since: number,
+    until: number,
+  ): TaskEvent[] {
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT * FROM task_events ${indexedBy(this.db, "task_events_task_kind_at")}
+       WHERE task_id = ? AND kind = ? AND at >= ? AND at <= ? ORDER BY at, id`,
+    ).all(taskId, kind, since, until) as Row[];
+    return rows.map(fromRow);
+  }
+
   firstRunNote(taskId: string): TaskEvent | undefined {
     const row = prepared(
       this.db,

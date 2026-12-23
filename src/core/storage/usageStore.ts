@@ -1200,10 +1200,6 @@ export class UsageStore {
   }
 
   /**
-   * Every task's usage summed in one query (or one task's), so a caller that
-   * polls a whole list never pays a query per task.
-   */
-  /**
    * The ledger rows dated from `since` to `until`, both inclusive, summed by
    * task and model, for `taskIds` alone when given: a review window's token
    * use (docs/axi-commands.md, "Reading a review window"). It reads the
@@ -1232,6 +1228,10 @@ export class UsageStore {
     ) as WindowUsageRow[];
   }
 
+  /**
+   * Every task's usage summed in one query (or one task's), so a caller that
+   * polls a whole list never pays a query per task.
+   */
   byTask(taskId?: string): UsageRollup[] {
     this.fold();
     const rows = this.db

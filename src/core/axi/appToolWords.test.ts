@@ -13,7 +13,7 @@ import {
 } from "./appToolWords";
 
 /**
- * INF-9584 part 3 (`served-words`): every served mention of the 25 bridged
+ * INF-9584 part 3 (`served-words`): every served mention of the 26 bridged
  * crewmate app tools goes through one helper, naming tools until a runtime's
  * switch is on and `<command> <verb>` once it is on.
  */

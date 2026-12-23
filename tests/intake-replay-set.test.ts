@@ -149,6 +149,7 @@ describe("outside intake replay set structure (INF-9411 section C, INF-9665 and 
       expect(toolNames).toContain("github_read");
       expect(toolNames).toContain("report");
       expect(toolNames).not.toContain("tasks");
+      expect(toolNames).not.toContain("conversation");
       expect(toolNames).not.toContain("github_write");
       expect(toolNames).not.toContain("file_followup");
       expect(toolNames).not.toContain("emit_card");
