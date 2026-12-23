@@ -166,7 +166,7 @@ While a board read is out, such a delta waits and folds onto that read's answer,
 `PhoneCatchUpTests` pushes a task change while the phone's first board read is held (`board-task-pushed`) and checks the phone reads the board once.
 Only a push the computer stamps `changesFeed` requests a coalesced feed refresh (`ReadOnlySession.changesFeed`); assistant and thinking deltas cause no reads.
 The computer stamps each numbered `inf:event` push from its own `changesFeed` (`src/shared/feed.ts`, `feed-push-stamp.md`), so a new kind of Activity line changes no phone file and an older phone app refreshes for it too.
-A computer from before the stamp is read by the frozen list of event types that changed the feed when the stamp began (`feedEventsBeforeStamp`), as Android's `PhoneSession.changesFeed` reads it.
+A computer from before the stamp is read by the frozen list of event types that changed the feed when the stamp began (`feedEventsBeforeStamp`), as Android's `PhoneFeedStamp.changesFeed` reads it.
 A gap in numbering drops the cursor and reconnects rather than silently losing updates.
 Successful frames and pongs update the last-heard time.
 A connection is cut for silence, never because an answer is slow (INF-2668): quiet for `ReadOnlySession.patience` (the captain's 20 s, two missed pings) while nothing is awaited, or for `ReadOnlySession.answerWait` while the welcome or a read is out, since a pong waits behind an answer on its way.
