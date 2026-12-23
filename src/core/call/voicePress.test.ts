@@ -232,21 +232,26 @@ describe("Gemini Live", () => {
       true,
     );
     call("g-2", "press", { version: "offer/1", button: "save", move: "card.press" });
+    call("g-2b", "press", { move: "card.press", button: "save", version: "offer/1" });
     call("g-3", "work", { request: "Stop the sign-in fix." });
     await vi.waitFor(() => expect(work).toHaveLength(1), { timeout: 4_000 });
     call("g-4", "work", { request: "Stop the sign-in fix." });
     await vi.waitFor(() => expect(responseTo("g-4")).toBeDefined(), { timeout: 4_000 });
 
+    // The first repeat of a spoken result is answered aloud, so the voice says
+    // what it did; a second is only added, and a repeat of work still under
+    // way waits for that work's own spoken result.
     expect(responseTo("g-2")).toEqual({
       id: "g-2",
       name: "press",
       response: { result: REPEATED_CALL_RESULT },
-      scheduling: "SILENT",
+      scheduling: "WHEN_IDLE",
     });
+    expect(responseTo("g-2b")).toMatchObject({ name: "press", scheduling: "SILENT" });
     expect(responseTo("g-4")).toMatchObject({ name: "work", scheduling: "SILENT" });
     expect(pressed.map((one) => one.id)).toEqual(["g-1"]);
     expect(work.map((one) => one.id)).toEqual(["g-3"]);
-    expect(traced.filter((type) => type === GEMINI_REPEATED_CALL)).toHaveLength(2);
+    expect(traced.filter((type) => type === GEMINI_REPEATED_CALL)).toHaveLength(3);
 
     // Gemini 3 and later say when the captain starts talking; Gemini 2.5 only writes out their words.
     client?.send(JSON.stringify({ voiceActivity: { type: "ACTIVITY_START" } }));

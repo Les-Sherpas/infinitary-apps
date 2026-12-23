@@ -401,10 +401,11 @@ export function earlierResultNote(request: string, result: string): string {
  * What a Gemini voice hears for a call it made again, the same tool with the
  * same arguments, before the captain spoke since: it does not run again.
  * Gemini 4 Live called the same press, move or work again about half a second
- * after its result came, even when that result said not to.
+ * after its result came, even when that result said not to, and made the
+ * repeat in place of saying that result, so this asks for it.
  */
 export const REPEATED_CALL_RESULT =
-  "Not done again: you made this same call since the captain last spoke, and its first result stands. Make it again only when the captain asks for it again.";
+  "Not done again: you made this same call since the captain last spoke, and its first result stands. If you have not said that result yet, say it now in a few words. Make this call again only when the captain asks for it again.";
 
 /** The test call's fixed words, which carry nothing of the person's. */
 export const TEST_CALL_WORDS = "Please show me the board.";

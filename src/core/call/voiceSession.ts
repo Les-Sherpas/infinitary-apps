@@ -807,9 +807,23 @@ export async function openGeminiVoice(input: {
   const send = (message: unknown) => {
     if (!closed && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
   };
+  // Every call since the captain was last heard, by its tool and arguments,
+  // with its id and whether a repeat of it was answered aloud. Google warns
+  // that Gemini Live can make the same call twice, and Gemini 4 Live made it
+  // again about half a second after its result, with nothing said between:
+  // such a call is answered and never runs again. Hearing the captain clears
+  // it, so words asked again run again; Gemini 2.5 sends no voice activity,
+  // and its transcript of the words comes before their call.
+  const sinceHeard = new Map<string, { id: string; aloud: boolean }>();
+  const spokenResults = new Set<string>();
+  const heardAgain = () => {
+    sinceHeard.clear();
+    spokenResults.clear();
+  };
   // Gemini takes a result only under the name of the function that asked for it.
   const named = new Map<string, string>();
-  const respond = (id: string, result: string, speak: boolean) =>
+  const respond = (id: string, result: string, speak: boolean) => {
+    if (speak) spokenResults.add(id);
     send({
       toolResponse: {
         functionResponses: [
@@ -825,20 +839,14 @@ export async function openGeminiVoice(input: {
         ],
       },
     });
-  // Every call since the captain was last heard, by its tool and arguments.
-  // Google warns that Gemini Live can make the same call twice, and Gemini 4
-  // Live made it again about half a second after its result, with nothing said
-  // between: such a call is answered and never runs again. Hearing the
-  // captain clears it, so words asked again run again; Gemini 2.5 sends no
-  // voice activity, and its transcript of the words comes before their call.
-  const sinceHeard = new Set<string>();
+  };
   socket.on("message", (data) => {
     const message = parse(data);
     if (!message) return;
     const content = message.serverContent as Record<string, unknown> | undefined;
     for (const type of geminiEvents(message)) input.events.provider?.({ type });
     if ((message.voiceActivity as { type?: unknown } | undefined)?.type === "ACTIVITY_START")
-      sinceHeard.clear();
+      heardAgain();
     if (content) {
       const turn = content.modelTurn as { parts?: unknown[] } | undefined;
       for (const part of turn?.parts ?? []) {
@@ -851,7 +859,7 @@ export async function openGeminiVoice(input: {
       }
       const heard = (content.inputTranscription as { text?: unknown } | undefined)?.text;
       if (typeof heard === "string" && heard) {
-        sinceHeard.clear();
+        heardAgain();
         input.events.heard(heard);
       }
       const said = (content.outputTranscription as { text?: unknown } | undefined)?.text;
@@ -867,12 +875,19 @@ export async function openGeminiVoice(input: {
         typed.name,
         Object.entries(typed.args ?? {}).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
       ]);
-      if (sinceHeard.has(same)) {
+      const first = sinceHeard.get(same);
+      if (first) {
         input.events.provider?.({ type: GEMINI_REPEATED_CALL });
-        respond(typed.id, REPEATED_CALL_RESULT, false);
+        // Gemini 4 Live made the repeat in place of saying its first result, and
+        // a silent answer left the captain with no word of the move or press it
+        // made, so the first repeat of a spoken result is answered aloud. Only
+        // once, so a voice calling again on that answer cannot loop on it.
+        const aloud = !first.aloud && spokenResults.has(first.id);
+        if (aloud) first.aloud = true;
+        respond(typed.id, REPEATED_CALL_RESULT, aloud);
         continue;
       }
-      sinceHeard.add(same);
+      sinceHeard.set(same, { id: typed.id, aloud: false });
       toolCalled(input.setup, input.events, { id: typed.id, name: typed.name, args: typed.args });
     }
     const resumption = message.sessionResumptionUpdate as
@@ -939,7 +954,7 @@ export async function openGeminiVoice(input: {
     },
     sendResult: respond,
     sendText(text) {
-      sinceHeard.clear();
+      heardAgain();
       send({ clientContent: { turns: [{ role: "user", parts: [{ text }] }], turnComplete: true } });
     },
     tellEarlier(request, result, speak) {
