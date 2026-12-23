@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "排序, 标签, 顺序",
   "commandPanelNowTagFilter": "按标签筛选任务",
   "commandPanelNowTagFilterWords": "标签, 分类",
+  "commandPrivateToggle": "显示或隐藏个人信息",
+  "commandPrivateToggleWords": "隐私, 邮箱, 电子邮件, 地址, 密钥, 屏幕共享, 直播, 录屏, 隐藏",
   "commandProjectFocusClear": "显示所有项目",
   "commandProjectFocusClearWords": "筛选, 聚焦, 项目, 清除",
   "commandProjectFocusOpen": "聚焦于一个项目",

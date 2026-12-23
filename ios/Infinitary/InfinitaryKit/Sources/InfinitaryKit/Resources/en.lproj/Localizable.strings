@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "sort, tags, order";
 "commandPanelNowTagFilter" = "Filter tasks by tag";
 "commandPanelNowTagFilterWords" = "tags, label";
+"commandPrivateToggle" = "Show or hide personal details";
+"commandPrivateToggleWords" = "privacy, email, address, key, screen sharing, streaming, recording, hide";
 "commandProjectFocusClear" = "Show all projects";
 "commandProjectFocusClearWords" = "filter, focus, project, clear";
 "commandProjectFocusOpen" = "Focus on a project";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "Parent task";
 "policySourceProject" = "Project setting";
 "policySourceTask" = "This task";
+"privateDetailsFocusAddress" = "Hidden network address. Press %1$@ to show it.";
+"privateDetailsFocusEmail" = "Hidden email address. Press %1$@ to show it.";
+"privateDetailsFocusKey" = "Hidden key. Press %1$@ to show it.";
+"privateDetailsPointAddress" = "Hidden network address. Click to show it.";
+"privateDetailsPointEmail" = "Hidden email address. Click to show it.";
+"privateDetailsPointKey" = "Hidden key. Click to show it.";
+"privateDetailsStandInAddress" = "Address %1$@";
+"privateDetailsStandInEmail" = "Email %1$@";
+"privateDetailsStandInKey" = "Key %1$@";
 "projectFilesAfter" = "After";
 "projectFilesApply" = "Apply";
 "projectFilesApplyFailed" = "Could not apply this change. Please try again.";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@ — cannot run your first mate";
 "settingsGeneralNotify" = "Notify me when my first mate needs me";
 "settingsGeneralNotifyDescription" = "A quiet notification on your computers for decisions and reports while the window is in the background. Phones and tablets follow their own notification settings.";
+"settingsGeneralPrivateDetails" = "Show personal details";
+"settingsGeneralPrivateDetailsDescription" = "When off, emails, network addresses and keys show as gray bars, so you can share or record your screen. Click a bar to show it. Pictures are not changed.";
 "settingsGeneralPurge" = "Purge task data";
 "settingsGeneralPurgeButton" = "Purge";
 "settingsGeneralPurgeConfirm" = "Confirm purge";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ switches to a text console";
 "settingsKeyboardJobTypesByCode" = "%1$@ types a character by its code";
 "settingsKeyboardJobUndoes" = "%1$@ undoes";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl or Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ or ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ or ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "inbox, notes, command line, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, shortcuts, keys";
 "settingsPlaceWordsNotifications" = "notifications, alerts, banners";
+"settingsPlaceWordsPrivateDetails" = "privacy, email, IP address, key, screen sharing, streaming, recording, hide";
 "settingsPlaceWordsPurge" = "delete, erase, clean up, disk space";
 "settingsPlaceWordsReset" = "start over, erase, factory";
 "settingsPlaceWordsSize" = "zoom, scale, text size, bigger, smaller";

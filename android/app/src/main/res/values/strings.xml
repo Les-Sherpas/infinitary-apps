@@ -1717,6 +1717,8 @@
     <string name="commandPanelNowGroupWords">sort, tags, order</string>
     <string name="commandPanelNowTagFilter">Filter tasks by tag</string>
     <string name="commandPanelNowTagFilterWords">tags, label</string>
+    <string name="commandPrivateToggle">Show or hide personal details</string>
+    <string name="commandPrivateToggleWords">privacy, email, address, key, screen sharing, streaming, recording, hide</string>
     <string name="commandProjectFocusClear">Show all projects</string>
     <string name="commandProjectFocusClearWords">filter, focus, project, clear</string>
     <string name="commandProjectFocusOpen">Focus on a project</string>
@@ -4812,6 +4814,15 @@
     <string name="policySourceParent">Parent task</string>
     <string name="policySourceProject">Project setting</string>
     <string name="policySourceTask">This task</string>
+    <string name="privateDetailsFocusAddress">Hidden network address. Press %1$s to show it.</string>
+    <string name="privateDetailsFocusEmail">Hidden email address. Press %1$s to show it.</string>
+    <string name="privateDetailsFocusKey">Hidden key. Press %1$s to show it.</string>
+    <string name="privateDetailsPointAddress">Hidden network address. Click to show it.</string>
+    <string name="privateDetailsPointEmail">Hidden email address. Click to show it.</string>
+    <string name="privateDetailsPointKey">Hidden key. Click to show it.</string>
+    <string name="privateDetailsStandInAddress">Address %1$s</string>
+    <string name="privateDetailsStandInEmail">Email %1$s</string>
+    <string name="privateDetailsStandInKey">Key %1$s</string>
     <string name="projectFilesAfter">After</string>
     <string name="projectFilesApply">Apply</string>
     <string name="projectFilesApplyFailed">Could not apply this change. Please try again.</string>
@@ -6734,6 +6745,8 @@
     <string name="settingsGeneralModelStranded">%1$s — cannot run your first mate</string>
     <string name="settingsGeneralNotify">Notify me when my first mate needs me</string>
     <string name="settingsGeneralNotifyDescription">A quiet notification on your computers for decisions and reports while the window is in the background. Phones and tablets follow their own notification settings.</string>
+    <string name="settingsGeneralPrivateDetails">Show personal details</string>
+    <string name="settingsGeneralPrivateDetailsDescription">When off, emails, network addresses and keys show as gray bars, so you can share or record your screen. Click a bar to show it. Pictures are not changed.</string>
     <string name="settingsGeneralPurge">Purge task data</string>
     <string name="settingsGeneralPurgeButton">Purge</string>
     <string name="settingsGeneralPurgeConfirm">Confirm purge</string>
@@ -7060,6 +7073,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s switches to a text console</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s types a character by its code</string>
     <string name="settingsKeyboardJobUndoes">%1$s undoes</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl or Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ or ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ or ⌃</string>
@@ -7396,6 +7410,7 @@
     <string name="settingsPlaceWordsInbox">inbox, notes, command line, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, shortcuts, keys</string>
     <string name="settingsPlaceWordsNotifications">notifications, alerts, banners</string>
+    <string name="settingsPlaceWordsPrivateDetails">privacy, email, IP address, key, screen sharing, streaming, recording, hide</string>
     <string name="settingsPlaceWordsPurge">delete, erase, clean up, disk space</string>
     <string name="settingsPlaceWordsReset">start over, erase, factory</string>
     <string name="settingsPlaceWordsSize">zoom, scale, text size, bigger, smaller</string>

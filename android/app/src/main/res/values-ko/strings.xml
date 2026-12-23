@@ -1641,6 +1641,8 @@
     <string name="commandPanelNowGroupWords">정렬, 태그, 순서</string>
     <string name="commandPanelNowTagFilter">태그로 작업 필터링</string>
     <string name="commandPanelNowTagFilterWords">태그, 라벨</string>
+    <string name="commandPrivateToggle">개인 정보 표시 또는 숨기기</string>
+    <string name="commandPrivateToggleWords">개인정보, 이메일, 주소, 키, 화면 공유, 스트리밍, 녹화, 숨기기</string>
     <string name="commandProjectFocusClear">모든 프로젝트 보기</string>
     <string name="commandProjectFocusClearWords">필터, 집중, 프로젝트, 지우기</string>
     <string name="commandProjectFocusOpen">프로젝트에 집중</string>
@@ -4652,6 +4654,15 @@
     <string name="policySourceParent">상위 작업</string>
     <string name="policySourceProject">프로젝트 설정</string>
     <string name="policySourceTask">이 작업</string>
+    <string name="privateDetailsFocusAddress">숨겨진 네트워크 주소입니다. %1$s 키를 눌러 표시하세요.</string>
+    <string name="privateDetailsFocusEmail">숨겨진 이메일 주소입니다. %1$s 키를 눌러 표시하세요.</string>
+    <string name="privateDetailsFocusKey">숨겨진 키입니다. %1$s 키를 눌러 표시하세요.</string>
+    <string name="privateDetailsPointAddress">숨겨진 네트워크 주소입니다. 클릭해서 표시하세요.</string>
+    <string name="privateDetailsPointEmail">숨겨진 이메일 주소입니다. 클릭해서 표시하세요.</string>
+    <string name="privateDetailsPointKey">숨겨진 키입니다. 클릭해서 표시하세요.</string>
+    <string name="privateDetailsStandInAddress">주소 %1$s</string>
+    <string name="privateDetailsStandInEmail">이메일 %1$s</string>
+    <string name="privateDetailsStandInKey">키 %1$s</string>
     <string name="projectFilesAfter">변경 후</string>
     <string name="projectFilesApply">적용</string>
     <string name="projectFilesApplyFailed">이 변경을 적용할 수 없었어요. 다시 시도해 주세요.</string>
@@ -6507,6 +6518,8 @@
     <string name="settingsGeneralModelStranded">%1$s — 일등항해사를 실행할 수 없어요</string>
     <string name="settingsGeneralNotify">일등항해사가 나를 필요로 할 때 알림</string>
     <string name="settingsGeneralNotifyDescription">창이 뒤에 있을 때 결정과 보고를 컴퓨터에서 조용히 알려 줘요. 휴대폰과 태블릿은 각자의 알림 설정을 따라요.</string>
+    <string name="settingsGeneralPrivateDetails">개인 정보 표시</string>
+    <string name="settingsGeneralPrivateDetailsDescription">끄면 이메일, 네트워크 주소, 키가 회색 막대로 보이므로 화면을 공유하거나 녹화할 수 있습니다. 막대를 클릭하면 표시됩니다. 이미지는 바뀌지 않습니다.</string>
     <string name="settingsGeneralPurge">작업 데이터 완전 삭제</string>
     <string name="settingsGeneralPurgeButton">완전 삭제</string>
     <string name="settingsGeneralPurgeConfirm">삭제 확인</string>
@@ -6821,6 +6834,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s은(는) 텍스트 콘솔로 전환해요</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s은(는) 코드로 문자를 입력해요</string>
     <string name="settingsKeyboardJobUndoes">%1$s은(는) 실행 취소해요</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl 또는 Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ 또는 ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ 또는 ⌃</string>
@@ -7152,6 +7166,7 @@
     <string name="settingsPlaceWordsInbox">받은편지함, 메모, 명령줄, 터미널</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, 단축키, 키</string>
     <string name="settingsPlaceWordsNotifications">알림, 경고, 배너</string>
+    <string name="settingsPlaceWordsPrivateDetails">개인정보, 이메일, IP 주소, 키, 화면 공유, 스트리밍, 녹화, 숨기기</string>
     <string name="settingsPlaceWordsPurge">삭제, 지우기, 정리, 디스크 공간</string>
     <string name="settingsPlaceWordsReset">처음부터, 지우기, 초기화</string>
     <string name="settingsPlaceWordsSize">확대, 배율, 글자 크기, 크게, 작게</string>

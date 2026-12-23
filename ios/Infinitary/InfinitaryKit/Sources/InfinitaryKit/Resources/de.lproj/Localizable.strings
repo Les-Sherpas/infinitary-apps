@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "sortieren, Tags, Reihenfolge";
 "commandPanelNowTagFilter" = "Aufgaben nach Tag filtern";
 "commandPanelNowTagFilterWords" = "Tags, Label";
+"commandPrivateToggle" = "Persönliche Angaben zeigen oder verbergen";
+"commandPrivateToggleWords" = "Datenschutz, E-Mail, Adresse, Schlüssel, Bildschirm teilen, Streaming, Aufnahme, verbergen";
 "commandProjectFocusClear" = "Alle Projekte anzeigen";
 "commandProjectFocusClearWords" = "Filter, Fokus, Projekt, zurücksetzen, aufheben";
 "commandProjectFocusOpen" = "Auf ein Projekt konzentrieren";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "Übergeordnete Aufgabe";
 "policySourceProject" = "Projekteinstellung";
 "policySourceTask" = "Diese Aufgabe";
+"privateDetailsFocusAddress" = "Verborgene Netzwerkadresse. Drück %1$@, um sie zu zeigen.";
+"privateDetailsFocusEmail" = "Verborgene E-Mail-Adresse. Drück %1$@, um sie zu zeigen.";
+"privateDetailsFocusKey" = "Verborgener Schlüssel. Drück %1$@, um ihn zu zeigen.";
+"privateDetailsPointAddress" = "Verborgene Netzwerkadresse. Klick, um sie zu zeigen.";
+"privateDetailsPointEmail" = "Verborgene E-Mail-Adresse. Klick, um sie zu zeigen.";
+"privateDetailsPointKey" = "Verborgener Schlüssel. Klick, um ihn zu zeigen.";
+"privateDetailsStandInAddress" = "Adresse %1$@";
+"privateDetailsStandInEmail" = "E-Mail %1$@";
+"privateDetailsStandInKey" = "Schlüssel %1$@";
 "projectFilesAfter" = "Nachher";
 "projectFilesApply" = "Übernehmen";
 "projectFilesApplyFailed" = "Diese Änderung konnte nicht übernommen werden. Bitte versuch es noch einmal.";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@ – kann deinen ersten Offizier nicht ausführen";
 "settingsGeneralNotify" = "Benachrichtigen, wenn mein erster Offizier mich braucht";
 "settingsGeneralNotifyDescription" = "Eine leise Mitteilung auf deinen Computern für Entscheidungen und Berichte, während das Fenster im Hintergrund ist. Telefone und Tablets folgen ihren eigenen Mitteilungseinstellungen.";
+"settingsGeneralPrivateDetails" = "Persönliche Angaben zeigen";
+"settingsGeneralPrivateDetailsDescription" = "Wenn aus, erscheinen E-Mail-Adressen, Netzwerkadressen und Schlüssel als graue Balken, damit du deinen Bildschirm teilen oder aufnehmen kannst. Klick auf einen Balken, um ihn zu zeigen. Bilder bleiben unverändert.";
 "settingsGeneralPurge" = "Aufgabendaten endgültig löschen";
 "settingsGeneralPurgeButton" = "Endgültig löschen";
 "settingsGeneralPurgeConfirm" = "Löschen bestätigen";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ wechselt zu einer Textkonsole";
 "settingsKeyboardJobTypesByCode" = "%1$@ tippt ein Zeichen über seinen Code";
 "settingsKeyboardJobUndoes" = "%1$@ macht rückgängig";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl oder Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ oder ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ oder ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "Posteingang, Notizen, Befehlszeile, Terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, Tastenkürzel, Tasten";
 "settingsPlaceWordsNotifications" = "Mitteilungen, Benachrichtigungen, Hinweise";
+"settingsPlaceWordsPrivateDetails" = "Datenschutz, E-Mail, IP-Adresse, Schlüssel, Bildschirm teilen, Streaming, Aufnahme, verbergen";
 "settingsPlaceWordsPurge" = "löschen, entfernen, aufräumen, Speicherplatz";
 "settingsPlaceWordsReset" = "neu beginnen, löschen, Werkseinstellungen";
 "settingsPlaceWordsSize" = "Zoom, Skalierung, Schriftgröße, größer, kleiner";

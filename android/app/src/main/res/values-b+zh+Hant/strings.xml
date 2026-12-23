@@ -1641,6 +1641,8 @@
     <string name="commandPanelNowGroupWords">排序, 標籤, 順序</string>
     <string name="commandPanelNowTagFilter">依標籤篩選任務</string>
     <string name="commandPanelNowTagFilterWords">標籤, 分類</string>
+    <string name="commandPrivateToggle">顯示或隱藏個人資料</string>
+    <string name="commandPrivateToggleWords">隱私, 電子郵件, 位址, 金鑰, 螢幕分享, 直播, 錄影, 隱藏</string>
     <string name="commandProjectFocusClear">顯示所有專案</string>
     <string name="commandProjectFocusClearWords">篩選, 聚焦, 專案, 清除</string>
     <string name="commandProjectFocusOpen">聚焦在一個專案</string>
@@ -4652,6 +4654,15 @@
     <string name="policySourceParent">上層任務</string>
     <string name="policySourceProject">專案設定</string>
     <string name="policySourceTask">這項任務</string>
+    <string name="privateDetailsFocusAddress">已隱藏的網路位址。按 %1$s 顯示。</string>
+    <string name="privateDetailsFocusEmail">已隱藏的電子郵件地址。按 %1$s 顯示。</string>
+    <string name="privateDetailsFocusKey">已隱藏的金鑰。按 %1$s 顯示。</string>
+    <string name="privateDetailsPointAddress">已隱藏的網路位址。按一下即可顯示。</string>
+    <string name="privateDetailsPointEmail">已隱藏的電子郵件地址。按一下即可顯示。</string>
+    <string name="privateDetailsPointKey">已隱藏的金鑰。按一下即可顯示。</string>
+    <string name="privateDetailsStandInAddress">位址 %1$s</string>
+    <string name="privateDetailsStandInEmail">電子郵件 %1$s</string>
+    <string name="privateDetailsStandInKey">金鑰 %1$s</string>
     <string name="projectFilesAfter">之後</string>
     <string name="projectFilesApply">套用</string>
     <string name="projectFilesApplyFailed">無法套用這項變更。請再試一次。</string>
@@ -6507,6 +6518,8 @@
     <string name="settingsGeneralModelStranded">%1$s：無法執行你的大副</string>
     <string name="settingsGeneralNotify">大副需要我時通知我</string>
     <string name="settingsGeneralNotifyDescription">視窗在背景時，在你的電腦上以安靜的通知告訴你有決定和回報。手機和平板電腦依各自的通知設定提醒。</string>
+    <string name="settingsGeneralPrivateDetails">顯示個人資料</string>
+    <string name="settingsGeneralPrivateDetailsDescription">關閉時，電子郵件地址、網路位址和金鑰會顯示為灰色條，方便你分享或錄製螢幕。按一下灰色條即可顯示。圖片不會改變。</string>
     <string name="settingsGeneralPurge">清除任務資料</string>
     <string name="settingsGeneralPurgeButton">清除</string>
     <string name="settingsGeneralPurgeConfirm">確認清除</string>
@@ -6821,6 +6834,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s 用於切換到文字主控台</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s 用於以字碼輸入字元</string>
     <string name="settingsKeyboardJobUndoes">%1$s 用於還原</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl 或 Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘、⌃ 或 ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ 或 ⌃</string>
@@ -7152,6 +7166,7 @@
     <string name="settingsPlaceWordsInbox">收件匣, 筆記, 命令列, 終端機</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, 快捷鍵, 按鍵</string>
     <string name="settingsPlaceWordsNotifications">通知, 提醒, 橫幅</string>
+    <string name="settingsPlaceWordsPrivateDetails">隱私, 電子郵件, IP 位址, 金鑰, 螢幕分享, 直播, 錄影, 隱藏</string>
     <string name="settingsPlaceWordsPurge">刪除, 清除, 清理, 磁碟空間</string>
     <string name="settingsPlaceWordsReset">重新開始, 清除, 回復原廠</string>
     <string name="settingsPlaceWordsSize">縮放, 比例, 文字大小, 放大, 縮小</string>

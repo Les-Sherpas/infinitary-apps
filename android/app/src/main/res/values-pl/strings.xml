@@ -1869,6 +1869,8 @@
     <string name="commandPanelNowGroupWords">sortuj, etykiety, kolejność</string>
     <string name="commandPanelNowTagFilter">Filtruj zadania według etykiety</string>
     <string name="commandPanelNowTagFilterWords">etykiety, etykieta, tag</string>
+    <string name="commandPrivateToggle">Pokaż lub ukryj dane osobowe</string>
+    <string name="commandPrivateToggleWords">prywatność, e-mail, adres, klucz, udostępnianie ekranu, transmisja, nagrywanie, ukryj</string>
     <string name="commandProjectFocusClear">Pokaż wszystkie projekty</string>
     <string name="commandProjectFocusClearWords">filtr, skupienie, projekt, wyczyść</string>
     <string name="commandProjectFocusOpen">Skup się na projekcie</string>
@@ -5132,6 +5134,15 @@
     <string name="policySourceParent">Zadanie nadrzędne</string>
     <string name="policySourceProject">Ustawienie projektu</string>
     <string name="policySourceTask">To zadanie</string>
+    <string name="privateDetailsFocusAddress">Ukryty adres sieciowy. Naciśnij %1$s, aby go pokazać.</string>
+    <string name="privateDetailsFocusEmail">Ukryty adres e-mail. Naciśnij %1$s, aby go pokazać.</string>
+    <string name="privateDetailsFocusKey">Ukryty klucz. Naciśnij %1$s, aby go pokazać.</string>
+    <string name="privateDetailsPointAddress">Ukryty adres sieciowy. Kliknij, aby go pokazać.</string>
+    <string name="privateDetailsPointEmail">Ukryty adres e-mail. Kliknij, aby go pokazać.</string>
+    <string name="privateDetailsPointKey">Ukryty klucz. Kliknij, aby go pokazać.</string>
+    <string name="privateDetailsStandInAddress">Adres %1$s</string>
+    <string name="privateDetailsStandInEmail">E-mail %1$s</string>
+    <string name="privateDetailsStandInKey">Klucz %1$s</string>
     <string name="projectFilesAfter">Po</string>
     <string name="projectFilesApply">Zastosuj</string>
     <string name="projectFilesApplyFailed">Nie udało się zastosować tej zmiany. Spróbuj ponownie.</string>
@@ -7188,6 +7199,8 @@
     <string name="settingsGeneralModelStranded">%1$s – nie może obsługiwać twojego pierwszego oficera</string>
     <string name="settingsGeneralNotify">Powiadamiaj mnie, gdy pierwszy oficer mnie potrzebuje</string>
     <string name="settingsGeneralNotifyDescription">Ciche powiadomienie na twoich komputerach o decyzjach i raportach, gdy okno jest w tle. Telefony i tablety korzystają z własnych ustawień powiadomień.</string>
+    <string name="settingsGeneralPrivateDetails">Pokazuj dane osobowe</string>
+    <string name="settingsGeneralPrivateDetailsDescription">Po wyłączeniu adresy e-mail, adresy sieciowe i klucze są widoczne jako szare paski, więc możesz udostępniać lub nagrywać ekran. Kliknij pasek, aby go pokazać. Obrazy się nie zmieniają.</string>
     <string name="settingsGeneralPurge">Usuń trwale dane zadań</string>
     <string name="settingsGeneralPurgeButton">Usuń trwale</string>
     <string name="settingsGeneralPurgeConfirm">Potwierdź trwałe usunięcie</string>
@@ -7538,6 +7551,7 @@
     <string name="settingsKeyboardJobTextConsole">Skrót %1$s przełącza na konsolę tekstową</string>
     <string name="settingsKeyboardJobTypesByCode">Skrót %1$s wpisuje znak według jego kodu</string>
     <string name="settingsKeyboardJobUndoes">Skrót %1$s cofa</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl lub Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ lub ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ lub ⌃</string>
@@ -7884,6 +7898,7 @@
     <string name="settingsPlaceWordsInbox">skrzynka odbiorcza, notatki, wiersz poleceń, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, skróty, klawisze</string>
     <string name="settingsPlaceWordsNotifications">powiadomienia, alerty, banery</string>
+    <string name="settingsPlaceWordsPrivateDetails">prywatność, e-mail, adres IP, klucz, udostępnianie ekranu, transmisja, nagrywanie, ukryj</string>
     <string name="settingsPlaceWordsPurge">usuń, wymaż, wyczyść, miejsce na dysku</string>
     <string name="settingsPlaceWordsReset">zacznij od nowa, wymaż, reset, ustawienia fabryczne</string>
     <string name="settingsPlaceWordsSize">zoom, skala, rozmiar tekstu, powiększ, pomniejsz, większy, mniejszy</string>

@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "ordenar, etiquetas, orden";
 "commandPanelNowTagFilter" = "Filtrar tareas por etiqueta";
 "commandPanelNowTagFilterWords" = "etiquetas, tags";
+"commandPrivateToggle" = "Mostrar u ocultar datos personales";
+"commandPrivateToggleWords" = "privacidad, correo, dirección, clave, compartir pantalla, streaming, grabación, ocultar";
 "commandProjectFocusClear" = "Mostrar todos los proyectos";
 "commandProjectFocusClearWords" = "filtrar, enfocar, proyecto, borrar";
 "commandProjectFocusOpen" = "Centrarse en un proyecto";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "Tarea principal";
 "policySourceProject" = "Ajuste del proyecto";
 "policySourceTask" = "Esta tarea";
+"privateDetailsFocusAddress" = "Dirección de red oculta. Pulsa %1$@ para mostrarla.";
+"privateDetailsFocusEmail" = "Correo oculto. Pulsa %1$@ para mostrarlo.";
+"privateDetailsFocusKey" = "Clave oculta. Pulsa %1$@ para mostrarla.";
+"privateDetailsPointAddress" = "Dirección de red oculta. Haz clic para mostrarla.";
+"privateDetailsPointEmail" = "Correo oculto. Haz clic para mostrarlo.";
+"privateDetailsPointKey" = "Clave oculta. Haz clic para mostrarla.";
+"privateDetailsStandInAddress" = "Dirección %1$@";
+"privateDetailsStandInEmail" = "Correo %1$@";
+"privateDetailsStandInKey" = "Clave %1$@";
 "projectFilesAfter" = "Después";
 "projectFilesApply" = "Aplicar";
 "projectFilesApplyFailed" = "No se pudo aplicar este cambio. Inténtalo de nuevo.";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@ — no puede ejecutar a tu primer oficial";
 "settingsGeneralNotify" = "Avisarme cuando mi primer oficial me necesite";
 "settingsGeneralNotifyDescription" = "Una notificación discreta en tus computadoras para decisiones e informes mientras la ventana está en segundo plano. Los teléfonos y las tabletas siguen su propia configuración de notificaciones.";
+"settingsGeneralPrivateDetails" = "Mostrar datos personales";
+"settingsGeneralPrivateDetailsDescription" = "Si está desactivado, los correos, las direcciones de red y las claves se ven como barras grises, para que puedas compartir o grabar tu pantalla. Haz clic en una barra para mostrarla. Las imágenes no cambian.";
 "settingsGeneralPurge" = "Eliminar los datos de las tareas";
 "settingsGeneralPurgeButton" = "Eliminar";
 "settingsGeneralPurgeConfirm" = "Confirmar la eliminación";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ cambia a una consola de texto";
 "settingsKeyboardJobTypesByCode" = "%1$@ escribe un carácter por su código";
 "settingsKeyboardJobUndoes" = "%1$@ deshace";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl o Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ o ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ o ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "bandeja de entrada, notas, línea de comandos, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, atajos, teclas";
 "settingsPlaceWordsNotifications" = "notificaciones, alertas, avisos";
+"settingsPlaceWordsPrivateDetails" = "privacidad, correo, dirección IP, clave, compartir pantalla, streaming, grabación, ocultar";
 "settingsPlaceWordsPurge" = "eliminar, borrar, limpiar, espacio en disco";
 "settingsPlaceWordsReset" = "empezar de nuevo, borrar, fábrica";
 "settingsPlaceWordsSize" = "zoom, escala, tamaño del texto, más grande, más pequeño";

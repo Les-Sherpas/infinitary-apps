@@ -1793,6 +1793,8 @@
     <string name="commandPanelNowGroupWords">trier, étiquettes, ordre</string>
     <string name="commandPanelNowTagFilter">Filtrer les tâches par étiquette</string>
     <string name="commandPanelNowTagFilterWords">étiquettes, tags</string>
+    <string name="commandPrivateToggle">Afficher ou masquer les données personnelles</string>
+    <string name="commandPrivateToggleWords">confidentialité, e-mail, adresse, clé, partage d’écran, streaming, enregistrement, masquer</string>
     <string name="commandProjectFocusClear">Afficher tous les projets</string>
     <string name="commandProjectFocusClearWords">filtre, concentrer, projet, effacer</string>
     <string name="commandProjectFocusOpen">Se concentrer sur un projet</string>
@@ -4972,6 +4974,15 @@
     <string name="policySourceParent">Tâche parente</string>
     <string name="policySourceProject">Réglage du projet</string>
     <string name="policySourceTask">Cette tâche</string>
+    <string name="privateDetailsFocusAddress">Adresse réseau masquée. Appuie sur %1$s pour l’afficher.</string>
+    <string name="privateDetailsFocusEmail">Adresse e-mail masquée. Appuie sur %1$s pour l’afficher.</string>
+    <string name="privateDetailsFocusKey">Clé masquée. Appuie sur %1$s pour l’afficher.</string>
+    <string name="privateDetailsPointAddress">Adresse réseau masquée. Clique pour l’afficher.</string>
+    <string name="privateDetailsPointEmail">Adresse e-mail masquée. Clique pour l’afficher.</string>
+    <string name="privateDetailsPointKey">Clé masquée. Clique pour l’afficher.</string>
+    <string name="privateDetailsStandInAddress">Adresse %1$s</string>
+    <string name="privateDetailsStandInEmail">E-mail %1$s</string>
+    <string name="privateDetailsStandInKey">Clé %1$s</string>
     <string name="projectFilesAfter">Après</string>
     <string name="projectFilesApply">Appliquer</string>
     <string name="projectFilesApplyFailed">Impossible d’appliquer ce changement. Veuillez réessayer.</string>
@@ -6961,6 +6972,8 @@
     <string name="settingsGeneralModelStranded">%1$s – ne peut pas faire fonctionner votre second</string>
     <string name="settingsGeneralNotify">M’avertir quand mon second a besoin de moi</string>
     <string name="settingsGeneralNotifyDescription">Une notification discrète sur vos ordinateurs pour les décisions et les rapports quand la fenêtre est en arrière-plan. Les téléphones et les tablettes suivent leurs propres réglages de notifications.</string>
+    <string name="settingsGeneralPrivateDetails">Afficher les données personnelles</string>
+    <string name="settingsGeneralPrivateDetailsDescription">Désactivé, les adresses e-mail, les adresses réseau et les clés s’affichent en barres grises, pour que tu puisses partager ou enregistrer ton écran. Clique sur une barre pour l’afficher. Les images ne changent pas.</string>
     <string name="settingsGeneralPurge">Effacer les données des tâches</string>
     <string name="settingsGeneralPurgeButton">Effacer</string>
     <string name="settingsGeneralPurgeConfirm">Confirmer l’effacement</string>
@@ -7299,6 +7312,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s passe à une console texte</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s saisit un caractère par son code</string>
     <string name="settingsKeyboardJobUndoes">%1$s annule</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl ou Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ ou ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ ou ⌃</string>
@@ -7640,6 +7654,7 @@
     <string name="settingsPlaceWordsInbox">boîte de réception, notes, ligne de commande, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, raccourcis, touches</string>
     <string name="settingsPlaceWordsNotifications">notifications, alertes, bannières</string>
+    <string name="settingsPlaceWordsPrivateDetails">confidentialité, e-mail, adresse IP, clé, partage d’écran, streaming, enregistrement, masquer</string>
     <string name="settingsPlaceWordsPurge">supprimer, effacer, nettoyer, espace disque</string>
     <string name="settingsPlaceWordsReset">recommencer, effacer, usine</string>
     <string name="settingsPlaceWordsSize">zoom, échelle, taille du texte, plus grand, plus petit</string>

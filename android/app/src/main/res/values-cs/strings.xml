@@ -1869,6 +1869,8 @@
     <string name="commandPanelNowGroupWords">řadit, štítky, pořadí</string>
     <string name="commandPanelNowTagFilter">Filtrovat úkoly podle štítku</string>
     <string name="commandPanelNowTagFilterWords">štítky, označení</string>
+    <string name="commandPrivateToggle">Zobrazit nebo skrýt osobní údaje</string>
+    <string name="commandPrivateToggleWords">soukromí, e-mail, adresa, klíč, sdílení obrazovky, streamování, nahrávání, skrýt</string>
     <string name="commandProjectFocusClear">Zobrazit všechny projekty</string>
     <string name="commandProjectFocusClearWords">filtr, zaměření, projekt, zrušit</string>
     <string name="commandProjectFocusOpen">Zaměřit se na projekt</string>
@@ -5132,6 +5134,15 @@
     <string name="policySourceParent">Nadřazený úkol</string>
     <string name="policySourceProject">Nastavení projektu</string>
     <string name="policySourceTask">Tento úkol</string>
+    <string name="privateDetailsFocusAddress">Skrytá síťová adresa. Stisknutím %1$s ji zobrazíte.</string>
+    <string name="privateDetailsFocusEmail">Skrytá e-mailová adresa. Stisknutím %1$s ji zobrazíte.</string>
+    <string name="privateDetailsFocusKey">Skrytý klíč. Stisknutím %1$s ho zobrazíte.</string>
+    <string name="privateDetailsPointAddress">Skrytá síťová adresa. Kliknutím ji zobrazíte.</string>
+    <string name="privateDetailsPointEmail">Skrytá e-mailová adresa. Kliknutím ji zobrazíte.</string>
+    <string name="privateDetailsPointKey">Skrytý klíč. Kliknutím ho zobrazíte.</string>
+    <string name="privateDetailsStandInAddress">Adresa %1$s</string>
+    <string name="privateDetailsStandInEmail">E-mail %1$s</string>
+    <string name="privateDetailsStandInKey">Klíč %1$s</string>
     <string name="projectFilesAfter">Po</string>
     <string name="projectFilesApply">Použít</string>
     <string name="projectFilesApplyFailed">Tuto změnu se nepodařilo použít. Zkuste to prosím znovu.</string>
@@ -7188,6 +7199,8 @@
     <string name="settingsGeneralModelStranded">%1$s – vašeho prvního důstojníka spustit nedokáže</string>
     <string name="settingsGeneralNotify">Upozornit mě, když mě první důstojník potřebuje</string>
     <string name="settingsGeneralNotifyDescription">Tiché upozornění na vašich počítačích na rozhodnutí a hlášení, když je okno na pozadí. Telefony a tablety se řídí vlastním nastavením oznámení.</string>
+    <string name="settingsGeneralPrivateDetails">Zobrazovat osobní údaje</string>
+    <string name="settingsGeneralPrivateDetailsDescription">Po vypnutí se e-maily, síťové adresy a klíče zobrazují jako šedé pruhy, takže můžete sdílet nebo nahrávat obrazovku. Kliknutím na pruh ho zobrazíte. Obrázky se nemění.</string>
     <string name="settingsGeneralPurge">Trvale smazat data úkolů</string>
     <string name="settingsGeneralPurgeButton">Trvale smazat</string>
     <string name="settingsGeneralPurgeConfirm">Potvrdit trvalé smazání</string>
@@ -7538,6 +7551,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s přepíná do textové konzole</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s zadává znak podle jeho kódu</string>
     <string name="settingsKeyboardJobUndoes">%1$s vrací akci zpět</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl nebo Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ nebo ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ nebo ⌃</string>
@@ -7884,6 +7898,7 @@
     <string name="settingsPlaceWordsInbox">doručená pošta, inbox, poznámky, příkazový řádek, terminál</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, zkratky, klávesy</string>
     <string name="settingsPlaceWordsNotifications">upozornění, oznámení, výstrahy, bannery</string>
+    <string name="settingsPlaceWordsPrivateDetails">soukromí, e-mail, IP adresa, klíč, sdílení obrazovky, streamování, nahrávání, skrýt</string>
     <string name="settingsPlaceWordsPurge">smazat, vymazat, uklidit, místo na disku</string>
     <string name="settingsPlaceWordsReset">začít znovu, vymazat, tovární nastavení</string>
     <string name="settingsPlaceWordsSize">zoom, přiblížení, měřítko, velikost textu, větší, menší</string>

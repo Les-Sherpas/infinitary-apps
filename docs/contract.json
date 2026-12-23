@@ -110185,6 +110185,9 @@
           "sideBySideViews": {
             "type": "boolean"
           },
+          "privateDetailsShown": {
+            "type": "boolean"
+          },
           "ambientMusic": {
             "type": "boolean"
           },
@@ -123045,6 +123048,9 @@
               "sideBySideViews": {
                 "type": "boolean"
               },
+              "privateDetailsShown": {
+                "type": "boolean"
+              },
               "ambientMusic": {
                 "type": "boolean"
               },
@@ -125041,6 +125047,9 @@
             ]
           },
           "sideBySideViews": {
+            "type": "boolean"
+          },
+          "privateDetailsShown": {
             "type": "boolean"
           },
           "ambientMusic": {
@@ -127694,6 +127703,9 @@
                 ]
               },
               "sideBySideViews": {
+                "type": "boolean"
+              },
+              "privateDetailsShown": {
                 "type": "boolean"
               },
               "ambientMusic": {
@@ -187247,6 +187259,9 @@
                 ]
               },
               "sideBySideViews": {
+                "type": "boolean"
+              },
+              "privateDetailsShown": {
                 "type": "boolean"
               },
               "ambientMusic": {

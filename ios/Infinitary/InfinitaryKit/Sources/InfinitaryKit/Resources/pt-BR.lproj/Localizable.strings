@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "ordenar, etiquetas, ordem";
 "commandPanelNowTagFilter" = "Filtrar tarefas por etiqueta";
 "commandPanelNowTagFilterWords" = "etiquetas, tags";
+"commandPrivateToggle" = "Mostrar ou ocultar dados pessoais";
+"commandPrivateToggleWords" = "privacidade, e-mail, endereço, chave, compartilhar tela, transmissão, gravação, ocultar";
 "commandProjectFocusClear" = "Mostrar todos os projetos";
 "commandProjectFocusClearWords" = "filtro, foco, projeto, limpar";
 "commandProjectFocusOpen" = "Focar em um projeto";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "Tarefa principal";
 "policySourceProject" = "Ajuste do projeto";
 "policySourceTask" = "Esta tarefa";
+"privateDetailsFocusAddress" = "Endereço de rede oculto. Pressione %1$@ para mostrá-lo.";
+"privateDetailsFocusEmail" = "E-mail oculto. Pressione %1$@ para mostrá-lo.";
+"privateDetailsFocusKey" = "Chave oculta. Pressione %1$@ para mostrá-la.";
+"privateDetailsPointAddress" = "Endereço de rede oculto. Clique para mostrá-lo.";
+"privateDetailsPointEmail" = "E-mail oculto. Clique para mostrá-lo.";
+"privateDetailsPointKey" = "Chave oculta. Clique para mostrá-la.";
+"privateDetailsStandInAddress" = "Endereço %1$@";
+"privateDetailsStandInEmail" = "E-mail %1$@";
+"privateDetailsStandInKey" = "Chave %1$@";
 "projectFilesAfter" = "Depois";
 "projectFilesApply" = "Aplicar";
 "projectFilesApplyFailed" = "Não foi possível aplicar esta mudança. Tente de novo.";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@ — não consegue rodar seu imediato";
 "settingsGeneralNotify" = "Avisar quando meu imediato precisar de mim";
 "settingsGeneralNotifyDescription" = "Uma notificação discreta nos seus computadores para decisões e relatórios enquanto a janela está em segundo plano. Celulares e tablets seguem os próprios ajustes de notificação.";
+"settingsGeneralPrivateDetails" = "Mostrar dados pessoais";
+"settingsGeneralPrivateDetailsDescription" = "Desligado, e-mails, endereços de rede e chaves aparecem como barras cinza, para que você possa compartilhar ou gravar a tela. Clique em uma barra para mostrá-la. As imagens não mudam.";
 "settingsGeneralPurge" = "Excluir dados das tarefas";
 "settingsGeneralPurgeButton" = "Excluir";
 "settingsGeneralPurgeConfirm" = "Confirmar exclusão";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ muda para um console de texto";
 "settingsKeyboardJobTypesByCode" = "%1$@ digita um caractere pelo código";
 "settingsKeyboardJobUndoes" = "%1$@ desfaz";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl ou Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ ou ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ ou ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "caixa de entrada, notas, linha de comando, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, atalhos, teclas";
 "settingsPlaceWordsNotifications" = "notificações, alertas, avisos";
+"settingsPlaceWordsPrivateDetails" = "privacidade, e-mail, endereço IP, chave, compartilhar tela, transmissão, gravação, ocultar";
 "settingsPlaceWordsPurge" = "apagar, excluir, limpar, espaço em disco";
 "settingsPlaceWordsReset" = "começar de novo, apagar, fábrica";
 "settingsPlaceWordsSize" = "zoom, escala, tamanho do texto, maior, menor";

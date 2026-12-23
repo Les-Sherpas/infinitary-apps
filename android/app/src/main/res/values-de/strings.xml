@@ -1717,6 +1717,8 @@
     <string name="commandPanelNowGroupWords">sortieren, Tags, Reihenfolge</string>
     <string name="commandPanelNowTagFilter">Aufgaben nach Tag filtern</string>
     <string name="commandPanelNowTagFilterWords">Tags, Label</string>
+    <string name="commandPrivateToggle">Persönliche Angaben zeigen oder verbergen</string>
+    <string name="commandPrivateToggleWords">Datenschutz, E-Mail, Adresse, Schlüssel, Bildschirm teilen, Streaming, Aufnahme, verbergen</string>
     <string name="commandProjectFocusClear">Alle Projekte anzeigen</string>
     <string name="commandProjectFocusClearWords">Filter, Fokus, Projekt, zurücksetzen, aufheben</string>
     <string name="commandProjectFocusOpen">Auf ein Projekt konzentrieren</string>
@@ -4812,6 +4814,15 @@
     <string name="policySourceParent">Übergeordnete Aufgabe</string>
     <string name="policySourceProject">Projekteinstellung</string>
     <string name="policySourceTask">Diese Aufgabe</string>
+    <string name="privateDetailsFocusAddress">Verborgene Netzwerkadresse. Drück %1$s, um sie zu zeigen.</string>
+    <string name="privateDetailsFocusEmail">Verborgene E-Mail-Adresse. Drück %1$s, um sie zu zeigen.</string>
+    <string name="privateDetailsFocusKey">Verborgener Schlüssel. Drück %1$s, um ihn zu zeigen.</string>
+    <string name="privateDetailsPointAddress">Verborgene Netzwerkadresse. Klick, um sie zu zeigen.</string>
+    <string name="privateDetailsPointEmail">Verborgene E-Mail-Adresse. Klick, um sie zu zeigen.</string>
+    <string name="privateDetailsPointKey">Verborgener Schlüssel. Klick, um ihn zu zeigen.</string>
+    <string name="privateDetailsStandInAddress">Adresse %1$s</string>
+    <string name="privateDetailsStandInEmail">E-Mail %1$s</string>
+    <string name="privateDetailsStandInKey">Schlüssel %1$s</string>
     <string name="projectFilesAfter">Nachher</string>
     <string name="projectFilesApply">Übernehmen</string>
     <string name="projectFilesApplyFailed">Diese Änderung konnte nicht übernommen werden. Bitte versuch es noch einmal.</string>
@@ -6734,6 +6745,8 @@
     <string name="settingsGeneralModelStranded">%1$s – kann deinen ersten Offizier nicht ausführen</string>
     <string name="settingsGeneralNotify">Benachrichtigen, wenn mein erster Offizier mich braucht</string>
     <string name="settingsGeneralNotifyDescription">Eine leise Mitteilung auf deinen Computern für Entscheidungen und Berichte, während das Fenster im Hintergrund ist. Telefone und Tablets folgen ihren eigenen Mitteilungseinstellungen.</string>
+    <string name="settingsGeneralPrivateDetails">Persönliche Angaben zeigen</string>
+    <string name="settingsGeneralPrivateDetailsDescription">Wenn aus, erscheinen E-Mail-Adressen, Netzwerkadressen und Schlüssel als graue Balken, damit du deinen Bildschirm teilen oder aufnehmen kannst. Klick auf einen Balken, um ihn zu zeigen. Bilder bleiben unverändert.</string>
     <string name="settingsGeneralPurge">Aufgabendaten endgültig löschen</string>
     <string name="settingsGeneralPurgeButton">Endgültig löschen</string>
     <string name="settingsGeneralPurgeConfirm">Löschen bestätigen</string>
@@ -7060,6 +7073,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s wechselt zu einer Textkonsole</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s tippt ein Zeichen über seinen Code</string>
     <string name="settingsKeyboardJobUndoes">%1$s macht rückgängig</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl oder Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ oder ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ oder ⌃</string>
@@ -7396,6 +7410,7 @@
     <string name="settingsPlaceWordsInbox">Posteingang, Notizen, Befehlszeile, Terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, Tastenkürzel, Tasten</string>
     <string name="settingsPlaceWordsNotifications">Mitteilungen, Benachrichtigungen, Hinweise</string>
+    <string name="settingsPlaceWordsPrivateDetails">Datenschutz, E-Mail, IP-Adresse, Schlüssel, Bildschirm teilen, Streaming, Aufnahme, verbergen</string>
     <string name="settingsPlaceWordsPurge">löschen, entfernen, aufräumen, Speicherplatz</string>
     <string name="settingsPlaceWordsReset">neu beginnen, löschen, Werkseinstellungen</string>
     <string name="settingsPlaceWordsSize">Zoom, Skalierung, Schriftgröße, größer, kleiner</string>

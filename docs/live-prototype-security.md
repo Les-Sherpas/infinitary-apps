@@ -543,3 +543,15 @@ The bridge's `visual-exit` and `visual-moved` messages carry only the box and cl
 While that frame holds the window's active cursor or visual mode in the same mode, a focus-less `visual-moved` may still refresh the strip's option/field state and scroll the card.
 The `annotate` message's `keys` flag only moves focus back to that card's body after Queue, instead of to Point at.
 The messages add no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.
+
+## Personal details on screen
+
+The bridge's private fragment (`FRAME_PRIVATE_SCRIPT`, `docs/private-details.md`) hides emails, network addresses and keys a page draws under a CSS Custom Highlight, reading only its own document's text; it sends no words out of the page.
+It takes a trusted or authored click on a bar, Enter on a control holding one, and Esc while a shown detail is drawn, in capture listeners, and each only shows or hides the page's own bars.
+A page's own script can see the highlight and remove it, and so can draw its own words in the open; it learns nothing it did not already show.
+Because a figure's SVG text paints its own fill whatever a highlight says, the fragment also writes `data-inf-private-figure` onto the page's own `<text>` or `<tspan>` holding a hidden detail, with a style drawing that element's fill and stroke transparent with `!important`; a page's script can remove the mark or override the style as it can the highlight, and learns nothing from it.
+The window's `theme` message carries `private`: whether to hide, the label words, the count of the window's Esc hiding and whether a shown detail is drawn anywhere, never a detail's words.
+The bridge's `private-shown` says whether the page draws a shown detail and `private-hide` that Esc was pressed in it; both carry only a boolean and the document id.
+An authored script can post either: the window takes `private-shown` true and `private-hide` only while that frame holds the window's focus, as it takes `key`, so a card elsewhere cannot keep the window's Esc hiding instead of closing the topmost thing, and a page that holds focus can at most make one Esc hide details rather than close something.
+A false is always taken, and only ever lets Esc through.
+The messages add no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.
