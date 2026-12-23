@@ -1085,7 +1085,7 @@ export class MergeReviews {
  * What check_change's answer says of the Infinitary Careful record the pull
  * request's description carried: the version it names and its live
  * validation, or that it carried none. The record is its author's word,
- * shown on the merge card only.
+ * shown only on a merge card about someone else's pull request.
  */
 function authorRecordWords(record: AuthorCarefulRecord | undefined, head: string): string {
   if (!record)
@@ -1098,7 +1098,7 @@ function authorRecordWords(record: AuthorCarefulRecord | undefined, head: string
     : "";
   return record.head === head
     ? // i18n-exempt: served to the crewmate as check_change's answer
-      `Its description carries its author's Infinitary Careful record for this version${counts}. The merge card shows it as the author's word; it is no review of yours, sets no care and passes no hold.`
+      `Its description carries its author's Infinitary Careful record for this version${counts}. A merge card shows it, as the author's word, only when someone else opened the pull request; it is no review of yours, sets no care and passes no hold.`
     : // i18n-exempt: served to the crewmate as check_change's answer
-      `Its description carries its author's Infinitary Careful record for an earlier version, ${record.head}${counts}. The merge card shows it as passed at an earlier version; it is no review of yours, sets no care and passes no hold.`;
+      `Its description carries its author's Infinitary Careful record for an earlier version, ${record.head}${counts}. A merge card shows it as passed at an earlier version only when someone else opened the pull request; it is no review of yours, sets no care and passes no hold.`;
 }

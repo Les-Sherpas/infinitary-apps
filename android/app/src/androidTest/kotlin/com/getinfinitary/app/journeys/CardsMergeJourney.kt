@@ -52,6 +52,37 @@ class CardsMergeJourney : Journey() {
         endedCardCloses()
         closedCardGivesWayToTheNext()
         threadReadAcrossDrop()
+        theirPullRequest()
+    }
+
+    /**
+     * INF-16705's approved plan, part 1, what the iPhone's `verifyTheirPullRequest` checks: the bar of a merge card about
+     * a contributor's pull request names its author, GitHub's longest handle at 39 characters, beside a minus that can
+     * still be pressed, and Review carefully asks first since the author's own Careful record covers the version; Cancel
+     * brings the choices back and sends nothing.
+     */
+    private fun theirPullRequest() {
+        val fixture = home("their-card")
+        val title = fixture.getString("title")
+        val handle = fixture.getString("handle")
+        showCard(title)
+        cardTitle(title)
+        val page = pageOf(title)
+        val chip = requireVisible(inCard(page, "card-theirs"), "the chip naming whose pull request it is")
+        assertTrue("The chip names the author\n${dump()}", chip.contentDescription.startsWith("@$handle's pull request"))
+        val minus = requireVisible(inCard(page, "card-aside"), "the card's minus")
+        assertTrue("The chip stays clear of the bar's controls\n${dump()}", chip.visibleBounds.right <= minus.visibleBounds.left)
+        picture("their-pull-request-bar")
+        tap(By.res("card-action-review-carefully"))
+        requireVisible(By.res("card-careful-cancel"), "the question's Cancel")
+        requireVisible(
+            By.text("@$handle's own Infinitary record says this version already passed a careful review. Review it carefully again anyway?"),
+            "the question naming the author's record",
+        )
+        picture("their-pull-request-confirm")
+        tap(By.res("card-careful-cancel"))
+        requireVisible(By.res("card-action-review-carefully"), "the choices back after Cancel")
+        requireAbsent(By.res("card-careful-cancel"), "Cancel sends nothing and the question goes")
     }
 
     private fun mergeCardFromItsRow() {

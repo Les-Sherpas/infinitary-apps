@@ -62,7 +62,7 @@ import {
 } from "./scenarios/contributorStory";
 import { SKIP_RULES_ASKING_AGAIN, skipRules } from "./scenarios/skipRules";
 import { expectNoCard, factsStrip, showCard, shownCard } from "./stack";
-import { pressKey } from "./windowKeys";
+import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * FI3-1543: one merge request covers the task's own pull request and one
@@ -1182,14 +1182,16 @@ test("someone else's pull request reads like the captain's own, and Review caref
     const card = shownCard(page, CONTRIBUTOR_REVIEW_TITLE);
     await expect(card).toBeVisible({ timeout: 45_000 });
 
-    // One quiet mark in the head says whose, and is a Tab stop naming the host.
+    // One quiet mark in the head says whose; the keyboard's focus on it shows
+    // the author and host in the app's label (docs/keyboard.md, "Facts shown on rest").
     const mark = card.locator("[data-card-theirs]");
     await expect(mark).toHaveText(m.cardTheirPullRequest({ handle: author.login }));
-    await expect(mark).toHaveAttribute("tabindex", "0");
-    await expect(mark).toHaveAttribute(
-      "title",
-      m.cardTheirRest({ handle: author.login, host: "github.com" }),
-    );
+    await focusOn(mark);
+    const label = page.locator("[data-icon-label]");
+    await expect(label).toHaveText(m.cardTheirRest({ handle: author.login, host: "github.com" }));
+    await pressKey(mark, "Escape");
+    await expect(label).toBeHidden();
+    await expect(card).toBeVisible();
 
     // The strip reads as for a Careful change of the captain's own.
     const strip = factsStrip(cardBody(page, CONTRIBUTOR_REVIEW_TITLE));

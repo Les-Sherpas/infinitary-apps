@@ -320,7 +320,7 @@ Each pull request read keeps its author's permanent number and handle on the cha
 It never compares handles, which can be renamed and reused, so while one sign-in on the host names no number the card reads as the captain's own.
 `theirChangeOf` in `src/core/orchestrator/theirChange.ts` names the change for every reader, so the mark, the strip and the confirmation below agree.
 
-The card's head carries one quiet chip, "@handle's pull request" ("merge request" on GitLab), a Tab stop whose title says that none of the captain's sign-ins opened it; the iPhone, iPad and Android cards carry the same chip.
+The card's head carries one quiet chip, "@handle's pull request" ("merge request" on GitLab), a Tab stop whose label on rest and on keyboard focus says that none of the captain's sign-ins opened it; the iPhone, iPad and Android cards carry the same chip.
 
 On github.com, `check_change` pull also reads the description, and `readPipelineAttestation` beside `pipelineAttestationSection` keeps only Infinitary's own Careful record, read as the project check `scripts/careful-review-check.mjs` reads it: the signature line, then the first record, naming producer `infinitary`, a 40-character head, review, test and document completed, and its live validation's verdict and counts.
 Any other description, another tool's record included, keeps nothing, and the answer to `check_change` says which it found.

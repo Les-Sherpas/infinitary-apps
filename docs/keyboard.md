@@ -592,6 +592,7 @@ The task record's body is a page of its own, which the window's label cannot rea
 - A side panel's busy dot, while its work runs.
 - A collapsed panel's summary while any of its parts is left out, named by every part whole (`SaidParts.tsx`).
 - The Batches panel: a left-out row's next step in a sentence and why it was left out (`docs/forge.md`, "The Batches panel").
+- A merge card about someone else's pull request: its "@handle's pull request" chip, its label naming the author and host and that none of the captain's sign-ins there opened it (`docs/delivery-rigor.md`, "Someone else's pull request").
 - A card's button that opens a place in Settings: the place, such as Settings › Integrations › Infinitary command (`src/renderer/src/settings/placeWords.ts`).
 - A panel's status mark, named by its most urgent line; Enter or Space opens its details, and Esc closes them with focus back on the mark (`docs/personal-panels.md`, "The status mark").
 

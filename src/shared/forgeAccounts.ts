@@ -99,6 +99,8 @@ export function accountWaitTarget(host: string, user?: string | null): string {
  * comparing handles, which can be renamed and reused. A sign-in that names
  * no number could be the author's, so while one does, or while the host
  * holds no sign-in or the author is unknown, it is not someone else's.
+ * Numbers match in any case: Bitbucket Data Center's are user names, which
+ * it matches in any case too.
  */
 export function pullIsTheirs(
   author: { id: string } | undefined,
@@ -106,10 +108,11 @@ export function pullIsTheirs(
   held: readonly HeldAccount[],
 ): boolean {
   const onHost = held.filter((account) => account.host === host);
+  const id = author?.id.toLowerCase();
   return (
-    author !== undefined &&
-    author.id !== "" &&
+    id !== undefined &&
+    id !== "" &&
     onHost.length > 0 &&
-    onHost.every((account) => Boolean(account.user) && account.user !== author.id)
+    onHost.every((account) => Boolean(account.user) && account.user?.toLowerCase() !== id)
   );
 }

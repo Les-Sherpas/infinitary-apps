@@ -19,6 +19,39 @@ extension PhoneJourney {
         try await verifyEndedCard()
         try await verifyNextAfterClose()
         try await verifyThreadReadAcrossDrop()
+        try await verifyTheirPullRequest()
+    }
+
+    /// INF-16705's approved plan, part 1, from the captain: "I want to be able to very easily tell this is someone else's
+    /// PR, not mine", and on its card, that Review carefully on a pull request the author already reviewed carefully
+    /// "should display a confirmation". Data: the home's `their-card`, a merge card about a contributor's pull request
+    /// whose author's own Careful record covers the version, the author's handle GitHub's longest at 39 characters.
+    /// Completion: the bar shows the chip naming the author beside the task's key and a minus that can still be pressed;
+    /// a press of Review carefully shows the question with Cancel instead of sending; Cancel brings the choices back.
+    private func verifyTheirPullRequest() async throws {
+        let fixture = try await home("their-card")
+        let title = try XCTUnwrap(fixture["title"] as? String)
+        let handle = try XCTUnwrap(fixture["handle"] as? String)
+        showCard(title)
+        waitForShownBodyRevealed()
+        let chip = app.descendants(matching: .any).matching(identifier: "card-theirs").firstMatch
+        XCTAssertTrue(chip.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(chip.label, "@\(handle)'s pull request")
+        let minus = app.buttons["put-aside-card"]
+        XCTAssertTrue(minus.isHittable, "The long handle left the minus pressable")
+        XCTAssertLessThanOrEqual(chip.frame.maxX, minus.frame.minX, "The chip stays clear of the bar's controls")
+        picture("their-pull-request-bar")
+        let careful = app.buttons["card-action-review-carefully"]
+        reveal(careful); tapOnPhone(careful)
+        let cancel = app.buttons["card-careful-cancel"]
+        XCTAssertTrue(cancel.waitForPresence(timeout: 10), app.debugDescription)
+        let question = "@\(handle)'s own Infinitary record says this version already passed a careful review. Review it carefully again anyway?"
+        XCTAssertTrue(app.staticTexts[question].exists, app.debugDescription)
+        XCTAssertTrue(app.buttons["card-careful-confirm"].exists, app.debugDescription)
+        picture("their-pull-request-confirm")
+        tapOnPhone(cancel)
+        XCTAssertTrue(careful.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(cancel.exists, "Cancel brings the choices back")
     }
 
     /// The captain, under a merge card that said "Your computer is out of reach" while the computer button said In reach:

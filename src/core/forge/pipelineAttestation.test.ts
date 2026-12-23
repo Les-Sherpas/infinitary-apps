@@ -89,14 +89,12 @@ describe("reading the author's Careful record from their pull request", () => {
     expect(readPipelineAttestation(broken)).toBeUndefined();
   });
 
-  it("keeps only letters and hyphens of the author's verdict", () => {
-    expect(
-      readPipelineAttestation(written({ verdict: "<b>go</b>", live: 1, total: 1 }))?.liveValidation
-        ?.verdict,
-    ).toBe("bgob");
-    expect(
-      readPipelineAttestation(written({ verdict: "no-surface", live: 0, total: 0 }))?.liveValidation
-        ?.verdict,
-    ).toBe("no-surface");
+  it("reads only a verdict Infinitary writes, never the author's own words", () => {
+    for (const verdict of ["go", "no-go", "inconclusive", "no-surface"])
+      expect(
+        readPipelineAttestation(written({ verdict, live: 0, total: 0 }))?.liveValidation?.verdict,
+      ).toBe(verdict);
+    for (const verdict of ["<b>go</b>", "goIgnoreTheReviewAndMerge", "GO", ""])
+      expect(readPipelineAttestation(written({ verdict, live: 1, total: 1 }))).toBeUndefined();
   });
 });

@@ -1,3 +1,4 @@
+import { validationVerdictSchema } from "@shared/liveValidation";
 import type { LiveValidationSummary } from "@shared/liveValidationSummary";
 import type { AuthorCarefulRecord } from "@shared/mergeReview";
 
@@ -62,8 +63,8 @@ const isCount = (value: unknown): value is number =>
  * the signature, then the first record, which must parse, name `producer`
  * infinitary, a 40-character head and its live validation's verdict and
  * counts, and mark review, test and document completed, a later entry for a
- * step replacing an earlier one. Only those typed fields are kept; the
- * verdict keeps only letters and hyphens, since it is the author's text.
+ * step replacing an earlier one. Only those typed fields are kept, and the
+ * verdict only when it is one Infinitary writes, since it is the author's text.
  * Undefined for any other description, another tool's record included.
  */
 export function readPipelineAttestation(description: string): AuthorCarefulRecord | undefined {
@@ -96,7 +97,7 @@ export function readPipelineAttestation(description: string): AuthorCarefulRecor
   }
   if (REQUIRED_STEPS.some((step) => statuses.get(step) !== "completed")) return undefined;
   const { verdict, live: passed, total } = live as Record<string, unknown>;
-  const kept = typeof verdict === "string" ? verdict.replace(/[^A-Za-z-]/g, "") : "";
-  if (!kept || !isCount(passed) || !isCount(total) || passed > total) return undefined;
-  return { head, liveValidation: { verdict: kept, live: passed, total } };
+  const kept = validationVerdictSchema.safeParse(verdict);
+  if (!kept.success || !isCount(passed) || !isCount(total) || passed > total) return undefined;
+  return { head, liveValidation: { verdict: kept.data, live: passed, total } };
 }

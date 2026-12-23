@@ -520,7 +520,9 @@ describe("someone else's pull request read by check_change", () => {
     expect(answer).toContain(
       "its author's Infinitary Careful record for this version, live validation go, 6 of 7 live.",
     );
-    expect(answer).toContain("it is no review of yours, sets no care and passes no hold.");
+    expect(answer).toContain(
+      "A merge card shows it, as the author's word, only when someone else opened the pull request; it is no review of yours, sets no care and passes no hold.",
+    );
     const kept = at.tasks.get(at.task.id)?.delivery?.mergeReviews?.find((r) => r.number === 23);
     expect(kept).toMatchObject({
       author,

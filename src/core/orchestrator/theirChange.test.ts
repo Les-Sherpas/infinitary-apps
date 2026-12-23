@@ -43,8 +43,10 @@ describe("whether a pull request is someone else's", () => {
   // Rule: a pull request is someone else's only when its author's number is
   // known and the app holds at least one sign-in on its host, every one of
   // which names a number and none of which is the author's; handles never count.
+  // Bitbucket Data Center's numbers are user names, which it matches in any
+  // case, so a number in another case is still the author's.
   it("holds for every author and every list of up to three sign-ins (bounded check)", () => {
-    const authors = [undefined, { id: "" }, { id: THEIRS }, { id: MINE }];
+    const authors = [undefined, { id: "" }, { id: THEIRS }, { id: MINE }, { id: "Kun.Chen" }];
     const sign = [
       account(HOST, MINE, 1),
       account(HOST, undefined, 2),
@@ -52,15 +54,18 @@ describe("whether a pull request is someone else's", () => {
       account(ELSEWHERE, MINE, 4),
       account(ELSEWHERE, THEIRS, 5),
       account(HOST, "", 6),
+      account(HOST, "kun.chen", 7),
     ];
     const lists = listsOf(sign, 3);
-    expect(lists).toHaveLength(1 + 6 + 36 + 216);
+    expect(lists).toHaveLength(1 + 7 + 49 + 343);
     let theirs = 0;
     for (const author of authors)
       for (const held of lists) {
         const onHost = held.filter((entry) => entry.host === HOST);
         const unknown = onHost.some((entry) => !entry.user);
-        const isAuthor = onHost.some((entry) => entry.user === author?.id);
+        const isAuthor = onHost.some(
+          (entry) => entry.user?.toLowerCase() === author?.id.toLowerCase(),
+        );
         const expected =
           author !== undefined && author.id !== "" && onHost.length > 0 && !unknown && !isAuthor;
         expect(pullIsTheirs(author, HOST, held), JSON.stringify({ author, held })).toBe(expected);
