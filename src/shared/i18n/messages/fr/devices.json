@@ -365,6 +365,7 @@
   "devicesSourceTooOld": "{device} a un Infinitary trop ancien pour compiler le code de cet ordinateur.",
   "devicesSourceTooOldNext": "Installez la dernière version d’Infinitary là-bas, puis choisissez à nouveau Aligner.",
   "devicesSourceWentBack": "{device} est revenu à la copie qu’il utilisait avant, car sa compilation du code de cet ordinateur n’a pas joint cet ordinateur à temps.",
+  "devicesStartupDisk": "Disque de démarrage",
   "devicesTakesNoWork": "{device} ne prend pas de travail. Activez Peut prendre du travail pour lui dans Réglages → Appareils.",
   "devicesTerminalControlOnly": "Il peut contrôler votre second depuis Infinitary ouvert sur {here}, et ne prend aucun travail.",
   "devicesTerminalJoinNotSaved": "{here} n’a pas pu enregistrer ce que cette commande lui a donné, et la commande est maintenant utilisée. Créez-en une nouvelle sur {home}.",
