@@ -684,7 +684,13 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       ],
     } as IntegrationsView);
     try {
-      const state = (await tool("app_state").run({})).text;
+      const index = JSON.parse((await tool("app_state").run({})).text) as {
+        areas: { area: string }[];
+      };
+      const reads = await Promise.all(
+        index.areas.map(({ area }) => tool("app_state").run({ area })),
+      );
+      const state = JSON.stringify(reads.flatMap((read) => JSON.parse(read.text)));
       // Each sentinel reached the reads app_state makes: the device and the integration are there.
       expect(forgesView).toHaveBeenCalled();
       expect(devices).toHaveBeenCalled();
