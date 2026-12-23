@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "prompt-trim-guide-pointers",
+      "reason": "Drops tool field words that repeat what the first mate's prompt already says about when to read each guide, and moves two sentences into the guides their moments belong to, so its fixed prompt is back under budget; nothing a person sees changes."
+    }
+  ]
+}

@@ -443,18 +443,17 @@ const SHAPE_FIELD_RULES = {
     "Low, medium or high; premium needs the captain's premium ask. To the captain a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
   kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. The classifier sorts what you omit; review is host-owned.",
   delivery_ask:
-    "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged. Or when a standing direction says so, cited in direction.",
+    "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged.",
   basis: BASIS_DESCRIPTION,
   premium_ask:
     'True only when the user asked for an on demand (premium) model or the best model in words, or clicked your "Try an on demand model" action. Never your own judgment.',
   override_speed: "As update_task.crew_speed.",
   override_reasoning: "As update_task.reasoning.",
   override_model_id:
-    "The user-named model, as the task-settings guide says. Only when named by the user; it wins when available; otherwise the task waits for a computer serving it. Omit for normal routing.",
+    "The user-named model. Only when named by the user; it wins when available; otherwise the task waits for a computer serving it. Omit for normal routing.",
   escalate_from:
     "Task (id or key) whose result the user rejected, only under the escalation rule. The host stops that attempt, keeps its branch and report, and runs this one a tier up.",
-  rigor_ask:
-    "Only when the user said in words how careful to be. Or when a standing direction says so, cited in direction.",
+  rigor_ask: "Only when the user said in words how careful to be.",
   autonomy_ask:
     "Only when the user said in words whether this task merges its green work itself (true) or asks first (false). The repository default is unchanged.",
   runs_on_ask: "As update_task's runs_on.",
@@ -464,15 +463,14 @@ const SHAPE_FIELD_RULES = {
   in_folder: "Operate in the project's folder; ships nothing.",
   skipped_plan_because:
     "For a direct build without a chosen basis, which sequences test parts passed. The host shows it unjudged.",
-  review_of:
-    "Task whose committed work an independent reviewer checks read-only; its fields: the delivery guide.",
+  review_of: "Task whose committed work an independent reviewer checks read-only.",
   repairs_batch:
     "True only on the one task you start to repair a project's held batch, as its wake says.",
 } as const satisfies Record<keyof typeof SHAPE_FIELDS, string>;
 
 /** What each wait in spawn_crewmate's `start_after` group means, on the group (v4.13). */
 const START_AFTER_FIELD_RULES = {
-  after_task: "the named task finishes; the same as one blocked_by entry",
+  after_task: "the named task finishes",
   when_quota_resets:
     "quota returns for a scope: a provider name from the quota line, or bucket:<premium|high|medium|low>",
   at_time: "an ISO 8601 date-time",
@@ -487,7 +485,7 @@ export const SHAPE_GROUP_DESCRIPTION = groupDescription(
 
 /** What spawn_crewmate's `start_after` group holds (contract v4.12, primitives P7; its fields' rules since v4.13). */
 export const START_AFTER_GROUP_DESCRIPTION = groupDescription(
-  "Queue this work instead of starting it now, until one of these; omit the group to start now.",
+  "Queue this work instead of starting it now, until one of these.",
   START_AFTER_FIELD_RULES,
 );
 
@@ -575,7 +573,7 @@ export const BRANCH_PARAM = Type.String({
  */
 export const INTO_PARAM = Type.String({
   description:
-    "The branch this task starts from and its change goes into, when the captain names a branch for this one piece of work; it wins over the project's working branch. Its rules: the delivery guide.",
+    "The branch this task starts from and its change goes into, when the captain names a branch for this one piece of work.",
 });
 
 /** What a tool call's own-branch check answers: the refusal, or the branch it keeps and a note. */
@@ -1110,7 +1108,7 @@ export function createCrewTools(delegate: CrewDelegate) {
     name: "move_task",
     label: "Move task",
     description:
-      "Moves started work to another work computer or this computer at a safe pause; what it waits for and keeps: the task-settings guide. " +
+      "Moves started work to another work computer or this computer at a safe pause. " +
       "Only on the captain's ask, never to balance load. " +
       "Off a computer out of reach it refuses, saying what stays behind; leave_behind, only once " +
       "the captain heard that and said yes, continues from the commit this computer holds.",

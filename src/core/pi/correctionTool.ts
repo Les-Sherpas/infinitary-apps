@@ -16,11 +16,12 @@ export function createCorrectionTool(handle: (request: CorrectionCaseRequest) =>
     parameters: Type.Object({
       op: stringEnum(["inspect", "offer", "ignore", "recover", "guide"]),
       inputId: Type.Integer(),
+      // The flagged correction-review wake names each reach's value and when it fits.
       reach: Type.Optional(
         // i18n-exempt: a parameter description served only to the first mate's model
         Type.String({
           description:
-            'On offer, where the instruction applies, named on the card\'s question and its default Keep: a project\'s id, "everywhere" or "captain" (First mate only). A replacement keeps its kept direction\'s reach unless this names another.',
+            "On offer, where the instruction applies, named on the card's question and its default Keep. A replacement keeps its kept direction's reach unless this names another.",
         }),
       ),
       // The flagged correction-review wake says what secondReach, directionId and untilTask
