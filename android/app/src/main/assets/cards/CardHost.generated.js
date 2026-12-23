@@ -272445,20 +272445,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `esperando en la cola de su CI: ${count}`;
+            return `${count} esperando en la cola de su CI`;
           case "many":
-            return `esperando en la cola de su CI: ${count}`;
+            return `${count} esperando en la cola de su CI`;
           default:
-            return `esperando en la cola de su CI: ${count}`;
+            return `${count} esperando en la cola de su CI`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `en attente dans la file de sa CI : ${count}`;
+            return `${count} en attente dans la file de sa CI`;
           case "many":
-            return `en attente dans la file de sa CI : ${count}`;
+            return `${count} en attente dans la file de sa CI`;
           default:
-            return `en attente dans la file de sa CI : ${count}`;
+            return `${count} en attente dans la file de sa CI`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -272484,11 +272484,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `aguardando na fila do seu CI: ${count}`;
+            return `${count} aguardando na fila do seu CI`;
           case "many":
-            return `aguardando na fila do seu CI: ${count}`;
+            return `${count} aguardando na fila do seu CI`;
           default:
-            return `aguardando na fila do seu CI: ${count}`;
+            return `${count} aguardando na fila do seu CI`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {

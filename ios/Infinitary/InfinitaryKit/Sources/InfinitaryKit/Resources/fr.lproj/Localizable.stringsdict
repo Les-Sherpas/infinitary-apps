@@ -5252,11 +5252,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>en attente dans la file de sa CI : %1$ld</string>
+      <string>%1$ld en attente dans la file de sa CI</string>
       <key>many</key>
-      <string>en attente dans la file de sa CI : %1$ld</string>
+      <string>%1$ld en attente dans la file de sa CI</string>
       <key>other</key>
-      <string>en attente dans la file de sa CI : %1$ld</string>
+      <string>%1$ld en attente dans la file de sa CI</string>
     </dict>
   </dict>
   <key>taskChecksWaitingToStartCount</key>
