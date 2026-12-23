@@ -15,15 +15,16 @@ import java.util.regex.Pattern
  * The `languages` part (scripts/android-test-plan.ts), what the iPhone's `testLanguages` checks: the app speaks a catalog
  * language set as its own, right to left in Arabic, with Japanese for another script; a move card the home saved in
  * English reads its title, opening sentence and both buttons in the app's language, live and, once answered, opened
- * again as a past card; the Batches panel's own words, and those of the card its Show button puts up on Home, read in
- * the app's language, as card bodies do (INF-16933's goal); Settings → Appearance names that language and opens the
- * system's language page, by touch and by the keyboard; under a pseudo-language every word on Appearance comes from the
- * catalog and fits the screen; and in Arabic a plan's chart runs right to left.
+ * again as a past card; the Batches panel's title reads in the app's language on the Panels tab (INF-16922's goal), as do
+ * its own words and those of the card its Show button puts up on Home, as card bodies do (INF-16933's goal); Settings →
+ * Appearance names that language and opens the system's language page, by touch and by the keyboard; under a
+ * pseudo-language every word on Appearance comes from the catalog and fits the screen; and in Arabic a plan's chart runs
+ * right to left.
  *
  * Data: the disposable home's join card, a move card its real projects wrote, a batched project whose change waits in
- * line, which opens the app's own Batches panel (`panel-batches-seed`), the catalog's words for that panel, the app's
- * own catalog words and Android's own language names. Completion: each language's views pictured with the words the
- * home words for it.
+ * line, which opens the app's own Batches panel (`panel-batches-seed`), the catalog's title and words for that panel,
+ * the app's own catalog words and Android's own language names. Completion: each language's views pictured with the
+ * words the home words for it.
  */
 @RunWith(AndroidJUnit4::class)
 class LanguagesJourney : TalkJourney() {
@@ -156,6 +157,9 @@ class LanguagesJourney : TalkJourney() {
             }.getOrDefault(false)
         }
         picture("language-$tag-panels")
+        fact("The Batches panel's title in $tag") {
+            requireWords(By.res("panel-header-batches-panel"), words.getString("title").uppercase(), "The Batches panel's title")
+        }
         fact("The Batches panel's Start now and Pause in $tag") {
             requireWordsOnPage(words.getString("startNow"), "The Batches panel's Start now", 10_000)
             requireWordsOnPage(words.getString("pause"), "The Batches panel's Pause", 10_000)

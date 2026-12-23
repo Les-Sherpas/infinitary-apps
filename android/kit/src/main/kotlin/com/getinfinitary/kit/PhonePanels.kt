@@ -20,6 +20,7 @@ data class PhonePanel(
     val source: String,
     /** An added plugin's name, or a project panel's project's, the header's owner word; null for the captain's own. */
     val by: String?,
+    /** The title the computer serves, its manifest's English for one of the app's own; the app shows `shownTitle`. */
     val title: String,
     val placement: Placement,
     val order: Int,
@@ -78,6 +79,12 @@ data class PhonePanel(
 
     /** The header's owner word: an added plugin's name; none for the captain's own or the app's own, as on the desktop. */
     val owner: String? get() = if (isApp) null else by
+
+    /**
+     * Its title as the app names it: one of the app's own in the app's language, as the desktop words it
+     * (`PhonePanelWords.appTitle`), or the computer's English for one this app has no words for; any other as served.
+     */
+    val shownTitle: String get() = if (isApp) PhonePanelWords.appTitle(id) ?: title else title
 
     /** What the status mark by its name says, most urgent first, as the desktop's `panelStatusSections` orders it. */
     val statusSections: List<PhonePanelStatus>

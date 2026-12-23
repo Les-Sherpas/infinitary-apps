@@ -807,6 +807,15 @@ object PhonePanelWords {
     val unresponsive: String
         get() = PhoneMessages.`panelUnresponsiveLine`()
     fun couldNotOpen(failure: String): String = PhoneMessages.`panelCouldNotOpen`(`failure` = failure)
+    /** One of the app's own panels' titles in the app's language, by the panel's id; null for any other id. */
+    fun appTitle(id: String): String? = when (id) {
+        "activity" -> PhoneMessages.`panelTitleActivity`()
+        "automation" -> PhoneMessages.`panelTitleAutomation`()
+        "knowledge" -> PhoneMessages.`panelTitleKnowledge`()
+        "now" -> PhoneMessages.`panelTitleTasks`()
+        "batches-panel" -> PhoneMessages.`panelTitleBatches`()
+        else -> null
+    }
     const val openCardsMax = 50
     const val defaultCardWidth = "wide"
     const val defaultCardHeight = "content"

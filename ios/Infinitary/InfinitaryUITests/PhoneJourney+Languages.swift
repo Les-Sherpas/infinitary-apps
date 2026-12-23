@@ -10,12 +10,12 @@ extension PhoneJourney {
     /// INF-5005, the captain's answer to its review ("Translate the move card"): a move card the home saved in English
     /// reads its title, body and both buttons in the phone's language, live and after it was answered.
     /// INF-16933's goal: a panel's own words, and those of the cards its code draws, read in the phone's language, as
-    /// card bodies do.
+    /// card bodies do. INF-16922's goal: the app's own panel is named by its title in the phone's language.
     /// Data: the disposable home's join note, a move card its real projects wrote, a batched project whose change waits
-    /// in line, which opens the app's own Batches panel (`panel-batches-seed`), the catalog's words for that panel, the
+    /// in line, which opens the app's own Batches panel (`panel-batches-seed`), the catalog's title and words for that panel, the
     /// phone's own catalog words and iOS's own language names.
     /// Completion: each language's views pictured, the move card's title, opening sentence and buttons in that
-    /// language's words as the home words them, live and, answered, opened again, the Batches panel's Start now and
+    /// language's words as the home words them, live and, answered, opened again, the Batches panel's title, its Start now and
     /// Pause and the Change column of the card its Show button puts up in that language's catalog words, the row naming that language, Arabic's back arrow at the right,
     /// every word on Appearance marked under Apple's surrounding pseudo-language and inside the screen when doubled,
     /// and the row's keys (down from Theme, then Return) bringing iOS Settings forward.
@@ -159,6 +159,7 @@ extension PhoneJourney {
             return (what: what, expected: expected, shown: panel.buttons[expected].waitForPresence(timeout: 10))
         }
         let panelWords = panel.buttons.allElementsBoundByIndex.map(\.label)
+        let title = header.label
         if tag == "ar" { try await appearances("language-ar-panels", showing: header) } else { picture("language-\(tag)-panels") }
         tapOnPhone(app.buttons["panel-button-batches-panel-open"], repeatDiscarded: false)
         let card = app.otherElements["panel-card-batches-panel-details"]
@@ -171,6 +172,7 @@ extension PhoneJourney {
         picture("language-\(tag)-batches-card")
         tapOnPhone(app.buttons["panel-card-hide"], repeatDiscarded: false)
         XCTAssertTrue(card.waitForAbsence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(title, try XCTUnwrap(words["title"]).uppercased(), "The Batches panel's title in \(tag)")
         for control in controls {
             XCTAssertTrue(control.shown, "The Batches panel's \(control.what) in \(tag) is \(control.expected); its buttons read \(panelWords)")
         }

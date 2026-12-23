@@ -665,6 +665,17 @@ public enum PhonePanelWords {
     public static let retry = PhoneMessages.`panelRetry`()
     public static let unresponsive = PhoneMessages.`panelUnresponsiveLine`()
     public static func couldNotOpen(_ failure: String) -> String { PhoneMessages.`panelCouldNotOpen`(failure: failure) }
+    /// One of the app's own panels' titles in the phone's language, by the panel's id; nil for any other id.
+    public static func appTitle(_ id: String) -> String? {
+        switch id {
+        case "activity": PhoneMessages.`panelTitleActivity`()
+        case "automation": PhoneMessages.`panelTitleAutomation`()
+        case "knowledge": PhoneMessages.`panelTitleKnowledge`()
+        case "now": PhoneMessages.`panelTitleTasks`()
+        case "batches-panel": PhoneMessages.`panelTitleBatches`()
+        default: nil
+        }
+    }
     public static let openCardsMax = 50
     public static let defaultCardWidth = "wide"
     public static let defaultCardHeight = "content"

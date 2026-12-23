@@ -151,7 +151,7 @@ import SwiftUI
                     "mount": .string(mount),
                     "language": .string(PhoneWords.language),
                     "panel": .object([
-                        "id": .string(panel.id), "source": .string(panel.filesSource), "title": .string(panel.title),
+                        "id": .string(panel.id), "source": .string(panel.filesSource), "title": .string(panel.shownTitle),
                         "size": .string(panel.size), "reads": .array(panel.reads.map(PhoneJSON.string)),
                         "sql": .array(panel.sql.map(PhoneJSON.string)), "moves": .bool(panel.moves),
                         "server": .bool(panel.server != nil), "decides": .bool(panel.ownPresence),

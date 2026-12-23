@@ -41,6 +41,7 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
     public let source: String
     /// An added plugin's name, or a project panel's project's, the header's owner word; nil for the captain's own.
     public let by: String?
+    /// The title the computer serves, its manifest's English for one of the app's own; the phone shows `shownTitle`.
     public let title: String
     public let placement: Placement
     public let order: Int
@@ -82,6 +83,9 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
     public var filesSource: String { isApp ? PhoneAppPanelList.source : source == "installed" ? "installed" : "yours" }
     /// The header's owner word: an added plugin's name; none for the captain's own or the app's own, as on the desktop.
     public var owner: String? { isApp ? nil : by }
+    /// Its title as the phone names it: one of the app's own in the phone's language, as the desktop words it
+    /// (`PhonePanelWords.appTitle`), or the computer's English for one this phone has no words for; any other as served.
+    public var shownTitle: String { isApp ? PhonePanelWords.appTitle(id) ?? title : title }
     /// What the status mark by its name says, most urgent first, as the desktop's `panelStatusSections` orders it.
     public var statusSections: [PhonePanelStatus] {
         var sections: [PhonePanelStatus] = []

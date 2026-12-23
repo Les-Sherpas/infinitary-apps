@@ -178,7 +178,7 @@ class PanelPage(
                     "language" to JsonPrimitive(view?.context?.getString(R.string.catalog_language) ?: return@launch),
                     "site" to JsonPrimitive(SITE),
                     "panel" to PhoneJson.obj(
-                        "id" to JsonPrimitive(panel.id), "source" to JsonPrimitive(panel.filesSource), "title" to JsonPrimitive(panel.title),
+                        "id" to JsonPrimitive(panel.id), "source" to JsonPrimitive(panel.filesSource), "title" to JsonPrimitive(panel.shownTitle),
                         "size" to JsonPrimitive(panel.size), "reads" to JsonArray(panel.reads.map(::JsonPrimitive)),
                         "sql" to JsonArray(panel.sql.map(::JsonPrimitive)), "moves" to JsonPrimitive(panel.moves),
                         "server" to JsonPrimitive(panel.server != null), "decides" to JsonPrimitive(panel.ownPresence),
