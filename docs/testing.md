@@ -1686,6 +1686,15 @@ A named-part retry is a diagnostic, never the change's proof, and its named part
 Once the repair is final and the branch's own check passes, the whole affected selection runs once at that final version, as "What a task branch requests" says, with its repeat rounds for edited test code.
 A failure there is retried the same way, and the whole affected selection then runs once more at the version that holds the repair.
 
+On a `tmp/` branch, `phone.yml` and `android.yml` refuse a repeat whole request after a failure (fix 4 of the Dec 22 daily velocity review, the captain's pick "Repo rule: phone requests refuse a repeat whole request after a failure": one diagnostic branch sent the whole affected selection five times after its first failure, 283 phone Mac minutes, while other requests waited 213 job minutes).
+`run-name` titles a request of no named parts `phone · affected request` or `phone · whole request`, and `android · affected request` or `android · whole request` when it runs the journeys; other runs keep the workflow's name.
+For such a request on a `tmp/` branch, the `request` job's `repeat-guard` step (`scripts/phone-repeat-request.ts`) reads the branch's earlier runs under those titles, newest first, passing over cancelled runs and runs that failed only in a request job, such as an earlier refusal.
+When the run it stops at failed, the step fails before the chooser, naming that run, up to four of its failed jobs, the one-part form with `parts` (and `device` on the phone), and the run's `rerun-failed-jobs` request; when it passed, or none is found, the request runs.
+An unread record refuses nothing and leaves a warning.
+On the phone the refusal comes before a phone Mac is taken; on Android it stops the emulator journeys, while the `checks` job and the release bundle's launch, which do not wait on `request`, still run.
+A task's own branch is never refused, since its whole selection runs once at the final version and again after a repair there.
+`tests/phone-repeat-request.test.ts` holds the titles, the step's conditions and the refusal against that branch's runs.
+
 ## Journeys on the pull request
 
 A pushed branch's check calls `journeys.yml` with the journeys its change lists, beside its other jobs ("What a task branch requests"); that run is an edited journey's three rounds and its Mac round.
