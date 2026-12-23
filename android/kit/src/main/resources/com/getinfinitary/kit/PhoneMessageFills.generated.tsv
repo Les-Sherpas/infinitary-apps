@@ -4248,10 +4248,13 @@ placeAs	user
 placeDirectedAwayWait	computer,direction	
 placeDirectedChose	computer,direction	
 placeDirectedHoldWait	computer,direction	
+placeDirectedHoldWaitHere	direction	
 placeDirectedRoomWait	computer,direction	
+placeDirectedRoomWaitHere	direction	
 placeHeldRoomWait		
 placeHere		
 placeHoldWait	computer	
+placeHoldWaitHere		
 placeHoursMoveAsked	direction,from,to	
 placeHoursMoveAskedPlain	from,to	
 placeHoursMoved	direction,from,to	
@@ -4266,6 +4269,7 @@ placeOnOther
 placeOther		
 placePickedAwayWait	computer	
 placePickedRoomWait	computer	
+placePickedRoomWaitHere		
 placePremiumModelWait	model	
 placeRunningAs	user	
 placeSignInWait	provider	
