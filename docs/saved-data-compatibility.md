@@ -1483,4 +1483,11 @@ A migration adds `said_json` to `card_messages`, null on every existing line, wh
 A revision's host line saves its English in `text` and the fact it was worded from in `said_json`, so the window words it in its own language when it shows it.
 No published view reads the column; an older build refuses the profile, because its migration history names a migration it does not know ("Before services start"), and undoing the migration drops the column.
 A desktop or phone connected to this home that does not list `thread-line-said` gets the line worded in the home's language, as it was saved before (`threadLinesFor`).
+
+## The record's word index
+
+A migration adds the tasks tool's word index to the record (`docs/task-record.md`, "Searching the record by its words"): four tables, `task_search_parts`, the FTS5 table `task_search` with its shadow tables, `task_search_queue` and `task_search_fill`, and nineteen triggers on the record's own tables that queue each changed row; `TaskSearchIndex` is their only writer.
+A record with no tasks starts filled; any other fills in steps after the start, and a task not yet filled is found only by its title and goal.
+Nothing else in the record changes, so undoing the migration drops the four tables and the triggers, and the next start of a build that has them fills the index again.
+An older build's migration history guard refuses the record, as it does after every migration ("Before services start").
 The format revision stays at 1.

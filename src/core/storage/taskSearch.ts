@@ -1,4 +1,5 @@
 import { foldForSearch } from "@shared/searchText";
+import Database from "better-sqlite3";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
 import {
@@ -109,6 +110,24 @@ export function rankTasks(
   );
 }
 
+let lastWordFailure: string | undefined;
+
+/**
+ * A read of the word tier, or `fallback` when it fails: the search still
+ * answers today's key, title and goal finds. A failure is logged once until
+ * a different one comes.
+ */
+export function wordTier<T>(read: () => T, fallback: T): T {
+  try {
+    return read();
+  } catch (caught) {
+    const line = `[tasks] the word search failed, so it answers title and goal finds alone: ${String(caught)}`;
+    if (line !== lastWordFailure) console.warn(line);
+    lastWordFailure = line;
+    return fallback;
+  }
+}
+
 /** Whitespace as one space, and a cut longer than the snippet's room ended short. */
 function snippetAround(words: string, at: number): string {
   const start = Math.max(0, at - SNIPPET_LEAD);
@@ -131,41 +150,43 @@ function snippetAround(words: string, at: number): string {
     : cut;
 }
 
-const snippetTables = new WeakSet<AppDatabase>();
+let snippetDb: AppDatabase | undefined;
 
 /**
  * Where in `words` the search's words first match, as FTS5's own tokenizer
- * reads them: the words go through the same rules into a table of the
- * connection's own temporary schema, which a read-only connection may write,
- * and `highlight` marks the matches. The index keeps no copy of the words, so
- * its own `snippet()` has none to cut from.
+ * reads them: the words go through the same rules into a table of a private
+ * in-memory database, and `highlight` marks the matches. The index keeps no
+ * copy of the words, so its own `snippet()` has none to cut from. The record
+ * process opens the record with `query_only`, which refuses even writes to
+ * its temporary schema, so the table cannot live on the record's connection.
  */
-function firstMatch(db: AppDatabase, words: string, typed: string): number {
+function firstMatch(words: string, typed: string): number {
   const phrases = searchPhrases(typed);
   if (phrases.length === 0) return 0;
-  if (!snippetTables.has(db)) {
-    db.exec(
+  if (!snippetDb) {
+    snippetDb = new Database(":memory:");
+    snippetDb.exec(
       // i18n-exempt: SQL, never shown to a person
-      `CREATE VIRTUAL TABLE IF NOT EXISTS temp.task_search_snippet USING fts5 (words, tokenize = "${TASK_SEARCH_TOKENIZER}")`,
+      `CREATE VIRTUAL TABLE task_search_snippet USING fts5 (words, tokenize = "${TASK_SEARCH_TOKENIZER}")`,
     );
-    snippetTables.add(db);
   }
+  const db = snippetDb;
   const rewritten = rewriteWords(words, true);
   try {
     // i18n-exempt: SQL, never shown to a person
-    prepared(db, "INSERT INTO temp.task_search_snippet (rowid, words) VALUES (1, ?)").run(
+    prepared(db, "INSERT INTO task_search_snippet (rowid, words) VALUES (1, ?)").run(
       rewritten.text,
     );
     const row = prepared(
       db,
       // i18n-exempt: SQL, never shown to a person
-      "SELECT highlight(task_search_snippet, 0, char(1), char(2)) AS marked FROM temp.task_search_snippet WHERE task_search_snippet MATCH ?",
+      "SELECT highlight(task_search_snippet, 0, char(1), char(2)) AS marked FROM task_search_snippet WHERE task_search_snippet MATCH ?",
     ).get(phrases.join(" OR ")) as { marked: string } | undefined;
     const at = row?.marked.indexOf("\u0001") ?? -1;
     return at < 0 ? 0 : (rewritten.origin[at] ?? 0);
   } finally {
     // i18n-exempt: SQL, never shown to a person
-    prepared(db, "DELETE FROM temp.task_search_snippet").run();
+    prepared(db, "DELETE FROM task_search_snippet").run();
   }
 }
 
@@ -188,7 +209,7 @@ export function wordMatch(
     ...(ref ? { ref } : {}),
     ...(ranked.source === "title"
       ? {}
-      : { snippet: snippetAround(part.words, firstMatch(db, part.words, typed)) }),
+      : { snippet: snippetAround(part.words, firstMatch(part.words, typed)) }),
     ...(part.marked ? { marked: true as const } : {}),
   };
 }

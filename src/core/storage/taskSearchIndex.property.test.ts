@@ -1,6 +1,6 @@
 import type { Card, CardAnswer } from "@shared/cards";
 import { foldForSearch } from "@shared/searchText";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
 import { CardService } from "../orchestrator/cardService";
@@ -9,7 +9,7 @@ import { exportTaskRecords, parseTaskExport } from "../tasks/taskExport";
 import { TaskService } from "../tasks/taskService";
 import { CardStore } from "./cardStore";
 import type { AppDatabase } from "./db";
-import type { TaskSearchIndex } from "./taskSearchIndex";
+import { TASK_SEARCH_REFILL_SHARE, type TaskSearchIndex } from "./taskSearchIndex";
 import { selectTasks } from "./taskSelection";
 
 /**
@@ -21,7 +21,12 @@ import { selectTasks } from "./taskSelection";
  *    rebuilt from the record.
  * 2. A search answers every task today's title and goal substring search
  *    answers, in today's order, before any other.
- * 4. The same record and words always give the same order.
+ * 4. The same index and words give the same order on every search, and
+ *    tasks whose best parts score the same go newer first, then by key,
+ *    never by where their rows sit. A rebuild may rank otherwise: FTS5 never
+ *    lowers the totals bm25 reads, so the index fills again from nothing once
+ *    the rows it wrote pass the rows it holds by TASK_SEARCH_REFILL_SHARE
+ *    (the captain's choice on INF-16749's review).
  *
  * Rule 3, what a search may serve, is in taskSearch.integration.test.ts.
  */
@@ -58,10 +63,13 @@ function sentence(rng: () => number, length = 3 + Math.floor(rng() * 8)): string
   return Array.from({ length }, () => pick(rng, WORDS)).join(" ");
 }
 
-function world() {
+function world(options: { sameMoment?: boolean } = {}) {
   const db = freshDatabase();
   let at = Date.parse("2026-12-01T16:00:00.000Z");
-  const now = () => (at += 1_000);
+  const now = () => {
+    if (!options.sameMoment) at += 1_000;
+    return at;
+  };
   const tasks = new TaskService({ db, strict: true, now });
   const cardStore = new CardStore(db);
   const cards = new CardService({
@@ -79,7 +87,21 @@ function world() {
   });
   const index = tasks.searchIndex as TaskSearchIndex;
   let serial = 0;
-  return { db, tasks, cardStore, cards, index, serial: () => serial++, erased: false };
+  return {
+    db,
+    tasks,
+    cardStore,
+    cards,
+    index,
+    serial: () => serial++,
+    erased: false,
+    /** Each card as first raised, so a choice can come from an earlier offer than the newest. */
+    firstOffers: new Map<string, Card>(),
+    /** Cards a captain's message waits on, which their author may not raise again. */
+    replyWaiting: new Set<string>(),
+    /** What the generated writes reached, so a test can show it reached them. */
+    reached: { revisions: 0 },
+  };
 }
 
 type World = ReturnType<typeof world>;
@@ -106,6 +128,27 @@ function indexContents(db: AppDatabase): string[] {
     ...rows.map((row) => `${row.task_id}|${row.source}|${row.ref}|${row.terms ?? ""}`).sort(),
     `orphans:${orphans.n}`,
   ];
+}
+
+/**
+ * The row count and token total bm25 ranks by, read from FTS5's averages
+ * record (rowid 1 of its data table): a varint row count, then a varint
+ * token total for the one column.
+ */
+function rankTotals(db: AppDatabase): number[] {
+  const row = db.prepare("SELECT block FROM task_search_data WHERE id = 1").get() as
+    | { block: Buffer }
+    | undefined;
+  const values: number[] = [];
+  let value = 0;
+  for (const byte of row?.block ?? []) {
+    value = value * 128 + (byte & 0x7f);
+    if (byte < 0x80) {
+      values.push(value);
+      value = 0;
+    }
+  }
+  return values;
 }
 
 const ANSWER = (rng: () => number): CardAnswer[] => [
@@ -149,8 +192,13 @@ function write(w: World, rng: () => number, ids: string[]): void {
     // A card with actions needs an open task (CardEmits.upsertEmitted).
     const record = w.tasks.get(id);
     if (!record || TaskService.isClosed(record)) return;
-    // Each raise is a new question: a card answered or with a reply waiting is never raised again.
-    const cardId = `question-${w.serial()}`;
+    // A revision raises an open card again under its id; an answered card or
+    // one with a captain's reply waiting is never raised again.
+    const revised = w.cardStore
+      .listOpen()
+      .find((open) => open.taskId === id && !w.replyWaiting.has(open.id) && rng() < 0.5);
+    const cardId = revised ? revised.id.slice(`card-${id}-`.length) : `question-${w.serial()}`;
+    if (revised) w.reached.revisions++;
     w.cards.emitCrewmateCard(
       id,
       {
@@ -165,13 +213,20 @@ function write(w: World, rng: () => number, ids: string[]): void {
       "Card",
       "GPT-6 Sol",
     );
+    const raised = w.cardStore.listOpen().find((open) => open.id === `card-${id}-${cardId}`);
+    if (raised && !w.firstOffers.has(raised.id)) w.firstOffers.set(raised.id, raised as Card);
   } else if (choice < 0.56) {
     const open = w.cardStore.listOpen().filter((card) => card.taskId === id);
     const card = open[0];
-    if (card) w.cards.resolve(card as Card, "yes", "yes", ANSWER(rng));
+    // A choice from the card as first raised closes on that earlier offer's body.
+    const earlier = card ? w.firstOffers.get(card.id) : undefined;
+    if (card)
+      w.cards.resolve(earlier && rng() < 0.5 ? earlier : (card as Card), "yes", "yes", ANSWER(rng));
   } else if (choice < 0.68) {
     const card = w.cardStore.listOpen().find((open) => open.taskId === id);
-    if (card) w.cards.addMessage(card.id, rng() < 0.5 ? "captain" : "crewmate", sentence(rng, 8));
+    const by = rng() < 0.5 ? "captain" : "crewmate";
+    if (card) w.cards.addMessage(card.id, by, sentence(rng, 8));
+    if (card && by === "captain") w.replyWaiting.add(card.id);
   } else if (choice < 0.78) {
     const askId = `ask-${w.serial()}`;
     w.tasks.capture.openAsk({ id: askId, text: sentence(rng, 9) });
@@ -193,6 +248,8 @@ function write(w: World, rng: () => number, ids: string[]): void {
 describe("the record's word index (INF-8383 part 1)", () => {
   it("equals one rebuilt from the record after any sequence of real writes", () => {
     const rng = mulberry32(SEED);
+    let revisions = 0;
+    let closings = 0;
     for (let round = 0; round < 40; round++) {
       const w = world();
       const ids: string[] = [];
@@ -206,7 +263,61 @@ describe("the record's word index (INF-8383 part 1)", () => {
       const kept = indexContents(w.db);
       w.index.rebuild();
       expect(kept, `round ${round}`).toEqual(indexContents(w.db));
+      revisions += w.reached.revisions;
+      closings += kept.filter((row) => row.includes("|closing|")).length;
     }
+    // The writes revised open cards and closed some on an earlier offer than the newest.
+    expect(revisions).toBeGreaterThan(0);
+    expect(closings).toBeGreaterThan(0);
+  });
+
+  it("keeps FTS5's row count within the refill share of the rows it holds, filling again past it", () => {
+    const rng = mulberry32(SEED + 5);
+    let refills = 0;
+    for (let round = 0; round < 15; round++) {
+      const w = world();
+      const ids: string[] = [];
+      const empty = vi.spyOn(w.index, "empty");
+      for (let step = 0; step < 60; step++) {
+        write(w, rng, ids);
+        if (rng() < 0.3) w.index.step();
+      }
+      w.index.catchUpAll();
+      refills += empty.mock.calls.length;
+      const [rows = 0] = rankTotals(w.db);
+      const { held } = w.db.prepare("SELECT COUNT(*) AS held FROM task_search_parts").get() as {
+        held: number;
+      };
+      expect(rows, `round ${round}`).toBeGreaterThanOrEqual(held);
+      expect(rows, `round ${round}`).toBeLessThanOrEqual(held * (1 + TASK_SEARCH_REFILL_SHARE));
+    }
+    // Some rounds rewrote enough parts to pass the share and fill again.
+    expect(refills).toBeGreaterThan(0);
+  });
+
+  it("empties in the purge's own write, before any catch-up", () => {
+    const rng = mulberry32(SEED + 6);
+    const w = world();
+    const ids: string[] = [];
+    for (let step = 0; step < 40; step++) write(w, rng, ids);
+    w.index.catchUpAll();
+    w.tasks.archive.purge();
+    const left = w.db
+      .prepare(
+        "SELECT (SELECT COUNT(*) FROM task_search_parts) AS parts, (SELECT COUNT(*) FROM task_search_queue) AS queued",
+      )
+      .get();
+    expect(left).toEqual({ parts: 0, queued: 0 });
+    expect(rankTotals(w.db)[0] ?? 0).toBe(0);
+  });
+
+  it("answers today's title and goal finds when the word index cannot be read", () => {
+    const w = world();
+    seedTask(w.tasks, { id: "a", title: "Repair the held batch", status: "idle" });
+    w.index.catchUpAll();
+    w.db.exec("DROP TABLE task_search");
+    w.tasks.updateFields("a", { goal: "Find why the batch held" }, "captain");
+    expect(w.tasks.select({ text: "held", limit: 30, skip: 0 }).ids).toEqual(["a"]);
   });
 
   it("holds every task once a first start's fill has run in steps beside writes", () => {
@@ -216,9 +327,7 @@ describe("the record's word index (INF-8383 part 1)", () => {
       const ids: string[] = [];
       for (let step = 0; step < 30; step++) write(w, rng, ids);
       // A record from before the index: everything to fill, nothing queued.
-      w.db.exec(
-        "DELETE FROM task_search; DELETE FROM task_search_parts; DELETE FROM task_search_queue; UPDATE task_search_fill SET after_rowid = 0",
-      );
+      w.index.empty();
       while (w.index.fillStep(1 + Math.floor(rng() * 3))) {
         if (rng() < 0.5) write(w, rng, ids);
         if (rng() < 0.5) w.index.catchUp();
@@ -305,7 +414,7 @@ describe("the ranked order of a text search (INF-8383 part 1)", () => {
     expect(searchOrder(w, b.key.toLowerCase())[0]).toBe("b");
   });
 
-  it("gives the same order for the same record and words, whatever order the index was written in", () => {
+  it("gives the same order for the same index and words on every search", () => {
     const rng = mulberry32(SEED + 3);
     for (let round = 0; round < 20; round++) {
       const w = world();
@@ -314,13 +423,36 @@ describe("the ranked order of a text search (INF-8383 part 1)", () => {
       w.index.catchUpAll();
       const texts = Array.from({ length: 8 }, () => sentence(rng, 1 + Math.floor(rng() * 3)));
       const first = texts.map((text) => searchOrder(w, text));
-      expect(texts.map((text) => searchOrder(w, text))).toEqual(first);
-      // A rebuild writes every part again under other row ids, task by task.
-      w.index.rebuild();
       expect(
-        texts.map((text) => searchOrder(w, text)),
+        [...texts].reverse().map((text) => searchOrder(w, text)),
         `round ${round}`,
-      ).toEqual(first);
+      ).toEqual([...first].reverse());
+    }
+  });
+
+  it("ranks tasks whose best parts score the same newer first, then by key, never by where their rows sit", () => {
+    const rng = mulberry32(SEED + 4);
+    for (let round = 0; round < 20; round++) {
+      // Half the rounds make every task at one moment, so only the key tells them apart.
+      const w = world({ sameMoment: round % 2 === 0 });
+      const made = Array.from({ length: 3 + Math.floor(rng() * 4) }, (_, at) => {
+        const id = `${pick(rng, ["held", "export", "ranking", "intake"])}-${w.serial()}`;
+        const record = seedTask(w.tasks, { id, title: `Item ${at}`, status: "idle" });
+        return { id, key: record.key, createdAt: record.createdAt };
+      });
+      // The same report on each, recorded in a shuffled order, so the index's
+      // rows sit in neither the tasks' nor their keys' order.
+      const shuffled = [...made].sort(() => rng() - 0.5);
+      for (const task of shuffled)
+        w.tasks.turns.recordReport(task.id, {
+          text: "Moved the export to columnar parquet files",
+          summary: "Export moved",
+        });
+      w.index.catchUpAll();
+      const expected = [...made]
+        .sort((a, b) => b.createdAt - a.createdAt || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+        .map((task) => task.id);
+      expect(searchOrder(w, "columnar parquet"), `round ${round}`).toEqual(expected);
     }
   });
 });

@@ -546,13 +546,13 @@ export class TaskService {
   }
 
   select(input: TaskSelectionInput) {
-    if (input.text?.trim()) this.searchIndex?.catchUp();
+    if (input.text?.trim()) this.searchIndex?.catchUpForSearch();
     return selectTasks(this.options.db, input);
   }
 
   /** Where a later page of a kept text search's rows matched. */
   matches(input: { ids: string[]; text: string }) {
-    this.searchIndex?.catchUp();
+    this.searchIndex?.catchUpForSearch();
     return matchTasks(this.options.db, input);
   }
 

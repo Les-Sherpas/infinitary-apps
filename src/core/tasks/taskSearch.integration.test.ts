@@ -155,6 +155,51 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     }
   });
 
+  it("pages a search with next in the kept order, each later row naming where it matched", async () => {
+    // The plan: "next pages the kept order". Three tasks hold the word in a
+    // title and nine only in a report, read three rows a page.
+    const w = world();
+    try {
+      for (let index = 0; index < 3; index++)
+        seedTask(w.tasks, {
+          id: `title-${index}`,
+          title: `Parquet export ${index}`,
+          status: "running",
+        });
+      for (let index = 0; index < 9; index++) {
+        const id = `report-${index}`;
+        seedTask(w.tasks, { id, title: `Archive step ${index}`, status: "running" });
+        w.tasks.turns.recordReport(id, {
+          text: `Step ${index} wrote ${"the record ".repeat(index)}as parquet files`,
+          summary: "Step done",
+        });
+      }
+      const keyOf = new Map(w.tasks.list().map((record) => [record.id, record.key]));
+      const order = (
+        w.tasks.select({ text: "parquet", limit: 100, skip: 0, snapshot: true }).order ?? []
+      ).map((id) => keyOf.get(id));
+      expect(order).toHaveLength(12);
+
+      const rows: ListedRow[] = [];
+      let text = (await w.tool.run({ text: "parquet", limit: 3 })).text;
+      for (;;) {
+        rows.push(...rowsOf(text));
+        const next = /More: read with next "([^"]*)"/.exec(text)?.[1];
+        if (!next) break;
+        text = (await w.tool.run({ next })).text;
+      }
+      expect(rows.map((row) => row.key)).toEqual(order);
+      expect(rows.slice(0, 3).map((row) => row.match?.in)).toEqual(["title", "title", "title"]);
+      for (const row of rows.slice(3)) {
+        expect(row.match?.in, row.key).toBe("report");
+        expect(row.match?.ref, row.key).toBeTruthy();
+        expect(row.match?.snippet?.toLowerCase(), row.key).toContain("parquet");
+      }
+    } finally {
+      w.db.close();
+    }
+  });
+
   it("serves only words a by-key read of the same task serves, and keeps a reader's words fenced", async () => {
     // Rule 3: generated records written through the real writers; every
     // snippet a search answers must be found in what the task's by-key read

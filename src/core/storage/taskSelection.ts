@@ -3,7 +3,14 @@ import { taskStatusSchema } from "@shared/tasks";
 import type { TaskQueryInput } from "../tasks/taskQuery";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
-import { rankTasks, substringMatch, type TaskMatch, typedKey, wordMatch } from "./taskSearch";
+import {
+  rankTasks,
+  substringMatch,
+  type TaskMatch,
+  typedKey,
+  wordMatch,
+  wordTier,
+} from "./taskSearch";
 
 /**
  * The compact selection for `tasks`; bodies are loaded only for its page.
@@ -150,7 +157,7 @@ export function selectTasks(db: AppDatabase, input: TaskSelectionInput): TaskSel
   const key = typedKey(db, needle, filter);
   const today = matches.map((row) => row.id).filter((id) => id !== key);
   const first = key ? [key, ...today] : today;
-  const ranked = rankTasks(db, needle, filter, new Set(first));
+  const ranked = wordTier(() => rankTasks(db, needle, filter, new Set(first)), []);
   const order = [...first, ...ranked.map((task) => task.id)];
   const length = Math.min(input.limit, Math.max(TASK_SEARCH_MIN_ROWS, first.length - input.skip));
   const ids = order.slice(input.skip, input.skip + length);
@@ -163,7 +170,7 @@ export function selectTasks(db: AppDatabase, input: TaskSelectionInput): TaskSel
       id === key
         ? ({ in: "key" } as const)
         : word
-          ? wordMatch(db, word, needle)
+          ? wordTier(() => wordMatch(db, word, needle), undefined)
           : substringMatch(db, id, folded);
     if (match) found[id] = match;
   }
@@ -197,11 +204,14 @@ export function matchTasks(
   const folded = foldForSearch(needle);
   const rest = new Set(input.ids.filter((id) => id !== key));
   if (key) found[key] = { in: "key" };
-  const ranked = new Map(rankTasks(db, needle, wanted, new Set()).map((task) => [task.id, task]));
+  const ranked = new Map(
+    wordTier(() => rankTasks(db, needle, wanted, new Set()), []).map((task) => [task.id, task]),
+  );
   for (const id of rest) {
     const word = ranked.get(id);
     const match =
-      substringMatch(db, id, folded) ?? (word ? wordMatch(db, word, needle) : undefined);
+      substringMatch(db, id, folded) ??
+      (word ? wordTier(() => wordMatch(db, word, needle), undefined) : undefined);
     if (match) found[id] = match;
   }
   return found;

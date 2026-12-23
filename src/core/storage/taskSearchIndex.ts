@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
 import {
@@ -99,9 +100,10 @@ function createTriggers(db: AppDatabase): void {
 /**
  * The task search index (docs/task-record.md, "Searching the record by its
  * words"): one FTS5 row per part, index-only, so SQLite keeps no copy of the
- * words; `task_search_parts` names each row's task, source and reference, the
- * queue holds what changed since the index last caught up, and the fill row
- * is the first start's place in the record (null once every task is in).
+ * words; `task_search_parts` names each row's task, source and reference and
+ * a digest of its words, the queue holds what changed since the index last
+ * caught up, and the fill row holds the fill's place in the record (null once
+ * every task is in) and the rows written since the index was last emptied.
  * Additive: dropping the four tables and the triggers reverses it.
  */
 export function addTaskSearchIndex(db: AppDatabase): void {
@@ -112,6 +114,7 @@ export function addTaskSearchIndex(db: AppDatabase): void {
       task_id TEXT NOT NULL,
       source TEXT NOT NULL,
       ref TEXT NOT NULL,
+      digest TEXT NOT NULL,
       UNIQUE (source, ref)
     );
     CREATE INDEX task_search_parts_task ON task_search_parts (task_id);
@@ -123,7 +126,12 @@ export function addTaskSearchIndex(db: AppDatabase): void {
       ref TEXT NOT NULL,
       PRIMARY KEY (kind, ref)
     ) WITHOUT ROWID;
-    CREATE TABLE task_search_fill (id INTEGER PRIMARY KEY CHECK (id = 1), after_rowid INTEGER);
+    CREATE TABLE task_search_fill (
+      id INTEGER PRIMARY KEY CHECK (id = 1),
+      after_rowid INTEGER,
+      written INTEGER NOT NULL DEFAULT 0,
+      live INTEGER NOT NULL DEFAULT 0
+    );
     INSERT INTO task_search_fill (id, after_rowid)
       VALUES (1, CASE WHEN EXISTS (SELECT 1 FROM tasks) THEN 0 END);
   `);
@@ -144,16 +152,28 @@ export function hasTaskSearchIndex(db: AppDatabase): boolean {
 export const TASK_SEARCH_FILL_TASKS = 25;
 /** Queued changes one catch-up step reads. */
 export const TASK_SEARCH_DRAIN_ROWS = 200;
+/**
+ * How far the rows written since the index was emptied may pass the rows it
+ * holds, as a share of those, before it fills again from nothing. FTS5 keeps
+ * every deleted row in the row and word totals bm25 ranks by, so the ranking
+ * drifts from a fresh build's as parts are rewritten; a refill resets them.
+ */
+export const TASK_SEARCH_REFILL_SHARE = 0.5;
 
 type QueueRow = { kind: "task" | "event" | "card" | "ask" | "reply"; ref: string };
 
 /**
  * The one writer of the task search index. A search catches it up before it
- * reads (`catchUp`), and the core runs `step` on separate turns of the main
- * process until nothing is left, so each step's work stays small.
+ * reads (`catchUpForSearch`), and the core runs `step` on separate turns of
+ * the main process until nothing is left, so each step's work stays small.
  */
 export class TaskSearchIndex {
-  constructor(private readonly db: AppDatabase) {
+  private lastFailure: string | undefined;
+
+  constructor(
+    private readonly db: AppDatabase,
+    private readonly warn: (line: string) => void = console.warn,
+  ) {
     this.ensureTriggers();
   }
 
@@ -176,21 +196,22 @@ export class TaskSearchIndex {
     if (Object.keys(TRIGGERS).every((name) => names.has(name))) return;
     this.db.transaction(() => {
       createTriggers(this.db);
-      this.clear();
+      this.empty();
     })();
   }
 
-  private clear(): void {
+  /**
+   * Empty the index and queue, to fill again from the record's first task.
+   * FTS5's 'delete-all' drops its segments and resets the row and word totals
+   * bm25 reads, which a DELETE of its rows leaves as they were. The purge
+   * calls this inside its own write, so purged words go with the record.
+   */
+  empty(): void {
     // i18n-exempt: SQL, never shown to a person
-    this.db.exec(`DELETE FROM task_search; DELETE FROM task_search_parts; DELETE FROM task_search_queue;
-      UPDATE task_search_fill SET after_rowid = 0 WHERE id = 1;`);
-  }
-
-  /** Whether any queued change or any unfilled task is left. */
-  pending(): boolean {
-    // i18n-exempt: SQL, never shown to a person
-    const queued = prepared(this.db, "SELECT 1 FROM task_search_queue LIMIT 1").get();
-    return queued !== undefined || this.fillCursor() !== null;
+    this.db.exec(`INSERT INTO task_search (task_search) VALUES ('delete-all');
+      DELETE FROM task_search_parts; DELETE FROM task_search_queue;
+      UPDATE task_search_fill SET written = 0, live = 0,
+        after_rowid = CASE WHEN EXISTS (SELECT 1 FROM tasks) THEN 0 END WHERE id = 1;`);
   }
 
   /** Whether every task has been filled in once. */
@@ -207,8 +228,8 @@ export class TaskSearchIndex {
   }
 
   /**
-   * Catch up with at most `limit` queued changes, oldest kinds first, in one
-   * transaction; answers whether more are queued.
+   * Catch up with at most `limit` queued changes, in the queue's (kind, ref)
+   * order, in one transaction; answers whether more are queued.
    */
   catchUp(limit = TASK_SEARCH_DRAIN_ROWS): boolean {
     return this.db.transaction(() => {
@@ -246,10 +267,42 @@ export class TaskSearchIndex {
     })();
   }
 
-  /** One step of background work: queued changes first, then the fill. */
+  /**
+   * A search's catch-up: a failure is logged, once until a catch-up passes,
+   * and the search goes on with the index as it stands.
+   */
+  catchUpForSearch(): void {
+    try {
+      this.catchUp();
+      this.lastFailure = undefined;
+    } catch (caught) {
+      this.failed(caught);
+    }
+  }
+
+  /** Log a failure unless it is the one logged last. */
+  failed(caught: unknown, log: (line: string) => void = this.warn): void {
+    const line = `[tasks] the word index did not catch up: ${String(caught)}`;
+    if (line !== this.lastFailure) log(line);
+    this.lastFailure = line;
+  }
+
+  /** One step of background work: queued changes first, then the fill, then a refill once drifted. */
   step(): boolean {
-    if (this.catchUp()) return true;
-    return this.fillStep();
+    const more = this.catchUp() || this.fillStep() || this.refillIfDrifted();
+    this.lastFailure = undefined;
+    return more;
+  }
+
+  private refillIfDrifted(): boolean {
+    // i18n-exempt: SQL, never shown to a person
+    const row = prepared(
+      this.db,
+      "SELECT written, live FROM task_search_fill WHERE id = 1",
+    ).get() as { written: number; live: number } | undefined;
+    if (!row || row.written <= row.live * (1 + TASK_SEARCH_REFILL_SHARE)) return false;
+    this.db.transaction(() => this.empty())();
+    return this.fillCursor() !== null;
   }
 
   /** Everything at once: for tests and a rebuild's comparison, never the main process at start. */
@@ -260,7 +313,7 @@ export class TaskSearchIndex {
   /** The index built again from nothing, from the record as it stands. */
   rebuild(): void {
     this.db.transaction(() => {
-      this.clear();
+      this.empty();
       while (this.fillStep()) {}
     })();
   }
@@ -358,24 +411,35 @@ export class TaskSearchIndex {
     for (const { id } of ids) this.removeRow(id);
   }
 
+  /**
+   * Put `parts` in place of the rows `old` names. A part whose task and words
+   * are as its row holds them keeps that row: every rewrite adds to the
+   * totals FTS5 never lowers (TASK_SEARCH_REFILL_SHARE).
+   */
   private replace(old: { source: string; ref: string }[], parts: TaskSearchPartWords[]): void {
-    for (const key of old) {
-      const row = prepared(
-        this.db,
-        // i18n-exempt: SQL, never shown to a person
-        "SELECT id FROM task_search_parts WHERE source = ? AND ref = ?",
-      ).get(key.source, key.ref) as { id: number } | undefined;
-      if (row) this.removeRow(row.id);
-    }
+    const kept = new Map(parts.map((part) => [`${part.source}\u0000${part.ref}`, part]));
+    for (const key of old)
+      if (!kept.has(`${key.source}\u0000${key.ref}`)) this.removeAt(key.source, key.ref);
     for (const part of parts) {
       const row = prepared(
         this.db,
         // i18n-exempt: SQL, never shown to a person
-        "SELECT id FROM task_search_parts WHERE source = ? AND ref = ?",
-      ).get(part.source, part.ref) as { id: number } | undefined;
+        "SELECT id, digest FROM task_search_parts WHERE source = ? AND ref = ?",
+      ).get(part.source, part.ref) as { id: number; digest: string } | undefined;
+      const words = part.words.trim() ? indexWords(part.words) : "";
+      if (row && words && row.digest === digest(part.taskId, words)) continue;
       if (row) this.removeRow(row.id);
-      this.insert(part);
+      this.insert(part, words);
     }
+  }
+
+  private removeAt(source: string, ref: string): void {
+    const row = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      "SELECT id FROM task_search_parts WHERE source = ? AND ref = ?",
+    ).get(source, ref) as { id: number } | undefined;
+    if (row) this.removeRow(row.id);
   }
 
   private removeRow(id: number): void {
@@ -383,21 +447,36 @@ export class TaskSearchIndex {
     prepared(this.db, "DELETE FROM task_search WHERE rowid = ?").run(id);
     // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "DELETE FROM task_search_parts WHERE id = ?").run(id);
+    // i18n-exempt: SQL, never shown to a person
+    prepared(this.db, "UPDATE task_search_fill SET live = live - 1 WHERE id = 1").run();
   }
 
-  private insert(part: TaskSearchPartWords): void {
-    if (!part.words.trim()) return;
+  private insert(
+    part: TaskSearchPartWords,
+    words = part.words.trim() ? indexWords(part.words) : "",
+  ): void {
+    if (!words) return;
     const { lastInsertRowid } = prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
-      "INSERT INTO task_search_parts (task_id, source, ref) VALUES (?, ?, ?)",
-    ).run(part.taskId, part.source, part.ref);
+      "INSERT INTO task_search_parts (task_id, source, ref, digest) VALUES (?, ?, ?, ?)",
+    ).run(part.taskId, part.source, part.ref, digest(part.taskId, words));
     // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "INSERT INTO task_search (rowid, words) VALUES (?, ?)").run(
       lastInsertRowid,
-      indexWords(part.words),
+      words,
     );
+    prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      "UPDATE task_search_fill SET written = written + 1, live = live + 1 WHERE id = 1",
+    ).run();
   }
+}
+
+/** A part's task and indexed words, to tell an unchanged part from a rewritten one. */
+function digest(taskId: string, words: string): string {
+  return createHash("sha256").update(taskId).update("\u0000").update(words).digest("base64");
 }
 
 /** How often an idle index looks for changes the record's writes queued. */
@@ -429,7 +508,7 @@ export function scheduleTaskSearchIndex(
     try {
       more = index.step();
     } catch (caught) {
-      options.log?.(`[tasks] the word index did not catch up: ${String(caught)}`);
+      index.failed(caught, options.log);
     }
     if (!fillLogged && index.filled() && fillStart !== undefined) {
       fillLogged = true;

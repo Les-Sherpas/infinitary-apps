@@ -130,7 +130,10 @@ export class TaskArchive {
       this.writer.conversations.deleteAll();
       this.writer.references.deleteAll();
       this.writer.pending.reset = true;
-      return this.writer.store.deleteAll();
+      const removed = this.writer.store.deleteAll();
+      // The word index empties in the same write, so no purged word stays searchable.
+      this.tasks.searchIndex?.empty();
+      return removed;
     });
     return run();
   }

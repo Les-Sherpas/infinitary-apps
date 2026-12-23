@@ -955,8 +955,11 @@ The words live in one FTS5 index in the record database, `task_search`, which ke
 It tokenizes with `porter unicode61`, quotes and diacritics folded as `foldForSearch` folds them; `#` stays with the number after it and the bare number is indexed beside it, so `#878` finds only the pull request while `878` finds both; each Chinese or Japanese character is its own token, so a typed word matches as a phrase inside a longer run (`src/core/storage/taskSearchWords.ts`).
 
 The index has one writer, `TaskSearchIndex`, in the main process.
-Triggers on the record's own tables only queue the changed row's kind and id in `task_search_queue`; the writer reads each queued part again from its rows and replaces its index rows, so every write, erase, purge and import reaches it the same way and the index equals one rebuilt from the record once the queue is drained.
-A search drains the queue before it reads.
+Triggers on the record's own tables only queue the changed row's kind and id in `task_search_queue`; the writer reads each queued part again from its rows and replaces the index rows whose task or words changed, so every write, erase and import reaches it the same way and the index holds what one rebuilt from the record holds once the queue is drained.
+The purge empties the index in its own write.
+A search first takes in up to 200 queued changes (`catchUpForSearch`); the background steps take in the rest within a second.
+A failed catch-up or word search is logged once, and the search answers the key and the title and goal finds alone.
+FTS5 never lowers the row and word totals bm25 ranks by when a row is deleted, so the ranking drifts from a fresh build's as parts are rewritten; once the rows written since the index was last emptied pass the rows it holds by half (`TASK_SEARCH_REFILL_SHARE`), it empties and fills again from the record, and meanwhile a task not yet filled again is found only by its title and goal.
 A first start, or a record whose triggers are missing, fills the index from the record a few tasks a step on separate turns (`scheduleTaskSearchIndex`), behind a cursor on the tasks' row order; a task past the cursor is not yet searched by its words, and today's title and goal search answers meanwhile.
 
 The search runs in the read-only record process with the list's filters (project, status, parent, `side_effect`).
@@ -968,6 +971,8 @@ The answer's order:
 3. Tasks holding every word, by their best part's bm25 score for a single word times its source's weight: title and goal 4, card answers and the captain's messages 3, reports 2, card bodies and thread replies 1.
 4. Tasks holding fewer of the words.
 5. At a tie, newer first, then key.
+
+The same index and words give the same order on every search; a refill may rank otherwise.
 
 A page holds the title and goal matches up to the limit, then word matches until it holds 10 rows; later pages follow the kept order (`selectTasks`, `matchTasks`).
 Each row keeps its compact fields and adds `match`: `in` names where it matched, `ref` the report, card or message, and outside the title a `snippet` of at most 200 characters around the first match.

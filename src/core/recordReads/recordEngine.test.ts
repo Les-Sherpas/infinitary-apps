@@ -157,8 +157,10 @@ describe("finding A: one placement snapshot per batch, matching task rows only",
         selection = selectTasks(db, { text: "what's new", limit: 1, skip: 0 });
       });
       expect(selection).toEqual({ ids: ["note"], total: 1, matches: { note: { in: "title" } } });
-      // The matching row, then its title and goal again to name where it matched (INF-8383).
-      expect(read).toBe(2);
+      // The matching row; the word search finding the same row once for each of
+      // its two phrases, "what s" and "new", and dropping it as already found;
+      // then its title and goal again to name where it matched (INF-8383).
+      expect(read).toBe(4);
       const page = await queryTasksAsync(
         tasks,
         { limit: 1, snapshot: true },
