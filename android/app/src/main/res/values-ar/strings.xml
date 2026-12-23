@@ -5386,10 +5386,13 @@
     <string name="placeDirectedAwayWait">في انتظار عودة %1$s كما يقول توجيهك الدائم: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeDirectedChose">اختار التلقائي %1$s اتباعًا لتوجيهك الدائم: «%2$s».</string>
     <string name="placeDirectedHoldWait">في الانتظار حتى يسمح توجيهك الدائم لـ %1$s بتولّيها: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
+    <string name="placeDirectedHoldWaitHere">في الانتظار حتى يسمح توجيهك الدائم بأن يتولّاها هذا الحاسوب: «%1$s». يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeDirectedRoomWait">في انتظار سعة على %1$s كما يقول توجيهك الدائم: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
+    <string name="placeDirectedRoomWaitHere">في انتظار سعة على هذا الحاسوب كما يقول توجيهك الدائم: «%1$s». يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeHeldRoomWait">في انتظار سعة محجوزة لمهام أخرى تبدأ الآن. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeHere">هنا</string>
     <string name="placeHoldWait">في الانتظار حتى تسمح توجيهاتك الدائمة لـ %1$s بتولّيها. يبقى العمل الحالي حيث بدأ.</string>
+    <string name="placeHoldWaitHere">في الانتظار حتى تسمح توجيهاتك الدائمة بأن يتولّاها هذا الحاسوب. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeHoursMoveAsked">ستنتقل من %2$s إلى %3$s عند نهاية دورها، كما يقول توجيهك الدائم: «%1$s».</string>
     <string name="placeHoursMoveAskedPlain">ستنتقل من %1$s إلى %2$s عند نهاية دورها: لم تعد توجيهاتك الدائمة تسمح بـ %1$s الآن.</string>
     <string name="placeHoursMoved">انتقلت من %2$s إلى %3$s، كما يقول توجيهك الدائم: «%1$s».</string>
@@ -5404,6 +5407,7 @@
     <string name="placeOther">الحاسوب الآخر</string>
     <string name="placePickedAwayWait">في انتظار عودة %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placePickedRoomWait">في انتظار سعة على %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.</string>
+    <string name="placePickedRoomWaitHere">في انتظار سعة على هذا الحاسوب: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placePremiumModelWait">في الانتظار: %1$s، النموذج المسمّى لهذه المهمة، صار الآن في مستوى «عند الطلب»، ولم يُطلب نموذج «عند الطلب». يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeRunningAs">التشغيل باسم %1$s</string>
     <string name="placeSignInWait">في الانتظار: تسجيل الدخول إلى %1$s على هذا الحاسوب لم يعد يعمل. تبدأ تلقائيًا عندما يعمل مجددًا.</string>

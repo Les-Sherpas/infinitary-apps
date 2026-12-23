@@ -4103,10 +4103,13 @@
 "placeDirectedAwayWait" = "Đang chờ %1$@ quay lại, theo chỉ dẫn cố định của bạn: “%2$@”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeDirectedChose" = "Tự động đã chọn %1$@, theo chỉ dẫn cố định của bạn “%2$@”.";
 "placeDirectedHoldWait" = "Đang chờ đến khi chỉ dẫn cố định của bạn cho phép %1$@ nhận việc: “%2$@”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
+"placeDirectedHoldWaitHere" = "Đang chờ đến khi chỉ dẫn cố định của bạn cho phép máy tính này nhận việc: “%1$@”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeDirectedRoomWait" = "Đang chờ chỗ trên %1$@, theo chỉ dẫn cố định của bạn: “%2$@”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
+"placeDirectedRoomWaitHere" = "Đang chờ chỗ trên máy tính này, theo chỉ dẫn cố định của bạn: “%1$@”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeHeldRoomWait" = "Đang chờ chỗ đang được giữ cho các tác vụ khác đang bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeHere" = "tại đây";
 "placeHoldWait" = "Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép %1$@ nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
+"placeHoldWaitHere" = "Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép máy tính này nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeHoursMoveAsked" = "Chuyển từ %2$@ sang %3$@ khi hết lượt, như chỉ dẫn cố định của bạn nói: “%1$@”.";
 "placeHoursMoveAskedPlain" = "Chuyển từ %1$@ sang %2$@ khi hết lượt: các chỉ dẫn cố định của bạn không còn cho phép %1$@ lúc này.";
 "placeHoursMoved" = "Đã chuyển từ %2$@ sang %3$@, như chỉ dẫn cố định của bạn nói: “%1$@”.";
@@ -4121,6 +4124,7 @@
 "placeOther" = "Máy tính kia";
 "placePickedAwayWait" = "Đang chờ %1$@ quay lại: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placePickedRoomWait" = "Đang chờ chỗ trên %1$@: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
+"placePickedRoomWaitHere" = "Đang chờ chỗ trên máy tính này: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placePremiumModelWait" = "Đang chờ: %1$@, mô hình được chỉ định cho tác vụ này, hiện ở mức Theo yêu cầu, nhưng tác vụ không đề nghị dùng mức này. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeRunningAs" = "Đang chạy dưới tên người dùng %1$@";
 "placeSignInWait" = "Đang chờ: đăng nhập %1$@ trên máy tính này không còn hoạt động. Việc sẽ tự bắt đầu khi đăng nhập hoạt động lại.";

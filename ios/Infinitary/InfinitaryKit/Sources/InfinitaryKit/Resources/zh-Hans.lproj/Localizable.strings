@@ -4103,10 +4103,13 @@
 "placeDirectedAwayWait" = "按你的长期指引等待 %1$@ 回来：“%2$@”。已有的工作留在开始的地方。";
 "placeDirectedChose" = "自动按照你的长期指引“%2$@”选择了 %1$@。";
 "placeDirectedHoldWait" = "等待你的长期指引允许 %1$@ 接手：“%2$@”。已有的工作留在开始的地方。";
+"placeDirectedHoldWaitHere" = "等待你的长期指引允许这台电脑接手：“%1$@”。已有的工作留在开始的地方。";
 "placeDirectedRoomWait" = "按你的长期指引等待 %1$@ 上的空间：“%2$@”。已有的工作留在开始的地方。";
+"placeDirectedRoomWaitHere" = "按你的长期指引等待这台电脑上的空间：“%1$@”。已有的工作留在开始的地方。";
 "placeHeldRoomWait" = "等待为其他正在开始的任务预留的空间。已有的工作留在开始的地方。";
 "placeHere" = "在这里";
 "placeHoldWait" = "等待你的长期指引允许 %1$@ 接手。已有的工作留在开始的地方。";
+"placeHoldWaitHere" = "等待你的长期指引允许这台电脑接手。已有的工作留在开始的地方。";
 "placeHoursMoveAsked" = "按照你的长期指引，在本轮结束时从 %2$@ 移到 %3$@：“%1$@”。";
 "placeHoursMoveAskedPlain" = "在本轮结束时从 %1$@ 移到 %2$@：你的长期指引现在不再允许 %1$@。";
 "placeHoursMoved" = "已按照你的长期指引从 %2$@ 移到 %3$@：“%1$@”。";
@@ -4121,6 +4124,7 @@
 "placeOther" = "另一台电脑";
 "placePickedAwayWait" = "等待 %1$@ 恢复连接：决策模型根据你的长期指引选择了它。已有的工作留在开始的地方。";
 "placePickedRoomWait" = "等待 %1$@ 上的空间：决策模型根据你的长期指引选择了它。已有的工作留在开始的地方。";
+"placePickedRoomWaitHere" = "等待这台电脑上的空间：决策模型根据你的长期指引选择了它。已有的工作留在开始的地方。";
 "placePremiumModelWait" = "等待中：为此任务指定的模型 %1$@ 现在位于按需级别，但没有请求按需模型。已有的工作留在开始的地方。";
 "placeRunningAs" = "以 %1$@ 身份运行";
 "placeSignInWait" = "等待中：这台电脑上的 %1$@ 登录已不再可用。恢复可用后会自动开始。";

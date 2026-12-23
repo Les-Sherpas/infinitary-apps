@@ -4103,10 +4103,13 @@
 "placeDirectedAwayWait" = "En attente du retour de %1$@, comme le dit votre consigne permanente : « %2$@ ». Le travail existant reste là où il a commencé.";
 "placeDirectedChose" = "Automatique a choisi %1$@, selon votre consigne permanente « %2$@ ».";
 "placeDirectedHoldWait" = "En attente que votre consigne permanente laisse %1$@ la prendre : « %2$@ ». Le travail existant reste là où il a commencé.";
+"placeDirectedHoldWaitHere" = "En attente que votre consigne permanente laisse cet ordinateur la prendre : « %1$@ ». Le travail existant reste là où il a commencé.";
 "placeDirectedRoomWait" = "En attente de place sur %1$@, comme le dit votre consigne permanente : « %2$@ ». Le travail existant reste là où il a commencé.";
+"placeDirectedRoomWaitHere" = "En attente de place sur cet ordinateur, comme le dit votre consigne permanente : « %1$@ ». Le travail existant reste là où il a commencé.";
 "placeHeldRoomWait" = "En attente de place réservée à d’autres tâches qui démarrent. Le travail existant reste là où il a commencé.";
 "placeHere" = "ici";
 "placeHoldWait" = "En attente que vos consignes permanentes laissent %1$@ la prendre. Le travail existant reste là où il a commencé.";
+"placeHoldWaitHere" = "En attente que vos consignes permanentes laissent cet ordinateur la prendre. Le travail existant reste là où il a commencé.";
 "placeHoursMoveAsked" = "Passe de %2$@ à %3$@ à la fin de son tour, comme le dit votre consigne permanente : « %1$@ ».";
 "placeHoursMoveAskedPlain" = "Passe de %1$@ à %2$@ à la fin de son tour : vos consignes permanentes n'autorisent plus %1$@ pour l'instant.";
 "placeHoursMoved" = "Passée de %2$@ à %3$@, comme le dit votre consigne permanente : « %1$@ ».";
@@ -4121,6 +4124,7 @@
 "placeOther" = "L’autre ordinateur";
 "placePickedAwayWait" = "En attente du retour de %1$@ : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.";
 "placePickedRoomWait" = "En attente de place sur %1$@ : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.";
+"placePickedRoomWaitHere" = "En attente de place sur cet ordinateur : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.";
 "placePremiumModelWait" = "En attente : %1$@, le modèle indiqué pour cette tâche, est désormais au niveau « À la demande », alors qu’aucun modèle à la demande n’a été réclamé. Le travail existant reste là où il a commencé.";
 "placeRunningAs" = "Sous l’utilisateur %1$@";
 "placeSignInWait" = "En attente de la connexion %1$@ sur cet ordinateur, qui ne fonctionne plus. Elle démarre d’elle-même dès que la connexion fonctionne à nouveau.";

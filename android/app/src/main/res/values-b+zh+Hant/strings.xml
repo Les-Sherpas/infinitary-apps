@@ -4586,10 +4586,13 @@
     <string name="placeDirectedAwayWait">依照你的長期指引等待 %1$s 回來：「%2$s」。現有的工作留在開始的地方。</string>
     <string name="placeDirectedChose">自動依照你的長期指引「%2$s」選擇了 %1$s。</string>
     <string name="placeDirectedHoldWait">等待你的長期指引允許 %1$s 接手：「%2$s」。現有的工作留在開始的地方。</string>
+    <string name="placeDirectedHoldWaitHere">等待你的長期指引允許這台電腦接手：「%1$s」。現有的工作留在開始的地方。</string>
     <string name="placeDirectedRoomWait">依照你的長期指引等待 %1$s 上的空間：「%2$s」。現有的工作留在開始的地方。</string>
+    <string name="placeDirectedRoomWaitHere">依照你的長期指引等待這台電腦上的空間：「%1$s」。現有的工作留在開始的地方。</string>
     <string name="placeHeldRoomWait">等待為其他正在開始的任務預留的空間。現有的工作留在開始的地方。</string>
     <string name="placeHere">在這裡</string>
     <string name="placeHoldWait">等待你的長期指引允許 %1$s 接手。現有的工作留在開始的地方。</string>
+    <string name="placeHoldWaitHere">等待你的長期指引允許這台電腦接手。現有的工作留在開始的地方。</string>
     <string name="placeHoursMoveAsked">依照你的長期指引，在本輪結束時從 %2$s 移到 %3$s：「%1$s」。</string>
     <string name="placeHoursMoveAskedPlain">在本輪結束時從 %1$s 移到 %2$s：你的長期指引現在不再允許 %1$s。</string>
     <string name="placeHoursMoved">已依照你的長期指引從 %2$s 移到 %3$s：「%1$s」。</string>
@@ -4604,6 +4607,7 @@
     <string name="placeOther">另一台電腦</string>
     <string name="placePickedAwayWait">等待 %1$s 恢復連線：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。</string>
     <string name="placePickedRoomWait">等待 %1$s 上的空間：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。</string>
+    <string name="placePickedRoomWaitHere">等待這台電腦上的空間：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。</string>
     <string name="placePremiumModelWait">等待中：為此任務指定的模型 %1$s 現在位於隨需等級，但沒有要求隨需模型。現有的工作留在開始的地方。</string>
     <string name="placeRunningAs">以 %1$s 身分執行</string>
     <string name="placeSignInWait">等待中：這台電腦上的 %1$s 登入已無法使用。恢復可用後會自動開始。</string>

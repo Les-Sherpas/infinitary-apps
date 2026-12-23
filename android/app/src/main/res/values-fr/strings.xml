@@ -4906,10 +4906,13 @@
     <string name="placeDirectedAwayWait">En attente du retour de %1$s, comme le dit votre consigne permanente : « %2$s ». Le travail existant reste là où il a commencé.</string>
     <string name="placeDirectedChose">Automatique a choisi %1$s, selon votre consigne permanente « %2$s ».</string>
     <string name="placeDirectedHoldWait">En attente que votre consigne permanente laisse %1$s la prendre : « %2$s ». Le travail existant reste là où il a commencé.</string>
+    <string name="placeDirectedHoldWaitHere">En attente que votre consigne permanente laisse cet ordinateur la prendre : « %1$s ». Le travail existant reste là où il a commencé.</string>
     <string name="placeDirectedRoomWait">En attente de place sur %1$s, comme le dit votre consigne permanente : « %2$s ». Le travail existant reste là où il a commencé.</string>
+    <string name="placeDirectedRoomWaitHere">En attente de place sur cet ordinateur, comme le dit votre consigne permanente : « %1$s ». Le travail existant reste là où il a commencé.</string>
     <string name="placeHeldRoomWait">En attente de place réservée à d’autres tâches qui démarrent. Le travail existant reste là où il a commencé.</string>
     <string name="placeHere">ici</string>
     <string name="placeHoldWait">En attente que vos consignes permanentes laissent %1$s la prendre. Le travail existant reste là où il a commencé.</string>
+    <string name="placeHoldWaitHere">En attente que vos consignes permanentes laissent cet ordinateur la prendre. Le travail existant reste là où il a commencé.</string>
     <string name="placeHoursMoveAsked">Passe de %2$s à %3$s à la fin de son tour, comme le dit votre consigne permanente : « %1$s ».</string>
     <string name="placeHoursMoveAskedPlain">Passe de %1$s à %2$s à la fin de son tour : vos consignes permanentes n\'autorisent plus %1$s pour l\'instant.</string>
     <string name="placeHoursMoved">Passée de %2$s à %3$s, comme le dit votre consigne permanente : « %1$s ».</string>
@@ -4924,6 +4927,7 @@
     <string name="placeOther">L’autre ordinateur</string>
     <string name="placePickedAwayWait">En attente du retour de %1$s : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.</string>
     <string name="placePickedRoomWait">En attente de place sur %1$s : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.</string>
+    <string name="placePickedRoomWaitHere">En attente de place sur cet ordinateur : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.</string>
     <string name="placePremiumModelWait">En attente : %1$s, le modèle indiqué pour cette tâche, est désormais au niveau « À la demande », alors qu’aucun modèle à la demande n’a été réclamé. Le travail existant reste là où il a commencé.</string>
     <string name="placeRunningAs">Sous l’utilisateur %1$s</string>
     <string name="placeSignInWait">En attente de la connexion %1$s sur cet ordinateur, qui ne fonctionne plus. Elle démarre d’elle-même dès que la connexion fonctionne à nouveau.</string>
