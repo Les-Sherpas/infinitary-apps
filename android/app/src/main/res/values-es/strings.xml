@@ -5069,6 +5069,13 @@
     <string name="placeHoursPausedPlain">En pausa en %1$s hasta que tus directrices permanentes dejen que un ordenador la tome. Los mensajes para ella esperan.</string>
     <string name="placeHoursResumed">Sigue en %1$s: tus directrices permanentes vuelven a permitirla allí.</string>
     <string name="placeHoursWait">Esperando el horario en que %1$s acepta el trabajo que la app le envía, que vuelve a abrirse a las %2$s. El trabajo existente se queda donde empezó.</string>
+    <string name="placeHoursWaitFriday">Esperando el horario en que %1$s acepta el trabajo que la app le envía, que vuelve a abrirse el viernes a las %2$s. El trabajo existente se queda donde empezó.</string>
+    <string name="placeHoursWaitMonday">Esperando el horario en que %1$s acepta el trabajo que la app le envía, que vuelve a abrirse el lunes a las %2$s. El trabajo existente se queda donde empezó.</string>
+    <string name="placeHoursWaitSaturday">Esperando el horario en que %1$s acepta el trabajo que la app le envía, que vuelve a abrirse el sábado a las %2$s. El trabajo existente se queda donde empezó.</string>
+    <string name="placeHoursWaitSunday">Esperando el horario en que %1$s acepta el trabajo que la app le envía, que vuelve a abrirse el domingo a las %2$s. El trabajo existente se queda donde empezó.</string>
+    <string name="placeHoursWaitThursday">Esperando el horario en que %1$s acepta el trabajo que la app le envía, que vuelve a abrirse el jueves a las %2$s. El trabajo existente se queda donde empezó.</string>
+    <string name="placeHoursWaitTuesday">Esperando el horario en que %1$s acepta el trabajo que la app le envía, que vuelve a abrirse el martes a las %2$s. El trabajo existente se queda donde empezó.</string>
+    <string name="placeHoursWaitWednesday">Esperando el horario en que %1$s acepta el trabajo que la app le envía, que vuelve a abrirse el miércoles a las %2$s. El trabajo existente se queda donde empezó.</string>
     <string name="placeModelWait">Esperando una computadora con un modelo que pueda encargarse de esta tarea. El trabajo existente se queda donde empezó.</string>
     <string name="placeNamedModelWait">Esperando una computadora cuyos inicios de sesión ofrezcan %1$s, el modelo que pediste. El trabajo existente se queda donde empezó.</string>
     <string name="placeOn">en %1$s</string>

@@ -134,6 +134,10 @@ describe("a computer's work hours", () => {
         "mini",
         "old-home",
       ),
-    ).toEqual({ version: 1, devices: { other: MORNINGS, "old-home": MORNINGS }, own: NIGHTS });
+    ).toEqual({
+      version: 1,
+      devices: { mini: NIGHTS, other: MORNINGS, "old-home": MORNINGS },
+      own: NIGHTS,
+    });
   });
 });

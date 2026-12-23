@@ -4261,6 +4261,13 @@
 "placeHoursPausedPlain" = "Auf %1$@ pausiert, bis deine dauerhaften Vorgaben einen Computer die Aufgabe übernehmen lassen. Nachrichten an sie warten.";
 "placeHoursResumed" = "Läuft auf %1$@ weiter: deine dauerhaften Vorgaben erlauben sie dort wieder.";
 "placeHoursWait" = "Wartet auf die Zeiten, zu denen die App %1$@ Arbeit schickt; sie beginnen wieder um %2$@. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeHoursWaitFriday" = "Wartet auf die Zeiten, zu denen die App %1$@ Arbeit schickt; sie beginnen wieder: Freitag, %2$@. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeHoursWaitMonday" = "Wartet auf die Zeiten, zu denen die App %1$@ Arbeit schickt; sie beginnen wieder: Montag, %2$@. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeHoursWaitSaturday" = "Wartet auf die Zeiten, zu denen die App %1$@ Arbeit schickt; sie beginnen wieder: Samstag, %2$@. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeHoursWaitSunday" = "Wartet auf die Zeiten, zu denen die App %1$@ Arbeit schickt; sie beginnen wieder: Sonntag, %2$@. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeHoursWaitThursday" = "Wartet auf die Zeiten, zu denen die App %1$@ Arbeit schickt; sie beginnen wieder: Donnerstag, %2$@. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeHoursWaitTuesday" = "Wartet auf die Zeiten, zu denen die App %1$@ Arbeit schickt; sie beginnen wieder: Dienstag, %2$@. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeHoursWaitWednesday" = "Wartet auf die Zeiten, zu denen die App %1$@ Arbeit schickt; sie beginnen wieder: Mittwoch, %2$@. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeModelWait" = "Wartet auf einen Computer mit einem Modell, das diese Aufgabe übernehmen kann. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeNamedModelWait" = "Wartet auf einen Computer, dessen Anmeldungen %1$@ anbieten – das Modell, um das du gebeten hast. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeOn" = "auf %1$@";

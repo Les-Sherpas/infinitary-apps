@@ -459,6 +459,8 @@ export class HoursEnd {
       !base.movedThisQuarter
     )
       for (const computerId of verdict.allowed) {
+        // A direction may allow a computer whose own hours are closed; the next look would move it on again.
+        if (!hoursOpen(this.host.hoursOf(computerId), this.host.now())) continue;
         if (!this.host.inReach(computerId, record.id)) continue;
         if (await this.host.takes(record, computerId)) {
           to = computerId;
@@ -472,9 +474,11 @@ export class HoursEnd {
   /**
    * The verdict of a computer's own work hours for a task on it: kept off,
    * allowed only onto computers inside their hours, this one first; none
-   * while its computer's hours are open or it has none.
+   * while its computer's hours are open or it has none, or the captain's
+   * Start now placed it.
    */
   private byHours(record: TaskRecord): HoursEndVerdict | undefined {
+    if (record.shape?.hours_watch?.startNow) return undefined;
     const on = record.deviceId ?? null;
     const now = this.host.now();
     if (hoursOpen(this.host.hoursOf(on), now)) return undefined;
@@ -529,6 +533,11 @@ export class HoursEnd {
     for (const record of watched) {
       // Its own hours decide without a question.
       if (this.byHours(record)) continue;
+      // A pause its computer's hours made ends when they open, with no model's answer.
+      if (record.shape?.hours_watch?.paused?.workHours) {
+        this.resume(record, true);
+        continue;
+      }
       if (record.shape?.computer_move || !this.host.automatic(record) || this.host.kept(record))
         continue;
       const on = record.deviceId ?? null;

@@ -15,7 +15,7 @@ source:
   "#choose-what-a-computer-can-do":
     "d74e9ce99a500953"
   "#the-hours-a-computer-takes-work":
-    "7a96698ab16b79f3"
+    "3286d518b0f379ed"
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
@@ -170,11 +170,11 @@ No computador que executa seu imediato, desativar **Executa seu imediato**, **Po
 Em **Pode aceitar trabalho**, cada computador que roda trabalho, incluindo aquele onde seu imediato mora, diz quando aceita o trabalho que o app envia para ele por conta própria: a qualquer hora, ou só no horário que você deu a ele.
 **Alterar horário** abre o horário ali mesmo: escolha os dias, uma hora em **De** e outra em **Até** para cada horário, e pressione **Salvar horário**; um fim antes do início passa da meia-noite.
 **A qualquer hora** limpa o horário.
-Você também pode dizer ao seu imediato, com suas próprias palavras, quando um computador deve aceitar trabalho, e ele define o mesmo horário depois de perguntar a você.
+Você também pode dizer ao seu imediato, com suas próprias palavras, quando um computador deve aceitar trabalho, e ele define o mesmo horário a partir das suas palavras.
 
 Fora do horário dele, o app não envia nenhuma tarefa nova para esse computador: ele escolhe outro computador, ou a tarefa espera e diz quando o horário do primeiro computador começa.
 O trabalho que já está lá quando o horário dele termina se muda para outro computador no fim do seu turno, ou pausa até o horário começar de novo.
-Uma tarefa que você envia para um computador pelo nome, ou que começa com **Começar agora**, continua saindo a qualquer hora.
+Uma tarefa que você envia para um computador pelo nome, ou que começa com **Começar agora**, continua saindo a qualquer hora e segue rodando ali até terminar.
 
 ### Adicione um computador que só aceita trabalho {#add-a-computer-that-only-takes-work}
 

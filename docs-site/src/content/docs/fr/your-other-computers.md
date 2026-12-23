@@ -15,7 +15,7 @@ source:
   "#choose-what-a-computer-can-do":
     "d74e9ce99a500953"
   "#the-hours-a-computer-takes-work":
-    "7a96698ab16b79f3"
+    "3286d518b0f379ed"
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
@@ -170,11 +170,11 @@ Sur l’ordinateur qui fait tourner votre second, désactiver **Fait tourner vot
 Sous **Peut prendre du travail**, chaque ordinateur qui exécute du travail, y compris celui où vit votre second, indique quand il prend le travail que l’app lui envoie d’elle-même : à toute heure, ou seulement aux horaires que vous lui avez donnés.
 **Modifier les horaires** les ouvre sur place : choisissez les jours, une heure **De** et une heure **À** pour chaque plage horaire, puis appuyez sur **Enregistrer les horaires** ; une fin avant le début passe minuit.
 **À toute heure** les efface.
-Vous pouvez aussi dire à votre second, avec vos propres mots, quand un ordinateur doit prendre du travail, et il fixe les mêmes horaires après vous avoir posé la question.
+Vous pouvez aussi dire à votre second, avec vos propres mots, quand un ordinateur doit prendre du travail, et il fixe les mêmes horaires d’après vos mots.
 
 En dehors de ses horaires, l’app n’envoie aucune nouvelle tâche à cet ordinateur : elle choisit un autre ordinateur, ou la tâche attend et indique quand commencent les horaires du premier ordinateur.
 Le travail déjà là-bas quand ses horaires se terminent se déplace vers un autre ordinateur à la fin de son tour, ou se met en pause jusqu’à ce que les horaires recommencent.
-Une tâche que vous envoyez à un ordinateur par son nom, ou que vous lancez avec **Démarrer maintenant**, part toujours à toute heure.
+Une tâche que vous envoyez à un ordinateur par son nom, ou que vous lancez avec **Démarrer maintenant**, part toujours à toute heure et continue d’y tourner jusqu’à ce qu’elle se termine.
 
 ### Ajouter un ordinateur qui ne fait que prendre du travail {#add-a-computer-that-only-takes-work}
 

@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "devices",
       "title": "Give each computer the hours it takes work",
-      "body": "Each computer that runs work can now hold the hours it takes work the app sends it on its own. Set them under Can take work in Settings → Devices, or tell your first mate when a computer should work. Outside its hours the app picks another computer or waits, saying when the hours open, whichever model makes the choice. Work already there moves or pauses when its hours end. A task you send to a computer by name, or start with Start now, still goes at any time.",
+      "body": "Each computer that runs work can now hold the hours it takes work the app sends it on its own. Set them under Can take work in Settings → Devices, or tell your first mate when a computer should work. Outside its hours the app picks another computer or waits, saying when the hours open, whichever model makes the choice. Work already there moves or pauses when its hours end. A task you send to a computer by name, or start with Start now, still goes at any time and keeps running there until it finishes.",
       "picture": {
         "dark": "computer-work-hours-dark.webp",
         "light": "computer-work-hours-light.webp",

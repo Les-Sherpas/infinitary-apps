@@ -386,6 +386,19 @@ export const deviceChannels = {
     request: z.tuple([z.string().min(1).max(64), workHoursSchema.nullable()]),
     response: okSchema,
   },
+  // Every computer's hours for work the app places on its own: this
+  // computer's, which the device list leaves out, and each listed computer
+  // with its own, as the first mate reads them before device-hours.
+  "inf:devices:hours": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.strictObject({
+      own: workHoursSchema.optional(),
+      devices: z.array(deviceViewSchema),
+    }),
+  },
   // This computer's own name and the one chosen for it, which its row in
   // Settings -> Devices renames (docs/devices.md, "A name the person chooses").
   "inf:devices:own-name": {

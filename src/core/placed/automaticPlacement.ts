@@ -800,6 +800,12 @@ export class AutomaticPlacement {
         !this.options.tasks.get(record.id)?.shape?.hours_watch
       )
         this.options.tasks.placement.setHoursWatch(record.id, { watched: true });
+      // The captain's Start now runs until the task closes, through hours its computer takes no work.
+      if (options.captainStart) {
+        const watch = this.options.tasks.get(record.id)?.shape?.hours_watch;
+        if (!watch?.startNow)
+          this.options.tasks.placement.setHoursWatch(record.id, { ...watch, startNow: true });
+      }
       this.picks.delete(record.id);
     }
     return result;

@@ -4427,6 +4427,13 @@ public enum PhoneMessages {
     public static func `placeHoursPausedPlain`(`computer`: String) -> String { PhoneWords.format("placeHoursPausedPlain", [`computer`]) }
     public static func `placeHoursResumed`(`computer`: String) -> String { PhoneWords.format("placeHoursResumed", [`computer`]) }
     public static func `placeHoursWait`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWait", [`computer`, `time`]) }
+    public static func `placeHoursWaitFriday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitFriday", [`computer`, `time`]) }
+    public static func `placeHoursWaitMonday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitMonday", [`computer`, `time`]) }
+    public static func `placeHoursWaitSaturday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitSaturday", [`computer`, `time`]) }
+    public static func `placeHoursWaitSunday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitSunday", [`computer`, `time`]) }
+    public static func `placeHoursWaitThursday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitThursday", [`computer`, `time`]) }
+    public static func `placeHoursWaitTuesday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitTuesday", [`computer`, `time`]) }
+    public static func `placeHoursWaitWednesday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitWednesday", [`computer`, `time`]) }
     public static func `placeModelWait`() -> String { PhoneWords.format("placeModelWait", []) }
     public static func `placeNamedModelWait`(`model`: String) -> String { PhoneWords.format("placeNamedModelWait", [`model`]) }
     public static func `placeOn`(`computer`: String) -> String { PhoneWords.format("placeOn", [`computer`]) }
@@ -13873,6 +13880,13 @@ extension PhoneWords {
         "placeHoursPausedPlain": ["computer"],
         "placeHoursResumed": ["computer"],
         "placeHoursWait": ["computer", "time"],
+        "placeHoursWaitFriday": ["computer", "time"],
+        "placeHoursWaitMonday": ["computer", "time"],
+        "placeHoursWaitSaturday": ["computer", "time"],
+        "placeHoursWaitSunday": ["computer", "time"],
+        "placeHoursWaitThursday": ["computer", "time"],
+        "placeHoursWaitTuesday": ["computer", "time"],
+        "placeHoursWaitWednesday": ["computer", "time"],
         "placeModelWait": [],
         "placeNamedModelWait": ["model"],
         "placeOn": ["computer"],

@@ -4261,6 +4261,13 @@
 "placeHoursPausedPlain" = "En pause sur %1$@ jusqu'à ce que vos consignes permanentes laissent un ordinateur la prendre. Les messages qui lui sont destinés attendent.";
 "placeHoursResumed" = "Continue sur %1$@ : vos consignes permanentes l'y autorisent à nouveau.";
 "placeHoursWait" = "En attente des horaires où %1$@ prend le travail que l’app lui envoie, qui rouvrent à %2$@. Le travail existant reste là où il a commencé.";
+"placeHoursWaitFriday" = "En attente des horaires où %1$@ prend le travail que l’app lui envoie, qui rouvrent vendredi à %2$@. Le travail existant reste là où il a commencé.";
+"placeHoursWaitMonday" = "En attente des horaires où %1$@ prend le travail que l’app lui envoie, qui rouvrent lundi à %2$@. Le travail existant reste là où il a commencé.";
+"placeHoursWaitSaturday" = "En attente des horaires où %1$@ prend le travail que l’app lui envoie, qui rouvrent samedi à %2$@. Le travail existant reste là où il a commencé.";
+"placeHoursWaitSunday" = "En attente des horaires où %1$@ prend le travail que l’app lui envoie, qui rouvrent dimanche à %2$@. Le travail existant reste là où il a commencé.";
+"placeHoursWaitThursday" = "En attente des horaires où %1$@ prend le travail que l’app lui envoie, qui rouvrent jeudi à %2$@. Le travail existant reste là où il a commencé.";
+"placeHoursWaitTuesday" = "En attente des horaires où %1$@ prend le travail que l’app lui envoie, qui rouvrent mardi à %2$@. Le travail existant reste là où il a commencé.";
+"placeHoursWaitWednesday" = "En attente des horaires où %1$@ prend le travail que l’app lui envoie, qui rouvrent mercredi à %2$@. Le travail existant reste là où il a commencé.";
 "placeModelWait" = "En attente d’un ordinateur avec un modèle capable de prendre cette tâche. Le travail existant reste là où il a commencé.";
 "placeNamedModelWait" = "En attente d’un ordinateur dont les connexions donnent accès à %1$@, le modèle que vous avez demandé. Le travail existant reste là où il a commencé.";
 "placeOn" = "sur %1$@";

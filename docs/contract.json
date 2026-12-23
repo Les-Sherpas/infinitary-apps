@@ -20402,6 +20402,665 @@
         ]
       }
     },
+    "inf:devices:hours": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "own": {
+            "type": "object",
+            "properties": {
+              "zone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "windows": {
+                "minItems": 1,
+                "maxItems": 14,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "days": {
+                      "minItems": 1,
+                      "maxItems": 7,
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 6
+                      }
+                    },
+                    "from": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1439
+                    },
+                    "to": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1439
+                    }
+                  },
+                  "required": [
+                    "days",
+                    "from",
+                    "to"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "zone",
+              "windows"
+            ]
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "mac",
+                    "work",
+                    "view"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[^\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]+$"
+                },
+                "ownName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[^\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]+$"
+                },
+                "pairedAt": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "abilities": {
+                  "type": "object",
+                  "properties": {
+                    "control": {
+                      "type": "object",
+                      "properties": {
+                        "on": {
+                          "type": "boolean"
+                        },
+                        "fixed": {
+                          "type": "string",
+                          "enum": [
+                            "phone",
+                            "another-user",
+                            "own-first-mate",
+                            "same-computer",
+                            "joined-before",
+                            "runs-first-mate",
+                            "runner-work",
+                            "policy"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "on"
+                      ]
+                    },
+                    "work": {
+                      "type": "object",
+                      "properties": {
+                        "on": {
+                          "type": "boolean"
+                        },
+                        "fixed": {
+                          "type": "string",
+                          "enum": [
+                            "phone",
+                            "another-user",
+                            "own-first-mate",
+                            "same-computer",
+                            "joined-before",
+                            "runs-first-mate",
+                            "runner-work",
+                            "policy"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "on"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "control",
+                    "work"
+                  ]
+                },
+                "workHours": {
+                  "type": "object",
+                  "properties": {
+                    "zone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "windows": {
+                      "minItems": 1,
+                      "maxItems": 14,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "days": {
+                            "minItems": 1,
+                            "maxItems": 7,
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 6
+                            }
+                          },
+                          "from": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1439
+                          },
+                          "to": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1439
+                          }
+                        },
+                        "required": [
+                          "days",
+                          "from",
+                          "to"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "zone",
+                    "windows"
+                  ]
+                },
+                "user": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9_](?:[A-Za-z0-9_.@ -]*[A-Za-z0-9_.@-])?$"
+                },
+                "automaticStartup": {
+                  "type": "string",
+                  "enum": [
+                    "available",
+                    "at-login",
+                    "failed",
+                    "unavailable",
+                    "unknown"
+                  ]
+                },
+                "onThisMac": {
+                  "type": "boolean"
+                },
+                "homeWork": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "joinFailed": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "remoteLogin": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "packageUpdateAt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "system": {
+                  "type": "string",
+                  "enum": [
+                    "macos",
+                    "linux",
+                    "windows",
+                    "ios",
+                    "android"
+                  ]
+                },
+                "chip": {
+                  "type": "string",
+                  "enum": [
+                    "arm64",
+                    "x64"
+                  ]
+                },
+                "inReach": {
+                  "type": "boolean"
+                },
+                "otherVersion": {
+                  "type": "object",
+                  "properties": {
+                    "app": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "than": {
+                      "type": "string",
+                      "enum": [
+                        "older",
+                        "newer"
+                      ]
+                    },
+                    "takesWork": {
+                      "type": "boolean"
+                    },
+                    "updateBy": {
+                      "type": "string",
+                      "enum": [
+                        "remote-login",
+                        "connection",
+                        "command"
+                      ]
+                    },
+                    "downloads": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "commit": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{40,64}$"
+                        }
+                      },
+                      "required": [
+                        "commit"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "takesWork",
+                    "updateBy"
+                  ]
+                },
+                "workVersion": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "appVersion": {
+                  "type": "object",
+                  "properties": {
+                    "app": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "than": {
+                      "type": "string",
+                      "enum": [
+                        "older",
+                        "newer"
+                      ]
+                    },
+                    "same": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "follow": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "step": {
+                          "type": "string",
+                          "enum": [
+                            "getting",
+                            "waiting",
+                            "restarting",
+                            "cannot",
+                            "failed"
+                          ]
+                        },
+                        "percent": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "package-manager",
+                            "own-window",
+                            "installation",
+                            "unpublished",
+                            "policy",
+                            "home-first"
+                          ]
+                        },
+                        "problem": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 400
+                        },
+                        "pressed": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "version",
+                        "step"
+                      ]
+                    }
+                  }
+                },
+                "seenAt": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "connectedAt": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "controlling": {
+                  "type": "boolean"
+                },
+                "restartedSince": {
+                  "type": "boolean"
+                },
+                "updateWork": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "saving",
+                        "resuming"
+                      ]
+                    },
+                    "tasks": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "until": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "tasks"
+                  ]
+                },
+                "updateLetGo": {
+                  "type": "object",
+                  "properties": {
+                    "tasks": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "tasks"
+                  ]
+                },
+                "updating": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "restarting": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "systemPackage": {
+                  "anyOf": [
+                    {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    {
+                      "type": "string",
+                      "const": "maybe"
+                    }
+                  ]
+                },
+                "keepsOwnCopy": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "packageOrder": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "packageLine": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "packageLineUbuntu": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "addressChanged": {
+                  "type": "boolean"
+                },
+                "heldOnLocalNetwork": {
+                  "type": "boolean"
+                },
+                "reachedOn": {
+                  "type": "string",
+                  "enum": [
+                    "local",
+                    "private"
+                  ]
+                },
+                "tailscaleCaller": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "phoneTailscale": {
+                  "type": "object",
+                  "properties": {
+                    "inApp": {
+                      "type": "boolean"
+                    },
+                    "privateNetwork": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "inApp",
+                    "privateNetwork"
+                  ]
+                },
+                "tasks": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "runs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ssh": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "connected",
+                        "connecting",
+                        "reconnecting",
+                        "at-login",
+                        "not-started",
+                        "stopped"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "enum": [
+                        "host-unknown",
+                        "host-changed",
+                        "key-refused",
+                        "key-locked",
+                        "agent-declined",
+                        "agent-not-running",
+                        "forwarding-refused",
+                        "not-set-up",
+                        "other-home"
+                      ]
+                    },
+                    "automaticStartup": {
+                      "type": "string",
+                      "enum": [
+                        "available",
+                        "at-login",
+                        "failed",
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                },
+                "removal": {
+                  "type": "string",
+                  "enum": [
+                    "when-back",
+                    "bringing-work",
+                    "cleaning-up"
+                  ]
+                },
+                "earlier": {
+                  "maxItems": 16,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "carriesOn": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "carrying": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "workSetup": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "starting",
+                        "blocked"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "enum": [
+                        "other-home",
+                        "other-entry",
+                        "removal-unfinished",
+                        "app-place",
+                        "background-off",
+                        "no-background",
+                        "newer-work",
+                        "local-network",
+                        "not-reached"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                },
+                "awake": {
+                  "type": "object",
+                  "properties": {
+                    "keeps": {
+                      "type": "boolean"
+                    },
+                    "power": {
+                      "type": "string",
+                      "enum": [
+                        "plugged",
+                        "battery"
+                      ]
+                    },
+                    "can": {
+                      "type": "boolean"
+                    },
+                    "direction": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    }
+                  },
+                  "required": [
+                    "keeps",
+                    "power",
+                    "can"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "name",
+                "pairedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "devices"
+        ]
+      }
+    },
     "inf:devices:own-name": {
       "effect": "read",
       "reach": "views",
@@ -155550,6 +156209,7 @@
                       "project-name",
                       "project-runs-on",
                       "device-rename",
+                      "device-hours",
                       "theme",
                       "font",
                       "panel",
@@ -156264,6 +156924,7 @@
                       "project-name",
                       "project-runs-on",
                       "device-rename",
+                      "device-hours",
                       "theme",
                       "font",
                       "panel",
@@ -157193,6 +157854,7 @@
                       "project-name",
                       "project-runs-on",
                       "device-rename",
+                      "device-hours",
                       "theme",
                       "font",
                       "panel",
@@ -191877,6 +192539,7 @@
                       "project-name",
                       "project-runs-on",
                       "device-rename",
+                      "device-hours",
                       "theme",
                       "font",
                       "panel",
@@ -192591,6 +193254,7 @@
                       "project-name",
                       "project-runs-on",
                       "device-rename",
+                      "device-hours",
                       "theme",
                       "font",
                       "panel",
@@ -193380,6 +194044,7 @@
                       "project-name",
                       "project-runs-on",
                       "device-rename",
+                      "device-hours",
                       "theme",
                       "font",
                       "panel",

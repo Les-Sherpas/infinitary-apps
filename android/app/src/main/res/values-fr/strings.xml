@@ -5069,6 +5069,13 @@
     <string name="placeHoursPausedPlain">En pause sur %1$s jusqu\'à ce que vos consignes permanentes laissent un ordinateur la prendre. Les messages qui lui sont destinés attendent.</string>
     <string name="placeHoursResumed">Continue sur %1$s : vos consignes permanentes l\'y autorisent à nouveau.</string>
     <string name="placeHoursWait">En attente des horaires où %1$s prend le travail que l’app lui envoie, qui rouvrent à %2$s. Le travail existant reste là où il a commencé.</string>
+    <string name="placeHoursWaitFriday">En attente des horaires où %1$s prend le travail que l’app lui envoie, qui rouvrent vendredi à %2$s. Le travail existant reste là où il a commencé.</string>
+    <string name="placeHoursWaitMonday">En attente des horaires où %1$s prend le travail que l’app lui envoie, qui rouvrent lundi à %2$s. Le travail existant reste là où il a commencé.</string>
+    <string name="placeHoursWaitSaturday">En attente des horaires où %1$s prend le travail que l’app lui envoie, qui rouvrent samedi à %2$s. Le travail existant reste là où il a commencé.</string>
+    <string name="placeHoursWaitSunday">En attente des horaires où %1$s prend le travail que l’app lui envoie, qui rouvrent dimanche à %2$s. Le travail existant reste là où il a commencé.</string>
+    <string name="placeHoursWaitThursday">En attente des horaires où %1$s prend le travail que l’app lui envoie, qui rouvrent jeudi à %2$s. Le travail existant reste là où il a commencé.</string>
+    <string name="placeHoursWaitTuesday">En attente des horaires où %1$s prend le travail que l’app lui envoie, qui rouvrent mardi à %2$s. Le travail existant reste là où il a commencé.</string>
+    <string name="placeHoursWaitWednesday">En attente des horaires où %1$s prend le travail que l’app lui envoie, qui rouvrent mercredi à %2$s. Le travail existant reste là où il a commencé.</string>
     <string name="placeModelWait">En attente d’un ordinateur avec un modèle capable de prendre cette tâche. Le travail existant reste là où il a commencé.</string>
     <string name="placeNamedModelWait">En attente d’un ordinateur dont les connexions donnent accès à %1$s, le modèle que vous avez demandé. Le travail existant reste là où il a commencé.</string>
     <string name="placeOn">sur %1$s</string>

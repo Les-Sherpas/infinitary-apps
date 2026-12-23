@@ -24,7 +24,8 @@ import { pressKey } from "./windowKeys";
  * routing only takes work during those hours"): the captain sets this
  * computer's hours on its Settings -> Devices row, the row says them, and a
  * new task the app places on its own waits, outside them, naming when they
- * open. No standing direction and no decision model take part.
+ * open; once the project names this computer, the task starts there anyway.
+ * No standing direction and no decision model take part.
  *
  * Real: the row, its editor, the saved setting, placement and the wait.
  * Stand-in: the crew's model (`mockProvider`), which only spawns the task.
@@ -91,12 +92,20 @@ test("this computer's hours, set on its Devices row, hold new work the app place
   );
   const editor = page.locator('[data-device-work-hours-editor="this"]');
   await expect(editor).toBeVisible();
-  for (const day of [0, 6]) await editor.locator(`[data-work-hours-day="${day}"]`).check();
+  // Opening the editor puts focus on its first day, so Space ticks it.
+  const sunday = editor.locator('[data-work-hours-day="0"]');
+  await expect(sunday).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(sunday).toBeChecked();
+  await pressKey(editor.locator('[data-work-hours-day="6"]'), "Space");
+  await expect(editor.locator('[data-work-hours-day="6"]')).toBeChecked();
   await editor.locator("[data-work-hours-from]").fill(hours.from);
   await editor.locator("[data-work-hours-to]").fill(hours.to);
   if (evidence) await regionShot(editor, join(evidence, "row-editor.png"));
-  await editor.locator("[data-work-hours-save]").click();
+  await pressKey(editor.locator("[data-work-hours-save]"), "Enter");
   await expect(editor).toBeHidden();
+  // Closing it gives focus back to Change hours.
+  await expect(line.locator("[data-device-work-hours-change]")).toBeFocused();
   const said = page.locator('[data-device-work-hours="this"] [data-device-work-hours-line]');
   await expect(said).toContainText(m.settingsDevicesWorkHoursOnly({ hours: "" }).trim());
   const saved = await page.evaluate(() => window.infinitary.devices.ownName());
@@ -135,4 +144,9 @@ test("this computer's hours, set on its Devices row, hold new work the app place
   const waits = placementHoursWait(HERE.This, hours.opens).words;
   await expect.poll(async () => (await detail()).runsOn?.reason, { timeout: 60_000 }).toBe(waits);
   expect(await detail()).toMatchObject({ status: "open", startedAt: null });
+
+  // A computer named for the work runs it whatever its hours: once the project names this
+  // computer, the waiting task starts outside them.
+  await page.evaluate((repoId) => window.infinitary.devices.runsOn(repoId, null), PROJECT_ID);
+  await expect.poll(async () => (await detail()).startedAt, { timeout: 60_000 }).not.toBeNull();
 });

@@ -376,7 +376,7 @@ export const settingsActs = {
     area: "general",
     tier: "asked",
     change: "inf:devices:set-hours",
-    current: "inf:devices:list",
+    current: "inf:devices:hours",
     value: z.strictObject({
       deviceId: z.string().min(1).max(64),
       hours: z
@@ -398,12 +398,19 @@ export const settingsActs = {
     // i18n-exempt: served to the first mate, a model, never shown
     line: `Set the hours a computer takes work Automatic places, or ${HERE.this}'s with deviceId "this", whenever the captain says when a computer should take work, in any words: windows of weekdays with from and to 24-hour times, a to before its from running past midnight, in the captain's zone unless they name another; hours null is any time. The app itself keeps Automatic work off a computer outside its hours, whichever decision model answers; work the captain names a computer for, and Start now, ignore them. For hours, save no standing direction, and never pin a task with runs_on or keep one in a line.`,
     toRequest: (v) => [v.deviceId, hoursRequest(v.hours)],
-    readValue: devicesBrief,
+    readValue: (current) => {
+      const { own, devices } = current as { own?: WorkHours; devices: DeviceView[] };
+      return {
+        // i18n-exempt: served to the first mate, a model, never shown
+        this: own ? workHoursText(own) : "any time",
+        ...devicesBrief(devices),
+      };
+    },
     // The list read after the change holds no request, so the line is read
     // from the request and names the computer as it showed before.
     trailOf: (args, _result, before) => {
       const [deviceId, hours] = args;
-      const was = deviceOf(before, deviceId);
+      const was = deviceOf((before as { devices?: DeviceView[] } | null)?.devices, deviceId);
       return { deviceId, hours, ...(was ? { was: deviceWords.label(was) } : {}) };
     },
     done: (v) => {

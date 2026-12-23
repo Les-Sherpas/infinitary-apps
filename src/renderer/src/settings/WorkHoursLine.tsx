@@ -1,7 +1,7 @@
 import { dateTimeFormat, formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkHours, WorkHoursWindow } from "@shared/workHours";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Input } from "../design";
 
 const DAYS = [0, 1, 2, 3, 4, 5, 6] as const;
@@ -71,6 +71,14 @@ export function WorkHoursLine({
   onSaved?: () => void;
 }) {
   const [editing, setEditing] = useState(false);
+  // Closing the editor returns focus to Change hours, which it replaced.
+  const [returnFocus, setReturnFocus] = useState(false);
+  const change = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (editing || !returnFocus) return;
+    change.current?.focus();
+    setReturnFocus(false);
+  }, [editing, returnFocus]);
   const row = computerId ?? "this";
   if (editing)
     return (
@@ -80,6 +88,7 @@ export function WorkHoursLine({
         hours={hours}
         onClose={(saved) => {
           setEditing(false);
+          setReturnFocus(true);
           if (saved) onSaved?.();
         }}
       />
@@ -93,6 +102,7 @@ export function WorkHoursLine({
         variant="secondary"
         size="sm"
         aria-label={m.settingsDevicesWorkHoursChangeNamed({ device })}
+        ref={change}
         data-device-work-hours-change=""
         onClick={() => setEditing(true)}
       >
@@ -123,6 +133,11 @@ function WorkHoursEditor({
   const [windows, setWindows] = useState<WorkHoursWindow[]>(hours?.windows ?? [FIRST_WINDOW]);
   const [refusal, setRefusal] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  // Opening the editor moves focus to its first day, as the rename field takes it.
+  const firstDay = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    firstDay.current?.focus();
+  }, []);
   const change = (index: number, next: Partial<WorkHoursWindow>) => {
     setRefusal(null);
     setWindows((all) => all.map((each, at) => (at === index ? { ...each, ...next } : each)));
@@ -175,6 +190,7 @@ function WorkHoursEditor({
               <label key={day} className="fm-devices-aside-say">
                 <input
                   type="checkbox"
+                  ref={index === 0 && day === DAYS[0] ? firstDay : undefined}
                   data-work-hours-day={day}
                   checked={span.days.includes(day)}
                   onChange={(event) =>

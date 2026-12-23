@@ -5230,6 +5230,13 @@
     <string name="placeHoursPausedPlain">Wstrzymano na %1$s, aż twoje stałe wytyczne pozwolą komputerowi ją przejąć. Wiadomości do niej czekają.</string>
     <string name="placeHoursResumed">Kontynuuje na %1$s: twoje stałe wytyczne znów na to pozwalają.</string>
     <string name="placeHoursWait">Oczekiwanie na godziny, w których %1$s przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów o %2$s. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placeHoursWaitFriday">Oczekiwanie na godziny, w których %1$s przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: piątek, %2$s. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placeHoursWaitMonday">Oczekiwanie na godziny, w których %1$s przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: poniedziałek, %2$s. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placeHoursWaitSaturday">Oczekiwanie na godziny, w których %1$s przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: sobota, %2$s. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placeHoursWaitSunday">Oczekiwanie na godziny, w których %1$s przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: niedziela, %2$s. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placeHoursWaitThursday">Oczekiwanie na godziny, w których %1$s przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: czwartek, %2$s. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placeHoursWaitTuesday">Oczekiwanie na godziny, w których %1$s przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: wtorek, %2$s. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placeHoursWaitWednesday">Oczekiwanie na godziny, w których %1$s przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: środa, %2$s. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeModelWait">Oczekiwanie na komputer z modelem, który może przejąć to zadanie. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeNamedModelWait">Oczekiwanie na komputer, którego logowania obsługują model %1$s, o który prosisz. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeOn">na komputerze %1$s</string>

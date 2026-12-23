@@ -37,8 +37,8 @@ export function hoursHandedOver(
     delete devices[oldHomeId];
     if (file.own !== undefined) devices[oldHomeId] = file.own;
   }
+  // The new home's entry stays, as names keep theirs, so a move taken back finds that computer's hours.
   const own = file.devices[newHomeId];
-  delete devices[newHomeId];
   return { version: 1, devices, ...(own !== undefined ? { own } : {}) };
 }
 

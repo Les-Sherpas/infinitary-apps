@@ -1031,6 +1031,23 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(lines).toEqual([
         "set this computer to take work the app places on its own only on Sunday, Saturday from 02:00 to 08:00 (America/Los_Angeles)",
       ]);
+      // The first mate reads this computer's hours back, which the device list leaves out.
+      const own = vi
+        .spyOn(core.services.devices.hours, "of")
+        .mockImplementation((id) =>
+          id === null
+            ? { zone: "America/Los_Angeles", windows: [{ days: [0, 6], from: 120, to: 480 }] }
+            : undefined,
+        );
+      try {
+        const read = await asked("device-hours", { deviceId: "this", hours: null });
+        expect(read.reply.current).toMatchObject({
+          this: "on Sunday, Saturday from 02:00 to 08:00 (America/Los_Angeles)",
+          devices: [expect.objectContaining({ id: "mini" })],
+        });
+      } finally {
+        own.mockRestore();
+      }
     } finally {
       detach();
       list.mockRestore();

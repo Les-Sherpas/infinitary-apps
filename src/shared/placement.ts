@@ -440,13 +440,36 @@ export function placementDirectedHoldWait(
     : waitSaid("other", saidPart("placeHoldWait", { computer }));
 }
 
+const WEEKDAY_WAITS = [
+  "placeHoursWaitSunday",
+  "placeHoursWaitMonday",
+  "placeHoursWaitTuesday",
+  "placeHoursWaitWednesday",
+  "placeHoursWaitThursday",
+  "placeHoursWaitFriday",
+  "placeHoursWaitSaturday",
+] as const;
+
 /**
  * The wait of an Automatic task every computer that could run it keeps off
  * for now by its hours (docs/devices.md, "Work hours"): it waits for
- * `computer`, whose hours open first, at `at`.
+ * `computer`, whose hours open first, at `at`. An opening on another
+ * date names its weekday, which a time alone would read as today; the
+ * weekday is the placing process's own, as its hours' days are read in it.
  */
-export function placementHoursWait(computer: string, at: number): PlacementWait {
-  return waitSaid("other", saidPart("placeHoursWait", { computer, time: { time: at } }));
+export function placementHoursWait(
+  computer: string,
+  at: number,
+  now: number = Date.now(),
+): PlacementWait {
+  const time = { time: at };
+  const opens = new Date(at);
+  return opens.toDateString() === new Date(now).toDateString()
+    ? waitSaid("other", saidPart("placeHoursWait", { computer, time }))
+    : waitSaid(
+        "other",
+        saidPart(WEEKDAY_WAITS[opens.getDay()] ?? "placeHoursWait", { computer, time }),
+      );
 }
 
 /**
@@ -822,6 +845,8 @@ export type ComputerMove = z.infer<typeof computerMoveSchema>;
  */
 export const hoursWatchSchema = z.object({
   watched: z.literal(true).optional(),
+  /** The captain's Start now placed it: no computer's own hours keep it off its computer until it closes. */
+  startNow: z.literal(true).optional(),
   moved: z.number().optional(),
   paused: z
     .object({

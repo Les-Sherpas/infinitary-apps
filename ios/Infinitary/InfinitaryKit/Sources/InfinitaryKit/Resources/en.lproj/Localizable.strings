@@ -4261,6 +4261,13 @@
 "placeHoursPausedPlain" = "Paused on %1$@ until your standing directions let a computer take it. Messages to it wait.";
 "placeHoursResumed" = "Continues on %1$@: your standing directions allow it there again.";
 "placeHoursWait" = "Waiting for the hours %1$@ takes work the app sends it, which next open at %2$@. Existing work stays where it started.";
+"placeHoursWaitFriday" = "Waiting for the hours %1$@ takes work the app sends it, which next open on Friday at %2$@. Existing work stays where it started.";
+"placeHoursWaitMonday" = "Waiting for the hours %1$@ takes work the app sends it, which next open on Monday at %2$@. Existing work stays where it started.";
+"placeHoursWaitSaturday" = "Waiting for the hours %1$@ takes work the app sends it, which next open on Saturday at %2$@. Existing work stays where it started.";
+"placeHoursWaitSunday" = "Waiting for the hours %1$@ takes work the app sends it, which next open on Sunday at %2$@. Existing work stays where it started.";
+"placeHoursWaitThursday" = "Waiting for the hours %1$@ takes work the app sends it, which next open on Thursday at %2$@. Existing work stays where it started.";
+"placeHoursWaitTuesday" = "Waiting for the hours %1$@ takes work the app sends it, which next open on Tuesday at %2$@. Existing work stays where it started.";
+"placeHoursWaitWednesday" = "Waiting for the hours %1$@ takes work the app sends it, which next open on Wednesday at %2$@. Existing work stays where it started.";
 "placeModelWait" = "Waiting for a computer with a model that can take this task. Existing work stays where it started.";
 "placeNamedModelWait" = "Waiting for a computer whose sign-ins serve %1$@, the model you asked for. Existing work stays where it started.";
 "placeOn" = "on %1$@";

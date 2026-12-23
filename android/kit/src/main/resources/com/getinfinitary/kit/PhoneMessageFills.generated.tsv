@@ -4421,6 +4421,13 @@ placeHoursPaused	computer,direction
 placeHoursPausedPlain	computer	
 placeHoursResumed	computer	
 placeHoursWait	computer,time	
+placeHoursWaitFriday	computer,time	
+placeHoursWaitMonday	computer,time	
+placeHoursWaitSaturday	computer,time	
+placeHoursWaitSunday	computer,time	
+placeHoursWaitThursday	computer,time	
+placeHoursWaitTuesday	computer,time	
+placeHoursWaitWednesday	computer,time	
 placeModelWait		
 placeNamedModelWait	model	
 placeOn	computer	

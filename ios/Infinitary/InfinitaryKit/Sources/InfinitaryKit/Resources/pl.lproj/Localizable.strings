@@ -4261,6 +4261,13 @@
 "placeHoursPausedPlain" = "Wstrzymano na %1$@, aż twoje stałe wytyczne pozwolą komputerowi ją przejąć. Wiadomości do niej czekają.";
 "placeHoursResumed" = "Kontynuuje na %1$@: twoje stałe wytyczne znów na to pozwalają.";
 "placeHoursWait" = "Oczekiwanie na godziny, w których %1$@ przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów o %2$@. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeHoursWaitFriday" = "Oczekiwanie na godziny, w których %1$@ przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: piątek, %2$@. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeHoursWaitMonday" = "Oczekiwanie na godziny, w których %1$@ przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: poniedziałek, %2$@. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeHoursWaitSaturday" = "Oczekiwanie na godziny, w których %1$@ przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: sobota, %2$@. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeHoursWaitSunday" = "Oczekiwanie na godziny, w których %1$@ przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: niedziela, %2$@. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeHoursWaitThursday" = "Oczekiwanie na godziny, w których %1$@ przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: czwartek, %2$@. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeHoursWaitTuesday" = "Oczekiwanie na godziny, w których %1$@ przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: wtorek, %2$@. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeHoursWaitWednesday" = "Oczekiwanie na godziny, w których %1$@ przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: środa, %2$@. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeModelWait" = "Oczekiwanie na komputer z modelem, który może przejąć to zadanie. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeNamedModelWait" = "Oczekiwanie na komputer, którego logowania obsługują model %1$@, o który prosisz. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeOn" = "na komputerze %1$@";

@@ -4261,6 +4261,13 @@
 "placeHoursPausedPlain" = "En pausa en %1$@ hasta que tus directrices permanentes dejen que un ordenador la tome. Los mensajes para ella esperan.";
 "placeHoursResumed" = "Sigue en %1$@: tus directrices permanentes vuelven a permitirla allí.";
 "placeHoursWait" = "Esperando el horario en que %1$@ acepta el trabajo que la app le envía, que vuelve a abrirse a las %2$@. El trabajo existente se queda donde empezó.";
+"placeHoursWaitFriday" = "Esperando el horario en que %1$@ acepta el trabajo que la app le envía, que vuelve a abrirse el viernes a las %2$@. El trabajo existente se queda donde empezó.";
+"placeHoursWaitMonday" = "Esperando el horario en que %1$@ acepta el trabajo que la app le envía, que vuelve a abrirse el lunes a las %2$@. El trabajo existente se queda donde empezó.";
+"placeHoursWaitSaturday" = "Esperando el horario en que %1$@ acepta el trabajo que la app le envía, que vuelve a abrirse el sábado a las %2$@. El trabajo existente se queda donde empezó.";
+"placeHoursWaitSunday" = "Esperando el horario en que %1$@ acepta el trabajo que la app le envía, que vuelve a abrirse el domingo a las %2$@. El trabajo existente se queda donde empezó.";
+"placeHoursWaitThursday" = "Esperando el horario en que %1$@ acepta el trabajo que la app le envía, que vuelve a abrirse el jueves a las %2$@. El trabajo existente se queda donde empezó.";
+"placeHoursWaitTuesday" = "Esperando el horario en que %1$@ acepta el trabajo que la app le envía, que vuelve a abrirse el martes a las %2$@. El trabajo existente se queda donde empezó.";
+"placeHoursWaitWednesday" = "Esperando el horario en que %1$@ acepta el trabajo que la app le envía, que vuelve a abrirse el miércoles a las %2$@. El trabajo existente se queda donde empezó.";
 "placeModelWait" = "Esperando una computadora con un modelo que pueda encargarse de esta tarea. El trabajo existente se queda donde empezó.";
 "placeNamedModelWait" = "Esperando una computadora cuyos inicios de sesión ofrezcan %1$@, el modelo que pediste. El trabajo existente se queda donde empezó.";
 "placeOn" = "en %1$@";

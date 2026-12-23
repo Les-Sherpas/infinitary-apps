@@ -114,6 +114,8 @@ describe("AutomaticPlacement and each computer's work hours", () => {
         },
       );
       expect(started && "computerId" in started).toBe(true);
+      // The captain's answer on this change's review: it keeps running until it closes.
+      expect(w.tasks.get(task.id)?.shape?.hours_watch).toEqual({ startNow: true });
     } finally {
       w.dispose();
     }

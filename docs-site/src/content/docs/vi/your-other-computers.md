@@ -15,7 +15,7 @@ source:
   "#choose-what-a-computer-can-do":
     "d74e9ce99a500953"
   "#the-hours-a-computer-takes-work":
-    "7a96698ab16b79f3"
+    "3286d518b0f379ed"
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
@@ -170,11 +170,11 @@ Trên máy tính đang chạy thuyền phó của bạn, tắt **Chạy thuyền
 Dưới **Có thể nhận công việc**, mỗi máy tính chạy công việc, kể cả máy tính nơi thuyền phó của bạn ở, cho biết khi nào nó nhận công việc ứng dụng tự gửi cho nó: bất kỳ lúc nào, hoặc chỉ trong khung giờ bạn đã đặt cho nó.
 **Đổi khung giờ** mở chúng ngay tại chỗ: chọn các ngày, một giờ **Từ** và một giờ **Đến** cho mỗi khung giờ, rồi nhấn **Lưu khung giờ**; giờ kết thúc trước giờ bắt đầu sẽ kéo qua nửa đêm.
 **Bất kỳ lúc nào** xóa chúng.
-Bạn cũng có thể nói với thuyền phó của bạn, bằng lời của chính bạn, khi nào một máy tính nên nhận công việc, và thuyền phó sẽ đặt đúng khung giờ đó sau khi hỏi bạn.
+Bạn cũng có thể nói với thuyền phó của bạn, bằng lời của chính bạn, khi nào một máy tính nên nhận công việc, và thuyền phó sẽ đặt đúng khung giờ đó theo lời bạn.
 
 Ngoài khung giờ của nó, ứng dụng không gửi tác vụ mới nào cho máy tính đó: ứng dụng chọn một máy tính khác, hoặc tác vụ chờ và cho biết khi nào khung giờ của máy tính đầu tiên bắt đầu.
 Công việc đã ở đó khi khung giờ của nó kết thúc sẽ chuyển sang một máy tính khác khi hết lượt, hoặc tạm dừng cho đến khi khung giờ bắt đầu lại.
-Một tác vụ bạn gửi đến một máy tính theo tên, hoặc bắt đầu bằng **Bắt đầu ngay**, vẫn được gửi đi vào bất kỳ lúc nào.
+Một tác vụ bạn gửi đến một máy tính theo tên, hoặc bắt đầu bằng **Bắt đầu ngay**, vẫn được gửi đi vào bất kỳ lúc nào và tiếp tục chạy ở đó cho đến khi xong.
 
 ### Thêm một máy tính chỉ nhận công việc {#add-a-computer-that-only-takes-work}
 

@@ -15,7 +15,7 @@ source:
   "#choose-what-a-computer-can-do":
     "d74e9ce99a500953"
   "#the-hours-a-computer-takes-work":
-    "7a96698ab16b79f3"
+    "3286d518b0f379ed"
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
@@ -170,11 +170,11 @@ Auf dem Computer, der deinen ersten Offizier ausführt, fragt das Ausschalten vo
 Unter **Kann Arbeit übernehmen** sagt jeder Computer, der Arbeit ausführt, auch der, auf dem dein erster Offizier lebt, wann er Arbeit übernimmt, die die App ihm von sich aus schickt: jederzeit oder nur zu den Zeiten, die du ihm gegeben hast.
 **Zeiten ändern** öffnet sie an Ort und Stelle: Wähl die Tage, für jeden Zeitraum eine Uhrzeit bei **Von** und bei **Bis**, und drück **Zeiten speichern**; ein Ende vor dem Beginn reicht über Mitternacht hinaus.
 **Jederzeit** löscht sie.
-Du kannst deinem ersten Offizier auch in deinen eigenen Worten sagen, wann ein Computer Arbeit übernehmen soll, und er legt dieselben Zeiten fest, nachdem er dich gefragt hat.
+Du kannst deinem ersten Offizier auch in deinen eigenen Worten sagen, wann ein Computer Arbeit übernehmen soll, und er legt dieselben Zeiten nach deinen Worten fest.
 
 Außerhalb seiner Zeiten schickt die App diesem Computer keine neue Aufgabe: Sie wählt einen anderen Computer, oder die Aufgabe wartet und sagt, wann die Zeiten des ersten Computers beginnen.
 Arbeit, die schon dort ist, wenn seine Zeiten enden, zieht am Ende ihres Durchgangs auf einen anderen Computer um oder pausiert, bis die Zeiten wieder beginnen.
-Eine Aufgabe, die du einem Computer namentlich schickst oder mit **Jetzt starten** startest, läuft weiterhin jederzeit los.
+Eine Aufgabe, die du einem Computer namentlich schickst oder mit **Jetzt starten** startest, läuft weiterhin jederzeit los und läuft dort weiter, bis sie fertig ist.
 
 ### Einen Computer hinzufügen, der nur Arbeit übernimmt {#add-a-computer-that-only-takes-work}
 

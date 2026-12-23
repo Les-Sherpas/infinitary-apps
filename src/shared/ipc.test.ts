@@ -664,6 +664,7 @@ describe("ipc contract", () => {
       "inf:devices:forge-sign-in-cli",
       "inf:devices:forge-sign-in-key",
       "inf:devices:forge-sign-out",
+      "inf:devices:hours",
       "inf:devices:invite",
       "inf:devices:keep",
       "inf:devices:list",
