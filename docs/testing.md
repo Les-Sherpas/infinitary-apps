@@ -554,6 +554,9 @@ A retry would not do it: electron-builder already retries a server error three t
   On macOS it also restores the app's own git archives for both chips (`scripts/ensure-bundled-git.ts`, dugite-native's archives) under a key naming the `dugite` version, through `INFINITARY_BUNDLED_GIT_CACHE` (`docs/forge.md`, "The app's own git").
   The script checks each restored archive against dugite's checksum and downloads again only one that differs.
   The action's `zips` input names the Electron zips a job reads beyond its install's own, which join the cache key: the Mac check's lane names both Mac zips for its universal package.
+  Both folders sit in `.release-server-downloads/` at the top of the job's workspace, which git ignores, and the action names them to the cache by that relative path, so every runner saves and reads the same entries.
+  The runner's temporary folder would not do: `actions/cache` ties an entry to its path as written, and that folder sits elsewhere on GitHub's Macs than on the placement service's virtual Macs, so a batch's lanes on GitHub's Macs would never read the entries `main`'s virtual Macs save and would download Electron from the release server again.
+  `actions/cache` also refuses a path that climbs out of the workspace with `..`.
   Two installs go without it: `release.yml`'s signing job, which runs on the project's own Mac, whose home keeps both downloads between jobs, and restores nothing from the Actions cache into the app it signs; and an install allowed to fail (`continue-on-error`).
 - **Every step that packages the app with electron-builder in the release path** - the Mac check's universal package, and a release's Mac and Linux packages - first runs `.github/actions/electron-download/zips.mjs`.
   It checks each zip the package reads against the checksums Electron's own package ships, in the cache electron-builder reads, and downloads only a zip that cache lacks.
@@ -568,7 +571,7 @@ A retry would not do it: electron-builder already retries a server error three t
 - **The publication job's keyless fetch-backs** must ask the release server for the taps' copies, since the copy they check is the one Homebrew fetches, so they wait out its outages instead: each keyless download, Cloudflare's too, goes through the workflow's own `scripts/fetch-without-credential.sh`, which tries a server error or a lost connection again for up to 30 minutes a file and fails on any other answer, such as a 404, after five more tries (`docs/alpha.md`, "The signed channel workflow").
   `tests/release-workflows-handoff.test.ts` runs each of those steps against a stand-in server that answers 504 first.
 - `tests/workflow-hygiene.test.ts` holds every install and every package step to these.
-  `tests/ensure-electron-installed.test.ts` runs the download action's steps with Electron's own installer and the app's git script, and each zips reader step, against a stand-in server, and `tests/electron-builder-tools.test.ts` runs the tools action's steps with electron-builder's own downloader.
+  `tests/ensure-electron-installed.test.ts` runs the download action's steps with Electron's own installer and the app's git script, and each zips reader step, against a stand-in server, runs its first step on a GitHub Mac's folders and a virtual Mac's, which must name the same cache paths, and `tests/electron-builder-tools.test.ts` runs the tools action's steps with electron-builder's own downloader.
 
 ## pnpm's own download
 
