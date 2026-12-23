@@ -25,7 +25,7 @@ import { keepPhoneFailureLogs, runPhoneLog } from "./phone-failure-logs.ts";
 import { GATE_SIMULATOR, removePhoneLeftovers, SCRATCH_PREFIX } from "./phone-leftovers.ts";
 import { buildPhoneHinge, type PhoneHinge, type PhoneKey, type PhoneTurn, pressPhoneKey, setPhoneHinge, turnPhone } from "./phone-hinge.ts";
 import { phoneRecording } from "./phone-recording.ts";
-import { phoneBuildArguments, readPhoneBuildIdentity, useSharedPhoneBuild } from "./phone-build.ts";
+import { phoneBuildArguments, phoneGateEnvs, phonePackageResolveArguments, readPhoneBuildIdentity, swiftPackageResolveArguments, useSharedPhoneBuild } from "./phone-build.ts";
 import { checkPhoneBundleLoads } from "./phone-bundle-loads.ts";
 import { endPhoneHang, PHONE_COMMAND_BUDGET_MS, PHONE_WRAP_UP_BUDGET_MS, PhoneDeadlinePassed, phoneCommandBudget, phoneCommandName, phonePartBudget, withinPhoneDeadline } from "./phone-deadlines.ts";
 import { startPhoneGuestObserver } from "./phone-guest-observer.ts";
@@ -186,8 +186,10 @@ process.env.INFINITARY_LOCAL_CODESIGN_DIR = join(home, "signing-unused");
 process.env.INFINITARY_MANAGED_POLICY_DIR = join(root, "no-managed-policy");
 startPhoneLoadClock();
 const runner = await openModuleRunner();
-const { hostEnv } = await runner.import<typeof import("../src/core/hostEnv")>(join(REPO_ROOT, "src/core/hostEnv.ts"));
-const env = { ...hostEnv(), HOME: home, CFFIXED_USER_HOME: home };
+const core = await runner.import<typeof import("../src/core/hostEnv")>(join(REPO_ROOT, "src/core/hostEnv.ts"));
+const { env, packageFetch } = phoneGateEnvs(core, home);
+// INF-16766: from here only the package resolution holds the shell's key, so nothing in this process hands it on either.
+delete process.env[core.GIT_KEY_ENV];
 let activity: ReturnType<typeof startPhoneActivity>;
 try { activity = startPhoneActivity(env, invokingHome); }
 catch (error) { await runner.close(); runPlace.close(); throw error; }
@@ -622,6 +624,7 @@ const everyPartOn = async (starting: Map<string, Promise<Lane>>, xcode: string) 
   if (shared && "plan" in shared) console.log(`Using the build this check's first job shared, of this version; not building the app here`);
   else {
     if (shared) console.log(`::notice::Not using a shared build: ${shared.refusal}. Building the app here.`);
+    await run("xcodebuild", phonePackageResolveArguments(join(root, "DerivedData"), packageCache), false, undefined, undefined, packageFetch);
     const building = Date.now();
     await run("xcodebuild", phoneBuildArguments(join(root, "DerivedData"), packageCache));
     console.log(`Built the app for testing in ${((Date.now() - building) / 60_000).toFixed(1)} minutes`);
@@ -920,18 +923,24 @@ try {
     await removePhoneLeftovers(run, env).catch((error: Error) =>
       console.log(`Leftovers of earlier phone checks were not removed: ${error.message}`));
   }
+  // INF-16766: the package tests and the Mac's parts build from the gate's package build, resolved first (`phoneGateEnvs`).
+  const resolveSwiftPackages = () => run("swift", swiftPackageResolveArguments(join(root, "swift-build"), packageCache), false,
+    undefined, undefined, packageFetch);
   // INF-5387's plan, piece 2: a request's dealt jobs run the package tests once, in its first job.
   if (!onePartOnly && !values["skip-package-tests"]) {
     // A failed check here is reported, and the simulator tests still run (INF-663). INF-2125 piece 3: the
     // generated files' checks are `pnpm check`'s, which every pull request runs on Linux.
     const testing = Date.now();
     failures = await runEveryCheck([
-      () => run("swift", ["test", "--package-path", "ios/Infinitary/InfinitaryKit", "--scratch-path", join(root, "swift-build"),
-        "--cache-path", packageCache]),
+      async () => {
+        await resolveSwiftPackages();
+        await run("swift", ["test", "--package-path", "ios/Infinitary/InfinitaryKit", "--scratch-path", join(root, "swift-build"),
+          "--cache-path", packageCache]);
+      },
     ], () => interrupted);
     console.log(`Ran the Swift package tests in ${((Date.now() - testing) / 60_000).toFixed(1)} minutes`);
     for (const failure of failures) console.log(`::error::${failure}`);
-  }
+  } else if (!onePartOnly && left.some((job) => partOnMac(job.part))) await resolveSwiftPackages();
   await (values.mac ? macPart() : values.xctestrun ? onePart() : everyPart());
   if (failures.length > 0) throw new Error(`The simulator tests passed, but ${failures.length} earlier check(s) failed: ${failures.join("; ")}`);
   console.log(only ? `Native ${only === "waits" ? "wait-clock" : "tool"} tests passed on ${devices.join(" and ")}, with disposable simulators and homes.`
