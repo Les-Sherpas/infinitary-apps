@@ -31745,8 +31745,12 @@ ${events}` : prompt;
         count: spec.days.length * automationTimes(spec).length
       });
     }
-    const perDay = spec.kind === "daily" ? automationTimes(spec).length : Math.round(24 * 60 / spec.minutes);
-    if (perDay >= 1) return settingsAutomationCostDay({ count: perDay });
+    if (spec.kind === "daily") {
+      return settingsAutomationCostDay({ count: automationTimes(spec).length });
+    }
+    if (spec.minutes <= 24 * 60) {
+      return settingsAutomationCostDay({ count: Math.round(24 * 60 / spec.minutes) });
+    }
     const perWeek = Math.round(7 * 24 * 60 / spec.minutes);
     return perWeek >= 1 ? settingsAutomationCostWeek({ count: perWeek }) : null;
   }

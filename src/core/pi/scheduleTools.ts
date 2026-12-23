@@ -4,7 +4,11 @@ import { seatTool } from "../axi/appToolWords";
 import { localTimeZone } from "../orchestrator/calendar";
 import { scheduleText } from "../orchestrator/scheduler";
 import { boundTool, parseWithZodRefusal, stringEnum } from "../session/tools";
-import { MIN_INTERVAL_MINUTES, type ScheduleRecord, type ScheduleSpec } from "../storage/scheduleStore";
+import {
+  MIN_INTERVAL_MINUTES,
+  type ScheduleRecord,
+  type ScheduleSpec,
+} from "../storage/scheduleStore";
 
 /**
  * The Firstmate agent's scheduling tools (R3). The agent may create
@@ -44,8 +48,7 @@ export function createScheduleTools(delegate: ScheduleDelegate) {
   const schedule = boundTool({
     name: "schedule_prompt",
     label: "Schedule prompt",
-    description:
-      `Schedule [fm-op]: one of every_minutes (min 15), daily_at (HH:MM, or several comma-separated for one rule that runs at each; optional days, IANA time_zone; default local), at_time (ISO 8601), on_event (integration/event; event_filter from integrations). Every clock run is a turn of yours even when nothing changed, so keep clocks for jobs that need judgment each run. ${SOONER} A started task's wait on a time is update_task hold, not a schedule. Put all context in prompt. Runs while the app does; missed runs fold. Closing words are its found line. Draft if details open.`,
+    description: `Schedule [fm-op]: one of every_minutes (min 15), daily_at (HH:MM, or several comma-separated for one rule that runs at each; optional days, IANA time_zone; default local), at_time (ISO 8601), on_event (integration/event; event_filter from integrations). Every clock run is a turn of yours even when nothing changed, so keep clocks for jobs that need judgment each run. ${SOONER} A started task's wait on a time is update_task hold, not a schedule. Put all context in prompt. Runs while the app does; missed runs fold. Closing words are its found line. Draft if details open.`,
     parameters: Type.Object({
       prompt: Type.String(),
       every_minutes: Type.Optional(Type.Number()),

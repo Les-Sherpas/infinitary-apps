@@ -189,7 +189,8 @@ Settings → Automation lists the rules on the left, with New automation at the 
 
 Setup's When caption and the Turn on review say what a rule costs in first mate turns, from its schedule alone (`automationCostWords` in `src/renderer/src/settings/automationWords.ts`; INF-11295's part 2).
 
-- A clock rule: every run is a first mate turn, even when nothing changed. An every-N-minutes rule runs about 1,440 ÷ N times a day ("Runs about 96 times a day" at 15), a daily rule as many times as it has times of day, and a weekly rule its days times its times a week; a rule rarer than once a day is counted by the week, and one rarer than once a week says nothing.
+- A clock rule: every run is a first mate turn, even when nothing changed.
+  An every-N-minutes rule runs about 1,440 ÷ N times a day ("Runs about 96 times a day" at 15), a daily rule as many times as it has times of day, and a weekly rule its days times its times a week; a rule rarer than once a day is counted by the week, and one rarer than once a week says nothing.
   A one-time rule runs once, as one turn.
   In Setup it is a second line under the next runs (`data-automation-when-cost`), and in the review the Cost line under Next runs.
 - A watch ("Watches"): its looks are the app's own and cost nothing from the person's plan, and each change is one turn; under `wait-15` at most 4 an hour, and under `every` at most one per look, 60 an hour at one look a minute.
