@@ -383,6 +383,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/helper/fromHome.test.ts",
       "src/core/helper/helper.test.ts",
       "src/core/helper/helperSsh.test.ts",
+      "src/core/helper/privateNetworkLook.test.ts",
       "src/core/helper/signIns.test.ts",
       "src/core/helper/windowKept.test.ts",
       "src/core/helper/workRecordHeld.test.ts",

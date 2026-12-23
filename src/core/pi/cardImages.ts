@@ -35,6 +35,7 @@ import {
 import type { CardDemo, CardPicture } from "@shared/cards";
 import { hasHook, hasHookClass, hookAttributes, hookValue } from "@shared/codeNames";
 import { Parser } from "htmlparser2";
+import type { ProtectedPlaces } from "../files/fileReach";
 import { readFont } from "../fontFormat";
 import { isGif, MAX_GIF_DEMO_BYTES, readDemoGif } from "../gifFormat";
 import { type PictureFormat, type PictureSize, readPicture } from "../pictureFormat";
@@ -237,11 +238,11 @@ export type FirstmateCardFolders = {
   /** Each task the card names, in the order it names them. */
   tasks: FirstmateCardTask[];
   /**
-   * The app's own sign-ins and keys on this computer (`protectedPlaces`): a
-   * card file that reaches one, a hard link in a named evidence folder
-   * included, is refused as a crewmate's is.
+   * Closed places on this computer (`protectedPlaces`): a card file that
+   * reaches one, a hard link in a named evidence folder included, is refused
+   * as a crewmate's is.
    */
-  protectedPlaces?: readonly string[];
+  protectedPlaces?: ProtectedPlaces;
   probe?: MediaProbe;
   typefaceProbe?: TypefaceProbe;
 };

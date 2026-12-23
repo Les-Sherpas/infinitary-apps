@@ -431,6 +431,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/e2e-lanes.test.ts` | playwright --list over every spec, and the real runner over fixture specs | 60 s; 180 s on the listing (Linux fastest 35.7 s; it grows with the suite) |
 | `tests/failure-annotations.test.ts` | the real Playwright and Vitest configurations over one failing fixture test each, a generator's check in a scratch tree and the merge batch's stop steps in bash, as a check inside GitHub Actions runs them | 15 s (a Mac fastest 0.6 s a case; not yet measured on Linux) |
 | `tests/batch-read.test.ts` | real git: a project served from a folder, fetched by the merge batch's `Read the batch` step in bash as a check inside GitHub Actions runs it | 5 s default (Mac fastest 0.36 s) |
+| `tests/language-seeds.test.ts` | real git: a scratch project whose batch branch adds a seeded home, read by the language ledger's growth check | 5 s default |
 | `tests/batch-confirm-action.test.ts` | the merge batch confirm's browser step in bash, as a check inside GitHub Actions runs it | 5 s default |
 | `tests/android-gradle-retries.test.ts` | each Android workflow's Gradle retries step in bash, as a check inside GitHub Actions runs it | 5 s default |
 | `tests/android-emulator-stop.test.ts` | node stand-ins for the emulator's programs, a stand-in adb and `ps`, as the Android journeys job's emulator stop reads and kills them, and 32 real shells holding 40 KiB arguments that make that list pass 1 MiB | 5 s default (Mac fastest 0.46 s) |
