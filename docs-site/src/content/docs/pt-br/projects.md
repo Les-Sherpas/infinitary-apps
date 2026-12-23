@@ -7,7 +7,7 @@ source:
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
-    "706bd5f27a5ff0c5"
+    "84ac770fc26786cb"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -105,6 +105,8 @@ Se a conta de um projeto sair ou perder o acesso, as tarefas dele esperam em um 
 
 Em **Configurações → Integrações**, pressione **Alterar** em **Commits como**, abaixo de um login no grupo de um computador, para definir o nome e o e-mail dos novos commits de tarefas nesse computador.
 Escolha **Usar as configurações do Git** para manter o padrão.
+Se nenhum dos dois definir um nome, os novos commits levam o endereço privado de commit que o GitHub ou o GitLab dá à sua conta, que os vincula a você sem mostrar seu e-mail; **Commits como** mostra esse endereço.
+Em um GitHub Enterprise Server, esse endereço pode não ser vinculado à sua conta.
 Isso não altera seu login nem os commits anteriores.
 
 ## Vários repositórios em um projeto {#several-repositories-in-one-project}

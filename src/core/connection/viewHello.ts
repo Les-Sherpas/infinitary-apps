@@ -20,6 +20,7 @@ import {
   CREW_LABELS,
   DEVICE_ADDS_BY_ADDRESS,
   DEVICE_SAVED_NAMES,
+  FORGE_ACCOUNT_ADDRESS,
   FORGE_ACCOUNTS,
   FORGE_ACCOUNTS_UNREAD,
   FORGE_COMMIT_IDENTITY,
@@ -120,6 +121,7 @@ export function unreadLook(hello: ViewHello): string[] {
   return [
     ...(listsChange(hello.changes, FORGE_COMMIT_IDENTITY) ? [] : ["commitIdentity"]),
     ...(listsChange(hello.changes, FORGE_ACCOUNTS) ? [] : [FORGE_ACCOUNTS_UNREAD]),
+    ...(listsChange(hello.changes, FORGE_ACCOUNT_ADDRESS) ? [] : ["accountAddress"]),
     ...(viewHas(hello, "language-choice") ? [] : ["language"]),
     ...(viewHas(hello, "font-choice") ? [] : ["fonts"]),
     ...(listsChange(hello.changes, AMBIENT_MUSIC) ? [] : ["ambientMusic", "ambientVolume"]),

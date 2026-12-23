@@ -42,6 +42,16 @@ An unreadable explicit identity stops session startup instead of substituting an
 Signing out or switching accounts on the same host removes the saved identity; renewing or signing in again to the same verified account keeps it, but a new sign-in invalidates outstanding editor saves.
 The choice changes neither authentication nor existing commits, running shells, batch credit or merge commits made by the host.
 
+A crewmate session's commits carry, highest first: the connection's Commits as, Git's saved settings in the working copy, the signed-in account's private commit address, then `Infinitary <infinitary@localhost>` (`sessionCommitName`, `src/core/workspace/commitName.ts`).
+The private address is the one the host issues so a commit links to the account without its own email: `<id>+<login>@users.noreply.<host>` on GitHub and GitHub Enterprise, and `<id>-<username>@users.noreply.<host>` on GitLab, named by the account's display name, else its login (`src/core/forge/accountAddress.ts`).
+A self-managed GitLab whose administrator renamed its private commit domain issues another address, which the app cannot read, so commits there link to no account until Commits as or Git's settings name one.
+GitHub documents the private address for github.com and GitHub Enterprise Cloud only, so on a GitHub Enterprise Server the address may link to no account; Commits as or Git's settings name one that does.
+The address is read with who the account is when the sign-in is made, and again on each health read, which also teaches it to a sign-in made by an earlier version and follows a renamed account; it is kept in the sign-in's file and never read when a session starts.
+A sign-in through GitHub CLI, a Bitbucket sign-in, and a sign-in whose host could not say who it is keep none, so their commits fall back to Infinitary.
+The address is each account's own: a project on a host with several accounts commits under the address of the account serving it ("Several accounts on one host"), and each computer that runs work uses its own sign-in for the account its task's working copy was made for (`projectCommitNames` and `accountCommitNames`, `src/core/forge/commitAs.ts`).
+With nothing saved under Commits as, the row says Git's settings on that computer, else the account's name and private address where it has one.
+The app's own commits and a batch's scratch commits keep the Infinitary name (`APP_GIT_IDENTITY`, `src/core/workspace/git.ts`).
+
 ## The working branch
 
 Settings → Projects' Working branch names the branch new work starts from, is brought up to date with, and is offered onto.
@@ -1644,7 +1654,7 @@ A change reaches the line only once its merge run has read its branch where the 
 So with no batch open, a change approved a few seconds after another can reach the line first, form a batch alone and merge ahead of it, and where the two clash the earlier-approved one is then the one left out.
 The combine fetches the default branch and each change's pushed branch into the project's folder and writes one commit per change on top with git's plumbing alone (`merge-tree --write-tree`, `commit-tree`), so no file and no branch of the folder moves.
 Each commit carries its author's squash subject and body, under the change's first author with a `Co-authored-by` line for everyone else who wrote its commits ("Credit on a batch's commit").
-A crew commit uses the executing computer’s explicit identity for the task branch’s connection, or Git’s settings and then Infinitary when none is configured (see the connection settings above).
+A crew commit uses the executing computer’s explicit identity for the task branch’s connection, or Git’s settings, then the account’s private commit address, then Infinitary when none is configured (see the connection settings above).
 The scratch commits the combine writes only to compute a change's own difference, which never reach the batch branch, carry the app's own identity (`APP_GIT_IDENTITY`, docs/infinitary-rename.md).
 A change built on another task's approved version that has not merged (docs/task-graph.md, "A part that starts at approval") names that task as `after` and its branch as `base` when its approval puts it in line (`ChangeMerge.mergeInBatch`).
 It waits in line, with no left-out note, until that task's change is carried ahead of it, then goes right behind it in the same batch or in a later one, whatever order the approvals came in (`carried`, `inTurn`).

@@ -7,7 +7,7 @@ source:
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
-    "706bd5f27a5ff0c5"
+    "84ac770fc26786cb"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -105,6 +105,8 @@ Si la cuenta de un proyecto cierra sesión o pierde el acceso, sus tareas espera
 
 En **Ajustes → Integraciones**, pulsa **Cambiar** en **Confirma como**, debajo de un inicio de sesión en el grupo de una computadora, para elegir el nombre y el correo de las nuevas confirmaciones de las tareas en esa computadora.
 Elige **Usar la configuración de Git** para mantener los valores predeterminados.
+Si ninguno indica un nombre, las nuevas confirmaciones llevan la dirección privada de commits que GitHub o GitLab da a tu cuenta, que las vincula contigo sin mostrar tu correo; **Confirma como** la muestra.
+En un GitHub Enterprise Server, esa dirección puede no vincularse con tu cuenta.
 Esto no cambia tu inicio de sesión ni los commits anteriores.
 
 ## Varios repositorios en un proyecto {#several-repositories-in-one-project}

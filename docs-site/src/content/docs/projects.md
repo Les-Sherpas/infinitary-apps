@@ -76,6 +76,8 @@ If a project's account is signed out or loses access, its tasks wait on a card t
 
 In **Settings → Integrations**, press **Change** on **Commits as**, under a sign-in in a computer's group, to set the name and email for new task commits on that computer.
 Choose **Use Git’s settings** to keep the default.
+When neither names anyone, new commits carry the private commit address GitHub or GitLab gives your account, which links them to you without showing your email; **Commits as** shows it.
+On a GitHub Enterprise Server that address may not link to your account.
 This changes neither your sign-in nor past commits.
 
 ## Several repositories in one project

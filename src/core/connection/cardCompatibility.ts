@@ -28,6 +28,8 @@ import { type ActionReads, frameWithoutUnreadActions } from "./taskAllow";
 export const FORGE_COMMIT_IDENTITY = contractChange("forge-commit-identity");
 /** Several sign-ins on one code host, each by its key (`forge-accounts.md`). */
 export const FORGE_ACCOUNTS = contractChange("forge-accounts");
+/** A sign-in's private commit address (`forge-account-address.md`). */
+export const FORGE_ACCOUNT_ADDRESS = contractChange("forge-account-address");
 /** The ambient music's switch and volume in the look (`ambient-music.md`). */
 export const AMBIENT_MUSIC = contractChange("ambient-music");
 export const AMBIENT_PAUSE = contractChange("ambient-pause");
@@ -405,22 +407,28 @@ export function threadLinesFor(
  */
 export function lookFor(channel: string, value: unknown, unread: readonly string[]): unknown {
   if (unread.length === 0 || !value || typeof value !== "object") return value;
+  const signInFields = [
+    ...(unread.includes("commitIdentity") ? ["commitIdentity", "identityRevision"] : []),
+    ...(unread.includes("accountAddress") ? ["accountAddress"] : []),
+  ];
   const forgeRows =
-    ["inf:forges", "inf:forges:list", "inf:forges:cancel", "inf:forges:sign-out"].includes(
-      channel,
-    ) &&
+    [
+      "inf:forges",
+      "inf:forges:list",
+      "inf:forges:cancel",
+      "inf:forges:commit-identity",
+      "inf:forges:sign-out",
+    ].includes(channel) &&
     "signIns" in value &&
     Array.isArray(value.signIns);
-  if (forgeRows && (unread.includes("commitIdentity") || unread.includes(FORGE_ACCOUNTS_UNREAD))) {
+  if (forgeRows && (signInFields.length > 0 || unread.includes(FORGE_ACCOUNTS_UNREAD))) {
     // A view from before several accounts reads one row per host: each host's first account.
     const rows = unread.includes(FORGE_ACCOUNTS_UNREAD)
       ? firstAccountRows(value.signIns as unknown[]).map((row) => without(row, ["key", "user"]))
       : (value.signIns as unknown[]);
     return {
       ...value,
-      signIns: unread.includes("commitIdentity")
-        ? rows.map((row) => without(row, ["commitIdentity", "identityRevision"]))
-        : rows,
+      signIns: signInFields.length > 0 ? rows.map((row) => without(row, signInFields)) : rows,
     };
   }
   if (channel === "inf:settings:appearance:get") return appearanceFor(value, unread);

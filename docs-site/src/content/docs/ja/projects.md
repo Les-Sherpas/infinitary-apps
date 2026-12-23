@@ -7,7 +7,7 @@ source:
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
-    "706bd5f27a5ff0c5"
+    "84ac770fc26786cb"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -105,6 +105,8 @@ GitHub、GitLab、GitHub Enterprise、Bitbucket には複数のアカウント�
 
 **設定 → 連携**で、コンピューターのグループ内のサインインの下にある**コミットの作成者**の**変更**を押し、そのコンピューターでの新しいタスクのコミットに使う名前とメールアドレスを設定します。
 既定の動作を維持するには **Git の設定を使用**を選びます。
+どちらにも名前がない場合、新しいコミットには GitHub または GitLab があなたのアカウントに発行する非公開のコミット用アドレスが入り、メールアドレスを見せずにあなたに結び付きます。**コミットの作成者**にそのアドレスが表示されます。
+GitHub Enterprise Server では、このアドレスがアカウントに結び付かない場合があります。
 サインインや過去のコミットは変わりません。
 
 ## 1 つのプロジェクトに複数のリポジトリを入れる {#several-repositories-in-one-project}
