@@ -1051,6 +1051,7 @@ export const TASKS_QUERY_TOOL_DESCRIPTION = [
   "Key reads: reports with their whole asks, cards, choices, brief, checks/reviews, sessions, earlier attempt. Timeline and exact sources only with field: timeline.",
   "Resolution is facts; HANDOFF governs authorization.",
   "A key read is an overview: long fields are named with their length, one field read away; card_words is the newest card's words, card its markup.",
+  "A text search's row adds match: where it matched (in), its ref and a snippet.",
 ].join(" ");
 
 /**
@@ -1361,7 +1362,12 @@ const TASKS_QUERY_PARAMETERS = {
       description: "1-based character offset in that field; requires field. nextOffset continues.",
     }),
   ),
-  text: Type.Optional(Type.String({ description: "Substring over title and goal" })),
+  text: Type.Optional(
+    Type.String({
+      description:
+        "Words: a typed key, then title or goal substring matches, then tasks ranked by these words in reports, cards, card answers, the captain's messages and thread replies",
+    }),
+  ),
   tag: Type.Optional(
     Type.String({
       description:

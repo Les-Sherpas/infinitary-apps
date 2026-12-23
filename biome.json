@@ -704,6 +704,7 @@
         "!src/core/threadsEndIdle.integration.test.ts",
         "!src/core/sql/sqlService.test.ts",
         "!src/core/recordReads/recordReader.integration.test.ts",
+        "!src/core/tasks/taskSearch.integration.test.ts",
         "!src/core/files/fileReachLocks.integration.test.ts",
         "!src/core/files/arrivingReach.bounded.test.ts",
         "!src/core/personal/panelKeptFiles.integration.test.ts",

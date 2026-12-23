@@ -1041,6 +1041,7 @@ export class CrewToolHooks {
   taskQueryReach(): TaskQueryReach {
     return {
       select: this.core.options.taskSelection,
+      matches: this.core.options.taskMatches,
       timeline: this.core.options.taskTimeline,
       time: this.core.options.taskTime,
       pendingResponses: (taskId) => this.core.options.inbox.pendingResponses(taskId),

@@ -68,6 +68,7 @@ import {
 } from "./taskRecordMigrations";
 import { migrateTaskRecordRetirement } from "./taskRecordProjection";
 import { REPETITION_TABLES } from "./taskRepetitionStore";
+import { addTaskSearchIndex } from "./taskSearchIndex";
 import { addTaskTimeTotals } from "./taskTimeMigration";
 import { migratePublishedViews } from "./views";
 
@@ -1743,4 +1744,6 @@ export const MIGRATIONS: readonly Migration[] = [
   // account. The project view reads it as `forgeAccount`, optional, so an
   // older version reads past it. Dropping the column reverses it.
   (db) => addColumn(db, "repos", "forge_account", "TEXT"),
+  // The record's word index for the tasks search; its own comment says what and how to undo it.
+  addTaskSearchIndex,
 ];

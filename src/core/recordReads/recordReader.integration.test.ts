@@ -119,7 +119,11 @@ describe("finding A: the actual background record reader", () => {
         expect(scores.score(reading, AT, GROK.id, data).charge?.accountId).toBe(reading.accountId);
       expect(mainData).not.toHaveBeenCalled();
       mainData.mockRestore();
-      expect(found).toEqual({ ids: [`history-${AUDIT_RECORD_TASKS - 1}`], total: 1 });
+      expect(found).toEqual({
+        ids: [`history-${AUDIT_RECORD_TASKS - 1}`],
+        total: 1,
+        matches: { [`history-${AUDIT_RECORD_TASKS - 1}`]: { in: "title" } },
+      });
       // The same matches, in the same order, as the selection read in this process.
       expect(earlierFound.ids).toHaveLength(11);
       expect(earlierFound).toEqual(tasks.searchClosed(earlierInput));

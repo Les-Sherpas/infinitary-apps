@@ -31,6 +31,7 @@ import { type Standbys, standbyCopies } from "./standby/wiring";
 import { giveCacheBackAtRest } from "./storage/cacheAtRest";
 import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
+import { scheduleTaskSearchIndex } from "./storage/taskSearchIndex";
 import { homeViewWindows } from "./viewWindows";
 import { holdCleanups } from "./workspace/git";
 import { nameSavedWorkAgain } from "./workspace/savedWorkRefs";
@@ -362,6 +363,16 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
           : {}),
         log: (line) => console.info(line),
       });
+  // The record's word index fills and catches up in small steps after the
+  // core starts (docs/task-record.md, "Searching the record by its words").
+  const searchIndex = services.tasks.searchIndex;
+  const cancelSearchIndex =
+    paused || !searchIndex
+      ? () => {}
+      : scheduleTaskSearchIndex(searchIndex, {
+          log: (line) => console.info(line),
+          open: () => services.recordDatabase.open,
+        });
   const stopCacheRest = giveCacheBackAtRest(services.recordDatabase, {
     repeat: restClock.every,
     log: (line) => console.info(line),
@@ -376,6 +387,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       // even when the shell's limit ends the process before it finishes.
       services.runNote.end();
       cancelDeferredIndexes();
+      cancelSearchIndex();
       stopCacheRest();
       savedWork.abort();
       letCleanupsRun();

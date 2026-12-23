@@ -249,6 +249,20 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "a shorter start is answered as no direction, with words to read the directions for the whole d: id; the whole id always names it",
     },
   },
+  // INF-8383's approved plan, part 1: a tasks text search keeps "up to 16 words".
+  "src/core/storage/taskSearchWords.ts": {
+    TASK_SEARCH_MAX_WORDS: {
+      rests: "consent",
+      way: "the first 16 words rank the answer and the title and goal substring match still reads the whole text; the agent searches again with other words for more",
+    },
+  },
+  // INF-8383's approved plan, part 1: a text search's page adds word matches "until it holds 10 rows".
+  "src/core/storage/taskSelection.ts": {
+    TASK_SEARCH_MIN_ROWS: {
+      rests: "consent",
+      way: "later word matches are on the next page, which next reads; a larger limit lists more at once",
+    },
+  },
   // INF-10079's approved plan, part 2: a Codex crewmate's web search answers "up to ten sources".
   "src/core/pi/codexSearch.ts": {
     WEB_SEARCH_MAX_SOURCES: {
