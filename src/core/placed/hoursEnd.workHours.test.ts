@@ -129,6 +129,77 @@ describe("the hours-end sweep and a computer's own work hours", () => {
   );
 });
 
+/** Hours that are closed at every time these tests run: one minute after midnight. */
+const SHUT: WorkHours = {
+  zone: "America/Los_Angeles",
+  windows: [{ days: [0, 1, 2, 3, 4, 5, 6], from: 0, to: 1 }],
+};
+const DIRECTION = "Run ledger work on the MacBook Pro during the day.";
+/** A chat model reading DIRECTION: keep the task off the Mac mini now, onto the MacBook Pro. */
+const offTheMini = (_facts: Record<string, string>, questions: Record<string, unknown>) =>
+  Object.fromEntries(
+    Object.keys(questions).map((key) => {
+      if (key.startsWith("stay_")) return [key, "notnow"];
+      if (key.startsWith("dir_")) return [key, "use"];
+      if (key.startsWith("then_")) return [key, "none"];
+      if (key.startsWith("because_")) return [key, "directiona"];
+      return [key, "clock"];
+    }),
+  );
+
+describe("a direction's answer and a computer's own hours", () => {
+  // Review finding direction-destination-hours: a move a direction picks lands only inside the destination's hours.
+  it("pauses rather than move onto the computer a direction allows when that computer's hours are closed", async () => {
+    const { sweep, seen } = hoursHost({
+      tasks: [hoursTask("t-ledger", LEDGER, MINI.computerId)],
+      directions: [DIRECTION],
+      answer: offTheMini,
+      facts: () => ({ automatic: true, kept: false, movable: true, safePause: true }),
+      now: () => START,
+      readsHours: true,
+      hoursOf: (computerId) => (computerId === MACBOOK.computerId ? SHUT : undefined),
+    });
+    await sweep.sweep();
+
+    expect(seen.filter((event) => event.kind === "call")).toHaveLength(1);
+    expect(seen.filter((event) => event.kind === "move")).toEqual([]);
+    expect(seen.filter((event) => event.kind === "pause")).toHaveLength(1);
+  });
+
+  // Review finding work-hours-pause-asks-model: a pause the hours made ends when they open, whatever the model does.
+  it("continues a task its computer's hours paused once they open, while the model asked fails to answer", async () => {
+    const task = hoursTask("t-ledger", LEDGER, MINI.computerId);
+    const { sweep, seen } = hoursHost({
+      tasks: [
+        {
+          ...task,
+          shape: {
+            hours_watch: {
+              watched: true,
+              paused: { on: MINI.computerId, workHours: true, at: START },
+            },
+          } as TaskRecord["shape"],
+        },
+      ],
+      directions: [DIRECTION],
+      answer: () => {
+        throw new Error("The decision model did not answer.");
+      },
+      facts: () => ({ automatic: true, kept: false, movable: true, safePause: true }),
+      now: () => START,
+      readsHours: true,
+    });
+    await sweep.sweep();
+
+    expect(seen.filter((event) => event.kind === "resume")).toEqual([
+      expect.objectContaining({
+        taskId: "t-ledger",
+        text: `Continues on ${MINI.name}: its hours for work the app sends it are open again.`,
+      }),
+    ]);
+  });
+});
+
 /**
  * Formal verification, a bounded check of the rule from the same plan item
  * and INF-14681's move rules, now read from each computer's own hours: "Work

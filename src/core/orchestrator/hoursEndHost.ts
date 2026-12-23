@@ -19,7 +19,7 @@ export function hoursEndOf(
     zone: () => clock.zone(),
     models: hours.models,
     readsHours: () => options.automaticReadsHours?.() === true,
-    hoursOf: (computerId) => hours.hoursOf?.(computerId),
+    hoursOf: (computerId) => hours.hoursOf(computerId),
     active: () => options.tasks.listActive(),
     directions: (repoId) => hours.directions(repoId ?? ""),
     describe: (record) => ({
