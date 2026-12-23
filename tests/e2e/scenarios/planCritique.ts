@@ -103,6 +103,9 @@ export const PLAN_CRITIQUE_BLOCKED_REASON = "the plan names no file to read";
 export const PLAN_CRITIQUE_REPLY = "Does the docs part need the first one done?";
 export const PLAN_CRITIQUE_REPLY_ANSWER =
   "Yes: the page says when the meter reads, which part one changes.";
+/** The plan as the planner revises it in its reply turn: the docs part now names its order. */
+export const PLAN_CRITIQUE_REPLY_REVISION = "The docs page part waits for the first read to land.";
+export const PLAN_CRITIQUE_REPLY_BODY = `${PLAN_CRITIQUE_BODY}<p>${PLAN_CRITIQUE_REPLY_REVISION}</p>`;
 
 export const planCritique: Scenario = () => {
   return ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
@@ -158,7 +161,8 @@ export const planCritique: Scenario = () => {
         ],
       };
     }
-    // The captain's reply under the plan card reaches its planner, which answers in the thread.
+    // The captain's reply under the plan card reaches its planner, which revises the card with its
+    // answer in the thread in one call, so the card waits for that turn's close-out.
     // The served text may reach the stand-in JSON-escaped, so the title's quotes may carry a backslash.
     const replied = new RegExp(
       `Card \\\\?"${PLAN_CRITIQUE_CARD_TITLE}\\\\?" \\((card-[\\w-]+)\\)`,
@@ -168,10 +172,14 @@ export const planCritique: Scenario = () => {
       return {
         calls: [
           {
-            name: "reply",
+            name: "emit_card",
             args: {
-              card_id: replied,
-              text: PLAN_CRITIQUE_REPLY_ANSWER,
+              id: PLAN_CRITIQUE_CARD_ID,
+              title: PLAN_CRITIQUE_CARD_TITLE,
+              body: PLAN_CRITIQUE_REPLY_BODY,
+              actions: PLAN_CRITIQUE_ACTIONS,
+              parts: PLAN_CRITIQUE_PARTS,
+              reply: PLAN_CRITIQUE_REPLY_ANSWER,
               ...answering(latestUserTail),
             },
           },

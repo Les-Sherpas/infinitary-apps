@@ -5,13 +5,12 @@ import { workPostureLabel } from "../../src/shared/workPosture";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { seedRepo } from "./githubStub";
-import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
-import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot, windowShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
+import { pressRow } from "./rails";
 import {
   PLAN_CRITIQUE_APPROVE,
   PLAN_CRITIQUE_BLOCK_WORDS,
@@ -23,10 +22,11 @@ import {
   PLAN_CRITIQUE_MARKER,
   PLAN_CRITIQUE_REPLY,
   PLAN_CRITIQUE_REPLY_ANSWER,
+  PLAN_CRITIQUE_REPLY_REVISION,
   planCritique,
 } from "./scenarios/planCritique";
 import { cardReply, shownCard, shownEntry } from "./stack";
-import { pressWindowKey } from "./windowKeys";
+import { commandSearch, pressWindowKey } from "./windowKeys";
 
 /**
  * Critique on a plan card (#426's plan, part critique-button;
@@ -200,7 +200,22 @@ test("Critique on a ready plan card sends it away, starts a critique, closes not
   }
 });
 
-test("A plan card away for its running critique leaves Waiting on you, opens early with its running line, stays up through a reply and still approves", async () => {
+/** Presses Critique with words that keep the critic's step open, so the critique runs on, and the card leaves. */
+async function critiqueHeld(launched: Awaited<ReturnType<typeof launchApp>>): Promise<void> {
+  const { page, app } = launched;
+  await cardReply(page).field.fill(PLAN_CRITIQUE_HOLD_WORDS);
+  await pressWindowKey(app, "2", ["meta"]);
+  await expect(shownCard(page, PLAN_CRITIQUE_CARD_TITLE)).toHaveCount(0);
+}
+
+/** The away card's Critique line says the critique runs. */
+async function expectRunningLine(page: Page): Promise<void> {
+  const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]");
+  await expect(line).toContainText(m.cardPlanCritiqueRunning({ model: "" }).split(" on ")[0] ?? "");
+  await expect(line).toHaveAttribute("data-state", "running");
+}
+
+test("A plan card away for its running critique leaves Waiting on you, opens early from command search with its running line, stays up revised through a reply and still approves", async () => {
   const { launched, taskId } = await planCardUp();
   try {
     const { page, app } = launched;
@@ -212,9 +227,7 @@ test("A plan card away for its running critique leaves Waiting on you, opens ear
     if (!cardId) throw new Error("no plan card");
 
     // The scripted critic's step stays open on the model, so the critique runs on.
-    await cardReply(page).field.fill(PLAN_CRITIQUE_HOLD_WORDS);
-    await pressWindowKey(app, "2", ["meta"]);
-    await expect(card).toHaveCount(0);
+    await critiqueHeld(launched);
 
     // Its row leaves Waiting on you and says the critique runs, naming the model.
     const running = new RegExp(
@@ -236,31 +249,38 @@ test("A plan card away for its running critique leaves Waiting on you, opens ear
       await windowShot(page, `${SHOTS}/after-plan-card-running-row.png`);
     }
 
-    // Asked to show the plan card, the first mate brings it forward before the critique is in.
-    await askFirstmate(
-      page,
-      APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action: "show-card", value: { cardId } }),
-    );
+    // Command search lists it as away for its critique, and choosing it brings it forward before the critique is in.
+    const search = commandSearch(page);
+    await pressWindowKey(app, "k", ["meta"]);
+    await expect(search.field).toBeFocused();
+    await search.field.fill("meter");
+    const row = search.dialog.locator(`[role="option"][data-command-card="${cardId}"]`);
+    await expect(row).toContainText(m.shellCardSearchAway());
+    await row.click();
+    await expect(search.dialog).toHaveCount(0);
     await expect(card).toBeVisible();
+    await expectRunningLine(page);
     const line = cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]");
-    await expect(line).toContainText(
-      m.cardPlanCritiqueRunning({ model: "" }).split(" on ")[0] ?? "",
-    );
-    await expect(line).toHaveAttribute("data-state", "running");
     if (SHOTS) {
       // The line sits last in a body taller than the card, so the picture scrolls to it.
       await line.scrollIntoViewIfNeeded();
       await regionShot(shownEntry(page), `${SHOTS}/after-plan-card-opened-early.png`);
     }
 
-    // A reply under it reaches the planner, whose answer and turn's end leave the card up.
+    // A reply under it reaches the planner, which answers and revises the card; that turn's
+    // close-out brings the revision up and leaves the card on the stack while the critique runs.
     await cardReply(page).field.fill(PLAN_CRITIQUE_REPLY);
     await cardReply(page).send.click();
     await expect(shownEntry(page).getByText(PLAN_CRITIQUE_REPLY_ANSWER)).toBeVisible({
       timeout: 60_000,
     });
     await expect.poll(async () => (await plannerRow(page, taskId))?.activity).toBe("idle");
+    await expect(
+      cardBody(page, PLAN_CRITIQUE_CARD_TITLE).getByText(PLAN_CRITIQUE_REPLY_REVISION),
+    ).toBeVisible();
     await expect(card).toBeVisible();
+    const after = await plannerRow(page, taskId);
+    expect(after?.workPosture && workPostureLabel(after.workPosture)).toMatch(running);
     const critique = await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId);
     expect(critique.status).not.toBe("done");
 
@@ -273,6 +293,23 @@ test("A plan card away for its running critique leaves Waiting on you, opens ear
         ),
       )
       .toBe(true);
+  } finally {
+    await launched.close();
+  }
+});
+
+test("A plan card away for its running critique opens early from its task's row", async () => {
+  const { launched, taskId } = await planCardUp();
+  try {
+    const { page } = launched;
+    await critiqueHeld(launched);
+    await expect.poll(async () => (await plannerRow(page, taskId))?.awayCardId).toBeTruthy();
+    const key = (await plannerRow(page, taskId))?.key as string;
+    // The Tasks row brings the away card forward, as it shows a task's waiting decision.
+    await pressRow(page, key);
+    await expect(shownCard(page, PLAN_CRITIQUE_CARD_TITLE)).toBeVisible();
+    await expectRunningLine(page);
+    await expect.poll(async () => (await plannerRow(page, taskId))?.awayCardId).toBeUndefined();
   } finally {
     await launched.close();
   }
