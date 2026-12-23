@@ -27,6 +27,7 @@ import {
 } from "@core/homeMove/reach";
 import type { HostNotifications } from "@core/host";
 import { hostPlatform } from "@core/platform";
+import type { Repeat } from "@core/restClock";
 import type { FreshAuthentication } from "@core/secrets/approvals";
 import { SIGN_IN_RETURN } from "@core/signInReturns";
 import type { ClientTailscaleDialer } from "@core/tailscale/clientDialer";
@@ -348,6 +349,13 @@ export type ViewBackendOptions = {
    * addresses unless a test stands one in.
    */
   privateNetwork?: () => boolean;
+  /**
+   * What the look at `privateNetwork` repeats on (`followPrivateNetwork`):
+   * the process's rest clock where this computer's own core runs beside the
+   * window (`ShellTailscale.viewOptions`); its own interval when absent, as
+   * in a process that only controls other computers.
+   */
+  privateNetworkLook?: Repeat;
   /**
    * When this window carried on as the entry its Mac's work keeps, after the
    * entry it held was removed (`Shell`); the window says so.
@@ -785,10 +793,14 @@ export class ViewBackend {
     });
     const localTailscale = options.localTailscale;
     this.unfollowNetwork = localTailscale
-      ? followPrivateNetwork(this.privateNetwork, () => {
-          if (!this.disposed && this.link.state().contact === "in-reach")
-            this.sayTailscale(localTailscale.status());
-        })
+      ? followPrivateNetwork(
+          this.privateNetwork,
+          () => {
+            if (!this.disposed && this.link.state().contact === "in-reach")
+              this.sayTailscale(localTailscale.status());
+          },
+          options.privateNetworkLook,
+        )
       : undefined;
     this.link.start(options.remoteAccessSignal);
   }

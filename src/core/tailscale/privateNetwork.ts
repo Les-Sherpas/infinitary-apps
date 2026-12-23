@@ -79,9 +79,10 @@ export function tailscaleReport(
 
 /**
  * Calls `changed` once each time `read` answers differently, looking every
- * `everyMs` on `repeat`. The work helper passes its rest clock
- * (docs/architecture.md, "The rest clock"). A window keeps its own interval:
- * a window that only controls another computer has no other look on the
+ * `everyMs` on `repeat`. A process whose rest clock steps anyway passes it
+ * (docs/architecture.md, "The rest clock"): the work helper, and a window
+ * whose computer's own core runs in its process. A process that only
+ * controls other computers keeps its own interval: no other look is on its
  * clock, whose five-second step would wake it three times as often.
  */
 export function followPrivateNetwork(
