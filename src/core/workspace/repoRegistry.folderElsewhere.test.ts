@@ -101,7 +101,9 @@ describe("adding a folder on another computer as a project", () => {
   it("copies it into the projects folder with every branch, tag and change, and leaves the folder there as it is", async () => {
     const { home, registry, fleetRoot } = world();
     // That computer answers with the folder's real path (macOS temp folders sit under /private).
-    const folder = realpathSync(await bakery(home));
+    // The native form resolves a Windows short name (RUNNER~1) as the folder's
+    // own reading of the path does; the plain one keeps it.
+    const folder = realpathSync.native(await bakery(home));
     const before = folderDigest(folder);
     const spec = { kind: "adopt" as const, path: "~/code/bakery", computer: MINI.id };
 

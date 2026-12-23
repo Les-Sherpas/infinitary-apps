@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { FOLDER_WORKTREE_REF } from "@shared/files";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { folderDigest as digest } from "../../../tests/helpers/folderDigest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { git } from "../workspace/git";
@@ -10,6 +10,20 @@ import { bundleFolder, landFolder, lookFolder } from "./folderBundle";
 // Integration budget (docs/test-cohorts.md): each case runs real git on a
 // folder, its bundle and the copy made from it.
 vi.setConfig({ testTimeout: 15_000 });
+
+// A copy checks out under the home's own git settings, as any clone does, so
+// Git for Windows' system core.autocrlf writes CRLF where the folder holds LF.
+// With no system or global settings, a copy's bytes are git's alone.
+beforeEach(() => {
+  vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
+  vi.stubEnv(
+    "GIT_CONFIG_GLOBAL",
+    join(scratchDir("infinitary-folder-bundle-config-"), "gitconfig"),
+  );
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 /**
  * The outside request's ask (INF-15297's approved plan, part folder-elsewhere):
