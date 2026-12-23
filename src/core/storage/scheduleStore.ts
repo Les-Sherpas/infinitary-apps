@@ -789,12 +789,17 @@ export class ScheduleStore {
   /**
    * The rules that end a hold (`task`): one task's, or every task's. A
    * partial index finds them, so a task's change never reads every rule.
+   * The hold rules read this for each task a change names, and a
+   * presentation pass names every live task: compiling the statement on
+   * each read added about 40 ms to the start's busiest turn on a record
+   * the captain's size (tests/e2e/main-thread-freeze.spec.ts), so both are
+   * compiled once (`prepared`).
    */
   linked(taskId?: string): ScheduleRecord[] {
     const rows = (
       taskId === undefined
-        ? this.db.prepare("SELECT * FROM schedules WHERE task_id IS NOT NULL").all()
-        : this.db.prepare("SELECT * FROM schedules WHERE task_id = ?").all(taskId)
+        ? prepared(this.db, "SELECT * FROM schedules WHERE task_id IS NOT NULL").all()
+        : prepared(this.db, "SELECT * FROM schedules WHERE task_id = ?").all(taskId)
     ) as Row[];
     return rows.map(fromRow);
   }
