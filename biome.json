@@ -858,6 +858,8 @@
         "!tests/ensure-electron-installed.test.ts",
         "!tests/electron-builder-tools.test.ts",
         "!tests/pnpm-action.test.ts",
+        "!tests/demo-encoder-action.test.ts",
+        "!tests/linux-check-image-action.test.ts",
         "!tests/check-installed-packages.test.ts",
         "!tests/apply-skipped-patches.test.ts",
         "!tests/checkout-patience.test.ts",

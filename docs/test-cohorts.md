@@ -560,6 +560,8 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/ensure-electron-installed.test.ts` | node, a shell, electron-builder's own argument reader and Electron download against a local stand-in for GitHub's release server | 5 s default, 10 s on the package steps (Mac slowest case 1.0 s) |
 | `tests/electron-builder-tools.test.ts` | bash, tar, electron-builder's own tool downloader against a loopback stand-in | 5 s default |
 | `tests/pnpm-action.test.ts` | bash, tar, and twice the project's own pnpm against a loopback stand-in for npm's registry | 5 s default, 20 s on the case that runs pnpm (Mac fastest 3.3 s) |
+| `tests/demo-encoder-action.test.ts` | bash and node running the action's steps on two runners' folders, with a stand-in FFmpeg build | 5 s default |
+| `tests/linux-check-image-action.test.ts` | bash running the action's steps on two runners' folders, with a stand-in docker | 5 s default |
 | `tests/check-installed-packages.test.ts` | tar, and twice the project's own pnpm against a loopback stand-in for npm's registry, with the check as the project's `postinstall` | 20 s (Mac fastest 3.0 s) |
 | `tests/apply-skipped-patches.test.ts` | tar, git, and three times the project's own pnpm against a loopback stand-in for npm's registry, with the step as the project's `postinstall`, in each of two cases | 5 s default, 20 s on each case that installs (Mac fastest 1.1 s) |
 | `tests/checkout-patience.test.ts` | bash and curl against a loopback stand-in for GitHub's git address | 5 s default |

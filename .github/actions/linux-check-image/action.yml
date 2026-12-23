@@ -43,16 +43,24 @@ runs:
       run: |
         # One entry for each chip, system and base image, whose key names the packaging files it was filled for.
         prefix="linux-check-image-v1-${RUNNER_ARCH}-${SYSTEM}-${IMAGE//[^A-Za-z0-9._-]/-}-"
+        # The cache saves and restores the image under a path relative to the
+        # workspace, the same on every kind of runner, so each reads the
+        # entries the others saved (docs/testing.md, "One cache path on every
+        # runner"); the last step loads it and removes it.
+        kept=.actions-cache/linux-check-image
+        rm -rf "${GITHUB_WORKSPACE:?}/$kept"
         {
           echo "prefix=$prefix"
           echo "hash=${prefix}${HASH}-"
           echo "key=${prefix}${HASH}-${REFRESH}"
-          echo "file=$RUNNER_TEMP/linux-check-image/image.tar"
+          echo "kept=$kept"
+          echo "path=$kept/image.tar"
+          echo "file=$GITHUB_WORKSPACE/$kept/image.tar"
         } >> "$GITHUB_OUTPUT"
     - id: cached
       uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
       with:
-        path: ${{ steps.key.outputs.file }}
+        path: ${{ steps.key.outputs.path }}
         key: ${{ steps.key.outputs.key }}
         # The newest image filled for these packaging files, so a check reads
         # yesterday's when today's has not been filled yet.
@@ -76,7 +84,7 @@ runs:
     - if: steps.fill.outcome == 'success'
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
       with:
-        path: ${{ steps.key.outputs.file }}
+        path: ${{ steps.key.outputs.path }}
         key: ${{ steps.key.outputs.key }}
     - if: steps.fill.outcome == 'success' && inputs.prune == 'true'
       shell: bash
@@ -91,13 +99,17 @@ runs:
           --jq ".[] | select(.key != \"$KEY\") | .id" | while read -r id; do
           gh cache delete "$id"
         done
-    - if: inputs.lookup-only != 'true'
-      shell: bash
+    - shell: bash
       env:
         IMAGE: ${{ inputs.image }}
         SYSTEM: ${{ inputs.system }}
         FILE: ${{ steps.key.outputs.file }}
+        KEPT: ${{ steps.key.outputs.kept }}
+        LOOKUP_ONLY: ${{ inputs.lookup-only }}
       run: |
-        docker load -i "$FILE"
-        docker tag "infinitary-check-image/${IMAGE//[^A-Za-z0-9._-]/-}-$SYSTEM:filled" "$IMAGE"
-        rm -f "$FILE"
+        if [[ "$LOOKUP_ONLY" != true ]]; then
+          docker load -i "$FILE"
+          docker tag "infinitary-check-image/${IMAGE//[^A-Za-z0-9._-]/-}-$SYSTEM:filled" "$IMAGE"
+        fi
+        rm -rf "${GITHUB_WORKSPACE:?}/${KEPT:?}"
+        rmdir "$GITHUB_WORKSPACE/.actions-cache" 2>/dev/null || true
