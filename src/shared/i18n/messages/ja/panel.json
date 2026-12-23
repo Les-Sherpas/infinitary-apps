@@ -158,5 +158,10 @@
   "panelSettingsUsage": "使用量",
   "panelStillWorking": "まだ作業中です",
   "panelStoppedLine": "このパネルは描画を停止しました。",
+  "panelTitleActivity": "アクティビティ",
+  "panelTitleAutomation": "自動化",
+  "panelTitleBatches": "一括プルリクエスト",
+  "panelTitleKnowledge": "ナレッジ",
+  "panelTitleTasks": "タスク",
   "panelUnresponsiveLine": "このパネルは応答しなくなりました。"
 }

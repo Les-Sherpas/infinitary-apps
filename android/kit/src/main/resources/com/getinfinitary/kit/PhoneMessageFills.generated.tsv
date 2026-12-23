@@ -3385,6 +3385,11 @@ panelSettingsSecrets
 panelSettingsUsage		
 panelStillWorking		
 panelStoppedLine		
+panelTitleActivity		
+panelTitleAutomation		
+panelTitleBatches		
+panelTitleKnowledge		
+panelTitleTasks		
 panelUnresponsiveLine		
 pastEndingAnOption		
 pastEndingAuthorWithdrawal		
@@ -6996,7 +7001,6 @@ settingsRunbookArchitectureDescription
 settingsRunbookArchitectureName		
 settingsRunbookBatchesDescription		
 settingsRunbookBatchesName		
-settingsRunbookBatchesPanel		
 settingsRunbookBringSecretsDescription		
 settingsRunbookBringSecretsName		
 settingsRunbookCareDescription		

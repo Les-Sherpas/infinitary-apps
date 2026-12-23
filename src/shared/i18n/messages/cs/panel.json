@@ -164,5 +164,10 @@
   "panelSettingsUsage": "Využití",
   "panelStillWorking": "Ještě se na tom pracuje",
   "panelStoppedLine": "Tento panel se přestal vykreslovat.",
+  "panelTitleActivity": "Aktivita",
+  "panelTitleAutomation": "Automatizace",
+  "panelTitleBatches": "Dávky",
+  "panelTitleKnowledge": "Znalosti",
+  "panelTitleTasks": "Úkoly",
   "panelUnresponsiveLine": "Tento panel přestal reagovat."
 }
