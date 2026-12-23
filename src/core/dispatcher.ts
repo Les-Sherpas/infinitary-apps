@@ -1011,8 +1011,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return { ok: true as const };
     },
 
-    // An Update now from an older view waits as Update does: the checker reads only the yes to
-    // updates with no password, which this computer's own window alone gives.
+    // Only a local install can carry allowPasswordFree. A paired window uses a separate SSH step.
+    "inf:admin-step:home": (request) => services.adminSteps.ask(request),
     "inf:update:install": (options) => services.updateChecker.install(options),
     ...dispatcherHomeUpdates(options),
     "inf:update:later": () =>
@@ -1361,7 +1361,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...signInActions,
     ...accounts,
     ...resetHandlers(services, host),
-    "inf:admin-step:home": (request) => services.adminSteps.ask(request),
 
     // The sign-ins where projects live (git integration PR 1.2): the
     // service pushes the whole view as `inf:forges` after every change.

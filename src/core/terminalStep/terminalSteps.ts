@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { AdminSource } from "@shared/adminStep";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { CaptainAction, StepReceipt } from "@shared/requiredActions";
 import {
@@ -233,7 +234,7 @@ export class TerminalSteps {
     if (result.status === "ran") {
       const line = (run.ssh ? m.cardRequiredActionSshRan : m.cardRequiredActionTerminalRan)({
         computer,
-        exit: String(result.exit),
+        exit: formatNumber(result.exit, { useGrouping: false }),
       });
       say(result.output ? `${line}\n\n${result.output}` : line);
       if (finished) return;
