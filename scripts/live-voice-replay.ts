@@ -19,6 +19,12 @@
  * accounts the app keeps, by id and label, and reads none of their sign-ins.
  * `--user-data <folder>` names the app's data folder, the installed app's by
  * default.
+ *
+ * A model judges the words the voices say (docs/live-voice.md, "The words
+ * judge"): `--judge-model <model>` names it, asked through OpenRouter when
+ * OPENROUTER_API_KEY is set and OpenAI otherwise. The run scores the judge on
+ * its labelled cases first and holds no call when it is under its floor.
+ *
  * `--test-call` holds the pick's test call alone. `--only 7` holds Call 7
  * alone, and `--only 1,7` Calls 1 and 7. `--muted` mutes the caller between
  * requests, as Mute does. `--speech <folder>` keeps the spoken requests
@@ -57,7 +63,9 @@ import {
   type SpokenCall,
   type SpokenRequest,
 } from "./live-voice/calls.ts";
-import { type PressRecord, type RequestRecord, scoreReplay } from "./live-voice/score.ts";
+import { calibrate, chatJudge, type Judge } from "./live-voice/judge.ts";
+import { JUDGE_CASES } from "./live-voice/judgeCases.ts";
+import { type PressRecord, type RequestRecord, scoreReplay, Verdicts } from "./live-voice/score.ts";
 import { QUIET_MS, type Spoken, VoiceWords } from "./live-voice/words.ts";
 import { openModuleRunner } from "./moduleRunner.ts";
 
@@ -151,6 +159,7 @@ const { values: args } = parseArgs({
     "bedrock-account": { type: "string" },
     "user-data": { type: "string" },
     accounts: { type: "boolean" },
+    "judge-model": { type: "string" },
   },
 });
 const names = (args.voice ?? "").split(",").filter(Boolean);
@@ -179,6 +188,13 @@ delete process.env.OPENAI_API_KEY;
 delete process.env.GEMINI_API_KEY;
 /** Every key and sign-in token the run holds, so none is written out. */
 const secrets = new Set(Object.values(keys).filter((key): key is string => Boolean(key)));
+const judge: Judge | undefined = args["test-call"] || args.accounts
+  ? undefined
+  : chatJudge(keys, args["judge-model"]);
+if (!args["test-call"] && !args.accounts && !judge) {
+  console.error("Name --judge-model, with OPENROUTER_API_KEY or OPENAI_API_KEY set, for the words judge");
+  process.exit(2);
+}
 const withoutKeys = (text: string) =>
   [...secrets].reduce<string>((clean, key) => clean.replaceAll(key, "<key>"), text);
 
@@ -651,6 +667,7 @@ async function holdCall(
   script: SpokenCall,
   transcript: string[],
   usage: unknown[],
+  judged: Verdicts,
 ): Promise<RequestRecord[]> {
   const records: Spoken[] = [];
   const said = new VoiceWords(records);
@@ -881,6 +898,10 @@ async function holdCall(
     service.end(call.callId);
     said.end();
   }
+  if (judge) {
+    await said.settle(judge);
+    await judged.ask(records, judge);
+  }
   return records;
 }
 
@@ -890,6 +911,7 @@ async function replay(name: string): Promise<void> {
   const usage: unknown[] = [];
   const transcript: string[] = [];
   const records: RequestRecord[] = [];
+  const judged = new Verdicts();
   const problems: string[] = [];
   const models = modelsFor(voice, log, usage);
   let testCall: unknown;
@@ -900,7 +922,7 @@ async function replay(name: string): Promise<void> {
       for (const script of calls) {
         transcript.push(`\n== ${script.name}`);
         try {
-          records.push(...(await holdCall(voice, models, script, transcript, usage)));
+          records.push(...(await holdCall(voice, models, script, transcript, usage, judged)));
         } catch (error) {
           problems.push(`${script.name}: ${error instanceof Error ? error.message : "failed"}`);
         }
@@ -908,7 +930,7 @@ async function replay(name: string): Promise<void> {
   } catch (error) {
     problems.push(error instanceof Error ? error.message : "failed");
   }
-  const scored = scoreReplay(records);
+  const scored = scoreReplay(records, judged);
   const score = { voice: name, testCall, problems, ...scored, usage, records };
   const write = (kind: string, text: string) =>
     writeFileSync(join(out, `${name}.${kind}`), withoutKeys(text));
@@ -928,12 +950,23 @@ for (const call of calls)
   for (const request of call.requests)
     for (const words of [request.say, request.rest]) if (words) speech(words, speechFolder);
 try {
-  const ran = await Promise.allSettled(names.map(replay));
-  for (const [index, result] of ran.entries())
-    if (result.status === "rejected") {
-      console.error(`${names[index]}: ${withoutKeys(String(result.reason))}`);
-      process.exitCode = 1;
-    }
+  // A voice is scored on the judge's words only once the judge meets its floor.
+  if (judge) {
+    const score = await calibrate(judge, JUDGE_CASES);
+    writeFileSync(join(out, "judge.score.json"), `${JSON.stringify(score, null, 2)}\n`);
+    console.log(
+      `judge: ${score.meetsFloor ? "meets its floor" : `under its floor: ${score.underFloor.join("; ")}`}`,
+    );
+    if (!score.meetsFloor) process.exitCode = 1;
+  }
+  if (!process.exitCode) {
+    const ran = await Promise.allSettled(names.map(replay));
+    for (const [index, result] of ran.entries())
+      if (result.status === "rejected") {
+        console.error(`${names[index]}: ${withoutKeys(String(result.reason))}`);
+        process.exitCode = 1;
+      }
+  }
 } finally {
   await runner.close();
 }
