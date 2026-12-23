@@ -1,5 +1,7 @@
 {
   "placeAs": "jako {user}",
+  "placeChose": "Automatycznie wybrano {computer}: można na nim uruchomić ten projekt i było miejsce na start.",
+  "placeChoseBeside": "Automatycznie wybrano {computer}: można na nim uruchomić ten projekt i było miejsce na start. Dzięki temu zadanie zostało obok swojej podstawy, {task}, bez zmiany preferencji modelu.",
   "placeDirectedAwayWait": "Oczekiwanie na powrót komputera {computer}, zgodnie z twoją stałą wytyczną: „{direction}”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
   "placeDirectedChose": "Automatycznie wybrano {computer} zgodnie z twoją stałą wytyczną „{direction}”.",
   "placeDirectedHoldWait": "Oczekiwanie, aż twoja stała wytyczna pozwoli komputerowi {computer} je przejąć: „{direction}”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
@@ -23,6 +25,8 @@
   "placeOnOther": "na drugim komputerze",
   "placeOther": "Drugi komputer",
   "placePickedAwayWait": "Oczekiwanie na powrót komputera {computer}: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
+  "placePickedChose": "Automatycznie wybrano {computer}: wybrał go model decyzji na podstawie twoich stałych wytycznych.",
+  "placePickedChoseBy": "Automatycznie wybrano {computer}: wybrał go model decyzji na podstawie twoich stałych wytycznych (odpowiedź: {model}).",
   "placePickedRoomWait": "Oczekiwanie na miejsce na komputerze {computer}: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
   "placePickedRoomWaitHere": "Oczekiwanie na miejsce na tym komputerze: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
   "placePremiumModelWait": "Oczekiwanie: {model}, model wskazany dla tego zadania, ma teraz poziom Na żądanie, a o model na żądanie nie proszono. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",

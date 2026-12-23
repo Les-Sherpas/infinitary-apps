@@ -4100,6 +4100,8 @@
 "phoneWorkspaceShow" = "Afficher";
 "phoneWorkspaceTabs" = "Onglets";
 "placeAs" = "sous l’utilisateur %1$@";
+"placeChose" = "Automatique a choisi %1$@ : il peut exécuter ce projet et avait de la place pour démarrer.";
+"placeChoseBeside" = "Automatique a choisi %1$@ : il peut exécuter ce projet et avait de la place pour démarrer. La tâche est ainsi restée à côté de sa base, %2$@, sans changer la préférence de modèle.";
 "placeDirectedAwayWait" = "En attente du retour de %1$@, comme le dit votre consigne permanente : « %2$@ ». Le travail existant reste là où il a commencé.";
 "placeDirectedChose" = "Automatique a choisi %1$@, selon votre consigne permanente « %2$@ ».";
 "placeDirectedHoldWait" = "En attente que votre consigne permanente laisse %1$@ la prendre : « %2$@ ». Le travail existant reste là où il a commencé.";
@@ -4123,6 +4125,8 @@
 "placeOnOther" = "sur l’autre ordinateur";
 "placeOther" = "L’autre ordinateur";
 "placePickedAwayWait" = "En attente du retour de %1$@ : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.";
+"placePickedChose" = "Automatique a choisi %1$@ : le modèle de décision l’a choisi d’après vos consignes permanentes.";
+"placePickedChoseBy" = "Automatique a choisi %1$@ : le modèle de décision l’a choisi d’après vos consignes permanentes (réponse de %2$@).";
 "placePickedRoomWait" = "En attente de place sur %1$@ : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.";
 "placePickedRoomWaitHere" = "En attente de place sur cet ordinateur : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.";
 "placePremiumModelWait" = "En attente : %1$@, le modèle indiqué pour cette tâche, est désormais au niveau « À la demande », alors qu’aucun modèle à la demande n’a été réclamé. Le travail existant reste là où il a commencé.";

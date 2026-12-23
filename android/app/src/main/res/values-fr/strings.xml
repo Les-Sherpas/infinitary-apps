@@ -4903,6 +4903,8 @@
     <string name="phoneWorkspaceShow">Afficher</string>
     <string name="phoneWorkspaceTabs">Onglets</string>
     <string name="placeAs">sous l’utilisateur %1$s</string>
+    <string name="placeChose">Automatique a choisi %1$s : il peut exécuter ce projet et avait de la place pour démarrer.</string>
+    <string name="placeChoseBeside">Automatique a choisi %1$s : il peut exécuter ce projet et avait de la place pour démarrer. La tâche est ainsi restée à côté de sa base, %2$s, sans changer la préférence de modèle.</string>
     <string name="placeDirectedAwayWait">En attente du retour de %1$s, comme le dit votre consigne permanente : « %2$s ». Le travail existant reste là où il a commencé.</string>
     <string name="placeDirectedChose">Automatique a choisi %1$s, selon votre consigne permanente « %2$s ».</string>
     <string name="placeDirectedHoldWait">En attente que votre consigne permanente laisse %1$s la prendre : « %2$s ». Le travail existant reste là où il a commencé.</string>
@@ -4926,6 +4928,8 @@
     <string name="placeOnOther">sur l’autre ordinateur</string>
     <string name="placeOther">L’autre ordinateur</string>
     <string name="placePickedAwayWait">En attente du retour de %1$s : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.</string>
+    <string name="placePickedChose">Automatique a choisi %1$s : le modèle de décision l’a choisi d’après vos consignes permanentes.</string>
+    <string name="placePickedChoseBy">Automatique a choisi %1$s : le modèle de décision l’a choisi d’après vos consignes permanentes (réponse de %2$s).</string>
     <string name="placePickedRoomWait">En attente de place sur %1$s : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.</string>
     <string name="placePickedRoomWaitHere">En attente de place sur cet ordinateur : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.</string>
     <string name="placePremiumModelWait">En attente : %1$s, le modèle indiqué pour cette tâche, est désormais au niveau « À la demande », alors qu’aucun modèle à la demande n’a été réclamé. Le travail existant reste là où il a commencé.</string>

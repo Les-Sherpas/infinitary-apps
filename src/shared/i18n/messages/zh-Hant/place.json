@@ -1,5 +1,7 @@
 {
   "placeAs": "以 {user} 身分",
+  "placeChose": "自動選擇了 {computer}：它可以執行這個專案，而且有空間開始。",
+  "placeChoseBeside": "自動選擇了 {computer}：它可以執行這個專案，而且有空間開始。這讓任務留在它所依據的任務 {task} 旁邊，沒有改變模型偏好。",
   "placeDirectedAwayWait": "依照你的長期指引等待 {computer} 回來：「{direction}」。現有的工作留在開始的地方。",
   "placeDirectedChose": "自動依照你的長期指引「{direction}」選擇了 {computer}。",
   "placeDirectedHoldWait": "等待你的長期指引允許 {computer} 接手：「{direction}」。現有的工作留在開始的地方。",
@@ -23,6 +25,8 @@
   "placeOnOther": "在另一台電腦上",
   "placeOther": "另一台電腦",
   "placePickedAwayWait": "等待 {computer} 恢復連線：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。",
+  "placePickedChose": "自動選擇了 {computer}：決策模型依照你的長期指引選擇了它。",
+  "placePickedChoseBy": "自動選擇了 {computer}：決策模型依照你的長期指引選擇了它（由 {model} 回答）。",
   "placePickedRoomWait": "等待 {computer} 上的空間：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。",
   "placePickedRoomWaitHere": "等待這台電腦上的空間：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。",
   "placePremiumModelWait": "等待中：為此任務指定的模型 {model} 現在位於隨需等級，但沒有要求隨需模型。現有的工作留在開始的地方。",

@@ -5063,6 +5063,8 @@
     <string name="phoneWorkspaceShow">Pokaż</string>
     <string name="phoneWorkspaceTabs">Zakładki</string>
     <string name="placeAs">jako %1$s</string>
+    <string name="placeChose">Automatycznie wybrano %1$s: można na nim uruchomić ten projekt i było miejsce na start.</string>
+    <string name="placeChoseBeside">Automatycznie wybrano %1$s: można na nim uruchomić ten projekt i było miejsce na start. Dzięki temu zadanie zostało obok swojej podstawy, %2$s, bez zmiany preferencji modelu.</string>
     <string name="placeDirectedAwayWait">Oczekiwanie na powrót komputera %1$s, zgodnie z twoją stałą wytyczną: „%2$s”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeDirectedChose">Automatycznie wybrano %1$s zgodnie z twoją stałą wytyczną „%2$s”.</string>
     <string name="placeDirectedHoldWait">Oczekiwanie, aż twoja stała wytyczna pozwoli komputerowi %1$s je przejąć: „%2$s”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
@@ -5086,6 +5088,8 @@
     <string name="placeOnOther">na drugim komputerze</string>
     <string name="placeOther">Drugi komputer</string>
     <string name="placePickedAwayWait">Oczekiwanie na powrót komputera %1$s: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placePickedChose">Automatycznie wybrano %1$s: wybrał go model decyzji na podstawie twoich stałych wytycznych.</string>
+    <string name="placePickedChoseBy">Automatycznie wybrano %1$s: wybrał go model decyzji na podstawie twoich stałych wytycznych (odpowiedź: %2$s).</string>
     <string name="placePickedRoomWait">Oczekiwanie na miejsce na komputerze %1$s: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placePickedRoomWaitHere">Oczekiwanie na miejsce na tym komputerze: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placePremiumModelWait">Oczekiwanie: %1$s, model wskazany dla tego zadania, ma teraz poziom Na żądanie, a o model na żądanie nie proszono. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>

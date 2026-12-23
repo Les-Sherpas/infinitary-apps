@@ -4100,6 +4100,8 @@
 "phoneWorkspaceShow" = "Zobrazit";
 "phoneWorkspaceTabs" = "Záložky";
 "placeAs" = "jako %1$@";
+"placeChose" = "Režim „Automaticky“ vybral %1$@: může spustit tento projekt a měl volnou kapacitu ke spuštění.";
+"placeChoseBeside" = "Režim „Automaticky“ vybral %1$@: může spustit tento projekt a měl volnou kapacitu ke spuštění. Úkol tak zůstal u svého výchozího úkolu %2$@, aniž by se změnila preference modelu.";
 "placeDirectedAwayWait" = "Čeká, až se počítač %1$@ vrátí, jak říká vaše trvalá zásada: „%2$@“. Rozpracovaná práce zůstává tam, kde začala.";
 "placeDirectedChose" = "Režim „Automaticky“ vybral %1$@ podle vaší trvalé zásady „%2$@“.";
 "placeDirectedHoldWait" = "Čeká, až vaše trvalá zásada dovolí, aby ho převzal počítač %1$@: „%2$@“. Rozpracovaná práce zůstává tam, kde začala.";
@@ -4123,6 +4125,8 @@
 "placeOnOther" = "na druhém počítači";
 "placeOther" = "Druhý počítač";
 "placePickedAwayWait" = "Čeká, až se počítač %1$@ vrátí: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.";
+"placePickedChose" = "Režim „Automaticky“ vybral %1$@: vybral ho model pro rozhodování podle vašich trvalých zásad.";
+"placePickedChoseBy" = "Režim „Automaticky“ vybral %1$@: vybral ho model pro rozhodování podle vašich trvalých zásad (odpověděl %2$@).";
 "placePickedRoomWait" = "Čeká na volnou kapacitu na počítači %1$@: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.";
 "placePickedRoomWaitHere" = "Čeká na volnou kapacitu na tomto počítači: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.";
 "placePremiumModelWait" = "Čeká: model %1$@, určený pro tento úkol, je teď na úrovni „Na vyžádání“ a o model na vyžádání nebylo požádáno. Rozpracovaná práce zůstává tam, kde začala.";

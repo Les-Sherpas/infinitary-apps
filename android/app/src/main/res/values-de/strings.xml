@@ -4743,6 +4743,8 @@
     <string name="phoneWorkspaceShow">Anzeigen</string>
     <string name="phoneWorkspaceTabs">Tabs</string>
     <string name="placeAs">als %1$s</string>
+    <string name="placeChose">Automatisch hat die Aufgabe %1$s zugewiesen: Dort läuft dieses Projekt, und es gab Platz zum Starten.</string>
+    <string name="placeChoseBeside">Automatisch hat die Aufgabe %1$s zugewiesen: Dort läuft dieses Projekt, und es gab Platz zum Starten. So blieb die Aufgabe bei ihrer Grundlage %2$s, ohne die Modellpräferenz zu ändern.</string>
     <string name="placeDirectedAwayWait">Wartet, bis %1$s zurück ist, wie deine dauerhafte Vorgabe sagt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeDirectedChose">Automatisch hat die Aufgabe %1$s zugewiesen, nach deiner dauerhaften Vorgabe „%2$s“.</string>
     <string name="placeDirectedHoldWait">Wartet, bis deine dauerhafte Vorgabe %1$s die Aufgabe erlaubt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
@@ -4766,6 +4768,8 @@
     <string name="placeOnOther">auf dem anderen Computer</string>
     <string name="placeOther">Der andere Computer</string>
     <string name="placePickedAwayWait">Wartet, bis %1$s wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
+    <string name="placePickedChose">Automatisch hat die Aufgabe %1$s zugewiesen: Das Entscheidungsmodell hat sich nach deinen dauerhaften Vorgaben dafür entschieden.</string>
+    <string name="placePickedChoseBy">Automatisch hat die Aufgabe %1$s zugewiesen: Das Entscheidungsmodell hat sich nach deinen dauerhaften Vorgaben dafür entschieden (beantwortet von %2$s).</string>
     <string name="placePickedRoomWait">Wartet auf Platz auf %1$s: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placePickedRoomWaitHere">Wartet auf Platz auf diesem Computer: Das Entscheidungsmodell hat ihn nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placePremiumModelWait">Wartet: %1$s, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>

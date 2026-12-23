@@ -1,7 +1,8 @@
 import { HomeRefusalError } from "@core/devices/homeLink";
+import { wordedChangeSpan } from "@shared/changeSpan";
 import { hereAs, hereAt, placesAs } from "@shared/deviceNames";
 import type { FeedLine } from "@shared/feed";
-import { englishOf } from "@shared/i18n/said";
+import { englishOf, type Said } from "@shared/i18n/said";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import { namedCard, namedCards } from "@shared/namedCards";
 import {
@@ -70,22 +71,34 @@ export function namedHereError(caught: unknown, name: () => string): unknown {
 }
 
 /**
- * A feed line in the first mate's computer's own words: its fact's places
- * named (`placesAs`) and worded again, then each this computer left in its
- * words. A line whose words still said this computer after its places were
- * named keeps the named English and drops its fact, which would word this
- * computer again (docs/i18n.md, "Saved facts").
+ * A line in the first mate's computer's own words, a feed line or a record's
+ * Activity line: its fact's places named (`placesAs`) and its English worded
+ * again from them, then each this computer left in those words, with where
+ * each offset of that English moved. A line whose words still said this
+ * computer after its places were named keeps the named English and drops its
+ * fact, which would word this computer again (docs/i18n.md, "Saved facts").
  */
+function namedWords(
+  line: { text: string; said?: Said | undefined },
+  name: string,
+): { english: string; text: string; said: Said | undefined; at: (offset: number) => number } {
+  const placed = line.said && placesAs(line.said, name);
+  const english = placed && placed !== line.said ? englishOf(placed) || line.text : line.text;
+  const named = hereAt(english, name);
+  return {
+    english,
+    text: named.text,
+    said: named.text === english ? placed : undefined,
+    at: named.at,
+  };
+}
+
 function namedLine(line: FeedLine, name: () => string): FeedLine {
   if (line?.saidHere !== true) return line;
-  const placed = line.said ? placesAs(line.said, name()) : undefined;
-  const worded = placed && placed !== line.said ? englishOf(placed) || line.text : line.text;
-  const text = hereAs(worded, name());
-  if (text !== worded) {
-    const { said: _said, ...named } = line;
-    return { ...named, text };
-  }
-  return placed && placed !== line.said ? { ...line, text, said: placed } : line;
+  const named = namedWords(line, name());
+  if (named.text === line.text && named.said === line.said) return line;
+  const { said: _said, ...rest } = line;
+  return { ...rest, text: named.text, ...(named.said ? { said: named.said } : {}) };
 }
 
 /**
@@ -178,19 +191,14 @@ function namedReading(reading: TimelineReading, name: string): TimelineReading {
 
 function namedActivity<L extends TaskActivityLine>(line: L, name: string): L {
   if (line.saidHere !== true) return line;
-  const named = hereAt(line.text, name);
-  if (named.text === line.text) return line;
+  const named = namedWords(line, name);
+  if (named.text === line.text && named.said === line.said) return line;
+  const { said: _said, change, ...rest } = line;
+  const span = change && wordedChangeSpan(line.text, named.english, change);
   return {
-    ...line,
+    ...rest,
     text: named.text,
-    ...(line.change
-      ? {
-          change: {
-            ...line.change,
-            from: named.at(line.change.from),
-            to: named.at(line.change.to),
-          },
-        }
-      : {}),
-  };
+    ...(named.said ? { said: named.said } : {}),
+    ...(span ? { change: { ...span, from: named.at(span.from), to: named.at(span.to) } } : {}),
+  } as L;
 }

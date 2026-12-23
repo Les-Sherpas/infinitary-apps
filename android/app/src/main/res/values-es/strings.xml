@@ -4903,6 +4903,8 @@
     <string name="phoneWorkspaceShow">Mostrar</string>
     <string name="phoneWorkspaceTabs">Pestañas</string>
     <string name="placeAs">como %1$s</string>
+    <string name="placeChose">Automático eligió %1$s: puede ejecutar este proyecto y tenía espacio para empezar.</string>
+    <string name="placeChoseBeside">Automático eligió %1$s: puede ejecutar este proyecto y tenía espacio para empezar. Así la tarea quedó junto a su base, %2$s, sin cambiar la preferencia de modelo.</string>
     <string name="placeDirectedAwayWait">Esperando a que %1$s vuelva, como dice tu directriz permanente: «%2$s». El trabajo existente se queda donde empezó.</string>
     <string name="placeDirectedChose">Automático eligió %1$s, siguiendo tu directriz permanente «%2$s».</string>
     <string name="placeDirectedHoldWait">Esperando a que tu directriz permanente deje que %1$s la tome: «%2$s». El trabajo existente se queda donde empezó.</string>
@@ -4926,6 +4928,8 @@
     <string name="placeOnOther">en la otra computadora</string>
     <string name="placeOther">La otra computadora</string>
     <string name="placePickedAwayWait">Esperando a que %1$s vuelva: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.</string>
+    <string name="placePickedChose">Automático eligió %1$s: así lo decidió el modelo de decisiones según tus directrices permanentes.</string>
+    <string name="placePickedChoseBy">Automático eligió %1$s: así lo decidió el modelo de decisiones según tus directrices permanentes (respondió %2$s).</string>
     <string name="placePickedRoomWait">Esperando espacio en %1$s: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.</string>
     <string name="placePickedRoomWaitHere">Esperando espacio en esta computadora: el modelo de decisiones la eligió según tus directrices permanentes. El trabajo existente se queda donde empezó.</string>
     <string name="placePremiumModelWait">Esperando: %1$s, el modelo indicado para esta tarea, ahora está en Bajo demanda, y no se pidió un modelo bajo demanda. El trabajo existente se queda donde empezó.</string>
