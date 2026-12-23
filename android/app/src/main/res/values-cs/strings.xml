@@ -5066,10 +5066,13 @@
     <string name="placeDirectedAwayWait">Čeká, až se počítač %1$s vrátí, jak říká vaše trvalá zásada: „%2$s“. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placeDirectedChose">Režim „Automaticky“ vybral počítač %1$s podle vaší trvalé zásady „%2$s“.</string>
     <string name="placeDirectedHoldWait">Čeká, až vaše trvalá zásada dovolí, aby ho převzal počítač %1$s: „%2$s“. Rozpracovaná práce zůstává tam, kde začala.</string>
+    <string name="placeDirectedHoldWaitHere">Čeká, až vaše trvalá zásada dovolí, aby ho převzal tento počítač: „%1$s“. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placeDirectedRoomWait">Čeká na volnou kapacitu na počítači %1$s, jak říká vaše trvalá zásada: „%2$s“. Rozpracovaná práce zůstává tam, kde začala.</string>
+    <string name="placeDirectedRoomWaitHere">Čeká na volnou kapacitu na tomto počítači, jak říká vaše trvalá zásada: „%1$s“. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placeHeldRoomWait">Čeká, až se uvolní kapacita vyhrazená pro jiné úkoly, které se právě spouštějí. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placeHere">tady</string>
     <string name="placeHoldWait">Čeká, až vaše trvalé zásady dovolí, aby ho převzal počítač %1$s. Rozpracovaná práce zůstává tam, kde začala.</string>
+    <string name="placeHoldWaitHere">Čeká, až vaše trvalé zásady dovolí, aby ho převzal tento počítač. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placeHoursMoveAsked">Na konci svého kola se přesune z počítače %2$s na počítač %3$s, jak říká vaše trvalá zásada: „%1$s“.</string>
     <string name="placeHoursMoveAskedPlain">Na konci svého kola se přesune z počítače %1$s na počítač %2$s: vaše trvalé zásady teď už počítač %1$s nepovolují.</string>
     <string name="placeHoursMoved">Přesunut z počítače %2$s na počítač %3$s, jak říká vaše trvalá zásada: „%1$s“.</string>
@@ -5084,6 +5087,7 @@
     <string name="placeOther">Druhý počítač</string>
     <string name="placePickedAwayWait">Čeká, až se počítač %1$s vrátí: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placePickedRoomWait">Čeká na volnou kapacitu na počítači %1$s: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.</string>
+    <string name="placePickedRoomWaitHere">Čeká na volnou kapacitu na tomto počítači: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placePremiumModelWait">Čeká: model %1$s, určený pro tento úkol, je teď na úrovni „Na vyžádání“ a o model na vyžádání nebylo požádáno. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placeRunningAs">Běží jako %1$s</string>
     <string name="placeSignInWait">Čeká na přihlášení ke službě %1$s na tomto počítači, které už nefunguje. Spustí se sám, jakmile bude znovu fungovat.</string>

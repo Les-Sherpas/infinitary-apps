@@ -4586,10 +4586,13 @@
     <string name="placeDirectedAwayWait">지침에 따라 %1$s이(가) 돌아오기를 기다리는 중이에요: “%2$s”. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeDirectedChose">자동이 지침 “%2$s”에 따라 %1$s을(를) 골랐어요.</string>
     <string name="placeDirectedHoldWait">지침이 %1$s에서 작업을 맡도록 허락할 때까지 기다리는 중이에요: “%2$s”. 기존 작업은 시작한 곳에 그대로 있어요.</string>
+    <string name="placeDirectedHoldWaitHere">지침이 이 컴퓨터에서 작업을 맡도록 허락할 때까지 기다리는 중이에요: “%1$s”. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeDirectedRoomWait">지침에 따라 %1$s에 여유가 생기기를 기다리는 중이에요: “%2$s”. 기존 작업은 시작한 곳에 그대로 있어요.</string>
+    <string name="placeDirectedRoomWaitHere">지침에 따라 이 컴퓨터에 여유가 생기기를 기다리는 중이에요: “%1$s”. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeHeldRoomWait">시작 중인 다른 작업을 위해 확보된 여유를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeHere">여기에서</string>
     <string name="placeHoldWait">지침이 %1$s에서 작업을 맡도록 허락할 때까지 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
+    <string name="placeHoldWaitHere">지침이 이 컴퓨터에서 작업을 맡도록 허락할 때까지 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeHoursMoveAsked">지침에 따라 턴이 끝나면 %2$s에서 %3$s(으)로 옮겨요: “%1$s”.</string>
     <string name="placeHoursMoveAskedPlain">턴이 끝나면 %1$s에서 %2$s(으)로 옮겨요. 지침이 이제 %1$s을(를) 허락하지 않아요.</string>
     <string name="placeHoursMoved">지침에 따라 %2$s에서 %3$s(으)로 옮겼어요: “%1$s”.</string>
@@ -4604,6 +4607,7 @@
     <string name="placeOther">다른 컴퓨터</string>
     <string name="placePickedAwayWait">%1$s에 다시 연결되기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placePickedRoomWait">%1$s에 여유가 생기기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
+    <string name="placePickedRoomWaitHere">이 컴퓨터에 여유가 생기기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placePremiumModelWait">대기 중: 이 작업에 지정된 모델 %1$s이(가) 지금 온디맨드에 있지만, 온디맨드 모델은 요청되지 않았어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeRunningAs">%1$s(으)로 실행</string>
     <string name="placeSignInWait">이 컴퓨터의 %1$s 로그인이 더 이상 작동하지 않아 대기 중입니다. 다시 작동하면 저절로 시작됩니다.</string>

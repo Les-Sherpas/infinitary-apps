@@ -4746,10 +4746,13 @@
     <string name="placeDirectedAwayWait">Waiting for %1$s to come back, as your standing direction says: “%2$s”. Existing work stays where it started.</string>
     <string name="placeDirectedChose">Automatic chose %1$s, following your standing direction “%2$s”.</string>
     <string name="placeDirectedHoldWait">Waiting until your standing direction lets %1$s take it: “%2$s”. Existing work stays where it started.</string>
+    <string name="placeDirectedHoldWaitHere">Waiting until your standing direction lets this computer take it: “%1$s”. Existing work stays where it started.</string>
     <string name="placeDirectedRoomWait">Waiting for room on %1$s, as your standing direction says: “%2$s”. Existing work stays where it started.</string>
+    <string name="placeDirectedRoomWaitHere">Waiting for room on this computer, as your standing direction says: “%1$s”. Existing work stays where it started.</string>
     <string name="placeHeldRoomWait">Waiting for room set aside for other tasks that are starting. Existing work stays where it started.</string>
     <string name="placeHere">here</string>
     <string name="placeHoldWait">Waiting until your standing directions let %1$s take it. Existing work stays where it started.</string>
+    <string name="placeHoldWaitHere">Waiting until your standing directions let this computer take it. Existing work stays where it started.</string>
     <string name="placeHoursMoveAsked">Moves from %2$s to %3$s at its turn\'s end, as your standing direction says: “%1$s”.</string>
     <string name="placeHoursMoveAskedPlain">Moves from %1$s to %2$s at its turn\'s end: your standing directions no longer allow %1$s now.</string>
     <string name="placeHoursMoved">Moved from %2$s to %3$s, as your standing direction says: “%1$s”.</string>
@@ -4764,6 +4767,7 @@
     <string name="placeOther">The other computer</string>
     <string name="placePickedAwayWait">Waiting for %1$s to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.</string>
     <string name="placePickedRoomWait">Waiting for room on %1$s: the decision model picked it, reading your standing directions. Existing work stays where it started.</string>
+    <string name="placePickedRoomWaitHere">Waiting for room on this computer: the decision model picked it, reading your standing directions. Existing work stays where it started.</string>
     <string name="placePremiumModelWait">Waiting: %1$s, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started.</string>
     <string name="placeRunningAs">Running as %1$s</string>
     <string name="placeSignInWait">Waiting for the %1$s sign-in on this computer, which no longer serves. It starts by itself once it serves again.</string>

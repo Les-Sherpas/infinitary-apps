@@ -4103,10 +4103,13 @@
 "placeDirectedAwayWait" = "Wartet, bis %1$@ zurück ist, wie deine dauerhafte Vorgabe sagt: „%2$@“. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeDirectedChose" = "Automatisch hat %1$@ gewählt, nach deiner dauerhaften Vorgabe „%2$@“.";
 "placeDirectedHoldWait" = "Wartet, bis deine dauerhafte Vorgabe %1$@ die Aufgabe erlaubt: „%2$@“. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeDirectedHoldWaitHere" = "Wartet, bis deine dauerhafte Vorgabe diesem Computer die Aufgabe erlaubt: „%1$@“. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeDirectedRoomWait" = "Wartet auf Platz auf %1$@, wie deine dauerhafte Vorgabe sagt: „%2$@“. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeDirectedRoomWaitHere" = "Wartet auf Platz auf diesem Computer, wie deine dauerhafte Vorgabe sagt: „%1$@“. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeHeldRoomWait" = "Wartet auf Platz, der für andere startende Aufgaben reserviert ist. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeHere" = "hier";
 "placeHoldWait" = "Wartet, bis deine dauerhaften Vorgaben %1$@ die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeHoldWaitHere" = "Wartet, bis deine dauerhaften Vorgaben diesem Computer die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeHoursMoveAsked" = "Zieht am Ende ihres Zugs von %2$@ auf %3$@ um, wie deine dauerhafte Vorgabe sagt: „%1$@“.";
 "placeHoursMoveAskedPlain" = "Zieht am Ende ihres Zugs von %1$@ auf %2$@ um: deine dauerhaften Vorgaben erlauben %1$@ jetzt nicht mehr.";
 "placeHoursMoved" = "Von %2$@ auf %3$@ umgezogen, wie deine dauerhafte Vorgabe sagt: „%1$@“.";
@@ -4121,6 +4124,7 @@
 "placeOther" = "Der andere Computer";
 "placePickedAwayWait" = "Wartet, bis %1$@ wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placePickedRoomWait" = "Wartet auf Platz auf %1$@: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placePickedRoomWaitHere" = "Wartet auf Platz auf diesem Computer: Das Entscheidungsmodell hat ihn nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placePremiumModelWait" = "Wartet: %1$@, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeRunningAs" = "Läuft als %1$@";
 "placeSignInWait" = "Wartet auf die %1$@-Anmeldung auf diesem Computer, die nicht mehr funktioniert. Sie startet von selbst, sobald die Anmeldung wieder funktioniert.";

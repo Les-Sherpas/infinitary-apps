@@ -4906,10 +4906,13 @@
     <string name="placeDirectedAwayWait">Aguardando %1$s voltar, como diz sua diretriz permanente: “%2$s”. O trabalho existente fica onde começou.</string>
     <string name="placeDirectedChose">O Automático escolheu %1$s, seguindo sua diretriz permanente “%2$s”.</string>
     <string name="placeDirectedHoldWait">Aguardando sua diretriz permanente deixar %1$s assumir: “%2$s”. O trabalho existente fica onde começou.</string>
+    <string name="placeDirectedHoldWaitHere">Aguardando sua diretriz permanente deixar este computador assumir: “%1$s”. O trabalho existente fica onde começou.</string>
     <string name="placeDirectedRoomWait">Aguardando espaço em %1$s, como diz sua diretriz permanente: “%2$s”. O trabalho existente fica onde começou.</string>
+    <string name="placeDirectedRoomWaitHere">Aguardando espaço neste computador, como diz sua diretriz permanente: “%1$s”. O trabalho existente fica onde começou.</string>
     <string name="placeHeldRoomWait">Aguardando espaço reservado para outras tarefas que estão começando. O trabalho existente fica onde começou.</string>
     <string name="placeHere">aqui</string>
     <string name="placeHoldWait">Aguardando suas diretrizes permanentes deixarem %1$s assumir. O trabalho existente fica onde começou.</string>
+    <string name="placeHoldWaitHere">Aguardando suas diretrizes permanentes deixarem este computador assumir. O trabalho existente fica onde começou.</string>
     <string name="placeHoursMoveAsked">Passa de %2$s para %3$s no fim do turno, como diz sua diretriz permanente: “%1$s”.</string>
     <string name="placeHoursMoveAskedPlain">Passa de %1$s para %2$s no fim do turno: suas diretrizes permanentes não permitem mais %1$s agora.</string>
     <string name="placeHoursMoved">Passou de %2$s para %3$s, como diz sua diretriz permanente: “%1$s”.</string>
@@ -4924,6 +4927,7 @@
     <string name="placeOther">O outro computador</string>
     <string name="placePickedAwayWait">Aguardando %1$s voltar: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.</string>
     <string name="placePickedRoomWait">Aguardando espaço em %1$s: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.</string>
+    <string name="placePickedRoomWaitHere">Aguardando espaço neste computador: o modelo de decisões o escolheu seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.</string>
     <string name="placePremiumModelWait">Aguardando: %1$s, o modelo indicado para esta tarefa, agora está em Sob demanda, e nenhum modelo sob demanda foi pedido. O trabalho existente fica onde começou.</string>
     <string name="placeRunningAs">Rodando como %1$s</string>
     <string name="placeSignInWait">Aguardando o login do %1$s neste computador, que não funciona mais. Ela começa sozinha assim que o login voltar a funcionar.</string>
