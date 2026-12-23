@@ -178,7 +178,9 @@ test("Settings' Add project offers Folder on each computer that runs work, check
   apps.push(app);
   const { page } = app;
   const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
-  const dataDir = scratchDir("infinitary-run-work-folder-computer-");
+  // The work folder sits in its app data folder, as a real computer keeps it:
+  // the files command closes that whole folder.
+  const dataDir = join(scratchDir("infinitary-run-work-folder-computer-"), "work");
   const joined = await joinHome({
     text: invite.link,
     dataDir,
