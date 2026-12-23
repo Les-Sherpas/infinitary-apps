@@ -242,7 +242,10 @@ export function AddProject({
           : result.copiedFrom
             ? m.settingsAddProjectAddedCopy({
                 name: result.repo.name,
-                computer: result.copiedFrom.computer,
+                // The label the person chose it by, which the core's name for it may not match.
+                computer:
+                  folderComputers.find((one) => spec.kind === "adopt" && one.id === spec.computer)
+                    ?.name ?? result.copiedFrom.computer,
               })
             : result.initializedGit
               ? m.settingsAddProjectAddedGit({ name: result.repo.name })
