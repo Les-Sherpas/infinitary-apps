@@ -7,9 +7,9 @@ source:
   "#make-an-automation":
     "668d20d1c7ca55d1"
   "#when-it-runs":
-    "ea93e138e9c5a831"
+    "c772938584093486"
   "#turn-it-on":
-    "daad71929ed133a3"
+    "9512d0298783cfe8"
   "#pause-change-or-delete":
     "2bb971b7ffeb666a"
   "#automations-from-a-projects-files":
