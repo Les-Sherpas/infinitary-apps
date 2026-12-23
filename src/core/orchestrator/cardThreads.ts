@@ -1468,6 +1468,7 @@ function reachRefusal(card: Card, raw: EmittedCardInput): string | undefined {
   ].filter(Boolean);
   if (named.length === 0) return undefined;
   const declared = [...(card.reads ?? []), ...(card.sql ?? [])];
+  // i18n-exempt: a refusal served only to the writer's model, never shown to a person
   return [
     `${named.join(", ")} belong to the card's own author; leave them out of a contribution.`,
     raw.reads?.length || raw.sql?.length
