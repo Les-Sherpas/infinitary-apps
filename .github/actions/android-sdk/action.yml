@@ -26,6 +26,12 @@ runs:
           done
           echo PATHS
         } >> "$GITHUB_OUTPUT"
+        # The hosted image's SDK belongs to root, and the cache's tar, run as this user, cannot set the modes and times
+        # of folders it does not own, which fails the restore even on a hit (run 51205859448). The folders the packages
+        # install become this user's, as the packages' own install would leave them.
+        for folder in build-tools/37.0.0 platform-tools platforms/android-36 emulator system-images/android-36 licenses; do
+          if [ -e "$ANDROID_HOME/$folder" ]; then sudo chown -R "$(id -u):$(id -g)" "$ANDROID_HOME/$folder"; fi
+        done
     - id: cached
       uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
       with:
