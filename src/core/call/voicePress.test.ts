@@ -151,6 +151,55 @@ describe("Gemini Live", () => {
     };
     expect(response.functionResponses[0]).toMatchObject({ id: "g-1", name: "press" });
   });
+
+  // Google's FunctionResponse holds scheduling beside id, name and response; inside response it is ignored.
+  it("sends each result's scheduling beside its response, where Google reads it", async () => {
+    session = await openGeminiVoice({
+      url: gemini,
+      model: "gemini-live",
+      token: "one-session-token",
+      setup: MOVING_CALL_SETUP,
+      events: events(),
+    });
+    client?.send(
+      JSON.stringify({
+        toolCall: {
+          functionCalls: [
+            { id: "g-1", name: "press", args: { move: "cards.next" } },
+            { id: "g-2", name: "work", args: { request: "How many tasks are open?" } },
+          ],
+        },
+      }),
+    );
+    await vi.waitFor(() => expect(work).toHaveLength(1), { timeout: 4_000 });
+
+    session.sendResult("g-1", "Done: show the next card.", true);
+    session.sendResult("g-2", "Three tasks are open.", false);
+    await vi.waitFor(() =>
+      expect(sent.filter((message) => message.toolResponse)).toHaveLength(2),
+    );
+    const answered = sent
+      .filter((message) => message.toolResponse)
+      .map(
+        (message) =>
+          (message.toolResponse as { functionResponses: Record<string, unknown>[] })
+            .functionResponses[0],
+      );
+    expect(answered).toEqual([
+      {
+        id: "g-1",
+        name: "press",
+        response: { result: "Done: show the next card." },
+        scheduling: "WHEN_IDLE",
+      },
+      {
+        id: "g-2",
+        name: "work",
+        response: { result: "Three tasks are open." },
+        scheduling: "SILENT",
+      },
+    ]);
+  });
 });
 
 describe("Nova Sonic", () => {

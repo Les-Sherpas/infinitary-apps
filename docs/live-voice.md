@@ -197,8 +197,10 @@ A microphone the system refuses shows its own line instead (`docs/composer.md`, 
 ### What the voice is told
 
 The voice opens with the served call instructions and the tool `work` (`src/core/prompts/liveVoiceCall.ts`): it is the first mate, answers small talk, asks about how it speaks and what the card in front says straight away, and calls `work` with the person's own words for anything to do, change or look up, and for a wish or a preference for how things go from now on.
-A call from a window that runs the voice's moves opens with `MOVING_CALL_SETUP`: a second tool, `press`, beside `work`, and the instructions gain `PRESS_INSTRUCTIONS`, which say to call `press` for every move on the card stack and every answer on the card in front, and `work` for everything else, to say in a few words what moved and where a card brought forward was, to say a button's words as it presses it, never to call `work` beside a press, even when it says "Got it." as it presses, and to ask first when unsure which button, option or question the person means.
-They also say when a press is asked for: the voice presses a button or picks an option when the person's words ask for what it does, in its words or their own, or say a plain yes to what the card proposes, such as "Approve this.", for its default button.
+A call from a window that runs the voice's moves opens with `MOVING_CALL_SETUP`: a second tool, `press`, beside `work`, and the instructions gain `PRESS_INSTRUCTIONS`, which say to call `press` for every move on the card stack and every answer on the card in front, and `work` for everything else, to say in a few words what moved and where a card brought forward was, to say a button's words as it presses it or once the press's result comes, never to call `work` beside a press, even when it says "Got it." as it presses, and to ask first when unsure which button, option or question the person means.
+Each press runs once: a press whose result says it ran is done, and the voice never calls it again, even as it says what it did; the result of a press or a move says so too (`cardPressedResult`, `movedResult`), since Gemini 4 Live called the same press again half a second after its result as it said what it pressed.
+They also say when a press is asked for: the voice presses a button or picks an option only for the person's own words, when they ask for what it does, in its words or their own, or say a plain yes to what the card proposes, such as "Approve this.", for its default button.
+A result of `work` is never a reason to press or pick, even one that speaks of the card in front: the voice says it and presses nothing for it.
 An answer to the card that wants what no button or option does and no Something else row takes, such as part of what one does, goes into the card's thread with `card.reply`, never to the nearest button and never to `work`, while a request that is no answer to the card, such as merging its task, still goes to `work`.
 Words that answer the voice rather than the card press and pick nothing: a pause, such as "Hang on a second.", or a no to a button it just read back or said waits for the click, such as "Hmm, no, not yet."
 GPT-Live, which calls no tool, opens with `MARKING_INSTRUCTIONS` instead: the same rules, worded for marking when it needs work, so on a GPT-Live call the voice only talks and every move goes to work.
@@ -238,7 +240,7 @@ A crewmate's card the home still keeps waiting after the request moves nothing t
 The window answers on `inf:call:moved` that the move ran, with the card in front once the stage drew it and where that card stood before (`from`: aside or held back), or with its own refusal words, in English, since they are served to the voice.
 A go-to's answer waits for its card to reach the front.
 Putting a card aside, going to one put aside and bringing every card back move only once the home saved them and the window read the cards again, so those answers wait for the card to reach or leave the front, or for the cards brought back to leave the put-aside list, up to two seconds (`ranMove` in `callController.ts`).
-`Calls` then tells the voice the card in front and gives the press its result: what moved, the card in front now and, for a card brought from elsewhere, where it was, or that nothing moved and why, which the voice says.
+`Calls` then tells the voice the card in front and gives the press its result: what moved, that the move is done and is not called again, the card in front now and, for a card brought from elsewhere, where it was, or that nothing moved and why, which the voice says.
 A move the window does not answer within `MOVE_WAIT_MS` is answered that the screen did not answer.
 
 ### Answering the card in front
@@ -306,6 +308,7 @@ A request with its answer is no longer under way, and after a press the voice's 
 `CallBridge` (`src/core/call/callBridge.ts`) matches the first mate's replies to the voice's requests:
 
 - A reply answers every open request whose message opened no later than the message it answers; the newest of them is spoken, and the rest are added without a reply of their own, so the voice speaks once.
+  On Gemini each result says which in its function response's own `scheduling` field, `WHEN_IDLE` to be spoken and `SILENT` to be only added, beside the response where Google reads it (`openGeminiVoice`).
   So the reply to a replacement answers the request it replaced too, and the typed line of a message withdrawn unread answers none.
 - A request whose message never opened is answered at once with the failed result.
 - A request still open after `WORK_WAIT_MS` is answered with the slow result, in which the voice says it will put the answer in the conversation, where the first mate's later reply lands.

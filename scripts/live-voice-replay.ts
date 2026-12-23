@@ -140,6 +140,11 @@ const VOICES: Record<string, Voice> = {
     key: "GEMINI_API_KEY",
     turnless: true,
   },
+  "gemini-4-live": {
+    pick: { source: "gemini", model: "gemini-4-live" },
+    key: "GEMINI_API_KEY",
+    turnless: true,
+  },
   "gpt-realtime-openrouter": {
     pick: { source: "openai", model: "gpt-realtime-2.1" },
     key: "OPENROUTER_API_KEY",

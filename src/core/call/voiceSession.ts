@@ -902,7 +902,11 @@ export async function openGeminiVoice(input: {
             {
               id,
               name: named.get(id) ?? input.setup.tools[0]?.name,
-              response: { result, scheduling: speak ? "WHEN_IDLE" : "SILENT" },
+              response: { result },
+              // Google reads scheduling beside the response, never inside it: there
+              // it ignored SILENT, so a result meant to pass unspoken was spoken, and
+              // the model read "scheduling" as part of what its press or work did.
+              scheduling: speak ? "WHEN_IDLE" : "SILENT",
             },
           ],
         },
