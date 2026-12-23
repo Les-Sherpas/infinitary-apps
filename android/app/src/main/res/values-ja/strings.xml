@@ -3643,6 +3643,7 @@
     <string name="panelRailFolded">スペースが足りないためパネルを折りたたみました</string>
     <string name="panelRailMore">ほか%1$s件</string>
     <string name="panelReadsSettings">外観、音楽、その他いくつかの設定</string>
+    <string name="panelReadsTaskAsks">作業を始めたあなたのメッセージと、その作業の進み具合</string>
     <string name="panelRemoveBuilding">%2$s は %1$s で作成中です。そのタスクのターンが終わってから削除してください。</string>
     <string name="panelRemoveBuildingCrew">%1$s は乗組員が作成中です。そのターンが終わってから削除してください。</string>
     <string name="panelRemoveCancel">キャンセル</string>

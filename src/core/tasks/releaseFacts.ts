@@ -180,10 +180,13 @@ export class ReleaseFacts {
       return facts;
     }
     // One listing of the folder's tags serves every want read at the same time (`TagReader`).
-    const answers = await Promise.all(wants.map((want) => this.options.tags.firstTag(folder, want.commit, "")));
+    const answers = await Promise.all(
+      wants.map((want) => this.options.tags.firstTag(folder, want.commit, "")),
+    );
     wants.forEach((want, index) => {
       const answer = answers[index];
-      if (answer && "tag" in answer) facts.set(want.taskId, { fact: { kind: "tag", tag: answer.tag } });
+      if (answer && "tag" in answer)
+        facts.set(want.taskId, { fact: { kind: "tag", tag: answer.tag } });
     });
     return facts;
   }

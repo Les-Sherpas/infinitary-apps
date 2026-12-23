@@ -3643,6 +3643,7 @@
     <string name="panelRailFolded">공간이 부족해 접은 패널</string>
     <string name="panelRailMore">%1$s개 더</string>
     <string name="panelReadsSettings">모양, 음악 및 몇 가지 다른 설정</string>
+    <string name="panelReadsTaskAsks">작업을 시작한 내 메시지와 그 작업의 진행 상황</string>
     <string name="panelRemoveBuilding">%1$s에서 %2$s을(를) 만드는 중입니다. 그 작업의 차례가 끝난 뒤 제거하세요.</string>
     <string name="panelRemoveBuildingCrew">선원이 %1$s을(를) 만드는 중입니다. 그 차례가 끝난 뒤 제거하세요.</string>
     <string name="panelRemoveCancel">취소</string>

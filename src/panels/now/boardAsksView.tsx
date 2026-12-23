@@ -1,5 +1,11 @@
 import type { PanelTaskRow } from "@infinitary/contracts";
-import { focusWithRing, useMinute, waitChainWords, waitRecordedTime, waitStopsOf } from "@infinitary/ui";
+import {
+  focusWithRing,
+  useMinute,
+  waitChainWords,
+  waitRecordedTime,
+  waitStopsOf,
+} from "@infinitary/ui";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
@@ -9,6 +15,17 @@ import {
 } from "react";
 import { type AskLine, type AskPage, askLinesOf } from "./boardAsks";
 import * as m from "./messages.generated";
+
+/**
+ * A count in the language the frame document names for numbers
+ * (`data-locale`, docs/i18n.md "Formats"), or the runtime's own when it
+ * names none.
+ */
+function numberOf(value: number): string {
+  return value.toLocaleString(
+    globalThis.document?.documentElement.getAttribute("data-locale") ?? undefined,
+  );
+}
 
 /**
  * Your asks as the board draws it (docs/task-board.md, "Your asks"): a page
@@ -40,7 +57,8 @@ export function BoardAsksView({
   const lines = askLinesOf(page);
   const [current, setCurrent] = useState<string | null>(null);
   // The lines' one Tab stop: the line last focused while it is drawn, else the first.
-  const stop = current && lines.some((line) => line.id === current) ? current : (lines[0]?.id ?? null);
+  const stop =
+    current && lines.some((line) => line.id === current) ? current : (lines[0]?.id ?? null);
   /** A line to focus once the page holding it is drawn: "first", "last" or a line's id. */
   const [landing, setLanding] = useState<{ at: string; n: number } | null>(null);
 
@@ -120,7 +138,9 @@ export function BoardAsksView({
           {...common}
           onClick={() => onFold(entry.askId)}
         >
-          <span className="fm-board-ask-fold-count">{m.nowPanelBoardAskFold({ count: entry.count })}</span>
+          <span className="fm-board-ask-fold-count">
+            {m.nowPanelBoardAskFold({ count: entry.count })}
+          </span>
           {!entry.open && <span className="fm-board-ask-fold-keys">{entry.keys}</span>}
         </button>
       );
@@ -136,7 +156,9 @@ export function BoardAsksView({
         data-board-row=""
         data-board-ask-key={entry.task.key}
         data-board-ask-folded={entry.folded ? "" : undefined}
-        aria-label={[entry.task.key, entry.task.title, entry.status, notes].filter(Boolean).join(" · ")}
+        aria-label={[entry.task.key, entry.task.title, entry.status, notes]
+          .filter(Boolean)
+          .join(" · ")}
         {...common}
         onClick={() => onOpen(entry.task)}
       >
@@ -151,9 +173,9 @@ export function BoardAsksView({
   };
 
   const range = m.nowPanelBoardRange({
-    first: String(page.first),
-    last: String(page.last),
-    total: String(page.total),
+    first: numberOf(page.first),
+    last: numberOf(page.last),
+    total: numberOf(page.total),
   });
   const lane = m.nowPanelBoardViewAsks();
   const pager =
@@ -217,7 +239,10 @@ export function BoardAsksView({
                   {m.nowPanelBoardAskedAt({ when: waitRecordedTime(row.ask.at, now) })}
                 </span>
                 <span className="fm-board-n" data-board-ask-done="">
-                  {m.nowPanelBoardAskDone({ done: String(row.done), total: String(row.tasks.length) })}
+                  {m.nowPanelBoardAskDone({
+                    done: numberOf(row.done),
+                    total: numberOf(row.tasks.length),
+                  })}
                 </span>
               </header>
               <p className="fm-board-ask-words" data-board-ask-words="" title={row.ask.words}>

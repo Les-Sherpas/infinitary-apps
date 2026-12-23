@@ -1,6 +1,5 @@
-import { existsSync } from "node:fs";
 import type { BuildIdentity } from "@shared/buildIdentity";
-import { deviceRunsWork, type DeviceView } from "@shared/devices";
+import { type DeviceView, deviceRunsWork } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import type { WorkDevices } from "../placed/workDevices";
@@ -8,10 +7,10 @@ import { ReleaseFacts } from "../tasks/releaseFacts";
 import type { TaskProtocol } from "../tasks/taskProtocol";
 import type { TaskService } from "../tasks/taskService";
 import type { TagReader } from "../workspace/tagReader";
-import type { AskEnding } from "./askEnding";
 import { AskBoard } from "./askBoard";
-import type { Ticker } from "./ticker";
+import type { AskEnding } from "./askEnding";
 import { TAG_LOOK_MS } from "./tagWaits";
+import type { Ticker } from "./ticker";
 
 /**
  * The home's Your asks (docs/task-board.md, "Your asks"): the read and the
@@ -69,10 +68,8 @@ export function startHomeAsks(options: {
     board: () => options.taskProtocol.board(),
     views: (ids) => options.taskProtocol.viewsOf(ids),
     facts,
-    folder: (repoId) => {
-      const path = options.repos.get(repoId)?.path;
-      return path && existsSync(path) ? path : undefined;
-    },
+    // A folder that is gone answers no facts: git cannot read it (`ReleaseFacts`).
+    folder: (repoId) => options.repos.get(repoId)?.path,
     now: options.ticker.now,
     moved: (seq) => options.broadcast({ type: "task_asks", seq }),
     later: (run, ms) => {

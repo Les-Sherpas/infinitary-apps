@@ -4303,6 +4303,7 @@
     <string name="panelRailFolded">طُويت اللوحات لتوفير المساحة</string>
     <string name="panelRailMore">%1$s أخرى</string>
     <string name="panelReadsSettings">مظهرك وموسيقاك وبعض الإعدادات الأخرى</string>
+    <string name="panelReadsTaskAsks">رسائلك التي بدأت عملًا، وأين وصل ذلك العمل</string>
     <string name="panelRemoveBuilding">تبني %1$s اللوحة %2$s الآن. أزِلها بعد انتهاء دور هذه المهمة.</string>
     <string name="panelRemoveBuildingCrew">يبني فرد من الطاقم %1$s الآن. أزِلها بعد انتهاء هذا الدور.</string>
     <string name="panelRemoveCancel">إلغاء</string>

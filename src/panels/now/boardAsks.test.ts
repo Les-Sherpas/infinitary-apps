@@ -106,7 +106,12 @@ describe("Your asks' rows", () => {
   });
 
   it("words each release fact", () => {
-    const tasks = [done("a", 1, "merged"), done("b", 2, "merged"), done("c", 3, "landed"), done("d", 4, "merged")];
+    const tasks = [
+      done("a", 1, "merged"),
+      done("b", 2, "merged"),
+      done("c", 3, "landed"),
+      done("d", 4, "merged"),
+    ];
     const answer = read([ask("x", 1, ["a", "b", "c", "d"])], {
       a: { kind: "build", holds: true, version: "0.9.0", lacking: ["MacBook Pro (2)"] },
       b: { kind: "tag", tag: "v1.4.0" },
@@ -180,15 +185,39 @@ describe("Your asks' rows", () => {
   // the one done fold, which lists it once when opened". Every ask of one
   // to three tasks, each in one of eight states, with its fold closed and open.
   it("shows each task of an ask once, on its own line or in its fold, for every ask of up to three tasks", () => {
-    type State = { name: string; row: (id: string) => PanelTaskRow; fact?: PanelReleaseFact; own: boolean };
+    type State = {
+      name: string;
+      row: (id: string) => PanelTaskRow;
+      fact?: PanelReleaseFact;
+      own: boolean;
+    };
     const states: State[] = [
       { name: "backlog", row: (id) => task({ id }), own: true },
       { name: "queued", row: (id) => task({ id, startPolicy: "when-ready" }), own: true },
-      { name: "working", row: (id) => task({ id, status: "active", activity: "running" }), own: true },
+      {
+        name: "working",
+        row: (id) => task({ id, status: "active", activity: "running" }),
+        own: true,
+      },
       { name: "finished", row: (id) => done(id, 5), own: false },
-      { name: "merged-in-app", row: (id) => done(id, 5, "merged"), fact: { kind: "build", holds: true, version: "1", lacking: [] }, own: false },
-      { name: "merged-not-in-app", row: (id) => done(id, 5, "merged"), fact: { kind: "build", holds: false, version: "1", lacking: [] }, own: true },
-      { name: "merged-tag", row: (id) => done(id, 5, "merged"), fact: { kind: "tag", tag: "v1" }, own: false },
+      {
+        name: "merged-in-app",
+        row: (id) => done(id, 5, "merged"),
+        fact: { kind: "build", holds: true, version: "1", lacking: [] },
+        own: false,
+      },
+      {
+        name: "merged-not-in-app",
+        row: (id) => done(id, 5, "merged"),
+        fact: { kind: "build", holds: false, version: "1", lacking: [] },
+        own: true,
+      },
+      {
+        name: "merged-tag",
+        row: (id) => done(id, 5, "merged"),
+        fact: { kind: "tag", tag: "v1" },
+        own: false,
+      },
       { name: "merged-unread", row: (id) => done(id, 5, "merged"), own: false },
     ];
     let cases = 0;
@@ -211,19 +240,30 @@ describe("Your asks' rows", () => {
         const foldedIds = ids.filter((_, i) => !combo[i]?.own).sort();
         for (const open of [false, true]) {
           cases += 1;
-          const [row] = boardAsksOf(answer, board(rows), noFilter, open ? new Set(["a"]) : new Set());
+          const [row] = boardAsksOf(
+            answer,
+            board(rows),
+            noFilter,
+            open ? new Set(["a"]) : new Set(),
+          );
           const lines = row?.lines ?? [];
           const taskLines = lines.filter((line) => line.kind === "task");
           const folds = lines.filter((line) => line.kind === "done");
           expect(
-            taskLines.filter((line) => !line.folded).map((line) => line.task.id).sort(),
+            taskLines
+              .filter((line) => !line.folded)
+              .map((line) => line.task.id)
+              .sort(),
             combo.map((s) => s.name).join(","),
           ).toEqual(ownIds);
           expect(folds.length).toBe(foldedIds.length > 0 ? 1 : 0);
           if (foldedIds.length > 0) expect(folds[0]?.count).toBe(foldedIds.length);
-          expect(taskLines.filter((line) => line.folded).map((line) => line.task.id).sort()).toEqual(
-            open ? foldedIds : [],
-          );
+          expect(
+            taskLines
+              .filter((line) => line.folded)
+              .map((line) => line.task.id)
+              .sort(),
+          ).toEqual(open ? foldedIds : []);
         }
       }
     }

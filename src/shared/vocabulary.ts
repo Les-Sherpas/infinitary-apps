@@ -319,7 +319,9 @@ export const READ_WORDS: Record<string, string> = {
   "tasks.board": "your tasks",
   "tasks.detail": "each task in full, with your words and its reports",
   "tasks.search": "your closed tasks, found by a key or title",
-  "tasks.asks": "your messages that started work, and where that work stands",
+  get "tasks.asks"() {
+    return m.panelReadsTaskAsks();
+  },
   "feed.recent": "the activity feed",
   "forge.changes": "your pull requests",
   "automation.list": "your automations and when they run",

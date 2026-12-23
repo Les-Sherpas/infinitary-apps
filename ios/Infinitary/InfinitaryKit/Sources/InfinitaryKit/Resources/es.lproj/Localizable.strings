@@ -3244,6 +3244,7 @@
 "panelRailFolded" = "Paneles plegados por falta de espacio";
 "panelRailMore" = "%1$@ más";
 "panelReadsSettings" = "tu apariencia, tu música y algunos ajustes más";
+"panelReadsTaskAsks" = "tus mensajes que iniciaron trabajo y cómo va ese trabajo";
 "panelRemoveBuilding" = "%1$@ está construyendo %2$@. Quítalo cuando termine el turno de esa tarea.";
 "panelRemoveBuildingCrew" = "Un tripulante está construyendo %1$@. Quítalo cuando termine ese turno.";
 "panelRemoveCancel" = "Cancelar";

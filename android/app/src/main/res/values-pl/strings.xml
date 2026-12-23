@@ -4039,6 +4039,7 @@
     <string name="panelRailFolded">Panele zwinięte, żeby zrobić miejsce</string>
     <string name="panelRailMore">Jeszcze %1$s</string>
     <string name="panelReadsSettings">twój wygląd, muzykę i kilka innych ustawień</string>
+    <string name="panelReadsTaskAsks">twoje wiadomości, które rozpoczęły pracę, i na jakim etapie jest ta praca</string>
     <string name="panelRemoveBuilding">Panel %2$s jest właśnie budowany przez zadanie %1$s. Usuń go, gdy tura tego zadania się skończy.</string>
     <string name="panelRemoveBuildingCrew">Panel %1$s jest właśnie budowany przez członka załogi. Usuń go, gdy ta tura się skończy.</string>
     <string name="panelRemoveCancel">Anuluj</string>

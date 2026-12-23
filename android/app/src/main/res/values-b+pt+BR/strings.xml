@@ -3907,6 +3907,7 @@
     <string name="panelRailFolded">Painéis recolhidos por falta de espaço</string>
     <string name="panelRailMore">mais %1$s</string>
     <string name="panelReadsSettings">sua aparência, sua música e algumas outras configurações</string>
+    <string name="panelReadsTaskAsks">suas mensagens que iniciaram trabalho e como esse trabalho está</string>
     <string name="panelRemoveBuilding">%1$s está construindo %2$s. Remova-o quando o turno dessa tarefa terminar.</string>
     <string name="panelRemoveBuildingCrew">Um tripulante está construindo %1$s. Remova-o quando esse turno terminar.</string>
     <string name="panelRemoveCancel">Cancelar</string>

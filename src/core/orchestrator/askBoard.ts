@@ -1,5 +1,4 @@
 import { nowGroupOf } from "@shared/nowPanel";
-import { cutText } from "@shared/textCut";
 import {
   ASK_KEEP_MS,
   ASK_WORDS,
@@ -10,6 +9,7 @@ import {
   type TaskAsks,
 } from "@shared/taskAsks";
 import { closedPastWeek, type TaskBoard, type TaskView } from "@shared/tasks";
+import { cutText } from "@shared/textCut";
 import { currentReceipt } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { ReadFact, ReleaseFacts, ReleaseWant } from "../tasks/releaseFacts";
@@ -126,7 +126,12 @@ export class AskBoard {
       const commit = currentReceipt(record)?.sha;
       const folder = this.host.folder(record.repoId);
       if (commit && folder)
-        wants.push({ taskId: record.id, folder, commit, ...(offBoard ? { since: true as const } : {}) });
+        wants.push({
+          taskId: record.id,
+          folder,
+          commit,
+          ...(offBoard ? { since: true as const } : {}),
+        });
     }
     const facts = this.host.facts.read(wants);
     const asks: TaskAsk[] = [];

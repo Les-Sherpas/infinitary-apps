@@ -49,7 +49,8 @@ The surface is the card stack's own, as tall as a card may be, under the panel c
 - **Your asks**: its micro label and count with Previous and Next at the right, a page of ten asks `--space-3` apart, each over a `--line-1` hairline from the next, then over a hairline its range and Previous and Next again.
   An ask is a head row - "You asked · Dec 22, 10:24 AM" in `--text-sm` `--fg-2`, its done count ("1 of 4 done") in mono `--text-xs` `--fg-3` at the right - then the message's words in `--text-sm` `--fg-1`, cut to two lines, then its lines `--space-1` below.
   A task line is a list's one-line row (key, title, status), with one more line under its title and status in `--text-sm` `--fg-3`: its release ("In your app", "Not in your app yet · you run 0.8.21-alpha.247", "In v1.4.0", "Not in a release yet") and where its wait line stops.
-  Done work folds into one quiet line, "2 done" in `--text-sm` `--fg-2` and its keys in `--fg-3`, `--bg-3` on hover; opening it lists those tasks after it, at eight tenths opacity. A merged task not in your app yet keeps its own line.
+  Done work folds into one quiet line, "2 done" in `--text-sm` `--fg-2` and its keys in `--fg-3`, `--bg-3` on hover; opening it lists those tasks after it, at eight tenths opacity.
+  A merged task not in your app yet keeps its own line.
   When nothing is listed: "None of your messages has work on the board".
 - **A list** - Backlog, Done · 7d, Waiting on you, Dropped · 7d (with "Read-only"), Earlier matches: its micro label and count with Previous and Next at the right, a page of twenty one-line rows, then over a hairline its range ("21–40 of 300") and Previous and Next again; the rows scroll between head and foot while the list has the room.
   Earlier matches may carry one `--text-sm` `--fg-3` line under its head: looking for earlier tasks, that the search stops at its newest matches and narrower words help, or that earlier results are unavailable right now.

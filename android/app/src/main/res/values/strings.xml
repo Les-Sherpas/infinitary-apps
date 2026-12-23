@@ -3775,6 +3775,7 @@
     <string name="panelRailFolded">Panels folded for room</string>
     <string name="panelRailMore">%1$s more</string>
     <string name="panelReadsSettings">your look, music and a few other settings</string>
+    <string name="panelReadsTaskAsks">your messages that started work, and where that work stands</string>
     <string name="panelRemoveBuilding">%2$s is being built by %1$s. Remove it once that task\'s turn ends.</string>
     <string name="panelRemoveBuildingCrew">%1$s is being built by a crewmate. Remove it once that turn ends.</string>
     <string name="panelRemoveCancel">Cancel</string>

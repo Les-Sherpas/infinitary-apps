@@ -4039,6 +4039,7 @@
     <string name="panelRailFolded">Панели свёрнуты, чтобы освободить место</string>
     <string name="panelRailMore">Ещё %1$s</string>
     <string name="panelReadsSettings">ваши настройки оформления, музыки и некоторые другие</string>
+    <string name="panelReadsTaskAsks">ваши сообщения, с которых началась работа, и как идёт эта работа</string>
     <string name="panelRemoveBuilding">Панель %2$s сейчас собирает задача %1$s. Удалите её, когда ход этой задачи закончится.</string>
     <string name="panelRemoveBuildingCrew">Панель %1$s сейчас собирает член экипажа. Удалите её, когда этот ход закончится.</string>
     <string name="panelRemoveCancel">Отменить</string>

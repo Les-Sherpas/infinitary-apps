@@ -88,6 +88,10 @@ function fixture() {
 }
 
 let opened: ReturnType<typeof fixture> | undefined;
+function open(): ReturnType<typeof fixture> {
+  opened = fixture();
+  return opened;
+}
 afterEach(() => {
   opened?.protocol.dispose();
   opened?.db.close();
@@ -98,7 +102,7 @@ describe("Your asks' read (tasks.asks)", () => {
   // Plan: "each followed captain message whose own work holds a task the
   // board lists (askCoverage, the open work list's rule, tied tasks left out)".
   it("lists followed messages whose own work the board lists, newest first, tied work and taken-back messages left out", () => {
-    const h = (opened = fixture());
+    const h = open();
     h.work("t-dark", "Add a dark theme");
     h.message("a-dark", "Add a dark theme to settings", "t-dark");
     h.work("t-tied", "Fix the footer");
@@ -122,14 +126,17 @@ describe("Your asks' read (tasks.asks)", () => {
 
     expect(answer.asks.map((ask) => ask.id)).toEqual(["a-new", "a-dark"]);
     expect(answer.asks[0]?.taskIds.sort()).toEqual(["t-both", "t-new"]);
-    expect(answer.asks[1]).toMatchObject({ words: "Add a dark theme to settings", taskIds: ["t-dark"] });
+    expect(answer.asks[1]).toMatchObject({
+      words: "Add a dark theme to settings",
+      taskIds: ["t-dark"],
+    });
     expect(answer.asks[1]?.cut).toBeUndefined();
     expect(answer.tasks).toEqual([]);
   });
 
   // Plan: "Each ask carries its sent time, its words cut at 280 characters".
   it("cuts a message's words at 280 characters and says so", () => {
-    const h = (opened = fixture());
+    const h = open();
     const words = `Please ${"tidy the settings page ".repeat(20)}`.trim();
     expect(words.length).toBeGreaterThan(400);
     h.work("t-long", "Tidy settings");
@@ -144,7 +151,7 @@ describe("Your asks' read (tasks.asks)", () => {
 
   // Plan: "The read carries at most the 200 newest asks."
   it("carries the 200 newest of 205 qualifying messages", () => {
-    const h = (opened = fixture());
+    const h = open();
     for (let i = 0; i < 205; i += 1) {
       h.work(`t-${i}`, `Work ${i}`);
       h.message(`a-${i}`, `Ask ${i}`, `t-${i}`);
@@ -160,7 +167,7 @@ describe("Your asks' read (tasks.asks)", () => {
   // The captain's keep answer on the plan: "Until seven days after its work
   // is closed and in effect".
   it("keeps a message until seven days after its merged work is closed and in the home's build", () => {
-    const h = (opened = fixture());
+    const h = open();
     h.clock.t = NOW - 9 * DAY;
     h.work("t-live", "Shipped last week");
     h.message("a-live", "Ship the export fix", "t-live");

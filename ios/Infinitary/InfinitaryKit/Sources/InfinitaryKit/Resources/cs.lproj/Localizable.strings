@@ -3244,6 +3244,7 @@
 "panelRailFolded" = "Panely sbalené kvůli místu";
 "panelRailMore" = "další: %1$@";
 "panelReadsSettings" = "váš vzhled, hudbu a několik dalších nastavení";
+"panelReadsTaskAsks" = "tvoje zprávy, které spustily práci, a jak daleko ta práce je";
 "panelRemoveBuilding" = "Panel %2$@ právě vytváří úkol %1$@. Odeberte ho, až skončí aktuální kolo tohoto úkolu.";
 "panelRemoveBuildingCrew" = "Panel %1$@ právě vytváří člen posádky. Odeberte ho, až toto kolo skončí.";
 "panelRemoveCancel" = "Zrušit";

@@ -40,8 +40,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { askPageOf, boardAsksOf } from "../boardAsks";
 import styles from "../board.css";
+import { askPageOf, boardAsksOf } from "../boardAsks";
+import { BoardAsksView } from "../boardAsksView";
 import { type TileDrag, useTileDrag } from "../boardDrag";
 import {
   BOARD_SAID,
@@ -84,7 +85,6 @@ import {
   type TilePoint,
 } from "../boardTiles";
 import * as m from "../messages.generated";
-import { BoardAsksView } from "../boardAsksView";
 
 /**
  * The task board (docs/task-board.md; the design skill's

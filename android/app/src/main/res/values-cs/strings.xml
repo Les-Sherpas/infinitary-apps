@@ -4039,6 +4039,7 @@
     <string name="panelRailFolded">Panely sbalené kvůli místu</string>
     <string name="panelRailMore">další: %1$s</string>
     <string name="panelReadsSettings">váš vzhled, hudbu a několik dalších nastavení</string>
+    <string name="panelReadsTaskAsks">tvoje zprávy, které spustily práci, a jak daleko ta práce je</string>
     <string name="panelRemoveBuilding">Panel %2$s právě vytváří úkol %1$s. Odeberte ho, až skončí aktuální kolo tohoto úkolu.</string>
     <string name="panelRemoveBuildingCrew">Panel %1$s právě vytváří člen posádky. Odeberte ho, až toto kolo skončí.</string>
     <string name="panelRemoveCancel">Zrušit</string>

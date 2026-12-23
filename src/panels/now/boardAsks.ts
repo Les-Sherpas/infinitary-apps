@@ -71,7 +71,9 @@ function awaitingEffect(fact: PanelReleaseFact | undefined): boolean {
 export function releaseWordsOf(fact: PanelReleaseFact | undefined): string {
   if (!fact) return "";
   if (fact.kind === "tag") {
-    return fact.tag === null ? m.nowPanelBoardReleaseNone() : m.nowPanelBoardReleaseTag({ tag: fact.tag });
+    return fact.tag === null
+      ? m.nowPanelBoardReleaseNone()
+      : m.nowPanelBoardReleaseTag({ tag: fact.tag });
   }
   if (!fact.holds) return m.nowPanelBoardReleaseNotInApp({ version: fact.version });
   return fact.lacking.length > 0

@@ -3244,6 +3244,7 @@
 "panelRailFolded" = "طُويت اللوحات لتوفير المساحة";
 "panelRailMore" = "%1$@ أخرى";
 "panelReadsSettings" = "مظهرك وموسيقاك وبعض الإعدادات الأخرى";
+"panelReadsTaskAsks" = "رسائلك التي بدأت عملًا، وأين وصل ذلك العمل";
 "panelRemoveBuilding" = "تبني %1$@ اللوحة %2$@ الآن. أزِلها بعد انتهاء دور هذه المهمة.";
 "panelRemoveBuildingCrew" = "يبني فرد من الطاقم %1$@ الآن. أزِلها بعد انتهاء هذا الدور.";
 "panelRemoveCancel" = "إلغاء";

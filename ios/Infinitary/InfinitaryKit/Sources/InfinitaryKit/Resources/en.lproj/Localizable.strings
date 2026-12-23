@@ -3244,6 +3244,7 @@
 "panelRailFolded" = "Panels folded for room";
 "panelRailMore" = "%1$@ more";
 "panelReadsSettings" = "your look, music and a few other settings";
+"panelReadsTaskAsks" = "your messages that started work, and where that work stands";
 "panelRemoveBuilding" = "%2$@ is being built by %1$@. Remove it once that task's turn ends.";
 "panelRemoveBuildingCrew" = "%1$@ is being built by a crewmate. Remove it once that turn ends.";
 "panelRemoveCancel" = "Cancel";

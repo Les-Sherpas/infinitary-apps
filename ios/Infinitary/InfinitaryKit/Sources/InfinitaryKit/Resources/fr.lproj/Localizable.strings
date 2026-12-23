@@ -3244,6 +3244,7 @@
 "panelRailFolded" = "Panneaux repliés faute de place";
 "panelRailMore" = "%1$@ de plus";
 "panelReadsSettings" = "votre apparence, votre musique et quelques autres réglages";
+"panelReadsTaskAsks" = "vos messages qui ont lancé du travail, et où en est ce travail";
 "panelRemoveBuilding" = "%1$@ est en train de construire %2$@. Retirez-le une fois le tour de cette tâche terminé.";
 "panelRemoveBuildingCrew" = "Un équipier est en train de construire %1$@. Retirez-le une fois ce tour terminé.";
 "panelRemoveCancel" = "Annuler";

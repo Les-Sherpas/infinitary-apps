@@ -3643,6 +3643,7 @@
     <string name="panelRailFolded">Các bảng thu gọn để chừa chỗ</string>
     <string name="panelRailMore">Thêm %1$s</string>
     <string name="panelReadsSettings">giao diện, nhạc nền và một vài cài đặt khác của bạn</string>
+    <string name="panelReadsTaskAsks">các tin nhắn của bạn đã bắt đầu công việc, và công việc đó đang ở đâu</string>
     <string name="panelRemoveBuilding">%2$s đang được %1$s xây dựng. Hãy gỡ bỏ sau khi lượt của tác vụ đó kết thúc.</string>
     <string name="panelRemoveBuildingCrew">%1$s đang được một thủy thủ xây dựng. Hãy gỡ bỏ sau khi lượt đó kết thúc.</string>
     <string name="panelRemoveCancel">Hủy</string>

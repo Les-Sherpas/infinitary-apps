@@ -57813,6 +57813,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open task board`;
   }
+  function commandPanelNowBoardAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار طلباتك`;
+      case "cs":
+        return `Zobrazit vaše žádosti`;
+      case "de":
+        return `Deine Anfragen zeigen`;
+      case "es":
+        return `Mostrar tus peticiones`;
+      case "fr":
+        return `Afficher vos demandes`;
+      case "ja":
+        return `あなたの依頼を表示`;
+      case "ko":
+        return `내 요청 보기`;
+      case "pl":
+        return `Pokaż twoje prośby`;
+      case "pt-BR":
+        return `Mostrar seus pedidos`;
+      case "ru":
+        return `Показать ваши просьбы`;
+      case "vi":
+        return `Hiện yêu cầu của bạn`;
+      case "zh-Hans":
+        return `显示你的请求`;
+      case "zh-Hant":
+        return `顯示你的請求`;
+      case "en-XA":
+        return `[Šĥöŵ ýöûŕ ášķš ~~~~~]`;
+      case "ar-XB":
+        return `‮Show your asks‬`;
+    }
+    return `Show your asks`;
+  }
+  function commandPanelNowBoardAsksWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كانبان، لوحة، رسائل، طلبات، طلبت`;
+      case "cs":
+        return `kanban, nástěnka, zprávy, žádosti, požádáno`;
+      case "de":
+        return `kanban, board, nachrichten, anfragen, gefragt`;
+      case "es":
+        return `kanban, tablero, mensajes, peticiones, pedido`;
+      case "fr":
+        return `kanban, tableau, messages, demandes, demandé`;
+      case "ja":
+        return `カンバン, ボード, メッセージ, 依頼`;
+      case "ko":
+        return `칸반, 보드, 메시지, 요청`;
+      case "pl":
+        return `kanban, tablica, wiadomości, prośby, poproszono`;
+      case "pt-BR":
+        return `kanban, quadro, mensagens, pedidos, pedido`;
+      case "ru":
+        return `канбан, доска, сообщения, просьбы, просил`;
+      case "vi":
+        return `kanban, bảng, tin nhắn, yêu cầu`;
+      case "zh-Hans":
+        return `看板, 消息, 请求`;
+      case "zh-Hant":
+        return `看板, 訊息, 請求`;
+      case "en-XA":
+        return `[ķáñƀáñ, ƀöáŕð, ɱéššáĝéš, ŕéǫûéšţš, ášķéð ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮kanban, board, messages, requests, asked‬`;
+    }
+    return `kanban, board, messages, requests, asked`;
+  }
   function commandPanelNowBoardBacklog() {
     switch (currentLanguage()) {
       case "ar":
@@ -114186,6 +114256,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮your look, music and a few other settings‬`;
     }
     return `your look, music and a few other settings`;
+  }
+  function panelReadsTaskAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسائلك التي بدأت عملًا، وأين وصل ذلك العمل`;
+      case "cs":
+        return `tvoje zprávy, které spustily práci, a jak daleko ta práce je`;
+      case "de":
+        return `deine Nachrichten, die Arbeit gestartet haben, und wie weit diese Arbeit ist`;
+      case "es":
+        return `tus mensajes que iniciaron trabajo y cómo va ese trabajo`;
+      case "fr":
+        return `vos messages qui ont lancé du travail, et où en est ce travail`;
+      case "ja":
+        return `作業を始めたあなたのメッセージと、その作業の進み具合`;
+      case "ko":
+        return `작업을 시작한 내 메시지와 그 작업의 진행 상황`;
+      case "pl":
+        return `twoje wiadomości, które rozpoczęły pracę, i na jakim etapie jest ta praca`;
+      case "pt-BR":
+        return `suas mensagens que iniciaram trabalho e como esse trabalho está`;
+      case "ru":
+        return `ваши сообщения, с которых началась работа, и как идёт эта работа`;
+      case "vi":
+        return `các tin nhắn của bạn đã bắt đầu công việc, và công việc đó đang ở đâu`;
+      case "zh-Hans":
+        return `开始了工作的你的消息，以及这些工作进展到哪里`;
+      case "zh-Hant":
+        return `開始了工作的你的訊息，以及這些工作進展到哪裡`;
+      case "en-XA":
+        return `[ýöûŕ ɱéššáĝéš ţĥáţ šţáŕţéð ŵöŕķ, áñð ŵĥéŕé ţĥáţ ŵöŕķ šţáñðš ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your messages that started work, and where that work stands‬`;
+    }
+    return `your messages that started work, and where that work stands`;
   }
   function panelRemoveBuilding(input2) {
     const task = input2.task;
@@ -292076,6 +292181,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandPanelKnowledgeOpen,
     commandPanelKnowledgeOpenWords,
     commandPanelNowBoard,
+    commandPanelNowBoardAsks,
+    commandPanelNowBoardAsksWords,
     commandPanelNowBoardBacklog,
     commandPanelNowBoardBacklogWords,
     commandPanelNowBoardDone,
@@ -293586,6 +293693,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelRailFolded,
     panelRailMore,
     panelReadsSettings,
+    panelReadsTaskAsks,
     panelRemoveBuilding,
     panelRemoveBuildingCrew,
     panelRemoveCancel,
@@ -299475,6 +299583,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandPanelKnowledgeOpen": [],
     "commandPanelKnowledgeOpenWords": [],
     "commandPanelNowBoard": [],
+    "commandPanelNowBoardAsks": [],
+    "commandPanelNowBoardAsksWords": [],
     "commandPanelNowBoardBacklog": [],
     "commandPanelNowBoardBacklogWords": [],
     "commandPanelNowBoardDone": [],
@@ -300985,6 +301095,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelRailFolded": [],
     "panelRailMore": ["count"],
     "panelReadsSettings": [],
+    "panelReadsTaskAsks": [],
     "panelRemoveBuilding": ["task", "title"],
     "panelRemoveBuildingCrew": ["title"],
     "panelRemoveCancel": [],
@@ -315559,6 +315670,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "tasks.board",
     "tasks.detail",
     "tasks.search",
+    "tasks.asks",
     "feed.recent",
     "forge.changes",
     "automation.list",
@@ -326546,6 +326658,15 @@ ${startersHtml()}`;
       repoId: string()
     }),
     /**
+     * Your asks moved with no board push saying so (docs/task-board.md, "Your
+     * asks"): a release fact came in, or the home caught up after a burst of
+     * board moves. A board showing Your asks reads it again; no feed line.
+     */
+    object({
+      type: literal("task_asks"),
+      seq: number()
+    }),
+    /**
      * Which runbooks are on may have changed: a switch, a copy, an added or
      * removed runbook, or a built-in turned back on for an offer in use
      * (docs/runbooks.md, "Panels"). A window reads the runbooks again for the
@@ -331418,6 +331539,22 @@ ${startersHtml()}`;
       toRequest: (args) => [args.query],
       invalidate: { pushes: ["inf:tasks", "inf:tasks:delta"] },
       description: "Closed work older than the board's window, or dropped, matching typed text."
+    }),
+    // Your asks (docs/task-board.md, "Your asks"): re-read when the board
+    // moves, since its rows are the board's, and on `task_asks`, which the
+    // home sends when a release fact or its own catch-up moved the answer. An
+    // answer with the seq already held says nothing new.
+    "tasks.asks": entry({
+      channel: "inf:tasks:asks",
+      args: noArgs,
+      toRequest: () => [],
+      invalidate: {
+        pushes: ["inf:tasks", "inf:tasks:delta"],
+        events: (event) => event.type === "task_asks",
+        sameValue: (current, next2) => current.seq >= next2.seq
+      },
+      // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+      description: "Your asks: each followed message of yours whose own work holds a task the board lists, newest first, with its work's ids and where merged work stands in a release."
     }),
     // The tasks the window's words name by exact key, live or closed at any
     // age (INF-3896): one request for every key the board does not list.
