@@ -1056,8 +1056,11 @@
 "cardReviewModelChevron" = "Escolher um modelo para %1$@";
 "cardReviewModelChevronPicked" = "Escolher um modelo para %1$@, agora %2$@. Delete limpa";
 "cardReviewModelHead" = "%1$@ com";
+"cardReviewModelNoMenu" = "Este botão não oferece um menu de modelos agora";
+"cardReviewModelNoRouting" = "Não é possível ler os modelos onde esta revisão rodaria";
 "cardReviewModelNone" = "Nenhum modelo deste nível pode fazer esta revisão agora";
 "cardReviewModelPlanned" = "Planejou isto";
+"cardReviewModelStarted" = "A revisão %2$@ roda no %1$@, escolhido no cartão";
 "cardReviewModelWith" = "%1$@ com %2$@";
 "cardRevisedRemoved" = "%1$@ removidas";
 "cardRevisedRevised" = "Revisado %1$@";

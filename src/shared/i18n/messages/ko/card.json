@@ -565,8 +565,11 @@
   "cardReviewModelChevron": "{button}에 쓸 모델 선택",
   "cardReviewModelChevronPicked": "{button}에 쓸 모델 선택, 현재 {model}. Delete로 해제",
   "cardReviewModelHead": "{button}에 쓸 모델",
+  "cardReviewModelNoMenu": "이 버튼은 지금 모델 메뉴를 제공하지 않습니다",
+  "cardReviewModelNoRouting": "이 검토가 실행될 곳의 모델을 읽을 수 없습니다",
   "cardReviewModelNone": "지금 이 수준에서 이 검토를 맡을 수 있는 모델이 없습니다",
   "cardReviewModelPlanned": "이것을 계획함",
+  "cardReviewModelStarted": "검토 {review}은(는) 카드에서 고른 {model}(으)로 실행됩니다",
   "cardReviewModelWith": "{model}(으)로 {button}",
   "cardRevisedPartsNew": {
     "plural": "count",

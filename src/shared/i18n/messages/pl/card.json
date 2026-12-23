@@ -655,8 +655,11 @@
   "cardReviewModelChevron": "Wybierz model dla: {button}",
   "cardReviewModelChevronPicked": "Wybierz model dla: {button}, teraz {model}. Delete go usuwa",
   "cardReviewModelHead": "{button}, model",
+  "cardReviewModelNoMenu": "Ten przycisk nie ma teraz menu modeli",
+  "cardReviewModelNoRouting": "Nie można odczytać modeli tam, gdzie działałby ten przegląd",
   "cardReviewModelNone": "Żaden model na tym poziomie nie może teraz przejąć tego przeglądu",
   "cardReviewModelPlanned": "Zaplanował to",
+  "cardReviewModelStarted": "Przegląd {review} działa na modelu {model} wybranym na karcie",
   "cardReviewModelWith": "{button}, model {model}",
   "cardRevisedPartsNew": {
     "plural": "count",

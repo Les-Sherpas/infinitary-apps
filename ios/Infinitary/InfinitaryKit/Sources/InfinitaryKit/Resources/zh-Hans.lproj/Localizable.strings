@@ -1056,8 +1056,11 @@
 "cardReviewModelChevron" = "为%1$@选择模型";
 "cardReviewModelChevronPicked" = "为%1$@选择模型，当前为 %2$@。按 Delete 清除";
 "cardReviewModelHead" = "%1$@所用模型";
+"cardReviewModelNoMenu" = "此按钮目前不提供模型菜单";
+"cardReviewModelNoRouting" = "无法读取这次审查将运行之处的模型";
 "cardReviewModelNone" = "此级别目前没有模型能接这次审查";
 "cardReviewModelPlanned" = "规划了这个";
+"cardReviewModelStarted" = "审查 %2$@ 使用卡片上选的 %1$@ 运行";
 "cardReviewModelWith" = "用 %2$@ %1$@";
 "cardRevisedRemoved" = "移除 %1$@ 个";
 "cardRevisedRevised" = "%1$@ 修改";

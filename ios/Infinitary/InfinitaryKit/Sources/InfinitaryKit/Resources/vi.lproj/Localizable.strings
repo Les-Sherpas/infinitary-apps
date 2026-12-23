@@ -1056,8 +1056,11 @@
 "cardReviewModelChevron" = "Chọn mô hình cho %1$@";
 "cardReviewModelChevronPicked" = "Chọn mô hình cho %1$@, hiện là %2$@. Delete để xoá";
 "cardReviewModelHead" = "%1$@ bằng";
+"cardReviewModelNoMenu" = "Nút này hiện không có menu mô hình";
+"cardReviewModelNoRouting" = "Không đọc được các mô hình ở nơi lần xem xét này sẽ chạy";
 "cardReviewModelNone" = "Không mô hình nào ở mức này nhận được lần xem xét này lúc này";
 "cardReviewModelPlanned" = "Đã lập kế hoạch này";
+"cardReviewModelStarted" = "Lần xem xét %2$@ chạy trên %1$@, được chọn trên thẻ";
 "cardReviewModelWith" = "%1$@ bằng %2$@";
 "cardRevisedRemoved" = "Đã gỡ %1$@";
 "cardRevisedRevised" = "Đã sửa lại %1$@";

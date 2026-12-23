@@ -1242,8 +1242,11 @@
     <string name="cardReviewModelChevron">%1$sのモデルを選ぶ</string>
     <string name="cardReviewModelChevronPicked">%1$sのモデルを選ぶ。現在は%2$s。Deleteで解除</string>
     <string name="cardReviewModelHead">%1$sに使うモデル</string>
+    <string name="cardReviewModelNoMenu">このボタンには今モデルのメニューがありません</string>
+    <string name="cardReviewModelNoRouting">このレビューを実行する場所のモデルを読み取れません</string>
     <string name="cardReviewModelNone">このレベルでこのレビューを引き受けられるモデルは今ありません</string>
     <string name="cardReviewModelPlanned">これを計画</string>
+    <string name="cardReviewModelStarted">レビュー %2$s はカードで選んだ %1$s で実行します</string>
     <string name="cardReviewModelWith">%2$sで%1$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="other">%1$sか所追加</item>

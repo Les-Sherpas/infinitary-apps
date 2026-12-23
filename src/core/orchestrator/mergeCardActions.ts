@@ -12,7 +12,7 @@ import {
   overridePasses,
   overrideWords,
 } from "@shared/holds";
-import { said } from "@shared/i18n/said";
+import { said, saidLine } from "@shared/i18n/said";
 import { storyAtOrigin } from "@shared/presentationDestination";
 import { offersReviewDraft } from "@shared/pullReview";
 import { opensPullRequest } from "@shared/repos";
@@ -502,6 +502,20 @@ export class MergeCardActions {
               : said("recordNoteMergeReviewStarted", { key, at }),
           { news: true, data: { reviewTaskId: reviewId } },
         );
+      // A pick's line names the model the review routed to, the one picked or its level's.
+      const routed = target ? this.core.options.router?.servedChoice(reviewId)?.model : undefined;
+      if (routed && this.core.options.tasks.get(taskId)) {
+        const line = saidLine(
+          said("cardReviewModelStarted", {
+            review: review?.key || reviewId,
+            model: this.core.options.router?.modelLabel(routed) ?? routed.id,
+          }),
+        );
+        this.core.options.tasks.note(taskId, line.text, {
+          news: false,
+          data: { said: line.said, reviewTaskId: reviewId },
+        });
+      }
       this.toldBuilder(
         taskId,
         {

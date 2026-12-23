@@ -1056,8 +1056,11 @@
 "cardReviewModelChevron" = "Modell für %1$@ wählen";
 "cardReviewModelChevronPicked" = "Modell für %1$@ wählen, jetzt %2$@. Entf löscht es";
 "cardReviewModelHead" = "%1$@ mit";
+"cardReviewModelNoMenu" = "Diese Schaltfläche bietet jetzt kein Modellmenü";
+"cardReviewModelNoRouting" = "Die Modelle dort, wo diese Prüfung liefe, lassen sich nicht lesen";
 "cardReviewModelNone" = "Kein Modell auf dieser Stufe kann diese Prüfung jetzt übernehmen";
 "cardReviewModelPlanned" = "Hat das geplant";
+"cardReviewModelStarted" = "Prüfung %2$@ läuft auf %1$@, auf der Karte gewählt";
 "cardReviewModelWith" = "%1$@ mit %2$@";
 "cardRevisedRemoved" = "%1$@ entfernt";
 "cardRevisedRevised" = "Überarbeitet %1$@";

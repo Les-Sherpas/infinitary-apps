@@ -1056,8 +1056,11 @@
 "cardReviewModelChevron" = "%1$@のモデルを選ぶ";
 "cardReviewModelChevronPicked" = "%1$@のモデルを選ぶ。現在は%2$@。Deleteで解除";
 "cardReviewModelHead" = "%1$@に使うモデル";
+"cardReviewModelNoMenu" = "このボタンには今モデルのメニューがありません";
+"cardReviewModelNoRouting" = "このレビューを実行する場所のモデルを読み取れません";
 "cardReviewModelNone" = "このレベルでこのレビューを引き受けられるモデルは今ありません";
 "cardReviewModelPlanned" = "これを計画";
+"cardReviewModelStarted" = "レビュー %2$@ はカードで選んだ %1$@ で実行します";
 "cardReviewModelWith" = "%2$@で%1$@";
 "cardRevisedRemoved" = "%1$@か所削除";
 "cardRevisedRevised" = "%1$@ に改訂";

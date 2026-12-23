@@ -595,8 +595,11 @@
   "cardReviewModelChevron": "Choose a model for {button}",
   "cardReviewModelChevronPicked": "Choose a model for {button}, now {model}. Delete clears it",
   "cardReviewModelHead": "{button} with",
+  "cardReviewModelNoMenu": "This button offers no model menu now",
+  "cardReviewModelNoRouting": "Nothing can read the models where this review would run",
   "cardReviewModelNone": "No model at this level can take this review now",
   "cardReviewModelPlanned": "Planned this",
+  "cardReviewModelStarted": "Review {review} runs on {model}, picked on the card",
   "cardReviewModelWith": "{button} with {model}",
   "cardRevisedPartsNew": {
     "plural": "count",

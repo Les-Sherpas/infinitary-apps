@@ -1056,8 +1056,11 @@
 "cardReviewModelChevron" = "Выбрать модель для «%1$@»";
 "cardReviewModelChevronPicked" = "Выбрать модель для «%1$@», сейчас %2$@. Delete сбрасывает";
 "cardReviewModelHead" = "%1$@ на модели";
+"cardReviewModelNoMenu" = "У этой кнопки сейчас нет меню моделей";
+"cardReviewModelNoRouting" = "Не удаётся прочитать модели там, где шла бы эта проверка";
 "cardReviewModelNone" = "Ни одна модель этого уровня сейчас не может взять эту проверку";
 "cardReviewModelPlanned" = "Спланировала это";
+"cardReviewModelStarted" = "Проверка %2$@ идёт на %1$@, выбранной на карточке";
 "cardReviewModelWith" = "%1$@ на %2$@";
 "cardRevisedRemoved" = "удалено %1$@";
 "cardRevisedRevised" = "Изменено %1$@";

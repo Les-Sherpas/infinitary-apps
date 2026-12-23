@@ -1,13 +1,8 @@
 import type { Card, CardAction } from "@shared/cards";
-import { offeringKey, providerLabel, SLOTS, type Slot } from "@shared/modelSlots";
-import type { SwitchMiss } from "@shared/modelSwitch";
+import { offeringKey, providerLabel, type Slot } from "@shared/modelSlots";
+import type { SwitchLevel, SwitchMiss } from "@shared/modelSwitch";
 import { PLAN_CRITIQUE_SOURCE } from "@shared/planCritique";
-import {
-  hasModelMenu,
-  type ReviewModelLevel,
-  type ReviewModelPick,
-  type ReviewModels,
-} from "@shared/reviewModels";
+import { hasModelMenu, type ReviewModelPick, type ReviewModels } from "@shared/reviewModels";
 import type { WorkShape } from "@shared/routingPolicy";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
@@ -16,6 +11,7 @@ import type { CrewCore } from "./crewCore";
 import type { ReviewStart } from "./reviewerChoice";
 import { type ReviewPick, reviewPick } from "./reviewPick";
 import { switchedShape } from "./switchLines";
+import { switchLevels } from "./switchOptions";
 import { withBasisVerdict } from "./workShape";
 
 /** How long one card's standing-direction answer serves its menu again, so reopening it asks no model. */
@@ -55,11 +51,9 @@ export class ReviewModelMenu {
     const card = this.core.cards.shown(cardId);
     const action = card?.actions.find((each) => each.id === actionId);
     const subject = card && action ? this.subject(card, action) : undefined;
-    // i18n-exempt: the window words a refusal by its own catalog; this text is the record's
-    if (!subject) return { ok: false, text: "This button offers no model menu now." };
+    if (!subject) return { ok: false, reason: "no-menu" };
     const levels = await this.levels(subject);
-    // i18n-exempt: as above
-    if (!levels) return { ok: false, text: "No routing reads the models where this would run." };
+    if (!levels) return { ok: false, reason: "no-routing" };
     return { ok: true, levels };
   }
 
@@ -140,39 +134,19 @@ export class ReviewModelMenu {
     return pick;
   }
 
-  private async levels(subject: Subject): Promise<ReviewModelLevel[] | undefined> {
+  private async levels(subject: Subject): Promise<SwitchLevel[] | undefined> {
     const direction = await this.direction(subject);
     const read = await this.menu(subject, direction?.key);
     if (!read) return undefined;
     const own = this.core.options.router?.servedChoice(subject.task.id)?.model;
     const ownKey = own ? offeringKey(own) : undefined;
-    return SLOTS.map((level) => {
-      const auto = read.autoAt(level);
-      const autoKey = auto ? offeringKey(auto) : undefined;
-      return {
-        level,
-        ...(auto && autoKey
-          ? {
-              auto: {
-                key: autoKey,
-                name: this.name(auto),
-                ...(direction && direction.key === autoKey ? { direction: true as const } : {}),
-              },
-            }
-          : {}),
-        models: read.models
-          .filter((model) => model.slots.includes(level))
-          .map((model) => {
-            const key = offeringKey(model.ref);
-            return {
-              key,
-              name: this.name(model.ref),
-              provider: providerLabel(model.ref.provider),
-              ...(model.missKind ? { miss: model.missKind } : {}),
-              ...(key === ownKey ? { tag: subject.tag } : {}),
-            };
-          }),
-      };
+    return switchLevels({
+      placed: read.models.map(({ ref, slots, missKind }) => ({ ref, slots, miss: missKind })),
+      pickAt: read.autoAt,
+      modelName: (ref) => this.name(ref),
+      providerName: providerLabel,
+      tag: (ref) => (offeringKey(ref) === ownKey ? subject.tag : undefined),
+      direction: (auto) => direction?.key === offeringKey(auto),
     });
   }
 

@@ -1242,8 +1242,11 @@
     <string name="cardReviewModelChevron">Chọn mô hình cho %1$s</string>
     <string name="cardReviewModelChevronPicked">Chọn mô hình cho %1$s, hiện là %2$s. Delete để xoá</string>
     <string name="cardReviewModelHead">%1$s bằng</string>
+    <string name="cardReviewModelNoMenu">Nút này hiện không có menu mô hình</string>
+    <string name="cardReviewModelNoRouting">Không đọc được các mô hình ở nơi lần xem xét này sẽ chạy</string>
     <string name="cardReviewModelNone">Không mô hình nào ở mức này nhận được lần xem xét này lúc này</string>
     <string name="cardReviewModelPlanned">Đã lập kế hoạch này</string>
+    <string name="cardReviewModelStarted">Lần xem xét %2$s chạy trên %1$s, được chọn trên thẻ</string>
     <string name="cardReviewModelWith">%1$s bằng %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="other">%1$s phần mới</item>

@@ -286,7 +286,7 @@ test("Critique's model menu: a pick sets the button and starts nothing, Auto and
   });
 });
 
-test("Review carefully's model menu: the press reviews on the picked model", async () => {
+test("Review carefully's model menu: the press reviews on the picked model and the builder's timeline names it", async () => {
   test.setTimeout(240_000);
   const userDataDir = scratchDir("infinitary-review-model-menu-merge-");
   const repo = seedRepo(userDataDir);
@@ -351,4 +351,12 @@ test("Review carefully's model menu: the press reviews on the picked model", asy
   await expectNoCard(page, MOCK_CAREFUL_CARD_TITLE);
   const review = await taskRow(page, (task) => task.reviewOf === builder.id);
   await expect.poll(() => modelOf(page, review.id), { timeout: 30_000 }).toBe(PICK);
+  const line = m.cardReviewModelStarted({ review: review.key, model: PICK });
+  await expect
+    .poll(async () =>
+      (await page.evaluate((id) => window.infinitary.tasks.detail(id), builder.id)).events.some(
+        (event) => event.text === line,
+      ),
+    )
+    .toBe(true);
 });

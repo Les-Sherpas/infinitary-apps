@@ -309,7 +309,7 @@ The reviewer's brief adds the merge card the captain read, saved whole beside th
 A pass on the version already pushed brings a new merge card once its checks read passed, with no push; after fixes the crewmate pushes once to the same pull request after the pass.
 The new card reads Care Careful and the review's verdict, with no Review carefully button.
 Review and repair stopping decisions belong to agent guidance, and asking the first mate in words still works.
-A model picked on the button's menu reviews ("Choosing the model that reviews"), and the review task's record names it; a picked model that cannot review now starts no review and undoes the press as above, saying why.
+A model picked on the button's menu reviews ("Choosing the model that reviews"), and the builder's timeline names it in a line of its own after the review's start (`cardReviewModelStarted`); a picked model that cannot review now starts no review and undoes the press as above, saying why.
 
 ### Critiquing a plan
 
