@@ -18,7 +18,7 @@ import {
 } from "@shared/checksSpan";
 import { inLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
-import { wordSaidBody } from "@shared/i18n/said";
+import { wordedCardText, wordSaidBody } from "@shared/i18n/said";
 import type { ProjectSettingChange } from "@shared/projectFiles";
 import { projectRunbookId } from "@shared/runbooks";
 import { BATCH_CHECK_WORDS, CHECK_WORDS, REVIEW_WORDS, RUN_WATCH_WORDS } from "@shared/vocabulary";
@@ -647,6 +647,87 @@ describe("a merge card's batch check for a change waiting in line under the batc
       '<span class="inf-foot-rest" data-rest="batch" aria-hidden="true">Waiting for the batch check; the next batch starts at 14:05</span>',
     );
     expect(html).not.toContain("2:05 PM");
+  });
+});
+
+// Intent: on a merge card in any catalog language, the host's Not now, Review
+// carefully and Merge anyway buttons and its strip's words (Checks failed, Not
+// diagnosed yet, Quick rigor) show in the reader's language (INF-16965), while
+// the strip as saved and served keeps the English the crew reads (docs/i18n.md,
+// "Saved facts"). The reading is a real merge card's: the Linux branch check
+// failed at the offered version, not yet diagnosed, on a Quick task.
+describe("a merge card's strip in the reader's language", () => {
+  const now = Date.parse("2026-12-23T18:00:00Z");
+  const check = "Branch push · Code, build, affected tests and critical path (Linux)";
+  const strip = () => {
+    const db = openInMemoryDatabase();
+    const tasks = new TaskService({ db, strict: true, now: () => now });
+    seedTask(tasks, {
+      id: "t1",
+      title: "Translate the merge card's other host buttons",
+      status: "completed",
+    });
+    tasks.updateFields("t1", { policies: { rigor: "quick" } }, "firstmate");
+    seedDelivery(tasks, "t1", {
+      mode: "queue-pr",
+      headSha: HEAD,
+      ci: "red",
+      ciAt: now - 60_000,
+      checks: {
+        headSha: HEAD,
+        absenceDeclared: false,
+        items: [{ name: check, state: "failure" as const }],
+      },
+      ciRepair: { failures: [{ headSha: HEAD, checks: [check] }], diagnoses: [], repairs: [] },
+    });
+    const facts = new SettleFacts(
+      { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+      { now: () => now, taskDelivery: () => "queue-pr", reviewOpen: () => false },
+    );
+    return facts.strip("t1") ?? "";
+  };
+  /** The strip's text as a window in `language` draws it. */
+  const drawn = (language: string, html: string) =>
+    inLanguage(language, () => wordSaidBody(html).body)
+      .replace(/<template[^>]*><\/template>/g, "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  it("words the checks, the missing diagnosis and the rigor level in German and Japanese", () => {
+    const html = strip();
+    expect(drawn("de", html)).toContain("Überprüfungen fehlgeschlagen");
+    expect(drawn("de", html)).toContain(`Noch nicht diagnostiziert ${check}`);
+    expect(drawn("de", html)).toContain("Sorgfalt: Schnell");
+    expect(drawn("ja", html)).toContain("チェック 失敗");
+    expect(drawn("ja", html)).toContain(`未診断 ${check}`);
+    expect(drawn("ja", html)).toContain("慎重さ：クイック");
+  });
+
+  it("keeps the English as saved, the words the crew reads", () => {
+    const html = inLanguage("de", strip);
+    expect(drawn("en", html)).toContain("Checks failed");
+    expect(drawn("en", html)).toContain(`Not diagnosed yet ${check}`);
+    expect(drawn("en", html)).toContain("Quick rigor");
+    expect(html).not.toContain("Überprüfungen");
+  });
+
+  it("carries the facts the host's own buttons are worded from", () => {
+    const html = strip();
+    const labels = ["Not now", "Review carefully", "Merge anyway"];
+    expect(inLanguage("de", () => labels.map((label) => wordedCardText(label, html)))).toEqual([
+      "Nicht jetzt",
+      "Sorgfältig prüfen",
+      "Trotzdem zusammenführen",
+    ]);
+    expect(inLanguage("ja", () => labels.map((label) => wordedCardText(label, html)))).toEqual([
+      "今はしない",
+      "慎重にレビュー",
+      "そのままマージ",
+    ]);
+    expect(inLanguage("en", () => labels.map((label) => wordedCardText(label, html)))).toEqual(
+      labels,
+    );
   });
 });
 
