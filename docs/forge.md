@@ -1725,10 +1725,12 @@ Any other story that cannot be written into the description or a comment, such a
 
 The host's own reading decides what happens next, on each pass of the tick and after each change of the line (`Batches.follow`).
 A project's record has one writer at a time: a pass keeps the record it read through its work where the project lives, so an approval, a withdrawal and a declared fix each take their turn behind the work running, and none is saved over (`Batches.write`, `BatchTurns` in `src/core/batches/turns.ts`).
-A write takes the next turn, ahead of each pass and each early run or stacked practice waiting, so it waits only for the work running when it was asked.
+A write goes ahead of each pass and each early run or stacked practice waiting, so it waits only for the work running when it was asked and the writes asked before it.
 A pass asked while another waits joins it, so a project has at most one pass waiting, and that pass moves behind work asked since (`BatchTurns.pass`).
 A write asked inside a crewmate's request names, while it waits, what it waits behind as that request's step, such as `waiting for infinitary's batch pass, running 9m` ("The home's limit on a request" in `docs/helper.md`).
 A crewmate's own write, such as a declared fix or a confirmed story, that has not started after two minutes (`CREW_WRITE_TURN_MS`), or whose request the home's limit ended, leaves the line unrun, and the crewmate hears that nothing of it was recorded and to send it again (`BATCH_TURN_WORDS.dropped`).
+A story's confirmation whose write was dropped leaves the story unconfirmed, so the merge card's walk stops with those words and its next call confirms the story again (`ChangePresentations.unconfirmBranch`).
+A declaration that the held batch passed with the repair's own fix withdrawn takes one turn, so the pass it asks for never comes between the two.
 A write the app makes for the captain, such as the approval a merge click records, a withdrawal or a control from Settings, is never dropped.
 A pass that takes a minute or longer logs one line with the time each of its phases took (`passPhases`).
 Checks all passed or skipped, with the host reading the pull request as mergeable, merge it; a reading where no check ran, none at all or only skipped ones, counts as passed only on a host that runs no checks, or in a project recorded as running none a minute after the batch's push ("A project with no checks"); a member's declaration for its own branch never counts for the batch.

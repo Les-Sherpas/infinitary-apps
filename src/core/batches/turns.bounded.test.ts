@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { describe, expect, it } from "vitest";
 import { BatchTurns, CREW_WRITE_TURN_MS, type TurnRequest } from "./turns";
 
@@ -15,6 +16,9 @@ import { BatchTurns, CREW_WRITE_TURN_MS, type TurnRequest } from "./turns";
 // 6. Every turn not dropped runs once the turns ahead of it end.
 // 7. A write asked inside a request while a turn runs names what it waits behind, and names
 //    the record it writes once it starts.
+// 8. Each turn's work runs in the async context it was asked in, never the context of the
+//    turn before it, so a pass waiting behind a crewmate's request never runs inside that
+//    request's limit.
 //
 // Bounded check: every sequence of up to 6 events below, run on the real `BatchTurns`, with
 // each rule checked after every event and once the queue drained. Every write, a crewmate's
@@ -40,6 +44,12 @@ type Ask = {
   /** Something ran when it was asked. */
   queued: boolean;
 };
+
+/**
+ * The async context each ask is made in, one store for every sequence as the request limit's
+ * own is: a store made for each of the 137,256 sequences ran the check out of memory.
+ */
+const asker = new AsyncLocalStorage<Ask>();
 
 const flush = async () => {
   for (let hop = 0; hop < 30; hop++) await Promise.resolve();
@@ -97,6 +107,10 @@ async function play(sequence: readonly Event[]): Promise<string[]> {
       passStarts.push(ask);
     }
     if (ask.error !== undefined) broken.push(`rule 5: a dropped write ran (${sequence.join(" ")})`);
+    if (asker.getStore() !== ask)
+      broken.push(
+        `rule 8: a ${ask.kind} ran outside its own ask's context (${sequence.join(" ")})`,
+      );
     ask.started = tick;
     return new Promise<void>((resolve) => {
       ends.push(() => {
@@ -116,8 +130,9 @@ async function play(sequence: readonly Event[]): Promise<string[]> {
       entry.abort = new AbortController();
       request = { step: (step) => entry.steps.push(step), signal: entry.abort.signal };
     }
-    const asked =
-      kind === "pass" ? turns.pass("repo", work(entry)) : turns.take("repo", kind, work(entry));
+    const asked = asker.run(entry, () =>
+      kind === "pass" ? turns.pass("repo", work(entry)) : turns.take("repo", kind, work(entry)),
+    );
     request = undefined;
     asked.then(
       () => {

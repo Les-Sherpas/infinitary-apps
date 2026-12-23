@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { formatDurationShort } from "@shared/quotaSignals";
 import { BATCH_TURN_WORDS, type TurnBehind } from "./words";
 
@@ -80,6 +81,9 @@ export function passPhases(repoId: string, now: () => number) {
   };
 }
 
+/** A crewmate's write that left the line unrun; its words say nothing of it was recorded. */
+export class BatchTurnDropped extends Error {}
+
 function scheduleTimeout(ms: number, run: () => void): () => void {
   const timer = setTimeout(run, ms);
   return () => clearTimeout(timer);
@@ -90,6 +94,11 @@ function scheduleTimeout(ms: number, run: () => void): () => void {
  * through its work where the project lives and saves what it derived, so a change written
  * beside it would be lost at that save. A pass on a large held batch can run for minutes, so
  * a write waits only for the turn running now, never behind passes asked for meanwhile.
+ *
+ * A waiting turn starts from the end of the turn before it, so each one's work runs in the
+ * async context of its own ask (`inAsk`): otherwise it would run in the context of whoever
+ * began the busy stretch, inside that crewmate request's limit, whose signal the host's calls
+ * join (`requestAbort`), and whose `currentRequest` a later write would read.
  */
 export class BatchTurns {
   private readonly lines = new Map<string, Line>();
@@ -100,6 +109,7 @@ export class BatchTurns {
   take<T>(repoId: string, kind: Exclude<TurnKind, "pass">, work: () => Promise<T>): Promise<T> {
     const line = this.line(repoId);
     const request = this.options.request?.();
+    const inAsk = AsyncLocalStorage.snapshot();
     return new Promise<T>((resolve, reject) => {
       let release = () => {};
       const turn: Turn = {
@@ -107,7 +117,9 @@ export class BatchTurns {
         start: () => {
           release();
           if (kind !== "job") request?.step(BATCH_TURN_WORDS.recording(this.options.name(repoId)));
-          return Promise.resolve().then(work).then(resolve, reject);
+          return Promise.resolve()
+            .then(() => inAsk(work))
+            .then(resolve, reject);
         },
       };
       const queue = kind === "job" ? line.others : line.writes;
@@ -122,7 +134,7 @@ export class BatchTurns {
             if (at < 0) return;
             queue.splice(at, 1);
             release();
-            reject(new Error(BATCH_TURN_WORDS.dropped(behind, CREW_WRITE_TURN_MS)));
+            reject(new BatchTurnDropped(BATCH_TURN_WORDS.dropped(behind, CREW_WRITE_TURN_MS)));
           };
           const cancel = (this.options.schedule ?? scheduleTimeout)(CREW_WRITE_TURN_MS, drop);
           request.signal.addEventListener("abort", drop, { once: true });
@@ -150,9 +162,13 @@ export class BatchTurns {
       line.others.push(waiting.turn);
       return waiting.done;
     }
+    const inAsk = AsyncLocalStorage.snapshot();
     let start: () => Promise<void> = () => Promise.resolve();
     const done = new Promise<void>((resolve, reject) => {
-      start = () => Promise.resolve().then(work).then(resolve, reject);
+      start = () =>
+        Promise.resolve()
+          .then(() => inAsk(work))
+          .then(resolve, reject);
     });
     const turn: Turn = {
       kind: "pass",

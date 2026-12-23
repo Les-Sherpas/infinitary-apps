@@ -780,15 +780,20 @@ export class Batches {
    * of its failed checks: those checks are answered at that version, and the
    * batch merges once every other check passed, before any declared fix,
    * which goes to the next batch; `fix` declares the repair's own change
-   * that fix in the same write. Refused, by why, when the batch is not
-   * held for its checks at that version, or when it waits for a fix after a
-   * send-back, since its version still carries the changes sent back.
+   * that fix in the same write, or withdraws its declared fix in the same
+   * turn (`{ withdraw }`). Refused, by why, when the batch is not
+   * held for its checks at that version, when it waits for a fix after a
+   * send-back, since its version still carries the changes sent back, or
+   * when the fix it withdraws is not declared there.
    */
   async declarePassed(
     repoId: string,
     head: string,
-    /** The repair's own task, when it declares its change the fix in the same answer. */
-    fix?: string,
+    /**
+     * The repair's own task, when it declares its change the fix in the same answer, or
+     * `{ withdraw }` naming it when it withdraws its declared fix there.
+     */
+    fix?: string | { withdraw: string },
     /** The task that declared it, recorded as the hold's repair (`OpenBatch.repair`). */
     by?: string,
     /** The commit `fix` had committed as it declared it (`repairSet.fixes[].boundCommit`). */

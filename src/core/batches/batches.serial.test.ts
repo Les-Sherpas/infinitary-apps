@@ -1,8 +1,9 @@
 import { type BatchChange, repairFixesOf } from "@shared/batches";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { failed, REPO, setup } from "../../../tests/helpers/batchesHarness";
+import { firedTimers } from "../../../tests/helpers/firedTimers";
 import type { ForgePull } from "../forge";
-import { currentRequest, RequestLimit } from "../session/requestLimit";
+import { currentRequest, RequestLimit, requestAbort } from "../session/requestLimit";
 import { CREW_WRITE_TURN_MS } from "./turns";
 
 // Intent: the captain's ask after INF-17002, "once we understood it, we should figure out a
@@ -46,31 +47,6 @@ const REPAIR = "t-repair";
 
 const MINUTE = 60_000;
 
-/** Timers the test fires, standing in for `setTimeout` under both waits. */
-function timers() {
-  let clock = 0;
-  const armed: { due: number; run: () => void }[] = [];
-  return {
-    schedule: (ms: number, run: () => void) => {
-      const timer = { due: clock + ms, run };
-      armed.push(timer);
-      return () => {
-        armed.splice(armed.indexOf(timer), 1);
-      };
-    },
-    /** Moves this clock on and fires each timer that came due, in the order they come due. */
-    advance(ms: number) {
-      clock += ms;
-      for (const timer of armed.filter((each) => each.due <= clock).sort((a, b) => a.due - b.due))
-        if (armed.includes(timer)) {
-          armed.splice(armed.indexOf(timer), 1);
-          timer.run();
-        }
-    },
-    now: () => clock,
-  };
-}
-
 /** Lets every turn and read already able to go on reach its next wait. */
 const settle = () => new Promise<void>((resolve) => setImmediate(resolve));
 
@@ -80,8 +56,8 @@ const settle = () => new Promise<void>((resolve) => setImmediate(resolve));
  * request limit a crewmate's tool asks through.
  */
 async function heldWithSlowHost() {
-  const turnTimers = timers();
-  const limitTimers = timers();
+  const turnTimers = firedTimers();
+  const limitTimers = firedTimers();
   const home = setup(undefined, { request: currentRequest, schedule: turnTimers.schedule });
   home.approve(PARSER);
   home.approve(EXPORT);
@@ -93,6 +69,8 @@ async function heldWithSlowHost() {
 
   /** What the record held as each pass read the pull request: the repair's fix, LEGEND in line. */
   const reads: { fix: boolean; legend: boolean }[] = [];
+  /** The request signal each of those reads would join, as the GitHub host's calls do. */
+  const signals: (AbortSignal | undefined)[] = [];
   const waiting: (() => void)[] = [];
   let holding = true;
   const pull = home.forge.pull?.bind(home.forge);
@@ -103,6 +81,7 @@ async function heldWithSlowHost() {
       fix: repairFixesOf(record).includes(REPAIR),
       legend: record.line.some((entry) => entry.taskId === LEGEND.taskId),
     });
+    signals.push(requestAbort().signal);
     if (holding) await new Promise<void>((resolve) => waiting.push(resolve));
     return pull(number);
   };
@@ -121,6 +100,7 @@ async function heldWithSlowHost() {
     home,
     held,
     reads,
+    signals,
     requests,
     limited,
     turnTimers,
@@ -274,6 +254,49 @@ describe("a write to a project's batches while passes run and wait", () => {
     expect(at.reads.at(-1)).toEqual({ fix: false, legend: true });
     await at.letAllGo();
     await asked;
+  });
+});
+
+describe("a turn's own request", () => {
+  it("reads the host outside every request for a pass asked outside one, though it waited behind a pass a crewmate's request asked and that request hit its limit", async () => {
+    const at = await heldWithSlowHost();
+    // The repair's request asks a pass as its declaration lands, and then never answers.
+    void at.requests
+      .run(REPAIR, "check_change", "inf:work:check-change", async () => {
+        await at.home.batches.declareFix(REPO, REPAIR, undefined, at.held);
+        await new Promise<never>(() => undefined);
+      })
+      .catch(() => undefined);
+    await settle();
+    expect(at.reads).toEqual([{ fix: true, legend: false }]);
+    at.limitTimers.advance(5 * MINUTE);
+    expect(at.limited).toEqual(["recording in meter's batches"]);
+    // The tick's pass, asked outside any request while that one still reads.
+    const ticked = at.home.pass();
+
+    await at.letAllGo();
+    await ticked;
+    expect(at.signals.map((signal) => signal?.aborted)).toEqual([true, undefined]);
+  });
+
+  it("records passed and withdraws the repair's fix in one turn, before the pass that declaration asks for reads the host", async () => {
+    const at = await heldWithSlowHost();
+    await at.declare();
+    await at.letGo();
+    expect(repairFixesOf(at.home.record())).toEqual([REPAIR]);
+
+    const answered = heard(
+      at.requests.run(REPAIR, "check_change", "inf:work:check-change", () =>
+        at.home.batches.declarePassed(REPO, at.held, { withdraw: REPAIR }, REPAIR),
+      ),
+    );
+    await settle();
+    expect(answered).toEqual({ value: undefined, done: true });
+    expect(at.home.record().repairSet?.passed).toEqual({ head: at.held, checks: ["build"] });
+    expect(repairFixesOf(at.home.record())).toEqual([]);
+    // The pass the declaration asked for is still held at its read, which saw both.
+    expect(at.reads.at(-1)).toEqual({ fix: false, legend: false });
+    await at.letAllGo();
   });
 });
 

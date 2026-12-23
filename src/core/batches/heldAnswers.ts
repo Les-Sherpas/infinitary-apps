@@ -43,7 +43,9 @@ export type BatchPassedRefusal =
   | "other-version"
   | "not-checks"
   | "sent-back"
-  | "no-failed-checks";
+  | "no-failed-checks"
+  /** The fix it withdraws in the same answer is not declared on the held batch. */
+  | "no-fix";
 
 /** What `heldAnswers` needs from `Batches`: its serial queue, store and host actions. */
 export interface HeldAnswersOwner {
@@ -192,12 +194,14 @@ export async function declarePassedAnswer(
   owner: HeldAnswersOwner,
   repoId: string,
   head: string,
-  fix?: string,
+  fix?: string | { withdraw: string },
   by?: string,
   at?: string,
 ): Promise<BatchPassedRefusal | undefined> {
+  const declareFix = typeof fix === "string" ? fix : undefined;
+  const withdrawFix = typeof fix === "object" ? fix.withdraw : undefined;
   let refused: BatchPassedRefusal | undefined;
-  await owner.write(repoId, (record) => {
+  const passedOn = (record: BatchRecord): BatchRecord => {
     const open = record.open;
     const rs = record.repairSet;
     const trial = repairTrialOf(record);
@@ -228,7 +232,24 @@ export async function declarePassedAnswer(
     };
     const passed = { ...record, repairSet: nextRs };
     const next = by ? repaired(passed, by) : passed;
-    return fix ? declared(next, fix, at) : next;
+    return declareFix ? declared(next, declareFix, at) : next;
+  };
+  // A withdrawal beside it goes in the same turn: the pass this declaration asks for starts
+  // before a second turn could, and a slow one would leave a withdrawal asked after it to wait.
+  await owner.serial(repoId, async () => {
+    const next = passedOn(owner.record(repoId));
+    if (refused) return;
+    if (!withdrawFix) {
+      owner.save(repoId, next);
+      return;
+    }
+    const done = await applyFixWithdrawal(owner, owner.repo(repoId), next, withdrawFix);
+    if (done.refused !== undefined) {
+      refused = "no-fix";
+      return;
+    }
+    owner.save(repoId, done.record);
+    owner.settle([withdrawFix]);
   });
   if (!refused) void owner.pass(repoId);
   return refused;
