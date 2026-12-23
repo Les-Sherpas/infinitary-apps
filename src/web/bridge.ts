@@ -157,6 +157,7 @@ async function start(): Promise<void> {
   let caughtUp = 0;
   let linkBack = 0;
   let welcomes = 0;
+  let controlOff = false;
   const thisMac = () => ({
     role: "view" as const,
     deviceId: key.browserId,
