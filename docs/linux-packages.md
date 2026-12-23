@@ -124,7 +124,7 @@ The Nix package recommends nothing, since Nix has no such relation.
 A store that is installed but turned off, such as KeePassXC's with its Secret Service integration turned off, is still the person's to turn on.
 The installed-package check reads the Ubuntu package's `Recommends`, the Fedora package's weak dependency and suggestion and each of the Arch package's optional dependencies.
 On Ubuntu and Fedora it then installs the package with `scripts/linux-store-case.sh`, which prints the stores installed before and after, with recommended packages and weak dependencies on as a person's system has them.
-The helper refreshes the package lists first, and a list it cannot download fails the case, so an archive that does not answer is never read as a store the system does not package.
+The helper reads the package lists the check's image was filled with, and a list the fill cannot download fails the fill, so an archive that does not answer is never read as a store the system does not package.
 The check names each case's own store package for its release, and compares the package the helper put there first and both lists with the expected ones, so a store already there, one the install took away, or a missing or mislabeled record fails it.
 With no store the install must add GNOME Keyring alone, with KWallet's store or KeePassXC's full build it must add none, and with only KeePassXC's minimal build it must add GNOME Keyring; that case must run on every Ubuntu release but 24.04, which keeps KeePassXC whole.
 The no-store case is the check's own container, which the journey then runs on, and each other case runs in a throwaway container of the same image.
@@ -215,6 +215,7 @@ The runner itself needs only Xvfb for the virtual screen, which GitHub's hosted 
 A container stands in for a clean copy of its system.
 Each container check restores its system's filled image from the Actions cache through `.github/actions/linux-check-image`, taken from the workflow's own commit like the other actions, so a stable built from an older alpha restores the same way.
 The image holds the system's package lists and every package the check installs, so the check reads no registry and no mirror: apt installs with `--no-download`, dnf with `--cacheonly`, zypper with `--no-refresh` from the packages it kept, and pacman from lists it synced and a configuration whose transfer command fails.
+With `--no-download`, apt installs only what its archives folder holds under apt's own name for each package, `<package>_<version>_<architecture>.deb`, and drops the rest, even a package file named on its command line, so the Ubuntu check first links the package there under that name (`scripts/linux-store-case.sh`).
 Each system's package manager still resolves the package's dependencies against those lists, so a dependency the repositories no longer carry fails the check, and a package the fill did not download fails it too.
 A call has a five-minute limit and one try: a failed or timed-out call is the check's failure, not a mirror to move on from.
 The Ubuntu check's own container takes the no-store case, and a throwaway container of the same image takes each other secret store case.
