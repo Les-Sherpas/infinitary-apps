@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "batch-2592-first-mate-card-closed-places",
-      "reason": "Fixes checks where changes in one batch met: first mate card files now take the files reach's closed places as that reach returns them, and their refusal test expects the closed-folder words the files change brought; the unit reach split list names the work helper's private network test among the line claims' readers. Nothing people see changes; the changes' own notes cover what people notice."
+      "reason": "Fixes checks where one batch's changes met: card files take the files reach's closed places, a refusal test and a unit reach list catch up, journeys find the app's panels and hidden details as they now draw, the stand-in first mate leaves merging to the project, and the language ledger lists a new seeded screen. Nothing people see changes."
     }
   ]
 }
