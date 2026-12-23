@@ -459,6 +459,22 @@ export const REPLY_ALONE_REFUSAL =
   "Card refused: give title and body. Leave them out only to write reply alone, with id naming the card whose thread it writes on. Nothing was shown.";
 
 /**
+ * The refusal of a first mate reply alone that names reads, sql or files. A write with no body
+ * adds a line to the thread and leaves the card as it is, so whatever reach it named would be
+ * dropped with no word; a card's reads, views and files change only with its body.
+ */
+function replyAloneReachRefusal(params: EmitCardParams): string | undefined {
+  const named = [
+    params.reads?.length && "reads",
+    params.sql?.length && "sql",
+    params.files?.length && "files",
+  ].filter(Boolean);
+  if (named.length === 0) return undefined;
+  // i18n-exempt: a refusal served only to the first mate's model
+  return `Card refused: a write without body only adds reply to the card's thread, so it would drop the ${named.join(", ")} it names. To change them on your own card, send it again with title and body; leave them out to write reply alone. Nothing was written.`;
+}
+
+/**
  * The refusal of a card with no title. Only the first mate's schema leaves title optional, for
  * its reply alone (INF-15553: a first mate on commands opened every sign-off with a reply alone
  * and no --title, which the command refused before it ran); every crewmate's requires it.
@@ -1291,6 +1307,8 @@ async function emitCard(
     throw new Error(FIRSTMATE_SIGN_OFF_BODY_REFUSAL);
   }
   if (options.firstmate && params.body === undefined && params.body_file === undefined) {
+    const reach = replyAloneReachRefusal(params);
+    if (reach) throw new Error(reach);
     const text = params.reply?.trim();
     const cardId = params.id?.trim();
     if (!text || !cardId || !options.onReplyAlone) throw new Error(REPLY_ALONE_REFUSAL);
