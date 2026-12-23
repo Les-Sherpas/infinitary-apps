@@ -19,6 +19,7 @@ import {
 } from "../scripts/generate-messages.ts";
 import { loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows.ts";
 import { scratchDir } from "./helpers/scratchDirs";
+import { SEAT_TEMPLATES_FILE } from "./helpers/seatTemplates.ts";
 
 /**
  * The captain's pick in the daily velocity review: "Have each batch
@@ -117,6 +118,14 @@ it("regenerates the app parts list before the phone's card bundle, and the proje
 it("regenerates the published contract, and the project marks the file it writes generated", () => {
   expect(BATCH_GENERATORS).toContain("scripts/generate-contract.ts");
   expect(notGenerated(process.cwd(), ["docs/contract.json"])).toEqual([]);
+});
+
+// INF-16913: batch #2550 held 40 minutes because two of its changes each
+// rewrote the seats' call templates list from its own base, and the
+// combined file was out of step with the templates they built together.
+it("regenerates the seats' call templates list, and the project marks the file it writes generated", () => {
+  expect(BATCH_GENERATORS).toContain("scripts/generate-seat-templates.ts");
+  expect(notGenerated(process.cwd(), [SEAT_TEMPLATES_FILE])).toEqual([]);
 });
 
 // A change built on an older compiler carries only the message files that
