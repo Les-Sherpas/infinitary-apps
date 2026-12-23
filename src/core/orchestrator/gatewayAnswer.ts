@@ -92,6 +92,10 @@ export function rendered(
       requestId: response.requestId,
       ...(response.rateLimit ? { rateLimit: response.rateLimit } : {}),
       ...(response.retryAfterSeconds ? { retryAfterSeconds: response.retryAfterSeconds } : {}),
+      ...(response.nearLimit ? { nearLimit: true } : {}),
+      ...(response.pollIntervalSeconds
+        ? { pollIntervalSeconds: response.pollIntervalSeconds }
+        : {}),
       nextPath: api.nextPath(response.link, from),
       ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
       body: cleaned,

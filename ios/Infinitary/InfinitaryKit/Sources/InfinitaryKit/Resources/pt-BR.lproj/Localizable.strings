@@ -4977,6 +4977,7 @@
 "settingsAutomationDraftNote" = "Um rascunho nunca roda. Escolha Ativar para verificá-lo e ligá-lo.";
 "settingsAutomationEmpty" = "Ainda não há automações. Crie uma aqui ou diga ao seu imediato o que rodar e quando.";
 "settingsAutomationEnable" = "Ativar…";
+"settingsAutomationEventAnswerChanged" = "A resposta muda";
 "settingsAutomationEventIn" = "%1$@ em %2$@";
 "settingsAutomationEventNotConnected" = "Uma integração não conectada agora";
 "settingsAutomationEventReleasePublished" = "Uma versão é publicada";
@@ -5000,6 +5001,12 @@
 "settingsAutomationFilterSlackThread" = "Conversa encadeada (um link de mensagem do Slack)";
 "settingsAutomationFilterTaggedTag" = "Padrão do nome da tag, como ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Tarefas (uma ou mais, separadas por vírgulas)";
+"settingsAutomationFilterWatchBurst" = "Depois de uma execução";
+"settingsAutomationFilterWatchFields" = "Campos (vazio para todos)";
+"settingsAutomationFilterWatchInput" = "Entrada";
+"settingsAutomationFilterWatchPath" = "Caminho a ler";
+"settingsAutomationFilterWatchRead" = "Leitura";
+"settingsAutomationFilterWatchTell" = "Avisar quando";
 "settingsAutomationFilterXFrom" = "De (um usuário do X, como @handle, vazio para qualquer pessoa)";
 "settingsAutomationFirstMateGets" = "Seu imediato recebe";
 "settingsAutomationFri" = "Sex";
@@ -5125,6 +5132,13 @@
 "settingsAutomationUseOnNote" = "O “Usar em” da integração dela, em Ajustes → Integrações, deixa de fora o projeto desta regra, então ela não lê eventos até o “Usar em” incluir o projeto ou a regra passar para um projeto incluído.";
 "settingsAutomationUseOnWhen" = "Aguardando o “Usar em” da integração incluir o projeto dela";
 "settingsAutomationVersion" = "versão %1$@";
+"settingsAutomationWatchBurstEvery" = "Avisar a cada mudança";
+"settingsAutomationWatchBurstWait" = "Esperar 15 minutos";
+"settingsAutomationWatchPreviewEmpty" = "A resposta não tem linhas agora.";
+"settingsAutomationWatchPreviewLines" = "Linhas da resposta agora: %1$@ de %2$@";
+"settingsAutomationWatchReadOnce" = "Ler uma vez";
+"settingsAutomationWatchTellAny" = "Algo mudar";
+"settingsAutomationWatchTellNew" = "Surgirem linhas novas";
 "settingsAutomationWed" = "Qua";
 "settingsAutomationWednesday" = "Quarta-feira";
 "settingsAutomationWhatHappens" = "O que acontece";

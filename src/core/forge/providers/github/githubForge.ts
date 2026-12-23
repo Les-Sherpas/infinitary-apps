@@ -48,7 +48,7 @@ import { CODEOWNERS_PATHS, codeOwnersFor, parseCodeOwners } from "./codeOwners";
 import { readCommitFiles, readOwnComments, readPullComments } from "./comments";
 import { GitHubContributions } from "./contributions";
 import { GitHubDownloads } from "./downloads";
-import { failureOf, retryAfterAt } from "./failures";
+import { failureOf, retryAfterSecondsOf } from "./failures";
 import { EXPLAINED_OPEN_REFUSALS, readOpenRefusalFacts } from "./openRefusal";
 import { checksReadRecord } from "./recordChecks";
 import { GitHubReleaseUploads, githubUploadOrigin } from "./releaseUploads";
@@ -1546,9 +1546,8 @@ export class GitHubForge implements Forge {
     }
     const remaining = response.headers.get("x-ratelimit-remaining");
     const reset = Number(response.headers.get("x-ratelimit-reset"));
-    const now = Date.now();
-    const retryAt = retryAfterAt(response.headers.get("retry-after"), now);
-    const retryAfter = retryAt === undefined ? 0 : Math.ceil((retryAt - now) / 1000);
+    const limit = Number(response.headers.get("x-ratelimit-limit"));
+    const poll = Number(response.headers.get("x-poll-interval"));
     const answerOf = (body: string): ForgeApiResponse => ({
       status: response.status,
       requestId: response.headers.get("x-github-request-id"),
@@ -1559,8 +1558,10 @@ export class GitHubForge implements Forge {
               remaining: Number(remaining),
               resetAt:
                 Number.isFinite(reset) && reset > 0 ? new Date(reset * 1000).toISOString() : null,
+              ...(Number.isFinite(limit) && limit > 0 ? { limit } : {}),
             },
-      retryAfterSeconds: retryAfter > 0 ? retryAfter : null,
+      retryAfterSeconds: retryAfterSecondsOf(response.headers.get("retry-after"), Date.now()),
+      ...(Number.isFinite(poll) && poll > 0 ? { pollIntervalSeconds: poll } : {}),
       link: response.headers.get("link"),
       body,
     });

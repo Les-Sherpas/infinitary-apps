@@ -5820,6 +5820,7 @@
     <string name="settingsAutomationDraftNote">Ein Entwurf läuft nie. Wähl „Einschalten“, um ihn zu prüfen und einzuschalten.</string>
     <string name="settingsAutomationEmpty">Noch keine Automatisierungen. Erstell hier eine oder sag deinem ersten Offizier, was wann laufen soll.</string>
     <string name="settingsAutomationEnable">Einschalten …</string>
+    <string name="settingsAutomationEventAnswerChanged">Die Antwort ändert sich</string>
     <string name="settingsAutomationEventIn">%1$s in %2$s</string>
     <string name="settingsAutomationEventNotConnected">Eine gerade nicht verbundene Integration</string>
     <string name="settingsAutomationEventReleasePublished">Ein Release wird veröffentlicht</string>
@@ -5843,6 +5844,12 @@
     <string name="settingsAutomationFilterSlackThread">Thread (ein Slack-Nachrichtenlink)</string>
     <string name="settingsAutomationFilterTaggedTag">Muster für den Tag-Namen, etwa ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Aufgaben (eine oder mehrere, durch Kommas getrennt)</string>
+    <string name="settingsAutomationFilterWatchBurst">Nach einem Lauf</string>
+    <string name="settingsAutomationFilterWatchFields">Felder (leer für alle)</string>
+    <string name="settingsAutomationFilterWatchInput">Eingabe</string>
+    <string name="settingsAutomationFilterWatchPath">Zu lesender Pfad</string>
+    <string name="settingsAutomationFilterWatchRead">Lesen</string>
+    <string name="settingsAutomationFilterWatchTell">Melden, wenn</string>
     <string name="settingsAutomationFilterXFrom">Von (ein X-Handle, etwa @handle, leer für alle)</string>
     <string name="settingsAutomationFirstMateGets">Dein erster Offizier bekommt</string>
     <string name="settingsAutomationFri">Fr</string>
@@ -5980,6 +5987,13 @@
     <string name="settingsAutomationUseOnNote">„Verwenden für“ ihrer Integration unter Einstellungen → Integrationen schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse, bis „Verwenden für“ das Projekt aufnimmt oder die Regel in ein aufgenommenes Projekt wechselt.</string>
     <string name="settingsAutomationUseOnWhen">Wartet darauf, dass „Verwenden für“ ihrer Integration ihr Projekt aufnimmt</string>
     <string name="settingsAutomationVersion">Version %1$s</string>
+    <string name="settingsAutomationWatchBurstEvery">Jede Änderung melden</string>
+    <string name="settingsAutomationWatchBurstWait">15 Minuten warten</string>
+    <string name="settingsAutomationWatchPreviewEmpty">Die Antwort hat gerade keine Zeilen.</string>
+    <string name="settingsAutomationWatchPreviewLines">Zeilen der Antwort jetzt: %1$s von %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Einmal lesen</string>
+    <string name="settingsAutomationWatchTellAny">Sich etwas ändert</string>
+    <string name="settingsAutomationWatchTellNew">Neue Zeilen erscheinen</string>
     <string name="settingsAutomationWed">Mi</string>
     <string name="settingsAutomationWednesday">Mittwoch</string>
     <string name="settingsAutomationWhatHappens">Was passiert</string>

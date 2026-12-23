@@ -4977,6 +4977,7 @@
 "settingsAutomationDraftNote" = "A draft never runs. Choose Turn on to check it and turn it on.";
 "settingsAutomationEmpty" = "No automations yet. Make one here, or tell your first mate what to run and when.";
 "settingsAutomationEnable" = "Turn on…";
+"settingsAutomationEventAnswerChanged" = "Its answer changes";
 "settingsAutomationEventIn" = "%1$@ in %2$@";
 "settingsAutomationEventNotConnected" = "An integration not connected now";
 "settingsAutomationEventReleasePublished" = "A release is published";
@@ -5000,6 +5001,12 @@
 "settingsAutomationFilterSlackThread" = "Thread (a Slack message link)";
 "settingsAutomationFilterTaggedTag" = "Tag name pattern, such as ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Tasks (one or more, separated by commas)";
+"settingsAutomationFilterWatchBurst" = "After a run";
+"settingsAutomationFilterWatchFields" = "Fields (empty for all)";
+"settingsAutomationFilterWatchInput" = "Input";
+"settingsAutomationFilterWatchPath" = "Path to read";
+"settingsAutomationFilterWatchRead" = "Read";
+"settingsAutomationFilterWatchTell" = "Tell when";
 "settingsAutomationFilterXFrom" = "From (an X handle, such as @handle, empty for anyone)";
 "settingsAutomationFirstMateGets" = "Your first mate gets";
 "settingsAutomationFri" = "Fri";
@@ -5125,6 +5132,13 @@
 "settingsAutomationUseOnNote" = "Its integration's Use on in Settings → Integrations keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.";
 "settingsAutomationUseOnWhen" = "Waiting for its integration's Use on to list its project";
 "settingsAutomationVersion" = "version %1$@";
+"settingsAutomationWatchBurstEvery" = "Tell every change";
+"settingsAutomationWatchBurstWait" = "Wait 15 minutes";
+"settingsAutomationWatchPreviewEmpty" = "Its answer has no lines now.";
+"settingsAutomationWatchPreviewLines" = "Lines of its answer now: %1$@ of %2$@";
+"settingsAutomationWatchReadOnce" = "Read it once";
+"settingsAutomationWatchTellAny" = "Anything changes";
+"settingsAutomationWatchTellNew" = "New lines appear";
 "settingsAutomationWed" = "Wed";
 "settingsAutomationWednesday" = "Wednesday";
 "settingsAutomationWhatHappens" = "What happens";

@@ -378,6 +378,7 @@ An open row lists these marked **tells**.
 - Gmail: **A message arrives**.
 - Calendar: **A calendar event changes**.
 - An MCP server that offers it: **A resource changed**.
+- GitHub, GitLab, Bitbucket, Google and an MCP server's read-only tools: **Its answer changes**, for a read you name, such as a GitHub path.
 - X: **Someone mentions you**, from anyone or from one X handle you name.
 - Slack: **Someone replies in a thread**, in a thread you name by its link; **A message is posted in a conversation**, in one you name by its ID or link; and **Someone mentions you**, anywhere or in one conversation, a direct message to you counting as a mention.
 

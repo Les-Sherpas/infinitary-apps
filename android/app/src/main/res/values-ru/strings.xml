@@ -6240,6 +6240,7 @@
     <string name="settingsAutomationDraftNote">Черновик никогда не запускается. Нажмите «Включить…», чтобы проверить и включить его.</string>
     <string name="settingsAutomationEmpty">Автоматизаций пока нет. Создайте её здесь или скажите старпому, что и когда запускать.</string>
     <string name="settingsAutomationEnable">Включить…</string>
+    <string name="settingsAutomationEventAnswerChanged">Его ответ меняется</string>
     <string name="settingsAutomationEventIn">%1$s в %2$s</string>
     <string name="settingsAutomationEventNotConnected">Интеграция, которая сейчас не подключена</string>
     <string name="settingsAutomationEventReleasePublished">Опубликован релиз</string>
@@ -6263,6 +6264,12 @@
     <string name="settingsAutomationFilterSlackThread">Ветка (ссылка на сообщение Slack)</string>
     <string name="settingsAutomationFilterTaggedTag">Шаблон имени тега, например ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Задачи (одна или несколько, через запятую)</string>
+    <string name="settingsAutomationFilterWatchBurst">После запуска</string>
+    <string name="settingsAutomationFilterWatchFields">Поля (пусто — все)</string>
+    <string name="settingsAutomationFilterWatchInput">Входные данные</string>
+    <string name="settingsAutomationFilterWatchPath">Путь для чтения</string>
+    <string name="settingsAutomationFilterWatchRead">Чтение</string>
+    <string name="settingsAutomationFilterWatchTell">Сообщать, когда</string>
     <string name="settingsAutomationFilterXFrom">От кого (имя пользователя в X, например @handle, пусто — от любого)</string>
     <string name="settingsAutomationFirstMateGets">Ваш старпом получит</string>
     <string name="settingsAutomationFri">Пт</string>
@@ -6406,6 +6413,13 @@
     <string name="settingsAutomationUseOnNote">«Использовать в» её интеграции в разделе Настройки → Интеграции не включает проект этой автоматизации, поэтому она не читает события, пока «Использовать в» не включит проект или автоматизация не перейдёт во включённый проект.</string>
     <string name="settingsAutomationUseOnWhen">Ждёт, пока «Использовать в» её интеграции включит её проект</string>
     <string name="settingsAutomationVersion">версия %1$s</string>
+    <string name="settingsAutomationWatchBurstEvery">Сообщать о каждом изменении</string>
+    <string name="settingsAutomationWatchBurstWait">Ждать 15 минут</string>
+    <string name="settingsAutomationWatchPreviewEmpty">Сейчас в ответе нет строк.</string>
+    <string name="settingsAutomationWatchPreviewLines">Строки ответа сейчас: %1$s из %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Прочитать один раз</string>
+    <string name="settingsAutomationWatchTellAny">Что-то меняется</string>
+    <string name="settingsAutomationWatchTellNew">Появляются новые строки</string>
     <string name="settingsAutomationWed">Ср</string>
     <string name="settingsAutomationWednesday">Среда</string>
     <string name="settingsAutomationWhatHappens">Что происходит</string>

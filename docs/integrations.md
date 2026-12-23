@@ -102,6 +102,15 @@ An event may declare closed string filter fields (`filters`), with a name, label
 A field marked `required` is one the binding cannot look without, such as GitHub's repository: the Scheduler refuses a rule that leaves it empty, and discovery says so.
 An event may also declare `checkFilter`, which reads a rule's whole filter and answers why it cannot be saved, or nothing: the Scheduler refuses the save with those words, as Gmail's `message_received` does for search words that would leave the look's parentheses.
 
+### A watch
+
+Every connection with a read action also tells `answer_changed`, "Its answer changes" ("A watch" in `docs/automation.md`, "Watches"): GitHub, GitHub Enterprise, GitLab and Bitbucket rows, Google, an MCP server with at least one read-only tool, and the stand-in.
+Its spec declares `watches`, which names the read a rule's filter makes, so the integrations service can ask the read's own rule before each save and look (`IntegrationListen.watch`).
+A forge row's filters are `path`, a path its `read` takes, and `fields`, comma-separated dot-paths it keeps as `read`'s `fields` does; its look goes through the host's own free look read (`GithubGatewayService.readForLook`), so it spends no task's or the first mate's allowance.
+Another kind's filters are `read`, the name of one of its read actions, and `input`, that action's input as JSON, which its schema checks on save; its look calls the action as the first mate would.
+A look whose read is Off, or that would ask while the rule holds no Turn on for it, is refused with words saying so; a host's rate-limit refusal holds every look on that connection (`LookHolds`; `docs/automation.md`, "When the host says to wait").
+Its lines are what anyone who can write there wrote, so they arrive fenced even from a kind whose other events are the app's own facts.
+
 ## A stand-in
 
 An unpackaged run that names a folder in `INFINITARY_STAND_IN_INTEGRATION` connects the stand-in (`providers/standIn.ts`), which tells `item_arrived` for each line added to that folder's `items.jsonl`, `{"id": ..., "summary": ...}`.
@@ -288,7 +297,8 @@ Pull requests, checks and merges stay the forge's and the project's.
 
 GitHub's row tells three events about GitHub Actions runs (`providers/githubRuns.ts`), "A workflow run fails" (`workflow_run_failed`), "A workflow run finishes" (`workflow_run_finished`) and "A workflow run succeeds" (`workflow_run_succeeded`), and one about releases (`providers/githubReleases.ts`), "A release is published" (`release_published`).
 Each run event takes three filters: the repository as owner/name, which is required; the workflow, by its name, its file or its file without `.yml`, empty for every one; and the branch, empty for every one.
-A GitHub Enterprise row tells the same four events; GitLab's tells none.
+A GitHub Enterprise row tells the same four events; GitLab's tells none of them.
+Every forge row also tells a watch ("A watch").
 A rule on a run event looks every two minutes through the app's GitHub sign-in (`GithubGatewayService.readForLook`), the host's own read on its tick as the run watch's is, so it spends no task's or the first mate's call allowance; a look that cannot read throws, and the rule keeps its place.
 A look GitHub refuses for its rate limit throws GitHub's wait (`ForgeAllowanceSpent`), which holds every rule on that sign-in (`docs/automation.md`, "When the host says to wait").
 A repository that moved or was renamed is read at its new address: GitHub answers the old one with a redirect to the repository by its number, which the gateway does not follow but names (`ForgeMovedError`), so the look reads that repository's current owner/name and lists its runs there, telling them under the new name.
@@ -520,6 +530,7 @@ X refusing the key renews it once, and a refusal after that turns the row signed
 
 An MCP server that lets a client subscribe to its resources tells one event, `resource_changed` ("A resource changed"): the binding subscribes when a rule first looks, through the 2026-07-28 era's `subscriptions/listen` or the 2025 era's per-resource subscribe, and keeps each change it hears with its resource's address.
 A look (`IntegrationsService.look`) answers the changes since a cursor; a cursor from before the program last started, or older than the 500 changes kept, answers `resynced`, because nothing can say what changed while the program was down.
+A server with a read-only tool also tells a watch on that tool's answer ("A watch"), looked at on its other events' cadence, else every minute; a tool that changes things, or one the server marks unavailable, is refused with words naming the tools that pass.
 
 ## Google
 
@@ -606,6 +617,7 @@ Google asks the person before anything reads a sender, subject or text from some
 A rule may save one filter, `search`: Gmail's own search words, such as a sender, which the look adds in parentheses after its inbox and time words, so Google does the matching, the look still asks for ids alone and only matching mail fires; a rule with none fires for every new mail as before.
 The words are refused when the rule is saved if they would leave those parentheses: more than one line, a quote left open, or a parenthesis or brace closed out of order (`searchWordsProblem`), since an `OR` outside them would join the inbox or the window.
 The event's description names the field, so the first mate fills it from the person's words through `schedule_prompt`'s `event_filter`.
+A Google row also tells a watch on one of its read actions ("A watch"), inside the same shared five minutes, so its looks spend one rule's share of the allowance; a read Google would ask the person about has nobody to answer on a look, so that look fails with Google's words.
 The cursor is a time to the second with the mailbox it belongs to, and consecutive looks search windows that meet without overlapping: in seconds since 1970 Gmail's `before:` holds its own second, as `after:` does, so a look searches up to the second before the next look starts; mail under a minute old waits for the next look, since Gmail's search may not hold it yet.
 Google counts each `search_threads` as 10 of the Gmail MCP server's 5,000 requests a day for the person's Google Cloud project, so one rule looking every five minutes spends 2,880 a day and leaves the rest for the crew's reads.
 Every rule listening for mail shares that budget (`shared` on the event, `scheduler.ts`): with n turned-on rules that look, each looks every 5×n minutes, held or put-off rules counted and rules waiting on a paused integration or a replaced connection left out, so together they look about once every five minutes.
@@ -690,7 +702,7 @@ A signed-in host's form opens below its row, while a new host's form opens below
 Older host sign-in cards still name the host in `signIn`; a new `integration-add` handoff can name a kind and host before the forge knows that server, carried as a typed `gitlab:<host>` or `github-enterprise:<host>` arrival.
 Add project's signed-out host selector offers Sign in to that host, opening Integrations with its form ready; signed-in hosts keep their project listing in Projects.
 Project cloning, change requests, checks and merges continue through the project forge, unchanged.
-These kinds declare no Automation events, and their sign-ins stay with the project forge.
+These kinds tell a watch, which looks every minute ("A watch"), and their sign-ins stay with the project forge.
 
 ## Bitbucket
 
@@ -699,7 +711,7 @@ The Bitbucket chip opens the key form for an Atlassian API token, naming the sco
 The row shows its account and health, with `read` and `write`, action switches, the Paused switch, Check now, and Sign out and remove, using the same gateway and captain approval as GitLab's row.
 Its paths are relative to `/2.0`, its page size is `pagelen`, and Allow for this task covers adds and changes in one repository (`/repositories/{workspace}/{repo}`, without case), with removals and the repository itself asking apart.
 A task reaches bitbucket.org through the gateway's account route with no project, so even a write to its own repository asks; its own project's calls go through `github_read` and `github_write` (`docs/forge.md`, "On Bitbucket").
-Bitbucket's runs are not events an Automation rule looks at.
+Bitbucket's runs are not events an Automation rule looks at; its row tells a watch, which looks every 5 minutes, since Bitbucket counts every read against 1,000 an hour ("A watch").
 The app's own pull requests, checks and merges on Bitbucket use the same sign-in (`docs/forge.md`, "Bitbucket pull requests").
 A typed `bitbucket:bitbucket.org` arrival opens its form like GitLab's.
 A Bitbucket Data Center server is a `bitbucket` row named by its host, signed in with an HTTP access token through the same form's address field (`docs/forge.md`, "Bitbucket Data Center").

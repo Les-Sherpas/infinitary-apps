@@ -6030,6 +6030,7 @@
     <string name="settingsAutomationDraftNote">Un brouillon ne s’exécute jamais. Choisissez Activer pour le vérifier et le mettre en marche.</string>
     <string name="settingsAutomationEmpty">Aucune automatisation pour l’instant. Créez-en une ici, ou dites à votre second quoi lancer et quand.</string>
     <string name="settingsAutomationEnable">Activer…</string>
+    <string name="settingsAutomationEventAnswerChanged">Sa réponse change</string>
     <string name="settingsAutomationEventIn">%1$s dans %2$s</string>
     <string name="settingsAutomationEventNotConnected">Une intégration non connectée pour l’instant</string>
     <string name="settingsAutomationEventReleasePublished">Une version est publiée</string>
@@ -6053,6 +6054,12 @@
     <string name="settingsAutomationFilterSlackThread">Fil (un lien vers un message Slack)</string>
     <string name="settingsAutomationFilterTaggedTag">Motif du nom du tag, comme ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Tâches (une ou plusieurs, séparées par des virgules)</string>
+    <string name="settingsAutomationFilterWatchBurst">Après une exécution</string>
+    <string name="settingsAutomationFilterWatchFields">Champs (vide pour tous)</string>
+    <string name="settingsAutomationFilterWatchInput">Entrée</string>
+    <string name="settingsAutomationFilterWatchPath">Chemin à lire</string>
+    <string name="settingsAutomationFilterWatchRead">Lecture</string>
+    <string name="settingsAutomationFilterWatchTell">Prévenir quand</string>
     <string name="settingsAutomationFilterXFrom">De (un identifiant X, comme @handle, vide pour tout le monde)</string>
     <string name="settingsAutomationFirstMateGets">Votre second reçoit</string>
     <string name="settingsAutomationFri">Ven</string>
@@ -6193,6 +6200,13 @@
     <string name="settingsAutomationUseOnNote">Le réglage « Utiliser pour » de son intégration, dans Réglages → Intégrations, exclut le projet de cette règle : elle ne lit aucun événement tant que ce réglage n’inclut pas le projet ou que la règle ne passe pas dans un projet inclus.</string>
     <string name="settingsAutomationUseOnWhen">En attente que le réglage « Utiliser pour » de son intégration inclue son projet</string>
     <string name="settingsAutomationVersion">version %1$s</string>
+    <string name="settingsAutomationWatchBurstEvery">Prévenir à chaque changement</string>
+    <string name="settingsAutomationWatchBurstWait">Attendre 15 minutes</string>
+    <string name="settingsAutomationWatchPreviewEmpty">Sa réponse n’a aucune ligne pour l’instant.</string>
+    <string name="settingsAutomationWatchPreviewLines">Lignes de sa réponse maintenant : %1$s sur %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Lire une fois</string>
+    <string name="settingsAutomationWatchTellAny">Quelque chose change</string>
+    <string name="settingsAutomationWatchTellNew">De nouvelles lignes apparaissent</string>
     <string name="settingsAutomationWed">Mer</string>
     <string name="settingsAutomationWednesday">Mercredi</string>
     <string name="settingsAutomationWhatHappens">Ce qui se passe</string>

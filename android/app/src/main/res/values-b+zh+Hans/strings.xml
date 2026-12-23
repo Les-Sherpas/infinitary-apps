@@ -5610,6 +5610,7 @@
     <string name="settingsAutomationDraftNote">草稿从不运行。选择“打开”来检查并打开它。</string>
     <string name="settingsAutomationEmpty">还没有自动化。在这里新建一个，或告诉你的大副要运行什么、什么时候运行。</string>
     <string name="settingsAutomationEnable">打开…</string>
+    <string name="settingsAutomationEventAnswerChanged">其回答发生变化</string>
     <string name="settingsAutomationEventIn">%2$s 中的 %1$s</string>
     <string name="settingsAutomationEventNotConnected">当前未连接的集成</string>
     <string name="settingsAutomationEventReleasePublished">发布了新版本</string>
@@ -5633,6 +5634,12 @@
     <string name="settingsAutomationFilterSlackThread">帖子（Slack 消息链接）</string>
     <string name="settingsAutomationFilterTaggedTag">标签名称模式，例如 ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">任务（一个或多个，用逗号分隔）</string>
+    <string name="settingsAutomationFilterWatchBurst">运行之后</string>
+    <string name="settingsAutomationFilterWatchFields">字段（留空则为全部）</string>
+    <string name="settingsAutomationFilterWatchInput">输入</string>
+    <string name="settingsAutomationFilterWatchPath">要读取的路径</string>
+    <string name="settingsAutomationFilterWatchRead">读取</string>
+    <string name="settingsAutomationFilterWatchTell">何时告知</string>
     <string name="settingsAutomationFilterXFrom">来自（X 用户名，例如 @handle，留空表示任何人）</string>
     <string name="settingsAutomationFirstMateGets">你的大副会收到</string>
     <string name="settingsAutomationFri">周五</string>
@@ -5767,6 +5774,13 @@
     <string name="settingsAutomationUseOnNote">它的集成在 设置 → 集成 中的“用于”没有包含这条规则的项目，所以在“用于”包含该项目或规则移到已包含的项目之前，它不会读取任何事件。</string>
     <string name="settingsAutomationUseOnWhen">正在等待它的集成的“用于”包含它的项目</string>
     <string name="settingsAutomationVersion">版本 %1$s</string>
+    <string name="settingsAutomationWatchBurstEvery">每次变化都告知</string>
+    <string name="settingsAutomationWatchBurstWait">等待 15 分钟</string>
+    <string name="settingsAutomationWatchPreviewEmpty">当前回答没有任何行。</string>
+    <string name="settingsAutomationWatchPreviewLines">当前回答的行：%2$s 行中的 %1$s 行</string>
+    <string name="settingsAutomationWatchReadOnce">读取一次</string>
+    <string name="settingsAutomationWatchTellAny">有任何变化</string>
+    <string name="settingsAutomationWatchTellNew">出现新行</string>
     <string name="settingsAutomationWed">周三</string>
     <string name="settingsAutomationWednesday">星期三</string>
     <string name="settingsAutomationWhatHappens">发生什么</string>
