@@ -13,6 +13,7 @@ import {
   TEST_PROCESS_MEMORY_BYTES,
 } from "./scripts/job-cores.ts";
 import { FRAME_FOCUS_BLINK_FEATURE } from "./src/shared/plugins/containment.ts";
+import { axiProcessRunBundle } from "./tests/helpers/axiProcessRunBundle.ts";
 import { chromiumLaunchOptions } from "./tests/helpers/browserChromiumTemp.ts";
 import { browserCommands } from "./tests/helpers/browserCommands.ts";
 import { browserLibraries } from "./tests/helpers/browserLibraries.ts";
@@ -333,6 +334,9 @@ const withPrograms = integrationWorkers({
 });
 
 export default defineConfig({
+  // The command process, built once per run outside every worker, for the
+  // files that fork it (tests/helpers/axiProcessRunBundle.ts).
+  plugins: [axiProcessRunBundle()],
   resolve: {
     alias: {
       "@core": resolve(__dirname, "src/core"),
@@ -435,6 +439,7 @@ export default defineConfig({
             "./tests/helpers/statementCheck.ts",
             "./tests/helpers/scratchDirCleanup.ts",
             "./tests/helpers/waitWindow.ts",
+            "./tests/helpers/axiProcessRunSetup.ts",
           ],
           // After the in-memory cohorts finish, so the suite is not its own
           // load generator. Each file states its own budget; the default stays 5 s.
@@ -515,6 +520,7 @@ export default defineConfig({
             "./tests/helpers/statementCheck.ts",
             "./tests/helpers/scratchDirCleanup.ts",
             "./tests/helpers/waitWindow.ts",
+            "./tests/helpers/axiProcessRunSetup.ts",
           ],
           // Linux probes spawn CPU-heavy programs of their own. A memory-based
           // worker cap still lets these programs compete with the archive CLI
