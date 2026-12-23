@@ -3,7 +3,7 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "375cdbb9a0c67aa3"
+    "169b0c82936a5163"
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
@@ -55,6 +55,7 @@ Hàng **Thêm dự án** có bốn nút:
    Nếu thư mục chưa dùng git, Infinitary khởi tạo git ở đó với một commit đầu tiên trống.
    Với mỗi máy tính khác chạy công việc cho thuyền phó của bạn, dòng này còn có một nút như **Thư mục trên Studio Mac**: nhập đường dẫn của thư mục ở đó, và Infinitary sao chép thư mục vào thư mục dự án của bạn cùng mọi nhánh, mọi tag và mọi thay đổi chưa commit.
    Các tệp git bỏ qua, như `.env`, ở lại, và thư mục trên máy tính đó vẫn giữ nguyên, không nhận phần việc nào của thủy thủ đoàn; trong một cửa sổ trên máy tính đó, **Thư mục trên máy tính này** tạo cùng bản sao từ bộ chọn thư mục của nó.
+   Với thư mục không dùng git, các tệp của nó thành commit đầu tiên của bản sao, và chỉ các tệp mà `.gitignore` của nó nêu tên ở lại.
 2. **Dự án GitHub**, **Dự án GitLab** hoặc **Dự án Bitbucket** clone một dự án từ nơi lưu trữ dự án.
    Chọn nó từ **Các dự án GitHub của bạn**, dùng **Tìm dự án** để tìm kiếm, hoặc dán liên kết của nó.
    Khi có nhiều dự án, một số có thể chưa được kiểm tra, và danh sách sẽ cho biết điều đó; hãy dán liên kết để thêm một dự án còn thiếu.
