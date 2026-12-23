@@ -561,7 +561,8 @@ Its words say it starts by itself once a model at that level has allowance, and 
 When no allowance reset can end that wait, the gate carries why (`TaskGate.cause`, set by the hold that routed it): `empty` when no model is placed at the level, and `pictures` when the task carries pictures and every model placed there reads text only (`docs/routing.md`, "Pictures").
 The words then say that, and that it starts once a model is placed there, or one there reads pictures; the record's wait and queue line read the same cause, so none of them names allowance.
 Any other gate on queued work is one first mate set with `start_after`: a level's allowance, a plan's allowance by its provider's name, or a time in this computer's zone.
-The captain's own gate, and any gate on underway work, keeps the paused box above.
+The captain's own gate and live gates on underway work keep the paused box above.
+An allowance gate left over from before the work started does not.
 
 ## The plan a crewmate reports
 
@@ -678,7 +679,7 @@ A gate names its owner (`gateOwnerWords`, `src/core/orchestrator/gateOwner.ts`):
 An answer closed `carried_on` by the task the captain's own reply under its crewmate's card started (`spawn_crewmate`'s `from_card`, `docs/card-threads.md`) passes `decisions` on its own: the reply shows the captain read the answer and chose what follows, so its answer card still up or never chosen on holds nothing; a card that still asks, a wait on the captain, a reply under another card and any other carrier still hold it.
 The refusal of an answer the captain has not read names that way before the override sentence, so the first mate takes it rather than recording the captain's reply as an override (`carriedOnWay`): with its crewmate's card up it names that card's id to pass as `from_card`, once no card is up it also names its crewmate's report with `finished` true, which passes it too, and it says when the carrier the close named was not started from that card.
 The proof holds while its crewmate is still working, has guidance queued or has not reported, while its own pull request reads open, while a `merged` close's change does not read merged, and while its working copy holds work that is not merged and the close names nowhere else it went.
-The task's own pull requests are the ones it opened: its own branch's, one its `open_change` opened on another branch, which the review it keeps of it marks opened (`MergeReview.opened`), and one `open_change` opened in another project the app manages (`ownPullNumbers`).
+The task's own pull requests are the ones it opened: its own branch's, one its `open_change` opened on another branch, which the review it keeps of it marks opened (`MergeReview.opened`), and one `open_change` opened in another project the app manages (`ownPullNumbers` in `reviewCopy.ts`).
 A later review of a pull request it opened keeps the mark, and one whose every review the slot's newest eight have pushed out reads as someone else's.
 A pull request the task only reviewed or checked, from a contributor's fork or another branch, is someone else's even while it is the current change: it never holds the close and the close records no fact about it.
 The refusal for an open one names its ways out (`ownOpenWords`): its merge card merges it, so the first mate steers its crewmate to show it, and a `carried_on` close passes it; for a contribution to the original project it says that project's maintainers merge it, so the task stays open while its crewmate follows their answer.
