@@ -292,6 +292,19 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
       needs: { fill: { result: "failure" } },
     },
   })),
+  // The check images' fill (check-images.yml, docs/linux-packages.md "The images"): a push that changes what a check
+  // installs, its daily run and a request.
+  ...(
+    [
+      ["Main push", "push"],
+      ["Daily", "schedule"],
+      ["Manual request", "workflow_dispatch"],
+    ] as const
+  ).map(([trigger, event_name]) => ({
+    file: "check-images.yml",
+    trigger,
+    scenario: { github: { event_name } },
+  })),
   {
     file: "android.yml",
     trigger: "Manual request",
