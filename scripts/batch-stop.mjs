@@ -263,9 +263,9 @@ export const UPLOAD = [" · Upload every download", " · Preview uploads; upload
 /**
  * How the name of a release's last job ends, which fails a release whose
  * publication did not pass though no job failed (release.yml's
- * `published`). It starts only once the publication ended, so a reading
- * that lists it ends the watch, as the upload's does, and its failure is
- * never the watch's to stop: nothing but the watch runs beside it.
+ * `published`). It waits for every other job, the watch included, so its
+ * failure is never the watch's to stop; a reading that lists it ends the
+ * watch, as the upload's does.
  */
 export const NOTHING_PUBLISHED = " · Fail a release that skipped its publication";
 
