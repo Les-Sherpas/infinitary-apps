@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { journeyReach, onDefault } from "../scripts/android-test-plan.ts";
-import { ANDROID_MESSAGE_FILLS, ANDROID_MESSAGES, androidWordsReach } from "../scripts/android-words.ts";
+import {
+  ANDROID_MESSAGE_FILLS,
+  ANDROID_MESSAGES,
+  androidWordsReach,
+} from "../scripts/android-words.ts";
 
 // Fix 4 of the Dec 22 phone check waste review (the captain's "Android gets the words reach iPhone has"): a regenerated
 // Android words file reaches only what each file calling a changed message reaches, as INF-6223's answer has the iPhone
@@ -13,7 +17,9 @@ type Recorded = {
   generated: Record<string, { diff: string; after: string }>;
   sources: Record<string, string>;
 };
-const { texts, cases } = JSON.parse(readFileSync("tests/fixtures/android-changes/words.json", "utf8")) as {
+const { texts, cases } = JSON.parse(
+  readFileSync("tests/fixtures/android-changes/words.json", "utf8"),
+) as {
   texts: Record<string, string>;
   cases: Record<string, Recorded>;
 };
@@ -46,7 +52,9 @@ describe("a regenerated Android words file", () => {
     expect(reaches.get(ANDROID_MESSAGE_FILLS)).toEqual([]);
     // Its string files reach the words part, which owns them, and its test fixture no part; its hosts are read below.
     const paths = each.paths.filter((path) => !path.endsWith("Host.generated.js"));
-    expect(journeyReach(paths, undefined, reaches as Map<string, string[]>).parts).toEqual(["words"]);
+    expect(journeyReach(paths, undefined, reaches as Map<string, string[]>).parts).toEqual([
+      "words",
+    ]);
   });
 
   it("reaches what a change to the app's own file calling a changed message reaches", () => {
@@ -59,10 +67,13 @@ describe("a regenerated Android words file", () => {
   it("follows an import's other name for PhoneMessages", () => {
     // PlayListingCapture.kt imports PhoneMessages as Words and calls the sample photo card's title through it; it is
     // test code no part runs, so it reaches every part. The change is that message's line written again.
-    const capture = "android/app/src/androidTest/kotlin/com/getinfinitary/app/store/PlayListingCapture.kt";
+    const capture =
+      "android/app/src/androidTest/kotlin/com/getinfinitary/app/store/PlayListingCapture.kt";
     const sources = new Map([[capture, readFileSync(capture, "utf8")]]);
     const after = readFileSync(ANDROID_MESSAGES, "utf8");
-    const at = after.split("\n").findIndex((line) => line.includes("fun `phoneSampleCardPhotoTitle`("));
+    const at = after
+      .split("\n")
+      .findIndex((line) => line.includes("fun `phoneSampleCardPhotoTitle`("));
     const diff = rewritten(after, at + 1);
     expect(androidWordsReach(diff, after, sources, ANDROID_MESSAGES)).toEqual(every);
   });
@@ -70,10 +81,15 @@ describe("a regenerated Android words file", () => {
   it("keeps the file's own reach for a source it cannot follow, a line naming no message or an unreadable diff", () => {
     const { each, sources } = words("fb209d7d2ed");
     const { diff, after } = each.generated[ANDROID_MESSAGES]!;
-    const passed = new Map([...sources, ["android/app/src/main/kotlin/com/getinfinitary/app/Words.kt", "val words = PhoneMessages\n"]]);
+    const passed = new Map([
+      ...sources,
+      ["android/app/src/main/kotlin/com/getinfinitary/app/Words.kt", "val words = PhoneMessages\n"],
+    ]);
     expect(androidWordsReach(diff, texts[after], passed, ANDROID_MESSAGES)).toBeUndefined();
     const object = texts[after]!.split("\n").indexOf("object PhoneMessages {") + 1;
-    expect(androidWordsReach(rewritten(texts[after]!, object), texts[after], sources, ANDROID_MESSAGES)).toBeUndefined();
+    expect(
+      androidWordsReach(rewritten(texts[after]!, object), texts[after], sources, ANDROID_MESSAGES),
+    ).toBeUndefined();
     expect(androidWordsReach(undefined, texts[after], sources, ANDROID_MESSAGES)).toBeUndefined();
   });
 });
@@ -81,7 +97,9 @@ describe("a regenerated Android words file", () => {
 // The card and panel hosts are the same generated files in both apps (scripts/generate-phone-cards.ts), so these are the
 // iPhone chooser's recorded host changes, read at the Android copy's path.
 describe("a regenerated Android card host", () => {
-  const ios = JSON.parse(readFileSync("tests/fixtures/phone-changes/inf-6223-words.json", "utf8")) as {
+  const ios = JSON.parse(
+    readFileSync("tests/fixtures/phone-changes/inf-6223-words.json", "utf8"),
+  ) as {
     texts: Record<string, string>;
     cases: Record<string, Recorded>;
   };
@@ -101,6 +119,8 @@ describe("a regenerated Android card host", () => {
   it("keeps its own reach when its code changed", () => {
     // One hunk of 6b3f5ff11, which added the build identity's schema to the card host.
     expect(host("6b3f5ff11", "CardHost.generated.js")).toBeUndefined();
-    expect(journeyReach(["android/app/src/main/assets/cards/CardHost.generated.js"]).parts).toEqual(every);
+    expect(journeyReach(["android/app/src/main/assets/cards/CardHost.generated.js"]).parts).toEqual(
+      every,
+    );
   });
 });
