@@ -160,9 +160,8 @@ describe("Unlock with the keyring password from a window on another computer", (
   });
 });
 
-// Approved Linux restart card: only a still-locked Linux start offers a card,
-// and only GNOME Keyring can take its password. Exercise every pair of the
-// disposable store's states over an existing secret, for each host capability.
+// Approved Linux restart card: keep the same card until Secrets opens, even
+// through a failed read. Only GNOME Keyring can take the password.
 it("offers the same restart step to each window only while the startup lock lasts", async () => {
   const states = ["open", "locked", "unavailable"] as const;
   for (const store of ["gnome", "other-linux", "no-linux-probe"]) {
@@ -174,21 +173,25 @@ it("offers the same restart step to each window only while the startup lock last
         f.custody.state = first;
         const home = f.start(store !== "no-linux-probe");
         await home.resumeUses();
+        const start = await home.windowStatus();
         f.custody.state = next;
         const own = await home.windowStatus();
         const paired = await fromAir(() => home.windowStatus());
         const reading = `${store}: ${first} then ${next}`;
-        if (first === "locked" && next === "locked" && store !== "no-linux-probe") {
-          expect(own.restartLock, reading).toEqual({
+        const offered = first === "locked" && store !== "no-linux-probe";
+        if (offered) {
+          expect(start.restartLock, reading).toEqual({
             id: expect.any(String),
             computer: HOME_NAME,
             takesPassword: store === "gnome",
           });
         } else {
-          expect(own.restartLock, reading).toBeUndefined();
+          expect(start.restartLock, reading).toBeUndefined();
         }
+        const pending = offered && next !== "open";
+        expect(own.restartLock, reading).toEqual(pending ? start.restartLock : undefined);
         expect(paired.restartLock, reading).toEqual(own.restartLock);
-        expect(home.firstMateAsks().restartLocked(), reading).toBe(!!own.restartLock);
+        expect(home.firstMateAsks().restartLocked(), reading).toBe(pending);
       }
     }
     expect(f.prompt).not.toHaveBeenCalled();

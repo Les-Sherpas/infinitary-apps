@@ -1,5 +1,6 @@
+import type { RestartLock } from "@shared/channels/secrets";
 import * as m from "@shared/i18n/messages.generated";
-import { type RestartLock, SECRETS_KEYRING_WORDS } from "@shared/secrets";
+import { SECRETS_KEYRING_WORDS } from "@shared/secrets";
 import { type CSSProperties, useEffect, useState } from "react";
 import { ResponseCard } from "../../design/cards/ResponseCard";
 import { changesOff, changesOffWords, isView } from "../../devices/viewWords";

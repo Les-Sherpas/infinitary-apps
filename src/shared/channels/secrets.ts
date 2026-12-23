@@ -3,7 +3,6 @@ import { secretBringInputSchema, secretBringSchema } from "../secretBring";
 import {
   pairedCopyAnswerSchema,
   pairedCopyInputSchema,
-  restartLockSchema,
   secretActionSchema,
   secretApprovalsInputSchema,
   secretApprovalsSchema,
@@ -20,6 +19,14 @@ import {
   secretsViewSchema,
 } from "../secrets";
 import type { ChannelDeclaration } from "./common";
+
+/** A Linux start that found the store locked. The id lasts for that start, not for each read. */
+const restartLockSchema = z.object({
+  id: z.string(),
+  computer: z.string(),
+  takesPassword: z.boolean(),
+});
+export type RestartLock = z.infer<typeof restartLockSchema>;
 
 /**
  * Secrets requests. Settings -> Secrets reaches every window that controls the

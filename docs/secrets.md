@@ -348,6 +348,7 @@ Every controlling window and the first mate's own window show one card explainin
 The card uses the same `KeyringPasswordForm` and Unlock request, or directs the person to unlock the store on the Linux computer for KWallet and KeePassXC.
 The first mate's context names that card instead of suggesting an unlock script; the password never becomes a card reply or draft.
 While the lock lasts, each connected window repeats the silent status read every five seconds so even an unlock outside Infinitary reaches the windows.
+An unavailable reading, such as a timeout on the session bus, keeps the same startup lock and guidance.
 When the store opens, the controller clears the id and tells all windows to read again; a later lock in the same run is not a restart.
 
 Add secret from another window never sets storage up: setting it up asks that computer's own system, so it answers with the same line until Secrets is set up there.

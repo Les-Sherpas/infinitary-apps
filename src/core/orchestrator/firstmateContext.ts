@@ -904,7 +904,8 @@ export class FirstmateContext {
       computer_versions: whole(computerVersions),
       secrets_locked: whole(
         this.options.secretAsks?.restartLocked?.()
-          ? "Secrets started locked on Linux. Point the captain to the unlock card in any computer’s window, or Settings → Secrets if hidden. Never write an unlock script or ask for the password."
+          ? // i18n-exempt: served to the first mate model, not shown to a person
+            "Secrets started locked on Linux. Point the captain to the unlock card in any computer’s window, or Settings → Secrets if hidden. Never write an unlock script or ask for the password."
           : undefined,
       ),
       backlog: whole(this.renderBacklog()),

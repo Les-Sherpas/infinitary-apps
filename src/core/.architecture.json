@@ -3462,7 +3462,7 @@
         {
           "from": "locked",
           "to": "finished",
-          "why": "the store no longer reads locked",
+          "why": "Secrets opens successfully",
           "by": "secrets"
         }
       ]

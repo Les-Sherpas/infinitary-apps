@@ -1,4 +1,5 @@
 import { type Card, onStage } from "@shared/cards";
+import type { RestartLock } from "@shared/channels/secrets";
 import { type CardIntent, cardEvidence, foldCards } from "@shared/intents";
 import type { PanelCardEmit, StoreValue } from "@shared/personal/contracts";
 import {
@@ -6,7 +7,6 @@ import {
   DEFAULT_PANEL_CARD_WIDTH,
   PANEL_OPEN_CARDS_MAX,
 } from "@shared/plugins/panelCards";
-import type { RestartLock } from "@shared/secrets";
 import { dockedCardOf } from "../cards/browserRequest";
 import {
   forgetReadingPlace,

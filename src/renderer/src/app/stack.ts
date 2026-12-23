@@ -1,7 +1,7 @@
 import { type Card, onStage } from "@shared/cards";
+import type { RestartLock } from "@shared/channels/secrets";
 import type { PanelCardHeight, PanelCardWidth, StoreValue } from "@shared/personal/contracts";
 import type { CardView } from "@shared/preferences";
-import type { RestartLock } from "@shared/secrets";
 import { arrivedInBrowser } from "../cards/browserRequest";
 
 /**

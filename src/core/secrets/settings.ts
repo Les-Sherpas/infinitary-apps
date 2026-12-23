@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import type { RestartLock } from "@shared/channels/secrets";
 import { HOME } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { secretName as nameOf } from "@shared/secretNames";
 import {
   type PairedCopyAnswer,
   type PairedCopyInput,
-  type RestartLock,
   SAVED_DECISION_WORDS,
   SECRET_APPROVAL_CARD_WORDS,
   SECRET_ASK_CARD_WORDS,
@@ -233,7 +233,7 @@ export { newReference } from "./references";
 export class SecretsSettings {
   private opening: Promise<Owner> | undefined;
   private owner: Owner | undefined;
-  /** Undefined until the first open; null once open, so a later lock is not a restart. */
+  /** Undefined until the startup read; a lock id survives failed reads until Secrets opens. Null rules out later locks. */
   private lockedStart: string | null | undefined;
   private readonly offers = new Map<string, Offer>();
   private readonly requesters = new UseRequesters();
@@ -467,7 +467,7 @@ export class SecretsSettings {
           this.options.keyringPassword && opened.protected.availability === "locked"
             ? randomUUID()
             : null;
-      } else if (this.lockedStart && opened.protected.availability !== "locked") {
+      } else if (this.lockedStart && opened.protected.availability === "available") {
         this.lockedStart = null;
         // An unlock outside Infinitary sends no Settings change of its own.
         this.options.changed();
@@ -570,28 +570,19 @@ export class SecretsSettings {
    */
   async windowStatus(): Promise<{ crewOff: boolean; restartLock?: RestartLock }> {
     const owner = await this.ready().catch(() => undefined);
-    if (!owner) return { crewOff: false };
-    const availability = await owner.protected.status().catch(() => "unavailable" as const);
-    const crewOff = secretsCrewOff({
-      availability,
-      allows: await secretAllowsWhere(owner.protected),
-    });
-    if (this.lockedStart && availability === "locked") {
-      const takesPassword = await keyringPasswordHere(
-        this.options.keyringPassword,
-        availability,
-        undefined,
-      );
+    const availability =
+      (await owner?.protected.status().catch(() => "unavailable" as const)) ?? "unavailable";
+    const crewOff = owner
+      ? secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) })
+      : false;
+    if (this.lockedStart && (availability === "locked" || availability === "unavailable")) {
+      const { keyringPassword, homeName } = this.options;
+      const takesPassword = await keyringPasswordHere(keyringPassword, availability, undefined);
       // Another window may have opened Secrets during the bus read.
-      if (this.lockedStart)
-        return {
-          crewOff,
-          restartLock: {
-            id: this.lockedStart,
-            computer: this.options.homeName?.() ?? HOME.the,
-            takesPassword,
-          },
-        };
+      if (this.lockedStart) {
+        const computer = homeName?.() ?? HOME.the;
+        return { crewOff, restartLock: { id: this.lockedStart, computer, takesPassword } };
+      }
     }
     return { crewOff };
   }

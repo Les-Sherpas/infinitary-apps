@@ -1,5 +1,5 @@
+import type { RestartLock } from "@shared/channels/secrets";
 import type { ThisMac } from "@shared/devices";
-import type { RestartLock } from "@shared/secrets";
 import { isView } from "../devices/viewWords";
 import { ReadRound } from "../plugins/reads/oneTime";
 
