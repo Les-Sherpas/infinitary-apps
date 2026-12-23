@@ -4,6 +4,7 @@ import type { AuditBody } from "@shared/auditEvents";
 import type { IntegrationPlacesView, IntegrationsView } from "@shared/integrations";
 import type { McpPolicy } from "@shared/mcpPolicy";
 import type { OpenTaskAllowances } from "../yeses/integrationYeses";
+import type { WatchConsent } from "./answerWatch";
 import type { AheadAnswer } from "./askAhead";
 import type { IntegrationAskStore } from "./askStore";
 import type {
@@ -209,6 +210,15 @@ export type IntegrationListen = {
    * code host's connection, `unread` while the app cannot read it.
    */
   useOn?: readonly string[] | "unread";
+  /**
+   * The event is a watch (docs/integrations.md, "A watch"): the sign-in its
+   * reads go through, whose waits every watch on it keeps, and whether a
+   * rule's filter names a read the watch may make now.
+   */
+  watch?: {
+    signIn: string;
+    consent: (filter: Record<string, string> | undefined) => WatchConsent;
+  };
 };
 
 /** A refusal the catalog line's caller reads as the reason. */

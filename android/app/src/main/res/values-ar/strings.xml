@@ -6660,6 +6660,7 @@
     <string name="settingsAutomationDraftNote">المسودة لا تعمل أبدًا. اختر «تشغيل» لفحصها وتشغيلها.</string>
     <string name="settingsAutomationEmpty">لا توجد عمليات أتمتة بعد. أنشئ واحدة هنا، أو أخبر نائب القبطان بما يجب تشغيله ومتى.</string>
     <string name="settingsAutomationEnable">تشغيل…</string>
+    <string name="settingsAutomationEventAnswerChanged">تتغيّر إجابته</string>
     <string name="settingsAutomationEventIn">%1$s في %2$s</string>
     <string name="settingsAutomationEventNotConnected">تكامل غير متصل الآن</string>
     <string name="settingsAutomationEventReleasePublished">يُنشر إصدار</string>
@@ -6683,6 +6684,12 @@
     <string name="settingsAutomationFilterSlackThread">السلسلة (رابط رسالة على Slack)</string>
     <string name="settingsAutomationFilterTaggedTag">نمط اسم الوسم، مثل ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">المهام (واحدة أو أكثر، مفصولة بفواصل)</string>
+    <string name="settingsAutomationFilterWatchBurst">بعد التشغيل</string>
+    <string name="settingsAutomationFilterWatchFields">الحقول (اتركه فارغًا للكل)</string>
+    <string name="settingsAutomationFilterWatchInput">المدخلات</string>
+    <string name="settingsAutomationFilterWatchPath">المسار المراد قراءته</string>
+    <string name="settingsAutomationFilterWatchRead">القراءة</string>
+    <string name="settingsAutomationFilterWatchTell">أبلغ عندما</string>
     <string name="settingsAutomationFilterXFrom">من (اسم مستخدم على X، مثل @handle، فارغ لأي شخص)</string>
     <string name="settingsAutomationFirstMateGets">ما يتلقاه نائب القبطان</string>
     <string name="settingsAutomationFri">جمعة</string>
@@ -6832,6 +6839,13 @@
     <string name="settingsAutomationUseOnNote">«الاستخدام في» الخاص بتكاملها في الإعدادات ← التكاملات لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث حتى يضم «الاستخدام في» المشروع أو تنتقل القاعدة إلى مشروع مضمّن.</string>
     <string name="settingsAutomationUseOnWhen">في انتظار أن يضم «الاستخدام في» الخاص بتكاملها مشروعها</string>
     <string name="settingsAutomationVersion">النسخة %1$s</string>
+    <string name="settingsAutomationWatchBurstEvery">أبلغ عن كل تغيير</string>
+    <string name="settingsAutomationWatchBurstWait">انتظر 15 دقيقة</string>
+    <string name="settingsAutomationWatchPreviewEmpty">لا تحتوي إجابتها على أسطر الآن.</string>
+    <string name="settingsAutomationWatchPreviewLines">أسطر إجابتها الآن: %1$s من %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">اقرأها مرة واحدة</string>
+    <string name="settingsAutomationWatchTellAny">يتغيّر أي شيء</string>
+    <string name="settingsAutomationWatchTellNew">تظهر أسطر جديدة</string>
     <string name="settingsAutomationWed">أربعاء</string>
     <string name="settingsAutomationWednesday">الأربعاء</string>
     <string name="settingsAutomationWhatHappens">ما يحدث</string>

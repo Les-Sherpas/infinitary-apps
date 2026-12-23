@@ -17,7 +17,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, GroupedChecks, IconButton, Input } from "../design";
 import { focusWithRing } from "../design/focus";
 import { FileRulePending, FileRuleSource } from "./AutomationFileRule";
+import { WatchPreview } from "./AutomationWatchPreview";
 import {
+  ANSWER_CHANGED,
   Facts,
   FIELD_STYLE,
   LABEL_STYLE,
@@ -88,22 +90,29 @@ export function PreviewBody({
   if (!prompt.trim()) return <span style={NOTE_STYLE}>{m.settingsAutomationWritePrompt()}</span>;
   const dates = shown?.dates ?? null;
   if (spec.kind !== "event" && dates === null) return null;
+  const watch =
+    spec.kind === "event" && spec.event === ANSWER_CHANGED ? (
+      <WatchPreview spec={spec} projectId={projectId} />
+    ) : null;
   return (
-    <Facts
-      preview
-      facts={reviewFacts(
-        {
-          spec,
-          dates: dates ?? [],
-          prompt: previewPrompt(spec, prompt, dates ?? [], Date.now()),
-          projectId,
-          listened,
-        },
-        projects,
-        where,
-        { zoneNote: true },
-      )}
-    />
+    <>
+      <Facts
+        preview
+        facts={reviewFacts(
+          {
+            spec,
+            dates: dates ?? [],
+            prompt: previewPrompt(spec, prompt, dates ?? [], Date.now()),
+            projectId,
+            listened,
+          },
+          projects,
+          where,
+          { zoneNote: true },
+        )}
+      />
+      {watch}
+    </>
   );
 }
 
@@ -661,15 +670,33 @@ function When({
               style={{ ...FIELD_STYLE, ...LABEL_STYLE }}
             >
               {field.label}
-              <Input
-                id={`automation-filter-${field.name}`}
-                aria-label={field.label}
-                placeholder={field.defaultValue}
-                value={form.filter[field.name] ?? ""}
-                onChange={(event) =>
-                  set("filter", { ...form.filter, [field.name]: event.target.value })
-                }
-              />
+              {field.choices ? (
+                <select
+                  id={`automation-filter-${field.name}`}
+                  aria-label={field.label}
+                  value={form.filter[field.name] || field.defaultValue || ""}
+                  onChange={(event) =>
+                    set("filter", { ...form.filter, [field.name]: event.target.value })
+                  }
+                  style={SELECT_STYLE}
+                >
+                  {field.choices.map((choice) => (
+                    <option key={choice.value} value={choice.value}>
+                      {choice.label}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <Input
+                  id={`automation-filter-${field.name}`}
+                  aria-label={field.label}
+                  placeholder={field.defaultValue}
+                  value={form.filter[field.name] ?? ""}
+                  onChange={(event) =>
+                    set("filter", { ...form.filter, [field.name]: event.target.value })
+                  }
+                />
+              )}
             </label>
           ))}
         </div>

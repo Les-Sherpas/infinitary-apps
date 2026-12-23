@@ -418,7 +418,12 @@ export type ListenedEvent = {
   when: string;
   /** How often, in minutes, the app looks for it. */
   every: number;
-  filters?: { name: string; label: string; defaultValue?: string }[];
+  filters?: {
+    name: string;
+    label: string;
+    defaultValue?: string;
+    choices?: { value: string; label: string }[];
+  }[];
 };
 
 /**
@@ -496,11 +501,16 @@ export function reviewFacts(
     { term: m.settingsAutomationWhen(), value: automationWhenWords(spec, listened?.when) },
     ...(spec.kind === "daily" || spec.kind === "weekly" ? [zoneFact()] : []),
     ...(spec.kind === "event"
-      ? (listened?.filters ?? []).map((field) => ({
-          term: field.label,
-          value:
-            spec.filter?.[field.name] || field.defaultValue || m.settingsAutomationNotSpecified(),
-        }))
+      ? (listened?.filters ?? []).map((field) => {
+          const value = spec.filter?.[field.name] || field.defaultValue;
+          return {
+            term: field.label,
+            value:
+              field.choices?.find((choice) => choice.value === value)?.label ??
+              value ??
+              m.settingsAutomationNotSpecified(),
+          };
+        })
       : []),
     ...(spec.kind === "event" && spec.waitsFor
       ? [{ term: m.automationWaitsFor(), value: `${spec.waitsFor}. ${m.automationWaitsForNote()}` }]

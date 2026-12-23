@@ -5,9 +5,9 @@ source:
   "#where-automations-live":
     "4d752cdec814c83c"
   "#make-an-automation":
-    "84dbb4621596ed55"
+    "668d20d1c7ca55d1"
   "#when-it-runs":
-    "b5d239e3eb4521b1"
+    "ea93e138e9c5a831"
   "#turn-it-on":
     "daad71929ed133a3"
   "#pause-change-or-delete":
@@ -60,7 +60,7 @@ Escolha uma automação para lê-la ou mudá-la.
 5. Em **Diga ao seu imediato**, escreva o pedido.
 6. Escolha **Salvar rascunho** para guardá-la para depois, ou **Ativar…** para verificá-la e ligá-la.
 
-**Prévia** mostra os próximos três horários em que ela vai rodar, e o pedido do jeito que o seu imediato vai recebê-lo.
+**Prévia** mostra os próximos três horários em que ela vai rodar, e o pedido do jeito que o seu imediato vai recebê-lo. Numa automação em **A resposta muda**, **Ler uma vez** em **Prévia** faz a leitura uma vez e mostra as primeiras 10 linhas da resposta e quantas são; nada é salvo.
 Nada é enviado.
 
 ## Quando ela roda {#when-it-runs}
@@ -73,6 +73,8 @@ Nada é enviado.
 - **Quando algo acontece** roda sempre que algo novo acontece, como **Uma tarefa é fechada**, **O trabalho chega a uma tag**, ou um evento de algo que você conectou em Ajustes.
 
 **O trabalho chega a uma tag** acontece quando uma das tags do seu projeto contém todo o trabalho mesclado das tarefas que você nomeia, e diz qual tag é. Você pode dar um padrão de nome de tag, como `^v[0-9]`, para que só contem as tags cujo nome combina. O Infinitary olha a cada 5 minutos, e uma tag criada enquanto o app estava fechado conta na próxima olhada.
+
+**A resposta muda** acompanha uma leitura de algo que você conectou, como um caminho do GitHub, uma ferramenta de um servidor MCP ou uma leitura do Google, e só roda quando a resposta difere da última olhada. Cada execução lista as linhas adicionadas e quantas saíram. **Avisar quando** escolhe qualquer mudança ou só linhas novas, e **Depois de uma execução** espera 15 minutos antes da próxima olhada ou avisa a cada mudança. O Infinitary olha a cada minuto no GitHub e no GitLab e a cada 5 minutos no Bitbucket e no Google, e espera o quanto o serviço pedir. Uma leitura que pergunta a você antes só é feita depois que você liga a automação.
 
 Uma automação diária ou semanal mantém o **Fuso horário** que você escolher, então ela roda no mesmo horário onde quer que o seu computador esteja.
 

@@ -70,6 +70,7 @@ export {
 } from "./providers/inbox";
 export { type McpIntegrationOptions, mcpIntegration } from "./providers/mcp/mcpIntegration";
 export {
+  STAND_IN_COUNT,
   STAND_IN_EVENT,
   type StandInIntegrationOptions,
   standInIntegration,

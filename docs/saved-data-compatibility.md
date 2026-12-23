@@ -1396,3 +1396,11 @@ A task's kept batch check (`queueStatus` on its delivery facts) may carry an opt
 It is saved inside the delivery evidence's JSON, so no migration adds it, and a batch check saved before it reads its kept words as before.
 Its kept words now name that time in the served locale; an older build reads past `startsAt` and shows those words on the merge card's Batch check, so a person there reads the time in the served form until the next check reading.
 The format revision stays at 1.
+
+## A watch's yes to its read
+
+A migration adds the nullable `schedules.event_read_yes` column, empty on every row, which holds a hash of the read the captain turned a watch on for (`docs/automation.md`, "Watches").
+A rule saved before it carries none: a watch on a read that asks then looks only after the captain saves it in Settings once more, and every other rule reads as before.
+A watch's cursor lives in the existing `schedules.event_cursor` text, so no migration adds it.
+An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
+Undoing the migration drops the column, which no published view reads, and removes its history row; each watch on a read that asks then waits for a new Turn on.

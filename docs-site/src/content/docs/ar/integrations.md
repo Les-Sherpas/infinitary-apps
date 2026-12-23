@@ -29,7 +29,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "bd61cabcca4cb06f"
+    "7e7f8e3dd18c5cf2"
   "#the-infinitary-command":
     "74fcf724a8802167"
   "#private-sites":
@@ -415,6 +415,7 @@ Google تسجيل دخول واحد لكل من Gmail وCalendar وDrive وDocs 
 - Gmail: **تصل رسالة**.
 - Calendar: **يتغيّر حدث في التقويم**.
 - خادم MCP يقدّم ذلك: **تغيّر مورد**.
+- GitHub وGitLab وBitbucket وGoogle وأدوات القراءة فقط في خادم MCP: **تتغيّر إجابته**، لقراءة تسمّيها، مثل مسار في GitHub.
 - X: **يذكرك أحدهم**، من أي شخص أو من اسم مستخدم واحد على X تحدده.
 - Slack: **يرد أحدهم في سلسلة**، في سلسلة تحددها برابطها؛ و**تُنشر رسالة في محادثة**، في محادثة تحددها بمعرّفها أو رابطها؛ و**يذكرك أحدهم**، في أي مكان أو في محادثة واحدة، وتُحسب الرسالة المباشرة إليك ذكرًا.
 

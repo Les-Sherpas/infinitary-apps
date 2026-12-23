@@ -4977,6 +4977,7 @@
 "settingsAutomationDraftNote" = "Bản nháp sẽ không bao giờ chạy. Chọn Bật để kiểm tra và kích hoạt.";
 "settingsAutomationEmpty" = "Chưa có tự động hóa nào. Hãy tạo tại đây, hoặc nói với thuyền phó cần chạy việc gì và vào lúc nào.";
 "settingsAutomationEnable" = "Bật…";
+"settingsAutomationEventAnswerChanged" = "Câu trả lời của nó thay đổi";
 "settingsAutomationEventIn" = "%1$@ trong %2$@";
 "settingsAutomationEventNotConnected" = "Một tích hợp hiện chưa kết nối";
 "settingsAutomationEventReleasePublished" = "Có bản phát hành mới";
@@ -5000,6 +5001,12 @@
 "settingsAutomationFilterSlackThread" = "Chuỗi (liên kết đến một tin nhắn Slack)";
 "settingsAutomationFilterTaggedTag" = "Mẫu tên tag, chẳng hạn ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Tác vụ (một hoặc nhiều, cách nhau bằng dấu phẩy)";
+"settingsAutomationFilterWatchBurst" = "Sau một lần chạy";
+"settingsAutomationFilterWatchFields" = "Trường (để trống cho tất cả)";
+"settingsAutomationFilterWatchInput" = "Đầu vào";
+"settingsAutomationFilterWatchPath" = "Đường dẫn cần đọc";
+"settingsAutomationFilterWatchRead" = "Lệnh đọc";
+"settingsAutomationFilterWatchTell" = "Báo khi";
 "settingsAutomationFilterXFrom" = "Từ (tên người dùng X, chẳng hạn @handle, để trống cho bất kỳ ai)";
 "settingsAutomationFirstMateGets" = "Thuyền phó của bạn sẽ nhận";
 "settingsAutomationFri" = "Th 6";
@@ -5125,6 +5132,13 @@
 "settingsAutomationUseOnNote" = "Mục Dùng cho của tích hợp trong Cài đặt → Tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào cho đến khi Dùng cho có dự án đó hoặc quy tắc chuyển sang một dự án có trong danh sách.";
 "settingsAutomationUseOnWhen" = "Đang chờ mục Dùng cho của tích hợp có dự án của nó";
 "settingsAutomationVersion" = "phiên bản %1$@";
+"settingsAutomationWatchBurstEvery" = "Báo mọi thay đổi";
+"settingsAutomationWatchBurstWait" = "Chờ 15 phút";
+"settingsAutomationWatchPreviewEmpty" = "Câu trả lời hiện không có dòng nào.";
+"settingsAutomationWatchPreviewLines" = "Các dòng của câu trả lời hiện tại: %1$@ trên %2$@";
+"settingsAutomationWatchReadOnce" = "Đọc một lần";
+"settingsAutomationWatchTellAny" = "Có bất kỳ thay đổi nào";
+"settingsAutomationWatchTellNew" = "Có dòng mới";
 "settingsAutomationWed" = "Th 4";
 "settingsAutomationWednesday" = "Thứ Tư";
 "settingsAutomationWhatHappens" = "Sự kiện xảy ra";

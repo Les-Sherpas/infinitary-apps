@@ -5,9 +5,9 @@ source:
   "#where-automations-live":
     "4d752cdec814c83c"
   "#make-an-automation":
-    "84dbb4621596ed55"
+    "668d20d1c7ca55d1"
   "#when-it-runs":
-    "b5d239e3eb4521b1"
+    "ea93e138e9c5a831"
   "#turn-it-on":
     "daad71929ed133a3"
   "#pause-change-or-delete":
@@ -60,7 +60,7 @@ Elige una automatización para leerla o cambiarla.
 5. En **Dile a tu primer oficial**, escribe la indicación.
 6. Elige **Guardar borrador** para guardarla para más adelante, o **Activar…** para revisarla y activarla.
 
-**Vista previa** muestra las próximas tres veces que se ejecutará, y la indicación tal como la recibirá tu primer oficial.
+**Vista previa** muestra las próximas tres veces que se ejecutará, y la indicación tal como la recibirá tu primer oficial. En una automatización con **Su respuesta cambia**, **Leer una vez** en **Vista previa** hace su lectura una vez y muestra las primeras 10 líneas de la respuesta y cuántas hay; no guarda nada.
 No se envía nada.
 
 ## Cuándo se ejecuta {#when-it-runs}
@@ -73,6 +73,8 @@ No se envía nada.
 - **Cuando pasa algo** se ejecuta cada vez que pasa algo nuevo, como **Una tarea se cierra**, **El trabajo llega a un tag**, o un evento de algo que conectaste en Configuración.
 
 **El trabajo llega a un tag** ocurre cuando uno de los tags de tu proyecto contiene todo el trabajo fusionado de las tareas que nombras, y dice qué tag es. Puedes dar un patrón de nombre de tag, como `^v[0-9]`, para que solo cuenten los tags cuyo nombre coincide. Infinitary mira cada 5 minutos, y un tag creado mientras la app estaba cerrada cuenta en la siguiente revisión.
+
+**Su respuesta cambia** vigila una lectura de algo que conectaste, como una ruta de GitHub, una herramienta de un servidor MCP o una lectura de Google, y se ejecuta solo cuando su respuesta difiere de la última vez que miró. Cada ejecución lista las líneas añadidas y cuántas desaparecieron. **Avisar cuando** elige cualquier cambio o solo líneas nuevas, y **Tras una ejecución** espera 15 minutos antes de volver a mirar o avisa de cada cambio. Infinitary mira cada minuto en GitHub y GitLab y cada 5 minutos en Bitbucket y Google, y espera lo que el servicio pida. Una lectura que te pregunta antes solo se hace cuando activas la automatización.
 
 Una automatización diaria o semanal conserva la **Zona horaria** que elijas, así que se ejecuta a la misma hora dondequiera que esté tu computadora.
 
