@@ -180,7 +180,9 @@ export class ComputerLoads {
       jobId: `load:${computer.id ?? "home"}:${run.id}`,
       // i18n-exempt: A description for the model, not a shell command.
       command: `heavy run on ${computer.label}`,
-      startedAt: now - run.ageMs,
+      // A run admitted after waiting counts from its admission: its bound
+      // means it held the line that long, never that it waited (`LineWait`).
+      startedAt: now - (run.state === "running" ? (run.runningMs ?? run.ageMs) : run.ageMs),
       lineState: run.state,
     };
   }
