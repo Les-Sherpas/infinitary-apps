@@ -1849,6 +1849,8 @@
     <string name="commandPanelKnowledgeOpen">Otevřít Znalosti</string>
     <string name="commandPanelKnowledgeOpenWords">pojmy, zjištění, graf, naučené, důkazy, zásady, poznámky</string>
     <string name="commandPanelNowBoard">Otevřít nástěnku úkolů</string>
+    <string name="commandPanelNowBoardAsks">Zobrazit vaše žádosti</string>
+    <string name="commandPanelNowBoardAsksWords">kanban, nástěnka, zprávy, žádosti, požádáno</string>
     <string name="commandPanelNowBoardBacklog">Zobrazit backlog</string>
     <string name="commandPanelNowBoardBacklogWords">kanban, nástěnka, plánované</string>
     <string name="commandPanelNowBoardDone">Zobrazit hotové úkoly</string>
@@ -3678,9 +3680,24 @@
     <string name="nowPanelAllTags">Všechny štítky</string>
     <string name="nowPanelBoardAllProjects">Všechny projekty</string>
     <string name="nowPanelBoardAnotherTask">jiný úkol</string>
+    <string name="nowPanelBoardAskDone">Hotovo %1$s z %2$s</string>
+    <plurals name="nowPanelBoardAskFold">
+        <item quantity="one">%1$s hotový</item>
+        <item quantity="few">%1$s hotové</item>
+        <item quantity="many">%1$s hotového</item>
+        <item quantity="other">%1$s hotových</item>
+    </plurals>
     <string name="nowPanelBoardAskQueue">Spustit automaticky? Úkol %1$s může začít hned a čerpá limit vašeho tarifu.</string>
     <string name="nowPanelBoardAskStart">Spustit úkol %1$s hned? Čerpá limit vašeho tarifu; nejdřív se znovu ověří, na co čeká.</string>
     <string name="nowPanelBoardAskStartAgain">Spustit úkol %1$s znovu? Jeho člen posádky pokračuje ve stejné konverzaci a čerpá limit vašeho tarifu.</string>
+    <string name="nowPanelBoardAskedAt">Požádali jste · %1$s</string>
+    <string name="nowPanelBoardAsksHint">Šipky přesouvají · %1$s otevře</string>
+    <plurals name="nowPanelBoardAsksLabel">
+        <item quantity="one">Vaše žádosti, %1$s zpráva</item>
+        <item quantity="few">Vaše žádosti, %1$s zprávy</item>
+        <item quantity="many">Vaše žádosti, %1$s zprávy</item>
+        <item quantity="other">Vaše žádosti, %1$s zpráv</item>
+    </plurals>
     <string name="nowPanelBoardBroughtCard">Jeho karta ke sloučení je teď vpředu. Sloučit může jen tlačítko na samotné kartě.</string>
     <string name="nowPanelBoardCancel">Zrušit</string>
     <string name="nowPanelBoardCannotMove">Tato nástěnka sem úkoly přesouvat nemůže.</string>
@@ -3708,6 +3725,7 @@
     <string name="nowPanelBoardEarlierCapped">Hledání končí u nejnovějších shod. Pro zúžení napište víc ze zkratky nebo názvu.</string>
     <string name="nowPanelBoardEarlierReading">Hledají se starší úkoly…</string>
     <string name="nowPanelBoardEarlierUnavailable">Starší výsledky teď nejsou k dispozici. „Hotovo · 7 d“ dál ukazuje úkoly z tohoto týdne.</string>
+    <string name="nowPanelBoardEmptyAsks">Žádná z vašich zpráv nemá na nástěnce práci</string>
     <string name="nowPanelBoardEmptyBacklog">V backlogu nic není</string>
     <string name="nowPanelBoardEmptyDropped">Tento týden nebylo nic vzdáno</string>
     <string name="nowPanelBoardEmptyEarlier">Žádné odpovídající starší úkoly</string>
@@ -3789,6 +3807,11 @@
     <string name="nowPanelBoardQueueLabel">Zařadit do fronty</string>
     <string name="nowPanelBoardRange">%1$s–%2$s z %3$s</string>
     <string name="nowPanelBoardReadOnly">Jen ke čtení</string>
+    <string name="nowPanelBoardReleaseInApp">Ve vaší aplikaci</string>
+    <string name="nowPanelBoardReleaseNone">Zatím v žádném vydání</string>
+    <string name="nowPanelBoardReleaseNotInApp">Ve vaší aplikaci zatím není · používáte %1$s</string>
+    <string name="nowPanelBoardReleaseNotOn">Ve vaší aplikaci · zatím ne na %1$s</string>
+    <string name="nowPanelBoardReleaseTag">Ve %1$s</string>
     <plurals name="nowPanelBoardShowAll">
         <item quantity="one">Zobrazit %1$s</item>
         <item quantity="few">Zobrazit všechny %1$s</item>
@@ -3805,6 +3828,7 @@
     <string name="nowPanelBoardTileVerdict">První důstojník: %1$s</string>
     <string name="nowPanelBoardUnpinDetail">V Úkolech ho znovu řadí podle stavu · okamžitě</string>
     <string name="nowPanelBoardUnqueueLabel">Zpět do backlogu</string>
+    <string name="nowPanelBoardViewAsks">Vaše žádosti</string>
     <string name="nowPanelBoardViewBacklog">Backlog</string>
     <string name="nowPanelBoardViewBoard">Nástěnka</string>
     <string name="nowPanelBoardViewEarlier">Starší shody</string>

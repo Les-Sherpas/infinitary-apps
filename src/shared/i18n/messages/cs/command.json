@@ -176,6 +176,8 @@
   "commandPanelKnowledgeOpen": "Otevřít Znalosti",
   "commandPanelKnowledgeOpenWords": "pojmy, zjištění, graf, naučené, důkazy, zásady, poznámky",
   "commandPanelNowBoard": "Otevřít nástěnku úkolů",
+  "commandPanelNowBoardAsks": "Zobrazit vaše žádosti",
+  "commandPanelNowBoardAsksWords": "kanban, nástěnka, zprávy, žádosti, požádáno",
   "commandPanelNowBoardBacklog": "Zobrazit backlog",
   "commandPanelNowBoardBacklogWords": "kanban, nástěnka, plánované",
   "commandPanelNowBoardDone": "Zobrazit hotové úkoly",

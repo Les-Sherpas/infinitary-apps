@@ -2343,6 +2343,46 @@
       <string>%1$ld dalších nabízených modelů není v žádné úrovni</string>
     </dict>
   </dict>
+  <key>nowPanelBoardAskFold</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld hotový</string>
+      <key>few</key>
+      <string>%1$ld hotové</string>
+      <key>many</key>
+      <string>%1$ld hotového</string>
+      <key>other</key>
+      <string>%1$ld hotových</string>
+    </dict>
+  </dict>
+  <key>nowPanelBoardAsksLabel</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Vaše žádosti, %1$ld zpráva</string>
+      <key>few</key>
+      <string>Vaše žádosti, %1$ld zprávy</string>
+      <key>many</key>
+      <string>Vaše žádosti, %1$ld zprávy</string>
+      <key>other</key>
+      <string>Vaše žádosti, %1$ld zpráv</string>
+    </dict>
+  </dict>
   <key>nowPanelBoardDroppedToggle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

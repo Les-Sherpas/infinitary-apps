@@ -1621,6 +1621,8 @@
     <string name="commandPanelKnowledgeOpen">ナレッジを開く</string>
     <string name="commandPanelKnowledgeOpenWords">概念, 知見, グラフ, 学んだこと, 根拠, 方針, ノート</string>
     <string name="commandPanelNowBoard">タスクボードを開く</string>
+    <string name="commandPanelNowBoardAsks">あなたの依頼を表示</string>
+    <string name="commandPanelNowBoardAsksWords">カンバン, ボード, メッセージ, 依頼</string>
     <string name="commandPanelNowBoardBacklog">バックログを表示</string>
     <string name="commandPanelNowBoardBacklogWords">カンバン, ボード, 予定</string>
     <string name="commandPanelNowBoardDone">完了したタスクを表示</string>
@@ -3327,9 +3329,18 @@
     <string name="nowPanelAllTags">すべてのタグ</string>
     <string name="nowPanelBoardAllProjects">すべてのプロジェクト</string>
     <string name="nowPanelBoardAnotherTask">別のタスク</string>
+    <string name="nowPanelBoardAskDone">%2$s 件中 %1$s 件完了</string>
+    <plurals name="nowPanelBoardAskFold">
+        <item quantity="other">%1$s 件完了</item>
+    </plurals>
     <string name="nowPanelBoardAskQueue">自動で開始しますか？%1$s はすぐに始まる場合があり、プランの利用枠を消費します。</string>
     <string name="nowPanelBoardAskStart">%1$s を今すぐ開始しますか？プランの利用枠を消費します。待っている対象は先に改めて確認されます。</string>
     <string name="nowPanelBoardAskStartAgain">%1$s を再び開始しますか？担当の乗組員が同じ会話で続け、プランの利用枠を消費します。</string>
+    <string name="nowPanelBoardAskedAt">依頼 · %1$s</string>
+    <string name="nowPanelBoardAsksHint">矢印キーで移動 · %1$s で開く</string>
+    <plurals name="nowPanelBoardAsksLabel">
+        <item quantity="other">あなたの依頼、%1$s 件のメッセージ</item>
+    </plurals>
     <string name="nowPanelBoardBroughtCard">マージカードを前面に表示しました。マージするのはカード自身のボタンだけです。</string>
     <string name="nowPanelBoardCancel">キャンセル</string>
     <string name="nowPanelBoardCannotMove">このボードでは、ここにタスクを移動できません。</string>
@@ -3354,6 +3365,7 @@
     <string name="nowPanelBoardEarlierCapped">検索は最新の一致で止まります。キーやタイトルをもっと入力して絞り込んでください。</string>
     <string name="nowPanelBoardEarlierReading">以前のタスクを探しています…</string>
     <string name="nowPanelBoardEarlierUnavailable">以前の結果は現在利用できません。「完了 · 7日」には今週の分が引き続き表示されます。</string>
+    <string name="nowPanelBoardEmptyAsks">ボードに作業があるメッセージはありません</string>
     <string name="nowPanelBoardEmptyBacklog">バックログは空です</string>
     <string name="nowPanelBoardEmptyDropped">今週取りやめたものはありません</string>
     <string name="nowPanelBoardEmptyEarlier">一致する以前のタスクはありません</string>
@@ -3426,6 +3438,11 @@
     <string name="nowPanelBoardQueueLabel">待機させる</string>
     <string name="nowPanelBoardRange">%3$s件中%1$s–%2$s</string>
     <string name="nowPanelBoardReadOnly">読み取り専用</string>
+    <string name="nowPanelBoardReleaseInApp">アプリに反映済み</string>
+    <string name="nowPanelBoardReleaseNone">まだどのリリースにもありません</string>
+    <string name="nowPanelBoardReleaseNotInApp">まだアプリに未反映 · 現在 %1$s</string>
+    <string name="nowPanelBoardReleaseNotOn">アプリに反映済み · %1$s はまだ</string>
+    <string name="nowPanelBoardReleaseTag">%1$s に収録</string>
     <plurals name="nowPanelBoardShowAll">
         <item quantity="other">%1$s件すべて表示</item>
     </plurals>
@@ -3439,6 +3456,7 @@
     <string name="nowPanelBoardTileVerdict">一等航海士：%1$s</string>
     <string name="nowPanelBoardUnpinDetail">タスクで再び状態ごとに表示 · すぐに反映</string>
     <string name="nowPanelBoardUnqueueLabel">バックログに戻す</string>
+    <string name="nowPanelBoardViewAsks">あなたの依頼</string>
     <string name="nowPanelBoardViewBacklog">バックログ</string>
     <string name="nowPanelBoardViewBoard">ボード</string>
     <string name="nowPanelBoardViewEarlier">以前の該当タスク</string>

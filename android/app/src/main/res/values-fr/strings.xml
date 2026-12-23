@@ -1773,6 +1773,8 @@
     <string name="commandPanelKnowledgeOpen">Ouvrir Connaissances</string>
     <string name="commandPanelKnowledgeOpenWords">concepts, constats, graphe, appris, éléments, consignes, notes</string>
     <string name="commandPanelNowBoard">Ouvrir le tableau des tâches</string>
+    <string name="commandPanelNowBoardAsks">Afficher vos demandes</string>
+    <string name="commandPanelNowBoardAsksWords">kanban, tableau, messages, demandes, demandé</string>
     <string name="commandPanelNowBoardBacklog">Afficher la réserve</string>
     <string name="commandPanelNowBoardBacklogWords">kanban, tableau, prévues</string>
     <string name="commandPanelNowBoardDone">Afficher les tâches terminées</string>
@@ -3561,9 +3563,22 @@
     <string name="nowPanelAllTags">Toutes les étiquettes</string>
     <string name="nowPanelBoardAllProjects">Tous les projets</string>
     <string name="nowPanelBoardAnotherTask">une autre tâche</string>
+    <string name="nowPanelBoardAskDone">%1$s sur %2$s terminées</string>
+    <plurals name="nowPanelBoardAskFold">
+        <item quantity="one">%1$s terminée</item>
+        <item quantity="many">%1$s terminées</item>
+        <item quantity="other">%1$s terminées</item>
+    </plurals>
     <string name="nowPanelBoardAskQueue">Démarrer automatiquement ? %1$s peut commencer immédiatement et consomme l’allocation de votre forfait.</string>
     <string name="nowPanelBoardAskStart">Démarrer %1$s maintenant ? Elle consomme l’allocation de votre forfait ; ce qu’elle attend est d’abord revérifié.</string>
     <string name="nowPanelBoardAskStartAgain">Redémarrer %1$s ? Son équipier poursuit dans la même conversation et consomme l’allocation de votre forfait.</string>
+    <string name="nowPanelBoardAskedAt">Vous avez demandé · %1$s</string>
+    <string name="nowPanelBoardAsksHint">Flèches : déplacer · %1$s : ouvrir</string>
+    <plurals name="nowPanelBoardAsksLabel">
+        <item quantity="one">Vos demandes, %1$s message</item>
+        <item quantity="many">Vos demandes, %1$s messages</item>
+        <item quantity="other">Vos demandes, %1$s messages</item>
+    </plurals>
     <string name="nowPanelBoardBroughtCard">Sa carte de fusion est passée au premier plan. Seul le bouton de la carte fusionne.</string>
     <string name="nowPanelBoardCancel">Annuler</string>
     <string name="nowPanelBoardCannotMove">Ce tableau ne peut pas déplacer de tâches ici.</string>
@@ -3590,6 +3605,7 @@
     <string name="nowPanelBoardEarlierCapped">La recherche s’arrête à ses résultats les plus récents. Tapez davantage d’une clé ou d’un titre pour les affiner.</string>
     <string name="nowPanelBoardEarlierReading">Recherche de tâches plus anciennes…</string>
     <string name="nowPanelBoardEarlierUnavailable">Les résultats plus anciens sont indisponibles pour l’instant. Terminées · 7 j liste toujours celles de cette semaine.</string>
+    <string name="nowPanelBoardEmptyAsks">Aucun de vos messages n’a de travail sur le tableau</string>
     <string name="nowPanelBoardEmptyBacklog">Rien dans la réserve</string>
     <string name="nowPanelBoardEmptyDropped">Rien d’écarté cette semaine</string>
     <string name="nowPanelBoardEmptyEarlier">Aucune tâche plus ancienne ne correspond</string>
@@ -3668,6 +3684,11 @@
     <string name="nowPanelBoardQueueLabel">Mettre en file</string>
     <string name="nowPanelBoardRange">%1$s–%2$s sur %3$s</string>
     <string name="nowPanelBoardReadOnly">Lecture seule</string>
+    <string name="nowPanelBoardReleaseInApp">Dans votre app</string>
+    <string name="nowPanelBoardReleaseNone">Dans aucune version pour l’instant</string>
+    <string name="nowPanelBoardReleaseNotInApp">Pas encore dans votre app · vous utilisez %1$s</string>
+    <string name="nowPanelBoardReleaseNotOn">Dans votre app · pas encore sur %1$s</string>
+    <string name="nowPanelBoardReleaseTag">Dans %1$s</string>
     <plurals name="nowPanelBoardShowAll">
         <item quantity="one">Tout afficher (%1$s)</item>
         <item quantity="many">Tout afficher (%1$s)</item>
@@ -3683,6 +3704,7 @@
     <string name="nowPanelBoardTileVerdict">Second : %1$s</string>
     <string name="nowPanelBoardUnpinDetail">La range de nouveau sous son état dans Tâches · immédiatement</string>
     <string name="nowPanelBoardUnqueueLabel">Remettre en réserve</string>
+    <string name="nowPanelBoardViewAsks">Vos demandes</string>
     <string name="nowPanelBoardViewBacklog">Réserve</string>
     <string name="nowPanelBoardViewBoard">Tableau</string>
     <string name="nowPanelBoardViewEarlier">Résultats plus anciens</string>

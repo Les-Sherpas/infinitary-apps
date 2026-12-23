@@ -1697,6 +1697,8 @@
     <string name="commandPanelKnowledgeOpen">Wissen öffnen</string>
     <string name="commandPanelKnowledgeOpenWords">Begriffe, Erkenntnisse, Graph, gelernt, Belege, Vorgaben, Notizen</string>
     <string name="commandPanelNowBoard">Aufgabenboard öffnen</string>
+    <string name="commandPanelNowBoardAsks">Deine Anfragen zeigen</string>
+    <string name="commandPanelNowBoardAsksWords">kanban, board, nachrichten, anfragen, gefragt</string>
     <string name="commandPanelNowBoardBacklog">Backlog anzeigen</string>
     <string name="commandPanelNowBoardBacklogWords">Kanban, Board, geplant</string>
     <string name="commandPanelNowBoardDone">Fertige Aufgaben anzeigen</string>
@@ -3444,9 +3446,20 @@
     <string name="nowPanelAllTags">Alle Tags</string>
     <string name="nowPanelBoardAllProjects">Alle Projekte</string>
     <string name="nowPanelBoardAnotherTask">eine andere Aufgabe</string>
+    <string name="nowPanelBoardAskDone">%1$s von %2$s fertig</string>
+    <plurals name="nowPanelBoardAskFold">
+        <item quantity="one">%1$s fertig</item>
+        <item quantity="other">%1$s fertig</item>
+    </plurals>
     <string name="nowPanelBoardAskQueue">Automatisch starten? %1$s kann sofort beginnen und verbraucht das Kontingent deines Tarifs.</string>
     <string name="nowPanelBoardAskStart">%1$s jetzt starten? Das verbraucht das Kontingent deines Tarifs; worauf sie wartet, wird vorher noch einmal geprüft.</string>
     <string name="nowPanelBoardAskStartAgain">%1$s erneut starten? Ihr Crewmitglied macht in derselben Unterhaltung weiter und verbraucht das Kontingent deines Tarifs.</string>
+    <string name="nowPanelBoardAskedAt">Du hast gefragt · %1$s</string>
+    <string name="nowPanelBoardAsksHint">Pfeile bewegen · %1$s öffnet</string>
+    <plurals name="nowPanelBoardAsksLabel">
+        <item quantity="one">Deine Anfragen, %1$s Nachricht</item>
+        <item quantity="other">Deine Anfragen, %1$s Nachrichten</item>
+    </plurals>
     <string name="nowPanelBoardBroughtCard">Ihre Karte zum Zusammenführen wurde nach vorn geholt. Nur der Knopf der Karte selbst führt zusammen.</string>
     <string name="nowPanelBoardCancel">Abbrechen</string>
     <string name="nowPanelBoardCannotMove">Dieses Board kann hier keine Aufgaben verschieben.</string>
@@ -3472,6 +3485,7 @@
     <string name="nowPanelBoardEarlierCapped">Die Suche endet bei ihren neuesten Treffern. Tipp mehr von einem Schlüssel oder Titel, um sie einzugrenzen.</string>
     <string name="nowPanelBoardEarlierReading">Frühere Aufgaben werden gesucht …</string>
     <string name="nowPanelBoardEarlierUnavailable">Frühere Ergebnisse sind gerade nicht verfügbar. „Fertig · 7 T.“ listet weiterhin die dieser Woche.</string>
+    <string name="nowPanelBoardEmptyAsks">Keine deiner Nachrichten hat Arbeit auf dem Board</string>
     <string name="nowPanelBoardEmptyBacklog">Nichts im Backlog</string>
     <string name="nowPanelBoardEmptyDropped">Diese Woche nichts aufgegeben</string>
     <string name="nowPanelBoardEmptyEarlier">Keine früheren Aufgaben passen</string>
@@ -3547,6 +3561,11 @@
     <string name="nowPanelBoardQueueLabel">Einreihen</string>
     <string name="nowPanelBoardRange">%1$s–%2$s von %3$s</string>
     <string name="nowPanelBoardReadOnly">Nur lesen</string>
+    <string name="nowPanelBoardReleaseInApp">In deiner App</string>
+    <string name="nowPanelBoardReleaseNone">Noch in keinem Release</string>
+    <string name="nowPanelBoardReleaseNotInApp">Noch nicht in deiner App · du nutzt %1$s</string>
+    <string name="nowPanelBoardReleaseNotOn">In deiner App · noch nicht auf %1$s</string>
+    <string name="nowPanelBoardReleaseTag">In %1$s</string>
     <plurals name="nowPanelBoardShowAll">
         <item quantity="one">%1$s anzeigen</item>
         <item quantity="other">Alle %1$s anzeigen</item>
@@ -3561,6 +3580,7 @@
     <string name="nowPanelBoardTileVerdict">Erster Offizier: %1$s</string>
     <string name="nowPanelBoardUnpinDetail">Listet sie in Aufgaben wieder unter ihrem Stand · sofort</string>
     <string name="nowPanelBoardUnqueueLabel">Zurück ins Backlog</string>
+    <string name="nowPanelBoardViewAsks">Deine Anfragen</string>
     <string name="nowPanelBoardViewBacklog">Backlog</string>
     <string name="nowPanelBoardViewBoard">Board</string>
     <string name="nowPanelBoardViewEarlier">Frühere Treffer</string>

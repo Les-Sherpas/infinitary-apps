@@ -285,5 +285,6 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | workspace (the personal one) | Arbeitsbereich | Kept apart from "Arbeitskopie". |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | Zustimmung | „Ja“ alone reads as a button; „zustimmen“ for the verb, „Jede Zustimmung beenden“ for End every yes. |
+| Your asks (the task board view of your messages that started work) | Deine Anfragen | |
 | your plan's allowance | das Kontingent deines Tarifs | "Kontingent" replaces quota, rate limit and usage window. |
 | your project | dein Projekt | |

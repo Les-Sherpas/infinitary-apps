@@ -284,5 +284,6 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | worktree (never said) | copie de travail | |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | accord | « donner son accord » for the verb; pairs with the Autoriser button; « Retirer tous les accords » for End every yes. |
+| Your asks (the task board view of your messages that started work) | Vos demandes | |
 | your plan's allowance | l’allocation de votre forfait | "Revérifier l’allocation"; "quota" only as a search word. |
 | your project | votre projet | |

@@ -1875,6 +1875,38 @@
       <string>%1$ld more offered models sit at no level</string>
     </dict>
   </dict>
+  <key>nowPanelBoardAskFold</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld done</string>
+      <key>other</key>
+      <string>%1$ld done</string>
+    </dict>
+  </dict>
+  <key>nowPanelBoardAsksLabel</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Your asks, %1$ld message</string>
+      <key>other</key>
+      <string>Your asks, %1$ld messages</string>
+    </dict>
+  </dict>
   <key>nowPanelBoardDroppedToggle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

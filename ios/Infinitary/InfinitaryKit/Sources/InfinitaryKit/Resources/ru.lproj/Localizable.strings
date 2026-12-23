@@ -1390,6 +1390,8 @@
 "commandPanelKnowledgeOpen" = "Открыть Знания";
 "commandPanelKnowledgeOpenWords" = "понятия, выводы, граф, изученное, свидетельства, указания, заметки";
 "commandPanelNowBoard" = "Открыть доску задач";
+"commandPanelNowBoardAsks" = "Показать ваши просьбы";
+"commandPanelNowBoardAsksWords" = "канбан, доска, сообщения, просьбы, просил";
 "commandPanelNowBoardBacklog" = "Показать бэклог";
 "commandPanelNowBoardBacklogWords" = "канбан, доска, запланированные";
 "commandPanelNowBoardDone" = "Показать завершённые задачи";
@@ -2973,9 +2975,12 @@
 "nowPanelAllTags" = "Все метки";
 "nowPanelBoardAllProjects" = "Все проекты";
 "nowPanelBoardAnotherTask" = "другой задачи";
+"nowPanelBoardAskDone" = "Готово %1$@ из %2$@";
 "nowPanelBoardAskQueue" = "Запускать автоматически? Задача %1$@ может начаться сразу и расходует лимит вашего тарифа.";
 "nowPanelBoardAskStart" = "Запустить задачу %1$@ сейчас? Она расходует лимит вашего тарифа; сначала будет заново проверено то, чего она ждёт.";
 "nowPanelBoardAskStartAgain" = "Запустить задачу %1$@ снова? Её член экипажа продолжит в том же разговоре и будет расходовать лимит вашего тарифа.";
+"nowPanelBoardAskedAt" = "Вы просили · %1$@";
+"nowPanelBoardAsksHint" = "Стрелки — перемещение · %1$@ — открыть";
 "nowPanelBoardBroughtCard" = "Карточка слияния выведена вперёд. Слить можно только кнопкой на самой карточке.";
 "nowPanelBoardCancel" = "Отменить";
 "nowPanelBoardCannotMove" = "Эта доска не может перемещать сюда задачи.";
@@ -2997,6 +3002,7 @@
 "nowPanelBoardEarlierCapped" = "Поиск показывает только самые новые совпадения. Введите номер или название подробнее, чтобы сузить их.";
 "nowPanelBoardEarlierReading" = "Поиск более ранних задач…";
 "nowPanelBoardEarlierUnavailable" = "Более ранние результаты сейчас недоступны. В «Готово · 7 д» по-прежнему есть задачи этой недели.";
+"nowPanelBoardEmptyAsks" = "Ни у одного вашего сообщения нет работы на доске";
 "nowPanelBoardEmptyBacklog" = "В бэклоге пусто";
 "nowPanelBoardEmptyDropped" = "На этой неделе ничего не снято";
 "nowPanelBoardEmptyEarlier" = "Нет подходящих более ранних задач";
@@ -3060,6 +3066,11 @@
 "nowPanelBoardQueueLabel" = "Поставить в очередь";
 "nowPanelBoardRange" = "%1$@–%2$@ из %3$@";
 "nowPanelBoardReadOnly" = "Только чтение";
+"nowPanelBoardReleaseInApp" = "В вашем приложении";
+"nowPanelBoardReleaseNone" = "Пока ни в одном выпуске";
+"nowPanelBoardReleaseNotInApp" = "Пока не в вашем приложении · у вас %1$@";
+"nowPanelBoardReleaseNotOn" = "В вашем приложении · пока не на %1$@";
+"nowPanelBoardReleaseTag" = "В %1$@";
 "nowPanelBoardStartLabel" = "Запустить";
 "nowPanelBoardStartNowLabel" = "Запустить сейчас";
 "nowPanelBoardStartedBacklogText" = "Её ход остановится, а работа сохранится. Она будет ждать, пока вы её не запустите.";
@@ -3070,6 +3081,7 @@
 "nowPanelBoardTileVerdict" = "Старпом: %1$@";
 "nowPanelBoardUnpinDetail" = "Снова показывает её в списке задач по состоянию · сразу";
 "nowPanelBoardUnqueueLabel" = "Вернуть в бэклог";
+"nowPanelBoardViewAsks" = "Ваши просьбы";
 "nowPanelBoardViewBacklog" = "Бэклог";
 "nowPanelBoardViewBoard" = "Доска";
 "nowPanelBoardViewEarlier" = "Более ранние совпадения";

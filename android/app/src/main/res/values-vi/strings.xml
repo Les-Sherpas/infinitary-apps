@@ -1621,6 +1621,8 @@
     <string name="commandPanelKnowledgeOpen">Mở Kiến thức</string>
     <string name="commandPanelKnowledgeOpenWords">khái niệm, phát hiện, đồ thị, đã học, bằng chứng, chỉ dẫn, ghi chú</string>
     <string name="commandPanelNowBoard">Mở bảng tác vụ</string>
+    <string name="commandPanelNowBoardAsks">Hiện yêu cầu của bạn</string>
+    <string name="commandPanelNowBoardAsksWords">kanban, bảng, tin nhắn, yêu cầu</string>
     <string name="commandPanelNowBoardBacklog">Hiện kho chờ</string>
     <string name="commandPanelNowBoardBacklogWords">kanban, bảng, đã lên kế hoạch</string>
     <string name="commandPanelNowBoardDone">Hiện các tác vụ đã xong</string>
@@ -3327,9 +3329,18 @@
     <string name="nowPanelAllTags">Tất cả nhãn</string>
     <string name="nowPanelBoardAllProjects">Tất cả dự án</string>
     <string name="nowPanelBoardAnotherTask">tác vụ khác</string>
+    <string name="nowPanelBoardAskDone">Xong %1$s/%2$s</string>
+    <plurals name="nowPanelBoardAskFold">
+        <item quantity="other">%1$s đã xong</item>
+    </plurals>
     <string name="nowPanelBoardAskQueue">Khởi chạy tự động? %1$s có thể bắt đầu ngay và sẽ dùng hạn mức gói của bạn.</string>
     <string name="nowPanelBoardAskStart">Khởi chạy %1$s ngay? Tác vụ sẽ dùng hạn mức gói của bạn; các mục đang chờ sẽ được kiểm tra lại trước.</string>
     <string name="nowPanelBoardAskStartAgain">Khởi chạy lại %1$s? Thủy thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.</string>
+    <string name="nowPanelBoardAskedAt">Bạn đã yêu cầu · %1$s</string>
+    <string name="nowPanelBoardAsksHint">Phím mũi tên di chuyển · %1$s mở</string>
+    <plurals name="nowPanelBoardAsksLabel">
+        <item quantity="other">Yêu cầu của bạn, %1$s tin nhắn</item>
+    </plurals>
     <string name="nowPanelBoardBroughtCard">Đã đưa thẻ gộp lên phía trước. Chỉ nút trên chính thẻ đó mới thực hiện gộp.</string>
     <string name="nowPanelBoardCancel">Hủy</string>
     <string name="nowPanelBoardCannotMove">Bảng này không thể di chuyển tác vụ tại đây.</string>
@@ -3354,6 +3365,7 @@
     <string name="nowPanelBoardEarlierCapped">Tìm kiếm dừng ở các kết quả mới nhất. Nhập thêm mã hoặc tiêu đề để thu hẹp.</string>
     <string name="nowPanelBoardEarlierReading">Đang tìm các tác vụ cũ hơn…</string>
     <string name="nowPanelBoardEarlierUnavailable">Hiện không thể xem kết quả cũ hơn. Xong · 7 ng vẫn liệt kê các tác vụ trong tuần này.</string>
+    <string name="nowPanelBoardEmptyAsks">Không tin nhắn nào của bạn có việc trên bảng</string>
     <string name="nowPanelBoardEmptyBacklog">Không có gì trong kho chờ</string>
     <string name="nowPanelBoardEmptyDropped">Không có gì bị bỏ qua tuần này</string>
     <string name="nowPanelBoardEmptyEarlier">Không có tác vụ cũ hơn nào khớp</string>
@@ -3426,6 +3438,11 @@
     <string name="nowPanelBoardQueueLabel">Xếp hàng</string>
     <string name="nowPanelBoardRange">%1$s–%2$s trên %3$s</string>
     <string name="nowPanelBoardReadOnly">Chỉ đọc</string>
+    <string name="nowPanelBoardReleaseInApp">Có trong ứng dụng của bạn</string>
+    <string name="nowPanelBoardReleaseNone">Chưa có trong bản phát hành nào</string>
+    <string name="nowPanelBoardReleaseNotInApp">Chưa có trong ứng dụng của bạn · bạn đang dùng %1$s</string>
+    <string name="nowPanelBoardReleaseNotOn">Có trong ứng dụng của bạn · chưa có trên %1$s</string>
+    <string name="nowPanelBoardReleaseTag">Trong %1$s</string>
     <plurals name="nowPanelBoardShowAll">
         <item quantity="other">Hiện tất cả %1$s</item>
     </plurals>
@@ -3439,6 +3456,7 @@
     <string name="nowPanelBoardTileVerdict">Thuyền phó: %1$s</string>
     <string name="nowPanelBoardUnpinDetail">Đưa lại về đúng trạng thái trong Tác vụ · áp dụng ngay</string>
     <string name="nowPanelBoardUnqueueLabel">Đưa về kho chờ</string>
+    <string name="nowPanelBoardViewAsks">Yêu cầu của bạn</string>
     <string name="nowPanelBoardViewBacklog">Kho chờ</string>
     <string name="nowPanelBoardViewBoard">Bảng</string>
     <string name="nowPanelBoardViewEarlier">Kết quả cũ hơn</string>

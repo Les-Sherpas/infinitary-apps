@@ -2811,6 +2811,54 @@
       <string>%1$ld نموذج معروض إضافي بلا مستوى</string>
     </dict>
   </dict>
+  <key>nowPanelBoardAskFold</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld مكتملة</string>
+      <key>one</key>
+      <string>%1$ld مكتملة</string>
+      <key>two</key>
+      <string>%1$ld مكتملتان</string>
+      <key>few</key>
+      <string>%1$ld مكتملة</string>
+      <key>many</key>
+      <string>%1$ld مكتملةً</string>
+      <key>other</key>
+      <string>%1$ld مكتملة</string>
+    </dict>
+  </dict>
+  <key>nowPanelBoardAsksLabel</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>طلباتك، %1$ld رسالة</string>
+      <key>one</key>
+      <string>طلباتك، %1$ld رسالة</string>
+      <key>two</key>
+      <string>طلباتك، %1$ld رسالتان</string>
+      <key>few</key>
+      <string>طلباتك، %1$ld رسائل</string>
+      <key>many</key>
+      <string>طلباتك، %1$ld رسالةً</string>
+      <key>other</key>
+      <string>طلباتك، %1$ld رسالة</string>
+    </dict>
+  </dict>
   <key>nowPanelBoardDroppedToggle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

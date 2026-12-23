@@ -1773,6 +1773,8 @@
     <string name="commandPanelKnowledgeOpen">Abrir Conocimiento</string>
     <string name="commandPanelKnowledgeOpenWords">conceptos, hallazgos, grafo, aprendido, evidencias, directrices, notas</string>
     <string name="commandPanelNowBoard">Abrir el tablero de tareas</string>
+    <string name="commandPanelNowBoardAsks">Mostrar tus peticiones</string>
+    <string name="commandPanelNowBoardAsksWords">kanban, tablero, mensajes, peticiones, pedido</string>
     <string name="commandPanelNowBoardBacklog">Mostrar pendientes</string>
     <string name="commandPanelNowBoardBacklogWords">kanban, tablero, planificadas</string>
     <string name="commandPanelNowBoardDone">Mostrar las tareas terminadas</string>
@@ -3561,9 +3563,22 @@
     <string name="nowPanelAllTags">Todas las etiquetas</string>
     <string name="nowPanelBoardAllProjects">Todos los proyectos</string>
     <string name="nowPanelBoardAnotherTask">otra tarea</string>
+    <string name="nowPanelBoardAskDone">%1$s de %2$s terminadas</string>
+    <plurals name="nowPanelBoardAskFold">
+        <item quantity="one">%1$s terminada</item>
+        <item quantity="many">%1$s terminadas</item>
+        <item quantity="other">%1$s terminadas</item>
+    </plurals>
     <string name="nowPanelBoardAskQueue">¿Iniciar automáticamente? %1$s puede empezar al instante y gasta la asignación de tu plan.</string>
     <string name="nowPanelBoardAskStart">¿Iniciar %1$s ahora? Gasta la asignación de tu plan; antes se vuelve a comprobar lo que espera.</string>
     <string name="nowPanelBoardAskStartAgain">¿Volver a iniciar %1$s? Su tripulante sigue en la misma conversación y gasta la asignación de tu plan.</string>
+    <string name="nowPanelBoardAskedAt">Pediste · %1$s</string>
+    <string name="nowPanelBoardAsksHint">Flechas mueven · %1$s abre</string>
+    <plurals name="nowPanelBoardAsksLabel">
+        <item quantity="one">Tus peticiones, %1$s mensaje</item>
+        <item quantity="many">Tus peticiones, %1$s de mensajes</item>
+        <item quantity="other">Tus peticiones, %1$s mensajes</item>
+    </plurals>
     <string name="nowPanelBoardBroughtCard">Su tarjeta de fusión pasó al frente. Solo el botón de la propia tarjeta fusiona.</string>
     <string name="nowPanelBoardCancel">Cancelar</string>
     <string name="nowPanelBoardCannotMove">Este tablero no puede mover tareas aquí.</string>
@@ -3590,6 +3605,7 @@
     <string name="nowPanelBoardEarlierCapped">La búsqueda se detiene en sus coincidencias más recientes. Escribe más de una clave o un título para acotarlas.</string>
     <string name="nowPanelBoardEarlierReading">Buscando tareas anteriores…</string>
     <string name="nowPanelBoardEarlierUnavailable">Los resultados anteriores no están disponibles ahora. Terminadas · 7 d sigue listando las de esta semana.</string>
+    <string name="nowPanelBoardEmptyAsks">Ninguno de tus mensajes tiene trabajo en el tablero</string>
     <string name="nowPanelBoardEmptyBacklog">Nada en pendientes</string>
     <string name="nowPanelBoardEmptyDropped">Nada abandonado esta semana</string>
     <string name="nowPanelBoardEmptyEarlier">Ninguna tarea anterior coincide</string>
@@ -3668,6 +3684,11 @@
     <string name="nowPanelBoardQueueLabel">Poner en cola</string>
     <string name="nowPanelBoardRange">%1$s–%2$s de %3$s</string>
     <string name="nowPanelBoardReadOnly">Solo lectura</string>
+    <string name="nowPanelBoardReleaseInApp">En tu app</string>
+    <string name="nowPanelBoardReleaseNone">Aún en ninguna versión</string>
+    <string name="nowPanelBoardReleaseNotInApp">Aún no está en tu app · usas %1$s</string>
+    <string name="nowPanelBoardReleaseNotOn">En tu app · aún no en %1$s</string>
+    <string name="nowPanelBoardReleaseTag">En %1$s</string>
     <plurals name="nowPanelBoardShowAll">
         <item quantity="one">Mostrar todas (%1$s)</item>
         <item quantity="many">Mostrar todas (%1$s)</item>
@@ -3683,6 +3704,7 @@
     <string name="nowPanelBoardTileVerdict">Primer oficial: %1$s</string>
     <string name="nowPanelBoardUnpinDetail">Vuelve a listarla según su estado en Tareas · al instante</string>
     <string name="nowPanelBoardUnqueueLabel">Volver a pendientes</string>
+    <string name="nowPanelBoardViewAsks">Tus peticiones</string>
     <string name="nowPanelBoardViewBacklog">Pendientes</string>
     <string name="nowPanelBoardViewBoard">Tablero</string>
     <string name="nowPanelBoardViewEarlier">Coincidencias anteriores</string>

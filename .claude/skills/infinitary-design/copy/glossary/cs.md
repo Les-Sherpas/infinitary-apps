@@ -330,3 +330,4 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | write (to a host) | zápis | |
 | yes (a person's yes at a computer before another device drives it) | souhlas | „Ano“ alone reads as a button; „souhlasit“ for the verb, „Ukončit každý souhlas“ for End every yes. |
+| Your asks (the task board view of your messages that started work) | Vaše žádosti | |

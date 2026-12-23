@@ -2343,6 +2343,46 @@
       <string>Jeszcze %1$ld oferowanego modelu nie jest na żadnym poziomie</string>
     </dict>
   </dict>
+  <key>nowPanelBoardAskFold</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld gotowe</string>
+      <key>few</key>
+      <string>%1$ld gotowe</string>
+      <key>many</key>
+      <string>%1$ld gotowych</string>
+      <key>other</key>
+      <string>%1$ld gotowego</string>
+    </dict>
+  </dict>
+  <key>nowPanelBoardAsksLabel</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Twoje prośby, %1$ld wiadomość</string>
+      <key>few</key>
+      <string>Twoje prośby, %1$ld wiadomości</string>
+      <key>many</key>
+      <string>Twoje prośby, %1$ld wiadomości</string>
+      <key>other</key>
+      <string>Twoje prośby, %1$ld wiadomości</string>
+    </dict>
+  </dict>
   <key>nowPanelBoardDroppedToggle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -1390,6 +1390,8 @@
 "commandPanelKnowledgeOpen" = "Abrir Conhecimento";
 "commandPanelKnowledgeOpenWords" = "conceitos, constatações, grafo, aprendido, evidências, diretrizes, notas";
 "commandPanelNowBoard" = "Abrir o quadro de tarefas";
+"commandPanelNowBoardAsks" = "Mostrar seus pedidos";
+"commandPanelNowBoardAsksWords" = "kanban, quadro, mensagens, pedidos, pedido";
 "commandPanelNowBoardBacklog" = "Mostrar o backlog";
 "commandPanelNowBoardBacklogWords" = "kanban, quadro, planejadas";
 "commandPanelNowBoardDone" = "Mostrar as tarefas concluídas";
@@ -2973,9 +2975,12 @@
 "nowPanelAllTags" = "Todas as etiquetas";
 "nowPanelBoardAllProjects" = "Todos os projetos";
 "nowPanelBoardAnotherTask" = "outra tarefa";
+"nowPanelBoardAskDone" = "%1$@ de %2$@ concluídas";
 "nowPanelBoardAskQueue" = "Iniciar automaticamente? %1$@ pode começar na hora e gasta a franquia do seu plano.";
 "nowPanelBoardAskStart" = "Iniciar %1$@ agora? Ela gasta a franquia do seu plano; o que ela aguarda é verificado de novo antes.";
 "nowPanelBoardAskStartAgain" = "Iniciar %1$@ de novo? O tripulante dela continua na mesma conversa e gasta a franquia do seu plano.";
+"nowPanelBoardAskedAt" = "Você pediu · %1$@";
+"nowPanelBoardAsksHint" = "Setas movem · %1$@ abre";
 "nowPanelBoardBroughtCard" = "O cartão de mesclagem dela veio para a frente. Só o botão do próprio cartão mescla.";
 "nowPanelBoardCancel" = "Cancelar";
 "nowPanelBoardCannotMove" = "Este quadro não pode mover tarefas para cá.";
@@ -2997,6 +3002,7 @@
 "nowPanelBoardEarlierCapped" = "A busca para nos resultados mais recentes. Digite mais de uma chave ou de um título para refinar.";
 "nowPanelBoardEarlierReading" = "Procurando tarefas anteriores…";
 "nowPanelBoardEarlierUnavailable" = "Os resultados anteriores não estão disponíveis agora. Concluídas · 7 d ainda lista as desta semana.";
+"nowPanelBoardEmptyAsks" = "Nenhuma das suas mensagens tem trabalho no quadro";
 "nowPanelBoardEmptyBacklog" = "Nada no backlog";
 "nowPanelBoardEmptyDropped" = "Nada abandonado nesta semana";
 "nowPanelBoardEmptyEarlier" = "Nenhuma tarefa anterior corresponde";
@@ -3060,6 +3066,11 @@
 "nowPanelBoardQueueLabel" = "Pôr na fila";
 "nowPanelBoardRange" = "%1$@–%2$@ de %3$@";
 "nowPanelBoardReadOnly" = "Somente leitura";
+"nowPanelBoardReleaseInApp" = "No seu app";
+"nowPanelBoardReleaseNone" = "Ainda em nenhuma versão";
+"nowPanelBoardReleaseNotInApp" = "Ainda não está no seu app · você usa %1$@";
+"nowPanelBoardReleaseNotOn" = "No seu app · ainda não em %1$@";
+"nowPanelBoardReleaseTag" = "Em %1$@";
 "nowPanelBoardStartLabel" = "Iniciar";
 "nowPanelBoardStartNowLabel" = "Iniciar agora";
 "nowPanelBoardStartedBacklogText" = "O turno dela para e o trabalho fica. Ela aguarda o seu Iniciar.";
@@ -3070,6 +3081,7 @@
 "nowPanelBoardTileVerdict" = "Imediato: %1$@";
 "nowPanelBoardUnpinDetail" = "Lista de novo sob o estado dela em Tarefas · na hora";
 "nowPanelBoardUnqueueLabel" = "Voltar ao backlog";
+"nowPanelBoardViewAsks" = "Seus pedidos";
 "nowPanelBoardViewBacklog" = "Backlog";
 "nowPanelBoardViewBoard" = "Quadro";
 "nowPanelBoardViewEarlier" = "Resultados anteriores";

@@ -1773,6 +1773,8 @@
     <string name="commandPanelKnowledgeOpen">Abrir Conhecimento</string>
     <string name="commandPanelKnowledgeOpenWords">conceitos, constatações, grafo, aprendido, evidências, diretrizes, notas</string>
     <string name="commandPanelNowBoard">Abrir o quadro de tarefas</string>
+    <string name="commandPanelNowBoardAsks">Mostrar seus pedidos</string>
+    <string name="commandPanelNowBoardAsksWords">kanban, quadro, mensagens, pedidos, pedido</string>
     <string name="commandPanelNowBoardBacklog">Mostrar o backlog</string>
     <string name="commandPanelNowBoardBacklogWords">kanban, quadro, planejadas</string>
     <string name="commandPanelNowBoardDone">Mostrar as tarefas concluídas</string>
@@ -3561,9 +3563,22 @@
     <string name="nowPanelAllTags">Todas as etiquetas</string>
     <string name="nowPanelBoardAllProjects">Todos os projetos</string>
     <string name="nowPanelBoardAnotherTask">outra tarefa</string>
+    <string name="nowPanelBoardAskDone">%1$s de %2$s concluídas</string>
+    <plurals name="nowPanelBoardAskFold">
+        <item quantity="one">%1$s concluída</item>
+        <item quantity="many">%1$s concluídas</item>
+        <item quantity="other">%1$s concluídas</item>
+    </plurals>
     <string name="nowPanelBoardAskQueue">Iniciar automaticamente? %1$s pode começar na hora e gasta a franquia do seu plano.</string>
     <string name="nowPanelBoardAskStart">Iniciar %1$s agora? Ela gasta a franquia do seu plano; o que ela aguarda é verificado de novo antes.</string>
     <string name="nowPanelBoardAskStartAgain">Iniciar %1$s de novo? O tripulante dela continua na mesma conversa e gasta a franquia do seu plano.</string>
+    <string name="nowPanelBoardAskedAt">Você pediu · %1$s</string>
+    <string name="nowPanelBoardAsksHint">Setas movem · %1$s abre</string>
+    <plurals name="nowPanelBoardAsksLabel">
+        <item quantity="one">Seus pedidos, %1$s mensagem</item>
+        <item quantity="many">Seus pedidos, %1$s mensagens</item>
+        <item quantity="other">Seus pedidos, %1$s mensagens</item>
+    </plurals>
     <string name="nowPanelBoardBroughtCard">O cartão de mesclagem dela veio para a frente. Só o botão do próprio cartão mescla.</string>
     <string name="nowPanelBoardCancel">Cancelar</string>
     <string name="nowPanelBoardCannotMove">Este quadro não pode mover tarefas para cá.</string>
@@ -3590,6 +3605,7 @@
     <string name="nowPanelBoardEarlierCapped">A busca para nos resultados mais recentes. Digite mais de uma chave ou de um título para refinar.</string>
     <string name="nowPanelBoardEarlierReading">Procurando tarefas anteriores…</string>
     <string name="nowPanelBoardEarlierUnavailable">Os resultados anteriores não estão disponíveis agora. Concluídas · 7 d ainda lista as desta semana.</string>
+    <string name="nowPanelBoardEmptyAsks">Nenhuma das suas mensagens tem trabalho no quadro</string>
     <string name="nowPanelBoardEmptyBacklog">Nada no backlog</string>
     <string name="nowPanelBoardEmptyDropped">Nada abandonado nesta semana</string>
     <string name="nowPanelBoardEmptyEarlier">Nenhuma tarefa anterior corresponde</string>
@@ -3668,6 +3684,11 @@
     <string name="nowPanelBoardQueueLabel">Pôr na fila</string>
     <string name="nowPanelBoardRange">%1$s–%2$s de %3$s</string>
     <string name="nowPanelBoardReadOnly">Somente leitura</string>
+    <string name="nowPanelBoardReleaseInApp">No seu app</string>
+    <string name="nowPanelBoardReleaseNone">Ainda em nenhuma versão</string>
+    <string name="nowPanelBoardReleaseNotInApp">Ainda não está no seu app · você usa %1$s</string>
+    <string name="nowPanelBoardReleaseNotOn">No seu app · ainda não em %1$s</string>
+    <string name="nowPanelBoardReleaseTag">Em %1$s</string>
     <plurals name="nowPanelBoardShowAll">
         <item quantity="one">Mostrar todas (%1$s)</item>
         <item quantity="many">Mostrar todas (%1$s)</item>
@@ -3683,6 +3704,7 @@
     <string name="nowPanelBoardTileVerdict">Imediato: %1$s</string>
     <string name="nowPanelBoardUnpinDetail">Lista de novo sob o estado dela em Tarefas · na hora</string>
     <string name="nowPanelBoardUnqueueLabel">Voltar ao backlog</string>
+    <string name="nowPanelBoardViewAsks">Seus pedidos</string>
     <string name="nowPanelBoardViewBacklog">Backlog</string>
     <string name="nowPanelBoardViewBoard">Quadro</string>
     <string name="nowPanelBoardViewEarlier">Resultados anteriores</string>

@@ -64,7 +64,16 @@ export const BOARD_FOCUS_COLUMNS = ["backlog", "queued", "working"] as const;
  * What the board shows under Waiting on you: the Board view's columns, or
  * one lane as a paged list. Board opens first.
  */
-export type BoardView = "board" | "backlog" | "landed" | "waiting" | "dropped" | "earlier" | "tags";
+/** `asks` is Your asks (./boardAsks.ts), a view of messages rather than a lane. */
+export type BoardView =
+  | "board"
+  | "backlog"
+  | "landed"
+  | "waiting"
+  | "dropped"
+  | "earlier"
+  | "tags"
+  | "asks";
 
 /** How many tiles a Board column shows at once: a display batch, never a work-in-progress limit. */
 export const BOARD_COLUMN_PAGE = 5;

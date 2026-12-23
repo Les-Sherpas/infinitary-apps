@@ -310,5 +310,6 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | workspace (the personal one) | przestrzeń robocza | Kept apart from "kopia robocza". |
 | Wrapped (Usage's shareable picture) | Wrapped | A feature name kept as is: „Otwórz Wrapped”. |
 | yes (a person's yes at a computer before another device drives it) | zgoda | „Wyraź zgodę” for the verb; pairs with the Zezwól button; „Wycofaj wszystkie zgody” for End every yes. |
+| Your asks (the task board view of your messages that started work) | Twoje prośby | |
 | your plan's allowance | limit twojego planu | "Limit" replaces quota, rate limit and usage window. |
 | your project | twój projekt | |

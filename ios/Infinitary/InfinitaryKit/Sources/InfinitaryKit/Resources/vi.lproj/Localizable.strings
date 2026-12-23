@@ -1390,6 +1390,8 @@
 "commandPanelKnowledgeOpen" = "Mở Kiến thức";
 "commandPanelKnowledgeOpenWords" = "khái niệm, phát hiện, đồ thị, đã học, bằng chứng, chỉ dẫn, ghi chú";
 "commandPanelNowBoard" = "Mở bảng tác vụ";
+"commandPanelNowBoardAsks" = "Hiện yêu cầu của bạn";
+"commandPanelNowBoardAsksWords" = "kanban, bảng, tin nhắn, yêu cầu";
 "commandPanelNowBoardBacklog" = "Hiện kho chờ";
 "commandPanelNowBoardBacklogWords" = "kanban, bảng, đã lên kế hoạch";
 "commandPanelNowBoardDone" = "Hiện các tác vụ đã xong";
@@ -2973,9 +2975,12 @@
 "nowPanelAllTags" = "Tất cả nhãn";
 "nowPanelBoardAllProjects" = "Tất cả dự án";
 "nowPanelBoardAnotherTask" = "tác vụ khác";
+"nowPanelBoardAskDone" = "Xong %1$@/%2$@";
 "nowPanelBoardAskQueue" = "Khởi chạy tự động? %1$@ có thể bắt đầu ngay và sẽ dùng hạn mức gói của bạn.";
 "nowPanelBoardAskStart" = "Khởi chạy %1$@ ngay? Tác vụ sẽ dùng hạn mức gói của bạn; các mục đang chờ sẽ được kiểm tra lại trước.";
 "nowPanelBoardAskStartAgain" = "Khởi chạy lại %1$@? Thủy thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.";
+"nowPanelBoardAskedAt" = "Bạn đã yêu cầu · %1$@";
+"nowPanelBoardAsksHint" = "Phím mũi tên di chuyển · %1$@ mở";
 "nowPanelBoardBroughtCard" = "Đã đưa thẻ gộp lên phía trước. Chỉ nút trên chính thẻ đó mới thực hiện gộp.";
 "nowPanelBoardCancel" = "Hủy";
 "nowPanelBoardCannotMove" = "Bảng này không thể di chuyển tác vụ tại đây.";
@@ -2997,6 +3002,7 @@
 "nowPanelBoardEarlierCapped" = "Tìm kiếm dừng ở các kết quả mới nhất. Nhập thêm mã hoặc tiêu đề để thu hẹp.";
 "nowPanelBoardEarlierReading" = "Đang tìm các tác vụ cũ hơn…";
 "nowPanelBoardEarlierUnavailable" = "Hiện không thể xem kết quả cũ hơn. Xong · 7 ng vẫn liệt kê các tác vụ trong tuần này.";
+"nowPanelBoardEmptyAsks" = "Không tin nhắn nào của bạn có việc trên bảng";
 "nowPanelBoardEmptyBacklog" = "Không có gì trong kho chờ";
 "nowPanelBoardEmptyDropped" = "Không có gì bị bỏ qua tuần này";
 "nowPanelBoardEmptyEarlier" = "Không có tác vụ cũ hơn nào khớp";
@@ -3060,6 +3066,11 @@
 "nowPanelBoardQueueLabel" = "Xếp hàng";
 "nowPanelBoardRange" = "%1$@–%2$@ trên %3$@";
 "nowPanelBoardReadOnly" = "Chỉ đọc";
+"nowPanelBoardReleaseInApp" = "Có trong ứng dụng của bạn";
+"nowPanelBoardReleaseNone" = "Chưa có trong bản phát hành nào";
+"nowPanelBoardReleaseNotInApp" = "Chưa có trong ứng dụng của bạn · bạn đang dùng %1$@";
+"nowPanelBoardReleaseNotOn" = "Có trong ứng dụng của bạn · chưa có trên %1$@";
+"nowPanelBoardReleaseTag" = "Trong %1$@";
 "nowPanelBoardStartLabel" = "Bắt đầu";
 "nowPanelBoardStartNowLabel" = "Bắt đầu ngay";
 "nowPanelBoardStartedBacklogText" = "Lượt chạy sẽ dừng và công việc vẫn được giữ lại. Tác vụ sẽ chờ bạn nhấn Bắt đầu.";
@@ -3070,6 +3081,7 @@
 "nowPanelBoardTileVerdict" = "Thuyền phó: %1$@";
 "nowPanelBoardUnpinDetail" = "Đưa lại về đúng trạng thái trong Tác vụ · áp dụng ngay";
 "nowPanelBoardUnqueueLabel" = "Đưa về kho chờ";
+"nowPanelBoardViewAsks" = "Yêu cầu của bạn";
 "nowPanelBoardViewBacklog" = "Kho chờ";
 "nowPanelBoardViewBoard" = "Bảng";
 "nowPanelBoardViewEarlier" = "Kết quả cũ hơn";

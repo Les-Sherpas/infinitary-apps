@@ -280,5 +280,6 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | worktree (never said) | copia de trabajo | |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | permiso | Pairs with the Permitir button; "Retirar todos los permisos" for End every yes. |
+| Your asks (the task board view of your messages that started work) | Tus peticiones | |
 | your plan's allowance | la asignación de tu plan | "Volver a consultar la asignación"; never "cuota" or "límite" in a sentence. |
 | your project | tu proyecto | |

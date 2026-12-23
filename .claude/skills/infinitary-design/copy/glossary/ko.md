@@ -284,5 +284,6 @@ Particles after a filled value are avoided by word order, or written in the pair
 | worktree | (not used) | 작업 사본 instead |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | 허용 | Same word as the 허용 button; 허용 대기 중 for Waiting for a yes, 모든 허용 끝내기 for End every yes |
+| Your asks (the task board view of your messages that started work) | 내 요청 | |
 | your plan's allowance | 사용 한도 | "allowance left" is 남은 한도; never 할당량 |
 | your project | 프로젝트 | "Your" is dropped |

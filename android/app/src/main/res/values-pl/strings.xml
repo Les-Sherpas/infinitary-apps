@@ -1849,6 +1849,8 @@
     <string name="commandPanelKnowledgeOpen">Otwórz Wiedzę</string>
     <string name="commandPanelKnowledgeOpenWords">pojęcia, ustalenia, graf, nauczone, dowody, wytyczne, notatki</string>
     <string name="commandPanelNowBoard">Otwórz tablicę zadań</string>
+    <string name="commandPanelNowBoardAsks">Pokaż twoje prośby</string>
+    <string name="commandPanelNowBoardAsksWords">kanban, tablica, wiadomości, prośby, poproszono</string>
     <string name="commandPanelNowBoardBacklog">Pokaż backlog</string>
     <string name="commandPanelNowBoardBacklogWords">kanban, tablica, zaplanowane</string>
     <string name="commandPanelNowBoardDone">Pokaż gotowe zadania</string>
@@ -3678,9 +3680,24 @@
     <string name="nowPanelAllTags">Wszystkie etykiety</string>
     <string name="nowPanelBoardAllProjects">Wszystkie projekty</string>
     <string name="nowPanelBoardAnotherTask">inne zadanie</string>
+    <string name="nowPanelBoardAskDone">Gotowe %1$s z %2$s</string>
+    <plurals name="nowPanelBoardAskFold">
+        <item quantity="one">%1$s gotowe</item>
+        <item quantity="few">%1$s gotowe</item>
+        <item quantity="many">%1$s gotowych</item>
+        <item quantity="other">%1$s gotowego</item>
+    </plurals>
     <string name="nowPanelBoardAskQueue">Uruchamiać automatycznie? Zadanie %1$s może zacząć od razu i zużywa limit twojego planu.</string>
     <string name="nowPanelBoardAskStart">Uruchomić zadanie %1$s teraz? Zużywa limit twojego planu; najpierw zostanie ponownie sprawdzone, na co czeka.</string>
     <string name="nowPanelBoardAskStartAgain">Uruchomić zadanie %1$s ponownie? Jego członek załogi kontynuuje w tej samej rozmowie i zużywa limit twojego planu.</string>
+    <string name="nowPanelBoardAskedAt">Poprosiłeś · %1$s</string>
+    <string name="nowPanelBoardAsksHint">Strzałki przesuwają · %1$s otwiera</string>
+    <plurals name="nowPanelBoardAsksLabel">
+        <item quantity="one">Twoje prośby, %1$s wiadomość</item>
+        <item quantity="few">Twoje prośby, %1$s wiadomości</item>
+        <item quantity="many">Twoje prośby, %1$s wiadomości</item>
+        <item quantity="other">Twoje prośby, %1$s wiadomości</item>
+    </plurals>
     <string name="nowPanelBoardBroughtCard">Wysunięto na pierwszy plan jego kartę scalenia. Scala tylko przycisk na samej karcie.</string>
     <string name="nowPanelBoardCancel">Anuluj</string>
     <string name="nowPanelBoardCannotMove">Ta tablica nie może tu przenosić zadań.</string>
@@ -3708,6 +3725,7 @@
     <string name="nowPanelBoardEarlierCapped">Wyszukiwanie kończy się na najnowszych wynikach. Wpisz większą część klucza lub tytułu, aby je zawęzić.</string>
     <string name="nowPanelBoardEarlierReading">Szukanie wcześniejszych zadań…</string>
     <string name="nowPanelBoardEarlierUnavailable">Wcześniejsze wyniki są teraz niedostępne. „Gotowe · 7 dni” nadal pokazuje zadania z tego tygodnia.</string>
+    <string name="nowPanelBoardEmptyAsks">Żadna z twoich wiadomości nie ma pracy na tablicy</string>
     <string name="nowPanelBoardEmptyBacklog">Nic w backlogu</string>
     <string name="nowPanelBoardEmptyDropped">W tym tygodniu niczego nie porzucono</string>
     <string name="nowPanelBoardEmptyEarlier">Brak pasujących wcześniejszych zadań</string>
@@ -3789,6 +3807,11 @@
     <string name="nowPanelBoardQueueLabel">Dodaj do kolejki</string>
     <string name="nowPanelBoardRange">%1$s–%2$s z %3$s</string>
     <string name="nowPanelBoardReadOnly">Tylko do odczytu</string>
+    <string name="nowPanelBoardReleaseInApp">W twojej aplikacji</string>
+    <string name="nowPanelBoardReleaseNone">Jeszcze w żadnym wydaniu</string>
+    <string name="nowPanelBoardReleaseNotInApp">Jeszcze nie w twojej aplikacji · używasz %1$s</string>
+    <string name="nowPanelBoardReleaseNotOn">W twojej aplikacji · jeszcze nie na %1$s</string>
+    <string name="nowPanelBoardReleaseTag">W %1$s</string>
     <plurals name="nowPanelBoardShowAll">
         <item quantity="one">Pokaż wszystkie (%1$s)</item>
         <item quantity="few">Pokaż wszystkie (%1$s)</item>
@@ -3805,6 +3828,7 @@
     <string name="nowPanelBoardTileVerdict">Pierwszy oficer: %1$s</string>
     <string name="nowPanelBoardUnpinDetail">Znów pokazuje je pod jego stanem na liście „Zadania” · od razu</string>
     <string name="nowPanelBoardUnqueueLabel">Cofnij do backlogu</string>
+    <string name="nowPanelBoardViewAsks">Twoje prośby</string>
     <string name="nowPanelBoardViewBacklog">Backlog</string>
     <string name="nowPanelBoardViewBoard">Tablica</string>
     <string name="nowPanelBoardViewEarlier">Wcześniejsze wyniki</string>

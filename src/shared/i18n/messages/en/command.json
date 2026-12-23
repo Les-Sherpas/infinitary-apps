@@ -176,6 +176,8 @@
   "commandPanelKnowledgeOpen": "Open Knowledge",
   "commandPanelKnowledgeOpenWords": "concepts, findings, graph, learned, evidence, directions, notes",
   "commandPanelNowBoard": "Open task board",
+  "commandPanelNowBoardAsks": "Show your asks",
+  "commandPanelNowBoardAsksWords": "kanban, board, messages, requests, asked",
   "commandPanelNowBoardBacklog": "Show the backlog",
   "commandPanelNowBoardBacklogWords": "kanban, board, planned",
   "commandPanelNowBoardDone": "Show done tasks",

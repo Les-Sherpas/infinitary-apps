@@ -176,6 +176,8 @@
   "commandPanelKnowledgeOpen": "فتح المعرفة",
   "commandPanelKnowledgeOpenWords": "مفاهيم, نتائج, المخطط, ما تعلّمه, الأدلة, توجيهات, ملاحظات",
   "commandPanelNowBoard": "فتح لوح المهام",
+  "commandPanelNowBoardAsks": "إظهار طلباتك",
+  "commandPanelNowBoardAsksWords": "كانبان، لوحة، رسائل، طلبات، طلبت",
   "commandPanelNowBoardBacklog": "عرض قائمة المهام المؤجلة",
   "commandPanelNowBoardBacklogWords": "كانبان, لوح, مُدرجة",
   "commandPanelNowBoardDone": "عرض المهام التي تمّت",

@@ -176,6 +176,8 @@
   "commandPanelKnowledgeOpen": "Wissen öffnen",
   "commandPanelKnowledgeOpenWords": "Begriffe, Erkenntnisse, Graph, gelernt, Belege, Vorgaben, Notizen",
   "commandPanelNowBoard": "Aufgabenboard öffnen",
+  "commandPanelNowBoardAsks": "Deine Anfragen zeigen",
+  "commandPanelNowBoardAsksWords": "kanban, board, nachrichten, anfragen, gefragt",
   "commandPanelNowBoardBacklog": "Backlog anzeigen",
   "commandPanelNowBoardBacklogWords": "Kanban, Board, geplant",
   "commandPanelNowBoardDone": "Fertige Aufgaben anzeigen",

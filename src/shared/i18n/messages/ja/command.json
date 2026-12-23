@@ -176,6 +176,8 @@
   "commandPanelKnowledgeOpen": "ナレッジを開く",
   "commandPanelKnowledgeOpenWords": "概念, 知見, グラフ, 学んだこと, 根拠, 方針, ノート",
   "commandPanelNowBoard": "タスクボードを開く",
+  "commandPanelNowBoardAsks": "あなたの依頼を表示",
+  "commandPanelNowBoardAsksWords": "カンバン, ボード, メッセージ, 依頼",
   "commandPanelNowBoardBacklog": "バックログを表示",
   "commandPanelNowBoardBacklogWords": "カンバン, ボード, 予定",
   "commandPanelNowBoardDone": "完了したタスクを表示",

@@ -5,7 +5,7 @@ import type {
   PanelTaskBoard,
   PanelTaskRow,
 } from "@infinitary/contracts";
-import { foldForSearch, nowGroupOf } from "@infinitary/ui";
+import { foldForSearch, nowGroupOf, taskStatusLabel, taskStatusOf } from "@infinitary/ui";
 import { type BoardFilter, type BoardPage, clampPage, tileWordOf } from "./boardTiles";
 import * as m from "./messages.generated";
 import { carriesTag } from "./rows";
@@ -33,12 +33,22 @@ export type AskLine =
       id: string;
       task: PanelTaskRow;
       word: string;
+      /** Its status and reason in words, as a list row reads them. */
+      status: string;
       /** Where a merged or landed task stands in a release, in words; "" when nothing is known. */
       release: string;
       /** Whether it is a done task the open fold shows. */
       folded: boolean;
     }
-  | { kind: "done"; id: string; askId: string; count: number; open: boolean };
+  | {
+      kind: "done";
+      id: string;
+      askId: string;
+      count: number;
+      open: boolean;
+      /** What the closed fold names: the one task's key and title, or every key. */
+      keys: string;
+    };
 
 export type AskRow = {
   ask: PanelTaskAsk;
@@ -63,7 +73,7 @@ export function releaseWordsOf(fact: PanelReleaseFact | undefined): string {
   if (fact.kind === "tag") {
     return fact.tag === null ? m.nowPanelBoardReleaseNone() : m.nowPanelBoardReleaseTag({ tag: fact.tag });
   }
-  if (!fact.holds) return m.nowPanelBoardReleaseNotInApp();
+  if (!fact.holds) return m.nowPanelBoardReleaseNotInApp({ version: fact.version });
   return fact.lacking.length > 0
     ? m.nowPanelBoardReleaseNotOn({ names: fact.lacking.join(", ") })
     : m.nowPanelBoardReleaseInApp();
@@ -126,6 +136,7 @@ export function boardAsksOf(
       id: `${ask.id}:${task.id}`,
       task,
       word: tileWordOf(task, null),
+      status: taskStatusLabel(taskStatusOf(task)),
       release: releaseWordsOf(read.releases[task.id]),
       folded,
     });
@@ -138,6 +149,10 @@ export function boardAsksOf(
         askId: ask.id,
         count: doneTasks.length,
         open: opened,
+        keys:
+          doneTasks.length === 1
+            ? `${doneTasks[0]?.key} ${doneTasks[0]?.title}`
+            : doneTasks.map((task) => task.key).join(", "),
       });
       if (opened) lines.push(...doneTasks.map((task) => line(task, true)));
     }

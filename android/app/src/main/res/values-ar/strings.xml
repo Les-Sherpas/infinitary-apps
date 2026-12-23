@@ -2001,6 +2001,8 @@
     <string name="commandPanelKnowledgeOpen">فتح المعرفة</string>
     <string name="commandPanelKnowledgeOpenWords">مفاهيم, نتائج, المخطط, ما تعلّمه, الأدلة, توجيهات, ملاحظات</string>
     <string name="commandPanelNowBoard">فتح لوح المهام</string>
+    <string name="commandPanelNowBoardAsks">إظهار طلباتك</string>
+    <string name="commandPanelNowBoardAsksWords">كانبان، لوحة، رسائل، طلبات، طلبت</string>
     <string name="commandPanelNowBoardBacklog">عرض قائمة المهام المؤجلة</string>
     <string name="commandPanelNowBoardBacklogWords">كانبان, لوح, مُدرجة</string>
     <string name="commandPanelNowBoardDone">عرض المهام التي تمّت</string>
@@ -3912,9 +3914,28 @@
     <string name="nowPanelAllTags">كل الوسوم</string>
     <string name="nowPanelBoardAllProjects">كل المشاريع</string>
     <string name="nowPanelBoardAnotherTask">مهمة أخرى</string>
+    <string name="nowPanelBoardAskDone">اكتمل %1$s من %2$s</string>
+    <plurals name="nowPanelBoardAskFold">
+        <item quantity="zero">%1$s مكتملة</item>
+        <item quantity="one">%1$s مكتملة</item>
+        <item quantity="two">%1$s مكتملتان</item>
+        <item quantity="few">%1$s مكتملة</item>
+        <item quantity="many">%1$s مكتملةً</item>
+        <item quantity="other">%1$s مكتملة</item>
+    </plurals>
     <string name="nowPanelBoardAskQueue">البدء تلقائيًا؟ يمكن أن تبدأ %1$s فورًا وتستهلك من رصيد باقتك.</string>
     <string name="nowPanelBoardAskStart">بدء %1$s الآن؟ تستهلك من رصيد باقتك، ويُتحقق أولًا مجددًا مما تنتظره.</string>
     <string name="nowPanelBoardAskStartAgain">بدء %1$s من جديد؟ يواصل فرد الطاقم في المحادثة نفسها ويستهلك من رصيد باقتك.</string>
+    <string name="nowPanelBoardAskedAt">طلبتَ · %1$s</string>
+    <string name="nowPanelBoardAsksHint">الأسهم للتنقل · %1$s للفتح</string>
+    <plurals name="nowPanelBoardAsksLabel">
+        <item quantity="zero">طلباتك، %1$s رسالة</item>
+        <item quantity="one">طلباتك، %1$s رسالة</item>
+        <item quantity="two">طلباتك، %1$s رسالتان</item>
+        <item quantity="few">طلباتك، %1$s رسائل</item>
+        <item quantity="many">طلباتك، %1$s رسالةً</item>
+        <item quantity="other">طلباتك، %1$s رسالة</item>
+    </plurals>
     <string name="nowPanelBoardBroughtCard">أُظهرت بطاقة الدمج الخاصة بها. وحده زر البطاقة نفسها يدمج.</string>
     <string name="nowPanelBoardCancel">إلغاء</string>
     <string name="nowPanelBoardCannotMove">لا يمكن لهذا اللوح نقل المهام إلى هنا.</string>
@@ -3944,6 +3965,7 @@
     <string name="nowPanelBoardEarlierCapped">يتوقف البحث عند أحدث نتائجه. اكتب المزيد من معرّف أو عنوان لتضييقها.</string>
     <string name="nowPanelBoardEarlierReading">جارٍ البحث عن مهام أقدم…</string>
     <string name="nowPanelBoardEarlierUnavailable">النتائج الأقدم غير متاحة الآن. لا تزال «تمّت · 7 أيام» تعرض مهام هذا الأسبوع.</string>
+    <string name="nowPanelBoardEmptyAsks">لا توجد لأيٍّ من رسائلك مهام على اللوحة</string>
     <string name="nowPanelBoardEmptyBacklog">لا شيء في المهام المؤجلة</string>
     <string name="nowPanelBoardEmptyDropped">لم يُسقط شيء هذا الأسبوع</string>
     <string name="nowPanelBoardEmptyEarlier">لا توجد مهام أقدم مطابقة</string>
@@ -4031,6 +4053,11 @@
     <string name="nowPanelBoardQueueLabel">إضافة إلى قائمة الانتظار</string>
     <string name="nowPanelBoardRange">%1$s–%2$s من %3$s</string>
     <string name="nowPanelBoardReadOnly">للقراءة فقط</string>
+    <string name="nowPanelBoardReleaseInApp">في تطبيقك</string>
+    <string name="nowPanelBoardReleaseNone">ليس في أي إصدار بعد</string>
+    <string name="nowPanelBoardReleaseNotInApp">ليس في تطبيقك بعد · لديك %1$s</string>
+    <string name="nowPanelBoardReleaseNotOn">في تطبيقك · ليس بعد على %1$s</string>
+    <string name="nowPanelBoardReleaseTag">في %1$s</string>
     <plurals name="nowPanelBoardShowAll">
         <item quantity="zero">عرض الكل (%1$s)</item>
         <item quantity="one">عرض الكل (%1$s)</item>
@@ -4049,6 +4076,7 @@
     <string name="nowPanelBoardTileVerdict">نائب القبطان: %1$s</string>
     <string name="nowPanelBoardUnpinDetail">يعيد إدراجها تحت حالتها في المهام · فورًا</string>
     <string name="nowPanelBoardUnqueueLabel">إعادة إلى المهام المؤجلة</string>
+    <string name="nowPanelBoardViewAsks">طلباتك</string>
     <string name="nowPanelBoardViewBacklog">المهام المؤجلة</string>
     <string name="nowPanelBoardViewBoard">اللوح</string>
     <string name="nowPanelBoardViewEarlier">نتائج بحث أقدم</string>

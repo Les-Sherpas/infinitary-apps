@@ -289,5 +289,6 @@ A number placeholder sits directly against its counter with no space (「{count}
 | workspace (the personal workspace) | ワークスペース | Plain loanword, standard in Japanese software. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | 許可 | Same word as the 許可 button; 許可待ち for Waiting for a yes, すべての許可を終了 for End every yes. |
+| Your asks (the task board view of your messages that started work) | あなたの依頼 | |
 | your plan's allowance | プランの利用枠 | Replaces quota and rate limit; 「残り{percent}%」 for allowance left. |
 | your project | プロジェクト | The possessive is dropped as Japanese does; あなたのプロジェクト reads as translationese. |

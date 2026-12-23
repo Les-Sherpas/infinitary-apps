@@ -309,5 +309,6 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | worktree (never said) | bản sao làm việc | |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | sự đồng ý | "đồng ý" for the verb; "Kết thúc mọi sự đồng ý" for End every yes. |
+| Your asks (the task board view of your messages that started work) | Yêu cầu của bạn | |
 | your plan's allowance | hạn mức gói của bạn | Avoids "hạn ngạch" (quota) and "giới hạn tốc độ" (rate limit). |
 | your project | dự án của bạn | |

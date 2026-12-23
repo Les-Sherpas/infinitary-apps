@@ -300,5 +300,6 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | worktree (never said) | نسخة العمل | |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | موافقة | Pairs with the سماح button; «بانتظار موافقة على» for Waiting for a yes on, «إنهاء كل موافقة» for End every yes. |
+| Your asks (the task board view of your messages that started work) | طلباتك | |
 | your plan's allowance | رصيد باقتك | "الرصيد" alone on short labels such as "إعادة التحقق من الرصيد". |
 | your project | مشروعك | |

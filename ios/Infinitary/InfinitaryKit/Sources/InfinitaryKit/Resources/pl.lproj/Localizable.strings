@@ -1390,6 +1390,8 @@
 "commandPanelKnowledgeOpen" = "Otwórz Wiedzę";
 "commandPanelKnowledgeOpenWords" = "pojęcia, ustalenia, graf, nauczone, dowody, wytyczne, notatki";
 "commandPanelNowBoard" = "Otwórz tablicę zadań";
+"commandPanelNowBoardAsks" = "Pokaż twoje prośby";
+"commandPanelNowBoardAsksWords" = "kanban, tablica, wiadomości, prośby, poproszono";
 "commandPanelNowBoardBacklog" = "Pokaż backlog";
 "commandPanelNowBoardBacklogWords" = "kanban, tablica, zaplanowane";
 "commandPanelNowBoardDone" = "Pokaż gotowe zadania";
@@ -2973,9 +2975,12 @@
 "nowPanelAllTags" = "Wszystkie etykiety";
 "nowPanelBoardAllProjects" = "Wszystkie projekty";
 "nowPanelBoardAnotherTask" = "inne zadanie";
+"nowPanelBoardAskDone" = "Gotowe %1$@ z %2$@";
 "nowPanelBoardAskQueue" = "Uruchamiać automatycznie? Zadanie %1$@ może zacząć od razu i zużywa limit twojego planu.";
 "nowPanelBoardAskStart" = "Uruchomić zadanie %1$@ teraz? Zużywa limit twojego planu; najpierw zostanie ponownie sprawdzone, na co czeka.";
 "nowPanelBoardAskStartAgain" = "Uruchomić zadanie %1$@ ponownie? Jego członek załogi kontynuuje w tej samej rozmowie i zużywa limit twojego planu.";
+"nowPanelBoardAskedAt" = "Poprosiłeś · %1$@";
+"nowPanelBoardAsksHint" = "Strzałki przesuwają · %1$@ otwiera";
 "nowPanelBoardBroughtCard" = "Wysunięto na pierwszy plan jego kartę scalenia. Scala tylko przycisk na samej karcie.";
 "nowPanelBoardCancel" = "Anuluj";
 "nowPanelBoardCannotMove" = "Ta tablica nie może tu przenosić zadań.";
@@ -2997,6 +3002,7 @@
 "nowPanelBoardEarlierCapped" = "Wyszukiwanie kończy się na najnowszych wynikach. Wpisz większą część klucza lub tytułu, aby je zawęzić.";
 "nowPanelBoardEarlierReading" = "Szukanie wcześniejszych zadań…";
 "nowPanelBoardEarlierUnavailable" = "Wcześniejsze wyniki są teraz niedostępne. „Gotowe · 7 dni” nadal pokazuje zadania z tego tygodnia.";
+"nowPanelBoardEmptyAsks" = "Żadna z twoich wiadomości nie ma pracy na tablicy";
 "nowPanelBoardEmptyBacklog" = "Nic w backlogu";
 "nowPanelBoardEmptyDropped" = "W tym tygodniu niczego nie porzucono";
 "nowPanelBoardEmptyEarlier" = "Brak pasujących wcześniejszych zadań";
@@ -3060,6 +3066,11 @@
 "nowPanelBoardQueueLabel" = "Dodaj do kolejki";
 "nowPanelBoardRange" = "%1$@–%2$@ z %3$@";
 "nowPanelBoardReadOnly" = "Tylko do odczytu";
+"nowPanelBoardReleaseInApp" = "W twojej aplikacji";
+"nowPanelBoardReleaseNone" = "Jeszcze w żadnym wydaniu";
+"nowPanelBoardReleaseNotInApp" = "Jeszcze nie w twojej aplikacji · używasz %1$@";
+"nowPanelBoardReleaseNotOn" = "W twojej aplikacji · jeszcze nie na %1$@";
+"nowPanelBoardReleaseTag" = "W %1$@";
 "nowPanelBoardStartLabel" = "Uruchom";
 "nowPanelBoardStartNowLabel" = "Uruchom teraz";
 "nowPanelBoardStartedBacklogText" = "Jego tura się zatrzyma, a praca zostanie. Będzie czekać na twoje „Uruchom”.";
@@ -3070,6 +3081,7 @@
 "nowPanelBoardTileVerdict" = "Pierwszy oficer: %1$@";
 "nowPanelBoardUnpinDetail" = "Znów pokazuje je pod jego stanem na liście „Zadania” · od razu";
 "nowPanelBoardUnqueueLabel" = "Cofnij do backlogu";
+"nowPanelBoardViewAsks" = "Twoje prośby";
 "nowPanelBoardViewBacklog" = "Backlog";
 "nowPanelBoardViewBoard" = "Tablica";
 "nowPanelBoardViewEarlier" = "Wcześniejsze wyniki";

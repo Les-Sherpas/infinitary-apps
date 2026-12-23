@@ -1465,6 +1465,8 @@ commandPanelBatchesPanelStopWords
 commandPanelKnowledgeOpen		
 commandPanelKnowledgeOpenWords		
 commandPanelNowBoard		
+commandPanelNowBoardAsks		
+commandPanelNowBoardAsksWords		
 commandPanelNowBoardBacklog		
 commandPanelNowBoardBacklogWords		
 commandPanelNowBoardDone		
@@ -3089,9 +3091,14 @@ noticeReply
 nowPanelAllTags		
 nowPanelBoardAllProjects		
 nowPanelBoardAnotherTask		
+nowPanelBoardAskDone	done,total	
+nowPanelBoardAskFold	count	count
 nowPanelBoardAskQueue	key	
 nowPanelBoardAskStart	key	
 nowPanelBoardAskStartAgain	key	
+nowPanelBoardAskedAt	when	
+nowPanelBoardAsksHint	enter	
+nowPanelBoardAsksLabel	count	count
 nowPanelBoardBroughtCard		
 nowPanelBoardCancel		
 nowPanelBoardCannotMove		
@@ -3114,6 +3121,7 @@ nowPanelBoardDroppedToggle	count	count
 nowPanelBoardEarlierCapped		
 nowPanelBoardEarlierReading		
 nowPanelBoardEarlierUnavailable		
+nowPanelBoardEmptyAsks		
 nowPanelBoardEmptyBacklog		
 nowPanelBoardEmptyDropped		
 nowPanelBoardEmptyEarlier		
@@ -3180,6 +3188,11 @@ nowPanelBoardPreviousPage	lane
 nowPanelBoardQueueLabel		
 nowPanelBoardRange	first,last,total	
 nowPanelBoardReadOnly		
+nowPanelBoardReleaseInApp		
+nowPanelBoardReleaseNone		
+nowPanelBoardReleaseNotInApp	version	
+nowPanelBoardReleaseNotOn	names	
+nowPanelBoardReleaseTag	tag	
 nowPanelBoardShowAll	count	count
 nowPanelBoardStartLabel		
 nowPanelBoardStartNowLabel		
@@ -3191,6 +3204,7 @@ nowPanelBoardTilePartOf	key
 nowPanelBoardTileVerdict	verdict	
 nowPanelBoardUnpinDetail		
 nowPanelBoardUnqueueLabel		
+nowPanelBoardViewAsks		
 nowPanelBoardViewBacklog		
 nowPanelBoardViewBoard		
 nowPanelBoardViewEarlier		

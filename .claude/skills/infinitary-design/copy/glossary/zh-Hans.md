@@ -288,5 +288,6 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | workspace (the personal workspace) | 工作区 | |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | 许可 | Pairs with the 允许 button; 正在等待许可 for Waiting for a yes, 结束全部许可 for End every yes. |
+| Your asks (the task board view of your messages that started work) | 你的请求 | |
 | your plan's allowance | 你的套餐额度 / 额度 | Used instead of quota, rate limit or usage window. |
 | your project | 你的项目 | |

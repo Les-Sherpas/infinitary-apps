@@ -176,6 +176,8 @@
   "commandPanelKnowledgeOpen": "Otwórz Wiedzę",
   "commandPanelKnowledgeOpenWords": "pojęcia, ustalenia, graf, nauczone, dowody, wytyczne, notatki",
   "commandPanelNowBoard": "Otwórz tablicę zadań",
+  "commandPanelNowBoardAsks": "Pokaż twoje prośby",
+  "commandPanelNowBoardAsksWords": "kanban, tablica, wiadomości, prośby, poproszono",
   "commandPanelNowBoardBacklog": "Pokaż backlog",
   "commandPanelNowBoardBacklogWords": "kanban, tablica, zaplanowane",
   "commandPanelNowBoardDone": "Pokaż gotowe zadania",

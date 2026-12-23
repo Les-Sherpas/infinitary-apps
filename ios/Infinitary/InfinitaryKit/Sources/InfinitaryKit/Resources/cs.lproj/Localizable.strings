@@ -1390,6 +1390,8 @@
 "commandPanelKnowledgeOpen" = "Otevřít Znalosti";
 "commandPanelKnowledgeOpenWords" = "pojmy, zjištění, graf, naučené, důkazy, zásady, poznámky";
 "commandPanelNowBoard" = "Otevřít nástěnku úkolů";
+"commandPanelNowBoardAsks" = "Zobrazit vaše žádosti";
+"commandPanelNowBoardAsksWords" = "kanban, nástěnka, zprávy, žádosti, požádáno";
 "commandPanelNowBoardBacklog" = "Zobrazit backlog";
 "commandPanelNowBoardBacklogWords" = "kanban, nástěnka, plánované";
 "commandPanelNowBoardDone" = "Zobrazit hotové úkoly";
@@ -2973,9 +2975,12 @@
 "nowPanelAllTags" = "Všechny štítky";
 "nowPanelBoardAllProjects" = "Všechny projekty";
 "nowPanelBoardAnotherTask" = "jiný úkol";
+"nowPanelBoardAskDone" = "Hotovo %1$@ z %2$@";
 "nowPanelBoardAskQueue" = "Spustit automaticky? Úkol %1$@ může začít hned a čerpá limit vašeho tarifu.";
 "nowPanelBoardAskStart" = "Spustit úkol %1$@ hned? Čerpá limit vašeho tarifu; nejdřív se znovu ověří, na co čeká.";
 "nowPanelBoardAskStartAgain" = "Spustit úkol %1$@ znovu? Jeho člen posádky pokračuje ve stejné konverzaci a čerpá limit vašeho tarifu.";
+"nowPanelBoardAskedAt" = "Požádali jste · %1$@";
+"nowPanelBoardAsksHint" = "Šipky přesouvají · %1$@ otevře";
 "nowPanelBoardBroughtCard" = "Jeho karta ke sloučení je teď vpředu. Sloučit může jen tlačítko na samotné kartě.";
 "nowPanelBoardCancel" = "Zrušit";
 "nowPanelBoardCannotMove" = "Tato nástěnka sem úkoly přesouvat nemůže.";
@@ -2997,6 +3002,7 @@
 "nowPanelBoardEarlierCapped" = "Hledání končí u nejnovějších shod. Pro zúžení napište víc ze zkratky nebo názvu.";
 "nowPanelBoardEarlierReading" = "Hledají se starší úkoly…";
 "nowPanelBoardEarlierUnavailable" = "Starší výsledky teď nejsou k dispozici. „Hotovo · 7 d“ dál ukazuje úkoly z tohoto týdne.";
+"nowPanelBoardEmptyAsks" = "Žádná z vašich zpráv nemá na nástěnce práci";
 "nowPanelBoardEmptyBacklog" = "V backlogu nic není";
 "nowPanelBoardEmptyDropped" = "Tento týden nebylo nic vzdáno";
 "nowPanelBoardEmptyEarlier" = "Žádné odpovídající starší úkoly";
@@ -3060,6 +3066,11 @@
 "nowPanelBoardQueueLabel" = "Zařadit do fronty";
 "nowPanelBoardRange" = "%1$@–%2$@ z %3$@";
 "nowPanelBoardReadOnly" = "Jen ke čtení";
+"nowPanelBoardReleaseInApp" = "Ve vaší aplikaci";
+"nowPanelBoardReleaseNone" = "Zatím v žádném vydání";
+"nowPanelBoardReleaseNotInApp" = "Ve vaší aplikaci zatím není · používáte %1$@";
+"nowPanelBoardReleaseNotOn" = "Ve vaší aplikaci · zatím ne na %1$@";
+"nowPanelBoardReleaseTag" = "Ve %1$@";
 "nowPanelBoardStartLabel" = "Spustit";
 "nowPanelBoardStartNowLabel" = "Spustit hned";
 "nowPanelBoardStartedBacklogText" = "Jeho kolo skončí a práce zůstane. Čeká, až ho spustíte.";
@@ -3070,6 +3081,7 @@
 "nowPanelBoardTileVerdict" = "První důstojník: %1$@";
 "nowPanelBoardUnpinDetail" = "V Úkolech ho znovu řadí podle stavu · okamžitě";
 "nowPanelBoardUnqueueLabel" = "Zpět do backlogu";
+"nowPanelBoardViewAsks" = "Vaše žádosti";
 "nowPanelBoardViewBacklog" = "Backlog";
 "nowPanelBoardViewBoard" = "Nástěnka";
 "nowPanelBoardViewEarlier" = "Starší shody";

@@ -2343,6 +2343,46 @@
       <string>Ещё %1$ld предложенные модели без уровня</string>
     </dict>
   </dict>
+  <key>nowPanelBoardAskFold</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld готова</string>
+      <key>few</key>
+      <string>%1$ld готовы</string>
+      <key>many</key>
+      <string>%1$ld готово</string>
+      <key>other</key>
+      <string>%1$ld готово</string>
+    </dict>
+  </dict>
+  <key>nowPanelBoardAsksLabel</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ваши просьбы, %1$ld сообщение</string>
+      <key>few</key>
+      <string>Ваши просьбы, %1$ld сообщения</string>
+      <key>many</key>
+      <string>Ваши просьбы, %1$ld сообщений</string>
+      <key>other</key>
+      <string>Ваши просьбы, %1$ld сообщения</string>
+    </dict>
+  </dict>
   <key>nowPanelBoardDroppedToggle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -176,6 +176,8 @@
   "commandPanelKnowledgeOpen": "打开知识",
   "commandPanelKnowledgeOpenWords": "概念, 发现, 图谱, 学到, 证据, 指引, 笔记",
   "commandPanelNowBoard": "打开任务看板",
+  "commandPanelNowBoardAsks": "显示你的请求",
+  "commandPanelNowBoardAsksWords": "看板, 消息, 请求",
   "commandPanelNowBoardBacklog": "显示待办列表",
   "commandPanelNowBoardBacklogWords": "看板, 计划",
   "commandPanelNowBoardDone": "显示已完成的任务",

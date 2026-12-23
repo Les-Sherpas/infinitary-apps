@@ -298,5 +298,6 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | worktree (never said) | 工作副本 | Never 工作樹. |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | 許可 | Pairs with the 允許 button; 正在等待許可 for Waiting for a yes, 結束全部許可 for End every yes. |
+| Your asks (the task board view of your messages that started work) | 你的請求 | |
 | your plan's allowance | 方案額度 | Avoids 配額 and 速率限制 (quota, rate limit). |
 | your project | 你的專案 / 你專案的 | Possessive kept wherever English has "your". |

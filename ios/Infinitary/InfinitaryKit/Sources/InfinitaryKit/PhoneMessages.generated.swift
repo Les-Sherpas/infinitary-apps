@@ -1471,6 +1471,8 @@ public enum PhoneMessages {
     public static func `commandPanelKnowledgeOpen`() -> String { PhoneWords.format("commandPanelKnowledgeOpen", []) }
     public static func `commandPanelKnowledgeOpenWords`() -> String { PhoneWords.format("commandPanelKnowledgeOpenWords", []) }
     public static func `commandPanelNowBoard`() -> String { PhoneWords.format("commandPanelNowBoard", []) }
+    public static func `commandPanelNowBoardAsks`() -> String { PhoneWords.format("commandPanelNowBoardAsks", []) }
+    public static func `commandPanelNowBoardAsksWords`() -> String { PhoneWords.format("commandPanelNowBoardAsksWords", []) }
     public static func `commandPanelNowBoardBacklog`() -> String { PhoneWords.format("commandPanelNowBoardBacklog", []) }
     public static func `commandPanelNowBoardBacklogWords`() -> String { PhoneWords.format("commandPanelNowBoardBacklogWords", []) }
     public static func `commandPanelNowBoardDone`() -> String { PhoneWords.format("commandPanelNowBoardDone", []) }
@@ -3095,9 +3097,14 @@ public enum PhoneMessages {
     public static func `nowPanelAllTags`() -> String { PhoneWords.format("nowPanelAllTags", []) }
     public static func `nowPanelBoardAllProjects`() -> String { PhoneWords.format("nowPanelBoardAllProjects", []) }
     public static func `nowPanelBoardAnotherTask`() -> String { PhoneWords.format("nowPanelBoardAnotherTask", []) }
+    public static func `nowPanelBoardAskDone`(`done`: String, `total`: String) -> String { PhoneWords.format("nowPanelBoardAskDone", [`done`, `total`]) }
+    public static func `nowPanelBoardAskFold`(`count`: Int) -> String { PhoneWords.format("nowPanelBoardAskFold", [`count`]) }
     public static func `nowPanelBoardAskQueue`(`key`: String) -> String { PhoneWords.format("nowPanelBoardAskQueue", [`key`]) }
     public static func `nowPanelBoardAskStart`(`key`: String) -> String { PhoneWords.format("nowPanelBoardAskStart", [`key`]) }
     public static func `nowPanelBoardAskStartAgain`(`key`: String) -> String { PhoneWords.format("nowPanelBoardAskStartAgain", [`key`]) }
+    public static func `nowPanelBoardAskedAt`(`when`: String) -> String { PhoneWords.format("nowPanelBoardAskedAt", [`when`]) }
+    public static func `nowPanelBoardAsksHint`(`enter`: String) -> String { PhoneWords.format("nowPanelBoardAsksHint", [`enter`]) }
+    public static func `nowPanelBoardAsksLabel`(`count`: Int) -> String { PhoneWords.format("nowPanelBoardAsksLabel", [`count`]) }
     public static func `nowPanelBoardBroughtCard`() -> String { PhoneWords.format("nowPanelBoardBroughtCard", []) }
     public static func `nowPanelBoardCancel`() -> String { PhoneWords.format("nowPanelBoardCancel", []) }
     public static func `nowPanelBoardCannotMove`() -> String { PhoneWords.format("nowPanelBoardCannotMove", []) }
@@ -3120,6 +3127,7 @@ public enum PhoneMessages {
     public static func `nowPanelBoardEarlierCapped`() -> String { PhoneWords.format("nowPanelBoardEarlierCapped", []) }
     public static func `nowPanelBoardEarlierReading`() -> String { PhoneWords.format("nowPanelBoardEarlierReading", []) }
     public static func `nowPanelBoardEarlierUnavailable`() -> String { PhoneWords.format("nowPanelBoardEarlierUnavailable", []) }
+    public static func `nowPanelBoardEmptyAsks`() -> String { PhoneWords.format("nowPanelBoardEmptyAsks", []) }
     public static func `nowPanelBoardEmptyBacklog`() -> String { PhoneWords.format("nowPanelBoardEmptyBacklog", []) }
     public static func `nowPanelBoardEmptyDropped`() -> String { PhoneWords.format("nowPanelBoardEmptyDropped", []) }
     public static func `nowPanelBoardEmptyEarlier`() -> String { PhoneWords.format("nowPanelBoardEmptyEarlier", []) }
@@ -3186,6 +3194,11 @@ public enum PhoneMessages {
     public static func `nowPanelBoardQueueLabel`() -> String { PhoneWords.format("nowPanelBoardQueueLabel", []) }
     public static func `nowPanelBoardRange`(`first`: String, `last`: String, `total`: String) -> String { PhoneWords.format("nowPanelBoardRange", [`first`, `last`, `total`]) }
     public static func `nowPanelBoardReadOnly`() -> String { PhoneWords.format("nowPanelBoardReadOnly", []) }
+    public static func `nowPanelBoardReleaseInApp`() -> String { PhoneWords.format("nowPanelBoardReleaseInApp", []) }
+    public static func `nowPanelBoardReleaseNone`() -> String { PhoneWords.format("nowPanelBoardReleaseNone", []) }
+    public static func `nowPanelBoardReleaseNotInApp`(`version`: String) -> String { PhoneWords.format("nowPanelBoardReleaseNotInApp", [`version`]) }
+    public static func `nowPanelBoardReleaseNotOn`(`names`: String) -> String { PhoneWords.format("nowPanelBoardReleaseNotOn", [`names`]) }
+    public static func `nowPanelBoardReleaseTag`(`tag`: String) -> String { PhoneWords.format("nowPanelBoardReleaseTag", [`tag`]) }
     public static func `nowPanelBoardShowAll`(`count`: Int) -> String { PhoneWords.format("nowPanelBoardShowAll", [`count`]) }
     public static func `nowPanelBoardStartLabel`() -> String { PhoneWords.format("nowPanelBoardStartLabel", []) }
     public static func `nowPanelBoardStartNowLabel`() -> String { PhoneWords.format("nowPanelBoardStartNowLabel", []) }
@@ -3197,6 +3210,7 @@ public enum PhoneMessages {
     public static func `nowPanelBoardTileVerdict`(`verdict`: String) -> String { PhoneWords.format("nowPanelBoardTileVerdict", [`verdict`]) }
     public static func `nowPanelBoardUnpinDetail`() -> String { PhoneWords.format("nowPanelBoardUnpinDetail", []) }
     public static func `nowPanelBoardUnqueueLabel`() -> String { PhoneWords.format("nowPanelBoardUnqueueLabel", []) }
+    public static func `nowPanelBoardViewAsks`() -> String { PhoneWords.format("nowPanelBoardViewAsks", []) }
     public static func `nowPanelBoardViewBacklog`() -> String { PhoneWords.format("nowPanelBoardViewBacklog", []) }
     public static func `nowPanelBoardViewBoard`() -> String { PhoneWords.format("nowPanelBoardViewBoard", []) }
     public static func `nowPanelBoardViewEarlier`() -> String { PhoneWords.format("nowPanelBoardViewEarlier", []) }
@@ -10272,6 +10286,8 @@ extension PhoneWords {
         "commandPanelKnowledgeOpen": [],
         "commandPanelKnowledgeOpenWords": [],
         "commandPanelNowBoard": [],
+        "commandPanelNowBoardAsks": [],
+        "commandPanelNowBoardAsksWords": [],
         "commandPanelNowBoardBacklog": [],
         "commandPanelNowBoardBacklogWords": [],
         "commandPanelNowBoardDone": [],
@@ -11896,9 +11912,14 @@ extension PhoneWords {
         "nowPanelAllTags": [],
         "nowPanelBoardAllProjects": [],
         "nowPanelBoardAnotherTask": [],
+        "nowPanelBoardAskDone": ["done", "total"],
+        "nowPanelBoardAskFold": ["count"],
         "nowPanelBoardAskQueue": ["key"],
         "nowPanelBoardAskStart": ["key"],
         "nowPanelBoardAskStartAgain": ["key"],
+        "nowPanelBoardAskedAt": ["when"],
+        "nowPanelBoardAsksHint": ["enter"],
+        "nowPanelBoardAsksLabel": ["count"],
         "nowPanelBoardBroughtCard": [],
         "nowPanelBoardCancel": [],
         "nowPanelBoardCannotMove": [],
@@ -11921,6 +11942,7 @@ extension PhoneWords {
         "nowPanelBoardEarlierCapped": [],
         "nowPanelBoardEarlierReading": [],
         "nowPanelBoardEarlierUnavailable": [],
+        "nowPanelBoardEmptyAsks": [],
         "nowPanelBoardEmptyBacklog": [],
         "nowPanelBoardEmptyDropped": [],
         "nowPanelBoardEmptyEarlier": [],
@@ -11987,6 +12009,11 @@ extension PhoneWords {
         "nowPanelBoardQueueLabel": [],
         "nowPanelBoardRange": ["first", "last", "total"],
         "nowPanelBoardReadOnly": [],
+        "nowPanelBoardReleaseInApp": [],
+        "nowPanelBoardReleaseNone": [],
+        "nowPanelBoardReleaseNotInApp": ["version"],
+        "nowPanelBoardReleaseNotOn": ["names"],
+        "nowPanelBoardReleaseTag": ["tag"],
         "nowPanelBoardShowAll": ["count"],
         "nowPanelBoardStartLabel": [],
         "nowPanelBoardStartNowLabel": [],
@@ -11998,6 +12025,7 @@ extension PhoneWords {
         "nowPanelBoardTileVerdict": ["verdict"],
         "nowPanelBoardUnpinDetail": [],
         "nowPanelBoardUnqueueLabel": [],
+        "nowPanelBoardViewAsks": [],
         "nowPanelBoardViewBacklog": [],
         "nowPanelBoardViewBoard": [],
         "nowPanelBoardViewEarlier": [],
@@ -17722,6 +17750,8 @@ extension PhoneWords {
         "knowledgePanelSourceCount": "count",
         "localYesCliEnded": "count",
         "modelWhyUnplaced": "count",
+        "nowPanelBoardAskFold": "count",
+        "nowPanelBoardAsksLabel": "count",
         "nowPanelBoardDroppedToggle": "count",
         "nowPanelBoardListLabel": "count",
         "nowPanelBoardNewCount": "count",

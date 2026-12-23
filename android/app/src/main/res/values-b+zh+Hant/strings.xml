@@ -1621,6 +1621,8 @@
     <string name="commandPanelKnowledgeOpen">開啟知識</string>
     <string name="commandPanelKnowledgeOpenWords">概念, 發現, 圖譜, 學到, 證據, 指引, 筆記</string>
     <string name="commandPanelNowBoard">開啟任務看板</string>
+    <string name="commandPanelNowBoardAsks">顯示你的請求</string>
+    <string name="commandPanelNowBoardAsksWords">看板, 訊息, 請求</string>
     <string name="commandPanelNowBoardBacklog">顯示待辦清單</string>
     <string name="commandPanelNowBoardBacklogWords">看板, 計畫</string>
     <string name="commandPanelNowBoardDone">顯示已完成的任務</string>
@@ -3327,9 +3329,18 @@
     <string name="nowPanelAllTags">所有標籤</string>
     <string name="nowPanelBoardAllProjects">所有專案</string>
     <string name="nowPanelBoardAnotherTask">另一項任務</string>
+    <string name="nowPanelBoardAskDone">已完成 %1$s/%2$s</string>
+    <plurals name="nowPanelBoardAskFold">
+        <item quantity="other">%1$s 項已完成</item>
+    </plurals>
     <string name="nowPanelBoardAskQueue">要自動開始嗎？%1$s 可能會立即開始，並使用你的方案額度。</string>
     <string name="nowPanelBoardAskStart">現在開始 %1$s 嗎？這會使用你的方案額度；它等待的項目會先重新確認。</string>
     <string name="nowPanelBoardAskStartAgain">再次開始 %1$s 嗎？船員會在同一段對話中繼續，並使用你的方案額度。</string>
+    <string name="nowPanelBoardAskedAt">你的請求 · %1$s</string>
+    <string name="nowPanelBoardAsksHint">方向鍵移動 · %1$s 開啟</string>
+    <plurals name="nowPanelBoardAsksLabel">
+        <item quantity="other">你的請求，%1$s 則訊息</item>
+    </plurals>
     <string name="nowPanelBoardBroughtCard">已把它的合併卡片帶到前面。只有卡片自己的按鈕能合併。</string>
     <string name="nowPanelBoardCancel">取消</string>
     <string name="nowPanelBoardCannotMove">這個看板無法把任務移到這裡。</string>
@@ -3354,6 +3365,7 @@
     <string name="nowPanelBoardEarlierCapped">搜尋只會顯示最新的相符項目。多輸入一些編號或標題來縮小範圍。</string>
     <string name="nowPanelBoardEarlierReading">正在尋找較早的任務…</string>
     <string name="nowPanelBoardEarlierUnavailable">目前無法取得較早的結果。「已完成 · 7 天」仍會列出本週的任務。</string>
+    <string name="nowPanelBoardEmptyAsks">你的訊息在看板上都沒有工作</string>
     <string name="nowPanelBoardEmptyBacklog">待辦清單是空的</string>
     <string name="nowPanelBoardEmptyDropped">本週沒有放棄的任務</string>
     <string name="nowPanelBoardEmptyEarlier">沒有相符的較早任務</string>
@@ -3426,6 +3438,11 @@
     <string name="nowPanelBoardQueueLabel">排入佇列</string>
     <string name="nowPanelBoardRange">第 %1$s–%2$s 項，共 %3$s 項</string>
     <string name="nowPanelBoardReadOnly">唯讀</string>
+    <string name="nowPanelBoardReleaseInApp">已在你的 App 中</string>
+    <string name="nowPanelBoardReleaseNone">尚未進入任何版本</string>
+    <string name="nowPanelBoardReleaseNotInApp">尚未在你的 App 中 · 你執行的是 %1$s</string>
+    <string name="nowPanelBoardReleaseNotOn">已在你的 App 中 · %1$s 上還沒有</string>
+    <string name="nowPanelBoardReleaseTag">包含於 %1$s</string>
     <plurals name="nowPanelBoardShowAll">
         <item quantity="other">顯示全部 %1$s 項</item>
     </plurals>
@@ -3439,6 +3456,7 @@
     <string name="nowPanelBoardTileVerdict">大副：%1$s</string>
     <string name="nowPanelBoardUnpinDetail">在任務中重新依狀態列出 · 立即生效</string>
     <string name="nowPanelBoardUnqueueLabel">移回待辦清單</string>
+    <string name="nowPanelBoardViewAsks">你的請求</string>
     <string name="nowPanelBoardViewBacklog">待辦清單</string>
     <string name="nowPanelBoardViewBoard">看板</string>
     <string name="nowPanelBoardViewEarlier">較早的相符項目</string>

@@ -278,5 +278,6 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | worktree (avoided) | cópia de trabalho | |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | yes (a person's yes at a computer before another device drives it) | permissão | Pairs with the Permitir button; "Encerrar todas as permissões" for End every yes. |
+| Your asks (the task board view of your messages that started work) | Seus pedidos | |
 | your plan's allowance | a franquia do seu plano | "franquia" is the everyday Brazilian word for what a plan allows; avoids "cota" and "limite de uso". |
 | your project | seu projeto | |

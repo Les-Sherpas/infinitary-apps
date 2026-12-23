@@ -1390,6 +1390,8 @@
 "commandPanelKnowledgeOpen" = "ナレッジを開く";
 "commandPanelKnowledgeOpenWords" = "概念, 知見, グラフ, 学んだこと, 根拠, 方針, ノート";
 "commandPanelNowBoard" = "タスクボードを開く";
+"commandPanelNowBoardAsks" = "あなたの依頼を表示";
+"commandPanelNowBoardAsksWords" = "カンバン, ボード, メッセージ, 依頼";
 "commandPanelNowBoardBacklog" = "バックログを表示";
 "commandPanelNowBoardBacklogWords" = "カンバン, ボード, 予定";
 "commandPanelNowBoardDone" = "完了したタスクを表示";
@@ -2973,9 +2975,12 @@
 "nowPanelAllTags" = "すべてのタグ";
 "nowPanelBoardAllProjects" = "すべてのプロジェクト";
 "nowPanelBoardAnotherTask" = "別のタスク";
+"nowPanelBoardAskDone" = "%2$@ 件中 %1$@ 件完了";
 "nowPanelBoardAskQueue" = "自動で開始しますか？%1$@ はすぐに始まる場合があり、プランの利用枠を消費します。";
 "nowPanelBoardAskStart" = "%1$@ を今すぐ開始しますか？プランの利用枠を消費します。待っている対象は先に改めて確認されます。";
 "nowPanelBoardAskStartAgain" = "%1$@ を再び開始しますか？担当の乗組員が同じ会話で続け、プランの利用枠を消費します。";
+"nowPanelBoardAskedAt" = "依頼 · %1$@";
+"nowPanelBoardAsksHint" = "矢印キーで移動 · %1$@ で開く";
 "nowPanelBoardBroughtCard" = "マージカードを前面に表示しました。マージするのはカード自身のボタンだけです。";
 "nowPanelBoardCancel" = "キャンセル";
 "nowPanelBoardCannotMove" = "このボードでは、ここにタスクを移動できません。";
@@ -2997,6 +3002,7 @@
 "nowPanelBoardEarlierCapped" = "検索は最新の一致で止まります。キーやタイトルをもっと入力して絞り込んでください。";
 "nowPanelBoardEarlierReading" = "以前のタスクを探しています…";
 "nowPanelBoardEarlierUnavailable" = "以前の結果は現在利用できません。「完了 · 7日」には今週の分が引き続き表示されます。";
+"nowPanelBoardEmptyAsks" = "ボードに作業があるメッセージはありません";
 "nowPanelBoardEmptyBacklog" = "バックログは空です";
 "nowPanelBoardEmptyDropped" = "今週取りやめたものはありません";
 "nowPanelBoardEmptyEarlier" = "一致する以前のタスクはありません";
@@ -3060,6 +3066,11 @@
 "nowPanelBoardQueueLabel" = "待機させる";
 "nowPanelBoardRange" = "%3$@件中%1$@–%2$@";
 "nowPanelBoardReadOnly" = "読み取り専用";
+"nowPanelBoardReleaseInApp" = "アプリに反映済み";
+"nowPanelBoardReleaseNone" = "まだどのリリースにもありません";
+"nowPanelBoardReleaseNotInApp" = "まだアプリに未反映 · 現在 %1$@";
+"nowPanelBoardReleaseNotOn" = "アプリに反映済み · %1$@ はまだ";
+"nowPanelBoardReleaseTag" = "%1$@ に収録";
 "nowPanelBoardStartLabel" = "開始";
 "nowPanelBoardStartNowLabel" = "今すぐ開始";
 "nowPanelBoardStartedBacklogText" = "現在のターンは止まり、作業は残ります。あなたの「開始」を待ちます。";
@@ -3070,6 +3081,7 @@
 "nowPanelBoardTileVerdict" = "一等航海士：%1$@";
 "nowPanelBoardUnpinDetail" = "タスクで再び状態ごとに表示 · すぐに反映";
 "nowPanelBoardUnqueueLabel" = "バックログに戻す";
+"nowPanelBoardViewAsks" = "あなたの依頼";
 "nowPanelBoardViewBacklog" = "バックログ";
 "nowPanelBoardViewBoard" = "ボード";
 "nowPanelBoardViewEarlier" = "以前の該当タスク";

@@ -1464,6 +1464,8 @@
   {"said":{"m":"commandPanelKnowledgeOpen"},"words":"Open Knowledge"},
   {"said":{"m":"commandPanelKnowledgeOpenWords"},"words":"concepts, findings, graph, learned, evidence, directions, notes"},
   {"said":{"m":"commandPanelNowBoard"},"words":"Open task board"},
+  {"said":{"m":"commandPanelNowBoardAsks"},"words":"Show your asks"},
+  {"said":{"m":"commandPanelNowBoardAsksWords"},"words":"kanban, board, messages, requests, asked"},
   {"said":{"m":"commandPanelNowBoardBacklog"},"words":"Show the backlog"},
   {"said":{"m":"commandPanelNowBoardBacklogWords"},"words":"kanban, board, planned"},
   {"said":{"m":"commandPanelNowBoardDone"},"words":"Show done tasks"},
