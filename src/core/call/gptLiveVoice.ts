@@ -108,9 +108,7 @@ export async function openGptLiveVoice(input: {
   const { socket, events, carry } = input;
   const format = { type: "audio/pcm", rate: 24_000 };
   const { typed } = input.setup;
-  const marking = carry
-    ? cardInstructions(input.setup.marking, carry.card, false, carry.cards)
-    : input.setup.marking;
+  const marking = carry ? cardInstructions(input.setup.marking, carry.card) : input.setup.marking;
   const typedMessage = (text: string) => ({
     type: "message",
     role: "user",
@@ -318,13 +316,15 @@ export async function openGptLiveVoice(input: {
       if (audio.length > 0)
         send({ type: "session.input_audio.append", audio: audio.toString("base64") });
     },
-    setCard(note, cards) {
+    // GPT-Live calls no tool, so it never presses a handle: the cards list
+    // a moving call gives (`setCard`'s second argument) is never sent to it.
+    setCard(note) {
       // Every call starts with no card, and a note saying so talks over the
       // words the session opened with.
       const first = opening();
-      if (note === card && cards === undefined) return;
+      if (note === card) return;
       card = note;
-      append("thinking", null, silentCardNote(note, first, cards));
+      append("thinking", null, silentCardNote(note, first));
     },
     sendResult(id, result, speak) {
       results.push({ id, result, speak, until: Date.now() + ANSWER_MS });
