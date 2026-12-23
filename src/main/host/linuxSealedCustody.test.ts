@@ -1,18 +1,22 @@
 import { generateKeyPairSync, randomBytes, randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { asAView } from "@core/askedFromAView";
 import { ProtectedAuthority } from "@core/secrets/authority";
 import { type CustodySlot, RootKeys, type SecretCustody, sha256 } from "@core/secrets/custody";
+import { LINUX_SEALED_SECRETS } from "@core/secrets/fromAWindow";
 import { ProtectedSecrets } from "@core/secrets/protected";
 import { recoverSeal } from "@core/secrets/recoverSeal";
 import { copiedRoot, openSecretHome } from "@core/secrets/recoveryHome";
+import { stageRecovery } from "@core/secrets/recoveryStage";
 import { SecretsSettings } from "@core/secrets/settings";
 import { SecretVault } from "@core/secrets/vault";
 import { describe, expect, it } from "vitest";
 import { disposableCustody, standInKeyring } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import type { Credentials } from "./linuxCredentials";
+import type { Credentials, TpmProbe } from "./linuxCredentials";
 import { linuxSealedCustody, readCredential } from "./linuxSealedCustody";
+import { createLinuxSecretCustody } from "./linuxSecretCustody";
 
 const slots: CustodySlot[] = ["root", "authority-head", "post-quantum", "forge-sign-ins"];
 const password = "disposable-login-password";
@@ -53,7 +57,7 @@ function fixture() {
       return Buffer.from(bytes);
     },
   };
-  const start = (screen = false, credentials = service, store = name) =>
+  const start = (screen = false, credentials: TpmProbe = service, store = name) =>
     linuxSealedCustody({
       home,
       keyring,
@@ -76,6 +80,7 @@ function fixture() {
         state: seal.state,
         recover: (typed) => recoverSeal(dir, seal, typed),
       },
+      controller: (device) => device === "office-laptop",
       keyringPassword: keyring.keyringPassword,
       homeName: () => "Build server",
       raise: () => {},
@@ -194,6 +199,175 @@ describe("a selected Linux credential", () => {
         }
       }
     }
+  });
+
+  // Recovery keeps a root, not the head that happened to be current when the move began.
+  it("retires a recovered keyring head even after the sealed head advanced", async () => {
+    const { dir, ring, start, keyring } = fixture();
+    const stage = await stageRecovery(dir, undefined, { entries: [], recovered: [] }, Date.now());
+    try {
+      expect(await stage.commit(keyring, { kind: "absent" })).toBe("committed");
+    } finally {
+      await stage.dispose();
+    }
+    const envelope = ring.slots.get("root");
+    if (!envelope) throw new Error("Missing recovered root");
+    const write = keyring.write;
+    keyring.write = async () => "locked";
+    const custody = start();
+    expect((await custody.read("root")).kind).toBe("value");
+    ring.state = "locked";
+    keyring.write = write;
+    const { owner, vault } = await open(dir, custody);
+    await vault.put("calendar", "Calendar", Buffer.from(value));
+    expect(
+      await owner.save(
+        owner.proposal({ rules: [], devices: [], alwaysAllowed: ["calendar"] }).authority,
+      ),
+    ).toBe("stored");
+    expect(ring.slots.get("root")).toEqual(envelope);
+    ring.state = "open";
+    const reopened = await open(dir, start());
+    expect(reopened.owner.authority.alwaysAllowed).toEqual(["calendar"]);
+    const { root, generation } = JSON.parse(envelope.toString("utf8"));
+    expect(JSON.parse(ring.slots.get("root")?.toString("utf8") ?? "null")).toEqual({
+      format: "infinitary-secrets-copy/1",
+      root,
+      generation,
+    });
+  });
+
+  // A computer with no Secret Service can start with a seal alone, including
+  // when the native adapter cannot load the client library at all.
+  it("reopens with the TPM alone when libsecret is missing", async () => {
+    const { home, dir, service } = fixture();
+    const start = () =>
+      linuxSealedCustody({
+        home,
+        name,
+        standby: false,
+        screen: async () => false,
+        keyring: createLinuxSecretCustody(undefined, { store: name }),
+        probe: async () => service,
+      });
+    const { vault } = await open(dir, start(), true);
+    await vault.put("calendar", "Calendar", Buffer.from(value));
+    expect((await (await open(dir, start())).vault.open("calendar"))?.value.toString()).toBe(value);
+  });
+
+  // A probe result is not evidence of a locked store or a broken seal.
+  it("does not ask to unlock a missing store on a TPM access or library refusal", async () => {
+    for (const reason of ["access", "libraries"] as const) {
+      const { ring, start, settings } = fixture();
+      ring.lacks = "no-store";
+      const closed = settings(start(false, reason));
+      expect((await closed.windowStatus()).restartLock).toBeUndefined();
+      expect(await closed.view()).toMatchObject({ setup: "no-store", seal: reason });
+    }
+  });
+
+  // The approved no-copy path needs a fresh local choice, even when the
+  // keyring originally had a copy but it no longer supplies a usable root.
+  it.each(["removed", "malformed", "unavailable"])(
+    "offers a confirmed fresh start when the root copy is %s",
+    async (problem) => {
+      const { dir, ring, start, blobs, settings, prompt } = fixture();
+      await open(dir, start(true), true);
+      expect((await start().read("root")).kind).toBe("value");
+      blobs.clear();
+      if (problem === "removed") ring.slots.delete("root");
+      if (problem === "malformed") ring.slots.set("root", Buffer.from('{"format":'));
+      if (problem === "unavailable") ring.state = "unavailable";
+      const home = settings(start());
+      expect((await home.windowStatus()).restartLock).toMatchObject({
+        seal: "no-copy",
+        takesPassword: false,
+      });
+      expect(await home.view()).toMatchObject({ availability: "unavailable", seal: "no-copy" });
+      expect(
+        (
+          await asAView(() => home.action({ kind: "start-over" }), {
+            view: "office-laptop",
+            changes: [LINUX_SEALED_SECRETS],
+          })
+        ).availability,
+      ).toBe("unavailable");
+      expect(blobs.size).toBe(0);
+      expect((await home.action({ kind: "start-over" })).availability).toBe("available");
+      expect((await settings(start()).view()).availability).toBe("available");
+      expect(prompt.sent).toHaveLength(0);
+    },
+  );
+
+  // On a legacy home the root stays readable if just the separate head
+  // failed. A fresh confirmation cannot replace a seal that opened meanwhile.
+  it("keeps the original home when a failed head opens during Start over", async () => {
+    const { dir, ring, blobs, start } = fixture();
+    const { vault } = await open(dir, start(true), true);
+    await vault.put("calendar", "Calendar", Buffer.from(value));
+    const custody = start();
+    expect((await custody.read("root")).kind).toBe("value");
+    const head = [...blobs].find(([slot]) => slot.includes("-authority-head/"));
+    if (!head) throw new Error("Missing sealed head");
+    ring.slots.delete("root");
+    blobs.delete(head[0]);
+    const owner = await ProtectedSecrets.open({
+      dir,
+      custody,
+      environment: () => ({}),
+      authentication: {
+        available: async () => true,
+        confirm: async () => {
+          blobs.set(...head);
+          return true;
+        },
+      },
+    });
+    expect(custody.seal?.state()).toBe("no-copy");
+    expect(await owner.startOver(async () => () => {})).toBe("unavailable");
+    expect((await (await open(dir, start())).vault.open("calendar"))?.value.toString()).toBe(value);
+  });
+
+  // Only a controller that understands the recovery warning can send the
+  // explicit confirmation. Neither an older window nor ordinary Unlock may.
+  it("limits seal recovery to a current controlling window", async () => {
+    const { dir, ring, start, settings, blobs, prompt } = fixture();
+    await open(dir, start(true), true);
+    expect((await start().read("root")).kind).toBe("value");
+    blobs.clear();
+    ring.state = "locked";
+    const closed = settings(start());
+    const recover = {
+      kind: "unlock",
+      password: { value: password, create: false, recover: true },
+    } as const;
+    for (const view of ["office-laptop", "work-computer"]) {
+      for (const changes of [[], [LINUX_SEALED_SECRETS]]) {
+        await asAView(
+          async () => {
+            const allowed = view === "office-laptop" && changes.length > 0;
+            const lock = (await closed.windowStatus()).restartLock;
+            expect(lock?.takesPassword).toBe(allowed);
+            expect(lock?.seal).toBe(allowed ? "recover" : undefined);
+            expect((await closed.view()).seal).toBe(allowed ? "recover" : undefined);
+            const plain = await closed.action({
+              kind: "unlock",
+              password: { value: password, create: false },
+            });
+            expect(plain.availability).toBe("unavailable");
+            if (!allowed) expect((await closed.action(recover)).availability).toBe("unavailable");
+            expect(prompt.sent).toHaveLength(0);
+          },
+          { view, changes },
+        );
+      }
+    }
+    const restored = await asAView(() => closed.action(recover), {
+      view: "office-laptop",
+      changes: [LINUX_SEALED_SECRETS],
+    });
+    expect(restored.availability).toBe("available");
+    expect(prompt.sent).toHaveLength(1);
   });
 
   // A crash after publication must not require an open keyring for the next boot.

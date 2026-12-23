@@ -66,19 +66,24 @@ export function keyringCopy(bytes: Buffer): Buffer | undefined {
 }
 
 /** A crash after selecting the seal can leave the original item in the keyring. */
-export function copiedRoot(base: string, bytes: Buffer): { dir: string; root: Buffer } | undefined {
+export function readKeyringCopy(bytes: Buffer): z.infer<typeof copySchema> | undefined {
   const original = keyringCopy(bytes);
   try {
-    const copy = copySchema.parse(JSON.parse((original ?? bytes).toString("utf8")));
-    return {
-      dir: copy.generation ? join(base, "recovered", copy.generation) : base,
-      root: Buffer.from(copy.root, "base64"),
-    };
+    return copySchema.parse(JSON.parse((original ?? bytes).toString("utf8")));
   } catch {
     return undefined;
   } finally {
     original?.fill(0);
   }
+}
+
+export function copiedRoot(base: string, bytes: Buffer): { dir: string; root: Buffer } | undefined {
+  const copy = readKeyringCopy(bytes);
+  if (!copy) return undefined;
+  return {
+    dir: copy.generation ? join(base, "recovered", copy.generation) : base,
+    root: Buffer.from(copy.root, "base64"),
+  };
 }
 
 function identity(found: Layout): string {

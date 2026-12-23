@@ -22,7 +22,7 @@ import {
   syncDirectory,
   writePrivateFile,
 } from "@core/secrets/custody";
-import { keyringCopy } from "@core/secrets/recoveryHome";
+import { keyringCopy, readKeyringCopy } from "@core/secrets/recoveryHome";
 import { type Credentials, probeCredentials, type TpmProbe } from "./linuxCredentials";
 import type { LinuxSecretCustody } from "./linuxSecretCustody";
 
@@ -181,6 +181,18 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
     }
   }
 
+  async function hasCopy(): Promise<boolean> {
+    if (await present(alone)) return false;
+    const ring = await keyring.read("root");
+    // A locked match is exactly the copy the password can open.
+    if (ring.kind !== "value") return ring.kind === "locked";
+    try {
+      return !!readKeyringCopy(ring.bytes);
+    } finally {
+      ring.bytes.fill(0);
+    }
+  }
+
   async function retire(service: Credentials): Promise<void> {
     if (!(await present(retiring))) return;
     const ring = await keyring.read("root");
@@ -191,13 +203,16 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
       try {
         if (!standby) {
           const copy = keyringCopy(root.bytes);
+          const original = keyringCopy(ring.bytes);
           try {
             if (!copy) return;
             if (!copy.equals(ring.bytes)) {
-              if (!root.bytes.equals(ring.bytes)) return;
+              // The sealed head can advance while retirement waits for unlock.
+              if (!original?.equals(copy)) return;
               await storeCopy(root.bytes);
             }
           } finally {
+            original?.fill(0);
             copy?.fill(0);
           }
         }
@@ -284,13 +299,11 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
     if (result.kind === "unavailable") {
       state = "unavailable";
       if (digest && service && !standby && (slot === "root" || slot === "authority-head")) {
-        if (await present(alone)) {
-          state = "no-copy";
-          if (slot === "root") return { ...CLOSED, sealOnlyDigest: digest };
-        } else {
-          // Do not retarget an outstanding password request at a different seal.
-          failure ??= { slot, digest };
-          if (failure.slot === slot && failure.digest === digest) state = "recover";
+        // Do not retarget an outstanding password request at a different seal.
+        failure ??= { slot, digest };
+        if (failure.slot === slot && failure.digest === digest) {
+          state = (await hasCopy()) ? "recover" : "no-copy";
+          if (slot === "root" && state === "no-copy") return { ...CLOSED, sealOnlyDigest: digest };
         }
       }
     } else if (failure?.slot === slot && result.kind === "value") {
@@ -298,6 +311,13 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
       state = service?.kind;
     }
     return result;
+  }
+
+  async function stillFailed(service: Credentials): Promise<boolean> {
+    if (!failure) return false;
+    const { result, digest } = await inspectCredential(active, name(failure.slot), service);
+    if (result.kind === "value") result.bytes.fill(0);
+    return result.kind === "unavailable" && digest === failure.digest;
   }
 
   async function replace(
@@ -309,7 +329,15 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
     const staging = await mkdtemp(join(parent, "write-"));
     try {
       await verified(staging, name(slot), bytes, service);
-      if (!standby && slot === "root" && !(await present(alone))) {
+      const fresh = !standby && slot === "root" && state === "no-copy";
+      if (fresh) {
+        // The root witness alone cannot detect a change to a separate failed head.
+        if ((await hasCopy()) || !(await stillFailed(service))) return "unavailable";
+        if (!(await present(alone))) {
+          await rm(retiring, { force: true });
+          await writePrivateFile(alone, "");
+        }
+      } else if (!standby && slot === "root" && !(await present(alone))) {
         // A recovered home stores its changing head inside root. Ordinary
         // head advances must never need to open the locked keyring again.
         const previous = recovery ? undefined : await readCredential(active, name(slot), service);
@@ -326,6 +354,10 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
       }
       await rename(join(staging, name(slot)), join(active, name(slot)));
       await syncDirectory(active);
+      if (fresh) {
+        failure = undefined;
+        state = service.kind;
+      }
       return "stored";
     } finally {
       await rm(staging, { recursive: true, force: true });
@@ -336,20 +368,9 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
     password: Buffer,
     stage: Parameters<NonNullable<SecretCustody["seal"]>["recover"]>[1],
   ): Promise<SealRecovery> {
-    const expected = failure;
     const service = await credentials();
-    if (!expected || !service || state !== "recover" || !keyring.keyringPassword.confirmRoot)
-      return "changed";
-    const current = async () => {
-      const { result: check, digest } = await inspectCredential(
-        active,
-        name(expected.slot),
-        service,
-      );
-      if (check.kind === "value") check.bytes.fill(0);
-      return check.kind === "unavailable" && digest === expected.digest;
-    };
-    if (!password.length || password.includes(0) || !(await current())) return "changed";
+    if (!service || state !== "recover" || !keyring.keyringPassword.confirmRoot) return "changed";
+    if (!password.length || password.includes(0) || !(await stillFailed(service))) return "changed";
     const confirmation = await keyring.keyringPassword.confirmRoot(password);
     if (confirmation !== "unlocked") return confirmation;
     const copy = await keyring.read("root");
@@ -362,7 +383,7 @@ export function linuxSealedCustody(options: Choices): SecretCustody {
         read: async (slot) =>
           attempted ? readCredential(active, name(slot), service) : keyring.read(slot),
         write: async (slot, bytes) => {
-          if (attempted || slot !== "root" || !(await current())) return "unavailable";
+          if (attempted || slot !== "root" || !(await stillFailed(service))) return "unavailable";
           attempted = true;
           return replace(slot, bytes, service, true);
         },

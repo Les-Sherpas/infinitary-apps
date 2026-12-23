@@ -72,7 +72,6 @@ import {
   acceptsWindowAction,
   askingWindow,
   fromAnotherWindow,
-  LINUX_SEALED_SECRETS,
   PAIRED_SECRET_COPY,
   type SecretChangeElsewhere,
   SIGNED_SECRET_REMOVALS,
@@ -81,7 +80,7 @@ import {
 } from "./fromAWindow";
 import { type HistoryItem, lastUseOf } from "./journal";
 import { allowedKept, withoutKept } from "./keptDecisions";
-import { keyringPasswordHere, sealReading, unlockStorage } from "./keyringFromAWindow";
+import { failedSeal, keyringPasswordHere, sealReading, unlockStorage } from "./keyringFromAWindow";
 import type { ProtectedSecrets, ProtectedSecretsOptions, RecoveryRestore } from "./protected";
 import { receiptView } from "./receiptView";
 import { runsFromPrivateCopy } from "./recipient";
@@ -465,7 +464,7 @@ export class SecretsSettings {
       if (this.lockedStart === undefined) {
         this.lockedStart =
           (this.options.keyringPassword && opened.protected.availability === "locked") ||
-          (opened.protected.availability === "unavailable" && !!this.options.seal?.state())
+          (opened.protected.availability === "unavailable" && failedSeal(this.options))
             ? randomUUID()
             : null;
       } else if (this.lockedStart && opened.protected.availability === "available") {
@@ -576,12 +575,10 @@ export class SecretsSettings {
       ? secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) })
       : false;
     if (this.lockedStart && (availability === "locked" || availability === "unavailable")) {
-      const { keyringPassword, homeName } = this.options;
+      const { homeName } = this.options;
       const seal = await sealReading(this.options);
       const takesPassword =
-        seal === "recover" ||
-        ((!seal || seal === "access" || seal === "libraries") &&
-          (await keyringPasswordHere(keyringPassword, availability, undefined)));
+        seal === "recover" || (await keyringPasswordHere(this.options, availability, undefined));
       // Another window may have opened Secrets during the bus read.
       if (this.lockedStart) {
         const computer = homeName?.() ?? HOME.the;
@@ -711,9 +708,8 @@ export class SecretsSettings {
       ...(noPassword ? { noPassword: true as const } : {}),
       ...(setup ? { setup } : {}),
       ...(owner.protected.needsRestart() ? { restart: true as const } : {}),
-      ...(seal && (!fromAnotherWindow() || askingViewLists(LINUX_SEALED_SECRETS)) ? { seal } : {}),
-      ...((!seal || seal === "libraries" || seal === "access") &&
-      (await keyringPasswordHere(this.options.keyringPassword, availability, setup))
+      ...(seal ? { seal } : {}),
+      ...((await keyringPasswordHere(this.options, availability, setup))
         ? { keyringPassword: true }
         : {}),
     };

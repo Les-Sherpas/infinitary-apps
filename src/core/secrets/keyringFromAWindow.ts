@@ -19,14 +19,16 @@ import type { SecretsSettingsOptions } from "./settings";
  * read from the bus.
  */
 export async function keyringPasswordHere(
-  keyring: KeyringPassword | undefined,
+  host: SecretsSettingsOptions,
   availability: SecretsView["availability"],
   setup: SecretsView["setup"],
 ): Promise<boolean> {
+  // A window that cannot see a seal must not get a plain Unlock instead.
+  if (sealed(host)) return false;
   const needed =
     setup === "no-keyring" ||
     (setup === undefined && (availability === "locked" || availability === "unavailable"));
-  return needed && (await keyring?.offered()) === true;
+  return needed && (await host.keyringPassword?.offered()) === true;
 }
 
 /**
@@ -72,12 +74,22 @@ export async function openWithKeyringPassword(
   }
 }
 
+function sealed(host: SecretsSettingsOptions): boolean {
+  const seal = host.seal?.state();
+  return !!seal && seal !== "access" && seal !== "libraries";
+}
+
+export function failedSeal(host: SecretsSettingsOptions): boolean {
+  const seal = host.seal?.state();
+  return seal === "recover" || seal === "no-copy" || seal === "unavailable";
+}
+
 export async function sealReading(host: SecretsSettingsOptions): Promise<SecretsView["seal"]> {
   const seal = host.seal?.state();
-  if (seal !== "recover") return seal;
   const remote = askingView();
-  if (remote && (!host.controller?.(remote) || !askingViewLists(LINUX_SEALED_SECRETS)))
-    return "unavailable";
+  if (seal && remote && (!host.controller?.(remote) || !askingViewLists(LINUX_SEALED_SECRETS)))
+    return undefined;
+  if (seal !== "recover") return seal;
   return (await host.keyringPassword?.offered()) ? seal : "unavailable";
 }
 
@@ -89,9 +101,7 @@ export async function unlockStorage(
   asked: { remote: string | undefined; there: string },
   onlyThere: () => string,
 ): Promise<string | null> {
-  const seal = host.seal?.state();
-  if (password?.recover || (seal && seal !== "access" && seal !== "libraries"))
-    return SECRETS_KEYRING_WORDS.changed(asked.there);
+  if (password?.recover || sealed(host)) return SECRETS_KEYRING_WORDS.changed(asked.there);
   if (password) return openWithKeyringPassword(host.keyringPassword, password, asked.there);
   const lacking = await owner.setup();
   const refused = await unlockWithoutPrompt(host, { ...asked, lacking }, onlyThere);

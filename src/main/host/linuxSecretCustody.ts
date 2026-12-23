@@ -202,8 +202,9 @@ export function createLinuxSecretCustody(
       }
     },
     async setup() {
+      if (!api) return "no-store";
       try {
-        return await api?.setup();
+        return await api.setup();
       } catch {
         return undefined;
       }
