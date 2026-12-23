@@ -621,6 +621,21 @@ export class InboxStore {
   }
 
   /**
+   * The wakes about `ref` named `once` or `once` and a repeat (`once:again:N`),
+   * with when each went, oldest first: what an owner's repeated wake reads
+   * to count the wakes it sent and time the next (`firstmateRepeat`).
+   */
+  wokenTimes(ref: string, once: string): { once: string; at: number }[] {
+    const rows = this.db
+      .prepare(
+        // i18n-exempt: SQL, never shown to a person
+        "SELECT once_key, at FROM inbox_once WHERE ref = ? AND (once_key = ? OR substr(once_key, 1, length(?)) = ?) ORDER BY at, once_key",
+      )
+      .all(ref, once, `${once}:again:`, `${once}:again:`) as { once_key: string; at: number }[];
+    return rows.map((row) => ({ once: row.once_key, at: row.at }));
+  }
+
+  /**
    * Move rows to another lane, resetting their ladder: the supervision
    * fallback (design B) - a broken supervision session's pending wakes
    * become ordinary firstmate ops with one UPDATE, today's behavior, never

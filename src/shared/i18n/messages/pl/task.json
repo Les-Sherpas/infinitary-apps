@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "zatrzymana po 30 minutach nieużywania",
   "taskBrowserStoppedQuit": "zatrzymana przy zamknięciu Infinitary",
   "taskBrowserStoppedTaskClosed": "zatrzymana przy zamknięciu zadania",
+  "taskCaptainPartActivity": "Twój pierwszy oficer zadał ci pytanie tego zadania na karcie: tylko ty możesz na nie odpowiedzieć.",
   "taskChecksAllowedToFail": "mogą się nie powieść",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -192,6 +193,7 @@
   "taskMoveCrashHeld": "Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury, więc o dalszym ciągu decyduje twój pierwszy oficer.",
   "taskMoveWithFirstmate": "Jest u twojego pierwszego oficera.",
   "taskNextMoveCrewStopped": "Członek załogi zatrzymał je {ago} temu i przeniósł do backlogu: {why}. Czeka na: {until}, a do recenzji nic nie wróci, dopóki się nie uruchomi.",
+  "taskNextMoveFirstmateSilent": "Twój pierwszy oficer został powiadomiony dwa razy i nie odpowiedział.",
   "taskNextMoveReviewStopped": "Recenzja {review} zatrzymała je {ago} temu i przeniosła do backlogu: {why}. Czeka na: {until}, a do recenzji nic nie wróci, dopóki się nie uruchomi.",
   "taskNoteReworkHeld": "Wstrzymano pokazanie ci karty scalenia „{title}”, dopóki nie zakończą się kontrole jej nowej wersji.",
   "taskNoteSameFiles": "Wersja {head} ma te same pliki co {reviewed}, więc tamtejsza recenzja i potwierdzenie ją obejmują.",

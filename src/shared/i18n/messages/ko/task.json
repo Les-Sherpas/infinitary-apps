@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "30분간 쓰지 않아 중지됨",
   "taskBrowserStoppedQuit": "Infinitary가 종료될 때 중지됨",
   "taskBrowserStoppedTaskClosed": "작업이 닫히면서 중지됨",
+  "taskCaptainPartActivity": "일등항해사가 이 작업의 질문을 카드로 물었어요. 답할 수 있는 사람은 당신뿐이에요.",
   "taskChecksAllowedToFail": "실패 허용",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -141,6 +142,7 @@
   "taskMoveCrashHeld": "이 작업의 턴 중에 앱이 예기치 않게 두 번 멈춰서, 어떻게 이어 갈지는 일등항해사가 정해요.",
   "taskMoveWithFirstmate": "일등항해사가 맡고 있어요.",
   "taskNextMoveCrewStopped": "담당 선원이 {ago} 전에 중지하고 백로그로 옮겼어요: {why}. 기다리는 것: {until}. 시작하기 전까지는 아무것도 검토로 돌아가지 않아요.",
+  "taskNextMoveFirstmateSilent": "일등항해사에게 두 번 알렸지만 답이 없었어요.",
   "taskNextMoveReviewStopped": "검토 {review}이(가) {ago} 전에 중지하고 백로그로 옮겼어요: {why}. 기다리는 것: {until}. 시작하기 전까지는 아무것도 검토로 돌아가지 않아요.",
   "taskNoteReworkHeld": "새 버전의 검사가 끝날 때까지 병합 카드 “{title}”을(를) 보내지 않고 두었어요.",
   "taskNoteSameFiles": "{head}은(는) {reviewed}와(과) 파일이 같아서, 그곳의 검토와 증명이 이 버전에도 적용돼요.",

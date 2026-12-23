@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "أُوقف بعد 30 دقيقة دون استخدام",
   "taskBrowserStoppedQuit": "توقف عند إغلاق Infinitary",
   "taskBrowserStoppedTaskClosed": "أُوقف عند إغلاق المهمة",
+  "taskCaptainPartActivity": "طرح نائب القبطان سؤال هذه المهمة عليك في بطاقة: أنت وحدك من يستطيع الإجابة عنه.",
   "taskChecksAllowedToFail": "مسموح بفشلها",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -226,6 +227,7 @@
   "taskMoveCrashHeld": "توقّف التطبيق فجأة مرتين أثناء دورها، لذا يختار نائب القبطان كيف تستمر.",
   "taskMoveWithFirstmate": "إنها مع نائب القبطان.",
   "taskNextMoveCrewStopped": "أوقفها فرد الطاقم قبل {ago} ونقلها إلى المهام المؤجلة: {why}. تنتظر: {until}، ولا يعود شيء إلى المراجعة حتى تبدأ.",
+  "taskNextMoveFirstmateSilent": "أُبلغ نائب القبطان مرتين ولم يرد.",
   "taskNextMoveReviewStopped": "أوقفتها المراجعة {review} قبل {ago} ونقلتها إلى المهام المؤجلة: {why}. تنتظر: {until}، ولا يعود شيء إلى المراجعة حتى تبدأ.",
   "taskNoteReworkHeld": "أبقيتُ بطاقة الدمج «{title}» عندي حتى تنتهي فحوصات نسختها الجديدة.",
   "taskNoteSameFiles": "{head} فيها الملفات نفسها التي في {reviewed}، لذا تشملها المراجعة والإثبات هناك.",

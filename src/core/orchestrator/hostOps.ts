@@ -57,6 +57,7 @@ import { REQUIRED_ACTION_TERMINAL } from "./requiredActionCard";
 import { describeStatus } from "./settleService";
 import { planUnfiledWake } from "./startWakes";
 import type { ChoiceSource } from "./voiceClickOnly";
+import { chainHead } from "./waitOwner";
 
 function startWaitRefusal(
   record: TaskRecord,
@@ -64,13 +65,20 @@ function startWaitRefusal(
   blockers: TaskRecord[],
   audience: "tool" | "captain",
   backlog = false,
+  head?: TaskRecord,
 ): string {
   const named = blockers.map(
     (blocker) =>
       `${blocker.key || blocker.id} "${blocker.title}"${blocker.status === "dropped" ? " (dropped)" : ""}`,
   );
-  const waits = `Cannot start ${handle} now: it waits on ${named.join(", ")}.`;
-  if (audience !== "tool") return waits;
+  const direct = `Cannot start ${handle} now: it waits on ${named.join(", ")}.`;
+  if (audience !== "tool") return direct;
+  // The chain's head (`chainHead`): work further down that the wait above
+  // reaches, whose own move ends every wait behind it.
+  const waits =
+    head && !blockers.some((blocker) => blocker.id === head.id)
+      ? `${direct} That work waits in turn; the end of the chain is ${head.key || head.id} "${head.title}", which is ${describeStatus(head)}: its move ends every wait behind it, so give that task its move rather than this one.`
+      : direct;
   const plural = (list: TaskRecord[]) => (list.length === 1 ? "" : "s");
   const dead = blockers.filter((blocker) => blocker.status === "dropped");
   if (dead.length === 0 && backlog) {
@@ -896,7 +904,7 @@ export class HostOps {
     if (backlog) {
       const { blockers } = waits();
       return blockers.length
-        ? startWaitRefusal(record, handle, blockers, audience, true)
+        ? startWaitRefusal(record, handle, blockers, audience, true, chainHead(graph, record))
         : undefined;
     }
     if (
@@ -919,7 +927,8 @@ export class HostOps {
     )
       return `${handle} is already starting.`;
     const { blockers, holds } = waits();
-    if (blockers.length) return startWaitRefusal(record, handle, blockers, audience);
+    if (blockers.length)
+      return startWaitRefusal(record, handle, blockers, audience, false, chainHead(graph, record));
     if (holds.some((hold) => hold.reason === "tag")) return tagWaitRefusal(handle, audience);
     return undefined;
   }
