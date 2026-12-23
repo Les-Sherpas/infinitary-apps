@@ -257,8 +257,9 @@ export function RecordCard({
 
   const detailRef = useRef(detail);
   detailRef.current = detail;
-  // Show the card is a pointing gesture: the host brings the task's decision
-  // card forward (`focusCard`) and writes nothing.
+  // Show the card brings the task's decision card forward (`focusCard`), which
+  // writes nothing; a plan card away for its critique comes forward through
+  // inf:cards:show, which releases its hold and ends the send-away in the record.
   const showCard = async () => {
     const current = detailRef.current;
     if (!current) return;
@@ -272,7 +273,9 @@ export function RecordCard({
   // A Cards row link: an open card is focused where it is; a closed one is
   // brought forward through the shared show-card door as the read-only past
   // card. Only a card the task's own record lists, so a frame cannot ask for
-  // any other. Nothing is written.
+  // any other. Only the task's plan card away for its critique writes: it
+  // comes forward through inf:cards:show, which releases its hold and ends the
+  // send-away in the record.
   const openCard = async (id: string, value: unknown) => {
     if (id === "open-knowledge") {
       // A Knowledge used row: that revision in the Knowledge browser's

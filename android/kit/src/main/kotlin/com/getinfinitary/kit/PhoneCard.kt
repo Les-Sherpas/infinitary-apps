@@ -79,11 +79,15 @@ class PhoneCard private constructor(val value: JsonObject) {
     val awaiting: String? get() = value["awaiting"].text
     val sentBackAt: Double? get() = value["sentBackAt"].numeric
     /**
-     * A crewmate's open card held for its close-out, a plan card away for its critique among them: off the stack, yet the
-     * computer's bring forward (`PhoneSession.bringForward`) puts it on the stack now, as the Mac's `CardRelease.shown` does.
+     * A plan card away for its critique, which its task names as `awayCardId`: off the stack, yet the computer's bring
+     * forward (`PhoneSession.bringForward`) puts it on the stack now. Only that card, as on the Mac: another card held for
+     * its close-out stays held.
      */
-    val comesForward: Boolean get() =
-        author == "crewmate" && awaiting == "close-out" && sentBackAt == null && !isPast && value["ended"].isNull
+    fun comesForward(board: PhoneBoard?): Boolean {
+        val task = taskId ?: return false
+        if (isPast || !value["ended"].isNull) return false
+        return board?.tasks?.any { it.id == task && it.awayCardId == id } == true
+    }
     val offerId: String? get() = value["offerId"].text
     val lifecycleId: String? get() = value["lifecycleId"].text
     val currentUpdateId: String? get() = value["currentUpdateId"].text

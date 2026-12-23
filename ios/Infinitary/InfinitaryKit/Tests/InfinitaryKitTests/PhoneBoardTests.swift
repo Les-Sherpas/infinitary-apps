@@ -141,14 +141,19 @@ struct PhoneBoardTests {
 
     /// INF-16580, the captain's "dismiss the plan card and let it come back when critique is done"; its plan: opening the
     /// card early from its task on a phone shows it. Its row asks the computer's show-card move, which brings it forward.
+    /// Only the card its task names comes forward: another task's card held for its close-out stays held, as on the Mac.
     @Test func aPlanAwayForItsCritiqueComesForwardFromItsRow() throws {
-        let task = try row("t-harbour", status: "active", away: "c-plan")
+        var harbour = task("t-harbour", key: "INF-21", title: "Explain the harbour launch window", status: "active", activity: "idle")
+        harbour["awayCardId"] = "c-plan"
+        let chart = task("t-chart", key: "INF-22", title: "Chart the northern entrance", status: "active", activity: "running")
+        let tasks = try board([harbour, chart])
+        let task = try #require(tasks.tasks.first { $0.id == "t-harbour" })
         let cards = [
             try shown("c-plan", task: "t-harbour", at: 1_793_000_001_000, actions: true, extra: ["awaiting": .string("close-out")]),
             try shown("c-note", task: "t-harbour", at: 1_793_000_000_000),
+            try shown("c-chart", task: "t-chart", at: 1_793_000_002_000, actions: true, extra: ["awaiting": .string("close-out")]),
         ]
-        #expect(cards[0].comesForward)
-        #expect(!cards[1].comesForward)
+        #expect(cards.filter { $0.comesForward(on: tasks) }.map(\.id) == ["c-plan"])
         #expect(PhoneBoard.opening(task, in: cards, canChange: true) == .showCard)
         // Out of reach, the move cannot run, so the row shows what is on the stack.
         #expect(PhoneBoard.opening(task, in: cards, canChange: false) == .card("c-note"))

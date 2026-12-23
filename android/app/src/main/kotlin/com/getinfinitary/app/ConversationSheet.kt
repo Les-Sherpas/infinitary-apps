@@ -133,7 +133,7 @@ fun ConversationKept.openOnHome(id: String, session: PhoneSession, focus: Projec
  */
 fun openCardOnHome(id: String, session: PhoneSession, focus: ProjectFocus, scope: CoroutineScope, before: () -> Unit = {}) {
     fun show() { before(); session.show(id) }
-    if (session.cards.value.any { it.id == id && it.comesForward }) {
+    if (session.cards.value.any { it.id == id && it.comesForward(session.taskBoard.value) }) {
         if (!session.canChange) return
         scope.launch {
             if (attempt { session.bringForward(id) }.isSuccess) { focus.letThrough(id); show() }

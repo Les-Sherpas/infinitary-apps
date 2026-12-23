@@ -1,7 +1,6 @@
 package com.getinfinitary.kit
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -150,15 +149,20 @@ class PhoneBoardTest {
     /**
      * INF-16580, the captain's "dismiss the plan card and let it come back when critique is done"; its plan: opening the
      * card early from its task on a phone shows it. Its row asks the computer's show-card move, which brings it forward.
+     * Only the card its task names comes forward: another task's card held for its close-out stays held, as on the Mac.
      */
     @Test fun aPlanAwayForItsCritiqueComesForwardFromItsRow() {
-        val task = row("t-harbour", status = "active", away = "c-plan")
+        val harbour = task("t-harbour", "INF-21", "Explain the harbour launch window", "active", "idle")
+        harbour["awayCardId"] = "c-plan"
+        val chart = task("t-chart", "INF-22", "Chart the northern entrance", "active", "running")
+        val tasks = board(listOf(harbour, chart))
+        val task = tasks.tasks.first { it.id == "t-harbour" }
         val cards = listOf(
             shown("c-plan", "t-harbour", 1_793_000_001_000, actions = true, extra = mapOf("awaiting" to "close-out")),
             shown("c-note", "t-harbour", 1_793_000_000_000),
+            shown("c-chart", "t-chart", 1_793_000_002_000, actions = true, extra = mapOf("awaiting" to "close-out")),
         )
-        assertTrue(cards[0].comesForward)
-        assertFalse(cards[1].comesForward)
+        assertEquals(listOf("c-plan"), cards.filter { it.comesForward(tasks) }.map { it.id })
         assertEquals(PhoneRowOpening.showCard, PhoneBoard.opening(task, cards, canChange = true))
         // Out of reach, the move cannot run, so the row shows what is on the stack.
         assertEquals(PhoneRowOpening.card("c-note"), PhoneBoard.opening(task, cards, canChange = false))

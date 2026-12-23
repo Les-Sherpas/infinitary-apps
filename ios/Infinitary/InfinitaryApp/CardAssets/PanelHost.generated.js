@@ -328992,7 +328992,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
       "drop-task": drop,
       "queue-task": queue,
       "unqueue-task": unqueue,
-      "show-card": task.waitingCardId ? OK : no("It has no card to show.")
+      "show-card": task.waitingCardId || task.awayCardId ? OK : no("It has no card to show.")
     };
   }
   function cardMerges(card) {
