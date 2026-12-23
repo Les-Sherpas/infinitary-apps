@@ -91,11 +91,11 @@ The card says exactly what would receive it:
 Then choose:
 
 - **Only this time** gives the secret to this run only.
-- **Allow for this task** gives it to this run, and lets the same program, such as python3, use the same secret again for that task with any arguments or script.
+- **Allow for this task** gives it to this run, and lets any program in that task use the same secrets again until the task closes, with any arguments or script.
   It lasts until the task closes, Infinitary restarts, you replace the secret, or you press **End access** on the secret's row in Settings → Secrets.
   It is offered only for a crewmate's task, and never for a secret set to ask every time.
-  You can also choose it on a phone, Mac or Windows PC that approves secret uses, so a task's series of runs of one script asks you once.
-  When the program runs on another computer that runs work, it covers that program's runs from that task on that computer only, and the line beside the button names the computer.
+  You can also choose it on a phone, Mac or Windows PC that approves secret uses, so a task's series of runs asks you once.
+  When the program runs on another computer that runs work, it covers that task's runs on that computer only, and the line beside the button names the computer.
 - **Always allow** gives it to this run and sets every secret on the card to [Always allowed](#always-allowed): any program, any task, any of your computers, until you switch it off in Settings.
   It is offered only in Infinitary on the computer where your first mate lives.
 - **Not now** refuses, and the next run asks again.

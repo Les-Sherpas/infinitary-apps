@@ -4731,10 +4731,10 @@
 "secretsApprovalSecret" = "Secreto";
 "secretsApprovalSecrets" = "Secretos";
 "secretsApprovalSends" = "Envía a";
-"secretsApprovalTaskMany" = "%1$@ con estos secretos, con cualquier script";
-"secretsApprovalTaskManyOn" = "%2$@ en %1$@ con estos secretos, con cualquier script";
-"secretsApprovalTaskOne" = "%1$@ con este secreto, con cualquier script";
-"secretsApprovalTaskOneOn" = "%2$@ en %1$@ con este secreto, con cualquier script";
+"secretsApprovalTaskMany" = "Cualquier programa de esta tarea con estos secretos, hasta que la tarea se cierre";
+"secretsApprovalTaskManyOn" = "Cualquier programa de esta tarea en %1$@ con estos secretos, hasta que la tarea se cierre";
+"secretsApprovalTaskOne" = "Cualquier programa de esta tarea con este secreto, hasta que la tarea se cierre";
+"secretsApprovalTaskOneOn" = "Cualquier programa de esta tarea en %1$@ con este secreto, hasta que la tarea se cierre";
 "secretsApprovalTitleApp" = "¿Dar %1$@ a Infinitary?";
 "secretsApprovalTitleProgram" = "¿Dar %2$@ a %1$@?";
 "secretsApprovalTitleProgramOne" = "¿Dar %1$@ a %2$@?";
@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "Una sola confirmación con tu huella digital o tu contraseña permite cada fila marcada. Un uso que llegue después de mirar vuelve a preguntar.";
 "secretsRowsConfirmElsewhere" = "Este ordenador no puede confirmar que eres tú, así que permítelo desde %1$@: una sola pulsación allí permite todas las filas marcadas.";
 "secretsRowsDeny" = "Rechaza todas las filas; cada tripulante lo sabrá";
-"secretsRowsEachTask" = "El programa de cada fila marcada con sus secretos, con cualquier script, para la tarea de esa fila";
+"secretsRowsEachTask" = "Cualquier programa de la tarea de cada fila marcada con los secretos de esa fila, hasta que la tarea se cierre";
 "secretsRowsJoined" = "Se unió mientras esta tarjeta esperaba";
 "secretsRowsLead" = "Esperan en este ordenador, del más antiguo al más reciente. Cada fila viene marcada; desmarca Permitir en las que no quieras ejecutar.";
 "secretsRowsNoneTicked" = "No hay ninguna fila marcada, así que no se permitió nada. Marca una fila o elige Ahora no.";
@@ -6834,8 +6834,8 @@
 "settingsSecretsAllowedBySetting" = "Permitido por tu configuración";
 "settingsSecretsAllowedForItsTask" = "Permitido para su tarea";
 "settingsSecretsAllowedForItsTaskOn" = "Permitido para su tarea en %1$@";
-"settingsSecretsAllowedForTaskRow" = "%1$@ puede usarlo para «%2$@»";
-"settingsSecretsAllowedForTaskRowOn" = "%2$@ en %1$@ puede usarlo para «%3$@»";
+"settingsSecretsAllowedForTaskRow" = "Cualquier programa de «%2$@» puede usar %1$@";
+"settingsSecretsAllowedForTaskRowOn" = "Cualquier programa de «%3$@» en %1$@ puede usar %2$@";
 "settingsSecretsAlwaysConfirm" = "Poner %1$@ en «Siempre permitida», para que cualquier programa que ejecute la tripulación pueda usarlo sin preguntarte.";
 "settingsSecretsAlwaysLabel" = "Uso por la tripulación";
 "settingsSecretsAlwaysNote" = "Cualquier programa que ejecute tu tripulación puede usar esta clave, en cualquiera de tus computadoras, sin tarjeta. Lo que la recibe puede guardarla o enviarla. Elige esto solo para una clave con límite de gasto en su proveedor.";

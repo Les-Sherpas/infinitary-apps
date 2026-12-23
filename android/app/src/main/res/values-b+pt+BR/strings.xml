@@ -5734,10 +5734,10 @@
     <string name="secretsApprovalSecret">Segredo</string>
     <string name="secretsApprovalSecrets">Segredos</string>
     <string name="secretsApprovalSends">Envia para</string>
-    <string name="secretsApprovalTaskMany">%1$s com estes segredos, rodando qualquer script</string>
-    <string name="secretsApprovalTaskManyOn">%2$s em %1$s com estes segredos, rodando qualquer script</string>
-    <string name="secretsApprovalTaskOne">%1$s com este segredo, rodando qualquer script</string>
-    <string name="secretsApprovalTaskOneOn">%2$s em %1$s com este segredo, rodando qualquer script</string>
+    <string name="secretsApprovalTaskMany">Qualquer programa desta tarefa com estes segredos, até a tarefa ser encerrada</string>
+    <string name="secretsApprovalTaskManyOn">Qualquer programa desta tarefa em %1$s com estes segredos, até a tarefa ser encerrada</string>
+    <string name="secretsApprovalTaskOne">Qualquer programa desta tarefa com este segredo, até a tarefa ser encerrada</string>
+    <string name="secretsApprovalTaskOneOn">Qualquer programa desta tarefa em %1$s com este segredo, até a tarefa ser encerrada</string>
     <string name="secretsApprovalTitleApp">Dar %1$s ao Infinitary?</string>
     <string name="secretsApprovalTitleProgram">Dar %2$s a %1$s?</string>
     <string name="secretsApprovalTitleProgramOne">Dar %1$s a %2$s?</string>
@@ -5867,7 +5867,7 @@
         <item quantity="other">Permitir que os %1$s programas mostrados no Infinitary usem seus segredos pelo resto das tarefas.</item>
     </plurals>
     <string name="secretsRowsDeny">Recusa todas as linhas; cada tripulante fica sabendo</string>
-    <string name="secretsRowsEachTask">O programa de cada linha marcada com seus segredos, rodando qualquer script, na tarefa dessa linha</string>
+    <string name="secretsRowsEachTask">Qualquer programa da tarefa de cada linha marcada com os segredos dessa linha, até a tarefa ser encerrada</string>
     <string name="secretsRowsJoined">Entrou enquanto este cartão esperava</string>
     <string name="secretsRowsLead">Esperando neste computador, do mais antigo ao mais novo. Cada linha vem marcada; desmarque Permitir nas que você não quer executar.</string>
     <string name="secretsRowsNoneTicked">Nenhuma linha está marcada, então nada foi permitido. Marque uma linha ou escolha Agora não.</string>
@@ -8117,8 +8117,8 @@
     <string name="settingsSecretsAllowedBySetting">Permitido pelo seu ajuste</string>
     <string name="settingsSecretsAllowedForItsTask">Permitido para a tarefa</string>
     <string name="settingsSecretsAllowedForItsTaskOn">Permitido para a tarefa em %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRow">%1$s pode usá-lo em “%2$s”</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">%2$s em %1$s pode usá-lo em “%3$s”</string>
+    <string name="settingsSecretsAllowedForTaskRow">Qualquer programa de “%2$s” pode usar %1$s</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">Qualquer programa de “%3$s” em %1$s pode usar %2$s</string>
     <string name="settingsSecretsAlwaysConfirm">Colocar %1$s em “Sempre permitida”, para que qualquer programa que a tripulação executa possa usá-lo sem perguntar a você.</string>
     <string name="settingsSecretsAlwaysLabel">Uso pela tripulação</string>
     <string name="settingsSecretsAlwaysNote">Qualquer programa que a sua tripulação executa pode usar esta chave, em qualquer um dos seus computadores, sem cartão. O que a recebe pode guardá-la ou enviá-la. Escolha isto só para uma chave com limite de gastos no provedor.</string>

@@ -25,7 +25,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | агент на базе ИИ | "ИИ-агенты" for AI agents in general. |
 | alias (another name a knowledge entry is found by) | синоним | "Другие названия: …" for "Also found as"; "псевдоним" reads as a pen name. |
 | Allow (secrets approval button) | «Разрешить» | |
-| Allow for this task (secrets approval button) | Разрешить для этой задачи | Lets the same program use the secret again within one task. |
+| Allow for this task (secrets approval button) | Разрешить для этой задачи | Lets any program in one task use the secret until the task closes. |
 | allowance reader | чтение лимита | The command that reads an account's allowance; the menu item and title are «Чтение лимита», its tag «Чтение». |
 | allowance reading, as of | данные на | "Данные на 5 мин назад", "данные устарели"; an allowance not read is "лимит не прочитан". |
 | Always allow (secrets approval button) | Разрешать всегда | Sets the secrets its run names to Always allowed. |

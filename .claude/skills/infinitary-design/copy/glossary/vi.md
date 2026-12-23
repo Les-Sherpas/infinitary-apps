@@ -20,7 +20,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | agent plugins | plugin tác nhân | Only the plugins turned on in the person's coding agent; a panel stays "bảng". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | tác nhân dùng AI | "các tác nhân AI" for AI agents in general. |
 | Allow (secrets approval button) | Cho phép | |
-| Allow for this task (secrets approval button) | Cho phép trong tác vụ này | Lets the same program use the secret again within one task. |
+| Allow for this task (secrets approval button) | Cho phép trong tác vụ này | Lets any program in one task use the secret until the task closes. |
 | allowance left | hạn mức còn lại | "còn 40% hạn mức". |
 | allowance reader (a command that reads an allowance Infinitary cannot) | trình đọc hạn mức | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | lần đọc hạn mức | “Chưa đọc hạn mức” when none was read. |

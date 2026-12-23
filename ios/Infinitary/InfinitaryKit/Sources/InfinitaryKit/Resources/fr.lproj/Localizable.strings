@@ -4731,10 +4731,10 @@
 "secretsApprovalSecret" = "Secret";
 "secretsApprovalSecrets" = "Secrets";
 "secretsApprovalSends" = "Envoie à";
-"secretsApprovalTaskMany" = "%1$@ avec ces secrets, quel que soit le script";
-"secretsApprovalTaskManyOn" = "%2$@ sur %1$@ avec ces secrets, quel que soit le script";
-"secretsApprovalTaskOne" = "%1$@ avec ce secret, quel que soit le script";
-"secretsApprovalTaskOneOn" = "%2$@ sur %1$@ avec ce secret, quel que soit le script";
+"secretsApprovalTaskMany" = "N’importe quel programme de cette tâche avec ces secrets, jusqu’à la fin de la tâche";
+"secretsApprovalTaskManyOn" = "N’importe quel programme de cette tâche sur %1$@ avec ces secrets, jusqu’à la fin de la tâche";
+"secretsApprovalTaskOne" = "N’importe quel programme de cette tâche avec ce secret, jusqu’à la fin de la tâche";
+"secretsApprovalTaskOneOn" = "N’importe quel programme de cette tâche sur %1$@ avec ce secret, jusqu’à la fin de la tâche";
 "secretsApprovalTitleApp" = "Donner %1$@ à Infinitary ?";
 "secretsApprovalTitleProgram" = "Donner %2$@ à %1$@ ?";
 "secretsApprovalTitleProgramOne" = "Donner %1$@ à %2$@ ?";
@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "Une seule confirmation par votre empreinte digitale ou votre mot de passe autorise chaque ligne cochée. Une utilisation qui arrive ensuite redemande.";
 "secretsRowsConfirmElsewhere" = "Cet ordinateur ne peut pas confirmer que c’est vous : autorisez depuis %1$@, où une seule pression autorise toutes les lignes cochées.";
 "secretsRowsDeny" = "Refuse chaque ligne ; chaque membre d’équipage en est informé";
-"secretsRowsEachTask" = "Le programme de chaque ligne cochée avec ses secrets, quel que soit le script, pour la tâche de cette ligne";
+"secretsRowsEachTask" = "N’importe quel programme de la tâche de chaque ligne cochée avec les secrets de cette ligne, jusqu’à la fin de la tâche";
 "secretsRowsJoined" = "Ajoutée pendant que cette carte attendait";
 "secretsRowsLead" = "En attente sur cet ordinateur, de la plus ancienne à la plus récente. Chaque ligne est cochée ; décochez Autoriser pour celles que vous ne voulez pas exécuter.";
 "secretsRowsNoneTicked" = "Aucune ligne n’est cochée, donc rien n’a été autorisé. Cochez une ligne ou choisissez Pas maintenant.";
@@ -6834,8 +6834,8 @@
 "settingsSecretsAllowedBySetting" = "Autorisé par votre réglage";
 "settingsSecretsAllowedForItsTask" = "Autorisé pour sa tâche";
 "settingsSecretsAllowedForItsTaskOn" = "Autorisé pour sa tâche sur %1$@";
-"settingsSecretsAllowedForTaskRow" = "%1$@ peut l’utiliser pour « %2$@ »";
-"settingsSecretsAllowedForTaskRowOn" = "%2$@ sur %1$@ peut l’utiliser pour « %3$@ »";
+"settingsSecretsAllowedForTaskRow" = "N’importe quel programme de « %2$@ » peut utiliser %1$@";
+"settingsSecretsAllowedForTaskRowOn" = "N’importe quel programme de « %3$@ » sur %1$@ peut utiliser %2$@";
 "settingsSecretsAlwaysConfirm" = "Régler %1$@ sur « Toujours autorisée », pour que n’importe quel programme exécuté par l’équipage puisse l’utiliser sans vous demander.";
 "settingsSecretsAlwaysLabel" = "Utilisation par l’équipage";
 "settingsSecretsAlwaysNote" = "N’importe quel programme exécuté par votre équipage peut utiliser cette clé, sur n’importe lequel de vos ordinateurs, sans carte. Ce qui la reçoit peut la garder ou l’envoyer. Choisissez ceci uniquement pour une clé avec un plafond de dépenses chez son fournisseur.";

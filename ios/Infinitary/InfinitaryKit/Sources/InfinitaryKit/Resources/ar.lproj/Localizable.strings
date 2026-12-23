@@ -4731,10 +4731,10 @@
 "secretsApprovalSecret" = "السر";
 "secretsApprovalSecrets" = "الأسرار";
 "secretsApprovalSends" = "يرسل إلى";
-"secretsApprovalTaskMany" = "%1$@ مع هذه الأسرار، مهما كان البرنامج النصي";
-"secretsApprovalTaskManyOn" = "%2$@ على %1$@ مع هذه الأسرار، مهما كان البرنامج النصي";
-"secretsApprovalTaskOne" = "%1$@ مع هذا السر، مهما كان البرنامج النصي";
-"secretsApprovalTaskOneOn" = "%2$@ على %1$@ مع هذا السر، مهما كان البرنامج النصي";
+"secretsApprovalTaskMany" = "أي برنامج في هذه المهمة مع هذه الأسرار، حتى تُغلق المهمة";
+"secretsApprovalTaskManyOn" = "أي برنامج في هذه المهمة على %1$@ مع هذه الأسرار، حتى تُغلق المهمة";
+"secretsApprovalTaskOne" = "أي برنامج في هذه المهمة مع هذا السر، حتى تُغلق المهمة";
+"secretsApprovalTaskOneOn" = "أي برنامج في هذه المهمة على %1$@ مع هذا السر، حتى تُغلق المهمة";
 "secretsApprovalTitleApp" = "هل تعطي %1$@ إلى Infinitary؟";
 "secretsApprovalTitleProgram" = "هل تعطي %2$@ إلى %1$@؟";
 "secretsApprovalTitleProgramOne" = "هل تعطي %1$@ إلى %2$@؟";
@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "تأكيد واحد ببصمتك أو كلمة السر يسمح بكل الصفوف المحددة. أي استخدام يصل بعد أن تنظر يطلب مرة أخرى.";
 "secretsRowsConfirmElsewhere" = "لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا اسمح من %1$@: ضغطة واحدة هناك تسمح بكل الصفوف المحددة.";
 "secretsRowsDeny" = "يرفض كل الصفوف، ويعلم بذلك كل زميل في الطاقم";
-"secretsRowsEachTask" = "برنامج كل صف محدد مع أسراره، مهما كان البرنامج النصي، لمهمة ذلك الصف";
+"secretsRowsEachTask" = "أي برنامج في مهمة كل صف محدد مع أسرار ذلك الصف، حتى تُغلق المهمة";
 "secretsRowsJoined" = "انضم بينما كانت هذه البطاقة تنتظر";
 "secretsRowsLead" = "تنتظر على هذا الحاسوب، الأقدم أولًا. يأتي كل صف محددًا؛ ألغِ تحديد «السماح» لأي صف لا تريد تشغيله.";
 "secretsRowsNoneTicked" = "لا يوجد صف محدد، لذا لم يُسمح بشيء. حدد صفًا، أو اختر «ليس الآن».";
@@ -6834,8 +6834,8 @@
 "settingsSecretsAllowedBySetting" = "مسموح بإعدادك";
 "settingsSecretsAllowedForItsTask" = "مسموح لمهمته";
 "settingsSecretsAllowedForItsTaskOn" = "مسموح لمهمته على %1$@";
-"settingsSecretsAllowedForTaskRow" = "يمكن لـ %1$@ استخدامه في «%2$@»";
-"settingsSecretsAllowedForTaskRowOn" = "يمكن لـ %2$@ على %1$@ استخدامه في «%3$@»";
+"settingsSecretsAllowedForTaskRow" = "يمكن لأي برنامج في «%2$@» استخدام %1$@";
+"settingsSecretsAllowedForTaskRowOn" = "يمكن لأي برنامج في «%3$@» على %1$@ استخدام %2$@";
 "settingsSecretsAlwaysConfirm" = "ضبط %1$@ على «مسموح دائمًا»، ليتمكن أي برنامج يشغّله الطاقم من استخدامه دون أن يسألك.";
 "settingsSecretsAlwaysLabel" = "استخدام الطاقم";
 "settingsSecretsAlwaysNote" = "يستطيع أي برنامج يشغّله طاقمك استخدام هذا المفتاح، على أي حاسوب من حواسيبك، دون بطاقة. ما يتلقّاه يمكنه الاحتفاظ به أو إرساله. اختر هذا فقط لمفتاح له حد للإنفاق لدى مزوّده.";

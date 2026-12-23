@@ -892,13 +892,13 @@ function SecretRow({
           <span>
             {kept.computer
               ? m.settingsSecretsAllowedForTaskRowOn({
-                  program: kept.program,
                   task: kept.task,
                   computer: kept.computer,
+                  secrets: formatList(kept.secrets.map((ref) => secretName(view.entries, ref))),
                 })
               : m.settingsSecretsAllowedForTaskRow({
-                  program: kept.program,
                   task: kept.task,
+                  secrets: formatList(kept.secrets.map((ref) => secretName(view.entries, ref))),
                 })}
           </span>
           <Button

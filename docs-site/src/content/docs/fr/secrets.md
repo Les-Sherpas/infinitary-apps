@@ -11,7 +11,7 @@ source:
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
-    "74825bf7aab5dc02"
+    "692c4a07cffad99e"
   "#when-several-runs-wait":
     "93db47a9d10cc745"
   "#saved-decisions":
@@ -126,11 +126,11 @@ La carte indique exactement ce qui le recevrait :
 Choisissez ensuite :
 
 - **Seulement cette fois** donne le secret à cette exécution seulement.
-- **Autoriser pour cette tâche** le donne à cette exécution, et permet au même programme, comme python3, d’utiliser de nouveau le même secret pour cette tâche, avec n’importe quels arguments ou script.
+- **Autoriser pour cette tâche** le donne à cette exécution, et permet à n’importe quel programme de cette tâche d’utiliser de nouveau les mêmes secrets jusqu’à la fin de la tâche, avec n’importe quels arguments ou script.
   Cela dure jusqu’à ce que la tâche se ferme, qu’Infinitary redémarre, que vous remplaciez le secret ou que vous appuyiez sur **Mettre fin à l’accès** sur la ligne du secret dans Réglages → Secrets.
   Ce choix n’est proposé que pour la tâche d’un équipier, et jamais pour un secret réglé pour demander à chaque fois.
-  Vous pouvez aussi le choisir sur un téléphone, un Mac ou un PC Windows qui approuve l’utilisation des secrets, pour qu’une série d’exécutions d’un même script dans une tâche ne vous demande qu’une fois.
-  Quand le programme s’exécute sur un autre ordinateur qui exécute du travail, il ne couvre que les exécutions de ce programme depuis cette tâche sur cet ordinateur, et la ligne à côté du bouton nomme l’ordinateur.
+  Vous pouvez aussi le choisir sur un téléphone, un Mac ou un PC Windows qui approuve l’utilisation des secrets, pour qu’une série d’exécutions d’une tâche ne vous demande qu’une fois.
+  Quand le programme s’exécute sur un autre ordinateur qui exécute du travail, il ne couvre que les exécutions de cette tâche sur cet ordinateur, et la ligne à côté du bouton nomme l’ordinateur.
 - **Toujours autoriser** le donne à cette exécution et règle chaque secret de la carte sur [Toujours autorisée](#always-allowed) : n’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages.
   Ce choix n’est proposé que dans Infinitary sur l’ordinateur où vit votre second.
 - **Pas maintenant** refuse, et la prochaine exécution demande de nouveau.

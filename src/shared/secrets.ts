@@ -177,9 +177,10 @@ export const SECRET_APPROVAL_WORDS: Record<
   rule: "Saved decision",
   "short-read": "Bounded read",
 };
-/** One task's allowance: its program, by name, with exactly these secrets. */
+/** One task's allowance: any program in the task may use these secrets. */
 export const secretTaskAllowanceSchema = z.strictObject({
   id: z.string(),
+  /** The program whose card granted it, by name; only an older window's row reads it. */
   program: z.string(),
   secrets: z.array(z.string()),
   /** The task's title, or its key when no title is known. */
@@ -1289,14 +1290,11 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   get once() {
     return m.secretsApprovalOnce();
   },
-  /** Allow for this task's line: the program that runs, with these secrets, any arguments. */
-  task: (program: string, many: boolean) =>
-    many ? m.secretsApprovalTaskMany({ program }) : m.secretsApprovalTaskOne({ program }),
+  /** Allow for this task's line: any program in the task, with these secrets, until it closes. */
+  task: (many: boolean) => (many ? m.secretsApprovalTaskMany() : m.secretsApprovalTaskOne()),
   /** The same line for a run on a computer that runs work, which the allowance covers only there. */
-  taskOn: (program: string, many: boolean, computer: string) =>
-    many
-      ? m.secretsApprovalTaskManyOn({ program, computer })
-      : m.secretsApprovalTaskOneOn({ program, computer }),
+  taskOn: (many: boolean, computer: string) =>
+    many ? m.secretsApprovalTaskManyOn({ computer }) : m.secretsApprovalTaskOneOn({ computer }),
   get read() {
     return m.secretsApprovalRead({ uses: SHORT_READ_USES });
   },

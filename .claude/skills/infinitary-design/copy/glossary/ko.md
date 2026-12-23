@@ -20,7 +20,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | administrative template (Windows) | 관리 템플릿 | Windows's own Korean name in the Group Policy editor. |
 | agent plugins | 에이전트 플러그인 | Only the plugins turned on in the person's coding agent; a panel stays 패널. |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | AI 기반 에이전트 | "AI 에이전트" for AI agents in general. |
-| Allow for this task (secrets approval button) | 이 작업에 허용 | Lets the same program use the secret again within one task. |
+| Allow for this task (secrets approval button) | 이 작업에 허용 | Lets any program in one task use the secret until the task closes. |
 | allowance reader (a command that reads an allowance Infinitary cannot) | 한도 리더 | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | 한도 정보 | "한도 정보 없음" when no allowance was read. |
 | Always allow (secrets approval button) | 항상 허용 | Sets the secrets its run names to Always allowed. |

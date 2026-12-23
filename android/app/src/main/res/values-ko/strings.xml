@@ -5334,10 +5334,10 @@
     <string name="secretsApprovalSecret">비밀 정보</string>
     <string name="secretsApprovalSecrets">비밀 정보</string>
     <string name="secretsApprovalSends">보낼 곳</string>
-    <string name="secretsApprovalTaskMany">이 비밀 정보들을 쓰는 %1$s, 어떤 스크립트든</string>
-    <string name="secretsApprovalTaskManyOn">%1$s에서 이 비밀 정보들을 쓰는 %2$s, 어떤 스크립트든</string>
-    <string name="secretsApprovalTaskOne">이 비밀 정보를 쓰는 %1$s, 어떤 스크립트든</string>
-    <string name="secretsApprovalTaskOneOn">%1$s에서 이 비밀 정보를 쓰는 %2$s, 어떤 스크립트든</string>
+    <string name="secretsApprovalTaskMany">이 작업의 어떤 프로그램이든 이 비밀 정보들을 사용, 작업이 닫힐 때까지</string>
+    <string name="secretsApprovalTaskManyOn">%1$s에서 이 작업의 어떤 프로그램이든 이 비밀 정보들을 사용, 작업이 닫힐 때까지</string>
+    <string name="secretsApprovalTaskOne">이 작업의 어떤 프로그램이든 이 비밀 정보를 사용, 작업이 닫힐 때까지</string>
+    <string name="secretsApprovalTaskOneOn">%1$s에서 이 작업의 어떤 프로그램이든 이 비밀 정보를 사용, 작업이 닫힐 때까지</string>
     <string name="secretsApprovalTitleApp">%1$s을(를) Infinitary에 줄까요?</string>
     <string name="secretsApprovalTitleProgram">%2$s을(를) %1$s에 줄까요?</string>
     <string name="secretsApprovalTitleProgramOne">%1$s을(를) %2$s에 줄까요?</string>
@@ -5453,7 +5453,7 @@
         <item quantity="other">Infinitary에 표시된 프로그램 %1$s개가 각자의 작업이 끝날 때까지 그 비밀 정보를 쓰도록 허용해요.</item>
     </plurals>
     <string name="secretsRowsDeny">모든 줄을 거절하고, 각 크루원에게 알려요</string>
-    <string name="secretsRowsEachTask">선택한 각 줄의 프로그램과 그 비밀 정보, 어떤 스크립트든, 그 줄의 작업에서</string>
+    <string name="secretsRowsEachTask">선택한 각 줄의 작업에 있는 어떤 프로그램이든 그 줄의 비밀 정보를 사용, 작업이 닫힐 때까지</string>
     <string name="secretsRowsJoined">이 카드가 기다리는 동안 추가됨</string>
     <string name="secretsRowsLead">이 컴퓨터에서 기다리는 중이며 오래된 순서예요. 모든 줄이 선택된 상태로 와요. 실행하지 않을 줄은 허용 선택을 해제하세요.</string>
     <string name="secretsRowsNoneTicked">선택된 줄이 없어서 아무것도 허용하지 않았어요. 줄을 선택하거나 나중에를 고르세요.</string>
@@ -7605,8 +7605,8 @@
     <string name="settingsSecretsAllowedBySetting">내 설정으로 허용됨</string>
     <string name="settingsSecretsAllowedForItsTask">해당 작업에 허용됨</string>
     <string name="settingsSecretsAllowedForItsTaskOn">%1$s에서 해당 작업에 허용됨</string>
-    <string name="settingsSecretsAllowedForTaskRow">%1$s이(가) “%2$s”에 사용할 수 있어요</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">%1$s의 %2$s이(가) “%3$s”에 사용할 수 있어요</string>
+    <string name="settingsSecretsAllowedForTaskRow">“%2$s”의 어떤 프로그램이든 %1$s을(를) 사용할 수 있어요</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">%1$s에서 “%3$s”의 어떤 프로그램이든 %2$s을(를) 사용할 수 있어요</string>
     <string name="settingsSecretsAlwaysConfirm">%1$s을(를) “항상 허용”으로 설정해서 선원들이 실행하는 어떤 프로그램이든 묻지 않고 사용할 수 있게 해요.</string>
     <string name="settingsSecretsAlwaysLabel">선원들의 사용</string>
     <string name="settingsSecretsAlwaysNote">선원들이 실행하는 어떤 프로그램이든 내 어느 컴퓨터에서든 카드 없이 이 키를 사용할 수 있어요. 받는 쪽은 그것을 보관하거나 보낼 수 있어요. 제공업체에서 지출 한도를 걸어 둔 키에만 선택하세요.</string>

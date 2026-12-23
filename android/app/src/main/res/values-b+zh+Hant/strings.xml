@@ -5334,10 +5334,10 @@
     <string name="secretsApprovalSecret">機密</string>
     <string name="secretsApprovalSecrets">機密</string>
     <string name="secretsApprovalSends">傳送到</string>
-    <string name="secretsApprovalTaskMany">使用這些機密的 %1$s，可執行任何指令碼</string>
-    <string name="secretsApprovalTaskManyOn">%1$s 上使用這些機密的 %2$s，可執行任何指令碼</string>
-    <string name="secretsApprovalTaskOne">使用此機密的 %1$s，可執行任何指令碼</string>
-    <string name="secretsApprovalTaskOneOn">%1$s 上使用此機密的 %2$s，可執行任何指令碼</string>
+    <string name="secretsApprovalTaskMany">此任務中的任何程式都可使用這些機密，直到任務關閉</string>
+    <string name="secretsApprovalTaskManyOn">此任務中在 %1$s 上的任何程式都可使用這些機密，直到任務關閉</string>
+    <string name="secretsApprovalTaskOne">此任務中的任何程式都可使用此機密，直到任務關閉</string>
+    <string name="secretsApprovalTaskOneOn">此任務中在 %1$s 上的任何程式都可使用此機密，直到任務關閉</string>
     <string name="secretsApprovalTitleApp">把 %1$s 交給 Infinitary？</string>
     <string name="secretsApprovalTitleProgram">將 %2$s 交給 %1$s？</string>
     <string name="secretsApprovalTitleProgramOne">將 %1$s 交給 %2$s？</string>
@@ -5453,7 +5453,7 @@
         <item quantity="other">允許 Infinitary 中顯示的 %1$s 個程式在各自任務的剩餘時間裡使用其機密。</item>
     </plurals>
     <string name="secretsRowsDeny">拒絕每一列；每位船員都會收到通知</string>
-    <string name="secretsRowsEachTask">每個已勾選列的程式及其機密，可執行任何指令碼，限該列的任務</string>
+    <string name="secretsRowsEachTask">每個已勾選列的任務中的任何程式都可使用該列的機密，直到任務關閉</string>
     <string name="secretsRowsJoined">在此卡片等待時加入</string>
     <string name="secretsRowsLead">在這台電腦上等待，最早的在前。每一列都已勾選；不想執行的，取消勾選「允許」。</string>
     <string name="secretsRowsNoneTicked">沒有勾選任何列，因此沒有允許任何使用。請勾選一列，或選擇「暫時不要」。</string>
@@ -7605,8 +7605,8 @@
     <string name="settingsSecretsAllowedBySetting">依你的設定允許</string>
     <string name="settingsSecretsAllowedForItsTask">已為其任務允許</string>
     <string name="settingsSecretsAllowedForItsTaskOn">已在 %1$s 上為其任務允許</string>
-    <string name="settingsSecretsAllowedForTaskRow">%1$s 可在「%2$s」中使用</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">%1$s 上的 %2$s 可在「%3$s」中使用</string>
+    <string name="settingsSecretsAllowedForTaskRow">「%2$s」中的任何程式都可使用 %1$s</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">「%3$s」中在 %1$s 上的任何程式都可使用 %2$s</string>
     <string name="settingsSecretsAlwaysConfirm">將 %1$s 設為「一律允許」，讓船員執行的任何程式都能使用它，不必詢問你。</string>
     <string name="settingsSecretsAlwaysLabel">船員使用</string>
     <string name="settingsSecretsAlwaysNote">船員執行的任何程式都能在你的任何電腦上不經卡片使用這把金鑰。接收它的一方可以保留或傳送它。只為在供應商處設有支出上限的金鑰選擇此項。</string>

@@ -4731,10 +4731,10 @@
 "secretsApprovalSecret" = "비밀 정보";
 "secretsApprovalSecrets" = "비밀 정보";
 "secretsApprovalSends" = "보낼 곳";
-"secretsApprovalTaskMany" = "이 비밀 정보들을 쓰는 %1$@, 어떤 스크립트든";
-"secretsApprovalTaskManyOn" = "%1$@에서 이 비밀 정보들을 쓰는 %2$@, 어떤 스크립트든";
-"secretsApprovalTaskOne" = "이 비밀 정보를 쓰는 %1$@, 어떤 스크립트든";
-"secretsApprovalTaskOneOn" = "%1$@에서 이 비밀 정보를 쓰는 %2$@, 어떤 스크립트든";
+"secretsApprovalTaskMany" = "이 작업의 어떤 프로그램이든 이 비밀 정보들을 사용, 작업이 닫힐 때까지";
+"secretsApprovalTaskManyOn" = "%1$@에서 이 작업의 어떤 프로그램이든 이 비밀 정보들을 사용, 작업이 닫힐 때까지";
+"secretsApprovalTaskOne" = "이 작업의 어떤 프로그램이든 이 비밀 정보를 사용, 작업이 닫힐 때까지";
+"secretsApprovalTaskOneOn" = "%1$@에서 이 작업의 어떤 프로그램이든 이 비밀 정보를 사용, 작업이 닫힐 때까지";
 "secretsApprovalTitleApp" = "%1$@을(를) Infinitary에 줄까요?";
 "secretsApprovalTitleProgram" = "%2$@을(를) %1$@에 줄까요?";
 "secretsApprovalTitleProgramOne" = "%1$@을(를) %2$@에 줄까요?";
@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "지문이나 암호로 한 번 확인하면 선택한 모든 줄이 허용돼요. 확인한 뒤에 들어온 사용은 다시 물어요.";
 "secretsRowsConfirmElsewhere" = "이 컴퓨터는 본인인지 확인할 수 없어요. %1$@에서 허용하세요. 거기서 한 번 누르면 선택한 모든 줄이 허용돼요.";
 "secretsRowsDeny" = "모든 줄을 거절하고, 각 크루원에게 알려요";
-"secretsRowsEachTask" = "선택한 각 줄의 프로그램과 그 비밀 정보, 어떤 스크립트든, 그 줄의 작업에서";
+"secretsRowsEachTask" = "선택한 각 줄의 작업에 있는 어떤 프로그램이든 그 줄의 비밀 정보를 사용, 작업이 닫힐 때까지";
 "secretsRowsJoined" = "이 카드가 기다리는 동안 추가됨";
 "secretsRowsLead" = "이 컴퓨터에서 기다리는 중이며 오래된 순서예요. 모든 줄이 선택된 상태로 와요. 실행하지 않을 줄은 허용 선택을 해제하세요.";
 "secretsRowsNoneTicked" = "선택된 줄이 없어서 아무것도 허용하지 않았어요. 줄을 선택하거나 나중에를 고르세요.";
@@ -6836,8 +6836,8 @@
 "settingsSecretsAllowedBySetting" = "내 설정으로 허용됨";
 "settingsSecretsAllowedForItsTask" = "해당 작업에 허용됨";
 "settingsSecretsAllowedForItsTaskOn" = "%1$@에서 해당 작업에 허용됨";
-"settingsSecretsAllowedForTaskRow" = "%1$@이(가) “%2$@”에 사용할 수 있어요";
-"settingsSecretsAllowedForTaskRowOn" = "%1$@의 %2$@이(가) “%3$@”에 사용할 수 있어요";
+"settingsSecretsAllowedForTaskRow" = "“%2$@”의 어떤 프로그램이든 %1$@을(를) 사용할 수 있어요";
+"settingsSecretsAllowedForTaskRowOn" = "%1$@에서 “%3$@”의 어떤 프로그램이든 %2$@을(를) 사용할 수 있어요";
 "settingsSecretsAlwaysConfirm" = "%1$@을(를) “항상 허용”으로 설정해서 선원들이 실행하는 어떤 프로그램이든 묻지 않고 사용할 수 있게 해요.";
 "settingsSecretsAlwaysLabel" = "선원들의 사용";
 "settingsSecretsAlwaysNote" = "선원들이 실행하는 어떤 프로그램이든 내 어느 컴퓨터에서든 카드 없이 이 키를 사용할 수 있어요. 받는 쪽은 그것을 보관하거나 보낼 수 있어요. 제공업체에서 지출 한도를 걸어 둔 키에만 선택하세요.";

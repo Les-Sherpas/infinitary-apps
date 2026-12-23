@@ -4731,10 +4731,10 @@
 "secretsApprovalSecret" = "Sekret";
 "secretsApprovalSecrets" = "Sekrety";
 "secretsApprovalSends" = "Wysyła do";
-"secretsApprovalTaskMany" = "%1$@ z tymi sekretami, z dowolnym skryptem";
-"secretsApprovalTaskManyOn" = "%2$@ na komputerze %1$@ z tymi sekretami, z dowolnym skryptem";
-"secretsApprovalTaskOne" = "%1$@ z tym sekretem, z dowolnym skryptem";
-"secretsApprovalTaskOneOn" = "%2$@ na komputerze %1$@ z tym sekretem, z dowolnym skryptem";
+"secretsApprovalTaskMany" = "Dowolny program w tym zadaniu z tymi sekretami, do zamknięcia zadania";
+"secretsApprovalTaskManyOn" = "Dowolny program w tym zadaniu na komputerze %1$@ z tymi sekretami, do zamknięcia zadania";
+"secretsApprovalTaskOne" = "Dowolny program w tym zadaniu z tym sekretem, do zamknięcia zadania";
+"secretsApprovalTaskOneOn" = "Dowolny program w tym zadaniu na komputerze %1$@ z tym sekretem, do zamknięcia zadania";
 "secretsApprovalTitleApp" = "Przekazać %1$@ aplikacji Infinitary?";
 "secretsApprovalTitleProgram" = "Przekazać %2$@ programowi %1$@?";
 "secretsApprovalTitleProgramOne" = "Przekazać %1$@ programowi %2$@?";
@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "Jedno potwierdzenie odciskiem palca lub hasłem zezwala na każdy zaznaczony wiersz. Użycie, które pojawi się, gdy już to obejrzysz, wymaga osobnej zgody.";
 "secretsRowsConfirmElsewhere" = "Ten komputer nie może potwierdzić, że to ty, więc zezwól stąd: %1$@ – jedno naciśnięcie tam zezwala na każdy zaznaczony wiersz.";
 "secretsRowsDeny" = "Odmawia w każdym wierszu; każdy członek załogi się o tym dowie";
-"secretsRowsEachTask" = "Program z każdego zaznaczonego wiersza ze swoimi sekretami, uruchamiający dowolny skrypt, w zadaniu z tego wiersza";
+"secretsRowsEachTask" = "Dowolny program w zadaniu każdego zaznaczonego wiersza z sekretami tego wiersza, do zamknięcia zadania";
 "secretsRowsJoined" = "Dołączyło, gdy ta karta czekała";
 "secretsRowsLead" = "Czekają na tym komputerze, od najstarszego. Każdy wiersz jest od razu zaznaczony; odznacz „Zezwól” przy tych, których nie chcesz uruchamiać.";
 "secretsRowsNoneTicked" = "Żaden wiersz nie jest zaznaczony, więc na nic nie zezwolono. Zaznacz wiersz albo wybierz „Nie teraz”.";
@@ -6834,8 +6834,8 @@
 "settingsSecretsAllowedBySetting" = "Dozwolony przez twoje ustawienie";
 "settingsSecretsAllowedForItsTask" = "Dozwolony dla swojego zadania";
 "settingsSecretsAllowedForItsTaskOn" = "Dozwolony dla swojego zadania na komputerze %1$@";
-"settingsSecretsAllowedForTaskRow" = "Program %1$@ może go używać w zadaniu „%2$@”";
-"settingsSecretsAllowedForTaskRowOn" = "Program %2$@ na komputerze %1$@ może go używać w zadaniu „%3$@”";
+"settingsSecretsAllowedForTaskRow" = "Dowolny program w zadaniu „%2$@” może używać: %1$@";
+"settingsSecretsAllowedForTaskRowOn" = "Dowolny program w zadaniu „%3$@” na komputerze %1$@ może używać: %2$@";
 "settingsSecretsAlwaysConfirm" = "Ustaw sekret %1$@ na „Zawsze dozwolone”, aby każdy program uruchamiany przez załogę mógł go używać bez pytania ciebie.";
 "settingsSecretsAlwaysLabel" = "Użycie przez załogę";
 "settingsSecretsAlwaysNote" = "Każdy program uruchamiany przez twoją załogę może używać tego klucza, na dowolnym z twoich komputerów, bez karty. To, co go otrzyma, może go zachować lub wysłać. Wybierz to tylko dla klucza z limitem wydatków u jego dostawcy.";

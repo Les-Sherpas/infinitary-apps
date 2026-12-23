@@ -5934,10 +5934,10 @@
     <string name="secretsApprovalSecret">Секрет</string>
     <string name="secretsApprovalSecrets">Секреты</string>
     <string name="secretsApprovalSends">Куда отправляет</string>
-    <string name="secretsApprovalTaskMany">Программа %1$s с этими секретами, выполняющая любой скрипт</string>
-    <string name="secretsApprovalTaskManyOn">Программа %2$s на компьютере %1$s с этими секретами, выполняющая любой скрипт</string>
-    <string name="secretsApprovalTaskOne">Программа %1$s с этим секретом, выполняющая любой скрипт</string>
-    <string name="secretsApprovalTaskOneOn">Программа %2$s на компьютере %1$s с этим секретом, выполняющая любой скрипт</string>
+    <string name="secretsApprovalTaskMany">Любая программа в этой задаче с этими секретами, пока задача не закроется</string>
+    <string name="secretsApprovalTaskManyOn">Любая программа в этой задаче на компьютере %1$s с этими секретами, пока задача не закроется</string>
+    <string name="secretsApprovalTaskOne">Любая программа в этой задаче с этим секретом, пока задача не закроется</string>
+    <string name="secretsApprovalTaskOneOn">Любая программа в этой задаче на компьютере %1$s с этим секретом, пока задача не закроется</string>
     <string name="secretsApprovalTitleApp">Передать %1$s приложению Infinitary?</string>
     <string name="secretsApprovalTitleProgram">Передать %2$s программе %1$s?</string>
     <string name="secretsApprovalTitleProgramOne">Передать %1$s программе %2$s?</string>
@@ -6074,7 +6074,7 @@
         <item quantity="other">Разрешить %1$s показанной в Infinitary программы использовать свои секреты до конца их задач.</item>
     </plurals>
     <string name="secretsRowsDeny">Отклоняет все строки; каждый член экипажа узнает об этом</string>
-    <string name="secretsRowsEachTask">Программа каждой отмеченной строки с её секретами, выполняющая любой скрипт, для задачи этой строки</string>
+    <string name="secretsRowsEachTask">Любая программа в задаче каждой отмеченной строки с секретами этой строки, пока задача не закроется</string>
     <string name="secretsRowsJoined">Добавлено, пока карточка ждала</string>
     <string name="secretsRowsLead">Ждут на этом компьютере, сначала самые старые. Каждая строка отмечена; снимите отметку «Разрешить» там, где запуск не нужен.</string>
     <string name="secretsRowsNoneTicked">Ни одна строка не отмечена, поэтому ничего не разрешено. Отметьте строку или выберите «Не сейчас».</string>
@@ -8373,8 +8373,8 @@
     <string name="settingsSecretsAllowedBySetting">Разрешено вашей настройкой</string>
     <string name="settingsSecretsAllowedForItsTask">Разрешено для своей задачи</string>
     <string name="settingsSecretsAllowedForItsTaskOn">Разрешено для своей задачи на компьютере %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRow">%1$s может использовать его для задачи «%2$s»</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">%2$s на компьютере %1$s может использовать его для задачи «%3$s»</string>
+    <string name="settingsSecretsAllowedForTaskRow">Любая программа задачи «%2$s» может использовать: %1$s</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">Любая программа задачи «%3$s» на компьютере %1$s может использовать: %2$s</string>
     <string name="settingsSecretsAlwaysConfirm">Задать секрету %1$s «Всегда разрешено», чтобы любая программа, которую запускает экипаж, могла использовать его, не спрашивая вас.</string>
     <string name="settingsSecretsAlwaysLabel">Использование экипажем</string>
     <string name="settingsSecretsAlwaysNote">Любая программа, которую запускает ваш экипаж, может использовать этот ключ на любом из ваших компьютеров без карточки. Получатель может его сохранить или отправить. Выбирайте это только для ключа с лимитом расходов у его провайдера.</string>

@@ -144165,151 +144165,147 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Sends to`;
   }
-  function secretsApprovalTaskMany(input2) {
-    const program2 = input2.program;
+  function secretsApprovalTaskMany() {
     switch (currentLanguage()) {
       case "ar":
-        return `${program2} مع هذه الأسرار، مهما كان البرنامج النصي`;
+        return `أي برنامج في هذه المهمة مع هذه الأسرار، حتى تُغلق المهمة`;
       case "cs":
-        return `${program2} s těmito tajnými údaji, s libovolným skriptem`;
+        return `Jakýkoli program v tomto úkolu s těmito tajnými údaji, dokud úkol neskončí`;
       case "de":
-        return `${program2} mit diesen Geheimnissen, mit jedem Skript`;
+        return `Jedes Programm in dieser Aufgabe mit diesen Geheimnissen, bis die Aufgabe endet`;
       case "es":
-        return `${program2} con estos secretos, con cualquier script`;
+        return `Cualquier programa de esta tarea con estos secretos, hasta que la tarea se cierre`;
       case "fr":
-        return `${program2} avec ces secrets, quel que soit le script`;
+        return `N’importe quel programme de cette tâche avec ces secrets, jusqu’à la fin de la tâche`;
       case "ja":
-        return `これらのシークレットを使う ${program2}。どのスクリプトでも`;
+        return `このタスク内のどのプログラムでも、これらのシークレットを使えます。タスクが閉じるまで`;
       case "ko":
-        return `이 비밀 정보들을 쓰는 ${program2}, 어떤 스크립트든`;
+        return `이 작업의 어떤 프로그램이든 이 비밀 정보들을 사용, 작업이 닫힐 때까지`;
       case "pl":
-        return `${program2} z tymi sekretami, z dowolnym skryptem`;
+        return `Dowolny program w tym zadaniu z tymi sekretami, do zamknięcia zadania`;
       case "pt-BR":
-        return `${program2} com estes segredos, rodando qualquer script`;
+        return `Qualquer programa desta tarefa com estes segredos, até a tarefa ser encerrada`;
       case "ru":
-        return `Программа ${program2} с этими секретами, выполняющая любой скрипт`;
+        return `Любая программа в этой задаче с этими секретами, пока задача не закроется`;
       case "vi":
-        return `${program2} cùng các bí mật này, chạy bất kỳ tập lệnh nào`;
+        return `Mọi chương trình trong tác vụ này cùng các bí mật này, cho đến khi tác vụ đóng`;
       case "zh-Hans":
-        return `使用这些机密的 ${program2}，可运行任何脚本`;
+        return `此任务中的任何程序都可使用这些机密，直到任务关闭`;
       case "zh-Hant":
-        return `使用這些機密的 ${program2}，可執行任何指令碼`;
+        return `此任務中的任何程式都可使用這些機密，直到任務關閉`;
       case "en-XA":
-        return `[${program2} ŵîţĥ ţĥéšé šéçŕéţš, ŕûññîñĝ áñý šçŕîþţ ~~~~~~~~~~~~~]`;
+        return `[Åñý þŕöĝŕáɱ îñ ţĥîš ţášķ ŵîţĥ ţĥéšé šéçŕéţš, ûñţîļ ţĥé ţášķ çļöšéš ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${program2}‮ with these secrets, running any script‬`;
+        return `‮Any program in this task with these secrets, until the task closes‬`;
     }
-    return `${program2} with these secrets, running any script`;
+    return `Any program in this task with these secrets, until the task closes`;
   }
   function secretsApprovalTaskManyOn(input2) {
     const computer = input2.computer;
-    const program2 = input2.program;
     switch (currentLanguage()) {
       case "ar":
-        return `${program2} على ${computer} مع هذه الأسرار، مهما كان البرنامج النصي`;
+        return `أي برنامج في هذه المهمة على ${computer} مع هذه الأسرار، حتى تُغلق المهمة`;
       case "cs":
-        return `${program2} na počítači ${computer} s těmito tajnými údaji, s libovolným skriptem`;
+        return `Jakýkoli program v tomto úkolu na počítači ${computer} s těmito tajnými údaji, dokud úkol neskončí`;
       case "de":
-        return `${program2} auf ${computer} mit diesen Geheimnissen, mit jedem Skript`;
+        return `Jedes Programm in dieser Aufgabe auf ${computer} mit diesen Geheimnissen, bis die Aufgabe endet`;
       case "es":
-        return `${program2} en ${computer} con estos secretos, con cualquier script`;
+        return `Cualquier programa de esta tarea en ${computer} con estos secretos, hasta que la tarea se cierre`;
       case "fr":
-        return `${program2} sur ${computer} avec ces secrets, quel que soit le script`;
+        return `N’importe quel programme de cette tâche sur ${computer} avec ces secrets, jusqu’à la fin de la tâche`;
       case "ja":
-        return `${computer} でこれらのシークレットを使う ${program2}。どのスクリプトでも`;
+        return `${computer} 上のこのタスク内のどのプログラムでも、これらのシークレットを使えます。タスクが閉じるまで`;
       case "ko":
-        return `${computer}에서 이 비밀 정보들을 쓰는 ${program2}, 어떤 스크립트든`;
+        return `${computer}에서 이 작업의 어떤 프로그램이든 이 비밀 정보들을 사용, 작업이 닫힐 때까지`;
       case "pl":
-        return `${program2} na komputerze ${computer} z tymi sekretami, z dowolnym skryptem`;
+        return `Dowolny program w tym zadaniu na komputerze ${computer} z tymi sekretami, do zamknięcia zadania`;
       case "pt-BR":
-        return `${program2} em ${computer} com estes segredos, rodando qualquer script`;
+        return `Qualquer programa desta tarefa em ${computer} com estes segredos, até a tarefa ser encerrada`;
       case "ru":
-        return `Программа ${program2} на компьютере ${computer} с этими секретами, выполняющая любой скрипт`;
+        return `Любая программа в этой задаче на компьютере ${computer} с этими секретами, пока задача не закроется`;
       case "vi":
-        return `${program2} trên ${computer} cùng các bí mật này, chạy bất kỳ tập lệnh nào`;
+        return `Mọi chương trình trong tác vụ này trên ${computer} cùng các bí mật này, cho đến khi tác vụ đóng`;
       case "zh-Hans":
-        return `${computer} 上使用这些机密的 ${program2}，可运行任何脚本`;
+        return `此任务中在 ${computer} 上的任何程序都可使用这些机密，直到任务关闭`;
       case "zh-Hant":
-        return `${computer} 上使用這些機密的 ${program2}，可執行任何指令碼`;
+        return `此任務中在 ${computer} 上的任何程式都可使用這些機密，直到任務關閉`;
       case "en-XA":
-        return `[${program2} öñ ${computer} ŵîţĥ ţĥéšé šéçŕéţš, ŕûññîñĝ áñý šçŕîþţ ~~~~~~~~~~~~~~~]`;
+        return `[Åñý þŕöĝŕáɱ îñ ţĥîš ţášķ öñ ${computer} ŵîţĥ ţĥéšé šéçŕéţš, ûñţîļ ţĥé ţášķ çļöšéš ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${program2}‮ on ‬${computer}‮ with these secrets, running any script‬`;
+        return `‮Any program in this task on ‬${computer}‮ with these secrets, until the task closes‬`;
     }
-    return `${program2} on ${computer} with these secrets, running any script`;
+    return `Any program in this task on ${computer} with these secrets, until the task closes`;
   }
-  function secretsApprovalTaskOne(input2) {
-    const program2 = input2.program;
+  function secretsApprovalTaskOne() {
     switch (currentLanguage()) {
       case "ar":
-        return `${program2} مع هذا السر، مهما كان البرنامج النصي`;
+        return `أي برنامج في هذه المهمة مع هذا السر، حتى تُغلق المهمة`;
       case "cs":
-        return `${program2} s tímto tajným údajem, s libovolným skriptem`;
+        return `Jakýkoli program v tomto úkolu s tímto tajným údajem, dokud úkol neskončí`;
       case "de":
-        return `${program2} mit diesem Geheimnis, mit jedem Skript`;
+        return `Jedes Programm in dieser Aufgabe mit diesem Geheimnis, bis die Aufgabe endet`;
       case "es":
-        return `${program2} con este secreto, con cualquier script`;
+        return `Cualquier programa de esta tarea con este secreto, hasta que la tarea se cierre`;
       case "fr":
-        return `${program2} avec ce secret, quel que soit le script`;
+        return `N’importe quel programme de cette tâche avec ce secret, jusqu’à la fin de la tâche`;
       case "ja":
-        return `このシークレットを使う ${program2}。どのスクリプトでも`;
+        return `このタスク内のどのプログラムでも、このシークレットを使えます。タスクが閉じるまで`;
       case "ko":
-        return `이 비밀 정보를 쓰는 ${program2}, 어떤 스크립트든`;
+        return `이 작업의 어떤 프로그램이든 이 비밀 정보를 사용, 작업이 닫힐 때까지`;
       case "pl":
-        return `${program2} z tym sekretem, z dowolnym skryptem`;
+        return `Dowolny program w tym zadaniu z tym sekretem, do zamknięcia zadania`;
       case "pt-BR":
-        return `${program2} com este segredo, rodando qualquer script`;
+        return `Qualquer programa desta tarefa com este segredo, até a tarefa ser encerrada`;
       case "ru":
-        return `Программа ${program2} с этим секретом, выполняющая любой скрипт`;
+        return `Любая программа в этой задаче с этим секретом, пока задача не закроется`;
       case "vi":
-        return `${program2} cùng bí mật này, chạy bất kỳ tập lệnh nào`;
+        return `Mọi chương trình trong tác vụ này cùng bí mật này, cho đến khi tác vụ đóng`;
       case "zh-Hans":
-        return `使用此机密的 ${program2}，可运行任何脚本`;
+        return `此任务中的任何程序都可使用此机密，直到任务关闭`;
       case "zh-Hant":
-        return `使用此機密的 ${program2}，可執行任何指令碼`;
+        return `此任務中的任何程式都可使用此機密，直到任務關閉`;
       case "en-XA":
-        return `[${program2} ŵîţĥ ţĥîš šéçŕéţ, ŕûññîñĝ áñý šçŕîþţ ~~~~~~~~~~~~~]`;
+        return `[Åñý þŕöĝŕáɱ îñ ţĥîš ţášķ ŵîţĥ ţĥîš šéçŕéţ, ûñţîļ ţĥé ţášķ çļöšéš ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${program2}‮ with this secret, running any script‬`;
+        return `‮Any program in this task with this secret, until the task closes‬`;
     }
-    return `${program2} with this secret, running any script`;
+    return `Any program in this task with this secret, until the task closes`;
   }
   function secretsApprovalTaskOneOn(input2) {
     const computer = input2.computer;
-    const program2 = input2.program;
     switch (currentLanguage()) {
       case "ar":
-        return `${program2} على ${computer} مع هذا السر، مهما كان البرنامج النصي`;
+        return `أي برنامج في هذه المهمة على ${computer} مع هذا السر، حتى تُغلق المهمة`;
       case "cs":
-        return `${program2} na počítači ${computer} s tímto tajným údajem, s libovolným skriptem`;
+        return `Jakýkoli program v tomto úkolu na počítači ${computer} s tímto tajným údajem, dokud úkol neskončí`;
       case "de":
-        return `${program2} auf ${computer} mit diesem Geheimnis, mit jedem Skript`;
+        return `Jedes Programm in dieser Aufgabe auf ${computer} mit diesem Geheimnis, bis die Aufgabe endet`;
       case "es":
-        return `${program2} en ${computer} con este secreto, con cualquier script`;
+        return `Cualquier programa de esta tarea en ${computer} con este secreto, hasta que la tarea se cierre`;
       case "fr":
-        return `${program2} sur ${computer} avec ce secret, quel que soit le script`;
+        return `N’importe quel programme de cette tâche sur ${computer} avec ce secret, jusqu’à la fin de la tâche`;
       case "ja":
-        return `${computer} でこのシークレットを使う ${program2}。どのスクリプトでも`;
+        return `${computer} 上のこのタスク内のどのプログラムでも、このシークレットを使えます。タスクが閉じるまで`;
       case "ko":
-        return `${computer}에서 이 비밀 정보를 쓰는 ${program2}, 어떤 스크립트든`;
+        return `${computer}에서 이 작업의 어떤 프로그램이든 이 비밀 정보를 사용, 작업이 닫힐 때까지`;
       case "pl":
-        return `${program2} na komputerze ${computer} z tym sekretem, z dowolnym skryptem`;
+        return `Dowolny program w tym zadaniu na komputerze ${computer} z tym sekretem, do zamknięcia zadania`;
       case "pt-BR":
-        return `${program2} em ${computer} com este segredo, rodando qualquer script`;
+        return `Qualquer programa desta tarefa em ${computer} com este segredo, até a tarefa ser encerrada`;
       case "ru":
-        return `Программа ${program2} на компьютере ${computer} с этим секретом, выполняющая любой скрипт`;
+        return `Любая программа в этой задаче на компьютере ${computer} с этим секретом, пока задача не закроется`;
       case "vi":
-        return `${program2} trên ${computer} cùng bí mật này, chạy bất kỳ tập lệnh nào`;
+        return `Mọi chương trình trong tác vụ này trên ${computer} cùng bí mật này, cho đến khi tác vụ đóng`;
       case "zh-Hans":
-        return `${computer} 上使用此机密的 ${program2}，可运行任何脚本`;
+        return `此任务中在 ${computer} 上的任何程序都可使用此机密，直到任务关闭`;
       case "zh-Hant":
-        return `${computer} 上使用此機密的 ${program2}，可執行任何指令碼`;
+        return `此任務中在 ${computer} 上的任何程式都可使用此機密，直到任務關閉`;
       case "en-XA":
-        return `[${program2} öñ ${computer} ŵîţĥ ţĥîš šéçŕéţ, ŕûññîñĝ áñý šçŕîþţ ~~~~~~~~~~~~~~]`;
+        return `[Åñý þŕöĝŕáɱ îñ ţĥîš ţášķ öñ ${computer} ŵîţĥ ţĥîš šéçŕéţ, ûñţîļ ţĥé ţášķ çļöšéš ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${program2}‮ on ‬${computer}‮ with this secret, running any script‬`;
+        return `‮Any program in this task on ‬${computer}‮ with this secret, until the task closes‬`;
     }
-    return `${program2} on ${computer} with this secret, running any script`;
+    return `Any program in this task on ${computer} with this secret, until the task closes`;
   }
   function secretsApprovalTitleApp(input2) {
     const secrets = input2.secrets;
@@ -148571,37 +148567,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function secretsRowsEachTask() {
     switch (currentLanguage()) {
       case "ar":
-        return `برنامج كل صف محدد مع أسراره، مهما كان البرنامج النصي، لمهمة ذلك الصف`;
+        return `أي برنامج في مهمة كل صف محدد مع أسرار ذلك الصف، حتى تُغلق المهمة`;
       case "cs":
-        return `Program každého zaškrtnutého řádku s jeho tajnými údaji, s libovolným skriptem, pro úkol daného řádku`;
+        return `Jakýkoli program v úkolu každého zaškrtnutého řádku s tajnými údaji daného řádku, dokud úkol neskončí`;
       case "de":
-        return `Das Programm jeder angehakten Zeile mit ihren Geheimnissen, mit jedem Skript, für die Aufgabe dieser Zeile`;
+        return `Jedes Programm in der Aufgabe jeder angehakten Zeile mit den Geheimnissen dieser Zeile, bis die Aufgabe endet`;
       case "es":
-        return `El programa de cada fila marcada con sus secretos, con cualquier script, para la tarea de esa fila`;
+        return `Cualquier programa de la tarea de cada fila marcada con los secretos de esa fila, hasta que la tarea se cierre`;
       case "fr":
-        return `Le programme de chaque ligne cochée avec ses secrets, quel que soit le script, pour la tâche de cette ligne`;
+        return `N’importe quel programme de la tâche de chaque ligne cochée avec les secrets de cette ligne, jusqu’à la fin de la tâche`;
       case "ja":
-        return `チェックした各行のプログラムとそのシークレット。どのスクリプトでも、その行のタスクで`;
+        return `チェックした各行のタスク内のどのプログラムでも、その行のシークレットを使えます。タスクが閉じるまで`;
       case "ko":
-        return `선택한 각 줄의 프로그램과 그 비밀 정보, 어떤 스크립트든, 그 줄의 작업에서`;
+        return `선택한 각 줄의 작업에 있는 어떤 프로그램이든 그 줄의 비밀 정보를 사용, 작업이 닫힐 때까지`;
       case "pl":
-        return `Program z każdego zaznaczonego wiersza ze swoimi sekretami, uruchamiający dowolny skrypt, w zadaniu z tego wiersza`;
+        return `Dowolny program w zadaniu każdego zaznaczonego wiersza z sekretami tego wiersza, do zamknięcia zadania`;
       case "pt-BR":
-        return `O programa de cada linha marcada com seus segredos, rodando qualquer script, na tarefa dessa linha`;
+        return `Qualquer programa da tarefa de cada linha marcada com os segredos dessa linha, até a tarefa ser encerrada`;
       case "ru":
-        return `Программа каждой отмеченной строки с её секретами, выполняющая любой скрипт, для задачи этой строки`;
+        return `Любая программа в задаче каждой отмеченной строки с секретами этой строки, пока задача не закроется`;
       case "vi":
-        return `Chương trình của mỗi dòng được chọn cùng các bí mật của nó, chạy bất kỳ tập lệnh nào, trong tác vụ của dòng đó`;
+        return `Mọi chương trình trong tác vụ của mỗi dòng được chọn cùng các bí mật của dòng đó, cho đến khi tác vụ đóng`;
       case "zh-Hans":
-        return `每个已勾选行的程序及其机密，可运行任何脚本，限该行的任务`;
+        return `每个已勾选行的任务中的任何程序都可使用该行的机密，直到任务关闭`;
       case "zh-Hant":
-        return `每個已勾選列的程式及其機密，可執行任何指令碼，限該列的任務`;
+        return `每個已勾選列的任務中的任何程式都可使用該列的機密，直到任務關閉`;
       case "en-XA":
-        return `[Éáçĥ ţîçķéð ŕöŵ'š þŕöĝŕáɱ ŵîţĥ îţš šéçŕéţš, ŕûññîñĝ áñý šçŕîþţ, ƒöŕ ţĥáţ ŕöŵ'š ţášķ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñý þŕöĝŕáɱ îñ éáçĥ ţîçķéð ŕöŵ'š ţášķ ŵîţĥ ţĥáţ ŕöŵ'š šéçŕéţš, ûñţîļ ţĥé ţášķ çļöšéš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each ticked row's program with its secrets, running any script, for that row's task‬`;
+        return `‮Any program in each ticked row's task with that row's secrets, until the task closes‬`;
     }
-    return `Each ticked row's program with its secrets, running any script, for that row's task`;
+    return `Any program in each ticked row's task with that row's secrets, until the task closes`;
   }
   function secretsRowsJoined() {
     switch (currentLanguage()) {
@@ -225999,79 +225995,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Allowed for its task on ${computer}`;
   }
   function settingsSecretsAllowedForTaskRow(input2) {
-    const program2 = input2.program;
+    const secrets = input2.secrets;
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
-        return `يمكن لـ ${program2} استخدامه في «${task}»`;
+        return `يمكن لأي برنامج في «${task}» استخدام ${secrets}`;
       case "cs":
-        return `${program2} ho smí použít pro „${task}“`;
+        return `Jakýkoli program v úkolu „${task}“ smí použít ${secrets}`;
       case "de":
-        return `${program2} darf es für „${task}“ nutzen`;
+        return `Jedes Programm in „${task}“ darf ${secrets} nutzen`;
       case "es":
-        return `${program2} puede usarlo para «${task}»`;
+        return `Cualquier programa de «${task}» puede usar ${secrets}`;
       case "fr":
-        return `${program2} peut l’utiliser pour « ${task} »`;
+        return `N’importe quel programme de « ${task} » peut utiliser ${secrets}`;
       case "ja":
-        return `${program2} は「${task}」で使えます`;
+        return `「${task}」内のどのプログラムでも ${secrets} を使えます`;
       case "ko":
-        return `${program2}이(가) “${task}”에 사용할 수 있어요`;
+        return `“${task}”의 어떤 프로그램이든 ${secrets}을(를) 사용할 수 있어요`;
       case "pl":
-        return `Program ${program2} może go używać w zadaniu „${task}”`;
+        return `Dowolny program w zadaniu „${task}” może używać: ${secrets}`;
       case "pt-BR":
-        return `${program2} pode usá-lo em “${task}”`;
+        return `Qualquer programa de “${task}” pode usar ${secrets}`;
       case "ru":
-        return `${program2} может использовать его для задачи «${task}»`;
+        return `Любая программа задачи «${task}» может использовать: ${secrets}`;
       case "vi":
-        return `${program2} có thể dùng mục này cho “${task}”`;
+        return `Mọi chương trình trong “${task}” có thể dùng ${secrets}`;
       case "zh-Hans":
-        return `${program2} 可在“${task}”中使用`;
+        return `“${task}”中的任何程序都可使用 ${secrets}`;
       case "zh-Hant":
-        return `${program2} 可在「${task}」中使用`;
+        return `「${task}」中的任何程式都可使用 ${secrets}`;
       case "en-XA":
-        return `[${program2} ɱáý ûšé îţ ƒöŕ “${task}” ~~~~~~]`;
+        return `[Åñý þŕöĝŕáɱ îñ “${task}” ɱáý ûšé ${secrets} ~~~~~~~~~]`;
       case "ar-XB":
-        return `${program2}‮ may use it for “‬${task}‮”‬`;
+        return `‮Any program in “‬${task}‮” may use ‬${secrets}`;
     }
-    return `${program2} may use it for “${task}”`;
+    return `Any program in “${task}” may use ${secrets}`;
   }
   function settingsSecretsAllowedForTaskRowOn(input2) {
     const computer = input2.computer;
-    const program2 = input2.program;
+    const secrets = input2.secrets;
     const task = input2.task;
     switch (currentLanguage()) {
       case "ar":
-        return `يمكن لـ ${program2} على ${computer} استخدامه في «${task}»`;
+        return `يمكن لأي برنامج في «${task}» على ${computer} استخدام ${secrets}`;
       case "cs":
-        return `${program2} na počítači ${computer} ho smí použít pro „${task}“`;
+        return `Jakýkoli program v úkolu „${task}“ na počítači ${computer} smí použít ${secrets}`;
       case "de":
-        return `${program2} auf ${computer} darf es für „${task}“ nutzen`;
+        return `Jedes Programm in „${task}“ auf ${computer} darf ${secrets} nutzen`;
       case "es":
-        return `${program2} en ${computer} puede usarlo para «${task}»`;
+        return `Cualquier programa de «${task}» en ${computer} puede usar ${secrets}`;
       case "fr":
-        return `${program2} sur ${computer} peut l’utiliser pour « ${task} »`;
+        return `N’importe quel programme de « ${task} » sur ${computer} peut utiliser ${secrets}`;
       case "ja":
-        return `${computer} の ${program2} は「${task}」で使えます`;
+        return `${computer} 上の「${task}」内のどのプログラムでも ${secrets} を使えます`;
       case "ko":
-        return `${computer}의 ${program2}이(가) “${task}”에 사용할 수 있어요`;
+        return `${computer}에서 “${task}”의 어떤 프로그램이든 ${secrets}을(를) 사용할 수 있어요`;
       case "pl":
-        return `Program ${program2} na komputerze ${computer} może go używać w zadaniu „${task}”`;
+        return `Dowolny program w zadaniu „${task}” na komputerze ${computer} może używać: ${secrets}`;
       case "pt-BR":
-        return `${program2} em ${computer} pode usá-lo em “${task}”`;
+        return `Qualquer programa de “${task}” em ${computer} pode usar ${secrets}`;
       case "ru":
-        return `${program2} на компьютере ${computer} может использовать его для задачи «${task}»`;
+        return `Любая программа задачи «${task}» на компьютере ${computer} может использовать: ${secrets}`;
       case "vi":
-        return `${program2} trên ${computer} có thể dùng mục này cho “${task}”`;
+        return `Mọi chương trình trong “${task}” trên ${computer} có thể dùng ${secrets}`;
       case "zh-Hans":
-        return `${computer} 上的 ${program2} 可在“${task}”中使用`;
+        return `“${task}”中在 ${computer} 上的任何程序都可使用 ${secrets}`;
       case "zh-Hant":
-        return `${computer} 上的 ${program2} 可在「${task}」中使用`;
+        return `「${task}」中在 ${computer} 上的任何程式都可使用 ${secrets}`;
       case "en-XA":
-        return `[${program2} öñ ${computer} ɱáý ûšé îţ ƒöŕ “${task}” ~~~~~~~~]`;
+        return `[Åñý þŕöĝŕáɱ îñ “${task}” öñ ${computer} ɱáý ûšé ${secrets} ~~~~~~~~~~]`;
       case "ar-XB":
-        return `${program2}‮ on ‬${computer}‮ may use it for “‬${task}‮”‬`;
+        return `‮Any program in “‬${task}‮” on ‬${computer}‮ may use ‬${secrets}`;
     }
-    return `${program2} on ${computer} may use it for “${task}”`;
+    return `Any program in “${task}” on ${computer} may use ${secrets}`;
   }
   function settingsSecretsAlwaysConfirm(input2) {
     const name = input2.name;
@@ -298582,10 +298578,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsApprovalSecret": [],
     "secretsApprovalSecrets": [],
     "secretsApprovalSends": [],
-    "secretsApprovalTaskMany": ["program"],
-    "secretsApprovalTaskManyOn": ["computer", "program"],
-    "secretsApprovalTaskOne": ["program"],
-    "secretsApprovalTaskOneOn": ["computer", "program"],
+    "secretsApprovalTaskMany": [],
+    "secretsApprovalTaskManyOn": ["computer"],
+    "secretsApprovalTaskOne": [],
+    "secretsApprovalTaskOneOn": ["computer"],
     "secretsApprovalTitleApp": ["secrets"],
     "secretsApprovalTitleProgram": ["program", "secrets"],
     "secretsApprovalTitleProgramOne": ["name", "program"],
@@ -300741,8 +300737,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsAllowedBySetting": [],
     "settingsSecretsAllowedForItsTask": [],
     "settingsSecretsAllowedForItsTaskOn": ["computer"],
-    "settingsSecretsAllowedForTaskRow": ["program", "task"],
-    "settingsSecretsAllowedForTaskRowOn": ["computer", "program", "task"],
+    "settingsSecretsAllowedForTaskRow": ["secrets", "task"],
+    "settingsSecretsAllowedForTaskRowOn": ["computer", "secrets", "task"],
     "settingsSecretsAlwaysConfirm": ["name"],
     "settingsSecretsAlwaysLabel": [],
     "settingsSecretsAlwaysNote": [],

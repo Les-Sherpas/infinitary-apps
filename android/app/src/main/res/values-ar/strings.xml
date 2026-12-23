@@ -6334,10 +6334,10 @@
     <string name="secretsApprovalSecret">السر</string>
     <string name="secretsApprovalSecrets">الأسرار</string>
     <string name="secretsApprovalSends">يرسل إلى</string>
-    <string name="secretsApprovalTaskMany">%1$s مع هذه الأسرار، مهما كان البرنامج النصي</string>
-    <string name="secretsApprovalTaskManyOn">%2$s على %1$s مع هذه الأسرار، مهما كان البرنامج النصي</string>
-    <string name="secretsApprovalTaskOne">%1$s مع هذا السر، مهما كان البرنامج النصي</string>
-    <string name="secretsApprovalTaskOneOn">%2$s على %1$s مع هذا السر، مهما كان البرنامج النصي</string>
+    <string name="secretsApprovalTaskMany">أي برنامج في هذه المهمة مع هذه الأسرار، حتى تُغلق المهمة</string>
+    <string name="secretsApprovalTaskManyOn">أي برنامج في هذه المهمة على %1$s مع هذه الأسرار، حتى تُغلق المهمة</string>
+    <string name="secretsApprovalTaskOne">أي برنامج في هذه المهمة مع هذا السر، حتى تُغلق المهمة</string>
+    <string name="secretsApprovalTaskOneOn">أي برنامج في هذه المهمة على %1$s مع هذا السر، حتى تُغلق المهمة</string>
     <string name="secretsApprovalTitleApp">هل تعطي %1$s إلى Infinitary؟</string>
     <string name="secretsApprovalTitleProgram">هل تعطي %2$s إلى %1$s؟</string>
     <string name="secretsApprovalTitleProgramOne">هل تعطي %1$s إلى %2$s؟</string>
@@ -6488,7 +6488,7 @@
         <item quantity="other">السماح لـ %1$s برنامج معروض في Infinitary باستخدام أسرارها حتى نهاية مهامها.</item>
     </plurals>
     <string name="secretsRowsDeny">يرفض كل الصفوف، ويعلم بذلك كل زميل في الطاقم</string>
-    <string name="secretsRowsEachTask">برنامج كل صف محدد مع أسراره، مهما كان البرنامج النصي، لمهمة ذلك الصف</string>
+    <string name="secretsRowsEachTask">أي برنامج في مهمة كل صف محدد مع أسرار ذلك الصف، حتى تُغلق المهمة</string>
     <string name="secretsRowsJoined">انضم بينما كانت هذه البطاقة تنتظر</string>
     <string name="secretsRowsLead">تنتظر على هذا الحاسوب، الأقدم أولًا. يأتي كل صف محددًا؛ ألغِ تحديد «السماح» لأي صف لا تريد تشغيله.</string>
     <string name="secretsRowsNoneTicked">لا يوجد صف محدد، لذا لم يُسمح بشيء. حدد صفًا، أو اختر «ليس الآن».</string>
@@ -8885,8 +8885,8 @@
     <string name="settingsSecretsAllowedBySetting">مسموح بإعدادك</string>
     <string name="settingsSecretsAllowedForItsTask">مسموح لمهمته</string>
     <string name="settingsSecretsAllowedForItsTaskOn">مسموح لمهمته على %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRow">يمكن لـ %1$s استخدامه في «%2$s»</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">يمكن لـ %2$s على %1$s استخدامه في «%3$s»</string>
+    <string name="settingsSecretsAllowedForTaskRow">يمكن لأي برنامج في «%2$s» استخدام %1$s</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">يمكن لأي برنامج في «%3$s» على %1$s استخدام %2$s</string>
     <string name="settingsSecretsAlwaysConfirm">ضبط %1$s على «مسموح دائمًا»، ليتمكن أي برنامج يشغّله الطاقم من استخدامه دون أن يسألك.</string>
     <string name="settingsSecretsAlwaysLabel">استخدام الطاقم</string>
     <string name="settingsSecretsAlwaysNote">يستطيع أي برنامج يشغّله طاقمك استخدام هذا المفتاح، على أي حاسوب من حواسيبك، دون بطاقة. ما يتلقّاه يمكنه الاحتفاظ به أو إرساله. اختر هذا فقط لمفتاح له حد للإنفاق لدى مزوّده.</string>

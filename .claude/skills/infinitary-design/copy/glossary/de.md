@@ -22,7 +22,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | agent plugins | Agenten-Plugins | Only the plugins turned on in the person's coding agent; a panel stays "Panel". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | KI-gestützter Agent | "KI-Agenten" for AI agents in general. |
 | Allow (secrets approval button) | „Erlauben“ |  |
-| Allow for this task (secrets approval button) | Für diese Aufgabe erlauben | Lets the same program use the secret again within one task. |
+| Allow for this task (secrets approval button) | Für diese Aufgabe erlauben | Lets any program in one task use the secret until the task closes. |
 | allowance reader (a command that reads an allowance Infinitary cannot) | Kontingent-Leser | The row's menu item and its tag's short form follow it. |
 | allowance reading, as of | Stand | "Stand: vor 5 Min.", "letzter Stand veraltet"; the allowance itself is "gelesen" ("kein Kontingent gelesen"). |
 | Always allow (secrets approval button) | Immer erlauben | Sets the secrets its run names to Always allowed. |

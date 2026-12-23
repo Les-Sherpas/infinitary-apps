@@ -5334,10 +5334,10 @@
     <string name="secretsApprovalSecret">机密</string>
     <string name="secretsApprovalSecrets">机密</string>
     <string name="secretsApprovalSends">发送到</string>
-    <string name="secretsApprovalTaskMany">使用这些机密的 %1$s，可运行任何脚本</string>
-    <string name="secretsApprovalTaskManyOn">%1$s 上使用这些机密的 %2$s，可运行任何脚本</string>
-    <string name="secretsApprovalTaskOne">使用此机密的 %1$s，可运行任何脚本</string>
-    <string name="secretsApprovalTaskOneOn">%1$s 上使用此机密的 %2$s，可运行任何脚本</string>
+    <string name="secretsApprovalTaskMany">此任务中的任何程序都可使用这些机密，直到任务关闭</string>
+    <string name="secretsApprovalTaskManyOn">此任务中在 %1$s 上的任何程序都可使用这些机密，直到任务关闭</string>
+    <string name="secretsApprovalTaskOne">此任务中的任何程序都可使用此机密，直到任务关闭</string>
+    <string name="secretsApprovalTaskOneOn">此任务中在 %1$s 上的任何程序都可使用此机密，直到任务关闭</string>
     <string name="secretsApprovalTitleApp">把 %1$s 交给 Infinitary？</string>
     <string name="secretsApprovalTitleProgram">将 %2$s 交给 %1$s？</string>
     <string name="secretsApprovalTitleProgramOne">将 %1$s 交给 %2$s？</string>
@@ -5453,7 +5453,7 @@
         <item quantity="other">允许 Infinitary 中显示的 %1$s 个程序在各自任务的剩余时间里使用其机密。</item>
     </plurals>
     <string name="secretsRowsDeny">拒绝每一行；每位船员都会收到通知</string>
-    <string name="secretsRowsEachTask">每个已勾选行的程序及其机密，可运行任何脚本，限该行的任务</string>
+    <string name="secretsRowsEachTask">每个已勾选行的任务中的任何程序都可使用该行的机密，直到任务关闭</string>
     <string name="secretsRowsJoined">在此卡片等待时加入</string>
     <string name="secretsRowsLead">在这台电脑上等待，最早的在前。每一行都已勾选；不想运行的，取消勾选“允许”。</string>
     <string name="secretsRowsNoneTicked">没有勾选任何行，因此没有允许任何使用。请勾选一行，或选择“暂不”。</string>
@@ -7605,8 +7605,8 @@
     <string name="settingsSecretsAllowedBySetting">按你的设置允许</string>
     <string name="settingsSecretsAllowedForItsTask">已为其任务允许</string>
     <string name="settingsSecretsAllowedForItsTaskOn">已在 %1$s 上为其任务允许</string>
-    <string name="settingsSecretsAllowedForTaskRow">%1$s 可在“%2$s”中使用</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">%1$s 上的 %2$s 可在“%3$s”中使用</string>
+    <string name="settingsSecretsAllowedForTaskRow">“%2$s”中的任何程序都可使用 %1$s</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">“%3$s”中在 %1$s 上的任何程序都可使用 %2$s</string>
     <string name="settingsSecretsAlwaysConfirm">将 %1$s 设为“始终允许”，让船员运行的任何程序都能使用它而无需询问你。</string>
     <string name="settingsSecretsAlwaysLabel">船员使用</string>
     <string name="settingsSecretsAlwaysNote">船员运行的任何程序都能在你的任何电脑上不经卡片使用这个密钥。接收它的一方可以保留或发送它。只为在服务商处设有支出上限的密钥选择此项。</string>

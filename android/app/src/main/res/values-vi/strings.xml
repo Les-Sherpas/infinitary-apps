@@ -5334,10 +5334,10 @@
     <string name="secretsApprovalSecret">Bí mật</string>
     <string name="secretsApprovalSecrets">Các bí mật</string>
     <string name="secretsApprovalSends">Gửi tới</string>
-    <string name="secretsApprovalTaskMany">%1$s cùng các bí mật này, chạy bất kỳ tập lệnh nào</string>
-    <string name="secretsApprovalTaskManyOn">%2$s trên %1$s cùng các bí mật này, chạy bất kỳ tập lệnh nào</string>
-    <string name="secretsApprovalTaskOne">%1$s cùng bí mật này, chạy bất kỳ tập lệnh nào</string>
-    <string name="secretsApprovalTaskOneOn">%2$s trên %1$s cùng bí mật này, chạy bất kỳ tập lệnh nào</string>
+    <string name="secretsApprovalTaskMany">Mọi chương trình trong tác vụ này cùng các bí mật này, cho đến khi tác vụ đóng</string>
+    <string name="secretsApprovalTaskManyOn">Mọi chương trình trong tác vụ này trên %1$s cùng các bí mật này, cho đến khi tác vụ đóng</string>
+    <string name="secretsApprovalTaskOne">Mọi chương trình trong tác vụ này cùng bí mật này, cho đến khi tác vụ đóng</string>
+    <string name="secretsApprovalTaskOneOn">Mọi chương trình trong tác vụ này trên %1$s cùng bí mật này, cho đến khi tác vụ đóng</string>
     <string name="secretsApprovalTitleApp">Cấp %1$s cho Infinitary?</string>
     <string name="secretsApprovalTitleProgram">Cấp %2$s cho %1$s?</string>
     <string name="secretsApprovalTitleProgramOne">Cấp %1$s cho %2$s?</string>
@@ -5453,7 +5453,7 @@
         <item quantity="other">Cho phép %1$s chương trình đang hiển thị trong Infinitary dùng bí mật của chúng cho đến hết tác vụ của mỗi chương trình.</item>
     </plurals>
     <string name="secretsRowsDeny">Từ chối mọi dòng; từng thành viên tổ lái đều được báo</string>
-    <string name="secretsRowsEachTask">Chương trình của mỗi dòng được chọn cùng các bí mật của nó, chạy bất kỳ tập lệnh nào, trong tác vụ của dòng đó</string>
+    <string name="secretsRowsEachTask">Mọi chương trình trong tác vụ của mỗi dòng được chọn cùng các bí mật của dòng đó, cho đến khi tác vụ đóng</string>
     <string name="secretsRowsJoined">Thêm vào khi thẻ này đang chờ</string>
     <string name="secretsRowsLead">Đang chờ trên máy tính này, cũ nhất trước. Mỗi dòng đều được chọn sẵn; bỏ chọn Cho phép ở dòng bạn không muốn chạy.</string>
     <string name="secretsRowsNoneTicked">Không có dòng nào được chọn nên chưa cho phép gì. Hãy chọn một dòng hoặc chọn Để sau.</string>
@@ -7605,8 +7605,8 @@
     <string name="settingsSecretsAllowedBySetting">Được cho phép theo cài đặt của bạn</string>
     <string name="settingsSecretsAllowedForItsTask">Được cho phép cho tác vụ của nó</string>
     <string name="settingsSecretsAllowedForItsTaskOn">Được cho phép cho tác vụ của nó trên %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRow">%1$s có thể dùng mục này cho “%2$s”</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">%2$s trên %1$s có thể dùng mục này cho “%3$s”</string>
+    <string name="settingsSecretsAllowedForTaskRow">Mọi chương trình trong “%2$s” có thể dùng %1$s</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">Mọi chương trình trong “%3$s” trên %1$s có thể dùng %2$s</string>
     <string name="settingsSecretsAlwaysConfirm">Đặt %1$s thành “Luôn cho phép”, để mọi chương trình mà thủy thủ đoàn chạy đều có thể dùng nó mà không hỏi bạn.</string>
     <string name="settingsSecretsAlwaysLabel">Quyền dùng của thủy thủ đoàn</string>
     <string name="settingsSecretsAlwaysNote">Mọi chương trình thủy thủ đoàn của bạn chạy đều có thể dùng khóa này, trên mọi máy tính của bạn, mà không cần thẻ. Bên nhận nó có thể giữ lại hoặc gửi đi. Chỉ chọn điều này cho khóa có hạn mức chi tiêu tại nhà cung cấp.</string>

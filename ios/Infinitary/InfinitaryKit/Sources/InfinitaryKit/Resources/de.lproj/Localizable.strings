@@ -4731,10 +4731,10 @@
 "secretsApprovalSecret" = "Geheimnis";
 "secretsApprovalSecrets" = "Geheimnisse";
 "secretsApprovalSends" = "Sendet an";
-"secretsApprovalTaskMany" = "%1$@ mit diesen Geheimnissen, mit jedem Skript";
-"secretsApprovalTaskManyOn" = "%2$@ auf %1$@ mit diesen Geheimnissen, mit jedem Skript";
-"secretsApprovalTaskOne" = "%1$@ mit diesem Geheimnis, mit jedem Skript";
-"secretsApprovalTaskOneOn" = "%2$@ auf %1$@ mit diesem Geheimnis, mit jedem Skript";
+"secretsApprovalTaskMany" = "Jedes Programm in dieser Aufgabe mit diesen Geheimnissen, bis die Aufgabe endet";
+"secretsApprovalTaskManyOn" = "Jedes Programm in dieser Aufgabe auf %1$@ mit diesen Geheimnissen, bis die Aufgabe endet";
+"secretsApprovalTaskOne" = "Jedes Programm in dieser Aufgabe mit diesem Geheimnis, bis die Aufgabe endet";
+"secretsApprovalTaskOneOn" = "Jedes Programm in dieser Aufgabe auf %1$@ mit diesem Geheimnis, bis die Aufgabe endet";
 "secretsApprovalTitleApp" = "%1$@ an Infinitary geben?";
 "secretsApprovalTitleProgram" = "%2$@ an %1$@ geben?";
 "secretsApprovalTitleProgramOne" = "%1$@ an %2$@ geben?";
@@ -4829,7 +4829,7 @@
 "secretsRowsConfirm" = "Eine Bestätigung mit deinem Fingerabdruck oder Passwort erlaubt jede angehakte Zeile. Was danach ankommt, fragt erneut.";
 "secretsRowsConfirmElsewhere" = "Dieser Computer kann nicht bestätigen, dass du es bist. Erlaube es darum auf %1$@: Ein Druck dort erlaubt jede angehakte Zeile.";
 "secretsRowsDeny" = "Lehnt jede Zeile ab; jedes Crewmitglied erfährt es";
-"secretsRowsEachTask" = "Das Programm jeder angehakten Zeile mit ihren Geheimnissen, mit jedem Skript, für die Aufgabe dieser Zeile";
+"secretsRowsEachTask" = "Jedes Programm in der Aufgabe jeder angehakten Zeile mit den Geheimnissen dieser Zeile, bis die Aufgabe endet";
 "secretsRowsJoined" = "Kam hinzu, während diese Karte wartete";
 "secretsRowsLead" = "Warten auf diesem Computer, älteste zuerst. Jede Zeile ist angehakt; entferne den Haken bei Erlauben, wenn etwas nicht laufen soll.";
 "secretsRowsNoneTicked" = "Keine Zeile ist angehakt, also wurde nichts erlaubt. Hake eine Zeile an oder wähle Nicht jetzt.";
@@ -6834,8 +6834,8 @@
 "settingsSecretsAllowedBySetting" = "Durch deine Einstellung erlaubt";
 "settingsSecretsAllowedForItsTask" = "Für ihre Aufgabe erlaubt";
 "settingsSecretsAllowedForItsTaskOn" = "Für ihre Aufgabe auf %1$@ erlaubt";
-"settingsSecretsAllowedForTaskRow" = "%1$@ darf es für „%2$@“ nutzen";
-"settingsSecretsAllowedForTaskRowOn" = "%2$@ auf %1$@ darf es für „%3$@“ nutzen";
+"settingsSecretsAllowedForTaskRow" = "Jedes Programm in „%2$@“ darf %1$@ nutzen";
+"settingsSecretsAllowedForTaskRowOn" = "Jedes Programm in „%3$@“ auf %1$@ darf %2$@ nutzen";
 "settingsSecretsAlwaysConfirm" = "%1$@ auf „Immer erlaubt“ setzen, damit jedes Programm, das die Crew ausführt, es nutzen kann, ohne dich zu fragen.";
 "settingsSecretsAlwaysLabel" = "Nutzung durch die Crew";
 "settingsSecretsAlwaysNote" = "Jedes Programm, das deine Crew ausführt, kann diesen Schlüssel auf jedem deiner Computer ohne Karte nutzen. Was ihn empfängt, kann ihn behalten oder weitergeben. Wähle das nur für einen Schlüssel mit Ausgabenlimit bei seinem Anbieter.";

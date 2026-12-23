@@ -5934,10 +5934,10 @@
     <string name="secretsApprovalSecret">Sekret</string>
     <string name="secretsApprovalSecrets">Sekrety</string>
     <string name="secretsApprovalSends">Wysyła do</string>
-    <string name="secretsApprovalTaskMany">%1$s z tymi sekretami, z dowolnym skryptem</string>
-    <string name="secretsApprovalTaskManyOn">%2$s na komputerze %1$s z tymi sekretami, z dowolnym skryptem</string>
-    <string name="secretsApprovalTaskOne">%1$s z tym sekretem, z dowolnym skryptem</string>
-    <string name="secretsApprovalTaskOneOn">%2$s na komputerze %1$s z tym sekretem, z dowolnym skryptem</string>
+    <string name="secretsApprovalTaskMany">Dowolny program w tym zadaniu z tymi sekretami, do zamknięcia zadania</string>
+    <string name="secretsApprovalTaskManyOn">Dowolny program w tym zadaniu na komputerze %1$s z tymi sekretami, do zamknięcia zadania</string>
+    <string name="secretsApprovalTaskOne">Dowolny program w tym zadaniu z tym sekretem, do zamknięcia zadania</string>
+    <string name="secretsApprovalTaskOneOn">Dowolny program w tym zadaniu na komputerze %1$s z tym sekretem, do zamknięcia zadania</string>
     <string name="secretsApprovalTitleApp">Przekazać %1$s aplikacji Infinitary?</string>
     <string name="secretsApprovalTitleProgram">Przekazać %2$s programowi %1$s?</string>
     <string name="secretsApprovalTitleProgramOne">Przekazać %1$s programowi %2$s?</string>
@@ -6074,7 +6074,7 @@
         <item quantity="other">Zezwól %1$s programu pokazanego w Infinitary na używanie ich sekretów do końca ich zadań.</item>
     </plurals>
     <string name="secretsRowsDeny">Odmawia w każdym wierszu; każdy członek załogi się o tym dowie</string>
-    <string name="secretsRowsEachTask">Program z każdego zaznaczonego wiersza ze swoimi sekretami, uruchamiający dowolny skrypt, w zadaniu z tego wiersza</string>
+    <string name="secretsRowsEachTask">Dowolny program w zadaniu każdego zaznaczonego wiersza z sekretami tego wiersza, do zamknięcia zadania</string>
     <string name="secretsRowsJoined">Dołączyło, gdy ta karta czekała</string>
     <string name="secretsRowsLead">Czekają na tym komputerze, od najstarszego. Każdy wiersz jest od razu zaznaczony; odznacz „Zezwól” przy tych, których nie chcesz uruchamiać.</string>
     <string name="secretsRowsNoneTicked">Żaden wiersz nie jest zaznaczony, więc na nic nie zezwolono. Zaznacz wiersz albo wybierz „Nie teraz”.</string>
@@ -8373,8 +8373,8 @@
     <string name="settingsSecretsAllowedBySetting">Dozwolony przez twoje ustawienie</string>
     <string name="settingsSecretsAllowedForItsTask">Dozwolony dla swojego zadania</string>
     <string name="settingsSecretsAllowedForItsTaskOn">Dozwolony dla swojego zadania na komputerze %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRow">Program %1$s może go używać w zadaniu „%2$s”</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">Program %2$s na komputerze %1$s może go używać w zadaniu „%3$s”</string>
+    <string name="settingsSecretsAllowedForTaskRow">Dowolny program w zadaniu „%2$s” może używać: %1$s</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">Dowolny program w zadaniu „%3$s” na komputerze %1$s może używać: %2$s</string>
     <string name="settingsSecretsAlwaysConfirm">Ustaw sekret %1$s na „Zawsze dozwolone”, aby każdy program uruchamiany przez załogę mógł go używać bez pytania ciebie.</string>
     <string name="settingsSecretsAlwaysLabel">Użycie przez załogę</string>
     <string name="settingsSecretsAlwaysNote">Każdy program uruchamiany przez twoją załogę może używać tego klucza, na dowolnym z twoich komputerów, bez karty. To, co go otrzyma, może go zachować lub wysłać. Wybierz to tylko dla klucza z limitem wydatków u jego dostawcy.</string>

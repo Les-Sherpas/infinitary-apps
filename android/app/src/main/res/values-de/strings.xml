@@ -5534,10 +5534,10 @@
     <string name="secretsApprovalSecret">Geheimnis</string>
     <string name="secretsApprovalSecrets">Geheimnisse</string>
     <string name="secretsApprovalSends">Sendet an</string>
-    <string name="secretsApprovalTaskMany">%1$s mit diesen Geheimnissen, mit jedem Skript</string>
-    <string name="secretsApprovalTaskManyOn">%2$s auf %1$s mit diesen Geheimnissen, mit jedem Skript</string>
-    <string name="secretsApprovalTaskOne">%1$s mit diesem Geheimnis, mit jedem Skript</string>
-    <string name="secretsApprovalTaskOneOn">%2$s auf %1$s mit diesem Geheimnis, mit jedem Skript</string>
+    <string name="secretsApprovalTaskMany">Jedes Programm in dieser Aufgabe mit diesen Geheimnissen, bis die Aufgabe endet</string>
+    <string name="secretsApprovalTaskManyOn">Jedes Programm in dieser Aufgabe auf %1$s mit diesen Geheimnissen, bis die Aufgabe endet</string>
+    <string name="secretsApprovalTaskOne">Jedes Programm in dieser Aufgabe mit diesem Geheimnis, bis die Aufgabe endet</string>
+    <string name="secretsApprovalTaskOneOn">Jedes Programm in dieser Aufgabe auf %1$s mit diesem Geheimnis, bis die Aufgabe endet</string>
     <string name="secretsApprovalTitleApp">%1$s an Infinitary geben?</string>
     <string name="secretsApprovalTitleProgram">%2$s an %1$s geben?</string>
     <string name="secretsApprovalTitleProgramOne">%1$s an %2$s geben?</string>
@@ -5660,7 +5660,7 @@
         <item quantity="other">Den %1$s in Infinitary gezeigten Programmen erlauben, ihre Geheimnisse für den Rest ihrer Aufgaben zu nutzen.</item>
     </plurals>
     <string name="secretsRowsDeny">Lehnt jede Zeile ab; jedes Crewmitglied erfährt es</string>
-    <string name="secretsRowsEachTask">Das Programm jeder angehakten Zeile mit ihren Geheimnissen, mit jedem Skript, für die Aufgabe dieser Zeile</string>
+    <string name="secretsRowsEachTask">Jedes Programm in der Aufgabe jeder angehakten Zeile mit den Geheimnissen dieser Zeile, bis die Aufgabe endet</string>
     <string name="secretsRowsJoined">Kam hinzu, während diese Karte wartete</string>
     <string name="secretsRowsLead">Warten auf diesem Computer, älteste zuerst. Jede Zeile ist angehakt; entferne den Haken bei Erlauben, wenn etwas nicht laufen soll.</string>
     <string name="secretsRowsNoneTicked">Keine Zeile ist angehakt, also wurde nichts erlaubt. Hake eine Zeile an oder wähle Nicht jetzt.</string>
@@ -7861,8 +7861,8 @@
     <string name="settingsSecretsAllowedBySetting">Durch deine Einstellung erlaubt</string>
     <string name="settingsSecretsAllowedForItsTask">Für ihre Aufgabe erlaubt</string>
     <string name="settingsSecretsAllowedForItsTaskOn">Für ihre Aufgabe auf %1$s erlaubt</string>
-    <string name="settingsSecretsAllowedForTaskRow">%1$s darf es für „%2$s“ nutzen</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">%2$s auf %1$s darf es für „%3$s“ nutzen</string>
+    <string name="settingsSecretsAllowedForTaskRow">Jedes Programm in „%2$s“ darf %1$s nutzen</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">Jedes Programm in „%3$s“ auf %1$s darf %2$s nutzen</string>
     <string name="settingsSecretsAlwaysConfirm">%1$s auf „Immer erlaubt“ setzen, damit jedes Programm, das die Crew ausführt, es nutzen kann, ohne dich zu fragen.</string>
     <string name="settingsSecretsAlwaysLabel">Nutzung durch die Crew</string>
     <string name="settingsSecretsAlwaysNote">Jedes Programm, das deine Crew ausführt, kann diesen Schlüssel auf jedem deiner Computer ohne Karte nutzen. Was ihn empfängt, kann ihn behalten oder weitergeben. Wähle das nur für einen Schlüssel mit Ausgabenlimit bei seinem Anbieter.</string>

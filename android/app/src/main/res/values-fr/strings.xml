@@ -5734,10 +5734,10 @@
     <string name="secretsApprovalSecret">Secret</string>
     <string name="secretsApprovalSecrets">Secrets</string>
     <string name="secretsApprovalSends">Envoie à</string>
-    <string name="secretsApprovalTaskMany">%1$s avec ces secrets, quel que soit le script</string>
-    <string name="secretsApprovalTaskManyOn">%2$s sur %1$s avec ces secrets, quel que soit le script</string>
-    <string name="secretsApprovalTaskOne">%1$s avec ce secret, quel que soit le script</string>
-    <string name="secretsApprovalTaskOneOn">%2$s sur %1$s avec ce secret, quel que soit le script</string>
+    <string name="secretsApprovalTaskMany">N’importe quel programme de cette tâche avec ces secrets, jusqu’à la fin de la tâche</string>
+    <string name="secretsApprovalTaskManyOn">N’importe quel programme de cette tâche sur %1$s avec ces secrets, jusqu’à la fin de la tâche</string>
+    <string name="secretsApprovalTaskOne">N’importe quel programme de cette tâche avec ce secret, jusqu’à la fin de la tâche</string>
+    <string name="secretsApprovalTaskOneOn">N’importe quel programme de cette tâche sur %1$s avec ce secret, jusqu’à la fin de la tâche</string>
     <string name="secretsApprovalTitleApp">Donner %1$s à Infinitary ?</string>
     <string name="secretsApprovalTitleProgram">Donner %2$s à %1$s ?</string>
     <string name="secretsApprovalTitleProgramOne">Donner %1$s à %2$s ?</string>
@@ -5867,7 +5867,7 @@
         <item quantity="other">Autoriser les %1$s programmes affichés dans Infinitary à utiliser leurs secrets jusqu’à la fin de leurs tâches.</item>
     </plurals>
     <string name="secretsRowsDeny">Refuse chaque ligne ; chaque membre d’équipage en est informé</string>
-    <string name="secretsRowsEachTask">Le programme de chaque ligne cochée avec ses secrets, quel que soit le script, pour la tâche de cette ligne</string>
+    <string name="secretsRowsEachTask">N’importe quel programme de la tâche de chaque ligne cochée avec les secrets de cette ligne, jusqu’à la fin de la tâche</string>
     <string name="secretsRowsJoined">Ajoutée pendant que cette carte attendait</string>
     <string name="secretsRowsLead">En attente sur cet ordinateur, de la plus ancienne à la plus récente. Chaque ligne est cochée ; décochez Autoriser pour celles que vous ne voulez pas exécuter.</string>
     <string name="secretsRowsNoneTicked">Aucune ligne n’est cochée, donc rien n’a été autorisé. Cochez une ligne ou choisissez Pas maintenant.</string>
@@ -8117,8 +8117,8 @@
     <string name="settingsSecretsAllowedBySetting">Autorisé par votre réglage</string>
     <string name="settingsSecretsAllowedForItsTask">Autorisé pour sa tâche</string>
     <string name="settingsSecretsAllowedForItsTaskOn">Autorisé pour sa tâche sur %1$s</string>
-    <string name="settingsSecretsAllowedForTaskRow">%1$s peut l’utiliser pour « %2$s »</string>
-    <string name="settingsSecretsAllowedForTaskRowOn">%2$s sur %1$s peut l’utiliser pour « %3$s »</string>
+    <string name="settingsSecretsAllowedForTaskRow">N’importe quel programme de « %2$s » peut utiliser %1$s</string>
+    <string name="settingsSecretsAllowedForTaskRowOn">N’importe quel programme de « %3$s » sur %1$s peut utiliser %2$s</string>
     <string name="settingsSecretsAlwaysConfirm">Régler %1$s sur « Toujours autorisée », pour que n’importe quel programme exécuté par l’équipage puisse l’utiliser sans vous demander.</string>
     <string name="settingsSecretsAlwaysLabel">Utilisation par l’équipage</string>
     <string name="settingsSecretsAlwaysNote">N’importe quel programme exécuté par votre équipage peut utiliser cette clé, sur n’importe lequel de vos ordinateurs, sans carte. Ce qui la reçoit peut la garder ou l’envoyer. Choisissez ceci uniquement pour une clé avec un plafond de dépenses chez son fournisseur.</string>
