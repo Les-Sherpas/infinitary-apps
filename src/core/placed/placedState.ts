@@ -63,9 +63,10 @@ export type Placed = {
   /**
    * The task's stay this place counts (`TaskPlacement.stayOf`), 0 for a task
    * with no number: a place of another stay is an ended stay's, never read
-   * again (`loadPlaced`).
+   * again, and a place with no number is the first numbered stay's
+   * (`loadPlaced`).
    */
-  readonly stay: number;
+  stay: number;
   /** The newest event taken in. */
   through: number;
   /**
@@ -259,6 +260,19 @@ export function loadPlaced(
 ): Placed {
   const held = known.get(task);
   if (held?.stay === stay) return held;
+  // A start numbers its stay at its dispatch, after the computer it runs on
+  // has opened the conversation, so what the home took of the task before
+  // is that stay's own, as a computer takes the first stay named to it.
+  if (held && held.stay === 0) {
+    held.stay = stay;
+    try {
+      held.ledger.keepStay(stay);
+    } catch (caught) {
+      // i18n-exempt: a log line, never shown to a person
+      log(`could not mark ${task}'s place as its stay ${stay}'s: ${errorText(caught)}`);
+    }
+    return held;
+  }
   // A stay ends at a move's commit: what was kept of it is set aside whole,
   // in memory and on disk, and the new stay counts from its first event.
   if (held) known.delete(task);

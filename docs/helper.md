@@ -1820,6 +1820,7 @@ A task with no number, as one a record import brought, reads as before stays wer
   `PlacedRequests.answer` judges the stay each work request names (`heardStay`): an ended stay's events are taken and dropped, so the computer lets them go, and any other request of an ended stay is refused, typed.
   A roster row of another stay holds nothing of the current one: no conversation, turn, events or account (`rosterRowOfStay`).
   The home's place in a computer's events is kept per stay (`PlacedLedger.stay`): a place of another stay is set aside whole at its next read (`ledgerOfStay`), emptied in place when it cannot be renamed, and a new stay's place starts at that stay's first event.
+  A start numbers its stay at its dispatch, after the computer has opened its conversation, so a place the home took of the task before is that stay's own and is kept (`loadPlaced`).
 - **An older computer.**
   A computer without `stay-numbers.md` is sent no stay and names none, so it works as before stays were numbered, including the home's check that a place it kept is an earlier conversation's (`PlacedSessions.earlierPlace`), which a computer that numbers stays never needs.
 
