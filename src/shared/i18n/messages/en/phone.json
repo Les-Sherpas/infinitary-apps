@@ -558,6 +558,7 @@
   "phoneReportWhy": "Why",
   "phoneReviewBlocked": "blocked",
   "phoneReviewFindings": "findings",
+  "phoneReviewPassed": "passed",
   "phoneReviewWithRisk": "{words} · risk {risk}",
   "phoneRowMoveAlreadyHere": "Already here. The order follows priority and age, so this drop changes nothing.",
   "phoneRowMoveAlreadyQueued": "It is already queued to start by itself. A drag cannot force a start.",

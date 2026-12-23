@@ -4644,8 +4644,9 @@
     <string name="phoneReportViolent">Brutalne lub niebezpieczne</string>
     <string name="phoneReportWhatGoes">Co jest wysyłane</string>
     <string name="phoneReportWhy">Dlaczego</string>
-    <string name="phoneReviewBlocked">zablokowane</string>
+    <string name="phoneReviewBlocked">zablokowana</string>
     <string name="phoneReviewFindings">ustalenia</string>
+    <string name="phoneReviewPassed">zaliczona</string>
     <string name="phoneReviewWithRisk">%2$s · ryzyko %1$s</string>
     <string name="phoneRowMoveAlreadyHere">Już tu jest. Kolejność wynika z priorytetu i wieku, więc upuszczenie tutaj niczego nie zmienia.</string>
     <string name="phoneRowMoveAlreadyQueued">Już czeka w kolejce i uruchomi się samo. Przeciągnięciem nie da się wymusić uruchomienia.</string>

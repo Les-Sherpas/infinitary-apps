@@ -4942,6 +4942,7 @@
     <string name="phoneReportWhy">السبب</string>
     <string name="phoneReviewBlocked">تعذّرت</string>
     <string name="phoneReviewFindings">ملاحظات</string>
+    <string name="phoneReviewPassed">نجحت</string>
     <string name="phoneReviewWithRisk">%2$s · المخاطر %1$s</string>
     <string name="phoneRowMoveAlreadyHere">موجودة هنا بالفعل. يتبع الترتيب الأولوية والقِدم، لذا لا يغيّر هذا الإفلات شيئًا.</string>
     <string name="phoneRowMoveAlreadyQueued">إنها في قائمة الانتظار بالفعل وستبدأ تلقائيًا. لا يمكن للسحب أن يفرض البدء.</string>

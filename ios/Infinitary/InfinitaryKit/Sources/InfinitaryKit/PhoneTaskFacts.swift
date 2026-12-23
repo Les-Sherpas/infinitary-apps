@@ -240,13 +240,15 @@ public struct PhoneTaskFacts: Sendable {
          "merged": PhoneMessages.phoneTaskFactsChecksMergedOutside()]
     }
     static let runDot = ["running": "running", "passed": "ok", "failed": "failed", "cancelled": "idle"]
+    /// A run started by hand shows in the Checks cell, under its label, so its words are the checks' own and agree with
+    /// them, never with a run.
     static var runWords: [String: String] {
         ["running": PhoneMessages.phoneChecksRunning(), "passed": PhoneMessages.phoneChecksPassed(),
          "failed": PhoneMessages.phoneChecksFailed(), "cancelled": PhoneMessages.phoneChecksCancelled()]
     }
     static let reviewDot = ["pass": "ok", "findings": "warn", "blocked": "failed"]
     static var reviewWords: [String: String] {
-        ["pass": PhoneMessages.phoneChecksPassed(), "findings": PhoneMessages.phoneReviewFindings(),
+        ["pass": PhoneMessages.phoneReviewPassed(), "findings": PhoneMessages.phoneReviewFindings(),
          "blocked": PhoneMessages.phoneReviewBlocked()]
     }
     static var notReadWords: String { PhoneMessages.phoneTaskFactsChecksNotRead() }

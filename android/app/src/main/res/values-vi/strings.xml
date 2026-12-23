@@ -4202,6 +4202,7 @@
     <string name="phoneReportWhy">Lý do</string>
     <string name="phoneReviewBlocked">bị chặn</string>
     <string name="phoneReviewFindings">phát hiện</string>
+    <string name="phoneReviewPassed">đã đạt</string>
     <string name="phoneReviewWithRisk">%2$s · rủi ro %1$s</string>
     <string name="phoneRowMoveAlreadyHere">Đã ở ngay đây. Thứ tự sắp xếp theo độ ưu tiên và thời gian, nên việc kéo thả này không thay đổi gì.</string>
     <string name="phoneRowMoveAlreadyQueued">Tác vụ đã đang xếp hàng để tự khởi chạy. Kéo thả không thể ép khởi chạy ngay.</string>

@@ -4350,6 +4350,7 @@
     <string name="phoneReportWhy">Why</string>
     <string name="phoneReviewBlocked">blocked</string>
     <string name="phoneReviewFindings">findings</string>
+    <string name="phoneReviewPassed">passed</string>
     <string name="phoneReviewWithRisk">%2$s · risk %1$s</string>
     <string name="phoneRowMoveAlreadyHere">Already here. The order follows priority and age, so this drop changes nothing.</string>
     <string name="phoneRowMoveAlreadyQueued">It is already queued to start by itself. A drag cannot force a start.</string>

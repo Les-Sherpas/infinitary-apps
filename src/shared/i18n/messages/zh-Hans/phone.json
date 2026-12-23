@@ -540,6 +540,7 @@
   "phoneReportWhy": "原因",
   "phoneReviewBlocked": "受阻",
   "phoneReviewFindings": "有待修复",
+  "phoneReviewPassed": "已通过",
   "phoneReviewWithRisk": "{words} · 风险 {risk}",
   "phoneRowMoveAlreadyHere": "已经在这里了。顺序取决于优先级和时间，所以这次放下不会改变什么。",
   "phoneRowMoveAlreadyQueued": "它已经在排队，会自行开始。拖动无法强制开始。",

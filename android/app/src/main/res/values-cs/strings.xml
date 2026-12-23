@@ -4646,6 +4646,7 @@
     <string name="phoneReportWhy">Proč</string>
     <string name="phoneReviewBlocked">blokováno</string>
     <string name="phoneReviewFindings">zjištění</string>
+    <string name="phoneReviewPassed">prošlo</string>
     <string name="phoneReviewWithRisk">%2$s · riziko %1$s</string>
     <string name="phoneRowMoveAlreadyHere">Už je tady. Pořadí se řídí prioritou a stářím, takže toto přetažení nic nemění.</string>
     <string name="phoneRowMoveAlreadyQueued">Už je ve frontě a spustí se sám. Přetažením spuštění nevynutíte.</string>

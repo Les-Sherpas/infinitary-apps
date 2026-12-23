@@ -3414,13 +3414,13 @@
 "phoneCardsTaskKeyHint" = "Abre o registro dela";
 "phoneCharacterFirstMate" = "Seu imediato";
 "phoneChecksAfterDuration" = "%2$@ após %1$@";
-"phoneChecksCancelled" = "cancelado";
+"phoneChecksCancelled" = "canceladas";
 "phoneChecksFailed" = "com falha";
 "phoneChecksForDuration" = "%2$@ há %1$@";
 "phoneChecksInDuration" = "%2$@ em %1$@";
-"phoneChecksPassed" = "aprovado";
+"phoneChecksPassed" = "aprovadas";
 "phoneChecksRunning" = "em execução";
-"phoneChecksSkipped" = "pulado";
+"phoneChecksSkipped" = "puladas";
 "phoneChecksWaitingToStart" = "aguardando início";
 "phoneCommonCancel" = "Cancelar";
 "phoneCommonClose" = "Fechar";
@@ -3753,8 +3753,9 @@
 "phoneReportViolent" = "Violento ou perigoso";
 "phoneReportWhatGoes" = "O que é enviado";
 "phoneReportWhy" = "Motivo";
-"phoneReviewBlocked" = "bloqueado";
+"phoneReviewBlocked" = "bloqueada";
 "phoneReviewFindings" = "com apontamentos";
+"phoneReviewPassed" = "aprovada";
 "phoneReviewWithRisk" = "%2$@ · risco %1$@";
 "phoneRowMoveAlreadyHere" = "Já está aqui. A ordem segue a prioridade e a idade, então soltar aqui não muda nada.";
 "phoneRowMoveAlreadyQueued" = "Ela já está na fila para iniciar sozinha. Arrastar não pode forçar o início.";

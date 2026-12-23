@@ -259,6 +259,10 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
                 "merged" to PhoneMessages.phoneTaskFactsChecksMergedOutside(),
             )
         internal val runDot = mapOf("running" to "running", "passed" to "ok", "failed" to "failed", "cancelled" to "idle")
+        /**
+         * A run started by hand shows in the Checks cell, under its label, so its words are the checks' own and agree
+         * with them, never with a run.
+         */
         internal val runWords: Map<String, String>
             get() = mapOf(
                 "running" to PhoneMessages.phoneChecksRunning(), "passed" to PhoneMessages.phoneChecksPassed(),
@@ -267,7 +271,7 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
         internal val reviewDot = mapOf("pass" to "ok", "findings" to "warn", "blocked" to "failed")
         internal val reviewWords: Map<String, String>
             get() = mapOf(
-                "pass" to PhoneMessages.phoneChecksPassed(), "findings" to PhoneMessages.phoneReviewFindings(),
+                "pass" to PhoneMessages.phoneReviewPassed(), "findings" to PhoneMessages.phoneReviewFindings(),
                 "blocked" to PhoneMessages.phoneReviewBlocked(),
             )
         internal val notReadWords: String get() = PhoneMessages.phoneTaskFactsChecksNotRead()

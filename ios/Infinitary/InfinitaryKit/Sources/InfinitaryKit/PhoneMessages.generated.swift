@@ -3908,6 +3908,7 @@ public enum PhoneMessages {
     public static func `phoneReportWhy`() -> String { PhoneWords.format("phoneReportWhy", []) }
     public static func `phoneReviewBlocked`() -> String { PhoneWords.format("phoneReviewBlocked", []) }
     public static func `phoneReviewFindings`() -> String { PhoneWords.format("phoneReviewFindings", []) }
+    public static func `phoneReviewPassed`() -> String { PhoneWords.format("phoneReviewPassed", []) }
     public static func `phoneReviewWithRisk`(`risk`: String, `words`: String) -> String { PhoneWords.format("phoneReviewWithRisk", [`risk`, `words`]) }
     public static func `phoneRowMoveAlreadyHere`() -> String { PhoneWords.format("phoneRowMoveAlreadyHere", []) }
     public static func `phoneRowMoveAlreadyQueued`() -> String { PhoneWords.format("phoneRowMoveAlreadyQueued", []) }
@@ -12746,6 +12747,7 @@ extension PhoneWords {
         "phoneReportWhy": [],
         "phoneReviewBlocked": [],
         "phoneReviewFindings": [],
+        "phoneReviewPassed": [],
         "phoneReviewWithRisk": ["risk", "words"],
         "phoneRowMoveAlreadyHere": [],
         "phoneRowMoveAlreadyQueued": [],

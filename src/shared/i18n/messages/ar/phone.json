@@ -630,6 +630,7 @@
   "phoneReportWhy": "السبب",
   "phoneReviewBlocked": "تعذّرت",
   "phoneReviewFindings": "ملاحظات",
+  "phoneReviewPassed": "نجحت",
   "phoneReviewWithRisk": "{words} · المخاطر {risk}",
   "phoneRowMoveAlreadyHere": "موجودة هنا بالفعل. يتبع الترتيب الأولوية والقِدم، لذا لا يغيّر هذا الإفلات شيئًا.",
   "phoneRowMoveAlreadyQueued": "إنها في قائمة الانتظار بالفعل وستبدأ تلقائيًا. لا يمكن للسحب أن يفرض البدء.",

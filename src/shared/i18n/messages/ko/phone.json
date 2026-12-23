@@ -540,6 +540,7 @@
   "phoneReportWhy": "이유",
   "phoneReviewBlocked": "막힘",
   "phoneReviewFindings": "고칠 점 있음",
+  "phoneReviewPassed": "통과",
   "phoneReviewWithRisk": "{words} · 위험도 {risk}",
   "phoneRowMoveAlreadyHere": "이미 여기에 있어요. 순서는 우선순위와 오래된 순서를 따르므로 여기에 놓아도 바뀌는 것이 없어요.",
   "phoneRowMoveAlreadyQueued": "이미 대기열에 있어 알아서 시작해요. 끌어다 놓아서 강제로 시작할 수는 없어요.",

@@ -4082,7 +4082,7 @@
     <string name="phoneCardsTaskKeyHint">Abre o registro dela</string>
     <string name="phoneCharacterFirstMate">Seu imediato</string>
     <string name="phoneChecksAfterDuration">%2$s após %1$s</string>
-    <string name="phoneChecksCancelled">cancelado</string>
+    <string name="phoneChecksCancelled">canceladas</string>
     <plurals name="phoneChecksCounted">
         <item quantity="one">%2$s: %1$s</item>
         <item quantity="many">%2$s: %1$s</item>
@@ -4091,9 +4091,9 @@
     <string name="phoneChecksFailed">com falha</string>
     <string name="phoneChecksForDuration">%2$s há %1$s</string>
     <string name="phoneChecksInDuration">%2$s em %1$s</string>
-    <string name="phoneChecksPassed">aprovado</string>
+    <string name="phoneChecksPassed">aprovadas</string>
     <string name="phoneChecksRunning">em execução</string>
-    <string name="phoneChecksSkipped">pulado</string>
+    <string name="phoneChecksSkipped">puladas</string>
     <string name="phoneChecksWaitingToStart">aguardando início</string>
     <string name="phoneCommonCancel">Cancelar</string>
     <string name="phoneCommonClose">Fechar</string>
@@ -4496,8 +4496,9 @@
     <string name="phoneReportViolent">Violento ou perigoso</string>
     <string name="phoneReportWhatGoes">O que é enviado</string>
     <string name="phoneReportWhy">Motivo</string>
-    <string name="phoneReviewBlocked">bloqueado</string>
+    <string name="phoneReviewBlocked">bloqueada</string>
     <string name="phoneReviewFindings">com apontamentos</string>
+    <string name="phoneReviewPassed">aprovada</string>
     <string name="phoneReviewWithRisk">%2$s · risco %1$s</string>
     <string name="phoneRowMoveAlreadyHere">Já está aqui. A ordem segue a prioridade e a idade, então soltar aqui não muda nada.</string>
     <string name="phoneRowMoveAlreadyQueued">Ela já está na fila para iniciar sozinha. Arrastar não pode forçar o início.</string>
