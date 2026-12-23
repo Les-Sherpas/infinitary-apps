@@ -45,7 +45,8 @@ export type RecordRead =
   | { kind: "costLimitRecent"; input: CostLimitRecentInput }
   | { kind: "windowUsage"; input: WindowUsageInput }
   | { kind: "savedWork"; input: { after: number; limit: number } }
-  | { kind: "warmTable"; input: WarmTableInput };
+  | { kind: "warmTable"; input: WarmTableInput }
+  | { kind: "indexStep"; input: Record<string, never> };
 export type RecordAnswer =
   | TaskSelection
   | ClosedTaskSearch
@@ -58,7 +59,8 @@ export type RecordAnswer =
   | RecentFamilies
   | WindowUsage
   | SavedWorkPage
-  | WarmTableAnswer;
+  | WarmTableAnswer
+  | { more: boolean };
 export type RecordParent =
   | { type: "open"; path: string }
   | { type: "batch"; reads: { id: number; request: RecordRead }[] };

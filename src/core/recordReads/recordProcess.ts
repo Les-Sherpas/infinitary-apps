@@ -1,4 +1,5 @@
 import Database from "better-sqlite3";
+import { hasTaskSearchIndex, TaskSearchIndex } from "../storage/taskSearchIndex";
 import type { RecordChild, RecordParent } from "./protocol";
 import { RecordReadEngine } from "./recordEngine";
 
@@ -19,7 +20,13 @@ function receive(message: RecordParent): void {
     try {
       const db = new Database(message.path, { readonly: true, fileMustExist: true });
       db.pragma("query_only = ON");
-      engine = new RecordReadEngine(db);
+      // The word index's writer has a connection of its own, so the main
+      // process never waits on its steps but for the record's write lock.
+      const writer = new Database(message.path, { fileMustExist: true });
+      engine = new RecordReadEngine(
+        db,
+        hasTaskSearchIndex(writer) ? new TaskSearchIndex(writer) : undefined,
+      );
       send({ type: "ready" });
     } catch (error) {
       send({ type: "failed", message: String(error) });

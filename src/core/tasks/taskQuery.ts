@@ -616,7 +616,6 @@ async function selectAndQuery(
   const [tasks, input, , , , reach] = args;
   const text = input.text?.trim();
   if (input.ids && text && reach?.matches && !input.key && !input.projects) {
-    tasks.searchIndex?.catchUpForSearch();
     const ids = input.ids.slice(0, TASK_QUERY_MAX_LIMIT);
     const matches = await reach.matches({ ids, text });
     const build = () =>
@@ -628,7 +627,6 @@ async function selectAndQuery(
     return reach.step ? reach.step(build) : build();
   }
   if (!reach?.select || input.key || input.ids || input.projects) return queryTasks(...args);
-  if (text) tasks.searchIndex?.catchUpForSearch();
   const asked = listSelection(tasks, input);
   if (!asked) return { rows: [], total: 0 };
   const selection = await reach.select(asked);

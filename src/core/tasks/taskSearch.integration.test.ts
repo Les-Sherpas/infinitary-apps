@@ -16,6 +16,7 @@ import { RecordReader } from "../recordReads/recordReader";
 import { forkChildProcess } from "../sql/forkChildProcess";
 import { CardStore } from "../storage/cardStore";
 import { openDatabase } from "../storage/db";
+import { scheduleTaskSearchIndex } from "../storage/taskSearchIndex";
 import { seedTask } from "./seedTask";
 import { queryTasks, queryTasksAsync, type TaskQueryReach } from "./taskQuery";
 import { TaskService } from "./taskService";
@@ -80,7 +81,7 @@ function world() {
       reach,
     ),
   );
-  return { db, tasks, cardStore, cards, tool, reach, timeline };
+  return { db, tasks, cardStore, cards, tool, reach, timeline, reader };
 }
 
 type World = ReturnType<typeof world>;
@@ -292,5 +293,58 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     }
     expect(snippets).toBeGreaterThan(0);
     expect(fenced).toBeGreaterThan(0);
+  });
+
+  it("writes the word index in the record process, never on the main process's connection", async () => {
+    // The captain's choice on the review of INF-16648: "Move the index writer
+    // off the main thread". total_changes() counts the rows one connection
+    // wrote since it opened, so the main connection's count stays still while
+    // the index fills and a search catches it up.
+    const w = world();
+    const mainWrites = () => (w.db.prepare("SELECT total_changes() AS n").get() as { n: number }).n;
+    const reportParts = () =>
+      (
+        w.db
+          .prepare("SELECT COUNT(*) AS n FROM task_search_parts WHERE source = 'report'")
+          .get() as { n: number }
+      ).n;
+    const index = w.tasks.searchIndex;
+    if (!index) throw new Error("the record has no word index");
+    try {
+      for (let at = 0; at < 3; at++) {
+        seedTask(w.tasks, { id: `fill-${at}`, title: `Archive step ${at}`, status: "running" });
+        w.tasks.turns.recordReport(`fill-${at}`, {
+          text: `Step ${at} wrote the archive as quokka files`,
+          summary: "Step done",
+        });
+      }
+      // A first start's fill: nothing indexed, every task ahead of the cursor.
+      index.empty();
+      const before = mainWrites();
+      let cancel = () => {};
+      await new Promise<void>((resolve) => {
+        cancel = scheduleTaskSearchIndex(index, {
+          idleMs: 60_000,
+          step: async () => {
+            const more = await w.reader.indexStep();
+            if (!more) resolve();
+            return more;
+          },
+        });
+      });
+      cancel();
+      expect(reportParts()).toBe(3);
+      expect(mainWrites()).toBe(before);
+
+      seedTask(w.tasks, { id: "later", title: "Tidy the settings page", status: "running" });
+      w.tasks.turns.recordReport("later", { text: "Kept the wombat setting", summary: "Done" });
+      const queued = mainWrites();
+      const rows = rowsOf((await w.tool.run({ text: "wombat" })).text);
+      expect(rows.map((row) => row.match?.in)).toEqual(["report"]);
+      expect(reportParts()).toBe(4);
+      expect(mainWrites()).toBe(queued);
+    } finally {
+      w.db.close();
+    }
   });
 });

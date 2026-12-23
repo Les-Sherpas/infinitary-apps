@@ -181,9 +181,11 @@ const QUEUE_KIND: Record<Exclude<TaskSearchSource, "title" | "goal">, QueueRow["
 };
 
 /**
- * The one writer of the task search index. A search catches it up before it
- * reads (`catchUpForSearch`), and the core runs `step` on separate turns of
- * the main process until nothing is left, so each step's work stays small.
+ * The one writer of the task search index. In the app it writes from the
+ * record process's own connection (`RecordReadEngine`): a search catches it
+ * up before it reads (`catchUpForSearch`), and the core asks for one `step`
+ * at a time while `hasWork` answers yes, so the main process only queues
+ * changes through the triggers and empties the index in the purge.
  */
 export class TaskSearchIndex {
   private lastFailure: string | undefined;
@@ -216,10 +218,29 @@ export class TaskSearchIndex {
       ).map((row) => row.name),
     );
     if (Object.keys(TRIGGERS).every((name) => names.has(name))) return;
-    this.db.transaction(() => {
+    this.write(() => {
       createTriggers(this.db);
       this.empty();
-    })();
+    });
+  }
+
+  /**
+   * Another connection writes the record beside this one: a deferred
+   * transaction that reads before it writes is refused at once, never made to
+   * wait, when that connection committed meanwhile, so each write takes the
+   * lock first. Inside another transaction this is a savepoint.
+   */
+  private write<T>(fn: () => T): T {
+    return this.db.transaction(fn).immediate();
+  }
+
+  /**
+   * Whether a step has anything to do: queued changes, tasks the fill has not
+   * reached, or totals drifted past the refill share. Small reads only, so the
+   * main process can ask before it wakes the record process.
+   */
+  hasWork(): boolean {
+    return this.queued() || !this.filled() || this.drifted();
   }
 
   /**
@@ -254,7 +275,7 @@ export class TaskSearchIndex {
    * order, in one transaction; answers whether more are queued.
    */
   catchUp(limit = TASK_SEARCH_DRAIN_ROWS): boolean {
-    return this.db.transaction(() => {
+    return this.write(() => {
       // i18n-exempt: SQL, never shown to a person
       const rows = prepared(this.db, "SELECT kind, ref FROM task_search_queue LIMIT ?").all(
         limit + 1,
@@ -268,12 +289,12 @@ export class TaskSearchIndex {
         if (this.stepFull()) break;
       }
       return this.queued();
-    })();
+    });
   }
 
   /** Fill the next few tasks a first start has not reached; answers whether more are left. */
   fillStep(limit = TASK_SEARCH_FILL_TASKS): boolean {
-    return this.db.transaction(() => {
+    return this.write(() => {
       const after = this.fillCursor();
       if (after === null) return false;
       const tasks = prepared(
@@ -296,7 +317,7 @@ export class TaskSearchIndex {
         more ? reached : null,
       );
       return more;
-    })();
+    });
   }
 
   /**
@@ -319,21 +340,30 @@ export class TaskSearchIndex {
     this.lastFailure = line;
   }
 
+  /** A step passed: the next failure is logged again. */
+  passed(): void {
+    this.lastFailure = undefined;
+  }
+
   /** One step of background work: queued changes first, then the fill, then a refill once drifted. */
   step(): boolean {
     const more = this.catchUp() || this.fillStep() || this.refillIfDrifted() || this.queued();
-    this.lastFailure = undefined;
+    this.passed();
     return more;
   }
 
-  private refillIfDrifted(): boolean {
+  private drifted(): boolean {
     // i18n-exempt: SQL, never shown to a person
     const row = prepared(
       this.db,
       "SELECT written, live FROM task_search_fill WHERE id = 1",
     ).get() as { written: number; live: number } | undefined;
-    if (!row || row.written <= row.live * (1 + TASK_SEARCH_REFILL_SHARE)) return false;
-    this.db.transaction(() => this.empty())();
+    return row !== undefined && row.written > row.live * (1 + TASK_SEARCH_REFILL_SHARE);
+  }
+
+  private refillIfDrifted(): boolean {
+    if (!this.drifted()) return false;
+    this.write(() => this.empty());
     return this.fillCursor() !== null;
   }
 
@@ -344,11 +374,11 @@ export class TaskSearchIndex {
 
   /** The index built again from nothing, from the record as it stands. */
   rebuild(): void {
-    this.db.transaction(() => {
+    this.write(() => {
       this.empty();
       while (this.fillStep()) {}
       while (this.catchUp()) {}
-    })();
+    });
   }
 
   private apply(row: QueueRow): void {
@@ -540,15 +570,23 @@ function digest(taskId: string, words: string): string {
 export const TASK_SEARCH_IDLE_MS = 1_000;
 
 /**
- * Keep the index caught up on separate turns of the main process: each turn
- * takes one small step (`TaskSearchIndex.step`), so other work runs between
- * them, and an idle index looks again every `idleMs`. Answers its cancel.
+ * Keep the index caught up one step at a time. `step` runs the step where
+ * the index is written: the record process in the app (`RecordReader.indexStep`),
+ * this process on a host without one. Each turn first asks `hasWork` here,
+ * so an index with nothing to do never starts the record process, and an
+ * idle index looks again every `idleMs`. Answers its cancel.
  */
 export function scheduleTaskSearchIndex(
   index: TaskSearchIndex,
-  options: { idleMs?: number; log?: (line: string) => void; open?: () => boolean } = {},
+  options: {
+    idleMs?: number;
+    log?: (line: string) => void;
+    open?: () => boolean;
+    step?: () => Promise<boolean> | boolean;
+  } = {},
 ): () => void {
   const idleMs = options.idleMs ?? TASK_SEARCH_IDLE_MS;
+  const step = options.step ?? (() => index.step());
   let cancelled = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const fillStart = index.filled() ? undefined : performance.now();
@@ -558,15 +596,17 @@ export function scheduleTaskSearchIndex(
     timer = setTimeout(turn, ms);
     timer.unref?.();
   };
-  const turn = () => {
+  const turn = async () => {
     timer = undefined;
     if (cancelled || options.open?.() === false) return;
     let more = false;
     try {
-      more = index.step();
+      if (index.hasWork()) more = await step();
+      index.passed();
     } catch (caught) {
       index.failed(caught, options.log);
     }
+    if (cancelled || options.open?.() === false) return;
     if (!fillLogged && index.filled() && fillStart !== undefined) {
       fillLogged = true;
       options.log?.(

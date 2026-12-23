@@ -47,8 +47,9 @@ type Pending = {
 };
 
 /**
- * One read-only process, shared by concurrent starts and the agents' and
- * window's searches; never a synchronous fallback. It starts on the first
+ * One process that reads the record and writes only its word index, shared
+ * by concurrent starts and the agents' and window's searches; never a
+ * synchronous fallback. It starts on the first
  * read and goes once it has had nothing to answer for `idleMs`.
  */
 export class RecordReader {
@@ -126,6 +127,13 @@ export class RecordReader {
   /** The commits the record says closed tasks' work was saved as, a page at a time (`savedWorkPage`). */
   savedWork(after: number, limit: number): Promise<SavedWorkPage> {
     return this.read({ kind: "savedWork", input: { after, limit } }) as Promise<SavedWorkPage>;
+  }
+
+  /** One step of the word index's writer (`TaskSearchIndex.step`); answers whether more is left. */
+  indexStep(): Promise<boolean> {
+    return (this.read({ kind: "indexStep", input: {} }) as Promise<{ more: boolean }>).then(
+      (answer) => answer.more,
+    );
   }
 
   /** Reads one rowid-bounded slice of a table so deferred index creation hits warm pages. */

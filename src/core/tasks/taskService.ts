@@ -545,6 +545,10 @@ export class TaskService {
     return this.writer.store.getManyByKey(keys);
   }
 
+  /**
+   * The selection read in this process, on a host with no record process;
+   * there the index is written here too, so a search catches it up first.
+   */
   select(input: TaskSelectionInput) {
     if (input.text?.trim()) this.searchIndex?.catchUpForSearch();
     return selectTasks(this.options.db, input);
