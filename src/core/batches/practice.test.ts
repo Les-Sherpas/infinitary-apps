@@ -18,7 +18,13 @@ import {
   write,
 } from "../../../tests/helpers/combineHost";
 import type { Forge } from "../forge/forge";
-import { type CombineInput, combine, LEFT_OUT_WORDS, PRACTICE_REF_PREFIX } from "./combine";
+import {
+  type CombineInput,
+  combine,
+  LEFT_OUT_WORDS,
+  PRACTICE_REF_PREFIX,
+  versionsClash,
+} from "./combine";
 import { combined, pruned, toldRebuild } from "./line";
 import { BatchPractice } from "./practice";
 import { BatchRebuilds } from "./rebuild";
@@ -29,6 +35,12 @@ import { BATCH_WORDS } from "./words";
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
+
+// Every clash read still runs real git: the spy only counts the reads practice asks for.
+vi.mock("./combine", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./combine")>();
+  return { ...actual, versionsClash: vi.fn(actual.versionsClash) };
+});
 
 // Integration budget (docs/test-cohorts.md): real git against a bare host, as combine.test.ts.
 vi.setConfig({ testTimeout: 10_000 });
@@ -939,6 +951,43 @@ describe("a practice combine of the changes waiting in line", () => {
     // The second's rebuilt version is not told again.
     await home.run();
     expect(home.told).toHaveLength(2);
+  });
+
+  // Intent: INF-17002's durable fix, from the captain's ask that a batch pass never again holds
+  // the crew's batch steps for minutes: a practice repeated while the changes' versions stay the
+  // same asks git again about no pair of versions it already read.
+  it("asks git again about no pair of waiting versions it already read once the default branch moves", async () => {
+    const at = host();
+    const first = report(at, "task-first", "'tax'", 1_000);
+    const second = report(at, "task-second", "'fee'", 2_000);
+    const third = report(at, "task-third", "'tip'", 3_000);
+    const home = practiceAt(at, { line: [first, second, third] });
+    const asked = vi.mocked(versionsClash);
+    asked.mockClear();
+
+    await home.run();
+    // The third clashes with the second as well, so it waits for the second's rebuild.
+    const waits = {
+      taskId: third.taskId,
+      head: third.head,
+      state: "waiting-repair",
+      ahead: second.taskId,
+    };
+    expect(home.snapshot()?.entries).toContainEqual(waits);
+    expect(asked.mock.calls).toContainEqual([at.home, second.head, third.head, undefined, false]);
+
+    run(at.work, "checkout", "--quiet", "-B", "main", "origin/main");
+    write(at.work, "src/title.ts", "export const title = 'Meter';\n");
+    run(at.work, "add", "-A");
+    run(at.work, "commit", "-qm", "feat(title): title the meter");
+    run(at.work, "push", "--quiet", "origin", "HEAD:refs/heads/main");
+    const moved = run(at.work, "rev-parse", "HEAD");
+    asked.mockClear();
+    await home.run();
+
+    expect(home.snapshot()?.entries).toContainEqual(waits);
+    // Only the default branch moved: each change is read against its new version alone.
+    expect(new Set(asked.mock.calls.map(([, ours]) => ours))).toEqual(new Set([moved]));
   });
 
   it("reads a version rebuilt on a practice version, after a retell on the open batch it was built over, as built on the practice version", async () => {
