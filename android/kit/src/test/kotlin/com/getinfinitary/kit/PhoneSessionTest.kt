@@ -379,10 +379,11 @@ class PhoneSessionTest {
     }
 
     /**
-     * #426, "Critique on plan cards": Critique answers nothing, so its press goes as the card's `act` and the card stays on
-     * the stage before and after the computer accepts it; a refusal says why at the card, which never left.
+     * #426, "Critique on plan cards", and the captain's choice to send a critiqued plan away until its critique is in:
+     * a Critique action sent through `change` goes as the card's `act`, leaves the stage at once and a refusal brings it
+     * back with why. That the tap takes this route is `PhoneSwipeToDecideTest.critiqueIsNeverThrownAndItsTapFliesTheCardDown`'s.
      */
-    @Test fun aCritiquePressSendsItsActionAndLeavesTheCardOnTheStage() = runTest {
+    @Test fun aCritiqueActThroughChangeLeavesTheStageAndARefusalBringsItBack() = runTest {
         val h = harness()
         val computer = h.computer()
         h.session.start()
@@ -394,25 +395,21 @@ class PhoneSessionTest {
         assertFalse(PhoneCard.isCritique(PhoneJson.obj("id" to JsonPrimitive("approve"), "default" to JsonPrimitive(true))))
 
         fun press() = backgroundScope.async {
-            runCatching { h.session.pressInPlace(PhoneCardRequest.`act`, listOf(JsonPrimitive("c-chart"), JsonPrimitive("critique")), "c-chart") }
+            runCatching {
+                h.session.change(PhoneIntent.Kind.Choose("c-chart", "life-chart-1", "offer-chart-1"), PhoneCardRequest.`act`,
+                    listOf(JsonPrimitive("c-chart"), JsonPrimitive("critique")))
+            }
         }
-        val accepted = press()
+        val refused = press()
         runCurrent()
-        assertEquals("The card stays at the tap", listOf("c-chart", "c-buoys", "c-tide"), h.session.cards.value.map { it.id })
+        assertEquals("The card leaves at the tap", listOf("c-buoys", "c-tide"), h.session.cards.value.map { it.id })
         val sent = computer.invokes.last()
         assertEquals(PhoneCardRequest.`act`.raw, sent["channel"].text)
         assertEquals(JsonArray(listOf(JsonPrimitive("c-chart"), JsonPrimitive("critique"))), sent["args"])
-        computer.frame("t" to "result", "id" to sent["id"].whole, "ok" to true, "value" to null)
-        runCurrent()
-        assertTrue(accepted.await().isSuccess)
-        assertEquals("The card stays once accepted", listOf("c-chart", "c-buoys", "c-tide"), h.session.cards.value.map { it.id })
-
-        val refused = press()
-        runCurrent()
-        computer.frame("t" to "result", "id" to computer.invokes.last()["id"].whole, "ok" to false, "error" to mapOf("message" to "The card changed."))
+        computer.frame("t" to "result", "id" to sent["id"].whole, "ok" to false, "error" to mapOf("message" to "The card changed."))
         runCurrent()
         assertTrue(refused.await().isFailure)
-        assertEquals(listOf("c-chart", "c-buoys", "c-tide"), h.session.cards.value.map { it.id })
+        assertEquals("A refusal brings the card back", listOf("c-chart", "c-buoys", "c-tide"), h.session.cards.value.map { it.id })
         assertEquals("The card changed.", h.session.changeNotice.value?.words)
         assertEquals("c-chart", h.session.changeNotice.value?.place)
     }

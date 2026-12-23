@@ -13,8 +13,13 @@ export function actionsKey(actions: readonly CardAction[]): string {
   );
 }
 
-/** A plan card's Critique line as the host draws it (`critiqueLine` in `src/core/orchestrator/planCritiques.ts`). */
-export const CRITIQUE_LINE = /<p class="inf-plan-critique" data-inf-plan-critique [^>]*>[^<]*<\/p>/;
+/**
+ * A plan card's Critique line as the host draws it (`critiqueLine` in
+ * `src/core/orchestrator/planCritiques.ts`): its state dot and its words,
+ * or the words alone, as a line saved before the dot reads.
+ */
+export const CRITIQUE_LINE =
+  /<p class="inf-plan-critique" data-inf-plan-critique[^>]*>(?:<svg class="inf-fact-dot"[^>]*>(?:(?!<\/svg>)[\s\S])*<\/svg><span [^>]*>[^<]*<\/span>|[^<]*)<\/p>/;
 
 /** A body without the host's Critique line, which the app redraws as a critique runs and the author never writes. */
 function authoredBody(body: string): string {

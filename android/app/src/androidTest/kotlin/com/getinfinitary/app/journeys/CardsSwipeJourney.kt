@@ -26,7 +26,7 @@ import org.junit.runner.RunWith
  * The card that comes up after a throw is the card drawn under it, going round past the last; a diagram opened during
  * the hold stays open past its end; a card arriving while a throw's menu is open waits; a held card changed on the
  * computer comes back with a not-sent line and sends nothing; and a plan card's Critique reaches the computer as a
- * critique and leaves the card on the deck.
+ * critique and takes the card off the deck until the critique ends.
  *
  * Data: the disposable test home's swipe fixtures (tests/helpers/phoneSwipeFixture.ts).
  * Completion: the computer records each choice and each put-aside card the phone sent, and none it held back.
@@ -278,29 +278,33 @@ class CardsSwipeJourney : CardBodyJourney() {
         assertTrue("A held card that changed stays open", "held-first" in after.open)
     }
 
-    /** #426: a plan card's Critique reaches the computer and leaves the card on the deck; a throw presses its default. */
+    /**
+     * #426: a plan card's Critique reaches the computer and takes the card off the deck, so the card behind it comes up
+     * (INF-16580: "dismiss the plan card and let it come back when critique is done"); once the critique ends the plan
+     * is back, and a throw presses its default.
+     */
     private fun planCritique() {
         val fixture = home("swipe-plan-fixture")
         val plan = fixture.getString("plan")
         val behind = fixture.getString("behind")
 
-        // 16. Critique beside the default: a tap keeps the card shown and answers nothing.
+        // 16. Critique beside the default: a tap takes the card off the deck, answers nothing and brings up the card behind.
         showCard(plan)
         bodyDrawn()
         reveal(By.res("card-action-approve"), "the plan's Approve and build")
         picture("swipe-plan-critique")
         reveal(By.res("card-action-critique"), "the plan's Critique").click()
         waitFor("the computer's record of the critique") { !home("swipe-plan-critique", method = "GET").isNull("critique") }
-        requireVisible(By.res("card-title").text(plan), "the plan still on the deck")
-        requireAbsent(By.res("card-title").text(behind), "A Critique tap leaves the card behind the plan where it was")
+        requireVisible(By.res("card-title").text(behind), "the card behind the plan, once Critique took the plan off the deck")
         requireAbsent(UNDO, "A Critique tap answers nothing, so it has no Undo")
         val after = swipeState()
         assertNull("A Critique tap answers nothing", after.past["swipe-plan"])
         assertTrue("A Critique tap leaves the plan open", "swipe-plan" in after.open)
         picture("swipe-plan-critique-sent")
 
-        // 17. A throw toward the main choice presses the plan's default, never Critique.
-        CardNodes.toTop(device)
+        // 17. Once the critique ends the plan is back, and a throw toward the main choice presses its default, never Critique.
+        waitFor("the plan's critique ending on the computer") { home("swipe-plan-critique", method = "GET").optString("critique").let { it.isNotEmpty() && it != "running" && it != "null" } }
+        showCard(plan)
         bodyDrawn()
         throwCard(main = true, title = plan)
         waitFor("the throw holding Approve and build, or a reason it resisted") { device.hasObject(UNDO) || device.hasObject(By.res("swipe-reason")) }

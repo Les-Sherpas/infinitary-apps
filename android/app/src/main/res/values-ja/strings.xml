@@ -1143,6 +1143,8 @@
     <string name="cardPlanCritiqueFailed">批評：未実行。アプリが開始できませんでした。</string>
     <string name="cardPlanCritiqueNoModel">批評：未実行。今は引き受けられるモデルがありません。</string>
     <string name="cardPlanCritiqueRunning">批評：%1$sで実行中。</string>
+    <string name="cardPlanCritiqueStarted">批評を開始しました。批評が届くとこのカードが戻ります。</string>
+    <string name="cardPlanCritiqueStartedWords">批評を開始しました（あなたの言葉：%1$s）。批評が届くとこのカードが戻ります。</string>
     <string name="cardPlanCritiqueStarting">批評：開始中。</string>
     <string name="cardPlanCritiqueStopped">批評：未実行。報告の前に止まりました。</string>
     <string name="cardQuickAnswer">クイック回答</string>
@@ -8600,6 +8602,7 @@
     <string name="shellCardNotesFirst">先にメモを返信として送ってください</string>
     <string name="shellCardResize">カードのサイズを変更</string>
     <string name="shellCardSearchAside">脇に置いたカード</string>
+    <string name="shellCardSearchAway">批評中で離れています</string>
     <string name="shellCardSearchGroup">カード</string>
     <string name="shellCardSearchHeld">別のプロジェクト</string>
     <string name="shellCardSearchLabel">開いているカードを検索</string>
@@ -8920,6 +8923,8 @@
     <string name="taskPostureChangesRequested">%1$s が変更を要求</string>
     <string name="taskPostureChangesRequestedUnnamed">変更が要求されています</string>
     <string name="taskPostureCrashHeld">このタスクのターン中にアプリが予期せず2回停止しました</string>
+    <string name="taskPostureCritique">%1$sで批評を実行中</string>
+    <string name="taskPostureCritiqueStarting">批評を開始中</string>
     <string name="taskPostureMaintainers">メンテナー待ち</string>
     <string name="taskPosturePutOffDate">指定の時刻まで後回し</string>
     <string name="taskPosturePutOffEvent">%1$s からのイベントまで後回し</string>

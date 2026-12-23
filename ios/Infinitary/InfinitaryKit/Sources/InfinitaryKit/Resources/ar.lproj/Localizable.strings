@@ -960,6 +960,8 @@
 "cardPlanCritiqueFailed" = "الانتقاد: لم يجرِ، لأن التطبيق لم يستطع بدءه.";
 "cardPlanCritiqueNoModel" = "الانتقاد: لم يجرِ، لأنه لا يوجد نموذج يمكنه تولّيه الآن.";
 "cardPlanCritiqueRunning" = "الانتقاد: يجري على %1$@.";
+"cardPlanCritiqueStarted" = "بدأ الانتقاد. تعود هذه البطاقة حين يصل الانتقاد.";
+"cardPlanCritiqueStartedWords" = "بدأ الانتقاد، مع كلماتك: %1$@. تعود هذه البطاقة حين يصل الانتقاد.";
 "cardPlanCritiqueStarting" = "الانتقاد: يبدأ.";
 "cardPlanCritiqueStopped" = "الانتقاد: لم يجرِ، لأنه توقف قبل أن يقدّم تقريره.";
 "cardQuickAnswer" = "إجابة سريعة";
@@ -7772,6 +7774,7 @@
 "shellCardNotesFirst" = "أرسل الملاحظات كرد أولًا";
 "shellCardResize" = "تغيير حجم البطاقة";
 "shellCardSearchAside" = "موضوعة جانبًا";
+"shellCardSearchAway" = "بعيدة حتى يصل الانتقاد";
 "shellCardSearchGroup" = "البطاقات";
 "shellCardSearchHeld" = "مشروع آخر";
 "shellCardSearchLabel" = "البحث عن البطاقات المفتوحة";
@@ -8035,6 +8038,8 @@
 "taskPostureChangesRequested" = "طلب %1$@ تغييرات";
 "taskPostureChangesRequestedUnnamed" = "طُلبت تغييرات";
 "taskPostureCrashHeld" = "توقّف التطبيق فجأة مرتين أثناء دورها";
+"taskPostureCritique" = "الانتقاد يجري على %1$@";
+"taskPostureCritiqueStarting" = "الانتقاد يبدأ";
 "taskPostureMaintainers" = "بانتظار المشرفين على المشروع";
 "taskPosturePutOffDate" = "مؤجَّلة حتى وقت محدد";
 "taskPosturePutOffEvent" = "مؤجَّلة حتى حدث من %1$@";

@@ -1263,6 +1263,8 @@
     <string name="cardPlanCritiqueFailed">Crítica: não feita, porque o app não conseguiu iniciá-la.</string>
     <string name="cardPlanCritiqueNoModel">Crítica: não feita, porque nenhum modelo pode assumi-la agora.</string>
     <string name="cardPlanCritiqueRunning">Crítica: em andamento no %1$s.</string>
+    <string name="cardPlanCritiqueStarted">Crítica iniciada. Este cartão volta quando a crítica chegar.</string>
+    <string name="cardPlanCritiqueStartedWords">Crítica iniciada, com suas palavras: %1$s. Este cartão volta quando a crítica chegar.</string>
     <string name="cardPlanCritiqueStarting">Crítica: começando.</string>
     <string name="cardPlanCritiqueStopped">Crítica: não feita, porque parou antes de relatar.</string>
     <string name="cardQuickAnswer">Resposta rápida</string>
@@ -9150,6 +9152,7 @@
     <string name="shellCardNotesFirst">Envie as notas como resposta primeiro</string>
     <string name="shellCardResize">Redimensionar o cartão</string>
     <string name="shellCardSearchAside">Deixado de lado</string>
+    <string name="shellCardSearchAway">Fora durante a crítica</string>
     <string name="shellCardSearchGroup">Cartões</string>
     <string name="shellCardSearchHeld">Outro projeto</string>
     <string name="shellCardSearchLabel">Buscar cartões abertos</string>
@@ -9508,6 +9511,8 @@
     <string name="taskPostureChangesRequested">Mudanças pedidas por %1$s</string>
     <string name="taskPostureChangesRequestedUnnamed">Mudanças solicitadas</string>
     <string name="taskPostureCrashHeld">O app parou de forma inesperada duas vezes durante a vez dela</string>
+    <string name="taskPostureCritique">Crítica em andamento no %1$s</string>
+    <string name="taskPostureCritiqueStarting">Crítica começando</string>
     <string name="taskPostureMaintainers">Aguardando os mantenedores</string>
     <string name="taskPosturePutOffDate">Adiado até um horário definido</string>
     <string name="taskPosturePutOffEvent">Adiado até um evento de %1$s</string>

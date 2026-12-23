@@ -9,7 +9,7 @@ import XCTest
 /// card that comes up after a throw is the card drawn under it, going round past the last, and a diagram opened during the
 /// hold stays open past its end; a card arriving while a throw's menu is parked waits, and a held card changed on the
 /// computer comes back with a not-sent line and sends nothing (INF-11143). A plan card's Critique tap reaches the
-/// computer as a critique and leaves the card on the deck unanswered (#426). A note whose body has not drawn takes neither
+/// computer as a critique and takes the card off the deck unanswered until the critique ends (#426, INF-16580). A note whose body has not drawn takes neither
 /// a tap nor a throw toward its button until the body draws, and one whose body stopped keeps both (INF-14163).
 extension PhoneJourney {
     func testCardsSwipeToDecide() async throws {
@@ -345,14 +345,16 @@ extension PhoneJourney {
     }
 
     /// #426, "Critique on plan cards": a ready plan card shows Critique beside its default; a tap sends the critique
-    /// to the computer and leaves the card on the deck, unanswered; a throw right still presses Approve and build.
+    /// to the computer and takes the card off the deck, unanswered, so the card behind it comes up (INF-16580: "dismiss
+    /// the plan card and let it come back when critique is done"); once the critique ends the plan is back, and a throw
+    /// right still presses Approve and build.
     private func verifyPlanCritiqueTap() async throws {
         let fixture = try await home("swipe-plan-fixture")
         let plan = try XCTUnwrap(fixture["plan"] as? String)
         let behind = try XCTUnwrap(fixture["behind"] as? String)
 
-        // 16. The plan's footer offers Critique beside its default, and a tap on it keeps the card shown and answered by
-        //     nothing.
+        // 16. The plan's footer offers Critique beside its default, and a tap on it takes the card off the deck,
+        //     answered by nothing, and brings up the card behind it.
         showCard(plan)
         waitForShownBodyRevealed()
         let critique = app.buttons["card-action-critique"].firstMatch
@@ -362,28 +364,26 @@ extension PhoneJourney {
         picture("swipe-plan-critique")
         reveal(critique); tapOnPhone(critique)
         try await waitForPlanCritique()
-        // The computer keeps the plan open whatever the phone sent, so only the card behind it shows a tap that took
-        // the plan off the deck.
-        XCTAssertTrue(cardHeading(plan).exists, "A Critique tap must leave its card on the deck")
-        XCTAssertFalse(cardHeading(behind).exists, "A Critique tap must not bring up the card behind the plan")
+        XCTAssertTrue(cardHeading(behind).waitForPresence(timeout: 10), "A Critique tap must bring up the card behind the plan: \(app.debugDescription)")
         XCTAssertFalse(app.buttons["swipe-undo"].exists, "A Critique tap answers nothing, so it has no Undo")
         let afterTap = try await swipeHomeState()
         XCTAssertNil(afterTap.pastActions["swipe-plan"], "A Critique tap must not answer the card")
         XCTAssertTrue(afterTap.openIds.contains("swipe-plan"), "A Critique tap must leave the card open on the computer")
         picture("swipe-plan-critique-sent")
 
-        // 17. A throw right presses the plan's default, never Critique. The throw waits for the last of the press's
-        //     redraws: each is a new body, which gives a throw no answers until it is drawn, and one landing while the
-        //     throw is held drops the send as a changed card.
-        try await waitForCritiqueEnded()
+        // 17. Once the critique ends the plan is back, and a throw right presses the plan's default, never Critique. The
+        //     throw waits for the last of the press's redraws: each is a new body, which gives a throw no answers until it
+        //     is drawn, and one landing while the throw is held drops the send as a changed card.
+        try await waitForCritiqueEnded(plan)
         throwCard(right: true, from: cardHeading(plan))
         try await waitForHomeAction("swipe-plan", expectedActionID: "approve")
     }
 
-    /// Waits until the plan's critique has ended on the computer, which then draws the card no more, and the phone shows
-    /// that last version: its revealed body reads the Critique line the computer ended on. A press draws the card again as
-    /// the critique starts and again as it runs or fails to start (`src/core/orchestrator/planCritiques.ts`).
-    private func waitForCritiqueEnded() async throws {
+    /// Waits until the plan's critique has ended on the computer, which then draws the card no more and puts it back on
+    /// the deck, and the phone shows that last version: its revealed body reads the Critique line the computer ended on.
+    /// A press draws the card again as the critique starts and again as it runs or fails to start
+    /// (`src/core/orchestrator/planCritiques.ts`).
+    private func waitForCritiqueEnded(_ plan: String) async throws {
         var reading: [String: Any] = [:]
         let deadline = Date().addingTimeInterval(20)
         repeat {
@@ -395,6 +395,8 @@ extension PhoneJourney {
             XCTFail("The plan's critique must end on the computer before the throw: \(reading)")
             return
         }
+        showCard(plan)
+        waitForShownBodyRevealed()
         let body = app.webViews.matching(identifier: "card-body").firstMatch
         XCTAssertTrue(body.staticTexts[line].waitForPresence(timeout: 10),
                       "The phone must show the plan card's last version, whose Critique line reads \"\(line)\": \(app.debugDescription)")

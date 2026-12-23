@@ -12,6 +12,8 @@ export function idleCardFacts(
   decisionRef: string | undefined,
   waiting: boolean,
   finished: boolean,
+  /** The plan card its Critique press sent away, which keeps the captain's turn as a card up does. */
+  away?: string,
 ) {
   let decision = false;
   let any = false;
@@ -25,12 +27,14 @@ export function idleCardFacts(
     const holdsDecision = named || cardWord(card) === "decision";
     const crew = about && cardEmitter(card.id, card.taskId ?? taskId) === "crewmate";
     const place = placeOf(card.id);
-    if (!keepsCaptainTurn(place)) continue;
+    const sentAway = card.id === away;
+    if (!keepsCaptainTurn(place) && !sentAway) continue;
     any = true;
     decision ||= holdsDecision;
     own ||= crew;
     if (holdsDecision || waiting || (finished && crew)) {
-      if (shownToCaptain(place)) shown = true;
+      // A card away for its critique comes back by itself, never one he put aside.
+      if (sentAway || shownToCaptain(place)) shown = true;
       else aside = true;
     }
   }

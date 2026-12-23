@@ -1143,6 +1143,8 @@
     <string name="cardPlanCritiqueFailed">評審：未進行，因為應用程式無法啟動它。</string>
     <string name="cardPlanCritiqueNoModel">評審：未進行，因為現在沒有模型能接手。</string>
     <string name="cardPlanCritiqueRunning">評審：正在 %1$s 上進行。</string>
+    <string name="cardPlanCritiqueStarted">評審已開始。評審結果出來後，這張卡片會回來。</string>
+    <string name="cardPlanCritiqueStartedWords">評審已開始，附上你的話：%1$s。評審結果出來後，這張卡片會回來。</string>
     <string name="cardPlanCritiqueStarting">評審：正在開始。</string>
     <string name="cardPlanCritiqueStopped">評審：未進行，因為它在報告前停止了。</string>
     <string name="cardQuickAnswer">快速回答</string>
@@ -8600,6 +8602,7 @@
     <string name="shellCardNotesFirst">請先把筆記當作回覆送出</string>
     <string name="shellCardResize">調整卡片大小</string>
     <string name="shellCardSearchAside">已擱置</string>
+    <string name="shellCardSearchAway">評審中，暫時移開</string>
     <string name="shellCardSearchGroup">卡片</string>
     <string name="shellCardSearchHeld">其他專案</string>
     <string name="shellCardSearchLabel">搜尋開啟的卡片</string>
@@ -8920,6 +8923,8 @@
     <string name="taskPostureChangesRequested">%1$s 要求修改</string>
     <string name="taskPostureChangesRequestedUnnamed">已要求修改</string>
     <string name="taskPostureCrashHeld">應用程式在它的回合中意外停止了兩次</string>
+    <string name="taskPostureCritique">評審正在 %1$s 上進行</string>
+    <string name="taskPostureCritiqueStarting">評審正在開始</string>
     <string name="taskPostureMaintainers">正在等待維護者</string>
     <string name="taskPosturePutOffDate">已延後到設定的時間</string>
     <string name="taskPosturePutOffEvent">已延後到 %1$s 傳來事件</string>

@@ -139,11 +139,12 @@ enum class PhoneCardRequest(val raw: String) {
     `drafts`("inf:cards:drafts"),
     `draft`("inf:cards:draft"),
     `file`("inf:cards:file"),
+    `show`("inf:cards:show"),
     ;
 
     val changes: Boolean
         get() = when (this) {
-            `act`, `close`, `seen`, `seenUpdate`, `reply`, `minimize`, `noteDone`, `draft` -> true
+            `act`, `close`, `seen`, `seenUpdate`, `reply`, `minimize`, `noteDone`, `draft`, `show` -> true
             else -> false
         }
 

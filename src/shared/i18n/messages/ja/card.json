@@ -465,6 +465,8 @@
   "cardPlanCritiqueFailed": "批評：未実行。アプリが開始できませんでした。",
   "cardPlanCritiqueNoModel": "批評：未実行。今は引き受けられるモデルがありません。",
   "cardPlanCritiqueRunning": "批評：{model}で実行中。",
+  "cardPlanCritiqueStarted": "批評を開始しました。批評が届くとこのカードが戻ります。",
+  "cardPlanCritiqueStartedWords": "批評を開始しました（あなたの言葉：{words}）。批評が届くとこのカードが戻ります。",
   "cardPlanCritiqueStarting": "批評：開始中。",
   "cardPlanCritiqueStopped": "批評：未実行。報告の前に止まりました。",
   "cardQuickAnswer": "クイック回答",

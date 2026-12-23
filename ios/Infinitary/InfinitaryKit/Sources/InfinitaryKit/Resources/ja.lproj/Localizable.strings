@@ -960,6 +960,8 @@
 "cardPlanCritiqueFailed" = "批評：未実行。アプリが開始できませんでした。";
 "cardPlanCritiqueNoModel" = "批評：未実行。今は引き受けられるモデルがありません。";
 "cardPlanCritiqueRunning" = "批評：%1$@で実行中。";
+"cardPlanCritiqueStarted" = "批評を開始しました。批評が届くとこのカードが戻ります。";
+"cardPlanCritiqueStartedWords" = "批評を開始しました（あなたの言葉：%1$@）。批評が届くとこのカードが戻ります。";
 "cardPlanCritiqueStarting" = "批評：開始中。";
 "cardPlanCritiqueStopped" = "批評：未実行。報告の前に止まりました。";
 "cardQuickAnswer" = "クイック回答";
@@ -7772,6 +7774,7 @@
 "shellCardNotesFirst" = "先にメモを返信として送ってください";
 "shellCardResize" = "カードのサイズを変更";
 "shellCardSearchAside" = "脇に置いたカード";
+"shellCardSearchAway" = "批評中で離れています";
 "shellCardSearchGroup" = "カード";
 "shellCardSearchHeld" = "別のプロジェクト";
 "shellCardSearchLabel" = "開いているカードを検索";
@@ -8035,6 +8038,8 @@
 "taskPostureChangesRequested" = "%1$@ が変更を要求";
 "taskPostureChangesRequestedUnnamed" = "変更が要求されています";
 "taskPostureCrashHeld" = "このタスクのターン中にアプリが予期せず2回停止しました";
+"taskPostureCritique" = "%1$@で批評を実行中";
+"taskPostureCritiqueStarting" = "批評を開始中";
 "taskPostureMaintainers" = "メンテナー待ち";
 "taskPosturePutOffDate" = "指定の時刻まで後回し";
 "taskPosturePutOffEvent" = "%1$@ からのイベントまで後回し";

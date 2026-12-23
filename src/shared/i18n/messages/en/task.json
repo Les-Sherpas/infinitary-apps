@@ -172,6 +172,8 @@
   "taskPostureChangesRequested": "Changes requested by {who}",
   "taskPostureChangesRequestedUnnamed": "Changes requested",
   "taskPostureCrashHeld": "The app stopped unexpectedly twice during its turn",
+  "taskPostureCritique": "Critique running on {model}",
+  "taskPostureCritiqueStarting": "Critique starting",
   "taskPostureMaintainers": "Waiting for the maintainers",
   "taskPosturePutOffDate": "Put off until a set time",
   "taskPosturePutOffEvent": "Put off until an event from {source}",

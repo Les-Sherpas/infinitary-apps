@@ -960,6 +960,8 @@
 "cardPlanCritiqueFailed" = "Kritika: neproběhla, protože ji aplikace nemohla spustit.";
 "cardPlanCritiqueNoModel" = "Kritika: neproběhla, protože ji teď nemůže převzít žádný model.";
 "cardPlanCritiqueRunning" = "Kritika: běží na modelu %1$@.";
+"cardPlanCritiqueStarted" = "Kritika spuštěna. Tato karta se vrátí, až bude kritika hotová.";
+"cardPlanCritiqueStartedWords" = "Kritika spuštěna s vašimi slovy: %1$@. Tato karta se vrátí, až bude kritika hotová.";
 "cardPlanCritiqueStarting" = "Kritika: spouští se.";
 "cardPlanCritiqueStopped" = "Kritika: neproběhla, protože se zastavila dřív, než podala hlášení.";
 "cardQuickAnswer" = "Rychlá odpověď";
@@ -7772,6 +7774,7 @@
 "shellCardNotesFirst" = "Nejdřív odešlete připomínky jako odpověď";
 "shellCardResize" = "Změnit velikost karty";
 "shellCardSearchAside" = "Stranou";
+"shellCardSearchAway" = "Pryč kvůli kritice";
 "shellCardSearchGroup" = "Karty";
 "shellCardSearchHeld" = "Jiný projekt";
 "shellCardSearchLabel" = "Hledat otevřené karty";
@@ -8035,6 +8038,8 @@
 "taskPostureChangesRequested" = "Změny požaduje %1$@";
 "taskPostureChangesRequestedUnnamed" = "Požadovány změny";
 "taskPostureCrashHeld" = "Aplikace se během jeho kola dvakrát nečekaně ukončila";
+"taskPostureCritique" = "Kritika běží na modelu %1$@";
+"taskPostureCritiqueStarting" = "Kritika se spouští";
 "taskPostureMaintainers" = "Čeká na správce";
 "taskPosturePutOffDate" = "Odloženo do určeného času";
 "taskPosturePutOffEvent" = "Odloženo do události ze služby %1$@";

@@ -1143,6 +1143,8 @@
     <string name="cardPlanCritiqueFailed">Phản biện: chưa chạy, vì ứng dụng không khởi động được.</string>
     <string name="cardPlanCritiqueNoModel">Phản biện: chưa chạy, vì hiện không mô hình nào nhận được.</string>
     <string name="cardPlanCritiqueRunning">Phản biện: đang chạy trên %1$s.</string>
+    <string name="cardPlanCritiqueStarted">Đã bắt đầu phản biện. Thẻ này quay lại khi có kết quả phản biện.</string>
+    <string name="cardPlanCritiqueStartedWords">Đã bắt đầu phản biện, kèm lời của bạn: %1$s. Thẻ này quay lại khi có kết quả phản biện.</string>
     <string name="cardPlanCritiqueStarting">Phản biện: đang bắt đầu.</string>
     <string name="cardPlanCritiqueStopped">Phản biện: chưa chạy, vì nó đã dừng trước khi báo cáo.</string>
     <string name="cardQuickAnswer">Trả lời nhanh</string>
@@ -8600,6 +8602,7 @@
     <string name="shellCardNotesFirst">Hãy gửi các ghi chú dưới dạng phản hồi trước</string>
     <string name="shellCardResize">Đổi kích thước thẻ</string>
     <string name="shellCardSearchAside">Đã gác lại</string>
+    <string name="shellCardSearchAway">Đang vắng chờ phản biện</string>
     <string name="shellCardSearchGroup">Thẻ</string>
     <string name="shellCardSearchHeld">Dự án khác</string>
     <string name="shellCardSearchLabel">Tìm trong các thẻ đang mở</string>
@@ -8920,6 +8923,8 @@
     <string name="taskPostureChangesRequested">%1$s đã yêu cầu chỉnh sửa</string>
     <string name="taskPostureChangesRequestedUnnamed">Đã có yêu cầu chỉnh sửa</string>
     <string name="taskPostureCrashHeld">Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ</string>
+    <string name="taskPostureCritique">Phản biện đang chạy trên %1$s</string>
+    <string name="taskPostureCritiqueStarting">Phản biện đang bắt đầu</string>
     <string name="taskPostureMaintainers">Đang chờ người bảo trì</string>
     <string name="taskPosturePutOffDate">Đã hoãn đến thời điểm định sẵn</string>
     <string name="taskPosturePutOffEvent">Đã hoãn cho đến khi có sự kiện từ %1$s</string>

@@ -1323,6 +1323,8 @@
     <string name="cardPlanCritiqueFailed">Критика: не выполнена, потому что приложение не смогло её запустить.</string>
     <string name="cardPlanCritiqueNoModel">Критика: не выполнена, потому что сейчас ни одна модель не может её взять.</string>
     <string name="cardPlanCritiqueRunning">Критика: идёт на %1$s.</string>
+    <string name="cardPlanCritiqueStarted">Критика запущена. Эта карточка вернётся, когда критика будет готова.</string>
+    <string name="cardPlanCritiqueStartedWords">Критика запущена, с вашими словами: %1$s. Эта карточка вернётся, когда критика будет готова.</string>
     <string name="cardPlanCritiqueStarting">Критика: запускается.</string>
     <string name="cardPlanCritiqueStopped">Критика: не выполнена, потому что остановилась до отчёта.</string>
     <string name="cardQuickAnswer">Быстрый ответ</string>
@@ -9425,6 +9427,7 @@
     <string name="shellCardNotesFirst">Сначала отправьте пометки ответом</string>
     <string name="shellCardResize">Изменить размер карточки</string>
     <string name="shellCardSearchAside">В стороне</string>
+    <string name="shellCardSearchAway">Убрана на время критики</string>
     <string name="shellCardSearchGroup">Карточки</string>
     <string name="shellCardSearchHeld">Другой проект</string>
     <string name="shellCardSearchLabel">Поиск открытых карточек</string>
@@ -9802,6 +9805,8 @@
     <string name="taskPostureChangesRequested">Изменения запросил %1$s</string>
     <string name="taskPostureChangesRequestedUnnamed">Запрошены изменения</string>
     <string name="taskPostureCrashHeld">Приложение дважды неожиданно остановилось во время её хода</string>
+    <string name="taskPostureCritique">Критика идёт на %1$s</string>
+    <string name="taskPostureCritiqueStarting">Критика запускается</string>
     <string name="taskPostureMaintainers">Ждёт сопровождающих</string>
     <string name="taskPosturePutOffDate">Отложено до заданного времени</string>
     <string name="taskPosturePutOffEvent">Отложено до события из %1$s</string>

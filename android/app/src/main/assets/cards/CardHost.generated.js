@@ -40534,6 +40534,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Critique: running on ${model}.`;
   }
+  function cardPlanCritiqueStarted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ الانتقاد. تعود هذه البطاقة حين يصل الانتقاد.`;
+      case "cs":
+        return `Kritika spuštěna. Tato karta se vrátí, až bude kritika hotová.`;
+      case "de":
+        return `Kritik gestartet. Diese Karte kommt zurück, sobald die Kritik da ist.`;
+      case "es":
+        return `Crítica iniciada. Esta tarjeta vuelve cuando llegue la crítica.`;
+      case "fr":
+        return `Critique lancée. Cette carte revient quand la critique est là.`;
+      case "ja":
+        return `批評を開始しました。批評が届くとこのカードが戻ります。`;
+      case "ko":
+        return `비평을 시작했습니다. 비평이 도착하면 이 카드가 돌아옵니다.`;
+      case "pl":
+        return `Krytyka uruchomiona. Ta karta wróci, gdy krytyka będzie gotowa.`;
+      case "pt-BR":
+        return `Crítica iniciada. Este cartão volta quando a crítica chegar.`;
+      case "ru":
+        return `Критика запущена. Эта карточка вернётся, когда критика будет готова.`;
+      case "vi":
+        return `Đã bắt đầu phản biện. Thẻ này quay lại khi có kết quả phản biện.`;
+      case "zh-Hans":
+        return `评审已开始。评审结果出来后，这张卡片会回来。`;
+      case "zh-Hant":
+        return `評審已開始。評審結果出來後，這張卡片會回來。`;
+      case "en-XA":
+        return `[Çŕîţîǫûé šţáŕţéð. Ţĥîš çáŕð çöɱéš ƀáçķ ŵĥéñ ţĥé çŕîţîǫûé îš îñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Critique started. This card comes back when the critique is in.‬`;
+    }
+    return `Critique started. This card comes back when the critique is in.`;
+  }
+  function cardPlanCritiqueStartedWords(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ الانتقاد، مع كلماتك: ${words2}. تعود هذه البطاقة حين يصل الانتقاد.`;
+      case "cs":
+        return `Kritika spuštěna s vašimi slovy: ${words2}. Tato karta se vrátí, až bude kritika hotová.`;
+      case "de":
+        return `Kritik gestartet, mit deinen Worten: ${words2}. Diese Karte kommt zurück, sobald die Kritik da ist.`;
+      case "es":
+        return `Crítica iniciada, con tus palabras: ${words2}. Esta tarjeta vuelve cuando llegue la crítica.`;
+      case "fr":
+        return `Critique lancée, avec vos mots : ${words2}. Cette carte revient quand la critique est là.`;
+      case "ja":
+        return `批評を開始しました（あなたの言葉：${words2}）。批評が届くとこのカードが戻ります。`;
+      case "ko":
+        return `비평을 시작했습니다. 함께 보낸 말: ${words2}. 비평이 도착하면 이 카드가 돌아옵니다.`;
+      case "pl":
+        return `Krytyka uruchomiona, z twoimi słowami: ${words2}. Ta karta wróci, gdy krytyka będzie gotowa.`;
+      case "pt-BR":
+        return `Crítica iniciada, com suas palavras: ${words2}. Este cartão volta quando a crítica chegar.`;
+      case "ru":
+        return `Критика запущена, с вашими словами: ${words2}. Эта карточка вернётся, когда критика будет готова.`;
+      case "vi":
+        return `Đã bắt đầu phản biện, kèm lời của bạn: ${words2}. Thẻ này quay lại khi có kết quả phản biện.`;
+      case "zh-Hans":
+        return `评审已开始，附上你的话：${words2}。评审结果出来后，这张卡片会回来。`;
+      case "zh-Hant":
+        return `評審已開始，附上你的話：${words2}。評審結果出來後，這張卡片會回來。`;
+      case "en-XA":
+        return `[Çŕîţîǫûé šţáŕţéð, ŵîţĥ ýöûŕ ŵöŕðš: ${words2}. Ţĥîš çáŕð çöɱéš ƀáçķ ŵĥéñ ţĥé çŕîţîǫûé îš îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Critique started, with your words: ‬${words2}‮. This card comes back when the critique is in.‬`;
+    }
+    return `Critique started, with your words: ${words2}. This card comes back when the critique is in.`;
+  }
   function cardPlanCritiqueStarting() {
     switch (currentLanguage()) {
       case "ar":
@@ -261306,6 +261377,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Put aside`;
   }
+  function shellCardSearchAway() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعيدة حتى يصل الانتقاد`;
+      case "cs":
+        return `Pryč kvůli kritice`;
+      case "de":
+        return `Weg für die Kritik`;
+      case "es":
+        return `Fuera por la crítica`;
+      case "fr":
+        return `Partie pour la critique`;
+      case "ja":
+        return `批評中で離れています`;
+      case "ko":
+        return `비평 중이라 빠져 있음`;
+      case "pl":
+        return `Odesłana na czas krytyki`;
+      case "pt-BR":
+        return `Fora durante a crítica`;
+      case "ru":
+        return `Убрана на время критики`;
+      case "vi":
+        return `Đang vắng chờ phản biện`;
+      case "zh-Hans":
+        return `评审中，暂时移开`;
+      case "zh-Hant":
+        return `評審中，暫時移開`;
+      case "en-XA":
+        return `[Åŵáý ƒöŕ îţš çŕîţîǫûé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Away for its critique‬`;
+    }
+    return `Away for its critique`;
+  }
   function shellCardSearchGroup() {
     switch (currentLanguage()) {
       case "ar":
@@ -273095,6 +273201,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The app stopped unexpectedly twice during its turn‬`;
     }
     return `The app stopped unexpectedly twice during its turn`;
+  }
+  function taskPostureCritique(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقاد يجري على ${model}`;
+      case "cs":
+        return `Kritika běží na modelu ${model}`;
+      case "de":
+        return `Kritik läuft auf ${model}`;
+      case "es":
+        return `Crítica en curso con ${model}`;
+      case "fr":
+        return `Critique en cours sur ${model}`;
+      case "ja":
+        return `${model}で批評を実行中`;
+      case "ko":
+        return `${model}에서 비평 진행 중`;
+      case "pl":
+        return `Krytyka trwa, model ${model}`;
+      case "pt-BR":
+        return `Crítica em andamento no ${model}`;
+      case "ru":
+        return `Критика идёт на ${model}`;
+      case "vi":
+        return `Phản biện đang chạy trên ${model}`;
+      case "zh-Hans":
+        return `评审正在 ${model} 上进行`;
+      case "zh-Hant":
+        return `評審正在 ${model} 上進行`;
+      case "en-XA":
+        return `[Çŕîţîǫûé ŕûññîñĝ öñ ${model} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Critique running on ‬${model}`;
+    }
+    return `Critique running on ${model}`;
+  }
+  function taskPostureCritiqueStarting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقاد يبدأ`;
+      case "cs":
+        return `Kritika se spouští`;
+      case "de":
+        return `Kritik startet`;
+      case "es":
+        return `Crítica empezando`;
+      case "fr":
+        return `Critique en démarrage`;
+      case "ja":
+        return `批評を開始中`;
+      case "ko":
+        return `비평 시작하는 중`;
+      case "pl":
+        return `Krytyka: uruchamianie`;
+      case "pt-BR":
+        return `Crítica começando`;
+      case "ru":
+        return `Критика запускается`;
+      case "vi":
+        return `Phản biện đang bắt đầu`;
+      case "zh-Hans":
+        return `评审正在开始`;
+      case "zh-Hant":
+        return `評審正在開始`;
+      case "en-XA":
+        return `[Çŕîţîǫûé šţáŕţîñĝ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Critique starting‬`;
+    }
+    return `Critique starting`;
   }
   function taskPostureMaintainers() {
     switch (currentLanguage()) {
@@ -291630,6 +291807,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardPlanCritiqueFailed,
     cardPlanCritiqueNoModel,
     cardPlanCritiqueRunning,
+    cardPlanCritiqueStarted,
+    cardPlanCritiqueStartedWords,
     cardPlanCritiqueStarting,
     cardPlanCritiqueStopped,
     cardQuickAnswer,
@@ -297428,6 +297607,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellCardNotesFirst,
     shellCardResize,
     shellCardSearchAside,
+    shellCardSearchAway,
     shellCardSearchGroup,
     shellCardSearchHeld,
     shellCardSearchLabel,
@@ -297710,6 +297890,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskPostureChangesRequested,
     taskPostureChangesRequestedUnnamed,
     taskPostureCrashHeld,
+    taskPostureCritique,
+    taskPostureCritiqueStarting,
     taskPostureMaintainers,
     taskPosturePutOffDate,
     taskPosturePutOffEvent,
@@ -299029,6 +299211,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardPlanCritiqueFailed": [],
     "cardPlanCritiqueNoModel": [],
     "cardPlanCritiqueRunning": ["model"],
+    "cardPlanCritiqueStarted": [],
+    "cardPlanCritiqueStartedWords": ["words"],
     "cardPlanCritiqueStarting": [],
     "cardPlanCritiqueStopped": [],
     "cardQuickAnswer": [],
@@ -304827,6 +305011,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellCardNotesFirst": [],
     "shellCardResize": [],
     "shellCardSearchAside": [],
+    "shellCardSearchAway": [],
     "shellCardSearchGroup": [],
     "shellCardSearchHeld": [],
     "shellCardSearchLabel": [],
@@ -305109,6 +305294,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskPostureChangesRequested": ["who"],
     "taskPostureChangesRequestedUnnamed": [],
     "taskPostureCrashHeld": [],
+    "taskPostureCritique": ["model"],
+    "taskPostureCritiqueStarting": [],
     "taskPostureMaintainers": [],
     "taskPosturePutOffDate": [],
     "taskPosturePutOffEvent": ["source"],
@@ -319786,6 +319973,8 @@ a:hover {
   .inf-plan-parts .inf-plan-careful { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--fg-2); }
   .inf-plan-parts .inf-plan-careful-why { padding-inline-start: calc(13px + var(--space-2)); color: var(--fg-3); }
   .inf-fact-dot { vertical-align: -1px; margin-inline-end: var(--space-1); }
+  /* A plan card's Critique line (critiqueLine), the body's last line, just above its reply field and buttons. */
+  .inf-plan-critique { max-width: none; margin: var(--space-4) 0 0; padding-block-start: var(--space-2); border-block-start: 1px solid var(--line-1); font-size: var(--text-sm); color: var(--fg-2); }
   /* The rounds a cap counts, after a cell's words (factRoundsSvg), and the word held once the cap stands. */
   .inf-fact-rounds { vertical-align: -1px; margin-inline-start: var(--space-2); }
   .inf-fact-held { color: var(--danger); margin-inline-start: var(--space-1); }
@@ -326225,6 +326414,12 @@ ${startersHtml()}`;
      * Older views ignore it and read no continuing work.
      */
     crashHeld: literal(true).optional(),
+    /**
+     * A plan's critique runs while its card waits off the stack for it
+     * (docs/delivery-rigor.md, "Critiquing a plan"), with the model it runs
+     * on once known. Beside the job posture, so older views read background work.
+     */
+    critique: object({ model: string().min(1).optional() }).optional(),
     /** Pending batch status on the offered version; older views keep their checks look. */
     batch: _enum(["waiting", "in-batch", "paused"]).optional(),
     /**
@@ -326256,6 +326451,8 @@ ${startersHtml()}`;
     stuck: "Stuck at its provider"
   };
   function workPostureLabel(posture) {
+    if (posture.critique)
+      return posture.critique.model ? taskPostureCritique({ model: posture.critique.model }) : taskPostureCritiqueStarting();
     if (posture.maintainers) return taskPostureMaintainers();
     if (posture.putOff === "event" && posture.outside)
       return taskPosturePutOffEvent({ source: posture.outside });
@@ -330243,6 +330440,12 @@ ${startersHtml()}`;
     outcomeSummary: string().nullable(),
     /** Reachable shown ready decision on a live task; not durable attention/holds. */
     waitingCardId: string().nullable(),
+    /**
+     * Its plan card away for its critique (docs/delivery-rigor.md, "Critiquing
+     * a plan"): off the stack and not the captain's turn, though opening it
+     * brings it forward now (`inf:cards:show`). Absent otherwise.
+     */
+    awayCardId: string().optional(),
     /** A saved answer note ready for the captain’s explicit Done, even after reading it. */
     answerNoteId: string().optional(),
     answerSince: number().optional(),
@@ -332141,10 +332344,14 @@ ${startersHtml()}`;
     const backlog = task.status === "active" && task.backlogSince !== void 0;
     const blocked = !backlog && (task.blockedBy.length > 0 || task.flags.blocked);
     const startable = backlog || task.status === "open" && !parent && task.firstmate !== "handed" && (task.startPolicy === "on-request" || blocked);
-    const next2 = mark === "waiting" ? task.waitingCardId || task.requiredAction && task.requiredAction.state !== "blocked" ? "show-card" : null : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : (
-      // A held turn crashed the app twice: Continue would replay it, and the
-      // first mate chooses the way on (docs/inbox.md, "A turn the app stops under twice").
-      mark === "interrupted" && !task.workPosture?.crashHeld ? "continue" : null
+    const next2 = mark === "waiting" ? task.waitingCardId || task.requiredAction && task.requiredAction.state !== "blocked" ? "show-card" : null : (
+      // A plan card away for its critique comes forward early from its record
+      // (docs/delivery-rigor.md, "Critiquing a plan").
+      task.awayCardId ? "show-card" : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : (
+        // A held turn crashed the app twice: Continue would replay it, and the
+        // first mate chooses the way on (docs/inbox.md, "A turn the app stops under twice").
+        mark === "interrupted" && !task.workPosture?.crashHeld ? "continue" : null
+      )
     );
     return {
       end: mark === "starting" ? null : end,
@@ -332214,7 +332421,7 @@ ${startersHtml()}`;
       "drop-task": drop,
       "queue-task": queue,
       "unqueue-task": unqueue,
-      "show-card": task.waitingCardId ? OK : no("It has no card to show.")
+      "show-card": task.waitingCardId || task.awayCardId ? OK : no("It has no card to show.")
     };
   }
   function cardMerges(card) {

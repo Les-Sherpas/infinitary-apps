@@ -465,6 +465,8 @@
   "cardPlanCritiqueFailed": "评审：未进行，因为应用无法启动它。",
   "cardPlanCritiqueNoModel": "评审：未进行，因为现在没有模型能接手。",
   "cardPlanCritiqueRunning": "评审：正在 {model} 上进行。",
+  "cardPlanCritiqueStarted": "评审已开始。评审结果出来后，这张卡片会回来。",
+  "cardPlanCritiqueStartedWords": "评审已开始，附上你的话：{words}。评审结果出来后，这张卡片会回来。",
   "cardPlanCritiqueStarting": "评审：正在开始。",
   "cardPlanCritiqueStopped": "评审：未进行，因为它在报告前停止了。",
   "cardQuickAnswer": "快速回答",

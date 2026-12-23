@@ -960,6 +960,8 @@
 "cardPlanCritiqueFailed" = "Kritik: nicht gelaufen, weil die App sie nicht starten konnte.";
 "cardPlanCritiqueNoModel" = "Kritik: nicht gelaufen, weil gerade kein Modell sie übernehmen kann.";
 "cardPlanCritiqueRunning" = "Kritik: läuft auf %1$@.";
+"cardPlanCritiqueStarted" = "Kritik gestartet. Diese Karte kommt zurück, sobald die Kritik da ist.";
+"cardPlanCritiqueStartedWords" = "Kritik gestartet, mit deinen Worten: %1$@. Diese Karte kommt zurück, sobald die Kritik da ist.";
 "cardPlanCritiqueStarting" = "Kritik: startet.";
 "cardPlanCritiqueStopped" = "Kritik: nicht gelaufen, weil sie vor ihrem Bericht anhielt.";
 "cardQuickAnswer" = "Schnelle Antwort";
@@ -7772,6 +7774,7 @@
 "shellCardNotesFirst" = "Sende die Notizen zuerst als Antwort";
 "shellCardResize" = "Kartengröße ändern";
 "shellCardSearchAside" = "Beiseitegelegt";
+"shellCardSearchAway" = "Weg für die Kritik";
 "shellCardSearchGroup" = "Karten";
 "shellCardSearchHeld" = "Anderes Projekt";
 "shellCardSearchLabel" = "Offene Karten suchen";
@@ -8035,6 +8038,8 @@
 "taskPostureChangesRequested" = "Änderungen angefordert von %1$@";
 "taskPostureChangesRequestedUnnamed" = "Änderungen angefordert";
 "taskPostureCrashHeld" = "Die App wurde während ihres Zugs zweimal unerwartet beendet";
+"taskPostureCritique" = "Kritik läuft auf %1$@";
+"taskPostureCritiqueStarting" = "Kritik startet";
 "taskPostureMaintainers" = "Wartet auf die Maintainer";
 "taskPosturePutOffDate" = "Bis zu einer festgelegten Zeit verschoben";
 "taskPosturePutOffEvent" = "Bis zu einem Ereignis von %1$@ verschoben";

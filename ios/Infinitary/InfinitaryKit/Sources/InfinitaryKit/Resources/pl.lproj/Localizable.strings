@@ -960,6 +960,8 @@
 "cardPlanCritiqueFailed" = "Krytyka: nie uruchomiono, bo aplikacja nie mogła jej rozpocząć.";
 "cardPlanCritiqueNoModel" = "Krytyka: nie uruchomiono, bo żaden model nie może jej teraz przyjąć.";
 "cardPlanCritiqueRunning" = "Krytyka: trwa, model %1$@.";
+"cardPlanCritiqueStarted" = "Krytyka uruchomiona. Ta karta wróci, gdy krytyka będzie gotowa.";
+"cardPlanCritiqueStartedWords" = "Krytyka uruchomiona, z twoimi słowami: %1$@. Ta karta wróci, gdy krytyka będzie gotowa.";
 "cardPlanCritiqueStarting" = "Krytyka: uruchamianie.";
 "cardPlanCritiqueStopped" = "Krytyka: nie uruchomiono, bo zatrzymała się przed złożeniem raportu.";
 "cardQuickAnswer" = "Szybka odpowiedź";
@@ -7772,6 +7774,7 @@
 "shellCardNotesFirst" = "Najpierw wyślij uwagi jako odpowiedź";
 "shellCardResize" = "Zmień rozmiar karty";
 "shellCardSearchAside" = "Odłożone na bok";
+"shellCardSearchAway" = "Odesłana na czas krytyki";
 "shellCardSearchGroup" = "Karty";
 "shellCardSearchHeld" = "Inny projekt";
 "shellCardSearchLabel" = "Szukaj w otwartych kartach";
@@ -8035,6 +8038,8 @@
 "taskPostureChangesRequested" = "O zmiany prosi: %1$@";
 "taskPostureChangesRequestedUnnamed" = "Zażądano zmian";
 "taskPostureCrashHeld" = "Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury";
+"taskPostureCritique" = "Krytyka trwa, model %1$@";
+"taskPostureCritiqueStarting" = "Krytyka: uruchamianie";
 "taskPostureMaintainers" = "Czeka na opiekunów projektu";
 "taskPosturePutOffDate" = "Odroczone do ustalonego czasu";
 "taskPosturePutOffEvent" = "Odroczone do zdarzenia ze źródła %1$@";
