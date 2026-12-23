@@ -9128,6 +9128,8 @@
     <string name="settingsRunbookProgramsName">Programy</string>
     <string name="settingsRunbookPullCommentsDescription">Člen posádky odpovídá na komentáře ke svému pull requestu, dokud se nesloučí: jasné opravy provede sám, nejasné vám předloží k rozhodnutí.</string>
     <string name="settingsRunbookPullCommentsName">Komentáře k pull requestům</string>
+    <string name="settingsRunbookSelfImprovementDescription">Přidá týdenní posouzení posádky, které navrhuje změny vašeho nastavení, a plánovací kartu, na které vám první důstojník pomůže vybrat posouzení pro každý projekt.</string>
+    <string name="settingsRunbookSelfImprovementName">Sebezlepšování</string>
     <string name="settingsRunbookSequencesDescription">Jak první důstojník přistupuje k plánování, vývoji, opravám a průzkumu.</string>
     <string name="settingsRunbookSequencesName">Běžné pracovní procesy</string>
     <string name="settingsRunbookTestingDescription">Návod k testování při plánování a změnách kódu v projektu.</string>

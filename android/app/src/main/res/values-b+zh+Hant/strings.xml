@@ -8291,6 +8291,8 @@
     <string name="settingsRunbookProgramsName">程序</string>
     <string name="settingsRunbookPullCommentsDescription">船員會回覆自己 pull request 上的留言，直到合併：明確的修正自己完成，不明確的交給你選擇。</string>
     <string name="settingsRunbookPullCommentsName">pull request 留言</string>
+    <string name="settingsRunbookSelfImprovementDescription">帶來每週一次的船員回顧，提出對你的設定的改動；還有一張規劃卡片，由大副幫你為每個專案選擇回顧。</string>
+    <string name="settingsRunbookSelfImprovementName">自我改進</string>
     <string name="settingsRunbookSequencesDescription">大副如何著手規劃、建置、修正和研究。</string>
     <string name="settingsRunbookSequencesName">常用工作流程</string>
     <string name="settingsRunbookTestingDescription">規劃和修改專案程式碼時的測試指南。</string>

@@ -9128,6 +9128,8 @@
     <string name="settingsRunbookProgramsName">Программы</string>
     <string name="settingsRunbookPullCommentsDescription">Член экипажа отвечает на комментарии к своему пул-реквесту, пока тот не будет слит: очевидные исправления вносит сам, а неочевидные приносит вам на выбор.</string>
     <string name="settingsRunbookPullCommentsName">Комментарии к пул-реквестам</string>
+    <string name="settingsRunbookSelfImprovementDescription">Добавляет еженедельный обзор работы экипажа, который предлагает изменения в вашей настройке, и карточку планирования, где старпом помогает выбрать обзоры для каждого проекта.</string>
+    <string name="settingsRunbookSelfImprovementName">Самосовершенствование</string>
     <string name="settingsRunbookSequencesDescription">Как старпом подходит к планированию, разработке, исправлению ошибок и исследованиям.</string>
     <string name="settingsRunbookSequencesName">Общие рабочие процессы</string>
     <string name="settingsRunbookTestingDescription">Рекомендации по тестированию, когда в проекте планируют или меняют код.</string>

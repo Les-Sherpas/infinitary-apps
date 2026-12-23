@@ -84,6 +84,10 @@ export const BUILTIN_RUNBOOK_WORDS: Readonly<
     name: m.settingsRunbookPullCommentsName,
     description: m.settingsRunbookPullCommentsDescription,
   },
+  "self-improvement": {
+    name: m.settingsRunbookSelfImprovementName,
+    description: m.settingsRunbookSelfImprovementDescription,
+  },
   sequences: {
     name: m.settingsRunbookSequencesName,
     description: m.settingsRunbookSequencesDescription,

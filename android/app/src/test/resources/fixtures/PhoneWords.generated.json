@@ -6946,6 +6946,8 @@
   {"said":{"m":"settingsRunbookProgramsName"},"words":"Programs"},
   {"said":{"m":"settingsRunbookPullCommentsDescription"},"words":"A crewmate answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you."},
   {"said":{"m":"settingsRunbookPullCommentsName"},"words":"Pull request comments"},
+  {"said":{"m":"settingsRunbookSelfImprovementDescription"},"words":"Brings a weekly crew review that proposes changes to your setup, and a planning card where your first mate helps you choose reviews for each project."},
+  {"said":{"m":"settingsRunbookSelfImprovementName"},"words":"Self-improvement"},
   {"said":{"m":"settingsRunbookSequencesDescription"},"words":"How the first mate approaches planning, building, fixing and research."},
   {"said":{"m":"settingsRunbookSequencesName"},"words":"Common workflows"},
   {"said":{"m":"settingsRunbookTestingDescription"},"words":"Testing guidance for planning and code changes on a project."},

@@ -8570,6 +8570,8 @@
     <string name="settingsRunbookProgramsName">Programs</string>
     <string name="settingsRunbookPullCommentsDescription">A crewmate answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you.</string>
     <string name="settingsRunbookPullCommentsName">Pull request comments</string>
+    <string name="settingsRunbookSelfImprovementDescription">Brings a weekly crew review that proposes changes to your setup, and a planning card where your first mate helps you choose reviews for each project.</string>
+    <string name="settingsRunbookSelfImprovementName">Self-improvement</string>
     <string name="settingsRunbookSequencesDescription">How the first mate approaches planning, building, fixing and research.</string>
     <string name="settingsRunbookSequencesName">Common workflows</string>
     <string name="settingsRunbookTestingDescription">Testing guidance for planning and code changes on a project.</string>

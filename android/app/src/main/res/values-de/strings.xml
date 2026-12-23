@@ -8570,6 +8570,8 @@
     <string name="settingsRunbookProgramsName">Programme</string>
     <string name="settingsRunbookPullCommentsDescription">Ein Crewmitglied beantwortet Kommentare zu seinem Pull Request, bis er gemergt ist: klare Korrekturen selbst, unklare als Wahl für dich.</string>
     <string name="settingsRunbookPullCommentsName">Pull-Request-Kommentare</string>
+    <string name="settingsRunbookSelfImprovementDescription">Bringt einen wöchentlichen Crew-Rückblick, der Änderungen an deinem Setup vorschlägt, und eine Planungskarte, auf der dein erster Offizier dir hilft, Rückblicke für jedes Projekt zu wählen.</string>
+    <string name="settingsRunbookSelfImprovementName">Selbstverbesserung</string>
     <string name="settingsRunbookSequencesDescription">Wie der erste Offizier Planung, Umsetzung, Fehlerbehebung und Recherche angeht.</string>
     <string name="settingsRunbookSequencesName">Gängige Abläufe</string>
     <string name="settingsRunbookTestingDescription">Testanleitung für Planung und Codeänderungen in einem Projekt.</string>

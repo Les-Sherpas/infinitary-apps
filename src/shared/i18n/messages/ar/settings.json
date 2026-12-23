@@ -2491,6 +2491,8 @@
   "settingsRunbookProgramsName": "البرامج",
   "settingsRunbookPullCommentsDescription": "يجيب فرد الطاقم عن التعليقات على طلب السحب الخاص به حتى يُدمج: الإصلاحات الواضحة بنفسه، وغير الواضحة خيارًا لك.",
   "settingsRunbookPullCommentsName": "تعليقات طلبات السحب",
+  "settingsRunbookSelfImprovementDescription": "يضيف مراجعة أسبوعية لعمل الطاقم تقترح تغييرات على إعدادك، وبطاقة تخطيط يساعدك فيها نائب القبطان على اختيار المراجعات لكل مشروع.",
+  "settingsRunbookSelfImprovementName": "التحسين الذاتي",
   "settingsRunbookSequencesDescription": "كيف يتناول نائب القبطان التخطيط والبناء والإصلاح والبحث.",
   "settingsRunbookSequencesName": "سير العمل الشائع",
   "settingsRunbookTestingDescription": "إرشادات الاختبار لتخطيط تغييرات الشيفرة في المشروع.",

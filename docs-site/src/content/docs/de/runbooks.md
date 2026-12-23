@@ -37,7 +37,7 @@ Ein ausgeschalteter Leitfaden leitet niemanden an, bleibt aber in der Liste, dam
 ## Die mitgelieferten Leitfäden {#the-built-in-runbooks}
 
 Die meisten mitgelieferten Leitfäden sind anfangs eingeschaltet.
-Sechs sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**, **Pull-Request-Kommentare**, **Herzschlag**, **Computer aufräumen**, **Erweiterte Architektur** und **Formale Verifikation**.
+Sieben sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**, **Pull-Request-Kommentare**, **Herzschlag**, **Selbstverbesserung**, **Computer aufräumen**, **Erweiterte Architektur** und **Formale Verifikation**.
 **Computer aufräumen** ist nur bei einer neuen Installation anfangs aus: Wenn du Infinitary schon vorher benutzt hast, bleibt es so eingestellt, wie du es hattest.
 
 - **Gängige Abläufe**: wie dein erster Offizier an Planung, Bau, Fehlerbehebung und Recherche herangeht.
@@ -64,6 +64,9 @@ Sechs sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**, 
   Siehe [Ein Schritt, der auf Arbeit wartet](/de/tasks-and-crewmates/#a-step-that-waits-on-work).
 - **Herzschlag**: Wenn Arbeit zu warten beginnt und nichts sie zur Sprache bringt, oder nach langer Ruhe, sieht dein erster Offizier die wartende Arbeit durch, bringt sie voran oder fragt dich einmal.
   Er bringt eine Automatisierung mit, die du in Einstellungen → **Automatisierung** pausieren kannst; schaltest du den Leitfaden aus, verschwindet sie.
+- **Selbstverbesserung**: Rückblicke darauf, wie deine Arbeit lief, die Änderungen an deinem Setup vorschlagen, jeder auf einer Karte, auf der du für jeden Befund wählst, was passiert.
+  Er bringt einen wöchentlichen Crew-Rückblick am Montagmorgen mit und eine Planungskarte, auf der dein erster Offizier jedem deiner Code-Projekte einen Entwicklungs-Rückblick, einen Architektur-Rückblick und eine Backlog-Pflege anbietet, jeden an seinem eigenen Wochentag.
+  Ein Rückblick liest nur und ändert nichts, bis du wählst; schaltest du den Leitfaden aus, verschwinden seine Automatisierungen.
 - **Computer aufräumen**: ein Blick, der nur liest, nachdem du zugestimmt hast, und eine Karte, auf der du wählst, welche Überbleibsel gestoppt werden.
   Siehe [Worum du bitten kannst](/de/what-you-can-ask-for/#a-look-at-a-computer-under-strain).
   Solange es an ist, beobachtet Infinitary auch den macOS-Dateiänderungsdienst auf jedem Mac und zeigt eine Karte, wenn er zu viel Speicher belegt, die **Neu starten und im Blick behalten** anbietet; solange es aus ist, prüft Infinitary diesen Dienst gar nicht.

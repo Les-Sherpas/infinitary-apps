@@ -8849,6 +8849,8 @@
     <string name="settingsRunbookProgramsName">Programas</string>
     <string name="settingsRunbookPullCommentsDescription">Un tripulante responde a los comentarios de su solicitud de incorporación de cambios hasta que se fusiona: las correcciones claras por su cuenta, las dudosas como una elección para ti.</string>
     <string name="settingsRunbookPullCommentsName">Comentarios de solicitudes de incorporación de cambios</string>
+    <string name="settingsRunbookSelfImprovementDescription">Añade una revisión semanal de la tripulación que propone cambios en tu configuración, y una tarjeta de planificación donde tu primer oficial te ayuda a elegir revisiones para cada proyecto.</string>
+    <string name="settingsRunbookSelfImprovementName">Automejora</string>
     <string name="settingsRunbookSequencesDescription">Cómo aborda el primer oficial la planificación, la construcción, las correcciones y la investigación.</string>
     <string name="settingsRunbookSequencesName">Flujos de trabajo habituales</string>
     <string name="settingsRunbookTestingDescription">Guía de pruebas para planificar y cambiar el código de un proyecto.</string>
