@@ -94,7 +94,7 @@ describe("a task's Persistent ask", () => {
   it("starts the budget when the home hears of the first request sent at Persistent, and only then", () => {
     // INF-16723 review finding F12: the deadline rides the note of what a request went at.
     const { core, tasks, tick } = setup();
-    (core.options as { broadcastEvent?: () => void }).broadcastEvent = () => {};
+    (core.options as unknown as { broadcastEvent: () => void }).broadcastEvent = () => {};
     const hooks = new CrewToolHooks(core);
     tasks.updateFields("build", { reasoning: "persistent" }, "firstmate");
     const refused = persistentAskFor(core, "build", ASTRA);

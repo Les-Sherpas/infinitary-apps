@@ -476,6 +476,7 @@ export function persistentBefore(
         override_persistent?: boolean | null | undefined;
         persistent_since?: number | null | undefined;
       }
+    | null
     | undefined,
 ): EffortSwitch["beforePersistent"] {
   if (shape?.override_reasoning !== "max" || shape.override_persistent !== true) return undefined;
