@@ -154,12 +154,12 @@ export const TASK_SEARCH_FILL_TASKS = 25;
 /** Queued changes one catch-up step reads. */
 export const TASK_SEARCH_DRAIN_ROWS = 200;
 /**
- * Characters of words one step writes before it stops at the end of a task
- * or a queued change: FTS5 takes about ten megabytes a second, so a step
- * stays well under the freeze line (docs/freeze-recorder.md) however long
+ * Characters of words one step writes before it stops at the end of a part:
+ * on a real record of 22,000 tasks a step of them took about 10 ms, so a
+ * step stays under the freeze line (docs/freeze-recorder.md) however long
  * the tasks it reaches are.
  */
-export const TASK_SEARCH_STEP_MAX_CHARS = 100_000;
+export const TASK_SEARCH_STEP_MAX_CHARS = 50_000;
 /**
  * How far the rows written since the index was emptied may pass the rows it
  * holds, as a share of those, before it fills again from nothing. FTS5 keeps
