@@ -911,6 +911,8 @@ test("a computer's Claude row checks for new models there while a session uses t
     });
 
     const pressed = listed.folders.length;
+    // The first mate's prompt is behind Settings, which Escape closes.
+    await page.keyboard.press("Escape");
     await ask(page, "models-check", { accountId, deviceId });
     await expect.poll(() => listed.folders.length, { timeout: 25_000 }).toBeGreaterThan(pressed);
     // The first mate is told what the row was: the read there landed, asked as Claude Code 2.1.356.

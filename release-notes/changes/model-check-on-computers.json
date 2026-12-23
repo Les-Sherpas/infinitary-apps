@@ -9,7 +9,7 @@
       "picture": {
         "dark": "model-check-on-computers-dark.webp",
         "light": "model-check-on-computers-light.webp",
-        "alt": "A Claude account row on another computer's tab, under Check for new models, reading Checked just now as Claude Code 2.1.356, then a new Claude Sonnet model that is not in use until you give it a level."
+        "alt": "A Claude account row on another computer's tab in AI subscriptions, reading Checked just now as Claude Code 2.1.356, then New: claude-sonnet-5-7 - not in use until you give it a level."
       },
       "docsSite": ["subscriptions-and-quota"],
       "provenance": { "origin": "change" }
