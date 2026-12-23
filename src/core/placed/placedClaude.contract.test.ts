@@ -999,17 +999,29 @@ it("reads none of the record's staged skills for a step of a placed Claude turn"
 });
 
 /** The plain files under `dir`, by path and content, as a copy carries them: no link is followed. */
-function filesOf(dir: string, under = ""): Record<string, string> {
-  const found: Record<string, string> = {};
+function filesOf(dir: string): Record<string, string> {
+  return Object.fromEntries(
+    plainNamesOf(dir).map((name) => [
+      name,
+      createHash("sha256")
+        .update(readFileSync(join(dir, name)))
+        .digest("hex"),
+    ]),
+  );
+}
+
+/**
+ * The plain files' paths under `dir`, sorted. Node's recursive readdir enters
+ * a linked folder, so this walks one folder at a time and never enters a link.
+ */
+function plainNamesOf(dir: string, under = ""): string[] {
+  const found: string[] = [];
   for (const entry of readdirSync(join(dir, under), { withFileTypes: true })) {
     const name = under ? `${under}/${entry.name}` : entry.name;
-    if (entry.isDirectory()) Object.assign(found, filesOf(dir, name));
-    else if (entry.isFile())
-      found[name] = createHash("sha256")
-        .update(readFileSync(join(dir, name)))
-        .digest("hex");
+    if (entry.isDirectory()) found.push(...plainNamesOf(dir, name));
+    else if (entry.isFile()) found.push(name);
   }
-  return found;
+  return found.sort();
 }
 
 // INF-4240: the home's copy of a task's record kept the staged skills of
@@ -1107,29 +1119,36 @@ it("keeps a placed record's copy home up to date however many files the home's c
       .toEqual({ ended, requests: ended + 1, waiting: 1 });
     await expect.poll(() => scheduled.size).toBe(1);
   };
-  /** The live copy a step armed, run to its end. */
-  const liveCopy = async () => {
+  /**
+   * The live copy a step armed, run until `done` holds and no order is in
+   * flight. The home writes each order's files off the calling thread, so no
+   * order in flight alone is not yet the copy's end.
+   */
+  const liveCopy = async (done: () => boolean) => {
     const before = copies.length;
     fireNext();
-    await expect.poll(() => copies.length > before && copying === 0, { timeout: 5_000 }).toBe(true);
-    await new Promise((resolve) => setImmediate(resolve));
+    await expect
+      .poll(() => copies.length > before && copying === 0 && done(), { timeout: 5_000 })
+      .toBe(true);
   };
   inner.answer("loop");
   const asking = session.prompt("Run the footer check on Mac mini, file by file.");
   try {
     await waitingAfter(1);
-    await liveCopy();
+    await liveCopy(() => readdirSync(stagedDir).length > 0);
     const [current] = readdirSync(stagedDir);
     if (!current) throw new Error("The first copy brought no staged skills home.");
     // The staged skills of earlier sessions, which that computer removed as each later one staged its own.
-    while (Object.keys(filesOf(recordDir)).length <= SESSION_COPY_FROM_MAX)
+    while (plainNamesOf(recordDir).length <= SESSION_COPY_FROM_MAX)
       cpSync(join(stagedDir, current), join(stagedDir, randomUUID()), { recursive: true });
     // The next step there, and its copy home.
     waiting.shift()?.();
     await waitingAfter(2);
-    await liveCopy();
+    const wanted = plainNamesOf(theirs).join("\n");
+    await liveCopy(() => plainNamesOf(recordDir).join("\n") === wanted);
     expect(copies).not.toContain("refused");
-    expect(filesOf(recordDir)).toEqual(filesOf(theirs));
+    // The home creates a file before it writes the file's bytes.
+    await expect.poll(() => filesOf(recordDir)).toEqual(filesOf(theirs));
   } finally {
     for (const go of waiting.splice(0)) go();
     await session.abort();
