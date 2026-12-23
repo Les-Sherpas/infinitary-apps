@@ -9,7 +9,6 @@ import type { HookRun } from "@shared/hooks";
 import * as m from "@shared/i18n/messages.generated";
 import { invokeContract, type WorkInvokeChannel } from "@shared/ipc";
 import { NO_POLICY } from "@shared/managedPolicy";
-import { persistentAskSchema } from "@shared/reasoning";
 import {
   isWorkOrderChannel,
   type PlacedEvent,
@@ -92,6 +91,7 @@ import { conversationHostedTools } from "./besideHosted";
 import { homeActionGate, homeCrewHooks } from "./homeActionGate";
 import { jobEndForHome } from "./jobEndForHome";
 import { heldAccountLeavesOut, LEFT_OUT_HERE } from "./ownAccounts";
+import { persistentThere } from "./persistentThere";
 import { keepOrdered } from "./personalCopy";
 import { SecretUsesThere } from "./secretUses";
 import type { SessionHostOptions } from "./sessionHostOptions";
@@ -985,28 +985,12 @@ export class SessionHost {
             );
           },
         },
-        // The home holds the task's Persistent choice and its time budget;
-        // this computer's own list says whether its account offers it.
         ...(spec.persistent
           ? {
-              persistent: {
-                ask: async (model) =>
-                  persistentAskSchema.parse(
-                    await this.call(held, "inf:work:persistent", {
-                      callId: randomUUID(),
-                      model: { provider: model.provider, id: model.id },
-                    }),
-                  ) ?? undefined,
-                record: (model, selection) => {
-                  void this.call(held, "inf:work:persistent-note", {
-                    callId: randomUUID(),
-                    model: { provider: model.provider, id: model.id },
-                    selection,
-                  }).catch((error: unknown) =>
-                    this.log(`Persistent could not be recorded: ${messageOf(error)}`),
-                  );
-                },
-              },
+              persistent: persistentThere(
+                (channel, fields) => this.call(held, channel, fields),
+                (line) => this.log(line),
+              ),
             }
           : {}),
         thinking: {

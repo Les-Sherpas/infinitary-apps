@@ -363,9 +363,10 @@ export function timeBudgetNoteFor(
     return undefined;
   const level = session.reasoning()?.level;
   if (level !== undefined && level !== "max") return undefined;
-  const local = core.facts.machineOf(taskId) === LOCAL_MACHINE_ID;
+  // A computer that runs work reads its own account's list as it sends, so
+  // only a task that runs here is weighed against the home's list now.
   if (
-    local &&
+    core.facts.machineOf(taskId) === LOCAL_MACHINE_ID &&
     (!task.accountId || core.options.persistentOffered?.(task.accountId, model) !== true)
   )
     return undefined;
