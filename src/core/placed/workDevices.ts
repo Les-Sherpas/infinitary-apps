@@ -78,7 +78,7 @@ export class WorkDevices {
    */
   constructor(
     private readonly options: {
-      stayFor?: (deviceId: string, task: string) => number | undefined;
+      stayFor?: (deviceId: string, task: string, landing?: boolean) => number | undefined;
     } = {},
   ) {}
 
@@ -131,7 +131,7 @@ export class WorkDevices {
     const stayFor = this.options.stayFor;
     const named =
       stayFor && listsChange(this.versions.get(deviceId)?.changes, STAY_NUMBERS)
-        ? stampStay(channel, args, (task) => stayFor(deviceId, task))
+        ? stampStay(channel, args, (task, landing) => stayFor(deviceId, task, landing))
         : args;
     return options
       ? this.link.ask(deviceId, channel, named, options)

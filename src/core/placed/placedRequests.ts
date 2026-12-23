@@ -79,7 +79,7 @@ export class PlacedRequests {
     // The one judgment of the stay a computer names (`heardStay`): an ended
     // stay's events are taken and dropped, so that computer lets them go;
     // anything else it asks for an ended stay is refused, typed.
-    const verdict = heardStay(asked.task, this.options.tasks.placement.stayOf(asked.task).stay, asked.stay);
+    const verdict = heardStay(this.options.tasks.placement.stayOf(asked.task).stay, asked.stay);
     if (verdict.kind === "earlier" || verdict.kind === "later") {
       const refusal = new StaleStay(asked.task, verdict);
       this.reach.log(`${this.reach.nameOf(deviceId)}: ${refusal.message}`);

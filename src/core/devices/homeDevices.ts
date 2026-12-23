@@ -272,7 +272,9 @@ export async function startHomeDevices(options: {
   const workClosed = () => !remoteAllows("work-computers");
   const packaged = host.app.packaged;
   // Every order about a task names the stay it is about (docs/helper.md, "A task's stay").
-  const workDevices = new WorkDevices({ stayFor: (deviceId, task) => stayOn(tasks, task, deviceId) });
+  const workDevices = new WorkDevices({
+    stayFor: (deviceId, task, landing) => stayOn(tasks, task, deviceId, landing),
+  });
   const loadOverridden = (taskId: string): boolean => {
     const delivery = tasks.get(taskId)?.delivery;
     return overridePasses(delivery, "load-line", delivery?.headSha);

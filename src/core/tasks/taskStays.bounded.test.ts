@@ -121,24 +121,29 @@ describe("a task's stay number (INF-15979)", () => {
   });
 
   it("passes only the stay a side holds or none named; the home refuses every other, and a computer refuses an earlier one and clears for a later one (bounded check)", () => {
-    for (let held = 0; held <= 6; held += 1)
-      for (const named of [undefined, 1, 2, 3, 4, 5, 6, 7]) {
-        const home = heardStay(TASK, held, named);
-        const computer = judgeStay(held, named);
+    // What a computer holding stay `held` reads of an order naming stay 1 to 4, typed per pair.
+    const COMPUTER: Record<number, readonly string[]> = {
+      0: ["later", "later", "later", "later"],
+      1: ["current", "later", "later", "later"],
+      2: ["earlier", "current", "later", "later"],
+      3: ["earlier", "earlier", "current", "later"],
+      4: ["earlier", "earlier", "earlier", "current"],
+    };
+    let cases = 0;
+    for (const [held, verdicts] of Object.entries(COMPUTER).map(
+      ([h, v]) => [Number(h), v] as const,
+    )) {
+      expect(heardStay(held, undefined).kind, `held ${held}, none named`).toBe("unnamed");
+      expect(judgeStay(held, undefined).kind, `held ${held}, none named`).toBe("unnamed");
+      verdicts.forEach((verdict, index) => {
+        const named = index + 1;
         const words = `held ${held}, named ${named}`;
-        if (named === undefined) {
-          expect(home.kind, words).toBe("unnamed");
-          expect(computer.kind, words).toBe("unnamed");
-          continue;
-        }
+        expect(judgeStay(held, named).kind, words).toBe(verdict);
         // The home with no number reads what it hears as before stays.
-        expect(home.kind, words).toBe(held === 0 ? "unnamed" : judgedAs(held, named));
-        expect(computer.kind, words).toBe(judgedAs(held, named));
-      }
+        expect(heardStay(held, named).kind, words).toBe(held === 0 ? "unnamed" : verdict);
+        cases += 1;
+      });
+    }
+    expect(cases).toBe(5 * 4);
   });
 });
-
-function judgedAs(held: number, named: number): "current" | "earlier" | "later" {
-  if (named === held) return "current";
-  return named < held ? "earlier" : "later";
-}

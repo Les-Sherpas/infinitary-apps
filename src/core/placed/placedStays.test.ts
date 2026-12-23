@@ -125,7 +125,9 @@ describe("a task's stay (INF-15979)", () => {
 
   it("moves back to a computer still holding what an earlier stay left there, clears it, and hears the new stay from its first event (INF-14980, INF-14936)", async () => {
     const computerLines: string[] = [];
-    const { at, home, repo } = await startedHere({ computerLog: (line) => computerLines.push(line) });
+    const { at, home, repo } = await startedHere({
+      computerLog: (line) => computerLines.push(line),
+    });
     model([
       { text: "Started on the footer here." },
       { text: "Made the footer blue there." },
@@ -144,6 +146,10 @@ describe("a task's stay (INF-15979)", () => {
     // folder leaves: its state, closed, counted past anything the new stay will send.
     const there = new PlacedTasks(at.dataDir);
     there.writeState(TASK, { turn: 7, seq: 98_371, kept: 98_371, closed: true, stay: 2 });
+    // And the home's place of stay 2 there, past every event the new stay sends (INF-14980).
+    const earlier = new PlacedLedger(crewmatePlacedDir(home.paths, TASK));
+    earlier.keepStay(2);
+    earlier.keepPlace(98_371, 98_371);
 
     await moveTo(home, at.deviceId);
     await turn(home, "Make the border blue there.", "Made the border blue there.");

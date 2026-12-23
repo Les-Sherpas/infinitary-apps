@@ -190,6 +190,22 @@ export class TaskExecutionStore {
     return row ? fromRow(row) : NO_EXECUTION;
   }
 
+  /** Each named task's stay and the computer it is on, in one read; a task with no row has none. */
+  staysOf(taskIds: readonly string[]): Map<string, { stay: number; stayOn: string | null }> {
+    const stays = new Map<string, { stay: number; stayOn: string | null }>();
+    if (!this.exists() || taskIds.length === 0) return stays;
+    const rows = prepared(
+      this.db,
+      "SELECT task_id, stay, stay_on FROM task_execution WHERE task_id IN (SELECT value FROM json_each(?))",
+    ).all(JSON.stringify(taskIds)) as {
+      task_id: string;
+      stay: number | null;
+      stay_on: string | null;
+    }[];
+    for (const row of rows) stays.set(row.task_id, { stay: row.stay ?? 0, stayOn: row.stay_on });
+    return stays;
+  }
+
   /**
    * The turn's declarations exactly as saved, or undefined when the task
    * has no execution row yet: what a delivery write compares its own with

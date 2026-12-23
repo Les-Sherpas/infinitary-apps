@@ -20,7 +20,6 @@ import {
 } from "@shared/cardPictures";
 import { turnFailedSchema } from "@shared/events";
 import type { KeptFilesKeep } from "@shared/keptFiles";
-import { staySchema } from "@shared/workStay";
 import {
   PLACED_COPY_CHUNK_BYTES,
   type PlacedEventRecord,
@@ -32,6 +31,7 @@ import {
   workOrders,
 } from "@shared/work";
 import { placedSecretReceiptSchema } from "@shared/workSecrets";
+import { staySchema } from "@shared/workStay";
 import { z } from "zod";
 import { isCrewSignIn } from "../antigravity/antigravityHomes";
 import { writePiece } from "../files/pieces";
@@ -520,6 +520,15 @@ export class PlacedTasks {
   applied(task: string, orderId: string, answer: unknown): void {
     this.root(task);
     this.log(task, "orders.jsonl").append([{ orderId, answer }]);
+  }
+
+  /**
+   * Forgets every order the task applied here, on disk too: a stay that
+   * begins answers none of its fixed-id orders, such as `close:<task>`,
+   * from an ended stay's answers after a restart.
+   */
+  forgetOrders(task: string): void {
+    rmSync(join(this.folders(task).root, "orders.jsonl"), { force: true });
   }
 
   private log(task: string, name: "outbox.jsonl" | "orders.jsonl"): AppendLog {

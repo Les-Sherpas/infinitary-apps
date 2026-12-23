@@ -46,6 +46,16 @@ export class TaskPlacement {
     return { stay, on: stayOn };
   }
 
+  /** `stayOf` for each of `ids` in one read; a task with no number yet reads stay 0. */
+  staysOf(ids: readonly string[]): Map<string, TaskStay> {
+    const execution = this.writer.store.execution;
+    const stays = new Map<string, TaskStay>(ids.map((id) => [id, { stay: 0, on: null }]));
+    if (!execution.exists()) return stays;
+    for (const [id, { stay, stayOn }] of execution.staysOf(ids))
+      stays.set(id, { stay, on: stayOn });
+    return stays;
+  }
+
   /**
    * A task's conversation changed between its builder and a repair
    * (INF-10951 part 2, `repairLane.ts`): the record names the model and

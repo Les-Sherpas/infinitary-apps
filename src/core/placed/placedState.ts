@@ -1,4 +1,4 @@
-import { existsSync, renameSync } from "node:fs";
+import { existsSync, renameSync, rmSync } from "node:fs";
 import type { ServedRunbook } from "@shared/runbooks";
 import type { PlacedRosterTask, PlacedSpec } from "@shared/work";
 import { type AppPaths, crewmatePlacedDir, crewmateSessionsDir } from "../paths";
@@ -212,6 +212,47 @@ export type PlacedHome = Pick<RecordCopyOptions, "devices" | "now" | "schedule">
 };
 
 /**
+ * The ledger the home keeps of `task`'s stay `stay`: one kept of another
+ * stay is set aside first, renamed beside it. A rename that fails is
+ * logged and the ledger is emptied in place, so a failure there never
+ * stops the reach that loads it; one that cannot be emptied or marked is
+ * logged and tried again at the next load.
+ */
+export function ledgerOfStay(
+  task: string,
+  stay: number,
+  home: Pick<PlacedHome, "paths" | "now">,
+  log: (line: string) => void,
+): PlacedLedger {
+  const dir = crewmatePlacedDir(home.paths, task);
+  const ledger = new PlacedLedger(dir);
+  if (stay === 0 || ledger.stay() === stay) return ledger;
+  const ended = ledger.stay();
+  try {
+    if (existsSync(dir)) {
+      renameSync(dir, `${dir}-before-${home.now()}`);
+      log(`${task}'s place here was its stay ${ended}'s; set aside for stay ${stay}`);
+    }
+  } catch (caught) {
+    log(
+      `could not set aside ${task}'s place of its stay ${ended}; emptying it: ${errorText(caught)}`,
+    );
+    try {
+      rmSync(dir, { recursive: true, force: true });
+    } catch (again) {
+      log(`could not empty ${task}'s place of its stay ${ended}: ${errorText(again)}`);
+    }
+  }
+  const fresh = new PlacedLedger(dir);
+  try {
+    fresh.keepStay(stay);
+  } catch (caught) {
+    log(`could not mark ${task}'s place as its stay ${stay}'s: ${errorText(caught)}`);
+  }
+  return fresh;
+}
+
+/**
  * The task's state, kept in `known` from the first ask on: its place and its
  * ledger read from what the home kept of it.
  */
@@ -228,16 +269,7 @@ export function loadPlaced(
   // A stay ends at a move's commit: what was kept of it is set aside whole,
   // in memory and on disk, and the new stay counts from its first event.
   if (held) known.delete(task);
-  const dir = crewmatePlacedDir(home.paths, task);
-  let ledger = new PlacedLedger(dir);
-  if (stay > 0 && ledger.stay() !== stay) {
-    if (existsSync(dir)) {
-      renameSync(dir, `${dir}-before-${home.now()}`);
-      log(`${task}'s place here was its stay ${ledger.stay()}'s; set aside for stay ${stay}`);
-    }
-    ledger = new PlacedLedger(dir);
-    ledger.keepStay(stay);
-  }
+  const ledger = ledgerOfStay(task, stay, home, log);
   const kept = ledger.place();
   const placed: Placed = {
     task,

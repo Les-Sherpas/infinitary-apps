@@ -990,7 +990,7 @@ The home's `CrewSupervisor` delegates adoption, reopen and lane recovery to `Cre
   Events are numbered per task, written to `tasks/<task>/outbox.jsonl` before they are sent, sent one request at a time from the number after the home's `through`, and forgotten up to the home's `kept`.
   After every welcome the events after the home's `kept` go again, since a home that restarted within the link's grace holds only what it kept and this Mac saw no change of contact; a home that only lost the connection skips the ones it has.
   A refusal holds a task's events until the next welcome or order from the home.
-  An answer past this Mac's own count is read as that count, and logged once per task, since the home's place is then an earlier conversation's, which the home sets aside once it reads this count ("A place of one conversation", below).
+  An answer past this Mac's own count is read as that count, and logged once per task, since the home's place is then an earlier conversation's, which the home sets aside once it reads this count when this Mac lacks `stay-numbers.md` ("A place of one conversation", below); with it, the home's place of an ended stay is set aside when that stay ends ("A task's stay").
   The home takes no event of a task it closed, so once it refuses the events of a conversation it closed here for good, this Mac lets them go, from memory and from the outbox, and no welcome or later start sends them again (INF-2080).
   An answer to events that arrives after this computer's conversations stopped changes nothing here: the run that starts next from the folder may already have gone on, and it sends again the events after the `kept` it reads, which the home skips where it has them.
   The outbox is written on a thread of its own (`OutboxWriter`, `src/core/helper/outboxWriter.ts`), never on the main thread, where a crew's event stream is read and every resource reading and shell claim is answered: a Claude crewmate's every text, thinking and tool-input delta is one event, and with 30 crewmates streaming, one synced write per event on the main thread would take most of it and leave resource readings stale (#740).
@@ -1116,6 +1116,7 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
   The events are taken once each and in order; the newest kept for good is saved at every model turn's end in `crewmates/<task>/placed/state.json`, so a restart here never counts a turn's usage twice.
 - **A place of one conversation.**
   The place in `state.json` belongs to one conversation there, and a computer's count never goes below what its home took of it ("On disk before it is sent"), so a count below a place read from disk, with no event taken since, says the place is an earlier conversation's (INF-14979).
+  This reading holds only for a computer without `stay-numbers.md`: one that numbers stays counts each stay from its start, and the home sets aside its place of an ended stay when that stay ends ("A task's stay"), so it never reads such a count as an earlier conversation's.
   The home then sets that place aside, as a move does, in a `placed-before-<time>` folder beside it, takes the computer's events after its count, and logs the place and the count.
   It reads that count from the roster when the computer is back in reach and at the quiet check, unless a batch from that computer is here, and asks for it when a batch arrives wholly at or below its place, so a turn whose events a batch here holds is never ended as one whose end did not arrive.
   Until it takes an event after that, its `counted` file keeps the place known as taken up from the count across a restart here, and a batch that does not follow on from it is taken from its first event, since the earlier place answered every batch before.
@@ -1809,15 +1810,16 @@ A task with no number, as one a record import brought, reads as before stays wer
 - **The home names it.**
   Every order about a task to a computer that lists `stay-numbers.md` names the stay it is about, stamped in one place, `WorkDevices.ask` (`stayFor`, `src/core/placed/stays.ts`): the current stay on the computer the task is on, the stay it lands as on a move's destination before the commit, and the stay that ended on a retiring move's source, so the old copy's close and removal pass there.
   A place the home gives back to a computer's heavy-run line after a move names the stay too.
+  A move's rehearsal names the stay the landing begins, so a conversation an earlier stay closed there passes it, as the move itself begins that stay over it.
 - **The computer keeps it.**
   The computer keeps the stay in the task's `state.json` and names it on every work request, batch of events and roster row about the task (`SessionHost.call`, `SessionHostOutbox.pump`, `roster`).
-  It judges each order's stay in one place, `SessionHost.heldStay`: an earlier stay's order is refused, typed (`StaleStay`), before anything is done; a later stay first ends what it holds of the one before, which is that stay's to clear, never a reason to refuse the new one: its conversation, commands, jobs and stops close as a close that keeps the task's keeps does, its unsent events go, and the new stay counts its turns and events from the start.
+  It judges each order's stay in one place, `SessionHost.heldStay`: an earlier stay's order is refused, typed (`StaleStay`), before anything is done; a later stay first ends what it holds of the one before, which is that stay's to clear, never a reason to refuse the new one: its conversation, commands, jobs and stops close as a close that keeps the task's keeps does, its unsent events and the orders it applied go, from disk too, and the new stay counts its turns and events from the start.
   The working copy stays for the move's seed, and the heavy-run line lets go of the places it kept for the ended stay (`LoadLine.beganStay`).
   A task this computer held before stays were numbered takes the first stay named to it as its own.
 - **The home judges what it hears.**
   `PlacedRequests.answer` judges the stay each work request names (`heardStay`): an ended stay's events are taken and dropped, so the computer lets them go, and any other request of an ended stay is refused, typed.
   A roster row of another stay holds nothing of the current one: no conversation, turn, events or account (`rosterRowOfStay`).
-  The home's place in a computer's events is kept per stay (`PlacedLedger.stay`): a place of another stay is set aside whole at its next read, and a new stay's place starts at that stay's first event.
+  The home's place in a computer's events is kept per stay (`PlacedLedger.stay`): a place of another stay is set aside whole at its next read (`ledgerOfStay`), emptied in place when it cannot be renamed, and a new stay's place starts at that stay's first event.
 - **An older computer.**
   A computer without `stay-numbers.md` is sent no stay and names none, so it works as before stays were numbered, including the home's check that a place it kept is an earlier conversation's (`PlacedSessions.earlierPlace`), which a computer that numbers stays never needs.
 

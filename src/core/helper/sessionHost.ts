@@ -26,8 +26,8 @@ import {
   placedSecretTakeAnswerSchema,
   placedSecretUseAnswerSchema,
 } from "@shared/workSecrets";
-import { WORK_RELEASE_ORDER, WORK_SAVE_ORDER } from "@shared/workUpdate";
 import { judgeStay, StaleStay } from "@shared/workStay";
+import { WORK_RELEASE_ORDER, WORK_SAVE_ORDER } from "@shared/workUpdate";
 import { ANTIGRAVITY_ON_COMPUTERS, checkAntigravitySave } from "../antigravity/placedContract";
 import { isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
@@ -572,11 +572,14 @@ export class SessionHost {
       await this.options
         .leftovers?.(held.task, { keeps: "keep" })
         .catch((error: unknown) =>
-          this.options.log?.(`could not stop what ${held.task}'s ended stay left running: ${messageOf(error)}`),
+          this.options.log?.(
+            `could not stop what ${held.task}'s ended stay left running: ${messageOf(error)}`,
+          ),
         );
     }
     this.outbox.letGoOfEvents(held);
     held.orders.clear();
+    this.options.tasks.forgetOrders(held.task);
     held.account = undefined;
     held.refused = false;
     held.state = { turn: 0, seq: 0, kept: 0, closed: false, stay };
@@ -585,7 +588,9 @@ export class SessionHost {
     this.outbox.writeOut(held);
     await this.options.tasks.outboxWritten(held.task);
     this.options.stayBegan?.(held.task, stay);
-    this.options.log?.(`${held.task} began stay ${stay} here; what its earlier stay held here ended`);
+    this.options.log?.(
+      `${held.task} began stay ${stay} here; what its earlier stay held here ended`,
+    );
   }
 
   /**
@@ -1714,7 +1719,11 @@ export class SessionHost {
     await this.outbox.flushed(held, signal);
     signal.throwIfAborted();
     try {
-      return await this.options.ask(channel, [{ task: held.task, ...stayOf(held), ...fields }], signal);
+      return await this.options.ask(
+        channel,
+        [{ task: held.task, ...stayOf(held), ...fields }],
+        signal,
+      );
     } catch (error) {
       const finalRequest = !requestRepeatsSafely(channel);
       if (error instanceof HomeLinkStoppedError)

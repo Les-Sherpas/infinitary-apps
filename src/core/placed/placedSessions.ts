@@ -55,7 +55,7 @@ import { accountKey, PlacedAccounts, type PlacedAccountsOptions } from "./placed
 import type { CallbackReach } from "./placedCallbacks";
 import { PlacedCloses } from "./placedCloses";
 import { PlacedCopies, type PlacedCopiesOptions, type PlacedCopy } from "./placedCopies";
-import { PlacedLedger } from "./placedLedger";
+import type { PlacedLedger } from "./placedLedger";
 import { PlacedOpens } from "./placedOpens";
 import { deleteOutside, type OutsideReach } from "./placedOutside";
 import type { MoveCheckInput } from "./placedRehearsal";
@@ -65,6 +65,7 @@ import {
   awaitRoster,
   type Device,
   heldSession,
+  ledgerOfStay,
   loadPlaced,
   newDevice,
   nextMark,
@@ -74,7 +75,7 @@ import {
 import type { PlacedWork } from "./placedWork";
 import { RecordCopy } from "./recordCopy";
 import { sendSourceFile } from "./sourceFiles";
-import { rosterRowOfStay, STAY_NUMBERS, stayOn } from "./stays";
+import { rosterRowOfStay, rosterStays, STAY_NUMBERS } from "./stays";
 import type { WorkDevices } from "./workDevices";
 
 /**
@@ -752,8 +753,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   private ledgerOf(taskId: string): PlacedLedger {
-    const dir = crewmatePlacedDir(this.options.paths, taskId);
-    return this.current(taskId)?.ledger ?? new PlacedLedger(dir);
+    return (
+      this.current(taskId)?.ledger ??
+      ledgerOfStay(taskId, this.options.tasks.placement.stayOf(taskId).stay, this.options, this.log)
+    );
   }
 
   servingAccount(session: ModelSession): string | undefined {
@@ -1441,11 +1444,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
         await this.options.devices.ask(deviceId, "inf:session:roster", []),
       );
       if (device.contact === contact) device.refusedAt = undefined;
+      const held = rosterStays(this.options.tasks, roster.tasks, deviceId);
       return {
         ...roster,
-        tasks: roster.tasks.map((row) =>
-          rosterRowOfStay(row, stayOn(this.options.tasks, row.task, deviceId)),
-        ),
+        tasks: roster.tasks.map((row) => rosterRowOfStay(row, held.get(row.task))),
       };
     } catch (caught) {
       if (device.contact === contact && this.options.devices.inReach(deviceId))
