@@ -27,6 +27,11 @@ import { ComputerResourceFeed, crewAtWork } from "./computerResourceFeed";
 // alone, since the real line keeps a timer of its own that would count among
 // the feed's. The ended run is one this computer's line measured: a unit test
 // run declaring 1 processor and 2 GiB that peaked at 4,476 MiB over 8 readings.
+//
+// The clocks are Node's: the feed reads `performance.now()`, to fractions of a
+// millisecond, while a timer counts whole milliseconds from when it was set,
+// and a push to the windows takes part of a millisecond (PUSH_MS).
+const PUSH_MS = 0.4;
 
 const tasks = new TaskService({ db: openInMemoryDatabase(), strict: true });
 let seeded = 0;
@@ -84,20 +89,25 @@ function home(atWork = true) {
   let writeInPush = false;
   let sends = 0;
   const rounds: number[] = [];
+  const asked: (string | null)[] = [];
+  /** Each round that went on: the computers listed as it began, and those it asked. */
+  const roundsAsked: { listed: (string | null)[]; asked: (string | null)[] }[] = [];
+  const listed = () => [
+    { computerId: null, label: "This computer" },
+    { computerId: "mbp", label: "MacBook Pro" },
+    ...(windowsPc ? [{ computerId: "pc", label: "Windows PC" }] : []),
+  ];
   const feed = new ComputerResourceFeed({
     resources: {
       read: () => ({ status: "unknown", reason: "missing" }),
       refresh: async (computerId) => {
+        asked.push(computerId);
         if (computerId === null) rounds.push(Date.now());
         return { status: "unknown", reason: "missing" };
       },
       sampledAt: () => undefined,
     },
-    computers: () => [
-      { computerId: null, label: "This computer" },
-      { computerId: "mbp", label: "MacBook Pro" },
-      ...(windowsPc ? [{ computerId: "pc", label: "Windows PC" }] : []),
-    ],
+    computers: listed,
     onComputers: (listener) => {
       computersChanged = listener;
       return () => {};
@@ -111,8 +121,17 @@ function home(atWork = true) {
       crewAtWork({ workDevices: () => tasks.workingDevices() }, { active: false }, loads),
     load: (computerId) => loads.read(computerId),
     refreshLoad: (computerId) => loads.refresh(computerId),
+    // A round that goes on pushes before it asks; one that finds nothing asking ends silent.
+    step: (name, run) => {
+      if (name !== "resource-feed") return run();
+      const [sent, from, at] = [sends, asked.length, listed().map(({ computerId }) => computerId)];
+      const ran = run();
+      if (sends > sent) roundsAsked.push({ listed: at, asked: asked.slice(from) });
+      return ran;
+    },
     emit: () => {
       sends++;
+      vi.advanceTimersByTime(PUSH_MS);
       // A push's listeners can write a task, as the steer for a quiet heavy run does.
       if (writeInPush) {
         writeInPush = false;
@@ -121,11 +140,11 @@ function home(atWork = true) {
         });
       }
     },
-    now: () => Date.now(),
   });
   return {
     feed,
     first,
+    roundsAsked: () => roundsAsked,
     runEnds: () => {
       ended = [
         ...ended,
@@ -193,17 +212,20 @@ describe("a task change heard inside a resource round", () => {
   });
 });
 
-// The rules, from INF-13791's ask that rounds stay at one loop per two
-// seconds and INF-16323's approved plan (part idle-info) that a task record's
-// Use cell alone may wait four: the feed never has more than one round
-// waiting, and has one while crew work or a window asks for readings; while
-// crew work goes on or a full-rate reader asks, a round follows within two
-// seconds, and while only a Use cell asks, within four - whatever order its
-// ten steps come in. A bounded check rather than a spec check, though the rule is about
-// orders: every order up to BOUND runs on the real feed, task record and
-// loads, so no written copy of the design stands between the check and the
-// code. A screen's lease running out is past the bound: BOUND rounds are
-// shorter than RESOURCE_DEMAND_LEASE_MS.
+// The rules, whatever order its ten steps come in. INF-13791's, that rounds
+// stay at one loop per two seconds: the feed never has more than one round
+// waiting, and has one while crew work or a window asks for readings.
+// INF-16323's approved plan (part idle-info), that a task record's Use cell
+// alone may wait four: while crew work goes on or a full-rate reader asks, a
+// round follows within two seconds, and while only a Use cell asks, within
+// four. INF-16779's, from a lab trial on a Mac where two rounds in a minute
+// took no sample, finding the last one 1,999.3 and 1,999.1 ms old: every round
+// the timer starts that goes on asks every listed computer for a new reading.
+// A bounded check rather than a spec check, though the rules are about orders:
+// every order up to BOUND runs on the real feed, task record and loads, so no
+// written copy of the design stands between the check and the code. A
+// screen's lease running out is past the bound: BOUND rounds are shorter than
+// RESOURCE_DEMAND_LEASE_MS.
 const BOUND = 4;
 const STEPS = [
   /** Two seconds pass: the waiting round runs and its readings come back. */
@@ -243,7 +265,13 @@ async function check(sequence: readonly Step[], atWork: boolean): Promise<void> 
   let useLeaseEnds = Number.NEGATIVE_INFINITY;
   const where = (after: string) =>
     `after ${after} in: ${sequence.join(", ") || "nothing"}, ${atWork ? "at work" : "at rest"}`;
+  let roundsSeen = 0;
   const holds = (after: string) => {
+    for (const round of h.roundsAsked().slice(roundsSeen))
+      expect(new Set(round.asked), `computers a round asked ${where(after)}`).toEqual(
+        new Set(round.listed),
+      );
+    roundsSeen = h.roundsAsked().length;
     const waiting = vi.getTimerCount();
     expect(waiting, `rounds waiting ${where(after)}`).toBeLessThanOrEqual(1);
     if (h.working() || Date.now() < windowLeaseEnds || Date.now() < useLeaseEnds)
@@ -296,7 +324,7 @@ async function check(sequence: readonly Step[], atWork: boolean): Promise<void> 
 // cell's read, the work's end and a round), and a full-rate ask and a round
 // after it take five, past the bound, while at rest a Use cell's read sets
 // one at once.
-describe(`the resource feed keeps one round waiting at most, one while asked, and the cadence each ask holds, in every order of its ${STEPS.length} steps up to ${BOUND} long`, () => {
+describe(`the resource feed keeps one round waiting at most, one while asked, the cadence each ask holds, and asks every computer each round, in every order of its ${STEPS.length} steps up to ${BOUND} long`, () => {
   let checked = 0;
   afterAll(() => {
     // 1 + 10 + 100 + 1,000 + 10,000 sequences, from each start.
