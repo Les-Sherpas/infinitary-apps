@@ -5,6 +5,8 @@ import { SQL_VIEWS, type SqlRequest } from "@shared/sql";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
+import { RUN_READER_ROW } from "../orchestrator/readerData";
+import { runCardIdOf } from "../orchestrator/runCards";
 import { CardStore } from "../storage/cardStore";
 import { type AppDatabase, openDatabase } from "../storage/db";
 import { agentHeldMark } from "../storage/views";
@@ -220,6 +222,44 @@ function buildRecord(seed: number): Built {
     });
     tasks.capture.attachAsk(askId, pickFrom(next, built.plain), "tool:steer_crewmate");
   }
+  // The same under an automation's run card drawing a reader's card in a row, which leaves the
+  // body once answered while the reply typed under it keeps that row's option labels.
+  const runCard = runCardIdOf(id("rule"));
+  const runCardAt = (body: string, createdAt: number) =>
+    cards.upsert({
+      id: runCard,
+      author: "host",
+      priority: 0,
+      title: "Outside intake at 9:00 AM",
+      meta: "automation",
+      answeredBy: "firstmate",
+      body,
+      actions: [],
+      status: "ready",
+      createdAt,
+    });
+  runCardAt(
+    `<ol class="inf-asks inf-run-rows"><li><p class="inf-muted" ${RUN_READER_ROW}>Read from outside</p><div class="inf-build-facts"><p>The page asks for ${reader()}.</p></div></li></ol>`,
+    1_002,
+  );
+  const runTyped = "answer the first row";
+  const runLine = cards.appendMessage({
+    cardId: runCard,
+    who: "captain",
+    text: runTyped,
+    at: 1_003,
+  });
+  const runAsk = id("ask");
+  tasks.capture.openAsk({
+    id: runAsk,
+    text: replyWithSettings(runTyped, [
+      { name: "row-1", values: ["build"], labels: [reader()], changed: true },
+    ]),
+    captainText: runTyped,
+    typedUnder: { cardId: runCard, line: runLine.id },
+  });
+  tasks.capture.attachAsk(runAsk, pickFrom(next, built.plain), "tool:steer_crewmate");
+  runCardAt('<ol class="inf-asks inf-run-rows"></ol>', 1_004);
   // A task moved under a reader's follow-up: its move line names the parent's title.
   const moved = pickFrom(next, built.plain);
   tasks.setParent(moved, pickFrom(next, built.followUps), "firstmate");
