@@ -30,6 +30,7 @@ export function phoneSecretUses(
       env: { KEY: "calendar" },
     });
   let reads = 0;
+  let asked: string | undefined;
   let rows: string[] = [];
   const cardTitle = async (request: string) =>
     (await core.dispatch("inf:cards:list", [])).find(
@@ -73,6 +74,7 @@ export function phoneSecretUses(
         },
         task,
       );
+      asked = receipt.request;
       // The approval card names the secret and the task that asked; read it from the card itself.
       return {
         request: receipt.request,
@@ -141,6 +143,12 @@ export function phoneSecretUses(
     // Answers once every shared-card row ended on this computer, as Secrets says when each use ends.
     "POST secrets-rows-ended": async () => {
       await waitEnded(rows, "A shared-card row did not end on this computer");
+      return { ended: true };
+    },
+    // Answers once the newest secrets-request use ended on this computer, however the phone decided it.
+    "POST secrets-request-ended": async () => {
+      if (!asked) throw new Error("No use was asked; POST secrets-request first.");
+      await waitEnded([asked], "The asked use did not end on this computer");
       return { ended: true };
     },
   };
