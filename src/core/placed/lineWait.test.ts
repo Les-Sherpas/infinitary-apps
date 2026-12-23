@@ -399,7 +399,8 @@ it("offers every long wait in a computer's line on one card, each destination as
     const kept = new Set<string>();
     let thirdMoves = false;
     // The card store's read of the line's card id, which a reading inside the bound skips.
-    const cardId = vi.fn((stable: string) => stable);
+    let answered = false;
+    const cardId = vi.fn((stable: string) => (answered ? `${stable}-2` : stable));
     const watch = new LineWait({
       task: (id) => ({ key: keys.get(id) ?? id, taskState: "open" }),
       takesWork: () => true,
@@ -458,6 +459,7 @@ it("offers every long wait in a computer's line on one card, each destination as
     // Hours on, with nothing new, or with only a task the captain kept, the line stays quiet,
     // and its readings, one every few seconds, read the card store once in the bound.
     now += 4 * WAIT;
+    const cardReadAt = now;
     const readsPastBound = cardId.mock.calls.length;
     for (let reading = 0; reading < 5; reading++) {
       watch.observe(view());
@@ -468,6 +470,22 @@ it("offers every long wait in a computer's line on one card, each destination as
     watch.observe(view());
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(notify).toHaveBeenCalledTimes(2);
+
+    // Once the captain answered the card, the same waiting tasks come back on the next id in the
+    // series (docs/heavy-runs.md, "Capacity and pressure"), heard within a bound of the last read.
+    answered = true;
+    now = cardReadAt + WAIT - 1;
+    watch.observe(view());
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(notify).toHaveBeenCalledTimes(2);
+    now = cardReadAt + WAIT;
+    watch.observe(view());
+    await vi.waitFor(() => expect(notify).toHaveBeenCalledTimes(3));
+    expect(notify.mock.calls[2]?.[0].facts).toMatchObject({
+      card: "line-move-mac-mini-2",
+      movable: [{ key: "INF-10094" }, { key: "INF-10102" }],
+    });
+    expect(notify.mock.calls[2]?.[0].facts.movable).toHaveLength(2);
   } finally {
     line.dispose();
   }
