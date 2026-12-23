@@ -47,7 +47,7 @@ jobs:
   list:
     # A bot's comment never moves an item's clock ("What a round lists").
     if: ${{ github.event_name != 'issue_comment' || github.event.comment.user.type != 'Bot' }}
-    name: List owed items
+    name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · List owed items
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -122,7 +122,7 @@ jobs:
   read:
     needs: list
     if: ${{ needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
-    name: Read batch ${{ matrix.batch.index }}
+    name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Read batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: intake-agents
@@ -178,7 +178,7 @@ jobs:
   draft:
     needs: [list, read]
     if: ${{ !cancelled() && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
-    name: Draft batch ${{ matrix.batch.index }}
+    name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Draft batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: intake-agents
@@ -232,7 +232,7 @@ jobs:
   check:
     needs: [list, draft]
     if: ${{ !cancelled() && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
-    name: Check batch ${{ matrix.batch.index }}
+    name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Check batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: intake-agents
@@ -285,7 +285,7 @@ jobs:
   gate:
     needs: [list, read, draft, check]
     if: ${{ !cancelled() && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
-    name: Gate batch ${{ matrix.batch.index }}
+    name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Gate batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -340,7 +340,7 @@ jobs:
     # run a bot's comment starts skips the list and leaves no candidate.
     needs: [list, read, draft, check, gate]
     if: ${{ !cancelled() && needs.list.result == 'success' && !contains(needs.*.result, 'failure') }}
-    name: Keep the list's cursor
+    name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Keep the list's cursor
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
