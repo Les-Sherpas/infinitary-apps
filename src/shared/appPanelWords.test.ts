@@ -3,14 +3,17 @@ import {
   APP_PANEL_CARD_TITLE_WORDS,
   APP_PANEL_COMMAND_WORDS,
   APP_PANEL_HEADER_WORDS,
+  APP_PANEL_TITLE_SAID,
   APP_PANEL_TITLE_WORDS,
   appPanelCardTitleWords,
   appPanelHeaderWords,
+  appPanelTitleSaid,
   appPanelTitleWords,
 } from "./appPanelWords.ts";
 import { inLanguage } from "./i18n/current.ts";
 import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { wordSaid } from "./i18n/said.ts";
 import { type PanelCommand, panelCommandEntry, panelCommandId } from "./keyboard.ts";
 import { APP_PANEL_FOLDERS } from "./surfaces.ts";
 
@@ -152,5 +155,29 @@ describe("the app's own panels' header buttons and named cards", () => {
     expect(appPanelHeaderWords("notes", "open")).toBeUndefined();
     expect(appPanelHeaderWords("now", "constructor")).toBeUndefined();
     expect(appPanelCardTitleWords("notes", "board")).toBeUndefined();
+  });
+});
+
+// INF-16926: Activity's line for a change the captain made in one of these panels keeps the
+// panel's title as a saved fact, which its reader words; the fact must say what the title says.
+describe("the app's own panels' titles as saved facts", () => {
+  it("word as each panel's title in every catalog language", () => {
+    for (const folder of APP_PANEL_FOLDERS) {
+      const fact = appPanelTitleSaid(folder.id);
+      if (!fact) throw new Error(`no title fact for ${folder.id}`);
+      for (const tag of m.CATALOG_LANGUAGES)
+        expect(
+          inLanguage(tag, () => wordSaid(fact)),
+          `${folder.id} in ${tag}`,
+        ).toBe(inLanguage(tag, APP_PANEL_TITLE_WORDS[folder.id]));
+    }
+    expect(Object.keys(APP_PANEL_TITLE_SAID).sort()).toEqual(
+      Object.keys(APP_PANEL_TITLE_WORDS).sort(),
+    );
+  });
+
+  it("name no other panel's title", () => {
+    expect(appPanelTitleSaid("notes")).toBeUndefined();
+    expect(appPanelTitleSaid("constructor")).toBeUndefined();
   });
 });
