@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "batch-2550-seat-templates-list",
-      "reason": "Regenerates the checked list of every seat's served call templates so it carries the open_work wording the bring-up-any-card change added beside the change that introduced the list; the bring-up change's own note covers what people notice."
+      "reason": "Brings two pieces of the project's own checks in step where changes in one batch met: the checked list of every seat's served call templates now carries the open_work wording the bring-up-any-card change added, and the release workflow's live pi.dev catalog job names its own needs' results like the other jobs after the phone check, so an alpha runs it with the Play job skipped. The changes' own notes cover what people notice."
     }
   ]
 }

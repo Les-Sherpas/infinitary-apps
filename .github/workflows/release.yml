@@ -860,7 +860,7 @@ jobs:
   # lane itself gates on the probe in its Mac unit lane, and a stable relies
   # on its alpha's run.
   live-catalog:
-    if: ${{ needs.resolve.outputs.verify_required == 'true' && needs.resolve.outputs.main_run != '' }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.notes.result == 'success' && needs.phone.result == 'success' && needs.resolve.outputs.verify_required == 'true' && needs.resolve.outputs.main_run != '' }}
     needs: [resolve, notes, phone]
     name: ${{ format('{0} · Live pi.dev catalog', needs.resolve.outputs.trigger) }}
     uses: ./.github/workflows/verify.yml

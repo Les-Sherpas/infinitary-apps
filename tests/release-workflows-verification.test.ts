@@ -31,6 +31,7 @@ import {
   ciJobs,
   githubScript,
   hookedClient,
+  jobStarts,
   journeysRun,
   loadCi,
   loadYamlFile,
@@ -608,9 +609,19 @@ describe("the signed channel workflow", () => {
       },
     });
     const batchRun = "https://github.com/infinitary-labs/infinitary/actions/runs/41600000001";
-    expect(workflowValue(cut.if ?? "", { needs: resolve(batchRun) })).toBe(true);
-    expect(workflowValue(cut.if ?? "", { needs: resolve("") })).toBe(false);
     const passed = { result: "success" };
+    // An alpha skips the stable-only Play job above the phone check, so
+    // success() is false for every job after it: the job names its own needs'
+    // results, or GitHub would skip it on every alpha.
+    const afterSkippedPlay = { success: false, failure: false, always: true, cancelled: false };
+    const starts = (main_run: string) =>
+      jobStarts(
+        cut.if ?? "",
+        { needs: { ...resolve(main_run), notes: passed, phone: passed } },
+        afterSkippedPlay,
+      );
+    expect(starts(batchRun)).toBe(true);
+    expect(starts("")).toBe(false);
     const waits = (job: string, liveCatalog: string, main_run = batchRun, update = passed) =>
       workflowValue(
         jobOf(release, job).if ?? "",
