@@ -74,6 +74,13 @@ export type ChangeRequestHost = SignInHost & {
    * builds on, already spelled for a link: `base...branch` where absent.
    */
   compareRange?: (base: string, branch: string) => string;
+  /**
+   * The ref the host keeps in the project's own repository at a numbered
+   * change's newest version, which git fetches from there whichever
+   * repository the change comes from, a contributor's fork included.
+   * Absent where the host keeps none git can fetch.
+   */
+  requestHeadRef?: (number: number) => string;
   /** Whether the host reads a project's owner and name without regard to case. */
   foldsNames: boolean;
   /** What the host writes before a draft's own title. */
@@ -129,6 +136,7 @@ export const CHANGE_REQUEST_HOSTS: Readonly<Record<ChangeRequestKind, ChangeRequ
     requestPath: "pull",
     requestPaths: ["pull", "pulls"],
     comparePath: "compare",
+    requestHeadRef: (number) => `refs/pull/${number}/head`,
     foldsNames: true,
     quickActions: false,
     holdsOnlyKnownHosts: false,
@@ -150,6 +158,7 @@ export const CHANGE_REQUEST_HOSTS: Readonly<Record<ChangeRequestKind, ChangeRequ
     requestPath: "-/merge_requests",
     requestPaths: ["-/merge_requests"],
     comparePath: "-/compare",
+    requestHeadRef: (number) => `refs/merge-requests/${number}/head`,
     foldsNames: false,
     draftTitlePrefix: "Draft: ",
     quickActions: true,

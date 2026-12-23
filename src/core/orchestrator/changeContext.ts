@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import type { ChangeRecord } from "@shared/change";
 import { sameRequestLink } from "@shared/forge";
-import { changeRequestKind } from "@shared/forgeKinds";
+import { changeRequestHost, changeRequestKind } from "@shared/forgeKinds";
 import { notSignedInText } from "@shared/forges";
 import { acceptedValidation } from "@shared/liveValidation";
 import { MERGE_REVIEW_CAP, type MergeReview } from "@shared/mergeReview";
@@ -31,7 +31,7 @@ import type { StepRunner } from "../freeze/passSteps";
 import { currentChange, openedByTask, storyNumberOf } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
-import { checkoutOf, git } from "../workspace/git";
+import { checkoutOf, git, REMOTE_TIMEOUT_MS } from "../workspace/git";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { WorkspaceService } from "../workspace/workspaceService";
 import type { ChangePresentations } from "./changePresentations";
@@ -40,6 +40,14 @@ import { publicationRepo, requestAtRepo, savedRequestAtRepo } from "./publicatio
 import { reviewCoversHead, sameFilesOf } from "./reviewCarry";
 import type { TypedWake } from "./wakes";
 import { mergesInOwnBatch } from "./workShape";
+
+/**
+ * Where the project's folder keeps the host's head of a contributor
+ * review's pull request, followed by its number (`reviewHeadHome`): outside
+ * `refs/heads`, so no branch listing or push shows it, and one per pull
+ * request, which the next fetch of it moves.
+ */
+const REQUEST_HEAD_REF = "refs/infinitary/request-head/";
 
 /**
  * What every owner of a task's change shares (`./changeDelivery.ts`): the
@@ -484,6 +492,36 @@ export class ChangeContext {
   /** A placed task's branch, brought here before this Mac's git reads it. */
   async branchHome(record: { id: string; deviceId?: string | null }): Promise<void> {
     if (record.deviceId) await this.options.bringBranchHome?.(record.id);
+  }
+
+  /**
+   * A selected contributor review's version `head`, fetched into the
+   * project's folder `dir` from the host's own ref of its pull request's
+   * head when it is no commit there: the crew's update on the contributor's
+   * branch lives in their repository and, for a task on a computer that
+   * runs work, in that computer's working copy, so neither the task's branch
+   * nor `branchHome` brings it here (docs/forge.md, "A requested merge").
+   * Answers that host ref when its fetch failed, else undefined.
+   */
+  async reviewHeadHome(record: TaskRecord, dir: string, head: string): Promise<string | undefined> {
+    const review = record.delivery?.checkTarget;
+    if (!review || !isForkReview(review)) return undefined;
+    const ref = changeRequestHost(review.kind)?.requestHeadRef?.(review.number);
+    const id = head.trim();
+    if (!ref || !id) return undefined;
+    const here = await git(dir, ["cat-file", "-e", `${id}^{commit}`]).then(
+      () => true,
+      () => false,
+    );
+    if (here) return undefined;
+    return git(
+      dir,
+      ["fetch", "--quiet", "--no-tags", "origin", `+${ref}:${REQUEST_HEAD_REF}${review.number}`],
+      { env: { GIT_TERMINAL_PROMPT: "0" }, timeoutMs: REMOTE_TIMEOUT_MS },
+    ).then(
+      () => undefined,
+      () => ref,
+    );
   }
 
   /** The project's folder, where this Mac's git reads a task's branch. */
