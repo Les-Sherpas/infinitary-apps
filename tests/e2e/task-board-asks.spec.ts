@@ -21,6 +21,7 @@ import {
   boardViewCount,
   boardViewTab,
   focusedAskLine,
+  pressInBoard,
 } from "./taskBoard";
 import { pressKey, runFromSearch, typeInto } from "./windowKeys";
 
@@ -193,6 +194,17 @@ test("Show your asks opens Your asks on its first line, and the keys walk, fold 
       await expect(boardViewCount(page, "asks")).toHaveText("3");
       // No Waiting on you strip above it.
       await expect(boardEntry(page).locator('[data-board-lane="waiting"]')).toHaveCount(0);
+      await expect.poll(() => focusedAskLine(page)).toBe("ask-anywhere:dictation");
+    });
+
+    await test.step("switching to Your asks by a click lands focus on no line; the command lands it again", async () => {
+      await pressInBoard(boardViewTab(page, "board"));
+      await expect(boardViewTab(page, "board")).toHaveAttribute("aria-pressed", "true");
+      await pressInBoard(boardViewTab(page, "asks"));
+      await expect(boardViewTab(page, "asks")).toHaveAttribute("aria-pressed", "true");
+      await expect(askFoldLine(page, "ask-anywhere")).toBeVisible();
+      expect(await focusedAskLine(page)).toBeNull();
+      await runFromSearch(app, page, "panel:now/board-asks");
       await expect.poll(() => focusedAskLine(page)).toBe("ask-anywhere:dictation");
     });
 

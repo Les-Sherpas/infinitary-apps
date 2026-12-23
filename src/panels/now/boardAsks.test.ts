@@ -150,6 +150,25 @@ describe("Your asks' rows", () => {
     expect(ids({ query: "nothing like this", projectId: null })).toEqual([]);
   });
 
+  // Review of the view: a message the home cut ends in an ellipsis, so its
+  // two lines never stop mid-word with no sign more was written.
+  it("ends a cut message's words in an ellipsis and leaves a whole one as written", () => {
+    const tasks = [task({ id: "long" }), task({ id: "short" })];
+    const rows = boardAsksOf(
+      read([
+        { ...ask("long", 2, ["long"], "Please tidy the settings page"), cut: true },
+        ask("short", 1, ["short"], "Rename the export button"),
+      ]),
+      board(tasks),
+      noFilter,
+    );
+
+    expect(rows.map((row) => row.words)).toEqual([
+      "Please tidy the settings page…",
+      "Rename the export button",
+    ]);
+  });
+
   it("lists newest first, ten asks a page, and a page past the end shows the last", () => {
     const tasks = Array.from({ length: 23 }, (_, i) => task({ id: `t${i}` }));
     const asks = tasks.map((t, i) => ask(`a${i}`, i, [t.id]));

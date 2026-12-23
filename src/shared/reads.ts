@@ -618,7 +618,8 @@ export const readCatalog = {
   // Your asks (docs/task-board.md, "Your asks"): re-read when the board
   // moves, since its rows are the board's, and on `task_asks`, which the
   // home sends when a release fact or its own catch-up moved the answer. An
-  // answer with the seq already held says nothing new.
+  // answer with the seq already held says nothing new; any other seq
+  // replaces it, since a home that restarted, updated or moved counts again.
   "tasks.asks": entry({
     channel: "inf:tasks:asks",
     args: noArgs,
@@ -626,7 +627,7 @@ export const readCatalog = {
     invalidate: {
       pushes: ["inf:tasks", "inf:tasks:delta"],
       events: (event) => event.type === "task_asks",
-      sameValue: (current, next) => (current as TaskAsks).seq >= (next as TaskAsks).seq,
+      sameValue: (current, next) => (current as TaskAsks).seq === (next as TaskAsks).seq,
     },
     // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
     description:

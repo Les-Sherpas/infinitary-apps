@@ -44,6 +44,8 @@ function fixture() {
     now,
   });
   const facts = new Map<string, ReleaseFact>();
+  /** When a merge's change took effect, where git reads a later time than its close. */
+  const effects = new Map<string, number>();
   const wanted: ReleaseWant[][] = [];
   const asks = new AskBoard({
     tasks,
@@ -56,7 +58,8 @@ function fixture() {
         const known = new Map<string, ReadFact>();
         for (const want of wants) {
           const fact = facts.get(want.taskId);
-          if (fact) known.set(want.taskId, { fact });
+          const effectSince = effects.get(want.taskId);
+          if (fact) known.set(want.taskId, { fact, ...(effectSince ? { effectSince } : {}) });
         }
         return known;
       },
@@ -84,7 +87,7 @@ function fixture() {
     clock.t += 3_000;
     return asks.read();
   };
-  return { db, tasks, clock, message, work, merge, facts, wanted, read, protocol };
+  return { db, tasks, clock, message, work, merge, facts, effects, wanted, read, protocol };
 }
 
 let opened: ReturnType<typeof fixture> | undefined;
@@ -117,6 +120,16 @@ describe("Your asks' read (tasks.asks)", () => {
     h.message("a-old", "What did we ship in May?", "t-old");
     h.tasks.close("t-old", { status: "done", reason: "finished", actor: "host" });
     h.clock.t += 8 * DAY;
+    // A message whose open work is a decision waiting on you is listed too.
+    h.clock.t += 60_000;
+    seedTask(h.tasks, {
+      id: "t-pick",
+      kind: "decision",
+      title: "Which export format?",
+      status: "queued",
+      gate: { kind: "captain", ref: "card-pick" },
+    });
+    h.message("a-pick", "Export the report, whichever format you think", "t-pick");
     h.work("t-new", "Sort the backlog by age");
     h.message("a-new", "Sort the backlog by age", "t-new");
     h.work("t-both", "Write the release note");
@@ -124,13 +137,13 @@ describe("Your asks' read (tasks.asks)", () => {
 
     const answer = h.read();
 
-    expect(answer.asks.map((ask) => ask.id)).toEqual(["a-new", "a-dark"]);
+    expect(answer.asks.map((ask) => ask.id)).toEqual(["a-new", "a-pick", "a-dark"]);
     expect(answer.asks[0]?.taskIds.sort()).toEqual(["t-both", "t-new"]);
-    expect(answer.asks[1]).toMatchObject({
+    expect(answer.asks[2]).toMatchObject({
       words: "Add a dark theme to settings",
       taskIds: ["t-dark"],
     });
-    expect(answer.asks[1]?.cut).toBeUndefined();
+    expect(answer.asks[2]?.cut).toBeUndefined();
     expect(answer.tasks).toEqual([]);
   });
 
@@ -201,5 +214,26 @@ describe("Your asks' read (tasks.asks)", () => {
       since: true,
     });
     expect(wants.find((want) => want.taskId === "t-recent")?.since).toBeUndefined();
+  });
+
+  // Same answer: the seven days count from when the change took effect, which
+  // for a merge the home ran late is after its close.
+  it("counts a merge's seven days from when its change took effect, not from its close", () => {
+    const h = open();
+    h.clock.t = NOW - 9 * DAY;
+    h.work("t-late", "Took effect three days ago");
+    h.message("a-late", "Ship the search fix", "t-late");
+    h.merge("t-late", "d".repeat(40));
+    h.work("t-gone", "Took effect eight days ago");
+    h.message("a-gone", "Ship the print fix", "t-gone");
+    h.merge("t-gone", "e".repeat(40));
+    for (const id of ["t-late", "t-gone"]) {
+      h.facts.set(id, { kind: "build", holds: true, version: "0.8.21", lacking: [] });
+    }
+    h.effects.set("t-late", NOW - 3 * DAY);
+    h.effects.set("t-gone", NOW - 8 * DAY);
+    h.clock.t = NOW;
+
+    expect(h.read().asks.map((ask) => ask.id)).toEqual(["a-late"]);
   });
 });

@@ -99,10 +99,11 @@ After a live change a lane's page is clamped to the pages it still has.
 ### Your asks
 
 Your asks lists each of your followed messages whose own work holds a task the board lists: the open work list's rule (`AskEnding.ownWork`), so work a message only tied in, such as a question about a task, is left out, and a message you took back is not listed.
-The home serves it as the panel read `tasks.asks`, newest first, at most 200 messages, each with when you sent it, its words cut at 280 characters and its tasks; the read builds again at most every two seconds while the board moves.
+The home serves it as the panel read `tasks.asks`, newest first, at most 200 messages, each with when you sent it, its words cut at 280 characters and its tasks; the read builds again at most every two seconds while the board moves, reading the words of only the messages it lists.
+Its seq counts on from the home's clock, and a window takes any answer whose seq differs from the one it holds, so a home that restarted, updated or moved replaces what another computer's window shows.
 Its button's count is the asks the view lists under the project chip, the tag and Find; an app from before has no such read, and its board shows no Your asks.
 
-Each row reads You asked and the time, the message's words on two lines and how many of its tasks are done, then its tasks as list rows: the status mark, the key, the list row's word, the title and the status with its reason, and under it the release and where the task's wait line stops.
+Each row reads You asked and the time, the message's words on two lines, ending in an ellipsis where the home cut them, and how many of its tasks are done, then its tasks as list rows: the status mark, the key, the list row's word, the title and the status with its reason, and under it the release and where the task's wait line stops.
 Open work keeps a line of its own, waiting on you first, then working, then queued and the backlog.
 Done work folds into one "N done" line naming its keys, which Enter or a click opens and closes; a merged task whose change is not in your app yet keeps a line of its own.
 
@@ -112,7 +113,7 @@ A merged or landed task's release line is read with git in its project's folder,
 - Elsewhere it names the earliest tag of any name holding the merge ("In v1.4.0"), or Not in a release yet; while the project's tags cannot be read it says nothing.
 
 A message stays until seven days after all its work is closed and in effect: a merge counts as in effect once the first mate's computer runs it, from when the first release of that computer's own line holding it was tagged, and any other closed task from its close.
-So merged work the board no longer lists keeps its message while it is not in your app, and its rows ride the read (`TaskAsks.tasks`).
+So merged work the board no longer lists keeps its message while it is not in your app, and its rows ride the read (`TaskAsks.tasks`), for at most 30 days after its close: past that the read asks no release fact for it, and the message goes even when the change is not in your app yet.
 The project chip and a tag keep a message while one of its tasks passes them, and Find keeps it when its words match the message, or the key or title of a task that passes.
 
 ### Find and the earlier matches

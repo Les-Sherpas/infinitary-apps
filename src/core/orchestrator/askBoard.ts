@@ -60,11 +60,15 @@ const isMerge = (record: Pick<TaskRecord, "closedReason">) =>
  * days, and its row rides the answer (`TaskAsks.tasks`).
  */
 export class AskBoard {
-  private seq = 0;
+  // Counts on from the clock, so a home that restarted, updated or moved
+  // answers with a seq no window holds from before.
+  private seq: number;
   private last: { signature: string; value: TaskAsks; builtAt: number } | undefined;
   private trailing: (() => void) | undefined;
 
-  constructor(private readonly host: AskBoardHost) {}
+  constructor(private readonly host: AskBoardHost) {
+    this.seq = host.now();
+  }
 
   read(): TaskAsks {
     const last = this.last;
@@ -143,19 +147,20 @@ export class AskBoard {
       const taskIds: string[] = [];
       for (const task of own) {
         const record = records.get(task.id);
-        if (!record || record.kind !== "work" || record.status === "dropped") continue;
+        if (!record || record.status === "dropped") continue;
         if (listed.has(task.id) || keptAfterWeek(record, facts.get(task.id), keepFrom)) {
           taskIds.push(task.id);
           if (!listed.has(task.id)) kept.add(task.id);
         }
       }
       if (taskIds.length === 0) continue;
-      const words = cutText(message.text, ASK_WORDS);
+      const text = this.host.tasks.capture.askTextOf(message.id) ?? "";
+      const words = cutText(text, ASK_WORDS);
       asks.push({
         id: message.id,
         at: message.at,
         words,
-        ...(words.length < message.text.length ? { cut: true as const } : {}),
+        ...(words.length < text.length ? { cut: true as const } : {}),
         taskIds,
       });
     }

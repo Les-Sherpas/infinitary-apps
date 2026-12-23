@@ -14,18 +14,8 @@ import {
   useState,
 } from "react";
 import { type AskLine, type AskPage, askLinesOf } from "./boardAsks";
+import { BoardPager, countWords, focusWhenAble, pageRangeWords } from "./boardParts";
 import * as m from "./messages.generated";
-
-/**
- * A count in the language the frame document names for numbers
- * (`data-locale`, docs/i18n.md "Formats"), or the runtime's own when it
- * names none.
- */
-function numberOf(value: number): string {
-  return value.toLocaleString(
-    globalThis.document?.documentElement.getAttribute("data-locale") ?? undefined,
-  );
-}
 
 /**
  * Your asks as the board draws it (docs/task-board.md, "Your asks"): a page
@@ -42,6 +32,7 @@ export function BoardAsksView({
   onFold,
   onPage,
   focusFirst,
+  onLanded,
 }: {
   page: AskPage;
   /** A task's head, title and status, as a list row of the board draws them. */
@@ -49,8 +40,12 @@ export function BoardAsksView({
   onOpen: (task: PanelTaskRow) => void;
   onFold: (askId: string) => void;
   onPage: (page: number) => void;
-  /** Moves each time a key asks focus onto the first line. */
+  /**
+   * Above zero while a key asks focus onto the first line; `onLanded` lets
+   * it go, so a later switch to this view by a click lands nowhere.
+   */
   focusFirst: number;
+  onLanded: () => void;
 }) {
   const now = useMinute();
   const rootRef = useRef<HTMLElement>(null);
@@ -66,8 +61,11 @@ export function BoardAsksView({
     rootRef.current?.querySelector<HTMLElement>(`[data-board-ask-line="${CSS.escape(id)}"]`) ??
     null;
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each ask is answered once, as it comes
   useLayoutEffect(() => {
-    if (focusFirst > 0) setLanding((last) => ({ at: "first", n: (last?.n ?? 0) + 1 }));
+    if (focusFirst === 0) return;
+    setLanding((last) => ({ at: "first", n: (last?.n ?? 0) + 1 }));
+    onLanded();
   }, [focusFirst]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: each landing is answered once, against the lines as drawn
   useLayoutEffect(() => {
@@ -76,17 +74,7 @@ export function BoardAsksView({
       landing.at === "first" ? lines[0]?.id : landing.at === "last" ? lines.at(-1)?.id : landing.at;
     if (!id || !lineOf(id)) return;
     setLanding(null);
-    // A page just put up cannot take focus until its frame can; the board's
-    // other landings try again each frame the same way.
-    const land = (frames: number) => {
-      const element = lineOf(id);
-      if (!element) return;
-      focusWithRing(element);
-      if (element.ownerDocument.activeElement !== element && frames > 0) {
-        requestAnimationFrame(() => land(frames - 1));
-      }
-    };
-    land(120);
+    focusWhenAble(() => lineOf(id));
   }, [landing, page]);
 
   const onKey = (event: ReactKeyboardEvent<HTMLElement>) => {
@@ -172,37 +160,9 @@ export function BoardAsksView({
     );
   };
 
-  const range = m.nowPanelBoardRange({
-    first: numberOf(page.first),
-    last: numberOf(page.last),
-    total: numberOf(page.total),
-  });
+  const range = pageRangeWords(page);
   const lane = m.nowPanelBoardViewAsks();
-  const pager =
-    page.pages > 1 ? (
-      <span className="fm-board-pager">
-        <button
-          type="button"
-          className="fm-board-page"
-          data-board-page-prev="asks"
-          aria-disabled={page.page === 0 ? "true" : undefined}
-          aria-label={m.nowPanelBoardPreviousPage({ lane })}
-          onClick={() => page.page > 0 && onPage(page.page - 1)}
-        >
-          {m.nowPanelBoardPrevious()}
-        </button>
-        <button
-          type="button"
-          className="fm-board-page"
-          data-board-page-next="asks"
-          aria-disabled={page.page === page.pages - 1 ? "true" : undefined}
-          aria-label={m.nowPanelBoardNextPage({ lane })}
-          onClick={() => page.page < page.pages - 1 && onPage(page.page + 1)}
-        >
-          {m.nowPanelBoardNext()}
-        </button>
-      </span>
-    ) : null;
+  const pager = <BoardPager name="asks" lane={lane} at={page} onTurn={onPage} />;
 
   return (
     <section
@@ -240,13 +200,13 @@ export function BoardAsksView({
                 </span>
                 <span className="fm-board-n" data-board-ask-done="">
                   {m.nowPanelBoardAskDone({
-                    done: numberOf(row.done),
-                    total: numberOf(row.tasks.length),
+                    done: countWords(row.done),
+                    total: countWords(row.tasks.length),
                   })}
                 </span>
               </header>
-              <p className="fm-board-ask-words" data-board-ask-words="" title={row.ask.words}>
-                {row.ask.words}
+              <p className="fm-board-ask-words" data-board-ask-words="" title={row.words}>
+                {row.words}
               </p>
               <div className="fm-board-rows fm-board-ask-lines">{row.lines.map(line)}</div>
             </article>

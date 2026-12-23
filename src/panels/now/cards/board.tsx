@@ -58,6 +58,7 @@ import {
   dropAskOf,
   moveContextOf,
 } from "../boardMoves";
+import { BoardPager, focusWhenAble, pageRangeWords } from "../boardParts";
 import { BoardTagChips, BoardTagTable } from "../boardTags";
 import {
   BOARD_COLUMN_PAGE,
@@ -96,7 +97,8 @@ import * as m from "../messages.generated";
  * Earlier matches while Find has words - then Waiting on you, at most three tiles
  * of it, above the view: the Board's three columns of work not yet done,
  * Backlog, Queued and Working, five tiles a page, or one lane as a list
- * of twenty rows a page. The foot's Dropped · N opens dropped work as a
+ * of twenty rows a page. Your asks (../boardAsksView.tsx) takes Waiting on
+ * you's place: your messages that started work, ten a page. The foot's Dropped · N opens dropped work as a
  * list too. Nothing draws more than a page, and every count is the whole
  * lane's. It reads the same board the Tasks panel paints, and names its
  * lanes and every tile's status with the panel's words.
@@ -258,22 +260,6 @@ function laneName(lane: BoardLane): string {
 const EARLIER_WAIT_MS = 5_000;
 
 const tileSelector = (taskId: string) => `[data-board-tile="${CSS.escape(taskId)}"]`;
-
-/**
- * Focuses what `find` names once this page may take focus - the app gives
- * it focus once a key has put the card up and it is drawn; until then a
- * page's own script cannot take it - trying each frame for up to two
- * seconds. A press of the header's button gives the page no focus, so focus
- * stays where it was.
- */
-function focusWhenAble(find: () => HTMLElement | null, frames = 120): void {
-  const element = find();
-  if (element) {
-    focusWithRing(element);
-    if (document.activeElement === element) return;
-  }
-  if (frames > 0) requestAnimationFrame(() => focusWhenAble(find, frames - 1));
-}
 
 /** One task in full, read once: what Drop task's question names. Null when it cannot be read. */
 function readDetail(reads: PanelReads, taskId: string): Promise<PanelTaskDetail | null> {
@@ -1352,45 +1338,10 @@ export default function TaskBoardCard({
       {BOARD_EMPTY_WORDS[name]}
     </div>
   );
-  /** "21–40 of 300": where a page sits in its lane. */
-  const range = (at: BoardPage) =>
-    m.nowPanelBoardRange({
-      first: String(at.first),
-      last: String(at.last),
-      total: String(at.total),
-    });
-  /** Previous and Next for a lane's pages: dim, never gone, at either end, so focus stays on them. */
-  const pager = (name: BoardLane, at: BoardPage) => {
-    if (at.pages <= 1) return null;
-    const turn = (page: number) => {
-      if (page < 0 || page >= at.pages) return;
-      setPage(name, page);
-    };
-    return (
-      <span className="fm-board-pager">
-        <button
-          type="button"
-          className="fm-board-page"
-          data-board-page-prev={name}
-          aria-disabled={at.page === 0 ? "true" : undefined}
-          aria-label={m.nowPanelBoardPreviousPage({ lane: laneName(name) })}
-          onClick={() => turn(at.page - 1)}
-        >
-          {m.nowPanelBoardPrevious()}
-        </button>
-        <button
-          type="button"
-          className="fm-board-page"
-          data-board-page-next={name}
-          aria-disabled={at.page === at.pages - 1 ? "true" : undefined}
-          aria-label={m.nowPanelBoardNextPage({ lane: laneName(name) })}
-          onClick={() => turn(at.page + 1)}
-        >
-          {m.nowPanelBoardNext()}
-        </button>
-      </span>
-    );
-  };
+  const range = pageRangeWords;
+  const pager = (name: BoardLane, at: BoardPage) => (
+    <BoardPager name={name} lane={laneName(name)} at={at} onTurn={(page) => setPage(name, page)} />
+  );
 
   const fresh = newInBacklog(tiles);
   const dropped = lane("dropped");
@@ -1646,6 +1597,7 @@ export default function TaskBoardCard({
             }
             onPage={(page) => patch({ pages: { ...place.pages, asks: page } })}
             focusFirst={asksFocus}
+            onLanded={() => setAsksFocus(0)}
           />
         ) : view === "board" ? (
           <div className="fm-board-columns">{drawn.map(column)}</div>

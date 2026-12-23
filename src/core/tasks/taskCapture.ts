@@ -653,9 +653,14 @@ export class TaskCapture {
       });
   }
 
-  /** The followed messages not taken back, newest first, with their ids, times and words (`AskStore.listFollowedNewest`). */
-  followedAsksNewest(): Pick<AskRecord, "id" | "at" | "text">[] {
+  /** The followed messages not taken back, newest first, with their ids and times (`AskStore.listFollowedNewest`). */
+  followedAsksNewest(): Pick<AskRecord, "id" | "at">[] {
     return this.writer.asks.listFollowedNewest();
+  }
+
+  /** One message's words (`AskStore.textOf`). */
+  askTextOf(id: string): string | undefined {
+    return this.writer.asks.textOf(id);
   }
 
   listAsks(): AskRecord[] {

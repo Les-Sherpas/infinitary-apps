@@ -76,9 +76,6 @@
     ],
     "panels/now/cards": [
       "src/panels/now/cards/board.tsx: nowPanelBoardPartsFinished closed: String(task.children.closed)",
-      "src/panels/now/cards/board.tsx: nowPanelBoardRange first: String(at.first)",
-      "src/panels/now/cards/board.tsx: nowPanelBoardRange last: String(at.last)",
-      "src/panels/now/cards/board.tsx: nowPanelBoardRange total: String(at.total)",
       "src/panels/now/cards/board.tsx: nowPanelBoardPartsFinished closed: String(task.children.closed)"
     ],
     "app": [

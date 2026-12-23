@@ -58,7 +58,7 @@ export const taskAskSchema = z.object({
 export type TaskAsk = z.infer<typeof taskAskSchema>;
 
 export const taskAsksSchema = z.object({
-  /** Moves each time the answer says something new; a lower one is stale. */
+  /** Moves each time the answer says something new; the same seq is the same answer. */
   seq: z.number(),
   at: z.number(),
   asks: z.array(taskAskSchema),

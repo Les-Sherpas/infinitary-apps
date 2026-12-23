@@ -6,9 +6,14 @@ import type {
   PanelTaskRow,
 } from "@infinitary/contracts";
 import { foldForSearch, nowGroupOf, taskStatusLabel, taskStatusOf } from "@infinitary/ui";
-import { type BoardFilter, type BoardPage, clampPage, tileWordOf } from "./boardTiles";
+import {
+  type BoardFilter,
+  type BoardPage,
+  boardMatches,
+  clampPage,
+  tileWordOf,
+} from "./boardTiles";
 import * as m from "./messages.generated";
-import { carriesTag } from "./rows";
 
 /**
  * The task board's Your asks view (docs/task-board.md, "Your asks"; the
@@ -52,6 +57,8 @@ export type AskLine =
 
 export type AskRow = {
   ask: PanelTaskAsk;
+  /** Its words as drawn: ending in an ellipsis where the home cut them. */
+  words: string;
   /** Its work the board can draw, open or done. */
   tasks: PanelTaskRow[];
   /** How many of `tasks` are done, folded or on a line of their own. */
@@ -81,11 +88,6 @@ export function releaseWordsOf(fact: PanelReleaseFact | undefined): string {
     : m.nowPanelBoardReleaseInApp();
 }
 
-function passes(task: PanelTaskRow, filter: BoardFilter): boolean {
-  if (filter.projectId && task.projectId !== filter.projectId) return false;
-  return carriesTag(task, filter.tag);
-}
-
 function found(text: string, query: string): boolean {
   return foldForSearch(text).includes(query);
 }
@@ -111,13 +113,11 @@ export function boardAsksOf(
     const tasks = ask.taskIds
       .map((id) => byId.get(id))
       .filter((task): task is PanelTaskRow => task !== undefined && task.status !== "dropped");
-    const passing = tasks.filter((task) => passes(task, filter));
-    if (passing.length === 0) continue;
-    if (
-      query &&
-      !found(ask.words, query) &&
-      !passing.some((task) => found(task.title, query) || found(task.key, query))
-    ) {
+    // The chip and the tag keep an ask while one of its tasks passes them;
+    // Find's words keep it when they are in its words or such a task matches.
+    const unfound = { ...filter, query: "" };
+    if (!tasks.some((task) => boardMatches(task, unfound))) continue;
+    if (query && !found(ask.words, query) && !tasks.some((task) => boardMatches(task, filter))) {
       continue;
     }
     const own: PanelTaskRow[] = [];
@@ -159,7 +159,7 @@ export function boardAsksOf(
       if (opened) lines.push(...doneTasks.map((task) => line(task, true)));
     }
     const done = tasks.filter((task) => task.status === "done").length;
-    rows.push({ ask, tasks, done, lines });
+    rows.push({ ask, words: ask.cut ? `${ask.words}…` : ask.words, tasks, done, lines });
   }
   return rows;
 }

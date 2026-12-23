@@ -646,15 +646,25 @@ export class AskStore {
 
   /**
    * The followed messages the captain did not take back, newest first, each
-   * with only its id, time and words: what Your asks reads (`AskBoard`).
+   * with only its id and time: what Your asks walks (`AskBoard`), which
+   * reads the words of only the messages it lists (`textOf`).
    */
-  listFollowedNewest(): Pick<AskRecord, "id" | "at" | "text">[] {
+  listFollowedNewest(): Pick<AskRecord, "id" | "at">[] {
     return prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
-      `SELECT id, at, text FROM captain_asks WHERE followed = 1 AND taken_back_at IS NULL
+      `SELECT id, at FROM captain_asks WHERE followed = 1 AND taken_back_at IS NULL
        ORDER BY at DESC, rowid DESC`,
-    ).all() as Pick<AskRecord, "id" | "at" | "text">[];
+    ).all() as Pick<AskRecord, "id" | "at">[];
+  }
+
+  /** One message's words as the app recorded them. */
+  textOf(id: string): string | undefined {
+    // i18n-exempt: SQL, never shown to a person
+    const row = prepared(this.db, "SELECT text FROM captain_asks WHERE id = ?").get(id) as
+      | { text: string }
+      | undefined;
+    return row?.text;
   }
 
   /** Every ask, oldest first (tests and the offline scripts). */
