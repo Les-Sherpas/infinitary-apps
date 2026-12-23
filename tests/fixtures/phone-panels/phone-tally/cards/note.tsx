@@ -30,7 +30,6 @@ export default function Note({ card, point, store }: PanelProps) {
       <p style={{ margin: 0 }}>{`Note from ${from}`}</p>
       <p style={{ margin: 0 }}>{`Put up ${card?.revision ?? 0} times`}</p>
       <p style={{ margin: 0 }}>{`Noted ${typeof noted === "number" ? noted : 0}`}</p>
-      <p style={{ margin: 0 }}>{sound}</p>
       <Input
         aria-label="A reply to the note"
         value={reply}
@@ -39,6 +38,8 @@ export default function Note({ card, point, store }: PanelProps) {
       <div style={{ display: "flex", gap: "var(--space-2)" }}>
         <Button onClick={() => void point.openRecord("phone-fixture")}>Open the record</Button>
       </div>
+      {/* Last: on an iPhone on its side the box's middle only just fits the card with the page at its top (INF-6926). */}
+      <p style={{ margin: 0 }}>{sound}</p>
     </div>
   );
 }
