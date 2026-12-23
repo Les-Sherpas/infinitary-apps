@@ -1771,7 +1771,8 @@ class PhoneSession(
         internal val FEED_EVENTS_BEFORE_STAMP = setOf(
             "task_event", "firstmate_note", "memory_noted", "personalized", "user_turn", "repo_setup", "repo_configured",
             "repo_runs_on", "repo_unregistered", "device_joined", "device_setup", "device_update", "device_connection",
-            "device_left", "device_ability", "device_reset_removal", "device_signed_in", "device_signed_out", "turn_failed",
+            "device_left", "device_ability", "device_scheduler", "device_reset_removal", "device_signed_in", "device_signed_out",
+            "turn_failed",
         )
 
         /**
