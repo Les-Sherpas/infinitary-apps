@@ -11,6 +11,7 @@ import {
   CLAUDE_CLIENT_MISSING_TEXT,
   claudeClientOutdatedText,
 } from "../../src/shared/claudeClient";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { claudeSeatRequests, launchClaudeSeat, say } from "./claudeSeat";
@@ -155,12 +156,15 @@ test("with no Claude Code and no account, sign-in stays disabled beside the inst
   });
   try {
     await openIntelligence(app.page);
-    const chip = app.page.getByRole("button", { name: "Connect Claude" });
+    const list = app.page.locator("[data-subscriptions-list]");
+    const name = m.accountsConnectProvider({ provider: "Claude" });
+    const chip = list.getByRole("button", { name, exact: true });
     await expect(chip).toBeVisible({ timeout: 15_000 });
     await expect(chip).toBeDisabled();
     await expect(chip).toHaveAccessibleDescription(CLAUDE_CLIENT_MISSING_TEXT);
-    const install = app.page.getByRole("button", { name: "Install Claude Code", exact: true });
+    const install = list.getByRole("button").and(list.locator('[data-install-client="claude"]'));
     await expect(install).toBeVisible();
+    await expect(install).toHaveAccessibleName(/\S/);
     await expect(install).toBeEnabled();
     await expect(chip.getByText(CLAUDE_CHIP_INSTALL_NOTE)).toHaveCount(0);
   } finally {
