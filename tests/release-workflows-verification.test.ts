@@ -188,6 +188,7 @@ describe("the signed channel workflow", () => {
       "stop",
       "upload",
       "publish",
+      "published",
     ]);
     const runner = (name: string) =>
       workflowValue(lane["runs-on"] ?? "", { matrix: { lane: name }, inputs: {}, vars: {} });

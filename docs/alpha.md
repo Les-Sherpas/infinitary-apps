@@ -416,6 +416,11 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   Only when the failing journey passes alone on the same commit may the failed checks be manually re-run once, keeping the alpha's version; if they still fail, diagnose rather than retry again.
   GitHub's Re-run failed jobs re-runs the failed watch and the jobs its stops cancelled beside the failed job, so the re-run is watched again.
   No urgent-alpha bypass.
+- **A run that publishes nothing fails.**
+  Every job after the phone check names the results of the jobs it needs in its own condition, with `!cancelled()` or `always()`.
+  A condition without a status function is read as `success()`, which needs every job above it, at any depth, to have passed, so the Play job every alpha skips would skip the Linux packages, the Windows installer, the desktop checks and the signed installer check, and with them the upload and the publication, with nothing failed (`tests/release-workflows-alpha-cut.test.ts` reads the whole workflow this way).
+  The last job, `<trigger> · Fail a release that skipped its publication`, starts when the gate did not skip the run, nobody cancelled it, no job before the publication failed and the publication did not pass, and fails naming the publication's result, so such a run shows as a failed release rather than a green one with no release.
+  The watch ends once a reading lists that job, as it does for the upload, and never stops the cut for it, since it starts only after the publication ended.
 - **Published bytes never change** (`scripts/publish-release-asset.sh`).
   The source release is the record: its tag must name the source commit.
   When GitHub answers a release's create with a server error, the script reads the release again and creates it once more only while it is still missing; a second error, or any other refusal, fails the upload.
