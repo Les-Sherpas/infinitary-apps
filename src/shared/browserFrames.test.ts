@@ -4,6 +4,7 @@ import {
   inBrowserFrames,
   windowFrameDocument,
   windowFrameMessage,
+  windowFrameOutbound,
   windowFrameText,
 } from "./browserFrames";
 
@@ -61,5 +62,42 @@ describe("windowFrameMessage", () => {
       poster: { src: POSTER, alt: "Run" },
     });
     expect(windowFrameText(POSTER)).toBe(loaded);
+  });
+});
+
+describe("windowFrameOutbound", () => {
+  // The browser door's review (frame-pictures-unmapped): the Record panel draws each proof's
+  // picture from the address its read result names.
+  it("sends a panel the addresses it loads, at the base, and a file's bytes as they are", () => {
+    inBrowser();
+    const bytes = new Uint8Array([137, 80, 78, 71]);
+    const message = {
+      fm: 1,
+      type: "result",
+      value: { proofs: [{ description: "Settings, Devices", picture: POSTER, media: MEDIA }] },
+      bytes,
+    };
+    const sent = windowFrameOutbound(message);
+    expect(sent).toEqual({
+      fm: 1,
+      type: "result",
+      value: {
+        proofs: [
+          {
+            description: "Settings, Devices",
+            picture: `${BASE}images/t1-0123456789abcdef0123456789abcdef.png`,
+            media: `${BASE}media/t1-0123456789abcdef0123456789abcdef.mp4`,
+          },
+        ],
+      },
+      bytes,
+    });
+    expect(sent.bytes).toBe(bytes);
+    expect(windowFrameMessage(sent)).toEqual(message);
+  });
+
+  it("sends a desktop window's message as it is", () => {
+    const message = { fm: 1, picture: POSTER };
+    expect(windowFrameOutbound(message)).toBe(message);
   });
 });

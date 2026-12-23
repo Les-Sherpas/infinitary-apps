@@ -55,6 +55,7 @@ import type {
 } from "../plugins/frames/frameController";
 import { whenFrameHeld } from "../plugins/frames/frameFocus";
 import { describeFocus, openFrameLink } from "../plugins/frames/frameLink";
+import { postToFrame } from "../plugins/frames/postToFrame";
 import {
   dismissEmptyAnnotation,
   type OpenMarked,
@@ -1015,7 +1016,7 @@ function useAuthorVotes(
       if (!frame || event.source !== frame) return;
       const message = frameVoteMessageSchema.safeParse(event.data);
       if (message.success && message.data.type === "questions" && latest.current)
-        frame.postMessage(authorVoteState(latest.current), "*");
+        postToFrame(frame, authorVoteState(latest.current));
     };
     window.addEventListener("message", heard);
     return () => window.removeEventListener("message", heard);
@@ -1023,7 +1024,7 @@ function useAuthorVotes(
   useEffect(() => {
     const frame = frameRef.current?.contentWindow;
     if (!shared || !input || !frame) return;
-    frame.postMessage(authorVoteState(input), "*");
+    postToFrame(frame, authorVoteState(input));
   }, [frameRef, shared, input]);
 }
 

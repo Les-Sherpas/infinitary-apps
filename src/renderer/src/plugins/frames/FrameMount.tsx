@@ -24,6 +24,7 @@ import { onResync } from "../reads/resync";
 import { FrameController, type FrameMountSpec } from "./frameController";
 import { trackFrame } from "./frameFocus";
 import { frameStylesheet, panelStylesheet } from "./frameStylesheet";
+import { postToFrame } from "./postToFrame";
 
 /**
  * A template mounted in the frame vehicle (docs/ui-plugins.md, phase 1):
@@ -180,7 +181,7 @@ export function useFrameController(
     };
     const port = {
       post: (message: HostMessage) => {
-        frameRef.current?.contentWindow?.postMessage(message, "*");
+        postToFrame(frameRef.current?.contentWindow, message);
       },
     };
     const controller = new FrameController(

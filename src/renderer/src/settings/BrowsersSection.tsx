@@ -62,12 +62,14 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
     if (invite && pairedCount > pairedAtOpen.current) setInvite(null);
   }, [invite, pairedCount]);
 
+  // An invite that carries no link was stopped as it was made, so nothing counts down or expires.
+  const linked = invite !== null && (invite.here !== undefined || invite.tailscale !== undefined);
   useEffect(() => {
-    if (invite && now >= invite.expiresAt) {
+    if (invite && linked && now >= invite.expiresAt) {
       setInvite(null);
       setExpired(true);
     }
-  }, [invite, now]);
+  }, [invite, linked, now]);
 
   // A certificate that came after the link was made: the link at the Tailscale name replaces it.
   const tailscaleReady = view?.tailscale.state === "ready";
@@ -189,14 +191,16 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
               ) : (
                 <TailscaleLine tailscale={view.tailscale} onCertificate={certificate} />
               )}
-              <div className="fm-devices-panel-foot">
-                <span className="fm-devices-count">
-                  {m.settingsDevicesWorksOnce({ left: linkTimeLeft(invite.expiresAt, now) })}
-                </span>
-                <Button variant="ghost" size="sm" onClick={stopLink}>
-                  {m.settingsDevicesStopIt()}
-                </Button>
-              </div>
+              {linked && (
+                <div className="fm-devices-panel-foot">
+                  <span className="fm-devices-count">
+                    {m.settingsDevicesWorksOnce({ left: linkTimeLeft(invite.expiresAt, now) })}
+                  </span>
+                  <Button variant="ghost" size="sm" onClick={stopLink}>
+                    {m.settingsDevicesStopIt()}
+                  </Button>
+                </div>
+              )}
             </div>
           )}
           {expired && (

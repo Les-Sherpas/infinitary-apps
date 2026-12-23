@@ -1,4 +1,6 @@
 import { generateKeyPairSync, sign } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { type Browser, chromium, expect, test } from "@playwright/test";
 import { BROWSER_CHALLENGE_PATH, BROWSER_UPGRADE_QUERY, browserProofText } from "@shared/browsers";
 import { CONNECTION_PATH } from "@shared/connection";
@@ -11,15 +13,17 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { openDevices } from "./deviceFixtures";
 import { cardBody, cardBodyElement } from "./frames";
 import { launchApp } from "./launch";
+import { encodePng } from "./pictureFixtures";
 import { readSavedData } from "./savedData";
 import { shownCard } from "./stack";
+import { pressKey } from "./windowKeys";
 
 /**
  * The browser door (docs/browser-door.md), from the approved plan for
  * opening the first mate in a browser: + A browser in Settings -> Devices
  * makes a one-use link; a Chromium that opens it on this computer pairs,
  * shows the first mate's window, answers a card and runs a card's own
- * script from a frame the door serves it; Remove cuts it off at
+ * script and loads its picture from a frame the door serves it; Remove cuts it off at
  * once; another origin, an unpaired key and a removed key are each refused
  * before any frame; and a page still holding a removed browser's key says it
  * is not paired. Settings is driven by keys (docs/keyboard.md).
@@ -27,6 +31,8 @@ import { shownCard } from "./stack";
 
 const TITLE = "Choose the harbour for Friday";
 const SCRIPTED = "Read the tide table";
+const PICTURE_TASK = "tide-task";
+const PICTURE = `${PICTURE_TASK}-${"d".repeat(32)}.png`;
 
 /** What the door answers an upgrade, before any frame: the status, or "open" when it let the socket in. */
 function upgrade(port: number, query: URLSearchParams, origin: string): Promise<number | "open"> {
@@ -81,12 +87,19 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     author: "firstmate",
     meta: "firstmate",
     priority: 40,
-    body: "<p role=\"status\">waiting</p><script>document.querySelector('[role=status]').textContent = 'ran';</script>",
+    body: `<p role="status">waiting</p><img src="app-frame://images/${PICTURE}" alt="The tide table"><script>document.querySelector('[role=status]').textContent = 'ran';</script>`,
     status: "ready",
     createdAt: Date.now(),
     actions: [{ id: "done", label: "Done", default: true }],
   });
   db.close();
+  // The home's own copy of the card's picture, where the card picture host keeps it.
+  const pictures = join(userDataDir, "crewmates", PICTURE_TASK, "cards");
+  mkdirSync(pictures, { recursive: true });
+  writeFileSync(
+    join(pictures, PICTURE),
+    encodePng(48, 24, (x) => (x < 24 ? [40, 120, 200] : [230, 200, 60])),
+  );
   const port = await claimedPort();
   const origin = `http://localhost:${port}`;
   const launched = await launchApp({
@@ -102,8 +115,7 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     await openDevices(page);
     const add = page.locator('[data-device-add="browser"]');
     await add.scrollIntoViewIfNeeded();
-    await add.focus();
-    await page.keyboard.press("Enter");
+    await pressKey(add, "Enter");
     const link = page.locator("[data-browser-panel] [data-browser-link]").first();
     await expect(link).toHaveText(new RegExp(`^${origin}/pair#`));
     const pairing = (await link.textContent()) ?? "";
@@ -140,6 +152,15 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     await expect(cardBody(tab, SCRIPTED).getByRole("status")).toHaveText("ran", {
       timeout: 20_000,
     });
+    // Its picture loads from the door under the same key (the review's frame-pictures-journey).
+    const picture = cardBody(tab, SCRIPTED).getByRole("img", { name: "The tide table" });
+    await expect(picture).toHaveAttribute(
+      "src",
+      new RegExp(`^${origin}/frame/[A-Za-z0-9_-]{32}/images/${PICTURE}$`),
+    );
+    await expect
+      .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBe(48);
 
     // Another origin is refused before any frame, at the challenge and at the upgrade.
     expect((await challenge(port, "https://evil.example")).status).toBe(403);
@@ -195,15 +216,16 @@ test("a browser on this computer pairs with a one-use link, answers a card, and 
     );
 
     // A second link keeps the door open once the only paired browser is gone.
-    await add.focus();
-    await page.keyboard.press("Enter");
+    await pressKey(add, "Enter");
     const copy = page.locator("[data-browser-panel] [data-browser-copy-line] button").first();
     await expect(copy).toBeFocused();
 
     // Remove, from the list's one Tab stop: the browser's tab is cut at once and says so, and
     // focus goes to the open link, since + A browser is off while it is open.
-    await row.getByRole("button", { name: m.devicesBrowserRemove(), exact: true }).focus();
-    await page.keyboard.press("Enter");
+    await pressKey(
+      row.getByRole("button", { name: m.devicesBrowserRemove(), exact: true }),
+      "Enter",
+    );
     await expect(page.locator("[data-browser-row]")).toHaveCount(0);
     await expect(tab.getByText(m.devicesBrowserPageRemoved())).toBeVisible();
     await expect(copy).toBeFocused();

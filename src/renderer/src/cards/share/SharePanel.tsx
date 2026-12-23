@@ -23,6 +23,7 @@ import { createPortal } from "react-dom";
 import { useShellStore } from "../../app/store";
 import { Button, Input, Switch } from "../../design";
 import { useModalKeys } from "../../design/core/modalKeys";
+import { postToFrame } from "../../plugins/frames/postToFrame";
 import { cardStylesheet } from "../prototypeSrcdoc";
 import { useCardLinks } from "./cardLinksView";
 import { sharePreviewPage } from "./previewPage";
@@ -613,7 +614,7 @@ function PreviewFrame({
   useEffect(() => {
     let documentId: string | undefined;
     const send = (message: Record<string, unknown>) =>
-      frame.current?.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
+      postToFrame(frame.current?.contentWindow, { fm: FRAME_BRIDGE_VERSION, ...message });
     const heard = (event: MessageEvent) => {
       if (event.source === null || event.source !== frame.current?.contentWindow) return;
       const parsed = frameMessageSchema.safeParse(windowFrameMessage(event.data));

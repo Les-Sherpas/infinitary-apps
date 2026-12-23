@@ -82,17 +82,37 @@ export function windowFrameDocument(html: string): string {
  */
 export function windowFrameMessage(data: unknown): unknown {
   const base = windowFrameBase();
-  return base ? atScheme(data, base, 0) : data;
+  return base ? deepStrings(data, (text) => atScheme(text, base), 0) : data;
 }
 
-function atScheme(value: unknown, base: string, depth: number): unknown {
-  if (typeof value === "string")
-    return value.startsWith(base) ? `${SCHEME_URL}${value.slice(base.length)}` : value;
-  // A message is a few levels deep; anything deeper is left for its schema to refuse.
+/**
+ * A message the window sends a frame, as that frame loads what it names:
+ * each scheme address at the base, the inverse of `windowFrameMessage`, so a
+ * panel that draws a picture its message names loads it through the door.
+ */
+export function windowFrameOutbound<T>(data: T): T {
+  const base = windowFrameBase();
+  return base ? (deepStrings(data, (text) => atBase(text, base), 0) as T) : data;
+}
+
+function atScheme(text: string, base: string): string {
+  return text.startsWith(base) ? `${SCHEME_URL}${text.slice(base.length)}` : text;
+}
+
+function atBase(text: string, base: string): string {
+  return text.startsWith(SCHEME_URL) ? `${base}${text.slice(SCHEME_URL.length)}` : text;
+}
+
+function deepStrings(value: unknown, map: (text: string) => string, depth: number): unknown {
+  if (typeof value === "string") return map(value);
+  // A message is a few levels deep; anything deeper is left for its schema to refuse. Only arrays
+  // and plain objects are copied, so a transferred buffer or a typed array reaches the frame as is.
   if (depth > 6 || value === null || typeof value !== "object") return value;
-  if (Array.isArray(value)) return value.map((each) => atScheme(each, base, depth + 1));
+  if (Array.isArray(value)) return value.map((each) => deepStrings(each, map, depth + 1));
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) return value;
   return Object.fromEntries(
-    Object.entries(value).map(([name, each]) => [name, atScheme(each, base, depth + 1)]),
+    Object.entries(value).map(([name, each]) => [name, deepStrings(each, map, depth + 1)]),
   );
 }
 
