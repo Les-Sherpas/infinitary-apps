@@ -46,6 +46,7 @@ import {
   openUsageConnection,
   openWebSearchServices,
 } from "../app/shellCommands";
+import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { Badge, Button, Input, SecretField } from "../design";
 import { thisDesktop } from "../design/core/desktop";
@@ -171,6 +172,7 @@ function SecretsPage() {
   const [editing, setEditing] = useState<Entry | "new" | null>(null);
   const [busy, setBusy] = useState(false);
   const searchId = useId();
+  const moveKeys = useCommandKeys("secrets.move");
   const entryTrigger = useRef<HTMLButtonElement | null>(null);
   const returnEntryFocus = useRef(false);
   const root = useRef<HTMLElement>(null);
@@ -649,6 +651,7 @@ function SecretsPage() {
                 data-secrets-move=""
                 off={!canWrite || crewOff}
                 note={!canWrite ? entryNote : crewOff ? cannotConfirmNote(there) : undefined}
+                {...moveKeys}
                 onClick={() => startSecretsMove()}
               >
                 {m.settingsSecretsMove()}
