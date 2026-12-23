@@ -32,6 +32,7 @@ import { type MovedFolders, packHomeCopy, packWork, unpackWork } from "../worksp
 import type { DependencyInstall } from "../workspace/workspaceService";
 import { ANSWER_BOUND, ComputerMoveEligibility } from "./computerMoveEligibility";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { type MovePath, outcomeKind } from "./moveCrossing";
 import { ModelWaitError } from "./moveErrors";
 import { tellAwayCopies, tellHandedOver, tellLeftComputer } from "./moveTellings";
 import { SourceConfirmations } from "./sourceConfirmations";
@@ -1059,11 +1060,12 @@ export class ComputerMoves {
     if (!record || move?.phase !== "retiring" || this.clearingMoves.has(taskId)) return;
     // Its old conversation stays until a new one opened where it runs now.
     if (move.restartFrom !== undefined || move.preparing) return;
-    // A copy left on a computer out of reach stays there; its return keeps
-    // it by the leftover rule (`away_copies`, `PlacedCopies.retireLeftover`).
-    // A work service that handed its work over left no copy: its copy is
-    // the one the task runs in now.
-    if (move.away || move.joined) {
+    // A copy left on a computer out of reach stays there, as the crossing
+    // map says of the working copy on that path; its return keeps it by the
+    // leftover rule (`away_copies`, `PlacedCopies.retireLeftover`). A work
+    // service that handed its work over left no copy: its copy is the one
+    // the task runs in now.
+    if (move.joined || outcomeKind("workingCopy", committedPath(move)) === "staysBehind") {
       if (this.sameMove(taskId, move)) this.options.tasks.placement.setComputerMove(taskId, null);
       return;
     }
@@ -1096,6 +1098,16 @@ export class ComputerMoves {
       this.host.broadcastCrewCounts();
     }
   }
+}
+
+/**
+ * The way a committed move left its computer, for the crossing map: a move
+ * asked off a computer out of reach stays that way once it committed, even
+ * when that computer is back since.
+ */
+function committedPath(move: ComputerMove): MovePath {
+  if (move.away) return "away";
+  return move.from === RUNS_ON_THIS_MAC ? "home" : "computer";
 }
 
 /** This computer fills a saved fact's blank as its catalog part, so every language words it. */
