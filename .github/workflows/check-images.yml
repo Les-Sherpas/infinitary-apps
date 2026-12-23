@@ -13,7 +13,8 @@ name: check-images
 # It runs on main, where every branch's checks can read the entries (GitHub lets a run restore a cache from its own
 # branch or the default branch alone). A fill that fails keeps the entry it was to replace, since an entry is deleted
 # only after its replacement is saved, and the run fails, which is the report. A run of linux-packages.yml whose
-# packaging files have no entry yet fills its own (.github/actions/linux-check-image).
+# packaging files have no entry yet fills its own in each check job, and only a run on main keeps it
+# (.github/actions/linux-check-image).
 #
 # The packages the daily fill reads dependencies from are the newest alpha's, as a release's check would; a run of
 # linux-packages.yml fills from the packages it built. The matrix names every system and image the checks name in

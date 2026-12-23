@@ -4,7 +4,8 @@ description: >-
   as Docker Hub names its base, so the check's own docker run finds it and
   asks no registry or mirror. The image comes from the Actions cache; where
   the cache holds none for these packaging files, this fills one first
-  (fill.sh; docs/linux-packages.md, "The images").
+  (fill.sh), and only a run on main saves what it filled
+  (docs/linux-packages.md, "The images").
 inputs:
   image:
     description: The base image as Docker Hub names it, such as ubuntu:26.04 or opensuse/leap:16.0
@@ -25,7 +26,7 @@ inputs:
     description: Read only the entry this refresh names, rather than the newest for these packaging files, so a daily fill refreshes a day-old entry
     default: "false"
   lookup-only:
-    description: Only fill, saving when missing, and load nothing
+    description: Only fill when missing, saving on main, and load nothing
     default: "false"
   prune:
     description: Delete this branch's older entries for the system once the new one is saved; a daily fill on main sets it
@@ -81,12 +82,16 @@ runs:
           exit 1
         fi
         TOOLING="$TOOLING" bash "$GITHUB_ACTION_PATH/fill.sh" "$SYSTEM" "$IMAGE" "$PACKAGES" "$FILE"
-    - if: steps.fill.outcome == 'success'
+    # Another ref restores only its own entries and main's, and each image serves only the job that filled it, so a
+    # branch's or a pull request's copy would help only its own reruns. At 300 to 470 MB a system, one version's 13
+    # take about 5 GB, and past the project's cache limit GitHub evicts the least recently used entries, main's included.
+    - id: save
+      if: steps.fill.outcome == 'success' && github.ref == 'refs/heads/main'
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
       with:
         path: ${{ steps.key.outputs.path }}
         key: ${{ steps.key.outputs.key }}
-    - if: steps.fill.outcome == 'success' && inputs.prune == 'true'
+    - if: steps.save.outcome == 'success' && inputs.prune == 'true'
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
