@@ -247,8 +247,9 @@ test("a saved story pairs the states of each view and preserves the old drawing"
   await expect.poll(viewerCount).toBeNull();
 
   // Section: a sideways finger moves the line; an up-down one leaves it.
-  // The mouse rests on the pair's header first, so no hover moves the line under the finger.
-  await commands.mousePathInFrame(BODY, STAGE(1), [{ x: 0.3, y: -0.3 }]);
+  // The mouse rests beside the card first: once the page scrolls, the browser moves a hover to
+  // whatever comes under a mouse resting on the card, so a resting mouse there would move the line.
+  await commands.mousePathInFrame(BODY, STAGE(1), [{ x: -0.2, y: 0.5 }]);
   await commands.touchPathInFrame(BODY, STAGE(1), [
     { x: 0.5, y: 0.5 },
     { x: 0.55, y: 0.5 },
