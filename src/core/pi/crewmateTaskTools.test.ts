@@ -136,6 +136,7 @@ const CALLS: Record<string, { params: Record<string, unknown>; callback: string 
     callback: "onReviseRequiredAction",
   },
   tasks: { params: { status: "live", limit: 5 }, callback: "onQueryTasks" },
+  conversation: { params: { since: "7", limit: 5 }, callback: "onReadConversation" },
   knowledge: { params: { action: "search", query: "wake queue" }, callback: "knowledge.read" },
   record_knowledge: {
     params: {
