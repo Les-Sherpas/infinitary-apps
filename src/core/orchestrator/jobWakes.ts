@@ -102,11 +102,16 @@ export type JobFacts =
 export type RunningJob = { jobId: string; command: string; startedAt: number };
 export type BoundJob = RunningJob & { lineState?: "waiting" | "running" };
 
-export function oldestBoundJob(
+/**
+ * The job a task's bound counts: its heavy run in a line when it has one,
+ * since the shell or client job that declared the run wraps it and is older,
+ * and otherwise its oldest shell job (docs/report-sort.md).
+ */
+export function boundJob(
   shell: RunningJob | undefined,
   line: BoundJob | undefined,
 ): BoundJob | undefined {
-  return line && (!shell || line.startedAt < shell.startedAt) ? line : shell;
+  return line ?? shell;
 }
 
 /**

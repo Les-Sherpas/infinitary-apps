@@ -452,9 +452,10 @@ The boot sweep runs on a turn of its own once the timers due as the start finish
 Past it, one wake names the job's command (`rule:job-bound`), once per job even across a restart (`docs/inbox.md`, "Once per fact"), and the job stops counting, so the ladder climbs from its first rung.
 Nothing kills the job - the bound demands inspection, never an automatic kill.
 The job registry exposes the oldest running job per owner (`JobManager.oldestRunningJob`).
-The home also considers the oldest declared run in a task's fresh heavy-run line, whether waiting or running.
-It counts from when the run joined on the computer that owns the line, using the elapsed age rather than comparing the two computers' clocks.
-A bound wake for a declared run names the hold, so a new age sample or a transition from waiting to running cannot repeat it.
+The home also considers the oldest declared run in a task's fresh heavy-run line, whether waiting or running; while the task has one, its bound counts that run rather than the older shell or client job that declared it and wraps it.
+While a run of the task waits in its line, no job of the task gets this wake, though the task stops counting as moving all the same: its computer's line wake tells the first mate when the task could move (`docs/heavy-runs.md`, "Capacity and pressure").
+A waiting run counts from when it joined the line, and a running one from when the line admitted it, so its wake means it held the line past the bound; both use the elapsed age on the computer that owns the line rather than comparing the two computers' clocks.
+A bound wake for a declared run names the hold, so a new age sample cannot repeat it.
 
 **A check-back on a running job** (INF-1244): a silent job counts as moving for its whole bound, so a crewmate whose turn ends with one running names when it looks again.
 Its report's `check_back` carries the minutes until then and what it waits for; the host keeps it on the record (`delivery.checkBack`) and sets the task's `at-time` gate, so the task reads as moving until then (row 3) while its job runs.
