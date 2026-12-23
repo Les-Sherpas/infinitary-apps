@@ -113444,6 +113444,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The panel still shows what it last read.`;
   }
+  function panelHeaderSearchTasks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث في المهام`;
+      case "cs":
+        return `Hledat úkoly`;
+      case "de":
+        return `Aufgaben durchsuchen`;
+      case "es":
+        return `Buscar tareas`;
+      case "fr":
+        return `Rechercher des tâches`;
+      case "ja":
+        return `タスクを検索`;
+      case "ko":
+        return `작업 검색`;
+      case "pl":
+        return `Szukaj zadań`;
+      case "pt-BR":
+        return `Buscar tarefas`;
+      case "ru":
+        return `Поиск задач`;
+      case "vi":
+        return `Tìm kiếm tác vụ`;
+      case "zh-Hans":
+        return `搜索任务`;
+      case "zh-Hant":
+        return `搜尋任務`;
+      case "en-XA":
+        return `[Šéáŕçĥ ţášķš ~~~~]`;
+      case "ar-XB":
+        return `‮Search tasks‬`;
+    }
+    return `Search tasks`;
+  }
   function panelHide() {
     switch (currentLanguage()) {
       case "ar":
@@ -295261,6 +295296,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelFailingLooking,
     panelFailingPlace,
     panelFailingStillShows,
+    panelHeaderSearchTasks,
     panelHide,
     panelIntegrationAskAgain,
     panelIntegrationAsking,
@@ -302705,6 +302741,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelFailingLooking": [],
     "panelFailingPlace": ["count", "place", "time"],
     "panelFailingStillShows": [],
+    "panelHeaderSearchTasks": [],
     "panelHide": [],
     "panelIntegrationAskAgain": [],
     "panelIntegrationAsking": ["action", "place"],
