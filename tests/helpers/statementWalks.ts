@@ -56,6 +56,12 @@ export const ONE_TIME_CALLERS: Record<string, string> = {
  * why the walk is acceptable.
  */
 export const WALKS: Record<string, { walks: string[]; reason: string }> = {
+  "SELECT c.id, c.task_id, c.author, c.title, c.created_at, c.resolved_at, t.key AS task_key, t.title AS task_title FROM cards AS c LEFT JOIN tasks AS t ON t.id = c.task_id WHERE NOT EXISTS ( SELECT 1 FROM json_each(?) AS w WHERE instr(task_search_fold(c.title), w.value) = 0 AND instr(task_search_fold(COALESCE(t.title, '')), w.value) = 0 ) AND (? IS NULL OR c.created_at < ? OR (c.created_at = ? AND c.id < ?)) ORDER BY c.created_at DESC, c.id DESC LIMIT ?":
+    {
+      walks: ["SCAN c", "USE TEMP B-TREE FOR ORDER BY"],
+      reason:
+        "the first mate's card search (CardStore.searchByWords) matches words anywhere in a title, which no index serves; it runs only when the first mate asks for a card, and read 16,042 cards in about 70 ms on a real record",
+    },
   "SELECT card_id AS cardId, (SELECT COUNT(*) FROM card_link_votes v WHERE v.card_id = s.card_id) AS votes, (SELECT COUNT(*) FROM card_link_notes n WHERE n.card_id = s.card_id) AS notes FROM card_link_shared s GROUP BY card_id":
     {
       walks: ["SCAN s USING COVERING INDEX card_link_shared_card"],

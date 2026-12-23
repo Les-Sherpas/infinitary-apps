@@ -176,6 +176,7 @@ On a decision, the work waiting on that decision stays held until you answer or 
 
 To bring a card back, click its task in Tasks.
 Your first mate puts a card aside only when you ask it to, and can bring one card or every card back.
+You can name the card in your own words, even a closed one, which comes back read-only; when your words fit more than one card, it asks which you mean.
 A card shown inside an automation's card moves with that card.
 
 ## Maximizing a card

@@ -23,7 +23,7 @@ source:
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "141f9d556dcc6aad"
+    "3f369a46eb6e767b"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -221,6 +221,7 @@ Esc 会回到你来自的那一列；只有两列时，在对话中按 Esc 会�
 
 要把卡片拿回来，请在“任务”中点击它的任务。
 你的大副只在你要求时才把卡片放到一边，也可以把一张或全部卡片拿回来。
+你可以用自己的话说出是哪张卡片，已关闭的也行，它会以只读方式回来；当你的话对得上不止一张卡片时，大副会问你指的是哪一张。
 显示在某个自动化卡片里的卡片会随那张卡片一起移动。
 
 ## 最大化卡片 {#maximizing-a-card}

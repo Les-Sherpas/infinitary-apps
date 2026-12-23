@@ -238,6 +238,7 @@ A card waiting for its author's answer arrives on the stack whatever was saved, 
 Bring forward on a crewmate's card held for its close-out shows it now, as the first mate's `show-card` always has (`CardRelease.shown`).
 No move changes a card's answers, thread, task or whose turn it is; `tests/card-moves.bounded.test.ts` checks every sequence of up to three moves on one card in each state, beside another card on the stack.
 
+The first mate reads the moves beside its open cards (`open_cards_note`), whose card ids its moves take; to bring up a card the captain names in words, it first runs `open_work` search, which lists open and closed cards holding every word in the card's title or its task's title, since an open card that fits does not rule out a closed one that fits too; when two or more fit it asks the captain which, naming the closest titles (the captain's answer on the plan for bringing up a card from loose words).
 The first mate puts a card aside only when the captain asks, an `asked` line whose words say never on its own judgment (the captain's answer on INF-15559's plan); the host cannot read whether the captain asked, so the line's words and the first mate's judgment hold that (`primitives/app-actions.md`, "Authority").
 It brings every card back by bringing forward each card its `show-card` read lists as `aside`.
 The first mate's move writes one Activity line; the captain's own minus and show write none.
