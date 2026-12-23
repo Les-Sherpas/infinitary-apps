@@ -201725,6 +201725,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `${moves} · ${price}`;
+      case "cs":
+        return `${moves} · ${price}`;
       case "de":
         return `${moves} · ${price}`;
       case "es":
@@ -201793,6 +201795,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `المكالمات متوقفة`;
+      case "cs":
+        return `Hovory vypnuty`;
       case "de":
         return `Anrufe aus`;
       case "es":
@@ -201826,6 +201830,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا يفعل الاتصال شيئًا حتى تختار صوتًا`;
+      case "cs":
+        return `Volání nic neudělá, dokud nevyberete hlas`;
       case "de":
         return `Anrufen geht erst, wenn du eine Stimme wählst`;
       case "es":
@@ -202356,6 +202362,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا تعرض Google أي صوت مباشر لهذا المفتاح`;
+      case "cs":
+        return `Google pro tento klíč nenabízí žádný živý hlas`;
       case "de":
         return `Google nennt für diesen Schlüssel keine Live-Stimme`;
       case "es":
@@ -202389,6 +202397,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أصوات Gemini المباشرة`;
+      case "cs":
+        return `Živé hlasy Gemini`;
       case "de":
         return `Gemini-Live-Stimmen`;
       case "es":
@@ -202457,6 +202467,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إجراءات مفتاح Gemini`;
+      case "cs":
+        return `Akce klíče Gemini`;
       case "de":
         return `Aktionen für den Gemini-Schlüssel`;
       case "es":
@@ -202808,6 +202820,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يتنقل بين البطاقات ويجيب عنها؛ وتبقى الأزرار التي تنتظر نقرتك بحاجة إلى نقرة`;
+      case "cs":
+        return `Prochází karty a odpovídá na ně; tlačítka čekající na vaše kliknutí dál potřebují kliknutí`;
       case "de":
         return `Geht durch Karten und beantwortet sie; Schaltflächen, die auf deinen Klick warten, brauchen weiter einen Klick`;
       case "es":
@@ -202841,6 +202855,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يتنقل بين البطاقات ويجيب عنها ويؤكد بالصوت الأزرار التي تنتظر نقرتك`;
+      case "cs":
+        return `Prochází karty, odpovídá na ně a hlasem potvrzuje tlačítka čekající na vaše kliknutí`;
       case "de":
         return `Geht durch Karten, beantwortet sie und bestätigt per Stimme Schaltflächen, die auf deinen Klick warten`;
       case "es":
@@ -202874,6 +202890,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يتحدث فقط؛ ونائب القبطان هو من ينفّذ الخطوات`;
+      case "cs":
+        return `Jen mluví; kroky dělá váš první důstojník`;
       case "de":
         return `Spricht nur; die Schritte macht dein erster Offizier`;
       case "es":
@@ -202908,6 +202926,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يحتاج إلى تسجيل الدخول إلى Amazon Bedrock بملف تعريف AWS في ${regions}`;
+      case "cs":
+        return `Potřebuje přihlášení k Amazon Bedrock s profilem AWS v oblasti ${regions}`;
       case "de":
         return `Braucht eine Amazon-Bedrock-Anmeldung mit einem AWS-Profil in ${regions}`;
       case "es":
@@ -202941,6 +202961,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يحتاج إلى مفتاح API لـ Gemini محفوظ في الأسرار للصوت المباشر`;
+      case "cs":
+        return `Potřebuje klíč API pro Gemini uložený v Tajných údajích pro živý hlas`;
       case "de":
         return `Braucht einen Gemini-API-Schlüssel, unter Geheimnisse für Live-Sprache aufbewahrt`;
       case "es":
@@ -202974,6 +202996,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يحتاج إلى تسجيل الدخول باشتراك Grok`;
+      case "cs":
+        return `Potřebuje přihlášení k předplatnému Grok`;
       case "de":
         return `Braucht eine Anmeldung mit einem Grok-Abo`;
       case "es":
@@ -203008,6 +203032,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يحتاج إلى مفتاح API لـ OpenAI محفوظ كاتصال بـ ${address}`;
+      case "cs":
+        return `Potřebuje klíč API pro OpenAI uložený jako připojení k adrese ${address}`;
       case "de":
         return `Braucht einen OpenAI-API-Schlüssel, gespeichert als Verbindung zu ${address}`;
       case "es":
@@ -203041,6 +203067,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يحتاج إلى تسجيل الدخول إلى OpenRouter`;
+      case "cs":
+        return `Potřebuje přihlášení k OpenRouter`;
       case "de":
         return `Braucht eine OpenRouter-Anmeldung`;
       case "es":
@@ -203075,6 +203103,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لم يُختر ${model}. حاول مرة أخرى.`;
+      case "cs":
+        return `Model ${model} se nepodařilo vybrat. Zkuste to znovu.`;
       case "de":
         return `${model} wurde nicht gewählt. Versuch es noch einmal.`;
       case "es":
@@ -203108,6 +203138,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `اختيارك · لم يعد تسجيل دخوله أو مفتاحه موجودًا`;
+      case "cs":
+        return `Vaše volba · přihlášení nebo klíč už není k dispozici`;
       case "de":
         return `Deine Wahl · ihre Anmeldung oder ihr Schlüssel ist weg`;
       case "es":
@@ -203141,6 +203173,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تحاسب Amazon حسابك في AWS`;
+      case "cs":
+        return `Amazon účtuje na váš účet AWS`;
       case "de":
         return `Amazon berechnet es deinem AWS-Konto`;
       case "es":
@@ -203174,6 +203208,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تحاسب Google حساب مفتاح Gemini`;
+      case "cs":
+        return `Google účtuje na účet vašeho klíče Gemini`;
       case "de":
         return `Google berechnet es dem Konto deines Gemini-Schlüssels`;
       case "es":
@@ -203207,6 +203243,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يستهلك رصيد اشتراكك في Grok`;
+      case "cs":
+        return `čerpá limit vašeho předplatného Grok`;
       case "de":
         return `verbraucht das Kontingent deines Grok-Abos`;
       case "es":
@@ -203240,6 +203278,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تحاسب OpenAI حساب مفتاحك`;
+      case "cs":
+        return `OpenAI účtuje na účet vašeho klíče`;
       case "de":
         return `OpenAI berechnet es dem Konto deines Schlüssels`;
       case "es":
@@ -203273,6 +203313,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يستهلك رصيدك في OpenRouter`;
+      case "cs":
+        return `čerpá váš zůstatek v OpenRouter`;
       case "de":
         return `verbraucht dein OpenRouter-Guthaben`;
       case "es":
@@ -203449,6 +203491,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `غير متصل`;
+      case "cs":
+        return `nepřipojeno`;
       case "de":
         return `nicht verbunden`;
       case "es":
@@ -203482,6 +203526,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `جاهز`;
+      case "cs":
+        return `připraveno`;
       case "de":
         return `bereit`;
       case "es":
@@ -203552,6 +203598,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `${model} عبر ${provider}`;
+      case "cs":
+        return `${model} přes ${provider}`;
       case "de":
         return `${model} über ${provider}`;
       case "es":
@@ -203657,6 +203705,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `${model} · لم يعد تسجيل دخوله أو مفتاحه موجودًا`;
+      case "cs":
+        return `${model} · přihlášení nebo klíč už není k dispozici`;
       case "de":
         return `${model} · seine Anmeldung oder sein Schlüssel ist weg`;
       case "es":
@@ -203690,6 +203740,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `ربط Amazon Bedrock`;
+      case "cs":
+        return `Připojit Amazon Bedrock`;
       case "de":
         return `Amazon Bedrock verbinden`;
       case "es":
@@ -203723,6 +203775,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تسجيل الدخول إلى Grok`;
+      case "cs":
+        return `Přihlásit se ke Groku`;
       case "de":
         return `Bei Grok anmelden`;
       case "es":
@@ -203756,6 +203810,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إضافة مفتاح OpenAI`;
+      case "cs":
+        return `Přidat klíč OpenAI`;
       case "de":
         return `OpenAI-Schlüssel hinzufügen`;
       case "es":
@@ -203789,6 +203845,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `ربط OpenRouter`;
+      case "cs":
+        return `Připojit OpenRouter`;
       case "de":
         return `OpenRouter verbinden`;
       case "es":
@@ -203927,6 +203985,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يستخدم تسجيل دخولك إلى Amazon Bedrock عنوانًا خاصًا بمؤسستك لا يتيح Nova Sonic.`;
+      case "cs":
+        return `Vaše přihlášení k Amazon Bedrock používá vlastní adresu vaší organizace, přes kterou Nova Sonic nefunguje.`;
       case "de":
         return `Deine Amazon-Bedrock-Anmeldung verwendet die eigene Adresse deiner Organisation, über die Nova Sonic nicht läuft.`;
       case "es":
@@ -203960,6 +204020,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا يشمل مفتاح API الخاص بك في Grok خدمة Grok Voice.`;
+      case "cs":
+        return `Váš klíč API pro Grok nezahrnuje Grok Voice.`;
       case "de":
         return `Dein Grok-API-Schlüssel umfasst Grok Voice nicht.`;
       case "es":
@@ -203993,6 +204055,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يستخدم تسجيل دخولك إلى Amazon Bedrock مفتاح Bedrock، ولا يقبل Nova Sonic إلا ملف تعريف AWS.`;
+      case "cs":
+        return `Vaše přihlášení k Amazon Bedrock používá klíč Bedrock, ale Nova Sonic přijímá jen profil AWS.`;
       case "de":
         return `Deine Amazon-Bedrock-Anmeldung verwendet einen Bedrock-Schlüssel, und Nova Sonic nimmt nur ein AWS-Profil.`;
       case "es":
@@ -204026,6 +204090,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا يستطيع هذا الحاسوب حفظ المفاتيح، لذا لا يمكن إضافة مفتاح Gemini هنا.`;
+      case "cs":
+        return `Tento počítač nedokáže uchovat klíč, takže sem nelze přidat žádný klíč Gemini.`;
       case "de":
         return `Dieser Computer kann keinen Schlüssel aufbewahren, deshalb lässt sich hier kein Gemini-Schlüssel hinzufügen.`;
       case "es":
@@ -204060,6 +204126,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يشير اتصالك بـ OpenAI إلى عنوان غير ${address}.`;
+      case "cs":
+        return `Vaše připojení k OpenAI vede na jinou adresu než ${address}.`;
       case "de":
         return `Deine OpenAI-Verbindung zeigt auf eine andere Adresse als ${address}.`;
       case "es":
@@ -204093,6 +204161,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يحصل اتصالك بـ OpenAI على مفتاحه من أمر، وهذه الأصوات تحتاج إلى مفتاح محفوظ.`;
+      case "cs":
+        return `Vaše připojení k OpenAI získává klíč z příkazu, ale tyto hlasy potřebují uložený klíč.`;
       case "de":
         return `Deine OpenAI-Verbindung holt ihren Schlüssel über einen Befehl, und diese Stimmen brauchen einen gespeicherten Schlüssel.`;
       case "es":
@@ -204126,6 +204196,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا يحتوي اتصالك بـ OpenAI على مفتاح.`;
+      case "cs":
+        return `Vaše připojení k OpenAI nemá klíč.`;
       case "de":
         return `Deine OpenAI-Verbindung hat keinen Schlüssel.`;
       case "es":
@@ -204159,6 +204231,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `اتصالك بـ OpenAI متوقف.`;
+      case "cs":
+        return `Vaše připojení k OpenAI je vypnuté.`;
       case "de":
         return `Deine OpenAI-Verbindung ist ausgeschaltet.`;
       case "es":
@@ -204192,6 +204266,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا يشمل اشتراكك في Codex هذه الأصوات.`;
+      case "cs":
+        return `Vaše předplatné Codex tyto hlasy nezahrnuje.`;
       case "de":
         return `Dein Codex-Abo umfasst diese Stimmen nicht.`;
       case "es":
@@ -204226,6 +204302,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تسجيل دخولك إلى ${provider} متوقف ضمن «الذكاء».`;
+      case "cs":
+        return `Vaše přihlášení k ${provider} je v Inteligenci vypnuté.`;
       case "de":
         return `Deine ${provider}-Anmeldung ist unter Intelligenz ausgeschaltet.`;
       case "es":
@@ -204259,6 +204337,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يستخدم تسجيل دخولك إلى Amazon Bedrock منطقة لا يتوفر فيها Nova Sonic.`;
+      case "cs":
+        return `Vaše přihlášení k Amazon Bedrock používá oblast, ve které se Nova Sonic nenabízí.`;
       case "de":
         return `Deine Amazon-Bedrock-Anmeldung verwendet eine Region, in der Nova Sonic nicht angeboten wird.`;
       case "es":
@@ -204293,6 +204373,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `سُجّل خروجك من ${provider}. سجّل الدخول مرة أخرى ضمن «الذكاء».`;
+      case "cs":
+        return `Vaše přihlášení k ${provider} je odhlášené. Přihlaste se znovu v Inteligenci.`;
       case "de":
         return `Deine ${provider}-Anmeldung ist abgemeldet. Melde dich unter Intelligenz erneut an.`;
       case "es":
