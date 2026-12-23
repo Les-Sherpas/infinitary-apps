@@ -33,3 +33,22 @@ FI3-566's savings stay: none of those passages reaches the first mate's every-re
 
 By the app's count (`estimateTokens`, four characters a token), the first mate's fixed context grows by about 75 tokens, and a crewmate's prompt by about 60.
 The composition guide is about 800 tokens, read only before such a card.
+
+## Served sentences removed or altered
+
+From `node scripts/served-sentences.ts`, marked.
+
+A crewmate's prompt:
+
+1. "An inline <script> (no src) may add behavior, including inf.action(id, value) for a declared action, and loads nothing." Kept: "Any body may bring its own <style>, classes, <canvas> and an inline <script> (no src), which may add behavior, including inf.action(id, value) for a declared action, and loads nothing."
+2. "A figure plays only when a press shows what one still drawing cannot hold - ..." Kept, with motion in place of a press: "A figure moves only when motion shows what one still drawing cannot hold - ..."
+3. "Motion runs on the captain's press or drag, one pass, never on arrival and never in a loop; ..." Dropped on the captain's answer free-always: "never on arrival and never in a loop" and "one pass"; it reads "Motion may start on arrival, a press or a drag, and may play once or loop; ...".
+4. "Crewmate answers, plans, decisions and notes may include demos." Kept: "Answers, plans, decisions and notes may include demos."
+
+The first mate's prompt:
+
+1. "Never author an interactive UI prototype or a multi-option UI exploration with emit_card: an ask for a prototype, a mock-up or a try is a plan with a playable preview, relayed as the plan line says." Dropped as a ban; the routing is kept for a project's own screens: "A prototype, mock-up or try of a project's own screens is a plan with a playable preview, relayed as the plan line says."
+2. "Your own cards carry static SVG figures, and you draw them." Dropped, on the captain's words; replaced by "Your cards carry anything a crewmate's can, scripts, motion, pictures and live reads included."
+3. The GUIDES line: kept, with "composition - before a card with its own script, style, canvas, picture, demo or live read;" added.
+
+An answer task's preview passage (its brief, not a prompt): "It may bring its own <style>, classes, CSS lengths and colors, and data-* hooks for its script, and restyles every element it draws." Moved: the `<style>` and classes now sit in the script line every author reads; the rest reads ", and restyles every element it draws with its own CSS lengths, colors and data-* hooks for its script."
