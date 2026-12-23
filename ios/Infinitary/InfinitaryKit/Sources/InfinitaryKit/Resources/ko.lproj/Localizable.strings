@@ -4982,6 +4982,8 @@
 "settingsAutomationClockHere" = "이 컴퓨터의 시계";
 "settingsAutomationClockThere" = "%1$@의 시계";
 "settingsAutomationComesWith" = "%1$@ 런북과 함께 제공";
+"settingsAutomationCost" = "비용";
+"settingsAutomationCostOnce" = "한 번 실행돼요. 일등항해사의 차례 한 번이에요.";
 "settingsAutomationDateAndTime" = "날짜와 시간";
 "settingsAutomationDelete" = "삭제";
 "settingsAutomationDeleteForGood" = "영구 삭제";

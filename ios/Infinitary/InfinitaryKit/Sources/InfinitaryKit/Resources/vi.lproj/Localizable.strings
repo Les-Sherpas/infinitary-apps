@@ -4982,6 +4982,8 @@
 "settingsAutomationClockHere" = "Đồng hồ của máy tính này";
 "settingsAutomationClockThere" = "Đồng hồ trên %1$@";
 "settingsAutomationComesWith" = "Đi kèm %1$@";
+"settingsAutomationCost" = "Chi phí";
+"settingsAutomationCostOnce" = "Chạy một lần, là một lượt của thuyền phó.";
 "settingsAutomationDateAndTime" = "Ngày và giờ";
 "settingsAutomationDelete" = "Xóa";
 "settingsAutomationDeleteForGood" = "Xóa vĩnh viễn";

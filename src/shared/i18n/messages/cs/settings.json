@@ -114,6 +114,29 @@
   "settingsAutomationClockHere": "Hodiny tohoto počítače",
   "settingsAutomationClockThere": "Hodiny počítače {where}",
   "settingsAutomationComesWith": "Dodává ji postup {runbook}",
+  "settingsAutomationCost": "Cena",
+  "settingsAutomationCostDay": {
+    "plural": "count",
+    "one": "Běží asi jednou denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.",
+    "few": "Běží asi {count}krát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.",
+    "many": "Běží asi {count}krát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.",
+    "other": "Běží asi {count}krát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo."
+  },
+  "settingsAutomationCostOnce": "Proběhne jednou, jako jedno kolo vašeho prvního důstojníka.",
+  "settingsAutomationCostWatch": {
+    "plural": "count",
+    "one": "Kontroluje každou minutu a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš {perHour} za hodinu.",
+    "few": "Kontroluje každé {count} minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš {perHour} za hodinu.",
+    "many": "Kontroluje každých {count} minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš {perHour} za hodinu.",
+    "other": "Kontroluje každých {count} minut a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš {perHour} za hodinu."
+  },
+  "settingsAutomationCostWeek": {
+    "plural": "count",
+    "one": "Běží asi jednou týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.",
+    "few": "Běží asi {count}krát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.",
+    "many": "Běží asi {count}krát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.",
+    "other": "Běží asi {count}krát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo."
+  },
   "settingsAutomationDateAndTime": "Datum a čas",
   "settingsAutomationDelete": "Smazat",
   "settingsAutomationDeleteForGood": "Trvale smazat",

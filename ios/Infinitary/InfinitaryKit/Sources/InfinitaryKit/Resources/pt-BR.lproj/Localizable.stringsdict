@@ -3783,6 +3783,60 @@
       <string>%1$@ · %2$ld precisam de login</string>
     </dict>
   </dict>
+  <key>settingsAutomationCostDay</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Executa cerca de uma vez por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <key>many</key>
+      <string>Executa cerca de %1$ld vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <key>other</key>
+      <string>Executa cerca de %1$ld vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWatch</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Verifica a cada minuto sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$@ por hora.</string>
+      <key>many</key>
+      <string>Verifica a cada %1$ld minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$@ por hora.</string>
+      <key>other</key>
+      <string>Verifica a cada %1$ld minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$@ por hora.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Executa cerca de uma vez por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <key>many</key>
+      <string>Executa cerca de %1$ld vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+      <key>other</key>
+      <string>Executa cerca de %1$ld vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</string>
+    </dict>
+  </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

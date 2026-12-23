@@ -4203,6 +4203,66 @@
       <string>%1$@ · %2$ld potřebuje přihlášení</string>
     </dict>
   </dict>
+  <key>settingsAutomationCostDay</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Běží asi jednou denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <key>few</key>
+      <string>Běží asi %1$ldkrát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <key>many</key>
+      <string>Běží asi %1$ldkrát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <key>other</key>
+      <string>Běží asi %1$ldkrát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWatch</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Kontroluje každou minutu a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$@ za hodinu.</string>
+      <key>few</key>
+      <string>Kontroluje každé %1$ld minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$@ za hodinu.</string>
+      <key>many</key>
+      <string>Kontroluje každých %1$ld minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$@ za hodinu.</string>
+      <key>other</key>
+      <string>Kontroluje každých %1$ld minut a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$@ za hodinu.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Běží asi jednou týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <key>few</key>
+      <string>Běží asi %1$ldkrát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <key>many</key>
+      <string>Běží asi %1$ldkrát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <key>other</key>
+      <string>Běží asi %1$ldkrát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+    </dict>
+  </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

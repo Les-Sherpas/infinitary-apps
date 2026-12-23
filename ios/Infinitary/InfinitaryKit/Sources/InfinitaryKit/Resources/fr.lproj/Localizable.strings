@@ -4982,6 +4982,8 @@
 "settingsAutomationClockHere" = "L’horloge de cet ordinateur";
 "settingsAutomationClockThere" = "L’horloge de %1$@";
 "settingsAutomationComesWith" = "Fournie par %1$@";
+"settingsAutomationCost" = "Coût";
+"settingsAutomationCostOnce" = "S’exécute une fois, soit un tour de votre second.";
 "settingsAutomationDateAndTime" = "Date et heure";
 "settingsAutomationDelete" = "Supprimer";
 "settingsAutomationDeleteForGood" = "Supprimer définitivement";

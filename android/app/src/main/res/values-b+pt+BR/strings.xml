@@ -6035,6 +6035,23 @@
     <string name="settingsAutomationClockHere">O relógio deste computador</string>
     <string name="settingsAutomationClockThere">O relógio de %1$s</string>
     <string name="settingsAutomationComesWith">Vem com %1$s</string>
+    <string name="settingsAutomationCost">Custo</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="one">Executa cerca de uma vez por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</item>
+        <item quantity="many">Executa cerca de %1$s vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</item>
+        <item quantity="other">Executa cerca de %1$s vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">Executa uma vez, como um turno do seu imediato.</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="one">Verifica a cada minuto sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$s por hora.</item>
+        <item quantity="many">Verifica a cada %1$s minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$s por hora.</item>
+        <item quantity="other">Verifica a cada %1$s minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo %2$s por hora.</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="one">Executa cerca de uma vez por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</item>
+        <item quantity="many">Executa cerca de %1$s vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</item>
+        <item quantity="other">Executa cerca de %1$s vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">Data e horário</string>
     <string name="settingsAutomationDelete">Excluir</string>
     <string name="settingsAutomationDeleteForGood">Excluir de vez</string>

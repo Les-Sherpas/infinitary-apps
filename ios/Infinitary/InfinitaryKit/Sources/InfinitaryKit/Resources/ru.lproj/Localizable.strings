@@ -4982,6 +4982,8 @@
 "settingsAutomationClockHere" = "Часы этого компьютера";
 "settingsAutomationClockThere" = "Часы компьютера %1$@";
 "settingsAutomationComesWith" = "Из руководства %1$@";
+"settingsAutomationCost" = "Стоимость";
+"settingsAutomationCostOnce" = "Запускается один раз — это один ход старпома.";
 "settingsAutomationDateAndTime" = "Дата и время";
 "settingsAutomationDelete" = "Удалить";
 "settingsAutomationDeleteForGood" = "Удалить насовсем";

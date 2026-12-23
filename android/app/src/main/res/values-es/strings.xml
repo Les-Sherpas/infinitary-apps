@@ -6035,6 +6035,23 @@
     <string name="settingsAutomationClockHere">El reloj de esta computadora</string>
     <string name="settingsAutomationClockThere">El reloj de %1$s</string>
     <string name="settingsAutomationComesWith">Viene con %1$s</string>
+    <string name="settingsAutomationCost">Costo</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="one">Se ejecuta una vez al día, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</item>
+        <item quantity="many">Se ejecuta unas %1$s de veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</item>
+        <item quantity="other">Se ejecuta unas %1$s veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">Se ejecuta una vez, como un turno de tu primer oficial.</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="one">Revisa cada minuto sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo %2$s por hora.</item>
+        <item quantity="many">Revisa cada %1$s de minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo %2$s por hora.</item>
+        <item quantity="other">Revisa cada %1$s minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo %2$s por hora.</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="one">Se ejecuta una vez por semana, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</item>
+        <item quantity="many">Se ejecuta unas %1$s de veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</item>
+        <item quantity="other">Se ejecuta unas %1$s veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">Fecha y hora</string>
     <string name="settingsAutomationDelete">Eliminar</string>
     <string name="settingsAutomationDeleteForGood">Eliminar para siempre</string>

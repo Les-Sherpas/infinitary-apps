@@ -6035,6 +6035,23 @@
     <string name="settingsAutomationClockHere">L’horloge de cet ordinateur</string>
     <string name="settingsAutomationClockThere">L’horloge de %1$s</string>
     <string name="settingsAutomationComesWith">Fournie par %1$s</string>
+    <string name="settingsAutomationCost">Coût</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="one">S’exécute environ une fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.</item>
+        <item quantity="many">S’exécute environ %1$s fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.</item>
+        <item quantity="other">S’exécute environ %1$s fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">S’exécute une fois, soit un tour de votre second.</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="one">Vérifie chaque minute sans entamer votre quota. Chaque changement est un tour de votre second, %2$s par heure au plus.</item>
+        <item quantity="many">Vérifie toutes les %1$s minutes sans entamer votre quota. Chaque changement est un tour de votre second, %2$s par heure au plus.</item>
+        <item quantity="other">Vérifie toutes les %1$s minutes sans entamer votre quota. Chaque changement est un tour de votre second, %2$s par heure au plus.</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="one">S’exécute environ une fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.</item>
+        <item quantity="many">S’exécute environ %1$s fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.</item>
+        <item quantity="other">S’exécute environ %1$s fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">Date et heure</string>
     <string name="settingsAutomationDelete">Supprimer</string>
     <string name="settingsAutomationDeleteForGood">Supprimer définitivement</string>

@@ -112,6 +112,26 @@
   "settingsAutomationClockHere": "El reloj de esta computadora",
   "settingsAutomationClockThere": "El reloj de {where}",
   "settingsAutomationComesWith": "Viene con {runbook}",
+  "settingsAutomationCost": "Costo",
+  "settingsAutomationCostDay": {
+    "plural": "count",
+    "one": "Se ejecuta una vez al día, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.",
+    "many": "Se ejecuta unas {count} de veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.",
+    "other": "Se ejecuta unas {count} veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado."
+  },
+  "settingsAutomationCostOnce": "Se ejecuta una vez, como un turno de tu primer oficial.",
+  "settingsAutomationCostWatch": {
+    "plural": "count",
+    "one": "Revisa cada minuto sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo {perHour} por hora.",
+    "many": "Revisa cada {count} de minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo {perHour} por hora.",
+    "other": "Revisa cada {count} minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo {perHour} por hora."
+  },
+  "settingsAutomationCostWeek": {
+    "plural": "count",
+    "one": "Se ejecuta una vez por semana, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.",
+    "many": "Se ejecuta unas {count} de veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.",
+    "other": "Se ejecuta unas {count} veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado."
+  },
   "settingsAutomationDateAndTime": "Fecha y hora",
   "settingsAutomationDelete": "Eliminar",
   "settingsAutomationDeleteForGood": "Eliminar para siempre",

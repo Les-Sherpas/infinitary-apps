@@ -4982,6 +4982,8 @@
 "settingsAutomationClockHere" = "Die Uhr dieses Computers";
 "settingsAutomationClockThere" = "Die Uhr auf %1$@";
 "settingsAutomationComesWith" = "Gehört zu %1$@";
+"settingsAutomationCost" = "Kosten";
+"settingsAutomationCostOnce" = "Läuft einmal, als ein Durchgang deines ersten Offiziers.";
 "settingsAutomationDateAndTime" = "Datum und Uhrzeit";
 "settingsAutomationDelete" = "Löschen";
 "settingsAutomationDeleteForGood" = "Endgültig löschen";

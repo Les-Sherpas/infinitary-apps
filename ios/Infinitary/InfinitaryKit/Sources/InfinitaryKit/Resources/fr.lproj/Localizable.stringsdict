@@ -3783,6 +3783,60 @@
       <string>%1$@ · %2$ld nécessitent une connexion</string>
     </dict>
   </dict>
+  <key>settingsAutomationCostDay</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>S’exécute environ une fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+      <key>many</key>
+      <string>S’exécute environ %1$ld fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+      <key>other</key>
+      <string>S’exécute environ %1$ld fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWatch</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Vérifie chaque minute sans entamer votre quota. Chaque changement est un tour de votre second, %2$@ par heure au plus.</string>
+      <key>many</key>
+      <string>Vérifie toutes les %1$ld minutes sans entamer votre quota. Chaque changement est un tour de votre second, %2$@ par heure au plus.</string>
+      <key>other</key>
+      <string>Vérifie toutes les %1$ld minutes sans entamer votre quota. Chaque changement est un tour de votre second, %2$@ par heure au plus.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>S’exécute environ une fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+      <key>many</key>
+      <string>S’exécute environ %1$ld fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+      <key>other</key>
+      <string>S’exécute environ %1$ld fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+    </dict>
+  </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

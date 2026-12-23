@@ -110,6 +110,23 @@
   "settingsAutomationClockHere": "Die Uhr dieses Computers",
   "settingsAutomationClockThere": "Die Uhr auf {where}",
   "settingsAutomationComesWith": "Gehört zu {runbook}",
+  "settingsAutomationCost": "Kosten",
+  "settingsAutomationCostDay": {
+    "plural": "count",
+    "one": "Läuft etwa einmal am Tag. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.",
+    "other": "Läuft etwa {count}-mal am Tag. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat."
+  },
+  "settingsAutomationCostOnce": "Läuft einmal, als ein Durchgang deines ersten Offiziers.",
+  "settingsAutomationCostWatch": {
+    "plural": "count",
+    "one": "Schaut jede Minute nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines ersten Offiziers, höchstens {perHour} pro Stunde.",
+    "other": "Schaut alle {count} Minuten nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines ersten Offiziers, höchstens {perHour} pro Stunde."
+  },
+  "settingsAutomationCostWeek": {
+    "plural": "count",
+    "one": "Läuft etwa einmal pro Woche. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.",
+    "other": "Läuft etwa {count}-mal pro Woche. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat."
+  },
   "settingsAutomationDateAndTime": "Datum und Uhrzeit",
   "settingsAutomationDelete": "Löschen",
   "settingsAutomationDeleteForGood": "Endgültig löschen",

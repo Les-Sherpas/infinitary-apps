@@ -3363,6 +3363,54 @@
       <string>%1$@ · %2$ld need a sign-in</string>
     </dict>
   </dict>
+  <key>settingsAutomationCostDay</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Runs about once a day. Each run is a first mate turn, even when nothing changed.</string>
+      <key>other</key>
+      <string>Runs about %1$ld times a day. Each run is a first mate turn, even when nothing changed.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWatch</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Looks every minute at no cost to your plan. Each change is one first mate turn, at most %2$@ an hour.</string>
+      <key>other</key>
+      <string>Looks every %1$ld minutes at no cost to your plan. Each change is one first mate turn, at most %2$@ an hour.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Runs about once a week. Each run is a first mate turn, even when nothing changed.</string>
+      <key>other</key>
+      <string>Runs about %1$ld times a week. Each run is a first mate turn, even when nothing changed.</string>
+    </dict>
+  </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

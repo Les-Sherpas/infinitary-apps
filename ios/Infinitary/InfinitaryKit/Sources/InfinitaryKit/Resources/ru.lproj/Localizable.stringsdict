@@ -4203,6 +4203,66 @@
       <string>%1$@ · %2$ld ждут входа</string>
     </dict>
   </dict>
+  <key>settingsAutomationCostDay</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Запускается примерно %1$ld раз в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>few</key>
+      <string>Запускается примерно %1$ld раза в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>many</key>
+      <string>Запускается примерно %1$ld раз в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>other</key>
+      <string>Запускается примерно %1$ld раза в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWatch</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Проверяет раз в %1$ld минуту, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$@ в час.</string>
+      <key>few</key>
+      <string>Проверяет раз в %1$ld минуты, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$@ в час.</string>
+      <key>many</key>
+      <string>Проверяет раз в %1$ld минут, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$@ в час.</string>
+      <key>other</key>
+      <string>Проверяет раз в %1$ld минуты, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$@ в час.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Запускается примерно %1$ld раз в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>few</key>
+      <string>Запускается примерно %1$ld раза в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>many</key>
+      <string>Запускается примерно %1$ld раз в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>other</key>
+      <string>Запускается примерно %1$ld раза в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+    </dict>
+  </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -5,7 +5,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import { useShellStore } from "../app/store";
 import { isView, waitsForUpdate } from "../devices/viewWords";
-import type { ReviewFact } from "./automationWords";
+import { ANSWER_CHANGED, type ReviewFact } from "./automationWords";
 
 /**
  * What the parts of an automation's page in Settings → Automation share
@@ -149,12 +149,6 @@ export function integrationEventLabel(
     event.label
   );
 }
-
-/**
- * Every integration's watch (docs/automation.md, "Watches") tells under one
- * event name with the same fields, so its words are kept once, not per kind.
- */
-export const ANSWER_CHANGED = "answer_changed";
 
 /** A watch's filter labels, by field: a forge's path and fields, another kind's read and input. */
 const WATCH_FILTER_LABELS: Record<string, (() => string) | undefined> = {

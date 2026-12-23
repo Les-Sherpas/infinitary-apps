@@ -5615,6 +5615,17 @@
     <string name="settingsAutomationClockHere">このコンピューターの時計</string>
     <string name="settingsAutomationClockThere">%1$s の時計</string>
     <string name="settingsAutomationComesWith">「%1$s」に付属</string>
+    <string name="settingsAutomationCost">コスト</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="other">1日に約%1$s回実行します。何も変わっていなくても、実行のたびに一等航海士の1ターンになります。</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">1回だけ実行します。一等航海士の1ターンです。</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="other">%1$s分ごとに確認し、利用枠は使いません。変化があるたびに一等航海士の1ターンになり、1時間に最大%2$s回です。</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="other">週に約%1$s回実行します。何も変わっていなくても、実行のたびに一等航海士の1ターンになります。</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">日付と時刻</string>
     <string name="settingsAutomationDelete">削除</string>
     <string name="settingsAutomationDeleteForGood">完全に削除</string>
