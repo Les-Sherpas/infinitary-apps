@@ -44,9 +44,7 @@ function revisionLineSaid(previous: Version, next: Version): Said {
   if (text) items.push(saidPart("cardRevisionLineText"));
   items.push(...named.slice(0, NAMED_AREAS));
   if (named.length > NAMED_AREAS)
-    items.push(
-      saidPart("cardRevisionLineMoreSections", { count: named.length - NAMED_AREAS }),
-    );
+    items.push(saidPart("cardRevisionLineMoreSections", { count: named.length - NAMED_AREAS }));
   if (places.some((place) => place.kind === "buttons"))
     items.push(saidPart("cardRevisionLineChoices"));
   const [first = saidPart("cardRevisionLineCard"), ...rest] = items;

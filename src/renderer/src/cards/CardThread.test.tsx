@@ -188,7 +188,9 @@ describe("a revision's line after a language change", () => {
     const row = renderToStaticMarkup(<MessageList messages={[revised]} />);
     expect(row).toContain("Titel und Auswahl geändert");
     expect(row).not.toContain("Changed the title");
-    const cue = renderToStaticMarkup(<LatestLine cardId="c" messages={[revised]} onOpen={() => {}} />);
+    const cue = renderToStaticMarkup(
+      <LatestLine cardId="c" messages={[revised]} onOpen={() => {}} />,
+    );
     expect(cue).toContain(">Titel und Auswahl geändert<");
   });
 

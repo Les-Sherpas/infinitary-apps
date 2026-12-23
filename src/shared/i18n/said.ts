@@ -76,7 +76,10 @@ type BareMessage = { [N in MessageName]: InputOf<N> extends undefined ? N : neve
 export function saidList(
   items: readonly [BareMessage | SaidPart, ...(BareMessage | SaidPart)[]],
 ): SaidPart {
-  return { m: SAID_LIST, a: numbered(items.map((item) => (typeof item === "string" ? { m: item } : item))) };
+  return {
+    m: SAID_LIST,
+    a: numbered(items.map((item) => (typeof item === "string" ? { m: item } : item))),
+  };
 }
 
 /** Each part's name under its place, and what it fills under its place and its blank's name. */

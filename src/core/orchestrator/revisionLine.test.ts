@@ -63,9 +63,9 @@ describe("revisionLine", () => {
 
   it("names a decision's new title and keeps the clause off", () => {
     const body = review("The export skips empty rows.", "Reviewed at 3d60118.");
-    expect(
-      savedEnglish(card(body), card(body, { title: "Review of the export fix: ready" })),
-    ).toBe("Changed the title");
+    expect(savedEnglish(card(body), card(body, { title: "Review of the export fix: ready" }))).toBe(
+      "Changed the title",
+    );
   });
 
   it("never says a note's question is unchanged: a note asks none", () => {

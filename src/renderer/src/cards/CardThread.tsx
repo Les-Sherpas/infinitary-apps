@@ -15,8 +15,8 @@ import {
 } from "@shared/composer";
 import { endedLineWords } from "@shared/endedCard";
 import { formatTime } from "@shared/i18n/format";
-import { wordedLine } from "@shared/i18n/said";
 import * as m from "@shared/i18n/messages.generated";
+import { wordedLine } from "@shared/i18n/said";
 import { hasNotTypingKeys } from "@shared/keyboard";
 import { questionSendKeyLabel } from "@shared/questionSend";
 import { CAPTAIN_COMMAND, THROUGH_THE_VOICE } from "@shared/through";
