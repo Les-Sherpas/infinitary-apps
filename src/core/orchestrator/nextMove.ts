@@ -5,7 +5,7 @@ import { assignedToFirstmate } from "@shared/routingPolicy";
 import type { CrewStop } from "@shared/tasks";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
-import { blockerCleared, liveGates, taskHolds } from "../tasks/taskHolds";
+import { blockerCleared } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { keyOrId } from "../tasks/taskWriter";
 import { escapeCardText } from "./cardText";

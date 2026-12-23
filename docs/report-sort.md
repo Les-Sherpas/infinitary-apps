@@ -549,7 +549,7 @@ A state answers it, never a turn ending: the card comes down at the next pass on
 ### Who owns a wait
 
 INF-15889's plan, part owner-first, on the captain's words that the first mate resolves such gaps itself rather than letting a meaningless decision reach them: a question reaches the captain only when the captain owns the wait.
-One reader names each task's owner (`WaitOwners.ownerOf` in `src/core/orchestrator/waitOwner.ts`), and the next-move check, the idle ladder's third rung and the repeats of the waits on the first mate's go read it; the close refusals read a captain gate's owner through its `gateOwner` (`gateOwnerWords`), while their quota-reset and check-back words keep their own reading, and the start refusals read its chain end (`chainHead`).
+One reader names each task's owner (`WaitOwners.ownerOf` in `src/core/orchestrator/waitOwner.ts`), and the next-move check, the idle ladder's third rung and the repeats of the waits on the first mate's go read it; the close refusals count a captain gate as the captain's only while its card holds their turn, as `gateOwner` does (`gateOwnerWords`), while their other gates keep the shared hold reading (`taskHolds`), and the start refusals read its chain end (`chainHead`).
 Each owner is read in this order:
 
 1. The captain: they stopped it or a parent above it, a card of it asks them, a first mate question names it, they put it off, a marked saved answer waits, or their hands hold its browser.
@@ -567,7 +567,7 @@ Each owner is read in this order:
 
 No owner means nothing will move it until the first mate gives it a move, so the first mate is asked first and the captain only after its silence.
 The waits on the first mate's go have wakes of their own (`carryWaitsOn` in `startWakes.ts`: `nothing-merged`, `tag-projects` and `plan-parts-wait`), and each comes again every `IDLE_IGNORED_MS` while the reader still names the first mate's go and nothing about the task waits on the first mate's lane (`firstmateRepeat`), never as a card; once a card asks the captain, or every plan it waits on was saved for later, it is told no more.
-The first mate's start of a waiter behind a chain is refused naming the chain's end and its state, so the start goes to that task (`HostOps.startRefusal`, `HostOps.backlogStartRefusal`).
+The first mate's start of a waiter behind a chain is refused naming the chain's end and its state, so the start goes to that task (`HostOps.startRefusal`).
 
 ### A crew filing nobody judged
 

@@ -4,6 +4,7 @@ import { assignedToFirstmate } from "@shared/routingPolicy";
 import { FIRSTMATE_RECIPIENT, type InboxStore } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskGraph } from "../tasks/taskGraph";
+import { gateFacts, liveGate, liveGates } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import type { IdleLadderHost } from "./idleLadder";
 import { lastPartCardId } from "./lastPartCard";
@@ -86,10 +87,13 @@ export function gateOwner(
   record: Pick<TaskRecord, "gate" | "status" | "delivery">,
   kept: (cardId: string) => boolean,
 ): "captain" | "timer" | "job" | undefined {
-  const gate = record.gate;
+  // Only open work's start sweep spends a quota reset, so on started work
+  // that gate is no live hold (`liveGate`).
+  const gate = liveGate(record);
   if (!gate) return undefined;
-  if (gate.kind === "captain") return !gate.ref || kept(gate.ref) ? "captain" : undefined;
-  if (gate.kind === "quota-reset") return record.status === "open" ? "timer" : undefined;
+  const { decision, allowance } = gateFacts(gate);
+  if (decision) return !decision.ref || kept(decision.ref) ? "captain" : undefined;
+  if (allowance) return "timer";
   const back = record.delivery?.checkBack;
   return back && back.until === gate.until ? "job" : "timer";
 }
@@ -269,13 +273,10 @@ export class WaitOwners {
    * for it, so the work is held as a card of its own would hold it.
    */
   private namedByQuestion(record: TaskRecord, pass: OwnerPass): boolean {
-    return questionsNaming(record.id, this.host.tasks).some(
-      (asking) =>
-        asking.status === "open" &&
-        asking.gate?.kind === "captain" &&
-        asking.gate.ref !== undefined &&
-        this.captainCardIds(pass).has(asking.gate.ref),
-    );
+    return questionsNaming(record.id, this.host.tasks).some((asking) => {
+      const ref = liveGates(asking).decision?.ref;
+      return asking.status === "open" && ref !== undefined && this.captainCardIds(pass).has(ref);
+    });
   }
 
   private captainCardIds(pass: OwnerPass): Set<string> {
