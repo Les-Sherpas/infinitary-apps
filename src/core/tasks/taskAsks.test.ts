@@ -104,7 +104,7 @@ afterEach(() => {
 describe("Your asks' read (tasks.asks)", () => {
   // Plan: "each followed captain message whose own work holds a task the
   // board lists (askCoverage, the open work list's rule, tied tasks left out)".
-  it("lists followed messages whose own work the board lists, newest first, tied work and taken-back messages left out", () => {
+  it("lists followed messages whose own work the board lists, newest first, tied work and taken-back messages left out", async () => {
     const h = open();
     h.work("t-dark", "Add a dark theme");
     h.message("a-dark", "Add a dark theme to settings", "t-dark");
@@ -135,7 +135,7 @@ describe("Your asks' read (tasks.asks)", () => {
     h.work("t-both", "Write the release note");
     h.tasks.capture.attachAsk("a-new", "t-both", "tool:spawn_crewmate", true);
 
-    const answer = h.read();
+    const answer = await h.read();
 
     expect(answer.asks.map((ask) => ask.id)).toEqual(["a-new", "a-pick", "a-dark"]);
     expect(answer.asks[0]?.taskIds.sort()).toEqual(["t-both", "t-new"]);
@@ -148,14 +148,14 @@ describe("Your asks' read (tasks.asks)", () => {
   });
 
   // Plan: "Each ask carries its sent time, its words cut at 280 characters".
-  it("cuts a message's words at 280 characters and says so", () => {
+  it("cuts a message's words at 280 characters and says so", async () => {
     const h = open();
     const words = `Please ${"tidy the settings page ".repeat(20)}`.trim();
     expect(words.length).toBeGreaterThan(400);
     h.work("t-long", "Tidy settings");
     h.message("a-long", words, "t-long");
 
-    const [ask] = h.read().asks;
+    const [ask] = (await h.read()).asks;
 
     expect(ask?.cut).toBe(true);
     expect(ask?.words.length).toBeLessThanOrEqual(280);
@@ -163,14 +163,14 @@ describe("Your asks' read (tasks.asks)", () => {
   });
 
   // Plan: "The read carries at most the 200 newest asks."
-  it("carries the 200 newest of 205 qualifying messages", () => {
+  it("carries the 200 newest of 205 qualifying messages", async () => {
     const h = open();
     for (let i = 0; i < 205; i += 1) {
       h.work(`t-${i}`, `Work ${i}`);
       h.message(`a-${i}`, `Ask ${i}`, `t-${i}`);
     }
 
-    const answer = h.read();
+    const answer = await h.read();
 
     expect(answer.asks).toHaveLength(200);
     expect(answer.asks[0]?.id).toBe("a-204");
@@ -179,7 +179,7 @@ describe("Your asks' read (tasks.asks)", () => {
 
   // The captain's keep answer on the plan: "Until seven days after its work
   // is closed and in effect".
-  it("keeps a message until seven days after its merged work is closed and in the home's build", () => {
+  it("keeps a message until seven days after its merged work is closed and in the home's build", async () => {
     const h = open();
     h.clock.t = NOW - 9 * DAY;
     h.work("t-live", "Shipped last week");
@@ -197,7 +197,7 @@ describe("Your asks' read (tasks.asks)", () => {
     h.facts.set("t-recent", { kind: "build", holds: true, version: "0.8.21", lacking: [] });
     h.clock.t = NOW;
 
-    const answer = h.read();
+    const answer = await h.read();
 
     expect(answer.asks.map((ask) => ask.id)).toEqual(["a-recent", "a-wait"]);
     // The board no longer lists the waiting merge: its row rides the answer.
@@ -218,7 +218,7 @@ describe("Your asks' read (tasks.asks)", () => {
 
   // Same answer: the seven days count from when the change took effect, which
   // for a merge the home ran late is after its close.
-  it("counts a merge's seven days from when its change took effect, not from its close", () => {
+  it("counts a merge's seven days from when its change took effect, not from its close", async () => {
     const h = open();
     h.clock.t = NOW - 9 * DAY;
     h.work("t-late", "Took effect three days ago");
@@ -234,6 +234,6 @@ describe("Your asks' read (tasks.asks)", () => {
     h.effects.set("t-gone", NOW - 8 * DAY);
     h.clock.t = NOW;
 
-    expect(h.read().asks.map((ask) => ask.id)).toEqual(["a-late"]);
+    expect((await h.read()).asks.map((ask) => ask.id)).toEqual(["a-late"]);
   });
 });

@@ -60,7 +60,7 @@ export function startHomeAsks(options: {
         }),
       };
     },
-    changed: () => board.refresh(),
+    changed: () => void board.refresh(),
   });
   const board: AskBoard = new AskBoard({
     tasks: options.tasks,

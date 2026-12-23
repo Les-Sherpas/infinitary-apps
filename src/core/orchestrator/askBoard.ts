@@ -12,6 +12,7 @@ import { closedPastWeek, type TaskBoard, type TaskView } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
 import { currentReceipt } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
+import type { TaskCoverageFields } from "../storage/taskRecordTypes";
 import type { ReadFact, ReleaseFacts, ReleaseWant } from "../tasks/releaseFacts";
 import type { TaskService } from "../tasks/taskService";
 import type { AskEnding } from "./askEnding";
@@ -45,7 +46,14 @@ export type AskBoardHost = {
   moved: (seq: number) => void;
   /** Runs `run` after `ms`; answers its cancel. */
   later?: (run: () => void, ms: number) => () => void;
+  /** Waits for the next turn of the event loop; `setImmediate` unless given. */
+  turn?: () => Promise<void>;
 };
+
+/** How many followed messages one turn of a build walks. */
+export const ASK_SLICE = 20;
+
+const nextTurn = () => new Promise<void>((resolve) => setImmediate(resolve));
 
 const isMerge = (record: Pick<TaskRecord, "closedReason">) =>
   record.closedReason === "merged" || record.closedReason === "landed";
@@ -65,24 +73,29 @@ export class AskBoard {
   private seq: number;
   private last: { signature: string; value: TaskAsks; builtAt: number } | undefined;
   private trailing: (() => void) | undefined;
+  private building: Promise<TaskAsks> | undefined;
 
   constructor(private readonly host: AskBoardHost) {
     this.seq = host.now();
   }
 
-  read(): TaskAsks {
+  /**
+   * The answer: the last one inside `ASKS_BUILD_MS` of its build, otherwise
+   * a new build, which every read meanwhile shares.
+   */
+  read(): Promise<TaskAsks> {
     const last = this.last;
     if (last && this.host.now() - last.builtAt < ASKS_BUILD_MS) {
       this.catchUpLater(last.builtAt);
-      return last.value;
+      return Promise.resolve(last.value);
     }
     return this.build();
   }
 
   /** Builds the answer again now, as a release fact moving does, and announces it when it moved. */
-  refresh(): void {
+  async refresh(): Promise<void> {
     const before = this.seq;
-    this.build();
+    await this.build();
     if (this.seq !== before) this.host.moved(this.seq);
   }
 
@@ -96,11 +109,24 @@ export class AskBoard {
     const wait = Math.max(0, ASKS_BUILD_MS - (this.host.now() - builtAt));
     this.trailing = this.host.later(() => {
       this.trailing = undefined;
-      this.refresh();
+      void this.refresh();
     }, wait);
   }
 
-  private build(): TaskAsks {
+  private build(): Promise<TaskAsks> {
+    this.building ??= this.buildInTurns().finally(() => {
+      this.building = undefined;
+    });
+    return this.building;
+  }
+
+  /**
+   * Walks the followed messages newest first, `ASK_SLICE` a turn: on a long
+   * record the whole walk held the core thread 0.3 s, and over a second
+   * after a start, where the freeze line is 50 ms.
+   */
+  private async buildInTurns(): Promise<TaskAsks> {
+    const turn = this.host.turn ?? nextTurn;
     const now = this.host.now();
     const board = this.host.board();
     const listed = new Set(
@@ -116,22 +142,18 @@ export class AskBoard {
     // work closed before the board's week, until its change is in effect.
     const keepFrom = now - ASK_KEEP_MS;
     const merged = new Set(this.host.tasks.mergedSince(now - ASK_RELEASE_LOOKBACK_MS));
-    // The walk starts from the work that can keep a message, never from the
-    // whole followed history: on a long record that walk held the core
-    // thread 0.3 s a build and over 1 s after a start.
-    const reached = this.host.tasks.readProjection(() => {
-      const ids = new Set<string>();
-      for (const id of [...listed, ...merged])
-        for (const ask of this.host.tasks.capture.asksAbove(id, false)) ids.add(ask.id);
-      return ids;
-    });
-    const messages = this.host.tasks.capture
-      .followedAsksNewest()
-      .filter((message) => reached.has(message.id));
-    const ownByAsk = this.host.ending.ownWorkOf(
-      messages.map((message) => message.id),
-      (own) => listedCount(own, listed) >= ASKS_LISTED,
-    );
+    const messages = this.host.tasks.capture.followedAsksNewest();
+    const ownByAsk = new Map<string, TaskCoverageFields[]>();
+    let holding = 0;
+    for (let from = 0; from < messages.length && holding < ASKS_LISTED; from += ASK_SLICE) {
+      await turn();
+      const slice = messages.slice(from, from + ASK_SLICE).map((message) => message.id);
+      for (const [id, own] of this.host.ending.ownWorkOf(slice)) {
+        ownByAsk.set(id, own);
+        if (own.some((task) => listed.has(task.id))) holding += 1;
+      }
+    }
+    await turn();
     const ownIds = new Set([...ownByAsk.values()].flat().map((task) => task.id));
     // Only merged work needs its whole record: its receipt names the commit
     // a release fact reads, and its close when it leaves.
@@ -199,16 +221,6 @@ export class AskBoard {
     this.last = { signature, value, builtAt: now };
     return value;
   }
-}
-
-/** How many messages so far hold a listed task: the walk stops once enough do. */
-function listedCount(
-  own: ReadonlyMap<string, readonly { id: string }[]>,
-  listed: ReadonlySet<string>,
-): number {
-  let count = 0;
-  for (const tasks of own.values()) if (tasks.some((task) => listed.has(task.id))) count += 1;
-  return count;
 }
 
 /**
