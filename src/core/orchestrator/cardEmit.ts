@@ -813,10 +813,10 @@ export function buildEmittedCard(
     // The host resolved it from the author's label (docs/task-browser.md,
     // "From a card"); a revision without one takes it away.
     ...(input.attachment ? { attachment: input.attachment } : {}),
-    // A crewmate's card alone carries live reads (docs/ui-plugins.md "A
-    // card's reads"), held to this home's own lists whichever computer's
+    // Live reads (docs/ui-plugins.md "A card's reads"), the first mate's
+    // as a crewmate's, held to this home's own lists whichever computer's
     // tool checked them; a revision without them takes them away.
-    ...(context.author === "crewmate" ? liveReadsOf(input) : {}),
+    ...liveReadsOf(input),
     // The host keeps the author's declaration alone
     // (docs/card-authoring.md "The risk chart"); a revision replaces it.
     ...(input.risk ? { risk: input.risk } : {}),
@@ -862,7 +862,7 @@ export function ownCardShown(shown: string | CardMutation): string {
 }
 
 /**
- * A crewmate card's declared reads and views as this home keeps them: the
+ * A card's declared reads and views as this home keeps them: the
  * reads a custom panel may name and the views this version publishes. A
  * computer that runs work checked them with its own lists, which a newer
  * build may have widened; a name this home does not have is left out.

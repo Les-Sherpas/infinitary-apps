@@ -609,6 +609,17 @@ export const CARD_PARAMS = {
    * Top-level parameters, so a Claude crewmate reads them whole.
    */
   reads: `Optional: live app data this card's own script may read while the card is open, as a custom panel's manifest names it. inf.subscribe(read, args, onValue, onError?) answers only a read listed here, one of ${PANEL_READ_NAMES.join(", ")}. Write each value the script fills as static markup too, so a view that mounts the card without reads still shows it. Name only what the body draws. A revision passes the list again; a closed card keeps what it last drew.`,
+  /**
+   * The first mate's three (docs/live-prototype-security.md, "Who may
+   * declare"): a few words each, since its fixed context pays for every one
+   * on every request (tests/firstmate-fixed-context.test.ts); the refusals
+   * name the reads, views and folders a card may use.
+   */
+  firstmateReads:
+    "Reads its script may inf.subscribe to while open, as a panel manifest names them",
+  firstmateSql: "Published views its script may query through the sql read while open",
+  firstmateFiles:
+    "Files to save, by absolute path in the evidence folder of a task in task_id or related, as body pictures",
   sql: `Optional: views of the app's record this card's script may query, from ${SQL_VIEWS.join(", ")}, through inf.subscribe("sql", { sql, params }, onValue). Passed again on each revision, as reads.`,
 } as const;
 
