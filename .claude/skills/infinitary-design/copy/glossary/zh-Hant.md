@@ -132,6 +132,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | hold (on a task) | 暫緩 | 暫緩結束 for a hold ending. |
 | holds an override passes (named on a task's Activity) | asking first: 先問過你; the open decisions: 未決的決定; the waits: 對其他工作的等待; the open parts: 未完成的部分; the checks: 檢查; the delivery proof: 交付證明; the saved story: 已儲存的變更說明; the heavy-run line: 繁重執行的排隊; the cost limit: 費用上限; a retired hold: 已停用的項目 | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | Hook | Kept in English, as Taiwan's developers say it, like pull request; the setting is「Hook」. |
+| hours (a computer's, for work the app sends it on its own) | 時段 | 「接應用程式自行傳給它的工作的時段」; never named by the routing's own name. |
 | How to get it (an ask for a secret) | 取得方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 中轉服務 | |
 | idle (a count under Working) | 閒置 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
@@ -267,6 +268,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | standing direction | 長期指引 | A direction meant to last; 指引 alone where the context is clear. |
 | standing reply (your words kept on a task, which pass its holds) | 有效回覆 | |
 | start | 開始 | Standard. |
+| Start now (a task's or a card's button) | 立即開始 | Quoted 「立即開始」 mid-sentence. |
 | starter | 開場句 | A sentence the person finishes. |
 | Startup disk | 啟動磁碟 | The system volume, not a user-chosen disk name. |
 | Steer (button) | 引導 | 指引 is a standing direction. |
@@ -295,6 +297,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | this computer | 這台電腦 | Counter 台. Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | 這支手機; 這台 iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | 討論串 | Taiwan's forum word for a thread. |
+| time zone | 時區 | As Settings → Automation names it. |
 | token (a collector's) | 權杖 | What a headers command prints for the collector. |
 | token (a custom API's token command) | 權杖 | Microsoft Taiwan's word, only on that form; model sizes stay "token" as on the usage line. |
 | token (a Discord bot's) | 權杖 | 機器人權杖, matching the custom API's 權杖; Discord's Reset Token button stays English. |

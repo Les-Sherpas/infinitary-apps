@@ -357,6 +357,7 @@ export function startHomeCrew({
       models: decisions,
       directions: (repo) => knowledge.directions.applying(repo).map((row) => row.text),
       computers: () => automaticPlacement.hoursComputers(),
+      hoursOf: (computerId) => automaticPlacement.hoursOf(computerId),
     },
     // A program's script runs in a process of its own; its ask() is one typed read.
     ...(host.programProcess ? { programProcess: host.programProcess } : {}),

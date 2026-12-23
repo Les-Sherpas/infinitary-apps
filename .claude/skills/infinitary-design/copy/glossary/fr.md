@@ -133,6 +133,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | hold (on a task) | retenue | "elle est retenue", "à la fin de sa retenue"; as in "la retient" for a merge. |
 | holds an override passes (named on a task's Activity) | asking first: la demande préalable; the open decisions: les décisions ouvertes; the waits: les attentes; the open parts: les parties ouvertes; the checks: les vérifications; the delivery proof: la preuve de livraison; the saved story: le récit enregistré; the heavy-run line: la file des exécutions lourdes; the cost limit: le plafond de coût; a retired hold: une retenue qui n’existe plus | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooks", as Claude Code's French docs keep it; the setting is « Hooks ». |
+| hours (a computer's, for work the app sends it on its own) | horaires | « les horaires où il prend le travail que l’app lui envoie d’elle-même »; one set of hours is a « plage horaire ». |
 | How to get it (an ask for a secret) | Comment l’obtenir | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | au repos | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
@@ -257,6 +258,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | squash (the host's merge method) | squash | Kept as GitHub's method name. |
 | standing reply (your words kept on a task, which pass its holds) | réponse permanente | Feminine. |
 | start | démarrer | "Démarrée", "Démarrer un nouveau projet". |
+| Start now (a task's or a card's button) | Démarrer maintenant |  |
 | starter | amorce | A sentence start the person finishes ("appuyez sur une amorce"). |
 | Startup disk | Disque de démarrage | The system volume, not a user-chosen disk name. |
 | Steer (button) | Orienter |  |
@@ -281,6 +283,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | this computer | cet ordinateur | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Ce téléphone; Cet iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | fil | |
+| time zone | fuseau horaire | As Settings → Automation names it. |
 | token (a custom API's sign-in token) | jeton | "Commande de jeton"; the same word as billable model tokens. |
 | token (a Discord bot's) | jeton | « le jeton du bot », the person copies it with Discord's Reset Token button, which stays English. |
 | token, OAuth, credential (never said) | connexion, clé | "jetons" appears only for billable model tokens, as English "tokens" does. |

@@ -128,6 +128,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | hold (on a task) | retenção | "está retida", "quando a retenção acabar"; as in "a retém" for a merge. |
 | holds an override passes (named on a task's Activity) | asking first: a consulta prévia; the open decisions: as decisões em aberto; the waits: as esperas; the open parts: as partes em aberto; the checks: as verificações; the delivery proof: a prova de entrega; the saved story: a história salva; the heavy-run line: a fila de execuções pesadas; the cost limit: o limite de custo; a retired hold: uma retenção que não existe mais | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooks", as Claude Code's Portuguese docs keep it; the setting is “Hooks”. |
+| hours (a computer's, for work the app sends it on its own) | horário | "o horário em que aceita o trabalho que o app envia para ele por conta própria"; one set of hours is "Horário 1". |
 | How to get it (an ask for a secret) | Como obter | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | ociosa (a task), ociosas | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
@@ -249,6 +250,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | squash (the host's merge method) | squash | Kept as GitHub's method name. |
 | standing reply (your words kept on a task, which pass its holds) | resposta permanente | Feminine. |
 | start | iniciar, começar | |
+| Start now (a task's or a card's button) | Começar agora | As the card and the batches panel say it; the Now panel's board says "Iniciar agora". |
 | starter | ponto de partida | |
 | Startup disk | Disco de inicialização | The system volume, not a user-chosen disk name. |
 | Steer (button) | Orientar |  |
@@ -274,6 +276,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | this computer | este computador | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Este celular; Este iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | conversa | "conversa do cartão". |
+| time zone | fuso horário | As Settings → Automation names it. |
 | token (a Discord bot's) | token | “o token do bot”; kept because the person copies it with Discord's Reset Token button. |
 | token, credential (avoided) | login, chave | "tokens" stays only where it means billed model text. |
 | top bar | barra superior | |

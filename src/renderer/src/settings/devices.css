@@ -729,6 +729,13 @@ select.fm-runs-on {
 
 /* Inset to the name's left edge: the dot's width and the head's gap. */
 .fm-devices-facts,
+/* A computer's hours sit under its abilities, the change button at the row's end like their switches. */
+.fm-devices-work-hours {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
 .fm-devices-notices {
   margin-inline-start: calc(7px + var(--space-3));
   min-width: 0;

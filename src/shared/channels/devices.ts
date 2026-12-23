@@ -90,6 +90,7 @@ import {
   tailscaleStatusSchema,
 } from "../tailscale";
 import { windowAnswerSchema, windowAskSchema } from "../windowAsks";
+import { workHoursSchema } from "../workHours";
 import { workSetupReportSchema } from "../workSetup";
 import { type ChannelDeclaration, okSchema } from "./common";
 
@@ -373,6 +374,17 @@ export const deviceChannels = {
     reach: "views",
     request: z.tuple([z.string().min(1).max(64).nullable(), z.boolean(), z.boolean().optional()]),
     response: schedulerAnswerSchema,
+  },
+  // The hours a computer takes work the app places on its own, or the first
+  // mate's own computer's as "this"; null is any time (docs/devices.md,
+  // "Work hours"). Refused with words for an id that runs no work or a zone
+  // this computer does not know.
+  "inf:devices:set-hours": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64), workHoursSchema.nullable()]),
+    response: okSchema,
   },
   // This computer's own name and the one chosen for it, which its row in
   // Settings -> Devices renames (docs/devices.md, "A name the person chooses").

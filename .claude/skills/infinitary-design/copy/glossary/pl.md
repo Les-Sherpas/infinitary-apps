@@ -145,6 +145,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | hold (on a task) | blokować, blokada | "gdy tylko nic nie będzie go blokować". |
 | holds an override passes (named on a task's Activity) | asking first: pytanie na początku; the open decisions: otwarte decyzje; the waits: oczekiwanie na inną pracę; the open parts: otwarte części; the checks: kontrole; the delivery proof: potwierdzenie dostarczenia; the saved story: zapisany opis zmiany; the heavy-run line: kolejka ciężkich uruchomień; the cost limit: limit kosztów; a retired hold: blokada, której już nie ma | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooki", the word Polish developers use; the setting is „Hooki”. |
+| hours (a computer's, for work the app sends it on its own) | godziny | "godziny, w których przyjmuje pracę, którą aplikacja sama mu wysyła"; never named by the routing's own name. |
 | How to get it (an ask for a secret) | Jak go zdobyć | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (where an allowance reader reads from) | hub | |
 | idle (a task or crewmate count) | bezczynne | Agrees with "zadanie"; "bezczynny" for a crewmate. |
@@ -278,6 +279,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | squash (the host's merge method) | squash | Kept as GitHub's method name. |
 | standing reply (your words kept on a task, which pass its holds) | stała odpowiedź | |
 | start | uruchomić | |
+| Start now (a task's or a card's button) | Uruchom teraz |  |
 | starter | podpowiedź | A button that begins a sentence in the message box. |
 | Startup disk | Dysk startowy | The system volume, not a user-chosen disk name. |
 | Steer (button) | Pokieruj | |
@@ -307,6 +309,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | this computer | ten komputer | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Ten telefon; Ten iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | wątek | Kept apart from "gałąź", a branch. |
+| time zone | strefa czasowa | As Settings → Automation names it; "w strefie {zone}" for times in a zone. |
 | token (a Discord bot's) | token | „token bota”; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | token | Only in the custom API form; "tokeny" also for counted model tokens. |
 | turn (a first mate's or crewmate's) | tura | "Krok" stays for a step. |

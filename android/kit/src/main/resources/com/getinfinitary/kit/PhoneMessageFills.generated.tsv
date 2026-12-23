@@ -2361,6 +2361,8 @@ feedTagCheckFinishedMissed	count,missed,project	count
 feedUndelivered	why	
 feedUnsafeDataReaderReported		
 feedUpdated	text	
+feedWorkHoursCleared	computer,who	
+feedWorkHoursSet	computer,who	
 feedWriteNotSentOnWords	call,place,why,words	
 feedWriteSentOnWords	call,place,status,words	
 feedWriteUnknownOnWords	call,place,words	
@@ -4418,6 +4420,7 @@ placeHoursMovedPlain	from,to
 placeHoursPaused	computer,direction	
 placeHoursPausedPlain	computer	
 placeHoursResumed	computer	
+placeHoursWait	computer,time	
 placeModelWait		
 placeNamedModelWait	model	
 placeOn	computer	
@@ -4444,6 +4447,10 @@ placeThisComputer
 placeUncomparedWait		
 placeUseOnNoneHere		
 placeUseOnWait	project	
+placeWorkHoursMoveAsked	from,to	
+placeWorkHoursMoved	from,to	
+placeWorkHoursPaused	computer	
+placeWorkHoursResumed	computer	
 planNeedEvent	event	
 planNeedPartApproved	part	
 planNeedPartDone	part	
@@ -6559,6 +6566,26 @@ settingsDevicesWhileItWorks
 settingsDevicesWindowsFirewallWay		
 settingsDevicesWorkAppPlace	device	
 settingsDevicesWorkBackgroundOff	device	
+settingsDevicesWorkHoursAdd		
+settingsDevicesWorkHoursAllDay	days	
+settingsDevicesWorkHoursAny		
+settingsDevicesWorkHoursAnyTime		
+settingsDevicesWorkHoursAsk	device	
+settingsDevicesWorkHoursChange		
+settingsDevicesWorkHoursChangeNamed	device	
+settingsDevicesWorkHoursDays	number	
+settingsDevicesWorkHoursEveryDay		
+settingsDevicesWorkHoursFrom		
+settingsDevicesWorkHoursNoDays		
+settingsDevicesWorkHoursOnly	hours	
+settingsDevicesWorkHoursOnlyZone	hours,zone	
+settingsDevicesWorkHoursRemove		
+settingsDevicesWorkHoursRemoveNamed	number	
+settingsDevicesWorkHoursSave		
+settingsDevicesWorkHoursSay		
+settingsDevicesWorkHoursTo		
+settingsDevicesWorkHoursWindow	days,from,to	
+settingsDevicesWorkHoursZone	zone	
 settingsDevicesWorkJoinFailed		
 settingsDevicesWorkNewerWork	device	
 settingsDevicesWorkNoBackground	device	

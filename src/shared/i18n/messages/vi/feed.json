@@ -195,6 +195,8 @@
   "feedUndelivered": "Không gửi được tin nhắn: {why}",
   "feedUnsafeDataReaderReported": "Trình đọc dữ liệu không tin cậy đã báo cáo; nội dung nằm trong hồ sơ của nó.",
   "feedUpdated": "Đã cập nhật: {text}",
+  "feedWorkHoursCleared": "{who}{computer} lại nhận công việc ứng dụng tự gửi cho nó vào bất kỳ lúc nào",
+  "feedWorkHoursSet": "{who}đã đặt khung giờ {computer} nhận công việc ứng dụng tự gửi cho nó",
   "feedWriteNotSentOnWords": "Không gửi {call} tới {place} theo lời bạn “{words}”: {why}",
   "feedWriteSentOnWords": "Đã gửi {call} tới {place} một lần không cần thẻ, theo lời bạn “{words}”: phản hồi là {status}.",
   "feedWriteUnknownOnWords": "Đã gửi {call} tới {place} một lần không cần thẻ, theo lời bạn “{words}”; không rõ kết quả ra sao và lệnh này sẽ không bao giờ được gửi lại.",

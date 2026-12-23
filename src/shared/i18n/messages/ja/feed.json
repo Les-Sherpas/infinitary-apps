@@ -195,6 +195,8 @@
   "feedUndelivered": "メッセージ未送達：{why}",
   "feedUnsafeDataReaderReported": "安全でないデータの読み手が報告しました。その内容は記録にあります。",
   "feedUpdated": "更新：{text}",
+  "feedWorkHoursCleared": "{who}{computer} はアプリが自ら送る作業を再びいつでも引き受けます",
+  "feedWorkHoursSet": "{who}アプリが自ら送る作業を {computer} が引き受ける時間帯を設定",
   "feedWriteNotSentOnWords": "あなたの言葉「{words}」に基づく {call} は {place} に送信しませんでした：{why}",
   "feedWriteSentOnWords": "あなたの言葉「{words}」に基づき、カードなしで {call} を {place} に1回送信しました。応答は {status} です。",
   "feedWriteUnknownOnWords": "あなたの言葉「{words}」に基づき、カードなしで {call} を {place} に1回送信しました。結果は不明で、再送信されることはありません。",

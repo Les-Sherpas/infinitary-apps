@@ -135,6 +135,34 @@ It reads "Stays awake while it works" by default while plugged in, "Sleeps as us
 The device view carries it as `awake` (`awakeLineSchema`, `src/shared/awake.ts`), and this computer's row reads it from `inf:devices:own-name`; an older view never receives it, and a computer that runs work shows none until it answers the awake order.
 The phone apps show no list of computers, so they show no line.
 
+### Work hours
+
+Each computer that runs work, the first mate's own included, can hold hours for the work the app places on its own (Automatic, `docs/helper.md`, "Which computer a new task starts on").
+The app checks them itself, so they hold whichever decision model answers and whether or not the computer question runs.
+- **Their shape.**
+  One to fourteen windows, each on one to seven weekdays from one time of day to another (`workHoursSchema`, `src/shared/workHours.ts`), read in the IANA time zone saved with them.
+  A window whose end is before its start runs past midnight and counts as the weekday it starts on; the same start and end is that whole day.
+  No hours means any time, and a computer with none reads exactly as before hours could be set.
+  A wall-clock time a daylight saving change skips never opens, and one it repeats is open both times (`hoursOpen`, `nextOpening`, `src/core/placed/workHours.ts`).
+- **Who sets them.**
+  The captain, from the row's Change hours, which opens an editor in place under Can take work: days, From and To for each set of hours, Add hours, Save hours and, once hours are set, Any time, which clears them.
+  Every part is reachable from the keyboard, and Escape or Cancel closes it unsaved.
+  The first mate sets them with its `device-hours` action, which asks first, whenever the captain says when a computer should take work; it saves no standing direction, pins no task and keeps none in a line for them.
+  Both go through `inf:devices:set-hours` with a device's id, or `"this"` for the first mate's own computer, and the hours or null, and each change leaves one Activity line naming who changed it and the computer ("Captain · set the hours Mac mini takes work the app sends it on its own").
+  A device that runs no work, an id not on the list and a zone the computer does not know are refused.
+- **Where they show.**
+  Each computer's row reads "Takes work the app sends it on its own at any time", or "only" followed by its hours in the window's language, naming the zone when it is not the window's own.
+  The device view carries them as `workHours`, and this computer's row reads its own from `inf:devices:own-name`; a view whose hello does not list `computer-work-hours` never receives them.
+  The phone apps show no list of computers that run work, so they show no line, and the hours change from any computer's Infinitary window.
+- **What they decide.**
+  Only work the app places by itself follows them: a computer the captain names for a task, its parent or its project runs it whatever its hours, and so does the captain's Start now, which starts at once on a computer inside its hours when one can take it, else on one outside them.
+  Placement refuses a computer outside its hours before the computer question (`outside-hours`), so the decision model is never offered it; when hours alone keep a task off every computer that could otherwise take it, it waits with "Waiting for the hours Mac mini takes work the app sends it, which next open at 2:00 AM." naming the first to open, and the ready sweep starts it once they do.
+  Work already on a computer whose hours end moves at its turn's end or pauses (`docs/helper.md`, "When the hours in a direction end"), and the heavy-run line's move offer leaves out a computer outside its hours (`LineWait`, `inHours`).
+- **Where they are kept.**
+  `devices/work-hours.json` holds `{ "version": 1, "devices": { "<id>": <hours> }, "own": <hours> }` beside the list, and `DevicePairing` alone writes it (`PairingHours`, `src/core/devices/pairingHours.ts`).
+  Remove takes a device's hours with it; the file crosses in a move as names do, the new home's entry's hours becoming its own and the old home's own going to the entry it keeps (`hoursHandedOver`), and a move that does not finish takes that back.
+  A file that cannot be read is never written over: every computer takes work at any time until it is moved away, and a change is refused.
+
 ## Keys
 
 Each side has an ECDSA P-256 key and a self-signed certificate that carries it (`src/core/devices/identity.ts`), and each shows its certificate in the TLS 1.3 handshake: the home as the server, the device as the client.
@@ -2028,7 +2056,7 @@ Someone at that Mac allowing Infinitary there brings it into reach too, and once
 ## The saved list
 
 `devices/devices.json` holds `{ "version": 1, "devices": [{ "id", "kind", "name", "pairedAt", "user", "onThisMac", "keyPin" }] }`.
-Beside it, in files of their own so a list an older app reads is still the list it knows: `seen.json`, when each device was last in reach; `reached.json`, where each last reached this Mac (above, "Finding the home again"); `removing.json`, the computers to remove once they are back; `removed.json`, the key pins of computers removed while out of reach that have yet to hear it (below, "Remove"); `ssh.json`, how this Mac reaches each computer it added over Remote Login (above, "Kept with the device"); `package-update-addresses.json`, verified Ubuntu update addresses by worker; `systems.json`, what each device said it is in its hello (above, "The shape"), with an Android phone kept as `ios` for an older build; `android.json`, which of those phones are Android phones (`docs/saved-data-compatibility.md`); `names.json`, the names the person chose (above, "A name the person chooses"); `pushes.json` and `push-fcm.json`, where each paired iPhone's and Android phone's cards are pushed (`docs/phone-push.md`); and `abilities.json`, each device's true kind and its Can control and Can take work switches, kept only for a device whose switches the captain ever turned (above, "What a computer can do").
+Beside it, in files of their own so a list an older app reads is still the list it knows: `seen.json`, when each device was last in reach; `reached.json`, where each last reached this Mac (above, "Finding the home again"); `removing.json`, the computers to remove once they are back; `removed.json`, the key pins of computers removed while out of reach that have yet to hear it (below, "Remove"); `ssh.json`, how this Mac reaches each computer it added over Remote Login (above, "Kept with the device"); `package-update-addresses.json`, verified Ubuntu update addresses by worker; `systems.json`, what each device said it is in its hello (above, "The shape"), with an Android phone kept as `ios` for an older build; `android.json`, which of those phones are Android phones (`docs/saved-data-compatibility.md`); `names.json`, the names the person chose (above, "A name the person chooses"); `pushes.json` and `push-fcm.json`, where each paired iPhone's and Android phone's cards are pushed (`docs/phone-push.md`); `abilities.json`, each device's true kind and its Can control and Can take work switches, kept only for a device whose switches the captain ever turned (above, "What a computer can do"); and `work-hours.json`, each computer's hours for work the app places on its own (above, "Work hours").
 A `systems.json` that cannot be read is never written over, and until it can be every device reads as a computer.
 A `pushes.json` or `push-fcm.json` that cannot be read is never written over, and until it can be no phone's cards are pushed.
 The list writes the narrower kind a device's switches leave it (`narrowedKind`): a Mac whose control is off is saved as `work`, and one whose take work alone is off as `view`, so an older app reading the list, or this one with `abilities.json` lost, never admits a controller the switches refuse.

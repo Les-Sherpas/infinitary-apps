@@ -135,6 +135,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | hold (on a task) | 保留 | 「保留が解ける」 for a hold ending. |
 | holds an override passes (named on a task's Activity) | asking first: 先に確認; the open decisions: 未決の判断; the waits: ほかの作業の待ち; the open parts: 未完了のパート; the checks: チェック; the delivery proof: 完了の証明; the saved story: 保存したストーリー; the heavy-run line: 重い実行の順番待ち; the cost limit: コスト上限; a retired hold: 廃止された項目 | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | フック | As Claude Code's Japanese docs name it; the setting is「フック」. |
+| hours (a computer's, for work the app sends it on its own) | 時間帯 | 「アプリが自ら送る作業を引き受ける時間帯」; タイムゾーン stays the time zone. |
 | How to get it (an ask for a secret) | 入手方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | ハブ | |
 | Idle (a task's state) | アイドル | 待機中 is Queued; both appear in one list. |
@@ -255,6 +256,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | squash (the host's merge method) | スカッシュ | GitHub Japanese docs' スカッシュマージ. |
 | standing reply (your words kept on a task, which pass its holds) | 有効な返信 | |
 | start | 開始 | Standard. |
+| Start now (a task's or a card's button) | 今すぐ開始 | Quoted 「今すぐ開始」 mid-sentence. |
 | starter | 書き出し | The welcome's sentence starters. |
 | Startup disk | 起動ディスク | The system volume, not a user-chosen disk name. |
 | Steer (button) | 伝える | 指示 is the Instruction kind. |

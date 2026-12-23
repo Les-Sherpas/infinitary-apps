@@ -1636,6 +1636,7 @@ The line that quotes the direction is a saved fact, worded in the reader's langu
 A quote holds a long direction's opening, up to 160 characters (`directionQuote`).
 Settings -> Devices quotes it on each computer's row, from the newest answer that named a direction: that the direction sends work there, keeps work off it, or keeps new work off it for now (`inf:computers:directions`); the line goes once that direction is revised or retired, or, for an answer read from the clock or from someone's use, once its quarter hour ends.
 A native decision model keeps the two questions, which read no time and no presence, so with it, or with the use off, the hours in a direction reach only the first mate.
+A computer's own work hours reach every start the app places, whatever the model and with the use off (`docs/devices.md`, "Work hours"): before the question, a computer outside them is refused for that reason (`outside-hours`) and never offered, an answer is kept only while the same computers are closed, and a task they alone keep off every computer waits for the first to open (`placementHoursWait`); Start now still starts it at once.
 `readsHours` is that fact: the start wakes tell the first mate to leave a direction about where or when to Automatic only while it holds (`startWakes.ts`), and while it does not, a line under the directions in its context says to apply one itself (`AUTOMATIC_READS_NO_HOURS` in `firstmateContext.ts`).
 
 Ordinary capacity waits are Activity lines, not cards or captain gates.
@@ -1889,6 +1890,10 @@ A task whose computer the captain named, on the task, its parent or its project,
 Activity says each step, quoting the direction that decided, in every catalog language, and the phone apps word the same saved fact: the move asked, the move done, the pause and the return; the return once the use is off writes no line.
 A move asked this way that does not finish wakes the first mate with `computer-move-unfinished`, which says the app asks again at the next quarter hour.
 A move ignores the destination's room, as a captain's move does.
+
+A computer's own work hours (`docs/devices.md`, "Work hours") decide the same steps with no question and whichever decision model answers, `readsHours` or not (`HoursEnd.byHours`).
+Every task the app placed on a computer outside its hours is looked at on each sweep, watched or not, unless the captain named, kept or moved it: it moves at a safe pause to the first other computer inside its hours whose rehearsal takes it, or pauses where it is, and comes back once its computer's hours open again.
+A task its computer's hours keep off is never asked about, and Activity says "Moves from Mac mini to MacBook Pro at its turn's end: the hours Mac mini takes work the app sends it have ended.", "Paused on Mac mini until a computer's hours for work the app sends it open. Messages to it wait." and "Continues on Mac mini: its hours for work the app sends it are open again." (`ComputerMove.hours.workHours`, `hours_watch.paused.workHours`).
 
 ### Moving a task off a computer that is out of reach
 

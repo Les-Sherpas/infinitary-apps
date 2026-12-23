@@ -213,6 +213,8 @@
   "feedUndelivered": "Сообщение не доставлено: {why}",
   "feedUnsafeDataReaderReported": "Читатель небезопасных данных отчитался; его слова — в его журнале.",
   "feedUpdated": "Обновлено: {text}",
+  "feedWorkHoursCleared": "{who}{computer} снова берёт в любое время работу, которую приложение само ему отправляет",
+  "feedWorkHoursSet": "{who}заданы часы, когда {computer} берёт работу, которую приложение само ему отправляет",
   "feedWriteNotSentOnWords": "Вызов {call} не отправлен в {place} по вашим словам «{words}»: {why}",
   "feedWriteSentOnWords": "Вызов {call} отправлен в {place} один раз без карточки по вашим словам «{words}»: ответ {status}.",
   "feedWriteUnknownOnWords": "Вызов {call} отправлен в {place} один раз без карточки по вашим словам «{words}»; чем это закончилось, неизвестно, и повторно он не отправляется никогда.",

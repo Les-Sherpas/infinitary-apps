@@ -90,6 +90,8 @@ export const COMPUTER_UPDATING = contractChange("computer-updating");
 /** A computer the home follows the restart of reads restarting (`computer-restarting.md`). */
 export const COMPUTER_RESTARTING = contractChange("computer-restarting");
 
+/** The hours a computer takes work the app places, on its row and the home's own names (`computer-work-hours.md`). */
+export const COMPUTER_WORK_HOURS = contractChange("computer-work-hours");
 /** A computer's line about staying awake while it works, on its row and the home's own names (`computer-awake.md`). */
 export const COMPUTER_AWAKE = contractChange("computer-awake");
 

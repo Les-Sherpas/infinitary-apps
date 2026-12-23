@@ -138,6 +138,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | hold (on a task) | zurückhalten | "sobald sie nicht mehr zurückgehalten wird" instead of a noun |
 | holds an override passes (named on a task's Activity) | asking first: das Fragen vorher; the open decisions: die offenen Entscheidungen; the waits: das Warten auf andere Arbeit; the open parts: die offenen Teile; the checks: die Überprüfungen; the delivery proof: der Nachweis der Auslieferung; the saved story: die gespeicherte Geschichte; the heavy-run line: die Warteschlange für aufwendige Läufe; the cost limit: die Kostengrenze; a retired hold: ein Halt, den es nicht mehr gibt | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | Hook | Masculine, plural "Hooks", as Claude Code's German docs keep it; the setting is „Hooks“. |
+| hours (a computer's, for work the app sends it on its own) | Zeiten | „die Zeiten, zu denen die App ihm Arbeit schickt“, „Arbeit, die die App von sich aus schickt“; never named by the routing's own name. |
 | How to get it (an ask for a secret) | So bekommst du es | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | Hub | |
 | idle (a count under Working) | im Leerlauf | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
@@ -256,6 +257,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | squash (the host's merge method) | Squash | Kept as GitHub's method name; "Squash" on the merge strip's call line. |
 | standing reply (your words kept on a task, which pass its holds) | stehende Antwort | |
 | start | starten | |
+| Start now (a task's or a card's button) | Jetzt starten | Quoted „Jetzt starten“ mid-sentence. |
 | starter | Einstieg | A button that begins a sentence in the message box. |
 | Startup disk | Startvolume | The system volume, not a user-chosen disk name. |
 | Steer (button) | Lenken |  |
@@ -284,6 +286,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | this computer | dieser Computer | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Dieses Telefon; Dieses iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | Verlauf | |
+| time zone | Zeitzone | As Settings → Automation names it. |
 | token (a Discord bot's) | Token | Neuter, „das Bot-Token“; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | Token | Neuter ("das Token"); only in the custom API form, plural "Tokens" for counted model tokens. |
 | top bar | obere Leiste | |

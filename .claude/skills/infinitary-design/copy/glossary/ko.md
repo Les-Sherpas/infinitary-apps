@@ -128,6 +128,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | hold (on a task) | 보류 | "once its hold ends" is 보류가 풀리면 |
 | holds an override passes (named on a task's Activity) | asking first: 먼저 묻기; the open decisions: 열린 결정; the waits: 다른 작업 대기; the open parts: 열린 부분; the checks: 검사; the delivery proof: 전달 증명; the saved story: 저장된 스토리; the heavy-run line: 무거운 실행 대기열; the cost limit: 비용 한도; a retired hold: 더 이상 없는 보류 | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | 훅 | As Claude Code's Korean docs name it; the setting is 훅. |
+| hours (a computer's, for work the app sends it on its own) | 시간 | "앱이 알아서 보내는 작업을 맡는 시간"; 시간대 stays the time zone. |
 | How to get it (an ask for a secret) | 받는 방법 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 허브 | |
 | idle (a count under Working) | 유휴 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
@@ -256,6 +257,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | squash (the host's merge method) | 스쿼시 | GitHub's Korean docs. |
 | standing reply (your words kept on a task, which pass its holds) | 유효한 답장 | |
 | start | 시작 | |
+| Start now (a task's or a card's button) | 지금 시작 |  |
 | starter | 시작 문구 | |
 | Startup disk | 시동 디스크 | The system volume, not a user-chosen disk name. |
 | Steer (button) | 지시 보내기 |  |
@@ -279,6 +281,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | this computer | 이 컴퓨터 | Also replaces "this machine". Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | 이 휴대폰; 이 iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread | 스레드 | |
+| time zone | 시간대 | As Settings → Automation names it; "{zone} 기준" for times in a zone. |
 | token (a Discord bot's) | 토큰 | 봇 토큰, the value Discord's Reset Token button gives. |
 | token (a sign-in token a command prints) | 토큰 | Only in the custom API form, where the person enters a "token command"; elsewhere 로그인 or 키 |
 | token, OAuth, credential | (not used) | 로그인 or 키 instead; "billable tokens" stays 토큰 where English names them |

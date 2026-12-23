@@ -195,6 +195,8 @@
   "feedUndelivered": "訊息未送達：{why}",
   "feedUnsafeDataReaderReported": "不安全資料讀取者已回報；內容在它的紀錄裡。",
   "feedUpdated": "已更新：{text}",
+  "feedWorkHoursCleared": "{who}{computer} 重新隨時接應用程式自行傳給它的工作",
+  "feedWorkHoursSet": "{who}設定了 {computer} 接應用程式自行傳給它的工作的時段",
   "feedWriteNotSentOnWords": "依照你的話「{words}」，未將 {call} 傳送到 {place}：{why}",
   "feedWriteSentOnWords": "依照你的話「{words}」，已不經卡片將 {call} 傳送到 {place} 一次：回應 {status}。",
   "feedWriteUnknownOnWords": "依照你的話「{words}」，已不經卡片將 {call} 傳送到 {place} 一次；結果不明，且不會再次傳送。",

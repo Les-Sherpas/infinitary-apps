@@ -677,6 +677,7 @@ describe("ipc contract", () => {
       "inf:devices:restart",
       "inf:devices:runs-on",
       "inf:devices:set-ability",
+      "inf:devices:set-hours",
       "inf:devices:set-scheduler",
       "inf:devices:shown",
       "inf:devices:sign-in",

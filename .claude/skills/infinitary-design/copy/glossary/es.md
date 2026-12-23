@@ -130,6 +130,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | hold (on a task) | retención | "está retenida", "cuando termine su retención"; as in "lo retiene" for a merge. |
 | holds an override passes (named on a task's Activity) | asking first: la consulta previa; the open decisions: las decisiones abiertas; the waits: las esperas; the open parts: las partes abiertas; the checks: las comprobaciones; the delivery proof: la prueba de entrega; the saved story: la historia guardada; the heavy-run line: la cola de ejecuciones pesadas; the cost limit: el límite de costo; a retired hold: una retención que ya no existe | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooks", as Claude Code's Spanish docs keep it; the setting is «Hooks». |
+| hours (a computer's, for work the app sends it on its own) | horario | "el horario en que acepta el trabajo que la app le envía por su cuenta"; one set of hours is "Horario 1". |
 | How to get it (an ask for a secret) | Cómo conseguirlo | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | en reposo | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
@@ -254,6 +255,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | squash (the host's merge method) | squash | Kept as GitHub's method name, as its Spanish docs say "fusión con squash". |
 | standing reply (your words kept on a task, which pass its holds) | respuesta vigente | Feminine. |
 | start | iniciar, empezar | "Iniciada" for a task; "empezar" for the person beginning something. |
+| Start now (a task's or a card's button) | Empezar ahora | As the card and the batches panel say it; the Now panel's board says "Iniciar ahora". |
 | starter | sugerencia | The welcome's buttons that begin a sentence: "presiona una sugerencia de abajo". |
 | Startup disk | Disco de arranque | The system volume, not a user-chosen disk name. |
 | Steer (button) | Orientar |  |
@@ -277,6 +279,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | this computer | esta computadora | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Este teléfono; Este iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | hilo | |
+| time zone | zona horaria | As Settings → Automation names it; "hora de {zone}" for times in a zone. |
 | token (a Discord bot's) | token | «el token del bot»; kept because the person copies it with Discord's Reset Token button. |
 | token, credential (never said) | inicio de sesión, clave | "tokens facturables" stays only where English names billable tokens. |
 | top bar | barra superior | |

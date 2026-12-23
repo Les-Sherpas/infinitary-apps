@@ -361,6 +361,8 @@ export type CrewSupervisorOptions = {
     models: import("../placed/computerChoice").ComputerChoiceModels;
     directions(repoId: string): readonly string[];
     computers(): readonly import("../placed/hoursEnd").HoursEndComputer[];
+    /** The hours a computer takes work the app places, null for this one; absent or undefined, any time. */
+    hoursOf?(computerId: string | null): import("@shared/workHours").WorkHours | undefined;
     /** The wall clock and the person's zone; absent, `Date.now` and the local zone. */
     clock?: { now(): number; zone(): string };
   };

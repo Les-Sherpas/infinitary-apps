@@ -120,6 +120,17 @@ In any window that controls your first mate, a computer that runs work has two m
 No switch waits on another.
 On the computer that runs your first mate, turning off **Runs your first mate**, **Can run your first mate** or **Can control your first mate** first asks which computer your first mate moves to.
 
+### The hours a computer takes work
+
+Under **Can take work**, each computer that runs work, the one your first mate lives on included, says when it takes work the app sends it on its own: at any time, or only in the hours you gave it.
+**Change hours** opens them in place: pick the days, a **From** and a **To** time for each set of hours, and **Save hours**; an end before the start runs past midnight.
+**Any time** clears them.
+You can also tell your first mate, in your own words, when a computer should take work, and it sets the same hours after asking you.
+
+Outside its hours, the app sends that computer no new task: it picks another computer, or the task waits and says when the first computer's hours open.
+Work already there when its hours end moves to another computer at its turn's end, or pauses until the hours open again.
+A task you send to a computer by name, or start with **Start now**, still goes at any time.
+
 ### Add a computer that only takes work
 
 **+ A computer** shows the same two switches under **What it can do**, both on, above the address, the link and the command.

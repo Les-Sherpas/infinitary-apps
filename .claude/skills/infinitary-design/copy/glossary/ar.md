@@ -140,6 +140,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | hold (on a task) | تعليق | "بعد رفع تعليقها" for once its hold ends. |
 | holds an override passes (named on a task's Activity) | asking first: السؤال أولًا; the open decisions: القرارات المفتوحة; the waits: انتظار العمل الآخر; the open parts: الأجزاء المفتوحة; the checks: الفحوصات; the delivery proof: إثبات التسليم; the saved story: القصة المحفوظة; the heavy-run line: طابور التشغيلات الثقيلة; the cost limit: حد التكلفة; a retired hold: تعليق لم يعد موجودًا | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | خطاف | Plural "الخطافات", as Claude Code's Arabic docs name hooks; the setting is «الخطافات». |
+| hours (a computer's, for work the app sends it on its own) | ساعات | "الساعات التي يأخذ فيها الحاسوب العمل الذي يرسله التطبيق إليه من تلقاء نفسه"; never named by the routing's own name. |
 | How to get it (an ask for a secret) | كيف تحصل عليه | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | مركز وسيط | |
 | idle (a count under Working) | خامل | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
@@ -271,6 +272,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | standing direction | توجيه دائم | Plural "توجيهات دائمة". |
 | standing reply (your words kept on a task, which pass its holds) | الرد القائم | |
 | start | بدء | "بدأت" in the feed. |
+| Start now (a task's or a card's button) | ابدأ الآن | As the card and the batches panel say it; the Now panel's board says "البدء الآن". |
 | starter | عبارة بدء | The ready sentence the person presses to begin. |
 | Startup disk | قرص بدء التشغيل | The system volume, not a user-chosen disk name. |
 | Steer (button) | إرشاد | توجيه is a knowledge direction. |
@@ -295,6 +297,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | this computer | هذا الحاسوب | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | هذا الهاتف; جهاز iPad هذا | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | السلسلة | |
+| time zone | المنطقة الزمنية | As Settings → Automation names it; "بتوقيت {zone}" for times in a zone. |
 | token (a Discord bot's) | رمز الوصول | «رمز وصول البوت», matching the custom API's word; Discord's Reset Token button stays English. |
 | token (a sign-in token a command prints) | رمز الوصول | Only in the custom API form ("أمر رمز الوصول"), kept apart from "رموز" for counted model tokens. |
 | token, credential (never said) | تسجيل الدخول | "رموز" appears only for counted model tokens in Usage. |

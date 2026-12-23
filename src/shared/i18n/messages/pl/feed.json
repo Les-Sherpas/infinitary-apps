@@ -213,6 +213,8 @@
   "feedUndelivered": "Wiadomość niedostarczona: {why}",
   "feedUnsafeDataReaderReported": "Czytnik niebezpiecznych danych złożył raport; jego słowa są w jego dzienniku.",
   "feedUpdated": "Zaktualizowano: {text}",
+  "feedWorkHoursCleared": "{who}{computer} znów przyjmuje o każdej porze pracę, którą aplikacja sama mu wysyła",
+  "feedWorkHoursSet": "{who}ustawiono godziny, w których {computer} przyjmuje pracę, którą aplikacja sama mu wysyła",
   "feedWriteNotSentOnWords": "Nie wysłano wywołania {call} do {place} na podstawie twoich słów „{words}”: {why}",
   "feedWriteSentOnWords": "Wysłano wywołanie {call} do {place} raz, bez karty, na podstawie twoich słów „{words}”: odpowiedź to {status}.",
   "feedWriteUnknownOnWords": "Wysłano wywołanie {call} do {place} raz, bez karty, na podstawie twoich słów „{words}”; jego wynik jest nieznany i nigdy nie zostanie ono wysłane ponownie.",

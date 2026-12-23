@@ -6,7 +6,10 @@ import { setDeviceAbility, setDeviceScheduler } from "../devices/abilityChanges"
 type DeviceSwitchHandlers = {
   [C in Extract<
     CoreInvokeChannel,
-    "inf:devices:own-name" | "inf:devices:set-ability" | "inf:devices:set-scheduler"
+    | "inf:devices:own-name"
+    | "inf:devices:set-ability"
+    | "inf:devices:set-hours"
+    | "inf:devices:set-scheduler"
   >]: (...args: InvokeRequest<C>) => Promise<InvokeResponse<C>> | InvokeResponse<C>;
 };
 
@@ -20,14 +23,17 @@ export function deviceSwitchHandlers(services: CoreServices): DeviceSwitchHandle
     "inf:devices:own-name": () => {
       const names = services.devices.names.ownNames(services.ownComputerName);
       const awake = services.ownAwakeLine();
+      const workHours = services.devices.hours.of(null);
       return {
         ...names,
         ...(awake ? { awake } : {}),
+        ...(workHours ? { workHours } : {}),
         scheduler: services.loadScheduler.isOn(null),
       };
     },
     "inf:devices:set-ability": (deviceId, ability, on) =>
       setDeviceAbility(services, deviceId, ability, on, askingView()),
+    "inf:devices:set-hours": (target, hours) => services.devices.setHours(target, hours),
     "inf:devices:set-scheduler": (computerId, on, startWaiting) =>
       setDeviceScheduler(services, computerId, on, startWaiting === true, askingView()),
   };

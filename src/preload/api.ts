@@ -358,6 +358,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         invoke("inf:devices:set-ability", deviceId, ability, on),
       setScheduler: (computerId, on, startWaiting) =>
         invoke("inf:devices:set-scheduler", computerId, on, startWaiting),
+      setHours: (target, hours) => invoke("inf:devices:set-hours", target, hours),
       keep: (deviceId) => invoke("inf:devices:keep", deviceId),
       updateLater: (deviceId) => invoke("inf:devices:update-later", deviceId),
       restart: (deviceId) => invoke("inf:devices:restart", deviceId),

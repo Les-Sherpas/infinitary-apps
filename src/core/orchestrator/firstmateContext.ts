@@ -201,11 +201,12 @@ const CARD_FILES_RULE =
 
 /**
  * Served under the standing directions only while Automatic does not read
- * hours (`readsHours`): then the first mate alone applies such a direction.
+ * hours (`readsHours`): then the first mate alone applies such a direction,
+ * except a computer's own hours, which the app checks from device-hours.
  */
 const AUTOMATIC_READS_NO_HOURS =
   // i18n-exempt: served to the first mate model, not shown to a person
-  "Automatic reads no hours in these directions now, so apply one about where or when work runs yourself: update_task runs_on for where, start_policy on-request for when.";
+  "Automatic reads no hours in these directions now, so apply one about where work runs yourself with update_task runs_on. A computer's hours are its device-hours setting, which Automatic follows: never a runs_on pin, start_policy or keep for them.";
 
 /**
  * The first 200 characters of a card body's visible text, unmarked; a

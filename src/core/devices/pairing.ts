@@ -44,6 +44,8 @@ import {
 import { devicePlace } from "@shared/signIns";
 import type { PhoneStandby } from "@shared/standbyPhone";
 import { type PhoneTailscale, tailscaleCallerLabel } from "@shared/tailscale";
+import type { WorkHours } from "@shared/workHours";
+import { seatTool } from "../axi/appToolWords";
 import {
   isThisMachine,
   LOOPBACK_ADDRESS,
@@ -72,7 +74,8 @@ import { PairingAdded } from "./pairingAdded";
 import { PairingAddresses } from "./pairingAddresses";
 import { PairingFarewells } from "./pairingFarewells";
 import { PairingHostTrust } from "./pairingHostTrust";
-import { PairingNames } from "./pairingNames";
+import { PairingHours } from "./pairingHours";
+import { OWN_COMPUTER, PairingNames } from "./pairingNames";
 import type { DevicePairingOptions, Link } from "./pairingOptions";
 import { PairingPackageUpdate } from "./pairingPackageUpdate";
 import { type LetterTaken, PairingPushRecords, type PhoneLetterBox } from "./pairingPushRecords";
@@ -202,6 +205,8 @@ export class DevicePairing implements PairedDevices {
   private readonly phonePushRecords: PairingPushRecords;
   /** The names a person chose (docs/devices.md, "A name the person chooses"). */
   readonly names: PairingNames;
+  /** The hours each computer takes work the app places (docs/devices.md, "Work hours"). */
+  readonly hours: PairingHours;
   /** What the captain allows each device (docs/devices.md, "What a computer can do"). */
   private readonly abilities: PairingAbilities;
   /** null when the saved list cannot be read: then nobody is admitted and nothing is written. */
@@ -246,6 +251,7 @@ export class DevicePairing implements PairedDevices {
       options.computer,
     );
     this.names = new PairingNames(this.dir, write, problem);
+    this.hours = new PairingHours(this.dir, write, problem);
     this.farewells = new PairingFarewells(this.dir, () => this.now(), write, problem);
     this.sshRecords = new PairingSshRecords(this.dir, () => this.now(), write, problem);
     this.systems = new PairingSystems(this.dir, write, problem);
@@ -257,6 +263,7 @@ export class DevicePairing implements PairedDevices {
       addOwnEntry: (name) => this.addOwnEntry(name),
       removeOwnEntry: (deviceId) => this.removeOwnEntry(deviceId),
       names: this.names,
+      hours: this.hours,
     });
     this.abilities = new PairingAbilities(this.dir, write, problem);
     this.hostTrust = new PairingHostTrust(this.dir, write, problem);
@@ -560,6 +567,7 @@ export class DevicePairing implements PairedDevices {
     this.tailscale.forget(deviceId);
     this.systems.forget(deviceId);
     this.names.forget(deviceId);
+    this.hours.forget(deviceId);
     this.abilities.forget(deviceId);
     this.added.forget(deviceId);
     this.phonePushRecords.remove(deviceId);
@@ -1323,6 +1331,25 @@ export class DevicePairing implements PairedDevices {
     return { ok: true };
   }
 
+  /**
+   * A computer's work hours (`PairingHours.set`), or `"this"` for the first
+   * mate's own computer; null is any time. Only a computer that runs work
+   * holds hours.
+   */
+  setHours(target: string, hours: WorkHours | null): { ok: true } {
+    this.refuseWhileUnreadable();
+    if (target !== OWN_COMPUTER) {
+      const entry = this.entries.find((each) => each.id === target);
+      if (!entry || !deviceRunsWork(entry.kind))
+        throw new Error(
+          `No computer that runs work has that id. Look with ${seatTool("app_state")}, or use "${OWN_COMPUTER}" for ${HERE.this}.`,
+        );
+    }
+    this.hours.set(target, hours);
+    this.changed();
+    return { ok: true };
+  }
+
   /** A Mac on the list for this home itself, with a key made here. */
   private addOwnEntry(name: string): ReturningIdentity {
     if (this.unreadable) throw new Error(this.unreadable);
@@ -1460,6 +1487,7 @@ export class DevicePairing implements PairedDevices {
     const reachedOn = classified.network;
     return {
       ...this.names.shown(view),
+      ...(this.hours.of(entry.id) ? { workHours: this.hours.of(entry.id) } : {}),
       ...(remoteLogin ? { remoteLogin } : {}),
       ...(packageUpdateAt && this.rememberedHost(packageUpdateAt) ? { packageUpdateAt } : {}),
       ...(said?.system ? { system: said.system } : {}),

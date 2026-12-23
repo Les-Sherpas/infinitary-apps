@@ -225,7 +225,7 @@ export class ComputerMoves {
      * The app asks it because the standing directions stopped allowing the
      * computer it runs on (`ComputerMove.hours`), quoting the direction.
      */
-    hours?: { direction?: string },
+    hours?: { direction?: string; workHours?: true },
   ): Promise<{ ok: boolean; text: string }> {
     const record = this.options.tasks.get(taskId) ?? this.options.tasks.resolve(taskId);
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };

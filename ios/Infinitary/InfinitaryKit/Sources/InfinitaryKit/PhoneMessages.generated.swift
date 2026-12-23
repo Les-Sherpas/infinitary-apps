@@ -2367,6 +2367,8 @@ public enum PhoneMessages {
     public static func `feedUndelivered`(`why`: String) -> String { PhoneWords.format("feedUndelivered", [`why`]) }
     public static func `feedUnsafeDataReaderReported`() -> String { PhoneWords.format("feedUnsafeDataReaderReported", []) }
     public static func `feedUpdated`(`text`: String) -> String { PhoneWords.format("feedUpdated", [`text`]) }
+    public static func `feedWorkHoursCleared`(`computer`: String, `who`: String) -> String { PhoneWords.format("feedWorkHoursCleared", [`computer`, `who`]) }
+    public static func `feedWorkHoursSet`(`computer`: String, `who`: String) -> String { PhoneWords.format("feedWorkHoursSet", [`computer`, `who`]) }
     public static func `feedWriteNotSentOnWords`(`call`: String, `place`: String, `why`: String, `words`: String) -> String { PhoneWords.format("feedWriteNotSentOnWords", [`call`, `place`, `why`, `words`]) }
     public static func `feedWriteSentOnWords`(`call`: String, `place`: String, `status`: String, `words`: String) -> String { PhoneWords.format("feedWriteSentOnWords", [`call`, `place`, `status`, `words`]) }
     public static func `feedWriteUnknownOnWords`(`call`: String, `place`: String, `words`: String) -> String { PhoneWords.format("feedWriteUnknownOnWords", [`call`, `place`, `words`]) }
@@ -4424,6 +4426,7 @@ public enum PhoneMessages {
     public static func `placeHoursPaused`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeHoursPaused", [`computer`, `direction`]) }
     public static func `placeHoursPausedPlain`(`computer`: String) -> String { PhoneWords.format("placeHoursPausedPlain", [`computer`]) }
     public static func `placeHoursResumed`(`computer`: String) -> String { PhoneWords.format("placeHoursResumed", [`computer`]) }
+    public static func `placeHoursWait`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWait", [`computer`, `time`]) }
     public static func `placeModelWait`() -> String { PhoneWords.format("placeModelWait", []) }
     public static func `placeNamedModelWait`(`model`: String) -> String { PhoneWords.format("placeNamedModelWait", [`model`]) }
     public static func `placeOn`(`computer`: String) -> String { PhoneWords.format("placeOn", [`computer`]) }
@@ -4450,6 +4453,10 @@ public enum PhoneMessages {
     public static func `placeUncomparedWait`() -> String { PhoneWords.format("placeUncomparedWait", []) }
     public static func `placeUseOnNoneHere`() -> String { PhoneWords.format("placeUseOnNoneHere", []) }
     public static func `placeUseOnWait`(`project`: String) -> String { PhoneWords.format("placeUseOnWait", [`project`]) }
+    public static func `placeWorkHoursMoveAsked`(`from`: String, `to`: String) -> String { PhoneWords.format("placeWorkHoursMoveAsked", [`from`, `to`]) }
+    public static func `placeWorkHoursMoved`(`from`: String, `to`: String) -> String { PhoneWords.format("placeWorkHoursMoved", [`from`, `to`]) }
+    public static func `placeWorkHoursPaused`(`computer`: String) -> String { PhoneWords.format("placeWorkHoursPaused", [`computer`]) }
+    public static func `placeWorkHoursResumed`(`computer`: String) -> String { PhoneWords.format("placeWorkHoursResumed", [`computer`]) }
     public static func `planNeedEvent`(`event`: String) -> String { PhoneWords.format("planNeedEvent", [`event`]) }
     public static func `planNeedPartApproved`(`part`: String) -> String { PhoneWords.format("planNeedPartApproved", [`part`]) }
     public static func `planNeedPartDone`(`part`: String) -> String { PhoneWords.format("planNeedPartDone", [`part`]) }
@@ -6565,6 +6572,26 @@ public enum PhoneMessages {
     public static func `settingsDevicesWindowsFirewallWay`() -> String { PhoneWords.format("settingsDevicesWindowsFirewallWay", []) }
     public static func `settingsDevicesWorkAppPlace`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkAppPlace", [`device`]) }
     public static func `settingsDevicesWorkBackgroundOff`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkBackgroundOff", [`device`]) }
+    public static func `settingsDevicesWorkHoursAdd`() -> String { PhoneWords.format("settingsDevicesWorkHoursAdd", []) }
+    public static func `settingsDevicesWorkHoursAllDay`(`days`: String) -> String { PhoneWords.format("settingsDevicesWorkHoursAllDay", [`days`]) }
+    public static func `settingsDevicesWorkHoursAny`() -> String { PhoneWords.format("settingsDevicesWorkHoursAny", []) }
+    public static func `settingsDevicesWorkHoursAnyTime`() -> String { PhoneWords.format("settingsDevicesWorkHoursAnyTime", []) }
+    public static func `settingsDevicesWorkHoursAsk`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkHoursAsk", [`device`]) }
+    public static func `settingsDevicesWorkHoursChange`() -> String { PhoneWords.format("settingsDevicesWorkHoursChange", []) }
+    public static func `settingsDevicesWorkHoursChangeNamed`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkHoursChangeNamed", [`device`]) }
+    public static func `settingsDevicesWorkHoursDays`(`number`: String) -> String { PhoneWords.format("settingsDevicesWorkHoursDays", [`number`]) }
+    public static func `settingsDevicesWorkHoursEveryDay`() -> String { PhoneWords.format("settingsDevicesWorkHoursEveryDay", []) }
+    public static func `settingsDevicesWorkHoursFrom`() -> String { PhoneWords.format("settingsDevicesWorkHoursFrom", []) }
+    public static func `settingsDevicesWorkHoursNoDays`() -> String { PhoneWords.format("settingsDevicesWorkHoursNoDays", []) }
+    public static func `settingsDevicesWorkHoursOnly`(`hours`: String) -> String { PhoneWords.format("settingsDevicesWorkHoursOnly", [`hours`]) }
+    public static func `settingsDevicesWorkHoursOnlyZone`(`hours`: String, `zone`: String) -> String { PhoneWords.format("settingsDevicesWorkHoursOnlyZone", [`hours`, `zone`]) }
+    public static func `settingsDevicesWorkHoursRemove`() -> String { PhoneWords.format("settingsDevicesWorkHoursRemove", []) }
+    public static func `settingsDevicesWorkHoursRemoveNamed`(`number`: String) -> String { PhoneWords.format("settingsDevicesWorkHoursRemoveNamed", [`number`]) }
+    public static func `settingsDevicesWorkHoursSave`() -> String { PhoneWords.format("settingsDevicesWorkHoursSave", []) }
+    public static func `settingsDevicesWorkHoursSay`() -> String { PhoneWords.format("settingsDevicesWorkHoursSay", []) }
+    public static func `settingsDevicesWorkHoursTo`() -> String { PhoneWords.format("settingsDevicesWorkHoursTo", []) }
+    public static func `settingsDevicesWorkHoursWindow`(`days`: String, `from`: String, `to`: String) -> String { PhoneWords.format("settingsDevicesWorkHoursWindow", [`days`, `from`, `to`]) }
+    public static func `settingsDevicesWorkHoursZone`(`zone`: String) -> String { PhoneWords.format("settingsDevicesWorkHoursZone", [`zone`]) }
     public static func `settingsDevicesWorkJoinFailed`() -> String { PhoneWords.format("settingsDevicesWorkJoinFailed", []) }
     public static func `settingsDevicesWorkNewerWork`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkNewerWork", [`device`]) }
     public static func `settingsDevicesWorkNoBackground`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkNoBackground", [`device`]) }
@@ -11786,6 +11813,8 @@ extension PhoneWords {
         "feedUndelivered": ["why"],
         "feedUnsafeDataReaderReported": [],
         "feedUpdated": ["text"],
+        "feedWorkHoursCleared": ["computer", "who"],
+        "feedWorkHoursSet": ["computer", "who"],
         "feedWriteNotSentOnWords": ["call", "place", "why", "words"],
         "feedWriteSentOnWords": ["call", "place", "status", "words"],
         "feedWriteUnknownOnWords": ["call", "place", "words"],
@@ -13843,6 +13872,7 @@ extension PhoneWords {
         "placeHoursPaused": ["computer", "direction"],
         "placeHoursPausedPlain": ["computer"],
         "placeHoursResumed": ["computer"],
+        "placeHoursWait": ["computer", "time"],
         "placeModelWait": [],
         "placeNamedModelWait": ["model"],
         "placeOn": ["computer"],
@@ -13869,6 +13899,10 @@ extension PhoneWords {
         "placeUncomparedWait": [],
         "placeUseOnNoneHere": [],
         "placeUseOnWait": ["project"],
+        "placeWorkHoursMoveAsked": ["from", "to"],
+        "placeWorkHoursMoved": ["from", "to"],
+        "placeWorkHoursPaused": ["computer"],
+        "placeWorkHoursResumed": ["computer"],
         "planNeedEvent": ["event"],
         "planNeedPartApproved": ["part"],
         "planNeedPartDone": ["part"],
@@ -15984,6 +16018,26 @@ extension PhoneWords {
         "settingsDevicesWindowsFirewallWay": [],
         "settingsDevicesWorkAppPlace": ["device"],
         "settingsDevicesWorkBackgroundOff": ["device"],
+        "settingsDevicesWorkHoursAdd": [],
+        "settingsDevicesWorkHoursAllDay": ["days"],
+        "settingsDevicesWorkHoursAny": [],
+        "settingsDevicesWorkHoursAnyTime": [],
+        "settingsDevicesWorkHoursAsk": ["device"],
+        "settingsDevicesWorkHoursChange": [],
+        "settingsDevicesWorkHoursChangeNamed": ["device"],
+        "settingsDevicesWorkHoursDays": ["number"],
+        "settingsDevicesWorkHoursEveryDay": [],
+        "settingsDevicesWorkHoursFrom": [],
+        "settingsDevicesWorkHoursNoDays": [],
+        "settingsDevicesWorkHoursOnly": ["hours"],
+        "settingsDevicesWorkHoursOnlyZone": ["hours", "zone"],
+        "settingsDevicesWorkHoursRemove": [],
+        "settingsDevicesWorkHoursRemoveNamed": ["number"],
+        "settingsDevicesWorkHoursSave": [],
+        "settingsDevicesWorkHoursSay": [],
+        "settingsDevicesWorkHoursTo": [],
+        "settingsDevicesWorkHoursWindow": ["days", "from", "to"],
+        "settingsDevicesWorkHoursZone": ["zone"],
         "settingsDevicesWorkJoinFailed": [],
         "settingsDevicesWorkNewerWork": ["device"],
         "settingsDevicesWorkNoBackground": ["device"],

@@ -140,6 +140,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | hold (on a task) | tạm giữ | "đang tạm giữ", "khi hết tạm giữ". |
 | holds an override passes (named on a task's Activity) | asking first: hỏi trước; the open decisions: các quyết định đang mở; the waits: các mục đang chờ; the open parts: các phần đang mở; the checks: các kiểm tra; the delivery proof: bằng chứng bàn giao; the saved story: bản mô tả đã lưu; the heavy-run line: hàng chờ tác vụ nặng; the cost limit: giới hạn chi phí; a retired hold: một mục tạm giữ không còn dùng | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | hook | Kept in English, as Claude Code's Vietnamese docs and Vietnamese developers say it; the setting is "Hook". |
+| hours (a computer's, for work the app sends it on its own) | khung giờ | "khung giờ nhận công việc ứng dụng tự gửi cho nó"; never named by the routing's own name. |
 | How to get it (an ask for a secret) | Cách lấy | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | đang nghỉ | The tasks under Working whose row mark is not the ember working mark. |
@@ -274,6 +275,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | standing direction | chỉ dẫn cố định | As the card's "Có, và đặt làm chỉ dẫn cố định". |
 | standing reply (your words kept on a task, which pass its holds) | phản hồi cố định | |
 | start | bắt đầu / khởi chạy | "Đã khởi chạy", "Bắt đầu dự án mới". |
+| Start now (a task's or a card's button) | Bắt đầu ngay | As the batches panel and the Now panel's board say it; the card says "Khởi chạy ngay". |
 | starter | gợi ý mở đầu | A sentence start the person finishes. |
 | Startup disk | Ổ đĩa khởi động | The system volume, not a user-chosen disk name. |
 | Steer (button) | Điều hướng | |
@@ -303,6 +305,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | This phone, This iPad (the phone's Settings side) | Điện thoại này; iPad này | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | chuỗi trao đổi | "chuỗi trao đổi của thẻ". |
 | ticket (an outside work item) | phiếu | |
+| time zone | múi giờ | As Settings → Automation names it. |
 | token (a custom API's sign-in token) | mã thông báo | "Lệnh lấy mã thông báo"; billable model tokens stay "token". |
 | token (a Discord bot's) | token | Kept as token, since the person copies it with Discord's Reset Token button. |
 | token, OAuth, credential (never said) | đăng nhập, khóa | "token" appears only for billable model tokens, as English "tokens" does. |

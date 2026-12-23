@@ -48,6 +48,7 @@ export const PANEL_CHANGES = {
   "private-site-allow": ["consent", "Widens what every task browser may reach"],
   "device-remove": ["destructive", "Removes a computer and the work it holds"],
   "device-rename": true,
+  "device-hours": true,
   "device-ability": [
     "consent",
     "Decides whether another computer may control your first mate or take work",

@@ -134,6 +134,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | hold (on a task) | 暂缓 | 暂缓结束 for a hold ending. |
 | holds an override passes (named on a task's Activity) | asking first: 先询问; the open decisions: 未决的决定; the waits: 对其他工作的等待; the open parts: 未完成的部分; the checks: 检查; the delivery proof: 交付证明; the saved story: 已保存的改动说明; the heavy-run line: 繁重运行的排队; the cost limit: 费用上限; a retired hold: 已停用的项目 | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | 钩子 | As Claude Code's Simplified Chinese docs name it; the setting is “钩子”. |
+| hours (a computer's, for work the app sends it on its own) | 时段 | 「接应用自行发给它的工作的时段」; never named by the routing's own name. |
 | How to get it (an ask for a secret) | 获取方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 中转服务 | |
 | idle (a count under Working) | 空闲 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
@@ -260,6 +261,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | standing direction | 长期指引 | 指引 with 长期 for standing. |
 | standing reply (your words kept on a task, which pass its holds) | 有效回复 | |
 | start | 开始 | |
+| Start now (a task's or a card's button) | 立即开始 | Quoted “立即开始” mid-sentence. |
 | starter | 开头语 | The tappable opening phrases on the welcome card. |
 | Startup disk | 启动磁盘 | The system volume, not a user-chosen disk name. |
 | Steer (button) | 引导 |  |
@@ -287,6 +289,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | this computer | 这台电脑 | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | 这台手机; 这台 iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (on a card) | 讨论 | Short and plain, used for a card's replies. |
+| time zone | 时区 | As Settings → Automation names it. |
 | token (a collector's) | 令牌 | What a headers command prints for the collector. |
 | token (a custom API's token command) | 令牌 | Only on that form, where the person chose a command that prints one; model sizes stay "token" as on the usage line. |
 | token (a Discord bot's) | 令牌 | 机器人令牌, as Discord's Chinese pages name it; its Reset Token button stays English. |

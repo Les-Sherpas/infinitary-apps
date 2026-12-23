@@ -139,6 +139,8 @@ export class LineWait {
     private readonly options: {
       task: (taskId: string) => Pick<TaskRun, "key" | "taskState"> | undefined;
       takesWork: (computerId: string) => boolean;
+      /** Whether a computer's own work hours are open now; none means always (docs/devices.md, "Work hours"). */
+      inHours?: (computerId: string | null) => boolean;
       moveDestinations: (taskId: string, computers: Computer[]) => Promise<Computer[]>;
       /** Whether the captain kept the task on this computer (`WorkShape.line_kept`). */
       kept?: (taskId: string, computerId: string | null) => boolean;
@@ -312,6 +314,7 @@ export class LineWait {
     const ready = view.computers.flatMap(({ computerId, label, load, reading }) => {
       if (load?.status !== "fresh" || load.runs.length > 0) return [];
       if (computerId !== null && !this.options.takesWork(computerId)) return [];
+      if (this.options.inHours && !this.options.inHours(computerId)) return [];
       if (reading.status !== "fresh" || pressureBlocksAdmission(reading.observation.memory))
         return [];
       const room = resourceCapacity(reading);

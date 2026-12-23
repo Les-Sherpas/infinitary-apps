@@ -3,6 +3,7 @@ import type { FmEvent } from "@shared/events";
 import { said, saidLine } from "@shared/i18n/said";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { type ComputerResourcesView, FSEVENTSD_NOTICE_BYTES } from "@shared/resources";
+import type { WorkHours } from "@shared/workHours";
 import type { WorkPosture } from "@shared/workPosture";
 import type { CardService } from "../orchestrator/cardService";
 import type { ComputerMoveEligibility } from "../orchestrator/computerMoveEligibility";
@@ -22,6 +23,7 @@ import { recordedPressureLeftovers, resolveClearedLeftovers } from "./pressureLe
 import { QuietRun } from "./quietRun";
 import { ResourcePressure } from "./resourcePressure";
 import type { WorkDevices } from "./workDevices";
+import { hoursOpen } from "./workHours";
 
 /**
  * Resource notices share the home's feed, independently of work admission.
@@ -47,6 +49,8 @@ export function attachComputerNotices(
       eligibility: Pick<ComputerMoveEligibility, "moveWouldWaitFor">;
     };
     work: Pick<WorkDevices, "ask" | "inReach" | "takesCurrentWork">;
+    /** A computer's own work hours, or undefined for any time (`PairingHours.of`). */
+    hoursOf?: (computerId: string | null) => WorkHours | undefined;
     /** Queues a first mate wake; answers null when nothing new was queued. */
     notify: (wake: TypedWake) => unknown;
     /** Sends a task's crewmate a wake through the task's own lane. */
@@ -151,6 +155,7 @@ export function attachComputerNotices(
       : {}),
     snapshot: () => feed.computerResourceFeed.snapshot(),
     takesWork: (id) => options.work.inReach(id) && options.work.takesCurrentWork(id),
+    inHours: (id) => hoursOpen(options.hoursOf?.(id), Date.now()),
     moveDestinations: async (taskId, computers) => {
       const idOf = (computerId: string | null) => computerId ?? RUNS_ON_THIS_MAC;
       const move = await options.moves.readMoveOptions(
