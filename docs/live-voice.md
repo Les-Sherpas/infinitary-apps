@@ -448,29 +448,32 @@ Usage holds only what the provider reports: a call's minutes are not recorded, a
 
 ### The call trace
 
-On an alpha build, for the first 20 seconds of each call, and of each session a quiet call opens again, the first mate's computer writes one JSON line per event to `logs/call-traces/call-<start>-<call>.jsonl` (`src/core/call/callTrace.ts`), and one line when the call ends, however long it ran.
+On an alpha build, for the first 20 seconds of each call, and of each session a quiet call opens again, the first mate's computer writes one JSON line per event to `logs/call-traces/call-<start>-<call>.jsonl` (`src/core/call/callTrace.ts`), and one line for each error the provider sends and for the call's end, however long it ran.
 Each line has `ms` since the call or the reopened session started:
 
 - `call`, `voice` (provider and model), `card` (the voice note's length, what was sent and whether `CARD_NOTE_CHARS` cut it) and `live`, when the window was told the call is live and starts opening its microphone;
 - `piece` for each 0.1 s of the person's audio, with its place in the call's audio (`audioMs`) and loudness in dB against full scale (null for digital silence); the first piece starts as the microphone opens and the wake hum starts;
 - `score`, the speech detector's highest chance of speech in the next piece it read, when a quiet call runs;
-- `provider` for each provider event by type, with the audio times it names (`audioStartMs`, `audioEndMs`); audio, transcript and argument deltas are left out;
+- `provider` for each provider event by type, with the audio times it names (`audioStartMs`, `audioEndMs`); audio, transcript and argument deltas are left out.
+  An `error` event, which the realtime and GPT-Live protocols send for a refused message or a limit the session hit, is kept whenever it comes, with its `error`: the provider's `type`, `code` and `message`, such as `invalid_request_error`, `session_expired` and the words saying which limit.
+  Outside those 20-second stretches a call keeps at most 100 of them (`ERROR_LINES`), and its `end` line counts the rest as `errorsLeftOut`.
+  Gemini and Nova Sonic send no such event: a failure ends their session, and the `end` line names it;
 - `heard` and `said`, how many words one side's transcript held, timed by its first piece, never the words;
 - `output`, where the phone that started the call plays the voice (`loudspeaker`, `earpiece`, `wired`, `bluetooth` or `other`, never a device's name), as it says at the call's start and on each change ("From a phone");
 - `session` when a quiet call reopens, saying why (`speech`, `work` or `move`) and where in the call's audio the new session starts;
 - `end` when the call ended, however long it ran: `why`, as `CallEnd` names it (`hung-up`, `listener-gone` when the window or its connection to the first mate's computer went, `provider-closed` or `failed`), and `callMs` since the call started.
   It adds what the session's end said (`VoiceClosedDetail`): the provider's WebSocket close `code` and `reason`, where 1006 means the connection went with no close from the provider and 1007 that Gemini refused what the session sent; the provider's message that ended it, by its `type`, such as GPT-Live's `session.closed`; or the `error` that failed it with its cause, such as `unreachable limited: Unexpected server response: 429` for a session a quiet call could not open again.
-  A reason or an error is kept with credentials taken out, at most 300 characters.
+  A reason, an error or a provider error's field is kept with credentials taken out, at most 300 characters.
 
 A trace with no `end` line belongs to a call still on, or to one the app stopped before it could write the end, as a crash does.
 
 These tell apart why a call's first words go missing, or why the person may not hear the voice's first reply: speech already loud in the first pieces was under way before the microphone opened; speech that stops and starts again within about a second, with the words heard split into two turns, is a turn the provider ended at a pause; loudness rising while the detector's score stays low is the microphone's own processing settling; a phone's `output` of `earpiece` is a voice played where a phone held at arm's length is not heard.
-A trace never holds words or audio and is never sent anywhere; traces older than 7 days are deleted when a call starts and when the app starts, on every build, so a computer moved off alpha keeps none past its week.
+A trace never holds what the person or the voice said, or any audio, and is never sent anywhere; traces older than 7 days are deleted when a call starts and when the app starts, on every build, so a computer moved off alpha keeps none past its week.
 A stable build writes no trace (`buildCallTraces`).
 
 ## Stand-ins
 
-`VoiceStandIn` (`src/core/call/voiceStandIn.ts`) answers the realtime protocol and OpenAI's Live one for tests and journeys: it accepts the session, answers typed words by asking for work and speaking, and speaks each work result it is asked to reply to; a test makes it hear (`hears`), say words of its own, press a move on the cards (`press`), read the tools the session offered (`tools`), send a real Live session's messages again (`replays`) or close the session with a close code and reason of its own (`hangUp`).
+`VoiceStandIn` (`src/core/call/voiceStandIn.ts`) answers the realtime protocol and OpenAI's Live one for tests and journeys: it accepts the session, answers typed words by asking for work and speaking, and speaks each work result it is asked to reply to; a test makes it hear (`hears`), say words of its own, press a move on the cards (`press`), read the tools the session offered (`tools`), send a real Live session's messages again (`replays`), send an `error` event (`sendsError`) or close the session with a close code and reason of its own (`hangUp`).
 On the Live protocol it speaks only once audio reaches it, and answers that audio with silence, as OpenAI does.
 `NovaVoiceStandIn` (`src/core/call/novaVoiceStandIn.ts`) answers Nova's stream in AWS's own wire format, so the shipped AWS client signs and reads it.
 `GeminiVoiceStandIn` (`src/core/call/geminiVoiceStandIn.ts`) accepts a Gemini Live session and ends one opened without compression at Google's session length, which a test shortens; a test can also make it close each session with a code and reason of its own, at the setup or at the first message after it, as Google closes one on a model that refuses it (`closes`).
