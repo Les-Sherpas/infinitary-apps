@@ -1,10 +1,10 @@
 import { join } from "node:path";
+import { replyWithSettings } from "@shared/cardAnswerLines";
 import type { SqlAnswer, SqlRows, SqlValue } from "@shared/personal/contracts";
 import { SQL_VIEWS, type SqlRequest } from "@shared/sql";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
-import { replyWithSettings } from "@shared/cardAnswerLines";
 import { CardStore } from "../storage/cardStore";
 import { type AppDatabase, openDatabase } from "../storage/db";
 import { agentHeldMark } from "../storage/views";
