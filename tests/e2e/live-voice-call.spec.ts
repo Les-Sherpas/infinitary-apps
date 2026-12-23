@@ -351,24 +351,39 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
   });
 
   await test.step("each locked provider's sign-in step opens Add account for it in Intelligence", async () => {
-    for (const [source, providerId] of [
-      ["bedrock", BEDROCK_PROVIDER_ID],
-      ["openrouter", OPENROUTER_PROVIDER_ID],
-    ] as const) {
-      const step = group.locator(`[data-live-voice-unlock="${source}"]`);
-      await focusOn(step);
-      await pressKey(step, "Enter");
-      // Landing on a new account starts its sign-in (accountArrival.ts), whose first step shows
-      // a round trip later and takes focus from the chip. Its cancel must run before the next
-      // landing, or that step's late focus lands in the next provider's turn.
-      const signIn = page.locator(`[data-sign-in-step="${providerId}"]`);
-      await expect(signIn).toBeVisible();
-      await expect(signIn.locator(":focus")).toHaveCount(1);
-      const cancel = signIn.getByRole("button", { name: m.accountsConnectCancel(), exact: true });
-      await focusOn(cancel);
-      await pressKey(cancel, "Enter");
-      await expect(signIn).toHaveCount(0);
-    }
+    // Landing on a new account starts connecting it (accountArrival.ts). Bedrock's start opens a
+    // sign-in step a round trip later, which takes focus from the chip; its cancel runs before the
+    // next landing, so that late focus cannot fall in OpenRouter's turn. OpenRouter offers two
+    // ways in, so it shows its how-to-connect choice and focus stays on its chip.
+    const bedrockStep = group.locator('[data-live-voice-unlock="bedrock"]');
+    await focusOn(bedrockStep);
+    await pressKey(bedrockStep, "Enter");
+    const bedrockSignIn = page.locator(`[data-sign-in-step="${BEDROCK_PROVIDER_ID}"]`);
+    await expect(bedrockSignIn).toBeVisible();
+    await expect(bedrockSignIn.locator(":focus")).toHaveCount(1);
+    const bedrockCancel = bedrockSignIn.getByRole("button", {
+      name: m.accountsConnectCancel(),
+      exact: true,
+    });
+    await focusOn(bedrockCancel);
+    await pressKey(bedrockCancel, "Enter");
+    await expect(bedrockSignIn).toHaveCount(0);
+
+    const openRouterStep = group.locator('[data-live-voice-unlock="openrouter"]');
+    await focusOn(openRouterStep);
+    await pressKey(openRouterStep, "Enter");
+    await expect(
+      page.locator(`[data-arrived] [data-connect-provider="${OPENROUTER_PROVIDER_ID}"]`),
+    ).toBeFocused();
+    const openRouterChoice = page.locator(`[data-connect-method="${OPENROUTER_PROVIDER_ID}"]`);
+    await expect(openRouterChoice).toBeVisible();
+    const openRouterCancel = openRouterChoice.getByRole("button", {
+      name: m.accountsConnectCancel(),
+      exact: true,
+    });
+    await focusOn(openRouterCancel);
+    await pressKey(openRouterCancel, "Enter");
+    await expect(openRouterChoice).toHaveCount(0);
   });
 });
 
