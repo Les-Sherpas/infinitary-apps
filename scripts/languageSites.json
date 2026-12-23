@@ -784,6 +784,7 @@
           "ar-XB home/crewmate-tab-files",
           "ar-XB home/crewmate-tab-long",
           "ar-XB home/crewmate-tab-pending-send",
+          "ar-XB home/crewmate-tab-scroll-up",
           "ar-XB home/crewmate-tab-streaming",
           "pl home/character-supernova",
           "pl home/character-warp",
@@ -794,6 +795,7 @@
           "pl home/crewmate-tab-files",
           "pl home/crewmate-tab-long",
           "pl home/crewmate-tab-pending-send",
+          "pl home/crewmate-tab-scroll-up",
           "pl home/crewmate-tab-streaming"
         ],
         "issues": [
@@ -1858,6 +1860,7 @@
           "en-XA home/crewmate-tab-files",
           "en-XA home/crewmate-tab-long",
           "en-XA home/crewmate-tab-pending-send",
+          "en-XA home/crewmate-tab-scroll-up",
           "en-XA home/crewmate-tab-streaming"
         ],
         "issues": [
@@ -2409,6 +2412,7 @@
           "en-XA home/crewmate-tab-files",
           "en-XA home/crewmate-tab-long",
           "en-XA home/crewmate-tab-pending-send",
+          "en-XA home/crewmate-tab-scroll-up",
           "en-XA home/crewmate-tab-streaming",
           "en-XA home/first-launch",
           "en-XA home/language-record",

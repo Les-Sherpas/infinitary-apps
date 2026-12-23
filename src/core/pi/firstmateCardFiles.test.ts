@@ -273,7 +273,7 @@ describe("a first mate card's files", () => {
         files: [linked],
       }),
     ).rejects.toThrow(
-      `Card refused: ${linked} holds the app's own sign-ins or keys, which a card never carries.`,
+      `Card refused: ${linked} is protected. The files command never copies the app's own sign-ins or keys.`,
     );
     expect(onCard).not.toHaveBeenCalled();
   });
