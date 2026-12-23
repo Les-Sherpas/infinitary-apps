@@ -7,7 +7,7 @@ source:
   "#2-your-first-mate-takes-it":
     "d40fcd89239331ef"
   "#3-a-crewmate-does-the-work":
-    "974293cbde085de0"
+    "4659684f3091eabb"
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
@@ -49,6 +49,7 @@ Mỗi yêu cầu đều có một hồ sơ trong Tác vụ, ở bên phải cử
 Thủy thủ làm việc trong bản sao làm việc riêng của dự án, nên các tệp của bạn vẫn giữ nguyên.
 Trong khi làm việc, thủy thủ xoay quanh thuyền phó ở giữa cửa sổ.
 Khi có hơn 48 thủy thủ, hai quỹ đạo của họ mở ra thành một thiên hà xoay chậm.
+Khi có hơn 96, thiên hà trở thành một mạng điểm sáng xoay chậm, mỗi thủy thủ nối với những người gần nhất trong cùng dự án.
 Những dòng ngắn về việc nó đang làm xuất hiện trong Hoạt động, ở bên trái.
 
 Bạn không cần theo dõi.
