@@ -5,13 +5,14 @@ type Action = Extract<HoldAction, "close" | "start" | "move" | "merge">;
 type Subject = Pick<TaskRecord, "gate" | "status"> & {
   delivery?: Pick<TaskDelivery, "captainWait" | "checkBack" | "override" | "headSha"> | null;
 };
-type Facts = {
+type Blocker = Pick<TaskRecord, "status" | "id" | "key">;
+type Facts<T extends Blocker = TaskRecord> = {
   head?: string;
   passed?: ReadonlySet<string>;
   onStack?: (id: string) => boolean;
   assigned?: boolean;
   job?: () => boolean;
-  waitingOn?: () => TaskRecord[];
+  waitingOn?: () => T[];
   approvedBase?: () => boolean;
   tagStartable?: () => boolean;
   requested?: "captain" | "tool";
@@ -29,7 +30,7 @@ type Hold = {
   reason: "gate" | "captain-wait" | "dependency" | "tag" | "assigned" | "job";
   endedBy: HoldOwner;
   calls: Pass[];
-  task?: TaskRecord;
+  task?: Blocker;
 };
 
 /** A dropped predecessor never clears a start, even though its work has ended. */
@@ -78,7 +79,7 @@ export function capturedGate({ gate }: Pick<Gated, "gate">) {
   return gate ? { kind: gate.kind, ...(gate.ref ? { ref: gate.ref } : {}) } : null;
 }
 
-function gateFor(record: Subject, action: Action, facts: Facts) {
+function gateFor(record: Subject, action: Action, facts: Facts<Blocker>) {
   const gate = liveGate(record);
   if (!gate) return null;
   const card = gateFacts(gate).decision?.ref;
@@ -94,7 +95,11 @@ function gateFor(record: Subject, action: Action, facts: Facts) {
 }
 
 /** Calls pass the named hold only. An override still requires the captain's words at its version. */
-export function taskHolds(record: Subject, action: Action, facts: Facts = {}) {
+export function taskHolds<T extends Blocker = TaskRecord>(
+  record: Subject,
+  action: Action,
+  facts: Facts<T> = {},
+) {
   const holds: Hold[] = [];
   const open = record.status === "open";
   const closing = action === "merge" || action === "close";
@@ -132,7 +137,7 @@ export function taskHolds(record: Subject, action: Action, facts: Facts = {}) {
             : [],
       });
   }
-  let blockers: TaskRecord[] = [];
+  let blockers: T[] = [];
   if (action === "move") {
     if (facts.assigned)
       holds.push({ kind: "start-waits", reason: "assigned", endedBy: "firstmate", calls: [] });

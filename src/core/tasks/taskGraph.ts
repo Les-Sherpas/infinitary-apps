@@ -1219,10 +1219,10 @@ export class TaskGraph {
   }
 
   /** Explicit Start spends a gate but not a dependency. The approved base covers only open work. */
-  requestedStartHolds(
+  requestedStartHolds<T extends TaskRecord | ClosedBlocker = TaskRecord>(
     record: TaskRecord,
     requested: "tool" | "captain",
-    linked = this.blockers(record.id),
+    linked: (TaskRecord | T)[] = this.blockers(record.id),
   ) {
     const result = taskHolds(record, "start", {
       requested,
