@@ -78,6 +78,8 @@ it("drops only active setup operations on restart, with a translatable failure",
             kind,
             title: setup ? "Install Codex CLI" : "Set up a project",
             status: "running",
+            // Boot requeues work with no recorded session before installer recovery runs.
+            ...(kind === "work" ? { sessionFile: `${id}.jsonl` } : {}),
             ...(deviceId ? { deviceId } : {}),
           });
           (kind === "operation" && setup ? dropped : kept).push(id);
