@@ -2969,7 +2969,6 @@
         ],
         "issues": [
           "fm-connect-chip-note text: API key",
-          "fm-connect-chip-note text: install Claude Code first",
           "fm-custom-mono text: https://llm.example.test/v1",
           "fm-custom-mono text: qwen3-coder-480b",
           "fm-tab-strip vertical overflow",

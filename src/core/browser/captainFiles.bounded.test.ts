@@ -4,8 +4,8 @@ import { join } from "node:path";
 import { WINDOW_ANSWER_WAIT_MS, windowAskSchema } from "@shared/windowAsks";
 import { expect, it, vi } from "vitest";
 import { heldAsks } from "../connection/heldAsks";
-import { ViewWindows } from "../viewWindows";
-import { attachPick, pickerAt } from "./captainFiles";
+import { pickerAt, ViewWindows } from "../viewWindows";
+import { attachPick } from "./captainFiles";
 
 // A held page gets exactly the chosen files or none (docs/task-browser.md, A page that asks for a file).
 const pdf = readFileSync(join(__dirname, "../../../tests/fixtures/pdf/boiler-service-report.pdf"));

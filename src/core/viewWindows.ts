@@ -11,12 +11,28 @@ import {
   windowAnswerWait,
   windowAskSchema,
 } from "@shared/windowAsks";
+import type { FilePicker } from "./browser/captainFiles";
 import { LOCAL_CLIENT } from "./connection/connection";
 import { contractChange } from "./connection/contractChanges";
 import type { CoreActor } from "./dispatcher";
 
 /** A window answers asks (`window-asks.md`). */
 export const WINDOW_ASKS = contractChange("window-asks");
+
+const BROWSER_FILES = contractChange("prompts-reach-you");
+
+export function pickerAt(windows: Pick<ViewWindows, "ask">): FilePicker {
+  return async (deviceId, request) =>
+    (
+      await windows.ask(
+        { deviceId, name: deviceId },
+        "inf:devices:browser-files",
+        [request],
+        undefined,
+        { change: BROWSER_FILES },
+      )
+    ).result;
+}
 
 type Waiting = {
   deviceId: string;

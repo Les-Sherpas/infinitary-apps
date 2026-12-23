@@ -22,8 +22,8 @@ import { ANSWER_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { expectNoCard, shownCard } from "./stack";
 
 /**
- * F14 (captain lock 2026-09-20): the app ships no Claude client and downloads
- * none - it runs the Claude Code the person installed. These tests are the
+ * F14: the app ships no Claude client and sign-in never installs one.
+ * Only a separate Install action can start setup. These tests are the
  * product-level evidence for the two ways that can fail:
  *
  *  - no client on the machine: the account is NOT signed out (its credential
@@ -146,7 +146,7 @@ test("a Claude Code older than the SDK's own is named with both versions", async
   }
 });
 
-test("with no Claude Code and no account, the Claude chip is disabled with the install note", async () => {
+test("with no Claude Code and no account, sign-in stays disabled beside the installation action", async () => {
   const userDataDir = scratchDir("infinitary-e2e-");
   const app = await launchApp({
     withMockProvider: true,
@@ -159,7 +159,10 @@ test("with no Claude Code and no account, the Claude chip is disabled with the i
     await expect(chip).toBeVisible({ timeout: 15_000 });
     await expect(chip).toBeDisabled();
     await expect(chip).toHaveAccessibleDescription(CLAUDE_CLIENT_MISSING_TEXT);
-    await expect(chip.getByText(CLAUDE_CHIP_INSTALL_NOTE)).toBeVisible();
+    const install = app.page.getByRole("button", { name: "Install Claude Code", exact: true });
+    await expect(install).toBeVisible();
+    await expect(install).toBeEnabled();
+    await expect(chip.getByText(CLAUDE_CHIP_INSTALL_NOTE)).toHaveCount(0);
   } finally {
     await app.close();
   }

@@ -2,25 +2,9 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type BrowserFileRequest, browserFileAnswer } from "@shared/browserFiles";
-import { contractChange } from "../connection/contractChanges";
 import { writePiece } from "../files/pieces";
-import type { ViewWindows } from "../viewWindows";
 
-const BROWSER_FILES = contractChange("prompts-reach-you");
 export type FilePicker = (deviceId: string, request: BrowserFileRequest) => Promise<unknown>;
-
-export function pickerAt(windows: Pick<ViewWindows, "ask">): FilePicker {
-  return async (deviceId, request) =>
-    (
-      await windows.ask(
-        { deviceId, name: deviceId },
-        "inf:devices:browser-files",
-        [request],
-        undefined,
-        { change: BROWSER_FILES },
-      )
-    ).result;
-}
 
 /** Chromium reads these paths later, when the page submits. Keep them until the browser ends. */
 export async function attachPick(
