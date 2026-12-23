@@ -1,0 +1,198 @@
+import type { ReleaseFact } from "@shared/taskAsks";
+import { afterEach, describe, expect, it } from "vitest";
+import { freshDatabase } from "../../../tests/helpers/database";
+import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { AskBoard } from "../orchestrator/askBoard";
+import { AskEnding } from "../orchestrator/askEnding";
+import { seedProject } from "../workspace/seedProject";
+import type { ReadFact, ReleaseWant } from "./releaseFacts";
+import { seedTask } from "./seedTask";
+import { TaskProtocol } from "./taskProtocol";
+import { TaskService } from "./taskService";
+
+/**
+ * The core read behind the task board's Your asks (INF-16976's approved
+ * plan, part 1, "asks-board"; docs/task-board.md, "Your asks"), over a real
+ * task record, the open work list's rule (`AskEnding.ownWorkOf`) and the
+ * board's own rows. The release facts are given as a project's git would
+ * answer them; their reading from git is releaseFacts.integration.test.ts's.
+ */
+
+const DAY = 24 * 60 * 60 * 1000;
+const NOW = Date.UTC(2026, 11, 20, 12);
+
+function fixture() {
+  const clock = { t: NOW - 20 * DAY };
+  const now = () => clock.t;
+  const db = freshDatabase();
+  seedProject(db, { id: "shop", name: "shop", path: "/projects/shop", delivery: "direct-pr" });
+  const tasks = new TaskService({ db, strict: true, now });
+  const ending = new AskEnding({
+    tasks,
+    openCards: () => [],
+    storedCard: () => undefined,
+    shownAt: () => 0,
+    seenCards: () => [],
+  });
+  const protocol = new TaskProtocol({
+    tasks,
+    repos: { get: () => undefined },
+    cards: { listOpen: () => [], snapshot: () => [] },
+    coalesceMs: 1,
+    broadcastEvent: () => {},
+    emit: () => {},
+    now,
+  });
+  const facts = new Map<string, ReleaseFact>();
+  const wanted: ReleaseWant[][] = [];
+  const asks = new AskBoard({
+    tasks,
+    ending,
+    board: () => protocol.board(),
+    views: (ids) => protocol.viewsOf(ids),
+    facts: {
+      read: (wants) => {
+        wanted.push([...wants]);
+        const known = new Map<string, ReadFact>();
+        for (const want of wants) {
+          const fact = facts.get(want.taskId);
+          if (fact) known.set(want.taskId, { fact });
+        }
+        return known;
+      },
+    },
+    folder: () => "/projects/shop",
+    now,
+    moved: () => {},
+  });
+  /** A message at `at` that started `taskId` as its own work, or tied it with `tie`. */
+  const message = (id: string, text: string, taskId: string, tie = false) => {
+    tasks.capture.openAsk({ id, text, at: clock.t });
+    tasks.capture.attachAsk(id, taskId, "tool:spawn_crewmate", true, tie);
+    tasks.capture.closeAsk(id, "closed");
+  };
+  const work = (id: string, title: string) => {
+    clock.t += 60_000;
+    return seedTask(tasks, { id, title, status: "running", repoId: "shop" });
+  };
+  const merge = (id: string, sha: string) => {
+    seedDelivery(tasks, id, { mergedSha: sha });
+    tasks.close(id, { status: "done", reason: "merged", actor: "host" });
+  };
+  const read = () => {
+    // Each read builds again: past the build throttle.
+    clock.t += 3_000;
+    return asks.read();
+  };
+  return { db, tasks, clock, message, work, merge, facts, wanted, read, protocol };
+}
+
+let opened: ReturnType<typeof fixture> | undefined;
+afterEach(() => {
+  opened?.protocol.dispose();
+  opened?.db.close();
+  opened = undefined;
+});
+
+describe("Your asks' read (tasks.asks)", () => {
+  // Plan: "each followed captain message whose own work holds a task the
+  // board lists (askCoverage, the open work list's rule, tied tasks left out)".
+  it("lists followed messages whose own work the board lists, newest first, tied work and taken-back messages left out", () => {
+    const h = (opened = fixture());
+    h.work("t-dark", "Add a dark theme");
+    h.message("a-dark", "Add a dark theme to settings", "t-dark");
+    h.work("t-tied", "Fix the footer");
+    h.message("a-tied", "How is the footer going?", "t-tied", true);
+    h.work("t-back", "Rename the export button");
+    h.message("a-back", "Rename the export button", "t-back");
+    h.tasks.capture.takeBack("a-back");
+    h.work("t-drop", "Try a new font");
+    h.message("a-drop", "Try a new font", "t-drop");
+    h.tasks.close("t-drop", { status: "dropped", reason: "cancelled", actor: "host" });
+    h.work("t-old", "Old answered question");
+    h.message("a-old", "What did we ship in May?", "t-old");
+    h.tasks.close("t-old", { status: "done", reason: "finished", actor: "host" });
+    h.clock.t += 8 * DAY;
+    h.work("t-new", "Sort the backlog by age");
+    h.message("a-new", "Sort the backlog by age", "t-new");
+    h.work("t-both", "Write the release note");
+    h.tasks.capture.attachAsk("a-new", "t-both", "tool:spawn_crewmate", true);
+
+    const answer = h.read();
+
+    expect(answer.asks.map((ask) => ask.id)).toEqual(["a-new", "a-dark"]);
+    expect(answer.asks[0]?.taskIds.sort()).toEqual(["t-both", "t-new"]);
+    expect(answer.asks[1]).toMatchObject({ words: "Add a dark theme to settings", taskIds: ["t-dark"] });
+    expect(answer.asks[1]?.cut).toBeUndefined();
+    expect(answer.tasks).toEqual([]);
+  });
+
+  // Plan: "Each ask carries its sent time, its words cut at 280 characters".
+  it("cuts a message's words at 280 characters and says so", () => {
+    const h = (opened = fixture());
+    const words = `Please ${"tidy the settings page ".repeat(20)}`.trim();
+    expect(words.length).toBeGreaterThan(400);
+    h.work("t-long", "Tidy settings");
+    h.message("a-long", words, "t-long");
+
+    const [ask] = h.read().asks;
+
+    expect(ask?.cut).toBe(true);
+    expect(ask?.words.length).toBeLessThanOrEqual(280);
+    expect(words.startsWith(ask?.words.replace(/…$/, "").trimEnd() ?? "-")).toBe(true);
+  });
+
+  // Plan: "The read carries at most the 200 newest asks."
+  it("carries the 200 newest of 205 qualifying messages", () => {
+    const h = (opened = fixture());
+    for (let i = 0; i < 205; i += 1) {
+      h.work(`t-${i}`, `Work ${i}`);
+      h.message(`a-${i}`, `Ask ${i}`, `t-${i}`);
+    }
+
+    const answer = h.read();
+
+    expect(answer.asks).toHaveLength(200);
+    expect(answer.asks[0]?.id).toBe("a-204");
+    expect(answer.asks.at(-1)?.id).toBe("a-5");
+  });
+
+  // The captain's keep answer on the plan: "Until seven days after its work
+  // is closed and in effect".
+  it("keeps a message until seven days after its merged work is closed and in the home's build", () => {
+    const h = (opened = fixture());
+    h.clock.t = NOW - 9 * DAY;
+    h.work("t-live", "Shipped last week");
+    h.message("a-live", "Ship the export fix", "t-live");
+    h.merge("t-live", "a".repeat(40));
+    h.facts.set("t-live", { kind: "build", holds: true, version: "0.8.21", lacking: [] });
+    h.work("t-wait", "Merged, not in the app yet");
+    h.message("a-wait", "Ship the import fix", "t-wait");
+    h.merge("t-wait", "b".repeat(40));
+    h.facts.set("t-wait", { kind: "build", holds: false, version: "0.8.21", lacking: [] });
+    h.clock.t = NOW - 3 * DAY;
+    h.work("t-recent", "Shipped three days ago");
+    h.message("a-recent", "Ship the sync fix", "t-recent");
+    h.merge("t-recent", "c".repeat(40));
+    h.facts.set("t-recent", { kind: "build", holds: true, version: "0.8.21", lacking: [] });
+    h.clock.t = NOW;
+
+    const answer = h.read();
+
+    expect(answer.asks.map((ask) => ask.id)).toEqual(["a-recent", "a-wait"]);
+    // The board no longer lists the waiting merge: its row rides the answer.
+    expect(answer.tasks.map((task) => task.id)).toEqual(["t-wait"]);
+    expect(answer.releases).toEqual({
+      "t-wait": { kind: "build", holds: false, version: "0.8.21", lacking: [] },
+      "t-recent": { kind: "build", holds: true, version: "0.8.21", lacking: [] },
+    });
+    // Off-board merges ask when their change took effect; listed ones do not.
+    const wants = h.wanted.at(-1) ?? [];
+    expect(wants.find((want) => want.taskId === "t-wait")).toMatchObject({
+      commit: "b".repeat(40),
+      folder: "/projects/shop",
+      since: true,
+    });
+    expect(wants.find((want) => want.taskId === "t-recent")?.since).toBeUndefined();
+  });
+});

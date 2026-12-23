@@ -68,6 +68,7 @@ async function quiesce(services: CoreServices, stopCopies: () => void): Promise<
   services.ticker.stop();
   services.corrections?.stop();
   services.stopWorkPresentation();
+  services.stopAsks();
   services.scheduler.stop();
   const firstmate = services.firstmate.dispose();
   const crew = services.supervisor.disposeAll();

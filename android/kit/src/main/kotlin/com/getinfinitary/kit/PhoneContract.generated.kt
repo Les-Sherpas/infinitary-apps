@@ -762,6 +762,7 @@ enum class PhonePanelRequest(val raw: String) {
     `sqlQuery`("inf:sql:query"),
     `taskPin`("inf:task:pin"),
     `taskRun`("inf:task:run"),
+    `tasksAsks`("inf:tasks:asks"),
     `tasksBoard`("inf:tasks:board"),
     `tasksCrewmate`("inf:tasks:crewmate"),
     `tasksCrewmateLive`("inf:tasks:crewmate:live"),
@@ -786,7 +787,7 @@ enum class PhonePanelRequest(val raw: String) {
         val pushes: Set<String> = setOf("inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
 
         /** The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work. */
-        val cardReads: Set<PhonePanelRequest> by lazy { setOf(`automationKept`, `automationList`, `batchesList`, `cardsList`, `computersResources`, `feedRecent`, `forgesChanges`, `knowledgeCollections`, `knowledgeConcepts`, `knowledgeDirection`, `knowledgeDirections`, `knowledgeEntry`, `knowledgeFindings`, `knowledgeGraph`, `quotaSnapshot`, `settingsCurrent`, `sqlQuery`, `tasksBoard`, `tasksDetail`, `tasksSearch`) }
+        val cardReads: Set<PhonePanelRequest> by lazy { setOf(`automationKept`, `automationList`, `batchesList`, `cardsList`, `computersResources`, `feedRecent`, `forgesChanges`, `knowledgeCollections`, `knowledgeConcepts`, `knowledgeDirection`, `knowledgeDirections`, `knowledgeEntry`, `knowledgeFindings`, `knowledgeGraph`, `quotaSnapshot`, `settingsCurrent`, `sqlQuery`, `tasksAsks`, `tasksBoard`, `tasksDetail`, `tasksSearch`) }
 
         const val change = "panels-on-the-phone"
         const val appPanelsChange = "app-panels-on-the-phone"

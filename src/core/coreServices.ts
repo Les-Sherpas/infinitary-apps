@@ -112,6 +112,7 @@ import type { KeptFilesControl } from "./tasks/homeTaskFiles";
 import type { KeptRunning } from "./tasks/keptRunning";
 import type { LeftoverPrograms } from "./tasks/leftoverPrograms";
 import type { TaskProtocol } from "./tasks/taskProtocol";
+import type { AskBoard } from "./orchestrator/askBoard";
 import type { TaskService } from "./tasks/taskService";
 import type { TaskTimeline } from "./tasks/taskTimeline";
 import type { UpdateChecker } from "./update/updateChecker";
@@ -202,6 +203,10 @@ export type CoreServices = {
   timeline: TaskTimeline;
   /** The task protocol's reads and emitter (P3): board, detail, projects, feed. */
   taskProtocol: TaskProtocol;
+  /** Your asks (docs/task-board.md, "Your asks"). */
+  askBoard: AskBoard;
+  /** Stops Your asks' release looks and its catch-up. */
+  stopAsks: () => void;
   firstmate: FirstmateAgent;
   /** The first launch: the gate on the stage and the once-only welcome (docs/first-launch.md). */
   firstRun: FirstRunService;

@@ -128,6 +128,13 @@ function ownOf(
   );
 }
 
+/**
+ * How many messages one read-ahead reads for `ownWorkOf`: each costs one
+ * statement per kind of link, so a batch keeps the statements few while a
+ * read that stops early reads little past where it stopped.
+ */
+const OWN_WORK_BATCH = 50;
+
 export function askEndingOf(
   tasks: TaskService,
   cards: {
@@ -174,6 +181,31 @@ export class AskEnding {
       const asks = this.host.tasks.capture.openThreadAsks(running);
       this.host.tasks.capture.readThreadsAhead(asks.map((ask) => ask.id));
       return asks.map((ask) => this.withCoverage(ask));
+    });
+  }
+
+  /**
+   * Each message's own work (`ownWork`), read in one projection with the
+   * walk's read-ahead in batches: Your asks reads every followed message's,
+   * as the open work list reads each open one's. `until` stops the walk
+   * once it answers true for the messages read so far.
+   */
+  ownWorkOf(
+    askIds: readonly string[],
+    until?: (own: ReadonlyMap<string, TaskCoverageFields[]>) => boolean,
+  ): Map<string, TaskCoverageFields[]> {
+    return this.host.tasks.readProjection(() => {
+      const own = new Map<string, TaskCoverageFields[]>();
+      for (let from = 0; from < askIds.length; from += OWN_WORK_BATCH) {
+        const batch = askIds.slice(from, from + OWN_WORK_BATCH);
+        this.host.tasks.capture.readThreadsAhead(batch);
+        for (const id of batch) {
+          const ask = this.host.tasks.capture.getAsk(id);
+          if (ask) own.set(id, this.ownWork(this.withCoverage(ask)));
+        }
+        if (until?.(own)) break;
+      }
+      return own;
     });
   }
 

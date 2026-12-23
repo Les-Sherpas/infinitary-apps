@@ -30,6 +30,7 @@ import {
   type TaskBoardDelta,
   type TaskDetail,
 } from "./tasks";
+import type { TaskAsks } from "./taskAsks";
 import { usageQuerySchema, usageTaskCostsQuerySchema, usageTasksQuerySchema } from "./usage";
 import { usageWrappedQuerySchema, WRAPPED_POLL_MS } from "./usageWrapped";
 
@@ -613,6 +614,23 @@ export const readCatalog = {
     toRequest: (args) => [args.query],
     invalidate: { pushes: ["inf:tasks", "inf:tasks:delta"] },
     description: "Closed work older than the board's window, or dropped, matching typed text.",
+  }),
+  // Your asks (docs/task-board.md, "Your asks"): re-read when the board
+  // moves, since its rows are the board's, and on `task_asks`, which the
+  // home sends when a release fact or its own catch-up moved the answer. An
+  // answer with the seq already held says nothing new.
+  "tasks.asks": entry({
+    channel: "inf:tasks:asks",
+    args: noArgs,
+    toRequest: () => [],
+    invalidate: {
+      pushes: ["inf:tasks", "inf:tasks:delta"],
+      events: (event) => event.type === "task_asks",
+      sameValue: (current, next) => (current as TaskAsks).seq >= (next as TaskAsks).seq,
+    },
+    // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+    description:
+      "Your asks: each followed message of yours whose own work holds a task the board lists, newest first, with its work's ids and where merged work stands in a release.",
   }),
   // The tasks the window's words name by exact key, live or closed at any
   // age (INF-3896): one request for every key the board does not list.

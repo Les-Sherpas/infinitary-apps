@@ -368,6 +368,15 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     repoId: z.string(),
   }),
   /**
+   * Your asks moved with no board push saying so (docs/task-board.md, "Your
+   * asks"): a release fact came in, or the home caught up after a burst of
+   * board moves. A board showing Your asks reads it again; no feed line.
+   */
+  z.object({
+    type: z.literal("task_asks"),
+    seq: z.number(),
+  }),
+  /**
    * Which runbooks are on may have changed: a switch, a copy, an added or
    * removed runbook, or a built-in turned back on for an offer in use
    * (docs/runbooks.md, "Panels"). A window reads the runbooks again for the

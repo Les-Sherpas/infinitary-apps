@@ -644,6 +644,18 @@ export class AskStore {
     return rows.map(fromRow);
   }
 
+  /**
+   * The followed messages the captain did not take back, newest first, each
+   * with only its id, time and words: what Your asks reads (`AskBoard`).
+   */
+  listFollowedNewest(): Pick<AskRecord, "id" | "at" | "text">[] {
+    return prepared(
+      this.db,
+      `SELECT id, at, text FROM captain_asks WHERE followed = 1 AND taken_back_at IS NULL
+       ORDER BY at DESC, rowid DESC`,
+    ).all() as Pick<AskRecord, "id" | "at" | "text">[];
+  }
+
   /** Every ask, oldest first (tests and the offline scripts). */
   list(): AskRecord[] {
     const rows = this.db.prepare("SELECT * FROM captain_asks ORDER BY at, rowid").all() as Row[];
