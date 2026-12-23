@@ -1,4 +1,5 @@
 import type { AutomationSpec, AutomationWatchPreview } from "@shared/automation";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Button } from "../design";
@@ -61,8 +62,8 @@ export function WatchPreview({
         <>
           <span style={NOTE_STYLE}>
             {m.settingsAutomationWatchPreviewLines({
-              shown: String(shown.answer.lines.length),
-              total: String(shown.answer.total),
+              shown: formatNumber(shown.answer.lines.length),
+              total: formatNumber(shown.answer.total),
             })}
           </span>
           <ol
