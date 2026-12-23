@@ -500,7 +500,14 @@ export class SessionHost {
       return { answered: answered.slice(0, 100) } as WorkOrderResponse<C>;
     }
     const [fields] = request as [{ task: string; orderId?: string; stay?: number }];
-    if (typeof fields.task === "string" && fields.stay !== undefined)
+    // A move's rehearsal names the stay it would land as and changes nothing
+    // here (docs/helper.md, "A move's rehearsal"): its own read of the saved
+    // stay judges it, and `move-in` begins the stay.
+    if (
+      typeof fields.task === "string" &&
+      fields.stay !== undefined &&
+      channel !== "inf:working-copy:move-check"
+    )
       await heldStay(this.stayHost, this.hold(fields.task), fields.stay);
     if (channel === "inf:session:copy") {
       const [copy] = request as WorkOrderRequest<"inf:session:copy">;
