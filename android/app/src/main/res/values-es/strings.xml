@@ -4030,6 +4030,7 @@
     <string name="phoneCardsAddPhotos">Agregar fotos</string>
     <string name="phoneCardsAnswerRequiredFirst">Primero responde cada pregunta obligatoria.</string>
     <string name="phoneCardsApprovalAsks">Cada Permitir aquí pide %1$s.</string>
+    <string name="phoneCardsApprovalComputer">Usa un Mac o PC con Windows configurado para aprobar el uso de secretos.</string>
     <string name="phoneCardsApprovalOnDevices">%1$s no puede confirmar que eres tú, así que permítelo esta vez en %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">%1$s no aceptó esta decisión. El uso sigue esperando.</string>
     <string name="phoneCardsApprovalTurnOn">Para permitir aquí, activa Aprueba usos de secretos en Configuración. También puedes permitir en %1$s.</string>
@@ -5815,12 +5816,14 @@
     <string name="secretsKeyOpenTitle">Elegir su clave de recuperación aparte</string>
     <string name="secretsKeySaveMessage">Guarda esta clave separada del archivo. Quien tenga ambos puede leer los secretos guardados. La clave no se puede restablecer.</string>
     <string name="secretsKeySaveTitle">Guardar la clave de recuperación aparte</string>
+    <string name="secretsMacConfirmAlways">permitir %1$s usos en %2$s y permitir siempre sus secretos para cualquier programa</string>
     <string name="secretsMacConfirmBring">dar claves guardadas a un programa una vez para traer secretos en %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="one">permitir una vez %1$s uso de Secretos en %2$s</item>
         <item quantity="many">permitir una vez %1$s usos de Secretos en %2$s</item>
         <item quantity="other">permitir una vez %1$s usos de Secretos en %2$s</item>
     </plurals>
+    <string name="secretsMacConfirmShort">permitir esta lectura en %1$s durante %2$s minutos o %3$s usos, lo que ocurra primero</string>
     <plurals name="secretsMacConfirmTask">
         <item quantity="one">permitir %1$s uso de Secretos para su tarea en %2$s</item>
         <item quantity="many">permitir %1$s usos de Secretos para sus tareas en %2$s</item>
@@ -5878,9 +5881,11 @@
     <string name="secretsWindowAdded">%1$s añadió %2$s a Secretos.</string>
     <string name="secretsWindowApprover">%1$s confirmó que %2$s aprueba usos de Secretos.</string>
     <string name="secretsWindowCancelled">%1$s canceló la solicitud pendiente de %2$s.</string>
+    <string name="secretsWindowDecision">Confirmado en %1$s: %2$s</string>
     <string name="secretsWindowEnded">%1$s terminó el acceso a %2$s.</string>
     <string name="secretsWindowForgot">%1$s olvidó %2$s en Secretos.</string>
     <string name="secretsWindowHistory">%1$s eliminó el historial de uso de Secretos.</string>
+    <string name="secretsWindowNamedDecision">Confirmado en %1$s: %3$s — %2$s</string>
     <string name="secretsWindowReplaced">%1$s reemplazó %2$s en Secretos.</string>
     <string name="sentFilePasted">Texto pegado</string>
     <string name="sentPictureGone">Su copia guardada ya no está</string>

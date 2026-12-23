@@ -59,7 +59,7 @@ The journal makes each use durable: after a restart a consumed use with no recor
 
 Protected rules apply conjunctively to all required secrets and operation facts; Never precedes a secret set to Always allowed, then Ask, then Allow, and no match asks (`docs/secrets.md`, "Always allowed").
 Always allowed is a per-secret setting in the protected authority record, never an Allow rule without an operation, and the administrator's `disableSecretsWithoutAsking` policy stops it from applying.
-Rules live in a record checked by a custody key, with its head in custody, and are saved only with fresh local authentication of that exact revision; an Allow rule always names one operation.
+Rules live in a record checked by a custody key, with its head in custody, and are saved with fresh local confirmation or a signed decision from an enrolled approving computer for the exact use or revision; an Allow rule always names one operation.
 New operations begin at Ask and human Allow requires fresh system authentication, except an app sign-in's own brokered use ("App sign-ins").
 A task's ask waits for the captain until it is answered, withdrawn, a bound fact changes or its task closes; any other use, such as an app service's, ends after 300 seconds.
 Each confirmation, local or a phone's, binds a fresh 300-second window from when it is asked, and the click still re-checks every bound fact.
@@ -82,6 +82,8 @@ The app composes Linux custody with that boundary.
 [Integrations](integrations.md), AccountVault, forge, browser and device owners retain protocols, sign-in lifecycle and renewal; Secrets must not become a second renewer.
 Platform custody, delegated custody and ephemeral adapters implement the same contract without claiming identical guarantees or recursively storing their own roots.
 Authenticated remote approval needs exact digest, nonce, expiry, enrollment generation and enforcing-home binding; an ordinary paired-device role alone is insufficient.
+An approving Mac or Windows PC signs each lasting choice under its own confirmation; the home checks its pairing and the signed scope, spends the challenge once and saves through the authority writer.
+Phones keep the computer-only link for those choices.
 A device enrolls only by the captain's confirmation on the enforcing home after comparing a code from its key, and [Devices](../docs/devices.md)' pairing stays a separate identity ([`../docs/secrets.md`](../docs/secrets.md), "Remote decisions").
 
 ## Failure and recovery

@@ -106,6 +106,7 @@
   "phoneCardsAddPhotos": "Add photos",
   "phoneCardsAnswerRequiredFirst": "Answer each required question first.",
   "phoneCardsApprovalAsks": "Each Allow here asks for {confirmation}.",
+  "phoneCardsApprovalComputer": "Use a Mac or Windows PC set up to approve secret uses.",
   "phoneCardsApprovalOnDevices": "{computer} cannot confirm it is you, so allow this once on {devices}.",
   "phoneCardsApprovalStillWaiting": "{computer} did not accept this decision. The use is still waiting.",
   "phoneCardsApprovalTurnOn": "To allow here, turn on Approves secret uses in Settings. You can also allow on {computer}.",

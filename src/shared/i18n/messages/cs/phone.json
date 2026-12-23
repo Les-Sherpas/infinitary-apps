@@ -110,6 +110,7 @@
   "phoneCardsAddPhotos": "Přidat fotky",
   "phoneCardsAnswerRequiredFirst": "Nejdřív odpovězte na všechny povinné otázky.",
   "phoneCardsApprovalAsks": "Každé „Povolit“ zde vyžaduje {confirmation}.",
+  "phoneCardsApprovalComputer": "Použijte Mac nebo počítač s Windows nastavený ke schvalování použití tajných údajů.",
   "phoneCardsApprovalOnDevices": "Počítač {computer} nemůže ověřit vaši totožnost, a proto to jednou povolte na zařízení {devices}.",
   "phoneCardsApprovalStillWaiting": "Počítač {computer} toto rozhodnutí nepřijal. Použití stále čeká.",
   "phoneCardsApprovalTurnOn": "Chcete-li povolovat zde, zapněte v Nastavení „Schvaluje použití tajných údajů“. Povolit můžete i na počítači {computer}.",

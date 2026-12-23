@@ -3367,6 +3367,7 @@
 "phoneCardsAddPhotos" = "写真を追加";
 "phoneCardsAnswerRequiredFirst" = "先に必須の質問すべてに答えてください。";
 "phoneCardsApprovalAsks" = "ここでの「許可」のたびに %1$@ が求められます。";
+"phoneCardsApprovalComputer" = "シークレットの使用を承認できるよう設定した Mac または Windows PC で操作してください。";
 "phoneCardsApprovalOnDevices" = "%1$@ ではご本人の確認ができません。%2$@ で、今回だけ許可してください。";
 "phoneCardsApprovalStillWaiting" = "%1$@ はこの判断を受け付けませんでした。使用はまだ待機しています。";
 "phoneCardsApprovalTurnOn" = "ここで許可するには、「設定」で「シークレットの使用を承認」をオンにしてください。%1$@ で許可することもできます。";
@@ -4802,7 +4803,9 @@
 "secretsKeyOpenTitle" = "対応する別の復元キーを選択";
 "secretsKeySaveMessage" = "このキーはアーカイブとは別に保管してください。両方を持つ人は誰でも保存されたシークレットを読めます。キーのリセットはできません。";
 "secretsKeySaveTitle" = "アーカイブとは別の復元キーを保存";
+"secretsMacConfirmAlways" = "%2$@ で %1$@ 件の使用を許可し、すべてのプログラムによるこれらのシークレットの使用を常に許可する";
 "secretsMacConfirmBring" = "%1$@ でシークレットを取り込むため、保管中のキーをプログラムに一度だけ渡す";
+"secretsMacConfirmShort" = "%1$@ でこの読み取りを %2$@ 分間または %3$@ 回のいずれか早い方まで許可する";
 "secretsMacHomeCannotConfirm" = "%2$@ ではご本人の確認ができません。%1$@ でこの使用を許可してください。";
 "secretsMacSaveOnHomeTask" = "%1$@で決定を保存してください。このコンピューターで許可できるのは今回のみか、このタスクでの許可です。";
 "secretsMoveReasonApprovers" = "一等航海士のシークレットと承認するデバイスを %1$@ へ移し、%1$@ だけが開けるように封をします。";
@@ -4835,9 +4838,11 @@
 "secretsWindowAdded" = "%1$@ がシークレットに %2$@ を追加しました。";
 "secretsWindowApprover" = "%1$@ が、%2$@ でシークレットの使用を承認できるよう確認しました。";
 "secretsWindowCancelled" = "%1$@ が %2$@ の保留中のリクエストを取り消しました。";
+"secretsWindowDecision" = "%1$@ で確認済み：%2$@";
 "secretsWindowEnded" = "%1$@ が %2$@ へのアクセスを終了しました。";
 "secretsWindowForgot" = "%1$@ がシークレットの %2$@ を削除しました。";
 "secretsWindowHistory" = "%1$@ がシークレットの使用履歴を削除しました。";
+"secretsWindowNamedDecision" = "%1$@ で確認済み：%3$@ — %2$@";
 "secretsWindowReplaced" = "%1$@ がシークレットの %2$@ を置き換えました。";
 "sentFilePasted" = "貼り付けたテキスト";
 "sentPictureGone" = "保存したコピーがありません";

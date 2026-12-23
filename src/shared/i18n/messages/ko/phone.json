@@ -104,6 +104,7 @@
   "phoneCardsAddPhotos": "사진 추가",
   "phoneCardsAnswerRequiredFirst": "필수 질문에 먼저 모두 답하세요.",
   "phoneCardsApprovalAsks": "여기에서 허용할 때마다 {confirmation}을(를) 요청해요.",
+  "phoneCardsApprovalComputer": "비밀 사용 승인용으로 설정한 Mac 또는 Windows PC를 사용하세요.",
   "phoneCardsApprovalOnDevices": "{computer}은(는) 본인인지 확인할 수 없어요. {devices}에서 이번 한 번만 허용하세요.",
   "phoneCardsApprovalStillWaiting": "{computer}에서 이 결정을 받아들이지 않았어요. 사용은 아직 기다리고 있어요.",
   "phoneCardsApprovalTurnOn": "여기에서 허용하려면 설정에서 비밀 정보 사용 승인을 켜세요. {computer}에서 허용할 수도 있어요.",

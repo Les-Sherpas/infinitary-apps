@@ -3766,6 +3766,7 @@
     <string name="phoneCardsAddPhotos">写真を追加</string>
     <string name="phoneCardsAnswerRequiredFirst">先に必須の質問すべてに答えてください。</string>
     <string name="phoneCardsApprovalAsks">ここでの「許可」のたびに %1$s が求められます。</string>
+    <string name="phoneCardsApprovalComputer">シークレットの使用を承認できるよう設定した Mac または Windows PC で操作してください。</string>
     <string name="phoneCardsApprovalOnDevices">%1$s ではご本人の確認ができません。%2$s で、今回だけ許可してください。</string>
     <string name="phoneCardsApprovalStillWaiting">%1$s はこの判断を受け付けませんでした。使用はまだ待機しています。</string>
     <string name="phoneCardsApprovalTurnOn">ここで許可するには、「設定」で「シークレットの使用を承認」をオンにしてください。%1$s で許可することもできます。</string>
@@ -5411,10 +5412,12 @@
     <string name="secretsKeyOpenTitle">対応する別の復元キーを選択</string>
     <string name="secretsKeySaveMessage">このキーはアーカイブとは別に保管してください。両方を持つ人は誰でも保存されたシークレットを読めます。キーのリセットはできません。</string>
     <string name="secretsKeySaveTitle">アーカイブとは別の復元キーを保存</string>
+    <string name="secretsMacConfirmAlways">%2$s で %1$s 件の使用を許可し、すべてのプログラムによるこれらのシークレットの使用を常に許可する</string>
     <string name="secretsMacConfirmBring">%1$s でシークレットを取り込むため、保管中のキーをプログラムに一度だけ渡す</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="other">%2$s でシークレットの使用 %1$s 件を1回だけ許可する</item>
     </plurals>
+    <string name="secretsMacConfirmShort">%1$s でこの読み取りを %2$s 分間または %3$s 回のいずれか早い方まで許可する</string>
     <plurals name="secretsMacConfirmTask">
         <item quantity="other">%2$s でシークレットの使用 %1$s 件をそれぞれのタスクで許可する</item>
     </plurals>
@@ -5462,9 +5465,11 @@
     <string name="secretsWindowAdded">%1$s がシークレットに %2$s を追加しました。</string>
     <string name="secretsWindowApprover">%1$s が、%2$s でシークレットの使用を承認できるよう確認しました。</string>
     <string name="secretsWindowCancelled">%1$s が %2$s の保留中のリクエストを取り消しました。</string>
+    <string name="secretsWindowDecision">%1$s で確認済み：%2$s</string>
     <string name="secretsWindowEnded">%1$s が %2$s へのアクセスを終了しました。</string>
     <string name="secretsWindowForgot">%1$s がシークレットの %2$s を削除しました。</string>
     <string name="secretsWindowHistory">%1$s がシークレットの使用履歴を削除しました。</string>
+    <string name="secretsWindowNamedDecision">%1$s で確認済み：%3$s — %2$s</string>
     <string name="secretsWindowReplaced">%1$s がシークレットの %2$s を置き換えました。</string>
     <string name="sentFilePasted">貼り付けたテキスト</string>
     <string name="sentPictureGone">保存したコピーがありません</string>

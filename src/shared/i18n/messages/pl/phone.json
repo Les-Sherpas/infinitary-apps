@@ -110,6 +110,7 @@
   "phoneCardsAddPhotos": "Dodaj zdjęcia",
   "phoneCardsAnswerRequiredFirst": "Najpierw odpowiedz na każde wymagane pytanie.",
   "phoneCardsApprovalAsks": "Każde „Zezwól” tutaj wymaga potwierdzenia: {confirmation}.",
+  "phoneCardsApprovalComputer": "Użyj Maca lub komputera z Windows skonfigurowanego do zatwierdzania użycia sekretów.",
   "phoneCardsApprovalOnDevices": "Komputer {computer} nie może potwierdzić, że to ty, więc zezwól na to raz tutaj: {devices}.",
   "phoneCardsApprovalStillWaiting": "Komputer {computer} nie przyjął tej decyzji. Użycie nadal czeka.",
   "phoneCardsApprovalTurnOn": "Aby zezwalać tutaj, włącz „Zatwierdza użycia sekretów” w Ustawieniach. Możesz też zezwolić na komputerze {computer}.",

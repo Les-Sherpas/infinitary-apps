@@ -3898,6 +3898,7 @@
     <string name="phoneCardsAddPhotos">Fotos hinzufügen</string>
     <string name="phoneCardsAnswerRequiredFirst">Beantworte zuerst jede Pflichtfrage.</string>
     <string name="phoneCardsApprovalAsks">Jedes „Erlauben“ hier fragt nach %1$s.</string>
+    <string name="phoneCardsApprovalComputer">Verwende einen Mac oder Windows-PC, der Geheimnisse freigeben kann.</string>
     <string name="phoneCardsApprovalOnDevices">%1$s kann nicht bestätigen, dass du es bist. Erlaube es darum einmal auf %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">%1$s hat diese Entscheidung nicht angenommen. Die Nutzung wartet weiter.</string>
     <string name="phoneCardsApprovalTurnOn">Um hier zu erlauben, schalte in den Einstellungen „Gibt Geheimnisse frei“ ein. Du kannst auch auf %1$s erlauben.</string>
@@ -5613,11 +5614,13 @@
     <string name="secretsKeyOpenTitle">Den zugehörigen Wiederherstellungsschlüssel wählen</string>
     <string name="secretsKeySaveMessage">Bewahre diesen Schlüssel getrennt vom Archiv auf. Wer beides hat, kann die gespeicherten Geheimnisse lesen. Der Schlüssel lässt sich nicht zurücksetzen.</string>
     <string name="secretsKeySaveTitle">Separaten Wiederherstellungsschlüssel sichern</string>
+    <string name="secretsMacConfirmAlways">%1$s Verwendungen auf %2$s und deren Geheimnisse für jedes Programm immer erlauben</string>
     <string name="secretsMacConfirmBring">einem Programm einmal aufbewahrte Schlüssel geben, um Geheimnisse auf %1$s zu übernehmen</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="one">%1$s Nutzung der Geheimnisse auf %2$s einmal erlauben</item>
         <item quantity="other">%1$s Nutzungen der Geheimnisse auf %2$s einmal erlauben</item>
     </plurals>
+    <string name="secretsMacConfirmShort">diesen Lesezugriff auf %1$s für höchstens %2$s Minuten oder %3$s Zugriffe erlauben, je nachdem, was zuerst eintritt</string>
     <plurals name="secretsMacConfirmTask">
         <item quantity="one">%1$s Nutzung der Geheimnisse auf %2$s für ihre Aufgabe erlauben</item>
         <item quantity="other">%1$s Nutzungen der Geheimnisse auf %2$s für ihre Aufgaben erlauben</item>
@@ -5670,9 +5673,11 @@
     <string name="secretsWindowAdded">%1$s hat %2$s zu Geheimnisse hinzugefügt.</string>
     <string name="secretsWindowApprover">%1$s hat bestätigt, dass %2$s Nutzungen von Geheimnisse freigibt.</string>
     <string name="secretsWindowCancelled">%1$s hat die wartende Anfrage für %2$s abgebrochen.</string>
+    <string name="secretsWindowDecision">Auf %1$s bestätigt: %2$s</string>
     <string name="secretsWindowEnded">%1$s hat den Zugriff auf %2$s beendet.</string>
     <string name="secretsWindowForgot">%1$s hat %2$s in Geheimnisse vergessen.</string>
     <string name="secretsWindowHistory">%1$s hat den Nutzungsverlauf von Geheimnisse gelöscht.</string>
+    <string name="secretsWindowNamedDecision">Auf %1$s bestätigt: %3$s — %2$s</string>
     <string name="secretsWindowReplaced">%1$s hat %2$s in Geheimnisse ersetzt.</string>
     <string name="sentFilePasted">Eingefügter Text</string>
     <string name="sentPictureGone">Die gespeicherte Kopie ist nicht mehr da</string>

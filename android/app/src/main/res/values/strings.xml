@@ -3898,6 +3898,7 @@
     <string name="phoneCardsAddPhotos">Add photos</string>
     <string name="phoneCardsAnswerRequiredFirst">Answer each required question first.</string>
     <string name="phoneCardsApprovalAsks">Each Allow here asks for %1$s.</string>
+    <string name="phoneCardsApprovalComputer">Use a Mac or Windows PC set up to approve secret uses.</string>
     <string name="phoneCardsApprovalOnDevices">%1$s cannot confirm it is you, so allow this once on %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">%1$s did not accept this decision. The use is still waiting.</string>
     <string name="phoneCardsApprovalTurnOn">To allow here, turn on Approves secret uses in Settings. You can also allow on %1$s.</string>
@@ -5613,11 +5614,13 @@
     <string name="secretsKeyOpenTitle">Choose its separate recovery key</string>
     <string name="secretsKeySaveMessage">Keep this key separately from the archive. Anyone with both can read the saved secrets. There is no key reset.</string>
     <string name="secretsKeySaveTitle">Save the separate recovery key</string>
+    <string name="secretsMacConfirmAlways">allow the selected uses (%1$s) on %2$s and always allow their secrets for any program</string>
     <string name="secretsMacConfirmBring">give kept keys to a program once to bring secrets on %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="one">allow %1$s Secrets use once on %2$s</item>
         <item quantity="other">allow %1$s Secrets uses once on %2$s</item>
     </plurals>
+    <string name="secretsMacConfirmShort">allow this read on %1$s for up to %2$s minutes or %3$s uses, whichever comes first</string>
     <plurals name="secretsMacConfirmTask">
         <item quantity="one">allow %1$s Secrets use for its task on %2$s</item>
         <item quantity="other">allow %1$s Secrets uses for their tasks on %2$s</item>
@@ -5670,9 +5673,11 @@
     <string name="secretsWindowAdded">%1$s added %2$s to Secrets.</string>
     <string name="secretsWindowApprover">%1$s confirmed that %2$s approves Secrets uses.</string>
     <string name="secretsWindowCancelled">%1$s cancelled the waiting request for %2$s.</string>
+    <string name="secretsWindowDecision">Confirmed on %1$s: %2$s</string>
     <string name="secretsWindowEnded">%1$s ended access to %2$s.</string>
     <string name="secretsWindowForgot">%1$s forgot %2$s in Secrets.</string>
     <string name="secretsWindowHistory">%1$s deleted the Secrets use history.</string>
+    <string name="secretsWindowNamedDecision">Confirmed on %1$s: %3$s — %2$s</string>
     <string name="secretsWindowReplaced">%1$s replaced %2$s in Secrets.</string>
     <string name="sentFilePasted">Pasted text</string>
     <string name="sentPictureGone">Its saved copy is gone</string>

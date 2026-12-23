@@ -3498,6 +3498,7 @@ phoneCardWebTooLarge
 phoneCardsAddPhotos		
 phoneCardsAnswerRequiredFirst		
 phoneCardsApprovalAsks	confirmation	
+phoneCardsApprovalComputer		
 phoneCardsApprovalOnDevices	computer,devices	
 phoneCardsApprovalStillWaiting	computer	
 phoneCardsApprovalTurnOn	computer	
@@ -5003,8 +5004,10 @@ secretsHistoryExportTitle
 secretsKeyOpenTitle		
 secretsKeySaveMessage		
 secretsKeySaveTitle		
+secretsMacConfirmAlways	count,home	
 secretsMacConfirmBring	home	
 secretsMacConfirmRows	count,home	count
+secretsMacConfirmShort	home,minutes,uses	
 secretsMacConfirmTask	count,home	count
 secretsMacHomeCannotConfirm	devices,home	
 secretsMacSaveOnHomeTask	home	
@@ -5042,9 +5045,11 @@ secretsRowsTitle	count	count
 secretsWindowAdded	computer,secret	
 secretsWindowApprover	computer,device	
 secretsWindowCancelled	computer,secret	
+secretsWindowDecision	computer,decision	
 secretsWindowEnded	computer,secret	
 secretsWindowForgot	computer,secret	
 secretsWindowHistory	computer	
+secretsWindowNamedDecision	computer,decision,secret	
 secretsWindowReplaced	computer,secret	
 sentFilePasted		
 sentPictureGone		

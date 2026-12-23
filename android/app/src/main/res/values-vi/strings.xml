@@ -3766,6 +3766,7 @@
     <string name="phoneCardsAddPhotos">Thêm ảnh</string>
     <string name="phoneCardsAnswerRequiredFirst">Hãy trả lời tất cả các câu hỏi bắt buộc trước.</string>
     <string name="phoneCardsApprovalAsks">Mỗi lần nhấn Cho phép tại đây sẽ yêu cầu %1$s.</string>
+    <string name="phoneCardsApprovalComputer">Dùng máy Mac hoặc PC Windows đã thiết lập để duyệt việc sử dụng bí mật.</string>
     <string name="phoneCardsApprovalOnDevices">%1$s không thể xác nhận đó là bạn, nên hãy cho phép lần này trên %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">%1$s chưa chấp nhận quyết định này. Yêu cầu sử dụng vẫn đang chờ.</string>
     <string name="phoneCardsApprovalTurnOn">Để cho phép tại đây, hãy bật Duyệt việc dùng bí mật trong Cài đặt. Bạn cũng có thể cho phép trên %1$s.</string>
@@ -5411,10 +5412,12 @@
     <string name="secretsKeyOpenTitle">Chọn khóa khôi phục riêng của tệp lưu trữ</string>
     <string name="secretsKeySaveMessage">Giữ khóa này tách biệt với tệp lưu trữ. Bất kỳ ai có cả hai đều có thể đọc các bí mật đã lưu. Khóa này không thể đặt lại.</string>
     <string name="secretsKeySaveTitle">Lưu khóa khôi phục riêng</string>
+    <string name="secretsMacConfirmAlways">cho phép %1$s lượt dùng trên %2$s và luôn cho phép mọi chương trình dùng các bí mật này</string>
     <string name="secretsMacConfirmBring">cấp các khóa đã lưu cho một chương trình một lần để lấy bí mật trên %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="other">cho phép %1$s lần dùng Bí mật một lần trên %2$s</item>
     </plurals>
+    <string name="secretsMacConfirmShort">cho phép lượt đọc này trên %1$s trong %2$s phút hoặc %3$s lượt dùng, tùy giới hạn nào đến trước</string>
     <plurals name="secretsMacConfirmTask">
         <item quantity="other">cho phép %1$s lần dùng Bí mật trong tác vụ của từng lần trên %2$s</item>
     </plurals>
@@ -5462,9 +5465,11 @@
     <string name="secretsWindowAdded">%1$s đã thêm %2$s vào Bí mật.</string>
     <string name="secretsWindowApprover">%1$s đã xác nhận %2$s được duyệt các lần dùng Bí mật.</string>
     <string name="secretsWindowCancelled">%1$s đã hủy yêu cầu đang chờ cho %2$s.</string>
+    <string name="secretsWindowDecision">Đã xác nhận trên %1$s: %2$s</string>
     <string name="secretsWindowEnded">%1$s đã kết thúc quyền truy cập vào %2$s.</string>
     <string name="secretsWindowForgot">%1$s đã xóa %2$s khỏi Bí mật.</string>
     <string name="secretsWindowHistory">%1$s đã xóa lịch sử dùng Bí mật.</string>
+    <string name="secretsWindowNamedDecision">Đã xác nhận trên %1$s: %3$s — %2$s</string>
     <string name="secretsWindowReplaced">%1$s đã thay thế %2$s trong Bí mật.</string>
     <string name="sentFilePasted">Văn bản đã dán</string>
     <string name="sentPictureGone">Bản sao đã lưu không còn nữa</string>

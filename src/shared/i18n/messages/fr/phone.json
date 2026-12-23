@@ -108,6 +108,7 @@
   "phoneCardsAddPhotos": "Ajouter des photos",
   "phoneCardsAnswerRequiredFirst": "Répondez d’abord à chaque question obligatoire.",
   "phoneCardsApprovalAsks": "Ici, chaque « Autoriser » demande {confirmation}.",
+  "phoneCardsApprovalComputer": "Utilisez un Mac ou un PC Windows configuré pour approuver l’utilisation des secrets.",
   "phoneCardsApprovalOnDevices": "{computer} ne peut pas confirmer que c’est vous : autorisez donc cette fois sur {devices}.",
   "phoneCardsApprovalStillWaiting": "{computer} n’a pas accepté cette décision. L’utilisation est toujours en attente.",
   "phoneCardsApprovalTurnOn": "Pour autoriser ici, activez « Approuve l’utilisation des secrets » dans Réglages. Vous pouvez aussi autoriser sur {computer}.",

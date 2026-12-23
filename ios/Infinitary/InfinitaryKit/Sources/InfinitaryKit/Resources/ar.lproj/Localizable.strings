@@ -3367,6 +3367,7 @@
 "phoneCardsAddPhotos" = "إضافة صور";
 "phoneCardsAnswerRequiredFirst" = "أجب عن كل سؤال مطلوب أولًا.";
 "phoneCardsApprovalAsks" = "كل «سماح» هنا يطلب %1$@.";
+"phoneCardsApprovalComputer" = "استخدم جهاز Mac أو كمبيوتر Windows مُعدًا للموافقة على استخدام الأسرار.";
 "phoneCardsApprovalOnDevices" = "لا يستطيع %1$@ التأكد من أنك أنت، لذا اسمح بهذا مرة واحدة على %2$@.";
 "phoneCardsApprovalStillWaiting" = "لم يقبل %1$@ هذا القرار. لا يزال الاستخدام بالانتظار.";
 "phoneCardsApprovalTurnOn" = "للسماح من هنا، فعّل «يوافق على استخدام الأسرار» في الإعدادات. يمكنك أيضًا السماح على %1$@.";
@@ -4802,7 +4803,9 @@
 "secretsKeyOpenTitle" = "اختيار مفتاح الاسترداد المنفصل الخاص به";
 "secretsKeySaveMessage" = "احفظ هذا المفتاح بعيدًا عن الأرشيف. يستطيع أي شخص يملكهما معًا قراءة الأسرار المحفوظة. لا يمكن إعادة تعيين المفتاح.";
 "secretsKeySaveTitle" = "حفظ مفتاح الاسترداد المنفصل";
+"secretsMacConfirmAlways" = "السماح بـ %1$@ من الاستخدامات على %2$@ والسماح دائمًا لأي برنامج باستخدام أسرارها";
 "secretsMacConfirmBring" = "إعطاء مفاتيح محفوظة لبرنامج مرة واحدة لجلب الأسرار على %1$@";
+"secretsMacConfirmShort" = "السماح بهذه القراءة على %1$@ لمدة %2$@ دقيقة أو %3$@ من الاستخدامات، أيهما أسبق";
 "secretsMacHomeCannotConfirm" = "لا يستطيع %2$@ التأكد من أنك أنت، لذا اسمح بهذا الاستخدام على %1$@.";
 "secretsMacSaveOnHomeTask" = "احفظ قرارًا على %1$@. يستطيع هذا الحاسوب السماح لهذه المرة فقط أو لهذه المهمة.";
 "secretsMoveReasonApprovers" = "نقل أسرار نائب القبطان والأجهزة التي توافق إلى %1$@، مختومة بحيث لا يفتحها إلا %1$@.";
@@ -4835,9 +4838,11 @@
 "secretsWindowAdded" = "أضاف %1$@ ‏%2$@ إلى الأسرار.";
 "secretsWindowApprover" = "أكّد %1$@ أن %2$@ يوافق على استخدامات الأسرار.";
 "secretsWindowCancelled" = "ألغى %1$@ الطلب المنتظر لـ %2$@.";
+"secretsWindowDecision" = "تأكيد على %1$@: %2$@";
 "secretsWindowEnded" = "أنهى %1$@ الوصول إلى %2$@.";
 "secretsWindowForgot" = "نسي %1$@ ‏%2$@ في الأسرار.";
 "secretsWindowHistory" = "حذف %1$@ سجل استخدام الأسرار.";
+"secretsWindowNamedDecision" = "تأكيد على %1$@: %3$@ — %2$@";
 "secretsWindowReplaced" = "استبدل %1$@ ‏%2$@ في الأسرار.";
 "sentFilePasted" = "نص ملصق";
 "sentPictureGone" = "لم تعد نسختها المحفوظة موجودة";

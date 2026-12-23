@@ -3367,6 +3367,7 @@
 "phoneCardsAddPhotos" = "Ajouter des photos";
 "phoneCardsAnswerRequiredFirst" = "Répondez d’abord à chaque question obligatoire.";
 "phoneCardsApprovalAsks" = "Ici, chaque « Autoriser » demande %1$@.";
+"phoneCardsApprovalComputer" = "Utilisez un Mac ou un PC Windows configuré pour approuver l’utilisation des secrets.";
 "phoneCardsApprovalOnDevices" = "%1$@ ne peut pas confirmer que c’est vous : autorisez donc cette fois sur %2$@.";
 "phoneCardsApprovalStillWaiting" = "%1$@ n’a pas accepté cette décision. L’utilisation est toujours en attente.";
 "phoneCardsApprovalTurnOn" = "Pour autoriser ici, activez « Approuve l’utilisation des secrets » dans Réglages. Vous pouvez aussi autoriser sur %1$@.";
@@ -4802,7 +4803,9 @@
 "secretsKeyOpenTitle" = "Choisir sa clé de récupération séparée";
 "secretsKeySaveMessage" = "Conservez cette clé à l’écart de l’archive. Quiconque possède les deux peut lire les secrets enregistrés. Cette clé ne peut pas être réinitialisée.";
 "secretsKeySaveTitle" = "Enregistrer la clé de récupération séparée";
+"secretsMacConfirmAlways" = "autoriser %1$@ utilisations sur %2$@ et toujours autoriser leurs secrets pour tout programme";
 "secretsMacConfirmBring" = "donner une fois des clés conservées à un programme pour importer des secrets sur %1$@";
+"secretsMacConfirmShort" = "autoriser cette lecture sur %1$@ pendant %2$@ minutes ou %3$@ utilisations au maximum, selon la première limite atteinte";
 "secretsMacHomeCannotConfirm" = "%2$@ ne peut pas confirmer que c’est vous : autorisez donc cette utilisation sur %1$@.";
 "secretsMacSaveOnHomeTask" = "Enregistrez une décision sur %1$@. Cet ordinateur ne peut autoriser que cette fois ou pour cette tâche.";
 "secretsMoveReasonApprovers" = "Déplacer les Secrets et les appareils d’approbation de votre second vers %1$@, scellés pour que seul %1$@ puisse les ouvrir.";
@@ -4835,9 +4838,11 @@
 "secretsWindowAdded" = "%1$@ a ajouté %2$@ à Secrets.";
 "secretsWindowApprover" = "%1$@ a confirmé que %2$@ approuve les utilisations de Secrets.";
 "secretsWindowCancelled" = "%1$@ a annulé la demande en attente pour %2$@.";
+"secretsWindowDecision" = "Confirmation sur %1$@ : %2$@";
 "secretsWindowEnded" = "%1$@ a mis fin à l’accès à %2$@.";
 "secretsWindowForgot" = "%1$@ a oublié %2$@ dans Secrets.";
 "secretsWindowHistory" = "%1$@ a supprimé l’historique d’utilisation de Secrets.";
+"secretsWindowNamedDecision" = "Confirmation sur %1$@ : %3$@ — %2$@";
 "secretsWindowReplaced" = "%1$@ a remplacé %2$@ dans Secrets.";
 "sentFilePasted" = "Texte collé";
 "sentPictureGone" = "Sa copie enregistrée a disparu";

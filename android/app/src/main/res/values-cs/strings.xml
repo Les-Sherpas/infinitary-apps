@@ -4162,6 +4162,7 @@
     <string name="phoneCardsAddPhotos">Přidat fotky</string>
     <string name="phoneCardsAnswerRequiredFirst">Nejdřív odpovězte na všechny povinné otázky.</string>
     <string name="phoneCardsApprovalAsks">Každé „Povolit“ zde vyžaduje %1$s.</string>
+    <string name="phoneCardsApprovalComputer">Použijte Mac nebo počítač s Windows nastavený ke schvalování použití tajných údajů.</string>
     <string name="phoneCardsApprovalOnDevices">Počítač %1$s nemůže ověřit vaši totožnost, a proto to jednou povolte na zařízení %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">Počítač %1$s toto rozhodnutí nepřijal. Použití stále čeká.</string>
     <string name="phoneCardsApprovalTurnOn">Chcete-li povolovat zde, zapněte v Nastavení „Schvaluje použití tajných údajů“. Povolit můžete i na počítači %1$s.</string>
@@ -6017,6 +6018,7 @@
     <string name="secretsKeyOpenTitle">Vyberte k němu samostatný klíč pro obnovení</string>
     <string name="secretsKeySaveMessage">Uchovávejte tento klíč odděleně od archivu. Kdo má obojí, může uložené tajné údaje přečíst. Klíč nelze resetovat.</string>
     <string name="secretsKeySaveTitle">Uložit samostatný klíč pro obnovení</string>
+    <string name="secretsMacConfirmAlways">povolit vybraná použití (%1$s) na počítači %2$s a vždy povolit všem programům používat příslušné tajné údaje</string>
     <string name="secretsMacConfirmBring">jednou předat uložené klíče programu kvůli přenesení tajných údajů na počítači %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="one">jednou povolit %1$s použití Tajných údajů na počítači %2$s</item>
@@ -6024,6 +6026,7 @@
         <item quantity="many">jednou povolit %1$s použití Tajných údajů na počítači %2$s</item>
         <item quantity="other">jednou povolit %1$s použití Tajných údajů na počítači %2$s</item>
     </plurals>
+    <string name="secretsMacConfirmShort">povolit toto čtení na počítači %1$s na dobu %2$s minut nebo do dosažení počtu použití %3$s, podle toho, co nastane dříve</string>
     <plurals name="secretsMacConfirmTask">
         <item quantity="one">povolit %1$s použití Tajných údajů pro jeho úkol na počítači %2$s</item>
         <item quantity="few">povolit %1$s použití Tajných údajů pro jejich úkoly na počítači %2$s</item>
@@ -6086,9 +6089,11 @@
     <string name="secretsWindowAdded">Počítač %1$s přidal %2$s do Tajných údajů.</string>
     <string name="secretsWindowApprover">Počítač %1$s potvrdil, že zařízení %2$s schvaluje použití Tajných údajů.</string>
     <string name="secretsWindowCancelled">Počítač %1$s zrušil čekající požadavek na tajný údaj %2$s.</string>
+    <string name="secretsWindowDecision">Potvrzeno na počítači %1$s: %2$s</string>
     <string name="secretsWindowEnded">Počítač %1$s ukončil přístup k tajnému údaji %2$s.</string>
     <string name="secretsWindowForgot">Počítač %1$s zapomněl %2$s v Tajných údajích.</string>
     <string name="secretsWindowHistory">Počítač %1$s smazal historii použití Tajných údajů.</string>
+    <string name="secretsWindowNamedDecision">Potvrzeno na počítači %1$s: %3$s — %2$s</string>
     <string name="secretsWindowReplaced">Počítač %1$s nahradil %2$s v Tajných údajích.</string>
     <string name="sentFilePasted">Vložený text</string>
     <string name="sentPictureGone">Uložená kopie už neexistuje</string>

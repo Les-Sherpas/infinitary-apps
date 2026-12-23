@@ -3367,6 +3367,7 @@
 "phoneCardsAddPhotos" = "Adicionar fotos";
 "phoneCardsAnswerRequiredFirst" = "Responda primeiro a cada pergunta obrigatória.";
 "phoneCardsApprovalAsks" = "Cada Permitir aqui pede %1$@.";
+"phoneCardsApprovalComputer" = "Use um Mac ou PC com Windows configurado para aprovar o uso de segredos.";
 "phoneCardsApprovalOnDevices" = "%1$@ não consegue confirmar que é você, então permita esta vez em %2$@.";
 "phoneCardsApprovalStillWaiting" = "%1$@ não aceitou esta decisão. O uso continua aguardando.";
 "phoneCardsApprovalTurnOn" = "Para permitir aqui, ative Aprova usos de segredos em Ajustes. Você também pode permitir em %1$@.";
@@ -4802,7 +4803,9 @@
 "secretsKeyOpenTitle" = "Escolha a chave de recuperação separada dele";
 "secretsKeySaveMessage" = "Guarde esta chave separada do arquivo. Quem tiver os dois pode ler os segredos salvos. Não há como redefinir a chave.";
 "secretsKeySaveTitle" = "Salvar a chave de recuperação separada";
+"secretsMacConfirmAlways" = "permitir %1$@ usos em %2$@ e sempre permitir os respectivos segredos para qualquer programa";
 "secretsMacConfirmBring" = "entregar chaves guardadas a um programa uma vez para trazer segredos em %1$@";
+"secretsMacConfirmShort" = "permitir esta leitura em %1$@ por %2$@ minutos ou %3$@ usos, o que ocorrer primeiro";
 "secretsMacHomeCannotConfirm" = "%2$@ não consegue confirmar que é você, então permita este uso em %1$@.";
 "secretsMacSaveOnHomeTask" = "Salve uma decisão em %1$@. Este computador só pode permitir desta vez ou nesta tarefa.";
 "secretsMoveReasonApprovers" = "Mudar os Segredos e os dispositivos que aprovam do seu imediato para %1$@, selados para que só %1$@ possa abri-los.";
@@ -4835,9 +4838,11 @@
 "secretsWindowAdded" = "%1$@ adicionou %2$@ a Segredos.";
 "secretsWindowApprover" = "%1$@ confirmou que %2$@ aprova usos de Segredos.";
 "secretsWindowCancelled" = "%1$@ cancelou o pedido pendente de %2$@.";
+"secretsWindowDecision" = "Confirmado em %1$@: %2$@";
 "secretsWindowEnded" = "%1$@ encerrou o acesso a %2$@.";
 "secretsWindowForgot" = "%1$@ esqueceu %2$@ em Segredos.";
 "secretsWindowHistory" = "%1$@ excluiu o histórico de uso de Segredos.";
+"secretsWindowNamedDecision" = "Confirmado em %1$@: %3$@ — %2$@";
 "secretsWindowReplaced" = "%1$@ substituiu %2$@ em Segredos.";
 "sentFilePasted" = "Texto colado";
 "sentPictureGone" = "A cópia salva não existe mais";
