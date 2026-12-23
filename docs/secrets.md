@@ -343,7 +343,7 @@ For any other store the window shows Unlock off, with a line saying only that co
 Add secret from another window never sets storage up: setting it up asks that computer's own system, so it answers with the same line until Secrets is set up there.
 Typed values cross only inside the request, as on the first mate's computer, and nothing logs them.
 The question open on a row and the status line under the list are kept for each window, so a Forget asked in one window never shows, or answers, in another.
-Each secret or use-history change a window on another computer makes - adding, replacing or forgetting a secret, ending access, cancelling a waiting use and deleting history - adds one feed line naming that computer and the secret (`secretChangeLine`), and End access from there writes no Activity line of its own beside it; a change from the first mate's own window adds no such line.
+Each secret or use-history change a window on another computer makes - adding, replacing or forgetting a secret, ending access, cancelling a waiting use, confirming or removing a decision, stopping approvals and deleting history - adds one feed line naming that computer and the affected secrets or device when applicable (`secretChangeLine`), and End access from there writes no Activity line of its own beside it; a change from the first mate's own window adds no such line.
 A window whose first mate's computer does not list the change shows the Secrets tab with one line saying to update Infinitary there and sends none of the five requests (`secretsNeedUpdateThere`, `viewBackend.ts`).
 Command search's Open Secrets opens the tab in every window that controls the first mate, and Move secrets from another tool starts there as the page's button does, refused with that update line while the tab offers no such button (`commandRefusals.ts`).
 The first mate's card for a page or a row of Secrets opens it in the window it was pressed in; an older window still refuses it there.
@@ -474,6 +474,7 @@ The skill holds the rules - never run a command that prints a value, never open 
 The approval card's answers are Only this time, Allow for this task (for a task's ask), Always allow (Allow for 10 minutes for an eligible read instead) and Not now, drawn as Not now, the lasting allow, Allow for this task, then Only this time, so the refusal stands apart from the allows.
 A computer that cannot confirm the person (`canConfirm` false, such as a headless start, a Linux install without the polkit action, a Linux session polkit refuses or that has no polkit authentication agent, or a Windows PC without Windows Hello where the person's empty entry showed the account has no password) offers no allow it cannot carry out, read when the card goes up (`SecretAllowsWhere` in `approvalCard.ts`).
 With an enrolled phone, Mac or Windows PC, the card keeps Only this time, Not now and, for a task's ask no saved rule covers, Allow for this task, because that device signs those from the card's own actions, and its fine print says to allow from those devices, each named by its label (`secretApprovers`), so the person knows which one the use waits on; a press of Only this time or Allow for this task in this computer's own window asks the system nothing and brings the card back with that same line.
+With an enrolled approving computer the card also keeps Always allow or Allow for 10 minutes, for confirmation on that computer.
 An enrolled Mac or Windows PC whose Can control your first mate is off is left out of that list and of the count `SecretAllowsWhere` reads (`ProtectedSecrets.approvers`, which asks `approvesSecretUses` of each key's paired device), because its window is refused; a computer whose only enrolled device is such a computer reads as one no device can allow.
 While this computer cannot confirm the person, `inf:secrets:approvals` sends the same labels as `approvers` (`secret-approvers.md`), so another Mac's window and the phone name those devices under the card too, and never send the person to this computer or to an approver setup it would refuse; with no enrolled device they add nothing, since the card already says so.
 With no enrolled device, a fresh use raises no card at all ("On a computer that cannot confirm you"); a card already up when the computer stops confirming offers only Not now, and a line in place of the allows says this computer cannot confirm the person and that on Linux the .deb or .rpm package installs that confirmation where an AppImage cannot, or, where the person's Windows account has no password, where to set one; its fine print names no device to allow from.
@@ -509,14 +510,15 @@ The setting is the authority record's top-level `alwaysAllowed` list of referenc
 `evaluateRules` reads it per secret: a saved Never that covers the run refuses first, then Always allowed allows, then an Ask asks, then an Allow allows, and every secret must allow for the use to run; an allow by the setting carries `allowedBy: "setting"`.
 A saved decision is never widened: an earlier exact-run Allow keeps matching only its run, stays listed under Saved decisions and keeps its Remove.
 
-Four places set it, each under the system's fresh confirmation in the first mate's computer's own window (`ONLY_IN_ITS_OWN_WINDOW` holds `always-on`), and each drops every Ask rule on those secrets, since the setting outranks them.
+The home confirms locally in its own window; an enrolled Mac or Windows PC confirms in its own window and signs the change.
+Setting Always allowed drops Ask rules on those secrets, since the setting outranks them.
 The Secrets card's Always allow runs the use and sets every secret it names to Always allowed under the card's one confirmation ("Saved decisions"); on a card of several uses it sets every secret the ticked rows name ("Uses that wait together").
 In Settings → Secrets, a secret's opened row shows Crew use with an Asks you or Always allowed button (the integration rule button, `ActionRule`) and the warning line "Any program your crew runs can use this key, on any of your computers, with no card.
 What receives it can keep or send it.
 Choose this only for a key with a spending cap at its provider."; its quiet status reads "Always allowed · " before its usual status.
 Add secret offers the same choice, starting at Asks you; choosing Always allowed saves the secret first and then sets it under its own confirmation, and a confirmation refused or cancelled leaves it saved at Asks you, saying so (`settingsSecretsSavedStillAsks`).
-Turning it off asks on the row first ("Ask before <secret> is used?", with Keep Always allowed focused, `alwaysOff` in `removalQuestion.ts`), then saves without the secret under fresh confirmation, as Remove does ("Asking in place"); where this computer cannot confirm the person, an approving Mac or Windows PC signs that removal, which drops exactly one secret from the list ("Signed removals").
-A window on another computer shows the button off for turning on, saying to turn it on in Infinitary on the first mate's computer; a computer that cannot confirm the person shows it off with that page's usual note.
+Turning it off asks on the row first, then saves without the secret under fresh confirmation, as Remove does ("Asking in place").
+The switch stays off in a view that cannot sign or whose home lacks `signed-secret-settings`.
 
 A run whose every secret is Always allowed starts where it is, as a task's allowance does (`prepareRecipient`'s `inPlace`), so a script finds the files beside it; its program, or a script's interpreter, is still bound and hashed again right before it starts ("The recipient").
 On a computer that runs work, the home's inject answer then carries `inPlace: true` and that computer binds the run again in place, as for an allowance ("On a computer that runs work").
@@ -560,7 +562,7 @@ The rows then start oldest first, each awaited only until its program begins, so
 A press that ticks no row is refused (`nothing-ticked`) and the card stays; a box read as anything but ticked or unticked runs nothing.
 A row a window sends no reading of, as from a window that draws no box, counts as ticked, as on an integration card.
 Allow for each task grants each ticked row its own task's allowance ("Allow for this task"); Always allow sets every secret a ticked row names to Always allowed in one authority revision under the same confirmation, once every ticked row has started.
-Allow for each task and Always allow show only when every row offers them; Always allow shows only in the first mate's computer's own window.
+Allow for each task and Always allow show only when every row offers them; phones keep the computer-only link for Always allow.
 Not now refuses every row it listed without asking the system.
 A row that ends, by a cancel, its task closing or a fact it binds changing, leaves the card, which is drawn again with the rest or taken down with the last.
 In Settings, Review request on any row brings its shared card forward, and Cancel request ends only that row.
@@ -579,7 +581,8 @@ Allow for this task lets the program that runs, the binary itself or the interpr
 It is offered only for a task's ask, and only when no saved rule covers the run, so never for a secret set to ask every time.
 It is pressed in this computer's own window, under its fresh confirmation, or on an approving phone, Mac or Windows PC, under that device's own confirmation and one signature whose last line names the task kind (`decision:allow-task`, "Remote decisions"; INF-10968's plan, part 3, for the outside request #901).
 Either way the home grants the same allowance below, bound and ended the same way, so a task's series of runs of one script takes one press wherever it is made.
-On a computer that cannot confirm the person it is the one lasting allow, pressed on an enrolled device ("On a computer that cannot confirm you"); Always allow and Allow for 10 minutes stay on the computer.
+A phone signs at most a task allowance.
+An approving Mac or Windows PC can also sign Always allow or Allow for 10 minutes.
 It covers a run on this computer, or on a computer that runs work whose build lists `secret-task-yes-elsewhere` ("On a computer that runs work"); a computer without that change keeps a card with Only this time and Always allow, since it would run the next run from private copies.
 One press asks the system once (`ProtectedSecrets.confirmTaskUse`), for a proof bound to the use's digest and the task, or a device's task decision gives a proof spent only as a task yes (`RemoteApprovals.spendTask`), and either grants the allowance once the use is approved (`TaskUses` in `src/core/secrets/taskUses.ts`).
 The allowance is held only in the protected owner's memory and binds the task, the computer the program runs on (this one, or a computer that runs work by its device id), the program by real path and content, and each secret at its exact version and record, so a yes for one computer never covers another, and a task moved to another computer asks again.
@@ -664,7 +667,7 @@ A sign-in where projects live (`forge-sign-in`) is spent only on a use the app's
 `prepareBrokered` allows a use with no card, no system confirmation and no saved decision only when the adapter declares `signIn` and every secret it names is a hidden entry not marked `forProgram`; the journal records the method `sign-in`, and history marks the use `signIn` with no approval ("Your sign-in" in Use history).
 Anything else is evaluated as before: an undeclared broker, a declaring broker that names a crew-visible secret, and every crewmate run.
 Signing out where the sign-in was made withdraws the consent: the service forgets its hidden entry.
-A saved decision naming a sign-in's hidden entry no longer applies and is not listed, and the next decision the captain confirms leaves it out of the record (`withoutKept` in `settings.ts`), since every authority write needs a fresh confirmation and none is made silently.
+A saved decision naming a sign-in's hidden entry no longer applies and is not listed, and the next decision the captain confirms leaves it out of the record (`withoutKept` in `keptDecisions.ts`), since every authority write needs a fresh confirmation and none is made silently.
 Settings → Secrets keeps listing a sign-in's hidden entry, with no Replace, Forget or decisions: it is replaced by signing in again and removed by signing out, in Settings → Integrations.
 A header the person saves on the reporting connection is the same consent: its `usage-report` broker declares `signIn`, sends only to the saved address, and the connection's Remove forgets the entry.
 Its hidden entry carries the typed `consumer` `usage-report`, so its row says Infinitary keeps it for the reporting connection and offers Manage in Intelligence instead of Integrations.
@@ -858,6 +861,13 @@ A computer that cannot confirm the person, such as a headless start, refuses loc
 
 ## Remote decisions
 
+An approving Mac or Windows PC that lists `signed-secret-settings` gets two more formats: `infinitary-secrets-decision/2:allow-always` and `infinitary-secrets-decision/2:allow-short`.
+The signed last line is `decision:allow-always` or `decision:allow-short`, with `allows` set to `always` or `short` respectively.
+The home checks the enrolled key belongs to the requesting computer and accepts the exact current offer, even when the home cannot confirm locally.
+Only one eligible brokered read can grant the bounded read allowance.
+Always allow binds the next revision to the keys in the signed rows and saves only after they start.
+The home records the confirmer in `confirmedOn` and names the computer once in Activity.
+
 A device approves from elsewhere only with a key enrolled for this purpose, never its paired-view identity, and each re-enrollment raises its generation.
 The key is a P-256 key on a phone or Mac, and on a Windows PC the RSA-2048 key, exponent 65537, that Windows Hello holds; the home reads no other kind (`approvalKey`).
 Each waiting use gets one random nonce, and a decision passes only when the device, at its current generation, signed the home, request, digest, nonce, expiry and decision.
@@ -871,7 +881,8 @@ A refusal is never signed: any paired view that may change things can deny a wai
 One signature can allow several rows of one shared card ("Uses that wait together").
 Its bytes are `rowsDecisionMessage`: the line `infinitary-secrets-decision/2`, the `home`, `device` and `generation` lines, a `uses:<count>` line, then for each use in the card's order its `request`, `digest`, `nonce` and `expires` lines, then `decision:allow`, or `decision:allow-task` for Allow for this task, checked by `verifyRowsDecision` with the same two schemes.
 The home lists the format in `formats` on its approvals answer, and `infinitary-secrets-decision/2:allow-task` beside it when it reads the task kind (`ROWS_DECISION_TASK`); the device sends it as `allow-rows` on `inf:secrets:decide`: the card, the Only this time or Allow for this task pass pressed with `allows: "task"` for the latter, the device and generation, each signed use's request and nonce, the requests read unticked, and the signature.
-The home allows it only while that pass is still the card's current Only this time, or Allow for this task for a task yes, which every row must offer, so a press on a drawing that a later row joined allows nothing, as a press on the home does; the device reads the waiting rows after the press, and a row with no box in the press would otherwise count as ticked.
+The pass must still belong to that exact action on the current card.
+A new row invalidates the previous drawing’s passes.
 It also needs the signed and unticked requests together to name exactly the rows still waiting on that card, each once; it rechecks every signed row (`SecretRequests.recheck`), then `RemoteApprovals.consumeRows` checks every nonce, the expiry and the signature and spends every listed nonce at once or none.
 Each signed use then gets its own proof, bound to its request and digest and spent once inside its own 300-second window, as Only this time (`RemoteApprovals.spend`) or, for a task yes, only as the grant of that use's task allowance (`RemoteApprovals.spendTask`); a use outside the list, a changed list, a reused signature or a signature of the other kind allows nothing.
 The rows start oldest first as a press on the card starts them, and every unticked row ends `denied`.
@@ -903,7 +914,10 @@ The other window receives only that question, not the first mate window’s regu
 The home holds the exact next authority revision with the row's one-time question and offers its digest and a random challenge for 300 seconds (`signed-secret-removals`).
 The Mac or Windows PC signs the home, its device and generation, request, digest, nonce and expiry using the same signed format as a use, with a separate authority request and challenge store.
 The home checks the revision and its current approval key for that paired window, spends the code once and saves under the authority writer's lock.
-The proposal can remove one decision or device, never add or edit one; stale or cancelled attempts change nothing.
+A removal drops one decision, device or Always allowed setting and can never add one.
+Direct removals do not depend on the home’s ability to confirm.
+A separate `always-on:` challenge can add just the selected key to Always allowed and drop its Ask rules.
+The home derives the revision itself, rechecks the policy and refuses stale or cancelled answers.
 
 Enrollment is the captain's on this computer, or, while it cannot confirm the person, on a computer that controls it ("Setting up from a computer that controls it").
 It is set up where the phone is listed: Settings → Devices shows a switch, Approves secret uses, on each paired phone's row while Secrets are set up and open (`PhoneApprovals.tsx`).
@@ -927,7 +941,7 @@ The signed home is the new home's id, which a phone and the old computer read in
 ### Setting up from a computer that controls it
 
 While the first mate's computer cannot confirm the person (`canConfirm` false, as on a Linux computer with no screen), a computer that controls it confirms setting up an approving device there with its own system confirmation - Touch ID or the Mac's password, Windows Hello or the Windows password, or polkit - as Reset from a controlling computer does (`docs/reset.md`, "From a computer that controls the first mate").
-A Mac, Windows PC or Linux window that controls the first mate turns Approves secret uses on for a paired phone's, Mac's or Windows PC's row in Settings → Devices while its own confirmation is available; its own program says so on the Secrets view (`setUpHere`, `viewBackend.ts`), and Stop approvals stays the home's.
+A Mac, Windows PC or Linux window that controls the first mate turns Approves secret uses on for a paired phone's, Mac's or Windows PC's row in Settings → Devices while its own confirmation is available; its own program says so on the Secrets view (`setUpHere`, `viewBackend.ts`); an approving Mac or Windows PC can sign Stop approvals whether or not the home can confirm.
 The home answers `ask-phone` and `cancel-phone` from a window only then, and only from a paired computer that controls it and lists `secret-approver-from-controller` (`controller` in `src/core/secrets/homeSecrets.ts`), never a phone or a computer that only runs work; otherwise both answer with the line naming the first mate's computer.
 The asked device offers its key as before, and the home raises the same code card, whose last line says the first mate's computer cannot confirm the person and names the computer to confirm on; on the home and every other surface the card offers only Not now.
 The home keeps the card's one-time pass for the window that turned the switch on (`SecretEnrollments`), and `inf:secrets:approvals` answers it to that window alone, as `confirmHere` with the card and the label of the device it sets up.
@@ -954,7 +968,7 @@ Each Allow evaluates a fresh `LAContext` with no reuse, naming exactly what it g
 A use's approval card on the phone shows every choice the computer's card carries, in its footer order, and reads which answer each gives from the start of its pass (`allow-once:<id>`, `SECRET_USE_ANSWERS`).
 Only this time confirms and signs on an enrolled phone holding the use's challenge; on a phone that is not enrolled it stays drawn, sends nothing, and its press says to turn on Approves secret uses or allow on the computer, as the note above the choices does; while the computer cannot confirm the person, both name the devices in its `approvers` instead (`PhoneSecrets.note`).
 Allow for this task confirms and signs the same way, as a task yes over the card's rows, for a computer whose `formats` lists the task kind; from an older computer it stays a choice made on the computer.
-Always allowed or a short read allowance is set only on the computer: Always allow and Allow for 10 minutes stay on the phone as a small link after the card's note, so the choices made here keep one row; they send nothing, and their press says to do it on the computer, as the phone's other computer-only choices do.
+Always allowed or a short read allowance is set only on the computer: Always allow and Allow for 10 minutes stay on the phone as a small link after the card's note, so the choices made here keep one row; they send nothing and point to an approving Mac or Windows PC while the first mate’s computer cannot confirm, otherwise to the first mate’s computer.
 Not now refuses from any phone.
 Only an executing or completed Allow, or a denied Not now, marks the phone's choice accepted; waiting, refusal and uncertain outcomes retain their explanation instead.
 A later successful key read clears an earlier locked-store problem without replacing the key.
@@ -976,7 +990,8 @@ Each use card's action passes name their answer (`allow-once:`, `deny:`, `allow-
 An Only this time pressed in that Mac's window never reaches the home as a press: the Mac reads the use's challenge, asks its own LocalAuthentication (Touch ID or its password), signs, and sends `inf:secrets:decide`.
 Allow for this task goes the same way as a task yes over the card's rows, offered only by a home whose `formats` lists the task kind; an older home's card shows only Only this time and Not now there.
 A Bring into Secrets on a bring that hands kept keys to its program goes the same way: the Mac reads that bring's challenge, confirms, signs and sends its decision with the Bring (`MacApprover.bring`), and while it does not approve, that bring's card says where to set it up, as a use card's does, or, while the home cannot confirm the person, names the devices that can allow, and adds nothing when there are none.
-A Mac never set up, or one whose key the home does not hold, refuses with where to set it up, or, while the home cannot confirm the person, with the devices that can allow; Always allow and Allow for 10 minutes are refused with words that send the captain to the home, and Not now goes to the home as pressed.
+An unenrolled window names where to approve.
+Older homes keep Always allow and Allow for 10 minutes on the home; Not now goes to the home as pressed.
 The home leaves any Allow pass a paired view presses unspent (`askingView`), so its own confirmation never rises for a press made elsewhere.
 The phone check's `testSecretsApprovals` enrolls the simulator, allows one brokered read with its Face ID and denies another, against the real controller with disposable custody; before enrolling it presses Bring on a bring that hands a kept key to its program and reads that nothing ran, and after enrolling it brings one with Face ID and reads the key's use as the phone's approval.
 It then has three tasks run a script with a key at once, so their uses share one Secrets card, and allows all three with one Face ID (`tests/helpers/phoneSecretUses.ts`).

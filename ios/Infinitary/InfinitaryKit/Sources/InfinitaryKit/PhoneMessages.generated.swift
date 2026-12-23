@@ -3504,6 +3504,7 @@ public enum PhoneMessages {
     public static func `phoneCardsAddPhotos`() -> String { PhoneWords.format("phoneCardsAddPhotos", []) }
     public static func `phoneCardsAnswerRequiredFirst`() -> String { PhoneWords.format("phoneCardsAnswerRequiredFirst", []) }
     public static func `phoneCardsApprovalAsks`(`confirmation`: String) -> String { PhoneWords.format("phoneCardsApprovalAsks", [`confirmation`]) }
+    public static func `phoneCardsApprovalComputer`() -> String { PhoneWords.format("phoneCardsApprovalComputer", []) }
     public static func `phoneCardsApprovalOnDevices`(`computer`: String, `devices`: String) -> String { PhoneWords.format("phoneCardsApprovalOnDevices", [`computer`, `devices`]) }
     public static func `phoneCardsApprovalStillWaiting`(`computer`: String) -> String { PhoneWords.format("phoneCardsApprovalStillWaiting", [`computer`]) }
     public static func `phoneCardsApprovalTurnOn`(`computer`: String) -> String { PhoneWords.format("phoneCardsApprovalTurnOn", [`computer`]) }
@@ -5009,8 +5010,10 @@ public enum PhoneMessages {
     public static func `secretsKeyOpenTitle`() -> String { PhoneWords.format("secretsKeyOpenTitle", []) }
     public static func `secretsKeySaveMessage`() -> String { PhoneWords.format("secretsKeySaveMessage", []) }
     public static func `secretsKeySaveTitle`() -> String { PhoneWords.format("secretsKeySaveTitle", []) }
+    public static func `secretsMacConfirmAlways`(`count`: String, `home`: String) -> String { PhoneWords.format("secretsMacConfirmAlways", [`count`, `home`]) }
     public static func `secretsMacConfirmBring`(`home`: String) -> String { PhoneWords.format("secretsMacConfirmBring", [`home`]) }
     public static func `secretsMacConfirmRows`(`count`: Int, `home`: String) -> String { PhoneWords.format("secretsMacConfirmRows", [`count`, `home`]) }
+    public static func `secretsMacConfirmShort`(`home`: String, `minutes`: String, `uses`: String) -> String { PhoneWords.format("secretsMacConfirmShort", [`home`, `minutes`, `uses`]) }
     public static func `secretsMacConfirmTask`(`count`: Int, `home`: String) -> String { PhoneWords.format("secretsMacConfirmTask", [`count`, `home`]) }
     public static func `secretsMacHomeCannotConfirm`(`devices`: String, `home`: String) -> String { PhoneWords.format("secretsMacHomeCannotConfirm", [`devices`, `home`]) }
     public static func `secretsMacSaveOnHomeTask`(`home`: String) -> String { PhoneWords.format("secretsMacSaveOnHomeTask", [`home`]) }
@@ -5048,9 +5051,11 @@ public enum PhoneMessages {
     public static func `secretsWindowAdded`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowAdded", [`computer`, `secret`]) }
     public static func `secretsWindowApprover`(`computer`: String, `device`: String) -> String { PhoneWords.format("secretsWindowApprover", [`computer`, `device`]) }
     public static func `secretsWindowCancelled`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowCancelled", [`computer`, `secret`]) }
+    public static func `secretsWindowDecision`(`computer`: String, `decision`: String) -> String { PhoneWords.format("secretsWindowDecision", [`computer`, `decision`]) }
     public static func `secretsWindowEnded`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowEnded", [`computer`, `secret`]) }
     public static func `secretsWindowForgot`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowForgot", [`computer`, `secret`]) }
     public static func `secretsWindowHistory`(`computer`: String) -> String { PhoneWords.format("secretsWindowHistory", [`computer`]) }
+    public static func `secretsWindowNamedDecision`(`computer`: String, `decision`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowNamedDecision", [`computer`, `decision`, `secret`]) }
     public static func `secretsWindowReplaced`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowReplaced", [`computer`, `secret`]) }
     public static func `sentFilePasted`() -> String { PhoneWords.format("sentFilePasted", []) }
     public static func `sentPictureGone`() -> String { PhoneWords.format("sentPictureGone", []) }
@@ -12206,6 +12211,7 @@ extension PhoneWords {
         "phoneCardsAddPhotos": [],
         "phoneCardsAnswerRequiredFirst": [],
         "phoneCardsApprovalAsks": ["confirmation"],
+        "phoneCardsApprovalComputer": [],
         "phoneCardsApprovalOnDevices": ["computer", "devices"],
         "phoneCardsApprovalStillWaiting": ["computer"],
         "phoneCardsApprovalTurnOn": ["computer"],
@@ -13711,8 +13717,10 @@ extension PhoneWords {
         "secretsKeyOpenTitle": [],
         "secretsKeySaveMessage": [],
         "secretsKeySaveTitle": [],
+        "secretsMacConfirmAlways": ["count", "home"],
         "secretsMacConfirmBring": ["home"],
         "secretsMacConfirmRows": ["count", "home"],
+        "secretsMacConfirmShort": ["home", "minutes", "uses"],
         "secretsMacConfirmTask": ["count", "home"],
         "secretsMacHomeCannotConfirm": ["devices", "home"],
         "secretsMacSaveOnHomeTask": ["home"],
@@ -13750,9 +13758,11 @@ extension PhoneWords {
         "secretsWindowAdded": ["computer", "secret"],
         "secretsWindowApprover": ["computer", "device"],
         "secretsWindowCancelled": ["computer", "secret"],
+        "secretsWindowDecision": ["computer", "decision"],
         "secretsWindowEnded": ["computer", "secret"],
         "secretsWindowForgot": ["computer", "secret"],
         "secretsWindowHistory": ["computer"],
+        "secretsWindowNamedDecision": ["computer", "decision", "secret"],
         "secretsWindowReplaced": ["computer", "secret"],
         "sentFilePasted": [],
         "sentPictureGone": [],

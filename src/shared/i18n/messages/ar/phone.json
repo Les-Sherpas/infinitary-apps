@@ -114,6 +114,7 @@
   "phoneCardsAddPhotos": "إضافة صور",
   "phoneCardsAnswerRequiredFirst": "أجب عن كل سؤال مطلوب أولًا.",
   "phoneCardsApprovalAsks": "كل «سماح» هنا يطلب {confirmation}.",
+  "phoneCardsApprovalComputer": "استخدم جهاز Mac أو كمبيوتر Windows مُعدًا للموافقة على استخدام الأسرار.",
   "phoneCardsApprovalOnDevices": "لا يستطيع {computer} التأكد من أنك أنت، لذا اسمح بهذا مرة واحدة على {devices}.",
   "phoneCardsApprovalStillWaiting": "لم يقبل {computer} هذا القرار. لا يزال الاستخدام بالانتظار.",
   "phoneCardsApprovalTurnOn": "للسماح من هنا، فعّل «يوافق على استخدام الأسرار» في الإعدادات. يمكنك أيضًا السماح على {computer}.",

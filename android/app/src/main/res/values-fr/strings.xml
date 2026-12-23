@@ -4030,6 +4030,7 @@
     <string name="phoneCardsAddPhotos">Ajouter des photos</string>
     <string name="phoneCardsAnswerRequiredFirst">Répondez d’abord à chaque question obligatoire.</string>
     <string name="phoneCardsApprovalAsks">Ici, chaque « Autoriser » demande %1$s.</string>
+    <string name="phoneCardsApprovalComputer">Utilisez un Mac ou un PC Windows configuré pour approuver l’utilisation des secrets.</string>
     <string name="phoneCardsApprovalOnDevices">%1$s ne peut pas confirmer que c’est vous : autorisez donc cette fois sur %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">%1$s n’a pas accepté cette décision. L’utilisation est toujours en attente.</string>
     <string name="phoneCardsApprovalTurnOn">Pour autoriser ici, activez « Approuve l’utilisation des secrets » dans Réglages. Vous pouvez aussi autoriser sur %1$s.</string>
@@ -5815,12 +5816,14 @@
     <string name="secretsKeyOpenTitle">Choisir sa clé de récupération séparée</string>
     <string name="secretsKeySaveMessage">Conservez cette clé à l’écart de l’archive. Quiconque possède les deux peut lire les secrets enregistrés. Cette clé ne peut pas être réinitialisée.</string>
     <string name="secretsKeySaveTitle">Enregistrer la clé de récupération séparée</string>
+    <string name="secretsMacConfirmAlways">autoriser %1$s utilisations sur %2$s et toujours autoriser leurs secrets pour tout programme</string>
     <string name="secretsMacConfirmBring">donner une fois des clés conservées à un programme pour importer des secrets sur %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="one">autoriser une fois %1$s utilisation des Secrets sur %2$s</item>
         <item quantity="many">autoriser une fois %1$s utilisations des Secrets sur %2$s</item>
         <item quantity="other">autoriser une fois %1$s utilisations des Secrets sur %2$s</item>
     </plurals>
+    <string name="secretsMacConfirmShort">autoriser cette lecture sur %1$s pendant %2$s minutes ou %3$s utilisations au maximum, selon la première limite atteinte</string>
     <plurals name="secretsMacConfirmTask">
         <item quantity="one">autoriser %1$s utilisation des Secrets pour sa tâche sur %2$s</item>
         <item quantity="many">autoriser %1$s utilisations des Secrets pour leurs tâches sur %2$s</item>
@@ -5878,9 +5881,11 @@
     <string name="secretsWindowAdded">%1$s a ajouté %2$s à Secrets.</string>
     <string name="secretsWindowApprover">%1$s a confirmé que %2$s approuve les utilisations de Secrets.</string>
     <string name="secretsWindowCancelled">%1$s a annulé la demande en attente pour %2$s.</string>
+    <string name="secretsWindowDecision">Confirmation sur %1$s : %2$s</string>
     <string name="secretsWindowEnded">%1$s a mis fin à l’accès à %2$s.</string>
     <string name="secretsWindowForgot">%1$s a oublié %2$s dans Secrets.</string>
     <string name="secretsWindowHistory">%1$s a supprimé l’historique d’utilisation de Secrets.</string>
+    <string name="secretsWindowNamedDecision">Confirmation sur %1$s : %3$s — %2$s</string>
     <string name="secretsWindowReplaced">%1$s a remplacé %2$s dans Secrets.</string>
     <string name="sentFilePasted">Texte collé</string>
     <string name="sentPictureGone">Sa copie enregistrée a disparu</string>

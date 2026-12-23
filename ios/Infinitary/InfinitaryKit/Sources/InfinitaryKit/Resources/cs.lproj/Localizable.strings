@@ -3367,6 +3367,7 @@
 "phoneCardsAddPhotos" = "Přidat fotky";
 "phoneCardsAnswerRequiredFirst" = "Nejdřív odpovězte na všechny povinné otázky.";
 "phoneCardsApprovalAsks" = "Každé „Povolit“ zde vyžaduje %1$@.";
+"phoneCardsApprovalComputer" = "Použijte Mac nebo počítač s Windows nastavený ke schvalování použití tajných údajů.";
 "phoneCardsApprovalOnDevices" = "Počítač %1$@ nemůže ověřit vaši totožnost, a proto to jednou povolte na zařízení %2$@.";
 "phoneCardsApprovalStillWaiting" = "Počítač %1$@ toto rozhodnutí nepřijal. Použití stále čeká.";
 "phoneCardsApprovalTurnOn" = "Chcete-li povolovat zde, zapněte v Nastavení „Schvaluje použití tajných údajů“. Povolit můžete i na počítači %1$@.";
@@ -4802,7 +4803,9 @@
 "secretsKeyOpenTitle" = "Vyberte k němu samostatný klíč pro obnovení";
 "secretsKeySaveMessage" = "Uchovávejte tento klíč odděleně od archivu. Kdo má obojí, může uložené tajné údaje přečíst. Klíč nelze resetovat.";
 "secretsKeySaveTitle" = "Uložit samostatný klíč pro obnovení";
+"secretsMacConfirmAlways" = "povolit vybraná použití (%1$@) na počítači %2$@ a vždy povolit všem programům používat příslušné tajné údaje";
 "secretsMacConfirmBring" = "jednou předat uložené klíče programu kvůli přenesení tajných údajů na počítači %1$@";
+"secretsMacConfirmShort" = "povolit toto čtení na počítači %1$@ na dobu %2$@ minut nebo do dosažení počtu použití %3$@, podle toho, co nastane dříve";
 "secretsMacHomeCannotConfirm" = "Počítač %2$@ nemůže ověřit vaši totožnost, a proto toto použití povolte na zařízení %1$@.";
 "secretsMacSaveOnHomeTask" = "Rozhodnutí uložte na počítači %1$@. Tento počítač může povolit jen tentokrát nebo pro tento úkol.";
 "secretsMoveReasonApprovers" = "Přesunout Tajné údaje a schvalovací zařízení vašeho prvního důstojníka na zařízení %1$@, zapečetěné tak, aby je mohlo otevřít jen zařízení %1$@.";
@@ -4835,9 +4838,11 @@
 "secretsWindowAdded" = "Počítač %1$@ přidal %2$@ do Tajných údajů.";
 "secretsWindowApprover" = "Počítač %1$@ potvrdil, že zařízení %2$@ schvaluje použití Tajných údajů.";
 "secretsWindowCancelled" = "Počítač %1$@ zrušil čekající požadavek na tajný údaj %2$@.";
+"secretsWindowDecision" = "Potvrzeno na počítači %1$@: %2$@";
 "secretsWindowEnded" = "Počítač %1$@ ukončil přístup k tajnému údaji %2$@.";
 "secretsWindowForgot" = "Počítač %1$@ zapomněl %2$@ v Tajných údajích.";
 "secretsWindowHistory" = "Počítač %1$@ smazal historii použití Tajných údajů.";
+"secretsWindowNamedDecision" = "Potvrzeno na počítači %1$@: %3$@ — %2$@";
 "secretsWindowReplaced" = "Počítač %1$@ nahradil %2$@ v Tajných údajích.";
 "sentFilePasted" = "Vložený text";
 "sentPictureGone" = "Uložená kopie už neexistuje";

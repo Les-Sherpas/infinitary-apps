@@ -130,6 +130,8 @@ export function startSecrets(options: {
   /** This computer's name, which a refusal sent to another window names. */
   homeName?: () => string | undefined;
   approvingMac?: (paired: string) => boolean;
+  /** An enrolled computer may come online after the card was drawn. */
+  approvingComputer?: (paired: string) => boolean;
   /** Whether a paired device may still approve secret uses (`ProtectedSecretsOptions.approves`). */
   approves?: (paired: string) => boolean;
   /** Whether a paired device is a computer that controls this first mate and sets up approving devices for it. */
@@ -187,6 +189,7 @@ export function startSecrets(options: {
     taskTitle,
     changed,
     keyBrings: (nonce) => secretBrings.keyBrings(nonce),
+    ...(options.approvingComputer ? { approvingComputer: options.approvingComputer } : {}),
     ...(options.approvingMac ? { approvingMac: options.approvingMac } : {}),
     ...(options.controller ? { controller: options.controller } : {}),
     ...(options.computerName ? { computerName: options.computerName } : {}),

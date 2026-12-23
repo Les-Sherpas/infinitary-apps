@@ -4162,6 +4162,7 @@
     <string name="phoneCardsAddPhotos">Dodaj zdjęcia</string>
     <string name="phoneCardsAnswerRequiredFirst">Najpierw odpowiedz na każde wymagane pytanie.</string>
     <string name="phoneCardsApprovalAsks">Każde „Zezwól” tutaj wymaga potwierdzenia: %1$s.</string>
+    <string name="phoneCardsApprovalComputer">Użyj Maca lub komputera z Windows skonfigurowanego do zatwierdzania użycia sekretów.</string>
     <string name="phoneCardsApprovalOnDevices">Komputer %1$s nie może potwierdzić, że to ty, więc zezwól na to raz tutaj: %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">Komputer %1$s nie przyjął tej decyzji. Użycie nadal czeka.</string>
     <string name="phoneCardsApprovalTurnOn">Aby zezwalać tutaj, włącz „Zatwierdza użycia sekretów” w Ustawieniach. Możesz też zezwolić na komputerze %1$s.</string>
@@ -6017,6 +6018,7 @@
     <string name="secretsKeyOpenTitle">Wybierz jego osobny klucz odzyskiwania</string>
     <string name="secretsKeySaveMessage">Przechowuj ten klucz osobno od archiwum. Każdy, kto ma jedno i drugie, może odczytać zapisane sekrety. Klucza nie da się zresetować.</string>
     <string name="secretsKeySaveTitle">Zapisz osobny klucz odzyskiwania</string>
+    <string name="secretsMacConfirmAlways">zezwolić na %1$s użyć na komputerze %2$s i zawsze zezwalać wszystkim programom na używanie tych sekretów</string>
     <string name="secretsMacConfirmBring">przekazać raz zachowane klucze programowi, aby przenieść sekrety na komputerze %1$s</string>
     <plurals name="secretsMacConfirmRows">
         <item quantity="one">zezwolić raz na %1$s użycie sekretów na komputerze %2$s</item>
@@ -6024,6 +6026,7 @@
         <item quantity="many">zezwolić raz na %1$s użyć sekretów na komputerze %2$s</item>
         <item quantity="other">zezwolić raz na %1$s użycia sekretów na komputerze %2$s</item>
     </plurals>
+    <string name="secretsMacConfirmShort">zezwolić na ten odczyt na komputerze %1$s przez %2$s min lub do %3$s użyć, zależnie od tego, co nastąpi wcześniej</string>
     <plurals name="secretsMacConfirmTask">
         <item quantity="one">zezwolić na %1$s użycie sekretów w jego zadaniu na komputerze %2$s</item>
         <item quantity="few">zezwolić na %1$s użycia sekretów w ich zadaniach na komputerze %2$s</item>
@@ -6086,9 +6089,11 @@
     <string name="secretsWindowAdded">Komputer %1$s dodał sekret %2$s do Sekretów.</string>
     <string name="secretsWindowApprover">Komputer %1$s potwierdził, że urządzenie %2$s zatwierdza użycia sekretów.</string>
     <string name="secretsWindowCancelled">Komputer %1$s anulował oczekującą prośbę o sekret %2$s.</string>
+    <string name="secretsWindowDecision">Potwierdzono na komputerze %1$s: %2$s</string>
     <string name="secretsWindowEnded">Komputer %1$s zakończył dostęp do sekretu %2$s.</string>
     <string name="secretsWindowForgot">Komputer %1$s usunął sekret %2$s z Sekretów.</string>
     <string name="secretsWindowHistory">Komputer %1$s usunął historię użyć sekretów.</string>
+    <string name="secretsWindowNamedDecision">Potwierdzono na komputerze %1$s: %3$s — %2$s</string>
     <string name="secretsWindowReplaced">Komputer %1$s zastąpił sekret %2$s w Sekretach.</string>
     <string name="sentFilePasted">Wklejony tekst</string>
     <string name="sentPictureGone">Zapisanej kopii już nie ma</string>
