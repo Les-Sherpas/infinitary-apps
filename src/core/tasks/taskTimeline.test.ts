@@ -512,14 +512,17 @@ it("words a revised card's thread line in the window's language, its English sav
     intent: { goal: "The practice release passes.", userWords: "check the practice release" },
   });
   const cardId = world.cards.emitCrewmateCard("revised", decision, "Practice", "GPT-6 Sol");
-  // A revision writes its line only into a thread that already has one.
-  world.cards.addMessage(cardId, "captain", "does the Linux run change which fix to keep?");
+  // A revision writes its line only into a thread that already has one, and
+  // answers the captain's waiting line beside it.
+  const asked = world.cards.addMessage(cardId, "captain", "does the Linux run change the pick?");
   world.cards.emitCrewmateCard(
     "revised",
     {
       ...decision,
       title: "Which fix should I keep after the Linux run?",
       actions: [...decision.actions, { id: "both", label: "Keep both" }],
+      reply: "It does: both fixes pass on Linux, so I added Keep both.",
+      answersMessage: asked.id,
     },
     "Practice",
     "GPT-6 Sol",
