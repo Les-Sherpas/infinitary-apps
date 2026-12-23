@@ -3,9 +3,18 @@ import { taskStatusSchema } from "@shared/tasks";
 import type { TaskQueryInput } from "../tasks/taskQuery";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
+import { rankTasks, substringMatch, type TaskMatch, typedKey, wordMatch } from "./taskSearch";
 
-/** The compact selection for `tasks`; bodies are loaded only for its page. */
-export type TaskSelection = { ids: string[]; total: number; order?: string[] };
+/**
+ * The compact selection for `tasks`; bodies are loaded only for its page.
+ * A text search also answers where each page row's words matched.
+ */
+export type TaskSelection = {
+  ids: string[];
+  total: number;
+  order?: string[];
+  matches?: Record<string, TaskMatch>;
+};
 export type TaskSelectionInput = Pick<
   TaskQueryInput,
   "status" | "text" | "side_effect" | "snapshot" | "since" | "until"
@@ -42,9 +51,18 @@ type Match = {
   seq: number;
 };
 
-/** Seek the requested status partitions and return only matching rows, never full task bodies. */
-export function selectTasks(db: AppDatabase, input: TaskSelectionInput): TaskSelection {
-  registerTaskSearch(db);
+/**
+ * The fewest rows a text search answers while word matches are left: today's
+ * matches fill the page up to its limit, and word matches follow until the
+ * page holds this many (INF-8383).
+ */
+export const TASK_SEARCH_MIN_ROWS = 10;
+
+/** The caller's project, parent, status and side-effect filters as SQL over `tasks` aliased `alias`. */
+function filterSql(
+  input: TaskSelectionInput,
+  alias: string,
+): { where: string[]; params: (string | number)[] } {
   const statuses =
     input.status === "live"
       ? ["open", "active"]
@@ -53,39 +71,56 @@ export function selectTasks(db: AppDatabase, input: TaskSelectionInput): TaskSel
         : input.status
           ? [input.status]
           : taskStatusSchema.options;
-  const where = ["status IN (SELECT value FROM json_each(?))"];
+  // i18n-exempt: SQL, never shown to a person
+  const where = [`${alias}status IN (SELECT value FROM json_each(?))`];
   const params: (string | number)[] = [JSON.stringify(statuses)];
   if (input.projectId) {
-    where.push("project_id = ?");
+    where.push(`${alias}project_id = ?`);
     params.push(input.projectId);
   }
   if (input.parentId) {
-    where.push("parent_id = ?");
+    where.push(`${alias}parent_id = ?`);
     params.push(input.parentId);
   }
   if (input.side_effect !== undefined) {
     where.push(
       // i18n-exempt: SQL, never shown to a person
-      `id ${input.side_effect ? "IN" : "NOT IN"} (SELECT task_id FROM task_placement_requests WHERE json_type(value_json, '$.side_effect') = 'true')`,
+      `${alias}id ${input.side_effect ? "IN" : "NOT IN"} (SELECT task_id FROM task_placement_requests WHERE json_type(value_json, '$.side_effect') = 'true')`,
     );
   }
   if (input.since !== undefined) {
-    where.push("updated_at >= ?");
+    where.push(`${alias}updated_at >= ?`);
     params.push(input.since);
   }
   if (input.until !== undefined) {
-    where.push("updated_at <= ?");
+    where.push(`${alias}updated_at <= ?`);
     params.push(input.until);
   }
+  return { where, params };
+}
+
+/**
+ * Seek the requested status partitions and return only matching rows, never
+ * full task bodies. With text, the order is a typed key first, then every
+ * task whose title or goal holds the folded text, in the list's own order,
+ * then the tasks the word index finds (`rankTasks`), so a word search never
+ * loses a task the substring finds (docs/task-record.md, "Searching the
+ * record by its words").
+ */
+export function selectTasks(db: AppDatabase, input: TaskSelectionInput): TaskSelection {
+  registerTaskSearch(db);
+  const { where, params } = filterSql(input, "");
   const needle = input.text?.trim();
   if (needle) {
     where.push(
+      // i18n-exempt: SQL, never shown to a person
       "(instr(task_search_fold(title), ?) > 0 OR instr(task_search_fold(COALESCE(goal, '')), ?) > 0)",
     );
     params.push(foldForSearch(needle), foldForSearch(needle));
   }
   const matches = prepared(
     db,
+    // i18n-exempt: SQL, never shown to a person
     `SELECT id, status, priority, updated_at, created_at, seq FROM task_records WHERE ${where.join(" AND ")}`,
   ).all(...params) as Match[];
   // Ordering these compact matches in the reader avoids a SQLite temporary
@@ -101,14 +136,75 @@ export function selectTasks(db: AppDatabase, input: TaskSelectionInput): TaskSel
           a.created_at - b.created_at ||
           a.seq - b.seq,
   );
-  const ids = matches.slice(input.skip, input.skip + input.limit).map((row) => row.id);
+  if (!needle) {
+    const ids = matches.slice(input.skip, input.skip + input.limit).map((row) => row.id);
+    return {
+      ids,
+      total: matches.length,
+      ...(input.snapshot && matches.length > ids.length
+        ? { order: matches.map((row) => row.id) }
+        : {}),
+    };
+  }
+  const filter = filterSql(input, "t.");
+  const key = typedKey(db, needle, filter);
+  const today = matches.map((row) => row.id).filter((id) => id !== key);
+  const first = key ? [key, ...today] : today;
+  const ranked = rankTasks(db, needle, filter, new Set(first));
+  const order = [...first, ...ranked.map((task) => task.id)];
+  const length = Math.min(input.limit, Math.max(TASK_SEARCH_MIN_ROWS, first.length - input.skip));
+  const ids = order.slice(input.skip, input.skip + length);
+  const rankedById = new Map(ranked.map((task) => [task.id, task]));
+  const folded = foldForSearch(needle);
+  const found: Record<string, TaskMatch> = {};
+  for (const id of ids) {
+    const word = rankedById.get(id);
+    const match =
+      id === key
+        ? ({ in: "key" } as const)
+        : word
+          ? wordMatch(db, word, needle)
+          : substringMatch(db, id, folded);
+    if (match) found[id] = match;
+  }
   return {
     ids,
-    total: matches.length,
-    ...(input.snapshot && matches.length > ids.length
-      ? { order: matches.map((row) => row.id) }
-      : {}),
+    total: order.length,
+    matches: found,
+    ...(input.snapshot && order.length > ids.length ? { order } : {}),
   };
+}
+
+/**
+ * The matches of a later page of a kept text search's order: each task's
+ * place found again as the first page found it, the typed key, then the
+ * title and goal, then its best part.
+ */
+export function matchTasks(
+  db: AppDatabase,
+  input: { ids: string[]; text: string },
+): Record<string, TaskMatch> {
+  registerTaskSearch(db);
+  const needle = input.text.trim();
+  const found: Record<string, TaskMatch> = {};
+  if (!needle || input.ids.length === 0) return found;
+  const wanted = {
+    // i18n-exempt: SQL, never shown to a person
+    where: ["t.id IN (SELECT value FROM json_each(?))"],
+    params: [JSON.stringify(input.ids)],
+  };
+  const key = typedKey(db, needle, wanted);
+  const folded = foldForSearch(needle);
+  const rest = new Set(input.ids.filter((id) => id !== key));
+  if (key) found[key] = { in: "key" };
+  const ranked = new Map(rankTasks(db, needle, wanted, new Set()).map((task) => [task.id, task]));
+  for (const id of rest) {
+    const word = ranked.get(id);
+    const match =
+      substringMatch(db, id, folded) ?? (word ? wordMatch(db, word, needle) : undefined);
+    if (match) found[id] = match;
+  }
+  return found;
 }
 
 type ClosedMatch = { id: string; closed_at: number | null; created_at: number; seq: number };

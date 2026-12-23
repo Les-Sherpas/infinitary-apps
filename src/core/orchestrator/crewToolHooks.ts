@@ -1150,6 +1150,7 @@ export class CrewToolHooks {
     return {
       select: this.core.options.taskSelection,
       ...(this.core.options.windowUsage ? { windowUsage: this.core.options.windowUsage } : {}),
+      matches: this.core.options.taskMatches,
       timeline: this.core.options.taskTimeline,
       time: this.core.options.taskTime,
       pendingResponses: (taskId) => this.core.options.inbox.pendingResponses(taskId),

@@ -52,9 +52,11 @@ import {
   type TaskReferenceKind,
 } from "../storage/taskReferenceStore";
 import { TaskRepetitionStore } from "../storage/taskRepetitionStore";
+import { hasTaskSearchIndex, TaskSearchIndex } from "../storage/taskSearchIndex";
 import {
   type ClosedTaskSearch,
   type ClosedTaskSearchInput,
+  matchTasks,
   selectClosedTasks,
   selectTasks,
   type TaskSelectionInput,
@@ -352,6 +354,11 @@ export class TaskService {
   /** A crewmate's own progress lines and follow-ups (crewFilings.ts). */
   private readonly filings: CrewFilings;
   readonly projects: ProjectStore;
+  /**
+   * The record's word index (docs/task-record.md, "Searching the record by
+   * its words"), the one writer of it; absent on a record from before it.
+   */
+  readonly searchIndex: TaskSearchIndex | undefined;
   private readonly writer: TaskWriter;
   private readonly moves: ProjectMoveContext;
 
@@ -368,6 +375,7 @@ export class TaskService {
     this.archive = new TaskArchive(this.writer, this);
     this.closes = new RecordCloses(this.writer, this);
     this.filings = new CrewFilings(this.writer, this);
+    this.searchIndex = hasTaskSearchIndex(options.db) ? new TaskSearchIndex(options.db) : undefined;
     // Boot: a turn a dead process left streaming is interrupted, not
     // resurrected; an open row keeps waiting. The starts then return a
     // dispatch claimed before its worktree existed to the ready query.
@@ -538,7 +546,14 @@ export class TaskService {
   }
 
   select(input: TaskSelectionInput) {
+    if (input.text?.trim()) this.searchIndex?.catchUp();
     return selectTasks(this.options.db, input);
+  }
+
+  /** Where a later page of a kept text search's rows matched. */
+  matches(input: { ids: string[]; text: string }) {
+    this.searchIndex?.catchUp();
+    return matchTasks(this.options.db, input);
   }
 
   list(): TaskRecord[] {

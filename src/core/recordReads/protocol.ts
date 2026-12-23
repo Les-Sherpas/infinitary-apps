@@ -11,6 +11,7 @@ import type { PlacedWorkAnswer, PlacedWorkRead } from "../routing/placedWork";
 import type { RecentFamilies } from "../storage/costLimitStore";
 import type { WarmableTable } from "../storage/queryIndexes";
 import type { SavedWorkPage } from "../storage/savedWork";
+import type { TaskMatch } from "../storage/taskSearch";
 import type {
   ClosedTaskSearch,
   ClosedTaskSearchInput,
@@ -35,6 +36,7 @@ export type CostLimitRecentInput = { limitUsd: number | null; since: number };
 export type RecordRead =
   | { kind: "tasks"; input: TaskSelectionInput }
   | { kind: "closed"; input: ClosedTaskSearchInput }
+  | { kind: "taskMatches"; input: { ids: string[]; text: string } }
   | { kind: "placed"; input: PlacedWorkRead }
   | { kind: "usageSummary"; input: { query: UsageQuery; now: number } }
   | { kind: "usageTasks"; input: { query: UsageTasksQuery; now: number } }
@@ -47,6 +49,7 @@ export type RecordRead =
 export type RecordAnswer =
   | TaskSelection
   | ClosedTaskSearch
+  | { matches: Record<string, TaskMatch> }
   | PlacedWorkAnswer
   | UsageSummary
   | UsageTasks

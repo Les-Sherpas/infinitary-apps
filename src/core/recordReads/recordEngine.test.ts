@@ -156,7 +156,7 @@ describe("finding A: one placement snapshot per batch, matching task rows only",
       const read = rowsRead(db, () => {
         selection = selectTasks(db, { text: "what's new", limit: 1, skip: 0 });
       });
-      expect(selection).toEqual({ ids: ["note"], total: 1 });
+      expect(selection).toEqual({ ids: ["note"], total: 1, matches: { note: { in: "title" } } });
       expect(read).toBe(1);
       const page = await queryTasksAsync(
         tasks,

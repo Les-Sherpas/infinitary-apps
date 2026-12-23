@@ -890,6 +890,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Every task search - the filter's board rows, this search, the task board's Find (`docs/task-board.md`) and the `tasks` query's `text` - compares through `foldForSearch` (`src/shared/searchText.ts`): lowercase, with a curly apostrophe or quote read as the plain one a keyboard types, so `what's new` finds `What’s new in …`.
   The agents' `tasks` list and text search use the read-only record process (`src/core/recordReads/`) too: SQLite seeks the requested status partitions and filters project, parent, side effect, title and goal before returning compact matching metadata.
   That process orders the matches and returns only the requested page of ids, its total and an explicitly requested snapshot order; the main process composes full records only for that page.
+  A `text` search then ranks words found across each task's record after those title and goal matches ("Searching the record by its words" below).
   The record process starts on the first read and goes once it has had nothing to read for a minute (`RECORD_READER_TIMEOUTS.idleMs`), so an app at rest holds no memory for it; the next read starts it again and waits for it to start and open the record.
   By-key reads, saved-id pages and project lists retain their existing owners and do not scan the task record.
   Flags (`blocked`, `held`, `needsYou`, `ready`) and `waitingCardId` are derived on read from links, gates and the open card stack.
@@ -944,6 +945,34 @@ A model or basis named or cleared while a queued task starts decides that start 
 The classifier's verdict is stamped on the row as it stands when the classifier answers, so the edit stays and the tier is computed from it.
 A start whose model or basis moved while it waited on a computer, to place the task or to route it, starts over from the record as it now stands.
 Once the start claims the row it is no longer open work, so a basis is refused in words, and a named model moves the task instead.
+
+## Searching the record by its words
+
+The `tasks` query's `text`, for the first mate and every crewmate, finds earlier work by words anywhere in its record, not only its title and goal.
+It reads seven sources from the record's own rows: the title and goal, reports, card bodies as words (`cardWords`, drawings left out; the newest body and a closing offer's body when it differs), card answers (option labels and written-in words), the captain's messages attached to the task (`captain_asks`) and thread replies (`card_messages`).
+
+The words live in one FTS5 index in the record database, `task_search`, which keeps no copy of the text (`contentless_delete`): one row per part, with its task, source and reference in `task_search_parts` (`src/core/storage/taskSearchIndex.ts`).
+It tokenizes with `porter unicode61`, quotes and diacritics folded as `foldForSearch` folds them; `#` stays with the number after it and the bare number is indexed beside it, so `#878` finds only the pull request while `878` finds both; each Chinese or Japanese character is its own token, so a typed word matches as a phrase inside a longer run (`src/core/storage/taskSearchWords.ts`).
+
+The index has one writer, `TaskSearchIndex`, in the main process.
+Triggers on the record's own tables only queue the changed row's kind and id in `task_search_queue`; the writer reads each queued part again from its rows and replaces its index rows, so every write, erase, purge and import reaches it the same way and the index equals one rebuilt from the record once the queue is drained.
+A search drains the queue before it reads.
+A first start, or a record whose triggers are missing, fills the index from the record a few tasks a step on separate turns (`scheduleTaskSearchIndex`), behind a cursor on the tasks' row order; a task past the cursor is not yet searched by its words, and today's title and goal search answers meanwhile.
+
+The search runs in the read-only record process with the list's filters (project, status, parent, `side_effect`).
+Stop words are dropped, at most 16 words are kept, and a quoted phrase stays whole (`searchPhrases`).
+The answer's order:
+
+1. A typed key.
+2. Every task whose title or goal holds the text, in the order the list gives them, so no search loses a find it had before.
+3. Tasks holding every word, by their best part's bm25 score for a single word times its source's weight: title and goal 4, card answers and the captain's messages 3, reports 2, card bodies and thread replies 1.
+4. Tasks holding fewer of the words.
+5. At a tie, newer first, then key.
+
+A page holds the title and goal matches up to the limit, then word matches until it holds 10 rows; later pages follow the kept order (`selectTasks`, `matchTasks`).
+Each row keeps its compact fields and adds `match`: `in` names where it matched, `ref` the report, card or message, and outside the title a `snippet` of at most 200 characters around the first match.
+A search serves only words the task's by-key read serves, and the words of a data reader (`unsafe_data_reader`), or words saved marked as a reader's, keep their reader-data fence in the snippet (`src/core/orchestrator/readerData.ts`).
+`taskSearchIndex.property.test.ts` and `taskSearch.integration.test.ts` hold these rules on generated records written through the real writers.
 
 ## Moving a started task to another provider
 

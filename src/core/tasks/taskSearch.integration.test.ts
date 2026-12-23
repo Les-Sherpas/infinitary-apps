@@ -1,0 +1,250 @@
+import { join } from "node:path";
+import type { Card, CardAnswer } from "@shared/cards";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
+import { bundleRecordProcess } from "../../../tests/helpers/recordProcessBundle";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { CardService } from "../orchestrator/cardService";
+import { holdsReaderData, withoutReaderMarks } from "../orchestrator/readerData";
+import {
+  servedNewestBody,
+  servedNewestWords,
+  servedResolutionForTask,
+} from "../orchestrator/readerResolution";
+import { createTasksQueryTool } from "../pi/taskTools";
+import { RecordReader } from "../recordReads/recordReader";
+import { forkChildProcess } from "../sql/forkChildProcess";
+import { CardStore } from "../storage/cardStore";
+import { openDatabase } from "../storage/db";
+import { seedTask } from "./seedTask";
+import { queryTasks, queryTasksAsync, type TaskQueryReach } from "./taskQuery";
+import { TaskService } from "./taskService";
+import { TaskTimeline } from "./taskTimeline";
+
+/**
+ * INF-8383's approved plan, part 1: the tasks tool finds earlier work by
+ * words anywhere in its record, through the real writers and the real
+ * background record process (docs/task-record.md, "Searching the record by
+ * its words").
+ */
+
+vi.setConfig({ testTimeout: 40_000 });
+
+let entry: string;
+beforeAll(async () => {
+  entry = await bundleRecordProcess();
+}, 60_000);
+
+const readers: RecordReader[] = [];
+afterAll(async () => {
+  await Promise.all(readers.map((reader) => reader.dispose()));
+});
+
+function world() {
+  const dir = scratchDir("infinitary-task-search-");
+  const db = openDatabase(dir);
+  let at = Date.parse("2026-12-01T16:00:00.000Z");
+  const now = () => (at += 1_000);
+  const tasks = new TaskService({ db, strict: true, now });
+  const cardStore = new CardStore(db);
+  const cards = new CardService({
+    now,
+    tasks,
+    cardStore,
+    syncCaptainGate: () => {},
+    closeAnsweredTask: () => false,
+    settleFacts: () => undefined,
+    followupNotice: () => undefined,
+    broadcastCrewCounts: () => {},
+    broadcastEvent: () => {},
+    broadcastCards: () => {},
+    broadcastThread: () => {},
+  });
+  const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+  readers.push(reader);
+  const timeline = new TaskTimeline({ tasks, cards: cardStore });
+  const reach: TaskQueryReach = {
+    select: (input) => reader.tasks(input),
+    matches: (input) => reader.taskMatches(input),
+    timeline,
+    cardWords: (taskId) => servedNewestWords(cards, taskId),
+  };
+  // The tool as the first mate and every crewmate bind it (crewToolHooks.queryTasks).
+  const tool = createTasksQueryTool((input) =>
+    queryTasksAsync(
+      tasks,
+      input,
+      undefined,
+      (taskId) => servedNewestBody(cards, taskId),
+      (taskId) => servedResolutionForTask(cards, taskId),
+      reach,
+    ),
+  );
+  return { db, tasks, cardStore, cards, tool, reach, timeline };
+}
+
+type World = ReturnType<typeof world>;
+
+type ListedRow = {
+  key: string;
+  match?: { in: string; ref?: string; snippet?: string };
+};
+
+function rowsOf(text: string): ListedRow[] {
+  if (text === "No tasks match.") return [];
+  const body = text.slice(text.indexOf("\n") + 1).replace(/\nMore: read with next .*$/s, "");
+  return JSON.parse(body) as ListedRow[];
+}
+
+function raise(w: World, taskId: string, id: string, body: string): Card {
+  const shown = w.cards.emitCrewmateCard(
+    taskId,
+    {
+      id,
+      title: "Which export format",
+      body,
+      actions: [
+        { id: "go", label: "Go ahead", default: true },
+        { id: "wait", label: "Wait" },
+      ],
+    },
+    "Card",
+    "GPT-6 Sol",
+  );
+  return w.cardStore.get(shown) as Card;
+}
+
+describe("the tasks tool's word search (INF-8383 part 1)", () => {
+  it("finds an earlier decision whose words sit only in a card answer", async () => {
+    const w = world();
+    try {
+      const task = seedTask(w.tasks, {
+        id: "export",
+        title: "Choose how the record export is written",
+        goal: "Pick a file format for exporting the record.",
+        status: "running",
+      });
+      seedTask(w.tasks, { id: "other", title: "Tidy the settings page", status: "running" });
+      const card = raise(
+        w,
+        task.id,
+        "export-format",
+        "<p>Which file format should the export use?</p><fieldset><legend>Format</legend><label><input type=radio name=format value=lines>One JSON object per line</label></fieldset>",
+      );
+      const typed = "columnar parquet files";
+      expect((await w.tool.run({ text: typed })).text).toBe("No tasks match.");
+
+      const answers: CardAnswer[] = [
+        {
+          name: "format",
+          values: ["other"],
+          labels: ["Something else"],
+          changed: true,
+          written: "Use columnar Parquet files so the archive stays small.",
+        },
+      ];
+      w.cards.resolve(card, "go", "go", answers);
+
+      const rows = rowsOf((await w.tool.run({ text: typed })).text);
+      expect(rows.map((row) => row.key)).toEqual([task.key]);
+      expect(rows[0]?.match?.in).toBe("card answer");
+      expect(rows[0]?.match?.ref).toBe("export-format");
+      expect(rows[0]?.match?.snippet).toContain("columnar Parquet files");
+    } finally {
+      w.db.close();
+    }
+  });
+
+  it("serves only words a by-key read of the same task serves, and keeps a reader's words fenced", async () => {
+    // Rule 3: generated records written through the real writers; every
+    // snippet a search answers must be found in what the task's by-key read
+    // and its timeline serve, and a data reader's snippet holds reader marks.
+    const SEED = 20261223;
+    const rng = mulberry32(SEED);
+    const WORDS = [
+      "held",
+      "batch",
+      "parquet",
+      "export",
+      "notarization",
+      "检索",
+      "#878",
+      "Café",
+      "intake",
+    ];
+    const phrase = (length: number) => Array.from({ length }, () => pick(rng, WORDS)).join(" ");
+    let snippets = 0;
+    let fenced = 0;
+    for (let round = 0; round < 6; round++) {
+      const w = world();
+      try {
+        const ids: string[] = [];
+        for (let index = 0; index < 6; index++) {
+          const id = `t${round}-${index}`;
+          const reader = rng() < 0.4;
+          seedTask(w.tasks, {
+            id,
+            title: `Work item ${index}`,
+            goal: phrase(6),
+            status: "running",
+            ...(reader ? { shape: { kind: "implement", unsafe_data_reader: true } } : {}),
+          });
+          ids.push(id);
+          w.tasks.turns.recordReport(id, { text: phrase(12), summary: "Report" });
+          const card = raise(w, id, `ask-${id}-format`, `<p>${phrase(10)}</p>`);
+          w.cards.addMessage(card.id, "captain", phrase(6));
+          if (rng() < 0.6)
+            w.cards.resolve(card, "go", "go", [
+              {
+                name: "pick",
+                values: ["a"],
+                labels: [phrase(2)],
+                changed: true,
+                written: phrase(5),
+              },
+            ]);
+          const askId = `ask-${id}`;
+          w.tasks.capture.openAsk({ id: askId, text: phrase(7) });
+          w.tasks.capture.attachAsk(askId, id, "tool:spawn_crewmate");
+        }
+        for (let query = 0; query < 6; query++) {
+          const rows = rowsOf((await w.tool.run({ text: phrase(1), limit: 100 })).text);
+          for (const row of rows) {
+            const snippet = row.match?.snippet;
+            if (!snippet) continue;
+            const record = w.tasks.resolve(row.key);
+            expect(record).toBeDefined();
+            if (!record) continue;
+            const byKey = queryTasks(
+              w.tasks,
+              { key: row.key },
+              undefined,
+              (taskId) => servedNewestBody(w.cards, taskId),
+              (taskId) => servedResolutionForTask(w.cards, taskId),
+              w.reach,
+            ).rows[0];
+            const served = withoutReaderMarks(
+              JSON.stringify([byKey, w.timeline.sources(record.id)]),
+            ).replace(/\s+/g, " ");
+            for (const piece of withoutReaderMarks(snippet).split("…")) {
+              const words = piece.trim().replace(/\s+/g, " ");
+              if (words)
+                expect(served, `${row.key}: ${words}`).toContain(
+                  JSON.stringify(words).slice(1, -1),
+                );
+            }
+            snippets++;
+            if (record.shape?.unsafe_data_reader && row.match?.in !== "captain's message") {
+              expect(holdsReaderData(snippet), `${row.key} ${row.match?.in}`).toBe(true);
+              fenced++;
+            }
+          }
+        }
+      } finally {
+        w.db.close();
+      }
+    }
+    expect(snippets).toBeGreaterThan(0);
+    expect(fenced).toBeGreaterThan(0);
+  });
+});

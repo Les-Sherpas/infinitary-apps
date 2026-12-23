@@ -207,6 +207,20 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "a shorter start is answered as no direction, with words to read the directions for the whole d: id; the whole id always names it",
     },
   },
+  // INF-8383 part 1's text search: 16 words and 10 rows are the plan's; each index step's write holds
+  // the record's write lock, which the main process's writes wait on.
+  "src/core/storage/taskSearchIndex.ts": {
+    TASK_SEARCH_STEP_MAX_CHARS: physical("the next step goes on where this one stopped"),
+  },
+  "src/core/storage/taskSearchParts.ts": {
+    TASK_SEARCH_PART_MAX_CHARS: physical("a by-key read serves the whole part; title and goal stay whole"),
+  },
+  "src/core/storage/taskSearchWords.ts": {
+    TASK_SEARCH_MAX_WORDS: { rests: "consent", way: "other words find more; the title and goal match reads every word" },
+  },
+  "src/core/storage/taskSelection.ts": {
+    TASK_SEARCH_MIN_ROWS: { rests: "consent", way: "next reads the later word matches" },
+  },
   // INF-10079's approved plan, part 2: a Codex crewmate's web search answers "up to ten sources".
   "src/core/pi/codexSearch.ts": {
     WEB_SEARCH_MAX_SOURCES: {
