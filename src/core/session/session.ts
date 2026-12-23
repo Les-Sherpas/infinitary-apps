@@ -245,11 +245,7 @@ export type TaskShell = { env: Readonly<Record<string, string>>; path: readonly 
 export type SessionCompaction = { maxContextTokens?: number; belowPriceStep?: true };
 
 /** What the task asks of Persistent for one request (`persistentAskSchema`); undefined asks nothing. */
-/** The home's ask, or a reason this computer runs Max instead (`persistentRuntime`). */
-export type PersistentAsk =
-  | NonNullable<z.infer<typeof persistentAskSchema>>
-  | { instead: string }
-  | undefined;
+export type PersistentAsk = NonNullable<z.infer<typeof persistentAskSchema>> | undefined;
 export type { PersistentSelection };
 
 export type SessionSpec = {

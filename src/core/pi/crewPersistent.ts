@@ -48,7 +48,8 @@ export function persistentRuntime(
       return undefined;
     return (async (): Promise<CrewTurn> => {
       const ref = { provider: model.provider, id: model.id };
-      let ask: PersistentAsk;
+      /** The home's ask, or why this computer runs Max instead. */
+      let ask: PersistentAsk | { instead: string };
       try {
         ask = await policy.ask(ref);
       } catch {
@@ -97,24 +98,28 @@ export function persistentRuntime(
         policy.record({ ...ref, name: model.name }, selection);
       };
       record();
+      /** This attempt's body names Persistent's effort, as a Persistent or a returned body does. */
+      let sentPersistent = false;
       return {
         rewrite: (body) => {
-          if (!selection) return body;
-          if (selection.sent === "persistent") return persistentBody(body, maxEffort);
-          // Once Persistent ends, a conversation that ran at it keeps its
-          // cached start and returns to Max with one update where it ended.
+          sentPersistent = true;
+          if (selection?.sent === "persistent") return persistentBody(body, maxEffort);
+          // Once Persistent ends, for its deadline or because the task stopped
+          // asking, every later request of a conversation that ran at it keeps
+          // its cached start and returns to Max with one update where it ended.
           if (served && !refused) {
             const input = Array.isArray(body.input) ? body.input : [];
             returnAt ??= input.length;
             return returnedBody(body, maxEffort, returnAt);
           }
+          sentPersistent = false;
           return body;
         },
         observe: (data, attempt) => {
           if (streamRefuses(data)) attempt.refusal = true;
         },
         refused: (error, attempt) =>
-          selection?.sent === "persistent" &&
+          sentPersistent &&
           (attempt.refusal || refusesPersistent(attempt.status, error.errorMessage)),
         ended: (result) => {
           if (selection?.sent === "persistent" && result.stopReason !== "error") served = true;
@@ -122,6 +127,8 @@ export function persistentRuntime(
         fallBack: () => {
           // i18n-exempt: a reason in a task record note, which is English
           refused = "OpenAI refused Persistent before any output";
+          // A refused returned body already went at Max on the record; only its body changes.
+          if (selection?.sent !== "persistent") return;
           selection = { ...selection, sent: "max", reason: refused };
           record();
         },

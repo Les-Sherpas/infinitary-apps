@@ -254,6 +254,18 @@ function afterHighTurn(): Context {
   };
 }
 
+/** The conversation one exchange on: the reply Pi kept at Max, then a new ask. */
+function laterStill(before: Context): Context {
+  return {
+    ...before,
+    messages: [
+      ...before.messages,
+      assistantTurn("max", 3),
+      { role: "user", content: "And five.", timestamp: 4 },
+    ],
+  };
+}
+
 describe("a crew conversation at Persistent", () => {
   it("sends its Max request as Persistent and records it", async () => {
     const endpoint = await codex([answered]);
@@ -355,15 +367,7 @@ describe("a crew conversation at Persistent", () => {
     const input = past.input as unknown[];
     expect(input.at(-1)).toEqual({ type: "configuration_update", reasoning: { effort: "max" } });
     // The next request holds the reply to the one before, which Pi kept at Max.
-    const third: Context = {
-      ...later,
-      messages: [
-        ...later.messages,
-        assistantTurn("max", 3),
-        { role: "user", content: "And five.", timestamp: 4 },
-      ],
-    };
-    await ask(runtime, model, { on: third });
+    await ask(runtime, model, { on: laterStill(later) });
     const next = endpoint.bodies[2] ?? {};
     // The return to Max stays where it was first put, so the cached start is kept.
     expect((next.input as unknown[]).slice(0, input.length)).toEqual(input);
@@ -390,11 +394,35 @@ describe("a crew conversation at Persistent", () => {
     const model = astra(endpoint.baseUrl);
     await ask(runtime, model);
     asked = undefined;
-    await ask(runtime, model, { on: afterHighTurn() });
-    await ask(runtime, model);
+    const later = afterHighTurn();
+    await ask(runtime, model, { on: later });
+    const returned = endpoint.bodies[1] ?? {};
+    expect(updatesOf(returned)).toEqual(["disabled", "max"]);
+    // INF-16723 review finding F10: the request after next keeps that start too.
+    await ask(runtime, model, { on: laterStill(later) });
+    const input = returned.input as unknown[];
+    expect(((endpoint.bodies[2] ?? {}).input as unknown[]).slice(0, input.length)).toEqual(input);
     expect(recorded).toEqual([{ sent: "persistent", until: 5_000 }, { sent: "max" }]);
     expect(state.sent).toBe("max");
+  });
+
+  it("sends Pi's own Max body when OpenAI refuses a returned body before any output, and stays there", async () => {
+    // INF-16723 review finding F11; plan part persistent-level, item 8: what no longer takes Persistent runs Max.
+    let asked: PersistentAsk = { until: 5_000 };
+    const endpoint = await codex([answered, refused, answered, answered]);
+    const { runtime, recorded } = session(() => asked);
+    const model = astra(endpoint.baseUrl);
+    await ask(runtime, model);
+    asked = undefined;
+    const later = afterHighTurn();
+    const reply = await ask(runtime, model, { on: later });
+    expect(reply.stopReason).toBe("stop");
     expect(updatesOf(endpoint.bodies[1] ?? {})).toEqual(["disabled", "max"]);
+    expect(updatesOf(endpoint.bodies[2] ?? {})).toEqual(["max"]);
+    await ask(runtime, model, { on: laterStill(later) });
+    expect(updatesOf(endpoint.bodies[3] ?? {})).toEqual(["max"]);
+    expect(effortOf(endpoint.bodies[3] ?? {})).toBe("high");
+    expect(recorded).toEqual([{ sent: "persistent", until: 5_000 }, { sent: "max" }]);
   });
 
   it("records Max on a resumed conversation that opened at Persistent once the task stops asking it", async () => {

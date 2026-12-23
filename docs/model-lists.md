@@ -405,6 +405,7 @@ There is no Codex crew: the model, the account and Pi stay as they are, and only
   A conversation whose task stopped asking for Persistent records its return to Max, so the record never names Persistent while requests go at Max.
 - **Fallback.**
   A refusal of the effort before any output - an HTTP 4xx, or Codex's in-stream `invalid_request_error` naming `reasoning.effort` - runs the same request again at Max on the same model and account, and the conversation stays at Max.
+  The same holds for a request returning to Max, whose cached start still names Persistent: refused before any output, it goes again as Pi built it, and so does every later request of that conversation.
   A list that no longer names Persistent sends Max.
   Each change of what a request went at is a line on the task's Activity with its reason, and the record's reasoning and the crew status name what the conversation runs at.
 - **Other computers.**
