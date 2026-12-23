@@ -963,6 +963,26 @@
       <string>%2$@, události %3$@.</string>
     </dict>
   </dict>
+  <key>cardContributionUncredited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld commit není nikomu připsán: adresa jeho autora nebo commitera nepatří žádné osobě</string>
+      <key>few</key>
+      <string>%1$ld commity nejsou nikomu připsány: adresa jejich autora nebo commitera nepatří žádné osobě</string>
+      <key>many</key>
+      <string>%1$ld commitu není nikomu připsáno: adresa jejich autora nebo commitera nepatří žádné osobě</string>
+      <key>other</key>
+      <string>%1$ld commitů není nikomu připsáno: adresa jejich autora nebo commitera nepatří žádné osobě</string>
+    </dict>
+  </dict>
   <key>cardFilesAll</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -5501,6 +5521,286 @@
       <string>%1$ld dalšího projektu</string>
       <key>other</key>
       <string>%1$ld dalších projektů</string>
+    </dict>
+  </dict>
+  <key>taskChecksAllowedToFailCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld smí selhat</string>
+      <key>few</key>
+      <string>%1$ld smějí selhat</string>
+      <key>many</key>
+      <string>%1$ld smí selhat</string>
+      <key>other</key>
+      <string>%1$ld smí selhat</string>
+    </dict>
+  </dict>
+  <key>taskChecksCancelledCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld zrušena</string>
+      <key>few</key>
+      <string>%1$ld zrušeny</string>
+      <key>many</key>
+      <string>%1$ld zrušeno</string>
+      <key>other</key>
+      <string>%1$ld zrušeno</string>
+    </dict>
+  </dict>
+  <key>taskChecksDidNotStartCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld se nespustila</string>
+      <key>few</key>
+      <string>%1$ld se nespustily</string>
+      <key>many</key>
+      <string>%1$ld se nespustilo</string>
+      <key>other</key>
+      <string>%1$ld se nespustilo</string>
+    </dict>
+  </dict>
+  <key>taskChecksErrorCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld s chybou</string>
+      <key>few</key>
+      <string>%1$ld s chybou</string>
+      <key>many</key>
+      <string>%1$ld s chybou</string>
+      <key>other</key>
+      <string>%1$ld s chybou</string>
+    </dict>
+  </dict>
+  <key>taskChecksFailedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld selhala</string>
+      <key>few</key>
+      <string>%1$ld selhaly</string>
+      <key>many</key>
+      <string>%1$ld selhalo</string>
+      <key>other</key>
+      <string>%1$ld selhalo</string>
+    </dict>
+  </dict>
+  <key>taskChecksNeedsDecisionCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld vyžaduje rozhodnutí</string>
+      <key>few</key>
+      <string>%1$ld vyžadují rozhodnutí</string>
+      <key>many</key>
+      <string>%1$ld vyžaduje rozhodnutí</string>
+      <key>other</key>
+      <string>%1$ld vyžaduje rozhodnutí</string>
+    </dict>
+  </dict>
+  <key>taskChecksNeutralCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld neutrální</string>
+      <key>few</key>
+      <string>%1$ld neutrální</string>
+      <key>many</key>
+      <string>%1$ld neutrální</string>
+      <key>other</key>
+      <string>%1$ld neutrálních</string>
+    </dict>
+  </dict>
+  <key>taskChecksOutOfDateCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld zastaralá</string>
+      <key>few</key>
+      <string>%1$ld zastaralé</string>
+      <key>many</key>
+      <string>%1$ld zastaralé</string>
+      <key>other</key>
+      <string>%1$ld zastaralých</string>
+    </dict>
+  </dict>
+  <key>taskChecksPassedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld prošla</string>
+      <key>few</key>
+      <string>%1$ld prošly</string>
+      <key>many</key>
+      <string>%1$ld prošlo</string>
+      <key>other</key>
+      <string>%1$ld prošlo</string>
+    </dict>
+  </dict>
+  <key>taskChecksRequiredNotReportedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld vyžadována, bez hlášení</string>
+      <key>few</key>
+      <string>%1$ld vyžadovány, bez hlášení</string>
+      <key>many</key>
+      <string>%1$ld vyžadováno, bez hlášení</string>
+      <key>other</key>
+      <string>%1$ld vyžadováno, bez hlášení</string>
+    </dict>
+  </dict>
+  <key>taskChecksRunningCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld běží</string>
+      <key>few</key>
+      <string>%1$ld běží</string>
+      <key>many</key>
+      <string>%1$ld běží</string>
+      <key>other</key>
+      <string>%1$ld běží</string>
+    </dict>
+  </dict>
+  <key>taskChecksSkippedCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld přeskočena</string>
+      <key>few</key>
+      <string>%1$ld přeskočeny</string>
+      <key>many</key>
+      <string>%1$ld přeskočeno</string>
+      <key>other</key>
+      <string>%1$ld přeskočeno</string>
+    </dict>
+  </dict>
+  <key>taskChecksTimedOutCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld s vypršeným časovým limitem</string>
+      <key>few</key>
+      <string>%1$ld s vypršeným časovým limitem</string>
+      <key>many</key>
+      <string>%1$ld s vypršeným časovým limitem</string>
+      <key>other</key>
+      <string>%1$ld s vypršeným časovým limitem</string>
+    </dict>
+  </dict>
+  <key>taskChecksWaitingToStartCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld čeká na spuštění</string>
+      <key>few</key>
+      <string>%1$ld čekají na spuštění</string>
+      <key>many</key>
+      <string>%1$ld čeká na spuštění</string>
+      <key>other</key>
+      <string>%1$ld čeká na spuštění</string>
     </dict>
   </dict>
   <key>taskLeftoversEvidenceAnd</key>

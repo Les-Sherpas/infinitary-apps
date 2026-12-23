@@ -315,6 +315,13 @@
   },
   "cardConsentUsesLine": "Používá integraci {integration}: {names}",
   "cardConsentUsesWhy": "Proč, jeho slovy: „{why}“",
+  "cardContributionUncredited": {
+    "plural": "count",
+    "one": "{count} commit není nikomu připsán: adresa jeho autora nebo commitera nepatří žádné osobě",
+    "few": "{count} commity nejsou nikomu připsány: adresa jejich autora nebo commitera nepatří žádné osobě",
+    "many": "{count} commitu není nikomu připsáno: adresa jejich autora nebo commitera nepatří žádné osobě",
+    "other": "{count} commitů není nikomu připsáno: adresa jejich autora nebo commitera nepatří žádné osobě"
+  },
   "cardCreditsKeepWaiting": "Čekat dál",
   "cardCrewRefusedHeld": "Na tomto účtu se nespustí žádná nová práce posádky a práce posádky, která už na něm je, počká, dokud ji neobnovíte. Pozastavit nebo odebrat účet můžete i nadále v Nastavení.",
   "cardCrewRefusedKeep": "Nechat zadržené",
