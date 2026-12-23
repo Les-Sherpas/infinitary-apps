@@ -130,6 +130,21 @@ type Looks = "every step" | "at the end";
 
 function run(sequence: readonly Step[], writer: Author, looks: Looks) {
   const h = namedTaskHarness();
+  // Thousands of cases each open a database; an unclosed one stays in memory
+  // until the worker ends, which filled a 16 GB hosted runner.
+  try {
+    return runOn(h, sequence, writer, looks);
+  } finally {
+    h.db.close();
+  }
+}
+
+function runOn(
+  h: ReturnType<typeof namedTaskHarness>,
+  sequence: readonly Step[],
+  writer: Author,
+  looks: Looks,
+) {
   const { author, named, basis } = seedAuthorAndNamed(h.tasks);
   const body = (n: number) =>
     `<p>${named.key} starts only after ${basis.key} merges (revision ${n}).</p>`;
