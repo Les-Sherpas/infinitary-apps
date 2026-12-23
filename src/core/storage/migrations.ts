@@ -28,7 +28,7 @@ import {
 } from "./inboxMigrations";
 import { addJobEnds, addJobStoppedByQuit } from "./jobEndsMigration";
 import { migrateAlwaysRoute } from "./migrateAlwaysRoute";
-import { migrateChanges } from "./migrateChanges";
+import { migrateChanges, migrateStandaloneReceipts } from "./migrateChanges";
 import { migrateGpt6Slots, migrateModelSlots } from "./migrateModelSlots";
 import { migrateOngoingWork } from "./migrateOngoingWork";
 import { addNotesCarried } from "./notesCarriedMigration";
@@ -128,6 +128,23 @@ export const ASK_THREAD_CARRIES = `
 export const guardStableWriteAsks = (_db: AppDatabase): void => {};
 
 export { addHousekeepingIndexes, addPluginKind };
+
+// Change receipts gain approval and origin from the old attribution. A merged
+// task without its own change row gains delivery.standaloneReceipt, creating
+// delivery if absent. An older build refuses the newer migration history.
+// To undo both writes, restore the pre-upgrade record with the app stopped.
+export function MERGE_RECEIPTS(db: AppDatabase): void {
+  // i18n-exempt: SQL, never shown to a person
+  db.exec(`
+  UPDATE changes SET receipt_json=json_set(receipt_json,'$.approved',
+    json(CASE WHEN json_extract(receipt_json,'$.by')='captain' THEN 'true' ELSE 'false' END))
+  WHERE json_extract(receipt_json,'$.outcome')='merged' AND json_type(receipt_json,'$.approved') IS NULL;
+  UPDATE changes SET receipt_json=json_set(receipt_json,'$.origin',
+    CASE WHEN json_extract(receipt_json,'$.approved')=1 THEN 'app' ELSE 'unknown' END)
+  WHERE json_extract(receipt_json,'$.outcome')='merged' AND json_type(receipt_json,'$.origin') IS NULL;
+`);
+  migrateStandaloneReceipts(db);
+}
 
 export const MIGRATIONS: readonly Migration[] = [
   // 1: work substrate - registered repos and tasks (worktree per task).
@@ -1743,4 +1760,5 @@ export const MIGRATIONS: readonly Migration[] = [
   // account. The project view reads it as `forgeAccount`, optional, so an
   // older version reads past it. Dropping the column reverses it.
   (db) => addColumn(db, "repos", "forge_account", "TEXT"),
+  MERGE_RECEIPTS,
 ];

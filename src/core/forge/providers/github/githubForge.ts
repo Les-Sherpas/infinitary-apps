@@ -23,7 +23,6 @@ import {
   type ForgeComment,
   ForgeError,
   type ForgeLocation,
-  ForgeMergeUnconfirmed,
   ForgeMovedError,
   type ForgeProject,
   type ForgePull,
@@ -38,6 +37,7 @@ import {
   type MergeAnswer,
   SEND_DRAFT_OPERATION,
   type TeamQueueLeftovers,
+  unconfirmedMerge,
   type WhichChange,
   whichOf,
 } from "../../forge";
@@ -167,6 +167,7 @@ type PullStateJson = PullJson & {
 };
 
 type AsyncMergeJson = {
+  unconfirmed?: MergeAnswer["unconfirmed"];
   status?: string;
   details?: { uuid?: string; message?: string; sha?: string };
 };
@@ -709,6 +710,7 @@ export class GitHubForge implements Forge {
             { ordinary: true },
           )
         : first;
+    if (reading?.unconfirmed) return { unconfirmed: reading.unconfirmed };
     if (reading?.status === "merged")
       return reading.details?.sha ? { sha: reading.details.sha } : {};
     if (reading?.status === "enqueued") return { queued: true };
@@ -723,7 +725,7 @@ export class GitHubForge implements Forge {
     // else and the merge is never sent again at this version. Its id is kept, so a later read
     // asks GitHub how it ended (`mergeTaskFailed`).
     const uuid = reading?.details?.uuid;
-    throw new ForgeMergeUnconfirmed(
+    return unconfirmedMerge(
       // i18n-exempt: served to the crewmate in the merge answer, stays English
       `${this.place} had not finished merging ${this.label(change)} when the app stopped reading`,
       uuid ? mergeTaskOf(number, uuid) : undefined,
@@ -732,7 +734,7 @@ export class GitHubForge implements Forge {
 
   /**
    * GitHub's word on a background merge it took and had not confirmed, read
-   * by the reference its unconfirmed merge kept (`ForgeMergeUnconfirmed.mergeTask`,
+   * by the reference its unconfirmed merge kept (`MergeAnswer.unconfirmed.mergeTask`,
    * `<N>/<id>`): its result's own words when it failed, as the merge would
    * have answered them had the result been read in time, so nothing went in.
    * Undefined while it runs and once it merged or went into the merge queue.
@@ -881,7 +883,7 @@ export class GitHubForge implements Forge {
           caught.failure === "transient" &&
           !(caught instanceof ForgeAllowanceSpent)
         )
-          throw new ForgeMergeUnconfirmed(
+          return unconfirmedMerge(
             // i18n-exempt: served to the crewmate in the merge answer, stays English
             `${this.place} took the merge and its result could not be read: ${caught.message}`,
             mergeTaskOf(number, uuid),
@@ -1285,6 +1287,7 @@ export class GitHubForge implements Forge {
       commit_title: change.squashSubject ?? change.title ?? "",
       commit_message: change.squashMessage ?? change.body ?? "",
     });
+    if (reading?.unconfirmed) return { status: "unknown", message: reading.unconfirmed.message };
     const message = reading?.details?.message ?? "";
     if (reading?.status === "merged") {
       return reading.details?.sha

@@ -727,7 +727,11 @@ describe("TaskService (task-system P0)", () => {
     seedDelivery(tasks, "older", { ci: "merged" });
     expect(saved()).toEqual({
       shape: { ...shape, deliverable: "change" },
-      delivery: { ...facts, ci: "merged" },
+      delivery: {
+        ...facts,
+        // The writer's receipt keeps the reported merge time (ciAt), not the retired landedAt.
+        standaloneReceipt: { outcome: "merged", approved: false, origin: "unknown", at: 5_200 },
+      },
     });
   });
 

@@ -6,6 +6,7 @@ import { throughNow } from "../askedFromTheCommand";
 import { AskStore } from "../storage/askStore";
 import { currentChange, placeStories, storyLedgers } from "../storage/changeProjection";
 import type { AppDatabase } from "../storage/db";
+import { changeOutcome, mergeEvents } from "../storage/mergeReceipt";
 import { ProjectStore } from "../storage/projectStore";
 import {
   type AskAttribution,
@@ -297,6 +298,32 @@ export class TaskWriter {
     return this.store.get(trimmed) ?? this.store.byKey(trimmed);
   }
 
+  mergeWrites(
+    record: TaskRecord,
+    delivery: TaskDelivery | null,
+    patch: Partial<TaskDelivery>,
+    close?: { reason: string; at: number },
+  ) {
+    const merges = mergeEvents(record, delivery, patch, close);
+    if (delivery && merges.length) {
+      delete delivery.mergeResult;
+      if (!this.store.changes.hasOwnChange(record.id)) {
+        for (const event of merges)
+          if (event.own)
+            delivery.standaloneReceipt =
+              changeOutcome(delivery.standaloneReceipt ?? null, null, event) ?? undefined;
+      }
+      // Commit queries on tasks without a managed project have no change to read.
+      if (delivery.standaloneReceipt) delivery.mergedSha = delivery.standaloneReceipt.sha;
+      else {
+        delete delivery.mergedSha;
+        delete delivery.landedFrom;
+        delete delivery.landedBy;
+      }
+    }
+    return merges;
+  }
+
   writeDeliveryRecords(
     id: string,
     patch: Partial<TaskDelivery>,
@@ -306,11 +333,12 @@ export class TaskWriter {
     const run = this.write(() => {
       const record = this.mustGet(id);
       const delivery = this.mergeDelivery(record, patch);
+      const merges = this.mergeWrites(record, delivery, patch);
       // A write that would save every record as it stands is an exact no-op:
       // the task keeps its updated time and the board does not move
       // (INF-2220). An observation's timeline line is always written.
-      if (!event && !this.store.deliveryMoves(id, delivery)) return;
-      this.patch(id, { delivery, updatedAt: at });
+      if (!event && !merges.length && !this.store.deliveryMoves(id, delivery)) return;
+      this.patch(id, { delivery, merges, updatedAt: at });
       if (event) {
         const { liveValidation: _validationState, ...eventPatch } = patch;
         this.addEvent({

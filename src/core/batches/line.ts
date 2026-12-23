@@ -19,6 +19,7 @@ import {
 import { BATCH_WAITING_WORDS } from "../forge";
 import { type Combined, LEFT_OUT_WORDS } from "./combine";
 import { behindNoteWords, goesBehind, type LineBehind, lineBehind } from "./lineBehind";
+import { type LineLoop, lineLoops } from "./lineLoops";
 import {
   awaitedJoins,
   clearMemberRefusal,
@@ -50,6 +51,8 @@ export {
   hasJoinedFixRefusal,
   hasMemberRefusal,
   heldVersions,
+  type LineLoop,
+  lineLoops,
   markFix,
   repairUnanswered,
   setFixRefusal,
@@ -67,12 +70,6 @@ export {
  * decides when each runs and does the work where the project lives;
  * nothing here reads a clock, a host or a folder.
  */
-
-/**
- * One walk around a loop of line waits, as the note names it: `path` is each change walked
- * from this one, and `returnsTo` the change the last one waits on, absent when it is this one.
- */
-export type LineLoop = { path: string[]; returnsTo?: string };
 
 /** What a change's own merge reads of its place in the line and the batch. */
 export type Standing =
@@ -142,16 +139,89 @@ export function receiptAt(
   return record.receipts.find((entry) => entry.taskId === taskId && entry.head === head);
 }
 
+export function mergedWith(
+  record: BatchRecord,
+  taskId: string,
+  merged?: (id: string) => string | undefined,
+) {
+  return record.receipts.find((entry) => entry.taskId === taskId)?.head ?? merged?.(taskId);
+}
+
+/** A moved member orders the line but cannot hold up its rebuilt change. */
+function waitingOn(
+  change: BatchChange,
+  changes: readonly BatchChange[],
+  carried: ReadonlySet<string>,
+  closed: (id: string) => boolean,
+  heads: ReadonlyMap<string, string>,
+) {
+  const base = goesBehind(change, changes);
+  if (base !== undefined && !carried.has(base) && !closed(base)) return base;
+  return change.onBatch?.members.find(
+    (member) =>
+      member.taskId !== change.taskId &&
+      !carried.has(member.taskId) &&
+      heads.get(member.taskId) === member.head,
+  )?.taskId;
+}
+
+/** A single snapshot for readers of the whole line. Practice counts the open
+ * batch as already carried, while the view still names those branch owners. */
+function lineStanding(record: BatchRecord, closed: (id: string) => boolean) {
+  const waiting = record.line.filter((change) => !rebuildStands(record, change));
+  const loops = lineLoops(waiting);
+  const owners = [...(record.open?.members ?? []), ...record.line];
+  function practice(line: readonly BatchChange[]) {
+    const coming = waiting.filter((change) => !declarationsOf(record, change).length);
+    const practiced = new Set(line.map((change) => change.taskId));
+    const heads = new Map(coming.map((change) => [change.taskId, change.head]));
+    return coming.flatMap((change) => {
+      if (practiced.has(change.taskId)) return [];
+      const ahead = waitingOn(change, coming, practiced, closed, heads);
+      return ahead
+        ? [{ taskId: change.taskId, head: change.head, state: "waiting-base" as const, ahead }]
+        : [];
+    });
+  }
+  function passedOver(change: BatchChange) {
+    if (receiptAt(record, change.taskId, change.head)) return undefined;
+    const base = goesBehind(change, record.line);
+    if (base === undefined || closed(base)) return {};
+    const behind = lineBehind(record, change.taskId, closed);
+    return behind ? { behind } : undefined;
+  }
+  return {
+    waiting,
+    loops,
+    visible: waiting.filter((change) => !loops.has(change.taskId)),
+    after: (change: BatchChange) => goesBehind(change, owners),
+    practice,
+    passedOver,
+  };
+}
+
+export function standing(
+  record: BatchRecord,
+  closed?: (id: string) => boolean,
+): ReturnType<typeof lineStanding>;
+export function standing(
+  record: BatchRecord,
+  taskId: string,
+  head: string,
+  closed?: (id: string) => boolean,
+): Standing | undefined;
 /**
  * A change's place at `head`; undefined when the record holds none for that version.
  * `closed` says whether a task closed, merged or not; absent, none has.
  */
 export function standing(
   record: BatchRecord,
-  taskId: string,
-  head: string,
+  taskId: string | ((id: string) => boolean) = () => false,
+  head?: string,
   closed: (taskId: string) => boolean = () => false,
-): Standing | undefined {
+): Standing | ReturnType<typeof lineStanding> | undefined {
+  if (typeof taskId !== "string") return lineStanding(record, taskId);
+  if (head === undefined) return undefined;
   const receipt = receiptAt(record, taskId, head);
   if (receipt) return { state: "merged", receipt };
   const request = {
@@ -208,8 +278,7 @@ export function standing(
     const waits = standingRebuild(record, { taskId, head });
     if (waits) return { state: "left-out", ...waits };
     // A rebuild that stands is not coming this turn, so it is not a wait.
-    const waiting = record.line.filter((entry) => !rebuildStands(record, entry));
-    const loop = lineLoops(waiting).get(taskId);
+    const loop = lineStanding(record, closed).loops.get(taskId);
     if (loop) return { state: "waiting", place: "line", loop };
     const behind = lineBehind(record, taskId, closed);
     return { state: "waiting", place: "line", ...(behind ? { behind } : {}) };
@@ -688,13 +757,8 @@ function inTurn(
   // A member the line holds at the version that batch carried holds the change. One now at
   // another version has left that batch, so it only orders: the change goes behind it, and
   // ahead of it only when nothing else can go, so a loop through it never stalls the line.
-  const waits = (change: BatchChange) => {
-    const behind = goesBehind(change, changes);
-    return (
-      (behind !== undefined && !carriedIds.has(behind) && !closed(behind)) ||
-      membersToCome(change).some((member) => heads.get(member.taskId) === member.head)
-    );
-  };
+  const waits = (change: BatchChange) =>
+    waitingOn(change, changes, carriedIds, closed, heads) !== undefined;
   const behindMoved = (change: BatchChange) => membersToCome(change).length > 0;
   const turn: BatchChange[] = [];
   const taken = new Set<BatchChange>();
@@ -719,61 +783,6 @@ function inTurn(
     takeFirst((change) => !waits(change))
   );
   return turn;
-}
-
-/**
- * Changes in `line` that each wait only on another change still in that set,
- * matched by version for a carried member and by task for the change it goes
- * behind (`goesBehind`). A member at another version is not a wait. The walk
- * is the note's path.
- */
-export function lineLoops(line: readonly BatchChange[]): Map<string, LineLoop> {
-  const byId = new Map(line.map((change) => [change.taskId, change]));
-  const edges = new Map<string, string[]>();
-  for (const change of line) {
-    const targets: string[] = [];
-    for (const member of change.onBatch?.members ?? []) {
-      if (member.taskId === change.taskId) continue;
-      const held = byId.get(member.taskId);
-      if (held && held.head === member.head) targets.push(member.taskId);
-    }
-    const behind = goesBehind(change, line);
-    if (behind && behind !== change.taskId && byId.has(behind)) targets.push(behind);
-    edges.set(change.taskId, targets);
-  }
-  const stuck = new Set(line.map((change) => change.taskId));
-  let moved = true;
-  while (moved) {
-    moved = false;
-    for (const id of [...stuck]) {
-      if (!(edges.get(id) ?? []).some((to) => stuck.has(to))) {
-        stuck.delete(id);
-        moved = true;
-      }
-    }
-  }
-  const notes = new Map<string, LineLoop>();
-  for (const id of stuck) notes.set(id, loopPath(id, edges, stuck));
-  return notes;
-}
-
-function loopPath(
-  start: string,
-  edges: ReadonlyMap<string, readonly string[]>,
-  stuck: ReadonlySet<string>,
-): LineLoop {
-  const path: string[] = [];
-  const seen = new Set<string>([start]);
-  for (let cursor = start; ; ) {
-    const nexts = (edges.get(cursor) ?? []).filter((to) => stuck.has(to));
-    const next = nexts.includes(start) ? start : (nexts.find((to) => !seen.has(to)) ?? nexts[0]);
-    // Every stuck change waits on another stuck change, so `next` is always there.
-    if (next === undefined || next === start) return { path };
-    if (seen.has(next)) return { path, returnsTo: next };
-    path.push(next);
-    seen.add(next);
-    cursor = next;
-  }
 }
 
 /** The left-out note a loop gets, such as "Waits on INF-11400, which waits on this change". */

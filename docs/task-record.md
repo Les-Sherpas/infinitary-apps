@@ -1094,12 +1094,14 @@ Proof for a different committed version remains readable, with its scenario resu
 
 ## First tag of merged work
 
-The delivery evidence keeps `mergedSha` from the forge's merge receipt, or for a local merge the commit it left the default branch at, distinct from the proposed branch's `headSha`; on a plain Git host, whose merge is a push of the branch head, it is that head.
-A pull request merge the app sent, by any sender, also keeps `mergedByApp`, which project files read with `mergedSha` as a merge counting as the captain's; a merge the app found already made on the host, or one where the host put in a later push than the version sent, leaves it out, while one sent whose answer never came, read back made at the version sent, keeps it, and so does one the host's merge queue made of the version the app handed to it.
-A plain Git push, a GitHub rebase merge and a GitLab fast-forward merge the app sent keep `landedFrom` too, the commit the default branch stood at before it, when the host names it.
-The task's next change clears `mergedSha`, `landedFrom` and `mergedByApp` with its checks, so a merge that kept its task open never reads as the next change's.
-A pull request merge the app sent with no kept approval, which the host took into its own merge queue, keeps `handedToQueue`, the pull request number, the version handed over and when; the close that finds that pull request merged at that version keeps `mergedByApp`, and the task's next change, or a new version of its change, clears `handedToQueue` too.
-A local merge also keeps `landedFrom`, the commit the default branch stood at before it, which project files read with `mergedSha` as a merge counting as the captain's (`docs/project-files.md`, "Which text runs"), and `landedBy` when the captain's own merge card press sent it; a branch already merged by hand names none of the three.
+The change receipt keeps the resulting commit (`sha`) separately from the proposed version (`head`), even when they coincide, as on a plain Git push.
+A local land, a plain Git push, a GitHub rebase and a GitLab fast-forward keep the previous default branch commit in `from` when known.
+The receipt distinguishes a merge the app made at the version it sent from one it found already made or whose origin is unknown.
+Only the first counts for project files (`approved`); `by` names a captain click, not evidence that the host merged the approved version.
+A later read can confirm that version after a lost answer or a handoff to the host's merge queue.
+Without a kept approval, `handedToQueue` records the request number, version and time until the request or version changes.
+The next change has its own receipt, so a merge that kept its task open cannot credit a later request.
+A task without its own change row keeps the same facts in `delivery.standaloneReceipt`, including merges recovered on upgrade.
 A merged or locally landed task's by-key `tasks` read exposes `merge_commit` when known; a list row carries neither it nor `first_tag`, and a list read runs no git.
 It also gives `first_tag`, the earliest of the project's tags whose history holds the merge commit, worked out by the same reader as a tag wait (`TagReader`, `src/core/workspace/tagReader.ts`; "A tag wait"), so both give one answer.
 It lists origin's tags rather than the folder's own, because the folder's fetches skip tags and its local tags fall behind.
@@ -1114,7 +1116,7 @@ A `delivery.firstRelease` an earlier build saved stays in the record, and nothin
 
 A `tasks/task_tagged` rule or a tag-moment side-effect task waits until one of the project's tags holds every merged part of the work it names (`TagWaits`, `src/core/orchestrator/tagWaits.ts`).
 The host files no task to look for a release: it reads the tags itself, and a project that makes no tags never ends a tag wait, so the first mate tells the person a tag wait needs their releases tagged.
-A tag holds a merge once the merge commit (`mergedSha`) is in the tag's history, which git answers in the project's folder.
+A tag holds a merge once the merge commit (`ChangeReceipt.sha`) is in the tag's history, which git answers in the project's folder.
 A wait may give a regular expression the tag's name must match, such as `^v[0-9]` for one kind of tag; it names a kind of tag, never a predicted tag name, and one that does not compile is refused when the wait is made (`tagExpressionRefusal`, `src/shared/tagExpression.ts`).
 The answer is the earliest matching tag, by its commit's time and then by name with numbers in order, that holds every merge; a tag belongs to one project, so work merged in more than one project never reaches one (`spansProjects`, `src/core/tasks/tagProjects.ts`).
 A merge the record names no commit for is in no tag, and work that closed with nothing merged never reaches one.

@@ -258,7 +258,7 @@ export type ForgePull = {
    */
   mergeNamesNoVersion?: true;
   /**
-   * The host refused the read of the merge it took (`ForgeMergeUnconfirmed.mergeTask`)
+   * The host refused the read of the merge it took (`MergeAnswer.unconfirmed.mergeTask`)
    * in a way that may mean the merge failed or that the task is not this
    * pull request's, or no longer keeps that merge's result (`Forge.mergeTaskFailed`
    * answering null): it does not confirm either, so nothing is sent again.
@@ -289,18 +289,17 @@ export type ForgeRuleset = {
 };
 
 /**
- * A host's answer to a merge it accepted: the commit it made where it says
- * one, or `queued` when the branch's own merge queue took the change and has
- * not merged it yet.
+ * A confirmed merge may omit its commit. A queue handoff is not a merge,
+ * and an unconfirmed send may still land: neither is permission to retry.
  */
 export type MergeAnswer = {
+  unconfirmed?: { message: string; mergeTask?: string };
   sha?: string;
   /**
    * Where the branch work goes into stood before a merge that moved it
    * straight to `sha`, as a plain Git host's push, GitHub's rebase merge and
-   * GitLab's fast-forward merge do: the merge brought in every commit
-   * `git rev-list from..sha` names, which for a fast-forward or a rebase of
-   * several commits is more than `sha` alone.
+   * GitLab's fast-forward merge do. For a rebase the activity range can
+   * include adjacent pushes, so only a matching suffix extends the credit.
    */
   from?: string;
   queued?: true;
@@ -443,14 +442,8 @@ export class ForgeBaseMoved extends ForgeError {
  * which a later read asks how it ended (`Forge.mergeTaskRefused`,
  * `Forge.mergeTaskFailed`).
  */
-export class ForgeMergeUnconfirmed extends ForgeError {
-  constructor(
-    message: string,
-    readonly mergeTask?: string,
-  ) {
-    super("transient", message);
-    this.name = "ForgeMergeUnconfirmed";
-  }
+export function unconfirmedMerge(message: string, mergeTask?: string) {
+  return { unconfirmed: { message, mergeTask } };
 }
 
 export function allowanceResetOf(caught: unknown): number | undefined {
@@ -547,13 +540,13 @@ export interface Forge {
   readonly mergeNamesNoVersion?: true;
   /**
    * Whether the host refused the read of a merge it took and had not
-   * confirmed (`ForgeMergeUnconfirmed.mergeTask`); false while it runs or
+   * confirmed (`MergeAnswer.unconfirmed.mergeTask`); false while it runs or
    * once it merged. A refusal is not proof the merge failed.
    */
   mergeTaskRefused?(number: number, task: string): Promise<boolean>;
   /**
    * The host's own word that a merge it took and had not confirmed
-   * (`ForgeMergeUnconfirmed.mergeTask`) failed, in its words, as its merge
+   * (`MergeAnswer.unconfirmed.mergeTask`) failed, in its words, as its merge
    * would have answered had the result been read in time: nothing went in.
    * Undefined while it runs and once it merged or went into a merge queue.
    * Null once the host no longer keeps that merge's result, such as GitHub
@@ -665,7 +658,8 @@ export interface Forge {
   holdsCommit?(sha: string): Promise<boolean>;
   /**
    * Put the change in, only while its head is still `headSha`. A host that
-   * confirms the merge answers its commit; one that cannot says nothing.
+   * confirms the merge names its commit when known. A send that might
+   * still land returns `unconfirmed` with the host's reference if available.
    * `queued` is a host whose branch has a merge queue of its own taking the
    * change into it instead (docs/forge.md, "The host's merge queue"): the
    * change is not merged, and the host merges or removes it later.

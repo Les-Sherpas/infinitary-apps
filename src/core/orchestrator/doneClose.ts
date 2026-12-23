@@ -8,6 +8,7 @@ import { seatTool, seatWords } from "../axi/appToolWords";
 import { repairUnanswered } from "../batches/line";
 import type { ForgePull } from "../forge/forge";
 import { openedByTask, otherChangeNumbers, otherChangeRepoId } from "../storage/changeProjection";
+import { mergeResult } from "../storage/mergeReceipt";
 import type { TaskRecord } from "../storage/taskRecords";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
 import { type SettleRefusal, TaskGraphRefusal } from "../tasks/taskGraph";
@@ -825,7 +826,14 @@ export class DoneClose {
           ok: true,
           text: `Merged in ${name}.`,
           ...mergedIn,
-          ...(sha ? { receipt: { head: pull?.headSha ?? sha, sha, already: true } } : {}),
+          ...(sha
+            ? {
+                receipt: mergeResult(
+                  { head: pull?.headSha ?? sha, sha, from: pull?.mergedFrom },
+                  { delivery: record.delivery, number: pull?.number },
+                ),
+              }
+            : {}),
         },
         recorded,
       );

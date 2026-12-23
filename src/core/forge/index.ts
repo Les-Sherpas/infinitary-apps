@@ -88,7 +88,6 @@ export {
   ForgeAllowanceSpent,
   ForgeBaseMoved,
   ForgeError,
-  ForgeMergeUnconfirmed,
   ForgeMovedError,
   ForgeWriteError,
   hostWaitAfter,
@@ -98,6 +97,7 @@ export {
   isTransientForgeFailure,
   type OpenRefusalFacts,
   type TeamQueueLeftovers,
+  unconfirmedMerge,
   type WhichChange,
   whichIs,
 } from "./forge";
