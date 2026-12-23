@@ -1,4 +1,4 @@
-import { existsSync, renameSync, statSync } from "node:fs";
+import { statSync } from "node:fs";
 import { speaksChangePresentations, speaksKnowledge, speaksSeed } from "@shared/contractFeatures";
 import { COMPUTER, PLACE_SAID } from "@shared/deviceNames";
 import { type ComputerReach, type ListedDevice, ownPlaceWord } from "@shared/devices";
@@ -701,17 +701,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return this.copies.retireMoved(machine, taskId, stay);
   }
 
-  forgetExecution(taskId: string): () => void {
-    const placed = this.placed.get(taskId);
+  heldForMove(taskId: string): void {
+    const placed = this.current(taskId);
     if (placed && heldSession(placed))
       throw new Error("The task's conversation there is still held here.");
-    return () => {
-      // Out of memory first: a rename that fails leaves the place on disk, read
-      // back as maybe an earlier conversation's (`earlierPlace`).
-      this.placed.delete(taskId);
-      const dir = crewmatePlacedDir(this.options.paths, taskId);
-      if (existsSync(dir)) renameSync(dir, `${dir}-before-${this.options.now()}`);
-    };
   }
 
   workStatus(taskId: string): Promise<{ dirty: boolean; unlandedCommits: number } | null> {
@@ -1163,7 +1156,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   /**
    * The place here was an earlier conversation's: it is set aside as a move
-   * sets it aside (`forgetExecution`), and this Mac takes up that computer's
+   * sets it aside (`loadPlaced`), and this Mac takes up that computer's
    * count after `through`, so every later event of the conversation it holds
    * is heard.
    */
