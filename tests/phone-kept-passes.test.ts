@@ -11,7 +11,12 @@ import {
   requestPasses,
 } from "../scripts/affected-phone";
 import { AFFECTED_REQUEST_TITLE, lastFailure, type PhoneRun } from "../scripts/phone-last-pass";
-import { PHONE_PART_TIMES, PHONE_PARTS, type PhoneJob, phonePassName } from "../scripts/phone-test-plan";
+import {
+  PHONE_PART_TIMES,
+  PHONE_PARTS,
+  type PhoneJob,
+  phonePassName,
+} from "../scripts/phone-test-plan";
 
 // Fix 2 of the phone queue review, the captain's "a request after a failed one keeps the parts that passed, when
 // edits since reach none of them" (docs/testing.md, "A retry after a failed phone request").
@@ -22,7 +27,12 @@ const names = (passes: readonly PhoneJob[]) => passes.map(phonePassName).sort();
 describe("a phone request finding the failed request before it", () => {
   // The App Store link branch's requests: 46974709317 passed at 9f74931a, 46991048859 failed at 30cb6fda and
   // 46991078644, the request after it at the same version, passed; 47020608648 is the request now running.
-  const run = (id: number, sha: string, conclusion: string | null, title = AFFECTED_REQUEST_TITLE): PhoneRun => ({
+  const run = (
+    id: number,
+    sha: string,
+    conclusion: string | null,
+    title = AFFECTED_REQUEST_TITLE,
+  ): PhoneRun => ({
     id,
     head_sha: sha,
     display_title: title,
@@ -48,7 +58,10 @@ describe("a phone request finding the failed request before it", () => {
       run(46991078644, "30cb6fda0c11c28207e3beb90cedfb5760a757f8", "cancelled"),
       run(46991078000, "30cb6fda0c11c28207e3beb90cedfb5760a757f8", "success", "phone"),
     ];
-    expect(lastFailure([...newer, failed], 47020608648)).toEqual({ commit: failed.head_sha, run: failed.id });
+    expect(lastFailure([...newer, failed], 47020608648)).toEqual({
+      commit: failed.head_sha,
+      run: failed.id,
+    });
     const whole = { ...failed, display_title: "phone · whole request", conclusion: "timed_out" };
     expect(lastFailure([whole], 47020608648)).toEqual({ commit: failed.head_sha, run: failed.id });
     expect(lastFailure([{ ...failed, display_title: "phone" }], 47020608648)).toBeUndefined();
@@ -114,7 +127,14 @@ describe("a request after a failed one", () => {
   });
 
   it("runs every pass when the edits since reach every part, and none when they reach none and all passed", () => {
-    expect(keptPasses(plan, passed, ["task-files", "cards-media", "rest", ...PHONE_PARTS.map((p) => p.name)])).toEqual([]);
+    expect(
+      keptPasses(plan, passed, [
+        "task-files",
+        "cards-media",
+        "rest",
+        ...PHONE_PARTS.map((p) => p.name),
+      ]),
+    ).toEqual([]);
     expect(requestJobs(selection, TIMES, keptPasses(plan, names(plan), []))).toEqual([]);
   });
 
@@ -132,16 +152,20 @@ describe("a request after a failed one", () => {
     for (let index = 0; index < 300; index++) {
       const parts = every.filter(() => random() < 0.3);
       if (!parts.length) continue;
-      const caseReach = parts.map((part): PartReach => ({ part, distance: random() < 0.2 ? 0 : 1, why: "case" }));
+      const caseReach = parts.map(
+        (part): PartReach => ({ part, distance: random() < 0.2 ? 0 : 1, why: "case" }),
+      );
       const caseSelection = chooseRequest(parts, caseReach, { screens: random() < 0.3 });
       const casePlan = requestPasses(caseSelection);
       const casePassed = [
         ...names(casePlan).filter(() => random() < 0.7),
         ...every.filter(() => random() < 0.05).map((part) => `iphone ${part} round 3`),
       ];
-      const reached = every.filter(() => random() < 0.2);
+      const reached: string[] = every.filter(() => random() < 0.2);
       const dealt = names(
-        requestJobs(caseSelection, TIMES, keptPasses(casePlan, casePassed, reached)).flatMap((job) => job.passes),
+        requestJobs(caseSelection, TIMES, keptPasses(casePlan, casePassed, reached)).flatMap(
+          (job) => job.passes,
+        ),
       );
       const expected = casePlan
         .filter((pass) => reached.includes(pass.part) || !casePassed.includes(phonePassName(pass)))

@@ -744,7 +744,9 @@ describe("a phone request after a failed one", () => {
   type WithStep = Step & { with?: Plain };
   const native = workflow.jobs[NATIVE_JOB].steps as WithStep[];
   const request = workflow.jobs.request.steps as WithStep[];
-  const record = native.find((step) => step.name === "Keep the passes for the branch's next request")!;
+  const record = native.find(
+    (step) => step.name === "Keep the passes for the branch's next request",
+  )!;
   const kept = request.find((step) => step.name === "Keep the passes this request kept")!;
   const download = request.find((step) => step.name === "Fetch the passes of the failed request")!;
   const chooser = request.find((step) => step.id === "request-select")!;
@@ -756,7 +758,13 @@ describe("a phone request after a failed one", () => {
     expect(value(record, "path")).toBe(workflowString(String(gate.env?.PHONE_PASSES), temp));
     expect(native.indexOf(record)).toBeGreaterThan(native.indexOf(gate));
     for (const status of [{}, { failed: true }, { cancelled: true }])
-      expect(holds(condition(record), { github: { event_name: "workflow_dispatch" }, matrix: { passes: "[]" } }, status)).toBe(true);
+      expect(
+        holds(
+          condition(record),
+          { github: { event_name: "workflow_dispatch" }, matrix: { passes: "[]" } },
+          status,
+        ),
+      ).toBe(true);
     // A rerun of the job replaces its record with the one holding every attempt's passes.
     expect(record.with?.overwrite).toBe(true);
     expect(matchesGlob(value(record, "name"), value(download, "pattern"))).toBe(true);
@@ -772,8 +780,18 @@ describe("a phone request after a failed one", () => {
     expect(chooser.run).toContain('--failed-passes "$RUNNER_TEMP/failed-passes"');
     expect(value(download, "path")).toBe("/runner/temp/failed-passes");
     const branch = { github: { event_name: "workflow_dispatch" }, inputs: { evidence_run: "" } };
-    expect(holds(condition(download), { ...branch, steps: { "last-pass": { outputs: { failed_run: "46991048859" } } } })).toBe(true);
-    expect(holds(condition(download), { ...branch, steps: { "last-pass": { outputs: { failed_run: "" } } } })).toBe(false);
+    expect(
+      holds(condition(download), {
+        ...branch,
+        steps: { "last-pass": { outputs: { failed_run: "46991048859" } } },
+      }),
+    ).toBe(true);
+    expect(
+      holds(condition(download), {
+        ...branch,
+        steps: { "last-pass": { outputs: { failed_run: "" } } },
+      }),
+    ).toBe(false);
   });
 });
 
