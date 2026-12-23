@@ -242,6 +242,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | standing reply (your words kept on a task, which pass its holds) | 유효한 답장 | |
 | start | 시작 | |
 | starter | 시작 문구 | |
+| Startup disk | 시동 디스크 | The system volume, not a user-chosen disk name. |
 | Steer (button) | 지시 보내기 |  |
 | stop | 중지 | Media playback "Stop" is 정지 |
 | story (a change's) | 스토리 | |

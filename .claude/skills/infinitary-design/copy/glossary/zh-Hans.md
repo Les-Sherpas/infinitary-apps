@@ -244,6 +244,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | standing reply (your words kept on a task, which pass its holds) | 有效回复 | |
 | start | 开始 | |
 | starter | 开头语 | The tappable opening phrases on the welcome card. |
+| Startup disk | 启动磁盘 | The system volume, not a user-chosen disk name. |
 | Steer (button) | 引导 |  |
 | stop | 停止 | |
 | story (a change's) | 改动说明 | |

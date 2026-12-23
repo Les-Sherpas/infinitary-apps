@@ -828,6 +828,7 @@ A panel whose background work stopped keeps its drawing, and Retry asks the comp
 
 Each panel is one nonpersistent web process (`PanelWebHost`, `PanelWebView.swift`).
 Its trusted parent page runs only the bundled `PanelHost.generated.js`, built from `ios/Infinitary/CardRuntime/panelHost.ts` by `scripts/generate-phone-cards.ts`, which builds the panel's document with the desktop's own owners (`buildPanelDocument`, `panelFrameCsp`, the panel stylesheet) and frames it in a sandboxed frame at the panel's own host.
+`PanelWebView` passes `PhoneWords.language` at mount so the frame opens with the app’s language, text direction and shared controls.
 It answers the panel with the desktop's own frame controller and read executor, presented as the desktop window presents them.
 Native code serves the frame only the panel's own files (`inf:plugins:files`) and the library they were built for (`inf:plugins:library`), pinned in its import map: the library is checked file by file against the pins the computer names, refused whole when one fails, kept on the device one copy per version and checked again when read back.
 One of the app's own panels takes its files from `inf:plugins:app-panel-files` instead, each checked against the pin the computer's build gave it and refused whole when one fails, and kept on the device as the library is, one copy per panel and version, checked again when read back (`PhonePanelFiles.load`); its page calls no integrations, as on the desktop.

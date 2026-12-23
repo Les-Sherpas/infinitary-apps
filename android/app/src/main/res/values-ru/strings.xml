@@ -2502,6 +2502,7 @@
     <string name="devicesSourceTooOld">На компьютере %1$s слишком старый Infinitary, чтобы собрать код этого компьютера.</string>
     <string name="devicesSourceTooOldNext">Установите там новейший выпуск Infinitary, затем снова нажмите «Синхронизировать».</string>
     <string name="devicesSourceWentBack">Компьютер %1$s вернулся к прежней копии, потому что его сборка кода этого компьютера не вышла на связь с этим компьютером вовремя.</string>
+    <string name="devicesStartupDisk">Загрузочный диск</string>
     <string name="devicesTakesNoWork">Компьютер %1$s не берёт задачи. Включите для него «Может брать задачи» в разделе Настройки → Устройства.</string>
     <string name="devicesTerminalControlOnly">Из Infinitary здесь можно будет управлять старпомом, а %1$s не будет брать работу.</string>
     <string name="devicesTerminalJoinNotSaved">%1$s: не удалось сохранить то, что дала эта команда, и она уже использована. Создайте новую на %2$s.</string>

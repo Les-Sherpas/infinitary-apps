@@ -1977,6 +1977,7 @@
 "devicesSourceTooOld" = "%1$@ a un Infinitary trop ancien pour compiler le code de cet ordinateur.";
 "devicesSourceTooOldNext" = "Installez la dernière version d’Infinitary là-bas, puis choisissez à nouveau Aligner.";
 "devicesSourceWentBack" = "%1$@ est revenu à la copie qu’il utilisait avant, car sa compilation du code de cet ordinateur n’a pas joint cet ordinateur à temps.";
+"devicesStartupDisk" = "Disque de démarrage";
 "devicesTakesNoWork" = "%1$@ ne prend pas de travail. Activez Peut prendre du travail pour lui dans Réglages → Appareils.";
 "devicesTerminalControlOnly" = "Il peut contrôler votre second depuis Infinitary ouvert sur %1$@, et ne prend aucun travail.";
 "devicesTerminalJoinNotSaved" = "%1$@ n’a pas pu enregistrer ce que cette commande lui a donné, et la commande est maintenant utilisée. Créez-en une nouvelle sur %2$@.";

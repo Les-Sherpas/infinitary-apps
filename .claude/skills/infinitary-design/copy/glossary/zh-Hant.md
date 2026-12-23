@@ -251,6 +251,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | standing reply (your words kept on a task, which pass its holds) | 有效回覆 | |
 | start | 開始 | Standard. |
 | starter | 開場句 | A sentence the person finishes. |
+| Startup disk | 啟動磁碟 | The system volume, not a user-chosen disk name. |
 | Steer (button) | 引導 | 指引 is a standing direction. |
 | stop | 停止 | Standard. |
 | story (a change's) | 變更說明 | |

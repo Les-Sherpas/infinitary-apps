@@ -289,7 +289,7 @@ class CardBody(
             "theme" to JsonPrimitive(if (dark) "dark" else "light"),
             "colorTheme" to colorTheme,
             "textScale" to JsonPrimitive(PhoneTextSize.scale(resources.configuration.fontScale)),
-            "language" to JsonPrimitive(resources.configuration.locales[0].toLanguageTag()),
+            "language" to JsonPrimitive(context.getString(R.string.catalog_language)),
             // A cover answers nothing, but its part's own buttons, Fit among them, stay pressable: read-only locks them all.
             "readOnly" to JsonPrimitive(covering == null && card.isPast),
             "fill" to fill,

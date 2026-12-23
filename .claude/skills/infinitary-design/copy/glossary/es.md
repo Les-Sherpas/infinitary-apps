@@ -237,6 +237,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | standing reply (your words kept on a task, which pass its holds) | respuesta vigente | Feminine. |
 | start | iniciar, empezar | "Iniciada" for a task; "empezar" for the person beginning something. |
 | starter | sugerencia | The welcome's buttons that begin a sentence: "presiona una sugerencia de abajo". |
+| Startup disk | Disco de arranque | The system volume, not a user-chosen disk name. |
 | Steer (button) | Orientar |  |
 | stop | detener | "Detenida". |
 | story (a change's) | historia | |
