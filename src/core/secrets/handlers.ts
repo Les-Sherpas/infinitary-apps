@@ -1,8 +1,8 @@
 import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
-import { recoveryAnswerSchema } from "@shared/recoveryWindow";
+import { recoveryAnswerSchema, recoveryOperation } from "@shared/recoveryWindow";
 import type { CoreServices } from "../coreServices";
 import type { ViewWindows } from "../viewWindows";
-import { SIGNED_SECRET_UPKEEP } from "./fromAWindow";
+import { fromAnotherWindow, SIGNED_SECRET_UPKEEP } from "./fromAWindow";
 
 type SecretHandlers = {
   [C in Extract<CoreInvokeChannel, `inf:secrets:${string}`>]: (
@@ -23,8 +23,10 @@ export function secretsHandlers(
     "inf:secrets:view": () => services.secrets.view(),
     "inf:secrets:entry": (input) => services.secrets.put(input),
     "inf:secrets:paired-copy": (input) => services.secrets.pairedCopy(input),
-    "inf:secrets:action": (input) =>
-      services.secrets.action(input, async (deviceId, ask) => {
+    "inf:secrets:action": (input) => {
+      if (!fromAnotherWindow() || !recoveryOperation(input.kind))
+        return services.secrets.action(input);
+      return services.secrets.action(input, async (deviceId, ask) => {
         const { result } = await windows.ask(
           { deviceId, name: deviceId },
           "inf:devices:secret-recovery",
@@ -33,7 +35,8 @@ export function secretsHandlers(
           { change: SIGNED_SECRET_UPKEEP },
         );
         return recoveryAnswerSchema.parse(result);
-      }),
+      });
+    },
     "inf:secrets:rehearse": (input) => services.secrets.rehearse(input),
     "inf:secrets:history": async () => (await services.secrets.exportHistory()) ?? null,
     "inf:secrets:approvals": ({ device }) => services.secrets.approvals(device),
