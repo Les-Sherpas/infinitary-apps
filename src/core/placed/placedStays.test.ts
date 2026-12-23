@@ -1,4 +1,6 @@
+import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { describe, expect, it, vi } from "vitest";
+import type { StubRequest } from "../../../tests/helpers/anthropicDialect";
 import type { PlacedHome } from "../../../tests/helpers/placedHome";
 import {
   adoptHere,
@@ -8,6 +10,7 @@ import {
   model,
   PROVIDER,
   placedWorldHooks,
+  type Step,
   world,
 } from "../../../tests/helpers/placedWorld";
 import { changesWithout } from "../connection/contractChanges";
@@ -62,6 +65,22 @@ async function moveTo(home: PlacedHome, to: string): Promise<void> {
     .toBeUndefined();
 }
 
+/**
+ * The model answers each thing the test says to the task by its words, and
+ * anything else, such as a start's brief or the first prompt of the
+ * conversation a move opens, with "Picked up the work."
+ */
+const ANSWERS: Record<string, string> = {
+  "Make the footer blue there.": "Made the footer blue there.",
+  "Make the header blue here.": "Made the header blue here.",
+  "Make the border blue there.": "Made the border blue there.",
+};
+function answering(request: StubRequest): Step {
+  const content = request.body.messages?.at(-1)?.content;
+  const said = Array.isArray(content) && content.length === 1 ? content[0]?.text : undefined;
+  return { text: (typeof said === "string" && ANSWERS[said]) || "Picked up the work." };
+}
+
 /** Says `text` to the task and waits for its turn's outcome. */
 async function turn(home: PlacedHome, text: string, outcome: string): Promise<void> {
   await home.supervisor.steer.steerCrewmate(TASK, text);
@@ -71,7 +90,7 @@ async function turn(home: PlacedHome, text: string, outcome: string): Promise<vo
 describe("a task's stay (INF-15979)", () => {
   it("refuses a report and an order of the stay that ended, and drops its events, on both sides", async () => {
     const { at, home, repo } = await startedHere();
-    model([{ text: "Started on the footer here." }, { text: "Made the footer blue there." }]);
+    model(answering);
     await at.start(TASK, "Make the footer blue.", repo.id, "here");
     await expect.poll(() => home.tasks.get(TASK)?.activity).toBe("idle");
     expect(home.tasks.placement.stayOf(TASK)).toEqual({ stay: 1, on: null });
@@ -128,17 +147,12 @@ describe("a task's stay (INF-15979)", () => {
     const { at, home, repo } = await startedHere({
       computerLog: (line) => computerLines.push(line),
     });
-    model([
-      { text: "Started on the footer here." },
-      { text: "Made the footer blue there." },
-      { text: "Made the header blue here." },
-      { text: "Made the border blue there." },
-    ]);
+    model(answering);
     await at.start(TASK, "Make the footer blue.", repo.id, "here");
     await expect.poll(() => home.tasks.get(TASK)?.activity).toBe("idle");
     await moveTo(home, at.deviceId);
     await turn(home, "Make the footer blue there.", "Made the footer blue there.");
-    await moveTo(home, "here");
+    await moveTo(home, RUNS_ON_THIS_MAC);
     await turn(home, "Make the header blue here.", "Made the header blue here.");
     expect(home.tasks.placement.stayOf(TASK)).toEqual({ stay: 3, on: null });
 
@@ -171,7 +185,7 @@ describe("a task's stay (INF-15979)", () => {
     const { at, home, repo } = await startedHere({
       changes: changesWithout("stay-numbers") ?? [],
     });
-    model([{ text: "Started on the footer here." }, { text: "Made the footer blue there." }]);
+    model(answering);
     await at.start(TASK, "Make the footer blue.", repo.id, "here");
     await expect.poll(() => home.tasks.get(TASK)?.activity).toBe("idle");
     await moveTo(home, at.deviceId);
