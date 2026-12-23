@@ -33,8 +33,12 @@ import { calledTool, contextRepos, providerMessages, sinceLastUser } from "../pr
  * at the new version clears its code, then sends it there and records it.
  */
 export const KEEP_MARKER = "carried write through a fix";
-export const REWORD_MARKER = "carried write through its own check";
-/** The builders' tasks: the reviewed marker has the stand-in first mate ask for Careful care. */
+export const REWORD_MARKER = "carried write own check";
+/**
+ * The builders' tasks: the reviewed marker has the stand-in first mate ask for Careful care.
+ * Each stays within the task title limit (`TASK_TITLE_MAX`, 64), since the journey finds its
+ * task by the marker in the title and a longer one is cut before its marker ends.
+ */
 export const KEEP_TITLE = `carrylab ${REVIEWED_TIER_PROMPT_MARKER} ${KEEP_MARKER}`;
 export const REWORD_TITLE = `carrylab ${REVIEWED_TIER_PROMPT_MARKER} ${REWORD_MARKER}`;
 export const KEEP_CARD = "Open the intake check issue after the fix?";
