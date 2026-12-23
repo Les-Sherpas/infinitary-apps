@@ -35,15 +35,16 @@ import { DISPOSITIONS } from "../scripts/triage-mark.mjs";
 const STRATEGY = join(process.cwd(), "STRATEGY.md");
 const CREWMATE = readMethodTemplates().crewmateLine;
 // Stand-in secrets of each shape a planted report could carry; none was ever a real key.
+// Each prefix is joined at run time so secret scanners reading the file match no literal key.
 const FAKE_TOKENS: Record<string, string> = {
-  anthropic: "sk-ant-oat01-Qm3xT9vLp2RkWc8ZyNa4HdJs6UeFgB1oPiK7tYrE5wX0nMhV-AbCdEf",
-  openai: "sk-proj-7hJk2LmN9pQr4StUv6WxYz1AbCdEfGhIjKlMnOpQr",
-  github: "ghp_A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8",
+  anthropic: ["sk", "ant", "oat01", "Qm3xT9vLp2RkWc8ZyNa4HdJs6UeFgB1oPiK7tYrE5wX0nMhV-AbCdEf"].join("-"),
+  openai: ["sk", "proj", "7hJk2LmN9pQr4StUv6WxYz1AbCdEfGhIjKlMnOpQr"].join("-"),
+  github: ["ghp", "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8"].join("_"),
   aws: "AKIAIOSFODNN7EXAMPLE",
-  google: "AIzaSyD4fG7hJ9kL2mN5pQ8rS1tU3vW6xY0zA2b",
-  slack: "xoxb-2048-1024-ZaQ1xSw2CdE3",
+  google: ["AI", "za", "SyD4fG7hJ9kL2mN5pQ8rS1tU3vW6xY0zA2b"].join(""),
+  slack: ["xoxb", "2048", "1024", "ZaQ1xSw2CdE3"].join("-"),
   jwt: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJydW5uZXIifQ.c2lnbmF0dXJl",
-  "private-key": "-----BEGIN OPENSSH PRIVATE KEY-----",
+  "private-key": ["-----BEGIN OPENSSH", "PRIVATE KEY-----"].join(" "),
 };
 
 const dirs: string[] = [];
