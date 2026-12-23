@@ -943,6 +943,7 @@ jobs:
           STAGES: >-
             install=${{ steps.install.outcome }}
             unit=${{ steps.unit.outcome }}
+            live-catalog=${{ steps.live-catalog.outcome }}
             build=${{ steps.build.outcome }}
             recorder=${{ steps.recorder.outcome }}
             e2e=${{ steps.e2e.outcome }}

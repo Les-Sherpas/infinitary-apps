@@ -594,7 +594,8 @@ describe("the signed channel workflow", () => {
 
     // The alpha keeps the probe as a gate: one that reuses a batch's or main's
     // checks, whose verify call runs no Mac unit lane, runs the live-catalog
-    // job, and its zip, upload and publication wait for that job to pass.
+    // job, and its zip waits for that job to pass; the update check, upload
+    // and publication wait for the zip.
     const cut = jobOf(release, "live-catalog");
     expect(cut.with?.lanes).toBe('["mac-unit"]');
     const resolve = (main_run: string) => ({
@@ -607,7 +608,7 @@ describe("the signed channel workflow", () => {
     expect(workflowValue(cut.if ?? "", { needs: resolve(batchRun) })).toBe(true);
     expect(workflowValue(cut.if ?? "", { needs: resolve("") })).toBe(false);
     const passed = { result: "success" };
-    const waits = (job: string, liveCatalog: string, main_run = batchRun) =>
+    const waits = (job: string, liveCatalog: string, main_run = batchRun, update = passed) =>
       workflowValue(
         jobOf(release, job).if ?? "",
         {
@@ -622,7 +623,7 @@ describe("the signed channel workflow", () => {
             windows: passed,
             phone: passed,
             release: passed,
-            update: passed,
+            update,
             "signed-installer": passed,
             "share-page": passed,
             upload: passed,
@@ -630,13 +631,20 @@ describe("the signed channel workflow", () => {
         },
         { success: false, failure: liveCatalog === "failure", always: true, cancelled: false },
       );
-    for (const job of ["zip", "upload", "publish"]) {
-      expect(jobOf(release, job).needs, job).toContain("live-catalog");
+    expect(jobOf(release, "zip").needs).toContain("live-catalog");
+    expect(waits("zip", "success")).toBe(true);
+    expect(waits("zip", "failure")).toBe(false);
+    expect(waits("zip", "skipped")).toBe(false);
+    // An alpha that ran every lane itself gated on the probe in its unit step.
+    expect(waits("zip", "skipped", "")).toBe(true);
+    // The update check waits for the zip, and the upload and publication for
+    // the update check.
+    expect(jobOf(release, "update").needs).toContain("zip");
+    for (const job of ["upload", "publish"]) {
+      expect(jobOf(release, job).needs, job).toContain("update");
       expect(waits(job, "success"), job).toBe(true);
-      expect(waits(job, "failure"), job).toBe(false);
-      expect(waits(job, "skipped"), job).toBe(false);
-      // An alpha that ran every lane itself gated on the probe in its unit step.
-      expect(waits(job, "skipped", ""), job).toBe(true);
+      // The update check skips when the zip job did not run.
+      expect(waits(job, "success", batchRun, { result: "skipped" }), job).toBe(false);
     }
 
     // The batch's step itself: a failed probe leaves a warning and a summary
@@ -699,10 +707,13 @@ describe("the signed channel workflow", () => {
         const needs = {
           resolve: {
             result: "success",
-            outputs: { verify_required: required },
+            // No main run to reuse, so the cut runs every lane itself and
+            // skips the live pi.dev catalog job.
+            outputs: { verify_required: required, main_run: "" },
           },
           notes: { result: "success" },
           verify: { result },
+          "live-catalog": { result: "skipped" },
           linux: { result: "success" },
           windows: { result: "success" },
           phone: { result: "success" },
