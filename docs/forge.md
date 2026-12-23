@@ -543,7 +543,7 @@ The token is sent as `Authorization: Bearer`, which Bitbucket accepts without th
 `BitbucketClient` sends the token only to that API, follows a `next` page link only on it, refuses redirects, bounds each answer to 256 KiB and each request to 30 seconds, and asks the existing health service to check a 401; a 403 is a scope the token lacks, never a sign-out.
 A token is never renewed: a refused one needs a new sign-in, and its card says the first mate cannot open, check or merge pull requests there, as for every kind.
 A new token kept over one that was still ok counts as a renewal (`onRenewed`): a token `/user` accepts can still be refused by git on a project, and the work that refusal held goes again with the new one.
-Observe and a signed-in task browser hide the `ATATT` token shape (`src/core/keyFormats.ts`).
+Observe and a signed-in task browser hide the `ATATT` token shape (`src/shared/keyFormats.ts`).
 
 `BitbucketProjects` (`providers/bitbucket/projects.ts`) reads `/user/workspaces`, then each workspace's `/repositories/<workspace>?role=member&sort=-updated_on`, 100 per page under one budget of ten pages, newest first across workspaces.
 It reads every workspace's first page before any workspace's second, so the budget reaches as many workspaces as it can before any workspace's older projects; with more workspaces than the budget, a cut listing leaves whole workspaces unchecked, newer projects among them.

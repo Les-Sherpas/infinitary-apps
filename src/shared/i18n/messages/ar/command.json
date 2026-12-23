@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "ترتيب, وسوم, تصنيف",
   "commandPanelNowTagFilter": "تصفية المهام حسب الوسم",
   "commandPanelNowTagFilterWords": "وسوم, وسم, تصنيف",
+  "commandPrivateToggle": "إظهار البيانات الشخصية أو إخفاؤها",
+  "commandPrivateToggleWords": "الخصوصية, بريد إلكتروني, عنوان, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء",
   "commandProjectFocusClear": "عرض كل المشاريع",
   "commandProjectFocusClearWords": "تصفية, تركيز, مشروع, مسح",
   "commandProjectFocusOpen": "التركيز على مشروع",

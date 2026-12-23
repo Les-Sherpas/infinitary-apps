@@ -44,6 +44,27 @@ export { SectionLabel, SettingRow } from "./settingRows";
  */
 
 /**
+ * Whether emails, network addresses and keys show on screen
+ * (docs/private-details.md). Off from the start; kept in this window's look.
+ */
+function PrivateDetailsRow() {
+  const shown = useShellStore((s) => s.privateDetailsShown);
+  const setShown = useShellStore((s) => s.setPrivateDetailsShown);
+  const error = useShellStore((s) =>
+    s.appearanceError?.choice === "privateDetailsShown" ? s.appearanceError.message : null,
+  );
+  return (
+    <SettingRow
+      id="private-details"
+      error={error}
+      title={m.settingsGeneralPrivateDetails()}
+      description={m.settingsGeneralPrivateDetailsDescription()}
+      control={<Switch checked={shown} onChange={setShown} />}
+    />
+  );
+}
+
+/**
  * The host-owned switch over the captain's panels (talk-to-personalize
  * Step 5): his own and, since one plugin vehicle (Phase A, A3a), the ones
  * he added. It is the ONE control that takes back the trust a panel runs
@@ -704,6 +725,7 @@ export function GeneralTab() {
             />
           }
         />
+        <PrivateDetailsRow />
         <CrewActionsRow />
         <HooksRow />
         {!remote && <DictationRow />}

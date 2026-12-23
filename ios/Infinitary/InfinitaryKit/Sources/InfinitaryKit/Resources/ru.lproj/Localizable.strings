@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "сортировка, метки, порядок";
 "commandPanelNowTagFilter" = "Отфильтровать задачи по метке";
 "commandPanelNowTagFilterWords" = "метки, ярлык";
+"commandPrivateToggle" = "Показать или скрыть личные данные";
+"commandPrivateToggleWords" = "конфиденциальность, почта, адрес, ключ, демонстрация экрана, трансляция, запись, скрыть";
 "commandProjectFocusClear" = "Показать все проекты";
 "commandProjectFocusClearWords" = "фильтр, фокус, проект, сбросить";
 "commandProjectFocusOpen" = "Показать только один проект";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "Родительская задача";
 "policySourceProject" = "Настройка проекта";
 "policySourceTask" = "Эта задача";
+"privateDetailsFocusAddress" = "Скрытый сетевой адрес. Нажмите %1$@, чтобы показать его.";
+"privateDetailsFocusEmail" = "Скрытый адрес почты. Нажмите %1$@, чтобы показать его.";
+"privateDetailsFocusKey" = "Скрытый ключ. Нажмите %1$@, чтобы показать его.";
+"privateDetailsPointAddress" = "Скрытый сетевой адрес. Нажмите, чтобы показать его.";
+"privateDetailsPointEmail" = "Скрытый адрес почты. Нажмите, чтобы показать его.";
+"privateDetailsPointKey" = "Скрытый ключ. Нажмите, чтобы показать его.";
+"privateDetailsStandInAddress" = "Адрес %1$@";
+"privateDetailsStandInEmail" = "Почта %1$@";
+"privateDetailsStandInKey" = "Ключ %1$@";
 "projectFilesAfter" = "После";
 "projectFilesApply" = "Применить";
 "projectFilesApplyFailed" = "Не удалось применить это изменение. Попробуйте снова.";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@ — не подходит для вашего старпома";
 "settingsGeneralNotify" = "Уведомлять, когда я нужен моему старпому";
 "settingsGeneralNotifyDescription" = "Тихое уведомление на ваших компьютерах о решениях и отчётах, пока окно в фоне. Телефоны и планшеты следуют своим настройкам уведомлений.";
+"settingsGeneralPrivateDetails" = "Показывать личные данные";
+"settingsGeneralPrivateDetailsDescription" = "Когда выключено, адреса почты, сетевые адреса и ключи видны как серые полосы, и экран можно показывать или записывать. Нажмите на полосу, чтобы показать её. Изображения не меняются.";
 "settingsGeneralPurge" = "Безвозвратно удалить данные задач";
 "settingsGeneralPurgeButton" = "Удалить безвозвратно";
 "settingsGeneralPurgeConfirm" = "Подтвердить удаление";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "Сочетание %1$@ переключает на текстовую консоль";
 "settingsKeyboardJobTypesByCode" = "Сочетание %1$@ вводит символ по его коду";
 "settingsKeyboardJobUndoes" = "Сочетание %1$@ отменяет действие";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl или Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ или ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ или ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "входящие, заметки, командная строка, терминал";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, сочетания, клавиши";
 "settingsPlaceWordsNotifications" = "уведомления, оповещения, баннеры";
+"settingsPlaceWordsPrivateDetails" = "конфиденциальность, почта, IP-адрес, ключ, демонстрация экрана, трансляция, запись, скрыть";
 "settingsPlaceWordsPurge" = "удалить, стереть, очистить, место на диске";
 "settingsPlaceWordsReset" = "начать заново, стереть, заводские";
 "settingsPlaceWordsSize" = "масштаб, увеличение, размер текста, больше, меньше";

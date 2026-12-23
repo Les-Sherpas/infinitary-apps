@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "trier, étiquettes, ordre";
 "commandPanelNowTagFilter" = "Filtrer les tâches par étiquette";
 "commandPanelNowTagFilterWords" = "étiquettes, tags";
+"commandPrivateToggle" = "Afficher ou masquer les données personnelles";
+"commandPrivateToggleWords" = "confidentialité, e-mail, adresse, clé, partage d’écran, streaming, enregistrement, masquer";
 "commandProjectFocusClear" = "Afficher tous les projets";
 "commandProjectFocusClearWords" = "filtre, concentrer, projet, effacer";
 "commandProjectFocusOpen" = "Se concentrer sur un projet";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "Tâche parente";
 "policySourceProject" = "Réglage du projet";
 "policySourceTask" = "Cette tâche";
+"privateDetailsFocusAddress" = "Adresse réseau masquée. Appuie sur %1$@ pour l’afficher.";
+"privateDetailsFocusEmail" = "Adresse e-mail masquée. Appuie sur %1$@ pour l’afficher.";
+"privateDetailsFocusKey" = "Clé masquée. Appuie sur %1$@ pour l’afficher.";
+"privateDetailsPointAddress" = "Adresse réseau masquée. Clique pour l’afficher.";
+"privateDetailsPointEmail" = "Adresse e-mail masquée. Clique pour l’afficher.";
+"privateDetailsPointKey" = "Clé masquée. Clique pour l’afficher.";
+"privateDetailsStandInAddress" = "Adresse %1$@";
+"privateDetailsStandInEmail" = "E-mail %1$@";
+"privateDetailsStandInKey" = "Clé %1$@";
 "projectFilesAfter" = "Après";
 "projectFilesApply" = "Appliquer";
 "projectFilesApplyFailed" = "Impossible d’appliquer ce changement. Veuillez réessayer.";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@ – ne peut pas faire fonctionner votre second";
 "settingsGeneralNotify" = "M’avertir quand mon second a besoin de moi";
 "settingsGeneralNotifyDescription" = "Une notification discrète sur vos ordinateurs pour les décisions et les rapports quand la fenêtre est en arrière-plan. Les téléphones et les tablettes suivent leurs propres réglages de notifications.";
+"settingsGeneralPrivateDetails" = "Afficher les données personnelles";
+"settingsGeneralPrivateDetailsDescription" = "Désactivé, les adresses e-mail, les adresses réseau et les clés s’affichent en barres grises, pour que tu puisses partager ou enregistrer ton écran. Clique sur une barre pour l’afficher. Les images ne changent pas.";
 "settingsGeneralPurge" = "Effacer les données des tâches";
 "settingsGeneralPurgeButton" = "Effacer";
 "settingsGeneralPurgeConfirm" = "Confirmer l’effacement";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ passe à une console texte";
 "settingsKeyboardJobTypesByCode" = "%1$@ saisit un caractère par son code";
 "settingsKeyboardJobUndoes" = "%1$@ annule";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl ou Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ ou ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ ou ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "boîte de réception, notes, ligne de commande, terminal";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, raccourcis, touches";
 "settingsPlaceWordsNotifications" = "notifications, alertes, bannières";
+"settingsPlaceWordsPrivateDetails" = "confidentialité, e-mail, adresse IP, clé, partage d’écran, streaming, enregistrement, masquer";
 "settingsPlaceWordsPurge" = "supprimer, effacer, nettoyer, espace disque";
 "settingsPlaceWordsReset" = "recommencer, effacer, usine";
 "settingsPlaceWordsSize" = "zoom, échelle, taille du texte, plus grand, plus petit";

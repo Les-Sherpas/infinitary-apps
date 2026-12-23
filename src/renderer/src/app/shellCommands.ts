@@ -702,6 +702,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     s.setAmbientMusic(!s.ambientMusic);
   },
   "ambient.style": () => openStyleList(),
+  "private.toggle": () => {
+    const s = useShellStore.getState();
+    s.setPrivateDetailsShown(!s.privateDetailsShown);
+  },
   "crew-grouping.computer": () => useShellStore.getState().setCrewGrouping("computer"),
   "crew-grouping.project": () => useShellStore.getState().setCrewGrouping("project"),
   "crew-grouping.none": () => useShellStore.getState().setCrewGrouping("none"),

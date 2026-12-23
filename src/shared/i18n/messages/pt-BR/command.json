@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "ordenar, etiquetas, ordem",
   "commandPanelNowTagFilter": "Filtrar tarefas por etiqueta",
   "commandPanelNowTagFilterWords": "etiquetas, tags",
+  "commandPrivateToggle": "Mostrar ou ocultar dados pessoais",
+  "commandPrivateToggleWords": "privacidade, e-mail, endereço, chave, compartilhar tela, transmissão, gravação, ocultar",
   "commandProjectFocusClear": "Mostrar todos os projetos",
   "commandProjectFocusClearWords": "filtro, foco, projeto, limpar",
   "commandProjectFocusOpen": "Focar em um projeto",
