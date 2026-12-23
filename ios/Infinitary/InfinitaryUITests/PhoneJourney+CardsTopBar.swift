@@ -136,7 +136,8 @@ extension PhoneJourney {
         let countBefore = app.staticTexts["card-head-count"].label
         tapOnPhone(app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: scroll.frame.midX, dy: scroll.frame.maxY + 3)),
                    steady: scroll)
-        if !scroll.exists || app.staticTexts["card-head-count"].label != countBefore || app.sheets.count > 0 || app.alerts.count > 0 {
+        if !scroll.exists || app.staticTexts["card-head-count"].label != countBefore || app.sheets.count > 0 || app.alerts.count > 0
+            || app.buttons["thread-return"].exists {
             say("a tap under the card's edge pressed the hidden foot")
         }
 

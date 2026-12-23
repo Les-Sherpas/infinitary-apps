@@ -1322,6 +1322,11 @@ struct PhoneCardPane: View {
         .clipShape(shape)
         // Clipping draws nothing past the edge but still hit-tests there; the shape holds taps inside the card too.
         .contentShape(shape)
+        // While reading raises the card's edge, the scroller still runs into the strip under it, and neither content shape
+        // kept a tap there from the thread's line scrolled past the edge, which turned the card over; the strip takes it.
+        .overlay(alignment: .bottom) {
+            if edgeRise > 0 { Color.clear.frame(height: edgeRise).contentShape(Rectangle()).onTapGesture {}.accessibilityHidden(true) }
+        }
         // INF-1524 piece 1: the Mac's raised surface, its edge and shadow outside the clipped content.
         .phoneCardSurface(bottomInset: edgeRise)
         // card-frame while its choices stay at its foot; else the scroller's name, which journeys read as choices that scroll.
