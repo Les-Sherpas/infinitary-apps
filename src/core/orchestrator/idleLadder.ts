@@ -937,8 +937,12 @@ export class IdleLadder {
    */
   private checkJobBound(record: TaskRecord, now: number): void {
     if (this.host.hasRunningJobs?.(record.id) !== true) return;
-    const job =
+    const bound =
       this.host.oldestBoundJob?.(record.id, now) ?? this.host.oldestRunningJob?.(record.id);
+    // A run still waiting in its line is the line's wake to tell, and only when
+    // the task can move (`LineWait`); the bound still ends its count as moving
+    // (`jobInBound`). A shell job past the bound keeps its own wake.
+    const job = bound?.lineState === "waiting" ? this.host.oldestRunningJob?.(record.id) : bound;
     if (!job || now - job.startedAt < JOB_BOUND_MS) return;
     if (this.host.inbox.woken(record.id, jobBoundOnce(job))) return;
     const wake = jobBoundWake(record, job, now);

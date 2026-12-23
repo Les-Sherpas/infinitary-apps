@@ -13,7 +13,7 @@ fakeCrewTimersEachTest();
 describe("the heavy-run job bound approved in INF-7916 part 2", () => {
   const { clock, hostClock, stopped } = idleLadderHarness();
 
-  it("keeps an idle task moving only until its fresh line run has been in the line for two hours", async () => {
+  it("keeps an idle task moving only until its fresh line run has been in the line for two hours, and notes it only once it runs", async () => {
     const computer = { id: "work-computer", label: "Work computer" };
     // The process identity is a recorded Mac reading, as in loadLine.test.ts.
     const processes = processesFromPs("  119 1 119 0:01.46 6320 Tue Oct 27 11:03:36 2026") ?? [];
@@ -65,9 +65,9 @@ describe("the heavy-run job bound approved in INF-7916 part 2", () => {
       clock.now++;
       await loads.refresh(computer.id);
       await at(7_200_000);
-      expect(wakeLines()).toEqual([
-        `[fm-op] Task ${taskId} "Job": heavy run on Work computer is still waiting after 2h in its line. It no longer counts as the task moving, so the idle ladder now watches the task. Nothing stopped the run.`,
-      ]);
+      // INF-16813 part quiet-line-wakes: a run still waiting is the line wake's to tell, so the
+      // bound sends no note of its own, and the task still stops counting as moving.
+      expect(wakeLines()).toEqual([]);
       expect(sorts.some(({ rule }) => rule === "idle-nudge")).toBe(true);
       expect(line.snapshot().runs).toMatchObject([{ id: hold.id, state: "waiting" }]);
       await endTurn(crewmate, taskId);
@@ -91,7 +91,10 @@ describe("the heavy-run job bound approved in INF-7916 part 2", () => {
       expect(line.snapshot().runs).toMatchObject([{ id: hold.id, state: "running" }]);
       await loads.refresh(computer.id);
       await at(7_200_100);
-      expect(wakeLines()).toHaveLength(1);
+      // The long-run note stays the sign of a run holding the line past the bound.
+      expect(wakeLines()).toEqual([
+        `[fm-op] Task ${taskId} "Job": heavy run on Work computer is running after 2h in its line. It no longer counts as the task moving, so the idle ladder now watches the task. Nothing stopped the run.`,
+      ]);
       const evidence = process.env.INFINITARY_LINE_WAIT_EVIDENCE;
       if (evidence) {
         writeFileSync(

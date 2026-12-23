@@ -144,26 +144,25 @@ it("serves one heavy-run wait and bounds the same hold by join time after admiss
     clock.now++;
     await core.services.computerResourceFeed.readCurrent();
     await vi.waitFor(
-      () => expect(onceNames("", "line-wait:")).toEqual([`line-wait:home:${claim.id}`]),
+      () =>
+        expect(onceNames("", "line-wait:")).toEqual([
+          `line-wait:home:line-move-home:${joinedAt + wait}:${task.id}`,
+        ]),
       { timeout: 8_000, interval: 20 },
     );
     // Advance the seat clock only after the feed has queued the wake.
     clock.now += 5_000;
     core.services.firstmate.pokeInbox();
-    await waitFor(() => segments("has waited 30 minutes").length === 1, 20_000);
-    expect(segments("has waited 30 minutes")[0]).toContain(
+    const served = "with a heavy run waiting over 30 minutes in the line can move";
+    await waitFor(() => segments(served).length === 1, 20_000);
+    expect(segments(served)[0]).toContain(
       "Call move_task only on the captain's ask, with the destination's moveTo as computer and from_card line-move-home; for each task their choice keeps here, call move_task with stay_from line-move-home.",
     );
-    const facts = JSON.parse(segments("has waited 30 minutes")[0]?.split("\nFacts: ")[1] ?? "null");
-    // The line has no reading of its own yet, so it compared no room and the wake names none.
-    expect(facts.run.reason).toBe("unavailable");
-    expect(facts).not.toHaveProperty("lineRoom");
-    expect(facts.destinations).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ computerId: "desktop-builder" }),
-        expect.objectContaining({ computerId: "test-runner" }),
-      ]),
-    );
+    const facts = JSON.parse(segments(served)[0]?.split("\nFacts: ")[1] ?? "null");
+    // INF-16813 part quiet-line-wakes: the wake names what can move, never the run it rode on,
+    // what runs there or what was kept. The line has no reading of its own yet, so it
+    // compared no room and the wake names none.
+    expect(Object.keys(facts).sort()).toEqual(["card", "computerId", "kind", "label", "movable"]);
     expect(facts.movable).toEqual([
       {
         taskId: task.id,
@@ -229,7 +228,7 @@ it("serves one heavy-run wait and bounds the same hold by join time after admiss
     ]);
     core.services.firstmate.pokeInbox();
     await waitFor(() => segments("Nothing stopped the run.").length === 1, 20_000);
-    expect(segments("has waited 30 minutes", beforeRestart)).toEqual([]);
+    expect(segments(served, beforeRestart)).toEqual([]);
     expect(segments("Nothing stopped the run.")[0]).toContain("is running after 2h in its line");
     const evidence = process.env.INFINITARY_LINE_WAIT_EVIDENCE;
     if (evidence)
@@ -237,7 +236,7 @@ it("serves one heavy-run wait and bounds the same hold by join time after admiss
         join(evidence, "home-line-wake.json"),
         JSON.stringify(
           {
-            wait: segments("has waited 30 minutes"),
+            wait: segments(served),
             bound: segments("Nothing stopped the run."),
             lineAfterAdmission,
             elapsedSinceAdmission: clock.now - admittedAt,

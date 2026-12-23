@@ -453,6 +453,7 @@ Past it, one wake names the job's command (`rule:job-bound`), once per job even 
 Nothing kills the job - the bound demands inspection, never an automatic kill.
 The job registry exposes the oldest running job per owner (`JobManager.oldestRunningJob`).
 The home also considers the oldest declared run in a task's fresh heavy-run line, whether waiting or running.
+A run still waiting in its line sends no wake of its own past the bound, though it stops counting all the same: its computer's line wake tells the first mate when the task could move (`docs/heavy-runs.md`, "Capacity and pressure"), and a running run past the bound, or a shell job, still gets this wake.
 It counts from when the run joined on the computer that owns the line, using the elapsed age rather than comparing the two computers' clocks.
 A bound wake for a declared run names the hold, so a new age sample or a transition from waiting to running cannot repeat it.
 
