@@ -1243,9 +1243,13 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   });
   const tailscale = options.tailscale;
   const unfollowNetwork = tailscale
-    ? followPrivateNetwork(privateNetwork, () => {
-        if (!stopped && link.state().contact === "in-reach") sayTailscale(tailscale.status());
-      })
+    ? followPrivateNetwork(
+        privateNetwork,
+        () => {
+          if (!stopped && link.state().contact === "in-reach") sayTailscale(tailscale.status());
+        },
+        restClock.every,
+      )
     : undefined;
   return {
     ok: true,
