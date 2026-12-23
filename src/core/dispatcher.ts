@@ -1607,15 +1607,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   ): Promise<unknown> => {
     if (channel === "inf:browsers:frame-mount" || channel === "inf:browsers:frame-unmount")
       return answerBrowserFrames(services, channel, rawArgs, viewer);
-    if (channel === "inf:browser:watch") {
-      const [taskId] = parseInvokeRequest("inf:browser:watch", rawArgs);
-      return browserViews.watch(viewer, taskId);
-    }
-    if (channel === "inf:browser:unwatch") {
-      const [taskId] = parseInvokeRequest("inf:browser:unwatch", rawArgs);
-      browserViews.unwatch(viewer, taskId);
-      return { ok: true };
-    }
+    const watched = browserViews.answer(channel, rawArgs, viewer);
+    if (watched) return watched;
     if (channel === "inf:own-window:here") {
       parseInvokeRequest("inf:own-window:here", rawArgs);
       if (ownWindow) {

@@ -1,3 +1,4 @@
+import { type CoreInvokeChannel, parseInvokeRequest } from "@shared/ipc";
 import type { CallLive } from "@shared/liveVoice";
 import type { TaskBrowserFrame, TaskBrowserSize } from "@shared/taskBrowser";
 import type { BrowserFrameSink } from "./taskBrowsers";
@@ -62,6 +63,19 @@ export class BrowserViews {
       mine.set(taskId, { sink, unwatch: browsers.watch(taskId, sink) });
     }
     return { watching: true };
+  }
+
+  /** A viewer's watch or unwatch, or undefined for any other request. */
+  answer(
+    channel: CoreInvokeChannel,
+    rawArgs: unknown,
+    viewer: BrowserViewer,
+  ): { watching: boolean } | { ok: true } | undefined {
+    if (channel === "inf:browser:watch")
+      return this.watch(viewer, ...parseInvokeRequest("inf:browser:watch", rawArgs));
+    if (channel !== "inf:browser:unwatch") return undefined;
+    this.unwatch(viewer, ...parseInvokeRequest("inf:browser:unwatch", rawArgs));
+    return { ok: true };
   }
 
   unwatch(viewer: BrowserViewer, taskId: string): void {
