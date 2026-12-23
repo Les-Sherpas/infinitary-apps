@@ -439,6 +439,16 @@ export function deliverableOf(record: TaskRecord | undefined): Deliverable {
 }
 
 /**
+ * Whether settling the task can merge or land it: only a change that is not
+ * a review. An answer and an operation ship nothing, and a review's copy is
+ * read, never delivered. A merge's last look and the discard refusal's
+ * "instead" way both read this, so the way is never one the merge refuses.
+ */
+export function hasMerge(record: Pick<TaskRecord, "shape">, deliverable: Deliverable): boolean {
+  return deliverable === "change" && record.shape?.kind !== "review";
+}
+
+/**
  * A shape with its basis verdict derived now, for the routing table. The
  * record never stores the verdict (`TaskService.graph.basisHolds`): a step
  * planned behind the task it builds on names a basis that has not

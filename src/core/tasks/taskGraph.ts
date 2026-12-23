@@ -99,7 +99,8 @@ export type SettleWay = { label: string } & (
  * - `waits-on`: a `blocks_me` promise still stands; its ways land the
  *   blocker or remove the edge - no override, the promise is the crewmate's.
  * - `unlanded-work`: a discard would destroy commits or edits nothing
- *   landed; its ways confirm the discard, or merge/land instead.
+ *   landed; its ways confirm the discard, or merge/land instead on work
+ *   that has a merge (`hasMerge`).
  * - `autonomy-off`: the Firstmate tried to merge or land a task whose
  *   effective autonomy is off, so the decision is the captain's; its one
  *   way out is the completion card's own merge button, which he clicks.
