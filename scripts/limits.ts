@@ -516,7 +516,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   // Every paired browser's key is read on each connect and kept in one file.
   "src/core/browsers/browserPairing.ts": {
     BROWSERS_MAX: physical(
-      "+ A browser makes no link and says to remove a browser first; the person removes one they no longer use in Settings, Devices",
+      "no new browser link is made, and the panel says it could not make one; the person removes a browser they no longer use from the list in Settings, Devices",
     ),
   },
   "src/core/connection/outbox.ts": {
