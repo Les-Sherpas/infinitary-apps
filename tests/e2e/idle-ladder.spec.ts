@@ -424,8 +424,9 @@ test("a standing task's card comes only after the first mate let two wakes go, a
   sent(owned, nextMoveOnce(parkedAt), parkedAt + 10 * 60_000);
   db.close();
 
-  // The card goes up on a pass of the app's tick after the boot sweep, which
-  // runs once a minute unless shortened.
+  // The next-move check runs at the boot sweep and then on each pass of the
+  // app's tick, once a minute unless shortened; every two seconds, any pass
+  // the card or the second wake needs lands within each expectation's wait.
   const launched = await launchApp({ userDataDir, withMockProvider: true, env: SHORT_TICK });
   try {
     const { page } = launched;
