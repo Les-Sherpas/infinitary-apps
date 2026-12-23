@@ -2,7 +2,6 @@ import { type Said, said, saidLine } from "@shared/i18n/said";
 import { offeringKey, type ReasoningChoice } from "@shared/modelSlots";
 import type { EffortSwitch, EffortSwitchView } from "@shared/modelSwitch";
 import { type Reasoning, reasoningWordInEnglish, reasoningWordPart } from "@shared/reasoning";
-import type { WorkShape } from "@shared/routingPolicy";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
@@ -472,9 +471,13 @@ export function noEffortWaiting(handle: string): string {
 /** The task's Persistent before an effort change, which Keep puts back with its budget. */
 export function persistentBefore(
   shape:
-    | Pick<WorkShape, "override_reasoning" | "override_persistent" | "persistent_since">
+    | {
+        override_reasoning?: string | null | undefined;
+        override_persistent?: boolean | null | undefined;
+        persistent_since?: number | null | undefined;
+      }
     | undefined,
 ): EffortSwitch["beforePersistent"] {
   if (shape?.override_reasoning !== "max" || shape.override_persistent !== true) return undefined;
-  return shape.persistent_since !== undefined ? { since: shape.persistent_since } : {};
+  return typeof shape.persistent_since === "number" ? { since: shape.persistent_since } : {};
 }
