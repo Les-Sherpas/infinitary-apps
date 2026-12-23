@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "95d9ac45c6582d55"
+    "cb322ec33ce8659b"
   "#crew-speed":
     "5ecb43eed8fed359"
   "#decision-models":
@@ -241,6 +241,8 @@ Amazon Bedrock 與自訂 API 連線不會這樣檢查。
 對於 Codex 帳號，它會顯示 Infinitary 詢問時使用的 Codex 版本，列出你的帳號提供但 Infinitary 暫時無法執行的模型，以及使用 ChatGPT 帳號時始終無法執行的模型，例如 GPT-5.5。
 對於 Claude 帳號，它會顯示作答的 Claude Code 版本。
 對於任何帳號，它會列出模型面板上每個新模型及其所在位置，沒有時則說明沒有新模型。
+在你另一台執行工作的電腦上登入的帳號，也會在那台電腦的名稱下提供同一項，檢查在那台電腦上進行。
+如果那台電腦上的 Infinitary 較舊，這一項會提示你先在那裡更新 Infinitary。
 
 ## 船員速度 {#crew-speed}
 

@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "95d9ac45c6582d55"
+    "cb322ec33ce8659b"
   "#crew-speed":
     "5ecb43eed8fed359"
   "#decision-models":
@@ -242,6 +242,8 @@ Codex나 Grok 계정이라면 Infinitary가 실행할 수 있는 모델 목록�
 Codex 계정이라면 Infinitary가 어떤 Codex 버전으로 물었는지, 계정이 제공하지만 Infinitary가 아직 실행할 수 없는 모델, 그리고 GPT-5.5처럼 ChatGPT 계정으로는 실행되지 않는 모델도 표시돼요.
 Claude 계정이라면 응답한 Claude Code 버전이 표시돼요.
 어떤 계정이든 모델 보드에 새로 들어온 모델과 그 위치를 알려 주고, 없으면 새 모델이 없다고 알려 줘요.
+작업을 실행하는 다른 컴퓨터에 로그인한 계정도 그 컴퓨터 이름 아래에 같은 항목이 있고, 확인은 그 컴퓨터에서 이뤄져요.
+그 컴퓨터의 Infinitary가 이전 버전이면 항목이 먼저 그곳에서 Infinitary를 업데이트하라고 알려 줘요.
 
 ## 선원 속도 {#crew-speed}
 

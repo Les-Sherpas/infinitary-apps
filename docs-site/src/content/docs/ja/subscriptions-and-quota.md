@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "95d9ac45c6582d55"
+    "cb322ec33ce8659b"
   "#crew-speed":
     "5ecb43eed8fed359"
   "#decision-models":
@@ -242,6 +242,8 @@ Codex または Grok のアカウントでは、Infinitary が実行できるモ
 Codex のアカウントでは、Infinitary が問い合わせた Codex のバージョン、アカウントが提供していても Infinitary がまだ実行できないモデル、ChatGPT アカウントでは実行できないモデル（GPT-5.5 など）も表示されます。
 Claude のアカウントでは、応答した Claude Code のバージョンが表示されます。
 どのアカウントでも、モデルボードで新しいモデルとその位置が表示され、ない場合は新しいモデルがないと表示されます。
+作業を実行する別のコンピューターでサインインしているアカウントでも、そのコンピューター名の下に同じ項目があり、確認はそのコンピューターで行われます。
+そのコンピューターの Infinitary が古い場合は、先にそこで Infinitary を更新するよう項目に表示されます。
 
 ## 乗組員の速度 {#crew-speed}
 

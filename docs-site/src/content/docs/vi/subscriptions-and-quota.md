@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "95d9ac45c6582d55"
+    "cb322ec33ce8659b"
   "#crew-speed":
     "5ecb43eed8fed359"
   "#decision-models":
@@ -241,6 +241,8 @@ Với tài khoản Codex hoặc Grok, hàng còn cho biết ngày của danh sá
 Với tài khoản Codex, hàng cho biết phiên bản Codex mà Infinitary đã dùng để hỏi, mọi mô hình tài khoản của bạn cung cấp mà Infinitary chưa chạy được, và mọi mô hình không bao giờ chạy được với tài khoản ChatGPT, chẳng hạn GPT-5.5.
 Với tài khoản Claude, hàng cho biết phiên bản Claude Code đã trả lời.
 Với mọi tài khoản, hàng nêu từng mô hình mới trên bảng Mô hình và vị trí của nó, hoặc cho biết không có mô hình mới.
+Một tài khoản đã đăng nhập trên một máy tính khác của bạn chạy công việc cũng có mục đó dưới tên máy tính đó, và việc kiểm tra chạy trên máy tính đó.
+Nếu Infinitary trên máy tính đó cũ hơn, mục này nhắc bạn cập nhật Infinitary ở đó trước.
 
 ## Tốc độ thủy thủ đoàn {#crew-speed}
 
