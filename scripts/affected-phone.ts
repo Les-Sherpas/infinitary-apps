@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
-import { appendFileSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { appendFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { PHONE_MESSAGES_PATH } from "./generate-messages.ts";
@@ -8,7 +8,8 @@ import { PART_OWNERS, phoneFileOwners } from "./phone-part-owners.ts";
 import { before, changedMessages, changedSides, diffHunks, hostCalls, hostLines, quietLine } from "./words-diff.ts";
 import {
   dealPhonePasses, devicePartNames, PHONE_DEVICES, PHONE_JOURNEY, PHONE_PART_TIMES, PHONE_PARTS, type PhoneDealtJob, type PhoneDevice,
-  type PhoneJob, type PhonePassTimes, partDevices, partIdentifier, partTimes, PHONE_STORE_TEST, phonePasses, phoneToolEntry,
+  type PhoneJob, type PhonePassTimes, partDevices, partIdentifier, partTimes, PHONE_STORE_TEST, phonePassName, phonePasses,
+  phoneToolEntry, readPhonePasses,
 } from "./phone-test-plan.ts";
 
 export { partTimes };
@@ -916,9 +917,39 @@ export function requestPasses(selection: RequestSelection): PhoneJob[] {
 /** One of phone.yml's dealt jobs, as the chooser's `jobs` output names it: its key, its check's name and its passes. */
 export type RequestJob = { key: string; label: string; passes: PhoneJob[] };
 
-/** INF-5387's plan, piece 2: a manual request's passes dealt into jobs of at most the job budget's recorded minutes. */
-export function requestJobs(selection: RequestSelection, times: PhonePassTimes): RequestJob[] {
-  const dealt = dealPhonePasses(requestPasses(selection), times);
+/**
+ * Fix 2 of the phone queue review (the captain's "a request after a failed one keeps the parts that passed, when edits
+ * since reach none of them"): the passes of `passes` a request leaves to the branch's newest request, which failed.
+ * A pass is kept when that request passed it, or kept it itself, by its name (`phonePassName`: device, part and round),
+ * and the change's own edits since that request's version reach none of its part (`reached`, as the chooser reaches
+ * parts for a request). A pass of a reached part, or one that failed, stopped or never started there, runs again.
+ */
+export function keptPasses(passes: readonly PhoneJob[], passed: readonly string[], reached: readonly string[]): PhoneJob[] {
+  return passes.filter((pass) => !reached.includes(pass.part) && passed.includes(phonePassName(pass)));
+}
+
+/**
+ * The names of every pass a failed request's records hold: each dealt job's `passes.json` and the request's own record
+ * of the passes it kept, each in a folder of its own under `folder`, as `phone.yml` downloads them. No folder holds no
+ * pass; a record that cannot be read throws, so the request keeps nothing.
+ */
+export function failedRequestPasses(folder: string): string[] {
+  let entries: string[];
+  try {
+    entries = readdirSync(folder, { recursive: true, encoding: "utf8" });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+  const files = entries.filter((path) => path === "passes.json" || path.endsWith("/passes.json")).sort();
+  return [...new Set(files.flatMap((path) => readPhonePasses(join(folder, path))))].sort();
+}
+
+/** INF-5387's plan, piece 2: a manual request's passes dealt into jobs of at most the job budget's recorded minutes,
+ * leaving out the passes in `kept` (`keptPasses`). */
+export function requestJobs(selection: RequestSelection, times: PhonePassTimes, kept: readonly PhoneJob[] = []): RequestJob[] {
+  const left = new Set(kept.map(phonePassName));
+  const dealt = dealPhonePasses(requestPasses(selection).filter((pass) => !left.has(phonePassName(pass))), times);
   return dealt.map((job) => ({ key: `job-${job.number}`, label: dealtJobLabel(job, dealt.length), passes: job.passes }));
 }
 
@@ -1174,6 +1205,11 @@ function main(): void {
     head: { type: "string", default: "HEAD" },
     // INF-4071: the version whose affected request last passed; the change's own edits since it choose the parts.
     since: { type: "string" },
+    // Fix 2 of the phone queue review: the version of the branch's newest request, which failed, the folder holding
+    // its pass records, and the file this request keeps the passes it leaves out in, for the request after it.
+    failed: { type: "string" },
+    "failed-passes": { type: "string" },
+    kept: { type: "string" },
     // The newest passing on-request check of main's part-times.json.
     times: { type: "string" },
     placement: { type: "string" },
@@ -1198,87 +1234,108 @@ function main(): void {
   const onBatch = batchBase(merged.base, values.head, git, earlier);
   const base = { base: onBatch.base, ignored: merged.ignored };
   if (onBatch.batch) console.error(`This branch is built on the batch or practice version ${onBatch.batch}; comparing with it.`);
-  const range = `${base.base}...${values.head}`;
-  let paths: string[] | undefined;
-  try {
-    paths = git(["diff", "--name-only", "-z", range, "--"]).split("\0").filter(Boolean);
-  } catch { /* An unreadable comparison must not silently omit the gate. */ }
-  // INF-4071: after a pass, only the files the change's own edits since that version reach count; the others keep
-  // the earlier pass as their proof. A last pass that cannot be read leaves the whole change counted.
-  let since: { commit: string; files: string[]; batch?: string; passEdit: string; nowEdit: string } | undefined;
-  if (values.since && paths) {
+  // Chooses the parts the change reaches, comparing only the change's own edits since `sinceCommit` when it names one.
+  const choose = (sinceCommit: string | undefined) => {
+    const range = `${base.base}...${values.head}`;
+    let paths: string[] | undefined;
     try {
-      const edit = (from: string, to: string) => git(["diff", "-U0", "--full-index", "--no-renames", `${from}...${to}`, "--"]);
-      const last = batchBase(requestBase(readable.base, values.since, git).base, values.since, git, earlier);
-      if (last.batch) console.error(`The last pass ${values.since} was built on the batch version ${last.batch}; reading its edit from it.`);
-      const passEdit = edit(last.base, values.since);
-      const nowEdit = edit(base.base, values.head);
-      const files = ownEdits(passEdit, nowEdit);
-      since = { commit: values.since, files, passEdit, nowEdit, ...(last.batch ? { batch: last.batch } : {}) };
-      paths = files;
-    } catch {
-      console.error(`Phone last pass ${values.since} could not be read; comparing the whole change with ${base.base}.`);
-    }
-  }
-  // The test files the comparison counts, so a narrowed comparison reads no other test file's edits.
-  const macTests = PHONE_PARTS.flatMap((part) => "mac" in part && part.mac ? [suiteFile(part)!] : []);
-  const testSpec = since ? since.files.filter((path) => path.startsWith(UI_TESTS) || hostedTest(path)) : [UI_TESTS, APP_TESTS, ...macTests];
-  // Fix 4 of the daily velocity review (the captain's "compare words and test edits only since that pass"): after a
-  // pass, the words, generated-file and test readers read only the change's own edits since it (sinceDiff), so an edit
-  // the pass already proved reaches no part again.
-  const changeDiff = (files: string[]) => {
-    const diff = git(["diff", "-U0", "--no-renames", range, "--", ...files]);
-    return since ? sinceDiff(diff, since.passEdit, since.nowEdit) : diff;
-  };
-  let generatedDiff: string | undefined;
-  if (paths?.includes(GENERATED_CONTRACT)) {
-    try {
-      generatedDiff = changeDiff([GENERATED_CONTRACT]);
-    } catch { /* An unreadable file comparison selects the gate. */ }
-  }
-  const decision = phoneDecision(paths, generatedDiff, { virtualMac });
-  const readFile = (path: string) => { try { return readFileSync(path, "utf8"); } catch { return undefined; } };
-  let placement: Placement[] = [];
-  if (decision.run) {
-    let testDiff: string | undefined;
-    try {
-      testDiff = testSpec.length ? changeDiff(testSpec) : "";
-      if (since && testSpec.length) {
-        const pass = since.commit;
-        testDiff = withPassDiffs(testDiff, testSpec, (path) => git(["diff", "-U0", "--no-renames", pass, values.head, "--", path]));
-      }
-    } catch { /* Counted as every part edited. */ }
-    const generated = new Map<string, string[] | undefined>();
-    const changedGenerated = decision.reasons.filter((path) =>
-      (GENERATED_ENTRIES as readonly string[]).includes(path) || phoneWordsFile(path));
-    if (changedGenerated.length) {
-      const sources = new Map<string, string>();
+      paths = git(["diff", "--name-only", "-z", range, "--"]).split("\0").filter(Boolean);
+    } catch { /* An unreadable comparison must not silently omit the gate. */ }
+    // INF-4071: after a pass, only the files the change's own edits since that version reach count; the others keep
+    // the earlier pass as their proof. A last pass that cannot be read leaves the whole change counted.
+    let since: { commit: string; files: string[]; batch?: string; passEdit: string; nowEdit: string } | undefined;
+    if (sinceCommit && paths) {
       try {
-        for (const path of git(["ls-files", "-z", "--", "ios/"]).split("\0").filter((each) => each.endsWith(".swift"))) {
-          const text = readFile(join(root, path));
-          if (text !== undefined) sources.set(path, text);
-        }
-      } catch { /* With no sources read, each generated file keeps every part. */ }
-      for (const path of changedGenerated) {
-        let diff: string | undefined;
-        try { diff = changeDiff([path]); } catch { /* Every part keeps it. */ }
-        const reach = phoneWordsFile(path) ? wordsReach : generatedReach;
-        generated.set(path, sources.size ? reach(diff, readFile(join(root, path)), sources, path) : undefined);
+        const edit = (from: string, to: string) => git(["diff", "-U0", "--full-index", "--no-renames", `${from}...${to}`, "--"]);
+        const last = batchBase(requestBase(readable.base, sinceCommit, git).base, sinceCommit, git, earlier);
+        if (last.batch) console.error(`The earlier version ${sinceCommit} was built on the batch version ${last.batch}; reading its edit from it.`);
+        const passEdit = edit(last.base, sinceCommit);
+        const nowEdit = edit(base.base, values.head);
+        const files = ownEdits(passEdit, nowEdit);
+        since = { commit: sinceCommit, files, passEdit, nowEdit, ...(last.batch ? { batch: last.batch } : {}) };
+        paths = files;
+      } catch {
+        console.error(`Phone version ${sinceCommit} could not be read; comparing the whole change with ${base.base}.`);
       }
     }
-    // The working tree is the change's head.
-    const read = (path: string) => readFile(join(root, path));
-    let testFiles: string[] = [];
+    // The test files the comparison counts, so a narrowed comparison reads no other test file's edits.
+    const macTests = PHONE_PARTS.flatMap((part) => "mac" in part && part.mac ? [suiteFile(part)!] : []);
+    const testSpec = since ? since.files.filter((path) => path.startsWith(UI_TESTS) || hostedTest(path)) : [UI_TESTS, APP_TESTS, ...macTests];
+    // Fix 4 of the daily velocity review (the captain's "compare words and test edits only since that pass"): after a
+    // pass, the words, generated-file and test readers read only the change's own edits since it (sinceDiff), so an edit
+    // the pass already proved reaches no part again.
+    const changeDiff = (files: string[]) => {
+      const diff = git(["diff", "-U0", "--no-renames", range, "--", ...files]);
+      return since ? sinceDiff(diff, since.passEdit, since.nowEdit) : diff;
+    };
+    let generatedDiff: string | undefined;
+    if (paths?.includes(GENERATED_CONTRACT)) {
+      try {
+        generatedDiff = changeDiff([GENERATED_CONTRACT]);
+      } catch { /* An unreadable file comparison selects the gate. */ }
+    }
+    const decision = phoneDecision(paths, generatedDiff, { virtualMac });
+    const readFile = (path: string) => { try { return readFileSync(path, "utf8"); } catch { return undefined; } };
+    let placement: Placement[] = [];
+    if (decision.run) {
+      let testDiff: string | undefined;
+      try {
+        testDiff = testSpec.length ? changeDiff(testSpec) : "";
+        if (since && testSpec.length) {
+          const pass = since.commit;
+          testDiff = withPassDiffs(testDiff, testSpec, (path) => git(["diff", "-U0", "--no-renames", pass, values.head, "--", path]));
+        }
+      } catch { /* Counted as every part edited. */ }
+      const generated = new Map<string, string[] | undefined>();
+      const changedGenerated = decision.reasons.filter((path) =>
+        (GENERATED_ENTRIES as readonly string[]).includes(path) || phoneWordsFile(path));
+      if (changedGenerated.length) {
+        const sources = new Map<string, string>();
+        try {
+          for (const path of git(["ls-files", "-z", "--", "ios/"]).split("\0").filter((each) => each.endsWith(".swift"))) {
+            const text = readFile(join(root, path));
+            if (text !== undefined) sources.set(path, text);
+          }
+        } catch { /* With no sources read, each generated file keeps every part. */ }
+        for (const path of changedGenerated) {
+          let diff: string | undefined;
+          try { diff = changeDiff([path]); } catch { /* Every part keeps it. */ }
+          const reach = phoneWordsFile(path) ? wordsReach : generatedReach;
+          generated.set(path, sources.size ? reach(diff, readFile(join(root, path)), sources, path) : undefined);
+        }
+      }
+      // The working tree is the change's head.
+      const read = (path: string) => readFile(join(root, path));
+      let testFiles: string[] = [];
+      try {
+        testFiles = readdirSync(join(root, UI_TESTS)).filter((name) => name.endsWith(".swift")).map((name) => UI_TESTS + name);
+      } catch { /* No UI tests left: an edited one counts every part. */ }
+      // An unreadable comparison counts every part edited.
+      const reach = paths ? partReach(decision.reasons, testDiff, testFiles, read, PHONE_PARTS, generated)
+        : names(PHONE_PARTS).map((part): PartReach => ({ part, distance: 0, why: "the change could not be read" }));
+      placement = values.request
+        ? (values.request && paths && !virtualMac ? requestedParts(decision.reasons, reach) : reach)
+          .map((each) => ({ ...each, kept: true, reason: "requested affected parts" }))
+        : placeParts(reach, partTimes(values.times ? readFile(values.times) : undefined), { virtualMac });
+    }
+    return { paths, since, decision, placement };
+  };
+  const { paths, since, decision, placement } = choose(values.since);
+  // Fix 2 of the phone queue review (the captain's "a request after a failed one keeps the parts that passed, when
+  // edits since reach none of them"): an affected request after the branch's newest request failed leaves out each pass
+  // that request passed or kept whose part the change's own edits since its version reach none of. A record or
+  // comparison that cannot be read keeps nothing, so every pass of the selection runs.
+  let failed: { commit: string; passed: string[]; reached: string[]; kept: PhoneJob[] } | undefined;
+  if (values.failed && values["failed-passes"] && values.request && values.coverage === undefined) {
     try {
-      testFiles = readdirSync(join(root, UI_TESTS)).filter((name) => name.endsWith(".swift")).map((name) => UI_TESTS + name);
-    } catch { /* No UI tests left: an edited one counts every part. */ }
-    // An unreadable comparison counts every part edited.
-    const reach = paths ? partReach(decision.reasons, testDiff, testFiles, read, PHONE_PARTS, generated)
-      : names(PHONE_PARTS).map((part): PartReach => ({ part, distance: 0, why: "the change could not be read" }));
-    placement = values.request
-      ? (values.request && paths && !virtualMac ? requestedParts(decision.reasons, reach) : reach)
-        .map((each) => ({ ...each, kept: true, reason: "requested affected parts" }))
-      : placeParts(reach, partTimes(values.times ? readFile(values.times) : undefined), { virtualMac });
+      const passed = failedRequestPasses(values["failed-passes"]);
+      const later = passed.length ? choose(values.failed) : undefined;
+      if (later && !later.since) throw new Error(`the change since ${values.failed} could not be read`);
+      const reached = later?.decision.run ? later.placement.map((each) => each.part) : [];
+      failed = { commit: values.failed, passed, reached, kept: [] };
+    } catch (error) {
+      console.error(`The failed request's passes at ${values.failed} are not kept: ${(error as Error).message}.`);
+    }
   }
   let kept = placement.filter((each) => each.kept).map((each) => each.part);
   if (values.coverage !== undefined) {
@@ -1307,12 +1364,17 @@ function main(): void {
   console.log(`parts=${kept.join(" ")}`);
   // INF-5387's plan, piece 2: the request's passes dealt into jobs, one phone Mac each (`phone.yml`'s matrix).
   const passTimes = JSON.parse(readFileSync(join(root, PHONE_PART_TIMES), "utf8")) as PhonePassTimes;
-  const jobs = run ? requestJobs(selection, passTimes) : [];
+  if (failed) failed.kept = keptPasses(requestPasses(selection), failed.passed, failed.reached);
+  const jobs = run ? requestJobs(selection, passTimes, failed?.kept) : [];
+  if (values.kept) {
+    mkdirSync(dirname(values.kept), { recursive: true });
+    writeFileSync(values.kept, `${JSON.stringify({ passed: (failed?.kept ?? []).map(phonePassName) }, null, 2)}\n`);
+  }
   console.log(`jobs=${JSON.stringify(jobs)}`);
   // A request that stops at its first failed pass stops its other jobs too.
   console.log(`stop_early=${requestStopsEarly(selection)}`);
   console.log(`small=${smallPhoneCheck(jobs)}`);
-  if (values.placement) writeFileSync(values.placement, `${JSON.stringify({ run, base: base.base, ...(base.ignored ? { ignoredBase: base.ignored } : {}), ...(onBatch.batch ? { batch: onBatch.batch } : {}), ...(since ? { since: since.commit, ...(since.batch ? { sinceBatch: since.batch } : {}), ownEdits: since.files } : {}), inputs: decision.reasons, parts: placement, coverage: kept, iphoneOnly, screens, repeats }, null, 2)}\n`);
+  if (values.placement) writeFileSync(values.placement, `${JSON.stringify({ run, base: base.base, ...(base.ignored ? { ignoredBase: base.ignored } : {}), ...(onBatch.batch ? { batch: onBatch.batch } : {}), ...(since ? { since: since.commit, ...(since.batch ? { sinceBatch: since.batch } : {}), ownEdits: since.files } : {}), ...(failed ? { failed: { commit: failed.commit, reachedSince: failed.reached, kept: failed.kept.map(phonePassName) } } : {}), inputs: decision.reasons, parts: placement, coverage: kept, iphoneOnly, screens, repeats }, null, 2)}\n`);
   const row = (each: Placement) =>
     `- ${each.kept ? "Runs" : "Left"}: ${each.part}, distance ${each.distance}, ${each.minutes === undefined ? "no time" : `${each.minutes.toFixed(1)} minutes`}: ${each.reason}; ${each.why}`;
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,
@@ -1320,6 +1382,7 @@ function main(): void {
       ...(base.ignored ? [`The requested base ${base.ignored} is behind this branch's merge point with main, so the change is read from ${merged.base}.`, ""] : []),
       ...(onBatch.batch ? [`This branch is built on the batch version ${onBatch.batch}, so the change is read from it; each of the batch's other changes ran its own phone check.`, ""] : []),
       ...(since ? [`Only the change's own edits since its last pass at ${since.commit}${since.batch ? `, read from the batch version ${since.batch} it was built on,` : ""} count; the earlier pass stays the proof for every other part. Edited since: ${since.files.join(", ") || "nothing"}.`, ""] : []),
+      ...(failed ? [`The branch's newest request failed at ${failed.commit}. The change's own edits since then reach ${failed.reached.join(", ") || "no part"}; its passes of the other parts stay their proof and run again only when their part is reached. Kept: ${failed.kept.map(phonePassName).join(", ") || "none"}.`, ""] : []),
       ...(decision.run ? decision.reasons.map((reason) => `- ${reason}`) : ["No phone input the gate uses changed beyond the contract version number."]),
       "", `Ordinary coverage: ${kept.join(" ") || "none"}; complete live selection: ${repeats.full}.`,
       `On the iPhone only: ${iphoneOnly.join(" ") || "none"}.`,
