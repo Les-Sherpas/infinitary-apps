@@ -1,7 +1,6 @@
 package com.getinfinitary.app.journeys
 
 import android.graphics.Point
-import android.graphics.Rect
 import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -140,8 +139,8 @@ class CardsTopBarJourney : CardLayoutJourney() {
         picture("full-screen 3 back")
         // The plan's "the words do not move on screen while the edges move": a line under the finger travels as far as the
         // finger, as the drag steps the top bar aside and as a drag back brings it again, rather than the bar's height further.
-        problems += fingerHoldsTheLine(area, up = true)
-        problems += fingerHoldsTheLine(area, up = false)
+        problems += fingerHoldsTheLine(card, up = true)
+        problems += fingerHoldsTheLine(card, up = false)
         // At the end of the words everything is back: the top bar and the row.
         for (attempt in 0 until 12) {
             device.swipe(area.centerX(), area.top + area.height() * 4 / 5, area.centerX(), area.top + area.height() / 5, 10)
@@ -164,24 +163,30 @@ class CardsTopBarJourney : CardLayoutJourney() {
     }
 
     /**
-     * Drags the card's words up a third of [area], which steps the top bar aside, or down a sixth, which brings it back, and
+     * Drags the card's words up a third of its scroller, which steps the top bar aside, or down a sixth, which brings it back, and
      * says whether a line in view moved by the finger's travel alone. The finger holds still before it lifts, so no fling
      * moves the words after it.
      */
-    private fun fingerHoldsTheLine(area: Rect, up: Boolean): List<String> {
+    private fun fingerHoldsTheLine(card: Listed, up: Boolean): List<String> {
         val step = if (up) "the drag that stepped the top bar aside" else "the drag back that brought the top bar again"
         val barShows = device.wait(Until.hasObject(By.res("settings-button")), 5_000)
         if (barShows != up) return listOf("full screen: the top bar was ${if (up) "away" else "there"} before $step")
+        val scroll = frame(card)?.let { runCatching { scroller(it) }.getOrNull() }
+            ?: return listOf("full screen: no scroller for ${card.title} before $step")
+        val area = scroll.visibleBounds
         val travel = area.height() / if (up) 3 else 6
-        val line = device.findObjects(By.text(Pattern.compile("\\S.{3,}"))).firstOrNull { node ->
+        // The finger goes down on a line of the scroller's own words, so the drag scrolls them rather than landing on the
+        // card's foot below them; the line sits in the half the drag leaves from, with the travel's room ahead of it.
+        val line = scroll.findObjects(By.text(Pattern.compile("\\S.{3,}"))).firstOrNull { node ->
             val at = runCatching { node.visibleBounds }.getOrNull() ?: return@firstOrNull false
-            at.height() > 0 && at.left >= area.left && at.right <= area.right && at.bottom < area.bottom - travel - dp(20f)
-                && (if (up) at.top > area.centerY() else at.top > area.top + dp(100f))
+            at.height() > 0 && at.left >= area.left && at.right <= area.right &&
+                if (up) at.top > area.centerY() && at.bottom < area.bottom - dp(8f)
+                else at.top > area.top + dp(8f) && at.bottom < area.centerY()
         } ?: return listOf("full screen: no line of the words stood in view before $step")
         val words = line.text
         val before = line.visibleBounds
-        val x = area.centerX()
-        val from = area.top + area.height() * (if (up) 3 else 1) / 4
+        val x = before.centerX()
+        val from = before.centerY()
         val to = if (up) from - travel else from + travel
         device.swipe(arrayOf(Point(x, from), Point(x, to), Point(x, to)), 60)
         steady(area)
