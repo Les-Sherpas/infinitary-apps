@@ -816,6 +816,23 @@ object PhonePanelWords {
         "batches-panel" -> PhoneMessages.`panelTitleBatches`()
         else -> null
     }
+    /** One of the app's own panels' header buttons' names in the app's language, by the panel's and the button's ids; null for any other. */
+    fun appHeaderLabel(panel: String, button: String): String? = when ("$panel/$button") {
+        "now/search" -> PhoneMessages.`panelHeaderSearchTasks`()
+        "now/group" -> PhoneMessages.`commandPanelNowGroup`()
+        "now/board" -> PhoneMessages.`commandPanelNowBoard`()
+        "knowledge/open" -> PhoneMessages.`commandPanelKnowledgeOpen`()
+        "automation/open" -> PhoneMessages.`commandSettingsAutomation`()
+        "batches-panel/open" -> PhoneMessages.`commandPanelBatchesPanelOpen`()
+        else -> null
+    }
+    /** The title of a card one of the app's own panels names, in the app's language, by the panel's id and the card's name; null for any other. */
+    fun appCardTitle(panel: String, card: String): String? = when ("$panel/$card") {
+        "now/board" -> PhoneMessages.`panelTitleTasks`()
+        "knowledge/browser" -> PhoneMessages.`panelTitleKnowledge`()
+        "batches-panel/details" -> PhoneMessages.`panelTitleBatches`()
+        else -> null
+    }
     const val openCardsMax = 50
     const val defaultCardWidth = "wide"
     const val defaultCardHeight = "content"

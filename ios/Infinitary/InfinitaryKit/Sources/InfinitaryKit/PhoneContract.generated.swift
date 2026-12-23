@@ -676,6 +676,27 @@ public enum PhonePanelWords {
         default: nil
         }
     }
+    /// One of the app's own panels' header buttons' names in the phone's language, by the panel's and the button's ids; nil for any other.
+    public static func appHeaderLabel(panel: String, button: String) -> String? {
+        switch "\(panel)/\(button)" {
+        case "now/search": PhoneMessages.`panelHeaderSearchTasks`()
+        case "now/group": PhoneMessages.`commandPanelNowGroup`()
+        case "now/board": PhoneMessages.`commandPanelNowBoard`()
+        case "knowledge/open": PhoneMessages.`commandPanelKnowledgeOpen`()
+        case "automation/open": PhoneMessages.`commandSettingsAutomation`()
+        case "batches-panel/open": PhoneMessages.`commandPanelBatchesPanelOpen`()
+        default: nil
+        }
+    }
+    /// The title of a card one of the app's own panels names, in the phone's language, by the panel's id and the card's name; nil for any other.
+    public static func appCardTitle(panel: String, card: String) -> String? {
+        switch "\(panel)/\(card)" {
+        case "now/board": PhoneMessages.`panelTitleTasks`()
+        case "knowledge/browser": PhoneMessages.`panelTitleKnowledge`()
+        case "batches-panel/details": PhoneMessages.`panelTitleBatches`()
+        default: nil
+        }
+    }
     public static let openCardsMax = 50
     public static let defaultCardWidth = "wide"
     public static let defaultCardHeight = "content"
