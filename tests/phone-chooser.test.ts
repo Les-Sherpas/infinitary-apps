@@ -15,12 +15,12 @@ import {
   ipadParts,
   iphoneOnlyParts,
   ownEdits,
-  packageTestInputs,
-  packageTestJob,
-  packageTestsAlone,
   type PartReach,
   type PartTable,
   PHONE_BUDGET_MS,
+  packageTestInputs,
+  packageTestJob,
+  packageTestsAlone,
   partFamily,
   partReach,
   partTimes,
@@ -39,7 +39,10 @@ import {
   UI_TESTS,
   wordsReach,
 } from "../scripts/affected-phone";
-import { PHONE_MESSAGES_PATH as GENERATED_WORDS, PHONE_WORDS_FIXTURE } from "../scripts/generate-messages";
+import {
+  PHONE_MESSAGES_PATH as GENERATED_WORDS,
+  PHONE_WORDS_FIXTURE,
+} from "../scripts/generate-messages";
 import { PHONE_JOB_BUDGET_MS } from "../scripts/phone-deadlines";
 import { phoneFileOwners, unownedPhoneFiles } from "../scripts/phone-part-owners";
 import {
@@ -1361,7 +1364,9 @@ describe("the phone's generated words", () => {
     expect(packageTests).toEqual(["InfinitaryKitTests/PhoneWordsTests"]);
     expect(packageTestsAlone(packageTests, partInputs, reaches)).toBe(true);
     expect(packageTestJob(packageTests)).toEqual({
-      key: "job-1", label: "Swift package tests on the Mac", passes: [],
+      key: "job-1",
+      label: "Swift package tests on the Mac",
+      passes: [],
       packageTests: ["InfinitaryKitTests/PhoneWordsTests"],
     });
     expect(phoneFileOwners(PHONE_WORDS_FIXTURE)).toEqual([]);

@@ -16,8 +16,6 @@ import {
   joinPhonePassWork,
   keepPhonePasses,
   macTestFilter,
-  packageTestFilter,
-  packageTestsStarted,
   PHONE_APP,
   PHONE_DEVICES,
   PHONE_PART_TIMES,
@@ -33,6 +31,8 @@ import {
   type PhonePassTimes,
   type PhonePassWork,
   type PhoneWork,
+  packageTestFilter,
+  packageTestsStarted,
   partDevices,
   partIdentifier,
   partOnMac,
@@ -1666,9 +1666,15 @@ it("runs only the named package suites and refuses a filter that started none", 
   const [flag, filter] = packageTestFilter(suites);
   expect(flag).toBe("--filter");
   const pattern = new RegExp(filter!);
-  expect(pattern.test("InfinitaryKitTests.PhoneWordsTests/wordsEverySavedFactAsTheDesktopDoes()")).toBe(true);
+  expect(
+    pattern.test("InfinitaryKitTests.PhoneWordsTests/wordsEverySavedFactAsTheDesktopDoes()"),
+  ).toBe(true);
   expect(pattern.test("InfinitaryKitTests.PhoneTaskListTests/readsTheList()")).toBe(false);
-  expect(pattern.test("PhoneWeakLinkTests.PhoneWeakLinkTests/testADropOnAWeakLinkComesBackFromTheReplay")).toBe(false);
+  expect(
+    pattern.test(
+      "PhoneWeakLinkTests.PhoneWeakLinkTests/testADropOnAWeakLinkComesBackFromTheReplay",
+    ),
+  ).toBe(false);
   expect(packageTestsStarted(suites, output)).toBe(true);
   expect(packageTestsStarted(suites, "Build complete! (1.83 sec)")).toBe(false);
   expect(packageTestsStarted(["InfinitaryKitTests/PhoneTaskListTests"], output)).toBe(false);
