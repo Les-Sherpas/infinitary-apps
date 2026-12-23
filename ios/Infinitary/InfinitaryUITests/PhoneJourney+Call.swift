@@ -33,7 +33,7 @@ extension PhoneJourney {
         XCTAssertFalse(app.staticTexts["call-problem"].exists, "Trying again takes the line away")
         XCTAssertFalse(callStart.exists, "One call at a time: the Call button is gone while one is on")
         try await callReads("The voice knows the card in front and hears the phone") {
-            $0.opened == 1 && $0.instructions.contains(first) && $0.loud > 0
+            $0.opened == 1 && $0.instructions.contains(cardInFront(first)) && $0.loud > 0
         }
 
         // What is said shows as the newest lines above the box.
@@ -48,7 +48,7 @@ extension PhoneJourney {
 
         // Another card in front is the one the voice knows now.
         showCard(other)
-        try await callReads("The voice knows the card now in front") { $0.instructions.contains(other) && !$0.instructions.contains(first) }
+        try await callReads("The voice knows the card now in front") { $0.instructions.contains(cardInFront(other)) && !$0.instructions.contains(cardInFront(first)) }
 
         try await muteAndOpen()
         try await callElsewhere()
@@ -258,3 +258,9 @@ extension PhoneJourney {
         XCTAssertTrue(holds(state), "\(what): \(state)")
     }
 }
+
+/**
+ * The card note's own title line (`cardNoteText` in `src/core/prompts/liveVoiceCall.ts`): the call also gets the cards
+ * list, which names every open card, so a title alone in the instructions no longer says which card is in front.
+ */
+private func cardInFront(_ title: String) -> String { "Title: \"\(title)\"" }
