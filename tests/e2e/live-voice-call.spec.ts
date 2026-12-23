@@ -350,7 +350,7 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
     await expect(grok).toHaveAttribute("data-state", "ready");
   });
 
-  await test.step("each locked provider's sign-in step starts its sign-in in Add account", async () => {
+  await test.step("each locked provider's sign-in step opens Add account for it in Intelligence", async () => {
     for (const [source, providerId] of [
       ["bedrock", BEDROCK_PROVIDER_ID],
       ["openrouter", OPENROUTER_PROVIDER_ID],

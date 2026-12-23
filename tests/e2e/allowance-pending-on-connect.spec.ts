@@ -105,8 +105,8 @@ test("OpenRouter still uses the no-reader sentence (unsensed lock)", async () =>
   });
   try {
     await openIntelligence(app);
-    // The live voice list's OpenRouter step shares this name; the add-account chip is the one
-    // that starts connecting.
+    // The live voice list's OpenRouter step shares this name; this journey presses the
+    // add-account chip itself.
     await app.page
       .getByRole("button", { name: "Connect OpenRouter" })
       .and(app.page.locator("[data-connect-provider]"))
