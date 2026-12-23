@@ -396,7 +396,7 @@ export function swiftFunctions(source: string): SwiftFunction[] | undefined {
  * Only top-level value types and literal constants have a known lazy owner.
  * Everything else remains outside a declaration and therefore selects every part when edited.
  */
-function swiftDeclarations(source: string): SwiftFunction[] | undefined {
+export function swiftDeclarations(source: string): SwiftFunction[] | undefined {
   const functions = swiftFunctions(source);
   if (!functions) return undefined;
   let valid = true;
