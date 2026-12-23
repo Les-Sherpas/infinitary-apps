@@ -3036,6 +3036,7 @@
           "pl settings/subscriptions"
         ],
         "issues": [
+          "fm-tab-strip vertical overflow",
           "span vertical overflow",
           "span vertical overflow"
         ]
@@ -3051,7 +3052,6 @@
           "data-setting horizontal overflow",
           "data-settings-column horizontal overflow",
           "data-settings-section horizontal overflow",
-          "data-sign-ins-group text: This computer",
           "data-subscriptions horizontal overflow",
           "div horizontal overflow",
           "div horizontal overflow",
@@ -3062,6 +3062,8 @@
           "fm-connect-chip-note text: install Claude Code first",
           "fm-custom-mono text: https://llm.example.test/v1",
           "fm-custom-mono text: qwen3-coder-480b",
+          "fm-tab-strip vertical overflow",
+          "fm-tab-strip-words text: This computer",
           "span text: Amazon Bedrock",
           "span text: Antigravity",
           "span text: Claude",
