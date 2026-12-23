@@ -93,9 +93,11 @@ class CardsTopBarJourney : CardLayoutJourney() {
      * INF-16351's approved plan, the captain: "allow the cards to be more "full screen" and those persistent elements become
      * more floating and can disappear when not needed" (`docs/android.md`, "The message box and the Conversation"). On the
      * long card beside its short neighbour, at rest the pager's pill stands at the left of the bottom row with the message
-     * box 8 dp after it (its words, Ask first mate, are `PhoneBesideRowScreensTest`'s); a slow drag through the words steps the top bar and that row aside and shows
-     * the count on the card's bar, a Tab press brings them back, and a short drag back after a second read does too. The
-     * end of the words brings everything back, and on its side the phone keeps the row. The card is left at its top.
+     * box 8 dp after it (its words, Ask first mate, are `PhoneBesideRowScreensTest`'s); from there a drag as the bar leaves
+     * and as it returns moves a line by the finger's travel alone (`fingerHoldsTheLine`); a slow drag through the words steps
+     * the top bar and that row aside and shows the count on the card's bar, a Tab press brings them back, and a short drag
+     * back after a second read does too. The end of the words brings everything back, and on its side the phone keeps the
+     * row. The card is left at its top.
      */
     private fun readingFullScreenProblems(card: Listed): List<String> {
         val problems = mutableListOf<String>()
@@ -117,6 +119,11 @@ class CardsTopBarJourney : CardLayoutJourney() {
         if (box.left < pill.right) say("the message box does not start after the pill")
         if (abs(box.centerY() - pill.centerY()) > dp(8f)) say("the pill and the message box do not share a row")
         picture("full-screen 1 at rest")
+        // The plan's "the words do not move on screen while the edges move": a line under the finger travels as far as the
+        // finger, as the drag steps the top bar aside and as a drag back brings it again, rather than the bar's height further.
+        // They run from rest, before the Tab press below can leave focus in the message box, where the chrome holds still.
+        problems += fingerHoldsTheLine(card, up = true)
+        problems += fingerHoldsTheLine(card, up = false)
 
         val area = scroller(frame(card) ?: return problems + "full screen: no frame for ${card.title}\n${dump()}").visibleBounds
         device.swipe(area.centerX(), area.top + area.height() * 2 / 3, area.centerX(), area.top + area.height() / 3, SLOW_STEPS)
@@ -137,10 +144,6 @@ class CardsTopBarJourney : CardLayoutJourney() {
         if (!device.wait(Until.hasObject(By.res("settings-button")), 5_000)) say("the top bar did not come back on a drag back")
         if (!device.wait(Until.hasObject(By.res("message-box")), 5_000)) say("the message box did not come back on a drag back")
         picture("full-screen 3 back")
-        // The plan's "the words do not move on screen while the edges move": a line under the finger travels as far as the
-        // finger, as the drag steps the top bar aside and as a drag back brings it again, rather than the bar's height further.
-        problems += fingerHoldsTheLine(card, up = true)
-        problems += fingerHoldsTheLine(card, up = false)
         // At the end of the words everything is back: the top bar and the row.
         for (attempt in 0 until 12) {
             device.swipe(area.centerX(), area.top + area.height() * 4 / 5, area.centerX(), area.top + area.height() / 5, 10)
