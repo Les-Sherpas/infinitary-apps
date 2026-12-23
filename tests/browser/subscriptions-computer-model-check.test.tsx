@@ -17,8 +17,9 @@ import {
 // models while the fleet works: a row of an account signed in on a computer
 // that runs work offers Check for new models as this Mac's rows do, sends
 // the check to that computer and shows its answer on the row, for every
-// provider that has a free read; a paused or Bedrock row offers none (a
-// custom connection is drawn as its own row, with no account menu); command search checks those rows too.
+// provider that has a free read, and a failed check in the usual words; a
+// paused or Bedrock row offers none (a custom connection is drawn as its
+// own row, with no account menu); command search checks those rows too.
 test("rows on a computer that runs work check there, show what the check found, and command search checks them", async () => {
   const bridge = await openComputer(computer(true, [CLAUDE, CODEX, AGY, PAUSED, BEDROCK]));
 
@@ -46,6 +47,12 @@ test("rows on a computer that runs work check there, show what the check found, 
       [CODEX.id, "mbp"],
       [AGY.id, "mbp"],
     ]);
+  await expect
+    .element(page.getByText(m.settingsSubscriptionsModelCheckDoneAsked({ version: "0.178.0" })))
+    .toBeVisible();
+  await expect.element(page.getByText(m.settingsSubscriptionsModelCheckNoNew())).toBeVisible();
+  // A computer out of reach answers failed, and its row says so in the usual words.
+  await expect.element(page.getByText(m.settingsSubscriptionsModelCheckFailed())).toBeVisible();
 
   for (const account of [PAUSED, BEDROCK]) {
     expect(await checkItem(account), account.label).toBeNull();

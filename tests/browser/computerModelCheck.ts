@@ -53,6 +53,12 @@ export function computer(modelCheck: boolean, accounts: AccountView[]): DeviceSi
   };
 }
 
+/** A Codex check that found nothing new, as asked of Codex 0.178.0. */
+export const CODEX_FOUND: ModelCheck = {
+  outcome: "checked",
+  list: { client: "codex", clientVersion: "0.178.0", newModels: [] },
+};
+
 /** A check that found Claude Sonnet 5.7, as the home answers one for a Claude row there. */
 export const FOUND: ModelCheck = {
   outcome: "checked",
@@ -63,14 +69,19 @@ export const FOUND: ModelCheck = {
   },
 };
 
-/** Opens Settings on that computer's tab; a Claude row's check there finds Sonnet 5.7, any other's finds nothing new. */
+/**
+ * Opens Settings on that computer's tab. The home answers a Claude row's
+ * check there with Sonnet 5.7 found, a Codex row's with the version its
+ * list was asked as, and an Antigravity row's as failed, as it answers a
+ * computer that dropped out of reach.
+ */
 export async function openComputer(device: DeviceSignIns) {
   const bridge = fakeBridge(freshHome());
   bridge.answer("inf:devices:shown", { shown: true });
   bridge.answer("inf:devices:sign-ins", [device]);
   bridge.answer("inf:quota:opened", null);
   bridge.answer("inf:models:check", (accountId) =>
-    accountId === CLAUDE.id ? FOUND : { outcome: "checked" },
+    accountId === CLAUDE.id ? FOUND : accountId === CODEX.id ? CODEX_FOUND : { outcome: "failed" },
   );
   await openSize();
   await openWindow(bridge);
