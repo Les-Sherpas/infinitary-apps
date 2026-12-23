@@ -116021,7 +116021,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function panelChangeDeviceHours() {
     switch (currentLanguage()) {
       case "ar":
-        return `تغيير الساعات التي يأخذ فيها كمبيوتر العمل الذي يرسله التطبيق إليه من تلقاء نفسه`;
+        return `تغيير الساعات التي يأخذ فيها حاسوب العمل الذي يرسله التطبيق إليه من تلقاء نفسه`;
       case "de":
         return `Zeiten ändern, zu denen ein Computer Arbeit übernimmt, die die App von sich aus schickt`;
       case "es":

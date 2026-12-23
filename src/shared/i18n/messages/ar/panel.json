@@ -31,7 +31,7 @@
   "panelChangeDecisionModel": "نموذج القرارات",
   "panelChangeDecisionUseOff": "إيقاف أحد استخدامات نموذج القرارات",
   "panelChangeDeviceFixWork": "إصلاح حاسوب ينفّذ العمل",
-  "panelChangeDeviceHours": "تغيير الساعات التي يأخذ فيها كمبيوتر العمل الذي يرسله التطبيق إليه من تلقاء نفسه",
+  "panelChangeDeviceHours": "تغيير الساعات التي يأخذ فيها حاسوب العمل الذي يرسله التطبيق إليه من تلقاء نفسه",
   "panelChangeDeviceKeep": "إبقاء حاسوب في القائمة",
   "panelChangeDeviceRename": "إعادة تسمية جهاز",
   "panelChangeDeviceTryAgain": "إعادة محاولة حاسوب",
