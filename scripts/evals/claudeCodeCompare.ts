@@ -6,7 +6,7 @@ import type { ApprovalCase } from "./approvalHandoff.ts";
 import { plainWords } from "./claudeCodeCompareClient.ts";
 import type { CompareCase } from "./claudeCodeCompareRuntime.ts";
 import { COMPARE_LIMITS } from "./claudeCodeCompareScore.ts";
-import { atServedTime, NUMBER_LIKE_ID, volatile } from "./firstmateSignOff.ts";
+import { atServedTime, drewNumberLikeId, volatile } from "./firstmateSignOff.ts";
 import { approvalHost, refuseOverlap } from "./host.ts";
 import { artifact, hash, type EvaluationModule, type WorkspaceHost } from "./runner.ts";
 import { sourceSeat } from "./sourceSeat.ts";
@@ -205,11 +205,11 @@ async function firstmateSeat(test: ApprovalCase, words: string, dir: string, mod
   protectedDirs: readonly string[]) {
   let seat = await servedFirstmate(test, words, join(dir, "attempt-1"), model, protectedDirs);
   // Fresh ids each attempt; five number-like draws in a row are vanishingly rare.
-  for (let attempt = 2; NUMBER_LIKE_ID.test(seat.turn) && attempt <= 5; attempt++) {
+  for (let attempt = 2; drewNumberLikeId(seat.turn, words) && attempt <= 5; attempt++) {
     await seat.host.close();
     seat = await servedFirstmate(test, words, join(dir, `attempt-${attempt}`), model, protectedDirs);
   }
-  if (NUMBER_LIKE_ID.test(seat.turn)) {
+  if (drewNumberLikeId(seat.turn, words)) {
     await seat.host.close();
     throw new Error("Every attempt drew an id that reads as a number");
   }
