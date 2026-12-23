@@ -18798,6 +18798,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the Claude sign-in your terminal uses`;
   }
+  function settingsSubscriptionsComputerMarked(input) {
+    const computer = input.computer;
+    const why = input.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${computer}: ${why}`;
+      case "cs":
+        return `${computer}: ${why}`;
+      case "de":
+        return `${computer}: ${why}`;
+      case "es":
+        return `${computer}: ${why}`;
+      case "fr":
+        return `${computer} : ${why}`;
+      case "ja":
+        return `${computer}：${why}`;
+      case "ko":
+        return `${computer}: ${why}`;
+      case "pl":
+        return `${computer}: ${why}`;
+      case "pt-BR":
+        return `${computer}: ${why}`;
+      case "ru":
+        return `${computer}: ${why}`;
+      case "vi":
+        return `${computer}: ${why}`;
+      case "zh-Hans":
+        return `${computer}：${why}`;
+      case "zh-Hant":
+        return `${computer}：${why}`;
+      case "en-XA":
+        return `[${computer}: ${why} ~]`;
+      case "ar-XB":
+        return `${computer}‮: ‬${why}`;
+    }
+    return `${computer}: ${why}`;
+  }
+  function settingsSubscriptionsComputers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحواسيب`;
+      case "cs":
+        return `Počítače`;
+      case "de":
+        return `Computer`;
+      case "es":
+        return `Computadoras`;
+      case "fr":
+        return `Ordinateurs`;
+      case "ja":
+        return `コンピューター`;
+      case "ko":
+        return `컴퓨터`;
+      case "pl":
+        return `Komputery`;
+      case "pt-BR":
+        return `Computadores`;
+      case "ru":
+        return `Компьютеры`;
+      case "vi":
+        return `Máy tính`;
+      case "zh-Hans":
+        return `电脑`;
+      case "zh-Hant":
+        return `電腦`;
+      case "en-XA":
+        return `[Çöɱþûţéŕš ~~~]`;
+      case "ar-XB":
+        return `‮Computers‬`;
+    }
+    return `Computers`;
+  }
   function settingsSubscriptionsCreditsClaudeAvailable() {
     switch (currentLanguage()) {
       case "ar":
@@ -30992,6 +31064,15 @@ ${events}` : prompt;
     }
     return view;
   }
+  function groupRowView(account, row, now, there) {
+    const terminalThere = there && (account.claudeLogin === "terminal" || account.antigravityLogin === "terminal");
+    const { claudeLogin: _terminal, antigravityLogin: _agyTerminal, ...withoutLogin } = account;
+    return ownFolderSignIn(rowView(terminalThere ? withoutLogin : account, row, now), account);
+  }
+  function computerTabWhy(rows, away) {
+    if (away !== null) return away;
+    return rows.some((row) => row.signIn) ? accountsSummary(rows) : null;
+  }
   function accountsSummary(rows) {
     const waiting = rows.filter((row) => row.signIn).length;
     const accounts = settingsAccountsCount({ count: rows.length });
@@ -31666,8 +31747,7 @@ ${events}` : prompt;
     }
   };
   function accountRow(account, quota, providerName, place, firstmate, now, spend, seat) {
-    const row = quota?.providers.find((entry) => entry.accountId === account.id);
-    const view = rowView(account, row, now);
+    const view = rowView(account, quotaRowOf(quota, account.id), now);
     const dimmed = saysNotActive(seat, view);
     if (dimmed) view.verdict = { text: settingsSubscriptionsNotActive(), tone: "neutral" };
     const provider = providerName(account.providerId);
@@ -31727,6 +31807,9 @@ ${events}` : prompt;
       } : {}
     };
   }
+  function quotaRowOf(quota, accountId) {
+    return quota?.providers.find((entry) => entry.accountId === accountId);
+  }
   function intelligencePage(input) {
     const { accounts, snapshot, providers, devices, home, now } = input;
     const nameIn = (list) => (id) => list.find((provider) => provider.id === id)?.name ?? providers.find((provider) => provider.id === id)?.name ?? catalogEntry(id)?.name ?? (isCustomApiProvider(id) ? settingsGeneralCustomApi() : id);
@@ -31744,10 +31827,22 @@ ${events}` : prompt;
         homeSeats.get(account.id)
       )
     );
+    const marked = (label, why) => why === null ? {} : { marked: settingsSubscriptionsComputerMarked({ computer: label, why }) };
     const groups = [
       {
         id: "home",
-        ...devices.length > 0 ? { label: home } : {},
+        ...devices.length > 0 ? {
+          label: home,
+          ...marked(
+            home,
+            computerTabWhy(
+              homeListed.map(
+                (account) => groupRowView(account, quotaRowOf(snapshot, account.id), now, false)
+              ),
+              null
+            )
+          )
+        } : {},
         ...homeRows.length === 0 ? { empty: PHONE_SETTINGS_WORDS.noAccounts } : {},
         rows: homeRows
       },
@@ -31771,11 +31866,18 @@ ${events}` : prompt;
             seats.get(account.id)
           )
         );
+        const why = computerTabWhy(
+          listed.map(
+            (account) => groupRowView(account, quotaRowOf(device.signIns?.quota, account.id), now, true)
+          ),
+          note
+        );
         return {
           id: device.deviceId,
           label: place.label,
           line: DEVICE_SIGN_INS_WORDS.own(place.where),
           ...note ? { note } : {},
+          ...marked(place.label, why),
           ...rows.length === 0 ? {
             empty: device.unanswered ? DEVICE_SIGN_INS_WORDS.unanswered(place.who, home) : DEVICE_SIGN_INS_WORDS.none
           } : {},
@@ -31787,6 +31889,7 @@ ${events}` : prompt;
     return {
       summary: accountsSummary(every.map((row) => ({ signIn: row.signIn !== void 0 }))),
       ...snapshot && snapshot.providers.length > 0 ? { asOf: PHONE_SETTINGS_WORDS.asOf(clockOf(snapshot.fetchedAt)) } : {},
+      ...groups.length > 1 ? { computers: settingsSubscriptionsComputers() } : {},
       groups,
       marks: [
         ...every.some((row) => row.marks.includes(CREW_PREFERRED_MARK)) ? [{ mark: CREW_PREFERRED_MARK, words: SUBSCRIPTIONS_WORDS.crewPreferredMarkTitle }] : [],

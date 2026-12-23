@@ -63,6 +63,7 @@ Every panel stays mounted and the others are hidden, so a sign-in step, a rename
 A tab carries a `--warn` dot while a row there needs a sign-in, or its computer is out of reach, connecting or updating; its accessible name adds why, in the words the phone's Intelligence row uses ("1 account · 1 needs a sign-in", `accountsSummary`) or the away note (`computerTabWhy`, which reads each row as its group draws it, `groupRowView`).
 Settings opens on the first mate's computer's tab and keeps the pick while it stays open (`subscriptionsComputer` in the shell store).
 A card's landing on a row or Add account foot (`accountArrival`), a saved reset's use, a run-out card's saved resets, an account's allowance reader sheet and a host card naming `computer:<device id>` as its item, as a computer's setup card's Add a subscription does, show that computer's tab first, in the same render, so the group's own landing finds its row drawn.
+The phone's Intelligence page picks one computer at a time the same way, read only, with the same order, mark and words (`docs/ios.md`, "Settings pages in the computer's words").
 `tests/browser/subscriptions-computer-tabs.test.tsx` holds the order, the marks, the hidden panels, the keys and a landing; journeys that reach another computer's group pick its tab first (`showComputerAccounts` in `tests/e2e/deviceFixtures.ts`).
 
 ## Allowance forecasts
