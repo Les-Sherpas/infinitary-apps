@@ -23,7 +23,7 @@ source:
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: Ein Computer ohne Bildschirm
 description: Starte Infinitary per Befehl auf einem Linux-Server oder einem anderen Computer, an dem niemand sitzt, damit dein erster Offizier dort lebt, und steuere ihn von deinem Mac, Linux-Computer oder Windows-PC aus.
 ---
@@ -179,6 +179,12 @@ Das stoppt Infinitary dort und verhindert, dass es wieder startet.
 Die gespeicherte Arbeit deines ersten Offiziers bleibt auf diesem Computer.
 
 ## Wenn etwas schiefgeht {#when-something-goes-wrong}
+
+Sind die Geheimnisse beim Start deines ersten Offiziers unter Linux noch gesperrt, erscheint in jedem Fenster eine Karte.
+Bis du sie entsperrst, kann die Crew gespeicherte Geheimnisse, Anmeldungen aus Integrationen sowie Google- und MCP-Schlüssel nicht nutzen.
+Bei GNOME Keyring gibst du das Schlüsselbund-Passwort auf der Karte ein, auch von einem anderen Computer aus.
+Bei KWallet oder KeePassXC entsperrst du den Speicher auf dem Linux-Computer selbst.
+Sobald sich die Geheimnisse öffnen, verschwindet die Karte aus allen Fenstern.
 
 - **`infinitary link` sagt „Infinitary is not running here, as this user.“**
   Starte es wie in Schritt 2, als dasselbe Konto, und erstell den Link dann erneut.

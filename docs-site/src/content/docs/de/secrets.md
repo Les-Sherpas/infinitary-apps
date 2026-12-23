@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "34b1b1e1e37d4603"
   "#when-secrets-cannot-open":
-    "025f8851bf317a6a"
+    "6462e26baa188b8e"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -273,6 +273,12 @@ Um ein freigebendes Gerät einzurichten, nutze einen Mac, Windows-PC oder Linux-
 **Aktivität** nennt dann den Computer, der es bestätigt hat.
 
 ## Wenn Geheimnisse sich nicht öffnen lassen {#when-secrets-cannot-open}
+
+Sind die Geheimnisse beim Start deines ersten Offiziers unter Linux noch gesperrt, erscheint in jedem Fenster eine Karte.
+Bis du sie entsperrst, kann die Crew gespeicherte Geheimnisse, Anmeldungen aus Integrationen sowie Google- und MCP-Schlüssel nicht nutzen.
+Bei GNOME Keyring gibst du das Schlüsselbund-Passwort auf der Karte ein, auch von einem anderen Computer aus.
+Bei KWallet oder KeePassXC entsperrst du den Speicher auf dem Linux-Computer selbst.
+Sobald sich die Geheimnisse öffnen, verschwindet die Karte aus allen Fenstern.
 
 Wenn der Geheimnisspeicher deines Computers gesperrt ist, zeigt Geheimnisse **Speicher gesperrt** mit **Entsperren oder erneut prüfen**.
 Anfragen warten weiter, bis er sich öffnet.

@@ -129,7 +129,7 @@
     {
       "from": "app",
       "to": "settings",
-      "why": "opens the settings screen"
+      "why": "opens settings and uses its keyring password form on the restart card"
     },
     {
       "from": "app",

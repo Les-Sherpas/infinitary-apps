@@ -23,7 +23,7 @@ source:
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: 沒有螢幕的電腦
 description: 在 Linux 伺服器或其他沒人坐在前面的電腦上用指令啟動 Infinitary，讓大副住在那裡，再從你的 Mac、Linux 電腦或 Windows PC 控制它。
 ---
@@ -179,6 +179,12 @@ infinitary start-at-boot --off
 大副保存的工作會留在那台電腦上。
 
 ## 出問題時 {#when-something-goes-wrong}
+
+如果大副在 Linux 上啟動後機密仍然鎖著，每個視窗都會顯示一張卡片。
+解鎖前，船員無法使用已儲存的機密、在「整合」中登入的帳號，以及 Google 和 MCP 金鑰。
+如果使用 GNOME Keyring，你可以在卡片上輸入金鑰圈密碼，即使在另一台電腦上也可以。
+如果使用 KWallet 或 KeePassXC，請在那台 Linux 電腦上解鎖儲存區。
+機密一開啟，所有視窗中的卡片就會消失。
 
 - **`infinitary link` 顯示「Infinitary is not running here, as this user.」**
   以同一個帳號照第 2 步啟動它，然後再產生一次連結。

@@ -5465,6 +5465,9 @@
     <string name="secretsPcSaveOnHomeTask">%1$s에서 결정을 저장하세요. 이 PC에서는 이번만 또는 이 작업에만 허용할 수 있어요.</string>
     <string name="secretsRecoveryNoWindow">Infinitary 창이 닫혀 있어서 파일 선택 창이 열리지 않았어요. 창을 연 다음 다시 시도하세요. 아무것도 바뀌지 않았어요.</string>
     <string name="secretsRecoveryOldWindow">Infinitary 창이 이전 버전이라 이 파일 선택 창을 열 수 없어요. Infinitary를 종료하고 다시 연 다음 다시 시도하세요. 아무것도 바뀌지 않았어요.</string>
+    <string name="secretsRestartThere">%1$s에서 비밀 정보 저장소의 잠금을 해제하세요. 여기에서 비밀번호를 받는 건 GNOME Keyring뿐이에요. KWallet과 KeePassXC는 받지 않아요.</string>
+    <string name="secretsRestartTitle">%1$s에서 비밀 정보가 잠겼어요</string>
+    <string name="secretsRestartWaiting">잠금을 해제할 때까지 선원들은 저장한 비밀 정보, 연동에서 로그인한 계정, Google 및 MCP 키를 사용할 수 없어요.</string>
     <string name="secretsRowsAllow">허용</string>
     <string name="secretsRowsAlways">선택한 실행에 나오는 모든 비밀 정보를 “항상 허용”으로 설정해요. 어떤 프로그램이든, 어느 작업이든, 내 어느 컴퓨터든, 설정에서 끌 때까지</string>
     <string name="secretsRowsAskedBy">작업: %1$s</string>

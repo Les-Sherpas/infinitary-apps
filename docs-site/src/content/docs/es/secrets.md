@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "34b1b1e1e37d4603"
   "#when-secrets-cannot-open":
-    "025f8851bf317a6a"
+    "6462e26baa188b8e"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -273,6 +273,12 @@ Para configurar un dispositivo que aprueba, usa una Mac, una PC con Windows o un
 **Actividad** nombra luego la computadora que lo confirmó.
 
 ## Cuando Secretos no puede abrirse {#when-secrets-cannot-open}
+
+Si Secretos sigue bloqueado cuando tu primer oficial se inicia en Linux, aparece una tarjeta en cada ventana.
+Hasta que lo desbloquees, la tripulación no puede usar los secretos guardados, los inicios de sesión de Integraciones ni las claves de Google y MCP.
+Con GNOME Keyring, escribe la contraseña del llavero en la tarjeta, incluso desde otra computadora.
+Con KWallet o KeePassXC, desbloquea el almacén en la propia computadora con Linux.
+La tarjeta desaparece de todas las ventanas en cuanto se abre Secretos.
 
 Si el almacén de secretos de tu computadora está bloqueado, Secretos muestra **Almacenamiento bloqueado**, con **Desbloquear o volver a revisar**.
 Las peticiones siguen esperando hasta que se abra.

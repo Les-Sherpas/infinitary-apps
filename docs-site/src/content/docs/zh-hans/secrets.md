@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "34b1b1e1e37d4603"
   "#when-secrets-cannot-open":
-    "025f8851bf317a6a"
+    "6462e26baa188b8e"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -273,6 +273,12 @@ Infinitary 使用它们时不会询问，因为登录或添加带密钥的服务
 之后，**动态**会写明确认的电脑。
 
 ## 当机密无法打开时 {#when-secrets-cannot-open}
+
+如果大副在 Linux 上启动后机密仍然锁着，每个窗口都会显示一张卡片。
+解锁前，船员无法使用已保存的机密、在“集成”中登录的账号以及 Google 和 MCP 密钥。
+如果使用 GNOME Keyring，你可以在卡片上输入密钥环密码，即使在另一台电脑上也可以。
+如果使用 KWallet 或 KeePassXC，请在那台 Linux 电脑上解锁存储。
+机密一打开，所有窗口中的卡片就会消失。
 
 如果电脑的机密存储已锁定，机密会显示**存储已锁定**，并提供**解锁或重新检查**。
 请求会一直等待，直到它打开。

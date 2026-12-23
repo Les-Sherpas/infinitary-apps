@@ -155,6 +155,12 @@ Your first mate's saved work stays on that computer.
 
 ## When something goes wrong
 
+If Secrets is still locked when your first mate starts on Linux, a card appears in every window.
+Until you unlock it, the crew can’t use saved secrets, sign-ins from Integrations, or Google and MCP keys.
+With GNOME Keyring, enter the keyring password on the card, even from another computer.
+With KWallet or KeePassXC, unlock the store on the Linux computer itself.
+The card disappears from every window as soon as Secrets opens.
+
 - **`infinitary link` says "Infinitary is not running here, as this user."**
   Start it as in step 2, as the same account, then make the link again.
 - **It says "Infinitary here controls your first mate on another computer."**
