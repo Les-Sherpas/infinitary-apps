@@ -321,6 +321,8 @@ The critique is a review child of the planner, `kind_source: host:plan-critique`
 Its brief carries the captain's words, the plan card handed over whole as a file on whichever computer the critique runs, the card's thread, the words sent with the press, the planner's report and the planner's task, whose record names its evidence folder, and never the planner's session.
 A critique started with `review_of` also serves the user words that spawn carried, when they are not the plan's own, under a line of their own after the plan's goal (`critiqueFacts`, `src/core/orchestrator/planCritiqueFacts.ts`); no press sent them, so the reviewer question, the critique's run and the planner's notice never read them as the press's words.
 `review_of` naming a planning task starts the same critique instead of refusing a task with no commits, and is refused when no ready plan card is up.
+The constraints and delivery note that spawn passed reach the critic as lines of their own after the plan's goal, each constraint in the words a builder's brief gives it (`constraintText`, `src/core/orchestrator/briefLines.ts`), since the critique's own goal replaces the spawn's.
+The critique's record keeps them beside its own read-only constraint, which a bare read-only repeats and so adds nothing to; an operation constraint is refused, since a critique makes no effect.
 Its model is the reviewer question's (`reviewerChoice.ts`), which reads how it started and the words sent with the press, then the usual review route, which prefers another provider than the planner's (R9); a premium model only when the captain names one.
 The critique and its findings never wait on allowance: with no model to take it, nothing starts and the card's line says so.
 
