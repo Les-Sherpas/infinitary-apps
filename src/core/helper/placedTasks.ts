@@ -527,8 +527,8 @@ export class PlacedTasks {
    * begins answers none of its fixed-id orders, such as `close:<task>`,
    * from an ended stay's answers after a restart.
    */
-  forgetOrders(task: string): void {
-    rmSync(join(this.folders(task).root, "orders.jsonl"), { force: true });
+  forgetOrders(task: string): Promise<void> {
+    return rm(join(this.folders(task).root, "orders.jsonl"), { force: true });
   }
 
   private log(task: string, name: "outbox.jsonl" | "orders.jsonl"): AppendLog {

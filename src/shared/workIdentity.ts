@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { staySchema } from "./workStay";
+import { staySchema } from "./workStay.ts";
 
 /** Task identifiers accepted by a computer that runs work. */
 export const placedTaskIdSchema = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);

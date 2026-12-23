@@ -1813,7 +1813,7 @@ A task with no number, as one a record import brought, reads as before stays wer
   A move's rehearsal names the stay the landing begins, so a conversation an earlier stay closed there passes it, as the move itself begins that stay over it.
 - **The computer keeps it.**
   The computer keeps the stay in the task's `state.json` and names it on every work request, batch of events and roster row about the task (`SessionHost.call`, `SessionHostOutbox.pump`, `roster`).
-  It judges each order's stay in one place, `SessionHost.heldStay`: an earlier stay's order is refused, typed (`StaleStay`), before anything is done; a later stay first ends what it holds of the one before, which is that stay's to clear, never a reason to refuse the new one: its conversation, commands, jobs and stops close as a close that keeps the task's keeps does, its unsent events and the orders it applied go, from disk too, and the new stay counts its turns and events from the start.
+  It judges each order's stay in one place, `heldStay` (`src/core/helper/sessionHostStay.ts`): an earlier stay's order is refused, typed (`StaleStay`), before anything is done; a later stay first ends what it holds of the one before, which is that stay's to clear, never a reason to refuse the new one: its conversation, commands, jobs and stops close as a close that keeps the task's keeps does, its unsent events and the orders it applied go, from disk too, and the new stay counts its turns and events from the start.
   The working copy stays for the move's seed, and the heavy-run line lets go of the places it kept for the ended stay (`LoadLine.beganStay`).
   A task this computer held before stays were numbered takes the first stay named to it as its own.
 - **The home judges what it hears.**

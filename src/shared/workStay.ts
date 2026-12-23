@@ -28,6 +28,9 @@ export type StayVerdict =
   | { kind: "earlier"; stay: number; current: number }
   | { kind: "later"; stay: number; current: number };
 
+/** A verdict on a stay this side does not hold, which it refuses or drops. */
+export type StaleVerdict = Extract<StayVerdict, { kind: "earlier" | "later" }>;
+
 /**
  * Judges a stay `named` to a side that holds `held` (0 when it holds none).
  * A home holds 0 for a task before its first start or from a record from
@@ -45,7 +48,7 @@ export function judgeStay(held: number, named: number | undefined): StayVerdict 
  * crewmate whose tool asked and logged: what was refused and what passes.
  */
 // i18n-exempt: a refusal a crewmate's command reads and the log keeps, in English
-export function staleStayWords(task: string, verdict: StayVerdict & { current: number }): string {
+export function staleStayWords(task: string, verdict: StaleVerdict): string {
   return verdict.kind === "earlier"
     ? `Refused: this is stay ${verdict.stay} of task ${task}, which ended; the task is in stay ${verdict.current} now. Nothing was done. Only stay ${verdict.current}'s conversation and orders reach it.`
     : `Refused: stay ${verdict.stay} of task ${task} was never begun; the task is in stay ${verdict.current}. Nothing was done. Only stay ${verdict.current}'s conversation and orders reach it.`;
@@ -55,7 +58,7 @@ export function staleStayWords(task: string, verdict: StayVerdict & { current: n
 export class StaleStay extends Error {
   constructor(
     readonly task: string,
-    readonly verdict: StayVerdict & { current: number },
+    readonly verdict: StaleVerdict,
   ) {
     super(staleStayWords(task, verdict));
     this.name = "StaleStay";

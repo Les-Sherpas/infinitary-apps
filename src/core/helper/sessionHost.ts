@@ -26,7 +26,6 @@ import {
   placedSecretTakeAnswerSchema,
   placedSecretUseAnswerSchema,
 } from "@shared/workSecrets";
-import { judgeStay, StaleStay } from "@shared/workStay";
 import { WORK_RELEASE_ORDER, WORK_SAVE_ORDER } from "@shared/workUpdate";
 import { ANTIGRAVITY_ON_COMPUTERS, checkAntigravitySave } from "../antigravity/placedContract";
 import { isBridgedAppTool } from "../axi/appToolRegistry";
@@ -96,6 +95,7 @@ import { keepOrdered } from "./personalCopy";
 import { SecretUsesThere } from "./secretUses";
 import type { SessionHostOptions } from "./sessionHostOptions";
 import { messageOf, type OutboxTask, SessionHostOutbox } from "./sessionHostOutbox";
+import { heldStay, type StayHost, stayOf } from "./sessionHostStay";
 import { recordName, rewriteSessionRecords } from "./sessionRecordFiles";
 import { refuseSessionOpen, refuseSessionPrompt } from "./sessionRefusals";
 import {
@@ -269,6 +269,7 @@ export class SessionHost {
   /** What a working copy's order asks of this host (`workingCopyOrder`). */
   private readonly copyHost: WorkingCopyHost<Held>;
   private readonly outbox: SessionHostOutbox;
+  private readonly stayHost: StayHost<Held>;
   private readonly stopHearingOutboxes: () => void;
   /** Every job's end this computer's tasks wait on, and each open Claude client's background tasks. */
   private readonly jobEnds: JobEnds;
@@ -285,6 +286,7 @@ export class SessionHost {
       updateHolding: () => this.updates.holding,
       homeTakesAntigravity: () => this.homeTakesAntigravity(),
     });
+    this.stayHost = { options, outbox: this.outbox, closeTask: (held) => this.closeTask(held) };
     this.stopHearingOutboxes = options.tasks.listenToOutboxes({
       synced: (task, through) => {
         const held = this.held.get(task);
@@ -499,7 +501,7 @@ export class SessionHost {
     }
     const [fields] = request as [{ task: string; orderId?: string; stay?: number }];
     if (typeof fields.task === "string" && fields.stay !== undefined)
-      await this.heldStay(this.hold(fields.task), fields.stay);
+      await heldStay(this.stayHost, this.hold(fields.task), fields.stay);
     if (channel === "inf:session:copy") {
       const [copy] = request as WorkOrderRequest<"inf:session:copy">;
       if (copy.refresh) await this.held.get(copy.task)?.session?.recordPath({ refresh: true });
@@ -530,67 +532,6 @@ export class SessionHost {
     });
     held.chain = run.catch(() => undefined);
     return run as Promise<WorkOrderResponse<C>>;
-  }
-
-  /**
-   * This computer's one judgment of the stay an order names (docs/helper.md,
-   * "A task's stay"): an earlier stay's order is refused, typed, before
-   * anything is done; a later stay ends what this computer holds of the
-   * one before, which is that stay's to clear, then begins; the current
-   * stay passes. A task held from before stays were numbered takes the
-   * named stay as its own, as it held it before.
-   */
-  private async heldStay(held: Held, named: number): Promise<void> {
-    const verdict = judgeStay(held.state.stay ?? 0, named);
-    if (verdict.kind === "earlier") throw new StaleStay(held.task, verdict);
-    if (verdict.kind === "current") return;
-    if (held.state.stay === undefined) {
-      held.state = { ...held.state, stay: named };
-      // Kept with the task's folder once there is one: an order before it,
-      // such as a move's seed, makes none.
-      if (this.options.tasks.has(held.task)) this.outbox.writeOut(held);
-      this.options.stayBegan?.(held.task, named);
-      return;
-    }
-    const begin = held.chain.then(() => this.beginStay(held, named));
-    held.chain = begin.catch(() => undefined);
-    await begin;
-  }
-
-  /**
-   * Ends what this computer holds of a task's stay before `stay`, as a close
-   * that keeps the task's keeps does, since the task goes on: its
-   * conversation, commands, jobs and stops. The ended stay's unsent events
-   * go, since its home takes none of them, and the new stay numbers its
-   * turns and events from the start, as on a computer that held nothing.
-   * The working copy stays: a move's seed owns it.
-   */
-  private async beginStay(held: Held, stay: number): Promise<void> {
-    if ((held.state.stay ?? 0) >= stay) return;
-    if (!held.state.closed) {
-      await this.closeTask(held);
-      await this.options
-        .leftovers?.(held.task, { keeps: "keep" })
-        .catch((error: unknown) =>
-          this.options.log?.(
-            `could not stop what ${held.task}'s ended stay left running: ${messageOf(error)}`,
-          ),
-        );
-    }
-    this.outbox.letGoOfEvents(held);
-    held.orders.clear();
-    this.options.tasks.forgetOrders(held.task);
-    held.account = undefined;
-    held.refused = false;
-    held.state = { turn: 0, seq: 0, kept: 0, closed: false, stay };
-    held.synced = 0;
-    held.through = 0;
-    this.outbox.writeOut(held);
-    await this.options.tasks.outboxWritten(held.task);
-    this.options.stayBegan?.(held.task, stay);
-    this.options.log?.(
-      `${held.task} began stay ${stay} here; what its earlier stay held here ended`,
-    );
   }
 
   /**
@@ -1848,13 +1789,4 @@ export class SessionHost {
       error: "Work stopped before the turn finished.",
     });
   }
-}
-
-/**
- * The stay a task's conversation here belongs to, named on everything this
- * computer sends about it (docs/helper.md, "A task's stay"); nothing for a
- * task it holds no number of.
- */
-export function stayOf(held: { state: { stay?: number } }): { stay?: number } {
-  return held.state.stay === undefined ? {} : { stay: held.state.stay };
 }

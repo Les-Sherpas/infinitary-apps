@@ -1,4 +1,3 @@
-import { existsSync, renameSync, rmSync } from "node:fs";
 import type { ServedRunbook } from "@shared/runbooks";
 import type { PlacedRosterTask, PlacedSpec } from "@shared/work";
 import { type AppPaths, crewmatePlacedDir, crewmateSessionsDir } from "../paths";
@@ -229,26 +228,18 @@ export function ledgerOfStay(
   const ledger = new PlacedLedger(dir);
   if (stay === 0 || ledger.stay() === stay) return ledger;
   const ended = ledger.stay();
-  try {
-    if (existsSync(dir)) {
-      renameSync(dir, `${dir}-before-${home.now()}`);
-      log(`${task}'s place here was its stay ${ended}'s; set aside for stay ${stay}`);
-    }
-  } catch (caught) {
-    log(
-      `could not set aside ${task}'s place of its stay ${ended}; emptying it: ${errorText(caught)}`,
-    );
-    try {
-      rmSync(dir, { recursive: true, force: true });
-    } catch (again) {
-      log(`could not empty ${task}'s place of its stay ${ended}: ${errorText(again)}`);
-    }
-  }
+  const gone = ledger.leave(`${dir}-before-${home.now()}`, (problem) =>
+    // i18n-exempt: a log line, never shown to a person
+    log(`could not set aside ${task}'s place of its stay ${ended}: ${errorText(problem)}`),
+  );
+  if (!gone) return ledger;
+  // i18n-exempt: a log line, never shown to a person
+  log(`${task}'s place here was its stay ${ended}'s; set aside for stay ${stay}`);
   const fresh = new PlacedLedger(dir);
-  if (existsSync(dir)) return fresh;
   try {
     fresh.keepStay(stay);
   } catch (caught) {
+    // i18n-exempt: a log line, never shown to a person
     log(`could not mark ${task}'s place as its stay ${stay}'s: ${errorText(caught)}`);
   }
   return fresh;

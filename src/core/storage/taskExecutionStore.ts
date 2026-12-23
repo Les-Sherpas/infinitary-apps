@@ -196,6 +196,7 @@ export class TaskExecutionStore {
     if (!this.exists() || taskIds.length === 0) return stays;
     const rows = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       "SELECT task_id, stay, stay_on FROM task_execution WHERE task_id IN (SELECT value FROM json_each(?))",
     ).all(JSON.stringify(taskIds)) as {
       task_id: string;
@@ -290,11 +291,13 @@ export class TaskExecutionStore {
    * stay for good.
    */
   advanceStay(taskId: string, on: string | null): number {
+    // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "INSERT INTO task_execution (task_id) VALUES (?) ON CONFLICT DO NOTHING").run(
       taskId,
     );
     prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       "UPDATE task_execution SET stay = COALESCE(stay, 0) + 1, stay_on = ? WHERE task_id = ?",
     ).run(on, taskId);
     return this.get(taskId).stay;
