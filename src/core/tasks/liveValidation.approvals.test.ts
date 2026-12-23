@@ -6,7 +6,7 @@ import {
   type ValidationScenario,
 } from "@shared/liveValidation";
 import { describe, expect, it } from "vitest";
-import { ctx, head, later, review } from "../../../tests/helpers/keyboardCloseValidation";
+import { ctx, head, later, review, scenario } from "../../../tests/helpers/keyboardCloseValidation";
 import { decideValidation, recordValidation, retiredCheckAsks } from "./liveValidation";
 
 // INF-1824's accepted plan, built from the three records that drew it: one
