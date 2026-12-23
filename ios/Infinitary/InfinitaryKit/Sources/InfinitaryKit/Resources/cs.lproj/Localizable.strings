@@ -826,6 +826,10 @@
 "cardEndedLineCrewmateReason" = "Člen posádky tuto kartu ukončil: %1$@. Nic na ní na vás nečeká.";
 "cardEndedLineFirstmate" = "Váš první důstojník tuto kartu ukončil. Nic na ní na vás nečeká.";
 "cardEndedLineFirstmateReason" = "Váš první důstojník tuto kartu ukončil: %1$@. Nic na ní na vás nečeká.";
+"cardEndedPutOffCloseLine" = "Odloženo vaší odpovědí do uzavření úkolu %1$@. Pak se vrátí.";
+"cardEndedPutOffEventLine" = "Odloženo vaší odpovědí do události ze služby %1$@. Pak se vrátí.";
+"cardEndedPutOffTimeLine" = "Odloženo vaší odpovědí do %1$@. Pak se vrátí.";
+"cardEndedPutOffWordLine" = "Odloženo vaší odpovědí, dokud neřeknete. Váš první důstojník ji vrátí, až o to požádáte.";
 "cardEndedSettledLine" = "Vyřešeno vaší odpovědí: %1$@. Nic na této kartě na vás nečeká.";
 "cardFileInChange" = "ve změně";
 "cardFileInFolder" = "uloženo ve složce %1$@";
@@ -3296,6 +3300,7 @@
 "pastEndingDuplicate" = "Zavřeno jako duplicita";
 "pastEndingFirstmateChose" = "Volba vašeho prvního důstojníka: %1$@";
 "pastEndingHostWithdrawal" = "Odebráno aplikací";
+"pastEndingPutOffByReply" = "Odloženo vaší odpovědí";
 "pastEndingSettledByReply" = "Vyřešeno vaší odpovědí";
 "pastEndingTaskRetired" = "Odebráno po skončení úkolu";
 "pastEndingUnknown" = "Zavřeno";
