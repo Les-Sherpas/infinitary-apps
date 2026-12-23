@@ -38,7 +38,7 @@ const ROUTES: Record<HeavyCheck, { name: string; route: string }> = {
   },
   phone: {
     name: "The phone check",
-    route: `start phone.yml on your branch: ${DISPATCHES}/phone.yml/dispatches with {"ref":"<branch>","inputs":{"affected":"true"}}. Every part on a branch also needs task and reason inputs (INF-2576). A pull request does not run it (INF-2139).`,
+    route: `start phone.yml on your branch: ${DISPATCHES}/phone.yml/dispatches with {"ref":"<branch>","inputs":{"affected":"true"}}. Every part on a branch also needs task and reason inputs (INF-2576). On a tmp/ diagnostic branch, name parts and device, or give task and reason for a sweep. A pull request does not run it (INF-2139).`,
   },
   "replay-gate": {
     name: "The replay gate",
