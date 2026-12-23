@@ -145,10 +145,11 @@ export function refusalLines(check: Check, refusal: Refusal, repository: string)
 const DEADLINE_MS = 20_000;
 const MAX_FAILED_READS = 5;
 
-/** What the guard step reads of its run: GitHub's own variables and the step's env (phone.yml, android.yml). */
-export type GuardEnv = Partial<
-  Record<"BRANCH" | "GITHUB_REF" | "GITHUB_SHA" | "GITHUB_RUN_ID" | "SELECTION" | "LEAVE_OUT", string>
->;
+/**
+ * What the guard step reads of its run: GitHub's `GITHUB_REF`, `GITHUB_SHA` and `GITHUB_RUN_ID`, and the step's
+ * `BRANCH`, `SELECTION` and `LEAVE_OUT` (phone.yml, android.yml).
+ */
+export type GuardEnv = Readonly<Record<string, string | undefined>>;
 
 /**
  * The guard as the step runs it, `read` answering a GitHub API path under the repository: the same-head rule on every
