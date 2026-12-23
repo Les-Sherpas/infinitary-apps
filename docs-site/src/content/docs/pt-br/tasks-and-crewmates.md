@@ -7,7 +7,7 @@ source:
   "#the-mark-beside-each-task":
     "ebf508fa38b04a21"
   "#the-task-board":
-    "3e251e34b174a872"
+    "8d187a769b63fdf8"
   "#a-tasks-card":
     "4364e2928c2d27d5"
   "#a-task-split-into-parts":
@@ -119,6 +119,8 @@ O quadro mostra Aguardando você no alto e depois três colunas: Backlog, Na fil
 <img class="picture-light" src="/pictures/task-board-light.webp" alt="O quadro de tarefas: uma fileira com as etiquetas do projeto, uma tarefa aguardando você no alto e depois as colunas Backlog, Na fila e Trabalhando." width="876" height="493" />
 
 As visualizações dele também listam o backlog inteiro, Concluídas · 7 d e o trabalho abandonado nesta semana.
+**Seus pedidos** lista cada mensagem sua que iniciou trabalho no quadro, a mais recente primeiro, com as tarefas que ela iniciou.
+Uma tarefa mesclada diz se o seu app já a tem, e as tarefas concluídas ficam recolhidas em uma linha que você pode abrir.
 Digite uma chave ou um título em **Buscar uma tarefa** para filtrar todas as faixas, inclusive trabalhos concluídos mais antigos.
 Quando seu projeto tem etiquetas, o quadro mostra uma fileira com elas, e pressionar uma delas deixa no quadro só as tarefas que a levam; veja [Etiquetas](#tags).
 
