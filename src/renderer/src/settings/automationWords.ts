@@ -68,8 +68,9 @@ export function automationCostWords(
   if (spec.kind === "daily") {
     return m.settingsAutomationCostDay({ count: automationTimes(spec).length });
   }
-  const perDay = Math.round((24 * 60) / spec.minutes);
-  if (perDay >= 1) return m.settingsAutomationCostDay({ count: perDay });
+  if (spec.minutes <= 24 * 60) {
+    return m.settingsAutomationCostDay({ count: Math.round((24 * 60) / spec.minutes) });
+  }
   const perWeek = Math.round((7 * 24 * 60) / spec.minutes);
   return perWeek >= 1 ? m.settingsAutomationCostWeek({ count: perWeek }) : null;
 }
