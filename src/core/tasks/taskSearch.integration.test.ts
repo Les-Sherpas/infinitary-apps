@@ -131,7 +131,8 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
         "export-format",
         "<p>Which file format should the export use?</p><fieldset><legend>Format</legend><label><input type=radio name=format value=lines>One JSON object per line</label></fieldset>",
       );
-      const typed = "columnar parquet files";
+      // No word of these is in the task's title or goal.
+      const typed = "columnar parquet";
       expect((await w.tool.run({ text: typed })).text).toBe("No tasks match.");
 
       const answers: CardAnswer[] = [
@@ -148,7 +149,7 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
       const rows = rowsOf((await w.tool.run({ text: typed })).text);
       expect(rows.map((row) => row.key)).toEqual([task.key]);
       expect(rows[0]?.match?.in).toBe("card answer");
-      expect(rows[0]?.match?.ref).toBe("export-format");
+      expect(rows[0]?.match?.ref).toBe(card.id);
       expect(rows[0]?.match?.snippet).toContain("columnar Parquet files");
     } finally {
       w.db.close();
@@ -271,7 +272,7 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
             const served = withoutReaderMarks(
               JSON.stringify([byKey, w.timeline.sources(record.id)]),
             ).replace(/\s+/g, " ");
-            for (const piece of withoutReaderMarks(snippet).split("…")) {
+            for (const piece of withoutReaderMarks(snippet).split(/…|\n/)) {
               const words = piece.trim().replace(/\s+/g, " ");
               if (words)
                 expect(served, `${row.key}: ${words}`).toContain(

@@ -65,7 +65,10 @@ function sentence(rng: () => number, length = 3 + Math.floor(rng() * 8)): string
 
 function world(options: { sameMoment?: boolean } = {}) {
   const db = freshDatabase();
-  let at = Date.parse("2026-12-01T16:00:00.000Z");
+  // CardStore stamps a choice with the real clock and a closing offer is the
+  // one chosen at or after it (closingAction), so this clock starts at the
+  // real time and runs ahead of it.
+  let at = Date.now();
   const now = () => {
     if (!options.sameMoment) at += 1_000;
     return at;
@@ -198,7 +201,7 @@ function write(w: World, rng: () => number, ids: string[]): void {
       .listOpen()
       .find((open) => open.taskId === id && !w.replyWaiting.has(open.id) && rng() < 0.5);
     const cardId = revised ? revised.id.slice(`card-${id}-`.length) : `question-${w.serial()}`;
-    if (revised) w.reached.revisions++;
+    const bodyBefore = revised ? w.cardStore.get(revised.id)?.body : undefined;
     w.cards.emitCrewmateCard(
       id,
       {
@@ -213,8 +216,10 @@ function write(w: World, rng: () => number, ids: string[]): void {
       "Card",
       "GPT-6 Sol",
     );
-    const raised = w.cardStore.listOpen().find((open) => open.id === `card-${id}-${cardId}`);
-    if (raised && !w.firstOffers.has(raised.id)) w.firstOffers.set(raised.id, raised as Card);
+    // The service's own card carries the offer it was raised with; the saved row does not.
+    const raised = w.cards.snapshot().find((open) => open.id === `card-${id}-${cardId}`);
+    if (revised && w.cardStore.get(revised.id)?.body !== bodyBefore) w.reached.revisions++;
+    if (raised && !w.firstOffers.has(raised.id)) w.firstOffers.set(raised.id, raised);
   } else if (choice < 0.56) {
     const open = w.cardStore.listOpen().filter((card) => card.taskId === id);
     const card = open[0];
@@ -277,13 +282,15 @@ describe("the record's word index (INF-8383 part 1)", () => {
     for (let round = 0; round < 15; round++) {
       const w = world();
       const ids: string[] = [];
+      // A purge empties the index too; only the empties beyond the purges are refills.
       const empty = vi.spyOn(w.index, "empty");
+      const purge = vi.spyOn(w.tasks.archive, "purge");
       for (let step = 0; step < 60; step++) {
         write(w, rng, ids);
         if (rng() < 0.3) w.index.step();
       }
       w.index.catchUpAll();
-      refills += empty.mock.calls.length;
+      refills += empty.mock.calls.length - purge.mock.calls.length;
       const [rows = 0] = rankTotals(w.db);
       const { held } = w.db.prepare("SELECT COUNT(*) AS held FROM task_search_parts").get() as {
         held: number;

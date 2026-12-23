@@ -128,14 +128,19 @@ export function wordTier<T>(read: () => T, fallback: T): T {
   }
 }
 
-/** Whitespace as one space, and a cut longer than the snippet's room ended short. */
+/**
+ * Runs of spaces as one space and line breaks kept, so the words of two
+ * lines, such as two answers, never read as one; a cut longer than the
+ * snippet's room ended short.
+ */
 function snippetAround(words: string, at: number): string {
   const start = Math.max(0, at - SNIPPET_LEAD);
   const lead = start > 0 ? words.slice(start).replace(/^\S*\s+/, "") : words;
   const room = TASK_MATCH_SNIPPET_CHARS - (start > 0 ? 1 : 0);
   const flat = lead
     .slice(0, room * 4)
-    .replace(/\s+/g, " ")
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/ ?\n\s*/g, "\n")
     .trim();
   const body =
     flat.length > room
