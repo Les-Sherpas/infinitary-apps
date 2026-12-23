@@ -4,6 +4,7 @@ import type { FmEvent } from "@shared/events";
 import type { CallEnd, CallLive, CallMoved, CallOutput, CallStarted } from "@shared/liveVoice";
 import { isVoiceCardAct, isVoiceMove, type VoiceCardAct, type VoiceMove } from "@shared/voiceMoves";
 import { asTheVoice } from "../askedFromTheCommand";
+import { contractChange, listsChange } from "../connection/contractChanges";
 import {
   CALL_SETUP,
   CARD_ACT_REFUSALS,
@@ -71,6 +72,21 @@ export type CallListener = {
   /** It is a phone, whose own tap leaves some buttons to the computer, so its voice leaves them there too. */
   phone?: boolean;
 };
+
+const CALL_VOICE_MOVES = contractChange("call-voice-moves");
+const CALL_VOICE_CARD_IDS = contractChange("call-voice-card-ids");
+const CALL_VOICE_HELD_PRESSES = contractChange("call-voice-held-presses");
+
+/** What a window's connection marks say its call runs, from the changes it lists. */
+export function callListenerMarks(
+  changes: readonly string[] | null | undefined,
+): Pick<CallListener, "moves" | "ids" | "held"> {
+  return {
+    moves: listsChange(changes, CALL_VOICE_MOVES),
+    ids: listsChange(changes, CALL_VOICE_CARD_IDS),
+    held: listsChange(changes, CALL_VOICE_HELD_PRESSES),
+  };
+}
 
 /** What a call asks of the first mate. */
 export type CallFirstMate = {
@@ -371,13 +387,18 @@ export class Calls {
       this.disarm(call);
     const note = card
       ? acts
-        ? cardNoteOf(card, acts.draft(card.id), (actionId) => {
-            const action = card.actions.find((one) => one.id === actionId);
-            const hold = action
-              ? voiceHoldOf(action, acts.holds(card), undefined, call.listener.phone === true)
-              : undefined;
-            return hold === "yes" && !canArm(call) ? "click" : hold;
-          }, handle)
+        ? cardNoteOf(
+            card,
+            acts.draft(card.id),
+            (actionId) => {
+              const action = card.actions.find((one) => one.id === actionId);
+              const hold = action
+                ? voiceHoldOf(action, acts.holds(card), undefined, call.listener.phone === true)
+                : undefined;
+              return hold === "yes" && !canArm(call) ? "click" : hold;
+            },
+            handle,
+          )
         : cardNoteOf(card, undefined, undefined, handle)
       : undefined;
     if (!always && !listChanged && call.cardId === cardId && call.note === note?.text) return;
@@ -526,9 +547,7 @@ export class Calls {
     let goTo: { id: string; title: string } | undefined;
     if (move === "cards.go-to") {
       const said = (press.card ?? "").trim();
-      goTo = this.options.cards
-        ? goToCard(this.options.cards(), call.handles, said)
-        : undefined;
+      goTo = this.options.cards ? goToCard(this.options.cards(), call.handles, said) : undefined;
       if (!goTo) {
         session?.sendResult(
           press.id,
