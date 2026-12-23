@@ -327,7 +327,7 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
       await new Promise<void>((resolve, reject) => {
         cancel = scheduleTaskSearchIndex(index, {
           idleMs: 60_000,
-          step: () => w.reader.indexStep(),
+          reader: w.reader,
           log: (line) =>
             line.includes("took in every task") ? resolve() : reject(new Error(line)),
         });

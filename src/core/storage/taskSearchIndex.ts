@@ -572,24 +572,35 @@ function digest(taskId: string, words: string): string {
 /** How often an idle index looks for changes the record's writes queued. */
 export const TASK_SEARCH_IDLE_MS = 1_000;
 
+/** The record process's reader, as the scheduler steps the index through it. */
+type TaskSearchStepper = {
+  readonly available: boolean;
+  indexStep(): Promise<boolean>;
+};
+
 /**
- * Keep the index caught up one step at a time. `step` runs the step where
- * the index is written: the record process in the app (`RecordReader.indexStep`),
- * this process on a host without one. Each turn first asks `hasWork` here,
- * so an index with nothing to do never starts the record process, and an
- * idle index looks again every `idleMs`. Answers its cancel.
+ * Keep the index caught up one step at a time. Each step runs where the index
+ * is written: the record process through `reader` when it is available at
+ * the start (`RecordReader.indexStep`), this process on a host without one. The reader
+ * is required so that a caller cannot leave the writer on the main process by
+ * leaving it out. Each turn first asks `hasWork` here, so an index with
+ * nothing to do never starts the record process, and an idle index looks
+ * again every `idleMs`. Answers its cancel.
  */
 export function scheduleTaskSearchIndex(
   index: TaskSearchIndex,
   options: {
+    reader: TaskSearchStepper;
     idleMs?: number;
     log?: (line: string) => void;
     open?: () => boolean;
-    step?: () => Promise<boolean> | boolean;
-  } = {},
+  },
 ): () => void {
   const idleMs = options.idleMs ?? TASK_SEARCH_IDLE_MS;
-  const step = options.step ?? (() => index.step());
+  // Read once: a reader disposed later, as a home move disposes it, must not
+  // turn the later steps into writes on this process.
+  const inRecordProcess = options.reader.available;
+  const step = () => (inRecordProcess ? options.reader.indexStep() : index.step());
   let cancelled = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const fillStart = index.filled() ? undefined : performance.now();

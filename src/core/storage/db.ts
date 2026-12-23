@@ -236,8 +236,9 @@ export function openCheckedDatabase(
  * (docs/task-record.md, "Searching the record by its words"). A deferred
  * transaction that reads before it writes is refused at once, never made to
  * wait, when that connection holds the write lock or committed since the
- * read began, so every transaction on the record takes the lock first and
- * waits its turn. better-sqlite3 gives each form of a transaction the same
+ * read began, so every transaction on a connection this module opens checked
+ * takes the lock first and waits its turn. The record process's read-only
+ * connection is not opened here and keeps its reads deferred, since it never writes. better-sqlite3 gives each form of a transaction the same
  * forms, so `.immediate` stands in for the default whole.
  */
 function lockFirst(db: AppDatabase): void {

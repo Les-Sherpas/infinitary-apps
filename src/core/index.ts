@@ -380,9 +380,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       : scheduleTaskSearchIndex(searchIndex, {
           log: (line) => console.info(line),
           open: () => services.recordDatabase.open,
-          ...(services.recordReader.available
-            ? { step: () => services.recordReader.indexStep() }
-            : {}),
+          reader: services.recordReader,
         });
   const stopCacheRest = giveCacheBackAtRest(services.recordDatabase, {
     repeat: restClock.every,
