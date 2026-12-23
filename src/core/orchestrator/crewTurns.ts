@@ -30,11 +30,12 @@ import { installText } from "../workspace/installText";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import { AccountRefusals } from "./accountRefusals";
 import type { CrewCore } from "./crewCore";
-import { handedDirections, servesDirections } from "./crewDirections";
+import { servesDirections } from "./crewDirections";
 import { isStandingNotice } from "./crewFacts";
 import { handedFold } from "./crewFolds";
 import { CONTEXT_CONTINUE_TEXT, CrewRenewals } from "./crewRenewals";
 import { inTaskWords, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
+import { handServedFacts } from "./crewServedFacts";
 import { CrewServing } from "./crewServing";
 import type { PersonalLiveDelegate } from "./crewSupervisorOptions";
 import { isSignInFailure } from "./crewTurnSignIn";
@@ -345,22 +346,16 @@ export class CrewTurns {
       }
       // Held once the session reads this input (`heardDirections`).
       const conversation = task.session?.sessionId;
-      if (directions && conversation)
-        task.directions = handedDirections(conversation, directions, served);
-      if (computers && conversation)
-        task.heldComputers = handedDirections(conversation, computers, served);
-      if (timeZone && conversation)
-        task.heldTimeZone = handedDirections(conversation, timeZone, served);
-      if (assignment && conversation)
-        task.heldAssignment = handedDirections(conversation, assignment, served);
-      // The brief or assignment this turn serves becomes what the conversation read, once it reads it.
-      if (current?.read && conversation && (assignment || !current.text))
-        task.heldReview = {
-          ...handedDirections(conversation, assignment ?? "", served),
-          review: current.read,
-        };
-      if (pending && conversation)
-        task.heldPending = handedDirections(conversation, pending, served);
+      if (conversation)
+        handServedFacts(
+          task,
+          conversation,
+          served,
+          { directions, computers, timeZone, assignment, pending },
+          current?.read
+            ? { read: current.read, serves: Boolean(assignment || !current.text) }
+            : undefined,
+        );
       if (fold && task.fold) task.fold = handedFold(task.fold, served);
       task.turnedIn = conversation;
       // Kept guidance is noted delivered once the session took it. A session on another computer

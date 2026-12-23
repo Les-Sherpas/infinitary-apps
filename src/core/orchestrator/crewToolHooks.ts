@@ -63,9 +63,9 @@ import { withCommitName } from "../workspace/commitName";
 import { cardMutationText } from "./cardMutationText";
 import { declareRunCheck } from "./checkRepair";
 import type { CrewCore } from "./crewCore";
-import { heardDirections } from "./crewDirections";
 import { CrewmatePrograms } from "./crewmatePrograms";
 import type { TaskRuntime } from "./crewRuntime";
+import { hearServedFacts } from "./crewServedFacts";
 import type { CrewmateSpec } from "./crewSession";
 import type { PersonalLiveDelegate } from "./crewSupervisorOptions";
 import { readerReport, readerReportRefusal } from "./readerData";
@@ -645,12 +645,7 @@ export class CrewToolHooks {
         }
         this.core.steer.readInput(task, event);
         // The directions it read stay held until a fold (INF-2599).
-        task.directions = heardDirections(task.directions, event);
-        task.heldAssignment = heardDirections(task.heldAssignment, event);
-        task.heldReview = heardDirections(task.heldReview, event);
-        task.heldPending = heardDirections(task.heldPending, event);
-        task.heldComputers = heardDirections(task.heldComputers, event);
-        task.heldTimeZone = heardDirections(task.heldTimeZone, event);
+        hearServedFacts(task, event);
         // A fold is told on the next input, until its session reads it.
         this.core.sessions.hearFold(task, event);
         if (event.type === "background_work_changed") {
