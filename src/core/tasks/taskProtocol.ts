@@ -189,8 +189,13 @@ export class TaskProtocol {
   private lastPushed: TaskBoard | undefined;
   /** Rows vanished since the last push was built: the next push is a snapshot. */
   private rebase = false;
-  /** A push's board built and waiting for its turn to be sent (`push`). */
-  private sending: { send: () => void; cancel: () => void } | undefined;
+  /**
+   * A push's board built and waiting for its turn to be sent (`push`); `sent`
+   * settles once it is sent or the protocol is disposed.
+   */
+  private sending:
+    | { send: () => void; cancel: () => void; sent: Promise<void>; settle: () => void }
+    | undefined;
   private disposed = false;
   /** Each live row's live facts as the last presentation pass read them (`factsKey`): a move counts the crew again. */
   private readonly postures = new Map<string, string>();
@@ -369,6 +374,7 @@ export class TaskProtocol {
     this.detach();
     this.stopWarming();
     this.sending?.cancel();
+    this.sending?.settle();
     this.sending = undefined;
     if (this.pushTimer) {
       clearTimeout(this.pushTimer);
@@ -414,8 +420,14 @@ export class TaskProtocol {
       waited = true;
     }
     // The last part's turn also brings in the rows written meanwhile and
-    // pushes the board; the answer, sent whole, takes a turn of its own.
-    if (waited) await new Promise<void>((resolve) => this.nextTurn(resolve));
+    // builds the push, which is sent on a turn after it (`push`). The answer,
+    // sent whole, takes a turn of its own once that push is out: asked for on
+    // the same turn as the send's, the two shared one, about 190 ms of the
+    // main thread on hosted Linux at a record the captain's size (INF-16804).
+    if (waited) {
+      await this.sending?.sent;
+      await new Promise<void>((resolve) => this.nextTurn(resolve));
+    }
     return this.board(read);
   }
 
@@ -759,19 +771,27 @@ export class TaskProtocol {
     // Rows that vanish after this build leave the next push whole as well.
     const whole = this.rebase;
     this.rebase = false;
+    let settle = () => {};
+    const sent = new Promise<void>((resolve) => {
+      settle = resolve;
+    });
     const send = () => {
       this.sending = undefined;
-      const base = this.lastPushed;
-      // What changed, at any size (`taskBoardDeltaSchema`); rows that vanished
-      // push the board whole again.
-      if (base && !whole) {
-        this.options.emit("inf:tasks:delta", diffTaskBoards(base, board));
-      } else {
-        this.options.emit("inf:tasks", board);
+      try {
+        const base = this.lastPushed;
+        // What changed, at any size (`taskBoardDeltaSchema`); rows that vanished
+        // push the board whole again.
+        if (base && !whole) {
+          this.options.emit("inf:tasks:delta", diffTaskBoards(base, board));
+        } else {
+          this.options.emit("inf:tasks", board);
+        }
+        this.lastPushed = board;
+      } finally {
+        settle();
       }
-      this.lastPushed = board;
     };
-    const sending = { send, cancel: () => {} };
+    const sending = { send, cancel: () => {}, sent, settle };
     this.sending = sending;
     sending.cancel = this.sendTurn(() => {
       if (this.sending !== sending) return;

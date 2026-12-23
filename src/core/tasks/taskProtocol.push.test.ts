@@ -695,6 +695,49 @@ describe("a board pushed from nothing", () => {
     f.db.close();
   });
 
+  // INF-16804: at the app's start the window's answer and the sending of the
+  // first push each waited for a turn of their own, got the same one, and on
+  // a record the captain's size held the main thread about 190 ms on hosted
+  // Linux.
+  it("answers a window's read on a turn after the push its last part built is sent", async () => {
+    const sends: (() => void)[] = [];
+    const f = turnByTurn({
+      boardPage: 2,
+      sendTurn: (run) => {
+        sends.push(run);
+        return () => {
+          const at = sends.indexOf(run);
+          if (at >= 0) sends.splice(at, 1);
+        };
+      },
+    });
+    for (const id of ["notes", "changes", "summary"])
+      f.tasks.create({ id, title: `Draft the ${id}`, prompt: "Draft it", repoId: "r1" });
+    let answer: TaskBoard | undefined;
+    const read = f.protocol.boardRead().then((board) => {
+      answer = board;
+    });
+    // The push the writes asked for comes due while the read waits.
+    await f.settle();
+    for (let turn = 0; turn < 50 && sends.length === 0; turn += 1) {
+      f.next();
+      await f.settle();
+    }
+    expect(sends).toHaveLength(1);
+    expect(f.turns).toEqual([]);
+    expect(answer).toBeUndefined();
+    sends.shift()?.();
+    await f.settle();
+    expect(f.boards()).toEqual([f.fresh()]);
+    expect(answer).toBeUndefined();
+    expect(f.turns).toHaveLength(1);
+    f.next();
+    await read;
+    expect(answer).toEqual(f.fresh());
+    f.protocol.dispose();
+    f.db.close();
+  });
+
   it("answers a read whose board the rows vanishing called off with the board built again", async () => {
     const f = turnByTurn({ boardPage: 2 });
     for (const id of ["notes", "changes", "summary"])
