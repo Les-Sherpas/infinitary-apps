@@ -173,6 +173,8 @@
   "cardBrowserUnansweredWorking": "Rien ne répond sur {site}, et l’équipier travaille en ce moment. La page s’affiche ici dès qu’il répond.",
   "cardBrowserWord": "Navigateur",
   "cardCaptainStepsLead": "Étapes que vous seul pouvez faire",
+  "cardCarefulConfirm": "Le propre relevé Infinitary de @{handle} indique que cette version a déjà réussi une revue minutieuse. La revoir minutieusement quand même ?",
+  "cardCarefulConfirmYes": "Revoir",
   "cardCarriedNotes": {
     "plural": "count",
     "one": "{count} note",
@@ -828,6 +830,9 @@
   "cardStandingStripNote": "Les écritures suivantes qu’elle couvre partent sans vous demander. Demandez à votre second de la retirer.",
   "cardStandingYes": "Oui, et de façon permanente",
   "cardTabStripLabel": "Carte de la tâche",
+  "cardTheirMergeRequest": "Demande de fusion de @{handle}",
+  "cardTheirPullRequest": "Demande de tirage de @{handle}",
+  "cardTheirRest": "@{handle} l'a ouverte sur {host} ; aucune de vos connexions là-bas.",
   "cardThreadAddFiles": "Ajouter des fichiers à cette réponse",
   "cardThreadCard": "carte",
   "cardThreadCardUpdated": "mise à jour",

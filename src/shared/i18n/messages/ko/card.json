@@ -159,6 +159,8 @@
   "cardBrowserUnansweredWorking": "{site}에서 응답이 없고, 선원은 지금 작업 중이에요. 응답하면 페이지가 여기에 표시돼요.",
   "cardBrowserWord": "브라우저",
   "cardCaptainStepsLead": "직접 해야 할 단계",
+  "cardCarefulConfirm": "@{handle}님의 Infinitary 기록에 따르면 이 버전은 이미 신중한 검토를 통과했어요. 그래도 다시 신중하게 검토할까요?",
+  "cardCarefulConfirmYes": "다시 검토",
   "cardCarriedNotes": {
     "plural": "count",
     "other": "메모 {count}개"
@@ -742,6 +744,9 @@
   "cardStandingStripNote": "이후 여기에 해당하는 쓰기는 묻지 않고 보내요. 되돌리려면 일등항해사에게 말하세요.",
   "cardStandingYes": "예, 앞으로도 허용",
   "cardTabStripLabel": "작업 카드",
+  "cardTheirMergeRequest": "@{handle}의 병합 요청",
+  "cardTheirPullRequest": "@{handle}의 끌어오기 요청",
+  "cardTheirRest": "@{handle}님이 {host}에서 열었어요. 그곳의 내 로그인으로 연 것이 아니에요.",
   "cardThreadAddFiles": "이 답장에 파일 추가",
   "cardThreadCard": "카드",
   "cardThreadCardUpdated": "업데이트됨",

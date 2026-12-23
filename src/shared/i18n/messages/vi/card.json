@@ -159,6 +159,8 @@
   "cardBrowserUnansweredWorking": "Không có phản hồi tại {site}, và thủy thủ của nó đang làm việc. Trang sẽ hiện tại đây khi có phản hồi.",
   "cardBrowserWord": "Trình duyệt",
   "cardCaptainStepsLead": "Các bước chỉ bạn mới làm được",
+  "cardCarefulConfirm": "Bản ghi Infinitary của chính @{handle} cho biết phiên bản này đã qua một đánh giá cẩn thận. Vẫn đánh giá cẩn thận lại chứ?",
+  "cardCarefulConfirmYes": "Đánh giá lại",
   "cardCarriedNotes": {
     "plural": "count",
     "other": "{count} ghi chú"
@@ -742,6 +744,9 @@
   "cardStandingStripNote": "Những thao tác ghi sau này thuộc phạm vi đó sẽ chạy mà không cần hỏi bạn. Hãy bảo thuyền phó nếu bạn muốn rút lại.",
   "cardStandingYes": "Có, và đặt làm chỉ dẫn cố định",
   "cardTabStripLabel": "Thẻ tác vụ",
+  "cardTheirMergeRequest": "Merge request của @{handle}",
+  "cardTheirPullRequest": "Pull request của @{handle}",
+  "cardTheirRest": "@{handle} đã mở trên {host}, không phải tài khoản đăng nhập nào của bạn ở đó.",
   "cardThreadAddFiles": "Thêm tệp vào phản hồi này",
   "cardThreadCard": "thẻ",
   "cardThreadCardUpdated": "đã cập nhật",

@@ -420,8 +420,22 @@ export function StackedCard({
   }, [discard, discardOffer]);
   const admin = active && !bare && isView(thisMac) && thisMac.adminSteps;
   const terminal = admin && terminalSource(card);
+  // Review carefully on someone else's pull request whose author's own
+  // Infinitary record already covers this version asks first (INF-16705),
+  // the same way Discard does: its press shows the question in the footer.
+  const [carefulOffer, askCareful] = useState<string | null>(null);
+  const confirmsCareful = (action: CardAction) =>
+    action.care === "reviewed" && card.theirs?.careful === true;
+  const careful = active && carefulOffer === offer ? card.actions.find(confirmsCareful) : undefined;
+  useLayoutEffect(() => {
+    if (!careful && carefulOffer !== null) askCareful(null);
+  }, [careful, carefulOffer]);
+  const confirming = discard ?? careful;
   // Beside the card's own field, never under an open thread's (`useFooterLift`).
-  const lift = useFooterLift(bodyElement, reply !== undefined && !choicesIn && !bare && !discard);
+  const lift = useFooterLift(
+    bodyElement,
+    reply !== undefined && !choicesIn && !bare && !confirming,
+  );
   // Every live note's one button sits where a decision's default does, on ⌘1
   // (INF-2794); a core from before it still sends only an answer's Done.
   const noteDone = !bare && card.actions.length === 0 ? card.noteDone : undefined;
@@ -573,6 +587,10 @@ export function StackedCard({
                   askDiscard(offer);
                   return;
                 }
+                if (confirmsCareful(action)) {
+                  askCareful(offer);
+                  return;
+                }
                 // What pressed it rides the click, read now (./pressInput).
                 const input = pressInputOf(event.nativeEvent, event.currentTarget);
                 void onAction(action.id, "chrome", undefined, collect, card, input);
@@ -706,11 +724,54 @@ export function StackedCard({
         </Button>
       </div>
     </>
+  ) : careful && card.theirs ? (
+    <>
+      <span
+        role="status"
+        data-card-careful-confirm=""
+        style={{
+          fontSize: "var(--text-sm)",
+          color: "var(--fg-2)",
+          marginInlineEnd: "auto",
+          alignSelf: "center",
+        }}
+      >
+        {m.cardCarefulConfirm({ handle: card.theirs.handle })}
+      </span>
+      <div style={FOOTER_GROUP_ROW}>
+        <Button key="cancel-careful" variant="secondary" autoFocus onClick={() => askCareful(null)}>
+          {m.recordDropCancel()}
+        </Button>
+        <Button
+          variant="primary"
+          disabled={Boolean(pending)}
+          off={offWords !== null || filesFirst}
+          note={offWords ?? (filesFirst ? pendingReplyWords : undefined)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") event.preventDefault();
+          }}
+          onClick={(event) => {
+            askCareful(null);
+            if (pressQueuedNote()) return;
+            void onAction(
+              careful.id,
+              "chrome",
+              undefined,
+              collect,
+              card,
+              pressInputOf(event.nativeEvent, event.currentTarget),
+            );
+          }}
+        >
+          {m.cardCarefulConfirmYes()}
+        </Button>
+      </div>
+    </>
   ) : undefined;
   const footer =
     card.actions.length > 0 || chat || noteDone || notesFirst ? (
       <>
-        {!discard && foot?.words && (
+        {!confirming && foot?.words && (
           <span
             {...{ [MERGE_CLOSES_MARK]: "" }}
             style={{
@@ -730,7 +791,7 @@ export function StackedCard({
             {queuedNotesWords(noteCount)}
           </span>
         )}
-        {!discard && !lift && queueNode}
+        {!confirming && !lift && queueNode}
         {filesFirst && (card.actions.length > 0 || noteDone) && (
           <span
             data-card-files-first=""
@@ -799,6 +860,7 @@ export function StackedCard({
         meta={firstmate && card.model ? { author: meta } : meta}
         reviewFinding={Boolean(card.reviewTaskId)}
         quick={card.quick}
+        theirs={card.theirs}
         place={card.place}
         model={cardModelWords(card)}
         revised={card.changes ? revisedLine(card.changes) : undefined}

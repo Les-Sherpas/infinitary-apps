@@ -304,6 +304,7 @@ export function startHomeCrew({
     fileRules: (repoId) => later.fileRules(repoId),
     ...(later.projectRunbooks ? { projectRunbooks: later.projectRunbooks } : {}),
     ...(later.projectPanels ? { projectPanels: later.projectPanels } : {}),
+    forgeAccounts: (host) => forgeSignIns.accounts(host),
     forgeAccountOf: (host, user) => {
       const key = forgeSignIns.keyOfUser(host, user);
       const login = forgeSignIns.loginOfUser(host, user);

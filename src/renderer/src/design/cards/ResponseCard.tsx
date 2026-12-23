@@ -53,6 +53,14 @@ export type ResponseCardProps = {
    * answer"). Never cut short and never a control.
    */
   quick?: boolean;
+  /**
+   * Someone else's pull request the card is about (docs/delivery-rigor.md,
+   * "Someone else's pull request"): a quiet outline chip after the Quick
+   * mark's place naming its author, a Tab stop whose rest words name the
+   * author and the host (design skill `components/cards/ResponseCard.prompt.md`,
+   * "Someone else's pull request"). Never cut short.
+   */
+  theirs?: { handle: string; host: string; request: "pull" | "merge" };
   /** A short author label keeps its place like a task key; a task title may truncate. */
   meta?: string | { author: string };
   /**
@@ -262,6 +270,7 @@ export function ResponseCard({
   taskKey,
   reviewFinding,
   quick,
+  theirs,
   meta: metadata,
   place,
   model,
@@ -378,6 +387,32 @@ export function ResponseCard({
                 {quick && (
                   <span data-card-quick="" style={{ display: "inline-flex", flexShrink: 0 }}>
                     <Badge tone="outline">{m.cardQuickAnswer()}</Badge>
+                  </span>
+                )}
+                {theirs && (
+                  <span
+                    data-card-theirs=""
+                    role="note"
+                    // A Tab stop, so the keyboard reaches the rest words too.
+                    // biome-ignore lint/a11y/noNoninteractiveTabindex: its rest words are the stop's content
+                    tabIndex={0}
+                    title={m.cardTheirRest({ handle: theirs.handle, host: theirs.host })}
+                    aria-label={`${
+                      theirs.request === "merge"
+                        ? m.cardTheirMergeRequest({ handle: theirs.handle })
+                        : m.cardTheirPullRequest({ handle: theirs.handle })
+                    }. ${m.cardTheirRest({ handle: theirs.handle, host: theirs.host })}`}
+                    style={{
+                      display: "inline-flex",
+                      flexShrink: 0,
+                      borderRadius: "var(--radius-s)",
+                    }}
+                  >
+                    <Badge tone="outline">
+                      {theirs.request === "merge"
+                        ? m.cardTheirMergeRequest({ handle: theirs.handle })
+                        : m.cardTheirPullRequest({ handle: theirs.handle })}
+                    </Badge>
                   </span>
                 )}
                 {headExtra}

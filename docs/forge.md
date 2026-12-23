@@ -1254,6 +1254,7 @@ Its `merge` effect says what follows the merge, `after: close` or `after: contin
 `check_change` with `pull` stores a review of that number in the task's project and returns its id.
 Any open pull request there may be named, whoever opened it: naming it makes it one of the task's changes (INF-2490, [changes](../primitives/changes.md)), never one of its own pull requests, so it never holds the task's close as done (docs/task-record.md, "One close as done").
 Preparing the review grants no approval and merges nothing.
+The review keeps who opened the pull request, by the host's permanent number and handle, and on github.com the author's own Infinitary Careful record from its description, so a merge card about someone else's pull request reads like one about the captain's own with one mark saying whose (`docs/delivery-rigor.md`, "Someone else's pull request").
 A contributor's fork is accepted on GitHub and GitLab, with its source repository and immutable host id retained in the review when supplied.
 Checks of a selected fork are read by pull request number and head, never by a same-named branch in the project.
 GitLab pipeline jobs are read from the pipeline's own project, including a fork's source project.

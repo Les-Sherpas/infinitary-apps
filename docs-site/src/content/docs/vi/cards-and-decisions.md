@@ -37,7 +37,7 @@ source:
   "#sharing-a-card":
     "763d878c61598082"
   "#merge-cards":
-    "ca9b40f4c0f82ef9"
+    "29f881713a9ff8a6"
   "#critique-a-plan":
     "077a735317ee534d"
   "#things-only-you-can-do":
@@ -315,6 +315,12 @@ Mỗi tệp có một hàng với **Lưu**, và không gì đến được máy 
 Khi lời của thẻ cần thêm chỗ, từ hai tệp trở lên được gấp lại thành một hàng nêu tên chúng, với **Hiện tất cả** và **Lưu tất cả**.
 Một tệp PDF, bản ghi, ảnh hoặc âm thanh còn có **Xem**, mở tệp trong trình xem riêng của ứng dụng phủ lên cửa sổ: lật trang hoặc phóng to PDF bằng các phím mũi tên và + hoặc -, phát bản ghi bằng phím Space, lưu từ đó, và nhấn Esc để đóng.
 Một tệp trong thay đổi lấy từ phiên bản đang được đề xuất, và hàng của nó cho biết khi tệp được tạo từ một phiên bản trước đó.
+
+**Pull request của người khác.**
+Thẻ gộp về một pull request do người khác mở cho biết nó của ai ở dòng trên cùng, chẳng hạn **Pull request của @octo-crew**.
+Mọi thứ khác hiện giống như với pull request của bạn.
+Nếu tác giả gửi nó qua lượt rà soát kỹ của Infinitary, dòng Rà soát hiện bản ghi của họ, mà ứng dụng đọc từ mô tả của pull request và không thể xác nhận; lượt rà soát của chính đội bạn luôn được ưu tiên.
+Nếu bản ghi đó đã bao phủ phiên bản đang đề xuất, **Rà soát kỹ** sẽ hỏi lại trước khi bắt đầu một lượt rà soát khác.
 
 **Các nút.**
 **Gộp pull request** gộp nó, **Rà soát kỹ** yêu cầu một lượt rà soát độc lập trước, và **Hủy bỏ** yêu cầu bạn xác nhận trước khi kết thúc tác vụ mà không gộp.

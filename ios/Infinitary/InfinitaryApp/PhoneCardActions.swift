@@ -62,6 +62,7 @@ extension PhoneCardPane {
     func choose(_ action: PhoneJSON) {
         guard host.cardReady else { return }
         if action["confirmDiscard"].flag { discardOffer = PhoneSwipeCardVersion(card); return }
+        if PhoneTheirs.carefulQuestion(card.value, action: action) != nil { carefulOffer = PhoneSwipeCardVersion(card); return }
         sendChoice(action)
     }
 
@@ -293,7 +294,7 @@ extension PhoneCardPane {
         deckBridge.readState = {
             PhoneSwipeCardState(
                 canChange: session.canChange,
-                changing: host.changing || discardOffer != nil,
+                changing: host.changing || discardOffer != nil || carefulOffer != nil,
                 revealed: host.cardReady,
                 showsBack: showsBack,
                 requiredUnanswered: unanswered,

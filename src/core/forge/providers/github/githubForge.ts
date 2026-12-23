@@ -3,6 +3,7 @@ import { CONTRIBUTION_MERGE_REFUSAL } from "@shared/contributions";
 import { settingFrom } from "@shared/envSettings";
 import { branchComparePage, forgePlace, GITHUB_COM, isGitHubEnterpriseCloud } from "@shared/forge";
 import { notSignedInText } from "@shared/forges";
+import { pullAuthor, withAuthor } from "@shared/mergeReview";
 import type { PullReviewer } from "@shared/pullReview";
 import { requestAbort } from "../../../session/requestLimit";
 import {
@@ -163,7 +164,7 @@ type PullStateJson = PullJson & {
   mergeable?: boolean | null;
   mergeable_state?: string;
   maintainer_can_modify?: boolean;
-  user?: { login?: string } | null;
+  user?: { login?: string; id?: number } | null;
 };
 
 type AsyncMergeJson = {
@@ -1065,6 +1066,7 @@ export class GitHubForge implements Forge {
       ...(options?.description ? { description: pull.body ?? "" } : {}),
       ...(headRepo ? { headRepo } : {}),
       ...(pull.head.repo?.id !== undefined ? { headRepoId: pull.head.repo.id } : {}),
+      ...withAuthor(pullAuthor(pull.user?.id, pull.user?.login)),
       readiness,
       ...(review ? { review } : {}),
       mergeable: pull.mergeable ?? null,

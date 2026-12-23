@@ -173,6 +173,8 @@
   "cardBrowserUnansweredWorking": "Nada responde em {site}, e o tripulante está trabalhando agora. A página aparece aqui assim que responder.",
   "cardBrowserWord": "Navegador",
   "cardCaptainStepsLead": "Etapas que só você pode fazer",
+  "cardCarefulConfirm": "O próprio registro do Infinitary de @{handle} diz que esta versão já passou por uma revisão cuidadosa. Revisar com cuidado de novo mesmo assim?",
+  "cardCarefulConfirmYes": "Revisar de novo",
   "cardCarriedNotes": {
     "plural": "count",
     "one": "{count} nota",
@@ -828,6 +830,9 @@
   "cardStandingStripNote": "Escritas futuras que ela cobre seguem sem perguntar a você. Peça ao seu imediato para desfazer.",
   "cardStandingYes": "Sim, e tornar permanente",
   "cardTabStripLabel": "Cartão da tarefa",
+  "cardTheirMergeRequest": "Solicitação de mesclagem de @{handle}",
+  "cardTheirPullRequest": "Solicitação de pull de @{handle}",
+  "cardTheirRest": "@{handle} abriu em {host}; nenhuma das suas contas conectadas lá abriu.",
   "cardThreadAddFiles": "Adicionar arquivos a esta resposta",
   "cardThreadCard": "cartão",
   "cardThreadCardUpdated": "atualizado",

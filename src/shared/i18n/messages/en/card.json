@@ -166,6 +166,8 @@
   "cardBrowserUnansweredWorking": "Nothing answers at {site}, and its crewmate is working now. The page shows here once it answers.",
   "cardBrowserWord": "Browser",
   "cardCaptainStepsLead": "Steps only you can do",
+  "cardCarefulConfirm": "@{handle}'s own Infinitary record says this version already passed a careful review. Review it carefully again anyway?",
+  "cardCarefulConfirmYes": "Review again",
   "cardCarriedNotes": {
     "plural": "count",
     "one": "{count} note",
@@ -785,6 +787,9 @@
   "cardStandingStripNote": "Later writes it covers go without asking you. Ask your first mate to take it back.",
   "cardStandingYes": "Yes, and make it standing",
   "cardTabStripLabel": "Task card",
+  "cardTheirMergeRequest": "@{handle}'s merge request",
+  "cardTheirPullRequest": "@{handle}'s pull request",
+  "cardTheirRest": "@{handle} opened it on {host}; none of your sign-ins there did.",
   "cardThreadAddFiles": "Add files to this reply",
   "cardThreadCard": "card",
   "cardThreadCardUpdated": "updated",

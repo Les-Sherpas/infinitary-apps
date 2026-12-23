@@ -37,7 +37,7 @@ source:
   "#sharing-a-card":
     "763d878c61598082"
   "#merge-cards":
-    "ca9b40f4c0f82ef9"
+    "29f881713a9ff8a6"
   "#critique-a-plan":
     "077a735317ee534d"
   "#things-only-you-can-do":
@@ -315,6 +315,12 @@ Cada uno tiene una fila con **Guardar**, y nada llega a tu computadora hasta que
 Cuando las palabras de la tarjeta necesitan el espacio, dos o más archivos se pliegan en una sola fila que los nombra, con **Mostrar todo** y **Guardar todo**.
 Un PDF, una grabación, una imagen o un sonido tiene además **Ver**, que lo abre en el visor propio de la app sobre la ventana: pasa páginas o haz zoom en un PDF con las flechas y + o -, reproduce una grabación con Espacio, guárdalo desde ahí y pulsa Esc para cerrar.
 Un archivo del cambio sale de la versión que se ofrece, y la fila indica cuándo un archivo se hizo a partir de una versión anterior.
+
+**La solicitud de incorporación de cambios de otra persona.**
+Una tarjeta de fusión sobre una solicitud de incorporación de cambios que abrió otra persona dice de quién es en su línea superior, como **Solicitud de incorporación de cambios de @octo-crew**.
+Todo lo demás se ve como en las tuyas.
+Si su autor la presentó con la revisión cuidadosa de Infinitary, la línea Revisión muestra su registro, que la app lee de la descripción de la solicitud y no puede confirmar; la revisión de tu propia tripulación siempre va primero.
+Si su registro ya cubre la versión ofrecida, **Revisar con cuidado** pregunta otra vez antes de empezar otra revisión.
 
 **Los botones.**
 **Fusionar la solicitud de incorporación de cambios** la fusiona, **Revisar con cuidado** pide primero una revisión independiente, y **Descartar** pide confirmación antes de terminar la tarea sin fusionar los cambios.

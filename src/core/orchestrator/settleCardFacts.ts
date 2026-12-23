@@ -99,6 +99,7 @@ import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { currentHandoff } from "./draftHandoff";
 import { offeredDraftReview, offeredPullReview } from "./pullReviews";
 import { reviewCoversHead, reviewPassesUnpushed, reviewSameFilesAt } from "./reviewCarry";
+import { reviewSlot, type TheirChange, theirChangeOf } from "./theirChange";
 
 /**
  * What a settle card carries from the record rather than its author's words
@@ -673,9 +674,59 @@ export class SettleFacts {
     // read and the risk beside CI on rest, never a hold (Q4), or where the
     // review stands while it is live; only a Careful task awaits one.
     const offered = factsDelivery?.headSha;
+    // Someone else's pull request reads like the captain's own: its author's
+    // Infinitary record fills the slot the crew's own review leaves empty,
+    // and a missing review shows instead of hiding (docs/delivery-rigor.md,
+    // "Someone else's pull request"). The record is display only.
+    const their = this.theirChange(record.delivery, target?.reviewId, offered);
     {
+      const label = "Review";
       const review = factsDelivery;
-      if (review?.reviewVerdict) {
+      const crewUncovered =
+        review?.reviewVerdict === "pass" &&
+        offered !== undefined &&
+        !reviewCoversHead(review, offered);
+      const slot = reviewSlot({
+        crew: !review?.reviewVerdict
+          ? "none"
+          : review.reviewVerdict !== "pass"
+            ? "other"
+            : crewUncovered
+              ? "earlier"
+              : "covers",
+        record: their?.record ? (their.record.covers ? "covers" : "earlier") : "none",
+        open: !scoped && this.host.reviewOpen(record.id),
+        theirs: their !== undefined,
+      });
+      if (their?.record && (slot === "record" || slot === "record-earlier")) {
+        const { record: kept } = their.record;
+        const live = kept.liveValidation;
+        const version = kept.head.slice(0, 7);
+        state(
+          "review",
+          slot === "record" ? "ok" : "warn",
+          label,
+          slot === "record" ? REVIEW_WORDS.pass : REVIEW_EARLIER_WORDS,
+          englishOf(
+            slot === "record"
+              ? said("settleReviewAuthorRecordRest", {
+                  handle: their.author.handle,
+                  version,
+                  verdict: live?.verdict ?? "",
+                  live: String(live?.live ?? 0),
+                  total: String(live?.total ?? 0),
+                })
+              : said("settleReviewAuthorEarlierRest", {
+                  handle: their.author.handle,
+                  version,
+                  offered: (offered ?? their.review.headSha).slice(0, 7),
+                }),
+          ),
+          'data-review-source="author"',
+        );
+      } else if (slot === "none-recorded") {
+        state("review", "idle", label, saidMark(said("settleReviewNoneRecorded")));
+      } else if (review?.reviewVerdict) {
         // A pass that does not cover the version on offer reads as one at
         // an earlier version, never a plain green pass (INF-3141), or at a
         // newer one when it read a commit not pushed past it (INF-7438).
@@ -696,7 +747,7 @@ export class SettleFacts {
             : review.reviewVerdict === "blocked"
               ? "failed"
               : "warn",
-          "Review",
+          label,
           newer
             ? saidMark(said("recordReviewPassedNewer"))
             : earlier
@@ -715,8 +766,8 @@ export class SettleFacts {
             ...(review.reviewRiskNote ? [review.reviewRiskNote] : []),
           ].join(" "),
         );
-      } else if (!scoped && this.host.reviewOpen(record.id)) {
-        state("review", "running", "Review", "open");
+      } else if (slot === "open") {
+        state("review", "running", label, "open");
       }
     }
     // A review the host requires of the pull request on offer (docs/forge.md,
@@ -871,8 +922,16 @@ export class SettleFacts {
     // The stamped tier is the care this task actually ran at, including
     // the captain's per-task ask, not the project's standing setting; it
     // shows only when it is not Default (the captain's answer 3).
+    // Someone else's pull request whose author's record covers the version on
+    // offer names the care that record says it ran at, as the author's word.
     const policies = this.options.tasks.policiesOf(record);
-    if (policies && policies.rigor.value !== "standard")
+    if (their?.record?.covers && policies?.rigor.value !== "reviewed")
+      ref(
+        "care",
+        saidMark(rigorReferenceSaid("reviewed")),
+        englishOf(said("settleCareAuthorRecordRest", { handle: their.author.handle })),
+      );
+    else if (policies && policies.rigor.value !== "standard")
       ref("care", saidMark(rigorReferenceSaid(policies.rigor.value)));
     // A Review finding card names the change it asks about and none of its
     // states or what needs the captain under them.
@@ -897,6 +956,43 @@ export class SettleFacts {
     // language (`wordedCardText`).
     const buttons = part === "whole" ? HOST_BUTTONS_MARK : "";
     return `${SETTLE_FACTS_OPEN}${buttons}${line}${needed.length > 0 ? `<section class="inf-foot-needs">${needed.join("")}</section>` : ""}</div>`;
+  }
+
+  /**
+   * The mark in the head of a card about someone else's pull request: every
+   * card of its task about that change, the one its merge effect names or
+   * the task's current change, the run card included.
+   */
+  theirMark(card: Pick<Card, "taskId" | "actions">): Card["theirs"] {
+    if (!card.taskId) return undefined;
+    const reviewId = card.actions.map(mergeEffectOf).find((effect) => effect?.review)?.review;
+    const delivery = this.options.tasks.get(card.taskId)?.delivery;
+    // The version on offer is the delivery's while the card is about the
+    // task's current change, as the strip reads it; else the review's own.
+    const current = !reviewId || delivery?.checkTarget?.id === reviewId;
+    const their = this.theirChange(delivery, reviewId, current ? delivery?.headSha : undefined);
+    if (!their) return undefined;
+    return {
+      handle: their.author.handle,
+      host: their.review.host,
+      request: their.review.kind === "gitlab" ? "merge" : "pull",
+      ...(their.record?.covers ? { careful: true as const } : {}),
+    };
+  }
+
+  /**
+   * Someone else's pull request a card is about, or undefined for the
+   * captain's own (`theirChangeOf`): the one owner of the mark in the card's
+   * head, the strip's Review and care slots and Review carefully's
+   * confirmation, so all of them agree.
+   */
+  theirChange(
+    delivery: TaskDelivery | null | undefined,
+    reviewId: string | undefined,
+    offered?: string,
+  ): TheirChange | undefined {
+    const held = this.options.forgeAccounts;
+    return held ? theirChangeOf(delivery, reviewId, held, offered) : undefined;
   }
 
   /**

@@ -37,7 +37,7 @@ source:
   "#sharing-a-card":
     "763d878c61598082"
   "#merge-cards":
-    "ca9b40f4c0f82ef9"
+    "29f881713a9ff8a6"
   "#critique-a-plan":
     "077a735317ee534d"
   "#things-only-you-can-do":
@@ -315,6 +315,12 @@ Chacun a une ligne avec **Enregistrer**, et rien n’arrive sur votre ordinateur
 Quand les mots de la carte ont besoin de la place, deux fichiers ou plus se replient en une seule ligne qui les nomme, avec **Tout afficher** et **Tout enregistrer**.
 Un PDF, un enregistrement, une image ou un son a aussi **Voir**, qui l’ouvre dans la visionneuse de l’app par-dessus la fenêtre : tournez les pages ou zoomez dans un PDF avec les flèches et + ou -, lisez un enregistrement avec Espace, enregistrez-le de là et appuyez sur Échap pour fermer.
 Un fichier de la modification vient de la version proposée, et la ligne indique quand un fichier a été créé à partir d’une version précédente.
+
+**La demande de tirage de quelqu’un d’autre.**
+Une carte de fusion sur une demande de tirage ouverte par quelqu’un d’autre dit à qui elle est dans sa ligne du haut, par exemple **Demande de tirage de @octo-crew**.
+Tout le reste s’affiche comme pour les vôtres.
+Si son auteur l’a proposée avec la revue minutieuse d’Infinitary, la ligne Revue montre son relevé, que l’app lit dans la description de la demande et ne peut pas confirmer ; la revue de votre propre équipage passe toujours en premier.
+Si son relevé couvre déjà la version proposée, **Revoir minutieusement** redemande avant de lancer une autre revue.
 
 **Les boutons.**
 **Fusionner la demande de tirage** la fusionne, **Revoir minutieusement** demande d’abord une revue indépendante, et **Abandonner** demande confirmation avant de terminer la tâche sans fusion.

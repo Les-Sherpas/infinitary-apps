@@ -166,6 +166,8 @@
   "cardBrowserUnansweredWorking": "Unter {site} antwortet nichts, und das Crewmitglied arbeitet gerade. Die Seite erscheint hier, sobald es antwortet.",
   "cardBrowserWord": "Browser",
   "cardCaptainStepsLead": "Schritte, die nur du erledigen kannst",
+  "cardCarefulConfirm": "Laut dem eigenen Infinitary-Nachweis von @{handle} hat diese Version schon ein sorgfältiges Review bestanden. Trotzdem noch einmal sorgfältig prüfen?",
+  "cardCarefulConfirmYes": "Erneut prüfen",
   "cardCarriedNotes": {
     "plural": "count",
     "one": "{count} Notiz",
@@ -785,6 +787,9 @@
   "cardStandingStripNote": "Spätere Schreibvorgänge, die es abdeckt, gehen ohne Rückfrage raus. Bitte deinen ersten Offizier, es zurückzunehmen.",
   "cardStandingYes": "Ja, und dauerhaft erlauben",
   "cardTabStripLabel": "Aufgabenkarte",
+  "cardTheirMergeRequest": "Merge Request von @{handle}",
+  "cardTheirPullRequest": "Pull Request von @{handle}",
+  "cardTheirRest": "@{handle} hat es auf {host} geöffnet, keine deiner Anmeldungen dort.",
   "cardThreadAddFiles": "Dateien zu dieser Antwort hinzufügen",
   "cardThreadCard": "Karte",
   "cardThreadCardUpdated": "aktualisiert",

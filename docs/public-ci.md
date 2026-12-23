@@ -228,6 +228,7 @@ A record written by no-mistakes alone fails, since only Infinitary's Careful rec
 The check reads the description and newest version live from GitHub's API, never from the event, because a rerun replays its first event's payload.
 
 The record is words in the description, and the author can type it by hand, so the check tells contributors what the project expects and never proves that a review happened.
+The app reads the same record onto a merge card about the pull request as the author's word, display only (`docs/delivery-rigor.md`, "Someone else's pull request"); it does not read crew-update marks, so a record the crew carried to a newer version reads there as passed at an earlier version.
 It never stands in for reading the change, or any edit to check files before approving a run; the guards stay GitHub's approval of each outside run and the fork guard on the project's own runners.
 
 It writes on an outside pull request, as the agreement check does, so it runs from the default branch on `pull_request_target` (opened, reopened, a push or an edit of the description) rather than from the pull request's own files, and needs no run approval.

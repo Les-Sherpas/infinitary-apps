@@ -2,6 +2,7 @@ import type { MergeWay, MergeWays } from "@shared/batches";
 import { CONTRIBUTION_MERGE_REFUSAL } from "@shared/contributions";
 import { branchComparePage, forgePlace } from "@shared/forge";
 import type { ForgeProject } from "@shared/forges";
+import { pullAuthor, withAuthor } from "@shared/mergeReview";
 import type { PresentationDestination } from "@shared/presentationDestination";
 import type { PullReviewer } from "@shared/pullReview";
 import type { ForgeApi } from "../../api";
@@ -105,7 +106,7 @@ type PullRequestJson = {
   merge_commit?: { hash?: string } | null;
   links?: { html?: { href?: string } };
   participants?: CloudParticipantJson[];
-  author?: { nickname?: string; username?: string } | null;
+  author?: { nickname?: string; username?: string; uuid?: string } | null;
 };
 
 type StatusJson = {
@@ -785,6 +786,9 @@ export class BitbucketForge implements Forge {
       ...(request.title ? { title: request.title } : {}),
       ...(options?.recipients ? { requestedReviewers: cloudReviewers(request.participants) } : {}),
       ...(headRepo ? { headRepo } : {}),
+      ...withAuthor(
+        pullAuthor(request.author?.uuid, request.author?.nickname ?? request.author?.username),
+      ),
       readiness,
       ...(review ? { review } : {}),
       mergeable: null,

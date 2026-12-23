@@ -38,6 +38,7 @@ import com.getinfinitary.kit.PhoneCard
 import com.getinfinitary.kit.PhoneCardLinks
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSession
+import com.getinfinitary.kit.PhoneTheirs
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.isNull
 import com.getinfinitary.kit.text
@@ -78,6 +79,14 @@ internal fun CardBar(
                 Text(
                     PhoneMessages.`cardQuickAnswer`(), style = PhoneFonts.micro, color = palette.secondary, maxLines = 1,
                     modifier = Modifier.border(1.dp, palette.line, CircleShape).padding(horizontal = 6.dp, vertical = 2.dp).testTag("card-quick"),
+                )
+            }
+            // INF-16705: someone else's pull request the card is about, named by its author, as the Mac's head names it.
+            PhoneTheirs.of(card.value)?.let { theirs ->
+                Text(
+                    theirs.label, style = PhoneFonts.micro, color = palette.secondary, maxLines = 1, softWrap = false,
+                    modifier = Modifier.border(1.dp, palette.line, CircleShape).padding(horizontal = 6.dp, vertical = 2.dp)
+                        .semantics { contentDescription = "${theirs.label}. ${theirs.rest}" }.testTag("card-theirs"),
                 )
             }
             // The key of a task on the board opens its record, as the iPhone's does; a key the board does not hold reads as words.

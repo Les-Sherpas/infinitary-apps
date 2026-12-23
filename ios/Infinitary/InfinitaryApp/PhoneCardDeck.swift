@@ -1054,7 +1054,8 @@ extension PhoneCards {
         }
         let state = currentDeckCardState()
         // A question must open on the card, not send a choice through the deck’s Undo hold.
-        if rowItem.action["confirmDiscard"].flag || PhoneSwipeDecision.onMac(rowItem.action, on: live)
+        if rowItem.action["confirmDiscard"].flag || PhoneTheirs.carefulQuestion(live.value, action: rowItem.action) != nil
+            || PhoneSwipeDecision.onMac(rowItem.action, on: live)
             || PhoneSwipeDecision.isSecretAction(rowItem.action, isSecretsApproval: state.isSecretsApproval) {
             glideDeckBack(speed: nil)
             deckBridge.runDirectAction?(rowItem.action)

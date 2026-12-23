@@ -87,6 +87,16 @@ extension PhoneCardPane {
                 discardOffer = nil
                 if confirm { sendChoice(discard) }
             }
+        } else if shown, back == showsBack, !card.isPast, carefulOffer == PhoneSwipeCardVersion(card),
+                  let careful = card.actions.first(where: { PhoneTheirs.carefulQuestion(card.value, action: $0) != nil }),
+                  let words = PhoneTheirs.carefulQuestion(card.value, action: careful) {
+            ConfirmQuestion(
+                words: words, yes: PhoneMessages.cardCarefulConfirmYes(), style: .primary, identifier: "card-careful",
+                enabled: !host.changing && session.canChange && host.cardReady && !carry.holds
+            ) { confirm in
+                carefulOffer = nil
+                if confirm { sendChoice(careful) }
+            }
         } else {
             ordinaryChoices
         }
@@ -364,21 +374,37 @@ extension PhoneCardPane {
 private struct DiscardQuestion: View {
     let enabled: Bool
     let answer: (Bool) -> Void
+
+    var body: some View {
+        ConfirmQuestion(
+            words: PhoneMessages.cardMergeDiscardConfirm(), yes: PhoneMessages.cardMergeDiscard(), style: .danger,
+            identifier: "card-discard", enabled: enabled, answer: answer)
+    }
+}
+
+/// A choice that asks first, in place of the foot's choices: its question, then Cancel, focused, and the choice itself.
+private struct ConfirmQuestion: View {
+    let words: String
+    let yes: String
+    let style: PhoneChoiceStyle.Kind
+    let identifier: String
+    let enabled: Bool
+    let answer: (Bool) -> Void
     @FocusState private var cancelling: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-            Text(PhoneMessages.cardMergeDiscardConfirm()).foregroundStyle(PhoneTheme.secondary)
+            Text(words).foregroundStyle(PhoneTheme.secondary)
             PhoneChoiceRow {
                 Button(PhoneMessages.recordDropCancel()) { answer(false) }
                     .buttonStyle(PhoneChoiceStyle(.secondary))
                     .focusable().focused($cancelling)
-                    .accessibilityIdentifier("card-discard-cancel")
-                Button(PhoneMessages.cardMergeDiscard()) { answer(true) }
-                    .buttonStyle(PhoneChoiceStyle(.danger))
+                    .accessibilityIdentifier("\(identifier)-cancel")
+                Button(yes) { answer(true) }
+                    .buttonStyle(PhoneChoiceStyle(style))
                     .disabled(!enabled)
                     .onKeyPress(.return) { .handled }
-                    .accessibilityIdentifier("card-discard-confirm")
+                    .accessibilityIdentifier("\(identifier)-confirm")
             }
         }.onAppear { cancelling = true }
     }

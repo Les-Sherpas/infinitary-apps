@@ -245,6 +245,8 @@ export type ForgePull = {
   headRepo?: string;
   /** Immutable host repository id, when supplied. */
   headRepoId?: number;
+  /** Who opened it, where the host named both the account's id and its handle. */
+  author?: import("@shared/mergeReview").PullAuthor;
   /**
    * A contributor's pull request whose author allows the project's
    * maintainers to push to its branch (GitHub's `maintainer_can_modify`).

@@ -298,6 +298,22 @@ describe("a Bitbucket Cloud pull request", () => {
     expect((await forge.pull(7)).readiness).toBe(readiness);
   });
 
+  // Intent: INF-16705's approved plan, part 1: each pull request read keeps
+  // who opened it by the host's permanent number and their handle.
+  it("keeps who opened a pull request by Bitbucket's account uuid and nickname", async () => {
+    const uuid = "{4a7e3c1f-9b2d-4e6a-8f1c-2d3b4a5c6e7f}";
+    const { forge } = standIn({
+      [`GET ${REPO}/pullrequests/7`]: () =>
+        Response.json({
+          ...pullRequest({}),
+          author: { type: "user", uuid, nickname: "octo-crew", display_name: "Octo Crew" },
+        }),
+      [`GET ${REPO}/pullrequests/7/mergeability/checks`]: () => Response.json({ values: [] }),
+      ...commits(HEAD),
+    });
+    expect((await forge.pull(7)).author).toEqual({ id: uuid, handle: "octo-crew" });
+  });
+
   // INF-8759: a pull request a blocking approval check holds says who it
   // waits on, from its participants as Bitbucket lists them.
   describe("the review a pull request waits for", () => {

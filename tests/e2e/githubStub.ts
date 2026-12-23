@@ -1001,7 +1001,7 @@ export async function startGitHubStub(
             merge_commit_sha: pull.merged ? mergedShaOf(pull) : null,
             draft: pull.draft === true,
             node_id: `PR_${number}`,
-            user: { login: "octo-crew" },
+            user: pull.author ?? { login: "octo-crew" },
             base: { ref: "main" },
             mergeable: undecided ? null : !conflict,
             mergeable_state: undecided
@@ -1487,6 +1487,7 @@ export async function startGitHubStub(
       draft?: boolean;
       files?: string[];
       readyReview?: StubReview;
+      author?: { login: string; id: number };
     }) {
       opened.set(pull.branch, { ...pull });
     },
@@ -1638,6 +1639,8 @@ export function seedGitHubSignIn(
   userDataDir: string,
   token = GITHUB_STUB_KEY,
   host = "github.com",
+  /** GitHub's number for the account, as a sign-in made since numbers were kept holds it. */
+  user?: number,
 ): void {
   const dir = join(userDataDir, "forges", host);
   mkdirSync(dir, { recursive: true, mode: 0o700 });
@@ -1647,7 +1650,7 @@ export function seedGitHubSignIn(
   const server = host === "github.com" ? {} : { kind: "github", gitUser: "x-access-token" };
   writeFileSync(
     file,
-    `${JSON.stringify({ token, scopes: ["repo"], login: STUB_LOGIN, createdAt: 1, ...server })}\n`,
+    `${JSON.stringify({ token, scopes: ["repo"], login: STUB_LOGIN, createdAt: 1, ...server, ...(user === undefined ? {} : { user: String(user) }) })}\n`,
     { mode: 0o600 },
   );
 }

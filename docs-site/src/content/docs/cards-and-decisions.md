@@ -271,6 +271,12 @@ When the card's words need the room, two or more files fold to one row that name
 A PDF, a recording, a picture or a sound also has **View**, which opens it in the app's own viewer over the window: page or zoom a PDF with the arrow keys and + or -, play a recording with Space, save it from there, and press Esc to close.
 A file in the change comes from the version on offer, and the row says when a file was made from an earlier version.
 
+**Someone else's pull request.**
+A merge card about a pull request someone else opened says whose it is in its top line, such as **@octo-crew's pull request**.
+Everything else reads as it does for your own.
+When its author raised it with Infinitary's Careful review, the Review line shows their record, which the app reads from the pull request's description and cannot confirm; your crew's own review always comes first.
+When their record already covers the version on offer, **Review carefully** asks once more before it starts another review.
+
 **The buttons.**
 **Merge the pull request** merges it, **Review carefully** asks for an independent review first, and **Discard** asks for confirmation before ending the task without merging.
 Your work stays saved.

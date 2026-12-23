@@ -159,6 +159,8 @@
   "cardBrowserUnansweredWorking": "{site} 沒有回應，船員正在工作。它一回應，頁面就會顯示在這裡。",
   "cardBrowserWord": "瀏覽器",
   "cardCaptainStepsLead": "只有你能完成的步驟",
+  "cardCarefulConfirm": "@{handle} 自己的 Infinitary 紀錄說這個版本已經通過了謹慎審查。仍要再謹慎審查一次嗎？",
+  "cardCarefulConfirmYes": "再次審查",
   "cardCarriedNotes": {
     "plural": "count",
     "other": "{count} 則筆記"
@@ -742,6 +744,9 @@
   "cardStandingStripNote": "之後它涵蓋的寫入會直接送出，不再問你。要收回，請告訴你的大副。",
   "cardStandingYes": "同意，並長期有效",
   "cardTabStripLabel": "任務卡片",
+  "cardTheirMergeRequest": "@{handle} 的 merge request",
+  "cardTheirPullRequest": "@{handle} 的 pull request",
+  "cardTheirRest": "由 @{handle} 在 {host} 上建立，不是你在那裡的任何登入帳號。",
   "cardThreadAddFiles": "在這則回覆加入檔案",
   "cardThreadCard": "卡片",
   "cardThreadCardUpdated": "已更新",

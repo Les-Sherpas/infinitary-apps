@@ -59,6 +59,8 @@ export type CardServiceHost = {
   ): boolean;
   /** The fact strip a settle card carries (an HTML fragment), as much of it as the card takes. */
   settleFacts(taskId: string, part: TaskFactsPart, target?: SettleFactsTarget): string | undefined;
+  /** Someone else's pull request a card is about, for the mark in its head (`SettleFacts.theirMark`). */
+  theirMark?: (card: Card) => Card["theirs"];
   /** The words a settle card's merge reads now, when the host names it; undefined leaves it. */
   mergeLabel?(card: Card): string | undefined;
   sendOnlyRound?(card: Card): string | null | undefined;

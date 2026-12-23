@@ -36157,6 +36157,35 @@
               "type": "boolean",
               "const": true
             },
+            "theirs": {
+              "type": "object",
+              "properties": {
+                "handle": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "host": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "request": {
+                  "type": "string",
+                  "enum": [
+                    "pull",
+                    "merge"
+                  ]
+                },
+                "careful": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "handle",
+                "host",
+                "request"
+              ]
+            },
             "unsafeData": {
               "type": "boolean",
               "const": true
@@ -38246,6 +38275,35 @@
               "quick": {
                 "type": "boolean",
                 "const": true
+              },
+              "theirs": {
+                "type": "object",
+                "properties": {
+                  "handle": {
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  "host": {
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  "request": {
+                    "type": "string",
+                    "enum": [
+                      "pull",
+                      "merge"
+                    ]
+                  },
+                  "careful": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "handle",
+                  "host",
+                  "request"
+                ]
               },
               "unsafeData": {
                 "type": "boolean",
@@ -44755,6 +44813,35 @@
                 "quick": {
                   "type": "boolean",
                   "const": true
+                },
+                "theirs": {
+                  "type": "object",
+                  "properties": {
+                    "handle": {
+                      "type": "string",
+                      "maxLength": 256
+                    },
+                    "host": {
+                      "type": "string",
+                      "maxLength": 256
+                    },
+                    "request": {
+                      "type": "string",
+                      "enum": [
+                        "pull",
+                        "merge"
+                      ]
+                    },
+                    "careful": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "handle",
+                    "host",
+                    "request"
+                  ]
                 },
                 "unsafeData": {
                   "type": "boolean",
@@ -184868,6 +184955,35 @@
             "quick": {
               "type": "boolean",
               "const": true
+            },
+            "theirs": {
+              "type": "object",
+              "properties": {
+                "handle": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "host": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "request": {
+                  "type": "string",
+                  "enum": [
+                    "pull",
+                    "merge"
+                  ]
+                },
+                "careful": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "handle",
+                "host",
+                "request"
+              ]
             },
             "unsafeData": {
               "type": "boolean",

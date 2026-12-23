@@ -878,6 +878,8 @@ struct PhoneCardPane: View {
     /// INF-1524: the choice pressed and still on its way, which shows its pending mark.
     @State var pending: String?
     @State var discardOffer: PhoneSwipeCardVersion?
+    /// INF-16705: Review carefully on someone else's pull request whose author's record covers this version asks first.
+    @State var carefulOffer: PhoneSwipeCardVersion?
     @State var photoSelection: [NSItemProvider] = []
     @State var libraryOpen = false
     @State var look = PhonePhotoLook()
@@ -1168,8 +1170,8 @@ struct PhoneCardPane: View {
         .onDisappear { CardSound.shared.stop(card: card.id) }
         // A same-offer answer keeps the drawn body and local drafts, but reports its new released identity.
         .onChange(of: card.currentUpdateID) { _, _ in connectHost(); markSeen() }
-        .onChange(of: shown ? PhoneSwipeCardVersion(card) : nil) { _, _ in discardOffer = nil }
-        .onChange(of: showsBack) { _, _ in discardOffer = nil }
+        .onChange(of: shown ? PhoneSwipeCardVersion(card) : nil) { _, _ in discardOffer = nil; carefulOffer = nil }
+        .onChange(of: showsBack) { _, _ in discardOffer = nil; carefulOffer = nil }
         // INF-1919: a reply that lands while the face shows lights the latest line and never turns the card.
         .onChange(of: card.isPast || session.threads[card.id] != nil, initial: true) { _, read in
             if read && readCount == nil { readCount = messages.count }
@@ -1550,6 +1552,17 @@ struct PhoneCardPane: View {
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .overlay { Capsule().strokeBorder(PhoneTheme.line) }
                     .accessibilityIdentifier("card-quick")
+            }
+            // INF-16705: someone else's pull request the card is about, named by its author, as the Mac's head names it.
+            if let theirs = PhoneTheirs.of(card.value) {
+                Text(theirs.label).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary).lineLimit(1)
+                    .fixedSize()
+                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .overlay { Capsule().strokeBorder(PhoneTheme.line) }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(theirs.label)
+                    .accessibilityHint(theirs.rest)
+                    .accessibilityIdentifier("card-theirs")
             }
             if let task {
                 Button(task.key) { onTask(task.key) }

@@ -159,6 +159,8 @@
   "cardBrowserUnansweredWorking": "{site} 没有响应，船员正在工作。它一响应，页面就会显示在这里。",
   "cardBrowserWord": "浏览器",
   "cardCaptainStepsLead": "只有你能完成的步骤",
+  "cardCarefulConfirm": "@{handle} 自己的 Infinitary 记录说这个版本已经通过了谨慎审查。仍要再谨慎审查一次吗？",
+  "cardCarefulConfirmYes": "再次审查",
   "cardCarriedNotes": {
     "plural": "count",
     "other": "{count} 条批注"
@@ -742,6 +744,9 @@
   "cardStandingStripNote": "之后它涵盖的写入会直接发送，不再问你。要收回，请告诉你的大副。",
   "cardStandingYes": "同意，并长期有效",
   "cardTabStripLabel": "任务卡片",
+  "cardTheirMergeRequest": "@{handle} 的合并请求",
+  "cardTheirPullRequest": "@{handle} 的拉取请求",
+  "cardTheirRest": "由 @{handle} 在 {host} 上创建，不是你在那里的任何登录账号。",
   "cardThreadAddFiles": "向这条回复添加文件",
   "cardThreadCard": "卡片",
   "cardThreadCardUpdated": "已更新",

@@ -159,6 +159,8 @@
   "cardBrowserUnansweredWorking": "{site} が応答しません。乗組員は現在作業中です。応答するとページがここに表示されます。",
   "cardBrowserWord": "ブラウザ",
   "cardCaptainStepsLead": "あなたにしかできないステップ",
+  "cardCarefulConfirm": "@{handle} 自身の Infinitary の記録では、このバージョンは慎重なレビューにすでに合格しています。それでももう一度慎重にレビューしますか？",
+  "cardCarefulConfirmYes": "もう一度レビュー",
   "cardCarriedNotes": {
     "plural": "count",
     "other": "メモ{count}件"
@@ -742,6 +744,9 @@
   "cardStandingStripNote": "これに該当する今後の書き込みは確認なしで送信されます。取り消すには一等航海士に伝えてください。",
   "cardStandingYes": "はい、今後も許可する",
   "cardTabStripLabel": "タスクカード",
+  "cardTheirMergeRequest": "@{handle} のマージリクエスト",
+  "cardTheirPullRequest": "@{handle} のプルリクエスト",
+  "cardTheirRest": "@{handle} が {host} で作成しました。そこにあるあなたのサインインではありません。",
   "cardThreadAddFiles": "この返信にファイルを追加",
   "cardThreadCard": "カード",
   "cardThreadCardUpdated": "更新",

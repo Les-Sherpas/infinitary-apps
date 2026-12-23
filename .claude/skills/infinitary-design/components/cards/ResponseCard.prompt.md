@@ -16,6 +16,14 @@ On a first mate-authored card the chip adds that version's known reasoning level
 A crewmate's card from a task sorted as a quick answer wears the Quick answer mark, "Quick answer", right after the kind chip (INF-4344): `<Badge tone="outline">` in the UI face, a quiet outline chip that is never cut short, never a control and no Tab stop, so it says the card is a quick answer and Look deeper gives a fuller one.
 The app sets it from the task's recorded kind, never the author and never the card's words; the crewmate's own closing line, beginning "Quick answer.", says what it did not check and what Look deeper adds.
 On the phone the same words sit right after the kind label, in the model chip's outline capsule.
+
+### Someone else's pull request
+
+A card about a pull request someone else opened wears one more quiet outline chip, "@handle's pull request" ("@handle's merge request" on GitLab), after the Quick answer mark's place: the same `<Badge tone="outline">`, never cut short, but a Tab stop, since its rest words say who opened it on which host and that none of the captain's sign-ins did (`docs/delivery-rigor.md`, "Someone else's pull request").
+The app sets it on every card of the task about that change from the review's author, never from the card's words; everything else on the card reads as it does for the captain's own.
+On the phone the chip sits in the card's top bar after the Quick answer words, in the same outline capsule, with the rest words read with it by VoiceOver and TalkBack.
+When the author's record covers the version on offer, Review carefully asks first in the footer, as Discard does: the question in the open, Cancel focused, then Review again as the primary button.
+
 A card about a task leads its meta line with that task's key as a quiet key link, then a middle dot, then the meta words (`../core/TaskKey`, "The card's own key"): the key keeps its whole width and is two Tab stops between the kind chip and Maximize, its project part at full strength and its number dim, so the card's project reads at a glance when several projects send cards (`../core/TaskKey`, "Two parts").
 The meta words beside it give way.
 Resting on the project part opens the project's summary and on the number part the task's, and a click or Enter on either opens the task's record in front of the card, which Hide returns to.

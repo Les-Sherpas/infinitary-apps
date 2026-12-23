@@ -21,7 +21,14 @@ import * as m from "@shared/i18n/messages.generated";
 import { wordedCardText, wordSaidBody } from "@shared/i18n/said";
 import type { ProjectSettingChange } from "@shared/projectFiles";
 import { projectRunbookId } from "@shared/runbooks";
-import { BATCH_CHECK_WORDS, CHECK_WORDS, REVIEW_WORDS, RUN_WATCH_WORDS } from "@shared/vocabulary";
+import {
+  BATCH_CHECK_WORDS,
+  CHECK_WORDS,
+  REVIEW_EARLIER_WORDS,
+  REVIEW_WORDS,
+  RIGOR_WORDS,
+  RUN_WATCH_WORDS,
+} from "@shared/vocabulary";
 import { describe, expect, it } from "vitest";
 import {
   SHORT_VALIDATION_MANIFEST,
@@ -1551,5 +1558,120 @@ describe("a merge card's Lines cell", () => {
 
   it("shows the written lines alone when no generated file changed", () => {
     expect(linesCell()).toEqual({ open: "+1,530 −214", rest: "+1,530 added · −214 deleted" });
+  });
+});
+
+// Intent: INF-16705's approved plan, part 1, from the captain: "I want to be
+// able to very easily tell this is someone else's PR, not mine, and then
+// everything else should render as if it's my PR."
+describe("someone else's pull request on a merge card", () => {
+  const now = Date.parse("2026-12-22T18:00:00Z");
+  const MINE = "583231";
+  const author = { id: "9919", handle: "octo-crew" };
+  const target = (patch: Record<string, unknown> = {}) => ({
+    id: "rev-1787",
+    kind: "github" as const,
+    host: "github.com",
+    owner: "infinitary-labs",
+    name: "infinitary",
+    number: 1787,
+    headSha: HEAD,
+    base: "main",
+    branch: "fix/footer-wrap",
+    method: "squash" as const,
+    title: "fix(cards): wrap the footer",
+    at: now - 60_000,
+    author,
+    ...patch,
+  });
+  const setup = (delivery: Parameters<typeof seedDelivery>[2]) => {
+    const tasks = new TaskService({ db: openInMemoryDatabase(), strict: true, now: () => now });
+    seedTask(tasks, { id: "t1", title: "Review the footer fix", status: "completed" });
+    seedDelivery(tasks, "t1", {
+      mode: "direct-pr",
+      prNumber: 1787,
+      headSha: HEAD,
+      ci: "green",
+      ciAt: now,
+      ...delivery,
+    });
+    const facts = new SettleFacts(
+      {
+        tasks,
+        repos: { get: () => undefined },
+        forgeAccounts: (host: string) => [{ key: "gh", host, user: MINE, createdAt: 1 }],
+      } as unknown as CrewSupervisorOptions,
+      { now: () => now, taskDelivery: () => "direct-pr", reviewOpen: () => false },
+    );
+    return { facts, tasks };
+  };
+  const review = (html: string) =>
+    /(<span class="inf-foot-state[^"]*" data-fact="review"[^>]*? data-level="(\w+)"[^>]*>)<svg.*?<\/svg>(.*?)<\/span><\/span>/.exec(
+      html,
+    );
+  const care = (html: string) =>
+    /<span data-fact="care"[^>]*><span class="[^"]*">(.*?)<\/span>/.exec(html);
+
+  it("fills Review and Careful from the author's record at the version on offer", () => {
+    const { facts } = setup({ checkTarget: target({ authorRecord: { head: HEAD } }) });
+    const html = facts.strip("t1") ?? "";
+    const state = review(html);
+    expect(state?.[2]).toBe("ok");
+    expect(state?.[1]).toContain('data-review-source="author"');
+    expect(state?.[3]?.replace(/<[^>]*>/g, "")).toContain(REVIEW_WORDS.pass);
+    expect(care(html)?.[1]?.replace(/<[^>]*>/g, "")).toBe(RIGOR_WORDS.reviewed);
+  });
+
+  it("reads a record at an earlier version as one, and sets no care", () => {
+    const { facts } = setup({ checkTarget: target({ authorRecord: { head: EARLIER } }) });
+    const html = facts.strip("t1") ?? "";
+    expect(review(html)?.[2]).toBe("warn");
+    expect(review(html)?.[3]?.replace(/<[^>]*>/g, "")).toContain(REVIEW_EARLIER_WORDS);
+    expect(care(html)).toBeNull();
+  });
+
+  it("says none recorded when neither the crew nor the author recorded a review", () => {
+    const { facts } = setup({ checkTarget: target() });
+    const state = review(facts.strip("t1") ?? "");
+    // An idle dot sorts as waiting on the line.
+    expect(state?.[2]).toBe("waiting");
+    expect(state?.[3]?.replace(/<[^>]*>/g, "")).toContain(m.settleReviewNoneRecorded());
+  });
+
+  it("never hides the crew's own finding behind the author's record", () => {
+    const { facts } = setup({
+      checkTarget: target({ authorRecord: { head: HEAD } }),
+      reviewVerdict: "findings",
+      reviewSha: HEAD,
+    });
+    const state = review(facts.strip("t1") ?? "");
+    expect(state?.[1]).not.toContain('data-review-source="author"');
+    expect(state?.[2]).not.toBe("ok");
+  });
+
+  it("draws none of it on the captain's own pull request", () => {
+    const { facts } = setup({
+      checkTarget: target({ author: { id: MINE, handle: "me" }, authorRecord: { head: HEAD } }),
+    });
+    const html = facts.strip("t1") ?? "";
+    expect(review(html)).toBeNull();
+    expect(care(html)).toBeNull();
+    expect(facts.theirMark({ taskId: "t1", actions: [] })).toBeUndefined();
+  });
+
+  it("marks the card with the author's handle and whether their record covers the version", () => {
+    const covered = setup({ checkTarget: target({ authorRecord: { head: HEAD } }) });
+    expect(covered.facts.theirMark({ taskId: "t1", actions: [] })).toEqual({
+      handle: "octo-crew",
+      host: "github.com",
+      request: "pull",
+      careful: true,
+    });
+    const earlier = setup({ checkTarget: target({ authorRecord: { head: EARLIER } }) });
+    expect(earlier.facts.theirMark({ taskId: "t1", actions: [] })).toEqual({
+      handle: "octo-crew",
+      host: "github.com",
+      request: "pull",
+    });
   });
 });

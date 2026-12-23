@@ -180,6 +180,8 @@
   "cardBrowserUnansweredWorking": "По адресу {site} никто не отвечает, а член экипажа сейчас работает. Страница появится здесь, как только сайт ответит.",
   "cardBrowserWord": "Браузер",
   "cardCaptainStepsLead": "Шаги, которые можете сделать только вы",
+  "cardCarefulConfirm": "Собственная запись Infinitary от @{handle} говорит, что эта версия уже прошла тщательное ревью. Всё равно проверить её тщательно ещё раз?",
+  "cardCarefulConfirmYes": "Проверить снова",
   "cardCarriedNotes": {
     "plural": "count",
     "one": "{count} пометка",
@@ -871,6 +873,9 @@
   "cardStandingStripNote": "Последующие записи, на которые оно распространяется, будут выполняться без вопросов. Чтобы отменить его, попросите об этом старпома.",
   "cardStandingYes": "Да, и сделать постоянным",
   "cardTabStripLabel": "Карточка задачи",
+  "cardTheirMergeRequest": "Мерж-реквест @{handle}",
+  "cardTheirPullRequest": "Пул-реквест @{handle}",
+  "cardTheirRest": "Открыт @{handle} на {host}, а не одним из ваших входов там.",
   "cardThreadAddFiles": "Добавить файлы к этому ответу",
   "cardThreadCard": "карточка",
   "cardThreadCardUpdated": "обновлена",

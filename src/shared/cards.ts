@@ -831,6 +831,25 @@ export const cardSchema = z.strictObject({
    */
   quick: z.literal(true).optional(),
   /**
+   * Someone else's pull request the card is about (docs/delivery-rigor.md,
+   * "Someone else's pull request"): its author's handle, the host it lives
+   * on and whether the host calls it a merge request (GitLab), which the
+   * chrome draws as one quiet chip after the Quick mark's place. `careful`
+   * says the author's Infinitary Careful record covers the version on offer,
+   * so the chrome asks the captain to confirm a press of Review carefully
+   * before it runs (the button's `care`). Host-computed
+   * on the stage's snapshot from the task's merge review and the app's
+   * sign-ins (`pullIsTheirs`), never stored on the row and never an author's.
+   */
+  theirs: z
+    .object({
+      handle: z.string().max(256),
+      host: z.string().max(256),
+      request: z.enum(["pull", "merge"]),
+      careful: z.literal(true).optional(),
+    })
+    .optional(),
+  /**
    * A crewmate's card from an unsafe data reader (docs/agents-reach.md, "An
    * unsafe data reader"), which the chrome draws as one line saying it read
    * words anyone can write, so a link on it may be a stranger's.

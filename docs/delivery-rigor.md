@@ -294,7 +294,8 @@ Each recorded or changed direction runs every such approval at once (`KeptMerge.
 
 Every merge card on a Quick or Default pull request the captain merges personally carries a Review carefully button between Discard and Merge, keyed ⌘2 (INF-562; Merge keeps ⌘1 and Discard moves to ⌘3).
 That includes a card whose merge effect declares `asks_first` on a task whose autonomy is on, since a standing direction left that merge to the captain's click (INF-11293; `reviewCarefullyOffered`, `src/core/orchestrator/crewmateCards.ts`).
-Local merges, work that merges on its own, Careful tasks, requests to merge another pull request and the first mate's own cards get no button.
+Local merges, work that merges on its own, Careful tasks and the first mate's own cards get no button.
+A request to merge someone else's pull request carries it like the captain's own, since the crew's review of that pull request runs only on this press ("Someone else's pull request").
 The host adds it in `CrewmateCards.withCompletionActions` as an action with `care: reviewed` and no effect; the card lint does not count it among the author's two or three choices.
 The captain's click closes the card and mints no merge approval.
 It sets care to Careful through `TaskService.updateFields` with the captain as the actor and "from the merge card" in Activity and the feed, then the choice reaches the crewmate like any choice on its card, which starts it with the care notice ahead of it.
@@ -310,6 +311,31 @@ The reviewer's brief adds the merge card the captain read, saved whole beside th
 A pass on the version already pushed brings a new merge card once its checks read passed, with no push; after fixes the crewmate pushes once to the same pull request after the pass.
 The new card reads Care Careful and the review's verdict, with no Review carefully button.
 Review and repair stopping decisions belong to agent guidance, and asking the first mate in words still works.
+
+### Someone else's pull request
+
+A merge card about a pull request someone else opened reads like one about the captain's own, with one mark saying whose (INF-16705's plan, part 1).
+Each pull request read keeps its author's permanent number and handle on the change's review: GitHub's `user.id` and `login`, GitLab's `author.id` and `username`, Bitbucket Cloud's `author.uuid` and nickname, and Bitbucket Data Center's `author.user.name`, which is also the number its sign-ins keep.
+`pullIsTheirs` in `src/shared/forgeAccounts.ts` alone decides whose it is: the author's number is known, the app holds at least one sign-in on that host, and every one of them names a number other than the author's.
+It never compares handles, which can be renamed and reused, so while one sign-in on the host names no number the card reads as the captain's own.
+`theirChangeOf` in `src/core/orchestrator/theirChange.ts` names the change for every reader, so the mark, the strip and the confirmation below agree.
+
+The card's head carries one quiet chip, "@handle's pull request" ("merge request" on GitLab), a Tab stop whose title says that none of the captain's sign-ins opened it; the iPhone, iPad and Android cards carry the same chip.
+
+On github.com, `check_change` pull also reads the description, and `readPipelineAttestation` beside `pipelineAttestationSection` keeps only Infinitary's own Careful record, read as the project check `scripts/careful-review-check.mjs` reads it: the signature line, then the first record, naming producer `infinitary`, a 40-character head, review, test and document completed, and its live validation's verdict and counts.
+Any other description, another tool's record included, keeps nothing, and the answer to `check_change` says which it found.
+The strip's Review slot takes the first that holds:
+
+1. the crew's own review covering the version on offer, or any verdict of the crew's that is not a pass, which is never hidden;
+2. the author's record covering it, drawn as Review passed with Careful rigor, its rest naming the author's handle and that the app cannot confirm words from the description;
+3. the crew's pass at another version, as for the captain's own;
+4. the author's record at an earlier version, drawn as passed at an earlier version (warn);
+5. the crew's review while it runs;
+6. else Review none recorded.
+
+The author's record covers a version under the rule the crew's reviews follow: the version it names, or one with the same files (`reviewCoversHead`, `reviewSameFilesAt`); the crew's own carry and change reading never stretch it.
+The record is display only: it never sets the task's care, passes a hold, writes an attestation, meets a direction's Careful clause or feeds the merge decision.
+When the author's record covers the version on offer, Review carefully first asks in the card's footer whether to review it again anyway, with Cancel focused and Review again beside it, the way Discard asks; Review again does what the button always does.
 
 ### Critiquing a plan
 

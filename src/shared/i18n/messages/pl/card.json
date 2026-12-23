@@ -180,6 +180,8 @@
   "cardBrowserUnansweredWorking": "Pod adresem {site} nic nie odpowiada, a członek załogi właśnie pracuje. Strona pojawi się tutaj, gdy zacznie odpowiadać.",
   "cardBrowserWord": "Przeglądarka",
   "cardCaptainStepsLead": "Kroki, które możesz wykonać tylko ty",
+  "cardCarefulConfirm": "Według własnego zapisu Infinitary od @{handle} ta wersja już przeszła staranną recenzję. Mimo to sprawdzić ją starannie jeszcze raz?",
+  "cardCarefulConfirmYes": "Sprawdź ponownie",
   "cardCarriedNotes": {
     "plural": "count",
     "one": "{count} uwaga",
@@ -871,6 +873,9 @@
   "cardStandingStripNote": "Późniejsze zapisy, które obejmuje, będą wysyłane bez pytania cię o zgodę. Aby ją cofnąć, poproś pierwszego oficera.",
   "cardStandingYes": "Tak, i ustaw jako stałą",
   "cardTabStripLabel": "Karta zadania",
+  "cardTheirMergeRequest": "Merge request od @{handle}",
+  "cardTheirPullRequest": "Pull request od @{handle}",
+  "cardTheirRest": "Otwarte przez @{handle} na {host}, nie przez żadne z twoich logowań tam.",
   "cardThreadAddFiles": "Dodaj pliki do tej odpowiedzi",
   "cardThreadCard": "karta",
   "cardThreadCardUpdated": "zaktualizowana",

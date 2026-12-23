@@ -194,6 +194,8 @@
   "cardBrowserUnansweredWorking": "لا شيء يستجيب على {site}، وفرد الطاقم يعمل الآن. ستظهر الصفحة هنا حين يستجيب.",
   "cardBrowserWord": "المتصفح",
   "cardCaptainStepsLead": "خطوات لا يقوم بها غيرك",
+  "cardCarefulConfirm": "يقول سجل Infinitary الخاص بـ @{handle} إن هذه النسخة اجتازت مراجعة متأنية بالفعل. هل تراجعها بتأنٍّ مرة أخرى على أي حال؟",
+  "cardCarefulConfirmYes": "راجع مرة أخرى",
   "cardCarriedNotes": {
     "plural": "count",
     "zero": "{count} ملاحظة",
@@ -957,6 +959,9 @@
   "cardStandingStripNote": "تُرسَل الكتابات اللاحقة التي يشملها دون سؤالك. اطلب من نائب القبطان التراجع عنه.",
   "cardStandingYes": "نعم، واجعلها دائمة",
   "cardTabStripLabel": "بطاقة المهمة",
+  "cardTheirMergeRequest": "طلب الدمج من @{handle}",
+  "cardTheirPullRequest": "طلب السحب من @{handle}",
+  "cardTheirRest": "فتحه @{handle} على {host}، ولم يفتحه أي من تسجيلات دخولك هناك.",
   "cardThreadAddFiles": "إضافة ملفات إلى هذا الرد",
   "cardThreadCard": "بطاقة",
   "cardThreadCardUpdated": "حُدّثت",
