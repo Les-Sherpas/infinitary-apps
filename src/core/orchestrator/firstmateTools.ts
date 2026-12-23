@@ -285,7 +285,7 @@ export function buildFirstmateTools(
         (direction || !host.authority().asked.some((words) => words.trim() !== ""))
       )
         throw new Error(
-          "Nothing spawned: while the merge decision use is on, autonomy_ask is only for the captain's own words for this task, or true with a heard direction naming its kind. Omit it otherwise: the app reads standing directions at the merge offer.",
+          "Nothing spawned: while the merge decision use is on, autonomy_ask is only for the captain's own words for this task, or true with a heard direction naming its kind. Otherwise omit it and pass leave_merging_to_project true: the app reads standing directions at the merge offer.",
         );
       // The message's pictures ride the brief, which goes out before the
       // message attaches to the new task below.

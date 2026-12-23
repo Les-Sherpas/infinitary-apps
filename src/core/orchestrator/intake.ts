@@ -508,14 +508,20 @@ export class TaskIntake {
     // A standing direction sets merging only as work starts (docs/delivery-
     // rigor.md, "Merging set at start from a direction"), and this work starts
     // in this call: while one heard from the captain could set it, a change
-    // whose spawn said nothing of its merging is refused before a row exists.
+    // in a project that asks first, whose spawn said nothing of its merging,
+    // is refused before a row exists. A project that merges on its own needs
+    // no direction to merge, so its spawn passes.
+    const merging =
+      input.merging === "unsaid" && boundRepoId !== null
+        ? effectiveTaskPolicies(
+            { kind: "work", status: "open", shape },
+            this.options.tasks.repoOf(boundRepoId),
+          )?.autonomy
+        : undefined;
     if (
-      input.merging === "unsaid" &&
       boundRepoId !== null &&
-      effectiveTaskPolicies(
-        { kind: "work", status: "open", shape },
-        this.options.tasks.repoOf(boundRepoId),
-      )?.autonomy.source === "project" &&
+      merging?.source === "project" &&
+      merging.value === false &&
       this.host.directionCanSetMerging(boundRepoId)
     )
       throw new Error(START_DIRECTION_UNSET);

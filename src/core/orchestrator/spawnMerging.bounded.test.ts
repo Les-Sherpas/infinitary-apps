@@ -7,10 +7,10 @@
  *
  *   While the merge decision use is on and a standing direction heard from
  *   the captain is served to the work, the first mate's spawn of a change in
- *   a project that starts now and says nothing of its merging is refused
- *   with nothing filed, naming both ways that pass; every other spawn is
- *   filed in that same call, starts in it unless it was queued, and waits on
- *   no ready-start wake.
+ *   a project that asks first, started now and saying nothing of its
+ *   merging, is refused with nothing filed, naming both ways that pass;
+ *   every other spawn is filed in that same call, starts in it unless it was
+ *   queued, and waits on no ready-start wake.
  *
  * Every case up to the bound: four things the spawn says of merging
  * (nothing, left to the project on purpose, autonomy_ask true or false on
@@ -18,7 +18,8 @@
  * now, the same change queued for later, an answer in a project, work in
  * the project's folder, work with no project), and four states of the
  * directions (the merge use on with a heard direction, on with only an
- * unheard one, off with a heard one, on with none).
+ * unheard one, off with a heard one, on with none), each in a project that
+ * asks first and in one that merges on its own.
  */
 import { expect, it, vi } from "vitest";
 import { fakeClockEachTest, setup, tick, toolsOf } from "../../../tests/helpers/firstmateHarness";
@@ -31,20 +32,29 @@ fakeClockEachTest();
 const MERGING = ["unsaid", "project", "words-on", "words-off"] as const;
 const WORK = ["change", "queued", "answer", "folder", "no-project"] as const;
 const DIRECTIONS = ["heard", "unheard", "use-off", "none"] as const;
+const PROJECT = ["asks-first", "merges"] as const;
 
 type Case = {
   merging: (typeof MERGING)[number];
   work: (typeof WORK)[number];
   directions: (typeof DIRECTIONS)[number];
+  project: (typeof PROJECT)[number];
 };
 
 const CASES: Case[] = MERGING.flatMap((merging) =>
-  WORK.flatMap((work) => DIRECTIONS.map((directions) => ({ merging, work, directions }))),
+  WORK.flatMap((work) =>
+    DIRECTIONS.flatMap((directions) =>
+      PROJECT.map((project) => ({ merging, work, directions, project })),
+    ),
+  ),
 );
 
 /** Whether the rule above refuses the spawn, worked out from the case alone. */
 const refused = (c: Case) =>
-  c.merging === "unsaid" && c.work === "change" && c.directions === "heard";
+  c.merging === "unsaid" &&
+  c.work === "change" &&
+  c.directions === "heard" &&
+  c.project === "asks-first";
 
 const TITLE = "Repair the held batch";
 
@@ -66,6 +76,7 @@ async function run(c: Case): Promise<string[]> {
     },
   });
   const { repo } = await h.repos.setup({ kind: "init", name: "harbor" });
+  h.repos.configure(repo.id, { autonomy: c.project === "merges" });
   // d:d-9yi5fx's item 1 in a project's words; scoped everywhere so work with no project is served it too.
   if (c.directions !== "none")
     (h.knowledge as KnowledgeService).directions.change({
@@ -137,12 +148,14 @@ async function run(c: Case): Promise<string[]> {
   return broken;
 }
 
-it(`refuses only a change started now that says nothing of its merging while a heard direction applies, in every one of the ${CASES.length} cases`, async () => {
+it(`refuses only a change started now in a project that asks first that says nothing of its merging while a heard direction applies, in every one of the ${CASES.length} cases`, async () => {
   const failures: string[] = [];
   for (const c of CASES) {
     const broken = await run(c);
     if (broken.length)
-      failures.push(`${c.merging} / ${c.work} / ${c.directions}: ${broken.join("; ")}`);
+      failures.push(
+        `${c.merging} / ${c.work} / ${c.directions} / ${c.project}: ${broken.join("; ")}`,
+      );
   }
   expect(failures).toEqual([]);
 }, 300_000);

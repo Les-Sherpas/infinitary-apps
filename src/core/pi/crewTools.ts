@@ -440,7 +440,7 @@ const SHAPE_FIELD_RULES = {
     "Low, medium or high; premium needs the captain's premium ask. To the captain a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
   kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. The classifier sorts what you omit; review is host-owned.",
   delivery_ask:
-    "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged.",
+    "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged. Or when a standing direction says so, cited in direction.",
   basis: BASIS_DESCRIPTION,
   premium_ask:
     'True only when the user asked for an on demand (premium) model or the best model in words, or clicked your "Try an on demand model" action. Never your own judgment.',
@@ -450,7 +450,8 @@ const SHAPE_FIELD_RULES = {
     "The user-named model, as the task-settings guide says. Only when named by the user; it wins when available; otherwise the task waits for a computer serving it. Omit for normal routing.",
   escalate_from:
     "Task (id or key) whose result the user rejected, only under the escalation rule. The host stops that attempt, keeps its branch and report, and runs this one a tier up.",
-  rigor_ask: "Only when the user said in words how careful to be.",
+  rigor_ask:
+    "Only when the user said in words how careful to be. Or when a standing direction says so, cited in direction.",
   autonomy_ask:
     "Only when the user said in words whether this task merges its green work itself (true) or asks first (false). The repository default is unchanged.",
   runs_on_ask: "As update_task's runs_on.",
@@ -703,7 +704,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       leave_merging_to_project: Type.Optional(
         Type.Boolean({
           description:
-            "True when no heard direction lets this change's kind merge on its own, so its merging stays with its project and the merge offer. While the merge decision use is on and a direction heard from the captain is served to it, a project change started now with neither this nor autonomy_ask is refused: such a direction sets merging only as work starts.",
+            "True when no heard direction lets this change's kind merge on its own, so its merging stays with its project and the merge offer. While the merge decision use is on and a direction heard from the captain is served to it, a change started now in a project that asks first, with neither this nor autonomy_ask, is refused: such a direction sets merging only as work starts.",
         }),
       ),
       goal: Type.String({
