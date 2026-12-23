@@ -39,8 +39,8 @@ import { followOverlayLending } from "./lendDraft";
 import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorCardAnswers } from "./savedCardAnswers";
 import { shownEntry, withoutKey } from "./stack";
-import { followStageBoard } from "./stageBoard";
 import { openNotifiedCard, type StackSlice, stackSlice } from "./stackActions";
+import { followStageBoard } from "./stageBoard";
 import { STRIP_ROUNDS } from "./strip";
 import { type VoiceSlice, voiceSlice } from "./voice";
 

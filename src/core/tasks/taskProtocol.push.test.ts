@@ -551,7 +551,12 @@ describe("the delta carrier (task-system P5)", () => {
       const f = sentByHand();
       f.tasks.create({ id: "notes", title: "Draft the notes", prompt: "Draft them", repoId: "r1" });
       await f.settle();
-      f.tasks.create({ id: "changes", title: "List the changes", prompt: "List them", repoId: "r1" });
+      f.tasks.create({
+        id: "changes",
+        title: "List the changes",
+        prompt: "List them",
+        repoId: "r1",
+      });
       await f.settle();
       expect(f.carried().map((push) => push.channel)).toEqual(["inf:tasks"]);
       expect(f.sends).toHaveLength(1);
@@ -570,7 +575,12 @@ describe("the delta carrier (task-system P5)", () => {
       f.tasks.create({ id: "notes", title: "Draft the notes", prompt: "Draft them", repoId: "r1" });
       await f.settle();
       f.sendAll();
-      f.tasks.create({ id: "changes", title: "List the changes", prompt: "List them", repoId: "r1" });
+      f.tasks.create({
+        id: "changes",
+        title: "List the changes",
+        prompt: "List them",
+        repoId: "r1",
+      });
       await f.settle();
       f.tasks.archive.purge();
       await f.settle();
