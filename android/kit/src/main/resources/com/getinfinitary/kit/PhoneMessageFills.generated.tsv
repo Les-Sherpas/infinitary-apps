@@ -1022,6 +1022,7 @@ cardPlanCritiqueDone	model,serious,worthRaising
 cardPlanCritiqueEarlier	model	
 cardPlanCritiqueFailed		
 cardPlanCritiqueNoModel		
+cardPlanCritiquePickedMiss	model,reason	
 cardPlanCritiqueRunning	model	
 cardPlanCritiqueStarted		
 cardPlanCritiqueStartedWords	words	
@@ -1108,6 +1109,16 @@ cardRequiredActionTerminalWhere	computers
 cardRequiredActionWaits	task	
 cardRequiredActionsLead		
 cardReviewFinding		
+cardReviewModelAt	button,level	
+cardReviewModelAutoDetail		
+cardReviewModelAutoDirection	model	
+cardReviewModelBuilt		
+cardReviewModelChevron	button	
+cardReviewModelChevronPicked	button,model	
+cardReviewModelHead	button	
+cardReviewModelNone		
+cardReviewModelPlanned		
+cardReviewModelWith	button,model	
 cardRevisedPartsNew	count	count
 cardRevisedPartsRemoved	count	count
 cardRevisedRemoved	count	
@@ -1368,6 +1379,8 @@ commandCardsPreviousQuestion
 commandCardsPreviousTab		
 commandCardsPreviousTabWords		
 commandCardsQuestionWords		
+commandCardsReviewModel		
+commandCardsReviewModelWords		
 commandCardsSelectWords		
 commandCardsSelectWordsWords		
 commandCardsShare		
@@ -5339,6 +5352,7 @@ refuseSettingsIsWaitingForADictationKey
 refuseShowABrowserPageYouControlFirst		
 refuseShowABrowserWithControlAvailableFirst		
 refuseShowACardBesideABrowserPageFirst		
+refuseShowACardWithAModelMenu		
 refuseShowAStartedTaskThatCanMove		
 refuseShowAStartedTaskThatCanSwitchModel		
 refuseShowAStartedTasksRecordFirst		

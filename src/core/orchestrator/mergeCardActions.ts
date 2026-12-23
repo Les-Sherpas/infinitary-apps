@@ -35,6 +35,7 @@ import { approvableOffer, matchesOfferDestination, taskPull } from "./mergeAutho
 import { publicationRepo } from "./publicationRepo";
 import { offeredDraftReview, offeredPullReview } from "./pullReviews";
 import { readerWroteCard } from "./readerData";
+import type { PickTarget } from "./reviewModelMenu";
 import type { MergeBehind } from "./settleCardFacts";
 import type { MergeActor } from "./settleRefusals";
 import { mergesInOwnBatch } from "./workShape";
@@ -455,15 +456,29 @@ export class MergeCardActions {
    * What the app cannot start it says in the feed and wakes the first mate
    * with at once, to start the review as on any Careful task.
    */
-  async reviewFromCard(card: Card, taskId: string, label: string): Promise<void> {
+  async reviewFromCard(
+    card: Card,
+    taskId: string,
+    label: string,
+    /** Where the model picked on the button's menu leads; absent for Auto, the app's choice as before. */
+    picked?: Promise<PickTarget>,
+  ): Promise<void> {
     const builder = this.core.options.tasks.get(taskId);
     if (!builder || TaskService.isClosed(builder)) return;
     try {
+      const target = await picked;
+      // A picked model that cannot review now starts nothing, and the press is undone saying why.
+      if (target && "miss" in target)
+        throw new Error(
+          `${target.name}, the model picked on the card, cannot review now: ${target.why}.`,
+        );
       const { taskId: reviewId, review: assigned } = await this.core.intake.commissionReview(
         {
           title: `Review: ${builder.title}`,
           intent: builder.intent ?? { goal: builder.goal?.trim() || builder.title, userWords: "" },
           ...(builder.repoId ? { repoId: builder.repoId } : {}),
+          ...(target && "named" in target ? { named: target.named } : {}),
+          ...(target && "level" in target ? { level: target.level } : {}),
         },
         builder.id,
       );

@@ -68,6 +68,8 @@
   "commandCardsPreviousTab": "Předchozí záložka",
   "commandCardsPreviousTabWords": "úkol, záložka",
   "commandCardsQuestionWords": "rozhodnutí, vybrat, možnost, odpověď, skočit",
+  "commandCardsReviewModel": "Vybrat model pro kontrolu této karty",
+  "commandCardsReviewModelWords": "model, kritika, kontrola, pečlivě, vybrat, úroveň, nabídka",
   "commandCardsSelectWords": "Vybrat slova v kartě",
   "commandCardsSelectWordsWords": "vizuální, vim, vybrat, zvýraznit, kopírovat, anotovat",
   "commandCardsShare": "Sdílet kartu jako odkaz",

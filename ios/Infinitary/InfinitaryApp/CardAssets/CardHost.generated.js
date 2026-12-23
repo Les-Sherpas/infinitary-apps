@@ -40641,6 +40641,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Critique: not run, because no model can take it now.`;
   }
+  function cardPlanCritiquePickedMiss(input2) {
+    const model = input2.model;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقاد: لم يجرِ على ${model}. ${reason}.`;
+      case "cs":
+        return `Kritika: neproběhla na modelu ${model}. ${reason}.`;
+      case "de":
+        return `Kritik: nicht auf ${model} gelaufen. ${reason}.`;
+      case "es":
+        return `Crítica: no se hizo con ${model}. ${reason}.`;
+      case "fr":
+        return `Critique : non lancée sur ${model}. ${reason}.`;
+      case "ja":
+        return `批評：${model}では実行していません。${reason}。`;
+      case "ko":
+        return `비평: ${model}에서 진행하지 않았습니다. ${reason}.`;
+      case "pl":
+        return `Krytyka: nie uruchomiono na modelu ${model}. ${reason}.`;
+      case "pt-BR":
+        return `Crítica: não rodou no ${model}. ${reason}.`;
+      case "ru":
+        return `Критика: не запускалась на ${model}. ${reason}.`;
+      case "vi":
+        return `Phản biện: chưa chạy trên ${model}. ${reason}.`;
+      case "zh-Hans":
+        return `评审：未在 ${model} 上进行。${reason}。`;
+      case "zh-Hant":
+        return `評審：未在 ${model} 上進行。${reason}。`;
+      case "en-XA":
+        return `[Çŕîţîǫûé: ñöţ ŕûñ öñ ${model}. ${reason}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Critique: not run on ‬${model}‮. ‬${reason}‮.‬`;
+    }
+    return `Critique: not run on ${model}. ${reason}.`;
+  }
   function cardPlanCritiqueRunning(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
@@ -43786,6 +43823,365 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Review finding‬`;
     }
     return `Review finding`;
+  }
+  function cardReviewModelAt(input2) {
+    const button = input2.button;
+    const level = input2.level;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${button} بمستوى ${level}`;
+      case "cs":
+        return `${button} na úrovni ${level}`;
+      case "de":
+        return `${button} auf ${level}`;
+      case "es":
+        return `${button} en ${level}`;
+      case "fr":
+        return `${button} au niveau ${level}`;
+      case "ja":
+        return `${level}で${button}`;
+      case "ko":
+        return `${level}에서 ${button}`;
+      case "pl":
+        return `${button}, poziom ${level}`;
+      case "pt-BR":
+        return `${button} no nível ${level}`;
+      case "ru":
+        return `${button} на уровне ${level}`;
+      case "vi":
+        return `${button} ở mức ${level}`;
+      case "zh-Hans":
+        return `以${level}${button}`;
+      case "zh-Hant":
+        return `以${level}${button}`;
+      case "en-XA":
+        return `[${button} áţ ${level} ~~]`;
+      case "ar-XB":
+        return `${button}‮ at ‬${level}`;
+    }
+    return `${button} at ${level}`;
+  }
+  function cardReviewModelAutoDetail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يختار التطبيق، كما يفعل اليوم`;
+      case "cs":
+        return `Vybere aplikace, jako dnes`;
+      case "de":
+        return `Die App wählt, wie bisher`;
+      case "es":
+        return `La app elige, como hasta ahora`;
+      case "fr":
+        return `L’app choisit, comme aujourd’hui`;
+      case "ja":
+        return `これまでどおりアプリが選びます`;
+      case "ko":
+        return `지금처럼 앱이 고릅니다`;
+      case "pl":
+        return `Aplikacja wybiera, jak dotąd`;
+      case "pt-BR":
+        return `O app escolhe, como hoje`;
+      case "ru":
+        return `Приложение выбирает, как сейчас`;
+      case "vi":
+        return `Ứng dụng tự chọn, như hiện nay`;
+      case "zh-Hans":
+        return `由应用选择，和现在一样`;
+      case "zh-Hant":
+        return `由 App 選擇，和現在一樣`;
+      case "en-XA":
+        return `[Ţĥé áþþ çĥööšéš, áš îţ ðöéš ţöðáý ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app chooses, as it does today‬`;
+    }
+    return `The app chooses, as it does today`;
+  }
+  function cardReviewModelAutoDirection(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار التطبيق بحسب توجيهك الدائم: ${model}`;
+      case "cs":
+        return `Volba aplikace podle vašeho trvalého pokynu: ${model}`;
+      case "de":
+        return `Die Wahl der App nach Ihrer dauerhaften Anweisung: ${model}`;
+      case "es":
+        return `La elección de la app según tu indicación permanente: ${model}`;
+      case "fr":
+        return `Le choix de l’app selon votre consigne permanente : ${model}`;
+      case "ja":
+        return `あなたの常設の指示によるアプリの選択: ${model}`;
+      case "ko":
+        return `상시 지시에 따른 앱의 선택: ${model}`;
+      case "pl":
+        return `Wybór aplikacji według twojej stałej wskazówki: ${model}`;
+      case "pt-BR":
+        return `A escolha do app pela sua orientação permanente: ${model}`;
+      case "ru":
+        return `Выбор приложения по вашему постоянному указанию: ${model}`;
+      case "vi":
+        return `Lựa chọn của ứng dụng theo chỉ dẫn thường trực của bạn: ${model}`;
+      case "zh-Hans":
+        return `按你的长期指示，应用的选择：${model}`;
+      case "zh-Hant":
+        return `依你的長期指示，App 的選擇：${model}`;
+      case "en-XA":
+        return `[Ţĥé áþþ'š þîçķ ƀý ýöûŕ šţáñðîñĝ ðîŕéçţîöñ: ${model} ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app's pick by your standing direction: ‬${model}`;
+    }
+    return `The app's pick by your standing direction: ${model}`;
+  }
+  function cardReviewModelBuilt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بنى هذا`;
+      case "cs":
+        return `Postavil toto`;
+      case "de":
+        return `Hat das gebaut`;
+      case "es":
+        return `Construyó esto`;
+      case "fr":
+        return `A construit ceci`;
+      case "ja":
+        return `これを構築`;
+      case "ko":
+        return `이것을 만듦`;
+      case "pl":
+        return `Zbudował to`;
+      case "pt-BR":
+        return `Construiu isto`;
+      case "ru":
+        return `Собрала это`;
+      case "vi":
+        return `Đã xây dựng việc này`;
+      case "zh-Hans":
+        return `构建了这个`;
+      case "zh-Hant":
+        return `建構了這個`;
+      case "en-XA":
+        return `[Ɓûîļţ ţĥîš ~~~~]`;
+      case "ar-XB":
+        return `‮Built this‬`;
+    }
+    return `Built this`;
+  }
+  function cardReviewModelChevron(input2) {
+    const button = input2.button;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر نموذجًا لـ ${button}`;
+      case "cs":
+        return `Vybrat model pro ${button}`;
+      case "de":
+        return `Modell für ${button} wählen`;
+      case "es":
+        return `Elegir un modelo para ${button}`;
+      case "fr":
+        return `Choisir un modèle pour ${button}`;
+      case "ja":
+        return `${button}のモデルを選ぶ`;
+      case "ko":
+        return `${button}에 쓸 모델 선택`;
+      case "pl":
+        return `Wybierz model dla: ${button}`;
+      case "pt-BR":
+        return `Escolher um modelo para ${button}`;
+      case "ru":
+        return `Выбрать модель для «${button}»`;
+      case "vi":
+        return `Chọn mô hình cho ${button}`;
+      case "zh-Hans":
+        return `为${button}选择模型`;
+      case "zh-Hant":
+        return `為${button}選擇模型`;
+      case "en-XA":
+        return `[Çĥööšé á ɱöðéļ ƒöŕ ${button} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Choose a model for ‬${button}`;
+    }
+    return `Choose a model for ${button}`;
+  }
+  function cardReviewModelChevronPicked(input2) {
+    const button = input2.button;
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر نموذجًا لـ ${button}، الآن ${model}. يمسحه Delete`;
+      case "cs":
+        return `Vybrat model pro ${button}, teď ${model}. Delete jej zruší`;
+      case "de":
+        return `Modell für ${button} wählen, jetzt ${model}. Entf löscht es`;
+      case "es":
+        return `Elegir un modelo para ${button}, ahora ${model}. Suprimir lo quita`;
+      case "fr":
+        return `Choisir un modèle pour ${button}, actuellement ${model}. Suppr l’efface`;
+      case "ja":
+        return `${button}のモデルを選ぶ。現在は${model}。Deleteで解除`;
+      case "ko":
+        return `${button}에 쓸 모델 선택, 현재 ${model}. Delete로 해제`;
+      case "pl":
+        return `Wybierz model dla: ${button}, teraz ${model}. Delete go usuwa`;
+      case "pt-BR":
+        return `Escolher um modelo para ${button}, agora ${model}. Delete limpa`;
+      case "ru":
+        return `Выбрать модель для «${button}», сейчас ${model}. Delete сбрасывает`;
+      case "vi":
+        return `Chọn mô hình cho ${button}, hiện là ${model}. Delete để xoá`;
+      case "zh-Hans":
+        return `为${button}选择模型，当前为 ${model}。按 Delete 清除`;
+      case "zh-Hant":
+        return `為${button}選擇模型，目前為 ${model}。按 Delete 清除`;
+      case "en-XA":
+        return `[Çĥööšé á ɱöðéļ ƒöŕ ${button}, ñöŵ ${model}. Ðéļéţé çļéáŕš îţ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Choose a model for ‬${button}‮, now ‬${model}‮. Delete clears it‬`;
+    }
+    return `Choose a model for ${button}, now ${model}. Delete clears it`;
+  }
+  function cardReviewModelHead(input2) {
+    const button = input2.button;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${button} باستخدام`;
+      case "cs":
+        return `${button} s modelem`;
+      case "de":
+        return `${button} mit`;
+      case "es":
+        return `${button} con`;
+      case "fr":
+        return `${button} avec`;
+      case "ja":
+        return `${button}に使うモデル`;
+      case "ko":
+        return `${button}에 쓸 모델`;
+      case "pl":
+        return `${button}, model`;
+      case "pt-BR":
+        return `${button} com`;
+      case "ru":
+        return `${button} на модели`;
+      case "vi":
+        return `${button} bằng`;
+      case "zh-Hans":
+        return `${button}所用模型`;
+      case "zh-Hant":
+        return `${button}所用模型`;
+      case "en-XA":
+        return `[${button} ŵîţĥ ~~]`;
+      case "ar-XB":
+        return `${button}‮ with‬`;
+    }
+    return `${button} with`;
+  }
+  function cardReviewModelNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد نموذج في هذا المستوى يمكنه تولّي هذه المراجعة الآن`;
+      case "cs":
+        return `Tuto kontrolu teď nemůže převzít žádný model na této úrovni`;
+      case "de":
+        return `Kein Modell auf dieser Stufe kann diese Prüfung jetzt übernehmen`;
+      case "es":
+        return `Ningún modelo de este nivel puede hacer esta revisión ahora`;
+      case "fr":
+        return `Aucun modèle de ce niveau ne peut faire cette relecture maintenant`;
+      case "ja":
+        return `このレベルでこのレビューを引き受けられるモデルは今ありません`;
+      case "ko":
+        return `지금 이 수준에서 이 검토를 맡을 수 있는 모델이 없습니다`;
+      case "pl":
+        return `Żaden model na tym poziomie nie może teraz przejąć tego przeglądu`;
+      case "pt-BR":
+        return `Nenhum modelo deste nível pode fazer esta revisão agora`;
+      case "ru":
+        return `Ни одна модель этого уровня сейчас не может взять эту проверку`;
+      case "vi":
+        return `Không mô hình nào ở mức này nhận được lần xem xét này lúc này`;
+      case "zh-Hans":
+        return `此级别目前没有模型能接这次审查`;
+      case "zh-Hant":
+        return `此級別目前沒有模型能接這次審查`;
+      case "en-XA":
+        return `[Ñö ɱöðéļ áţ ţĥîš ļéṽéļ çáñ ţáķé ţĥîš ŕéṽîéŵ ñöŵ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No model at this level can take this review now‬`;
+    }
+    return `No model at this level can take this review now`;
+  }
+  function cardReviewModelPlanned() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطّط لهذا`;
+      case "cs":
+        return `Naplánoval toto`;
+      case "de":
+        return `Hat das geplant`;
+      case "es":
+        return `Planificó esto`;
+      case "fr":
+        return `A planifié ceci`;
+      case "ja":
+        return `これを計画`;
+      case "ko":
+        return `이것을 계획함`;
+      case "pl":
+        return `Zaplanował to`;
+      case "pt-BR":
+        return `Planejou isto`;
+      case "ru":
+        return `Спланировала это`;
+      case "vi":
+        return `Đã lập kế hoạch này`;
+      case "zh-Hans":
+        return `规划了这个`;
+      case "zh-Hant":
+        return `規劃了這個`;
+      case "en-XA":
+        return `[Þļáññéð ţĥîš ~~~~]`;
+      case "ar-XB":
+        return `‮Planned this‬`;
+    }
+    return `Planned this`;
+  }
+  function cardReviewModelWith(input2) {
+    const button = input2.button;
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${button} باستخدام ${model}`;
+      case "cs":
+        return `${button} s modelem ${model}`;
+      case "de":
+        return `${button} mit ${model}`;
+      case "es":
+        return `${button} con ${model}`;
+      case "fr":
+        return `${button} avec ${model}`;
+      case "ja":
+        return `${model}で${button}`;
+      case "ko":
+        return `${model}(으)로 ${button}`;
+      case "pl":
+        return `${button}, model ${model}`;
+      case "pt-BR":
+        return `${button} com ${model}`;
+      case "ru":
+        return `${button} на ${model}`;
+      case "vi":
+        return `${button} bằng ${model}`;
+      case "zh-Hans":
+        return `用 ${model} ${button}`;
+      case "zh-Hant":
+        return `用 ${model} ${button}`;
+      case "en-XA":
+        return `[${button} ŵîţĥ ${model} ~~]`;
+      case "ar-XB":
+        return `${button}‮ with ‬${model}`;
+    }
+    return `${button} with ${model}`;
   }
   function cardRevisedPartsNew(input2) {
     const count = formatNumber(input2.count);
@@ -54522,6 +54918,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮decision, pick, option, answer, jump‬`;
     }
     return `decision, pick, option, answer, jump`;
+  }
+  function commandCardsReviewModel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر نموذجًا لمراجعة هذه البطاقة`;
+      case "cs":
+        return `Vybrat model pro kontrolu této karty`;
+      case "de":
+        return `Modell für die Prüfung dieser Karte wählen`;
+      case "es":
+        return `Elegir un modelo para la revisión de esta tarjeta`;
+      case "fr":
+        return `Choisir un modèle pour la relecture de cette carte`;
+      case "ja":
+        return `このカードのレビューに使うモデルを選ぶ`;
+      case "ko":
+        return `이 카드의 검토에 쓸 모델 선택`;
+      case "pl":
+        return `Wybierz model do przeglądu tej karty`;
+      case "pt-BR":
+        return `Escolher um modelo para a revisão deste cartão`;
+      case "ru":
+        return `Выбрать модель для проверки этой карточки`;
+      case "vi":
+        return `Chọn mô hình cho lần xem xét của thẻ này`;
+      case "zh-Hans":
+        return `为这张卡片的审查选择模型`;
+      case "zh-Hant":
+        return `為這張卡片的審查選擇模型`;
+      case "en-XA":
+        return `[Çĥööšé á ɱöðéļ ƒöŕ ţĥîš çáŕð'š ŕéṽîéŵ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Choose a model for this card's review‬`;
+    }
+    return `Choose a model for this card's review`;
+  }
+  function commandCardsReviewModelWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نموذج، انتقاد، مراجعة، بعناية، اختيار، مستوى، قائمة`;
+      case "cs":
+        return `model, kritika, kontrola, pečlivě, vybrat, úroveň, nabídka`;
+      case "de":
+        return `Modell, Kritik, Prüfung, sorgfältig, wählen, Stufe, Menü`;
+      case "es":
+        return `modelo, criticar, revisar, con cuidado, elegir, nivel, menú`;
+      case "fr":
+        return `modèle, critiquer, relire, attentivement, choisir, niveau, menu`;
+      case "ja":
+        return `モデル, 批評, レビュー, 慎重, 選ぶ, レベル, メニュー`;
+      case "ko":
+        return `모델, 비평, 검토, 신중히, 선택, 수준, 메뉴`;
+      case "pl":
+        return `model, krytyka, przegląd, starannie, wybierz, poziom, menu`;
+      case "pt-BR":
+        return `modelo, criticar, revisar, com cuidado, escolher, nível, menu`;
+      case "ru":
+        return `модель, критика, проверка, тщательно, выбрать, уровень, меню`;
+      case "vi":
+        return `mô hình, phản biện, xem xét, kỹ, chọn, mức, menu`;
+      case "zh-Hans":
+        return `模型, 评审, 审查, 仔细, 选择, 级别, 菜单`;
+      case "zh-Hant":
+        return `模型, 評審, 審查, 仔細, 選擇, 級別, 選單`;
+      case "en-XA":
+        return `[ɱöðéļ, çŕîţîǫûé, ŕéṽîéŵ, çáŕéƒûļļý, çĥööšé, þîçķ, ļéṽéļ, ðŕöþðöŵñ ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮model, critique, review, carefully, choose, pick, level, dropdown‬`;
+    }
+    return `model, critique, review, carefully, choose, pick, level, dropdown`;
   }
   function commandCardsSelectWords() {
     switch (currentLanguage()) {
@@ -159792,6 +160258,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show a card beside a browser page first‬`;
     }
     return `Show a card beside a browser page first`;
+  }
+  function refuseShowACardWithAModelMenu() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج`;
+      case "cs":
+        return `Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení`;
+      case "de":
+        return `Zeigen Sie zuerst Kritik auf einer Plankarte oder Sorgfältig prüfen auf einer Merge-Karte`;
+      case "es":
+        return `Primero muestra Criticar en una tarjeta de plan o Revisar con cuidado en una tarjeta de fusión`;
+      case "fr":
+        return `Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion`;
+      case "ja":
+        return `先に計画カードの批評か、マージカードの慎重にレビューを表示してください`;
+      case "ko":
+        return `먼저 계획 카드의 비평이나 병합 카드의 신중히 검토를 표시하세요`;
+      case "pl":
+        return `Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia`;
+      case "pt-BR":
+        return `Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge`;
+      case "ru":
+        return `Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния`;
+      case "vi":
+        return `Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Xem xét kỹ trên thẻ hợp nhất trước`;
+      case "zh-Hans":
+        return `请先显示计划卡片的评审或合并卡片的仔细审查`;
+      case "zh-Hant":
+        return `請先顯示計畫卡片的評審或合併卡片的仔細審查`;
+      case "en-XA":
+        return `[Šĥöŵ á þļáñ çáŕð'š Çŕîţîǫûé öŕ á ɱéŕĝé çáŕð'š Ŕéṽîéŵ çáŕéƒûļļý ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show a plan card's Critique or a merge card's Review carefully first‬`;
+    }
+    return `Show a plan card's Critique or a merge card's Review carefully first`;
   }
   function refuseShowAStartedTaskThatCanMove() {
     switch (currentLanguage()) {
@@ -315261,6 +315762,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardPlanCritiqueEarlier,
     cardPlanCritiqueFailed,
     cardPlanCritiqueNoModel,
+    cardPlanCritiquePickedMiss,
     cardPlanCritiqueRunning,
     cardPlanCritiqueStarted,
     cardPlanCritiqueStartedWords,
@@ -315347,6 +315849,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRequiredActionWaits,
     cardRequiredActionsLead,
     cardReviewFinding,
+    cardReviewModelAt,
+    cardReviewModelAutoDetail,
+    cardReviewModelAutoDirection,
+    cardReviewModelBuilt,
+    cardReviewModelChevron,
+    cardReviewModelChevronPicked,
+    cardReviewModelHead,
+    cardReviewModelNone,
+    cardReviewModelPlanned,
+    cardReviewModelWith,
     cardRevisedPartsNew,
     cardRevisedPartsRemoved,
     cardRevisedRemoved,
@@ -315607,6 +316119,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCardsPreviousTab,
     commandCardsPreviousTabWords,
     commandCardsQuestionWords,
+    commandCardsReviewModel,
+    commandCardsReviewModelWords,
     commandCardsSelectWords,
     commandCardsSelectWordsWords,
     commandCardsShare,
@@ -318358,6 +318872,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseShowABrowserPageYouControlFirst,
     refuseShowABrowserWithControlAvailableFirst,
     refuseShowACardBesideABrowserPageFirst,
+    refuseShowACardWithAModelMenu,
     refuseShowAStartedTaskThatCanMove,
     refuseShowAStartedTaskThatCanSwitchModel,
     refuseShowAStartedTasksRecordFirst,
@@ -323274,6 +323789,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardPlanCritiqueEarlier": ["model"],
     "cardPlanCritiqueFailed": [],
     "cardPlanCritiqueNoModel": [],
+    "cardPlanCritiquePickedMiss": ["model", "reason"],
     "cardPlanCritiqueRunning": ["model"],
     "cardPlanCritiqueStarted": [],
     "cardPlanCritiqueStartedWords": ["words"],
@@ -323360,6 +323876,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRequiredActionWaits": ["task"],
     "cardRequiredActionsLead": [],
     "cardReviewFinding": [],
+    "cardReviewModelAt": ["button", "level"],
+    "cardReviewModelAutoDetail": [],
+    "cardReviewModelAutoDirection": ["model"],
+    "cardReviewModelBuilt": [],
+    "cardReviewModelChevron": ["button"],
+    "cardReviewModelChevronPicked": ["button", "model"],
+    "cardReviewModelHead": ["button"],
+    "cardReviewModelNone": [],
+    "cardReviewModelPlanned": [],
+    "cardReviewModelWith": ["button", "model"],
     "cardRevisedPartsNew": ["count"],
     "cardRevisedPartsRemoved": ["count"],
     "cardRevisedRemoved": ["count"],
@@ -323620,6 +324146,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCardsPreviousTab": [],
     "commandCardsPreviousTabWords": [],
     "commandCardsQuestionWords": [],
+    "commandCardsReviewModel": [],
+    "commandCardsReviewModelWords": [],
     "commandCardsSelectWords": [],
     "commandCardsSelectWordsWords": [],
     "commandCardsShare": [],
@@ -326371,6 +326899,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseShowABrowserPageYouControlFirst": [],
     "refuseShowABrowserWithControlAvailableFirst": [],
     "refuseShowACardBesideABrowserPageFirst": [],
+    "refuseShowACardWithAModelMenu": [],
     "refuseShowAStartedTaskThatCanMove": [],
     "refuseShowAStartedTaskThatCanSwitchModel": [],
     "refuseShowAStartedTasksRecordFirst": [],
@@ -338272,6 +338801,21 @@ ${FRAME_KEYBOARD_SCRIPT}
         return searchWords(commandCardsChoice4Words());
       }
     },
+    // The shown card's review button's model menu (docs/delivery-rigor.md,
+    // "Choosing the model that reviews"): opens it, which starts nothing.
+    "cards.review-model": {
+      get label() {
+        return commandCardsReviewModel();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [{ key: "2", meta: true, alt: true }],
+      get searchWords() {
+        return searchWords(commandCardsReviewModelWords());
+      }
+    },
     // The window's parts in turn (docs/keyboard.md, "Parts of the window"):
     // F6 as other desktop apps move between their panes. A function key needs
     // no modifier; on a Mac it may need Fn, so it can be changed like any key.
@@ -346163,7 +346707,8 @@ ${startersHtml()}`;
        * (`card-annotations`), a note's place (`card-note-places`), a button
        * that carries the field (`choice-attachments`), the Crewmate tab's
        * files (`crewmate-tab-files`), the exact update seen
-       * (`card-current-update-seen`) and shared card drafts (`card-drafts`).
+       * (`card-current-update-seen`), shared card drafts (`card-drafts`) and
+       * the model menu on a card's review buttons (`review-model-menu`).
        */
       cardAnnotations: literal(true).optional(),
       notePlaces: literal(true).optional(),
@@ -346171,6 +346716,7 @@ ${startersHtml()}`;
       crewmateFiles: literal(true).optional(),
       seenUpdates: literal(true).optional(),
       cardDrafts: literal(true).optional(),
+      reviewModelMenu: literal(true).optional(),
       heardAt: number().int().nonnegative().nullable(),
       caughtUp: number().int().nonnegative(),
       /**

@@ -963,6 +963,7 @@
 "cardPlanCritiqueEarlier" = "الانتقاد: انتهى على %1$@، على إصدار سابق من هذه الخطة.";
 "cardPlanCritiqueFailed" = "الانتقاد: لم يجرِ، لأن التطبيق لم يستطع بدءه.";
 "cardPlanCritiqueNoModel" = "الانتقاد: لم يجرِ، لأنه لا يوجد نموذج يمكنه تولّيه الآن.";
+"cardPlanCritiquePickedMiss" = "الانتقاد: لم يجرِ على %1$@. %2$@.";
 "cardPlanCritiqueRunning" = "الانتقاد: يجري على %1$@.";
 "cardPlanCritiqueStarted" = "بدأ الانتقاد. تعود هذه البطاقة حين يصل الانتقاد.";
 "cardPlanCritiqueStartedWords" = "بدأ الانتقاد، مع كلماتك: %1$@. تعود هذه البطاقة حين يصل الانتقاد.";
@@ -1048,6 +1049,16 @@
 "cardRequiredActionWaits" = "تنتظر %1$@ هذه الخطوة.";
 "cardRequiredActionsLead" = "بعد الدمج، عليك أن…";
 "cardReviewFinding" = "نتيجة المراجعة";
+"cardReviewModelAt" = "%1$@ بمستوى %2$@";
+"cardReviewModelAutoDetail" = "يختار التطبيق، كما يفعل اليوم";
+"cardReviewModelAutoDirection" = "اختيار التطبيق بحسب توجيهك الدائم: %1$@";
+"cardReviewModelBuilt" = "بنى هذا";
+"cardReviewModelChevron" = "اختر نموذجًا لـ %1$@";
+"cardReviewModelChevronPicked" = "اختر نموذجًا لـ %1$@، الآن %2$@. يمسحه Delete";
+"cardReviewModelHead" = "%1$@ باستخدام";
+"cardReviewModelNone" = "لا يوجد نموذج في هذا المستوى يمكنه تولّي هذه المراجعة الآن";
+"cardReviewModelPlanned" = "خطّط لهذا";
+"cardReviewModelWith" = "%1$@ باستخدام %2$@";
 "cardRevisedRemoved" = "حُذف %1$@";
 "cardRevisedRevised" = "عُدّلت %1$@";
 "cardRevisedRewritten" = "أُعيدت كتابتها %1$@";
@@ -1292,6 +1303,8 @@
 "commandCardsPreviousTab" = "علامة التبويب السابقة";
 "commandCardsPreviousTabWords" = "مهمة, علامة تبويب";
 "commandCardsQuestionWords" = "قرار, اختيار, خيار, إجابة, انتقال";
+"commandCardsReviewModel" = "اختر نموذجًا لمراجعة هذه البطاقة";
+"commandCardsReviewModelWords" = "نموذج، انتقاد، مراجعة، بعناية، اختيار، مستوى، قائمة";
 "commandCardsSelectWords" = "تحديد كلمات في البطاقة";
 "commandCardsSelectWordsWords" = "مرئي، vim، تحديد، تمييز، نسخ، ملاحظة";
 "commandCardsShare" = "مشاركة البطاقة كرابط";
@@ -5131,6 +5144,7 @@
 "refuseShowABrowserPageYouControlFirst" = "اعرض أولًا صفحة متصفح تتحكم فيها";
 "refuseShowABrowserWithControlAvailableFirst" = "اعرض أولًا متصفحًا يمكن تولّي التحكم فيه";
 "refuseShowACardBesideABrowserPageFirst" = "اعرض أولًا بطاقة بجانب صفحة متصفح";
+"refuseShowACardWithAModelMenu" = "اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج";
 "refuseShowAStartedTaskThatCanMove" = "اعرض أولًا مهمة بدأت ويمكن نقلها إلى حاسوب آخر";
 "refuseShowAStartedTaskThatCanSwitchModel" = "اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها";
 "refuseShowAStartedTasksRecordFirst" = "اعرض أولًا سجل مهمة بدأت";

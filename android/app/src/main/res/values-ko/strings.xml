@@ -1146,6 +1146,7 @@
     <string name="cardPlanCritiqueEarlier">비평: %1$s에서 완료, 이 계획의 이전 버전에 대해.</string>
     <string name="cardPlanCritiqueFailed">비평: 실행 안 됨. 앱이 시작하지 못했습니다.</string>
     <string name="cardPlanCritiqueNoModel">비평: 실행 안 됨. 지금 맡을 수 있는 모델이 없습니다.</string>
+    <string name="cardPlanCritiquePickedMiss">비평: %1$s에서 진행하지 않았습니다. %2$s.</string>
     <string name="cardPlanCritiqueRunning">비평: %1$s에서 진행 중.</string>
     <string name="cardPlanCritiqueStarted">비평을 시작했습니다. 비평이 도착하면 이 카드가 돌아옵니다.</string>
     <string name="cardPlanCritiqueStartedWords">비평을 시작했습니다. 함께 보낸 말: %1$s. 비평이 도착하면 이 카드가 돌아옵니다.</string>
@@ -1234,6 +1235,16 @@
     <string name="cardRequiredActionWaits">%1$s 작업이 이 단계를 기다리고 있어요.</string>
     <string name="cardRequiredActionsLead">병합한 뒤 해야 할 일…</string>
     <string name="cardReviewFinding">검토에서 발견한 점</string>
+    <string name="cardReviewModelAt">%2$s에서 %1$s</string>
+    <string name="cardReviewModelAutoDetail">지금처럼 앱이 고릅니다</string>
+    <string name="cardReviewModelAutoDirection">상시 지시에 따른 앱의 선택: %1$s</string>
+    <string name="cardReviewModelBuilt">이것을 만듦</string>
+    <string name="cardReviewModelChevron">%1$s에 쓸 모델 선택</string>
+    <string name="cardReviewModelChevronPicked">%1$s에 쓸 모델 선택, 현재 %2$s. Delete로 해제</string>
+    <string name="cardReviewModelHead">%1$s에 쓸 모델</string>
+    <string name="cardReviewModelNone">지금 이 수준에서 이 검토를 맡을 수 있는 모델이 없습니다</string>
+    <string name="cardReviewModelPlanned">이것을 계획함</string>
+    <string name="cardReviewModelWith">%2$s(으)로 %1$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="other">새 부분 %1$s개</item>
     </plurals>
@@ -1526,6 +1537,8 @@
     <string name="commandCardsPreviousTab">이전 탭</string>
     <string name="commandCardsPreviousTabWords">작업, 탭</string>
     <string name="commandCardsQuestionWords">결정, 선택, 옵션, 답, 이동</string>
+    <string name="commandCardsReviewModel">이 카드의 검토에 쓸 모델 선택</string>
+    <string name="commandCardsReviewModelWords">모델, 비평, 검토, 신중히, 선택, 수준, 메뉴</string>
     <string name="commandCardsSelectWords">카드에서 단어 선택</string>
     <string name="commandCardsSelectWordsWords">비주얼, vim, 선택, 강조, 복사, 주석</string>
     <string name="commandCardsShare">카드를 링크로 공유</string>
@@ -5761,6 +5774,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">먼저 제어 중인 브라우저 페이지를 표시하세요</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">제어할 수 있는 브라우저를 먼저 표시하세요</string>
     <string name="refuseShowACardBesideABrowserPageFirst">먼저 브라우저 페이지 옆에 카드를 표시하세요</string>
+    <string name="refuseShowACardWithAModelMenu">먼저 계획 카드의 비평이나 병합 카드의 신중히 검토를 표시하세요</string>
     <string name="refuseShowAStartedTaskThatCanMove">다른 컴퓨터로 옮길 수 있는 시작된 작업을 먼저 표시하세요</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">모델을 전환할 수 있는 시작된 작업의 정보를 먼저 표시하세요</string>
     <string name="refuseShowAStartedTasksRecordFirst">시작된 작업의 기록을 먼저 표시하세요</string>

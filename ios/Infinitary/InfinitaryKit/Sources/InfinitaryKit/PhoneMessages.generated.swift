@@ -1028,6 +1028,7 @@ public enum PhoneMessages {
     public static func `cardPlanCritiqueEarlier`(`model`: String) -> String { PhoneWords.format("cardPlanCritiqueEarlier", [`model`]) }
     public static func `cardPlanCritiqueFailed`() -> String { PhoneWords.format("cardPlanCritiqueFailed", []) }
     public static func `cardPlanCritiqueNoModel`() -> String { PhoneWords.format("cardPlanCritiqueNoModel", []) }
+    public static func `cardPlanCritiquePickedMiss`(`model`: String, `reason`: String) -> String { PhoneWords.format("cardPlanCritiquePickedMiss", [`model`, `reason`]) }
     public static func `cardPlanCritiqueRunning`(`model`: String) -> String { PhoneWords.format("cardPlanCritiqueRunning", [`model`]) }
     public static func `cardPlanCritiqueStarted`() -> String { PhoneWords.format("cardPlanCritiqueStarted", []) }
     public static func `cardPlanCritiqueStartedWords`(`words`: String) -> String { PhoneWords.format("cardPlanCritiqueStartedWords", [`words`]) }
@@ -1114,6 +1115,16 @@ public enum PhoneMessages {
     public static func `cardRequiredActionWaits`(`task`: String) -> String { PhoneWords.format("cardRequiredActionWaits", [`task`]) }
     public static func `cardRequiredActionsLead`() -> String { PhoneWords.format("cardRequiredActionsLead", []) }
     public static func `cardReviewFinding`() -> String { PhoneWords.format("cardReviewFinding", []) }
+    public static func `cardReviewModelAt`(`button`: String, `level`: String) -> String { PhoneWords.format("cardReviewModelAt", [`button`, `level`]) }
+    public static func `cardReviewModelAutoDetail`() -> String { PhoneWords.format("cardReviewModelAutoDetail", []) }
+    public static func `cardReviewModelAutoDirection`(`model`: String) -> String { PhoneWords.format("cardReviewModelAutoDirection", [`model`]) }
+    public static func `cardReviewModelBuilt`() -> String { PhoneWords.format("cardReviewModelBuilt", []) }
+    public static func `cardReviewModelChevron`(`button`: String) -> String { PhoneWords.format("cardReviewModelChevron", [`button`]) }
+    public static func `cardReviewModelChevronPicked`(`button`: String, `model`: String) -> String { PhoneWords.format("cardReviewModelChevronPicked", [`button`, `model`]) }
+    public static func `cardReviewModelHead`(`button`: String) -> String { PhoneWords.format("cardReviewModelHead", [`button`]) }
+    public static func `cardReviewModelNone`() -> String { PhoneWords.format("cardReviewModelNone", []) }
+    public static func `cardReviewModelPlanned`() -> String { PhoneWords.format("cardReviewModelPlanned", []) }
+    public static func `cardReviewModelWith`(`button`: String, `model`: String) -> String { PhoneWords.format("cardReviewModelWith", [`button`, `model`]) }
     public static func `cardRevisedPartsNew`(`count`: Int) -> String { PhoneWords.format("cardRevisedPartsNew", [`count`]) }
     public static func `cardRevisedPartsRemoved`(`count`: Int) -> String { PhoneWords.format("cardRevisedPartsRemoved", [`count`]) }
     public static func `cardRevisedRemoved`(`count`: String) -> String { PhoneWords.format("cardRevisedRemoved", [`count`]) }
@@ -1374,6 +1385,8 @@ public enum PhoneMessages {
     public static func `commandCardsPreviousTab`() -> String { PhoneWords.format("commandCardsPreviousTab", []) }
     public static func `commandCardsPreviousTabWords`() -> String { PhoneWords.format("commandCardsPreviousTabWords", []) }
     public static func `commandCardsQuestionWords`() -> String { PhoneWords.format("commandCardsQuestionWords", []) }
+    public static func `commandCardsReviewModel`() -> String { PhoneWords.format("commandCardsReviewModel", []) }
+    public static func `commandCardsReviewModelWords`() -> String { PhoneWords.format("commandCardsReviewModelWords", []) }
     public static func `commandCardsSelectWords`() -> String { PhoneWords.format("commandCardsSelectWords", []) }
     public static func `commandCardsSelectWordsWords`() -> String { PhoneWords.format("commandCardsSelectWordsWords", []) }
     public static func `commandCardsShare`() -> String { PhoneWords.format("commandCardsShare", []) }
@@ -5345,6 +5358,7 @@ public enum PhoneMessages {
     public static func `refuseShowABrowserPageYouControlFirst`() -> String { PhoneWords.format("refuseShowABrowserPageYouControlFirst", []) }
     public static func `refuseShowABrowserWithControlAvailableFirst`() -> String { PhoneWords.format("refuseShowABrowserWithControlAvailableFirst", []) }
     public static func `refuseShowACardBesideABrowserPageFirst`() -> String { PhoneWords.format("refuseShowACardBesideABrowserPageFirst", []) }
+    public static func `refuseShowACardWithAModelMenu`() -> String { PhoneWords.format("refuseShowACardWithAModelMenu", []) }
     public static func `refuseShowAStartedTaskThatCanMove`() -> String { PhoneWords.format("refuseShowAStartedTaskThatCanMove", []) }
     public static func `refuseShowAStartedTaskThatCanSwitchModel`() -> String { PhoneWords.format("refuseShowAStartedTaskThatCanSwitchModel", []) }
     public static func `refuseShowAStartedTasksRecordFirst`() -> String { PhoneWords.format("refuseShowAStartedTasksRecordFirst", []) }
@@ -10434,6 +10448,7 @@ extension PhoneWords {
         "cardPlanCritiqueEarlier": ["model"],
         "cardPlanCritiqueFailed": [],
         "cardPlanCritiqueNoModel": [],
+        "cardPlanCritiquePickedMiss": ["model", "reason"],
         "cardPlanCritiqueRunning": ["model"],
         "cardPlanCritiqueStarted": [],
         "cardPlanCritiqueStartedWords": ["words"],
@@ -10520,6 +10535,16 @@ extension PhoneWords {
         "cardRequiredActionWaits": ["task"],
         "cardRequiredActionsLead": [],
         "cardReviewFinding": [],
+        "cardReviewModelAt": ["button", "level"],
+        "cardReviewModelAutoDetail": [],
+        "cardReviewModelAutoDirection": ["model"],
+        "cardReviewModelBuilt": [],
+        "cardReviewModelChevron": ["button"],
+        "cardReviewModelChevronPicked": ["button", "model"],
+        "cardReviewModelHead": ["button"],
+        "cardReviewModelNone": [],
+        "cardReviewModelPlanned": [],
+        "cardReviewModelWith": ["button", "model"],
         "cardRevisedPartsNew": ["count"],
         "cardRevisedPartsRemoved": ["count"],
         "cardRevisedRemoved": ["count"],
@@ -10780,6 +10805,8 @@ extension PhoneWords {
         "commandCardsPreviousTab": [],
         "commandCardsPreviousTabWords": [],
         "commandCardsQuestionWords": [],
+        "commandCardsReviewModel": [],
+        "commandCardsReviewModelWords": [],
         "commandCardsSelectWords": [],
         "commandCardsSelectWordsWords": [],
         "commandCardsShare": [],
@@ -14751,6 +14778,7 @@ extension PhoneWords {
         "refuseShowABrowserPageYouControlFirst": [],
         "refuseShowABrowserWithControlAvailableFirst": [],
         "refuseShowACardBesideABrowserPageFirst": [],
+        "refuseShowACardWithAModelMenu": [],
         "refuseShowAStartedTaskThatCanMove": [],
         "refuseShowAStartedTaskThatCanSwitchModel": [],
         "refuseShowAStartedTasksRecordFirst": [],

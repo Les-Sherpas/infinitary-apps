@@ -68,6 +68,8 @@
   "commandCardsPreviousTab": "上一個分頁",
   "commandCardsPreviousTabWords": "任務, 分頁",
   "commandCardsQuestionWords": "決定, 選擇, 選項, 回答, 跳轉",
+  "commandCardsReviewModel": "為這張卡片的審查選擇模型",
+  "commandCardsReviewModelWords": "模型, 評審, 審查, 仔細, 選擇, 級別, 選單",
   "commandCardsSelectWords": "選取卡片中的文字",
   "commandCardsSelectWordsWords": "可視, vim, 選取, 醒目, 拷貝, 加註",
   "commandCardsShare": "以連結分享卡片",

@@ -811,6 +811,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:cards:thread": (cardId) => services.supervisor.cards.thread(cardId),
     "inf:cards:drafts": () => services.cardDrafts.read(),
+    "inf:cards:review-models": (cardId, actionId) =>
+      services.supervisor.cardActions.reviewModels.read(cardId, actionId),
     "inf:cards:draft": (cardId, change) => services.cardDrafts.change(cardId, change),
 
     ...cardMediaHandlers(services),

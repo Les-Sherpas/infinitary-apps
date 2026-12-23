@@ -39,7 +39,7 @@ source:
   "#merge-cards":
     "ca9b40f4c0f82ef9"
   "#critique-a-plan":
-    "077a735317ee534d"
+    "63f9b065029a19f4"
   "#things-only-you-can-do":
     "257cc73a6f13b1cc"
   "#past-cards":
@@ -338,6 +338,10 @@ O cartão volta quando a crítica chega e o planejador já respondeu a ela, ou n
 Uma linha de crítica no fim do cartão, logo acima dos botões, diz como está a crítica: conta os apontamentos por gravidade, e o planejador revisa o mesmo cartão: muda o plano onde concorda, pergunta a você onde só sua escolha decide e recolhe os apontamentos no cartão.
 Depois que o plano muda, o botão passa a ser **Criticar de novo**.
 Decidir automaticamente e deslizar nunca apertam esse botão.
+
+**Criticar** e **Revisar com cuidado** têm cada um uma pequena seta ao lado das palavras que escolhe o modelo que faz a revisão.
+**Auto**, o padrão, deixa o app escolher como antes; um nível ou modelo que você escolher aparece no botão, como **Criticar com Grok 5 Heavy**, e não inicia nada até você apertar o botão.
+Escolha **Auto** de novo, ou aperte Delete na seta, para limpar a escolha.
 
 ## Coisas que só você pode fazer {#things-only-you-can-do}
 

@@ -68,6 +68,8 @@
   "commandCardsPreviousTab": "Перейти на предыдущую вкладку",
   "commandCardsPreviousTabWords": "задача, вкладка",
   "commandCardsQuestionWords": "решение, выбрать, вариант, ответ, перейти",
+  "commandCardsReviewModel": "Выбрать модель для проверки этой карточки",
+  "commandCardsReviewModelWords": "модель, критика, проверка, тщательно, выбрать, уровень, меню",
   "commandCardsSelectWords": "Выделить текст в карточке",
   "commandCardsSelectWordsWords": "визуальный, vim, выделить, подсветить, копировать, пометка",
   "commandCardsShare": "Поделиться карточкой по ссылке",

@@ -963,6 +963,7 @@
 "cardPlanCritiqueEarlier" = "Krytyka: gotowa, model %1$@, dla wcześniejszej wersji tego planu.";
 "cardPlanCritiqueFailed" = "Krytyka: nie uruchomiono, bo aplikacja nie mogła jej rozpocząć.";
 "cardPlanCritiqueNoModel" = "Krytyka: nie uruchomiono, bo żaden model nie może jej teraz przyjąć.";
+"cardPlanCritiquePickedMiss" = "Krytyka: nie uruchomiono na modelu %1$@. %2$@.";
 "cardPlanCritiqueRunning" = "Krytyka: trwa, model %1$@.";
 "cardPlanCritiqueStarted" = "Krytyka uruchomiona. Ta karta wróci, gdy krytyka będzie gotowa.";
 "cardPlanCritiqueStartedWords" = "Krytyka uruchomiona, z twoimi słowami: %1$@. Ta karta wróci, gdy krytyka będzie gotowa.";
@@ -1048,6 +1049,16 @@
 "cardRequiredActionWaits" = "Zadanie %1$@ czeka na ten krok.";
 "cardRequiredActionsLead" = "Po scaleniu musisz…";
 "cardReviewFinding" = "Ustalenie z recenzji";
+"cardReviewModelAt" = "%1$@, poziom %2$@";
+"cardReviewModelAutoDetail" = "Aplikacja wybiera, jak dotąd";
+"cardReviewModelAutoDirection" = "Wybór aplikacji według twojej stałej wskazówki: %1$@";
+"cardReviewModelBuilt" = "Zbudował to";
+"cardReviewModelChevron" = "Wybierz model dla: %1$@";
+"cardReviewModelChevronPicked" = "Wybierz model dla: %1$@, teraz %2$@. Delete go usuwa";
+"cardReviewModelHead" = "%1$@, model";
+"cardReviewModelNone" = "Żaden model na tym poziomie nie może teraz przejąć tego przeglądu";
+"cardReviewModelPlanned" = "Zaplanował to";
+"cardReviewModelWith" = "%1$@, model %2$@";
 "cardRevisedRemoved" = "Usunięto: %1$@";
 "cardRevisedRevised" = "Zmieniono %1$@";
 "cardRevisedRewritten" = "Napisano od nowa %1$@";
@@ -1292,6 +1303,8 @@
 "commandCardsPreviousTab" = "Poprzednia zakładka";
 "commandCardsPreviousTabWords" = "zadanie, zakładka";
 "commandCardsQuestionWords" = "decyzja, wybór, opcja, odpowiedź, skocz";
+"commandCardsReviewModel" = "Wybierz model do przeglądu tej karty";
+"commandCardsReviewModelWords" = "model, krytyka, przegląd, starannie, wybierz, poziom, menu";
 "commandCardsSelectWords" = "Zaznacz słowa w karcie";
 "commandCardsSelectWordsWords" = "visual, vim, zaznacz, podświetl, kopiuj, adnotacja";
 "commandCardsShare" = "Udostępnij kartę jako link";
@@ -5131,6 +5144,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Najpierw pokaż stronę przeglądarki, nad którą masz kontrolę";
 "refuseShowABrowserWithControlAvailableFirst" = "Najpierw pokaż przeglądarkę, nad którą można przejąć kontrolę";
 "refuseShowACardBesideABrowserPageFirst" = "Najpierw pokaż kartę obok strony przeglądarki";
+"refuseShowACardWithAModelMenu" = "Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia";
 "refuseShowAStartedTaskThatCanMove" = "Najpierw pokaż uruchomione zadanie, które można przenieść na inny komputer";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Najpierw pokaż zakładkę „Informacje” uruchomionego zadania, które może zmienić model";
 "refuseShowAStartedTasksRecordFirst" = "Najpierw pokaż dziennik uruchomionego zadania";

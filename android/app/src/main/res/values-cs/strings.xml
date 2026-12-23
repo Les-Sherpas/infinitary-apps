@@ -1326,6 +1326,7 @@
     <string name="cardPlanCritiqueEarlier">Kritika: dokončena modelem %1$s u dřívější verze tohoto plánu.</string>
     <string name="cardPlanCritiqueFailed">Kritika: neproběhla, protože ji aplikace nemohla spustit.</string>
     <string name="cardPlanCritiqueNoModel">Kritika: neproběhla, protože ji teď nemůže převzít žádný model.</string>
+    <string name="cardPlanCritiquePickedMiss">Kritika: neproběhla na modelu %1$s. %2$s.</string>
     <string name="cardPlanCritiqueRunning">Kritika: běží na modelu %1$s.</string>
     <string name="cardPlanCritiqueStarted">Kritika spuštěna. Tato karta se vrátí, až bude kritika hotová.</string>
     <string name="cardPlanCritiqueStartedWords">Kritika spuštěna s vašimi slovy: %1$s. Tato karta se vrátí, až bude kritika hotová.</string>
@@ -1417,6 +1418,16 @@
     <string name="cardRequiredActionWaits">Úkol %1$s čeká na tento krok.</string>
     <string name="cardRequiredActionsLead">Po sloučení musíte…</string>
     <string name="cardReviewFinding">Nález z posouzení</string>
+    <string name="cardReviewModelAt">%1$s na úrovni %2$s</string>
+    <string name="cardReviewModelAutoDetail">Vybere aplikace, jako dnes</string>
+    <string name="cardReviewModelAutoDirection">Volba aplikace podle vašeho trvalého pokynu: %1$s</string>
+    <string name="cardReviewModelBuilt">Postavil toto</string>
+    <string name="cardReviewModelChevron">Vybrat model pro %1$s</string>
+    <string name="cardReviewModelChevronPicked">Vybrat model pro %1$s, teď %2$s. Delete jej zruší</string>
+    <string name="cardReviewModelHead">%1$s s modelem</string>
+    <string name="cardReviewModelNone">Tuto kontrolu teď nemůže převzít žádný model na této úrovni</string>
+    <string name="cardReviewModelPlanned">Naplánoval toto</string>
+    <string name="cardReviewModelWith">%1$s s modelem %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s nová část</item>
         <item quantity="few">%1$s nové části</item>
@@ -1757,6 +1768,8 @@
     <string name="commandCardsPreviousTab">Předchozí záložka</string>
     <string name="commandCardsPreviousTabWords">úkol, záložka</string>
     <string name="commandCardsQuestionWords">rozhodnutí, vybrat, možnost, odpověď, skočit</string>
+    <string name="commandCardsReviewModel">Vybrat model pro kontrolu této karty</string>
+    <string name="commandCardsReviewModelWords">model, kritika, kontrola, pečlivě, vybrat, úroveň, nabídka</string>
     <string name="commandCardsSelectWords">Vybrat slova v kartě</string>
     <string name="commandCardsSelectWordsWords">vizuální, vim, vybrat, zvýraznit, kopírovat, anotovat</string>
     <string name="commandCardsShare">Sdílet kartu jako odkaz</string>
@@ -6388,6 +6401,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Nejdřív zobrazte stránku prohlížeče, kterou ovládáte</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Nejdřív zobrazte prohlížeč, jehož ovládání lze převzít</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Nejdřív zobrazte kartu vedle stránky prohlížeče</string>
+    <string name="refuseShowACardWithAModelMenu">Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení</string>
     <string name="refuseShowAStartedTaskThatCanMove">Nejdřív zobrazte spuštěný úkol, který se může přesunout na jiný počítač</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Nejdřív zobrazte záložku Info spuštěného úkolu, který může přepnout model</string>
     <string name="refuseShowAStartedTasksRecordFirst">Nejdřív zobrazte záznam spuštěného úkolu</string>

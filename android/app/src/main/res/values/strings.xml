@@ -1206,6 +1206,7 @@
     <string name="cardPlanCritiqueEarlier">Critique: done on %1$s, on an earlier version of this plan.</string>
     <string name="cardPlanCritiqueFailed">Critique: not run, because the app could not start it.</string>
     <string name="cardPlanCritiqueNoModel">Critique: not run, because no model can take it now.</string>
+    <string name="cardPlanCritiquePickedMiss">Critique: not run on %1$s. %2$s.</string>
     <string name="cardPlanCritiqueRunning">Critique: running on %1$s.</string>
     <string name="cardPlanCritiqueStarted">Critique started. This card comes back when the critique is in.</string>
     <string name="cardPlanCritiqueStartedWords">Critique started, with your words: %1$s. This card comes back when the critique is in.</string>
@@ -1295,6 +1296,16 @@
     <string name="cardRequiredActionWaits">%1$s waits on this step.</string>
     <string name="cardRequiredActionsLead">After merging, you need to…</string>
     <string name="cardReviewFinding">Review finding</string>
+    <string name="cardReviewModelAt">%1$s at %2$s</string>
+    <string name="cardReviewModelAutoDetail">The app chooses, as it does today</string>
+    <string name="cardReviewModelAutoDirection">The app\'s pick by your standing direction: %1$s</string>
+    <string name="cardReviewModelBuilt">Built this</string>
+    <string name="cardReviewModelChevron">Choose a model for %1$s</string>
+    <string name="cardReviewModelChevronPicked">Choose a model for %1$s, now %2$s. Delete clears it</string>
+    <string name="cardReviewModelHead">%1$s with</string>
+    <string name="cardReviewModelNone">No model at this level can take this review now</string>
+    <string name="cardReviewModelPlanned">Planned this</string>
+    <string name="cardReviewModelWith">%1$s with %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s part new</item>
         <item quantity="other">%1$s parts new</item>
@@ -1603,6 +1614,8 @@
     <string name="commandCardsPreviousTab">Previous tab</string>
     <string name="commandCardsPreviousTabWords">task, tab</string>
     <string name="commandCardsQuestionWords">decision, pick, option, answer, jump</string>
+    <string name="commandCardsReviewModel">Choose a model for this card\'s review</string>
+    <string name="commandCardsReviewModelWords">model, critique, review, carefully, choose, pick, level, dropdown</string>
     <string name="commandCardsSelectWords">Select words in the card</string>
     <string name="commandCardsSelectWordsWords">visual, vim, select, highlight, copy, annotate</string>
     <string name="commandCardsShare">Share card as a link</string>
@@ -5970,6 +5983,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Show a browser page you have control of first</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Show a browser with control available first</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Show a card beside a browser page first</string>
+    <string name="refuseShowACardWithAModelMenu">Show a plan card\'s Critique or a merge card\'s Review carefully first</string>
     <string name="refuseShowAStartedTaskThatCanMove">Show a started task that can move to another computer first</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Show the Info of a started task that can switch its model first</string>
     <string name="refuseShowAStartedTasksRecordFirst">Show a started task\'s record first</string>

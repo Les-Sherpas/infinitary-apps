@@ -963,6 +963,7 @@
 "cardPlanCritiqueEarlier" = "Kritik: fertig auf %1$@, für eine frühere Fassung dieses Plans.";
 "cardPlanCritiqueFailed" = "Kritik: nicht gelaufen, weil die App sie nicht starten konnte.";
 "cardPlanCritiqueNoModel" = "Kritik: nicht gelaufen, weil gerade kein Modell sie übernehmen kann.";
+"cardPlanCritiquePickedMiss" = "Kritik: nicht auf %1$@ gelaufen. %2$@.";
 "cardPlanCritiqueRunning" = "Kritik: läuft auf %1$@.";
 "cardPlanCritiqueStarted" = "Kritik gestartet. Diese Karte kommt zurück, sobald die Kritik da ist.";
 "cardPlanCritiqueStartedWords" = "Kritik gestartet, mit deinen Worten: %1$@. Diese Karte kommt zurück, sobald die Kritik da ist.";
@@ -1048,6 +1049,16 @@
 "cardRequiredActionWaits" = "%1$@ wartet auf diesen Schritt.";
 "cardRequiredActionsLead" = "Nach dem Zusammenführen musst du …";
 "cardReviewFinding" = "Befund im Review";
+"cardReviewModelAt" = "%1$@ auf %2$@";
+"cardReviewModelAutoDetail" = "Die App wählt, wie bisher";
+"cardReviewModelAutoDirection" = "Die Wahl der App nach Ihrer dauerhaften Anweisung: %1$@";
+"cardReviewModelBuilt" = "Hat das gebaut";
+"cardReviewModelChevron" = "Modell für %1$@ wählen";
+"cardReviewModelChevronPicked" = "Modell für %1$@ wählen, jetzt %2$@. Entf löscht es";
+"cardReviewModelHead" = "%1$@ mit";
+"cardReviewModelNone" = "Kein Modell auf dieser Stufe kann diese Prüfung jetzt übernehmen";
+"cardReviewModelPlanned" = "Hat das geplant";
+"cardReviewModelWith" = "%1$@ mit %2$@";
 "cardRevisedRemoved" = "%1$@ entfernt";
 "cardRevisedRevised" = "Überarbeitet %1$@";
 "cardRevisedRewritten" = "Neu geschrieben %1$@";
@@ -1292,6 +1303,8 @@
 "commandCardsPreviousTab" = "Vorheriger Tab";
 "commandCardsPreviousTabWords" = "Aufgabe, Tab";
 "commandCardsQuestionWords" = "Entscheidung, wählen, Option, Antwort, springen";
+"commandCardsReviewModel" = "Modell für die Prüfung dieser Karte wählen";
+"commandCardsReviewModelWords" = "Modell, Kritik, Prüfung, sorgfältig, wählen, Stufe, Menü";
 "commandCardsSelectWords" = "Wörter in der Karte auswählen";
 "commandCardsSelectWordsWords" = "visuell, vim, auswählen, markieren, kopieren, anmerken";
 "commandCardsShare" = "Karte als Link teilen";
@@ -5131,6 +5144,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Zeig zuerst eine Browserseite, die du steuerst";
 "refuseShowABrowserWithControlAvailableFirst" = "Zeig zuerst einen Browser, den du übernehmen kannst";
 "refuseShowACardBesideABrowserPageFirst" = "Zeig zuerst eine Karte neben einer Browserseite";
+"refuseShowACardWithAModelMenu" = "Zeigen Sie zuerst Kritik auf einer Plankarte oder Sorgfältig prüfen auf einer Merge-Karte";
 "refuseShowAStartedTaskThatCanMove" = "Zeig zuerst eine gestartete Aufgabe, die auf einen anderen Computer wechseln kann";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Zeig zuerst die Info einer gestarteten Aufgabe, die ihr Modell wechseln kann";
 "refuseShowAStartedTasksRecordFirst" = "Zeig zuerst das Protokoll einer gestarteten Aufgabe";

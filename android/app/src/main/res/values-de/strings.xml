@@ -1206,6 +1206,7 @@
     <string name="cardPlanCritiqueEarlier">Kritik: fertig auf %1$s, für eine frühere Fassung dieses Plans.</string>
     <string name="cardPlanCritiqueFailed">Kritik: nicht gelaufen, weil die App sie nicht starten konnte.</string>
     <string name="cardPlanCritiqueNoModel">Kritik: nicht gelaufen, weil gerade kein Modell sie übernehmen kann.</string>
+    <string name="cardPlanCritiquePickedMiss">Kritik: nicht auf %1$s gelaufen. %2$s.</string>
     <string name="cardPlanCritiqueRunning">Kritik: läuft auf %1$s.</string>
     <string name="cardPlanCritiqueStarted">Kritik gestartet. Diese Karte kommt zurück, sobald die Kritik da ist.</string>
     <string name="cardPlanCritiqueStartedWords">Kritik gestartet, mit deinen Worten: %1$s. Diese Karte kommt zurück, sobald die Kritik da ist.</string>
@@ -1295,6 +1296,16 @@
     <string name="cardRequiredActionWaits">%1$s wartet auf diesen Schritt.</string>
     <string name="cardRequiredActionsLead">Nach dem Zusammenführen musst du …</string>
     <string name="cardReviewFinding">Befund im Review</string>
+    <string name="cardReviewModelAt">%1$s auf %2$s</string>
+    <string name="cardReviewModelAutoDetail">Die App wählt, wie bisher</string>
+    <string name="cardReviewModelAutoDirection">Die Wahl der App nach Ihrer dauerhaften Anweisung: %1$s</string>
+    <string name="cardReviewModelBuilt">Hat das gebaut</string>
+    <string name="cardReviewModelChevron">Modell für %1$s wählen</string>
+    <string name="cardReviewModelChevronPicked">Modell für %1$s wählen, jetzt %2$s. Entf löscht es</string>
+    <string name="cardReviewModelHead">%1$s mit</string>
+    <string name="cardReviewModelNone">Kein Modell auf dieser Stufe kann diese Prüfung jetzt übernehmen</string>
+    <string name="cardReviewModelPlanned">Hat das geplant</string>
+    <string name="cardReviewModelWith">%1$s mit %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s Teil neu</item>
         <item quantity="other">%1$s Teile neu</item>
@@ -1603,6 +1614,8 @@
     <string name="commandCardsPreviousTab">Vorheriger Tab</string>
     <string name="commandCardsPreviousTabWords">Aufgabe, Tab</string>
     <string name="commandCardsQuestionWords">Entscheidung, wählen, Option, Antwort, springen</string>
+    <string name="commandCardsReviewModel">Modell für die Prüfung dieser Karte wählen</string>
+    <string name="commandCardsReviewModelWords">Modell, Kritik, Prüfung, sorgfältig, wählen, Stufe, Menü</string>
     <string name="commandCardsSelectWords">Wörter in der Karte auswählen</string>
     <string name="commandCardsSelectWordsWords">visuell, vim, auswählen, markieren, kopieren, anmerken</string>
     <string name="commandCardsShare">Karte als Link teilen</string>
@@ -5970,6 +5983,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Zeig zuerst eine Browserseite, die du steuerst</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Zeig zuerst einen Browser, den du übernehmen kannst</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Zeig zuerst eine Karte neben einer Browserseite</string>
+    <string name="refuseShowACardWithAModelMenu">Zeigen Sie zuerst Kritik auf einer Plankarte oder Sorgfältig prüfen auf einer Merge-Karte</string>
     <string name="refuseShowAStartedTaskThatCanMove">Zeig zuerst eine gestartete Aufgabe, die auf einen anderen Computer wechseln kann</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Zeig zuerst die Info einer gestarteten Aufgabe, die ihr Modell wechseln kann</string>
     <string name="refuseShowAStartedTasksRecordFirst">Zeig zuerst das Protokoll einer gestarteten Aufgabe</string>

@@ -68,6 +68,8 @@
   "commandCardsPreviousTab": "علامة التبويب السابقة",
   "commandCardsPreviousTabWords": "مهمة, علامة تبويب",
   "commandCardsQuestionWords": "قرار, اختيار, خيار, إجابة, انتقال",
+  "commandCardsReviewModel": "اختر نموذجًا لمراجعة هذه البطاقة",
+  "commandCardsReviewModelWords": "نموذج، انتقاد، مراجعة، بعناية، اختيار، مستوى، قائمة",
   "commandCardsSelectWords": "تحديد كلمات في البطاقة",
   "commandCardsSelectWordsWords": "مرئي، vim، تحديد، تمييز، نسخ، ملاحظة",
   "commandCardsShare": "مشاركة البطاقة كرابط",

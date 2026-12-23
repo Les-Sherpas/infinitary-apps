@@ -1146,6 +1146,7 @@
     <string name="cardPlanCritiqueEarlier">批評：%1$sで完了（このプランの以前の版に対して）。</string>
     <string name="cardPlanCritiqueFailed">批評：未実行。アプリが開始できませんでした。</string>
     <string name="cardPlanCritiqueNoModel">批評：未実行。今は引き受けられるモデルがありません。</string>
+    <string name="cardPlanCritiquePickedMiss">批評：%1$sでは実行していません。%2$s。</string>
     <string name="cardPlanCritiqueRunning">批評：%1$sで実行中。</string>
     <string name="cardPlanCritiqueStarted">批評を開始しました。批評が届くとこのカードが戻ります。</string>
     <string name="cardPlanCritiqueStartedWords">批評を開始しました（あなたの言葉：%1$s）。批評が届くとこのカードが戻ります。</string>
@@ -1234,6 +1235,16 @@
     <string name="cardRequiredActionWaits">%1$s はこのステップを待っています。</string>
     <string name="cardRequiredActionsLead">マージ後、次の作業が必要です…</string>
     <string name="cardReviewFinding">レビューの指摘</string>
+    <string name="cardReviewModelAt">%2$sで%1$s</string>
+    <string name="cardReviewModelAutoDetail">これまでどおりアプリが選びます</string>
+    <string name="cardReviewModelAutoDirection">あなたの常設の指示によるアプリの選択: %1$s</string>
+    <string name="cardReviewModelBuilt">これを構築</string>
+    <string name="cardReviewModelChevron">%1$sのモデルを選ぶ</string>
+    <string name="cardReviewModelChevronPicked">%1$sのモデルを選ぶ。現在は%2$s。Deleteで解除</string>
+    <string name="cardReviewModelHead">%1$sに使うモデル</string>
+    <string name="cardReviewModelNone">このレベルでこのレビューを引き受けられるモデルは今ありません</string>
+    <string name="cardReviewModelPlanned">これを計画</string>
+    <string name="cardReviewModelWith">%2$sで%1$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="other">%1$sか所追加</item>
     </plurals>
@@ -1526,6 +1537,8 @@
     <string name="commandCardsPreviousTab">前のタブ</string>
     <string name="commandCardsPreviousTabWords">タスク, タブ</string>
     <string name="commandCardsQuestionWords">判断, 選択, 選択肢, 回答, ジャンプ</string>
+    <string name="commandCardsReviewModel">このカードのレビューに使うモデルを選ぶ</string>
+    <string name="commandCardsReviewModelWords">モデル, 批評, レビュー, 慎重, 選ぶ, レベル, メニュー</string>
     <string name="commandCardsSelectWords">カード内の言葉を選択</string>
     <string name="commandCardsSelectWordsWords">ビジュアル, vim, 選択, ハイライト, コピー, 注釈</string>
     <string name="commandCardsShare">カードをリンクで共有</string>
@@ -5761,6 +5774,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">先に操作中のブラウザのページを表示してください</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">先に操作できるブラウザを表示してください</string>
     <string name="refuseShowACardBesideABrowserPageFirst">先にブラウザのページの横にカードを表示してください</string>
+    <string name="refuseShowACardWithAModelMenu">先に計画カードの批評か、マージカードの慎重にレビューを表示してください</string>
     <string name="refuseShowAStartedTaskThatCanMove">先に、別のコンピューターへ移せる開始済みのタスクを表示してください</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">先に、モデルを切り替えられる開始済みタスクの情報を表示してください</string>
     <string name="refuseShowAStartedTasksRecordFirst">先に開始済みのタスクの記録を表示してください</string>

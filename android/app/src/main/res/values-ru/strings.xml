@@ -1326,6 +1326,7 @@
     <string name="cardPlanCritiqueEarlier">Критика: готова на %1$s, для более ранней версии этого плана.</string>
     <string name="cardPlanCritiqueFailed">Критика: не выполнена, потому что приложение не смогло её запустить.</string>
     <string name="cardPlanCritiqueNoModel">Критика: не выполнена, потому что сейчас ни одна модель не может её взять.</string>
+    <string name="cardPlanCritiquePickedMiss">Критика: не запускалась на %1$s. %2$s.</string>
     <string name="cardPlanCritiqueRunning">Критика: идёт на %1$s.</string>
     <string name="cardPlanCritiqueStarted">Критика запущена. Эта карточка вернётся, когда критика будет готова.</string>
     <string name="cardPlanCritiqueStartedWords">Критика запущена, с вашими словами: %1$s. Эта карточка вернётся, когда критика будет готова.</string>
@@ -1417,6 +1418,16 @@
     <string name="cardRequiredActionWaits">Этого шага ждёт задача «%1$s».</string>
     <string name="cardRequiredActionsLead">После слияния вам нужно…</string>
     <string name="cardReviewFinding">Замечание ревью</string>
+    <string name="cardReviewModelAt">%1$s на уровне %2$s</string>
+    <string name="cardReviewModelAutoDetail">Приложение выбирает, как сейчас</string>
+    <string name="cardReviewModelAutoDirection">Выбор приложения по вашему постоянному указанию: %1$s</string>
+    <string name="cardReviewModelBuilt">Собрала это</string>
+    <string name="cardReviewModelChevron">Выбрать модель для «%1$s»</string>
+    <string name="cardReviewModelChevronPicked">Выбрать модель для «%1$s», сейчас %2$s. Delete сбрасывает</string>
+    <string name="cardReviewModelHead">%1$s на модели</string>
+    <string name="cardReviewModelNone">Ни одна модель этого уровня сейчас не может взять эту проверку</string>
+    <string name="cardReviewModelPlanned">Спланировала это</string>
+    <string name="cardReviewModelWith">%1$s на %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s новая часть</item>
         <item quantity="few">%1$s новые части</item>
@@ -1757,6 +1768,8 @@
     <string name="commandCardsPreviousTab">Перейти на предыдущую вкладку</string>
     <string name="commandCardsPreviousTabWords">задача, вкладка</string>
     <string name="commandCardsQuestionWords">решение, выбрать, вариант, ответ, перейти</string>
+    <string name="commandCardsReviewModel">Выбрать модель для проверки этой карточки</string>
+    <string name="commandCardsReviewModelWords">модель, критика, проверка, тщательно, выбрать, уровень, меню</string>
     <string name="commandCardsSelectWords">Выделить текст в карточке</string>
     <string name="commandCardsSelectWordsWords">визуальный, vim, выделить, подсветить, копировать, пометка</string>
     <string name="commandCardsShare">Поделиться карточкой по ссылке</string>
@@ -6388,6 +6401,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Сначала покажите страницу браузера, которой вы управляете</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Сначала покажите браузер, которым можно управлять</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Сначала покажите карточку рядом со страницей браузера</string>
+    <string name="refuseShowACardWithAModelMenu">Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния</string>
     <string name="refuseShowAStartedTaskThatCanMove">Сначала покажите запущенную задачу, которую можно перенести на другой компьютер</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Сначала покажите сведения запущенной задачи, которая может сменить модель</string>
     <string name="refuseShowAStartedTasksRecordFirst">Сначала покажите журнал запущенной задачи</string>

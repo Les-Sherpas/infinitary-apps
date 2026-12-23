@@ -1326,6 +1326,7 @@
     <string name="cardPlanCritiqueEarlier">Krytyka: gotowa, model %1$s, dla wcześniejszej wersji tego planu.</string>
     <string name="cardPlanCritiqueFailed">Krytyka: nie uruchomiono, bo aplikacja nie mogła jej rozpocząć.</string>
     <string name="cardPlanCritiqueNoModel">Krytyka: nie uruchomiono, bo żaden model nie może jej teraz przyjąć.</string>
+    <string name="cardPlanCritiquePickedMiss">Krytyka: nie uruchomiono na modelu %1$s. %2$s.</string>
     <string name="cardPlanCritiqueRunning">Krytyka: trwa, model %1$s.</string>
     <string name="cardPlanCritiqueStarted">Krytyka uruchomiona. Ta karta wróci, gdy krytyka będzie gotowa.</string>
     <string name="cardPlanCritiqueStartedWords">Krytyka uruchomiona, z twoimi słowami: %1$s. Ta karta wróci, gdy krytyka będzie gotowa.</string>
@@ -1417,6 +1418,16 @@
     <string name="cardRequiredActionWaits">Zadanie %1$s czeka na ten krok.</string>
     <string name="cardRequiredActionsLead">Po scaleniu musisz…</string>
     <string name="cardReviewFinding">Ustalenie z recenzji</string>
+    <string name="cardReviewModelAt">%1$s, poziom %2$s</string>
+    <string name="cardReviewModelAutoDetail">Aplikacja wybiera, jak dotąd</string>
+    <string name="cardReviewModelAutoDirection">Wybór aplikacji według twojej stałej wskazówki: %1$s</string>
+    <string name="cardReviewModelBuilt">Zbudował to</string>
+    <string name="cardReviewModelChevron">Wybierz model dla: %1$s</string>
+    <string name="cardReviewModelChevronPicked">Wybierz model dla: %1$s, teraz %2$s. Delete go usuwa</string>
+    <string name="cardReviewModelHead">%1$s, model</string>
+    <string name="cardReviewModelNone">Żaden model na tym poziomie nie może teraz przejąć tego przeglądu</string>
+    <string name="cardReviewModelPlanned">Zaplanował to</string>
+    <string name="cardReviewModelWith">%1$s, model %2$s</string>
     <plurals name="cardRevisedPartsNew">
         <item quantity="one">%1$s nowa część</item>
         <item quantity="few">%1$s nowe części</item>
@@ -1757,6 +1768,8 @@
     <string name="commandCardsPreviousTab">Poprzednia zakładka</string>
     <string name="commandCardsPreviousTabWords">zadanie, zakładka</string>
     <string name="commandCardsQuestionWords">decyzja, wybór, opcja, odpowiedź, skocz</string>
+    <string name="commandCardsReviewModel">Wybierz model do przeglądu tej karty</string>
+    <string name="commandCardsReviewModelWords">model, krytyka, przegląd, starannie, wybierz, poziom, menu</string>
     <string name="commandCardsSelectWords">Zaznacz słowa w karcie</string>
     <string name="commandCardsSelectWordsWords">visual, vim, zaznacz, podświetl, kopiuj, adnotacja</string>
     <string name="commandCardsShare">Udostępnij kartę jako link</string>
@@ -6388,6 +6401,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Najpierw pokaż stronę przeglądarki, nad którą masz kontrolę</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Najpierw pokaż przeglądarkę, nad którą można przejąć kontrolę</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Najpierw pokaż kartę obok strony przeglądarki</string>
+    <string name="refuseShowACardWithAModelMenu">Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia</string>
     <string name="refuseShowAStartedTaskThatCanMove">Najpierw pokaż uruchomione zadanie, które można przenieść na inny komputer</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Najpierw pokaż zakładkę „Informacje” uruchomionego zadania, które może zmienić model</string>
     <string name="refuseShowAStartedTasksRecordFirst">Najpierw pokaż dziennik uruchomionego zadania</string>

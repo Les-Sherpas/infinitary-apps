@@ -963,6 +963,7 @@
 "cardPlanCritiqueEarlier" = "批評：%1$@で完了（このプランの以前の版に対して）。";
 "cardPlanCritiqueFailed" = "批評：未実行。アプリが開始できませんでした。";
 "cardPlanCritiqueNoModel" = "批評：未実行。今は引き受けられるモデルがありません。";
+"cardPlanCritiquePickedMiss" = "批評：%1$@では実行していません。%2$@。";
 "cardPlanCritiqueRunning" = "批評：%1$@で実行中。";
 "cardPlanCritiqueStarted" = "批評を開始しました。批評が届くとこのカードが戻ります。";
 "cardPlanCritiqueStartedWords" = "批評を開始しました（あなたの言葉：%1$@）。批評が届くとこのカードが戻ります。";
@@ -1048,6 +1049,16 @@
 "cardRequiredActionWaits" = "%1$@ はこのステップを待っています。";
 "cardRequiredActionsLead" = "マージ後、次の作業が必要です…";
 "cardReviewFinding" = "レビューの指摘";
+"cardReviewModelAt" = "%2$@で%1$@";
+"cardReviewModelAutoDetail" = "これまでどおりアプリが選びます";
+"cardReviewModelAutoDirection" = "あなたの常設の指示によるアプリの選択: %1$@";
+"cardReviewModelBuilt" = "これを構築";
+"cardReviewModelChevron" = "%1$@のモデルを選ぶ";
+"cardReviewModelChevronPicked" = "%1$@のモデルを選ぶ。現在は%2$@。Deleteで解除";
+"cardReviewModelHead" = "%1$@に使うモデル";
+"cardReviewModelNone" = "このレベルでこのレビューを引き受けられるモデルは今ありません";
+"cardReviewModelPlanned" = "これを計画";
+"cardReviewModelWith" = "%2$@で%1$@";
 "cardRevisedRemoved" = "%1$@か所削除";
 "cardRevisedRevised" = "%1$@ に改訂";
 "cardRevisedRewritten" = "%1$@ に書き直し";
@@ -1292,6 +1303,8 @@
 "commandCardsPreviousTab" = "前のタブ";
 "commandCardsPreviousTabWords" = "タスク, タブ";
 "commandCardsQuestionWords" = "判断, 選択, 選択肢, 回答, ジャンプ";
+"commandCardsReviewModel" = "このカードのレビューに使うモデルを選ぶ";
+"commandCardsReviewModelWords" = "モデル, 批評, レビュー, 慎重, 選ぶ, レベル, メニュー";
 "commandCardsSelectWords" = "カード内の言葉を選択";
 "commandCardsSelectWordsWords" = "ビジュアル, vim, 選択, ハイライト, コピー, 注釈";
 "commandCardsShare" = "カードをリンクで共有";
@@ -5131,6 +5144,7 @@
 "refuseShowABrowserPageYouControlFirst" = "先に操作中のブラウザのページを表示してください";
 "refuseShowABrowserWithControlAvailableFirst" = "先に操作できるブラウザを表示してください";
 "refuseShowACardBesideABrowserPageFirst" = "先にブラウザのページの横にカードを表示してください";
+"refuseShowACardWithAModelMenu" = "先に計画カードの批評か、マージカードの慎重にレビューを表示してください";
 "refuseShowAStartedTaskThatCanMove" = "先に、別のコンピューターへ移せる開始済みのタスクを表示してください";
 "refuseShowAStartedTaskThatCanSwitchModel" = "先に、モデルを切り替えられる開始済みタスクの情報を表示してください";
 "refuseShowAStartedTasksRecordFirst" = "先に開始済みのタスクの記録を表示してください";
