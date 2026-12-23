@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fenceEnv, LIVE_LANES } from "./closedRun";
+import { fenceEnv, LIVE_LANES, unfenced } from "./closedRun";
 
 /**
  * INF-16544: a test run answers only this computer. The cases are the
@@ -144,6 +144,17 @@ describe("the network fence", () => {
 
   it.each(LIVE_LANES)("leaves a run under %s unfenced", (lane) => {
     expect(fenceEnv({ [lane]: "1" })).toEqual({});
+  });
+
+  // INF-16809: Homebrew's style cops, the one test that names a reach, fetch gems through curl.
+  it("gives a test that names a reach its environment as the person's own was", () => {
+    const own = {
+      PATH: "/usr/bin",
+      NODE_OPTIONS: "--max-old-space-size=512",
+      all_proxy: "http://proxy.corp:8080",
+    };
+    const fenced = { ...own, ...fenceEnv(own), all_proxy: own.all_proxy };
+    expect(unfenced(fenced)).toEqual(own);
   });
 
   it("keeps the person's own NODE_OPTIONS beside the fence", () => {

@@ -678,7 +678,8 @@ function launcherSwitch(arg: string): boolean {
       "--enable-gpu-benchmarking",
       "--disable-lcd-text",
       "--disable-gpu",
-    ].includes(arg) || /^--(inspect|remote-debugging-port|force-device-scale-factor)=/.test(arg)
+    ].includes(arg) ||
+    /^--(inspect|remote-debugging-port|force-device-scale-factor|host-resolver-rules)=/.test(arg)
   );
 }
 

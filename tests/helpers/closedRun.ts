@@ -1,4 +1,4 @@
-import { rmSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -100,7 +100,13 @@ export const CLOSED_STAND_INS: { [K in keyof StandIns]-?: Closed } = {
   liveVoiceGrokUrl: setting("LIVE_VOICE_GROK_URL", "ws://127.0.0.1:9/v1/realtime"),
   liveVoiceOpenAiUrl: setting("LIVE_VOICE_OPENAI_URL", "ws://127.0.0.1:9/v1"),
   // Macs nearby listen through a stand-in that finds none (docs/devices.md, "Macs nearby").
-  dnsSd: { env: ({ dir }) => ({ INFINITARY_DNS_SD: standInDnsSd([], { inDir: dir }) }) },
+  dnsSd: {
+    // A launch names its data folder before the app makes it (`hermeticEnv`), so
+    // its stand-in goes in the worker's scratch folder, which the worker removes.
+    env: ({ dir }) => ({
+      INFINITARY_DNS_SD: standInDnsSd([], existsSync(dir) ? { inDir: dir } : {}),
+    }),
+  },
   privacyLog: setting("PRIVACY_LOG", "/usr/bin/true"),
   terminalOpener: setting("TERMINAL_OPENER", "/usr/bin/true"),
   inboxLinkDir: { env: ({ dir }) => ({ INFINITARY_INBOX_LINK_DIR: join(dir, "inbox-link") }) },
@@ -170,23 +176,43 @@ export function fenceEnv(env: NodeJS.ProcessEnv): Record<string, string> {
     NODE_OPTIONS: options.includes(FENCE.replaceAll("\\", "/"))
       ? options
       : `${options} ${requireOption(FENCE)}`.trim(),
-    HTTP_PROXY: dead,
-    HTTPS_PROXY: dead,
+    // Only `all_proxy`, which curl and git read and Node's downloaders do not:
+    // electron-builder's sends every request to `http_proxy` and `HTTPS_PROXY`
+    // whatever `NO_PROXY` says, so a local mirror would reach the dead proxy.
     ALL_PROXY: dead,
-    http_proxy: dead,
-    https_proxy: dead,
     all_proxy: dead,
     NO_PROXY: skip,
     no_proxy: skip,
   };
 }
 
+/**
+ * `env` without the fence, for a test that reaches a real service on purpose
+ * and names it by calling this (Homebrew's style cops fetch their gems and
+ * Homebrew's own package list).
+ */
+export function unfenced(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const fenced = fenceEnv({});
+  const open: NodeJS.ProcessEnv = {};
+  for (const [name, value] of Object.entries(env)) {
+    if (name === "NODE_OPTIONS") {
+      const rest = (value ?? "").replace(requireOption(FENCE), "").trim();
+      if (rest) open[name] = rest;
+    } else if (!(name in fenced) || value !== fenced[name]) open[name] = value;
+  }
+  return open;
+}
+
 /** The fence's script, for an entry that loads it itself (a packaged launch). */
 export const NETWORK_FENCE = FENCE;
 
-/** Chromium's own resolver, which no Node setting reaches: every name but this computer's fails. */
+/**
+ * Chromium's own resolver, which no Node setting reaches: every name but this
+ * computer's fails. `*.localhost` is this computer's as the fence's own
+ * `isLoopback` counts it; journeys serve sites such as `aurora.localhost`.
+ */
 export const CHROMIUM_HOST_RULES =
-  "MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE localhost , EXCLUDE ::1";
+  "MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE localhost , EXCLUDE *.localhost , EXCLUDE ::1";
 
 /**
  * Everything a run's processes start with: the fence and every closed
