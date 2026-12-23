@@ -58,9 +58,10 @@ function cardOf(kind: CardKind, merge: boolean): Card | undefined {
   } as Card;
 }
 
-function recordOf(kind: RecordKind, captainAction: boolean, standing: boolean): TaskRecord {
+/** The record of the card's own task, which is what the host reads beside a card. */
+function recordOf(kind: RecordKind, captainAction: boolean, standing: boolean, taskId: string): TaskRecord {
   return {
-    id: TASK,
+    id: taskId,
     key: "INF-2",
     status: kind === "closed" ? "done" : "active",
     kind: kind === "open-answer-plan" ? "plan" : "work",
@@ -88,7 +89,9 @@ function allowed(facts: {
   const authored =
     facts.caller.actor === "firstmate"
       ? facts.card === "firstmate"
-      : facts.card === "own" && facts.caller.taskId === TASK && facts.record === "open-work";
+      : (facts.card === "own" || facts.card === "other-task") &&
+        facts.caller.taskId === (facts.card === "other-task" ? OTHER : TASK) &&
+        facts.record === "open-work";
   const appsOwnStep = facts.card === "host" || facts.card === "host-effect" || facts.captainAction;
   return (
     authored &&
@@ -134,7 +137,7 @@ describe("who may put a card off by a reply", () => {
                           const refusal = putOffRefusal({
                             caller,
                             card: cardOf(card, merge),
-                            record: recordOf(record, captainAction, standing),
+                            record: recordOf(record, captainAction, standing, card === "other-task" ? OTHER : TASK),
                             answersMessage,
                             waitingOn,
                             interim,
