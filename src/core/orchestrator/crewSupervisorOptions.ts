@@ -343,6 +343,11 @@ export type CrewSupervisorOptions = {
   taskSelection?: (
     input: import("../storage/taskSelection").TaskSelectionInput,
   ) => Promise<import("../storage/taskSelection").TaskSelection>;
+  /**
+   * The usage ledger's rows inside a review window (`UsageStore.windowUsage`),
+   * read off the main thread where the record process runs.
+   */
+  windowUsage?: import("../tasks/taskQuery").TaskQueryReach["windowUsage"];
   automaticPlacement?: AutomaticPlacement;
   /** Whether Automatic follows a direction's hours now (`readsHours`); omitted reads as not. */
   automaticReadsHours?: () => boolean;

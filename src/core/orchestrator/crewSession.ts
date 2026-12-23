@@ -14,7 +14,12 @@ import {
   unservedToolTokens,
 } from "../axi/appToolSwitch";
 import { appTool, withAppToolWords } from "../axi/appToolWords";
-import { CREW_COMMAND_TOOL, type HeldCommands, heldCommandTool } from "../axi/crewCommandTool";
+import {
+  CREW_COMMAND_TOOL,
+  type HeldCommands,
+  heldCommandTool,
+  READER_RECORD_REFUSALS,
+} from "../axi/crewCommandTool";
 import { APP_COMMAND_TOOL_NAME } from "../axi/names";
 import { type AppPaths, crewmateSessionsDir } from "../paths";
 import { crewmateToolsFor } from "../pi/crewmateTaskTools";
@@ -561,6 +566,7 @@ function servedCrewmateSpec(
             files: !spec.fenced,
             shell: !spec.fenced,
             ...(spec.appHome && !spec.fenced ? { home: spec.appHome } : {}),
+            ...(spec.fenced ? { refused: READER_RECORD_REFUSALS } : {}),
           },
           spec.cwd,
         )

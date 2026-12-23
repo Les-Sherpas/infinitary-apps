@@ -7,6 +7,7 @@ import type { PlacementRequirements } from "@shared/placement";
 import { type PlanEvent, planEventSchema } from "@shared/planEvent";
 import type { PlanChange } from "@shared/planParts";
 import type { RequiredActionRevisionInput } from "@shared/requiredActions";
+import { type ReviewWindow, reviewWindowOf } from "@shared/reviewWindow";
 import { CLASSIFIABLE_KINDS, type WorkShapeAsk } from "@shared/routingPolicy";
 import type { TaskPolicyEdits } from "@shared/taskPolicies";
 import { SHORT_TITLE_MAX, SHORT_TITLE_WORDS } from "@shared/taskTitle";
@@ -36,6 +37,7 @@ import {
   type TaskQueryRow,
   taskListRow,
 } from "../tasks/taskQuery";
+import type { TaskWindowSummary } from "../tasks/taskWindow";
 import {
   CONSTRAINTS_PARAM,
   checkInto,
@@ -43,6 +45,7 @@ import {
   PLACEMENT_REQUIREMENTS_PARAM,
   RESULT_SCHEMA_PARAM,
 } from "./crewTools";
+import { packWindowPage, renderWindowTasks, windowRowThatFits } from "./windowPages";
 
 /**
  * The Firstmate agent's graph tools (task-system P2, design section 7):
@@ -1385,6 +1388,17 @@ const TASKS_QUERY_PARAMETERS = {
     }),
   ),
   card: Type.Optional(Type.String()),
+  since: Type.Optional(
+    Type.String({
+      description:
+        "A review window's start: days ago (7) or a time; lists tasks updated since, each with its decisions, closing, change, rule and token use there, the first page a token summary.",
+    }),
+  ),
+  until: Type.Optional(
+    Type.String({
+      description: "With since: the window's end, days ago or a time; now when absent.",
+    }),
+  ),
 };
 
 const TASKS_QUERY_OBJECT = Type.Object(TASKS_QUERY_PARAMETERS);
@@ -1419,6 +1433,63 @@ function listCursor(next: string): { cut: string; skip: number } | undefined {
       return at as { cut: string; skip: number };
   } catch {}
   return undefined;
+}
+
+/** The window `since` and `until` name, refused where they do not read a task list. */
+function windowParams(params: {
+  since?: string;
+  until?: string;
+  key?: string;
+  field?: string;
+  projects?: boolean;
+  skip?: number;
+}): ReviewWindow | { refused: string } | undefined {
+  if (params.since === undefined && params.until === undefined) return undefined;
+  if (params.since === undefined)
+    return { refused: "until ends a window that since starts; give since too." };
+  if (params.key || params.field || params.projects || params.skip !== undefined)
+    return {
+      refused:
+        "since and until read a list of tasks; give them without key, field, projects or skip, and continue with next.",
+    };
+  return reviewWindowOf(
+    { since: params.since, ...(params.until !== undefined ? { until: params.until } : {}) },
+    Date.now(),
+  );
+}
+
+/**
+ * One page of a review window's kept cut from `skip`: as many whole rows
+ * as fit (`packWindowPage`), and a More line naming the rest's `next`.
+ */
+function windowListPage(
+  cut: { id: string; order: string[] },
+  skip: number,
+  read: number,
+  rows: readonly TaskQueryRow[],
+  window: ReviewWindow,
+  summary?: TaskWindowSummary,
+): string {
+  // The next page starts past the cut ids this page consumed, not past as
+  // many ids as it shows: a task gone since the cut was taken shows no row,
+  // and counting rows would show the row after it twice.
+  const consumed = (count: number) => {
+    const last = rows[count - 1];
+    return count === rows.length || !last ? skip + read : cut.order.indexOf(last.task_id, skip) + 1;
+  };
+  const draw = (count: number, shown: readonly unknown[]) => {
+    const after = consumed(count);
+    return renderWindowTasks({
+      window,
+      total: cut.order.length,
+      from: skip,
+      rows: shown,
+      ...(summary ? { summary } : {}),
+      ...(cut.order.length > after ? { more: morePagesLine(listNext(cut.id, after)) } : {}),
+    });
+  };
+  const fitted = rows.map((row) => windowRowThatFits(row, (alone) => draw(1, [alone])));
+  return packWindowPage(fitted.length, (count) => draw(count, fitted.slice(0, count))).text;
 }
 
 function tasksQueryRun(
@@ -1471,6 +1542,8 @@ function tasksQueryRun(
     }
     if ((params.skip !== undefined || params.next !== undefined) && (params.key || params.field))
       return { text: "skip and next apply only to task lists." };
+    const window = params.next === undefined ? windowParams(params) : undefined;
+    if (window && "refused" in window) return { text: window.refused };
     if (params.next !== undefined && params.skip !== undefined)
       return { text: "next continues a list; give it without skip." };
     const listing = !params.key && !params.field && !params.projects;
@@ -1483,6 +1556,7 @@ function tasksQueryRun(
         ...(params.text ? { text: params.text } : {}),
         ...(params.parent ? { parent: params.parent } : {}),
         ...(params.side_effect !== undefined ? { side_effect: params.side_effect } : {}),
+        ...(window ? { since: window.since, until: window.until } : {}),
       };
       if (params.next !== undefined) {
         // Capture the cut before any await: a concurrent read may replace
@@ -1495,6 +1569,13 @@ function tasksQueryRun(
           ids.length > 0
             ? await callWithSignal(onQueryTasks, [{ ...cut.filters, ids }], signal)
             : { rows: [], total: 0 };
+        if (cut.filters.since !== undefined)
+          return {
+            text: windowListPage(cut, at.skip, ids.length, page.rows, {
+              since: cut.filters.since,
+              until: cut.filters.until ?? Date.now(),
+            }),
+          };
         const text = renderTasksList({ rows: page.rows, total: cut.order.length });
         const after = at.skip + ids.length;
         return {
@@ -1519,6 +1600,18 @@ function tasksQueryRun(
         ],
         signal,
       );
+      if (window) {
+        const cut = {
+          id: randomUUID(),
+          filters,
+          order: first.order ?? first.rows.map((row) => row.task_id),
+          size: Math.max(1, first.rows.length),
+        };
+        cuts.set(query, cut);
+        return {
+          text: windowListPage(cut, 0, first.rows.length, first.rows, window, first.summary),
+        };
+      }
       const text = renderTasksList(first);
       const after = skip + first.rows.length;
       if (!first.order || first.order.length <= after) {

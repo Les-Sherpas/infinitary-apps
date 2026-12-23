@@ -31,7 +31,7 @@ import { ANTIGRAVITY_ON_COMPUTERS, checkAntigravitySave } from "../antigravity/p
 import { isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
-import { heldCommandTool } from "../axi/crewCommandTool";
+import { heldCommandTool, READER_RECORD_REFUSALS } from "../axi/crewCommandTool";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { revisionFor } from "../connection/projectFileCompatibility";
 import {
@@ -912,6 +912,7 @@ export class SessionHost {
                 files: !spec.fenced,
                 shell: !spec.fenced,
                 ...(appHome && !spec.fenced ? { home: appHome } : {}),
+                ...(spec.fenced ? { refused: READER_RECORD_REFUSALS } : {}),
               },
               folders.work,
             )
