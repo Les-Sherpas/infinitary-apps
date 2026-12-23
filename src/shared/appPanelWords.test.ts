@@ -119,9 +119,7 @@ describe("the app's own panels' header buttons and named cards", () => {
     for (const button of buttons) {
       const words = appPanelHeaderWords(button.panel, button.id);
       if (!words) throw new Error(`no words for ${button.panel}/${button.id}`);
-      expect(inLanguage(SOURCE_LANGUAGE, words), `${button.panel}/${button.id}`).toBe(
-        button.label,
-      );
+      expect(inLanguage(SOURCE_LANGUAGE, words), `${button.panel}/${button.id}`).toBe(button.label);
       expect(inLanguage("de", words), `${button.panel}/${button.id}`).not.toBe(button.label);
     }
     const named = new Set(buttons.map((button) => `${button.panel}/${button.id}`));
