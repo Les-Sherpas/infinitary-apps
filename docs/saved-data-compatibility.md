@@ -828,6 +828,13 @@ An entry saved by an earlier build has none and is never given one: the standing
 An older build's schema strips the field on read, so a line it saves loses its join times and reads here as entries saved before them.
 No database migration or saved-data format revision is needed.
 
+## The open batch's earlier versions
+
+A project's `repos.batch_json` keeps, on its open batch, each version that batch's branch carried before while it stayed open, its own and its early runs', with the changes each carried (`OpenBatch.earlier`, `docs/forge.md`, "A held batch"); `Batches.save` is its one writer, and a new batch starts without it.
+A batch saved by an earlier build has none, so a repair of a change approved on a version the batch has since left reads the approved change from where it meets the default branch, as before, until the batch next moves.
+An older build's schema strips the field on read, and its next save of the record drops it.
+No database migration or saved-data format revision is needed.
+
 ## A task's pin
 
 Migration 122 adds the `pinned_at` column to `tasks`, empty on every row, and a partial index over the pinned rows, so the board reads the few pinned tasks without walking the record (INF-3127).

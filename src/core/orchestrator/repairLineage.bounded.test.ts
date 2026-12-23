@@ -5,6 +5,7 @@ import { type BatchRecord, EMPTY_BATCH_RECORD } from "@shared/batches";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { keptBatchVersions } from "../batches/line";
 import { openInMemoryDatabase } from "../storage/db";
 import type { MergeAuthorization } from "../storage/taskRecordTypes";
 import { seedTask } from "../tasks/seedTask";
@@ -18,21 +19,26 @@ import { declareMergeRepair } from "./mergeAuthorization";
  * is accepted only when every path the repaired change touches, read from
  * the base it sits on, lies inside the approved version's own paths, read
  * from the version the approved head was built on - the default branch, a
- * batch or practice version it was told to rebuild on, or the part it was
- * built on - and every approved path is still there, unless the declaration
- * names the path. A pure rebuild onto a newer base is therefore accepted with
- * no path named, whatever the approved version sat on.
+ * batch or practice version it was told to rebuild on, a version the open
+ * batch's branch carried, or the part it was built on - and every approved
+ * path is still there, unless the declaration names the path. A pure rebuild
+ * onto a newer base is therefore accepted with no path named, whatever the
+ * approved version sat on, even once the batch it sat on was combined again
+ * (INF-17016: a rebuild of a change approved on a held batch's early run was
+ * read from the default branch and counted the batch's 703 paths).
  *
  * A bounded check: every approved base below, by every new base, by every
- * repair, by every set of declared paths from the six a case can touch, runs
- * the host's own path from the record to the verdict - `approvedBaseCandidates`
- * over the task and batch records, `lineageFacts` over real git and
- * `declareMergeRepair`. The expected verdict is worked out from the files
- * each case's commits wrote, never from the code's own reading.
+ * repair, by every set of declared paths from the seven a case can touch, runs
+ * the host's own path from the record to the verdict - `keptBatchVersions`
+ * from the record as it stood at approval to the record once its batch was
+ * combined again, `approvedBaseCandidates` over the task and batch records,
+ * `lineageFacts` over real git and `declareMergeRepair`. The expected verdict
+ * is worked out from the files each case's commits wrote, never from the
+ * code's own reading.
  */
 
 // Integration budget (docs/test-cohorts.md): real git, one lineage read per
-// case and seventy-five cases in one test, so the budget is the whole sweep's.
+// case and 105 cases in one test, so the budget is the whole sweep's.
 vi.setConfig({ testTimeout: 200_000 });
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -56,7 +62,7 @@ function commit(repo: string, file: string, text: string): string {
 /** The approved change's own files: two commits, one file each. */
 const OWN = ["own.ts", "own2.ts"];
 /** Every path a case's commits can touch outside the default branch's start. */
-const PATHS = ["own.ts", "own2.ts", "extra.md", "other.ts", "batch.ts", "part.ts"];
+const PATHS = ["own.ts", "own2.ts", "extra.md", "other.ts", "batch.ts", "fix.ts", "part.ts"];
 
 /**
  * Where the approved head was built:
@@ -68,8 +74,13 @@ const PATHS = ["own.ts", "own2.ts", "extra.md", "other.ts", "batch.ts", "part.ts
  * - part: on another task's approved version it was built on.
  * - fix: a held batch's fix, built on the held version, sitting in the open
  *   batch beside the changes it repairs.
+ * - earlier: on the open batch's version while it held, which marks nothing in
+ *   line, before the batch was combined again on the newer default branch.
+ * - run: on a held batch's early run (the held change combined again with its
+ *   fix), after the crewmate was told to rebuild on the held version, before
+ *   the batch dropped the run and was combined again - INF-16779's 99c6c36.
  */
-const BASES = ["main", "batch", "stale", "part", "fix"] as const;
+const BASES = ["main", "batch", "stale", "part", "fix", "earlier", "run"] as const;
 /**
  * Where the repaired change sits: the newer default branch, a batch formed
  * again on it carrying the same other change and one more, a newer part.
@@ -99,6 +110,12 @@ function project() {
     return head;
   };
   const batch = at(start, "batch.ts");
+  const fix = at(batch, "fix.ts");
+  // An early run combines the held change again from the base, then the fix's own
+  // difference, so it does not build on the held version.
+  run(repo, "checkout", "--detach", start);
+  commit(repo, "batch.ts", "// batch.ts combined again for its early run\n");
+  const early = commit(repo, "fix.ts", `// fix.ts at ${batch.slice(0, 7)}\n`);
   const part = at(start, "part.ts");
   const stray = at(start, "stray.ts");
   const newMain = at(start, "license.md");
@@ -117,8 +134,10 @@ function project() {
     stale: ownOn(batch),
     part: ownOn(part),
     fix: ownOn(batch),
+    earlier: ownOn(batch),
+    run: ownOn(early),
   };
-  return { repo, start, batch, part, stray, newBases, own };
+  return { repo, start, batch, fix, early, part, stray, newMain, newBases, own };
 }
 
 type Project = ReturnType<typeof project>;
@@ -139,9 +158,94 @@ function repaired(
   return run(repo, "rev-parse", "HEAD");
 }
 
+const member = (taskId: string, head: string, commit = head) => ({
+  taskId,
+  title: taskId,
+  body: "",
+  at: 2,
+  branch: `inf/${taskId}`,
+  head,
+  commit,
+});
+
+/**
+ * The record once the batch `own` was approved on, while it held, was combined
+ * again on the newer default branch with one more change and `own`'s crewmate
+ * was told to rebuild on it, saved over the record as it stood at approval,
+ * as every write is. For `run`, its crewmate had been told to rebuild on the
+ * held version and built on the early run instead, which the combine dropped.
+ */
+function combinedAgain(facts: Project, base: "earlier" | "run"): BatchRecord {
+  const { repo, batch, early, fix } = facts;
+  const other = [{ taskId: "other", head: batch }];
+  const branch = "infinitary/batch";
+  const trial = {
+    task: "repair",
+    version: fix,
+    head: early,
+    base: facts.start,
+    members: [
+      member("other", batch, run(repo, "rev-parse", `${early}~1`)),
+      member("repair", fix, early),
+    ],
+    at: 4,
+  };
+  const held: BatchRecord = {
+    ...EMPTY_BATCH_RECORD,
+    open: {
+      head: batch,
+      base: facts.start,
+      branch,
+      since: 2,
+      members: [member("other", batch)],
+      hold: { at: 3, head: batch, reason: "checks", checks: ["Code checks"] },
+    },
+    repairSet: {
+      held: [batch],
+      members: other,
+      sentBack: [],
+      fixes: [{ taskId: "repair", base: batch, ...(base === "run" ? { trial } : {}) }],
+    },
+    ...(base === "run"
+      ? {
+          rebuilds: [
+            { taskId: "own", head: "a".repeat(40), on: batch, branch, members: other, at: 1 },
+          ],
+        }
+      : {}),
+  };
+  const formed = facts.newBases.batch;
+  const again: BatchRecord = {
+    ...EMPTY_BATCH_RECORD,
+    open: {
+      head: formed,
+      base: facts.newMain,
+      branch,
+      since: 2,
+      members: [
+        member("other", batch, run(repo, "rev-parse", `${formed}~1`)),
+        member("other2", formed),
+      ],
+    },
+    rebuilds: [
+      {
+        taskId: "own",
+        head: facts.own[base].head,
+        on: formed,
+        branch,
+        members: [...other, { taskId: "other2", head: formed }],
+        at: 5,
+        ...(base === "run" ? { earlier: [{ on: batch, members: other }] } : {}),
+      },
+    ],
+  };
+  return keptBatchVersions(held, again);
+}
+
 /** The batch record each approved base leaves for the task `own`. */
 function batchRecord(facts: Project, base: (typeof BASES)[number]): BatchRecord {
   const other = [{ taskId: "other", head: facts.batch }];
+  if (base === "earlier" || base === "run") return combinedAgain(facts, base);
   if (base === "batch") {
     return {
       ...EMPTY_BATCH_RECORD,
@@ -193,15 +297,6 @@ function batchRecord(facts: Project, base: (typeof BASES)[number]): BatchRecord 
     };
   }
   if (base === "fix") {
-    const member = (taskId: string, head: string) => ({
-      taskId,
-      title: taskId,
-      body: "",
-      at: 2,
-      branch: `inf/${taskId}`,
-      head,
-      commit: head,
-    });
     return {
       ...EMPTY_BATCH_RECORD,
       open: {

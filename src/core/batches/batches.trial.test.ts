@@ -4,6 +4,7 @@ import { failed, id, passed, REPO, running, setup } from "../../../tests/helpers
 import { BATCH_WORDS } from "./batches";
 import { LEFT_OUT_WORDS } from "./combine";
 import { BATCH_DESCRIPTION_WORDS } from "./description";
+import { builtOnVersions } from "./line";
 
 // Intent: the captain's approved plan for a held batch's declared fix (docs/forge.md, "A held
 // batch"): once the fix's story is confirmed on its own branch, the batch runs its own checks
@@ -241,6 +242,49 @@ describe("a held batch's early run with its declared fix", () => {
       FIX_AGAIN.head,
     );
     expect(repairTrialOf(home.record())).toBeUndefined();
+  });
+
+  // INF-17016: a change approved on the early run's version, rebuilt after the batch was combined
+  // again, was read from the default branch, since the record no longer named that version.
+  it("keeps naming the held version and the early run as versions a waiting change may sit on once the batch is combined again", async () => {
+    const { home, held } = await heldWithFix();
+    await confirm(home, FIX);
+    const run = home.heard.pushes.at(-1)?.head;
+    home.host.report([passed("build"), passed("unit-tests")]);
+    home.host.ready("clean");
+    await home.pass();
+
+    await home.approve(FIX_AGAIN);
+    await home.pass();
+
+    expect(home.open().head).not.toBe(run);
+    const earlier = home.open().earlier ?? [];
+    expect(earlier).toHaveLength(2);
+    expect(earlier).toEqual(
+      expect.arrayContaining([
+        {
+          head: held.head,
+          members: [
+            { taskId: PARSER.taskId, head: PARSER.head },
+            { taskId: EXPORT.taskId, head: EXPORT.head },
+          ],
+        },
+        {
+          head: run,
+          members: [
+            { taskId: PARSER.taskId, head: PARSER.head },
+            { taskId: EXPORT.taskId, head: EXPORT.head },
+            { taskId: FIX.taskId, head: FIX.head },
+          ],
+        },
+      ]),
+    );
+    // The change waiting in line may have sat on either; the fix may not read its own
+    // difference from a version that carried it.
+    expect(builtOnVersions(home.record(), LEGEND.taskId)).toEqual(
+      expect.arrayContaining([held.head, run]),
+    );
+    expect(builtOnVersions(home.record(), FIX.taskId)).not.toContain(run);
   });
 
   it("keeps the hold when the run fails, tells the fix's crewmate once, and stays held when that version is approved anyway", async () => {
