@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "排序, 標籤, 順序";
 "commandPanelNowTagFilter" = "依標籤篩選任務";
 "commandPanelNowTagFilterWords" = "標籤, 分類";
+"commandPrivateToggle" = "顯示或隱藏個人資料";
+"commandPrivateToggleWords" = "隱私, 電子郵件, 位址, 金鑰, 螢幕分享, 直播, 錄影, 隱藏";
 "commandProjectFocusClear" = "顯示所有專案";
 "commandProjectFocusClearWords" = "篩選, 聚焦, 專案, 清除";
 "commandProjectFocusOpen" = "聚焦在一個專案";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "上層任務";
 "policySourceProject" = "專案設定";
 "policySourceTask" = "這項任務";
+"privateDetailsFocusAddress" = "已隱藏的網路位址。按 %1$@ 顯示。";
+"privateDetailsFocusEmail" = "已隱藏的電子郵件地址。按 %1$@ 顯示。";
+"privateDetailsFocusKey" = "已隱藏的金鑰。按 %1$@ 顯示。";
+"privateDetailsPointAddress" = "已隱藏的網路位址。按一下即可顯示。";
+"privateDetailsPointEmail" = "已隱藏的電子郵件地址。按一下即可顯示。";
+"privateDetailsPointKey" = "已隱藏的金鑰。按一下即可顯示。";
+"privateDetailsStandInAddress" = "位址 %1$@";
+"privateDetailsStandInEmail" = "電子郵件 %1$@";
+"privateDetailsStandInKey" = "金鑰 %1$@";
 "projectFilesAfter" = "之後";
 "projectFilesApply" = "套用";
 "projectFilesApplyFailed" = "無法套用這項變更。請再試一次。";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@：無法執行你的大副";
 "settingsGeneralNotify" = "大副需要我時通知我";
 "settingsGeneralNotifyDescription" = "視窗在背景時，在你的電腦上以安靜的通知告訴你有決定和回報。手機和平板電腦依各自的通知設定提醒。";
+"settingsGeneralPrivateDetails" = "顯示個人資料";
+"settingsGeneralPrivateDetailsDescription" = "關閉時，電子郵件地址、網路位址和金鑰會顯示為灰色條，方便你分享或錄製螢幕。按一下灰色條即可顯示。圖片不會改變。";
 "settingsGeneralPurge" = "清除任務資料";
 "settingsGeneralPurgeButton" = "清除";
 "settingsGeneralPurgeConfirm" = "確認清除";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ 用於切換到文字主控台";
 "settingsKeyboardJobTypesByCode" = "%1$@ 用於以字碼輸入字元";
 "settingsKeyboardJobUndoes" = "%1$@ 用於還原";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl 或 Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘、⌃ 或 ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ 或 ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "收件匣, 筆記, 命令列, 終端機";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, 快捷鍵, 按鍵";
 "settingsPlaceWordsNotifications" = "通知, 提醒, 橫幅";
+"settingsPlaceWordsPrivateDetails" = "隱私, 電子郵件, IP 位址, 金鑰, 螢幕分享, 直播, 錄影, 隱藏";
 "settingsPlaceWordsPurge" = "刪除, 清除, 清理, 磁碟空間";
 "settingsPlaceWordsReset" = "重新開始, 清除, 回復原廠";
 "settingsPlaceWordsSize" = "縮放, 比例, 文字大小, 放大, 縮小";

@@ -649,6 +649,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
       "window",
       "The day Wrapped last opened, which the window writes when the person opens it; it only quiets the top bar's December door",
     ],
+    privateDetailsShown: [
+      "consent",
+      "Whether the window draws emails, network addresses and keys in the open is the captain's own privacy choice, switched in Settings -> General, by command search or its key; the first mate never shows them",
+    ],
   },
   "inf:settings:layout:set": {
     moved: [

@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "ef468c456f3982f6"
+    "b0a1fffc37c8f8a3"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -64,6 +64,10 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 - **Mostrar en el Dock**, en una Mac, oculta el icono del Dock cuando está desactivado, mientras la ventana se queda.
 - **Avisarme cuando mi primer oficial me necesite** envía una notificación discreta para decisiones e informes mientras la ventana está en segundo plano.
   Solo cubre tus computadoras: los teléfonos y las tabletas siguen su propia configuración de notificaciones.
+- **Mostrar datos personales** está desactivado desde el principio, así que los correos, las direcciones de red y las claves se ven como barras grises, y puedes compartir, grabar o transmitir tu pantalla sin mostrarlos.
+  Apunta a una barra para ver qué oculta, y haz clic en ella, o pulsa Return sobre ella, para mostrarla; Esc la oculta de nuevo.
+  ⌥⌘S (Ctrl+Alt+S en Linux y Windows) activa o desactiva el interruptor.
+  Las imágenes se quedan como están, y nada de lo que leen tu primer oficial y tu tripulación cambia.
 - **Hooks** ejecuta tus propios hooks de Claude Code antes y después de cada llamada de un tripulante, igual con modelos de Claude, Pi y Antigravity.
   Al principio está desactivado; activado, muestra cada hook de tu configuración de usuario de Claude Code, de la configuración `.claude` de tus proyectos y los que agregas allí, con su comando exacto y los archivos que ejecuta.
   Ninguno se ejecuta hasta que presionas su **Activar**, y un hook puede detener una llamada o dar su resultado por fallido.

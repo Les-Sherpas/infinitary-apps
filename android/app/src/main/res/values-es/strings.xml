@@ -1793,6 +1793,8 @@
     <string name="commandPanelNowGroupWords">ordenar, etiquetas, orden</string>
     <string name="commandPanelNowTagFilter">Filtrar tareas por etiqueta</string>
     <string name="commandPanelNowTagFilterWords">etiquetas, tags</string>
+    <string name="commandPrivateToggle">Mostrar u ocultar datos personales</string>
+    <string name="commandPrivateToggleWords">privacidad, correo, dirección, clave, compartir pantalla, streaming, grabación, ocultar</string>
     <string name="commandProjectFocusClear">Mostrar todos los proyectos</string>
     <string name="commandProjectFocusClearWords">filtrar, enfocar, proyecto, borrar</string>
     <string name="commandProjectFocusOpen">Centrarse en un proyecto</string>
@@ -4972,6 +4974,15 @@
     <string name="policySourceParent">Tarea principal</string>
     <string name="policySourceProject">Ajuste del proyecto</string>
     <string name="policySourceTask">Esta tarea</string>
+    <string name="privateDetailsFocusAddress">Dirección de red oculta. Pulsa %1$s para mostrarla.</string>
+    <string name="privateDetailsFocusEmail">Correo oculto. Pulsa %1$s para mostrarlo.</string>
+    <string name="privateDetailsFocusKey">Clave oculta. Pulsa %1$s para mostrarla.</string>
+    <string name="privateDetailsPointAddress">Dirección de red oculta. Haz clic para mostrarla.</string>
+    <string name="privateDetailsPointEmail">Correo oculto. Haz clic para mostrarlo.</string>
+    <string name="privateDetailsPointKey">Clave oculta. Haz clic para mostrarla.</string>
+    <string name="privateDetailsStandInAddress">Dirección %1$s</string>
+    <string name="privateDetailsStandInEmail">Correo %1$s</string>
+    <string name="privateDetailsStandInKey">Clave %1$s</string>
     <string name="projectFilesAfter">Después</string>
     <string name="projectFilesApply">Aplicar</string>
     <string name="projectFilesApplyFailed">No se pudo aplicar este cambio. Inténtalo de nuevo.</string>
@@ -6961,6 +6972,8 @@
     <string name="settingsGeneralModelStranded">%1$s — no puede ejecutar a tu primer oficial</string>
     <string name="settingsGeneralNotify">Avisarme cuando mi primer oficial me necesite</string>
     <string name="settingsGeneralNotifyDescription">Una notificación discreta en tus computadoras para decisiones e informes mientras la ventana está en segundo plano. Los teléfonos y las tabletas siguen su propia configuración de notificaciones.</string>
+    <string name="settingsGeneralPrivateDetails">Mostrar datos personales</string>
+    <string name="settingsGeneralPrivateDetailsDescription">Si está desactivado, los correos, las direcciones de red y las claves se ven como barras grises, para que puedas compartir o grabar tu pantalla. Haz clic en una barra para mostrarla. Las imágenes no cambian.</string>
     <string name="settingsGeneralPurge">Eliminar los datos de las tareas</string>
     <string name="settingsGeneralPurgeButton">Eliminar</string>
     <string name="settingsGeneralPurgeConfirm">Confirmar la eliminación</string>
@@ -7299,6 +7312,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s cambia a una consola de texto</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s escribe un carácter por su código</string>
     <string name="settingsKeyboardJobUndoes">%1$s deshace</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl o Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ o ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ o ⌃</string>
@@ -7640,6 +7654,7 @@
     <string name="settingsPlaceWordsInbox">bandeja de entrada, notas, línea de comandos, terminal</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, atajos, teclas</string>
     <string name="settingsPlaceWordsNotifications">notificaciones, alertas, avisos</string>
+    <string name="settingsPlaceWordsPrivateDetails">privacidad, correo, dirección IP, clave, compartir pantalla, streaming, grabación, ocultar</string>
     <string name="settingsPlaceWordsPurge">eliminar, borrar, limpiar, espacio en disco</string>
     <string name="settingsPlaceWordsReset">empezar de nuevo, borrar, fábrica</string>
     <string name="settingsPlaceWordsSize">zoom, escala, tamaño del texto, más grande, más pequeño</string>

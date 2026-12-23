@@ -2021,6 +2021,8 @@
     <string name="commandPanelNowGroupWords">ترتيب, وسوم, تصنيف</string>
     <string name="commandPanelNowTagFilter">تصفية المهام حسب الوسم</string>
     <string name="commandPanelNowTagFilterWords">وسوم, وسم, تصنيف</string>
+    <string name="commandPrivateToggle">إظهار البيانات الشخصية أو إخفاؤها</string>
+    <string name="commandPrivateToggleWords">الخصوصية, بريد إلكتروني, عنوان, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء</string>
     <string name="commandProjectFocusClear">عرض كل المشاريع</string>
     <string name="commandProjectFocusClearWords">تصفية, تركيز, مشروع, مسح</string>
     <string name="commandProjectFocusOpen">التركيز على مشروع</string>
@@ -5452,6 +5454,15 @@
     <string name="policySourceParent">المهمة الأم</string>
     <string name="policySourceProject">إعداد المشروع</string>
     <string name="policySourceTask">هذه المهمة</string>
+    <string name="privateDetailsFocusAddress">عنوان شبكة مخفي. اضغط %1$s لإظهاره.</string>
+    <string name="privateDetailsFocusEmail">عنوان بريد إلكتروني مخفي. اضغط %1$s لإظهاره.</string>
+    <string name="privateDetailsFocusKey">مفتاح مخفي. اضغط %1$s لإظهاره.</string>
+    <string name="privateDetailsPointAddress">عنوان شبكة مخفي. انقر لإظهاره.</string>
+    <string name="privateDetailsPointEmail">عنوان بريد إلكتروني مخفي. انقر لإظهاره.</string>
+    <string name="privateDetailsPointKey">مفتاح مخفي. انقر لإظهاره.</string>
+    <string name="privateDetailsStandInAddress">العنوان %1$s</string>
+    <string name="privateDetailsStandInEmail">البريد %1$s</string>
+    <string name="privateDetailsStandInKey">المفتاح %1$s</string>
     <string name="projectFilesAfter">بعد</string>
     <string name="projectFilesApply">تطبيق</string>
     <string name="projectFilesApplyFailed">تعذّر تطبيق هذا التغيير. حاول مرة أخرى.</string>
@@ -7642,6 +7653,8 @@
     <string name="settingsGeneralModelStranded">%1$s — لا يمكنه تشغيل نائب القبطان</string>
     <string name="settingsGeneralNotify">إشعاري عندما يحتاج إليّ نائب القبطان</string>
     <string name="settingsGeneralNotifyDescription">إشعار هادئ على حواسيبك للقرارات والتقارير عندما تكون النافذة في الخلفية. تتبع الهواتف والأجهزة اللوحية إعدادات الإشعارات الخاصة بها.</string>
+    <string name="settingsGeneralPrivateDetails">إظهار البيانات الشخصية</string>
+    <string name="settingsGeneralPrivateDetailsDescription">عند الإيقاف، تظهر عناوين البريد الإلكتروني وعناوين الشبكة والمفاتيح كأشرطة رمادية، لتتمكن من مشاركة شاشتك أو تسجيلها. انقر على شريط لإظهاره. الصور لا تتغير.</string>
     <string name="settingsGeneralPurge">محو بيانات المهام</string>
     <string name="settingsGeneralPurgeButton">محو</string>
     <string name="settingsGeneralPurgeConfirm">تأكيد المحو</string>
@@ -8016,6 +8029,7 @@
     <string name="settingsKeyboardJobTextConsole">%1$s ينتقل إلى وحدة تحكم نصية</string>
     <string name="settingsKeyboardJobTypesByCode">%1$s يكتب حرفًا برمزه</string>
     <string name="settingsKeyboardJobUndoes">%1$s يتراجع</string>
+    <string name="settingsKeyboardKeyCap">%1$s</string>
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl أو Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘ أو ⌃ أو ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ أو ⌃</string>
@@ -8372,6 +8386,7 @@
     <string name="settingsPlaceWordsInbox">صندوق الوارد, ملاحظات, سطر الأوامر, الطرفية</string>
     <string name="settingsPlaceWordsKeyboardPreset">vim, emacs, tmux, اختصارات, مفاتيح</string>
     <string name="settingsPlaceWordsNotifications">إشعارات, تنبيهات, لافتات</string>
+    <string name="settingsPlaceWordsPrivateDetails">الخصوصية, بريد إلكتروني, عنوان IP, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء</string>
     <string name="settingsPlaceWordsPurge">حذف, مسح, تنظيف, مساحة القرص</string>
     <string name="settingsPlaceWordsReset">البدء من جديد, مسح, ضبط المصنع</string>
     <string name="settingsPlaceWordsSize">تكبير, مقياس, حجم النص, أكبر, أصغر</string>

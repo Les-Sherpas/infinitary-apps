@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "řadit, štítky, pořadí";
 "commandPanelNowTagFilter" = "Filtrovat úkoly podle štítku";
 "commandPanelNowTagFilterWords" = "štítky, označení";
+"commandPrivateToggle" = "Zobrazit nebo skrýt osobní údaje";
+"commandPrivateToggleWords" = "soukromí, e-mail, adresa, klíč, sdílení obrazovky, streamování, nahrávání, skrýt";
 "commandProjectFocusClear" = "Zobrazit všechny projekty";
 "commandProjectFocusClearWords" = "filtr, zaměření, projekt, zrušit";
 "commandProjectFocusOpen" = "Zaměřit se na projekt";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "Nadřazený úkol";
 "policySourceProject" = "Nastavení projektu";
 "policySourceTask" = "Tento úkol";
+"privateDetailsFocusAddress" = "Skrytá síťová adresa. Stisknutím %1$@ ji zobrazíte.";
+"privateDetailsFocusEmail" = "Skrytá e-mailová adresa. Stisknutím %1$@ ji zobrazíte.";
+"privateDetailsFocusKey" = "Skrytý klíč. Stisknutím %1$@ ho zobrazíte.";
+"privateDetailsPointAddress" = "Skrytá síťová adresa. Kliknutím ji zobrazíte.";
+"privateDetailsPointEmail" = "Skrytá e-mailová adresa. Kliknutím ji zobrazíte.";
+"privateDetailsPointKey" = "Skrytý klíč. Kliknutím ho zobrazíte.";
+"privateDetailsStandInAddress" = "Adresa %1$@";
+"privateDetailsStandInEmail" = "E-mail %1$@";
+"privateDetailsStandInKey" = "Klíč %1$@";
 "projectFilesAfter" = "Po";
 "projectFilesApply" = "Použít";
 "projectFilesApplyFailed" = "Tuto změnu se nepodařilo použít. Zkuste to prosím znovu.";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@ – vašeho prvního důstojníka spustit nedokáže";
 "settingsGeneralNotify" = "Upozornit mě, když mě první důstojník potřebuje";
 "settingsGeneralNotifyDescription" = "Tiché upozornění na vašich počítačích na rozhodnutí a hlášení, když je okno na pozadí. Telefony a tablety se řídí vlastním nastavením oznámení.";
+"settingsGeneralPrivateDetails" = "Zobrazovat osobní údaje";
+"settingsGeneralPrivateDetailsDescription" = "Po vypnutí se e-maily, síťové adresy a klíče zobrazují jako šedé pruhy, takže můžete sdílet nebo nahrávat obrazovku. Kliknutím na pruh ho zobrazíte. Obrázky se nemění.";
 "settingsGeneralPurge" = "Trvale smazat data úkolů";
 "settingsGeneralPurgeButton" = "Trvale smazat";
 "settingsGeneralPurgeConfirm" = "Potvrdit trvalé smazání";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ přepíná do textové konzole";
 "settingsKeyboardJobTypesByCode" = "%1$@ zadává znak podle jeho kódu";
 "settingsKeyboardJobUndoes" = "%1$@ vrací akci zpět";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl nebo Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ nebo ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ nebo ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "doručená pošta, inbox, poznámky, příkazový řádek, terminál";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, zkratky, klávesy";
 "settingsPlaceWordsNotifications" = "upozornění, oznámení, výstrahy, bannery";
+"settingsPlaceWordsPrivateDetails" = "soukromí, e-mail, IP adresa, klíč, sdílení obrazovky, streamování, nahrávání, skrýt";
 "settingsPlaceWordsPurge" = "smazat, vymazat, uklidit, místo na disku";
 "settingsPlaceWordsReset" = "začít znovu, vymazat, tovární nastavení";
 "settingsPlaceWordsSize" = "zoom, přiblížení, měřítko, velikost textu, větší, menší";

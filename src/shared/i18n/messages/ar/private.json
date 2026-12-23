@@ -1,0 +1,11 @@
+{
+  "privateDetailsFocusAddress": "عنوان شبكة مخفي. اضغط {key} لإظهاره.",
+  "privateDetailsFocusEmail": "عنوان بريد إلكتروني مخفي. اضغط {key} لإظهاره.",
+  "privateDetailsFocusKey": "مفتاح مخفي. اضغط {key} لإظهاره.",
+  "privateDetailsPointAddress": "عنوان شبكة مخفي. انقر لإظهاره.",
+  "privateDetailsPointEmail": "عنوان بريد إلكتروني مخفي. انقر لإظهاره.",
+  "privateDetailsPointKey": "مفتاح مخفي. انقر لإظهاره.",
+  "privateDetailsStandInAddress": "العنوان {number}",
+  "privateDetailsStandInEmail": "البريد {number}",
+  "privateDetailsStandInKey": "المفتاح {number}"
+}

@@ -1410,6 +1410,8 @@
 "commandPanelNowGroupWords" = "ترتيب, وسوم, تصنيف";
 "commandPanelNowTagFilter" = "تصفية المهام حسب الوسم";
 "commandPanelNowTagFilterWords" = "وسوم, وسم, تصنيف";
+"commandPrivateToggle" = "إظهار البيانات الشخصية أو إخفاؤها";
+"commandPrivateToggleWords" = "الخصوصية, بريد إلكتروني, عنوان, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء";
 "commandProjectFocusClear" = "عرض كل المشاريع";
 "commandProjectFocusClearWords" = "تصفية, تركيز, مشروع, مسح";
 "commandProjectFocusOpen" = "التركيز على مشروع";
@@ -4169,6 +4171,15 @@
 "policySourceParent" = "المهمة الأم";
 "policySourceProject" = "إعداد المشروع";
 "policySourceTask" = "هذه المهمة";
+"privateDetailsFocusAddress" = "عنوان شبكة مخفي. اضغط %1$@ لإظهاره.";
+"privateDetailsFocusEmail" = "عنوان بريد إلكتروني مخفي. اضغط %1$@ لإظهاره.";
+"privateDetailsFocusKey" = "مفتاح مخفي. اضغط %1$@ لإظهاره.";
+"privateDetailsPointAddress" = "عنوان شبكة مخفي. انقر لإظهاره.";
+"privateDetailsPointEmail" = "عنوان بريد إلكتروني مخفي. انقر لإظهاره.";
+"privateDetailsPointKey" = "مفتاح مخفي. انقر لإظهاره.";
+"privateDetailsStandInAddress" = "العنوان %1$@";
+"privateDetailsStandInEmail" = "البريد %1$@";
+"privateDetailsStandInKey" = "المفتاح %1$@";
 "projectFilesAfter" = "بعد";
 "projectFilesApply" = "تطبيق";
 "projectFilesApplyFailed" = "تعذّر تطبيق هذا التغيير. حاول مرة أخرى.";
@@ -5823,6 +5834,8 @@
 "settingsGeneralModelStranded" = "%1$@ — لا يمكنه تشغيل نائب القبطان";
 "settingsGeneralNotify" = "إشعاري عندما يحتاج إليّ نائب القبطان";
 "settingsGeneralNotifyDescription" = "إشعار هادئ على حواسيبك للقرارات والتقارير عندما تكون النافذة في الخلفية. تتبع الهواتف والأجهزة اللوحية إعدادات الإشعارات الخاصة بها.";
+"settingsGeneralPrivateDetails" = "إظهار البيانات الشخصية";
+"settingsGeneralPrivateDetailsDescription" = "عند الإيقاف، تظهر عناوين البريد الإلكتروني وعناوين الشبكة والمفاتيح كأشرطة رمادية، لتتمكن من مشاركة شاشتك أو تسجيلها. انقر على شريط لإظهاره. الصور لا تتغير.";
 "settingsGeneralPurge" = "محو بيانات المهام";
 "settingsGeneralPurgeButton" = "محو";
 "settingsGeneralPurgeConfirm" = "تأكيد المحو";
@@ -6101,6 +6114,7 @@
 "settingsKeyboardJobTextConsole" = "%1$@ ينتقل إلى وحدة تحكم نصية";
 "settingsKeyboardJobTypesByCode" = "%1$@ يكتب حرفًا برمزه";
 "settingsKeyboardJobUndoes" = "%1$@ يتراجع";
+"settingsKeyboardKeyCap" = "%1$@";
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl أو Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘ أو ⌃ أو ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ أو ⌃";
@@ -6417,6 +6431,7 @@
 "settingsPlaceWordsInbox" = "صندوق الوارد, ملاحظات, سطر الأوامر, الطرفية";
 "settingsPlaceWordsKeyboardPreset" = "vim, emacs, tmux, اختصارات, مفاتيح";
 "settingsPlaceWordsNotifications" = "إشعارات, تنبيهات, لافتات";
+"settingsPlaceWordsPrivateDetails" = "الخصوصية, بريد إلكتروني, عنوان IP, مفتاح, مشاركة الشاشة, بث, تسجيل, إخفاء";
 "settingsPlaceWordsPurge" = "حذف, مسح, تنظيف, مساحة القرص";
 "settingsPlaceWordsReset" = "البدء من جديد, مسح, ضبط المصنع";
 "settingsPlaceWordsSize" = "تكبير, مقياس, حجم النص, أكبر, أصغر";

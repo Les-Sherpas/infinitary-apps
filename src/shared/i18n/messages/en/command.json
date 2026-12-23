@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "sort, tags, order",
   "commandPanelNowTagFilter": "Filter tasks by tag",
   "commandPanelNowTagFilterWords": "tags, label",
+  "commandPrivateToggle": "Show or hide personal details",
+  "commandPrivateToggleWords": "privacy, email, address, key, screen sharing, streaming, recording, hide",
   "commandProjectFocusClear": "Show all projects",
   "commandProjectFocusClearWords": "filter, focus, project, clear",
   "commandProjectFocusOpen": "Focus on a project",

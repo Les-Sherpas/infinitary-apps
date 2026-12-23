@@ -456,10 +456,15 @@ test("+ A computer’s address form lists Macs nearby but this one, and adds one
     await expect(question).not.toContainText("This Mac");
     await expect(nearby.locator("[data-device-nearby-on-list]")).toHaveCount(0);
 
-    // ↓ from the field reaches the list, and Enter fills the field with the
-    // user name selected, to change before Add it.
+    // ↓ from the field reaches the list. The row's address is hidden, so the
+    // first Enter shows it and the row keeps the focus (docs/private-details.md,
+    // "Showing a detail"); the next Enter fills the field with the user name
+    // selected, to change before Add it.
     await pressKey(field, "ArrowDown");
     await expect(nearby).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(nearby).toBeFocused();
+    await expect(field).toHaveValue("");
     await page.keyboard.press("Enter");
     await expect(field).toBeFocused();
     await expect(field).toHaveValue(`${user}@127.0.0.1`);

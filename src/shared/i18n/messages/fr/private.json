@@ -1,0 +1,11 @@
+{
+  "privateDetailsFocusAddress": "Adresse réseau masquée. Appuie sur {key} pour l’afficher.",
+  "privateDetailsFocusEmail": "Adresse e-mail masquée. Appuie sur {key} pour l’afficher.",
+  "privateDetailsFocusKey": "Clé masquée. Appuie sur {key} pour l’afficher.",
+  "privateDetailsPointAddress": "Adresse réseau masquée. Clique pour l’afficher.",
+  "privateDetailsPointEmail": "Adresse e-mail masquée. Clique pour l’afficher.",
+  "privateDetailsPointKey": "Clé masquée. Clique pour l’afficher.",
+  "privateDetailsStandInAddress": "Adresse {number}",
+  "privateDetailsStandInEmail": "E-mail {number}",
+  "privateDetailsStandInKey": "Clé {number}"
+}
