@@ -14,6 +14,8 @@ export const MAC_UNIT_FILES = [
   "src/main/host/darwinKeychain.scratch.test.ts",
   "src/main/host/darwinSecretCustody.scratch.test.ts",
   "src/main/host/claudeKeychainAccess.integration.test.ts",
+  // The kernel's memory answers beside the vm_stat and sysctl they replace.
+  "src/main/host/macMemoryNative.integration.test.ts",
   // APFS cloning and macOS filesystem behavior.
   "src/core/folderMove/copy.test.ts",
   "src/core/folderMove/move.test.ts",
