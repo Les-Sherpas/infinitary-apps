@@ -38,6 +38,7 @@ import { steerReceipt } from "../storage/sentFiles";
 import type { TaskEvent, TaskEventActor } from "../storage/taskEventStore";
 import type { TaskCoverageFields, TaskRecord } from "../storage/taskRecords";
 import { AskThreads, CARRIED_VIA, type ThreadCoverage } from "./askThreads";
+import { capturedGate, liveGate, liveGates } from "./taskHolds";
 import {
   type AutomationOrigin,
   automationLead,
@@ -703,9 +704,7 @@ export class TaskCapture {
       status: record.status,
       activity: record.activity,
       parentId: record.parentId,
-      gate: record.gate
-        ? { kind: record.gate.kind, ...(record.gate.ref ? { ref: record.gate.ref } : {}) }
-        : null,
+      gate: capturedGate(record),
       delivery: delivery
         ? {
             mode: delivery.mode,
@@ -750,15 +749,14 @@ export class TaskCapture {
         (record) =>
           (record.kind === "decision" ||
             (record.kind === "operation" && !record.delivery?.captainAction)) &&
-          record.gate?.kind === "captain" &&
-          record.gate.ref === cardId,
+          liveGates(record).decision?.ref === cardId,
       );
     if (waiting) return waiting;
     // A chosen card may leave its own operation awaiting a verified effect.
     // The immutable raised-event ref retains that identity after its captain gate clears.
     const id = this.writer.cardRaisedOn(cardId);
     const pending = id ? this.writer.store.get(id) : undefined;
-    return pending?.status === "open" && pending.kind === "operation" && !pending.gate
+    return pending?.status === "open" && pending.kind === "operation" && !liveGate(pending)
       ? pending
       : undefined;
   }

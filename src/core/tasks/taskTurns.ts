@@ -20,6 +20,7 @@ import { conversationOf, type TaskSession } from "../storage/taskSessionStore";
 import { promptDigest } from "./crewTranscript";
 import { eventStartWait, gateAfterEventWait, waitingStep } from "./queueWait";
 import { declaredWorkWait, type WholeAsks } from "./reportEntry";
+import { liveGate, liveGates, matchesTimedHold } from "./taskHolds";
 import type { RelayedWords } from "./taskOrigin";
 import type { TaskService } from "./taskService";
 import type { TaskWriter } from "./taskWriter";
@@ -400,7 +401,7 @@ export class TaskTurns {
       // A check-back is the task's timed wait (INF-1244): the sweep turns its
       // end into a steer. A captain gate already standing outranks it.
       const timed =
-        checkBack && (!record.gate || record.gate.kind === "at-time")
+        checkBack && (!liveGate(record) || liveGates(record).continuation !== null)
           ? {
               gate: {
                 kind: "at-time" as const,
@@ -458,7 +459,7 @@ export class TaskTurns {
       // hold - ends with any turn but a quiet look, which never calls here
       // (`CrewTurns.beginTurn`): the task is moving again, so the wait no
       // longer stands and the idle reminders count from this turn (INF-5145).
-      const timed = record.status === "active" && record.gate?.kind === "at-time";
+      const timed = record.status === "active" && liveGates(record).continuation !== null;
       const declared = hasDeclaration(record);
       if (!declared && !timed) return false;
       this.writer.patch(id, {
@@ -522,7 +523,7 @@ export class TaskTurns {
             text: `Lifted ${name}'s wait for ${event}; ${gate ? "its card shows" : "it starts"} once its other waits clear.`,
           };
         }
-        if (record.status !== "active" || record.gate?.kind !== "at-time")
+        if (record.status !== "active" || !liveGates(record).continuation)
           return { ok: false as const, text: `${name} is not held; nothing changed.` };
         this.writer.patch(id, { gate: null, updatedAt: at });
         this.writer.addEvent({
@@ -584,13 +585,11 @@ export class TaskTurns {
    * timed wait is its crewmate's check-back.
    */
   holdSetAt(record: TaskRecord): number | undefined {
-    const gate = record.gate;
-    if (gate?.kind !== "at-time" || gate.until === undefined) return undefined;
+    const gate = liveGates(record).continuation;
+    if (!gate || gate.until === undefined) return undefined;
     const line = this.writer.events.latestWithObject(record.id, "status", "gate");
     const written = line?.data?.gate as { kind?: unknown; until?: unknown } | undefined;
-    return line?.actor === "firstmate" &&
-      written?.kind === "at-time" &&
-      written.until === gate.until
+    return line?.actor === "firstmate" && matchesTimedHold(written, gate.until)
       ? line.at
       : undefined;
   }
@@ -1013,8 +1012,8 @@ function holdRefusal(
       ? `${name} is in the backlog, where nothing reaches it until it starts again; a hold there would never end. Start it first, or leave it parked.`
       : record.activity === "running" || record.activity === "starting"
         ? `${name} has a turn running; hold it once that turn ends.`
-        : record.gate && record.gate.kind !== "at-time"
-          ? `${name} already waits on ${record.gate.kind === "captain" ? "the captain" : "its plan's allowance"}; that wait stands, so nothing changed.`
+        : liveGates(record).decision
+          ? `${name} already waits on the captain; that wait stands, so nothing changed.`
           : !Number.isFinite(hold.until) || hold.until <= at
             ? "That time has already passed; give a time still to come."
             : !hold.reason.trim()

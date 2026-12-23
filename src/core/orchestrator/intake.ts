@@ -38,6 +38,7 @@ import {
   startAtApprovalNotABlocker,
 } from "../tasks/taskFieldEdits";
 import { TaskGraphRefusal } from "../tasks/taskGraph";
+import { gateFacts, liveGate } from "../tasks/taskHolds";
 import type { SavedOrigin } from "../tasks/taskOrigin";
 import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
@@ -150,16 +151,14 @@ export function levelGateEnd(gate: TaskGate, allowance: string): string {
 
 /** The waiting phrased for the feed, at queue time. */
 export function gateText(gate: TaskGate): string {
-  switch (gate.kind) {
-    case "quota-reset":
-      return gate.ref?.startsWith("bucket:")
-        ? `starts when a ${gate.ref.slice(7)} model ${levelGateEnd(gate, "has allowance again")}`
-        : `starts when ${gate.ref}'s allowance resets`;
-    case "at-time":
-      return gate.until !== undefined ? `starts at ${formatDateTime(gate.until)}` : "starts later";
-    case "captain":
-      return gate.reason ?? "waiting on you";
-  }
+  const { allowance, continuation } = gateFacts(gate);
+  if (allowance)
+    return gate.ref?.startsWith("bucket:")
+      ? `starts when a ${gate.ref.slice(7)} model ${levelGateEnd(gate, "has allowance again")}`
+      : `starts when ${gate.ref}'s allowance resets`;
+  if (continuation)
+    return gate.until !== undefined ? `starts at ${formatDateTime(gate.until)}` : "starts later";
+  return gate.reason ?? "waiting on you";
 }
 
 /** A link phrased for tool text: who waits on whom, in keys. */
@@ -701,7 +700,7 @@ export class TaskIntake {
     if (
       assignedToFirstmate(filed) &&
       filed.startPolicy === "when-ready" &&
-      !filed.gate &&
+      !liveGate(filed) &&
       !eventStartWait(filed) &&
       this.options.tasks.graph.waitingOn(filed.id).length === 0
     )

@@ -6,6 +6,7 @@ import { assignedToFirstmate } from "@shared/routingPolicy";
 import type { CrewStop } from "@shared/tasks";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
+import { blockerCleared, liveGates, taskHolds } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { keyOrId } from "../tasks/taskWriter";
 import { escapeCardText } from "./cardText";
@@ -201,19 +202,14 @@ export class NextMove {
    * neither the first mate nor the captain is asked about it meanwhile.
    */
   private ownerHolds(record: TaskRecord, now: number): boolean {
-    if (assignedToFirstmate(record)) return true;
-    if (this.gateHolds(record)) return true;
-    const waits = this.host.tasks.graph.waitingOn(record.id);
-    // A wait on dropped work never clears. On open work it has its own wake
-    // (`wakeDeadGate`), which reads no started work, so in the backlog only a
-    // wait on live work has an owner.
-    if (
-      record.status === "open"
-        ? waits.length > 0
-        : waits.some((waited) => !TaskService.isClosed(waited))
-    )
-      return true;
-    return this.jobRuns(record.id, now);
+    return (
+      taskHolds(record, "move", {
+        assigned: assignedToFirstmate(record),
+        onStack: (id) => keepsCaptainTurn(this.host.place?.(id)),
+        waitingOn: () => this.host.tasks.graph.waitingOn(record.id),
+        job: () => this.jobRuns(record.id, now),
+      }).holds.length > 0
+    );
   }
 
   /**
@@ -384,19 +380,6 @@ export class NextMove {
   }
 
   /**
-   * A gate whose owner ends it: a time, a quota reset or a computer, or a
-   * captain gate naming a card still held from the captain, since a card
-   * off their stack is not a next move they can take.
-   */
-  private gateHolds({ gate, status }: TaskRecord): boolean {
-    if (!gate) return false;
-    if (gate.kind === "captain" && gate.ref) return keepsCaptainTurn(this.host.place?.(gate.ref));
-    // Only open work's start sweep reads a quota reset (`IdleLadder.sweepGates`);
-    // on started work nothing ends that gate, so it holds nothing there.
-    return gate.kind !== "quota-reset" || status === "open";
-  }
-
-  /**
    * The captain holds it: a card about it asks them something (its
    * reviewer's question card included, INF-5004), a first mate's
    * question names it, they put off a card of it or of a parent above it,
@@ -425,13 +408,10 @@ export class NextMove {
    * for it, so the work is held as a card of its own would hold it.
    */
   private namedByQuestion(record: TaskRecord, pass: Pass): boolean {
-    return questionsNaming(record.id, this.host.tasks).some(
-      (asking) =>
-        asking.status === "open" &&
-        asking.gate?.kind === "captain" &&
-        asking.gate.ref !== undefined &&
-        this.captainCardIds(pass).has(asking.gate.ref),
-    );
+    return questionsNaming(record.id, this.host.tasks).some((asking) => {
+      const ref = liveGates(asking).decision?.ref;
+      return asking.status === "open" && ref !== undefined && this.captainCardIds(pass).has(ref);
+    });
   }
 
   private captainCardIds(pass: Pass): Set<string> {
@@ -550,20 +530,20 @@ export class NextMove {
     if (graph.latestBlockerClose(taskId) !== since) return undefined;
     const closed = graph
       .blockers(taskId)
-      .find((blocker) => TaskService.blockerCleared(blocker) && blocker.closedAt === since);
+      .find((blocker) => blockerCleared(blocker) && blocker.closedAt === since);
     return closed && named(closed);
   }
 
   /**
    * Work started work in the backlog waited on that closed without its wait
-   * clearing (`TaskService.blockerCleared`): no close will end that wait,
+   * clearing (`blockerCleared`): no close will end that wait,
    * so the wake names it for moving the wait onto the work's carrier, the
    * dead edge's removal or a close.
    */
   private droppedWaits(taskId: string): { id: string; key: string; title: string }[] {
     return this.host.tasks.graph
       .blockers(taskId)
-      .filter((blocker) => TaskService.isClosed(blocker) && !TaskService.blockerCleared(blocker))
+      .filter((blocker) => TaskService.isClosed(blocker) && !blockerCleared(blocker))
       .map(named);
   }
 
