@@ -528,8 +528,7 @@ export function updateTaskFields(
         let shape = withShapeKey(current, "override_reasoning", saved?.level);
         shape = withShapeKey(shape, "override_persistent", saved?.persistent ? true : undefined);
         // Naming Persistent anew starts a new time budget; any other effort ends it.
-        if (!(saved?.persistent && wasPersistent))
-          shape = withShapeKey(shape, "persistent_since", undefined);
+        shape = withShapeKey(shape, "persistent_since", undefined);
         update.shape = shape;
         const words = saved
           ? `reasoning ${reasoningWordInEnglish({ level: saved.level, ...(saved.persistent ? { persistent: true as const } : {}) }).toLowerCase()}`
