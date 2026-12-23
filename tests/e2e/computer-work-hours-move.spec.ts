@@ -253,9 +253,10 @@ test("a task moves at its turn's end to the computer whose saved hours allow it 
     .not.toBeNull();
   expect((await view(page, id))?.executionDeviceId ?? null).toBeNull();
 
-  // This computer's hours end and the Night box takes work at any time.
-  await setHours(page, "this", closedNow(new Date()));
+  // The Night box opens first: a sweep between the two saves would find both
+  // closed and pause the task rather than move it.
   await setHours(page, deviceId, null);
+  await setHours(page, "this", closedNow(new Date()));
   const entry = (await page.evaluate(() => window.infinitary.devices.list())).find(
     (each) => each.id === deviceId,
   );
