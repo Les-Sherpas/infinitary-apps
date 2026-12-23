@@ -6,13 +6,14 @@ This reverses FI3-796's one pass on a press for every author, and the first mate
 
 ## What the first mate is now told
 
-The core's sentence "Never author an interactive UI prototype or a multi-option UI exploration with emit_card: an ask for a prototype, a mock-up or a try is a plan with a playable preview, relayed as the plan line says. Your own cards carry static SVG figures, and you draw them." now reads "Your cards carry anything a crewmate's can, scripts, motion, pictures and live reads included. A prototype, mock-up or try of a project's own screens is a plan with a playable preview, relayed as the plan line says."
+The core's sentence "Never author an interactive UI prototype or a multi-option UI exploration with emit_card: an ask for a prototype, a mock-up or a try is a plan with a playable preview, relayed as the plan line says. Your own cards carry static SVG figures, and you draw them." now reads "Your cards carry anything a crewmate's can, scripts, motion, pictures and reads of app data included. A prototype, mock-up or try of a project's own screens is a plan with a playable preview, relayed as the plan line says."
 A project's own screens stay a plan, since the first mate reads no project source.
 
-The GUIDES line names one more guide: "composition - before a card with its own script, style, canvas, picture, demo or live read".
+The GUIDES line names one more guide: "composition - before a card with its own script, style, canvas, picture, demo or app data read".
 The guide (`FIRSTMATE_COMPOSITION_GUIDE`, the `composition` reader of `CARD_AUTHORING_PARTS`) holds the passages FI3-566 kept out of every first mate request, word for word as a crewmate reads them: the script line, moving figures, demos, pictures, the playable preview and a project's look and fonts.
 It adds where a first mate card's files and reads come from: a task's evidence folder the card names, and the reads and sql views `emit_card` declares (part `first-mate-card-reach`).
 It also gives the demo and sound clip markup, which a crewmate reads only in its evidence paragraph, and the rule to write each live value as static markup too.
+The playable preview's last sentence, "A preview ships nothing: scratch stays private in the working copy, and revise the same card as feedback arrives.", stays an answer task's alone, since the first mate has no working copy.
 FI3-566's savings stay: none of those passages reaches the first mate's every-request prompt.
 
 ## What every author is now told
@@ -50,7 +51,7 @@ A crewmate's prompt:
 The first mate's prompt:
 
 1. "Never author an interactive UI prototype or a multi-option UI exploration with emit_card: an ask for a prototype, a mock-up or a try is a plan with a playable preview, relayed as the plan line says." Dropped as a ban; the routing is kept for a project's own screens: "A prototype, mock-up or try of a project's own screens is a plan with a playable preview, relayed as the plan line says."
-2. "Your own cards carry static SVG figures, and you draw them." Dropped, on the captain's words; replaced by "Your cards carry anything a crewmate's can, scripts, motion, pictures and live reads included."
-3. The GUIDES line: kept, with "composition - before a card with its own script, style, canvas, picture, demo or live read;" added.
+2. "Your own cards carry static SVG figures, and you draw them." Dropped, on the captain's words; replaced by "Your cards carry anything a crewmate's can, scripts, motion, pictures and reads of app data included."
+3. The GUIDES line: kept, with "composition - before a card with its own script, style, canvas, picture, demo or app data read;" added.
 
 An answer task's preview passage (its brief, not a prompt): "It may bring its own <style>, classes, CSS lengths and colors, and data-* hooks for its script, and restyles every element it draws." Moved: the `<style>` and classes now sit in the script line every author reads; the rest reads ", and restyles every element it draws with its own CSS lengths, colors and data-* hooks for its script."

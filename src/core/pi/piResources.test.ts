@@ -365,8 +365,12 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
       "A planner never edits product code",
       "After an answer authorizes a build, report without a new captain wait",
       "A preview ships nothing: scratch stays private in the working copy",
-      "footer choices and author-directed replies submit current settings",
     ];
+    // INF-16652's approved plan: the first mate's composition guide carries the playable preview's controls rule.
+    reaches(
+      ["footer choices and author-directed replies submit current settings"],
+      ["firstmate", "planner"],
+    );
     const builderOnly = [
       "The builder records and acknowledges the resolved implementation spec",
       "A saved build first checks the plan against the current code",
@@ -422,7 +426,8 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
   it("sends an ask for a prototype to a plan with a preview, and grounds its builder", () => {
     const [, firstmate] = firstmateAgent;
     for (const fact of [
-      "an ask for a prototype, a mock-up or a try is a plan with a playable preview, relayed as the plan line says",
+      // INF-16652's approved plan keeps only a project's own screens on this route.
+      "A prototype, mock-up or try of a project's own screens is a plan with a playable preview, relayed as the plan line says",
       "When I ask for a prototype, a mock-up or to try something, it is this plan with a playable preview as the card: the thing itself, adjustable, its settings staged for the build.",
       "without planning again",
       "task as basis",

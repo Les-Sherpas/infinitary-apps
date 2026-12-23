@@ -145,13 +145,13 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1)", () => {
     // Stated as a fact about the Firstmate's cards, not a permission
     // (contract v3.6, captain lock 2): the permission line scored 0 of 13.
     expect(core).toContain(
-      "Your cards carry anything a crewmate's can, scripts, motion, pictures and live reads included.",
+      "Your cards carry anything a crewmate's can, scripts, motion, pictures and reads of app data included.",
     );
     expect(core).toContain(
       "A prototype, mock-up or try of a project's own screens is a plan with a playable preview, relayed as the plan line says.",
     );
     expect(core).toContain(
-      "composition - before a card with its own script, style, canvas, picture, demo or live read;",
+      "composition - before a card with its own script, style, canvas, picture, demo or app data read;",
     );
     expect(core).not.toContain("static SVG");
     expect(core).not.toContain("Never author an interactive UI prototype");

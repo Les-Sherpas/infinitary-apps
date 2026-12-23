@@ -920,6 +920,7 @@ describe("the CLI", () => {
     // one has a baseline row.
     expect(report.sessions.map((session) => session.session)).toEqual([
       "answer-finding",
+      "asked-form",
       "fleet-captain-only",
       "fleet-mixed",
       "handoff-approval",
