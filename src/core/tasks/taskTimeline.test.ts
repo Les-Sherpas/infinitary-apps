@@ -500,6 +500,51 @@ it("words a withdrawn card's ending in the window's language, its author's note 
   world.db.close();
 });
 
+// Intent: INF-16972's goal - a revision's thread line is saved as a fact and
+// reads in the window's language when shown, so a task's Activity written
+// before a language change follows it, as the card's own thread does.
+it("words a revised card's thread line in the window's language, its English saved", () => {
+  const world = setup();
+  seedTask(world.tasks, {
+    id: "revised",
+    title: "Check the practice release on both computers",
+    status: "idle",
+    intent: { goal: "The practice release passes.", userWords: "check the practice release" },
+  });
+  world.cards.emitCrewmateCard("revised", decision, "Practice", "GPT-6 Sol");
+  world.cards.emitCrewmateCard(
+    "revised",
+    {
+      ...decision,
+      title: "Which fix should I keep after the Linux run?",
+      actions: [...decision.actions, { id: "both", label: "Keep both" }],
+    },
+    "Practice",
+    "GPT-6 Sol",
+  );
+  const record = new TaskProtocol({
+    tasks: world.tasks,
+    repos: { get: () => undefined },
+    cards: { listOpen: () => [], snapshot: () => [] },
+    broadcastEvent: () => {},
+    emit: () => {},
+    now: world.clock,
+    coalesceMs: 0,
+    timeline: world.timeline,
+  }).detail("revised");
+  const line = (detail: TaskDetail) =>
+    detail.timeline
+      ?.filter((reading) => reading.entry.content.kind === "card-message")
+      .map((reading) => [reading.entry.summary, reading.text]);
+  expect(line(record)).toEqual([
+    ["Changed the title and the choices", "Changed the title and the choices"],
+  ]);
+  expect(line(inLanguage("de", () => wordedActivity(record)))).toEqual([
+    ["Titel und Auswahl geändert", "Titel und Auswahl geändert"],
+  ]);
+  world.db.close();
+});
+
 /** A task's record as the home serves it to a window (`inf:tasks:detail`), its card rows as the home reads them. */
 function servedRecord(world: ReturnType<typeof setup>, taskId: string): TaskDetail {
   return new TaskProtocol({

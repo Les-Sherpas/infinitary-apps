@@ -271,13 +271,16 @@ export class TaskTimeline {
                   }),
             };
           }
-          case "card-message":
+          case "card-message": {
+            const said = record.message.said;
             return {
               entry,
+              summarySaid: said,
+              textParts: said ? [said] : undefined,
+              ...(said ? { textSaid: said } : {}),
               text: shownLineText(record.message),
-              summarySaid: undefined,
-              textParts: undefined,
             };
+          }
           case "session-action":
             return {
               entry,
