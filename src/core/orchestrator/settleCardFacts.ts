@@ -1,4 +1,9 @@
-import { BATCH_CHECK, type BatchSendBackFact, batchKindOf } from "@shared/batches";
+import {
+  BATCH_CHECK,
+  type BatchSendBackFact,
+  batchKindOf,
+  waitingUntilWords,
+} from "@shared/batches";
 import {
   type Card,
   MERGE_HELD_MARK,
@@ -1334,10 +1339,13 @@ function batchCheck(
       ...(history ? { history } : {}),
     };
   }
+  // The kept words are served text; a person reads the next batch's time in their own form.
+  const rest =
+    kept?.startsAt !== undefined ? waitingUntilWords(kept.startsAt, "shown") : kept?.words;
   return {
     dot,
     value: run ? `<a href="${run}">${word}</a>` : word,
-    ...(kept?.words ? { rest: kept.words } : {}),
+    ...(rest ? { rest } : {}),
     ...(history ? { history } : {}),
   };
 }

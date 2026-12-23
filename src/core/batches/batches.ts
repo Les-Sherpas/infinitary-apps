@@ -19,6 +19,7 @@ import {
   repairFixesOf,
   repairTrialOf,
   SQUASH_ONLY_WORDS,
+  waitingUntilWords,
 } from "@shared/batches";
 import {
   type CheckItem,
@@ -26,7 +27,6 @@ import {
   checksThatRan,
   isRedCheckState,
 } from "@shared/checkSnapshot";
-import { formatTime } from "@shared/i18n/format";
 import { englishOf, type Said, wordSaid } from "@shared/i18n/said";
 import type { RepoView } from "@shared/repos";
 import { resolvedWorkBranch } from "@shared/workingBranch";
@@ -124,8 +124,6 @@ import { BATCH_WORDS } from "./words";
 import { awaitingWorkflows, workflowsRan } from "./workflows";
 
 export { BATCH_WORDS, type BatchPassedRefusal, batchTitle, NO_DECLARED_FIX_REFUSAL };
-
-const TIME_OF_DAY: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" };
 
 /**
  * The checks of a held batch's reading that never ran to an end on its
@@ -531,10 +529,7 @@ export class Batches {
         ? nextBatchAt(record, this.options.repos.get(repoId)?.batchGap)
         : undefined;
     if (next !== undefined && next > this.options.now())
-      return {
-        kind: "waiting",
-        words: BATCH_STATUS_WORDS.waitingUntil(formatTime(next, TIME_OF_DAY)),
-      };
+      return { kind: "waiting", words: waitingUntilWords(next, "served"), startsAt: next };
     const status = batchStatus(place);
     // Its batch is ready to merge and waits for a member's answer to the captain's newer words.
     const wait = record.open?.waits?.[0];
