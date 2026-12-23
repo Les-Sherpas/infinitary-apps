@@ -69,19 +69,37 @@ const VITEST_WORKER_MOST_MIB = 3584;
 export const FEW_LINT_FILES = 40;
 
 /**
- * Needs for `scripts/check-changed.ts` after choosing its scope (INF-9271 part 1):
+ * What `pnpm check:changed` measured on the 14-core Mac mini from 16 to 20 December 2026, as the line's end line
+ * named it (summed resident memory of the run's processes) in 430 crew runs: a rebase's typecheck alone a median
+ * 3.5 GiB and at most 4 GiB over 22 runs, a full check in one lane a median 3 GiB, 3.7 GiB in 19 runs of 20 and
+ * 4 GiB in 99 of 100 over 373, and a full check in two lanes a median 3.9 GiB and at most 4.6 GiB over 35. The
+ * typecheck holds most of it, so one lane needs about what the typecheck alone does, and a second lane adds the
+ * step it runs beside the typecheck, about 0.9 GiB at the median. A check past its declaration lets the line admit
+ * other runs into memory it already uses, as 2 GiB for one lane did beside a check of 3.5 GiB (INF-16200), so the
+ * figures below lean to the high end: one lane asks what 99 checks in 100 stayed within, and two lanes the most.
+ */
+const CHECK_CHANGED_ONE_LANE_MIB = 4096;
+const CHECK_CHANGED_SECOND_LANE_MIB = 1024;
+const CHECK_CHANGED_TWO_LANES: HeavyRunNeeds = {
+  processors: LOCAL_RUN_MAX_PROCESSORS,
+  memoryMib: CHECK_CHANGED_ONE_LANE_MIB + CHECK_CHANGED_SECOND_LANE_MIB,
+};
+
+/**
+ * Needs for `scripts/check-changed.ts` after choosing its scope (INF-9271 part 1), memory as measured above:
  * - `none`: nothing runs, asks nothing.
  * - `typecheck`: warm incremental `tsrs -b` (measured 0.71 s at 1.38 avg processors on the Mac mini), 1 lane.
  * - `full` linting at most `FEW_LINT_FILES` files: 1 lane in 2 processors (INF-10790). Four idle
  *   processors were rarely free beside the runs a batch merge starts, so such a check waited a
  *   median 3.9 minutes in the Mac mini's line for a run of under a minute.
  * - `full` linting more: 2 lanes within 4 processors (measured 30.75 s at 2.86 avg processors on
- *   the Mac mini, 19.6 s at 3.8 on the MacBook Pro), 2 GiB per lane.
+ *   the Mac mini, 19.6 s at 3.8 on the MacBook Pro).
  */
 export function checkChangedNeeds(scope: CheckChangedScope, lintFiles: number): HeavyRunNeeds | undefined {
   if (scope === "none") return undefined;
-  if (scope === "typecheck" || lintFiles <= FEW_LINT_FILES) return { processors: 2, memoryMib: 2048 };
-  return { processors: LOCAL_RUN_MAX_PROCESSORS, memoryMib: 4096 };
+  if (scope === "typecheck" || lintFiles <= FEW_LINT_FILES)
+    return { processors: 2, memoryMib: CHECK_CHANGED_ONE_LANE_MIB };
+  return { ...CHECK_CHANGED_TWO_LANES };
 }
 
 /** Each `check:changed` lane uses ~2 processors; derive lane count from the granted place, not `jobCores()`. */
@@ -237,10 +255,13 @@ export function phoneRunNeeds(simulators: number) {
 
 /**
  * `pnpm typecheck` (`scripts/typecheck.ts`): the same warm incremental `tsrs -b` that
- * `check:changed` asks 2 processors and 2 GiB for (measured 1.38 avg processors on the Mac mini).
+ * `check:changed` asks 2 processors for (measured 1.38 avg processors on the Mac mini).
  * A wrapper declaring 4 waited a median 7.7 minutes in the line for a run of 0.1 minutes.
+ * Its memory is one `check:changed` lane's, whose typecheck it is: 15 bare runs in crew sessions on the Mac mini
+ * from 16 to 20 December 2026 measured a median 2.5 GiB and at most 3.4 GiB as the line counts it, where 2 GiB
+ * let the line admit other runs beside it, and the same typecheck after a rebase up to 4 GiB (INF-16200).
  */
-export const TYPECHECK_NEEDS: HeavyRunNeeds = { processors: 2, memoryMib: 2048 };
+export const TYPECHECK_NEEDS: HeavyRunNeeds = { processors: 2, memoryMib: CHECK_CHANGED_ONE_LANE_MIB };
 
 /**
  * `pnpm build` (`scripts/build.ts`): a warm build measured 1.41 avg processors (83 s of CPU in 59 s) and a
@@ -252,7 +273,7 @@ export const BUILD_NEEDS: HeavyRunNeeds = { processors: 2, memoryMib: 6144 };
 export const HEAVY_RUN_NEEDS: Record<HeavyRunKind, HeavyRunNeeds> = {
   phone: phoneRunNeeds(1),
   journeys: journeyRunNeeds(LOCAL_JOURNEY_WORKERS),
-  "check-changed": { processors: LOCAL_RUN_MAX_PROCESSORS, memoryMib: 4096 },
+  "check-changed": CHECK_CHANGED_TWO_LANES,
   "unit-repeats": unitRepeatsNeeds(Number.POSITIVE_INFINITY).needs,
   vitest: vitestRunNeeds(VITEST_RUN_MAX_PROCESSORS).needs,
   typecheck: TYPECHECK_NEEDS,
