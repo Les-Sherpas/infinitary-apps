@@ -117,6 +117,16 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
     if (target) focusWithRing(target);
   }, [idsKey]);
 
+  // A link a person asked for takes focus once its panel is drawn, never in a frame asked for
+  // beside setInvite: that frame can run before React commits the panel, and focus is then lost.
+  const focusLink = useRef(false);
+  useEffect(() => {
+    if (!invite || !focusLink.current) return;
+    focusLink.current = false;
+    const first = panel.current?.querySelector<HTMLElement>("[data-browser-copy-line] button");
+    if (first) focusWithRing(first, { preventScroll: false });
+  }, [invite]);
+
   if (!view) return null;
 
   const make = async () => {
@@ -127,11 +137,8 @@ export function BrowsersSection({ fromAView }: { fromAView: boolean }) {
       pairedAtOpen.current = view.browsers.length;
       const made = await browsersApi().invite();
       setNow(Date.now());
+      focusLink.current = true;
       setInvite(made);
-      requestAnimationFrame(() => {
-        const first = panel.current?.querySelector<HTMLElement>("[data-browser-copy-line] button");
-        if (first) focusWithRing(first, { preventScroll: false });
-      });
     } catch {
       setProblem(m.devicesBrowserMakeFailed());
     } finally {
