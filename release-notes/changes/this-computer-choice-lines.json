@@ -9,7 +9,7 @@
       "picture": {
         "dark": "this-computer-choice-lines-dark.webp",
         "light": "this-computer-choice-lines-light.webp",
-        "alt": "A task's Activity line saying Automatic chose this computer because it can run the project and had room to start"
+        "alt": "A task record's Activity tab, among its other lines, saying Automatic chose this computer because it can run this project and had room to start"
       },
       "noDocsSite": "No docs site page quotes the Activity line or the Computer choice row that says which computer Automatic chose.",
       "provenance": { "origin": "change" }
