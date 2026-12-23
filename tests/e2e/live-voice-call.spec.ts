@@ -517,7 +517,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
     // A new card waits behind the shown one, and the voice knows it only once it is in front.
     await runFromSearch(app, page, "cards.next");
     await expect(shownCard(page, CALL_ANSWER_TITLE)).toBeVisible();
-    await expect.poll(() => voice.instructions()).toContain(CALL_ANSWER_TITLE);
+    await expect.poll(() => voice.instructions()).toContain(cardInFront(CALL_ANSWER_TITLE));
     await expect(row.locator("[data-call-wave]")).toHaveAttribute("data-call-wave", "talking");
     await typeInto(promptInput(page), TYPED);
     await pressKey(promptInput(page), "Enter");
