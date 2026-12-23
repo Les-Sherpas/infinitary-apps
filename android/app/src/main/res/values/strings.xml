@@ -539,6 +539,8 @@
     <string name="batchesPanelCombining">combining</string>
     <string name="batchesPanelCountFailed">%1$s failed</string>
     <string name="batchesPanelCountPassed">%1$s passed</string>
+    <string name="batchesPanelCountQueued">%1$s waiting in its CI\'s queue</string>
+    <string name="batchesPanelCountQueuedFor">waiting in its CI\'s queue for %1$s</string>
     <string name="batchesPanelCountRunning">%1$s running</string>
     <string name="batchesPanelEmpty">No batches in this project</string>
     <string name="batchesPanelEndedTook">%1$s · took %2$s</string>
@@ -9144,6 +9146,11 @@
     </plurals>
     <string name="taskChecksUnreadable">cannot read all checks: %1$s</string>
     <string name="taskChecksWaitingForBatch">waiting for its batch</string>
+    <string name="taskChecksWaitingInQueue">waiting in its CI\'s queue</string>
+    <plurals name="taskChecksWaitingInQueueCount">
+        <item quantity="one">%1$s waiting in its CI\'s queue</item>
+        <item quantity="other">%1$s waiting in its CI\'s queue</item>
+    </plurals>
     <string name="taskChecksWaitingToStart">waiting to be started</string>
     <plurals name="taskChecksWaitingToStartCount">
         <item quantity="one">%1$s waiting to be started</item>

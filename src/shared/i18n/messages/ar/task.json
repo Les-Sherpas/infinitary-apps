@@ -152,6 +152,16 @@
   },
   "taskChecksUnreadable": "تعذّرت قراءة كل الفحوصات: {problem}",
   "taskChecksWaitingForBatch": "بانتظار دفعتها",
+  "taskChecksWaitingInQueue": "بانتظار دوره في طابور CI",
+  "taskChecksWaitingInQueueCount": {
+    "plural": "count",
+    "zero": "بانتظار دورها في طابور CI: {count}",
+    "one": "بانتظار دورها في طابور CI: {count}",
+    "two": "بانتظار دورها في طابور CI: {count}",
+    "few": "بانتظار دورها في طابور CI: {count}",
+    "many": "بانتظار دورها في طابور CI: {count}",
+    "other": "بانتظار دورها في طابور CI: {count}"
+  },
   "taskChecksWaitingToStart": "بانتظار بدء التشغيل",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

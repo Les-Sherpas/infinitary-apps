@@ -496,6 +496,8 @@ public enum PhoneMessages {
     public static func `batchesPanelCombining`() -> String { PhoneWords.format("batchesPanelCombining", []) }
     public static func `batchesPanelCountFailed`(`count`: String) -> String { PhoneWords.format("batchesPanelCountFailed", [`count`]) }
     public static func `batchesPanelCountPassed`(`count`: String) -> String { PhoneWords.format("batchesPanelCountPassed", [`count`]) }
+    public static func `batchesPanelCountQueued`(`count`: String) -> String { PhoneWords.format("batchesPanelCountQueued", [`count`]) }
+    public static func `batchesPanelCountQueuedFor`(`duration`: String) -> String { PhoneWords.format("batchesPanelCountQueuedFor", [`duration`]) }
     public static func `batchesPanelCountRunning`(`count`: String) -> String { PhoneWords.format("batchesPanelCountRunning", [`count`]) }
     public static func `batchesPanelEmpty`() -> String { PhoneWords.format("batchesPanelEmpty", []) }
     public static func `batchesPanelEndedTook`(`time`: String, `took`: String) -> String { PhoneWords.format("batchesPanelEndedTook", [`time`, `took`]) }
@@ -8276,6 +8278,8 @@ public enum PhoneMessages {
     public static func `taskChecksTimedOutCount`(`count`: Int) -> String { PhoneWords.format("taskChecksTimedOutCount", [`count`]) }
     public static func `taskChecksUnreadable`(`problem`: String) -> String { PhoneWords.format("taskChecksUnreadable", [`problem`]) }
     public static func `taskChecksWaitingForBatch`() -> String { PhoneWords.format("taskChecksWaitingForBatch", []) }
+    public static func `taskChecksWaitingInQueue`() -> String { PhoneWords.format("taskChecksWaitingInQueue", []) }
+    public static func `taskChecksWaitingInQueueCount`(`count`: Int) -> String { PhoneWords.format("taskChecksWaitingInQueueCount", [`count`]) }
     public static func `taskChecksWaitingToStart`() -> String { PhoneWords.format("taskChecksWaitingToStart", []) }
     public static func `taskChecksWaitingToStartCount`(`count`: Int) -> String { PhoneWords.format("taskChecksWaitingToStartCount", [`count`]) }
     public static func `taskFilesListen`() -> String { PhoneWords.format("taskFilesListen", []) }
@@ -9293,6 +9297,8 @@ extension PhoneWords {
         "batchesPanelCombining": [],
         "batchesPanelCountFailed": ["count"],
         "batchesPanelCountPassed": ["count"],
+        "batchesPanelCountQueued": ["count"],
+        "batchesPanelCountQueuedFor": ["duration"],
         "batchesPanelCountRunning": ["count"],
         "batchesPanelEmpty": [],
         "batchesPanelEndedTook": ["time", "took"],
@@ -17073,6 +17079,8 @@ extension PhoneWords {
         "taskChecksTimedOutCount": ["count"],
         "taskChecksUnreadable": ["problem"],
         "taskChecksWaitingForBatch": [],
+        "taskChecksWaitingInQueue": [],
+        "taskChecksWaitingInQueueCount": ["count"],
         "taskChecksWaitingToStart": [],
         "taskChecksWaitingToStartCount": ["count"],
         "taskFilesListen": [],
@@ -17887,6 +17895,7 @@ extension PhoneWords {
         "taskChecksRunningCount": "count",
         "taskChecksSkippedCount": "count",
         "taskChecksTimedOutCount": "count",
+        "taskChecksWaitingInQueueCount": "count",
         "taskChecksWaitingToStartCount": "count",
         "taskLeftoversEvidenceAnd": "count",
         "taskLeftoversOthers": "count",

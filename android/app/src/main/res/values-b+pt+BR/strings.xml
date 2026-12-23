@@ -554,6 +554,8 @@
     <string name="batchesPanelCombining">combinando</string>
     <string name="batchesPanelCountFailed">%1$s com falha</string>
     <string name="batchesPanelCountPassed">%1$s aprovadas</string>
+    <string name="batchesPanelCountQueued">%1$s aguardando na fila do seu CI</string>
+    <string name="batchesPanelCountQueuedFor">aguardando na fila do seu CI há %1$s</string>
     <string name="batchesPanelCountRunning">%1$s rodando</string>
     <string name="batchesPanelEmpty">Nenhum lote neste projeto</string>
     <string name="batchesPanelEndedTook">%1$s · levou %2$s</string>
@@ -9434,6 +9436,12 @@
     </plurals>
     <string name="taskChecksUnreadable">não é possível ler todas as verificações: %1$s</string>
     <string name="taskChecksWaitingForBatch">aguardando seu lote</string>
+    <string name="taskChecksWaitingInQueue">aguardando na fila do seu CI</string>
+    <plurals name="taskChecksWaitingInQueueCount">
+        <item quantity="one">aguardando na fila do seu CI: %1$s</item>
+        <item quantity="many">aguardando na fila do seu CI: %1$s</item>
+        <item quantity="other">aguardando na fila do seu CI: %1$s</item>
+    </plurals>
     <string name="taskChecksWaitingToStart">aguardando início</string>
     <plurals name="taskChecksWaitingToStartCount">
         <item quantity="one">aguardando início: %1$s</item>

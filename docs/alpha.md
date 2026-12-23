@@ -685,7 +685,7 @@ A release crewmate sends `"return_run_details": true` with its GitHub dispatch; 
 It confirms the run's version through `github_read` and ends its turn when the answer says the watch stands.
 If the accepted answer supplies no run number, it finds the run through `github_read`, confirms its version, and calls `read_workflow` with `runId` alone.
 That short read saves the app's minute watch while the run goes on: end the turn, never sleep or loop on run reads.
-The app wakes the crewmate on the first failed job and when the run ends, up to three hours (`docs/forge.md`, "The run watch").
+The app wakes the crewmate on the first failed job and when the run ends, up to three hours not counting time held in its CI's queue, and never past 24 hours (`docs/forge.md`, "The run watch").
 Read the named job's log on a failure wake; a release run outcome is not a pull request green reading or permission to merge.
 
 1. **Pick the highlights.**

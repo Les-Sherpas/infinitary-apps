@@ -3,6 +3,8 @@ import {
   type ForgeCheckState,
   isRedCheckState,
   ownChecks,
+  queuedSince,
+  runNotStarted,
 } from "./checkSnapshot";
 import { formatTime } from "./i18n/format.ts";
 import { feedRelativeAge } from "./relativeAge";
@@ -13,7 +15,8 @@ import type { RunChecks, TaskDeliveryView } from "./tasks";
  * own start of the first check, to now while they run, to the last check's
  * finish once they pass, or to the first failure's once they fail. The
  * checks cell says it beside the state word: `running for 15m`,
- * `passed in 14m`, `failed after 9m`.
+ * `passed in 14m`, `failed after 9m`. A run its CI has not started counts
+ * from when the CI took it: `waiting in its CI's queue for 40m`.
  */
 export type ChecksSpan = {
   startedAt: number;
@@ -36,6 +39,10 @@ export function checksSpanOf(
   const ci = delivery.checks
     ? checkSnapshotSummary(ownChecks(delivery.checks)).overall
     : delivery.ci;
+  const own = delivery.checks ? ownChecks(delivery.checks).items : [];
+  const queuedAt = runNotStarted(own) ? queuedSince(own) : undefined;
+  if (ci === "pending" && queuedAt !== undefined)
+    return { startedAt: queuedAt, finishedAt: null, joint: "for" };
   if (startedAt === undefined) return null;
   if (ci === "pending") return { startedAt, finishedAt: null, joint: "for" };
   if (finishedAt === undefined) return null;

@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "regroupement";
 "batchesPanelCountFailed" = "%1$@ échouées";
 "batchesPanelCountPassed" = "%1$@ réussies";
+"batchesPanelCountQueued" = "%1$@ en attente dans la file de sa CI";
+"batchesPanelCountQueuedFor" = "en attente dans la file de sa CI depuis %1$@";
 "batchesPanelCountRunning" = "%1$@ en cours";
 "batchesPanelEmpty" = "Aucun lot dans ce projet";
 "batchesPanelEndedTook" = "%1$@ · a duré %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "délai dépassé";
 "taskChecksUnreadable" = "impossible de lire toutes les vérifications : %1$@";
 "taskChecksWaitingForBatch" = "en attente de son lot";
+"taskChecksWaitingInQueue" = "en attente dans la file de sa CI";
 "taskChecksWaitingToStart" = "en attente de lancement";
 "taskFilesListen" = "Écouter";
 "taskFilesNone" = "Aucune carte de cette tâche ne contient encore de fichier, d'image, d'enregistrement ou d'extrait sonore.";

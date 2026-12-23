@@ -524,6 +524,8 @@
     <string name="batchesPanelCombining">合成中</string>
     <string name="batchesPanelCountFailed">失敗 %1$s</string>
     <string name="batchesPanelCountPassed">通過 %1$s</string>
+    <string name="batchesPanelCountQueued">在 CI 佇列中等待 %1$s</string>
+    <string name="batchesPanelCountQueuedFor">已在 CI 佇列中等待 %1$s</string>
     <string name="batchesPanelCountRunning">執行中 %1$s</string>
     <string name="batchesPanelEmpty">這個專案沒有批次</string>
     <string name="batchesPanelEndedTook">%1$s · 耗時 %2$s</string>
@@ -8854,6 +8856,10 @@
     </plurals>
     <string name="taskChecksUnreadable">無法讀取所有檢查：%1$s</string>
     <string name="taskChecksWaitingForBatch">等待批次</string>
+    <string name="taskChecksWaitingInQueue">在 CI 佇列中等待</string>
+    <plurals name="taskChecksWaitingInQueueCount">
+        <item quantity="other">%1$s 項在 CI 佇列中等待</item>
+    </plurals>
     <string name="taskChecksWaitingToStart">等待啟動</string>
     <plurals name="taskChecksWaitingToStartCount">
         <item quantity="other">%1$s 項等待啟動</item>

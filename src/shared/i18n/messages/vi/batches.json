@@ -47,6 +47,8 @@
   "batchesPanelCombining": "đang kết hợp",
   "batchesPanelCountFailed": "{count} thất bại",
   "batchesPanelCountPassed": "{count} đạt",
+  "batchesPanelCountQueued": "{count} đang chờ trong hàng đợi CI",
+  "batchesPanelCountQueuedFor": "đang chờ trong hàng đợi CI {duration}",
   "batchesPanelCountRunning": "{count} đang chạy",
   "batchesPanelEmpty": "Chưa có lô nào trong dự án này",
   "batchesPanelEndedTook": "{time} · mất {took}",

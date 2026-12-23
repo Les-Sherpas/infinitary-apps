@@ -87,6 +87,11 @@
   },
   "taskChecksUnreadable": "無法讀取所有檢查：{problem}",
   "taskChecksWaitingForBatch": "等待批次",
+  "taskChecksWaitingInQueue": "在 CI 佇列中等待",
+  "taskChecksWaitingInQueueCount": {
+    "plural": "count",
+    "other": "{count} 項在 CI 佇列中等待"
+  },
   "taskChecksWaitingToStart": "等待啟動",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

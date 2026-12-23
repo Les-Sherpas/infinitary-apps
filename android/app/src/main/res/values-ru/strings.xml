@@ -569,6 +569,8 @@
     <string name="batchesPanelCombining">объединение</string>
     <string name="batchesPanelCountFailed">не прошло: %1$s</string>
     <string name="batchesPanelCountPassed">прошло: %1$s</string>
+    <string name="batchesPanelCountQueued">%1$s ждут в очереди своей CI</string>
+    <string name="batchesPanelCountQueuedFor">ждёт в очереди своей CI уже %1$s</string>
     <string name="batchesPanelCountRunning">идёт: %1$s</string>
     <string name="batchesPanelEmpty">В этом проекте нет пакетов</string>
     <string name="batchesPanelEndedTook">%1$s · длился %2$s</string>
@@ -9724,6 +9726,13 @@
     </plurals>
     <string name="taskChecksUnreadable">не удаётся прочитать все проверки: %1$s</string>
     <string name="taskChecksWaitingForBatch">ждёт своего пакета</string>
+    <string name="taskChecksWaitingInQueue">ждёт в очереди своей CI</string>
+    <plurals name="taskChecksWaitingInQueueCount">
+        <item quantity="one">%1$s ждёт в очереди своей CI</item>
+        <item quantity="few">%1$s ждут в очереди своей CI</item>
+        <item quantity="many">%1$s ждут в очереди своей CI</item>
+        <item quantity="other">%1$s ждут в очереди своей CI</item>
+    </plurals>
     <string name="taskChecksWaitingToStart">ждёт запуска</string>
     <plurals name="taskChecksWaitingToStartCount">
         <item quantity="one">%1$s ждёт запуска</item>

@@ -569,6 +569,8 @@
     <string name="batchesPanelCombining">spojování</string>
     <string name="batchesPanelCountFailed">Selhalo: %1$s</string>
     <string name="batchesPanelCountPassed">Prošlo: %1$s</string>
+    <string name="batchesPanelCountQueued">Ve frontě svého CI: %1$s</string>
+    <string name="batchesPanelCountQueuedFor">čeká ve frontě svého CI už %1$s</string>
     <string name="batchesPanelCountRunning">Běží: %1$s</string>
     <string name="batchesPanelEmpty">V tomto projektu nejsou žádné dávky</string>
     <string name="batchesPanelEndedTook">%1$s · trvání %2$s</string>
@@ -9724,6 +9726,13 @@
     </plurals>
     <string name="taskChecksUnreadable">nelze přečíst všechny kontroly: %1$s</string>
     <string name="taskChecksWaitingForBatch">čeká se na dávku</string>
+    <string name="taskChecksWaitingInQueue">čeká ve frontě svého CI</string>
+    <plurals name="taskChecksWaitingInQueueCount">
+        <item quantity="one">%1$s čeká ve frontě svého CI</item>
+        <item quantity="few">%1$s čekají ve frontě svého CI</item>
+        <item quantity="many">%1$s čeká ve frontě svého CI</item>
+        <item quantity="other">%1$s čeká ve frontě svého CI</item>
+    </plurals>
     <string name="taskChecksWaitingToStart">čeká na spuštění</string>
     <plurals name="taskChecksWaitingToStartCount">
         <item quantity="one">%1$s čeká na spuštění</item>

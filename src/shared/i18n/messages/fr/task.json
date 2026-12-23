@@ -113,6 +113,13 @@
   },
   "taskChecksUnreadable": "impossible de lire toutes les vérifications : {problem}",
   "taskChecksWaitingForBatch": "en attente de son lot",
+  "taskChecksWaitingInQueue": "en attente dans la file de sa CI",
+  "taskChecksWaitingInQueueCount": {
+    "plural": "count",
+    "one": "en attente dans la file de sa CI : {count}",
+    "many": "en attente dans la file de sa CI : {count}",
+    "other": "en attente dans la file de sa CI : {count}"
+  },
   "taskChecksWaitingToStart": "en attente de lancement",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

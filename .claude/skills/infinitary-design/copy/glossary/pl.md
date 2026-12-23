@@ -64,6 +64,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | card | karta | Feminine; "karty", "kart". |
 | certificate | certyfikat | "Certyfikat urzędu certyfikacji" for an organization certificate. |
 | Chat (card button) | Czat | Pages name it as the button shows. |
+| CI's queue (where a check run waits) | kolejka swojego CI | As the app says it: „czeka w kolejce swojego CI”; CI stays as written. |
 | claim (recorded claim) | twierdzenie | "Zapisane twierdzenie" |
 | clipboard | schowek | Where Copy value puts a secret's value. |
 | clone | sklonować | "Sklonowano", never "skopiowano". |
@@ -245,6 +246,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | rule set (the host's own) | zestaw reguł | Plural "zestawy reguł"; kept apart from "reguły gałęzi", a branch's rules. |
 | run (of an automation) | uruchomienie | "Następne uruchomienie", "Ostatnie uruchomienie", "Trwa". |
 | Runbooks | Procedury | A plain word for a settings section a non-developer reads. |
+| runner (a CI's machine that runs checks) | runner | Masculine, plural "runnery", as Polish developers say it. |
 | Runs on | Działa na | |
 | sandbox | piaskownica | Claude Code's and Codex's own; the key `sandbox` stays as written. |
 | Save secret / Don't save (an ask for a secret) | Zapisz sekret / Nie zapisuj | The ask card's buttons; never the word for keep. |
@@ -298,6 +300,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | vote (on a shared card's options) | głos, głosowanie | "głosy", "głosów"; to vote is "zagłosować". |
 | waiting on others (sub-line under Working) | czeka na innych | |
 | Waiting on you (board lane) | Czeka na ciebie | |
+| watch (on a crewmate's change while its checks run) | obserwowanie, obserwować | "Obserwowanie kończy się". |
 | web search (Settings > Intelligence list) | wyszukiwanie w sieci | Exa Free keeps its own name. |
 | Website sign-ins | Logowania na stronach | |
 | where the project lives | gdzie znajduje się projekt | "tam, gdzie znajduje się projekt". |

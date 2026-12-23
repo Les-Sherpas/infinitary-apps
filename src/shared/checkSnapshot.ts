@@ -45,7 +45,11 @@ export function isRedCheckState(state: ForgeCheckState): boolean {
  * nothing, as GitLab's own pipeline passes with it. `expected` marks a
  * check a rule on the base branch requires that has not reported at this
  * version (#1939); it is also `manual`, so it holds the same way, worded as
- * required and not reported.
+ * required and not reported. `queued` marks a `pending` check its CI has
+ * not started: it waits in the CI's own queue, such as a GitHub Actions run
+ * held by a concurrency group or a GitLab job waiting for a runner, since
+ * `queuedAt`, the time the host created it (epoch ms). It is the host's
+ * typed state, never a guess from how long the check took.
  */
 export const checkItemSchema = z.object({
   name: z.string(),
@@ -53,8 +57,45 @@ export const checkItemSchema = z.object({
   manual: z.boolean().optional(),
   expected: z.boolean().optional(),
   failureAllowed: z.boolean().optional(),
+  queued: z.literal(true).optional(),
+  queuedAt: z.number().optional(),
 });
 export type CheckItem = z.infer<typeof checkItemSchema>;
+
+/** A `pending` check its CI has not started (`checkItemSchema`'s `queued`). */
+export function waitsInQueue(item: { state: ForgeCheckState; queued?: boolean }): boolean {
+  return item.state === "pending" && item.queued === true;
+}
+
+/**
+ * Whether a reading's own run has not started: it has a pending check of
+ * its own, and every one waits in its CI's queue. The batch check is the
+ * app's marker, never part of the change's run, and a check waiting for a
+ * person to start it is no run of the CI's.
+ */
+export function runNotStarted(
+  items: readonly { name: string; state: ForgeCheckState; queued?: boolean; manual?: boolean }[],
+): boolean {
+  const pending = items.filter(
+    (item) => item.state === "pending" && item.name !== BATCH_CHECK && item.manual !== true,
+  );
+  return pending.length > 0 && pending.every(waitsInQueue);
+}
+
+/** Since when a reading's run has waited in its CI's queue: its queued checks' earliest time. */
+export function queuedSince(
+  items: readonly { state: ForgeCheckState; queued?: boolean; queuedAt?: number }[],
+): number | undefined {
+  const times = items.flatMap((item) =>
+    waitsInQueue(item) && item.queuedAt !== undefined ? [item.queuedAt] : [],
+  );
+  return times.length === 0 ? undefined : Math.min(...times);
+}
+
+/** What a check waiting in its CI's queue says, for the crew and in a person's language. */
+export function checkQueuedWords(): string {
+  return m.taskChecksWaitingInQueue();
+}
 
 export function waitsToStart(item: { manual?: boolean }): boolean {
   return item.manual === true;
@@ -290,6 +331,7 @@ export function checkSnapshotTally(reading: CheckSnapshot): SaidPart {
 
 function itemWords(check: {
   state: ForgeCheckState;
+  queued?: boolean;
   manual?: boolean;
   expected?: boolean;
   failureAllowed?: boolean;
@@ -297,6 +339,7 @@ function itemWords(check: {
   if (check.expected === true) return m.taskChecksRequiredNotReported();
   if (waitsToStart(check)) return CHECK_WAITING_TO_START_WORDS;
   if (failsAllowed(check)) return CHECK_FAILURE_ALLOWED_WORDS;
+  if (waitsInQueue(check)) return checkQueuedWords();
   return STATE_WORDS[check.state];
 }
 
@@ -354,6 +397,11 @@ const REQUIRED_SAID: StateSaid = {
   one: () => saidPart("taskChecksRequiredNotReported"),
   counted: (count) => saidPart("taskChecksRequiredNotReportedCount", { count }),
 };
+const QUEUED_SAID: StateSaid = {
+  one: () => saidPart("taskChecksWaitingInQueue"),
+  counted: (count) => saidPart("taskChecksWaitingInQueueCount", { count }),
+};
+
 const WAITING_TO_START_SAID: StateSaid = {
   one: () => saidPart("taskChecksWaitingToStart"),
   counted: (count) => saidPart("taskChecksWaitingToStartCount", { count }),
@@ -368,6 +416,7 @@ function itemSaid(check: Parameters<typeof itemWords>[0]): StateSaid {
   if (check.expected === true) return REQUIRED_SAID;
   if (waitsToStart(check)) return WAITING_TO_START_SAID;
   if (failsAllowed(check)) return FAILURE_ALLOWED_SAID;
+  if (waitsInQueue(check)) return QUEUED_SAID;
   return STATE_SAID[check.state];
 }
 
@@ -386,6 +435,7 @@ export function checkSnapshotState(reading: CheckSnapshot): string {
   if (overall === "green") return STATE_WORDS.success;
   if (reading.complete !== false && waitsOnlyForBatch(reading.items))
     return checksWaitingForBatchWords();
+  if (runNotStarted(reading.items)) return checkQueuedWords();
   if (reading.items.some((check) => check.state === "pending")) return STATE_WORDS.pending;
   if (reading.complete === false) return CHECKS_INCOMPLETE_WORDS;
   if (reading.items.every((check) => !waitsToStart(check) || check.expected === true))

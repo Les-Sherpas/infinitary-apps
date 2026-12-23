@@ -2306,10 +2306,20 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
   A reading that is only held back by a check waiting for a person to start it arms nothing: nothing is left to finish.
   A plain Git host or a project kept on this Mac has no checks, so nothing is watched and `check_change` says no wake will come; a new forge kind with checks implements `checks()`, sets `hasChecks`, and is watched with no change here.
   A project recorded as running no checks arms nothing for a reading where no check ran, and `check_change` says no wake will come ("A project with no checks").
-- **Durable**: the watch is a delivery fact on the task, `ciWatch { head, since, nextAt, tries, failureSeen }`, so it outlives a restart and ends with the task.
+- **Durable**: the watch is a delivery fact on the task, `ciWatch { head, since, nextAt, tries, failureSeen, queue }`, so it outlives a restart and ends with the task.
   A reading at the head already watched keeps its start.
   `failureSeen` means the early wake for that head already went, or the crewmate already read a red check, so that wake is not sent again.
-- **Read** on the shared 60 s tick (`CrewWatch.pollCheckWatches`, through `ChangeChecks.readWatched`): every minute for 10 minutes, then every 2, up to the two-hour bound.
+- **Read** on the shared 60 s tick (`CrewWatch.pollCheckWatches`, through `ChangeChecks.readWatched`): every minute for 10 minutes, then every 2, up to the two-hour bound, which leaves out time held in its CI's queue ("Waiting in its CI's queue" below).
+- **Waiting in its CI's queue**: a check the host reports as not started carries `queued` and `queuedAt` (`ForgeCheck`, `checkItemSchema`), a typed host fact: on GitHub a workflow run that is `pending` or `queued` and a check run that is `queued` or `pending` (GitHub sets a check run's `started_at` when it is created, so a waiting one carries no start); on GitLab a pipeline or job that is `created`, `pending` or `waiting_for_resource`; on Bitbucket Pipelines a pipeline none of whose steps has started (`Workflows.waiting`).
+  GitHub's readings were confirmed on a test repository: a run held by a `concurrency` group reads `pending`, and one waiting for a missing runner reads `queued`; GitLab's and Bitbucket's follow their documentation.
+  A GitHub run's `waiting` (an environment's approval) and `requested` wait for a person or GitHub, not a machine, and read as running.
+  The queued time comes from a run's `run_started_at`, which a re-run resets; a GitLab pipeline's from its earliest waiting job, since a retry creates new jobs; a Bitbucket rerun (`run_number` above 1) names none.
+  A run waits when every unfinished job of it does, though its first jobs finished: GitHub reads such a run `pending` (confirmed with a two-job workflow on the test repository), GitLab's pipeline row follows its jobs since GitLab reads that pipeline `running` (`pipelineQueue`), and the run watch reads its jobs; a wake says the run or checks have not started only when none of its jobs, or none of the version's own checks (`someFinished`), started or finished.
+  When every own pending check waits so (`runNotStarted`), the checks line, the merge card's Checks, `check_change` and the Batches panel say `waiting in its CI's queue for 40m`, timed from the earliest `queuedAt` (`checksSpanOf`).
+  While the watched run waits, each read asks whether another run of the same project is running (`Forge.runsRunning`, one repository-wide read per project shared by every watch for 30 s, `ProjectRuns`; GitHub's reads are conditional), and the watch's `queue` (`WatchQueue`) adds the time since its last read to `waitedMs`, and to `heldMs` when another run was running.
+  The bound does not count `heldMs`, and a read that finds the run waiting behind another never ends the watch as timed out; with nothing else running a wait counts, so a run no machine takes still ends the watch at two hours, with a wake that says no check started and names the wait (`notStarted`).
+  Every watch ends 24 hours after it began (`WATCH_LIMIT_MS`, `watchTimedOut` in `src/core/orchestrator/watchQueue.ts`), and a timed-out wake names the wait apart from the run: `waited 1h 40m in its CI's queue, ran 25m` (`queueWords`).
+  A host that cannot list its running runs, or a read of them that fails, counts as nothing else running.
   Every successful reading updates the saved reading time, even when running checks keep the same status and head, so the reading time shown on rest stays current.
   A reading - the watch's, the quiet refresh's or `check_change`'s - records a `ci` event only when it changes the check state: the status, the head, or the repair ledger (a failure first seen there or a crew declaration).
   A reading that changes none of them adds no CI event; it advances the reading time and retains observation-forwarding bookkeeping (`changesCheckState`).
@@ -2353,7 +2363,7 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
   A read that first sees a failure and also sees the checks finished sends only the end wake.
   At a version the captain's standing approval covers, a finish with every check passed sends no wake and runs the approval instead, and any other wake carries the approval's line (INF-4018, `docs/delivery-rigor.md` "No second card for an approved version").
   A `gone` wake after the pull request read merged outside the app carries no approval line, since nothing is left for the approval to merge or repair (INF-4161).
-  The end wake carries the finished check states without a passing verdict; `timed-out`, still running after `CHECK_WATCH_BOUND_MS` (two hours), or with no check started in that time (`noneStarted`), when it names the absence declaration instead; `gone` (no open change for the branch); `unreadable` (a sign-in, permission or other refusal; a transient failure reads again inside the bound).
+  The end wake carries the finished check states without a passing verdict; `timed-out`, still running after `CHECK_WATCH_BOUND_MS` (two hours, not counting time held in its CI's queue) or 24 hours after it began, waiting in its CI's queue with nothing else running (`notStarted`, with `queuedMs`), or with no check started in that time (`noneStarted`), when it names the absence declaration instead; `gone` (no open change for the branch); `unreadable` (a sign-in, permission or other refusal; a transient failure reads again inside the bound).
   A refusal for GitHub's rate limit, a spent hourly allowance or its secondary limit, is not a refusal of the read: the watch keeps standing, wakes nobody, and reads again at the time GitHub named, or a minute on when it named none (`ForgeAllowanceSpent.resetAt`, INF-2149, INF-16087); the quiet refresh and the merge read wait the same.
   Each wake is named by the watch and the event (`check-watch:<head>:<since>:failure` or `:end`), and the inbox records the name with the row it queues (`InboxStore.enqueueSteerOnce`), so a restart between the wake and the clear never sends it again.
   A wake recorded before the early wake existed, named `check-watch:<head>:<since>`, still counts as the end wake.
@@ -2439,6 +2449,7 @@ A crewmate's short `read_workflow({ runId })` of a run still going saves a watch
 The short read says the app is watching and tells the crewmate to end its turn, never sleep or loop on reads.
 The run and its latest jobs are read on the supervisor's shared 60-second tick, through the project's forge and app-owned sign-in, with no model turn and outside the gateway's 200-call budget.
 Each task watches up to five runs, each for three hours from its first read; another read preserves that start, and an over-cap read explicitly says no wake will come for that run.
+A read that finds the run queued while another run of the project runs leaves that time out of the three hours, as the check watch does ("The check watch", "Waiting in its CI's queue"), and the run watch too ends 24 hours after its first read; its timed-out wake names the wait apart from the run.
 A latest-attempt reading follows a GitHub rerun without starting another three-hour bound or adding wakes.
 GitLab has no attempt counter: its pipeline stays the same number, and its jobs list omits retried jobs.
 
@@ -2447,7 +2458,7 @@ Each names the run and attempt, and failures name job numbers, names and the fai
 If the first failure reading also sees the run ended, only the end wake goes.
 GitLab jobs marked `allow_failure` do not send an early wake; GitHub exposes no such flag in its jobs API, and a continue-on-error job reported successful is not a failure.
 The watch never guesses allowed failure from a job's name.
-The end names passed, failed or cancelled; a run still going at three hours, a gone run or an unreadable run sends an end wake too.
+The end names passed, failed or cancelled; a run still going at three hours (not counting time held in its CI's queue) or 24 hours after its first read, a gone run or an unreadable run sends an end wake too.
 A typed transient host failure reads again within the bound; a sign-in or other permission refusal ends the watch immediately.
 A refusal for the host's rate limit, a spent hourly allowance or GitHub's secondary limit, is a wait within the bound, never an unreadable run: the next read goes no sooner than the time the host named and than a wait that starts at a minute and doubles each time the read is refused again, up to an hour (`hostWaitAfter`, INF-16087), as GitHub's rate-limit page asks.
 Each watch keeps its own doubling while the app runs, and a read that answers ends it; a restart starts again at a minute, and the saved next read still keeps the time the host named.

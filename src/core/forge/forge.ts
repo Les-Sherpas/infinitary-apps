@@ -135,6 +135,16 @@ export type ForgeCheck = {
    */
   failureAllowed?: boolean;
   /**
+   * A `pending` check its CI has not started: it waits in the CI's own
+   * queue, such as a GitHub run a concurrency group holds, a GitLab job
+   * `created`, `pending` or `waiting_for_resource`, or a Bitbucket pipeline
+   * with no step running (`@shared/checkSnapshot`'s `checkItemSchema`).
+   * `queuedAt` is when the CI took it (epoch ms); `startedAt` stays unset
+   * until a machine starts it.
+   */
+  queued?: true;
+  queuedAt?: number;
+  /**
    * A row that sums up a whole run rather than one check of its own, such as
    * GitHub's unfinished workflow run or a GitLab pipeline beside its jobs:
    * its jobs are the checks, so nothing re-runs it by its name.
@@ -719,6 +729,16 @@ export interface Forge {
    * build statuses, which another service posts.
    */
   cancelChecks?(change: ForgeChange): Promise<void>;
+  /**
+   * The project's runs a machine runs now, repository-wide, whoever started
+   * them, by id and version: GitHub's workflow runs `in_progress`, GitLab's
+   * pipelines `running`, Bitbucket's pipelines in progress among its newest.
+   * One page of the newest, which is enough to say whether any runs. The
+   * check watch and run watch read it, once a tick per project and only
+   * while a watched run waits in its CI's queue (docs/forge.md, "The check
+   * watch"). Absent on a host whose runs the app cannot list.
+   */
+  runsRunning?(): Promise<{ id: number; head: string }[]>;
   /** Close a change with a note saying where its work went. */
   closeWithNote?(change: ForgeChange, note: string): Promise<void>;
   /**

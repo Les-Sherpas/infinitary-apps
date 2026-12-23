@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "łączenie";
 "batchesPanelCountFailed" = "niezaliczone: %1$@";
 "batchesPanelCountPassed" = "zaliczone: %1$@";
+"batchesPanelCountQueued" = "%1$@ czeka w kolejce swojego CI";
+"batchesPanelCountQueuedFor" = "czeka w kolejce swojego CI od %1$@";
 "batchesPanelCountRunning" = "w toku: %1$@";
 "batchesPanelEmpty" = "Brak pakietów w tym projekcie";
 "batchesPanelEndedTook" = "%1$@ · trwało %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "przekroczyła limit czasu";
 "taskChecksUnreadable" = "nie można odczytać wszystkich kontroli: %1$@";
 "taskChecksWaitingForBatch" = "czekają na swój pakiet";
+"taskChecksWaitingInQueue" = "czeka w kolejce swojego CI";
 "taskChecksWaitingToStart" = "czekają na uruchomienie";
 "taskFilesListen" = "Posłuchaj";
 "taskFilesNone" = "Żadna karta tego zadania nie zawiera jeszcze pliku, obrazu, nagrania ani klipu dźwiękowego.";

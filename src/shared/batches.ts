@@ -1157,6 +1157,13 @@ export const batchChecksReadingSchema = z.object({
   failed: z.number().int().nonnegative(),
   /** Checks that are queued or running. */
   running: z.number().int().nonnegative(),
+  /**
+   * Of `running`, the checks its CI has not started, waiting in its own
+   * queue (`@shared/checkSnapshot`'s `queued`), and since when the first of
+   * them waited. Absent with none, and from an older home.
+   */
+  queued: z.number().int().nonnegative().optional(),
+  queuedSince: z.number().optional(),
   /** The failed checks' names, as the host reads them. */
   failedNames: z.array(z.string()),
 });

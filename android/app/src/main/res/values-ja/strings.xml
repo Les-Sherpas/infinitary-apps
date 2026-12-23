@@ -524,6 +524,8 @@
     <string name="batchesPanelCombining">まとめ中</string>
     <string name="batchesPanelCountFailed">失敗 %1$s</string>
     <string name="batchesPanelCountPassed">合格 %1$s</string>
+    <string name="batchesPanelCountQueued">CI のキューで待機中 %1$s</string>
+    <string name="batchesPanelCountQueuedFor">CI のキューで %1$s 待機中</string>
     <string name="batchesPanelCountRunning">実行中 %1$s</string>
     <string name="batchesPanelEmpty">このプロジェクトに一括プルリクエストはありません</string>
     <string name="batchesPanelEndedTook">%1$s · 所要時間 %2$s</string>
@@ -8854,6 +8856,10 @@
     </plurals>
     <string name="taskChecksUnreadable">一部のチェックを取得できません：%1$s</string>
     <string name="taskChecksWaitingForBatch">一括プルリクエスト待ち</string>
+    <string name="taskChecksWaitingInQueue">CI のキューで待機中</string>
+    <plurals name="taskChecksWaitingInQueueCount">
+        <item quantity="other">CI のキューで待機中 %1$s件</item>
+    </plurals>
     <string name="taskChecksWaitingToStart">開始待ち</string>
     <plurals name="taskChecksWaitingToStartCount">
         <item quantity="other">開始待ち %1$s件</item>
