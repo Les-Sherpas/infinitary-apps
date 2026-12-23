@@ -570,8 +570,7 @@ export class SecretsSettings {
    */
   async windowStatus(): Promise<{ crewOff: boolean; restartLock?: RestartLock }> {
     const owner = await this.ready().catch(() => undefined);
-    const availability =
-      (await owner?.protected.status().catch(() => "unavailable" as const)) ?? "unavailable";
+    const availability = (await owner?.protected.status().catch(() => null)) ?? "unavailable";
     const crewOff = owner
       ? secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) })
       : false;
