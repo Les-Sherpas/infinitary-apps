@@ -7507,8 +7507,12 @@ settingsSubscriptionsModelCheckCatalog	date
 settingsSubscriptionsModelCheckChatGpt	models	
 settingsSubscriptionsModelCheckDone		
 settingsSubscriptionsModelCheckDoneAsked	version	
+settingsSubscriptionsModelCheckDoneClaude	version	
 settingsSubscriptionsModelCheckFailed		
 settingsSubscriptionsModelCheckMissing	provider	
+settingsSubscriptionsModelCheckNewNotInUse	model	
+settingsSubscriptionsModelCheckNewUsedAt	levels,model	
+settingsSubscriptionsModelCheckNoNew		
 settingsSubscriptionsModelCheckNone		
 settingsSubscriptionsModelCheckRunning		
 settingsSubscriptionsModelCheckSignedOut		
