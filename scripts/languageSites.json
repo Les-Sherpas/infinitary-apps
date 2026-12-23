@@ -2989,18 +2989,6 @@
           "span vertical overflow",
           "span vertical overflow"
         ]
-      },
-      {
-        "platform": "linux",
-        "on": [
-          "en-XA settings/runbooks"
-        ],
-        "issues": [
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow"
-        ]
       }
     ],
     "settings/secrets": [
