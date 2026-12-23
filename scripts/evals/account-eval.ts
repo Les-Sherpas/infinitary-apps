@@ -143,7 +143,7 @@ Review responses.json independently, then use approval-handoff.ts --responses.`)
   } catch {
     // Never print a provider's exception: it can contain headers or credentials.
     console.error(
-      "Evaluation refused or stopped. Check explicit model/account fields, the approved hash, the Claude crewmate's client and the account it runs on, and clean version. No automatic retry.",
+      "Evaluation refused or stopped. Check explicit model/account fields, the approved hash, the Claude crewmate's client and the account it runs on, a comparison manifest's Claude client and its version, and clean version. No automatic retry.",
     );
     process.exitCode = 2;
   } finally {
