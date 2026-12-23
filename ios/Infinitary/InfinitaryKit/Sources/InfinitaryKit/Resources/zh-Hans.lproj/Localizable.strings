@@ -4977,6 +4977,7 @@
 "settingsAutomationDraftNote" = "草稿从不运行。选择“打开”来检查并打开它。";
 "settingsAutomationEmpty" = "还没有自动化。在这里新建一个，或告诉你的大副要运行什么、什么时候运行。";
 "settingsAutomationEnable" = "打开…";
+"settingsAutomationEventAnswerChanged" = "其回答发生变化";
 "settingsAutomationEventIn" = "%2$@ 中的 %1$@";
 "settingsAutomationEventNotConnected" = "当前未连接的集成";
 "settingsAutomationEventReleasePublished" = "发布了新版本";
@@ -5000,6 +5001,12 @@
 "settingsAutomationFilterSlackThread" = "帖子（Slack 消息链接）";
 "settingsAutomationFilterTaggedTag" = "标签名称模式，例如 ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "任务（一个或多个，用逗号分隔）";
+"settingsAutomationFilterWatchBurst" = "运行之后";
+"settingsAutomationFilterWatchFields" = "字段（留空则为全部）";
+"settingsAutomationFilterWatchInput" = "输入";
+"settingsAutomationFilterWatchPath" = "要读取的路径";
+"settingsAutomationFilterWatchRead" = "读取";
+"settingsAutomationFilterWatchTell" = "何时告知";
 "settingsAutomationFilterXFrom" = "来自（X 用户名，例如 @handle，留空表示任何人）";
 "settingsAutomationFirstMateGets" = "你的大副会收到";
 "settingsAutomationFri" = "周五";
@@ -5125,6 +5132,13 @@
 "settingsAutomationUseOnNote" = "它的集成在 设置 → 集成 中的“用于”没有包含这条规则的项目，所以在“用于”包含该项目或规则移到已包含的项目之前，它不会读取任何事件。";
 "settingsAutomationUseOnWhen" = "正在等待它的集成的“用于”包含它的项目";
 "settingsAutomationVersion" = "版本 %1$@";
+"settingsAutomationWatchBurstEvery" = "每次变化都告知";
+"settingsAutomationWatchBurstWait" = "等待 15 分钟";
+"settingsAutomationWatchPreviewEmpty" = "当前回答没有任何行。";
+"settingsAutomationWatchPreviewLines" = "当前回答的行：%2$@ 行中的 %1$@ 行";
+"settingsAutomationWatchReadOnce" = "读取一次";
+"settingsAutomationWatchTellAny" = "有任何变化";
+"settingsAutomationWatchTellNew" = "出现新行";
 "settingsAutomationWed" = "周三";
 "settingsAutomationWednesday" = "星期三";
 "settingsAutomationWhatHappens" = "发生什么";

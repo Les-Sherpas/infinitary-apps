@@ -4977,6 +4977,7 @@
 "settingsAutomationDraftNote" = "Ein Entwurf läuft nie. Wähl „Einschalten“, um ihn zu prüfen und einzuschalten.";
 "settingsAutomationEmpty" = "Noch keine Automatisierungen. Erstell hier eine oder sag deinem ersten Offizier, was wann laufen soll.";
 "settingsAutomationEnable" = "Einschalten …";
+"settingsAutomationEventAnswerChanged" = "Die Antwort ändert sich";
 "settingsAutomationEventIn" = "%1$@ in %2$@";
 "settingsAutomationEventNotConnected" = "Eine gerade nicht verbundene Integration";
 "settingsAutomationEventReleasePublished" = "Ein Release wird veröffentlicht";
@@ -5000,6 +5001,12 @@
 "settingsAutomationFilterSlackThread" = "Thread (ein Slack-Nachrichtenlink)";
 "settingsAutomationFilterTaggedTag" = "Muster für den Tag-Namen, etwa ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Aufgaben (eine oder mehrere, durch Kommas getrennt)";
+"settingsAutomationFilterWatchBurst" = "Nach einem Lauf";
+"settingsAutomationFilterWatchFields" = "Felder (leer für alle)";
+"settingsAutomationFilterWatchInput" = "Eingabe";
+"settingsAutomationFilterWatchPath" = "Zu lesender Pfad";
+"settingsAutomationFilterWatchRead" = "Lesen";
+"settingsAutomationFilterWatchTell" = "Melden, wenn";
 "settingsAutomationFilterXFrom" = "Von (ein X-Handle, etwa @handle, leer für alle)";
 "settingsAutomationFirstMateGets" = "Dein erster Offizier bekommt";
 "settingsAutomationFri" = "Fr";
@@ -5125,6 +5132,13 @@
 "settingsAutomationUseOnNote" = "„Verwenden für“ ihrer Integration unter Einstellungen → Integrationen schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse, bis „Verwenden für“ das Projekt aufnimmt oder die Regel in ein aufgenommenes Projekt wechselt.";
 "settingsAutomationUseOnWhen" = "Wartet darauf, dass „Verwenden für“ ihrer Integration ihr Projekt aufnimmt";
 "settingsAutomationVersion" = "Version %1$@";
+"settingsAutomationWatchBurstEvery" = "Jede Änderung melden";
+"settingsAutomationWatchBurstWait" = "15 Minuten warten";
+"settingsAutomationWatchPreviewEmpty" = "Die Antwort hat gerade keine Zeilen.";
+"settingsAutomationWatchPreviewLines" = "Zeilen der Antwort jetzt: %1$@ von %2$@";
+"settingsAutomationWatchReadOnce" = "Einmal lesen";
+"settingsAutomationWatchTellAny" = "Sich etwas ändert";
+"settingsAutomationWatchTellNew" = "Neue Zeilen erscheinen";
 "settingsAutomationWed" = "Mi";
 "settingsAutomationWednesday" = "Mittwoch";
 "settingsAutomationWhatHappens" = "Was passiert";

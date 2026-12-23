@@ -29,7 +29,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "bd61cabcca4cb06f"
+    "7e7f8e3dd18c5cf2"
   "#the-infinitary-command":
     "74fcf724a8802167"
   "#private-sites":
@@ -417,6 +417,7 @@ Issue をもとに提案するタスクもこのカードで待機し、その�
 - Gmail：**メッセージが届く**。
 - カレンダー：**カレンダーの予定が変わる**。
 - それを提供する MCP サーバー：**リソースが変わった**。
+- GitHub、GitLab、Bitbucket、Google、MCP サーバーの読み取り専用ツール：指定した読み取り（GitHub のパスなど）の**応答が変わったとき**。
 - X：誰からでも、または指定した X のハンドルからの「**誰かがあなたをメンションする**」。
 - Slack：リンクで指定したスレッドでの「**誰かがスレッドに返信する**」、ID かリンクで指定した会話での「**会話にメッセージが投稿される**」、どこでも、または一つの会話での「**誰かがあなたをメンションする**」。あなたへのダイレクトメッセージもメンションとして数えます。
 

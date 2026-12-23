@@ -5,8 +5,10 @@ import { z } from "zod";
 import type { GithubReadInput, GithubWriteInput } from "../../forge";
 import { type ApiDialect, apiDialectAt } from "../../forge/api";
 import { forgeSignInKey } from "../../forge/signIns";
+import { ANSWER_CHANGED, answerChangedEvent, lookAtAnswer } from "../answerWatch";
 import type { IntegrationActionSpec, IntegrationBinding } from "../binding";
 import { forgeScope } from "../scopes";
+import { forgeWatchAnswer, forgeWatchFilters, forgeWatchRead } from "./forgeWatch";
 import { GITHUB_RELEASE_EVENTS, lookForReleases, RELEASE_PUBLISHED } from "./githubReleases";
 import { GITHUB_RUN_EVENTS, lookForRuns, type MovedRepositories } from "./githubRuns";
 
@@ -52,8 +54,9 @@ export type GithubIntegrationGateway = {
   readAsPanel?: (panel: string, input: GithubReadInput, signIn?: string) => Promise<string>;
   writeAsPanel?: (panel: string, input: GithubWriteInput, signIn?: string) => Promise<string>;
   /**
-   * An Automation rule's look at GitHub's events (`readForLook`), which
-   * throws when it cannot read; without it the binding tells no events.
+   * An Automation rule's timed look through the forge sign-in
+   * (`readForLook`), at GitHub's events or a watch's read on any forge,
+   * which throws when it cannot read; without it the binding tells no events.
    */
   readForLook?: (input: GithubReadInput, signIn?: string) => Promise<string>;
 };
@@ -201,6 +204,19 @@ export function githubIntegration(
         }))
       : [];
   const readForLook = api?.runEvents ? options.gateway.readForLook : undefined;
+  // Every forge with an API can be watched through the host's own read
+  // (docs/integrations.md, "A watch"); Bitbucket counts every read against
+  // its hourly allowance, so its watches look every five minutes.
+  const watchRead = api ? options.gateway.readForLook : undefined;
+  const watch = watchRead
+    ? answerChangedEvent({
+        every: dialect === "bitbucket" || dialect === "bitbucket-data-center" ? 5 : 1,
+        // i18n-exempt: served to the first mate in English
+        reads: `path is one GET path of ${label}'s REST API, as the read action takes it; fields names the dot paths each answer keeps, comma-separated, such as number,title,state.`,
+        filters: forgeWatchFilters,
+        read: forgeWatchRead,
+      })
+    : undefined;
   const moved = new Map<string, MovedRepositories>();
   // Each account on the host is a connection of its own (docs/integrations.md,
   // "Several accounts"): the first keeps the kind's fixed id, each further
@@ -236,25 +252,44 @@ export function githubIntegration(
             account: options.signIns.loginOf(key),
             health,
             actions,
-            ...(readForLook ? { events: [...GITHUB_RUN_EVENTS, ...GITHUB_RELEASE_EVENTS] } : {}),
+            ...(readForLook || watch
+              ? {
+                  events: [
+                    ...(readForLook ? [...GITHUB_RUN_EVENTS, ...GITHUB_RELEASE_EVENTS] : []),
+                    ...(watch ? [watch] : []),
+                  ],
+                }
+              : {}),
           },
         ];
       }),
-    ...(readForLook
+    ...(watchRead
       ? {
-          look: (
+          look: async (
             connection: string,
             event: string,
             cursor: string | null,
             filter?: Record<string, string>,
           ) => {
+            const now = (options.now ?? Date.now)();
             const key = keyOf(connection);
+            if (event === ANSWER_CHANGED) {
+              const read = forgeWatchRead(filter);
+              if (typeof read === "string") throw new Error(read);
+              const answer = forgeWatchAnswer(
+                await watchRead({ path: read.input.path, ...read.fields }, signIn(key)),
+                label,
+                now,
+              );
+              return { ...lookAtAnswer(answer.text, cursor, filter), reading: answer.reading };
+            }
+            if (!readForLook) throw new Error(`${label} tells no event "${event}".`);
             const read = (input: GithubReadInput) => readForLook(input, signIn(key));
             const seen = moved.get(key) ?? new Map();
             moved.set(key, seen);
             return event === RELEASE_PUBLISHED
-              ? lookForReleases(read, cursor, filter, (options.now ?? Date.now)(), seen)
-              : lookForRuns(read, event, cursor, filter, (options.now ?? Date.now)(), seen);
+              ? lookForReleases(read, cursor, filter, now, seen)
+              : lookForRuns(read, event, cursor, filter, now, seen);
           },
         }
       : {}),

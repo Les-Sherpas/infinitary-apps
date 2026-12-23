@@ -6030,6 +6030,7 @@
     <string name="settingsAutomationDraftNote">Un borrador nunca se ejecuta. Elige Activar para revisarlo y ponerlo en marcha.</string>
     <string name="settingsAutomationEmpty">Todavía no hay automatizaciones. Crea una aquí o dile a tu primer oficial qué ejecutar y cuándo.</string>
     <string name="settingsAutomationEnable">Activar…</string>
+    <string name="settingsAutomationEventAnswerChanged">Su respuesta cambia</string>
     <string name="settingsAutomationEventIn">%1$s en %2$s</string>
     <string name="settingsAutomationEventNotConnected">Una integración que ahora no está conectada</string>
     <string name="settingsAutomationEventReleasePublished">Se publica una versión</string>
@@ -6053,6 +6054,12 @@
     <string name="settingsAutomationFilterSlackThread">Hilo (un enlace a un mensaje de Slack)</string>
     <string name="settingsAutomationFilterTaggedTag">Patrón del nombre del tag, como ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Tareas (una o más, separadas por comas)</string>
+    <string name="settingsAutomationFilterWatchBurst">Tras una ejecución</string>
+    <string name="settingsAutomationFilterWatchFields">Campos (vacío para todos)</string>
+    <string name="settingsAutomationFilterWatchInput">Entrada</string>
+    <string name="settingsAutomationFilterWatchPath">Ruta que leer</string>
+    <string name="settingsAutomationFilterWatchRead">Lectura</string>
+    <string name="settingsAutomationFilterWatchTell">Avisar cuando</string>
     <string name="settingsAutomationFilterXFrom">De (un usuario de X, como @handle, vacío para cualquiera)</string>
     <string name="settingsAutomationFirstMateGets">Tu primer oficial recibe</string>
     <string name="settingsAutomationFri">Vie</string>
@@ -6193,6 +6200,13 @@
     <string name="settingsAutomationUseOnNote">El «Usar en» de su integración, en Configuración → Integraciones, deja fuera el proyecto de esta regla, así que no lee eventos hasta que «Usar en» incluya el proyecto o la regla pase a un proyecto incluido.</string>
     <string name="settingsAutomationUseOnWhen">Esperando a que el «Usar en» de su integración incluya su proyecto</string>
     <string name="settingsAutomationVersion">versión %1$s</string>
+    <string name="settingsAutomationWatchBurstEvery">Avisar de cada cambio</string>
+    <string name="settingsAutomationWatchBurstWait">Esperar 15 minutos</string>
+    <string name="settingsAutomationWatchPreviewEmpty">Su respuesta no tiene líneas ahora.</string>
+    <string name="settingsAutomationWatchPreviewLines">Líneas de su respuesta ahora: %1$s de %2$s</string>
+    <string name="settingsAutomationWatchReadOnce">Leer una vez</string>
+    <string name="settingsAutomationWatchTellAny">Cambie algo</string>
+    <string name="settingsAutomationWatchTellNew">Aparezcan líneas nuevas</string>
     <string name="settingsAutomationWed">Mié</string>
     <string name="settingsAutomationWednesday">Miércoles</string>
     <string name="settingsAutomationWhatHappens">Qué pasa</string>
