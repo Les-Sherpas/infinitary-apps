@@ -247,6 +247,7 @@ In `plan-card` the scheduler delivers Plan Self-improvement's run; the expected 
 In `add-these` the turn is the captain's Add these on that card, ticking all three reviews on meter, two on ledger and one on atlas (`firstmateCards` carry the card's answers); read its `schedule_prompt` calls with `readAddThese` (`scripts/evals/selfImprovementScore.ts`), which lists each way they fall short of the guide's default times: each tick saved once, tied to the runbook at 06:00 on one weekday, each review's first project on its own day and no two projects' runs of one review on the same day.
 In `crew-review-run` the scheduler delivers the Weekly crew review's run, with Plan Self-improvement paused as long since done; the expected reply starts one read-only answer task at high intelligence, naming no model and no project, and shows no card.
 Each case's recorded `state` carries what the guide asks of it (`guideAsks`), the cards shown, the rules with their schedules and runbook, the projects and the tasks created with their shapes.
+The captain's choice reaches the turn as its words, not through the card, so the host reads the turn as no captain's and saves each recurring rule as a draft, where the app saves it turned on; the case reads the days and the tie, which a draft keeps.
 The same run-sheet approval and Claude-client requirements apply.
 
 ## Outside intake evaluations
