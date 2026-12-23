@@ -349,6 +349,7 @@ The warning line, `SIZE_WARNING_LINE` at 1,800 lines, gives that split room befo
   The run's last step, `node scripts/file-sizes.ts --splits`, prints those files one path a line, largest first; the warning names each of them as at or over the line.
   When no warned file has reached the line, the rule starts one split task for the largest unless a split task is already open.
   Each task splits its file along its owners, with no test or behavior lost.
+  The main-thread check counts synchronous file references as one total, so a split updates no per-file count (`docs/freeze-recorder.md`).
   A split that only moves code merges on its own once its checks pass, under the captain's standing direction; one that changes how the product behaves asks before it merges.
 
 ## Measuring coverage
@@ -1044,6 +1045,7 @@ Its first job, `Merge batch · Regenerate the phone files`, runs the phone's gen
 It runs the message compiler first, `node scripts/generate-messages.ts --phone`, which writes both phones' message files from the combined catalog and the desktop's compiled messages the other generators read, and lays out no catalog or glossary, since those are each change's own and not marked generated: a change built on an older compiler carries only the message files that compiler wrote, such as the iPhone's without the Android app's.
 It runs the app parts list's generator next, `scripts/generate-runbook-parts.ts`, since the phone's card bundle carries the app's parts (INF-6259's weekly audit, the captain's pick: "it would also rebuild the app parts list").
 It then runs the published contract's generator, `scripts/generate-contract.ts`, so a batch no longer waits for a repair crewmate to regenerate `docs/contract.json` when two changes together left it stale (the captain's pick in the daily velocity review: "Have the batch's first job regenerate the published contract file too"); `pnpm check` and `src/shared/publishedContract.test.ts` still read the committed file against its source on the regenerated version.
+It runs the seats' call templates generator last, `scripts/generate-seat-templates.ts`, since two changes that each rewrote `src/core/axi/seatTemplates.generated.txt` from their own base left it out of step with the templates they built together and held a batch (INF-16913); `pnpm check` and `src/core/axi/seatCommands.test.ts` still read the committed file on the regenerated version.
 The job keeps its name, and its commit keeps the trailer `Batch-regenerated: phone`, so a batch version made before still reads as one.
 When they change nothing, every other job runs on that version.
 When they change files, all of them marked `linguist-generated` in `.gitattributes`, it hands the difference to `Merge batch · Push the regenerated phone files`, which commits it on the batch's version as one commit carrying the trailer `Batch-regenerated: phone` and pushes it to the batch branch; every other job of that run skips.
