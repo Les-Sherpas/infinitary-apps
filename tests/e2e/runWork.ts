@@ -15,6 +15,7 @@ import { CoreEventBus } from "../../src/core/events";
 import { serviceLabel } from "../../src/core/helper/background";
 import { HomeRoute } from "../../src/core/helper/route";
 import { hostEnv } from "../../src/core/hostEnv";
+import { DEV_USER_DATA_FOLDER } from "../../src/shared/userDataFolders";
 import { claimedPort } from "../helpers/claimedPort";
 import type { PlacedHome } from "../helpers/placedHome";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -307,7 +308,13 @@ function backgroundOf(homeDir: string) {
  */
 export function user(model?: MockProviderServer) {
   const homeDir = scratchDir("infinitary-run-work-user-");
-  const dataDir = join(homeDir, "work");
+  // The work folder sits in the app's data folder, as a real computer keeps
+  // it: the files command closes that whole folder, so a work folder straight
+  // in the home would close the home's own folders too.
+  const appData = SYSTEMD
+    ? join(homeDir, ".config")
+    : join(homeDir, "Library", "Application Support");
+  const dataDir = join(appData, DEV_USER_DATA_FOLDER, "work");
   if (model) signedInClaudeHome(homeDir);
   const { manager, asked, agentPid } = writeWorkServiceManager(homeDir, SYSTEMD);
   return {
