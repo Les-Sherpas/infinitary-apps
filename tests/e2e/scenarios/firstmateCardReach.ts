@@ -92,7 +92,7 @@ export const firstmateCardReach: Scenario =
             args: {
               id: FM_REACH_CARD_ID,
               title: FM_REACH_CARD_TITLE,
-              task_id: live.task,
+              related: [live.task],
               body: reachBody(live.evidence),
               reads: [...FM_REACH_DECLARED.reads],
               sql: [...FM_REACH_DECLARED.sql],
@@ -111,7 +111,7 @@ export const firstmateCardReach: Scenario =
             args: {
               id: "stray-picture",
               title: "A stray picture",
-              task_id: stray.task,
+              related: [stray.task],
               body: `<img src="${stray.evidence}/../temp/${FM_REACH_PICTURE}" alt="${FM_REACH_ALT}">`,
               actions: [],
             },
