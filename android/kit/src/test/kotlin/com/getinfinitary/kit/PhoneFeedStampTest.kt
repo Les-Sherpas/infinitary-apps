@@ -22,18 +22,18 @@ class PhoneFeedStampTest {
     private val timelineLine = """{"t":"push","seq":11,"channel":"inf:event","payload":{"type":"task_event","taskId":"0527ac30","feed":true}}"""
 
     @Test fun aStampingComputerDecidesAlone() {
-        assertTrue(PhoneSession.changesFeed(push(step), stamped = true))
-        assertTrue(PhoneSession.changesFeed(push(withdrawn), stamped = true))
-        assertFalse(PhoneSession.changesFeed(push(shown), stamped = true))
-        assertFalse(PhoneSession.changesFeed(push(crewmateFailed), stamped = true))
+        assertTrue(PhoneFeedStamp.changesFeed(push(step), stamped = true))
+        assertTrue(PhoneFeedStamp.changesFeed(push(withdrawn), stamped = true))
+        assertFalse(PhoneFeedStamp.changesFeed(push(shown), stamped = true))
+        assertFalse(PhoneFeedStamp.changesFeed(push(crewmateFailed), stamped = true))
     }
 
     @Test fun aComputerFromBeforeTheStampIsReadByItsEventTypes() {
-        assertTrue(PhoneSession.changesFeed(push(step), stamped = false))
-        assertFalse(PhoneSession.changesFeed(push(shown), stamped = false))
-        assertTrue(PhoneSession.changesFeed(push(crewmateFailed), stamped = false))
-        assertTrue(PhoneSession.changesFeed(push(timelineLine), stamped = false))
+        assertTrue(PhoneFeedStamp.changesFeed(push(step), stamped = false))
+        assertFalse(PhoneFeedStamp.changesFeed(push(shown), stamped = false))
+        assertTrue(PhoneFeedStamp.changesFeed(push(crewmateFailed), stamped = false))
+        assertTrue(PhoneFeedStamp.changesFeed(push(timelineLine), stamped = false))
         val quiet = """{"t":"push","seq":12,"channel":"inf:event","payload":{"type":"task_event","taskId":"0527ac30","feed":false}}"""
-        assertFalse(PhoneSession.changesFeed(push(quiet), stamped = false))
+        assertFalse(PhoneFeedStamp.changesFeed(push(quiet), stamped = false))
     }
 }

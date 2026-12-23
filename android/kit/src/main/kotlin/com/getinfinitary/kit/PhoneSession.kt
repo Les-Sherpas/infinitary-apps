@@ -1007,7 +1007,7 @@ class PhoneSession(
                     syncedThreads = syncedThreads + (id to payload)
                     saw(PhoneSnapshot.Thread(id, payload), show = !holding)
                 }
-                channel == "inf:event" && payload != null -> event(payload, replayed, holding, socket, changesFeed(frame, homeStampsFeed))
+                channel == "inf:event" && payload != null -> event(payload, replayed, holding, socket, PhoneFeedStamp.changesFeed(frame, homeStampsFeed))
                 // A page opens only as it is asked; an ending still ends the wait after a reconnect.
                 channel == "inf:app:sign-in-page" && !replayed -> PhoneSignInPage.read(payload)?.let { onSignInPage?.invoke(it) }
                 channel == "inf:app:sign-in-ended" -> payload["id"].text?.let { onSignInEnded?.invoke(it) }
@@ -1763,29 +1763,6 @@ class PhoneSession(
         const val LEAVE_WAIT_MS = 15_000L
         /** How long a session the app left keeps its connection: about the background time iOS gives the iPhone app. */
         const val AWAY_KEEP_MS = 30_000L
-
-        /**
-         * The event types that changed Activity when computers began stamping pushes (`feed-push-stamp`), read only for
-         * a computer from before then. Frozen: a later kind of Activity line comes with the stamp.
-         */
-        internal val FEED_EVENTS_BEFORE_STAMP = setOf(
-            "task_event", "firstmate_note", "memory_noted", "personalized", "user_turn", "repo_setup", "repo_configured",
-            "repo_runs_on", "repo_unregistered", "device_joined", "device_setup", "device_update", "device_connection",
-            "device_left", "device_ability", "device_scheduler", "device_reset_removal", "device_signed_in", "device_signed_out",
-            "turn_failed",
-        )
-
-        /**
-         * Whether a numbered push makes Activity read again: the computer's stamp, or for a computer from before the
-         * stamp the event types it changed Activity on.
-         */
-        internal fun changesFeed(frame: JsonObject, stamped: Boolean): Boolean {
-            if (stamped) return frame["changesFeed"].flag
-            if (frame["channel"].text != "inf:event") return false
-            val event = frame["payload"]
-            val type = event["type"].text ?: return false
-            return type in FEED_EVENTS_BEFORE_STAMP && (type != "task_event" || event["feed"].flag)
-        }
 
         /** Plain words to the first mate, the one change a computer that hears them takes from a phone reading only. */
         internal fun plainWords(channel: String, args: List<JsonElement>): Boolean {
