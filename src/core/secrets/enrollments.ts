@@ -7,12 +7,18 @@ import {
   type SecretEnrollInput,
   type SecretsView,
 } from "@shared/secrets";
-import { askingView } from "../askedFromAView";
-import { approvalKey } from "./approvals";
+import { askingView, askingViewLists } from "../askedFromAView";
+import { approvalKey, type RemoteDecision } from "./approvals";
 import type { ApprovalDevice } from "./authority";
 import { ApproverNeeds, enrollCardBody } from "./enrollment";
-import { askingWindow, type SecretChangeElsewhere } from "./fromAWindow";
+import {
+  askingWindow,
+  SECRET_APPROVER_FROM_CONTROLLER,
+  type SecretChangeElsewhere,
+  SIGNED_SECRET_UPKEEP,
+} from "./fromAWindow";
 import type { ProtectedSecrets } from "./protected";
+import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
 
 /** What setting up an approving device needs of Settings' controller (`SecretsSettings`). */
 export type EnrollHost = {
@@ -27,10 +33,15 @@ export type EnrollHost = {
     actions: { label: string; run: () => Promise<void> }[],
   ) => void;
   /** Keeps a pass only the program of the window `window` spends (`inf:secrets:enroll-confirm`). */
-  offerTo: (group: string, window: string, run: () => Promise<void>) => string;
+  offerTo: (
+    group: string,
+    window: string,
+    run: (proof?: RemoteDecision) => Promise<void>,
+  ) => string;
   /** The passes kept for `window`'s program, by card group. */
   offeredTo: (window: string) => { group: string; pass: string }[];
-  spend: (pass: string) => Promise<void>;
+  now: () => number;
+  spend: (pass: string, proof?: RemoteDecision) => Promise<void>;
   /** Drops every unspent pass of a card group. */
   drop: (group: string) => void;
   /** Saves the next approving devices under this computer's own fresh confirmation. */
@@ -42,11 +53,7 @@ export type EnrollHost = {
   changed: () => void;
   /** The status line of the window this request came from. */
   say: (line: string) => void;
-  /**
-   * Whether this paired device is a computer that controls this first mate
-   * and lists `secret-approver-from-controller`: never a phone, a computer
-   * that only runs work, or this computer's own window.
-   */
+  /** A Mac or Windows PC that can still control the first mate, never a phone. */
   controller: (device: string) => boolean;
   computerName: (device: string) => string | undefined;
   homeName: () => string | undefined;
@@ -57,10 +64,7 @@ export type EnrollHost = {
  * Setting up an approving device (docs/secrets.md, "Signed removals" and
  * "Setting up from a computer that controls it"): the switch on a paired
  * device's row asks it to offer its key, and the code card the key raises is
- * the one confirmation. A computer that can confirm the person confirms on
- * its own card; while it cannot, the computer whose window turned the switch
- * on confirms with its own system confirmation, if it controls this one.
- * Everything here is process-local, like the cards it leads to.
+ * the one confirmation. Only the asking computer gets the Confirm pass.
  */
 export class SecretEnrollments {
   /**
@@ -68,20 +72,33 @@ export class SecretEnrollments {
    * that turned it on (`askingWindow`, "" for this computer's own): each
    * offers its key when it next reads its approvals.
    */
-  private readonly asked = new Map<string, string>();
+  private readonly asked = new Map<string, { window: string; upkeep: boolean }>();
   /** The paired device each waiting enrollment offer came from, by its approval device. */
   private readonly offeredFrom = new Map<string, string>();
   private readonly needs = new ApproverNeeds();
-  /** The label of the device each card a controlling computer confirms sets up, by card group. */
-  private readonly labels = new Map<string, string>();
-  /** Whether each controlling computer's confirmed setup saved, by card group, until `confirm` reads it. */
+  private readonly offers = new Map<
+    string,
+    Omit<NonNullable<SecretApprovals["confirmHere"]>[number], "card" | "pass"> & { upkeep: boolean }
+  >();
+  /** Two simultaneous presses must not both read the first one's success. */
   private readonly saved = new Map<string, boolean>();
 
   constructor(private readonly host: EnrollHost) {}
 
-  /** The switch on a paired device's row turned on. */
-  ask(paired: string): void {
-    this.asked.set(paired, askingWindow());
+  /** An older window can bootstrap only while the home cannot confirm. */
+  async canAsk(owner: ProtectedSecrets, window: string, upkeep: boolean): Promise<boolean> {
+    const devices = owner.authority()?.devices;
+    if (!devices || !this.host.controller(window)) return false;
+    if (devices.length === 0) return upkeep || !(await owner.canConfirm());
+    return upkeep && devices.some((device) => device.paired === window);
+  }
+
+  ask(paired: string, upkeep: boolean): void {
+    this.asked.set(paired, { window: askingWindow(), upkeep });
+  }
+
+  askedBy(paired: string, window: string): boolean {
+    return this.asked.get(paired)?.window === window;
   }
 
   isAsked(paired: string): boolean {
@@ -95,7 +112,7 @@ export class SecretEnrollments {
     for (const [device, from] of this.offeredFrom) {
       if (from !== paired) continue;
       this.offeredFrom.delete(device);
-      this.labels.delete(`enroll-${device}`);
+      this.offers.delete(`enroll-${device}`);
       this.host.drop(`enroll-${device}`);
       this.host.withdraw(`${SECRET_ENROLL_CARD}${device}`, SECRET_DEVICE_WORDS.cancelled);
     }
@@ -133,11 +150,12 @@ export class SecretEnrollments {
   confirmHere(): SecretApprovals["confirmHere"] {
     const view = askingView();
     if (!view || !this.host.controller(view)) return undefined;
-    const cards = this.host.offeredTo(view).map(({ group, pass }) => ({
-      card: `card-secrets-${group}`,
-      pass,
-      label: this.labels.get(group) ?? "",
-    }));
+    const cards = this.host.offeredTo(view).flatMap(({ group, pass }) => {
+      const offer = this.offers.get(group);
+      if (!offer || (offer.upkeep && !askingViewLists(SIGNED_SECRET_UPKEEP))) return [];
+      const { label, challenge } = offer;
+      return [{ card: `card-secrets-${group}`, pass, label, ...(challenge ? { challenge } : {}) }];
+    });
     return cards.length > 0 ? cards : undefined;
   }
 
@@ -154,24 +172,26 @@ export class SecretEnrollments {
     if (key === undefined) return;
     const owner = await this.host.owner().catch(() => undefined);
     if (!owner || (await owner.status()) !== "available" || !approvalKey(key)) return;
-    const current = owner.authority()?.devices.find((one) => one.device === input.device);
+    const authority = owner.authority();
+    if (!authority) return;
+    const current = authority.devices.find((one) => one.device === input.device);
     // The same key offered again from a paired device the home has not linked
     // it to links it, through the same comparison and confirmation as a new key.
     if (current?.publicKey === key && (!paired || current.paired === paired)) return;
-    // Enrolling saves under this computer's own confirmation; one that cannot
-    // confirm the person hands it to the computer whose window asked, if that
-    // computer controls it, and otherwise raises no card it could not carry out.
-    const window = paired ? this.asked.get(paired) : undefined;
-    const controller =
-      window && !(await owner.canConfirm()) && this.host.controller(window) ? window : undefined;
-    if (!controller && !(await owner.canConfirm())) return;
+    const asked = paired ? this.asked.get(paired) : undefined;
+    const homeConfirms = await owner.canConfirm();
+    const controller = asked?.window || undefined;
+    if (controller) {
+      if (!(await this.canAsk(owner, controller, !!asked?.upkeep))) return;
+    } else if (!homeConfirms) return;
+    if (paired && this.asked.get(paired) !== asked) return;
     if (paired) this.offeredFrom.set(input.device, paired);
     else this.offeredFrom.delete(input.device);
     const group = `enroll-${input.device}`;
     const settled = () => {
       if (paired) this.asked.delete(paired);
       this.offeredFrom.delete(input.device);
-      this.labels.delete(group);
+      this.offers.delete(group);
     };
     const next = (devices: ApprovalDevice[]): ApprovalDevice[] => [
       ...devices.filter((one) => one.device !== input.device),
@@ -184,11 +204,20 @@ export class SecretEnrollments {
         ...(controller ? { confirmedOn: controller } : {}),
       },
     ];
+    const expires = this.host.now() + SECRET_REQUEST_LIFETIME_MS;
+    const proposal = { rules: authority.rules, devices: next(authority.devices) };
+    const signed =
+      controller && authority.devices.length
+        ? owner.proposeEnrollment(proposal, controller, expires)
+        : undefined;
+    if (controller && authority.devices.length && !signed) return;
     const there = controller
-      ? m.secretsEnrollConfirmOn({
-          home: this.host.homeName() ?? HOME.the,
-          computer: this.host.computerName(controller) ?? controller,
-        })
+      ? asked?.upkeep && homeConfirms
+        ? m.secretsEnrollOnComputer({ computer: this.host.computerName(controller) ?? controller })
+        : m.secretsEnrollConfirmOn({
+            home: this.host.homeName() ?? HOME.the,
+            computer: this.host.computerName(controller) ?? controller,
+          })
       : m.secretsEnrollConfirmHere();
     this.host.offer(
       group,
@@ -220,26 +249,37 @@ export class SecretEnrollments {
     // The Confirm of a setup the controlling computer confirms is only its
     // program's, after that computer's own system confirmation: no card
     // chrome, no other window and no phone holds its pass.
-    this.labels.delete(group);
+    this.offers.delete(group);
     if (controller) {
-      this.labels.set(group, input.label);
-      this.host.offerTo(group, controller, async () => {
+      const upkeep = !!asked?.upkeep;
+      this.offers.set(group, {
+        label: input.label,
+        upkeep,
+        ...(signed ? { challenge: signed.challenge } : {}),
+      });
+      const active = () =>
+        this.host.now() < expires &&
+        this.host.controller(controller) &&
+        (!paired || this.asked.get(paired) === asked);
+      const pass = this.host.offerTo(group, controller, async (proof) => {
         let saved = false;
         try {
-          const authority = owner.authority();
-          saved =
-            !!authority &&
-            (await owner.saveEnrollmentConfirmedOn(
-              { rules: authority.rules, devices: next(structuredClone(authority.devices)) },
-              controller,
-            )) === "stored";
+          saved = signed
+            ? await signed.save(proof, active)
+            : !proof &&
+              (await owner.saveEnrollmentConfirmedOn(
+                proposal,
+                controller,
+                authority.revision,
+                active,
+              )) === "stored";
         } finally {
           // The pass is spent whether the save stored, refused or threw (a throw
           // reaches `decide`, which says the store is unavailable and answers
           // the program unsaved), so no window can answer the card any more:
           // it comes down everywhere, as the home's own card does once answered.
           settled();
-          this.saved.set(group, saved);
+          this.saved.set(pass, saved);
           const line = saved
             ? SECRET_DEVICE_WORDS.enrolled(input.label)
             : SECRET_DEVICE_WORDS.unchanged;
@@ -257,21 +297,22 @@ export class SecretEnrollments {
     this.host.changed();
   }
 
-  /**
-   * The asking computer's program confirmed the person and sends the pass of
-   * the card it was offered (`inf:secrets:enroll-confirm`). Only that
-   * computer's window, while it controls this one, and only while this
-   * computer still cannot confirm the person.
-   */
-  async confirm(pass: string): Promise<{ saved: boolean }> {
+  /** The controlling program has the pass; later setups also require its current approval key. */
+  async confirm(pass: string, proof?: RemoteDecision): Promise<{ saved: boolean }> {
     const view = askingView();
-    if (!view || !this.host.controller(view)) return { saved: false };
+    if (!view || !askingViewLists(SECRET_APPROVER_FROM_CONTROLLER) || !this.host.controller(view))
+      return { saved: false };
     const offered = this.host.offeredTo(view).find((one) => one.pass === pass);
-    const owner = await this.host.owner().catch(() => undefined);
-    if (!offered || !owner || (await owner.canConfirm())) return { saved: false };
-    await this.host.spend(pass);
-    const saved = this.saved.get(offered.group) ?? false;
-    this.saved.delete(offered.group);
+    if (!offered) return { saved: false };
+    const offer = this.offers.get(offered.group);
+    if (!offer || (offer.upkeep && !askingViewLists(SIGNED_SECRET_UPKEEP))) return { saved: false };
+    if (!offer.upkeep) {
+      const owner = await this.host.owner().catch(() => undefined);
+      if (!owner || (await owner.canConfirm())) return { saved: false };
+    }
+    await this.host.spend(pass, proof);
+    const saved = this.saved.get(pass) ?? false;
+    this.saved.delete(pass);
     return { saved };
   }
 }

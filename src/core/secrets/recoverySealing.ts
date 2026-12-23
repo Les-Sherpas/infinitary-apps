@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import { askedFromAView, askingView } from "../askedFromAView";
 import type { FreshAuthentication, LocalApprovals } from "./approvals";
 import type { ProtectedAuthority } from "./authority";
@@ -10,6 +11,7 @@ import {
   type RecoveryFiles,
   sealRecovery,
 } from "./recoveryArchive";
+import { approveRecovery, type RecoveryWindow, writeBackup } from "./recoveryWindow";
 import type { SecretVault } from "./vault";
 
 export type RecoverySave = "saved" | "partial" | "cancelled" | "unavailable";
@@ -58,21 +60,31 @@ export class RecoverySealing {
    * Fresh confirmation covers one export, not later uses or a reusable grant.
    */
   async backupRecovery(
-    write: (files: RecoveryFiles) => Promise<RecoverySave>,
+    destination: ((files: RecoveryFiles) => Promise<RecoverySave>) | RecoveryWindow,
   ): Promise<RecoveryBackup> {
     return this.host.change(async () => {
       const ready = this.ready;
       if (!ready || !(await this.host.current())) return "unavailable";
-      let confirmed = false;
-      try {
-        confirmed =
-          (await this.host.authentication?.confirm(
-            "Save an encrypted Secrets recovery archive and its separate recovery key.",
-          )) === true;
-      } catch {
-        // Failed or cancelled native confirmation authorizes no export.
+      let write: (files: RecoveryFiles) => Promise<RecoverySave>;
+      if (typeof destination !== "function") {
+        const signed = await approveRecovery(
+          destination,
+          "backup-recovery",
+          () => ready.authority.authority,
+          this.host.now,
+        );
+        if (!signed) return "refused";
+        write = (files) => writeBackup(destination, signed.id, files);
+      } else {
+        write = destination;
+        let confirmed = false;
+        try {
+          confirmed = (await this.host.authentication?.confirm(m.secretsLocalBackup())) === true;
+        } catch {
+          // Failed or cancelled native confirmation authorizes no export.
+        }
+        if (!confirmed) return "refused";
       }
-      if (!confirmed) return "refused";
       if (!(await this.host.current())) return "unavailable";
       const contents = await this.recoveryContents(ready);
       if (!contents) return "unavailable";

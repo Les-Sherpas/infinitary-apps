@@ -116,7 +116,7 @@
     {
       "from": "view",
       "to": "host",
-      "why": "confirms and signs approvals through the native approver it is handed"
+      "why": "confirms and signs approvals, chooses recovery files and writes the concealed clipboard on the controlling computer"
     },
     {
       "from": "view",

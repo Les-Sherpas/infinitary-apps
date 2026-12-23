@@ -1,6 +1,7 @@
 import { createHash, createHmac, hkdfSync, randomBytes, timingSafeEqual } from "node:crypto";
 import { mkdir, open, rename } from "node:fs/promises";
 import { dirname } from "node:path";
+import { hostPlatform } from "../platform";
 
 /**
  * Platform custody holds only what the Secrets owner cannot protect on its own
@@ -221,12 +222,19 @@ export async function writePrivateFile(path: string, data: string | Buffer): Pro
   await syncDirectory(dirname(path));
 }
 
-export async function syncDirectory(path: string): Promise<void> {
+export async function syncDirectory(
+  path: string,
+  durability: "best-effort" | "required" = "best-effort",
+): Promise<void> {
+  // Windows FlushFileBuffers needs a writable handle. Node can open a directory
+  // only for reading there, so each file is flushed on its own writable handle.
+  if (hostPlatform() === "win32") return;
   const handle = await open(path, "r");
   try {
     await handle.sync();
-  } catch {
-    // Some filesystems refuse to sync a directory; the rename itself is still atomic.
+  } catch (error) {
+    // A rename stays atomic without a directory flush. Recovery requires it on POSIX.
+    if (durability === "required") throw error;
   } finally {
     await handle.close();
   }

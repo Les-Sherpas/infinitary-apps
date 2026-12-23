@@ -403,7 +403,6 @@ function SecretsPage() {
     !setup;
   const notEnabled = view?.availability === "not-enabled";
   const recoveryNeeded = view?.availability === "lost" || view?.availability === "tampered";
-  // Restore and Start over need the first mate's computer's own confirmation, which no window gives.
   const recoveryCannotConfirm = view ? secretsRecoveryCannotConfirm(view) : false;
   const problem = setup ? SETUP_PROBLEM[setup]() : view ? PROBLEM[view.availability] : undefined;
   const setupWords = setup ? SECRET_ASK_CARD_WORDS.setup(setup, false) : undefined;
@@ -478,9 +477,17 @@ function SecretsPage() {
                 <Button
                   variant="secondary"
                   pending={busy}
-                  off={there !== null || recoveryCannotConfirm}
+                  off={(there !== null && !view.signedRecoveryHere) || recoveryCannotConfirm}
                   aria-description={SECRETS_RECOVERY_WORDS.startOverNote}
-                  note={recoveryCannotConfirm ? cannotConfirmNote(there) : onlyThere(there)}
+                  note={
+                    view.signedRecoveryHere
+                      ? undefined
+                      : view.signedRecoveryHere === false
+                        ? m.secretsNeedApprover()
+                        : recoveryCannotConfirm
+                          ? cannotConfirmNote(there)
+                          : onlyThere(there)
+                  }
                   onClick={() => void act({ kind: "start-over" })}
                 >
                   {SECRETS_RECOVERY_WORDS.startOverButton}
@@ -1668,19 +1675,21 @@ function History({ asking, refresh }: { asking: Asking; refresh: () => Promise<v
 
 function Recovery({ view, act, busy }: { view: SecretsView; act: Act; busy: boolean }) {
   const there = useThere();
-  const ready = there === null && view.recoveryAvailable && view.availability === "available";
+  const available = there === null ? view.recoveryAvailable : !!view.signedRecoveryHere;
+  const elsewhere = there !== null && !available;
+  const why = view.signedRecoveryHere === false ? m.secretsNeedApprover() : onlyThere(there);
+  const ready = available && view.availability === "available";
   const cannotConfirm = secretsRecoveryCannotConfirm(view);
-  const restoreReady =
-    there === null && view.recoveryAvailable && view.availability !== "locked" && !cannotConfirm;
+  const restoreReady = available && view.availability !== "locked" && !cannotConfirm;
   const waiting = m.settingsSecretsFinishFormOrChange();
   return (
     <section className="fm-secrets-area" aria-label={SECRETS_RECOVERY_WORDS.region}>
-      {there !== null ? (
+      {elsewhere ? (
         <p role="status" data-secrets-only-there="">
-          {onlyThere(there)}
+          {why}
         </p>
       ) : (
-        !view.recoveryAvailable && <p role="status">{SECRETS_RECOVERY_WORDS.unavailable}</p>
+        !available && <p role="status">{SECRETS_RECOVERY_WORDS.unavailable}</p>
       )}
       <div className="fm-secrets-recovery-choice">
         <div>
@@ -1690,11 +1699,11 @@ function Recovery({ view, act, busy }: { view: SecretsView; act: Act; busy: bool
           variant="secondary"
           off={busy || !ready}
           note={
-            there !== null
-              ? onlyThere(there)
+            elsewhere
+              ? why
               : busy
                 ? waiting
-                : !view.recoveryAvailable
+                : !available
                   ? SECRETS_RECOVERY_WORDS.unavailable
                   : !ready
                     ? SECRETS_WORDS.unavailable
@@ -1715,11 +1724,11 @@ function Recovery({ view, act, busy }: { view: SecretsView; act: Act; busy: bool
           note={
             cannotConfirm
               ? cannotConfirmNote(there)
-              : there !== null
-                ? onlyThere(there)
+              : elsewhere
+                ? why
                 : busy
                   ? waiting
-                  : !view.recoveryAvailable
+                  : !available
                     ? SECRETS_RECOVERY_WORDS.unavailable
                     : !restoreReady
                       ? m.settingsSecretsUnlockBeforeRestore()
