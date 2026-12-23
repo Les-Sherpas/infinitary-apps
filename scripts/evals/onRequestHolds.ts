@@ -2,7 +2,7 @@ import { type ApprovalCase, approvalCases } from "./approvalHandoff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * The delivery guide gives a waiter left on request no wait of the first mate's own, but a hold
+ * The delivery guide gives a task already left on request no link of the first mate's own, but a hold
  * the captain asked for stays (INF-16709's careful review, finding scenario-on-request-holds-kept).
  * Each case is approvalHandoff's `hold` case, BUILD on request and WELCOME active with no
  * dependency yet: as written ("until WELCOME merges"), with the hold ending when WELCOME
