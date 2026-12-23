@@ -80269,6 +80269,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `قرص بدء التشغيل`;
+      case "cs":
+        return `Startovací disk`;
       case "de":
         return `Startvolume`;
       case "es":
