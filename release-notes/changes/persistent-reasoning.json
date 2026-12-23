@@ -9,7 +9,7 @@
       "picture": {
         "dark": "persistent-reasoning-dark.webp",
         "light": "persistent-reasoning-light.webp",
-        "alt": "The Models board with a GPT-6.3 Astra reasoning menu open, Persistent listed after Max"
+        "alt": "The Models board with Persistent chosen as the reasoning for GPT-6.3 Astra on the on-demand level"
       },
       "docsSite": ["subscriptions-and-quota"],
       "provenance": { "origin": "change" }
