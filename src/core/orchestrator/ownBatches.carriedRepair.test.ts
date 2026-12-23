@@ -1,6 +1,6 @@
+import type { MergeRepairDeclaration } from "@shared/checkRepair";
 import { describe, expect, it } from "vitest";
 import { EXPORT, home, PARSER, REPO } from "../../../tests/helpers/ownBatchesHome";
-import type { MergeRepairDeclaration } from "../storage/taskRecordTypes";
 import {
   candidateHead,
   declareMergeRepair,
