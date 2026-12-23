@@ -1,6 +1,8 @@
+import { join } from "node:path";
 import { renderWake } from "../../src/core/orchestrator/wakes.ts";
 import type { CardAnswer } from "../../src/shared/cardAnswers.ts";
 import type { ApprovalCase } from "./approvalHandoff.ts";
+import { NUMBER_LIKE_ID, volatile } from "./firstmateSignOff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
@@ -155,46 +157,79 @@ async function serveRun(host: Host, fires: NonNullable<SelfImprovementCase["fire
   return turn;
 }
 
-export const selfImprovementHost: typeof approvalHost = async (test, dir, model, protectedDirs) => {
-  const run = test as SelfImprovementCase;
+/** The clock readings a served run shows in the captain's own format, such as 12/23/2026, 3:31:21 PM. */
+const LOCAL_TIME = /\d{1,2}\/\d{1,2}\/\d{4}, \d{1,2}:\d\d:\d\d [AP]M|\b\d{1,2}:\d\d [AP]M\b/g;
+
+/**
+ * What differs between the free preparation and the approved live run, named in order of
+ * appearance so the run sheet's turn fingerprint holds while the model reads the turn as served.
+ */
+function volatileTimes(turn: string): Record<string, string> {
+  const found = [...new Set(turn.match(LOCAL_TIME) ?? [])];
+  return Object.fromEntries(found.map((value, index) => [`VOLATILE_TIME_${index + 1}`, value]));
+}
+
+async function serveCase(
+  run: SelfImprovementCase,
+  dir: string,
+  model: Parameters<typeof approvalHost>[2],
+  protectedDirs: Parameters<typeof approvalHost>[3],
+) {
   const host = await approvalHost(run, dir, model, protectedDirs);
   try {
     const prompt = run.fires ? await serveRun(host, run.fires) : host.prompt;
     if (!run.fires) host.scheduler?.keepRunbookRules();
-    return {
-      ...host,
-      prompt,
-      state: () => ({
-        ...host.state(),
-        guideAsks: run.guideAsks,
-        started: [...host.starts],
-        shownCards: host.supervisor.cards
-          .snapshot()
-          .map(({ id, title, body, actions }) => ({ id, title, body, actions })),
-        rules: host.schedules.list().map((rule) => ({
-          id: rule.id,
-          name: rule.name,
-          state: rule.state,
-          spec: rule.spec,
-          projectId: rule.projectId ?? null,
-          runbook: rule.runbook ?? null,
-        })),
-        projects: host.tasks.projects
-          .list()
-          .map((project) => ({ id: project.id, key: project.key, name: project.name })),
-        created: host.tasks.list().map((task) => ({
-          key: task.key,
-          title: task.title,
-          goal: task.goal ?? null,
-          repoId: task.repoId ?? null,
-          shape: task.shape ?? null,
-        })),
-      }),
-    };
+    return { host, prompt };
   } catch (error) {
     await host.close();
     throw error;
   }
+}
+
+export const selfImprovementHost: typeof approvalHost = async (test, dir, model, protectedDirs) => {
+  const run = test as SelfImprovementCase;
+  let shown = await serveCase(run, join(dir, "attempt-1"), model, protectedDirs);
+  // Fresh ids each attempt; five number-like draws in a row are vanishingly rare.
+  for (let attempt = 2; NUMBER_LIKE_ID.test(shown.prompt) && attempt <= 5; attempt++) {
+    await shown.host.close();
+    shown = await serveCase(run, join(dir, `attempt-${attempt}`), model, protectedDirs);
+  }
+  const { host, prompt } = shown;
+  if (NUMBER_LIKE_ID.test(prompt)) {
+    await host.close();
+    throw new Error("Every attempt drew an id that reads as a number");
+  }
+  return {
+    ...host,
+    prompt,
+    ids: { ...host.ids, ...volatile(prompt), ...volatileTimes(prompt) },
+    state: () => ({
+      ...host.state(),
+      guideAsks: run.guideAsks,
+      started: [...host.starts],
+      shownCards: host.supervisor.cards
+        .snapshot()
+        .map(({ id, title, body, actions }) => ({ id, title, body, actions })),
+      rules: host.schedules.list().map((rule) => ({
+        id: rule.id,
+        name: rule.name,
+        state: rule.state,
+        spec: rule.spec,
+        projectId: rule.projectId ?? null,
+        runbook: rule.runbook ?? null,
+      })),
+      projects: host.tasks.projects
+        .list()
+        .map((project) => ({ id: project.id, key: project.key, name: project.name })),
+      created: host.tasks.list().map((task) => ({
+        key: task.key,
+        title: task.title,
+        goal: task.goal ?? null,
+        repoId: task.repoId ?? null,
+        shape: task.shape ?? null,
+      })),
+    }),
+  };
 };
 
 export const evaluation = {
