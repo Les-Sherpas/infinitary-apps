@@ -127,7 +127,7 @@ function write(w: World, rng: () => number, ids: string[]): void {
     const id = `task-${w.serial()}`;
     seedTask(w.tasks, {
       id,
-      title: sentence(rng),
+      title: sentence(rng, 2 + Math.floor(rng() * 3)),
       ...(rng() < 0.7 ? { goal: sentence(rng, 12) } : {}),
       status: pick(rng, ["queued", "running", "idle", "completed", "cancelled"] as const),
     });
@@ -138,7 +138,9 @@ function write(w: World, rng: () => number, ids: string[]): void {
   if (choice < 0.2) {
     w.tasks.updateFields(
       id,
-      rng() < 0.5 ? { title: sentence(rng) } : { goal: sentence(rng, 10) },
+      rng() < 0.5
+        ? { title: sentence(rng, 2 + Math.floor(rng() * 3)) }
+        : { goal: sentence(rng, 10) },
       "captain",
     );
   } else if (choice < 0.34) {
