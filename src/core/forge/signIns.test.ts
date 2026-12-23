@@ -1203,7 +1203,8 @@ describe("the account's private commit address", () => {
     });
     const signIns = service();
     await signIns.signIn("github.com");
-    const view = await pushedWhere(pushed, (next) => next.signIns.length === 1);
+    // The new sign-in's row, after the pushes that still show the last one.
+    const view = await pushedWhere(pushed, (next) => next.signIns[0]?.login === null);
     expect(view.signIns[0]).not.toHaveProperty("accountAddress");
     expect(signIns.commitNames("github.com").account).toBeNull();
   });
