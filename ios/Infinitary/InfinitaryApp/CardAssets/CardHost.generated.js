@@ -42722,6 +42722,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تُنفَّذ هذه الخطوة بالفعل عبر SSH على ${computer}.`;
+      case "cs":
+        return `Tento krok už běží přes SSH na počítači ${computer}.`;
       case "de":
         return `Dieser Schritt läuft bereits über SSH auf ${computer}.`;
       case "es":
@@ -42757,6 +42759,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `نُفِّذ الأمر عبر SSH على ${computer} وانتهى بالحالة ${exit}.`;
+      case "cs":
+        return `Příkaz proběhl přes SSH na počítači ${computer} a skončil s kódem ${exit}.`;
       case "de":
         return `Der Befehl lief über SSH auf ${computer} und endete mit Status ${exit}.`;
       case "es":
@@ -42790,6 +42794,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `نُفِّذ عبر SSH`;
+      case "cs":
+        return `Spuštěno přes SSH`;
       case "de":
         return `Über SSH ausgeführt`;
       case "es":
@@ -68750,6 +68756,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `جارٍ التشغيل عبر SSH…`;
+      case "cs":
+        return `Příkaz běží přes SSH…`;
       case "de":
         return `Ausführung über SSH…`;
       case "es":
@@ -68783,6 +68791,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تغيّرت الخطوة أو الحاسوب أو المجلد. راجع الأمر من جديد.`;
+      case "cs":
+        return `Změnil se krok, počítač nebo složka. Znovu zkontrolujte příkaz.`;
       case "de":
         return `Der Schritt, der Computer oder der Ordner hat sich geändert. Prüfe den Befehl erneut.`;
       case "es":
@@ -68816,6 +68826,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `على Mac، فعّل تسجيل الدخول عن بُعد في إعدادات النظام ← عام ← المشاركة. على Linux، فعّل خادم SSH. اسمح بمفتاح SSH لهذا الحاسوب.`;
+      case "cs":
+        return `Na Macu zapněte v Nastavení systému → Obecné → Sdílení volbu „Vzdálené přihlášení“. V Linuxu zapněte server SSH. Povolte klíč SSH tohoto počítače.`;
       case "de":
         return `Aktiviere auf dem Mac unter Systemeinstellungen → Allgemein → Teilen „Entfernte Anmeldung“. Aktiviere unter Linux den SSH-Server. Erlaube den SSH-Schlüssel dieses Computers.`;
       case "es":
@@ -68849,6 +68861,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `اكتمل الأمر بنجاح.`;
+      case "cs":
+        return `Příkaz proběhl úspěšně.`;
       case "de":
         return `Der Befehl war erfolgreich.`;
       case "es":
@@ -68882,6 +68896,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لم ينجح الأمر. راجعه قبل المحاولة مجددًا.`;
+      case "cs":
+        return `Příkaz neskončil úspěšně. Před dalším pokusem ho zkontrolujte.`;
       case "de":
         return `Der Befehl ist fehlgeschlagen. Prüfe ihn vor einem weiteren Versuch.`;
       case "es":
@@ -68915,6 +68931,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `كلمة مرور المسؤول`;
+      case "cs":
+        return `Heslo správce`;
       case "de":
         return `Administratorpasswort`;
       case "es":
@@ -68948,6 +68966,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يتلقى sudo وحده كلمة المرور هذه عبر SSH. اترك الحقل فارغًا إذا لم يتطلب الأمر كلمة مرور.`;
+      case "cs":
+        return `Toto heslo dostane přes SSH jen příkaz sudo. Pokud příkaz heslo nevyžaduje, nechte pole prázdné.`;
       case "de":
         return `Nur sudo erhält dieses Passwort über SSH. Leer lassen, wenn der Befehl kein Passwort braucht.`;
       case "es":
@@ -68981,6 +69001,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أدخل كلمة المرور في سطر واحد وتأكد من أن sudo يقبلها.`;
+      case "cs":
+        return `Zadejte heslo na jednom řádku a ověřte, že ho příkaz sudo přijímá.`;
       case "de":
         return `Gib das Passwort in einer Zeile ein und prüfe, ob sudo es akzeptiert.`;
       case "es":
@@ -69014,6 +69036,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تشغيل عبر SSH`;
+      case "cs":
+        return `Spustit přes SSH`;
       case "de":
         return `Über SSH ausführen`;
       case "es":
@@ -69047,6 +69071,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تشغيل الأمر`;
+      case "cs":
+        return `Spustit příkaz`;
       case "de":
         return `Befehl ausführen`;
       case "es":
@@ -69081,6 +69107,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تشغيل على ${computer}`;
+      case "cs":
+        return `Spustit na počítači ${computer}`;
       case "de":
         return `Auf ${computer} ausführen`;
       case "es":
@@ -69114,6 +69142,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لم يتمكن Infinitary من تأكيد النتيجة. تحقق من الحاسوب قبل المحاولة مجددًا.`;
+      case "cs":
+        return `Aplikaci Infinitary se nepodařilo ověřit výsledek. Před dalším pokusem zkontrolujte počítač.`;
       case "de":
         return `Infinitary konnte das Ergebnis nicht bestätigen. Prüfe vor einem weiteren Versuch den Computer.`;
       case "es":
@@ -69147,6 +69177,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا يمكن لنظام Windows تشغيل هذه الخطوة باستخدام sudo. انسخ الأمر وشغّله في طرفية بصلاحيات المسؤول على ذلك الحاسوب.`;
+      case "cs":
+        return `Ve Windows nelze tento krok spustit pomocí příkazu sudo. Zkopírujte příkaz a na daném počítači ho spusťte v terminálu s oprávněními správce.`;
       case "de":
         return `Windows kann diesen Schritt nicht mit sudo ausführen. Kopiere den Befehl und führe ihn auf diesem PC in einem Terminal mit Administratorrechten aus.`;
       case "es":
