@@ -40538,6 +40538,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `بدأ الانتقاد. تعود هذه البطاقة حين يصل الانتقاد.`;
+      case "cs":
+        return `Kritika spuštěna. Tato karta se vrátí, až bude kritika hotová.`;
       case "de":
         return `Kritik gestartet. Diese Karte kommt zurück, sobald die Kritik da ist.`;
       case "es":
@@ -40572,6 +40574,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `بدأ الانتقاد، مع كلماتك: ${words2}. تعود هذه البطاقة حين يصل الانتقاد.`;
+      case "cs":
+        return `Kritika spuštěna s vašimi slovy: ${words2}. Tato karta se vrátí, až bude kritika hotová.`;
       case "de":
         return `Kritik gestartet, mit deinen Worten: ${words2}. Diese Karte kommt zurück, sobald die Kritik da ist.`;
       case "es":
@@ -273168,6 +273172,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `الانتقاد يجري على ${model}`;
+      case "cs":
+        return `Kritika běží na modelu ${model}`;
       case "de":
         return `Kritik läuft auf ${model}`;
       case "es":
@@ -273201,6 +273207,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `الانتقاد يبدأ`;
+      case "cs":
+        return `Kritika se spouští`;
       case "de":
         return `Kritik startet`;
       case "es":
