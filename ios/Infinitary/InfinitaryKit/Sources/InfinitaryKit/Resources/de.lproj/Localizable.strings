@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "wird zusammengestellt";
 "batchesPanelCountFailed" = "%1$@ fehlgeschlagen";
 "batchesPanelCountPassed" = "%1$@ erfolgreich";
+"batchesPanelCountQueued" = "%1$@ warten in der Warteschlange seiner CI";
+"batchesPanelCountQueuedFor" = "wartet seit %1$@ in der Warteschlange seiner CI";
 "batchesPanelCountRunning" = "%1$@ laufen";
 "batchesPanelEmpty" = "Keine Bündel in diesem Projekt";
 "batchesPanelEndedTook" = "%1$@ · Dauer %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "Zeit überschritten";
 "taskChecksUnreadable" = "nicht alle Überprüfungen lesbar: %1$@";
 "taskChecksWaitingForBatch" = "wartet auf sein Bündel";
+"taskChecksWaitingInQueue" = "wartet in der Warteschlange seiner CI";
 "taskChecksWaitingToStart" = "wartet auf Start";
 "taskFilesListen" = "Anhören";
 "taskFilesNone" = "Noch keine Karte dieser Aufgabe enthält eine Datei, ein Bild, eine Aufnahme oder einen Tonclip.";

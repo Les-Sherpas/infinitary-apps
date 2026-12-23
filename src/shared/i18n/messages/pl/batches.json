@@ -50,6 +50,8 @@
   "batchesPanelCombining": "łączenie",
   "batchesPanelCountFailed": "niezaliczone: {count}",
   "batchesPanelCountPassed": "zaliczone: {count}",
+  "batchesPanelCountQueued": "{count} czeka w kolejce swojego CI",
+  "batchesPanelCountQueuedFor": "czeka w kolejce swojego CI od {duration}",
   "batchesPanelCountRunning": "w toku: {count}",
   "batchesPanelEmpty": "Brak pakietów w tym projekcie",
   "batchesPanelEndedTook": "{time} · trwało {took}",

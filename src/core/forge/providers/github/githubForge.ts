@@ -468,6 +468,20 @@ export class GitHubForge implements Forge {
     return this.checkReads(change).read(change, movedPast);
   }
 
+  async runsRunning(): Promise<{ id: number; head: string }[]> {
+    const read = (await this.request(
+      "GET",
+      `${this.repoPath()}/actions/runs?status=in_progress&per_page=100`,
+    )) as { workflow_runs?: { id?: unknown; head_sha?: unknown }[] } | null;
+    if (!Array.isArray(read?.workflow_runs))
+      throw new ForgeError("transient", `${this.place} did not list the project's runs.`);
+    return read.workflow_runs.flatMap((run) =>
+      typeof run.id === "number" && typeof run.head_sha === "string"
+        ? [{ id: run.id, head: run.head_sha }]
+        : [],
+    );
+  }
+
   async cancelChecks(change: ForgeChange): Promise<void> {
     await this.checkReads(change).cancel(change, async (run) => {
       let status: number | undefined;

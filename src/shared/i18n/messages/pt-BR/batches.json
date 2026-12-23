@@ -49,6 +49,8 @@
   "batchesPanelCombining": "combinando",
   "batchesPanelCountFailed": "{count} com falha",
   "batchesPanelCountPassed": "{count} aprovadas",
+  "batchesPanelCountQueued": "{count} aguardando na fila do seu CI",
+  "batchesPanelCountQueuedFor": "aguardando na fila do seu CI há {duration}",
   "batchesPanelCountRunning": "{count} rodando",
   "batchesPanelEmpty": "Nenhum lote neste projeto",
   "batchesPanelEndedTook": "{time} · levou {took}",

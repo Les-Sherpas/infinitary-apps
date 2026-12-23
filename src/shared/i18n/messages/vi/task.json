@@ -87,6 +87,11 @@
   },
   "taskChecksUnreadable": "không thể đọc hết các kiểm tra: {problem}",
   "taskChecksWaitingForBatch": "đang chờ lô gộp",
+  "taskChecksWaitingInQueue": "đang chờ trong hàng đợi CI",
+  "taskChecksWaitingInQueueCount": {
+    "plural": "count",
+    "other": "{count} đang chờ trong hàng đợi CI"
+  },
   "taskChecksWaitingToStart": "đang chờ khởi chạy",
   "taskChecksWaitingToStartCount": {
     "plural": "count",

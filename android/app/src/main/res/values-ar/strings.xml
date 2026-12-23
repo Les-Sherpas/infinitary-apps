@@ -599,6 +599,8 @@
     <string name="batchesPanelCombining">قيد الجمع</string>
     <string name="batchesPanelCountFailed">فشل %1$s</string>
     <string name="batchesPanelCountPassed">نجح %1$s</string>
+    <string name="batchesPanelCountQueued">%1$s بانتظار دورها في طابور CI</string>
+    <string name="batchesPanelCountQueuedFor">بانتظار دوره في طابور CI منذ %1$s</string>
     <string name="batchesPanelCountRunning">قيد التشغيل %1$s</string>
     <string name="batchesPanelEmpty">لا توجد دفعات في هذا المشروع</string>
     <string name="batchesPanelEndedTook">%1$s · استغرقت %2$s</string>
@@ -10304,6 +10306,15 @@
     </plurals>
     <string name="taskChecksUnreadable">تعذّرت قراءة كل الفحوصات: %1$s</string>
     <string name="taskChecksWaitingForBatch">بانتظار دفعتها</string>
+    <string name="taskChecksWaitingInQueue">بانتظار دوره في طابور CI</string>
+    <plurals name="taskChecksWaitingInQueueCount">
+        <item quantity="zero">بانتظار دورها في طابور CI: %1$s</item>
+        <item quantity="one">بانتظار دورها في طابور CI: %1$s</item>
+        <item quantity="two">بانتظار دورها في طابور CI: %1$s</item>
+        <item quantity="few">بانتظار دورها في طابور CI: %1$s</item>
+        <item quantity="many">بانتظار دورها في طابور CI: %1$s</item>
+        <item quantity="other">بانتظار دورها في طابور CI: %1$s</item>
+    </plurals>
     <string name="taskChecksWaitingToStart">بانتظار بدء التشغيل</string>
     <plurals name="taskChecksWaitingToStartCount">
         <item quantity="zero">بانتظار بدء التشغيل: %1$s</item>

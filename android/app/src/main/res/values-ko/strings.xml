@@ -524,6 +524,8 @@
     <string name="batchesPanelCombining">묶는 중</string>
     <string name="batchesPanelCountFailed">실패 %1$s</string>
     <string name="batchesPanelCountPassed">통과 %1$s</string>
+    <string name="batchesPanelCountQueued">CI 대기열에서 대기 중 %1$s</string>
+    <string name="batchesPanelCountQueuedFor">CI 대기열에서 %1$s째 대기 중</string>
     <string name="batchesPanelCountRunning">실행 중 %1$s</string>
     <string name="batchesPanelEmpty">이 프로젝트에 일괄 끌어오기 요청이 없어요</string>
     <string name="batchesPanelEndedTook">%1$s · %2$s 걸림</string>
@@ -8854,6 +8856,10 @@
     </plurals>
     <string name="taskChecksUnreadable">모든 검사를 읽을 수 없음: %1$s</string>
     <string name="taskChecksWaitingForBatch">일괄 끌어오기 요청 대기 중</string>
+    <string name="taskChecksWaitingInQueue">CI 대기열에서 대기 중</string>
+    <plurals name="taskChecksWaitingInQueueCount">
+        <item quantity="other">CI 대기열에서 대기 중 %1$s개</item>
+    </plurals>
     <string name="taskChecksWaitingToStart">시작 대기 중</string>
     <plurals name="taskChecksWaitingToStartCount">
         <item quantity="other">시작 대기 중 %1$s개</item>

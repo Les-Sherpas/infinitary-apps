@@ -49,6 +49,8 @@
   "batchesPanelCombining": "regroupement",
   "batchesPanelCountFailed": "{count} échouées",
   "batchesPanelCountPassed": "{count} réussies",
+  "batchesPanelCountQueued": "{count} en attente dans la file de sa CI",
+  "batchesPanelCountQueuedFor": "en attente dans la file de sa CI depuis {duration}",
   "batchesPanelCountRunning": "{count} en cours",
   "batchesPanelEmpty": "Aucun lot dans ce projet",
   "batchesPanelEndedTook": "{time} · a duré {took}",

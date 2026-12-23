@@ -50,6 +50,8 @@
   "batchesPanelCombining": "spojování",
   "batchesPanelCountFailed": "Selhalo: {count}",
   "batchesPanelCountPassed": "Prošlo: {count}",
+  "batchesPanelCountQueued": "Ve frontě svého CI: {count}",
+  "batchesPanelCountQueuedFor": "čeká ve frontě svého CI už {duration}",
   "batchesPanelCountRunning": "Běží: {count}",
   "batchesPanelEmpty": "V tomto projektu nejsou žádné dávky",
   "batchesPanelEndedTook": "{time} · trvání {took}",

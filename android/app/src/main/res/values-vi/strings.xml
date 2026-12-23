@@ -524,6 +524,8 @@
     <string name="batchesPanelCombining">đang kết hợp</string>
     <string name="batchesPanelCountFailed">%1$s thất bại</string>
     <string name="batchesPanelCountPassed">%1$s đạt</string>
+    <string name="batchesPanelCountQueued">%1$s đang chờ trong hàng đợi CI</string>
+    <string name="batchesPanelCountQueuedFor">đang chờ trong hàng đợi CI %1$s</string>
     <string name="batchesPanelCountRunning">%1$s đang chạy</string>
     <string name="batchesPanelEmpty">Chưa có lô nào trong dự án này</string>
     <string name="batchesPanelEndedTook">%1$s · mất %2$s</string>
@@ -8854,6 +8856,10 @@
     </plurals>
     <string name="taskChecksUnreadable">không thể đọc hết các kiểm tra: %1$s</string>
     <string name="taskChecksWaitingForBatch">đang chờ lô gộp</string>
+    <string name="taskChecksWaitingInQueue">đang chờ trong hàng đợi CI</string>
+    <plurals name="taskChecksWaitingInQueueCount">
+        <item quantity="other">%1$s đang chờ trong hàng đợi CI</item>
+    </plurals>
     <string name="taskChecksWaitingToStart">đang chờ khởi chạy</string>
     <plurals name="taskChecksWaitingToStartCount">
         <item quantity="other">%1$s đang chờ khởi chạy</item>

@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "объединение";
 "batchesPanelCountFailed" = "не прошло: %1$@";
 "batchesPanelCountPassed" = "прошло: %1$@";
+"batchesPanelCountQueued" = "%1$@ ждут в очереди своей CI";
+"batchesPanelCountQueuedFor" = "ждёт в очереди своей CI уже %1$@";
 "batchesPanelCountRunning" = "идёт: %1$@";
 "batchesPanelEmpty" = "В этом проекте нет пакетов";
 "batchesPanelEndedTook" = "%1$@ · длился %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "прервано по времени";
 "taskChecksUnreadable" = "не удаётся прочитать все проверки: %1$@";
 "taskChecksWaitingForBatch" = "ждёт своего пакета";
+"taskChecksWaitingInQueue" = "ждёт в очереди своей CI";
 "taskChecksWaitingToStart" = "ждёт запуска";
 "taskFilesListen" = "Слушать";
 "taskFilesNone" = "Ни в одной карточке этой задачи пока нет файла, изображения, записи или звукового фрагмента.";

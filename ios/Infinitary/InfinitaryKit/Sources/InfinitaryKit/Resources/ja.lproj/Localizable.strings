@@ -476,6 +476,8 @@
 "batchesPanelCombining" = "まとめ中";
 "batchesPanelCountFailed" = "失敗 %1$@";
 "batchesPanelCountPassed" = "合格 %1$@";
+"batchesPanelCountQueued" = "CI のキューで待機中 %1$@";
+"batchesPanelCountQueuedFor" = "CI のキューで %1$@ 待機中";
 "batchesPanelCountRunning" = "実行中 %1$@";
 "batchesPanelEmpty" = "このプロジェクトに一括プルリクエストはありません";
 "batchesPanelEndedTook" = "%1$@ · 所要時間 %2$@";
@@ -7981,6 +7983,7 @@
 "taskChecksTimedOut" = "タイムアウト";
 "taskChecksUnreadable" = "一部のチェックを取得できません：%1$@";
 "taskChecksWaitingForBatch" = "一括プルリクエスト待ち";
+"taskChecksWaitingInQueue" = "CI のキューで待機中";
 "taskChecksWaitingToStart" = "開始待ち";
 "taskFilesListen" = "聴く";
 "taskFilesNone" = "このタスクのカードには、まだファイル、画像、録画、サウンドクリップがありません。";

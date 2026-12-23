@@ -48,6 +48,8 @@
   "batchesPanelCombining": "wird zusammengestellt",
   "batchesPanelCountFailed": "{count} fehlgeschlagen",
   "batchesPanelCountPassed": "{count} erfolgreich",
+  "batchesPanelCountQueued": "{count} warten in der Warteschlange seiner CI",
+  "batchesPanelCountQueuedFor": "wartet seit {duration} in der Warteschlange seiner CI",
   "batchesPanelCountRunning": "{count} laufen",
   "batchesPanelEmpty": "Keine Bündel in diesem Projekt",
   "batchesPanelEndedTook": "{time} · Dauer {took}",

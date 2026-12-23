@@ -490,6 +490,8 @@ batchesPanelColumnWhy
 batchesPanelCombining		
 batchesPanelCountFailed	count	
 batchesPanelCountPassed	count	
+batchesPanelCountQueued	count	
+batchesPanelCountQueuedFor	duration	
 batchesPanelCountRunning	count	
 batchesPanelEmpty		
 batchesPanelEndedTook	time,took	
@@ -8270,6 +8272,8 @@ taskChecksTimedOut
 taskChecksTimedOutCount	count	count
 taskChecksUnreadable	problem	
 taskChecksWaitingForBatch		
+taskChecksWaitingInQueue		
+taskChecksWaitingInQueueCount	count	count
 taskChecksWaitingToStart		
 taskChecksWaitingToStartCount	count	count
 taskFilesListen		
