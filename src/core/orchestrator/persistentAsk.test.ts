@@ -7,7 +7,12 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
-import { asksPersistent, persistentAskFor, persistentNote } from "./persistentAsk";
+import {
+  asksPersistent,
+  persistentAskFor,
+  persistentNote,
+  startPersistentBudget,
+} from "./persistentAsk";
 import { timeBudgetNoteFor } from "./promptContext";
 
 /**
@@ -62,12 +67,27 @@ describe("a task's Persistent ask", () => {
     expect(asksPersistent(named.core, "build", ASTRA)).toBe(false);
   });
 
-  it("runs 24 hours from its first ask, a deadline later asks keep", () => {
+  it("reads its deadline without writing, and keeps the one its first Persistent request started", () => {
+    // INF-16723 review finding F1: the budget runs from the first request sent at Persistent.
     const { core, tasks, tick } = setup();
     tasks.updateFields("build", { reasoning: "persistent" }, "firstmate");
     expect(persistentAskFor(core, "build", ASTRA)).toEqual({ until: 1_000 + 24 * 60 * 60 * 1000 });
+    expect(tasks.get("build")?.shape?.persistent_since).toBeUndefined();
     tick(60_000);
-    expect(persistentAskFor(core, "build", ASTRA)).toEqual({ until: 1_000 + PERSISTENT_BUDGET_MS });
+    const sent = persistentAskFor(core, "build", ASTRA);
+    expect(sent).toEqual({ until: 61_000 + 24 * 60 * 60 * 1000 });
+    startPersistentBudget(core, "build", {
+      sent: "max",
+      reason: "OpenAI refused Persistent before any output",
+      until: sent?.until,
+    });
+    expect(tasks.get("build")?.shape?.persistent_since).toBeUndefined();
+    startPersistentBudget(core, "build", { sent: "persistent", until: sent?.until });
+    expect(tasks.get("build")?.shape?.persistent_since).toBe(61_000);
+    tick(60_000);
+    expect(persistentAskFor(core, "build", ASTRA)).toEqual({
+      until: 61_000 + PERSISTENT_BUDGET_MS,
+    });
   });
 
   it("records what a request went at, with the reason for Max", () => {
@@ -79,6 +99,39 @@ describe("a task's Persistent ask", () => {
     ).toBe(
       "GPT-6.3 Astra: Persistent requested. Using Max on the same model and account because OpenAI refused Persistent before any output.",
     );
+    // INF-16723 review finding F2: a conversation whose Persistent stopped says it is back at Max.
+    expect(persistentNote({ ...ASTRA, name: "GPT-6.3 Astra" }, { sent: "max" })).toBe(
+      "GPT-6.3 Astra: Persistent stopped. Back to Max reasoning.",
+    );
+  });
+});
+
+describe("every case of a task's Persistent ask", () => {
+  // INF-16723 review finding F5: a bounded check over the whole table of
+  // INF-16713's plan item 2: a named effort decides alone, Persistent only
+  // when it is Persistent; with none named, a Settings Persistent choice
+  // asks it unless the task is Quick.
+  it("asks Persistent exactly when it is named, or chosen in Settings for a task that is not Quick", () => {
+    const named = ["persistent", "max", "high", undefined] as const;
+    const wrong: string[] = [];
+    let cases = 0;
+    for (const effort of named)
+      for (const settingsPersistent of [true, false])
+        for (const rigor of ["quick", "reviewed"] as const) {
+          cases++;
+          const { core, tasks } = setup({ settingsPersistent, rigor });
+          if (effort) tasks.updateFields("build", { reasoning: effort }, "firstmate");
+          const expected =
+            effort === undefined
+              ? settingsPersistent && rigor !== "quick"
+              : effort === "persistent";
+          const asked = asksPersistent(core, "build", ASTRA);
+          const deadline = persistentAskFor(core, "build", ASTRA);
+          if (asked !== expected || (deadline !== undefined) !== expected)
+            wrong.push(`${effort ?? "none"}, Settings ${settingsPersistent}, ${rigor}: ${asked}`);
+        }
+    expect(cases).toBe(16);
+    expect(wrong).toEqual([]);
   });
 });
 
@@ -108,6 +161,8 @@ describe("the time budget on a crew turn", () => {
     tasks.updateFields("build", { reasoning: "persistent" }, "firstmate");
     const first = timeBudgetNoteFor(core, "build", runtime());
     expect(first).toMatch(/^Time budget \(Persistent reasoning\):/);
+    const sent = persistentAskFor(core, "build", ASTRA);
+    startPersistentBudget(core, "build", { sent: "persistent", until: sent?.until });
     tick(60_000);
     const second = timeBudgetNoteFor(core, "build", runtime("persistent"));
     expect(second).toBeDefined();

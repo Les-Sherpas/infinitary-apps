@@ -73,7 +73,7 @@ import type { TaskRuntime } from "./crewRuntime";
 import { hearServedFacts } from "./crewServedFacts";
 import type { CrewmateSpec } from "./crewSession";
 import type { PersonalLiveDelegate } from "./crewSupervisorOptions";
-import { persistentAskFor, persistentNote } from "./persistentAsk";
+import { persistentAskFor, persistentNote, startPersistentBudget } from "./persistentAsk";
 import { readerReport, readerReportRefusal } from "./readerData";
 import { servedNewestBody, servedNewestWords, servedResolutionForTask } from "./readerResolution";
 import { deliverableOf } from "./workShape";
@@ -992,6 +992,7 @@ export class CrewToolHooks {
   ): void {
     const task = this.core.options.tasks.get(taskId);
     if (!task) return;
+    startPersistentBudget(this.core, taskId, selection);
     const text = persistentNote(model, selection);
     const opened = task.model === `${model.provider}/${model.id}`;
     this.core.options.tasks.note(taskId, text, {

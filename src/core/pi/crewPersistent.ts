@@ -1,9 +1,5 @@
-import {
-  type AssistantMessage,
-  type AssistantMessageEvent,
-  createAssistantMessageEventStream,
-} from "@earendil-works/pi-ai";
 import type { PersistentAsk, PersistentSelection, SessionSpec } from "../session/session";
+import { type CrewTurn, crewFacade } from "./crewFacade";
 import type { ModelRuntime } from "./types";
 
 /**
@@ -43,20 +39,20 @@ export function persistentRuntime(
   let refused: string | undefined;
   /** Where the return to Max sits in the input, fixed so later requests keep the cached start. */
   let returnAt: number | undefined;
-  const stream: ModelRuntime["streamSimple"] = (model, context, options) => {
+  return crewFacade(runtime, (model, options) => {
     if (
       model.provider !== PERSISTENT_PROVIDER ||
       options?.cacheRetention === "none" ||
       options?.reasoning !== "max"
     )
-      return runtime.streamSimple(model, context, options);
-    const output = createAssistantMessageEventStream();
-    void (async () => {
+      return undefined;
+    return (async (): Promise<CrewTurn> => {
       const ref = { provider: model.provider, id: model.id };
       let ask: PersistentAsk;
       try {
         ask = await policy.ask(ref);
       } catch {
+        // i18n-exempt: a reason in a task record note, which is English
         ask = { instead: "the Persistent choice could not be read" };
       }
       if (ask && "until" in ask) {
@@ -67,18 +63,26 @@ export function persistentRuntime(
           /* An unreadable list is no offer, never a request failure. */
         }
         if (!named)
+          // i18n-exempt: a reason in a task record note, which is English
           ask = {
             instead: "this account's model list does not name Persistent for this model now",
           };
       }
       const maxEffort = model.thinkingLevelMap?.max ?? "max";
+      const wasPersistent = (state.sent ?? (policy.opens ? "persistent" : "max")) === "persistent";
       let selection: PersistentSelection | undefined;
-      if (!ask) selection = undefined;
+      // A conversation the task no longer asks Persistent of records its return to Max.
+      if (!ask) selection = wasPersistent ? { sent: "max" } : undefined;
       else if ("instead" in ask) selection = { sent: "max", reason: ask.instead };
       else if (refused) selection = { sent: "max", until: ask.until, reason: refused };
       else if (now() < ask.until) selection = { sent: "persistent", until: ask.until };
       else
-        selection = { sent: "max", until: ask.until, reason: "the Persistent time budget ended" };
+        selection = {
+          sent: "max",
+          until: ask.until,
+          // i18n-exempt: a reason in a task record note, which is English
+          reason: "the Persistent time budget ended",
+        };
       const record = () => {
         if (!selection) return;
         state.sent = selection.sent;
@@ -93,102 +97,36 @@ export function persistentRuntime(
         policy.record({ ...ref, name: model.name }, selection);
       };
       record();
-      const rewrite = (body: unknown): unknown => {
-        if (!selection || !body || typeof body !== "object" || Array.isArray(body)) return body;
-        const sent = body as Record<string, unknown>;
-        if (selection.sent === "persistent") return persistentBody(sent, maxEffort);
-        // Past the budget, a conversation that ran at Persistent keeps its
-        // cached start and returns to Max with one update where it ended.
-        if (served && !refused && ask && "until" in ask) {
-          const input = Array.isArray(sent.input) ? sent.input : [];
-          returnAt ??= input.length;
-          return returnedBody(sent, maxEffort, returnAt);
-        }
-        return body;
-      };
-      const run = async (): Promise<boolean> => {
-        let status: number | undefined;
-        let streamRefusal = false;
-        let emitted = false;
-        let start: AssistantMessageEvent | undefined;
-        const source = runtime.streamSimple(model, context, {
-          ...options,
-          onPayload: async (payload, at) => {
-            const changed = await options?.onPayload?.(payload, at);
-            return rewrite(changed ?? payload);
-          },
-          onResponse: async (response, at) => {
-            status = response.status;
-            await options?.onResponse?.(response, at);
-          },
-          onProviderStreamEvent: async (data, at) => {
-            await options?.onProviderStreamEvent?.(data, at);
-            if (streamRefuses(data)) streamRefusal = true;
-          },
-        });
-        for await (const event of source) {
-          if (event.type === "start") {
-            start = event;
-            continue;
+      return {
+        rewrite: (body) => {
+          if (!selection) return body;
+          if (selection.sent === "persistent") return persistentBody(body, maxEffort);
+          // Once Persistent ends, a conversation that ran at it keeps its
+          // cached start and returns to Max with one update where it ended.
+          if (served && !refused) {
+            const input = Array.isArray(body.input) ? body.input : [];
+            returnAt ??= input.length;
+            return returnedBody(body, maxEffort, returnAt);
           }
-          if (
-            event.type === "error" &&
-            !emitted &&
-            selection?.sent === "persistent" &&
-            !options?.signal?.aborted &&
-            (streamRefusal || refusesPersistent(status, event.error.errorMessage))
-          )
-            return false;
-          if (start) {
-            output.push(start);
-            start = undefined;
-          }
-          emitted = true;
-          output.push(event);
-        }
-        const result = await source.result();
-        if (selection?.sent === "persistent" && result.stopReason !== "error") served = true;
-        output.end(result);
-        return true;
-      };
-      if (!(await run())) {
-        refused = "OpenAI refused Persistent before any output";
-        selection = { ...selection, sent: "max", reason: refused };
-        record();
-        await run();
-      }
-    })().catch((error: unknown) => {
-      const message: AssistantMessage = {
-        role: "assistant",
-        content: [],
-        api: model.api,
-        provider: model.provider,
-        model: model.id,
-        usage: {
-          input: 0,
-          output: 0,
-          cacheRead: 0,
-          cacheWrite: 0,
-          totalTokens: 0,
-          cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
+          return body;
         },
-        stopReason: "error",
-        errorMessage: error instanceof Error ? error.message : String(error),
-        timestamp: Date.now(),
+        observe: (data, attempt) => {
+          if (streamRefuses(data)) attempt.refusal = true;
+        },
+        refused: (error, attempt) =>
+          selection?.sent === "persistent" &&
+          (attempt.refusal || refusesPersistent(attempt.status, error.errorMessage)),
+        ended: (result) => {
+          if (selection?.sent === "persistent" && result.stopReason !== "error") served = true;
+        },
+        fallBack: () => {
+          // i18n-exempt: a reason in a task record note, which is English
+          refused = "OpenAI refused Persistent before any output";
+          selection = { ...selection, sent: "max", reason: refused };
+          record();
+        },
       };
-      output.push({ type: "error", reason: "error", error: message });
-      output.end(message);
-    });
-    return output;
-  };
-  return new Proxy(runtime, {
-    get(target, property) {
-      if (property === "streamSimple") return stream;
-      if (property === "completeSimple")
-        return (...args: Parameters<typeof stream>) => stream(...args).result();
-      const value = Reflect.get(target, property, target);
-      return typeof value === "function" ? value.bind(target) : value;
-    },
+    })();
   });
 }
 

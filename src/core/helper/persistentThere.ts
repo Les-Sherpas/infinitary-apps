@@ -26,7 +26,10 @@ export function persistentThere(
         callId: randomUUID(),
         model: { provider: model.provider, id: model.id },
         selection,
-      }).catch((error: unknown) => log(`Persistent could not be recorded: ${messageOf(error)}`));
+      }).catch((error: unknown) =>
+        // i18n-exempt: a line in the developer log
+        log(`Persistent could not be recorded: ${messageOf(error)}`),
+      );
     },
   };
 }

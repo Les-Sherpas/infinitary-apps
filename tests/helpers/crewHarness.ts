@@ -507,6 +507,7 @@ export function catalogLessRouter(
       namedOfferings: (named: string) => namedAmong(models, named).map(offeringKey),
       namedSlots: (named: string) => namedAmong(models, named).flatMap((model) => slotsFor(model)),
       reasoningChoice: () => undefined,
+      persistentChoice: () => false,
       nameOf: () => undefined,
     } as unknown as import("@core/routing/modelSlots").ModelSlots,
   });
@@ -661,6 +662,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
           // and no model is placed at one.
           holdsAtALevel: () => true,
           slotsOf: () => [],
+          persistentChoice: () => false,
           // It keeps no routing record, so an account-less start records nothing.
           recordNamedAccountless: () => {},
           // A move's evaluation, never recorded until it is committed.

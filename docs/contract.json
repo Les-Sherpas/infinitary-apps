@@ -167975,32 +167975,16 @@
       "response": {
         "anyOf": [
           {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "until": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
-                  }
-                },
-                "required": [
-                  "until"
-                ]
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "instead": {
-                    "type": "string",
-                    "maxLength": 500
-                  }
-                },
-                "required": [
-                  "instead"
-                ]
+            "type": "object",
+            "properties": {
+              "until": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
               }
+            },
+            "required": [
+              "until"
             ]
           },
           {

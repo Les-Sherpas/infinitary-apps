@@ -161,12 +161,20 @@ const TOKEN = [
 /** A crew session's spec asking `ask` before each request, and what it recorded. */
 function session(
   ask: () => PersistentAsk,
-  { offered = true, now = () => 1_000 }: { offered?: boolean; now?: () => number } = {},
+  {
+    offered = true,
+    now = () => 1_000,
+    opens,
+  }: { offered?: boolean | (() => boolean); now?: () => number; opens?: true } = {},
 ) {
   const recorded: PersistentSelection[] = [];
   const spec = {
     binding: { backend: "pi", accountId: ACCOUNT },
-    persistent: { ask, record: (_model: unknown, s: PersistentSelection) => recorded.push(s) },
+    persistent: {
+      ask,
+      record: (_model: unknown, s: PersistentSelection) => recorded.push(s),
+      ...(opens ? { opens } : {}),
+    },
   } as unknown as SessionSpec;
   const state: PersistentState = {};
   const offers: [string | undefined, string][] = [];
@@ -176,7 +184,7 @@ function session(
     state,
     (accountId, modelId) => {
       offers.push([accountId, modelId]);
-      return offered;
+      return typeof offered === "function" ? offered() : offered;
     },
     now,
   );
@@ -372,5 +380,79 @@ describe("a crew conversation at Persistent", () => {
     const body = endpoint.bodies[0] ?? {};
     expect(effortOf(body)).toBe("max");
     expect(updatesOf(body)).toEqual([]);
+  });
+
+  it("records its return to Max when the task stops asking Persistent, keeping the cached start", async () => {
+    // INF-16723 review finding F2: the record names what runs.
+    let asked: PersistentAsk = { until: 5_000 };
+    const endpoint = await codex([answered, answered, answered]);
+    const { runtime, recorded, state } = session(() => asked);
+    const model = astra(endpoint.baseUrl);
+    await ask(runtime, model);
+    asked = undefined;
+    await ask(runtime, model, { on: afterHighTurn() });
+    await ask(runtime, model);
+    expect(recorded).toEqual([{ sent: "persistent", until: 5_000 }, { sent: "max" }]);
+    expect(state.sent).toBe("max");
+    expect(updatesOf(endpoint.bodies[1] ?? {})).toEqual(["disabled", "max"]);
+  });
+
+  it("records Max on a resumed conversation that opened at Persistent once the task stops asking it", async () => {
+    const endpoint = await codex([answered]);
+    const { runtime, recorded } = session(() => undefined, { opens: true });
+    await ask(runtime, astra(endpoint.baseUrl));
+    expect(recorded).toEqual([{ sent: "max" }]);
+  });
+});
+
+describe("every case of which crew request goes at Persistent", () => {
+  // INF-16723 review finding F5, a bounded check over the rule of INF-16713's
+  // plan part persistent-level: a request goes at Persistent only when the
+  // task asks it, the account's list names it now, it is a Max crew request
+  // and not a summary, before the deadline, and not after OpenAI refused it
+  // in the same conversation.
+  it("sends Persistent exactly when every condition holds, over all 64 cases", async () => {
+    const wrong: string[] = [];
+    let cases = 0;
+    for (const chosen of [true, false])
+      for (const offered of [true, false])
+        for (const reasoning of ["max", "high"] as const)
+          for (const summary of [false, true])
+            for (const before of [true, false])
+              for (const refusedEarlier of [false, true]) {
+                cases++;
+                const endpoint = await codex(
+                  refusedEarlier ? [refused, answered, answered] : [answered],
+                );
+                let priming = refusedEarlier;
+                let clock = 1_000;
+                const { runtime, state } = session(
+                  () => (priming || chosen ? { until: 5_000 } : undefined),
+                  { offered: () => priming || offered, now: () => clock },
+                );
+                const model = astra(endpoint.baseUrl);
+                // A refused first request: Codex refuses, the turn runs again at Max.
+                if (refusedEarlier) await ask(runtime, model);
+                priming = false;
+                clock = before ? 1_000 : 6_000;
+                const reply = await ask(runtime, model, {
+                  reasoning,
+                  ...(summary ? { cacheRetention: "none" as const } : {}),
+                });
+                const expected =
+                  chosen && offered && reasoning === "max" && !summary && before && !refusedEarlier;
+                const sent = effortOf(endpoint.bodies.at(-1) ?? {});
+                const want = expected ? "disabled" : reasoning;
+                if (
+                  sent !== want ||
+                  reply.stopReason !== "stop" ||
+                  (expected && state.sent !== "persistent")
+                )
+                  wrong.push(
+                    `chosen ${chosen}, offered ${offered}, ${reasoning}, summary ${summary}, before ${before}, refused ${refusedEarlier}: sent ${sent}`,
+                  );
+              }
+    expect(cases).toBe(64);
+    expect(wrong).toEqual([]);
   });
 });

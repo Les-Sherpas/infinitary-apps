@@ -29,6 +29,7 @@ import { OpenReads } from "../session/openReads";
 import {
   LOCAL_MACHINE_ID,
   type ModelSession,
+  type PersistentAsk,
   recordNameOf,
   type SessionBinding,
   type SessionEvent,
@@ -278,7 +279,9 @@ export class CrewSessions {
     }
     // What an earlier conversation sent says nothing of this one.
     task.persistentSent = undefined;
-    await this.settlePersistent(spec, binding, crewmate.machineId);
+    // A home ask answers at once; awaiting it anyway would let other work run inside the open.
+    const persistentSettled = this.settlePersistent(spec, binding, crewmate.machineId);
+    if (persistentSettled) await persistentSettled;
     // A fenced session's reads stop at its working copy, so skills staged
     // outside it would be offered and then refused.
     const optedIn = this.core.options.personalResourcesEnabled?.() === true;
@@ -433,34 +436,41 @@ export class CrewSessions {
    * conversation that will send its first request at Persistent says so
    * from its open (`SessionSpec.persistent.opens`).
    */
-  private async settlePersistent(
+  private settlePersistent(
     spec: SessionSpec,
     binding: SessionBinding,
     machine: string,
-  ): Promise<void> {
+  ): Promise<void> | undefined {
     const policy = spec.persistent;
-    if (!policy) return;
-    const model = spec.model;
+    if (!policy) return undefined;
+    // i18n-exempt: a stand-in name in a task record note, which is English
+    const model = spec.model ?? { provider: "anthropic-claude", id: "This model" };
+    // i18n-exempt: a reason in a task record note, which is English as every speed reason is
     const instead =
-      binding.backend !== "pi" || model?.provider !== "openai-codex"
+      binding.backend !== "pi" || model.provider !== "openai-codex"
         ? "this model does not offer Persistent"
         : machine !== LOCAL_MACHINE_ID &&
             !this.core.options.machines?.listsChange?.(machine, PERSISTENT_REASONING)
           ? "the computer that runs it must be updated to send Persistent"
           : undefined;
-    const ask = await policy.ask(model ?? { provider: "anthropic-claude", id: "This model" });
-    if (instead) {
-      if (ask)
-        policy.record(model ?? { provider: "anthropic-claude", id: "This model" }, {
-          sent: "max",
-          ...("until" in ask ? { until: ask.until } : {}),
-          reason: instead,
-        });
-      delete spec.persistent;
-      return;
-    }
-    if (ask && "until" in ask && ask.until > this.core.now() && spec.thinking.level === "max")
-      policy.opens = true;
+    const settle = (ask: PersistentAsk): void => {
+      if (instead) {
+        if (ask)
+          policy.record(model, {
+            sent: "max",
+            ...("until" in ask ? { until: ask.until } : {}),
+            reason: instead,
+          });
+        delete spec.persistent;
+        return;
+      }
+      if (ask && "until" in ask && ask.until > this.core.now() && spec.thinking.level === "max")
+        policy.opens = true;
+    };
+    const asked = policy.ask(model);
+    if (asked instanceof Promise) return asked.then(settle);
+    settle(asked);
+    return undefined;
   }
 
   /**

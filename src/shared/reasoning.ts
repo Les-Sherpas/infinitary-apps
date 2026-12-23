@@ -41,16 +41,11 @@ export const persistentSelectionSchema = z.object({
 });
 export type PersistentSelection = z.infer<typeof persistentSelectionSchema>;
 /**
- * What the task asks of Persistent for one request: null for nothing, a
- * reason it runs Max instead, or Persistent until `until` (epoch ms), past
- * which the conversation returns to Max.
+ * What the home's task asks of Persistent for one request: null for
+ * nothing, or Persistent until `until` (epoch ms), past which the
+ * conversation returns to Max.
  */
-export const persistentAskSchema = z
-  .union([
-    z.object({ until: z.number().int().nonnegative() }),
-    z.object({ instead: z.string().max(500) }),
-  ])
-  .nullable();
+export const persistentAskSchema = z.object({ until: z.number().int().nonnegative() }).nullable();
 
 const LEVEL_WORD: Record<Reasoning["level"], () => string> = {
   off: m.settingsReasoningNone,
@@ -75,10 +70,8 @@ const LEVEL_MESSAGE = {
 } as const satisfies Record<Reasoning["level"], string>;
 
 /** A reasoning level's word as a saved fact's blank, worded in the reader's language (docs/i18n.md, "Saved facts"). */
-export function reasoningWordPart(level: Reasoning["level"], persistent?: boolean): SaidPart {
-  return saidPart(
-    persistent && level === "max" ? "settingsReasoningPersistent" : LEVEL_MESSAGE[level],
-  );
+export function reasoningWordPart(level: Reasoning["level"]): SaidPart {
+  return saidPart(LEVEL_MESSAGE[level]);
 }
 
 /** The summary's word for a reasoning level ("Extra high"), in the app's language. */

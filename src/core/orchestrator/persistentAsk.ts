@@ -27,10 +27,11 @@ export function asksPersistent(
 }
 
 /**
- * What one crew request of the task asks, read before it is sent; the
- * computer that sends it checks its account's list (`persistentRuntime`).
- * The time budget starts at the first ask, and that start is kept, so the
- * deadline stays put.
+ * What one crew request of the task asks, read before it is sent and
+ * writing nothing; the computer that sends it checks its account's list
+ * (`persistentRuntime`). The time budget runs from the first request that
+ * went at Persistent (`notePersistent` keeps that start); until one has, it
+ * would start now.
  */
 export function persistentAskFor(
   core: Pick<CrewCore, "options" | "briefs" | "now">,
@@ -38,12 +39,25 @@ export function persistentAskFor(
   model: ModelRef,
 ): PersistentAsk {
   if (!asksPersistent(core, taskId, model)) return undefined;
-  const since = core.options.tasks.placement.persistentSince(taskId, core.now());
+  const since = core.options.tasks.get(taskId)?.shape?.persistent_since ?? core.now();
   return { until: since + PERSISTENT_BUDGET_MS };
 }
 
-/** The task record's line for what a request went at. */
-// i18n-exempt: a task record note, written in English as every speed note is
+/**
+ * The first request that went at Persistent starts the time budget its ask
+ * named; a request at Max starts none (`TaskPlacement.persistentSince` keeps
+ * the first start).
+ */
+export function startPersistentBudget(
+  core: Pick<CrewCore, "options">,
+  taskId: string,
+  selection: PersistentSelection,
+): void {
+  if (selection.sent === "persistent" && selection.until !== undefined)
+    core.options.tasks.placement.persistentSince(taskId, selection.until - PERSISTENT_BUDGET_MS);
+}
+
+/** The task record's line for what a request went at, in English as every speed note is. */
 export function persistentNote(
   model: ModelRef & { name?: string },
   selection: PersistentSelection,
@@ -51,6 +65,10 @@ export function persistentNote(
 ): string {
   const name = model.name ?? model.id;
   if (selection.sent === "persistent")
+    // i18n-exempt: a task record note
     return `${name}: Persistent reasoning${selection.until !== undefined ? ` until ${formatServedLocalTime(selection.until, zone)}` : ""}.`;
-  return `${name}: Persistent requested. Using Max on the same model and account because ${selection.reason ?? "Persistent is not available"}.`;
+  // i18n-exempt: a task record note
+  if (!selection.reason) return `${name}: Persistent stopped. Back to Max reasoning.`;
+  // i18n-exempt: a task record note
+  return `${name}: Persistent requested. Using Max on the same model and account because ${selection.reason}.`;
 }

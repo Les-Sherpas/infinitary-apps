@@ -22,6 +22,8 @@ source:
     "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#persistent-reasoning":
+    "8eced0440628bf26"
   "#decision-models":
     "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
@@ -254,6 +256,19 @@ Codex 和 Grok 模型可以让船员以更高的花费更快地工作。
 
 Grok 的每条回复都会说明处理时用的速度，模型面板会显示过去一天里 Grok 最近一次处理的速度。
 所选速度不可用时，任务会在同一模型和账号上使用 **Standard**，并在活动中说明原因。
+
+## Persistent 推理 {#persistent-reasoning}
+
+部分使用 ChatGPT 登录的 GPT 模型提供 **Persistent**，这是 OpenAI 高于 **最大** 的推理级别，用于长时间的工作，例如 GPT-6.3 Astra。
+在 **模型** 中，打开该模型在某个级别中的推理菜单，选择 **最大** 之后的 **Persistent**，或者让大副为某一个任务使用 Persistent 推理。
+只有你能选择它：大副从不自行选择 Persistent。
+
+使用 Persistent 的任务从第一次 Persistent 回合起最多工作 24 小时，每个回合都会告诉船员截止时间和当前时间。
+过了截止时间，任务以 **最大** 继续。
+快速的谨慎程度会以 **最大** 运行在 **模型** 中选择的 Persistent，而你为任务指定的 Persistent 会保留。
+对话摘要、大副和决策保持它们现在使用的级别。
+当 OpenAI 拒绝 Persistent，或你账号的列表不再提供它时，任务会在同一模型和账号上使用 **最大**，并在活动中说明原因。
+较旧版本的 Infinitary，或尚未更新的另一台电脑，会把这个选择当作 **最大** 运行。
 
 ## 决定模型 {#decision-models}
 
