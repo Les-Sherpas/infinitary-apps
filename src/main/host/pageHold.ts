@@ -3,7 +3,7 @@ import type { ProtocolPage, ProtocolState } from "./pageProtocol";
 
 /**
  * Whether the captain holds the page's browser, so its documents may write
- * the clipboard (`pickerGuard` in pageProtocol.ts, docs/task-browser.md,
+ * the clipboard (`pickerGuard` in pageGuard.ts, docs/task-browser.md,
  * "Copy"), and the hold each session's new documents run, by session ("" for
  * the page's own). Each change runs after the last.
  */

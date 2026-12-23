@@ -5,7 +5,7 @@ import { commandChromiumOptions } from "./browserChromiumTemp";
 import type { GuardHoldCase, GuardHoldReading } from "./browserProvided";
 
 /**
- * The task browser's page guard (`pickerGuard`, src/main/host/pageProtocol.ts)
+ * The task browser's page guard (`pickerGuard`, src/main/host/pageGuard.ts)
  * in a real Chromium page, installed as the host installs it: never held,
  * held, or held and then released as the host does when the captain takes
  * and returns the browser (`holdScript`, src/main/host/pageHold.ts), or held
@@ -28,8 +28,8 @@ export async function pageGuardHolds(
   cases: GuardHoldCase[],
 ): Promise<GuardHoldReading[]> {
   const { pickerGuard } = await context.project.import<
-    typeof import("../../src/main/host/pageProtocol")
-  >(join(context.project.config.root, "src/main/host/pageProtocol.ts"));
+    typeof import("../../src/main/host/pageGuard")
+  >(join(context.project.config.root, "src/main/host/pageGuard.ts"));
   const { holdScript } = await context.project.import<
     typeof import("../../src/main/host/pageHold")
   >(join(context.project.config.root, "src/main/host/pageHold.ts"));
