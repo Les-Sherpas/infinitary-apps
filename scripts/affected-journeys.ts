@@ -32,8 +32,9 @@ import { callsMethod, changedMessages, PRELOAD } from "./window-messages.ts";
  * 5. it, or a helper most journeys do not import, holds a sentence of two or
  *    more words as its own quoted string, one the change adds or removes in
  *    a string of `src/`; or
- * 6. it, or a helper most journeys do not import, names a hook that a
- *    edited region under `src/renderer/` draws, even when the change adds or
+ * 6. it, or a helper most journeys do not import, names a hook that an
+ *    edited region of a screen file draws (`SCREEN_FOLDERS`: `src/renderer/`
+ *    or the app's own panels in `src/panels/`), even when the change adds or
  *    removes none: the region owns what that hook shows. A hub hook, one more
  *    than `JOURNEY_SELECTION_CAP` journeys read, does not select this way; or
  * 7. it, or a helper most journeys do not import, calls a
@@ -612,6 +613,14 @@ export function holdsHook(text: string, hook: string): boolean {
   return new RegExp(`(?<![A-Za-z0-9-])${escaped}(?![A-Za-z0-9-])`).test(text);
 }
 
+/**
+ * The folders whose files draw what a journey reads on screen: the window's
+ * own code, and the app's own panels, which the window mounts in frames
+ * though no journey imports them (docs/ui-plugins.md, "The app's own panels
+ * are ordinary folders"; INF-16956).
+ */
+export const SCREEN_FOLDERS = ["src/renderer/", "src/panels/"] as const;
+
 /** Every `data-*` hook an edited screen region draws, before or after the change. */
 export function ownedHooks(
   changed: readonly string[],
@@ -622,7 +631,8 @@ export function ownedHooks(
   const owned = new Map<string, Set<string>>();
   for (const file of changed) {
     // A unit test beside the screen draws nothing a person sees.
-    if (!file.startsWith("src/renderer/") || /\.(?:test|spec)\.[^/]+$/.test(file)) continue;
+    if (!SCREEN_FOLDERS.some((folder) => file.startsWith(folder)) || /\.(?:test|spec)\.[^/]+$/.test(file))
+      continue;
     const hooks = new Set<string>();
     for (const side of ["before", "after"] as const) {
       const text = (side === "before" ? readBefore?.(file) : read(file)) ?? "";
