@@ -96,6 +96,8 @@ function inspect(all: Record<string, Workflow>) {
             resolve: { outputs: { dry_run: dryRun } },
             request: { outputs: { small } },
             find: { outputs: { alphas: "[204]" } },
+            // The intake shadow's agent jobs fan out over the batches its list job wrote.
+            list: { outputs: { batches: '[{"index":1,"items":"330,350"}]' } },
             build: {
               outputs: {
                 rounds: "[1]",
