@@ -863,6 +863,27 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
+  // docs/testing.md, "The split tasks": the size warning's split of liveValidation.test.ts moved
+  // its check approval cases into liveValidation.approvals.test.ts and the keyboard check both
+  // build on into a test helper, and loses no test a change to the validation code ran in the one
+  // file, the tool words its refusals name included.
+  it("keeps both halves of the live validation test selected for the validation code they run", () => {
+    const readers = [
+      "src/core/tasks/liveValidation.approvals.test.ts",
+      "src/core/tasks/liveValidation.test.ts",
+    ];
+    for (const owner of [
+      "src/core/tasks/liveValidation.ts",
+      "src/shared/liveValidation.ts",
+      "src/core/axi/appToolWords.ts",
+      "tests/helpers/keyboardCloseValidation.ts",
+    ]) {
+      expect(directUnitReach([owner], readers, root)).toEqual(readers);
+      expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(readers));
+    }
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
   // docs/testing.md, "What a task branch requests": the owners the protected Secrets owner keeps
   // behind its own methods select the tests that drive them, which reach them only through that hub.
   it("keeps the protected Secrets owner's readers selected for the owners behind its methods", () => {
