@@ -778,6 +778,15 @@
 "cardComingSoonMove" = "要繼續工作，請在 設定 → 智慧等級 中連接其他訂閱方案。你的 %1$@ 登入會保留，等它回來時再用。";
 "cardComingSoonOpen" = "打開設定";
 "cardComingSoonTitle" = "%1$@ 暫時關閉";
+"cardCompareAfter" = "變更後";
+"cardCompareAfterEnds" = "變更後到此為止";
+"cardCompareBefore" = "變更前";
+"cardCompareBeforeEnds" = "變更前到此為止";
+"cardCompareModes" = "比較方式";
+"cardComparePair" = "變更前與變更後";
+"cardCompareSide" = "並排";
+"cardCompareSlider" = "滑桿";
+"cardCompareValue" = "變更前 %2$@，變更後 %1$@";
 "cardConsentChanges" = "更改";
 "cardConsentChangesDetail" = "這些設定，每次僅在你於面板中點按或按鍵時更改。它從不刪除任何內容。";
 "cardConsentChangesLine" = "在你點按時可更改設定：%1$@";

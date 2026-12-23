@@ -778,6 +778,15 @@
 "cardComingSoonMove" = "اربط اشتراكًا آخر من الإعدادات ← الذكاء لمواصلة العمل. يبقى تسجيل دخولك إلى %1$@ محفوظًا لحين عودته.";
 "cardComingSoonOpen" = "افتح الإعدادات";
 "cardComingSoonTitle" = "%1$@ متوقف مؤقتًا";
+"cardCompareAfter" = "بعد";
+"cardCompareAfterEnds" = "تنتهي صورة بعد هنا";
+"cardCompareBefore" = "قبل";
+"cardCompareBeforeEnds" = "تنتهي صورة قبل هنا";
+"cardCompareModes" = "المقارنة";
+"cardComparePair" = "قبل وبعد";
+"cardCompareSide" = "جنبًا إلى جنب";
+"cardCompareSlider" = "شريط تمرير";
+"cardCompareValue" = "قبل %2$@، بعد %1$@";
 "cardConsentChanges" = "يغيّر";
 "cardConsentChangesDetail" = "هذه الإعدادات، كلٌّ منها فقط عند نقرك أو ضغطك مفتاحًا داخل اللوحة. لا يحذف أي شيء أبدًا.";
 "cardConsentChangesLine" = "يمكنه تغيير إعداد عند نقرك: %1$@";

@@ -712,6 +712,57 @@ function anythingElseRefusal(body: string): string | undefined {
 }
 
 /**
+ * A product fact: the bridge draws a `figure[data-inf-compare]` as one Before
+ * and After picture only when it holds exactly two pictures and no
+ * recording (./frameCompareScript.ts in src/shared/plugins), so a marked
+ * figure of any other count would stay two loose pictures the author meant
+ * as one. Answers the first such figure's picture count, or undefined.
+ */
+function unpairedCompare(body: string): number | undefined {
+  const count = (nodes: DomNode[]): { pictures: number; other: boolean } => {
+    let pictures = 0;
+    let other = false;
+    for (const node of nodes) {
+      if (!ELEMENT_TYPES.has(node.type)) continue;
+      const element = node as DomNode & { attribs?: Record<string, string> };
+      const name = element.name?.toLowerCase() ?? "";
+      if (name === "figcaption") continue;
+      if (name === "img") pictures += 1;
+      if (
+        name === "video" ||
+        hasHook(element.attribs, "demo") ||
+        hasHook(element.attribs, "compare")
+      )
+        other = true;
+      const inner = count(node.children ?? []);
+      pictures += inner.pictures;
+      other ||= inner.other;
+    }
+    return { pictures, other };
+  };
+  const find = (nodes: DomNode[]): number | undefined => {
+    for (const node of nodes) {
+      if (!ELEMENT_TYPES.has(node.type)) continue;
+      const element = node as DomNode & { attribs?: Record<string, string> };
+      if (element.name?.toLowerCase() === "figure" && hasHook(element.attribs, "compare")) {
+        const inside = count(node.children ?? []);
+        if (inside.pictures !== 2 || inside.other) return inside.pictures;
+        continue;
+      }
+      const inner = find(node.children ?? []);
+      if (inner !== undefined) return inner;
+    }
+    return undefined;
+  };
+  return find(parseDocument(body, { decodeEntities: true }).children as unknown as DomNode[]);
+}
+
+export function unpairedCompareRefusal(pictures: number): string {
+  // i18n-exempt: a refusal served to the authoring model alone, which stays English
+  return `a <figure data-inf-compare> holds ${pictures} ${pictures === 1 ? "picture" : "pictures"}, a recording or another marked figure, so the app cannot draw it as one Before and After picture; put exactly two <img> in it, Before first and After second, and nothing else but a <figcaption>, or drop data-inf-compare.`;
+}
+
+/**
  * The shape rules both boundaries share (WI-11). Returns the corrective
  * refusal, or undefined when the card passes.
  */
@@ -767,6 +818,8 @@ export function lintCardShape(card: ShapedCard): string | undefined {
   // A product fact: no figure text under 11 px, in a preview too.
   const figureRefusal = figureTypeRefusal(card.body);
   if (figureRefusal) return figureRefusal;
+  const unpaired = unpairedCompare(card.body);
+  if (unpaired !== undefined) return unpairedCompareRefusal(unpaired);
   // A named control is a question on every card, whatever its shape
   // (INF-8777's approved plan): a preview keeps its own settings out of these
   // rules by leaving them unnamed and staging them with inf.stage, or by

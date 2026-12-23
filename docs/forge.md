@@ -2669,6 +2669,7 @@ Version-1 saved stories keep their rendering; already published descriptions are
 Changed views have Before and After media; new views have only After; an invisible change has no views and an explicit no-picture reason.
 Under Before and after, each changed view pairs its Before pictures with its After pictures, with one caption per view.
 On the card, each view's caption sits above its own boxed table: a changed view's header reads Before and After over its two columns, and each row holds the matching pictures, the first beside the first; no label sits under a picture.
+When a changed view holds only still pictures the host marks its table `data-inf-compare`, and the card's bridge opens each row as one picture split by a line, with its own switch back to the two columns (`docs/card-authoring.md`, "Before and After pictures"); the pull request's table is unmarked.
 A new view carries After evidence only; on the card its own table is headed by the New tag, two pictures to a row for an adjacent view and one otherwise, and in the pull request its heading reads New.
 A recording sits in the card's table as its poster and Play button.
 In the pull request a view containing a recording stacks, because GitHub's and GitLab's native players ignore the requested width and overflow a two-column table.

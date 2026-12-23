@@ -778,6 +778,15 @@
 "cardComingSoonMove" = "Connectez un autre abonnement dans Réglages → Intelligence pour continuer. Votre connexion %1$@ reste enregistrée pour son retour.";
 "cardComingSoonOpen" = "Ouvrir les Réglages";
 "cardComingSoonTitle" = "%1$@ est désactivé pour l’instant";
+"cardCompareAfter" = "Après";
+"cardCompareAfterEnds" = "Après s’arrête ici";
+"cardCompareBefore" = "Avant";
+"cardCompareBeforeEnds" = "Avant s’arrête ici";
+"cardCompareModes" = "Comparer en";
+"cardComparePair" = "Avant et Après";
+"cardCompareSide" = "Côte à côte";
+"cardCompareSlider" = "Curseur";
+"cardCompareValue" = "Avant %2$@, Après %1$@";
 "cardConsentChanges" = "Modifie";
 "cardConsentChangesDetail" = "Ces réglages, chacun seulement quand vous cliquez ou appuyez sur une touche dans le panneau. Il ne supprime jamais rien.";
 "cardConsentChangesLine" = "Peut modifier un réglage quand vous cliquez : %1$@";

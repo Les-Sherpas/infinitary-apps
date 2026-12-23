@@ -37,7 +37,7 @@ source:
   "#sharing-a-card":
     "763d878c61598082"
   "#merge-cards":
-    "ca9b40f4c0f82ef9"
+    "b0572b2fa271eeae"
   "#critique-a-plan":
     "077a735317ee534d"
   "#things-only-you-can-do":
@@ -296,7 +296,9 @@ Wenn eine Änderung bereit ist, bringt ihr Crewmitglied eine Karte zum Zusammenf
 Sie erzählt die Geschichte der Änderung: warum, was sich geändert hat und was geprüft wurde.
 
 **Bilder Vorher und Nachher.**
-Jeder Bildschirm, den die Änderung berührt, zeigt nebeneinander, wie er vorher aussah und wie er nachher aussieht.
+Jeder Bildschirm, den die Änderung berührt, erscheint als ein Bild, das eine Linie teilt: Vorher links, Nachher rechts.
+Bewege den Zeiger darüber oder ziehe mit dem Finger seitlich, und die Linie folgt; mit der Tastatur bewegen die Pfeiltasten sie.
+**Nebeneinander** über einem Bild zeigt Vorher und Nachher dieses Bildschirms stattdessen nebeneinander.
 Ein neuer Bildschirm zeigt nur Nachher.
 Klick auf ein Bild, um es größer zu sehen und um [auf eine Stelle darin zu zeigen](#pointing-at-a-picture).
 In der großen Ansicht gehen die Pfeiltasten oder die Pfeile an ihren Seiten durch alle Bilder der Karte, sodass Vorher und Nachher eines Bildschirms nur eine Taste auseinanderliegen.

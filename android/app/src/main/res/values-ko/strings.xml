@@ -910,6 +910,15 @@
     <string name="cardComingSoonMove">계속 작업하려면 설정 → 지능에서 다른 구독을 연결하세요. %1$s 로그인은 다시 제공될 때를 위해 저장된 채로 남아요.</string>
     <string name="cardComingSoonOpen">설정 열기</string>
     <string name="cardComingSoonTitle">%1$s이(가) 당분간 꺼져 있어요</string>
+    <string name="cardCompareAfter">이후</string>
+    <string name="cardCompareAfterEnds">이후 이미지는 여기까지</string>
+    <string name="cardCompareBefore">이전</string>
+    <string name="cardCompareBeforeEnds">이전 이미지는 여기까지</string>
+    <string name="cardCompareModes">비교 방식</string>
+    <string name="cardComparePair">이전과 이후</string>
+    <string name="cardCompareSide">나란히</string>
+    <string name="cardCompareSlider">슬라이더</string>
+    <string name="cardCompareValue">이전 %2$s, 이후 %1$s</string>
     <string name="cardConsentChanges">변경</string>
     <string name="cardConsentChangesDetail">이 설정들은 패널 안에서 클릭하거나 키를 누를 때만 바꿔요. 아무것도 삭제하지 않아요.</string>
     <string name="cardConsentChangesLine">클릭할 때 설정을 바꿀 수 있어요: %1$s</string>

@@ -910,6 +910,15 @@
     <string name="cardComingSoonMove">要继续工作，请在 设置 → 智能 中连接其他订阅。你的 %1$s 登录会保留，等它回来时再用。</string>
     <string name="cardComingSoonOpen">打开设置</string>
     <string name="cardComingSoonTitle">%1$s 暂时关闭</string>
+    <string name="cardCompareAfter">之后</string>
+    <string name="cardCompareAfterEnds">之后到此为止</string>
+    <string name="cardCompareBefore">之前</string>
+    <string name="cardCompareBeforeEnds">之前到此为止</string>
+    <string name="cardCompareModes">比较方式</string>
+    <string name="cardComparePair">之前与之后</string>
+    <string name="cardCompareSide">并排</string>
+    <string name="cardCompareSlider">滑块</string>
+    <string name="cardCompareValue">之前 %2$s，之后 %1$s</string>
     <string name="cardConsentChanges">更改</string>
     <string name="cardConsentChangesDetail">这些设置，每次仅在你于面板中点击或按键时更改。它从不删除任何内容。</string>
     <string name="cardConsentChangesLine">在你点击时可更改设置：%1$s</string>

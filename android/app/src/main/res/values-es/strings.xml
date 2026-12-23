@@ -996,6 +996,15 @@
     <string name="cardComingSoonMove">Conecta otra suscripción en Configuración → Inteligencia para seguir trabajando. Tu inicio de sesión de %1$s queda guardado para cuando vuelva.</string>
     <string name="cardComingSoonOpen">Abrir Configuración</string>
     <string name="cardComingSoonTitle">%1$s está desactivado por ahora</string>
+    <string name="cardCompareAfter">Después</string>
+    <string name="cardCompareAfterEnds">Aquí termina Después</string>
+    <string name="cardCompareBefore">Antes</string>
+    <string name="cardCompareBeforeEnds">Aquí termina Antes</string>
+    <string name="cardCompareModes">Comparar como</string>
+    <string name="cardComparePair">Antes y Después</string>
+    <string name="cardCompareSide">Lado a lado</string>
+    <string name="cardCompareSlider">Deslizador</string>
+    <string name="cardCompareValue">Antes %2$s, Después %1$s</string>
     <string name="cardConsentChanges">Cambia</string>
     <string name="cardConsentChangesDetail">Estos ajustes, cada uno solo cuando haces clic o pulsas una tecla en el panel. Nunca borra nada.</string>
     <string name="cardConsentChangesLine">Puede cambiar un ajuste cuando haces clic: %1$s</string>

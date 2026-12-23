@@ -953,6 +953,15 @@
     <string name="cardComingSoonMove">Verbinde unter Einstellungen → Intelligenz ein anderes Abo, um weiterzuarbeiten. Deine %1$s-Anmeldung bleibt gespeichert, bis es zurückkommt.</string>
     <string name="cardComingSoonOpen">Einstellungen öffnen</string>
     <string name="cardComingSoonTitle">%1$s ist vorerst aus</string>
+    <string name="cardCompareAfter">Nachher</string>
+    <string name="cardCompareAfterEnds">Hier endet Nachher</string>
+    <string name="cardCompareBefore">Vorher</string>
+    <string name="cardCompareBeforeEnds">Hier endet Vorher</string>
+    <string name="cardCompareModes">Vergleichen als</string>
+    <string name="cardComparePair">Vorher und Nachher</string>
+    <string name="cardCompareSide">Nebeneinander</string>
+    <string name="cardCompareSlider">Schieberegler</string>
+    <string name="cardCompareValue">Vorher %2$s, Nachher %1$s</string>
     <string name="cardConsentChanges">Ändert</string>
     <string name="cardConsentChangesDetail">Diese Einstellungen, jede nur, wenn du im Panel klickst oder eine Taste drückst. Es löscht nie etwas.</string>
     <string name="cardConsentChangesLine">Kann eine Einstellung auf deinen Klick ändern: %1$s</string>

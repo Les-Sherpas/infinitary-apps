@@ -778,6 +778,15 @@
 "cardComingSoonMove" = "Verbinde unter Einstellungen → Intelligenz ein anderes Abo, um weiterzuarbeiten. Deine %1$@-Anmeldung bleibt gespeichert, bis es zurückkommt.";
 "cardComingSoonOpen" = "Einstellungen öffnen";
 "cardComingSoonTitle" = "%1$@ ist vorerst aus";
+"cardCompareAfter" = "Nachher";
+"cardCompareAfterEnds" = "Hier endet Nachher";
+"cardCompareBefore" = "Vorher";
+"cardCompareBeforeEnds" = "Hier endet Vorher";
+"cardCompareModes" = "Vergleichen als";
+"cardComparePair" = "Vorher und Nachher";
+"cardCompareSide" = "Nebeneinander";
+"cardCompareSlider" = "Schieberegler";
+"cardCompareValue" = "Vorher %2$@, Nachher %1$@";
 "cardConsentChanges" = "Ändert";
 "cardConsentChangesDetail" = "Diese Einstellungen, jede nur, wenn du im Panel klickst oder eine Taste drückst. Es löscht nie etwas.";
 "cardConsentChangesLine" = "Kann eine Einstellung auf deinen Klick ändern: %1$@";

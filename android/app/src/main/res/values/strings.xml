@@ -953,6 +953,15 @@
     <string name="cardComingSoonMove">Connect another subscription in Settings → Intelligence to keep working. Your %1$s sign-in stays saved for when it comes back.</string>
     <string name="cardComingSoonOpen">Open settings</string>
     <string name="cardComingSoonTitle">%1$s is off for now</string>
+    <string name="cardCompareAfter">After</string>
+    <string name="cardCompareAfterEnds">After ends here</string>
+    <string name="cardCompareBefore">Before</string>
+    <string name="cardCompareBeforeEnds">Before ends here</string>
+    <string name="cardCompareModes">Compare as</string>
+    <string name="cardComparePair">Before and After</string>
+    <string name="cardCompareSide">Side by side</string>
+    <string name="cardCompareSlider">Slider</string>
+    <string name="cardCompareValue">Before %2$s, After %1$s</string>
     <string name="cardConsentChanges">Changes</string>
     <string name="cardConsentChangesDetail">These settings, each only when you click or press a key in the panel. It never deletes anything.</string>
     <string name="cardConsentChangesLine">Can change a setting when you click: %1$s</string>

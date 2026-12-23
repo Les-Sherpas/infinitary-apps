@@ -910,6 +910,15 @@
     <string name="cardComingSoonMove">作業を続けるには、設定 → インテリジェンス で別のサブスクリプションを接続してください。%1$s のサインインは再開に備えて保存されたままです。</string>
     <string name="cardComingSoonOpen">設定を開く</string>
     <string name="cardComingSoonTitle">%1$s は一時的にオフです</string>
+    <string name="cardCompareAfter">変更後</string>
+    <string name="cardCompareAfterEnds">変更後はここまで</string>
+    <string name="cardCompareBefore">変更前</string>
+    <string name="cardCompareBeforeEnds">変更前はここまで</string>
+    <string name="cardCompareModes">比較方法</string>
+    <string name="cardComparePair">変更前と変更後</string>
+    <string name="cardCompareSide">並べて表示</string>
+    <string name="cardCompareSlider">スライダー</string>
+    <string name="cardCompareValue">変更前 %2$s、変更後 %1$s</string>
     <string name="cardConsentChanges">変更</string>
     <string name="cardConsentChangesDetail">これらの設定は、パネル内でクリックかキーを押したときだけ変更します。何かを削除することはありません。</string>
     <string name="cardConsentChangesLine">クリックしたときに設定を変更できます: %1$s</string>

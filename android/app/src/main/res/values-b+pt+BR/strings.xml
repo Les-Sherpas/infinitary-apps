@@ -996,6 +996,15 @@
     <string name="cardComingSoonMove">Conecte outra assinatura em Ajustes → Inteligência para continuar trabalhando. Seu login do %1$s fica salvo para quando ele voltar.</string>
     <string name="cardComingSoonOpen">Abrir Ajustes</string>
     <string name="cardComingSoonTitle">%1$s está desativado por enquanto</string>
+    <string name="cardCompareAfter">Depois</string>
+    <string name="cardCompareAfterEnds">Depois termina aqui</string>
+    <string name="cardCompareBefore">Antes</string>
+    <string name="cardCompareBeforeEnds">Antes termina aqui</string>
+    <string name="cardCompareModes">Comparar como</string>
+    <string name="cardComparePair">Antes e Depois</string>
+    <string name="cardCompareSide">Lado a lado</string>
+    <string name="cardCompareSlider">Controle deslizante</string>
+    <string name="cardCompareValue">Antes %2$s, Depois %1$s</string>
     <string name="cardConsentChanges">Altera</string>
     <string name="cardConsentChangesDetail">Estas configurações, cada uma só quando você clica ou pressiona uma tecla no painel. Ele nunca apaga nada.</string>
     <string name="cardConsentChangesLine">Pode alterar uma configuração quando você clica: %1$s</string>

@@ -778,6 +778,15 @@
 "cardComingSoonMove" = "Conecte outra assinatura em Ajustes → Inteligência para continuar trabalhando. Seu login do %1$@ fica salvo para quando ele voltar.";
 "cardComingSoonOpen" = "Abrir Ajustes";
 "cardComingSoonTitle" = "%1$@ está desativado por enquanto";
+"cardCompareAfter" = "Depois";
+"cardCompareAfterEnds" = "Depois termina aqui";
+"cardCompareBefore" = "Antes";
+"cardCompareBeforeEnds" = "Antes termina aqui";
+"cardCompareModes" = "Comparar como";
+"cardComparePair" = "Antes e Depois";
+"cardCompareSide" = "Lado a lado";
+"cardCompareSlider" = "Controle deslizante";
+"cardCompareValue" = "Antes %2$@, Depois %1$@";
 "cardConsentChanges" = "Altera";
 "cardConsentChangesDetail" = "Estas configurações, cada uma só quando você clica ou pressiona uma tecla no painel. Ele nunca apaga nada.";
 "cardConsentChangesLine" = "Pode alterar uma configuração quando você clica: %1$@";

@@ -37,7 +37,7 @@ source:
   "#sharing-a-card":
     "763d878c61598082"
   "#merge-cards":
-    "ca9b40f4c0f82ef9"
+    "b0572b2fa271eeae"
   "#critique-a-plan":
     "077a735317ee534d"
   "#things-only-you-can-do":
@@ -296,7 +296,9 @@ Quand un changement est prêt, son équipier apporte une carte de fusion.
 Elle raconte le récit du changement : pourquoi, ce qui a changé et ce qui a été vérifié.
 
 **Images Avant et Après.**
-Chaque écran que touche le changement montre son aspect avant et son aspect après, côte à côte.
+Chaque écran que touche le changement s’affiche en une seule image partagée par une ligne, Avant à gauche et Après à droite.
+Déplace le pointeur dessus, ou fais-la glisser de côté avec un doigt, et la ligne suit ; au clavier, les flèches la déplacent.
+**Côte à côte**, au-dessus d’une image, montre plutôt l’Avant et l’Après de cet écran l’un à côté de l’autre.
 Un nouvel écran ne montre que Après.
 Cliquez sur une image pour l’agrandir, et pour [désigner un endroit dessus](#pointing-at-a-picture).
 Dans la grande vue, les touches fléchées ou les flèches sur ses côtés parcourent toutes les images de la carte : l’Avant et l’Après d’un écran ne sont qu’à une touche l’un de l’autre.

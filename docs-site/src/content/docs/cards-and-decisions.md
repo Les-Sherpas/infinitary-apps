@@ -251,7 +251,9 @@ When a change is ready, its crewmate brings a merge card.
 It tells the change's story: why, what changed, and what was checked.
 
 **Before and After pictures.**
-Each screen the change touches shows how it looked before and how it looks after, side by side.
+Each screen the change touches shows as one picture split by a line, Before on the left and After on the right.
+Move the pointer across it, or drag it sideways with a finger, and the line follows; on the keyboard, the arrow keys move it.
+**Side by side** above a picture shows that screen's Before and After next to each other instead.
 A new screen shows only After.
 Click a picture to see it larger, and to [point at a place on it](#pointing-at-a-picture).
 In the larger view, the arrow keys or the arrows at its sides go through every picture on the card, so a screen's Before and After are one key apart.

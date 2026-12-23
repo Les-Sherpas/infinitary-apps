@@ -820,6 +820,15 @@ cardComingSoonBody	provider
 cardComingSoonMove	provider	
 cardComingSoonOpen		
 cardComingSoonTitle	provider	
+cardCompareAfter		
+cardCompareAfterEnds		
+cardCompareBefore		
+cardCompareBeforeEnds		
+cardCompareModes		
+cardComparePair		
+cardCompareSide		
+cardCompareSlider		
+cardCompareValue	after,before	
 cardConsentChanges		
 cardConsentChangesDetail		
 cardConsentChangesLine	setting	

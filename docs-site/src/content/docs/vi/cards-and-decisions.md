@@ -37,7 +37,7 @@ source:
   "#sharing-a-card":
     "763d878c61598082"
   "#merge-cards":
-    "ca9b40f4c0f82ef9"
+    "b0572b2fa271eeae"
   "#critique-a-plan":
     "077a735317ee534d"
   "#things-only-you-can-do":
@@ -296,7 +296,9 @@ Khi một thay đổi đã sẵn sàng, thủy thủ của nó mang đến một
 Thẻ kể bản mô tả của thay đổi: vì sao, điều gì đã thay đổi, và điều gì đã được kiểm tra.
 
 **Ảnh Trước và Sau.**
-Mỗi màn hình mà thay đổi chạm tới cho thấy nó trông như thế nào trước đây và bây giờ, đặt cạnh nhau.
+Mỗi màn hình mà thay đổi chạm tới hiện thành một ảnh được chia bởi một đường, Trước ở bên trái và Sau ở bên phải.
+Di con trỏ trên ảnh, hoặc kéo ngang bằng ngón tay, và đường chia sẽ đi theo; trên bàn phím, các phím mũi tên di chuyển nó.
+**Cạnh nhau** phía trên ảnh cho thấy Trước và Sau của màn hình đó đặt cạnh nhau.
 Một màn hình mới chỉ có Sau.
 Nhấp vào một bức ảnh để xem lớn hơn, và để [chỉ vào một chỗ trên ảnh](#pointing-at-a-picture).
 Trong chế độ xem lớn, các phím mũi tên hoặc các mũi tên ở hai bên sẽ đi qua mọi ảnh trên thẻ, nên ảnh Trước và Sau của một màn hình chỉ cách nhau một phím.

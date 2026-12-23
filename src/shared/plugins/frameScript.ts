@@ -13,6 +13,7 @@ import {
 import { TASK_KEY_IN_TEXT } from "../taskKeys";
 import { FRAME_BRIDGE_VERSION, FRAME_LOG_NAME_MAX } from "./bridge";
 import { FRAME_ANNOTATION_SCRIPT } from "./frameAnnotationScript";
+import { FRAME_COMPARE_SCRIPT } from "./frameCompareScript";
 import { FRAME_COPY_SCRIPT } from "./frameCopyScript";
 import { FRAME_EXPAND_SCRIPT } from "./frameExpandScript";
 import { FRAME_FIND_SCRIPT } from "./frameFindScript";
@@ -143,7 +144,9 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  *
  * The bridge's own drawing of a card body's pictures - a picture's Tab
  * stop, a demo's Play button, a diagram as a picture - is
- * `FRAME_PICTURE_SCRIPT` (./framePictureScript.ts).
+ * `FRAME_PICTURE_SCRIPT` (./framePictureScript.ts), and a Before and After
+ * pair drawn as one picture split by a line is `FRAME_COMPARE_SCRIPT`
+ * (./frameCompareScript.ts).
  *
  * A card body's TASK KEYS and KNOWLEDGE REFERENCES are the bridge's to link
  * once the host names them (`tasks`, `entries`): `FRAME_LINK_SCRIPT`
@@ -764,7 +767,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       `window.${spelling}Action = function (id) { fm.action(id).catch(function () {}); };`,
   ).join(" ")}
 ${FRAME_PICTURE_SCRIPT}
-${FRAME_PRESS_SCRIPT}
+${FRAME_COMPARE_SCRIPT}${FRAME_PRESS_SCRIPT}
 ${FRAME_COPY_SCRIPT}  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: null };
   function selectionEnds(selection) {
     return [selection.anchorNode, selection.anchorOffset, selection.focusNode, selection.focusOffset];
@@ -1025,4 +1028,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-V536o/KpSml1Ax1hg1Eh3UsV+Y06WM+Jdbh1pGNQtp8=";
+export const FRAME_BRIDGE_SHA256 = "sha256-EgZY8x65Lx+EyeeHi1fgYFr6GsCkPVmBGhdj2pbZ8EY=";

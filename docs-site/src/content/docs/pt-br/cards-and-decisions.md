@@ -37,7 +37,7 @@ source:
   "#sharing-a-card":
     "763d878c61598082"
   "#merge-cards":
-    "ca9b40f4c0f82ef9"
+    "b0572b2fa271eeae"
   "#critique-a-plan":
     "077a735317ee534d"
   "#things-only-you-can-do":
@@ -296,7 +296,9 @@ Quando uma mudança está pronta, o tripulante dela traz um cartão de mesclagem
 Ele conta a história da mudança: por quê, o que mudou e o que foi verificado.
 
 **Imagens de Antes e Depois.**
-Cada tela que a mudança toca mostra como era antes e como fica depois, lado a lado.
+Cada tela que a mudança toca aparece como uma só imagem dividida por uma linha, Antes à esquerda e Depois à direita.
+Mova o ponteiro sobre ela, ou arraste-a para o lado com um dedo, e a linha acompanha; no teclado, as setas a movem.
+**Lado a lado**, acima de uma imagem, mostra o Antes e o Depois dessa tela um ao lado do outro.
 Uma tela nova mostra só o Depois.
 Clique em uma imagem para vê-la maior e para [apontar para um lugar nela](#pointing-at-a-picture).
 Na visualização maior, as teclas de seta ou as setas nas laterais passam por todas as imagens do cartão, então o Antes e o Depois de uma tela ficam a uma tecla de distância.

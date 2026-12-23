@@ -1039,6 +1039,15 @@
     <string name="cardComingSoonMove">Aby pracować dalej, połącz inną subskrypcję w sekcji Ustawienia → Inteligencja. Twoje logowanie %1$s pozostaje zapisane do czasu, gdy dostawca wróci.</string>
     <string name="cardComingSoonOpen">Otwórz ustawienia</string>
     <string name="cardComingSoonTitle">Dostawca %1$s jest na razie wyłączony</string>
+    <string name="cardCompareAfter">Po</string>
+    <string name="cardCompareAfterEnds">Tu kończy się Po</string>
+    <string name="cardCompareBefore">Przed</string>
+    <string name="cardCompareBeforeEnds">Tu kończy się Przed</string>
+    <string name="cardCompareModes">Porównaj jako</string>
+    <string name="cardComparePair">Przed i Po</string>
+    <string name="cardCompareSide">Obok siebie</string>
+    <string name="cardCompareSlider">Suwak</string>
+    <string name="cardCompareValue">Przed %2$s, Po %1$s</string>
     <string name="cardConsentChanges">Zmienia</string>
     <string name="cardConsentChangesDetail">Te ustawienia, każde tylko wtedy, gdy klikniesz lub naciśniesz klawisz w panelu. Nigdy niczego nie usuwa.</string>
     <string name="cardConsentChangesLine">Może zmienić ustawienie, gdy klikniesz: %1$s</string>

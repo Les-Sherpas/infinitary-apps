@@ -910,6 +910,15 @@
     <string name="cardComingSoonMove">要繼續工作，請在 設定 → 智慧等級 中連接其他訂閱方案。你的 %1$s 登入會保留，等它回來時再用。</string>
     <string name="cardComingSoonOpen">打開設定</string>
     <string name="cardComingSoonTitle">%1$s 暫時關閉</string>
+    <string name="cardCompareAfter">變更後</string>
+    <string name="cardCompareAfterEnds">變更後到此為止</string>
+    <string name="cardCompareBefore">變更前</string>
+    <string name="cardCompareBeforeEnds">變更前到此為止</string>
+    <string name="cardCompareModes">比較方式</string>
+    <string name="cardComparePair">變更前與變更後</string>
+    <string name="cardCompareSide">並排</string>
+    <string name="cardCompareSlider">滑桿</string>
+    <string name="cardCompareValue">變更前 %2$s，變更後 %1$s</string>
     <string name="cardConsentChanges">更改</string>
     <string name="cardConsentChangesDetail">這些設定，每次僅在你於面板中點按或按鍵時更改。它從不刪除任何內容。</string>
     <string name="cardConsentChangesLine">在你點按時可更改設定：%1$s</string>

@@ -1125,6 +1125,15 @@
     <string name="cardComingSoonMove">اربط اشتراكًا آخر من الإعدادات ← الذكاء لمواصلة العمل. يبقى تسجيل دخولك إلى %1$s محفوظًا لحين عودته.</string>
     <string name="cardComingSoonOpen">افتح الإعدادات</string>
     <string name="cardComingSoonTitle">%1$s متوقف مؤقتًا</string>
+    <string name="cardCompareAfter">بعد</string>
+    <string name="cardCompareAfterEnds">تنتهي صورة بعد هنا</string>
+    <string name="cardCompareBefore">قبل</string>
+    <string name="cardCompareBeforeEnds">تنتهي صورة قبل هنا</string>
+    <string name="cardCompareModes">المقارنة</string>
+    <string name="cardComparePair">قبل وبعد</string>
+    <string name="cardCompareSide">جنبًا إلى جنب</string>
+    <string name="cardCompareSlider">شريط تمرير</string>
+    <string name="cardCompareValue">قبل %2$s، بعد %1$s</string>
     <string name="cardConsentChanges">يغيّر</string>
     <string name="cardConsentChangesDetail">هذه الإعدادات، كلٌّ منها فقط عند نقرك أو ضغطك مفتاحًا داخل اللوحة. لا يحذف أي شيء أبدًا.</string>
     <string name="cardConsentChangesLine">يمكنه تغيير إعداد عند نقرك: %1$s</string>

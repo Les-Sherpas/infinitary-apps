@@ -1039,6 +1039,15 @@
     <string name="cardComingSoonMove">Chcete-li pracovat dál, připojte v Nastavení → Inteligence jiné předplatné. Vaše přihlášení ke službě %1$s zůstane uložené pro dobu, kdy se služba vrátí.</string>
     <string name="cardComingSoonOpen">Otevřít Nastavení</string>
     <string name="cardComingSoonTitle">Služba %1$s je zatím vypnutá</string>
+    <string name="cardCompareAfter">Potom</string>
+    <string name="cardCompareAfterEnds">Zde končí Potom</string>
+    <string name="cardCompareBefore">Předtím</string>
+    <string name="cardCompareBeforeEnds">Zde končí Předtím</string>
+    <string name="cardCompareModes">Porovnat jako</string>
+    <string name="cardComparePair">Předtím a Potom</string>
+    <string name="cardCompareSide">Vedle sebe</string>
+    <string name="cardCompareSlider">Posuvník</string>
+    <string name="cardCompareValue">Předtím %2$s, Potom %1$s</string>
     <string name="cardConsentChanges">Mění</string>
     <string name="cardConsentChangesDetail">Tato nastavení, každé jen po vašem kliknutí nebo stisku klávesy v panelu. Nikdy nic nemaže.</string>
     <string name="cardConsentChangesLine">Po kliknutí může změnit nastavení: %1$s</string>

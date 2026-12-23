@@ -265,6 +265,65 @@ const clickInFrame: BrowserCommand<
 };
 
 /**
+ * Where each point, given as shares of the box of the element `selector`
+ * finds in the frame whose element carries `title`, sits on the test's page;
+ * a share outside 0 to 1 lies beside the element.
+ */
+async function pointsOnPage(
+  page: Page,
+  title: string,
+  selector: string,
+  points: { x: number; y: number }[],
+) {
+  const target = (await frameOf(page, { title })).locator(selector).first();
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  if (!box) throw new Error(`${selector} in ${title} is not drawn`);
+  return points.map((at) => ({ x: box.x + box.width * at.x, y: box.y + box.height * at.y }));
+}
+
+/**
+ * The browser's own mouse moved through `points` over the element `selector`
+ * in a card body, one move per point, pressed from the first point to the
+ * last when `pressed`, as a person's hover or drag over a Before and After
+ * pair is (INF-16998).
+ */
+const mousePathInFrame: BrowserCommand<
+  [title: string, selector: string, points: { x: number; y: number }[], pressed?: boolean]
+> = async ({ page }, title, selector, points, pressed) => {
+  const path = await pointsOnPage(page, title, selector, points);
+  for (const [index, point] of path.entries()) {
+    await page.mouse.move(point.x, point.y);
+    if (pressed && index === 0) await page.mouse.down();
+  }
+  if (pressed) await page.mouse.up();
+};
+
+/**
+ * A finger put down at the first of `points` over the element `selector` in a
+ * card body, moved through the rest and lifted, through the browser's own
+ * touch input (the DevTools protocol's touch events, which a page cannot
+ * make), as a phone's drag across a Before and After pair is (INF-16998).
+ */
+const touchPathInFrame: BrowserCommand<
+  [title: string, selector: string, points: { x: number; y: number }[]]
+> = async ({ page }, title, selector, points) => {
+  const path = await pointsOnPage(page, title, selector, points);
+  const session = await page.context().newCDPSession(page);
+  try {
+    for (const [index, point] of path.entries()) {
+      await session.send("Input.dispatchTouchEvent", {
+        type: index === 0 ? "touchStart" : "touchMove",
+        touchPoints: [{ x: point.x, y: point.y }],
+      });
+    }
+    await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  } finally {
+    await session.detach();
+  }
+};
+
+/**
  * The browser's own mouse pressed on the middle of the element `selector`
  * finds in the test's own page, and held there until `releaseMouse`, so
  * whatever the page draws between a press and its release can be read.
@@ -433,6 +492,8 @@ export const browserCommands = {
   clickWordsInFrame,
   wordGesturesInFrame,
   clickInFrame,
+  mousePathInFrame,
+  touchPathInFrame,
   pressMouseOn,
   releaseMouse,
   clearCookies,

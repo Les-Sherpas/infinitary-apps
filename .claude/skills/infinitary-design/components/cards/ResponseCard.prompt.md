@@ -129,6 +129,13 @@ A picture never reaches past the body's width; one that would stand taller than 
 Several in a `figure.inf-pictures` are a group, lead and strip: the first leads, the rest are 88 x 60 thumbnails cropped to their top, five shown and a mono `+N` tile for the rest, the `figcaption` under them; the frame stylesheet draws all of it, so a group of the body's own `data:` pictures looks the same.
 A click on any picture, or on a group's `+N` tile, opens the picture viewer over the window, paging every picture of the card (`PictureViewer.prompt.md`).
 
+**A Before and After pair.**
+A changed view's two still pictures, or a `figure[data-inf-compare]` of two, draw as one picture split by a line, Before on the left and After on the right (`docs/card-authoring.md`, "Before and After pictures").
+The line is a 2 px `--accent` rule with a 28 px round grip on `--bg-2`, ringed in `--accent` with two small chevrons; it follows a hover with no press, gliding to the pointer over `--dur-fast` as it arrives, and stays where the pointer leaves.
+The stage takes the `ew-resize` cursor and draws both pictures at one scale from its top-left corner, at most 480 px tall; where one is shorter, a `--line-1` hatch on `--bg-1` fills its side and `--font-mono` / `--text-xs` / `--fg-3` words say where it ends.
+Above it a header row holds Before at the start, After at the end and, in the middle, a pill switch of two `--text-xs` buttons, Slider and Side by side, on `--bg-0` with a `--line-1` border: the chosen one `--accent` on `--accent-dim` with an `--accent` border, the other `--fg-3`.
+Side by side draws the two pictures in two columns split by a `--line-1` rule, with the switch where it was.
+
 **A demo.**
 A `figure[data-inf-demo]` is a recording of the app being used, where the motion is the point: a body shows only its poster, a still from the recording, sized like any picture, with its `figcaption` under it.
 Between the two the frame draws one Play button: `Play · 12 s` with a small play triangle before it, in the body's own button look (`--text-sm` in `--fg-1`, a `--line-2` border, `--radius-m`) on `--bg-2`, `--space-2` under the poster, at its content's width, with the body's focus ring.

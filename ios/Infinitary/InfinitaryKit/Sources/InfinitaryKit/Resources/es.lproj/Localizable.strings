@@ -778,6 +778,15 @@
 "cardComingSoonMove" = "Conecta otra suscripción en Configuración → Inteligencia para seguir trabajando. Tu inicio de sesión de %1$@ queda guardado para cuando vuelva.";
 "cardComingSoonOpen" = "Abrir Configuración";
 "cardComingSoonTitle" = "%1$@ está desactivado por ahora";
+"cardCompareAfter" = "Después";
+"cardCompareAfterEnds" = "Aquí termina Después";
+"cardCompareBefore" = "Antes";
+"cardCompareBeforeEnds" = "Aquí termina Antes";
+"cardCompareModes" = "Comparar como";
+"cardComparePair" = "Antes y Después";
+"cardCompareSide" = "Lado a lado";
+"cardCompareSlider" = "Deslizador";
+"cardCompareValue" = "Antes %2$@, Después %1$@";
 "cardConsentChanges" = "Cambia";
 "cardConsentChangesDetail" = "Estos ajustes, cada uno solo cuando haces clic o pulsas una tecla en el panel. Nunca borra nada.";
 "cardConsentChangesLine" = "Puede cambiar un ajuste cuando haces clic: %1$@";

@@ -21,6 +21,7 @@ import {
   UNMARKED_SKIP_WORDS,
   unknownRelatedRefusal,
   unmarkedSkippableQuestions,
+  unpairedCompareRefusal,
   untaggedNewMarkRefusal,
   WRITE_IN_GAP_WORDS,
   writeInGaps,
@@ -242,6 +243,28 @@ describe("lintCardShape (both boundaries)", () => {
     expect(
       lintCardShape(note({ body: '<p>Shipped.</p><textarea name="anything_else"></textarea>' })),
     ).toBeUndefined();
+  });
+
+  // INF-16998's approved plan: a crewmate may mark a Before and After pair for the slider, and the
+  // check refuses a marked figure the app cannot draw as one pair.
+  it("passes a marked Before and After pair and refuses a marked figure that is not one", () => {
+    const pair =
+      '<p>The reply line.</p><figure data-inf-compare><img src="shots/before.png" alt="Before"><img src="shots/after.png" alt="After"><figcaption>The reply line</figcaption></figure>';
+    expect(lintCardShape(note({ body: pair }))).toBeUndefined();
+    for (const [body, pictures] of [
+      ['<figure data-inf-compare><img src="shots/after.png" alt="After"></figure>', 1],
+      [
+        '<figure data-inf-compare><img src="a.png" alt="A"><img src="b.png" alt="B"><img src="c.png" alt="C"></figure>',
+        3,
+      ],
+      [
+        '<figure data-inf-compare><img src="a.png" alt="A"><figure data-inf-demo="clip.mp4"><img src="b.png" alt="B"></figure></figure>',
+        2,
+      ],
+    ] as const) {
+      expect(lintCardShape(note({ body })), body).toBe(unpairedCompareRefusal(pictures));
+    }
+    expect(unpairedCompareRefusal(3)).toMatch(/holds 3 pictures.*exactly two <img>/);
   });
 
   it("refuses an agent's own password field and points to the ask to keep a secret (INF-4239)", () => {

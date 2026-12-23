@@ -778,6 +778,15 @@
 "cardComingSoonMove" = "Hãy kết nối gói đăng ký khác trong Cài đặt → Trí tuệ để tiếp tục làm việc. Đăng nhập %1$@ của bạn vẫn được lưu cho đến khi %1$@ trở lại.";
 "cardComingSoonOpen" = "Mở Cài đặt";
 "cardComingSoonTitle" = "%1$@ đang tạm tắt";
+"cardCompareAfter" = "Sau";
+"cardCompareAfterEnds" = "Ảnh Sau kết thúc ở đây";
+"cardCompareBefore" = "Trước";
+"cardCompareBeforeEnds" = "Ảnh Trước kết thúc ở đây";
+"cardCompareModes" = "So sánh dạng";
+"cardComparePair" = "Trước và Sau";
+"cardCompareSide" = "Cạnh nhau";
+"cardCompareSlider" = "Thanh trượt";
+"cardCompareValue" = "Trước %2$@, Sau %1$@";
 "cardConsentChanges" = "Thay đổi";
 "cardConsentChangesDetail" = "Các cài đặt này, chỉ khi bạn nhấn chuột hoặc nhấn phím trong bảng. Bảng không bao giờ xóa bất cứ thứ gì.";
 "cardConsentChangesLine" = "Có thể thay đổi một cài đặt khi bạn nhấn: %1$@";

@@ -854,9 +854,10 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-16227's approved plan (part card-rules-rewrite) merges the lead, later-turn and decision-or-note rules into one:
   // orient a captain who has forgotten the work, answer, and end with what happens next; the crew's next step is a fact on the card.
   // Its budget trim says the body and time rules in fewer words; it keeps INF-16337's copy block for a step or a reply.
+  // INF-16998's approved plan tells a crewmate to mark a view's Before and After as one pair for the slider.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "3c0615f144264b798b54adc31b39614c69cc652e052bd6931e83465dff4ac04f",
+    "28b6d0e2cd554e10fa55bba3833f609811333acc3cc3bc81fd892e984a9ca7fd",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.

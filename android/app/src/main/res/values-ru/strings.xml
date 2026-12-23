@@ -1039,6 +1039,15 @@
     <string name="cardComingSoonMove">Чтобы продолжить работу, подключите другую подписку в разделе Настройки → Интеллект. Ваш вход в %1$s сохранится до его возвращения.</string>
     <string name="cardComingSoonOpen">Открыть настройки</string>
     <string name="cardComingSoonTitle">%1$s пока отключён</string>
+    <string name="cardCompareAfter">После</string>
+    <string name="cardCompareAfterEnds">Здесь заканчивается «После»</string>
+    <string name="cardCompareBefore">До</string>
+    <string name="cardCompareBeforeEnds">Здесь заканчивается «До»</string>
+    <string name="cardCompareModes">Сравнить как</string>
+    <string name="cardComparePair">До и После</string>
+    <string name="cardCompareSide">Рядом</string>
+    <string name="cardCompareSlider">Ползунок</string>
+    <string name="cardCompareValue">До %2$s, После %1$s</string>
     <string name="cardConsentChanges">Меняет</string>
     <string name="cardConsentChangesDetail">Эти настройки, каждую только по вашему щелчку или нажатию клавиши на панели. Она никогда ничего не удаляет.</string>
     <string name="cardConsentChangesLine">Может менять настройку по вашему щелчку: %1$s</string>

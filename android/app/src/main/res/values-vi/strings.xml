@@ -910,6 +910,15 @@
     <string name="cardComingSoonMove">Hãy kết nối gói đăng ký khác trong Cài đặt → Trí tuệ để tiếp tục làm việc. Đăng nhập %1$s của bạn vẫn được lưu cho đến khi %1$s trở lại.</string>
     <string name="cardComingSoonOpen">Mở Cài đặt</string>
     <string name="cardComingSoonTitle">%1$s đang tạm tắt</string>
+    <string name="cardCompareAfter">Sau</string>
+    <string name="cardCompareAfterEnds">Ảnh Sau kết thúc ở đây</string>
+    <string name="cardCompareBefore">Trước</string>
+    <string name="cardCompareBeforeEnds">Ảnh Trước kết thúc ở đây</string>
+    <string name="cardCompareModes">So sánh dạng</string>
+    <string name="cardComparePair">Trước và Sau</string>
+    <string name="cardCompareSide">Cạnh nhau</string>
+    <string name="cardCompareSlider">Thanh trượt</string>
+    <string name="cardCompareValue">Trước %2$s, Sau %1$s</string>
     <string name="cardConsentChanges">Thay đổi</string>
     <string name="cardConsentChangesDetail">Các cài đặt này, chỉ khi bạn nhấn chuột hoặc nhấn phím trong bảng. Bảng không bao giờ xóa bất cứ thứ gì.</string>
     <string name="cardConsentChangesLine">Có thể thay đổi một cài đặt khi bạn nhấn: %1$s</string>

@@ -405,6 +405,7 @@ Version-2 saved stories use Why, What changed, Before and after, and Checked, wi
 A story's free-form part, the crewmate's own picture-first account of what changed, takes the place of the What changed bullets on the merge card (`docs/forge.md`, "A free-form part").
 Both surfaces use the same title, chosen by the author under the destination project’s instructions; code versions stay in typed data, never rendered prose, by author instruction rather than a refusal check.
 Each view's caption sits above its own table on the card: Before and After head a changed view's columns, a new view's table is headed New, and empty sections disappear.
+A changed view of still pictures opens each pair as one picture split by a line, with a switch to side by side ("Before and After pictures").
 Version-1 stories keep their existing drawing; the report, legacy descriptions and free-form completion outline stay unchanged.
 The host renders its body from the same version as the PR and keeps the risk chart, requirements and merge controls under their existing owners.
 The card's table holds recordings too, as their posters; in the pull request picture-only pairs sit side by side and any pair containing a recording stacks to fit GitHub's and GitLab's native players.
@@ -686,6 +687,35 @@ A press copies the block's shown text as plain text: every line, blank line and 
 Only a person's press copies - a click, a tap, a finger's held press, or Enter or Space on the focused button; a body's script that clicks it does nothing.
 Where the browser refuses the copy, as a phone's web view may, the frame posts the one-way `copy` message, and a phone's host puts the text on the device's own clipboard only inside the captain's press; the window needs it never.
 A past card's Copy keeps working, since copying answers nothing.
+
+### Before and After pictures
+
+A view's Before and After pictures open as one picture split by a line, Before on the left and After on the right (INF-16998's approved plan; the captain: "the new mode should be the default").
+The card frame's bridge draws it (`FRAME_COMPARE_SCRIPT`, `src/shared/plugins/frameCompareScript.ts`), so every reader draws the same one: the window, a window on another computer, the iPhone, iPad and Android apps, a shared card and a past card.
+It reads two marks and nothing else:
+
+- a saved story's changed view whose pictures are all still pictures: the host marks its table `data-inf-compare` (`picturesOnly`, `src/core/forge/presentationTiers.ts`), and each row of two lone pictures becomes a pair; a recording, a new view, a map view and the pull request's description keep their tables;
+- `<figure data-inf-compare>` around exactly two `<img>`, Before first, with an optional `<figcaption>`, which any author may write; the shape lint refuses a marked figure of another shape and names the repair (`unpairedCompareRefusal`, `src/core/pi/cardLint.ts`), and the crewmate's card rules say how (`CARD_AUTHORING`, `src/core/prompts/cardContract.ts`).
+
+The bridge waits until both pictures decode; a pair whose picture fails to load stays as it was written.
+The same picture elements move into the pair, so the viewer's order and a note's place on a picture stay theirs, and the viewer names each by its side (`whereOf`).
+
+- **The line.**
+  A mouse, trackpad or pen moves it by hovering, with no press: on arrival it glides to the pointer over `--dur-fast`, then follows within a frame, and it stays where the pointer leaves it.
+  A finger moves it by dragging sideways; the stage is `touch-action: pan-y`, so an up-down drag scrolls the card (INF-13060).
+  One value, `--inf-compare-split`, drives a clip on the Before layer and a transform on the line, so a move does no layout.
+  Reduced motion turns every glide into a cut.
+- **A press.**
+  A still click or tap opens the picture viewer on After, with Before one arrow away; a press that moved the line opens nothing.
+- **Sizes.**
+  Both pictures share one scale from the top-left corner (`FRAME_COMPARE_SCALE`); two pictures of one shape are drawn at one width.
+  A pair fits the card's width and 480 px of height (`FRAME_COMPARE_MAX_HEIGHT`) and is never drawn wider than the larger picture's own pixels.
+  Where one picture is shorter, a hatch fills the rest of its side and its words say where it ends.
+- **The switch.**
+  Each pair's header holds Before, a Slider and Side by side switch in its middle, and After.
+  The switch flips only its own pair and stays in place; every pair opens on Slider, and Side by side draws the two pictures in two columns, each opening the viewer as any picture does.
+- **Words.**
+  The words come from the catalog in the frame's language (`cardCompare*`), carried on the document's `<html>` (`FRAME_COMPARE_WORDS_ATTRIBUTE`) and drawn from attributes, so the body's text holds none of them; a right-to-left language mirrors the pair.
 
 ### Style
 

@@ -31838,6 +31838,323 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${provider} is off for now`;
   }
+  function cardCompareAfter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد`;
+      case "cs":
+        return `Potom`;
+      case "de":
+        return `Nachher`;
+      case "es":
+        return `Después`;
+      case "fr":
+        return `Après`;
+      case "ja":
+        return `変更後`;
+      case "ko":
+        return `이후`;
+      case "pl":
+        return `Po`;
+      case "pt-BR":
+        return `Depois`;
+      case "ru":
+        return `После`;
+      case "vi":
+        return `Sau`;
+      case "zh-Hans":
+        return `之后`;
+      case "zh-Hant":
+        return `變更後`;
+      case "en-XA":
+        return `[Åƒţéŕ ~~]`;
+      case "ar-XB":
+        return `‮After‬`;
+    }
+    return `After`;
+  }
+  function cardCompareAfterEnds() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتهي صورة بعد هنا`;
+      case "cs":
+        return `Zde končí Potom`;
+      case "de":
+        return `Hier endet Nachher`;
+      case "es":
+        return `Aquí termina Después`;
+      case "fr":
+        return `Après s’arrête ici`;
+      case "ja":
+        return `変更後はここまで`;
+      case "ko":
+        return `이후 이미지는 여기까지`;
+      case "pl":
+        return `Tu kończy się Po`;
+      case "pt-BR":
+        return `Depois termina aqui`;
+      case "ru":
+        return `Здесь заканчивается «После»`;
+      case "vi":
+        return `Ảnh Sau kết thúc ở đây`;
+      case "zh-Hans":
+        return `之后到此为止`;
+      case "zh-Hant":
+        return `變更後到此為止`;
+      case "en-XA":
+        return `[Åƒţéŕ éñðš ĥéŕé ~~~~~]`;
+      case "ar-XB":
+        return `‮After ends here‬`;
+    }
+    return `After ends here`;
+  }
+  function cardCompareBefore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل`;
+      case "cs":
+        return `Předtím`;
+      case "de":
+        return `Vorher`;
+      case "es":
+        return `Antes`;
+      case "fr":
+        return `Avant`;
+      case "ja":
+        return `変更前`;
+      case "ko":
+        return `이전`;
+      case "pl":
+        return `Przed`;
+      case "pt-BR":
+        return `Antes`;
+      case "ru":
+        return `До`;
+      case "vi":
+        return `Trước`;
+      case "zh-Hans":
+        return `之前`;
+      case "zh-Hant":
+        return `變更前`;
+      case "en-XA":
+        return `[Ɓéƒöŕé ~~]`;
+      case "ar-XB":
+        return `‮Before‬`;
+    }
+    return `Before`;
+  }
+  function cardCompareBeforeEnds() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتهي صورة قبل هنا`;
+      case "cs":
+        return `Zde končí Předtím`;
+      case "de":
+        return `Hier endet Vorher`;
+      case "es":
+        return `Aquí termina Antes`;
+      case "fr":
+        return `Avant s’arrête ici`;
+      case "ja":
+        return `変更前はここまで`;
+      case "ko":
+        return `이전 이미지는 여기까지`;
+      case "pl":
+        return `Tu kończy się Przed`;
+      case "pt-BR":
+        return `Antes termina aqui`;
+      case "ru":
+        return `Здесь заканчивается «До»`;
+      case "vi":
+        return `Ảnh Trước kết thúc ở đây`;
+      case "zh-Hans":
+        return `之前到此为止`;
+      case "zh-Hant":
+        return `變更前到此為止`;
+      case "en-XA":
+        return `[Ɓéƒöŕé éñðš ĥéŕé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Before ends here‬`;
+    }
+    return `Before ends here`;
+  }
+  function cardCompareModes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المقارنة`;
+      case "cs":
+        return `Porovnat jako`;
+      case "de":
+        return `Vergleichen als`;
+      case "es":
+        return `Comparar como`;
+      case "fr":
+        return `Comparer en`;
+      case "ja":
+        return `比較方法`;
+      case "ko":
+        return `비교 방식`;
+      case "pl":
+        return `Porównaj jako`;
+      case "pt-BR":
+        return `Comparar como`;
+      case "ru":
+        return `Сравнить как`;
+      case "vi":
+        return `So sánh dạng`;
+      case "zh-Hans":
+        return `比较方式`;
+      case "zh-Hant":
+        return `比較方式`;
+      case "en-XA":
+        return `[Çöɱþáŕé áš ~~~~]`;
+      case "ar-XB":
+        return `‮Compare as‬`;
+    }
+    return `Compare as`;
+  }
+  function cardComparePair() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل وبعد`;
+      case "cs":
+        return `Předtím a Potom`;
+      case "de":
+        return `Vorher und Nachher`;
+      case "es":
+        return `Antes y Después`;
+      case "fr":
+        return `Avant et Après`;
+      case "ja":
+        return `変更前と変更後`;
+      case "ko":
+        return `이전과 이후`;
+      case "pl":
+        return `Przed i Po`;
+      case "pt-BR":
+        return `Antes e Depois`;
+      case "ru":
+        return `До и После`;
+      case "vi":
+        return `Trước và Sau`;
+      case "zh-Hans":
+        return `之前与之后`;
+      case "zh-Hant":
+        return `變更前與變更後`;
+      case "en-XA":
+        return `[Ɓéƒöŕé áñð Åƒţéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Before and After‬`;
+    }
+    return `Before and After`;
+  }
+  function cardCompareSide() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جنبًا إلى جنب`;
+      case "cs":
+        return `Vedle sebe`;
+      case "de":
+        return `Nebeneinander`;
+      case "es":
+        return `Lado a lado`;
+      case "fr":
+        return `Côte à côte`;
+      case "ja":
+        return `並べて表示`;
+      case "ko":
+        return `나란히`;
+      case "pl":
+        return `Obok siebie`;
+      case "pt-BR":
+        return `Lado a lado`;
+      case "ru":
+        return `Рядом`;
+      case "vi":
+        return `Cạnh nhau`;
+      case "zh-Hans":
+        return `并排`;
+      case "zh-Hant":
+        return `並排`;
+      case "en-XA":
+        return `[Šîðé ƀý šîðé ~~~~]`;
+      case "ar-XB":
+        return `‮Side by side‬`;
+    }
+    return `Side by side`;
+  }
+  function cardCompareSlider() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شريط تمرير`;
+      case "cs":
+        return `Posuvník`;
+      case "de":
+        return `Schieberegler`;
+      case "es":
+        return `Deslizador`;
+      case "fr":
+        return `Curseur`;
+      case "ja":
+        return `スライダー`;
+      case "ko":
+        return `슬라이더`;
+      case "pl":
+        return `Suwak`;
+      case "pt-BR":
+        return `Controle deslizante`;
+      case "ru":
+        return `Ползунок`;
+      case "vi":
+        return `Thanh trượt`;
+      case "zh-Hans":
+        return `滑块`;
+      case "zh-Hant":
+        return `滑桿`;
+      case "en-XA":
+        return `[Šļîðéŕ ~~]`;
+      case "ar-XB":
+        return `‮Slider‬`;
+    }
+    return `Slider`;
+  }
+  function cardCompareValue(input2) {
+    const after = input2.after;
+    const before = input2.before;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل ${before}، بعد ${after}`;
+      case "cs":
+        return `Předtím ${before}, Potom ${after}`;
+      case "de":
+        return `Vorher ${before}, Nachher ${after}`;
+      case "es":
+        return `Antes ${before}, Después ${after}`;
+      case "fr":
+        return `Avant ${before}, Après ${after}`;
+      case "ja":
+        return `変更前 ${before}、変更後 ${after}`;
+      case "ko":
+        return `이전 ${before}, 이후 ${after}`;
+      case "pl":
+        return `Przed ${before}, Po ${after}`;
+      case "pt-BR":
+        return `Antes ${before}, Depois ${after}`;
+      case "ru":
+        return `До ${before}, После ${after}`;
+      case "vi":
+        return `Trước ${before}, Sau ${after}`;
+      case "zh-Hans":
+        return `之前 ${before}，之后 ${after}`;
+      case "zh-Hant":
+        return `變更前 ${before}，變更後 ${after}`;
+      case "en-XA":
+        return `[Ɓéƒöŕé ${before}, Åƒţéŕ ${after} ~~~~~]`;
+      case "ar-XB":
+        return `‮Before ‬${before}‮, After ‬${after}`;
+    }
+    return `Before ${before}, After ${after}`;
+  }
   function cardConsentChanges() {
     switch (currentLanguage()) {
       case "ar":
@@ -315059,6 +315376,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardComingSoonMove,
     cardComingSoonOpen,
     cardComingSoonTitle,
+    cardCompareAfter,
+    cardCompareAfterEnds,
+    cardCompareBefore,
+    cardCompareBeforeEnds,
+    cardCompareModes,
+    cardComparePair,
+    cardCompareSide,
+    cardCompareSlider,
+    cardCompareValue,
     cardConsentChanges,
     cardConsentChangesDetail,
     cardConsentChangesLine,
@@ -323072,6 +323398,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardComingSoonMove": ["provider"],
     "cardComingSoonOpen": [],
     "cardComingSoonTitle": ["provider"],
+    "cardCompareAfter": [],
+    "cardCompareAfterEnds": [],
+    "cardCompareBefore": [],
+    "cardCompareBeforeEnds": [],
+    "cardCompareModes": [],
+    "cardComparePair": [],
+    "cardCompareSide": [],
+    "cardCompareSlider": [],
+    "cardCompareValue": ["after", "before"],
     "cardConsentChanges": [],
     "cardConsentChangesDetail": [],
     "cardConsentChangesLine": ["setting"],
@@ -333030,6 +333365,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const FRAME_PRIVATE_ATTRIBUTE = "data-inf-private";
   const FRAME_COPY_WORD_ATTRIBUTE = "data-inf-copy-word";
   const FRAME_COPIED_WORD_ATTRIBUTE = "data-inf-copied-word";
+  const FRAME_COMPARE_WORDS_ATTRIBUTE = "data-inf-compare-words";
+  const FRAME_COMPARE_MAX_HEIGHT = 480;
   const PICTURE_STRIP_SHOWN = 6;
   const AS_BUILT_WORDS = "As built";
   const DEFAULT_WORDS = "Default";
@@ -333509,6 +333846,362 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   var annotationStyle = document.createElement('style');
   annotationStyle.textContent = 'body:has([data-inf-target]){padding-block:var(--space-1)}[data-inf-point-lit]{background:var(--accent-dim)!important;border-radius:var(--radius-xs);box-shadow:0 0 0 3px var(--accent-dim),0 0 0 4px var(--line-2)}[data-inf-point-queued]:not(tr),tr[data-inf-point-queued]>:first-child{position:relative}[data-inf-point-queued]:not(tr)::before,tr[data-inf-point-queued]>:first-child::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--space-1));top:2px;bottom:2px;width:2px;background:var(--accent);pointer-events:none}img[data-inf-point-queued]{box-shadow:calc(-2px - var(--radius-s)) 0 0 calc(-1 * var(--radius-s)) var(--accent)}img[data-inf-point-queued]:dir(rtl){box-shadow:calc(2px + var(--radius-s)) 0 0 calc(-1 * var(--radius-s)) var(--accent)}::highlight(inf-point),::highlight(inf-point-reveal){background:var(--accent-dim);text-decoration:underline;text-decoration-color:var(--accent)}::highlight(inf-point-queued){text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}';
   document.head.appendChild(annotationStyle);
+`;
+  const FRAME_COMPARE_SCALE = `function compareScale(before, after, room, maxHeight) {
+    var shape = after.w / after.h;
+    if (Math.abs(before.w / before.h - shape) / shape < 0.01) {
+      var w = Math.min(room, Math.max(before.w, after.w), maxHeight * shape);
+      var h = w / shape;
+      return { before: { w: w, h: h }, after: { w: w, h: h }, width: w, height: h };
+    }
+    var s = Math.min(room / Math.max(before.w, after.w), maxHeight / Math.max(before.h, after.h), 1);
+    var b = { w: before.w * s, h: before.h * s };
+    var a = { w: after.w * s, h: after.h * s };
+    return { before: b, after: a, width: Math.max(b.w, a.w), height: Math.max(b.h, a.h) };
+  }`;
+  const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_MAX_HEIGHT};
+  ${FRAME_COMPARE_SCALE}
+  function compareWords() {
+    var words;
+    try { words = JSON.parse(document.documentElement.getAttribute(${JSON.stringify(FRAME_COMPARE_WORDS_ATTRIBUTE)}) || "{}"); } catch (error) { words = {}; }
+    return words && typeof words === "object" ? words : {};
+  }
+  function compareWord(words, name) {
+    return typeof words[name] === "string" ? words[name] : "";
+  }
+  function compareText(element) {
+    return element ? (element.textContent || "").replace(/\\s+/g, " ").trim() : "";
+  }
+  // A pair's own pictures: none in a control or a demo, so a press on the pair is the pair's.
+  function comparePictures(holder) {
+    if (holder.querySelector("figure[data-inf-demo], video, " + PICTURE_CONTROL)) return null;
+    var found = holder.querySelectorAll("img");
+    var pictures = [];
+    for (var i = 0; i < found.length; i++) if (!found[i].closest("figcaption")) pictures.push(found[i]);
+    return pictures;
+  }
+  // The pairs not yet drawn: each row of two lone pictures in a marked table,
+  // and each marked figure of exactly two pictures.
+  function comparePairs() {
+    var pairs = [];
+    var tables = document.querySelectorAll("table[data-inf-compare]:not([data-inf-compare-read])");
+    for (var t = 0; t < tables.length; t++) {
+      var table = tables[t];
+      table.setAttribute("data-inf-compare-read", "");
+      var heads = table.tHead ? table.tHead.querySelectorAll("th") : [];
+      var caption = table.previousElementSibling && table.previousElementSibling.localName === "p" ? compareText(table.previousElementSibling) : "";
+      var rows = [];
+      for (var b = 0; b < table.tBodies.length; b++) for (var r = 0; r < table.tBodies[b].rows.length; r++) rows.push(table.tBodies[b].rows[r]);
+      var paired = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var cells = rows[i].cells;
+        if (cells.length !== 2) continue;
+        var first = comparePictures(cells[0]);
+        var second = comparePictures(cells[1]);
+        if (!first || !second || first.length !== 1 || second.length !== 1) continue;
+        paired++;
+        pairs.push({ table: table, row: rows[i], before: first[0], after: second[0], caption: caption,
+          labels: [compareText(heads[0]), compareText(heads[1])], rows: rows.length });
+      }
+      table.setAttribute("data-inf-compare-pairs", String(paired));
+    }
+    var figures = document.querySelectorAll("figure[data-inf-compare]:not([data-inf-compare-read])");
+    for (var f = 0; f < figures.length; f++) {
+      var figure = figures[f];
+      figure.setAttribute("data-inf-compare-read", "");
+      var pictures = comparePictures(figure);
+      if (!pictures || pictures.length !== 2 || figure.querySelector("figure[data-inf-compare]")) continue;
+      pairs.push({ figure: figure, before: pictures[0], after: pictures[1],
+        caption: compareText(figure.querySelector("figcaption")) || figure.getAttribute("aria-label") || "", labels: ["", ""] });
+    }
+    return pairs;
+  }
+  function compareMs(name) {
+    var raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    var value = parseFloat(raw);
+    if (!(value > 0)) return 0;
+    return raw.slice(-2) === "ms" ? value : value * 1000;
+  }
+  function compareElement(name, className) {
+    var element = document.createElement(name);
+    if (className) element.className = className;
+    return element;
+  }
+  function compareSay(element, word) {
+    element.setAttribute("data-inf-word", word);
+  }
+  // Only a new width changes a pair's scale, and the layout waits a frame: a
+  // layout inside the observer's own call changes the block's height, which
+  // the browser reports as a loop it could not finish.
+  var compareSizes = typeof ResizeObserver === "function" ? new ResizeObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      var compare = entries[i].target.infCompare;
+      if (compare && compare.width !== entries[i].target.clientWidth) requestAnimationFrame(compare.layout);
+    }
+  }) : null;
+  function drawCompare(pair, words) {
+    var before = pair.before, after = pair.after;
+    var labels = [pair.labels[0] || compareWord(words, "before"), pair.labels[1] || compareWord(words, "after")];
+    var block = compareElement("div", "inf-compare");
+    block.infCompare = { width: 0, layout: function () { layout(); } };
+    var head = compareElement("div", "inf-compare-head");
+    var beforeLabel = compareElement("span");
+    beforeLabel.setAttribute("data-inf-compare-label", "before");
+    compareSay(beforeLabel, labels[0]);
+    var afterLabel = compareElement("span");
+    afterLabel.setAttribute("data-inf-compare-label", "after");
+    compareSay(afterLabel, labels[1]);
+    var modes = compareElement("div", "inf-compare-switch");
+    modes.setAttribute("role", "radiogroup");
+    modes.setAttribute("aria-label", pair.caption ? compareWord(words, "modes") + ": " + pair.caption : compareWord(words, "modes"));
+    var buttons = {};
+    ["slider", "side"].forEach(function (mode) {
+      var button = compareElement("button");
+      button.type = "button";
+      button.setAttribute("role", "radio");
+      button.setAttribute("data-inf-compare-to", mode);
+      compareSay(button, compareWord(words, mode));
+      button.setAttribute("aria-label", compareWord(words, mode));
+      modes.appendChild(button);
+      buttons[mode] = button;
+    });
+    head.appendChild(beforeLabel);
+    head.appendChild(modes);
+    head.appendChild(afterLabel);
+    var stage = compareElement("div", "inf-compare-stage");
+    stage.tabIndex = 0;
+    stage.setAttribute("role", "slider");
+    stage.setAttribute("aria-valuemin", "0");
+    stage.setAttribute("aria-valuemax", "100");
+    stage.setAttribute("aria-label", pair.caption ? pair.caption + ": " + compareWord(words, "pair") : compareWord(words, "pair"));
+    var layers = { before: compareElement("div", "inf-compare-layer"), after: compareElement("div", "inf-compare-layer") };
+    var cells = { before: compareElement("div"), after: compareElement("div") };
+    var ends = { before: compareElement("span", "inf-compare-ends"), after: compareElement("span", "inf-compare-ends") };
+    ["before", "after"].forEach(function (side, at) {
+      layers[side].setAttribute("data-inf-compare-side", side);
+      layers[side].setAttribute("data-inf-compare-where", labels[at]);
+      cells[side].setAttribute("data-inf-compare-side", side);
+      cells[side].setAttribute("data-inf-compare-where", labels[at]);
+      ends[side].hidden = true;
+      compareSay(ends[side], compareWord(words, side + "Ends"));
+      layers[side].appendChild(ends[side]);
+      stage.appendChild(layers[side]);
+    });
+    var line = compareElement("div", "inf-compare-line");
+    line.appendChild(compareElement("span", "inf-compare-grip"));
+    stage.appendChild(line);
+    var side = compareElement("div", "inf-compare-columns");
+    side.appendChild(cells.before);
+    side.appendChild(cells.after);
+    block.appendChild(head);
+    block.appendChild(stage);
+    block.appendChild(side);
+
+    var mode = "slider";
+    var shown = 50, target = 50, glide = null, frame = 0;
+    var spoken = -1;
+    var value = compareWord(words, "value");
+    var percent = null;
+    try { percent = new Intl.NumberFormat(document.documentElement.lang || undefined, { style: "percent", maximumFractionDigits: 0 }); } catch (error) { percent = null; }
+    function said(share) {
+      return percent ? percent.format(share / 100) : share + "%";
+    }
+    function draw(share, moving) {
+      stage.style.setProperty("--inf-compare-split", share + "%");
+      var whole = Math.round(share);
+      if (whole !== spoken) {
+        spoken = whole;
+        stage.setAttribute("aria-valuenow", String(whole));
+        stage.setAttribute("aria-valuetext", value.split("{before}").join(said(whole)).split("{after}").join(said(100 - whole)));
+      }
+      // The line's own moves are not the body changing size.
+      if (moving) sizeWatch.takeRecords();
+    }
+    function step(now) {
+      frame = 0;
+      if (glide) {
+        var t = glide.ms > 0 ? Math.min(1, (now - glide.start) / glide.ms) : 1;
+        shown = glide.from + (target - glide.from) * (1 - Math.pow(1 - t, 4));
+        if (t >= 1) glide = null;
+        else frame = requestAnimationFrame(step);
+      } else shown = target;
+      draw(shown, true);
+    }
+    function moveTo(share, ms) {
+      target = Math.max(0, Math.min(100, share));
+      glide = ms > 0 ? { from: shown, start: performance.now(), ms: ms } : null;
+      if (!frame) frame = requestAnimationFrame(step);
+    }
+    function reversed() {
+      return getComputedStyle(stage).direction === "rtl";
+    }
+    // The share of the stage's width Before shows at the pointer: from its start side.
+    function shareAt(event) {
+      var box = stage.getBoundingClientRect();
+      if (!(box.width > 0)) return target;
+      var from = reversed() ? box.right - event.clientX : event.clientX - box.left;
+      return (from / box.width) * 100;
+    }
+    function layout() {
+      if (mode !== "slider") return;
+      var room = block.clientWidth;
+      if (!(room > 0)) return;
+      block.infCompare.width = room;
+      var fit = compareScale({ w: before.naturalWidth, h: before.naturalHeight }, { w: after.naturalWidth, h: after.naturalHeight }, room, COMPARE_MAX_HEIGHT);
+      stage.style.width = Math.floor(fit.width) + "px";
+      stage.style.height = Math.floor(fit.height) + "px";
+      before.style.width = fit.before.w + "px";
+      before.style.height = fit.before.h + "px";
+      after.style.width = fit.after.w + "px";
+      after.style.height = fit.after.h + "px";
+      [["before", fit.before.h], ["after", fit.after.h]].forEach(function (drawn) {
+        var note = ends[drawn[0]];
+        note.hidden = !(drawn[1] < fit.height - 1);
+        note.style.top = Math.round(drawn[1]) + "px";
+      });
+    }
+    function show(next) {
+      mode = next;
+      block.setAttribute("data-inf-compare-mode", mode);
+      ["slider", "side"].forEach(function (name) {
+        var on = name === mode;
+        buttons[name].setAttribute("aria-checked", on ? "true" : "false");
+        buttons[name].tabIndex = on ? 0 : -1;
+      });
+      [["before", before], ["after", after]].forEach(function (pictured) {
+        var picture = pictured[1];
+        if (mode === "slider") {
+          layers[pictured[0]].insertBefore(picture, layers[pictured[0]].firstChild);
+          picture.setAttribute("tabindex", "-1");
+        } else {
+          picture.style.width = "";
+          picture.style.height = "";
+          cells[pictured[0]].appendChild(picture);
+          if (caps.pictures) {
+            picture.setAttribute("data-inf-picture", "");
+            picture.setAttribute("tabindex", "0");
+          } else picture.removeAttribute("tabindex");
+        }
+      });
+      stage.hidden = mode !== "slider";
+      side.hidden = mode === "slider";
+      layout();
+      draw(shown);
+    }
+
+    var inside = false, press = null, moved = false;
+    function hovers(event) {
+      return event.pointerType !== "touch";
+    }
+    stage.addEventListener("pointerenter", function (event) {
+      if (!hovers(event)) return;
+      inside = true;
+      moveTo(shareAt(event), compareMs("--dur-fast"));
+    });
+    stage.addEventListener("pointermove", function (event) {
+      if (hovers(event)) {
+        if (!inside) {
+          inside = true;
+          moveTo(shareAt(event), compareMs("--dur-fast"));
+          return;
+        }
+        if (!glide) moveTo(shareAt(event), 0);
+        else target = Math.max(0, Math.min(100, shareAt(event)));
+        if (press && Math.abs(event.clientX - press.x) > 4) moved = true;
+        return;
+      }
+      if (!press || event.pointerId !== press.id) return;
+      var across = event.clientX - press.x, along = event.clientY - press.y;
+      if (!press.dragging) {
+        if (Math.abs(across) < 8 || Math.abs(across) <= Math.abs(along)) return;
+        press.dragging = true;
+        moved = true;
+        try { stage.setPointerCapture(event.pointerId); } catch (error) {}
+        moveTo(shareAt(event), compareMs("--dur-fast"));
+        return;
+      }
+      if (!glide) moveTo(shareAt(event), 0);
+      else target = Math.max(0, Math.min(100, shareAt(event)));
+    });
+    stage.addEventListener("pointerdown", function (event) {
+      press = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
+      moved = false;
+    });
+    stage.addEventListener("pointerup", function () { press = null; });
+    stage.addEventListener("pointercancel", function () { press = null; moved = false; });
+    stage.addEventListener("pointerleave", function (event) {
+      if (hovers(event)) inside = false;
+    });
+    // A press that moved the line is no click; a still one opens the viewer on After.
+    stage.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (moved) {
+        moved = false;
+        return;
+      }
+      openPicture(after);
+    });
+    stage.addEventListener("keydown", function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+      var by = event.shiftKey ? 2 : 10;
+      var toward = reversed() ? -1 : 1;
+      if (event.key === "ArrowRight") moveTo(target + by * toward, compareMs("--dur-fast"));
+      else if (event.key === "ArrowLeft") moveTo(target - by * toward, compareMs("--dur-fast"));
+      else if (event.key === "Home") moveTo(0, compareMs("--dur-fast"));
+      else if (event.key === "End") moveTo(100, compareMs("--dur-fast"));
+      else if (event.key === "Enter" || event.key === " ") {
+        if (!event.repeat) openPicture(after);
+      } else return;
+      event.preventDefault();
+    });
+    modes.addEventListener("click", function (event) {
+      var button = event.target.closest && event.target.closest("[data-inf-compare-to]");
+      if (!button) return;
+      event.preventDefault();
+      var next = button.getAttribute("data-inf-compare-to");
+      if (next !== mode) show(next);
+    });
+    modes.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      var next = mode === "slider" ? "side" : "slider";
+      show(next);
+      buttons[next].focus();
+    });
+
+    if (pair.table) {
+      var cell = compareElement("td");
+      cell.colSpan = 2;
+      cell.setAttribute("data-inf-compare-cell", "");
+      for (var c = pair.row.cells.length - 1; c >= 0; c--) pair.row.cells[c].hidden = true;
+      cell.appendChild(block);
+      pair.row.appendChild(cell);
+      var drawn = Number(pair.table.getAttribute("data-inf-compare-drawn") || "0") + 1;
+      pair.table.setAttribute("data-inf-compare-drawn", String(drawn));
+      // Every row is a pair with its own header: the table's header would only repeat it.
+      if (pair.table.tHead && drawn === pair.rows) pair.table.tHead.hidden = true;
+    } else {
+      var caption = pair.figure.querySelector(":scope > figcaption");
+      pair.figure.insertBefore(block, caption && caption === pair.figure.firstElementChild ? caption.nextSibling : caption);
+    }
+
+    if (compareSizes) compareSizes.observe(block);
+    show("slider");
+  }
+  function drawCompares() {
+    if (!document.body) return;
+    var pairs = comparePairs();
+    if (!pairs.length) return;
+    var words = compareWords();
+    pairs.forEach(function (pair) {
+      Promise.all([pair.before.decode(), pair.after.decode()]).then(function () {
+        if (pair.before.isConnected && pair.after.isConnected && pair.before.naturalWidth > 0 && pair.after.naturalWidth > 0) drawCompare(pair, words);
+      }, function () {});
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", drawCompares, { once: true });
+  else drawCompares();
+  new MutationObserver(drawCompares).observe(document.documentElement, { childList: true, subtree: true });
 `;
   const FRAME_COPIED_MS = 1500;
   const FRAME_COPY_SCRIPT = `  var copying = { text: null, wrote: false };
@@ -335324,6 +336017,10 @@ ${FRAME_TAG_SCRIPT}
   // near-identical pictures is After: the header cell above its table column,
   // counting spanned columns, else the nearest heading before it.
   function whereOf(picture) {
+    // A Before and After pair the bridge drew keeps its side's header words (FRAME_COMPARE_SCRIPT).
+    var compared = picture.closest("[data-inf-compare-where]");
+    var side = compared ? compared.getAttribute("data-inf-compare-where") : "";
+    if (side) return side.slice(0, WHERE_MAX);
     var cell = picture.closest("td, th");
     var table = cell ? cell.closest("table") : null;
     var head = table ? table.querySelector("thead tr") || table.rows[0] : null;
@@ -337419,7 +338116,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
     (spelling) => `window.${spelling}Action = function (id) { fm.action(id).catch(function () {}); };`
   ).join(" ")}
 ${FRAME_PICTURE_SCRIPT}
-${FRAME_PRESS_SCRIPT}
+${FRAME_COMPARE_SCRIPT}${FRAME_PRESS_SCRIPT}
 ${FRAME_COPY_SCRIPT}  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: null };
   function selectionEnds(selection) {
     return [selection.anchorNode, selection.anchorOffset, selection.focusNode, selection.focusOffset];
@@ -337674,7 +338371,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-V536o/KpSml1Ax1hg1Eh3UsV+Y06WM+Jdbh1pGNQtp8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-EgZY8x65Lx+EyeeHi1fgYFr6GsCkPVmBGhdj2pbZ8EY=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -340930,11 +341627,25 @@ ${FRAME_KEYBOARD_SCRIPT}
     const [copy, copied] = inLanguage(language2, () => [cardNoteCopy(), cardNoteCopied()]);
     return `lang="${escapeAttribute(language2)}" dir="${textDirection(language2)}"${locale ? ` ${FRAME_LOCALE_ATTRIBUTE}="${escapeAttribute(locale)}"` : ""} ${FRAME_COPY_WORD_ATTRIBUTE}="${escapeAttribute(copy)}" ${FRAME_COPIED_WORD_ATTRIBUTE}="${escapeAttribute(copied)}"`;
   }
+  function compareWordsAttribute(language2 = currentLanguage()) {
+    const words2 = inLanguage(language2, () => ({
+      before: cardCompareBefore(),
+      after: cardCompareAfter(),
+      slider: cardCompareSlider(),
+      side: cardCompareSide(),
+      modes: cardCompareModes(),
+      pair: cardComparePair(),
+      value: cardCompareValue({ before: "{before}", after: "{after}" }),
+      beforeEnds: cardCompareBeforeEnds(),
+      afterEnds: cardCompareAfterEnds()
+    }));
+    return `${FRAME_COMPARE_WORDS_ATTRIBUTE}="${escapeAttribute(JSON.stringify(words2))}"`;
+  }
   function buildFrameDocument(parts) {
     const theme = escapeAttribute(parts.theme);
     return [
       "<!doctype html>",
-      `<html ${languageAttributes(parts.language)} data-theme="${theme}"${parts.held ? " data-inf-held" : ""}${parts.private ? ` ${FRAME_PRIVATE_ATTRIBUTE}` : ""}>`,
+      `<html ${languageAttributes(parts.language)} ${compareWordsAttribute(parts.language)} data-theme="${theme}"${parts.held ? " data-inf-held" : ""}${parts.private ? ` ${FRAME_PRIVATE_ATTRIBUTE}` : ""}>`,
       "<head>",
       `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(parts.csp)}">`,
       '<meta charset="utf-8">',
@@ -344432,6 +345143,73 @@ a:hover {
     cursor: zoom-in;
   }
   .inf-pictures > figcaption { order: 1; flex: 0 0 100%; margin: 0 0 var(--space-2); }
+  /* A Before and After pair (docs/card-authoring.md "Before and After
+     pictures"): the bridge draws a marked pair as one picture split by a
+     line, under a header of Before, its Slider and Side by side switch and
+     After. Its words are drawn from data-inf-word, so the body's text holds
+     none of them. One value, --inf-compare-split, moves the line: Before's
+     clip and the line's transform read it, so a move lays nothing out. */
+  .inf-compare { box-sizing: border-box; min-width: 0; margin: 0 0 var(--space-2); border: 1px solid var(--line-1); border-radius: var(--radius-m); overflow: hidden; }
+  [data-inf-compare-cell] { padding: 0; }
+  [data-inf-compare-cell] > .inf-compare { margin: 0; border: 0; border-radius: 0; }
+  .inf-compare-head {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-2);
+    padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--line-1); color: var(--fg-1); font-weight: 500;
+  }
+  [data-inf-compare-label]::before, .inf-compare-switch [data-inf-word]::before, .inf-compare-ends::before { content: attr(data-inf-word); }
+  [data-inf-compare-label="after"] { justify-self: end; }
+  .inf-compare-switch {
+    display: inline-flex; gap: var(--space-1); padding: 2px;
+    background: var(--bg-0); border: 1px solid var(--line-1); border-radius: var(--radius-pill);
+  }
+  .inf-compare-switch button {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 var(--space-2); border-color: var(--line-1);
+    border-radius: var(--radius-pill); font-size: var(--text-xs); line-height: 1; color: var(--fg-3); white-space: nowrap;
+  }
+  .inf-compare-switch button[aria-checked="true"] { color: var(--accent); background: var(--accent-dim); border-color: var(--accent); }
+  .inf-compare-stage {
+    --inf-compare-split: 50%;
+    position: relative; margin: 0 auto; max-width: 100%; overflow: hidden; background: var(--bg-1);
+    cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .inf-compare-stage[hidden], .inf-compare-columns[hidden], .inf-compare-ends[hidden] { display: none; }
+  .inf-compare-stage:focus-visible { box-shadow: var(--focus-ring-inset); }
+  /* Where one picture is shorter, a hatch shows the rest of its side, and its words say where it ends. */
+  .inf-compare-layer { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, transparent 0 7px, var(--line-1) 7px 8px), var(--bg-1); }
+  .inf-compare-layer[data-inf-compare-side="before"] { z-index: 2; clip-path: inset(0 calc(100% - var(--inf-compare-split)) 0 0); }
+  .inf-compare-layer[data-inf-compare-side="before"]:dir(rtl) { clip-path: inset(0 0 0 calc(100% - var(--inf-compare-split))); }
+  .inf-compare-layer[data-inf-compare-side="after"] { z-index: 1; }
+  .inf-compare-layer > img {
+    position: absolute; top: 0; inset-inline-start: 0; max-width: none; max-height: none; margin: 0;
+    background: none; pointer-events: none; -webkit-user-drag: none;
+  }
+  .inf-compare-ends {
+    position: absolute; inset-inline-start: var(--space-2); margin-top: var(--space-1);
+    font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg-3); white-space: nowrap;
+  }
+  .inf-compare-layer[data-inf-compare-side="after"] > .inf-compare-ends { inset-inline-start: auto; inset-inline-end: var(--space-2); }
+  .inf-compare-line { position: absolute; inset: 0; z-index: 3; transform: translateX(var(--inf-compare-split)); pointer-events: none; }
+  .inf-compare-line:dir(rtl) { transform: translateX(calc(var(--inf-compare-split) * -1)); }
+  .inf-compare-line::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px;
+    background: var(--accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  }
+  .inf-compare-line:dir(rtl)::before { left: auto; right: -1px; }
+  .inf-compare-grip {
+    position: absolute; top: 50%; left: -14px; width: 28px; height: 28px; margin-top: -14px; box-sizing: border-box;
+    border-radius: 50%; background: var(--bg-2); border: 1.5px solid var(--accent); box-shadow: var(--shadow-1);
+  }
+  .inf-compare-line:dir(rtl) .inf-compare-grip { left: auto; right: -14px; }
+  .inf-compare-grip::before, .inf-compare-grip::after {
+    content: ""; position: absolute; top: 50%; width: 5px; height: 5px; margin-top: -3.5px;
+    border: solid var(--accent); border-width: 0 0 1.5px 1.5px;
+  }
+  .inf-compare-grip::before { left: 6px; transform: rotate(45deg); }
+  .inf-compare-grip::after { right: 6px; transform: rotate(-135deg); }
+  .inf-compare-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .inf-compare-columns > div { min-width: 0; padding: var(--space-2); }
+  .inf-compare-columns > div + div { border-inline-start: 1px solid var(--line-1); }
+  .inf-compare-columns img { margin: 0; }
   /* A demo (docs/card-authoring.md "Demo recordings"): its poster shows like
      any picture, and the bridge draws one Play button under it, with the
      recording's length, which opens the viewer playing it. Nothing in the

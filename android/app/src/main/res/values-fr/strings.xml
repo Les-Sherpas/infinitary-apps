@@ -996,6 +996,15 @@
     <string name="cardComingSoonMove">Connectez un autre abonnement dans Réglages → Intelligence pour continuer. Votre connexion %1$s reste enregistrée pour son retour.</string>
     <string name="cardComingSoonOpen">Ouvrir les Réglages</string>
     <string name="cardComingSoonTitle">%1$s est désactivé pour l’instant</string>
+    <string name="cardCompareAfter">Après</string>
+    <string name="cardCompareAfterEnds">Après s’arrête ici</string>
+    <string name="cardCompareBefore">Avant</string>
+    <string name="cardCompareBeforeEnds">Avant s’arrête ici</string>
+    <string name="cardCompareModes">Comparer en</string>
+    <string name="cardComparePair">Avant et Après</string>
+    <string name="cardCompareSide">Côte à côte</string>
+    <string name="cardCompareSlider">Curseur</string>
+    <string name="cardCompareValue">Avant %2$s, Après %1$s</string>
     <string name="cardConsentChanges">Modifie</string>
     <string name="cardConsentChangesDetail">Ces réglages, chacun seulement quand vous cliquez ou appuyez sur une touche dans le panneau. Il ne supprime jamais rien.</string>
     <string name="cardConsentChangesLine">Peut modifier un réglage quand vous cliquez : %1$s</string>

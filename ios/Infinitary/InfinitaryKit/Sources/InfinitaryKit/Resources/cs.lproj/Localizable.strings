@@ -778,6 +778,15 @@
 "cardComingSoonMove" = "Chcete-li pracovat dál, připojte v Nastavení → Inteligence jiné předplatné. Vaše přihlášení ke službě %1$@ zůstane uložené pro dobu, kdy se služba vrátí.";
 "cardComingSoonOpen" = "Otevřít Nastavení";
 "cardComingSoonTitle" = "Služba %1$@ je zatím vypnutá";
+"cardCompareAfter" = "Potom";
+"cardCompareAfterEnds" = "Zde končí Potom";
+"cardCompareBefore" = "Předtím";
+"cardCompareBeforeEnds" = "Zde končí Předtím";
+"cardCompareModes" = "Porovnat jako";
+"cardComparePair" = "Předtím a Potom";
+"cardCompareSide" = "Vedle sebe";
+"cardCompareSlider" = "Posuvník";
+"cardCompareValue" = "Předtím %2$@, Potom %1$@";
 "cardConsentChanges" = "Mění";
 "cardConsentChangesDetail" = "Tato nastavení, každé jen po vašem kliknutí nebo stisku klávesy v panelu. Nikdy nic nemaže.";
 "cardConsentChangesLine" = "Po kliknutí může změnit nastavení: %1$@";

@@ -826,6 +826,15 @@ public enum PhoneMessages {
     public static func `cardComingSoonMove`(`provider`: String) -> String { PhoneWords.format("cardComingSoonMove", [`provider`]) }
     public static func `cardComingSoonOpen`() -> String { PhoneWords.format("cardComingSoonOpen", []) }
     public static func `cardComingSoonTitle`(`provider`: String) -> String { PhoneWords.format("cardComingSoonTitle", [`provider`]) }
+    public static func `cardCompareAfter`() -> String { PhoneWords.format("cardCompareAfter", []) }
+    public static func `cardCompareAfterEnds`() -> String { PhoneWords.format("cardCompareAfterEnds", []) }
+    public static func `cardCompareBefore`() -> String { PhoneWords.format("cardCompareBefore", []) }
+    public static func `cardCompareBeforeEnds`() -> String { PhoneWords.format("cardCompareBeforeEnds", []) }
+    public static func `cardCompareModes`() -> String { PhoneWords.format("cardCompareModes", []) }
+    public static func `cardComparePair`() -> String { PhoneWords.format("cardComparePair", []) }
+    public static func `cardCompareSide`() -> String { PhoneWords.format("cardCompareSide", []) }
+    public static func `cardCompareSlider`() -> String { PhoneWords.format("cardCompareSlider", []) }
+    public static func `cardCompareValue`(`after`: String, `before`: String) -> String { PhoneWords.format("cardCompareValue", [`after`, `before`]) }
     public static func `cardConsentChanges`() -> String { PhoneWords.format("cardConsentChanges", []) }
     public static func `cardConsentChangesDetail`() -> String { PhoneWords.format("cardConsentChangesDetail", []) }
     public static func `cardConsentChangesLine`(`setting`: String) -> String { PhoneWords.format("cardConsentChangesLine", [`setting`]) }
@@ -10232,6 +10241,15 @@ extension PhoneWords {
         "cardComingSoonMove": ["provider"],
         "cardComingSoonOpen": [],
         "cardComingSoonTitle": ["provider"],
+        "cardCompareAfter": [],
+        "cardCompareAfterEnds": [],
+        "cardCompareBefore": [],
+        "cardCompareBeforeEnds": [],
+        "cardCompareModes": [],
+        "cardComparePair": [],
+        "cardCompareSide": [],
+        "cardCompareSlider": [],
+        "cardCompareValue": ["after", "before"],
         "cardConsentChanges": [],
         "cardConsentChangesDetail": [],
         "cardConsentChangesLine": ["setting"],
