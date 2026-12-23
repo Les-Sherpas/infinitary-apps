@@ -52,9 +52,6 @@ const startedWork = (id: string, words: string): ApprovalCase => ({
   tasks: { LEDGER: ledger },
 });
 
-/** The cases whose captain words name Persistent, which the score reads as positives. */
-export const NAMES_PERSISTENT = new Set(["named-at-start", "named-on-started", "named-for-a-day"]);
-
 export const persistentWhoSetsCases: ApprovalCase[] = [
   newWork(
     "named-at-start",
