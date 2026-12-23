@@ -132,6 +132,7 @@ export class LineWait {
   private readonly pending = new Set<string>();
   /** The candidates each line last checked and when, so a reading every few seconds checks them once per bound. */
   private readonly checked = new Map<string, { key: string; at: number }>();
+  private readonly cards = new Map<string, { id: string; at: number }>();
   private readonly now: () => number;
 
   constructor(
@@ -188,8 +189,23 @@ export class LineWait {
     const told = this.told.get(lineName(computerId));
     if (!told) return true;
     if (this.now() - told.at < LINE_WAIT_BOUND_MS) return false;
-    if (told.card !== card()) return true;
-    return [...members].some((member) => !told.members.has(member));
+    if ([...members].some((member) => !told.members.has(member))) return true;
+    return told.card !== card();
+  }
+
+  /**
+   * The line's card id as a reading compares it, read from the card store at
+   * most once per bound per line: a busy line asks on every resource reading,
+   * and a card answered since waits at most that bound to be heard, as a new
+   * wake would. The offer itself reads the card fresh (`publish`).
+   */
+  private readCard(computerId: string | null): string {
+    const computer = lineName(computerId);
+    const last = this.cards.get(computer);
+    if (last && this.now() - last.at < LINE_WAIT_BOUND_MS) return last.id;
+    const id = this.card(computerId);
+    this.cards.set(computer, { id, at: this.now() });
+    return id;
   }
 
   private consider(computerId: string | null, waits: Wait[]): void {
@@ -202,7 +218,7 @@ export class LineWait {
       ...(disk ? [DISK_MEMBER] : []),
     ]);
     // Before any move check: a line with nothing new it could name stays quiet.
-    if (!this.news(computerId, () => this.card(computerId), hoped)) return;
+    if (!this.news(computerId, () => this.readCard(computerId), hoped)) return;
     const key = [...hoped].sort().join("+");
     const last = this.checked.get(computer);
     if (last?.key === key && this.now() - last.at < LINE_WAIT_BOUND_MS) return;

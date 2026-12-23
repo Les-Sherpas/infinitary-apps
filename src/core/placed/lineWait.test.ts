@@ -455,9 +455,15 @@ it("offers every long wait in a computer's line on one card, each destination as
       "INF-10102",
     ]);
 
-    // Hours on, with nothing new, or with only a task the captain kept, the line stays quiet.
+    // Hours on, with nothing new, or with only a task the captain kept, the line stays quiet,
+    // and its readings, one every few seconds, read the card store once in the bound.
     now += 4 * WAIT;
-    watch.observe(view());
+    const readsPastBound = cardId.mock.calls.length;
+    for (let reading = 0; reading < 5; reading++) {
+      watch.observe(view());
+      now += 2_000;
+    }
+    expect(cardId).toHaveBeenCalledTimes(readsPastBound + 1);
     kept.add("5eed5eed");
     watch.observe(view());
     await new Promise((resolve) => setTimeout(resolve, 0));
