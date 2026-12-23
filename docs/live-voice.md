@@ -381,8 +381,11 @@ Both apps use the phone's own voice processing, which keeps the voice on the lou
 A phone that will not open it opens no call.
 The audio engine on iOS stops whenever its route's channels or rate change, turning voice processing on and headphones coming or going included, and iOS says so only afterwards (`AVAudioEngineConfigurationChange`).
 So `PhoneCallSoundKeeper` (`PhoneCallSoundKeeper.swift`) watches for that notice before it makes the engine and starts the same engine again at the new route's rate; it turns voice processing on once, since a new engine's would set off another notice.
-`PhoneCallSoundKeeperTests` checks that an engine stopped while the sound opens listens again, and that later changes make no new engine.
-On Android the recorder and player keep running when the route changes and the app only picks the device (`route`, `PhoneCallSound.kt`), so its sound needs no such step.
+A call with the first mate is held at arm's length, so its voice plays on the loudspeaker unless a headset, USB or Bluetooth device takes it.
+On iOS the session's `.defaultToSpeaker` alone may leave a voice-processing call on the earpiece, so after the engine first runs, after each restart and after each route change (`AVAudioSession.routeChangeNotification`) the keeper moves sound that is on the earpiece to the loudspeaker (`overrideOutputAudioPort(.speaker)`) and leaves wired, USB and Bluetooth outputs where they are.
+`PhoneCallSoundKeeperTests` checks that an engine stopped while the sound opens listens again, that later changes make no new engine, and that the earpiece alone is moved to the loudspeaker.
+On Android the recorder and player keep running when the route changes and the app only picks the device, the headset while one is connected and otherwise the loudspeaker (`route`, `PhoneCallSound.kt`), so its sound needs no such step.
+Each phone tells the home where the voice plays, by kind alone, once its sound opens and on each change (`inf:call:output`), only to a home that lists `call-output`; the home keeps it only in the call-start trace ("The call-start trace").
 Speech leaves in pieces of 100 ms; past two seconds of pieces the home has not answered, new speech is dropped rather than heard late.
 
 **Mute.**
@@ -430,10 +433,11 @@ Each line has `ms` since the call or the reopened session started:
 - `score`, the speech detector's highest chance of speech in the next piece it read, when a quiet call runs;
 - `provider` for each provider event by type, with the audio times it names (`audioStartMs`, `audioEndMs`); audio, transcript and argument deltas are left out;
 - `heard` and `said`, how many words one side's transcript held, timed by its first piece, never the words;
+- `output`, where the phone that started the call plays the voice (`loudspeaker`, `earpiece`, `wired`, `bluetooth` or `other`, never a device's name), as it says at the call's start and on each change ("From a phone");
 - `session` when a quiet call reopens, saying why (`speech`, `work` or `move`) and where in the call's audio the new session starts;
 - `end` with why the call ended.
 
-These tell apart why a call's first words go missing: speech already loud in the first pieces was under way before the microphone opened; speech that stops and starts again within about a second, with the words heard split into two turns, is a turn the provider ended at a pause; loudness rising while the detector's score stays low is the microphone's own processing settling.
+These tell apart why a call's first words go missing, or why the person may not hear the voice's first reply: speech already loud in the first pieces was under way before the microphone opened; speech that stops and starts again within about a second, with the words heard split into two turns, is a turn the provider ended at a pause; loudness rising while the detector's score stays low is the microphone's own processing settling; a phone's `output` of `earpiece` is a voice played where a phone held at arm's length is not heard.
 A trace never holds words or audio and is never sent anywhere; traces older than 7 days are deleted when a call starts and when the app starts, on every build, so a computer moved off alpha keeps none past its week.
 A stable build writes no trace (`buildCallTraces`).
 

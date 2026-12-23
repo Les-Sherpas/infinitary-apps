@@ -1,4 +1,8 @@
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { type Card, cardSchema } from "@shared/cards";
+import { callChannels } from "@shared/channels/call";
 import type { FmEvent } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import { KEYBOARD_COMMANDS } from "@shared/keyboardCommands";
@@ -23,6 +27,7 @@ import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { type CallFirstMate, Calls, LIVE_VOICE_CALL_PURPOSE } from "./calls";
+import { callTraces } from "./callTrace";
 import type { LiveVoiceKeys } from "./liveVoiceKeys";
 import {
   LIVE_VOICE_CHECK_PURPOSE,
@@ -541,6 +546,50 @@ describe("a call", () => {
       "the call ending",
     );
     expect(heard.at(-1)).toMatchObject({ ended: "provider-closed" });
+  });
+
+  // INF-16277's plan, part iphone-call-speaker: "the home's call-start trace records which output each phone app played
+  // the voice on", by its kind alone, never a device name.
+  it("keeps where the phone plays the voice in the call's trace, for this call alone", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "call-output-"));
+    try {
+      const traced = new Calls({
+        voices: models,
+        firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+        card: () => undefined,
+        onEvent: () => () => {},
+        recordUsage: () => {},
+        traces: callTraces(dir),
+      });
+      pickGrok();
+      const started = await traced.start({}, { ...listener, phone: true });
+      if (!started.started) throw new Error(`call did not start: ${started.reason}`);
+      traced.output(started.callId, "earpiece");
+      traced.output("another-call", "wired");
+      traced.output(started.callId, "loudspeaker");
+      traced.end(started.callId);
+      traced.output(started.callId, "bluetooth");
+      // The end line is written last, so once it is in the file every earlier line is too.
+      let lines: { event: string; kind?: string }[] = [];
+      for (let tries = 0; tries < 400 && lines.at(-1)?.event !== "end"; tries += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        const [name] = await readdir(dir);
+        const text = name ? await readFile(join(dir, name), "utf8") : "";
+        lines = text.trim()
+          ? text
+              .trim()
+              .split("\n")
+              .map((line) => JSON.parse(line))
+          : [];
+      }
+      expect(lines.at(-1)?.event).toBe("end");
+      const outputs = lines.filter((line) => line.event === "output").map((line) => line.kind);
+      expect(outputs).toEqual(["earpiece", "loudspeaker"]);
+      const request = callChannels["inf:call:output"].request;
+      expect(request.safeParse([started.callId, "AirPods Pro"]).success).toBe(false);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 
   it("refuses a second call while one is on, and a call with no live voice model picked", async () => {

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Card } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
-import type { CallEnd, CallLive, CallMoved, CallStarted } from "@shared/liveVoice";
+import type { CallEnd, CallLive, CallMoved, CallOutput, CallStarted } from "@shared/liveVoice";
 import { isVoiceCardAct, isVoiceMove, type VoiceCardAct, type VoiceMove } from "@shared/voiceMoves";
 import { asTheVoice } from "../askedFromTheCommand";
 import {
@@ -230,6 +230,11 @@ export class Calls {
     const piece = Buffer.from(pcm, "base64");
     call.trace.piece(piece);
     call.opened.session.sendAudio(piece);
+  }
+
+  /** Where the phone that started the call plays the voice now (`call-output`); only the trace keeps it. */
+  output(callId: string, output: CallOutput): void {
+    this.current(callId)?.trace.output(output);
   }
 
   /** The card in front changed, or none is. */
