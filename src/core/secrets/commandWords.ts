@@ -117,6 +117,14 @@ export const SECRETS_CHECK_WORDS = {
   // i18n-exempt: served to the asking agent, which reads English
   passesNow:
     "Nothing was asked: this request did not pass its checks when it was asked, but the same run passes them now. Inject it again with a new --id.",
+  /**
+   * Beside an inject that answered `denied` because its --id names a use the
+   * captain refused, such as with Not now, while the same run's check would
+   * ask (#505): that --id stays spent, so only a new one raises a card.
+   */
+  // i18n-exempt: served to the asking agent, which reads English
+  refused:
+    "The captain refused this use, so this --id answers with that refusal again: it raised no card and allows nothing. Once the captain asks you to run it, inject it again with a new --id to raise a new approval card.",
 } as const;
 
 /**
