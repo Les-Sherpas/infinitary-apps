@@ -302,6 +302,7 @@ type PersonalizeOptions = Pick<
   | "personal"
   | "removePersonal"
   | "uninstallPlugin"
+  | "forgetPress"
   | "personalWorkspaceDir"
   | "runbookOwnsLayout"
   | "gates"

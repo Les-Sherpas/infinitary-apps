@@ -1639,6 +1639,11 @@ export type FirstmateApi = {
       allow: (extensionId: string) => Promise<boolean>;
       /** The captain's Ask the first mate on a panel whose reads keep failing. */
       askFirstmate: (extensionId: string) => Promise<boolean>;
+      /**
+       * The captain's first press in a panel's page, as the window counts their
+       * gestures in a frame: its pages may start sound from their next load on.
+       */
+      pressed: (extensionId: string) => Promise<boolean>;
       /** The captain's Remove of their own or an added panel, after its question. */
       offPanels: () => Promise<OffPanel[]>;
       remove: (extensionId: string, confirmed?: OffPanel) => Promise<PanelRemoveAnswer>;

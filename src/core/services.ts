@@ -764,6 +764,7 @@ export async function createServices(
     host,
     paths,
     db,
+    settings,
     store: personalStore,
     repos,
     knowledge,

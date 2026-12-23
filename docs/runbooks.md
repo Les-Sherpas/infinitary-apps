@@ -114,7 +114,7 @@ The exact names it reads, each integration's rule and reason, the moves and sett
 A panel whose files on disk ask for more than was agreed, or one with no recorded agreement, mounts nothing and says to add its runbook again; a project runbook's panel with no recorded agreement says instead that Allow on its runbook's row in Settings → Runbooks asks, as that row and the phone's Runbooks page offer it.
 Settings → Runbooks names a runbook's panels under its switch.
 An added runbook is read only under its record's id: files changed to name another runbook are listed as not available, never served under that one's agreement.
-Removing an added runbook clears every slice of saved data its id owns, whatever its files list now; asking the first mate to remove a runbook's panel answers that its runbook's switch takes it away.
+Removing an added runbook clears every slice of saved data its id owns, whatever its files list now, and forgets the captain's press in its panels, so a panel it brings back waits for a press before it starts sound (`docs/live-prototype-security.md`, "Sound"); asking the first mate to remove a runbook's panel answers that its runbook's switch takes it away.
 The same folder can still be added as a panel of its own through the installer's separate panel card, with its own record, grant and lifecycle.
 
 ### Built-in panels

@@ -311872,6 +311872,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      * Allow, which puts up its add card.
      */
     asksMore: literal(true).optional(),
+    /**
+     * The captain has pressed in its page before (docs/live-prototype-security.md,
+     * "Sound"): the window hands its pages sound, so they may start it with no
+     * press of their own. Never on a draft.
+     */
+    pressed: literal(true).optional(),
     title: string().min(1).max(40),
     sharedData: literal(true).optional(),
     placement: personalPlacementSchema,

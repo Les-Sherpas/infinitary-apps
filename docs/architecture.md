@@ -197,7 +197,7 @@ The session factory is the seam a session placed on another computer opens throu
 
 Non-negotiable baseline (enforced by a startup assertion in dev builds):
 
-- **BrowserWindow**: `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, `webSecurity: true`.
+- **BrowserWindow**: `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, `webSecurity: true`, `autoplayPolicy: "document-user-activation-required"` (a frame starts no sound before a press inside it, and a panel's none before the captain has pressed in that panel once; the page itself is given one, `docs/live-prototype-security.md` "Sound").
   Single app window; no `webview` tag; no remote content in it.
   The one other surface is a task browser's hidden page (below).
 - **CSP** via `onHeadersReceived` + meta fallback: `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: app-frame:; font-src 'self' app-frame:; connect-src 'self' app-model:; media-src 'self' app-frame://media; worker-src 'self' blob:; frame-src 'self' app-frame:` (frame-src for sandboxed card bodies, §11, and for the plugin frame documents the shell serves, §18; img-src for the verified card pictures it serves, card pictures phase 2; media-src for the verified demo recordings the picture viewer plays, docs/card-authoring.md "Demo recordings").

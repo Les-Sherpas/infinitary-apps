@@ -1514,6 +1514,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return runbook ? services.projectRunbooks.allow(runbook) : false;
     },
     "inf:plugins:ask-firstmate": (extensionId) => services.personal.askFirstmate(extensionId),
+    "inf:plugins:pressed": (extensionId) => services.personal.notePressed(extensionId),
     "inf:plugins:off-panels": () => services.personal.offPanels(),
     "inf:plugins:remove": (extensionId, source) => services.removePanel(extensionId, source),
     "inf:plugins:integrations": (extensionId, request, options) =>

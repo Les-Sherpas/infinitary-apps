@@ -767,6 +767,9 @@ describe("ipc contract", () => {
       "inf:plugins:off-panels",
       "inf:plugins:personal:list",
       "inf:plugins:personal:mounts",
+      // A panel the captain pressed in from any window may start sound on its later loads
+      // (docs/live-prototype-security.md, "Sound").
+      "inf:plugins:pressed",
       "inf:plugins:remove",
       "inf:plugins:retry",
       // The captain asked why the Batches panel on another device shows no Start or Pause:
