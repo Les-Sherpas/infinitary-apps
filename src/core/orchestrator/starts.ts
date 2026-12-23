@@ -472,7 +472,7 @@ export class CrewStarts {
     const machine = this.core.facts.machineOf(taskId);
     const placed = machine !== LOCAL_MACHINE_ID;
     // Before any order of the start reaches that computer (`TaskStarts.beginStay`).
-    this.core.options.tasks.starts.beginStay(taskId, placed ? machine : null);
+    this.core.options.tasks.starts.beginStay(taskId, record?.deviceId ?? null);
     // A folder repair (INF-549) works in its project's own folder, as the
     // personal workspace does, with none of that workspace's own rules.
     const inPlace = !live && !placed && this.core.facts.worksInPlace(taskId);
