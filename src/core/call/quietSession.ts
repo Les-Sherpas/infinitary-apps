@@ -3,9 +3,11 @@ import { OneStream } from "./novaVoice";
 import type { SpeechDetector } from "./speechDetector";
 import {
   type Carry,
+  failureOf,
   type Said,
   VOICE_INPUT_RATE,
   type VoiceClosed,
+  type VoiceClosedDetail,
   type VoiceEvents,
   type VoicePressArgs,
   type VoiceSession,
@@ -181,7 +183,7 @@ export async function openQuietVoice(input: {
   const line = new OneStream<VoiceSession | undefined, Piece>(undefined, put);
   line.hold();
 
-  const finish = (how: VoiceClosed, detail?: string) => {
+  const finish = (how: VoiceClosed, detail?: VoiceClosedDetail) => {
     if (done) return;
     done = true;
     clearInterval(tick);
@@ -312,7 +314,7 @@ export async function openQuietVoice(input: {
         openedAt = active = Date.now();
         line.release(next);
       },
-      (error: unknown) => finish("failed", error instanceof Error ? error.message : ""),
+      (error: unknown) => finish("failed", { error: failureOf(error) }),
     );
   };
 

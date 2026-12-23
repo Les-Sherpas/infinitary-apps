@@ -195,9 +195,9 @@ export class VoiceStandIn {
     this.speak([{ type: "input_audio_buffer.speech_started" }]);
   }
 
-  /** Closes the session from the provider's side. */
-  hangUp(): void {
-    this.socket?.close(1000, "done");
+  /** Closes the session from the provider's side, with the close code and reason given. */
+  hangUp(code = 1000, reason = "done"): void {
+    this.socket?.close(code, reason);
   }
 
   async stop(): Promise<void> {

@@ -52,7 +52,7 @@ export type VoiceEvents = {
    * provider ended it refusing what the session sent, as Gemini's
    * `GEMINI_REFUSED` close says.
    */
-  closed(how: VoiceClosed, detail?: string): void;
+  closed(how: VoiceClosed, detail?: VoiceClosedDetail): void;
   /** The provider's handle on the conversation so far, which a new session can resume from. */
   resumable?(handle: string): void;
   /** The provider will end the session soon, as Gemini's GoAway says. */
@@ -61,7 +61,7 @@ export type VoiceEvents = {
   taken?(item?: string): void;
   /**
    * An event from the provider, by its type and the audio times it names, for
-   * the call-start trace; audio, transcript and argument deltas are left out.
+   * the call trace; audio, transcript and argument deltas are left out.
    */
   provider?(event: ProviderEvent): void;
   /** The speech detector's highest score in the next piece of the person's audio it read. */
@@ -72,6 +72,44 @@ export type VoiceEvents = {
 
 /** How a session ended (`VoiceEvents.closed`). */
 export type VoiceClosed = "provider-closed" | "provider-refused" | "failed";
+
+/**
+ * What a session's end said, as far as the session heard it, for the call's
+ * trace (`callTrace.ts`): the socket's close code and the provider's reason,
+ * the provider's message that ended it, or what failed.
+ */
+export type VoiceClosedDetail = {
+  /** The WebSocket close code; 1006 when the connection went with no close from the provider. */
+  code?: number;
+  /** The provider's words in its close frame. */
+  reason?: string;
+  /** The provider's message that ended the session, by its type, such as GPT-Live's `session.closed`. */
+  type?: string;
+  /** What failed, with what caused it (`failureOf`). */
+  error?: string;
+};
+
+/** A socket's close as a session's end names it, from ws's `close` event. */
+export function socketClosed(code: unknown, reason: unknown): VoiceClosedDetail {
+  const words = Buffer.isBuffer(reason) ? reason.toString("utf8") : "";
+  return { ...(typeof code === "number" ? { code } : {}), ...(words ? { reason: words } : {}) };
+}
+
+/**
+ * What an error says, with what caused it: a session that could not open
+ * throws `NoVoice`, whose cause holds the provider's own answer, such as
+ * `Unexpected server response: 429`.
+ */
+export function failureOf(error: unknown): string {
+  const words: string[] = [];
+  let at = error;
+  // A cause chain may loop back on itself.
+  for (let depth = 0; at instanceof Error && depth < 4; depth += 1) {
+    if (at.message) words.push(at.message);
+    at = at.cause;
+  }
+  return words.join(": ");
+}
 
 /** One side's words on the call, as a new session is told them. */
 export type Said = { role: "USER" | "ASSISTANT"; text: string };
@@ -576,15 +614,15 @@ export async function openRealtimeVoice(input: {
       }
     }
   });
-  socket.on("close", () => {
+  socket.on("close", (code: number, reason: Buffer) => {
     if (closed) return;
     closed = true;
-    input.events.closed("provider-closed");
+    input.events.closed("provider-closed", socketClosed(code, reason));
   });
   socket.on("error", (error: Error) => {
     if (closed) return;
     closed = true;
-    input.events.closed("failed", error.message);
+    input.events.closed("failed", { error: error.message });
   });
   return {
     sendAudio(pcm) {
@@ -788,15 +826,18 @@ export async function openGeminiVoice(input: {
       });
     }
   });
-  socket.on("close", (code: number) => {
+  socket.on("close", (code: number, reason: Buffer) => {
     if (closed) return;
     closed = true;
-    input.events.closed(code === GEMINI_REFUSED ? "provider-refused" : "provider-closed");
+    input.events.closed(
+      code === GEMINI_REFUSED ? "provider-refused" : "provider-closed",
+      socketClosed(code, reason),
+    );
   });
   socket.on("error", (error: Error) => {
     if (closed) return;
     closed = true;
-    input.events.closed("failed", error.message);
+    input.events.closed("failed", { error: error.message });
   });
   return {
     sendAudio(pcm) {

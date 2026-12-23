@@ -78,7 +78,7 @@ export type AppPaths = {
   claudeRenewalRecordPath: string;
   /** Each failed try at a direct Mac copy's update on this computer, newest last (`macUpdateFailures.ts`); never sent. */
   updateFailureRecordPath: string;
-  /** The call-start traces on the first mate's computer (`callTrace.ts`), kept a week; never sent. */
+  /** The call traces on the first mate's computer (`callTrace.ts`), kept a week; never sent. */
   callTracesDir: string;
   /**
    * The task channel's keys (docs/axi-commands.md, "The channel"): 0700,

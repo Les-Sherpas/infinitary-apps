@@ -28,7 +28,13 @@ import {
   voiceCardAct,
   voiceHoldOf,
 } from "./voiceCardActs";
-import type { VoiceEvents, VoicePressArgs, VoiceUsage } from "./voiceSession";
+import {
+  failureOf,
+  type VoiceClosedDetail,
+  type VoiceEvents,
+  type VoicePressArgs,
+  type VoiceUsage,
+} from "./voiceSession";
 
 /**
  * A call with the first mate (docs/live-voice.md): the live voice model the
@@ -209,7 +215,7 @@ export class Calls {
       );
     } catch (error) {
       const reason = error instanceof NoVoice ? endOf(error.why) : "failed";
-      this.finish(call, reason);
+      this.finish(call, reason, { error: failureOf(error) });
       return { started: false, reason };
     }
     if (call.ended) {
@@ -293,7 +299,8 @@ export class Calls {
     return call && !call.ended && call.id === callId ? call : undefined;
   }
 
-  private finish(call: Call, reason: CallEnd): void {
+  /** Ends the call; `detail` is what its session's end said, which only the trace keeps. */
+  private finish(call: Call, reason: CallEnd, detail?: VoiceClosedDetail): void {
     if (call.ended) return;
     call.ended = true;
     delete call.arm;
@@ -303,7 +310,7 @@ export class Calls {
     for (const { timer } of call.moves.values()) clearTimeout(timer);
     call.moves.clear();
     call.opened?.session.close();
-    void call.trace.end(reason);
+    void call.trace.end(reason, detail);
     call.listener.hear({
       kind: "state",
       callId: call.id,
@@ -388,7 +395,8 @@ export class Calls {
           usage,
         });
       },
-      closed: (how) => this.finish(call, how === "failed" ? "failed" : "provider-closed"),
+      closed: (how, detail) =>
+        this.finish(call, how === "failed" ? "failed" : "provider-closed", detail),
       taken: (item) => {
         if (!item || call.taken.has(item)) return;
         call.taken.set(item, ++call.tick);

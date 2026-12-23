@@ -269,7 +269,11 @@ describe.each(VOICES)("%s", (_name, pick, reached, expected) => {
 });
 
 describe("a provider's own terms", () => {
-  const open = async (source: LiveVoiceSource, model: string) => {
+  const open = async (
+    source: LiveVoiceSource,
+    model: string,
+    closed: VoiceEvents["closed"] = () => {},
+  ) => {
     withEvery();
     settings.setLiveVoice({
       version: 1,
@@ -279,8 +283,26 @@ describe("a provider's own terms", () => {
     const silent = () => {};
     const events = { audio: silent, cut: silent, heard: silent, said: silent, work: silent };
     const models = new LiveVoiceModels(options);
-    return models.open(CALL_SETUP, { ...events, usage: silent, closed: silent });
+    return models.open(CALL_SETUP, { ...events, usage: silent, closed });
   };
+
+  // INF-16639: the call's trace keeps how a provider closed its session.
+  it.each([
+    ["openai", GPT_LIVE_MODEL],
+    ["openai", "gpt-realtime-2.1"],
+    ["openrouter", "x-ai/grok-voice"],
+  ] as const)(
+    "tells a call on %s's %s the code and reason its provider closed it with",
+    async (source, model) => {
+      const closed: Parameters<VoiceEvents["closed"]>[] = [];
+      await open(source, model, (...args) => closed.push(args));
+      voice.hangUp(1011, "Internal error encountered.");
+      await until(() => closed[0], "the provider's close");
+      expect(closed).toEqual([
+        ["provider-closed", { code: 1011, reason: "Internal error encountered." }],
+      ]);
+    },
+  );
 
   // A real GPT-Live session stayed silent at the test call's words, and answered in the next one.
   it.each([
@@ -395,6 +417,40 @@ describe("a Gemini model that closes the test call", () => {
   });
 
   afterEach(() => gemini.stop());
+
+  // INF-16639: the call's trace keeps the code and reason Google closed a call's session with.
+  it.each([
+    ["provider-closed", 1011, "Internal error encountered."],
+    [
+      "provider-refused",
+      1007,
+      "client_content turns are not supported for this model. Send audio using realtime_input.audio instead.",
+    ],
+  ] as const)(
+    "tells a call Google ended it as %s with its code and reason",
+    async (how, code, reason) => {
+      settings.setLiveVoice({
+        version: 1,
+        pick: { source: "gemini", model: TRANSLATE.model },
+        approvals: { gemini: LIVE_VOICE_APPROVAL_VERSION },
+      });
+      gemini.closes = { at: "message", code, reason };
+      const closed: Parameters<VoiceEvents["closed"]>[] = [];
+      const silent = () => {};
+      const { session } = await new LiveVoiceModels(options).open(CALL_SETUP, {
+        audio: silent,
+        cut: silent,
+        heard: silent,
+        said: silent,
+        work: silent,
+        usage: silent,
+        closed: (...args) => closed.push(args),
+      });
+      session.setCard(undefined);
+      await until(() => closed[0], "Google's close");
+      expect(closed).toEqual([[how, { code, reason }]]);
+    },
+  );
 
   it.each<[string, GeminiStandInClose, { model: string; name: string }, LiveVoiceCheck]>([
     [
