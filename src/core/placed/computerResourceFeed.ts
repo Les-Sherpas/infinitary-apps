@@ -25,7 +25,8 @@ export class ComputerResourceFeed {
   /** Until when a task record's Use cell asks (`readForUse`). */
   private useUntil = 0;
   private stopIdle?: () => void;
-  private timer: ReturnType<typeof setTimeout> | undefined;
+  /** Cancels the one waiting round. */
+  private timer: (() => void) | undefined;
   /** When the waiting round was set, and how long it waits, so a full-rate ask can bring it forward. */
   private timerSet = 0;
   private timerWait = 0;
@@ -67,6 +68,12 @@ export class ComputerResourceFeed {
       now?: () => number;
       /** Times its rounds and their pushes for the freeze recorder (`PassSteps.run`), tallied. */
       step?: StepRunner;
+      /**
+       * Sets the waiting round's timer and returns its cancel; Node's own
+       * unless told, so a check can count this feed's rounds apart from the
+       * other timers its process holds.
+       */
+      setTimer?: (run: () => void, ms: number) => () => void;
     },
   ) {
     const changed = () => {
@@ -188,7 +195,7 @@ export class ComputerResourceFeed {
 
   dispose(): void {
     this.stopped = true;
-    if (this.timer) clearTimeout(this.timer);
+    this.timer?.();
     this.stopIdle?.();
     this.timer = undefined;
     this.started.clear();
@@ -215,11 +222,10 @@ export class ComputerResourceFeed {
   private wait(ms: number): void {
     this.timerSet = this.now();
     this.timerWait = ms;
-    this.timer = setTimeout(
+    this.timer = (this.options.setTimer ?? unrefTimer)(
       () => this.step("resource-feed", () => this.tick(), { tally: true }),
       ms,
     );
-    this.timer.unref();
   }
 
   /**
@@ -229,7 +235,7 @@ export class ComputerResourceFeed {
    */
   private hasten(): void {
     if (!this.timer || this.timerWait <= RESOURCE_REFRESH_MS || this.onlyUseCellsAsk()) return;
-    clearTimeout(this.timer);
+    this.timer();
     const set = this.timerSet;
     this.wait(Math.max(0, set + RESOURCE_REFRESH_MS - this.now()));
     this.timerSet = set;
@@ -324,6 +330,12 @@ export class ComputerResourceFeed {
   private now(): number {
     return (this.options.now ?? (() => performance.now()))();
   }
+}
+
+function unrefTimer(run: () => void, ms: number): () => void {
+  const timer = setTimeout(run, ms);
+  timer.unref();
+  return () => clearTimeout(timer);
 }
 
 /**
