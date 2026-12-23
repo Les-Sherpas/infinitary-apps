@@ -99,7 +99,8 @@ After a live change a lane's page is clamped to the pages it still has.
 ### Your asks
 
 Your asks lists each of your followed messages whose own work holds a task the board lists: the open work list's rule (`AskEnding.ownWork`), so work a message only tied in, such as a question about a task, is left out, and a message you took back is not listed.
-The home serves it as the panel read `tasks.asks`, newest first, at most 200 messages, each with when you sent it, its words cut at 280 characters and its tasks; the read builds again at most every two seconds while the board moves, reading the words of only the messages it lists.
+The home serves it as the panel read `tasks.asks`, newest first, at most 200 messages, each with when you sent it, its words cut at 280 characters and its tasks; the read builds again at most every two seconds while the board moves.
+It starts from the tasks that can keep a message (those the board lists and those a merge closed in the last 30 days), reads the messages above them (`TaskCapture.asksAbove`), and reads words only for the messages it lists, so a long history of messages costs it nothing.
 Its seq counts on from the home's clock, and a window takes any answer whose seq differs from the one it holds, so a home that restarted, updated or moved replaces what another computer's window shows.
 Its button's count is the asks the view lists under the project chip, the tag and Find; an app from before has no such read, and its board shows no Your asks.
 

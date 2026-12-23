@@ -112,21 +112,38 @@ export class AskBoard {
         )
         .map((task) => task.id),
     );
-    const messages = this.host.tasks.capture.followedAsksNewest();
     // A message whose own work holds no listed task may still keep merged
     // work closed before the board's week, until its change is in effect.
     const keepFrom = now - ASK_KEEP_MS;
+    const merged = new Set(this.host.tasks.mergedSince(now - ASK_RELEASE_LOOKBACK_MS));
+    // The walk starts from the work that can keep a message, never from the
+    // whole followed history: on a long record that walk held the core
+    // thread 0.3 s a build and over 1 s after a start.
+    const reached = this.host.tasks.readProjection(() => {
+      const ids = new Set<string>();
+      for (const id of [...listed, ...merged])
+        for (const ask of this.host.tasks.capture.asksAbove(id, false)) ids.add(ask.id);
+      return ids;
+    });
+    const messages = this.host.tasks.capture
+      .followedAsksNewest()
+      .filter((message) => reached.has(message.id));
     const ownByAsk = this.host.ending.ownWorkOf(
       messages.map((message) => message.id),
       (own) => listedCount(own, listed) >= ASKS_LISTED,
     );
-    const ownIds = [...new Set([...ownByAsk.values()].flat().map((task) => task.id))];
-    const records = new Map(this.host.tasks.getMany(ownIds).map((record) => [record.id, record]));
+    const ownIds = new Set([...ownByAsk.values()].flat().map((task) => task.id));
+    // Only merged work needs its whole record: its receipt names the commit
+    // a release fact reads, and its close when it leaves.
+    const records = new Map(
+      this.host.tasks
+        .getMany([...ownIds].filter((id) => merged.has(id)))
+        .map((record) => [record.id, record]),
+    );
     const wants: ReleaseWant[] = [];
     for (const record of records.values()) {
       if (record.status !== "done" || !isMerge(record) || !record.repoId) continue;
       const offBoard = !listed.has(record.id);
-      if (offBoard && (record.closedAt ?? 0) < now - ASK_RELEASE_LOOKBACK_MS) continue;
       const commit = currentReceipt(record)?.sha;
       const folder = this.host.folder(record.repoId);
       if (commit && folder)
@@ -146,11 +163,15 @@ export class AskBoard {
       if (!own) continue;
       const taskIds: string[] = [];
       for (const task of own) {
-        const record = records.get(task.id);
-        if (!record || record.status === "dropped") continue;
-        if (listed.has(task.id) || keptAfterWeek(record, facts.get(task.id), keepFrom)) {
+        if (task.status === "dropped") continue;
+        if (listed.has(task.id)) {
           taskIds.push(task.id);
-          if (!listed.has(task.id)) kept.add(task.id);
+          continue;
+        }
+        const record = records.get(task.id);
+        if (record && keptAfterWeek(record, facts.get(task.id), keepFrom)) {
+          taskIds.push(task.id);
+          kept.add(task.id);
         }
       }
       if (taskIds.length === 0) continue;

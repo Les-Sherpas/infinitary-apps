@@ -662,6 +662,11 @@ export class TaskService {
     return this.writer.store.listClosedRetentionFields(from, upTo);
   }
 
+  /** The tasks a merge closed since `from`, without composing them. */
+  mergedSince(from: number): string[] {
+    return this.writer.store.mergedSince(from);
+  }
+
   /** These tasks' retention fields, those that still exist, without composing them. */
   retentionFields(ids: readonly string[]): TaskRetentionFields[] {
     return this.writer.store.retentionFields(ids);

@@ -1072,6 +1072,20 @@ export class TaskStore {
     return this.retentionRows(`${where} AND ${EVERY_STATUS}`, ...bounds.map(([, value]) => value));
   }
 
+  /**
+   * The tasks a merge closed since `from`, sought through the index on
+   * closes (`tasks_status_reads`) without composing a record: Your asks reads
+   * them each build (docs/task-board.md, "Your asks").
+   */
+  mergedSince(from: number): string[] {
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT t.id FROM tasks t WHERE t.closed_at >= ? AND ${EVERY_STATUS} AND t.status = 'done' AND t.closed_reason IN ('merged', 'landed')`,
+    ).all(from) as Pick<Row, "id">[];
+    return rows.map((row) => row.id);
+  }
+
   /** These tasks' retention fields, those that still exist, without composing a record. */
   retentionFields(ids: readonly string[]): TaskRetentionFields[] {
     if (ids.length === 0) return [];
