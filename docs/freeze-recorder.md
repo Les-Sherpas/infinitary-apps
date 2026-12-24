@@ -146,13 +146,23 @@ A task's close (`TaskClosing.closeTask`) runs each of its synchronous parts as a
 - `close-approvals`: removing the task's place in the merge line.
 - `close-record`: closing the record and purging its lane and queued wakes in one transaction.
 - `close-cards`: retiring its cards, placing the outcome and releasing its kept notes.
-- `close-asks`: letting the first mate's answer check read how each of the captain's messages now stands.
+- `close-asks`: asking for the first mate's answer check, which runs apart (`answer-check`, "Work outside the pass").
 - `close-broadcast`: scheduling the cards' broadcast and asking the presentation pass for the crew counts.
 - `close-children`: starting the delivery tasks' closes, such as its review's, which run beside the folder cleanup after it.
 - `close-worktree`: starting the working copy's retirement, once the programs holding its folders have ended.
-- `close-gates`: the sweep of the rows that waited on the task.
+- `close-gates`: the sweep of the rows that waited on the task, on a turn of its own (`takeOwnTurn`), since the board update the close set off is often due by then.
 
 A part the close awaits is timed only to its synchronous start, so the waits between parts, such as for the crewmate's stop, are in no step.
+Before its first part a close reads the crewmate's sessions ahead,
+a slice at a time (`TaskClosing.readAhead`; `docs/task-record.md`, "A finished task's time, kept"),
+so `close-record` parses only what was written since.
+A slice is a few milliseconds of parsing and runs in no step.
+Then `close-ahead` runs the whole time read once, on a turn of its own, so `close-record` finds the task's events and cards already read.
+
+The parts of a close that take a turn of their own (`close-ahead`, `close-gates`, `answer-check` and `presentation-refresh`) share one line (`src/core/ownTurns.ts`).
+A timer and then an immediate each would not keep them apart: timers a busy computer made late fire in one turn, and so do the immediates they set.
+Between two of the line's parts the loop runs the timers due by then, the heartbeat among them,
+and a part whose turn has already run other work, such as a board push that came due, takes the next one.
 
 ## Work outside the pass
 
@@ -160,6 +170,15 @@ INF-7202 found that timed steps covered a third of the stall time outside a memo
 The same runner times it (`StepRunner`, `CoreServices.step`), so its stalls are tagged and its time lands in the pass record:
 
 - `turn-end`: a crewmate turn's end (`CrewTurns.turnComplete`), and `firstmate-turn-end`, the first mate's (`FirstmateAgent.closeTurn` and the intake's turn end).
+  A crewmate turn's end saves its report, its handled guidance, its idle state and its session in one commit, since each commit runs every listener to a task change.
+- `answer-check`: the first mate's look at how each of the captain's messages stands after a task's close or a card's answer (`FirstmateAgent.checkAnswersSoon`), once for every change within 120 ms.
+  It waits past the board push the same change sets off and runs before the presentation pass,
+  so the three hold the main thread apart;
+  it and that pass each run on an event-loop turn of its own,
+  for when a busy computer makes all three late;
+  while the first mate's turn runs,
+  that turn's end reads them instead.
+  Then it delivers what it queued, such as the one retry for a message left without an answer, so that does not wait for the minute's tick.
 - `message:<channel>`, tallied: every message on the app's connections, a window's, a phone's or another computer's, as the core's dispatcher starts answering it; a request queued behind others runs its handler later as `handler:<channel>`, tallied too.
 - `settle-facts` and `held-recheck`: the check watch's work once its reads came back, and `evidence-record`, a check reading's record writes (`ChangeChecks.readWatched`), each reading's in an event-loop turn of its own.
 - `card-broadcast`, `card-presentation` and `card-order`: the card stack's broadcast timer, its presentation check, and its order check after a task change (`StackOrder`).

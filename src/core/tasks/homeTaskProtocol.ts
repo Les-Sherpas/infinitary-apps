@@ -2,6 +2,7 @@ import type { CardObservation } from "@shared/cards";
 import type { LoadRun } from "@shared/load";
 import type { TaskTime } from "@shared/taskTime";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import { takeOwnTurn } from "../ownTurns";
 import { type AppPaths, crewmateCardPicturesDir } from "../paths";
 import { readKeptValidationEvidence } from "../pi/validationEvidence";
 import type { RecordReader } from "../recordReads/recordReader";
@@ -19,7 +20,7 @@ import type { startHomeCrewRecords } from "./homeCrewRecords";
 import { TaskProtocol } from "./taskProtocol";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
 import type { TaskService } from "./taskService";
-import { taskTimeFrom } from "./taskTimeRead";
+import { TIME_EVENT_KINDS, taskTimeFrom } from "./taskTimeRead";
 
 /**
  * What the task protocol reads from work built after it: each is filled in
@@ -63,6 +64,7 @@ export function startHomeTaskProtocol({
   modelLabel,
   step,
   currentStep,
+  ownTurn = takeOwnTurn,
   broadcastEvent,
   emit,
 }: {
@@ -78,6 +80,8 @@ export function startHomeTaskProtocol({
   modelLabel: (model: string) => string | undefined;
   step: NonNullable<TaskProtocolOptions["step"]>;
   currentStep?: TaskProtocolOptions["currentStep"];
+  /** Settles on an event-loop turn of its own. */
+  ownTurn?: () => Promise<void>;
   broadcastEvent: TaskProtocolOptions["broadcastEvent"];
   emit: TaskProtocolOptions["emit"];
 }): {
@@ -92,7 +96,7 @@ export function startHomeTaskProtocol({
   // close keeps its totals (docs/task-record.md, "A finished task's time, kept").
   const timeOf = (
     record: TaskRecord,
-    events: readonly TaskEvent[] = tasks.timeline(record.id),
+    events: readonly TaskEvent[] = tasks.eventsOfKinds(record.id, TIME_EVENT_KINDS),
     observations: readonly CardObservation[] = cardStore.observationsForTask(record.id),
   ) =>
     taskTimeFrom({
@@ -106,7 +110,19 @@ export function startHomeTaskProtocol({
       now: Date.now(),
     });
   // Each close keeps the totals of the same read, once, in its own commit.
-  tasks.keepTimeAtClose((record) => timeOf(record));
+  // Its crewmate's sessions, the long part of it, can be read ahead, and then
+  // the whole read once: its totals are dropped, but the task's events and
+  // cards are then in memory for the close's own read. Sessions still as they
+  // were last read mean this whole read has already run.
+  tasks.keepTimeAtClose(
+    (record) => timeOf(record),
+    (record) =>
+      crewTurns.readAhead(record)?.then(async () => {
+        await ownTurn();
+        step("close-ahead", () => timeOf(record));
+        await ownTurn();
+      }),
+  );
   const taskProtocol = new TaskProtocol({
     tasks,
     timeline: {

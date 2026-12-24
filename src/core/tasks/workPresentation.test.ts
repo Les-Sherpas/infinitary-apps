@@ -324,6 +324,57 @@ describe("the presentation pass (INF-1073)", () => {
     }
   });
 
+  // INF-17250: a busy computer makes a close's board update and this pass late together, and run
+  // from the wait's own timer the two were one stretch of the main thread.
+  it("waits for a turn past the timers due with its wait, which a hold or the stop still ends", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      let passes = 0;
+      let turn: (() => void) | undefined;
+      const presentation = new WorkPresentation({
+        tasks: { onChange: () => () => {}, count: () => 0 },
+        protocol: {
+          refreshPresentation: () => {
+            passes += 1;
+            return false;
+          },
+        },
+        broadcastEvent: () => {},
+        ownTurn: (run) => {
+          turn = run;
+          return () => {
+            turn = undefined;
+          };
+        },
+      });
+      presentation.schedule();
+      vi.advanceTimersByTime(PRESENTATION_WAIT_MS);
+      expect(passes).toBe(0);
+      // An ask while the pass waits for its turn shares it.
+      presentation.schedule();
+      turn?.();
+      vi.advanceTimersByTime(PRESENTATION_WAIT_MS);
+      expect(passes).toBe(1);
+
+      presentation.schedule();
+      vi.advanceTimersByTime(PRESENTATION_WAIT_MS);
+      const release = presentation.hold();
+      turn?.();
+      expect(passes).toBe(1);
+      release();
+      vi.advanceTimersByTime(PRESENTATION_WAIT_MS);
+      turn?.();
+      expect(passes).toBe(2);
+
+      presentation.schedule();
+      vi.advanceTimersByTime(PRESENTATION_WAIT_MS);
+      presentation.dispose();
+      expect(turn).toBeUndefined();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   // INF-11133's rule for the pass that waits: no pass runs while a hold is kept or after the pass
   // stops, each pass answers an ask not yet answered, and each ask is answered by the end of the
   // first PRESENTATION_WAIT_MS, from the ask on, in which no hold is kept, unless the pass stopped.
