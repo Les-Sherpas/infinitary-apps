@@ -214,6 +214,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "an answer past 16 MB is read as a failed request, which the crewmate reads in fixed words and may ask again",
     },
   },
+  // A call turn's push crosses the connection to the phone in one message; its schema bounds each text field.
+  "src/shared/liveVoice.ts": {
+    CALL_TURN_TEXT_MAX: physical(
+      "the turn's text is cut to its first 20,000 characters; the captain's ask and the first mate's answer stay whole in the conversation",
+    ),
+  },
   // A live voice model list or session token from Google is a few kilobytes; the bound keeps a broken answer out of memory.
   "src/core/call/liveVoiceKeys.ts": {
     MAX_REPLY_BYTES: physical(
