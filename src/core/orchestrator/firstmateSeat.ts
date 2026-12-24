@@ -1379,6 +1379,9 @@ export class FirstmateSeat {
 
   /** Auth-vs-generic dispatch for every failure channel (create, throw, provider). */
   raiseSessionFailureCard(message: string): void {
+    // The lane serves the words again by itself (`releaseAfterProviderFailure`),
+    // so the card would ask the captain for nothing; the feed line tells the cut.
+    if (commandWaitedOn(message) !== undefined) return;
     if (isAuthFailureMessage(message) || message.includes("No signed-in model")) {
       const account = this.seatAccount();
       const access = account ? this.options.flagship?.accessOf(account) : undefined;

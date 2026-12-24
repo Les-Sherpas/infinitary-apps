@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fakeClockEachTest, setup, tick, toolsOf } from "../../../tests/helpers/firstmateHarness";
 import { turnTimeoutErrorMessage } from "../session/bounds";
 import { COMMAND_WAIT_MS } from "../session/stillRunning";
+import { inboxBackoffMs } from "../storage/inboxStore";
 import { ANSWER_MISSING_OPENING } from "./captainWakes";
 import { FIRSTMATE_FAILURE_CARD_ID } from "./hostCards";
 import { FIRSTMATE_TURN_TIMEOUT_MS } from "./seat";
@@ -210,12 +211,25 @@ describe("a turn its time limit cut while it waited on a command", () => {
     const said = JSON.stringify(f.events);
     expect(said).toContain("did not answer in time");
     expect(said).not.toContain("the model ran out of time");
-    const card = f.supervisor.cards.get(FIRSTMATE_FAILURE_CARD_ID);
-    expect(card?.body).toContain("own command app_change project-batch-control did not answer");
-    expect(card?.body).not.toContain("timed out");
     await f.agent.converse("are you there?");
     await tick();
     expect(f.session.prompts.at(-1)).toContain("while it waited on your command");
+    f.agent.dispose();
+  });
+
+  // The captain, on this change: "if the turn was cut short and first mate will
+  // automatically get the answer later by itself, why do we even show the user a card?"
+  it("shows no card, and is served again by itself", async () => {
+    const f = withSlowStart();
+    await f.agent.converse(ASKED);
+    await cut(f);
+    expect(f.supervisor.cards.get(FIRSTMATE_FAILURE_CARD_ID)).toBeUndefined();
+    const served = f.session.prompts.length;
+    await vi.advanceTimersByTimeAsync(inboxBackoffMs(1));
+    f.agent.pokeInbox();
+    await tick();
+    expect(f.session.prompts.length).toBe(served + 1);
+    expect(f.session.prompts.at(-1)).toContain(ASKED);
     f.agent.dispose();
   });
 

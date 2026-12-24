@@ -58,7 +58,8 @@ A command with no answer after two minutes (`COMMAND_WAIT_MS`, `src/core/session
   A command line runs nothing after a command that is still running, and starts no further command once two minutes have passed since the line began; its answer names what did not run.
 - **A cut turn names it.**
   When the 20-minute backstop cuts a turn that waits on a command, the failure reads "Turn timed out after 20 minutes waiting on the app command <name>" (`turnTimeoutErrorMessage`).
-  The captain reads that the app's own command did not answer in time rather than that the model ran out of time, the next turn's `turn-resumed` line names the command, and `commandWaitedOn` (`src/shared/plainProblem.ts`) is the one reader of the name.
+  The feed says that the app's own command did not answer in time rather than that the model ran out of time, and no failure card shows, since the lane serves the captain's words again by itself.
+  The next turn's `turn-resumed` line names the command, and `commandWaitedOn` (`src/shared/plainProblem.ts`) is the one reader of the name.
   The cut stops the command as it always did, and whatever the command then answers arrives as its wake.
   A cut while the model itself works keeps the words and the count of any other.
 

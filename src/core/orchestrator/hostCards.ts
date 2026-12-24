@@ -19,7 +19,6 @@ import * as m from "@shared/i18n/messages.generated";
 import { cardWordsMark, englishOf, type Said, said, saidMark } from "@shared/i18n/said";
 import { INTEGRATIONS_WORDS } from "@shared/integrations";
 import { encodeDeclineOffer, normalizeOfferChoices } from "@shared/offerAnswers";
-import { commandWaitedOn } from "@shared/plainProblem";
 import { SAVED_RESETS_PAGE } from "@shared/quota";
 import type { PlaceWords, SignInPlace } from "@shared/signIns";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
@@ -757,12 +756,11 @@ export function firstmateQuietCard(body: string): HostCard {
  * answered in the thread once a turn runs.
  */
 export function firstmateFailureCard(body: string): HostCard {
-  const command = commandWaitedOn(body);
   return hostCard({
     id: FIRSTMATE_FAILURE_CARD_ID,
     title: FIRSTMATE_FAILURE_TITLE,
     meta: FIRSTMATE_CARD_META,
-    body: command ? saidMark(said("feedFirstmateWaitedOnCommand", { command }), "p") : body,
+    body,
     actions: [
       {
         id: "retry-firstmate",
