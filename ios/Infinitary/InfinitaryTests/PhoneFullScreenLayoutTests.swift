@@ -126,4 +126,72 @@ import XCTest
         XCTAssertEqual(call.composer.minX, 0, accuracy: 0.5, "During a call the box takes the whole width")
         XCTAssertLessThanOrEqual(call.pager.maxY, call.composer.minY + 0.5)
     }
+
+    /// Panels on an iPhone 16 Pro: a 59-point window top, and the 54-point bar that leaves with reading.
+    private func readingPanels() -> PhoneMessageContext {
+        let context = PhoneMessageContext()
+        context.panelsReadable = true
+        context.panelsTopChanged(113, width: 393, windowTop: 59)
+        return context
+    }
+
+    /// The plan's scope, "Panels too: a panel is one long page", under the page's own rule for its top (`docs/ios.md`,
+    /// "Reading a card nearly full screen"): the bar's leaving drops the offset by its 54 points, so the bar waits until
+    /// that leaves the page past its top, and then stays aside.
+    func testThePanelsBarStaysAsideAfterASlowReadFromTheTop() {
+        let context = readingPanels()
+        for offset in stride(from: 0.0, through: 60, by: 10) { context.panelsScrolled(offset: offset, travel: 900, inset: 113) }
+        XCTAssertFalse(context.panelsBarHidden, "60 points down, the bar's leaving would put the page back at its top")
+        context.panelsScrolled(offset: 70, travel: 900, inset: 113)
+        XCTAssertTrue(context.panelsBarHidden, "70 points down steps the bar aside")
+        context.panelsTopChanged(59, width: 393, windowTop: 59)
+        context.panelsScrolled(offset: 16, travel: 846, inset: 59)
+        context.panelsScrolled(offset: 26, travel: 846, inset: 59)
+        XCTAssertTrue(context.panelsBarHidden, "The bar's own move never brings it back")
+    }
+
+    /// A page that overflows by 150 points with the bar in place overflows by 96 once it left, under the least 120.
+    func testAPanelsPageThatBarelyOverflowsKeepsTheBarAside() {
+        let context = readingPanels()
+        for offset in stride(from: 0.0, through: 70, by: 10) { context.panelsScrolled(offset: offset, travel: 150, inset: 113) }
+        XCTAssertTrue(context.panelsBarHidden)
+        context.panelsTopChanged(59, width: 393, windowTop: 59)
+        context.panelsScrolled(offset: 16, travel: 96, inset: 59)
+        context.panelsScrolled(offset: 20, travel: 96, inset: 59)
+        XCTAssertTrue(context.panelsBarHidden, "The overflow is the one with the bar in place")
+    }
+
+    /// The plan: the words do not move while the edges move, so a panel that fills its rail keeps its height as the bar
+    /// leaves and all the way through its return, and follows a real change of the room.
+    func testAPanelThatFillsItsRailKeepsItsHeightAsTheBarMoves() {
+        let context = readingPanels()
+        func height(room: CGFloat) -> CGFloat { PhonePanelsColumn.fillHeight(room: room, barRoom: context.panelsBarRoom) }
+        XCTAssertEqual(height(room: 700), 490, accuracy: 0.01)
+        for offset in stride(from: 0.0, through: 70, by: 10) { context.panelsScrolled(offset: offset, travel: 900, inset: 113) }
+        context.panelsTopChanged(59, width: 393, windowTop: 59)
+        XCTAssertEqual(height(room: 754), 490, accuracy: 0.01, "The bar's 54 points are not the panel's")
+        context.panelsChrome { $0.show() }
+        context.panelsTopChanged(86, width: 393, windowTop: 59)
+        XCTAssertEqual(height(room: 727), 490, accuracy: 0.01, "Halfway back, the height holds")
+        context.panelsTopChanged(113, width: 393, windowTop: 59)
+        XCTAssertEqual(height(room: 700), 490, accuracy: 0.01)
+        // A line under the bar leaving, as the reach line does once back in reach, gives its 20 points to the panel.
+        context.panelsTopChanged(133, width: 393, windowTop: 59)
+        XCTAssertEqual(height(room: 680), 476, accuracy: 0.01)
+        context.panelsTopChanged(113, width: 393, windowTop: 59)
+        XCTAssertEqual(height(room: 700), 490, accuracy: 0.01)
+    }
+
+    /// The reach line, 20 points under the bar, leaves while the bar is aside: the next drag with the bar back gives them to the panel.
+    func testALineThatLeftWhileTheBarWasAsideGivesItsRoomToThePanel() {
+        let context = readingPanels()
+        context.panelsTopChanged(133, width: 393, windowTop: 59)
+        for offset in stride(from: 0.0, through: 90, by: 10) { context.panelsScrolled(offset: offset, travel: 900, inset: 133) }
+        XCTAssertTrue(context.panelsBarHidden)
+        context.panelsTopChanged(59, width: 393, windowTop: 59)
+        context.panelsChrome { $0.show() }
+        context.panelsTopChanged(113, width: 393, windowTop: 59)
+        context.panelsDragBegan()
+        XCTAssertEqual(PhonePanelsColumn.fillHeight(room: 700, barRoom: context.panelsBarRoom), 490, accuracy: 0.01)
+    }
 }

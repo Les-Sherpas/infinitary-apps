@@ -164,7 +164,42 @@ extension EnvironmentValues {
     func panelsScrolled(offset: Double, travel: Double, inset: Double) {
         guard panelsReadable else { return }
         if panelsInset != inset { panelsInset = inset; panelsRule.rebase() }
-        panelsChrome { $0.scrolled(.init(offset: offset, travel: travel, overflow: travel, zone: 0)) }
+        if !panelsRule.hidden { panelsOverflow = travel }
+        panelsChrome { $0.scrolled(.init(offset: offset, travel: travel, overflow: panelsOverflow, zone: 0, lift: panelsLift)) }
+    }
+    /// The column's overflow with the bar in place, as `restOverflow` is the card's.
+    @ObservationIgnored private var panelsOverflow: Double = 0
+    /// How far the column's offset drops when the bar steps aside, as `topLift` is the card's.
+    @ObservationIgnored private var panelsLift: Double = 0
+    /// The column's top inset with the bar in place, and the insets and width last read.
+    @ObservationIgnored private var panelsRestTop: CGFloat = 0
+    @ObservationIgnored private var panelsTop: CGFloat = 0
+    @ObservationIgnored private var panelsWindowTop: CGFloat = 0
+    @ObservationIgnored private var panelsWidth: CGFloat?
+    /// The room the bar has left the column while it is read. A panel that fills its rail leaves it out of its height:
+    /// growing by it would move every panel below.
+    private(set) var panelsBarRoom: CGFloat = 0
+
+    /// The Panels column's top inset or width changed; `windowTop` is the window's own top inset. While the bar shows, an
+    /// inset that shrinks is a line under the bar leaving, and one that grows may be the bar still on its way back, which
+    /// is not yet the inset at rest. A new width is a new layout.
+    func panelsTopChanged(_ top: CGFloat, width: CGFloat, windowTop: CGFloat) {
+        if panelsWidth != width || (!panelsBarHidden && top < panelsTop) { panelsRestTop = top }
+        else if !panelsBarHidden { panelsRestTop = max(panelsRestTop, top) }
+        panelsWidth = width; panelsTop = top; panelsWindowTop = windowTop
+        panelsRested()
+    }
+    /// A new drag began. With the bar in place, the inset now is the one at rest: a line under the bar may have left while
+    /// it was aside. An animation's completion cannot say so, since the navigation bar's return is not one of SwiftUI's.
+    func panelsDragBegan() {
+        guard !panelsBarHidden else { return }
+        panelsRestTop = panelsTop
+        panelsRested()
+    }
+    private func panelsRested() {
+        panelsLift = Double(max(0, panelsRestTop - panelsWindowTop))
+        let room = max(0, panelsRestTop - panelsTop)
+        if room != panelsBarRoom { panelsBarRoom = room }
     }
 
     func panelsChrome(_ change: (inout PhoneChrome) -> Void) {
@@ -899,8 +934,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                 let insets = home.insets
                 if messageContext.homeWidth != home.width { messageContext.homeWidth = home.width }
                 if messageContext.bottomSafe != insets.bottom { messageContext.bottomSafe = insets.bottom }
-                let window = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).first(where: \.isKeyWindow)
-                messageContext.homeTopChanged(insets.top, windowTop: window?.safeAreaInsets.top ?? 0)
+                messageContext.homeTopChanged(insets.top, windowTop: phoneWindowTop())
             }
             .phoneSceneBackdrop().background(PhoneTheme.background)
             // INF-1208's direction C: the crew scene's Open task brings the record to the Tasks panel's place too.
@@ -1312,4 +1346,9 @@ struct PhoneTopShift: Equatable {
 private struct HomeGeometry: Equatable {
     var insets: EdgeInsets
     var width: CGFloat
+}
+
+/// The key window's own top inset, which is all that is left above a page once the top bar and the lines under it have gone.
+@MainActor func phoneWindowTop() -> CGFloat {
+    UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).first(where: \.isKeyWindow)?.safeAreaInsets.top ?? 0
 }

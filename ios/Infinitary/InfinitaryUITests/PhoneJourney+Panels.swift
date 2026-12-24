@@ -234,6 +234,7 @@ extension PhoneJourney {
         let queued = try await home("panel-desk-state", method: "GET")
         XCTAssertEqual(queued["startPolicy"] as? String, "when-ready", "The tap queued the task: \(queued)")
         XCTAssertEqual(queued["panel"] as? String, "Desk", "The task's record names the panel the tap came from: \(queued)")
+        if phoneTurnedLayout(app) == .onItsSide { try await verifyColumnHoldsItsPlace() }
         _ = try await home("panel-desk-remove")
         XCTAssertTrue(panelsTab.waitForAbsence(timeout: 30), "The tab leaves with the desk")
 
@@ -263,6 +264,39 @@ extension PhoneJourney {
         XCTAssertTrue(resumed["paused"] is NSNull, "Resume cleared the pause: \(resumed)")
         _ = try await home("panel-batches-remove")
         XCTAssertTrue(panelsTab.waitForAbsence(timeout: 30), "The tab leaves once the Batches runbook is off")
+    }
+
+    /// The approved full-screen plan on Panels, "the words do not move on screen while the edges move": on an iPhone a slow
+    /// drag of 110 points from the page's top steps the top bar aside and leaves it aside, and a 50 point drag back brings
+    /// it again, each moving a panel's title by the finger's travel alone. The desk already shows; the panels added to make
+    /// the page longer than the screen leave again. The tally comes last: it draws above the others, whose pages have
+    /// their height while they still show.
+    private func verifyColumnHoldsItsPlace() async throws {
+        _ = try await home("panel-automation-on")
+        _ = try await home("panel-runbook-on")
+        XCTAssertTrue(app.webViews.staticTexts["The calm interface"].waitForPresence(timeout: 60), app.debugDescription)
+        _ = try await home("panel-seed")
+        XCTAssertTrue(app.webViews.buttons["Add one"].waitForPresence(timeout: 60), app.debugDescription)
+        let tabs = app.descendants(matching: .any).matching(identifier: "phone-tabs").firstMatch
+        let title = app.buttons["panel-header-phone-desk"]
+        let column = app.descendants(matching: .any).matching(identifier: "panels-list").firstMatch
+        waitForSteadyTarget(column)
+        picture("panels-reading 1 at rest")
+        for (travel, barShows, name) in [(CGFloat(-110), false, "2 the bar aside"), (50, true, "3 the bar back")] {
+            let before = title.frame.minY
+            // In the column's margin, beside the pages.
+            let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 8, dy: app.frame.midY))
+            start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: travel)),
+                        withVelocity: XCUIGestureVelocity(rawValue: 150), thenHoldForDuration: 0.6)
+            waitForSteadyTarget(column)
+            XCTAssertTrue(barShows ? tabs.waitForPresence(timeout: 5) : tabs.waitForAbsence(timeout: 5),
+                          "The top bar is \(barShows ? "back" : "aside") after a \(travel) point drag")
+            // UIKit's pan takes up to its few points of slop from the travel; the bar's height is several times that.
+            XCTAssertEqual(title.frame.minY - before, travel, accuracy: 16, "The title moves with the finger alone")
+            picture("panels-reading \(name)")
+        }
+        for route in ["panel-automation-off", "panel-runbook-off", "panel-remove"] { _ = try await home(route) }
+        XCTAssertTrue(app.buttons["panel-header-phone-tally"].waitForAbsence(timeout: 20), "The added panels leave the page")
     }
 
     /// INF-3830 piece 3, done when "A panel's title-row buttons draw beside its fold and work", "A card a panel puts up

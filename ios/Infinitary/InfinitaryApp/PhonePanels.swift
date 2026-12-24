@@ -345,13 +345,16 @@ struct PhonePanelsColumn: View {
     @State private var room: CGFloat = 600
     @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
 
+    /// The height of a panel that fills its rail, in a column `room` tall of which the top bar left `barRoom` for reading.
+    static func fillHeight(room: CGFloat, barRoom: CGFloat) -> CGFloat { max(240, (room - barRoom) * 0.7) }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: PhoneTheme.space2) {
                 ForEach(model.drawn) { panel in
                     if let host = model.hosts[panel.id] {
                         PhonePanelSection(panel: panel, host: host, folded: model.folded.contains(panel.id),
-                                          pressing: { model.pressing.contains($0.key(panel.id)) }, fillHeight: max(240, room * 0.7),
+                                          pressing: { model.pressing.contains($0.key(panel.id)) }, fillHeight: Self.fillHeight(room: room, barRoom: messageContext?.panelsBarRoom ?? 0),
                                           fold: { model.toggleFold(panel.id) }, statusPress: { model.statusPress($0, of: panel) },
                                           press: { model.press($0, of: panel) })
                     }
@@ -361,7 +364,12 @@ struct PhonePanelsColumn: View {
             .frame(maxWidth: PhoneColumn.inside + 2 * PhoneTheme.space4).frame(maxWidth: .infinity)
         }
         .background {
-            GeometryReader { geometry in Color.clear.onChange(of: geometry.size.height, initial: true) { _, height in room = height } }
+            GeometryReader { geometry in
+                Color.clear.onChange(of: [geometry.size.height, geometry.safeAreaInsets.top, geometry.size.width], initial: true) { _, reading in
+                    room = reading[0]
+                    messageContext?.panelsTopChanged(reading[1], width: reading[2], windowTop: phoneWindowTop())
+                }
+            }
         }
         // The captain's full-screen reading: the column's scroll steps the top bar aside (`PhoneMessageContext.panelsScrolled`).
         .onScrollGeometryChange(for: [Double].self) { geometry in
@@ -369,6 +377,7 @@ struct PhonePanelsColumn: View {
              geometry.contentSize.height + geometry.contentInsets.top + geometry.contentInsets.bottom - geometry.containerSize.height,
              geometry.contentInsets.top]
         } action: { _, reading in messageContext?.panelsScrolled(offset: reading[0], travel: reading[1], inset: reading[2]) }
+        .onScrollPhaseChange { _, phase in if phase == .interacting { messageContext?.panelsDragBegan() } }
         .accessibilityIdentifier("panels-list")
     }
 }
