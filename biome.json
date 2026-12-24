@@ -791,6 +791,8 @@
         "!tests/docs-site-languages-merges.test.ts",
         "!src/core/workspace/worktreePool.test.ts",
         "!src/core/workspace/worktreeSeeds.integration.test.ts",
+        "!src/core/workspace/sharedFiles.integration.test.ts",
+        "!src/core/workspace/sharedFiles.bounded.test.ts",
         "!src/core/workspace/takeBackCopy.bounded.test.ts",
         "!src/core/workspace/detachedReviewCopy.bounded.test.ts",
         "!src/core/workspace/unmarkedBranch.bounded.test.ts",

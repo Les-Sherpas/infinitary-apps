@@ -56,20 +56,20 @@ export function tempRemovalOf(result: WorkOrderResponse<"inf:session:clean-temp"
  * and one elsewhere is that computer's to free (../helper/conversations.ts).
  */
 export function homeRestingTasks(
-  tasks: Pick<TaskService, "listLive"> & { archive: Pick<TaskService["archive"], "sessions"> },
+  tasks: Pick<TaskService, "listLive">,
   paths: Pick<AppPaths, "worktreesDir" | "crewmatesDir">,
 ): RestingTask[] {
   return tasks.listLive().map(({ id, worktreeDir }) => ({
     id,
     work: worktreeDir && dirname(worktreeDir) === paths.worktreesDir ? worktreeDir : null,
     temp: join(paths.crewmatesDir, id, TEMP_DIR_NAME),
-    lastWorked: tasks.archive
-      .sessions(id)
-      .reduce<number | null>(
-        (last, { last_at }) => (last_at === null ? last : Math.max(last ?? 0, last_at)),
-        null,
-      ),
   }));
+}
+
+/** When a task last worked, by its saved conversations: each turn's end writes its own. */
+export function homeLastWorked(tasks: Pick<TaskService, "archive">, id: string): number | null {
+  const ended = tasks.archive.sessions(id).flatMap(({ last_at }) => last_at ?? []);
+  return ended.length > 0 ? Math.max(...ended) : null;
 }
 
 /**
@@ -97,7 +97,7 @@ export function startHomeTaskFiles(
       Pick<AppPaths, "worktreesDir">;
     tasks: ClosedTaskFilesOptions["tasks"] &
       TaskTempFilesOptions["tasks"] &
-      Parameters<typeof homeRestingTasks>[0];
+      Pick<TaskService, "listLive" | "archive">;
     placed: Pick<PlacedSessions, "removeClosedTaskFiles" | "removeClosedTaskTemp">;
     workspace: Pick<WorkspaceService, "deleteInBackground" | "cleanCheckout">;
     leftoverPrograms: Pick<LeftoverPrograms, "settled">;
@@ -212,12 +212,14 @@ export function startHomeTaskFiles(
   ticker.register("task-temp-files", 60 * 60 * 1000, () => taskTempFiles.sweep());
   const restingTaskFiles = new RestingTaskFiles({
     tasks: () => homeRestingTasks(tasks, paths),
+    lastWorked: (id) => homeLastWorked(tasks, id),
     working,
     cleanCheckout: (work) => workspace.cleanCheckout(work),
     trashDir: paths.worktreeTrashDir,
     deleteInBackground: (dir) => workspace.deleteInBackground(dir),
     now: ticker.now,
   });
+  void restingTaskFiles.settle();
   ticker.register("resting-task-files", RESTING_PASS_MS, () => restingTaskFiles.sweep());
   // The row's counts of what each length would delete include the files
   // kept on other computers, so a shorter choice says all that goes.

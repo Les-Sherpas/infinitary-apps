@@ -1,6 +1,20 @@
+import { createHash, randomUUID } from "node:crypto";
 import type { BigIntStats } from "node:fs";
-import { basename, dirname, join } from "node:path";
-import { lstat, mkdir, open, readdir, rename, rm, rmdir } from "../plainFs";
+import { basename, join, relative } from "node:path";
+import { RESOURCE_READ_TIMEOUT_MS } from "@shared/resourceReadTimeout";
+import { readLsof } from "../placed/openFiles";
+import {
+  createReadStream,
+  lstat,
+  mkdir,
+  open,
+  readdir,
+  readFile,
+  rename,
+  rm,
+  rmdir,
+  writeFile,
+} from "../plainFs";
 import { cloneEntry, copyMetadata, swapEntries, unsharedBytes } from "./macFiles";
 
 /**
@@ -16,11 +30,6 @@ import { cloneEntry, copyMetadata, swapEntries, unsharedBytes } from "./macFiles
 const MIN_BYTES = 16 * 1024;
 const CHUNK = 1024 * 1024;
 const FILES_PER_BATCH = 200;
-/**
- * How long a file that left its path is kept: a program that opened it just
- * before the trade still writes there, and such a write is put back.
- */
-const SETTLE_MS = 1000;
 
 /** The clean checkout's files by size and name, each a set of paths to try. */
 export type CleanFiles = ReadonlyMap<string, readonly string[]>;
@@ -50,24 +59,28 @@ export async function cleanFiles(seed: string): Promise<CleanFiles> {
   return files;
 }
 
-async function sameBytes(one: string, other: string): Promise<boolean> {
-  const first = await open(one, "r");
+/** The SHA-256 of `file` when `other` holds the same bytes, null when it does not. */
+async function sharedDigest(file: string, other: string): Promise<string | null> {
+  const first = await open(file, "r");
   try {
     const second = await open(other, "r");
     try {
       const a = Buffer.alloc(CHUNK);
       const b = Buffer.alloc(CHUNK);
+      const hash = createHash("sha256");
       for (;;) {
         const { bytesRead } = await first.read(a, 0, CHUNK, null);
         // Read whole chunks: a short read of the second file would look like a difference.
         let filled = 0;
         while (filled < bytesRead) {
           const next = await second.read(b, filled, bytesRead - filled, null);
-          if (next.bytesRead === 0) return false;
+          if (next.bytesRead === 0) return null;
           filled += next.bytesRead;
         }
-        if (bytesRead === 0) return (await second.read(b, 0, 1, null)).bytesRead === 0;
-        if (!a.subarray(0, bytesRead).equals(b.subarray(0, bytesRead))) return false;
+        if (bytesRead === 0)
+          return (await second.read(b, 0, 1, null)).bytesRead === 0 ? hash.digest("hex") : null;
+        if (!a.subarray(0, bytesRead).equals(b.subarray(0, bytesRead))) return null;
+        hash.update(a.subarray(0, bytesRead));
       }
     } finally {
       await second.close();
@@ -83,32 +96,106 @@ const unchanged = (before: BigIntStats, now: BigIntStats | null): boolean =>
   now.size === before.size &&
   now.mtimeNs === before.mtimeNs;
 
-type Traded = { file: string; aside: string; before: BigIntStats; clone: BigIntStats };
+/** Null when nothing is at the path. */
+const ifThere = (caught: NodeJS.ErrnoException): null => {
+  if (caught.code === "ENOENT" || caught.code === "ENOTDIR") return null;
+  throw caught;
+};
 
-/** Deletes a file that left its path, unless it was written since: then it goes back. */
-async function settleOne({ file, aside, before, clone }: Traded): Promise<void> {
-  if (!unchanged(before, await lstat(aside, { bigint: true }).catch(() => null))) {
-    if (unchanged(clone, await lstat(file, { bigint: true }).catch(() => null)))
-      swapEntries(aside, file);
-    // Both were written: neither is dropped.
-    else await rename(aside, join(dirname(file), `${basename(file)}.${before.ino}`));
+/** The SHA-256 of the plain file at `path`; null when nothing is there, "other" when something else is. */
+async function digestAt(path: string): Promise<string | null> {
+  const stat = await lstat(path).catch(ifThere);
+  if (!stat?.isFile()) return stat && "other";
+  const hash = createHash("sha256");
+  try {
+    for await (const chunk of createReadStream(path)) hash.update(chunk as Buffer);
+  } catch (caught) {
+    return ifThere(caught as NodeJS.ErrnoException);
   }
-  await rm(aside, { force: true });
+  return hash.digest("hex");
 }
 
-async function settle(traded: readonly Traded[]): Promise<void> {
-  if (traded.length === 0) return;
-  await new Promise((resolve) => setTimeout(resolve, SETTLE_MS));
-  for (const each of traded) {
-    // One that cannot go back, such as when its folder was deleted meanwhile, stays aside and the others still go back.
-    await settleOne(each).catch((caught: unknown) => {
-      console.warn(`[resting-files] ${each.file} stays at ${each.aside}:`, caught);
-    });
+/**
+ * What stands beside each file in the scratch folder, as `<its name>.json`,
+ * from before its trade: the path it left, from that folder, since the app's
+ * data may move as a whole; and the original's file number and bytes.
+ */
+type Trade = { file: string; ino: string; sha256: string };
+
+const noteOf = (aside: string) => `${aside}.json`;
+
+/** Which of these names some program of this account has open or mapped, the app's own included; null when the system cannot say. */
+async function heldNames(names: ReadonlySet<string>): Promise<Set<string> | null> {
+  const listed = await readLsof(["-F", "n"], {
+    timeoutMs: RESOURCE_READ_TIMEOUT_MS * 4,
+    maxBuffer: 256 * 1024 * 1024,
+    requireComplete: true,
+  });
+  if (listed === null) return null;
+  // By the last part of its path: lsof names a folder by its real path and escapes some characters.
+  const open = listed.split("\n").map((path) => basename(path));
+  return new Set(open.filter((name) => names.has(name)));
+}
+
+/**
+ * Settles one file of the scratch folder. It goes only when no program holds
+ * it and its bytes are the ones it was set aside with. Otherwise the original
+ * a program holds and any version one wrote trade back to the path while the
+ * version there is untouched, and a version written while the path's was
+ * written too stays beside it under a name of its own. What can do neither
+ * now, such as a clone a program holds or a version whose path is gone, stays
+ * for the next time. Answers whether two files traded places, which leaves
+ * another one to settle.
+ */
+async function settleOne(scratch: string, name: string, held: boolean): Promise<boolean> {
+  const aside = join(scratch, name);
+  const stat = await lstat(aside).catch(ifThere);
+  const note = await readFile(noteOf(aside), "utf8").catch(ifThere);
+  // Without a note it never reached the path: the note comes before the trade and goes after the file.
+  if (stat && note !== null) {
+    const { file: from, ino, sha256 } = JSON.parse(note) as Trade;
+    const written = (await digestAt(aside)) !== sha256;
+    if (written || (held && String(stat.ino) === ino)) {
+      const file = join(scratch, from);
+      const there = await digestAt(file);
+      if (there === sha256) {
+        swapEntries(aside, file);
+        return true;
+      }
+      if (!written || there === null) return false;
+      await rename(aside, `${file}.${stat.ino}`);
+    } else if (held) return false;
   }
+  await rm(aside, { force: true });
+  await rm(noteOf(aside), { force: true });
+  return false;
+}
+
+/**
+ * Settles every file in a scratch folder, those a quit left there included,
+ * and removes the folder once it is empty.
+ */
+export async function settle(scratch: string): Promise<void> {
+  for (let traded = true; traded; ) {
+    traded = false;
+    const entries = await readdir(scratch).catch(() => []);
+    const names = new Set(entries.map((entry) => basename(entry, ".json")));
+    if (names.size === 0) break;
+    // Before any file is read: one no program holds now, none can write to later, so its bytes are final.
+    const held = await heldNames(names);
+    for (const name of names) {
+      try {
+        if (await settleOne(scratch, name, held?.has(name) ?? true)) traded = true;
+      } catch (caught) {
+        console.warn(`[resting-files] ${join(scratch, name)} stays:`, caught);
+      }
+    }
+  }
+  await rmdir(scratch).catch(() => undefined);
 }
 
 export type ShareOptions = {
-  /** An empty folder on the same volume, for clones on their way in and files on their way out. */
+  /** A folder on the same volume for clones on their way in and files on their way out; `settle` empties it. */
   scratch: string;
   /** Asked before each file; false ends the pass. */
   goOn: () => boolean;
@@ -122,8 +209,7 @@ export async function shareFiles(
 ): Promise<number> {
   await mkdir(scratch, { recursive: true });
   let freed = 0;
-  let count = 0;
-  let traded: Traded[] = [];
+  let unsettled = 0;
   try {
     for await (const { file, stat: before } of plainFiles(dir)) {
       if (!goOn()) break;
@@ -132,36 +218,37 @@ export async function shareFiles(
       const own = unsharedBytes(file);
       if (own === 0) continue;
       for (const twin of twins) {
-        const aside = join(scratch, String(count++));
+        const aside = join(scratch, randomUUID());
         try {
           // Compared as a clone, so the clean checkout may move on meanwhile.
           await cloneEntry(twin, aside);
-          if (!(await sameBytes(aside, file))) {
+          const sha256 = await sharedDigest(file, aside);
+          if (sha256 === null) {
             await rm(aside, { force: true });
             continue;
           }
           copyMetadata(file, aside);
-          const clone = await lstat(aside, { bigint: true });
+          const trade: Trade = { file: relative(scratch, file), ino: String(before.ino), sha256 };
+          await writeFile(noteOf(aside), JSON.stringify(trade));
           if (!unchanged(before, await lstat(file, { bigint: true })))
             throw new Error("it changed");
           swapEntries(aside, file);
-          traded.push({ file, aside, before, clone });
+          unsettled++;
           freed += own;
         } catch {
           // The file is as it was: a clone or a trade the disk refused changes nothing.
           await rm(aside, { force: true });
+          await rm(noteOf(aside), { force: true });
         }
         break;
       }
-      if (traded.length < FILES_PER_BATCH) continue;
-      const batch = traded;
-      traded = [];
-      await settle(batch);
+      if (unsettled < FILES_PER_BATCH) continue;
+      unsettled = 0;
+      await settle(scratch);
+      await mkdir(scratch, { recursive: true });
     }
   } finally {
-    await settle(traded);
-    // Only when empty: what is still in it could not go back.
-    await rmdir(scratch).catch(() => undefined);
+    await settle(scratch);
   }
   return freed;
 }

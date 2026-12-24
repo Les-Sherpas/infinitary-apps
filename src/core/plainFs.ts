@@ -29,6 +29,7 @@ export const {
   rm,
   rmdir,
   utimes,
+  writeFile,
 } = plain.promises;
 
 /** A path segment that is an asar archive, plus the separator after it. */

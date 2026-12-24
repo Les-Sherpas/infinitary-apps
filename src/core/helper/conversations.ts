@@ -563,19 +563,16 @@ export async function startConversations(options: {
   const held = host;
   const restingTaskFiles = new RestingTaskFiles({
     tasks: () =>
-      Promise.all(
-        tasks
-          .list()
-          .filter((task) => !tasks.state(task).closed)
-          .map(async (task) => {
-            const { work, temp } = tasks.folders(task);
-            return { id: task, work, temp, lastWorked: await tasks.lastWorked(task) };
-          }),
-      ),
+      tasks
+        .list()
+        .filter((task) => !tasks.state(task).closed)
+        .map((task) => ({ id: task, ...tasks.folders(task) })),
+    lastWorked: (task) => tasks.lastWorked(task),
     working: (task) => held.working(task) || jobs.hasRunningJobs(task),
     ...copies.restingFiles(),
     now: ticker.now,
   });
+  void restingTaskFiles.settle();
   ticker.register("resting-task-files", RESTING_PASS_MS, () => restingTaskFiles.sweep());
   return {
     host: held,

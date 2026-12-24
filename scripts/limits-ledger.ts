@@ -456,7 +456,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "the client stops the command; the crewmate starts it again with a fresh limit",
     },
   },
-  // Each file is read whole twice before it trades places, for the blocks it gives back.
+  // Each file is read whole beside its clean twin and again before it is let go, for the blocks it gives back.
   "src/core/workspace/sharedFiles.ts": {
     MIN_BYTES: physical(
       "a smaller file keeps blocks of its own while its task rests; it goes with the working copy when the task closes",
