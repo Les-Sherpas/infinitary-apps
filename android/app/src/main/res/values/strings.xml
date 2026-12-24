@@ -9116,6 +9116,7 @@
     <string name="taskBrowserStoppedIdle">stopped after 30 minutes unused</string>
     <string name="taskBrowserStoppedQuit">stopped when Infinitary quit</string>
     <string name="taskBrowserStoppedTaskClosed">stopped when the task closed</string>
+    <string name="taskCaptainPartActivity">Your first mate put this task\'s question to you on a card: only you can answer it.</string>
     <string name="taskChecksAllowedToFail">allowed to fail</string>
     <plurals name="taskChecksAllowedToFailCount">
         <item quantity="one">%1$s allowed to fail</item>
@@ -9240,6 +9241,7 @@
     <string name="taskMoveCrashHeld">The app stopped unexpectedly twice during its turn, so your first mate chooses how it goes on.</string>
     <string name="taskMoveWithFirstmate">It is with your first mate.</string>
     <string name="taskNextMoveCrewStopped">Its crewmate stopped it %1$s ago and moved it to the backlog: %3$s. It waits until %2$s, and nothing returns to review until it starts.</string>
+    <string name="taskNextMoveFirstmateSilent">Your first mate was told twice and did not answer.</string>
     <string name="taskNextMoveReviewStopped">Its review %2$s stopped it %1$s ago and moved it to the backlog: %4$s. It waits until %3$s, and nothing returns to review until it starts.</string>
     <string name="taskNoteReworkHeld">Kept the merge card “%1$s” from you until its new version\'s checks end.</string>
     <string name="taskNoteSameFiles">%1$s has the same files as %2$s, so the review and proof there cover it.</string>

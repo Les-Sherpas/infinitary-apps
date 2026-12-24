@@ -8001,6 +8001,7 @@
 "taskBrowserStoppedIdle" = "nach 30 Minuten ohne Nutzung gestoppt";
 "taskBrowserStoppedQuit" = "beim Beenden von Infinitary gestoppt";
 "taskBrowserStoppedTaskClosed" = "beim Schließen der Aufgabe gestoppt";
+"taskCaptainPartActivity" = "Dein erster Offizier hat dir die Frage dieser Aufgabe auf einer Karte gestellt: Nur du kannst sie beantworten.";
 "taskChecksAllowedToFail" = "Fehlschlag erlaubt";
 "taskChecksCancelled" = "abgebrochen";
 "taskChecksDidNotStart" = "nicht gestartet";
@@ -8057,6 +8058,7 @@
 "taskMoveCrashHeld" = "Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb entscheidet dein erster Offizier, wie es weitergeht.";
 "taskMoveWithFirstmate" = "Sie liegt bei deinem ersten Offizier.";
 "taskNextMoveCrewStopped" = "Ihr Crewmitglied hat sie vor %1$@ gestoppt und ins Backlog verschoben: %3$@. Sie wartet auf: %2$@, und nichts geht zurück ins Review, bis sie startet.";
+"taskNextMoveFirstmateSilent" = "Dein erster Offizier wurde zweimal informiert und hat nicht geantwortet.";
 "taskNextMoveReviewStopped" = "Ihr Review %2$@ hat sie vor %1$@ gestoppt und ins Backlog verschoben: %4$@. Sie wartet auf: %3$@, und nichts geht zurück ins Review, bis sie startet.";
 "taskNoteReworkHeld" = "Die Karte zum Zusammenführen „%1$@“ zurückgehalten, bis die Überprüfungen ihrer neuen Version fertig sind.";
 "taskNoteSameFiles" = "%1$@ hat dieselben Dateien wie %2$@, daher gelten das Review und der Nachweis dort auch hierfür.";

@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "stopped after 30 minutes unused",
   "taskBrowserStoppedQuit": "stopped when Infinitary quit",
   "taskBrowserStoppedTaskClosed": "stopped when the task closed",
+  "taskCaptainPartActivity": "Your first mate put this task's question to you on a card: only you can answer it.",
   "taskChecksAllowedToFail": "allowed to fail",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -158,6 +159,7 @@
   "taskMoveCrashHeld": "The app stopped unexpectedly twice during its turn, so your first mate chooses how it goes on.",
   "taskMoveWithFirstmate": "It is with your first mate.",
   "taskNextMoveCrewStopped": "Its crewmate stopped it {ago} ago and moved it to the backlog: {why}. It waits until {until}, and nothing returns to review until it starts.",
+  "taskNextMoveFirstmateSilent": "Your first mate was told twice and did not answer.",
   "taskNextMoveReviewStopped": "Its review {review} stopped it {ago} ago and moved it to the backlog: {why}. It waits until {until}, and nothing returns to review until it starts.",
   "taskNoteReworkHeld": "Kept the merge card “{title}” from you until its new version's checks end.",
   "taskNoteSameFiles": "{head} has the same files as {reviewed}, so the review and proof there cover it.",

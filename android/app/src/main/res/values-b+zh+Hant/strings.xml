@@ -8838,6 +8838,7 @@
     <string name="taskBrowserStoppedIdle">閒置 30 分鐘後已停止</string>
     <string name="taskBrowserStoppedQuit">Infinitary 結束時已停止</string>
     <string name="taskBrowserStoppedTaskClosed">任務關閉時已停止</string>
+    <string name="taskCaptainPartActivity">你的大副已在一張卡片上向你提出這項任務的問題：只有你能回答。</string>
     <string name="taskChecksAllowedToFail">允許失敗</string>
     <plurals name="taskChecksAllowedToFailCount">
         <item quantity="other">%1$s 項允許失敗</item>
@@ -8945,6 +8946,7 @@
     <string name="taskMoveCrashHeld">應用程式在它的回合中意外停止了兩次，所以由你的大副決定如何繼續。</string>
     <string name="taskMoveWithFirstmate">它在你的大副手上。</string>
     <string name="taskNextMoveCrewStopped">它的船員在 %1$s 前停止了它並移到待辦清單：%3$s。它在等待：%2$s。在它開始之前，不會有任何內容回到審查。</string>
+    <string name="taskNextMoveFirstmateSilent">已告知你的大副兩次，它沒有回應。</string>
     <string name="taskNextMoveReviewStopped">它的審查 %2$s 在 %1$s 前停止了它並移到待辦清單：%4$s。它在等待：%3$s。在它開始之前，不會有任何內容回到審查。</string>
     <string name="taskNoteReworkHeld">在新版本的檢查結束前，暫不把合併卡片「%1$s」交給你。</string>
     <string name="taskNoteSameFiles">%1$s 與 %2$s 檔案相同，因此那裡的審查和證明也涵蓋它。</string>

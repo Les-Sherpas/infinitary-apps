@@ -269779,6 +269779,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `stopped when the task closed`;
   }
+  function taskCaptainPartActivity() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طرح نائب القبطان سؤال هذه المهمة عليك في بطاقة: أنت وحدك من يستطيع الإجابة عنه.`;
+      case "cs":
+        return `Váš první důstojník vám otázku tohoto úkolu položil na kartě: odpovědět na ni můžete jen vy.`;
+      case "de":
+        return `Dein erster Offizier hat dir die Frage dieser Aufgabe auf einer Karte gestellt: Nur du kannst sie beantworten.`;
+      case "es":
+        return `Tu primer oficial te planteó la pregunta de esta tarea en una tarjeta: solo tú puedes responderla.`;
+      case "fr":
+        return `Votre second vous a posé la question de cette tâche sur une carte : vous seul pouvez y répondre.`;
+      case "ja":
+        return `一等航海士がこのタスクの質問をカードであなたに尋ねました。答えられるのはあなただけです。`;
+      case "ko":
+        return `일등항해사가 이 작업의 질문을 카드로 물었어요. 답할 수 있는 사람은 당신뿐이에요.`;
+      case "pl":
+        return `Twój pierwszy oficer zadał ci pytanie tego zadania na karcie: tylko ty możesz na nie odpowiedzieć.`;
+      case "pt-BR":
+        return `Seu imediato levou a pergunta desta tarefa a você em um cartão: só você pode respondê-la.`;
+      case "ru":
+        return `Ваш старпом задал вам вопрос этой задачи на карточке: ответить на него можете только вы.`;
+      case "vi":
+        return `Thuyền phó của bạn đã hỏi bạn câu hỏi của tác vụ này trên một thẻ: chỉ bạn mới trả lời được.`;
+      case "zh-Hans":
+        return `你的大副已在一张卡片上向你提出这项任务的问题：只有你能回答。`;
+      case "zh-Hant":
+        return `你的大副已在一張卡片上向你提出這項任務的問題：只有你能回答。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé þûţ ţĥîš ţášķ'š ǫûéšţîöñ ţö ýöû öñ á çáŕð: öñļý ýöû çáñ áñšŵéŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate put this task's question to you on a card: only you can answer it.‬`;
+    }
+    return `Your first mate put this task's question to you on a card: only you can answer it.`;
+  }
   function taskChecksAllowedToFail() {
     switch (currentLanguage()) {
       case "ar":
@@ -274001,6 +274036,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Its crewmate stopped it ‬${ago}‮ ago and moved it to the backlog: ‬${why}‮. It waits until ‬${until}‮, and nothing returns to review until it starts.‬`;
     }
     return `Its crewmate stopped it ${ago} ago and moved it to the backlog: ${why}. It waits until ${until}, and nothing returns to review until it starts.`;
+  }
+  function taskNextMoveFirstmateSilent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُبلغ نائب القبطان مرتين ولم يرد.`;
+      case "cs":
+        return `Váš první důstojník o tom dostal dvakrát zprávu a neodpověděl.`;
+      case "de":
+        return `Dein erster Offizier wurde zweimal informiert und hat nicht geantwortet.`;
+      case "es":
+        return `Se avisó dos veces a tu primer oficial y no respondió.`;
+      case "fr":
+        return `Votre second a été prévenu deux fois et n’a pas répondu.`;
+      case "ja":
+        return `一等航海士に 2 回伝えましたが、応答がありませんでした。`;
+      case "ko":
+        return `일등항해사에게 두 번 알렸지만 답이 없었어요.`;
+      case "pl":
+        return `Twój pierwszy oficer został powiadomiony dwa razy i nie odpowiedział.`;
+      case "pt-BR":
+        return `Seu imediato foi avisado duas vezes e não respondeu.`;
+      case "ru":
+        return `Вашему старпому сообщили дважды, и он не ответил.`;
+      case "vi":
+        return `Thuyền phó của bạn đã được báo hai lần và không trả lời.`;
+      case "zh-Hans":
+        return `已告知你的大副两次，它没有回应。`;
+      case "zh-Hant":
+        return `已告知你的大副兩次，它沒有回應。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ŵáš ţöļð ţŵîçé áñð ðîð ñöţ áñšŵéŕ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate was told twice and did not answer.‬`;
+    }
+    return `Your first mate was told twice and did not answer.`;
   }
   function taskNextMoveReviewStopped(input2) {
     const ago = input2.ago;
@@ -299146,6 +299216,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskBrowserStoppedIdle,
     taskBrowserStoppedQuit,
     taskBrowserStoppedTaskClosed,
+    taskCaptainPartActivity,
     taskChecksAllowedToFail,
     taskChecksAllowedToFailCount,
     taskChecksCancelled,
@@ -299219,6 +299290,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskMoveCrashHeld,
     taskMoveWithFirstmate,
     taskNextMoveCrewStopped,
+    taskNextMoveFirstmateSilent,
     taskNextMoveReviewStopped,
     taskNoteReworkHeld,
     taskNoteSameFiles,
@@ -306584,6 +306656,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskBrowserStoppedIdle": [],
     "taskBrowserStoppedQuit": [],
     "taskBrowserStoppedTaskClosed": [],
+    "taskCaptainPartActivity": [],
     "taskChecksAllowedToFail": [],
     "taskChecksAllowedToFailCount": ["count"],
     "taskChecksCancelled": [],
@@ -306657,6 +306730,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskMoveCrashHeld": [],
     "taskMoveWithFirstmate": [],
     "taskNextMoveCrewStopped": ["ago", "until", "why"],
+    "taskNextMoveFirstmateSilent": [],
     "taskNextMoveReviewStopped": ["ago", "review", "until", "why"],
     "taskNoteReworkHeld": ["title"],
     "taskNoteSameFiles": ["head", "reviewed"],
@@ -331687,6 +331761,11 @@ ${startersHtml()}`;
     review: string().optional(),
     why: string(),
     until: string()
+  });
+  const CAPTAIN_GIVES = ["choice", "consent", "sign-in", "money", "device"];
+  strictObject({
+    gives: _enum(CAPTAIN_GIVES),
+    card: string()
   });
   crewStopViewSchema.extend({
     /** A stop saved before owners were typed has none. */

@@ -8001,6 +8001,7 @@
 "taskBrowserStoppedIdle" = "zastaven po 30 minutách nečinnosti";
 "taskBrowserStoppedQuit" = "zastaven při ukončení aplikace Infinitary";
 "taskBrowserStoppedTaskClosed" = "zastaven při uzavření úkolu";
+"taskCaptainPartActivity" = "Váš první důstojník vám otázku tohoto úkolu položil na kartě: odpovědět na ni můžete jen vy.";
 "taskChecksAllowedToFail" = "smí selhat";
 "taskChecksCancelled" = "zrušena";
 "taskChecksDidNotStart" = "nespustila se";
@@ -8057,6 +8058,7 @@
 "taskMoveCrashHeld" = "Aplikace se během jeho kola dvakrát nečekaně ukončila, takže jak bude pokračovat, rozhodne váš první důstojník.";
 "taskMoveWithFirstmate" = "Je u vašeho prvního důstojníka.";
 "taskNextMoveCrewStopped" = "Jeho člen posádky ho před %1$@ zastavil a přesunul do backlogu: %3$@. Čeká na: %2$@. Dokud se nespustí, nic se k posouzení nevrátí.";
+"taskNextMoveFirstmateSilent" = "Váš první důstojník o tom dostal dvakrát zprávu a neodpověděl.";
 "taskNextMoveReviewStopped" = "Jeho posouzení %2$@ ho před %1$@ zastavilo a přesunulo do backlogu: %4$@. Čeká na: %3$@. Dokud se nespustí, nic se k posouzení nevrátí.";
 "taskNoteReworkHeld" = "Karta ke sloučení „%1$@“ se vám zobrazí, až skončí kontroly její nové verze.";
 "taskNoteSameFiles" = "Verze %1$@ má stejné soubory jako %2$@, takže ji pokrývá tamní posouzení i důkaz.";

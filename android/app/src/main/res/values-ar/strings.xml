@@ -10228,6 +10228,7 @@
     <string name="taskBrowserStoppedIdle">أُوقف بعد 30 دقيقة دون استخدام</string>
     <string name="taskBrowserStoppedQuit">توقف عند إغلاق Infinitary</string>
     <string name="taskBrowserStoppedTaskClosed">أُوقف عند إغلاق المهمة</string>
+    <string name="taskCaptainPartActivity">طرح نائب القبطان سؤال هذه المهمة عليك في بطاقة: أنت وحدك من يستطيع الإجابة عنه.</string>
     <string name="taskChecksAllowedToFail">مسموح بفشلها</string>
     <plurals name="taskChecksAllowedToFailCount">
         <item quantity="zero">مسموح بفشلها: %1$s</item>
@@ -10420,6 +10421,7 @@
     <string name="taskMoveCrashHeld">توقّف التطبيق فجأة مرتين أثناء دورها، لذا يختار نائب القبطان كيف تستمر.</string>
     <string name="taskMoveWithFirstmate">إنها مع نائب القبطان.</string>
     <string name="taskNextMoveCrewStopped">أوقفها فرد الطاقم قبل %1$s ونقلها إلى المهام المؤجلة: %3$s. تنتظر: %2$s، ولا يعود شيء إلى المراجعة حتى تبدأ.</string>
+    <string name="taskNextMoveFirstmateSilent">أُبلغ نائب القبطان مرتين ولم يرد.</string>
     <string name="taskNextMoveReviewStopped">أوقفتها المراجعة %2$s قبل %1$s ونقلتها إلى المهام المؤجلة: %4$s. تنتظر: %3$s، ولا يعود شيء إلى المراجعة حتى تبدأ.</string>
     <string name="taskNoteReworkHeld">أبقيتُ بطاقة الدمج «%1$s» عندي حتى تنتهي فحوصات نسختها الجديدة.</string>
     <string name="taskNoteSameFiles">%1$s فيها الملفات نفسها التي في %2$s، لذا تشملها المراجعة والإثبات هناك.</string>

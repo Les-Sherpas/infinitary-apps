@@ -28,7 +28,13 @@ import {
   startedOnActivity,
   UNQUEUED_ACTIVITY,
 } from "@shared/taskQueue";
-import { type CrewStop, crewStopSchema, isUnstartedWork } from "@shared/tasks";
+import {
+  CAPTAIN_PART_REF,
+  type CaptainPart,
+  type CrewStop,
+  crewStopSchema,
+  isUnstartedWork,
+} from "@shared/tasks";
 import { START_GO_REF, type TaskEventActor } from "../storage/taskEventStore";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
 import {
@@ -527,6 +533,39 @@ export class TaskStarts {
         feed: false,
       });
       return { stopAt: stop.at, behind };
+    });
+    return run();
+  }
+
+  /**
+   * The first mate's captain outcome on standing work (INF-15889's plan,
+   * part owner-first, `update_task` `captain_part`): what only the captain
+   * gives - a choice, consent, a sign-in, money or a device - and the card
+   * that asks it, the first mate's own or the task's crewmate card. One line
+   * on its timeline; the card itself holds the part for the captain while
+   * it is up, and its close restarts the next-move check's count. The caller
+   * has read that the card is a decision, up, and about this task.
+   */
+  declareCaptainPart(
+    id: string,
+    part: CaptainPart,
+    actor: TaskEventActor,
+  ): { ok: true } | { ok: false; text: string } {
+    const run = this.writer.write((): { ok: true } | { ok: false; text: string } => {
+      const record = this.writer.store.get(id);
+      if (!record) return { ok: false, text: queueMissingRefusal(id) };
+      const line = saidLine(said("taskCaptainPartActivity"));
+      this.writer.addEvent({
+        taskId: id,
+        at: this.writer.now(),
+        actor,
+        kind: "note",
+        text: line.text,
+        ref: CAPTAIN_PART_REF,
+        data: { captainPart: part, said: line.said },
+        feed: false,
+      });
+      return { ok: true };
     });
     return run();
   }

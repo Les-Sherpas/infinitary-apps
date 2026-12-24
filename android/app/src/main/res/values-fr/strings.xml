@@ -9394,6 +9394,7 @@
     <string name="taskBrowserStoppedIdle">arrêté après 30 min sans usage</string>
     <string name="taskBrowserStoppedQuit">arrêté quand Infinitary a quitté</string>
     <string name="taskBrowserStoppedTaskClosed">arrêté à la clôture de la tâche</string>
+    <string name="taskCaptainPartActivity">Votre second vous a posé la question de cette tâche sur une carte : vous seul pouvez y répondre.</string>
     <string name="taskChecksAllowedToFail">échec autorisé</string>
     <plurals name="taskChecksAllowedToFailCount">
         <item quantity="one">échec autorisé : %1$s</item>
@@ -9535,6 +9536,7 @@
     <string name="taskMoveCrashHeld">L\'app s\'est arrêtée de façon inattendue deux fois pendant son tour, donc votre second choisit comment elle continue.</string>
     <string name="taskMoveWithFirstmate">Elle est entre les mains de votre second.</string>
     <string name="taskNextMoveCrewStopped">Son équipier l’a arrêtée il y a %1$s et l’a déplacée dans Réserve : %3$s. Elle attend : %2$s, et rien ne retourne en revue avant qu’elle démarre.</string>
+    <string name="taskNextMoveFirstmateSilent">Votre second a été prévenu deux fois et n’a pas répondu.</string>
     <string name="taskNextMoveReviewStopped">Sa revue %2$s l’a arrêtée il y a %1$s et l’a déplacée dans Réserve : %4$s. Elle attend : %3$s, et rien ne retourne en revue avant qu’elle démarre.</string>
     <string name="taskNoteReworkHeld">Carte de fusion « %1$s » gardée de côté jusqu’à la fin des vérifications de sa nouvelle version.</string>
     <string name="taskNoteSameFiles">%1$s a les mêmes fichiers que %2$s : la revue et la preuve de cette version le couvrent.</string>

@@ -9394,6 +9394,7 @@
     <string name="taskBrowserStoppedIdle">se detuvo tras 30 minutos sin uso</string>
     <string name="taskBrowserStoppedQuit">se detuvo al cerrarse Infinitary</string>
     <string name="taskBrowserStoppedTaskClosed">se detuvo al cerrarse la tarea</string>
+    <string name="taskCaptainPartActivity">Tu primer oficial te planteó la pregunta de esta tarea en una tarjeta: solo tú puedes responderla.</string>
     <string name="taskChecksAllowedToFail">fallo permitido</string>
     <plurals name="taskChecksAllowedToFailCount">
         <item quantity="one">fallo permitido: %1$s</item>
@@ -9535,6 +9536,7 @@
     <string name="taskMoveCrashHeld">La app se cerró de forma inesperada dos veces durante su turno, así que tu primer oficial decide cómo sigue.</string>
     <string name="taskMoveWithFirstmate">Está con tu primer oficial.</string>
     <string name="taskNextMoveCrewStopped">Su tripulante la detuvo hace %1$s y la movió a Pendientes: %3$s. Espera a: %2$s, y nada vuelve a revisión hasta que se inicie.</string>
+    <string name="taskNextMoveFirstmateSilent">Se avisó dos veces a tu primer oficial y no respondió.</string>
     <string name="taskNextMoveReviewStopped">Su revisión %2$s la detuvo hace %1$s y la movió a Pendientes: %4$s. Espera a: %3$s, y nada vuelve a revisión hasta que se inicie.</string>
     <string name="taskNoteReworkHeld">Retuve la tarjeta de fusión «%1$s» hasta que terminen las comprobaciones de su nueva versión.</string>
     <string name="taskNoteSameFiles">%1$s tiene los mismos archivos que %2$s, así que la revisión y la prueba de esa versión lo cubren.</string>
