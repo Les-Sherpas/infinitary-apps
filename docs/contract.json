@@ -1537,6 +1537,9 @@
                 "type": "boolean",
                 "const": true
               },
+              "callTurn": {
+                "type": "string"
+              },
               "askId": {
                 "type": "string"
               },
@@ -1626,6 +1629,9 @@
                       "spoken": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "callTurn": {
+                        "type": "string"
                       },
                       "askId": {
                         "type": "string"
@@ -1765,6 +1771,9 @@
                     "spoken": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "callTurn": {
+                      "type": "string"
                     },
                     "takenBack": {
                       "type": "boolean",
@@ -171687,6 +171696,9 @@
                                   "type": "boolean",
                                   "const": true
                                 },
+                                "callTurn": {
+                                  "type": "string"
+                                },
                                 "askId": {
                                   "type": "string"
                                 },
@@ -179038,6 +179050,9 @@
               "spoken": {
                 "type": "boolean",
                 "const": true
+              },
+              "callTurn": {
+                "type": "string"
               },
               "askId": {
                 "type": "string"
@@ -199118,6 +199133,10 @@
               },
               "pcm": {
                 "type": "string"
+              },
+              "reply": {
+                "type": "string",
+                "maxLength": 200
               }
             },
             "required": [
@@ -199331,6 +199350,162 @@
               "kind",
               "callId",
               "browser"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "turn"
+              },
+              "callId": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "words": {
+                    "maxItems": 1000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 20000
+                        },
+                        "settled": {
+                          "type": "boolean"
+                        },
+                        "sent": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "text",
+                        "settled",
+                        "sent"
+                      ]
+                    }
+                  },
+                  "requests": {
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "ask": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 20000
+                        },
+                        "open": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "text",
+                        "open"
+                      ]
+                    }
+                  },
+                  "presses": {
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "move": {
+                          "type": "string",
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "move"
+                      ]
+                    }
+                  },
+                  "hearing": {
+                    "type": "boolean"
+                  },
+                  "working": {
+                    "type": "boolean"
+                  },
+                  "voice": {
+                    "type": "object",
+                    "properties": {
+                      "reply": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "text": {
+                        "type": "string",
+                        "maxLength": 20000
+                      },
+                      "ended": {
+                        "type": "string",
+                        "enum": [
+                          "done",
+                          "cut"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "reply",
+                      "text"
+                    ]
+                  },
+                  "answer": {
+                    "type": "string",
+                    "maxLength": 20000
+                  },
+                  "closed": {
+                    "type": "string",
+                    "enum": [
+                      "answered",
+                      "quiet",
+                      "typed",
+                      "ended"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "words",
+                  "requests",
+                  "presses",
+                  "hearing",
+                  "working"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "callId",
+              "turn"
             ]
           }
         ]
