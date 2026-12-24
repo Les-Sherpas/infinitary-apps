@@ -219,7 +219,7 @@ describe("a folder whose own files bring a rule, a runbook and a panel", () => {
     if (!project) throw new Error("The sea repository has no project.");
     await projectChanges.request(
       "project-move",
-      { repoIds: [repo.id], project: project.id },
+      { repoIds: [repo.id], project: project.key },
       { kind: "firstmate", wake: "other" },
     );
     expect(

@@ -3,6 +3,7 @@ import { fakeHost } from "../../tests/helpers/bootedCore";
 import { readFreezes } from "../../tests/helpers/freezeRecord";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { FREEZE_THRESHOLD_MS } from "./freeze/freezeRecorder";
+import { armWatchdog } from "./freeze/watchdog";
 import { startCore } from "./index";
 import { appPathsFor } from "./paths";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
@@ -23,6 +24,9 @@ it("notes on a stall's line the task writes committed in it, and no republished 
   const dir = scratchDir("infinitary-core-freeze-writes-");
   process.env.PI_OFFLINE = "1";
   vi.stubEnv("INFINITARY_FREEZE_RECORDER", "1");
+  // As the app's entry does: a watchdog not armed first can miss the call path
+  // of a stall that comes while it still connects.
+  armWatchdog();
   const core = await startCore(fakeHost(dir).host);
   try {
     core.services.ticker.stop();
@@ -30,26 +34,33 @@ it("notes on a stall's line the task writes committed in it, and no republished 
     const holdWhileSavingThreeTasks = () => {
       const ids = ["fz-chart", "fz-buoys", "fz-tides"];
       for (const id of ids)
-        tasks.create({ id, title: `Check ${id}`, prompt: "p", startPolicy: "on-request" });
+        tasks.create({
+          id,
+          title: `Check ${id}`,
+          prompt: "p",
+          repoId: null,
+          startPolicy: "on-request",
+        });
       tasks.refreshPresentation(ids);
       tasks.invalidatePresentation();
       const until = performance.now() + FREEZE_THRESHOLD_MS * 8;
       while (performance.now() < until) JSON.stringify(tasks.get("fz-chart"));
     };
     holdWhileSavingThreeTasks();
-    const stall = await vi.waitFor(
-      () => {
-        const found = readFreezes(appPathsFor(dir).freezeRecordPath).find(
-          (line) =>
-            "frames" in line &&
-            line.frames.some((frame) => frame.name === "holdWhileSavingThreeTasks"),
-        );
-        if (!found) throw new Error("The stall is not in the record yet.");
-        return found;
-      },
+    const record = () => readFreezes(appPathsFor(dir).freezeRecordPath);
+    await vi.waitFor(
+      () =>
+        expect(record()).toContainEqual(
+          expect.objectContaining({
+            status: "completed",
+            taskWrites: 3,
+            frames: expect.arrayContaining([
+              expect.objectContaining({ name: "holdWhileSavingThreeTasks" }),
+            ]),
+          }),
+        ),
       { timeout: 15_000, interval: 50 },
     );
-    expect(stall).toMatchObject({ status: "completed", taskWrites: 3 });
   } finally {
     await core.dispose();
     await catalogRefreshesSettled();

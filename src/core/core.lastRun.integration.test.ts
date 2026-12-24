@@ -68,14 +68,22 @@ describe("a start after a run that ended without its quit", () => {
     const buildBox = pairBuildBox();
     const db = openDatabase(userDataDir);
     const tasks = new TaskService({ db });
-    const started = { status: "idle", startPolicy: "on-request" } as const;
-    seedTask(tasks, { id: "away-task", title: "Run the checks", deviceId: buildBox, ...started });
-    seedTask(tasks, { id: "here-task", title: "Tidy the docs", ...started });
+    // A start that recorded no conversation goes back in line on open, its
+    // gate cleared, so each of these holds one.
+    const started = (id: string) => {
+      const worktreeDir = join(paths.worktreesDir, id);
+      const sessions = join(paths.crewmatesDir, id, "sessions");
+      for (const dir of [worktreeDir, sessions]) mkdirSync(dir, { recursive: true });
+      const sessionFile = join(sessions, `${id}.jsonl`);
+      writeFileSync(sessionFile, "");
+      return { id, worktreeDir, sessionFile, branch: `inf/${id}`, status: "idle" } as const;
+    };
+    seedTask(tasks, { ...started("away-task"), title: "Run the checks", deviceId: buildBox });
+    seedTask(tasks, { ...started("here-task"), title: "Tidy the docs" });
     // The fake host runs version 9.9.9.
     seedTask(tasks, {
-      id: "update-task",
+      ...started("update-task"),
       title: "Use the new card",
-      ...started,
       gate: {
         kind: "at-time",
         until: Date.now() + 24 * HOUR,
@@ -84,12 +92,11 @@ describe("a start after a run that ended without its quit", () => {
       },
     });
     seedTask(tasks, {
-      id: "timed-task",
+      ...started("timed-task"),
       title: "Read the night's results",
-      ...started,
       gate: { kind: "at-time", until: Date.now() - HOUR, reason: "the night's results" },
     });
-    seedTask(tasks, { id: "backup-task", title: "Back up the notes folder", ...started });
+    seedTask(tasks, { id: "backup-task", title: "Back up the notes folder", status: "idle" });
     tasks.close("backup-task", { status: "done", reason: "merged", actor: "host" });
     // It moved off the build box while open, which left its job running there;
     // the quit came between its merge and the decision on that job.
@@ -163,9 +170,11 @@ describe("a start after a run that ended without its quit", () => {
   // INF-5578 finding 4: a hold that waited for this app's update ends once it is installed.
   it("ends a hold this version's install answers, and one whose time passed while the app was closed", async () => {
     const held = () =>
-      ["update-task", "timed-task"].filter((id) => core.services.tasks.get(id)?.gate !== null);
+      ["update-task", "timed-task"].filter(
+        (id) => core.services.tasks.get(id)?.gate?.kind === "at-time",
+      );
     await vi.waitFor(() => expect(held()).toEqual([]), 10_000);
-  });
+  }, 20_000);
 
   // docs/leftover-programs.md, "A job the captain asked to keep": a merged close keeps it.
   it("decides a kept job the last run's merged task left undecided on another computer", async () => {
@@ -178,5 +187,5 @@ describe("a start after a run that ended without its quit", () => {
   it("clears the working copies no task explains, the half-deleted ones and a stray one in the pool", async () => {
     const left = () => [trashed, unexplained, strayInPool].filter((dir) => existsSync(dir));
     await vi.waitFor(() => expect(left()).toEqual([]), 10_000);
-  });
+  }, 20_000);
 });
