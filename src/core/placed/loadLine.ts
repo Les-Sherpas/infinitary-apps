@@ -1502,6 +1502,8 @@ export class LoadLine {
       if (moving?.has(held.id)) {
         const used = this.windowUsed(held);
         record.place = used === undefined ? {} : { windowUsedMs: Math.round(used) };
+        // The home ranks the place by this record's wait, so it counts from the first join.
+        if (held.joined !== undefined) record.joined = held.joined;
       }
       ended.push(record);
     }

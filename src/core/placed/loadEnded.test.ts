@@ -80,7 +80,7 @@ function setup(pids: number[], folder = scratchDir("load-ended-")) {
     rows = rows.filter((row) => row.group !== pid && row.pid !== pid - 1);
   };
   pass();
-  return { line, pass, end, clock, folder, options };
+  return { line, pass, end, clock, folder, options, rows: () => rows };
 }
 
 describe("a run that ended", () => {
@@ -284,6 +284,30 @@ describe("a run that ended", () => {
   });
 });
 
+// INF-17465: a rejoined run's record counts from its last one, but the home ranks the place a
+// moving task's run keeps by the record's wait (INF-15034), which must stay the first join's.
+it("counts a rejoined run that leaves for its task's move from its first join", async () => {
+  const f = setup([4302, 4403, 4504]);
+  await f.line.forTask("front").claim({ pid: 4302, demand: small });
+  await f.line.forTask("INF-2225").claim({ pid: 4403, demand: large });
+  f.pass(60_000);
+  f.line.dispose();
+  f.end(4403);
+  const { line, answer } = workLoadLine(f.options);
+  lines.push(line);
+  line.observe(reading, f.rows());
+  await line.forTask("INF-2225").claim({ pid: 4504, demand: large });
+  f.clock.now += 30_000;
+  expect(
+    answer([{ overrides: [], endedKept: [], moving: ["INF-2225"] }]).ended?.map(
+      ({ how, waitedMs, place }) => [how, waitedMs, place !== undefined],
+    ),
+  ).toEqual([
+    ["left", 60_000, false],
+    ["left", 90_000, true],
+  ]);
+});
+
 describe("the first mate's own line", () => {
   it("hands its ended runs to the same keeper on each pass, and keeps one the keeper failed on", async () => {
     const f = setup([4302]);
@@ -383,24 +407,5 @@ describe("the home's clock", () => {
       admitted: Date.parse("2026-11-04T05:57:30Z"),
       joined: Date.parse("2026-11-04T05:55:00Z"),
     });
-  });
-
-  // INF-17465: a clock set back between two stays can put the last record's end past this wait's.
-  it("gives a wait its earlier records already state in full no time, never less", () => {
-    const { joined, ended } = keptLoadRunOf(
-      {
-        id: "3f6c1d2e-8a4b-4c5d-9e7f-1a2b3c4d5e6f",
-        taskId: "INF-2225",
-        how: "left",
-        demand: large,
-        readings: 0,
-        endedAgoMs: 30_000,
-        waitedMs: 150_000,
-        recordedMs: 170_000,
-      },
-      null,
-      WALL,
-    );
-    expect({ joined, ended }).toEqual({ joined: WALL - 30_000, ended: WALL - 30_000 });
   });
 });

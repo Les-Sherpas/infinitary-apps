@@ -30,8 +30,6 @@ const endedSchema = z.object({
   /** The app restarted while it ran (`LoadEndedRun.countedSinceRestart`). */
   countedSinceRestart: z.literal(true).optional(),
   joined: z.number().int().nonnegative().optional(),
-  /** Until when records of its earlier stays state its wait (`Held.recorded`). */
-  recorded: z.number().int().nonnegative().optional(),
   admitted: z.number().int().nonnegative().optional(),
   /** When it left the line, on this computer's wall clock, as `joined` and `admitted` are. */
   ended: z.number().int().nonnegative(),
@@ -46,7 +44,9 @@ export type LinePeak = Pick<LineEnded, "peakBytes" | "countedSinceRestart"> & { 
 /**
  * What a line keeps of a hold as it leaves: never its command, arguments,
  * environment or process, and its admission only when its wrapper was told
- * to start (`ran`): an admission no wrapper collected never ran.
+ * to start (`ran`): an admission no wrapper collected never ran. The wait of
+ * a run that took a kept place back starts where the record of its last stay
+ * ended, so the records of one wait sum to it once (INF-17465).
  */
 export function lineEndedOf(
   held: {
@@ -62,6 +62,7 @@ export function lineEndedOf(
   peak: LinePeak,
   ended: number,
 ): LineEnded {
+  const joined = held.recorded ?? held.joined;
   return {
     id: held.id,
     taskId: held.taskId,
@@ -70,8 +71,7 @@ export function lineEndedOf(
     ...(peak.peakBytes === undefined ? {} : { peakBytes: peak.peakBytes }),
     readings: peak.readings ?? 0,
     ...(peak.countedSinceRestart ? { countedSinceRestart: true } : {}),
-    ...(held.joined === undefined ? {} : { joined: held.joined }),
-    ...(held.recorded === undefined ? {} : { recorded: held.recorded }),
+    ...(joined === undefined ? {} : { joined }),
     ...(ran && held.admitted !== undefined ? { admitted: held.admitted } : {}),
     ended,
   };
@@ -88,7 +88,6 @@ export function endedRunOf(ended: LineEnded, now: number): LoadEndedRun {
   const span = (from: number | undefined, to: number) =>
     from === undefined ? undefined : Math.max(0, to - from);
   const waitedMs = span(ended.joined, ended.admitted ?? ended.ended);
-  const recordedMs = ended.recorded === undefined ? undefined : span(ended.joined, ended.recorded);
   const ranMs = span(ended.admitted, ended.ended);
   return {
     id: ended.id,
@@ -100,7 +99,6 @@ export function endedRunOf(ended: LineEnded, now: number): LoadEndedRun {
     ...(ended.countedSinceRestart ? { countedSinceRestart: true } : {}),
     endedAgoMs: Math.max(0, now - ended.ended),
     ...(waitedMs === undefined ? {} : { waitedMs }),
-    ...(recordedMs === undefined ? {} : { recordedMs }),
     ...(ranMs === undefined ? {} : { ranMs }),
     ...(ended.place ? { place: ended.place } : {}),
   };
