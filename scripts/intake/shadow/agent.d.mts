@@ -12,6 +12,7 @@ export function settingsFor(role: string, cwd: string): {
   disableAllHooks: boolean;
 };
 export function claudeArgs(role: string, files: { settingsFile: string; promptFile: string }): string[];
+export function uncountedAttempt(attempts: { listAttempt?: string; runAttempt?: string }): string | null;
 export function claudeEnv(options: { token?: string; home: string; path?: string }): Record<string, string>;
 export type AgentResult = {
   refused?: string[];
