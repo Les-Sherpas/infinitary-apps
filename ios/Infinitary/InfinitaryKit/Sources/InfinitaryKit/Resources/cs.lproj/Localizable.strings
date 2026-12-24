@@ -1071,8 +1071,14 @@
 "cardRevisionLinePreview" = "náhled";
 "cardRevisionLineQuestion" = "otázka";
 "cardRevisionLineQuiet" = "Změněno: %1$@; otázka a její volby zůstaly beze změny";
+"cardRevisionLineSaved" = "upraveno: %1$@";
 "cardRevisionLineText" = "text";
 "cardRevisionLineTitle" = "název";
+"cardRevisionLinkBlankHeading" = "Změna";
+"cardRevisionLinkButtons" = "Tlačítka";
+"cardRevisionLinkPreview" = "Náhled aktualizován";
+"cardRevisionLinkTitle" = "Název";
+"cardRevisionLinkWhole" = "Celá karta";
 "cardRevisionLinksUnavailable" = "Odkazy na změny nejsou k dispozici";
 "cardRevisionMore" = "Další: %1$@";
 "cardRevisionShowFewer" = "Zobrazit méně";

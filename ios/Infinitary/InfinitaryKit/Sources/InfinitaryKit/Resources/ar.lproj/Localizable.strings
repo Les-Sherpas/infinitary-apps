@@ -1071,8 +1071,14 @@
 "cardRevisionLinePreview" = "المعاينة";
 "cardRevisionLineQuestion" = "السؤال";
 "cardRevisionLineQuiet" = "عُدِّل: %1$@؛ السؤال وخياراته لم تتغيّر";
+"cardRevisionLineSaved" = "عُدّلت: %1$@";
 "cardRevisionLineText" = "النص";
 "cardRevisionLineTitle" = "العنوان";
+"cardRevisionLinkBlankHeading" = "تغيير";
+"cardRevisionLinkButtons" = "الأزرار";
+"cardRevisionLinkPreview" = "حُدِّثت المعاينة";
+"cardRevisionLinkTitle" = "العنوان";
+"cardRevisionLinkWhole" = "البطاقة كاملة";
 "cardRevisionLinksUnavailable" = "روابط التغيير غير متاحة";
 "cardRevisionMore" = "%1$@ أخرى";
 "cardRevisionShowFewer" = "عرض أقل";

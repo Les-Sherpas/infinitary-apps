@@ -1269,8 +1269,20 @@
     <string name="cardRevisionLinePreview">預覽</string>
     <string name="cardRevisionLineQuestion">問題</string>
     <string name="cardRevisionLineQuiet">修改了%1$s；問題和選項沒有變化</string>
+    <string name="cardRevisionLineSaved">已修改：%1$s</string>
     <string name="cardRevisionLineText">內文</string>
     <string name="cardRevisionLineTitle">標題</string>
+    <string name="cardRevisionLinkBlankHeading">變更</string>
+    <string name="cardRevisionLinkButtons">按鈕</string>
+    <plurals name="cardRevisionLinkChange">
+        <item quantity="other">變更 %1$s</item>
+    </plurals>
+    <plurals name="cardRevisionLinkNumbered">
+        <item quantity="other">%1$s %2$s</item>
+    </plurals>
+    <string name="cardRevisionLinkPreview">預覽已更新</string>
+    <string name="cardRevisionLinkTitle">標題</string>
+    <string name="cardRevisionLinkWhole">整張卡片</string>
     <string name="cardRevisionLinksUnavailable">無法使用變更連結</string>
     <string name="cardRevisionMore">還有 %1$s 個</string>
     <string name="cardRevisionShowFewer">顯示較少</string>

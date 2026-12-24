@@ -1071,8 +1071,14 @@
 "cardRevisionLinePreview" = "预览";
 "cardRevisionLineQuestion" = "问题";
 "cardRevisionLineQuiet" = "修改了%1$@；问题和选项没有变化";
+"cardRevisionLineSaved" = "已修改：%1$@";
 "cardRevisionLineText" = "正文";
 "cardRevisionLineTitle" = "标题";
+"cardRevisionLinkBlankHeading" = "改动";
+"cardRevisionLinkButtons" = "按钮";
+"cardRevisionLinkPreview" = "预览已更新";
+"cardRevisionLinkTitle" = "标题";
+"cardRevisionLinkWhole" = "整张卡片";
 "cardRevisionLinksUnavailable" = "改动链接不可用";
 "cardRevisionMore" = "还有 %1$@ 个";
 "cardRevisionShowFewer" = "收起";

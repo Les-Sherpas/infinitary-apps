@@ -1071,8 +1071,14 @@
 "cardRevisionLinePreview" = "bản xem trước";
 "cardRevisionLineQuestion" = "câu hỏi";
 "cardRevisionLineQuiet" = "Đã sửa %1$@; câu hỏi và các lựa chọn không đổi";
+"cardRevisionLineSaved" = "đã sửa lại: %1$@";
 "cardRevisionLineText" = "văn bản";
 "cardRevisionLineTitle" = "tiêu đề";
+"cardRevisionLinkBlankHeading" = "Thay đổi";
+"cardRevisionLinkButtons" = "Các nút";
+"cardRevisionLinkPreview" = "Đã cập nhật bản xem trước";
+"cardRevisionLinkTitle" = "Tiêu đề";
+"cardRevisionLinkWhole" = "Toàn bộ thẻ";
 "cardRevisionLinksUnavailable" = "Không có liên kết thay đổi";
 "cardRevisionMore" = "Thêm %1$@";
 "cardRevisionShowFewer" = "Thu gọn";

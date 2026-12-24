@@ -1464,8 +1464,26 @@
     <string name="cardRevisionLinePreview">предпросмотр</string>
     <string name="cardRevisionLineQuestion">вопрос</string>
     <string name="cardRevisionLineQuiet">Изменено: %1$s; вопрос и варианты ответа не изменились</string>
+    <string name="cardRevisionLineSaved">изменено: %1$s</string>
     <string name="cardRevisionLineText">текст</string>
     <string name="cardRevisionLineTitle">заголовок</string>
+    <string name="cardRevisionLinkBlankHeading">Изменение</string>
+    <string name="cardRevisionLinkButtons">Кнопки</string>
+    <plurals name="cardRevisionLinkChange">
+        <item quantity="one">Изменение %1$s</item>
+        <item quantity="few">Изменение %1$s</item>
+        <item quantity="many">Изменение %1$s</item>
+        <item quantity="other">Изменение %1$s</item>
+    </plurals>
+    <plurals name="cardRevisionLinkNumbered">
+        <item quantity="one">%1$s %2$s</item>
+        <item quantity="few">%1$s %2$s</item>
+        <item quantity="many">%1$s %2$s</item>
+        <item quantity="other">%1$s %2$s</item>
+    </plurals>
+    <string name="cardRevisionLinkPreview">Предпросмотр обновлён</string>
+    <string name="cardRevisionLinkTitle">Заголовок</string>
+    <string name="cardRevisionLinkWhole">Вся карточка</string>
     <string name="cardRevisionLinksUnavailable">Ссылки на изменения недоступны</string>
     <string name="cardRevisionMore">ещё %1$s</string>
     <string name="cardRevisionShowFewer">Показать меньше</string>

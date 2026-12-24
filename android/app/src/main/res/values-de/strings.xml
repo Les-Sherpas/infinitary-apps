@@ -1334,8 +1334,22 @@
     <string name="cardRevisionLinePreview">Vorschau</string>
     <string name="cardRevisionLineQuestion">Frage</string>
     <string name="cardRevisionLineQuiet">%1$s geändert; Frage und Auswahl unverändert</string>
+    <string name="cardRevisionLineSaved">überarbeitet: %1$s</string>
     <string name="cardRevisionLineText">Text</string>
     <string name="cardRevisionLineTitle">Titel</string>
+    <string name="cardRevisionLinkBlankHeading">Änderung</string>
+    <string name="cardRevisionLinkButtons">Schaltflächen</string>
+    <plurals name="cardRevisionLinkChange">
+        <item quantity="one">Änderung %1$s</item>
+        <item quantity="other">Änderung %1$s</item>
+    </plurals>
+    <plurals name="cardRevisionLinkNumbered">
+        <item quantity="one">%1$s %2$s</item>
+        <item quantity="other">%1$s %2$s</item>
+    </plurals>
+    <string name="cardRevisionLinkPreview">Vorschau aktualisiert</string>
+    <string name="cardRevisionLinkTitle">Titel</string>
+    <string name="cardRevisionLinkWhole">Ganze Karte</string>
     <string name="cardRevisionLinksUnavailable">Änderungslinks nicht verfügbar</string>
     <string name="cardRevisionMore">%1$s weitere</string>
     <string name="cardRevisionShowFewer">Weniger anzeigen</string>

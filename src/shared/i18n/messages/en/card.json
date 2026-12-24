@@ -618,8 +618,24 @@
   "cardRevisionLinePreview": "the preview",
   "cardRevisionLineQuestion": "the question",
   "cardRevisionLineQuiet": "Changed {parts}; the question and its choices are unchanged",
+  "cardRevisionLineSaved": "revised: {title}",
   "cardRevisionLineText": "the text",
   "cardRevisionLineTitle": "the title",
+  "cardRevisionLinkBlankHeading": "Change",
+  "cardRevisionLinkButtons": "Buttons",
+  "cardRevisionLinkChange": {
+    "plural": "number",
+    "one": "Change {number}",
+    "other": "Change {number}"
+  },
+  "cardRevisionLinkNumbered": {
+    "plural": "number",
+    "one": "{name} {number}",
+    "other": "{name} {number}"
+  },
+  "cardRevisionLinkPreview": "Preview updated",
+  "cardRevisionLinkTitle": "Title",
+  "cardRevisionLinkWhole": "Whole card",
   "cardRevisionLinksUnavailable": "Change links unavailable",
   "cardRevisionMore": "{count} more",
   "cardRevisionShowFewer": "Show fewer",

@@ -1141,8 +1141,16 @@ public enum PhoneMessages {
     public static func `cardRevisionLinePreview`() -> String { PhoneWords.format("cardRevisionLinePreview", []) }
     public static func `cardRevisionLineQuestion`() -> String { PhoneWords.format("cardRevisionLineQuestion", []) }
     public static func `cardRevisionLineQuiet`(`parts`: String) -> String { PhoneWords.format("cardRevisionLineQuiet", [`parts`]) }
+    public static func `cardRevisionLineSaved`(`title`: String) -> String { PhoneWords.format("cardRevisionLineSaved", [`title`]) }
     public static func `cardRevisionLineText`() -> String { PhoneWords.format("cardRevisionLineText", []) }
     public static func `cardRevisionLineTitle`() -> String { PhoneWords.format("cardRevisionLineTitle", []) }
+    public static func `cardRevisionLinkBlankHeading`() -> String { PhoneWords.format("cardRevisionLinkBlankHeading", []) }
+    public static func `cardRevisionLinkButtons`() -> String { PhoneWords.format("cardRevisionLinkButtons", []) }
+    public static func `cardRevisionLinkChange`(`number`: Int) -> String { PhoneWords.format("cardRevisionLinkChange", [`number`]) }
+    public static func `cardRevisionLinkNumbered`(`name`: String, `number`: Int) -> String { PhoneWords.format("cardRevisionLinkNumbered", [`name`, `number`]) }
+    public static func `cardRevisionLinkPreview`() -> String { PhoneWords.format("cardRevisionLinkPreview", []) }
+    public static func `cardRevisionLinkTitle`() -> String { PhoneWords.format("cardRevisionLinkTitle", []) }
+    public static func `cardRevisionLinkWhole`() -> String { PhoneWords.format("cardRevisionLinkWhole", []) }
     public static func `cardRevisionLinksUnavailable`() -> String { PhoneWords.format("cardRevisionLinksUnavailable", []) }
     public static func `cardRevisionMore`(`count`: String) -> String { PhoneWords.format("cardRevisionMore", [`count`]) }
     public static func `cardRevisionShowFewer`() -> String { PhoneWords.format("cardRevisionShowFewer", []) }
@@ -10579,8 +10587,16 @@ extension PhoneWords {
         "cardRevisionLinePreview": [],
         "cardRevisionLineQuestion": [],
         "cardRevisionLineQuiet": ["parts"],
+        "cardRevisionLineSaved": ["title"],
         "cardRevisionLineText": [],
         "cardRevisionLineTitle": [],
+        "cardRevisionLinkBlankHeading": [],
+        "cardRevisionLinkButtons": [],
+        "cardRevisionLinkChange": ["number"],
+        "cardRevisionLinkNumbered": ["name", "number"],
+        "cardRevisionLinkPreview": [],
+        "cardRevisionLinkTitle": [],
+        "cardRevisionLinkWhole": [],
         "cardRevisionLinksUnavailable": [],
         "cardRevisionMore": ["count"],
         "cardRevisionShowFewer": [],
@@ -18944,6 +18960,8 @@ extension PhoneWords {
         "cardRevisedPartsRemoved": "count",
         "cardRevisionLineMoreSections": "count",
         "cardRevisionLineNamedNumbered": "number",
+        "cardRevisionLinkChange": "number",
+        "cardRevisionLinkNumbered": "number",
         "cardRunFinished": "count",
         "cardRunLead": "count",
         "cardRunWaiting": "count",

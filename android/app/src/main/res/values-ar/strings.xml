@@ -1594,8 +1594,30 @@
     <string name="cardRevisionLinePreview">المعاينة</string>
     <string name="cardRevisionLineQuestion">السؤال</string>
     <string name="cardRevisionLineQuiet">عُدِّل: %1$s؛ السؤال وخياراته لم تتغيّر</string>
+    <string name="cardRevisionLineSaved">عُدّلت: %1$s</string>
     <string name="cardRevisionLineText">النص</string>
     <string name="cardRevisionLineTitle">العنوان</string>
+    <string name="cardRevisionLinkBlankHeading">تغيير</string>
+    <string name="cardRevisionLinkButtons">الأزرار</string>
+    <plurals name="cardRevisionLinkChange">
+        <item quantity="zero">التغيير %1$s</item>
+        <item quantity="one">التغيير %1$s</item>
+        <item quantity="two">التغيير %1$s</item>
+        <item quantity="few">التغيير %1$s</item>
+        <item quantity="many">التغيير %1$s</item>
+        <item quantity="other">التغيير %1$s</item>
+    </plurals>
+    <plurals name="cardRevisionLinkNumbered">
+        <item quantity="zero">%1$s %2$s</item>
+        <item quantity="one">%1$s %2$s</item>
+        <item quantity="two">%1$s %2$s</item>
+        <item quantity="few">%1$s %2$s</item>
+        <item quantity="many">%1$s %2$s</item>
+        <item quantity="other">%1$s %2$s</item>
+    </plurals>
+    <string name="cardRevisionLinkPreview">حُدِّثت المعاينة</string>
+    <string name="cardRevisionLinkTitle">العنوان</string>
+    <string name="cardRevisionLinkWhole">البطاقة كاملة</string>
     <string name="cardRevisionLinksUnavailable">روابط التغيير غير متاحة</string>
     <string name="cardRevisionMore">%1$s أخرى</string>
     <string name="cardRevisionShowFewer">عرض أقل</string>

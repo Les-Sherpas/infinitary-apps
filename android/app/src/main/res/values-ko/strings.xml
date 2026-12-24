@@ -1269,8 +1269,20 @@
     <string name="cardRevisionLinePreview">미리 보기</string>
     <string name="cardRevisionLineQuestion">질문</string>
     <string name="cardRevisionLineQuiet">변경: %1$s; 질문과 선택지는 그대로임</string>
+    <string name="cardRevisionLineSaved">수정함: %1$s</string>
     <string name="cardRevisionLineText">본문</string>
     <string name="cardRevisionLineTitle">제목</string>
+    <string name="cardRevisionLinkBlankHeading">변경</string>
+    <string name="cardRevisionLinkButtons">버튼</string>
+    <plurals name="cardRevisionLinkChange">
+        <item quantity="other">변경 %1$s</item>
+    </plurals>
+    <plurals name="cardRevisionLinkNumbered">
+        <item quantity="other">%1$s %2$s</item>
+    </plurals>
+    <string name="cardRevisionLinkPreview">미리 보기 업데이트됨</string>
+    <string name="cardRevisionLinkTitle">제목</string>
+    <string name="cardRevisionLinkWhole">카드 전체</string>
     <string name="cardRevisionLinksUnavailable">변경 링크를 쓸 수 없음</string>
     <string name="cardRevisionMore">%1$s개 더</string>
     <string name="cardRevisionShowFewer">적게 보기</string>

@@ -386,9 +386,10 @@ The app reads only that typed state, never the words of the answer.
 **A revision's line** (INF-11335, the captain's "why this card keeps getting advised? bug?": each recheck of a review card read "revised:" and its title, whatever it changed).
 A revision of a card that has a thread writes one host line saying what it changed, read from typed facts alone (`revisionLine` in `src/core/orchestrator/revisionLine.ts`): the title, the question, the text under no heading, each section by its heading's words (three, then a count of the rest), the preview, the choices, or the card when nothing it changed has a place.
 On a decision whose revision asks what the version before asked (`asksTheSame`, below), the line adds that the question and its choices are unchanged, such as "Changed “Checked”; the question and its choices are unchanged".
-The line is saved in English beside the fact it was worded from (`said` on the line, docs/i18n.md, "Saved facts"), so the thread, its collapsed cue and the task's Activity word it in the window's language when they show it, and a thread written before a language change follows it; the change links under it name the same places.
-A line saved before the fact reads as saved, and a desktop or phone that does not list `thread-line-said` gets the line worded in the home's language.
-A line saved before reads "revised:" and its title, and one saved before revisions kept their links says its links are unavailable (`isRevisedLine`).
+The line is saved in English beside the fact it was worded from (`said` on the line, docs/i18n.md, "Saved facts"), so the thread, its collapsed cue and the task's Activity word it in the window's language when they show it, and a thread written before a language change follows it; the change links under it name the same places, worded where they are drawn ("Links on a revision").
+A desktop or phone that does not list `thread-line-said` gets the line worded in the home's language.
+A line saved before the fact reads as saved, except one that reads "revised:" and the card's title, which the window words in its own language with the title as written (`hostLineShown`).
+A line saved before revisions kept their links says its links are unavailable (`isRevisedLine`).
 
 **A quiet revision** updates a decision without bringing it back or counting it as new.
 What a decision asks is its title, the fields its body asks in (`cardFormKey` in `src/shared/cardQuestions.ts`: inputs, selects, text areas, their labels and legends, and the body's scripts), its buttons, and, when its body has no field or is a playable preview, the body itself, as a plan the buttons agree to is (`askedChange` in `src/shared/quietRevision.ts`).
@@ -694,6 +695,8 @@ The comparison is independent of the last-seen bars.
 `cardNavigation` reuses `cardParts`' parsed, normalized multiset matcher, extends it with heading context, and compares verified picture and recording digests where available.
 Moves, whitespace, attribute order and host decorations do not produce new parts.
 Unheaded changes are Change N; repeated headings receive numbers.
+Each link keeps its English `label`, and a body link the app named itself - an unheaded change, a repeated heading's number, a heading with no words - keeps the fact the label was worded from beside it (`said`, docs/i18n.md, "Saved facts").
+The window words each link in its own language (`revisionTargetWords` in `src/shared/threadLines.ts`): a link to the title, the preview, the whole card or the buttons from its region, which every saved link carries, and a body link from its fact; a heading's words read as their author wrote them, and a body link saved before links kept their facts reads its English.
 Removed parts are counted without targets; a rewrite or a body beyond the 512-part bound gets Whole card, and an interactive preview gets Preview updated.
 A reworded line counts as edited, not new (INF-1623, direction C): a part gone and a part new under the same heading path pair one for one, so they name their section, never count toward Whole card, and are not counted as removed.
 The pairing reads only where each part sits, never its words.

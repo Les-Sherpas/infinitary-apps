@@ -45133,6 +45133,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Changed ${parts}; the question and its choices are unchanged`;
   }
+  function cardRevisionLineSaved(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عُدّلت: ${title}`;
+      case "cs":
+        return `upraveno: ${title}`;
+      case "de":
+        return `überarbeitet: ${title}`;
+      case "es":
+        return `revisada: ${title}`;
+      case "fr":
+        return `révisée : ${title}`;
+      case "ja":
+        return `改訂：${title}`;
+      case "ko":
+        return `수정함: ${title}`;
+      case "pl":
+        return `zmieniono: ${title}`;
+      case "pt-BR":
+        return `revisado: ${title}`;
+      case "ru":
+        return `изменено: ${title}`;
+      case "vi":
+        return `đã sửa lại: ${title}`;
+      case "zh-Hans":
+        return `已修改：${title}`;
+      case "zh-Hant":
+        return `已修改：${title}`;
+      case "en-XA":
+        return `[ŕéṽîšéð: ${title} ~~~]`;
+      case "ar-XB":
+        return `‮revised: ‬${title}`;
+    }
+    return `revised: ${title}`;
+  }
   function cardRevisionLineText() {
     switch (currentLanguage()) {
       case "ar":
@@ -45202,6 +45238,446 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮the title‬`;
     }
     return `the title`;
+  }
+  function cardRevisionLinkBlankHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير`;
+      case "cs":
+        return `Změna`;
+      case "de":
+        return `Änderung`;
+      case "es":
+        return `Cambio`;
+      case "fr":
+        return `Modification`;
+      case "ja":
+        return `変更`;
+      case "ko":
+        return `변경`;
+      case "pl":
+        return `Zmiana`;
+      case "pt-BR":
+        return `Alteração`;
+      case "ru":
+        return `Изменение`;
+      case "vi":
+        return `Thay đổi`;
+      case "zh-Hans":
+        return `改动`;
+      case "zh-Hant":
+        return `變更`;
+      case "en-XA":
+        return `[Çĥáñĝé ~~]`;
+      case "ar-XB":
+        return `‮Change‬`;
+    }
+    return `Change`;
+  }
+  function cardRevisionLinkButtons() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأزرار`;
+      case "cs":
+        return `Tlačítka`;
+      case "de":
+        return `Schaltflächen`;
+      case "es":
+        return `Botones`;
+      case "fr":
+        return `Boutons`;
+      case "ja":
+        return `ボタン`;
+      case "ko":
+        return `버튼`;
+      case "pl":
+        return `Przyciski`;
+      case "pt-BR":
+        return `Botões`;
+      case "ru":
+        return `Кнопки`;
+      case "vi":
+        return `Các nút`;
+      case "zh-Hans":
+        return `按钮`;
+      case "zh-Hant":
+        return `按鈕`;
+      case "en-XA":
+        return `[Ɓûţţöñš ~~~]`;
+      case "ar-XB":
+        return `‮Buttons‬`;
+    }
+    return `Buttons`;
+  }
+  function cardRevisionLinkChange(input2) {
+    const number2 = formatNumber(input2.number);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.number)) {
+          case "zero":
+            return `التغيير ${number2}`;
+          case "one":
+            return `التغيير ${number2}`;
+          case "two":
+            return `التغيير ${number2}`;
+          case "few":
+            return `التغيير ${number2}`;
+          case "many":
+            return `التغيير ${number2}`;
+          default:
+            return `التغيير ${number2}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `Změna ${number2}`;
+          case "few":
+            return `Změna ${number2}`;
+          case "many":
+            return `Změna ${number2}`;
+          default:
+            return `Změna ${number2}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `Änderung ${number2}`;
+          default:
+            return `Änderung ${number2}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `Cambio ${number2}`;
+          case "many":
+            return `Cambio ${number2}`;
+          default:
+            return `Cambio ${number2}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `Modification ${number2}`;
+          case "many":
+            return `Modification ${number2}`;
+          default:
+            return `Modification ${number2}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `変更 ${number2}`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `변경 ${number2}`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `Zmiana ${number2}`;
+          case "few":
+            return `Zmiana ${number2}`;
+          case "many":
+            return `Zmiana ${number2}`;
+          default:
+            return `Zmiana ${number2}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `Alteração ${number2}`;
+          case "many":
+            return `Alteração ${number2}`;
+          default:
+            return `Alteração ${number2}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `Изменение ${number2}`;
+          case "few":
+            return `Изменение ${number2}`;
+          case "many":
+            return `Изменение ${number2}`;
+          default:
+            return `Изменение ${number2}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `Thay đổi ${number2}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `改动 ${number2}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `變更 ${number2}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.number, "en")) {
+          case "one":
+            return `[Çĥáñĝé ${number2} ~~~]`;
+          default:
+            return `[Çĥáñĝé ${number2} ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.number, "en")) {
+          case "one":
+            return `‮Change ‬${number2}`;
+          default:
+            return `‮Change ‬${number2}`;
+        }
+    }
+    switch (pluralCategory(input2.number)) {
+      case "one":
+        return `Change ${number2}`;
+      default:
+        return `Change ${number2}`;
+    }
+  }
+  function cardRevisionLinkNumbered(input2) {
+    const name = input2.name;
+    const number2 = formatNumber(input2.number);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.number)) {
+          case "zero":
+            return `${name} ${number2}`;
+          case "one":
+            return `${name} ${number2}`;
+          case "two":
+            return `${name} ${number2}`;
+          case "few":
+            return `${name} ${number2}`;
+          case "many":
+            return `${name} ${number2}`;
+          default:
+            return `${name} ${number2}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `${name} ${number2}`;
+          case "few":
+            return `${name} ${number2}`;
+          case "many":
+            return `${name} ${number2}`;
+          default:
+            return `${name} ${number2}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `${name} ${number2}`;
+          default:
+            return `${name} ${number2}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `${name} ${number2}`;
+          case "many":
+            return `${name} ${number2}`;
+          default:
+            return `${name} ${number2}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `${name} ${number2}`;
+          case "many":
+            return `${name} ${number2}`;
+          default:
+            return `${name} ${number2}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `${name} ${number2}`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `${name} ${number2}`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `${name} ${number2}`;
+          case "few":
+            return `${name} ${number2}`;
+          case "many":
+            return `${name} ${number2}`;
+          default:
+            return `${name} ${number2}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `${name} ${number2}`;
+          case "many":
+            return `${name} ${number2}`;
+          default:
+            return `${name} ${number2}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `${name} ${number2}`;
+          case "few":
+            return `${name} ${number2}`;
+          case "many":
+            return `${name} ${number2}`;
+          default:
+            return `${name} ${number2}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `${name} ${number2}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `${name} ${number2}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `${name} ${number2}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.number, "en")) {
+          case "one":
+            return `[${name} ${number2} ~]`;
+          default:
+            return `[${name} ${number2} ~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.number, "en")) {
+          case "one":
+            return `${name}‮ ‬${number2}`;
+          default:
+            return `${name}‮ ‬${number2}`;
+        }
+    }
+    switch (pluralCategory(input2.number)) {
+      case "one":
+        return `${name} ${number2}`;
+      default:
+        return `${name} ${number2}`;
+    }
+  }
+  function cardRevisionLinkPreview() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُدِّثت المعاينة`;
+      case "cs":
+        return `Náhled aktualizován`;
+      case "de":
+        return `Vorschau aktualisiert`;
+      case "es":
+        return `Vista previa actualizada`;
+      case "fr":
+        return `Aperçu mis à jour`;
+      case "ja":
+        return `プレビューを更新`;
+      case "ko":
+        return `미리 보기 업데이트됨`;
+      case "pl":
+        return `Zaktualizowano podgląd`;
+      case "pt-BR":
+        return `Prévia atualizada`;
+      case "ru":
+        return `Предпросмотр обновлён`;
+      case "vi":
+        return `Đã cập nhật bản xem trước`;
+      case "zh-Hans":
+        return `预览已更新`;
+      case "zh-Hant":
+        return `預覽已更新`;
+      case "en-XA":
+        return `[Þŕéṽîéŵ ûþðáţéð ~~~~~]`;
+      case "ar-XB":
+        return `‮Preview updated‬`;
+    }
+    return `Preview updated`;
+  }
+  function cardRevisionLinkTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العنوان`;
+      case "cs":
+        return `Název`;
+      case "de":
+        return `Titel`;
+      case "es":
+        return `Título`;
+      case "fr":
+        return `Titre`;
+      case "ja":
+        return `タイトル`;
+      case "ko":
+        return `제목`;
+      case "pl":
+        return `Tytuł`;
+      case "pt-BR":
+        return `Título`;
+      case "ru":
+        return `Заголовок`;
+      case "vi":
+        return `Tiêu đề`;
+      case "zh-Hans":
+        return `标题`;
+      case "zh-Hant":
+        return `標題`;
+      case "en-XA":
+        return `[Ţîţļé ~~]`;
+      case "ar-XB":
+        return `‮Title‬`;
+    }
+    return `Title`;
+  }
+  function cardRevisionLinkWhole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البطاقة كاملة`;
+      case "cs":
+        return `Celá karta`;
+      case "de":
+        return `Ganze Karte`;
+      case "es":
+        return `Toda la tarjeta`;
+      case "fr":
+        return `Toute la carte`;
+      case "ja":
+        return `カード全体`;
+      case "ko":
+        return `카드 전체`;
+      case "pl":
+        return `Cała karta`;
+      case "pt-BR":
+        return `Cartão inteiro`;
+      case "ru":
+        return `Вся карточка`;
+      case "vi":
+        return `Toàn bộ thẻ`;
+      case "zh-Hans":
+        return `整张卡片`;
+      case "zh-Hant":
+        return `整張卡片`;
+      case "en-XA":
+        return `[Ŵĥöļé çáŕð ~~~~]`;
+      case "ar-XB":
+        return `‮Whole card‬`;
+    }
+    return `Whole card`;
   }
   function cardRevisionLinksUnavailable() {
     switch (currentLanguage()) {
@@ -316899,8 +317375,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRevisionLinePreview,
     cardRevisionLineQuestion,
     cardRevisionLineQuiet,
+    cardRevisionLineSaved,
     cardRevisionLineText,
     cardRevisionLineTitle,
+    cardRevisionLinkBlankHeading,
+    cardRevisionLinkButtons,
+    cardRevisionLinkChange,
+    cardRevisionLinkNumbered,
+    cardRevisionLinkPreview,
+    cardRevisionLinkTitle,
+    cardRevisionLinkWhole,
     cardRevisionLinksUnavailable,
     cardRevisionMore,
     cardRevisionShowFewer,
@@ -324944,8 +325428,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRevisionLinePreview": [],
     "cardRevisionLineQuestion": [],
     "cardRevisionLineQuiet": ["parts"],
+    "cardRevisionLineSaved": ["title"],
     "cardRevisionLineText": [],
     "cardRevisionLineTitle": [],
+    "cardRevisionLinkBlankHeading": [],
+    "cardRevisionLinkButtons": [],
+    "cardRevisionLinkChange": ["number"],
+    "cardRevisionLinkNumbered": ["name", "number"],
+    "cardRevisionLinkPreview": [],
+    "cardRevisionLinkTitle": [],
+    "cardRevisionLinkWhole": [],
     "cardRevisionLinksUnavailable": [],
     "cardRevisionMore": ["count"],
     "cardRevisionShowFewer": [],
@@ -333613,9 +334105,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const REVISION_TARGETS_MAX = 512;
   const revisionTargetSchema = strictObject({
     id: number().int().nonnegative().max(REVISION_TARGETS_MAX + 1),
+    /** The link's words in English, for a reader that words nothing itself. */
     label: string().max(160),
     region: _enum(["body", "title", "buttons", "whole", "preview"]),
-    start: number().int().nonnegative().optional()
+    start: number().int().nonnegative().optional(),
+    /**
+     * The fact a body link's English was worded from when the app named the
+     * place itself - an unheaded change's number, a repeated heading's number,
+     * a heading with no words - so the window words it in its own language
+     * (`revisionTargetWords`, `revision-link-said.md`). A heading's own words
+     * carry none: they stay as their author wrote them.
+     */
+    said: saidSchema.optional()
   });
   const cardRevisionSchema = strictObject({
     lifecycleId: string().min(1).max(64),

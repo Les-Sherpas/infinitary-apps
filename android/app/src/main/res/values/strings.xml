@@ -1334,8 +1334,22 @@
     <string name="cardRevisionLinePreview">the preview</string>
     <string name="cardRevisionLineQuestion">the question</string>
     <string name="cardRevisionLineQuiet">Changed %1$s; the question and its choices are unchanged</string>
+    <string name="cardRevisionLineSaved">revised: %1$s</string>
     <string name="cardRevisionLineText">the text</string>
     <string name="cardRevisionLineTitle">the title</string>
+    <string name="cardRevisionLinkBlankHeading">Change</string>
+    <string name="cardRevisionLinkButtons">Buttons</string>
+    <plurals name="cardRevisionLinkChange">
+        <item quantity="one">Change %1$s</item>
+        <item quantity="other">Change %1$s</item>
+    </plurals>
+    <plurals name="cardRevisionLinkNumbered">
+        <item quantity="one">%1$s %2$s</item>
+        <item quantity="other">%1$s %2$s</item>
+    </plurals>
+    <string name="cardRevisionLinkPreview">Preview updated</string>
+    <string name="cardRevisionLinkTitle">Title</string>
+    <string name="cardRevisionLinkWhole">Whole card</string>
     <string name="cardRevisionLinksUnavailable">Change links unavailable</string>
     <string name="cardRevisionMore">%1$s more</string>
     <string name="cardRevisionShowFewer">Show fewer</string>

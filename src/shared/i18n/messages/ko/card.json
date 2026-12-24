@@ -584,8 +584,22 @@
   "cardRevisionLinePreview": "미리 보기",
   "cardRevisionLineQuestion": "질문",
   "cardRevisionLineQuiet": "변경: {parts}; 질문과 선택지는 그대로임",
+  "cardRevisionLineSaved": "수정함: {title}",
   "cardRevisionLineText": "본문",
   "cardRevisionLineTitle": "제목",
+  "cardRevisionLinkBlankHeading": "변경",
+  "cardRevisionLinkButtons": "버튼",
+  "cardRevisionLinkChange": {
+    "plural": "number",
+    "other": "변경 {number}"
+  },
+  "cardRevisionLinkNumbered": {
+    "plural": "number",
+    "other": "{name} {number}"
+  },
+  "cardRevisionLinkPreview": "미리 보기 업데이트됨",
+  "cardRevisionLinkTitle": "제목",
+  "cardRevisionLinkWhole": "카드 전체",
   "cardRevisionLinksUnavailable": "변경 링크를 쓸 수 없음",
   "cardRevisionMore": "{count}개 더",
   "cardRevisionShowFewer": "적게 보기",

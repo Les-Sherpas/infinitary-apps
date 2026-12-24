@@ -584,8 +584,22 @@
   "cardRevisionLinePreview": "プレビュー",
   "cardRevisionLineQuestion": "質問",
   "cardRevisionLineQuiet": "{parts}を変更。質問と選択肢は変わっていません",
+  "cardRevisionLineSaved": "改訂：{title}",
   "cardRevisionLineText": "本文",
   "cardRevisionLineTitle": "タイトル",
+  "cardRevisionLinkBlankHeading": "変更",
+  "cardRevisionLinkButtons": "ボタン",
+  "cardRevisionLinkChange": {
+    "plural": "number",
+    "other": "変更 {number}"
+  },
+  "cardRevisionLinkNumbered": {
+    "plural": "number",
+    "other": "{name} {number}"
+  },
+  "cardRevisionLinkPreview": "プレビューを更新",
+  "cardRevisionLinkTitle": "タイトル",
+  "cardRevisionLinkWhole": "カード全体",
   "cardRevisionLinksUnavailable": "変更箇所へのリンクは利用できません",
   "cardRevisionMore": "ほか{count}件",
   "cardRevisionShowFewer": "表示を減らす",

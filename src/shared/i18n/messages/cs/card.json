@@ -686,8 +686,28 @@
   "cardRevisionLinePreview": "náhled",
   "cardRevisionLineQuestion": "otázka",
   "cardRevisionLineQuiet": "Změněno: {parts}; otázka a její volby zůstaly beze změny",
+  "cardRevisionLineSaved": "upraveno: {title}",
   "cardRevisionLineText": "text",
   "cardRevisionLineTitle": "název",
+  "cardRevisionLinkBlankHeading": "Změna",
+  "cardRevisionLinkButtons": "Tlačítka",
+  "cardRevisionLinkChange": {
+    "plural": "number",
+    "one": "Změna {number}",
+    "few": "Změna {number}",
+    "many": "Změna {number}",
+    "other": "Změna {number}"
+  },
+  "cardRevisionLinkNumbered": {
+    "plural": "number",
+    "one": "{name} {number}",
+    "few": "{name} {number}",
+    "many": "{name} {number}",
+    "other": "{name} {number}"
+  },
+  "cardRevisionLinkPreview": "Náhled aktualizován",
+  "cardRevisionLinkTitle": "Název",
+  "cardRevisionLinkWhole": "Celá karta",
   "cardRevisionLinksUnavailable": "Odkazy na změny nejsou k dispozici",
   "cardRevisionMore": "Další: {count}",
   "cardRevisionShowFewer": "Zobrazit méně",

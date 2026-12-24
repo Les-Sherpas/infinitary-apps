@@ -1071,8 +1071,14 @@
 "cardRevisionLinePreview" = "the preview";
 "cardRevisionLineQuestion" = "the question";
 "cardRevisionLineQuiet" = "Changed %1$@; the question and its choices are unchanged";
+"cardRevisionLineSaved" = "revised: %1$@";
 "cardRevisionLineText" = "the text";
 "cardRevisionLineTitle" = "the title";
+"cardRevisionLinkBlankHeading" = "Change";
+"cardRevisionLinkButtons" = "Buttons";
+"cardRevisionLinkPreview" = "Preview updated";
+"cardRevisionLinkTitle" = "Title";
+"cardRevisionLinkWhole" = "Whole card";
 "cardRevisionLinksUnavailable" = "Change links unavailable";
 "cardRevisionMore" = "%1$@ more";
 "cardRevisionShowFewer" = "Show fewer";

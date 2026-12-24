@@ -1464,8 +1464,26 @@
     <string name="cardRevisionLinePreview">náhled</string>
     <string name="cardRevisionLineQuestion">otázka</string>
     <string name="cardRevisionLineQuiet">Změněno: %1$s; otázka a její volby zůstaly beze změny</string>
+    <string name="cardRevisionLineSaved">upraveno: %1$s</string>
     <string name="cardRevisionLineText">text</string>
     <string name="cardRevisionLineTitle">název</string>
+    <string name="cardRevisionLinkBlankHeading">Změna</string>
+    <string name="cardRevisionLinkButtons">Tlačítka</string>
+    <plurals name="cardRevisionLinkChange">
+        <item quantity="one">Změna %1$s</item>
+        <item quantity="few">Změna %1$s</item>
+        <item quantity="many">Změna %1$s</item>
+        <item quantity="other">Změna %1$s</item>
+    </plurals>
+    <plurals name="cardRevisionLinkNumbered">
+        <item quantity="one">%1$s %2$s</item>
+        <item quantity="few">%1$s %2$s</item>
+        <item quantity="many">%1$s %2$s</item>
+        <item quantity="other">%1$s %2$s</item>
+    </plurals>
+    <string name="cardRevisionLinkPreview">Náhled aktualizován</string>
+    <string name="cardRevisionLinkTitle">Název</string>
+    <string name="cardRevisionLinkWhole">Celá karta</string>
     <string name="cardRevisionLinksUnavailable">Odkazy na změny nejsou k dispozici</string>
     <string name="cardRevisionMore">Další: %1$s</string>
     <string name="cardRevisionShowFewer">Zobrazit méně</string>

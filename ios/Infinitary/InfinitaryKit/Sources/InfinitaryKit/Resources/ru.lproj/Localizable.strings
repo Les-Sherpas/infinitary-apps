@@ -1071,8 +1071,14 @@
 "cardRevisionLinePreview" = "предпросмотр";
 "cardRevisionLineQuestion" = "вопрос";
 "cardRevisionLineQuiet" = "Изменено: %1$@; вопрос и варианты ответа не изменились";
+"cardRevisionLineSaved" = "изменено: %1$@";
 "cardRevisionLineText" = "текст";
 "cardRevisionLineTitle" = "заголовок";
+"cardRevisionLinkBlankHeading" = "Изменение";
+"cardRevisionLinkButtons" = "Кнопки";
+"cardRevisionLinkPreview" = "Предпросмотр обновлён";
+"cardRevisionLinkTitle" = "Заголовок";
+"cardRevisionLinkWhole" = "Вся карточка";
 "cardRevisionLinksUnavailable" = "Ссылки на изменения недоступны";
 "cardRevisionMore" = "ещё %1$@";
 "cardRevisionShowFewer" = "Показать меньше";

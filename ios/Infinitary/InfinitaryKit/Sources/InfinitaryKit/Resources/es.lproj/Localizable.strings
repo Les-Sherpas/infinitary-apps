@@ -1071,8 +1071,14 @@
 "cardRevisionLinePreview" = "la vista previa";
 "cardRevisionLineQuestion" = "la pregunta";
 "cardRevisionLineQuiet" = "Cambios en %1$@; la pregunta y sus opciones no cambiaron";
+"cardRevisionLineSaved" = "revisada: %1$@";
 "cardRevisionLineText" = "el texto";
 "cardRevisionLineTitle" = "el título";
+"cardRevisionLinkBlankHeading" = "Cambio";
+"cardRevisionLinkButtons" = "Botones";
+"cardRevisionLinkPreview" = "Vista previa actualizada";
+"cardRevisionLinkTitle" = "Título";
+"cardRevisionLinkWhole" = "Toda la tarjeta";
 "cardRevisionLinksUnavailable" = "Enlaces de cambios no disponibles";
 "cardRevisionMore" = "%1$@ más";
 "cardRevisionShowFewer" = "Mostrar menos";

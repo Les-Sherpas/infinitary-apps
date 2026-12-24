@@ -1399,8 +1399,24 @@
     <string name="cardRevisionLinePreview">a prévia</string>
     <string name="cardRevisionLineQuestion">a pergunta</string>
     <string name="cardRevisionLineQuiet">Alterações: %1$s; a pergunta e as opções não mudaram</string>
+    <string name="cardRevisionLineSaved">revisado: %1$s</string>
     <string name="cardRevisionLineText">o texto</string>
     <string name="cardRevisionLineTitle">o título</string>
+    <string name="cardRevisionLinkBlankHeading">Alteração</string>
+    <string name="cardRevisionLinkButtons">Botões</string>
+    <plurals name="cardRevisionLinkChange">
+        <item quantity="one">Alteração %1$s</item>
+        <item quantity="many">Alteração %1$s</item>
+        <item quantity="other">Alteração %1$s</item>
+    </plurals>
+    <plurals name="cardRevisionLinkNumbered">
+        <item quantity="one">%1$s %2$s</item>
+        <item quantity="many">%1$s %2$s</item>
+        <item quantity="other">%1$s %2$s</item>
+    </plurals>
+    <string name="cardRevisionLinkPreview">Prévia atualizada</string>
+    <string name="cardRevisionLinkTitle">Título</string>
+    <string name="cardRevisionLinkWhole">Cartão inteiro</string>
     <string name="cardRevisionLinksUnavailable">Links de alteração indisponíveis</string>
     <string name="cardRevisionMore">mais %1$s</string>
     <string name="cardRevisionShowFewer">Mostrar menos</string>

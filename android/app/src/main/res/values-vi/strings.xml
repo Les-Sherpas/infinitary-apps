@@ -1269,8 +1269,20 @@
     <string name="cardRevisionLinePreview">bản xem trước</string>
     <string name="cardRevisionLineQuestion">câu hỏi</string>
     <string name="cardRevisionLineQuiet">Đã sửa %1$s; câu hỏi và các lựa chọn không đổi</string>
+    <string name="cardRevisionLineSaved">đã sửa lại: %1$s</string>
     <string name="cardRevisionLineText">văn bản</string>
     <string name="cardRevisionLineTitle">tiêu đề</string>
+    <string name="cardRevisionLinkBlankHeading">Thay đổi</string>
+    <string name="cardRevisionLinkButtons">Các nút</string>
+    <plurals name="cardRevisionLinkChange">
+        <item quantity="other">Thay đổi %1$s</item>
+    </plurals>
+    <plurals name="cardRevisionLinkNumbered">
+        <item quantity="other">%1$s %2$s</item>
+    </plurals>
+    <string name="cardRevisionLinkPreview">Đã cập nhật bản xem trước</string>
+    <string name="cardRevisionLinkTitle">Tiêu đề</string>
+    <string name="cardRevisionLinkWhole">Toàn bộ thẻ</string>
     <string name="cardRevisionLinksUnavailable">Không có liên kết thay đổi</string>
     <string name="cardRevisionMore">Thêm %1$s</string>
     <string name="cardRevisionShowFewer">Thu gọn</string>

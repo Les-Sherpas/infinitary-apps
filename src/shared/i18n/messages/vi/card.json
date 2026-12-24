@@ -584,8 +584,22 @@
   "cardRevisionLinePreview": "bản xem trước",
   "cardRevisionLineQuestion": "câu hỏi",
   "cardRevisionLineQuiet": "Đã sửa {parts}; câu hỏi và các lựa chọn không đổi",
+  "cardRevisionLineSaved": "đã sửa lại: {title}",
   "cardRevisionLineText": "văn bản",
   "cardRevisionLineTitle": "tiêu đề",
+  "cardRevisionLinkBlankHeading": "Thay đổi",
+  "cardRevisionLinkButtons": "Các nút",
+  "cardRevisionLinkChange": {
+    "plural": "number",
+    "other": "Thay đổi {number}"
+  },
+  "cardRevisionLinkNumbered": {
+    "plural": "number",
+    "other": "{name} {number}"
+  },
+  "cardRevisionLinkPreview": "Đã cập nhật bản xem trước",
+  "cardRevisionLinkTitle": "Tiêu đề",
+  "cardRevisionLinkWhole": "Toàn bộ thẻ",
   "cardRevisionLinksUnavailable": "Không có liên kết thay đổi",
   "cardRevisionMore": "Thêm {count}",
   "cardRevisionShowFewer": "Thu gọn",
