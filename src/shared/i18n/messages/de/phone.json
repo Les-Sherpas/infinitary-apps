@@ -558,6 +558,7 @@
   "phoneReportWhy": "Warum",
   "phoneReviewBlocked": "blockiert",
   "phoneReviewFindings": "Anmerkungen",
+  "phoneReviewPassed": "erfolgreich",
   "phoneReviewWithRisk": "{words} · Risiko {risk}",
   "phoneRowMoveAlreadyHere": "Schon hier. Die Reihenfolge richtet sich nach Priorität und Alter, deshalb ändert dieses Ablegen nichts.",
   "phoneRowMoveAlreadyQueued": "Sie ist schon eingereiht und startet von selbst. Ziehen kann keinen Start erzwingen.",

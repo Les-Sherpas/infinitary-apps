@@ -4521,6 +4521,7 @@
     <string name="phoneReportWhy">Motivo</string>
     <string name="phoneReviewBlocked">bloqueada</string>
     <string name="phoneReviewFindings">hallazgos</string>
+    <string name="phoneReviewPassed">superada</string>
     <string name="phoneReviewWithRisk">%2$s · riesgo %1$s</string>
     <string name="phoneRowMoveAlreadyHere">Ya está aquí. El orden sigue la prioridad y la antigüedad, así que soltarla no cambia nada.</string>
     <string name="phoneRowMoveAlreadyQueued">Ya está en cola para iniciarse sola. Arrastrarla no puede forzar el inicio.</string>

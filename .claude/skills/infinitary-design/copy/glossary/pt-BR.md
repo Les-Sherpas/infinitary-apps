@@ -215,7 +215,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | repository (one of a project's) | repositório | "Adicionar um repositório", "2 repositórios". Names one of a project's repositories; what work belongs to stays projeto. |
 | reset (Infinitary on this computer) | redefinir | Settings → General's row that deletes everything the app keeps on this computer; apart from "excluir", which clears tasks only. |
 | resets | renova | "renova sex." for an allowance. |
-| review | revisão | |
+| review | revisão | Feminine, so its verdict agrees: "aprovada", "bloqueada". |
 | reviewer (the automatic review's) | revisor | The model that checks each action under Revisão automática, as Settings calls it. |
 | revision (of a knowledge record) | versão | Kept apart from "revisão", which is review. |
 | rigor levels | Rápido, Padrão, Cuidadoso | "{care} rigor" is "Cuidado {care}"; the feed says "cuidado: Rápido". |
@@ -255,7 +255,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | tenant (a Microsoft Entra tenant) | locatário | Microsoft's own Portuguese word ("restrições de locatário"); in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's) | ligação de teste | The one short call that checks a live voice model when it is picked. |
 | Text size; Text Size, Control Center (iOS's own names) | Tamanho do texto; Tamanho do Texto, Central de Controle | iOS's own Portuguese names for the control. |
-| the checks | as verificações | "As verificações passaram", "As verificações falharam", "As verificações estão em execução". |
+| the checks | as verificações | "As verificações passaram", "As verificações falharam", "As verificações estão em execução"; their state alone agrees in the feminine plural, a run started by hand under the same label too: "aprovadas", "canceladas", "puladas", "com falha". |
 | the record (a task's record) | o registro, registro da tarefa | |
 | Theme: Device / Dark / Light | Tema: Dispositivo / Escuro / Claro |  |
 | this computer | este computador | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |

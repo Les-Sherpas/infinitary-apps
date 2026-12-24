@@ -3776,8 +3776,9 @@
 "phoneReportViolent" = "Brutalne lub niebezpieczne";
 "phoneReportWhatGoes" = "Co jest wysyłane";
 "phoneReportWhy" = "Dlaczego";
-"phoneReviewBlocked" = "zablokowane";
+"phoneReviewBlocked" = "zablokowana";
 "phoneReviewFindings" = "ustalenia";
+"phoneReviewPassed" = "zaliczona";
 "phoneReviewWithRisk" = "%2$@ · ryzyko %1$@";
 "phoneRowMoveAlreadyHere" = "Już tu jest. Kolejność wynika z priorytetu i wieku, więc upuszczenie tutaj niczego nie zmienia.";
 "phoneRowMoveAlreadyQueued" = "Już czeka w kolejce i uruchomi się samo. Przeciągnięciem nie da się wymusić uruchomienia.";
