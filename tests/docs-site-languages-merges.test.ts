@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -202,6 +202,13 @@ describe("the records a change added", () => {
   it("never take main's older record for a line this change brought back unread", () => {
     const { root, commit } = repository();
     commit({ "page.md": now });
+    expect(accepted(root, now)).toBe(false);
+    // A branch name used again appends to main's file, whose older line still vouches for nothing.
+    const older = readFileSync(join(root, RECORDS, "inf-first.txt"), "utf8");
+    writeFileSync(
+      join(root, RECORDS, "inf-first.txt"),
+      `${older}${recordLine("another page", was, now)}\n`,
+    );
     expect(accepted(root, now)).toBe(false);
     // Written again under another branch's name, or appended to the old file, it is this change's own.
     writeFileSync(join(root, RECORDS, "inf-later.txt"), `${recordLine("page", was, now)}\n`);
