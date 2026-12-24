@@ -158,7 +158,7 @@ When a probe still works, the restart card and Settings → Secrets offer **Reco
 Only an explicit recovery request locks the copy's collection if needed, checks it is locked, calls GNOME's password method and verifies that the same root item opened.
 GNOME accepts an unchecked password on an already open collection, so an ordinary Unlock or an open store never confirms recovery.
 A wrong password leaves the collection locked.
-`recoverSeal.ts` authenticates the home and every value with that copy, then stages a fresh generation through the restore writer, retaining history but resetting saved Allows, Always allowed and approving devices.
+`recoverSeal.ts` authenticates the home and every value with that copy, then stages a fresh generation through the restore writer, retaining history but resetting saved Allows, task allowances, Always allowed and approving devices.
 The writer checks the confirmed copy and the failed credential again before replacing the root and verifying the new seal.
 A locked GNOME copy can still take a password.
 A missing or unreadable copy, KWallet and KeePassXC instead need a backup or Start over with the computer's own confirmation.
