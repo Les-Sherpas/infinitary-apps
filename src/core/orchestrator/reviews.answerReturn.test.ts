@@ -686,20 +686,19 @@ describe("a builder's report made before a finding reached it", () => {
     }
   });
 
-  // The queued report is all that hands the version over when the reviewer's
-  // turn ends without judging it.
+  // The report answers F1 at the version F1's own verdict read, so the queued
+  // handoff matches the last verdict's version: only a new verdict takes it back.
   it("still reaches the reviewer when the turn it waited behind recorded no verdict", async () => {
     const env = await reviewedBuilder();
     try {
-      const { supervisor, reviewer, reviewId } = env;
-      const version = await commit(env, "fix: hand F1 over");
-      await supervisor.steer.steerCrewmate(reviewId, "Read the builder's new version.");
+      const { supervisor, reviewer, reviewId, head } = env;
+      await supervisor.steer.steerCrewmate(reviewId, "Read the hand-over again.");
       await tick();
       await env.builderReports("call", "F1 is handed over.");
       expect(env.rereads()).toHaveLength(0);
       await reportTurn(reviewer, reviewId, "The builder's branch is still building.");
       expect(env.rereads()).toHaveLength(1);
-      expect(env.rereads()[0]).toContain(`at ${version}: F1 is handed over.`);
+      expect(env.rereads()[0]).toContain(`at ${head}: F1 is handed over.`);
     } finally {
       env.repo.dispose();
     }
