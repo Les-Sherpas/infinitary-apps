@@ -26,7 +26,6 @@ import {
   CHECK_WORDS,
   REVIEW_EARLIER_WORDS,
   REVIEW_WORDS,
-  RIGOR_WORDS,
   RUN_WATCH_WORDS,
 } from "@shared/vocabulary";
 import { describe, expect, it } from "vitest";
@@ -1619,7 +1618,7 @@ describe("someone else's pull request on a merge card", () => {
     expect(state?.[2]).toBe("ok");
     expect(state?.[1]).toContain('data-review-source="author"');
     expect(state?.[3]?.replace(/<[^>]*>/g, "")).toContain(REVIEW_WORDS.pass);
-    expect(care(html)?.[1]?.replace(/<[^>]*>/g, "")).toBe(RIGOR_WORDS.reviewed);
+    expect(care(html)?.[1]?.replace(/<[^>]*>/g, "")).toBe("Careful rigor");
   });
 
   it("reads a record at an earlier version as one, and sets no care", () => {
