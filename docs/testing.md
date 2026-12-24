@@ -156,6 +156,14 @@ A check of every part dealt into jobs, the phone release's among them, keeps its
 Published release assets are independent of Actions artifact retention, but a release resuming after its Linux packages expire must rebuild them.
 Retention applies to new uploads only; existing artifacts keep their expiry dates, and repository storage still depends on upload volume and other artifact families.
 
+## The Actions cache's room
+
+The repository's Actions cache holds 20 GB, under the enterprise's and the organization's ceilings of 20 GB; GitHub bills what it stores above 10 GB, and past the limit it removes the least recently used entries first.
+Main's own entries take about 11.4 GB: the 13 Linux check images (about 5.1 GB) and the emulator's SDK packages (2.3 GB) from `check-images.yml`, the pnpm store for each Linux chip (1.7 GB), Gradle's cache (1.3 GB) and Robolectric's framework (0.2 GB) from `android-cache.yml`, and the Electron, git, Swift and other downloads (0.8 GB).
+That is more than GitHub's free 10 GB, where main's entries would evict each other, Gradle's and Robolectric's among them, and every Android job would fetch its libraries from Maven Central.
+Another branch or a pull request restores only its own entries and main's, so what it saves helps only its own later runs: Gradle's cache, Robolectric's framework, the Tailscale library and the Linux check images are saved only on main ("The Android check on request"; `docs/linux-packages.md`, "The images").
+An entry saved where main's is missing, such as the SDK packages a journeys request fills or `setup-go`'s module cache, stays with that branch or pull request.
+
 ## Windows feasibility observations
 
 The opt-in hosted Windows investigation is `docs/windows-feasibility.md`.
