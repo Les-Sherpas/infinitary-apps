@@ -283,12 +283,13 @@ test("Critique's model menu: a pick sets the button and starts nothing, Auto and
     ).toBeVisible();
   });
 
-  await test.step("⌘2 critiques on the picked model, and the card stays up", async () => {
+  await test.step("⌘2 sends the card away, critiques on the picked model, and the card comes back naming it", async () => {
     await untilWindowCommands(page);
     await pressWindowKey(app, "2", ["meta"]);
+    await expect(shownCard(page, PLAN_CRITIQUE_CARD_TITLE)).toHaveCount(0);
     const critic = await taskRow(page, (task) => task.title.startsWith("Critique:"));
     await expect.poll(() => modelOf(page, critic.id), { timeout: 30_000 }).toBe(PICK);
-    await expect(shownCard(page, PLAN_CRITIQUE_CARD_TITLE)).toBeVisible();
+    await expect(shownCard(page, PLAN_CRITIQUE_CARD_TITLE)).toBeVisible({ timeout: 60_000 });
     await expect(
       cardBody(page, PLAN_CRITIQUE_CARD_TITLE).locator("[data-inf-plan-critique]"),
     ).toContainText(new RegExp(`${PICK}(?! Heavy| Mini)`), { timeout: 60_000 });
