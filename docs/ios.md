@@ -721,6 +721,9 @@ The shaders are Metal source (`ScenePenShaders`) compiled once per process on th
 The main thread only hands the renderer what it shows (the roster, the state, the palette, the pan and the marks) and never waits for a frame.
 That display link requests the permitted screen cadence up to 120 frames per second, with the iPhone ProMotion opt-in, and 30 while Low Power Mode is on (`PhoneSceneRate`, INF-3851).
 The render thread reads Low Power Mode at each frame and changes the link's range only when the rate changes; iOS still chooses the delivered cadence under power and thermal constraints.
+A frame reads references and never copies a task, since a task is kilobytes of fields and a big board draws hundreds of crew 120 times a second, while iOS reports an app that averages more than half a processor core over three minutes.
+What the board alone decides, such as who works, waits, circles or hangs as a star, is worked out once per board read into each computer's `PhoneSceneRoster.Cast`, and each glyph holds its `Crewmate`.
+`PhoneSceneMotion` keeps a computer's seats, galaxy arms and crew web layout from frame to frame, and works them out again only when a board read brings a new `Cast` or a crewmate lands; a new board fact the scene draws belongs in the `Cast`, never in the frame's own step.
 The clock advances by elapsed time, excludes hidden/background time and stops callbacks while hidden, inactive or under Reduce Motion, which shows a settled pose without emotes.
 The character's own clock (`CharacterDisplayClock`) ticks with the display its window is on, read from the window's scene, and moves to the other display when an iPhone Duo folds or opens; it never reads the main screen, which on a Duo is the outer display even while the inner one is lit.
 `scripts/generate-phone-scene.ts` generates native geometry, targets, timing and reply comparison traces from the desktop owners; the phone gate checks that they are current.
