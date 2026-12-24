@@ -24,7 +24,7 @@ export type CallProblem = "dropped" | "not-started" | "unavailable" | "busy";
 
 export type CallView = {
   callId: string | null;
-  /** `connecting` until the voice answers and the microphone is open. */
+  /** `connecting` until the voice answers, the microphone is open and the speakers play. */
   state: CallState | "idle";
   /** When the call came on, on `performance.now()`'s clock: the timer counts from here. */
   liveAt: number | null;
@@ -309,11 +309,18 @@ export async function startCall(): Promise<CallEnd | null> {
   return null;
 }
 
+/**
+ * Opens the microphone, then the speakers, and says the call is on once the
+ * speakers play, so the person hears the voice's first reply. The microphone
+ * sends nothing until then, so the voice answers nothing the person could not
+ * hear. The speakers open second: opening the microphone can move a
+ * headset to its call profile, which reopens its sound.
+ */
 async function openMicrophone(call: Attempt, callId: string): Promise<void> {
   const api = window.infinitary.voice;
   const capture = new CallCapture((pcm) => {
     void api.callAudio(callId, pcm).catch(() => {});
-  }, microphoneOpen(useCallStore.getState()));
+  }, false);
   call.capture = capture;
   setCallLevels(() => ({
     captain: capture.level,
@@ -334,8 +341,15 @@ async function openMicrophone(call: Attempt, callId: string): Promise<void> {
     return;
   }
   if (call.over) return;
-  call.playback.open();
+  const played = await call.playback.open();
+  if (call.over) return;
+  if (!played) {
+    tellEnd(callId);
+    finish(call, "failed");
+    return;
+  }
   useCallStore.setState({ state: "live", liveAt: performance.now() });
+  capture.setOpen(microphoneOpen(useCallStore.getState()));
 }
 
 export function endCall(): void {
@@ -348,7 +362,8 @@ export function endCall(): void {
 function setMicrophone(next: Partial<Pick<CallView, "muted" | "heldOpen">>): void {
   if (!current) return;
   useCallStore.setState(next);
-  current.capture?.setOpen(microphoneOpen(useCallStore.getState()));
+  const call = useCallStore.getState();
+  current.capture?.setOpen(call.state === "live" && microphoneOpen(call));
 }
 
 /** Mute, or open the microphone again. It may be pressed while the call connects. */

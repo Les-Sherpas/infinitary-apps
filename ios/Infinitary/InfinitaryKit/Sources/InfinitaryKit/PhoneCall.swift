@@ -148,12 +148,15 @@ struct PhoneCallsShown: Decodable, Sendable { let shown: Bool }
 @MainActor public protocol PhoneCallAudio: AnyObject {
     /// Asks once for the microphone; false while the phone keeps it shut.
     func allowed() async -> Bool
-    /// `hear` gets 16 kHz mono samples in order; `lost` runs when the phone takes the sound away, as a phone call does;
-    /// `played` gets where the voice plays once the sound is open and again on each change.
+    /// Opens the sound and returns once the phone's output plays, so the call comes on only when its first reply can be
+    /// heard. `hear` gets 16 kHz mono samples in order as the microphone hears them, while the sound opens too; `lost`
+    /// runs when the phone takes the sound away, as a phone call does; `played` gets where the voice plays once the sound
+    /// is open and again on each change.
     func start(hear: @escaping @MainActor ([Float]) -> Void, lost: @escaping @MainActor () -> Void,
                played: @escaping @MainActor (PhoneCallOutput) -> Void) async throws
     func play(_ pcm: Data)
     func cut()
+    /// Closes the sound, one that is still opening too: the microphone is off, and that `start` fails.
     func stop()
     /// The first mate's speech is playing, its quiet moments included.
     var speaking: Bool { get }
@@ -254,7 +257,7 @@ struct PhoneCallCaptions {
     /// Why a call is over without the captain ending it, or could not start, as the line under the message box says it.
     public enum Problem: Sendable, Equatable { case dropped, notStarted, unavailable, noModel, busy, microphone, left }
 
-    /// `connecting` until the voice answers and the microphone is open.
+    /// `connecting` until the voice answers and the phone's output plays.
     public private(set) var stage = Stage.idle
     /// When the call came on: the timer counts from here.
     public private(set) var liveAt: Date?
@@ -366,7 +369,7 @@ struct PhoneCallCaptions {
             if !call.over { endAndFinish(call, .notStarted) }
             return
         }
-        // A hang-up while the sound was opening found nothing open to close.
+        // The hang-up's stop may have come as the sound began to open or just after it had, so this start leaves nothing on.
         guard !call.over else { audio.stop(); return }
         call.sound = true
         for piece in call.early { audio.play(piece) }
@@ -381,7 +384,10 @@ struct PhoneCallCaptions {
     public func left() { if let current { endAndFinish(current, .left) } }
 
     /// The connection to the home ended, and the home ended the call with it.
-    func dropped() { if let current { finish(current, stage == .live ? .dropped : .notStarted) } }
+    func dropped() { if let current { finish(current, broken) } }
+
+    /// What a call that broke off says: one that never came on could not start.
+    private var broken: Problem { stage == .live ? .dropped : .notStarted }
 
     /// Mute, or open the microphone again. It may be pressed while the call connects.
     public func toggleMute() {
@@ -415,7 +421,9 @@ struct PhoneCallCaptions {
         guard let call = current, call.id == callID else { return }
         switch live {
         case .connecting, .live: break
-        case .ended(let reason): finish(call, Self.ended(reason, live: stage == .live))
+        case .ended(let reason):
+            let problem = Self.refused(reason)
+            finish(call, problem == .notStarted ? broken : problem)
         case .audio(let pcm): if call.sound { audio?.play(pcm) } else { call.early.append(pcm) }
         case .cut: call.early = []; if call.sound { audio?.cut() }
         case .heard(let text): captions.heard(text)
@@ -455,7 +463,7 @@ struct PhoneCallCaptions {
         Task { [link] in try? await link?.tellOutput(id, output) }
     }
 
-    private func lost(_ call: Attempt) { if !call.over { endAndFinish(call, .dropped) } }
+    private func lost(_ call: Attempt) { if !call.over { endAndFinish(call, broken) } }
 
     private func tellCard(_ call: Attempt) {
         guard let id = call.id else { return }
@@ -475,7 +483,7 @@ struct PhoneCallCaptions {
     private func finish(_ call: Attempt, _ problem: Problem?) {
         guard !call.over else { return }
         call.over = true; call.early = []; call.moving = nil
-        if call.sound { call.sound = false; audio?.stop() }
+        call.sound = false; audio?.stop()
         current = nil
         gate = PhoneSpeechGate(); captions = PhoneCallCaptions()
         stage = .idle; liveAt = nil; muted = false; working = false; armed = nil
@@ -497,10 +505,5 @@ struct PhoneCallCaptions {
         case "busy": .busy
         default: .notStarted
         }
-    }
-
-    private static func ended(_ reason: String?, live: Bool) -> Problem? {
-        let refused = refused(reason)
-        return refused == .notStarted && live ? .dropped : refused
     }
 }

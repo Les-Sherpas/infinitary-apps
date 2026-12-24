@@ -356,8 +356,8 @@ export const callOutputSchema = z.enum(CALL_OUTPUTS);
 export type CallOutput = z.infer<typeof callOutputSchema>;
 
 /**
- * The hum a call plays under the voice from the moment it is live until it
- * ends. Many USB speakers, sound adapters and headsets switch their
+ * The hum a call plays under the voice from the moment its speakers open
+ * until it ends. Many USB speakers, sound adapters and headsets switch their
  * amplifier off in quiet stretches and take a quarter to half a second to
  * switch it on again, so the first word of each reply was lost on them.
  * The hum keeps the device on. At 30 Hz and 60 dB below full scale it sits

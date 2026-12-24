@@ -452,6 +452,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneCallViews.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCall.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCallSoundKeeper.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCallVoice.swift",
     "tests/helpers/phoneCall.ts",
     "tests/helpers/liveVoiceHome.ts",
     "src/core/call/voiceStandIn.ts",

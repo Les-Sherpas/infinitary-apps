@@ -3,13 +3,16 @@ package com.getinfinitary.app.journeys
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.util.Log
 import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
+import com.getinfinitary.app.PhoneCallPlayer
 import com.getinfinitary.app.PhoneCallSound
 import com.getinfinitary.app.phoneCallSound
 import com.getinfinitary.kit.PhoneCallAudio
+import com.getinfinitary.kit.PhoneCallOpening
 import com.getinfinitary.kit.PhoneCallOutput
 import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneMessages
@@ -30,7 +33,8 @@ import kotlin.math.sin
  * app in place of its microphone, until the last call, which opens the emulator's own; what the voice says is fixed, so
  * this shows what the phone and its computer send and draw, never what a real voice says or how a room sounds.
  * Completion: Android's microphone question, refused and then allowed; the voice hears the tone and reads the card in
- * front; the words, the mute, the spoken message and each end show on the phone; and no call is left open at the voice.
+ * front; the words, the mute, the spoken message and each end show on the phone; no call is left open at the voice; and
+ * Android's output has played by the time a call's sound counts as open.
  */
 @RunWith(AndroidJUnit4::class)
 class CallJourney : TalkJourney() {
@@ -222,6 +226,21 @@ class CallJourney : TalkJourney() {
         tap(By.res("call-end"))
         callIsOver()
         callReads("The voice is closed") { it.opened == 7 && it.closed == 7 }
+        theOutputHasPlayedOnceTheSoundCountsAsOpen()
+    }
+
+    /** The wait a call comes on after, over the app's own player: the call above shows only that one came on. */
+    private fun theOutputHasPlayedOnceTheSoundCountsAsOpen() {
+        val player = PhoneCallPlayer()
+        try {
+            player.track.play()
+            PhoneCallOpening.awaitSound(player, over = { false }, now = SystemClock::elapsedRealtime, rest = Thread::sleep)
+            val played = player.played()
+            Log.i("CallJourney", "The sound counted as open once the output had played ${played ?: "an unknown number of"} frames")
+            requireThat(played != null && played > 0, "The sound counted as open before Android's output had played: $played")
+        } finally {
+            player.track.release()
+        }
     }
 
     private class CallState(val opened: Int, val closed: Int, val pieces: Int, val loud: Int, val instructions: String) {

@@ -9,6 +9,7 @@ import android.media.AudioFocusRequest
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
+import android.media.AudioTimestamp
 import android.media.AudioTrack
 import android.media.MediaRecorder
 import android.media.audiofx.AcousticEchoCanceler
@@ -17,7 +18,9 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import com.getinfinitary.kit.PhoneCallAudio
+import com.getinfinitary.kit.PhoneCallOpening
 import com.getinfinitary.kit.PhoneCallOutput
+import com.getinfinitary.kit.PhoneCallTrack
 import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneError
 import com.getinfinitary.kit.PhoneSpeechGate
@@ -36,6 +39,7 @@ import kotlin.concurrent.thread
 class PhoneCallSound(context: Context, private val ask: suspend () -> Boolean) : PhoneCallAudio {
     private val manager = context.applicationContext.getSystemService(AudioManager::class.java)
     private val main = Handler(Looper.getMainLooper())
+    /** The call's sound from the moment it starts to open, so `stop` reaches one that is still opening. */
     private var open: OpenSound? = null
     /** When what has been queued so far has played out, on the clock that runs since the phone started. */
     private var playedOutAt = 0L
@@ -44,12 +48,12 @@ class PhoneCallSound(context: Context, private val ask: suspend () -> Boolean) :
 
     override suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit, played: (PhoneCallOutput) -> Unit) {
         val sound = OpenSound(manager, main, hear, lost, played)
+        open = sound
         try { withContext(opener) { sound.open() } } catch (error: Throwable) {
             // A cancelled wait too: the microphone may have opened by then.
-            opener.executor.execute(sound::close)
+            if (open === sound) stop()
             throw error
         }
-        open = sound
     }
 
     override fun play(pcm: ByteArray) {
@@ -77,6 +81,23 @@ class PhoneCallSound(context: Context, private val ask: suspend () -> Boolean) :
     }
 }
 
+private val VOICE = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
+    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+
+/** What plays a call's voice, as `PhoneCallOpening` waits for it. */
+internal class PhoneCallPlayer : PhoneCallTrack {
+    private val said = AudioFormat.Builder().setSampleRate(PhoneContract.callAudioOutRate).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()
+    // As small as the phone allows, so the drawn level and a cut are what is heard now.
+    val track: AudioTrack = AudioTrack.Builder().setAudioAttributes(VOICE).setAudioFormat(said).setTransferMode(AudioTrack.MODE_STREAM)
+        .setBufferSizeInBytes(AudioTrack.getMinBufferSize(said.sampleRate, said.channelMask, said.encoding)).build()
+    private val stamp = AudioTimestamp()
+
+    override fun write(pcm: ByteArray) = track.write(pcm, 0, pcm.size, AudioTrack.WRITE_NON_BLOCKING)
+    override fun played() = if (track.getTimestamp(stamp)) stamp.framePosition else null
+    override fun taken() = track.playbackHeadPosition.toLong()
+}
+
 private class OpenSound(
     private val manager: AudioManager,
     private val main: Handler,
@@ -89,15 +110,17 @@ private class OpenSound(
     private val queue = LinkedBlockingQueue<ByteArray>()
     /** Counts the cuts, so a piece half played when the captain talks over it stops there. */
     @Volatile private var cuts = 0
-    private var record: AudioRecord? = null
-    private var track: AudioTrack? = null
+    /** Both are made on the opening thread, and a hang-up may stop them from the main one before they are open. */
+    @Volatile private var record: AudioRecord? = null
+    @Volatile private var track: AudioTrack? = null
     private var echo: AcousticEchoCanceler? = null
     private var modeBefore: Int? = null
     private var workers = emptyList<Thread>()
 
-    private val voice = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
-        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
-    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(voice)
+    /** The kind of device `route` last asked the phone for, null when it asked for none or the phone refused it. */
+    @Volatile private var asked: Int? = null
+
+    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(VOICE)
         .setOnAudioFocusChangeListener({ change ->
             // A phone call or another app took the sound.
             if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) gone()
@@ -126,17 +149,27 @@ private class OpenSound(
         // The source asks for the phone's canceller by itself; a phone that also offers it as an effect has it turned on.
         if (AcousticEchoCanceler.isAvailable()) echo = AcousticEchoCanceler.create(record.audioSessionId)?.apply { enabled = true }
 
-        val said = AudioFormat.Builder().setSampleRate(PhoneContract.callAudioOutRate).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()
-        // As small as the phone allows, so the drawn level and a cut are what is heard now.
-        val track = AudioTrack.Builder().setAudioAttributes(voice).setAudioFormat(said).setTransferMode(AudioTrack.MODE_STREAM)
-            .setBufferSizeInBytes(AudioTrack.getMinBufferSize(said.sampleRate, said.channelMask, said.encoding)).build()
+        val player = PhoneCallPlayer()
+        val track = player.track
         this.track = track
 
         record.startRecording()
         if (record.recordingState != AudioRecord.RECORDSTATE_RECORDING) throw PhoneError.Unavailable
+        // The recorder keeps what nobody reads, so it is read while the sound opens too: the call drops those pieces, where
+        // kept ones would be sent once it is on.
+        workers += thread(name = "call microphone") { listen(record) }
+        // Once the recorder runs: Android 15 drops the device an app asked for after 6 seconds without recording or playing.
+        PhoneCallOpening.awaitDevice(::onAskedDevice, over = { over }, now = SystemClock::elapsedRealtime, rest = Thread::sleep)
+        // While the headset was still to join, `route` said the phone's own output.
+        route()
         track.play()
-        workers = listOf(thread(name = "call microphone") { listen(record) }, thread(name = "call voice") { speak(track) })
+        PhoneCallOpening.awaitSound(player, over = { over }, now = SystemClock::elapsedRealtime, rest = Thread::sleep)
+        workers += thread(name = "call voice") { speak(track) }
+    }
+
+    private fun onAskedDevice(): Boolean {
+        val asked = asked ?: return true
+        return Build.VERSION.SDK_INT < 31 || manager.communicationDevice?.type == asked
     }
 
     fun play(pcm: ByteArray) { queue.add(pcm) }
@@ -210,7 +243,8 @@ private class OpenSound(
             val found = manager.availableCommunicationDevices
             val device = HEADSETS.firstNotNullOfOrNull { type -> found.firstOrNull { it.type == type } }
                 ?: found.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER } ?: return
-            if (manager.communicationDevice?.id != device.id) manager.setCommunicationDevice(device)
+            val taken = manager.communicationDevice?.id == device.id || manager.setCommunicationDevice(device)
+            asked = device.type.takeIf { taken }
             // The phone may refuse the device it was given, so the one it holds is what plays.
             manager.communicationDevice?.type ?: device.type
         } else {
