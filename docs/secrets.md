@@ -225,7 +225,7 @@ On macOS the app composes the Keychain custody on the account's own login keycha
 First a silent Keychain process reads that file's lock, and when it is locked, or its lock cannot be read, a fresh one unlocks that same file by its path with macOS's own dialog: the app's own process touched the store silently first, so it can never show that dialog itself ([architecture](architecture.md), "The latch").
 Unlock never searches for the store holding an item, so it opens the file custody uses even when another keychain holds an item of the same name.
 Then one read of each slot in the app's own process, with the Keychain's dialog allowed, lets the person trust the app with an item again, a dialog the latch does not cover.
-Only the dialog's Always Allow trusts the app from then on: its default Allow hands the value once and changes nothing, so Unlock then reads each slot silently, as Secrets opens, and answers unlocked only when both reads work.
+Only the dialog's Always Allow trusts the app from then on: its default Allow hands the value once and changes nothing, so Unlock then reads each slot silently, as Secrets opens, and answers unlocked only when every read works.
 An Unlock that answers locked keeps Unlock on the ask card ("Asking to keep a secret") and in Settings, with a line saying to unlock again and choose Always Allow on each Keychain dialog.
 That read waits until the person answers, on one of Koffi's native worker threads, so the app's main thread keeps running while the dialog is up; silent custody calls take a few milliseconds and stay on the main thread.
 Whether the Keychain may show a dialog is one setting for the whole process, so every custody call in the process, of every custody name, Reset's removal of Chromium's window key included, waits for the one before it (`inKeychainTurn`): no silent call turns the dialog off under a waiting read or is allowed a dialog of its own, and each waits until the person answers.
@@ -658,8 +658,10 @@ It ends when the task closes, Secrets is restored or started over, or the person
 It holds through restarts of Infinitary (INF-17050, the captain's choice): the protected owner saves every allowance in `<userData>/secrets/task-uses.json`, sealed with a key of its own, and keeps that record's digest in native custody (`SavedTaskUses` in `src/core/secrets/savedTaskUses.ts`).
 The file names tasks, computers, programs and secret references, and never a value.
 Any program of this user can write the file, so it counts only while its seal checks and its digest is the one custody holds: an edited file, or an older one put back after its allowance ended, covers nothing and asks again, and that start saves an empty record.
-An end covers nothing from the moment it is made, and End access, a replaced or forgotten secret and a task's close each answer once the end is saved.
-A task that closed while Infinitary was not running, or while Secrets were locked, loses its allowance as Secrets opens.
+Custody takes the new digest before the file is written, so a stop between the two costs a card and never brings an ended allowance back.
+An end covers nothing from the moment it is made, and End access, a replaced or forgotten secret and a task's close each answer once the end was saved or refused.
+When End access could not be saved, Settings says so and that the access may come back when Infinitary restarts.
+A task that closed while Infinitary was not running, or while Secrets were locked, loses its allowance as Secrets opens, even if it is open again by then: the owner reads the close from the task's saved history (`TaskService.closedSince`).
 A digest custody cannot read, as while a keyring is locked, reads as no allowance, and one that could not be saved holds until Infinitary stops.
 The use on the card runs where it is too (INF-7917's plan, the captain's choice): once the press grants the allowance, the owner binds the same run again in place and starts that, and when its facts or operation key differ from the card's it starts nothing and ends invalidated.
 On a computer that runs work, the home's values carry `inPlace` to a computer that lists `secret-first-run-in-place`, which binds the run again in place the same way; one without the change starts that first run from its private copies.

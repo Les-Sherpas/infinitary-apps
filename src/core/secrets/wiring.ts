@@ -126,7 +126,7 @@ export function startSecrets(options: {
    */
   alwaysOff?: () => boolean;
   supervisor: SecretsSupervisor;
-  tasks: Pick<TaskService, "get" | "onChange" | "listedTasks">;
+  tasks: Pick<TaskService, "get" | "onChange" | "listedTasks" | "closedSince">;
   emit: CoreEventSink;
   /** This computer's name, which a refusal sent to another window names. */
   homeName?: () => string | undefined;
@@ -198,6 +198,7 @@ export function startSecrets(options: {
     ...(host ? { asksFile: join(userData, "secret-asks.json") } : {}),
     asked: (task, ended) => supervisor.steer.secretsAskEnded(task, ended),
     taskOpen,
+    taskClosedSince: (task, since) => tasks.closedSince(task, since),
     taskTitle,
     changed,
     keyBrings: (nonce) => secretBrings.keyBrings(nonce),

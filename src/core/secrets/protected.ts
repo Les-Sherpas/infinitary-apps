@@ -973,28 +973,30 @@ export class ProtectedSecrets implements SecretsBackend {
   }
 
   /**
-   * Ends one task allowance by its id, or every allowance one task holds; true
-   * when one ended. It covers nothing from the call on, and answers once the
-   * end is saved, so a restart after the answer cannot bring it back.
+   * Ends one task allowance by its id, or every allowance one task holds, and
+   * tells whether one ended. It covers nothing from the call on. Only with
+   * `saved` is the end sure to outlast a restart: an end the disk or custody
+   * refused can come back, so a caller the person asked tells them.
    */
-  async endTaskAllowance(which: { id: string } | { task: string }): Promise<boolean> {
+  async endTaskAllowance(
+    which: { id: string } | { task: string },
+  ): Promise<{ ended: boolean; saved: boolean }> {
     const ended = this.taskUses.end(which);
-    await this.saveTaskUses();
-    return ended;
+    return { ended, saved: await this.saveTaskUses() };
   }
 
-  /** Ends the allowances of every task `open` denies, as at a start after tasks closed meanwhile. */
-  async endClosedTaskAllowances(open: (task: string) => boolean): Promise<void> {
+  /** Ends each allowance whose task closed at or after the time it was given, as at a start after tasks closed meanwhile. */
+  async endClosedTaskAllowances(closed: (task: string, since: number) => boolean): Promise<void> {
     let ended = false;
-    for (const { task } of this.taskUses.list())
-      if (!open(task)) ended = this.taskUses.end({ task }) || ended;
+    for (const { id, task, since } of this.taskUses.list())
+      if (closed(task, since)) ended = this.taskUses.end({ id }) || ended;
     // A start that could not read them holds none, and must not save that over them.
     if (ended) await this.saveTaskUses();
   }
 
-  /** Saves the allowances held now, retrying what an earlier save could not write. */
-  private async saveTaskUses(): Promise<void> {
-    await this.ready?.taskUses.saved.save(() => this.taskUses.list());
+  /** Saves the allowances held now, retrying what an earlier save could not write; false when it could not. */
+  private async saveTaskUses(): Promise<boolean> {
+    return (await this.ready?.taskUses.saved.save(() => this.taskUses.list())) ?? true;
   }
 
   /**

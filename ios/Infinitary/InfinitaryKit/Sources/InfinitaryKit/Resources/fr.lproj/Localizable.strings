@@ -7573,6 +7573,7 @@
 "settingsSecretsDeleteHistory" = "Supprimer l’historique";
 "settingsSecretsDeviceCode" = "Code %1$@";
 "settingsSecretsEndAllowance" = "Mettre fin à l’accès";
+"settingsSecretsEndNotSaved" = "L’accès a pris fin, mais cela n’a pas pu être enregistré. Il peut revenir au redémarrage d’Infinitary. Dans ce cas, mettez-y fin de nouveau.";
 "settingsSecretsExportFailed" = "L’historique n’a pas pu être exporté.";
 "settingsSecretsExportHistory" = "Exporter l’historique";
 "settingsSecretsFailedMissingBeside" = "Un fichier dont il a besoin à côté de lui manquait dans sa copie";

@@ -1,5 +1,5 @@
 import { realpathSync } from "node:fs";
-import { chmod, copyFile, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import { chmod, copyFile, mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import type { Card } from "@shared/cards";
 import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS } from "@shared/secrets";
@@ -43,6 +43,7 @@ function fixture() {
   const withdrawn: string[] = [];
   const reasons = new Map<string, string | undefined>();
   const closed: string[] = [];
+  const closes: { task: string; at: number }[] = [];
   const elsewhere: SecretChangeElsewhere[] = [];
   let now = 1000;
   let confirms = 0;
@@ -93,6 +94,8 @@ function fixture() {
         elsewhere.push(change);
       },
       taskOpen: (task) => !closed.includes(task),
+      taskClosedSince: (task, since) =>
+        closes.some((close) => close.task === task && close.at >= since),
       taskTitle: (task) => (task === TASK ? "Upload the release build" : task),
       now: () => now,
     });
@@ -119,6 +122,11 @@ function fixture() {
     vi.waitFor(async () => expect(["completed", "failed"]).toContain(await state(request)));
   return {
     custody,
+    savedTaskUses: join(dir, "task-uses.json"),
+    /** Closes the task in the record and opens it again, as a container that gets a new part is. */
+    closeAndReopen: (task: string) => {
+      closes.push({ task, at: now });
+    },
     get settings() {
       return settings;
     },
@@ -585,13 +593,76 @@ describe("Allow for this task", () => {
     f.closed.length = 0;
     await asks("after-quit");
 
-    await allow("before-lock");
-    f.restart();
+    // A close while Secrets are locked is remembered however often Infinitary restarts before they open.
+    for (const restarts of [0, 1]) {
+      await allow(`before-lock-${restarts}`);
+      f.advance(1);
+      f.restart();
+      f.custody.state = "locked";
+      await f.settings.resumeUses();
+      f.closeAndReopen(TASK);
+      await f.settings.taskClosed(TASK);
+      if (restarts) {
+        f.restart();
+        await f.settings.resumeUses();
+      }
+      f.custody.state = "open";
+      await asks(`after-lock-${restarts}`);
+      f.advance(1);
+    }
+  });
+
+  // The captain's card said "It still ends when you press End access in Settings", so an end that may not last says so.
+  it("ends at once and says so when End access could not be saved, and pressing it again saves it", async () => {
+    const f = fixture();
+    await f.put("release-key");
+    const w = await work();
+    const asked = await run(f, w, "upload", ["/bin/sh", w.script("upload.sh")]);
+    await f.click(SECRETS_WORDS.task);
+    await f.settled(asked.request);
+    const end = async () => {
+      const [kept] = (await f.settings.view()).allowances ?? [];
+      return f.settings.action({ kind: "end-allowance", id: kept?.id ?? "" });
+    };
+    const file = await readFile(f.savedTaskUses);
+    // A folder in the file's place refuses the rename that saves it.
+    await rm(f.savedTaskUses);
+    await mkdir(join(f.savedTaskUses, "blocked"), { recursive: true });
     f.custody.state = "locked";
-    await f.settings.resumeUses();
-    await f.settings.taskClosed(TASK);
+    const unsaved = await end();
+    expect(unsaved.message).toBe(
+      "Access ended, but that could not be saved. It may come back when Infinitary restarts. If it does, end it again.",
+    );
+    expect(unsaved.allowances ?? []).toEqual([]);
     f.custody.state = "open";
-    await asks("after-lock");
+    expect((await run(f, w, "ended", ["/bin/sh", w.script("check.sh")])).state).toBe("waiting");
+
+    await rm(f.savedTaskUses, { recursive: true });
+    await writeFile(f.savedTaskUses, file);
+    f.restart();
+    expect((await f.settings.view()).allowances).toHaveLength(1);
+    expect((await end()).message ?? null).toBeNull();
+    f.restart();
+    expect((await f.settings.view()).allowances ?? []).toEqual([]);
+  });
+
+  // docs/secrets.md: any program of this user can write the file, so an edited one covers nothing.
+  it("covers nothing after a restart when another program edited the saved file", async () => {
+    const f = fixture();
+    await f.put("release-key");
+    const w = await work();
+    const asked = await run(f, w, "upload", ["/bin/sh", w.script("upload.sh")]);
+    await f.click(SECRETS_WORDS.task);
+    await f.settled(asked.request);
+    const file = await readFile(f.savedTaskUses, "utf8");
+    expect(file).toContain(TASK);
+    await writeFile(f.savedTaskUses, file.replaceAll(TASK, OTHER));
+    f.restart();
+    for (const task of [TASK, OTHER])
+      expect(
+        (await run(f, w, `edited-${task}`, ["/bin/sh", w.script("check.sh")], { task })).state,
+      ).toBe("waiting");
+    expect((await f.settings.view()).allowances ?? []).toEqual([]);
   });
 
   // INF-7970's plan, part 1 (docs/secrets.md, "From a window on another computer"): End access

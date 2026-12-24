@@ -7858,6 +7858,7 @@ public enum PhoneMessages {
     public static func `settingsSecretsDeleteHistory`() -> String { PhoneWords.format("settingsSecretsDeleteHistory", []) }
     public static func `settingsSecretsDeviceCode`(`code`: String) -> String { PhoneWords.format("settingsSecretsDeviceCode", [`code`]) }
     public static func `settingsSecretsEndAllowance`() -> String { PhoneWords.format("settingsSecretsEndAllowance", []) }
+    public static func `settingsSecretsEndNotSaved`() -> String { PhoneWords.format("settingsSecretsEndNotSaved", []) }
     public static func `settingsSecretsExportFailed`() -> String { PhoneWords.format("settingsSecretsExportFailed", []) }
     public static func `settingsSecretsExportHistory`() -> String { PhoneWords.format("settingsSecretsExportHistory", []) }
     public static func `settingsSecretsFailedMissingBeside`() -> String { PhoneWords.format("settingsSecretsFailedMissingBeside", []) }
@@ -17307,6 +17308,7 @@ extension PhoneWords {
         "settingsSecretsDeleteHistory": [],
         "settingsSecretsDeviceCode": ["code"],
         "settingsSecretsEndAllowance": [],
+        "settingsSecretsEndNotSaved": [],
         "settingsSecretsExportFailed": [],
         "settingsSecretsExportHistory": [],
         "settingsSecretsFailedMissingBeside": [],

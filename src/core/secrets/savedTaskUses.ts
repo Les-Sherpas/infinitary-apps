@@ -81,8 +81,8 @@ export class SavedTaskUses {
       this.held = expected;
       return saved;
     }
-    // A stop between the two writes of an ending leaves the older digest in
-    // custody, which the older file would still match. Replace it now.
+    // An ending whose digest custody refused leaves the older digest there,
+    // which the older file would still match. Replace it now.
     await this.save(() => []);
     return [];
   }
@@ -101,14 +101,16 @@ export class SavedTaskUses {
     const digest = digestOf(allowances);
     if (digest === this.held) return true;
     this.held = undefined;
-    // Each write is tried whatever the other did: either one alone leaves the
-    // two disagreeing, so an ended allowance cannot come back.
-    const filed = await this.file(allowances).then(
-      () => true,
-      () => false,
-    );
+    // Custody first: once it holds the new digest no older file counts, so a
+    // stop before the file is written cannot bring an ended allowance back.
     const headed = await this.custody.write(HEAD, Buffer.from(digest)).then(
       (result) => result === "stored",
+      () => false,
+    );
+    // Tried even when custody refused: the two then disagree, and the next
+    // start drops what the older digest still names.
+    const filed = await this.file(allowances).then(
+      () => true,
       () => false,
     );
     if (filed && headed) this.held = digest;
