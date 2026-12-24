@@ -84,6 +84,7 @@ Such an action runs no effect and authorizes nothing (script-triggered actions a
 
 - Who may declare.
   A crewmate's `emit_card` and the first mate's offer `reads` and `sql`; the host's own cards stay static.
+  Only a card's author declares them: a write on someone else's card that names either is refused and the card keeps its author's grant, so no writer widens what another author's card reads or what its script tells that author (`docs/card-threads.md`, "Shared cards").
   The first mate's reach came with INF-16652's approved plan, on the captain's "your cards should be able to, like, pretty much do everything the crewmate's cards can do", which reversed point 7 of INF-5531's plan (reads on crewmate cards only).
   Its grant is the crewmate's in every step below: the same check at emit, the same saved lists, the same mount, the same open-card gate (`openCardGrant` in `src/shared/cardReads.ts`), checked by `tests/card-read-grant.test.ts` for every subset of three reads and two views, both authors, open and ended, and five asks (640 cases).
   The home checks every name against the panels' list and the published views at emit and refuses any other, so a card can never name a read a custom panel could not (account ids, paths, settings, memories and cards themselves stay unpublished, as the record's SQL section says in `docs/ui-plugins.md`).
