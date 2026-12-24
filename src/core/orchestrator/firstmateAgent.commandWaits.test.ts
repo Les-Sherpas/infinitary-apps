@@ -28,12 +28,15 @@ function withSlowStart(options: Parameters<typeof setup>[0] = {}) {
   const starts: { answer: () => void; refuse: (message: string) => void }[] = [];
   f.agent.bindAppDispatch(async (channel) => {
     if (channel !== "inf:repos:batch-control") return [] as never;
-    return new Promise<never>((resolve, reject) => {
+    const started = await new Promise<never>((resolve, reject) => {
       starts.push({
         answer: () => resolve({ outcome: "started" } as never),
         refuse: (message) => reject(new Error(message)),
       });
     });
+    // The app records a change the first mate made once it took effect.
+    f.agent.appActionRecorded(`op-${starts.length}`, "project-batch-control", START.value);
+    return started;
   });
   const run = (params: Record<string, unknown> = START, signal?: AbortSignal) => {
     const tool = f.specs[0]?.tools.find(({ name }) => name === "app_change");
@@ -176,8 +179,13 @@ describe("the captain's message a command still runs for", () => {
     f.session.holdSteers();
     f.starts[0]?.answer();
     await vi.advanceTimersByTimeAsync(0);
-    const later = f.tasks.capture.listAsks().find(({ text }) => text.includes("weather"));
+    const asks = f.tasks.capture.listAsks();
+    const later = asks.find(({ text }) => text.includes("weather"));
     expect(later?.deliveryFacts.entries).toEqual([]);
+    const asked = asks.find(({ text }) => text === ASKED);
+    expect(asked?.deliveryFacts.entries).toContainEqual(
+      expect.objectContaining({ outcome: "action", kind: "record", ref: "op-1" }),
+    );
     f.agent.dispose();
   });
 });
