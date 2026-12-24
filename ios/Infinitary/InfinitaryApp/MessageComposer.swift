@@ -180,6 +180,9 @@ struct MessageComposer: View {
                     .opacity(session.canMessage ? 1 : 0.5)
                     .phoneInput(floating: true, lit: session.call.on)
             }
+            .alignmentGuide(.capsuleFoot) { $0[.bottom] }
+            .frame(maxWidth: besideRest ? PhoneColumn.inside : .infinity).frame(maxWidth: .infinity)
+            .padding(.leading, besideRest ? messageContext.pillInset : 0)
             if let problem = session.call.problem {
                 PhoneCallNotice(problem: problem, computer: session.mac.name, again: dial) { session.call.dismissProblem() }
             }
@@ -198,7 +201,8 @@ struct MessageComposer: View {
             }
         }.font(PhoneFont.callout).padding(.top, compact || messageContext.besideRow ? PhoneTheme.space2 : PhoneTheme.space3)
             // INF-589 item 15: the message box lines up with the card above it, inside the gutters the footer keeps.
-            .frame(maxWidth: PhoneColumn.inside).frame(maxWidth: .infinity)
+            // Beside the pager's pill the lines over and under the box take the whole row, as the pill and the box do.
+            .frame(maxWidth: besideRest ? .infinity : PhoneColumn.inside).frame(maxWidth: .infinity)
             .photoLibrary(isPresented: $libraryOpen,
                           maxSelectionCount: PhonePictureBudget.selectionLimit(held: photoSizes, sets: session.homeTakesPictureSets)) {
                 selection = $0

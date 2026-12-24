@@ -111,6 +111,7 @@ struct PhoneCards<Content: View>: View {
 
     var body: some View {
         layout(AnyView(stage), AnyView(Group { if hasPager { if messageContext.besideRow { pagerPill } else { pager } } }))
+        .onChange(of: hasPager, initial: true) { _, shown in messageContext.pagerShown = shown }
         // INF-3462: no fill of its own, so the crew scene Home draws under the stage shows past the stage's edges.
         // INF-589 item 12: a soft tap once the computer accepts an answer or a reply; never on a page turn.
         .sensoryFeedback(.phone, trigger: sent)

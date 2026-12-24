@@ -424,8 +424,10 @@ extension PhoneJourney {
             XCTAssertTrue(phoneAccessibilityBounds(app.frame).contains(frame), "The entire \(id) stays on screen")
             let box = phoneAccessibilityBounds(footer.frame)
             if frame.minY < box.maxY && frame.maxY > box.minY {
-                // The pill beside the box at rest: the same row, before the box.
-                XCTAssertLessThanOrEqual(frame.maxX, box.minX + 0.5, "\(id) \(control.frame) stands before the composer \(footer.frame)")
+                // The pill beside the box at rest: the same row, before the box. The composer's own frame is the whole
+                // row, which its lines over and under the box take.
+                let field = app.textFields["message-box"].frame
+                XCTAssertLessThanOrEqual(frame.maxX, phoneAccessibilityBounds(field).minX, "\(id) \(control.frame) stands before the message box \(field)")
             } else {
                 XCTAssertLessThanOrEqual(frame.maxY, box.minY, "\(id) \(control.frame) belongs above the composer \(footer.frame)")
             }

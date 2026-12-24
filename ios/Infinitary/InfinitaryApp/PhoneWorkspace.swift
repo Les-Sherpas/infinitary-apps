@@ -125,7 +125,7 @@ extension EnvironmentValues {
     /// computer's card or a panel's own card (INF-4350).
     var composerAside: Bool { keyboardUp && (replyFocused || panelCardTyping) }
     /// The captain's full-screen cards: Home on an upright iPhone column shows a card, so the pager stands in a pill
-    /// beside a narrower message box in one bottom row, and reading the card's words steps the chrome aside (`PhoneChrome`).
+    /// before the message box in one bottom row, and reading the card's words steps the chrome aside (`PhoneChrome`).
     var besideRow = false
     /// The chrome's rule, fed every scroll reading; only its outputs below are observed, so a reading that changes
     /// nothing draws nothing.
@@ -144,6 +144,13 @@ extension EnvironmentValues {
     /// Home's width and the stage pager's own width, which decide whether the pill and the box share one row.
     var homeWidth: CGFloat = 0
     var pagerWidth: CGFloat = 0
+    /// The stage draws its pager; `pagerWidth` keeps the last width it had while it does not.
+    var pagerShown = false
+    /// What the message box's capsule leaves at its start for the pager's pill on the bottom row, 8 points after it. Only
+    /// the capsule and its photos step in: a line over or under them keeps the whole row's width.
+    var pillInset: CGFloat {
+        besideRow && pagerShown ? pagerWidth + 2 * PhoneLayout.pillPadding + PhoneTheme.space2 : 0
+    }
     /// Reduce Motion turns every chrome move into a fade.
     var reduceMotion = false
     /// The shown card's count, which its head shows while the pager pill has stepped aside.
@@ -862,7 +869,8 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                 .accessibilityElement(children: .contain)
                 .phoneWaits(pages.homeWaits)
                 .layoutValue(key: PhonePagesRole.self, value: .stage)
-            if sharedFoot || besideRow { pager.layoutValue(key: PhonePagesRole.self, value: .pager) }
+            // Over the message box, whose lines run the whole row, so the pill's buttons keep their touches.
+            if sharedFoot || besideRow { pager.zIndex(1).layoutValue(key: PhonePagesRole.self, value: .pager) }
             if let composer {
                 composer
                     .fixedSize(horizontal: false, vertical: true)

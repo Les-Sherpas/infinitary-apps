@@ -4,7 +4,7 @@ import XCTest
 @testable import InfinitaryKit
 
 /// The captain's full-screen cards (`docs/ios.md`, "Reading a card nearly full screen"): on an upright iPhone the
-/// pager's pill stands at the left of the bottom row beside a narrower message box, and once reading steps the row aside
+/// pager's pill stands at the left of the bottom row with the message box after it, and once reading steps the row aside
 /// the card runs to 8 points above the screen's edge while the row stands past it. The frames come from the shipped
 /// layout drawn at an iPhone 16 Pro's 393 by 852 points, its room the screen less the 59-point top and 34-point bottom
 /// safe areas, the room the workspace gives the layout.
@@ -53,12 +53,11 @@ import XCTest
         return frames
     }
 
-    func testThePillStandsBesideANarrowerBoxAtRest() async throws {
+    func testThePillStandsOnTheBoxsRowAtRest() async throws {
         let rest = try await drawn(hidden: false)
         XCTAssertEqual(rest.pager.minX, 16, accuracy: 0.5, "The pill keeps the 16-point gutter")
         XCTAssertEqual(rest.pager.maxY, room - 8, accuracy: 0.5, "The pill sits 8 points above the room's foot")
-        // The box keeps its own 16-point gutters, so its capsule starts 8 points after the pill.
-        XCTAssertEqual(rest.composer.minX + 16, rest.pager.maxX + 8, accuracy: 0.5)
+        XCTAssertEqual(rest.composer.minX, 0, accuracy: 0.5, "The box's lines take the whole row")
         XCTAssertEqual(rest.composer.maxX, width, accuracy: 0.5)
         XCTAssertEqual(rest.composer.maxY, room, accuracy: 0.5)
         XCTAssertEqual(rest.stage.minY, 0, accuracy: 0.5)
@@ -70,7 +69,7 @@ import XCTest
         XCTAssertEqual(hidden.stage.maxY, room + bottomSafe - 8, accuracy: 0.5, "The card reaches 8 points above the edge")
         XCTAssertGreaterThanOrEqual(hidden.composer.minY, room + bottomSafe - 0.5, "The box stands past the screen's edge")
         XCTAssertGreaterThanOrEqual(hidden.pager.minY, room + bottomSafe - 0.5, "The pill stands past the screen's edge")
-        XCTAssertEqual(hidden.composer.minX + 16, hidden.pager.maxX + 8, accuracy: 0.5, "The row keeps its shape aside")
+        XCTAssertEqual(hidden.pager.minX, 16, accuracy: 0.5, "The row keeps its shape aside")
     }
 
     func testTheRowRidesBackInAtTheEndOfTheWords() async throws {
@@ -100,7 +99,6 @@ import XCTest
         let sideSpan = boxHeight + 21 - 8
         let rest = try await drawn(hidden: false, size: size, span: sideSpan)
         XCTAssertEqual(rest.pager.minX, 16, accuracy: 0.5, "The pill keeps the 16-point gutter on its side")
-        XCTAssertEqual(rest.composer.minX + 16, rest.pager.maxX + 8, accuracy: 0.5, "The box starts 8 points after the pill")
         XCTAssertEqual(rest.composer.maxY, size.height, accuracy: 0.5)
         let hidden = try await drawn(hidden: true, size: size, span: sideSpan)
         XCTAssertEqual(hidden.stage.maxY, rest.stage.maxY + sideSpan, accuracy: 0.5, "Hidden, the card runs the row's room further")
@@ -120,11 +118,91 @@ import XCTest
         XCTAssertLessThanOrEqual(crowded.stage.maxY, crowded.pager.minY + 0.5, "The card ends above the pager")
         // A 176-point pill leaves exactly 104: the row holds.
         let fits = try await drawn(hidden: false, size: narrow, pill: CGSize(width: 176, height: 48))
-        XCTAssertEqual(fits.composer.minX + 16, fits.pager.maxX + 8, accuracy: 0.5, "At 104 points the box stands beside the pill")
+        XCTAssertEqual(fits.pager.minX, 16, accuracy: 0.5, "At 104 points the pill stands on the box's row")
+        XCTAssertEqual(fits.pager.maxY, fits.composer.maxY - 8, accuracy: 0.5)
         // During a call the same phone keeps 200 points for the call's row, so the standard pill leaves too little.
         let call = try await drawn(hidden: false, size: narrow, call: true)
         XCTAssertEqual(call.composer.minX, 0, accuracy: 0.5, "During a call the box takes the whole width")
         XCTAssertLessThanOrEqual(call.pager.maxY, call.composer.minY + 0.5)
+    }
+
+    /// The home a call is dialled on: its live voice is ready, and no call gets past the microphone.
+    private final class CallHome: PhoneCallLink {
+        func liveVoiceState() async throws -> String { "ready" }
+        func startCall(card: String?) async throws -> PhoneCallStarted { .init(started: false) }
+        func sendSpeech(_ callID: String, _ pcm: Data) async throws {}
+        func showOnCall(_ callID: String, card: String?) async throws {}
+        func tellOutput(_ callID: String, _ output: PhoneCallOutput) async throws {}
+        func answerMove(_ callID: String, _ moveID: String, _ moved: PhoneVoiceMoved) async throws {}
+        func endCall(_ callID: String) async throws {}
+    }
+    /// A phone whose microphone Settings keeps shut.
+    private final class ShutMicrophone: PhoneCallAudio {
+        var speaking: Bool { false }
+        var level: Double { 0 }
+        func allowed() async -> Bool { false }
+        func start(hear: @escaping @MainActor ([Float]) -> Void, lost: @escaping @MainActor () -> Void,
+                   played: @escaping @MainActor (PhoneCallOutput) -> Void) async throws {}
+        func play(_ pcm: Data) {}
+        func cut() {}
+        func stop() {}
+    }
+
+    private struct BoxRow { var composer = CGRect.zero; var pager = CGRect.zero; var field = CGRect.zero }
+
+    /// The shipped message box on the bottom row, as the workspace hands it to the layout, with the pill or without one.
+    private func boxRow(_ session: ReadOnlySession, pill: Bool) async throws -> BoxRow {
+        let frames = Frames(), context = PhoneMessageContext()
+        context.besideRow = true; context.cardShown = true; context.pagerShown = pill
+        context.pagerWidth = standardPill.width - 2 * PhoneLayout.pillPadding
+        let view = PhonePagesLayout(pages: .column, besideRow: true) {
+            Color.clear.layoutValue(key: PhonePagesRole.self, value: .stage)
+            if pill {
+                Button {} label: { Color.gray.frame(width: self.standardPill.width, height: self.standardPill.height) }
+                    .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { frames.pager = $0 }
+                    .zIndex(1).layoutValue(key: PhonePagesRole.self, value: .pager)
+            }
+            MessageComposer(session: session).fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, PhoneTheme.space4).padding(.bottom, PhoneTheme.space2)
+                .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { frames.composer = $0 }
+                .layoutValue(key: PhonePagesRole.self, value: .composer)
+        }.environment(context).frame(width: width, height: room).ignoresSafeArea()
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: width, height: room)
+        window.rootViewController = UIHostingController(rootView: view)
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        func field(_ view: UIView) -> UIView? {
+            view is UITextView || view is UITextField ? view : view.subviews.lazy.compactMap(field).first
+        }
+        var deadline = PhoneWaitDeadline(10)
+        while frames.composer.isEmpty || (pill && frames.pager.isEmpty) || field(window) == nil {
+            if deadline.expired() { throw PhoneError.refused("The layout never placed the message box and the pill.") }
+            try await Task.sleep(for: .seconds(PhoneWaitDeadline.tick))
+        }
+        window.layoutIfNeeded()
+        let words = try XCTUnwrap(field(window))
+        return BoxRow(composer: frames.composer, pager: frames.pager, field: words.convert(words.bounds, to: window))
+    }
+
+    /// The review of the bottom row: "iphone-call-line-squeezed-beside-the-pager". A call that could not open puts its
+    /// line and its buttons under the box; they take the whole row, as with no pill, and the pill stays level with the box.
+    func testACallsLineUnderTheBoxTakesTheWholeRowBesideThePill() async throws {
+        let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: "test", deviceID: "test", name: "Studio Mac"),
+                                      phone: try PhoneIdentity.loadOrCreate())
+        let quiet = try await boxRow(session, pill: true)
+        let home = CallHome()
+        session.call.link = home; session.call.audio = ShutMicrophone()
+        await session.call.start(card: nil)
+        withExtendedLifetime(home) {}  // The call holds its home weakly.
+        XCTAssertEqual(session.call.problem, .microphone)
+        let beside = try await boxRow(session, pill: true), alone = try await boxRow(session, pill: false)
+        XCTAssertGreaterThan(beside.composer.height, quiet.composer.height + 20, "The line shows under the box")
+        XCTAssertEqual(beside.composer.height, alone.composer.height, accuracy: 0.5, "The line wraps as it does across the whole row")
+        XCTAssertEqual(beside.field.minX, beside.pager.maxX + 8 + 16, accuracy: 1, "The words start 16 points into a box 8 after the pill")
+        XCTAssertEqual(beside.field.midY, beside.pager.midY, accuracy: 1, "The pill is level with the box, over the line")
+        XCTAssertEqual(quiet.field.midY, quiet.pager.midY, accuracy: 1)
     }
 
     /// Panels on an iPhone 16 Pro, 393 by 852 points: a 59-point window top, the 54-point bar that leaves with reading and
