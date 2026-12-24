@@ -16640,6 +16640,55 @@
                 "work"
               ]
             },
+            "workHours": {
+              "type": "object",
+              "properties": {
+                "zone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "windows": {
+                  "minItems": 1,
+                  "maxItems": 14,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "days": {
+                        "minItems": 1,
+                        "maxItems": 7,
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 6
+                        }
+                      },
+                      "from": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1439
+                      },
+                      "to": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1439
+                      }
+                    },
+                    "required": [
+                      "days",
+                      "from",
+                      "to"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "zone",
+                "windows"
+              ]
+            },
             "user": {
               "type": "string",
               "minLength": 1,
@@ -17353,6 +17402,55 @@
                 "required": [
                   "control",
                   "work"
+                ]
+              },
+              "workHours": {
+                "type": "object",
+                "properties": {
+                  "zone": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "windows": {
+                    "minItems": 1,
+                    "maxItems": 14,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "days": {
+                          "minItems": 1,
+                          "maxItems": 7,
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 6
+                          }
+                        },
+                        "from": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1439
+                        },
+                        "to": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1439
+                        }
+                      },
+                      "required": [
+                        "days",
+                        "from",
+                        "to"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "zone",
+                  "windows"
                 ]
               },
               "user": {
@@ -18537,6 +18635,55 @@
                 "required": [
                   "control",
                   "work"
+                ]
+              },
+              "workHours": {
+                "type": "object",
+                "properties": {
+                  "zone": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "windows": {
+                    "minItems": 1,
+                    "maxItems": 14,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "days": {
+                          "minItems": 1,
+                          "maxItems": 7,
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 6
+                          }
+                        },
+                        "from": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1439
+                        },
+                        "to": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1439
+                        }
+                      },
+                      "required": [
+                        "days",
+                        "from",
+                        "to"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "zone",
+                  "windows"
                 ]
               },
               "user": {
@@ -20402,6 +20549,93 @@
         ]
       }
     },
+    "inf:devices:set-hours": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "zone": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "windows": {
+                    "minItems": 1,
+                    "maxItems": 14,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "days": {
+                          "minItems": 1,
+                          "maxItems": 7,
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 6
+                          }
+                        },
+                        "from": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1439
+                        },
+                        "to": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1439
+                        }
+                      },
+                      "required": [
+                        "days",
+                        "from",
+                        "to"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "zone",
+                  "windows"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
     "inf:devices:hours": {
       "effect": "read",
       "reach": "views",
@@ -21045,6 +21279,9 @@
                     "power",
                     "can"
                   ]
+                },
+                "scheduler": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -21113,6 +21350,55 @@
           },
           "scheduler": {
             "type": "boolean"
+          },
+          "workHours": {
+            "type": "object",
+            "properties": {
+              "zone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "windows": {
+                "minItems": 1,
+                "maxItems": 14,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "days": {
+                      "minItems": 1,
+                      "maxItems": 7,
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 6
+                      }
+                    },
+                    "from": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1439
+                    },
+                    "to": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1439
+                    }
+                  },
+                  "required": [
+                    "days",
+                    "from",
+                    "to"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "zone",
+              "windows"
+            ]
           }
         },
         "required": [
@@ -22870,6 +23156,55 @@
               "work"
             ]
           },
+          "workHours": {
+            "type": "object",
+            "properties": {
+              "zone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "windows": {
+                "minItems": 1,
+                "maxItems": 14,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "days": {
+                      "minItems": 1,
+                      "maxItems": 7,
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 6
+                      }
+                    },
+                    "from": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1439
+                    },
+                    "to": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1439
+                    }
+                  },
+                  "required": [
+                    "days",
+                    "from",
+                    "to"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "zone",
+              "windows"
+            ]
+          },
           "user": {
             "type": "string",
             "minLength": 1,
@@ -23562,6 +23897,55 @@
               "work"
             ]
           },
+          "workHours": {
+            "type": "object",
+            "properties": {
+              "zone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "windows": {
+                "minItems": 1,
+                "maxItems": 14,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "days": {
+                      "minItems": 1,
+                      "maxItems": 7,
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 6
+                      }
+                    },
+                    "from": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1439
+                    },
+                    "to": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1439
+                    }
+                  },
+                  "required": [
+                    "days",
+                    "from",
+                    "to"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "zone",
+              "windows"
+            ]
+          },
           "user": {
             "type": "string",
             "minLength": 1,
@@ -24166,6 +24550,55 @@
             "required": [
               "control",
               "work"
+            ]
+          },
+          "workHours": {
+            "type": "object",
+            "properties": {
+              "zone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "windows": {
+                "minItems": 1,
+                "maxItems": 14,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "days": {
+                      "minItems": 1,
+                      "maxItems": 7,
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 6
+                      }
+                    },
+                    "from": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1439
+                    },
+                    "to": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1439
+                    }
+                  },
+                  "required": [
+                    "days",
+                    "from",
+                    "to"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "zone",
+              "windows"
             ]
           },
           "user": {
@@ -25126,6 +25559,55 @@
                 "required": [
                   "control",
                   "work"
+                ]
+              },
+              "workHours": {
+                "type": "object",
+                "properties": {
+                  "zone": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "windows": {
+                    "minItems": 1,
+                    "maxItems": 14,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "days": {
+                          "minItems": 1,
+                          "maxItems": 7,
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 6
+                          }
+                        },
+                        "from": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1439
+                        },
+                        "to": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1439
+                        }
+                      },
+                      "required": [
+                        "days",
+                        "from",
+                        "to"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "zone",
+                  "windows"
                 ]
               },
               "user": {
@@ -102161,6 +102643,7 @@
                           "out-of-reach",
                           "older-firstmate",
                           "work-disabled",
+                          "outside-hours",
                           "bound-elsewhere",
                           "platform-unknown",
                           "system-incompatible",
@@ -102183,6 +102666,10 @@
                           "model-preferred-elsewhere"
                         ]
                       }
+                    },
+                    "outsideHours": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "reach": {
                       "type": "string",
@@ -198179,6 +198666,55 @@
               "required": [
                 "control",
                 "work"
+              ]
+            },
+            "workHours": {
+              "type": "object",
+              "properties": {
+                "zone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "windows": {
+                  "minItems": 1,
+                  "maxItems": 14,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "days": {
+                        "minItems": 1,
+                        "maxItems": 7,
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 6
+                        }
+                      },
+                      "from": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1439
+                      },
+                      "to": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1439
+                      }
+                    },
+                    "required": [
+                      "days",
+                      "from",
+                      "to"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "zone",
+                "windows"
               ]
             },
             "user": {

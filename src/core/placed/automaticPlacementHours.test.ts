@@ -1,4 +1,3 @@
-import { HERE } from "@shared/deviceNames";
 import { placementCandidateLines, placementHoursWait } from "@shared/placement";
 import type { WorkHours } from "@shared/workHours";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -166,7 +165,7 @@ describe("AutomaticPlacement and each computer's work hours", () => {
         const first =
           HOURS[mini].opens < HOURS[home].opens
             ? { name: "Mac mini", at: HOURS[mini].opens }
-            : { name: HERE.This, at: HOURS[home].opens };
+            : { name: null, at: HOURS[home].opens };
         expect(result).toEqual({ wait: placementHoursWait(first.name, first.at) });
       } finally {
         w.dispose();

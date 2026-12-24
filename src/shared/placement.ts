@@ -449,27 +449,37 @@ const WEEKDAY_WAITS = [
   "placeHoursWaitFriday",
   "placeHoursWaitSaturday",
 ] as const;
+const WEEKDAY_WAITS_HERE = [
+  "placeHoursWaitSundayHere",
+  "placeHoursWaitMondayHere",
+  "placeHoursWaitTuesdayHere",
+  "placeHoursWaitWednesdayHere",
+  "placeHoursWaitThursdayHere",
+  "placeHoursWaitFridayHere",
+  "placeHoursWaitSaturdayHere",
+] as const;
 
 /**
  * The wait of an Automatic task every computer that could run it keeps off
  * for now by its hours (docs/devices.md, "Work hours"): it waits for
- * `computer`, whose hours open first, at `at`. An opening on another
+ * `computer`, null for this one, whose hours open first, at `at`. An opening on another
  * date names its weekday, which a time alone would read as today; the
  * weekday is the placing process's own, as its hours' days are read in it.
  */
 export function placementHoursWait(
-  computer: string,
+  computer: string | null,
   at: number,
   now: number = Date.now(),
 ): PlacementWait {
   const time = { time: at };
   const opens = new Date(at);
-  return opens.toDateString() === new Date(now).toDateString()
-    ? waitSaid("other", saidPart("placeHoursWait", { computer, time }))
-    : waitSaid(
-        "other",
-        saidPart(WEEKDAY_WAITS[opens.getDay()] ?? "placeHoursWait", { computer, time }),
-      );
+  const day = opens.toDateString() === new Date(now).toDateString() ? -1 : opens.getDay();
+  return waitSaid(
+    "other",
+    computer === null
+      ? saidPart(WEEKDAY_WAITS_HERE[day] ?? "placeHoursWaitHere", { time })
+      : saidPart(WEEKDAY_WAITS[day] ?? "placeHoursWait", { computer, time }),
+  );
 }
 
 /**
@@ -538,6 +548,8 @@ function onlyFor(
 export type PlacementWaitRow = {
   /** The computer's name, as Task Details writes it. */
   name: string;
+  /** This computer: a wait for it says so in the reader's words, never by `name`. */
+  here?: true | undefined;
   rejections: readonly PlacementRejection[];
   /** The core's one reach reading; absent for this Mac. Out of reach reads connecting while it is connecting. */
   reach?: ComputerReach | undefined;
@@ -615,7 +627,9 @@ export function placementWait(
         reasons.every((reason) => reason === "outside-hours" || ROOM_REJECTIONS.includes(reason))
       );
     })
-    .flatMap((row) => (row.opensAt === undefined ? [] : [{ name: row.name, at: row.opensAt }]))
+    .flatMap((row) =>
+      row.opensAt === undefined ? [] : [{ name: row.here ? null : row.name, at: row.opensAt }],
+    )
     .sort((a, b) => a.at - b.at)[0];
   if (opening) return placementHoursWait(opening.name, opening.at);
   const why = rows

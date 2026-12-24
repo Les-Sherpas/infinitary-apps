@@ -4423,12 +4423,20 @@ placeHoursPausedPlain	computer
 placeHoursResumed	computer	
 placeHoursWait	computer,time	
 placeHoursWaitFriday	computer,time	
+placeHoursWaitFridayHere	time	
+placeHoursWaitHere	time	
 placeHoursWaitMonday	computer,time	
+placeHoursWaitMondayHere	time	
 placeHoursWaitSaturday	computer,time	
+placeHoursWaitSaturdayHere	time	
 placeHoursWaitSunday	computer,time	
+placeHoursWaitSundayHere	time	
 placeHoursWaitThursday	computer,time	
+placeHoursWaitThursdayHere	time	
 placeHoursWaitTuesday	computer,time	
+placeHoursWaitTuesdayHere	time	
 placeHoursWaitWednesday	computer,time	
+placeHoursWaitWednesdayHere	time	
 placeModelWait		
 placeNamedModelWait	model	
 placeOn	computer	

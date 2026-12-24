@@ -31,6 +31,7 @@
   "panelChangeDecisionModel": "Model pro rozhodování",
   "panelChangeDecisionUseOff": "Vypnout jedno použití modelu pro rozhodování",
   "panelChangeDeviceFixWork": "Opravit počítač, který spouští práci",
+  "panelChangeDeviceHours": "Změnit dobu, kdy počítač přijímá práci, kterou mu aplikace sama posílá",
   "panelChangeDeviceKeep": "Ponechat počítač v seznamu",
   "panelChangeDeviceRename": "Přejmenovat zařízení",
   "panelChangeDeviceTryAgain": "Zkusit počítač znovu",

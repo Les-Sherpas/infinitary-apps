@@ -4429,12 +4429,20 @@ public enum PhoneMessages {
     public static func `placeHoursResumed`(`computer`: String) -> String { PhoneWords.format("placeHoursResumed", [`computer`]) }
     public static func `placeHoursWait`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWait", [`computer`, `time`]) }
     public static func `placeHoursWaitFriday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitFriday", [`computer`, `time`]) }
+    public static func `placeHoursWaitFridayHere`(`time`: String) -> String { PhoneWords.format("placeHoursWaitFridayHere", [`time`]) }
+    public static func `placeHoursWaitHere`(`time`: String) -> String { PhoneWords.format("placeHoursWaitHere", [`time`]) }
     public static func `placeHoursWaitMonday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitMonday", [`computer`, `time`]) }
+    public static func `placeHoursWaitMondayHere`(`time`: String) -> String { PhoneWords.format("placeHoursWaitMondayHere", [`time`]) }
     public static func `placeHoursWaitSaturday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitSaturday", [`computer`, `time`]) }
+    public static func `placeHoursWaitSaturdayHere`(`time`: String) -> String { PhoneWords.format("placeHoursWaitSaturdayHere", [`time`]) }
     public static func `placeHoursWaitSunday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitSunday", [`computer`, `time`]) }
+    public static func `placeHoursWaitSundayHere`(`time`: String) -> String { PhoneWords.format("placeHoursWaitSundayHere", [`time`]) }
     public static func `placeHoursWaitThursday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitThursday", [`computer`, `time`]) }
+    public static func `placeHoursWaitThursdayHere`(`time`: String) -> String { PhoneWords.format("placeHoursWaitThursdayHere", [`time`]) }
     public static func `placeHoursWaitTuesday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitTuesday", [`computer`, `time`]) }
+    public static func `placeHoursWaitTuesdayHere`(`time`: String) -> String { PhoneWords.format("placeHoursWaitTuesdayHere", [`time`]) }
     public static func `placeHoursWaitWednesday`(`computer`: String, `time`: String) -> String { PhoneWords.format("placeHoursWaitWednesday", [`computer`, `time`]) }
+    public static func `placeHoursWaitWednesdayHere`(`time`: String) -> String { PhoneWords.format("placeHoursWaitWednesdayHere", [`time`]) }
     public static func `placeModelWait`() -> String { PhoneWords.format("placeModelWait", []) }
     public static func `placeNamedModelWait`(`model`: String) -> String { PhoneWords.format("placeNamedModelWait", [`model`]) }
     public static func `placeOn`(`computer`: String) -> String { PhoneWords.format("placeOn", [`computer`]) }
@@ -13883,12 +13891,20 @@ extension PhoneWords {
         "placeHoursResumed": ["computer"],
         "placeHoursWait": ["computer", "time"],
         "placeHoursWaitFriday": ["computer", "time"],
+        "placeHoursWaitFridayHere": ["time"],
+        "placeHoursWaitHere": ["time"],
         "placeHoursWaitMonday": ["computer", "time"],
+        "placeHoursWaitMondayHere": ["time"],
         "placeHoursWaitSaturday": ["computer", "time"],
+        "placeHoursWaitSaturdayHere": ["time"],
         "placeHoursWaitSunday": ["computer", "time"],
+        "placeHoursWaitSundayHere": ["time"],
         "placeHoursWaitThursday": ["computer", "time"],
+        "placeHoursWaitThursdayHere": ["time"],
         "placeHoursWaitTuesday": ["computer", "time"],
+        "placeHoursWaitTuesdayHere": ["time"],
         "placeHoursWaitWednesday": ["computer", "time"],
+        "placeHoursWaitWednesdayHere": ["time"],
         "placeModelWait": [],
         "placeNamedModelWait": ["model"],
         "placeOn": ["computer"],

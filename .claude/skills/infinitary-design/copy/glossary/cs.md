@@ -158,6 +158,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | hold (on a task) | zadržet | "jakmile už nebude zadržen" instead of a noun. |
 | holds an override passes (named on a task's Activity) | asking first: dotaz předem; the open decisions: otevřená rozhodnutí; the waits: čekání na jinou práci; the open parts: otevřené části; the checks: kontroly; the delivery proof: důkaz doručení; the saved story: uložený příběh; the heavy-run line: fronta náročných běhů; the cost limit: limit nákladů; a retired hold: zadržení, které už neexistuje | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooky", as Czech developers say it; the setting is „Hooky“. |
+| hours (a computer's, for work the app sends it on its own) | doba | "doba, kdy přijímá práci, kterou mu aplikace sama posílá"; never named by the routing's own name. |
 | How to get it (an ask for a secret) | Jak ho získat | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | Masculine. |
 | idle (a count under Working) | nečinné | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks; "Nečinné: 2". |
@@ -296,6 +297,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | squash (the host's merge method) | squash | Kept as GitHub's method name. |
 | standing reply (your words kept on a task, which pass its holds) | trvalá odpověď | |
 | start | spustit | |
+| Start now (a task's or a card's button) | Spustit hned | Quoted „Spustit hned“ mid-sentence. |
 | starter | námět | A button that begins a sentence in the message box. |
 | Startup disk | Spouštěcí disk | The system volume, not a user-chosen disk name. |
 | Steer (button) | Nasměrovat |  |
@@ -326,6 +328,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | this computer | tento počítač | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). A blank it fills stands where the nominative or accusative reads ("Programy, které spouští {computer}", "nic neposílá mimo {here}", "přesunul na {computer}"), since a computer's name fills the same blank. |
 | This phone, This iPad (the phone's Settings side) | Tento telefon; Tento iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | vlákno | |
+| time zone | časové pásmo | As Settings → Automation names it. |
 | token (a Discord bot's) | token | Masculine, „token bota“; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | token | Masculine; only in the custom API form, plural "tokeny" for counted model tokens. |
 | top bar | horní lišta | Feminine, as the rail's "lišta". |

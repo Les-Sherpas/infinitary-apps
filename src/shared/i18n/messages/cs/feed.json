@@ -213,6 +213,8 @@
   "feedUndelivered": "Zpráva nedoručena: {why}",
   "feedUnsafeDataReaderReported": "Čtenář nebezpečných dat podal hlášení; jeho znění je v záznamu úkolu.",
   "feedUpdated": "Aktualizováno: {text}",
+  "feedWorkHoursCleared": "{who}{computer} znovu kdykoli přijímá práci, kterou mu aplikace sama posílá",
+  "feedWorkHoursSet": "{who}nastavena doba, kdy {computer} přijímá práci, kterou mu aplikace sama posílá",
   "feedWriteNotSentOnWords": "Na vaše slova „{words}“ se volání {call} službě {place} neodeslalo: {why}",
   "feedWriteSentOnWords": "Na vaše slova „{words}“ se volání {call} jednou bez karty odeslalo službě {place}, která odpověděla {status}.",
   "feedWriteUnknownOnWords": "Na vaše slova „{words}“ se volání {call} jednou bez karty odeslalo službě {place}; jak dopadlo, není známo, a znovu se už neodešle.",

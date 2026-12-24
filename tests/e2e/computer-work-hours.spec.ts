@@ -141,7 +141,7 @@ test("this computer's hours, set on its Devices row, hold new work the app place
   )?.id as string;
   const detail = () =>
     page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id) as Promise<TaskDetail>;
-  const waits = placementHoursWait(HERE.This, hours.opens).words;
+  const waits = placementHoursWait(null, hours.opens).words;
   await expect.poll(async () => (await detail()).runsOn?.reason, { timeout: 60_000 }).toBe(waits);
   expect(await detail()).toMatchObject({ status: "open", startedAt: null });
 

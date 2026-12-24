@@ -15,9 +15,10 @@ type DeviceSwitchHandlers = {
 };
 
 /**
- * This computer's own row and the switches on each computer's row in Settings, Devices
- * (docs/devices.md, "What a computer can do"; docs/load-scheduler.md). A switch turned
- * from another computer's window names that window in its Activity line.
+ * This computer's own row, and the switches and work hours on each computer's row in
+ * Settings, Devices (docs/devices.md, "What a computer can do" and "Work hours";
+ * docs/heavy-runs.md, "When the scheduler is off"). A switch turned from another
+ * computer's window names that window in its Activity line.
  */
 export function deviceSwitchHandlers(services: CoreServices): DeviceSwitchHandlers {
   return {
