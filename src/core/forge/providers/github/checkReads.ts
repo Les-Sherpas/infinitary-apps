@@ -92,9 +92,9 @@ const REPLACED_BY_NEWER_RUN = "Canceling since a higher priority waiting request
 
 /**
  * How long after a cancel GitHub's own word that a newer run replaced the check
- * keeps it pending while no newer run is listed. GitHub listed the newer run of a
- * held batch only minutes after it replaced the older (INF-17475). The bound is
- * needed because the newer run can belong to another version or event, which never
+ * keeps it pending while no newer run is listed. A held batch
+ * read a replaced check as cancelled for about two and a half minutes (INF-17475).
+ * The bound is needed because the newer run can belong to another version or event, which never
  * decides this check: past it the check counts as cancelled.
  */
 export const REPLACED_RUN_WAIT_MS = 10 * 60_000;
@@ -691,9 +691,9 @@ export class GitHubChecks {
   /**
    * Whether a cancelled check still waits for a newer run GitHub has not
    * listed: GitHub annotates each check its concurrency group cancelled for a
-   * newer request, and lists that newer run only later (INF-17475). A person's
-   * cancel and a time limit carry other words. GitHub annotates no job it
-   * cancelled before placing it, such as an unexpanded matrix, so that one
+   * newer request, even before a reading lists that run (INF-17475). A person's
+   * cancel and a time limit carry other words. GitHub annotates no job still
+   * waiting for the jobs it needs, such as an unexpanded matrix, so that one
    * takes the word of the run's other cancelled checks. A run that did not end
    * cancelled was not replaced: a group of its own jobs cancelled one of them.
    */
