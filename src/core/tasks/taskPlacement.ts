@@ -12,8 +12,7 @@ import {
   type MoveCancel,
   type PlacementSnapshot,
   type PlacementWait,
-  placementReason,
-  placementReasonSaid,
+  placementReasonNote,
   placementSnapshotSchema,
   UNCOMPARED_WAIT,
 } from "@shared/placement";
@@ -696,17 +695,14 @@ export class TaskPlacement {
           : {}),
         updatedAt: this.writer.now(),
       });
-      const reasonSaid = placementReasonSaid(snapshot);
+      const reason = placementReasonNote(snapshot);
       this.writer.addEvent({
         taskId: id,
         at: this.writer.now(),
         actor: "host",
         kind: "note",
-        text: placementReason(snapshot),
-        // Activity says a reason with a fact as that fact (`feedLine`), since
-        // "Noted: {text}" would hold it two levels deep, past what a fact
-        // fills (docs/i18n.md, "Saved facts").
-        data: { news: true, ...(reasonSaid ? { said: reasonSaid, feedLine: true } : {}) },
+        text: reason.text,
+        data: { news: true, ...reason.data },
         feed: true,
       });
       return placement;

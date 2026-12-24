@@ -1,5 +1,7 @@
 {
   "placeAs": "jako {user}",
+  "placeChose": "Režim „Automaticky“ vybral {computer}: může spustit tento projekt a měl volnou kapacitu ke spuštění.",
+  "placeChoseBeside": "Režim „Automaticky“ vybral {computer}: může spustit tento projekt a měl volnou kapacitu ke spuštění. Úkol tak zůstal u svého výchozího úkolu {task}, aniž by se změnila preference modelu.",
   "placeDirectedAwayWait": "Čeká, až se počítač {computer} vrátí, jak říká vaše trvalá zásada: „{direction}“. Rozpracovaná práce zůstává tam, kde začala.",
   "placeDirectedChose": "Režim „Automaticky“ vybral {computer} podle vaší trvalé zásady „{direction}“.",
   "placeDirectedHoldWait": "Čeká, až vaše trvalá zásada dovolí, aby ho převzal počítač {computer}: „{direction}“. Rozpracovaná práce zůstává tam, kde začala.",
@@ -23,6 +25,8 @@
   "placeOnOther": "na druhém počítači",
   "placeOther": "Druhý počítač",
   "placePickedAwayWait": "Čeká, až se počítač {computer} vrátí: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.",
+  "placePickedChose": "Režim „Automaticky“ vybral {computer}: vybral ho model pro rozhodování podle vašich trvalých zásad.",
+  "placePickedChoseBy": "Režim „Automaticky“ vybral {computer}: vybral ho model pro rozhodování podle vašich trvalých zásad (odpověděl {model}).",
   "placePickedRoomWait": "Čeká na volnou kapacitu na počítači {computer}: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.",
   "placePickedRoomWaitHere": "Čeká na volnou kapacitu na tomto počítači: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.",
   "placePremiumModelWait": "Čeká: model {model}, určený pro tento úkol, je teď na úrovni „Na vyžádání“ a o model na vyžádání nebylo požádáno. Rozpracovaná práce zůstává tam, kde začala.",

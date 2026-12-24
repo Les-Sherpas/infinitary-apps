@@ -1,5 +1,7 @@
 {
   "placeAs": "{user}(으)로",
+  "placeChose": "자동이 {computer}을(를) 골랐어요. 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요.",
+  "placeChoseBeside": "자동이 {computer}을(를) 골랐어요. 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요. 모델 선호도는 바꾸지 않고 이 작업을 기반 작업 {task} 곁에 두었어요.",
   "placeDirectedAwayWait": "지침에 따라 {computer}이(가) 돌아오기를 기다리는 중이에요: “{direction}”. 기존 작업은 시작한 곳에 그대로 있어요.",
   "placeDirectedChose": "자동이 지침 “{direction}”에 따라 {computer}을(를) 골랐어요.",
   "placeDirectedHoldWait": "지침이 {computer}에서 작업을 맡도록 허락할 때까지 기다리는 중이에요: “{direction}”. 기존 작업은 시작한 곳에 그대로 있어요.",
@@ -23,6 +25,8 @@
   "placeOnOther": "다른 컴퓨터에서",
   "placeOther": "다른 컴퓨터",
   "placePickedAwayWait": "{computer}에 다시 연결되기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.",
+  "placePickedChose": "자동이 {computer}을(를) 골랐어요. 결정 모델이 지침을 읽고 골랐어요.",
+  "placePickedChoseBy": "자동이 {computer}을(를) 골랐어요. 결정 모델이 지침을 읽고 골랐어요({model} 답변).",
   "placePickedRoomWait": "{computer}에 여유가 생기기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.",
   "placePickedRoomWaitHere": "이 컴퓨터에 여유가 생기기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.",
   "placePremiumModelWait": "대기 중: 이 작업에 지정된 모델 {model}이(가) 지금 온디맨드에 있지만, 온디맨드 모델은 요청되지 않았어요. 기존 작업은 시작한 곳에 그대로 있어요.",

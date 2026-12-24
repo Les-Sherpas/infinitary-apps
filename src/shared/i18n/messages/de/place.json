@@ -1,5 +1,7 @@
 {
   "placeAs": "als {user}",
+  "placeChose": "Automatisch hat die Aufgabe {computer} zugewiesen: Dort läuft dieses Projekt, und es gab Platz zum Starten.",
+  "placeChoseBeside": "Automatisch hat die Aufgabe {computer} zugewiesen: Dort läuft dieses Projekt, und es gab Platz zum Starten. So blieb die Aufgabe bei ihrer Grundlage {task}, ohne die Modellpräferenz zu ändern.",
   "placeDirectedAwayWait": "Wartet, bis {computer} zurück ist, wie deine dauerhafte Vorgabe sagt: „{direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.",
   "placeDirectedChose": "Automatisch hat die Aufgabe {computer} zugewiesen, nach deiner dauerhaften Vorgabe „{direction}“.",
   "placeDirectedHoldWait": "Wartet, bis deine dauerhafte Vorgabe {computer} die Aufgabe erlaubt: „{direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.",
@@ -23,6 +25,8 @@
   "placeOnOther": "auf dem anderen Computer",
   "placeOther": "Der andere Computer",
   "placePickedAwayWait": "Wartet, bis {computer} wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.",
+  "placePickedChose": "Automatisch hat die Aufgabe {computer} zugewiesen: Das Entscheidungsmodell hat sich nach deinen dauerhaften Vorgaben dafür entschieden.",
+  "placePickedChoseBy": "Automatisch hat die Aufgabe {computer} zugewiesen: Das Entscheidungsmodell hat sich nach deinen dauerhaften Vorgaben dafür entschieden (beantwortet von {model}).",
   "placePickedRoomWait": "Wartet auf Platz auf {computer}: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.",
   "placePickedRoomWaitHere": "Wartet auf Platz auf diesem Computer: Das Entscheidungsmodell hat ihn nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.",
   "placePremiumModelWait": "Wartet: {model}, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.",

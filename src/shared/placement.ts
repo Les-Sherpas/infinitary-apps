@@ -280,39 +280,49 @@ export const committedPlacementSchema = z.object({
 });
 export type CommittedPlacement = z.infer<typeof committedPlacementSchema>;
 
+type PlacementReasonOf = Pick<
+  PlacementSnapshot,
+  "computerId" | "computerName" | "basis" | "picked"
+>;
+
 /**
- * The commitment's reason as a saved fact (docs/i18n.md, "Saved facts"),
- * where it has one: a pick that names the standing direction that decided.
+ * The commitment's reason as a saved fact (docs/i18n.md, "Saved facts").
  * The first mate's own computer (`computerId` null) fills its blank as a
  * place (`PLACE_SAID.this`), never by its row's English name, so the line
  * says this computer in the reader's language and another computer's window
- * names it (`placesAs`). A caller that gives no `computerId` gets the name.
+ * names it (`placesAs`).
  */
-export function placementReasonSaid(
-  snapshot: Pick<PlacementSnapshot, "computerName" | "picked"> &
-    Partial<Pick<PlacementSnapshot, "computerId">>,
-): Said | undefined {
-  return snapshot.picked?.direction
-    ? said("placeDirectedChose", {
-        computer: snapshot.computerId === null ? PLACE_SAID.this : snapshot.computerName,
-        direction: snapshot.picked.direction,
-      })
-    : undefined;
+export function placementReasonSaid(snapshot: PlacementReasonOf): Said {
+  const computer = snapshot.computerId === null ? PLACE_SAID.this : snapshot.computerName;
+  if (snapshot.picked?.direction)
+    return said("placeDirectedChose", { computer, direction: snapshot.picked.direction });
+  if (snapshot.picked)
+    return snapshot.picked.source
+      ? said("placePickedChoseBy", { computer, model: snapshot.picked.source })
+      : said("placePickedChose", { computer });
+  return snapshot.basis
+    ? said("placeChoseBeside", { computer, task: snapshot.basis.taskKey })
+    : said("placeChose", { computer });
 }
 
-export function placementReason(
-  snapshot: Pick<PlacementSnapshot, "computerName" | "basis" | "picked"> &
-    Partial<Pick<PlacementSnapshot, "computerId">>,
-): string {
-  const fact = placementReasonSaid(snapshot);
-  if (fact) return englishOf(fact);
-  if (snapshot.picked)
-    return `Automatic chose ${snapshot.computerName}: the decision model picked it, reading your standing directions${snapshot.picked.source ? ` (answered by ${snapshot.picked.source})` : ""}.`;
-  const beside = snapshot.basis
-    ? ` This kept the task beside its basis, ${snapshot.basis.taskKey}, without changing model preference.`
-    : "";
-  return `Automatic chose ${snapshot.computerName}: it can run this project and had room to start.${beside}`;
+export function placementReason(snapshot: PlacementReasonOf): string {
+  return englishOf(placementReasonSaid(snapshot));
 }
+
+/**
+ * The task note that says which computer Automatic chose: its English
+ * beside its fact, which Activity says as that fact (`feedLine`), since
+ * "Noted: {text}" would hold the fact two levels deep, past what a fact
+ * fills (docs/i18n.md, "Saved facts").
+ */
+export function placementReasonNote(snapshot: PlacementReasonOf): {
+  text: string;
+  data: { said: Said; feedLine: true };
+} {
+  const fact = placementReasonSaid(snapshot);
+  return { text: englishOf(fact), data: { said: fact, feedLine: true } };
+}
+
 /**
  * A wait saved as a fact beside its English (docs/i18n.md, "Saved facts").
  * The annotation lets a bundle that never reads a wait made at load leave
