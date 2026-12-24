@@ -301,6 +301,23 @@ describe("local direct unit reach", () => {
     expect(directUnitReach([...seat, ...contracts], contracts, root)).toEqual([]);
   });
 
+  // INF-17300's approved part: one file per entry, with no test losing a case,
+  // so a change to one entry still selects the tests that load its folder.
+  it.each([
+    ["tests/firstmate-ledger/quit-rule.ts", ["tests/firstmate-fixed-context.test.ts"]],
+    [
+      "scripts/live-voice/calls/08-card-moves.ts",
+      ["tests/live-voice-score.test.ts", "tests/live-voice-words.test.ts"],
+    ],
+    [
+      "scripts/live-voice/cards/dark.ts",
+      ["tests/live-voice-score.test.ts", "tests/live-voice-words.test.ts"],
+    ],
+  ])("routes a change to the listed entry %s to the tests that load it", (entry, readers) => {
+    expect(directUnitReach([entry], readers, root)).toEqual(readers);
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
   // INF-6259's weekly audit, the captain's pick "Twelve reach links": twelve
   // changes passed their branch checks and failed the merge batch on a test
   // that reaches the changed file only through a helper or an import chain.
