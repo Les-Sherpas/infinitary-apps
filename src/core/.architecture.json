@@ -255,7 +255,7 @@
     {
       "name": "recordReads",
       "path": "src/core/recordReads",
-      "about": "Task searches and usage sums in a read-only process",
+      "about": "Task searches, crewmates' turns and usage sums in a read-only process",
       "group": "Saved state"
     },
     {
@@ -1331,7 +1331,7 @@
     {
       "from": "recordReads",
       "to": "storage",
-      "why": "searches tasks and sums usage"
+      "why": "searches tasks, sums usage and reads crewmates' turns"
     },
     {
       "from": "routing",
@@ -3037,6 +3037,11 @@
       "from": "tasks",
       "to": "terminalStep",
       "why": "checks which computers may run a step"
+    },
+    {
+      "from": "tasks",
+      "to": "recordReads",
+      "why": "searches closed work and reads a task's turns and rows ahead"
     },
     {
       "from": "helper",

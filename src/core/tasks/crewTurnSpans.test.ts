@@ -2,9 +2,10 @@ import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { SessionTurnsReader, turnSpansOf } from "../storage/sessionTurns";
 import type { TaskRecord } from "../storage/taskRecords";
 import { CrewTranscripts } from "./crewTranscript";
-import { CrewTurnSpans, turnSpansOf } from "./crewTurnSpans";
+import { CrewTurnSpans } from "./crewTurnSpans";
 
 // The plan for outside request #457, part time-on-record: the Working lane
 // is the crewmate's turns, read from the sessions the app keeps for its
@@ -187,5 +188,68 @@ describe("a crewmate's turns", () => {
     appendFileSync(path, lines([said(700, "Done.")]));
     expect(turns.of(task)).toEqual([span(0, 120), span(600, 700)]);
     expect(reads).toBe(1);
+  });
+
+  // INF-17246: an agent's by-key task read parsed the crewmate's sessions on
+  // the main thread to work out where the task's time went, up to 797 ms at
+  // once in the captain's own record.
+  it("reads ahead through the record process alone, only what grew, and here when that process fails", async () => {
+    const root = scratchDir("infinitary-crew-turns-ahead-");
+    const dir = join(root, "harbour", "sessions");
+    mkdirSync(dir, { recursive: true });
+    const path = join(dir, "2026-11-02T17-00-00-000Z_pi-harbour.jsonl");
+    const write = (...lines: Record<string, unknown>[]) =>
+      appendFileSync(path, `${lines.map((line) => JSON.stringify(line)).join("\n")}\n`);
+    write(
+      { type: "session", version: 3, id: "pi-harbour", cwd: "/work/harbour" },
+      sent(0, "Chart the harbour's soundings."),
+      said(120, "Charted."),
+    );
+    const transcripts = new CrewTranscripts({ recordDirOf: (id) => join(root, id, "sessions") });
+    const parsedHere: string[] = [];
+    // The record process's own reader, a line or so at a step.
+    const recordProcess = new SessionTurnsReader(100);
+    let asks = 0;
+    let down = false;
+    const turns = new CrewTurnSpans(
+      (task) =>
+        transcripts.sessions(task).map((session) => ({
+          path: session.path,
+          read: () => {
+            parsedHere.push(session.path);
+            return session.read();
+          },
+          readAhead: () => {
+            parsedHere.push(session.path);
+            return session.readAhead();
+          },
+        })),
+      async (at) => {
+        asks += 1;
+        if (down) throw new Error("the record reader stopped");
+        return recordProcess.read(at);
+      },
+    );
+    const task = { id: "harbour" } as TaskRecord;
+    // Two agents read the task at once: the file is read for the first alone.
+    expect(await Promise.all([turns.ahead(task), turns.ahead(task)])).toEqual([
+      [span(0, 120)],
+      [span(0, 120)],
+    ]);
+    const first = asks;
+    expect(first).toBeGreaterThan(1);
+    expect(await turns.ahead(task)).toEqual([span(0, 120)]);
+    expect(asks).toBe(first);
+
+    write(sent(600, "Use the lowest astronomical tide."), said(660, "Switched the datum."));
+    expect(await turns.ahead(task)).toEqual([span(0, 120), span(600, 660)]);
+    expect(asks - first).toBeLessThanOrEqual(first);
+
+    down = true;
+    write(said(700, "Done."));
+    expect(await turns.ahead(task)).toEqual([span(0, 120), span(600, 700)]);
+    // Whatever read them, a read of the same file on this thread finds them kept.
+    expect(turns.of(task)).toEqual([span(0, 120), span(600, 700)]);
+    expect(parsedHere).toEqual([]);
   });
 });

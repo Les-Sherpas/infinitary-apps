@@ -637,10 +637,12 @@ export class TaskCapture {
    * The captain's pictures, in message order, each copy once: each message's,
    * and those a choice on the task's card carried (`choice-attachments.md`).
    */
-  pictures(id: string): AttachmentRef[] {
+  pictures(
+    id: string,
+    events: readonly TaskEvent[] = this.writer.events.listFor(id),
+  ): AttachmentRef[] {
     const seen = new Set<string>();
-    return this.writer.events
-      .listFor(id)
+    return events
       .flatMap((event) => {
         if (event.kind === "card_resolved") {
           const carried = choiceCarriedRecordSchema.safeParse(event.data?.carried);

@@ -16,7 +16,6 @@ import type {
   TaskBrowserHandle,
   TaskBrowserRequest,
 } from "@shared/taskBrowser";
-import type { TaskTime } from "@shared/taskTime";
 import type { CrewmateBrowser } from "../browser/taskBrowsers";
 import type { ComputerCopiesSide } from "../computers/copies";
 import type { TaskFiles } from "../files/taskFiles";
@@ -51,7 +50,6 @@ import type { DeclaredCardInput, SecretUsesElsewhere } from "../session/tools";
 import type { CardStore } from "../storage/cardStore";
 import type { InboxStore } from "../storage/inboxStore";
 import type { ScheduleRecord } from "../storage/scheduleStore";
-import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
 import type { WebReadInput } from "../web/publicPage";
 import type { CommitName } from "../workspace/commitName";
@@ -531,7 +529,9 @@ export type CrewSupervisorOptions = {
   tasks: TaskService;
   taskTimeline?: import("../tasks/taskTimeline").TaskTimeline;
   /** Where a task's time went, as its record's Timeline tab reads it (`startHomeTaskProtocol`). */
-  taskTime?: (record: TaskRecord) => TaskTime;
+  taskTime?: import("../tasks/taskQuery").TaskQueryReach["time"];
+  /** What a by-key task read has read off the main thread before its row (`startHomeTaskProtocol`). */
+  taskAhead?: import("../tasks/taskQuery").TaskQueryReach["ahead"];
   cardStore: CardStore;
   /**
    * Knowledge (docs/knowledge.md): present in every build. Applicable

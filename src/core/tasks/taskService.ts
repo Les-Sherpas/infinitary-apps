@@ -833,11 +833,8 @@ export class TaskService {
   }
 
   /** Every report on the task as its typed entry, oldest first (docs/task-record.md). */
-  reportEntries(id: string): ReportEntry[] {
-    return this.writer.events
-      .listFor(id)
-      .filter((event) => event.kind === "report")
-      .map(reportEntryOf);
+  reportEntries(id: string, events: readonly TaskEvent[] = this.timeline(id)): ReportEntry[] {
+    return events.filter((event) => event.kind === "report").map(reportEntryOf);
   }
 
   /** Current and previous reports, the two entries the report sorter compares. */

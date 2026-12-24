@@ -1,6 +1,6 @@
 import type { CardObservation } from "@shared/cards";
 import type { LoadRun } from "@shared/load";
-import type { TaskTime } from "@shared/taskTime";
+import type { TaskTime, TaskTimeSpan } from "@shared/taskTime";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import { takeOwnTurn } from "../ownTurns";
 import { type AppPaths, crewmateCardPicturesDir } from "../paths";
@@ -19,6 +19,7 @@ import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { startHomeCrewRecords } from "./homeCrewRecords";
 import { TaskProtocol } from "./taskProtocol";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
+import type { TaskReadAhead, TaskTimeRead } from "./taskQuery";
 import type { TaskService } from "./taskService";
 import { TIME_EVENT_KINDS, taskTimeFrom } from "./taskTimeRead";
 
@@ -60,7 +61,7 @@ export function startHomeTaskProtocol({
   crewRecords,
   ledger,
   settings,
-  searchClosed,
+  recordReader,
   modelLabel,
   step,
   currentStep,
@@ -75,8 +76,11 @@ export function startHomeTaskProtocol({
   crewRecords: ReturnType<typeof startHomeCrewRecords>;
   ledger: DecisionStore;
   settings: Pick<SettingsStore, "getRoutingSettings">;
-  /** The window's search of earlier work, in the record process when the host has one. */
-  searchClosed: RecordReader | undefined;
+  /**
+   * The record process, when the host has one: the window's search of earlier
+   * work and an agent's by-key read ahead run in it, off this thread.
+   */
+  recordReader: Pick<RecordReader, "closed" | "warmTask"> | undefined;
   modelLabel: (model: string) => string | undefined;
   step: NonNullable<TaskProtocolOptions["step"]>;
   currentStep?: TaskProtocolOptions["currentStep"];
@@ -87,7 +91,8 @@ export function startHomeTaskProtocol({
 }): {
   taskProtocol: TaskProtocol;
   late: LateTaskFacts;
-  taskTime: (record: TaskRecord) => TaskTime;
+  taskTime: (record: TaskRecord, read?: TaskTimeRead) => TaskTime;
+  taskAhead: (record: TaskRecord) => Promise<TaskReadAhead>;
 } {
   const late: LateTaskFacts = {};
   const { timeline, crewActions, crewTranscripts, crewTurns } = crewRecords;
@@ -98,13 +103,14 @@ export function startHomeTaskProtocol({
     record: TaskRecord,
     events: readonly TaskEvent[] = tasks.eventsOfKinds(record.id, TIME_EVENT_KINDS),
     observations: readonly CardObservation[] = cardStore.observationsForTask(record.id),
+    turns: readonly TaskTimeSpan[] = crewTurns.of(record),
   ) =>
     taskTimeFrom({
       record,
       events,
       children: tasks.graph.children(record.id),
       observations,
-      turns: crewTurns.of(record),
+      turns,
       runs: late.loadRuns?.(record) ?? [],
       runningTurnFrom: late.turnStartedAt?.(record) ?? null,
       now: Date.now(),
@@ -168,7 +174,7 @@ export function startHomeTaskProtocol({
     // The crewmate's solid on the orbit: the slot its newest routing chose.
     tiers: (taskIds) => servedSlots(ledger, taskIds),
     // The window's search of earlier work reads in the record process, off this thread.
-    searchClosed: searchClosed ? (input) => searchClosed.closed(input) : undefined,
+    searchClosed: recordReader ? (input) => recordReader.closed(input) : undefined,
     // The summary's line under the model: the same decision, its typed columns.
     modelReason: (record) =>
       modelReasonOf(record, {
@@ -184,5 +190,17 @@ export function startHomeTaskProtocol({
     broadcastEvent,
     emit,
   });
-  return { taskProtocol, late, taskTime: (record) => timeOf(record) };
+  return {
+    taskProtocol,
+    late,
+    taskTime: (record, read) => timeOf(record, read?.events, undefined, read?.turns),
+    taskAhead: async (record) => {
+      const [turns] = await Promise.all([
+        crewTurns.ahead(record),
+        // The row reads the same rows itself, so a failure costs only its disk waits.
+        recordReader?.warmTask(record.id).catch(() => undefined),
+      ]);
+      return { turns };
+    },
+  };
 }

@@ -8,7 +8,7 @@ import { foldForSearch } from "@shared/searchText";
 import { tagExpressionRefusal } from "@shared/tagExpression";
 import { taskChangeOf } from "@shared/taskFacts";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";
-import type { TaskTime } from "@shared/taskTime";
+import type { TaskTime, TaskTimeSpan } from "@shared/taskTime";
 import { attachmentPath } from "../attachments";
 import { readerTimeline, servedTaskTitle } from "../orchestrator/readerData";
 import type { CardResolution } from "../storage/cardStore";
@@ -116,6 +116,15 @@ export type TaskQueryProject = {
  */
 export type TaskQueryPlace = { computer: string; evidence_folder?: string };
 
+/** What a key read has read off the main thread before it builds its row (`TaskQueryReach.ahead`). */
+export type TaskReadAhead = {
+  /** The crewmate's turns, from its kept sessions. */
+  turns: readonly TaskTimeSpan[];
+};
+
+/** What a key read already holds when it asks where its task's time went. */
+export type TaskTimeRead = { events: readonly TaskEvent[] } & Partial<TaskReadAhead>;
+
 /** What the core's composition supplies beyond the record; each absent says nothing. */
 export type TaskQueryReach = {
   select?: (input: TaskSelectionInput) => Promise<TaskSelection>;
@@ -132,12 +141,18 @@ export type TaskQueryReach = {
   /** The words of a task's newest card, served as its body is (`servedNewestWords`). */
   cardWords?: (taskId: string) => string | undefined;
   /** Where a task's time went, as its record's Timeline tab reads it (`taskTimeFrom`). */
-  time?: (record: TaskRecord) => TaskTime;
+  time?: (record: TaskRecord, read?: TaskTimeRead) => TaskTime;
+  /**
+   * Reads off the main thread what a key read awaits before it builds its
+   * row: a long session parsed inside the row, or rows it waits for the disk
+   * for, would hold that thread for as long as they take.
+   */
+  ahead?: (record: TaskRecord) => Promise<TaskReadAhead>;
   /**
    * Runs each synchronous part of the read on the main thread as a step of
-   * the freeze recorder: the start, and a list's rows built once the
-   * record's thread answers its page, a review window's one row a step
-   * (docs/freeze-recorder.md, "Work outside the pass").
+   * the freeze recorder: the start, and the rows built once the record's
+   * thread answers a list's page or reads a task ahead, a review window's
+   * one row a step (docs/freeze-recorder.md, "Work outside the pass").
    */
   step?: <T>(run: () => T) => T;
   /** A review window's token use from the usage ledger (`windowUsage.ts`). */
@@ -572,6 +587,13 @@ async function selectAndQuery(
   ...args: Parameters<typeof queryTasks>
 ): Promise<ReturnType<typeof queryTasks>> {
   const [tasks, input, , , , reach] = args;
+  const one = input.key?.trim() && !input.projects ? tasks.resolve(input.key) : undefined;
+  if (one && reach?.ahead) {
+    const ahead = await reach.ahead(one);
+    const build = () =>
+      queryTasks(tasks, input, args[2], args[3], args[4], reach, undefined, ahead);
+    return reach.step ? reach.step(build) : build();
+  }
   if (!reach?.select || input.key || input.ids || input.projects) return queryTasks(...args);
   const asked = listSelection(tasks, input);
   if (!asked) return { rows: [], total: 0 };
@@ -593,6 +615,8 @@ export function queryTasks(
   resolution: (taskId: string) => CardResolution | undefined = () => undefined,
   reach: TaskQueryReach = {},
   selection?: TaskSelection,
+  /** What was read of the key's task before this (`TaskQueryReach.ahead`). */
+  ahead?: TaskReadAhead,
 ): TaskQueryResult {
   if (input.projects) return { rows: [], total: 0, projects: projectRows(tasks, reach) };
   if (input.ids) {
@@ -669,10 +693,13 @@ export function queryTasks(
         // compact index and never carries bodies in bulk.
         .map((record) => {
           const resolved = one ? resolution(record.id) : undefined;
+          // A long history takes tens of milliseconds to decode, so the
+          // whole row reads it once.
+          const events = one ? tasks.timeline(record.id) : [];
           const row = windowRow(
             tasks,
             record,
-            toRow(tasks, record, projectKeys, repoName, one ? cardBody : undefined),
+            toRow(tasks, record, projectKeys, repoName, one ? { cardBody, events } : undefined),
             input,
           );
           return {
@@ -686,7 +713,7 @@ export function queryTasks(
                     ? { response_requests: reach.pendingResponses(record.id) }
                     : {}),
                   ...cardWordsOf(row.card, reach.cardWords?.(record.id)),
-                  ...(reach.time ? { time: reach.time(record) } : {}),
+                  ...(reach.time ? { time: reach.time(record, { events, ...ahead }) } : {}),
                   sessions: tasks.archive.sessions(record.id, reach.sessionFolderOf?.(record)),
                   ...(record.shape?.escalate_from
                     ? {
@@ -800,11 +827,15 @@ function toRow(
   record: TaskRecord,
   projectKeys: Map<string, string>,
   repoName: (repoId: string) => string | undefined,
-  cardBody?: (taskId: string) => string | undefined,
+  /** On a by-key read, the newest card's reader and the task's events. */
+  whole?: {
+    cardBody: (taskId: string) => string | undefined;
+    events: readonly TaskEvent[];
+  },
 ): TaskQueryRow {
+  const { cardBody, events: history = [] } = whole ?? {};
   const mergeCommit = isMergedOrLanded(record) ? currentReceipt(record)?.sha : undefined;
-  const history = cardBody ? tasks.timeline(record.id) : [];
-  const reports = cardBody ? tasks.reportEntries(record.id).map(reportRead) : [];
+  const reports = cardBody ? tasks.reportEntries(record.id, history).map(reportRead) : [];
   const result = cardBody ? tasks.latestResult(record.id) : undefined;
   const briefed = history.filter((event) => event.kind === "briefed").at(-1);
   const brief = briefed ? tasks.servedBrief(briefed) : undefined;
@@ -860,7 +891,7 @@ function toRow(
         : undefined);
   const hold = servedHoldWords(record);
   const policies = tasks.policiesOf(record);
-  const pictures = cardBody ? picturesOf(tasks, record.id) : [];
+  const pictures = cardBody ? picturesOf(tasks, record.id, history) : [];
   const builtOnBy = cardBody ? builtOnRows(tasks, record.id) : [];
   const allowed = cardBody ? alreadyAllowed(tasks, record).allowances : [];
   const tags = tasks.tagsOf(record.id).map((tag) => tag.name);
@@ -991,8 +1022,12 @@ function projectRows(tasks: TaskService, reach: TaskQueryReach): TaskQueryProjec
 }
 
 /** The task's pictures by name and copy; a saved reference that points nowhere is left out. */
-function picturesOf(tasks: TaskService, taskId: string): { name: string; path: string }[] {
-  return tasks.capture.pictures(taskId).flatMap((ref) => {
+function picturesOf(
+  tasks: TaskService,
+  taskId: string,
+  events: readonly TaskEvent[],
+): { name: string; path: string }[] {
+  return tasks.capture.pictures(taskId, events).flatMap((ref) => {
     try {
       return [{ name: ref.name, path: attachmentPath(ref) }];
     } catch {

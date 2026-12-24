@@ -1152,6 +1152,7 @@ export class CrewToolHooks {
       ...(this.core.options.windowUsage ? { windowUsage: this.core.options.windowUsage } : {}),
       timeline: this.core.options.taskTimeline,
       time: this.core.options.taskTime,
+      ahead: this.core.options.taskAhead,
       pendingResponses: (taskId) => this.core.options.inbox.pendingResponses(taskId),
       cardWords: (taskId) => servedNewestWords(this.core.cards, taskId),
       projectFolder: (repoId) => this.core.options.repos.get(repoId)?.path,

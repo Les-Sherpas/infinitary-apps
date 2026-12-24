@@ -1,3 +1,4 @@
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CostLimit } from "@shared/costLimit";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -575,6 +576,60 @@ describe("finding A: the actual background record reader", () => {
       // Three points dropped over $60 since the first reading.
       expect(Object.values(settings.getAllowancePrices())).toEqual([3 / 60]);
     } finally {
+      await reader.dispose();
+      db.close();
+    }
+  });
+
+  // INF-17246: an agent's by-key task read parsed the crewmate's sessions on
+  // the core's thread; on the captain's record those run to hundreds of MB.
+  it("answers a long session's turns in the record process, a step at a time, while the parent's event loop continues", async () => {
+    const dir = scratchDir("infinitary-record-turns-");
+    const db = openDatabase(dir);
+    const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+    let progress: ReturnType<typeof setImmediate> | undefined;
+    try {
+      const path = join(dir, "harbour.jsonl");
+      const line = (seconds: number, role: string, text: string) =>
+        `${JSON.stringify({
+          type: "message",
+          timestamp: new Date(AT + seconds * 1000).toISOString(),
+          message: { role, content: [{ type: "text", text }] },
+        })}\n`;
+      // Longer than one step (`SESSION_STEP_BYTES`, 16 MB): 20 answers of 1 MB, a minute apart.
+      const survey = "East quay 4.2 m, bar 2.9 m. ".repeat(38_000);
+      writeFileSync(
+        path,
+        [
+          `${JSON.stringify({ type: "session", version: 3, id: "pi-harbour", cwd: "/work/harbour" })}\n`,
+          line(0, "user", "Chart the harbour's soundings."),
+          ...Array.from({ length: 20 }, (_, index) => line(60 * (index + 1), "toolResult", survey)),
+          line(1_800, "user", "Use the lowest astronomical tide."),
+          line(1_860, "assistant", "Switched the datum."),
+        ].join(""),
+      );
+      let parentTurns = 0;
+      const tick = () => {
+        parentTurns++;
+        progress = setImmediate(tick);
+      };
+      progress = setImmediate(tick);
+      expect(await reader.sessionTurns(path)).toEqual({ more: true });
+      expect(await reader.sessionTurns(path)).toMatchObject({
+        more: false,
+        turns: [
+          { from: AT, to: AT + 1_200_000 },
+          { from: AT + 1_800_000, to: AT + 1_860_000 },
+        ],
+      });
+      expect(parentTurns).toBeGreaterThan(0);
+      expect(await reader.sessionTurns(join(dir, "gone.jsonl"))).toEqual({
+        more: false,
+        file: null,
+        turns: [],
+      });
+    } finally {
+      clearImmediate(progress);
       await reader.dispose();
       db.close();
     }

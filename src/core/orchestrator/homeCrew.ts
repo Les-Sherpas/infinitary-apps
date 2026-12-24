@@ -5,7 +5,6 @@ import { saidLine } from "@shared/i18n/said";
 import { catalogEntry } from "@shared/providers";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { isFolderRepair } from "@shared/routingPolicy";
-import type { TaskTime } from "@shared/taskTime";
 import { claudeRunOutTarget } from "../accounts/claudeAccountCardsHost";
 import type { CredentialHealthService } from "../accounts/credentialHealthService";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
@@ -65,10 +64,10 @@ import type { DecisionStore } from "../storage/decisionStore";
 import type { HomeUsage } from "../storage/homeUsage";
 import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
-import type { TaskRecord } from "../storage/taskRecords";
 import type { UsageStore } from "../storage/usageStore";
 import { TRANSCRIPT_EVENT_KINDS } from "../tasks/crewTranscript";
 import type { startHomeCrewRecords } from "../tasks/homeCrewRecords";
+import type { startHomeTaskProtocol } from "../tasks/homeTaskProtocol";
 import type { LeftoverPrograms } from "../tasks/leftoverPrograms";
 import type { TaskService } from "../tasks/taskService";
 import { taskStopsCommand } from "../tasks/taskStops";
@@ -123,6 +122,7 @@ export function startHomeCrew({
   repos,
   crewRecords,
   taskTime,
+  taskAhead,
   cardStore,
   knowledge,
   inbox,
@@ -202,7 +202,8 @@ export function startHomeCrew({
   workspace: WorkspaceService;
   repos: RepoRegistry;
   crewRecords: Pick<ReturnType<typeof startHomeCrewRecords>, "timeline" | "crewTranscripts">;
-  taskTime: (record: TaskRecord) => TaskTime;
+  taskTime: ReturnType<typeof startHomeTaskProtocol>["taskTime"];
+  taskAhead: ReturnType<typeof startHomeTaskProtocol>["taskAhead"];
   cardStore: CardStore;
   knowledge: KnowledgeService;
   agentSql: AgentSql;
@@ -414,6 +415,7 @@ export function startHomeCrew({
     tasks,
     taskTimeline: crewRecords.timeline,
     taskTime,
+    taskAhead,
     cardStore,
     knowledge,
     agentSql,
