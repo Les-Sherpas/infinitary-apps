@@ -784,8 +784,9 @@ export class PersonalExtensions {
    * list while off. A change mid-reconcile queues one more pass.
    */
   refresh(): Promise<void> {
+    if (this.disposed) return Promise.resolve();
     if (!this.enabled) {
-      if (!this.disposed) this.options.emit("inf:plugins:personal", this.lastSnapshot);
+      this.options.emit("inf:plugins:personal", this.lastSnapshot);
       return Promise.resolve();
     }
     if (this.refreshing) {
@@ -947,15 +948,18 @@ export class PersonalExtensions {
     await this.refresh();
   }
 
-  dispose(): void {
+  /** Resolves once a rebuild already running has ended, so it writes nothing after the stop. */
+  async dispose(): Promise<void> {
     this.disposed = true;
     this.generation += 1;
     this.stopWatching();
     this.events?.dispose();
     for (const off of this.unsubscribe) off();
-    for (const entry of [...this.loaded.values(), ...this.drafts.values()]) entry.server?.dispose();
+    // Also ends one still loading, whose code may never load and would hold the rebuild.
+    this.options.runtimes?.disposeAll();
     this.loaded.clear();
     this.drafts.clear();
+    await Promise.allSettled([this.refreshing]);
   }
 
   private unloadAll(): void {
@@ -1375,7 +1379,8 @@ export class PersonalExtensions {
           kind: "server",
           cacheRoot: this.options.cacheRoot,
         });
-        if (compiled.hash !== next.serverHash || !next.server) {
+        const wanted = generation === this.generation;
+        if (wanted && (compiled.hash !== next.serverHash || !next.server)) {
           next.server?.dispose();
           next.server = null;
           next.serverHash = compiled.hash;
