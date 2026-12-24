@@ -142,8 +142,9 @@ describe("a held batch whose version passes on a rerun", () => {
     expect(home.heard.held).toHaveLength(1);
   });
 
-  // A rule that itself needs the fix, such as a review that asks for it, never lets that version
-  // merge: trying the batch again is then the only way the fix gets in.
+  // Intent: `BATCH_DECLARATION_WORDS.fixNext` names this way in for a rule that itself needs the
+  // fix, such as a review that asks for it: the repair gets the fix in without waiting for
+  // something else, such as a failed check or a moved default branch, to combine the batch.
   it("combines a passed version a branch rule holds with its approved fix once the batch is tried again", async () => {
     const home = await heldBatch();
     const held = home.open();
