@@ -43,13 +43,15 @@ import XCTest
         }
     }
 
-    /// The shipped summary, for a joined computer that has not answered, so it draws the board row it was given.
+    /// The shipped summary of a task whose record was read, since its Progress row waits for that, for a joined computer
+    /// that has not answered, so it draws the record it was given.
     func testTheSummarysOwnRowsKeepTheirLabelsWholeAtTheLargestStandardSize() throws {
         let now = Date().timeIntervalSince1970 * 1000
         let row: [String: Any] = [
             "id": "t-1887", "key": "INF-1887", "projectId": "p-inf", "parentId": NSNull(), "kind": "work",
             "title": "Show the crewmate's checks on the phone", "status": "active", "activity": "running",
             "workPosture": ["state": "active", "reason": "turn"], "createdAt": now - 4 * 3_600_000, "blockedBy": [],
+            "activityLog": [["id": 1, "at": now - 120_000, "kind": "progress", "text": "Reading the phone's task row."]],
             "plan": ["at": now - 60_000, "items": [["label": "Port the facts", "short": "Port", "state": "done"],
                                                     ["label": "Draw the sheet", "short": "Draw", "state": "current"]]],
         ]
