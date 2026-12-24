@@ -337,7 +337,14 @@ export function DiscordRowDetail({
         <fieldset
           disabled={busy}
           data-integration-discord-team={integration.id}
-          style={{ margin: 0, padding: 0, border: "none", display: "grid", gap: "var(--space-1)" }}
+          style={{
+            margin: 0,
+            marginBlockStart: "var(--space-3)",
+            padding: 0,
+            border: "none",
+            display: "grid",
+            gap: "var(--space-1)",
+          }}
         >
           <legend style={{ padding: 0, paddingBottom: "var(--space-1)", fontWeight: 500 }}>
             {m.integrationsDiscordTeamWho()}
