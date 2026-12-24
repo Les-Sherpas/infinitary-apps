@@ -639,7 +639,9 @@ export function closingApprovalOn(
 export function endedAuthorization(
   standing: MergeAuthorization,
   end: Pick<MergeAuthorization, "status" | "endedAt"> &
-    Partial<Pick<MergeAuthorization, "reason" | "generation" | "holds" | "receipt">>,
+    Partial<
+      Pick<MergeAuthorization, "reason" | "generation" | "holds" | "newerVersion" | "receipt">
+    >,
 ): MergeAuthorization {
   return {
     ...standing,

@@ -6,6 +6,7 @@ import { cardPictureFiles } from "@shared/cardPictures";
 import {
   type Card,
   type CardMutation,
+  isStoryNote,
   MERGE_NOT_NOW_ID,
   type MergeEffect,
   mergeEffectOf,
@@ -345,8 +346,10 @@ export class CrewmateCards {
       return stop("card", caught instanceof Error ? caught.message : String(caught), "crewmate");
     }
     // The task's open merge card is revised whatever id the call gives
-    // (INF-4031), so an older card never stands beside a newer one.
-    const open = this.openMergeCard(task.id);
+    // (INF-4031), so an older card never stands beside a newer one. The note
+    // the app made of that card, held for its merge, is that card too: left
+    // held, it would show beside the newer one (INF-17450).
+    const open = this.openMergeCard(task.id) ?? this.heldNote(task.id);
     const openId = open?.id.slice(crewmateCardId(task.id, "").length);
     if (openId && openId !== stableId) {
       did.push(
@@ -458,6 +461,20 @@ export class CrewmateCards {
       if (mergesOwn(mergeActionsOf(card))) return card;
     }
     return undefined;
+  }
+
+  /**
+   * The story note of the task's own change that still waits off the stack
+   * for the merge a standing direction approved, whether or not a newer
+   * version ended that approval.
+   */
+  private heldNote(taskId: string): Card | undefined {
+    const approval = this.options.tasks.get(taskId)?.delivery?.mergeAuthorization;
+    if (approval?.issuer !== "direction" || approval.review) return undefined;
+    const card = this.host.cards.get(approval.card.id);
+    if (!card || !isStoryNote(card) || !card.id.startsWith(crewmateCardId(taskId, "")))
+      return undefined;
+    return this.host.cards.place(card.id)?.place === "waiting" ? card : undefined;
   }
 
   /**

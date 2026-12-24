@@ -20,6 +20,7 @@ import {
   fakeCrewTimersEachTest,
   intentOf,
   METER_RISK,
+  reboot,
   type SetupExtras,
   setup,
   tick,
@@ -31,6 +32,7 @@ import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
 import type { EventScreenModels } from "../decisions/eventScreen";
+import type { MergeDirection } from "../decisions/mergeQuestion";
 import {
   BATCH_CHECK,
   presentationCardBody,
@@ -40,6 +42,7 @@ import {
 import { DecisionStore } from "../storage/decisionStore";
 import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
+import { CrewFacts } from "./crewFacts";
 import { coveredNextStep, mergeHold } from "./mergeAuthorization";
 import type { MergeCardWalk } from "./mergeCardSteps";
 import { heldLine } from "./settleCardFacts";
@@ -57,7 +60,7 @@ const PUSHED = "732a709e5b1c48d2a9f03e6c7d1b84a2f5e90c13";
 async function ready(
   checks: "green" | "pending" | "red" = "green",
   onGitHub = false,
-  extras: Pick<SetupExtras, "mergeDecision" | "copiesOf"> = {},
+  extras: Pick<SetupExtras, "mergeDecision" | "copiesOf" | "mergePullRequest"> = {},
 ) {
   const crewmate = fakeCrewmate();
   let story: ChangePresentation | undefined;
@@ -1189,8 +1192,12 @@ describe("a merge the app took under a direction when the directions change", ()
     heard: { from: "turn" as const },
     scope: "meter",
   };
-  const offerUnderDirection = async (later: string[], sentThenPushed = false) => {
-    const directions = [tests];
+  const offerUnderDirection = async (
+    later: string[],
+    sentThenPushed = false,
+    more: { use?: () => boolean; mergePullRequest?: SetupExtras["mergePullRequest"] } = {},
+  ) => {
+    const directions: MergeDirection[] = [tests];
     const answers = ["merge:d:d-meter-tests", ...later];
     const decide = vi.fn<EventScreenModels["decide"]>(async (_caller, _state, questions) => {
       const readings = readingsNone(questions);
@@ -1205,13 +1212,15 @@ describe("a merge the app took under a direction when the directions change", ()
         },
       };
     });
+    const mergeDecision: NonNullable<SetupExtras["mergeDecision"]> = (db) => ({
+      models: { allowsUse: more.use ?? (() => true), switchMark: () => 0, decide },
+      ledger: new DecisionStore(db),
+      words: () => "Share the meter fix",
+      directions: () => directions,
+    });
     const at = await ready("green", true, {
-      mergeDecision: (db) => ({
-        models: { allowsUse: () => true, switchMark: () => 0, decide },
-        ledger: new DecisionStore(db),
-        words: () => "Share the meter fix",
-        directions: () => directions,
-      }),
+      ...(more.mergePullRequest ? { mergePullRequest: more.mergePullRequest } : {}),
+      mergeDecision,
       copiesOf: () =>
         ({
           fileStats: async () => [
@@ -1243,7 +1252,7 @@ describe("a merge the app took under a direction when the directions change", ()
         .timeline(at.taskId)
         .filter((event) => event.data?.mergeDecision !== undefined)
         .map((event) => event.text);
-    return { at, directions, decide, approval, activity, answer };
+    return { at, directions, decide, mergeDecision, approval, activity, answer };
   };
 
   it("offers the pushed version to the captain without asking a covering merge direction", async () => {
@@ -1293,6 +1302,231 @@ describe("a merge the app took under a direction when the directions change", ()
       status: "invalidated",
       reason:
         "direction d:d-meter-sweep was added, and read again at this version, the decision model could not tell whether a direction covers this merge",
+    });
+  });
+
+  // INF-17450: a new version ended the kept approval, and the crewmate's next
+  // report put the note on the stack minutes before the direction approved that
+  // version, so the captain closed a note whose merge was still to come.
+  describe("its story note while a newer version waits for the direction's approval (INF-17450)", () => {
+    const FOR_MERGE = { place: "waiting", wait: { for: "merge" } };
+    /** The approved change's note, held for its merge, and the turn that pushes a newer version. */
+    const approvedThenPushed = async (later: string[], use?: () => boolean) => {
+      let green = false;
+      const mergePullRequest = vi.fn<NonNullable<SetupExtras["mergePullRequest"]>>(
+        async (_taskId, _guard, boundary) => {
+          const head = at.tasks.get(at.taskId)?.delivery?.headSha ?? "";
+          if (!green)
+            return {
+              ok: false,
+              text: "Cannot merge yet - a check is still running.",
+              notGreen: true,
+              stop: "checks",
+            };
+          const withdrawn = boundary?.beforeDispatch(head);
+          return withdrawn
+            ? { ok: false, text: `Cannot merge: ${withdrawn}` }
+            : { ok: true, text: "Merged #7 on GitHub.", receipt: { head } };
+        },
+      );
+      const offered = await offerUnderDirection(later, false, {
+        mergePullRequest,
+        ...(use ? { use } : {}),
+      });
+      const { at, approval } = offered;
+      const noteId = approval()?.card.id ?? "";
+      const place = () => at.supervisor.cards.place(noteId);
+      const run = async () => {
+        await at.supervisor.settling.kept.runMergeAuthorization(at.taskId);
+        await tick();
+      };
+      await endTurn(at.crewmate, at.taskId);
+      expect(place()).toEqual(FOR_MERGE);
+      return {
+        ...offered,
+        noteId,
+        place,
+        run,
+        push: () => {
+          at.setChecks("pending");
+          seedDelivery(at.tasks, at.taskId, { headSha: PUSHED, prNumber: 7, ci: "pending" });
+        },
+        /** One more turn of the crewmate, which ends in a report as its close-out. */
+        turn: async (during?: () => Promise<unknown>) => {
+          await at.supervisor.steer.steerCrewmate(at.taskId, "Go on with the meter fix.");
+          await tick();
+          const answer = await during?.();
+          await at.specs[0]?.onReport?.("The meter fix waits for its checks.");
+          await endTurn(at.crewmate, at.taskId);
+          return answer;
+        },
+        /** The crewmate's merge card for the pushed version, once its checks pass. */
+        offerPushed: async (id = "merge-meter") => {
+          at.setChecks("green");
+          at.publish(2, PUSHED);
+          seedDelivery(at.tasks, at.taskId, { ci: "green" });
+          const answer = await at.call(
+            { id },
+            {
+              did: ["Published the story on #7 and read it back."],
+              ready: { revision: 2, title: "The meter reads true", head: PUSHED },
+            },
+          );
+          await tick();
+          return answer;
+        },
+        mergeNow: async () => {
+          green = true;
+          await run();
+        },
+        /** Each time the captain's stack first showed one of the change's cards. */
+        raised: () =>
+          at.tasks
+            .timeline(at.taskId)
+            .filter((event) => event.kind === "card_raised")
+            .map((event) => event.ref),
+      };
+    };
+
+    it("stays off the stack through the crewmate's turns until the merge, and shows once", async () => {
+      const h = await approvedThenPushed(["merge:d:d-meter-tests"]);
+      h.push();
+      await h.run();
+      expect(h.approval()).toMatchObject({
+        status: "invalidated",
+        reason: "the direction no longer approves this version",
+      });
+      await h.turn();
+      expect(h.place()).toEqual(FOR_MERGE);
+
+      await h.turn(h.offerPushed);
+      expect(h.approval()).toMatchObject({ status: "standing", approvedHead: PUSHED });
+      expect(h.place()).toEqual(FOR_MERGE);
+      expect(h.raised()).toEqual([]);
+
+      await h.mergeNow();
+      expect(h.at.tasks.get(h.at.taskId)).toMatchObject({ status: "done", closedReason: "merged" });
+      expect(h.place()).toEqual({ place: "on_stack" });
+      expect(h.raised()).toEqual([h.noteId]);
+    });
+
+    it("is revised in place when the crewmate offers the newer version under another id", async () => {
+      const h = await approvedThenPushed(["merge:d:d-meter-tests"]);
+      h.push();
+      await h.run();
+      expect(await h.turn(() => h.offerPushed("merge-meter-2"))).toContain(
+        "Your open merge card is merge-meter, so this revises it instead of putting up merge-meter-2.",
+      );
+      expect(h.place()).toEqual(FOR_MERGE);
+      await h.mergeNow();
+      expect(h.raised()).toEqual([h.noteId]);
+    });
+
+    it("stays off the stack when the app starts again before the newer version is offered", async () => {
+      const h = await approvedThenPushed([]);
+      h.push();
+      await h.run();
+      const { db, paths, workspace, supervisor } = h.at;
+      supervisor.disposeAll();
+      // The project asks before merging here too, as `ready` sets the first launch.
+      const autonomy = vi.spyOn(CrewFacts.prototype, "taskAutonomy").mockReturnValue(false);
+      const restarted = reboot(
+        { db, paths, workspace },
+        vi.fn(async () => fakeCrewmate()),
+        { mergeDecision: h.mergeDecision(db) },
+      );
+      try {
+        await tick();
+        expect(restarted.cards.place(h.noteId)).toEqual(FOR_MERGE);
+      } finally {
+        restarted.disposeAll();
+        autonomy.mockRestore();
+      }
+    });
+
+    /**
+     * Formal verification, bounded: the rule in docs/card-authoring.md, "Work that closed
+     * without the captain's click". While its task is open, the note of a change a standing
+     * direction approved stays off the stack exactly while that approval stands, or, once a
+     * newer version ended it, while that direction is still in force and no merge card for
+     * that version is up; in every other case the note, or the merge card that takes its
+     * place, reaches the captain at the crewmate's next turn end. Each case is one way the
+     * approval ended with one thing that changed before or after that end, or one answer to
+     * the newer version's merge card. The expected place is typed from the rule.
+     */
+    const ends = ["a newer version", "another answer at its version", "a withdrawal"] as const;
+    const changes = [
+      "nothing",
+      "the direction revised in the captain's words",
+      "the direction revised without the captain's words",
+      "the direction retired",
+      "the merge question turned off",
+      "the task set to ask first",
+    ] as const;
+    const unanswered = ends.flatMap((end) =>
+      changes.flatMap((change) =>
+        (change === "nothing" ? (["after"] as const) : (["before", "after"] as const)).map(
+          (when) => ({
+            end,
+            change,
+            when,
+            held:
+              end === "a newer version" &&
+              (change === "nothing" || change === "the direction revised in the captain's words"),
+          }),
+        ),
+      ),
+    );
+
+    it.each(unanswered)("ended by $end, $change $when it - held $held", async (given) => {
+      let use = true;
+      const h = await approvedThenPushed(["unsure"], () => use);
+      const { supervisor, tasks: record, taskId } = h.at;
+      const change = {
+        nothing: () => {},
+        "the direction revised in the captain's words": () => {
+          h.directions[0] = { ...tests, revision: 6 };
+        },
+        "the direction revised without the captain's words": () => {
+          h.directions[0] = { ...tests, revision: 6, heard: undefined };
+        },
+        "the direction retired": () => {
+          h.directions.shift();
+        },
+        "the merge question turned off": () => {
+          use = false;
+        },
+        "the task set to ask first": () => {
+          const before = record.policiesOf(record.get(taskId));
+          record.updateFields(taskId, { policies: { autonomy: false } }, "firstmate");
+          supervisor.policiesChanged(taskId, { autonomy: false }, before);
+        },
+      }[given.change];
+      if (given.when === "before") change();
+      if (given.end === "a newer version") h.push();
+      if (given.end === "another answer at its version") h.directions.push(sweep);
+      if (given.end === "a withdrawal")
+        supervisor.settling.approvals.revokeMergeAuthorization(taskId, "the captain withdrew it");
+      await h.run();
+      expect(["invalidated", "revoked"]).toContain(h.approval()?.status);
+      if (given.when === "after") change();
+      await h.turn();
+      expect(h.place()).toEqual(given.held ? FOR_MERGE : { place: "on_stack" });
+    });
+
+    it.each([
+      { answer: "merge:d:d-meter-tests", held: true },
+      { answer: "ask:d:d-meter-tests", held: false },
+      { answer: "none", held: false },
+      { answer: "unsure", held: false },
+    ])("$answer on the newer version's merge card - held $held", async ({ answer, held }) => {
+      const h = await approvedThenPushed([answer]);
+      h.push();
+      await h.run();
+      await h.turn(h.offerPushed);
+      expect(mergeAsks(h.decide)).toBe(2);
+      expect(h.place()).toEqual(held ? FOR_MERGE : { place: "on_stack" });
+      expect(merges(h.at.supervisor.cards.get(h.noteId))).toHaveLength(held ? 0 : 1);
     });
   });
 });

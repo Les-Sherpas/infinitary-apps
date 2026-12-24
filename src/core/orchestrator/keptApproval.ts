@@ -741,13 +741,14 @@ export class KeptApproval {
    * request is no longer the one he approved; `superseded` by a new merge
    * card or click. The generation advances, so a run already under way
    * stops before it sends anything. Only `options.holds` holds the task's
-   * merge for the captain.
+   * merge for the captain. `options.newerVersion` keeps that a version the
+   * direction has not answered ended it (`MergeAuthorization.newerVersion`).
    */
   endAuthorization(
     taskId: string,
     status: "revoked" | "invalidated" | "superseded",
     why: string,
-    options: { holds?: boolean; feed?: boolean } = {},
+    options: { holds?: boolean; feed?: boolean; newerVersion?: boolean } = {},
   ): boolean {
     const record = this.host.tasks.get(taskId);
     const authorization = standingAuthorization(record?.delivery);
@@ -760,6 +761,7 @@ export class KeptApproval {
       endedAt: this.host.now(),
       generation: authorization.generation + 1,
       ...(options.holds ? { holds: true } : {}),
+      ...(options.newerVersion ? { newerVersion: true as const } : {}),
     });
     this.host.tasks.delivery.recordPermissionRecords(taskId, { mergeAuthorization: ended });
     this.removeQueueMark(taskId, authorization);

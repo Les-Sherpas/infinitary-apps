@@ -368,6 +368,13 @@ export type MergeAuthorization = {
    * a new click does.
    */
   holds?: boolean;
+  /**
+   * A version newer than the one the standing direction answered ended this
+   * approval, so that direction may still approve the change once it is asked
+   * at that version (`MergeDirections.mayApproveAgain`, INF-17450). Absent on
+   * any other end.
+   */
+  newerVersion?: true;
   /** What the newest run stopped on while it stands. */
   waiting?: { on: MergeWait; head?: string; at: number };
   /**

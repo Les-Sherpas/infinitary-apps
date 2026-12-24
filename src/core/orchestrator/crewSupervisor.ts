@@ -244,6 +244,8 @@ export class CrewSupervisor {
     this.storyNotes = new StoryNoteReads({
       options,
       taskAutonomy: (taskId) => this.facts.taskAutonomy(taskId),
+      mayApproveAgain: (record, ended) =>
+        this.mergeDirections?.mayApproveAgain(record, ended) === true,
     });
     // The core and its owners exist before any leaf owner is built: building
     // one may already read a crew fact through them, as the card stack's
