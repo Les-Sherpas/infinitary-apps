@@ -89,13 +89,16 @@ function eachString(value: unknown, map: (text: string) => string): unknown {
  * read, with a read longer than one part followed to its end.
  */
 async function openWork(f: Fixture, input: Record<string, unknown>) {
+  const tool = toolsOf(f.specs).get("open_work");
   let whole = "";
   let next: Record<string, unknown> | undefined = input;
   while (next) {
-    const result = await toolsOf(f.specs).get("open_work")?.execute("read", next);
-    const text = (result?.content[0] as { text?: string } | undefined)?.text ?? "";
-    const body = text.slice(text.indexOf("\n") + 1);
-    const part = body.match(/^part \d+ of \d+(?:; the rest continues: .* with next "([^"]+)")?\n/);
+    const result = await tool?.execute("read", next);
+    const text: string = result?.content[0]?.text ?? "";
+    const body: string = text.slice(text.indexOf("\n") + 1);
+    const part: RegExpMatchArray | null = body.match(
+      /^part \d+ of \d+(?:; the rest continues: .* with next "([^"]+)")?\n/,
+    );
     whole += part ? body.slice(part[0].length) : body;
     next = part?.[1] ? { next: part[1] } : undefined;
   }

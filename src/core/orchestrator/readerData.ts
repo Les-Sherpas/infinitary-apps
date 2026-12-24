@@ -22,8 +22,8 @@ import { cutText } from "@shared/textCut";
 import type { TimelineEntry } from "@shared/timeline";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TimelineRecord } from "../tasks/taskTimeline";
-import { threadLineSummary } from "../tasks/threadLineSummary";
 import type { ReportDeclaration } from "../tasks/taskTurns";
+import { threadLineSummary } from "../tasks/threadLineSummary";
 import { cardEmitter, RUN_CARD_PREFIX } from "./cardIds";
 
 /**
