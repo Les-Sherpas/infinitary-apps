@@ -9,6 +9,7 @@ import { userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { DeviceForgeRows } from "../../src/renderer/src/settings/DeviceForgeRows";
 import { ComputerAccountGroups } from "../../src/renderer/src/settings/DeviceSignIns";
+import { SignInsThere } from "../../src/renderer/src/settings/SignInsThere";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, button, gone, shown } from "./devicesTab";
 
@@ -213,6 +214,89 @@ test("a card's sign-in for another computer lands on its row in that computer's 
     root.unmount();
     mount.remove();
     useShellStore.setState({ pendingDeviceForgeSignIn: null });
+  }
+});
+
+// The bug (INA-8): a move's second GitHub.com account reached the window as the home's own key
+// and opened the GitHub Enterprise key form; a worker signed in as another account started nothing.
+const OCTO = {
+  host: "github.com",
+  key: "github.com",
+  user: "583231",
+  name: "GitHub",
+  login: "octo",
+  state: "ok",
+  commitIdentity: null,
+  identityRevision: "673ad74db54edfc4e6ba9c3a2fbda21889227195f73878f1162e5ef823f1c02a",
+  accountAddress: { name: "octo", email: "583231+octo@users.noreply.github.com" },
+  since: 1798154893862,
+} as const;
+const withOcto: DeviceSignIns = {
+  ...DEVICE,
+  signIns: {
+    ...(DEVICE.signIns as NonNullable<DeviceSignIns["signIns"]>),
+    forges: {
+      signIns: [OCTO],
+      hosts: [{ host: "github.com", name: "GitHub" }],
+      servers: [{ kind: "github", name: "GitHub Enterprise" }],
+    },
+  },
+} as unknown as DeviceSignIns;
+
+async function openPending(account: string, name: string) {
+  const bridge = fakeBridge({
+    "inf:devices:shown": { shown: true },
+    "inf:devices:sign-ins": [withOcto],
+    "inf:forges:sign-in": () => ({ signInId: "forge-sign-in" }),
+  });
+  Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
+  const mount = document.createElement("div");
+  document.body.append(mount);
+  const root = createRoot(mount);
+  root.render(
+    <>
+      <div data-ready-list>
+        <SignInsThere
+          deviceId="work"
+          missing={{ providers: [], forges: [{ host: "github.com", account, name }] }}
+        />
+      </div>
+      <DeviceForgeRows />
+    </>,
+  );
+  await shown('[data-forge-group="work"]');
+  const ready = await shown("[data-ready-list]");
+  await userEvent.click(button(ready, `Sign in to ${name} there`));
+  await expect.poll(() => useShellStore.getState().pendingDeviceForgeSignIn).toBeNull();
+  await afterNextFrame();
+  return {
+    bridge,
+    done: () => {
+      root.unmount();
+      mount.remove();
+    },
+  };
+}
+
+test("a missing second GitHub.com account starts the host's device flow on a worker signed in as the first", async () => {
+  const { bridge, done } = await openPending("7310442", "GitHub (octo-work)");
+  try {
+    await expect
+      .poll(() => bridge.requests("inf:forges:sign-in"))
+      .toEqual([["github.com", "work"]]);
+    expect(document.querySelector("[data-forge-key-form]")).toBeNull();
+  } finally {
+    done();
+  }
+});
+
+test("an account the worker already holds starts no flow", async () => {
+  const { bridge, done } = await openPending("583231", "GitHub (octo)");
+  try {
+    expect(bridge.requests("inf:forges:sign-in")).toEqual([]);
+    expect(document.querySelector("[data-forge-key-form]")).toBeNull();
+  } finally {
+    done();
   }
 });
 

@@ -1,3 +1,4 @@
+import { hostOfSignInKey } from "@shared/forgeAccounts";
 import type { HomeMoveGap, SignInsMissing } from "@shared/homeMove";
 import type { OutgoingHost } from "./outgoing";
 import { forgeAccountId } from "./signInAgain";
@@ -40,7 +41,13 @@ export async function signInsLine(
     forges: host
       .forges()
       .filter((f) => !there?.forges.includes(forgeAccountId(f.host, f.user)))
-      .map((f) => ({ host: f.host, name: f.name.slice(0, 64) })),
+      // A further account's key is this computer's own and means nothing on the
+      // destination: it gets the host's name and the account's permanent number.
+      .map((f) => ({
+        host: hostOfSignInKey(f.host),
+        ...(f.user ? { account: f.user } : {}),
+        name: f.name.slice(0, 64),
+      })),
   };
   const signIns = [...lacking.providers, ...lacking.forges].map((held) => held.name);
   if (!signIns.length) return { gaps: [] };

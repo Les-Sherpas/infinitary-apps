@@ -169,13 +169,19 @@ export function DeviceForgeRows() {
       return;
     }
     if (!device?.flows) return;
-    const row = rows.find(
+    const onHost = rows.filter(
       (entry) => entry.deviceId === pending.deviceId && entry.host === pending.host,
     );
+    const row = onHost[0];
     if (row) {
       useShellStore.getState().clearPendingDeviceForgeSignIn();
       landOnForge(pending);
-      if ((!row.signIn || row.server) && row.inReach) signIn(row);
+      // A requested account is signed in there when one of the host's rows holds
+      // it; another account's row leaves it to sign in beside that one.
+      const startsHere = pending.account
+        ? !onHost.some((entry) => entry.signIn?.user === pending.account)
+        : !row.signIn || row.server;
+      if (startsHere && row.inReach) signIn(row);
       return;
     }
     const servers = deviceForgeServers(device);
