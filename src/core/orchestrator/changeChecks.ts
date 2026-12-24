@@ -129,7 +129,8 @@ export class ChangeChecks {
     if ("said" in located) return undefined;
     return { project: located.repo?.id ?? located.dir, forge: located.forge };
   });
-  private readonly turns = new ReadingTurns(() => this.options.holdUpdates?.());
+  /** The line the minute's readings take, the check watch's and the run watch's. */
+  readonly turns = new ReadingTurns(() => this.options.holdUpdates?.());
 
   constructor(
     private readonly context: ChangeContext,
@@ -188,19 +189,6 @@ export class ChangeChecks {
   }
 
   /**
-   * What the host answered a watched reading, handed on in that reading's own
-   * turn (`ReadingTurns`). A failed read takes its turn too: a host that is
-   * down fails every reading at once.
-   */
-  private async inTurn<T>(reading: object, answer: Promise<T>): Promise<T> {
-    try {
-      return await answer;
-    } finally {
-      await this.turns.next(reading);
-    }
-  }
-
-  /**
    * The check watch's read (`./checkWatch.ts`): the forge calls a reading
    * makes, answered as a typed fact rather than tool text. A reading
    * records pending as well as settled checks, so every surface follows a
@@ -217,7 +205,7 @@ export class ChangeChecks {
     // the project's batch record, hundreds of kilobytes on a long one: a stretch shares one read.
     const shared = <T>(run: () => T): T => this.options.repos.readProjection(run);
     const reading = {};
-    const inTurn = <T>(answer: Promise<T>): Promise<T> => this.inTurn(reading, answer);
+    const inTurn = <T>(answer: Promise<T>): Promise<T> => this.turns.after(reading, answer);
     try {
       let change = await inTurn(this.checkChange(record, branch, forge, located.repo));
       if (!change && branch === record.branch && this.context.ownBatch(taskId))

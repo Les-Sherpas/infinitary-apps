@@ -559,6 +559,7 @@ export function startHomeCrew({
     readerOpenIssue: (taskId, issue) => githubGateway.readerOpenIssue(taskId, issue),
     readCheckWatch: (taskId, afterTurn) => changeDelivery.checks.readWatched(taskId, afterTurn),
     othersRunning: (taskId, own, now) => changeDelivery.checks.othersRunning(taskId, own, now),
+    readingTurns: changeDelivery.checks.turns,
     readComments: (taskId) => changeDelivery.comments.readTask(taskId),
     readMainChecks: (repoId) => changeDelivery.checks.readDefaultBranchChecks(repoId),
     readRunWatch: (taskId, runId) => workflowEvidence.readWatched(taskId, runId),

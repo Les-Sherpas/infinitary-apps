@@ -2513,6 +2513,7 @@ Starting and ending a watch each writes one task timeline line.
 While a watch stands, `checksWatched` keeps the idle ladder from nudging or reporting the task stuck, and its existing posture reads Waiting for checks.
 Each reading also keeps the run's state and host times for the checks cell ("The checks cell's time").
 An ordinary reading saves that checks cell with its own time, any newly failed jobs and the watch's next read in one write; a reading that wakes the crewmate saves its checks cell and failed jobs before the wake goes out (INF-2220).
+Readings whose answers land together save in turns, one to an event-loop turn, in one line with the check watch's (`docs/task-record.md`, INF-17187).
 
 The run watch never writes pull request check readings, diagnoses, repair counts or merge permission; like the short read, it keeps the run's failed jobs on the repair ledger ("A workflow run's failures" below).
 `check_change` remains the pull request fact reader and declaration seam; `github_read`, job log reads and downloads keep their existing contracts.

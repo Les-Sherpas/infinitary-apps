@@ -15,6 +15,7 @@ import type { ChangeEvidenceUpdate } from "../tasks/taskDeliveries";
 import { TaskService } from "../tasks/taskService";
 import { observeRunFailures } from "./checkRepair";
 import type { RunBatchFacts } from "./deliveryWakes";
+import type { ReadingTurns } from "./readingTurns";
 import type { TypedWake } from "./wakes";
 import { queueAfter, watchTimedOut } from "./watchQueue";
 
@@ -208,6 +209,12 @@ export class RunWatcher {
         own: { head?: string; run?: number },
         now: number,
       ) => Promise<boolean>;
+      /**
+       * The line the minute's readings take (`ChangeChecks.turns`): each wait
+       * of a reading ends in that reading's own event-loop turn. Absent = a
+       * reading goes on as soon as its answer lands.
+       */
+      turns?: Pick<ReadingTurns, "after">;
     },
   ) {}
 
@@ -236,6 +243,9 @@ export class RunWatcher {
     const key = `${taskId}:${watch.runId}`;
     if (this.reading.has(key)) return;
     this.reading.add(key);
+    const reader = {};
+    const inTurn = <T>(answer: Promise<T>): Promise<T> =>
+      this.host.turns?.after(reader, answer) ?? answer;
     try {
       if (!this.current(taskId, watch)) return;
       if (this.host.inbox.woken(taskId, runWatchOnce(watch, "end"))) {
@@ -244,7 +254,7 @@ export class RunWatcher {
       }
       let read: RunReading;
       try {
-        read = await this.host.read(taskId, watch.runId);
+        read = await inTurn(this.host.read(taskId, watch.runId));
       } catch (caught) {
         if (!this.current(taskId, watch)) return;
         // The host's rate limit is a wait, not a verdict (INF-2149): no read
@@ -275,7 +285,7 @@ export class RunWatcher {
           });
           return;
         }
-        await this.end(taskId, watch, {
+        await this.end(inTurn, taskId, watch, {
           kind: "run-watch",
           outcome:
             caught instanceof ForgeError && caught.failure === "not-found" ? "gone" : "unreadable",
@@ -303,9 +313,10 @@ export class RunWatcher {
       // A run waiting in its CI's queue asks whether another run of the
       // project runs meanwhile: only then is the wait not the bound's to count.
       const waiting = reading?.state === "queued" && jobsQueued(read.list.jobs);
-      const held = waiting
-        ? ((await this.host.othersRunning?.(taskId, { run: read.run.id }, now)) ?? false)
-        : false;
+      const held =
+        waiting && this.host.othersRunning
+          ? await inTurn(this.host.othersRunning(taskId, { run: read.run.id }, now))
+          : false;
       if (!this.current(taskId, watch)) return;
       const queue = queueAfter(watch.queue, watch.since, now, waiting, held);
       const current: RunWatch = {
@@ -340,7 +351,7 @@ export class RunWatcher {
       if (finished || timedOut || firstFailure) this.record(taskId, observed);
       if (finished) {
         const conclusion = read.run.conclusion;
-        await this.end(taskId, current, {
+        await this.end(inTurn, taskId, current, {
           ...facts,
           outcome:
             conclusion === "success"
@@ -353,7 +364,7 @@ export class RunWatcher {
         return;
       }
       if (timedOut) {
-        await this.end(taskId, current, {
+        await this.end(inTurn, taskId, current, {
           ...facts,
           outcome: "timed-out",
           watchedMs: now - watch.since,
@@ -371,7 +382,9 @@ export class RunWatcher {
       if (firstFailure) {
         const once = runWatchOnce(watch, "failure");
         if (!this.host.inbox.woken(taskId, once)) {
-          await this.host.steer(taskId, { facts: { ...facts, outcome: "first-failure" }, once });
+          await inTurn(
+            this.host.steer(taskId, { facts: { ...facts, outcome: "first-failure" }, once }),
+          );
         }
         // A turn woken above may already have taken its own reading.
         if (!this.current(taskId, watch)) return;
@@ -433,6 +446,7 @@ export class RunWatcher {
   }
 
   private async end(
+    inTurn: <T>(answer: Promise<T>) => Promise<T>,
     taskId: string,
     watch: RunWatch,
     facts: Extract<TypedWake["facts"], { kind: "run-watch" }>,
@@ -440,7 +454,7 @@ export class RunWatcher {
     const once = runWatchOnce(watch, "end");
     if (!this.host.inbox.woken(taskId, once)) {
       this.host.tasks.turns.endIdle(taskId);
-      await this.host.steer(taskId, { facts, once });
+      await inTurn(this.host.steer(taskId, { facts, once }));
     }
     this.clear(taskId, watch);
   }
