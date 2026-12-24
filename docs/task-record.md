@@ -907,7 +907,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   That process orders the matches and returns only the requested page of ids, its total and an explicitly requested snapshot order; the main process composes full records only for that page.
   The first mate's card search (`searchCards`, `src/core/storage/cardSearch.ts`) reads there too, 2,000 cards a read, and the main process keeps the newest matches of all the reads: a card's title sits beside its long body, so a record not yet in the system's cache takes seconds to read through, and one read that long would hold back the starts and searches waiting behind it and could pass the process's answer limit.
   The record process starts on the first read and goes once it has had nothing to read for a minute (`RECORD_READER_TIMEOUTS.idleMs`), so an app at rest holds no memory for it; the next read starts it again and waits for it to start and open the record.
-  A start reads there first what the merge question reads for every kept approval that asks it (`RecordReader.mergeQuestion`, through the stores the question itself reads with), so the main process then finds those pages in the system's file cache, which holds none of them after the computer itself restarts (`docs/delivery-rigor.md`, "A kept merge approval").
+  A start reads there first what the merge question reads for every kept approval that asks it (`RecordReader.mergeQuestion`,
+  through the stores the question itself reads with),
+  so the main process then finds those pages in the system's file cache,
+  which holds none of them after the computer itself restarts (`docs/delivery-rigor.md`,
+  "A kept merge approval").
   By-key reads, saved-id pages and project lists retain their existing owners and do not scan the task record.
   Flags (`blocked`, `held`, `needsYou`, `ready`) and `waitingCardId` are derived on read from links, gates and the open card stack.
   The feed is a VIEW since P3: `inf:feed:recent` merges `task_events` (feed=1, line authored by `src/core/tasks/taskFeed.ts` from event + record, keyed by `taskKey`) with the task-less `activity_events`; `feedLineFrom` no longer authors the task-bound runtime events (`task_started`, `task_report`, `task_landed`, `task_finished`, a crewmate's `turn_failed` - those FmEvents still flow for the character, Observe and the strip), and `broadcastEvent` never persists a `task_event` line (it already lives in the timeline).

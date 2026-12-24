@@ -824,10 +824,22 @@ A failed batch still needs a repair.
   Consumed by the merge; revoked by an interruption (the captain's interrupt = revoke, and the first mate's too: the captain chose in INF-1272 that a stop still ends it, while a move back to the backlog keeps it and the merge goes ahead there, the captain's choice in INF-2114, and so does the task record's Switch now, which stops the turn only to switch models and carry the work on ([the task record](task-record.md), "Switching a started task to another model")) or the captain's own words through `update_task withdraw_merge`, or by the app when its own approval no longer passes the merge gate because the task no longer merges on its own (`KeptMerge.runFront`); invalidated by changed work, a closed or swapped pull request, a changed project, host or delivery, or, for an approval the app took under a direction, the merge question asked again at the same version answering with no current heard direction after the directions or facts it read changed, its words naming what changed ("Changing policy on open work" above); superseded by a new merge card at another version or by a click; ended with its task.
   Every close ends it in the close's own transaction (`TaskClosing.endApprovals`): a merge spends it, and any other close, a cancelled or failed turn's included, revokes it and takes it out of the batch line.
   A quit, restart or update is no interruption: the approval stands and the next launch runs it again (`KeptMerge.resumeMergeAuthorizations`), as a computer that runs work's update pause does.
-  Before that launch runs any, it reads ahead what the merge question reads for all of them (`MergeQuestionReads`, `src/core/orchestrator/mergeQuestionReads.ts`): the record process and the file system's threads read a few changes' rows and files at a time, then the question is asked for each on the main thread, 10 ms of it a turn (`TURN_MS`).
-  The kept approvals, a project's batch pass and the check of approvals a direction issued wait for that read (`MergeDirections.approvalsRead`), an idle task's look at its stack answers `wait` until it is over, and each resumed approval then starts on a turn of its own.
+  Before that launch runs any,
+  it reads ahead what the merge question reads for all of them (`MergeQuestionReads`,
+  `src/core/orchestrator/mergeQuestionReads.ts`):
+  the record process and the file system's threads read a few changes' rows and files at a time,
+  then the question is asked for each on the main thread,
+  10 ms of it a turn (`TURN_MS`).
+  The kept approvals,
+  a project's batch pass and the check of approvals a direction issued wait for that read (`MergeDirections.approvalsRead`),
+  an idle task's look at its stack answers `wait` until it is over,
+  and each resumed approval then starts on a turn of its own.
   Read together with nothing in the system's file cache, as after the computer restarts, those answers held the main thread for 250 to 500 ms on a long record.
-  A host with no record process, or one whose read failed, reads each change on the main thread in its turn, and a read ahead that fails altogether leaves the rest to the pass, so no merge waits on it for good.
+  A host with no record process,
+  or one whose read failed,
+  reads each change on the main thread in its turn,
+  and a read ahead that fails altogether leaves the rest to the pass,
+  so no merge waits on it for good.
   A revoked or invalidated end of an approval whose change was in its batch, in line or left out tells the crewmate and the first mate once that the change left the line ([the forge seam](forge.md), "An approval that ends while its change waits"), and the first mate's own stop answers that it ended the approval (`STOP_ENDED_APPROVAL`, `src/core/pi/crewTools.ts`), so neither says the approval carries on.
   A revoked end, and changed work from the captain's newer guidance (`captainGuidance`), `holds` the task's merge for the captain, except the app's own autonomy revoke, which holds nothing: `mergeGate` refuses a first mate merge whatever the project's autonomy, until the captain's new click.
   A repair that changed the approved work, declared by its crewmate or found by the independent assessment, holds only when the captain decides the new merge card at that moment (`changedWorkDecider`), whoever approved the earlier version.
