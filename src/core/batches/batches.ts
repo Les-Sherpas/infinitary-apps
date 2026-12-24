@@ -110,6 +110,7 @@ import { behindNoteWords } from "./lineBehind";
 import { BatchMerges, memberName } from "./merge";
 import { BATCH_NO_CHECKS_WAKE_MS, batchRunsNoChecks, noneStartedOn } from "./noChecks";
 import { BatchPractice, type BatchPracticeSnapshot } from "./practice";
+import { BatchPresence } from "./presence";
 import { BatchRebuilds, untoldStack } from "./rebuild";
 import { type StackDisposition, stackReady } from "./stackPractice";
 import { BatchStories, batchTitle, trialMark } from "./stories";
@@ -388,6 +389,7 @@ export type BatchesOptions = {
 export class Batches {
   /** Each project's one turn at a time at its record, writes ahead of waiting passes. */
   private readonly turns: BatchTurns;
+  private readonly presence = new BatchPresence((repoId) => this.record(repoId));
   /**
    * Each project's open batch's checks as the last pass read them, by
    * project, kept in memory alone: after a restart the next pass reads them.
@@ -571,7 +573,7 @@ export class Batches {
    * repair's declaration of the held batch's fix is marked so, whichever came first.
    */
   async enqueue(repoId: string, change: BatchChange): Promise<void> {
-    await this.write(repoId, "write", (record) => {
+    const joined = (record: BatchRecord): BatchRecord => {
       // Still a fix after its batch was closed and put back in line, until a batch merges or ends.
       const fix = declarationsOf(record, change).length > 0;
       const repo = this.options.repos.get(repoId);
@@ -594,7 +596,8 @@ export class Batches {
         admitted: this.options.now(),
       };
       return enqueue(record, candidate);
-    });
+    };
+    await this.presence.joins(repoId, change.taskId, () => this.write(repoId, "write", joined));
     void this.pass(repoId);
   }
 
@@ -629,6 +632,8 @@ export class Batches {
    * keeps its place and takes the story's title and words, and the pull
    * request that carries it is described again from the story as it reads
    * now; any other version of the task leaves the line and the batch.
+   * A task the record holds nothing of has nothing there to change, so its
+   * confirmation takes no turn and never waits for a pass (`BatchPresence`).
    */
   async revise(
     repoId: string,
@@ -638,7 +643,7 @@ export class Batches {
     replacedPassedTrial?: { head: string; cause: "words" | "version"; version: string };
   }> {
     let member = false;
-    const changed = await this.write(repoId, "crew", (record) => {
+    const confirmed = (record: BatchRecord): BatchRecord => {
       const restored = [...record.line, ...(record.open?.members ?? [])].find(
         (entry) =>
           entry.taskId === change.taskId &&
@@ -663,7 +668,9 @@ export class Batches {
       // A story can read differently under the same title and words.
       if (member) this.stories.described.delete(repoId);
       return JSON.stringify(next) === JSON.stringify(record) ? record : next;
-    });
+    };
+    const changed =
+      !this.presence.absent(repoId, change.taskId) && (await this.write(repoId, "crew", confirmed));
     // Check before kicking off `startTrial` whether this confirm will restart an already-passed
     // early run with the same files, sharing `trialStartTarget` so eligibility cannot drift.
     const { branch } = change;
@@ -958,13 +965,15 @@ export class Batches {
    */
   pass(repoId: string): Promise<void> {
     return this.turns.pass(repoId, () =>
-      this.step(repoId).catch((caught: unknown) => {
-        // A sign-in, the network or a busy host: the next pass reads again.
-        if (!isSignInForgeFailure(caught) && !isTransientForgeFailure(caught))
-          console.warn(
-            `[batches] ${repoId}: ${caught instanceof ForgeError ? caught.message : gitFailure(caught)}`,
-          );
-      }),
+      this.presence
+        .turn(repoId, () => this.step(repoId))
+        .catch((caught: unknown) => {
+          // A sign-in, the network or a busy host: the next pass reads again.
+          if (!isSignInForgeFailure(caught) && !isTransientForgeFailure(caught))
+            console.warn(
+              `[batches] ${repoId}: ${caught instanceof ForgeError ? caught.message : gitFailure(caught)}`,
+            );
+        }),
     );
   }
 
@@ -992,7 +1001,7 @@ export class Batches {
     kind: Exclude<TurnKind, "pass">,
     run: () => Promise<T>,
   ): Promise<T> {
-    return this.turns.take(repoId, kind, run);
+    return this.turns.take(repoId, kind, () => this.presence.turn(repoId, run));
   }
 
   private async step(repoId: string): Promise<void> {

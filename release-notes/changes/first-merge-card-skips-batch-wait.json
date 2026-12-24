@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "first-merge-card-skips-batch-wait",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A new change's merge card no longer waits for a busy batch",
+      "body": "When a crewmate finished a change while the project's batch was busy, its merge card could be refused after two minutes, again and again, until the batch was free, though the batch held nothing of that change. The card now comes up right away. A change already approved for a batch still takes its turn, so the batch never misses its newer words or version.",
+      "noPicture": "Nothing on screen looks different: a new change's merge card comes up sooner while a batch is busy.",
+      "noDocsSite": "No docs site page describes the order in which a batch takes the work asked of it.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
