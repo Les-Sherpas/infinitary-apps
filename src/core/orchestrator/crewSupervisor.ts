@@ -543,6 +543,8 @@ export class CrewSupervisor {
       modelName: (model) => this.turns.modelName(model),
       beingUpdated: (deviceId) => this.updates.isUpdating(deviceId),
       laneHeld: (taskId) => this.facts.laneHeld(taskId),
+      allowanceReset: (taskId) => this.facts.allowanceReset(taskId),
+      boundAccount: (taskId) => this.boundAccount(taskId),
       clearSignInCard: (taskId) =>
         this.cards.hostCards.clearAuthDecisionCard(crewSignInCardId(taskId)),
       disposed: () => this.disposed,

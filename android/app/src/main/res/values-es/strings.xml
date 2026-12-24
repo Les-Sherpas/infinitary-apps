@@ -2015,6 +2015,9 @@
     <string name="crewmateApp">De la app</string>
     <string name="crewmateBrief">El encargo</string>
     <string name="crewmateCard">Tarjeta</string>
+    <string name="crewmateCarryOnNoLevel">%1$s no tiene ningún nivel en su registro en el que continuar, así que se queda donde se ejecuta.</string>
+    <string name="crewmateCarryOnWaitsReset">Ningún modelo de nivel %1$s puede encargarse de %2$s ahora, así que se queda donde se ejecuta hasta que su asignación se renueve a las %3$s.</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">Ningún modelo de nivel %1$s puede encargarse de %2$s ahora, así que se queda donde se ejecuta. No se sabe cuándo se renueva su asignación.</string>
     <string name="crewmateChange">Solicitud de incorporación de cambios</string>
     <string name="crewmateClaudeRanOutMoved">%2$s agotó su asignación, así que esta tarea pasó sola a la cuenta de Claude %1$s; conserva su conversación</string>
     <string name="crewmateClaudeRunOutMoveFailed">Esta tarea no pudo salir de %2$s, que agotó su asignación: %1$s</string>

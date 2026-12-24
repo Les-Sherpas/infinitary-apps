@@ -1607,6 +1607,9 @@
 "crewmateApp" = "From the app";
 "crewmateBrief" = "The brief";
 "crewmateCard" = "Card";
+"crewmateCarryOnNoLevel" = "%1$@ has no level on its record to carry on at, so it stays where it runs.";
+"crewmateCarryOnWaitsReset" = "No %1$@ model can take %2$@ now, so it stays where it runs until its allowance resets at %3$@.";
+"crewmateCarryOnWaitsResetUnknown" = "No %1$@ model can take %2$@ now, so it stays where it runs. When its allowance resets is not known.";
 "crewmateChange" = "Pull request";
 "crewmateClaudeRanOutMoved" = "%2$@ ran out of allowance, so this task moved by itself to the Claude account %1$@; it keeps its conversation";
 "crewmateClaudeRunOutMoveFailed" = "This task could not move off %2$@, which ran out of allowance: %1$@";

@@ -1607,6 +1607,9 @@
 "crewmateApp" = "Von der App";
 "crewmateBrief" = "Der Auftrag";
 "crewmateCard" = "Karte";
+"crewmateCarryOnNoLevel" = "%1$@ hat keine Stufe in seinem Eintrag, auf der es weitergehen könnte, und bleibt daher, wo es läuft.";
+"crewmateCarryOnWaitsReset" = "Kein Modell der Stufe %1$@ kann %2$@ jetzt übernehmen, daher bleibt es, wo es läuft, bis sich sein Kontingent um %3$@ erneuert.";
+"crewmateCarryOnWaitsResetUnknown" = "Kein Modell der Stufe %1$@ kann %2$@ jetzt übernehmen, daher bleibt es, wo es läuft. Wann sich sein Kontingent erneuert, ist nicht bekannt.";
 "crewmateChange" = "Pull Request";
 "crewmateClaudeRanOutMoved" = "%2$@ hat kein Kontingent mehr, daher wurde diese Aufgabe von selbst auf das Claude-Konto %1$@ verschoben; die Unterhaltung bleibt erhalten";
 "crewmateClaudeRunOutMoveFailed" = "Diese Aufgabe konnte nicht von %2$@ wechseln, dessen Kontingent aufgebraucht ist: %1$@";

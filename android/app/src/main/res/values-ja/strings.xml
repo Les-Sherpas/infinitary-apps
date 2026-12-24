@@ -1853,6 +1853,9 @@
     <string name="crewmateApp">アプリから</string>
     <string name="crewmateBrief">依頼内容</string>
     <string name="crewmateCard">カード</string>
+    <string name="crewmateCarryOnNoLevel">%1$s の記録には続行できるレベルがないため、今の場所にとどまります。</string>
+    <string name="crewmateCarryOnWaitsReset">%1$s のモデルで今 %2$s を引き継げるものがないため、%3$s に利用枠がリセットされるまで今の場所にとどまります。</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">%1$s のモデルで今 %2$s を引き継げるものがないため、今の場所にとどまります。利用枠がいつリセットされるかはわかりません。</string>
     <string name="crewmateChange">プルリクエスト</string>
     <string name="crewmateClaudeRanOutMoved">%2$s の利用枠を使い切ったため、このタスクは自動で Claude アカウント %1$s に移りました。会話はそのまま続きます</string>
     <string name="crewmateClaudeRunOutMoveFailed">利用枠を使い切った %2$s からこのタスクを移せませんでした: %1$s</string>

@@ -1687,6 +1687,9 @@ crewmateAccountSwitchedNewConversation	account
 crewmateApp		
 crewmateBrief		
 crewmateCard		
+crewmateCarryOnNoLevel	task	
+crewmateCarryOnWaitsReset	level,task,time	
+crewmateCarryOnWaitsResetUnknown	level,task	
 crewmateChange		
 crewmateClaudeRanOutMoved	account,from	
 crewmateClaudeRunOutMoveFailed	detail,from	

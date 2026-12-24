@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { type AccountDecisionInput, DecisionStore } from "../storage/decisionStore";
-import { AccountSelectors, SelectionMarks } from "./accountChoice";
+import { AccountSelectors, SelectionMarks, selectorsAttachment } from "./accountChoice";
 
 /**
  * The captain's ask, applied on a computer that runs work by the same
@@ -146,6 +146,25 @@ describe("where work waiting on a spent account there could move", () => {
     const at = selectorsFor(signIns).selectors.at(DEVICE);
     expect(at.runOutTarget(PROVIDER, "max", OPUS, "home")).toBeUndefined();
     expect(at.runOutTarget(PROVIDER, "max", OPUS, "acme")).toBe("seat");
+  });
+
+  // INF-17071's plan (#657): a carry-on move asks the crew's account surface,
+  // by the keys the crew names a computer's accounts with.
+  it("names the account a carry-on move takes there by its key, for the work's own project", () => {
+    const signIns = there([spent, claude("seat", { useOn: ["acme"] }), claude("pro")], {
+      max: 0,
+      seat: 95,
+      pro: 40,
+    });
+    const attachment = selectorsAttachment(
+      selectorsFor(signIns, { "task-acme": "acme" }).selectors,
+    );
+    expect(attachment.runOutTarget?.("task-acme", PROVIDER, `max@${DEVICE}`, OPUS)).toBe(
+      `seat@${DEVICE}`,
+    );
+    expect(attachment.runOutTarget?.("task-home", PROVIDER, `max@${DEVICE}`, OPUS)).toBe(
+      `pro@${DEVICE}`,
+    );
   });
 
   it("offers nothing when no other account there serves with allowance left", () => {

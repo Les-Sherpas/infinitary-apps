@@ -2015,6 +2015,9 @@
     <string name="crewmateApp">Do app</string>
     <string name="crewmateBrief">O briefing</string>
     <string name="crewmateCard">Cartão</string>
+    <string name="crewmateCarryOnNoLevel">%1$s não tem nenhum nível no registro em que continuar, então fica onde está rodando.</string>
+    <string name="crewmateCarryOnWaitsReset">Nenhum modelo de nível %1$s pode assumir %2$s agora, então ela fica onde está rodando até sua franquia ser renovada às %3$s.</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">Nenhum modelo de nível %1$s pode assumir %2$s agora, então ela fica onde está rodando. Não se sabe quando sua franquia é renovada.</string>
     <string name="crewmateChange">Solicitação de pull</string>
     <string name="crewmateClaudeRanOutMoved">%2$s esgotou a franquia, então esta tarefa passou sozinha para a conta do Claude %1$s; ela mantém a conversa</string>
     <string name="crewmateClaudeRunOutMoveFailed">Esta tarefa não conseguiu sair de %2$s, que esgotou a franquia: %1$s</string>

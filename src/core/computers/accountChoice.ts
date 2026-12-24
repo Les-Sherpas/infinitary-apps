@@ -5,7 +5,7 @@ import { backendForProvider } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
 import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealth";
 import type { AccountAttachment, SignInHold } from "../orchestrator/crewSupervisorOptions";
-import { accountKey, accountKeyOn } from "../placed/placedAccounts";
+import { accountKey, accountKeyOn, accountOnKey } from "../placed/placedAccounts";
 import {
   type AccountPool,
   AccountSelector,
@@ -282,6 +282,7 @@ export function selectorsAttachment(
   | "offersModel"
   | "activeAccount"
   | "signInHold"
+  | "runOutTarget"
 > {
   const home = selectors.at(null);
   return {
@@ -300,6 +301,12 @@ export function selectorsAttachment(
     activeAccount: (providerId, deviceId) =>
       selectors.at(deviceId ?? null).activeAccount(providerId),
     signInHold: (deviceId) => selectors.signInHold(deviceId ?? null),
+    runOutTarget: (taskId, provider, fromKey, model) => {
+      const { deviceId, accountId } = accountOnKey(fromKey);
+      const selector = selectors.at(deviceId);
+      const to = selector.runOutTarget(provider, accountId, model, selector.projectOf(taskId));
+      return to ? accountKeyOn(deviceId, to) : undefined;
+    },
   };
 }
 

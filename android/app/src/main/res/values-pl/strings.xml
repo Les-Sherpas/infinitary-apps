@@ -2096,6 +2096,9 @@
     <string name="crewmateApp">Z aplikacji</string>
     <string name="crewmateBrief">Opis zadania</string>
     <string name="crewmateCard">Karta</string>
+    <string name="crewmateCarryOnNoLevel">Zadanie %1$s nie ma w zapisie poziomu, na którym mogłoby kontynuować, więc zostaje tam, gdzie działa.</string>
+    <string name="crewmateCarryOnWaitsReset">Żaden model poziomu %1$s nie może teraz przejąć zadania %2$s, więc zostaje ono tam, gdzie działa, aż jego limit odnowi się o %3$s.</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">Żaden model poziomu %1$s nie może teraz przejąć zadania %2$s, więc zostaje ono tam, gdzie działa. Nie wiadomo, kiedy jego limit się odnowi.</string>
     <string name="crewmateChange">Pull request</string>
     <string name="crewmateClaudeRanOutMoved">Na koncie %2$s wyczerpał się limit, więc to zadanie samo przeniosło się na konto Claude %1$s; zachowuje swoją rozmowę</string>
     <string name="crewmateClaudeRunOutMoveFailed">Tego zadania nie udało się przenieść z konta %2$s, na którym wyczerpał się limit: %1$s</string>

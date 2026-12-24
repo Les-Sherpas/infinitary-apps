@@ -1853,6 +1853,9 @@
     <string name="crewmateApp">來自程式</string>
     <string name="crewmateBrief">任務說明</string>
     <string name="crewmateCard">卡片</string>
+    <string name="crewmateCarryOnNoLevel">%1$s 的紀錄裡沒有可以繼續的級別，所以它留在原本執行的地方。</string>
+    <string name="crewmateCarryOnWaitsReset">現在沒有 %1$s 級別的模型能接手 %2$s，所以它留在原本執行的地方，直到額度在 %3$s 重設。</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">現在沒有 %1$s 級別的模型能接手 %2$s，所以它留在原本執行的地方。額度何時重設還不知道。</string>
     <string name="crewmateChange">Pull request</string>
     <string name="crewmateClaudeRanOutMoved">%2$s 的額度已用完，這項任務已自動移到 Claude 帳號 %1$s；它保留原來的對話</string>
     <string name="crewmateClaudeRunOutMoveFailed">這項任務無法從額度已用完的 %2$s 移走：%1$s</string>

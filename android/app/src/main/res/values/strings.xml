@@ -1934,6 +1934,9 @@
     <string name="crewmateApp">From the app</string>
     <string name="crewmateBrief">The brief</string>
     <string name="crewmateCard">Card</string>
+    <string name="crewmateCarryOnNoLevel">%1$s has no level on its record to carry on at, so it stays where it runs.</string>
+    <string name="crewmateCarryOnWaitsReset">No %1$s model can take %2$s now, so it stays where it runs until its allowance resets at %3$s.</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">No %1$s model can take %2$s now, so it stays where it runs. When its allowance resets is not known.</string>
     <string name="crewmateChange">Pull request</string>
     <string name="crewmateClaudeRanOutMoved">%2$s ran out of allowance, so this task moved by itself to the Claude account %1$s; it keeps its conversation</string>
     <string name="crewmateClaudeRunOutMoveFailed">This task could not move off %2$s, which ran out of allowance: %1$s</string>

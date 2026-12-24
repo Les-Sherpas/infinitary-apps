@@ -238,6 +238,19 @@ export type AccountAttachment = {
     model?: { provider: string; id: string },
     deviceId?: string | null,
   ): ResumeAccount | Promise<ResumeAccount>;
+  /**
+   * The account a started task carries on on once its own ran out
+   * (`AccountSelector.runOutTarget` on the selector of the computer the
+   * account lives on): another account of `piProviderId` serving `model`
+   * now with room, whose Use on allows the task's project. Both accounts are
+   * named by `accountKeyOn`. Undefined when none does.
+   */
+  runOutTarget?(
+    taskId: string,
+    piProviderId: string,
+    fromAccountKey: string,
+    model: string,
+  ): string | undefined;
   /** An account's label, on the computer the task runs on (absent or null, this Mac). */
   labelOf(accountId: string, deviceId?: string | null): string | undefined;
   /** An account's provider id, on the computer the task runs on (absent or null, this Mac). */

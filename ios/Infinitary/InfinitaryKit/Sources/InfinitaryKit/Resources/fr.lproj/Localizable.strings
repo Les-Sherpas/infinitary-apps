@@ -1607,6 +1607,9 @@
 "crewmateApp" = "De la part de l’app";
 "crewmateBrief" = "La consigne";
 "crewmateCard" = "Carte";
+"crewmateCarryOnNoLevel" = "%1$@ n’a aucun niveau dans son dossier auquel continuer, donc la tâche reste là où elle tourne.";
+"crewmateCarryOnWaitsReset" = "Aucun modèle de niveau %1$@ ne peut prendre %2$@ maintenant, donc la tâche reste là où elle tourne jusqu’au renouvellement de son allocation à %3$@.";
+"crewmateCarryOnWaitsResetUnknown" = "Aucun modèle de niveau %1$@ ne peut prendre %2$@ maintenant, donc la tâche reste là où elle tourne. On ne sait pas quand son allocation se renouvelle.";
 "crewmateChange" = "Demande de tirage";
 "crewmateClaudeRanOutMoved" = "%2$@ a épuisé son allocation, donc cette tâche est passée d’elle-même au compte Claude %1$@ ; elle garde sa conversation";
 "crewmateClaudeRunOutMoveFailed" = "Cette tâche n’a pas pu quitter %2$@, qui a épuisé son allocation : %1$@";

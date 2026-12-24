@@ -66385,6 +66385,117 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Card`;
   }
+  function crewmateCarryOnNoLevel(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يحمل سجل ${task} أي مستوى يمكن مواصلة العمل عليه، لذا يبقى حيث يعمل.`;
+      case "cs":
+        return `Úkol ${task} nemá v záznamu žádnou úroveň, na které by mohl pokračovat, takže zůstává tam, kde běží.`;
+      case "de":
+        return `${task} hat keine Stufe in seinem Eintrag, auf der es weitergehen könnte, und bleibt daher, wo es läuft.`;
+      case "es":
+        return `${task} no tiene ningún nivel en su registro en el que continuar, así que se queda donde se ejecuta.`;
+      case "fr":
+        return `${task} n’a aucun niveau dans son dossier auquel continuer, donc la tâche reste là où elle tourne.`;
+      case "ja":
+        return `${task} の記録には続行できるレベルがないため、今の場所にとどまります。`;
+      case "ko":
+        return `${task}의 기록에 이어서 진행할 수준이 없어서 지금 실행 중인 곳에 그대로 있어요.`;
+      case "pl":
+        return `Zadanie ${task} nie ma w zapisie poziomu, na którym mogłoby kontynuować, więc zostaje tam, gdzie działa.`;
+      case "pt-BR":
+        return `${task} não tem nenhum nível no registro em que continuar, então fica onde está rodando.`;
+      case "ru":
+        return `В записи задачи ${task} нет уровня, на котором её можно продолжить, поэтому она остаётся там, где работает.`;
+      case "vi":
+        return `Bản ghi của ${task} không có mức nào để tiếp tục, nên tác vụ ở lại nơi đang chạy.`;
+      case "zh-Hans":
+        return `${task} 的记录里没有可以继续的级别，所以它留在原来运行的地方。`;
+      case "zh-Hant":
+        return `${task} 的紀錄裡沒有可以繼續的級別，所以它留在原本執行的地方。`;
+      case "en-XA":
+        return `[${task} ĥáš ñö ļéṽéļ öñ îţš ŕéçöŕð ţö çáŕŕý öñ áţ, šö îţ šţáýš ŵĥéŕé îţ ŕûñš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮ has no level on its record to carry on at, so it stays where it runs.‬`;
+    }
+    return `${task} has no level on its record to carry on at, so it stays where it runs.`;
+  }
+  function crewmateCarryOnWaitsReset(input2) {
+    const level = input2.level;
+    const task = input2.task;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع أي نموذج من مستوى ${level} تولّي ${task} الآن، لذا يبقى حيث يعمل حتى تتجدد حصته عند ${time2}.`;
+      case "cs":
+        return `Žádný model úrovně ${level} teď úkol ${task} nepřevezme, takže zůstává tam, kde běží, dokud se jeho limit neobnoví v ${time2}.`;
+      case "de":
+        return `Kein Modell der Stufe ${level} kann ${task} jetzt übernehmen, daher bleibt es, wo es läuft, bis sich sein Kontingent um ${time2} erneuert.`;
+      case "es":
+        return `Ningún modelo de nivel ${level} puede encargarse de ${task} ahora, así que se queda donde se ejecuta hasta que su asignación se renueve a las ${time2}.`;
+      case "fr":
+        return `Aucun modèle de niveau ${level} ne peut prendre ${task} maintenant, donc la tâche reste là où elle tourne jusqu’au renouvellement de son allocation à ${time2}.`;
+      case "ja":
+        return `${level} のモデルで今 ${task} を引き継げるものがないため、${time2} に利用枠がリセットされるまで今の場所にとどまります。`;
+      case "ko":
+        return `지금 ${task}을(를) 맡을 수 있는 ${level} 모델이 없어서, ${time2}에 사용 한도가 초기화될 때까지 지금 실행 중인 곳에 그대로 있어요.`;
+      case "pl":
+        return `Żaden model poziomu ${level} nie może teraz przejąć zadania ${task}, więc zostaje ono tam, gdzie działa, aż jego limit odnowi się o ${time2}.`;
+      case "pt-BR":
+        return `Nenhum modelo de nível ${level} pode assumir ${task} agora, então ela fica onde está rodando até sua franquia ser renovada às ${time2}.`;
+      case "ru":
+        return `Сейчас ни одна модель уровня ${level} не может взять задачу ${task}, поэтому она остаётся там, где работает, пока её лимит не обновится в ${time2}.`;
+      case "vi":
+        return `Hiện không có mô hình mức ${level} nào nhận được ${task}, nên tác vụ ở lại nơi đang chạy cho đến khi hạn mức được đặt lại lúc ${time2}.`;
+      case "zh-Hans":
+        return `现在没有 ${level} 级别的模型能接手 ${task}，所以它留在原来运行的地方，直到额度在 ${time2} 重置。`;
+      case "zh-Hant":
+        return `現在沒有 ${level} 級別的模型能接手 ${task}，所以它留在原本執行的地方，直到額度在 ${time2} 重設。`;
+      case "en-XA":
+        return `[Ñö ${level} ɱöðéļ çáñ ţáķé ${task} ñöŵ, šö îţ šţáýš ŵĥéŕé îţ ŕûñš ûñţîļ îţš áļļöŵáñçé ŕéšéţš áţ ${time2}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No ‬${level}‮ model can take ‬${task}‮ now, so it stays where it runs until its allowance resets at ‬${time2}‮.‬`;
+    }
+    return `No ${level} model can take ${task} now, so it stays where it runs until its allowance resets at ${time2}.`;
+  }
+  function crewmateCarryOnWaitsResetUnknown(input2) {
+    const level = input2.level;
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع أي نموذج من مستوى ${level} تولّي ${task} الآن، لذا يبقى حيث يعمل. موعد تجدد حصته غير معروف.`;
+      case "cs":
+        return `Žádný model úrovně ${level} teď úkol ${task} nepřevezme, takže zůstává tam, kde běží. Kdy se jeho limit obnoví, není známo.`;
+      case "de":
+        return `Kein Modell der Stufe ${level} kann ${task} jetzt übernehmen, daher bleibt es, wo es läuft. Wann sich sein Kontingent erneuert, ist nicht bekannt.`;
+      case "es":
+        return `Ningún modelo de nivel ${level} puede encargarse de ${task} ahora, así que se queda donde se ejecuta. No se sabe cuándo se renueva su asignación.`;
+      case "fr":
+        return `Aucun modèle de niveau ${level} ne peut prendre ${task} maintenant, donc la tâche reste là où elle tourne. On ne sait pas quand son allocation se renouvelle.`;
+      case "ja":
+        return `${level} のモデルで今 ${task} を引き継げるものがないため、今の場所にとどまります。利用枠がいつリセットされるかはわかりません。`;
+      case "ko":
+        return `지금 ${task}을(를) 맡을 수 있는 ${level} 모델이 없어서 지금 실행 중인 곳에 그대로 있어요. 사용 한도가 언제 초기화되는지는 알 수 없어요.`;
+      case "pl":
+        return `Żaden model poziomu ${level} nie może teraz przejąć zadania ${task}, więc zostaje ono tam, gdzie działa. Nie wiadomo, kiedy jego limit się odnowi.`;
+      case "pt-BR":
+        return `Nenhum modelo de nível ${level} pode assumir ${task} agora, então ela fica onde está rodando. Não se sabe quando sua franquia é renovada.`;
+      case "ru":
+        return `Сейчас ни одна модель уровня ${level} не может взять задачу ${task}, поэтому она остаётся там, где работает. Когда обновится её лимит, неизвестно.`;
+      case "vi":
+        return `Hiện không có mô hình mức ${level} nào nhận được ${task}, nên tác vụ ở lại nơi đang chạy. Chưa biết khi nào hạn mức được đặt lại.`;
+      case "zh-Hans":
+        return `现在没有 ${level} 级别的模型能接手 ${task}，所以它留在原来运行的地方。额度何时重置还不知道。`;
+      case "zh-Hant":
+        return `現在沒有 ${level} 級別的模型能接手 ${task}，所以它留在原本執行的地方。額度何時重設還不知道。`;
+      case "en-XA":
+        return `[Ñö ${level} ɱöðéļ çáñ ţáķé ${task} ñöŵ, šö îţ šţáýš ŵĥéŕé îţ ŕûñš. Ŵĥéñ îţš áļļöŵáñçé ŕéšéţš îš ñöţ ķñöŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No ‬${level}‮ model can take ‬${task}‮ now, so it stays where it runs. When its allowance resets is not known.‬`;
+    }
+    return `No ${level} model can take ${task} now, so it stays where it runs. When its allowance resets is not known.`;
+  }
   function crewmateChange() {
     switch (currentLanguage()) {
       case "ar":
@@ -318194,6 +318305,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateApp,
     crewmateBrief,
     crewmateCard,
+    crewmateCarryOnNoLevel,
+    crewmateCarryOnWaitsReset,
+    crewmateCarryOnWaitsResetUnknown,
     crewmateChange,
     crewmateClaudeRanOutMoved,
     crewmateClaudeRunOutMoveFailed,
@@ -326247,6 +326361,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateApp": [],
     "crewmateBrief": [],
     "crewmateCard": [],
+    "crewmateCarryOnNoLevel": ["task"],
+    "crewmateCarryOnWaitsReset": ["level", "task", "time"],
+    "crewmateCarryOnWaitsResetUnknown": ["level", "task"],
     "crewmateChange": [],
     "crewmateClaudeRanOutMoved": ["account", "from"],
     "crewmateClaudeRunOutMoveFailed": ["detail", "from"],
@@ -350239,7 +350356,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     running: string().min(1).optional(),
     from: string().min(1).optional(),
     offered: string().min(1).optional(),
-    keepCrashHold: literal(true).optional()
+    keepCrashHold: literal(true).optional(),
+    /** A carry-on move (`MoveAsk.carryOn`), which runs at its turn's end by the same rule. */
+    carryOn: literal(true).optional()
   });
   const modelSwitchViewSchema = object({
     to: string().optional(),

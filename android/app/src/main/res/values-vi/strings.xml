@@ -1853,6 +1853,9 @@
     <string name="crewmateApp">Từ ứng dụng</string>
     <string name="crewmateBrief">Tóm tắt yêu cầu</string>
     <string name="crewmateCard">Thẻ</string>
+    <string name="crewmateCarryOnNoLevel">Bản ghi của %1$s không có mức nào để tiếp tục, nên tác vụ ở lại nơi đang chạy.</string>
+    <string name="crewmateCarryOnWaitsReset">Hiện không có mô hình mức %1$s nào nhận được %2$s, nên tác vụ ở lại nơi đang chạy cho đến khi hạn mức được đặt lại lúc %3$s.</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">Hiện không có mô hình mức %1$s nào nhận được %2$s, nên tác vụ ở lại nơi đang chạy. Chưa biết khi nào hạn mức được đặt lại.</string>
     <string name="crewmateChange">Pull request</string>
     <string name="crewmateClaudeRanOutMoved">%2$s đã hết hạn mức, nên tác vụ này tự chuyển sang tài khoản Claude %1$s; cuộc trò chuyện vẫn được giữ nguyên</string>
     <string name="crewmateClaudeRunOutMoveFailed">Không thể chuyển tác vụ này khỏi %2$s (đã hết hạn mức): %1$s</string>

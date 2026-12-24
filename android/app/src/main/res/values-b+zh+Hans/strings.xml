@@ -1853,6 +1853,9 @@
     <string name="crewmateApp">来自应用</string>
     <string name="crewmateBrief">任务说明</string>
     <string name="crewmateCard">卡片</string>
+    <string name="crewmateCarryOnNoLevel">%1$s 的记录里没有可以继续的级别，所以它留在原来运行的地方。</string>
+    <string name="crewmateCarryOnWaitsReset">现在没有 %1$s 级别的模型能接手 %2$s，所以它留在原来运行的地方，直到额度在 %3$s 重置。</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">现在没有 %1$s 级别的模型能接手 %2$s，所以它留在原来运行的地方。额度何时重置还不知道。</string>
     <string name="crewmateChange">拉取请求</string>
     <string name="crewmateClaudeRanOutMoved">%2$s 的额度已用完，这项任务已自动移到 Claude 账户 %1$s；它保留原来的对话</string>
     <string name="crewmateClaudeRunOutMoveFailed">这项任务无法从额度已用完的 %2$s 移走：%1$s</string>

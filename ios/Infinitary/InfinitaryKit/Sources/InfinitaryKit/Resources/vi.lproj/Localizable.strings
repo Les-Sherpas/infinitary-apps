@@ -1607,6 +1607,9 @@
 "crewmateApp" = "Từ ứng dụng";
 "crewmateBrief" = "Tóm tắt yêu cầu";
 "crewmateCard" = "Thẻ";
+"crewmateCarryOnNoLevel" = "Bản ghi của %1$@ không có mức nào để tiếp tục, nên tác vụ ở lại nơi đang chạy.";
+"crewmateCarryOnWaitsReset" = "Hiện không có mô hình mức %1$@ nào nhận được %2$@, nên tác vụ ở lại nơi đang chạy cho đến khi hạn mức được đặt lại lúc %3$@.";
+"crewmateCarryOnWaitsResetUnknown" = "Hiện không có mô hình mức %1$@ nào nhận được %2$@, nên tác vụ ở lại nơi đang chạy. Chưa biết khi nào hạn mức được đặt lại.";
 "crewmateChange" = "Pull request";
 "crewmateClaudeRanOutMoved" = "%2$@ đã hết hạn mức, nên tác vụ này tự chuyển sang tài khoản Claude %1$@; cuộc trò chuyện vẫn được giữ nguyên";
 "crewmateClaudeRunOutMoveFailed" = "Không thể chuyển tác vụ này khỏi %2$@ (đã hết hạn mức): %1$@";

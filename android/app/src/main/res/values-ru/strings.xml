@@ -2096,6 +2096,9 @@
     <string name="crewmateApp">От приложения</string>
     <string name="crewmateBrief">Постановка задачи</string>
     <string name="crewmateCard">Карточка</string>
+    <string name="crewmateCarryOnNoLevel">В записи задачи %1$s нет уровня, на котором её можно продолжить, поэтому она остаётся там, где работает.</string>
+    <string name="crewmateCarryOnWaitsReset">Сейчас ни одна модель уровня %1$s не может взять задачу %2$s, поэтому она остаётся там, где работает, пока её лимит не обновится в %3$s.</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">Сейчас ни одна модель уровня %1$s не может взять задачу %2$s, поэтому она остаётся там, где работает. Когда обновится её лимит, неизвестно.</string>
     <string name="crewmateChange">Пул-реквест</string>
     <string name="crewmateClaudeRanOutMoved">У аккаунта %2$s закончился лимит, поэтому эта задача сама перенеслась в аккаунт Claude %1$s; её разговор сохраняется</string>
     <string name="crewmateClaudeRunOutMoveFailed">Эту задачу не удалось перенести с аккаунта %2$s, у которого закончился лимит: %1$s</string>

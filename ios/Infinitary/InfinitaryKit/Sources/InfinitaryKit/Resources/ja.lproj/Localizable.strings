@@ -1607,6 +1607,9 @@
 "crewmateApp" = "アプリから";
 "crewmateBrief" = "依頼内容";
 "crewmateCard" = "カード";
+"crewmateCarryOnNoLevel" = "%1$@ の記録には続行できるレベルがないため、今の場所にとどまります。";
+"crewmateCarryOnWaitsReset" = "%1$@ のモデルで今 %2$@ を引き継げるものがないため、%3$@ に利用枠がリセットされるまで今の場所にとどまります。";
+"crewmateCarryOnWaitsResetUnknown" = "%1$@ のモデルで今 %2$@ を引き継げるものがないため、今の場所にとどまります。利用枠がいつリセットされるかはわかりません。";
 "crewmateChange" = "プルリクエスト";
 "crewmateClaudeRanOutMoved" = "%2$@ の利用枠を使い切ったため、このタスクは自動で Claude アカウント %1$@ に移りました。会話はそのまま続きます";
 "crewmateClaudeRunOutMoveFailed" = "利用枠を使い切った %2$@ からこのタスクを移せませんでした: %1$@";

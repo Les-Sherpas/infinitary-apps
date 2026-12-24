@@ -1693,6 +1693,9 @@ public enum PhoneMessages {
     public static func `crewmateApp`() -> String { PhoneWords.format("crewmateApp", []) }
     public static func `crewmateBrief`() -> String { PhoneWords.format("crewmateBrief", []) }
     public static func `crewmateCard`() -> String { PhoneWords.format("crewmateCard", []) }
+    public static func `crewmateCarryOnNoLevel`(`task`: String) -> String { PhoneWords.format("crewmateCarryOnNoLevel", [`task`]) }
+    public static func `crewmateCarryOnWaitsReset`(`level`: String, `task`: String, `time`: String) -> String { PhoneWords.format("crewmateCarryOnWaitsReset", [`level`, `task`, `time`]) }
+    public static func `crewmateCarryOnWaitsResetUnknown`(`level`: String, `task`: String) -> String { PhoneWords.format("crewmateCarryOnWaitsResetUnknown", [`level`, `task`]) }
     public static func `crewmateChange`() -> String { PhoneWords.format("crewmateChange", []) }
     public static func `crewmateClaudeRanOutMoved`(`account`: String, `from`: String) -> String { PhoneWords.format("crewmateClaudeRanOutMoved", [`account`, `from`]) }
     public static func `crewmateClaudeRunOutMoveFailed`(`detail`: String, `from`: String) -> String { PhoneWords.format("crewmateClaudeRunOutMoveFailed", [`detail`, `from`]) }
@@ -11139,6 +11142,9 @@ extension PhoneWords {
         "crewmateApp": [],
         "crewmateBrief": [],
         "crewmateCard": [],
+        "crewmateCarryOnNoLevel": ["task"],
+        "crewmateCarryOnWaitsReset": ["level", "task", "time"],
+        "crewmateCarryOnWaitsResetUnknown": ["level", "task"],
         "crewmateChange": [],
         "crewmateClaudeRanOutMoved": ["account", "from"],
         "crewmateClaudeRunOutMoveFailed": ["detail", "from"],

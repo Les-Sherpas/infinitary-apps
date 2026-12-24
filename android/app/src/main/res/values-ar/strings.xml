@@ -2258,6 +2258,9 @@
     <string name="crewmateApp">من التطبيق</string>
     <string name="crewmateBrief">التكليف</string>
     <string name="crewmateCard">البطاقة</string>
+    <string name="crewmateCarryOnNoLevel">لا يحمل سجل %1$s أي مستوى يمكن مواصلة العمل عليه، لذا يبقى حيث يعمل.</string>
+    <string name="crewmateCarryOnWaitsReset">لا يستطيع أي نموذج من مستوى %1$s تولّي %2$s الآن، لذا يبقى حيث يعمل حتى تتجدد حصته عند %3$s.</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">لا يستطيع أي نموذج من مستوى %1$s تولّي %2$s الآن، لذا يبقى حيث يعمل. موعد تجدد حصته غير معروف.</string>
     <string name="crewmateChange">طلب سحب</string>
     <string name="crewmateClaudeRanOutMoved">نفد رصيد %2$s، لذا انتقلت هذه المهمة تلقائيًا إلى حساب Claude %1$s؛ وتحتفظ بمحادثتها</string>
     <string name="crewmateClaudeRunOutMoveFailed">تعذّر نقل هذه المهمة من %2$s الذي نفد رصيده: %1$s</string>

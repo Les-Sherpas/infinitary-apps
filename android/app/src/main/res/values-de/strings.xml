@@ -1934,6 +1934,9 @@
     <string name="crewmateApp">Von der App</string>
     <string name="crewmateBrief">Der Auftrag</string>
     <string name="crewmateCard">Karte</string>
+    <string name="crewmateCarryOnNoLevel">%1$s hat keine Stufe in seinem Eintrag, auf der es weitergehen könnte, und bleibt daher, wo es läuft.</string>
+    <string name="crewmateCarryOnWaitsReset">Kein Modell der Stufe %1$s kann %2$s jetzt übernehmen, daher bleibt es, wo es läuft, bis sich sein Kontingent um %3$s erneuert.</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">Kein Modell der Stufe %1$s kann %2$s jetzt übernehmen, daher bleibt es, wo es läuft. Wann sich sein Kontingent erneuert, ist nicht bekannt.</string>
     <string name="crewmateChange">Pull Request</string>
     <string name="crewmateClaudeRanOutMoved">%2$s hat kein Kontingent mehr, daher wurde diese Aufgabe von selbst auf das Claude-Konto %1$s verschoben; die Unterhaltung bleibt erhalten</string>
     <string name="crewmateClaudeRunOutMoveFailed">Diese Aufgabe konnte nicht von %2$s wechseln, dessen Kontingent aufgebraucht ist: %1$s</string>

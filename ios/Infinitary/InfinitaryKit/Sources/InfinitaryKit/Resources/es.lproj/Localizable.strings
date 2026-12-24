@@ -1607,6 +1607,9 @@
 "crewmateApp" = "De la app";
 "crewmateBrief" = "El encargo";
 "crewmateCard" = "Tarjeta";
+"crewmateCarryOnNoLevel" = "%1$@ no tiene ningún nivel en su registro en el que continuar, así que se queda donde se ejecuta.";
+"crewmateCarryOnWaitsReset" = "Ningún modelo de nivel %1$@ puede encargarse de %2$@ ahora, así que se queda donde se ejecuta hasta que su asignación se renueve a las %3$@.";
+"crewmateCarryOnWaitsResetUnknown" = "Ningún modelo de nivel %1$@ puede encargarse de %2$@ ahora, así que se queda donde se ejecuta. No se sabe cuándo se renueva su asignación.";
 "crewmateChange" = "Solicitud de incorporación de cambios";
 "crewmateClaudeRanOutMoved" = "%2$@ agotó su asignación, así que esta tarea pasó sola a la cuenta de Claude %1$@; conserva su conversación";
 "crewmateClaudeRunOutMoveFailed" = "Esta tarea no pudo salir de %2$@, que agotó su asignación: %1$@";

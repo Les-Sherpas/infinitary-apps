@@ -2096,6 +2096,9 @@
     <string name="crewmateApp">Od aplikace</string>
     <string name="crewmateBrief">Zadání</string>
     <string name="crewmateCard">Karta</string>
+    <string name="crewmateCarryOnNoLevel">Úkol %1$s nemá v záznamu žádnou úroveň, na které by mohl pokračovat, takže zůstává tam, kde běží.</string>
+    <string name="crewmateCarryOnWaitsReset">Žádný model úrovně %1$s teď úkol %2$s nepřevezme, takže zůstává tam, kde běží, dokud se jeho limit neobnoví v %3$s.</string>
+    <string name="crewmateCarryOnWaitsResetUnknown">Žádný model úrovně %1$s teď úkol %2$s nepřevezme, takže zůstává tam, kde běží. Kdy se jeho limit obnoví, není známo.</string>
     <string name="crewmateChange">Pull request</string>
     <string name="crewmateClaudeRanOutMoved">Účet %2$s vyčerpal limit, takže se tento úkol sám přesunul na účet Claude %1$s; jeho konverzace zůstává zachována</string>
     <string name="crewmateClaudeRunOutMoveFailed">Tento úkol se nepodařilo přesunout z účtu %2$s, který vyčerpal limit: %1$s</string>

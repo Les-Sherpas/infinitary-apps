@@ -184,6 +184,14 @@ export type MoveAsk = {
    * for this task: a crash hold stays (`InboxStore.movedProvider`).
    */
   keepCrashHold?: true;
+  /**
+   * Carry the task on at its own level where it runs (docs/task-record.md,
+   * "Carrying on at the same level"): another account serving its model
+   * with room first, else its own shape routed again, refused when that
+   * serves below the level its newest routing row served. Names no model or
+   * level of its own.
+   */
+  carryOn?: true;
 };
 
 export type MoveTarget = {

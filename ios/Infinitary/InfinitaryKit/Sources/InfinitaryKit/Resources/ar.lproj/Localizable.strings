@@ -1607,6 +1607,9 @@
 "crewmateApp" = "من التطبيق";
 "crewmateBrief" = "التكليف";
 "crewmateCard" = "البطاقة";
+"crewmateCarryOnNoLevel" = "لا يحمل سجل %1$@ أي مستوى يمكن مواصلة العمل عليه، لذا يبقى حيث يعمل.";
+"crewmateCarryOnWaitsReset" = "لا يستطيع أي نموذج من مستوى %1$@ تولّي %2$@ الآن، لذا يبقى حيث يعمل حتى تتجدد حصته عند %3$@.";
+"crewmateCarryOnWaitsResetUnknown" = "لا يستطيع أي نموذج من مستوى %1$@ تولّي %2$@ الآن، لذا يبقى حيث يعمل. موعد تجدد حصته غير معروف.";
 "crewmateChange" = "طلب سحب";
 "crewmateClaudeRanOutMoved" = "نفد رصيد %2$@، لذا انتقلت هذه المهمة تلقائيًا إلى حساب Claude %1$@؛ وتحتفظ بمحادثتها";
 "crewmateClaudeRunOutMoveFailed" = "تعذّر نقل هذه المهمة من %2$@ الذي نفد رصيده: %1$@";
