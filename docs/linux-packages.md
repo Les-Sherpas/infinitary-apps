@@ -237,9 +237,10 @@ After the journey, the Ubuntu and Fedora containers check updates with no passwo
 `check-images.yml` fills each system's image once a day and when a push to main changes the packaging files, and `android-sdk` there does the same for the emulator's SDK packages; both live in the Actions cache, as `android-cache.yml` keeps Gradle's.
 The newest alpha's Ubuntu and Fedora packages and the Arch recipe rendered from the Ubuntu one tell the daily fill which dependencies to download (`scripts/fetch-published-linux-packages.sh`), so a release's check reads yesterday's repositories, not today's.
 A run of `linux-packages.yml` whose packaging files have no entry yet fills its own image from the packages it just built, in the check job and before the check installs, so a change to a package's dependencies is resolved against today's repositories in the run that makes it.
+Only a run on main saves the image it filled: another branch or a pull request restores only its own entries and main's, and each image serves only the job that filled it, so a branch's copy would help only its own reruns while its 13 images, about 5 GB, push main's entries out of the cache (`docs/testing.md`, "The Actions cache's room").
 An entry's key names the chip, the system, the base image and a hash of the files that decide its contents (`electron-builder.yml`, `electron-builder.linux.yml`, `packaging/linux/`, the check scripts, the recipes and the fill), so a check restores the newest entry for its packaging files, whoever filled it; the daily fill saves each day's image under its own key and deletes the older ones only after the new one is saved.
 A fill that fails saves nothing and deletes nothing, so the last good image stays and the run fails, which is the report; a check job whose own fill fails fails with it.
-GitHub keeps 10 GB of caches for the project and removes the least recently used first, so each image is a `docker save` of the filled container that the cache compresses.
+Past the project's cache limit GitHub removes the least recently used entries first, so each image is a `docker save` of the filled container that the cache compresses.
 
 A fill is the one place that meets the registries and mirrors, and it keeps what the checks used to carry:
 
