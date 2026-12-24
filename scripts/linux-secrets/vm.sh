@@ -17,7 +17,7 @@ mode=user
 if [[ $1 == noble ]]; then mode=device; fi
 payload=$(realpath "$2")
 work=$(mktemp -d)
-vm= chip=
+vm='' chip=''
 cleanup() {
   if [[ -n $vm ]]; then kill "$vm" 2>/dev/null || true; wait "$vm" || true; fi
   if [[ -n $chip ]]; then kill "$chip" 2>/dev/null || true; wait "$chip" || true; fi
@@ -45,8 +45,6 @@ write_files:
 EOF
 cloud-localds seed.img user-data
 cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
-accel=(-accel tcg -cpu max)
-if [[ -w /dev/kvm ]]; then accel=(-accel kvm -cpu host); fi
 ssh_opts=(-F /dev/null -i guest-key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=known -o ConnectTimeout=6 -o LogLevel=ERROR)
 remote() { ssh "${ssh_opts[@]}" -p 2222 sealcheck@127.0.0.1 "$@"; }
 last_boot=
@@ -56,9 +54,11 @@ boot() {
     swtpm socket --tpm2 --tpmstate dir=tpm --ctrl type=unixio,path=tpm.sock --terminate &
     chip=$!
     until [[ -S tpm.sock ]]; do kill -0 "$chip"; sleep 0.1; done
-    devices=(-chardev socket,id=chrtpm,path=tpm.sock -tpmdev emulator,id=chip,chardev=chrtpm -device tpm-tis,tpmdev=chip)
+    devices=(-chardev 'socket,id=chrtpm,path=tpm.sock' -tpmdev 'emulator,id=chip,chardev=chrtpm' -device 'tpm-tis,tpmdev=chip')
   fi
-  qemu-system-x86_64 -machine q35 "${accel[@]}" -m 2048 -smp 2 -display none -no-reboot -serial "file:$1.log" \
+  # The runner can lose KVM access between boots. Let each QEMU process
+  # try KVM and then software emulation with a CPU supported by both.
+  qemu-system-x86_64 -machine q35,accel=kvm:tcg -cpu max -m 2048 -smp 2 -display none -no-reboot -serial "file:$1.log" \
     -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
     -drive if=pflash,format=raw,file=vars.fd -drive "if=virtio,format=qcow2,file=$image" \
     -drive if=virtio,format=raw,file=seed.img,readonly=on -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22 "${devices[@]}" &
