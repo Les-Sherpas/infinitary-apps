@@ -413,12 +413,16 @@ export class LoadLine {
        */
       priority?: (taskId: string) => number | undefined;
       /**
-       * Whether the task's move off this computer waits for a safe pause: its
+       * The tasks whose move off this computer waits for a safe pause: their
        * waiting runs leave the line, each keeping its place with the home until
-       * the move ends, and its claims are refused, so the command holding the
-       * move ends. A running run stays in the line.
+       * the move ends, and their claims are refused, so the command holding the
+       * move ends. A running run stays in the line. The whole list, since the
+       * home finds it with one read however many tasks wait: a line whose place
+       * moves has every held claim ask again in one turn, and asking for each
+       * waiting task on each of them held the main thread for up to 618 ms
+       * with a hundred claims held (INF-17248).
        */
-      moving?: (taskId: string) => boolean;
+      moving?: () => ReadonlySet<string>;
       changed?: () => void;
       now?: () => number;
       /** Wall-clock time for journal lines and join times; admission keeps its monotonic clock. */
@@ -936,8 +940,11 @@ export class LoadLine {
 
   /** Takes every moving task's runs that no wrapper was told to start out of the line. */
   private leaveForMoves(): void {
-    const moving = oncePerTask((taskId) => this.options.moving?.(taskId) === true);
-    const leaving = this.held.filter((held) => !this.granted.has(held.id) && moving(held.taskId));
+    const moving = this.options.moving?.();
+    if (!moving?.size) return;
+    const leaving = this.held.filter(
+      (held) => !this.granted.has(held.id) && moving.has(held.taskId),
+    );
     // Only a waiting run keeps its place: an admission no wrapper collected
     // was never started, and leaves as any other uncollected admission does.
     if (leaving.length)
@@ -1757,7 +1764,7 @@ export function workLoadLine(
     ...options,
     scheduler: () => scheduler,
     overridden: (taskId) => overrides.has(taskId),
-    moving: (taskId) => moving.has(taskId),
+    moving: () => moving,
     priority: (taskId) => priorities.get(taskId),
   });
   return {
