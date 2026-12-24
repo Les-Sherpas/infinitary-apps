@@ -45,6 +45,7 @@ export const LEDGER: Ledger = {
   "inf:own-window:here": windowOnly,
   "inf:own-window:answer": windowOnly,
   "inf:own-window:focused": windowOnly,
+  "inf:own-window:secret-copy": windowOnly,
   "inf:voice:primed": windowOnly,
   "inf:settings:keys:get": windowOnly,
   "inf:settings:keys:set": windowOnly,

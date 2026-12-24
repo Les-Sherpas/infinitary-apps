@@ -304,5 +304,76 @@ describe("this computer's window, as a first mate a command started asks it", ()
       await again;
       expect(mine.clears()).toBe(2);
     });
+
+    // The rule, from docs/secrets.md ("Copying a value"): a Copy value's value goes only
+    // to a connection that is this computer's own window when it asks, at most once, and
+    // only while its write waits. Bounded check: every order of up to 4 of these events.
+    it("gives the value only to the own window, once, while the write waits, in every order of 4 events", async () => {
+      const EVENTS = ["take", "stranger", "former", "replace", "drop", "answer"] as const;
+      type Event = (typeof EVENTS)[number];
+      const orders: Event[][] = [[]];
+      for (let length = 1; length <= 4; length++)
+        for (const order of orders.filter((one) => one.length === length - 1))
+          for (const event of EVENTS) orders.push([...order, event]);
+      // A dropped window's ask ends a few promise steps later; nothing here waits on a timer.
+      const flush = async () => {
+        for (let step = 0; step < 10; step++) await Promise.resolve();
+      };
+      for (const order of orders) {
+        const { own, sent } = firstMate();
+        let current: ReturnType<typeof connection> | null = connection(["window-secret-copy"]);
+        const former: ReturnType<typeof connection>[] = [];
+        own.here(current.viewer);
+        const write = own
+          .secretClipboard(ownWriter().writer, "linux")
+          .write(Buffer.from(VALUE))
+          .catch(() => false);
+        const ask = sent[0];
+        const token = ask?.ask.kind === "secret-copy" ? (ask.ask.token ?? "") : "";
+        // What the rule allows, worked out from the events alone.
+        let waiting = true;
+        let given = 0;
+        for (const event of order) {
+          const takenBy =
+            event === "take"
+              ? current
+              : event === "stranger"
+                ? connection(["window-secret-copy"])
+                : event === "former"
+                  ? (former.at(-1) ?? null)
+                  : null;
+          if (event === "take" || event === "stranger" || event === "former") {
+            const allowed = event === "take" && current !== null && waiting && given === 0;
+            let got: string | null = null;
+            try {
+              if (takenBy) got = own.takeSecretCopy(takenBy.viewer, token).value;
+            } catch {
+              got = null;
+            }
+            expect(got !== null, `${order.join(",")}: ${event}`).toBe(allowed);
+            if (got !== null) {
+              expect(Buffer.from(got, "base64").toString("utf8")).toBe(VALUE);
+              given += 1;
+            }
+          } else if (event === "replace") {
+            if (current) former.push(current);
+            current = connection(["window-secret-copy"]);
+            own.here(current.viewer);
+          } else if (event === "drop") {
+            current?.drop();
+            if (current) waiting = false;
+            current = null;
+          } else {
+            own.answer(ask?.id ?? "", { kind: "secret-copy", written: true });
+            waiting = false;
+          }
+          await flush();
+        }
+        own.answer(ask?.id ?? "", { kind: "secret-copy", written: true });
+        await write;
+        expect(given).toBeLessThanOrEqual(1);
+      }
+      expect(orders).toHaveLength(1 + 6 + 36 + 216 + 1296);
+    });
   });
 });

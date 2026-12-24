@@ -192,6 +192,7 @@ export class OwnWindow {
             { kind: "secret-copy", step: "write", token },
             {
               ms: SECRET_COPY_ANSWER_MS,
+              // i18n-exempt: the copy ends unknown, and Settings shows its own catalog words for that.
               words: `Infinitary's window on this computer did not copy the value within ${SECRET_COPY_ANSWER_MS / 1000} seconds`,
             },
           );
