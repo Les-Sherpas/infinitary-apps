@@ -18,7 +18,8 @@
       "!src/core/runbooks/parts/map.js",
       "!src/core/runbooks/parts/map.*.js",
       "!tests/share-page/cards",
-      "!tests/helpers/readLedger.json"
+      "!tests/helpers/readLedger.json",
+      "!src/core/storage/migrationOrder.generated.ts"
     ]
   },
   "formatter": {
@@ -866,6 +867,8 @@
         "!tests/check-changed-base.test.ts",
         "!tests/push-proof.test.ts",
         "!tests/main-thread-waits-base.test.ts",
+        "!tests/migration-order.test.ts",
+        "!tests/page-notes.test.ts",
         "!tests/ensure-electron-installed.test.ts",
         "!tests/electron-builder-tools.test.ts",
         "!tests/pnpm-action.test.ts",
