@@ -297,8 +297,15 @@ abstract class SecretsJourney : Journey() {
     protected fun textOf(node: UiObject2): String? =
         node.text?.takeIf { it.isNotEmpty() } ?: node.findObject(By.text(ANY_WORDS))?.text
 
+    /**
+     * Waits for the card titled `title` to leave the row. While the keyboard is up a small phone's card scrolls its title
+     * out of sight, where UiAutomator finds none, so the app's own layout must hold no such title either: a card still
+     * waiting for the computer to finish its Keep has not gone.
+     */
     protected fun cardGone(title: String, timeout: Long = 20_000) {
-        if (!waitForGone(By.res("card-title").text(title), timeout)) fail("The card \"$title\" stayed\n${dump()}")
+        eventually("The card \"$title\" stayed", timeout) {
+            !exists(By.res("card-title").text(title)) && CardNodes.layout(instrumentation, "card-title")?.text != title
+        }
     }
 
     protected fun JSONObject.list(name: String): List<JSONObject> = optJSONArray(name)?.objects().orEmpty()
