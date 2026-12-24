@@ -4,7 +4,6 @@ import { expect, type Page, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import * as m from "../../src/shared/i18n/messages.generated";
 import type { TaskView } from "../../src/shared/tasks";
-import { REVIEW_CAREFULLY_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { cardBody } from "./frames";
@@ -23,7 +22,11 @@ import {
   PLAN_CRITIQUE_MARKER,
   planCritique,
 } from "./scenarios/planCritique";
-import { MOCK_CAREFUL_CARD_TITLE, reviewCarefully } from "./scenarios/reviewCarefully";
+import {
+  MOCK_CAREFUL_CARD_TITLE,
+  REVIEW_CAREFULLY_WORDS,
+  reviewCarefully,
+} from "./scenarios/reviewCarefully";
 import { MOCK_REVIEWED_CHANGE, reviewedTier } from "./scenarios/reviewedTier";
 import { expectNoCard, putAwayAndRestore, showCard, shownCard } from "./stack";
 import { starterFor } from "./starters";
