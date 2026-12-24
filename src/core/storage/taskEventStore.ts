@@ -514,20 +514,25 @@ export class TaskEventStore {
       .run(requestId, eventId);
   }
 
-  /** The messages whose tie to a task asked it this response request. */
+  /**
+   * The messages whose tie to a task asked it this response request. It
+   * names the task's kinds index: left to choose, SQLite seeks every
+   * message in the record by kind (`task_events_ref`) and tests each one's
+   * task, a disk read apiece when they are not in memory (INF-17271).
+   */
   requestAsks(taskId: string, requestId: string): string[] {
     return (
-      this.db
-        .prepare(
-          // i18n-exempt: SQL, never shown to a person
-          `SELECT events.ref AS ref FROM task_events AS events
+      prepared(
+        this.db,
+        // i18n-exempt: SQL, never shown to a person
+        `SELECT events.ref AS ref FROM task_events AS events
+         ${indexedBy(this.db, "task_events_task_kind_at")}
          CROSS JOIN json_each(CASE WHEN json_valid(events.data_json)
            THEN COALESCE(json_extract(events.data_json, '$.requests'), '[]') ELSE '[]' END) AS asked
          WHERE events.task_id = ? AND events.kind = 'ask' AND events.ref IS NOT NULL
            AND asked.value = ?
          ORDER BY events.id`,
-        )
-        .all(taskId, requestId) as { ref: string }[]
+      ).all(taskId, requestId) as { ref: string }[]
     ).map((row) => row.ref);
   }
 
