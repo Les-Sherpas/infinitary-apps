@@ -237,7 +237,8 @@ describe("an MCP server that asks for a sign-in", () => {
       // Check now lists without a key, and still leaves the row asking.
       await world.service.check("mcp-notes");
       expect(world.row()).toMatchObject({ health: "needs_reauth", firstSignIn: true });
-      expect((await world.list()).text).toBe(`Notes could not do that: ${ASKS}`);
+      // Asking, the row now refuses before the call is sent, as a signed-out one does.
+      expect((await world.list()).text).toBe(`Error: ${ASKS}`);
 
       // Its document is only where the 401 named it, so this sign-in used what the call heard.
       const view = await world.service.signInAgain("mcp-notes");
