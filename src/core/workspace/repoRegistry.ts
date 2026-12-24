@@ -1131,6 +1131,8 @@ export class RepoRegistry {
       !normalized.rebuilds?.length &&
       // The batches that ended in the last day stay for the Batches panel (docs/forge.md, "The Batches panel").
       !normalized.finished?.length &&
+      // An ended batch's versions stay for a repair declared after it (docs/delivery-rigor.md, "Repairs").
+      !normalized.endedVersions?.length &&
       // The captain's pause holds with nothing in line, so the next approval waits too.
       !normalized.paused;
     const json = empty ? null : JSON.stringify(batchRecordSchema.parse(normalized));

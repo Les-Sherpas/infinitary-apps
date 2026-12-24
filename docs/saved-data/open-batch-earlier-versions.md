@@ -9,7 +9,8 @@ once the record no longer names it with them (`OpenBatch.earlier`,
 `docs/forge.md`,
 "A held batch");
 `Batches.save` is its one writer,
-and a new batch starts without it.
+and a new batch starts without it,
+since the record keeps an ended batch's versions apart (`ended-batch-versions.md`).
 A batch saved by an earlier build has none,
 and only versions its branch leaves from then on are kept:
 a repair of a change approved on a version it left before reads the approved change from where it meets the default branch,

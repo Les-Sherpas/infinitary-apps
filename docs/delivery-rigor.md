@@ -748,13 +748,26 @@ A failed batch still needs a repair.
   its own and its early runs',
   which the record keeps,
   with every change each carried,
-  once the batch is combined again or a change leaves it (`OpenBatch.earlier`) - and where the approved head and `newBase` meet,
+  once the batch is combined again or a change leaves it (`OpenBatch.earlier`),
+  and each of those versions of a batch that has since merged,
+  closed,
+  stopped or moved to a new branch (`BatchRecord.endedVersions`,
+  `endedBuiltOnVersions`) - and where the approved head and `newBase` meet,
   whichever each of the others is an ancestor of; with no such one, where they meet.
+  An ended batch's versions stay on the record for 14 days after it ends (`ENDED_VERSIONS_KEPT_MS`,
+  over the longest measured between an approved version and its repair,
+  8.5 days),
+  and each keeps the tasks whose change it carried at a version that had not merged by then,
+  since it is never that change's own base;
+  a repair declared later reads the approved change from where the two meet.
+  They say only what an approved version was built on:
+  a repair's `newBase` is checked against the other versions alone (`changeBaseCandidates`),
+  so a repair that sits on an ended batch's version is refused.
   Another task's version under the approved head is read as the base too when no record of the change names it, since a crewmate may move its branch onto one by itself (`stackedOnVersions`, INF-17265): the nearest version recorded on another task's change in the project that holds the base above and each other such version.
   It counts only while that work goes in by itself: that task's change had a merge approval at one of its versions, the task did not close without its work merging, and the version carries no earlier version of this change.
   Any other work under the approved head goes in with it, so its paths count as the approved change's own.
   So a pure rebuild onto a newer base is declared `none` with no path named,
-  even for a change approved on a version of its batch's branch that the batch has since left,
+  even for a change approved on a version of its batch's branch that the batch has since left or that ended with its batch,
   and a path only a batch's other changes or the approved task under it changed is never counted.
   Once the builder rested while the approval waits, a repair runs in a fresh conversation on the same task, at Normal unless its batch sent the change back, and declares its version by the same rules (`docs/forge.md`, "A repair of an approved change").
   A change built on another task's approved version that has not merged names that task's newest approved version as `newBase` once it is moved onto it (docs/task-graph.md, "Following the part under it").

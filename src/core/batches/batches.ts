@@ -48,7 +48,7 @@ import {
 import type { MergeWait } from "../storage/taskRecordTypes";
 import { gitFailure } from "../workspace/git";
 import type { RepoRegistry } from "../workspace/repoRegistry";
-import { keptBatchVersions } from "./branchVersions";
+import { withBatchVersions } from "./branchVersions";
 import {
   type batchVersionIn,
   type Combined,
@@ -1740,9 +1740,9 @@ export class Batches {
   }
 
   private save(repoId: string, record: BatchRecord): BatchRecord {
-    // Every write passes here, so whichever step moves the open batch's branch, the version it
-    // moved from stays named while the batch is open.
-    const kept = keptBatchVersions(this.record(repoId), record);
+    // Every write passes here, so whichever step moves the open batch's branch or ends the
+    // batch, the version it moved from stays named.
+    const kept = withBatchVersions(this.record(repoId), record, this.options.now());
     // A batch that ended takes its checks reading with it.
     if (!kept.open && this.readings.delete(repoId)) this.options.checksRead?.(repoId);
     this.options.repos.recordBatch(repoId, kept);

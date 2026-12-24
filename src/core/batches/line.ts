@@ -17,7 +17,7 @@ import {
   repairTrialOf,
 } from "@shared/batches";
 import { BATCH_WAITING_WORDS } from "../forge";
-import { carriedBy, openBatchVersions } from "./branchVersions";
+import { carriedBy, carriedVersions, versionsCarryingOwn } from "./branchVersions";
 import { type Combined, LEFT_OUT_WORDS } from "./combine";
 import { behindNoteWords, goesBehind, type LineBehind, lineBehind, waitingOn } from "./lineBehind";
 import { type LineLoop, lineLoops } from "./lineLoops";
@@ -1586,35 +1586,24 @@ export function rebuildVersions(record: BatchRecord, taskId: string): string[] {
  * carried while it stayed open (`openBatchVersions`), a version in line or
  * in the open batch marked rebuilt on one (`onBatch`), and the held version
  * a fix was built on. Only versions that carry other changes and none of
- * its own, whichever of these names one: a version carrying an earlier
- * version of the change would hide that change's own files when its
- * difference is read from it. What a marked version carried is known only
- * from a tell or while its batch is open: a batch that closes unmerged
- * takes its versions with it (`reopened`), so a mark on one that carried
- * the change then names it.
+ * its own, whichever of these names one (`versionsCarryingOwn`): a version
+ * carrying an earlier version of the change would hide that change's own
+ * files when its difference is read from it. A version of a batch that has
+ * ended is among them only where a tell or a mark names it
+ * (`endedBuiltOnVersions` answers the others).
  */
 export function builtOnVersions(record: BatchRecord, taskId: string): string[] {
-  const told = record.rebuilds?.find((entry) => entry.taskId === taskId);
   const entries = [...record.line, ...(record.open?.members ?? [])].filter(
     (entry) => entry.taskId === taskId,
   );
-  const versions = [
-    ...(told ? [told, ...(told.earlier ?? [])] : []).map(({ on, members }) => ({
-      head: on,
-      members,
-    })),
-    ...openBatchVersions(record),
-  ];
   // An `onBatch` mark leaves the change itself out of its members (`builtOnBatch`) and a fix's
-  // held version names none, so only these lists say a marked version carried the change.
-  const carryingIt = new Set(
-    versions
-      .filter((version) => version.members.some((member) => member.taskId === taskId))
-      .map((version) => version.head),
-  );
+  // held version names none, so neither says whether a marked version carried the change.
+  const carryingIt = versionsCarryingOwn(record, taskId);
   return [
     ...new Set([
-      ...versions.filter((version) => version.members.length > 0).map((version) => version.head),
+      ...carriedVersions(record, taskId)
+        .filter((version) => version.members.length > 0)
+        .map((version) => version.head),
       ...entries.flatMap((entry) => (entry.onBatch ? [entry.onBatch.head] : [])),
       ...entries.flatMap((entry) => (entry.heldBase ? [entry.heldBase] : [])),
     ]),
