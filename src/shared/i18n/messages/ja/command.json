@@ -253,7 +253,7 @@
   "commandSettingsAutomation": "自動化を開く",
   "commandSettingsAutomationWords": "スケジュール, 予定, 定期, リマインダー, 一時停止",
   "commandSettingsCommunity": "コミュニティを開く",
-  "commandSettingsCommunityWords": "スター, discord, twitter, チャット",
+  "commandSettingsCommunityWords": "スター, discord, twitter",
   "commandSettingsFind": "設定項目を探す",
   "commandSettingsFindWords": "検索, 設定, 環境設定, オプション",
   "commandSettingsIntegrations": "連携を開く",

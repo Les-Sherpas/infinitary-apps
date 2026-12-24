@@ -1942,7 +1942,7 @@
     <string name="commandSettingsAutomation">Otevřít Automatizaci</string>
     <string name="commandSettingsAutomationWords">rozvrh, naplánované, opakované, připomenutí, pozastavit</string>
     <string name="commandSettingsCommunity">Otevřít Komunitu</string>
-    <string name="commandSettingsCommunityWords">hvězdička, discord, twitter, chat</string>
+    <string name="commandSettingsCommunityWords">hvězdička, discord, twitter</string>
     <string name="commandSettingsFind">Najít nastavení</string>
     <string name="commandSettingsFindWords">hledat, nastavení, předvolby, možnosti</string>
     <string name="commandSettingsIntegrations">Otevřít Integrace</string>

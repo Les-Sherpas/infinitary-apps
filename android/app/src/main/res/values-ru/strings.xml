@@ -1942,7 +1942,7 @@
     <string name="commandSettingsAutomation">Открыть раздел «Автоматизация»</string>
     <string name="commandSettingsAutomationWords">расписание, по расписанию, повторяющиеся, напоминание, пауза</string>
     <string name="commandSettingsCommunity">Открыть раздел «Сообщество»</string>
-    <string name="commandSettingsCommunityWords">звезда, discord, твиттер, чат</string>
+    <string name="commandSettingsCommunityWords">звезда, discord, твиттер</string>
     <string name="commandSettingsFind">Найти настройку</string>
     <string name="commandSettingsFindWords">поиск, настройки, параметры, опции</string>
     <string name="commandSettingsIntegrations">Открыть раздел «Интеграции»</string>

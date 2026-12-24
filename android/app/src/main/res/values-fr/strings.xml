@@ -1865,7 +1865,7 @@
     <string name="commandSettingsAutomation">Ouvrir Automatisation</string>
     <string name="commandSettingsAutomationWords">planifier, planifié, récurrent, rappel, pause</string>
     <string name="commandSettingsCommunity">Ouvrir Communauté</string>
-    <string name="commandSettingsCommunityWords">étoile, discord, twitter, discussion</string>
+    <string name="commandSettingsCommunityWords">étoile, discord, twitter</string>
     <string name="commandSettingsFind">Trouver un réglage</string>
     <string name="commandSettingsFindWords">rechercher, réglages, préférences, options</string>
     <string name="commandSettingsIntegrations">Ouvrir Intégrations</string>

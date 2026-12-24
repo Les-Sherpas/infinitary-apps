@@ -1788,7 +1788,7 @@
     <string name="commandSettingsAutomation">Automatisierung öffnen</string>
     <string name="commandSettingsAutomationWords">Zeitplan, geplant, wiederkehrend, Erinnerung, pausieren</string>
     <string name="commandSettingsCommunity">Community öffnen</string>
-    <string name="commandSettingsCommunityWords">Stern, Discord, Twitter, Chat</string>
+    <string name="commandSettingsCommunityWords">Stern, Discord, Twitter</string>
     <string name="commandSettingsFind">Eine Einstellung finden</string>
     <string name="commandSettingsFindWords">suchen, Einstellungen, Optionen</string>
     <string name="commandSettingsIntegrations">Integrationen öffnen</string>

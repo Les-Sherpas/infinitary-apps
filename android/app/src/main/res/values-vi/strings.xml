@@ -1711,7 +1711,7 @@
     <string name="commandSettingsAutomation">Mở Tự động hóa</string>
     <string name="commandSettingsAutomationWords">lịch trình, định kỳ, nhắc nhở, tạm dừng</string>
     <string name="commandSettingsCommunity">Mở Cộng đồng</string>
-    <string name="commandSettingsCommunityWords">sao, discord, twitter, trò chuyện</string>
+    <string name="commandSettingsCommunityWords">sao, discord, twitter</string>
     <string name="commandSettingsFind">Tìm một cài đặt</string>
     <string name="commandSettingsFindWords">tìm, cài đặt, tùy chọn</string>
     <string name="commandSettingsIntegrations">Mở Tích hợp</string>

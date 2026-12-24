@@ -1865,7 +1865,7 @@
     <string name="commandSettingsAutomation">Abrir Automação</string>
     <string name="commandSettingsAutomationWords">agendar, agendado, recorrente, lembrete, pausar</string>
     <string name="commandSettingsCommunity">Abrir Comunidade</string>
-    <string name="commandSettingsCommunityWords">estrela, discord, twitter, chat</string>
+    <string name="commandSettingsCommunityWords">estrela, discord, twitter</string>
     <string name="commandSettingsFind">Encontrar um ajuste</string>
     <string name="commandSettingsFindWords">buscar, ajustes, preferências, opções</string>
     <string name="commandSettingsIntegrations">Abrir Integrações</string>

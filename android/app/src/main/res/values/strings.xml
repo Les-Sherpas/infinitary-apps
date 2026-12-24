@@ -1788,7 +1788,7 @@
     <string name="commandSettingsAutomation">Open Automation</string>
     <string name="commandSettingsAutomationWords">schedule, scheduled, recurring, reminder, pause</string>
     <string name="commandSettingsCommunity">Open Community</string>
-    <string name="commandSettingsCommunityWords">star, discord, twitter, chat</string>
+    <string name="commandSettingsCommunityWords">star, discord, twitter</string>
     <string name="commandSettingsFind">Find a setting</string>
     <string name="commandSettingsFindWords">search, settings, preferences, options</string>
     <string name="commandSettingsIntegrations">Open Integrations</string>

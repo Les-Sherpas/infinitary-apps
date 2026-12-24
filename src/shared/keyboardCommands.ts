@@ -1269,6 +1269,19 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandSettingsRunbooksWords());
     },
   },
+  "runbooks.open-folder": {
+    get label() {
+      return m.commandRunbooksOpenFolder();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandRunbooksOpenFolderWords());
+    },
+  },
   // Settings → Community, chosen by name: it has no default key.
   "settings.community": {
     get label() {
@@ -1281,19 +1294,6 @@ export const KEYBOARD_COMMANDS = {
     keys: [],
     get searchWords() {
       return searchWords(m.commandSettingsCommunityWords());
-    },
-  },
-  "runbooks.open-folder": {
-    get label() {
-      return m.commandRunbooksOpenFolder();
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: false,
-    risk: "navigate",
-    keys: [],
-    get searchWords() {
-      return searchWords(m.commandRunbooksOpenFolderWords());
     },
   },
   // Settings → Usage (docs/usage.md), chosen by name: it has no default key.

@@ -1555,7 +1555,7 @@
   {"said":{"m":"commandSettingsAutomation"},"words":"Open Automation"},
   {"said":{"m":"commandSettingsAutomationWords"},"words":"schedule, scheduled, recurring, reminder, pause"},
   {"said":{"m":"commandSettingsCommunity"},"words":"Open Community"},
-  {"said":{"m":"commandSettingsCommunityWords"},"words":"star, discord, twitter, chat"},
+  {"said":{"m":"commandSettingsCommunityWords"},"words":"star, discord, twitter"},
   {"said":{"m":"commandSettingsFind"},"words":"Find a setting"},
   {"said":{"m":"commandSettingsFindWords"},"words":"search, settings, preferences, options"},
   {"said":{"m":"commandSettingsIntegrations"},"words":"Open Integrations"},

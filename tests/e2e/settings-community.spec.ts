@@ -1,10 +1,10 @@
 import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
-import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type GitHubStub, seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
+import { readSavedData } from "./savedData";
 import { runFromSearch } from "./windowKeys";
 
 /**
@@ -40,12 +40,10 @@ const starReads = (github: GitHubStub) =>
 
 /** When the first visit to the project's page was kept in an app's record, or null before one. */
 function visitedAt(userDataDir: string): number | null {
-  const db = openDatabase(userDataDir);
-  try {
-    return new SettingsStore(db).getReleaseTracking().starAsk?.openedAt ?? null;
-  } finally {
-    db.close();
-  }
+  return readSavedData(
+    userDataDir,
+    (db) => new SettingsStore(db).getReleaseTracking().starAsk?.openedAt ?? null,
+  );
 }
 
 /** The app on this computer, signed in to a stand-in GitHub where the person starred `starred`. */

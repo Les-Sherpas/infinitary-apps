@@ -1711,7 +1711,7 @@
     <string name="commandSettingsAutomation">自動化を開く</string>
     <string name="commandSettingsAutomationWords">スケジュール, 予定, 定期, リマインダー, 一時停止</string>
     <string name="commandSettingsCommunity">コミュニティを開く</string>
-    <string name="commandSettingsCommunityWords">スター, discord, twitter, チャット</string>
+    <string name="commandSettingsCommunityWords">スター, discord, twitter</string>
     <string name="commandSettingsFind">設定項目を探す</string>
     <string name="commandSettingsFindWords">検索, 設定, 環境設定, オプション</string>
     <string name="commandSettingsIntegrations">連携を開く</string>

@@ -2096,7 +2096,7 @@
     <string name="commandSettingsAutomation">فتح الأتمتة</string>
     <string name="commandSettingsAutomationWords">جدولة, مجدولة, متكررة, تذكير, إيقاف مؤقت</string>
     <string name="commandSettingsCommunity">فتح المجتمع</string>
-    <string name="commandSettingsCommunityWords">نجمة, discord, تويتر, دردشة</string>
+    <string name="commandSettingsCommunityWords">نجمة, discord, تويتر</string>
     <string name="commandSettingsFind">العثور على إعداد</string>
     <string name="commandSettingsFindWords">بحث, الإعدادات, التفضيلات, خيارات</string>
     <string name="commandSettingsIntegrations">فتح التكاملات</string>

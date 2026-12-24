@@ -1942,7 +1942,7 @@
     <string name="commandSettingsAutomation">Otwórz Automatyzację</string>
     <string name="commandSettingsAutomationWords">harmonogram, zaplanowane, cykliczne, przypomnienie, pauza</string>
     <string name="commandSettingsCommunity">Otwórz Społeczność</string>
-    <string name="commandSettingsCommunityWords">gwiazdka, discord, twitter, czat</string>
+    <string name="commandSettingsCommunityWords">gwiazdka, discord, twitter</string>
     <string name="commandSettingsFind">Znajdź ustawienie</string>
     <string name="commandSettingsFindWords">szukaj, ustawienia, preferencje, opcje</string>
     <string name="commandSettingsIntegrations">Otwórz Integracje</string>

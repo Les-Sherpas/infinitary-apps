@@ -1711,7 +1711,7 @@
     <string name="commandSettingsAutomation">打开自动化</string>
     <string name="commandSettingsAutomationWords">计划, 定时, 重复, 提醒, 暂停</string>
     <string name="commandSettingsCommunity">打开社区</string>
-    <string name="commandSettingsCommunityWords">点星, discord, twitter, 推特, 聊天</string>
+    <string name="commandSettingsCommunityWords">点星, discord, twitter, 推特</string>
     <string name="commandSettingsFind">查找设置项</string>
     <string name="commandSettingsFindWords">搜索, 设置, 偏好设置, 选项</string>
     <string name="commandSettingsIntegrations">打开集成</string>

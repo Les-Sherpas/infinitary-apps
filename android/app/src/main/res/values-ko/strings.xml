@@ -1711,7 +1711,7 @@
     <string name="commandSettingsAutomation">자동화 열기</string>
     <string name="commandSettingsAutomationWords">예약, 예약됨, 반복, 알림, 일시 정지</string>
     <string name="commandSettingsCommunity">커뮤니티 열기</string>
-    <string name="commandSettingsCommunityWords">별, discord, 디스코드, 트위터, 채팅</string>
+    <string name="commandSettingsCommunityWords">별, discord, 디스코드, 트위터</string>
     <string name="commandSettingsFind">설정 항목 찾기</string>
     <string name="commandSettingsFindWords">검색, 설정, 환경설정, 옵션</string>
     <string name="commandSettingsIntegrations">연동 열기</string>
