@@ -25,7 +25,7 @@ import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { TaskService } from "../tasks/taskService";
-import { installText } from "../workspace/installText";
+import { installSaid } from "../workspace/installText";
 import type { LandingRefusal } from "../workspace/landingRehearsal";
 import { defaultTaskBranch } from "../workspace/taskBranches";
 import { type MovedFolders, packHomeCopy, packWork, unpackWork } from "../workspace/workMove";
@@ -781,10 +781,8 @@ export class ComputerMoves {
         // Its record names the destination: the next tick reopens it there.
         this.options.tasks.note(
           taskId,
-          `it moved, but could not reopen yet: ${errorText(caught)}`,
-          {
-            news: true,
-          },
+          said("recordNoteCrewMovedNotReopened", { error: errorText(caught) }),
+          { news: true },
         );
       }
     } finally {
@@ -869,7 +867,7 @@ export class ComputerMoves {
         (caught): DependencyInstall => ({ outcome: "failed", ms: 0, error: errorText(caught) }),
       );
       if (install && install.outcome !== "skipped" && this.options.tasks.get(taskId))
-        this.options.tasks.note(taskId, installText(install), {
+        this.options.tasks.note(taskId, installSaid(install), {
           news: install.outcome === "failed",
           data: {
             install: install.outcome,
@@ -899,11 +897,12 @@ export class ComputerMoves {
         });
         return;
       }
-      const problem = `it moved, but could not reopen yet: ${errorText(caught)}`;
+      const fact = said("recordNoteCrewMovedNotReopened", { error: errorText(caught) });
+      const problem = englishOf(fact);
       const move = this.options.tasks.get(taskId)?.shape?.computer_move;
       if (move && move.problem !== problem) {
         this.options.tasks.placement.setComputerMove(taskId, { ...move, problem });
-        this.options.tasks.note(taskId, problem, { news: true });
+        this.options.tasks.note(taskId, fact, { news: true });
       }
     } finally {
       if (!held) this.computerMoving.delete(taskId);

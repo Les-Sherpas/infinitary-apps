@@ -1,7 +1,7 @@
 import type { BatchRecord } from "@shared/batches";
 import type { DeliveryFact, DoneWhy } from "@shared/deliveryFacts";
 import { overridePasses, softHoldWords } from "@shared/holds";
-import { said } from "@shared/i18n/said";
+import { said, saidPartSchema } from "@shared/i18n/said";
 import { TASK_CARD_VIA } from "@shared/provenance";
 import { assignedToFirstmate } from "@shared/routingPolicy";
 import { seatTool, seatWords } from "../axi/appToolWords";
@@ -400,7 +400,9 @@ export class DoneClose {
     if (dropped.length === 0) return "";
     this.host.tasks.note(
       record.id,
-      `The first mate dropped guidance waiting for its crewmate: ${dropped.map((message) => `"${message.excerpt}"`).join("; ")}`,
+      said("recordNoteCrewGuidanceDropped", {
+        messages: dropped.map((message) => `"${message.excerpt}"`).join("; "),
+      }),
       { news: false, actor: "firstmate" },
     );
     return `Dropped ${dropped.map((message) => `message ${message.id}`).join(", ")} from its crewmate's lane. `;
@@ -763,11 +765,11 @@ export class DoneClose {
     const { facts } = read;
     // A press on the record is the captain's own close, from the task card.
     const actor = fromRecord ? ("captain" as const) : ("firstmate" as const);
-    const said = words ? { captainWords: words, onWord: true } : {};
+    const byWord = words ? { captainWords: words, onWord: true } : {};
     const recorded = {
       why: why ?? "word",
       deliveryFacts: facts,
-      ...said,
+      ...byWord,
       ...(fromRecord ? { via: TASK_CARD_VIA } : {}),
     };
     // The record keeps every fact; the answer leaves out the one its own words already say.
@@ -798,12 +800,17 @@ export class DoneClose {
       const mergedIn = mergedInLine(
         pull ? { pull: changeName(record, pull.number) } : { commit: `${sha?.slice(0, 12)}` },
       );
+      // The close's line as a fact: the merge's own line, ended.
+      const linePart = saidPartSchema.safeParse(mergedIn.lineSaid);
       const merged = await this.settle.closeMerged(
         record,
         actor,
         {
           ok: true,
           text: `Merged in ${name}.`,
+          ...(linePart.success
+            ? { textSaid: said("recordClosedCrewMergedIn", { line: linePart.data }) }
+            : {}),
           ...mergedIn,
           ...(sha
             ? {
@@ -840,18 +847,21 @@ export class DoneClose {
     if (why === "answered") {
       const on = this.answerCarrier(record);
       const handedOn = this.host.tasks.capture.resultHandoffOf(record.id);
-      const text = on
-        ? `answered - its answer carries on in ${on.task.key || on.task.id} "${on.task.title}"`
+      const line = on
+        ? said("recordClosedCrewAnswerCarriesOn", {
+            key: on.task.key || on.task.id,
+            title: on.task.title,
+          })
         : handedOn
-          ? "answered - its reported result was handed on"
+          ? said("recordClosedCrewResultHandedOn")
           : record.outcome?.trim()
-            ? "answered - its crewmate reported the answer"
-            : "answered - its crewmate reported no answer";
+            ? said("recordClosedCrewAnswerReported")
+            : said("recordClosedCrewNoAnswerReported");
       return {
         status: "done",
         reason: "answered",
         actor: "firstmate",
-        text,
+        said: line,
         data: on ? on.data : handedOn ? { handedOn: true } : { reported: !!record.outcome?.trim() },
       };
     }
@@ -860,7 +870,7 @@ export class DoneClose {
         status: "done",
         reason: "released",
         actor: "firstmate",
-        text: `released outside this task: ${evidence}`,
+        said: said("recordClosedCrewReleasedOutside", { evidence: evidence ?? "" }),
         data: { releaseEvidence: evidence },
         delivery: {},
       };
@@ -877,11 +887,11 @@ export class DoneClose {
       status: "done",
       reason: "finished",
       actor: "firstmate",
-      text: onWord
-        ? "finished on the captain's word"
+      said: onWord
+        ? said("recordClosedCrewFinishedOnWord")
         : evidence
-          ? `finished: ${evidence}`
-          : "finished",
+          ? said("recordClosedFinishedWith", { words: evidence })
+          : said("recordClosedFinished"),
       data: {
         ...(evidence ? { completionEvidence: evidence } : {}),
         ...(noChange ? { noChange: true } : {}),

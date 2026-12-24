@@ -1,5 +1,6 @@
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import type { Said } from "@shared/i18n/said";
 import type {
   TaskBrowserAskKind,
   TaskBrowserControl,
@@ -207,7 +208,7 @@ export type Browser = {
  * How the captain handed a browser back to its crewmate: the notice its
  * next answer opens with, the task's timeline line, and its one wake.
  */
-export type HandBack = { notice: string; note: string; returned: BrowserReturned };
+export type HandBack = { notice: string; note: Said; returned: BrowserReturned };
 
 /**
  * What the task browsers' owners share: each of them, such as
@@ -240,7 +241,7 @@ export type BrowsersCore = {
   start(
     taskId: string,
     url: string,
-    opened: string,
+    opened: Said,
     options?: {
       captains?: boolean;
       kept?: boolean;

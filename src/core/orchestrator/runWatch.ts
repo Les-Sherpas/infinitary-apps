@@ -1,4 +1,5 @@
 import type { CheckRepairLedger } from "@shared/checkRepair";
+import { said } from "@shared/i18n/said";
 import type { RunChecks } from "@shared/tasks";
 import {
   allowanceResetOf,
@@ -424,9 +425,11 @@ export class RunWatcher {
     this.host.tasks.delivery.recordChangeEvidence(taskId, {
       runWatches: watches.filter((w) => w.runId !== watch.runId),
     });
-    this.host.tasks.note(taskId, `Stopped watching ${watch.name} (run ${watch.runId}).`, {
-      news: false,
-    });
+    this.host.tasks.note(
+      taskId,
+      said("recordNoteCrewRunWatchStopped", { name: watch.name, run: String(watch.runId) }),
+      { news: false },
+    );
   }
 
   private async end(

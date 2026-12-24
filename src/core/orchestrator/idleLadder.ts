@@ -2,7 +2,7 @@ import { type CardPlace, keepsCaptainTurn, ON_STACK, shownToCaptain } from "@sha
 import { type Card, cardWord } from "@shared/cards";
 import { said } from "@shared/i18n/said";
 import type { ProofAwaitingReader } from "@shared/liveValidation";
-import { answeringAgainLine, providerOutageFold } from "@shared/plainProblem";
+import { answeringAgainSaid, providerOutageFold } from "@shared/plainProblem";
 import type { KeptPutOff } from "@shared/putOff";
 import { formatDurationShort } from "@shared/quotaSignals";
 import type { WorkWait } from "@shared/recovery";
@@ -1098,7 +1098,7 @@ export class IdleLadder {
   ): void {
     this.host.inbox.endOutage(task.id);
     if (since !== null)
-      this.host.tasks.note(task.id, answeringAgainLine(failures), {
+      this.host.tasks.note(task.id, answeringAgainSaid(failures), {
         news: false,
         feed: true,
         data: { feedLine: true, feedOnce: providerOutageFold(since) },

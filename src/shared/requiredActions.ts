@@ -1,5 +1,6 @@
 import { z } from "zod";
 import * as m from "./i18n/messages.generated.ts";
+import { englishOf, type Said, type SaidPart, said, saidPart, wordSaid } from "./i18n/said.ts";
 import { type PlanEvent, planEventSchema } from "./planEvent.ts";
 import type { PlanChain } from "./planParts";
 import { type RequiredActionTerminal, requiredActionTerminalSchema } from "./terminalStep.ts";
@@ -241,19 +242,28 @@ export type RequiredActionOffer = {
 };
 
 export function captainActionResult(action: CaptainAction): string {
-  return action.state === "confirmed"
-    ? action.ran
-      ? action.ran.ssh
-        ? m.cardRequiredActionSshResult()
-        : "Ran in your terminal" // i18n-exempt: the existing task record wording
-      : "Confirmed by you"
-    : action.state === "checked"
-      ? "Checked by your first mate"
-      : action.state === "cancelled"
-        ? action.carriedBy
-          ? m.feedCarriedOnBy({ key: action.carriedBy })
-          : "Cancelled"
-        : "Waiting on you";
+  if (action.state === "confirmed" || action.state === "checked")
+    return englishOf(captainActionDoneSaid(action.state, action.ran));
+  return action.state === "cancelled"
+    ? action.carriedBy
+      ? m.feedCarriedOnBy({ key: action.carriedBy })
+      : // i18n-exempt: the task record's result line, as the other states' are
+        "Cancelled"
+    : "Waiting on you";
+}
+
+/**
+ * The close line of a step the captain or the first mate finished, as a
+ * fact (docs/i18n.md, "Saved facts"): its English is `captainActionResult`'s,
+ * and the record words it in the reader's language.
+ */
+export function captainActionDoneSaid(
+  done: "confirmed" | "checked",
+  ran: Pick<StepReceipt, "ssh"> | undefined,
+): Said {
+  if (done === "checked") return said("recordClosedTaskCheckedByFirstmate");
+  if (!ran) return said("recordClosedTaskConfirmedByYou");
+  return ran.ssh ? said("cardRequiredActionSshResult") : said("recordClosedTaskRanInTerminal");
 }
 
 /**
@@ -271,15 +281,21 @@ export type StepWayBack = z.infer<typeof stepWayBackSchema>;
 
 /** What brings a step's card up, in the reader's language; undefined when nothing is set to. */
 export function stepWayBackWords(wayBack: StepWayBack): string | undefined {
+  const back = stepWayBackSaid(wayBack);
+  return back && wordSaid(back);
+}
+
+/** `stepWayBackWords` as a fact, worded where it is shown; undefined when nothing is set to. */
+export function stepWayBackSaid(wayBack: StepWayBack): SaidPart | undefined {
   switch (wayBack.kind) {
     case "event":
-      return m.taskStatusStepBackOnEvent({ event: wayBack.event });
+      return saidPart("taskStatusStepBackOnEvent", { event: wayBack.event });
     case "work":
-      return m.taskStatusStepBackOnWork({ tasks: wayBack.work.join(", ") });
+      return saidPart("taskStatusStepBackOnWork", { tasks: wayBack.work.join(", ") });
     case "tag":
       return wayBack.tag
-        ? m.taskStatusStepBackOnTag({ tag: wayBack.tag })
-        : m.taskStatusStepBackOnAnyTag();
+        ? saidPart("taskStatusStepBackOnTag", { tag: wayBack.tag })
+        : saidPart("taskStatusStepBackOnAnyTag");
     case "none":
       return undefined;
   }

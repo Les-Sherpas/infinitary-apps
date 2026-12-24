@@ -36,6 +36,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Ask first | Demander d’abord | a Crew actions mode |
 | Asks first | Demande d’abord | |
 | Asks you (the other choice of that setting) | « Vous demande » | |
+| assessment (a repair's) | évaluation |  |
 | audit log / audit event | journal d’audit / événement d’audit | What Infinitary sends an organization's collector about what the crew did; masculine "journal", kept apart from a check's "journal" by "d’audit". |
 | Automatic review | Revue automatique | a Crew actions mode |
 | automation | automatisation | The Settings section and each scheduled prompt in it; feminine ("créée par votre second"). |
@@ -78,8 +79,10 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | crew section (a runbook's guidance for crewmates) | section de l’équipage | Feminine. |
 | Crew use (a secret's label for Always allowed or Asks you) | Utilisation par l’équipage | |
 | crewmate | équipier | Masculine; shorter than "membre d’équipage" and natural for one member of a crew. |
+| critique (a plan's) | critique |  |
 | custom API | API personnalisée | Feminine: "une API personnalisée". |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement | |
+| decision model | modèle de décision |  |
 | decision record | fiche de décision | What Contribution sends, as "fiche" already names a record; "anonymisées" for redacted. |
 | decisions / decision model | décisions / modèle de décision | |
 | default (a card question's option a skip sends) | par défaut | The option a skipped card question sends: "2 par défaut". |
@@ -119,6 +122,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | gate (the checks work passes before it merges) | point de contrôle | "Ici, rien ne passe par un point de contrôle"; kept apart from "les vérifications". |
 | Group Policy (Windows) | stratégie de groupe | Windows’s own French name. |
 | guest (an anonymous viewer of a shared card) | invité | "Invité 3"; masculine default. |
+| guidance (words held for a crewmate) | instructions |  |
 | harness (the program the crew runs in, which enforces its rules) | environnement d’exécution | "Infinitary est son propre environnement d’exécution". |
 | header (a request's) | en-tête | Masculine: "un en-tête". |
 | heartbeat (a computer's periodic report) | signal de vie | What each computer sends its organization's collector every few minutes. |
@@ -137,6 +141,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Intelligence | Intelligence | |
 | issue (where the project lives) | ticket | |
 | join (the phone joins a computer) | rejoindre | "Rejoindre votre ordinateur"; "In reach" is "À portée". |
+| kept job (a task left running) | travail en arrière-plan |  |
 | key (an integration's key) | clé | "clé Linear"; also "clé de récupération" for Secrets. |
 | keyboard key / shortcut | touche / raccourci | "Reset All Keys" is "Réinitialiser tous les raccourcis", because it resets shortcuts. |
 | keyring (a Linux secret store's) | trousseau | The store's own container for secrets, as GNOME Keyring names it. |
@@ -187,6 +192,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | policy address | adresse de stratégie | The HTTPS address an administrator serves a signed policy from. |
 | polkit authentication agent (Linux, the desktop program that asks for the password) | agent d’authentification polkit | The technical name Linux guides use; never an AI agent. |
 | PR #N | PR #N | Kept as is, in mono. |
+| practice version (of the next batch) | version d’essai |  |
 | priority: urgent / high / normal / low (a task's) | Urgente / Haute / Normale / Basse | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | projet | |
 | project files (a repository's `.infinitary` folder) | fichiers du projet | The docs page and glossary entry for the folder. |
@@ -218,6 +224,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | report (flag a model's words, the phone's Report) | signaler, signalement | "Signaler cette carte", "Envoyer le signalement". Not a crewmate's report (rapport). |
 | report (of a shared page, to Infinitary) | signaler, signalement | "Signaler cette page"; kept apart from "rapport", a crewmate's report. |
 | repository (one of a project's) | dépôt | "Ajouter un dépôt", "2 dépôts". Names one of a project's repositories, or the thing on GitHub. |
+| required action (a step only you can take) | étape requise |  |
 | reset (Infinitary on this computer) | réinitialiser | Settings → General's row that deletes everything the app keeps on this computer; apart from "effacer", which clears tasks only. |
 | resets | se renouvelle | "se renouvelle ven."; the allowance comes back, nothing is erased. |
 | review | revue | Feminine, so its verdict agrees: "Revue réussie", "bloquée". |
@@ -248,6 +255,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Startup disk | Disque de démarrage | The system volume, not a user-chosen disk name. |
 | Steer (button) | Orienter |  |
 | stop | arrêter | |
+| stop command (one a task registered) | commande d’arrêt |  |
 | story (a change's) | récit | |
 | subscription | abonnement | "Connectez un abonnement pour commencer". |
 | System resource scheduler (a computer's switch; heavy runs wait their turn) | Planificateur de ressources système | The per-computer switch under « Pendant qu’il travaille »; a name, so it keeps its capital mid-sentence. |
@@ -262,6 +270,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | the checks | les vérifications | "Les vérifications ont réussi", "ont échoué", "sont en cours"; their state alone agrees in the feminine plural, a run started by hand under the same label too: "réussies", "échouées", "annulées", "ignorées". |
 | the project's host | l’hébergeur du projet | |
 | the record (a task's record) | la fiche (de la tâche) | "Fiche de la tâche" as a label; "dossier" would collide with a folder. |
+| the task's lane (where its guidance waits) | file de messages de la tâche |  |
 | Theme: Device / Dark / Light | Thème : Appareil / Sombre / Clair |  |
 | this computer | cet ordinateur | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Ce téléphone; Cet iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
@@ -280,6 +289,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | version (replaces SHA, hash) | version | Feminine: "la version {version}", "une version plus récente". |
 | vote (on a shared card's options) | vote, voter | "Le vote est clos". |
 | waiting on others (sub-line under Working) | en attente d'autres personnes | |
+| warm working copy | copie de travail déjà prête |  |
 | watch (on a crewmate's change while its checks run) | suivi, suivre | "Le changement est suivi", "le suivi prend fin". |
 | web search (Settings > Intelligence list) | recherche web | Exa Free keeps its own name. |
 | where the project lives | là où le projet est hébergé | |
