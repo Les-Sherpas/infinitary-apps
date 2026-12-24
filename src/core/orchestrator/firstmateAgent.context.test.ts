@@ -206,6 +206,65 @@ describe("a crew row's heavy-run line wait", () => {
   });
 });
 
+describe("a crew row's job while its heavy run waits in its line", () => {
+  it("says the job waits in line rather than runs, and says running once its line admits the run", async () => {
+    // Outside issue #516 (INF-11765): the row said "running" beside its own
+    // line_wait. The job is the shell job running the waiting wrapper, as the
+    // home's job registry names it; the line job is ComputerLoads.oldestLineJob's.
+    const INSTALL = "infinitary-load-axi run --processors 4 --memory-mib 12288 -- pnpm install";
+    const started = Date.now();
+    let state: "waiting" | "running" = "waiting";
+    const fixture = setup({
+      seedTasks: [{ id: "deps", title: "Install the dependencies", status: "running" }],
+      hasRunningJobs: (taskId) => taskId === "deps",
+      oldestRunningJob: (taskId) =>
+        taskId === "deps" ? { jobId: "5d1e9c07", command: INSTALL, startedAt: started } : undefined,
+      oldestLineJob: (taskId) =>
+        taskId !== "deps"
+          ? undefined
+          : state === "waiting"
+            ? {
+                jobId: "load:home:9b2f4c1e-6a3d-4e8b-9f17-2c5d8a0e4b61",
+                command: "heavy run on this computer",
+                startedAt: started + 300,
+                lineState: "waiting",
+                waits: { computer: "this computer", ahead: 0, reason: "capacity" },
+              }
+            : {
+                jobId: "load:home:9b2f4c1e-6a3d-4e8b-9f17-2c5d8a0e4b61",
+                command: "heavy run on this computer",
+                startedAt: started + 300,
+                lineState: "running",
+              },
+    });
+    const { agent, session } = fixture;
+    const turn = async (words: string) => {
+      await agent.converse(words);
+      const context = decodeContext(session.prompts.at(-1) as string);
+      session.emitTurnEnd("Noted.");
+      session.resolveNextPrompt();
+      await tick();
+      return context as unknown as {
+        crew:
+          | { task_id: string; job?: string }[]
+          | { changed?: { task_id: string; job?: string }[] };
+      };
+    };
+    const row = (context: Awaited<ReturnType<typeof turn>>) =>
+      (Array.isArray(context.crew) ? context.crew : (context.crew?.changed ?? [])).find(
+        (entry) => entry.task_id === "deps",
+      );
+
+    const waiting = await turn("how is the install?");
+    expect(row(waiting)?.job).toBe(
+      `waiting in line since ${new Date(started).toISOString()}: ${INSTALL}`,
+    );
+    state = "running";
+    const admitted = await turn("and now?");
+    expect(row(admitted)?.job).toBe(`running since ${new Date(started).toISOString()}: ${INSTALL}`);
+  });
+});
+
 describe("INF-1117: scope snapshots follow changes and context lifetime", () => {
   it("serves scopes again after an app restart even when the saved project is unchanged", async () => {
     const before = setup();

@@ -37,6 +37,7 @@ import { JOB_BOUND_MS } from "./jobBound";
 import {
   type BoundJob,
   CHECK_BACK_BOUND,
+  type CrewJob,
   checkBackBoundOnce,
   checkBackBoundWake,
   checkBackPastBound,
@@ -159,6 +160,8 @@ export type IdleLadderHost = Pick<
   hasRunningJobs?: (taskId: string) => boolean;
   oldestRunningJob?: (taskId: string) => RunningJob | undefined;
   oldestBoundJob?: (taskId: string, now: number) => BoundJob | undefined;
+  /** The job its crewmate's words name, with its heavy run's wait (`crewJob`). */
+  crewJob?: (taskId: string, now: number) => CrewJob | undefined;
   /** A run of the task waits in its computer's heavy-run line (`CrewSupervisorOptions.lineRun`). */
   lineWaiting?: (taskId: string) => boolean;
   openCards(): Iterable<Card>;
@@ -1731,7 +1734,7 @@ export class IdleLadder {
     this.host.tasks.placement.setGate(taskId, null);
     this.host.tasks.turns.endIdle(taskId);
     const job = this.host.hasRunningJobs?.(taskId)
-      ? this.host.oldestRunningJob?.(taskId)
+      ? (this.host.crewJob?.(taskId, now) ?? this.host.oldestRunningJob?.(taskId))
       : undefined;
     void this.host.steer(taskId, timedWaitOver(gate, job, now, event)).catch((caught: unknown) => {
       // No conversation to resume: the ladder reads the task on its own clock.

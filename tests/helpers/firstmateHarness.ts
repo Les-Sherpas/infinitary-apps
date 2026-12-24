@@ -317,6 +317,10 @@ export function setup(
     captainPlaces?: ConstructorParameters<typeof CrewSupervisor>[0]["captainPlaces"];
     /** A task's run waiting in its computer's heavy-run line, as a fresh reading gives it. */
     lineRun?: ConstructorParameters<typeof CrewSupervisor>[0]["lineRun"];
+    /** The task's shell jobs and line runs, as the home's job registry and lines give them. */
+    hasRunningJobs?: ConstructorParameters<typeof CrewSupervisor>[0]["hasRunningJobs"];
+    oldestRunningJob?: ConstructorParameters<typeof CrewSupervisor>[0]["oldestRunningJob"];
+    oldestLineJob?: ConstructorParameters<typeof CrewSupervisor>[0]["oldestLineJob"];
     failCreate?: string;
     onCaptainTurnAccepted?: () => void;
     /** A live call's hook for the first mate's words said before its turn ends (`Calls.say`). */
@@ -420,6 +424,9 @@ export function setup(
     ...(options.crewSource ? { source: options.crewSource } : {}),
     ...(options.captainPlaces ? { captainPlaces: options.captainPlaces } : {}),
     ...(options.lineRun ? { lineRun: options.lineRun } : {}),
+    ...(options.hasRunningJobs ? { hasRunningJobs: options.hasRunningJobs } : {}),
+    ...(options.oldestRunningJob ? { oldestRunningJob: options.oldestRunningJob } : {}),
+    ...(options.oldestLineJob ? { oldestLineJob: options.oldestLineJob } : {}),
     bind: async (accountId) => fakeBinding(accountId),
     workspace: {
       createTaskWorktree: vi.fn(async (taskId: string, repoDir?: string) => ({

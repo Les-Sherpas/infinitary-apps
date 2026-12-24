@@ -45,6 +45,7 @@ import { premiumRetryPossible } from "./holds";
 import type { AccountServeability } from "./idleLadder";
 import { blockedText, gateText } from "./intake";
 import type { PersonalBriefFacts } from "./intentBrief";
+import { crewJob } from "./jobWakes";
 import { coveringApproval, keptMergeRestsNow } from "./mergeAuthorization";
 import { foldPriorityNotices, isPriorityNotice, withoutOlderNotices } from "./priorityNotice";
 import { candidateFrameBytes, overFrame, type Remark } from "./promptContext";
@@ -1096,14 +1097,23 @@ export class CrewFacts {
       record.status === "active" &&
       (this.core.options.hasRunningJobs?.(record.id) === true ||
         this.core.starts.clientJobStart(record.id) !== undefined);
-    const job = running ? this.core.starts.oldestJob(record.id) : undefined;
+    const job = running
+      ? crewJob(
+          this.core.starts.oldestJob(record.id),
+          this.core.options.oldestLineJob?.(record.id, now),
+        )
+      : undefined;
     const reportedAt =
       record.status === "active" ? this.core.options.tasks.lastReportAt(record.id) : undefined;
     const back = record.delivery?.checkBack;
     const waiting = record.status === "active" ? this.core.watch.namedWait(record.id) : undefined;
     const times: NonNullable<CrewStatusEntry["times"]> = {
       ...(job
-        ? { jobSince: job.startedAt, job: cutText(job.command.replace(/\s+/g, " "), 80) }
+        ? {
+            jobSince: job.startedAt,
+            job: cutText(job.command.replace(/\s+/g, " "), 80),
+            ...(job.waiting ? { jobWaiting: true as const } : {}),
+          }
         : {}),
       ...(waiting?.calls.length ? { calls: waiting.calls } : {}),
       ...(waiting?.steers
@@ -1115,7 +1125,8 @@ export class CrewFacts {
     const words = {
       ...(job
         ? {
-            job: `running ${formatDurationShort(now - job.startedAt)}: ${cutText(job.command.replace(/\s+/g, " "), 80)}`,
+            // A job whose heavy run still waits in its line has not started its program (#516).
+            job: `${job.waiting ? "waiting in line" : "running"} ${formatDurationShort(now - job.startedAt)}: ${cutText(job.command.replace(/\s+/g, " "), 80)}`,
           }
         : {}),
       ...(waiting?.words ? { waiting: waiting.words } : {}),

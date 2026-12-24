@@ -1054,6 +1054,46 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
       words:
         'The time this task was waiting for has come. Your background job is still running after 21m: "Run the long suite". Read its output so far: if it is stuck or waiting on something that will not come, stop it and say so; if it is still making progress, report again with check_back for your next look. Carry on from where you stopped.',
     },
+    // #516 (INF-11765): the job runs the waiting wrapper while its heavy run has not left its line.
+    {
+      name: "with a job whose heavy run waits behind others in its line",
+      wake: {
+        facts: {
+          kind: "timed-wait-over",
+          reason: "the dependency install",
+          job: {
+            command: "infinitary-load-axi run --processors 4 --memory-mib 12288 -- pnpm install",
+            runMs: 420_000,
+            jobId: "5d1e9c07",
+            waiting: { waitedMs: 360_000, computer: "Mac mini", ahead: 2, reason: "line" },
+          },
+        },
+      },
+      words:
+        'The time this task was waiting for has come (the dependency install). Your background job 5d1e9c07 has not started yet: its heavy run "infinitary-load-axi run --processors 4 --memory-mib 12288 -- pnpm install" has waited 6m in Mac mini\'s heavy-run line, with 2 runs ahead, and starts once the runs ahead of it have started. If you no longer need it, stop it with `infinitary-load-axi cancel 5d1e9c07` and say so; otherwise report again with check_back for your next look. Carry on from where you stopped.',
+    },
+    {
+      name: "with a job whose heavy run waits for disk space",
+      wake: {
+        facts: {
+          kind: "timed-wait-over",
+          job: {
+            command: "infinitary-load-axi run --processors 2 --memory-mib 4096 -- pnpm build",
+            runMs: 3_600_000,
+            jobId: "30d411a0",
+            waiting: {
+              waitedMs: 3_540_000,
+              computer: "this computer",
+              ahead: 1,
+              reason: "capacity",
+              disk: true,
+            },
+          },
+        },
+      },
+      words:
+        'The time this task was waiting for has come. Your background job 30d411a0 has not started yet: its heavy run "infinitary-load-axi run --processors 2 --memory-mib 4096 -- pnpm build" has waited 59m in this computer\'s heavy-run line, with 1 run ahead, and starts once the disk holding its work has free space again. If you no longer need it, stop it with `infinitary-load-axi cancel 30d411a0` and say so; otherwise report again with check_back for your next look. Carry on from where you stopped.',
+    },
     {
       name: "bare",
       wake: { facts: { kind: "timed-wait-over" } },
@@ -1073,6 +1113,35 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
       },
       words:
         'Your turn ended while your background job is still running after 7m: "pnpm vitest run". Nothing tells you if it stalls until it ends or runs for 2h. Report again with check_back: how many minutes until you look at it again, and what you wait for. The app wakes you then with the job\'s facts. If you are not waiting on it, say so in that report.',
+    },
+    // #516 (INF-11765): a job whose heavy run has not left its line has not started.
+    {
+      name: "with a job whose heavy run waits under memory pressure",
+      wake: {
+        facts: {
+          kind: "check-back-ask",
+          command: "infinitary-load-axi run --processors 4 --memory-mib 12288 -- pnpm install",
+          runMs: 420_000,
+          boundMs: 7_200_000,
+          waiting: { waitedMs: 360_000, computer: "Mac mini", ahead: 0, reason: "pressure" },
+        },
+      },
+      words:
+        "Your turn ended while your background job has not started yet: its heavy run \"infinitary-load-axi run --processors 4 --memory-mib 12288 -- pnpm install\" has waited 6m in Mac mini's heavy-run line, with no runs ahead, and starts once the computer's memory pressure eases. Nothing tells you when it starts. Report again with check_back: how many minutes until you look at it again, and what you wait for. The app wakes you then with the job's facts. If you are not waiting on it, say so in that report.",
+    },
+    {
+      name: "with a job whose heavy run waits for its computer's readings",
+      wake: {
+        facts: {
+          kind: "check-back-ask",
+          command: "infinitary-load-axi run --processors 2 --memory-mib 2048 -- pnpm test",
+          runMs: 60_000,
+          boundMs: 7_200_000,
+          waiting: { waitedMs: 60_000, computer: "Studio", ahead: 0, reason: "unavailable" },
+        },
+      },
+      words:
+        "Your turn ended while your background job has not started yet: its heavy run \"infinitary-load-axi run --processors 2 --memory-mib 2048 -- pnpm test\" has waited 1m in Studio's heavy-run line, with no runs ahead, and starts once the computer's readings come back. Nothing tells you when it starts. Report again with check_back: how many minutes until you look at it again, and what you wait for. The app wakes you then with the job's facts. If you are not waiting on it, say so in that report.",
     },
   ],
   // INF-11418: a lab run's demand and run time from a line journal, with a quiet stretch added.

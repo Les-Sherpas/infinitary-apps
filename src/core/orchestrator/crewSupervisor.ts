@@ -61,7 +61,7 @@ import { type HeartbeatWaits, IdleLadder } from "./idleLadder";
 import { InPlaceWork } from "./inPlaceWork";
 import { TaskIntake } from "./intake";
 import { IntegrationAsks } from "./integrationAsks";
-import { boundJob } from "./jobWakes";
+import { boundJob, crewJob } from "./jobWakes";
 import { mergeHold, standingAuthorization } from "./mergeAuthorization";
 import { MergeDirections } from "./mergeDirections";
 import { approvalOwner } from "./mergeIssuerWords";
@@ -885,6 +885,8 @@ export class CrewSupervisor {
       oldestRunningJob: (taskId) => this.starts.oldestJob(taskId),
       oldestBoundJob: (taskId, now) =>
         boundJob(this.starts.oldestJob(taskId), options.oldestLineJob?.(taskId, now)),
+      crewJob: (taskId, now) =>
+        crewJob(this.starts.oldestJob(taskId), options.oldestLineJob?.(taskId, now)),
       lineWaiting: (taskId) => options.lineRun?.(taskId) !== undefined,
       openCards: () => this.cards.values(),
       place: (id) => this.cards.place(id),

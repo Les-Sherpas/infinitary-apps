@@ -191,6 +191,16 @@ export class ComputerLoads {
       // means it held the line that long, never that it waited (`LineWait`).
       startedAt: now - (run.state === "running" ? (run.runningMs ?? run.ageMs) : run.ageMs),
       lineState: run.state,
+      ...(run.state === "waiting"
+        ? {
+            waits: {
+              computer: computer.label,
+              ahead: run.ahead,
+              ...(run.reason ? { reason: run.reason } : {}),
+              ...(run.diskFreeBytes !== undefined ? { disk: true as const } : {}),
+            },
+          }
+        : {}),
     };
   }
 

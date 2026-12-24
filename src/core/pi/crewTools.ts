@@ -178,6 +178,8 @@ export type CrewStatusEntry = {
   times?: {
     jobSince?: number;
     job?: string;
+    /** The job's heavy run still waits in its line, so its program has not started (#516). */
+    jobWaiting?: true;
     reportedAt?: number;
     checkBackUntil?: number;
     checkBackFor?: string;
