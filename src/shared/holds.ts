@@ -490,6 +490,15 @@ export function overrideRefusal(kinds: readonly HoldKind[]): string | undefined 
   return `Override refused: nothing was recorded. ${sentences.join(" ")}`;
 }
 
+/** Reads the sentences above by their opening, which a reader's own names for the tools leave as it is. */
+const HOLD_NAMED = /(?:Soft hold|This is the fixed limit) ([a-z-]+):/g;
+
+/** The hold a refusal's sentence names, the last one when it names several; undefined when it names none. */
+export function holdNamedIn(text: string): HoldKind | undefined {
+  const kind = [...text.matchAll(HOLD_NAMED)].at(-1)?.[1];
+  return kind && Object.hasOwn(HOLDS, kind) ? (kind as HoldKind) : undefined;
+}
+
 /**
  * `text` with every hold sentence taken out, for a line the captain reads:
  * the sentences speak to the agents who act on a refusal, and his own line

@@ -174,19 +174,21 @@ export function branchInProject(pull: ForgePull, project: string): boolean {
 
 export function readinessStops(
   place: string,
-): Record<Exclude<ForgeReadiness, "clean">, { stop: MergeStop; plain: string }> {
+): Record<
+  Exclude<ForgeReadiness, "clean">,
+  { stop: MergeStop; plain: string; plainSaid: SaidPart }
+> {
+  const held = (stop: MergeStop, plainSaid: SaidPart) => ({
+    stop,
+    plain: englishOf(plainSaid),
+    plainSaid,
+  });
   return {
-    conflict: { stop: "conflict", plain: "it conflicts with newer work in the project" },
-    behind: {
-      stop: "behind",
-      plain: "it is behind the main branch and must be brought up to date",
-    },
-    blocked: {
-      stop: "protected",
-      plain: `${place} holds it for a required review or another rule on the main branch`,
-    },
-    computing: { stop: "computing", plain: `${place} has not worked out whether it can merge yet` },
-    draft: { stop: "draft", plain: "its pull request is a draft" },
+    conflict: held("conflict", saidPart("settleHoldHostConflict")),
+    behind: held("behind", saidPart("settleHoldHostBehind")),
+    blocked: held("protected", saidPart("settleHoldHostRules", { place })),
+    computing: held("computing", saidPart("settleHoldHostComputing", { place })),
+    draft: held("draft", saidPart("settleHoldHostDraft")),
   };
 }
 
@@ -217,7 +219,7 @@ export function readinessStop(
     };
   }
   if (pull.readiness === "clean") return undefined;
-  const { stop, plain } = readinessStops(place)[pull.readiness];
+  const { stop, plain, plainSaid } = readinessStops(place)[pull.readiness];
   // A blocked pull request whose review still holds it waits for the
   // reviewers (docs/forge.md, "A review the host requires"); the captain
   // reads who in the kept merge's catalog words, the first mate here. A read
@@ -231,12 +233,19 @@ export function readinessStop(
     const who = reviewWho(review);
     // i18n-exempt: tool text the first mate reads, never shown to a person
     const waits = `Cannot merge yet: ${place} holds ${label} for a review (${review.state}${who ? `: ${who}` : ""}).`;
-    return { ok: false, text: `${waits} ${fixedHoldWords("host-rules")}`, plain, stop: "review" };
+    return {
+      ok: false,
+      text: `${waits} ${fixedHoldWords("host-rules")}`,
+      plain,
+      plainSaid,
+      stop: "review",
+    };
   }
   return {
     ok: false,
     text: `Cannot merge yet: ${place} reads ${label} as ${pull.readiness}. ${fixedHoldWords("host-rules")}`,
     plain,
+    plainSaid,
     stop,
   };
 }

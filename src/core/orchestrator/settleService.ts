@@ -143,7 +143,7 @@ export class SettleService {
       : readyPresentation(initial?.delivery?.presentation);
     return (head?: string, mark?: boolean): string | SettleRefusal | undefined => {
       const record = this.host.tasks.get(taskId);
-      if (!record || TaskService.isClosed(record)) return "the task closed";
+      if (!record || TaskService.isClosed(record)) return MERGE_HOLD_REFUSAL.closed;
       if (
         click &&
         record.delivery?.completionOffers?.some(
@@ -153,13 +153,13 @@ export class SettleService {
       )
         return englishOf(said("settleProjectAddressChanged"));
       if (signature !== JSON.stringify(this.host.tasks.policiesOf(record)))
-        return "its policies changed; recheck the current requirements before trying again";
-      if (this.locks.working(taskId)) return "its crewmate is still working";
+        return MERGE_HOLD_REFUSAL.settingsChanged;
+      if (this.locks.working(taskId)) return MERGE_HOLD_REFUSAL.crewmateWorking;
       if (!hasMerge(record, this.host.deliverableOf(record)))
         return `this work has no merge. ${fixedHoldWords("nothing-to-merge")}`;
       const destination = this.host.taskDelivery(taskId);
       if ((mode === "merge-pr") !== opensPullRequest(destination))
-        return "the requested destination does not match its current delivery policy";
+        return MERGE_HOLD_REFUSAL.destinationChanged;
       const gate = closeGateRefusal(this.host, taskId, mode, proceedWithOpen);
       if (gate) return gate;
       if (questionHead && head !== questionHead) return englishOf(said("mergeDirectionStale"));
@@ -282,7 +282,7 @@ export class SettleService {
     if (this.locks.working(taskId)) {
       return {
         ok: false,
-        text: "Cannot merge: the crewmate is still working; wait for its report or interrupt it first.",
+        text: `Cannot merge: ${MERGE_HOLD_REFUSAL.crewmateWorkingWait}`,
       };
     }
     const record = this.host.tasks.get(taskId);
@@ -400,7 +400,7 @@ export class SettleService {
     if (this.locks.working(taskId)) {
       return {
         ok: false,
-        text: "Cannot merge yet: the crewmate is still working; wait for its report or interrupt it first.",
+        text: `Cannot merge yet: ${MERGE_HOLD_REFUSAL.crewmateWorkingWait}`,
       };
     }
     const record = this.host.tasks.get(taskId);
@@ -453,6 +453,7 @@ export class SettleService {
         text: refusal ? `Cannot merge: ${refusal.text}` : result.text,
         ...(result.problem ? { problem: result.problem } : {}),
         ...(result.plain ? { plain: result.plain } : {}),
+        ...(result.plainSaid ? { plainSaid: result.plainSaid } : {}),
         ...(result.notGreen ? { notGreen: true } : {}),
         ...(result.stop ? { stop: result.stop } : {}),
         ...(result.mergeTask ? { mergeTask: result.mergeTask } : {}),
@@ -822,7 +823,7 @@ export class SettleService {
     if (this.locks.working(taskId)) {
       return {
         ok: false,
-        text: "Cannot merge yet: the crewmate is still working; wait for its report or interrupt it first.",
+        text: `Cannot merge yet: ${MERGE_HOLD_REFUSAL.crewmateWorkingWait}`,
       };
     }
     const record = this.host.tasks.get(taskId);
@@ -1352,7 +1353,7 @@ export class SettleService {
     return {
       ok: false,
       // i18n-exempt: a refusal served to the first mate, not shown to a person
-      text: `Cannot merge yet: the review's open ${one ? "question" : "questions"} ${names} ${one ? "waits" : "wait"} for the captain's answer, and the merge waits for it. ${seatWords(softHoldWords("decisions", "firstmate"))}`,
+      text: `Cannot merge yet: ${MERGE_HOLD_REFUSAL.reviewQuestions}${one ? "question" : "questions"} ${names} ${one ? "waits" : "wait"} for the captain's answer, and the merge waits for it. ${seatWords(softHoldWords("decisions", "firstmate"))}`,
       stop: "questions",
     };
   }
@@ -1611,7 +1612,7 @@ export function gateHoldWords(
   { gate, decision, allowance } = taskHolds(record, "merge", { passed }),
 ): string | undefined {
   if (!gate) return undefined;
-  if (decision) return "the task is parked on the captain";
-  if (allowance) return "the task is waiting for your plan's allowance";
-  return "the task is waiting for its scheduled continuation";
+  if (decision) return MERGE_HOLD_REFUSAL.parked;
+  if (allowance) return MERGE_HOLD_REFUSAL.allowance;
+  return MERGE_HOLD_REFUSAL.scheduled;
 }

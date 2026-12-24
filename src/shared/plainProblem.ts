@@ -6,6 +6,7 @@ import {
 } from "./authFailure";
 import { CLAUDE_ACCESS_REFUSED_LINE, type ClaudeAccessSource } from "./claudeAccess";
 import { HERE } from "./deviceNames";
+import { type HoldKind, holdNamedIn } from "./holds";
 import { formatTime } from "./i18n/format";
 import { englishOf, type Said, type SaidPart, said, saidPart } from "./i18n/said.ts";
 
@@ -215,13 +216,13 @@ const REVIEW_COPY_RULES: readonly Rule[] = [
 ];
 
 /**
- * The merge boundary's soft holds on a merge the captain did not click
- * (`SettleService`'s last look), in the words its refusal opens with. A
- * local merge throws that refusal from inside the land (`landTaskWork`), so
- * it reaches the feed as a problem, and these rules name the hold where the
- * fallback would ask the person to try a merge that would be held again
- * (#1408). The settle service builds each refusal from these, so the rule
- * and the refusal cannot drift apart.
+ * The merge boundary's refusals of a merge the captain did not click
+ * (`SettleService`'s last look), in the words each opens with. A local merge
+ * throws the refusal from inside the land (`landTaskWork`), so it reaches the
+ * feed as a problem; a merge where the project lives answers it as its text.
+ * These rules name the hold for both, where the fallback would ask the person
+ * to try a merge that would be held again (#1408). The settle owners build
+ * each refusal from these, so the rule and the refusal cannot drift apart.
  */
 // i18n-exempt: the refusal is served to the first mate and stays English; Activity reads the rules' catalog lines
 export const MERGE_HOLD_REFUSAL = {
@@ -229,11 +230,40 @@ export const MERGE_HOLD_REFUSAL = {
   openQuestion: (title: string) => `the open question "${title}" needs an answer`,
   storyNotReady: "the newest story is not ready at this version.",
   commitAfterCard: "another commit came after the merge card.",
+  parked: "the task is parked on the captain",
+  allowance: "the task is waiting for your plan's allowance",
+  scheduled: "the task is waiting for its scheduled continuation",
+  reviewQuestions: "the review's open ",
+  closed: "the task closed",
+  settingsChanged: "its policies changed; recheck the current requirements before trying again",
+  destinationChanged: "the requested destination does not match its current delivery policy",
+  crewmateWorking: "its crewmate is still working",
+  crewmateWorkingWait: "the crewmate is still working; wait for its report or interrupt it first.",
+  offerChecking: "The current merge offer is being checked.",
 } as const;
 
+const opensWith =
+  (...openings: readonly string[]) =>
+  (error: string) =>
+    openings.some((opening) => error.startsWith(opening));
+
+const namesHold =
+  (...kinds: readonly HoldKind[]) =>
+  (error: string) => {
+    const kind = holdNamedIn(error);
+    return kind !== undefined && kinds.includes(kind);
+  };
+
+/** A refusal the boundary already words from the catalog, read back as its message. */
+const wordedBy = (line: SaidPart): Rule => ({
+  test: (error) => error.startsWith(englishOf(line)),
+  line,
+});
+
+/** The specific reasons come first; a refusal none of them opens is named by the hold its sentence ends with. */
 const MERGE_HOLD_RULES: readonly Rule[] = [
   {
-    test: (error) => error.startsWith(MERGE_HOLD_REFUSAL.captainWait("")),
+    test: opensWith(MERGE_HOLD_REFUSAL.captainWait("")),
     line: saidPart("settleHoldCrewmateWaiting"),
   },
   {
@@ -241,14 +271,44 @@ const MERGE_HOLD_RULES: readonly Rule[] = [
     line: saidPart("settleHoldOpenQuestion"),
   },
   {
-    test: (error) => error.startsWith(MERGE_HOLD_REFUSAL.storyNotReady),
-    line: saidPart("settleHoldStoryNotReady"),
-  },
-  {
-    test: (error) => error.startsWith(MERGE_HOLD_REFUSAL.commitAfterCard),
+    test: opensWith(MERGE_HOLD_REFUSAL.commitAfterCard),
     line: saidPart("settleHoldCommitAfterCard"),
   },
+  { test: opensWith(MERGE_HOLD_REFUSAL.allowance), line: saidPart("settleHoldAllowance") },
+  { test: opensWith(MERGE_HOLD_REFUSAL.scheduled), line: saidPart("settleHoldScheduled") },
+  {
+    test: opensWith(MERGE_HOLD_REFUSAL.reviewQuestions),
+    line: saidPart("settleHoldReviewQuestions"),
+  },
+  {
+    test: (error) => error.replace(/\.$/, "") === MERGE_HOLD_REFUSAL.closed,
+    line: saidPart("settleHoldClosed"),
+  },
+  {
+    test: opensWith(MERGE_HOLD_REFUSAL.settingsChanged, MERGE_HOLD_REFUSAL.destinationChanged),
+    line: saidPart("settleHoldSettingsChanged"),
+  },
+  {
+    test: opensWith(MERGE_HOLD_REFUSAL.crewmateWorking, MERGE_HOLD_REFUSAL.crewmateWorkingWait),
+    line: saidPart("settleHoldCrewmateWorking"),
+  },
+  { test: opensWith(MERGE_HOLD_REFUSAL.offerChecking), line: saidPart("settleHoldOfferChecking") },
+  wordedBy(saidPart("mergeDirectionStale")),
+  wordedBy(saidPart("settleProjectAddressChanged")),
+  { test: namesHold("decisions"), line: saidPart("settleHoldDecision") },
+  { test: namesHold("story"), line: saidPart("settleHoldStoryNotReady") },
+  { test: namesHold("asks-first"), line: saidPart("settleHoldAsksFirst") },
+  { test: namesHold("waits", "parts"), line: saidPart("keptOpenWorkUnnamed") },
+  { test: namesHold("checks"), line: saidPart("settleHoldChecksUnfinished") },
+  { test: namesHold("draft-review-only"), line: saidPart("draftOnlyMergeHold") },
+  { test: namesHold("nothing-to-merge"), line: saidPart("settleHoldNothingToMerge") },
 ];
+
+/** The hold a refused merge's own text names (`SettleOutcome.text`), as a catalog line, or undefined when it names none. */
+export function mergeHoldSaid(text: string): string | SaidPart | undefined {
+  const refusal = text.replace(/^Cannot merge(?: yet)?: /, "");
+  return MERGE_HOLD_RULES.find((rule) => rule.test(refusal))?.line;
+}
 
 /** The model's context limit, as the first mate's own failure reads it. */
 const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";

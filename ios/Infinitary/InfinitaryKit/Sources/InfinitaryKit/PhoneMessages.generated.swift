@@ -8568,9 +8568,28 @@ public enum PhoneMessages {
     public static func `settleFollowupDeferred`() -> String { PhoneWords.format("settleFollowupDeferred", []) }
     public static func `settleFollowupDeferredSentence`() -> String { PhoneWords.format("settleFollowupDeferredSentence", []) }
     public static func `settleFollowupFilingVerdict`(`verdict`: String) -> String { PhoneWords.format("settleFollowupFilingVerdict", [`verdict`]) }
+    public static func `settleHoldAllowance`() -> String { PhoneWords.format("settleHoldAllowance", []) }
+    public static func `settleHoldAsksFirst`() -> String { PhoneWords.format("settleHoldAsksFirst", []) }
+    public static func `settleHoldChecksFailed`() -> String { PhoneWords.format("settleHoldChecksFailed", []) }
+    public static func `settleHoldChecksUnfinished`() -> String { PhoneWords.format("settleHoldChecksUnfinished", []) }
+    public static func `settleHoldChecksUnread`(`problem`: String) -> String { PhoneWords.format("settleHoldChecksUnread", [`problem`]) }
+    public static func `settleHoldClosed`() -> String { PhoneWords.format("settleHoldClosed", []) }
     public static func `settleHoldCommitAfterCard`() -> String { PhoneWords.format("settleHoldCommitAfterCard", []) }
     public static func `settleHoldCrewmateWaiting`() -> String { PhoneWords.format("settleHoldCrewmateWaiting", []) }
+    public static func `settleHoldCrewmateWorking`() -> String { PhoneWords.format("settleHoldCrewmateWorking", []) }
+    public static func `settleHoldDecision`() -> String { PhoneWords.format("settleHoldDecision", []) }
+    public static func `settleHoldHostBehind`() -> String { PhoneWords.format("settleHoldHostBehind", []) }
+    public static func `settleHoldHostComputing`(`place`: String) -> String { PhoneWords.format("settleHoldHostComputing", [`place`]) }
+    public static func `settleHoldHostConflict`() -> String { PhoneWords.format("settleHoldHostConflict", []) }
+    public static func `settleHoldHostDraft`() -> String { PhoneWords.format("settleHoldHostDraft", []) }
+    public static func `settleHoldHostRules`(`place`: String) -> String { PhoneWords.format("settleHoldHostRules", [`place`]) }
+    public static func `settleHoldNoPull`() -> String { PhoneWords.format("settleHoldNoPull", []) }
+    public static func `settleHoldNothingToMerge`() -> String { PhoneWords.format("settleHoldNothingToMerge", []) }
+    public static func `settleHoldOfferChecking`() -> String { PhoneWords.format("settleHoldOfferChecking", []) }
     public static func `settleHoldOpenQuestion`() -> String { PhoneWords.format("settleHoldOpenQuestion", []) }
+    public static func `settleHoldReviewQuestions`() -> String { PhoneWords.format("settleHoldReviewQuestions", []) }
+    public static func `settleHoldScheduled`() -> String { PhoneWords.format("settleHoldScheduled", []) }
+    public static func `settleHoldSettingsChanged`() -> String { PhoneWords.format("settleHoldSettingsChanged", []) }
     public static func `settleHoldStoryNotReady`() -> String { PhoneWords.format("settleHoldStoryNotReady", []) }
     public static func `settleIntoBranch`(`branch`: String) -> String { PhoneWords.format("settleIntoBranch", [`branch`]) }
     public static func `settleLinesGenerated`(`lines`: String) -> String { PhoneWords.format("settleLinesGenerated", [`lines`]) }
@@ -18021,9 +18040,28 @@ extension PhoneWords {
         "settleFollowupDeferred": [],
         "settleFollowupDeferredSentence": [],
         "settleFollowupFilingVerdict": ["verdict"],
+        "settleHoldAllowance": [],
+        "settleHoldAsksFirst": [],
+        "settleHoldChecksFailed": [],
+        "settleHoldChecksUnfinished": [],
+        "settleHoldChecksUnread": ["problem"],
+        "settleHoldClosed": [],
         "settleHoldCommitAfterCard": [],
         "settleHoldCrewmateWaiting": [],
+        "settleHoldCrewmateWorking": [],
+        "settleHoldDecision": [],
+        "settleHoldHostBehind": [],
+        "settleHoldHostComputing": ["place"],
+        "settleHoldHostConflict": [],
+        "settleHoldHostDraft": [],
+        "settleHoldHostRules": ["place"],
+        "settleHoldNoPull": [],
+        "settleHoldNothingToMerge": [],
+        "settleHoldOfferChecking": [],
         "settleHoldOpenQuestion": [],
+        "settleHoldReviewQuestions": [],
+        "settleHoldScheduled": [],
+        "settleHoldSettingsChanged": [],
         "settleHoldStoryNotReady": [],
         "settleIntoBranch": ["branch"],
         "settleLinesGenerated": ["lines"],

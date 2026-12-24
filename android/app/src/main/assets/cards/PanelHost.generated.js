@@ -282282,6 +282282,217 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your first mate’s verdict: ${verdict}`;
   }
+  function settleHoldAllowance() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتظر عودة رصيد باقتك - انتظر، أو ادمجها بنفسك`;
+      case "cs":
+        return `čeká, až se obnoví limit vašeho tarifu – počkejte, nebo ji slučte sami`;
+      case "de":
+        return `sie wartet, bis das Kontingent deines Tarifs wieder verfügbar ist – warte darauf oder führe sie selbst zusammen`;
+      case "es":
+        return `espera a que vuelva la asignación de tu plan: espérala o fusiónala tú`;
+      case "fr":
+        return `elle attend le retour de l’allocation de votre forfait – attendez, ou fusionnez-la vous-même`;
+      case "ja":
+        return `プランの利用枠が戻るのを待っています - そのまま待つか、自分でマージしてください`;
+      case "ko":
+        return `요금제의 사용 한도가 돌아오기를 기다리고 있어요. 기다리거나 직접 병합하세요`;
+      case "pl":
+        return `czeka, aż odnowi się limit twojego planu – poczekaj albo scal ją sam`;
+      case "pt-BR":
+        return `ela espera a franquia do seu plano voltar - aguarde ou mescle você mesmo`;
+      case "ru":
+        return `она ждёт, когда восстановится лимит вашего тарифа — подождите или выполните слияние сами`;
+      case "vi":
+        return `tác vụ đang chờ hạn mức gói của bạn có lại - hãy chờ, hoặc tự gộp`;
+      case "zh-Hans":
+        return `它在等你的套餐额度恢复——等一等，或者自己合并`;
+      case "zh-Hant":
+        return `它在等你的方案額度恢復，請稍候，或自己合併`;
+      case "en-XA":
+        return `[îţ îš ŵáîţîñĝ ƒöŕ ýöûŕ þļáñ'š áļļöŵáñçé ţö çöɱé ƀáçķ - ŵáîţ ƒöŕ îţ, öŕ þŕéšš Ṁéŕĝé ýöûŕšéļƒ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it is waiting for your plan's allowance to come back - wait for it, or press Merge yourself‬`;
+    }
+    return `it is waiting for your plan's allowance to come back - wait for it, or press Merge yourself`;
+  }
+  function settleHoldAsksFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قرار هذا الدمج لك - ادمجها من بطاقتها`;
+      case "cs":
+        return `o tomto sloučení rozhodujete vy – slučte ji z její karty`;
+      case "de":
+        return `über dieses Zusammenführen entscheidest du – führe sie auf ihrer Karte zusammen`;
+      case "es":
+        return `esta fusión la decides tú: fusiónala desde su tarjeta`;
+      case "fr":
+        return `cette fusion est à vous de décider – fusionnez-la depuis sa carte`;
+      case "ja":
+        return `このマージはあなたが決めます - カードからマージしてください`;
+      case "ko":
+        return `이 병합은 선장님이 결정해요. 카드에서 병합하세요`;
+      case "pl":
+        return `o tym scaleniu decydujesz ty – scal ją z jej karty`;
+      case "pt-BR":
+        return `esta mesclagem é você quem decide - mescle pelo cartão dela`;
+      case "ru":
+        return `это слияние решаете вы — выполните его на её карточке`;
+      case "vi":
+        return `bạn là người quyết định lần gộp này - hãy gộp từ thẻ của nó`;
+      case "zh-Hans":
+        return `这次合并由你决定——在它的卡片上合并`;
+      case "zh-Hant":
+        return `這次合併由你決定，請在它的卡片上合併`;
+      case "en-XA":
+        return `[ţĥîš ɱéŕĝé îš ýöûŕš ţö ðéçîðé - þŕéšš Ṁéŕĝé öñ îţš çáŕð ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮this merge is yours to decide - press Merge on its card‬`;
+    }
+    return `this merge is yours to decide - press Merge on its card`;
+  }
+  function settleHoldChecksFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت الفحوصات`;
+      case "cs":
+        return `kontroly selhaly`;
+      case "de":
+        return `die Überprüfungen sind fehlgeschlagen`;
+      case "es":
+        return `las comprobaciones fallaron`;
+      case "fr":
+        return `les vérifications ont échoué`;
+      case "ja":
+        return `チェックに失敗しました`;
+      case "ko":
+        return `검사가 실패했어요`;
+      case "pl":
+        return `kontrole niezaliczone`;
+      case "pt-BR":
+        return `as verificações falharam`;
+      case "ru":
+        return `проверки не пройдены`;
+      case "vi":
+        return `các kiểm tra đã thất bại`;
+      case "zh-Hans":
+        return `检查未通过`;
+      case "zh-Hant":
+        return `檢查未通過`;
+      case "en-XA":
+        return `[ţĥé çĥéçķš ƒáîļéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮the checks failed‬`;
+    }
+    return `the checks failed`;
+  }
+  function settleHoldChecksUnfinished() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تنجح كل الفحوصات بعد`;
+      case "cs":
+        return `ne všechny kontroly prošly`;
+      case "de":
+        return `noch sind nicht alle Überprüfungen erfolgreich`;
+      case "es":
+        return `no se superaron todas las comprobaciones`;
+      case "fr":
+        return `les vérifications n’ont pas toutes réussi`;
+      case "ja":
+        return `チェックがまだすべて合格していません`;
+      case "ko":
+        return `검사가 아직 모두 통과하지 않았어요`;
+      case "pl":
+        return `nie wszystkie kontrole są zaliczone`;
+      case "pt-BR":
+        return `nem todas as verificações passaram`;
+      case "ru":
+        return `не все проверки пройдены`;
+      case "vi":
+        return `các kiểm tra chưa đạt hết`;
+      case "zh-Hans":
+        return `检查尚未全部通过`;
+      case "zh-Hant":
+        return `檢查還沒有全部通過`;
+      case "en-XA":
+        return `[ţĥé çĥéçķš ĥáṽé ñöţ áļļ þáššéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the checks have not all passed‬`;
+    }
+    return `the checks have not all passed`;
+  }
+  function settleHoldChecksUnread(input2) {
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتعذّر قراءة الفحوصات: ${problem}`;
+      case "cs":
+        return `kontroly nelze přečíst: ${problem}`;
+      case "de":
+        return `die Überprüfungen können nicht gelesen werden: ${problem}`;
+      case "es":
+        return `no se pueden leer las comprobaciones: ${problem}`;
+      case "fr":
+        return `les vérifications ne peuvent pas être lues : ${problem}`;
+      case "ja":
+        return `チェックを読み取れません：${problem}`;
+      case "ko":
+        return `검사를 읽을 수 없어요: ${problem}`;
+      case "pl":
+        return `nie można odczytać kontroli: ${problem}`;
+      case "pt-BR":
+        return `não é possível ler as verificações: ${problem}`;
+      case "ru":
+        return `не удаётся прочитать проверки: ${problem}`;
+      case "vi":
+        return `không đọc được các kiểm tra: ${problem}`;
+      case "zh-Hans":
+        return `无法读取检查：${problem}`;
+      case "zh-Hant":
+        return `無法讀取檢查：${problem}`;
+      case "en-XA":
+        return `[ţĥé çĥéçķš çáññöţ ƀé ŕéáð: ${problem} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the checks cannot be read: ‬${problem}`;
+    }
+    return `the checks cannot be read: ${problem}`;
+  }
+  function settleHoldClosed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهمة مغلقة بالفعل`;
+      case "cs":
+        return `úkol je už uzavřený`;
+      case "de":
+        return `die Aufgabe ist bereits abgeschlossen`;
+      case "es":
+        return `la tarea ya está cerrada`;
+      case "fr":
+        return `la tâche est déjà close`;
+      case "ja":
+        return `タスクはすでに終了しています`;
+      case "ko":
+        return `작업이 이미 종료됐어요`;
+      case "pl":
+        return `zadanie jest już zamknięte`;
+      case "pt-BR":
+        return `a tarefa já está encerrada`;
+      case "ru":
+        return `задача уже закрыта`;
+      case "vi":
+        return `tác vụ đã đóng`;
+      case "zh-Hans":
+        return `任务已经关闭`;
+      case "zh-Hant":
+        return `任務已經關閉`;
+      case "en-XA":
+        return `[ţĥé ţášķ îš áļŕéáðý çļöšéð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the task is already closed‬`;
+    }
+    return `the task is already closed`;
+  }
   function settleHoldCommitAfterCard() {
     switch (currentLanguage()) {
       case "ar":
@@ -282352,6 +282563,358 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `its crewmate is waiting on you - answer it, or press Merge yourself`;
   }
+  function settleHoldCrewmateWorking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرد الطاقم الخاص بها ما زال يعمل - ادمجها بعد أن ينتهي`;
+      case "cs":
+        return `její člen posádky ještě pracuje – slučte ji, až skončí`;
+      case "de":
+        return `ihr Crewmitglied arbeitet noch – führe sie zusammen, sobald es fertig ist`;
+      case "es":
+        return `su tripulante sigue trabajando: fusiónala cuando termine`;
+      case "fr":
+        return `son équipier travaille encore – fusionnez-la dès qu’il aura fini`;
+      case "ja":
+        return `担当の乗組員がまだ作業中です - 終わったらマージしてください`;
+      case "ko":
+        return `선원이 아직 작업하고 있어요. 끝나면 병합하세요`;
+      case "pl":
+        return `jej członek załogi jeszcze pracuje – scal ją, gdy skończy`;
+      case "pt-BR":
+        return `o tripulante dela ainda está trabalhando - mescle quando ele terminar`;
+      case "ru":
+        return `её член экипажа ещё работает — выполните слияние, когда он закончит`;
+      case "vi":
+        return `thủy thủ của tác vụ vẫn đang làm việc - hãy gộp khi thủy thủ làm xong`;
+      case "zh-Hans":
+        return `它的船员还在工作——等船员做完再合并`;
+      case "zh-Hant":
+        return `負責的船員還在工作，等船員做完再合併`;
+      case "en-XA":
+        return `[îţš çŕéŵɱáţé îš šţîļļ ŵöŕķîñĝ - þŕéšš Ṁéŕĝé öñçé îţ ƒîñîšĥéš ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its crewmate is still working - press Merge once it finishes‬`;
+    }
+    return `its crewmate is still working - press Merge once it finishes`;
+  }
+  function settleHoldDecision() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتظر قرارك - أجب عنه، أو ادمجها بنفسك`;
+      case "cs":
+        return `čeká na vaše rozhodnutí – odpovězte, nebo ji slučte sami`;
+      case "de":
+        return `sie wartet auf deine Entscheidung – antworte darauf oder führe sie selbst zusammen`;
+      case "es":
+        return `espera tu decisión: respóndela o fusiónala tú`;
+      case "fr":
+        return `elle attend votre décision – répondez-y, ou fusionnez-la vous-même`;
+      case "ja":
+        return `あなたの判断を待っています - 答えるか、自分でマージしてください`;
+      case "ko":
+        return `선장님의 결정을 기다리고 있어요. 답하거나 직접 병합하세요`;
+      case "pl":
+        return `czeka na twoją decyzję – odpowiedz albo scal ją sam`;
+      case "pt-BR":
+        return `ela espera sua decisão - responda ou mescle você mesmo`;
+      case "ru":
+        return `она ждёт вашего решения — ответьте или выполните слияние сами`;
+      case "vi":
+        return `tác vụ đang chờ quyết định của bạn - hãy trả lời, hoặc tự gộp`;
+      case "zh-Hans":
+        return `它在等你做决定——回答它，或者自己合并`;
+      case "zh-Hant":
+        return `它在等你做決定，請回答，或自己合併`;
+      case "en-XA":
+        return `[îţ îš ŵáîţîñĝ ƒöŕ ýöûŕ ðéçîšîöñ - áñšŵéŕ îţ, öŕ þŕéšš Ṁéŕĝé ýöûŕšéļƒ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it is waiting for your decision - answer it, or press Merge yourself‬`;
+    }
+    return `it is waiting for your decision - answer it, or press Merge yourself`;
+  }
+  function settleHoldHostBehind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متأخرة عن الفرع الرئيسي ويجب تحديثها بآخر التغييرات`;
+      case "cs":
+        return `je pozadu za hlavní větví a musí se aktualizovat`;
+      case "de":
+        return `sie liegt hinter dem Hauptbranch und muss auf den neuesten Stand gebracht werden`;
+      case "es":
+        return `está por detrás de la rama principal y hay que ponerla al día`;
+      case "fr":
+        return `elle est en retard sur la branche principale et doit être mise à jour`;
+      case "ja":
+        return `メインブランチより遅れているため、最新の状態に更新する必要があります`;
+      case "ko":
+        return `기본 분기보다 뒤처져 있어서 최신 상태로 맞춰야 해요`;
+      case "pl":
+        return `jest w tyle za gałęzią główną i trzeba ją zaktualizować`;
+      case "pt-BR":
+        return `ela está atrás do branch principal e precisa ser atualizada`;
+      case "ru":
+        return `она отстаёт от основной ветки, и её нужно обновить`;
+      case "vi":
+        return `tác vụ đang chậm hơn nhánh chính và cần được cập nhật`;
+      case "zh-Hans":
+        return `它落后于主分支，需要更新到最新`;
+      case "zh-Hant":
+        return `它落後於主分支，需要更新到最新`;
+      case "en-XA":
+        return `[îţ îš ƀéĥîñð ţĥé ɱáîñ ƀŕáñçĥ áñð ɱûšţ ƀé ƀŕöûĝĥţ ûþ ţö ðáţé ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it is behind the main branch and must be brought up to date‬`;
+    }
+    return `it is behind the main branch and must be brought up to date`;
+  }
+  function settleHoldHostComputing(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يحدّد ${place} بعد ما إذا كان يمكن دمجها`;
+      case "cs":
+        return `${place} zatím neurčil, jestli ji lze sloučit`;
+      case "de":
+        return `${place} hat noch nicht ermittelt, ob sie zusammengeführt werden kann`;
+      case "es":
+        return `${place} todavía no ha determinado si se puede fusionar`;
+      case "fr":
+        return `${place} n’a pas encore déterminé si elle peut être fusionnée`;
+      case "ja":
+        return `${place} がマージできるかどうかをまだ判定していません`;
+      case "ko":
+        return `${place}에서 병합할 수 있는지 아직 판단하지 못했어요`;
+      case "pl":
+        return `serwis ${place} jeszcze nie ustalił, czy można ją scalić`;
+      case "pt-BR":
+        return `o ${place} ainda não determinou se ela pode ser mesclada`;
+      case "ru":
+        return `${place} пока не определяет, можно ли её слить`;
+      case "vi":
+        return `${place} chưa xác định được có thể gộp hay không`;
+      case "zh-Hans":
+        return `${place} 还没有判断出它能否合并`;
+      case "zh-Hant":
+        return `${place} 還沒判斷出它能不能合併`;
+      case "en-XA":
+        return `[${place} ĥáš ñöţ ŵöŕķéð öûţ ŵĥéţĥéŕ îţ çáñ ɱéŕĝé ýéţ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${place}‮ has not worked out whether it can merge yet‬`;
+    }
+    return `${place} has not worked out whether it can merge yet`;
+  }
+  function settleHoldHostConflict() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتعارض مع عمل أحدث في المشروع`;
+      case "cs":
+        return `koliduje s novější prací v projektu`;
+      case "de":
+        return `sie kollidiert mit neuerer Arbeit im Projekt`;
+      case "es":
+        return `choca con trabajo más reciente del proyecto`;
+      case "fr":
+        return `elle ne s’accorde pas avec un travail plus récent du projet`;
+      case "ja":
+        return `プロジェクトの新しい作業と食い違いがあります`;
+      case "ko":
+        return `프로젝트의 더 새로운 작업과 겹쳐요`;
+      case "pl":
+        return `rozmija się z nowszą pracą w projekcie`;
+      case "pt-BR":
+        return `há trabalho mais recente no projeto que não combina com ela`;
+      case "ru":
+        return `она расходится с более новой работой в проекте`;
+      case "vi":
+        return `không khớp với công việc mới hơn trong dự án`;
+      case "zh-Hans":
+        return `它与项目中较新的工作有冲突`;
+      case "zh-Hant":
+        return `它和專案裡較新的工作有衝突`;
+      case "en-XA":
+        return `[îţ çöñƒļîçţš ŵîţĥ ñéŵéŕ ŵöŕķ îñ ţĥé þŕöĵéçţ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it conflicts with newer work in the project‬`;
+    }
+    return `it conflicts with newer work in the project`;
+  }
+  function settleHoldHostDraft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب السحب الخاص بها مسودة`;
+      case "cs":
+        return `její pull request je zatím koncept`;
+      case "de":
+        return `ihr Pull Request ist ein Entwurf`;
+      case "es":
+        return `su solicitud de incorporación de cambios es un borrador`;
+      case "fr":
+        return `sa demande de tirage est un brouillon`;
+      case "ja":
+        return `プルリクエストがドラフトです`;
+      case "ko":
+        return `끌어오기 요청이 초안이에요`;
+      case "pl":
+        return `jej pull request jest wersją roboczą`;
+      case "pt-BR":
+        return `a solicitação de pull dela é um rascunho`;
+      case "ru":
+        return `её пул-реквест — черновик`;
+      case "vi":
+        return `pull request của nó đang ở trạng thái nháp`;
+      case "zh-Hans":
+        return `它的拉取请求还是草稿`;
+      case "zh-Hant":
+        return `它的 pull request 還是草稿`;
+      case "en-XA":
+        return `[îţš þûļļ ŕéǫûéšţ îš á ðŕáƒţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its pull request is a draft‬`;
+    }
+    return `its pull request is a draft`;
+  }
+  function settleHoldHostRules(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يوقفها ${place} لمراجعة مطلوبة أو قاعدة أخرى على الفرع الرئيسي`;
+      case "cs":
+        return `${place} ji zadržuje kvůli povinnému posouzení nebo jinému pravidlu hlavní větve`;
+      case "de":
+        return `${place} hält sie für ein erforderliches Review oder eine andere Regel auf dem Hauptbranch zurück`;
+      case "es":
+        return `${place} la retiene por una revisión obligatoria u otra regla de la rama principal`;
+      case "fr":
+        return `${place} la retient pour une revue requise ou une autre règle de la branche principale`;
+      case "ja":
+        return `必須のレビューまたはメインブランチの別のルールにより、${place} が保留しています`;
+      case "ko":
+        return `기본 분기의 필수 검토나 다른 규칙 때문에 ${place}에서 막고 있어요`;
+      case "pl":
+        return `serwis ${place} blokuje ją do czasu wymaganej recenzji lub z powodu innej reguły gałęzi głównej`;
+      case "pt-BR":
+        return `o ${place} a retém por uma revisão obrigatória ou outra regra do branch principal`;
+      case "ru":
+        return `${place} задерживает её из-за обязательного ревью или другого правила основной ветки`;
+      case "vi":
+        return `${place} đang giữ lại để chờ một lượt rà soát bắt buộc hoặc quy tắc khác trên nhánh chính`;
+      case "zh-Hans":
+        return `${place} 因主分支上的必需审查或其他规则而暂缓了它`;
+      case "zh-Hant":
+        return `${place} 因為主分支上的必要審查或其他規則而擋下它`;
+      case "en-XA":
+        return `[${place} ĥöļðš îţ ƒöŕ á ŕéǫûîŕéð ŕéṽîéŵ öŕ áñöţĥéŕ ŕûļé öñ ţĥé ɱáîñ ƀŕáñçĥ ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${place}‮ holds it for a required review or another rule on the main branch‬`;
+    }
+    return `${place} holds it for a required review or another rule on the main branch`;
+  }
+  function settleHoldNoPull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُعثر على طلب سحب مفتوح لها`;
+      case "cs":
+        return `nenašel se pro ni žádný otevřený pull request`;
+      case "de":
+        return `für sie wurde kein offener Pull Request gefunden`;
+      case "es":
+        return `no se encontró ninguna solicitud de incorporación de cambios abierta para ella`;
+      case "fr":
+        return `aucune demande de tirage ouverte n’a été trouvée pour elle`;
+      case "ja":
+        return `開いているプルリクエストが見つかりませんでした`;
+      case "ko":
+        return `열려 있는 끌어오기 요청을 찾지 못했어요`;
+      case "pl":
+        return `nie znaleziono dla niej otwartego pull requesta`;
+      case "pt-BR":
+        return `nenhuma solicitação de pull aberta foi encontrada para ela`;
+      case "ru":
+        return `для неё не найден открытый пул-реквест`;
+      case "vi":
+        return `không tìm thấy pull request nào đang mở cho tác vụ`;
+      case "zh-Hans":
+        return `没有找到它的开放拉取请求`;
+      case "zh-Hant":
+        return `找不到它開啟中的 pull request`;
+      case "en-XA":
+        return `[ñö öþéñ þûļļ ŕéǫûéšţ ŵáš ƒöûñð ƒöŕ îţ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮no open pull request was found for it‬`;
+    }
+    return `no open pull request was found for it`;
+  }
+  function settleHoldNothingToMerge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد ما يُدمج`;
+      case "cs":
+        return `není co sloučit`;
+      case "de":
+        return `es gibt nichts zusammenzuführen`;
+      case "es":
+        return `no hay nada que fusionar`;
+      case "fr":
+        return `il n’y a rien à fusionner`;
+      case "ja":
+        return `マージするものがありません`;
+      case "ko":
+        return `병합할 것이 없어요`;
+      case "pl":
+        return `nie ma czego scalać`;
+      case "pt-BR":
+        return `não há nada para mesclar`;
+      case "ru":
+        return `сливать нечего`;
+      case "vi":
+        return `không có gì để gộp`;
+      case "zh-Hans":
+        return `没有可合并的内容`;
+      case "zh-Hant":
+        return `沒有可以合併的內容`;
+      case "en-XA":
+        return `[ţĥéŕé îš ñöţĥîñĝ ţö ɱéŕĝé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮there is nothing to merge‬`;
+    }
+    return `there is nothing to merge`;
+  }
+  function settleHoldOfferChecking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما زال التطبيق يتحقق مما إذا كان هذا الدمج يحتاج إلى إجابتك - حاول مجددًا بعد قليل`;
+      case "cs":
+        return `aplikace ještě ověřuje, jestli toto sloučení potřebuje vaši odpověď – zkuste to za chvíli znovu`;
+      case "de":
+        return `die App prüft noch, ob dieses Zusammenführen deine Antwort braucht – versuch es gleich noch einmal`;
+      case "es":
+        return `la app aún comprueba si esta fusión necesita tu respuesta: vuelve a intentarlo en breve`;
+      case "fr":
+        return `l’app vérifie encore si cette fusion a besoin de votre réponse – réessayez sous peu`;
+      case "ja":
+        return `このマージにあなたの回答が必要かどうかをアプリがまだ確認しています - 少し待ってからもう一度試してください`;
+      case "ko":
+        return `이 병합에 선장님의 답이 필요한지 앱이 아직 확인하고 있어요. 잠시 뒤 다시 시도하세요`;
+      case "pl":
+        return `aplikacja jeszcze sprawdza, czy to scalenie wymaga twojej odpowiedzi – spróbuj ponownie za chwilę`;
+      case "pt-BR":
+        return `o app ainda está verificando se esta mesclagem precisa da sua resposta - tente de novo em breve`;
+      case "ru":
+        return `приложение ещё проверяет, нужен ли этому слиянию ваш ответ — попробуйте снова чуть позже`;
+      case "vi":
+        return `ứng dụng vẫn đang kiểm tra xem lần gộp này có cần bạn trả lời không - hãy thử lại sau giây lát`;
+      case "zh-Hans":
+        return `应用还在确认这次合并是否需要你回答——请稍后再试`;
+      case "zh-Hant":
+        return `Infinitary 還在確認這次合併是否需要你回答，請稍後再試`;
+      case "en-XA":
+        return `[ţĥé áþþ îš šţîļļ çĥéçķîñĝ ŵĥéţĥéŕ ţĥîš ɱéŕĝé ñééðš ýöûŕ áñšŵéŕ - ţŕý áĝáîñ šĥöŕţļý ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the app is still checking whether this merge needs your answer - try again shortly‬`;
+    }
+    return `the app is still checking whether this merge needs your answer - try again shortly`;
+  }
   function settleHoldOpenQuestion() {
     switch (currentLanguage()) {
       case "ar":
@@ -282386,6 +282949,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮a question about it is waiting for your answer - answer it, or press Merge yourself‬`;
     }
     return `a question about it is waiting for your answer - answer it, or press Merge yourself`;
+  }
+  function settleHoldReviewQuestions() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما زالت المراجعة تنتظر إجابتك`;
+      case "cs":
+        return `posouzení stále čeká na vaši odpověď`;
+      case "de":
+        return `das Review wartet noch auf deine Antwort`;
+      case "es":
+        return `la revisión aún espera tu respuesta`;
+      case "fr":
+        return `la revue attend encore votre réponse`;
+      case "ja":
+        return `レビューがあなたの回答を待っています`;
+      case "ko":
+        return `검토가 아직 답을 기다리고 있어요`;
+      case "pl":
+        return `recenzja nadal czeka na twoją odpowiedź`;
+      case "pt-BR":
+        return `a revisão ainda aguarda sua resposta`;
+      case "ru":
+        return `ревью всё ещё ждёт вашего ответа`;
+      case "vi":
+        return `lượt rà soát vẫn đang chờ câu trả lời của bạn`;
+      case "zh-Hans":
+        return `审查还在等你回答`;
+      case "zh-Hant":
+        return `審查還在等你回答`;
+      case "en-XA":
+        return `[ţĥé ŕéṽîéŵ îš šţîļļ ŵáîţîñĝ ƒöŕ ýöûŕ áñšŵéŕ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the review is still waiting for your answer‬`;
+    }
+    return `the review is still waiting for your answer`;
+  }
+  function settleHoldScheduled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من المقرر أن تُستأنف في وقت لاحق - انتظر، أو ادمجها بنفسك`;
+      case "cs":
+        return `má pokračovat až později – počkejte, nebo ji slučte sami`;
+      case "de":
+        return `sie geht erst zu einem späteren Zeitpunkt weiter – warte darauf oder führe sie selbst zusammen`;
+      case "es":
+        return `está previsto que siga más tarde: espera o fusiónala tú`;
+      case "fr":
+        return `elle doit reprendre plus tard – attendez, ou fusionnez-la vous-même`;
+      case "ja":
+        return `あとの時刻に続ける予定です - そのまま待つか、自分でマージしてください`;
+      case "ko":
+        return `나중에 이어서 하기로 되어 있어요. 기다리거나 직접 병합하세요`;
+      case "pl":
+        return `ma być kontynuowana później – poczekaj albo scal ją sam`;
+      case "pt-BR":
+        return `ela está marcada para continuar mais tarde - aguarde ou mescle você mesmo`;
+      case "ru":
+        return `она продолжится позже — подождите или выполните слияние сами`;
+      case "vi":
+        return `tác vụ được hẹn tiếp tục vào lúc khác - hãy chờ, hoặc tự gộp`;
+      case "zh-Hans":
+        return `它定在稍后继续——等一等，或者自己合并`;
+      case "zh-Hant":
+        return `它排定在稍後繼續，請稍候，或自己合併`;
+      case "en-XA":
+        return `[îţ îš šéţ ţö ĝö öñ áţ á ļáţéŕ ţîɱé - ŵáîţ ƒöŕ îţ, öŕ þŕéšš Ṁéŕĝé ýöûŕšéļƒ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it is set to go on at a later time - wait for it, or press Merge yourself‬`;
+    }
+    return `it is set to go on at a later time - wait for it, or press Merge yourself`;
+  }
+  function settleHoldSettingsChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت إعداداتها أثناء الدمج - ادمجها من جديد`;
+      case "cs":
+        return `během slučování se změnilo její nastavení – slučte ji znovu`;
+      case "de":
+        return `ihre Einstellungen haben sich während des Zusammenführens geändert – führe sie erneut zusammen`;
+      case "es":
+        return `sus ajustes cambiaron durante la fusión: vuelve a fusionarla`;
+      case "fr":
+        return `ses réglages ont changé pendant la fusion – fusionnez-la à nouveau`;
+      case "ja":
+        return `マージ中に設定が変わりました - もう一度マージしてください`;
+      case "ko":
+        return `병합하는 동안 설정이 바뀌었어요. 다시 병합하세요`;
+      case "pl":
+        return `jej ustawienia zmieniły się podczas scalania – scal ją ponownie`;
+      case "pt-BR":
+        return `as configurações dela mudaram durante a mesclagem - mescle de novo`;
+      case "ru":
+        return `её настройки изменились во время слияния — выполните слияние ещё раз`;
+      case "vi":
+        return `cài đặt của tác vụ đã thay đổi trong lúc gộp - hãy gộp lại`;
+      case "zh-Hans":
+        return `合并期间它的设置变了——请重新合并`;
+      case "zh-Hant":
+        return `合併期間它的設定變了，請重新合併`;
+      case "en-XA":
+        return `[îţš šéţţîñĝš çĥáñĝéð ŵĥîļé îţ ŵáš ɱéŕĝîñĝ - þŕéšš Ṁéŕĝé ţö ţŕý áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its settings changed while it was merging - press Merge to try again‬`;
+    }
+    return `its settings changed while it was merging - press Merge to try again`;
   }
   function settleHoldStoryNotReady() {
     switch (currentLanguage()) {
@@ -324197,9 +324865,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleFollowupDeferred,
     settleFollowupDeferredSentence,
     settleFollowupFilingVerdict,
+    settleHoldAllowance,
+    settleHoldAsksFirst,
+    settleHoldChecksFailed,
+    settleHoldChecksUnfinished,
+    settleHoldChecksUnread,
+    settleHoldClosed,
     settleHoldCommitAfterCard,
     settleHoldCrewmateWaiting,
+    settleHoldCrewmateWorking,
+    settleHoldDecision,
+    settleHoldHostBehind,
+    settleHoldHostComputing,
+    settleHoldHostConflict,
+    settleHoldHostDraft,
+    settleHoldHostRules,
+    settleHoldNoPull,
+    settleHoldNothingToMerge,
+    settleHoldOfferChecking,
     settleHoldOpenQuestion,
+    settleHoldReviewQuestions,
+    settleHoldScheduled,
+    settleHoldSettingsChanged,
     settleHoldStoryNotReady,
     settleIntoBranch,
     settleLinesGenerated,
@@ -332257,9 +332944,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleFollowupDeferred": [],
     "settleFollowupDeferredSentence": [],
     "settleFollowupFilingVerdict": ["verdict"],
+    "settleHoldAllowance": [],
+    "settleHoldAsksFirst": [],
+    "settleHoldChecksFailed": [],
+    "settleHoldChecksUnfinished": [],
+    "settleHoldChecksUnread": ["problem"],
+    "settleHoldClosed": [],
     "settleHoldCommitAfterCard": [],
     "settleHoldCrewmateWaiting": [],
+    "settleHoldCrewmateWorking": [],
+    "settleHoldDecision": [],
+    "settleHoldHostBehind": [],
+    "settleHoldHostComputing": ["place"],
+    "settleHoldHostConflict": [],
+    "settleHoldHostDraft": [],
+    "settleHoldHostRules": ["place"],
+    "settleHoldNoPull": [],
+    "settleHoldNothingToMerge": [],
+    "settleHoldOfferChecking": [],
     "settleHoldOpenQuestion": [],
+    "settleHoldReviewQuestions": [],
+    "settleHoldScheduled": [],
+    "settleHoldSettingsChanged": [],
     "settleHoldStoryNotReady": [],
     "settleIntoBranch": ["branch"],
     "settleLinesGenerated": ["lines"],
@@ -333210,6 +333916,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     const word = MESSAGES[fact.m];
     return word(input2);
+  }
+  // @__NO_SIDE_EFFECTS__
+  function englishOf(fact) {
+    return inLanguage(SOURCE_LANGUAGE, () => wordSaid(fact)) ?? "";
   }
   function wordedLine(line2) {
     if (!line2.said) return line2.text;
@@ -349804,227 +350514,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     text: string(),
     tools: array(observeLiveToolSchema)
   });
-  const HOST_UNREACHED_LINE = "could not reach the project's host - try again";
-  const FORGE_PLACE = String.raw`(?:GitHub|GitLab|[a-z0-9-]+(?:\.[a-z0-9-]+)+)`;
-  const ANSWERED = `^${FORGE_PLACE} answered`;
-  function answered(statuses) {
-    return new RegExp(`${ANSWERED} (?:${statuses}) to [A-Z]+ /`);
-  }
-  function isMergeConflict(error2) {
-    return error2 !== void 0 && (/^GitHub (?:answered 40[59] to PUT \S+\/merge(?:-async)?|did not merge \S+): .*(?:merge conflicts|not mergeable)/i.test(
-      error2
-    ) || new RegExp(`${ANSWERED} 4(?:06|22) to PUT \\S+/merge: Branch cannot be merged`).test(error2));
-  }
-  function isRunawayProviderError(error2) {
-    return /max_time_limit/i.test(error2) || /internal error during token generation/i.test(error2) || /timed out after/i.test(error2);
-  }
-  function isMessageTooBig(error2) {
-    return /\bWebSocket closed 1009\b/i.test(error2);
-  }
-  const SIGN_IN_LINE = "the provider did not accept your sign-in - sign in again";
-  const ALLOWANCE_LINE = "your plan's allowance ran out - it comes back when it resets";
-  const GIT_RULES = [
-    // The app's own sign-in where projects live (git integration PR 1.2):
-    // the forge seam's words for no sign-in, and a host's REST answers as the
-    // REST forges phrase them (`GitHub answered <status> to <request>`).
-    {
-      test: (error2) => /^Not signed in to [^()]+ \([a-z0-9.-]+\)/.test(error2),
-      line: `the app is not signed in where the project lives - sign in under Settings, Projects, or keep the project on ${HERE.this}`
-    },
-    {
-      test: (error2) => answered("401").test(error2),
-      line: `the project's host did not accept the sign-in on ${HERE.this} - sign in again under Settings, Projects`
-    },
-    {
-      test: (error2) => answered("403").test(error2),
-      line: "the project's host did not allow it - ask the project's owner for access"
-    },
-    {
-      test: (error2) => answered("404").test(error2),
-      line: "the project could not be found where it lives"
-    },
-    {
-      // The merge endpoint's refusal of a change that conflicts with newer
-      // work: retrying cannot help, bringing the change up to date does.
-      test: isMergeConflict,
-      line: "it conflicts with newer work in the project - its crewmate needs to bring it up to date"
-    },
-    {
-      test: (error2) => new RegExp(`^could not reach ${FORGE_PLACE}: `).test(error2) || answered("50[234]").test(error2),
-      line: HOST_UNREACHED_LINE
-    },
-    {
-      test: (error2) => /could not read (?:Username|Password) for '|Authentication failed for '|Permission denied \(publickey\)|gh auth login|HTTP 401: Bad credentials/.test(
-        error2
-      ),
-      line: `the project's host did not accept the sign-in on ${HERE.this}`
-    },
-    {
-      test: (error2) => /remote: Repository not found|Could not resolve to a Repository/.test(error2),
-      line: "the project could not be found where it lives"
-    },
-    {
-      test: (error2) => /Could not resolve host: |Failed to connect to \S+ port \d+|error connecting to api\.github\.com/.test(
-        error2
-      ),
-      line: HOST_UNREACHED_LINE
-    },
-    {
-      test: (error2) => /^The repository has uncommitted changes/m.test(error2),
-      line: "your project has edits that are not committed yet - commit or set them aside first"
-    },
-    {
-      test: (error2) => /^The repository is on a detached HEAD/m.test(error2),
-      line: "your project is not on a named branch - switch to one first"
-    },
-    {
-      test: (error2) => /hit a conflict; resolve it manually/.test(error2),
-      line: "could not bring it up to date - the work and your project changed the same place"
-    },
-    {
-      test: (error2) => /^\S+ is checked out at .+; switch that folder to another branch first\./m.test(error2),
-      line: /* @__PURE__ */ saidPart("settleBranchOpenElsewhere")
-    }
-  ];
-  const REVIEW_COPY_RULES = [
-    {
-      test: (error2) => /The working copy has edits; nothing was replaced\./.test(error2),
-      line: /* @__PURE__ */ saidPart("feedReviewCopyHasEdits")
-    },
-    {
-      test: (error2) => /The working copy has other commits; nothing was replaced\./.test(error2),
-      line: /* @__PURE__ */ saidPart("feedReviewCopyHasCommits")
-    },
-    {
-      test: (error2) => /The task's branch holds another commit; nothing was replaced\./.test(error2),
-      line: /* @__PURE__ */ saidPart("feedReviewBranchHasCommit")
-    }
-  ];
-  const MERGE_HOLD_REFUSAL = {
-    captainWait: (reason) => `the crewmate is waiting on the captain: ${reason}`,
-    openQuestion: (title) => `the open question "${title}" needs an answer`,
-    storyNotReady: "the newest story is not ready at this version.",
-    commitAfterCard: "another commit came after the merge card."
-  };
-  const MERGE_HOLD_RULES = [
-    {
-      test: (error2) => error2.startsWith(MERGE_HOLD_REFUSAL.captainWait("")),
-      line: /* @__PURE__ */ saidPart("settleHoldCrewmateWaiting")
-    },
-    {
-      test: (error2) => /^the open question "[\s\S]*" needs an answer\./.test(error2),
-      line: /* @__PURE__ */ saidPart("settleHoldOpenQuestion")
-    },
-    {
-      test: (error2) => error2.startsWith(MERGE_HOLD_REFUSAL.storyNotReady),
-      line: /* @__PURE__ */ saidPart("settleHoldStoryNotReady")
-    },
-    {
-      test: (error2) => error2.startsWith(MERGE_HOLD_REFUSAL.commitAfterCard),
-      line: /* @__PURE__ */ saidPart("settleHoldCommitAfterCard")
-    }
-  ];
-  const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
-  const RULES = [
-    ...MERGE_HOLD_RULES,
-    ...GIT_RULES,
-    ...REVIEW_COPY_RULES,
-    {
-      test: (error2) => isAuthFailureMessage(error2) || error2.includes("No signed-in model"),
-      line: SIGN_IN_LINE,
-      readsClass: true
-    },
-    { test: isRunawayProviderError, line: "the model ran out of time on its answer - try again" },
-    {
-      // Checked before the rate limit: a 429 that says the allowance is spent
-      // is the allowance, not a request to slow down.
-      test: (error2) => /\b(?:insufficient_quota|quota exceeded|exceeded your current quota|usage limit|out of credits)\b/i.test(
-        error2
-      ),
-      line: ALLOWANCE_LINE,
-      readsClass: true
-    },
-    {
-      test: (error2) => /^\s*429\b|\(429\)|\b(?:status(?:\s+code)?|code)["']?\s*[:=]?\s*["']?429\b|\brate[_ -]?limit|\btoo many requests\b/i.test(
-        error2
-      ),
-      line: "the provider asked to slow down - try again shortly",
-      readsClass: true
-    },
-    {
-      test: (error2) => /\b(?:context[_ ]length|context window|maximum context|prompt is too long|context_length_exceeded)\b/i.test(
-        error2
-      ) || isMessageTooBig(error2),
-      line: CONVERSATION_FULL_LINE
-    },
-    { test: isConnectionFailure, line: "could not reach the provider - try again" },
-    {
-      test: (error2) => /^\s*5\d\d\b|\(5\d\d\)|\b(?:status(?:\s+code)?|code|upstream)["']?\s*[:=]?\s*["']?5\d\d\b|\boverloaded\b|\binternal server error\b|\bservice unavailable\b|\bbad gateway\b/i.test(
-        error2
-      ),
-      line: "the provider had a problem on its side - try again"
-    },
-    {
-      test: (error2) => /\bENOENT\b|\bcommand not found\b/i.test(error2),
-      line: `something it needed is missing on ${HERE.this}`
-    },
-    {
-      test: (error2) => /\b(?:AbortError|aborted)\b/i.test(error2),
-      line: "it was stopped before it finished"
-    }
-  ];
-  function isConnectionFailure(error2) {
-    return /\b(?:ECONNREFUSED|ECONNRESET|ENOTFOUND|ETIMEDOUT|EAI_AGAIN|EHOSTUNREACH|ENETUNREACH)\b|\bconnection error\b|\bfetch failed\b|\bsocket hang up\b|\bnetwork error\b/i.test(
-      error2
-    );
-  }
-  RULES.filter((rule) => !rule.readsClass);
-  const checkStateSchema = _enum([
-    "success",
-    "failure",
-    "error",
-    "cancelled",
-    "timed_out",
-    "action_required",
-    "startup_failure",
-    "stale",
-    "skipped",
-    "neutral",
-    "pending"
-  ]);
-  const checkItemSchema = object({
-    name: string(),
-    state: checkStateSchema,
-    manual: boolean().optional(),
-    expected: boolean().optional(),
-    failureAllowed: boolean().optional(),
-    queued: literal(true).optional(),
-    queuedAt: number().optional()
-  });
-  const checkSnapshotSchema = object({
-    headSha: string(),
-    /**
-     * The pull request the reading was of, as the reader named it (INF-1873):
-     * the task's own, or one it selected to read. The change record binds the
-     * reading to that pull request by this number, never by its head alone.
-     */
-    prNumber: number().int().positive().optional(),
-    items: array(checkItemSchema),
-    complete: boolean().optional(),
-    /** Why part of this reading could not be obtained, not a sign-out inference. */
-    problem: string().optional(),
-    absenceDeclared: boolean()
-  });
-  object({
-    sha: string(),
-    at: number(),
-    items: array(object({ name: string(), state: checkStateSchema }))
-  });
-  const CREW_STOP_OWNERS = ["task", "firstmate", "outside", "captain"];
-  const recordDeliveryFactSchema = object({
-    basis: _enum(["checked", "stated", "unread"]),
-    text: string().min(1)
-  });
   const WRITE_SLOT = "{write}";
   const HOLDS = {
     "asks-first": {
@@ -350190,6 +350679,275 @@ ${FRAME_KEYBOARD_SCRIPT}
   HOLD_KINDS.filter(
     (kind) => HOLDS[kind].level === "soft" && !("way" in HOLDS[kind])
   );
+  const HOLD_NAMED = /(?:Soft hold|This is the fixed limit) ([a-z-]+):/g;
+  function holdNamedIn(text) {
+    const kind = [...text.matchAll(HOLD_NAMED)].at(-1)?.[1];
+    return kind && Object.hasOwn(HOLDS, kind) ? kind : void 0;
+  }
+  const HOST_UNREACHED_LINE = "could not reach the project's host - try again";
+  const FORGE_PLACE = String.raw`(?:GitHub|GitLab|[a-z0-9-]+(?:\.[a-z0-9-]+)+)`;
+  const ANSWERED = `^${FORGE_PLACE} answered`;
+  function answered(statuses) {
+    return new RegExp(`${ANSWERED} (?:${statuses}) to [A-Z]+ /`);
+  }
+  function isMergeConflict(error2) {
+    return error2 !== void 0 && (/^GitHub (?:answered 40[59] to PUT \S+\/merge(?:-async)?|did not merge \S+): .*(?:merge conflicts|not mergeable)/i.test(
+      error2
+    ) || new RegExp(`${ANSWERED} 4(?:06|22) to PUT \\S+/merge: Branch cannot be merged`).test(error2));
+  }
+  function isRunawayProviderError(error2) {
+    return /max_time_limit/i.test(error2) || /internal error during token generation/i.test(error2) || /timed out after/i.test(error2);
+  }
+  function isMessageTooBig(error2) {
+    return /\bWebSocket closed 1009\b/i.test(error2);
+  }
+  const SIGN_IN_LINE = "the provider did not accept your sign-in - sign in again";
+  const ALLOWANCE_LINE = "your plan's allowance ran out - it comes back when it resets";
+  const GIT_RULES = [
+    // The app's own sign-in where projects live (git integration PR 1.2):
+    // the forge seam's words for no sign-in, and a host's REST answers as the
+    // REST forges phrase them (`GitHub answered <status> to <request>`).
+    {
+      test: (error2) => /^Not signed in to [^()]+ \([a-z0-9.-]+\)/.test(error2),
+      line: `the app is not signed in where the project lives - sign in under Settings, Projects, or keep the project on ${HERE.this}`
+    },
+    {
+      test: (error2) => answered("401").test(error2),
+      line: `the project's host did not accept the sign-in on ${HERE.this} - sign in again under Settings, Projects`
+    },
+    {
+      test: (error2) => answered("403").test(error2),
+      line: "the project's host did not allow it - ask the project's owner for access"
+    },
+    {
+      test: (error2) => answered("404").test(error2),
+      line: "the project could not be found where it lives"
+    },
+    {
+      // The merge endpoint's refusal of a change that conflicts with newer
+      // work: retrying cannot help, bringing the change up to date does.
+      test: isMergeConflict,
+      line: "it conflicts with newer work in the project - its crewmate needs to bring it up to date"
+    },
+    {
+      test: (error2) => new RegExp(`^could not reach ${FORGE_PLACE}: `).test(error2) || answered("50[234]").test(error2),
+      line: HOST_UNREACHED_LINE
+    },
+    {
+      test: (error2) => /could not read (?:Username|Password) for '|Authentication failed for '|Permission denied \(publickey\)|gh auth login|HTTP 401: Bad credentials/.test(
+        error2
+      ),
+      line: `the project's host did not accept the sign-in on ${HERE.this}`
+    },
+    {
+      test: (error2) => /remote: Repository not found|Could not resolve to a Repository/.test(error2),
+      line: "the project could not be found where it lives"
+    },
+    {
+      test: (error2) => /Could not resolve host: |Failed to connect to \S+ port \d+|error connecting to api\.github\.com/.test(
+        error2
+      ),
+      line: HOST_UNREACHED_LINE
+    },
+    {
+      test: (error2) => /^The repository has uncommitted changes/m.test(error2),
+      line: "your project has edits that are not committed yet - commit or set them aside first"
+    },
+    {
+      test: (error2) => /^The repository is on a detached HEAD/m.test(error2),
+      line: "your project is not on a named branch - switch to one first"
+    },
+    {
+      test: (error2) => /hit a conflict; resolve it manually/.test(error2),
+      line: "could not bring it up to date - the work and your project changed the same place"
+    },
+    {
+      test: (error2) => /^\S+ is checked out at .+; switch that folder to another branch first\./m.test(error2),
+      line: /* @__PURE__ */ saidPart("settleBranchOpenElsewhere")
+    }
+  ];
+  const REVIEW_COPY_RULES = [
+    {
+      test: (error2) => /The working copy has edits; nothing was replaced\./.test(error2),
+      line: /* @__PURE__ */ saidPart("feedReviewCopyHasEdits")
+    },
+    {
+      test: (error2) => /The working copy has other commits; nothing was replaced\./.test(error2),
+      line: /* @__PURE__ */ saidPart("feedReviewCopyHasCommits")
+    },
+    {
+      test: (error2) => /The task's branch holds another commit; nothing was replaced\./.test(error2),
+      line: /* @__PURE__ */ saidPart("feedReviewBranchHasCommit")
+    }
+  ];
+  const MERGE_HOLD_REFUSAL = {
+    captainWait: (reason) => `the crewmate is waiting on the captain: ${reason}`,
+    openQuestion: (title) => `the open question "${title}" needs an answer`,
+    storyNotReady: "the newest story is not ready at this version.",
+    commitAfterCard: "another commit came after the merge card.",
+    parked: "the task is parked on the captain",
+    allowance: "the task is waiting for your plan's allowance",
+    scheduled: "the task is waiting for its scheduled continuation",
+    reviewQuestions: "the review's open ",
+    closed: "the task closed",
+    settingsChanged: "its policies changed; recheck the current requirements before trying again",
+    destinationChanged: "the requested destination does not match its current delivery policy",
+    crewmateWorking: "its crewmate is still working",
+    crewmateWorkingWait: "the crewmate is still working; wait for its report or interrupt it first.",
+    offerChecking: "The current merge offer is being checked."
+  };
+  const opensWith = (...openings) => (error2) => openings.some((opening) => error2.startsWith(opening));
+  const namesHold = (...kinds) => (error2) => {
+    const kind = holdNamedIn(error2);
+    return kind !== void 0 && kinds.includes(kind);
+  };
+  const wordedBy = (line2) => ({
+    test: (error2) => error2.startsWith(/* @__PURE__ */ englishOf(line2)),
+    line: line2
+  });
+  const MERGE_HOLD_RULES = [
+    {
+      test: opensWith(MERGE_HOLD_REFUSAL.captainWait("")),
+      line: /* @__PURE__ */ saidPart("settleHoldCrewmateWaiting")
+    },
+    {
+      test: (error2) => /^the open question "[\s\S]*" needs an answer\./.test(error2),
+      line: /* @__PURE__ */ saidPart("settleHoldOpenQuestion")
+    },
+    {
+      test: opensWith(MERGE_HOLD_REFUSAL.commitAfterCard),
+      line: /* @__PURE__ */ saidPart("settleHoldCommitAfterCard")
+    },
+    { test: opensWith(MERGE_HOLD_REFUSAL.allowance), line: /* @__PURE__ */ saidPart("settleHoldAllowance") },
+    { test: opensWith(MERGE_HOLD_REFUSAL.scheduled), line: /* @__PURE__ */ saidPart("settleHoldScheduled") },
+    {
+      test: opensWith(MERGE_HOLD_REFUSAL.reviewQuestions),
+      line: /* @__PURE__ */ saidPart("settleHoldReviewQuestions")
+    },
+    {
+      test: (error2) => error2.replace(/\.$/, "") === MERGE_HOLD_REFUSAL.closed,
+      line: /* @__PURE__ */ saidPart("settleHoldClosed")
+    },
+    {
+      test: opensWith(MERGE_HOLD_REFUSAL.settingsChanged, MERGE_HOLD_REFUSAL.destinationChanged),
+      line: /* @__PURE__ */ saidPart("settleHoldSettingsChanged")
+    },
+    {
+      test: opensWith(MERGE_HOLD_REFUSAL.crewmateWorking, MERGE_HOLD_REFUSAL.crewmateWorkingWait),
+      line: /* @__PURE__ */ saidPart("settleHoldCrewmateWorking")
+    },
+    { test: opensWith(MERGE_HOLD_REFUSAL.offerChecking), line: /* @__PURE__ */ saidPart("settleHoldOfferChecking") },
+    wordedBy(/* @__PURE__ */ saidPart("mergeDirectionStale")),
+    wordedBy(/* @__PURE__ */ saidPart("settleProjectAddressChanged")),
+    { test: namesHold("decisions"), line: /* @__PURE__ */ saidPart("settleHoldDecision") },
+    { test: namesHold("story"), line: /* @__PURE__ */ saidPart("settleHoldStoryNotReady") },
+    { test: namesHold("asks-first"), line: /* @__PURE__ */ saidPart("settleHoldAsksFirst") },
+    { test: namesHold("waits", "parts"), line: /* @__PURE__ */ saidPart("keptOpenWorkUnnamed") },
+    { test: namesHold("checks"), line: /* @__PURE__ */ saidPart("settleHoldChecksUnfinished") },
+    { test: namesHold("draft-review-only"), line: /* @__PURE__ */ saidPart("draftOnlyMergeHold") },
+    { test: namesHold("nothing-to-merge"), line: /* @__PURE__ */ saidPart("settleHoldNothingToMerge") }
+  ];
+  const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
+  const RULES = [
+    ...MERGE_HOLD_RULES,
+    ...GIT_RULES,
+    ...REVIEW_COPY_RULES,
+    {
+      test: (error2) => isAuthFailureMessage(error2) || error2.includes("No signed-in model"),
+      line: SIGN_IN_LINE,
+      readsClass: true
+    },
+    { test: isRunawayProviderError, line: "the model ran out of time on its answer - try again" },
+    {
+      // Checked before the rate limit: a 429 that says the allowance is spent
+      // is the allowance, not a request to slow down.
+      test: (error2) => /\b(?:insufficient_quota|quota exceeded|exceeded your current quota|usage limit|out of credits)\b/i.test(
+        error2
+      ),
+      line: ALLOWANCE_LINE,
+      readsClass: true
+    },
+    {
+      test: (error2) => /^\s*429\b|\(429\)|\b(?:status(?:\s+code)?|code)["']?\s*[:=]?\s*["']?429\b|\brate[_ -]?limit|\btoo many requests\b/i.test(
+        error2
+      ),
+      line: "the provider asked to slow down - try again shortly",
+      readsClass: true
+    },
+    {
+      test: (error2) => /\b(?:context[_ ]length|context window|maximum context|prompt is too long|context_length_exceeded)\b/i.test(
+        error2
+      ) || isMessageTooBig(error2),
+      line: CONVERSATION_FULL_LINE
+    },
+    { test: isConnectionFailure, line: "could not reach the provider - try again" },
+    {
+      test: (error2) => /^\s*5\d\d\b|\(5\d\d\)|\b(?:status(?:\s+code)?|code|upstream)["']?\s*[:=]?\s*["']?5\d\d\b|\boverloaded\b|\binternal server error\b|\bservice unavailable\b|\bbad gateway\b/i.test(
+        error2
+      ),
+      line: "the provider had a problem on its side - try again"
+    },
+    {
+      test: (error2) => /\bENOENT\b|\bcommand not found\b/i.test(error2),
+      line: `something it needed is missing on ${HERE.this}`
+    },
+    {
+      test: (error2) => /\b(?:AbortError|aborted)\b/i.test(error2),
+      line: "it was stopped before it finished"
+    }
+  ];
+  function isConnectionFailure(error2) {
+    return /\b(?:ECONNREFUSED|ECONNRESET|ENOTFOUND|ETIMEDOUT|EAI_AGAIN|EHOSTUNREACH|ENETUNREACH)\b|\bconnection error\b|\bfetch failed\b|\bsocket hang up\b|\bnetwork error\b/i.test(
+      error2
+    );
+  }
+  RULES.filter((rule) => !rule.readsClass);
+  const checkStateSchema = _enum([
+    "success",
+    "failure",
+    "error",
+    "cancelled",
+    "timed_out",
+    "action_required",
+    "startup_failure",
+    "stale",
+    "skipped",
+    "neutral",
+    "pending"
+  ]);
+  const checkItemSchema = object({
+    name: string(),
+    state: checkStateSchema,
+    manual: boolean().optional(),
+    expected: boolean().optional(),
+    failureAllowed: boolean().optional(),
+    queued: literal(true).optional(),
+    queuedAt: number().optional()
+  });
+  const checkSnapshotSchema = object({
+    headSha: string(),
+    /**
+     * The pull request the reading was of, as the reader named it (INF-1873):
+     * the task's own, or one it selected to read. The change record binds the
+     * reading to that pull request by this number, never by its head alone.
+     */
+    prNumber: number().int().positive().optional(),
+    items: array(checkItemSchema),
+    complete: boolean().optional(),
+    /** Why part of this reading could not be obtained, not a sign-out inference. */
+    problem: string().optional(),
+    absenceDeclared: boolean()
+  });
+  object({
+    sha: string(),
+    at: number(),
+    items: array(object({ name: string(), state: checkStateSchema }))
+  });
+  const CREW_STOP_OWNERS = ["task", "firstmate", "outside", "captain"];
+  const recordDeliveryFactSchema = object({
+    basis: _enum(["checked", "stated", "unread"]),
+    text: string().min(1)
+  });
   const words$1 = string().trim().min(1).max(4e3);
   const ID_RE = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/;
   const id = string().regex(ID_RE);
