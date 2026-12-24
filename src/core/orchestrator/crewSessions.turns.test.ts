@@ -162,6 +162,8 @@ function workComputerWorld() {
             workingCopy: true,
           })),
         };
+      // Each contact's first ask, before the roster.
+      if (channel === "inf:session:release-update") return { stopped: [], withdrawn: [] };
       const { task } = (args as { task: string }[])[0] ?? { task: "" };
       if (channel === "inf:session:open") {
         await opens.answer();
