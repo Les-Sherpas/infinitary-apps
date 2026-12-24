@@ -891,7 +891,11 @@ export function SubscriptionsTab() {
                   slotSave.save(() => window.infinitary.models.setSpeed(key, speed))
                 }
                 onSetReasoning={(key, slot, level) =>
-                  slotSave.save(() => window.infinitary.models.setReasoning(key, slot, level))
+                  slotSave.save(() =>
+                    level === "persistent"
+                      ? window.infinitary.models.setPersistentReasoning(key, slot)
+                      : window.infinitary.models.setReasoning(key, slot, level),
+                  )
                 }
                 onResetSlots={() => {
                   void slotSave.save(() => window.infinitary.models.resetSlots());

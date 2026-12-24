@@ -2243,6 +2243,7 @@
   "settingsReasoningMinimal": "Minimal",
   "settingsReasoningModelsOwn": "Model's own",
   "settingsReasoningNone": "None",
+  "settingsReasoningPersistent": "Persistent",
   "settingsReasoningSaveFailed": "Could not save reasoning. Your previous choice is still shown. Try again.",
   "settingsReasoningSavedUnavailable": "{reasoning} · saved, unavailable",
   "settingsReasoningUnavailable": "Reasoning choices unavailable",

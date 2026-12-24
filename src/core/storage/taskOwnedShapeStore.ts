@@ -54,6 +54,8 @@ export const ROUTING_FIELDS = [
   "review_model",
   "override_speed",
   "override_reasoning",
+  "override_persistent",
+  "persistent_since",
   "escalation",
   "kind_source",
   "kind_detail",

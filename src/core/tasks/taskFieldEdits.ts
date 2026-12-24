@@ -1,6 +1,7 @@
 import { DECISION_CARDS_ENGLISH, decisionCardsFor } from "@shared/decisionCards";
 import { fixedHoldWords } from "@shared/holds";
 import { said, saidLine } from "@shared/i18n/said";
+import { savedPick } from "@shared/modelSlots";
 import { placementRequirementsSchema } from "@shared/placement";
 import { reasoningWordInEnglish } from "@shared/reasoning";
 import { tagExpressionRefusal } from "@shared/tagExpression";
@@ -515,12 +516,22 @@ export function updateTaskFields(
       changes.push(`${words}${from}`);
     }
     if (patch.reasoning !== undefined) {
-      const reasoning = patch.reasoning ?? undefined;
+      // Persistent is kept as Max with its mark, so a version that knows no Persistent runs Max.
+      const saved = patch.reasoning ? savedPick(patch.reasoning) : undefined;
       const current = update.shape ?? record.shape;
-      if (reasoning !== current?.override_reasoning) {
-        update.shape = withShapeKey(current, "override_reasoning", reasoning || undefined);
-        const words = reasoning
-          ? `reasoning ${reasoningWordInEnglish({ level: reasoning }).toLowerCase()}`
+      const wasPersistent =
+        current?.override_persistent === true && current.override_reasoning === "max";
+      if (
+        saved?.level !== current?.override_reasoning ||
+        (saved?.persistent ?? false) !== wasPersistent
+      ) {
+        let shape = withShapeKey(current, "override_reasoning", saved?.level);
+        shape = withShapeKey(shape, "override_persistent", saved?.persistent ? true : undefined);
+        // Naming Persistent anew starts a new time budget; any other effort ends it.
+        shape = withShapeKey(shape, "persistent_since", undefined);
+        update.shape = shape;
+        const words = saved
+          ? `reasoning ${reasoningWordInEnglish({ level: saved.level, ...(saved.persistent ? { persistent: true as const } : {}) }).toLowerCase()}`
           : "reasoning follows Models";
         changes.push(`${words}${from}`);
       }

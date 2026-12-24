@@ -7383,6 +7383,7 @@
 "settingsReasoningMinimal" = "Minimální";
 "settingsReasoningModelsOwn" = "Podle modelu";
 "settingsReasoningNone" = "Žádné";
+"settingsReasoningPersistent" = "Persistent";
 "settingsReasoningSaveFailed" = "Uvažování se nepodařilo uložit. Stále se zobrazuje vaše předchozí volba. Zkuste to znovu.";
 "settingsReasoningSavedUnavailable" = "%1$@ · uloženo, nedostupné";
 "settingsReasoningUnavailable" = "Volby uvažování nejsou dostupné";

@@ -8482,6 +8482,7 @@
     <string name="settingsReasoningMinimal">Minimal</string>
     <string name="settingsReasoningModelsOwn">Modellstandard</string>
     <string name="settingsReasoningNone">Keine</string>
+    <string name="settingsReasoningPersistent">Persistent</string>
     <string name="settingsReasoningSaveFailed">Der Denkaufwand konnte nicht gespeichert werden. Deine vorherige Wahl wird weiter angezeigt. Versuch es noch einmal.</string>
     <string name="settingsReasoningSavedUnavailable">%1$s · gespeichert, nicht verfügbar</string>
     <string name="settingsReasoningUnavailable">Denkaufwand-Optionen nicht verfügbar</string>

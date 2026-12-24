@@ -100,6 +100,14 @@ describe("the tasks query's named choices", () => {
     expect(query({ key: "effort" }).rows[0]).not.toHaveProperty("reasoning");
   });
 
+  // INF-16713's approved plan, part persistent-level, item 7: the record names Persistent.
+  it("reads back Persistent, which the shape keeps as Max with its mark", () => {
+    const { tasks, query } = setup();
+    tasks.create({ id: "effort", title: "Trim the log", prompt: "p", repoId: null });
+    tasks.updateFields("effort", { reasoning: "persistent" }, "firstmate");
+    expect(query({ key: "effort" }).rows[0]).toMatchObject({ reasoning: "persistent" });
+  });
+
   // Review INF-10247, F4: the first mate reads the branch a task goes into before an update_task.
   it("reads back the branch a task's work goes into, and nothing once it is cleared", () => {
     const { tasks, query } = setup();

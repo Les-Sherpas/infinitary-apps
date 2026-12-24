@@ -8208,6 +8208,7 @@
     <string name="settingsReasoningMinimal">Tối thiểu</string>
     <string name="settingsReasoningModelsOwn">Mặc định của mô hình</string>
     <string name="settingsReasoningNone">Không</string>
+    <string name="settingsReasoningPersistent">Persistent</string>
     <string name="settingsReasoningSaveFailed">Không thể lưu mức suy luận. Lựa chọn trước đó của bạn vẫn được giữ. Hãy thử lại.</string>
     <string name="settingsReasoningSavedUnavailable">%1$s · đã lưu, không khả dụng</string>
     <string name="settingsReasoningUnavailable">Các lựa chọn suy luận không khả dụng</string>

@@ -657,6 +657,14 @@ function servedCrewmateSpec(
           },
         }
       : {}),
+    ...(spec.persistent
+      ? {
+          persistent: {
+            ask: spec.persistent,
+            record: (model, selection) => spec.onPersistent?.(model, selection),
+          },
+        }
+      : {}),
     ...(spec.model ? { model: spec.model } : {}),
     thinking: {
       level: spec.thinkingLevel ?? CREWMATE_THINKING,
