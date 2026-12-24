@@ -15,8 +15,8 @@ export const callShare = new CallShare<WebContents>({
   show: (page, call) => {
     if (!page.isDestroyed()) page.send("inf:call:shared", call);
   },
-  ask: (holder, ask) => {
-    if (!holder.isDestroyed()) holder.send("inf:call:asked", ask);
+  ask: (page, ask) => {
+    if (!page.isDestroyed()) page.send("inf:call:asked", ask);
   },
 });
 

@@ -20,6 +20,7 @@ const LIVE: SharedCall = {
   heldOpen: false,
   working: 0,
   caption: { key: 1, you: "Which card is this", mate: "The login fix waits for you" },
+  armed: null,
 };
 
 test("a window's call shows in the overlay; Mute, End and the dictation key reach the window, and the voice knows the panel's card", async () => {

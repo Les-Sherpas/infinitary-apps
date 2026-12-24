@@ -15,8 +15,8 @@ export type CallShareDeps<P> = {
   pages(): readonly P[];
   /** Tells a page the call another page holds, or null once none does. */
   show(page: P, call: SharedCall | null): void;
-  /** Passes an ask on to the page holding the call. */
-  ask(holder: P, ask: CallAsk): void;
+  /** Passes an ask on to a page: the one holding the call, or for a voice move or browser hand-off the one naming its card. */
+  ask(page: P, ask: CallAsk): void;
 };
 
 export class CallShare<P> {
@@ -64,11 +64,18 @@ export class CallShare<P> {
 
   /**
    * A page that does not hold the call asks the holder; the holder itself
-   * acts on its own call and asks nothing here. Answers whether a holder
-   * heard it.
+   * acts on its own call and asks nothing here, but for a voice move or
+   * browser hand-off, which it passes to the page naming its card. Answers whether a page heard it.
    */
   ask(page: P | null, ask: CallAsk): boolean {
     const holder = this.holder;
+    if (ask.kind === "move" || ask.kind === "browser") {
+      if (holder === null || holder !== page) return false;
+      // The voice was told the naming page's card is in front, so that page's cards move.
+      // A page that stopped naming before the holder heard so leaves the holder's own in front.
+      this.deps.ask(this.naming ?? holder, ask);
+      return true;
+    }
     if (holder === null || holder === page) return false;
     if (ask.kind === "card") this.naming = page;
     if (ask.kind === "card-back") {

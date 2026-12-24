@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { callBrowserSchema, callMoveSchema } from "./liveVoice";
 
 /**
  * One call shown in every page of this program (docs/live-voice.md, "One
@@ -25,6 +26,13 @@ export const sharedCallSchema = z.strictObject({
   heldOpen: z.boolean(),
   working: z.number().int().nonnegative(),
   caption: sharedCaptionSchema.nullable(),
+  /** The button the voice got ready, which every page drawing its card lights. */
+  armed: z
+    .strictObject({
+      cardId: z.string().min(1).max(128),
+      actionId: z.string().min(1).max(128),
+    })
+    .nullable(),
 });
 export type SharedCall = z.infer<typeof sharedCallSchema>;
 
@@ -36,6 +44,11 @@ export type SharedCall = z.infer<typeof sharedCallSchema>;
  * The main process alone sends `hush`: on Windows, while a program holds
  * exclusive full screen, the microphone stays shut whatever Mute says, and
  * opens again as the person left it (../main/callChip.ts).
+ * The holder alone sends `move`, a voice move on the cards, and `browser`, a
+ * hand-off the voice pressed, each the same as the call's own push of it,
+ * while another page names its card: the main process passes it to that
+ * page, whose cards the voice was told are in front, which runs it
+ * (docs/live-voice.md, "Moving through the cards").
  */
 export const callAskSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("mute") }),
@@ -44,6 +57,8 @@ export const callAskSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("card"), cardId: z.string().min(1).max(128).nullable() }),
   z.strictObject({ kind: z.literal("card-back") }),
   z.strictObject({ kind: z.literal("hush"), on: z.boolean() }),
+  callMoveSchema,
+  callBrowserSchema,
 ]);
 export type CallAsk = z.infer<typeof callAskSchema>;
 

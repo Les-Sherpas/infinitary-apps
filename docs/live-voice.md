@@ -262,7 +262,7 @@ GPT-Live's marks carry no words or flag, so for it the app sends the words said 
 
 ### Moving through the cards
 
-`press` moves through the cards of the window holding the call at once, with no first mate turn.
+`press` moves through the cards whose front the voice was told at once, with no first mate turn: the cards of the window holding the call, or, while the card overlay names its card to that call, the overlay's own (see "In the card overlay").
 It names one move by its keyboard command's id, from `VOICE_MOVES` (`src/shared/voiceMoves.ts`), which the tool lists with the English words `VOICE_MOVE_WORDS` gives each:
 
 - The next, previous or next new card, and Go to a card, with the title words the person said in `card`.
@@ -451,8 +451,10 @@ One call is on at a time, and every page of this program draws it: the window, t
 The page whose microphone and speaker carry the call tells the main process how it stands (`inf:call:share`), and `CallShare` (`src/main/callShare.ts`), the one owner of which page holds it, tells every other page (`inf:call:shared`).
 Such a page draws the call's row from that, its time counted from the holder's own start, and what it asks - mute, hold the microphone open, end, the card it shows - goes to the holder alone (`inf:call:ask`, then `inf:call:asked`).
 The panel names the card it shows while it is open; as it goes, the main process tells the holder the card is no longer named (`card-back`), and the window names its own card in front again.
+While the panel names its card, the voice was told that card is in front, so the holder passes each voice move on (`inf:call:ask` of kind `move`) and `CallShare` sends it to the panel, which runs it on its own stack and answers `inf:call:moved` itself; a move that reaches the main process after the panel stopped naming goes back to the holder's own cards.
+A call the panel holds moves the panel's cards, as the window's own call moves the window's.
 A holder that goes leaves no call drawn anywhere.
-`src/main/overlayCall.bounded.test.ts` runs every order of up to four of eighteen steps - a call from the window or the panel, each way the overlay hides, the panel's page dying, the switch off, quitting, another app in front, each mute and each end - through the real controllers, and checks that a call held by the panel is over once the panel hides, that a mute reaches the holder, that no call is drawn with no holder, and that with the switch on an open microphone is always on screen in a row or the chip.
+`src/main/overlayCall.bounded.test.ts` runs every order of up to four of nineteen steps - a call from the window or the panel, each way the overlay hides, the panel's page dying, the switch off, quitting, another app in front, each mute, each end and a voice move - through the real controllers, and checks that a call held by the panel is over once the panel hides, that a mute reaches the holder, that no call is drawn with no holder, that with the switch on an open microphone is always on screen in a row or the chip, and that a voice move runs on the cards whose front the voice was told.
 
 ### The mute key
 

@@ -102,6 +102,17 @@ export function useCallCaption(): CallCaption | null {
   return onHere ? own : shared;
 }
 
+/**
+ * The button the call's voice got ready on this card, or null: the light
+ * shows in every page that draws the card, whichever page holds the call.
+ */
+export function useArmedAction(cardId: string): string | null {
+  const own = useCallStore((s) => s.armed);
+  const shared = useSharedCall((s) => s.call?.armed ?? null);
+  const armed = own ?? shared;
+  return armed?.cardId === cardId ? armed.actionId : null;
+}
+
 /** Whether what the captain says now goes to the first mate, once the call is on. */
 export const microphoneOpen = (call: Pick<CallView, "muted" | "heldOpen">): boolean =>
   !call.muted || call.heldOpen;
@@ -167,6 +178,7 @@ function sharedOf(view: CallView): SharedCall | null {
     heldOpen: view.heldOpen,
     working: view.working,
     caption: view.caption,
+    armed: view.armed,
   };
 }
 
@@ -191,7 +203,8 @@ function shareWhileOn(): () => void {
 /**
  * What another page, or the mute key, asks of the call this page holds. A
  * page that holds no call does nothing with it: the main process sends it to
- * the holder alone.
+ * the holder alone. A voice move and a browser hand-off are the exceptions:
+ * they come to the page whose cards are in front, holder or not.
  */
 function asked(ask: CallAsk): void {
   if (ask.kind === "card" || ask.kind === "card-back") {
@@ -202,6 +215,18 @@ function asked(ask: CallAsk): void {
   if (ask.kind === "hush") {
     hushed = ask.on;
     current?.capture?.setOpen(microphoneLive());
+    return;
+  }
+  if (ask.kind === "move" || ask.kind === "browser") {
+    // The main process sends these to the page naming its card, or back to the holder
+    // once none does: either way these are the cards in front.
+    const call = current;
+    const over = call
+      ? () => call.over !== null || call.id !== ask.callId
+      : () => useSharedCall.getState().call?.callId !== ask.callId;
+    if (over()) return;
+    if (ask.kind === "move") move(over, ask);
+    else openHandOff(ask);
     return;
   }
   if (!current) return;
@@ -263,26 +288,41 @@ function heard(call: Attempt, live: CallLive): void {
     if (live.open === 0) caption(call, { kind: "answered" });
   } else if (live.kind === "words")
     caption(call, { kind: live.who === "captain" ? "heard" : "said", text: live.text });
-  else if (live.kind === "move") move(call, live);
-  else if (live.kind === "armed")
+  else if (live.kind === "move") {
+    if (!passOn(live)) move(() => call.over !== null, live);
+  } else if (live.kind === "armed")
     useCallStore.setState({
       armed: live.cardId && live.actionId ? { cardId: live.cardId, actionId: live.actionId } : null,
     });
-  else if (live.kind === "browser")
-    // A hand-off the voice pressed opens the task's page as the button's click does.
-    useShellStore.getState().openBrowserView(live.browser.taskId, {
-      cardId: live.browser.cardId,
-      session: live.browser.session,
-      generation: live.browser.generation,
-    });
-  else if (live.kind === "state" && live.state === "ended") finish(call, live.ended ?? "failed");
+  else if (live.kind === "browser") {
+    if (!passOn(live)) openHandOff(live);
+  } else if (live.kind === "state" && live.state === "ended") finish(call, live.ended ?? "failed");
+}
+
+/**
+ * While another page names its card to this call, the voice was told that
+ * card is in front, so what the voice does there is that page's to run.
+ */
+function passOn(live: Extract<CallLive, { kind: "move" | "browser" }>): boolean {
+  if (!namedElsewhere) return false;
+  void window.infinitary.voice.askCall(live).catch(() => {});
+  return true;
+}
+
+/** A hand-off the voice pressed opens the task's page here, as the button's click does. */
+function openHandOff({ browser }: Extract<CallLive, { kind: "browser" }>): void {
+  useShellStore.getState().openBrowserView(browser.taskId, {
+    cardId: browser.cardId,
+    session: browser.session,
+    generation: browser.generation,
+  });
 }
 
 /**
  * Runs a move the voice made on this window's cards and says what it came
  * to, with the card in front once the stage has drawn the move.
  */
-function move(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void {
+function move(over: () => boolean, live: Extract<CallLive, { kind: "move" }>): void {
   // Moves spoken one after another land while the card the last one brought up still
   // draws, which the window's commands refuse; the voice's move waits for it instead.
   // Settings draws no cards: the window returns to them first, and the stage that then
@@ -291,18 +331,21 @@ function move(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void {
   if (shell.view !== "home") shell.setView("home");
   const started = Date.now();
   const when = () => {
-    if (call.over) return;
+    if (over()) return;
     if (shownCardArriving() && Date.now() - started < ARRIVAL_WAIT_MS)
       setTimeout(when, TARGET_POLL_MS);
-    else void ranMove(call, live);
+    else void ranMove(over, live);
   };
   when();
 }
 
-async function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): Promise<void> {
+async function ranMove(
+  over: () => boolean,
+  live: Extract<CallLive, { kind: "move" }>,
+): Promise<void> {
   const api = window.infinitary.voice;
   const run = await runVoiceMove(live.move, live.card, live.value);
-  if (call.over) return;
+  if (over()) return;
   if (!run.ran) {
     void api
       .callMoved(live.callId, live.moveId, { ran: false, refusal: run.refusal })
@@ -312,7 +355,7 @@ async function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>)
   const from = run.from ? { from: run.from } : {};
   let answered = false;
   const answer = () => {
-    if (answered || call.over) return;
+    if (answered || over()) return;
     answered = true;
     const cardId = cardInFront() ?? null;
     const view = run.view ? { view: run.view, ...(run.column ? { column: run.column } : {}) } : {};

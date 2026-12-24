@@ -296,7 +296,8 @@ export const shellChannels = {
     request: z.tuple([sharedCallSchema.nullable()]),
     response: okSchema,
   },
-  // A page that does not hold the call asks the one that does: mute, hold open, end, its card.
+  // A page that does not hold the call asks the one that does: mute, hold open, end, its card;
+  // the holder passes a voice move or browser hand-off on to the page naming its card.
   "inf:call:ask": {
     effect: "change",
     surface: "host",

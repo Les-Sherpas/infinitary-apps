@@ -1,3 +1,4 @@
+import { type CallAsk, callAskSchema, type SharedCall } from "@shared/callShare";
 import type { CallEnd, CallLive, CallMoved, CallStarted } from "@shared/liveVoice";
 import { vi } from "vitest";
 
@@ -20,6 +21,17 @@ export class CallComputer {
   spoken: string[] = [];
   /** What the window answered each voice move, in order. */
   moved: ({ moveId: string } & CallMoved)[] = [];
+  /** What the window asked the main process to pass on to another page, in order. */
+  passed: CallAsk[] = [];
+  /** How the window told the other pages its call stands, in order. */
+  shared: (SharedCall | null)[] = [];
+  /** The window's ears for what the main process passes to it from other pages. */
+  askedListeners = new Set<(ask: CallAsk) => void>();
+
+  /** The main process passes `ask` to the window, as `inf:call:asked` does. */
+  pass(ask: CallAsk) {
+    for (const listener of [...this.askedListeners]) listener(ask);
+  }
 
   push(live: CallLive) {
     for (const listener of [...this.listeners]) listener(live);
@@ -189,7 +201,22 @@ export function stubCallStage(): void {
         callEnd: async (id: string) => stage.computer.end(id, "hung-up"),
         callMoved: async (_id: string, moveId: string, moved: CallMoved) =>
           void stage.computer.moved.push({ moveId, ...moved }),
-        shareCall: async () => ({ ok: true as const }),
+        shareCall: async (call: SharedCall | null) => {
+          stage.computer.shared.push(call);
+          return { ok: true as const };
+        },
+        sharedCall: async () => null,
+        onSharedCall: () => () => {},
+        askCall: async (ask: CallAsk) => {
+          // The main process refuses an ask its schema does not hold.
+          stage.computer.passed.push(callAskSchema.parse(ask));
+          return { ok: true as const };
+        },
+        onCallAsked: (listener: (ask: CallAsk) => void) => {
+          const { askedListeners } = stage.computer;
+          askedListeners.add(listener);
+          return () => askedListeners.delete(listener);
+        },
         micAccess: async () => "granted",
       },
     },

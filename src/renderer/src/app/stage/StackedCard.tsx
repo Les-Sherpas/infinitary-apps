@@ -35,7 +35,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { useCallStore } from "../../call/callController";
+import { useArmedAction } from "../../call/callController";
 import { PointAtButton } from "../../cards/AnnotationControls";
 import { AskedLine } from "../../cards/AskedLine";
 import { afterMergeParts } from "../../cards/afterMergeStrip";
@@ -235,7 +235,7 @@ export function StackedCard({
   );
   // The button a call's voice got ready here, lit while it waits for the
   // captain's yes to its read-back (docs/live-voice.md, "Buttons held for the click").
-  const armed = useCallStore((s) => (s.armed?.cardId === card.id ? s.armed.actionId : null));
+  const armed = useArmedAction(card.id);
   // A button done only on that Mac - one that opens one of its Settings
   // sections, or hands the captain a task's browser - says so on rest,
   // before the click; the click sends nothing (`actOnCard`).

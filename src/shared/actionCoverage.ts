@@ -988,7 +988,7 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   ],
   "inf:call:ask": [
     "window",
-    "A page asking the page that holds the call to mute, end it or know the card it shows",
+    "A page asking the page that holds the call to mute, end it or know the card it shows, and the holder passing a voice move or browser hand-off to the page whose card is in front",
   ],
   "inf:overlay:shape": [
     "window",
