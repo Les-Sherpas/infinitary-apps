@@ -4,6 +4,7 @@ description: Agrega tus otras computadoras para controlar a tu primer oficial de
 ---
 
 Si tu organización desactiva el acceso remoto en un ordenador administrado, solo su ventana y su línea de comandos pueden acceder al primer oficial y a la tripulación. Los dispositivos enlazados siguen en la lista y pueden volver a conectarse cuando se levante la restricción.
+En una computadora así, el primer inicio de Infinitary ofrece solo **Esta computadora**.
 
 Tu primer oficial vive en una computadora.
 Sus tareas, tarjetas y conversación se quedan ahí.
@@ -16,6 +17,8 @@ Abre Configuración con ⌘, (Ctrl+, en Linux y Windows).
 
 Elige una computadora que permanezca encendida tanto como sea posible.
 Tus otras computadoras y tu teléfono la necesitan despierta, con Infinitary abierto.
+El primer inicio de Infinitary pregunta dónde debe vivir tu primer oficial: **Esta computadora**, **Otra computadora** o **Una que ya funciona** (consulta [Primer inicio](/es/first-launch/)).
+Puedes [mudar a tu primer oficial](#move-your-first-mate) más adelante.
 
 Mientras está en reposo o fuera de alcance:
 
@@ -23,6 +26,34 @@ Mientras está en reposo o fuera de alcance:
   Un mensaje que escribes ahí no se envía, y tus palabras se quedan en el cuadro de mensaje hasta que esa computadora vuelva.
 - Automatización solo se ejecuta mientras Infinitary está abierto ahí y la computadora está despierta.
   Una ejecución perdida mientras tanto ocurre una vez cuando vuelve.
+
+## El mapa de tus dispositivos {#the-map-of-your-devices}
+
+En **Tus dispositivos**, Configuración → **Dispositivos** dibuja tus dispositivos como un mapa.
+
+<img class="picture-dark" src="/pictures/devices-map-dark.webp" alt="El mapa en Configuración, Dispositivos: Esta computadora, marcada Equipo principal, en el centro, con build-box, MacBook Air, iPhone e iPad alrededor. Las líneas dicen Conectado, Inaccesible y, en naranja, Sin Tailscale; la barra de arriba dice 3 de 4 conectados y 2 de 5 en Tailscale junto a Mapa y Lista, y una leyenda debajo nombra cada línea." width="1056" height="486" />
+<img class="picture-light" src="/pictures/devices-map-light.webp" alt="El mapa en Configuración, Dispositivos: Esta computadora, marcada Equipo principal, en el centro, con build-box, MacBook Air, iPhone e iPad alrededor. Las líneas dicen Conectado, Inaccesible y, en naranja, Sin Tailscale; la barra de arriba dice 3 de 4 conectados y 2 de 5 en Tailscale junto a Mapa y Lista, y una leyenda debajo nombra cada línea." width="1056" height="486" />
+
+La computadora donde vive tu primer oficial está en el centro, marcada **Equipo principal**, con tus otras computadoras y teléfonos alrededor.
+El mapa muestra hasta ocho a la vez; si hay más, **Anterior** y **Siguiente**, debajo, pasan la página.
+Una línea une cada dispositivo con el centro, y sus palabras dicen cómo está esa conexión:
+
+- **Conectado**, en una línea continua.
+- **Conectando**, en una línea de puntos.
+- **Inaccesible**, en una línea discontinua.
+- **Iniciando sesión**, mientras ese dispositivo inicia sesión en Tailscale.
+- **Sin Tailscale**, en naranja, cuando esa conexión no puede usar Tailscale (consulta [Tailscale integrado](#built-in-tailscale)).
+
+Un dispositivo puede decir más debajo de su nombre, como **Actualizando**, **Reiniciando**, **Conectado · sin trabajo nuevo** cuando necesita una actualización antes de aceptar trabajo nuevo, o **Ventana conectada · trabajo no disponible** mientras Infinitary está abierto allí y su trabajo no ha arrancado.
+La barra sobre el mapa cuenta tus dispositivos, como «3 de 4 conectados» y «2 de 5 en Tailscale»; el segundo recuento incluye la computadora donde vive tu primer oficial.
+
+Selecciona un dispositivo para mostrar su fila debajo del mapa, con sus detalles, sus interruptores y su menú.
+Al abrir Dispositivos, está seleccionada la computadora donde vive tu primer oficial.
+Siempre que esta página nombre la fila de una computadora, selecciona primero esa computadora.
+
+**Lista**, junto a **Mapa** arriba a la derecha, muestra todos los dispositivos a la vez, cada uno con su estado en palabras, y conserva el dispositivo que seleccionaste.
+Una ventana demasiado estrecha para el mapa muestra la lista en su lugar.
+Con el teclado, Tab llega a **Mapa**, **Lista** y los dispositivos; en un dispositivo, las teclas de flecha pasan al siguiente o al anterior, y Enter lo selecciona.
 
 ## Agregar una computadora {#add-a-computer}
 
@@ -36,19 +67,20 @@ Sesión remota debe estar activada ahí; en Linux, su servidor SSH.
 Las computadoras de la misma red aparecen en **En esta red**, para que puedas elegir una.
 También puedes pedirle a tu primer oficial que agregue una computadora, y te recomienda la dirección.
 
-En una Mac nueva o una computadora Linux x64 o ARM64 nueva, el primer inicio de Infinitary muestra la dirección que hay que escribir: elige **Configurar desde la computadora de tu primer oficial**.
+En una Mac nueva o una computadora Linux x64 o ARM64 nueva, el primer inicio de Infinitary muestra la dirección que hay que escribir: elige **Una que ya funciona** y luego **Configurar desde la computadora de tu primer oficial**.
 Muestra primero la dirección de la computadora que estás usando en la red privada, como la de Tailscale, y luego su dirección en la red local, cada una con **Copiar**.
 Cuando la computadora donde vive tu primer oficial la agrega, esa ventana abre a tu primer oficial por sí sola, siempre que todavía no se haya configurado nada en ella.
 Una ventana en la que ya iniciaste sesión, agregaste un proyecto o hablaste con su primer oficial conserva su propio primer oficial, y lo mismo pasa con una ventana junto a un Infinitary que iniciaste tú mismo desde Terminal.
 Si Infinitary estaba cerrado en esa computadora cuando se agregó, abre a tu primer oficial la próxima vez que se inicie, sin importar lo que se haya configurado en él.
-Una PC con Windows se une con **Pegar su enlace** en su lugar.
+Una PC con Windows se une con **Pegar su enlace** en su lugar, también en **Una que ya funciona**.
 
 Debajo de la dirección, **¿No puedes activar la Sesión remota allí?** ofrece otras dos formas.
 Cada una agrega una computadora que puede hacer lo que dicen los interruptores que hay encima de ellas (consulta [Agrega una computadora que solo acepte trabajo](#add-a-computer-that-only-takes-work)).
 
 **Pegar un enlace en Infinitary allí**, cuando estás en esa computadora o es una PC con Windows.
 Copia el enlace y luego abre Infinitary por primera vez en la otra computadora.
-En **Tu primer oficial está en otra computadora**, elige **Pegar su enlace**, pégalo y presiona **Continuar**.
+Cuando tu primer oficial pregunte dónde debe vivir, elige **Una que ya funciona**.
+Luego, en **Tu primer oficial está en otra computadora**, elige **Pegar su enlace**, pégalo y presiona **Continuar**.
 Infinitary pregunta una vez si quieres controlar a tu primer oficial desde ahí; presiona **Controlarlo desde aquí**.
 
 **Ejecutar un comando allí**, cuando puedes escribir en Terminal ahí pero Sesión remota está desactivada.
@@ -58,7 +90,7 @@ Obtiene Infinitary desde la computadora donde vive tu primer oficial, así que a
 Cuando tu primer oficial vive en una PC con Windows, **+ Una computadora** ofrece solo el enlace y el comando.
 
 Un enlace o un comando funciona una vez, durante diez minutos, y puedes presionar **Detenerlo** antes.
-También puedes unirte desde la otra computadora: en su primer inicio, elige **Unirse por su dirección** y escribe la dirección de la computadora donde vive tu primer oficial.
+También puedes unirte desde la otra computadora: en su primer inicio, elige **Una que ya funciona**, luego **Unirse por su dirección**, y escribe la dirección de la computadora donde vive tu primer oficial.
 
 ## Controlar a tu primer oficial desde otra computadora {#control-your-first-mate-from-another-computer}
 
@@ -211,6 +243,13 @@ Una tarea iniciada puede pasar a otra computadora que hace trabajo.
 Abre su registro y presiona **Mover a una computadora**, y luego elige adónde va.
 Conserva su clave, su rama, sus archivos y su registro.
 La tarea se mueve cuando su tripulante termina lo que está haciendo; hasta entonces puedes presionar **Cancelar el traslado**.
+
+Cuando la computadora donde se ejecuta una tarea está apagada o fuera de alcance, **Mover a una computadora** sigue funcionando.
+La tarea continúa entonces desde la confirmación más reciente que la computadora donde vive tu primer oficial trajo de ella.
+Antes de moverla, una línea debajo de las computadoras nombra esa confirmación, dice hace cuánto se trajo y enumera lo que se queda en la otra computadora: las confirmaciones posteriores a esa, las ediciones sin confirmar, los archivos que git no sigue y los archivos de sus carpetas de tarea allí.
+Presiona **Mover sin eso** para seguir con la misma tarea, sus tarjetas y su rama en la computadora que elijas, en una conversación nueva a la que se le dice qué puede faltar.
+Un traslado que esperaba a su tripulante cuando esa computadora quedó fuera de alcance ofrece **Mover sin eso** junto a **Cancelar el traslado**, y también uno cuya computadora sigue conectada pero no ha respondido nada durante 15 minutos.
+Cuando la otra computadora vuelve, deja de trabajar en la tarea y guarda su trabajo sin fusionar en la computadora donde vive tu primer oficial.
 
 ## Archivos en otra computadora {#files-on-another-computer}
 

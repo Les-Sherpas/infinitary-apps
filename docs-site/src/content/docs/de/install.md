@@ -62,12 +62,17 @@ Unter [iPhone und iPad](/de/iphone-and-ipad/) steht, wie du dich mit deinem Comp
 ## Dein erster Start {#your-first-launch}
 
 1. Öffne Infinitary.
-   Das Fenster begrüßt dich und zeigt für jeden Anbieter eine Schaltfläche.
-2. Wähl deinen Anbieter und melde dich so an, wie er es verlangt: in deinem Browser, mit einem Code oder mit einem Schlüssel, den du einfügst.
-3. Sobald ein Abo antworten kann, öffnet sich das Nachrichtenfeld, und dein erster Offizier ist bereit.
+   Dein erster Offizier begrüßt dich und fragt, wo er wohnen soll.
+2. Wähl **Dieser Computer**, damit dein erster Offizier auf dem Computer, den du gerade nutzt, bleibt.
+   Für jeden Anbieter erscheint eine Schaltfläche.
+3. Wähl deinen Anbieter und melde dich so an, wie er es verlangt: in deinem Browser, mit einem Code oder mit einem Schlüssel, den du einfügst.
+4. Sobald ein Abo antworten kann, öffnet sich das Nachrichtenfeld, und dein erster Offizier ist bereit.
 
 Richte deinen ersten Offizier auf einem Computer ein, der möglichst oft eingeschaltet bleibt.
 Deine anderen Geräte brauchen deinen ersten Offizier wach.
+Soll er auf einem anderen Computer leben, der eingeschaltet bleibt, wähl stattdessen **Ein anderer Computer**.
+Läuft dein erster Offizier schon auf einem anderen Computer, wähl **Einer, der schon läuft**, um ihn von dem Computer aus zu steuern, den du gerade nutzt.
+Siehe [Der erste Start](/de/first-launch/) zu jeder Möglichkeit.
 
 Wie du Infinitary später aktualisierst oder entfernst, steht unter [Infinitary aktualisieren und entfernen](/de/update-and-remove/).
 Wenn etwas nicht funktioniert, siehe [Hilfe bekommen](/de/get-help/).

@@ -62,12 +62,17 @@ Consulta [iPhone y iPad](/es/iphone-and-ipad/) para ver cómo unirte a tu comput
 ## Tu primer inicio {#your-first-launch}
 
 1. Abre Infinitary.
-   La ventana te da la bienvenida y muestra un botón para cada proveedor.
-2. Elige tu proveedor e inicia sesión como te lo pida: en tu navegador, con un código o con una clave que pegas.
-3. Cuando una suscripción puede responder, se abre el cuadro de mensaje y tu primer oficial está listo.
+   Tu primer oficial te da la bienvenida y pregunta dónde debe vivir.
+2. Elige **Esta computadora** para que tu primer oficial se quede en la computadora que estás usando.
+   Aparece un botón para cada proveedor.
+3. Elige tu proveedor e inicia sesión como te lo pida: en tu navegador, con un código o con una clave que pegas.
+4. Cuando una suscripción puede responder, se abre el cuadro de mensaje y tu primer oficial está listo.
 
 Configura tu primer oficial en una computadora que permanezca encendida tanto como sea posible.
 Tus otros dispositivos necesitan que tu primer oficial esté despierto.
+Para que viva en otra computadora que permanezca encendida, elige **Otra computadora** en su lugar.
+Si tu primer oficial ya funciona en otra computadora, elige **Una que ya funciona** para controlarlo desde la computadora que estás usando.
+Consulta [Primer inicio](/es/first-launch/) para cada opción.
 
 Para actualizar o quitar Infinitary más adelante, consulta [Actualizar y quitar Infinitary](/es/update-and-remove/).
 Si algo no funciona, consulta [Obtener ayuda](/es/get-help/).

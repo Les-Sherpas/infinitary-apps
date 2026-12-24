@@ -174,6 +174,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | middle half (Usage, Cost per task) | moitié centrale | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | modèle | |
 | mount (a FUSE file system's, on Linux) | montage | "limite de montages" for FUSE's limit. |
+| Move without it (a task's move, when the computer it runs on is out of reach) | Déplacer sans cela | The record's button beside Cancel move; "it" is what stays behind on the other computer. |
 | Not now | Pas maintenant | |
 | note (a comment pointed at part of a card) | note | The queued comment, feminine: "Non envoyée", "Envoyer 2 notes". |
 | Notifications (the phone's Settings row) | Notifications | Under This phone. |

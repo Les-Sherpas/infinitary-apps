@@ -62,12 +62,17 @@ Consultez [iPhone et iPad](/fr/iphone-and-ipad/) pour savoir comment rejoindre v
 ## Votre premier lancement {#your-first-launch}
 
 1. Ouvrez Infinitary.
-   La fenêtre vous accueille et affiche un bouton pour chaque fournisseur.
-2. Choisissez votre fournisseur et connectez-vous comme il le demande : dans votre navigateur, avec un code, ou avec une clé que vous collez.
-3. Dès qu’un abonnement peut répondre, la zone de message s’ouvre et votre second est prêt.
+   Votre second vous accueille et demande où il doit vivre.
+2. Choisissez **Cet ordinateur** pour garder votre second sur l’ordinateur que vous utilisez.
+   Un bouton apparaît pour chaque fournisseur.
+3. Choisissez votre fournisseur et connectez-vous comme il le demande : dans votre navigateur, avec un code, ou avec une clé que vous collez.
+4. Dès qu’un abonnement peut répondre, la zone de message s’ouvre et votre second est prêt.
 
 Installez votre second sur un ordinateur qui reste allumé le plus possible.
 Vos autres appareils ont besoin que votre second soit éveillé.
+Pour qu’il vive sur un autre ordinateur qui reste allumé, choisissez plutôt **Un autre ordinateur**.
+Si votre second tourne déjà sur un autre ordinateur, choisissez **Un qui tourne déjà** pour le contrôler depuis l’ordinateur que vous utilisez.
+Consultez [Premier lancement](/fr/first-launch/) pour chaque choix.
 
 Pour mettre à jour ou supprimer Infinitary plus tard, consultez [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/).
 Si quelque chose ne fonctionne pas, consultez [Obtenir de l’aide](/fr/get-help/).

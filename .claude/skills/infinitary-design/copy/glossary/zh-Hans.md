@@ -173,6 +173,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | middle half (Usage, Cost per task) | 中间一半 | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | 模型 | |
 | mount (a FUSE file system's, on Linux) | 挂载 | |
+| Move without it (a task's move, when the computer it runs on is out of reach) | 不带它移动 | The record's button beside Cancel move; "it" is what stays behind on the other computer. |
 | Mute / Unmute (on a call) | 静音 / 取消静音 | The call controls; 已静音 while muted. |
 | Not now | 暂不 | |
 | note (a card kind) | 便笺 | |

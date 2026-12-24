@@ -164,6 +164,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | middle half (Usage, Cost per task) | metade central | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | modelo | |
 | mount (a FUSE file system's, on Linux) | montagem | "limite de montagens" for FUSE's limit. |
+| Move without it (a task's move, when the computer it runs on is out of reach) | Mover sem isso | The record's button beside Cancel move; "it" is what stays behind on the other computer. |
 | Mute / Unmute / End call (a call's controls) | Silenciar / Ativar microfone / Encerrar ligação | The buttons a call shows by the message box. |
 | Not now | Agora não | |
 | note (a comment pointed at part of a card) | nota | The queued comment, feminine: "Não enviada", "Enviar 2 notas". |

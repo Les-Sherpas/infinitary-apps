@@ -4,6 +4,7 @@ description: Add your other computers so you can control your first mate from an
 ---
 
 If your organization turns off remote access on a managed computer, only its own window and command line can reach its first mate and crew. Paired devices stay listed and can reconnect when the policy lifts.
+Infinitary's first launch on such a computer offers only **This computer**.
 
 Your first mate lives on one computer.
 Its tasks, cards and conversation stay there.
@@ -16,6 +17,8 @@ Open Settings with ⌘, (Ctrl+, on Linux and Windows).
 
 Pick a computer that stays on as much as possible.
 Your other computers and your phone need it awake, with Infinitary open.
+Infinitary's first launch asks where your first mate should live: **This computer**, **Another computer** or **One already running** (see [First launch](/first-launch/)).
+You can [move your first mate](#move-your-first-mate) later.
 
 While it sleeps or is out of reach:
 
@@ -23,6 +26,34 @@ While it sleeps or is out of reach:
   A message you type there is not sent, and your words stay in the message box until that computer is back.
 - Automation runs only while Infinitary is open there and the computer is awake.
   A run missed meanwhile happens once when it returns.
+
+## The map of your devices
+
+Under **Your devices**, Settings → **Devices** draws your devices as a map.
+
+<img class="picture-dark" src="/pictures/devices-map-dark.webp" alt="The map in Settings, Devices: This computer, marked Home, in the middle, with build-box, MacBook Air, iPhone and iPad around it. Lines read Connected, Out of reach and, in orange, No Tailscale; the bar above reads 3 of 4 connected and 2 of 5 on Tailscale beside Map and List, and a legend below names each line." width="1056" height="486" />
+<img class="picture-light" src="/pictures/devices-map-light.webp" alt="The map in Settings, Devices: This computer, marked Home, in the middle, with build-box, MacBook Air, iPhone and iPad around it. Lines read Connected, Out of reach and, in orange, No Tailscale; the bar above reads 3 of 4 connected and 2 of 5 on Tailscale beside Map and List, and a legend below names each line." width="1056" height="486" />
+
+The computer where your first mate lives sits in the middle, marked **Home**, with your other computers and phones around it.
+The map shows up to eight of them at a time; with more, **Previous** and **Next** under it turn the page.
+A line joins each device to the middle, and its words say where that connection stands:
+
+- **Connected**, on a solid line.
+- **Connecting**, on a dotted line.
+- **Out of reach**, on a broken line.
+- **Signing in**, while that device signs in to Tailscale.
+- **No Tailscale**, in orange, when that connection cannot use Tailscale (see [Built-in Tailscale](#built-in-tailscale)).
+
+A device can say more under its name, such as **Updating**, **Restarting**, **Connected · no new work** when it needs an update before it takes new work, or **Window connected · work not ready** while Infinitary is open there and its work has not started.
+The bar above the map counts your devices, such as "3 of 4 connected" and "2 of 5 on Tailscale"; the second count includes the computer where your first mate lives.
+
+Select a device to show its row under the map, with its details, its switches and its menu.
+The computer where your first mate lives is selected when you open Devices.
+Wherever this page names a computer's row, select that computer first.
+
+**List**, beside **Map** at the top right, shows every device at once, each with its status in words, and keeps the device you selected.
+A window too narrow for the map shows the list instead.
+From the keyboard, Tab reaches **Map**, **List** and the devices; on a device, the arrow keys move to the next or the previous one, and Enter selects it.
 
 ## Add a computer
 
@@ -36,19 +67,20 @@ Remote Login must be on there; on Linux, its SSH server.
 Computers on the same network are listed under **On this network**, so you can pick one.
 You can also ask your first mate to add a computer, and it recommends the address.
 
-On a new Mac or x64 or ARM64 Linux computer, Infinitary's first launch shows the address to type: choose **Set up from your first mate's computer**.
+On a new Mac or x64 or ARM64 Linux computer, Infinitary's first launch shows the address to type: choose **One already running**, then **Set up from your first mate's computer**.
 It shows the private network address of the computer you are using first, such as Tailscale's, then its address on the local network, each with **Copy**.
 Once the computer where your first mate lives adds it, that window opens your first mate by itself, as long as nothing was set up in it yet.
 A window where you already signed in, added a project or talked to its first mate keeps its own first mate, and so does a window beside an Infinitary you started yourself from Terminal.
 If Infinitary was closed on that computer when it was added, it opens your first mate the next time it starts, whatever was set up in it.
-A Windows PC joins with **Paste its link** instead.
+A Windows PC joins with **Paste its link** instead, also under **One already running**.
 
 Under the address, **Can't turn on Remote Login there?** offers two other ways.
 Each adds a computer that can do what the switches above them say (see [Add a computer that only takes work](#add-a-computer-that-only-takes-work)).
 
 **Paste a link into Infinitary there**, when you are at that computer, or it is a Windows PC.
 Copy the link, then open Infinitary on the other computer for the first time.
-Under **Your first mate is on another computer**, choose **Paste its link**, paste it and press **Continue**.
+When your first mate asks where it should live, choose **One already running**.
+Then, under **Your first mate is on another computer**, choose **Paste its link**, paste it and press **Continue**.
 Infinitary asks once whether to control your first mate from there; press **Control it from here**.
 
 **Run a command there**, when you can type in Terminal there but Remote Login is off.
@@ -58,7 +90,7 @@ It gets Infinitary from the computer where your first mate lives, so both need t
 When your first mate lives on a Windows PC, **+ A computer** offers only the link and the command.
 
 A link or command works once, for ten minutes, and you can press **Stop it** before then.
-You can also join from the other computer: on its first launch, choose **Join by its address** and type the address of the computer where your first mate lives.
+You can also join from the other computer: on its first launch, choose **One already running**, then **Join by its address**, and type the address of the computer where your first mate lives.
 
 ## Control your first mate from another computer
 
@@ -211,6 +243,13 @@ A started task can move to another computer that runs work.
 Open its record and press **Move to a computer**, then pick where it goes.
 It keeps its key, branch, files and record.
 The task moves once its crewmate finishes what it is doing; until then you can press **Cancel move**.
+
+When the computer a task runs on is off or out of reach, **Move to a computer** still works.
+The task then continues from the newest commit the computer where your first mate lives brought back from it.
+Before you move it, a line under the computers names that commit, says how long ago it was brought, and lists what stays behind on the other computer: commits after that one, edits not committed, files git does not track, and the files in its task folders there.
+Press **Move without it** to go on with the same task, its cards and its branch on the computer you pick, in a new conversation that is told what may be missing.
+A move that was waiting for its crewmate when that computer went out of reach offers **Move without it** beside **Cancel move**, and so does one whose computer stays connected but has answered nothing for 15 minutes.
+When the other computer is back, it stops working on the task and saves its unmerged work on the computer where your first mate lives.
 
 ## Files on another computer
 

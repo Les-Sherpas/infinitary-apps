@@ -179,6 +179,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | middle half (Usage, Cost per task) | nửa giữa | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | mô hình | |
 | mount (a FUSE file system's, on Linux) | điểm gắn kết | |
+| Move without it (a task's move, when the computer it runs on is out of reach) | Chuyển mà không có phần đó | The record's button beside Cancel move; "it" is what stays behind on the other computer. |
 | Mute / Unmute / End call (a call's controls) | Tắt tiếng / Bật tiếng / Kết thúc cuộc gọi | The buttons a call shows by the message box. |
 | Not now | Để sau | |
 | note (a comment pointed at part of a card) | ghi chú | The queued comment: "Chưa gửi", "Gửi {count} ghi chú". |

@@ -16,6 +16,11 @@ description: 在 Linux 伺服器或其他沒人坐在前面的電腦上用指令
 5. 把連結貼到另一台電腦上的 Infinitary。
 6. 從另一台電腦連結訂閱方案。
 
+Infinitary 也可以替你完成這些設定。
+在另一台電腦上第一次啟動時，選擇 **另一台電腦**，輸入你以 SSH 連到沒有螢幕的電腦時用的位址，例如 `you@vps`。
+請參閱[在另一台電腦上設定](/zh-hant/first-launch/#set-it-up-on-another-computer)。
+本頁用指令手動完成同樣的設定。
+
 ## 你需要什麼 {#what-you-need}
 
 - **一台有 x64 或 ARM64 處理器和 systemd 的 Linux 電腦**，例如 Ubuntu 或 Fedora。
@@ -103,14 +108,16 @@ infinitary link
 ## 5. 從另一台電腦加入 {#5-join-from-your-other-computer}
 
 1. 在另一台電腦上第一次打開 Infinitary。
-2. 選擇 **貼上它的連結**，貼上連結，然後按 **繼續**。
-3. Infinitary 會問一次是否要從那裡控制大副。
+   你的大副會問它應該住在哪裡。
+2. 選擇 **一台已在執行的電腦**。
+3. 選擇 **貼上它的連結**，貼上連結，然後按 **繼續**。
+4. Infinitary 會問一次是否要從那裡控制大副。
    按 **從這裡控制它**。
 
 現在你的另一台電腦會顯示你的大副。
 它的卡片、任務和對話都留在沒有螢幕的電腦上。
 
-你也可以不用連結，改選 **用位址加入**，輸入你以 SSH 登入那台電腦時用的位址，例如 `you@vps`。
+你也可以不用連結，改選 **用位址加入**（同樣在 **一台已在執行的電腦** 底下），輸入你以 SSH 登入那台電腦時用的位址，例如 `you@vps`。
 接著 Infinitary 會自己向在那裡執行的 Infinitary 要一個連結。
 從 Windows PC 加入時，那台電腦必須接受你的 SSH 金鑰，因為 Windows PC 不會詢問密碼。
 
@@ -123,8 +130,11 @@ infinitary link
 
 ## 如果你的另一台電腦已經有大副 {#if-your-other-computer-already-has-a-first-mate}
 
-一台電腦上只要有訂閱方案回應過，它就不會再顯示第一次啟動的畫面，所以無法貼上連結。
-請改為保留那位大副，把它搬到沒有螢幕的電腦上：
+一台電腦上只要有訂閱方案回應過，它就不會再顯示第一次啟動的畫面。
+要保留那位大副，同時也控制沒有螢幕的電腦上的那位，請打開設定 → **裝置**，在 **新增另一位大副** 下選擇 **貼上它的連結** 或 **用位址加入**。
+請參閱[保留多位大副](/zh-hant/your-other-computers/#keep-several-first-mates)。
+
+如果只想要一位大副，請把你現有的那位搬到沒有螢幕的電腦上：
 
 1. 依照[加入電腦](/zh-hant/your-other-computers/#add-a-computer)的方式，把沒有螢幕的電腦加入給它。
 2. 在那台電腦那一列，打開[執行你的大副](/zh-hant/your-other-computers/#move-your-first-mate)。

@@ -62,12 +62,17 @@ Xem [iPhone và iPad](/vi/iphone-and-ipad/) để biết cách tham gia máy tí
 ## Lần khởi chạy đầu tiên của bạn {#your-first-launch}
 
 1. Mở Infinitary.
-   Cửa sổ chào đón bạn và hiển thị một nút cho mỗi nhà cung cấp.
-2. Chọn nhà cung cấp của bạn và đăng nhập theo cách nhà cung cấp yêu cầu: trong trình duyệt, bằng một mã, hoặc bằng một khóa bạn dán vào.
-3. Khi một gói đăng ký có thể trả lời, ô tin nhắn sẽ mở và thuyền phó của bạn đã sẵn sàng.
+   Thuyền phó của bạn chào đón bạn và hỏi nên hoạt động ở đâu.
+2. Chọn **Máy tính này** để giữ thuyền phó của bạn trên máy tính bạn đang dùng.
+   Một nút xuất hiện cho mỗi nhà cung cấp.
+3. Chọn nhà cung cấp của bạn và đăng nhập theo cách nhà cung cấp yêu cầu: trong trình duyệt, bằng một mã, hoặc bằng một khóa bạn dán vào.
+4. Khi một gói đăng ký có thể trả lời, ô tin nhắn sẽ mở và thuyền phó của bạn đã sẵn sàng.
 
 Hãy thiết lập thuyền phó trên một máy tính luôn bật nhiều nhất có thể.
 Các thiết bị khác của bạn cần thuyền phó đang thức.
+Để thuyền phó hoạt động trên một máy tính khác luôn bật, hãy chọn **Máy tính khác**.
+Nếu thuyền phó của bạn đã chạy trên một máy tính khác, hãy chọn **Máy đang chạy sẵn** để điều khiển nó từ máy tính bạn đang dùng.
+Xem [Lần mở đầu tiên](/vi/first-launch/) để biết từng lựa chọn.
 
 Để cập nhật hoặc gỡ Infinitary sau này, xem [Cập nhật và gỡ Infinitary](/vi/update-and-remove/).
 Nếu có gì đó không hoạt động, xem [Nhận trợ giúp](/vi/get-help/).

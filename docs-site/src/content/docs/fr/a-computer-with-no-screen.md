@@ -16,6 +16,11 @@ Il faut quatre étapes sur l’ordinateur sans écran, puis deux sur votre autre
 5. Coller le lien dans Infinitary sur votre autre ordinateur.
 6. Connecter un abonnement depuis votre autre ordinateur.
 
+Infinitary peut aussi faire cette installation pour vous.
+À son premier lancement sur votre autre ordinateur, choisissez **Un autre ordinateur** et tapez l’adresse que vous utilisez avec SSH pour l’ordinateur sans écran, comme `you@vps`.
+Consultez [L’installer sur un autre ordinateur](/fr/first-launch/#set-it-up-on-another-computer).
+Cette page fait la même installation à la main, avec des commandes.
+
 ## Ce qu’il vous faut {#what-you-need}
 
 - **Un ordinateur Linux avec un processeur x64 ou ARM64 et systemd**, comme Ubuntu ou Fedora.
@@ -103,14 +108,16 @@ Exécutez de nouveau la commande pour en obtenir un nouveau.
 ## 5. Rejoindre depuis votre autre ordinateur {#5-join-from-your-other-computer}
 
 1. Ouvrez Infinitary pour la première fois sur votre autre ordinateur.
-2. Choisissez **Coller son lien**, collez le lien et appuyez sur **Continuer**.
-3. Infinitary demande une fois s’il faut piloter votre second depuis là.
+   Votre second demande où il doit vivre.
+2. Choisissez **Un qui tourne déjà**.
+3. Choisissez **Coller son lien**, collez le lien et appuyez sur **Continuer**.
+4. Infinitary demande une fois s’il faut piloter votre second depuis là.
    Appuyez sur **Le contrôler d’ici**.
 
 Votre autre ordinateur affiche maintenant votre second.
 Ses cartes, ses tâches et sa conversation restent sur l’ordinateur sans écran.
 
-Au lieu d’un lien, vous pouvez choisir **Rejoindre par son adresse** et taper l’adresse avec laquelle vous vous connectez à cet ordinateur par SSH, comme `you@vps`.
+Au lieu d’un lien, vous pouvez choisir **Rejoindre par son adresse**, également sous **Un qui tourne déjà**, et taper l’adresse avec laquelle vous vous connectez à cet ordinateur par SSH, comme `you@vps`.
 Infinitary demande alors de lui-même un lien à l’Infinitary qui s’y exécute.
 Depuis un PC Windows, cet ordinateur doit laisser entrer votre clé SSH, car un PC Windows ne demande aucun mot de passe.
 
@@ -123,8 +130,11 @@ Voir [Premier lancement](/fr/first-launch/#connect-a-subscription).
 
 ## Si votre autre ordinateur a déjà un second {#if-your-other-computer-already-has-a-first-mate}
 
-Une fois qu’un abonnement répond sur un ordinateur, celui-ci n’affiche plus son premier lancement, et ne peut donc pas coller de lien.
-Gardez plutôt ce second et déplacez-le vers l’ordinateur sans écran :
+Une fois qu’un abonnement répond sur un ordinateur, celui-ci n’affiche plus son premier lancement.
+Pour garder ce second et piloter aussi celui de l’ordinateur sans écran, ouvrez les Réglages → **Appareils** et, sous **Ajouter un autre second**, choisissez **Coller son lien** ou **Rejoindre par son adresse**.
+Consultez [Garder plusieurs seconds](/fr/your-other-computers/#keep-several-first-mates).
+
+Pour n’avoir qu’un seul second, déplacez plutôt celui que vous avez vers l’ordinateur sans écran :
 
 1. Ajoutez-lui l’ordinateur sans écran, comme dans [Ajouter un ordinateur](/fr/your-other-computers/#add-a-computer).
 2. Sur la ligne de cet ordinateur, activez [Fait tourner votre second](/fr/your-other-computers/#move-your-first-mate).

@@ -4,6 +4,7 @@ description: Ajoutez vos autres ordinateurs pour piloter votre second depuis n�
 ---
 
 Si votre organisation désactive l’accès à distance sur un ordinateur géré, seuls sa fenêtre et son interface en ligne de commande permettent d’accéder au second et à l’équipage. Les appareils jumelés restent dans la liste et peuvent se reconnecter après la levée de la restriction.
+Sur un tel ordinateur, le premier lancement d’Infinitary ne propose que **Cet ordinateur**.
 
 Votre second vit sur un seul ordinateur.
 Ses tâches, ses cartes et sa conversation y restent.
@@ -16,6 +17,8 @@ Ouvrez les Réglages avec ⌘, (Ctrl+, sous Linux et Windows).
 
 Choisissez un ordinateur qui reste allumé le plus possible.
 Vos autres ordinateurs et votre téléphone ont besoin qu’il soit éveillé, avec Infinitary ouvert.
+Au premier lancement, Infinitary demande où votre second doit vivre : **Cet ordinateur**, **Un autre ordinateur** ou **Un qui tourne déjà** (voir [Premier lancement](/fr/first-launch/)).
+Vous pourrez [déplacer votre second](#move-your-first-mate) plus tard.
 
 Pendant qu’il est en veille ou hors de portée :
 
@@ -23,6 +26,34 @@ Pendant qu’il est en veille ou hors de portée :
   Un message que vous y tapez n’est pas envoyé, et vos mots restent dans la zone de message jusqu’au retour de cet ordinateur.
 - Automatisation ne s’exécute que lorsqu’Infinitary y est ouvert et que l’ordinateur est éveillé.
   Une exécution manquée entre-temps a lieu une fois à son retour.
+
+## La carte de vos appareils {#the-map-of-your-devices}
+
+Sous **Vos appareils**, Réglages → **Appareils** dessine vos appareils sous forme de carte.
+
+<img class="picture-dark" src="/pictures/devices-map-dark.webp" alt="La carte dans Réglages, Appareils : Cet ordinateur, marqué Ordinateur principal, au centre, entouré de build-box, MacBook Air, iPhone et iPad. Les traits indiquent Connecté, Hors de portée et, en orange, Sans Tailscale ; la barre au-dessus indique 3 sur 4 connectés et 2 sur 5 sur Tailscale à côté de Carte et Liste, et une légende en dessous nomme chaque trait." width="1056" height="486" />
+<img class="picture-light" src="/pictures/devices-map-light.webp" alt="La carte dans Réglages, Appareils : Cet ordinateur, marqué Ordinateur principal, au centre, entouré de build-box, MacBook Air, iPhone et iPad. Les traits indiquent Connecté, Hors de portée et, en orange, Sans Tailscale ; la barre au-dessus indique 3 sur 4 connectés et 2 sur 5 sur Tailscale à côté de Carte et Liste, et une légende en dessous nomme chaque trait." width="1056" height="486" />
+
+L’ordinateur où vit votre second se trouve au centre, marqué **Ordinateur principal**, avec vos autres ordinateurs et vos téléphones autour.
+La carte en montre jusqu’à huit à la fois ; s’il y en a plus, **Précédent** et **Suivant**, en dessous, tournent la page.
+Un trait relie chaque appareil au centre, et ses mots disent où en est cette connexion :
+
+- **Connecté**, sur un trait plein.
+- **Connexion en cours**, sur un trait en pointillé.
+- **Hors de portée**, sur un trait interrompu.
+- **Connexion en cours** aussi, sur un trait plein, pendant que cet appareil se connecte à Tailscale.
+- **Sans Tailscale**, en orange, quand cette connexion ne peut pas passer par Tailscale (voir [Tailscale intégré](#built-in-tailscale)).
+
+Un appareil peut en dire plus sous son nom, par exemple **Mise à jour**, **Redémarrage**, **Connecté · pas de nouveau travail** quand il lui faut une mise à jour avant de prendre du nouveau travail, ou **Fenêtre connectée · travail indisponible** tant qu’Infinitary y est ouvert et que son travail n’a pas démarré.
+La barre au-dessus de la carte compte vos appareils, par exemple « 3 sur 4 connectés » et « 2 sur 5 sur Tailscale » ; le deuxième décompte inclut l’ordinateur où vit votre second.
+
+Sélectionnez un appareil pour afficher sa ligne sous la carte, avec ses détails, ses interrupteurs et son menu.
+À l’ouverture d’Appareils, l’ordinateur où vit votre second est sélectionné.
+Chaque fois que cette page parle de la ligne d’un ordinateur, sélectionnez d’abord cet ordinateur.
+
+**Liste**, à côté de **Carte** en haut à droite, montre tous les appareils à la fois, chacun avec son état en toutes lettres, et garde l’appareil que vous avez sélectionné.
+Une fenêtre trop étroite pour la carte affiche la liste à la place.
+Au clavier, Tab atteint **Carte**, **Liste** et les appareils ; sur un appareil, les flèches passent au suivant ou au précédent, et Entrée le sélectionne.
 
 ## Ajouter un ordinateur {#add-a-computer}
 
@@ -36,19 +67,20 @@ Session à distance doit y être activée ; sous Linux, son serveur SSH.
 Les ordinateurs du même réseau sont listés sous **Sur ce réseau**, pour que vous puissiez en choisir un.
 Vous pouvez aussi demander à votre second d’ajouter un ordinateur, et il recommande l’adresse.
 
-Sur un nouveau Mac ou un nouvel ordinateur Linux x64 ou ARM64, le premier lancement d’Infinitary affiche l’adresse à taper : choisissez **Configurer depuis l’ordinateur de votre second**.
+Sur un nouveau Mac ou un nouvel ordinateur Linux x64 ou ARM64, le premier lancement d’Infinitary affiche l’adresse à taper : choisissez **Un qui tourne déjà**, puis **Configurer depuis l’ordinateur de votre second**.
 Il affiche d’abord l’adresse de l’ordinateur que vous utilisez sur le réseau privé, comme celle de Tailscale, puis son adresse sur le réseau local, chacune avec **Copier**.
 Une fois que l’ordinateur où vit votre second l’a ajouté, cette fenêtre ouvre votre second d’elle-même, tant que rien n’y a encore été configuré.
 Une fenêtre où vous vous êtes déjà connecté, avez ajouté un projet ou parlé à son second garde son propre second, tout comme une fenêtre à côté d’un Infinitary que vous avez lancé vous-même depuis Terminal.
 Si Infinitary était fermé sur cet ordinateur quand il a été ajouté, il ouvre votre second au prochain lancement, quoi qu’on y ait configuré.
-Un PC Windows rejoint plutôt avec **Coller son lien**.
+Un PC Windows rejoint plutôt avec **Coller son lien**, également sous **Un qui tourne déjà**.
 
 Sous l’adresse, **Impossible d’y activer la Session à distance ?** propose deux autres façons.
 Chacune ajoute un ordinateur qui peut faire ce que disent les interrupteurs au-dessus (voir [Ajouter un ordinateur qui ne fait que prendre du travail](#add-a-computer-that-only-takes-work)).
 
 **Coller un lien dans Infinitary là-bas**, quand vous êtes devant cet ordinateur, ou que c’est un PC Windows.
 Copiez le lien, puis ouvrez Infinitary pour la première fois sur l’autre ordinateur.
-Sous **Votre second est sur un autre ordinateur**, choisissez **Coller son lien**, collez-le et appuyez sur **Continuer**.
+Quand votre second demande où il doit vivre, choisissez **Un qui tourne déjà**.
+Puis, sous **Votre second est sur un autre ordinateur**, choisissez **Coller son lien**, collez-le et appuyez sur **Continuer**.
 Infinitary demande une fois s’il faut piloter votre second depuis là ; appuyez sur **Le contrôler d’ici**.
 
 **Exécuter une commande là-bas**, quand vous pouvez taper dans Terminal là-bas mais que Session à distance est désactivée.
@@ -58,7 +90,7 @@ Elle récupère Infinitary depuis l’ordinateur où vit votre second, les deux 
 Quand votre second vit sur un PC Windows, **+ Un ordinateur** ne propose que le lien et la commande.
 
 Un lien ou une commande fonctionne une fois, pendant dix minutes, et vous pouvez appuyer sur **L’arrêter** avant.
-Vous pouvez aussi rejoindre depuis l’autre ordinateur : à son premier lancement, choisissez **Rejoindre par son adresse** et tapez l’adresse de l’ordinateur où vit votre second.
+Vous pouvez aussi rejoindre depuis l’autre ordinateur : à son premier lancement, choisissez **Un qui tourne déjà**, puis **Rejoindre par son adresse**, et tapez l’adresse de l’ordinateur où vit votre second.
 
 ## Piloter votre second depuis un autre ordinateur {#control-your-first-mate-from-another-computer}
 
@@ -211,6 +243,13 @@ Une tâche démarrée peut passer sur un autre ordinateur qui exécute le travai
 Ouvrez sa fiche et appuyez sur **Déplacer vers un ordinateur**, puis choisissez sa destination.
 Elle garde sa clé, sa branche, ses fichiers et sa fiche.
 La tâche se déplace une fois que son équipier a fini ce qu’il fait ; d’ici là, vous pouvez appuyer sur **Annuler le déplacement**.
+
+Quand l’ordinateur sur lequel une tâche s’exécute est éteint ou hors de portée, **Déplacer vers un ordinateur** fonctionne quand même.
+La tâche reprend alors à partir du commit le plus récent que l’ordinateur où vit votre second en a rapporté.
+Avant le déplacement, une ligne sous les ordinateurs nomme ce commit, dit depuis combien de temps il a été rapporté et énumère ce qui reste sur l’autre ordinateur : les commits postérieurs à celui-là, les modifications pas encore enregistrées dans un commit, les fichiers que git ne suit pas et les fichiers de ses dossiers de tâche là-bas.
+Appuyez sur **Déplacer sans cela** pour poursuivre la même tâche, avec ses cartes et sa branche, sur l’ordinateur que vous choisissez, dans une nouvelle conversation informée de ce qui peut manquer.
+Un déplacement qui attendait son équipier quand cet ordinateur est passé hors de portée propose **Déplacer sans cela** à côté de **Annuler le déplacement**, tout comme un déplacement dont l’ordinateur reste connecté mais ne répond à rien depuis 15 minutes.
+Quand l’autre ordinateur revient, il cesse de travailler sur la tâche et enregistre son travail non fusionné sur l’ordinateur où vit votre second.
 
 ## Les fichiers sur un autre ordinateur {#files-on-another-computer}
 

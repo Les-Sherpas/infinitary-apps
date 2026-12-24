@@ -16,6 +16,11 @@ Việc này gồm bốn bước trên máy tính không có màn hình, rồi ha
 5. Dán liên kết vào Infinitary trên máy tính kia của bạn.
 6. Kết nối một gói đăng ký từ máy tính kia của bạn.
 
+Infinitary cũng có thể tự làm việc thiết lập này cho bạn.
+Ở lần mở đầu tiên trên máy tính kia của bạn, chọn **Máy tính khác** và gõ địa chỉ bạn dùng với SSH cho máy tính không có màn hình, chẳng hạn `you@vps`.
+Xem [Thiết lập trên máy tính khác](/vi/first-launch/#set-it-up-on-another-computer).
+Trang này làm cùng việc thiết lập đó bằng tay, với các lệnh.
+
 ## Những gì bạn cần {#what-you-need}
 
 - **Một máy tính Linux có bộ xử lý x64 hoặc ARM64 và systemd**, chẳng hạn Ubuntu hoặc Fedora.
@@ -103,14 +108,16 @@ Chạy lại lệnh để có liên kết mới.
 ## 5. Tham gia từ máy tính kia của bạn {#5-join-from-your-other-computer}
 
 1. Mở Infinitary trên máy tính kia của bạn lần đầu tiên.
-2. Chọn **Dán liên kết**, dán liên kết và nhấn **Tiếp tục**.
-3. Infinitary hỏi một lần có điều khiển thuyền phó của bạn từ đó không.
+   Thuyền phó của bạn hỏi nên hoạt động ở đâu.
+2. Chọn **Máy đang chạy sẵn**.
+3. Chọn **Dán liên kết**, dán liên kết và nhấn **Tiếp tục**.
+4. Infinitary hỏi một lần có điều khiển thuyền phó của bạn từ đó không.
    Nhấn **Điều khiển từ đây**.
 
 Máy tính kia của bạn giờ hiển thị thuyền phó của bạn.
 Các thẻ, tác vụ và cuộc trò chuyện của thuyền phó vẫn ở trên máy tính không có màn hình.
 
-Thay vì dùng liên kết, bạn có thể chọn **Tham gia bằng địa chỉ** và gõ địa chỉ bạn dùng để đăng nhập vào máy tính đó qua SSH, chẳng hạn `you@vps`.
+Thay vì dùng liên kết, bạn có thể chọn **Tham gia bằng địa chỉ**, cũng dưới **Máy đang chạy sẵn**, và gõ địa chỉ bạn dùng để đăng nhập vào máy tính đó qua SSH, chẳng hạn `you@vps`.
 Khi đó Infinitary tự xin một liên kết từ Infinitary đang chạy ở đó.
 Từ một PC Windows, máy tính đó phải cho khóa SSH của bạn vào, vì PC Windows không hỏi mật khẩu.
 
@@ -123,8 +130,11 @@ Xem [Lần mở đầu tiên](/vi/first-launch/#connect-a-subscription).
 
 ## Nếu máy tính kia của bạn đã có thuyền phó {#if-your-other-computer-already-has-a-first-mate}
 
-Khi một gói đăng ký đã trả lời trên một máy tính, máy đó không còn hiển thị lần mở đầu tiên nữa, nên không thể dán liên kết.
-Thay vào đó, hãy giữ thuyền phó đó và chuyển nó sang máy tính không có màn hình:
+Khi một gói đăng ký đã trả lời trên một máy tính, máy đó không còn hiển thị lần mở đầu tiên nữa.
+Để giữ thuyền phó đó và điều khiển cả thuyền phó trên máy tính không có màn hình, mở Cài đặt → **Thiết bị** và, dưới **Thêm một thuyền phó khác**, chọn **Dán liên kết** hoặc **Tham gia bằng địa chỉ**.
+Xem [Giữ nhiều thuyền phó](/vi/your-other-computers/#keep-several-first-mates).
+
+Để chỉ có một thuyền phó, hãy chuyển thuyền phó bạn đang có sang máy tính không có màn hình:
 
 1. Thêm máy tính không có màn hình vào thuyền phó đó, như trong [Thêm một máy tính](/vi/your-other-computers/#add-a-computer).
 2. Trên hàng của máy tính đó, bật [Chạy thuyền phó của bạn](/vi/your-other-computers/#move-your-first-mate).
