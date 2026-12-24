@@ -63,7 +63,7 @@ function play(asks: readonly Ask[], sliceMs = GIT_START_SLICE_MS) {
     round < asks.length + 1_000 && (round < asks.length || later.length || answers.length);
     round++
   ) {
-    const { count = 0, ...one } = asks[round] ?? { costMs: 0 };
+    const { count, ...one }: Ask = asks[round] ?? { count: 0, costMs: 0 };
     const came = answers.splice(0);
     if (count || came.length) turn += 1;
     for (let i = 0; i < count; i++)
