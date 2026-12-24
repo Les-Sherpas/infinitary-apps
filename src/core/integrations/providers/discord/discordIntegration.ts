@@ -16,7 +16,12 @@ import { httpSecretBroker } from "../../../secrets/httpBroker";
 import type { IntegrationBinding, IntegrationConnection } from "../../binding";
 import type { IntegrationKeys } from "../../secrets";
 import { heldApiFetch } from "../mcp/guardedFetch";
-import { DISCORD_ABOUT, DISCORD_ACTIONS, type DiscordActionContext } from "./discordActions";
+import {
+  ATTACHMENT_MAX,
+  DISCORD_ABOUT,
+  DISCORD_ACTIONS,
+  type DiscordActionContext,
+} from "./discordActions";
 import {
   type DiscordCall,
   DiscordHolds,
@@ -39,9 +44,6 @@ import {
 export const DISCORD_BROKER = "discord-bot";
 
 const DISCORD_FILE = "discord.json";
-
-/** The most bytes one saved attachment may hold. */
-const ATTACHMENT_MAX = 50 * 1024 * 1024;
 
 const named = z.strictObject({ id: z.string().regex(DISCORD_ID), name: z.string().max(100) });
 const botSchema = z.strictObject({
@@ -99,14 +101,30 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
   const unreachable = new Set<string>();
   const holds = new DiscordHolds(options.now);
 
-  const read = (): SavedBot[] => {
+  /**
+   * Every bot, none when there is no file yet, or undefined when the file is
+   * there but cannot be read whole - damaged, or written by a build that
+   * saves what this one does not know - so it is never written over and no
+   * other bot's row or token is lost (docs/saved-data-compatibility.md,
+   * "Discord bots").
+   */
+  const readWhole = (): SavedBot[] | undefined => {
+    let raw: string;
     try {
-      return fileSchema.parse(JSON.parse(readFileSync(file, "utf8"))).bots;
+      raw = readFileSync(file, "utf8");
+    } catch (error) {
+      return (error as NodeJS.ErrnoException).code === "ENOENT" ? [] : undefined;
+    }
+    try {
+      return fileSchema.parse(JSON.parse(raw)).bots;
     } catch {
-      return [];
+      console.warn("[integrations] the Discord bots file could not be read; showing none");
+      return undefined;
     }
   };
+  const read = (): SavedBot[] => readWhole() ?? [];
   const write = (bots: SavedBot[]) => {
+    if (readWhole() === undefined) throw new Error(m.integrationsDiscordFileUnreadable());
     mkdirSync(options.root, { recursive: true, mode: 0o700 });
     if (bots.length === 0) {
       rmSync(file, { force: true });
@@ -304,6 +322,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       if (!response.ok)
         throw new Error(`Discord's attachment address answered ${response.status}.`);
       const bytes = Buffer.from(await response.arrayBuffer());
+      // A size the message did not give is checked here, once the file is read.
       // i18n-exempt: words served to the crew, which stay English
       if (bytes.length > ATTACHMENT_MAX) throw new Error("That attachment is over 50 MB.");
       const type = response.headers.get("content-type") ?? undefined;
@@ -320,6 +339,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       const token = String((input as { token?: unknown }).token ?? "").trim();
       if (!token) throw new Error(m.integrationsDiscordTokenRefused());
       if (!options.keys.shown()) throw new Error(m.integrationsDiscordNoSecrets());
+      if (readWhole() === undefined) throw new Error(m.integrationsDiscordFileUnreadable());
       const found = await facts((path) => askWith(token, path));
       const same = read().find((bot) => bot.application === found.application);
       if (same) throw new Error(m.integrationsDiscordAlreadyConnected({ name: same.bot.name }));

@@ -411,16 +411,8 @@ export const integrationDiscordViewSchema = z.strictObject({
 });
 export type IntegrationDiscordView = z.infer<typeof integrationDiscordViewSchema>;
 
-/**
- * What Settings' Discord setup sends the home: the bot token the person
- * pasted, which the home keeps in Secrets and never answers back
- * (`inf:integrations:discord-add`). The row takes the kind's name, and the
- * bot's beside it while two rows share it.
- */
-export const integrationDiscordAddSchema = z.strictObject({
-  token: z.string().trim().min(1).max(512),
-});
-export type IntegrationDiscordAdd = z.infer<typeof integrationDiscordAddSchema>;
+/** A bot token the person pasted, which the home keeps in Secrets and never answers back. */
+const discordTokenSchema = z.string().trim().min(1).max(512);
 
 /**
  * What Settings asks of a Discord row (`inf:integrations:discord`): add a
@@ -429,11 +421,11 @@ export type IntegrationDiscordAdd = z.infer<typeof integrationDiscordAddSchema>;
  * the bot is the person.
  */
 export const integrationDiscordRequestSchema = z.discriminatedUnion("ask", [
-  z.strictObject({ ask: z.literal("add"), token: integrationDiscordAddSchema.shape.token }),
+  z.strictObject({ ask: z.literal("add"), token: discordTokenSchema }),
   z.strictObject({
     ask: z.literal("token"),
     id: integrationIdSchema,
-    token: integrationDiscordAddSchema.shape.token,
+    token: discordTokenSchema,
   }),
   z.strictObject({
     ask: z.literal("you"),

@@ -2668,10 +2668,11 @@
     <string name="integrationsDiscordBeforeReview">10,000 人を超える人が見られるボットは、メッセージの本文を読み続ける前に Discord の審査を受けます。</string>
     <string name="integrationsDiscordConnectedTitle">%1$s は接続済みです</string>
     <string name="integrationsDiscordDone">完了</string>
+    <string name="integrationsDiscordFileUnreadable">Infinitary は保存済みの Discord ボットを読み込めなかったため、何も変更しませんでした。新しいバージョンの Infinitary が保存した可能性があります。</string>
     <string name="integrationsDiscordKeepToken">新しいトークンを保存</string>
     <string name="integrationsDiscordMessageContentOff">Message Content Intent がオフのため、ボットはメッセージを本文なしで読みます。ボットのページでオンにしてください。</string>
     <string name="integrationsDiscordNewToken">新しいボットトークン</string>
-    <string name="integrationsDiscordNoSecrets">シークレットが今このコンピューターにトークンを保管できないため、Discord は接続されませんでした。</string>
+    <string name="integrationsDiscordNoSecrets">シークレットが今トークンを保管できないため、Discord は接続されませんでした。</string>
     <string name="integrationsDiscordNoServers">ボットはまだどのサーバーにも入っていません。</string>
     <string name="integrationsDiscordNoSuchMember">その人はボットの Discord チームのメンバーではありません。</string>
     <string name="integrationsDiscordOfferBody">%1$s は、Discord の Developer Portal で自分で作る Discord ボットを通して接続します。そのツールは、「常に許可」を選ぶまでカードであなたに確認します。</string>
@@ -2682,7 +2683,7 @@
     <string name="integrationsDiscordRemoved">Infinitary はボットのトークンを破棄しました。トークン自体は、Developer Portal でリセットするかアプリケーションを削除するまで有効です。</string>
     <string name="integrationsDiscordServers">サーバー：%1$s</string>
     <string name="integrationsDiscordSetupLead">Discord は、Discord の Developer Portal で自分で作るボットを通して Infinitary のようなアプリを受け入れます。3 分ほどで終わります。</string>
-    <string name="integrationsDiscordSetupStays">Infinitary はトークンをこのコンピューターのシークレットに保管し、Discord にだけ送ります。一等航海士と乗組員がそれを見ることはありません。</string>
+    <string name="integrationsDiscordSetupStays">Infinitary はトークンをシークレットに保管し、Discord にだけ送ります。一等航海士と乗組員がそれを見ることはありません。</string>
     <string name="integrationsDiscordSetupStepBot">アプリケーションの Bot ページで Message Content Intent をオンにし、Public Bot をオフにして、変更を保存します。</string>
     <string name="integrationsDiscordSetupStepCheck">ボットがサーバーに入ったら「今すぐ確認」を押して、そのサーバーをここに一覧表示します。</string>
     <string name="integrationsDiscordSetupStepConnect">「接続」を押します。Infinitary が Discord でトークンを確認したあと、ボットをサーバーに追加します。</string>

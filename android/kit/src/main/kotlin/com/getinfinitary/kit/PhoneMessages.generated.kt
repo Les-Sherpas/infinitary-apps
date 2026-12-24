@@ -2482,6 +2482,7 @@ object PhoneMessages {
     fun `integrationsDiscordBeforeReview`(): String = PhoneWords.format("integrationsDiscordBeforeReview", listOf())
     fun `integrationsDiscordConnectedTitle`(`name`: String): String = PhoneWords.format("integrationsDiscordConnectedTitle", listOf(`name`))
     fun `integrationsDiscordDone`(): String = PhoneWords.format("integrationsDiscordDone", listOf())
+    fun `integrationsDiscordFileUnreadable`(): String = PhoneWords.format("integrationsDiscordFileUnreadable", listOf())
     fun `integrationsDiscordKeepToken`(): String = PhoneWords.format("integrationsDiscordKeepToken", listOf())
     fun `integrationsDiscordMessageContentOff`(): String = PhoneWords.format("integrationsDiscordMessageContentOff", listOf())
     fun `integrationsDiscordNewToken`(): String = PhoneWords.format("integrationsDiscordNewToken", listOf())

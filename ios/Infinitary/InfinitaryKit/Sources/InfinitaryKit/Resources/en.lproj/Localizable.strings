@@ -2383,10 +2383,11 @@
 "integrationsDiscordBeforeReview" = "Discord reviews a bot that more than 10,000 people can see before it may keep reading the words of messages.";
 "integrationsDiscordConnectedTitle" = "%1$@ is connected";
 "integrationsDiscordDone" = "Done";
+"integrationsDiscordFileUnreadable" = "Infinitary could not read its saved Discord bots, so it changed nothing. A newer version of Infinitary may have saved them.";
 "integrationsDiscordKeepToken" = "Keep the new token";
 "integrationsDiscordMessageContentOff" = "Message Content Intent is off, so the bot reads messages without their words. Turn it on on the bot's page.";
 "integrationsDiscordNewToken" = "New bot token";
-"integrationsDiscordNoSecrets" = "Secrets cannot keep the token on this computer now, so Discord was not connected.";
+"integrationsDiscordNoSecrets" = "Secrets cannot keep the token now, so Discord was not connected.";
 "integrationsDiscordNoServers" = "The bot is in no server yet.";
 "integrationsDiscordNoSuchMember" = "That person is not a member of the bot's Discord team.";
 "integrationsDiscordOfferBody" = "%1$@ connects through a Discord bot you make in Discord's Developer Portal. Its tools then ask you on a card until you choose Always allow.";
@@ -2397,7 +2398,7 @@
 "integrationsDiscordRemoved" = "Infinitary forgot the bot's token. The token still works until you reset it or delete the application in the Developer Portal.";
 "integrationsDiscordServers" = "Servers: %1$@";
 "integrationsDiscordSetupLead" = "Discord lets an app like Infinitary in through a bot you make in Discord's Developer Portal. It takes about three minutes.";
-"integrationsDiscordSetupStays" = "Infinitary keeps the token in Secrets on this computer and sends it only to Discord. Your first mate and your crew never see it.";
+"integrationsDiscordSetupStays" = "Infinitary keeps the token in Secrets and sends it only to Discord. Your first mate and your crew never see it.";
 "integrationsDiscordSetupStepBot" = "On the application's Bot page, turn on Message Content Intent, turn Public Bot off, and save the changes.";
 "integrationsDiscordSetupStepCheck" = "Once the bot is in a server, press Check now to list its servers here.";
 "integrationsDiscordSetupStepConnect" = "Press Connect. Infinitary checks the token with Discord, then you add the bot to a server.";

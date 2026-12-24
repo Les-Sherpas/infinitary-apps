@@ -2383,10 +2383,11 @@
 "integrationsDiscordBeforeReview" = "O Discord analisa um bot que mais de 10.000 pessoas podem ver antes que ele possa continuar lendo o texto das mensagens.";
 "integrationsDiscordConnectedTitle" = "%1$@ está conectado";
 "integrationsDiscordDone" = "Concluído";
+"integrationsDiscordFileUnreadable" = "O Infinitary não conseguiu ler os bots do Discord salvos, então não mudou nada. Talvez uma versão mais nova do Infinitary os tenha salvado.";
 "integrationsDiscordKeepToken" = "Manter o token novo";
 "integrationsDiscordMessageContentOff" = "Message Content Intent está desativado, então o bot lê as mensagens sem o texto delas. Ative na página do bot.";
 "integrationsDiscordNewToken" = "Novo token do bot";
-"integrationsDiscordNoSecrets" = "Segredos não consegue guardar o token neste computador agora, então o Discord não foi conectado.";
+"integrationsDiscordNoSecrets" = "Segredos não consegue guardar o token agora, então o Discord não foi conectado.";
 "integrationsDiscordNoServers" = "O bot ainda não está em nenhum servidor.";
 "integrationsDiscordNoSuchMember" = "Essa pessoa não é membro da equipe do Discord do bot.";
 "integrationsDiscordOfferBody" = "%1$@ se conecta por um bot do Discord que você cria no Developer Portal do Discord. As ferramentas dele perguntam a você em um cartão até você escolher Sempre permitir.";
@@ -2397,7 +2398,7 @@
 "integrationsDiscordRemoved" = "O Infinitary esqueceu o token do bot. O token continua funcionando até você redefini-lo ou excluir o aplicativo no Developer Portal.";
 "integrationsDiscordServers" = "Servidores: %1$@";
 "integrationsDiscordSetupLead" = "O Discord deixa entrar um app como o Infinitary por meio de um bot que você cria no Developer Portal do Discord. Leva uns três minutos.";
-"integrationsDiscordSetupStays" = "O Infinitary guarda o token em Segredos neste computador e o envia só para o Discord. Seu imediato e sua tripulação nunca o veem.";
+"integrationsDiscordSetupStays" = "O Infinitary guarda o token em Segredos e o envia só para o Discord. Seu imediato e sua tripulação nunca o veem.";
 "integrationsDiscordSetupStepBot" = "Na página Bot do aplicativo, ative Message Content Intent, desative Public Bot e salve as alterações.";
 "integrationsDiscordSetupStepCheck" = "Quando o bot estiver em um servidor, pressione Verificar agora para listar os servidores dele aqui.";
 "integrationsDiscordSetupStepConnect" = "Pressione Conectar. O Infinitary verifica o token com o Discord, e depois você adiciona o bot a um servidor.";

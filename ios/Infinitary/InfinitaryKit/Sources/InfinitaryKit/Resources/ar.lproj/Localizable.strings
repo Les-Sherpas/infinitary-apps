@@ -2383,10 +2383,11 @@
 "integrationsDiscordBeforeReview" = "يراجع Discord أي بوت يمكن أن يراه أكثر من 10,000 شخص قبل أن يُسمح له بمواصلة قراءة نصوص الرسائل.";
 "integrationsDiscordConnectedTitle" = "%1$@ متصل";
 "integrationsDiscordDone" = "تم";
+"integrationsDiscordFileUnreadable" = "تعذّر على Infinitary قراءة روبوتات Discord المحفوظة، لذا لم يغيّر شيئًا. ربما حفظها إصدار أحدث من Infinitary.";
 "integrationsDiscordKeepToken" = "حفظ رمز الوصول الجديد";
 "integrationsDiscordMessageContentOff" = "خيار Message Content Intent متوقف، لذا يقرأ البوت الرسائل دون نصوصها. شغّله في صفحة البوت.";
 "integrationsDiscordNewToken" = "رمز وصول جديد للبوت";
-"integrationsDiscordNoSecrets" = "لا تستطيع الأسرار حفظ رمز الوصول على هذا الحاسوب الآن، لذا لم يُربط Discord.";
+"integrationsDiscordNoSecrets" = "لا تستطيع الأسرار حفظ رمز الوصول الآن، لذا لم يُربط Discord.";
 "integrationsDiscordNoServers" = "البوت ليس في أي خادم بعد.";
 "integrationsDiscordNoSuchMember" = "هذا الشخص ليس عضوًا في فريق Discord الذي يملك البوت.";
 "integrationsDiscordOfferBody" = "يتصل %1$@ عبر بوت Discord تنشئه في Developer Portal الخاص بـ Discord. ثم تسألك أدواته على بطاقة حتى تختار السماح دائمًا.";
@@ -2397,7 +2398,7 @@
 "integrationsDiscordRemoved" = "نسي Infinitary رمز وصول البوت. يظل الرمز يعمل حتى تعيد تعيينه أو تحذف التطبيق في Developer Portal.";
 "integrationsDiscordServers" = "الخوادم: %1$@";
 "integrationsDiscordSetupLead" = "يسمح Discord لتطبيق مثل Infinitary بالدخول عبر بوت تنشئه في Developer Portal الخاص بـ Discord. يستغرق الأمر نحو ثلاث دقائق.";
-"integrationsDiscordSetupStays" = "يحفظ Infinitary رمز الوصول في الأسرار على هذا الحاسوب ولا يرسله إلا إلى Discord. لا يراه نائب القبطان ولا الطاقم أبدًا.";
+"integrationsDiscordSetupStays" = "يحفظ Infinitary رمز الوصول في الأسرار ولا يرسله إلا إلى Discord. لا يراه نائب القبطان ولا الطاقم أبدًا.";
 "integrationsDiscordSetupStepBot" = "في صفحة Bot للتطبيق، شغّل Message Content Intent، وأوقف Public Bot، ثم احفظ التغييرات.";
 "integrationsDiscordSetupStepCheck" = "بعد أن يصبح البوت في خادم، اضغط التحقق الآن لعرض خوادمه هنا.";
 "integrationsDiscordSetupStepConnect" = "اضغط اتصال. يتحقق Infinitary من رمز الوصول لدى Discord، ثم تضيف البوت إلى خادم.";

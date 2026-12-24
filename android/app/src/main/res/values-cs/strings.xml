@@ -2950,10 +2950,11 @@
     <string name="integrationsDiscordBeforeReview">Discord kontroluje bota, kterého může vidět víc než 10 000 lidí, než mu dovolí dál číst text zpráv.</string>
     <string name="integrationsDiscordConnectedTitle">Bot %1$s je připojený</string>
     <string name="integrationsDiscordDone">Hotovo</string>
+    <string name="integrationsDiscordFileUnreadable">Aplikace Infinitary nemohla přečíst uložené boty Discordu, takže nic nezměnila. Možná je uložila novější verze Infinitary.</string>
     <string name="integrationsDiscordKeepToken">Ponechat nový token</string>
     <string name="integrationsDiscordMessageContentOff">„Message Content Intent“ je vypnutý, takže bot čte zprávy bez jejich textu. Zapněte ho na stránce bota.</string>
     <string name="integrationsDiscordNewToken">Nový token bota</string>
-    <string name="integrationsDiscordNoSecrets">Tajné údaje teď nemohou na tomto počítači uchovat token, takže Discord nebyl připojen.</string>
+    <string name="integrationsDiscordNoSecrets">Tajné údaje teď nemohou uchovat token, takže Discord nebyl připojen.</string>
     <string name="integrationsDiscordNoServers">Bot zatím není na žádném serveru.</string>
     <string name="integrationsDiscordNoSuchMember">Tato osoba není členem týmu Discord, kterému bot patří.</string>
     <string name="integrationsDiscordOfferBody">Služba %1$s se připojuje přes bota Discord, kterého si vytvoříte v Developer Portalu Discordu. Její nástroje se vás pak budou ptát na kartě, dokud nezvolíte „Vždy povolit“.</string>
@@ -2964,7 +2965,7 @@
     <string name="integrationsDiscordRemoved">Aplikace Infinitary zapomněla token bota. Token funguje dál, dokud ho neresetujete nebo nesmažete aplikaci v Developer Portalu.</string>
     <string name="integrationsDiscordServers">Servery: %1$s</string>
     <string name="integrationsDiscordSetupLead">Discord pustí aplikaci, jako je Infinitary, přes bota, kterého si vytvoříte v Developer Portalu Discordu. Zabere to asi tři minuty.</string>
-    <string name="integrationsDiscordSetupStays">Aplikace Infinitary uchovává token v Tajných údajích na tomto počítači a posílá ho jen do Discordu. Váš první důstojník ani vaše posádka ho nikdy neuvidí.</string>
+    <string name="integrationsDiscordSetupStays">Aplikace Infinitary uchovává token v Tajných údajích a posílá ho jen do Discordu. Váš první důstojník ani vaše posádka ho nikdy neuvidí.</string>
     <string name="integrationsDiscordSetupStepBot">Na stránce aplikace „Bot“ zapněte „Message Content Intent“, vypněte „Public Bot“ a uložte změny.</string>
     <string name="integrationsDiscordSetupStepCheck">Jakmile bude bot na serveru, stiskněte „Zkontrolovat teď“, aby se tu vypsaly jeho servery.</string>
     <string name="integrationsDiscordSetupStepConnect">Stiskněte „Připojit“. Aplikace Infinitary ověří token u Discordu a pak přidáte bota na server.</string>

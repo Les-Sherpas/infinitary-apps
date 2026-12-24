@@ -19,6 +19,8 @@ import type { AddressInfo } from "node:net";
 /** The ids of the stand-in's bot, application, owner, server and channels, Discord snowflakes as Discord gives them. */
 export const DISCORD_STAND_IN = {
   bot: { id: "1312154487365537812", username: "Harbor Helper" },
+  /** A second bot of the same owner, whose application is its own id, answering to `otherToken`. */
+  otherBot: { id: "1312170512839467018", username: "Harbor Notes" },
   application: "1312154487365537812",
   owner: { id: "283751284713783296", username: "sam.rivera", global_name: "Sam Rivera" },
   teammate: { id: "412288114006171659", username: "jo.park", global_name: "Jo Park" },
@@ -35,6 +37,7 @@ export const DISCORD_STAND_IN = {
 } as const;
 
 const S = DISCORD_STAND_IN;
+const OTHER_TOKEN = "MTMxMjE3MDUxMjgzOTQ2NzAxOA.Hk2pQw.stand-in-second-bot-token";
 const VIEW = 1n << 10n;
 const SEND = 1n << 11n;
 const HISTORY = 1n << 16n;
@@ -68,6 +71,10 @@ type NextAnswer = { status: number; body: unknown; headers?: Record<string, stri
 export type DiscordStandIn = {
   url: string;
   token: string;
+  /** The second bot's token (`DISCORD_STAND_IN.otherBot`). */
+  otherToken: string;
+  /** How many attachment files it has served. */
+  attachmentsServed: number;
   requests: DiscordStandInRequest[];
   messages: DiscordStandInMessage[];
   /** Answer the next API request with Discord's 429 for a route's limit, or its global limit. */
@@ -100,9 +107,14 @@ export async function serveDiscord(
   const next: NextAnswer[] = [];
   const requests: DiscordStandInRequest[] = [];
   let counter = 0;
+  let served = 0;
   const start = Date.parse("2026-12-20T17:00:00Z");
   const sam = { id: S.owner.id, username: S.owner.username, global_name: S.owner.global_name };
-  const jo = { id: S.teammate.id, username: S.teammate.username, global_name: S.teammate.global_name };
+  const jo = {
+    id: S.teammate.id,
+    username: S.teammate.username,
+    global_name: S.teammate.global_name,
+  };
   const bot = { id: S.bot.id, username: S.bot.username, global_name: null, bot: true };
   let url = "";
   const message = (
@@ -190,7 +202,7 @@ export async function serveDiscord(
     ...(content || each.author.id === S.bot.id ? {} : { content: "" }),
     attachments: each.attachments.map((file) => ({
       ...file,
-      url: `${url}/attachments/${each.channel_id}/${file.id}/${file.filename}`,
+      url: file.url || `${url}/attachments/${each.channel_id}/${file.id}/${file.filename}`,
     })),
   });
 
@@ -199,16 +211,18 @@ export async function serveDiscord(
     path: string,
     query: URLSearchParams,
     body: Record<string, unknown>,
+    other: boolean,
   ): { status: number; body: unknown } => {
     const parts = path.split("/");
     const notFound = { status: 404, body: { message: "Unknown Channel", code: 10003 } };
-    if (method === "GET" && path === "users/@me") return { status: 200, body: bot };
+    if (method === "GET" && path === "users/@me")
+      return { status: 200, body: other ? { ...bot, ...S.otherBot } : bot };
     if (method === "GET" && path === "applications/@me")
       return {
         status: 200,
         body: {
-          id: S.application,
-          name: S.bot.username,
+          id: other ? S.otherBot.id : S.application,
+          name: other ? S.otherBot.username : S.bot.username,
           bot_public: false,
           flags: content ? 1 << 19 : 0,
           owner: team ? { id: "1312161001234567890", username: "team1312161001234567890" } : sam,
@@ -219,8 +233,18 @@ export async function serveDiscord(
                   name: "Harbor",
                   owner_user_id: S.owner.id,
                   members: [
-                    { membership_state: 2, team_id: "1312161001234567890", user: sam, role: "admin" },
-                    { membership_state: 2, team_id: "1312161001234567890", user: jo, role: "developer" },
+                    {
+                      membership_state: 2,
+                      team_id: "1312161001234567890",
+                      user: sam,
+                      role: "admin",
+                    },
+                    {
+                      membership_state: 2,
+                      team_id: "1312161001234567890",
+                      user: jo,
+                      role: "developer",
+                    },
                   ],
                 },
               }
@@ -249,7 +273,14 @@ export async function serveDiscord(
       if (method === "GET" && rest === "channels") return { status: 200, body: channels() };
       if (method === "GET" && parts[2] === "members") {
         const who = parts[3];
-        const user = who === S.bot.id ? bot : who === S.owner.id ? sam : who === S.teammate.id ? jo : undefined;
+        const user =
+          who === S.bot.id
+            ? bot
+            : who === S.owner.id
+              ? sam
+              : who === S.teammate.id
+                ? jo
+                : undefined;
         if (!user) return { status: 404, body: { message: "Unknown Member", code: 10007 } };
         return {
           status: 200,
@@ -262,7 +293,13 @@ export async function serveDiscord(
         };
       }
       if (method === "GET" && rest === "threads/active")
-        return { status: 200, body: { threads: threads.filter((each) => !asRecord(each.thread_metadata).archived), members: [] } };
+        return {
+          status: 200,
+          body: {
+            threads: threads.filter((each) => !asRecord(each.thread_metadata).archived),
+            members: [],
+          },
+        };
       if (method === "GET" && rest === "messages/search") {
         const words = query.get("content")?.toLowerCase();
         const found = messages
@@ -273,7 +310,12 @@ export async function serveDiscord(
           .reverse();
         return {
           status: 200,
-          body: { total_results: found.length, messages: found.map((each) => [linkFor(each)]), threads: [], members: [] },
+          body: {
+            total_results: found.length,
+            messages: found.map((each) => [linkFor(each)]),
+            threads: [],
+            members: [],
+          },
         };
       }
       return notFound;
@@ -282,8 +324,7 @@ export async function serveDiscord(
       const id = parts[1] ?? "";
       const found = channel(id);
       if (!found) return notFound;
-      if (id === S.staff)
-        return { status: 403, body: { message: "Missing Access", code: 50001 } };
+      if (id === S.staff) return { status: 403, body: { message: "Missing Access", code: 50001 } };
       const rest = parts.slice(2);
       if (method === "GET" && rest.length === 0) return { status: 200, body: found };
       if (rest[0] === "messages" && rest.length === 1) {
@@ -336,7 +377,10 @@ export async function serveDiscord(
         if (rest.length === 2 && method === "GET") return { status: 200, body: linkFor(found) };
         if (rest.length === 2 && method === "PATCH") {
           if (found.author.id !== S.bot.id)
-            return { status: 403, body: { message: "Cannot edit a message authored by another user", code: 50005 } };
+            return {
+              status: 403,
+              body: { message: "Cannot edit a message authored by another user", code: 50005 },
+            };
           found.content = String(body.content ?? found.content);
           found.edited_timestamp = new Date(start + 3_600_000).toISOString();
           return { status: 200, body: linkFor(found) };
@@ -347,7 +391,10 @@ export async function serveDiscord(
         }
         if (rest[2] === "reactions" && method === "PUT") {
           const emoji = decodeURIComponent(rest[3] ?? "");
-          found.reactions = [...(found.reactions ?? []), { emoji: { id: null, name: emoji }, count: 1 }];
+          found.reactions = [
+            ...(found.reactions ?? []),
+            { emoji: { id: null, name: emoji }, count: 1 },
+          ];
           return { status: 204, body: null };
         }
         if (rest[2] === "threads" && method === "POST") {
@@ -394,13 +441,17 @@ export async function serveDiscord(
         response.end(body === null ? undefined : JSON.stringify(body));
       };
       if (address.pathname.startsWith("/attachments/")) {
-        const file = messages.flatMap((each) => each.attachments).find((each) => address.pathname.includes(`/${each.id}/`));
+        const file = messages
+          .flatMap((each) => each.attachments)
+          .find((each) => address.pathname.includes(`/${each.id}/`));
         if (!file) return answer(404, { message: "Not Found" });
+        served += 1;
         response.writeHead(200, { "content-type": file.content_type });
         response.end(attachmentBytes);
         return;
       }
-      if (!address.pathname.startsWith("/api/v10/")) return answer(404, { message: "404: Not Found", code: 0 });
+      if (!address.pathname.startsWith("/api/v10/"))
+        return answer(404, { message: "404: Not Found", code: 0 });
       const path = address.pathname.slice("/api/v10/".length);
       const raw = Buffer.concat(chunks).toString("utf8");
       let body: unknown = null;
@@ -417,11 +468,18 @@ export async function serveDiscord(
         userAgent: request.headers["user-agent"],
         body,
       });
-      if (request.headers.authorization !== `Bot ${token}`)
+      const other = request.headers.authorization === `Bot ${OTHER_TOKEN}`;
+      if (request.headers.authorization !== `Bot ${token}` && !other)
         return answer(401, { message: "401: Unauthorized", code: 0 });
       const queued = next.shift();
       if (queued) return answer(queued.status, queued.body, queued.headers);
-      const result = api(request.method ?? "GET", path, address.searchParams, asRecord(body));
+      const result = api(
+        request.method ?? "GET",
+        path,
+        address.searchParams,
+        asRecord(body),
+        other,
+      );
       return answer(result.status, result.body);
     });
   });
@@ -431,6 +489,10 @@ export async function serveDiscord(
     url,
     get token() {
       return token;
+    },
+    otherToken: OTHER_TOKEN,
+    get attachmentsServed() {
+      return served;
     },
     requests,
     messages,
@@ -442,9 +504,12 @@ export async function serveDiscord(
           ...(retryAfter === undefined ? {} : { retry_after: retryAfter }),
           global,
         },
-        headers: global ? { "x-ratelimit-global": "true", "x-ratelimit-scope": "global" } : { "x-ratelimit-scope": "user" },
+        headers: global
+          ? { "x-ratelimit-global": "true", "x-ratelimit-scope": "global" }
+          : { "x-ratelimit-scope": "user" },
       }),
-    forbidNext: () => next.push({ status: 403, body: { message: "Missing Permissions", code: 50013 } }),
+    forbidNext: () =>
+      next.push({ status: 403, body: { message: "Missing Permissions", code: 50013 } }),
     resetToken: (value) => {
       token = value;
     },

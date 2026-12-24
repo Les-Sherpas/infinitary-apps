@@ -2668,10 +2668,11 @@
     <string name="integrationsDiscordBeforeReview">10,000명이 넘는 사람이 볼 수 있는 봇은 메시지 내용을 계속 읽기 전에 Discord의 검토를 받아요.</string>
     <string name="integrationsDiscordConnectedTitle">%1$s 연결됨</string>
     <string name="integrationsDiscordDone">완료</string>
+    <string name="integrationsDiscordFileUnreadable">Infinitary가 저장된 Discord 봇을 읽지 못해서 아무것도 바꾸지 않았어요. 더 새로운 버전의 Infinitary가 저장했을 수 있어요.</string>
     <string name="integrationsDiscordKeepToken">새 토큰 저장</string>
     <string name="integrationsDiscordMessageContentOff">Message Content Intent가 꺼져 있어서 봇이 메시지를 내용 없이 읽어요. 봇 페이지에서 켜세요.</string>
     <string name="integrationsDiscordNewToken">새 봇 토큰</string>
-    <string name="integrationsDiscordNoSecrets">지금은 비밀 정보가 이 컴퓨터에 토큰을 보관할 수 없어서 Discord를 연결하지 않았어요.</string>
+    <string name="integrationsDiscordNoSecrets">지금은 비밀 정보가 토큰을 보관할 수 없어서 Discord를 연결하지 않았어요.</string>
     <string name="integrationsDiscordNoServers">봇이 아직 어떤 서버에도 없어요.</string>
     <string name="integrationsDiscordNoSuchMember">그 사람은 봇의 Discord 팀 멤버가 아니에요.</string>
     <string name="integrationsDiscordOfferBody">%1$s은(는) Discord Developer Portal에서 직접 만든 Discord 봇을 통해 연결돼요. 그 도구는 항상 허용을 고를 때까지 카드로 물어봐요.</string>
@@ -2682,7 +2683,7 @@
     <string name="integrationsDiscordRemoved">Infinitary가 봇의 토큰을 지웠어요. 토큰은 Developer Portal에서 재설정하거나 애플리케이션을 삭제할 때까지 계속 작동해요.</string>
     <string name="integrationsDiscordServers">서버: %1$s</string>
     <string name="integrationsDiscordSetupLead">Discord는 Discord Developer Portal에서 직접 만든 봇을 통해 Infinitary 같은 앱을 받아들여요. 3분 정도 걸려요.</string>
-    <string name="integrationsDiscordSetupStays">Infinitary는 토큰을 이 컴퓨터의 비밀 정보에 보관하고 Discord에만 보내요. 일등항해사와 선원들은 그것을 볼 수 없어요.</string>
+    <string name="integrationsDiscordSetupStays">Infinitary는 토큰을 비밀 정보에 보관하고 Discord에만 보내요. 일등항해사와 선원들은 그것을 볼 수 없어요.</string>
     <string name="integrationsDiscordSetupStepBot">애플리케이션의 Bot 페이지에서 Message Content Intent를 켜고 Public Bot을 끈 뒤 변경 사항을 저장하세요.</string>
     <string name="integrationsDiscordSetupStepCheck">봇이 서버에 들어가면 지금 확인을 눌러 봇의 서버를 여기에 표시하세요.</string>
     <string name="integrationsDiscordSetupStepConnect">연결을 누르세요. Infinitary가 Discord에서 토큰을 확인하면 봇을 서버에 추가하면 돼요.</string>

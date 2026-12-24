@@ -2668,10 +2668,11 @@
     <string name="integrationsDiscordBeforeReview">Discord xét duyệt một bot mà hơn 10.000 người có thể thấy trước khi bot được tiếp tục đọc nội dung chữ của tin nhắn.</string>
     <string name="integrationsDiscordConnectedTitle">%1$s đã kết nối</string>
     <string name="integrationsDiscordDone">Xong</string>
+    <string name="integrationsDiscordFileUnreadable">Infinitary không đọc được các bot Discord đã lưu, nên không thay đổi gì. Có thể một phiên bản Infinitary mới hơn đã lưu chúng.</string>
     <string name="integrationsDiscordKeepToken">Giữ token mới</string>
     <string name="integrationsDiscordMessageContentOff">Message Content Intent đang tắt, nên bot đọc tin nhắn mà không có nội dung chữ. Hãy bật nó trên trang của bot.</string>
     <string name="integrationsDiscordNewToken">Token bot mới</string>
-    <string name="integrationsDiscordNoSecrets">Hiện mục Bí mật không thể giữ token trên máy tính này, nên Discord chưa được kết nối.</string>
+    <string name="integrationsDiscordNoSecrets">Hiện mục Bí mật không thể giữ token, nên Discord chưa được kết nối.</string>
     <string name="integrationsDiscordNoServers">Bot chưa ở trong máy chủ nào.</string>
     <string name="integrationsDiscordNoSuchMember">Người đó không phải thành viên của nhóm Discord sở hữu bot.</string>
     <string name="integrationsDiscordOfferBody">%1$s kết nối qua một bot Discord bạn tạo trong Developer Portal của Discord. Sau đó các công cụ của nó hỏi bạn trên một thẻ cho đến khi bạn chọn Luôn cho phép.</string>
@@ -2682,7 +2683,7 @@
     <string name="integrationsDiscordRemoved">Infinitary đã quên token của bot. Token vẫn dùng được cho đến khi bạn đặt lại nó hoặc xóa ứng dụng trong Developer Portal.</string>
     <string name="integrationsDiscordServers">Máy chủ: %1$s</string>
     <string name="integrationsDiscordSetupLead">Discord cho một ứng dụng như Infinitary vào qua một bot bạn tạo trong Developer Portal của Discord. Mất khoảng ba phút.</string>
-    <string name="integrationsDiscordSetupStays">Infinitary giữ token trong mục Bí mật trên máy tính này và chỉ gửi nó tới Discord. Thuyền phó và thủy thủ đoàn của bạn không bao giờ thấy được.</string>
+    <string name="integrationsDiscordSetupStays">Infinitary giữ token trong mục Bí mật và chỉ gửi nó tới Discord. Thuyền phó và thủy thủ đoàn của bạn không bao giờ thấy được.</string>
     <string name="integrationsDiscordSetupStepBot">Trên trang Bot của ứng dụng, bật Message Content Intent, tắt Public Bot và lưu thay đổi.</string>
     <string name="integrationsDiscordSetupStepCheck">Khi bot đã ở trong một máy chủ, nhấn Kiểm tra ngay để liệt kê các máy chủ của nó ở đây.</string>
     <string name="integrationsDiscordSetupStepConnect">Nhấn Kết nối. Infinitary kiểm tra token với Discord, rồi bạn thêm bot vào một máy chủ.</string>

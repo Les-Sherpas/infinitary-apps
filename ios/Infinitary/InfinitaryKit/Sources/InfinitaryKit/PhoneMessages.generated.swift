@@ -2482,6 +2482,7 @@ public enum PhoneMessages {
     public static func `integrationsDiscordBeforeReview`() -> String { PhoneWords.format("integrationsDiscordBeforeReview", []) }
     public static func `integrationsDiscordConnectedTitle`(`name`: String) -> String { PhoneWords.format("integrationsDiscordConnectedTitle", [`name`]) }
     public static func `integrationsDiscordDone`() -> String { PhoneWords.format("integrationsDiscordDone", []) }
+    public static func `integrationsDiscordFileUnreadable`() -> String { PhoneWords.format("integrationsDiscordFileUnreadable", []) }
     public static func `integrationsDiscordKeepToken`() -> String { PhoneWords.format("integrationsDiscordKeepToken", []) }
     public static func `integrationsDiscordMessageContentOff`() -> String { PhoneWords.format("integrationsDiscordMessageContentOff", []) }
     public static func `integrationsDiscordNewToken`() -> String { PhoneWords.format("integrationsDiscordNewToken", []) }
@@ -11404,6 +11405,7 @@ extension PhoneWords {
         "integrationsDiscordBeforeReview": [],
         "integrationsDiscordConnectedTitle": ["name"],
         "integrationsDiscordDone": [],
+        "integrationsDiscordFileUnreadable": [],
         "integrationsDiscordKeepToken": [],
         "integrationsDiscordMessageContentOff": [],
         "integrationsDiscordNewToken": [],

@@ -2950,10 +2950,11 @@
     <string name="integrationsDiscordBeforeReview">Discord проверяет бота, которого могут видеть больше 10 000 человек, прежде чем тот сможет и дальше читать текст сообщений.</string>
     <string name="integrationsDiscordConnectedTitle">Бот %1$s подключён</string>
     <string name="integrationsDiscordDone">Готово</string>
+    <string name="integrationsDiscordFileUnreadable">Infinitary не смог прочитать сохранённых ботов Discord, поэтому ничего не изменил. Возможно, их сохранила более новая версия Infinitary.</string>
     <string name="integrationsDiscordKeepToken">Сохранить новый токен</string>
     <string name="integrationsDiscordMessageContentOff">Message Content Intent выключен, поэтому бот читает сообщения без их текста. Включите его на странице бота.</string>
     <string name="integrationsDiscordNewToken">Новый токен бота</string>
-    <string name="integrationsDiscordNoSecrets">Секреты сейчас не могут хранить токен на этом компьютере, поэтому Discord не подключён.</string>
+    <string name="integrationsDiscordNoSecrets">Секреты сейчас не могут хранить токен, поэтому Discord не подключён.</string>
     <string name="integrationsDiscordNoServers">Бот пока не добавлен ни на один сервер.</string>
     <string name="integrationsDiscordNoSuchMember">Этот человек не состоит в команде Discord, которой принадлежит бот.</string>
     <string name="integrationsDiscordOfferBody">%1$s подключается через бота Discord, которого вы создаёте в Developer Portal Discord. Его инструменты спрашивают вас на карточке, пока вы не выберете «Разрешать всегда».</string>
@@ -2964,7 +2965,7 @@
     <string name="integrationsDiscordRemoved">Infinitary забыл токен бота. Токен работает, пока вы не сбросите его или не удалите приложение в Developer Portal.</string>
     <string name="integrationsDiscordServers">Серверы: %1$s</string>
     <string name="integrationsDiscordSetupLead">Discord пускает приложение вроде Infinitary через бота, которого вы создаёте в Developer Portal Discord. Это займёт около трёх минут.</string>
-    <string name="integrationsDiscordSetupStays">Infinitary хранит токен в Секретах на этом компьютере и отправляет его только в Discord. Ваш старпом и экипаж никогда его не видят.</string>
+    <string name="integrationsDiscordSetupStays">Infinitary хранит токен в Секретах и отправляет его только в Discord. Ваш старпом и экипаж никогда его не видят.</string>
     <string name="integrationsDiscordSetupStepBot">На странице приложения Bot включите Message Content Intent, выключите Public Bot и сохраните изменения.</string>
     <string name="integrationsDiscordSetupStepCheck">Когда бот появится на сервере, нажмите «Проверить сейчас», чтобы увидеть здесь его серверы.</string>
     <string name="integrationsDiscordSetupStepConnect">Нажмите «Подключить». Infinitary проверит токен в Discord, затем вы добавите бота на сервер.</string>

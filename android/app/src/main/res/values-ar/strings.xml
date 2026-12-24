@@ -3138,10 +3138,11 @@
     <string name="integrationsDiscordBeforeReview">يراجع Discord أي بوت يمكن أن يراه أكثر من 10,000 شخص قبل أن يُسمح له بمواصلة قراءة نصوص الرسائل.</string>
     <string name="integrationsDiscordConnectedTitle">%1$s متصل</string>
     <string name="integrationsDiscordDone">تم</string>
+    <string name="integrationsDiscordFileUnreadable">تعذّر على Infinitary قراءة روبوتات Discord المحفوظة، لذا لم يغيّر شيئًا. ربما حفظها إصدار أحدث من Infinitary.</string>
     <string name="integrationsDiscordKeepToken">حفظ رمز الوصول الجديد</string>
     <string name="integrationsDiscordMessageContentOff">خيار Message Content Intent متوقف، لذا يقرأ البوت الرسائل دون نصوصها. شغّله في صفحة البوت.</string>
     <string name="integrationsDiscordNewToken">رمز وصول جديد للبوت</string>
-    <string name="integrationsDiscordNoSecrets">لا تستطيع الأسرار حفظ رمز الوصول على هذا الحاسوب الآن، لذا لم يُربط Discord.</string>
+    <string name="integrationsDiscordNoSecrets">لا تستطيع الأسرار حفظ رمز الوصول الآن، لذا لم يُربط Discord.</string>
     <string name="integrationsDiscordNoServers">البوت ليس في أي خادم بعد.</string>
     <string name="integrationsDiscordNoSuchMember">هذا الشخص ليس عضوًا في فريق Discord الذي يملك البوت.</string>
     <string name="integrationsDiscordOfferBody">يتصل %1$s عبر بوت Discord تنشئه في Developer Portal الخاص بـ Discord. ثم تسألك أدواته على بطاقة حتى تختار السماح دائمًا.</string>
@@ -3152,7 +3153,7 @@
     <string name="integrationsDiscordRemoved">نسي Infinitary رمز وصول البوت. يظل الرمز يعمل حتى تعيد تعيينه أو تحذف التطبيق في Developer Portal.</string>
     <string name="integrationsDiscordServers">الخوادم: %1$s</string>
     <string name="integrationsDiscordSetupLead">يسمح Discord لتطبيق مثل Infinitary بالدخول عبر بوت تنشئه في Developer Portal الخاص بـ Discord. يستغرق الأمر نحو ثلاث دقائق.</string>
-    <string name="integrationsDiscordSetupStays">يحفظ Infinitary رمز الوصول في الأسرار على هذا الحاسوب ولا يرسله إلا إلى Discord. لا يراه نائب القبطان ولا الطاقم أبدًا.</string>
+    <string name="integrationsDiscordSetupStays">يحفظ Infinitary رمز الوصول في الأسرار ولا يرسله إلا إلى Discord. لا يراه نائب القبطان ولا الطاقم أبدًا.</string>
     <string name="integrationsDiscordSetupStepBot">في صفحة Bot للتطبيق، شغّل Message Content Intent، وأوقف Public Bot، ثم احفظ التغييرات.</string>
     <string name="integrationsDiscordSetupStepCheck">بعد أن يصبح البوت في خادم، اضغط التحقق الآن لعرض خوادمه هنا.</string>
     <string name="integrationsDiscordSetupStepConnect">اضغط اتصال. يتحقق Infinitary من رمز الوصول لدى Discord، ثم تضيف البوت إلى خادم.</string>

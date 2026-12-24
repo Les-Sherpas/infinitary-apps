@@ -2476,6 +2476,7 @@ integrationsDiscordBeforeName
 integrationsDiscordBeforeReview		
 integrationsDiscordConnectedTitle	name	
 integrationsDiscordDone		
+integrationsDiscordFileUnreadable		
 integrationsDiscordKeepToken		
 integrationsDiscordMessageContentOff		
 integrationsDiscordNewToken		

@@ -91,10 +91,25 @@ export function discordChannelScope(input: unknown): IntegrationScope {
   return { key: `exact ${exact}`, words: "exactly this call" };
 }
 
-/** A delete is covered only as exactly that call, so no yes lasts past the one message it names. */
-function exactScope(input: unknown): IntegrationScope {
-  // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
-  return { key: `exact ${JSON.stringify(input ?? null)}`, words: "exactly this message" };
+/**
+ * A delete is covered only as exactly that call, and its place says it
+ * removes, so its card offers no lasting yes (`lastingYes`).
+ */
+export function deleteScope(input: unknown): IntegrationScope {
+  const fields = (input ?? {}) as Record<string, unknown>;
+  const channel = typeof fields.channel === "string" ? channelOf(fields.channel) : undefined;
+  const message = typeof fields.message === "string" ? fields.message : "";
+  return {
+    key: `exact ${JSON.stringify(input ?? null)}`,
+    // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
+    words: "exactly this message",
+    place: {
+      size: "removals",
+      ...(channel ? { container: channel } : {}),
+      path: message,
+      removes: true,
+    },
+  };
 }
 
 const READ = ["View Channels", "Read Message History"] as const;
@@ -542,6 +557,9 @@ const attachmentInput = z.strictObject({
     .optional()
     .describe("The attachment's id or file name; the first one when the message holds one"),
 });
+/** The most bytes one saved attachment may hold. */
+export const ATTACHMENT_MAX = 50 * 1024 * 1024;
+
 const saveAttachment: DiscordAction = {
   name: "save_attachment",
   label: "Save an attachment as a file",
@@ -573,6 +591,12 @@ const saveAttachment: DiscordAction = {
         files.length === 0
           ? "That message holds no attachment."
           : `Name the attachment: ${files.map((each) => `${text(each.filename)} (${text(each.id)})`).join(", ")}.`,
+      );
+    // A size the message names is checked before anything is fetched.
+    if (typeof file.size === "number" && file.size > ATTACHMENT_MAX)
+      return refuse(
+        // i18n-exempt: words served to the crew, which stay English
+        `${text(file.filename)} is ${Math.ceil(file.size / 1024 / 1024)} MB, past the 50 MB save_attachment saves, so nothing was saved. Ask the captain to download it from Discord.`,
       );
     const url = text(file.url) ?? "";
     const fetched = await context.attachment(url);
@@ -868,7 +892,7 @@ const deleteMessage: DiscordAction = {
   description:
     "Deletes a message the bot sent. It cannot be undone, and each delete asks on its own.",
   input: messageInput,
-  scope: exactScope,
+  scope: deleteScope,
   run: async (context, input: z.infer<typeof messageInput>) => {
     const channel = channelOf(input.channel);
     if (!channel) return refuse(NO_CHANNEL);

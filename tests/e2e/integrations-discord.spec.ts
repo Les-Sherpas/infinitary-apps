@@ -1,7 +1,12 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { DISCORD_APPLICATIONS_PAGE, DISCORD_NAME, discordInvite } from "../../src/shared/discord";
+import {
+  DISCORD_APPLICATIONS_PAGE,
+  DISCORD_NAME,
+  discordBotPage,
+  discordInvite,
+} from "../../src/shared/discord";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INTEGRATIONS_MCP_WORDS } from "../../src/shared/integrations";
 import { DISCORD_STAND_IN as S, serveDiscord } from "../helpers/discordStandIn";
@@ -32,8 +37,10 @@ test.afterEach(async () => {
  * with nothing started).
  *
  * - Promised result: the Discord chip opens the setup, which states what
- *   the bot does before Connect; its button opens the Developer Portal; the
- *   token typed by keys and Connect add the row under the bot's name, with
+ *   the bot does before Connect; its button opens the Developer Portal; a
+ *   token Discord refuses is not kept and the setup says why; with Message
+ *   Content Intent off the setup says so with a button to the bot's page;
+ *   the token typed by keys and Connect add the row under the bot's name, with
  *   the plan's actions and their effects; Add to a server opens the invite
  *   link with the plan's permissions; Check now lists the server the bot
  *   was added to; the token is in no file Integrations writes; a token
@@ -95,15 +102,38 @@ test("Discord connects a bot of the person's own from its setup by keys, and its
       await expect.poll(opened).toEqual([DISCORD_APPLICATIONS_PAGE]);
     });
 
-    await test.step("the token typed by keys and Connect add the bot under its name, and Add to a server opens its invite", async () => {
+    await test.step("a token Discord refuses is not kept, and the setup says why", async () => {
       const token = setup.getByLabel(m.integrationsDiscordTokenField(), { exact: true });
       await focusOn(token);
+      await typeInto(token, "a-token-from-another-application");
+      await pressKey(token, "Enter");
+      await expect(setup).toContainText(m.integrationsDiscordTokenRefused(), { timeout: 30_000 });
+      expect(existsSync(join(userDataDir, "integrations", "discord.json"))).toBe(false);
+      await expect(row).toHaveCount(0);
+    });
+
+    await test.step("the token typed by keys and Connect add the bot under its name, and Add to a server opens its invite", async () => {
+      discord.messageContent(false);
+      const token = setup.getByLabel(m.integrationsDiscordTokenField(), { exact: true });
+      await focusOn(token);
+      await token.fill("");
       await typeInto(token, discord.token);
       await pressKey(token, "Enter");
       await expect(setup).toContainText(
         m.integrationsDiscordConnectedTitle({ name: S.bot.username }),
         { timeout: 30_000 },
       );
+      const off = setup.locator("[data-integration-discord-content-off]");
+      await expect(off).toContainText(m.integrationsDiscordMessageContentOff());
+      const botPage = off.getByRole("button", {
+        name: m.integrationsDiscordOpenBotPage(),
+        exact: true,
+      });
+      await focusOn(botPage);
+      await pressKey(botPage, "Enter");
+      await expect
+        .poll(async () => (await opened()).slice(1))
+        .toEqual([discordBotPage(S.application)]);
       await expect(setup.locator("[data-integration-discord-servers]")).toHaveText(
         m.integrationsDiscordNoServers(),
       );
@@ -114,12 +144,13 @@ test("Discord connects a bot of the person's own from its setup by keys, and its
       await focusOn(invite);
       await pressKey(invite, "Enter");
       await expect
-        .poll(async () => (await opened()).slice(1))
+        .poll(async () => (await opened()).slice(2))
         .toEqual([discordInvite(S.application)]);
     });
 
     await test.step("Check now lists the server the bot was added to, and Done leaves the row under the bot's name", async () => {
       discord.inServer(true);
+      discord.messageContent(true);
       const check = setup.getByRole("button", {
         name: m.settingsIntegrationsCheckNow(),
         exact: true,
@@ -129,6 +160,7 @@ test("Discord connects a bot of the person's own from its setup by keys, and its
       await expect(setup.locator("[data-integration-discord-servers]")).toHaveText(
         m.integrationsDiscordServers({ servers: S.server.name }),
       );
+      await expect(setup.locator("[data-integration-discord-content-off]")).toHaveCount(0);
       const done = setup.getByRole("button", { name: m.integrationsDiscordDone(), exact: true });
       await focusOn(done);
       await pressKey(done, "Enter");
@@ -161,7 +193,8 @@ test("Discord connects a bot of the person's own from its setup by keys, and its
         discord.token,
       );
       expect(discord.requests.length).toBeGreaterThan(0);
-      for (const request of discord.requests)
+      const refused = "Bot a-token-from-another-application";
+      for (const request of discord.requests.filter((each) => each.authorization !== refused))
         expect(request.authorization).toBe(`Bot ${discord.token}`);
     });
 

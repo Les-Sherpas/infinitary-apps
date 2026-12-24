@@ -2856,10 +2856,11 @@
     <string name="integrationsDiscordBeforeReview">Discord revisa un bot que más de 10.000 personas pueden ver antes de que pueda seguir leyendo el texto de los mensajes.</string>
     <string name="integrationsDiscordConnectedTitle">%1$s está conectado</string>
     <string name="integrationsDiscordDone">Hecho</string>
+    <string name="integrationsDiscordFileUnreadable">Infinitary no pudo leer sus bots de Discord guardados, así que no cambió nada. Quizá los guardó una versión más nueva de Infinitary.</string>
     <string name="integrationsDiscordKeepToken">Guardar el token nuevo</string>
     <string name="integrationsDiscordMessageContentOff">Message Content Intent está desactivado, así que el bot lee los mensajes sin su texto. Actívalo en la página del bot.</string>
     <string name="integrationsDiscordNewToken">Token nuevo del bot</string>
-    <string name="integrationsDiscordNoSecrets">Secretos no puede guardar el token en esta computadora ahora, así que Discord no se conectó.</string>
+    <string name="integrationsDiscordNoSecrets">Secretos no puede guardar el token ahora, así que Discord no se conectó.</string>
     <string name="integrationsDiscordNoServers">El bot aún no está en ningún servidor.</string>
     <string name="integrationsDiscordNoSuchMember">Esa persona no es miembro del equipo de Discord del bot.</string>
     <string name="integrationsDiscordOfferBody">%1$s se conecta a través de un bot de Discord que creas en el Developer Portal de Discord. Sus herramientas te preguntan en una tarjeta hasta que elijas Permitir siempre.</string>
@@ -2870,7 +2871,7 @@
     <string name="integrationsDiscordRemoved">Infinitary olvidó el token del bot. El token sigue funcionando hasta que lo restablezcas o elimines la aplicación en el Developer Portal.</string>
     <string name="integrationsDiscordServers">Servidores: %1$s</string>
     <string name="integrationsDiscordSetupLead">Discord deja entrar a una app como Infinitary a través de un bot que creas en el Developer Portal de Discord. Tarda unos tres minutos.</string>
-    <string name="integrationsDiscordSetupStays">Infinitary guarda el token en Secretos en esta computadora y solo lo envía a Discord. Tu primer oficial y tu tripulación nunca lo ven.</string>
+    <string name="integrationsDiscordSetupStays">Infinitary guarda el token en Secretos y solo lo envía a Discord. Tu primer oficial y tu tripulación nunca lo ven.</string>
     <string name="integrationsDiscordSetupStepBot">En la página Bot de la aplicación, activa Message Content Intent, desactiva Public Bot y guarda los cambios.</string>
     <string name="integrationsDiscordSetupStepCheck">Cuando el bot esté en un servidor, pulsa Comprobar ahora para ver aquí sus servidores.</string>
     <string name="integrationsDiscordSetupStepConnect">Pulsa Conectar. Infinitary comprueba el token con Discord y luego añades el bot a un servidor.</string>

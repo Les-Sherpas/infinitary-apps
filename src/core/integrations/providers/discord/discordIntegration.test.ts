@@ -1,13 +1,14 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DISCORD_PERMISSIONS, discordInvite, parseDiscordLink } from "@shared/discord";
+import { fencedSpans } from "@shared/outsideData";
+import type { IntegrationAllowance, IntegrationAsk } from "@shared/writeAsk";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-  DISCORD_STAND_IN as S,
-  serveDiscord,
-} from "../../../../../tests/helpers/discordStandIn";
+import { DISCORD_STAND_IN as S, serveDiscord } from "../../../../../tests/helpers/discordStandIn";
 import { integrationKeys } from "../../../../../tests/helpers/integrationKeys";
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
+import { lastingYes, scopeOf } from "../../../yeses/integrationYeses";
+import { IntegrationSettingsStore, IntegrationsService } from "../..";
 import { DISCORD_ACTIONS, discordChannelScope } from "./discordActions";
 import { discordIntegration } from "./discordIntegration";
 
@@ -67,7 +68,9 @@ async function discordWorld(options: Parameters<typeof serveDiscord>[0] = {}) {
 describe("Discord's action table", () => {
   it("offers the plan's reads, sends and changes, with only deleting marked destructive", () => {
     // The approved plan's fixed table, typed from the plan's words.
-    expect(DISCORD_ACTIONS.map((spec) => [spec.name, spec.effect, spec.destructive ?? false])).toEqual([
+    expect(
+      DISCORD_ACTIONS.map((spec) => [spec.name, spec.effect, spec.destructive ?? false]),
+    ).toEqual([
       ["list_servers", "reads", false],
       ["list_channels", "reads", false],
       ["read_messages", "reads", false],
@@ -107,12 +110,16 @@ describe("Discord's links", () => {
       channel: S.general,
       message: "1319876543210987654",
     });
-    expect(parseDiscordLink(`https://discord.com/channels/@me/${S.direct}/1319876543210987654`)).toEqual({
+    expect(
+      parseDiscordLink(`https://discord.com/channels/@me/${S.direct}/1319876543210987654`),
+    ).toEqual({
       server: "@me",
       channel: S.direct,
       message: "1319876543210987654",
     });
-    expect(parseDiscordLink(`https://ptb.discord.com/channels/${S.server.id}/${S.general}`)).toEqual({
+    expect(
+      parseDiscordLink(`https://ptb.discord.com/channels/${S.server.id}/${S.general}`),
+    ).toEqual({
       server: S.server.id,
       channel: S.general,
     });
@@ -147,7 +154,12 @@ describe("a send's yes", () => {
         forms(channel).flatMap((form) => [
           { input: { channel: form, content: "Build is green." }, place: channel },
           {
-            input: { channel: form, content: "Deploying now.", reply_to: "1319876543210987654", ping: [S.owner.id] },
+            input: {
+              channel: form,
+              content: "Deploying now.",
+              reply_to: "1319876543210987654",
+              ping: [S.owner.id],
+            },
             place: channel,
           },
           { input: { channel: form, name: "1.4 rollout" }, place: channel },
@@ -161,7 +173,9 @@ describe("a send's yes", () => {
       for (const b of cases) {
         pairs++;
         const same = discordChannelScope(a.input).key === discordChannelScope(b.input).key;
-        expect(same, `${JSON.stringify(a.input)} / ${JSON.stringify(b.input)}`).toBe(a.place === b.place);
+        expect(same, `${JSON.stringify(a.input)} / ${JSON.stringify(b.input)}`).toBe(
+          a.place === b.place,
+        );
       }
     expect(pairs).toBe(cases.length ** 2);
   });
@@ -181,10 +195,140 @@ describe("a send's yes", () => {
 
   it("offers no lasting yes to delete: each message's delete is its own call", () => {
     const remove = DISCORD_ACTIONS.find((spec) => spec.name === "delete_message");
-    const one = remove?.scope?.({ channel: S.general, message: "1319876543210987654" }).key;
-    const other = remove?.scope?.({ channel: S.general, message: "1319876543210987655" }).key;
-    expect(one).toBeDefined();
-    expect(one).not.toBe(other);
+    if (!remove) throw new Error("no delete_message");
+    const one = scopeOf(remove, { channel: S.general, message: "1319876543210987654" });
+    const other = scopeOf(remove, { channel: S.general, message: "1319876543210987655" });
+    expect(one.key).not.toBe(other.key);
+    expect(lastingYes(remove, one)).toBe("none");
+  });
+});
+
+/** The Discord binding behind the integrations service, with asks kept in memory as a task's are. */
+async function discordService() {
+  const world = await discordWorld();
+  await world.binding.add({ token: world.discord.token });
+  const kept = new Map<string, IntegrationAsk>();
+  const allowances = new Map<string, IntegrationAllowance[]>();
+  const service = new IntegrationsService({
+    bindings: [world.binding],
+    store: new IntegrationSettingsStore(scratchDir("discord-settings-")),
+    asks: {
+      keep: (_taskId, ask) => {
+        kept.set(ask.id, ask);
+      },
+      keepForFirstmate: (ask) => {
+        kept.set(ask.id, ask);
+        return `integration-ask-${ask.id}`;
+      },
+      keepForPanel: (ask) => {
+        kept.set(ask.id, ask);
+        return { card: `integration-ask-${ask.id}` };
+      },
+      present: () => {},
+      take: (_taskId, id) => {
+        const ask = kept.get(id);
+        if (!ask || ask.sentAt !== undefined) return { refused: "already taken or absent" };
+        ask.sentAt = Date.now();
+        return { ask };
+      },
+      record: () => {},
+      allow: (taskId, allowance) => {
+        allowances.set(taskId, [...(allowances.get(taskId) ?? []), allowance]);
+      },
+      allowances: (taskId) => allowances.get(taskId) ?? [],
+    },
+  });
+  const call = (task: string, action: string, input: unknown) =>
+    service
+      .forTask(task)
+      .call("Discord", action, input, undefined, "Tell the crew the build is out.");
+  const latest = () => {
+    const ask = [...kept.values()].at(-1);
+    if (!ask) throw new Error("no ask was kept");
+    return ask;
+  };
+  const sent = () =>
+    world.discord.requests
+      .filter((request) => request.method !== "GET")
+      .map((r) => `${r.method} ${r.path}`);
+  return { ...world, service, call, latest, kept, sent };
+}
+
+describe("Discord through the integrations service", () => {
+  it("runs a later send to the same channel under a task's yes, and asks for another channel", async () => {
+    const f = await discordService();
+    expect(
+      (await f.call("task-1", "send_message", { channel: S.general, content: "Build is out." }))
+        .refused,
+    ).toBe("refused");
+    expect((await f.service.sendAsk("task-1", f.latest().id, "task")).outcome).toEqual({
+      kind: "ran",
+    });
+    const asks = f.kept.size;
+    expect(
+      await f.call("task-1", "send_message", {
+        channel: GENERAL_LINK,
+        content: "Notes are pinned.",
+      }),
+    ).not.toHaveProperty("refused");
+    expect(f.kept.size).toBe(asks);
+    expect(
+      (await f.call("task-1", "send_message", { channel: S.releases, content: "Build is out." }))
+        .refused,
+    ).toBe("refused");
+    expect(f.kept.size).toBe(asks + 1);
+    expect(f.sent()).toEqual([
+      `POST channels/${S.general}/messages`,
+      `POST channels/${S.general}/messages`,
+    ]);
+  });
+
+  it("asks for every delete, and refuses Always allow on one", async () => {
+    const f = await discordService();
+    await f.call("task-1", "send_message", { channel: S.general, content: "First." });
+    await f.service.sendAsk("task-1", f.latest().id, "task");
+    await f.call("task-1", "send_message", { channel: S.general, content: "Second." });
+    const own = f.discord.messages.filter((m) => m.author.id === S.bot.id).map((m) => m.id);
+    expect(own).toHaveLength(2);
+    expect(
+      (await f.call("task-1", "delete_message", { channel: S.general, message: own[0] })).refused,
+    ).toBe("refused");
+    expect(f.latest().always).toBe("none");
+    expect((await f.service.sendAsk("task-1", f.latest().id, "always")).outcome).toEqual({
+      kind: "refused",
+      why: "The captain's card offered no lasting yes for this call. Nothing ran.",
+    });
+    await f.call("task-1", "delete_message", { channel: S.general, message: own[0] });
+    expect((await f.service.sendAsk("task-1", f.latest().id, "task")).outcome).toEqual({
+      kind: "ran",
+    });
+    expect(
+      (await f.call("task-1", "delete_message", { channel: S.general, message: own[1] })).refused,
+    ).toBe("refused");
+    expect(f.sent().filter((each) => each.startsWith("DELETE"))).toEqual([
+      `DELETE channels/${S.general}/messages/${own[0]}`,
+    ]);
+  });
+
+  it("hands a read's answer to the crew fenced as discord-data", async () => {
+    const f = await discordService();
+    const look = () =>
+      f.service.call(
+        { kind: "firstmate" },
+        "Discord",
+        "read_messages",
+        { channel: S.general },
+        "Read the channel.",
+      );
+    await look();
+    expect((await f.service.sendAsk("firstmate", f.latest().id, "always")).outcome).toEqual({
+      kind: "ran",
+    });
+    const read = await look();
+    expect(read).not.toHaveProperty("refused");
+    const span = fencedSpans(read.text).find((each) => each.label === "discord-data");
+    expect(span?.words).toContain("the 1.4 build is on the staging box");
+    expect(read.text.split(span?.words ?? "")[0]).not.toContain("staging box");
   });
 });
 
@@ -222,7 +366,9 @@ describe("a Discord row", () => {
 
   it("refuses a token Discord refuses, and adds nothing", async () => {
     const world = await discordWorld();
-    await expect(world.binding.add({ token: "not-the-bot-token" })).rejects.toThrow(/refused that token/);
+    await expect(world.binding.add({ token: "not-the-bot-token" })).rejects.toThrow(
+      /refused that token/,
+    );
     expect(world.binding.connections()).toEqual([]);
     expect((await world.secrets.entries()).length).toBe(0);
   });
@@ -262,12 +408,24 @@ describe("a Discord row", () => {
     const words = `@everyone @here <@&${S.botRole}> <@${S.teammate.id}> the build is out`;
     const posts: [string, Record<string, unknown>, string[]][] = [
       ["send_message", { channel: S.general, content: words }, []],
-      ["send_message", { channel: GENERAL_LINK, content: words, ping: [S.owner.id, S.owner.id] }, [S.owner.id]],
+      [
+        "send_message",
+        { channel: GENERAL_LINK, content: words, ping: [S.owner.id, S.owner.id] },
+        [S.owner.id],
+      ],
       ["send_message", { channel: S.general, content: words, reply_to: posted }, []],
       ["send_message", { direct: true, content: words, ping: [S.owner.id] }, [S.owner.id]],
-      ["start_thread", { channel: S.general, name: "Rollout", content: words, ping: [S.teammate.id] }, [S.teammate.id]],
+      [
+        "start_thread",
+        { channel: S.general, name: "Rollout", content: words, ping: [S.teammate.id] },
+        [S.teammate.id],
+      ],
       ["start_thread", { channel: S.ideas, name: "Dark theme", content: words }, []],
-      ["edit_message", { channel: S.general, message: posted, content: words, ping: [S.teammate.id] }, [S.teammate.id]],
+      [
+        "edit_message",
+        { channel: S.general, message: posted, content: words, ping: [S.teammate.id] },
+        [S.teammate.id],
+      ],
     ];
     for (const [action, input, pinged] of posts) {
       const before = world.reached();
@@ -278,15 +436,23 @@ describe("a Discord row", () => {
         .filter((each) => each.method !== "GET" && each.path !== "users/@me/channels")
         .map((each) => each.body as Record<string, unknown>);
       const mentions = bodies.map(
-        (body) => (body.allowed_mentions ?? (body.message as Record<string, unknown> | undefined)?.allowed_mentions) as unknown,
+        (body) =>
+          (body.allowed_mentions ??
+            (body.message as Record<string, unknown> | undefined)?.allowed_mentions) as unknown,
       );
       const withWords = bodies.filter(
-        (body) => typeof body.content === "string" || typeof (body.message as Record<string, unknown> | undefined)?.content === "string",
+        (body) =>
+          typeof body.content === "string" ||
+          typeof (body.message as Record<string, unknown> | undefined)?.content === "string",
       );
       expect(withWords.length, action).toBeGreaterThan(0);
       for (const [index, body] of bodies.entries())
         if (withWords.includes(body))
-          expect(mentions[index], action).toEqual({ parse: [], users: pinged, replied_user: false });
+          expect(mentions[index], action).toEqual({
+            parse: [],
+            users: pinged,
+            replied_user: false,
+          });
     }
   });
 
@@ -331,7 +497,9 @@ describe("a Discord row", () => {
     await world.binding.check("discord");
     expect(world.reached()).toBe(before);
 
-    await expect(world.binding.replaceToken("discord", first)).rejects.toThrow(/refused that token/);
+    await expect(world.binding.replaceToken("discord", first)).rejects.toThrow(
+      /refused that token/,
+    );
     await world.binding.replaceToken("discord", world.discord.token);
     expect(world.binding.connections()[0]?.health).toBe("ok");
     expect((await world.call("list_servers", {})).refused).toBeUndefined();
@@ -343,16 +511,17 @@ describe("a Discord row", () => {
     const world = await discordWorld();
     world.discord.teamOwned(true);
     await world.binding.add({ token: world.discord.token });
-    expect(world.binding.connections()[0]?.discord?.team?.members.map((member) => member.id)).toEqual([
-      S.owner.id,
-      S.teammate.id,
-    ]);
+    expect(
+      world.binding.connections()[0]?.discord?.team?.members.map((member) => member.id),
+    ).toEqual([S.owner.id, S.teammate.id]);
     const waiting = await world.call("send_message", { direct: true, content: "Done." });
     expect(waiting.refused).toBe("invalid");
     expect(() => world.binding.chooseYou("discord", "1300000000000000001")).toThrow();
     world.binding.chooseYou("discord", S.teammate.id);
     const before = world.reached();
-    expect((await world.call("send_message", { direct: true, content: "Done." })).refused).toBeUndefined();
+    expect(
+      (await world.call("send_message", { direct: true, content: "Done." })).refused,
+    ).toBeUndefined();
     expect(world.discord.requests[before]?.body).toEqual({ recipient_id: S.teammate.id });
   });
 
@@ -364,7 +533,9 @@ describe("a Discord row", () => {
       link: `https://discord.com/channels/${S.server.id}/${note?.channel_id}/${note?.id}`,
     });
     expect(answer.file?.name).toBe("release-notes-1.4.md");
-    expect(answer.file?.bytes.toString("utf8")).toBe("# 1.4\n\n- Faster sync\n- Fixed the export menu\n");
+    expect(answer.file?.bytes.toString("utf8")).toBe(
+      "# 1.4\n\n- Faster sync\n- Fixed the export menu\n",
+    );
   });
 
   it("edits and deletes only the bot's own messages", async () => {
@@ -376,6 +547,86 @@ describe("a Discord row", () => {
     expect(refused.refused).toBe("refused");
     expect(world.discord.requests.slice(before).map((each) => each.method)).toEqual(["GET"]);
     expect(world.discord.messages).toContain(theirs);
+  });
+
+  it("refuses an attachment Discord says is over 50 MB without fetching it", async () => {
+    const world = await discordWorld();
+    await world.binding.add({ token: world.discord.token });
+    const note = world.discord.messages.find((each) => each.attachments.length > 0);
+    const file = note?.attachments[0];
+    if (!note || !file) throw new Error("the stand-in has no attachment");
+    file.size = 60 * 1024 * 1024;
+    const answer = await world.call("save_attachment", {
+      link: `https://discord.com/channels/${S.server.id}/${note.channel_id}/${note.id}`,
+    });
+    expect(answer.file).toBeUndefined();
+    expect(answer.text).toBe(
+      "release-notes-1.4.md is 60 MB, past the 50 MB save_attachment saves, so nothing was saved. Ask the captain to download it from Discord.",
+    );
+    expect(world.discord.attachmentsServed).toBe(0);
+  });
+
+  it("refuses an attachment address outside Discord's attachment host", async () => {
+    const world = await discordWorld();
+    await world.binding.add({ token: world.discord.token });
+    const note = world.discord.messages.find((each) => each.attachments.length > 0);
+    const file = note?.attachments[0];
+    if (!note || !file) throw new Error("the stand-in has no attachment");
+    file.url = "https://files.example.com/release-notes-1.4.md";
+    await expect(
+      world.call("save_attachment", {
+        link: `https://discord.com/channels/${S.server.id}/${note.channel_id}/${note.id}`,
+      }),
+    ).rejects.toThrow(`Infinitary saves attachments only from ${world.discord.url}/attachments/.`);
+    expect(world.discord.attachmentsServed).toBe(0);
+  });
+
+  it("says what a message link looks like when it is given something else", async () => {
+    const world = await discordWorld();
+    await world.binding.add({ token: world.discord.token });
+    const before = world.reached();
+    const answer = await world.call("read_message", {
+      link: `https://discord.com/channels/${S.server.id}`,
+    });
+    expect(answer.refused).toBe("invalid");
+    expect(answer.text).toContain("https://discord.com/channels/<server>/<channel>/<message>");
+    expect(world.reached()).toBe(before);
+  });
+
+  it("never writes over a bots file it cannot read, and keeps no token for a refused Connect", async () => {
+    const world = await discordWorld();
+    await world.binding.add({ token: world.discord.token });
+    const file = join(world.root, "discord.json");
+    // As a later build might save it: a field this build does not know.
+    const later = readFileSync(file, "utf8").replace('"bots":[{', '"bots":[{"voice":true,');
+    writeFileSync(file, later);
+    expect(world.binding.connections()).toEqual([]);
+    const before = (await world.secrets.entries()).length;
+    await expect(world.binding.add({ token: world.discord.otherToken })).rejects.toThrow(
+      "Infinitary could not read its saved Discord bots, so it changed nothing. A newer version of Infinitary may have saved them.",
+    );
+    expect(readFileSync(file, "utf8")).toBe(later);
+    expect((await world.secrets.entries()).length).toBe(before);
+  });
+
+  it("forgets only the removed bot's token, and keeps a second bot's row and token", async () => {
+    const world = await discordWorld();
+    await world.binding.add({ token: world.discord.token });
+    const second = await world.binding.add({ token: world.discord.otherToken });
+    expect(world.binding.connections().map((row) => row.account)).toEqual([
+      S.bot.username,
+      S.otherBot.username,
+    ]);
+    const kept = async () => (await world.secrets.entries()).map((entry) => entry.label).sort();
+    expect(await kept()).toEqual([
+      `${S.bot.username} bot token`,
+      `${S.otherBot.username} bot token`,
+    ]);
+    await world.binding.remove("discord");
+    expect(world.binding.connections().map((row) => [row.id, row.account])).toEqual([
+      [second, S.otherBot.username],
+    ]);
+    expect(await kept()).toEqual([`${S.otherBot.username} bot token`]);
   });
 
   it("forgets the token in Secrets when the row is removed", async () => {
