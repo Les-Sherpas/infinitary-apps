@@ -214,17 +214,21 @@ test("a first mate the system pauses once goes on in the same process with the t
       expect(await inside("6 * 7")).toBe(42);
       expect(Date.now() - pausedAt).toBeGreaterThanOrEqual(TIMES.wakeAfter - TIMES.beat);
 
+      // The model's stream the turn waits on stayed open through the pause: a turn begun again would ask anew.
+      expect(provider.heldRequests()).toBe(1);
+
       provider.releaseHeldCrew();
       await expect
         .poll(
-          async () =>
-            (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
-              (task) => task.title === title,
-            )?.status,
+          () =>
+            page.evaluate(async (wanted) => {
+              const { tasks } = await window.infinitary.tasks.board();
+              const id = tasks.find((task) => task.title === wanted)?.id;
+              return id ? (await window.infinitary.tasks.detail(id))?.outcome : null;
+            }, title),
           { timeout: 60_000 },
         )
-        .not.toBe("active");
-      await expect(page.getByText(HELD_MOVE_TURN_REPORT).first()).toBeVisible({ timeout: 60_000 });
+        .toContain(HELD_MOVE_TURN_REPORT);
       expect(ran.child.exitCode).toBeNull();
       expect(await silentLines(page)).toEqual([lineOf("woken")]);
       await picture(page, "woken-in-activity");
