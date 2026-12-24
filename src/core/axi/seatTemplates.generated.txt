@@ -166,7 +166,7 @@ infinitary-task-axi report needs_firstmate: description 305 characters
 infinitary-task-axi report summary: description 129 characters
 infinitary-task-axi settle closing_sentence: description 247 characters
 infinitary-task-axi settle origin: description 346 characters
-infinitary-task-axi sql query: description 1440 characters
+infinitary-task-axi sql query: description 1767 characters
 infinitary-task-axi tasks field: description 90 characters
 infinitary-task-axi update origin: description 346 characters
 infinitary-task-axi update project: description 76 characters
