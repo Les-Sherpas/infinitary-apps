@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "2c18959d14c9e39d"
+    "5d320561078ec620"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#let-heavy-runs-wait-their-turn":
@@ -185,6 +185,9 @@ Luego dale un proyecto.
 
 En Configuración → **Proyectos**, abre un proyecto y define **Se ejecuta en**: **Automático**, **Esta computadora**, que es la computadora donde vive tu primer oficial, o una de **Tus computadoras**.
 Mientras esa computadora está fuera de alcance, las tareas del proyecto esperan, y nunca se ejecutan en la computadora donde vive tu primer oficial en su lugar.
+
+Un proyecto que vive solo en la computadora donde vive tu primer oficial también puede ejecutarse en tus otras computadoras.
+Infinitary le envía a esa computadora el historial del proyecto, y el trabajo de cada tarea vuelve para fusionarse en la carpeta del proyecto.
 
 Con **Automático**, tus directrices permanentes pueden decir qué computadora toma trabajo, y cuándo, como «usa la MacBook solo de 2 a 8 de la mañana» o «no mientras la estoy usando».
 Automático las contrasta con tu hora local y con si alguien está usando cada computadora, y una tarea espera al horario de una computadora cuando una directriz mantiene el trabajo nuevo fuera de ella por ahora.

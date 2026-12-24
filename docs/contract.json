@@ -203568,6 +203568,10 @@
                   "type": "string",
                   "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
                 },
+                "local": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
                 "branch": {
                   "type": "string",
                   "minLength": 1,
@@ -203736,6 +203740,24 @@
                 "sha": {
                   "type": "string",
                   "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
+                },
+                "project": {
+                  "type": "object",
+                  "properties": {
+                    "local": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                    },
+                    "branch": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    }
+                  },
+                  "required": [
+                    "local",
+                    "branch"
+                  ]
                 },
                 "piece": {
                   "type": "object",
@@ -204394,6 +204416,10 @@
                   "type": "null"
                 }
               ]
+            },
+            "local": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
             },
             "checkedOut": {
               "type": "object",

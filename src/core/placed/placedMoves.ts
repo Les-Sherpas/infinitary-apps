@@ -134,9 +134,9 @@ export class PlacedMoves {
       const repoDir = await this.options.homeRepo(input.repoId);
       if (!repoDir) throw new Error(`${HERE.This} has no repository for this task's work.`);
       // A project kept here only, or cloned from a folder of this Mac, has
-      // no origin that computer can clone: its commits all cross in the
-      // bundle, and its repository there starts on this one's branch at the
-      // commit the task's branch left it at.
+      // no origin that computer can clone: its commits cross in the bundle,
+      // only those its repository there lacks, and that repository starts on
+      // this one's branch at the commit the task's branch left it at.
       const { prepared, origin } = await this.host.movingOrigin(deviceId, taskId, input.repoId);
       const seed = input.repoId ? undefined : await this.host.seed(deviceId, taskId);
       const account = origin ? workingCopyAccount(this.options, deviceId, input.repoId) : {};
