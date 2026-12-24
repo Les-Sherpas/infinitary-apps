@@ -49,6 +49,16 @@ const HEAD = "5d41402abc4b2a76b9719d911017c592ae0b7d21";
 const asksTheQuestion = (patch: Partial<MergeAuthorization> = {}) =>
   standingApproval({ approvedHead: HEAD, questionHead: HEAD, ...patch });
 
+/** The grant of a direction whose answer the ledger no longer holds, so a check of it runs the merge. */
+const DIRECTION = {
+  id: "d-meter",
+  revision: 1,
+  words: "Merge meter-only changes",
+  head: HEAD,
+  row: 2,
+  cardId: "card-done",
+};
+
 function readsOver(count: number, ahead: MergeReadsAhead, spend = () => {}) {
   const tasks = new TaskService({ db: freshDatabase(), now: () => 1 });
   for (let index = 0; index < count; index++) {
@@ -170,7 +180,8 @@ describe("a start's read ahead of what the merge question reads", () => {
 });
 
 describe("a start's kept approvals", () => {
-  it("run once their reads were read ahead, each on a turn of its own", async () => {
+  /** A home started again with three kept approvals, while the read ahead of their rows is out. */
+  function startedAgain(patch: Partial<MergeAuthorization> = {}) {
     const answer = deferred();
     const on = { use: false };
     const asked: { taskId: string; turn: number }[] = [];
@@ -202,7 +213,7 @@ describe("a start's kept approvals", () => {
     for (const id of ids) {
       const branch = `inf/${id}`;
       seedTask(h.tasks, { id, title: id, status: "idle", repoId: project.id, branch });
-      const approval = asksTheQuestion({ id: `approval-${id}` });
+      const approval = asksTheQuestion({ id: `approval-${id}`, ...patch });
       seedDelivery(h.tasks, id, {
         headSha: HEAD,
         mergeAuthorization: {
@@ -211,10 +222,16 @@ describe("a start's kept approvals", () => {
         },
       });
     }
-    // The app starts again: its boot pass resumes the kept approvals.
     on.use = true;
     const { kept } = h.supervisor.settling;
     const ran = vi.spyOn(kept, "runMergeAuthorization");
+    const started = () => [...new Set(ran.mock.calls.map(([taskId]) => taskId))];
+    return { answer, asked, ids, kept, ran, started, supervisor: h.supervisor };
+  }
+
+  it("run once their reads were read ahead, each on a turn of its own", async () => {
+    const { answer, asked, ids, kept, ran, started, supervisor } = startedAgain();
+    // The app starts again: its boot pass resumes the kept approvals.
     kept.resumeMergeAuthorizations();
     kept.directionsChanged();
     await turns(3);
@@ -222,14 +239,39 @@ describe("a start's kept approvals", () => {
     expect(ran).not.toHaveBeenCalled();
 
     answer.resolve();
-    await h.supervisor.mergeDirections?.approvalsRead();
+    await supervisor.mergeDirections?.approvalsRead();
     const readAhead = asked.length;
     expect(asked.map((entry) => entry.taskId)).toEqual(ids);
-    const started = () => [...new Set(ran.mock.calls.map(([taskId]) => taskId))];
     await vi.waitFor(() => expect(started()).toEqual(ids));
     await turns(2);
     const resumed = ids.map((id) => asked.slice(readAhead).find((entry) => entry.taskId === id));
     expect(new Set(resumed.map((entry) => entry?.turn)).size).toBe(ids.length);
     expect(resumed.every((entry) => entry !== undefined)).toBe(true);
+  });
+
+  it("wait for that read when one runs meanwhile, as when its checks end", async () => {
+    const { answer, asked, kept } = startedAgain();
+    void kept.runMergeAuthorization("legend-order");
+    await turns(5);
+    expect(asked).toEqual([]);
+
+    answer.resolve();
+    const own = () => asked.filter((entry) => entry.taskId === "legend-order");
+    // The read ahead asks once for each approval, and the run asks for its own again.
+    await vi.waitFor(() => expect(own().length).toBeGreaterThan(1));
+  });
+
+  it("are checked against a changed direction only after that read", async () => {
+    const { answer, asked, ids, kept, ran, started } = startedAgain({
+      issuer: "direction",
+      direction: DIRECTION,
+    });
+    kept.directionsChanged();
+    await turns(5);
+    expect(asked).toEqual([]);
+    expect(ran).not.toHaveBeenCalled();
+
+    answer.resolve();
+    await vi.waitFor(() => expect(started()).toEqual(ids));
   });
 });
