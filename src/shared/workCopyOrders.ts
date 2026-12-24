@@ -9,6 +9,7 @@ import {
 import {
   bundledRefSchema,
   bundleSchema,
+  COMMITS_UNDER_READ,
   checkedOutSchema,
   dispatchBaseSchema,
   keptWorkSchema,
@@ -222,6 +223,13 @@ export const workingCopyOrders = {
          * computer never receives it.
          */
         since: commitSchema.optional(),
+        /**
+         * The approved versions among the last answer's `commitsUnder`,
+         * nearest first: the line count alone starts from the first the head
+         * builds on, before `builtOn` (`stacked-line-count.md`). Only a
+         * computer that answered `commitsUnder` receives it.
+         */
+        countFrom: z.array(commitSchema).max(COMMITS_UNDER_READ).optional(),
         fileStats: z.literal(true).optional(),
       }),
     ]),
@@ -239,6 +247,12 @@ export const workingCopyOrders = {
       base: z.string().min(1).max(512).optional(),
       changedFiles: z.array(z.string()),
       fileStats: z.array(changeFileStatSchema).optional(),
+      /**
+       * The commits under `headSha` that the default branch does not hold,
+       * each before the ones it builds on: the home finds the approved
+       * versions among them. Absent from an older computer.
+       */
+      commitsUnder: z.array(commitSchema).max(COMMITS_UNDER_READ).optional(),
       /** Host-measured text lines at headSha; absent when unavailable or on an older computer. */
       changeLines: z
         .object({

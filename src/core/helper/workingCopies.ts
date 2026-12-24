@@ -753,6 +753,8 @@ export class WorkingCopies {
     /** As the order's `since`: the version a reviewer conversation last read. */
     since?: string,
     fileStats?: true,
+    /** As the order's `countFrom`: approved versions the line count tries before `builtOn`. */
+    countFrom: readonly string[] = [],
   ): Promise<WorkOrderResponse<"inf:working-copy:revision">> {
     const workspace = await this.workspaceOf(task);
     if (!workspace) throw new Error("The source task has no working copy here.");
@@ -792,10 +794,11 @@ export class WorkingCopies {
     const changeLines = await this.workspace.changeLines(
       workspace.repoDir,
       head,
-      from,
+      [...countFrom, ...(from ? [from] : [])],
       base,
       batchBases,
     );
+    const commitsUnder = await this.workspace.commitsUnder(workspace.repoDir, head, base);
     const sinceRead = since ? await this.workspace.sinceRead(workspace.repoDir, since, head) : null;
     return {
       headSha: head,
@@ -804,6 +807,7 @@ export class WorkingCopies {
       changedFiles,
       ...(changeReading ? { changeReading } : {}),
       ...(filesTree ? { filesTree } : {}),
+      commitsUnder,
       ...(changeLines ? { changeLines } : {}),
       ...(sinceRead ? { since: sinceRead } : {}),
     };

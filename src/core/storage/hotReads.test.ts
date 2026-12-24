@@ -1,12 +1,16 @@
 import Database from "better-sqlite3";
 import { expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
+import { mergeApproval } from "../../../tests/helpers/mergeApproval";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { statementsDuring } from "../../../tests/helpers/statementRuns";
+import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { automationRulesOf } from "../automationViews";
 import { Scheduler } from "../orchestrator/scheduler";
 import { TASK_CLOSED_EVENT, TASK_EVENTS_ID, withTaskEvents } from "../orchestrator/taskEvents";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { seedProject } from "../workspace/seedProject";
 import { ScheduleStore } from "./scheduleStore";
 import { TaskEventStore } from "./taskEventStore";
 
@@ -17,7 +21,8 @@ function seekPlans<T>(db: Database.Database, table: string, read: () => T) {
     plans: runs
       .filter(
         ({ source, method }) =>
-          (method === "get" || method === "all") && source.includes(`FROM ${table} `),
+          (method === "get" || method === "all") &&
+          [`FROM ${table} `, `JOIN ${table} `].some((read) => source.includes(read)),
       )
       .map(({ source: sql, args }) =>
         (db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...args) as { detail: string }[]).map(
@@ -263,6 +268,40 @@ it("reads each task's hold rules again with no statement compiled again", async 
     prepare.mockRestore();
     expect(compiled).toEqual([]);
     expect(again).toEqual([[rule.id], [], [rule.id]]);
+  } finally {
+    db.close();
+  }
+});
+
+// INF-17151's independent review: a merge card's redraw looked for approved versions by searching
+// every change of the project once for each commit under the change, 0.6 s on the main thread for
+// 256 commits in a project of 15,000 changes.
+it("finds the approved versions under a change in one pass over the project's versions", () => {
+  const db = freshDatabase();
+  try {
+    const tasks = new TaskService({ db, strict: true });
+    seedProject(db, { id: "meter", name: "meter", path: scratchDir("infinitary-approved-under-") });
+    const approved = "4f2a9c1d".repeat(5);
+    for (const id of ["exports", "totals"])
+      seedTask(tasks, {
+        id,
+        title: `Add the ${id}`,
+        status: "idle",
+        repoId: "meter",
+        branch: `inf/${id}`,
+        worktreeDir: scratchDir(`infinitary-approved-${id}-`),
+      });
+    seedDelivery(tasks, "exports", {
+      headSha: approved,
+      mergeAuthorization: mergeApproval("meter", [approved]),
+    });
+    const under = ["9".repeat(40), approved, "a".repeat(40)];
+    const { result, plans } = seekPlans(db, "change_versions", () =>
+      tasks.graph.approvedAmong({ id: "totals", repoId: "meter" }, under),
+    );
+    expect(result).toEqual([approved]);
+    const versions = plans.flat().filter((step) => step.startsWith("SEARCH v "));
+    expect(versions).toEqual([expect.stringMatching(/\(change_id=\?\)$/)]);
   } finally {
     db.close();
   }

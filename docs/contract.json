@@ -209902,6 +209902,14 @@
                   "type": "string",
                   "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
                 },
+                "countFrom": {
+                  "maxItems": 256,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
+                  }
+                },
                 "fileStats": {
                   "type": "boolean",
                   "const": true
@@ -210012,6 +210020,14 @@
                   "added",
                   "deleted"
                 ]
+              }
+            },
+            "commitsUnder": {
+              "maxItems": 256,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
               }
             },
             "changeLines": {
