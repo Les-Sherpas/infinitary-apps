@@ -1221,9 +1221,8 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
         // sent beside the input before the input itself. A round trip on that
         // channel begun once the input's answer is in comes back behind it.
         // A frame from another site tells on its own session's channel, in
-        // no order with the page's, and only a hit test of the host's own,
-        // which a turned or covered frame would defeat, could name the frame
-        // under the pointer. So a right click's release, the one answer that
+        // no order with the page's, and the browser never says which frame it
+        // gave the click. So a right click's release, the one answer that
         // reads the menu, waits for a round trip with every such frame too.
         const rightUp = input.kind === "pointer" && input.button === "right" && input.type === "up";
         if (watched) {
