@@ -354251,6 +354251,9 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
       return void 0;
     };
   }
+  function pageScheme(theme) {
+    document.documentElement.style.colorScheme = theme;
+  }
   function recordBarOf(task) {
     if (task.status === "done") return null;
     if (task.status === "dropped") {
@@ -355203,7 +355206,7 @@ svg { ${pinned} }
       const body = site ? built.replace(boots, `src="${at(frameLibUrl(FRAME_LIB_BOOT))}"`) : built;
       await native({ type: "document", body, csp });
       state = { collapsed: value.collapsed, shown: true, asks: {} };
-      document.documentElement.style.colorScheme = value.theme;
+      pageScheme(value.theme);
       const store = phonePanelStore(ask, reads);
       frame = document.createElement("iframe");
       frame.title = card ? card.title : panel.title;
@@ -355254,7 +355257,7 @@ svg { ${pinned} }
       document.body.replaceChildren(frame);
     },
     theme(value, colorTheme) {
-      document.documentElement.style.colorScheme = value;
+      pageScheme(value);
       controller?.setTheme(value, phoneThemeRule(value, colorTheme));
     },
     state(value) {

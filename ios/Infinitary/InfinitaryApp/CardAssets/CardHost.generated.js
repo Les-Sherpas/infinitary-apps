@@ -357665,6 +357665,9 @@ ${startersHtml()}`;
   function sharePreviewPage(preview) {
     return `<div data-share-preview-page data-inf-target="${PREVIEW_PAGE_PART}" style="padding:var(--space-3);display:flow-root"><h1 data-share-preview-title style="font-size:var(--text-md);font-weight:500;margin:0 0 var(--space-3)">${escapeText(preview.title)}</h1>${preview.html}</div>`;
   }
+  function pageScheme(theme) {
+    document.documentElement.style.colorScheme = theme;
+  }
   function recordBarOf(task) {
     if (task.status === "done") return null;
     if (task.status === "dropped") {
@@ -358720,6 +358723,7 @@ svg { ${pinned} }
         html: body.html,
         ...value.votes ? { script: FRAME_VOTE_AUTHOR_SCRIPT } : {}
       });
+      pageScheme(value.theme);
       frame = window.document.createElement("iframe");
       frame.title = "Card body";
       frame.setAttribute("sandbox", FRAME_SANDBOX);
@@ -358742,6 +358746,7 @@ svg { ${pinned} }
       });
     },
     theme(value, colorTheme) {
+      pageScheme(value);
       send({ type: "theme", theme: value, colors: phoneThemeRule(value, colorTheme) });
     },
     // The device's Text Size changed while the card shows: the body redraws at it in place, its answers and place kept.
@@ -358860,6 +358865,7 @@ svg { ${pinned} }
         style: `${cardStylesheet()}${phoneTextRule(scale)}${phoneThemeRule(value.theme, value.colorTheme)}`,
         html: sharePreviewPage(value)
       });
+      pageScheme(value.theme);
       frame = window.document.createElement("iframe");
       frame.title = "Share preview";
       frame.setAttribute("sandbox", FRAME_SANDBOX);
