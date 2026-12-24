@@ -12,9 +12,10 @@ vi.setConfig({ testTimeout: 10_000 });
 // Fix 4 of the daily velocity review, the captain's "After a pass, let a phone request find its last pass itself and
 // compare words and test edits only since that pass".
 // Formal verification, property: for any set of edits to a real phone test file, some made before a pass and kept as
-// they were, some revised, some added after it, the diff read after the pass keeps exactly the edits made or revised
-// since the pass, and undoing it from the file now gives the file with only the proven edits applied, each removed line
-// at its hunk's old start. Each case is diffed by git, as the chooser reads it.
+// they were, some revised (a line gained, a line lost, or two lines trading places), some added after it, the diff read
+// after the pass keeps exactly the edits made or revised since the pass, and undoing it from the file now gives the file
+// with only the proven edits applied, each removed line at its hunk's old start. Each case is diffed by git, as the
+// chooser reads it.
 describe("a diff read after a pass, over generated edits", () => {
   const original = readFileSync(
     "ios/Infinitary/InfinitaryUITests/PhoneJourney+Sample.swift",
@@ -69,6 +70,21 @@ describe("a diff read after a pass, over generated edits", () => {
     };
     let unique = 0;
     const fresh = () => `        let probe${unique++} = "${unique}"`;
+    const revisions = { gained: 0, lost: 0, traded: 0 };
+    const revised = (edit: Edit): Edit => {
+      const [first, second, ...rest] = edit.added;
+      const pick = random();
+      if (second !== undefined && pick < 0.4) {
+        revisions.traded++;
+        return { ...edit, added: [second, first!, ...rest] };
+      }
+      if (second !== undefined && pick < 0.7) {
+        revisions.lost++;
+        return { ...edit, added: edit.added.slice(1) };
+      }
+      revisions.gained++;
+      return { ...edit, added: [...edit.added, fresh()] };
+    };
     for (let index = 0; index < 60; index++) {
       // Edits at distinct lines with at least two untouched lines between, so git reports each as its own hunk.
       const starts = once
@@ -89,9 +105,7 @@ describe("a diff read after a pass, over generated edits", () => {
         })
         .filter((edit) => edit.removed || edit.added.length);
       const atPass = edits.filter((edit) => edit.kind !== "new");
-      const now = edits.map((edit) =>
-        edit.kind === "revised" ? { ...edit, added: [...edit.added, fresh()] } : edit,
-      );
+      const now = edits.map((edit) => (edit.kind === "revised" ? revised(edit) : edit));
       const proven = edits.filter((edit) => edit.kind === "proven");
       const base = original.join("\n");
       const changeDiff = diff(base, apply(now));
@@ -112,11 +126,12 @@ describe("a diff read after a pass, over generated edits", () => {
           `case ${index}`,
         ).toEqual(hunk.removed);
     }
+    for (const [kind, count] of Object.entries(revisions)) expect(count, kind).toBeGreaterThan(20);
   });
 });
 
 // docs/testing.md, "What a task branch requests": a phone request made after only bringing the branch up to date checks
-// none, and checks each edit the change made since its pass.
+// none, and checks each edit the change made since its pass, whatever else in the same file is newer.
 // Formal verification, bounded: every block of up to three lines the change adds or removes, each line one of two texts,
 // between up to two of main's lines above and below, those lines free to differ between the pass and now. A block and
 // its neighbors then share lines at either end, which is what lets git draw it from another line. Each edit is drawn by
@@ -129,8 +144,9 @@ describe("an edit read at its pass and after the branch was brought up to date",
     return all;
   };
   type Edit = { before: string; after: string };
-  /** The files whose edit ownEdits counts, file N being case N's edit at the pass and now, each drawn by git. */
-  const counted = (cases: { since: Edit; now: Edit }[]) => {
+  type Case = { since: Edit; now: Edit };
+  /** The change's edit at the pass and now, file N being case N's, each drawn by git, and the reader of their files. */
+  const drawnByGit = (cases: Case[]) => {
     const folder = mkdtempSync(join(tmpdir(), "phone-own-edits-"));
     onTestFinished(() => rmSync(folder, { recursive: true, force: true }));
     const lines = (text: string) => [...text].map((letter) => `${letter}\n`).join("");
@@ -166,30 +182,52 @@ describe("an edit read at its pass and after the branch was brought up to date",
       before: lines(from),
       after: lines(to),
     });
-    return ownEdits(
-      cases.map(({ since }, file) => read(since, file)).join(""),
-      cases.map(({ now }, file) => read(now, file)).join(""),
-      (file) => ({
+    return {
+      since: cases.map(({ since }, file) => read(since, file)).join(""),
+      now: cases.map(({ now }, file) => read(now, file)).join(""),
+      read: (file: string) => ({
         since: sides(cases[Number(file)]!.since),
         now: sides(cases[Number(file)]!.now),
       }),
-    ).map((file) => cases[Number(file)]!);
+    };
+  };
+  /** The cases whose edit ownEdits counts. */
+  const counted = (cases: Case[]) => {
+    const { since, now, read } = drawnByGit(cases);
+    return ownEdits(since, now, read).map((file) => cases[Number(file)]!);
+  };
+  /** The lines sinceDiff keeps of each case's edit, in the order git lists them. */
+  const kept = (cases: Case[]) => {
+    const { since, now, read } = drawnByGit(cases);
+    return sinceDiff(now, since, now, read)
+      .split(/^(?=diff --git )/m)
+      .map((section) =>
+        section
+          .split("\n")
+          .filter((line) => /^[+-]\w$/.test(line))
+          .map((line) => line.slice(1))
+          .join(""),
+      );
+  };
+  /** An edit that adds lines, then the one that removes them. */
+  const bothWays = (added: Case) => {
+    const reversed = (edit: Edit) => ({ before: edit.after, after: edit.before });
+    return [added, { since: reversed(added.since), now: reversed(added.now) }];
   };
   /** Both edits of a block between main's lines: adding it, then removing it. */
   const both = (atPass: string[], now: string[]) => {
     const [above, block, below] = atPass as [string, string, string];
     const [aboveNow, blockNow, belowNow] = now as [string, string, string];
-    const added = {
+    return bothWays({
       since: { before: above + below, after: above + block + below },
       now: { before: aboveNow + belowNow, after: aboveNow + blockNow + belowNow },
-    };
-    const reversed = (edit: Edit) => ({ before: edit.after, after: edit.before });
-    return [added, { since: reversed(added.since), now: reversed(added.now) }];
+    });
   };
 
-  it("counts nothing for the same block, whatever main put around it", () => {
-    const around = texts(2, "ab");
-    const cases = texts(3, "ab")
+  /** The same block at the pass and now, between up to `most` of main's lines above and below it. */
+  const sameBlock = (most: number) => {
+    const around = texts(most, "ab");
+    return texts(3, "ab")
       .slice(1)
       .flatMap((block) =>
         around.flatMap((above) =>
@@ -202,16 +240,16 @@ describe("an edit read at its pass and after the branch was brought up to date",
           ),
         ),
       );
-    expect(cases.length).toBe(14 * 7 ** 4 * 2);
-    expect(counted(cases)).toEqual([]);
-  });
-
-  it("counts a block whose own two lines trade places, whatever main put around it", () => {
-    // `x` and `y` are the change's own lines, in no line of main's; `a` stands in both, as a closing tag does.
+  };
+  /**
+   * A block whose own two lines trade places. `x` and `y` are the change's own lines, in no line of main's; `a` stands
+   * in both, as a closing tag does.
+   */
+  const tradedBlock = () => {
     const around = texts(1, "ab");
     const blocks = texts(4, "axy").filter((text) => /^a*xa*ya*$/.test(text));
     const traded = (block: string) => block.replace("x", "z").replace("y", "x").replace("z", "y");
-    const cases = blocks.flatMap((block) =>
+    return blocks.flatMap((block) =>
       around.flatMap((above) =>
         around.flatMap((below) =>
           around.flatMap((aboveNow) =>
@@ -222,7 +260,73 @@ describe("an edit read at its pass and after the branch was brought up to date",
         ),
       ),
     );
+  };
+
+  it("counts nothing for the same block, whatever main put around it", () => {
+    const cases = sameBlock(2);
+    expect(cases.length).toBe(14 * 7 ** 4 * 2);
+    expect(counted(cases)).toEqual([]);
+  });
+
+  it("counts a block whose own two lines trade places, whatever main put around it", () => {
+    const cases = tradedBlock();
     expect(cases.length).toBe(10 * 3 ** 4 * 2);
     expect(counted(cases)).toHaveLength(cases.length);
+  });
+
+  /** The same edits with a line `n` the change also edits now, past a line `t` of main's below them or above them. */
+  const besideNewer = (cases: Case[]) =>
+    cases.flatMap(({ since, now }) => {
+      // An edit adds its own lines or removes them, and `n` goes the same way.
+      const adds = now.after.length > now.before.length;
+      const [before, after] = adds ? ["", "n"] : ["n", ""];
+      return [
+        {
+          since: { before: `${since.before}t`, after: `${since.after}t` },
+          now: { before: `${now.before}t${before}`, after: `${now.after}t${after}` },
+        },
+        {
+          since: { before: `t${since.before}`, after: `t${since.after}` },
+          now: { before: `${before}t${now.before}`, after: `${after}t${now.after}` },
+        },
+      ];
+    });
+
+  it("leaves out the same block beside a newer edit, whatever main put around it", () => {
+    const cases = besideNewer(sameBlock(1));
+    expect(cases.length).toBe(14 * 3 ** 4 * 2 * 2);
+    expect(kept(cases).filter((lines) => lines !== "n")).toEqual([]);
+  });
+
+  it("keeps a block whose own two lines trade places beside a newer edit", () => {
+    const cases = besideNewer(tradedBlock());
+    expect(cases.length).toBe(10 * 3 ** 4 * 2 * 2);
+    expect(kept(cases).filter((lines) => !/x.*y|y.*x/.test(lines))).toEqual([]);
+  });
+
+  it("keeps two blocks that trade places beside a newer edit, and leaves them out where they stay", () => {
+    // `x` and `y` are the change's own blocks, each with up to one line `a` main's lines between them also hold.
+    const block = (line: string) => [line, `a${line}`, `${line}a`];
+    const between = ["m", "am", "ma"];
+    const around = (first: string, main: string, second: string) => ({
+      before: main,
+      after: first + main + second,
+    });
+    const pairs = block("x").flatMap((x) =>
+      block("y").flatMap((y) =>
+        between.flatMap((atPass) =>
+          between.map((now) => ({
+            since: around(x, atPass, y),
+            traded: around(y, now, x),
+            stayed: around(x, now, y),
+          })),
+        ),
+      ),
+    );
+    const traded = besideNewer(pairs.flatMap((each) => bothWays({ ...each, now: each.traded })));
+    const stayed = besideNewer(pairs.flatMap((each) => bothWays({ ...each, now: each.stayed })));
+    expect([traded.length, stayed.length]).toEqual([3 ** 4 * 2 * 2, 3 ** 4 * 2 * 2]);
+    expect(kept(traded).filter((lines) => !/x.*y|y.*x/.test(lines))).toEqual([]);
+    expect(kept(stayed).filter((lines) => lines !== "n")).toEqual([]);
   });
 });
