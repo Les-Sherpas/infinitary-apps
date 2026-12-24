@@ -3223,6 +3223,26 @@
       <string>%1$ld w toku</string>
     </dict>
   </dict>
+  <key>projectFilesFaultLongKey</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@limit@</string>
+    <key>limit</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Nazwa pliku %2$@ ma więcej niż %1$ld znak; krótsza nazwa zadziała.</string>
+      <key>few</key>
+      <string>Nazwa pliku %2$@ ma więcej niż %1$ld znaki; krótsza nazwa zadziała.</string>
+      <key>many</key>
+      <string>Nazwa pliku %2$@ ma więcej niż %1$ld znaków; krótsza nazwa zadziała.</string>
+      <key>other</key>
+      <string>Nazwa pliku %2$@ ma więcej niż %1$ld znaku; krótsza nazwa zadziała.</string>
+    </dict>
+  </dict>
   <key>projectSummaryIdle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
