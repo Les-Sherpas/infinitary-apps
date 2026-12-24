@@ -63,8 +63,8 @@ export type ReportedAccounts = AccountPool &
  * work's: each row's on switch, sign-in, pin and Use on; a missing or
  * outdated client (the row's `detail`) and a standing refusal or lost
  * sign-in withhold it; a standing spent allowance reads as no room
- * (`heldSpent`), and one held on a model as none for that model
- * (`heldModels`), whatever the reading says; its allowance reading is read
+ * (`heldSpent`), whatever the reading says, and the models one holds are
+ * named (`heldModels`) for each pick to weigh; its allowance reading is read
  * by the one staleness rule (`readingNow`) and each account's model list
  * is the facts' own. An account the facts do not list is none of its own.
  */

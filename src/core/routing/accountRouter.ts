@@ -124,7 +124,7 @@ export class AccountSelector {
   /**
    * What a pick reads of the accounts, as one comparable string
    * (`AccountAttachment.servingState`), on whichever computer the pool is
-   * of: each account's state, held spent allowances and Use on, the models
+   * of: each account's state, held spent allowance and Use on, the models
    * it lists, and whether each of its own allowance scopes is spent and
    * whether it answers on credits as read now (`spentScopes`), so a reset
    * that passes changes it with no new reading, and its Use on, so a task
@@ -146,7 +146,6 @@ export class AccountSelector {
           pool.withheldReason(account.id) ?? null,
           pool.limitedToSync?.(account.id) ?? null,
           pool.heldSpent?.(account.id) ?? null,
-          pool.heldModels?.(account.id) ?? [],
           rows
             .filter((row) => row.accountId === account.id)
             .map((row) => [row.provider, spentScopes(row, now)]),
@@ -410,13 +409,13 @@ export class AccountSelector {
   ) {
     const project = this.projectOf(taskId);
     // An account that already failed to open the model is passed over.
-    const candidates = this.candidatesFor(piProviderId, crew?.model, placed, project).filter(
-      (row) => !crew?.passing?.includes(row.accountId),
-    );
-    if (candidates.length === 0) return undefined;
+    const candidatesBy = (heldModel: "spent" | "as-read") =>
+      this.candidatesFor(piProviderId, crew?.model, placed, project, heldModel).filter(
+        (row) => !crew?.passing?.includes(row.accountId),
+      );
     const pinned = this.options.pool.pinnedAccount(piProviderId);
     const flagship = this.options.flagshipAccountId();
-    return {
+    const pickFrom = (candidates: AccountCandidate[]) => ({
       ...selectAccount({
         providerId: piProviderId,
         candidates,
@@ -429,7 +428,16 @@ export class AccountSelector {
       }),
       pool: candidates,
       project,
-    };
+    });
+    const candidates = candidatesBy("spent");
+    if (candidates.length === 0) return undefined;
+    const free = pickFrom(candidates);
+    if (free.accountId || !candidates.some((row) => this.holdsModel(row.accountId, crew?.model)))
+      return free;
+    // Routing reads no hold on one model, so it still chose this one: the pick
+    // binds an account that holds it, whose lane waits for the hold's reset,
+    // rather than failing the start.
+    return pickFrom(candidatesBy("as-read"));
   }
 
   /**
@@ -477,7 +485,7 @@ export class AccountSelector {
     project: string | null,
   ): string | undefined {
     if (isOneActiveProvider(piProviderId)) return undefined;
-    const candidates = this.candidatesFor(piProviderId, model, undefined, project).filter(
+    const candidates = this.candidatesFor(piProviderId, model, undefined, project, "spent").filter(
       (row) =>
         row.accountId !== fromAccountId &&
         row.enabled &&
@@ -581,6 +589,7 @@ export class AccountSelector {
       model,
       undefined,
       this.projectOf(taskId),
+      "spent",
     ).filter((row) => this.servingButSpent(row.accountId));
     return (
       serving.some((row) => this.holdsModel(row.accountId, model)) && serving.every(isExhausted)
@@ -682,11 +691,17 @@ export class AccountSelector {
       : accounts.filter((account) => serving(account.id) === undefined);
   }
 
+  /**
+   * The provider's accounts as a pick weighs them for `model`. `heldModel`
+   * says how an account that holds this one model reads: `spent`, as no room
+   * left, for a choice that must not land on it, or `as-read`, by its reading.
+   */
   private candidatesFor(
     piProviderId: string,
     model: string | undefined,
     placed: PlacedWorkData | undefined,
     project: string | null,
+    heldModel: "spent" | "as-read" = "as-read",
   ): AccountCandidate[] {
     const snapshot = this.options.quota.latest();
     const rows = placed?.readings ?? snapshot?.providers;
@@ -713,10 +728,10 @@ export class AccountSelector {
       const connected = this.options.pool.connectedSync(account.id);
       const withheld = this.options.pool.withheldReason(account.id);
       const useOn = this.options.pool.limitedToSync?.(account.id);
-      // A held spent allowance, on the account or on this one model of it,
-      // reads as no room left, whatever the reading says.
+      // A held spent allowance reads as no room left, whatever the reading says.
       const held =
-        this.options.pool.heldSpent?.(account.id) === true || this.holdsModel(account.id, model);
+        this.options.pool.heldSpent?.(account.id) === true ||
+        (heldModel === "spent" && this.holdsModel(account.id, model));
       return {
         ...(useOn ? { useOn } : {}),
         accountId: account.id,
