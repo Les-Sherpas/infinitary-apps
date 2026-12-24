@@ -394,7 +394,7 @@ export class PlacedOpens {
       .then(async (answer) => {
         if (!answer) return false;
         // Each held conversation's answer can come at once; `events` waits for this one's take.
-        const taking = onConversationTurn(async () => {
+        const taking = onConversationTurn(placed.task, async () => {
           // Nothing opened on the routed pick there: the next open routes among the rest.
           if ("notOpened" in answer && ours()) progress.routed?.passOver();
           if (!("state" in answer)) return letGo();

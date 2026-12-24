@@ -51,7 +51,7 @@ So the app's start waits for a timer turn between the core's start and the windo
 An immediate would not do it: it runs in the same turn as the input that finished the start, with no timer between.
 Inside the core's start, boot recovery's idle sweep waits for such a turn too, and the quota's first reading, with the gate sweep and cards it moves, waits for the turn after it, so the services started before them, that sweep and that reading are separate stalls (`afterDueTimers`, INF-15995).
 A timer alone would not do it there: a timer set less than a beat after the last heartbeat comes due before the next beat and runs first in the same turn, so each waits for that turn's immediates, which run once every due timer has, the beat included.
-The conversations a start opens again, for finished jobs' ends and for lanes with words waiting, each begin their open and are taken, with their next turn begun, on a turn of the main thread of their own (`onConversationTurn` in `src/core/session/conversationTurns.ts`), so many of them are many short stretches rather than one stall.
+The conversations a start opens again, for finished jobs' ends and for lanes with words waiting, each begin their open and are taken, with their next turn begun, on a turn of the main thread of their own (`onConversationTurn` in `src/core/session/conversationTurns.ts`), so many of them are many short stretches rather than one stall; one that opens alone goes through in the turn it was asked in.
 A computer coming back spreads its conversations the same way (`docs/helper.md`).
 
 ## When the core stops
