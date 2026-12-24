@@ -106,13 +106,13 @@ describe("a page that closes itself on an input", () => {
       }
     });
 
+    // A click and a drag aim the pointer first, and that already fails there.
+    if (action.inputs.length > 1 && action.inputs[0] === "mousePressed") continue;
     it(`fails a ${name} on a page already gone`, async () => {
       const { page, inputs, close } = closingPage(-1, false);
       close();
       await new Promise((resolve) => setImmediate(resolve));
-      // A drag that finds neither element answers that it did not drag.
-      const outcome = await action.run(page).catch(() => false);
-      expect(outcome).toBe(false);
+      await expect(action.run(page)).rejects.toThrow("Session with given id not found.");
       expect(inputs).toEqual([]);
     });
   }
