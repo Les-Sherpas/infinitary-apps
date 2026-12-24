@@ -356309,7 +356309,8 @@ ${startersHtml()}`;
   function cardsMoveRecord(cards, before, id2, held) {
     if (!held || !before) return true;
     const listed = new Set(held.cards.map((card) => card.id));
-    return [...cards, ...before].some((card) => card.taskId === id2 || listed.has(card.id));
+    const own2 = (all) => JSON.stringify(all.filter((card) => card.taskId === id2 || listed.has(card.id)));
+    return own2(cards) !== own2(before);
   }
   function threadMovesRecord(thread, held) {
     return !held || held.cards.some((card) => card.id === thread.cardId);
