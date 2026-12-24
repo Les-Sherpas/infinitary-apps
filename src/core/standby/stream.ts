@@ -46,17 +46,14 @@ import {
   RECORD_ROOTS,
   type WalkOptions,
 } from "../homeMove/record";
-import type { AppDatabase } from "../storage/db";
+import type { LogFolding } from "../storage/sqliteThread";
 import { type CopyFile, CopySender, CopyStopped } from "./copyPacks";
 import { packPages } from "./keeper";
 import { Endings, type Known, knownFile } from "./known";
+import { type PagesChange, type PagesDatabase, StandbyLogs } from "./logs";
 import { LookThread, recordPlaces, type SeenFile } from "./lookThread";
 import { STANDBYS_FILE, type Standbys, standbysSchema } from "./named";
 import { copyPinned, pinRead } from "./pinnedCopy";
-import { readWal, type WalPlace } from "./wal";
-
-/** A database of the record whose changes cross as pages: its place in the record and its writer here. */
-export type PagesDatabase = { path: string; connection: () => AppDatabase | null };
 
 /** What the home's side of keeping copies needs from the core. */
 export type StandbyStreamHost = {
@@ -100,6 +97,8 @@ export type StandbyStreamHost = {
   step?: StepRunner;
   /** How long each turn of a walk over the record works: `WALK_SLICE_MS` unless a test stands in a shorter one. */
   walkSliceMs?: number;
+  /** Folds each log back: the process's database thread unless a test stands in. */
+  thread?: LogFolding;
 };
 
 /**
@@ -204,13 +203,7 @@ export class StandbyStream {
   private keptBytes = 0;
   /** A full copy's size as last measured: the most the home keeps of the stream. */
   private recordBytes = 0;
-  private readonly places = new Map<string, WalPlace | null>();
-  /** Whether a database's log may begin again, once its last checkpoint took every frame. */
-  private readonly mayRestart = new Map<string, boolean>();
-  /** Frames read since each database's last checkpoint, and SQLite's own threshold for one. */
-  private readonly sinceCheckpoint = new Map<string, number>();
-  private readonly thresholds = new Map<string, number>();
-  private readonly connections = new Map<string, AppDatabase>();
+  private readonly logs: StandbyLogs;
   private readonly followers = new Map<string, Follower>();
   private readonly dirty = new Set<string>();
   private watchers: FSWatcher[] = [];
@@ -253,7 +246,14 @@ export class StandbyStream {
   /** Each computer unnamed with orders of its copy still on their way, until its drop is sent after them. */
   private readonly leaving = new Map<string, Follower>();
 
-  constructor(private readonly host: StandbyStreamHost) {}
+  constructor(private readonly host: StandbyStreamHost) {
+    this.logs = new StandbyLogs({
+      abs: (path) => this.abs(path),
+      readSoon: () => this.schedule(),
+      log: host.log,
+      ...(host.thread ? { thread: host.thread } : {}),
+    });
+  }
 
   private now(): number {
     return this.host.now?.() ?? Date.now();
@@ -634,7 +634,6 @@ export class StandbyStream {
     this.seq = 0;
     this.entries = [];
     this.keptBytes = 0;
-    for (const db of this.host.pagesDatabases()) this.bind(db);
     // The stream starts at each log's end: a copy starts from a full copy taken then.
     for (const db of this.host.pagesDatabases()) this.readLog(db, false);
     this.beginLooks();
@@ -681,43 +680,10 @@ export class StandbyStream {
     this.rescanTimer = null;
     this.looks?.close();
     this.looks = null;
-    // SQLite folds its log back by itself again.
-    for (const [path, connection] of this.connections) {
-      try {
-        connection.pragma(`wal_autocheckpoint = ${this.thresholds.get(path) ?? 1000}`);
-      } catch {
-        // A closed writer takes nothing back.
-      }
-    }
-    this.connections.clear();
-    this.places.clear();
+    this.logs.giveBack();
     this.entries = [];
     this.keptBytes = 0;
     rmSync(this.host.stagingDir, { recursive: true, force: true });
-  }
-
-  /**
-   * Takes over folding a database's log back: SQLite would otherwise fold it
-   * and begin it again at any write, and frames not yet read would be lost.
-   * The stream folds it right after reading every frame, once as many frames
-   * gathered as SQLite's own threshold.
-   */
-  private bind(db: PagesDatabase): AppDatabase | null {
-    const connection = db.connection();
-    if (!connection) return null;
-    if (this.connections.get(db.path) === connection) return connection;
-    try {
-      if (!this.thresholds.has(db.path))
-        this.thresholds.set(
-          db.path,
-          Number(connection.pragma("wal_autocheckpoint", { simple: true })) || 1000,
-        );
-      connection.pragma("wal_autocheckpoint = 0");
-      this.connections.set(db.path, connection);
-      return connection;
-    } catch {
-      return null;
-    }
   }
 
   private abs(path: string): string {
@@ -734,69 +700,14 @@ export class StandbyStream {
     return join(this.host.userData, ...parts);
   }
 
-  /**
-   * Reads one database's log from where the stream last stopped, keeping its
-   * committed pages as the next change, and folds the log back once it is
-   * long enough and fully read. With `keep` false it only finds the log's end.
-   */
+  /** Reads one database's log to its end, its pages as the next change; with `keep` false only for where it ends. */
   private readLog(db: PagesDatabase, keep: boolean): void {
-    const connection = this.bind(db);
-    const wal = `${this.abs(db.path)}-wal`;
-    let place = this.places.get(db.path) ?? null;
-    let reading = readWal(wal, place);
-    if (reading.kind === "restarted") {
-      if (place && this.mayRestart.get(db.path) && reading.place) {
-        // The log began again after a checkpoint that took every frame read.
-        place = null;
-        this.mayRestart.set(db.path, false);
-        reading = readWal(wal, null);
-      } else if (keep && place) {
-        this.host.log(`${db.path}'s log began again unread; every copy takes a full copy`);
-        this.restartStream();
-        return;
-      } else {
-        place = null;
-        reading = readWal(wal, null);
-      }
-    }
-    if (reading.kind !== "frames") {
-      this.places.set(db.path, null);
-      return;
-    }
-    // The place moves on only once the pages are kept: a change lost here would leave the copies a gap.
-    if (reading.pages.size > 0 && keep)
-      if (!this.keepPages(db.path, reading.place.pageSize, reading.dbPages, reading.pages)) return;
-    this.places.set(db.path, reading.place);
-    if (reading.pages.size > 0) {
-      this.mayRestart.set(db.path, false);
-      this.sinceCheckpoint.set(
-        db.path,
-        (this.sinceCheckpoint.get(db.path) ?? 0) + reading.pages.size,
-      );
-    }
-    const threshold = this.thresholds.get(db.path) ?? 1000;
-    if (connection && (this.sinceCheckpoint.get(db.path) ?? 0) >= threshold) {
-      try {
-        // Same turn as the read: nothing here writes between them.
-        const [result] = connection.pragma("wal_checkpoint(PASSIVE)") as {
-          busy: number;
-          log: number;
-          checkpointed: number;
-        }[];
-        this.sinceCheckpoint.set(db.path, 0);
-        this.mayRestart.set(db.path, result !== undefined && result.log === result.checkpointed);
-      } catch (error) {
-        this.host.log(`could not fold ${db.path}'s log back: ${String(error)}`);
-      }
-    }
+    if (this.logs.read(db, keep ? (change) => this.keepPages(db.path, change) : null)) return;
+    this.host.log(`${db.path}'s log began again unread; every copy takes a full copy`);
+    this.restartStream();
   }
 
-  private keepPages(
-    path: string,
-    pageSize: number,
-    dbPages: number,
-    pages: Map<number, Buffer>,
-  ): boolean {
+  private keepPages(path: string, { pageSize, dbPages, pages }: PagesChange): boolean {
     const seq = this.seq + 1;
     const packed = packPages(pages);
     try {
@@ -851,7 +762,7 @@ export class StandbyStream {
     this.keptBytes = 0;
     this.stream = randomUUID();
     this.seq = 0;
-    this.places.clear();
+    this.logs.forgetPlaces();
     for (const db of this.host.pagesDatabases()) this.readLog(db, false);
     for (const follower of this.followers.values()) {
       follower.ack = null;
