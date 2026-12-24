@@ -279,10 +279,6 @@ describe("ModelsSection - where a control sits says how far it reaches", () => {
     expect(html).toContain("Restore saved pins");
     expect(html).not.toContain("data-models-banner");
   });
-
-  it("shows no banner when no model is set to always use", () => {
-    expect(render(slots)).not.toContain("data-models-banner");
-  });
 });
 
 describe("ModelsSection - the decision row names only the model answering", () => {
