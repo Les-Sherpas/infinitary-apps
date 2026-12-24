@@ -31,7 +31,8 @@ export type GuardPorts = {
   clock: () => number;
   /** The time of day, for the hour between restarts. */
   now: () => number;
-  log: (line: string) => void;
+  /** Settles once the line is kept. */
+  log: (line: string) => Promise<void>;
 };
 
 /** Beats a server's second thread may stand still for and still count as ticking, since the two clocks drift. */
@@ -80,7 +81,9 @@ export class SilenceGuard {
     const silence = this.silence;
     this.silence = null;
     if (silence?.wakes) {
-      this.ports.log(`the server answers again after ${Math.round(silence.silentMs / 1_000)} s`);
+      void this.ports.log(
+        `the server answers again after ${Math.round(silence.silentMs / 1_000)} s`,
+      );
       if (this.ports.record.woken(silence.silentMs)) this.ports.tell(this.ports.record.untold);
     }
     this.lookIn(this.times.look);
@@ -139,7 +142,7 @@ export class SilenceGuard {
     const next = nextSilence(silence, check, this.times);
     this.silence = next.state;
     if (next.act === "wake") {
-      log(`the server used no processor time and is woken (${next.state.wakes})`);
+      void log(`the server used no processor time and is woken (${next.state.wakes})`);
       await server.wake();
     }
     if (next.act === "end" && startsAgain) {
@@ -163,16 +166,20 @@ export class SilenceGuard {
     const leave = async (why: string) => {
       await startsAgain.withdraw();
       record.notRestarted(id, restartedAt);
-      log(`the server is left as it is: ${why}`);
+      void log(`the server is left as it is: ${why}`);
       return false;
     };
     if (!(await startsAgain.ready())) return leave("nothing would start it again");
+    // Kept before the end, since the guard can go with its server, and before the last look, so
+    // nothing waits between the two.
+    await log(
+      `the server ran nothing for ${Math.round(state.certainMs / 1_000)} s and is ended, unless one last look finds it running`,
+    );
     // Nothing may wake or ask the server from here on: a paused one hears neither, so either could
     // only end one that had just come back.
     const last = await server.read();
     const stillPaused = last !== null && last !== "gone" && !last.held && last.used === state.used;
     if (this.silence === null || !stillPaused) return leave("it runs");
-    log(`the server ran nothing for ${Math.round(state.certainMs / 1_000)} s and is ended`);
     if (!(await server.kill())) return leave("the system would not end it");
     return true;
   }

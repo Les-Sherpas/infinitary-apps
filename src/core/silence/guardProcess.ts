@@ -35,16 +35,17 @@ function pass(message: ToGuard): void {
 
 async function begin(order: GuardOrder): Promise<SilenceGuard | undefined> {
   let logged: Promise<void> = Promise.resolve();
-  const log = (line: string) => {
+  const log = (line: string): Promise<void> => {
     const at = new Date().toISOString();
     logged = logged
       .then(() => appendFile(order.log, `${at} [guard] ${line}\n`, { mode: 0o600 }))
       // A folder that takes no line is one of the reasons a server is never ended.
       .catch(() => {});
+    return logged;
   };
   const server = await serverProcess(order.pid);
   if (!server) {
-    log("the system would not say which process the server is, so nothing guards it");
+    void log("the system would not say which process the server is, so nothing guards it");
     return undefined;
   }
   return new SilenceGuard(

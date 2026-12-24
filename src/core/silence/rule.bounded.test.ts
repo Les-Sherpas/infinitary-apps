@@ -25,79 +25,88 @@ const LOOKS = {
 type Look = keyof typeof LOOKS;
 
 /** One unit is one look, so every order of looks fits in a few of them. */
-const TIMES: SilenceTimes = {
+const timesOf = (endAfter: number): SilenceTimes => ({
   beat: 1,
   look: 1,
   every: 1,
   wakeAfter: 2,
   stillBeforeWake: 1,
   wakeEvery: 1,
-  endAfter: 4,
-};
+  endAfter,
+});
 const MOST_LOOKS = 7;
 
-it("ends a server only after an unbroken stretch in which nothing in it ran, in every order of up to 7 looks", () => {
-  let orders = 0;
-  let ends = 0;
-  const looks: { look: Look; used: string | null }[] = [];
-  const acts: string[] = [];
-  const wrong: string[] = [];
+/** The time passes first in one and the third wake in the other, so each has to wait for what is missing. */
+const ENDS = {
+  "its time passes before a third wake": 3,
+  "a third wake comes before its time has passed": 5,
+};
+it.each(Object.entries(ENDS))(
+  "ends a server only after an unbroken stretch in which nothing in it ran, in every order of up to 7 looks, where %s",
+  (_where, endAfter) => {
+    const times = timesOf(endAfter);
+    let orders = 0;
+    let ends = 0;
+    const looks: { look: Look; used: string | null }[] = [];
+    const acts: string[] = [];
+    const wrong: string[] = [];
 
-  /** The looks at the end of this order that each found the same processor time as the one before, and nothing wrong. */
-  const unbroken = () => {
-    let from = looks.length;
-    while (from > 1) {
-      const [now, before] = [looks[from - 1], looks[from - 2]];
-      if (now?.look !== "still" || now.used !== before?.used) break;
-      from -= 1;
-    }
-    return from;
-  };
-  const visit = (state: ReturnType<typeof silenceBegins>, moves: number) => {
-    if (looks.length === MOST_LOOKS) return;
-    for (const look of Object.keys(LOOKS) as Look[]) {
-      const moved = moves + (look === "moved" ? 1 : 0);
-      const used = look === "unread" ? null : `${moved}`;
-      const next = nextSilence(
-        state,
-        {
-          gapMs: looks.length === 0 ? 0 : 1,
-          held: false,
-          folder: true,
-          mayEnd: true,
-          ...LOOKS[look],
-          used,
-        },
-        TIMES,
-      );
-      looks.push({ look, used });
-      orders += 1;
-      const from = unbroken();
-      const wakesInIt = acts.slice(from).filter((act) => act === "wake").length;
-      const due = looks.length - from >= TIMES.endAfter && wakesInIt >= 3;
-      if ((next.act === "end") !== due)
-        wrong.push(`${next.act}: ${looks.map((entry) => entry.look).join(", ")}`);
-      // A server a person stopped, or one that ran since the last look, is not even woken.
-      const quiet =
-        looks.length > 1 &&
-        used !== null &&
-        used === looks.at(-2)?.used &&
-        !("held" in LOOKS[look]);
-      if (next.act !== "nothing" && !quiet)
-        wrong.push(`${next.act} unasked: ${looks.map((entry) => entry.look).join(", ")}`);
-      acts.push(next.act);
-      if (next.act === "end") ends += 1;
-      else if (wrong.length < 5) visit(next.state, moved);
-      acts.pop();
-      looks.pop();
-    }
-  };
-  visit(silenceBegins(TIMES.look), 0);
+    /** The looks at the end of this order that each found the same processor time as the one before, and nothing wrong. */
+    const unbroken = () => {
+      let from = looks.length;
+      while (from > 1) {
+        const [now, before] = [looks[from - 1], looks[from - 2]];
+        if (now?.look !== "still" || now.used !== before?.used) break;
+        from -= 1;
+      }
+      return from;
+    };
+    const visit = (state: ReturnType<typeof silenceBegins>, moves: number) => {
+      if (looks.length === MOST_LOOKS) return;
+      for (const look of Object.keys(LOOKS) as Look[]) {
+        const moved = moves + (look === "moved" ? 1 : 0);
+        const used = look === "unread" ? null : `${moved}`;
+        const next = nextSilence(
+          state,
+          {
+            gapMs: looks.length === 0 ? 0 : 1,
+            held: false,
+            folder: true,
+            mayEnd: true,
+            ...LOOKS[look],
+            used,
+          },
+          times,
+        );
+        looks.push({ look, used });
+        orders += 1;
+        const from = unbroken();
+        const wakesInIt = acts.slice(from).filter((act) => act === "wake").length;
+        const due = looks.length - from >= times.endAfter && wakesInIt >= 3;
+        if ((next.act === "end") !== due)
+          wrong.push(`${next.act}: ${looks.map((entry) => entry.look).join(", ")}`);
+        // A server a person stopped, or one that ran since the last look, is not even woken.
+        const quiet =
+          looks.length > 1 &&
+          used !== null &&
+          used === looks.at(-2)?.used &&
+          !("held" in LOOKS[look]);
+        if (next.act !== "nothing" && !quiet)
+          wrong.push(`${next.act} unasked: ${looks.map((entry) => entry.look).join(", ")}`);
+        acts.push(next.act);
+        if (next.act === "end") ends += 1;
+        else if (wrong.length < 5) visit(next.state, moved);
+        acts.pop();
+        looks.pop();
+      }
+    };
+    visit(silenceBegins(times.look), 0);
 
-  expect(wrong).toEqual([]);
-  expect(orders).toBeGreaterThan(2_000_000);
-  expect(ends).toBeGreaterThan(0);
-});
+    expect(wrong).toEqual([]);
+    expect(orders).toBeGreaterThan(2_000_000);
+    expect(ends).toBeGreaterThan(0);
+  },
+);
 
 /** The goal's own numbers: woken "after 60 seconds", ended after "no processor time for 5 minutes despite three wakes". */
 it("wakes a silent server after 60 seconds and ends it only past 5 minutes, and counts no time the computer slept", () => {

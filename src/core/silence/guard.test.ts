@@ -47,6 +47,7 @@ async function guarded(
     onWake: () => {},
   };
   const told: SilenceEvent[] = [];
+  const notes: string[] = [];
   const guard = new SilenceGuard(
     {
       server: {
@@ -57,6 +58,7 @@ async function guarded(
         },
         kill: async () => {
           server.restartsAtKill = restarts();
+          server.notesAtKill = [...notes];
           server.killed = true;
           return true;
         },
@@ -68,7 +70,11 @@ async function guarded(
       done: () => {},
       clock: Date.now,
       now: Date.now,
-      log: () => {},
+      // As a file takes a line: some moments after it is asked to.
+      log: async (line) => {
+        await new Promise((resolve) => setTimeout(resolve, 10));
+        notes.push(line);
+      },
       ...options.ports?.(server),
     },
     SILENCE_TIMES,
@@ -93,6 +99,8 @@ type Server = {
   onWake: () => void;
   /** The restarts on disk at the moment it was ended. */
   restartsAtKill?: number[];
+  /** The guard's own notes kept by then. */
+  notesAtKill?: string[];
 };
 
 const startOf = (server: Server, meanwhile = () => {}) => ({
@@ -134,6 +142,7 @@ it("ends a server that no wake brought back, once, and leaves the next within th
   expect(first.server).toMatchObject({ killed: true, wakes: 5 });
   // On disk before the end, so a guard that goes with its server still counts it.
   expect(first.server.restartsAtKill).toHaveLength(1);
+  expect(first.server.notesAtKill?.at(-1)).toContain("and is ended");
 
   // The server that took its place hears of it, and is itself paused for good.
   const next = await guarded({ dataDir: first.dataDir, run: "2026-12-24T08:06:00.000Z" });
