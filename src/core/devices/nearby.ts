@@ -8,8 +8,9 @@ import {
   nearbyUserSchema,
 } from "@shared/nearbyMacs";
 import { AVAHI_BROWSE_ARGS, readAvahiLine } from "./avahi";
+import { POLICY_DENIED } from "./bonjourCodes";
 import { asDeviceName } from "./computerName";
-import { type DnsSdRun, POLICY_DENIED } from "./dnsSd";
+import type { DnsSdRun } from "./dnsSd";
 
 /**
  * Macs nearby (docs/devices.md, "Macs nearby"): while Settings -> Devices

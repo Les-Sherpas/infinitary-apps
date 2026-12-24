@@ -1,6 +1,6 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { POLICY_DENIED } from "../../src/core/devices/dnsSd";
+import { POLICY_DENIED } from "../../src/core/devices/bonjourCodes";
 import { shellWord } from "../../src/core/devices/shellWord";
 import { scratchDir } from "./scratchDirs";
 

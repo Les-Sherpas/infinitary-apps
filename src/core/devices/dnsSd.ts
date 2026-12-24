@@ -1,9 +1,6 @@
 import { spawn } from "node:child_process";
 import { hostEnv } from "../hostEnv";
 
-/** Bonjour's answer when macOS does not let the asking app use the local network (TN3179). */
-export const POLICY_DENIED = -65570;
-
 /**
  * macOS's own Bonjour tool, as Macs nearby run it (docs/devices.md, "Macs
  * nearby"): `/usr/bin/dns-sd`, or a development run's stand-in

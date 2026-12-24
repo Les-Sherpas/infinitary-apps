@@ -1,12 +1,8 @@
 import { NEARBY_LEASE_MS, type NearbyMacsView } from "@shared/nearbyMacs";
 import { describe, expect, it } from "vitest";
-import { type DnsSdRun, POLICY_DENIED } from "./dnsSd";
-import {
-  localNetworkRefused,
-  NearbyMacs,
-  readBrowseLine,
-  readResolveLine,
-} from "./nearby";
+import { POLICY_DENIED } from "./bonjourCodes";
+import type { DnsSdRun } from "./dnsSd";
+import { localNetworkRefused, NearbyMacs, readBrowseLine, readResolveLine } from "./nearby";
 
 /**
  * Macs nearby (docs/devices.md, "Macs nearby") against a stand-in for
