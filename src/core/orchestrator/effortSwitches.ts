@@ -101,7 +101,12 @@ export class EffortSwitches {
    * a task with no conversation open here, whose next open reads the record,
    * nor for one already running at it, which ends a change still waiting.
    */
-  asked(taskId: string, by: By, before: ReasoningChoice | undefined): Answer | undefined {
+  asked(
+    taskId: string,
+    by: By,
+    before: ReasoningChoice | undefined,
+    beforePersistent?: EffortSwitch["beforePersistent"],
+  ): Answer | undefined {
     const record = this.deps.options.tasks.get(taskId);
     if (record?.kind !== "work" || record.status !== "active") return undefined;
     const runtime = this.deps.host.runtime(taskId);
@@ -143,6 +148,9 @@ export class EffortSwitches {
       ...(running ? { running } : {}),
       // A new ask keeps the effort before the first one still waiting, which Keep puts back.
       ...(waiting ? (waiting.before ? { before: waiting.before } : {}) : before ? { before } : {}),
+      ...((waiting ? waiting.beforePersistent : beforePersistent)
+        ? { beforePersistent: waiting ? waiting.beforePersistent : beforePersistent }
+        : {}),
       ...(opening ? { opening: true as const } : {}),
     };
     const to = this.target(record);
@@ -259,7 +267,11 @@ export class EffortSwitches {
       taskId,
       null,
       { actor: by, ...keptLine(by, running, to) },
-      { override_reasoning: waiting.before },
+      {
+        override_reasoning: waiting.before,
+        override_persistent: waiting.beforePersistent ? true : undefined,
+        persistent_since: waiting.beforePersistent?.since,
+      },
     );
     return {
       ok: true,
@@ -454,4 +466,19 @@ const changedLine = effortChangedLine;
 export function noEffortWaiting(handle: string): string {
   // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
   return `${handle} has no change of effort still waiting.`;
+}
+
+/** The task's Persistent before an effort change, which Keep puts back with its budget. */
+export function persistentBefore(
+  shape:
+    | {
+        override_reasoning?: string | null | undefined;
+        override_persistent?: boolean | null | undefined;
+        persistent_since?: number | null | undefined;
+      }
+    | null
+    | undefined,
+): EffortSwitch["beforePersistent"] {
+  if (shape?.override_reasoning !== "max" || shape.override_persistent !== true) return undefined;
+  return typeof shape.persistent_since === "number" ? { since: shape.persistent_since } : {};
 }

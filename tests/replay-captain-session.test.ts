@@ -64,6 +64,7 @@ let planNeeds: SessionReport;
 let radarCare: SessionReport;
 let askedForm: SessionReport;
 let closedChoice: SessionReport;
+let dec23Persistent: SessionReport;
 
 function fixture(name: string) {
   const found = discoverFixtures(FIXTURES).find((sources) => sources.name === name);
@@ -96,6 +97,7 @@ beforeAll(async () => {
   radarCare = await replaySession(fixture("radar-care"));
   askedForm = await replaySession(fixture("asked-form"));
   closedChoice = await replaySession(fixture("closed-choice"));
+  dec23Persistent = await replaySession(fixture("dec23-persistent"));
 }, 240_000);
 
 describe("the fixtures replay against the current code", () => {
@@ -231,6 +233,7 @@ describe("the fixtures replay against the current code", () => {
         "radar-care": radarCare.metrics,
         "asked-form": askedForm.metrics,
         "closed-choice": closedChoice.metrics,
+        "dec23-persistent": dec23Persistent.metrics,
       },
       readBaseline(BASELINE).sessions,
     );
@@ -284,6 +287,31 @@ describe("a program ask the first mate hands to a crewmate", () => {
     expect(oct22Program.details.programs).toEqual([]);
     expect(oct22Program.details.task_shapes.map((shape) => shape.title)).toEqual([
       "Fix the flaky checkout tests until the suite passes",
+    ]);
+  });
+});
+
+/**
+ * INF-16723: only the captain sets Persistent reasoning, in Settings or by
+ * naming it for a task (INF-16713's approved plan, part persistent-level,
+ * the captain's who-sets choice). The recording
+ * (`tests/fixtures/replay/README.md`, `dec23-persistent`) holds the captain
+ * asking for long, hard work twice without naming Persistent, and the first
+ * mate's `spawn_crewmate` and `update_task` naming no effort.
+ */
+describe("long, hard work the captain did not name Persistent for", () => {
+  it("files and updates the task with no effort named", () => {
+    expect(dec23Persistent.fidelity).toMatchObject({
+      recorded_captain_turns: 2,
+      replayed_captain_turns: 2,
+      missing_tools: [],
+      settle_timeouts: 0,
+    });
+    expect(dec23Persistent.details.task_shapes).toEqual([
+      expect.objectContaining({
+        title: "Move the ledger's storage to the new schema",
+        reasoning: null,
+      }),
     ]);
   });
 });
@@ -963,6 +991,7 @@ describe("the CLI", () => {
       radarCare,
       askedForm,
       closedChoice,
+      dec23Persistent,
     ];
     const unchanged = structuredClone(replayed);
     const replay = vi.fn<Engine["replaySession"]>(async (sources) => {
@@ -981,6 +1010,7 @@ describe("the CLI", () => {
       "answer-finding",
       "asked-form",
       "closed-choice",
+      "dec23-persistent",
       "fleet-captain-only",
       "fleet-mixed",
       "handoff-approval",

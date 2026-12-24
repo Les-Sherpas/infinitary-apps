@@ -1083,6 +1083,8 @@ export type CrewSupervisorOptions = {
   ) => void;
   presentationChanged?: () => void;
   crewSpeed?: (model: { provider: string; id: string }) => import("@shared/crewSpeed").CrewSpeed;
+  /** Whether the account's own list on this computer names Persistent for the model now (`ModelSlots.offersPersistent`). */
+  persistentOffered?: (accountId: string, model: { provider: string; id: string }) => boolean;
   /** A model by the name Settings → Models gives it (`ModelSlots.nameOf`); its id when absent. */
   modelName?: (model: { provider: string; id: string }) => string;
   /** One card's thread, whole, after any message lands on it (phase 1). */

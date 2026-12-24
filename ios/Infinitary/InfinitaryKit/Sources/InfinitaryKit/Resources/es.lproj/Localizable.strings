@@ -7383,6 +7383,7 @@
 "settingsReasoningMinimal" = "Mínimo";
 "settingsReasoningModelsOwn" = "El del modelo";
 "settingsReasoningNone" = "Ninguno";
+"settingsReasoningPersistent" = "Persistent";
 "settingsReasoningSaveFailed" = "No se pudo guardar el razonamiento. Se sigue mostrando tu elección anterior. Inténtalo de nuevo.";
 "settingsReasoningSavedUnavailable" = "%1$@ · guardado, no disponible";
 "settingsReasoningUnavailable" = "Opciones de razonamiento no disponibles";
