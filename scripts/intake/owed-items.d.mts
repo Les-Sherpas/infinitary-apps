@@ -45,3 +45,4 @@ export function readsToSave(
   saved: Saved,
   options: { repo: string; since?: string | null; now?: number; pageSize?: number },
 ): GithubRead[];
+export function previousRound(value: string): string | null | undefined;
