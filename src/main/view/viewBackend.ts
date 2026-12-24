@@ -1,5 +1,4 @@
 import { createServer, type Server } from "node:http";
-import type { Socket } from "node:net";
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { AUTOMATION_SEVERAL_TIMES, previewArgsFor } from "@core/connection/automationCompatibility";
 import {
@@ -19,18 +18,11 @@ import { computerName } from "@core/devices/computerName";
 import { dialHome } from "@core/devices/dial";
 import { HomeLink, type HomeLinkOptions, type HomeLinkState } from "@core/devices/homeLink";
 import type { Joined, JoinedHome } from "@core/devices/joinedHome";
-import {
-  answerReachAsk,
-  pinnedReach,
-  pinnedReachThrough,
-  type ReachDial,
-} from "@core/homeMove/reach";
+import { answerReachAsk, pinnedReach, pinnedReachThrough } from "@core/homeMove/reach";
 import type { HostNotifications, HostSecretsRecovery } from "@core/host";
 import { hostPlatform } from "@core/platform";
-import type { Repeat } from "@core/restClock";
 import type { FreshAuthentication } from "@core/secrets/approvals";
 import { SIGN_IN_RETURN } from "@core/signInReturns";
-import type { ClientTailscaleDialer } from "@core/tailscale/clientDialer";
 import {
   followPrivateNetwork,
   holdsPrivateNetwork,
@@ -117,6 +109,7 @@ import { panelReadArgsFor } from "./panelReadNames";
 import { projectsListedFrom } from "./projectsListed";
 import { taskUseReadArgsFor } from "./taskUseReadings";
 import { ViewLook } from "./viewLook";
+import type { ViewNetworkOptions } from "./viewNetworkOptions";
 import { ViewNotices } from "./viewNotices";
 import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTakeOver";
 import { OWN_LOOK, settingsNowWithLook } from "./windowLook";
@@ -254,7 +247,7 @@ const USAGE_TASK_SORT = contractChange("usage-task-sort");
 type Link = Pick<HomeLink, "start" | "invoke" | "state" | "leave" | "close"> &
   Partial<Pick<HomeLink, "reachAt" | "reachedAddress">>;
 
-export type ViewBackendOptions = {
+export type ViewBackendOptions = ViewNetworkOptions & {
   joined: JoinedHome;
   /**
    * Where this computer's own look is kept, when not beside `joined`: one
@@ -300,13 +293,6 @@ export type ViewBackendOptions = {
   /** Opens the link to the other Mac; tests stand in their own. */
   link?: (options: HomeLinkOptions) => Link;
   /**
-   * How the link dials: for a Mac that Mac reaches over its own SSH, the
-   * route this Mac's work keeps (docs/view.md, "A Mac that runs work");
-   * by default every address the grant keeps, then `find`.
-   */
-  dial?: HomeLinkOptions["dial"];
-  remoteAccessSignal?: AbortSignal;
-  /**
    * What this Mac approves the other computer's Secrets uses with, made when
    * first needed (docs/secrets.md, "Remote decisions"); none, and an Allow
    * pressed here is refused with where to set this Mac up.
@@ -331,33 +317,6 @@ export type ViewBackendOptions = {
    * computer (docs/devices.md, "Each copy's version"); unsaid when absent.
    */
   appVersion?: string;
-  /**
-   * The addresses heard announcing Infinitary on the local network, the
-   * default dial's last way to that Mac (docs/devices.md, "Finding the home
-   * again"); none when absent. It ends when the dial's `signal` does.
-   */
-  find?: (signal?: AbortSignal) => Promise<readonly string[]>;
-  /** Dials a Tailscale target through this computer's built-in Tailscale device when saved addresses fail. */
-  dialTailscale?: (target: string, timeoutMs: number, signal?: AbortSignal) => Promise<Socket>;
-  /**
-   * How this window dials directly for your devices' check before a move
-   * (`inf:devices:reach`); `pinnedReach` unless a test stands in a network
-   * that does not route there.
-   */
-  reachDial?: ReachDial;
-  /** This computer's built-in Tailscale controller, answered remotely when another controlling app toggles it. */
-  localTailscale?: Pick<ClientTailscaleDialer, "status" | "setEnabled" | "logout" | "subscribe">;
-  /**
-   * Whether this computer holds a private-network address of its own, said
-   * beside its Tailscale status (`computer-private-network`); its own
-   * addresses unless a test stands one in.
-   */
-  privateNetwork?: () => boolean;
-  /**
-   * What the look at `privateNetwork` repeats on: the rest clock where this
-   * computer's own core runs (`ShellTailscale.viewOptions`), else its own interval.
-   */
-  privateNetworkLook?: Repeat;
   /**
    * When this window carried on as the entry its Mac's work keeps, after the
    * entry it held was removed (`Shell`); the window says so.
