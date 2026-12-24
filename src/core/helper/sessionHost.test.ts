@@ -1,5 +1,6 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { UseOnLeftOut } from "@shared/accountUseOn";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { fenceClosing, fenceOpening } from "@shared/outsideData";
 import {
@@ -27,6 +28,7 @@ import { compactionNow, SESSION_COMPACTION } from "../session/compaction";
 import type { ConversationFacts } from "../session/conversationRules";
 import type { SessionEvent, SessionSpec } from "../session/session";
 import { PlacedTasks } from "./placedTasks";
+import type { SessionHostOptions } from "./sessionHostOptions";
 import { PLACED_REQUEST_WAIT_MS } from "./toolWait";
 
 /**
@@ -658,6 +660,68 @@ describe("a conversation held on a computer that runs work", () => {
     await expect(
       at.order("inf:session:open", [{ orderId: `open:${TASK}:2`, task: TASK, spec: at.spec }]),
     ).rejects.toThrow("The renewal could not be read.");
+  });
+
+  // `account-use-on.md`: an open refused because every account there that could serve it leaves the
+  // task's project out says so beside why, so the home says its own Use on wait.
+  it("says an open left nothing here because Use on there leaves the task's project out", async () => {
+    const at = await placed();
+    const { options } = at.host() as unknown as { options: SessionHostOptions };
+    vi.spyOn(options, "bind").mockRejectedValueOnce(new UseOnLeftOut());
+    const answer = await at.order("inf:session:open", [
+      { orderId: `open:${TASK}:1`, task: TASK, spec: { ...at.spec, notOpened: true } },
+    ]);
+    expect(answer).toEqual({ notOpened: new UseOnLeftOut().message, leftOut: true });
+    expect(at.opened).toEqual([]);
+  });
+
+  // docs/helper.md, "Its working copies": the conversation works in the task's own working copy
+  // there, so an open before that copy is made starts none.
+  it("opens nothing for a task with no working copy there yet, and opens once it has one", async () => {
+    const at = await placed({ copies: true });
+    await expect(at.open()).rejects.toThrow("This task has no working copy here yet.");
+    expect(at.opened).toEqual([]);
+    mkdirSync(join(at.dataDir, "worktrees", TASK), { recursive: true });
+    await at.order("inf:session:open", [{ orderId: `open:${TASK}:2`, task: TASK, spec: at.spec }]);
+    expect(at.opened).toHaveLength(1);
+  });
+
+  // docs/helper.md, "Crew speed on the executing computer": the newest open's opt-in makes that
+  // computer ask its home for the speed of each request, and the home's timeline hears what went.
+  it("asks the home each request's crew speed while the newest open names it, and tells the home what it sent", async () => {
+    const at = await placed();
+    at.home.route("inf:work:speed", async (request) =>
+      (request.model as { id: string }).id === "gpt-6.1-sol" ? "fast" : "standard",
+    );
+    at.home.answer("inf:work:speed-note", { ok: true });
+    const asked = () =>
+      at.home.effects
+        .filter(({ channel }) => channel.startsWith("inf:work:speed"))
+        .map(({ channel, request: { model, selection } }) => ({ channel, model, selection }));
+    await at.order("inf:session:open", [
+      { orderId: `open:${TASK}:1`, task: TASK, spec: { ...at.spec, speed: true } },
+    ]);
+    const speed = at.opened[0]?.speed;
+    const sol = { provider: "openai-codex", id: "gpt-6.1-sol" };
+    expect(await speed?.requested(sol)).toBe("fast");
+    speed?.record({ ...sol, name: "GPT-6.1 Sol" }, { requested: "fast", sent: "fast" });
+    const heard = [
+      { channel: "inf:work:speed", model: sol, selection: undefined },
+      {
+        channel: "inf:work:speed-note",
+        model: sol,
+        selection: { requested: "fast", sent: "fast" },
+      },
+    ];
+    await expect.poll(asked).toEqual(heard);
+
+    // The home opens the conversation still held without the opt-in: it asks and tells nothing more.
+    await at.order("inf:session:open", [{ orderId: `open:${TASK}:2`, task: TASK, spec: at.spec }]);
+    expect(at.opened).toHaveLength(1);
+    expect(await speed?.requested(sol)).toBe("standard");
+    speed?.record(sol, { requested: "standard", sent: "standard" });
+    await at.order("inf:session:roster", []);
+    expect(asked()).toEqual(heard);
   });
 
   // INF-5438 finding 1: an open asked only to reattach never creates or
