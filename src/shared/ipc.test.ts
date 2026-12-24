@@ -35,7 +35,7 @@ const pairedSecretsChannels = [
   "inf:secrets:bring",
   "inf:secrets:decide",
   "inf:secrets:enroll",
-  // A controlling computer's program confirms an approver's setup on a home that cannot confirm (#372).
+  // Only the controlling computer's program can spend its setup confirmation.
   "inf:secrets:enroll-confirm",
   "inf:secrets:entry",
   "inf:secrets:history",
@@ -396,6 +396,7 @@ describe("ipc contract", () => {
       "inf:devices:reach",
       // Try it under the Controlling row while out of reach (docs/view.md, "Out of reach: another address").
       "inf:devices:reach-at",
+      "inf:devices:secret-recovery",
       "inf:devices:set-up-here",
       // Try again on a Mac whose work could not be set up (docs/view.md, "A Mac that runs work").
       "inf:devices:set-up-work",

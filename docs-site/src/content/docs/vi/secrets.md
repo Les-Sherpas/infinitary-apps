@@ -3,13 +3,13 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "c666432f7d2215a6"
+    "7c92e24963fa4af1"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
     "2d0a0e30b49fc07e"
   "#copy-a-value":
-    "1cc54d3483dc7550"
+    "d116053e95963140"
   "#allow-a-use":
     "692c4a07cffad99e"
   "#when-several-runs-wait":
@@ -25,11 +25,11 @@ source:
   "#keys-for-your-integrations":
     "e33fcbf98aab9345"
   "#use-history-and-backups":
-    "8b1cc02571e16440"
+    "6726f8e21a993e0e"
   "#when-your-computer-cannot-confirm-you":
-    "34b1b1e1e37d4603"
+    "c37dafdcde97b615"
   "#when-secrets-cannot-open":
-    "6462e26baa188b8e"
+    "d07749d460084ffb"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -59,10 +59,10 @@ Trên Linux và Windows, dòng này cho biết thủy thủ đoàn của bạn c
 Các bí mật ở lại trên máy tính nơi thuyền phó của bạn đang ở.
 Trên một máy tính điều khiển thuyền phó của bạn từ nơi khác, **Cài đặt**, rồi **Bí mật** hiển thị cùng các bí mật đó.
 Tại đó, bạn có thể thêm, thay thế và quên một bí mật, kết thúc quyền truy cập, xem hoặc hủy một yêu cầu đang chờ, và xuất hoặc xóa **Lịch sử dùng**.
-**Mở khóa hoặc kiểm tra lại**, **Sao lưu và khôi phục**, **Bắt đầu lại** và việc thiết lập các thiết bị duyệt chỉ có trên máy tính nơi thuyền phó của bạn đang ở.
+KWallet và KeePassXC vẫn cần bạn mở khóa trên màn hình của chúng.
 Nếu kho bí mật của thuyền phó là GNOME Keyring trên Linux, bạn cũng có thể mở khóa hoặc thiết lập nó từ đó ([Khi Bí mật không mở được](#when-secrets-cannot-open)).
-Khi máy tính đó không thể xác nhận đó là bạn, bạn thiết lập thiết bị duyệt từ một máy tính điều khiển nó ([Khi máy tính của bạn không thể xác nhận đó là bạn](#when-your-computer-cannot-confirm-you)).
-**Sao chép giá trị** cũng dùng được trong một cửa sổ Mac đã liên kết và đã thiết lập để duyệt, sau khi xác nhận bằng Touch ID của chính máy Mac đó.
+Bạn có thể [thiết lập thiết bị duyệt đầu tiên](#when-your-computer-cannot-confirm-you) từ bất kỳ máy tính nào điều khiển thuyền phó, kể cả máy Linux.
+Máy Mac hoặc PC Windows dùng để duyệt cũng có **Sao chép giá trị**, **Sao lưu và khôi phục** và **Bắt đầu lại**.
 Một cửa sổ Mac hoặc PC Windows đã liên kết và đã được thiết lập để duyệt có thể gỡ bỏ một quyết định đã lưu hoặc dừng việc duyệt của một thiết bị bằng Touch ID, mật khẩu hoặc Windows Hello của máy tính đó.
 Những thay đổi về bí mật, quyền truy cập và lịch sử dùng từ một máy tính khác hiển thị trong **Hoạt động**, kèm tên máy tính đó.
 
@@ -97,7 +97,7 @@ Chỉ nhập bí mật vào ô do Infinitary vẽ, không bao giờ nhập vào 
 
 Khi chính bạn cần một giá trị, chẳng hạn để dán một khóa vào một trang web, hãy mở hàng của bí mật và chọn **Sao chép giá trị**.
 Tại máy tính của thuyền phó, macOS chấp nhận Touch ID hoặc mật khẩu của bạn, Linux hỏi mật khẩu của bạn, còn Windows chấp nhận Windows Hello hoặc mật khẩu Windows của bạn.
-Trong một cửa sổ Mac đã liên kết và đã thiết lập để duyệt, máy Mac bạn đang dùng yêu cầu Touch ID của chính nó; mật khẩu không duyệt được lần sao chép đó.
+Trên máy đã liên kết và thiết lập để duyệt, hãy dùng Touch ID trên Mac hoặc Windows Hello trên PC. Chỉ mật khẩu thì không duyệt được lần sao chép đó.
 
 Giá trị chỉ được đưa vào bộ nhớ tạm của máy tính nơi bạn đã xác nhận việc sao chép.
 Trên Mac và trên Windows, giá trị không được chuyển sang các thiết bị khác của bạn.
@@ -107,7 +107,7 @@ Sau đó hàng ghi “Đã sao chép. Giá trị sẽ rời khỏi bộ nhớ t�
 Infinitary xóa giá trị vào lúc đó, hoặc khi bạn chọn **Xóa ngay**, hoặc khi bạn thoát Infinitary.
 Nếu từ đó bạn đã sao chép thứ khác, Infinitary để yên bộ nhớ tạm của bạn.
 
-Tại máy tính của thuyền phó, hàng của bí mật và [Lịch sử dùng](#use-history-and-backups) ghi **Bạn đã sao chép**. Với một máy Mac đã liên kết, hàng ghi lại thời điểm bạn cho phép sao chép, còn Lịch sử dùng nêu tên máy Mac đã cho phép, chứ không cho biết giá trị có đến được bộ nhớ tạm của máy đó hay không.
+Tại máy tính của thuyền phó, hàng của bí mật và [Lịch sử dùng](#use-history-and-backups) ghi **Bạn đã sao chép**. Với máy Mac hoặc PC Windows đã liên kết, lịch sử ghi thời điểm và tên máy đã cho phép, chứ không cho biết giá trị đã đến bộ nhớ tạm hay chưa.
 Nơi máy tính của bạn không thể xác nhận đó là bạn, nút này bị tắt và hàng cho biết lý do.
 
 Thuyền phó của bạn không bao giờ sao chép một giá trị.
@@ -247,7 +247,8 @@ Lịch sử được giữ cho đến khi bạn xóa, với **Xuất lịch sử
 
 **Sao lưu và khôi phục** có **Lưu bản sao lưu đã mã hóa**, lưu một bản sao đã mã hóa và một khóa khôi phục riêng.
 Hãy giữ chúng tách biệt: bất kỳ ai có cả hai đều đọc được các giá trị đã lưu, và khóa này không thể đặt lại.
-**Khôi phục từ bản sao lưu** thay thế các giá trị bạn đã lưu, đồng thời xóa các quyết định đã lưu, Luôn cho phép, việc duyệt bằng điện thoại và quyền truy cập tạm thời.
+Trên máy Mac hoặc PC Windows dùng để duyệt, hãy chọn cả hai tệp và xác nhận trên máy đó. Bản sao lưu ở nơi bạn chọn.
+**Khôi phục từ bản sao lưu** thay thế các giá trị đã lưu và xóa các quyết định đã lưu, Luôn cho phép, việc duyệt bằng thiết bị và quyền truy cập tạm thời.
 
 ## Khi máy tính của bạn không thể xác nhận đó là bạn {#when-your-computer-cannot-confirm-you}
 
@@ -264,7 +265,7 @@ Trên máy Mac hoặc PC Windows đã thiết lập để duyệt, bạn cũng c
 Nếu một cửa sổ Mac hoặc PC Windows đã liên kết đã được thiết lập để duyệt, **Gỡ bỏ** và **Dừng duyệt** lại dùng được trong phần cài đặt **Bí mật** của thuyền phó.
 Sau khi trả lời câu hỏi ở đó, hãy mở **Bí mật** trên máy tính được nêu tên và xác nhận bằng Touch ID, mật khẩu hoặc Windows Hello của chính máy đó.
 
-Để thiết lập một thiết bị duyệt, hãy dùng một máy Mac, PC Windows hoặc máy tính Linux điều khiển thuyền phó của bạn:
+Với thiết bị đầu tiên, hãy dùng máy tính điều khiển thuyền phó và có thể xác nhận danh tính của bạn. Để thêm thiết bị khác, hãy dùng máy Mac hoặc máy tính Windows điều khiển thuyền phó đã được thiết lập để duyệt. Nếu chưa có máy nào như vậy và máy tính của thuyền phó không thể xác nhận danh tính của bạn, bạn có thể xác nhận trên bất kỳ máy Mac hoặc máy tính Windows nào điều khiển thuyền phó.
 
 1. Trong Cài đặt → **Thiết bị** trên máy tính đó, bật **Duyệt việc dùng bí mật** trên hàng của điện thoại, máy Mac hoặc PC Windows sẽ duyệt.
 2. Khi thẻ xuất hiện, kiểm tra rằng mã trên thẻ khớp với mã mà thiết bị đó hiển thị.
@@ -297,8 +298,8 @@ Với một kho bí mật khác, Bí mật cho biết chỉ màn hình của ch�
 
 Nếu Infinitary không còn đọc được những gì nó đã giữ, Bí mật hiển thị **Cần khôi phục** và không cho phép lần dùng nào.
 **Tùy chọn khôi phục** mở **Sao lưu và khôi phục**, để khôi phục từ một bản sao lưu.
-**Bắt đầu lại** xóa các bí mật bạn đã lưu, các quyết định đã lưu, việc duyệt bằng điện thoại và quyền truy cập tạm thời, và không thể hoàn tác.
-Trên máy tính không thể xác nhận đó là bạn, **Khôi phục từ bản sao lưu** và **Bắt đầu lại** bị tắt, và thông báo cho biết cần thay đổi gì để máy tính đó xác nhận được bạn.
+**Bắt đầu lại** xóa các bí mật bạn đã lưu, các quyết định đã lưu, việc duyệt bằng thiết bị và quyền truy cập tạm thời, và không thể hoàn tác.
+Bạn có thể xác nhận **Khôi phục từ bản sao lưu** hoặc **Bắt đầu lại** trên máy Mac hoặc PC Windows dùng để duyệt nếu thuyền phó còn xác minh được quyền duyệt. Nếu không có bản ghi đó, bạn phải xác nhận trên máy tính của thuyền phó.
 
 ## Trang đã đăng nhập {#signed-in-sites}
 

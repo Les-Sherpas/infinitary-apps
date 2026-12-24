@@ -147886,6 +147886,114 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Already in Secrets, version ${version2}. Tick to replace it.`;
   }
+  function secretsConfirmBackup(input2) {
+    const home = input2.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `احفظ نسخة احتياطية مشفّرة من أسرار ${home} ومفتاحها المنفصل.`;
+      case "cs":
+        return `Uložit šifrovanou zálohu Tajných údajů z počítače ${home} a samostatný klíč.`;
+      case "de":
+        return `Eine verschlüsselte Sicherung der Geheimnisse von ${home} und den separaten Schlüssel speichern.`;
+      case "es":
+        return `Guardar una copia cifrada de Secretos de ${home} y su clave por separado.`;
+      case "fr":
+        return `Enregistrer une sauvegarde chiffrée des secrets de ${home} et sa clé séparée.`;
+      case "ja":
+        return `${home} のシークレットの暗号化バックアップと、別のファイルに鍵を保存します。`;
+      case "ko":
+        return `${home}의 암호화된 비밀 정보 백업과 별도의 키를 저장합니다.`;
+      case "pl":
+        return `Zapisz zaszyfrowaną kopię zapasową sekretów z komputera ${home} i oddzielny klucz.`;
+      case "pt-BR":
+        return `Salvar um backup criptografado dos Segredos de ${home} e a chave separada.`;
+      case "ru":
+        return `Сохранить зашифрованную резервную копию Секретов с компьютера ${home} и отдельный ключ.`;
+      case "vi":
+        return `Lưu bản sao lưu Bí mật đã mã hóa từ ${home} và khóa riêng của bản sao.`;
+      case "zh-Hans":
+        return `保存 ${home} 上机密的加密备份，并单独保存密钥。`;
+      case "zh-Hant":
+        return `儲存 ${home} 上機密的加密備份，並另外儲存金鑰。`;
+      case "en-XA":
+        return `[Šáṽé áñ éñçŕýþţéð ƀáçķûþ öƒ Šéçŕéţš ƒŕöɱ ${home} áñð îţš šéþáŕáţé ķéý. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Save an encrypted backup of Secrets from ‬${home}‮ and its separate key.‬`;
+    }
+    return `Save an encrypted backup of Secrets from ${home} and its separate key.`;
+  }
+  function secretsConfirmRestore(input2) {
+    const home = input2.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استبدل الأسرار على ${home} بهذه النسخة الاحتياطية وأعد ضبط جميع الأذونات والموافقات.`;
+      case "cs":
+        return `Nahradit Tajné údaje na počítači ${home} touto zálohou a zrušit všechna oprávnění a schválení.`;
+      case "de":
+        return `Die Geheimnisse auf ${home} aus dieser Sicherung ersetzen und alle Berechtigungen und Freigaben zurücksetzen.`;
+      case "es":
+        return `Reemplazar los Secretos de ${home} con esta copia y restablecer todos los permisos y aprobaciones.`;
+      case "fr":
+        return `Remplacer les secrets sur ${home} par cette sauvegarde et réinitialiser toutes les autorisations et approbations.`;
+      case "ja":
+        return `${home} のシークレットをこのバックアップの内容で置き換え、すべての権限と承認をリセットします。`;
+      case "ko":
+        return `${home}의 비밀 정보를 이 백업으로 교체하고 모든 권한과 승인을 초기화합니다.`;
+      case "pl":
+        return `Zastąp sekrety na komputerze ${home} danymi z tej kopii i wyzeruj wszystkie uprawnienia i zatwierdzenia.`;
+      case "pt-BR":
+        return `Substituir os Segredos em ${home} por este backup e redefinir todas as permissões e aprovações.`;
+      case "ru":
+        return `Заменить Секреты на компьютере ${home} данными из этой копии и сбросить все разрешения и одобрения.`;
+      case "vi":
+        return `Thay Bí mật trên ${home} bằng bản sao lưu này và đặt lại mọi quyền và phê duyệt.`;
+      case "zh-Hans":
+        return `用此备份替换 ${home} 上的机密，并重置所有权限和批准。`;
+      case "zh-Hant":
+        return `用此備份取代 ${home} 上的機密，並重設所有權限和核准。`;
+      case "en-XA":
+        return `[Ŕéþļáçé Šéçŕéţš öñ ${home} ƒŕöɱ ţĥîš ƀáçķûþ áñð ŕéšéţ áļļ þéŕɱîššîöñš áñð áþþŕöṽáļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Replace Secrets on ‬${home}‮ from this backup and reset all permissions and approvals.‬`;
+    }
+    return `Replace Secrets on ${home} from this backup and reset all permissions and approvals.`;
+  }
+  function secretsConfirmStartOver(input2) {
+    const home = input2.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `امسح الأسرار على ${home} وأعد ضبط جميع الأذونات والموافقات. لا يمكن التراجع عن ذلك.`;
+      case "cs":
+        return `Vymazat Tajné údaje na počítači ${home} a zrušit všechna oprávnění a schválení. Tuto akci nelze vrátit.`;
+      case "de":
+        return `Die Geheimnisse auf ${home} löschen und alle Berechtigungen und Freigaben zurücksetzen. Das lässt sich nicht rückgängig machen.`;
+      case "es":
+        return `Borrar los Secretos de ${home} y restablecer todos los permisos y aprobaciones. No se puede deshacer.`;
+      case "fr":
+        return `Effacer les secrets sur ${home} et réinitialiser toutes les autorisations et approbations. Cette action est irréversible.`;
+      case "ja":
+        return `${home} のシークレットを消去し、すべての権限と承認をリセットします。元に戻すことはできません。`;
+      case "ko":
+        return `${home}의 비밀 정보를 지우고 모든 권한과 승인을 초기화합니다. 되돌릴 수 없습니다.`;
+      case "pl":
+        return `Usuń sekrety na komputerze ${home} i wyzeruj wszystkie uprawnienia i zatwierdzenia. Tej operacji nie można cofnąć.`;
+      case "pt-BR":
+        return `Apagar os Segredos em ${home} e redefinir todas as permissões e aprovações. Não é possível desfazer esta ação.`;
+      case "ru":
+        return `Очистить Секреты на компьютере ${home} и сбросить все разрешения и одобрения. Это действие нельзя отменить.`;
+      case "vi":
+        return `Xóa Bí mật trên ${home} và đặt lại mọi quyền và phê duyệt. Không thể hoàn tác.`;
+      case "zh-Hans":
+        return `清空 ${home} 上的机密并重置所有权限和批准。此操作无法撤销。`;
+      case "zh-Hant":
+        return `清空 ${home} 上的機密並重設所有權限和核准。此操作無法復原。`;
+      case "en-XA":
+        return `[Çļéáŕ Šéçŕéţš öñ ${home} áñð ŕéšéţ áļļ þéŕɱîššîöñš áñð áþþŕöṽáļš. Ţĥîš çáññöţ ƀé ûñðöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Clear Secrets on ‬${home}‮ and reset all permissions and approvals. This cannot be undone.‬`;
+    }
+    return `Clear Secrets on ${home} and reset all permissions and approvals. This cannot be undone.`;
+  }
   function secretsDeny() {
     switch (currentLanguage()) {
       case "ar":
@@ -148102,6 +148210,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Let ${device} approve Secrets uses.`;
   }
+  function secretsEnrollOnComputer(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قارن الرمزين ثم أكّد على ${computer}.`;
+      case "cs":
+        return `Po porovnání kódů potvrďte na počítači ${computer}.`;
+      case "de":
+        return `Vergleiche die Codes und bestätige dann auf ${computer}.`;
+      case "es":
+        return `Compara los códigos y confirma en ${computer}.`;
+      case "fr":
+        return `Comparez les codes, puis confirmez sur ${computer}.`;
+      case "ja":
+        return `コードを照合してから、${computer} で確認してください。`;
+      case "ko":
+        return `코드를 비교한 다음 ${computer}에서 확인하세요.`;
+      case "pl":
+        return `Porównaj kody i potwierdź na komputerze ${computer}.`;
+      case "pt-BR":
+        return `Compare os códigos e confirme em ${computer}.`;
+      case "ru":
+        return `Сравните коды и подтвердите на компьютере ${computer}.`;
+      case "vi":
+        return `So sánh các mã rồi xác nhận trên ${computer}.`;
+      case "zh-Hans":
+        return `核对代码后，在 ${computer} 上确认。`;
+      case "zh-Hant":
+        return `核對代碼後，在 ${computer} 上確認。`;
+      case "en-XA":
+        return `[Çöñƒîŕɱ öñ ${computer} áƒţéŕ çöɱþáŕîñĝ ţĥé çöðéš. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Confirm on ‬${computer}‮ after comparing the codes.‬`;
+    }
+    return `Confirm on ${computer} after comparing the codes.`;
+  }
+  function secretsEnrollUse(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل سماح من ${device} يتطلب Windows Hello أو Face ID أو Touch ID أو رمز دخول أو كلمة مرور لهذا الاستخدام وحده. لا ترسل الموافقة على الاستخدام السر إلى الجهاز. وتظل قراراتك المحفوظة سارية.`;
+      case "cs":
+        return `Každé povolení ze zařízení ${device} vyžaduje pro dané použití Windows Hello, Face ID, Touch ID, kód nebo heslo. Samotné schválení tajný údaj do zařízení neodešle. Uložená rozhodnutí platí dál.`;
+      case "de":
+        return `Jede Freigabe auf ${device} erfordert Windows Hello, Face ID, Touch ID, einen Code oder ein Passwort für diese eine Nutzung. Die Freigabe selbst sendet das Geheimnis nicht an das Gerät. Gespeicherte Entscheidungen gelten weiter.`;
+      case "es":
+        return `Cada permiso en ${device} requiere Windows Hello, Face ID, Touch ID, un código o una contraseña para ese uso. Aprobar un uso no envía el secreto al dispositivo. Tus decisiones guardadas siguen vigentes.`;
+      case "fr":
+        return `Chaque autorisation sur ${device} nécessite Windows Hello, Face ID, Touch ID, un code ou un mot de passe pour cette seule utilisation. L’approbation n’envoie pas le secret à l’appareil. Vos décisions enregistrées s’appliquent toujours.`;
+      case "ja":
+        return `${device} で許可するたびに、その使用に限って Windows Hello、Face ID、Touch ID、パスコードまたはパスワードで確認します。使用を承認してもシークレットはデバイスに送られません。保存した判断は引き続き適用されます。`;
+      case "ko":
+        return `${device}에서 허용할 때마다 해당 사용 한 번에 대해 Windows Hello, Face ID, Touch ID, 암호 코드 또는 암호로 확인해야 해요. 사용을 승인해도 비밀 정보가 기기에 전송되지는 않아요. 저장한 결정은 계속 적용돼요.`;
+      case "pl":
+        return `Każde zezwolenie na urządzeniu ${device} wymaga Windows Hello, Face ID, Touch ID, kodu lub hasła dla tego jednego użycia. Samo zatwierdzenie nie wysyła sekretu na urządzenie. Zapisane decyzje nadal obowiązują.`;
+      case "pt-BR":
+        return `Cada permissão em ${device} exige Windows Hello, Face ID, Touch ID, código ou senha para aquele uso. Aprovar um uso não envia o segredo ao dispositivo. Suas decisões salvas continuam valendo.`;
+      case "ru":
+        return `Каждое разрешение на устройстве ${device} требует Windows Hello, Face ID, Touch ID, кода или пароля для одного использования. Само одобрение не передаёт секрет на устройство. Сохранённые решения остаются в силе.`;
+      case "vi":
+        return `Mỗi lần cho phép trên ${device} đều cần Windows Hello, Face ID, Touch ID, mật mã hoặc mật khẩu cho riêng lần dùng đó. Việc duyệt không gửi bí mật đến thiết bị. Các quyết định đã lưu vẫn có hiệu lực.`;
+      case "zh-Hans":
+        return `每次在 ${device} 上允许使用时，都需要通过 Windows Hello、面容 ID、触控 ID、设备密码或登录密码确认这一次使用。批准使用本身不会把机密发送到该设备。已保存的决定仍然有效。`;
+      case "zh-Hant":
+        return `每次在 ${device} 上允許使用時，都需要透過 Windows Hello、Face ID、Touch ID、裝置密碼或登入密碼確認這一次使用。核准使用本身不會把機密傳送到該裝置。已儲存的決定仍然有效。`;
+      case "en-XA":
+        return `[Éáçĥ Åļļöŵ ƒŕöɱ ${device} ñééðš Ŵîñðöŵš Ĥéļļö, Ƒáçé ÎÐ, Ţöûçĥ ÎÐ, á þáššçöðé öŕ á þáššŵöŕð ƒöŕ ţĥáţ öñé ûšé. Åþþŕöṽîñĝ á ûšé ðöéš ñöţ šéñð îţ ţĥé šéçŕéţ. Ýöûŕ šáṽéð ðéçîšîöñš šţîļļ áþþļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each Allow from ‬${device}‮ needs Windows Hello, Face ID, Touch ID, a passcode or a password for that one use. Approving a use does not send it the secret. Your saved decisions still apply.‬`;
+    }
+    return `Each Allow from ${device} needs Windows Hello, Face ID, Touch ID, a passcode or a password for that one use. Approving a use does not send it the secret. Your saved decisions still apply.`;
+  }
   function secretsHistoryExportTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -148241,6 +148421,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Save the separate recovery key‬`;
     }
     return `Save the separate recovery key`;
+  }
+  function secretsLocalBackup() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ نسخة احتياطية مشفّرة من الأسرار ومفتاح استعادة منفصل.`;
+      case "cs":
+        return `Uložit šifrovanou zálohu Tajných údajů a samostatný klíč pro obnovení.`;
+      case "de":
+        return `Eine verschlüsselte Sicherung der Geheimnisse und den separaten Wiederherstellungsschlüssel speichern.`;
+      case "es":
+        return `Guardar una copia cifrada de Secretos y su clave de recuperación por separado.`;
+      case "fr":
+        return `Enregistrer une sauvegarde chiffrée de Secrets et sa clé de récupération séparée.`;
+      case "ja":
+        return `シークレットの暗号化バックアップと復元用の鍵を別々に保存します。`;
+      case "ko":
+        return `암호화한 비밀 정보 백업과 별도의 복구 키를 저장합니다.`;
+      case "pl":
+        return `Zapisz zaszyfrowaną kopię zapasową sekretów i osobny klucz odzyskiwania.`;
+      case "pt-BR":
+        return `Salvar um backup criptografado de Segredos e a chave de recuperação separada.`;
+      case "ru":
+        return `Сохранить зашифрованную резервную копию секретов и отдельный ключ восстановления.`;
+      case "vi":
+        return `Lưu bản sao lưu Bí mật đã mã hóa và khóa khôi phục riêng.`;
+      case "zh-Hans":
+        return `保存机密的加密备份和单独的恢复密钥。`;
+      case "zh-Hant":
+        return `儲存機密的加密備份和單獨的復原金鑰。`;
+      case "en-XA":
+        return `[Šáṽé áñ éñçŕýþţéð Šéçŕéţš ŕéçöṽéŕý áŕçĥîṽé áñð îţš šéþáŕáţé ŕéçöṽéŕý ķéý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Save an encrypted Secrets recovery archive and its separate recovery key.‬`;
+    }
+    return `Save an encrypted Secrets recovery archive and its separate recovery key.`;
+  }
+  function secretsLocalReset() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البدء من جديد بقائمة أسرار فارغة وإعادة تعيين كل الأذونات المحفوظة والأجهزة الموافِقة. ستظل القيم التي لا يمكن قراءتها غير مقروءة إلى الأبد.`;
+      case "cs":
+        return `Začít s prázdným seznamem Tajných údajů a zrušit všechna uložená oprávnění a nastavení schvalujících zařízení. Nečitelné hodnoty už nepůjde obnovit.`;
+      case "de":
+        return `Mit leeren Geheimnissen neu beginnen und alle gespeicherten Berechtigungen und Gerätefreigaben zurücksetzen. Unlesbare Werte bleiben für immer unlesbar.`;
+      case "es":
+        return `Empezar de nuevo con Secretos sin valores y restablecer todos los permisos guardados y los dispositivos que aprueban. Los valores ilegibles quedarán inaccesibles para siempre.`;
+      case "fr":
+        return `Recommencer avec une liste de secrets vide et réinitialiser toutes les autorisations enregistrées et les appareils d’approbation. Les valeurs illisibles le resteront définitivement.`;
+      case "ja":
+        return `シークレットを空にして最初からやり直し、保存したすべての権限と承認デバイスの設定をリセットします。読み取れない値は永久に読み取れなくなります。`;
+      case "ko":
+        return `비밀 정보를 비우고 처음부터 다시 시작하며 저장한 모든 권한과 승인 기기 설정을 초기화합니다. 읽을 수 없는 값은 영구히 읽지 못하게 됩니다.`;
+      case "pl":
+        return `Zacznij od pustej listy sekretów i wyzeruj wszystkie zapisane uprawnienia oraz ustawienia urządzeń zatwierdzających. Nieczytelnych wartości nie da się już odzyskać.`;
+      case "pt-BR":
+        return `Começar do zero sem valores e redefinir todas as permissões salvas e os dispositivos que aprovam. Os valores ilegíveis ficarão inacessíveis para sempre.`;
+      case "ru":
+        return `Начать заново с пустым списком секретов и сбросить все сохранённые разрешения и настройки одобряющих устройств. Нечитаемые значения навсегда останутся недоступными.`;
+      case "vi":
+        return `Bắt đầu lại với danh sách bí mật trống và đặt lại mọi quyền đã lưu cùng các thiết bị duyệt. Các giá trị không đọc được sẽ vĩnh viễn không thể đọc được.`;
+      case "zh-Hans":
+        return `清空机密并重新开始，重置所有已保存的权限和批准设备设置。无法读取的值将永远无法读取。`;
+      case "zh-Hant":
+        return `清空機密並重新開始，重設所有已儲存的權限和核准裝置設定。無法讀取的值將永遠無法讀取。`;
+      case "en-XA":
+        return `[Šţáŕţ Šéçŕéţš öṽéŕ ŵîţĥ ñö šţöŕéð ṽáļûéš, ļéáṽé ţĥé ṽáļûéš îţ çáñ ñö ļöñĝéŕ ŕéáð ûñŕéáðáƀļé ƒöŕ ĝööð áñð ŕéšéţ áļļ šáṽéð þéŕɱîššîöñš áñð áþþŕöṽáļ ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start Secrets over with no stored values, leave the values it can no longer read unreadable for good and reset all saved permissions and approval devices.‬`;
+    }
+    return `Start Secrets over with no stored values, leave the values it can no longer read unreadable for good and reset all saved permissions and approval devices.`;
+  }
+  function secretsLocalRestore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استعادة نسخة الأسرار المحددة واستبدال القيم على هذا الحاسوب وإعادة تعيين كل الأذونات المحفوظة والأجهزة الموافِقة.`;
+      case "cs":
+        return `Obnovit vybranou zálohu Tajných údajů, nahradit hodnoty na tomto počítači a zrušit všechna uložená oprávnění a nastavení schvalujících zařízení.`;
+      case "de":
+        return `Die gewählte Sicherung der Geheimnisse wiederherstellen, die Werte auf diesem Computer ersetzen und alle gespeicherten Berechtigungen und Gerätefreigaben zurücksetzen.`;
+      case "es":
+        return `Restaurar la copia de Secretos elegida, reemplazar los valores de esta computadora y restablecer todos los permisos guardados y los dispositivos que aprueban.`;
+      case "fr":
+        return `Restaurer la sauvegarde de Secrets choisie, remplacer les valeurs sur cet ordinateur et réinitialiser toutes les autorisations enregistrées et les appareils d’approbation.`;
+      case "ja":
+        return `選択したバックアップからシークレットを復元し、このコンピューターの値を置き換え、保存したすべての権限と承認デバイスの設定をリセットします。`;
+      case "ko":
+        return `선택한 비밀 정보 백업을 복원해 이 컴퓨터의 값을 교체하고 저장한 모든 권한과 승인 기기 설정을 초기화합니다.`;
+      case "pl":
+        return `Przywróć wybraną kopię zapasową sekretów, zastąp wartości na tym komputerze i wyzeruj wszystkie zapisane uprawnienia oraz ustawienia urządzeń zatwierdzających.`;
+      case "pt-BR":
+        return `Restaurar o backup de Segredos escolhido, substituir os valores neste computador e redefinir todas as permissões salvas e os dispositivos que aprovam.`;
+      case "ru":
+        return `Восстановить выбранную копию секретов, заменить значения на этом компьютере и сбросить все сохранённые разрешения и настройки одобряющих устройств.`;
+      case "vi":
+        return `Khôi phục bản sao lưu Bí mật đã chọn, thay thế các giá trị trên máy tính này và đặt lại mọi quyền đã lưu cùng các thiết bị duyệt.`;
+      case "zh-Hans":
+        return `从所选备份恢复机密，替换这台电脑上的值，并重置所有已保存的权限和批准设备设置。`;
+      case "zh-Hant":
+        return `從選取的備份還原機密，取代這台電腦上的值，並重設所有已儲存的權限和核准裝置設定。`;
+      case "en-XA":
+        return `[Ŕéšţöŕé ţĥé šéļéçţéð Šéçŕéţš áŕçĥîṽé, ŕéþļáçé ţĥîš çöɱþûţéŕ'š šţöŕéð ṽáļûéš áñð ŕéšéţ áļļ šáṽéð þéŕɱîššîöñš áñð áþþŕöṽáļ ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Restore the selected Secrets archive, replace this computer's stored values and reset all saved permissions and approval devices.‬`;
+    }
+    return `Restore the selected Secrets archive, replace this computer's stored values and reset all saved permissions and approval devices.`;
+  }
+  function secretsLocalStandby() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام الأسرار المحفوظة مع نسخة نائب القبطان واستبدال القيم على هذا الحاسوب وإعادة تعيين كل الأذونات المحفوظة والأجهزة الموافِقة.`;
+      case "cs":
+        return `Použít Tajné údaje z kopie prvního důstojníka, nahradit hodnoty na tomto počítači a zrušit všechna uložená oprávnění a nastavení schvalujících zařízení.`;
+      case "de":
+        return `Die Geheimnisse aus der Kopie deines ersten Offiziers verwenden, die Werte auf diesem Computer ersetzen und alle gespeicherten Berechtigungen und Gerätefreigaben zurücksetzen.`;
+      case "es":
+        return `Usar los secretos de la copia de tu primer oficial, reemplazar los valores de esta computadora y restablecer todos los permisos guardados y los dispositivos que aprueban.`;
+      case "fr":
+        return `Utiliser les secrets de la copie de votre second, remplacer les valeurs sur cet ordinateur et réinitialiser toutes les autorisations enregistrées et les appareils d’approbation.`;
+      case "ja":
+        return `一等航海士のコピーにあるシークレットを使い、このコンピューターの値を置き換え、保存したすべての権限と承認デバイスの設定をリセットします。`;
+      case "ko":
+        return `일등항해사의 복사본에 저장한 비밀 정보로 이 컴퓨터의 값을 교체하고 저장한 모든 권한과 승인 기기 설정을 초기화합니다.`;
+      case "pl":
+        return `Użyj sekretów z kopii pierwszego oficera, zastąp wartości na tym komputerze i wyzeruj wszystkie zapisane uprawnienia oraz ustawienia urządzeń zatwierdzających.`;
+      case "pt-BR":
+        return `Usar os segredos da cópia do seu imediato, substituir os valores neste computador e redefinir todas as permissões salvas e os dispositivos que aprovam.`;
+      case "ru":
+        return `Взять секреты из копии старпома, заменить значения на этом компьютере и сбросить все сохранённые разрешения и настройки одобряющих устройств.`;
+      case "vi":
+        return `Dùng bí mật trong bản sao của thuyền phó, thay thế các giá trị trên máy tính này và đặt lại mọi quyền đã lưu cùng các thiết bị duyệt.`;
+      case "zh-Hans":
+        return `使用大副副本中的机密替换这台电脑上的值，并重置所有已保存的权限和批准设备设置。`;
+      case "zh-Hant":
+        return `使用大副副本中的機密取代這台電腦上的值，並重設所有已儲存的權限和核准裝置設定。`;
+      case "en-XA":
+        return `[Ûšé ţĥé Šéçŕéţš ķéþţ ŵîţĥ ýöûŕ ƒîŕšţ ɱáţé'š çöþý, ŕéþļáçé ţĥîš çöɱþûţéŕ'š šţöŕéð ṽáļûéš áñð ŕéšéţ áļļ šáṽéð þéŕɱîššîöñš áñð áþþŕöṽáļ ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use the Secrets kept with your first mate's copy, replace this computer's stored values and reset all saved permissions and approval devices.‬`;
+    }
+    return `Use the Secrets kept with your first mate's copy, replace this computer's stored values and reset all saved permissions and approval devices.`;
   }
   function secretsMacConfirmAlways(input2) {
     const count = input2.count;
@@ -148868,6 +149188,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your Secrets wait for this computer's keychain`;
   }
+  function secretsNeedApprover() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدم جهاز Mac أو حاسوب Windows أعددته للموافقة على استخدام الأسرار.`;
+      case "cs":
+        return `Použijte Mac nebo počítač s Windows nastavený ke schvalování použití Tajných údajů.`;
+      case "de":
+        return `Verwende einen Mac oder Windows-PC, der die Nutzung von Geheimnissen freigeben kann.`;
+      case "es":
+        return `Usa un Mac o un PC con Windows configurado para aprobar usos de Secretos.`;
+      case "fr":
+        return `Utilisez un Mac ou un PC Windows configuré pour approuver les utilisations de Secrets.`;
+      case "ja":
+        return `シークレットの使用を承認できるように設定した Mac または Windows PC を使ってください。`;
+      case "ko":
+        return `비밀 정보 사용을 승인하도록 설정된 Mac 또는 Windows PC를 사용하세요.`;
+      case "pl":
+        return `Użyj Maca lub komputera z Windows skonfigurowanego do zatwierdzania użycia sekretów.`;
+      case "pt-BR":
+        return `Use um Mac ou PC com Windows configurado para aprovar usos de Segredos.`;
+      case "ru":
+        return `Используйте Mac или ПК с Windows, настроенный для одобрения использования Секретов.`;
+      case "vi":
+        return `Dùng máy Mac hoặc PC Windows đã thiết lập để duyệt các lần dùng Bí mật.`;
+      case "zh-Hans":
+        return `请使用已设置为可批准使用机密的 Mac 或 Windows 电脑。`;
+      case "zh-Hant":
+        return `請使用已設定為可核准使用機密的 Mac 或 Windows 電腦。`;
+      case "en-XA":
+        return `[Ûšé á Ṁáç öŕ Ŵîñðöŵš ÞÇ šéţ ûþ ţö áþþŕöṽé Šéçŕéţš ûšéš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use a Mac or Windows PC set up to approve Secrets uses.‬`;
+    }
+    return `Use a Mac or Windows PC set up to approve Secrets uses.`;
+  }
   function secretsPcCode(input2) {
     const code = input2.code;
     switch (currentLanguage()) {
@@ -148979,37 +149334,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input2.home;
     switch (currentLanguage()) {
       case "ar":
-        return `لا يوافق هذا الحاسوب على استخدام الأسرار. لإعداده، شغّل يوافق على استخدام الأسرار في صفّه ضمن الإعدادات، الأجهزة، ثم أكّد ذلك على ${home}.`;
+        return `لا يوافق هذا الحاسوب على استخدام الأسرار على ${home}. شغّل «يوافق على استخدام الأسرار» في صفّه ضمن الإعدادات ← الأجهزة، ثم أكّد على الحاسوب المذكور في البطاقة.`;
       case "cs":
-        return `Tento počítač neschvaluje použití Tajných údajů. Chcete-li to nastavit, zapněte u jeho řádku v Nastavení v části Zařízení volbu „Schvaluje použití tajných údajů“ a pak to potvrďte na počítači ${home}.`;
+        return `Tento počítač neschvaluje použití Tajných údajů na počítači ${home}. V Nastavení → Zařízení zapněte v jeho řádku volbu „Schvaluje použití tajných údajů“ a potvrďte na počítači uvedeném na kartě.`;
       case "de":
-        return `Dieser PC gibt keine Geheimnisse frei. Schalte dazu in seiner Zeile unter Einstellungen, Geräte die Option Gibt Geheimnisse frei ein und bestätige es dann auf ${home}.`;
+        return `Dieser Computer gibt keine Geheimnisse auf ${home} frei. Schalte in seiner Zeile unter Einstellungen → Geräte die Option Gibt Geheimnisse frei ein und bestätige auf dem Computer, den die Karte nennt.`;
       case "es":
-        return `Este PC no aprueba usos de secretos. Para configurarlo, activa Aprueba usos de secretos en su fila en Ajustes, Dispositivos, y luego confírmalo en ${home}.`;
+        return `Esta computadora no aprueba usos de secretos en ${home}. Activa Aprueba usos de secretos en su fila en Ajustes → Dispositivos y confirma en la computadora que indica la tarjeta.`;
       case "fr":
-        return `Ce PC n’approuve pas l’utilisation des secrets. Pour le configurer, activez Approuve l’utilisation des secrets sur sa ligne dans Réglages, Appareils, puis confirmez sur ${home}.`;
+        return `Cet ordinateur n’approuve pas l’utilisation des secrets sur ${home}. Activez Approuve l’utilisation des secrets sur sa ligne dans Réglages → Appareils, puis confirmez sur l’ordinateur indiqué sur la carte.`;
       case "ja":
-        return `この PC はシークレットの使用を承認しません。設定するには、設定、デバイスでこの PC の行にある「シークレットの使用を承認」をオンにし、${home}で確認してください。`;
+        return `このコンピューターは ${home} のシークレットの使用を承認しません。「設定」→「デバイス」でこのコンピューターの行の「シークレットの使用を承認」をオンにして、カードに表示されたコンピューターで確認してください。`;
       case "ko":
-        return `이 PC는 비밀 정보 사용을 승인하지 않아요. 설정하려면 설정, 기기에서 이 PC 행의 비밀 정보 사용 승인을 켠 다음 ${home}에서 확인하세요.`;
+        return `이 컴퓨터는 ${home}의 비밀 정보 사용을 승인하지 않아요. 설정 → 기기에서 이 컴퓨터 행의 비밀 정보 사용 승인을 켠 다음 카드에 표시된 컴퓨터에서 확인하세요.`;
       case "pl":
-        return `Ten komputer nie zatwierdza użyć sekretów. Aby to ustawić, włącz „Zatwierdza użycia sekretów” w jego wierszu w sekcji Ustawienia → Urządzenia, a potem potwierdź to na komputerze ${home}.`;
+        return `Ten komputer nie zatwierdza użyć sekretów na komputerze ${home}. Włącz „Zatwierdza użycia sekretów” w jego wierszu w sekcji Ustawienia → Urządzenia i potwierdź na komputerze wskazanym na karcie.`;
       case "pt-BR":
-        return `Este PC não aprova usos de segredos. Para configurar, ative Aprova usos de segredos na linha dele em Ajustes, Dispositivos, e depois confirme em ${home}.`;
+        return `Este computador não aprova usos de segredos em ${home}. Ative Aprova usos de segredos na linha dele em Ajustes → Dispositivos e confirme no computador indicado no cartão.`;
       case "ru":
-        return `Этот ПК не одобряет использование секретов. Чтобы настроить это, включите «Одобряет использование секретов» в его строке в разделе Настройки → Устройства, а затем подтвердите на ${home}.`;
+        return `Этот компьютер не одобряет использование секретов на компьютере ${home}. Включите «Одобряет использование секретов» в его строке в разделе Настройки → Устройства и подтвердите действие на компьютере, указанном на карточке.`;
       case "vi":
-        return `Máy tính này không duyệt việc dùng bí mật. Để thiết lập, hãy bật Duyệt việc dùng bí mật ở hàng của nó trong Cài đặt, Thiết bị, rồi xác nhận trên ${home}.`;
+        return `Máy tính này không duyệt việc dùng bí mật trên ${home}. Bật Duyệt việc dùng bí mật ở hàng của nó trong Cài đặt → Thiết bị, rồi xác nhận trên máy tính có tên trong thẻ.`;
       case "zh-Hans":
-        return `这台电脑不批准机密使用。要设置，请在设置、设备中这台电脑的那一行打开“批准机密使用”，然后在 ${home} 上确认。`;
+        return `这台电脑尚不能批准使用 ${home} 上的机密。请在“设置”→“设备”中这台电脑所在行开启“批准机密使用”，然后在卡片指明的电脑上确认。`;
       case "zh-Hant":
-        return `這台電腦不核准使用機密。要設定，請在設定、裝置中這台電腦的那一列開啟「核准使用機密」，然後在 ${home} 上確認。`;
+        return `這台電腦還不能核准使用 ${home} 上的機密。請在「設定」→「裝置」中這台電腦所在列開啟「核准使用機密」，然後在卡片指明的電腦上確認。`;
       case "en-XA":
-        return `[Ţĥîš ÞÇ ðöéš ñöţ áþþŕöṽé Šéçŕéţš ûšéš. Ţö šéţ îţ ûþ, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ îţš ŕöŵ îñ Šéţţîñĝš, Ðéṽîçéš, ţĥéñ çöñƒîŕɱ îţ öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ðöéš ñöţ áþþŕöṽé Šéçŕéţš ûšéš öñ ${home}. Ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ îţš ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš, ţĥéñ çöñƒîŕɱ öñ ţĥé çöɱþûţéŕ ţĥé çáŕð ñáɱéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This PC does not approve Secrets uses. To set it up, turn on Approves secret uses on its row in Settings, Devices, then confirm it on ‬${home}‮.‬`;
+        return `‮This computer does not approve Secrets uses on ‬${home}‮. Turn on Approves secret uses on its row in Settings → Devices, then confirm on the computer the card names.‬`;
     }
-    return `This PC does not approve Secrets uses. To set it up, turn on Approves secret uses on its row in Settings, Devices, then confirm it on ${home}.`;
+    return `This computer does not approve Secrets uses on ${home}. Turn on Approves secret uses on its row in Settings → Devices, then confirm on the computer the card names.`;
   }
   function secretsPcSaveOnHome(input2) {
     const home = input2.home;
@@ -150281,6 +150636,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Give secrets to ${count} programs?`;
     }
   }
+  function secretsStartOverNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البدء من جديد يمسح أسرارك المخزّنة والقرارات المحفوظة وموافقات الأجهزة والوصول المؤقت. لا يمكنك التراجع عن ذلك.`;
+      case "cs":
+        return `Začít znovu vymaže uložené tajné údaje, rozhodnutí, schválení ze zařízení a dočasný přístup. Tuto akci nelze vrátit.`;
+      case "de":
+        return `Neu beginnen löscht deine gespeicherten Geheimnisse, gespeicherte Entscheidungen, Gerätefreigaben und befristeten Zugriff. Das lässt sich nicht rückgängig machen.`;
+      case "es":
+        return `Empezar de nuevo borra tus secretos guardados, las decisiones guardadas, las aprobaciones de dispositivos y el acceso temporal. No puedes deshacerlo.`;
+      case "fr":
+        return `Tout recommencer efface vos secrets stockés, vos décisions enregistrées, les approbations des appareils et les accès temporaires. Cette action est irréversible.`;
+      case "ja":
+        return `最初からやり直すと、保管したシークレット、保存済みの判断、デバイスでの承認、一時的なアクセスが消去されます。元に戻すことはできません。`;
+      case "ko":
+        return `처음부터 다시 시작하면 저장한 비밀 정보와 결정, 기기 승인, 임시 접근이 지워져요. 되돌릴 수 없어요.`;
+      case "pl":
+        return `Zacznij od nowa usuwa zapisane sekrety i decyzje, zatwierdzenia z urządzeń oraz dostęp tymczasowy. Nie można tego cofnąć.`;
+      case "pt-BR":
+        return `Começar do zero apaga os segredos guardados, as decisões salvas, as aprovações de dispositivos e os acessos temporários. Essa ação não pode ser desfeita.`;
+      case "ru":
+        return `Если начать заново, сохранённые секреты, решения, одобрения с устройств и временный доступ будут удалены. Это действие нельзя отменить.`;
+      case "vi":
+        return `Bắt đầu lại xóa các bí mật và quyết định đã lưu, lượt duyệt trên thiết bị và quyền truy cập tạm thời. Bạn không thể hoàn tác.`;
+      case "zh-Hans":
+        return `重新开始会清除已存储的机密、已保存的决定、设备批准和临时访问权限。此操作无法撤销。`;
+      case "zh-Hant":
+        return `重新開始會清除儲存的機密、已儲存的決定、裝置核准和暫時存取權。這項操作無法復原。`;
+      case "en-XA":
+        return `[Šţáŕţ öṽéŕ çļéáŕš ýöûŕ šţöŕéð šéçŕéţš, šáṽéð ðéçîšîöñš, ðéṽîçé áþþŕöṽáļš áñð ţéɱþöŕáŕý áççéšš. Ýöû çáññöţ ûñðö îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start over clears your stored secrets, saved decisions, device approvals and temporary access. You cannot undo it.‬`;
+    }
+    return `Start over clears your stored secrets, saved decisions, device approvals and temporary access. You cannot undo it.`;
+  }
   function secretsWindowAdded(input2) {
     const computer = input2.computer;
     const secret = input2.secret;
@@ -150354,6 +150744,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${computer}‮ confirmed that ‬${device}‮ approves Secrets uses.‬`;
     }
     return `${computer} confirmed that ${device} approves Secrets uses.`;
+  }
+  function secretsWindowBackup(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ ${computer} نسخة احتياطية مشفّرة من الأسرار ومفتاحها.`;
+      case "cs":
+        return `Počítač ${computer} uložil šifrovanou zálohu Tajných údajů a klíč.`;
+      case "de":
+        return `${computer} hat eine verschlüsselte Sicherung der Geheimnisse und ihren Schlüssel gespeichert.`;
+      case "es":
+        return `${computer} guardó una copia cifrada de Secretos y su clave.`;
+      case "fr":
+        return `${computer} a enregistré une sauvegarde chiffrée des secrets et sa clé.`;
+      case "ja":
+        return `${computer} がシークレットの暗号化バックアップと鍵を保存しました。`;
+      case "ko":
+        return `${computer}에서 암호화된 비밀 정보 백업과 키를 저장했습니다.`;
+      case "pl":
+        return `Komputer ${computer} zapisał zaszyfrowaną kopię zapasową sekretów i klucz.`;
+      case "pt-BR":
+        return `${computer} salvou um backup criptografado de Segredos e a chave.`;
+      case "ru":
+        return `Компьютер ${computer} сохранил зашифрованную резервную копию Секретов и ключ.`;
+      case "vi":
+        return `${computer} đã lưu bản sao lưu Bí mật đã mã hóa và khóa.`;
+      case "zh-Hans":
+        return `${computer} 已保存机密的加密备份和密钥。`;
+      case "zh-Hant":
+        return `${computer} 已儲存機密的加密備份和金鑰。`;
+      case "en-XA":
+        return `[${computer} šáṽéð áñ éñçŕýþţéð Šéçŕéţš ƀáçķûþ áñð îţš ķéý. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ saved an encrypted Secrets backup and its key.‬`;
+    }
+    return `${computer} saved an encrypted Secrets backup and its key.`;
   }
   function secretsWindowCancelled(input2) {
     const computer = input2.computer;
@@ -150613,6 +151039,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${computer}‮ replaced ‬${secret}‮ in Secrets.‬`;
     }
     return `${computer} replaced ${secret} in Secrets.`;
+  }
+  function secretsWindowRestore(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أكّد ${computer} استعادة الأسرار من نسخة احتياطية.`;
+      case "cs":
+        return `Počítač ${computer} potvrdil obnovení Tajných údajů ze zálohy.`;
+      case "de":
+        return `${computer} hat die Wiederherstellung der Geheimnisse aus einer Sicherung bestätigt.`;
+      case "es":
+        return `${computer} confirmó la restauración de Secretos desde una copia de seguridad.`;
+      case "fr":
+        return `${computer} a confirmé la restauration des secrets à partir d’une sauvegarde.`;
+      case "ja":
+        return `${computer} でバックアップからのシークレットの復元を確認しました。`;
+      case "ko":
+        return `${computer}에서 백업으로 비밀 정보 복원을 확인했습니다.`;
+      case "pl":
+        return `Komputer ${computer} potwierdził przywrócenie sekretów z kopii zapasowej.`;
+      case "pt-BR":
+        return `${computer} confirmou a restauração de Segredos a partir de um backup.`;
+      case "ru":
+        return `Компьютер ${computer} подтвердил восстановление Секретов из резервной копии.`;
+      case "vi":
+        return `${computer} đã xác nhận khôi phục Bí mật từ bản sao lưu.`;
+      case "zh-Hans":
+        return `${computer} 已确认从备份恢复机密。`;
+      case "zh-Hant":
+        return `${computer} 已確認從備份還原機密。`;
+      case "en-XA":
+        return `[${computer} çöñƒîŕɱéð ŕéšţöŕîñĝ Šéçŕéţš ƒŕöɱ á ƀáçķûþ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ confirmed restoring Secrets from a backup.‬`;
+    }
+    return `${computer} confirmed restoring Secrets from a backup.`;
+  }
+  function secretsWindowStartOver(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أكّد ${computer} البدء من جديد بقائمة أسرار فارغة.`;
+      case "cs":
+        return `Počítač ${computer} potvrdil nový začátek s prázdným seznamem Tajných údajů.`;
+      case "de":
+        return `${computer} hat den Neustart mit einer leeren Liste von Geheimnissen bestätigt.`;
+      case "es":
+        return `${computer} confirmó empezar de nuevo con la lista de Secretos vacía.`;
+      case "fr":
+        return `${computer} a confirmé le nouveau départ avec une liste de secrets vide.`;
+      case "ja":
+        return `${computer} でシークレットを空の状態からやり直すことを確認しました。`;
+      case "ko":
+        return `${computer}에서 빈 비밀 정보 목록으로 다시 시작하기를 확인했습니다.`;
+      case "pl":
+        return `Komputer ${computer} potwierdził rozpoczęcie od nowa z pustą listą sekretów.`;
+      case "pt-BR":
+        return `${computer} confirmou o recomeço com a lista de Segredos vazia.`;
+      case "ru":
+        return `Компьютер ${computer} подтвердил начало работы с пустым списком Секретов.`;
+      case "vi":
+        return `${computer} đã xác nhận bắt đầu lại với danh sách Bí mật trống.`;
+      case "zh-Hans":
+        return `${computer} 已确认清空机密并重新开始。`;
+      case "zh-Hant":
+        return `${computer} 已確認清空機密並重新開始。`;
+      case "en-XA":
+        return `[${computer} çöñƒîŕɱéð šţáŕţîñĝ öṽéŕ ŵîţĥ éɱþţý Šéçŕéţš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ confirmed starting over with empty Secrets.‬`;
+    }
+    return `${computer} confirmed starting over with empty Secrets.`;
   }
   function sentFilePasted() {
     switch (currentLanguage()) {
@@ -231989,37 +232487,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSecretsCrewOffApprover() {
     switch (currentLanguage()) {
       case "ar":
-        return `أو أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار: على حاسوب يتحكم في نائب القبطان، شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.`;
+        return `أو أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار. أكّد إعداد الجهاز الأول على أي حاسوب يتحكم في نائب القبطان. لإضافة جهاز آخر، استخدم جهاز Mac أو حاسوب Windows يتحكم فيه. شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.`;
       case "cs":
-        return `Nebo nastavte telefon, Mac nebo počítač s Windows ke schvalování použití tajných údajů: na počítači, který ovládá vašeho prvního důstojníka, zapněte „Schvaluje použití tajných údajů“ v řádku daného zařízení v Nastavení → Zařízení.`;
+        return `Nebo nastavte telefon, Mac nebo počítač s Windows ke schvalování použití tajných údajů. První zařízení potvrďte na libovolném počítači, který ovládá vašeho prvního důstojníka. Pro další použijte Mac nebo počítač s Windows, který ho ovládá. Zapněte „Schvaluje použití tajných údajů“ v řádku daného zařízení v Nastavení → Zařízení.`;
       case "de":
-        return `Oder richte ein Telefon, einen Mac oder einen Windows-PC ein, der Geheimnisse freigibt: Schalte auf einem Computer, der deinen ersten Offizier steuert, unter Einstellungen → Geräte in der Zeile dieses Geräts die Option Gibt Geheimnisse frei ein.`;
+        return `Oder richte ein Telefon, einen Mac oder einen Windows-PC ein, der Geheimnisse freigibt. Bestätige das erste Gerät auf einem beliebigen Computer, der deinen ersten Offizier steuert. Nimm für weitere Geräte einen steuernden Mac oder Windows-PC. Schalte unter Einstellungen → Geräte in der Zeile dieses Geräts die Option Gibt Geheimnisse frei ein.`;
       case "es":
-        return `O configura un teléfono, Mac o PC con Windows para que apruebe usos de secretos: en una computadora que controle a tu primer oficial, activa Aprueba usos de secretos en la fila de ese dispositivo en Configuración → Dispositivos.`;
+        return `O configura un teléfono, Mac o PC con Windows para que apruebe usos de secretos. Confirma el primer dispositivo en cualquier computadora que controle a tu primer oficial. Para agregar otro, usa una Mac o PC con Windows que lo controle. Activa Aprueba usos de secretos en la fila de ese dispositivo en Configuración → Dispositivos.`;
       case "fr":
-        return `Ou configurez un téléphone, un Mac ou un PC Windows pour approuver l’utilisation des secrets : sur un ordinateur qui contrôle votre second, activez Approuve l’utilisation des secrets sur la ligne de cet appareil dans Réglages → Appareils.`;
+        return `Ou configurez un téléphone, un Mac ou un PC Windows pour approuver l’utilisation des secrets. Confirmez le premier appareil sur tout ordinateur qui contrôle votre second. Pour en ajouter un autre, utilisez un Mac ou un PC Windows qui le contrôle. Activez Approuve l’utilisation des secrets sur la ligne de cet appareil dans Réglages → Appareils.`;
       case "ja":
-        return `または、シークレットの使用を承認するスマートフォン、Mac、Windows PCを設定してください。一等航海士の操作を行うコンピューターで「設定 → デバイス」を開き、そのデバイスの行にある「シークレットの使用を承認」をオンにします。`;
+        return `または、シークレットの使用を承認するスマートフォン、Mac、Windows PCを設定してください。最初のデバイスの設定は、一等航海士を操作できるどのコンピューターでも確認できます。次のデバイスには、一等航海士を操作できる Mac または Windows PC を使ってください。「設定 → デバイス」を開き、そのデバイスの行にある「シークレットの使用を承認」をオンにします。`;
       case "ko":
-        return `또는 비밀 정보 사용을 승인할 휴대폰, Mac 또는 Windows PC를 설정하세요. 일등항해사를 조작하는 컴퓨터의 설정 → 기기에서 그 기기 행의 비밀 정보 사용 승인을 켜면 돼요.`;
+        return `또는 비밀 정보 사용을 승인할 휴대폰, Mac 또는 Windows PC를 설정하세요. 첫 기기는 일등항해사를 제어하는 어느 컴퓨터에서든 확인할 수 있어요. 다른 기기를 추가할 때는 일등항해사를 제어하는 Mac이나 Windows PC를 사용하세요. 설정 → 기기에서 그 기기 행의 비밀 정보 사용 승인을 켜면 돼요.`;
       case "pl":
-        return `Albo skonfiguruj telefon, Maca lub komputer z systemem Windows do zatwierdzania użyć sekretów: na komputerze, który steruje twoim pierwszym oficerem, włącz „Zatwierdza użycia sekretów” w wierszu tego urządzenia w sekcji Ustawienia → Urządzenia.`;
+        return `Albo skonfiguruj telefon, Maca lub komputer z systemem Windows do zatwierdzania użyć sekretów. Potwierdź pierwsze urządzenie na dowolnym komputerze, który steruje twoim pierwszym oficerem. Dla kolejnych użyj sterującego nim Maca lub komputera z systemem Windows. Włącz „Zatwierdza użycia sekretów” w wierszu tego urządzenia w sekcji Ustawienia → Urządzenia.`;
       case "pt-BR":
-        return `Ou configure um celular, Mac ou PC com Windows para aprovar usos de segredos: em um computador que controla seu imediato, ative Aprova usos de segredos na linha desse dispositivo em Ajustes → Dispositivos.`;
+        return `Ou configure um celular, Mac ou PC com Windows para aprovar usos de segredos. Confirme o primeiro dispositivo em qualquer computador que controle seu imediato. Para adicionar outro, use um Mac ou PC com Windows que controle seu imediato. Ative Aprova usos de segredos na linha desse dispositivo em Ajustes → Dispositivos.`;
       case "ru":
-        return `Или настройте телефон, Mac или ПК с Windows, который будет одобрять использование секретов: на компьютере, который управляет вашим старпомом, включите «Одобряет использование секретов» в строке этого устройства в разделе Настройки → Устройства.`;
+        return `Или настройте телефон, Mac или ПК с Windows, который будет одобрять использование секретов. Подтвердите первое устройство на любом компьютере, который управляет старпомом. Для следующего используйте управляющий Mac или ПК с Windows. Включите «Одобряет использование секретов» в строке этого устройства в разделе Настройки → Устройства.`;
       case "vi":
-        return `Hoặc thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật: trên máy tính điều khiển thuyền phó của bạn, hãy bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.`;
+        return `Hoặc thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật. Hãy xác nhận thiết bị đầu tiên trên bất kỳ máy tính nào điều khiển thuyền phó. Để thêm thiết bị khác, hãy dùng máy Mac hoặc máy tính Windows điều khiển thuyền phó. Bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.`;
       case "zh-Hans":
-        return `或者设置一部手机、Mac 或 Windows 电脑来批准机密使用：在控制你的大副的电脑上，打开设置 → 设备，在那台设备的那一行打开“批准机密使用”。`;
+        return `或者设置一部手机、Mac 或 Windows 电脑来批准机密使用。第一台设备可以在任意一台能控制大副的电脑上确认。添加其他设备时，请使用能控制大副的 Mac 或 Windows 电脑。打开设置 → 设备，在那台设备的那一行打开“批准机密使用”。`;
       case "zh-Hant":
-        return `或者設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
+        return `或者設定一支手機、Mac 或 Windows 電腦來核准使用機密。第一台裝置可以在任一台能控制大副的電腦上確認。新增其他裝置時，請使用能控制大副的 Mac 或 Windows PC。打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
       case "en-XA":
-        return `[Öŕ šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öŕ šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš. Ûšé áñý çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé ţö çöñƒîŕɱ ţĥé ƒîŕšţ ðéṽîçé. Ƒöŕ áñöţĥéŕ, ûšé á Ṁáç öŕ Ŵîñðöŵš ÞÇ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé. Îñ Šéţţîñĝš → Ðéṽîçéš, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥé ŕöŵ ƒöŕ ţĥé ðéṽîçé ýöû’ŕé áððîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
+        return `‮Or set up a phone, Mac or Windows PC to approve secret uses. Use any computer that controls your first mate to confirm the first device. For another, use a Mac or Windows PC that controls your first mate. In Settings → Devices, turn on Approves secret uses on the row for the device you’re adding.‬`;
     }
-    return `Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.`;
+    return `Or set up a phone, Mac or Windows PC to approve secret uses. Use any computer that controls your first mate to confirm the first device. For another, use a Mac or Windows PC that controls your first mate. In Settings → Devices, turn on Approves secret uses on the row for the device you’re adding.`;
   }
   function settingsSecretsCrewOffBody() {
     switch (currentLanguage()) {
@@ -232094,37 +232592,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSecretsCrewOffNoDesktop() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يوجد في هذا الحاسوب سطح مكتب على شاشته نفسها حيث يستطيع polkit أن يسألك. فبدلًا من ذلك، أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار: على حاسوب يتحكم في نائب القبطان، شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.`;
+        return `لا يوجد في هذا الحاسوب سطح مكتب على شاشته نفسها حيث يستطيع polkit أن يسألك. فبدلًا من ذلك، أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار. أكّد إعداد الجهاز الأول على أي حاسوب يتحكم في نائب القبطان. لإضافة جهاز آخر، استخدم جهاز Mac أو حاسوب Windows يتحكم فيه. شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.`;
       case "cs":
-        return `Tento počítač nemá na vlastní obrazovce plochu, kde by se vás polkit mohl zeptat. Místo toho nastavte telefon, Mac nebo počítač s Windows ke schvalování použití tajných údajů: na počítači, který ovládá vašeho prvního důstojníka, zapněte „Schvaluje použití tajných údajů“ v řádku daného zařízení v Nastavení → Zařízení.`;
+        return `Tento počítač nemá na vlastní obrazovce plochu, kde by se vás polkit mohl zeptat. Místo toho nastavte telefon, Mac nebo počítač s Windows ke schvalování použití tajných údajů. První zařízení potvrďte na libovolném počítači, který ovládá vašeho prvního důstojníka. Pro další použijte Mac nebo počítač s Windows, který ho ovládá. Zapněte „Schvaluje použití tajných údajů“ v řádku daného zařízení v Nastavení → Zařízení.`;
       case "de":
-        return `Dieser Computer hat keinen Desktop an seinem eigenen Bildschirm, wo polkit dich fragen könnte. Richte stattdessen ein Telefon, einen Mac oder einen Windows-PC ein, der Geheimnisse freigibt: Schalte auf einem Computer, der deinen ersten Offizier steuert, unter Einstellungen → Geräte in der Zeile dieses Geräts die Option Gibt Geheimnisse frei ein.`;
+        return `Dieser Computer hat keinen Desktop an seinem eigenen Bildschirm, wo polkit dich fragen könnte. Richte stattdessen ein Telefon, einen Mac oder einen Windows-PC ein, der Geheimnisse freigibt. Bestätige das erste Gerät auf einem beliebigen Computer, der deinen ersten Offizier steuert. Nimm für weitere Geräte einen steuernden Mac oder Windows-PC. Schalte unter Einstellungen → Geräte in der Zeile dieses Geräts die Option Gibt Geheimnisse frei ein.`;
       case "es":
-        return `Esta computadora no tiene un escritorio en su propia pantalla, donde polkit pueda preguntarte. En su lugar, configura un teléfono, Mac o PC con Windows para que apruebe usos de secretos: en una computadora que controle a tu primer oficial, activa Aprueba usos de secretos en la fila de ese dispositivo en Configuración → Dispositivos.`;
+        return `Esta computadora no tiene un escritorio en su propia pantalla, donde polkit pueda preguntarte. En su lugar, configura un teléfono, Mac o PC con Windows para que apruebe usos de secretos. Confirma el primer dispositivo en cualquier computadora que controle a tu primer oficial. Para agregar otro, usa una Mac o PC con Windows que lo controle. Activa Aprueba usos de secretos en la fila de ese dispositivo en Configuración → Dispositivos.`;
       case "fr":
-        return `Cet ordinateur n’a pas de bureau sur son propre écran, où polkit pourrait vous le demander. Configurez plutôt un téléphone, un Mac ou un PC Windows pour approuver l’utilisation des secrets : sur un ordinateur qui contrôle votre second, activez Approuve l’utilisation des secrets sur la ligne de cet appareil dans Réglages → Appareils.`;
+        return `Cet ordinateur n’a pas de bureau sur son propre écran, où polkit pourrait vous le demander. Configurez plutôt un téléphone, un Mac ou un PC Windows pour approuver l’utilisation des secrets. Confirmez le premier appareil sur tout ordinateur qui contrôle votre second. Pour en ajouter un autre, utilisez un Mac ou un PC Windows qui le contrôle. Activez Approuve l’utilisation des secrets sur la ligne de cet appareil dans Réglages → Appareils.`;
       case "ja":
-        return `このコンピューター自体の画面には、polkitが確認を求められるデスクトップがありません。代わりに、シークレットの使用を承認するスマートフォン、Mac、Windows PCを設定してください。一等航海士の操作を行うコンピューターで「設定 → デバイス」を開き、そのデバイスの行にある「シークレットの使用を承認」をオンにします。`;
+        return `このコンピューター自体の画面には、polkitが確認を求められるデスクトップがありません。代わりに、シークレットの使用を承認するスマートフォン、Mac、Windows PCを設定してください。最初のデバイスの設定は、一等航海士を操作できるどのコンピューターでも確認できます。次のデバイスには、一等航海士を操作できる Mac または Windows PC を使ってください。「設定 → デバイス」を開き、そのデバイスの行にある「シークレットの使用を承認」をオンにします。`;
       case "ko":
-        return `이 컴퓨터에는 polkit이 물어볼 수 있는 자체 화면의 데스크톱이 없어요. 대신 비밀 정보 사용을 승인할 휴대폰, Mac 또는 Windows PC를 설정하세요. 일등항해사를 조작하는 컴퓨터의 설정 → 기기에서 그 기기 행의 비밀 정보 사용 승인을 켜면 돼요.`;
+        return `이 컴퓨터에는 polkit이 물어볼 수 있는 자체 화면의 데스크톱이 없어요. 대신 비밀 정보 사용을 승인할 휴대폰, Mac 또는 Windows PC를 설정하세요. 첫 기기는 일등항해사를 제어하는 어느 컴퓨터에서든 확인할 수 있어요. 다른 기기를 추가할 때는 일등항해사를 제어하는 Mac이나 Windows PC를 사용하세요. 설정 → 기기에서 그 기기 행의 비밀 정보 사용 승인을 켜면 돼요.`;
       case "pl":
-        return `Ten komputer nie ma pulpitu przy własnym ekranie, gdzie polkit mógłby cię zapytać. Zamiast tego skonfiguruj telefon, Maca lub komputer z systemem Windows do zatwierdzania użyć sekretów: na komputerze, który steruje twoim pierwszym oficerem, włącz „Zatwierdza użycia sekretów” w wierszu tego urządzenia w sekcji Ustawienia → Urządzenia.`;
+        return `Ten komputer nie ma pulpitu przy własnym ekranie, gdzie polkit mógłby cię zapytać. Zamiast tego skonfiguruj telefon, Maca lub komputer z systemem Windows do zatwierdzania użyć sekretów. Potwierdź pierwsze urządzenie na dowolnym komputerze, który steruje twoim pierwszym oficerem. Dla kolejnych użyj sterującego nim Maca lub komputera z systemem Windows. Włącz „Zatwierdza użycia sekretów” w wierszu tego urządzenia w sekcji Ustawienia → Urządzenia.`;
       case "pt-BR":
-        return `Este computador não tem um desktop na própria tela, onde o polkit possa perguntar a você. Em vez disso, configure um celular, Mac ou PC com Windows para aprovar usos de segredos: em um computador que controla seu imediato, ative Aprova usos de segredos na linha desse dispositivo em Ajustes → Dispositivos.`;
+        return `Este computador não tem um desktop na própria tela, onde o polkit possa perguntar a você. Em vez disso, configure um celular, Mac ou PC com Windows para aprovar usos de segredos. Confirme o primeiro dispositivo em qualquer computador que controle seu imediato. Para adicionar outro, use um Mac ou PC com Windows que controle seu imediato. Ative Aprova usos de segredos na linha desse dispositivo em Ajustes → Dispositivos.`;
       case "ru":
-        return `У этого компьютера нет рабочего стола на собственном экране, где polkit мог бы вас спросить. Вместо этого настройте телефон, Mac или ПК с Windows, который будет одобрять использование секретов: на компьютере, который управляет вашим старпомом, включите «Одобряет использование секретов» в строке этого устройства в разделе Настройки → Устройства.`;
+        return `У этого компьютера нет рабочего стола на собственном экране, где polkit мог бы вас спросить. Вместо этого настройте телефон, Mac или ПК с Windows, который будет одобрять использование секретов. Подтвердите первое устройство на любом компьютере, который управляет старпомом. Для следующего используйте управляющий Mac или ПК с Windows. Включите «Одобряет использование секретов» в строке этого устройства в разделе Настройки → Устройства.`;
       case "vi":
-        return `Máy tính này không có màn hình nền trên chính màn hình của nó, nơi polkit có thể hỏi bạn. Thay vào đó, hãy thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật: trên máy tính điều khiển thuyền phó của bạn, hãy bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.`;
+        return `Máy tính này không có màn hình nền trên chính màn hình của nó, nơi polkit có thể hỏi bạn. Thay vào đó, hãy thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật. Hãy xác nhận thiết bị đầu tiên trên bất kỳ máy tính nào điều khiển thuyền phó. Để thêm thiết bị khác, hãy dùng máy Mac hoặc máy tính Windows điều khiển thuyền phó. Bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.`;
       case "zh-Hans":
-        return `这台电脑本机的屏幕上没有可供 polkit 询问你的桌面。请改为设置一部手机、Mac 或 Windows 电脑来批准机密使用：在控制你的大副的电脑上，打开设置 → 设备，在那台设备的那一行打开“批准机密使用”。`;
+        return `这台电脑本机的屏幕上没有可供 polkit 询问你的桌面。请改为设置一部手机、Mac 或 Windows 电脑来批准机密使用。第一台设备可以在任意一台能控制大副的电脑上确认。添加其他设备时，请使用能控制大副的 Mac 或 Windows 电脑。打开设置 → 设备，在那台设备的那一行打开“批准机密使用”。`;
       case "zh-Hant":
-        return `這台電腦本機的螢幕上沒有可供 polkit 詢問你的桌面。請改為設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
+        return `這台電腦本機的螢幕上沒有可供 polkit 詢問你的桌面。請改為設定一支手機、Mac 或 Windows 電腦來核准使用機密。第一台裝置可以在任一台能控制大副的電腦上確認。新增其他裝置時，請使用能控制大副的 Mac 或 Windows PC。打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ĥáš ñö ðéšķţöþ áţ îţš öŵñ šçŕééñ, ŵĥéŕé þöļķîţ çöûļð ášķ ýöû. Šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš îñšţéáð: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ĥáš ñö ðéšķţöþ áţ îţš öŵñ šçŕééñ, ŵĥéŕé þöļķîţ çöûļð ášķ ýöû. Šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš îñšţéáð. Ûšé áñý çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé ţö çöñƒîŕɱ ţĥé ƒîŕšţ ðéṽîçé. Ƒöŕ áñöţĥéŕ, ûšé á Ṁáç öŕ Ŵîñðöŵš ÞÇ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé. Îñ Šéţţîñĝš → Ðéṽîçéš, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥé ŕöŵ ƒöŕ ţĥé ðéṽîçé ýöû’ŕé áððîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
+        return `‮This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead. Use any computer that controls your first mate to confirm the first device. For another, use a Mac or Windows PC that controls your first mate. In Settings → Devices, turn on Approves secret uses on the row for the device you’re adding.‬`;
     }
-    return `This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.`;
+    return `This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead. Use any computer that controls your first mate to confirm the first device. For another, use a Mac or Windows PC that controls your first mate. In Settings → Devices, turn on Approves secret uses on the row for the device you’re adding.`;
   }
   function settingsSecretsCrewOffNoPassword() {
     switch (currentLanguage()) {
@@ -232305,37 +232803,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSecretsCrewOffRemote() {
     switch (currentLanguage()) {
       case "ar":
-        return `تصل إلى هذا الحاسوب عبر سطح مكتب بعيد أو SSH، حيث لا يستطيع polkit أن يسألك. سجّل الدخول إلى سطح المكتب على شاشته نفسها، أو أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار: على حاسوب يتحكم في نائب القبطان، شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.`;
+        return `تصل إلى هذا الحاسوب عبر سطح مكتب بعيد أو SSH، حيث لا يستطيع polkit أن يسألك. سجّل الدخول إلى سطح المكتب على شاشته نفسها، أو أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار. أكّد إعداد الجهاز الأول على أي حاسوب يتحكم في نائب القبطان. لإضافة جهاز آخر، استخدم جهاز Mac أو حاسوب Windows يتحكم فيه. شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.`;
       case "cs":
-        return `K tomuto počítači přistupujete přes vzdálenou plochu nebo SSH, kde se vás polkit nemůže zeptat. Přihlaste se k ploše přímo u jeho obrazovky, nebo nastavte telefon, Mac nebo počítač s Windows ke schvalování použití tajných údajů: na počítači, který ovládá vašeho prvního důstojníka, zapněte „Schvaluje použití tajných údajů“ v řádku daného zařízení v Nastavení → Zařízení.`;
+        return `K tomuto počítači přistupujete přes vzdálenou plochu nebo SSH, kde se vás polkit nemůže zeptat. Přihlaste se k ploše přímo u jeho obrazovky, nebo nastavte telefon, Mac nebo počítač s Windows ke schvalování použití tajných údajů. První zařízení potvrďte na libovolném počítači, který ovládá vašeho prvního důstojníka. Pro další použijte Mac nebo počítač s Windows, který ho ovládá. Zapněte „Schvaluje použití tajných údajů“ v řádku daného zařízení v Nastavení → Zařízení.`;
       case "de":
-        return `Du erreichst diesen Computer über einen Remote-Desktop oder SSH, wo polkit dich nicht fragen kann. Melde dich am Desktop an seinem eigenen Bildschirm an oder richte ein Telefon, einen Mac oder einen Windows-PC ein, der Geheimnisse freigibt: Schalte auf einem Computer, der deinen ersten Offizier steuert, unter Einstellungen → Geräte in der Zeile dieses Geräts die Option Gibt Geheimnisse frei ein.`;
+        return `Du erreichst diesen Computer über einen Remote-Desktop oder SSH, wo polkit dich nicht fragen kann. Melde dich am Desktop an seinem eigenen Bildschirm an oder richte ein Telefon, einen Mac oder einen Windows-PC ein, der Geheimnisse freigibt. Bestätige das erste Gerät auf einem beliebigen Computer, der deinen ersten Offizier steuert. Nimm für weitere Geräte einen steuernden Mac oder Windows-PC. Schalte unter Einstellungen → Geräte in der Zeile dieses Geräts die Option Gibt Geheimnisse frei ein.`;
       case "es":
-        return `Llegas a esta computadora por un escritorio remoto o SSH, donde polkit no puede preguntarte. Inicia sesión en el escritorio de su propia pantalla, o configura un teléfono, Mac o PC con Windows para que apruebe usos de secretos: en una computadora que controle a tu primer oficial, activa Aprueba usos de secretos en la fila de ese dispositivo en Configuración → Dispositivos.`;
+        return `Llegas a esta computadora por un escritorio remoto o SSH, donde polkit no puede preguntarte. Inicia sesión en el escritorio de su propia pantalla, o configura un teléfono, Mac o PC con Windows para que apruebe usos de secretos. Confirma el primer dispositivo en cualquier computadora que controle a tu primer oficial. Para agregar otro, usa una Mac o PC con Windows que lo controle. Activa Aprueba usos de secretos en la fila de ese dispositivo en Configuración → Dispositivos.`;
       case "fr":
-        return `Vous accédez à cet ordinateur par un bureau à distance ou SSH, où polkit ne peut pas vous le demander. Connectez-vous au bureau sur son propre écran, ou configurez un téléphone, un Mac ou un PC Windows pour approuver l’utilisation des secrets : sur un ordinateur qui contrôle votre second, activez Approuve l’utilisation des secrets sur la ligne de cet appareil dans Réglages → Appareils.`;
+        return `Vous accédez à cet ordinateur par un bureau à distance ou SSH, où polkit ne peut pas vous le demander. Connectez-vous au bureau sur son propre écran, ou configurez un téléphone, un Mac ou un PC Windows pour approuver l’utilisation des secrets. Confirmez le premier appareil sur tout ordinateur qui contrôle votre second. Pour en ajouter un autre, utilisez un Mac ou un PC Windows qui le contrôle. Activez Approuve l’utilisation des secrets sur la ligne de cet appareil dans Réglages → Appareils.`;
       case "ja":
-        return `このコンピューターにはリモートデスクトップかSSHで接続しているため、polkitは確認を求められません。このコンピューター自体の画面でデスクトップにログインするか、シークレットの使用を承認するスマートフォン、Mac、Windows PCを設定してください。一等航海士の操作を行うコンピューターで「設定 → デバイス」を開き、そのデバイスの行にある「シークレットの使用を承認」をオンにします。`;
+        return `このコンピューターにはリモートデスクトップかSSHで接続しているため、polkitは確認を求められません。このコンピューター自体の画面でデスクトップにログインするか、シークレットの使用を承認するスマートフォン、Mac、Windows PCを設定してください。最初のデバイスの設定は、一等航海士を操作できるどのコンピューターでも確認できます。次のデバイスには、一等航海士を操作できる Mac または Windows PC を使ってください。「設定 → デバイス」を開き、そのデバイスの行にある「シークレットの使用を承認」をオンにします。`;
       case "ko":
-        return `원격 데스크톱이나 SSH로 이 컴퓨터에 접속하고 있어서 polkit이 물어볼 수 없어요. 이 컴퓨터 자체 화면의 데스크톱에 로그인하거나, 비밀 정보 사용을 승인할 휴대폰, Mac 또는 Windows PC를 설정하세요. 일등항해사를 조작하는 컴퓨터의 설정 → 기기에서 그 기기 행의 비밀 정보 사용 승인을 켜면 돼요.`;
+        return `원격 데스크톱이나 SSH로 이 컴퓨터에 접속하고 있어서 polkit이 물어볼 수 없어요. 이 컴퓨터 자체 화면의 데스크톱에 로그인하거나, 비밀 정보 사용을 승인할 휴대폰, Mac 또는 Windows PC를 설정하세요. 첫 기기는 일등항해사를 제어하는 어느 컴퓨터에서든 확인할 수 있어요. 다른 기기를 추가할 때는 일등항해사를 제어하는 Mac이나 Windows PC를 사용하세요. 설정 → 기기에서 그 기기 행의 비밀 정보 사용 승인을 켜면 돼요.`;
       case "pl":
-        return `Łączysz się z tym komputerem przez zdalny pulpit lub SSH, gdzie polkit nie może cię zapytać. Zaloguj się do pulpitu przy jego własnym ekranie albo skonfiguruj telefon, Maca lub komputer z systemem Windows do zatwierdzania użyć sekretów: na komputerze, który steruje twoim pierwszym oficerem, włącz „Zatwierdza użycia sekretów” w wierszu tego urządzenia w sekcji Ustawienia → Urządzenia.`;
+        return `Łączysz się z tym komputerem przez zdalny pulpit lub SSH, gdzie polkit nie może cię zapytać. Zaloguj się do pulpitu przy jego własnym ekranie albo skonfiguruj telefon, Maca lub komputer z systemem Windows do zatwierdzania użyć sekretów. Potwierdź pierwsze urządzenie na dowolnym komputerze, który steruje twoim pierwszym oficerem. Dla kolejnych użyj sterującego nim Maca lub komputera z systemem Windows. Włącz „Zatwierdza użycia sekretów” w wierszu tego urządzenia w sekcji Ustawienia → Urządzenia.`;
       case "pt-BR":
-        return `Você acessa este computador por área de trabalho remota ou SSH, onde o polkit não consegue perguntar a você. Entre no desktop da própria tela dele, ou configure um celular, Mac ou PC com Windows para aprovar usos de segredos: em um computador que controla seu imediato, ative Aprova usos de segredos na linha desse dispositivo em Ajustes → Dispositivos.`;
+        return `Você acessa este computador por área de trabalho remota ou SSH, onde o polkit não consegue perguntar a você. Entre no desktop da própria tela dele, ou configure um celular, Mac ou PC com Windows para aprovar usos de segredos. Confirme o primeiro dispositivo em qualquer computador que controle seu imediato. Para adicionar outro, use um Mac ou PC com Windows que controle seu imediato. Ative Aprova usos de segredos na linha desse dispositivo em Ajustes → Dispositivos.`;
       case "ru":
-        return `Вы подключаетесь к этому компьютеру через удалённый рабочий стол или SSH, где polkit не может вас спросить. Войдите в рабочий стол на его собственном экране или настройте телефон, Mac или ПК с Windows, который будет одобрять использование секретов: на компьютере, который управляет вашим старпомом, включите «Одобряет использование секретов» в строке этого устройства в разделе Настройки → Устройства.`;
+        return `Вы подключаетесь к этому компьютеру через удалённый рабочий стол или SSH, где polkit не может вас спросить. Войдите в рабочий стол на его собственном экране или настройте телефон, Mac или ПК с Windows, который будет одобрять использование секретов. Подтвердите первое устройство на любом компьютере, который управляет старпомом. Для следующего используйте управляющий Mac или ПК с Windows. Включите «Одобряет использование секретов» в строке этого устройства в разделе Настройки → Устройства.`;
       case "vi":
-        return `Bạn truy cập máy tính này qua màn hình từ xa hoặc SSH, nơi polkit không thể hỏi bạn. Hãy đăng nhập vào màn hình nền trên chính màn hình của máy, hoặc thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật: trên máy tính điều khiển thuyền phó của bạn, hãy bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.`;
+        return `Bạn truy cập máy tính này qua màn hình từ xa hoặc SSH, nơi polkit không thể hỏi bạn. Hãy đăng nhập vào màn hình nền trên chính màn hình của máy, hoặc thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật. Hãy xác nhận thiết bị đầu tiên trên bất kỳ máy tính nào điều khiển thuyền phó. Để thêm thiết bị khác, hãy dùng máy Mac hoặc máy tính Windows điều khiển thuyền phó. Bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.`;
       case "zh-Hans":
-        return `你是通过远程桌面或 SSH 连到这台电脑的，polkit 在那里无法询问你。请登录这台电脑本机屏幕上的桌面，或设置一部手机、Mac 或 Windows 电脑来批准机密使用：在控制你的大副的电脑上，打开设置 → 设备，在那台设备的那一行打开“批准机密使用”。`;
+        return `你是通过远程桌面或 SSH 连到这台电脑的，polkit 在那里无法询问你。请登录这台电脑本机屏幕上的桌面，或设置一部手机、Mac 或 Windows 电脑来批准机密使用。第一台设备可以在任意一台能控制大副的电脑上确认。添加其他设备时，请使用能控制大副的 Mac 或 Windows 电脑。打开设置 → 设备，在那台设备的那一行打开“批准机密使用”。`;
       case "zh-Hant":
-        return `你是透過遠端桌面或 SSH 連到這台電腦的，polkit 在那裡無法詢問你。請登入這台電腦本機螢幕上的桌面，或設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
+        return `你是透過遠端桌面或 SSH 連到這台電腦的，polkit 在那裡無法詢問你。請登入這台電腦本機螢幕上的桌面，或設定一支手機、Mac 或 Windows 電腦來核准使用機密。第一台裝置可以在任一台能控制大副的電腦上確認。新增其他裝置時，請使用能控制大副的 Mac 或 Windows PC。打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
       case "en-XA":
-        return `[Ýöû ŕéáçĥ ţĥîš çöɱþûţéŕ ţĥŕöûĝĥ á ŕéɱöţé ðéšķţöþ öŕ ŠŠĤ, ŵĥéŕé þöļķîţ çáññöţ ášķ ýöû. Ļöĝ îñ ţö ţĥé ðéšķţöþ áţ îţš öŵñ šçŕééñ, öŕ šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöû ŕéáçĥ ţĥîš çöɱþûţéŕ ţĥŕöûĝĥ á ŕéɱöţé ðéšķţöþ öŕ ŠŠĤ, ŵĥéŕé þöļķîţ çáññöţ ášķ ýöû. Ļöĝ îñ ţö ţĥé ðéšķţöþ áţ îţš öŵñ šçŕééñ, öŕ šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš. Ûšé áñý çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé ţö çöñƒîŕɱ ţĥé ƒîŕšţ ðéṽîçé. Ƒöŕ áñöţĥéŕ, ûšé á Ṁáç öŕ Ŵîñðöŵš ÞÇ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé. Îñ Šéţţîñĝš → Ðéṽîçéš, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥé ŕöŵ ƒöŕ ţĥé ðéṽîçé ýöû’ŕé áððîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
+        return `‮You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses. Use any computer that controls your first mate to confirm the first device. For another, use a Mac or Windows PC that controls your first mate. In Settings → Devices, turn on Approves secret uses on the row for the device you’re adding.‬`;
     }
-    return `You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.`;
+    return `You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses. Use any computer that controls your first mate to confirm the first device. For another, use a Mac or Windows PC that controls your first mate. In Settings → Devices, turn on Approves secret uses on the row for the device you’re adding.`;
   }
   function settingsSecretsCrewOffTitle() {
     switch (currentLanguage()) {
@@ -234774,73 +235272,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSecretsRestoreNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `الاستعادة تستبدل القيم المخزّنة وتمسح القرارات المحفوظة وموافقات الهاتف والوصول المؤقت. يبقى السجل، ولا يسمح أبدًا بأي استخدام.`;
+        return `الاستعادة تستبدل القيم المخزّنة وتمسح القرارات المحفوظة وموافقات الأجهزة والوصول المؤقت. يبقى السجل، ولا يسمح أبدًا بأي استخدام.`;
       case "cs":
-        return `Obnovení nahradí uložené hodnoty a vymaže uložená rozhodnutí, schválení z telefonu a dočasný přístup. Historie zůstane a nikdy nepovolí žádné použití.`;
+        return `Obnovení nahradí uložené hodnoty a vymaže uložená rozhodnutí, schválení ze zařízení a dočasný přístup. Historie zůstane a nikdy nepovolí žádné použití.`;
       case "de":
-        return `Wiederherstellen ersetzt die gespeicherten Werte und löscht gespeicherte Entscheidungen, Freigaben per Telefon und befristeten Zugriff. Der Verlauf bleibt und erlaubt nie eine Nutzung.`;
+        return `Wiederherstellen ersetzt die gespeicherten Werte und löscht gespeicherte Entscheidungen, Gerätefreigaben und befristeten Zugriff. Der Verlauf bleibt und erlaubt nie eine Nutzung.`;
       case "es":
-        return `Restaurar reemplaza los valores guardados y borra las decisiones guardadas, las aprobaciones desde el teléfono y los accesos temporales. El historial se conserva y nunca permite un uso.`;
+        return `Restaurar reemplaza los valores guardados y borra las decisiones guardadas, las aprobaciones de dispositivos y los accesos temporales. El historial se conserva y nunca permite un uso.`;
       case "fr":
-        return `La restauration remplace les valeurs stockées et efface les décisions enregistrées, les approbations par téléphone et les accès temporaires. L’historique reste, et il n’autorise jamais une utilisation.`;
+        return `La restauration remplace les valeurs stockées et efface les décisions enregistrées, les approbations des appareils et les accès temporaires. L’historique reste, et il n’autorise jamais une utilisation.`;
       case "ja":
-        return `復元すると、保存された値が置き換えられ、保存済みの判断、スマートフォンでの承認、一時的なアクセスが消去されます。履歴は残りますが、履歴によって使用が許可されることはありません。`;
+        return `復元すると、保存された値が置き換えられ、保存済みの判断、デバイスでの承認、一時的なアクセスが消去されます。履歴は残りますが、履歴によって使用が許可されることはありません。`;
       case "ko":
-        return `복원하면 저장된 값이 바뀌고, 저장된 결정, 휴대폰 승인, 임시 접근이 지워져요. 기록은 남지만, 기록으로 사용이 허용되지는 않아요.`;
+        return `복원하면 저장된 값이 바뀌고, 저장된 결정, 기기 승인, 임시 접근이 지워져요. 기록은 남지만, 기록으로 사용이 허용되지는 않아요.`;
       case "pl":
-        return `Przywrócenie zastępuje przechowywane wartości i czyści zapisane decyzje, zatwierdzenia z telefonu oraz dostęp tymczasowy. Historia zostaje, a ona nigdy nie zezwala na użycie.`;
+        return `Przywrócenie zastępuje przechowywane wartości i czyści zapisane decyzje, zatwierdzenia z urządzeń oraz dostęp tymczasowy. Historia zostaje, a ona nigdy nie zezwala na użycie.`;
       case "pt-BR":
-        return `Restaurar substitui os valores guardados e apaga as decisões salvas, as aprovações pelo celular e os acessos temporários. O histórico continua, e ele nunca permite um uso.`;
+        return `Restaurar substitui os valores guardados e apaga as decisões salvas, as aprovações de dispositivos e os acessos temporários. O histórico continua, e ele nunca permite um uso.`;
       case "ru":
-        return `Восстановление заменяет сохранённые значения и очищает сохранённые решения, одобрения с телефона и временный доступ. История остаётся и никогда не разрешает использование.`;
+        return `Восстановление заменяет сохранённые значения и очищает сохранённые решения, одобрения с устройств и временный доступ. История остаётся и никогда не разрешает использование.`;
       case "vi":
-        return `Khôi phục sẽ thay thế các giá trị đã lưu và xóa các quyết định đã lưu, lượt duyệt trên điện thoại và quyền truy cập tạm thời. Lịch sử vẫn giữ lại và không bao giờ cấp quyền sử dụng.`;
+        return `Khôi phục sẽ thay thế các giá trị đã lưu và xóa các quyết định đã lưu, lượt duyệt trên thiết bị và quyền truy cập tạm thời. Lịch sử vẫn giữ lại và không bao giờ cấp quyền sử dụng.`;
       case "zh-Hans":
-        return `恢复会替换已存储的值，并清除已保存的决定、手机批准和临时访问权限。历史记录会保留，但它永远不会允许任何使用。`;
+        return `恢复会替换已存储的值，并清除已保存的决定、设备批准和临时访问权限。历史记录会保留，但它永远不会允许任何使用。`;
       case "zh-Hant":
-        return `還原會取代儲存的值，並清除已儲存的決定、手機核准和暫時存取權。歷史紀錄會保留，但它絕不會允許任何使用。`;
+        return `還原會取代儲存的值，並清除已儲存的決定、裝置核准和暫時存取權。歷史紀錄會保留，但它絕不會允許任何使用。`;
       case "en-XA":
-        return `[Ŕéšţöŕîñĝ ŕéþļáçéš šţöŕéð ṽáļûéš áñð çļéáŕš šáṽéð ðéçîšîöñš, þĥöñé áþþŕöṽáļš áñð ţéɱþöŕáŕý áççéšš. Ĥîšţöŕý šţáýš, áñð îţ ñéṽéŕ áļļöŵš á ûšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéšţöŕîñĝ ŕéþļáçéš šţöŕéð ṽáļûéš áñð çļéáŕš šáṽéð ðéçîšîöñš, ðéṽîçé áþþŕöṽáļš áñð ţéɱþöŕáŕý áççéšš. Ĥîšţöŕý šţáýš, áñð îţ ñéṽéŕ áļļöŵš á ûšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Restoring replaces stored values and clears saved decisions, phone approvals and temporary access. History stays, and it never allows a use.‬`;
+        return `‮Restoring replaces stored values and clears saved decisions, device approvals and temporary access. History stays, and it never allows a use.‬`;
     }
-    return `Restoring replaces stored values and clears saved decisions, phone approvals and temporary access. History stays, and it never allows a use.`;
+    return `Restoring replaces stored values and clears saved decisions, device approvals and temporary access. History stays, and it never allows a use.`;
   }
   function settingsSecretsRowOfferSays(input2) {
     const seconds = input2.seconds;
     switch (currentLanguage()) {
       case "ar":
-        return `«نسخ القيمة» في صفه يضع القيمة في حافظة الحاسوب الذي يعمل عليه نائب القبطان بعد أن يتأكد ذلك الحاسوب من أنك أنت، ويمسحها بعد ${seconds} ثانية. ما تفعله هناك يبقى قرارك.`;
+        return `يستخدم خيار نسخ القيمة في صفّ السر حافظة الحاسوب الذي تؤكد عليه. تُمسح القيمة بعد ${seconds} ثانية. ما تفعله هناك يبقى خاصًا بك.`;
       case "cs":
-        return `„Zkopírovat hodnotu“ v jeho řádku vloží hodnotu do schránky počítače, na kterém běží váš první důstojník, jakmile tento počítač ověří, že jste to vy, a po ${seconds} sekundách ji vymaže. Co tam uděláte, zůstává jen na vás.`;
+        return `Volba Kopírovat hodnotu v řádku použije schránku počítače, na kterém kopírování potvrdíte. Po uplynutí ${seconds} sekund hodnotu vymaže. Co tam uděláte, zůstane jen vaše.`;
       case "de":
-        return `„Wert kopieren“ in seiner Zeile legt den Wert in die Zwischenablage des Computers, auf dem dein erster Offizier lebt, sobald dieser Computer bestätigt, dass du es bist, und entfernt ihn ${seconds} Sekunden später. Was du dort tust, bleibt deine Sache.`;
+        return `Wert kopieren in der Zeile verwendet die Zwischenablage des Computers, auf dem du bestätigst. Nach ${seconds} Sekunden wird der Wert gelöscht. Was du dort tust, bleibt deine Sache.`;
       case "es":
-        return `Copiar valor en su fila pone el valor en el portapapeles de la computadora donde vive tu primer oficial cuando esa computadora confirma que eres tú, y lo borra ${seconds} segundos después. Lo que hagas allí es solo tuyo.`;
+        return `Copiar valor en su fila usa el portapapeles de la computadora donde confirmas la copia. El valor se borra después de ${seconds} segundos. Lo que hagas allí es privado.`;
       case "fr":
-        return `Copier la valeur, sur sa ligne, met la valeur dans le presse-papiers de l’ordinateur où vit votre second dès que cet ordinateur confirme que c’est vous, et l’efface ${seconds} secondes plus tard. Ce que vous y faites reste à vous.`;
+        return `Copier la valeur sur sa ligne utilise le presse-papiers de l’ordinateur sur lequel vous confirmez. La valeur s’efface après ${seconds} secondes. Ce que vous faites là reste privé.`;
       case "ja":
-        return `行の「値をコピー」は、一等航海士がいるコンピュータがあなた本人であることを確認すると値をそのコンピュータのクリップボードに置き、${seconds} 秒後に消去します。そこでの操作はあなただけのものです。`;
+        return `行の「値をコピー」は、確認したコンピューターのクリップボードを使います。値は ${seconds} 秒後に消去されます。そこでの操作をほかの人が知ることはありません。`;
       case "ko":
-        return `행의 값 복사는 일등항해사가 있는 컴퓨터가 본인임을 확인하면 값을 그 컴퓨터의 클립보드에 넣고, ${seconds}초 뒤에 지웁니다. 그곳에서 하는 일은 직접 하는 일로 남습니다.`;
+        return `해당 행의 값 복사는 확인한 컴퓨터의 클립보드를 사용해요. ${seconds}초 후에 값이 지워져요. 거기서 하는 일은 선장님만 알 수 있어요.`;
       case "pl":
-        return `„Kopiuj wartość” w wierszu sekretu umieszcza wartość w schowku komputera, na którym działa twój pierwszy oficer, gdy tylko ten komputer potwierdzi, że to ty, i czyści schowek ${seconds} s później. To, co tam zrobisz, zależy od ciebie.`;
+        return `Kopiuj wartość w wierszu korzysta ze schowka komputera, na którym potwierdzasz kopiowanie. Wartość zniknie po upływie ${seconds} sekund. To, co tam robisz, pozostaje prywatne.`;
       case "pt-BR":
-        return `Copiar valor, na linha dele, coloca o valor na área de transferência do computador onde vive seu imediato assim que esse computador confirma que é você, e o limpa ${seconds} segundos depois. O que você faz lá continua sendo só seu.`;
+        return `Copiar valor na linha usa a área de transferência do computador em que você confirma. O valor é apagado após ${seconds} segundos. O que você faz ali fica só com você.`;
       case "ru":
-        return `«Скопировать значение» в строке секрета помещает значение в буфер обмена компьютера, где живёт ваш старпом, как только этот компьютер подтвердит, что это вы, и очищает его через ${seconds} с. Что вы сделаете там дальше — решать вам.`;
+        return `Команда «Копировать значение» в строке использует буфер обмена компьютера, на котором вы подтверждаете копирование. Через ${seconds} секунд значение удаляется. Ваши действия там остаются личными.`;
       case "vi":
-        return `Sao chép giá trị trên dòng sẽ đưa giá trị vào bộ nhớ tạm của máy tính nơi thuyền phó ở, sau khi máy tính đó xác nhận đó là bạn, và xóa khỏi bộ nhớ tạm sau ${seconds} giây. Bạn làm gì với nó ở đó là việc của riêng bạn.`;
+        return `Sao chép giá trị trên hàng đó dùng bộ nhớ tạm của máy tính mà bạn dùng để xác nhận. Giá trị được xóa sau ${seconds} giây. Chỉ bạn biết mình làm gì ở đó.`;
       case "zh-Hans":
-        return `在其所在行点按“复制值”，你的大副所在的电脑确认是你本人后，会把值放到那台电脑的剪贴板上，并在 ${seconds} 秒后清除。你在那里做的事仍由你自己决定。`;
+        return `所在行的“复制值”会使用你确认复制的那台电脑的剪贴板。${seconds} 秒后会清除该值。你在那里的操作只有你自己知道。`;
       case "zh-Hant":
-        return `在其所在列按「複製值」，你的大副所在的電腦確認是你本人後，會把值放到那台電腦的剪貼簿上，並在 ${seconds} 秒後清除。你在那裡做的事仍由你自己決定。`;
+        return `所在列的「複製值」會使用你確認複製的那台電腦的剪貼簿。${seconds} 秒後會清除該值。你在那裡的操作只有自己知道。`;
       case "en-XA":
-        return `[Çöþý ṽáļûé öñ îţš ŕöŵ þûţš ţĥé ṽáļûé öñ ţĥé çļîþƀöáŕð öƒ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš, öñçé ţĥáţ çöɱþûţéŕ çöñƒîŕɱš îţ îš ýöû, áñð çļéáŕš îţ ${seconds} šéçöñðš ļáţéŕ. Ŵĥáţ ýöû ðö ţĥéŕé šţáýš ýöûŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöþý ṽáļûé öñ îţš ŕöŵ ûšéš ţĥé çļîþƀöáŕð öƒ ţĥé çöɱþûţéŕ ýöû çöñƒîŕɱ öñ. Îţ çļéáŕš ţĥé ṽáļûé áƒţéŕ ${seconds} šéçöñðš. Ŵĥáţ ýöû ðö ţĥéŕé šţáýš ýöûŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Copy value on its row puts the value on the clipboard of the computer where your first mate lives, once that computer confirms it is you, and clears it ‬${seconds}‮ seconds later. What you do there stays yours.‬`;
+        return `‮Copy value on its row uses the clipboard of the computer you confirm on. It clears the value after ‬${seconds}‮ seconds. What you do there stays yours.‬`;
     }
-    return `Copy value on its row puts the value on the clipboard of the computer where your first mate lives, once that computer confirms it is you, and clears it ${seconds} seconds later. What you do there stays yours.`;
+    return `Copy value on its row uses the clipboard of the computer you confirm on. It clears the value after ${seconds} seconds. What you do there stays yours.`;
   }
   function settingsSecretsRowOfferTitle(input2) {
     const secret = input2.secret;
@@ -296541,16 +297039,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsBringNote,
     secretsBringPicks,
     secretsBringReplaces,
+    secretsConfirmBackup,
+    secretsConfirmRestore,
+    secretsConfirmStartOver,
     secretsDeny,
     secretsDevicesNeedsWindowsHello,
     secretsEnrollConfirmHere,
     secretsEnrollConfirmOn,
     secretsEnrollConfirmReason,
     secretsEnrollHomeReason,
+    secretsEnrollOnComputer,
+    secretsEnrollUse,
     secretsHistoryExportTitle,
     secretsKeyOpenTitle,
     secretsKeySaveMessage,
     secretsKeySaveTitle,
+    secretsLocalBackup,
+    secretsLocalReset,
+    secretsLocalRestore,
+    secretsLocalStandby,
     secretsMacConfirmAlways,
     secretsMacConfirmBring,
     secretsMacConfirmRows,
@@ -296563,6 +297070,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsMoveWaitingBody,
     secretsMoveWaitingRetry,
     secretsMoveWaitingTitle,
+    secretsNeedApprover,
     secretsPcCode,
     secretsPcNoHello,
     secretsPcNotConfirmed,
@@ -296592,8 +297100,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsRowsOnce,
     secretsRowsTicked,
     secretsRowsTitle,
+    secretsStartOverNote,
     secretsWindowAdded,
     secretsWindowApprover,
+    secretsWindowBackup,
     secretsWindowCancelled,
     secretsWindowDecision,
     secretsWindowEnded,
@@ -296601,6 +297111,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsWindowHistory,
     secretsWindowNamedDecision,
     secretsWindowReplaced,
+    secretsWindowRestore,
+    secretsWindowStartOver,
     sentFilePasted,
     sentPictureGone,
     sentPictureUnnamed,
@@ -303997,16 +304509,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsBringNote": [],
     "secretsBringPicks": [],
     "secretsBringReplaces": ["version"],
+    "secretsConfirmBackup": ["home"],
+    "secretsConfirmRestore": ["home"],
+    "secretsConfirmStartOver": ["home"],
     "secretsDeny": [],
     "secretsDevicesNeedsWindowsHello": ["name"],
     "secretsEnrollConfirmHere": [],
     "secretsEnrollConfirmOn": ["computer", "home"],
     "secretsEnrollConfirmReason": ["device", "home"],
     "secretsEnrollHomeReason": ["device"],
+    "secretsEnrollOnComputer": ["computer"],
+    "secretsEnrollUse": ["device"],
     "secretsHistoryExportTitle": [],
     "secretsKeyOpenTitle": [],
     "secretsKeySaveMessage": [],
     "secretsKeySaveTitle": [],
+    "secretsLocalBackup": [],
+    "secretsLocalReset": [],
+    "secretsLocalRestore": [],
+    "secretsLocalStandby": [],
     "secretsMacConfirmAlways": ["count", "home"],
     "secretsMacConfirmBring": ["home"],
     "secretsMacConfirmRows": ["count", "home"],
@@ -304019,6 +304540,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsMoveWaitingBody": [],
     "secretsMoveWaitingRetry": [],
     "secretsMoveWaitingTitle": [],
+    "secretsNeedApprover": [],
     "secretsPcCode": ["code"],
     "secretsPcNoHello": ["home"],
     "secretsPcNotConfirmed": [],
@@ -304048,8 +304570,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsRowsOnce": [],
     "secretsRowsTicked": [],
     "secretsRowsTitle": ["count"],
+    "secretsStartOverNote": [],
     "secretsWindowAdded": ["computer", "secret"],
     "secretsWindowApprover": ["computer", "device"],
+    "secretsWindowBackup": ["computer"],
     "secretsWindowCancelled": ["computer", "secret"],
     "secretsWindowDecision": ["computer", "decision"],
     "secretsWindowEnded": ["computer", "secret"],
@@ -304057,6 +304581,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsWindowHistory": ["computer"],
     "secretsWindowNamedDecision": ["computer", "decision", "secret"],
     "secretsWindowReplaced": ["computer", "secret"],
+    "secretsWindowRestore": ["computer"],
+    "secretsWindowStartOver": ["computer"],
     "sentFilePasted": [],
     "sentPictureGone": [],
     "sentPictureUnnamed": [],

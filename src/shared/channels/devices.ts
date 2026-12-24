@@ -56,6 +56,7 @@ import { managedPolicySchema } from "../managedPolicy";
 import { nearbyMacsViewSchema } from "../nearbyMacs";
 import { phonePushAnswerSchema, phonePushRegistrationSchema } from "../phonePush";
 import { computerDirectedSchema } from "../placement";
+import { recoveryAnswerSchema, recoveryAskSchema } from "../recoveryWindow";
 import {
   packageUpdateAddressQuestionSchema,
   remoteLoginAddAnswerSchema,
@@ -870,6 +871,12 @@ export const deviceChannels = {
     response: tailscaleStatusSchema,
   },
   // Only the initiating window's program answers over inf:view:ask, never its renderer.
+  "inf:devices:secret-recovery": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([recoveryAskSchema]),
+    response: recoveryAnswerSchema,
+  },
   "inf:devices:confirm-move": {
     effect: "change",
     surface: "host",

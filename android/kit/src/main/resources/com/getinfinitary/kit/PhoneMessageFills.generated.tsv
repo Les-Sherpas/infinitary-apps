@@ -5039,16 +5039,25 @@ secretsBringCannotTooLarge
 secretsBringNote		
 secretsBringPicks		
 secretsBringReplaces	version	
+secretsConfirmBackup	home	
+secretsConfirmRestore	home	
+secretsConfirmStartOver	home	
 secretsDeny		
 secretsDevicesNeedsWindowsHello	name	
 secretsEnrollConfirmHere		
 secretsEnrollConfirmOn	computer,home	
 secretsEnrollConfirmReason	device,home	
 secretsEnrollHomeReason	device	
+secretsEnrollOnComputer	computer	
+secretsEnrollUse	device	
 secretsHistoryExportTitle		
 secretsKeyOpenTitle		
 secretsKeySaveMessage		
 secretsKeySaveTitle		
+secretsLocalBackup		
+secretsLocalReset		
+secretsLocalRestore		
+secretsLocalStandby		
 secretsMacConfirmAlways	count,home	
 secretsMacConfirmBring	home	
 secretsMacConfirmRows	count,home	count
@@ -5061,6 +5070,7 @@ secretsMoveReplaceReason
 secretsMoveWaitingBody		
 secretsMoveWaitingRetry		
 secretsMoveWaitingTitle		
+secretsNeedApprover		
 secretsPcCode	code	
 secretsPcNoHello	home	
 secretsPcNotConfirmed		
@@ -5090,8 +5100,10 @@ secretsRowsOn	computer
 secretsRowsOnce		
 secretsRowsTicked		
 secretsRowsTitle	count	count
+secretsStartOverNote		
 secretsWindowAdded	computer,secret	
 secretsWindowApprover	computer,device	
+secretsWindowBackup	computer	
 secretsWindowCancelled	computer,secret	
 secretsWindowDecision	computer,decision	
 secretsWindowEnded	computer,secret	
@@ -5099,6 +5111,8 @@ secretsWindowForgot	computer,secret
 secretsWindowHistory	computer	
 secretsWindowNamedDecision	computer,decision,secret	
 secretsWindowReplaced	computer,secret	
+secretsWindowRestore	computer	
+secretsWindowStartOver	computer	
 sentFilePasted		
 sentPictureGone		
 sentPictureUnnamed		

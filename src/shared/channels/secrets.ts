@@ -34,8 +34,7 @@ export type RestartLock = z.infer<typeof restartLockSchema>;
  * asked for each action, and a use's rehearsal stays on the home.
  */
 export const secretsChannels = {
-  // A phone's approvals (docs/secrets.md, "Remote decisions"): a paired view asks, and only
-  // an enrolled key's signature or the captain's confirmation on the home changes anything.
+  // Pairing lets a device read approvals, not grant them (docs/secrets.md, "Remote decisions").
   "inf:secrets:approvals": {
     effect: "read",
     surface: "core",
@@ -52,10 +51,8 @@ export const secretsChannels = {
   },
   /**
    * Setting up an approving device confirmed on a computer that controls the
-   * first mate (docs/secrets.md, "Setting up from a computer that controls
-   * it"), only while the home cannot confirm the person: that computer's own
-   * program sends the card's one-time pass once its system confirmed the
-   * person, and the home answers only the window it raised the card for.
+   * first mate. Only the asking program spends the pass, with a signature
+   * over the proposed authority whenever the home sends a challenge.
    */
   "inf:secrets:enroll-confirm": {
     effect: "change",

@@ -7,7 +7,7 @@ import type { HostCapabilities } from "../host";
 import type { AppPaths } from "../paths";
 import type { PlacedSessions } from "../placed/placedSessions";
 import { appCommandFolders } from "./commandFolders";
-import { SECRET_APPROVER_FROM_CONTROLLER, SIGNED_SECRET_REMOVALS } from "./fromAWindow";
+import { SIGNED_SECRET_REMOVALS } from "./fromAWindow";
 import { hostSecretsInstall, startSecrets } from "./wiring";
 
 type SecretsOptions = Parameters<typeof startSecrets>[0];
@@ -71,10 +71,10 @@ export function startHomeSecrets({
       const device = devices.list().find((listed) => listed.id === id);
       return !device || approvesSecretUses(device);
     },
-    // Never a phone or a computer that only runs work (docs/secrets.md, "Setting up from a computer that controls it").
-    controller: (id) =>
-      workDevices.viewSupports(id, SECRET_APPROVER_FROM_CONTROLLER) &&
-      devices.list().some((device) => device.id === id && isControllingComputer(device)),
+    controller: (id) => {
+      const device = deviceById(id);
+      return !!device && isControllingComputer(device) && device.abilities?.control.on !== false;
+    },
     note: (line) => broadcastEvent({ type: "firstmate_note", ...saidLine(line), tone: "info" }),
   });
   workDevices.onViewDevice(() => emit("inf:secrets:changed", {}));

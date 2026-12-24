@@ -1115,6 +1115,7 @@ export class Shell {
       ...(this.options.returnHost ? { returnHost: this.options.returnHost } : {}),
       ...(this.options.approver ? { approver: this.options.approver } : {}),
       ...(this.options.secretClipboard ? { secretClipboard: this.options.secretClipboard } : {}),
+      ...(this.options.secretRecovery ? { secretRecovery: this.options.secretRecovery } : {}),
       ...(this.options.ownAuthentication
         ? { ownAuthentication: this.options.ownAuthentication }
         : {}),
