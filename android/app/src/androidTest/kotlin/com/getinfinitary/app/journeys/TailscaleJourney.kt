@@ -7,10 +7,13 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiObject2
 import com.getinfinitary.app.PhoneApp
 import com.getinfinitary.app.PhoneHome
+import com.getinfinitary.kit.PhoneReach
+import com.getinfinitary.kit.PhoneTailscaleRoutePolicy
 import com.getinfinitary.kit.PhoneTailscaleStandIn
 import com.getinfinitary.kit.PhoneTailscaleState
 import com.getinfinitary.kit.StandInSocks5
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.delay
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -36,6 +39,10 @@ import org.junit.runner.RunWith
 class TailscaleJourney : Journey() {
     private val socks = StandInSocks5(PASSWORD) { asked -> if (asked.startsWith("$TAILNET_ADDRESS:")) asked.substringAfterLast(':').toInt() else null }
     private val tailscale = PhoneTailscaleStandIn(proxy = socks.proxy)
+    private lateinit var phone: PhoneHome
+
+    /** Set once the link joined answers directly, so the device's turn waits for that answer. */
+    @Volatile private var answersDirectly = false
 
     @After fun closeTheProxy() = socks.close()
 
@@ -73,6 +80,7 @@ class TailscaleJourney : Journey() {
         val through = socks.forwarded
         settingsReveal(By.res("add-computer"), "Add another computer under the computer's row")
         tap(By.res("add-computer"))
+        answersDirectly = true
         submitLink(directAndTailscale(linkFrom("link")))
         reach()
         tap(By.res("settings-button"))
@@ -94,9 +102,19 @@ class TailscaleJourney : Journey() {
     private fun useStandIn() {
         instrumentation.runOnMainSync {
             val app = instrumentation.targetContext.applicationContext as PhoneApp
-            val home = PhoneHome(app, MainScope(), app.packageManager.getPackageInfo(app.packageName, 0).versionName, tailscaleBackend = tailscale)
-            PhoneApp::class.java.getDeclaredField("home").apply { isAccessible = true }.set(app, home)
+            phone = PhoneHome(app, MainScope(), app.packageManager.getPackageInfo(app.packageName, 0).versionName, tailscaleBackend = tailscale, tailscaleLead = ::lead)
+            PhoneApp::class.java.getDeclaredField("home").apply { isAccessible = true }.set(app, phone)
         }
+    }
+
+    /**
+     * The app's lead, then as long as a direct answer is still on its way: an emulator drawing Home brings one up to
+     * 1.8 s after the round began, past the lead, and the app then rightly dials the device beside it. A round that dials
+     * the device without waiting for its turn, or still does once the direct answer won, is counted as before.
+     */
+    private suspend fun lead() {
+        delay(PhoneTailscaleRoutePolicy.TAILSCALE_LEAD_MS)
+        while (answersDirectly && (phone.screen.value as? PhoneHome.Screen.Joined)?.session?.reach?.value != PhoneReach.InReach) delay(20)
     }
 
     /** Tab moves through the first screen's controls until `target` holds the focus, then Enter presses it. */

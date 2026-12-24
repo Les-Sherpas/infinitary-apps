@@ -87,6 +87,8 @@ class PhoneHome(
     private val appVersion: String?,
     /** The Tailscale device: the Go library, or a journey's stand-in (`PhoneTailscaleStandIn`). */
     tailscaleBackend: PhoneTailscaleBackend = LibraryTailscale(),
+    /** A journey's own wait for the device's turn in a dial round (`TailscaleJourney`); the app keeps the route's. */
+    private val tailscaleLead: (suspend () -> Unit)? = null,
     private val alerts: CardAlerts? = null,
     /** The system's question before a Secrets approval is signed or a computer that keeps a copy takes over. */
     val prompt: ApprovalPrompt = ApprovalPrompt(),
@@ -202,6 +204,7 @@ class PhoneHome(
     )
     private val tailscaleRoute = object : PhoneTailscaleRoute {
         override val enabled: Boolean get() = tailscale.enabled.value
+        override suspend fun lead() = tailscaleLead?.invoke() ?: super.lead()
         override suspend fun proxy(waitMs: Long): PhoneTailscaleProxy? = tailscale.activeProxy(waitMs)
     }
     private val tailscaleReport = PhoneTailscaleReporter(scope)
