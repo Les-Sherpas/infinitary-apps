@@ -1,4 +1,5 @@
 import { generateKeyPairSync, sign } from "node:crypto";
+import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -189,6 +190,38 @@ it("hands off a new removal when the Mac's previous question expired unread", as
   });
   await fromMac(() => settings.action({ kind: "answer", pass: occupied.confirm.pass }));
   expect((await fromMac(() => settings.view())).question).toEqual(delivered);
+  expect(backend.authority()).toMatchObject({ rules: [rule], devices: [device] });
+});
+
+// docs/secrets.md, "Signed removals": the home holds a removal's question for 300
+// seconds, and a handed-off one was started in the first mate's own window.
+it("drops a handed-off removal past its deadline and says so in both windows", async () => {
+  const { backend, device, rule, now, setTime, disableLocalConfirmation } = await setup();
+  const settings = new SecretsSettings({
+    open: async () => backend,
+    approvingMac: (pair) => pair === device.paired,
+    now,
+    raise: () => {},
+    withdraw: () => {},
+    changed: () => {},
+  });
+  const fromMac = <T>(work: () => T) =>
+    asAView(work, { view: device.paired, changes: [SIGNED_SECRET_REMOVALS] });
+  disableLocalConfirmation();
+  const home = (await settings.action({ kind: "forget-device", device: device.device })).question;
+  if (!home) throw new Error("Expected a removal question at home");
+  await settings.action({ kind: "answer", pass: home.confirm.pass });
+  const delivered = (await fromMac(() => settings.view())).question;
+  if (!delivered?.removal) throw new Error("Expected the handed-off question on the Mac");
+
+  setTime(delivered.removal.expires - 1);
+  expect((await fromMac(() => settings.view())).question).toEqual(delivered);
+  setTime(delivered.removal.expires);
+  const late = await fromMac(() => settings.view());
+  expect(late.question).toBeNull();
+  expect(late.message).toBe(m.settingsSecretsRemovalExpired());
+  expect((await settings.view()).message).toBe(m.settingsSecretsRemovalExpired());
+  await fromMac(() => settings.action({ kind: "answer", pass: delivered.confirm.pass }));
   expect(backend.authority()).toMatchObject({ rules: [rule], devices: [device] });
 });
 
