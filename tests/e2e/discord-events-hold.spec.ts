@@ -55,7 +55,7 @@ test.afterEach(async () => {
   launched = undefined;
 });
 
-test("a task held until a member posts in a Discord channel starts again on that member's message, not the bot's or another member's", async () => {
+test("a task's hold until a member posts in a Discord channel ends on that member's message, not the bot's or another member's", async () => {
   const userDataDir = scratchDir("infinitary-discord-hold-");
   const db = openDatabase(userDataDir);
   seedTask(new TaskService({ db, strict: true }), {

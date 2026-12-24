@@ -339,7 +339,7 @@ describe("a message posted in a channel or thread", () => {
 });
 
 describe("a thread or forum post opened", () => {
-  it("is told by channel, thread, who opened it, time and link, a thread from an old message included; the bot's own are not", async () => {
+  it("is told by channel, thread, who opened it, time and link, a thread from an old message included; the bot's own and private ones are not", async () => {
     const h = await discordEvents();
     const old = h.post(-86_400, { channel: S.general, by: JO });
     h.discord.openThread({ channel: S.general, by: JO, name: "Before", at: h.at() - 1000 });
@@ -352,6 +352,13 @@ describe("a thread or forum post opened", () => {
     h.discord.openThread({ channel: S.general, by: SAM, name: "Follow-up", at, from: old });
     h.discord.openThread({ channel: S.general, by: BOT, name: "The bot's", at: at + 1 });
     h.discord.openThread({ channel: S.releases, by: JO, name: "Elsewhere", at: at + 2 });
+    h.discord.openThread({
+      channel: S.general,
+      by: JO,
+      name: "Private",
+      at: at + 5,
+      private: true,
+    });
     const post = h.discord.openThread({
       channel: S.ideas,
       by: DEPLOYS,
@@ -599,6 +606,52 @@ describe("a look Discord refuses", () => {
     expect(h.served()).toBe("");
     await h.tick(4);
     expect(h.served()).toContain(`/${posted}`);
+  });
+
+  // The approved plan's "a restart misses nothing", on a backlog longer than Discord allows in one go.
+  it("at a later page tells what it read, and the next look goes on from there", async () => {
+    const h = await discordEvents();
+    for (const [event, channel, by] of [
+      ["message_posted", S.general, JO],
+      ["direct_message", S.direct, SAM],
+    ] as const) {
+      const filter = event === "message_posted" ? { channel } : {};
+      const first = await h.look(event, null, filter);
+      const posted = Array.from({ length: 450 }, (_, n) => h.post(10 + n, { channel, by }));
+      const told: string[][] = [];
+      let { cursor } = first;
+      for (let look = 0; look < 3; look += 1) {
+        h.discord.allow(`${channel}/messages`, 2);
+        const looked = await h.look(event, cursor, filter);
+        cursor = looked.cursor;
+        told.push(looked.items.map((item) => item.id));
+        await h.tick(2);
+      }
+      expect(told).toEqual([posted.slice(0, 200), posted.slice(200, 400), posted.slice(400)]);
+    }
+  });
+
+  it("at a later page of the search tells what it read, mentions and replies alike, and gets past a busy ten minutes", async () => {
+    const h = await discordEvents();
+    let { cursor } = await h.look("mentioned", null);
+    const bots = h.post(5, { channel: S.general, by: BOT });
+    // Four a second, so ten minutes hold more than one look is allowed to read.
+    const posted = Array.from({ length: 400 }, (_, n) =>
+      h.post(10 + n / 4, {
+        channel: S.general,
+        by: JO,
+        ...(n % 2 ? { replyTo: bots } : { mentions: [SAM] }),
+      }),
+    );
+    const told: string[] = [];
+    for (let look = 0; look < 12; look += 1) {
+      h.discord.allow("messages/search", 5);
+      const looked = await h.look("mentioned", cursor);
+      cursor = looked.cursor;
+      told.push(...looked.items.map((item) => item.id));
+      await h.tick(5);
+    }
+    expect(told.toSorted()).toEqual(posted.toSorted());
   });
 
   it("signs the row out when Discord refuses the token, then asks Discord for nothing until a new one is pasted", async () => {

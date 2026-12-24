@@ -102,6 +102,8 @@ export type DiscordStandInOpen = {
   from?: string;
   /** A forum post's first message. */
   words?: string;
+  /** A private thread the bot was added to, which only the server's active list names. */
+  private?: boolean;
 };
 
 type NextAnswer = { status: number; body: unknown; headers?: Record<string, string> };
@@ -117,7 +119,7 @@ export type DiscordStandIn = {
   messages: DiscordStandInMessage[];
   /** Post a message as Discord would list it; answers its id. */
   post: (message: DiscordStandInPost) => string;
-  /** Open a public thread, or a forum post; answers its id. */
+  /** Open a thread, or a forum post; answers its id. */
   openThread: (thread: DiscordStandInOpen) => string;
   /** Archive a thread at a time, which moves it to its channel's archived list. */
   archiveThread: (id: string, at: number) => void;
@@ -129,6 +131,8 @@ export type DiscordStandIn = {
   readsHistory: (on: boolean) => void;
   /** Answer the next API request with Discord's 429 for a route's limit, or its global limit. */
   limitNext: (retryAfter: number | undefined, global?: boolean) => void;
+  /** Answer this many more requests whose path ends so, then Discord's 429 for that route until set again. */
+  allow: (tail: string, requests: number) => void;
   /** Answer the next API request with Discord's 403 for a missing permission. */
   forbidNext: () => void;
   /** The person turned off direct messages from the server's members: the bot's direct message answers 403, as Discord did. */
@@ -145,6 +149,19 @@ export type DiscordStandIn = {
   inServer: (on: boolean) => void;
   close: () => Promise<void>;
 };
+
+/** Discord's 429, for one route or, with `global`, for every one. */
+const limited = (retryAfter: number | undefined, global: boolean): NextAnswer => ({
+  status: 429,
+  body: {
+    message: "You are being rate limited.",
+    ...(retryAfter === undefined ? {} : { retry_after: retryAfter }),
+    global,
+  },
+  headers: global
+    ? { "x-ratelimit-global": "true", "x-ratelimit-scope": "global" }
+    : { "x-ratelimit-scope": "user" },
+});
 
 /** Discord's snowflake for a time, so message ids sort as their times do. */
 function snowflake(at: number, n: number): string {
@@ -164,6 +181,7 @@ export async function serveDiscord(
   let history = true;
   const unindexed = new Set<string>();
   const next: NextAnswer[] = [];
+  const allowed = new Map<string, number>();
   const requests: DiscordStandInRequest[] = [];
   let counter = 0;
   let served = 0;
@@ -540,7 +558,9 @@ export async function serveDiscord(
         const when = (each: (typeof threads)[number]) =>
           Date.parse(each.thread_metadata.archive_timestamp);
         const archived = threads
-          .filter((each) => each.parent_id === id && each.thread_metadata.archived)
+          .filter(
+            (each) => each.parent_id === id && each.type !== 12 && each.thread_metadata.archived,
+          )
           .filter((each) => !before || when(each) < Date.parse(before))
           .toSorted((a, b) => when(b) - when(a));
         return {
@@ -561,13 +581,14 @@ export async function serveDiscord(
     from?: string,
     at = start + 50 * 60_000,
     owner: string = S.bot.id,
+    hidden = false,
   ) => {
     const thread = {
       id: from ?? snowflake(at, counter++),
       guild_id: S.server.id,
       parent_id: parent,
       owner_id: owner,
-      type: parent === S.releases ? 10 : 11,
+      type: hidden ? 12 : parent === S.releases ? 10 : 11,
       name,
       message_count: 0,
       thread_metadata: {
@@ -611,7 +632,7 @@ export async function serveDiscord(
   };
   const openThread = (given: DiscordStandInOpen): string => {
     const owner = typeof given.by === "string" ? given.by : given.by.webhook;
-    const { id } = newThread(given.channel, given.name, given.from, given.at, owner);
+    const { id } = newThread(given.channel, given.name, given.from, given.at, owner, given.private);
     // A forum post's first message has the post's own id.
     if (given.words !== undefined)
       post({ channel: id, by: given.by, words: given.words, at: given.at }, id);
@@ -668,6 +689,15 @@ export async function serveDiscord(
         return answer(401, { message: "401: Unauthorized", code: 0 });
       const queued = next.shift();
       if (queued) return answer(queued.status, queued.body, queued.headers);
+      const route = [...allowed.keys()].find((tail) => path.endsWith(tail));
+      if (route !== undefined) {
+        const left = allowed.get(route) ?? 0;
+        if (left === 0) {
+          const { status, body: said, headers } = limited(60, false);
+          return answer(status, said, headers);
+        }
+        allowed.set(route, left - 1);
+      }
       const result = api(
         request.method ?? "GET",
         path,
@@ -706,18 +736,10 @@ export async function serveDiscord(
     readsHistory: (on) => {
       history = on;
     },
-    limitNext: (retryAfter, global = false) =>
-      next.push({
-        status: 429,
-        body: {
-          message: "You are being rate limited.",
-          ...(retryAfter === undefined ? {} : { retry_after: retryAfter }),
-          global,
-        },
-        headers: global
-          ? { "x-ratelimit-global": "true", "x-ratelimit-scope": "global" }
-          : { "x-ratelimit-scope": "user" },
-      }),
+    limitNext: (retryAfter, global = false) => next.push(limited(retryAfter, global)),
+    allow: (tail, requests) => {
+      allowed.set(tail, requests);
+    },
     forbidNext: () =>
       next.push({ status: 403, body: { message: "Missing Permissions", code: 50013 } }),
     closeDirect: () => {

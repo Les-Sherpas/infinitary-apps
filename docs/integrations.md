@@ -572,7 +572,7 @@ A Discord row tells four events (`src/core/integrations/providers/discord/discor
 
 - "A message is posted in a channel or thread" (`message_posted`), every two minutes: a message by anyone but the bot in the one channel or thread its required `channel` names, by ID or by a link; a thread's messages come only by naming the thread, and joins, pins and other notices are left out.
   Its optional `from`, a member's ID or a mention such as `<@123456789012345678>`, tells only that member's.
-- "A thread or forum post opens" (`thread_opened`), every five minutes: a public thread or a post opened by anyone but the bot in the one text, announcement or forum channel its required `channel` names.
+- "A thread or forum post opens" (`thread_opened`), every five minutes: a public thread or a post, never a private thread, opened by anyone but the bot in the one text, announcement or forum channel its required `channel` names.
 - "Someone mentions you or the bot" (`mentioned`), every five minutes: a message by anyone but the bot that mentions the person or the bot by name, or replies to one of the bot's messages, in every server the bot is in, or in the one its optional `server` names by ID or by a link into it; a mention of a role or of everyone is not told.
 - "You message the bot directly" (`direct_message`), every two minutes: the person's own direct message to the bot.
 
@@ -591,6 +591,8 @@ Each rule keeps its own cursor, made of Discord's own IDs and times:
 - Mentions: an ID ten minutes before the newest mention found, with the mentions already found after it, because Discord's search can find a message some minutes after it is posted.
   A look asks each server's search twice, for mentions and for replies to the bot, oldest first, 25 at a time, up to ten pages with something new.
   A mention the search finds more than ten minutes after a newer one is missed.
+- When Discord refuses a later page of messages or of the search, such as with a 429, the look tells what it read and the next goes on from there; a refused first page fails the look.
+  A mention look refused before it reaches anything new goes on from the last one read, not ten minutes before it, so a busy ten minutes cannot hold it in place; one the search finds late in that stretch is missed.
 - A first look places the cursor at the newest one and tells nothing; a first mention look starts a minute before this computer's clock.
 
 A channel the bot cannot read fails the first look with Discord's code and words, and the rule keeps its place.

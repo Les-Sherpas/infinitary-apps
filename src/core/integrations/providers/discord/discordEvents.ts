@@ -61,6 +61,8 @@ const NAMES_KEPT = 500;
 
 /** Message types that are someone's message: a plain one, a reply, and an app command's answers. */
 const WRITTEN = new Set([0, 19, 20, 23]);
+/** The type of a thread only its members see. */
+const PRIVATE_THREAD = 12;
 /** Channel types a thread can open in: text, announcement, forum and media. */
 const HOLDS_THREADS = new Set([0, 5, 15, 16]);
 
@@ -175,6 +177,21 @@ export class DiscordLookError extends Error {}
 type LookContext = Pick<DiscordActionContext, "bot" | "you" | "request">;
 type Filter = Record<string, string> | undefined;
 
+/**
+ * A page of a list read oldest first. Refused after the first page, it
+ * answers nothing, so the look tells what it read and the next goes on from
+ * there: failing it would read the same pages again each time, and never
+ * get past a backlog longer than Discord allows in one go.
+ */
+async function pageAfter<T>(first: boolean, read: () => Promise<T>): Promise<T | undefined> {
+  try {
+    return await read();
+  } catch (error) {
+    if (first) throw error;
+    return undefined;
+  }
+}
+
 /** Read through, failing the look with Discord's refusal. */
 async function ask(
   context: LookContext,
@@ -281,12 +298,12 @@ export function discordEventLooks(now: () => number) {
     const found: Raw[] = [];
     let at = from;
     for (let page = 0; page < PAGES; page += 1) {
-      const listed = asList(
-        await ask(context, {
-          path: `channels/${channel}/messages`,
-          query: { after: at, limit: String(DISCORD_READ_MAX) },
-        }),
-      ).filter((message) => idOf(message));
+      const query = { after: at, limit: String(DISCORD_READ_MAX) };
+      const answer = await pageAfter(page === 0, () =>
+        ask(context, { path: `channels/${channel}/messages`, query }),
+      );
+      if (answer === undefined) break;
+      const listed = asList(answer).filter((message) => idOf(message));
       found.push(...listed);
       at = listed.reduce((newest, message) => later(newest, idOf(message) as string), at);
       if (listed.length < DISCORD_READ_MAX) break;
@@ -424,7 +441,10 @@ export function discordEventLooks(now: () => number) {
   ) => {
     const active = asList(
       asRaw(await ask(context, { path: `guilds/${server}/threads/active` })).threads,
-    ).filter((thread) => text(thread.parent_id) === channel);
+    ).filter(
+      // The server's active list holds the private threads the bot was added to as well.
+      (thread) => text(thread.parent_id) === channel && thread.type !== PRIVATE_THREAD,
+    );
     const found = new Map(active.map((thread) => [text(thread.id), thread]));
     let before: string | undefined;
     let whole = false;
@@ -540,58 +560,91 @@ export function discordEventLooks(now: () => number) {
     return words ?? whoWords(undefined, owner, "");
   };
 
-  /** What one server's search answers for a query, oldest first; `cut` is the last one read when more remain. */
-  const searched = async (
+  /** One page of a server's search for a query, oldest first, after an id. */
+  const searchPage = async (
     context: LookContext,
     server: { id: string; words: string },
     query: DiscordCall["query"],
-    place: SearchPlace,
-  ): Promise<{ messages: Raw[]; cut?: string }> => {
-    const seen = new Set(place.seen);
-    const messages: Raw[] = [];
-    let at = place.from;
-    // Only pages with something new count, so a busy ten minutes is still read past.
-    for (let fresh = 0; ; ) {
-      const answer = asRaw(
-        await ask(
-          context,
-          {
-            path: `guilds/${server.id}/messages/search`,
-            query: {
-              ...query,
-              min_id: at,
-              sort_by: "timestamp",
-              sort_order: "asc",
-              limit: String(SEARCH_PAGE),
-              // Left out, Discord skips messages in age-restricted channels without saying so.
-              include_nsfw: "true",
-            },
+    from: string,
+  ): Promise<{ listed: Raw[]; more: boolean }> => {
+    const answer = asRaw(
+      await ask(
+        context,
+        {
+          path: `guilds/${server.id}/messages/search`,
+          query: {
+            ...query,
+            min_id: from,
+            sort_by: "timestamp",
+            sort_order: "asc",
+            limit: String(SEARCH_PAGE),
+            // Left out, Discord skips messages in age-restricted channels without saying so.
+            include_nsfw: "true",
           },
-          server.words,
-        ),
+        },
+        server.words,
+      ),
+    );
+    // Discord answers 202 with no list while it builds a server's search.
+    if (!Array.isArray(answer.messages))
+      throw new DiscordLookError(
+        // i18n-exempt: words served to the agents, which stay English
+        `Discord is still preparing the search of ${server.words}${text(answer.message) ? ` ("${text(answer.message)}")` : ""}; the next look tries again.`,
       );
-      // Discord answers 202 with no list while it builds a server's search.
-      if (!Array.isArray(answer.messages))
-        throw new DiscordLookError(
-          // i18n-exempt: words served to the agents, which stay English
-          `Discord is still preparing the search of ${server.words}${text(answer.message) ? ` ("${text(answer.message)}")` : ""}; the next look tries again.`,
+    const listed = answer.messages
+      .map((group) => {
+        const each = asList(Array.isArray(group) ? group : [group]);
+        return each.find((message) => message.hit === true) ?? each[0] ?? {};
+      })
+      .filter((message) => {
+        const id = idOf(message);
+        return id !== undefined && after(id, from);
+      });
+    return { listed, more: listed.length > 0 && Number(answer.total_results) > listed.length };
+  };
+
+  /**
+   * What one server's search answers for each query, oldest first. The
+   * queries share Discord's allowance for the server's search, so they are
+   * read a page each in turn: one after the other, a long first list would
+   * leave the second refused at its first page, look after look. `cut` is
+   * the last one read when more remain, and `stuck` says a refusal came
+   * before anything new, so the same place would be refused there again.
+   */
+  const searched = async (
+    context: LookContext,
+    server: { id: string; words: string },
+    queries: readonly DiscordCall["query"][],
+    place: SearchPlace,
+  ) => {
+    const seen = new Set(place.seen);
+    const lists = queries.map((query) => ({
+      query,
+      messages: [] as Raw[],
+      at: place.from,
+      fresh: 0,
+      more: true,
+      cut: undefined as string | undefined,
+      stuck: false,
+    }));
+    for (let first = true; lists.some((list) => list.more); first = false)
+      for (const list of lists.filter((each) => each.more)) {
+        const page = await pageAfter(first, () => searchPage(context, server, list.query, list.at));
+        if (!page) {
+          Object.assign(list, { more: false, cut: list.at, stuck: list.fresh === 0 });
+          continue;
+        }
+        list.messages.push(...page.listed);
+        list.at = page.listed.reduce(
+          (newest, message) => later(newest, idOf(message) as string),
+          list.at,
         );
-      const from = at;
-      const listed = answer.messages
-        .map((group) => {
-          const each = asList(Array.isArray(group) ? group : [group]);
-          return each.find((message) => message.hit === true) ?? each[0] ?? {};
-        })
-        .filter((message) => {
-          const id = idOf(message);
-          return id !== undefined && after(id, from);
-        });
-      messages.push(...listed);
-      at = listed.reduce((newest, message) => later(newest, idOf(message) as string), at);
-      if (listed.length === 0 || Number(answer.total_results) <= listed.length) return { messages };
-      if (listed.some((message) => !seen.has(idOf(message) as string))) fresh += 1;
-      if (fresh >= PAGES) return { messages, cut: at };
-    }
+        // Only pages with something new count, so a busy ten minutes is still read past.
+        if (page.listed.some((message) => !seen.has(idOf(message) as string))) list.fresh += 1;
+        list.more = page.more && list.fresh < PAGES;
+        if (page.more && !list.more) list.cut = list.at;
+      }
+    return lists;
   };
 
   const lookMentions = async (
@@ -618,19 +671,29 @@ export function discordEventLooks(now: () => number) {
     const found = new Map<string, { message: Raw; server: { id: string; words: string } }>();
     const toBot = new Set<string>();
     let read: string | undefined;
-    for (const server of servers) {
-      const named = await searched(context, server, { mentions: [you, context.bot] }, place);
-      const replies = await searched(context, server, { replied_to_user_id: context.bot }, place);
-      for (const message of replies.messages) toBot.add(idOf(message) as string);
-      for (const message of [...named.messages, ...replies.messages])
-        found.set(idOf(message) as string, { message, server });
-      for (const { cut } of [named, replies])
-        if (cut !== undefined) read = read === undefined ? cut : earlier(read, cut);
-    }
+    let stuck = false;
+    const replies = { replied_to_user_id: context.bot };
+    for (const server of servers)
+      for (const list of await searched(
+        context,
+        server,
+        [{ mentions: [you, context.bot] }, replies],
+        place,
+      )) {
+        for (const message of list.messages) {
+          const id = idOf(message) as string;
+          found.set(id, { message, server });
+          if (list.query === replies) toBot.add(id);
+        }
+        if (list.cut !== undefined) read = read === undefined ? list.cut : earlier(read, list.cut);
+        stuck ||= list.stuck;
+      }
     const newest = [...found.keys()].reduce(later, place.from);
     // The place follows the newest mention found, not this computer's clock, and
     // never passes the last one read of a list with more to read.
-    const next = later(place.from, idAt(msOf(earlier(newest, read ?? newest)) - SEARCH_LATE_MS));
+    const stop = earlier(newest, read ?? newest);
+    // A list refused before anything new gives up the look back, or it would never get further.
+    const next = stuck ? stop : later(place.from, idAt(msOf(stop) - SEARCH_LATE_MS));
     const passed = new Set(place.seen);
     const saved = JSON.stringify({
       from: next,
