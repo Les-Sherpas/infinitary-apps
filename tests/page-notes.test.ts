@@ -56,7 +56,9 @@ it("has a notes folder for every page that may not grow", () => {
   expect(missing).toEqual([]);
   expect(Object.keys(PAGE_NOTES)).toEqual(
     expect.arrayContaining(
-      ["testing", "test-cohorts", "axi-commands", "android", "helper", "files"].map((name) => `docs/${name}.md`),
+      ["testing", "test-cohorts", "axi-commands", "android", "helper", "files"].map(
+        (name) => `docs/${name}.md`,
+      ),
     ),
   );
 });
@@ -79,7 +81,10 @@ it("counts neither a broken line nor a drawn table row as growth", () => {
   const drawn = (rows: string[]) => [START, "| Store |", "| --- |", ...rows, END].join("\n");
   git("init", "-q", "-b", "main");
   write("docs/helper/README.md", "# Helper notes\n");
-  write(page, `# Helper\n\nA move waits for the turn, its commands and its page.\n\n${drawn(["| Evidence |"])}\n`);
+  write(
+    page,
+    `# Helper\n\nA move waits for the turn, its commands and its page.\n\n${drawn(["| Evidence |"])}\n`,
+  );
   git("add", "-A");
   git("commit", "-q", "-m", "docs(move): say what a move waits for");
   const base = git("rev-parse", "HEAD");

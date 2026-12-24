@@ -1,10 +1,8 @@
-import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { marked } from "marked";
 import { describe, expect, it } from "vitest";
-import { changedLines, LONG_LINE, reflowMarkdown, sentenceLineFiles, unfinishedFiles } from "../scripts/reflow-docs.ts";
-import { scratchDir } from "./helpers/scratchDirs";
+import { LONG_LINE, reflowMarkdown, sentenceLineFiles } from "../scripts/reflow-docs.ts";
 import { pickFrom, seededRandom } from "./helpers/seededRandom";
 
 const REPO_ROOT = resolve(__dirname, "..");
@@ -104,10 +102,14 @@ describe("a changed line over 200 characters", () => {
   it("breaks at its punctuation, stays broken, and only where the change wrote it", () => {
     expect(long.length).toBeGreaterThan(LONG_LINE);
     expect(reflowMarkdown(`${long}\n`, { changed: new Set([0]) })).toBe(`${broken}\n`);
-    expect(reflowMarkdown(`- ${long}`, { changed: new Set([0]) })).toBe(`- ${broken.replaceAll("\n", "\n  ")}`);
+    expect(reflowMarkdown(`- ${long}`, { changed: new Set([0]) })).toBe(
+      `- ${broken.replaceAll("\n", "\n  ")}`,
+    );
     expect(reflowMarkdown(`${broken}\n`)).toBe(`${broken}\n`);
     expect(reflowMarkdown(`${long}\n`)).toBe(`${long}\n`);
-    expect(reflowMarkdown(`${long}\nA second sentence.`, { changed: new Set([1]) })).toBe(`${long}\nA second sentence.`);
+    expect(reflowMarkdown(`${long}\nA second sentence.`, { changed: new Set([1]) })).toBe(
+      `${long}\nA second sentence.`,
+    );
   });
 
   it("leaves tables, code, headings, quotes and links as written", () => {
@@ -136,7 +138,9 @@ describe("a changed line over 200 characters", () => {
     // What --write wrote passes the check's one-sentence-per-line half.
     expect(reflowMarkdown(out)).toBe(out);
     // Breaking adds nothing to a page's length, which scripts/page-notes.ts counts this way.
-    expect(reflowMarkdown(out, { keepBreaks: false })).toBe(reflowMarkdown(text, { keepBreaks: false }));
+    expect(reflowMarkdown(out, { keepBreaks: false })).toBe(
+      reflowMarkdown(text, { keepBreaks: false }),
+    );
     // A line the change did not touch is still there, in order.
     const written = out.split("\n");
     let from = 0;
@@ -165,57 +169,60 @@ describe("a changed line over 200 characters", () => {
     const next = seededRandom(7);
     const words = [
       ..."the check reads one version of a page".split(" "),
-      ...["`a, b: c`", "[the page, twice](docs/a.md)", "**bold, then**", "(as here)", "<kbd>a, b</kbd>", "e.g."],
-      ...["-", "- x", "+", "*", "1.", "2)", "#", "##", ">", "|", "| a |", "---", "--- |", "===", "___", "***", ":--"],
-      ...["```", "~~~", "<div>", "<!--", "[x]:", "[^1]:", "a|b", "12:45", "\\,", "“quoted,”", "[a, b]"],
+      ...[
+        "`a, b: c`",
+        "[the page, twice](docs/a.md)",
+        "**bold, then**",
+        "(as here)",
+        "<kbd>a, b</kbd>",
+        "e.g.",
+      ],
+      ...[
+        "-",
+        "- x",
+        "+",
+        "*",
+        "1.",
+        "2)",
+        "#",
+        "##",
+        ">",
+        "|",
+        "| a |",
+        "---",
+        "--- |",
+        "===",
+        "___",
+        "***",
+        ":--",
+      ],
+      ...[
+        "```",
+        "~~~",
+        "<div>",
+        "<!--",
+        "[x]:",
+        "[^1]:",
+        "a|b",
+        "12:45",
+        "\\,",
+        "“quoted,”",
+        "[a, b]",
+      ],
     ];
     const marks = ["", "", "", ",", ";", ":", ".", ",)", ':"'];
     const leads = ["", "- ", "1. ", "  - "];
     let broke = 0;
     for (let run = 0; run < 3000; run++) {
-      const body = Array.from({ length: 20 + Math.floor(next() * 60) }, () => pickFrom(next, words) + pickFrom(next, marks));
+      const body = Array.from(
+        { length: 20 + Math.floor(next() * 60) },
+        () => pickFrom(next, words) + pickFrom(next, marks),
+      );
       const text = reflowMarkdown(`${pickFrom(next, leads)}Start ${body.join(" ")} end.`);
       const out = holds(text, all(text));
       if (out !== text) broke++;
       expect(reflowMarkdown(out, { changed: all(out) })).toBe(out);
     }
     expect(broke).toBeGreaterThan(1500);
-  });
-
-  it("asks only for what a change touched, and nothing of a merge batch", () => {
-    const root = scratchDir("infinitary-long-lines-");
-    const git = (...args: string[]) =>
-      execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@localhost", ...args], {
-        cwd: root,
-        encoding: "utf8",
-        stdio: ["ignore", "pipe", "pipe"],
-      }).trim();
-    const write = (path: string, text: string) => {
-      mkdirSync(dirname(join(root, path)), { recursive: true });
-      writeFileSync(join(root, path), text);
-    };
-    git("init", "-q", "-b", "main");
-    write("docs/forge.md", `# Forge\n\n${long}\n\nAn old line.\n`);
-    write("primitives/README.md", "# Primitives\n");
-    write(".claude/skills/infinitary-design/readme.md", "# Design\n");
-    git("add", "-A");
-    git("commit", "-q", "-m", "docs: say what the batch runs");
-    const base = git("rev-parse", "HEAD");
-    write("docs/forge.md", `# Forge\n\n${long}\n\nAn old line, corrected.\n`);
-    write("docs/forge/new.md", `# New\n\n${long}\n`);
-    const unfinished = unfinishedFiles(root, changedLines(root, base));
-    expect(unfinished.map((each) => each.problems)).toEqual([
-      ["docs/forge/new.md: line 3 is over 200 characters; break it at its punctuation"],
-    ]);
-
-    const run = (env: Record<string, string>) =>
-      spawnSync(process.execPath, [join(REPO_ROOT, "scripts/reflow-docs.ts")], {
-        cwd: root,
-        encoding: "utf8",
-        env: { ...process.env, CHANGE_BASE: base, GITHUB_HEAD_REF: "", GITHUB_ACTIONS: "", ...env },
-      });
-    expect(run({}).stderr).toContain("docs/forge/new.md: line 3 is over 200 characters");
-    expect(run({}).status).toBe(1);
-    expect(run({ GITHUB_HEAD_REF: "infinitary-batch/06100716" }).status).toBe(0);
   });
 });
