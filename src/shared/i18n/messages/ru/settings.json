@@ -2514,6 +2514,7 @@
   "settingsSecretsDeleteHistory": "Удалить историю",
   "settingsSecretsDeviceCode": "Код {code}",
   "settingsSecretsEndAllowance": "Закрыть доступ",
+  "settingsSecretsEndNotSaved": "Доступ закрыт, но сохранить это не удалось. Он может вернуться после перезапуска Infinitary. Если вернётся, закройте его ещё раз.",
   "settingsSecretsExportFailed": "Не удалось экспортировать историю.",
   "settingsSecretsExportHistory": "Экспортировать историю",
   "settingsSecretsFailedMissingBeside": "В копии не хватало файла, который нужен рядом с ней",

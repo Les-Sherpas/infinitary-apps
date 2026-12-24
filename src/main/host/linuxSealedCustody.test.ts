@@ -11,6 +11,7 @@ import { recoverSeal } from "@core/secrets/recoverSeal";
 import { sealRecovery } from "@core/secrets/recoveryArchive";
 import { copiedRoot, openSecretHome } from "@core/secrets/recoveryHome";
 import { stageRecovery } from "@core/secrets/recoveryStage";
+import { SavedTaskUses } from "@core/secrets/savedTaskUses";
 import { SecretsSettings } from "@core/secrets/settings";
 import { SecretVault } from "@core/secrets/vault";
 import { keepHalf, keepStandbyLock, readStandbyHalf, readStandbyLock } from "@core/standby/lock";
@@ -21,7 +22,15 @@ import type { Credentials, TpmProbe } from "./linuxCredentials";
 import { linuxSealedCustody, readCredential } from "./linuxSealedCustody";
 import { createLinuxSecretCustody } from "./linuxSecretCustody";
 
-const slots: CustodySlot[] = ["root", "authority-head", "post-quantum", "forge-sign-ins"];
+const slots: CustodySlot[] = [
+  "root",
+  "authority-head",
+  "task-uses-head",
+  "post-quantum",
+  "forge-sign-ins",
+];
+// A move seals each slot and reads it back.
+const moveSteps = slots.length * 2;
 const password = "disposable-login-password";
 const name = "Infinitary Secrets";
 const value = "calendar-staging-token";
@@ -150,7 +159,7 @@ describe("a selected Linux credential", () => {
   // readback boundary, then publication and retirement across a locked boot.
   it("keeps the original root until the whole verified store can reopen on its own", async () => {
     for (const store of [name, "Infinitary Standby Secrets"]) {
-      for (let interrupt = 1; interrupt <= 9; interrupt++) {
+      for (let interrupt = 1; interrupt <= moveSteps + 1; interrupt++) {
         const { ring, start, service, home } = fixture();
         const original = randomBytes(32);
         ring.slots.set("root", original);
@@ -169,17 +178,17 @@ describe("a selected Linux credential", () => {
               return service.encrypt(slot, bytes);
             },
             decrypt: (slot, blob) => {
-              if (step < 8) boundary();
+              if (step < moveSteps) boundary();
               return service.decrypt(slot, blob);
             },
           },
           store,
         );
         expect(await custody.read("root")).toEqual({ kind: "value", bytes: original });
-        expect(step).toBe(Math.min(interrupt, 8));
+        expect(step).toBe(Math.min(interrupt, moveSteps));
         ring.state = "locked";
         const restarted = start(true, service, store);
-        if (interrupt <= 8) {
+        if (interrupt <= moveSteps) {
           expect(ring.slots.get("root")).toEqual(original);
           expect(ring.slots.has("authority-head")).toBe(true);
           expect(await restarted.read("root")).toEqual({ kind: "locked" });
@@ -698,6 +707,46 @@ describe("a selected Linux credential", () => {
     expect((await (await open(dir, start(true))).vault.open("calendar"))?.value.toString()).toBe(
       value,
     );
+  });
+
+  // Intent: INF-17050, the captain's choice that Allow for this task holds
+  // through restarts, on a computer whose Secrets move to its TPM. A recovery
+  // resets every saved Allow, this one included.
+  it("keeps a task's allowance through the move and a restart, and drops it on recovery", async () => {
+    const { dir, ring, blobs, start, settings } = fixture();
+    const saved = async () => {
+      const home = await openSecretHome(dir, start(true));
+      if (typeof home === "string") throw new Error(home);
+      const keys = await RootKeys.open(home.custody, { initialize: false, hasRecords: true });
+      if (typeof keys === "string") throw new Error(keys);
+      return new SavedTaskUses(home.dir, keys, home.custody);
+    };
+    const { vault } = await open(dir, start(true), true);
+    await vault.put("calendar", "Calendar", Buffer.from(value));
+    const allowance = {
+      id: randomUUID(),
+      task: "calendar-sync",
+      program: "node",
+      secrets: [{ ref: "calendar", version: 1, revision: randomUUID() }],
+      since: 1000,
+    };
+    expect(await (await saved()).save(() => [allowance])).toBe(true);
+    ring.state = "locked";
+    const unlock = (recover: boolean) => ({
+      kind: "unlock" as const,
+      password: { value: password, create: false, ...(recover ? { recover } : {}) },
+    });
+    const first = settings(start(true));
+    await first.windowStatus();
+    expect((await first.action(unlock(false))).availability).toBe("available");
+    ring.state = "locked";
+    expect(await (await saved()).load()).toEqual([allowance]);
+    blobs.clear();
+    const closed = settings(start(true));
+    await closed.windowStatus();
+    expect((await closed.action(unlock(true))).availability).toBe("available");
+    ring.state = "locked";
+    expect(await (await saved()).load()).toEqual([]);
   });
 
   // Restore's confirmation boundary: the TPM may stop opening between a

@@ -66,6 +66,7 @@ import {
   type UseState,
   validInjection,
 } from "./requests";
+import { SavedTaskUses } from "./savedTaskUses";
 import { SecretCopies } from "./secretCopies";
 import { checkSignedUses } from "./signedUses";
 import { type TaskUse, type TaskUseSecret, TaskUses } from "./taskUses";
@@ -157,6 +158,7 @@ type Ready = {
   journal: UseJournal;
   local: LocalApprovals;
   remote: RemoteApprovals;
+  taskUses: { saved: SavedTaskUses; loaded: TaskUse[] };
 };
 
 type Ended = Exclude<UseState, "waiting" | "executing" | "completed">;
@@ -232,7 +234,7 @@ export class ProtectedSecrets implements SecretsBackend {
       current: () => this.custodyCurrent(),
       change: (work) => this.change(work),
     });
-    this.taskUses = new TaskUses(this.now);
+    this.taskUses = new TaskUses(this.now, ready?.taskUses.loaded);
     this.brokered = new BrokeredUses(ready, {
       now: this.now,
       stopped: () => this.recovering || this.retired,
@@ -282,6 +284,7 @@ export class ProtectedSecrets implements SecretsBackend {
       keys.destroy();
       return new ProtectedSecrets(options, authority);
     }
+    const saved = new SavedTaskUses(home.dir, keys, home.custody);
     return new ProtectedSecrets(options, "available", {
       home,
       keys,
@@ -290,6 +293,7 @@ export class ProtectedSecrets implements SecretsBackend {
       journal: await UseJournal.open(home.dir, keys, now),
       local: new LocalApprovals(options.authentication, now),
       remote: new RemoteApprovals(now),
+      taskUses: { saved, loaded: await saved.load() },
     });
   }
 
@@ -922,6 +926,8 @@ export class ProtectedSecrets implements SecretsBackend {
         program: program.path,
         secrets: records,
       });
+      // A yes that could not be saved still holds until Infinitary stops.
+      await this.saveTaskUses();
       // The captain's choice on INF-7917's plan: the run on the card starts
       // where it is too, as the later runs this allowance covers do.
       this.firstInPlace.add(request);
@@ -961,14 +967,36 @@ export class ProtectedSecrets implements SecretsBackend {
     return this.readAccess.list();
   }
 
-  /** The task allowances held now, for Settings; volatile like bounded reads. */
+  /** The task allowances held now, for Settings. */
   taskAllowances(): TaskUse[] {
     return this.taskUses.list();
   }
 
-  /** Ends one task allowance by its id, or every allowance one task holds; true when one ended. */
-  endTaskAllowance(which: { id: string } | { task: string }): boolean {
-    return this.taskUses.end(which);
+  /**
+   * Ends one task allowance by its id, or every allowance one task holds, and
+   * tells whether one ended. It covers nothing from the call on. Only with
+   * `saved` is the end sure to outlast a restart: an end custody refused can
+   * come back, so a caller the person asked tells them.
+   */
+  async endTaskAllowance(
+    which: { id: string } | { task: string },
+  ): Promise<{ ended: boolean; saved: boolean }> {
+    const ended = this.taskUses.end(which);
+    return { ended, saved: await this.saveTaskUses() };
+  }
+
+  /** Ends each allowance whose task closed at or after the time it was given, as at a start after tasks closed meanwhile. */
+  async endClosedTaskAllowances(closed: (task: string, since: number) => boolean): Promise<void> {
+    let ended = false;
+    for (const { id, task, since } of this.taskUses.list())
+      if (closed(task, since)) ended = this.taskUses.end({ id }) || ended;
+    // A start that could not read them holds none, and must not save that over them.
+    if (ended) await this.saveTaskUses();
+  }
+
+  /** Saves the allowances held now, retrying what an earlier save could not write; false when custody refused them. */
+  private async saveTaskUses(): Promise<boolean> {
+    return (await this.ready?.taskUses.saved.save(() => this.taskUses.list())) ?? true;
   }
 
   /**
@@ -1311,8 +1339,9 @@ export class ProtectedSecrets implements SecretsBackend {
         // The native head may have moved; reopening must reconcile the pending record.
         this.retired = true;
         this.unsettled = true;
+        // Retired, this owner runs nothing more; no one ended the task
+        // allowances, so the next start finds them saved.
         this.endReadAccess();
-        this.taskUses.end();
         throw error;
       }
     });
@@ -1509,6 +1538,7 @@ export class ProtectedSecrets implements SecretsBackend {
       this.endReadAccess();
       // Only this secret leaves the allowances naming it; another secret's write, such as a sign-in renewing its token, leaves them.
       this.taskUses.end({ ref });
+      await this.saveTaskUses();
       return this.ready?.vault.put(ref, label, value, options);
     });
   }
@@ -1530,6 +1560,7 @@ export class ProtectedSecrets implements SecretsBackend {
       this.secretWrites.set(ref, (this.secretWrites.get(ref) ?? 0) + 1);
       this.endReadAccess();
       this.taskUses.end({ ref });
+      await this.saveTaskUses();
       await this.ready?.vault.remove(ref);
       return true;
     });
@@ -1702,6 +1733,8 @@ export class ProtectedSecrets implements SecretsBackend {
       });
     } finally {
       this.recovering = false;
+      // A replacement that did not happen still ended them (`begin`).
+      if (!this.retired) await this.saveTaskUses();
     }
   }
 

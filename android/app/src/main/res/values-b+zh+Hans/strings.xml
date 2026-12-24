@@ -8419,6 +8419,7 @@
     <string name="settingsSecretsDeleteHistory">删除历史记录</string>
     <string name="settingsSecretsDeviceCode">代码 %1$s</string>
     <string name="settingsSecretsEndAllowance">结束访问</string>
+    <string name="settingsSecretsEndNotSaved">访问已结束，但未能保存这一更改。Infinitary 重启后，访问可能会恢复。如果恢复，请再次结束。</string>
     <string name="settingsSecretsExportFailed">无法导出历史记录。</string>
     <string name="settingsSecretsExportHistory">导出历史记录</string>
     <string name="settingsSecretsFailedMissingBeside">副本中缺少它旁边需要的文件</string>

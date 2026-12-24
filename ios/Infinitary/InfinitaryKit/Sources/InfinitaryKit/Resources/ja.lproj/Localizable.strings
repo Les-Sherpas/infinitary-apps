@@ -7573,6 +7573,7 @@
 "settingsSecretsDeleteHistory" = "履歴を削除";
 "settingsSecretsDeviceCode" = "コード %1$@";
 "settingsSecretsEndAllowance" = "アクセスを終了";
+"settingsSecretsEndNotSaved" = "アクセスは終了しましたが、それを保存できませんでした。Infinitary を再起動すると元に戻ることがあります。その場合は、もう一度終了してください。";
 "settingsSecretsExportFailed" = "履歴を書き出せませんでした。";
 "settingsSecretsExportHistory" = "履歴を書き出す";
 "settingsSecretsFailedMissingBeside" = "隣に必要なファイルがコピーにありませんでした";

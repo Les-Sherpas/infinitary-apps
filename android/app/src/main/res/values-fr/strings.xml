@@ -8981,6 +8981,7 @@
     <string name="settingsSecretsDeleteHistory">Supprimer l’historique</string>
     <string name="settingsSecretsDeviceCode">Code %1$s</string>
     <string name="settingsSecretsEndAllowance">Mettre fin à l’accès</string>
+    <string name="settingsSecretsEndNotSaved">L’accès a pris fin, mais cela n’a pas pu être enregistré. Il peut revenir au redémarrage d’Infinitary. Dans ce cas, mettez-y fin de nouveau.</string>
     <string name="settingsSecretsExportFailed">L’historique n’a pas pu être exporté.</string>
     <string name="settingsSecretsExportHistory">Exporter l’historique</string>
     <string name="settingsSecretsFailedMissingBeside">Un fichier dont il a besoin à côté de lui manquait dans sa copie</string>

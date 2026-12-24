@@ -8700,6 +8700,7 @@
     <string name="settingsSecretsDeleteHistory">Delete history</string>
     <string name="settingsSecretsDeviceCode">Code %1$s</string>
     <string name="settingsSecretsEndAllowance">End access</string>
+    <string name="settingsSecretsEndNotSaved">Access ended, but that could not be saved. It may come back when Infinitary restarts. If it does, end it again.</string>
     <string name="settingsSecretsExportFailed">History could not be exported.</string>
     <string name="settingsSecretsExportHistory">Export history</string>
     <string name="settingsSecretsFailedMissingBeside">A file it needs beside it was missing from its copy</string>

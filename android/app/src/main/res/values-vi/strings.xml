@@ -8419,6 +8419,7 @@
     <string name="settingsSecretsDeleteHistory">Xóa lịch sử</string>
     <string name="settingsSecretsDeviceCode">Mã %1$s</string>
     <string name="settingsSecretsEndAllowance">Kết thúc quyền truy cập</string>
+    <string name="settingsSecretsEndNotSaved">Quyền truy cập đã kết thúc, nhưng không lưu được thay đổi này. Quyền có thể trở lại khi Infinitary khởi động lại. Nếu vậy, hãy kết thúc lần nữa.</string>
     <string name="settingsSecretsExportFailed">Không thể xuất lịch sử.</string>
     <string name="settingsSecretsExportHistory">Xuất lịch sử</string>
     <string name="settingsSecretsFailedMissingBeside">Bản sao thiếu một tệp cần có bên cạnh</string>
