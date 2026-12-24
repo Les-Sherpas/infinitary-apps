@@ -57,6 +57,12 @@ export const POLICY_DROP_IN = "managed-policy.d";
 /** A configuration profile's own keys start with this; they are the profile's, not the policy's. */
 // i18n-exempt: a key prefix macOS profiles use, never words shown to a person
 const PROFILE_OWN_KEYS = "Payload";
+/**
+ * The one key macOS itself writes into the managed preferences of a profile
+ * installed by hand. It is matched whole, never by its underscore, so a key
+ * an administrator wrote with one is still listed.
+ */
+const MANUAL_PROFILE_MARK = "_manualProfile";
 /** The Windows policy key, read under both HKLM and HKCU. */
 export const POLICY_REGISTRY_KEY = "SOFTWARE\\Policies\\Infinitary";
 
@@ -357,11 +363,11 @@ export function addressNamedBy(source: object): PolicyAddressConfig | undefined 
  * rather than guessed at. A list or map item the key does not know is
  * listed and allows, blocks or locks nothing; a choice the key does not know
  * is listed and counts as its strictest; an unknown key is listed and does
- * nothing. A Mac profile's own `Payload…` keys are the profile's, not the
- * policy's. On a source on the computer (`local`), the policy address keys
- * name an address (`addressNamedBy`); in a policy address's own answer they
- * are unknown keys, so an answer can never name another address or its own
- * keys.
+ * nothing. A Mac profile's own `Payload…` keys are the profile's, and the
+ * mark on one installed by hand is macOS's; neither is listed. On a source
+ * on the computer (`local`), the policy address keys name an address
+ * (`addressNamedBy`); in a policy address's own answer they are unknown
+ * keys, so an answer can never name another address or its own keys.
  */
 export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
   kind: PolicySourceKind,
@@ -380,6 +386,7 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
   const unknownKeys: string[] = [];
   const unknownValues: PolicyUnknownValue[] = [];
   const localValues: Record<string, unknown> = {};
+  const macProfile = kind === "mac-profile" || kind === "mac-profile-user";
   /** Lists an item, list name or choice this version does not know; it allows and adds nothing. */
   const unknown = (key: string, value: string): false => {
     if (unknownValues.length < POLICY_UNKNOWN_VALUES_MAX)
@@ -396,7 +403,9 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
     }
     const rule = Object.hasOwn(rules, key) ? rules[key] : undefined;
     if (!rule) {
-      if (!key.startsWith(PROFILE_OWN_KEYS) && unknownKeys.length < POLICY_UNKNOWN_KEYS_MAX)
+      const notPolicy =
+        key.startsWith(PROFILE_OWN_KEYS) || (macProfile && key === MANUAL_PROFILE_MARK);
+      if (!notPolicy && unknownKeys.length < POLICY_UNKNOWN_KEYS_MAX)
         unknownKeys.push(key.slice(0, POLICY_KEY_LENGTH_MAX));
       continue;
     }
