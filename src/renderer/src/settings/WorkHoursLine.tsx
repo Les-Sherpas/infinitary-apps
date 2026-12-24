@@ -1,4 +1,4 @@
-import { dateTimeFormat, formatList } from "@shared/i18n/format";
+import { dateTimeFormat, formatList, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkHours, WorkHoursWindow } from "@shared/workHours";
 import { useEffect, useRef, useState } from "react";
@@ -184,7 +184,7 @@ function WorkHoursEditor({
           // biome-ignore lint/suspicious/noArrayIndexKey: windows have no identity but their place.
           <fieldset key={index} className="fm-devices-aside-actions" data-work-hours-window={index}>
             <legend className="fm-devices-aside-say">
-              {m.settingsDevicesWorkHoursDays({ number: String(index + 1) })}
+              {m.settingsDevicesWorkHoursDays({ number: formatNumber(index + 1) })}
             </legend>
             {DAYS.map((day) => (
               <label key={day} className="fm-devices-aside-say">
@@ -237,7 +237,9 @@ function WorkHoursEditor({
                 variant="ghost"
                 size="sm"
                 type="button"
-                aria-label={m.settingsDevicesWorkHoursRemoveNamed({ number: String(index + 1) })}
+                aria-label={m.settingsDevicesWorkHoursRemoveNamed({
+                  number: formatNumber(index + 1),
+                })}
                 onClick={() => setWindows((all) => all.filter((_, at) => at !== index))}
               >
                 {m.settingsDevicesWorkHoursRemove()}
