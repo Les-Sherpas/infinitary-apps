@@ -54,16 +54,19 @@ test("during a window's call the overlay lights the button the voice got ready, 
   expect(bridge.requests("inf:overlay:hide")).toEqual([]);
 
   // Section: the hand-off the voice pressed opens the task's page here.
-  const handOff = (callId: string): CallAsk => ({
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  const handOff = (callId: string, taskId: string): CallAsk => ({
     kind: "browser",
     callId,
-    browser: { taskId: TASK_ID, cardId: card.id, session: "browser-1", generation: 1 },
+    browser: { taskId, cardId: card.id, session: "browser-1", generation: 1 },
   });
   const opened = () =>
     document.querySelector(`${SHOWN_ENTRY} [data-task-browser]`)?.getAttribute("data-task-browser");
-  bridge.push("inf:call:asked", handOff("call-before"));
-  await stageAtRest();
-  expect(opened()).toBeUndefined();
-  bridge.push("inf:call:asked", handOff("call-1"));
+  bridge.push("inf:call:asked", handOff("call-before", "task-of-the-call-before"));
+  bridge.push("inf:call:asked", handOff("call-1", TASK_ID));
   await expect.poll(opened, { timeout: 4_000 }).toBe(TASK_ID);
+  // A page the call before handed over would wait in the stack behind this one.
+  expect(useShellStore.getState().records).toEqual([
+    expect.objectContaining({ browserTaskId: TASK_ID }),
+  ]);
 });
