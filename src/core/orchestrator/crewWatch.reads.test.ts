@@ -5,6 +5,7 @@ import {
   fakeCrewTimersEachTest,
   SETTLE_MERGE,
   setup,
+  tick,
 } from "../../../tests/helpers/crewHarness";
 import { type StatementRun, watchStatements } from "../../../tests/helpers/statementRuns";
 import { seedTask } from "../tasks/seedTask";
@@ -42,6 +43,8 @@ it("reads nothing saved for a task whose open card cannot close it, and looks up
       createdAt: Date.now(),
     });
   const pass = async () => {
+    // A new supervisor resumes kept approvals in a queued microtask, whose reads are not the look's.
+    await tick();
     const runs: StatementRun[] = [];
     const restore = watchStatements(h.db.prepare("SELECT 1"), (run) => runs.push(run));
     try {
