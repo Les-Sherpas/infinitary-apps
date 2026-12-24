@@ -1363,6 +1363,7 @@
     <string name="cardSinceSeenApproved">Bạn đã duyệt một phiên bản trước · %1$s</string>
     <string name="cardSinceSeenChose">Bạn đã chọn “%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">Kể từ thẻ bạn đã xem · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s ở %2$s · squash · bỏ qua</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="other">%3$s cho biết tài khoản đăng nhập của bạn được miễn khỏi bộ quy tắc %2$s, nên không quy tắc nào của chúng được áp dụng cho lần gộp này.</item>
     </plurals>
@@ -3246,6 +3247,7 @@
     <string name="mergeButtonPullRequest">Gộp pull request</string>
     <string name="mergeButtonReviewCarefully">Rà soát kỹ</string>
     <string name="mergeButtonSendForReview">Gửi đi rà soát</string>
+    <string name="mergeButtonSkippingRules">Gộp, bỏ qua quy tắc</string>
     <string name="mergeButtonWhenChecksPass">Gộp khi các kiểm tra đạt</string>
     <string name="mergeContinues">Tác vụ sẽ tiếp tục sau lần gộp này.</string>
     <string name="mergeDirectionAsk">Theo chỉ dẫn %1$s, bạn quyết định lần hợp nhất này.</string>
@@ -3294,6 +3296,20 @@
     <string name="mergeRepairValidationLine">Thành viên phi hành đoàn đã kiểm tra %2$s; đánh giá độc lập xem xét %3$s và hồ sơ kiểm chứng trước đó thuộc về %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s đã yêu cầu chỉnh sửa trên pull request. Thủy thủ đoàn của bạn đang chờ lệnh của bạn. Để thủy thủ đoàn tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Một người rà soát đã yêu cầu chỉnh sửa trên pull request. Thủy thủ đoàn của bạn đang chờ lệnh của bạn. Để thủy thủ đoàn tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.</string>
+    <string name="mergeRuleCodeQuality">kết quả chất lượng mã</string>
+    <string name="mergeRuleCodeReview">một lần rà soát mã tự động</string>
+    <string name="mergeRuleCodeScanning">kết quả quét mã</string>
+    <string name="mergeRuleCommitEmail">định dạng email của commit</string>
+    <string name="mergeRuleCommitMessage">định dạng thông điệp commit</string>
+    <string name="mergeRuleDeployments">các lần triển khai bắt buộc</string>
+    <string name="mergeRuleFiles">giới hạn tệp</string>
+    <string name="mergeRuleLinearHistory">lịch sử tuyến tính</string>
+    <string name="mergeRuleMergeQueue">hàng chờ gộp</string>
+    <string name="mergeRuleReview">một lần rà soát trước khi gộp</string>
+    <string name="mergeRuleSignatures">commit đã ký</string>
+    <string name="mergeRuleStatusChecks">các kiểm tra bắt buộc</string>
+    <string name="mergeRuleUpdate">ai được cập nhật nhánh</string>
+    <string name="mergeRuleWorkflows">các workflow bắt buộc</string>
     <string name="mergeSentForReview">Đã gửi %1$s đi rà soát; %2$s đã mời %3$s.</string>
     <string name="mergeSentForReviewUnnamed">Đã gửi %1$s đi rà soát trên %2$s.</string>
     <string name="mergeSetByFirstMate">Do thuyền phó của bạn đặt cho tác vụ này.</string>

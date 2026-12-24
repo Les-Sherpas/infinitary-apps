@@ -119,7 +119,9 @@ export const MERGE_ANYWAY_SAID: Said = said("mergeButtonAnyway");
 export const MERGE_ANYWAY_WORDS = englishOf(MERGE_ANYWAY_SAID);
 
 /** The host's button on a card that merges past the branch rules (FI3-1571 piece 2). */
-export const SKIP_RULES_MERGE_WORDS = "Merge, skipping the rules";
+export function skipRulesMergeWords(): string {
+  return m.mergeButtonSkippingRules();
+}
 
 /**
  * The host's button in its place when that merge skips no rule, only failed

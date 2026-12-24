@@ -1728,6 +1728,7 @@
     <string name="cardSinceSeenApproved">وافقت على نسخة سابقة · %1$s</string>
     <string name="cardSinceSeenChose">اخترت «%1$s» · %2$s</string>
     <string name="cardSinceSeenSaw">منذ البطاقة التي رأيتها · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s على النسخة %2$s · squash · مع التخطي</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="zero">يقول %3$s إن تسجيل دخولك معفى من مجموعات القواعد %2$s، لذا لا يطبق أيًا من قواعدها على هذا الدمج.</item>
         <item quantity="one">يقول %3$s إن تسجيل دخولك معفى من مجموعة القواعد %2$s، لذا لا يطبق أيًا من قواعدها على هذا الدمج.</item>
@@ -3831,6 +3832,7 @@
     <string name="mergeButtonPullRequest">دمج طلب السحب</string>
     <string name="mergeButtonReviewCarefully">مراجعة متأنية</string>
     <string name="mergeButtonSendForReview">الإرسال للمراجعة</string>
+    <string name="mergeButtonSkippingRules">دمج مع تخطي القواعد</string>
     <string name="mergeButtonWhenChecksPass">الدمج عند نجاح الفحوصات</string>
     <string name="mergeContinues">تستمر المهمة بعد هذا الدمج.</string>
     <string name="mergeDirectionAsk">يترك توجيهك %1$s قرار هذا الدمج لك.</string>
@@ -3879,6 +3881,20 @@
     <string name="mergeRepairValidationLine">تحقّق عضو الطاقم من %2$s؛ وراجعت جهة مستقلة %3$s، وسجل التحقق السابق يخص %1$s.</string>
     <string name="mergeReviewChangesRunbook">طلب %1$s تغييرات على طلب السحب. ينتظر طاقمك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، أدلة التشغيل.</string>
     <string name="mergeReviewChangesRunbookUnnamed">طلب أحد المراجعين تغييرات على طلب السحب. ينتظر طاقمك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، أدلة التشغيل.</string>
+    <string name="mergeRuleCodeQuality">نتائج جودة الشيفرة</string>
+    <string name="mergeRuleCodeReview">مراجعة تلقائية للشيفرة</string>
+    <string name="mergeRuleCodeScanning">نتائج مسح الشيفرة</string>
+    <string name="mergeRuleCommitEmail">صيغة البريد الإلكتروني في الإيداع</string>
+    <string name="mergeRuleCommitMessage">صيغة رسالة الإيداع</string>
+    <string name="mergeRuleDeployments">عمليات النشر المطلوبة</string>
+    <string name="mergeRuleFiles">قيود الملفات</string>
+    <string name="mergeRuleLinearHistory">سجل خطي</string>
+    <string name="mergeRuleMergeQueue">قائمة انتظار الدمج</string>
+    <string name="mergeRuleReview">مراجعة قبل الدمج</string>
+    <string name="mergeRuleSignatures">إيداعات موقّعة</string>
+    <string name="mergeRuleStatusChecks">الفحوصات المطلوبة</string>
+    <string name="mergeRuleUpdate">من يمكنه تحديث الفرع</string>
+    <string name="mergeRuleWorkflows">مسارات سير العمل المطلوبة</string>
     <string name="mergeSentForReview">أُرسل %1$s للمراجعة؛ وطلب %2$s المراجعة من %3$s.</string>
     <string name="mergeSentForReviewUnnamed">أُرسل %1$s للمراجعة على %2$s.</string>
     <string name="mergeSetByFirstMate">ضبطه نائب القبطان لهذه المهمة.</string>

@@ -698,6 +698,7 @@
   "cardSinceSeenApproved": "Bạn đã duyệt một phiên bản trước · {when}",
   "cardSinceSeenChose": "Bạn đã chọn “{button}” · {when}",
   "cardSinceSeenSaw": "Kể từ thẻ bạn đã xem · {when}",
+  "cardSkipStripCallLine": "{change} ở {version} · squash · bỏ qua",
   "cardSkipStripExempt": {
     "plural": "count",
     "other": "{place} cho biết tài khoản đăng nhập của bạn được miễn khỏi bộ quy tắc {names}, nên không quy tắc nào của chúng được áp dụng cho lần gộp này."

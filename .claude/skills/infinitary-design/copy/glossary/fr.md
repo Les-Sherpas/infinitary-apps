@@ -251,6 +251,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | sign-in | connexion | "votre connexion GitHub", "la connexion {place} de l’app". |
 | skill (a runbook's, for crewmates) | compétence | Feminine, as the Runbooks examples already say. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | budget de dépenses | "Budget" alone on the button, the row and the task's facts; the crew "répartit son travail" (paces) according to it. |
+| squash (the host's merge method) | squash | Kept as GitHub's method name. |
 | standing reply (your words kept on a task, which pass its holds) | réponse permanente | Feminine. |
 | start | démarrer | "Démarrée", "Démarrer un nouveau projet". |
 | starter | amorce | A sentence start the person finishes ("appuyez sur une amorce"). |

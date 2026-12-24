@@ -48927,6 +48927,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Since the card you saw · ${when}`;
   }
+  function cardSkipStripCallLine(input2) {
+    const change = input2.change;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${change} على النسخة ${version2} · squash · مع التخطي`;
+      case "cs":
+        return `${change} ve verzi ${version2} · squash · s obejitím`;
+      case "de":
+        return `${change} bei ${version2} · Squash · überspringt`;
+      case "es":
+        return `${change} en ${version2} · squash · omitiendo`;
+      case "fr":
+        return `${change} sur ${version2} · squash · en ignorant`;
+      case "ja":
+        return `${version2} の ${change} · スカッシュ · スキップ`;
+      case "ko":
+        return `${change}(${version2}) · 스쿼시 · 건너뜀`;
+      case "pl":
+        return `${change} w wersji ${version2} · squash · z pominięciem`;
+      case "pt-BR":
+        return `${change} em ${version2} · squash · ignorando`;
+      case "ru":
+        return `${change} на версии ${version2} · squash · в обход`;
+      case "vi":
+        return `${change} ở ${version2} · squash · bỏ qua`;
+      case "zh-Hans":
+        return `${change}（${version2}）· 压缩合并 · 跳过`;
+      case "zh-Hant":
+        return `${change}（${version2}）· 壓縮合併 · 略過`;
+      case "en-XA":
+        return `[${change} áţ ${version2} · šǫûášĥ · šķîþþîñĝ ~~~~~~~~]`;
+      case "ar-XB":
+        return `${change}‮ at ‬${version2}‮ · squash · skipping‬`;
+    }
+    return `${change} at ${version2} · squash · skipping`;
+  }
   function cardSkipStripExempt(input2) {
     formatNumber(input2.count);
     const names = input2.names;
@@ -107129,6 +107166,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Send for review`;
   }
+  function mergeButtonSkippingRules() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دمج مع تخطي القواعد`;
+      case "cs":
+        return `Sloučit s obejitím pravidel`;
+      case "de":
+        return `Zusammenführen, Regeln überspringen`;
+      case "es":
+        return `Fusionar omitiendo las reglas`;
+      case "fr":
+        return `Fusionner en ignorant les règles`;
+      case "ja":
+        return `ルールをスキップしてマージ`;
+      case "ko":
+        return `규칙을 건너뛰고 병합`;
+      case "pl":
+        return `Scal z pominięciem reguł`;
+      case "pt-BR":
+        return `Mesclar ignorando as regras`;
+      case "ru":
+        return `Слить в обход правил`;
+      case "vi":
+        return `Gộp, bỏ qua quy tắc`;
+      case "zh-Hans":
+        return `跳过规则合并`;
+      case "zh-Hant":
+        return `略過規則合併`;
+      case "en-XA":
+        return `[Ṁéŕĝé, šķîþþîñĝ ţĥé ŕûļéš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merge, skipping the rules‬`;
+    }
+    return `Merge, skipping the rules`;
+  }
   function mergeButtonWhenChecksPass() {
     switch (currentLanguage()) {
       case "ar":
@@ -108834,6 +108906,496 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.‬`;
     }
     return `A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.`;
+  }
+  function mergeRuleCodeQuality() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نتائج جودة الشيفرة`;
+      case "cs":
+        return `výsledky kvality kódu`;
+      case "de":
+        return `Ergebnisse der Codequalität`;
+      case "es":
+        return `resultados de la calidad del código`;
+      case "fr":
+        return `résultats de la qualité du code`;
+      case "ja":
+        return `コード品質の結果`;
+      case "ko":
+        return `코드 품질 결과`;
+      case "pl":
+        return `wyniki jakości kodu`;
+      case "pt-BR":
+        return `resultados da qualidade do código`;
+      case "ru":
+        return `результаты проверки качества кода`;
+      case "vi":
+        return `kết quả chất lượng mã`;
+      case "zh-Hans":
+        return `代码质量结果`;
+      case "zh-Hant":
+        return `程式碼品質結果`;
+      case "en-XA":
+        return `[çöðé ǫûáļîţý ŕéšûļţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮code quality results‬`;
+    }
+    return `code quality results`;
+  }
+  function mergeRuleCodeReview() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مراجعة تلقائية للشيفرة`;
+      case "cs":
+        return `automatické posouzení kódu`;
+      case "de":
+        return `ein automatisches Code-Review`;
+      case "es":
+        return `una revisión automática del código`;
+      case "fr":
+        return `une revue de code automatique`;
+      case "ja":
+        return `自動コードレビュー`;
+      case "ko":
+        return `자동 코드 검토`;
+      case "pl":
+        return `automatyczna recenzja kodu`;
+      case "pt-BR":
+        return `uma revisão de código automática`;
+      case "ru":
+        return `автоматическое ревью кода`;
+      case "vi":
+        return `một lần rà soát mã tự động`;
+      case "zh-Hans":
+        return `自动代码审查`;
+      case "zh-Hant":
+        return `自動程式碼審查`;
+      case "en-XA":
+        return `[áñ áûţöɱáţîç çöðé ŕéṽîéŵ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮an automatic code review‬`;
+    }
+    return `an automatic code review`;
+  }
+  function mergeRuleCodeScanning() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نتائج مسح الشيفرة`;
+      case "cs":
+        return `výsledky skenování kódu`;
+      case "de":
+        return `Ergebnisse des Code-Scannings`;
+      case "es":
+        return `resultados del análisis de código`;
+      case "fr":
+        return `résultats de l’analyse du code`;
+      case "ja":
+        return `コードスキャンの結果`;
+      case "ko":
+        return `코드 스캐닝 결과`;
+      case "pl":
+        return `wyniki skanowania kodu`;
+      case "pt-BR":
+        return `resultados da varredura de código`;
+      case "ru":
+        return `результаты сканирования кода`;
+      case "vi":
+        return `kết quả quét mã`;
+      case "zh-Hans":
+        return `代码扫描结果`;
+      case "zh-Hant":
+        return `程式碼掃描結果`;
+      case "en-XA":
+        return `[çöðé šçáññîñĝ ŕéšûļţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮code scanning results‬`;
+    }
+    return `code scanning results`;
+  }
+  function mergeRuleCommitEmail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صيغة البريد الإلكتروني في الإيداع`;
+      case "cs":
+        return `formát e-mailu commitu`;
+      case "de":
+        return `das Format der Commit-E-Mail`;
+      case "es":
+        return `el formato del correo de la confirmación`;
+      case "fr":
+        return `le format de l’e-mail du commit`;
+      case "ja":
+        return `コミットのメールアドレスの形式`;
+      case "ko":
+        return `커밋 이메일 형식`;
+      case "pl":
+        return `format adresu e-mail commita`;
+      case "pt-BR":
+        return `o formato do e-mail do commit`;
+      case "ru":
+        return `формат почты в коммите`;
+      case "vi":
+        return `định dạng email của commit`;
+      case "zh-Hans":
+        return `提交邮箱格式`;
+      case "zh-Hant":
+        return `提交電子郵件格式`;
+      case "en-XA":
+        return `[ţĥé çöɱɱîţ éɱáîļ ƒöŕɱáţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the commit email format‬`;
+    }
+    return `the commit email format`;
+  }
+  function mergeRuleCommitMessage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صيغة رسالة الإيداع`;
+      case "cs":
+        return `formát zprávy commitu`;
+      case "de":
+        return `das Format der Commit-Nachricht`;
+      case "es":
+        return `el formato del mensaje de confirmación`;
+      case "fr":
+        return `le format du message de commit`;
+      case "ja":
+        return `コミットメッセージの形式`;
+      case "ko":
+        return `커밋 메시지 형식`;
+      case "pl":
+        return `format komunikatu commita`;
+      case "pt-BR":
+        return `o formato da mensagem de commit`;
+      case "ru":
+        return `формат сообщения коммита`;
+      case "vi":
+        return `định dạng thông điệp commit`;
+      case "zh-Hans":
+        return `提交消息格式`;
+      case "zh-Hant":
+        return `提交訊息格式`;
+      case "en-XA":
+        return `[ţĥé çöɱɱîţ ɱéššáĝé ƒöŕɱáţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the commit message format‬`;
+    }
+    return `the commit message format`;
+  }
+  function mergeRuleDeployments() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عمليات النشر المطلوبة`;
+      case "cs":
+        return `povinná nasazení`;
+      case "de":
+        return `erforderliche Bereitstellungen`;
+      case "es":
+        return `implementaciones obligatorias`;
+      case "fr":
+        return `déploiements requis`;
+      case "ja":
+        return `必須のデプロイ`;
+      case "ko":
+        return `필수 배포`;
+      case "pl":
+        return `wymagane wdrożenia`;
+      case "pt-BR":
+        return `implantações obrigatórias`;
+      case "ru":
+        return `обязательные развёртывания`;
+      case "vi":
+        return `các lần triển khai bắt buộc`;
+      case "zh-Hans":
+        return `必需的部署`;
+      case "zh-Hant":
+        return `必要的部署`;
+      case "en-XA":
+        return `[ŕéǫûîŕéð ðéþļöýɱéñţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮required deployments‬`;
+    }
+    return `required deployments`;
+  }
+  function mergeRuleFiles() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيود الملفات`;
+      case "cs":
+        return `omezení souborů`;
+      case "de":
+        return `Dateibeschränkungen`;
+      case "es":
+        return `restricciones de archivos`;
+      case "fr":
+        return `restrictions de fichiers`;
+      case "ja":
+        return `ファイルの制限`;
+      case "ko":
+        return `파일 제한`;
+      case "pl":
+        return `ograniczenia plików`;
+      case "pt-BR":
+        return `restrições de arquivos`;
+      case "ru":
+        return `ограничения на файлы`;
+      case "vi":
+        return `giới hạn tệp`;
+      case "zh-Hans":
+        return `文件限制`;
+      case "zh-Hant":
+        return `檔案限制`;
+      case "en-XA":
+        return `[ƒîļé ŕéšţŕîçţîöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮file restrictions‬`;
+    }
+    return `file restrictions`;
+  }
+  function mergeRuleLinearHistory() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجل خطي`;
+      case "cs":
+        return `lineární historie`;
+      case "de":
+        return `ein linearer Verlauf`;
+      case "es":
+        return `un historial lineal`;
+      case "fr":
+        return `un historique linéaire`;
+      case "ja":
+        return `直線的な履歴`;
+      case "ko":
+        return `선형 기록`;
+      case "pl":
+        return `liniowa historia`;
+      case "pt-BR":
+        return `um histórico linear`;
+      case "ru":
+        return `линейная история`;
+      case "vi":
+        return `lịch sử tuyến tính`;
+      case "zh-Hans":
+        return `线性历史`;
+      case "zh-Hant":
+        return `線性歷史`;
+      case "en-XA":
+        return `[á šţŕáîĝĥţ ĥîšţöŕý ~~~~~~]`;
+      case "ar-XB":
+        return `‮a straight history‬`;
+    }
+    return `a straight history`;
+  }
+  function mergeRuleMergeQueue() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قائمة انتظار الدمج`;
+      case "cs":
+        return `fronta sloučení`;
+      case "de":
+        return `die Merge-Warteschlange`;
+      case "es":
+        return `la cola de fusión`;
+      case "fr":
+        return `la file de fusion`;
+      case "ja":
+        return `マージキュー`;
+      case "ko":
+        return `병합 대기열`;
+      case "pl":
+        return `kolejka scalania`;
+      case "pt-BR":
+        return `a fila de mesclagem`;
+      case "ru":
+        return `очередь слияния`;
+      case "vi":
+        return `hàng chờ gộp`;
+      case "zh-Hans":
+        return `合并队列`;
+      case "zh-Hant":
+        return `合併佇列`;
+      case "en-XA":
+        return `[ţĥé ɱéŕĝé ǫûéûé ~~~~~]`;
+      case "ar-XB":
+        return `‮the merge queue‬`;
+    }
+    return `the merge queue`;
+  }
+  function mergeRuleReview() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مراجعة قبل الدمج`;
+      case "cs":
+        return `posouzení před sloučením`;
+      case "de":
+        return `ein Review vor dem Zusammenführen`;
+      case "es":
+        return `una revisión antes de fusionar`;
+      case "fr":
+        return `une revue avant la fusion`;
+      case "ja":
+        return `マージ前のレビュー`;
+      case "ko":
+        return `병합 전 검토`;
+      case "pl":
+        return `recenzja przed scaleniem`;
+      case "pt-BR":
+        return `uma revisão antes da mesclagem`;
+      case "ru":
+        return `ревью перед слиянием`;
+      case "vi":
+        return `một lần rà soát trước khi gộp`;
+      case "zh-Hans":
+        return `合并前的审查`;
+      case "zh-Hant":
+        return `合併前的審查`;
+      case "en-XA":
+        return `[á ŕéṽîéŵ ƀéƒöŕé ɱéŕĝîñĝ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a review before merging‬`;
+    }
+    return `a review before merging`;
+  }
+  function mergeRuleSignatures() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيداعات موقّعة`;
+      case "cs":
+        return `podepsané commity`;
+      case "de":
+        return `signierte Commits`;
+      case "es":
+        return `confirmaciones firmadas`;
+      case "fr":
+        return `commits signés`;
+      case "ja":
+        return `署名済みのコミット`;
+      case "ko":
+        return `서명된 커밋`;
+      case "pl":
+        return `podpisane commity`;
+      case "pt-BR":
+        return `commits assinados`;
+      case "ru":
+        return `подписанные коммиты`;
+      case "vi":
+        return `commit đã ký`;
+      case "zh-Hans":
+        return `已签名的提交`;
+      case "zh-Hant":
+        return `已簽署的提交`;
+      case "en-XA":
+        return `[šîĝñéð çöɱɱîţš ~~~~~]`;
+      case "ar-XB":
+        return `‮signed commits‬`;
+    }
+    return `signed commits`;
+  }
+  function mergeRuleStatusChecks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفحوصات المطلوبة`;
+      case "cs":
+        return `povinné kontroly`;
+      case "de":
+        return `erforderliche Überprüfungen`;
+      case "es":
+        return `comprobaciones obligatorias`;
+      case "fr":
+        return `vérifications requises`;
+      case "ja":
+        return `必須のチェック`;
+      case "ko":
+        return `필수 검사`;
+      case "pl":
+        return `wymagane kontrole`;
+      case "pt-BR":
+        return `verificações obrigatórias`;
+      case "ru":
+        return `обязательные проверки`;
+      case "vi":
+        return `các kiểm tra bắt buộc`;
+      case "zh-Hans":
+        return `必需的检查`;
+      case "zh-Hant":
+        return `必要的檢查`;
+      case "en-XA":
+        return `[ŕéǫûîŕéð çĥéçķš ~~~~~]`;
+      case "ar-XB":
+        return `‮required checks‬`;
+    }
+    return `required checks`;
+  }
+  function mergeRuleUpdate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من يمكنه تحديث الفرع`;
+      case "cs":
+        return `kdo smí aktualizovat větev`;
+      case "de":
+        return `wer den Branch aktualisieren darf`;
+      case "es":
+        return `quién puede actualizar la rama`;
+      case "fr":
+        return `qui peut mettre à jour la branche`;
+      case "ja":
+        return `ブランチを更新できる人`;
+      case "ko":
+        return `분기를 업데이트할 수 있는 사람`;
+      case "pl":
+        return `kto może aktualizować gałąź`;
+      case "pt-BR":
+        return `quem pode atualizar o branch`;
+      case "ru":
+        return `кто может обновлять ветку`;
+      case "vi":
+        return `ai được cập nhật nhánh`;
+      case "zh-Hans":
+        return `谁可以更新分支`;
+      case "zh-Hant":
+        return `誰可以更新分支`;
+      case "en-XA":
+        return `[ŵĥö ɱáý ûþðáţé ţĥé ƀŕáñçĥ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮who may update the branch‬`;
+    }
+    return `who may update the branch`;
+  }
+  function mergeRuleWorkflows() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسارات سير العمل المطلوبة`;
+      case "cs":
+        return `povinné workflow`;
+      case "de":
+        return `erforderliche Workflows`;
+      case "es":
+        return `flujos de trabajo obligatorios`;
+      case "fr":
+        return `workflows requis`;
+      case "ja":
+        return `必須のワークフロー`;
+      case "ko":
+        return `필수 워크플로`;
+      case "pl":
+        return `wymagane workflow`;
+      case "pt-BR":
+        return `workflows obrigatórios`;
+      case "ru":
+        return `обязательные рабочие процессы`;
+      case "vi":
+        return `các workflow bắt buộc`;
+      case "zh-Hans":
+        return `必需的工作流`;
+      case "zh-Hant":
+        return `必要的工作流程`;
+      case "en-XA":
+        return `[ŕéǫûîŕéð ŵöŕķƒļöŵš ~~~~~~]`;
+      case "ar-XB":
+        return `‮required workflows‬`;
+    }
+    return `required workflows`;
   }
   function mergeSentForReview(input2) {
     const change = input2.change;
@@ -313083,6 +313645,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardSinceSeenApproved,
     cardSinceSeenChose,
     cardSinceSeenSaw,
+    cardSkipStripCallLine,
     cardSkipStripExempt,
     cardSkipStripFailedCheck,
     cardSkipStripHeading,
@@ -314644,6 +315207,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeButtonPullRequest,
     mergeButtonReviewCarefully,
     mergeButtonSendForReview,
+    mergeButtonSkippingRules,
     mergeButtonWhenChecksPass,
     mergeContinues,
     mergeDirectionAsk,
@@ -314692,6 +315256,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeRepairValidationLine,
     mergeReviewChangesRunbook,
     mergeReviewChangesRunbookUnnamed,
+    mergeRuleCodeQuality,
+    mergeRuleCodeReview,
+    mergeRuleCodeScanning,
+    mergeRuleCommitEmail,
+    mergeRuleCommitMessage,
+    mergeRuleDeployments,
+    mergeRuleFiles,
+    mergeRuleLinearHistory,
+    mergeRuleMergeQueue,
+    mergeRuleReview,
+    mergeRuleSignatures,
+    mergeRuleStatusChecks,
+    mergeRuleUpdate,
+    mergeRuleWorkflows,
     mergeSentForReview,
     mergeSentForReviewUnnamed,
     mergeSetByFirstMate,
@@ -321021,6 +321599,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardSinceSeenApproved": ["when"],
     "cardSinceSeenChose": ["button", "when"],
     "cardSinceSeenSaw": ["when"],
+    "cardSkipStripCallLine": ["change", "version"],
     "cardSkipStripExempt": ["count", "names", "place"],
     "cardSkipStripFailedCheck": [],
     "cardSkipStripHeading": ["place"],
@@ -322582,6 +323161,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeButtonPullRequest": [],
     "mergeButtonReviewCarefully": [],
     "mergeButtonSendForReview": [],
+    "mergeButtonSkippingRules": [],
     "mergeButtonWhenChecksPass": [],
     "mergeContinues": [],
     "mergeDirectionAsk": ["id"],
@@ -322630,6 +323210,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeRepairValidationLine": ["proof", "repair", "review"],
     "mergeReviewChangesRunbook": ["who"],
     "mergeReviewChangesRunbookUnnamed": [],
+    "mergeRuleCodeQuality": [],
+    "mergeRuleCodeReview": [],
+    "mergeRuleCodeScanning": [],
+    "mergeRuleCommitEmail": [],
+    "mergeRuleCommitMessage": [],
+    "mergeRuleDeployments": [],
+    "mergeRuleFiles": [],
+    "mergeRuleLinearHistory": [],
+    "mergeRuleMergeQueue": [],
+    "mergeRuleReview": [],
+    "mergeRuleSignatures": [],
+    "mergeRuleStatusChecks": [],
+    "mergeRuleUpdate": [],
+    "mergeRuleWorkflows": [],
     "mergeSentForReview": ["change", "place", "who"],
     "mergeSentForReviewUnnamed": ["change", "place"],
     "mergeSetByFirstMate": [],

@@ -1509,6 +1509,7 @@
     <string name="cardSinceSeenApproved">Você aprovou uma versão anterior · %1$s</string>
     <string name="cardSinceSeenChose">Você escolheu “%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">Desde o cartão que você viu · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s em %2$s · squash · ignorando</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">%3$s informa que seu login está isento do conjunto de regras %2$s, então nenhuma das regras dele se aplica a esta mesclagem.</item>
         <item quantity="many">%3$s informa que seu login está isento dos conjuntos de regras %2$s, então nenhuma das regras deles se aplica a esta mesclagem.</item>
@@ -3480,6 +3481,7 @@
     <string name="mergeButtonPullRequest">Mesclar a solicitação de pull</string>
     <string name="mergeButtonReviewCarefully">Revisar com cuidado</string>
     <string name="mergeButtonSendForReview">Enviar para revisão</string>
+    <string name="mergeButtonSkippingRules">Mesclar ignorando as regras</string>
     <string name="mergeButtonWhenChecksPass">Mesclar quando as verificações passarem</string>
     <string name="mergeContinues">A tarefa continua depois desta mesclagem.</string>
     <string name="mergeDirectionAsk">Sua diretriz %1$s deixa esta mesclagem a seu critério.</string>
@@ -3528,6 +3530,20 @@
     <string name="mergeRepairValidationLine">O tripulante verificou %2$s; a revisão independente analisou %3$s e o registro de validação anterior corresponde a %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Um revisor pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.</string>
+    <string name="mergeRuleCodeQuality">resultados da qualidade do código</string>
+    <string name="mergeRuleCodeReview">uma revisão de código automática</string>
+    <string name="mergeRuleCodeScanning">resultados da varredura de código</string>
+    <string name="mergeRuleCommitEmail">o formato do e-mail do commit</string>
+    <string name="mergeRuleCommitMessage">o formato da mensagem de commit</string>
+    <string name="mergeRuleDeployments">implantações obrigatórias</string>
+    <string name="mergeRuleFiles">restrições de arquivos</string>
+    <string name="mergeRuleLinearHistory">um histórico linear</string>
+    <string name="mergeRuleMergeQueue">a fila de mesclagem</string>
+    <string name="mergeRuleReview">uma revisão antes da mesclagem</string>
+    <string name="mergeRuleSignatures">commits assinados</string>
+    <string name="mergeRuleStatusChecks">verificações obrigatórias</string>
+    <string name="mergeRuleUpdate">quem pode atualizar o branch</string>
+    <string name="mergeRuleWorkflows">workflows obrigatórios</string>
     <string name="mergeSentForReview">%1$s enviada para revisão; %2$s pediu revisão a %3$s.</string>
     <string name="mergeSentForReviewUnnamed">%1$s enviada para revisão no %2$s.</string>
     <string name="mergeSetByFirstMate">Definido pelo seu imediato para esta tarefa.</string>

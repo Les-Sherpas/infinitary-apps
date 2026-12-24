@@ -1436,6 +1436,7 @@
     <string name="cardSinceSeenApproved">Du hast eine frühere Version genehmigt · %1$s</string>
     <string name="cardSinceSeenChose">Du hast „%1$s“ gewählt · %2$s</string>
     <string name="cardSinceSeenSaw">Seit der Karte, die du gesehen hast · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s bei %2$s · Squash · überspringt</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">%3$s sagt, dass deine Anmeldung vom Regelsatz %2$s ausgenommen ist, daher wendet es keine seiner Regeln auf dieses Zusammenführen an.</item>
         <item quantity="other">%3$s sagt, dass deine Anmeldung von den Regelsätzen %2$s ausgenommen ist, daher wendet es keine ihrer Regeln auf dieses Zusammenführen an.</item>
@@ -3363,6 +3364,7 @@
     <string name="mergeButtonPullRequest">Pull Request zusammenführen</string>
     <string name="mergeButtonReviewCarefully">Sorgfältig prüfen</string>
     <string name="mergeButtonSendForReview">Zum Review senden</string>
+    <string name="mergeButtonSkippingRules">Zusammenführen, Regeln überspringen</string>
     <string name="mergeButtonWhenChecksPass">Zusammenführen, sobald die Überprüfungen erfolgreich sind</string>
     <string name="mergeContinues">Die Aufgabe geht nach diesem Zusammenführen weiter.</string>
     <string name="mergeDirectionAsk">Deine Anweisung %1$s überlässt dir diese Zusammenführung.</string>
@@ -3411,6 +3413,20 @@
     <string name="mergeRepairValidationLine">Das Crewmitglied prüfte %2$s; die unabhängige Prüfung betraf %3$s, der frühere Validierungsnachweis %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s hat Änderungen am Pull Request angefordert. Deine Crew wartet auf dein Wort. Damit sie selbst auf Review-Kommentare eingeht, schalte Pull-Request-Kommentare unter Einstellungen, Leitfäden ein.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Jemand hat im Review Änderungen am Pull Request angefordert. Deine Crew wartet auf dein Wort. Damit sie selbst auf Review-Kommentare eingeht, schalte Pull-Request-Kommentare unter Einstellungen, Leitfäden ein.</string>
+    <string name="mergeRuleCodeQuality">Ergebnisse der Codequalität</string>
+    <string name="mergeRuleCodeReview">ein automatisches Code-Review</string>
+    <string name="mergeRuleCodeScanning">Ergebnisse des Code-Scannings</string>
+    <string name="mergeRuleCommitEmail">das Format der Commit-E-Mail</string>
+    <string name="mergeRuleCommitMessage">das Format der Commit-Nachricht</string>
+    <string name="mergeRuleDeployments">erforderliche Bereitstellungen</string>
+    <string name="mergeRuleFiles">Dateibeschränkungen</string>
+    <string name="mergeRuleLinearHistory">ein linearer Verlauf</string>
+    <string name="mergeRuleMergeQueue">die Merge-Warteschlange</string>
+    <string name="mergeRuleReview">ein Review vor dem Zusammenführen</string>
+    <string name="mergeRuleSignatures">signierte Commits</string>
+    <string name="mergeRuleStatusChecks">erforderliche Überprüfungen</string>
+    <string name="mergeRuleUpdate">wer den Branch aktualisieren darf</string>
+    <string name="mergeRuleWorkflows">erforderliche Workflows</string>
     <string name="mergeSentForReview">%1$s zum Review gesendet; %2$s hat %3$s gefragt.</string>
     <string name="mergeSentForReviewUnnamed">%1$s auf %2$s zum Review gesendet.</string>
     <string name="mergeSetByFirstMate">Von deinem ersten Offizier für diese Aufgabe festgelegt.</string>

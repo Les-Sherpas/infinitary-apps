@@ -1141,6 +1141,7 @@
 "cardSinceSeenApproved" = "Zatwierdzono wcześniejszą wersję · %1$@";
 "cardSinceSeenChose" = "Wybrano „%1$@” · %2$@";
 "cardSinceSeenSaw" = "Od ostatnio widzianej karty · %1$@";
+"cardSkipStripCallLine" = "%1$@ w wersji %2$@ · squash · z pominięciem";
 "cardSkipStripFailedCheck" = "niezaliczona kontrola";
 "cardSkipStripHeading" = "Twoje kliknięcie scali to w serwisie %1$@, jeden raz";
 "cardSkipStripMaySkip" = "Serwis %1$@ podaje, że twoje logowanie może pominąć każdą regułę.";
@@ -2892,6 +2893,7 @@
 "mergeButtonPullRequest" = "Scal pull request";
 "mergeButtonReviewCarefully" = "Zrecenzuj starannie";
 "mergeButtonSendForReview" = "Wyślij do recenzji";
+"mergeButtonSkippingRules" = "Scal z pominięciem reguł";
 "mergeButtonWhenChecksPass" = "Scal, gdy kontrole będą zaliczone";
 "mergeContinues" = "Po tym scaleniu zadanie trwa dalej.";
 "mergeDirectionAsk" = "Twoja wytyczna %1$@ zostawia decyzję o tym scaleniu tobie.";
@@ -2940,6 +2942,20 @@
 "mergeRepairValidationLine" = "Członek załogi sprawdził %2$@; niezależna recenzja dotyczy %3$@, a wcześniejszy zapis sprawdzenia – %1$@.";
 "mergeReviewChangesRunbook" = "%1$@ prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.";
 "mergeReviewChangesRunbookUnnamed" = "Recenzent prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.";
+"mergeRuleCodeQuality" = "wyniki jakości kodu";
+"mergeRuleCodeReview" = "automatyczna recenzja kodu";
+"mergeRuleCodeScanning" = "wyniki skanowania kodu";
+"mergeRuleCommitEmail" = "format adresu e-mail commita";
+"mergeRuleCommitMessage" = "format komunikatu commita";
+"mergeRuleDeployments" = "wymagane wdrożenia";
+"mergeRuleFiles" = "ograniczenia plików";
+"mergeRuleLinearHistory" = "liniowa historia";
+"mergeRuleMergeQueue" = "kolejka scalania";
+"mergeRuleReview" = "recenzja przed scaleniem";
+"mergeRuleSignatures" = "podpisane commity";
+"mergeRuleStatusChecks" = "wymagane kontrole";
+"mergeRuleUpdate" = "kto może aktualizować gałąź";
+"mergeRuleWorkflows" = "wymagane workflow";
 "mergeSentForReview" = "Wysłano %1$@ do recenzji; %2$@ poprosił o nią: %3$@.";
 "mergeSentForReviewUnnamed" = "Wysłano %1$@ do recenzji – %2$@.";
 "mergeSetByFirstMate" = "Ustawione przez twojego pierwszego oficera dla tego zadania.";

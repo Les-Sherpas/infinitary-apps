@@ -738,6 +738,14 @@ An unreadable delivery or settle stays where it was saved, read as before.
 An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
 A record export carries the same delivery facts as before, with no permission, so an import either way grants nothing.
 
+## A skipped rule's type
+
+A review of a merge past the branch rules saves each rule it skips with GitHub's own rule type beside the English words and the rule set (`type` on `SkippedRule`, in `merge_reviews_json`), so its card names the rule in the reader's language (`docs/forge.md`, "A merge past the branch rules").
+The English words stay saved: the review's answer to the crewmate and the fresh read before the send compare them, so a review saved before keeps merging as it did.
+A review saved before carries no type, and its card names its rules in the English it saved.
+An older build ignores the field and reads the rule as before.
+The format revision therefore stays at 1.
+
 ## Retiring mixed task storage
 
 The task-record retirement migration switches specification and remaining shape writers transactionally before services start.

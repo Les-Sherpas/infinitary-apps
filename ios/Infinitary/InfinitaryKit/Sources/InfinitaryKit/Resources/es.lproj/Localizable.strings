@@ -1141,6 +1141,7 @@
 "cardSinceSeenApproved" = "Aprobaste una versión anterior · %1$@";
 "cardSinceSeenChose" = "Elegiste «%1$@» · %2$@";
 "cardSinceSeenSaw" = "Desde la tarjeta que viste · %1$@";
+"cardSkipStripCallLine" = "%1$@ en %2$@ · squash · omitiendo";
 "cardSkipStripFailedCheck" = "comprobación fallida";
 "cardSkipStripHeading" = "Tu clic fusiona esto en %1$@, una sola vez";
 "cardSkipStripMaySkip" = "%1$@ indica que tu inicio de sesión puede omitir cada regla.";
@@ -2892,6 +2893,7 @@
 "mergeButtonPullRequest" = "Fusionar la solicitud de incorporación de cambios";
 "mergeButtonReviewCarefully" = "Revisar con cuidado";
 "mergeButtonSendForReview" = "Enviar a revisión";
+"mergeButtonSkippingRules" = "Fusionar omitiendo las reglas";
 "mergeButtonWhenChecksPass" = "Fusionar cuando se superen las comprobaciones";
 "mergeContinues" = "La tarea continúa después de esta fusión.";
 "mergeDirectionAsk" = "Tu directriz %1$@ te reserva esta fusión.";
@@ -2940,6 +2942,20 @@
 "mergeRepairValidationLine" = "El miembro de la tripulación comprobó %2$@; la revisión independiente examinó %3$@ y el registro anterior de validación corresponde a %1$@.";
 "mergeReviewChangesRunbook" = "%1$@ pidió cambios en la solicitud de incorporación de cambios. Tu tripulación espera tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, Manuales.";
 "mergeReviewChangesRunbookUnnamed" = "Un revisor pidió cambios en la solicitud de incorporación de cambios. Tu tripulación espera tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, Manuales.";
+"mergeRuleCodeQuality" = "resultados de la calidad del código";
+"mergeRuleCodeReview" = "una revisión automática del código";
+"mergeRuleCodeScanning" = "resultados del análisis de código";
+"mergeRuleCommitEmail" = "el formato del correo de la confirmación";
+"mergeRuleCommitMessage" = "el formato del mensaje de confirmación";
+"mergeRuleDeployments" = "implementaciones obligatorias";
+"mergeRuleFiles" = "restricciones de archivos";
+"mergeRuleLinearHistory" = "un historial lineal";
+"mergeRuleMergeQueue" = "la cola de fusión";
+"mergeRuleReview" = "una revisión antes de fusionar";
+"mergeRuleSignatures" = "confirmaciones firmadas";
+"mergeRuleStatusChecks" = "comprobaciones obligatorias";
+"mergeRuleUpdate" = "quién puede actualizar la rama";
+"mergeRuleWorkflows" = "flujos de trabajo obligatorios";
 "mergeSentForReview" = "Se envió %1$@ a revisión; %2$@ pidió revisión a %3$@.";
 "mergeSentForReviewUnnamed" = "Se envió %1$@ a revisión en %2$@.";
 "mergeSetByFirstMate" = "Lo configuró tu primer oficial para esta tarea.";

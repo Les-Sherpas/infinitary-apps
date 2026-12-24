@@ -1141,6 +1141,7 @@
 "cardSinceSeenApproved" = "Bạn đã duyệt một phiên bản trước · %1$@";
 "cardSinceSeenChose" = "Bạn đã chọn “%1$@” · %2$@";
 "cardSinceSeenSaw" = "Kể từ thẻ bạn đã xem · %1$@";
+"cardSkipStripCallLine" = "%1$@ ở %2$@ · squash · bỏ qua";
 "cardSkipStripFailedCheck" = "kiểm tra bị thất bại";
 "cardSkipStripHeading" = "Cú nhấp của bạn gộp mục này trên %1$@, một lần";
 "cardSkipStripMaySkip" = "%1$@ cho biết tài khoản đăng nhập của bạn có thể bỏ qua từng quy tắc.";
@@ -2892,6 +2893,7 @@
 "mergeButtonPullRequest" = "Gộp pull request";
 "mergeButtonReviewCarefully" = "Rà soát kỹ";
 "mergeButtonSendForReview" = "Gửi đi rà soát";
+"mergeButtonSkippingRules" = "Gộp, bỏ qua quy tắc";
 "mergeButtonWhenChecksPass" = "Gộp khi các kiểm tra đạt";
 "mergeContinues" = "Tác vụ sẽ tiếp tục sau lần gộp này.";
 "mergeDirectionAsk" = "Theo chỉ dẫn %1$@, bạn quyết định lần hợp nhất này.";
@@ -2940,6 +2942,20 @@
 "mergeRepairValidationLine" = "Thành viên phi hành đoàn đã kiểm tra %2$@; đánh giá độc lập xem xét %3$@ và hồ sơ kiểm chứng trước đó thuộc về %1$@.";
 "mergeReviewChangesRunbook" = "%1$@ đã yêu cầu chỉnh sửa trên pull request. Thủy thủ đoàn của bạn đang chờ lệnh của bạn. Để thủy thủ đoàn tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.";
 "mergeReviewChangesRunbookUnnamed" = "Một người rà soát đã yêu cầu chỉnh sửa trên pull request. Thủy thủ đoàn của bạn đang chờ lệnh của bạn. Để thủy thủ đoàn tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.";
+"mergeRuleCodeQuality" = "kết quả chất lượng mã";
+"mergeRuleCodeReview" = "một lần rà soát mã tự động";
+"mergeRuleCodeScanning" = "kết quả quét mã";
+"mergeRuleCommitEmail" = "định dạng email của commit";
+"mergeRuleCommitMessage" = "định dạng thông điệp commit";
+"mergeRuleDeployments" = "các lần triển khai bắt buộc";
+"mergeRuleFiles" = "giới hạn tệp";
+"mergeRuleLinearHistory" = "lịch sử tuyến tính";
+"mergeRuleMergeQueue" = "hàng chờ gộp";
+"mergeRuleReview" = "một lần rà soát trước khi gộp";
+"mergeRuleSignatures" = "commit đã ký";
+"mergeRuleStatusChecks" = "các kiểm tra bắt buộc";
+"mergeRuleUpdate" = "ai được cập nhật nhánh";
+"mergeRuleWorkflows" = "các workflow bắt buộc";
 "mergeSentForReview" = "Đã gửi %1$@ đi rà soát; %2$@ đã mời %3$@.";
 "mergeSentForReviewUnnamed" = "Đã gửi %1$@ đi rà soát trên %2$@.";
 "mergeSetByFirstMate" = "Do thuyền phó của bạn đặt cho tác vụ này.";

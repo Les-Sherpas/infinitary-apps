@@ -290,6 +290,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | skill | dovednost | |
 | skill (a runbook's, for crewmates) | dovednost | The same word as any skill. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | rozpočet výdajů | „Rozpočet“ alone on the button, the row and the task's facts; the crew "rozvrhne práci" (paces) within it. |
+| squash (the host's merge method) | squash | Kept as GitHub's method name. |
 | standing reply (your words kept on a task, which pass its holds) | trvalá odpověď | |
 | start | spustit | |
 | starter | námět | A button that begins a sentence in the message box. |

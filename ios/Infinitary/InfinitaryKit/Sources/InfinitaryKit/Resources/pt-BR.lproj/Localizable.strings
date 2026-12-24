@@ -1141,6 +1141,7 @@
 "cardSinceSeenApproved" = "Você aprovou uma versão anterior · %1$@";
 "cardSinceSeenChose" = "Você escolheu “%1$@” · %2$@";
 "cardSinceSeenSaw" = "Desde o cartão que você viu · %1$@";
+"cardSkipStripCallLine" = "%1$@ em %2$@ · squash · ignorando";
 "cardSkipStripFailedCheck" = "verificação que falhou";
 "cardSkipStripHeading" = "Seu clique mescla isto em %1$@, uma única vez";
 "cardSkipStripMaySkip" = "%1$@ informa que seu login pode ignorar cada regra.";
@@ -2892,6 +2893,7 @@
 "mergeButtonPullRequest" = "Mesclar a solicitação de pull";
 "mergeButtonReviewCarefully" = "Revisar com cuidado";
 "mergeButtonSendForReview" = "Enviar para revisão";
+"mergeButtonSkippingRules" = "Mesclar ignorando as regras";
 "mergeButtonWhenChecksPass" = "Mesclar quando as verificações passarem";
 "mergeContinues" = "A tarefa continua depois desta mesclagem.";
 "mergeDirectionAsk" = "Sua diretriz %1$@ deixa esta mesclagem a seu critério.";
@@ -2940,6 +2942,20 @@
 "mergeRepairValidationLine" = "O tripulante verificou %2$@; a revisão independente analisou %3$@ e o registro de validação anterior corresponde a %1$@.";
 "mergeReviewChangesRunbook" = "%1$@ pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.";
 "mergeReviewChangesRunbookUnnamed" = "Um revisor pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.";
+"mergeRuleCodeQuality" = "resultados da qualidade do código";
+"mergeRuleCodeReview" = "uma revisão de código automática";
+"mergeRuleCodeScanning" = "resultados da varredura de código";
+"mergeRuleCommitEmail" = "o formato do e-mail do commit";
+"mergeRuleCommitMessage" = "o formato da mensagem de commit";
+"mergeRuleDeployments" = "implantações obrigatórias";
+"mergeRuleFiles" = "restrições de arquivos";
+"mergeRuleLinearHistory" = "um histórico linear";
+"mergeRuleMergeQueue" = "a fila de mesclagem";
+"mergeRuleReview" = "uma revisão antes da mesclagem";
+"mergeRuleSignatures" = "commits assinados";
+"mergeRuleStatusChecks" = "verificações obrigatórias";
+"mergeRuleUpdate" = "quem pode atualizar o branch";
+"mergeRuleWorkflows" = "workflows obrigatórios";
 "mergeSentForReview" = "%1$@ enviada para revisão; %2$@ pediu revisão a %3$@.";
 "mergeSentForReviewUnnamed" = "%1$@ enviada para revisão no %2$@.";
 "mergeSetByFirstMate" = "Definido pelo seu imediato para esta tarefa.";

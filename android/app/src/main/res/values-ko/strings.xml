@@ -1363,6 +1363,7 @@
     <string name="cardSinceSeenApproved">이전 버전을 승인함 · %1$s</string>
     <string name="cardSinceSeenChose">“%1$s”을(를) 고름 · %2$s</string>
     <string name="cardSinceSeenSaw">확인한 카드 이후 · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s(%2$s) · 스쿼시 · 건너뜀</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="other">%3$s에 따르면 이 로그인은 규칙 세트 %2$s에서 면제되어 있어서, 이 병합에는 그 규칙이 하나도 적용되지 않아요.</item>
     </plurals>
@@ -3246,6 +3247,7 @@
     <string name="mergeButtonPullRequest">끌어오기 요청 병합</string>
     <string name="mergeButtonReviewCarefully">신중하게 검토</string>
     <string name="mergeButtonSendForReview">검토 요청 보내기</string>
+    <string name="mergeButtonSkippingRules">규칙을 건너뛰고 병합</string>
     <string name="mergeButtonWhenChecksPass">검사를 통과하면 병합</string>
     <string name="mergeContinues">이 병합 뒤에도 작업은 계속돼요.</string>
     <string name="mergeDirectionAsk">지침 %1$s에 따라 이번 병합은 직접 결정합니다.</string>
@@ -3294,6 +3296,20 @@
     <string name="mergeRepairValidationLine">크루가 %2$s을(를) 확인했습니다. 독립 검토는 %3$s에, 이전 검증 기록은 %1$s에 해당합니다.</string>
     <string name="mergeReviewChangesRunbook">%1$s님이 끌어오기 요청에 변경을 요청했어요. 크루는 지시를 기다려요. 검토 댓글에 크루가 직접 대응하게 하려면 설정의 런북에서 \'끌어오기 요청 댓글\'을 켜세요.</string>
     <string name="mergeReviewChangesRunbookUnnamed">검토자가 끌어오기 요청에 변경을 요청했어요. 크루는 지시를 기다려요. 검토 댓글에 크루가 직접 대응하게 하려면 설정의 런북에서 \'끌어오기 요청 댓글\'을 켜세요.</string>
+    <string name="mergeRuleCodeQuality">코드 품질 결과</string>
+    <string name="mergeRuleCodeReview">자동 코드 검토</string>
+    <string name="mergeRuleCodeScanning">코드 스캐닝 결과</string>
+    <string name="mergeRuleCommitEmail">커밋 이메일 형식</string>
+    <string name="mergeRuleCommitMessage">커밋 메시지 형식</string>
+    <string name="mergeRuleDeployments">필수 배포</string>
+    <string name="mergeRuleFiles">파일 제한</string>
+    <string name="mergeRuleLinearHistory">선형 기록</string>
+    <string name="mergeRuleMergeQueue">병합 대기열</string>
+    <string name="mergeRuleReview">병합 전 검토</string>
+    <string name="mergeRuleSignatures">서명된 커밋</string>
+    <string name="mergeRuleStatusChecks">필수 검사</string>
+    <string name="mergeRuleUpdate">분기를 업데이트할 수 있는 사람</string>
+    <string name="mergeRuleWorkflows">필수 워크플로</string>
     <string name="mergeSentForReview">%1$s의 검토를 요청했어요. %2$s에서 %3$s님에게 요청했어요.</string>
     <string name="mergeSentForReviewUnnamed">%2$s에서 %1$s의 검토를 요청했어요.</string>
     <string name="mergeSetByFirstMate">일등항해사가 이 작업에 맞춰 정했어요.</string>

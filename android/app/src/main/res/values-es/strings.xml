@@ -1509,6 +1509,7 @@
     <string name="cardSinceSeenApproved">Aprobaste una versión anterior · %1$s</string>
     <string name="cardSinceSeenChose">Elegiste «%1$s» · %2$s</string>
     <string name="cardSinceSeenSaw">Desde la tarjeta que viste · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s en %2$s · squash · omitiendo</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">%3$s indica que tu inicio de sesión está exento del conjunto de reglas %2$s, así que no aplica ninguna de sus reglas a esta fusión.</item>
         <item quantity="many">%3$s indica que tu inicio de sesión está exento de los conjuntos de reglas %2$s, así que no aplica ninguna de sus reglas a esta fusión.</item>
@@ -3480,6 +3481,7 @@
     <string name="mergeButtonPullRequest">Fusionar la solicitud de incorporación de cambios</string>
     <string name="mergeButtonReviewCarefully">Revisar con cuidado</string>
     <string name="mergeButtonSendForReview">Enviar a revisión</string>
+    <string name="mergeButtonSkippingRules">Fusionar omitiendo las reglas</string>
     <string name="mergeButtonWhenChecksPass">Fusionar cuando se superen las comprobaciones</string>
     <string name="mergeContinues">La tarea continúa después de esta fusión.</string>
     <string name="mergeDirectionAsk">Tu directriz %1$s te reserva esta fusión.</string>
@@ -3528,6 +3530,20 @@
     <string name="mergeRepairValidationLine">El miembro de la tripulación comprobó %2$s; la revisión independiente examinó %3$s y el registro anterior de validación corresponde a %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s pidió cambios en la solicitud de incorporación de cambios. Tu tripulación espera tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, Manuales.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Un revisor pidió cambios en la solicitud de incorporación de cambios. Tu tripulación espera tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, Manuales.</string>
+    <string name="mergeRuleCodeQuality">resultados de la calidad del código</string>
+    <string name="mergeRuleCodeReview">una revisión automática del código</string>
+    <string name="mergeRuleCodeScanning">resultados del análisis de código</string>
+    <string name="mergeRuleCommitEmail">el formato del correo de la confirmación</string>
+    <string name="mergeRuleCommitMessage">el formato del mensaje de confirmación</string>
+    <string name="mergeRuleDeployments">implementaciones obligatorias</string>
+    <string name="mergeRuleFiles">restricciones de archivos</string>
+    <string name="mergeRuleLinearHistory">un historial lineal</string>
+    <string name="mergeRuleMergeQueue">la cola de fusión</string>
+    <string name="mergeRuleReview">una revisión antes de fusionar</string>
+    <string name="mergeRuleSignatures">confirmaciones firmadas</string>
+    <string name="mergeRuleStatusChecks">comprobaciones obligatorias</string>
+    <string name="mergeRuleUpdate">quién puede actualizar la rama</string>
+    <string name="mergeRuleWorkflows">flujos de trabajo obligatorios</string>
     <string name="mergeSentForReview">Se envió %1$s a revisión; %2$s pidió revisión a %3$s.</string>
     <string name="mergeSentForReviewUnnamed">Se envió %1$s a revisión en %2$s.</string>
     <string name="mergeSetByFirstMate">Lo configuró tu primer oficial para esta tarea.</string>

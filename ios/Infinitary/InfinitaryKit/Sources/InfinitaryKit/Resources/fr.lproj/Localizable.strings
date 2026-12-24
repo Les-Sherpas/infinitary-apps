@@ -1141,6 +1141,7 @@
 "cardSinceSeenApproved" = "Vous avez approuvé une version précédente · %1$@";
 "cardSinceSeenChose" = "Vous avez choisi « %1$@ » · %2$@";
 "cardSinceSeenSaw" = "Depuis la carte que vous avez vue · %1$@";
+"cardSkipStripCallLine" = "%1$@ sur %2$@ · squash · en ignorant";
 "cardSkipStripFailedCheck" = "vérification en échec";
 "cardSkipStripHeading" = "Votre clic fusionne ceci sur %1$@, une seule fois";
 "cardSkipStripMaySkip" = "%1$@ indique que votre connexion peut ignorer chaque règle.";
@@ -2892,6 +2893,7 @@
 "mergeButtonPullRequest" = "Fusionner la demande de tirage";
 "mergeButtonReviewCarefully" = "Revoir minutieusement";
 "mergeButtonSendForReview" = "Envoyer en revue";
+"mergeButtonSkippingRules" = "Fusionner en ignorant les règles";
 "mergeButtonWhenChecksPass" = "Fusionner une fois les vérifications réussies";
 "mergeContinues" = "La tâche se poursuit après cette fusion.";
 "mergeDirectionAsk" = "Votre directive %1$@ vous réserve cette fusion.";
@@ -2940,6 +2942,20 @@
 "mergeRepairValidationLine" = "Le membre d’équipage a vérifié %2$@ ; la revue indépendante a examiné %3$@ et le relevé de validation précédent concerne %1$@.";
 "mergeReviewChangesRunbook" = "%1$@ a demandé des modifications sur la demande de tirage. Votre équipage attend votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, Procédures.";
 "mergeReviewChangesRunbookUnnamed" = "Un relecteur a demandé des modifications sur la demande de tirage. Votre équipage attend votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, Procédures.";
+"mergeRuleCodeQuality" = "résultats de la qualité du code";
+"mergeRuleCodeReview" = "une revue de code automatique";
+"mergeRuleCodeScanning" = "résultats de l’analyse du code";
+"mergeRuleCommitEmail" = "le format de l’e-mail du commit";
+"mergeRuleCommitMessage" = "le format du message de commit";
+"mergeRuleDeployments" = "déploiements requis";
+"mergeRuleFiles" = "restrictions de fichiers";
+"mergeRuleLinearHistory" = "un historique linéaire";
+"mergeRuleMergeQueue" = "la file de fusion";
+"mergeRuleReview" = "une revue avant la fusion";
+"mergeRuleSignatures" = "commits signés";
+"mergeRuleStatusChecks" = "vérifications requises";
+"mergeRuleUpdate" = "qui peut mettre à jour la branche";
+"mergeRuleWorkflows" = "workflows requis";
 "mergeSentForReview" = "%1$@ envoyée en revue ; %2$@ a demandé une revue à %3$@.";
 "mergeSentForReviewUnnamed" = "%1$@ envoyée en revue sur %2$@.";
 "mergeSetByFirstMate" = "Défini par votre second pour cette tâche.";

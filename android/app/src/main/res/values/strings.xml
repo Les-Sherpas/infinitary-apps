@@ -1436,6 +1436,7 @@
     <string name="cardSinceSeenApproved">You approved an earlier version · %1$s</string>
     <string name="cardSinceSeenChose">You chose “%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">Since the card you saw · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s at %2$s · squash · skipping</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">%3$s says your sign-in is exempt from the rule set %2$s, so it applies none of its rules to this merge.</item>
         <item quantity="other">%3$s says your sign-in is exempt from the rule sets %2$s, so it applies none of their rules to this merge.</item>
@@ -3363,6 +3364,7 @@
     <string name="mergeButtonPullRequest">Merge the pull request</string>
     <string name="mergeButtonReviewCarefully">Review carefully</string>
     <string name="mergeButtonSendForReview">Send for review</string>
+    <string name="mergeButtonSkippingRules">Merge, skipping the rules</string>
     <string name="mergeButtonWhenChecksPass">Merge when checks pass</string>
     <string name="mergeContinues">The task continues after this merge.</string>
     <string name="mergeDirectionAsk">Your direction %1$s leaves this merge to you.</string>
@@ -3411,6 +3413,20 @@
     <string name="mergeRepairValidationLine">The builder checked %2$s; independent review read %3$s, and the earlier validation record is for %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.</string>
     <string name="mergeReviewChangesRunbookUnnamed">A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.</string>
+    <string name="mergeRuleCodeQuality">code quality results</string>
+    <string name="mergeRuleCodeReview">an automatic code review</string>
+    <string name="mergeRuleCodeScanning">code scanning results</string>
+    <string name="mergeRuleCommitEmail">the commit email format</string>
+    <string name="mergeRuleCommitMessage">the commit message format</string>
+    <string name="mergeRuleDeployments">required deployments</string>
+    <string name="mergeRuleFiles">file restrictions</string>
+    <string name="mergeRuleLinearHistory">a straight history</string>
+    <string name="mergeRuleMergeQueue">the merge queue</string>
+    <string name="mergeRuleReview">a review before merging</string>
+    <string name="mergeRuleSignatures">signed commits</string>
+    <string name="mergeRuleStatusChecks">required checks</string>
+    <string name="mergeRuleUpdate">who may update the branch</string>
+    <string name="mergeRuleWorkflows">required workflows</string>
     <string name="mergeSentForReview">Sent %1$s for review; %2$s asked %3$s.</string>
     <string name="mergeSentForReviewUnnamed">Sent %1$s for review on %2$s.</string>
     <string name="mergeSetByFirstMate">Set by your first mate for this task.</string>

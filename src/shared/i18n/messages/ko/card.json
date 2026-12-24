@@ -698,6 +698,7 @@
   "cardSinceSeenApproved": "이전 버전을 승인함 · {when}",
   "cardSinceSeenChose": "“{button}”을(를) 고름 · {when}",
   "cardSinceSeenSaw": "확인한 카드 이후 · {when}",
+  "cardSkipStripCallLine": "{change}({version}) · 스쿼시 · 건너뜀",
   "cardSkipStripExempt": {
     "plural": "count",
     "other": "{place}에 따르면 이 로그인은 규칙 세트 {names}에서 면제되어 있어서, 이 병합에는 그 규칙이 하나도 적용되지 않아요."

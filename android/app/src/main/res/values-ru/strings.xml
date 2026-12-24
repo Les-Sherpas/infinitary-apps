@@ -1582,6 +1582,7 @@
     <string name="cardSinceSeenApproved">Вы одобрили более раннюю версию · %1$s</string>
     <string name="cardSinceSeenChose">Вы выбрали «%1$s» · %2$s</string>
     <string name="cardSinceSeenSaw">После карточки, которую вы видели · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s на версии %2$s · squash · в обход</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">%3$s сообщает, что ваш вход освобождён от набора правил %2$s, поэтому ни одно из его правил к этому слиянию не применяется.</item>
         <item quantity="few">%3$s сообщает, что ваш вход освобождён от наборов правил %2$s, поэтому ни одно из их правил к этому слиянию не применяется.</item>
@@ -3597,6 +3598,7 @@
     <string name="mergeButtonPullRequest">Слить пул-реквест</string>
     <string name="mergeButtonReviewCarefully">Провести тщательное ревью</string>
     <string name="mergeButtonSendForReview">Отправить на ревью</string>
+    <string name="mergeButtonSkippingRules">Слить в обход правил</string>
     <string name="mergeButtonWhenChecksPass">Слить, когда проверки пройдут</string>
     <string name="mergeContinues">После этого слияния задача продолжится.</string>
     <string name="mergeDirectionAsk">Согласно вашему указанию %1$s, решение об этом слиянии принимаете вы.</string>
@@ -3645,6 +3647,20 @@
     <string name="mergeRepairValidationLine">Участник команды проверил %2$s; независимое ревью относится к %3$s, а прежняя запись о проверке — к %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s попросил внести изменения в пул-реквест. Ваш экипаж ждёт вашего слова. Чтобы он сам отвечал на комментарии ревью, включите «Комментарии к пул-реквестам» в разделе Настройки → Руководства.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Ревьюер попросил внести изменения в пул-реквест. Ваш экипаж ждёт вашего слова. Чтобы он сам отвечал на комментарии ревью, включите «Комментарии к пул-реквестам» в разделе Настройки → Руководства.</string>
+    <string name="mergeRuleCodeQuality">результаты проверки качества кода</string>
+    <string name="mergeRuleCodeReview">автоматическое ревью кода</string>
+    <string name="mergeRuleCodeScanning">результаты сканирования кода</string>
+    <string name="mergeRuleCommitEmail">формат почты в коммите</string>
+    <string name="mergeRuleCommitMessage">формат сообщения коммита</string>
+    <string name="mergeRuleDeployments">обязательные развёртывания</string>
+    <string name="mergeRuleFiles">ограничения на файлы</string>
+    <string name="mergeRuleLinearHistory">линейная история</string>
+    <string name="mergeRuleMergeQueue">очередь слияния</string>
+    <string name="mergeRuleReview">ревью перед слиянием</string>
+    <string name="mergeRuleSignatures">подписанные коммиты</string>
+    <string name="mergeRuleStatusChecks">обязательные проверки</string>
+    <string name="mergeRuleUpdate">кто может обновлять ветку</string>
+    <string name="mergeRuleWorkflows">обязательные рабочие процессы</string>
     <string name="mergeSentForReview">%1$s отправлен на ревью; %2$s запросил ревью, ревьюер: %3$s.</string>
     <string name="mergeSentForReviewUnnamed">%1$s отправлен на ревью на %2$s.</string>
     <string name="mergeSetByFirstMate">Задано вашим старпомом для этой задачи.</string>

@@ -1363,6 +1363,7 @@
     <string name="cardSinceSeenApproved">以前のバージョンを承認しました · %1$s</string>
     <string name="cardSinceSeenChose">「%1$s」を選択しました · %2$s</string>
     <string name="cardSinceSeenSaw">前に見たカードから · %1$s</string>
+    <string name="cardSkipStripCallLine">%2$s の %1$s · スカッシュ · スキップ</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="other">%3$s によると、あなたのサインインはルールセット %2$s の適用を免除されているため、そのルールはこのマージに一切適用されません。</item>
     </plurals>
@@ -3246,6 +3247,7 @@
     <string name="mergeButtonPullRequest">プルリクエストをマージ</string>
     <string name="mergeButtonReviewCarefully">慎重にレビュー</string>
     <string name="mergeButtonSendForReview">レビューに送る</string>
+    <string name="mergeButtonSkippingRules">ルールをスキップしてマージ</string>
     <string name="mergeButtonWhenChecksPass">チェックに合格したらマージ</string>
     <string name="mergeContinues">このマージの後もタスクは続きます。</string>
     <string name="mergeDirectionAsk">指示 %1$s により、このマージはあなたが判断します。</string>
@@ -3294,6 +3296,20 @@
     <string name="mergeRepairValidationLine">クルーは %2$s を確認しました。独立レビューの対象は %3$s、以前の検証記録の対象は %1$s です。</string>
     <string name="mergeReviewChangesRunbook">%1$s がプルリクエストに変更を求めました。クルーはあなたの指示を待ちます。レビューのコメントにクルーが自分で対応するようにするには、設定のランブックで「プルリクエストのコメント」をオンにしてください。</string>
     <string name="mergeReviewChangesRunbookUnnamed">レビュアーがプルリクエストに変更を求めました。クルーはあなたの指示を待ちます。レビューのコメントにクルーが自分で対応するようにするには、設定のランブックで「プルリクエストのコメント」をオンにしてください。</string>
+    <string name="mergeRuleCodeQuality">コード品質の結果</string>
+    <string name="mergeRuleCodeReview">自動コードレビュー</string>
+    <string name="mergeRuleCodeScanning">コードスキャンの結果</string>
+    <string name="mergeRuleCommitEmail">コミットのメールアドレスの形式</string>
+    <string name="mergeRuleCommitMessage">コミットメッセージの形式</string>
+    <string name="mergeRuleDeployments">必須のデプロイ</string>
+    <string name="mergeRuleFiles">ファイルの制限</string>
+    <string name="mergeRuleLinearHistory">直線的な履歴</string>
+    <string name="mergeRuleMergeQueue">マージキュー</string>
+    <string name="mergeRuleReview">マージ前のレビュー</string>
+    <string name="mergeRuleSignatures">署名済みのコミット</string>
+    <string name="mergeRuleStatusChecks">必須のチェック</string>
+    <string name="mergeRuleUpdate">ブランチを更新できる人</string>
+    <string name="mergeRuleWorkflows">必須のワークフロー</string>
     <string name="mergeSentForReview">%1$s をレビューに送りました。%2$s が %3$s にレビューを依頼しました。</string>
     <string name="mergeSentForReviewUnnamed">%2$s で %1$s をレビューに送りました。</string>
     <string name="mergeSetByFirstMate">このタスクのために一等航海士が設定しました。</string>

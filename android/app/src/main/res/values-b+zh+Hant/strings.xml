@@ -1363,6 +1363,7 @@
     <string name="cardSinceSeenApproved">你核准了較早的版本 · %1$s</string>
     <string name="cardSinceSeenChose">你選擇了「%1$s」 · %2$s</string>
     <string name="cardSinceSeenSaw">自你看過的卡片以來 · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s（%2$s）· 壓縮合併 · 略過</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="other">%3$s 表示你的登入不受規則集 %2$s 約束，因此其中的規則都不會套用到這次合併。</item>
     </plurals>
@@ -3246,6 +3247,7 @@
     <string name="mergeButtonPullRequest">合併 pull request</string>
     <string name="mergeButtonReviewCarefully">仔細審查</string>
     <string name="mergeButtonSendForReview">送交審查</string>
+    <string name="mergeButtonSkippingRules">略過規則合併</string>
     <string name="mergeButtonWhenChecksPass">檢查通過後合併</string>
     <string name="mergeContinues">這次合併後，任務會繼續進行。</string>
     <string name="mergeDirectionAsk">根據你的指示 %1$s，這次合併由你決定。</string>
@@ -3294,6 +3296,20 @@
     <string name="mergeRepairValidationLine">船員檢查了 %2$s；獨立審查針對 %3$s，先前的驗證記錄對應 %1$s。</string>
     <string name="mergeReviewChangesRunbook">%1$s 要求修改這個 pull request。你的船員會等你的指示。若要讓它自行回應審查留言，請在設定的作業手冊中開啟「pull request 留言」。</string>
     <string name="mergeReviewChangesRunbookUnnamed">一位審查者要求修改這個 pull request。你的船員會等你的指示。若要讓它自行回應審查留言，請在設定的作業手冊中開啟「pull request 留言」。</string>
+    <string name="mergeRuleCodeQuality">程式碼品質結果</string>
+    <string name="mergeRuleCodeReview">自動程式碼審查</string>
+    <string name="mergeRuleCodeScanning">程式碼掃描結果</string>
+    <string name="mergeRuleCommitEmail">提交電子郵件格式</string>
+    <string name="mergeRuleCommitMessage">提交訊息格式</string>
+    <string name="mergeRuleDeployments">必要的部署</string>
+    <string name="mergeRuleFiles">檔案限制</string>
+    <string name="mergeRuleLinearHistory">線性歷史</string>
+    <string name="mergeRuleMergeQueue">合併佇列</string>
+    <string name="mergeRuleReview">合併前的審查</string>
+    <string name="mergeRuleSignatures">已簽署的提交</string>
+    <string name="mergeRuleStatusChecks">必要的檢查</string>
+    <string name="mergeRuleUpdate">誰可以更新分支</string>
+    <string name="mergeRuleWorkflows">必要的工作流程</string>
     <string name="mergeSentForReview">已將 %1$s 送交審查；%2$s 請 %3$s 審查。</string>
     <string name="mergeSentForReviewUnnamed">已在 %2$s 將 %1$s 送交審查。</string>
     <string name="mergeSetByFirstMate">由你的大副為這項任務設定。</string>

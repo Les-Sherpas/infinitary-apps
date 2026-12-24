@@ -1141,6 +1141,7 @@
 "cardSinceSeenApproved" = "Вы одобрили более раннюю версию · %1$@";
 "cardSinceSeenChose" = "Вы выбрали «%1$@» · %2$@";
 "cardSinceSeenSaw" = "После карточки, которую вы видели · %1$@";
+"cardSkipStripCallLine" = "%1$@ на версии %2$@ · squash · в обход";
 "cardSkipStripFailedCheck" = "непройденная проверка";
 "cardSkipStripHeading" = "Ваше нажатие один раз сливает это на %1$@";
 "cardSkipStripMaySkip" = "%1$@ сообщает, что ваш вход может обходить каждое правило.";
@@ -2892,6 +2893,7 @@
 "mergeButtonPullRequest" = "Слить пул-реквест";
 "mergeButtonReviewCarefully" = "Провести тщательное ревью";
 "mergeButtonSendForReview" = "Отправить на ревью";
+"mergeButtonSkippingRules" = "Слить в обход правил";
 "mergeButtonWhenChecksPass" = "Слить, когда проверки пройдут";
 "mergeContinues" = "После этого слияния задача продолжится.";
 "mergeDirectionAsk" = "Согласно вашему указанию %1$@, решение об этом слиянии принимаете вы.";
@@ -2940,6 +2942,20 @@
 "mergeRepairValidationLine" = "Участник команды проверил %2$@; независимое ревью относится к %3$@, а прежняя запись о проверке — к %1$@.";
 "mergeReviewChangesRunbook" = "%1$@ попросил внести изменения в пул-реквест. Ваш экипаж ждёт вашего слова. Чтобы он сам отвечал на комментарии ревью, включите «Комментарии к пул-реквестам» в разделе Настройки → Руководства.";
 "mergeReviewChangesRunbookUnnamed" = "Ревьюер попросил внести изменения в пул-реквест. Ваш экипаж ждёт вашего слова. Чтобы он сам отвечал на комментарии ревью, включите «Комментарии к пул-реквестам» в разделе Настройки → Руководства.";
+"mergeRuleCodeQuality" = "результаты проверки качества кода";
+"mergeRuleCodeReview" = "автоматическое ревью кода";
+"mergeRuleCodeScanning" = "результаты сканирования кода";
+"mergeRuleCommitEmail" = "формат почты в коммите";
+"mergeRuleCommitMessage" = "формат сообщения коммита";
+"mergeRuleDeployments" = "обязательные развёртывания";
+"mergeRuleFiles" = "ограничения на файлы";
+"mergeRuleLinearHistory" = "линейная история";
+"mergeRuleMergeQueue" = "очередь слияния";
+"mergeRuleReview" = "ревью перед слиянием";
+"mergeRuleSignatures" = "подписанные коммиты";
+"mergeRuleStatusChecks" = "обязательные проверки";
+"mergeRuleUpdate" = "кто может обновлять ветку";
+"mergeRuleWorkflows" = "обязательные рабочие процессы";
 "mergeSentForReview" = "%1$@ отправлен на ревью; %2$@ запросил ревью, ревьюер: %3$@.";
 "mergeSentForReviewUnnamed" = "%1$@ отправлен на ревью на %2$@.";
 "mergeSetByFirstMate" = "Задано вашим старпомом для этой задачи.";

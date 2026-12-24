@@ -1582,6 +1582,7 @@
     <string name="cardSinceSeenApproved">Vaše schválení dřívější verze · %1$s</string>
     <string name="cardSinceSeenChose">Vaše volba: „%1$s“ · %2$s</string>
     <string name="cardSinceSeenSaw">Od karty, kterou už znáte · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s ve verzi %2$s · squash · s obejitím</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">Podle služby %3$s je vaše přihlášení vyjmuto ze sady pravidel %2$s, takže na toto sloučení neuplatní žádné ze svých pravidel.</item>
         <item quantity="few">Podle služby %3$s je vaše přihlášení vyjmuto ze sad pravidel %2$s, takže na toto sloučení neuplatní žádné ze svých pravidel.</item>
@@ -3597,6 +3598,7 @@
     <string name="mergeButtonPullRequest">Sloučit pull request</string>
     <string name="mergeButtonReviewCarefully">Pečlivě posoudit</string>
     <string name="mergeButtonSendForReview">Odeslat k posouzení</string>
+    <string name="mergeButtonSkippingRules">Sloučit s obejitím pravidel</string>
     <string name="mergeButtonWhenChecksPass">Sloučit, až kontroly projdou</string>
     <string name="mergeContinues">Úkol po tomto sloučení pokračuje.</string>
     <string name="mergeDirectionAsk">Vaše zásada %1$s nechává toto sloučení na vás.</string>
@@ -3645,6 +3647,20 @@
     <string name="mergeRepairValidationLine">Autor změny zkontroloval verzi %2$s; nezávislé posouzení četlo verzi %3$s a dřívější záznam ověření se týká verze %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s požaduje změny v pull requestu. Vaše posádka čeká na vaše slovo. Pokud má na komentáře z posouzení odpovídat sama, zapněte „Komentáře k pull requestům“ v Nastavení v části Postupy.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Posuzovatel požaduje změny v pull requestu. Vaše posádka čeká na vaše slovo. Pokud má na komentáře z posouzení odpovídat sama, zapněte „Komentáře k pull requestům“ v Nastavení v části Postupy.</string>
+    <string name="mergeRuleCodeQuality">výsledky kvality kódu</string>
+    <string name="mergeRuleCodeReview">automatické posouzení kódu</string>
+    <string name="mergeRuleCodeScanning">výsledky skenování kódu</string>
+    <string name="mergeRuleCommitEmail">formát e-mailu commitu</string>
+    <string name="mergeRuleCommitMessage">formát zprávy commitu</string>
+    <string name="mergeRuleDeployments">povinná nasazení</string>
+    <string name="mergeRuleFiles">omezení souborů</string>
+    <string name="mergeRuleLinearHistory">lineární historie</string>
+    <string name="mergeRuleMergeQueue">fronta sloučení</string>
+    <string name="mergeRuleReview">posouzení před sloučením</string>
+    <string name="mergeRuleSignatures">podepsané commity</string>
+    <string name="mergeRuleStatusChecks">povinné kontroly</string>
+    <string name="mergeRuleUpdate">kdo smí aktualizovat větev</string>
+    <string name="mergeRuleWorkflows">povinné workflow</string>
     <string name="mergeSentForReview">Změna %1$s odeslána k posouzení. Služba %2$s o posouzení požádala: %3$s.</string>
     <string name="mergeSentForReviewUnnamed">Změna %1$s odeslána k posouzení ve službě %2$s.</string>
     <string name="mergeSetByFirstMate">Nastavil váš první důstojník pro tento úkol.</string>
