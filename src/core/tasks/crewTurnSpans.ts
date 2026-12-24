@@ -74,22 +74,43 @@ export class CrewTurnSpans {
       .sort((a, b) => a.from - b.from);
   }
 
+  /**
+   * Reads what `of` would read of the task's sessions, a slice at a time, so
+   * the next `of` parses only the lines written since; undefined when every
+   * file is as it was last read, so a caller need not wait.
+   */
+  readAhead(task: TaskRecord): Promise<void> | undefined {
+    const moved = this.sessions(task).filter((session) => !this.current(session.path));
+    if (moved.length === 0) return undefined;
+    return (async () => {
+      for (const session of moved) this.keep(session.path, await session.readAhead());
+    })();
+  }
+
   private read(session: FollowedSession): TaskTimeSpan[] {
-    let kept = this.kept.get(session.path);
-    if (kept) this.kept.delete(session.path);
-    if (!kept || !sameFile(kept.file, fileAt(session.path))) {
-      const { entries, generation, file } = session.read();
-      kept =
-        kept?.generation === generation
-          ? { ...kept, file }
-          : { generation, file, spans: turnSpansOf(entries) };
-    }
+    const kept = this.current(session.path);
+    if (!kept) return this.keep(session.path, session.read());
+    this.kept.delete(session.path);
     this.kept.set(session.path, kept);
+    return kept.spans;
+  }
+
+  /** A file's kept turns, while it is as it was read. */
+  private current(path: string): KeptSpans | undefined {
+    const kept = this.kept.get(path);
+    return kept && sameFile(kept.file, fileAt(path)) ? kept : undefined;
+  }
+
+  private keep(path: string, { entries, generation, file }: FollowerRead): TaskTimeSpan[] {
+    const kept = this.kept.get(path);
+    const spans = kept?.generation === generation ? kept.spans : turnSpansOf(entries);
+    this.kept.delete(path);
+    this.kept.set(path, { generation, file, spans });
     if (this.kept.size > SPANS_KEPT_MAX) {
       const oldest = this.kept.keys().next().value;
       if (oldest !== undefined) this.kept.delete(oldest);
     }
-    return kept.spans;
+    return spans;
   }
 }
 

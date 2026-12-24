@@ -97,6 +97,8 @@ export const TRANSCRIPT_EVENT_KINDS = [
 export type FollowedSession = {
   path: string;
   read: () => FollowerRead;
+  /** The same read, its lines taken in a slice at a time first (`SessionFollower.readAhead`). */
+  readAhead: () => Promise<FollowerRead>;
 };
 
 /** How many session files the reader follows at once, the least recently read let go first. */
@@ -291,7 +293,16 @@ export class CrewTranscripts {
    * (`CrewTurnSpans`) that keeps none of them.
    */
   sessions(task: TaskRecord): FollowedSession[] {
-    return this.files(task).map((path) => ({ path, read: () => this.follower(path).read() }));
+    return this.files(task).map((path) => ({
+      path,
+      read: () => this.follower(path).read(),
+      readAhead: async () => {
+        // One follower for both, so letting it go under the cap meanwhile loses nothing it took in.
+        const follower = this.follower(path);
+        await follower.readAhead();
+        return follower.read();
+      },
+    }));
   }
 
   private files(task: TaskRecord): string[] {

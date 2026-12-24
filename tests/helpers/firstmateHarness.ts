@@ -320,6 +320,8 @@ export function setup(
     onCaptainTurnAccepted?: () => void;
     /** A live call's hook for the first mate's words said before its turn ends (`Calls.say`). */
     sayOnCall?: ConstructorParameters<typeof FirstmateAgent>[0]["sayOnCall"];
+    /** The turn the answer check waits for, as the app wires it; absent, it runs from its wait's own timer. */
+    ownTurn?: ConstructorParameters<typeof FirstmateAgent>[0]["ownTurn"];
     onTurnSettled?: ConstructorParameters<typeof FirstmateAgent>[0]["onTurnSettled"];
     availableModels?: () => { provider: string; id: string }[];
     quotaModels?: () => ModelsCatalogView | undefined;
@@ -523,6 +525,7 @@ export function setup(
       recordUsage: (input) => usages.push(input),
       ...(options.noteCutOff ? { noteCutOff: options.noteCutOff } : {}),
       ...(options.sayOnCall ? { sayOnCall: options.sayOnCall } : {}),
+      ...(options.ownTurn ? { ownTurn: options.ownTurn } : {}),
       coalesceMs: options.coalesceMs ?? 0,
       ...(options.now ? { now: options.now } : {}),
       ...(options.flagship ? { flagship: options.flagship(settings) } : {}),

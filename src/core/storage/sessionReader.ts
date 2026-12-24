@@ -8,6 +8,7 @@ import {
   readSync,
   statSync,
 } from "node:fs";
+import { type FileHandle, open } from "node:fs/promises";
 import { join } from "node:path";
 
 /**
@@ -495,6 +496,13 @@ export type FollowerRead = {
 };
 
 /**
+ * How many bytes of a session a read ahead takes in at a time: a few
+ * milliseconds of parsing. A line longer than this is read whole, in one
+ * larger slice.
+ */
+const AHEAD_SLICE = 512 * 1024;
+
+/**
  * A session followed as it grows, whichever backend writes it: each `read`
  * parses only the whole lines appended since the last, and answers the
  * session's entries in the Pi dialect as `readSession` maps them (a Claude
@@ -538,25 +546,69 @@ export class SessionFollower {
     } catch {
       return { entries: this.entries(), generation: this.generation, file: null };
     }
+    if (!this.follows(ino, size)) return { entries: [], generation: this.generation, file: null };
+    if (size > this.offset) this.take(wholeLinesBetween(this.path, this.offset, size));
+    return { entries: this.entries(), generation: this.generation, file: { ino, size } };
+  }
+
+  /**
+   * Takes in what `read` would, a slice at a time, so the next `read` parses
+   * only what was written since. The event loop turns between slices, since
+   * each waits for its bytes off the thread, and a `read` made meanwhile
+   * answers as it always does. A file that cannot be read is left to `read`.
+   */
+  async readAhead(slice = AHEAD_SLICE): Promise<void> {
+    let file: FileHandle;
+    try {
+      file = await open(this.path, "r");
+    } catch {
+      return;
+    }
+    try {
+      const { ino, size } = await file.stat();
+      if (!this.follows(ino, size)) return;
+      let span = slice;
+      while (this.offset < size) {
+        const { offset, generation } = this;
+        const buffer = Buffer.alloc(Math.min(span, size - offset));
+        const { bytesRead } = await file.read(buffer, 0, buffer.length, offset);
+        // A `read` during the wait may have followed another file in this
+        // one's place, or taken these same lines in.
+        if (this.ino !== ino) return;
+        if (this.generation !== generation) continue;
+        const lines = wholeLinesOf(buffer.subarray(0, bytesRead));
+        if (lines.bytes > 0) {
+          this.take(lines);
+          span = slice;
+        } else if (offset + span >= size) return;
+        else span *= 2;
+      }
+    } catch {
+      return;
+    } finally {
+      await file.close().catch(() => {});
+    }
+  }
+
+  /** Whether the file at `ino` and `size` can be followed on, from its start when it is another or shorter one. */
+  private follows(ino: number, size: number): boolean {
     if (size < this.offset || ino !== this.ino || this.dialect === null) this.reset();
     this.ino = ino;
     if (this.dialect === null) {
       this.dialect = sessionDialectAt(this.path);
-      if (this.dialect === null) return { entries: [], generation: this.generation, file: null };
       if (this.dialect === "claude") this.claude = new ClaudeSessionMapper([]);
     }
-    if (size > this.offset) {
-      const appended = wholeLinesBetween(this.path, this.offset, size);
-      if (appended.bytes > 0) {
-        this.offset += appended.bytes;
-        this.generation = ++lastGeneration;
-        for (const entry of parseLines(appended.text)) {
-          if (this.claude) this.claude.push(entry);
-          else this.pi.push(entry);
-        }
-      }
+    return this.dialect !== null;
+  }
+
+  private take(lines: WholeLines): void {
+    if (lines.bytes === 0) return;
+    this.offset += lines.bytes;
+    this.generation = ++lastGeneration;
+    for (const entry of parseLines(lines.text)) {
+      if (this.claude) this.claude.push(entry);
+      else this.pi.push(entry);
     }
-    return { entries: this.entries(), generation: this.generation, file: { ino, size } };
   }
 
   private entries(): readonly JsonRecord[] {
@@ -572,26 +624,30 @@ export class SessionFollower {
   }
 }
 
-/** The whole lines between byte `from` and `to`; a torn last line waits for the next read. */
-function wholeLinesBetween(
-  path: string,
-  from: number,
-  to: number,
-): { text: string; bytes: number } {
-  const none = { text: "", bytes: 0 };
+type WholeLines = { text: string; bytes: number };
+
+const NO_LINES: WholeLines = { text: "", bytes: 0 };
+
+/** The whole lines `bytes` holds; a torn last line waits for the next read. */
+function wholeLinesOf(bytes: Buffer): WholeLines {
+  const end = bytes.lastIndexOf(0x0a) + 1;
+  return end === 0 ? NO_LINES : { text: bytes.toString("utf8", 0, end), bytes: end };
+}
+
+/** The whole lines between byte `from` and `to`. */
+function wholeLinesBetween(path: string, from: number, to: number): WholeLines {
   let fd: number;
   try {
     fd = openSync(path, "r");
   } catch {
-    return none;
+    return NO_LINES;
   }
   try {
     const buffer = Buffer.alloc(to - from);
     const read = readSync(fd, buffer, 0, buffer.length, from);
-    const end = buffer.subarray(0, read).lastIndexOf(0x0a);
-    return end < 0 ? none : { text: buffer.toString("utf8", 0, end + 1), bytes: end + 1 };
+    return wholeLinesOf(buffer.subarray(0, read));
   } catch {
-    return none;
+    return NO_LINES;
   } finally {
     closeSync(fd);
   }

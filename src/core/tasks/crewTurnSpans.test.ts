@@ -120,7 +120,7 @@ describe("a crewmate's turns", () => {
     const reads: string[] = [];
     const turns = new CrewTurnSpans((task) =>
       transcripts.sessions(task).map((session) => ({
-        path: session.path,
+        ...session,
         read: () => {
           reads.push(session.path);
           return session.read();
@@ -143,5 +143,49 @@ describe("a crewmate's turns", () => {
     );
     expect(turns.of(harbourTask)).toEqual([span(0, 120), span(600, 660)]);
     expect(reads).toEqual([harbour]);
+  });
+
+  // INF-17250: a task's close reads its turns inside its own write.
+  it("leaves nothing to read once read ahead, until a session grows", async () => {
+    const root = scratchDir("infinitary-crew-turns-ahead-");
+    const dir = join(root, "harbour", "sessions");
+    mkdirSync(dir, { recursive: true });
+    const path = join(dir, "2026-11-02T17-00-00-000Z_pi-harbour.jsonl");
+    const lines = (all: Record<string, unknown>[]) =>
+      `${all.map((line) => JSON.stringify(line)).join("\n")}\n`;
+    writeFileSync(
+      path,
+      lines([
+        { type: "session", version: 3, id: "pi-harbour", cwd: "/work/harbour" },
+        sent(0, "Chart the harbour's soundings."),
+        said(120, "Charted."),
+      ]),
+    );
+    const transcripts = new CrewTranscripts({ recordDirOf: (id) => join(root, id, "sessions") });
+    let reads = 0;
+    const turns = new CrewTurnSpans((task) =>
+      transcripts.sessions(task).map((session) => ({
+        ...session,
+        read: () => {
+          reads += 1;
+          return session.read();
+        },
+      })),
+    );
+    const task = { id: "harbour" } as TaskRecord;
+
+    await turns.readAhead(task);
+    expect(turns.of(task)).toEqual([span(0, 120)]);
+    expect(reads).toBe(0);
+    expect(turns.readAhead(task)).toBeUndefined();
+
+    appendFileSync(path, lines([sent(600, "Use the lowest tide."), said(660, "Switched.")]));
+    const ahead = turns.readAhead(task);
+    expect(ahead).toBeDefined();
+    await ahead;
+    // A line written after the read ahead is the next read's own.
+    appendFileSync(path, lines([said(700, "Done.")]));
+    expect(turns.of(task)).toEqual([span(0, 120), span(600, 700)]);
+    expect(reads).toBe(1);
   });
 });
