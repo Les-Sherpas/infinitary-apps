@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { staySchema } from "./workStay.ts";
 
 /** INF-1621: the caller declares a hold, never an estimate made by the app. */
 export const loadDemandSchema = z.object({
@@ -206,6 +207,12 @@ export const loadPlaceSchema = z.object({
   waitedMs: wholeSchema,
   /** How much of its passing window it had used, absent when it was never first in line. */
   windowUsedMs: wholeSchema.optional(),
+  /**
+   * The task's stay on the computer the place goes to (`stay-numbers.md`),
+   * sent only to a computer that lists the change: a line holding a later
+   * stay of the task drops the place as an ended stay's.
+   */
+  stay: staySchema.optional(),
 });
 export type LoadPlace = z.infer<typeof loadPlaceSchema>;
 

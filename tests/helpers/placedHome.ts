@@ -44,6 +44,7 @@ import { WorkflowEvidenceService } from "../../src/core/orchestrator/workflowEvi
 import { type AppPaths, appPathsFor, crewmateCardPicturesDir } from "../../src/core/paths";
 import type { PlacedBrowserSink } from "../../src/core/placed/crewMachines";
 import { PlacedSessions } from "../../src/core/placed/placedSessions";
+import { stayOn } from "../../src/core/placed/stays";
 import { WorkDevices } from "../../src/core/placed/workDevices";
 import type { QuotaCatalogModel } from "../../src/core/quota/auth";
 import type { QuotaService } from "../../src/core/quota/quotaService";
@@ -302,7 +303,10 @@ export function startPlacedHome(options: {
   const wakes: TypedWake[] = [];
   const updateCards: string[] = [];
   let cards: Card[] = [];
-  const devices = new WorkDevices();
+  // Orders name the stay they are about, as the app wires it (`homeDevices.ts`).
+  const devices = new WorkDevices({
+    stayFor: (deviceId, task, landing) => stayOn(tasks, task, deviceId, landing),
+  });
   // What a computer says of its sign-ins reaches the crew once it exists.
   let signInsChanged: (deviceId: string) => void = () => {};
   const signIns = new DeviceSignIns({

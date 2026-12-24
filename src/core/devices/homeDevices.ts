@@ -67,6 +67,7 @@ import { physicalComputerId } from "../placed/placementFacts";
 import { readProcessPass } from "../placed/processResources";
 import { ResourceSampler } from "../placed/resourceSampler";
 import { SCHEDULER_FILE, SchedulerSwitches } from "../placed/schedulerSwitches";
+import { stayOn } from "../placed/stays";
 import { WorkDevices } from "../placed/workDevices";
 import { hostPlatform, thisDeviceSystem } from "../platform";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
@@ -270,7 +271,10 @@ export async function startHomeDevices(options: {
   const networkClosed = () => !someRemoteAllowed(options.policy.current().effective, NETWORK_KINDS);
   const workClosed = () => !remoteAllows("work-computers");
   const packaged = host.app.packaged;
-  const workDevices = new WorkDevices();
+  // Every order about a task names the stay it is about (docs/helper.md, "A task's stay").
+  const workDevices = new WorkDevices({
+    stayFor: (deviceId, task, landing) => stayOn(tasks, task, deviceId, landing),
+  });
   const loadOverridden = (taskId: string): boolean => {
     const delivery = tasks.get(taskId)?.delivery;
     return overridePasses(delivery, "load-line", delivery?.headSha);
