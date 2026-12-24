@@ -400,7 +400,7 @@ private fun RoundView(session: PhoneSession, round: PhoneConversationRound, befo
                 if (!rowsOnly) SelectionContainer(Modifier.weight(1f, fill = false)) {
                     Text(
                         if (choice) PhoneMessages.`shellConversationChose`(`label` = round.you) else round.cue,
-                        style = PhoneFonts.callout.copy(textDecoration = if (round.takenBack) TextDecoration.LineThrough else null),
+                        style = PhoneFonts.callout.copy(textDecoration = if (round.takenBack) TextDecoration.LineThrough else null).ownDirectionFromLeading(),
                         color = if (round.takenBack) palette.muted else palette.text,
                         modifier = Modifier.background(palette.text.copy(alpha = if (round.takenBack) 0.04f else 0.1f), BUBBLE)
                             .padding(horizontal = 12.dp, vertical = 6.dp).testTag("conversation-you"),
@@ -413,7 +413,7 @@ private fun RoundView(session: PhoneSession, round: PhoneConversationRound, befo
                     PhoneMessages.`shellConversationEdited`() + if (showsReplaced) " ▴" else " ▾", style = PhoneFonts.micro, color = palette.muted,
                     modifier = Modifier.clickable(role = Role.Button) { showsReplaced = !showsReplaced }.testTag("conversation-edited"),
                 )
-                if (showsReplaced) Text(replaced.ifBlank { PhoneMessages.`phoneComposerPictureOnly`() }, style = PhoneFonts.caption,
+                if (showsReplaced) Text(replaced.ifBlank { PhoneMessages.`phoneComposerPictureOnly`() }, style = PhoneFonts.caption.ownDirectionFromLeading(),
                     color = palette.secondary, modifier = Modifier.testTag("conversation-replaced"))
             }
         }
@@ -435,7 +435,7 @@ private fun Mate(words: String?, problem: Boolean, crewmate: Boolean, working: B
         else Box(Modifier.padding(top = 5.dp).size(10.dp).background(if (working) palette.hot else palette.accent, CircleShape))
         SelectionContainer(Modifier.weight(1f)) {
             Text(
-                words ?: PhoneMessages.`phoneComposerWorking`(), style = PhoneFonts.callout,
+                words ?: PhoneMessages.`phoneComposerWorking`(), style = PhoneFonts.callout.ownDirectionFromLeading(),
                 color = when { words == null -> palette.muted; problem -> palette.danger; else -> palette.text },
                 modifier = Modifier.testTag("conversation-words"),
             )
@@ -470,7 +470,7 @@ private fun Tile(id: String, title: String, presentation: String, taskKey: Strin
             Box(Modifier.size(6.dp).background(tone, CircleShape))
             Text(kind, style = PhoneFonts.micro, color = tone)
         }
-        Text(title, style = PhoneFonts.callout, color = palette.text, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        Text(title, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.text, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         taskKey?.let { Text(it, style = PhoneFonts.mono, color = palette.muted) }
         Spacer(Modifier.size(0.dp))
     }

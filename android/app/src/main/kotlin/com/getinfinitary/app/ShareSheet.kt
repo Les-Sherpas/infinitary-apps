@@ -338,7 +338,7 @@ internal fun ShareSheetBody(
                     Modifier.fillMaxWidth().testTag("share-hidden-word"),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
                 ) {
-                    Text(hidden, style = PhoneFonts.mono, color = palette.text, modifier = Modifier.weight(1f))
+                    Text(hidden, style = PhoneFonts.mono.ownDirectionFromLeading(), color = palette.text, modifier = Modifier.weight(1f))
                     PhoneButton(PhoneMessages.`cardShareUnhide`()) { actions.change(choices.copy(hide = choices.hide - hidden)) }
                 }
             }
@@ -434,7 +434,7 @@ private fun DetailRow(detail: PhoneCardLinks.Detail, onShow: (Boolean) -> Unit) 
     ) {
         Column(Modifier.weight(1f)) {
             Text(words, style = PhoneFonts.caption, color = palette.secondary)
-            Text(if (key) PhoneMessages.`cardShareKeyNeverShown`() else detail.text.orEmpty(), style = PhoneFonts.mono, color = palette.text,
+            Text(if (key) PhoneMessages.`cardShareKeyNeverShown`() else detail.text.orEmpty(), style = PhoneFonts.mono.ownDirectionFromLeading(), color = palette.text,
                 modifier = Modifier.testTag("share-detail-text"))
         }
         if (!key) ShareSwitch(detail.shown)
