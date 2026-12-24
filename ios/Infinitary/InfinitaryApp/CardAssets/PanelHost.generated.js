@@ -345940,7 +345940,8 @@ ${FRAME_KEYBOARD_SCRIPT}
      * `members` (`keptBatchVersions`, `src/core/batches/branchVersions.ts`). A change approved on
      * one that did not carry it is read from it when its repair is declared after the batch is
      * combined again (docs/delivery-rigor.md, "Repairs"). A new batch, on a branch of its own,
-     * starts without it; an older app drops it on its next save.
+     * starts without it, and the record keeps these versions as ended ones (`endedVersions`); an
+     * older app drops it on its next save.
      */
     earlier: array(
       object({
@@ -346130,6 +346131,17 @@ ${FRAME_KEYBOARD_SCRIPT}
     paused: object({ at: number() }).optional(),
     /** The batches that ended within `FINISHED_BATCH_KEPT_MS`, oldest first. */
     finished: array(finishedBatchSchema).optional(),
+    /**
+     * Each version the branch of a batch that has ended carried, its own and its early runs'
+     * (`openBatchVersions`, `src/core/batches/branchVersions.ts`), the first ended first: `at` is
+     * when that batch merged, closed or moved to another branch, and each stays for
+     * `ENDED_VERSIONS_KEPT_MS` after it. `tasks` are those whose change it carried at a version
+     * that had not merged by then: it is never such a change's base, since that change's own files
+     * are already in it. A change approved on one is read from it when its repair is declared
+     * after that end (docs/delivery-rigor.md, "Repairs"). An older app drops the list on its next
+     * save.
+     */
+    endedVersions: array(object({ head: string(), at: number(), tasks: array(string()) })).optional(),
     /**
      * The last open batch version each task's crewmate was told to rebuild
      * its change on (docs/forge.md, "A change rebuilt on an open batch"), at
