@@ -527,11 +527,6 @@ export type CrewMachines = {
     taskId: string,
   ): Promise<{ head: string; at?: number; branch: string; repoDir: string } | undefined>;
   /**
-   * Whether someone else's work holds the task's branch name in `repoDir` here, so a move
-   * back would replace it (`PlacedCopies.branchTakenHere`); waits for an arrival under way.
-   */
-  branchTakenHere(taskId: string, repoDir: string, branch: string): Promise<boolean>;
-  /**
    * The branch the task's working copy there has checked out, its commit (INF-2490), and
    * whether it holds work left to commit.
    */

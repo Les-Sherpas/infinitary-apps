@@ -104,7 +104,6 @@ function world() {
     checkedOut: async () => null,
     bringBranchHome: async () => HEAD,
     accountPlace: () => undefined,
-    branchTakenHere: async () => false,
     homeCopy: async () => ({ head: HEAD, branch: BRANCH, repoDir: project.path, at: Date.now() }),
     moveOut: async (_computer, _task, _attempt, pack) => {
       packPath = pack;

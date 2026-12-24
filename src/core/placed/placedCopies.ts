@@ -677,21 +677,6 @@ export class PlacedCopies {
   }
 
   /**
-   * Whether `branch`, the task's own, is taken here by someone else's work
-   * (`arrivingBranchTaken`), for a move back to this Mac. Read as a landing
-   * of its own: an arrival writes the branch before it marks it, and a read
-   * between the two would take the task's own branch for someone else's.
-   */
-  branchTakenHere(taskId: string, repoDir: string, branch: string): Promise<boolean> {
-    return this.landing(taskId, async () => {
-      // Read once the arrival is over, since it records the commit it received.
-      const record = this.options.tasks.get(taskId);
-      if (!record) throw new Error("The task has no record here.");
-      return arrivingBranchTaken(repoDir, record, branch);
-    });
-  }
-
-  /**
    * The branch the task's working copy there has checked out, null when
    * detached, the commit it points at (INF-2490), and whether it holds work
    * left to commit, absent from a computer that does not read it with the
@@ -1327,9 +1312,25 @@ export class PlacedCopies {
           // i18n-exempt: Git’s porcelain output uses the literal field name branch in every locale.
           if (copies.split("\n").includes(`branch ${to}`))
             throw new Error(`The branch ${own} is checked out; nothing was replaced.`);
-          await git(repoDir, ["update-ref", to, sha, old ?? ""]);
         }
+        // Marked before it is written: a move back reading this branch meanwhile, or the
+        // next arrival after a quit or a failed mark, would take an unmarked one at the
+        // new commit for someone else's (`arrivingBranchTaken`).
+        const marked = (await taskOfBranch(repoDir, own)) === taskId;
         await markTaskBranch(repoDir, own, taskId);
+        if (old !== sha)
+          try {
+            await git(repoDir, ["update-ref", to, sha, old ?? ""]);
+          } catch (refused) {
+            // Git refuses when someone else wrote the branch since it was read, and a mark left on theirs would let the next arrival replace it.
+            if (!marked)
+              await unmarkTaskBranch(repoDir, own).catch((caught) =>
+                this.options.log(
+                  `could not take ${taskId}'s mark off ${own}: ${messageOf(caught)}`,
+                ),
+              );
+            throw refused;
+          }
       } else if (
         !bundle &&
         (await commitOf(repoDir, to)) !== sha &&

@@ -4,7 +4,7 @@
       "id": "move-back-waits-for-arriving-branch",
       "kind": "fix",
       "title": "Move a task back right after its turn ends",
-      "body": "Moving a task back from another computer as its turn ended could be refused, saying its own branch was taken. The move now waits a moment for the branch to arrive.",
+      "body": "Moving a task back from another computer as its turn ended could be refused, saying its own branch was taken. The app now knows the branch as the task's from the moment it arrives.",
       "area": "devices",
       "noPicture": "The change is a move that is no longer refused; nothing on screen looks different.",
       "noDocsSite": "The pages on moving a task already say it can move back, and never described this refusal.",
