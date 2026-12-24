@@ -2297,6 +2297,7 @@ feedFirstMateSaid	text
 feedFirstMateSet	text	
 feedFirstmateStepFiled	change	
 feedFirstmateStepFiledWhy	change,why	
+feedFirstmateWaitedOnCommand	command	
 feedGuidanceKeepsPlace	task	
 feedHandedToFirstmate		
 feedLineKeptByDirection	direction	

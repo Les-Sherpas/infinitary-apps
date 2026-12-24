@@ -180,6 +180,8 @@ export type FirstmateHooks = {
   checkQuiet?: (now: number) => void;
   /** A durable-inbox delivery poke for the firstmate lane, on the shared tick. */
   pokeInbox?: () => void;
+  /** Whether a command run for this captain's message still runs, or its answer waits unread. */
+  commandOpen?: (askId: string) => boolean;
   /**
    * A captain's message's work closed or the captain answered a card: the
    * first mate's answer check reads how each message stands, once it is

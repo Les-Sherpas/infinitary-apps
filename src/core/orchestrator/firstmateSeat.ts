@@ -6,7 +6,7 @@ import { isCustomApiProvider } from "@shared/customApi";
 import * as m from "@shared/i18n/messages.generated";
 import { saidLine } from "@shared/i18n/said";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
-import { isRunawayProviderError } from "@shared/plainProblem";
+import { commandWaitedOn, isRunawayProviderError } from "@shared/plainProblem";
 import { backendForProvider, catalogEntry } from "@shared/providers";
 import { clockTime, type QuotaSnapshotView } from "@shared/quota";
 import { type SeatToolHeard, seatServing } from "../axi/seatCommands";
@@ -79,7 +79,8 @@ export function formatFlagshipError(
 ): string {
   const trimmed = error.trim();
   if (!trimmed) return "unknown error";
-  if (!model) return trimmed;
+  // The app's own slowness: naming the model would blame it.
+  if (!model || commandWaitedOn(trimmed) !== undefined) return trimmed;
   const name = catalogEntry(model.provider)?.name ?? model.provider;
   const prefix = `${name} ${model.id}: `;
   if (trimmed.startsWith(prefix)) return trimmed;
@@ -114,6 +115,8 @@ type FirstmateSeatHost = {
     commands: boolean,
   ): ReturnType<typeof buildFirstmateTools>;
   sequences(): ServedSequences;
+  /** The app command the running turn waits on, for the line its time limit cuts it with. */
+  waitingOn(): string | undefined;
   /** A new session read no context of this app's: the next input is complete. */
   contextChanged(): void;
   onSessionEvent(event: SessionEvent): void;
@@ -423,6 +426,7 @@ export class FirstmateSeat {
         instructions: { text: sequences.text, sha: sequences.sha },
         ...(resume ? { resume } : {}),
         summaryPoint: () => this.options.settings.getSummaryPoint(),
+        waitingOn: () => this.host.waitingOn(),
       }),
     );
     if (this.disposed) {
@@ -1474,6 +1478,8 @@ export class FirstmateSeat {
    * changes the captain's chosen default flagship.
    */
   noteRunaway(error: string): void {
+    // A turn cut while it waited on the app says nothing about the model.
+    if (commandWaitedOn(error) !== undefined) return;
     if (!isRunawayProviderError(error)) {
       this.runawayStreak = 0;
       return;

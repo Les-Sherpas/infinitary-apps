@@ -2483,6 +2483,7 @@
     <string name="feedFirstMateSet">一等航海士 · %1$s</string>
     <string name="feedFirstmateStepFiled">%1$s のマージ時に、マージカードの記載どおり一等航海士の作業として登録</string>
     <string name="feedFirstmateStepFiledWhy">%1$s のマージ時に、マージカードの記載どおり一等航海士の作業として登録: %2$s</string>
+    <string name="feedFirstmateWaitedOnCommand">アプリ自身のコマンド %1$s が時間内に応答しませんでした - 一等航海士が自動でもう一度試します</string>
     <string name="feedGuidanceKeepsPlace">「%1$s」のマージは保たれ、その変更は順番を失いません。担当の乗組員があなたの新しい言葉で承認済みの作業は変わらないと答えると、マージされます。</string>
     <string name="feedHandedToFirstmate">一等航海士に渡しました。一等航海士が自分のツールで行います</string>
     <string name="feedLineKeptByDirection">方針どおり、ここで重い実行の順番待ちを続けます：%1$s</string>

@@ -2938,6 +2938,7 @@
     <string name="feedFirstMateSet">نائب القبطان · %1$s</string>
     <string name="feedFirstmateStepFiled">سُجّلت لنائب القبطان عند دمج %1$s، كما ذكرت بطاقة الدمج</string>
     <string name="feedFirstmateStepFiledWhy">سُجّلت لنائب القبطان عند دمج %1$s، كما ذكرت بطاقة الدمج: %2$s</string>
+    <string name="feedFirstmateWaitedOnCommand">لم يُجب أمر التطبيق نفسه %1$s في الوقت المحدد - يعيد نائب القبطان المحاولة من تلقاء نفسه</string>
     <string name="feedGuidanceKeepsPlace">دمجك لـ\"%1$s\" محفوظ، ويبقى تغييره في مكانه. يُدمج حالما يقول فرد الطاقم إن كلماتك الأحدث تُبقي العمل الذي وافقت عليه كما هو.</string>
     <string name="feedHandedToFirstmate">سُلّمت إلى نائب القبطان، الذي ينفّذها بأدواته الخاصة</string>
     <string name="feedLineKeptByDirection">يبقى هنا في طابور التشغيلات الثقيلة، كما يقول توجيهك: %1$s</string>

@@ -2483,6 +2483,7 @@
     <string name="feedFirstMateSet">大副 · %1$s</string>
     <string name="feedFirstmateStepFiled">%1$s 合并时，按其合并卡片所列，记为大副的任务</string>
     <string name="feedFirstmateStepFiledWhy">%1$s 合并时，按其合并卡片所列，记为大副的任务：%2$s</string>
+    <string name="feedFirstmateWaitedOnCommand">应用自身的命令 %1$s 没有及时响应——你的大副会自动重试</string>
     <string name="feedGuidanceKeepsPlace">你对“%1$s”的合并仍然保留，它的改动也保留原位。等船员说你的新话不改变你批准的工作后，它就会合并。</string>
     <string name="feedHandedToFirstmate">已交给大副，由大副用自己的工具完成</string>
     <string name="feedLineKeptByDirection">按你的指引，留在这里繁重运行的排队中：%1$s</string>

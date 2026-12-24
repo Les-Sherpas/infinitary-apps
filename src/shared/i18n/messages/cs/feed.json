@@ -131,6 +131,7 @@
   "feedFirstMateSet": "První důstojník · {text}",
   "feedFirstmateStepFiled": "Zařazeno pro vašeho prvního důstojníka po sloučení změny {change}, jak uváděla její karta sloučení",
   "feedFirstmateStepFiledWhy": "Zařazeno pro vašeho prvního důstojníka po sloučení změny {change}, jak uváděla její karta sloučení: {why}",
+  "feedFirstmateWaitedOnCommand": "vlastní příkaz aplikace {command} neodpověděl včas – váš první důstojník to zkusí znovu sám",
   "feedGuidanceKeepsPlace": "Vaše sloučení úkolu „{task}“ zůstává naplánované a jeho změna si drží své místo. Sloučí se, jakmile člen posádky uvede, že vaše novější zprávy schválenou práci nemění.",
   "feedHandedToFirstmate": "Předáno vašemu prvnímu důstojníkovi, který to udělá vlastními nástroji",
   "feedLineKeptByDirection": "Zůstává tady ve frontě náročných běhů, jak říká vaše zásada: {direction}",

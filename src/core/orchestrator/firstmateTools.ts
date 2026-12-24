@@ -97,7 +97,7 @@ import { unheardDirectionNotice } from "./unheardDirection";
  */
 
 export type FirstmateToolHost = FirstmateTaskToolsHost & {
-  readonly decisions: DecisionCapture;
+  readonly decisions: Pick<DecisionCapture, "noteCard" | "current">;
   readonly delivery: AnswerDeliveryCheck;
   /**
    * Whether the running turn holds this message's words: its session read
@@ -116,6 +116,8 @@ export type FirstmateToolHost = FirstmateTaskToolsHost & {
   appDispatch(): CoreDispatch | undefined;
   replyEmote(emote: HostReplyEmote): void;
   sessionFile(): string | null;
+  /** Holds each tool to the time one command may keep its turn (`commandWaits.ts`). */
+  bounded<Tool extends BoundTool>(tool: Tool): Tool;
 };
 
 // Inferred, never annotated `BoundTool[]`: the e2e stand-ins type their
@@ -1208,7 +1210,10 @@ export function buildFirstmateTools(
     };
   });
   // Outermost, so a refusal pages like any other answer.
-  return pageToolAnswers(served, answerWhole);
+  return pageToolAnswers(
+    served.map((tool) => host.bounded(tool)),
+    answerWhole,
+  );
 }
 
 /**

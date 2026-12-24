@@ -2665,6 +2665,7 @@
     <string name="feedFirstMateSet">Second · %1$s</string>
     <string name="feedFirstmateStepFiled">Enregistrée pour votre second quand %1$s a été fusionnée, comme sa carte de fusion l’indiquait</string>
     <string name="feedFirstmateStepFiledWhy">Enregistrée pour votre second quand %1$s a été fusionnée, comme sa carte de fusion l’indiquait : %2$s</string>
+    <string name="feedFirstmateWaitedOnCommand">la commande de l’app %1$s n’a pas répondu à temps – votre second réessaie de lui-même</string>
     <string name="feedGuidanceKeepsPlace">Ta fusion de « %1$s » est conservée, et sa modification garde sa place. Elle sera fusionnée dès que son équipier dira que tes nouveaux mots laissent le travail approuvé tel quel.</string>
     <string name="feedHandedToFirstmate">Remise à votre second, qui la fait avec ses propres outils</string>
     <string name="feedLineKeptByDirection">Reste ici dans la file des exécutions lourdes, comme le dit votre consigne : %1$s</string>

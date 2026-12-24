@@ -2483,6 +2483,7 @@
     <string name="feedFirstMateSet">大副 · %1$s</string>
     <string name="feedFirstmateStepFiled">%1$s 合併時，依其合併卡片所列，記為大副的任務</string>
     <string name="feedFirstmateStepFiledWhy">%1$s 合併時，依其合併卡片所列，記為大副的任務：%2$s</string>
+    <string name="feedFirstmateWaitedOnCommand">應用程式自身的指令 %1$s 沒有及時回應，你的大副會自動重試</string>
     <string name="feedGuidanceKeepsPlace">你對「%1$s」的合併仍然保留，它的變更也留在原位。等船員說你的新話不改變你核准的工作後，它就會合併。</string>
     <string name="feedHandedToFirstmate">已交給大副，由大副用自己的工具完成</string>
     <string name="feedLineKeptByDirection">按你的指引，留在這裡繁重執行的排隊中：%1$s</string>

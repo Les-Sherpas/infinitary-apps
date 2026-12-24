@@ -128,6 +128,7 @@
   "feedFirstMateSet": "Imediato · {text}",
   "feedFirstmateStepFiled": "Registrada para seu imediato quando {change} foi mesclada, como o cartão de mesclagem listava",
   "feedFirstmateStepFiledWhy": "Registrada para seu imediato quando {change} foi mesclada, como o cartão de mesclagem listava: {why}",
+  "feedFirstmateWaitedOnCommand": "o comando do próprio app {command} não respondeu a tempo - seu imediato tenta de novo sozinho",
   "feedGuidanceKeepsPlace": "Sua mesclagem de \"{task}\" continua mantida, e a alteração mantém seu lugar. Ela é mesclada assim que o tripulante disser que suas palavras mais recentes deixam o trabalho aprovado como estava.",
   "feedHandedToFirstmate": "Entregue ao seu imediato, que a faz com as próprias ferramentas",
   "feedLineKeptByDirection": "Continua aqui na fila de execuções pesadas, como diz sua diretriz: {direction}",

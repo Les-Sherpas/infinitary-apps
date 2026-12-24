@@ -15,6 +15,7 @@ import { dropLine, SEAT_TEMPLATES_FILE, seatTemplates } from "../../../tests/hel
 import { createProjectReadTools } from "../pi/projectReadTools";
 import { createFirstmateSqlTool } from "../pi/sqlTool";
 import { CARD_PARAMS } from "../prompts/cardContract";
+import { COMMAND_WAIT_MS, STILL_RUNNING_DETAILS } from "../session/stillRunning";
 import { validateToolArgs } from "../session/toolArgs";
 import type { BoundTool } from "../session/tools";
 import { fieldToFlag, fieldToKebab, type JsonSchema } from "./appToolCommands";
@@ -721,6 +722,53 @@ describe("a line", () => {
       // With nothing done the model must read an error, as from a tool that threw.
       if (answered.some(Boolean)) expect(outcome, line).toEqual(answered);
       else expect(outcome, line).toBeInstanceOf(SeatCommandRefusal);
+    }
+  });
+
+  // Fix C of the stuck turn's investigation: a line never holds the turn past one command's wait,
+  // and what follows a command with no answer yet may need that answer.
+  it("stops after a command that is still running, and names what it did not run", async () => {
+    const ran: string[] = [];
+    const tools = (await firstmateTools()).map(
+      (tool): BoundTool => ({
+        ...tool,
+        run: async () => {
+          ran.push(tool.name);
+          return tool.name === "close_card"
+            ? { text: "Still running.", details: { ...STILL_RUNNING_DETAILS } }
+            : { text: `${tool.name} answered` };
+        },
+      }),
+    );
+    const line =
+      "infinitary-card-axi close --card-id c1; infinitary-crew-axi log && infinitary-crew-axi log";
+    const { text } = await seatCommandTool(tools).run({ command: line });
+    expect(ran).toEqual(["close_card"]);
+    expect(text).toContain("Still running.");
+    expect(text).toContain(
+      "Not run, since this line has taken long enough: infinitary-crew-axi log, infinitary-crew-axi log.",
+    );
+  });
+
+  it("starts no further command once its commands took two minutes together", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const ran: string[] = [];
+      const tools = (await firstmateTools()).map(
+        (tool): BoundTool => ({
+          ...tool,
+          run: async () => {
+            ran.push(tool.name);
+            vi.setSystemTime(Date.now() + COMMAND_WAIT_MS / 2);
+            return { text: `${tool.name} answered` };
+          },
+        }),
+      );
+      const log = "infinitary-crew-axi log";
+      await seatCommandTool(tools).run({ command: [log, log, log].join("; ") });
+      expect(ran).toHaveLength(2);
+    } finally {
+      vi.useRealTimers();
     }
   });
 });

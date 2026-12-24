@@ -38,6 +38,31 @@ A busy multi-tool turn of short requests is allowed.
    Auth classification still runs on the raw error.
 5. After two consecutive `max_time_limit` / token-generation / request-or-turn-timeout failures, idle turns refuse until Retry.
    The captain's chosen flagship is not changed.
+   A turn cut while it waited on an app command says nothing about the model, so it neither counts nor clears the count ("A command that does not answer").
+
+## A command that does not answer
+
+No single app command holds the first mate's turn.
+A command with no answer after two minutes (`COMMAND_WAIT_MS`, `src/core/session/stillRunning.ts`) leaves its turn: the turn reads that it is still running and goes on, the command goes on by itself, and its answer or refusal arrives once, as a `command-answered` wake on the first mate's lane.
+`CommandWaits` (`src/core/orchestrator/commandWaits.ts`) wraps every tool `buildFirstmateTools` serves, so typed tools and commands are bounded alike.
+
+- **It is never run twice because its first answer was late.**
+  While a command runs outside its turn, and until its wake is handed to a turn, the same call runs nothing: it reads that the command still runs, or takes the answer in place of the wake.
+  Two calls are the same when their tool and parameters are, leaving out the ones that only say why or for whom: `ask_id`, `origin`, `app_change`'s `evidence` and `on_words`, and `use_integration`'s `reason`.
+- **It keeps its own turn.**
+  What the command does late runs under the authority of the turn that called it and counts for that turn's messages, never for a turn that started since.
+  A captain's message it runs for reads as still being worked on until the wake, and the turn that reads the wake reads that message too (`docs/task-capture.md`, "How a message ends").
+- **A closed app says so.**
+  The commands outside their turns are saved (`getFirstmateLeftCommands`), and the next start queues a wake for each saying its answer is lost and to check what took effect before running it again.
+- **A line of commands stops.**
+  A command line runs nothing after a command that is still running, and starts no further command once two minutes have passed since the line began; its answer names what did not run.
+- **A cut turn names it.**
+  When the 20-minute backstop cuts a turn that waits on a command, the failure reads "Turn timed out after 20 minutes waiting on the app command <name>" (`turnTimeoutErrorMessage`).
+  The captain reads that the app's own command did not answer in time rather than that the model ran out of time, the next turn's `turn-resumed` line names the command, and `commandWaitedOn` (`src/shared/plainProblem.ts`) is the one reader of the name.
+  The cut stops the command as it always did, and whatever the command then answers arrives as its wake.
+  A cut while the model itself works keeps the words and the count of any other.
+
+A picture in a late answer is not carried: the wake says how many were left out.
 
 ## The seat's bounds on both backends (one clock)
 

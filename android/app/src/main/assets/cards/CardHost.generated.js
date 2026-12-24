@@ -88934,6 +88934,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Filed for your first mate when ${change} merged, as its merge card listed: ${why}`;
   }
+  function feedFirstmateWaitedOnCommand(input2) {
+    const command = input2.command;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُجب أمر التطبيق نفسه ${command} في الوقت المحدد - يعيد نائب القبطان المحاولة من تلقاء نفسه`;
+      case "cs":
+        return `vlastní příkaz aplikace ${command} neodpověděl včas – váš první důstojník to zkusí znovu sám`;
+      case "de":
+        return `der app-eigene Befehl ${command} hat nicht rechtzeitig geantwortet – dein erster Offizier versucht es von selbst erneut`;
+      case "es":
+        return `el comando propio de la app ${command} no respondió a tiempo: tu primer oficial lo reintenta por su cuenta`;
+      case "fr":
+        return `la commande de l’app ${command} n’a pas répondu à temps – votre second réessaie de lui-même`;
+      case "ja":
+        return `アプリ自身のコマンド ${command} が時間内に応答しませんでした - 一等航海士が自動でもう一度試します`;
+      case "ko":
+        return `앱 자체 명령 ${command}이(가) 제때 응답하지 않았어요. 일등항해사가 알아서 다시 시도해요`;
+      case "pl":
+        return `własne polecenie aplikacji ${command} nie odpowiedziało na czas – twój pierwszy oficer sam spróbuje ponownie`;
+      case "pt-BR":
+        return `o comando do próprio app ${command} não respondeu a tempo - seu imediato tenta de novo sozinho`;
+      case "ru":
+        return `собственная команда приложения ${command} не ответила вовремя — ваш старпом сам попробует ещё раз`;
+      case "vi":
+        return `lệnh ${command} của chính ứng dụng không trả lời kịp - thuyền phó của bạn sẽ tự thử lại`;
+      case "zh-Hans":
+        return `应用自身的命令 ${command} 没有及时响应——你的大副会自动重试`;
+      case "zh-Hant":
+        return `應用程式自身的指令 ${command} 沒有及時回應，你的大副會自動重試`;
+      case "en-XA":
+        return `[ţĥé áþþ'š öŵñ çöɱɱáñð ${command} ðîð ñöţ áñšŵéŕ îñ ţîɱé - ýöûŕ ƒîŕšţ ɱáţé ţŕîéš áĝáîñ öñ îţš öŵñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the app's own command ‬${command}‮ did not answer in time - your first mate tries again on its own‬`;
+    }
+    return `the app's own command ${command} did not answer in time - your first mate tries again on its own`;
+  }
   function feedGuidanceKeepsPlace(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
@@ -316994,6 +317030,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedFirstMateSet,
     feedFirstmateStepFiled,
     feedFirstmateStepFiledWhy,
+    feedFirstmateWaitedOnCommand,
     feedGuidanceKeepsPlace,
     feedHandedToFirstmate,
     feedLineKeptByDirection,
@@ -325020,6 +325057,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedFirstMateSet": ["text"],
     "feedFirstmateStepFiled": ["change"],
     "feedFirstmateStepFiledWhy": ["change", "why"],
+    "feedFirstmateWaitedOnCommand": ["command"],
     "feedGuidanceKeepsPlace": ["task"],
     "feedHandedToFirstmate": [],
     "feedLineKeptByDirection": ["direction"],
@@ -352693,7 +352731,13 @@ ${startersHtml()}`;
       error2
     ) || new RegExp(`${ANSWERED} 4(?:06|22) to PUT \\S+/merge: Branch cannot be merged`).test(error2));
   }
+  function commandWaitedOn(error2) {
+    return /\bTurn timed out after \S+(?: minutes)? waiting on the app command (.+)$/.exec(
+      error2
+    )?.[1];
+  }
   function isRunawayProviderError(error2) {
+    if (commandWaitedOn(error2) !== void 0) return false;
     return /max_time_limit/i.test(error2) || /internal error during token generation/i.test(error2) || /timed out after/i.test(error2);
   }
   function isMessageTooBig(error2) {
@@ -352786,6 +352830,10 @@ ${startersHtml()}`;
       test: (error2) => isAuthFailureMessage(error2) || error2.includes("No signed-in model"),
       line: SIGN_IN_LINE,
       readsClass: true
+    },
+    {
+      test: (error2) => commandWaitedOn(error2) !== void 0,
+      line: (error2) => /* @__PURE__ */ saidPart("feedFirstmateWaitedOnCommand", { command: commandWaitedOn(error2) ?? "" })
     },
     { test: isRunawayProviderError, line: "the model ran out of time on its answer - try again" },
     {

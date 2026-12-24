@@ -2207,6 +2207,7 @@
 "feedFirstMateSet" = "První důstojník · %1$@";
 "feedFirstmateStepFiled" = "Zařazeno pro vašeho prvního důstojníka po sloučení změny %1$@, jak uváděla její karta sloučení";
 "feedFirstmateStepFiledWhy" = "Zařazeno pro vašeho prvního důstojníka po sloučení změny %1$@, jak uváděla její karta sloučení: %2$@";
+"feedFirstmateWaitedOnCommand" = "vlastní příkaz aplikace %1$@ neodpověděl včas – váš první důstojník to zkusí znovu sám";
 "feedGuidanceKeepsPlace" = "Vaše sloučení úkolu „%1$@“ zůstává naplánované a jeho změna si drží své místo. Sloučí se, jakmile člen posádky uvede, že vaše novější zprávy schválenou práci nemění.";
 "feedHandedToFirstmate" = "Předáno vašemu prvnímu důstojníkovi, který to udělá vlastními nástroji";
 "feedLineKeptByDirection" = "Zůstává tady ve frontě náročných běhů, jak říká vaše zásada: %1$@";

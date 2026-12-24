@@ -122,6 +122,7 @@
   "feedFirstMateSet": "大副 · {text}",
   "feedFirstmateStepFiled": "{change} 合并时，按其合并卡片所列，记为大副的任务",
   "feedFirstmateStepFiledWhy": "{change} 合并时，按其合并卡片所列，记为大副的任务：{why}",
+  "feedFirstmateWaitedOnCommand": "应用自身的命令 {command} 没有及时响应——你的大副会自动重试",
   "feedGuidanceKeepsPlace": "你对“{task}”的合并仍然保留，它的改动也保留原位。等船员说你的新话不改变你批准的工作后，它就会合并。",
   "feedHandedToFirstmate": "已交给大副，由大副用自己的工具完成",
   "feedLineKeptByDirection": "按你的指引，留在这里繁重运行的排队中：{direction}",

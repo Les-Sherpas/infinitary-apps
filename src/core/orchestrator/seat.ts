@@ -3,6 +3,7 @@ import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { englishOf, type Said, said } from "@shared/i18n/said";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
+import { commandWaitedOn } from "@shared/plainProblem";
 import type { SummaryPoint } from "@shared/summaryPoint";
 import { appToolTextTokens } from "../axi/appToolSwitch";
 import { seatCommandsNote } from "../axi/seatCommands";
@@ -94,8 +95,9 @@ export const FIRSTMATE_TURN_TIMEOUT_MS = 20 * 60_000;
  * fails the turn with exactly the line `bounds.ts` words for that bound.
  */
 export function firstmateTimeLimitCut(error: string): TurnTimeLimit | undefined {
-  if (error === turnTimeoutErrorMessage(FIRSTMATE_TURN_TIMEOUT_MS))
-    return { bound: "turn", ms: FIRSTMATE_TURN_TIMEOUT_MS };
+  const waitedOn = commandWaitedOn(error);
+  if (error === turnTimeoutErrorMessage(FIRSTMATE_TURN_TIMEOUT_MS, waitedOn))
+    return { bound: "turn", ms: FIRSTMATE_TURN_TIMEOUT_MS, ...(waitedOn ? { waitedOn } : {}) };
   if (error === requestTimeoutErrorMessage(FIRSTMATE_REQUEST_TIMEOUT_MS))
     return { bound: "request", ms: FIRSTMATE_REQUEST_TIMEOUT_MS };
   return undefined;
@@ -337,6 +339,8 @@ export type SeatSessionInput = {
   resume?: SessionResume;
   /** The person's summary point, read live (Settings → Intelligence); absent is Automatic. */
   summaryPoint?: () => SummaryPoint;
+  /** The app command the turn waits on now, which the turn's time limit names when it cuts it. */
+  waitingOn?: () => string | undefined;
   /** A summary rule in place of the point's, for a harness that sets its own. */
   compaction?: SessionSpec["compaction"];
 };
@@ -407,6 +411,7 @@ export function seatSessionSpec(input: SeatSessionInput): SessionSpec {
       watched: {
         requestTimeoutMs: FIRSTMATE_REQUEST_TIMEOUT_MS,
         turnTimeoutMs: FIRSTMATE_TURN_TIMEOUT_MS,
+        ...(input.waitingOn ? { waitingOn: input.waitingOn } : {}),
       },
       request: {
         maxOutputTokens: FIRSTMATE_MAX_OUTPUT_TOKENS,

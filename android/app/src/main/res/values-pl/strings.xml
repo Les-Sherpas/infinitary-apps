@@ -2756,6 +2756,7 @@
     <string name="feedFirstMateSet">Pierwszy oficer · %1$s</string>
     <string name="feedFirstmateStepFiled">Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$s, zgodnie z jej kartą scalenia</string>
     <string name="feedFirstmateStepFiledWhy">Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$s, zgodnie z jej kartą scalenia: %2$s</string>
+    <string name="feedFirstmateWaitedOnCommand">własne polecenie aplikacji %1$s nie odpowiedziało na czas – twój pierwszy oficer sam spróbuje ponownie</string>
     <string name="feedGuidanceKeepsPlace">Twoje scalenie zadania „%1$s” pozostaje w mocy, a jego zmiana zachowuje swoje miejsce. Zostanie scalona, gdy członek załogi potwierdzi, że twoje nowsze słowa nie zmieniają zatwierdzonej przez ciebie pracy.</string>
     <string name="feedHandedToFirstmate">Przekazano twojemu pierwszemu oficerowi, który zrobi to własnymi narzędziami</string>
     <string name="feedLineKeptByDirection">Zostaje tutaj w kolejce ciężkich uruchomień, zgodnie z twoją wytyczną: %1$s</string>

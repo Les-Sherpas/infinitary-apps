@@ -51,6 +51,11 @@ export type AskEndingHost = {
    * reply it is waiting on.
    */
   pendingReply?: (cardId: string) => number | undefined;
+  /**
+   * Whether a command the first mate ran for the message still runs outside
+   * its turn, or its answer waits unread on the lane. Absent, none does.
+   */
+  commandOpen?: (askId: string) => boolean;
 };
 
 /** One message's thread: the message and the work it caused. */
@@ -139,6 +144,7 @@ export function askEndingOf(
   requestOpen?: (requestId: string) => "pending" | "unread" | undefined,
   answeredOn?: (requestId: string) => string | undefined,
   pendingReply?: (cardId: string) => number | undefined,
+  commandOpen?: (askId: string) => boolean,
 ): AskEnding {
   return new AskEnding({
     tasks,
@@ -149,6 +155,7 @@ export function askEndingOf(
     ...(requestOpen ? { requestOpen } : {}),
     ...(answeredOn ? { answeredOn } : {}),
     ...(pendingReply ? { pendingReply } : {}),
+    ...(commandOpen ? { commandOpen } : {}),
   });
 }
 
@@ -369,7 +376,7 @@ export class AskEnding {
     const { ask } = thread;
     if (ask.answeredAt !== null) return { kind: "answered", cardId: ask.answerCardId };
     if (ask.delivery === "unresolved") return { kind: "unanswered" };
-    const live = this.live(thread);
+    const live = this.live(thread) || this.host.commandOpen?.(ask.id) === true;
     const accepted = this.acceptance(thread);
     if (accepted && !live) return { kind: "accepted", cardId: accepted };
     if (live) return { kind: "working" };

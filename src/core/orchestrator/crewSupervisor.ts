@@ -508,6 +508,7 @@ export class CrewSupervisor {
         return message?.clarification ? undefined : message?.cardId;
       },
       (cardId) => options.cardStore.newestCaptainMessage(cardId)?.id,
+      (askId) => this.hooks.commandOpen?.(askId) ?? false,
     );
     this.placement = new TaskPlacement(options, {
       now: this.now,

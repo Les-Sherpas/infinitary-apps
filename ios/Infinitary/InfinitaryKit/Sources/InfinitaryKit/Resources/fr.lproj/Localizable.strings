@@ -2207,6 +2207,7 @@
 "feedFirstMateSet" = "Second · %1$@";
 "feedFirstmateStepFiled" = "Enregistrée pour votre second quand %1$@ a été fusionnée, comme sa carte de fusion l’indiquait";
 "feedFirstmateStepFiledWhy" = "Enregistrée pour votre second quand %1$@ a été fusionnée, comme sa carte de fusion l’indiquait : %2$@";
+"feedFirstmateWaitedOnCommand" = "la commande de l’app %1$@ n’a pas répondu à temps – votre second réessaie de lui-même";
 "feedGuidanceKeepsPlace" = "Ta fusion de « %1$@ » est conservée, et sa modification garde sa place. Elle sera fusionnée dès que son équipier dira que tes nouveaux mots laissent le travail approuvé tel quel.";
 "feedHandedToFirstmate" = "Remise à votre second, qui la fait avec ses propres outils";
 "feedLineKeptByDirection" = "Reste ici dans la file des exécutions lourdes, comme le dit votre consigne : %1$@";

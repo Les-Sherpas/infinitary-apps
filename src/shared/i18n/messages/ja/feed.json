@@ -122,6 +122,7 @@
   "feedFirstMateSet": "一等航海士 · {text}",
   "feedFirstmateStepFiled": "{change} のマージ時に、マージカードの記載どおり一等航海士の作業として登録",
   "feedFirstmateStepFiledWhy": "{change} のマージ時に、マージカードの記載どおり一等航海士の作業として登録: {why}",
+  "feedFirstmateWaitedOnCommand": "アプリ自身のコマンド {command} が時間内に応答しませんでした - 一等航海士が自動でもう一度試します",
   "feedGuidanceKeepsPlace": "「{task}」のマージは保たれ、その変更は順番を失いません。担当の乗組員があなたの新しい言葉で承認済みの作業は変わらないと答えると、マージされます。",
   "feedHandedToFirstmate": "一等航海士に渡しました。一等航海士が自分のツールで行います",
   "feedLineKeptByDirection": "方針どおり、ここで重い実行の順番待ちを続けます：{direction}",

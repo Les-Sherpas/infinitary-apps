@@ -121,8 +121,8 @@ export class AnswerDeliveryCheck {
   /**
    * A drained batch carries saved messages back: parked captain words name
    * theirs, the answer-missing wake names the one it retries (and is judged
-   * as retrying from here on), and a requested-response wake brings back
-   * each message its request was asked for.
+   * as retrying from here on), and a requested-response or command-answered
+   * wake brings back each message its request or command was for.
    */
   adopt(rows: readonly InboxRow[]): void {
     for (const row of rows) {
@@ -136,8 +136,8 @@ export class AnswerDeliveryCheck {
         if (this.host.tasks.capture.getAsk(facts.askId)?.delivery !== "retrying") {
           this.host.tasks.capture.setAskDelivery(facts.askId, "retrying");
         }
-      } else if (facts?.kind === "requested-response") {
-        // The answer to a request asked for a captain's message: the turn
+      } else if (facts?.kind === "requested-response" || facts?.kind === "command-answered") {
+        // The answer to a request or command for a captain's message: the turn
         // that reads it reads that message too, so its follow-up stays the
         // message's and the message is judged when it ends - its card, or
         // the one retry (docs/task-capture.md "How a message ends").
@@ -152,20 +152,24 @@ export class AnswerDeliveryCheck {
 
   /**
    * The captain's messages still waiting on the answer a requested-response
-   * wake carries. Such a wake is served in a turn of its own, as the one
+   * or command-answered wake carries. Such a wake is served in a turn of its own, as the one
    * retry is, so the turn that reads it reads only those messages.
    */
   waitingOn(row: InboxRow): AskRecord[] {
     const facts = row.facts;
-    if (facts?.kind !== "requested-response") return [];
-    return this.host.tasks.capture
-      .requestAsks(facts.taskId, facts.requestId)
-      .filter(
-        (ask) =>
-          ask.followed &&
-          ask.answeredAt === null &&
-          (ask.delivery === "covered" || JUDGEABLE_DELIVERY.includes(ask.delivery)),
-      );
+    const { capture } = this.host.tasks;
+    const asks =
+      facts?.kind === "requested-response"
+        ? capture.requestAsks(facts.taskId, facts.requestId)
+        : facts?.kind === "command-answered"
+          ? facts.asks.flatMap((id) => capture.getAsk(id) ?? [])
+          : [];
+    return asks.filter(
+      (ask) =>
+        ask.followed &&
+        ask.answeredAt === null &&
+        (ask.delivery === "covered" || JUDGEABLE_DELIVERY.includes(ask.delivery)),
+    );
   }
 
   /** The saved messages a drained batch carried back to the running turn. */

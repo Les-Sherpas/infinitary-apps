@@ -112,6 +112,7 @@ import { placedTaskIdSchema } from "@shared/workIdentity";
 import { usageWrappedSavedSchema } from "@shared/wrappedPicture";
 import { z } from "zod";
 import { runbookStateSchema } from "../../shared/runbooks";
+import { type LeftCommand, leftCommandSchema } from "../orchestrator/commandWakes";
 import { type SeatDigestEntry, seatDigestEntrySchema } from "../orchestrator/seatDigest";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
@@ -1548,6 +1549,16 @@ export class SettingsStore {
 
   setFirstmateSeatDigest(entries: readonly SeatDigestEntry[]): void {
     this.set("firstmate-seat-digest", entries);
+  }
+
+  /** The first mate's commands still running outside their turn (`commandWaits.ts`), oldest first. */
+  getFirstmateLeftCommands(): LeftCommand[] {
+    const parsed = z.array(leftCommandSchema).safeParse(this.get("firstmate-left-commands"));
+    return parsed.success ? parsed.data : [];
+  }
+
+  setFirstmateLeftCommands(commands: readonly LeftCommand[]): void {
+    this.set("firstmate-left-commands", commands);
   }
 
   /** The supervision session's rolling session file (design B). */

@@ -2207,6 +2207,7 @@
 "feedFirstMateSet" = "大副 · %1$@";
 "feedFirstmateStepFiled" = "%1$@ 合併時，依其合併卡片所列，記為大副的任務";
 "feedFirstmateStepFiledWhy" = "%1$@ 合併時，依其合併卡片所列，記為大副的任務：%2$@";
+"feedFirstmateWaitedOnCommand" = "應用程式自身的指令 %1$@ 沒有及時回應，你的大副會自動重試";
 "feedGuidanceKeepsPlace" = "你對「%1$@」的合併仍然保留，它的變更也留在原位。等船員說你的新話不改變你核准的工作後，它就會合併。";
 "feedHandedToFirstmate" = "已交給大副，由大副用自己的工具完成";
 "feedLineKeptByDirection" = "按你的指引，留在這裡繁重執行的排隊中：%1$@";

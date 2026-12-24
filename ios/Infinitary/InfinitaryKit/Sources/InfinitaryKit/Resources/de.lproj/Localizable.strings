@@ -2207,6 +2207,7 @@
 "feedFirstMateSet" = "Erster Offizier · %1$@";
 "feedFirstmateStepFiled" = "Für deinen ersten Offizier angelegt, als %1$@ zusammengeführt wurde, wie seine Karte zum Zusammenführen es aufführte";
 "feedFirstmateStepFiledWhy" = "Für deinen ersten Offizier angelegt, als %1$@ zusammengeführt wurde, wie seine Karte zum Zusammenführen es aufführte: %2$@";
+"feedFirstmateWaitedOnCommand" = "der app-eigene Befehl %1$@ hat nicht rechtzeitig geantwortet – dein erster Offizier versucht es von selbst erneut";
 "feedGuidanceKeepsPlace" = "Dein Zusammenführen von „%1$@“ bleibt bestehen, und seine Änderung behält ihren Platz. Sie wird zusammengeführt, sobald sein Crewmitglied sagt, dass deine neueren Worte die genehmigte Arbeit unverändert lassen.";
 "feedHandedToFirstmate" = "An deinen ersten Offizier übergeben, der sie mit seinen eigenen Werkzeugen erledigt";
 "feedLineKeptByDirection" = "Bleibt hier in der Warteschlange für aufwendige Läufe, wie deine Vorgabe sagt: %1$@";

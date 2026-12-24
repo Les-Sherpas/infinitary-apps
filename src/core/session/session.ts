@@ -224,6 +224,8 @@ export type SessionBounds = {
     requestTimeoutMs?: number;
     /** One prompt, whole. */
     turnTimeoutMs?: number;
+    /** The app command the turn waits on now, by name, which its cut then names. */
+    waitingOn?: () => string | undefined;
   };
   request?: {
     maxOutputTokens?: number;

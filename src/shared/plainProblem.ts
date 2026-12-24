@@ -60,8 +60,20 @@ export function isMergeConflict(error: string | undefined): boolean {
   );
 }
 
+/**
+ * The app command a turn waited on when its time limit cut it, read from the
+ * line `turnTimeoutErrorMessage` (src/core/session/bounds.ts) words. Such a
+ * cut is the app's slowness, never the model running out of time.
+ */
+export function commandWaitedOn(error: string): string | undefined {
+  return /\bTurn timed out after \S+(?: minutes)? waiting on the app command (.+)$/.exec(
+    error,
+  )?.[1];
+}
+
 /** True when the provider error is the grok thinking-runaway class. */
 export function isRunawayProviderError(error: string): boolean {
+  if (commandWaitedOn(error) !== undefined) return false;
   return (
     /max_time_limit/i.test(error) ||
     /internal error during token generation/i.test(error) ||
@@ -88,7 +100,7 @@ type Rule = {
    * language, kept as a fact so a saved line is worded where it is shown
    * (docs/i18n.md, "Saved facts").
    */
-  line: string | SaidPart;
+  line: string | SaidPart | ((error: string) => SaidPart);
   /** The rule reads a cut-off class out of words; a typed failure never uses it. */
   readsClass?: true;
 };
@@ -233,6 +245,11 @@ const RULES: readonly Rule[] = [
     line: SIGN_IN_LINE,
     readsClass: true,
   },
+  {
+    test: (error) => commandWaitedOn(error) !== undefined,
+    line: (error) =>
+      saidPart("feedFirstmateWaitedOnCommand", { command: commandWaitedOn(error) ?? "" }),
+  },
   { test: isRunawayProviderError, line: "the model ran out of time on its answer - try again" },
   {
     // Checked before the rate limit: a 429 that says the allowance is spent
@@ -369,7 +386,8 @@ export function plainProblemSaid(
   const raw = error?.trim() ?? "";
   if (!raw) return PLAIN_PROBLEM_FALLBACK;
   const rules = typed ? WORD_RULES : RULES;
-  return rules.find((rule) => rule.test(raw))?.line ?? PLAIN_PROBLEM_FALLBACK;
+  const line = rules.find((rule) => rule.test(raw))?.line ?? PLAIN_PROBLEM_FALLBACK;
+  return typeof line === "function" ? line(raw) : line;
 }
 
 /**
