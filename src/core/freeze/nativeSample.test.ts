@@ -205,12 +205,19 @@ class Bench {
           if (text === undefined) throw new Error("ENOENT");
           return text;
         },
-        writeFileSync: (path: string, text: string) => {
+        openSync: (path: string) => {
+          this.files.set(path, "");
+          return path;
+        },
+        writevSync: (file: string, pieces: Buffer[]) => {
+          const bytes = Buffer.concat(pieces);
           const during = this.duringWrite;
           this.duringWrite = undefined;
           during?.();
-          this.files.set(path, text);
+          this.files.set(file, bytes.toString());
+          return bytes.length;
         },
+        closeSync: () => {},
         renameSync: (from: string, to: string) => {
           this.files.set(to, this.files.get(from) ?? "");
           this.files.delete(from);
