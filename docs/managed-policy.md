@@ -317,7 +317,7 @@ Diagnostics and the reporting connection leave from the computer that keeps them
 ## A session's own computer
 
 One function gives every crew session its approval mode and runbooks: what the home sent, held to the policy of the computer that runs the session, the strictest winning (`sessionPolicy`, `src/core/policy/sessionPolicy.ts`).
-The home calls it with the task's policy as it opens a session (`crewSessions.ts`), and a computer that runs work calls it with its own policy at each open, and for the mode at each prompt (`sessionHost.ts`).
+The home calls it with the task's policy as it opens a session (`crewSessions.ts`), and a computer that runs work calls it with its own policy at each open, and for the mode at each prompt (`sessionHostOpen.ts`).
 
 - The mode is the least strict one at least as strict as the home's that the computer's own policy allows, or `ask` when none is; the review rules are both sides' together, and Automatic review leaves when they are past their caps.
   A home that sends no approval, as an older home does, or as any home sends Full access, gets the computer's own policy that way, never Full access the policy does not allow.
@@ -376,7 +376,7 @@ Removing a saved reporting connection is never refused, since it only stops send
 These three keys hold crew sessions, read at each session's open from the task's policy, so a key turned on or off applies at that task's next open.
 A conversation already open keeps what it read until it opens again.
 
-- `disablePersonalResources`: `crewSessions.ts` opens every crew session without personal resources, and a computer that runs work reads neither the home's kept copy nor its own home folder when its own policy sets the key (`sessionHost.ts`).
+- `disablePersonalResources`: `crewSessions.ts` opens every crew session without personal resources, and a computer that runs work reads neither the home's kept copy nor its own home folder when its own policy sets the key (`sessionHostOpen.ts`).
   `PersonalSync` sends a computer nothing while the key holds for it.
   Global instructions and skills in Settings > Intelligence is a locked row (see "In Settings"); turning it on, from Settings or the first mate's `personal-resources` action, is refused with `PolicyLocked`.
   The person's own runbooks stop serving: each one's row in Settings > Runbooks is a locked row that also says a built-in its copy replaced is used, and a built-in that a turned-on copy replaced serves in its place, unless a runbook the policy locks on replaces it too (`Runbooks`).

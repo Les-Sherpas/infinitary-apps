@@ -1257,7 +1257,7 @@ describe("a task that runs on a computer that runs work", () => {
     // The turn ends there, but its last events never reach the home: every
     // events request waits once the crewmate's note_progress reaches the home.
     // That computer sends a tool's call only after the home has every event
-    // written before it (`SessionHost.call`), so the hold catches only what
+    // written before it (`SessionHostAsks.call`), so the hold catches only what
     // the turn wrote after its call. A hold that started when the home first
     // heard the tool start also caught any earlier event still on its way,
     // such as the transcript's observation of the first prompt; the call
