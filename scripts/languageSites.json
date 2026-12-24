@@ -266,6 +266,7 @@
           "ar-XB home/projects-tab-added-focus",
           "ar-XB home/record-activity-ages",
           "ar-XB home/record-card-kinds",
+          "ar-XB home/record-move-words",
           "ar-XB home/record-read-again",
           "ar-XB home/top-bar-pill-room",
           "en-XA home/first-launch-remote-off",
@@ -278,6 +279,7 @@
           "pl home/projects-tab-added-focus",
           "pl home/record-activity-ages",
           "pl home/record-card-kinds",
+          "pl home/record-move-words",
           "pl home/record-read-again",
           "pl home/top-bar-pill-room"
         ],
@@ -1732,6 +1734,7 @@
           "en-XA home/projects-tab-added-focus",
           "en-XA home/record-activity-ages",
           "en-XA home/record-card-kinds",
+          "en-XA home/record-move-words",
           "en-XA home/record-read-again",
           "en-XA home/top-bar-pill-room"
         ],
@@ -2417,6 +2420,7 @@
           "en-XA home/quiet-messages-light",
           "en-XA home/record-activity-ages",
           "en-XA home/record-card-kinds",
+          "en-XA home/record-move-words",
           "en-XA home/record-read-again",
           "en-XA home/top-bar-pill-room",
           "en-XA home/usage-cost-filters"
