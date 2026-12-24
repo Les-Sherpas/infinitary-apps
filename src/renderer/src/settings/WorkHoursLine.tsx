@@ -157,7 +157,7 @@ function WorkHoursEditor({
   const noDays = windows.some((each) => each.days.length === 0);
   return (
     <form
-      className="fm-devices-aside"
+      className="fm-devices-aside fm-devices-work-hours-editor"
       data-device-work-hours-editor={row}
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
@@ -183,7 +183,11 @@ function WorkHoursEditor({
         const id = `work-hours-${row}-${index}`;
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: windows have no identity but their place.
-          <fieldset key={index} className="fm-devices-aside-actions" data-work-hours-window={index}>
+          <fieldset
+            key={index}
+            className="fm-devices-aside-actions fm-devices-work-hours-set"
+            data-work-hours-window={index}
+          >
             <legend className="fm-devices-aside-say">
               {m.settingsDevicesWorkHoursDays({ number: formatNumber(index + 1) })}
             </legend>
@@ -201,7 +205,7 @@ function WorkHoursEditor({
                         : span.days.filter((each) => each !== day),
                     })
                   }
-                />{" "}
+                />
                 {dayName(day)}
               </label>
             ))}
