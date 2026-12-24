@@ -22,6 +22,7 @@ import { BATCHES_PER_RUN } from "../scripts/intake/shadow/list.mjs";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 type Step = {
+  id?: string;
   uses?: string;
   run?: string;
   with?: Record<string, unknown>;
@@ -169,6 +170,34 @@ describe("the intake shadow's workflow", () => {
     ]);
     for (const line of lookups)
       expect(line).toContain("[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty");
+  });
+
+  // Intent: run 51522606652 counted 25 batches and failed each, since Claude Code could not start.
+  it("checks that Claude Code starts, with no token, before the ledger counts a batch", () => {
+    const steps = workflow.jobs.list!.steps;
+    const at = (part: string) => steps.findIndex((step) => JSON.stringify(step).includes(part));
+    const install = at("install-claude.sh");
+    const check = at("start-check.mjs");
+    const list = steps.findIndex((step) => step.id === "list");
+    expect(list).toBeGreaterThanOrEqual(0);
+    expect(install).toBeGreaterThan(list);
+    expect(check).toBeGreaterThan(install);
+    expect(at("list/ledger.json")).toBeGreaterThan(check);
+    expect(steps[check]!.env).toBeUndefined();
+    for (const id of ["draft", "check", "gate"])
+      expect((workflow.jobs[id] as Job & { if: string }).if, id).toContain(
+        "needs.list.result == 'success'",
+      );
+  });
+
+  it("installs Claude Code with what it needs to start in every job that runs it", () => {
+    for (const id of ["list", ...AGENT_JOBS]) {
+      const steps = workflow.jobs[id]!.steps;
+      const install = steps.findIndex((s) => s.run?.includes("shadow/install-claude.sh"));
+      const run = steps.findIndex((s) => s.run?.includes("claude-code/node_modules/.bin/claude"));
+      expect(install, id).toBeGreaterThanOrEqual(0);
+      expect(run, id).toBeGreaterThan(install);
+    }
   });
 
   it("reads at most 25 batches at once, and runs one list at a time", () => {
