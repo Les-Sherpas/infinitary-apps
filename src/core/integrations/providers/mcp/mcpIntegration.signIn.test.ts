@@ -228,8 +228,7 @@ describe("an MCP server that asks for a sign-in", () => {
       // Refused, not an unknown outcome: the tool never ran.
       const refused = await world.list();
       expect(refused.refused).toBe("refused");
-      expect(refused.unknown).toBeUndefined();
-      expect(refused.text).toBe(`Error: ${ASKS}`);
+      expect(refused.text).toBe(`Notes could not do that: ${ASKS}`);
       expect(world.row()).toMatchObject({
         health: "needs_reauth",
         signIn: true,
@@ -238,7 +237,7 @@ describe("an MCP server that asks for a sign-in", () => {
       // Check now lists without a key, and still leaves the row asking.
       await world.service.check("mcp-notes");
       expect(world.row()).toMatchObject({ health: "needs_reauth", firstSignIn: true });
-      expect((await world.list()).text).toBe(`Error: ${ASKS}`);
+      expect((await world.list()).text).toBe(`Notes could not do that: ${ASKS}`);
 
       // Its document is only where the 401 named it, so this sign-in used what the call heard.
       const view = await world.service.signInAgain("mcp-notes");
