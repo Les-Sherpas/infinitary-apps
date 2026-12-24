@@ -1147,17 +1147,62 @@ export function fileEdits(diff: string): Map<string, string> {
   return edits;
 }
 
+/** A file's text on both sides of an edit: at the edit's merge point, then at its version. */
+export type EditSides = { before: string; after: string };
+
+/**
+ * Whether an edit's lines, removed and added in the order fileEdits lists them, turn `before` into `after`. A block
+ * whose neighbor ends or starts with the same lines, such as a words entry's closing tags, can be drawn from more than
+ * one starting line, and which one git picks moves with the lines around the block and, in a zero-context diff, with
+ * its distance from the end of the file, since git first cuts off the end both sides share.
+ */
+function draws(edit: string, { before, after }: EditSides): boolean {
+  const from = before.split("\n");
+  const to = after.split("\n");
+  // Each place in `from` a drawing can have reached with the lines used so far; it then stands `ahead` lines on in `to`.
+  let ahead = 0;
+  const readOn = (starts: Iterable<number>) => {
+    const reached = new Set<number>();
+    for (let at of starts) while (!reached.has(at)) {
+      reached.add(at);
+      if (at < from.length && from[at] === to[at + ahead]) at++;
+    }
+    return reached;
+  };
+  let reached = readOn([0]);
+  for (const line of edit.split("\n")) {
+    if (!/^[+-]/.test(line)) continue;
+    const removed = line.startsWith("-");
+    const next = [...reached].filter((at) => (removed ? from[at] : to[at + ahead]) === line.slice(1));
+    ahead += removed ? -1 : 1;
+    reached = readOn(removed ? next.map((at) => at + 1) : next);
+  }
+  return reached.has(from.length) && from.length + ahead === to.length;
+}
+
 /**
  * INF-4071 (the captain's "Only the change's own edits"): the files whose edit differs between the change as it stood
  * at its last passing version and the change now, each read from its own merge point. A file whose edit is the same
  * counts nothing, even when bringing the branch up to date moved main's lines around it, and a file the change no
- * longer edits counts, since its version now is not the one that passed.
+ * longer edits counts, since its version now is not the one that passed. The same lines in another order are the same
+ * edit only when git drew it from another line: the lines of one version, in their order, then draw the other's edit
+ * in the file `read` gives. An edit that reorders its own lines counts, since no pass ran them in that order.
  */
-export function ownEdits(since: string, now: string): string[] {
+export function ownEdits(
+  since: string, now: string, read?: (path: string) => { since: EditSides; now: EditSides },
+): string[] {
   const before = fileEdits(since);
   const after = fileEdits(now);
-  return [...new Set([...before.keys(), ...after.keys()])].sort()
-    .filter((path) => before.get(path) !== after.get(path));
+  const sorted = (edit: string) => edit.split("\n").sort().join("\n");
+  const same = (path: string) => {
+    const pass = before.get(path);
+    const current = after.get(path);
+    if (pass === current) return true;
+    if (!read || pass === undefined || current === undefined || sorted(pass) !== sorted(current)) return false;
+    const sides = read(path);
+    return draws(pass, sides.now) || draws(current, sides.since);
+  };
+  return [...new Set([...before.keys(), ...after.keys()])].sort().filter((path) => !same(path));
 }
 
 /**
@@ -1287,7 +1332,15 @@ function main(): void {
         if (last.batch) console.error(`The earlier version ${sinceCommit} was built on the batch version ${last.batch}; reading its edit from it.`);
         const passEdit = edit(last.base, sinceCommit);
         const nowEdit = edit(base.base, values.head);
-        const files = ownEdits(passEdit, nowEdit);
+        // An edit's merge point is the one `from...to` reads; a side with no such file has no text.
+        const sides = (from: string, to: string) => {
+          const point = git(["merge-base", from, to]).trim();
+          const text = (commit: string, path: string) => { try { return git(["show", `${commit}:${path}`]); } catch { return ""; } };
+          return (path: string) => ({ before: text(point, path), after: text(to, path) });
+        };
+        const atPass = sides(last.base, sinceCommit);
+        const atHead = sides(base.base, values.head);
+        const files = ownEdits(passEdit, nowEdit, (path) => ({ since: atPass(path), now: atHead(path) }));
         since = { commit: sinceCommit, files, passEdit, nowEdit, ...(last.batch ? { batch: last.batch } : {}) };
         paths = files;
       } catch {
