@@ -9394,6 +9394,7 @@
     <string name="taskBrowserStoppedIdle">parou após 30 minutos sem uso</string>
     <string name="taskBrowserStoppedQuit">parou quando o Infinitary foi fechado</string>
     <string name="taskBrowserStoppedTaskClosed">parou quando a tarefa foi encerrada</string>
+    <string name="taskCaptainPartActivity">Seu imediato levou a pergunta desta tarefa a você em um cartão: só você pode respondê-la.</string>
     <string name="taskChecksAllowedToFail">falha permitida</string>
     <plurals name="taskChecksAllowedToFailCount">
         <item quantity="one">falha permitida: %1$s</item>
@@ -9535,6 +9536,7 @@
     <string name="taskMoveCrashHeld">O app parou de forma inesperada duas vezes durante a vez dela, então seu imediato escolhe como ela continua.</string>
     <string name="taskMoveWithFirstmate">Está com seu imediato.</string>
     <string name="taskNextMoveCrewStopped">O tripulante dela a parou há %1$s e a moveu para o Backlog: %3$s. Ela aguarda: %2$s, e nada volta para revisão até ela começar.</string>
+    <string name="taskNextMoveFirstmateSilent">Seu imediato foi avisado duas vezes e não respondeu.</string>
     <string name="taskNextMoveReviewStopped">A revisão %2$s a parou há %1$s e a moveu para o Backlog: %4$s. Ela aguarda: %3$s, e nada volta para revisão até ela começar.</string>
     <string name="taskNoteReworkHeld">Segurei o cartão de mesclagem “%1$s” até as verificações da nova versão terminarem.</string>
     <string name="taskNoteSameFiles">%1$s tem os mesmos arquivos que %2$s, então a revisão e a prova daquela versão o cobrem.</string>

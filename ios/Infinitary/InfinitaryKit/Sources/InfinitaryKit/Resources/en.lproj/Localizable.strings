@@ -8001,6 +8001,7 @@
 "taskBrowserStoppedIdle" = "stopped after 30 minutes unused";
 "taskBrowserStoppedQuit" = "stopped when Infinitary quit";
 "taskBrowserStoppedTaskClosed" = "stopped when the task closed";
+"taskCaptainPartActivity" = "Your first mate put this task's question to you on a card: only you can answer it.";
 "taskChecksAllowedToFail" = "allowed to fail";
 "taskChecksCancelled" = "cancelled";
 "taskChecksDidNotStart" = "did not start";
@@ -8057,6 +8058,7 @@
 "taskMoveCrashHeld" = "The app stopped unexpectedly twice during its turn, so your first mate chooses how it goes on.";
 "taskMoveWithFirstmate" = "It is with your first mate.";
 "taskNextMoveCrewStopped" = "Its crewmate stopped it %1$@ ago and moved it to the backlog: %3$@. It waits until %2$@, and nothing returns to review until it starts.";
+"taskNextMoveFirstmateSilent" = "Your first mate was told twice and did not answer.";
 "taskNextMoveReviewStopped" = "Its review %2$@ stopped it %1$@ ago and moved it to the backlog: %4$@. It waits until %3$@, and nothing returns to review until it starts.";
 "taskNoteReworkHeld" = "Kept the merge card “%1$@” from you until its new version's checks end.";
 "taskNoteSameFiles" = "%1$@ has the same files as %2$@, so the review and proof there cover it.";

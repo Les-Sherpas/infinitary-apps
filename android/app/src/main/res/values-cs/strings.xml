@@ -9672,6 +9672,7 @@
     <string name="taskBrowserStoppedIdle">zastaven po 30 minutách nečinnosti</string>
     <string name="taskBrowserStoppedQuit">zastaven při ukončení aplikace Infinitary</string>
     <string name="taskBrowserStoppedTaskClosed">zastaven při uzavření úkolu</string>
+    <string name="taskCaptainPartActivity">Váš první důstojník vám otázku tohoto úkolu položil na kartě: odpovědět na ni můžete jen vy.</string>
     <string name="taskChecksAllowedToFail">smí selhat</string>
     <plurals name="taskChecksAllowedToFailCount">
         <item quantity="one">%1$s smí selhat</item>
@@ -9830,6 +9831,7 @@
     <string name="taskMoveCrashHeld">Aplikace se během jeho kola dvakrát nečekaně ukončila, takže jak bude pokračovat, rozhodne váš první důstojník.</string>
     <string name="taskMoveWithFirstmate">Je u vašeho prvního důstojníka.</string>
     <string name="taskNextMoveCrewStopped">Jeho člen posádky ho před %1$s zastavil a přesunul do backlogu: %3$s. Čeká na: %2$s. Dokud se nespustí, nic se k posouzení nevrátí.</string>
+    <string name="taskNextMoveFirstmateSilent">Váš první důstojník o tom dostal dvakrát zprávu a neodpověděl.</string>
     <string name="taskNextMoveReviewStopped">Jeho posouzení %2$s ho před %1$s zastavilo a přesunulo do backlogu: %4$s. Čeká na: %3$s. Dokud se nespustí, nic se k posouzení nevrátí.</string>
     <string name="taskNoteReworkHeld">Karta ke sloučení „%1$s“ se vám zobrazí, až skončí kontroly její nové verze.</string>
     <string name="taskNoteSameFiles">Verze %1$s má stejné soubory jako %2$s, takže ji pokrývá tamní posouzení i důkaz.</string>

@@ -9672,6 +9672,7 @@
     <string name="taskBrowserStoppedIdle">zatrzymana po 30 minutach nieużywania</string>
     <string name="taskBrowserStoppedQuit">zatrzymana przy zamknięciu Infinitary</string>
     <string name="taskBrowserStoppedTaskClosed">zatrzymana przy zamknięciu zadania</string>
+    <string name="taskCaptainPartActivity">Twój pierwszy oficer zadał ci pytanie tego zadania na karcie: tylko ty możesz na nie odpowiedzieć.</string>
     <string name="taskChecksAllowedToFail">mogą się nie powieść</string>
     <plurals name="taskChecksAllowedToFailCount">
         <item quantity="one">%1$s mogą się nie powieść</item>
@@ -9830,6 +9831,7 @@
     <string name="taskMoveCrashHeld">Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury, więc o dalszym ciągu decyduje twój pierwszy oficer.</string>
     <string name="taskMoveWithFirstmate">Jest u twojego pierwszego oficera.</string>
     <string name="taskNextMoveCrewStopped">Członek załogi zatrzymał je %1$s temu i przeniósł do backlogu: %3$s. Czeka na: %2$s, a do recenzji nic nie wróci, dopóki się nie uruchomi.</string>
+    <string name="taskNextMoveFirstmateSilent">Twój pierwszy oficer został powiadomiony dwa razy i nie odpowiedział.</string>
     <string name="taskNextMoveReviewStopped">Recenzja %2$s zatrzymała je %1$s temu i przeniosła do backlogu: %4$s. Czeka na: %3$s, a do recenzji nic nie wróci, dopóki się nie uruchomi.</string>
     <string name="taskNoteReworkHeld">Wstrzymano pokazanie ci karty scalenia „%1$s”, dopóki nie zakończą się kontrole jej nowej wersji.</string>
     <string name="taskNoteSameFiles">Wersja %1$s ma te same pliki co %2$s, więc tamtejsza recenzja i potwierdzenie ją obejmują.</string>

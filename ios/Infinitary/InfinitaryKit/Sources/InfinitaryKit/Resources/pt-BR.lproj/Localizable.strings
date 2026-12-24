@@ -8001,6 +8001,7 @@
 "taskBrowserStoppedIdle" = "parou após 30 minutos sem uso";
 "taskBrowserStoppedQuit" = "parou quando o Infinitary foi fechado";
 "taskBrowserStoppedTaskClosed" = "parou quando a tarefa foi encerrada";
+"taskCaptainPartActivity" = "Seu imediato levou a pergunta desta tarefa a você em um cartão: só você pode respondê-la.";
 "taskChecksAllowedToFail" = "falha permitida";
 "taskChecksCancelled" = "cancelado";
 "taskChecksDidNotStart" = "não iniciou";
@@ -8057,6 +8058,7 @@
 "taskMoveCrashHeld" = "O app parou de forma inesperada duas vezes durante a vez dela, então seu imediato escolhe como ela continua.";
 "taskMoveWithFirstmate" = "Está com seu imediato.";
 "taskNextMoveCrewStopped" = "O tripulante dela a parou há %1$@ e a moveu para o Backlog: %3$@. Ela aguarda: %2$@, e nada volta para revisão até ela começar.";
+"taskNextMoveFirstmateSilent" = "Seu imediato foi avisado duas vezes e não respondeu.";
 "taskNextMoveReviewStopped" = "A revisão %2$@ a parou há %1$@ e a moveu para o Backlog: %4$@. Ela aguarda: %3$@, e nada volta para revisão até ela começar.";
 "taskNoteReworkHeld" = "Segurei o cartão de mesclagem “%1$@” até as verificações da nova versão terminarem.";
 "taskNoteSameFiles" = "%1$@ tem os mesmos arquivos que %2$@, então a revisão e a prova daquela versão o cobrem.";

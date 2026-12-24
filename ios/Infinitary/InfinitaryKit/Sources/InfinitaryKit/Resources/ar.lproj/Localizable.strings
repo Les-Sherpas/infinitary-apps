@@ -8001,6 +8001,7 @@
 "taskBrowserStoppedIdle" = "أُوقف بعد 30 دقيقة دون استخدام";
 "taskBrowserStoppedQuit" = "توقف عند إغلاق Infinitary";
 "taskBrowserStoppedTaskClosed" = "أُوقف عند إغلاق المهمة";
+"taskCaptainPartActivity" = "طرح نائب القبطان سؤال هذه المهمة عليك في بطاقة: أنت وحدك من يستطيع الإجابة عنه.";
 "taskChecksAllowedToFail" = "مسموح بفشلها";
 "taskChecksCancelled" = "أُلغيت";
 "taskChecksDidNotStart" = "لم يبدأ";
@@ -8057,6 +8058,7 @@
 "taskMoveCrashHeld" = "توقّف التطبيق فجأة مرتين أثناء دورها، لذا يختار نائب القبطان كيف تستمر.";
 "taskMoveWithFirstmate" = "إنها مع نائب القبطان.";
 "taskNextMoveCrewStopped" = "أوقفها فرد الطاقم قبل %1$@ ونقلها إلى المهام المؤجلة: %3$@. تنتظر: %2$@، ولا يعود شيء إلى المراجعة حتى تبدأ.";
+"taskNextMoveFirstmateSilent" = "أُبلغ نائب القبطان مرتين ولم يرد.";
 "taskNextMoveReviewStopped" = "أوقفتها المراجعة %2$@ قبل %1$@ ونقلتها إلى المهام المؤجلة: %4$@. تنتظر: %3$@، ولا يعود شيء إلى المراجعة حتى تبدأ.";
 "taskNoteReworkHeld" = "أبقيتُ بطاقة الدمج «%1$@» عندي حتى تنتهي فحوصات نسختها الجديدة.";
 "taskNoteSameFiles" = "%1$@ فيها الملفات نفسها التي في %2$@، لذا تشملها المراجعة والإثبات هناك.";

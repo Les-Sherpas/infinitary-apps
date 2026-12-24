@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "parou após 30 minutos sem uso",
   "taskBrowserStoppedQuit": "parou quando o Infinitary foi fechado",
   "taskBrowserStoppedTaskClosed": "parou quando a tarefa foi encerrada",
+  "taskCaptainPartActivity": "Seu imediato levou a pergunta desta tarefa a você em um cartão: só você pode respondê-la.",
   "taskChecksAllowedToFail": "falha permitida",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -175,6 +176,7 @@
   "taskMoveCrashHeld": "O app parou de forma inesperada duas vezes durante a vez dela, então seu imediato escolhe como ela continua.",
   "taskMoveWithFirstmate": "Está com seu imediato.",
   "taskNextMoveCrewStopped": "O tripulante dela a parou há {ago} e a moveu para o Backlog: {why}. Ela aguarda: {until}, e nada volta para revisão até ela começar.",
+  "taskNextMoveFirstmateSilent": "Seu imediato foi avisado duas vezes e não respondeu.",
   "taskNextMoveReviewStopped": "A revisão {review} a parou há {ago} e a moveu para o Backlog: {why}. Ela aguarda: {until}, e nada volta para revisão até ela começar.",
   "taskNoteReworkHeld": "Segurei o cartão de mesclagem “{title}” até as verificações da nova versão terminarem.",
   "taskNoteSameFiles": "{head} tem os mesmos arquivos que {reviewed}, então a revisão e a prova daquela versão o cobrem.",

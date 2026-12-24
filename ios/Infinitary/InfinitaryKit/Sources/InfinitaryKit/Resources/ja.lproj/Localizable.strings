@@ -8001,6 +8001,7 @@
 "taskBrowserStoppedIdle" = "30分間使われず停止しました";
 "taskBrowserStoppedQuit" = "Infinitary の終了時に停止しました";
 "taskBrowserStoppedTaskClosed" = "タスクの終了とともに停止しました";
+"taskCaptainPartActivity" = "一等航海士がこのタスクの質問をカードであなたに尋ねました。答えられるのはあなただけです。";
 "taskChecksAllowedToFail" = "失敗を許容";
 "taskChecksCancelled" = "キャンセル";
 "taskChecksDidNotStart" = "開始されず";
@@ -8057,6 +8058,7 @@
 "taskMoveCrashHeld" = "このタスクのターン中にアプリが予期せず2回停止したため、続け方は一等航海士が選びます。";
 "taskMoveWithFirstmate" = "一等航海士が担当しています。";
 "taskNextMoveCrewStopped" = "担当の乗組員が %1$@ 前に停止し、バックログに移動しました: %3$@。待っているもの: %2$@。開始されるまで、何もレビューに戻りません。";
+"taskNextMoveFirstmateSilent" = "一等航海士に 2 回伝えましたが、応答がありませんでした。";
 "taskNextMoveReviewStopped" = "レビュー %2$@ が %1$@ 前に停止し、バックログに移動しました: %4$@。待っているもの: %3$@。開始されるまで、何もレビューに戻りません。";
 "taskNoteReworkHeld" = "新しいバージョンのチェックが終わるまで、マージカード「%1$@」をあなたに戻さずにおきました。";
 "taskNoteSameFiles" = "%1$@ は %2$@ と同じファイルなので、そこでのレビューと証明がこのバージョンにも適用されます。";
