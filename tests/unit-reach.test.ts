@@ -1053,12 +1053,16 @@ describe("local direct unit reach", () => {
   const inFolder = (folder: string, ...names: string[]) => names.map((name) => `${folder}/${name}`);
 
   // INF-16917 reworded the refusal of a first mate's card beside a crewmate's card: its branch
-  // check passed, and merge batch #2659 failed the delivery card test. The other two pin the
-  // same refusal.
-  it("routes a card lint change to the first mate tests that pin its refusal", () => {
+  // check passed, and merge batch #2659 failed the delivery card test. The actions and delivery
+  // tests pin the same refusal. INF-17170 found the other three by their quoted words, and each
+  // failed on a rewording.
+  it("routes a card lint change to the harness tests that pin its refusals", () => {
     const [lint = ""] = inFolder("src/core/pi", "cardLint.ts");
     const pins = [
+      "src/core/orchestrator/cardActions.merge.test.ts",
+      "src/core/orchestrator/crewmateCards.completion.test.ts",
       "src/core/orchestrator/firstmateAgent.actions.test.ts",
+      "src/core/orchestrator/firstmateAgent.capture.test.ts",
       "src/core/orchestrator/firstmateAgent.delivery.test.ts",
       "src/core/orchestrator/firstmateAgent.deliveryCards.test.ts",
     ];
