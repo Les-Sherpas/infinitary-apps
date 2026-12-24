@@ -107,8 +107,8 @@ test("several task browser pictures in a row, and after a scroll, each come back
         },
         join(evidence, `${name}.png`),
       );
-    const near = (colour: number[], want: readonly number[]) =>
-      colour.every((value, i) => Math.abs(value - (want[i] ?? 0)) <= 24);
+    const near = (colour: (number | undefined)[], want: readonly number[]) =>
+      colour.every((value, i) => Math.abs((value ?? -999) - (want[i] ?? 0)) <= 24);
     const photograph = async (name: string, want: readonly number[]) => {
       const answer = await call("capture", { name });
       expect(answer.text, name).toContain("Saved");
