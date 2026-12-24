@@ -1,16 +1,19 @@
 /**
- * The app's git starts in turns (INF-15658: a pass that starts many of the
- * app's own gits at once, such as the tag look's first look, must not hold
- * the main thread past the freeze recorder's 50 ms). The real `GitStarts`,
- * with the test playing the event loop's turns and the clock, which moves
- * only while a start runs, by what that start costs.
+ * Work started in turns: the app's own gits (INF-15658: a pass that starts
+ * many at once, such as the tag look's first look, must not hold the main
+ * thread past the freeze recorder's 50 ms) and the crew's conversations
+ * opening again, one a turn (INF-17249). The real `TurnStarts`, with the
+ * test playing the event loop's turns and the clock, which moves only while
+ * a start runs, by what that start costs.
  *
  * Its rules, checked over every case up to a bound:
  * - every start asked for starts exactly once, in the order asked;
- * - no turn starts one a slice or more after that turn's first start.
+ * - no turn starts one a slice or more after that turn's first start, so
+ *   with no slice a turn starts one.
  */
 import { describe, expect, it } from "vitest";
-import { GIT_START_SLICE_MS, GitStarts } from "./gitStarts";
+import { TurnStarts } from "../turnStarts";
+import { GIT_START_SLICE_MS } from "./gitStarts";
 
 /**
  * One turn that asks for `count` starts, each holding the main thread
@@ -20,15 +23,15 @@ type Ask = { count: number; costMs: number; more?: boolean };
 
 /**
  * Plays rounds of the event loop: in each, a turn asks for its starts (a
- * pass, or a git's end that asks for the next), then each turn `GitStarts`
+ * pass, or a git's end that asks for the next), then each turn `TurnStarts`
  * asked for before that round runs, as Node runs a round's immediates.
  */
-function play(asks: readonly Ask[]) {
+function play(asks: readonly Ask[], sliceMs = GIT_START_SLICE_MS) {
   let clock = 0;
   let turn = 0;
   const later: (() => void)[] = [];
-  const starts = new GitStarts({
-    sliceMs: GIT_START_SLICE_MS,
+  const starts = new TurnStarts({
+    sliceMs,
     now: () => clock,
     nextTurn: (run) => later.push(run),
   });
@@ -68,9 +71,13 @@ function startsByTurn(begun: readonly { turn: number; at: number }[]): number[][
   return [...turns.values()].map((ats) => ats.map((at) => at - (ats[0] ?? 0)));
 }
 
-describe("the app's git starts", () => {
+describe("work started in turns", () => {
   it("starts a lone git in the turn that asks for it", () => {
-    const starts = new GitStarts({ sliceMs: GIT_START_SLICE_MS, now: () => 0, nextTurn: () => {} });
+    const starts = new TurnStarts({
+      sliceMs: GIT_START_SLICE_MS,
+      now: () => 0,
+      nextTurn: () => {},
+    });
     let started = false;
     void starts.start(async () => {
       started = true;
@@ -92,7 +99,10 @@ describe("the app's git starts", () => {
   // (a Mac's start, about 1 ms; one a few times slower; one slower than a
   // whole slice), each start asking for one more as it starts or not;
   // 61^3 = 226,981 cases.
-  it("starts every git once, in the order asked, none later than a slice into its turn", () => {
+  it.each([
+    ["none later than a slice into its turn", GIT_START_SLICE_MS],
+    ["one a turn with no slice", 0],
+  ])("starts everything once, in the order asked, %s", (_rule, sliceMs) => {
     const perTurn: Ask[] = [{ count: 0, costMs: 1 }];
     for (let count = 1; count <= 10; count++)
       for (const costMs of [1, 3, 9])
@@ -102,11 +112,11 @@ describe("the app's git starts", () => {
       for (const second of perTurn)
         for (const third of perTurn) {
           const asks = [first, second, third];
-          const { begun, asked, stillWaiting } = play(asks);
+          const { begun, asked, stillWaiting } = play(asks, sliceMs);
           const order = begun.map(({ id }) => id);
           const late = startsByTurn(begun)
-            .flat()
-            .filter((after) => after >= GIT_START_SLICE_MS);
+            .flatMap(([, ...later]) => later)
+            .filter((after) => after >= sliceMs);
           if (
             stillWaiting ||
             order.length !== asked ||

@@ -1,6 +1,7 @@
 import type { AppToolWordsMode } from "../axi/appToolWords";
 import { crewmateToolsFor } from "../pi/crewmateTaskTools";
 import type { PlacedHost } from "../placed/crewMachines";
+import { onConversationTurn } from "../session/conversationTurns";
 import { bindTools } from "../session/tools";
 import { carryOnWords } from "../tasks/recordActivity";
 import { TaskService } from "../tasks/taskService";
@@ -171,7 +172,8 @@ export class CrewSessionPlacement {
 
   /**
    * These tasks' computer is in reach again and caught up: what waited on
-   * their lanes goes now, and a start that waited for it may start.
+   * their lanes goes now, one lane per turn of the main thread, and a start
+   * that waited for it may start.
    */
   placedCaughtUp(taskIds: readonly string[]): void {
     // An open settling after the home quit: the task record may be closed already.
@@ -185,8 +187,10 @@ export class CrewSessionPlacement {
         .inFlight(taskId)
         .filter((row) => !holding.has(row.id))
         .map((row) => row.id);
+      // Before any lane waits its turn: a steer sent meanwhile puts rows in
+      // flight that no turn holds yet, and they are not stranded.
       this.core.options.inbox.reparkUndelivered(stranded);
-      void this.core.watch.sweepTaskLane(taskId, this.core.now());
+      void onConversationTurn(async () => this.placedSettled(taskId));
     }
     void this.core.watch.sweepGates(this.core.now());
     this.core.facts.broadcastCrewCounts();

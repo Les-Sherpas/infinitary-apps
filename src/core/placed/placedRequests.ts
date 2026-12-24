@@ -303,6 +303,7 @@ export class PlacedRequests {
       return { through: placed.through, kept: placed.kept };
     const session = await this.live(placed);
     await placed.replaying;
+    await placed.taking;
     const keptBefore = placed.kept;
     for (const record of records) {
       if (record.seq <= placed.through) continue;
