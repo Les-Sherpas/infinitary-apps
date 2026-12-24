@@ -23,9 +23,14 @@ import {
   takesTaskFacts,
 } from "@shared/cards";
 import type { CrewResponse } from "@shared/crewResponses";
-import { SETTLED_BY_REPLY_ACTION_ID } from "@shared/endedCard";
+import {
+  PUT_OFF_BY_REPLY_ACTION_ID,
+  putOffLineOf,
+  SETTLED_BY_REPLY_ACTION_ID,
+} from "@shared/endedCard";
 import * as m from "@shared/i18n/messages.generated";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
+import type { PutOffUntil } from "@shared/putOff";
 import type { RequiredActionText } from "@shared/requiredActions";
 import { cutText } from "@shared/textCut";
 import { appTool } from "../axi/appToolWords";
@@ -37,6 +42,7 @@ import { cardConsents } from "./automaticChoice";
 import { buildEmittedCard, cardEmitter, FIRSTMATE_CARD_PREFIX } from "./cardEmit";
 import { cardMutationText, heldLineWords, lineWriterWords } from "./cardMutationText";
 import { resolveRevisionTargets, revisionLinks } from "./cardNavigation";
+import { putOffRefusal } from "./cardPutOff";
 import {
   crewmateSettleRefusal,
   firstmateSettleRefusal,
@@ -46,6 +52,8 @@ import {
 import type { CardAuthorRef, CardServiceHost, CardStack } from "./cardStackTypes";
 import { FIRSTMATE_DOWN_CARD_IDS } from "./hostCards";
 import { waitingCardWords } from "./idleWakes";
+import { checkPutOffUntil, putOffCheckHostOf } from "./putOffChecks";
+import type { PutOffs } from "./putOffs";
 import {
   answersWithAuthorWordsMarked,
   crewmateWriterOf,
@@ -142,6 +150,8 @@ type ReplyInput = {
   signsOff?: boolean;
   /** What the crewmate judged the captain's message decided, ending the card (#454). */
   settles?: string;
+  /** When the captain's message asked to see the card again, putting it off until then (INF-13176). */
+  putsOff?: PutOffUntil;
   operationId?: string;
   response?: CrewResponse;
 };
@@ -150,6 +160,7 @@ export class CardThreads {
   constructor(
     private readonly host: CardServiceHost,
     private readonly stack: CardStack,
+    private readonly putOffs: Pick<PutOffs, "check" | "keep">,
   ) {}
 
   /**
@@ -267,6 +278,7 @@ export class CardThreads {
       return `Unknown card "${id}". Read the card's id again; a reply names a card on the record.`;
     }
     const caller: CardCaller = { actor: "crewmate", taskId };
+    if (input.putsOff !== undefined) return this.putOffFromCrewmate(taskId, input, input.putsOff);
     const signsOff = input.signsOff === true;
     const settles = input.settles;
     if (settles !== undefined) {
@@ -508,6 +520,124 @@ export class CardThreads {
       text: `Replied in the thread on "${card.title}" (${id}). It answers the captain's message ${mutation.answered} and settles the card: ${left}, and their message is kept as its answer. Carry out what their reply decided.`,
       mutation,
     };
+  }
+
+  /**
+   * A crewmate's line on its own card that puts the card off on the
+   * captain's words (INF-13176 part put-off-by-reply): their message under
+   * it asked to see it again later. The refusals and the moment's check
+   * come first and write nothing; then the line is written as any thread
+   * answer naming their message, and the card is put off as a Not until
+   * click puts it off (`putOff`).
+   */
+  private putOffFromCrewmate(taskId: string, input: ReplyInput, until: PutOffUntil): string {
+    const id = input.cardId.trim();
+    const card = this.stack.cards.get(id);
+    const refusal = this.putOffRefused({ actor: "crewmate", taskId }, card, input, until);
+    // i18n-exempt: the crewmate's tool answer, served only to a model
+    if (typeof refusal === "string") return `Nothing was written: ${refusal}`;
+    const { putsOff: _putsOff, ...line } = input;
+    const mutation = this.replyAs({ actor: "crewmate", taskId }, { ...line, cardId: id });
+    if (!card || mutation.effect !== "reply-only" || mutation.answered !== input.answersMessage) {
+      return cardMutationText(mutation);
+    }
+    const left = this.putOff(card, refusal.until, "crewmate");
+    // i18n-exempt: the crewmate's tool answer, served only to a model
+    return `Replied in the thread on "${card.title}" (${id}). It answers the captain's message ${mutation.answered} and puts the card off: ${left} Report what waits on the captain and end your turn; never promise to raise the card yourself.`;
+  }
+
+  /**
+   * The first mate's line on its own card that puts it off on the
+   * captain's words (INF-13176): the same refusals, check and put-off as a
+   * crewmate's.
+   */
+  putOffFromFirstmate(
+    input: Pick<ReplyInput, "cardId" | "text" | "answersMessage" | "operationId" | "interim"> & {
+      putsOff: PutOffUntil;
+      settles?: string;
+      signsOff?: boolean;
+    },
+  ): { text: string; mutation?: CardMutation } {
+    const id = input.cardId;
+    const card = this.stack.cards.get(id);
+    const refusal = this.putOffRefused({ actor: "firstmate" }, card, input, input.putsOff);
+    // i18n-exempt: the first mate's tool answer, served only to a model
+    if (typeof refusal === "string") return { text: `Nothing was written: ${refusal}` };
+    const { putsOff: _putsOff, settles: _settles, signsOff: _signsOff, ...line } = input;
+    const mutation = this.replyAs({ actor: "firstmate" }, line);
+    if (!card || mutation.effect !== "reply-only" || mutation.answered !== input.answersMessage) {
+      return { text: cardMutationText(mutation), mutation };
+    }
+    const left = this.putOff(card, refusal.until, "firstmate");
+    return {
+      // i18n-exempt: the first mate's tool answer, served only to a model
+      text: `Replied in the thread on "${card.title}" (${id}). It answers the captain's message ${mutation.answered} and puts the card off: ${left} Never promise to raise it yourself.`,
+      mutation,
+    };
+  }
+
+  /**
+   * Why the line may not put the card off (`putOffRefusal`, then the moment's
+   * check every put-off passes, `checkPutOffUntil`), or the moment as kept.
+   */
+  private putOffRefused(
+    caller: CardCaller,
+    card: Card | undefined,
+    input: Pick<ReplyInput, "answersMessage" | "interim" | "settles" | "signsOff">,
+    until: PutOffUntil,
+  ): string | { until: PutOffUntil } {
+    const refusal = putOffRefusal({
+      caller,
+      card,
+      record: card?.taskId ? this.host.tasks.get(card.taskId) : undefined,
+      answersMessage: input.answersMessage,
+      waitingOn: card ? this.waitingOn(card.id) : undefined,
+      interim: input.interim === true,
+      settles: input.settles !== undefined,
+      signsOff: input.signsOff === true,
+    });
+    if (refusal) return refusal;
+    const checked = checkPutOffUntil(
+      until,
+      putOffCheckHostOf(this.host, this.putOffs),
+      "puts_off",
+      card?.taskId,
+    );
+    return "refusal" in checked ? checked.refusal : checked;
+  }
+
+  /**
+   * The card leaves the stack until its moment, as a Not until click leaves
+   * it (docs/card-authoring.md "Not until"): it resolves as a choice of one
+   * action carrying `until`, so its task and row stay open and nothing is
+   * answered; in the same write `PutOffs.keep` saves the put-off with its
+   * rule, and the stored card keeps its own body and choices for the rule to
+   * raise. A card the captain had seen stays on their screen, ended, with
+   * one Close and the line saying what brings it back. Returns the tool's
+   * words for where the card went.
+   */
+  private putOff(card: Card, until: PutOffUntil, by: "crewmate" | "firstmate"): string {
+    const action = { id: PUT_OFF_BY_REPLY_ACTION_ID, label: m.pastEndingPutOffByReply(), until };
+    const task = until.kind === "close" ? this.host.tasks.get(until.task)?.key : undefined;
+    this.stack.resolve(
+      { ...card, actions: [action] },
+      PUT_OFF_BY_REPLY_ACTION_ID,
+      PUT_OFF_BY_REPLY_ACTION_ID,
+      undefined,
+      by,
+      undefined,
+      () => this.putOffs.keep(card, PUT_OFF_BY_REPLY_ACTION_ID, until),
+      { by, putOff: putOffLineOf(until, this.host.now(), task) },
+    );
+    // i18n-exempt: part of a tool answer served only to a model
+    const back =
+      until.kind === "word"
+        ? "it comes back only on the captain's word, through the first mate's raise_put_off."
+        : "an Automation rule brings the same card back, with its body and choices, at that moment.";
+    // i18n-exempt: a tool answer served only to a model
+    return this.stack.ended.has(card.id)
+      ? `it left Waiting on you, and since the captain had seen it, it stays on their screen marked put off until they close it; ${back}`
+      : `it left the stack and Waiting on you; ${back}`;
   }
 
   /** Whether a captain reply on this open card still waits for its answer. */
