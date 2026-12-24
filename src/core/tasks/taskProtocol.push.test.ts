@@ -777,6 +777,70 @@ describe("a board pushed from nothing", () => {
     f.db.close();
   });
 
+  // INF-17207: a view's read heard behind a presentation pass was answered on
+  // the pass's own turn, and with nine crewmates starting the two were one
+  // stall of 267 ms on hosted Linux. The beat is the freeze recorder's, a 10 ms
+  // interval, so one between the two is what keeps them apart.
+  it("answers a read of a built board behind the beat the work before it kept waiting", async () => {
+    const f = taskProtocolFixture({ sendTurn: onTurnAfterTimers });
+    f.tasks.create({ id: "notes", title: "Draft the notes", prompt: "Draft them", repoId: "r1" });
+    // The push the write asked for is out, so the read's board is the next one built.
+    await expect.poll(() => f.carried()).toHaveLength(1);
+    const ran: string[] = [];
+    const beat = setInterval(() => ran.push("beat"), 10);
+    const board = vi.spyOn(f.protocol, "board").mockImplementationOnce((read) => {
+      ran.push("answer");
+      return f.protocol.board(read);
+    });
+    const answer = await new Promise<TaskBoard>((resolve) => {
+      setTimeout(() => {
+        ran.push("pass");
+        const end = performance.now() + 30;
+        while (performance.now() < end);
+        setImmediate(() => resolve(f.protocol.boardRead()));
+      }, 0);
+    });
+    clearInterval(beat);
+    board.mockRestore();
+    expect(ran.slice(ran.indexOf("pass"))).toEqual(["pass", "beat", "answer"]);
+    expect(answer).toEqual(f.fresh());
+    f.protocol.dispose();
+    f.db.close();
+  });
+
+  it("answers a read of a built board only once the push built before it is sent", async () => {
+    const sends: (() => void)[] = [];
+    const f = taskProtocolFixture({
+      sendTurn: (run) => {
+        sends.push(run);
+        return () => {
+          const at = sends.indexOf(run);
+          if (at >= 0) sends.splice(at, 1);
+        };
+      },
+    });
+    f.tasks.create({ id: "notes", title: "Draft the notes", prompt: "Draft them", repoId: "r1" });
+    await f.settle();
+    expect(sends).toHaveLength(1);
+    let answer: TaskBoard | undefined;
+    const read = f.protocol.boardRead().then((board) => {
+      answer = board;
+    });
+    await f.settle();
+    // The push alone waits for a turn: the read asks for none until it is sent.
+    expect(sends).toHaveLength(1);
+    sends.shift()?.();
+    expect(f.boards()).toEqual([f.fresh()]);
+    await f.settle();
+    expect(answer).toBeUndefined();
+    expect(sends).toHaveLength(1);
+    sends.shift()?.();
+    await read;
+    expect(answer).toEqual(f.fresh());
+    f.protocol.dispose();
+    f.db.close();
+  });
+
   it("answers a read whose board the rows vanishing called off with the board built again", async () => {
     const f = turnByTurn({ boardPage: 2 });
     for (const id of ["notes", "changes", "summary"])
