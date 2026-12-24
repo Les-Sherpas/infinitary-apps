@@ -368,9 +368,10 @@ describe("the record's word index (INF-8383 part 1)", () => {
   });
 
   it("writes no purged task when a purge and an import land between a fill step's read and its write", () => {
-    // A purge resets the fill's cursor to the record's start, where a first
-    // fill's read may also stand; an import of another record then puts other
-    // tasks there.
+    // Emptying the index while a task exists puts the fill's cursor at the
+    // record's start, where this step's read stands. The purge deletes every
+    // task before it empties the index, so it leaves the cursor null, and the
+    // import of another record then puts other tasks where the read stood.
     const w = world();
     seedTask(w.tasks, { id: "gone", title: "Archive the quokka files", status: "running" });
     const other = world();

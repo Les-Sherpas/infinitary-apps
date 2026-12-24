@@ -296,10 +296,11 @@ export class TaskSearchIndex {
    * every change since then is queued again, or counted up where it was
    * queued already, so the next catch-up writes it again. A purge in between
    * empties the queue, so a catch-up's write finds none of the changes it
-   * read unless one is queued again at the same count: an import gives
-   * events and replies ids the record never gave out, and brings a task or
-   * ask back under its own random id, so only with the words it had when it
-   * was queued.
+   * read unless one is queued again at the same count. An import of an
+   * export older than the queued change could do that, bringing a task or
+   * ask back under its id with older words while the write serves the newer
+   * ones it read; no app path imports (`importRecords` runs only from
+   * `scripts/task-records.ts` and tests), so the app never meets that case.
    */
   private twoPhase<T, R>(read: () => T, write: (gathered: T) => R): R {
     const chars = this.charsWritten;
