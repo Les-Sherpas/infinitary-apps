@@ -333015,6 +333015,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** Absent from an older home and on a closed step. */
     wayBack: stepWayBackSchema.optional()
   });
+  function stepAsksCaptain(step) {
+    return step.state !== "blocked";
+  }
   const rigorSchema = _enum(["quick", "standard", "reviewed"]);
   const reviewVerdictSchema = _enum(["pass", "findings", "blocked"]);
   const reviewRiskSchema = _enum(["low", "medium", "high"]);
@@ -333059,7 +333062,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const THROUGH_THE_VOICE = "voice";
   const markedThroughSchema = _enum([THROUGH_THE_COMMAND, THROUGH_THE_VOICE]);
   function isReadyDecision(card) {
-    return !card.awaiting && card.actions.length > 0;
+    return !card.awaiting && card.actions.length > 0 && !mergeHeldOn(card);
+  }
+  function mergeHeldOn(card) {
+    return card.body?.includes(MERGE_HELD_MARK) === true;
   }
   const cardAuthorSchema = _enum(["crewmate", "firstmate", "host"]);
   const PREVIEW_TAGS = /<!--[\s\S]*?(?:-->|$)|<(script|style)(?=[\s>/])[^>]*>(?:[\s\S]*?<\/\1\s*>|[\s\S]*$)|<(\/?)(figure|canvas)(?=[\s>/])[^>]*>/gi;
@@ -356063,7 +356069,8 @@ ${startersHtml()}`;
         task.requiredAction?.result ?? (task.closedReason === "failed" ? "Failed" : "")
       );
     }
-    if (task.requiredAction) return reading("waiting", stepStatusWords(task.requiredAction));
+    if (task.requiredAction && stepAsksCaptain(task.requiredAction))
+      return reading("waiting", stepStatusWords(task.requiredAction));
     if (task.answerNoteId)
       return {
         ...reading(
@@ -356078,6 +356085,7 @@ ${startersHtml()}`;
         task.waitingCardMerges ? "Waiting for your merge" : "A decision card is ready"
       );
     }
+    if (task.requiredAction) return reading("queued", stepStatusWords(task.requiredAction));
     if (task.startAttempt?.phase === "preparing" || task.startAttempt?.phase === "checking" || task.status === "active" && task.activity === "starting") {
       return reading("starting", "");
     }
@@ -358628,6 +358636,13 @@ ${startersHtml()}`;
   function sharePreviewPage(preview) {
     return `<div data-share-preview-page data-inf-target="${PREVIEW_PAGE_PART}" style="padding:var(--space-3);display:flow-root"><h1 data-share-preview-title style="font-size:var(--text-md);font-weight:500;margin:0 0 var(--space-3)">${escapeText(preview.title)}</h1>${preview.html}</div>`;
   }
+  function waitsOnCaptain(task) {
+    if (task.answerNoteId || task.minimizedCardId) return true;
+    if (task.status !== "open" && task.status !== "active") return false;
+    return Boolean(
+      task.waitingCardId || task.requiredAction && stepAsksCaptain(task.requiredAction)
+    );
+  }
   function recordBarOf(task) {
     if (task.status === "done") return null;
     if (task.status === "dropped") {
@@ -358743,7 +358758,7 @@ ${startersHtml()}`;
     task = wordedTaskPlace(task);
     const associated = (card) => card.taskId === task.id || card.id === task.waitingCardId;
     const authorWorking = task.status === "active" && (task.workPosture?.state === "active" || !task.workPosture && task.activity === "running" || cards.some((card) => associated(card) && card.awaiting === "answer"));
-    const minimized = authorWorking ? void 0 : cards.find((card) => card.minimized && associated(card));
+    const minimized = authorWorking ? void 0 : cards.find((card) => card.minimized && associated(card) && !mergeHeldOn(card));
     if (task.minimizedCardId !== minimized?.id) {
       const { minimizedCardId: _old, ...raw } = task;
       task = { ...raw, ...minimized ? { minimizedCardId: minimized.id } : {} };
@@ -358765,7 +358780,7 @@ ${startersHtml()}`;
   function presentProjects(projects, tasks) {
     const counts = /* @__PURE__ */ new Map();
     for (const task of tasks) {
-      if (task.answerNoteId || task.waitingCardId || task.minimizedCardId || task.requiredAction && (task.status === "open" || task.status === "active")) {
+      if (waitsOnCaptain(task)) {
         counts.set(task.projectId, (counts.get(task.projectId) ?? 0) + 1);
       }
     }

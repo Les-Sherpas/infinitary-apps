@@ -805,6 +805,7 @@ function decisionGateWords(tasks: TaskService, record: TaskRecord, gate: TaskGat
   if (askingDecision(record) !== null) return gate.reason ?? "waiting on you";
   return (
     inLanguage(SOURCE_LANGUAGE, () => stepWayBackWords(stepWayBack(tasks.graph, record))) ??
+    // i18n-exempt: served to a model reading the task, not shown to a person
     "its card comes up once its waits clear"
   );
 }
