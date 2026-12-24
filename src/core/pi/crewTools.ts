@@ -16,6 +16,7 @@ import { formatServedLocalTime } from "../prompts/timeZone";
 import { boundTool, stringEnum } from "../session/tools";
 import type { CardRefusalReason } from "../storage/taskRecords";
 import type { SettleRefusal } from "../tasks/taskGraph";
+import { crewStatusLines } from "./crewStatusLines";
 
 export const PLACEMENT_REQUIREMENTS_PARAM = Type.Object(
   {
@@ -1186,13 +1187,16 @@ export function createCrewStatusTool(crewStatus: (taskId?: string) => CrewStatus
     name: "crew_status",
     label: "Crew status",
     description:
-      "Fresh structured state of the crew - one task or all. Check here before steering " +
-      "or re-escalating.",
+      "Fresh state of the crew: with task_id one task's full state; without it a line per crewmate " +
+      "running, flagged or waiting, the rest counted. Check a task here before steering or re-escalating.",
     parameters: Type.Object({
-      task_id: Type.Optional(Type.String({ description: "One task id; omit for the whole crew" })),
+      task_id: Type.Optional(
+        Type.String({ description: "One task id for its full state; omit for the crew's lines" }),
+      ),
     }),
     run: async (params) => {
       const entries = crewStatus(params.task_id);
+      if (!params.task_id && entries.length > 0) return { text: crewStatusLines(entries) };
       const shown = entries.map(({ times: _times, ...entry }) => entry);
       return { text: shown.length > 0 ? JSON.stringify(shown, null, 2) : "No crew right now." };
     },

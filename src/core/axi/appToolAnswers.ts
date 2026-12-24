@@ -101,6 +101,12 @@ export function windowPagePrintsWhole(commandName: string, rawText: string): boo
   return shaped !== undefined && fitsShellWhole(shaped);
 }
 
+/** Whether a page of a task's history entries prints whole through the shell once shaped (src/core/pi/taskEntryPages.ts). */
+export function taskEntriesPagePrintsWhole(commandName: string, rawText: string): boolean {
+  const shaped = shapeTaskEntries(commandName, rawText);
+  return shaped !== undefined && fitsShellWhole(shaped);
+}
+
 function countBy(values: Iterable<string>): Record<string, number> {
   const counts: Record<string, number> = {};
   for (const v of values) {
@@ -125,6 +131,9 @@ const TASKS_MORE_LINE = /\nMore: read with next "([^"]+)" for the next page\.$/;
 const TASKS_OMITTED_LINE = /^([A-Za-z0-9_]+) as (text|json), (\d+) characters(?:, (.+))?$/;
 const TASKS_FIELD_PAGE =
   /^field ([A-Za-z0-9_]+) as (text|json), offset (\d+), nextOffset (\d+|none), length (\d+)\n/;
+const TASKS_ENTRIES_HEADING =
+  /^field ([A-Za-z0-9_]+), (?:no entries$|entries (\d+) to (\d+) of (\d+), newest first, length (\d+)\n)/;
+const TASKS_ENTRIES_MORE = /\nMore: read with next "([^"]+)" for the older entries\.$/;
 const TASKS_OVERVIEW_NOTE =
   // i18n-exempt: matches TASKS_QUERY_TOOL's English overview note
   "An overview: each field below is one read away with field; nextOffset continues it.";
@@ -231,7 +240,8 @@ function shapeTasksKeyOverview(
     omitted.set(field, {
       field,
       as,
-      chars,
+      // A resolution shown with its closing body as words is already named with its whole size.
+      chars: omitted.get(field)?.chars ?? chars,
       ...(field === "card" || field === "card_words"
         ? { role: cardFieldRole(field, offerInCard) }
         : {}),
@@ -289,6 +299,33 @@ function shapeTasksList(commandName: string, rawText: string): ShapedAppAnswer |
   return { data, help };
 }
 
+/** A page of a history field's whole entries, newest first (`renderTaskEntries`). */
+function shapeTaskEntries(commandName: string, rawText: string): ShapedAppAnswer | undefined {
+  const heading = TASKS_ENTRIES_HEADING.exec(rawText);
+  const field = heading?.[1];
+  if (!heading || !field) return undefined;
+  // i18n-exempt: served to the crew in English
+  if (!heading[2]) return { data: { field, count: 0, entries: "0 entries" }, help: [] };
+  const more = TASKS_ENTRIES_MORE.exec(rawText);
+  const body = tryParseJson(rawText.slice(heading[0].length, more ? more.index : undefined));
+  if (!body.ok || !Array.isArray(body.value)) return undefined;
+  return {
+    data: {
+      field,
+      count: Number(heading[4]),
+      // i18n-exempt: served to the crew in English
+      shown: `${heading[2]} to ${heading[3]}, newest first`,
+      length: Number(heading[5]),
+      ...(more?.[1] ? { next: more[1] } : {}),
+      entries: body.value,
+    },
+    help: more?.[1]
+      ? // i18n-exempt: served to the crew in English
+        [`Run \`${commandName} tasks --next ${more[1]}\` for the older entries`]
+      : [],
+  };
+}
+
 function shapeTasksAnswer(
   commandName: string,
   params: Record<string, unknown>,
@@ -330,6 +367,8 @@ function shapeTasksAnswer(
       }
     }
   }
+  const entries = shapeTaskEntries(commandName, rawText);
+  if (entries) return entries;
   if (typeof params.field === "string") {
     const match = TASKS_FIELD_PAGE.exec(rawText);
     const field = match?.[1];

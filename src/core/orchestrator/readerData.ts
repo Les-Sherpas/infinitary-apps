@@ -9,8 +9,15 @@ import {
   type CardQuestion,
   cardAnswersSchema,
 } from "@shared/cards";
+import { cardWords } from "@shared/cardWords";
 import * as m from "@shared/i18n/messages.generated";
-import { fenced, fencedAnswer, fencedListReminder, withoutFences } from "@shared/outsideData";
+import {
+  fenced,
+  fencedAnswer,
+  fencedListReminder,
+  fencedSpans,
+  withoutFences,
+} from "@shared/outsideData";
 import { cutText } from "@shared/textCut";
 import type { TimelineEntry } from "@shared/timeline";
 import type { TaskEvent } from "../storage/taskEventStore";
@@ -250,6 +257,18 @@ export function holdsReaderData(text: string): boolean {
  */
 export function withoutReaderMarks(text: string): string {
   return withoutFences(text, READER_DATA_LABEL);
+}
+
+/**
+ * A served card body's words (`cardWords`). A reader's body arrives marked:
+ * its words are taken from between the marks and marked again with the same
+ * fence, so markup that spells a mark is broken like any copy of one.
+ */
+export function servedBodyWords(body: string): string {
+  const span = holdsReaderData(body) ? fencedSpans(body)[0] : undefined;
+  return span && fencedAnswer(span.words.slice(1, -1), span) === body
+    ? fencedAnswer(cardWords(span.words), span)
+    : cardWords(body);
 }
 
 /**

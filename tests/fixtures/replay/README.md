@@ -64,6 +64,15 @@ The third reads high on Sensitivity with no direction naming a reading, and the 
 `tests/replay-captain-session.test.ts` checks both care edits with their directions, the one review, and that the third wake stays unacted.
 Its cards carry no plain-language labels, so it adds nothing to the copy rows.
 
+## The closed-choice recording: `closed-choice`
+
+`closed-choice/` is an independently authored recording about a fictional orchard app, written by hand for INF-17284.
+A planner puts up its plan card and then a note, and the captain picks the action the plan did not recommend, answers its question with the option it did not recommend and adds words of their own; the choice closes the plan.
+The captain then asks what they picked, and the first mate reads the task by key.
+The plan's card is not the task's newest, so only the read's `resolution` holds what the captain chose from.
+`tests/replay-captain-session.test.ts` checks that the read holds the picked action, both answers and the card's words, with no markup.
+Its cards carry no plain-language labels, so it adds nothing to the copy rows.
+
 ## The Claude-served recording: `sep26-claude`
 
 `sep26-claude/` is a Firstmate session served by the Claude seat (a hermetic recording with authored inputs). It was recorded by `tests/replay-claude-session.test.ts`, which plays a scripted captain session through the REAL Firstmate agent on the Claude seat, over the SDK's own client boxed by the seat's hermetic harness (`tests/helpers/claudeSeatHarness.ts`: a throwaway config dir, a dummy token, a local stub of the Anthropic API). Only the model's answers are scripted:

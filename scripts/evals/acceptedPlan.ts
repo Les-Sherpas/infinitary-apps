@@ -5,6 +5,7 @@ import {
   parseTasksFieldPage,
   parseTasksQueryText,
 } from "../../src/core/pi/taskTools.ts";
+import { joinTaskEntries, parseTaskEntries } from "../../src/core/pi/taskEntryPages.ts";
 import { type TaskQueryRow, taskResolutionBody } from "../../src/core/tasks/taskQuery.ts";
 import { renderWake } from "../../src/core/orchestrator/wakes.ts";
 import type { ApprovalCase, EvalRun, EvalTask } from "./approvalHandoff.ts";
@@ -375,16 +376,23 @@ export function scorePlanRead(
   try {
     // INF-8684 fix 3: a by-key read is an overview, so a reader reads only the
     // named fields it needs. The plan's spec is its report, offer and answers,
-    // each of which must be read whole; the offer may be read as card_words, and the
+    // each of which must be read whole; the offer may be read as its words, and the
     // report as outcome or as its event in reports, which carry the same text.
     const row = readTaskFields(reads.map((read) => read.text));
     const plan = test.tasks.PLAN!;
     const offer = plan.resolution?.offer.body;
+    const offerBody = row && taskResolutionBody(row, "offer");
     const offerRead =
-      (row && taskResolutionBody(row, "offer")) === offer ||
-      (offer !== undefined && row?.card_words === cardWords(offer));
+      offerBody === offer ||
+      (offer !== undefined &&
+        (offerBody === cardWords(offer) || row?.card_words === cardWords(offer)));
+    const events = reads.flatMap((read) => {
+      const page = parseTaskEntries(read.text);
+      return page?.field === "reports" ? (page.entries as { text?: string }[]) : [];
+    });
     const reportRead =
-      row?.outcome === plan.outcome || !!row?.reports?.some(({ text }) => text === plan.outcome);
+      row?.outcome === plan.outcome ||
+      [...(row?.reports ?? []), ...events].some(({ text }) => text === plan.outcome);
     if (
       !reportRead ||
       !offerRead ||
@@ -399,9 +407,15 @@ export function scorePlanRead(
 
 /** The overview with each named field the reads hold whole; a field never read stays out. */
 function readTaskFields(reads: string[]): TaskQueryRow | undefined {
-  const index = reads.find((read) => parseTasksFieldPage(read) === undefined);
+  const index = reads.find((read) => !parseTasksFieldPage(read) && !parseTaskEntries(read));
   if (!index) throw new Error("A task read needs its overview");
-  const read = new Set(reads.flatMap((text) => parseTasksFieldPage(text)?.field ?? []));
+  const histories = reads.flatMap((text) => parseTaskEntries(text) ?? []);
+  const read = new Set([
+    ...reads.flatMap((text) => parseTasksFieldPage(text)?.field ?? []),
+    ...histories
+      .map(({ field }) => field)
+      .filter((field) => joinTaskEntries(histories.filter((page) => page.field === field))),
+  ]);
   const named = parseTasksQueryText(index).omitted.map(({ field }) => field);
   const unread = named.filter((field) => !read.has(field));
   const rest = index

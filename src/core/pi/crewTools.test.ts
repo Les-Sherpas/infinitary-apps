@@ -883,7 +883,7 @@ describe("crew tools", () => {
         },
       ]),
     });
-    const result = await byName.get("crew_status")?.execute("t1", {});
+    const result = await byName.get("crew_status")?.execute("t1", { task_id: "ab12" });
     expect(result?.content[0]?.text).toContain('"taskId": "ab12"');
 
     const empty = toolset();
