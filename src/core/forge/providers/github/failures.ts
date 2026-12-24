@@ -141,6 +141,31 @@ export function githubLimitOf(
   );
 }
 
+/** A status that is no rate limit, as its failure. */
+function statusFailure(status: number, what: string): ForgeError {
+  if (status === 401) return new ForgeError("sign-in", what);
+  if (status === 403) return new ForgeError("permission", what);
+  if (status === 404) return new ForgeError("not-found", what);
+  // Any 5xx is the host's own failure, not a verdict on what was asked: a
+  // read retries it quietly, and a write's outcome stays unknown (INF-2675
+  // finding 7: a 500 on a commit's statuses ended two check watches).
+  if (status >= 500) return new ForgeError("transient", what);
+  return new ForgeError("refused", what);
+}
+
+/** `failureOf` for a raw API answer (`ForgeApi.call`), which answers every status. */
+export function answerFailureOf(
+  answer: ForgeApiResponse,
+  method: string,
+  path: string,
+  place: string,
+): ForgeError {
+  return (
+    githubLimitOf(answer, method, path, Date.now(), place) ??
+    statusFailure(answer.status, answerWords(answer.status, method, path, answer.body, place).what)
+  );
+}
+
 export function failureOf(
   response: Response,
   method: string,
@@ -148,7 +173,6 @@ export function failureOf(
   text: string,
 ): ForgeError {
   const { said, what } = answerWords(response.status, method, path, text);
-  if (response.status === 401) return new ForgeError("sign-in", what);
   if (response.status === 403 || response.status === 429) {
     const now = Date.now();
     const limited = allowanceSpent(
@@ -163,9 +187,7 @@ export function failureOf(
       now,
     );
     if (limited) return limited;
-    if (response.status === 403) return new ForgeError("permission", what);
   }
-  if (response.status === 404) return new ForgeError("not-found", what);
   // GitHub refuses a merge when the main branch moved while it merged: the
   // pull request may still merge once GitHub has read it again.
   if (
@@ -175,9 +197,5 @@ export function failureOf(
     /^Base branch was modified\b/i.test(said)
   )
     return new ForgeBaseMoved(what);
-  // Any 5xx is the host's own failure, not a verdict on what was asked: a
-  // read retries it quietly, and a write's outcome stays unknown (INF-2675
-  // finding 7: a 500 on a commit's statuses ended two check watches).
-  if (response.status >= 500) return new ForgeError("transient", what);
-  return new ForgeError("refused", what);
+  return statusFailure(response.status, what);
 }
