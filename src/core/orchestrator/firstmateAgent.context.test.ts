@@ -144,7 +144,7 @@ describe("the backlog's count of work waiting on the captain", () => {
       session.emitTurnEnd("Listed.");
       session.resolveNextPrompt();
       await tick();
-      return { prompt, projects: decodeContext(prompt).backlog?.projects };
+      return { prompt, projects: heldContext(session.prompts).backlog };
     };
     const about = `about: ${step.key} "Set System resource scheduler on your two computers"`;
     const held = await ask("what is open?");
