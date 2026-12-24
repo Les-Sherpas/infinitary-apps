@@ -17,6 +17,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | account | tài khoản | |
 | action (an integration's) | thao tác | "Các thao tác của {name}"; kept apart from "tác vụ" (task). |
 | administrative template (Windows) | mẫu quản trị | The Group Policy editor's own folder names (Administrative Templates, Computer Configuration, Enabled) stay in English, as most administrators see them. |
+| administrator password | Mật khẩu quản trị viên | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | plugin tác nhân | Only the plugins turned on in the person's coding agent; a panel stays "bảng". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | tác nhân dùng AI | "các tác nhân AI" for AI agents in general. |
 | Allow (secrets approval button) | Cho phép | |
@@ -239,6 +240,8 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | rigor levels: Quick, Default, Careful | Nhanh, Mặc định, Cẩn thận | The setting is "Độ kỹ lưỡng"; "{care} rigor" is "Độ kỹ lưỡng {care}". |
 | rule set (the host's own) | bộ quy tắc | |
 | run (of an automation) | lần chạy | "Lần chạy tiếp theo", "Lần chạy gần nhất"; verb "chạy". |
+| Run command | Chạy lệnh | The final press in an administrator step names what will run. |
+| Run over SSH | Chạy qua SSH | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | runbooks | quy trình | The Settings section "Quy trình". |
 | runner (a CI's machine that runs checks) | runner | Stays in English, as "workflow" does. |
 | Runs on | Chạy trên | |

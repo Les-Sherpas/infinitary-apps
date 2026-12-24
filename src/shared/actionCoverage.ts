@@ -247,6 +247,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The person's own Cancel on the welcome screen's setup on another computer",
   ],
+  "inf:admin-step:home": [
+    "consent",
+    "Checks a current step for the controlling computer's own program and records the outcome after the person reviewed it; no agent may run it",
+  ],
   "inf:home-reset:start": [
     "destructive",
     "Resets this computer when a computer that controls its first mate asks, after the captain's click and that computer's own system confirmation; asked only by that computer's program, never a page, a phone or a command",
@@ -753,6 +757,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:devices:join": [
     "credential",
     `Joins the first mate on another ${COMPUTER.one} with the link its person pasted; the link is a credential`,
+  ],
+  "inf:admin-step:run": [
+    "credential",
+    "Only the person can give sudo their administrator password for the command they just reviewed",
   ],
   "inf:devices:join-at": [
     "credential",

@@ -1011,8 +1011,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return { ok: true as const };
     },
 
-    // An Update now from an older view waits as Update does: the checker reads only the yes to
-    // updates with no password, which this computer's own window alone gives.
+    // Only a local install can carry allowPasswordFree. A paired window uses a separate SSH step.
+    "inf:admin-step:home": (request) => services.adminSteps.ask(request),
     "inf:update:install": (options) => services.updateChecker.install(options),
     ...dispatcherHomeUpdates(options),
     "inf:update:later": () =>

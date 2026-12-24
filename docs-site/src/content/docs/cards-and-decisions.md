@@ -321,7 +321,12 @@ A step that needs an administrator, such as rebuilding a Mac's system, shows its
 In Infinitary's window on a computer the step names, **Run in Terminal** opens the command in your own terminal there.
 Your terminal shows the command again and runs it only when you press Return; closing the window runs nothing.
 How it ended comes back to the card's thread with the end of its output, and a step that is done when its command succeeds completes on its own.
-In a window on another computer, or on your phone, the card says where to press **Run in Terminal**.
+When the step names your first mate’s Mac or Linux computer, you can also choose **Run over SSH** in a window on another computer.
+Check the computer, account and command, enter the administrator password if needed, then choose **Run command**.
+Only sudo receives that password, not the command or your first mate.
+The card learns whether the command succeeded, not its output.
+You need an SSH key that signs you in from this computer, and Remote Login on the Mac or an SSH server on Linux.
+On a Windows target, on your phone or without SSH, use **Copy** and run the command yourself.
 If you ran the command yourself, choose **I ran it myself** on the card, in any window or on your phone, and the step completes on your word.
 When a crewmate needs such a step before anything is approved, such as a disk report only an administrator can run, the step's own card comes up at once, and the crewmate's card says it is up now.
 

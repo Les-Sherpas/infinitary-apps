@@ -7,7 +7,7 @@ source:
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
-    "06c78753821318b5"
+    "d6ffbe816713fc8e"
   "#3-let-your-other-computer-in":
     "c72bf6daf023e320"
   "#4-make-a-link":
@@ -19,7 +19,7 @@ source:
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "41575f59aa644820"
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
@@ -91,7 +91,9 @@ Para que ele continue rodando depois que você sair, e para iniciá-lo sempre qu
 sudo loginctl enable-linger <your account>
 ```
 
-Execute essa linha se ela aparecer.
+Depois de se conectar, você também encontra esse comando em **Ajustes → Dispositivos** se o computador ainda precisar de permissão para iniciar antes do login.
+Escolha **Executar via SSH** para executá-lo da sua janela com sua própria chave SSH.
+
 Para conferir se o Infinitary está rodando, use `infinitary status`.
 
 Se o Infinitary disser que precisa do Xvfb, instale o Xvfb com o instalador de programas do seu sistema e execute o comando de novo.
@@ -160,7 +162,9 @@ Você faz login de novo nas suas assinaturas lá, e os [Segredos](/pt-br/secrets
 Instale o pacote novo do mesmo jeito que no passo 1.
 O Infinitary de lá percebe a nova versão, para e inicia de novo nela sozinho.
 
-Para atualizar um pacote do Ubuntu ou do Fedora a partir do seu outro computador sem senha, execute isto uma vez lá:
+Para permitir atualizações sem senha de um pacote do Ubuntu ou do Fedora, escolha **Executar via SSH** ao lado do comando na linha de atualização do computador do seu imediato.
+Confira a conta, o endereço e o comando, digite a senha de administrador e escolha **Executar comando**.
+Você também pode executar o seguinte uma vez naquele computador:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

@@ -21,6 +21,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | account | аккаунт | The everyday word, as Google and most services say it. |
 | action (an integration action) | действие | |
 | administrative template (Windows) | административный шаблон | Windows' own Russian word; the Group Policy editor's folder is «Административные шаблоны». |
+| administrator password | Пароль администратора | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | плагины агента | Only the plugins turned on in the person's coding agent; a panel stays "панель". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | агент на базе ИИ | "ИИ-агенты" for AI agents in general. |
 | alias (another name a knowledge entry is found by) | синоним | "Другие названия: …" for "Also found as"; "псевдоним" reads as a pen name. |
@@ -250,6 +251,8 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | rigor levels: Quick, Default, Careful | Быстро, Стандартно, Тщательно | Adverbs, so no gender agreement; "{care} rigor" is "Тщательность: {care}". |
 | rule set (the host's own) | набор правил | GitHub's Russian docs. |
 | run (of an automation) | запуск | "Следующий запуск", "Последний запуск", "Выполняется". |
+| Run command | Выполнить команду | The final press in an administrator step names what will run. |
+| Run over SSH | Выполнить по SSH | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | Runbooks | Руководства | A plain word for a settings section a non-developer reads. |
 | runner (a CI's machine that runs checks) | раннер | Masculine, plural "раннеры". |
 | Runs on | Работает на | |

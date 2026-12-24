@@ -286,7 +286,7 @@
     {
       "from": "core",
       "to": "other computers",
-      "why": "pairs, connects and places work"
+      "why": "pairs, connects, places work and runs reviewed administrator commands over SSH"
     },
     {
       "from": "core",

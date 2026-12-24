@@ -238,7 +238,7 @@ export type CaptainFacts =
     }
   | {
       /**
-       * The captain pressed Run in Terminal on a step's card and it did not
+       * The captain ran a command from a step's card and it did not
        * complete the step: the command exited non-zero, or its folder was not
        * ready, so nothing ran (docs/required-actions.md, "A step that runs in
        * your terminal"). The card is offered again, as It failed does.
@@ -249,7 +249,8 @@ export type CaptainFacts =
       /** The computer's name it ran on. */
       computer: string;
       exit?: number;
-      /** The end of its output, as the card's thread shows it. */
+      ssh?: true;
+      /** Only local terminals return the end of their output. */
       output?: string;
       refused?: string;
       /** What the folder was at, for a folder off the step's version. */
@@ -685,17 +686,19 @@ function renderDeviceAdd(facts: Extract<WakeFacts, { kind: "device-add" }>): str
   return `[fm-op] the captain chose on your card to add the ${COMPUTER.one} at ${facts.address}, and it was not added. The app said: ${said} Tell the captain in full what happened and what it says to do, and offer the next step on one card: what those words say to try, or another way to add it.`;
 }
 
-/** How Run in Terminal ended without completing the step, as the first mate hears it once. */
+/** The SSH route returns a status, never evidence that the command was silent. */
 function renderTerminalStep(facts: Extract<WakeFacts, { kind: "terminal-step" }>): string {
-  const lead = `[fm-op] the captain pressed Run in Terminal on step "${facts.card.title}" (${facts.task.key}, card ${facts.card.id}) on ${facts.computer}`;
   // i18n-exempt: a wake served to the first mate, never shown to a person
-  const how =
-    facts.exit !== undefined
+  const lead = `[fm-op] the captain pressed ${facts.ssh ? "Run command over SSH" : "Run in Terminal"} on step "${facts.card.title}" (${facts.task.key}, card ${facts.card.id}) on ${facts.computer}`;
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  const how = facts.ssh
+    ? `, and the command exited with status ${facts.exit}. SSH output is not returned.`
+    : facts.exit !== undefined
       ? `, and the command exited with status ${facts.exit}.${facts.output ? "" : " It printed nothing."}`
       : `, and nothing ran: ${facts.refused === "folder-missing" ? "its folder is not on that computer" : facts.refused === "folder-version" ? `its folder is at ${facts.head || "an unreadable version"}, not the step's version` : "its folder has uncommitted edits"}.`;
   // i18n-exempt: a wake served to the first mate, never shown to a person
   const next = ` The step is offered again, as It failed is. Answer on that card: find out why, and correct the step or offer the captain what to do next.`;
-  if (facts.exit === undefined || !facts.output) return `${lead}${how}${next}`;
+  if (facts.ssh || facts.exit === undefined || !facts.output) return `${lead}${how}${next}`;
   // A fence longer than any run of backticks in the output keeps the output inside it.
   const fence = "`".repeat(
     Math.max(3, ...[...facts.output.matchAll(/`+/g)].map((run) => run[0].length + 1)),
