@@ -432,12 +432,19 @@ export class ChangeMerge {
           ? undefined
           : (checked.forge.url(checked.change) ?? null),
       );
-    // A conflict holds a guarded merge whatever its checks read or an
-    // override passes: the host would refuse it, and on GitHub the checks it
-    // lacks never start while it conflicts (#544). The captain's own click
-    // with checks otherwise passed still goes to the host, whose refusal
-    // names the conflict in its own words.
-    if (checked && status.conflict && guard) return conflictStop(checked.forge, status.text);
+    // A conflict holds a merge that reads the host's readiness before it
+    // sends (the kept approval's unattended merge, a settle, a host whose
+    // merge names no version) whatever its checks read or an override passes:
+    // the host would refuse it, and on GitHub the checks it lacks never start
+    // while it conflicts (#544). The captain's own click with checks
+    // otherwise passed still goes to the host, whose refusal names the
+    // conflict in its own words.
+    if (
+      checked &&
+      status.conflict &&
+      (guard?.unattended || boundary?.unattended || settle || checked.forge.mergeNamesNoVersion)
+    )
+      return conflictStop(checked.forge, status.text);
     const green =
       reading?.overall === "green" ||
       (checked !== undefined &&
