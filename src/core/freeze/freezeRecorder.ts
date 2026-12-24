@@ -564,6 +564,9 @@ export class FreezeRecorder {
     next.start();
     this.collections = next;
     const statistics = read?.statistics ?? [];
+    this.memory?.heapReached(
+      Math.max(0, ...statistics.map((each) => each.beforeGC.heapStatistics.totalHeapSize)),
+    );
     if (!statistics.length) return undefined;
     let micros = 0;
     let fullMicros = 0;

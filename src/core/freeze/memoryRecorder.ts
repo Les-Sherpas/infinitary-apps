@@ -22,6 +22,12 @@ import { type SystemMemory, systemMemorySchema } from "./systemMemory";
  * slope within the hour while costing the main thread nothing it feels.
  */
 export const MEMORY_READING_MS = 5 * 60_000;
+/**
+ * How long a reading waits for the footprint, which the system answers in
+ * milliseconds. One that never answered stopped every later reading, and a
+ * run that crashed out of memory had none for its last 26 minutes (INF-17458).
+ */
+export const FOOTPRINT_WAIT_MS = 10_000;
 /** The record keeps the newest week of readings; older ones drop, so it never grows past this. */
 export const MEMORY_RECORD_MAX_LINES = (7 * 24 * 60 * 60_000) / MEMORY_READING_MS;
 
@@ -31,7 +37,9 @@ export const MEMORY_RECORD_MAX_LINES = (7 * 24 * 60 * 60_000) / MEMORY_READING_M
  * included (macOS's `phys_footprint`, what Activity Monitor shows); it is
  * absent where the host cannot read it, never zero. `rssBytes` is resident
  * memory only, which leaves out what the system compressed or swapped. The
- * JavaScript heap is `heapTotalBytes` (`heapUsedBytes` of it live);
+ * JavaScript heap is `heapTotalBytes` (`heapUsedBytes` of it live), and
+ * `heapPeakBytes` the highest that total was since the reading before, absent
+ * where nothing follows the heap between readings;
  * `externalBytes` is native memory JavaScript objects still hold, such as
  * buffers, `arrayBuffersBytes` the part of that in array buffers. What lies
  * outside both is native memory no JavaScript object holds.
@@ -45,6 +53,7 @@ export const memoryLineSchema = z.object({
   rssBytes: z.number().int().nonnegative(),
   heapTotalBytes: z.number().int().nonnegative(),
   heapUsedBytes: z.number().int().nonnegative(),
+  heapPeakBytes: z.number().int().nonnegative().optional(),
   externalBytes: z.number().int().nonnegative(),
   arrayBuffersBytes: z.number().int().nonnegative(),
   mallocedBytes: z.number().int().nonnegative(),
@@ -78,17 +87,15 @@ export async function readMemory(options: {
   footprint?: () => Promise<number | null>;
   build?: SourceIdentity;
   system?: () => SystemMemory | undefined;
+  /** The highest heap total seen since the last reading; undefined where nothing follows it. */
+  heapPeak?: () => number | undefined;
 }): Promise<MemoryLine> {
-  let footprint: number | null = null;
-  try {
-    footprint = (await options.footprint?.()) ?? null;
-  } catch {
-    footprint = null;
-  }
+  const footprint = await footprintInTime(options.footprint);
   const usage = process.memoryUsage();
   const heap = getHeapStatistics();
   const whole = (bytes: number) => Math.max(0, Math.round(bytes));
   const system = options.system?.();
+  const peak = options.heapPeak?.();
   return {
     at: options.now().toISOString(),
     pid: process.pid,
@@ -100,11 +107,31 @@ export async function readMemory(options: {
     rssBytes: whole(usage.rss),
     heapTotalBytes: whole(usage.heapTotal),
     heapUsedBytes: whole(usage.heapUsed),
+    ...(peak !== undefined ? { heapPeakBytes: whole(Math.max(peak, usage.heapTotal)) } : {}),
     externalBytes: whole(usage.external),
     arrayBuffersBytes: whole(usage.arrayBuffers),
     mallocedBytes: whole(heap.malloced_memory),
     ...(system ? { system } : {}),
   };
+}
+
+/** The footprint, or null when it cannot be read or does not answer within `FOOTPRINT_WAIT_MS`. */
+async function footprintInTime(read?: () => Promise<number | null>): Promise<number | null> {
+  if (!read) return null;
+  let wait: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      read(),
+      new Promise<null>((resolve) => {
+        wait = setTimeout(resolve, FOOTPRINT_WAIT_MS, null);
+        wait.unref();
+      }),
+    ]);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(wait);
+  }
 }
 
 /**
@@ -117,6 +144,7 @@ export class MemoryRecorder {
   private lines = -1;
   private writing: Promise<void> = Promise.resolve();
   private stopped = false;
+  private heapPeak: number | undefined;
   /** The reading being written to the record, which stopping waits for. */
   private appending: Promise<void> | undefined;
 
@@ -152,6 +180,15 @@ export class MemoryRecorder {
     return this.appending ?? Promise.resolve();
   }
 
+  /**
+   * Notes the highest heap total since the last call, 0 when nothing raised
+   * it: a heap grows until a collection, so its size as each one began is
+   * every peak there was.
+   */
+  heapReached(bytes: number): void {
+    this.heapPeak = Math.max(this.heapPeak ?? 0, bytes);
+  }
+
   /** Take one reading now and append it; resolves once it is written. */
   read(): Promise<void> {
     const next = this.writing.then(async () => {
@@ -161,6 +198,11 @@ export class MemoryRecorder {
           ...(this.options.footprint ? { footprint: this.options.footprint } : {}),
           ...(this.options.build ? { build: this.options.build } : {}),
           ...(this.options.system ? { system: this.options.system } : {}),
+          heapPeak: () => {
+            const peak = this.heapPeak;
+            if (peak !== undefined) this.heapPeak = 0;
+            return peak;
+          },
         });
         if (this.stopped) return;
         this.appending = this.append(line).catch(() => {});
