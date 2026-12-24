@@ -38,6 +38,7 @@ import type { SystemPackageKind } from "@shared/workUpdate";
 import { interfacesFromAddresses } from "../connection/addresses";
 import { LOAD_SCHEDULER } from "../connection/cardCompatibility";
 import { listsChange } from "../connection/contractChanges";
+import type { CoreServices } from "../coreServices";
 import type { CoreEventSink } from "../events";
 import type { StepRunner } from "../freeze/passSteps";
 import { appLauncher } from "../helper/launcher";
@@ -1169,5 +1170,55 @@ export async function startHomeDevices(options: {
       });
       return { computers: list, setup };
     },
+  };
+}
+
+/** The devices owners a client-facing dispatcher reaches, under the names the shell reads them by. */
+export function homeDeviceServices(
+  home: HomeDevices,
+): Pick<
+  CoreServices,
+  | "devices"
+  | "workDevices"
+  | "deviceSignIns"
+  | "computerResources"
+  | "computerResourceFeed"
+  | "computerLoads"
+  | "loadLine"
+  | "loadScheduler"
+  | "sshConnections"
+  | "resetFarewells"
+  | "remoteLogin"
+  | "inviteDevice"
+  | "appBundle"
+  | "farBuild"
+  | "cardAdds"
+  | "nearbyMacs"
+  | "homeAnnouncement"
+  | "privacyWatch"
+  | "stopPhoneDoor"
+  | "stopCrewWatch"
+> {
+  return {
+    devices: home.pairing,
+    workDevices: home.work,
+    deviceSignIns: home.signIns,
+    computerResources: home.computerResources,
+    computerResourceFeed: home.computerResourceFeed,
+    computerLoads: home.computerLoads,
+    loadLine: home.loadLine,
+    loadScheduler: home.scheduler,
+    sshConnections: home.sshConnections,
+    resetFarewells: home.resetFarewells,
+    remoteLogin: home.remoteLogin,
+    inviteDevice: home.inviteDevice,
+    appBundle: () => home.appBundle,
+    farBuild: home.farBuild,
+    cardAdds: home.cardAdds,
+    nearbyMacs: home.nearbyMacs,
+    homeAnnouncement: home.homeAnnouncement,
+    privacyWatch: home.privacyWatch,
+    stopPhoneDoor: home.stopPhoneDoor,
+    stopCrewWatch: home.stopCrewWatch,
   };
 }
