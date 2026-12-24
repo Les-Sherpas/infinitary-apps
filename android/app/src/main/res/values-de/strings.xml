@@ -1315,6 +1315,10 @@
         <item quantity="other">%1$s weitere Abschnitte</item>
     </plurals>
     <string name="cardRevisionLineNamed">„%1$s“</string>
+    <plurals name="cardRevisionLineNamedNumbered">
+        <item quantity="one">„%1$s %2$s“</item>
+        <item quantity="other">„%1$s %2$s“</item>
+    </plurals>
     <string name="cardRevisionLinePreview">Vorschau</string>
     <string name="cardRevisionLineQuestion">Frage</string>
     <string name="cardRevisionLineQuiet">%1$s geändert; Frage und Auswahl unverändert</string>

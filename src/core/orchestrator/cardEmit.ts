@@ -34,7 +34,7 @@ import type { CardThreads } from "./cardThreads";
 import { waitingCardWords } from "./idleWakes";
 import { checkPutOffUntil, putOffCheckHostOf } from "./putOffChecks";
 import type { PutOffs } from "./putOffs";
-import { revisionLineWords } from "./revisionLine";
+import { revisionLine } from "./revisionLine";
 import { emittedSettleFacts, settleFactsTargetOf } from "./settleCardFacts";
 
 /**
@@ -528,13 +528,16 @@ export class CardEmits {
       // thread says so in one host line, so a small change is never
       // invisible - the captain's own "it's not clear where the update is".
       if (changed && this.host.cardStore.messages(resolved).length > 0) {
+        const line = revisionLine(existing, updated);
         this.stack.addMessage(
           resolved,
           "host",
-          revisionLineWords(existing, updated),
+          line.text,
           undefined,
           undefined,
           revisionLinks(existing, updated),
+          false,
+          { said: line.said },
         );
       }
       // The answer lands right after the revised line, whether or not the

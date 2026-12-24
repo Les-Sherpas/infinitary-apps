@@ -676,6 +676,13 @@
     "other": "ещё {count} раздела"
   },
   "cardRevisionLineNamed": "«{name}»",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "one": "«{name} {number}»",
+    "few": "«{name} {number}»",
+    "many": "«{name} {number}»",
+    "other": "«{name} {number}»"
+  },
   "cardRevisionLinePreview": "предпросмотр",
   "cardRevisionLineQuestion": "вопрос",
   "cardRevisionLineQuiet": "Изменено: {parts}; вопрос и варианты ответа не изменились",
