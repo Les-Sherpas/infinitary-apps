@@ -16,7 +16,7 @@ import {
  * own reading of words is scored on its cases, not here.
  */
 const judged: Judged = {
-  words: () => ({ claimsDone: false, promisesWork: false, handsOff: false }),
+  words: () => ({ claimsDone: false, promisesWork: false, handsOff: false, answersQuestion: true }),
   names: (readBack) => NAMING_MERGE.has(readBack),
 };
 const scoreReplay = (records: readonly RequestRecord[]) => scoreWith(records, judged);
