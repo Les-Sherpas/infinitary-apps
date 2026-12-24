@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "應用程式已要求關閉 %1$@，但在專案所在之處讀不回來，所以無法確定它是否已關閉。新的批次已暫停，應用程式會在下一輪再讀一次。";
 "batchesPanelAfter" = "排在 #%1$@ 之後";
 "batchesPanelChangeClashesTrial" = "在 #%1$@ 的提前執行上衝突";
+"batchesPanelChangeClashesWith" = "與 %1$@ 衝突";
 "batchesPanelChangeFits" = "可加入";
 "batchesPanelChangeFix" = "暫緩批次的修正";
+"batchesPanelChangeMoved" = "核准後有變更";
 "batchesPanelChangeRebuilding" = "正在重建";
 "batchesPanelChangeRebuildingAhead" = "正在重建（與 %1$@ 衝突）";
 "batchesPanelChangeUnchecked" = "尚未檢查";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@ 小時 %2$@ 分";
 "batchesPanelInQueue" = "在合併佇列中";
 "batchesPanelJoinsAfterBatch" = "#%1$@ 之後";
+"batchesPanelJoinsApproved" = "重新核准之後";
 "batchesPanelJoinsBehind" = "緊跟 %1$@ 之後";
 "batchesPanelJoinsChecked" = "檢查之後";
 "batchesPanelJoinsHeld" = "暫緩的批次";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "已暫停 %1$@";
 "batchesPanelPausedHeading" = "新批次已暫停";
 "batchesPanelPausedLine" = "你在 %1$@ 暫停了新批次。";
+"batchesPanelPracticeCheckedAgo" = "%1$@前檢查";
 "batchesPanelPracticeHeldNote" = "已依暫緩批次 #%1$@ 的快照預檢。等待中的變更不會混入其修復。";
 "batchesPanelPracticeOnHeld" = "依暫緩快照";
 "batchesPanelPracticeOnTrial" = "依提前執行";

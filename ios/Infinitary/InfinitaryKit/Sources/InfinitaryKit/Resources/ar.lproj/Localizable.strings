@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "طلب التطبيق إغلاق %1$@ لكنه لم يتمكن من قراءتها مجددًا حيث يوجد المشروع، لذا لا يعرف إن أُغلقت. الدفعات الجديدة متوقفة مؤقتًا، ويقرؤها التطبيق مجددًا في جولته التالية.";
 "batchesPanelAfter" = "بعد #%1$@";
 "batchesPanelChangeClashesTrial" = "يتعارض على التشغيل المبكر لـ #%1$@";
+"batchesPanelChangeClashesWith" = "يتعارض مع %1$@";
 "batchesPanelChangeFits" = "جاهز";
 "batchesPanelChangeFix" = "تصحيح للدفعة المعلّقة";
+"batchesPanelChangeMoved" = "تغيّر منذ الموافقة";
 "batchesPanelChangeRebuilding" = "قيد إعادة البناء";
 "batchesPanelChangeRebuildingAhead" = "قيد إعادة البناء، تعارض مع %1$@";
 "batchesPanelChangeUnchecked" = "لم يُفحص بعد";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@ س %2$@ د";
 "batchesPanelInQueue" = "في قائمة انتظار الدمج";
 "batchesPanelJoinsAfterBatch" = "بعد #%1$@";
+"batchesPanelJoinsApproved" = "بعد الموافقة عليه مجددًا";
 "batchesPanelJoinsBehind" = "مباشرةً بعد %1$@";
 "batchesPanelJoinsChecked" = "بعد فحصه";
 "batchesPanelJoinsHeld" = "الدفعة المعلّقة";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "متوقفة مؤقتًا منذ %1$@";
 "batchesPanelPausedHeading" = "الدفعات الجديدة متوقفة مؤقتًا";
 "batchesPanelPausedLine" = "أوقفت الدفعات الجديدة مؤقتًا عند %1$@.";
+"batchesPanelPracticeCheckedAgo" = "فُحصت قبل %1$@";
 "batchesPanelPracticeHeldNote" = "تم التحقق على لقطة من الدفعة المعلّقة #%1$@. التغييرات المنتظرة تبقى خارج إصلاحها.";
 "batchesPanelPracticeOnHeld" = "على لقطة معلّقة";
 "batchesPanelPracticeOnTrial" = "على التشغيل المبكر";

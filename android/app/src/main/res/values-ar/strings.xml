@@ -568,8 +568,10 @@
         <item quantity="other">الدفعة #%2$s · التغييرات: %1$s</item>
     </plurals>
     <string name="batchesPanelChangeClashesTrial">يتعارض على التشغيل المبكر لـ #%1$s</string>
+    <string name="batchesPanelChangeClashesWith">يتعارض مع %1$s</string>
     <string name="batchesPanelChangeFits">جاهز</string>
     <string name="batchesPanelChangeFix">تصحيح للدفعة المعلّقة</string>
+    <string name="batchesPanelChangeMoved">تغيّر منذ الموافقة</string>
     <string name="batchesPanelChangeRebuilding">قيد إعادة البناء</string>
     <string name="batchesPanelChangeRebuildingAhead">قيد إعادة البناء، تعارض مع %1$s</string>
     <string name="batchesPanelChangeUnchecked">لم يُفحص بعد</string>
@@ -618,6 +620,7 @@
     <string name="batchesPanelHours">%1$s س %2$s د</string>
     <string name="batchesPanelInQueue">في قائمة انتظار الدمج</string>
     <string name="batchesPanelJoinsAfterBatch">بعد #%1$s</string>
+    <string name="batchesPanelJoinsApproved">بعد الموافقة عليه مجددًا</string>
     <string name="batchesPanelJoinsBehind">مباشرةً بعد %1$s</string>
     <string name="batchesPanelJoinsChecked">بعد فحصه</string>
     <string name="batchesPanelJoinsHeld">الدفعة المعلّقة</string>
@@ -690,6 +693,7 @@
     <string name="batchesPanelPausedFor">متوقفة مؤقتًا منذ %1$s</string>
     <string name="batchesPanelPausedHeading">الدفعات الجديدة متوقفة مؤقتًا</string>
     <string name="batchesPanelPausedLine">أوقفت الدفعات الجديدة مؤقتًا عند %1$s.</string>
+    <string name="batchesPanelPracticeCheckedAgo">فُحصت قبل %1$s</string>
     <plurals name="batchesPanelPracticeClashes">
         <item quantity="zero">%1$s متعارضة</item>
         <item quantity="one">%1$s متعارض</item>
@@ -697,6 +701,14 @@
         <item quantity="few">%1$s متعارضة</item>
         <item quantity="many">%1$s متعارضاً</item>
         <item quantity="other">%1$s متعارضة</item>
+    </plurals>
+    <plurals name="batchesPanelPracticeClashesWith">
+        <item quantity="zero">%2$s متعارضة مع %1$s</item>
+        <item quantity="one">%2$s متعارض مع %1$s</item>
+        <item quantity="two">%2$s متعارضان مع %1$s</item>
+        <item quantity="few">%2$s متعارضة مع %1$s</item>
+        <item quantity="many">%2$s متعارضاً مع %1$s</item>
+        <item quantity="other">%2$s متعارضة مع %1$s</item>
     </plurals>
     <plurals name="batchesPanelPracticeFits">
         <item quantity="zero">%1$s جاهزة</item>
@@ -707,6 +719,14 @@
         <item quantity="other">%1$s جاهزة</item>
     </plurals>
     <string name="batchesPanelPracticeHeldNote">تم التحقق على لقطة من الدفعة المعلّقة #%1$s. التغييرات المنتظرة تبقى خارج إصلاحها.</string>
+    <plurals name="batchesPanelPracticeMoved">
+        <item quantity="zero">%1$s تغيّرت منذ الموافقة</item>
+        <item quantity="one">%1$s تغيّر منذ الموافقة</item>
+        <item quantity="two">%1$s تغيّرا منذ الموافقة</item>
+        <item quantity="few">%1$s تغيّرت منذ الموافقة</item>
+        <item quantity="many">%1$s تغيّر منذ الموافقة</item>
+        <item quantity="other">%1$s تغيّرت منذ الموافقة</item>
+    </plurals>
     <string name="batchesPanelPracticeOnHeld">على لقطة معلّقة</string>
     <string name="batchesPanelPracticeOnTrial">على التشغيل المبكر</string>
     <plurals name="batchesPanelPracticeRebuilding">

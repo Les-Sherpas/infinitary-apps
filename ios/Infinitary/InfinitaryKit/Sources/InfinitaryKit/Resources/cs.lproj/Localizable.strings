@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "Aplikace požádala o zavření dávky %1$@, ale u hostitele projektu ji nemohla znovu načíst, takže neví, jestli se zavřela. Nové dávky jsou pozastavené a aplikace ji znovu načte při dalším průchodu.";
 "batchesPanelAfter" = "po dávce #%1$@";
 "batchesPanelChangeClashesTrial" = "Koliduje v předběžném běhu dávky #%1$@";
+"batchesPanelChangeClashesWith" = "Koliduje s větví %1$@";
 "batchesPanelChangeFits" = "Zapadá";
 "batchesPanelChangeFix" = "Úprava zadržené dávky";
+"batchesPanelChangeMoved" = "Změněno od schválení";
 "batchesPanelChangeRebuilding" = "Znovu se sestavuje";
 "batchesPanelChangeRebuildingAhead" = "Znovu se sestavuje – kolidovala s úkolem %1$@";
 "batchesPanelChangeUnchecked" = "Zatím nezkontrolováno";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@ h %2$@ min";
 "batchesPanelInQueue" = "ve frontě sloučení";
 "batchesPanelJoinsAfterBatch" = "Po dávce #%1$@";
+"batchesPanelJoinsApproved" = "Po novém schválení";
 "batchesPanelJoinsBehind" = "Hned za úkolem %1$@";
 "batchesPanelJoinsChecked" = "Po kontrole";
 "batchesPanelJoinsHeld" = "Do zadržené dávky";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "pozastaveno %1$@";
 "batchesPanelPausedHeading" = "Nové dávky pozastaveny";
 "batchesPanelPausedLine" = "Nové dávky jsou na váš pokyn pozastavené od %1$@.";
+"batchesPanelPracticeCheckedAgo" = "zkontrolováno před %1$@";
 "batchesPanelPracticeHeldNote" = "Zkontrolováno na snímku zadržené dávky #%1$@. Čekající změny zůstávají mimo její opravu.";
 "batchesPanelPracticeOnHeld" = "na snímku zadržené dávky";
 "batchesPanelPracticeOnTrial" = "v předběžném běhu";

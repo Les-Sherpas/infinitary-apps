@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "La app pidió cerrar %1$@, pero no pudo volver a leerlo donde vive el proyecto, así que no sabe si se cerró. Los lotes nuevos están en pausa, y la app lo vuelve a leer en su próxima pasada.";
 "batchesPanelAfter" = "tras el #%1$@";
 "batchesPanelChangeClashesTrial" = "Choca en la ejecución anticipada de #%1$@";
+"batchesPanelChangeClashesWith" = "Choca con %1$@";
 "batchesPanelChangeFits" = "Encaja";
 "batchesPanelChangeFix" = "Corrección del lote retenido";
+"batchesPanelChangeMoved" = "Cambió desde la aprobación";
 "batchesPanelChangeRebuilding" = "Reconstruyendo";
 "batchesPanelChangeRebuildingAhead" = "Reconstruyendo, conflicto con %1$@";
 "batchesPanelChangeUnchecked" = "Sin comprobar aún";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@ h %2$@ min";
 "batchesPanelInQueue" = "en la cola de fusión";
 "batchesPanelJoinsAfterBatch" = "Después del #%1$@";
+"batchesPanelJoinsApproved" = "Al aprobarse de nuevo";
 "batchesPanelJoinsBehind" = "Justo detrás de %1$@";
 "batchesPanelJoinsChecked" = "Al comprobarse";
 "batchesPanelJoinsHeld" = "En el lote retenido";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "en pausa %1$@";
 "batchesPanelPausedHeading" = "Lotes nuevos en pausa";
 "batchesPanelPausedLine" = "Pausaste los lotes nuevos a las %1$@.";
+"batchesPanelPracticeCheckedAgo" = "comprobado hace %1$@";
 "batchesPanelPracticeHeldNote" = "Comprobado en una instantánea del lote detenido #%1$@. Los cambios en espera quedan fuera de su reparación.";
 "batchesPanelPracticeOnHeld" = "en instantánea detenida";
 "batchesPanelPracticeOnTrial" = "en ejecución anticipada";

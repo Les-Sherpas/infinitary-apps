@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "应用已请求关闭 %1$@，但在项目所在之处读不回来，所以不能确定它是否已关闭。新的一批已暂停，应用会在下一轮再读一次。";
 "batchesPanelAfter" = "排在 #%1$@ 之后";
 "batchesPanelChangeClashesTrial" = "在 #%1$@ 的提前运行上冲突";
+"batchesPanelChangeClashesWith" = "与 %1$@ 冲突";
 "batchesPanelChangeFits" = "可加入";
 "batchesPanelChangeFix" = "暂缓的这批改动的修复";
+"batchesPanelChangeMoved" = "批准后有改动";
 "batchesPanelChangeRebuilding" = "正在重建";
 "batchesPanelChangeRebuildingAhead" = "正在重建（与 %1$@ 冲突）";
 "batchesPanelChangeUnchecked" = "尚未检查";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@ 小时 %2$@ 分";
 "batchesPanelInQueue" = "在合并队列中";
 "batchesPanelJoinsAfterBatch" = "#%1$@ 之后";
+"batchesPanelJoinsApproved" = "重新批准之后";
 "batchesPanelJoinsBehind" = "紧跟 %1$@ 之后";
 "batchesPanelJoinsChecked" = "检查之后";
 "batchesPanelJoinsHeld" = "暂缓的这批改动";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "已暂停 %1$@";
 "batchesPanelPausedHeading" = "新的一批已暂停";
 "batchesPanelPausedLine" = "你在 %1$@ 暂停了新的一批。";
+"batchesPanelPracticeCheckedAgo" = "%1$@前检查";
 "batchesPanelPracticeHeldNote" = "已基于暂缓批次 #%1$@ 的快照预检。等待中的变更不会混入其修复。";
 "batchesPanelPracticeOnHeld" = "基于暂缓快照";
 "batchesPanelPracticeOnTrial" = "基于提前运行";

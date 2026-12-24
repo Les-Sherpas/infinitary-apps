@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "Die App hat das Schließen von %1$@ angefordert, konnte es aber dort, wo das Projekt liegt, nicht zurücklesen, also ist unklar, ob es geschlossen wurde. Neue Bündel sind pausiert, und die App liest es beim nächsten Durchgang erneut.";
 "batchesPanelAfter" = "nach #%1$@";
 "batchesPanelChangeClashesTrial" = "Kollidiert auf dem frühen Lauf von #%1$@";
+"batchesPanelChangeClashesWith" = "Kollidiert mit %1$@";
 "batchesPanelChangeFits" = "Passt";
 "batchesPanelChangeFix" = "Korrektur für das angehaltene Bündel";
+"batchesPanelChangeMoved" = "Seit der Freigabe geändert";
 "batchesPanelChangeRebuilding" = "Wird neu gebaut";
 "batchesPanelChangeRebuildingAhead" = "Wird neu gebaut, Konflikt mit %1$@";
 "batchesPanelChangeUnchecked" = "Noch nicht geprüft";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@ Std. %2$@ Min.";
 "batchesPanelInQueue" = "in der Merge-Warteschlange";
 "batchesPanelJoinsAfterBatch" = "Nach #%1$@";
+"batchesPanelJoinsApproved" = "Sobald erneut freigegeben";
 "batchesPanelJoinsBehind" = "Direkt hinter %1$@";
 "batchesPanelJoinsChecked" = "Sobald geprüft";
 "batchesPanelJoinsHeld" = "Ins angehaltene Bündel";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "pausiert seit %1$@";
 "batchesPanelPausedHeading" = "Neue Bündel pausiert";
 "batchesPanelPausedLine" = "Du hast neue Bündel um %1$@ pausiert.";
+"batchesPanelPracticeCheckedAgo" = "vor %1$@ geprüft";
 "batchesPanelPracticeHeldNote" = "Auf einem Schnappschuss von angehaltenem #%1$@ geprüft. Wartende Änderungen bleiben außerhalb der Reparatur.";
 "batchesPanelPracticeOnHeld" = "auf angehaltenem Stand";
 "batchesPanelPracticeOnTrial" = "auf frühem Lauf";

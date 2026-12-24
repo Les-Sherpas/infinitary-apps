@@ -493,8 +493,10 @@
         <item quantity="other">一括プルリクエスト #%2$s · 変更%1$s件</item>
     </plurals>
     <string name="batchesPanelChangeClashesTrial">#%1$s の先行実行で競合</string>
+    <string name="batchesPanelChangeClashesWith">%1$s と競合</string>
     <string name="batchesPanelChangeFits">適合</string>
     <string name="batchesPanelChangeFix">保留中の一括プルリクエストの修正</string>
+    <string name="batchesPanelChangeMoved">承認後に変更あり</string>
     <string name="batchesPanelChangeRebuilding">再構築中</string>
     <string name="batchesPanelChangeRebuildingAhead">再構築中（%1$s と競合）</string>
     <string name="batchesPanelChangeUnchecked">未確認</string>
@@ -543,6 +545,7 @@
     <string name="batchesPanelHours">%1$s時間%2$s分</string>
     <string name="batchesPanelInQueue">マージキュー内</string>
     <string name="batchesPanelJoinsAfterBatch">#%1$s の次</string>
+    <string name="batchesPanelJoinsApproved">再承認後</string>
     <string name="batchesPanelJoinsBehind">%1$s のすぐ後ろ</string>
     <string name="batchesPanelJoinsChecked">確認後</string>
     <string name="batchesPanelJoinsHeld">保留中の一括プルリクエスト</string>
@@ -600,13 +603,20 @@
     <string name="batchesPanelPausedFor">一時停止中 %1$s</string>
     <string name="batchesPanelPausedHeading">新しい一括プルリクエストは一時停止中</string>
     <string name="batchesPanelPausedLine">%1$s に新しい一括プルリクエストを一時停止しました。</string>
+    <string name="batchesPanelPracticeCheckedAgo">%1$s前に確認</string>
     <plurals name="batchesPanelPracticeClashes">
         <item quantity="other">%1$s 件が競合</item>
+    </plurals>
+    <plurals name="batchesPanelPracticeClashesWith">
+        <item quantity="other">%2$s 件が %1$s と競合</item>
     </plurals>
     <plurals name="batchesPanelPracticeFits">
         <item quantity="other">%1$s 件適合</item>
     </plurals>
     <string name="batchesPanelPracticeHeldNote">保留中の #%1$s のスナップショットで確認済みです。待機中の変更は修復に含まれません。</string>
+    <plurals name="batchesPanelPracticeMoved">
+        <item quantity="other">%1$s 件が承認後に変更</item>
+    </plurals>
     <string name="batchesPanelPracticeOnHeld">保留スナップショット上</string>
     <string name="batchesPanelPracticeOnTrial">先行実行上</string>
     <plurals name="batchesPanelPracticeRebuilding">

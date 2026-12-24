@@ -307,6 +307,22 @@
       <string>%1$ld kollidieren</string>
     </dict>
   </dict>
+  <key>batchesPanelPracticeClashesWith</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$ld kollidiert mit %1$@</string>
+      <key>other</key>
+      <string>%2$ld kollidieren mit %1$@</string>
+    </dict>
+  </dict>
   <key>batchesPanelPracticeFits</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -321,6 +337,22 @@
       <string>%1$ld passt</string>
       <key>other</key>
       <string>%1$ld passen</string>
+    </dict>
+  </dict>
+  <key>batchesPanelPracticeMoved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld seit der Freigabe geändert</string>
+      <key>other</key>
+      <string>%1$ld seit der Freigabe geändert</string>
     </dict>
   </dict>
   <key>batchesPanelPracticeRebuilding</key>

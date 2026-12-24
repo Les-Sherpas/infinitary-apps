@@ -538,8 +538,10 @@
         <item quantity="other">Dávka #%2$s · %1$s změn</item>
     </plurals>
     <string name="batchesPanelChangeClashesTrial">Koliduje v předběžném běhu dávky #%1$s</string>
+    <string name="batchesPanelChangeClashesWith">Koliduje s větví %1$s</string>
     <string name="batchesPanelChangeFits">Zapadá</string>
     <string name="batchesPanelChangeFix">Úprava zadržené dávky</string>
+    <string name="batchesPanelChangeMoved">Změněno od schválení</string>
     <string name="batchesPanelChangeRebuilding">Znovu se sestavuje</string>
     <string name="batchesPanelChangeRebuildingAhead">Znovu se sestavuje – kolidovala s úkolem %1$s</string>
     <string name="batchesPanelChangeUnchecked">Zatím nezkontrolováno</string>
@@ -588,6 +590,7 @@
     <string name="batchesPanelHours">%1$s h %2$s min</string>
     <string name="batchesPanelInQueue">ve frontě sloučení</string>
     <string name="batchesPanelJoinsAfterBatch">Po dávce #%1$s</string>
+    <string name="batchesPanelJoinsApproved">Po novém schválení</string>
     <string name="batchesPanelJoinsBehind">Hned za úkolem %1$s</string>
     <string name="batchesPanelJoinsChecked">Po kontrole</string>
     <string name="batchesPanelJoinsHeld">Do zadržené dávky</string>
@@ -654,11 +657,18 @@
     <string name="batchesPanelPausedFor">pozastaveno %1$s</string>
     <string name="batchesPanelPausedHeading">Nové dávky pozastaveny</string>
     <string name="batchesPanelPausedLine">Nové dávky jsou na váš pokyn pozastavené od %1$s.</string>
+    <string name="batchesPanelPracticeCheckedAgo">zkontrolováno před %1$s</string>
     <plurals name="batchesPanelPracticeClashes">
         <item quantity="one">%1$s koliduje</item>
         <item quantity="few">%1$s kolidují</item>
         <item quantity="many">%1$s koliduje</item>
         <item quantity="other">%1$s koliduje</item>
+    </plurals>
+    <plurals name="batchesPanelPracticeClashesWith">
+        <item quantity="one">%2$s koliduje s větví %1$s</item>
+        <item quantity="few">%2$s kolidují s větví %1$s</item>
+        <item quantity="many">%2$s koliduje s větví %1$s</item>
+        <item quantity="other">%2$s koliduje s větví %1$s</item>
     </plurals>
     <plurals name="batchesPanelPracticeFits">
         <item quantity="one">%1$s zapadá</item>
@@ -667,6 +677,12 @@
         <item quantity="other">%1$s zapadá</item>
     </plurals>
     <string name="batchesPanelPracticeHeldNote">Zkontrolováno na snímku zadržené dávky #%1$s. Čekající změny zůstávají mimo její opravu.</string>
+    <plurals name="batchesPanelPracticeMoved">
+        <item quantity="one">%1$s změněná od schválení</item>
+        <item quantity="few">%1$s změněné od schválení</item>
+        <item quantity="many">%1$s změněné od schválení</item>
+        <item quantity="other">%1$s změněných od schválení</item>
+    </plurals>
     <string name="batchesPanelPracticeOnHeld">na snímku zadržené dávky</string>
     <string name="batchesPanelPracticeOnTrial">v předběžném běhu</string>
     <plurals name="batchesPanelPracticeRebuilding">

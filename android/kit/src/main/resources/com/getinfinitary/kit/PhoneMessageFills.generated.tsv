@@ -459,8 +459,10 @@ batchesControlStopUnread	label
 batchesPanelAfter	number	
 batchesPanelBatchTitle	count,number	count
 batchesPanelChangeClashesTrial	number	
+batchesPanelChangeClashesWith	branch	
 batchesPanelChangeFits		
 batchesPanelChangeFix		
+batchesPanelChangeMoved		
 batchesPanelChangeRebuilding		
 batchesPanelChangeRebuildingAhead	key	
 batchesPanelChangeUnchecked		
@@ -509,6 +511,7 @@ batchesPanelHoldUnconfirmed	time
 batchesPanelHours	hours,minutes	
 batchesPanelInQueue		
 batchesPanelJoinsAfterBatch	number	
+batchesPanelJoinsApproved		
 batchesPanelJoinsBehind	key	
 batchesPanelJoinsChecked		
 batchesPanelJoinsHeld		
@@ -560,9 +563,12 @@ batchesPanelPause
 batchesPanelPausedFor	duration	
 batchesPanelPausedHeading		
 batchesPanelPausedLine	time	
+batchesPanelPracticeCheckedAgo	duration	
 batchesPanelPracticeClashes	count	count
+batchesPanelPracticeClashesWith	branch,count	count
 batchesPanelPracticeFits	count	count
 batchesPanelPracticeHeldNote	number	
+batchesPanelPracticeMoved	count	count
 batchesPanelPracticeOnHeld		
 batchesPanelPracticeOnTrial		
 batchesPanelPracticeRebuilding	count	count

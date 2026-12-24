@@ -538,8 +538,10 @@
         <item quantity="other">Pakiet #%2$s · %1$s zmiany</item>
     </plurals>
     <string name="batchesPanelChangeClashesTrial">Koliduje na wczesnym przebiegu pakietu #%1$s</string>
+    <string name="batchesPanelChangeClashesWith">Koliduje z gałęzią %1$s</string>
     <string name="batchesPanelChangeFits">Pasuje</string>
     <string name="batchesPanelChangeFix">Poprawka wstrzymanego pakietu</string>
+    <string name="batchesPanelChangeMoved">Zmieniona od zatwierdzenia</string>
     <string name="batchesPanelChangeRebuilding">Przebudowa</string>
     <string name="batchesPanelChangeRebuildingAhead">Przebudowa, kolidowała z zadaniem %1$s</string>
     <string name="batchesPanelChangeUnchecked">Jeszcze niesprawdzona</string>
@@ -588,6 +590,7 @@
     <string name="batchesPanelHours">%1$s godz. %2$s min</string>
     <string name="batchesPanelInQueue">w kolejce scalania</string>
     <string name="batchesPanelJoinsAfterBatch">Po pakiecie #%1$s</string>
+    <string name="batchesPanelJoinsApproved">Po ponownym zatwierdzeniu</string>
     <string name="batchesPanelJoinsBehind">Zaraz za zadaniem %1$s</string>
     <string name="batchesPanelJoinsChecked">Po sprawdzeniu</string>
     <string name="batchesPanelJoinsHeld">Do wstrzymanego pakietu</string>
@@ -654,11 +657,18 @@
     <string name="batchesPanelPausedFor">na pauzie %1$s</string>
     <string name="batchesPanelPausedHeading">Nowe pakiety na pauzie</string>
     <string name="batchesPanelPausedLine">Nowe pakiety zapauzowano o %1$s.</string>
+    <string name="batchesPanelPracticeCheckedAgo">sprawdzono %1$s temu</string>
     <plurals name="batchesPanelPracticeClashes">
         <item quantity="one">%1$s koliduje</item>
         <item quantity="few">%1$s kolidują</item>
         <item quantity="many">%1$s koliduje</item>
         <item quantity="other">%1$s koliduje</item>
+    </plurals>
+    <plurals name="batchesPanelPracticeClashesWith">
+        <item quantity="one">%2$s koliduje z gałęzią %1$s</item>
+        <item quantity="few">%2$s kolidują z gałęzią %1$s</item>
+        <item quantity="many">%2$s koliduje z gałęzią %1$s</item>
+        <item quantity="other">%2$s koliduje z gałęzią %1$s</item>
     </plurals>
     <plurals name="batchesPanelPracticeFits">
         <item quantity="one">%1$s pasuje</item>
@@ -667,6 +677,12 @@
         <item quantity="other">%1$s pasuje</item>
     </plurals>
     <string name="batchesPanelPracticeHeldNote">Sprawdzono na migawce wstrzymanego pakietu #%1$s. Oczekujące zmiany nie biorą udziału w jego naprawie.</string>
+    <plurals name="batchesPanelPracticeMoved">
+        <item quantity="one">%1$s zmieniona od zatwierdzenia</item>
+        <item quantity="few">%1$s zmienione od zatwierdzenia</item>
+        <item quantity="many">%1$s zmienionych od zatwierdzenia</item>
+        <item quantity="other">%1$s zmienionej od zatwierdzenia</item>
+    </plurals>
     <string name="batchesPanelPracticeOnHeld">na migawce wstrzymanego pakietu</string>
     <string name="batchesPanelPracticeOnTrial">na wczesnym przebiegu</string>
     <plurals name="batchesPanelPracticeRebuilding">

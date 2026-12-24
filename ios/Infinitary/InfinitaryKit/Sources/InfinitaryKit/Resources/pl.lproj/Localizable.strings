@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "Aplikacja poprosiła o zamknięcie pakietu %1$@, ale nie udało się odczytać jego stanu tam, gdzie znajduje się projekt, więc nie wiadomo, czy został zamknięty. Nowe pakiety są na pauzie, a aplikacja odczyta go ponownie przy następnym przebiegu.";
 "batchesPanelAfter" = "po #%1$@";
 "batchesPanelChangeClashesTrial" = "Koliduje na wczesnym przebiegu pakietu #%1$@";
+"batchesPanelChangeClashesWith" = "Koliduje z gałęzią %1$@";
 "batchesPanelChangeFits" = "Pasuje";
 "batchesPanelChangeFix" = "Poprawka wstrzymanego pakietu";
+"batchesPanelChangeMoved" = "Zmieniona od zatwierdzenia";
 "batchesPanelChangeRebuilding" = "Przebudowa";
 "batchesPanelChangeRebuildingAhead" = "Przebudowa, kolidowała z zadaniem %1$@";
 "batchesPanelChangeUnchecked" = "Jeszcze niesprawdzona";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@ godz. %2$@ min";
 "batchesPanelInQueue" = "w kolejce scalania";
 "batchesPanelJoinsAfterBatch" = "Po pakiecie #%1$@";
+"batchesPanelJoinsApproved" = "Po ponownym zatwierdzeniu";
 "batchesPanelJoinsBehind" = "Zaraz za zadaniem %1$@";
 "batchesPanelJoinsChecked" = "Po sprawdzeniu";
 "batchesPanelJoinsHeld" = "Do wstrzymanego pakietu";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "na pauzie %1$@";
 "batchesPanelPausedHeading" = "Nowe pakiety na pauzie";
 "batchesPanelPausedLine" = "Nowe pakiety zapauzowano o %1$@.";
+"batchesPanelPracticeCheckedAgo" = "sprawdzono %1$@ temu";
 "batchesPanelPracticeHeldNote" = "Sprawdzono na migawce wstrzymanego pakietu #%1$@. Oczekujące zmiany nie biorą udziału w jego naprawie.";
 "batchesPanelPracticeOnHeld" = "na migawce wstrzymanego pakietu";
 "batchesPanelPracticeOnTrial" = "na wczesnym przebiegu";

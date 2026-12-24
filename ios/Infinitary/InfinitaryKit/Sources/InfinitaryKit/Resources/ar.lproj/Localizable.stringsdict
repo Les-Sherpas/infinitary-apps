@@ -459,6 +459,30 @@
       <string>%1$ld متعارضة</string>
     </dict>
   </dict>
+  <key>batchesPanelPracticeClashesWith</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%2$ld متعارضة مع %1$@</string>
+      <key>one</key>
+      <string>%2$ld متعارض مع %1$@</string>
+      <key>two</key>
+      <string>%2$ld متعارضان مع %1$@</string>
+      <key>few</key>
+      <string>%2$ld متعارضة مع %1$@</string>
+      <key>many</key>
+      <string>%2$ld متعارضاً مع %1$@</string>
+      <key>other</key>
+      <string>%2$ld متعارضة مع %1$@</string>
+    </dict>
+  </dict>
   <key>batchesPanelPracticeFits</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -481,6 +505,30 @@
       <string>%1$ld جاهزاً</string>
       <key>other</key>
       <string>%1$ld جاهزة</string>
+    </dict>
+  </dict>
+  <key>batchesPanelPracticeMoved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld تغيّرت منذ الموافقة</string>
+      <key>one</key>
+      <string>%1$ld تغيّر منذ الموافقة</string>
+      <key>two</key>
+      <string>%1$ld تغيّرا منذ الموافقة</string>
+      <key>few</key>
+      <string>%1$ld تغيّرت منذ الموافقة</string>
+      <key>many</key>
+      <string>%1$ld تغيّر منذ الموافقة</string>
+      <key>other</key>
+      <string>%1$ld تغيّرت منذ الموافقة</string>
     </dict>
   </dict>
   <key>batchesPanelPracticeRebuilding</key>

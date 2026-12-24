@@ -538,8 +538,10 @@
         <item quantity="other">Пакет #%2$s · %1$s изменения</item>
     </plurals>
     <string name="batchesPanelChangeClashesTrial">Конфликтует на раннем прогоне #%1$s</string>
+    <string name="batchesPanelChangeClashesWith">Конфликтует с %1$s</string>
     <string name="batchesPanelChangeFits">Подходит</string>
     <string name="batchesPanelChangeFix">Исправление приостановленного пакета</string>
+    <string name="batchesPanelChangeMoved">Изменено после одобрения</string>
     <string name="batchesPanelChangeRebuilding">Пересобирается</string>
     <string name="batchesPanelChangeRebuildingAhead">Пересобирается, конфликт с %1$s</string>
     <string name="batchesPanelChangeUnchecked">Ещё не проверено</string>
@@ -588,6 +590,7 @@
     <string name="batchesPanelHours">%1$s ч %2$s мин</string>
     <string name="batchesPanelInQueue">в очереди слияния</string>
     <string name="batchesPanelJoinsAfterBatch">После #%1$s</string>
+    <string name="batchesPanelJoinsApproved">После нового одобрения</string>
     <string name="batchesPanelJoinsBehind">Сразу за %1$s</string>
     <string name="batchesPanelJoinsChecked">После проверки</string>
     <string name="batchesPanelJoinsHeld">В приостановленный пакет</string>
@@ -654,11 +657,18 @@
     <string name="batchesPanelPausedFor">на паузе %1$s</string>
     <string name="batchesPanelPausedHeading">Новые пакеты на паузе</string>
     <string name="batchesPanelPausedLine">Вы поставили новые пакеты на паузу в %1$s.</string>
+    <string name="batchesPanelPracticeCheckedAgo">проверено %1$s назад</string>
     <plurals name="batchesPanelPracticeClashes">
         <item quantity="one">%1$s конфликтует</item>
         <item quantity="few">%1$s конфликтуют</item>
         <item quantity="many">%1$s конфликтуют</item>
         <item quantity="other">%1$s конфликтуют</item>
+    </plurals>
+    <plurals name="batchesPanelPracticeClashesWith">
+        <item quantity="one">%2$s конфликтует с %1$s</item>
+        <item quantity="few">%2$s конфликтуют с %1$s</item>
+        <item quantity="many">%2$s конфликтуют с %1$s</item>
+        <item quantity="other">%2$s конфликтуют с %1$s</item>
     </plurals>
     <plurals name="batchesPanelPracticeFits">
         <item quantity="one">%1$s подходит</item>
@@ -667,6 +677,12 @@
         <item quantity="other">%1$s подходят</item>
     </plurals>
     <string name="batchesPanelPracticeHeldNote">Проверено на снимке приостановленного пакета #%1$s. Ожидающие изменения не входят в его починку.</string>
+    <plurals name="batchesPanelPracticeMoved">
+        <item quantity="one">%1$s изменено после одобрения</item>
+        <item quantity="few">%1$s изменены после одобрения</item>
+        <item quantity="many">%1$s изменены после одобрения</item>
+        <item quantity="other">%1$s изменены после одобрения</item>
+    </plurals>
     <string name="batchesPanelPracticeOnHeld">на снимке приостановленного пакета</string>
     <string name="batchesPanelPracticeOnTrial">на раннем прогоне</string>
     <plurals name="batchesPanelPracticeRebuilding">

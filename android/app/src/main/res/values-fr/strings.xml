@@ -523,8 +523,10 @@
         <item quantity="other">Lot #%2$s · %1$s modifications</item>
     </plurals>
     <string name="batchesPanelChangeClashesTrial">En conflit sur l’exécution anticipée de #%1$s</string>
+    <string name="batchesPanelChangeClashesWith">En conflit avec %1$s</string>
     <string name="batchesPanelChangeFits">Prêt</string>
     <string name="batchesPanelChangeFix">Correctif du lot retenu</string>
+    <string name="batchesPanelChangeMoved">Modifié depuis l’approbation</string>
     <string name="batchesPanelChangeRebuilding">En reconstruction</string>
     <string name="batchesPanelChangeRebuildingAhead">En reconstruction, conflit avec %1$s</string>
     <string name="batchesPanelChangeUnchecked">Pas encore vérifié</string>
@@ -573,6 +575,7 @@
     <string name="batchesPanelHours">%1$s h %2$s min</string>
     <string name="batchesPanelInQueue">dans la file de fusion</string>
     <string name="batchesPanelJoinsAfterBatch">Après #%1$s</string>
+    <string name="batchesPanelJoinsApproved">Une fois approuvé de nouveau</string>
     <string name="batchesPanelJoinsBehind">Juste derrière %1$s</string>
     <string name="batchesPanelJoinsChecked">Une fois vérifié</string>
     <string name="batchesPanelJoinsHeld">Le lot retenu</string>
@@ -636,10 +639,16 @@
     <string name="batchesPanelPausedFor">en pause depuis %1$s</string>
     <string name="batchesPanelPausedHeading">Nouveaux lots en pause</string>
     <string name="batchesPanelPausedLine">Vous avez mis les nouveaux lots en pause à %1$s.</string>
+    <string name="batchesPanelPracticeCheckedAgo">vérifié il y a %1$s</string>
     <plurals name="batchesPanelPracticeClashes">
         <item quantity="one">%1$s en conflit</item>
         <item quantity="many">%1$s en conflit</item>
         <item quantity="other">%1$s en conflit</item>
+    </plurals>
+    <plurals name="batchesPanelPracticeClashesWith">
+        <item quantity="one">%2$s en conflit avec %1$s</item>
+        <item quantity="many">%2$s en conflit avec %1$s</item>
+        <item quantity="other">%2$s en conflit avec %1$s</item>
     </plurals>
     <plurals name="batchesPanelPracticeFits">
         <item quantity="one">%1$s prêt</item>
@@ -647,6 +656,11 @@
         <item quantity="other">%1$s prêts</item>
     </plurals>
     <string name="batchesPanelPracticeHeldNote">Vérifié sur un instantané du lot bloqué #%1$s. Les changements en attente restent hors de sa réparation.</string>
+    <plurals name="batchesPanelPracticeMoved">
+        <item quantity="one">%1$s modifié depuis l’approbation</item>
+        <item quantity="many">%1$s modifiés depuis l’approbation</item>
+        <item quantity="other">%1$s modifiés depuis l’approbation</item>
+    </plurals>
     <string name="batchesPanelPracticeOnHeld">sur instantané bloqué</string>
     <string name="batchesPanelPracticeOnTrial">sur exécution anticipée</string>
     <plurals name="batchesPanelPracticeRebuilding">

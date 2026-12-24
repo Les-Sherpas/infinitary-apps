@@ -493,8 +493,10 @@
         <item quantity="other">第 #%2$s 批 · %1$s 个改动</item>
     </plurals>
     <string name="batchesPanelChangeClashesTrial">在 #%1$s 的提前运行上冲突</string>
+    <string name="batchesPanelChangeClashesWith">与 %1$s 冲突</string>
     <string name="batchesPanelChangeFits">可加入</string>
     <string name="batchesPanelChangeFix">暂缓的这批改动的修复</string>
+    <string name="batchesPanelChangeMoved">批准后有改动</string>
     <string name="batchesPanelChangeRebuilding">正在重建</string>
     <string name="batchesPanelChangeRebuildingAhead">正在重建（与 %1$s 冲突）</string>
     <string name="batchesPanelChangeUnchecked">尚未检查</string>
@@ -543,6 +545,7 @@
     <string name="batchesPanelHours">%1$s 小时 %2$s 分</string>
     <string name="batchesPanelInQueue">在合并队列中</string>
     <string name="batchesPanelJoinsAfterBatch">#%1$s 之后</string>
+    <string name="batchesPanelJoinsApproved">重新批准之后</string>
     <string name="batchesPanelJoinsBehind">紧跟 %1$s 之后</string>
     <string name="batchesPanelJoinsChecked">检查之后</string>
     <string name="batchesPanelJoinsHeld">暂缓的这批改动</string>
@@ -600,13 +603,20 @@
     <string name="batchesPanelPausedFor">已暂停 %1$s</string>
     <string name="batchesPanelPausedHeading">新的一批已暂停</string>
     <string name="batchesPanelPausedLine">你在 %1$s 暂停了新的一批。</string>
+    <string name="batchesPanelPracticeCheckedAgo">%1$s前检查</string>
     <plurals name="batchesPanelPracticeClashes">
         <item quantity="other">%1$s 项冲突</item>
+    </plurals>
+    <plurals name="batchesPanelPracticeClashesWith">
+        <item quantity="other">%2$s 项与 %1$s 冲突</item>
     </plurals>
     <plurals name="batchesPanelPracticeFits">
         <item quantity="other">%1$s 项可合入</item>
     </plurals>
     <string name="batchesPanelPracticeHeldNote">已基于暂缓批次 #%1$s 的快照预检。等待中的变更不会混入其修复。</string>
+    <plurals name="batchesPanelPracticeMoved">
+        <item quantity="other">%1$s 项批准后有改动</item>
+    </plurals>
     <string name="batchesPanelPracticeOnHeld">基于暂缓快照</string>
     <string name="batchesPanelPracticeOnTrial">基于提前运行</string>
     <plurals name="batchesPanelPracticeRebuilding">

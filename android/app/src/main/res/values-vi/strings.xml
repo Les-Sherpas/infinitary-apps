@@ -493,8 +493,10 @@
         <item quantity="other">Lô #%2$s · %1$s thay đổi</item>
     </plurals>
     <string name="batchesPanelChangeClashesTrial">Xung đột trên lượt chạy sớm của #%1$s</string>
+    <string name="batchesPanelChangeClashesWith">Xung đột với %1$s</string>
     <string name="batchesPanelChangeFits">Khớp</string>
     <string name="batchesPanelChangeFix">Bản sửa cho lô đang tạm giữ</string>
+    <string name="batchesPanelChangeMoved">Đã thay đổi sau khi phê duyệt</string>
     <string name="batchesPanelChangeRebuilding">Đang xây dựng lại</string>
     <string name="batchesPanelChangeRebuildingAhead">Đang xây dựng lại, xung đột với %1$s</string>
     <string name="batchesPanelChangeUnchecked">Chưa kiểm tra</string>
@@ -543,6 +545,7 @@
     <string name="batchesPanelHours">%1$s giờ %2$s phút</string>
     <string name="batchesPanelInQueue">trong hàng chờ gộp</string>
     <string name="batchesPanelJoinsAfterBatch">Sau #%1$s</string>
+    <string name="batchesPanelJoinsApproved">Sau khi được phê duyệt lại</string>
     <string name="batchesPanelJoinsBehind">Ngay sau %1$s</string>
     <string name="batchesPanelJoinsChecked">Sau khi kiểm tra</string>
     <string name="batchesPanelJoinsHeld">Lô đang tạm giữ</string>
@@ -600,13 +603,20 @@
     <string name="batchesPanelPausedFor">tạm dừng %1$s</string>
     <string name="batchesPanelPausedHeading">Các lô mới đang tạm dừng</string>
     <string name="batchesPanelPausedLine">Bạn đã tạm dừng các lô mới lúc %1$s.</string>
+    <string name="batchesPanelPracticeCheckedAgo">đã kiểm tra %1$s trước</string>
     <plurals name="batchesPanelPracticeClashes">
         <item quantity="other">%1$s xung đột</item>
+    </plurals>
+    <plurals name="batchesPanelPracticeClashesWith">
+        <item quantity="other">%2$s xung đột với %1$s</item>
     </plurals>
     <plurals name="batchesPanelPracticeFits">
         <item quantity="other">%1$s khớp</item>
     </plurals>
     <string name="batchesPanelPracticeHeldNote">Đã kiểm tra trên ảnh chụp của lô đang tạm giữ #%1$s. Các thay đổi đang chờ vẫn nằm ngoài bản sửa của lô đó.</string>
+    <plurals name="batchesPanelPracticeMoved">
+        <item quantity="other">%1$s đã thay đổi sau khi phê duyệt</item>
+    </plurals>
     <string name="batchesPanelPracticeOnHeld">trên ảnh chụp lô đang tạm giữ</string>
     <string name="batchesPanelPracticeOnTrial">trên lượt chạy sớm</string>
     <plurals name="batchesPanelPracticeRebuilding">

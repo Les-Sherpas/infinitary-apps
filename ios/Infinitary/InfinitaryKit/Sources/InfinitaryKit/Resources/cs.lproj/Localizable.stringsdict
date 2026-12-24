@@ -383,6 +383,26 @@
       <string>%1$ld koliduje</string>
     </dict>
   </dict>
+  <key>batchesPanelPracticeClashesWith</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$ld koliduje s větví %1$@</string>
+      <key>few</key>
+      <string>%2$ld kolidují s větví %1$@</string>
+      <key>many</key>
+      <string>%2$ld koliduje s větví %1$@</string>
+      <key>other</key>
+      <string>%2$ld koliduje s větví %1$@</string>
+    </dict>
+  </dict>
   <key>batchesPanelPracticeFits</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -401,6 +421,26 @@
       <string>%1$ld zapadá</string>
       <key>other</key>
       <string>%1$ld zapadá</string>
+    </dict>
+  </dict>
+  <key>batchesPanelPracticeMoved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld změněná od schválení</string>
+      <key>few</key>
+      <string>%1$ld změněné od schválení</string>
+      <key>many</key>
+      <string>%1$ld změněné od schválení</string>
+      <key>other</key>
+      <string>%1$ld změněných od schválení</string>
     </dict>
   </dict>
   <key>batchesPanelPracticeRebuilding</key>

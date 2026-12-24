@@ -345,6 +345,24 @@
       <string>%1$ld em conflito</string>
     </dict>
   </dict>
+  <key>batchesPanelPracticeClashesWith</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$ld em conflito com %1$@</string>
+      <key>many</key>
+      <string>%2$ld em conflito com %1$@</string>
+      <key>other</key>
+      <string>%2$ld em conflito com %1$@</string>
+    </dict>
+  </dict>
   <key>batchesPanelPracticeFits</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -361,6 +379,24 @@
       <string>%1$ld encaixam</string>
       <key>other</key>
       <string>%1$ld encaixam</string>
+    </dict>
+  </dict>
+  <key>batchesPanelPracticeMoved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld alterada desde a aprovação</string>
+      <key>many</key>
+      <string>%1$ld alteradas desde a aprovação</string>
+      <key>other</key>
+      <string>%1$ld alteradas desde a aprovação</string>
     </dict>
   </dict>
   <key>batchesPanelPracticeRebuilding</key>

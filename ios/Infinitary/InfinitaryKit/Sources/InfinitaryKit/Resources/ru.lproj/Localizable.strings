@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "Приложение попросило закрыть пакет %1$@, но не смогло прочитать его снова там, где размещён проект, поэтому не знает, закрылся ли он. Новые пакеты на паузе, и приложение снова прочитает его при следующем проходе.";
 "batchesPanelAfter" = "после #%1$@";
 "batchesPanelChangeClashesTrial" = "Конфликтует на раннем прогоне #%1$@";
+"batchesPanelChangeClashesWith" = "Конфликтует с %1$@";
 "batchesPanelChangeFits" = "Подходит";
 "batchesPanelChangeFix" = "Исправление приостановленного пакета";
+"batchesPanelChangeMoved" = "Изменено после одобрения";
 "batchesPanelChangeRebuilding" = "Пересобирается";
 "batchesPanelChangeRebuildingAhead" = "Пересобирается, конфликт с %1$@";
 "batchesPanelChangeUnchecked" = "Ещё не проверено";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@ ч %2$@ мин";
 "batchesPanelInQueue" = "в очереди слияния";
 "batchesPanelJoinsAfterBatch" = "После #%1$@";
+"batchesPanelJoinsApproved" = "После нового одобрения";
 "batchesPanelJoinsBehind" = "Сразу за %1$@";
 "batchesPanelJoinsChecked" = "После проверки";
 "batchesPanelJoinsHeld" = "В приостановленный пакет";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "на паузе %1$@";
 "batchesPanelPausedHeading" = "Новые пакеты на паузе";
 "batchesPanelPausedLine" = "Вы поставили новые пакеты на паузу в %1$@.";
+"batchesPanelPracticeCheckedAgo" = "проверено %1$@ назад";
 "batchesPanelPracticeHeldNote" = "Проверено на снимке приостановленного пакета #%1$@. Ожидающие изменения не входят в его починку.";
 "batchesPanelPracticeOnHeld" = "на снимке приостановленного пакета";
 "batchesPanelPracticeOnTrial" = "на раннем прогоне";

@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "Ứng dụng đã yêu cầu đóng %1$@ nhưng không đọc lại được từ nơi lưu trữ dự án, nên không biết lô đã đóng chưa. Các lô mới đã được tạm dừng, và ứng dụng sẽ đọc lại ở lượt kế tiếp.";
 "batchesPanelAfter" = "sau #%1$@";
 "batchesPanelChangeClashesTrial" = "Xung đột trên lượt chạy sớm của #%1$@";
+"batchesPanelChangeClashesWith" = "Xung đột với %1$@";
 "batchesPanelChangeFits" = "Khớp";
 "batchesPanelChangeFix" = "Bản sửa cho lô đang tạm giữ";
+"batchesPanelChangeMoved" = "Đã thay đổi sau khi phê duyệt";
 "batchesPanelChangeRebuilding" = "Đang xây dựng lại";
 "batchesPanelChangeRebuildingAhead" = "Đang xây dựng lại, xung đột với %1$@";
 "batchesPanelChangeUnchecked" = "Chưa kiểm tra";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@ giờ %2$@ phút";
 "batchesPanelInQueue" = "trong hàng chờ gộp";
 "batchesPanelJoinsAfterBatch" = "Sau #%1$@";
+"batchesPanelJoinsApproved" = "Sau khi được phê duyệt lại";
 "batchesPanelJoinsBehind" = "Ngay sau %1$@";
 "batchesPanelJoinsChecked" = "Sau khi kiểm tra";
 "batchesPanelJoinsHeld" = "Lô đang tạm giữ";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "tạm dừng %1$@";
 "batchesPanelPausedHeading" = "Các lô mới đang tạm dừng";
 "batchesPanelPausedLine" = "Bạn đã tạm dừng các lô mới lúc %1$@.";
+"batchesPanelPracticeCheckedAgo" = "đã kiểm tra %1$@ trước";
 "batchesPanelPracticeHeldNote" = "Đã kiểm tra trên ảnh chụp của lô đang tạm giữ #%1$@. Các thay đổi đang chờ vẫn nằm ngoài bản sửa của lô đó.";
 "batchesPanelPracticeOnHeld" = "trên ảnh chụp lô đang tạm giữ";
 "batchesPanelPracticeOnTrial" = "trên lượt chạy sớm";

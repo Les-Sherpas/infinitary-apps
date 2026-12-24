@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "%1$@ を閉じるよう依頼しましたが、プロジェクトの置き場所で読み返せなかったため、閉じたかどうかわかりません。新しい一括プルリクエストは一時停止中で、次の確認時にもう一度読み取ります。";
 "batchesPanelAfter" = "#%1$@ の後";
 "batchesPanelChangeClashesTrial" = "#%1$@ の先行実行で競合";
+"batchesPanelChangeClashesWith" = "%1$@ と競合";
 "batchesPanelChangeFits" = "適合";
 "batchesPanelChangeFix" = "保留中の一括プルリクエストの修正";
+"batchesPanelChangeMoved" = "承認後に変更あり";
 "batchesPanelChangeRebuilding" = "再構築中";
 "batchesPanelChangeRebuildingAhead" = "再構築中（%1$@ と競合）";
 "batchesPanelChangeUnchecked" = "未確認";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@時間%2$@分";
 "batchesPanelInQueue" = "マージキュー内";
 "batchesPanelJoinsAfterBatch" = "#%1$@ の次";
+"batchesPanelJoinsApproved" = "再承認後";
 "batchesPanelJoinsBehind" = "%1$@ のすぐ後ろ";
 "batchesPanelJoinsChecked" = "確認後";
 "batchesPanelJoinsHeld" = "保留中の一括プルリクエスト";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "一時停止中 %1$@";
 "batchesPanelPausedHeading" = "新しい一括プルリクエストは一時停止中";
 "batchesPanelPausedLine" = "%1$@ に新しい一括プルリクエストを一時停止しました。";
+"batchesPanelPracticeCheckedAgo" = "%1$@前に確認";
 "batchesPanelPracticeHeldNote" = "保留中の #%1$@ のスナップショットで確認済みです。待機中の変更は修復に含まれません。";
 "batchesPanelPracticeOnHeld" = "保留スナップショット上";
 "batchesPanelPracticeOnTrial" = "先行実行上";

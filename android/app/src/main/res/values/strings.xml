@@ -508,8 +508,10 @@
         <item quantity="other">Batch #%2$s · %1$s changes</item>
     </plurals>
     <string name="batchesPanelChangeClashesTrial">Clashes on #%1$s’s early run</string>
+    <string name="batchesPanelChangeClashesWith">Clashes with %1$s</string>
     <string name="batchesPanelChangeFits">Fits</string>
     <string name="batchesPanelChangeFix">Fix for the held batch</string>
+    <string name="batchesPanelChangeMoved">Changed since approval</string>
     <string name="batchesPanelChangeRebuilding">Rebuilding</string>
     <string name="batchesPanelChangeRebuildingAhead">Rebuilding, clashed with %1$s</string>
     <string name="batchesPanelChangeUnchecked">Not checked yet</string>
@@ -558,6 +560,7 @@
     <string name="batchesPanelHours">%1$sh %2$sm</string>
     <string name="batchesPanelInQueue">in merge queue</string>
     <string name="batchesPanelJoinsAfterBatch">After #%1$s</string>
+    <string name="batchesPanelJoinsApproved">Once approved again</string>
     <string name="batchesPanelJoinsBehind">Right behind %1$s</string>
     <string name="batchesPanelJoinsChecked">Once checked</string>
     <string name="batchesPanelJoinsHeld">The held batch</string>
@@ -618,15 +621,24 @@
     <string name="batchesPanelPausedFor">paused %1$s</string>
     <string name="batchesPanelPausedHeading">New batches paused</string>
     <string name="batchesPanelPausedLine">You paused new batches at %1$s.</string>
+    <string name="batchesPanelPracticeCheckedAgo">checked %1$s ago</string>
     <plurals name="batchesPanelPracticeClashes">
         <item quantity="one">%1$s clashes</item>
         <item quantity="other">%1$s clash</item>
+    </plurals>
+    <plurals name="batchesPanelPracticeClashesWith">
+        <item quantity="one">%2$s clashes with %1$s</item>
+        <item quantity="other">%2$s clash with %1$s</item>
     </plurals>
     <plurals name="batchesPanelPracticeFits">
         <item quantity="one">%1$s fits</item>
         <item quantity="other">%1$s fit</item>
     </plurals>
     <string name="batchesPanelPracticeHeldNote">Checked on a snapshot of held #%1$s. Waiting changes stay out of its repair.</string>
+    <plurals name="batchesPanelPracticeMoved">
+        <item quantity="one">%1$s changed since approval</item>
+        <item quantity="other">%1$s changed since approval</item>
+    </plurals>
     <string name="batchesPanelPracticeOnHeld">on held snapshot</string>
     <string name="batchesPanelPracticeOnTrial">on early run</string>
     <plurals name="batchesPanelPracticeRebuilding">

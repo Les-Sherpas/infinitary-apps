@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "The app asked to close %1$@ but could not read it back where the project lives, so it cannot tell whether it closed. New batches are paused, and the app reads it again on its next pass.";
 "batchesPanelAfter" = "after #%1$@";
 "batchesPanelChangeClashesTrial" = "Clashes on #%1$@’s early run";
+"batchesPanelChangeClashesWith" = "Clashes with %1$@";
 "batchesPanelChangeFits" = "Fits";
 "batchesPanelChangeFix" = "Fix for the held batch";
+"batchesPanelChangeMoved" = "Changed since approval";
 "batchesPanelChangeRebuilding" = "Rebuilding";
 "batchesPanelChangeRebuildingAhead" = "Rebuilding, clashed with %1$@";
 "batchesPanelChangeUnchecked" = "Not checked yet";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@h %2$@m";
 "batchesPanelInQueue" = "in merge queue";
 "batchesPanelJoinsAfterBatch" = "After #%1$@";
+"batchesPanelJoinsApproved" = "Once approved again";
 "batchesPanelJoinsBehind" = "Right behind %1$@";
 "batchesPanelJoinsChecked" = "Once checked";
 "batchesPanelJoinsHeld" = "The held batch";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "paused %1$@";
 "batchesPanelPausedHeading" = "New batches paused";
 "batchesPanelPausedLine" = "You paused new batches at %1$@.";
+"batchesPanelPracticeCheckedAgo" = "checked %1$@ ago";
 "batchesPanelPracticeHeldNote" = "Checked on a snapshot of held #%1$@. Waiting changes stay out of its repair.";
 "batchesPanelPracticeOnHeld" = "on held snapshot";
 "batchesPanelPracticeOnTrial" = "on early run";

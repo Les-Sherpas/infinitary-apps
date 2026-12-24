@@ -445,8 +445,10 @@
 "batchesControlStopUnread" = "L’app a demandé la fermeture de %1$@, mais n’a pas pu le relire là où se trouve le projet, donc elle ne sait pas s’il est fermé. Les nouveaux lots sont en pause, et l’app le relit à son prochain passage.";
 "batchesPanelAfter" = "après #%1$@";
 "batchesPanelChangeClashesTrial" = "En conflit sur l’exécution anticipée de #%1$@";
+"batchesPanelChangeClashesWith" = "En conflit avec %1$@";
 "batchesPanelChangeFits" = "Prêt";
 "batchesPanelChangeFix" = "Correctif du lot retenu";
+"batchesPanelChangeMoved" = "Modifié depuis l’approbation";
 "batchesPanelChangeRebuilding" = "En reconstruction";
 "batchesPanelChangeRebuildingAhead" = "En reconstruction, conflit avec %1$@";
 "batchesPanelChangeUnchecked" = "Pas encore vérifié";
@@ -495,6 +497,7 @@
 "batchesPanelHours" = "%1$@ h %2$@ min";
 "batchesPanelInQueue" = "dans la file de fusion";
 "batchesPanelJoinsAfterBatch" = "Après #%1$@";
+"batchesPanelJoinsApproved" = "Une fois approuvé de nouveau";
 "batchesPanelJoinsBehind" = "Juste derrière %1$@";
 "batchesPanelJoinsChecked" = "Une fois vérifié";
 "batchesPanelJoinsHeld" = "Le lot retenu";
@@ -543,6 +546,7 @@
 "batchesPanelPausedFor" = "en pause depuis %1$@";
 "batchesPanelPausedHeading" = "Nouveaux lots en pause";
 "batchesPanelPausedLine" = "Vous avez mis les nouveaux lots en pause à %1$@.";
+"batchesPanelPracticeCheckedAgo" = "vérifié il y a %1$@";
 "batchesPanelPracticeHeldNote" = "Vérifié sur un instantané du lot bloqué #%1$@. Les changements en attente restent hors de sa réparation.";
 "batchesPanelPracticeOnHeld" = "sur instantané bloqué";
 "batchesPanelPracticeOnTrial" = "sur exécution anticipée";
