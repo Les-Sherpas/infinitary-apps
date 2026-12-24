@@ -918,6 +918,7 @@
         "!tests/release-workflows-pr-checks.test.ts",
         "!tests/release-workflows-public-admission.test.ts",
         "!tests/journey-status-git.test.ts",
+        "!tests/affected-journeys-git.test.ts",
         "!tests/release-workflows-rehearsal.test.ts",
         "!tests/release-workflows-resolve.test.ts",
         "!tests/release-workflows-runners.test.ts",

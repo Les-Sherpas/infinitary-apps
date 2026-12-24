@@ -371,6 +371,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/phone-failure-logs.test.ts` | real child pipes, failure diagnostics, and a log exceeding V8's string ceiling, written, read and hashed | 55 s for the large log; 5 s default elsewhere |
 | `tests/journey-checkouts.test.ts` | the four checkout steps against a local Git remote with exact versions, named bases and unrelated branches; no network or signing | 25 s |
 | `tests/journey-timing-workflow.test.ts` | real git checkouts and the workflow's Node export command over the captured Linux timing report; no network or signing | 5 s default |
+| `tests/affected-journeys-git.test.ts` | real git in a scratch project and the journey chooser's command run over it, on a real edit to a built-in runbook's panel; no network | 5 s default (Mac slowest case 0.33 s) |
 | `tests/mac-check-lock.test.ts` | actual workflow commands and the `test:phone` package script, held Node workloads checking concurrent starts, failure status and cancellation, on macOS/Linux | 5 s default |
 | `tests/virtual-mac-phone.test.ts` | Node tool-cache installation, guest-service settings, clean shutdown, runtime import and phone scripts against stand-ins, real git, bash and tar on a scratch working copy | 5 s default |
 | `tests/phone-release-process.test.ts` | the dispatched release command, temporary key fixtures and stand-in Xcode/upload commands; no signing or network | 5 s default |

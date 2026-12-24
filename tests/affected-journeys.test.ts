@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   closureOf,
+  DIFF_FOLDERS,
   declaredJourneys,
   FALLBACKS,
   FREEZE_JOURNEY,
@@ -9,11 +10,13 @@ import {
   holdsHook,
   holdsPhrase,
   importsOf,
+  inFolders,
   JOURNEY_SELECTION_CAP,
   named,
   ownedHooks,
   patternsIn,
   requested,
+  SCREEN_FOLDERS,
   select,
   selectionCoverage,
   standInAreas,
@@ -645,6 +648,64 @@ describe("hooks an app panel's edited region draws (INF-16956)", () => {
     );
     expect([...owned.keys()]).toEqual([fixture.file]);
     expect(owned.get(fixture.file)?.has("data-board-wait")).toBe(true);
+  });
+});
+
+// INF-16958: the window mounts a built-in runbook's panel, such as Batches, in
+// frames as it mounts src/panels/, yet a fix to resources/runbooks/batches/panel/
+// panel.tsx (173e10015ab) requested no journey, though three read the hooks its
+// edited component draws. The fixture keeps panel.tsx on both sides of that fix
+// and of the counts line edit (35499f2a2be), their real diffs, and the hook lines
+// of those three journeys and of now-panel, which reads no Batches hook.
+describe("hooks a built-in runbook's panel draws (INF-16958)", () => {
+  const fixture = JSON.parse(
+    readFileSync(
+      new URL("./fixtures/affected-journeys/runbook-panel-batches.json", import.meta.url),
+      "utf8",
+    ),
+  ) as {
+    file: string;
+    journeys: Record<string, string>;
+    unchosen: string;
+    press: { before: string; after: string; sourceDiff: string };
+  };
+
+  it("requests each journey reading a hook the edited Batches panel region draws, and not now-panel", () => {
+    const { press } = fixture;
+    const chosen = select({
+      changed: [fixture.file],
+      sourceDiff: press.sourceDiff,
+      specs: Object.keys(fixture.journeys),
+      read: (file) => (file === fixture.file ? press.after : fixture.journeys[file]),
+      readBefore: (file) => (file === fixture.file ? press.before : undefined),
+    });
+    const request = requested(chosen);
+    expect([...request.keys()].sort()).toEqual([
+      "tests/e2e/batch-panel.spec.ts",
+      "tests/e2e/follow-base.spec.ts",
+      "tests/e2e/paired-window-settings.spec.ts",
+    ]);
+    for (const [journey, whys] of request)
+      expect(whys, journey).toEqual([
+        expect.stringMatching(
+          /^reads data-batches-[a-z-]+, which resources\/runbooks\/batches\/panel\/panel\.tsx draws$/,
+        ),
+      ]);
+    expect(chosen.has(fixture.unchosen)).toBe(false);
+  });
+
+  it("reads every panel folder a built-in runbook's manifest declares as a screen folder", () => {
+    const runbooks = new URL("../resources/runbooks/", import.meta.url);
+    const panels = readdirSync(runbooks).flatMap((id) => {
+      const manifest = new URL(`${id}/runbook.json`, runbooks);
+      if (!existsSync(manifest)) return [];
+      const { panels = [] } = JSON.parse(readFileSync(manifest, "utf8")) as { panels?: string[] };
+      return panels.map((folder) => `resources/runbooks/${id}/${folder}/panel.tsx`);
+    });
+    expect(panels).toContain("resources/runbooks/batches/panel/panel.tsx");
+    expect(
+      panels.filter((file) => !inFolders(file, SCREEN_FOLDERS) || !inFolders(file, DIFF_FOLDERS)),
+    ).toEqual([]);
   });
 });
 
