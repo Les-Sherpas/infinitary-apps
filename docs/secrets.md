@@ -327,6 +327,7 @@ Enabled controls carry no disabled-reason label; unavailable actions keep their 
 Secure entry passes a value directly to the protected owner and returns metadata, never the value, its prefix or an encoded substitute.
 It raises app-authored cards for exact uses, and asks in place for forgetting, removing a saved decision, stopping a device's approvals and history deletion ("Asking in place").
 A card's private offers are spent once through host chrome; a saved card from a previous process is inert, and an agent-written card cannot mint one.
+`SecretsSettings` makes and spends each offer, and holds each window's question, through `SecretOffers` (`offers.ts`); it draws a waiting use's card, draws it again and takes it down through `SecretUseOffers` (`useOffers.ts`).
 An Allow click still requires fresh system authentication; a failed or unavailable confirmation leaves the request waiting and reopens its card.
 Remove only proposes a change, and native confirmation covers the exact proposed revision.
 
