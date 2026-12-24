@@ -702,16 +702,7 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
   prepared.catch(() => undefined);
 
   const commands = protocolCommands(shared, state);
-  // Chrome drops a pointer event that reaches a new document before its
-  // first frame, and answers it as if it landed. A frame from another site
-  // draws in its own time, often after the page, so pointer input waits for
-  // the page and for each such frame under the pointer to draw.
-  const drawn = async (frames: readonly string[]): Promise<void> => {
-    await Promise.all([
-      pageDrawn(send),
-      ...frames.map((frame) => pageDrawn((method, params) => shared.sendTo(method, params, frame))),
-    ]);
-  };
+  const drawn = (): Promise<unknown> => pageDrawn(send);
   const page: HostBrowserPage = {
     cookies: input.cookies,
     storage: pageStorage(send, true, async (origin) => {
@@ -771,22 +762,19 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
           ? streamCapture(send, state, commands.box, options, signal)
           : commands.capture(options),
       ),
+    // Chrome drops a pointer event that reaches a new document before its
+    // first frame, so pointer input waits for the page to draw.
     click: async (point) => {
-      await drawn(await state.frames.sessionsAt(point));
+      await drawn();
       inputCame();
       await commands.click(point);
     },
     hover: async (point) => {
-      await drawn(await state.frames.sessionsAt(point));
+      await drawn();
       await commands.hover(point);
     },
     drag: async (source, destination) => {
-      // It scrolls to where it drops first, so a frame there has reason to draw.
-      await commands.box(destination);
-      const frames = [source, destination].flatMap(
-        (target) => state.frames.placeOf(target)?.chain ?? [],
-      );
-      await drawn([...new Set(frames.map((frame) => frame.sessionId))]);
+      await drawn();
       inputCame();
       return commands.drag(source, destination);
     },

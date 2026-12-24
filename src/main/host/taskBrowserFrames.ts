@@ -175,20 +175,42 @@ export class PageFrames {
     return [...this.bySession.keys()];
   }
 
-  /** The sessions of the frames from other sites whose place on the page, as it is now, holds a point. */
-  async sessionsAt({ x, y }: { x: number; y: number }): Promise<string[]> {
-    const held = await Promise.all(
-      [...this.bySession.values()].map(async (frame) => {
-        // A frame that went away mid-read is under nothing.
-        const at = await this.offset([...this.chainOf(frame), frame], false).catch(() => null);
-        if (!at) return [];
-        const { clip } = at;
-        const inside =
-          x >= clip.x && x <= clip.x + clip.width && y >= clip.y && y <= clip.y + clip.height;
-        return inside ? [frame.sessionId] : [];
-      }),
-    );
-    return held.flat();
+  /**
+   * The session of the innermost frame from another site under a point of
+   * the page, or none when the page's own document is there. Each document
+   * names its element at the point, so a frame covered by something else, or
+   * one that lets the pointer through, is not under it.
+   */
+  async under(point: { x: number; y: number }): Promise<string | undefined> {
+    let session: string | undefined;
+    let { x, y } = point;
+    for (;;) {
+      const inside = [...this.bySession.values()].filter((frame) => frame.parent === session);
+      if (inside.length === 0) return session;
+      // The browser takes the point in the document, however far it is scrolled.
+      const { cssVisualViewport: view } = await this.send<{
+        cssVisualViewport: { pageX: number; pageY: number };
+      }>("Page.getLayoutMetrics", {}, session);
+      const { backendNodeId: hit } = await this.send<{ backendNodeId: number }>(
+        "DOM.getNodeForLocation",
+        { x: Math.round(x + view.pageX), y: Math.round(y + view.pageY) },
+        session,
+      );
+      let next: FrameTarget | undefined;
+      for (const frame of inside) {
+        const owner = await this.send<{ backendNodeId?: number }>(
+          "DOM.getFrameOwner",
+          { frameId: frame.frameId },
+          session,
+        ).catch(() => undefined);
+        if (owner?.backendNodeId === hit) next = frame;
+      }
+      const at = next && (await this.offset([next], false));
+      if (!next || !at) return session;
+      session = next.sessionId;
+      x -= at.x;
+      y -= at.y;
+    }
   }
 
   /** The number the core holds for an element of a session, from the browser's own. */
