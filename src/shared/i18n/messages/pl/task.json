@@ -206,6 +206,8 @@
   "taskPostureChangesRequested": "O zmiany prosi: {who}",
   "taskPostureChangesRequestedUnnamed": "Zażądano zmian",
   "taskPostureCrashHeld": "Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury",
+  "taskPostureCritique": "Krytyka trwa, model {model}",
+  "taskPostureCritiqueStarting": "Krytyka: uruchamianie",
   "taskPostureMaintainers": "Czeka na opiekunów projektu",
   "taskPosturePutOffDate": "Odroczone do ustalonego czasu",
   "taskPosturePutOffEvent": "Odroczone do zdarzenia ze źródła {source}",

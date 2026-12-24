@@ -127,11 +127,19 @@ fun ConversationKept.openOnHome(id: String, session: PhoneSession, focus: Projec
 
 /**
  * A card on Home by its id, as the iPhone's `PhoneMessageContext.openCard`: one on the stage comes forward, one put aside
- * comes back first, and one no longer live is read again and stands alone as a past card. `before` runs just before Home
- * shows it; a card the computer no longer keeps opens nothing.
+ * comes back first, one held off the stack (a plan card away for its critique) is brought forward on the computer first,
+ * and one no longer live is read again and stands alone as a past card. `before` runs just before Home shows it; a card
+ * the computer no longer keeps opens nothing.
  */
 fun openCardOnHome(id: String, session: PhoneSession, focus: ProjectFocus, scope: CoroutineScope, before: () -> Unit = {}) {
     fun show() { before(); session.show(id) }
+    if (session.cards.value.any { it.id == id && it.comesForward(session.taskBoard.value) }) {
+        if (!session.canChange) return
+        scope.launch {
+            if (attempt { session.bringForward(id) }.isSuccess) { focus.letThrough(id); show() }
+        }
+        return
+    }
     // The stage's own rule (`onStage`): a card awaiting its author is off the stage unless it was sent back.
     val live = session.cards.value.firstOrNull { it.id == id && !it.isPast && (it.awaiting == null || it.sentBackAt != null) }
     if (live != null) {

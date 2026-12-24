@@ -129,8 +129,9 @@ public enum PhoneCardRequest: String, Sendable {
     case `drafts` = "inf:cards:drafts"
     case `draft` = "inf:cards:draft"
     case `file` = "inf:cards:file"
+    case `show` = "inf:cards:show"
     public var changes: Bool {
-        switch self { case .act, .close, .seen, .seenUpdate, .reply, .minimize, .noteDone, .draft: true; default: false }
+        switch self { case .act, .close, .seen, .seenUpdate, .reply, .minimize, .noteDone, .draft, .show: true; default: false }
     }
 }
 

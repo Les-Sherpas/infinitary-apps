@@ -23,6 +23,7 @@ import {
   type UnstartedReview,
 } from "./carefulReview";
 import type { TaskRuntime } from "./crewRuntime";
+import { critiqueHolds } from "./critiqueHold";
 import type { HeldMergeFact } from "./heldMergeWake";
 import { crewHoldWays, idleStallWays } from "./holds";
 import { AccountHolds, type AccountServeability, type TaskAccount } from "./idleAccountHolds";
@@ -31,6 +32,7 @@ import { DependencySteers, type TaskWait } from "./idleDependencySteers";
 import { raiseStallCard } from "./idleStallCard";
 import { stallCardId, stallCardTitle } from "./idleStallCardNames";
 import { finishedOpenOnce, finishedOpenWake, idleNudge, type WakeNote } from "./idleWakes";
+import { JOB_BOUND_MS } from "./jobBound";
 import {
   type BoundJob,
   CHECK_BACK_BOUND,
@@ -94,8 +96,7 @@ export const IDLE_IGNORED_MS = 30 * 60 * 1000;
  * own, then two reminders, thirty minutes apart, and nothing after them.
  */
 export const ASKED_WAKES = 3;
-/** A background job counts as moving for a turn's own wall-clock bound and no longer. */
-export const JOB_BOUND_MS = 2 * 60 * 60 * 1000;
+export { JOB_BOUND_MS } from "./jobBound";
 /** The honest retry's still-down wake (the captain's Q1 note: "can we make it 15?"). */
 export const STILL_DOWN_MS = 15 * 60 * 1000;
 /**
@@ -274,6 +275,14 @@ export type IdleLadderHost = Pick<
   putOffsOnTasks?: () => (KeptPutOff & { task: string })[];
 };
 
+/** The plan card that waits off the stack for its critique (`critiqueHolds`), if any. */
+function critiqueAway(record: TaskRecord | undefined, now: number): string | undefined {
+  const run = record?.delivery?.planCritique?.run;
+  return run && critiqueHolds(record, { id: run.cardId, taskId: record?.id }, false, now)
+    ? run.cardId
+    : undefined;
+}
+
 export class IdleLadder {
   private readonly dependencyFact = Symbol("idle dependency waits");
   private readonly liveWaitFact = Symbol("idle live dependency waits");
@@ -321,6 +330,7 @@ export class IdleLadder {
       decision?.ref,
       waitingOnCaptain,
       finished,
+      critiqueAway(record, now),
     );
     const answerReady = this.host.answerNoteForTask?.(taskId) !== undefined;
     const putOff = this.host.putOff?.(taskId);

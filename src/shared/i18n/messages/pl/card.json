@@ -552,6 +552,8 @@
   "cardPlanCritiqueFailed": "Krytyka: nie uruchomiono, bo aplikacja nie mogła jej rozpocząć.",
   "cardPlanCritiqueNoModel": "Krytyka: nie uruchomiono, bo żaden model nie może jej teraz przyjąć.",
   "cardPlanCritiqueRunning": "Krytyka: trwa, model {model}.",
+  "cardPlanCritiqueStarted": "Krytyka uruchomiona. Ta karta wróci, gdy krytyka będzie gotowa.",
+  "cardPlanCritiqueStartedWords": "Krytyka uruchomiona, z twoimi słowami: {words}. Ta karta wróci, gdy krytyka będzie gotowa.",
   "cardPlanCritiqueStarting": "Krytyka: uruchamianie.",
   "cardPlanCritiqueStopped": "Krytyka: nie uruchomiono, bo zatrzymała się przed złożeniem raportu.",
   "cardQuickAnswer": "Szybka odpowiedź",

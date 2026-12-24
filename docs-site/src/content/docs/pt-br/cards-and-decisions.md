@@ -39,7 +39,7 @@ source:
   "#merge-cards":
     "ca9b40f4c0f82ef9"
   "#critique-a-plan":
-    "b0dd380476e9a04a"
+    "077a735317ee534d"
   "#things-only-you-can-do":
     "ad10259ea803e191"
   "#past-cards":
@@ -326,8 +326,10 @@ Indicar alguém em uma resposta solicita a revisão dessa pessoa, mas não marca
 
 Um cartão de plano pronto para aprovar tem um botão **Criticar** à esquerda do botão principal.
 Aperte para que um revisor independente leia o plano antes de você aprovar: ele lê o cartão, suas palavras e o relatório do planejador, nunca a conversa do planejador, e vê se a direção e a forma do plano estão certas.
-Nada é aprovado nem fechado, e o cartão continua aberto com uma linha de crítica que diz qual modelo está lendo.
-Quando a crítica termina, a linha conta os apontamentos por gravidade, e o planejador revisa o mesmo cartão: muda o plano onde concorda, pergunta a você onde só sua escolha decide e recolhe os apontamentos no cartão.
+Nada é aprovado nem fechado.
+O cartão sai da sua pilha na hora e o próximo aparece; a conversa dele e o feed dizem que a crítica começou, e a linha do planejador diz qual modelo está lendo o plano.
+O cartão volta quando a crítica chega e o planejador já respondeu a ela, ou na hora se a crítica não pôde rodar; mesmo assim você pode abri-lo antes pela linha ou pelo registro da tarefa, pela busca de comandos, por um telefone, numa chamada ou pedindo ao imediato, e aprovar.
+Uma linha de crítica no fim do cartão, logo acima dos botões, diz como está a crítica: conta os apontamentos por gravidade, e o planejador revisa o mesmo cartão: muda o plano onde concorda, pergunta a você onde só sua escolha decide e recolhe os apontamentos no cartão.
 Depois que o plano muda, o botão passa a ser **Criticar de novo**.
 Decidir automaticamente e deslizar nunca apertam esse botão.
 

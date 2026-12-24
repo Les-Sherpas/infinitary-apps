@@ -1323,6 +1323,8 @@
     <string name="cardPlanCritiqueFailed">Krytyka: nie uruchomiono, bo aplikacja nie mogła jej rozpocząć.</string>
     <string name="cardPlanCritiqueNoModel">Krytyka: nie uruchomiono, bo żaden model nie może jej teraz przyjąć.</string>
     <string name="cardPlanCritiqueRunning">Krytyka: trwa, model %1$s.</string>
+    <string name="cardPlanCritiqueStarted">Krytyka uruchomiona. Ta karta wróci, gdy krytyka będzie gotowa.</string>
+    <string name="cardPlanCritiqueStartedWords">Krytyka uruchomiona, z twoimi słowami: %1$s. Ta karta wróci, gdy krytyka będzie gotowa.</string>
     <string name="cardPlanCritiqueStarting">Krytyka: uruchamianie.</string>
     <string name="cardPlanCritiqueStopped">Krytyka: nie uruchomiono, bo zatrzymała się przed złożeniem raportu.</string>
     <string name="cardQuickAnswer">Szybka odpowiedź</string>
@@ -9425,6 +9427,7 @@
     <string name="shellCardNotesFirst">Najpierw wyślij uwagi jako odpowiedź</string>
     <string name="shellCardResize">Zmień rozmiar karty</string>
     <string name="shellCardSearchAside">Odłożone na bok</string>
+    <string name="shellCardSearchAway">Odesłana na czas krytyki</string>
     <string name="shellCardSearchGroup">Karty</string>
     <string name="shellCardSearchHeld">Inny projekt</string>
     <string name="shellCardSearchLabel">Szukaj w otwartych kartach</string>
@@ -9802,6 +9805,8 @@
     <string name="taskPostureChangesRequested">O zmiany prosi: %1$s</string>
     <string name="taskPostureChangesRequestedUnnamed">Zażądano zmian</string>
     <string name="taskPostureCrashHeld">Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury</string>
+    <string name="taskPostureCritique">Krytyka trwa, model %1$s</string>
+    <string name="taskPostureCritiqueStarting">Krytyka: uruchamianie</string>
     <string name="taskPostureMaintainers">Czeka na opiekunów projektu</string>
     <string name="taskPosturePutOffDate">Odroczone do ustalonego czasu</string>
     <string name="taskPosturePutOffEvent">Odroczone do zdarzenia ze źródła %1$s</string>

@@ -960,6 +960,8 @@
 "cardPlanCritiqueFailed" = "评审：未进行，因为应用无法启动它。";
 "cardPlanCritiqueNoModel" = "评审：未进行，因为现在没有模型能接手。";
 "cardPlanCritiqueRunning" = "评审：正在 %1$@ 上进行。";
+"cardPlanCritiqueStarted" = "评审已开始。评审结果出来后，这张卡片会回来。";
+"cardPlanCritiqueStartedWords" = "评审已开始，附上你的话：%1$@。评审结果出来后，这张卡片会回来。";
 "cardPlanCritiqueStarting" = "评审：正在开始。";
 "cardPlanCritiqueStopped" = "评审：未进行，因为它在报告前停止了。";
 "cardQuickAnswer" = "快速回答";
@@ -7772,6 +7774,7 @@
 "shellCardNotesFirst" = "请先把批注作为回复发送";
 "shellCardResize" = "调整卡片大小";
 "shellCardSearchAside" = "已搁置";
+"shellCardSearchAway" = "评审中，暂时移开";
 "shellCardSearchGroup" = "卡片";
 "shellCardSearchHeld" = "其他项目";
 "shellCardSearchLabel" = "搜索打开的卡片";
@@ -8035,6 +8038,8 @@
 "taskPostureChangesRequested" = "%1$@ 要求修改";
 "taskPostureChangesRequestedUnnamed" = "已要求修改";
 "taskPostureCrashHeld" = "应用在它的回合中意外停止了两次";
+"taskPostureCritique" = "评审正在 %1$@ 上进行";
+"taskPostureCritiqueStarting" = "评审正在开始";
 "taskPostureMaintainers" = "正在等待维护者";
 "taskPosturePutOffDate" = "已推迟到设定的时间";
 "taskPosturePutOffEvent" = "已推迟到 %1$@ 传来事件";

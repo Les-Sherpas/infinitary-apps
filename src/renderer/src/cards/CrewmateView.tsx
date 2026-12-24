@@ -16,6 +16,7 @@ import { taskFactsOf } from "@shared/taskFacts";
 import type { TaskDetail } from "@shared/tasks";
 import type React from "react";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { bringForwardHeld } from "../app/bringForwardHeld";
 import { ComposerNoticeView } from "../app/ComposerNotice";
 import { picturesRefusal, takesAnyFiles, takesPictureSets } from "../app/composer";
 import { useDictationField } from "../app/dictationField";
@@ -674,10 +675,16 @@ export function CrewmateView({
       })
       .catch(() => setStopping(false));
   }, [taskId]);
-  const showCard = useCallback((cardId: string, open: boolean) => {
-    if (open) useShellStore.getState().focusCard(cardId);
-    else void window.infinitary.cards.showPast(cardId).catch(() => {});
-  }, []);
+  const awayCardId = detail?.awayCardId;
+  const showCard = useCallback(
+    (cardId: string, open: boolean) => {
+      // A plan card away for its critique is open but off the stack: it comes forward now.
+      if (open && cardId === awayCardId) void bringForwardHeld(cardId);
+      else if (open) useShellStore.getState().focusCard(cardId);
+      else void window.infinitary.cards.showPast(cardId).catch(() => {});
+    },
+    [awayCardId],
+  );
   const openChange = useCallback((url: string) => {
     if (isSafeCardHref(url)) void window.infinitary.app.openExternal(url).catch(() => {});
   }, []);

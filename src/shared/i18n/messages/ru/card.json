@@ -552,6 +552,8 @@
   "cardPlanCritiqueFailed": "Критика: не выполнена, потому что приложение не смогло её запустить.",
   "cardPlanCritiqueNoModel": "Критика: не выполнена, потому что сейчас ни одна модель не может её взять.",
   "cardPlanCritiqueRunning": "Критика: идёт на {model}.",
+  "cardPlanCritiqueStarted": "Критика запущена. Эта карточка вернётся, когда критика будет готова.",
+  "cardPlanCritiqueStartedWords": "Критика запущена, с вашими словами: {words}. Эта карточка вернётся, когда критика будет готова.",
   "cardPlanCritiqueStarting": "Критика: запускается.",
   "cardPlanCritiqueStopped": "Критика: не выполнена, потому что остановилась до отчёта.",
   "cardQuickAnswer": "Быстрый ответ",

@@ -1019,6 +1019,8 @@ cardPlanCritiqueEarlier	model
 cardPlanCritiqueFailed		
 cardPlanCritiqueNoModel		
 cardPlanCritiqueRunning	model	
+cardPlanCritiqueStarted		
+cardPlanCritiqueStartedWords	words	
 cardPlanCritiqueStarting		
 cardPlanCritiqueStopped		
 cardQuickAnswer		
@@ -8046,6 +8048,7 @@ shellCardMateAnswering
 shellCardNotesFirst		
 shellCardResize		
 shellCardSearchAside		
+shellCardSearchAway		
 shellCardSearchGroup		
 shellCardSearchHeld		
 shellCardSearchLabel		
@@ -8328,6 +8331,8 @@ taskPinUnpin
 taskPostureChangesRequested	who	
 taskPostureChangesRequestedUnnamed		
 taskPostureCrashHeld		
+taskPostureCritique	model	
+taskPostureCritiqueStarting		
 taskPostureMaintainers		
 taskPosturePutOffDate		
 taskPosturePutOffEvent	source	

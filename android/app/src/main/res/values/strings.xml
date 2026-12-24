@@ -1203,6 +1203,8 @@
     <string name="cardPlanCritiqueFailed">Critique: not run, because the app could not start it.</string>
     <string name="cardPlanCritiqueNoModel">Critique: not run, because no model can take it now.</string>
     <string name="cardPlanCritiqueRunning">Critique: running on %1$s.</string>
+    <string name="cardPlanCritiqueStarted">Critique started. This card comes back when the critique is in.</string>
+    <string name="cardPlanCritiqueStartedWords">Critique started, with your words: %1$s. This card comes back when the critique is in.</string>
     <string name="cardPlanCritiqueStarting">Critique: starting.</string>
     <string name="cardPlanCritiqueStopped">Critique: not run, because it stopped before it reported.</string>
     <string name="cardQuickAnswer">Quick answer</string>
@@ -8875,6 +8877,7 @@
     <string name="shellCardNotesFirst">Send the notes as a reply first</string>
     <string name="shellCardResize">Resize card</string>
     <string name="shellCardSearchAside">Put aside</string>
+    <string name="shellCardSearchAway">Away for its critique</string>
     <string name="shellCardSearchGroup">Cards</string>
     <string name="shellCardSearchHeld">Other project</string>
     <string name="shellCardSearchLabel">Search open cards</string>
@@ -9214,6 +9217,8 @@
     <string name="taskPostureChangesRequested">Changes requested by %1$s</string>
     <string name="taskPostureChangesRequestedUnnamed">Changes requested</string>
     <string name="taskPostureCrashHeld">The app stopped unexpectedly twice during its turn</string>
+    <string name="taskPostureCritique">Critique running on %1$s</string>
+    <string name="taskPostureCritiqueStarting">Critique starting</string>
     <string name="taskPostureMaintainers">Waiting for the maintainers</string>
     <string name="taskPosturePutOffDate">Put off until a set time</string>
     <string name="taskPosturePutOffEvent">Put off until an event from %1$s</string>

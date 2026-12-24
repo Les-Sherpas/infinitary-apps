@@ -240,6 +240,8 @@
   "taskPostureChangesRequested": "طلب {who} تغييرات",
   "taskPostureChangesRequestedUnnamed": "طُلبت تغييرات",
   "taskPostureCrashHeld": "توقّف التطبيق فجأة مرتين أثناء دورها",
+  "taskPostureCritique": "الانتقاد يجري على {model}",
+  "taskPostureCritiqueStarting": "الانتقاد يبدأ",
   "taskPostureMaintainers": "بانتظار المشرفين على المشروع",
   "taskPosturePutOffDate": "مؤجَّلة حتى وقت محدد",
   "taskPosturePutOffEvent": "مؤجَّلة حتى حدث من {source}",

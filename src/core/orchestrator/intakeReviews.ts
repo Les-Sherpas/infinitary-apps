@@ -480,6 +480,8 @@ export class IntakeReviews {
       reviewId: taskId,
       ...(model ? { model } : {}),
       ...(input.words ? { words: input.words } : {}),
+      // The press's send-away mark keeps the card off the stack until the critique is in.
+      ...(kept?.awayAt !== undefined ? { awayAt: kept.awayAt } : {}),
       at: kept?.at ?? this.host.now(),
     });
     if (pick)

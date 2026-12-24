@@ -523,6 +523,8 @@
   "cardPlanCritiqueFailed": "Critique : pas faite, car l’app n’a pas pu la démarrer.",
   "cardPlanCritiqueNoModel": "Critique : pas faite, car aucun modèle ne peut la prendre maintenant.",
   "cardPlanCritiqueRunning": "Critique : en cours sur {model}.",
+  "cardPlanCritiqueStarted": "Critique lancée. Cette carte revient quand la critique est là.",
+  "cardPlanCritiqueStartedWords": "Critique lancée, avec vos mots : {words}. Cette carte revient quand la critique est là.",
   "cardPlanCritiqueStarting": "Critique : en démarrage.",
   "cardPlanCritiqueStopped": "Critique : pas faite, car elle s’est arrêtée avant son rapport.",
   "cardQuickAnswer": "Réponse rapide",

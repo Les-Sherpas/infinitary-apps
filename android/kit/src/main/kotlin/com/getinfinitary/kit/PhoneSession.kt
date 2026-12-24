@@ -1520,21 +1520,11 @@ class PhoneSession(
     }
 
     /**
-     * A card press that answers nothing, a plan's Critique (#426): it goes with no intent, so the card neither leaves the
-     * stage nor waits as chosen, and the computer redraws it in place. A refusal says why at `place`; a lost reply stays
-     * the computer's to report, as `change`'s does.
+     * Brings a card held off the stack forward (`PhoneCard.comesForward`): the computer puts it on the stack on every
+     * screen and turns Home to it (`open_card_shown`), as a window's bring forward does.
      */
-    suspend fun pressInPlace(channel: PhoneCardRequest, args: List<JsonElement>, place: String, taps: Boolean = false): JsonElement {
-        try {
-            val value = invoke(channel.raw, changes = true, args)
-            if (taps) _taps.tryEmit(Unit)
-            return value
-        } catch (error: Throwable) {
-            if (error !is PhoneError.Unconfirmed && error !is kotlinx.coroutines.CancellationException) {
-                say(error.message ?: PhoneMessages.`phoneSessionRequestRefused`(`computer` = _mac.value.name), place)
-            }
-            throw error
-        }
+    suspend fun bringForward(card: String) {
+        change(PhoneCardRequest.`show`, listOf(JsonPrimitive(card)))
     }
 
     /** Words the phone itself says in the change notice, such as an answer the card needs before its default choice. */

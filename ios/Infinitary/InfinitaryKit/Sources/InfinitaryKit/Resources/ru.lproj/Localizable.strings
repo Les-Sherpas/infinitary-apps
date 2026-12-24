@@ -960,6 +960,8 @@
 "cardPlanCritiqueFailed" = "Критика: не выполнена, потому что приложение не смогло её запустить.";
 "cardPlanCritiqueNoModel" = "Критика: не выполнена, потому что сейчас ни одна модель не может её взять.";
 "cardPlanCritiqueRunning" = "Критика: идёт на %1$@.";
+"cardPlanCritiqueStarted" = "Критика запущена. Эта карточка вернётся, когда критика будет готова.";
+"cardPlanCritiqueStartedWords" = "Критика запущена, с вашими словами: %1$@. Эта карточка вернётся, когда критика будет готова.";
 "cardPlanCritiqueStarting" = "Критика: запускается.";
 "cardPlanCritiqueStopped" = "Критика: не выполнена, потому что остановилась до отчёта.";
 "cardQuickAnswer" = "Быстрый ответ";
@@ -7772,6 +7774,7 @@
 "shellCardNotesFirst" = "Сначала отправьте пометки ответом";
 "shellCardResize" = "Изменить размер карточки";
 "shellCardSearchAside" = "В стороне";
+"shellCardSearchAway" = "Убрана на время критики";
 "shellCardSearchGroup" = "Карточки";
 "shellCardSearchHeld" = "Другой проект";
 "shellCardSearchLabel" = "Поиск открытых карточек";
@@ -8035,6 +8038,8 @@
 "taskPostureChangesRequested" = "Изменения запросил %1$@";
 "taskPostureChangesRequestedUnnamed" = "Запрошены изменения";
 "taskPostureCrashHeld" = "Приложение дважды неожиданно остановилось во время её хода";
+"taskPostureCritique" = "Критика идёт на %1$@";
+"taskPostureCritiqueStarting" = "Критика запускается";
 "taskPostureMaintainers" = "Ждёт сопровождающих";
 "taskPosturePutOffDate" = "Отложено до заданного времени";
 "taskPosturePutOffEvent" = "Отложено до события из %1$@";

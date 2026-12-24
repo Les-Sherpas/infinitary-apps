@@ -136,6 +136,8 @@ data class PhoneTask(
     val moves: Map<String, PhoneMove>? = null,
     val outcomeSummary: String? = null,
     val waitingCardId: String? = null,
+    /** Its plan card away for its critique (the Mac's `awayCardId`): off the stack, though opening the task brings it forward now. */
+    val awayCardId: String? = null,
     val answerNoteId: String? = null,
     val answerSince: Double? = null,
     val assignee: String? = null,
@@ -278,9 +280,12 @@ data class PhoneTask(
          * it waits on, absent when the host names no one.
          */
         val review: Review?,
+        /** A plan's critique runs while its card waits off the stack for it (the Mac's `critique`), with its model once known. */
+        val critique: Critique? = null,
     ) {
         data class Hold(val `class`: String?)
         data class Review(val state: String, val who: String?)
+        data class Critique(val model: String?)
 
         companion object {
             fun read(value: JsonElement): WorkPosture {
@@ -289,6 +294,7 @@ data class PhoneTask(
                     f.string("state"), f.string("reason"), f.stringOr("batch"), f.stringOr("atProvider"), f.boolOr("crashHeld"),
                     f.objOr("hold") { Hold(PhoneFields.of(it).stringOr("class")) }, f.boolOr("maintainers"), f.stringOr("putOff"),
                     f.stringOr("outside"), f.objOr("review") { val r = PhoneFields.of(it); Review(r.string("state"), r.stringOr("who")) },
+                    f.objOr("critique") { Critique(PhoneFields.of(it).stringOr("model")) },
                 )
             }
         }
@@ -595,6 +601,7 @@ data class PhoneTask(
                 moves = f.mapOr("moves", PhoneMove::read),
                 outcomeSummary = f.stringOr("outcomeSummary"),
                 waitingCardId = f.stringOr("waitingCardId"),
+                awayCardId = f.stringOr("awayCardId"),
                 answerNoteId = f.stringOr("answerNoteId"),
                 answerSince = f.doubleOr("answerSince"),
                 assignee = f.stringOr("assignee"),
@@ -674,7 +681,7 @@ data class PhoneTask(
 sealed interface PhoneRowOpening {
     /** This card, on Home. */
     data class card(val id: String) : PhoneRowOpening
-    /** The card of a required step put off, which the Mac's `show-card` move puts up again. */
+    /** The card of a required step put off, or a plan card away for its critique, which the Mac's `show-card` move puts up again. */
     data object showCard : PhoneRowOpening
     data object record : PhoneRowOpening
 }
@@ -907,6 +914,8 @@ data class PhoneBoard(
             if (waiting == null && task.status == "open" && canChange && (step == "ready" || step == "deferred")) {
                 return PhoneRowOpening.showCard
             }
+            // A plan card away for its critique comes forward through the same move, as the Mac's row brings it.
+            if (waiting == null && canChange && task.awayCardId != null) return PhoneRowOpening.showCard
             fun created(card: PhoneCard): Double = card.value["createdAt"].numeric ?: 0.0
             var newest: PhoneCard? = null
             for (card in stack) {
