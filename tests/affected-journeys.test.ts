@@ -1423,6 +1423,26 @@ describe("complete journey selection", () => {
     );
   });
 
+  // The Batches panel's journeys were one file, which an edit to the batch record requested
+  // whole; its split into three keeps every one of them requested.
+  it("requests every Batches panel journey file when the batch record's shape changes", () => {
+    const chosen = requested(
+      select({
+        changed: ["src/shared/batches.ts"],
+        sourceDiff: "",
+        specs: actualSpecs,
+        read: readRepository,
+      }),
+    );
+    expect([...chosen.keys()]).toEqual(
+      expect.arrayContaining([
+        "tests/e2e/batch-panel.spec.ts",
+        "tests/e2e/batch-panel-left-out.spec.ts",
+        "tests/e2e/batch-panel-controls.spec.ts",
+      ]),
+    );
+  });
+
   it("does not request the journeys one import further from a module more journeys than the cap reach", () => {
     const module = "src/shared/cards.ts";
     const further = (why: string) =>

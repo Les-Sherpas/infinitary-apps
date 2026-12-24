@@ -31,7 +31,7 @@ vi.mock("../../resources/runbooks/batches/panel/panel.css", () => ({ default: ""
  *
  * Layer: the panel component itself in a page, with the app's reads and the
  * control's answer as stand-ins the test orders; the journey
- * `tests/e2e/batch-panel.spec.ts` drives the same keys through the real app.
+ * `tests/e2e/batch-panel-controls.spec.ts` drives the same keys through the real app.
  */
 
 const REPO = "repo-1";

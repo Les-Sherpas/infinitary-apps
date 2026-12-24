@@ -2031,7 +2031,7 @@ The fallback table beside the existing selector unions these files into its resu
 | `src/core/devices/` | `devices.spec.ts`, `devices-links.spec.ts`, `devices-command.spec.ts`, `devices-address.spec.ts`, `devices-ssh.spec.ts` |
 | `src/core/routing/placementEngine.ts`, `src/main/host/resourceMemory.ts`, or `automaticPlacement.ts`, `placementFacts.ts`, `resourceSampler.ts`, `computerResources.ts` or `computerResourceFeed.ts` in `src/core/placed/` | `automatic-placement.spec.ts` |
 
-Rows marked `request` also run on a task branch's request; these name journeys that broke in the swept batch through a flow no import, hook or word rule reaches:
+Rows marked `request` also run on a task branch's request; these name journeys that broke in the swept batch through a flow no import, hook or word rule reaches, or that would lose their request when their file was split:
 
 | Changed path | Requested files under `tests/e2e/` |
 | --- | --- |
@@ -2046,6 +2046,7 @@ Rows marked `request` also run on a task branch's request; these name journeys t
 | `src/core/orchestrator/promptContext.ts`, whose prompt the stand-in reads | `dependency-wait.spec.ts` |
 | `src/core/tasks/taskDetail.ts`, which the journey reads through the running app | `card-action-feedback.spec.ts` |
 | `src/renderer/src/app/language.ts`, `src/shared/i18n/start.ts` or `src/shared/i18n/load.ts` | `knowledge-directions.spec.ts` |
+| `src/shared/batches.ts`, whose record the journey hands the registry without naming its type | `batch-panel-controls.spec.ts` |
 
 Directory paths match descendants, a path ending in `*` matches every file whose path starts with what comes before it, and other file paths match exactly.
 Each matched row reports its changed paths in the summary, including when existing rules already selected its files.
