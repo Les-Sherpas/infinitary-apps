@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { HERE } from "@shared/deviceNames";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { describe, expect, it, vi } from "vitest";
+import { deferred } from "../../../tests/helpers/deferred";
 import {
   adoptHere,
   commit,
@@ -98,7 +99,7 @@ async function runningThere() {
 
   /** Asks the move back; `held` settles once its check has answered or waits behind the arrival. */
   const ask = () => {
-    const reached = Promise.withResolvers<void>();
+    const reached = deferred<void>();
     let reads = 0;
     // Counted from inside the disk reading: a check that waits for nothing makes its
     // first git read of the branch in the same tick.
@@ -169,8 +170,8 @@ describe("a move back asked while the task's branch arrives", () => {
         const heldAt: string[] = [];
         for (let step = 1; ; step++) {
           const tip = await prepare(work, step);
-          const reached = Promise.withResolvers<"held">();
-          const release = Promise.withResolvers<void>();
+          const reached = deferred<"held">();
+          const release = deferred<void>();
           let count = 0;
           steps.before = (dir, args) => {
             if (side.getStore() !== "arrival" || dir !== repoDir || ++count !== step) return;
@@ -225,8 +226,8 @@ describe("a move back asked while the task's branch arrives", () => {
     const { home, repoDir, branch, there, turn, ask } = await runningThere();
     writeFileSync(join(there, "footer.html"), "<footer>blue</footer>\n");
     const tip = await commit(there, "feat: a blue footer");
-    const written = Promise.withResolvers<void>();
-    const release = Promise.withResolvers<void>();
+    const written = deferred<void>();
+    const release = deferred<void>();
     const mark = `config branch.${branch}.infinitaryTask ${TASK}`;
     steps.before = (dir, args) => {
       if (dir !== repoDir || args.join(" ") !== mark) return;
