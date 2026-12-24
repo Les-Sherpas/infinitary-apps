@@ -149,7 +149,15 @@ function closing(text: string, open: number, pair: "[]" | "()"): number {
   return -1;
 }
 
-/** Where a line may break inside a sentence: the start of each clause, never inside code, a tag or a link. */
+/** Past the code span that opens at `at`, or past its backticks when no run of the same length closes it. */
+function pastCodeSpan(text: string, at: number): number {
+  let end = at;
+  while (text[end] === "`") end++;
+  for (const run of text.slice(end).matchAll(/`+/g)) if (run[0].length === end - at) return end + run.index + run[0].length;
+  return end;
+}
+
+/** Where a line may break inside a paragraph: the start of each clause, never inside code, a tag or a link. */
 function clauseStarts(text: string): number[] {
   const starts: number[] = [];
   let index = 0;
@@ -158,10 +166,7 @@ function clauseStarts(text: string): number[] {
     if (char === "\\") {
       index += 2;
     } else if (char === "`") {
-      let ticks = 1;
-      while (text[index + ticks] === "`") ticks++;
-      const close = text.indexOf("`".repeat(ticks), index + ticks);
-      index = close < 0 ? index + ticks : close + ticks;
+      index = pastCodeSpan(text, index);
     } else if (char === "<" && /[A-Za-z/!?]/.test(text[index + 1] ?? "")) {
       const close = text.indexOf(">", index);
       index = close < 0 ? index + 1 : close + 1;
@@ -215,6 +220,8 @@ function reflowRun(run: Run, { changed, keepBreaks = true }: ReflowOptions): str
     offset += part.length + 1;
   }
   const kept = keepBreaks ? offsets.filter((_, line) => line > 0 && CLAUSE_END.test(parts[line - 1] ?? "")) : [];
+  // Read over the whole paragraph, so code or a link is known wherever a sentence was cut.
+  const clauses = changed ? clauseStarts(text) : [];
   const out: string[] = [];
   let from = 0;
   for (const sentence of sentencesOf(text)) {
@@ -232,7 +239,8 @@ function reflowRun(run: Run, { changed, keepBreaks = true }: ReflowOptions): str
         offsets.some(
           (written, line) => changed.has(run.at + line) && written < at && written + (parts[line]?.length ?? 0) > begins,
         );
-      for (const piece of asked ? cutAt(clause, clauseStarts(clause)) : [clause])
+      const breaks = asked ? clauses.filter((each) => each > begins && each < at).map((each) => each - begins) : [];
+      for (const piece of cutAt(clause, breaks))
         out.push(`${out.length === 0 ? run.prefix : run.indent}${piece}`);
     }
   }

@@ -120,6 +120,8 @@ describe("a changed line over 200 characters", () => {
       `\`\`\`\n${clause}\n\`\`\``,
       `> ${clause}`,
       `\`${clause}\``,
+      // One backtick closes only at one backtick, so a longer run inside is code too.
+      `\`a \`\`\` b ${clause}\``,
       `[${clause}](https://example.org/a)`,
       `<a title="${clause}">here</a>`,
     ];
