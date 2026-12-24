@@ -174,25 +174,29 @@ test("beside a long model name a pull request's number stays whole while the mod
 });
 
 test("in every language, at every level, #612 and its checks' time read whole inside the row", async () => {
-  /** The desktop's longest checks words, which it translates, and its longest time. */
+  // Read before the first footer mounts: the footers share a minute clock that
+  // starts then, and it reads a start taken any later as a minute short.
+  const now = Date.now();
+  /** The desktop's longest checks words, which it translates. */
   const queued = {
     ...PULL,
     headSha: HEAD,
     ciStartedAt: undefined,
     checks: {
       headSha: HEAD,
-      items: [{ name: "unit", state: "pending", queued: true, queuedAt: Date.now() - 40 * 60_000 }],
+      items: [{ name: "unit", state: "pending", queued: true, queuedAt: now - 40 * 60_000 }],
       complete: true,
       absenceDeclared: false,
     },
   };
+  const running = { ...PULL, ciStartedAt: now - (3 * 60 + 2) * 60_000 };
   const faults: string[] = [];
   for (const language of CATALOG_LANGUAGES.filter((tag) => !isPseudoLanguage(tag))) {
     speak(language);
     for (const level of SLOTS)
       for (const [delivery, time] of [
         [queued, "for 40m"],
-        [PULL, "for 3h 02m"],
+        [running, "for 3h 02m"],
       ] as const) {
         const row = await footerOf(taskWith(LONG, delivery, level));
         const fault = (words: string) => faults.push(`${language}, ${level}, ${time}: ${words}`);
