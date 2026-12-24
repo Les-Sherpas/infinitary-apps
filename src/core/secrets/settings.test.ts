@@ -217,8 +217,10 @@ describe("trusted Secrets settings", () => {
     expect(open?.confirm.label).toBe(SECRET_QUESTION_WORDS.forget);
     await settings.action({ kind: "restore-recovery" });
     expect((await fromAir(() => settings.view())).question).toBeNull();
-    await fromAir(() => f.answer(SECRET_QUESTION_WORDS.forget, open, settings));
-    expect((await settings.view()).entries.map((entry) => entry.ref)).toEqual([INPUT.ref]);
+    const late = await fromAir(() => f.answer(SECRET_QUESTION_WORDS.forget, open, settings));
+    // A pass left live would run on the replaced home and say the secret was not forgotten.
+    expect(late.message).toBeNull();
+    expect(late.entries.map((entry) => entry.ref)).toEqual([INPUT.ref]);
   });
 
   // docs/secrets.md, "Asking to keep a secret": a waiting ask comes back with
@@ -791,6 +793,19 @@ describe("trusted Secrets settings", () => {
     expect(f.confirms()).toBe(1);
     expect(f.sent).toEqual([`Bearer ${TOKEN}`]);
     expect((await f.settings.view()).uses[0]?.state).toBe("completed");
+  });
+
+  // docs/secrets.md, "Saved decisions": only a use card an earlier run left on
+  // the stack comes down as Secrets starts, since its passes ended with that run.
+  it("taking down an earlier run's use cards leaves one this run raised, whose buttons still work", async () => {
+    const f = fixture();
+    await f.settings.put(INPUT);
+    const receipt = await f.request("raised-by-this-run");
+    const earlier = "card-secrets-use-raised-by-an-earlier-run";
+    f.settings.endEarlierCards([`card-secrets-use-${receipt.request}`, earlier]);
+    expect(f.withdrawn).toEqual([earlier]);
+    await f.click(SECRETS_WORDS.once);
+    expect(f.sent).toEqual([`Bearer ${TOKEN}`]);
   });
 
   // docs/secrets.md, "Trusted controller": Review request brings forward the

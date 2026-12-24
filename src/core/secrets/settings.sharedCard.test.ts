@@ -127,6 +127,29 @@ describe("crew secret uses that wait together share one card", () => {
       expect(f.confirms()).toBe(1);
     });
 
+  // docs/secrets.md, "Uses that wait together": every task a card lists waits
+  // on the captain while the card is up, and an answer releases them.
+  it("an answered card lists no task any more, even while one of its programs still runs", async () => {
+    const f = fixture();
+    await f.put("release-key");
+    const w = await scriptFolder();
+    const release = join(w.cwd, "release");
+    const hold = join(w.cwd, "hold.sh");
+    await writeFile(hold, `while [ ! -f "${release}" ]; do sleep 0.05; done\n. "${w.script}"\n`);
+    // A failed expectation still lets the held program end.
+    onTestFinished(() => writeFile(release, ""));
+    const a = await ask(f, w, "task-a", "a", ["/bin/sh", hold, "--a"]);
+    const b = await ask(f, w, "task-b", "b", ["/bin/bash", w.script, "--b"]);
+    const card = f.up()[0];
+    expect(f.settings.tasksOnCard(card?.id ?? "")).toEqual(["task-a", "task-b"]);
+    await f.click(SECRETS_WORDS.once, card, boxes([a.request, b.request]));
+    expect(await f.state(a.request)).toBe("executing");
+    expect(f.up()).toEqual([]);
+    expect(f.settings.tasksOnCard(card?.id ?? "")).toEqual([]);
+    await writeFile(release, "");
+    await f.ended(a.request);
+  });
+
   // The goal's "each use keeps every fact it binds": a row whose secret was
   // replaced after the card was drawn fails its recheck before the one
   // confirmation, which then asks for the unchanged rows only.

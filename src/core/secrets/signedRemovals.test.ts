@@ -195,7 +195,7 @@ it("hands off a new removal when the Mac's previous question expired unread", as
 
 // docs/secrets.md, "Signed removals": the home holds a removal's question for 300
 // seconds, and a handed-off one was started in the first mate's own window.
-it("drops a handed-off removal past its deadline and says so in both windows", async () => {
+it("shows a handed-off removal only to a window that signs removals, and past its deadline drops it and says so in both windows", async () => {
   const { backend, device, rule, now, setTime, disableLocalConfirmation } = await setup();
   const settings = new SecretsSettings({
     open: async () => backend,
@@ -213,6 +213,8 @@ it("drops a handed-off removal past its deadline and says so in both windows", a
   await settings.action({ kind: "answer", pass: home.confirm.pass });
   const delivered = (await fromMac(() => settings.view())).question;
   if (!delivered?.removal) throw new Error("Expected the handed-off question on the Mac");
+  const older = await asAView(() => settings.view(), { view: device.paired });
+  expect(older.question).toBeNull();
 
   setTime(delivered.removal.expires - 1);
   expect((await fromMac(() => settings.view())).question).toEqual(delivered);
