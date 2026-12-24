@@ -42,7 +42,13 @@ describe("local direct unit reach", () => {
     // INF-9437: unit-repeats.test imports unit-reach (under TWO_HOP_IMPORTER_CAP test importers), which imports
     // read-ledger; the test must not import read-ledger itself, or this passes with two-hop reach broken.
     expect(
-      directUnitReach(["scripts/read-ledger.ts"], ["tests/unit-repeats.test.ts"], root, "", noReads),
+      directUnitReach(
+        ["scripts/read-ledger.ts"],
+        ["tests/unit-repeats.test.ts"],
+        root,
+        "",
+        noReads,
+      ),
     ).toEqual(["tests/unit-repeats.test.ts"]);
     // A middle module with more than TWO_HOP_IMPORTER_CAP test importers (src/core/storage/db.ts)
     // does not select arbitrary two-hop importers that have no explicit contract row.
