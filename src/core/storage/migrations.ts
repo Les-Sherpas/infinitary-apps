@@ -27,6 +27,7 @@ import {
   migrateInboxOrigin,
 } from "./inboxMigrations";
 import { addJobEnds, addJobStoppedByQuit } from "./jobEndsMigration";
+import { keyboardPresets } from "./keyboardPresetsMigration";
 import { migrateAlwaysRoute } from "./migrateAlwaysRoute";
 import { migrateChanges, migrateStandaloneReceipts } from "./migrateChanges";
 import { migrateGpt6Slots, migrateModelSlots } from "./migrateModelSlots";
@@ -87,21 +88,6 @@ import { migratePublishedViews } from "./views";
  */
 
 /**
- * Keyboard presets (docs/keyboard.md, "Presets"): a profile that ran a
- * version from before them keeps today's keys, Legacy. One with changed keys
- * already has its `keyboard` row, which reads as Legacy with its changes;
- * one without gets Legacy's row with nothing changed, in the form those
- * versions saved, so going back to one reads it too. A new profile gets no
- * row and starts on Vim. Deleting the row undoes it.
- */
-export const keyboardPresets = (db: AppDatabase, fresh: boolean): void => {
-  if (fresh) return;
-  db.prepare(
-    "INSERT INTO settings (key, value) VALUES ('keyboard', ?) ON CONFLICT(key) DO NOTHING",
-  ).run(JSON.stringify({ version: 1, keys: {} }));
-};
-
-/**
  * INF-6115 piece 2 (docs/task-capture.md "How a message ends"): every
  * captain message is its own thread, and `continues` is never written or
  * read again. Each followed message open at this update is listed once,
@@ -130,7 +116,7 @@ export const ASK_THREAD_CARRIES = `
  */
 export const guardStableWriteAsks = (_db: AppDatabase): void => {};
 
-export { addHousekeepingIndexes, addPluginKind };
+export { addHousekeepingIndexes, addPluginKind, keyboardPresets };
 
 // Change receipts gain approval and origin from the old attribution. A merged
 // task without its own change row gains delivery.standaloneReceipt, creating
