@@ -5,7 +5,7 @@ source:
   "#what-the-window-shows":
     "a42188c82c0713ad"
   "#on-a-computer-your-organization-manages":
-    "09851e4ae9995676"
+    "4db40f59d4f931af"
   "#connect-a-subscription":
     "4bd296e5db7148ca"
   "#set-it-up-on-another-computer":
@@ -75,7 +75,7 @@ description: 第一次打開 Infinitary 時會看到什麼、如何選擇大副�
 <img class="picture-light" src="/pictures/first-launch-remote-off-light.webp" alt="受管理電腦上的第一次啟動：大副、歡迎的字句和它應該住在哪裡的問題，下面只有這台電腦一個選項，再下面是「由你的組織設定 · 來自其他裝置的連線: 已關閉」這一行。" width="924" height="497" />
 
 如果你的組織只允許部分類型的連線，第一次啟動時會提供這些類型允許的選項。
-**這台電腦** 一律提供。
+**這台電腦** 一律會提供。
 只有在你的組織允許其他電腦的視窗時，才會提供 **另一台電腦** 和 **一台已在執行的電腦**。
 只有在組織允許其他電腦上的工作時，才會顯示說明之後可以搬走大副的那一行。
 缺少某個選項或那一行時，你的組織的那一行會列出它允許的類型。

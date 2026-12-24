@@ -52,8 +52,8 @@ Under it, in place of the line about moving your first mate later, your organiza
 If your organization allows only some kinds of connection, the first launch offers the choices those kinds allow.
 **This computer** is always offered.
 **Another computer** and **One already running** are offered only when your organization allows other computers' windows.
-The line about moving your first mate later shows only when it allows work on other computers.
-When a choice or that line is left out, your organization's line names the kinds it allows.
+The line about moving your first mate later shows only when your organization allows work on other computers.
+When a choice or that line is left out, your organization's line names the allowed kinds.
 
 ## Connect a subscription
 

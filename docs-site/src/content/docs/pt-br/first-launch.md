@@ -5,7 +5,7 @@ source:
   "#what-the-window-shows":
     "a42188c82c0713ad"
   "#on-a-computer-your-organization-manages":
-    "09851e4ae9995676"
+    "4db40f59d4f931af"
   "#connect-a-subscription":
     "4bd296e5db7148ca"
   "#set-it-up-on-another-computer":
@@ -77,8 +77,8 @@ Abaixo dela, no lugar da linha sobre mudar seu imediato depois, a linha da sua o
 Se sua organização permite só alguns tipos de conexão, a primeira abertura oferece as escolhas que esses tipos permitem.
 **Este computador** é sempre oferecido.
 **Outro computador** e **Um que já está rodando** só são oferecidos quando sua organização permite janelas de outros computadores.
-A linha sobre mudar seu imediato depois só aparece quando ela permite trabalho em outros computadores.
-Quando falta uma escolha ou essa linha, a linha da sua organização mostra os tipos que ela permite.
+A linha sobre mudar seu imediato depois só aparece quando sua organização permite trabalho em outros computadores.
+Quando falta uma escolha ou essa linha, a linha da sua organização mostra os tipos permitidos.
 
 ## Conectar uma assinatura {#connect-a-subscription}
 

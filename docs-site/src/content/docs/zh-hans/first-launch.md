@@ -5,7 +5,7 @@ source:
   "#what-the-window-shows":
     "a42188c82c0713ad"
   "#on-a-computer-your-organization-manages":
-    "09851e4ae9995676"
+    "4db40f59d4f931af"
   "#connect-a-subscription":
     "4bd296e5db7148ca"
   "#set-it-up-on-another-computer":
@@ -75,7 +75,7 @@ description: 你第一次打开 Infinitary 时会看到什么，如何选择大�
 <img class="picture-light" src="/pictures/first-launch-remote-off-light.webp" alt="受管理电脑上的首次启动：大副、欢迎语和它应该住在哪里的问题，下面只有“这台电脑”一个选项，再下面是“由你的组织设置 · 来自其他设备的连接: 已关闭”这一行。" width="924" height="497" />
 
 如果你的组织只允许部分类型的连接，首次启动时会提供这些类型允许的选项。
-“**这台电脑**”始终提供。
+“**这台电脑**”始终会提供。
 只有在你的组织允许其他电脑的窗口时，才会提供“**另一台电脑**”和“**一台已在运行的电脑**”。
 只有在组织允许其他电脑上的工作时，才会显示说明以后可以搬走大副的那一行。
 缺少某个选项或那一行时，你的组织的那一行会列出它允许的类型。

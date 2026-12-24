@@ -5,7 +5,7 @@ source:
   "#what-the-window-shows":
     "a42188c82c0713ad"
   "#on-a-computer-your-organization-manages":
-    "09851e4ae9995676"
+    "4db40f59d4f931af"
   "#connect-a-subscription":
     "4bd296e5db7148ca"
   "#set-it-up-on-another-computer":
