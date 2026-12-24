@@ -14,7 +14,7 @@ inputs:
     description: The check's system, which picks the packages the image holds (ubuntu, fedora, opensuse, arch or appimage)
     required: true
   packages:
-    description: Folder of the packages, with the Arch recipe, that a fill downloads the dependencies of; empty means this only reads the cache and fails on a miss
+    description: Folder of the packages, with the Arch recipe, that a fill downloads the dependencies of, built from the packaging files checked out here, which the entry's key names; empty means this only reads the cache and fails on a miss
     default: ""
   tooling:
     description: Checkout whose scripts/ and .github/actions/ hold the fill's own copies, such as the workflow's own commit
