@@ -7,21 +7,29 @@ import { createEmitCardTool, type ReplyAlone } from "./cardTool";
 import { piToolOf } from "./toolSpec";
 
 /**
- * The rule, from INF-16935 (filed from INF-16754's report): a first mate emit_card with no body
- * that names reads, sql or files is refused in words naming them and writes nothing, instead of
- * writing only the thread line and dropping them with no word. One that names none still writes
- * its line as before.
+ * The rule, from INF-16935 (filed from INF-16754's report) for reads, sql and files, and from
+ * INF-16945 for actions: a first mate emit_card with no body that names reads, sql, files or
+ * actions is refused in words naming them and writes nothing, instead of writing only the thread
+ * line and dropping them with no word. One that names none still writes its line as before.
  *
- * A bounded check: each of reads, sql and files left out, given as an empty list or naming
- * entries (27 combinations), on every reply alone shape - answers_message or not, and no mark,
- * signs_off or settles - sent through each door a first mate calls emit_card by: the shared
+ * A bounded check: each of reads, sql, files and actions left out, given as an empty list or
+ * naming entries (81 combinations), on every reply alone shape - answers_message or not, and no
+ * mark, signs_off or settles - sent through each door a first mate calls emit_card by: the shared
  * argument check Claude, Antigravity and commands run, Pi's own, and a command line. A command
- * line cannot give an empty list, so there an empty list is left out.
+ * line's repeated list flag cannot give an empty list, so there an empty reads, sql or files is
+ * left out; actions is one JSON flag, which gives an empty list as `[]`.
  */
 
 type Reach = "absent" | "empty" | "named";
 type Mark = "none" | "signs_off" | "settles";
-type Case = { reads: Reach; sql: Reach; files: Reach; answersMessage: boolean; mark: Mark };
+type Case = {
+  reads: Reach;
+  sql: Reach;
+  files: Reach;
+  actions: Reach;
+  answersMessage: boolean;
+  mark: Mark;
+};
 
 const REPLY = "Both proofs are on the card above; the crew's run log is there to save.";
 const CARD_ID = "card-fm-crew-proof";
@@ -32,6 +40,11 @@ const SQL = ["v_tasks_v1"];
 const FILES = [
   "/Users/someone/Library/Application Support/infinitary/crewmates/r7/evidence/run.log",
 ];
+/** A first mate decision's two buttons, as a recorded first mate session declared them. */
+const ACTIONS = [
+  { id: "start-check", label: "Start the check", default: true },
+  { id: "wait", label: "Leave it waiting" },
+];
 
 function cases(): Case[] {
   const reach = ["absent", "empty", "named"] as const;
@@ -39,13 +52,14 @@ function cases(): Case[] {
   for (const reads of reach)
     for (const sql of reach)
       for (const files of reach)
-        for (const answersMessage of [true, false])
-          for (const mark of ["none", "signs_off", "settles"] as const)
-            out.push({ reads, sql, files, answersMessage, mark });
+        for (const actions of reach)
+          for (const answersMessage of [true, false])
+            for (const mark of ["none", "signs_off", "settles"] as const)
+              out.push({ reads, sql, files, actions, answersMessage, mark });
   return out;
 }
 
-function listOf(reach: Reach, items: string[]): string[] | undefined {
+function listOf<Item>(reach: Reach, items: Item[]): Item[] | undefined {
   if (reach === "absent") return undefined;
   return reach === "empty" ? [] : items;
 }
@@ -54,12 +68,14 @@ function argsOf(c: Case): Record<string, unknown> {
   const reads = listOf(c.reads, READS);
   const sql = listOf(c.sql, SQL);
   const files = listOf(c.files, FILES);
+  const actions = listOf(c.actions, ACTIONS);
   return {
     id: CARD_ID,
     reply: REPLY,
     ...(reads ? { reads } : {}),
     ...(sql ? { sql } : {}),
     ...(files ? { files } : {}),
+    ...(actions ? { actions } : {}),
     ...(c.answersMessage ? { answers_message: ASKED } : {}),
     ...(c.mark === "signs_off" ? { signs_off: true } : {}),
     ...(c.mark === "settles" ? { settles: SETTLED } : {}),
@@ -78,6 +94,9 @@ function lineOf(c: Case): string {
     ...repeated("--reads", c.reads, READS),
     ...repeated("--sql", c.sql, SQL),
     ...repeated("--files", c.files, FILES),
+    ...(c.actions === "absent"
+      ? []
+      : ["--actions", bashQuote(JSON.stringify(c.actions === "empty" ? [] : ACTIONS))]),
     ...(c.answersMessage ? ["--answers-message", String(ASKED)] : []),
     ...(c.mark === "signs_off" ? ["--signs-off"] : []),
     ...(c.mark === "settles" ? ["--settles", bashQuote(SETTLED)] : []),
@@ -90,6 +109,7 @@ function namedOf(c: Case): string[] {
     ...(c.reads === "named" ? ["reads"] : []),
     ...(c.sql === "named" ? ["sql"] : []),
     ...(c.files === "named" ? ["files"] : []),
+    ...(c.actions === "named" ? ["actions"] : []),
   ];
 }
 
@@ -143,9 +163,9 @@ async function outcome(door: Door, c: Case) {
 
 describe("the first mate's emit_card without a body", () => {
   for (const [name, door] of Object.entries(DOORS)) {
-    it(`refuses reads, sql or files in words and writes its line when it names none, through ${name}`, async () => {
+    it(`refuses reads, sql, files or actions in words and writes its line when it names none, through ${name}`, async () => {
       const all = cases();
-      expect(all).toHaveLength(162);
+      expect(all).toHaveLength(486);
       for (const c of all) {
         const label = `${name}: ${lineOf(c)} (${JSON.stringify(argsOf(c))})`;
         const { answer, refused, shown, written } = await outcome(door, c);
