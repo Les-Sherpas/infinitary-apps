@@ -18,16 +18,17 @@ import type { CardSearchRow } from "../storage/cardStore";
 import { TaskService } from "../tasks/taskService";
 import type { AskEnding, AskState, AskThread } from "./askEnding";
 import type { ThreadOwed } from "./cardThreads";
+import type { CrewSupervisor } from "./crewSupervisor";
 import { answersWithAuthorWordsMarked } from "./readerData";
 
 /**
  * The first mate's read of what is still open (INF-1712): every message of
  * the captain's that has not ended and every open card, as the app holds
  * them now, a short index of the same rows, or one message or one card
- * whole. A fold's recovery reads the index before the turn goes on; any
- * turn may read any of them. It reads the owners'
- * saved records - asks through `AskEnding`, cards through the card
- * service - and changes nothing.
+ * whole. The context after a fold carries the index's rows as lines
+ * (`askLines`, `cardLine`), so a fold needs none of these reads; any turn
+ * may read any of them. It reads the owners' saved records - asks through
+ * `AskEnding`, cards through the card service - and changes nothing.
  */
 export type OpenWorkHost = {
   tasks: TaskService;
@@ -53,6 +54,26 @@ export type OpenWorkHost = {
     servedCardWords: (card: Pick<Card, "id" | "author" | "taskId">, words: string) => string;
   };
 };
+
+/** The open work the crew's supervisor holds, for a read or for the lines a fold's context carries. */
+export function openWorkHost(
+  tasks: TaskService,
+  supervisor: Pick<CrewSupervisor, "askEnding" | "cards">,
+): OpenWorkHost {
+  const { cards } = supervisor;
+  return {
+    tasks,
+    ending: supervisor.askEnding,
+    openCards: () => cards.snapshot(),
+    storedCard: (id) => cards.get(id) ?? cards.stored(id),
+    pastCard: (id) => cards.past(id),
+    owed: (id) => cards.owed(id),
+    place: (id) => cards.place(id),
+    thread: (id) => cards.thread(id),
+    searchCards: (words, limit, before) => cards.search(words, limit, before),
+    served: cards.threads,
+  };
+}
 
 /** A message's words in the overview; the whole is one `ask` read away. */
 const OVERVIEW_WORDS = 400;
@@ -291,14 +312,10 @@ function overview(host: OpenWorkHost): string {
   );
 }
 
-/**
- * The same rows as the overview, one short line each: a message's start,
- * state and how many tasks it lists; a card's title, task and who owes it
- * an answer. Rows sit one per line so the index stays short.
- */
-function index(host: OpenWorkHost): string {
-  const { threads, inTurn, notices, openCards } = openMessages(host);
-  const asks = [
+/** Every message not yet ended, as the index says it. */
+function indexAsks(host: OpenWorkHost) {
+  const { threads, inTurn, notices } = openMessages(host);
+  return [
     ...threads.map((thread) => {
       const work = host.ending.listedWork(thread).length;
       return {
@@ -310,15 +327,63 @@ function index(host: OpenWorkHost): string {
     ...inTurn.map((ask) => ({ ...messageOf(ask, INDEX_WORDS), state: IN_TURN })),
     ...notices.map(({ ask, state }) => ({ ...messageOf(ask, INDEX_WORDS), state })),
   ];
-  const cards = openCards.map((card) => {
-    const task = card.taskId ? host.tasks.get(card.taskId) : undefined;
+}
+
+/** An open card as the index says it. */
+function indexCard(host: OpenWorkHost, card: Card) {
+  const task = card.taskId ? host.tasks.get(card.taskId) : undefined;
+  return {
+    kind: cardPresentation(card),
+    task: card.taskId ? task?.key || card.taskId : undefined,
+    title: host.served.servedCardWords(card, card.title),
+    place: placeOf(host, card.id).place,
+    waits_on: OWED[host.owed(card.id)],
+  };
+}
+
+/**
+ * The index's messages as the lines a fold's context carries, by ask id.
+ * Every line has every field, so the encoder writes them as one table and
+ * names the fields once.
+ */
+export function askLines(host: OpenWorkHost): Map<string, Record<string, unknown>> {
+  return new Map(
+    indexAsks(host).map((ask) => [
+      ask.ask_id,
+      { ask_id: ask.ask_id, sent: ask.sent, words: ask.words ?? "", state: ask.state },
+    ]),
+  );
+}
+
+/** An open card as its line in a fold's context, with every field as `askLines` has. */
+export function cardLine(host: OpenWorkHost, card: Card): Record<string, unknown> {
+  const { kind, task, title, place, waits_on } = indexCard(host, card);
+  return {
+    card_id: card.id,
+    kind,
+    task: task ?? "",
+    title,
+    place: place ?? ON_STACK_PLACE,
+    waits_on,
+  };
+}
+
+/**
+ * The same rows as the overview, one short line each: a message's start,
+ * state and how many tasks it lists; a card's title, task and who owes it
+ * an answer. Rows sit one per line so the index stays short.
+ */
+function index(host: OpenWorkHost): string {
+  const asks = indexAsks(host);
+  const cards = host.openCards().map((card) => {
+    const { kind, task, title, place, waits_on } = indexCard(host, card);
     return {
       card_id: card.id,
-      kind: cardPresentation(card),
-      ...(card.taskId ? { task: task?.key || card.taskId } : {}),
-      title: host.served.servedCardWords(card, card.title),
-      ...placeOf(host, card.id),
-      waits_on: OWED[host.owed(card.id)],
+      kind,
+      ...(task ? { task } : {}),
+      title,
+      ...(place ? { place } : {}),
+      waits_on,
     };
   });
   const rows = (list: object[]) => list.map((row) => JSON.stringify(row)).join("\n");

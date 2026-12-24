@@ -78,7 +78,7 @@ import { withoutEmoteMarks } from "./emoteMarks";
 import { premiumCanServe } from "./firstmateModelPick";
 import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
 import { keepInLine, type LineKeepDirection } from "./lineKeep";
-import { readOpenWork } from "./openWork";
+import { openWorkHost, readOpenWork } from "./openWork";
 import { servedTaskTitle } from "./readerData";
 import { startedReply } from "./replyLine";
 import { writeStartedLine } from "./startedFromCard";
@@ -841,23 +841,9 @@ export function buildFirstmateTools(
           },
         )
       : []),
-    // What is still open, read from the app: a fold's recovery (INF-1712).
+    // What is still open, read from the app (INF-1712).
     createOpenWorkTool((input) =>
-      readOpenWork(
-        {
-          tasks: host.options.tasks,
-          ending: supervisor.askEnding,
-          openCards: () => supervisor.cards.snapshot(),
-          storedCard: (id) => supervisor.cards.get(id) ?? supervisor.cards.stored(id),
-          pastCard: (id) => supervisor.cards.past(id),
-          owed: (id) => supervisor.cards.owed(id),
-          place: (id) => supervisor.cards.place(id),
-          thread: (id) => supervisor.cards.thread(id),
-          searchCards: (words, limit, before) => supervisor.cards.search(words, limit, before),
-          served: supervisor.cards.threads,
-        },
-        input,
-      ),
+      readOpenWork(openWorkHost(host.options.tasks, supervisor), input),
     ),
     // Design B: the durable outcome store's query side - what the fleet
     // did while the captain was not looking, on demand, never as a turn.

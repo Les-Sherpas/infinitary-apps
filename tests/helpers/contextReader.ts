@@ -1,6 +1,7 @@
 /**
  * What a model holds after reading the first mate's contexts in order, read
  * by the rule a complete context's `delivery` words state (`DELIVERY_COMPLETE`,
+ * and after a fold `DELIVERY_COMPACT`,
  * docs/orchestrator-contract.md "What a context carries"). It is written from
  * those words, never from `ContextDelivery`, so a test that compares what it
  * holds with the facts as they stand checks what the model can read back.
@@ -17,6 +18,14 @@ export const CONTEXT_ROW_IDS: Readonly<Record<string, string>> = {
   open_asks: "ask_id",
   schedules: "id",
   backlog: "project",
+};
+
+/** The section that holds each row section's lines in the compact context after a fold. */
+export const CONTEXT_LINES: Readonly<Record<string, string>> = {
+  crew: "crew_lines",
+  repos: "repo_lines",
+  open_cards: "open_card_lines",
+  open_asks: "open_ask_lines",
 };
 
 /** Row sections that add new rows as they come, their oldest leaving unannounced. */
@@ -38,12 +47,14 @@ export const CONTEXT_TURN_ONLY: readonly string[] = [
 export type ContextShape = {
   ids: Readonly<Record<string, string>>;
   rolling: readonly string[];
+  lines?: Readonly<Record<string, string>>;
   turnOnly: readonly string[];
 };
 
 const FIRST_MATE: ContextShape = {
   ids: CONTEXT_ROW_IDS,
   rolling: CONTEXT_ROLLING,
+  lines: CONTEXT_LINES,
   turnOnly: CONTEXT_TURN_ONLY,
 };
 
@@ -63,7 +74,7 @@ function isRowChange(value: unknown): value is RowChange {
  * it; a changes one replaces whole sections, drops removed ids and sections,
  * and lays each changed row's fields over the held row with the same id, or
  * over nothing for a row it does not hold, a field given as an empty string
- * leaving it.
+ * leaving it. A changed or removed row takes the place of its line.
  */
 export function readContext(
   held: HeldContext,
@@ -93,6 +104,17 @@ export function readContext(
       else rows[at] = merged;
     }
     next[name] = rows;
+    const lines = shape.lines?.[name];
+    if (!id || !lines || !Array.isArray(next[lines])) continue;
+    const gone = new Set([
+      ...(value.removed ?? []),
+      ...(value.changed ?? []).map((row) => String(row[id])),
+    ]);
+    const left = (next[lines] as Record<string, unknown>[]).filter(
+      (line) => !gone.has(String(line[id])),
+    );
+    if (left.length > 0) next[lines] = left;
+    else delete next[lines];
   }
   return next;
 }

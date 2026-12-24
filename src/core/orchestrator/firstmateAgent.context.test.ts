@@ -5,7 +5,11 @@ import { DECLINE_ACTION_ID, DECLINE_LABEL } from "@shared/cardLeave";
 import type { LoadRun } from "@shared/load";
 import type { ModelsCatalogView, Slot } from "@shared/quota";
 import { describe, expect, it, vi } from "vitest";
-import { CONTEXT_TURN_ONLY } from "../../../tests/helpers/contextReader";
+import {
+  CONTEXT_LINES,
+  CONTEXT_ROW_IDS,
+  CONTEXT_TURN_ONLY,
+} from "../../../tests/helpers/contextReader";
 import {
   crewCard,
   decodeContext,
@@ -25,7 +29,7 @@ import {
   sequencesSha,
 } from "../personal/sequencesSkill";
 import type { TaskSeed } from "../tasks/seedTask";
-import { DELIVERY_CHANGES, DELIVERY_COMPLETE } from "./contextDelivery";
+import { DELIVERY_CHANGES, DELIVERY_COMPACT, DELIVERY_COMPLETE } from "./contextDelivery";
 import type { FirstmateAgent } from "./firstmateAgent";
 import { FOLD_RECOVERY, OPEN_ASKS_LISTED } from "./firstmateContext";
 import { IN_TURN } from "./openWork";
@@ -444,9 +448,10 @@ describe("the crew list names each started task's model", () => {
  * INF-1712 (the captain, on INF-1699's finding 1: "a wake carries only what
  * changed; the roster lists running and idle tasks with the backlog
  * reachable by lookup; directions and projects go once per conversation;
- * after a fold the first mate re-reads open asks and cards from the app").
+ * after a fold the first mate re-reads open asks and cards from the app"),
+ * the last changed by INF-16820: the fold's own context lists them.
  */
-describe("INF-1712: a context carries what changed, and a fold reads open work back", () => {
+describe("INF-1712: a context carries what changed, and a fold's context brings open work back", () => {
   const SAVED = [
     "project_scopes",
     "repos",
@@ -592,14 +597,15 @@ describe("INF-1712: a context carries what changed, and a fold reads open work b
 
     fixture.session.emit({ type: "context_compacted" });
     const folded = await turn(fixture, "after the fold");
-    expect(folded.delivery).toBe(DELIVERY_COMPLETE);
+    expect(folded.delivery).toBe(DELIVERY_COMPACT);
     expect(folded.recovery).toBe(FOLD_RECOVERY);
     expect(folded.crew.map((row) => row.task_id)).toEqual(["t1"]);
-    expect(folded).toHaveProperty("repos");
+    expect(folded).toHaveProperty("repo_lines");
 
     const next = await turn(fixture, "and then?");
     expect(next).not.toHaveProperty("recovery");
     expect(next).not.toHaveProperty("repos");
+    expect(next).not.toHaveProperty("repo_lines");
   });
 
   // INF-16813's approved plan, part 2: "Keep the delivery view when the
@@ -630,20 +636,32 @@ describe("INF-1712: a context carries what changed, and a fold reads open work b
     expect(rewritten).toHaveProperty("repos");
   });
 
-  // INF-16819, the captain's "need to make sure after compact the first mate still has at
-  // least the same instructions as a fresh new session": after changes went field by field,
-  // the first context after a fold is the one a new session starts on.
-  it("serves after a fold the same delivery words and saved sections a new session starts on", async () => {
+  // INF-16813's plan, on the captain's words "need to make sure after compact the first mate
+  // still has at least the same instructions as a fresh new session": the context after a fold
+  // may say a row as a line, and says everything else as a new session's first context does.
+  it("serves after a fold every section and instruction a new session starts on, with only rows shortened to lines", async () => {
     const seats = {
       seedTasks: [
         { id: "t1", title: "Steady the meter", status: "running" },
         { id: "t2", title: "Fix the gauge", status: "idle" },
+        { id: "t3", title: "Oil the hinge", status: "idle" },
         { id: "later", title: "Polish the dial", status: "queued" },
       ] satisfies TaskSeed[],
+      seedCards: [crewCard("card-t3-1", "t3", "Which oil?", "<p>Two oils would do.</p>")],
+      knowledge: true,
+      automaticReadsHours: () => false,
       appToolCommands: () => true,
       now: () => Date.parse("2026-12-22T08:43:41.544Z"),
     };
+    const direct = ({ knowledge }: ReturnType<typeof setup>) =>
+      knowledge?.directions.change({
+        op: "add",
+        id: "squash",
+        text: "Always squash-merge.",
+        reason: "the captain said so",
+      });
     const history = setup(seats);
+    direct(history);
     await history.repos.setup({ kind: "adopt", path: process.cwd() });
     await turn(history, "what is going on?");
     history.tasks.close("t2", { status: "done", reason: "merged", actor: "captain" });
@@ -652,30 +670,130 @@ describe("INF-1712: a context carries what changed, and a fold reads open work b
     const folded = await turn(history, "after the fold");
 
     const fresh = setup(seats);
+    direct(fresh);
     await fresh.repos.setup({ kind: "adopt", path: process.cwd() });
     fresh.tasks.close("t2", { status: "done", reason: "merged", actor: "captain" });
     const first = await turn(fresh, "after the fold");
 
-    // Open asks list the conversation's own messages, which only the longer one has; each
-    // setup has its own home folder and repository id.
+    // Each setup has its own home folder and repository id.
     const saved = (context: Record<string, unknown>) => {
       let text = JSON.stringify(
         Object.fromEntries(
-          Object.entries(context).filter(
-            ([name]) => !CONTEXT_TURN_ONLY.includes(name) && !name.startsWith("open_asks"),
-          ),
+          Object.entries(context).filter(([name]) => !CONTEXT_TURN_ONLY.includes(name)),
         ),
       );
-      const repos = context.repos as { repo_id: string }[];
-      for (const { repo_id } of repos) text = text.replaceAll(repo_id, "the-repo");
+      const { projects } = context.project_scopes as { projects: { repo_id: string }[] };
+      for (const { repo_id } of projects) text = text.replaceAll(repo_id, "the-repo");
       text = text.replaceAll(dirname(String(context.self_source)), "the-home");
       return JSON.parse(text) as Record<string, unknown>;
     };
-    expect(folded.delivery).toBe(first.delivery);
-    expect(folded.delivery).not.toBe(DELIVERY_COMPLETE);
-    expect(saved(folded)).toEqual(saved(first));
-    for (const name of ["project_scopes", "repos", "crew", "backlog", "quota", "self_source"])
-      expect(saved(first)).toHaveProperty(name);
+    const after = saved(folded);
+    const start = saved(first);
+    for (const name of ["project_scopes", "repos", "crew", "backlog", "quota", "directions"])
+      expect(start).toHaveProperty(name);
+    const idsOf = (rows: unknown, id: string) =>
+      ((rows ?? []) as Record<string, unknown>[]).map((row) => row[id]);
+    for (const [name, value] of Object.entries(start)) {
+      const lines = CONTEXT_LINES[name];
+      // The longer conversation has more open messages, and its note says all of them are listed.
+      if (name.startsWith("open_asks")) continue;
+      if (!lines) {
+        expect(after[name], name).toEqual(value);
+        continue;
+      }
+      const id = CONTEXT_ROW_IDS[name] as string;
+      const rows = value as Record<string, unknown>[];
+      expect([...idsOf(after[name], id), ...idsOf(after[lines], id)].sort(), name).toEqual(
+        idsOf(rows, id).sort(),
+      );
+      for (const row of (after[name] ?? []) as Record<string, unknown>[])
+        expect(rows, name).toContainEqual(row);
+    }
+    // Every rule the new session's delivery words and message note state is stated after a fold.
+    const rules = (text: unknown) =>
+      String(text)
+        .replace(/^complete[^:]*: /, "")
+        .split(". ");
+    for (const rule of rules(first.delivery)) expect(String(folded.delivery)).toContain(rule);
+    const ending = "Each ends on its own accepted answering card;";
+    expect(String(first.open_asks_note)).toContain(ending);
+    expect(String(folded.open_asks_note)).toContain(ending);
+    // The conversation goes on in the session it had, so its prompt and tools are the ones served.
+    expect(history.specs).toHaveLength(1);
+    expect(history.session.served.at(-1)).toEqual(fresh.session.served.at(-1));
+  });
+
+  // INF-16820's plan: "one line per unclosed task (key, status, short title, what it waits
+  // on)", "the full row for running or flagged tasks", "open cards and asks one line each",
+  // and an idle task's full row "arrives whole on its first change after the fold".
+  it("says a quiet task, a card and a message as one line after a fold, and sends the row whole on its first change", async () => {
+    const seats = {
+      seedTasks: [
+        { id: "t1", title: "Steady the meter", status: "running" },
+        { id: "t2", title: "Fix the gauge", status: "idle" },
+        { id: "t3", title: "Oil the hinge", status: "idle" },
+      ] satisfies TaskSeed[],
+      seedCards: [
+        {
+          ...crewCard("card-t3-1", "t3", "Which oil?", "<p>Two oils would do.</p>"),
+          actions: [
+            { id: "thin", label: "Thin oil", default: true },
+            { id: "thick", label: "Thick oil" },
+          ],
+        },
+      ],
+    };
+    const fixture = setup(seats);
+    const { tasks } = fixture;
+    for (let n = 0; n < OPEN_ASKS_LISTED + 2; n += 1) {
+      tasks.capture.openAsk({ id: `ask-${n}`, text: `Keep the meter steady (${n})` });
+      tasks.capture.attachAsk(`ask-${n}`, "t1", "tool:steer_crewmate");
+      tasks.capture.closeAsk(`ask-${n}`, "closed");
+    }
+    const first = await turn(fixture, "what is going on?");
+    expect(first.crew.map((row) => row.task_id).sort()).toEqual(["t1", "t2", "t3"]);
+    fixture.session.emit({ type: "context_compacted" });
+    const folded = (await turn(fixture, "after the fold")) as Record<string, unknown>;
+    expect((folded.crew as { task_id: string }[]).map((row) => row.task_id)).toEqual(["t1"]);
+    const line = (id: string, title: string, waits_on: string) =>
+      expect.objectContaining({ task_id: id, status: "idle", title, waits_on });
+    expect(folded.crew_lines).toHaveLength(2);
+    expect(folded.crew_lines).toEqual(
+      expect.arrayContaining([
+        line("t2", "Fix the gauge", ""),
+        line("t3", "Oil the hinge", "the captain, on its card"),
+      ]),
+    );
+    expect(folded).not.toHaveProperty("open_cards");
+    expect(folded.open_card_lines).toEqual([
+      {
+        card_id: "card-t3-1",
+        kind: "decision",
+        task: tasks.get("t3")?.key || "t3",
+        title: "Which oil?",
+        place: "on the captain's stack",
+        waits_on: "the captain",
+      },
+    ]);
+    // Every open message, past the newest few a new conversation lists.
+    expect(folded).not.toHaveProperty("open_asks");
+    expect(folded).not.toHaveProperty("open_asks_unlisted");
+    const words = (folded.open_ask_lines as { words: string }[]).map((row) => row.words);
+    for (let n = 0; n < OPEN_ASKS_LISTED + 2; n += 1)
+      expect(words).toContain(`Keep the meter steady (${n})`);
+
+    // Nothing moved: no line is taken back and no row follows.
+    const still = (await turn(fixture, "and now?")) as Record<string, unknown>;
+    expect(still).not.toHaveProperty("crew");
+    expect(JSON.stringify(still.open_asks ?? {})).not.toMatch(/ask-\d/);
+
+    tasks.updateFields("t2", { title: "Fix the pressure gauge" }, "firstmate");
+    const moved = (await turn(fixture, "anything new?")) as Record<string, unknown>;
+    const whole = first.crew.find((row) => row.task_id === "t2") as Record<string, unknown>;
+    expect(moved.crew).toEqual({ changed: [{ ...whole, title: "Fix the pressure gauge" }] });
+    tasks.updateFields("t2", { title: "Fix the oil gauge" }, "firstmate");
+    const again = (await turn(fixture, "and again?")) as { crew: { changed: object[] } };
+    expect(Object.keys(again.crew.changed[0] ?? {}).sort()).toEqual(["task_id", "title"]);
   });
 
   it("steers the recovery into a turn a fold interrupts, and never redelivers it as the captain's words", async () => {
@@ -689,7 +807,7 @@ describe("INF-1712: a context carries what changed, and a fold reads open work b
     await tick();
     expect(session.steers).toHaveLength(1);
     const steered = decodeContext(session.steers[0] as string);
-    expect(steered.delivery).toBe(DELIVERY_COMPLETE);
+    expect(steered.delivery).toBe(DELIVERY_COMPACT);
     expect(steered.recovery).toBe(FOLD_RECOVERY);
     expect(steered.crew.map((row) => row.task_id)).toEqual(["t1"]);
     session.emitTurnEnd("Read it back.");
@@ -719,7 +837,7 @@ describe("INF-1712: a context carries what changed, and a fold reads open work b
     await agent.converse("after");
     const after = decodeContext(session.prompts.at(-1) as string);
     expect(after.recovery).toBe(FOLD_RECOVERY);
-    expect(after.delivery).toBe(DELIVERY_COMPLETE);
+    expect(after.delivery).toBe(DELIVERY_COMPACT);
     session.emitTurnEnd("ok");
     session.resolveNextPrompt();
     await tick();
@@ -787,7 +905,7 @@ describe("INF-1712: a context carries what changed, and a fold reads open work b
     await tick();
     const next = await turn(fixture, "and the rest?");
     expect(next.recovery).toBe(FOLD_RECOVERY);
-    expect(next.delivery).toBe(DELIVERY_COMPLETE);
+    expect(next.delivery).toBe(DELIVERY_COMPACT);
   });
 
   it("reads back every open message and card, past the context's limit and without a task", async () => {
