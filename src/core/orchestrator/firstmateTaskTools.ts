@@ -23,6 +23,7 @@ import { cancelWhyRefusal, clickedMergeCards, writeCancelledLines } from "./canc
 import { captainWordsIn, SCHEDULED_CITES_DIRECTION } from "./captainOverrides";
 import { cardHeldStartRefusal, unreadFirstmateChoices } from "./cardHeldStart";
 import { cardMutationText } from "./cardMutationText";
+import { persistentBefore } from "./effortSwitches";
 import type { FirstmateAgentOptions, FirstmateTurn } from "./firstmateAgent";
 import { servedNewestBody, servedResolutionForTask } from "./readerResolution";
 import { startedReply } from "./replyLine";
@@ -554,7 +555,12 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
           const effort =
             input.reasoning !== undefined &&
             tasks.get(record.id)?.shape?.override_reasoning !== effortBefore
-              ? supervisor.moves.efforts.asked(record.id, "firstmate", effortBefore)
+              ? supervisor.moves.efforts.asked(
+                  record.id,
+                  "firstmate",
+                  effortBefore,
+                  persistentBefore(record.shape),
+                )
               : undefined;
           const effortText = effort && !move?.ok ? effort.text : undefined;
           const repositoryMove =

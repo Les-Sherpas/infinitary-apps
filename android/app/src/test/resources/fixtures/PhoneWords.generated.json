@@ -6858,6 +6858,7 @@
   {"said":{"m":"settingsReasoningMinimal"},"words":"Minimal"},
   {"said":{"m":"settingsReasoningModelsOwn"},"words":"Model's own"},
   {"said":{"m":"settingsReasoningNone"},"words":"None"},
+  {"said":{"m":"settingsReasoningPersistent"},"words":"Persistent"},
   {"said":{"m":"settingsReasoningSaveFailed"},"words":"Could not save reasoning. Your previous choice is still shown. Try again."},
   {"said":{"m":"settingsReasoningSavedUnavailable","a":{"reasoning":"‹reasoning›"}},"words":"‹reasoning› · saved, unavailable"},
   {"said":{"m":"settingsReasoningUnavailable"},"words":"Reasoning choices unavailable"},

@@ -24788,14 +24788,35 @@ ${events}` : prompt;
   }
   const reasoningSchema = object({
     level: _enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),
-    lower: _enum(["quick", "capped"]).optional()
+    lower: _enum(["quick", "capped"]).optional(),
+    /**
+     * The session runs OpenAI's Persistent level: opened at Max, its crew
+     * requests sent as Persistent (docs/model-lists.md, "Persistent"). Only
+     * with `level` max, so a reader that knows no Persistent names Max.
+     */
+    persistent: literal(true).optional()
   });
+  object({
+    sent: _enum(["persistent", "max"]),
+    /** The time budget's end (epoch ms). */
+    until: number().int().nonnegative().optional(),
+    /** Why the request went at Max. */
+    reason: string().max(500).optional()
+  });
+  object({ until: number().int().nonnegative() }).nullable();
   const slotSchema = _enum(["premium", "high", "medium", "low"]);
   const slotMembershipSchema = union([slotSchema, array(slotSchema)]).transform((value) => Array.isArray(value) ? value : [value]);
   const reasoningChoiceSchema = _enum(["low", "medium", "high", "xhigh", "max"]);
+  _enum([...reasoningChoiceSchema.options, "persistent"]);
   const reasoningCapabilitiesSchema = object({
     levels: array(reasoningChoiceSchema),
-    fixed: _enum(["off", "default"]).optional()
+    fixed: _enum(["off", "default"]).optional(),
+    /**
+     * The account's own model list names OpenAI's Persistent level for this
+     * model (`supported_reasoning_levels`), read within the last day on some
+     * account; absent offers none.
+     */
+    persistent: literal(true).optional()
   });
   const reasoningOverridesSchema = record(
     string(),
@@ -24811,6 +24832,12 @@ ${events}` : prompt;
     reasoning: reasoningOverridesSchema.optional(),
     /** Per offering, shared by every account; absent means Standard. */
     speed: record(string(), crewSpeedSchema).optional(),
+    /**
+     * offering → the levels whose reasoning choice is Persistent. Each such
+     * level's `reasoning` choice is Max, so a version that knows no Persistent
+     * reads Max and drops this mark when it next saves.
+     */
+    persistent: record(string(), array(slotSchema)).optional(),
     /**
      * offering → when it arrived as announced news (epoch ms), for the board's
      * "new" mark. Saved, so a later catalog read or a restart keeps the mark
@@ -24852,6 +24879,8 @@ ${events}` : prompt;
       slotSchema,
       object({
         chosen: reasoningChoiceSchema.optional(),
+        /** The choice is Persistent; `chosen` is then Max, which a view that knows no Persistent shows. */
+        persistent: literal(true).optional(),
         effective: reasoningSchema.optional()
       })
     ).optional(),
@@ -28684,6 +28713,12 @@ ${events}` : prompt;
      */
     servedSpeed: crewSpeedSchema.optional(),
     servedSpeedAt: number().int().nonnegative().optional(),
+    /**
+     * Until when the account's own list, as that computer read it, names
+     * OpenAI's Persistent reasoning level for the model (docs/model-lists.md,
+     * "Persistent"). An older computer sends none, so none is offered there.
+     */
+    persistentUntil: number().int().nonnegative().optional(),
     reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
     provider: string().min(1).max(256),
     id: string().min(1).max(256),

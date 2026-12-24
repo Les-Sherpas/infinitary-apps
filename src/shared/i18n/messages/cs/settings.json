@@ -2349,6 +2349,7 @@
   "settingsReasoningMinimal": "Minimální",
   "settingsReasoningModelsOwn": "Podle modelu",
   "settingsReasoningNone": "Žádné",
+  "settingsReasoningPersistent": "Persistent",
   "settingsReasoningSaveFailed": "Uvažování se nepodařilo uložit. Stále se zobrazuje vaše předchozí volba. Zkuste to znovu.",
   "settingsReasoningSavedUnavailable": "{reasoning} · uloženo, nedostupné",
   "settingsReasoningUnavailable": "Volby uvažování nejsou dostupné",

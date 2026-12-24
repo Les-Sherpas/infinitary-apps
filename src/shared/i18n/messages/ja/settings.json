@@ -2190,6 +2190,7 @@
   "settingsReasoningMinimal": "最小",
   "settingsReasoningModelsOwn": "モデルの既定値",
   "settingsReasoningNone": "なし",
+  "settingsReasoningPersistent": "Persistent",
   "settingsReasoningSaveFailed": "推論を保存できませんでした。以前の選択が表示されたままです。もう一度お試しください。",
   "settingsReasoningSavedUnavailable": "{reasoning} · 保存済み、利用不可",
   "settingsReasoningUnavailable": "推論の選択肢を利用できません",

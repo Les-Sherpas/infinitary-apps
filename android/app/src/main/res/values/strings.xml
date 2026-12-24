@@ -8482,6 +8482,7 @@
     <string name="settingsReasoningMinimal">Minimal</string>
     <string name="settingsReasoningModelsOwn">Model\'s own</string>
     <string name="settingsReasoningNone">None</string>
+    <string name="settingsReasoningPersistent">Persistent</string>
     <string name="settingsReasoningSaveFailed">Could not save reasoning. Your previous choice is still shown. Try again.</string>
     <string name="settingsReasoningSavedUnavailable">%1$s · saved, unavailable</string>
     <string name="settingsReasoningUnavailable">Reasoning choices unavailable</string>

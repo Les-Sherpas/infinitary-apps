@@ -8756,6 +8756,7 @@
     <string name="settingsReasoningMinimal">Minimal</string>
     <string name="settingsReasoningModelsOwn">Celui du modèle</string>
     <string name="settingsReasoningNone">Aucun</string>
+    <string name="settingsReasoningPersistent">Persistent</string>
     <string name="settingsReasoningSaveFailed">Impossible d’enregistrer le raisonnement. Votre choix précédent reste affiché. Réessayez.</string>
     <string name="settingsReasoningSavedUnavailable">%1$s · enregistré, indisponible</string>
     <string name="settingsReasoningUnavailable">Choix de raisonnement indisponibles</string>
