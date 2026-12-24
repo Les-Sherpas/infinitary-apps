@@ -1922,7 +1922,8 @@ A later part built on another part's version that its crewmate rebuilt on the op
 The app keeps what it told on the project's batch record (`BatchRebuild`, `toldRebuild`, `src/core/batches/line.ts`): the change's version, the batch's branch and version, and the changes that version carries, in order.
 Its crewmate hears it once for each approved version, batch branch and ordered set of member versions.
 For an excluded candidate with an exact approval, a rewrite that keeps those members preserves a target still fetchable through the batch branch and replaces a target that branch no longer contains once.
-The `batch-rebuild` wake tells the crewmate which version to rebuild its own commits on and asks it to validate the result.
+The `batch-rebuild` wake tells the crewmate which version to rebuild its own commits on and asks for what its project's rules ask of a change rebuilt or brought up to date like this, which can be nothing before the push, or its validation again where no rule covers it.
+The wakes that ask for the same work with no batch version to build on, a left-out change whose clash merged and a kept merge stopped on a conflict, ask for the same in the same words (`REBUILD_CHECKS`, `deliveryWakes.ts`).
 When the approval is bound to its offer, the rebuilt commit needs a new merge offer after its checks pass.
 For an approval that can carry to a repair, the wake names the batch and its members and asks for `conflictRepair` with the batch's version as `newBase` (`deliveryWakes.ts`).
 A left-out change that was told reads `rebuild` in its place while its instruction stands, so its merge waits quietly on `queue` and names the version to build on.
