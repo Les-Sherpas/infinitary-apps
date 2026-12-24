@@ -1,5 +1,7 @@
 # Saved-data compatibility
 
+What is new goes in a file of its own in `docs/saved-data/`, never in a new line here (`docs/README.md`, "Pages that grow by files").
+
 Release and alpha installations share `<appData>/infinitary`, and so does `pnpm dev` ("A run from source" below).
 The local dev bundle and isolated runs from source remain on `infinitary-dev`; nothing migrates between those roots.
 Each moves the Firstmate 3000 folder of its flavor, `firstmate-3000` or `firstmate-3000-dev`, into itself once ("The one-time move").

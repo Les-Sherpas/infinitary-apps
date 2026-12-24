@@ -105,8 +105,26 @@ jobs:
         # Scope Node headers to this install, never to Electron rebuilds.
         env:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      # This checkout holds the batch's version alone, and the migration order
+      # is written and checked against main's (docs/testing.md, "The migration
+      # order"). The token rides this fetch alone, never the saved config.
+      - name: Fetch main for the migration order
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          for try in 1 2 3; do
+            git fetch --no-tags --depth=1 origin refs/heads/main && break
+            [ "$try" = 3 ] && exit 1
+            sleep $((try * 10))
+          done
+          echo "RELEASED_MIGRATIONS_AT=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
       - id: regenerate
         run: node scripts/batch-regenerate.ts --out "$RUNNER_TEMP/regenerated"
+      - name: Check that no migration on main moves
+        run: node scripts/migration-order.ts
       # The catalog, Keyboard page and docs site language checks, on the
       # regenerated files, so a batch whose changes together leave a word,
       # a page or a phone message file out of step in a language fails here

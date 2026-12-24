@@ -31,6 +31,8 @@ import { migrateAlwaysRoute } from "./migrateAlwaysRoute";
 import { migrateChanges, migrateStandaloneReceipts } from "./migrateChanges";
 import { migrateGpt6Slots, migrateModelSlots } from "./migrateModelSlots";
 import { migrateOngoingWork } from "./migrateOngoingWork";
+import type { Migration } from "./migration";
+import { MIGRATION_STEPS } from "./migrationOrder.generated";
 import { addNotesCarried } from "./notesCarriedMigration";
 import { stampPlanChainTicks } from "./planChainTicks";
 import { addProjectFileRuleColumns } from "./projectFileMigration";
@@ -80,10 +82,9 @@ import { migratePublishedViews } from "./views";
  * when the step needs code (a backfill that reads rows and maps them, as the
  * task-record migrations do). A saved database records the number of every
  * step it ran, which is the step's place here: a step is never moved,
- * removed or reordered, and a new one goes at the end.
+ * removed or reordered. A new one is a file in migration-steps/, whose README
+ * says how it gets its number; this list takes no more.
  */
-
-type Migration = string | ((db: AppDatabase, fresh: boolean) => void);
 
 /**
  * Keyboard presets (docs/keyboard.md, "Presets"): a profile that ran a
@@ -1797,4 +1798,5 @@ export const MIGRATIONS: readonly Migration[] = [
   // its words as saved. `CardThreadStore` is the only writer; no published
   // view reads it. Dropping the column reverses it.
   (db) => addColumn(db, "card_messages", "said_json", "TEXT"),
+  ...MIGRATION_STEPS,
 ];

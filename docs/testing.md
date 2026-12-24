@@ -1086,6 +1086,7 @@ It runs the message compiler first, `node scripts/generate-messages.ts --phone`,
 It runs the app parts list's generator next, `scripts/generate-runbook-parts.ts`, since the phone's card bundle carries the app's parts (INF-6259's weekly audit, the captain's pick: "it would also rebuild the app parts list").
 It then runs the published contract's generator, `scripts/generate-contract.ts`, so a batch no longer waits for a repair crewmate to regenerate `docs/contract.json` when two changes together left it stale (the captain's pick in the daily velocity review: "Have the batch's first job regenerate the published contract file too"); `pnpm check` and `src/shared/publishedContract.test.ts` still read the committed file against its source on the regenerated version.
 It runs the seats' call templates generator last, `scripts/generate-seat-templates.ts`, since two changes that each rewrote `src/core/axi/seatTemplates.generated.txt` from their own base left it out of step with the templates they built together and held a batch (INF-16913); `pnpm check` and `src/core/axi/seatCommands.test.ts` still read the committed file on the regenerated version.
+It writes the migrations' order too, as "The migration order" says.
 The job keeps its name, and its commit keeps the trailer `Batch-regenerated: phone`, so a batch version made before still reads as one.
 When they change nothing, every other job runs on that version.
 When they change files, all of them marked `linguist-generated` in `.gitattributes`, it hands the difference to `Merge batch · Push the regenerated phone files`, which commits it on the batch's version as one commit carrying the trailer `Batch-regenerated: phone` and pushes it to the batch branch; every other job of that run skips.
@@ -1179,6 +1180,14 @@ The alpha's proof follows a covered run to the batch pull request's run: it requ
 It still reads a run of the team queue this project merged through before, for an alpha whose source that queue merged.
 The fleet never cancels a running batch or a running main check unless the captain asks; a batch's own stop at failed code checks or at a confirm that failed again is the batch's, not the fleet's.
 `tests/batch.test.ts` holds the batch's checks and which pushes main's sort leaves to a batch; `tests/batch-pull.test.ts` holds how a batch pull request starts them, `tests/batch-pull.confirm.test.ts` holds the confirm's plan, `tests/batch-pull.main.test.ts` holds main's reading of the merged pull request, and `tests/batch-pull.alpha.test.ts` holds the alpha's proof of the batch's result.
+
+### The migration order
+
+A saved database records a migration by its place in the list, so a migration on `main` never moves (`src/core/storage/migration-steps/README.md`).
+Changes that each add one meet first in a batch, whose first job writes `src/core/storage/migrationOrder.generated.ts` again with `scripts/migration-order.ts --write`.
+That job's checkout holds one commit, so it fetches `main`'s newest first and names it in `RELEASED_MIGRATIONS_AT`: the generator then puts every step `main` holds first, in `main`'s order, whatever the combined file says, and fails when it cannot read that commit.
+The job then checks the order against `main` on every batch version, the regenerated one included, and a version that moves a step fails there before any lane starts.
+`pnpm check` runs the same check against the change's own base.
 
 ## A held batch's repair
 
