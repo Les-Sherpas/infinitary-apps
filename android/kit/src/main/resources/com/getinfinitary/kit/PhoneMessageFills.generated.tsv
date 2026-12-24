@@ -49,6 +49,8 @@ accountsArrivalReconnecting	computer
 accountsClaudeAlreadyConnected		
 accountsClaudeChecking		
 accountsClaudeInstallFirst		
+accountsClaudeLoginCrashed	error	
+accountsClaudeLoginCrashedThere	error	
 accountsClaudeLoginSilent		
 accountsClaudeLoginUnfinished	here	
 accountsClaudeLoginUnreadable	here	

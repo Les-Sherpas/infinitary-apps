@@ -53,6 +53,8 @@
     <string name="accountsClaudeAlreadyConnected">この Claude アカウントはすでに接続されています。別のアカウントを追加するには、別の Claude アカウントにサインインしてください。</string>
     <string name="accountsClaudeChecking">Claude Code を確認しています...</string>
     <string name="accountsClaudeInstallFirst">先に Claude Code をインストール</string>
+    <string name="accountsClaudeLoginCrashed">このコンピューターの Claude Code がサインインする前にエラーで停止しました（%1$s）。このコンピューターで Claude Code を再インストールまたは更新してから、もう一度お試しください。</string>
+    <string name="accountsClaudeLoginCrashedThere">そのコンピューターの Claude Code がサインインする前にエラーで停止しました（%1$s）。そのコンピューターで Claude Code を再インストールまたは更新してから、もう一度お試しください。</string>
     <string name="accountsClaudeLoginSilent">Claude Code が 30 秒以内にサインインページを開かなかったため、サインインを中止しました。Claude Code を更新してから、もう一度お試しください。</string>
     <string name="accountsClaudeLoginUnfinished">Claude のサインインに失敗しました。%1$s のインターネット接続を確認してから、もう一度お試しください。</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary は %1$s の Claude のログインを読み取れなかったため、その上に新しいサインインを始めませんでした。もう一度お試しください。繰り返し起きる場合は、Infinitary を終了して Dock から開いてください。</string>

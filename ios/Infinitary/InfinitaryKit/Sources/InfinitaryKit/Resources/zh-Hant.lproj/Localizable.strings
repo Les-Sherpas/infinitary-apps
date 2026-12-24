@@ -50,6 +50,8 @@
 "accountsClaudeAlreadyConnected" = "此 Claude 帳號已連接。若要新增另一個，請登入其他 Claude 帳號。";
 "accountsClaudeChecking" = "正在檢查 Claude Code...";
 "accountsClaudeInstallFirst" = "請先安裝 Claude Code";
+"accountsClaudeLoginCrashed" = "這台電腦上的 Claude Code 在登入前因錯誤停止（%1$@）。請在這台電腦上重新安裝或更新 Claude Code，然後再試一次。";
+"accountsClaudeLoginCrashedThere" = "那台電腦上的 Claude Code 在登入前因錯誤停止（%1$@）。請在那台電腦上重新安裝或更新 Claude Code，然後再試一次。";
 "accountsClaudeLoginSilent" = "Claude Code 在半分鐘內沒有開啟登入頁面，因此登入已停止。請更新 Claude Code，然後再試一次。";
 "accountsClaudeLoginUnfinished" = "Claude 登入失敗。請檢查 %1$@ 的網路連線，然後再試一次。";
 "accountsClaudeLoginUnreadable" = "Infinitary 無法讀取 %1$@ 上的 Claude 登入，因此沒有在它之上開始新的登入。請再試一次；如果持續發生，請結束 Infinitary，然後從 Dock 開啟它。";

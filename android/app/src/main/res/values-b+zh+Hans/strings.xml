@@ -53,6 +53,8 @@
     <string name="accountsClaudeAlreadyConnected">此 Claude 账户已连接。要添加另一个，请登录其他 Claude 账户。</string>
     <string name="accountsClaudeChecking">正在检查 Claude Code...</string>
     <string name="accountsClaudeInstallFirst">请先安装 Claude Code</string>
+    <string name="accountsClaudeLoginCrashed">这台电脑上的 Claude Code 在登录前因错误停止（%1$s）。请在这台电脑上重新安装或更新 Claude Code，然后再试一次。</string>
+    <string name="accountsClaudeLoginCrashedThere">那台电脑上的 Claude Code 在登录前因错误停止（%1$s）。请在那台电脑上重新安装或更新 Claude Code，然后再试一次。</string>
     <string name="accountsClaudeLoginSilent">Claude Code 在半分钟内没有打开登录页面，因此登录已停止。请更新 Claude Code，然后再试一次。</string>
     <string name="accountsClaudeLoginUnfinished">Claude 登录失败。请检查 %1$s 的网络连接，然后再试一次。</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary 无法读取 %1$s 上的 Claude 登录，因此没有在它之上开始新的登录。请再试一次；如果仍然发生，请退出 Infinitary，然后从程序坞打开它。</string>

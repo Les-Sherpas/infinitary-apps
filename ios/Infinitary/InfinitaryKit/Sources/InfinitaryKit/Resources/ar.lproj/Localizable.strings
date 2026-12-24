@@ -50,6 +50,8 @@
 "accountsClaudeAlreadyConnected" = "حساب Claude هذا متصل بالفعل. لإضافة حساب آخر، سجّل الدخول إلى حساب Claude مختلف.";
 "accountsClaudeChecking" = "جارٍ التحقق من Claude Code...";
 "accountsClaudeInstallFirst" = "ثبّت Claude Code أولًا";
+"accountsClaudeLoginCrashed" = "توقّف Claude Code على هذا الحاسوب بسبب خطأ قبل أن يتمكّن من تسجيل الدخول (%1$@). أعِد تثبيت Claude Code أو حدّثه على هذا الحاسوب، ثم حاول مرة أخرى.";
+"accountsClaudeLoginCrashedThere" = "توقّف Claude Code على ذلك الحاسوب بسبب خطأ قبل أن يتمكّن من تسجيل الدخول (%1$@). أعِد تثبيت Claude Code أو حدّثه على ذلك الحاسوب، ثم حاول مرة أخرى.";
 "accountsClaudeLoginSilent" = "لم يفتح Claude Code صفحة تسجيل الدخول خلال نصف دقيقة، لذا توقّف تسجيل الدخول. حدّث Claude Code، ثم حاول مرة أخرى.";
 "accountsClaudeLoginUnfinished" = "تعذّر على Claude تسجيل الدخول. تحقّق من اتصال %1$@ بالإنترنت، ثم حاول مرة أخرى.";
 "accountsClaudeLoginUnreadable" = "تعذّر على Infinitary قراءة تسجيل دخول Claude على %1$@، لذا لم يبدأ تسجيل دخول جديدًا فوقه. حاول مرة أخرى، وإذا تكرر ذلك، فأغلق Infinitary وافتحه من شريط Dock.";

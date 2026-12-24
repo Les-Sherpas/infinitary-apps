@@ -50,6 +50,8 @@
   "accountsClaudeAlreadyConnected": "이 Claude 계정은 이미 연결되어 있습니다. 다른 계정을 추가하려면 다른 Claude 계정으로 로그인하세요.",
   "accountsClaudeChecking": "Claude Code를 확인하는 중...",
   "accountsClaudeInstallFirst": "먼저 Claude Code 설치",
+  "accountsClaudeLoginCrashed": "이 컴퓨터의 Claude Code가 로그인하기 전에 오류로 멈췄어요({error}). 이 컴퓨터에서 Claude Code를 다시 설치하거나 업데이트한 다음 다시 시도해 주세요.",
+  "accountsClaudeLoginCrashedThere": "그 컴퓨터의 Claude Code가 로그인하기 전에 오류로 멈췄어요({error}). 그 컴퓨터에서 Claude Code를 다시 설치하거나 업데이트한 다음 다시 시도해 주세요.",
   "accountsClaudeLoginSilent": "Claude Code가 30초 안에 로그인 페이지를 열지 않아 로그인을 멈췄어요. Claude Code를 업데이트한 다음 다시 시도해 주세요.",
   "accountsClaudeLoginUnfinished": "Claude 로그인에 실패했어요. {here}의 인터넷 연결을 확인한 다음 다시 시도해 주세요.",
   "accountsClaudeLoginUnreadable": "Infinitary가 {here}의 Claude 로그인을 읽지 못해서 그 위에 새 로그인을 시작하지 않았어요. 다시 시도해 주세요. 계속 이러면 Infinitary를 종료하고 Dock에서 다시 열어 주세요.",

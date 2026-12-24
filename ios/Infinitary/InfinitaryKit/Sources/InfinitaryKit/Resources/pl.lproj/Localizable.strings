@@ -50,6 +50,8 @@
 "accountsClaudeAlreadyConnected" = "To konto Claude jest już połączone. Aby dodać kolejne, zaloguj się na inne konto Claude.";
 "accountsClaudeChecking" = "Sprawdzanie Claude Code...";
 "accountsClaudeInstallFirst" = "najpierw zainstaluj Claude Code";
+"accountsClaudeLoginCrashed" = "Claude Code na tym komputerze zatrzymał się z błędem, zanim zdążył się zalogować (%1$@). Zainstaluj ponownie lub zaktualizuj Claude Code na tym komputerze, a potem spróbuj ponownie.";
+"accountsClaudeLoginCrashedThere" = "Claude Code na tamtym komputerze zatrzymał się z błędem, zanim zdążył się zalogować (%1$@). Zainstaluj ponownie lub zaktualizuj Claude Code na tamtym komputerze, a potem spróbuj ponownie.";
 "accountsClaudeLoginSilent" = "Claude Code nie otworzył swojej strony logowania w ciągu pół minuty, więc logowanie zostało zatrzymane. Zaktualizuj Claude Code, a potem spróbuj ponownie.";
 "accountsClaudeLoginUnfinished" = "Claude nie zdołał się zalogować. Sprawdź połączenie z internetem na %1$@, a potem spróbuj ponownie.";
 "accountsClaudeLoginUnreadable" = "Infinitary nie mogło odczytać logowania Claude na %1$@, więc nie rozpoczęło nowego logowania w jego miejsce. Spróbuj ponownie – jeśli to się powtarza, zakończ Infinitary i otwórz je z Docka.";

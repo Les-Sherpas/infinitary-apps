@@ -50,6 +50,8 @@
 "accountsClaudeAlreadyConnected" = "Tento účet Claude je už připojen. Chcete-li přidat další, přihlaste se k jinému účtu Claude.";
 "accountsClaudeChecking" = "Ověřuje se Claude Code...";
 "accountsClaudeInstallFirst" = "nejdřív nainstalujte Claude Code";
+"accountsClaudeLoginCrashed" = "Claude Code na tomto počítači skončil s chybou dřív, než se stihl přihlásit (%1$@). Přeinstalujte nebo aktualizujte Claude Code na tomto počítači a zkuste to znovu.";
+"accountsClaudeLoginCrashedThere" = "Claude Code na tamtom počítači skončil s chybou dřív, než se stihl přihlásit (%1$@). Přeinstalujte nebo aktualizujte Claude Code na tamtom počítači a zkuste to znovu.";
 "accountsClaudeLoginSilent" = "Claude Code do půl minuty neotevřel svou přihlašovací stránku, a proto se přihlášení zastavilo. Aktualizujte Claude Code a zkuste to znovu.";
 "accountsClaudeLoginUnfinished" = "Přihlášení Claude selhalo. Zkontrolujte, zda je %1$@ připojený k internetu, a zkuste to znovu.";
 "accountsClaudeLoginUnreadable" = "Aplikace Infinitary nemohla přečíst přihlášení Claude, které má %1$@ uložené, a proto přes něj nespustila nové přihlášení. Zkuste to znovu – pokud se to bude opakovat, ukončete aplikaci Infinitary a otevřete ji z Docku.";

@@ -64,6 +64,7 @@ Both login paths bypass the credential cache when taking the before and after re
 Those reads keep prompting disabled; ordinary health and allowance reads retain their modification-date cache.
 A second Sign in while one is open is refused in a sentence, and a sign-in asks macOS nothing itself.
 When that sign-in ends with no reason, as the client's bare "Login failed: " when it cannot reach Claude, the person is told Claude failed: on this computer, to check its internet connection and try again (`claudeLoginUnfinishedText`); on a computer that runs work, to try again with the code Claude's sign-in page shows.
+When the client itself died in Node.js before signing in, its error stream ends in Node's footer ("Node.js v24.14.1") after a stack trace, whose last lines are no reason: the person is told Claude Code on this computer, or there, stopped with an error before it could sign in, with the stack's error line (such as "Error: Cannot find module ..."), and to reinstall or update Claude Code there (`accountsClaudeLoginCrashed`, `accountsClaudeLoginCrashedThere`, #1701).
 Neither sends the person to /login in the Terminal's Claude Code: that signs in `~/.claude`, and every sign-in here goes into the account's own folder.
 
 ### Each Claude account's own folder

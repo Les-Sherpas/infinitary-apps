@@ -53,6 +53,8 @@
     <string name="accountsClaudeAlreadyConnected">Dieses Claude-Konto ist bereits verbunden. Um ein weiteres hinzuzufügen, melde dich bei einem anderen Claude-Konto an.</string>
     <string name="accountsClaudeChecking">Claude Code wird geprüft...</string>
     <string name="accountsClaudeInstallFirst">zuerst Claude Code installieren</string>
+    <string name="accountsClaudeLoginCrashed">Claude Code auf diesem Computer wurde mit einem Fehler beendet, bevor es sich anmelden konnte (%1$s). Installiere Claude Code hier neu oder aktualisiere es und versuch es dann noch einmal.</string>
+    <string name="accountsClaudeLoginCrashedThere">Claude Code auf dem anderen Computer wurde mit einem Fehler beendet, bevor es sich anmelden konnte (%1$s). Installiere Claude Code dort neu oder aktualisiere es und versuch es dann noch einmal.</string>
     <string name="accountsClaudeLoginSilent">Claude Code hat seine Anmeldeseite nicht innerhalb einer halben Minute geöffnet, daher wurde die Anmeldung beendet. Aktualisiere Claude Code und versuch es dann noch einmal.</string>
     <string name="accountsClaudeLoginUnfinished">Claude konnte sich nicht anmelden. Prüf die Internetverbindung auf %1$s und versuch es dann noch einmal.</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary konnte die Claude-Anmeldung auf %1$s nicht lesen und hat deshalb keine neue Anmeldung darüber gestartet. Versuch es noch einmal – wenn es weiter passiert, beende Infinitary und öffne es über das Dock.</string>

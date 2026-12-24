@@ -55,6 +55,8 @@ object PhoneMessages {
     fun `accountsClaudeAlreadyConnected`(): String = PhoneWords.format("accountsClaudeAlreadyConnected", listOf())
     fun `accountsClaudeChecking`(): String = PhoneWords.format("accountsClaudeChecking", listOf())
     fun `accountsClaudeInstallFirst`(): String = PhoneWords.format("accountsClaudeInstallFirst", listOf())
+    fun `accountsClaudeLoginCrashed`(`error`: String): String = PhoneWords.format("accountsClaudeLoginCrashed", listOf(`error`))
+    fun `accountsClaudeLoginCrashedThere`(`error`: String): String = PhoneWords.format("accountsClaudeLoginCrashedThere", listOf(`error`))
     fun `accountsClaudeLoginSilent`(): String = PhoneWords.format("accountsClaudeLoginSilent", listOf())
     fun `accountsClaudeLoginUnfinished`(`here`: String): String = PhoneWords.format("accountsClaudeLoginUnfinished", listOf(`here`))
     fun `accountsClaudeLoginUnreadable`(`here`: String): String = PhoneWords.format("accountsClaudeLoginUnreadable", listOf(`here`))

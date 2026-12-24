@@ -50,6 +50,8 @@
 "accountsClaudeAlreadyConnected" = "This Claude account is already connected. To add another, sign in to a different Claude account.";
 "accountsClaudeChecking" = "Checking Claude Code...";
 "accountsClaudeInstallFirst" = "install Claude Code first";
+"accountsClaudeLoginCrashed" = "Claude Code on this computer stopped with an error before it could sign in (%1$@). Reinstall or update Claude Code here, then try again.";
+"accountsClaudeLoginCrashedThere" = "Claude Code there stopped with an error before it could sign in (%1$@). Reinstall or update Claude Code there, then try again.";
 "accountsClaudeLoginSilent" = "Claude Code didn't open its sign-in page within half a minute, so the sign-in stopped. Update Claude Code, then try again.";
 "accountsClaudeLoginUnfinished" = "Claude failed to sign in. Check the internet connection on %1$@, then try again.";
 "accountsClaudeLoginUnreadable" = "Infinitary couldn't read the Claude login on %1$@, so it didn't start a new sign-in over it. Try again - if it keeps happening, quit Infinitary and open it from the Dock.";

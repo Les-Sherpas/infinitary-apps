@@ -50,6 +50,8 @@
   {"said":{"m":"accountsClaudeAlreadyConnected"},"words":"This Claude account is already connected. To add another, sign in to a different Claude account."},
   {"said":{"m":"accountsClaudeChecking"},"words":"Checking Claude Code..."},
   {"said":{"m":"accountsClaudeInstallFirst"},"words":"install Claude Code first"},
+  {"said":{"m":"accountsClaudeLoginCrashed","a":{"error":"‹error›"}},"words":"Claude Code on this computer stopped with an error before it could sign in (‹error›). Reinstall or update Claude Code here, then try again."},
+  {"said":{"m":"accountsClaudeLoginCrashedThere","a":{"error":"‹error›"}},"words":"Claude Code there stopped with an error before it could sign in (‹error›). Reinstall or update Claude Code there, then try again."},
   {"said":{"m":"accountsClaudeLoginSilent"},"words":"Claude Code didn't open its sign-in page within half a minute, so the sign-in stopped. Update Claude Code, then try again."},
   {"said":{"m":"accountsClaudeLoginUnfinished","a":{"here":"‹here›"}},"words":"Claude failed to sign in. Check the internet connection on ‹here›, then try again."},
   {"said":{"m":"accountsClaudeLoginUnreadable","a":{"here":"‹here›"}},"words":"Infinitary couldn't read the Claude login on ‹here›, so it didn't start a new sign-in over it. Try again - if it keeps happening, quit Infinitary and open it from the Dock."},

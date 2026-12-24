@@ -53,6 +53,8 @@
     <string name="accountsClaudeAlreadyConnected">Esta cuenta de Claude ya está conectada. Para añadir otra, inicia sesión en una cuenta de Claude distinta.</string>
     <string name="accountsClaudeChecking">Comprobando Claude Code...</string>
     <string name="accountsClaudeInstallFirst">instala Claude Code primero</string>
+    <string name="accountsClaudeLoginCrashed">Claude Code se detuvo en esta computadora con un error antes de poder iniciar sesión (%1$s). Reinstala o actualiza Claude Code aquí y vuelve a intentarlo.</string>
+    <string name="accountsClaudeLoginCrashedThere">Claude Code se detuvo en esa computadora con un error antes de poder iniciar sesión (%1$s). Reinstala o actualiza Claude Code allí y vuelve a intentarlo.</string>
     <string name="accountsClaudeLoginSilent">Claude Code no abrió su página de inicio de sesión en medio minuto, así que el inicio de sesión se detuvo. Actualiza Claude Code y vuelve a intentarlo.</string>
     <string name="accountsClaudeLoginUnfinished">Claude no pudo iniciar sesión. Comprueba la conexión a internet en %1$s y vuelve a intentarlo.</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary no pudo leer el inicio de sesión de Claude en %1$s, así que no inició una nueva sesión encima. Vuelve a intentarlo; si sigue pasando, cierra Infinitary y ábrelo desde el Dock.</string>
