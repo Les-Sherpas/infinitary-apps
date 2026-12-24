@@ -430,6 +430,47 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
     }
   });
 
+  // INF-17304: a refused, reset or cut connection (curl's exits 7, 18, 52, 55 and 56) got a
+  // claim no whole answer, so it may ask again; a key file that went (exit 26) is a refusal,
+  // and no other command may repeat.
+  it("marks a lost connection recoverable only for native load claims", async () => {
+    const dir = scratchDir("infinitary-axi-transport-lost-");
+    const curl = join(dir, "curl");
+    // A reply cut off after its first words, as a claim the app had already admitted.
+    writeFileSync(
+      curl,
+      '#!/bin/sh\nprintf "0\\nstate: running\\n"\necho "curl: ($LOST) lost" >&2\nexit "$LOST"\n',
+      { mode: 0o700 },
+    );
+    const launcher = readFileSync(join(BIN_DIR, "infinitary-axi"), "utf8").replace(
+      "curl=/usr/bin/curl",
+      `curl='${curl.replaceAll("'", "'\"'\"'")}'`,
+    );
+    for (const name of ["infinitary-load-axi", "infinitary-browser-axi"])
+      writeFileSync(join(dir, name), launcher, { mode: 0o700 });
+    const channel = await openChannel();
+    const lost = { ...channel.grant("transport", { browser: standIn("Sign up") }), path: [dir] };
+    const claim = ["claim", "--pid", "1", "--processors", "2", "--memory-mib", "2048"];
+    const codes: Record<string, unknown> = {};
+    for (const exit of ["7", "18", "52", "55", "56", "26"]) {
+      const answer = await shell(lost, claim, { LOST: exit }, "infinitary-load-axi");
+      expect(answer.exitCode).toBe(1);
+      expect(answer.stdout).not.toContain("state: running");
+      codes[exit] = (decode(answer.stdout) as { code: unknown }).code;
+    }
+    expect(codes).toEqual({
+      "7": "CLAIM_UNREACHED",
+      "18": "CLAIM_UNREACHED",
+      "52": "CLAIM_UNREACHED",
+      "55": "CLAIM_UNREACHED",
+      "56": "CLAIM_UNREACHED",
+      "26": "NO_CHANNEL",
+    });
+    const click = await shell(lost, ["click", "@g1:e2"], { LOST: "56" });
+    expect(click.exitCode).toBe(1);
+    expect(decode(click.stdout)).toMatchObject({ code: "NO_CHANNEL" });
+  });
+
   // INF-8835: a command process per ask cost waiting runs about four processors.
   // The wrapper's claims, receipts and peak requests are answered by the app itself; its other
   // commands still run in a process of their own.

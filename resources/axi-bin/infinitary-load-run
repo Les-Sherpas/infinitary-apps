@@ -341,7 +341,13 @@ if [ -r "/proc/$$/winpid" ]; then
 fi
 last=
 retryDelay=
-# Set once the crewmate was told the run waits, so its start is told too.
+# Claims in a row whose connection was lost, and how many end the run: about
+# five minutes at the app's two-second cadence. Counted in claims rather than
+# by the clock, so a computer's sleep never passes for the app staying away.
+lost=0
+lostLimit=150
+# Set once the app answered that the run waits, or a claim timed out: the
+# crewmate was told, so its start is told too, and a lost connection may ask again.
 queued=
 # The five-minute step of the wait last shown, so a long quiet wait still says how long it has waited.
 toldStep=
@@ -377,7 +383,29 @@ while :; do
   if [ "$code" -ne 0 ]; then
     # Only the claim's typed interruption is recoverable. Keep this group and
     # its declaration; a late host reply cannot launch the payload from here.
+    # A lost connection is recoverable once an earlier claim was answered or
+    # timed out, since the app may finish a timed-out claim: this run can hold a
+    # place, which the line keeps while this group lives. An app that quit took
+    # the task's key with it, so only one that stays away without quitting
+    # reaches the limit.
+    if [ "$failure" = CLAIM_UNREACHED ] && [ -n "$queued" ]; then
+      lost=$((lost + 1))
+      if [ "$lost" -ge "$lostLimit" ]; then
+        printf '%s\n' "$answer" >&2
+        printf 'ended: Infinitary could not be reached %s times in a row, so this run stopped waiting in line; its program never started\n' "$lost" >&2
+        exit "$code"
+      fi
+      # Said once for each loss: curl's words name a changing number of milliseconds.
+      if [ "$lost" -eq 1 ]; then
+        printf '%s\nstate: waiting; this run lost its connection to Infinitary and asks again every %s seconds\n' "$answer" "${retryDelay:-2}" >&2
+        last=
+      fi
+      # A transport timeout brings no cadence; two seconds is the app's own.
+      sleep "${retryDelay:-2}"
+      continue
+    fi
     if [ "$failure" != CLAIM_UNAVAILABLE ]; then printf '%s\n' "$answer" >&2; exit "$code"; fi
+    lost=0
     if [ "$shown" != "$last" ]; then printf '%s\n' "$answer" >&2; last=$shown; queued=1; fi
     if [ -n "$delay" ]; then retryDelay=$delay; fi
     # A first transport timeout has already waited out curl's bound and may
@@ -388,6 +416,7 @@ while :; do
     fi
     continue
   fi
+  lost=0
   case $state in
     running)
       [ -n "$hold" ] || invalid 'The app answered without the run’s hold.'
