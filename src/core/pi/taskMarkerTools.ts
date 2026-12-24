@@ -3,8 +3,8 @@ import { MARKER_MAX_CHARS, MARKERS_MAX, markerRefusal } from "../tasks/taskMarke
 
 /**
  * A task's markers as the task tools take them (docs/task-record.md, "A
- * task's markers"): the list a filing or an edit sets, and the two list
- * reads that find a task by one.
+ * task's markers"): the list a filing sets, and the two list reads that
+ * find a task by one.
  */
 
 /** The markers a filing gives its task, asked for alike by every tool that files one. */

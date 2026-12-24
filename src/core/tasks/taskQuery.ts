@@ -563,7 +563,7 @@ async function windowRows(
     });
     if (row) rows.push(row);
   }
-  return rows;
+  return step(() => withMatchingMarkers(tasks, input, rows));
 }
 
 async function withFirstTag(

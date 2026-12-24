@@ -513,6 +513,38 @@ describe("the tasks query's steps", () => {
   });
 });
 
+// INF-16593's approved plan, part task-markers: a list by marker gives "each row
+// with its matching markers", and a carried marker names the key it came from.
+// A review window builds its rows apart from other lists, its first page and its later ones.
+describe("a review window listed by marker", () => {
+  it("names each row's matching markers and where a carried one came from, on the first page and a later one", async () => {
+    const { tasks } = setup();
+    for (const [id, title] of [
+      ["presses", "Count the meter's long presses"],
+      ["wider", "Count every press on the meter once"],
+      ["label", "Fix the meter's label"],
+    ] as const)
+      seedTask(tasks, { id, title, status: "running" });
+    tasks.replaceMarkers("presses", ["item:2065"], "crewmate");
+    tasks.replaceMarkers("label", ["item:2065", "sweep:2026-12"], "crewmate");
+    tasks.graph.link("presses", "wider", "replaced-by", "firstmate");
+    tasks.close("presses", { status: "done", reason: "superseded", actor: "firstmate" });
+    const from = tasks.get("presses")?.key;
+    expect(from).toBeTruthy();
+    const window = { since: 0, marker: "item:2065", status: "live" as const };
+    const markersById = (rows: { task_id: string; matching_markers?: unknown }[]) =>
+      Object.fromEntries(rows.map((row) => [row.task_id, row.matching_markers]));
+
+    const first = await queryTasksAsync(tasks, { ...window, snapshot: true });
+    expect(markersById(first.rows)).toEqual({
+      wider: [{ marker: "item:2065", from }],
+      label: [{ marker: "item:2065" }],
+    });
+    const later = await queryTasksAsync(tasks, { ...window, ids: ["wider"] });
+    expect(markersById(later.rows)).toEqual({ wider: [{ marker: "item:2065", from }] });
+  });
+});
+
 // INF-1607: a reader that collects done tasks page by page sees each one once,
 // past the first page (moved here when the release check that relied on it retired).
 describe("task query pages (INF-1607)", () => {
