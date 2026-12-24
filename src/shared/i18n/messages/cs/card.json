@@ -676,6 +676,13 @@
     "other": "{count} dalších oddílů"
   },
   "cardRevisionLineNamed": "„{name}“",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "one": "„{name} {number}“",
+    "few": "„{name} {number}“",
+    "many": "„{name} {number}“",
+    "other": "„{name} {number}“"
+  },
   "cardRevisionLinePreview": "náhled",
   "cardRevisionLineQuestion": "otázka",
   "cardRevisionLineQuiet": "Změněno: {parts}; otázka a její volby zůstaly beze změny",

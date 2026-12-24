@@ -1125,6 +1125,7 @@ object PhoneMessages {
     fun `cardRevisionLineChoices`(): String = PhoneWords.format("cardRevisionLineChoices", listOf())
     fun `cardRevisionLineMoreSections`(`count`: Int): String = PhoneWords.format("cardRevisionLineMoreSections", listOf(`count`), count = `count`)
     fun `cardRevisionLineNamed`(`name`: String): String = PhoneWords.format("cardRevisionLineNamed", listOf(`name`))
+    fun `cardRevisionLineNamedNumbered`(`name`: String, `number`: Int): String = PhoneWords.format("cardRevisionLineNamedNumbered", listOf(`name`, `number`), count = `number`)
     fun `cardRevisionLinePreview`(): String = PhoneWords.format("cardRevisionLinePreview", listOf())
     fun `cardRevisionLineQuestion`(): String = PhoneWords.format("cardRevisionLineQuestion", listOf())
     fun `cardRevisionLineQuiet`(`parts`: String): String = PhoneWords.format("cardRevisionLineQuiet", listOf(`parts`))

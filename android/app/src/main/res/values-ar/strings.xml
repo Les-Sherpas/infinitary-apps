@@ -1571,6 +1571,14 @@
         <item quantity="other">%1$s قسم آخر</item>
     </plurals>
     <string name="cardRevisionLineNamed">«%1$s»</string>
+    <plurals name="cardRevisionLineNamedNumbered">
+        <item quantity="zero">«%1$s %2$s»</item>
+        <item quantity="one">«%1$s %2$s»</item>
+        <item quantity="two">«%1$s %2$s»</item>
+        <item quantity="few">«%1$s %2$s»</item>
+        <item quantity="many">«%1$s %2$s»</item>
+        <item quantity="other">«%1$s %2$s»</item>
+    </plurals>
     <string name="cardRevisionLinePreview">المعاينة</string>
     <string name="cardRevisionLineQuestion">السؤال</string>
     <string name="cardRevisionLineQuiet">عُدِّل: %1$s؛ السؤال وخياراته لم تتغيّر</string>

@@ -1440,3 +1440,11 @@ A migration adds nullable `captain_asks.call_turn`, the key of the call's turn a
 It is null on every message saved before it, which reads as a message with no turn, and `AskStore` is its only writer; no published view reads it.
 The conversation and the last turn carry it as an optional `callTurn`, which an older view drops.
 An older build refuses the profile at the existing startup boundary, because its migration history names a migration it does not know ("Before services start"); dropping the column reverses it.
+
+## A card thread line's fact
+
+A migration adds `said_json` to `card_messages`, null on every existing line, which reads its `text` as saved; `CardThreadStore` is its only writer (docs/i18n.md, "Saved facts").
+A revision's host line saves its English in `text` and the fact it was worded from in `said_json`, so the window words it in its own language when it shows it.
+No published view reads the column; an older build refuses the profile, because its migration history names a migration it does not know ("Before services start"), and undoing the migration drops the column.
+A desktop or phone connected to this home that does not list `thread-line-said` gets the line worded in the home's language, as it was saved before (`threadLinesFor`).
+The format revision stays at 1.

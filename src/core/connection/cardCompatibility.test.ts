@@ -11,8 +11,9 @@ import {
 } from "@shared/cards";
 import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
 import { OWN_SPELLING } from "@shared/codeNames";
+import { setCurrentLanguage } from "@shared/i18n/current";
 import { THROUGH_THE_COMMAND } from "@shared/through";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
   ANNOTATION_BODY,
@@ -21,6 +22,7 @@ import {
   ANNOTATION_DRAWING_CAPTION,
   ANNOTATION_WORDS,
 } from "../../../tests/fixtures/cardAnnotations";
+import { revisionLine } from "../orchestrator/revisionLine";
 import {
   cardPushFor,
   legacyCardSnapshot,
@@ -724,6 +726,80 @@ describe("sent files compatibility", () => {
     expect(olderPast.parse(older)).toEqual({ ...past, carried: {} });
     const reads = [CHOICE_ATTACHMENTS, SENT_PICTURES, SENT_FILES];
     expect(pastCardFor("inf:cards:past", past, reads)).toEqual(past);
+  });
+});
+
+// INF-16972 (`thread-line-said.md`): a revision's thread line is saved in
+// English beside the fact it was worded from, which an older desktop's strict
+// decoder cannot read and a phone does not word, so a view that does not list
+// the change gets the line worded in the home's language, as it was saved.
+describe("thread line fact compatibility", () => {
+  afterEach(() => setCurrentLanguage("en"));
+  const body = "<h2>Sign-in</h2><p>Use your connected account.</p>";
+  const line = revisionLine(
+    { title: "Earlier project checks", body, actions: [{ id: "wait", label: "Keep waiting" }] },
+    {
+      title: "Review the project checks",
+      body,
+      actions: [
+        { id: "wait", label: "Keep waiting" },
+        { id: "leave", label: "Leave it" },
+      ],
+    },
+  );
+  const revised = cardThreadSchema.parse({
+    cardId: "card-checks",
+    messages: [{ id: 7, cardId: "card-checks", who: "host", ...line, at: 2 }],
+  });
+  const strictLine = cardMessageSchema.omit({ said: true }).strict();
+  const lineReads = {
+    sharing: true,
+    annotations: true,
+    through: true,
+    throughVoice: true,
+    skipped: true,
+    places: true,
+    sent: true,
+    sentFiles: true,
+  };
+
+  it("gives a view without the change the line in the home's language and no fact", () => {
+    setCurrentLanguage("de");
+    const older = threadLinesFor(revised, { ...lineReads, said: false }) as typeof revised;
+    expect(strictLine.parse(older.messages[0])).toEqual(older.messages[0]);
+    expect(older.messages[0]?.text).toBe("Titel und Auswahl geändert");
+    expect(threadLinesFor(revised, { ...lineReads, said: true })).toEqual(revised);
+    expect(revised.messages[0]?.text).toBe("Changed the title and the choices");
+  });
+
+  it("does the same to a pushed thread", () => {
+    setCurrentLanguage("de");
+    const channel = "inf:cards:thread";
+    const entry = {
+      seq: 1,
+      channel,
+      frame: JSON.stringify({ t: "push", seq: 1, channel, payload: revised }),
+    };
+    const reads = {
+      updates: true,
+      ended: true,
+      annotations: true,
+      files: true,
+      fileOrigins: true,
+      through: true,
+      throughVoice: true,
+      skipped: true,
+      places: true,
+      liveReads: true,
+      answeredByCrewmate: true,
+      sent: true,
+      sentFiles: true,
+    };
+    const pushed = (lineSaid: boolean) =>
+      JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, lineSaid })).payload;
+    expect(pushed(false).messages[0]).not.toHaveProperty("said");
+    expect(pushed(false).messages[0]?.text).toBe("Titel und Auswahl geändert");
+    expect(pushed(true)).toEqual(revised);
   });
 });
 

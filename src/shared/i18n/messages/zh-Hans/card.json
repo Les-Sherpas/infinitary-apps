@@ -577,6 +577,10 @@
     "other": "另外 {count} 个小节"
   },
   "cardRevisionLineNamed": "“{name}”",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "other": "“{name} {number}”"
+  },
   "cardRevisionLinePreview": "预览",
   "cardRevisionLineQuestion": "问题",
   "cardRevisionLineQuiet": "修改了{parts}；问题和选项没有变化",

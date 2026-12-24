@@ -610,6 +610,11 @@
     "other": "{count} weitere Abschnitte"
   },
   "cardRevisionLineNamed": "„{name}“",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "one": "„{name} {number}“",
+    "other": "„{name} {number}“"
+  },
   "cardRevisionLinePreview": "Vorschau",
   "cardRevisionLineQuestion": "Frage",
   "cardRevisionLineQuiet": "{parts} geändert; Frage und Auswahl unverändert",

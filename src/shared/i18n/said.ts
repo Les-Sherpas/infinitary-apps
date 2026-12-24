@@ -64,28 +64,59 @@ export const SAID_LIST = "[list]";
 type BareMessage = { [N in MessageName]: InputOf<N> extends undefined ? N : never }[MessageName];
 
 /**
- * Messages with no blanks of their own, worded as one list where the fact is
- * shown: "the checks and the cost limit" in English, the reader's own list in
- * another language (`formatList`). It is a message part named `SAID_LIST`
- * whose fills are the listed names under "0", "1" and on, so it keeps the
- * shape every reader already checks: a reader from before has no message by
- * that name and shows the English saved beside the fact.
+ * The app's own names worded as one list where the fact is shown: "the
+ * checks and the cost limit" in English, the reader's own list in another
+ * language (`formatList`). It is a message part named `SAID_LIST` whose
+ * fills are the listed names under "0", "1" and on, and what a listed
+ * message fills under its place and its blank's name ("1.name"), as a tally
+ * keeps them, so it keeps the shape every reader already checks: a reader
+ * from before has no message by that name and shows the English saved beside
+ * the fact.
  */
-export function saidList(names: readonly [BareMessage, ...BareMessage[]]): SaidPart {
-  return { m: SAID_LIST, a: Object.fromEntries(names.map((name, at) => [String(at), name])) };
+export function saidList(
+  items: readonly [BareMessage | SaidPart, ...(BareMessage | SaidPart)[]],
+): SaidPart {
+  return {
+    m: SAID_LIST,
+    a: numbered(items.map((item) => (typeof item === "string" ? { m: item } : item))),
+  };
 }
 
-/** A list fill in the reader's language, or undefined when any of its names is not a message this catalog words alone. */
-function wordList(fills: SaidPart["a"]): string | undefined {
+/** Each part's name under its place, and what it fills under its place and its blank's name. */
+function numbered(parts: readonly SaidPart[]): NonNullable<SaidPart["a"]> {
+  const a: NonNullable<SaidPart["a"]> = {};
+  for (const [at, part] of parts.entries()) {
+    a[String(at)] = part.m;
+    for (const [blank, value] of Object.entries(part.a ?? {})) a[`${at}.${blank}`] = value;
+  }
+  return a;
+}
+
+/**
+ * Each numbered part's words in the reader's language (`numbered`), or
+ * undefined when there are none or any is one this catalog cannot word.
+ */
+function wordNumbered(fills: SaidPart["a"]): string[] | undefined {
   const given = fills ?? {};
   const items: string[] = [];
-  for (let at = 0; at < Object.keys(given).length; at++) {
+  for (let at = 0; given[String(at)] !== undefined; at++) {
     const name = given[String(at)];
-    const item = typeof name === "string" ? wordSaid({ m: name }) : undefined;
+    if (typeof name !== "string") return undefined;
+    const lead = `${at}.`;
+    const own = Object.entries(given).flatMap(([key, value]) =>
+      key.startsWith(lead) ? [[key.slice(lead.length), value] as const] : [],
+    );
+    const item = wordSaid(own.length ? { m: name, a: Object.fromEntries(own) } : { m: name });
     if (item === undefined) return undefined;
     items.push(item);
   }
-  return items.length ? formatList(items) : undefined;
+  return items.length ? items : undefined;
+}
+
+/** A list fill in the reader's language, or undefined when it is empty or any of its items is not one this catalog words. */
+function wordList(fills: SaidPart["a"]): string | undefined {
+  const items = wordNumbered(fills);
+  return items && formatList(items);
 }
 
 /**
@@ -106,30 +137,12 @@ export const SAID_TALLY = "[tally]";
  * message by that name and shows the English saved beside the fact.
  */
 export function saidTally(parts: readonly SaidPart[]): SaidPart {
-  const a: NonNullable<SaidPart["a"]> = {};
-  for (const [at, part] of parts.entries()) {
-    a[String(at)] = part.m;
-    for (const [blank, value] of Object.entries(part.a ?? {})) a[`${at}.${blank}`] = value;
-  }
-  return { m: SAID_TALLY, a };
+  return { m: SAID_TALLY, a: numbered(parts) };
 }
 
 /** A tally fill in the reader's language, or undefined when it is empty or any of its messages is one this catalog cannot word. */
 function wordTally(fills: SaidPart["a"]): string | undefined {
-  const given = fills ?? {};
-  const items: string[] = [];
-  for (let at = 0; given[String(at)] !== undefined; at++) {
-    const name = given[String(at)];
-    if (typeof name !== "string") return undefined;
-    const lead = `${at}.`;
-    const own = Object.entries(given).flatMap(([key, value]) =>
-      key.startsWith(lead) ? [[key.slice(lead.length), value] as const] : [],
-    );
-    const item = wordSaid(own.length ? { m: name, a: Object.fromEntries(own) } : { m: name });
-    if (item === undefined) return undefined;
-    items.push(item);
-  }
-  return items.length ? items.join(" · ") : undefined;
+  return wordNumbered(fills)?.join(" · ");
 }
 
 /**
