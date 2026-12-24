@@ -598,6 +598,7 @@
 "batchesPanelWhoStalled" = "没有任何进展在推动这批改动：%1$@ 已停下，也没有检查在运行。";
 "batchesPanelWhoUnconfirmed" = "项目托管处没有确认合并。没有再次发送任何内容：重试会发送一次新的合并。";
 "batchesReadWords" = "你已批准改动的批量拉取请求";
+"batchesRetryApprovalEnded" = "%3$@ 没有重新合成，所以未推送任何内容：这批改动暂缓在 %1$@ 时，%2$@ 的批准已结束。请在该版本上重新批准 %2$@，或把批准已结束的改动退回；之后批准的版本会排队等待下一批。";
 "bedrockAddressInvalid" = "这个地址无法使用：请写出完整地址，以 https:// 开头，不要包含登录信息、查询或 #。";
 "bedrockAddressMoved" = "%1$@ 现在指向的地方与你批准时不同。请重新登录 Amazon Bedrock 来批准它。";
 "bedrockAddressNotFound" = "找不到 %1$@。";

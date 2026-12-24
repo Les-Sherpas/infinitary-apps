@@ -462,7 +462,7 @@ export function createOwnBatches(owners: {
           facts: { ...facts, fix: target?.key || taskId },
         });
     },
-    repairRefused: ({ repo, open, kind, taskId, head, reason, cause, base, trial }) => {
+    repairRefused: ({ repo, open, kind, taskId, head, reason, cause, base, trial, repairOnly }) => {
       const label =
         open.number === undefined
           ? undefined
@@ -485,7 +485,8 @@ export function createOwnBatches(owners: {
         ...(trial ? { trial } : {}),
       };
       const target = tasks.get(taskId);
-      if (target && !TaskService.isClosed(target)) owners.inbox.enqueue(taskId, { facts });
+      if (!repairOnly && target && !TaskService.isClosed(target))
+        owners.inbox.enqueue(taskId, { facts });
       const repair = open.repair ? tasks.get(open.repair) : undefined;
       if (repair && repair.id !== taskId && !TaskService.isClosed(repair))
         owners.inbox.enqueue(repair.id, {

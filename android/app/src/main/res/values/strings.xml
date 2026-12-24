@@ -725,6 +725,7 @@
     <string name="batchesPanelWhoStalled">Nothing is moving this batch: %1$s stopped and no checks are running.</string>
     <string name="batchesPanelWhoUnconfirmed">Where your project lives, the merge was not confirmed. Nothing was sent again: Try again sends a new merge.</string>
     <string name="batchesReadWords">your batches of approved changes</string>
+    <string name="batchesRetryApprovalEnded">%3$s was not combined again and nothing was pushed, because the approval of %2$s ended while the batch was held at %1$s. Approve %2$s again at that version, or send back the change whose approval ended; a version approved later waits in line for the next batch.</string>
     <string name="bedrockAddressInvalid">That address cannot be used: write it whole, starting with https://, with no sign-in, query or # in it.</string>
     <string name="bedrockAddressMoved">%1$s now points somewhere other than when you approved it. Sign in to Amazon Bedrock again to approve it.</string>
     <string name="bedrockAddressNotFound">%1$s could not be found.</string>

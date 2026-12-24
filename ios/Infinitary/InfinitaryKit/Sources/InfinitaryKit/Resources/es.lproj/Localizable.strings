@@ -598,6 +598,7 @@
 "batchesPanelWhoStalled" = "Nada está moviendo este lote: %1$@ se detuvo y no hay comprobaciones en curso.";
 "batchesPanelWhoUnconfirmed" = "Donde se aloja tu proyecto, no se confirmó la fusión. No se volvió a enviar nada: Volver a intentar envía una fusión nueva.";
 "batchesReadWords" = "tus lotes de cambios aprobados";
+"batchesRetryApprovalEnded" = "%3$@ no se combinó de nuevo, así que no se envió nada: la aprobación de %2$@ terminó mientras el lote estaba retenido en %1$@. Vuelve a aprobar %2$@ en esa versión o devuelve el cambio cuya aprobación terminó; una versión aprobada después espera en la fila para el siguiente lote.";
 "bedrockAddressInvalid" = "Esa dirección no se puede usar: escríbela completa, empezando por https://, sin inicio de sesión, consulta ni #.";
 "bedrockAddressMoved" = "%1$@ ahora apunta a un lugar distinto del que aprobaste. Vuelve a iniciar sesión en Amazon Bedrock para aprobarlo.";
 "bedrockAddressNotFound" = "No se encontró %1$@.";

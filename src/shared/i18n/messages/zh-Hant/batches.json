@@ -221,5 +221,6 @@
   "batchesPanelWhoSentBack": "{key} 移除了未通過的變更，正在修正其餘部分。",
   "batchesPanelWhoStalled": "沒有任何進展在推動這個批次：{key} 已停下，也沒有檢查在執行。",
   "batchesPanelWhoUnconfirmed": "專案所在處沒有確認合併。沒有再次傳送任何內容：再試一次會傳送一次新的合併。",
-  "batchesReadWords": "你已核准變更的批次"
+  "batchesReadWords": "你已核准變更的批次",
+  "batchesRetryApprovalEnded": "{label} 沒有重新合成，所以沒有傳送任何內容：批次暫緩在 {head} 時，{keys} 的核准已結束。請在該版本上重新核准 {keys}，或把核准已結束的變更退回；之後核准的版本會排隊等待下一個批次。"
 }

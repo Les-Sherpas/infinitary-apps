@@ -20,6 +20,7 @@ import type { Forge } from "../forge";
 import type { BatchesOptions } from "./batches";
 import type { Combined, pushBatch } from "./combine";
 import {
+  approvalRefused,
   clearMemberRefusal,
   declarationOf,
   declared,
@@ -86,17 +87,39 @@ export interface HeldAnswersOwner {
   taskNote: (taskId: string, line: string | Said) => void;
   sentBack: (change: BatchMember, sent: BatchSendBack, earlier: BatchSendBack[]) => void;
   settle: (taskIds: string[]) => void;
-  repairRefused?: (refused: {
-    repo: RepoView;
-    open: OpenBatch;
-    kind: "fix" | "member";
-    taskId: string;
-    head: string;
-    reason: string;
-    cause?: "approval" | "combine";
-    base?: string;
-    trial?: true;
-  }) => void;
+  /** A task as the batch's words name it (`memberName`). */
+  name: (record: BatchRecord, taskId: string) => string;
+  repairRefused?: BatchesOptions["repairRefused"];
+}
+
+/**
+ * A repair recorded while a held member's approval-ended refusal stands hears that refusal once,
+ * as the repair recorded before it did when the refusal was recorded (`reconcileCurrentApprovals`).
+ * The member's own crewmate already heard it, so only the new repair is told.
+ */
+function tellLaterRepair(
+  owner: HeldAnswersOwner,
+  repoId: string,
+  before: BatchRecord,
+  after: BatchRecord,
+): void {
+  const open = after.open;
+  const repair = open?.repair;
+  const repo = owner.repo(repoId);
+  if (!repo || !open?.hold || !repair || repair === before.open?.repair) return;
+  for (const member of approvalRefused(after)) {
+    if (!member.refusal || member.taskId === repair) continue;
+    owner.repairRefused?.({
+      repo,
+      open,
+      kind: "member",
+      taskId: member.taskId,
+      head: member.refusal.head,
+      reason: member.refusal.reason,
+      cause: "approval",
+      repairOnly: true,
+    });
+  }
 }
 
 export async function declareFixAnswer(
@@ -107,14 +130,19 @@ export async function declareFixAnswer(
   held?: string,
 ): Promise<string | undefined> {
   let refused: string | undefined;
-  await owner.write(repoId, taskId, (record) => {
+  let told: { before: BatchRecord; after: BatchRecord } | undefined;
+  const wrote = await owner.write(repoId, taskId, (record) => {
     const hold = record.open?.hold;
     // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
     if (!hold) refused = "No batch of this project is held, so there is nothing to fix.";
     else if (held && hold.head !== held) refused = BATCH_WORDS.ended;
+    if (refused) return record;
     // The task that declared the fix is the hold's repair (`OpenBatch.repair`).
-    return refused ? record : repaired(declared(record, taskId, at), taskId);
+    const after = repaired(declared(record, taskId, at), taskId);
+    told = { before: record, after };
+    return after;
   });
+  if (wrote && told) tellLaterRepair(owner, repoId, told.before, told.after);
   if (!refused) void owner.pass(repoId);
   return refused;
 }
@@ -196,13 +224,17 @@ export async function markRepairAnswer(
   taskId: string,
 ): Promise<string | undefined> {
   let refused: string | undefined;
-  await owner.write(repoId, taskId, (record) => {
+  let told: { before: BatchRecord; after: BatchRecord } | undefined;
+  const wrote = await owner.write(repoId, taskId, (record) => {
     if (!record.open?.hold) {
       refused = BATCH_WORDS.noRepairHeld;
       return record;
     }
-    return repaired(record, taskId);
+    const after = repaired(record, taskId);
+    told = { before: record, after };
+    return after;
   });
+  if (wrote && told) tellLaterRepair(owner, repoId, told.before, told.after);
   return refused;
 }
 
@@ -253,10 +285,11 @@ export async function declarePassedAnswer(
   // The withdrawal goes in the same turn, so no pass starts between the two and a slow pass
   // cannot leave it waiting until it is dropped.
   await owner.serial(repoId, declareFix ?? withdrawFix, async () => {
-    const next = passedOn(owner.record(repoId));
+    const before = owner.record(repoId);
+    const next = passedOn(before);
     if (refused) return;
     if (!withdrawFix) {
-      owner.save(repoId, next);
+      tellLaterRepair(owner, repoId, before, owner.save(repoId, next));
       return;
     }
     const done = await applyFixWithdrawal(owner, owner.repo(repoId), next, withdrawFix, true);
@@ -264,7 +297,7 @@ export async function declarePassedAnswer(
       refused = "no-fix";
       return;
     }
-    owner.save(repoId, done.record);
+    tellLaterRepair(owner, repoId, before, owner.save(repoId, done.record));
     owner.settle([withdrawFix]);
   });
   if (!refused) void owner.pass(repoId);
@@ -318,6 +351,15 @@ export async function answerHeldBatch(
       }
       const afterRetry = await owner.recombine(repo, record, "retry");
       owner.clashesEnded(repoId);
+      // The approval-ended stop pushes nothing on Try again too, so the answer says why and what
+      // passes rather than reading as done (docs/principles.md, "A refusal carries what passes").
+      const ended = approvalRefused(afterRetry);
+      if (afterRetry.open?.hold && ended.length > 0)
+        return BATCH_WORDS.retryApprovalEnded(
+          label,
+          ended.map((member) => owner.name(afterRetry, member.taskId)),
+          afterRetry.open.head,
+        );
       if (!afterRetry.open?.hold) owner.note(BATCH_WORDS.retried(repo.name, label));
       return undefined;
     }
@@ -351,7 +393,7 @@ export async function answerHeldBatch(
       sent.push({ member, entry: done.sent, earlier });
     }
     // Held for the fix: the next pass combines once it is approved (`follow`).
-    owner.save(
+    const saved = owner.save(
       repoId,
       declareFix
         ? (() => {
@@ -362,6 +404,7 @@ export async function answerHeldBatch(
           })()
         : next,
     );
+    tellLaterRepair(owner, repoId, record, saved);
     for (const { member, entry, earlier } of sent) {
       owner.note(BATCH_WORDS.sentBack(repo.name, member.title, entry.reason));
       owner.taskNote(member.taskId, BATCH_WORDS.sentBackTask(entry.reason));

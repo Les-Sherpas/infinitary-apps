@@ -849,6 +849,7 @@
     <string name="batchesPanelWhoStalled">لا شيء يحرّك هذه الدفعة: توقّف %1$s ولا تعمل أي فحوصات.</string>
     <string name="batchesPanelWhoUnconfirmed">لم يُؤكَّد الدمج حيث يُستضاف مشروعك. لم يُرسل شيء مرة أخرى: إعادة المحاولة ترسل دمجًا جديدًا.</string>
     <string name="batchesReadWords">دفعاتك من التغييرات المعتمدة</string>
+    <string name="batchesRetryApprovalEnded">لم تُجمع %3$s من جديد، فلم يُرسل شيء: انتهت موافقة %2$s بينما كانت الدفعة معلّقة عند %1$s. وافق على %2$s مجددًا عند تلك النسخة، أو أرجع التغيير الذي انتهت موافقته؛ والنسخة التي تُوافق عليها لاحقًا تنتظر في الصف للدفعة التالية.</string>
     <string name="bedrockAddressInvalid">لا يمكن استخدام هذا العنوان: اكتبه كاملًا مبتدئًا بـ https://، دون بيانات دخول أو استعلام أو #.</string>
     <string name="bedrockAddressMoved">يشير %1$s الآن إلى مكان غير الذي وافقت عليه. سجّل الدخول إلى Amazon Bedrock مجددًا للموافقة عليه.</string>
     <string name="bedrockAddressNotFound">تعذّر العثور على %1$s.</string>

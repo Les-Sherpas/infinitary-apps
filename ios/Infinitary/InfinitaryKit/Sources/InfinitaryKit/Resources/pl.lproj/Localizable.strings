@@ -598,6 +598,7 @@
 "batchesPanelWhoStalled" = "Nic nie posuwa tego pakietu naprzód: zadanie %1$@ się zatrzymało i żadne kontrole nie trwają.";
 "batchesPanelWhoUnconfirmed" = "Tam, gdzie znajduje się twój projekt, nie potwierdzono scalenia. Niczego nie wysłano ponownie: „Spróbuj ponownie” wyśle nowe scalenie.";
 "batchesReadWords" = "twoje pakiety zatwierdzonych zmian";
+"batchesRetryApprovalEnded" = "Pakietu %3$@ nie połączono ponownie, więc niczego nie wypchnięto: zatwierdzenie zadania %2$@ wygasło, gdy pakiet był wstrzymany na %1$@. Zatwierdź %2$@ ponownie w tej wersji albo odeślij zmianę, której zatwierdzenie wygasło; wersja zatwierdzona później czeka w kolejce na następny pakiet.";
 "bedrockAddressInvalid" = "Tego adresu nie można użyć: wpisz go w całości, zaczynając od https://, bez danych logowania, zapytania i znaku #.";
 "bedrockAddressMoved" = "Adres %1$@ wskazuje teraz inne miejsce niż w chwili, gdy został przez ciebie zatwierdzony. Zaloguj się ponownie do Amazon Bedrock, aby go zatwierdzić.";
 "bedrockAddressNotFound" = "Nie znaleziono adresu %1$@.";

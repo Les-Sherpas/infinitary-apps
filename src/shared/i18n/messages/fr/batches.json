@@ -255,5 +255,6 @@
   "batchesPanelWhoSentBack": "{key} a retiré les changements en échec et corrige le reste.",
   "batchesPanelWhoStalled": "Rien ne fait avancer ce lot : {key} s’est arrêté et aucune vérification ne tourne.",
   "batchesPanelWhoUnconfirmed": "La fusion n’a pas été confirmée là où votre projet est hébergé. Rien n’a été renvoyé : Réessayer envoie une nouvelle fusion.",
-  "batchesReadWords": "vos lots de modifications approuvées"
+  "batchesReadWords": "vos lots de modifications approuvées",
+  "batchesRetryApprovalEnded": "{label} n’a pas été regroupé de nouveau, donc rien n’a été poussé : l’approbation de {keys} a pris fin pendant que le lot était retenu à {head}. Approuvez de nouveau {keys} à cette version, ou renvoyez la modification dont l’approbation a pris fin ; une version approuvée plus tard attend dans la file le prochain lot."
 }

@@ -221,5 +221,6 @@
   "batchesPanelWhoSentBack": "{key}이(가) 실패한 변경을 빼고 나머지를 고치고 있습니다.",
   "batchesPanelWhoStalled": "이 배치를 진행하는 것이 없습니다. {key}이(가) 멈췄고 실행 중인 검사도 없습니다.",
   "batchesPanelWhoUnconfirmed": "프로젝트가 있는 곳에서 병합이 확인되지 않았어요. 아무것도 다시 보내지 않았어요. 다시 시도하면 새 병합을 보내요.",
-  "batchesReadWords": "승인된 변경을 묶은 일괄 끌어오기 요청"
+  "batchesReadWords": "승인된 변경을 묶은 일괄 끌어오기 요청",
+  "batchesRetryApprovalEnded": "{label}을(를) 다시 묶지 않아 아무것도 보내지 않았어요: 일괄 끌어오기 요청이 {head}에서 보류된 동안 {keys}의 승인이 끝났어요. 그 버전에서 {keys}을(를) 다시 승인하거나, 승인이 끝난 변경을 돌려보내세요. 나중에 승인된 버전은 다음 일괄 끌어오기 요청을 줄에서 기다려요."
 }

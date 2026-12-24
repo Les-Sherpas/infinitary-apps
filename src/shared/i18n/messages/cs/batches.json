@@ -272,5 +272,6 @@
   "batchesPanelWhoSentBack": "Úkol {key} odebral z dávky změny, které selhaly, a opravuje zbytek.",
   "batchesPanelWhoStalled": "Tuto dávku nic neposouvá dál: úkol {key} se zastavil a neběží žádné kontroly.",
   "batchesPanelWhoUnconfirmed": "Hostitel vašeho projektu sloučení nepotvrdil. Nic se znovu neodeslalo: „Zkusit znovu“ odešle nové sloučení.",
-  "batchesReadWords": "vaše dávky schválených změn"
+  "batchesReadWords": "vaše dávky schválených změn",
+  "batchesRetryApprovalEnded": "Dávka {label} se znovu nesestavila, takže nic nebylo pushnuto: schválení úkolu {keys} skončilo, zatímco byla dávka zadržena na {head}. Schvalte {keys} znovu v této verzi, nebo vraťte změnu, jejíž schválení skončilo; verze schválená později čeká ve frontě na další dávku."
 }
