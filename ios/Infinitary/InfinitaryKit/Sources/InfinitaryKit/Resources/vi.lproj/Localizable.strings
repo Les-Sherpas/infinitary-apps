@@ -5296,6 +5296,16 @@
 "secretsRowsOn" = "Trên %1$@";
 "secretsRowsOnce" = "Mỗi lần chạy được chọn, chỉ lần này";
 "secretsRowsTicked" = " dòng được chọn";
+"secretsSealAction" = "Khôi phục Bí mật";
+"secretsSealCopyLocked" = "Chuỗi khóa đang bị khóa. Hãy mở khóa để Infinitary cập nhật bản sao khôi phục, rồi thử lại.";
+"secretsSealGroup" = "Các thành viên khác của nhóm tss cũng có thể mở chúng.";
+"secretsSealLibraries" = "Để tự động mở Bí mật, hãy cài đặt thư viện TPM (libtss2 hoặc tpm2-tss).";
+"secretsSealNoCopy" = "TPM không thể mở Bí mật. Nếu không dùng được bản sao trong chuỗi khóa, hãy dùng bản sao lưu hoặc bắt đầu lại trong Cài đặt → Bí mật.";
+"secretsSealRecover" = "TPM không mở được Bí mật. Infinitary khóa chuỗi khóa để kiểm tra mật khẩu của bạn. Nếu mật khẩu sai, chuỗi khóa vẫn bị khóa. Khi khôi phục, các giá trị được giữ lại nhưng quyền đã lưu, “Luôn cho phép” và các thiết bị phê duyệt được đặt lại.";
+"secretsSealRestored" = "Đã khôi phục bí mật từ bản sao lưu. Các quyền và thiết bị phê duyệt đã được đặt lại.";
+"secretsSealStarted" = "Danh sách bí mật hiện trống. Hãy thêm lại từng bí mật.";
+"secretsSealStorage" = "TPM mở Bí mật khi khởi động. Từ lúc đó, các chương trình chạy bằng tài khoản của bạn có thể đọc chúng. Hãy mã hóa ổ đĩa để bảo vệ chúng nếu máy tính bị lấy cắp.";
+"secretsSealUnavailable" = "TPM không mở được Bí mật. Hãy kiểm tra TPM và kho bí mật rồi khởi động lại Infinitary.";
 "secretsStartOverNote" = "Bắt đầu lại xóa các bí mật và quyết định đã lưu, lượt duyệt trên thiết bị và quyền truy cập tạm thời. Bạn không thể hoàn tác.";
 "secretsWindowAdded" = "%1$@ đã thêm %2$@ vào Bí mật.";
 "secretsWindowApprover" = "%1$@ đã xác nhận %2$@ được duyệt các lần dùng Bí mật.";

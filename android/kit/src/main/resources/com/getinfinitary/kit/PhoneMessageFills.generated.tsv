@@ -5516,6 +5516,16 @@ secretsRowsOn	computer
 secretsRowsOnce		
 secretsRowsTicked		
 secretsRowsTitle	count	count
+secretsSealAction		
+secretsSealCopyLocked		
+secretsSealGroup		
+secretsSealLibraries		
+secretsSealNoCopy		
+secretsSealRecover		
+secretsSealRestored		
+secretsSealStarted		
+secretsSealStorage		
+secretsSealUnavailable		
 secretsStartOverNote		
 secretsWindowAdded	computer,secret	
 secretsWindowApprover	computer,device	

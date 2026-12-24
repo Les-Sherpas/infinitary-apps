@@ -5296,6 +5296,16 @@
 "secretsRowsOn" = "Auf %1$@";
 "secretsRowsOnce" = "Jeder angehakte Lauf, nur dieses Mal";
 "secretsRowsTicked" = " angehakt";
+"secretsSealAction" = "Geheimnisse wiederherstellen";
+"secretsSealCopyLocked" = "Der Schlüsselbund ist gesperrt. Entsperre ihn, damit Infinitary die Wiederherstellungskopie aktualisieren kann, und versuche es erneut.";
+"secretsSealGroup" = "Auch andere Mitglieder der Gruppe tss können sie öffnen.";
+"secretsSealLibraries" = "Installiere die TPM-Bibliotheken (libtss2 oder tpm2-tss), damit die Geheimnisse automatisch geöffnet werden.";
+"secretsSealNoCopy" = "Das TPM konnte die Geheimnisse nicht öffnen. Ohne nutzbare Kopie im Schlüsselbund kannst du unter Einstellungen → Geheimnisse ein Backup verwenden oder neu anfangen.";
+"secretsSealRecover" = "Das TPM konnte die Geheimnisse nicht öffnen. Infinitary sperrt den Schlüsselbund, um dein Passwort zu prüfen. Bei einem falschen Passwort bleibt er gesperrt. Die Wiederherstellung behält die Werte bei, setzt aber gespeicherte Berechtigungen, „Immer erlaubt“ und bestätigende Geräte zurück.";
+"secretsSealRestored" = "Geheimnisse aus dem Backup wiederhergestellt. Berechtigungen und bestätigende Geräte wurden zurückgesetzt.";
+"secretsSealStarted" = "Die Liste der Geheimnisse ist jetzt leer. Füge jedes Geheimnis erneut hinzu.";
+"secretsSealStorage" = "Das TPM öffnet die Geheimnisse beim Start. Ab dann können Programme, die unter deinem Konto laufen, sie lesen. Verschlüssle die Festplatte, um sie bei einem Diebstahl des Computers zu schützen.";
+"secretsSealUnavailable" = "Das TPM konnte die Geheimnisse nicht öffnen. Prüfe das TPM und den Geheimnisspeicher und starte Infinitary neu.";
 "secretsStartOverNote" = "Neu beginnen löscht deine gespeicherten Geheimnisse, gespeicherte Entscheidungen, Gerätefreigaben und befristeten Zugriff. Das lässt sich nicht rückgängig machen.";
 "secretsWindowAdded" = "%1$@ hat %2$@ zu Geheimnisse hinzugefügt.";
 "secretsWindowApprover" = "%1$@ hat bestätigt, dass %2$@ Nutzungen von Geheimnisse freigibt.";

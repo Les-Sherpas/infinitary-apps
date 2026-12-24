@@ -5962,6 +5962,16 @@
     <plurals name="secretsRowsTitle">
         <item quantity="other">Cấp bí mật cho %1$s chương trình?</item>
     </plurals>
+    <string name="secretsSealAction">Khôi phục Bí mật</string>
+    <string name="secretsSealCopyLocked">Chuỗi khóa đang bị khóa. Hãy mở khóa để Infinitary cập nhật bản sao khôi phục, rồi thử lại.</string>
+    <string name="secretsSealGroup">Các thành viên khác của nhóm tss cũng có thể mở chúng.</string>
+    <string name="secretsSealLibraries">Để tự động mở Bí mật, hãy cài đặt thư viện TPM (libtss2 hoặc tpm2-tss).</string>
+    <string name="secretsSealNoCopy">TPM không thể mở Bí mật. Nếu không dùng được bản sao trong chuỗi khóa, hãy dùng bản sao lưu hoặc bắt đầu lại trong Cài đặt → Bí mật.</string>
+    <string name="secretsSealRecover">TPM không mở được Bí mật. Infinitary khóa chuỗi khóa để kiểm tra mật khẩu của bạn. Nếu mật khẩu sai, chuỗi khóa vẫn bị khóa. Khi khôi phục, các giá trị được giữ lại nhưng quyền đã lưu, “Luôn cho phép” và các thiết bị phê duyệt được đặt lại.</string>
+    <string name="secretsSealRestored">Đã khôi phục bí mật từ bản sao lưu. Các quyền và thiết bị phê duyệt đã được đặt lại.</string>
+    <string name="secretsSealStarted">Danh sách bí mật hiện trống. Hãy thêm lại từng bí mật.</string>
+    <string name="secretsSealStorage">TPM mở Bí mật khi khởi động. Từ lúc đó, các chương trình chạy bằng tài khoản của bạn có thể đọc chúng. Hãy mã hóa ổ đĩa để bảo vệ chúng nếu máy tính bị lấy cắp.</string>
+    <string name="secretsSealUnavailable">TPM không mở được Bí mật. Hãy kiểm tra TPM và kho bí mật rồi khởi động lại Infinitary.</string>
     <string name="secretsStartOverNote">Bắt đầu lại xóa các bí mật và quyết định đã lưu, lượt duyệt trên thiết bị và quyền truy cập tạm thời. Bạn không thể hoàn tác.</string>
     <string name="secretsWindowAdded">%1$s đã thêm %2$s vào Bí mật.</string>
     <string name="secretsWindowApprover">%1$s đã xác nhận %2$s được duyệt các lần dùng Bí mật.</string>

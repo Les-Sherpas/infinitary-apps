@@ -5962,6 +5962,16 @@
     <plurals name="secretsRowsTitle">
         <item quantity="other">将机密交给 %1$s 个程序？</item>
     </plurals>
+    <string name="secretsSealAction">恢复机密</string>
+    <string name="secretsSealCopyLocked">密钥环已锁定。请先解锁，让 Infinitary 更新恢复副本，然后重试。</string>
+    <string name="secretsSealGroup">tss 组的其他成员也能打开机密。</string>
+    <string name="secretsSealLibraries">要自动打开机密，请安装 TPM 库（libtss2 或 tpm2-tss）。</string>
+    <string name="secretsSealNoCopy">TPM 无法打开机密。如果密钥环中没有可用的副本，请在“设置”→“机密”中使用备份或重新开始。</string>
+    <string name="secretsSealRecover">TPM 无法打开机密。Infinitary 会锁定密钥环来验证你的密码。密码错误时，密钥环将保持锁定。恢复会保留机密的值，但会重置已保存的权限、“始终允许”和批准设备。</string>
+    <string name="secretsSealRestored">已从备份恢复机密。权限和审批设备已重置。</string>
+    <string name="secretsSealStarted">机密列表已清空。请重新添加每项机密。</string>
+    <string name="secretsSealStorage">TPM 会在启动时打开机密。此后，以你的身份运行的程序都能读取机密。请加密磁盘，以防电脑被盗时机密泄露。</string>
+    <string name="secretsSealUnavailable">TPM 无法打开机密。请检查 TPM 和机密存储，然后重启 Infinitary。</string>
     <string name="secretsStartOverNote">重新开始会清除已存储的机密、已保存的决定、设备批准和临时访问权限。此操作无法撤销。</string>
     <string name="secretsWindowAdded">%1$s 在机密中添加了 %2$s。</string>
     <string name="secretsWindowApprover">%1$s 确认了 %2$s 可以批准机密的使用。</string>

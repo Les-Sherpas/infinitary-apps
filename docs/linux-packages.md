@@ -111,7 +111,13 @@ The installed-package check parses the installed policy and checks its ownership
 
 ## A secret store
 
-Secrets keeps its keys in the session's secret store (`docs/secrets.md`), and a computer with none cannot keep a secret.
+Secrets uses the session's secret store or the computer’s TPM ([Secrets](secrets.md), “Linux TPM custody”).
+The deb recommends `libtss2-esys-3.0.2-0t64 | libtss2-esys-3.0.2-0` and `libtss2-rc0t64 | libtss2-rc0`; the rpm recommends `tpm2-tss` and the Arch recipe lists it as optional.
+These libraries bring the TPM device rule on Ubuntu, not membership in `tss`, which systemd 250–255 needs unless the account already has device access.
+A newer systemd serves user credentials through its own socket.
+The restart card names the libraries when they are missing, including on AppImage and Nix installs.
+
+A session store is the only option without a usable TPM and keeps the recovery copy when both are available.
 So each package names the stores its system's package manager knows, GNOME Keyring first: the Ubuntu package recommends `gnome-keyring | kwallet6 | libkf5wallet-bin | keepassxc-full | keepassxc (<< 2.7.7)`, the Fedora package carries `(gnome-keyring or kf6-kwallet or keepassxc)` as a weak dependency and suggests `gnome-keyring`, and the Arch recipe lists `gnome-keyring`, `kwallet` and `keepassxc` as optional dependencies.
 KWallet's store is `kwallet6` on Ubuntu 26.04 and Debian 13 and `libkf5wallet-bin` on Ubuntu 24.04.
 Debian splits KeePassXC from 2.7.7 into `keepassxc-full` and `keepassxc-minimal`, whose minimal build has no Secret Service, so only the full build or an older unsplit `keepassxc`, such as Ubuntu 24.04's, counts as a store.

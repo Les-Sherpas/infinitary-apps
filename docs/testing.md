@@ -165,6 +165,20 @@ That is more than GitHub's free 10 GB, where main's entries would evict each oth
 Another branch or a pull request restores only its own entries and main's, so what it saves helps only its own later runs: Gradle's cache, Robolectric's framework, the Tailscale library and the Linux check images are saved only on main ("The Android check on request"; `docs/linux-packages.md`, "The images").
 An entry saved where main's is missing, such as the SDK packages a journeys request fills or `setup-go`'s module cache, stays with that branch or pull request.
 
+## Linux Secrets after a restart
+
+The Linux Secrets workflow (`linux-secrets.yml`) runs on pushes to work branches and pull requests that change its custody, recovery or probe files.
+Three GitHub-hosted Ubuntu runners start fresh QEMU guests from the distribution’s checked cloud image: Ubuntu 24.04 (noble), Debian 13 (trixie) and Ubuntu 26.04 (resolute).
+`scripts/linux-secrets/vm.sh` gives only the disposable Ubuntu 24.04 guest account access through `tss`.
+The guest program bundles the Linux adapters, protected owner and Settings controller, using the guest’s own systemd, GNOME Keyring and a fresh session bus.
+The first boot has no chip; a later boot adds `swtpm`, checks a computer without a store and an unlocked desktop, then migrates without a screen.
+The next boot must open Secrets with the keyring still locked.
+After `tpm2_clear` inside the guest, another restart must offer the password card, refuse a wrong password and reseal the intact values with no saved permissions or approving devices.
+After the clear, a declined lock request and passive standby reads must leave the keys unavailable until a confirmed lock request and a new work sign-in renew them.
+One more boot checks that the new seals work by themselves, the former sign-in no longer opens and a locked recovery copy refuses a replacement until Unlock and a separate retry.
+The lock requests and last restore use a stand-in for local confirmation, with the guest’s real keyring and TPM credentials.
+The job log keeps the phase, boot id and outcomes, not the password or native bytes.
+
 ## Windows feasibility observations
 
 The opt-in hosted Windows investigation is `docs/windows-feasibility.md`.

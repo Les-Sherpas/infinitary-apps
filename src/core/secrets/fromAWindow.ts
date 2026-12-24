@@ -24,6 +24,7 @@ export const MOVE_FROM_A_VIEW = "move-from-a-view" as ContractChangeName;
 export const SIGNED_SECRET_SETTINGS = "signed-secret-settings" as ContractChangeName;
 
 export const SIGNED_SECRET_UPKEEP = "signed-secret-upkeep" as ContractChangeName;
+export const LINUX_SEALED_SECRETS = "linux-sealed-secrets" as ContractChangeName;
 
 export const PAIRED_SECRET_COPY = "paired-secret-copy" as ContractChangeName;
 

@@ -319,7 +319,9 @@ Each code-host sign-in's lasting value - its refresh token where it renews, else
   A sign-in that renews renews once right after its move, so the values that sat in the file stop working.
   While Secrets is locked or cannot keep a value, the file stays as it was and the sign-in works from it.
 - **A computer that runs work seals its own.**
-  Its sign-ins' lasting values are sealed with AES-256-GCM under one random key its own native store keeps - the Keychain, the Secret Service or Credential Manager, in the standby lock's store under the `forge-sign-ins` slot - and the seal is written in the sign-in's file in place of the token (`sealed`).
+  Its sign-ins' lasting values are sealed with AES-256-GCM under one random key its own native store keeps - the Keychain, the Secret Service, Linux TPM custody or Credential Manager, in the standby lock's store under the `forge-sign-ins` slot - and the seal is written in the sign-in's file in place of the token (`sealed`).
+  If the TPM can no longer open this key, signing in again there creates a new key under the working TPM.
+  A lookup alone never does, and earlier sign-ins must each be renewed.
   A computer with no native store keeps the token in its file, as before.
   When a first mate starts on that computer, the home opens each seal with the same key and moves the sign-in into Secrets.
 - **Before a first mate moves away.**
