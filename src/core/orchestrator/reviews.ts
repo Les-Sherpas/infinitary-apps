@@ -67,7 +67,6 @@ import {
   parseRepairAssessment,
   standingAuthorization,
 } from "./mergeAuthorization";
-import { ownChangeLines } from "./ownChangeLines";
 import { fixFindings, fixOnce } from "./repeatedFixes";
 import type { ReviewReturn, ReviewVerdictFacts } from "./reportWakes";
 import { readingBasesOf, reviewCoversHead, sameFilesOf } from "./reviewCarry";
@@ -193,11 +192,7 @@ export class Reviews {
       );
       ({ headSha, changedFiles, changeReading, filesTree } = read);
       sinceRead = read.since;
-      lines = await ownChangeLines(this.options, builder, {
-        head: read.headSha,
-        batchBases: readingBases,
-        there: { machine: device, reading: read },
-      });
+      lines = read.changeLines;
       // Named only where that computer read from it: an older one reads from the default branch.
       builtOnHead = read.builtOn;
       base = read.base;
@@ -246,13 +241,17 @@ export class Reviews {
       filesTree = headSha
         ? ((await this.options.workspace.filesTree(builder.repoDir, headSha)) ?? undefined)
         : undefined;
-      // Counted as the merge card counts the offered version (`SettleFacts.readChangeLines`).
+      // From where the checklist above starts, never another task's approved version as a merge
+      // card counts (`ownChangeLines`): the reviewer reads both as one change, and an approval
+      // that comes or goes between rounds must not read as the change growing.
       lines = headSha
-        ? await ownChangeLines(this.options, this.options.tasks.get(builder.id) ?? builder, {
-            head: headSha,
-            batchBases: readingBases,
-            defaultBranch: ownBase,
-          })
+        ? await this.options.workspace.changeLines(
+            builder.repoDir,
+            headSha,
+            builtOnHead,
+            ownBase,
+            readingBases,
+          )
         : undefined;
       sinceRead =
         headSha && since && since !== headSha

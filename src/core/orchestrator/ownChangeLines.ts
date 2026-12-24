@@ -7,14 +7,13 @@ import type { ChangeLineCount, WorkspaceService } from "../workspace/workspaceSe
 type Reading = WorkOrderResponse<"inf:working-copy:revision">;
 
 /**
- * The lines a task's change adds and deletes at `head`: what the merge
- * card's Lines cell and the independent review's brief both show
- * (docs/card-authoring.md, "The host's settle facts"). They are counted
- * from the nearest version under the head that a merge approval of another
- * task covers, since that work merges on its own, or that the change's
- * record says it started on, whether or not its approval still stands; with
- * none, from the batch the change was rebuilt on or where it left the
- * default branch.
+ * The lines a task's change adds and deletes at `head`, as the merge
+ * card's Lines cell shows them (docs/card-authoring.md, "The host's settle
+ * facts"). They are counted from the nearest version under the head that a
+ * merge approval of another task covers, since that work merges on its own,
+ * or that the change's record says it started on, whether or not its
+ * approval still stands; with none, from the batch the change was rebuilt
+ * on or where it left the default branch.
  *
  * Only the home knows which commits are approved, so for a change on
  * another computer (`there`, with its reading at `head`) it names them and
