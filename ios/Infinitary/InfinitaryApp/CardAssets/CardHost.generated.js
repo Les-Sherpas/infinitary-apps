@@ -336762,25 +336762,31 @@ ${FRAME_TAG_SCRIPT}
     });
     return changed;
   }
-  var keyWatch = new MutationObserver(function () {
+  // The browser can pause anywhere in the body it is reading, even inside a word, and goes on filling the node it paused in:
+  // moving that node drops the words still to come, and splitting its text links a cut address or key. So links wait for the whole body.
+  function rewriteLinks() {
+    if (document.readyState === "loading") return;
     if (flattenLongLinks()) {
       keyWatch.takeRecords();
       sizeWatch.takeRecords();
     }
-    if (keys.known || entries.known || addresses.on) linkWords();
+    linkWords();
+  }
+  var keyWatch = new MutationObserver(function () {
+    rewriteLinks();
     tagPictures();
     if (decorateDemos()) {
       // A demo the body's own script added: its button is part of that change.
       keyWatch.takeRecords();
     }
   });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () {
-    flattenLongLinks();
+  function decorateBody() {
+    rewriteLinks();
     decorateDemos();
-  }, { once: true });
-  else decorateDemos();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorateBody, { once: true });
+  else decorateBody();
   keyWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
-  flattenLongLinks();
   function keyOf(link) {
     return link.getAttribute("data-inf-task");
   }
@@ -338777,8 +338783,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
         if (typeof key === "string") { known[key] = true; any = true; }
       });
       keys.known = any ? known : null;
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkWords, { once: true });
-      else linkWords();
+      rewriteLinks();
     } else if (data.type === "lit") {
       keys.lit = typeof data.key === "string" ? data.key : null;
       markLit();
@@ -338792,24 +338797,17 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
         }
       });
       entries.known = some ? named : null;
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkWords, { once: true });
-      else {
-        refreshEntries();
-        linkWords();
-      }
+      if (document.readyState !== "loading") refreshEntries();
+      rewriteLinks();
     } else if (data.type === "keys") {
       caps.pictures = data.pictures === true;
       caps.escape = data.escape === true;
       caps.expand = data.expand === true;
       caps.sound = data.sound === true;
       addresses.on = data.addresses === true;
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", tagPictures, { once: true });
-        if (addresses.on) document.addEventListener("DOMContentLoaded", linkWords, { once: true });
-      } else {
-        tagPictures();
-        if (addresses.on) linkWords();
-      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tagPictures, { once: true });
+      else tagPictures();
+      rewriteLinks();
     } else if (data.type === "expanded") {
       var back = expandable()[data.index];
       var detail;
@@ -339277,7 +339275,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-V536o/KpSml1Ax1hg1Eh3UsV+Y06WM+Jdbh1pGNQtp8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-GkRyrgj16CizZD3L0mo4pal2yb2o3cM+bN4GVFMGv8M=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
