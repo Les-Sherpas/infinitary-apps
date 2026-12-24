@@ -1183,8 +1183,8 @@ describe("a phone request's last pass", () => {
     expect(title({ affected: true, last_pass: "9f74931a814210031e75483074bfb30113b22f1d" })).toBe(
       AFFECTED_REQUEST_TITLE,
     );
-    // A request of no named parts on one device, or of every part, takes the whole-request title the tmp/ branch
-    // repeat guard reads (tests/phone-repeat-request.test.ts).
+    // A request of no named parts on one device, or of every part, takes the whole-request title the repeat guard
+    // reads (tests/phone-repeat-request.test.ts).
     for (const inputs of [{ affected: false }, { affected: true, device: "ipad" }] as Plain[])
       expect(title(inputs), JSON.stringify(inputs)).toBe(WHOLE_REQUEST_TITLES.phone[1]);
     for (const inputs of [

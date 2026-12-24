@@ -146,7 +146,8 @@ const markOf = async (file: string, run: Run) => {
   const env = Object.fromEntries(
     Object.entries(marking.env ?? {}).map(([name, value]) => [
       name,
-      workflowString(value, { inputs }),
+      // A local action's folder, from which the mark step loads request-mark.mjs.
+      workflowString(value, { inputs, github: { action_path: join(process.cwd(), ACTION) } }),
     ]),
   );
   markFolder ??= scratchDir("replace-older-request-mark-");

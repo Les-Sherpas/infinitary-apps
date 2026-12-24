@@ -48,8 +48,8 @@ name: phone
 # part-times.json a check of every part kept before it was dealt, the phone release's among them, and INF-7181 their
 # work into its part-work.json.
 # Only an affected request of the whole change on every device takes the affected title, so a later request finds it as
-# a pass; any other request of no named parts, wait clocks, tools or evidence takes the whole-request title, so a
-# tmp/ branch's guard finds both as whole requests (scripts/phone-repeat-request.ts). Every other run keeps the
+# a pass; any other request of no named parts, wait clocks, tools or evidence takes the whole-request title, so the
+# repeat guard finds both as whole requests (scripts/phone-repeat-request.ts). Every other run keeps the
 # workflow's name, and a call keeps its caller's.
 run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.parts == '' && !inputs.waits && !inputs.tools && inputs.evidence_run == '' && (inputs.affected && inputs.device == '' && 'phone · affected request' || 'phone · whole request') || 'phone' }}
 on:
@@ -276,15 +276,19 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && !inputs.source_commit && !inputs.waits && !inputs.tools && inputs.evidence_run == ''
         with:
           node-version: 24
-      # Fix 4 of the Dec 22 daily velocity review: on a tmp/ branch, a request of no named parts is refused while the
-      # branch's newest such request failed, before a phone Mac is taken (docs/testing.md, "A retry after a failed phone
-      # request").
+      # Before a phone Mac is taken, a request of no named parts is refused on any branch but main when the branch's
+      # earlier request of the same inputs at this version passed or failed (fix 3 of the Dec 23 daily velocity review),
+      # and on a tmp/ branch while its newest such request failed at any version (fix 4 of the Dec 22 review;
+      # docs/testing.md, "A retry after a failed phone request").
       - id: repeat-guard
-        name: Refuse a repeat whole request after a failure
-        if: github.event_name == 'workflow_dispatch' && !inputs.source_commit && !inputs.waits && !inputs.tools && inputs.evidence_run == '' && inputs.parts == '' && startsWith(github.ref, 'refs/heads/tmp/')
+        name: Refuse a repeat whole request
+        if: github.event_name == 'workflow_dispatch' && !inputs.source_commit && !inputs.waits && !inputs.tools && inputs.evidence_run == '' && inputs.parts == '' && github.ref != 'refs/heads/main'
         env:
           CHECK: phone
           BRANCH: ${{ github.ref_name }}
+          SELECTION: ${{ toJSON(inputs) }}
+          # The replace-older-request job's leave-out, so both name this request by one mark.
+          LEAVE_OUT: task reason
           RUNS_TOKEN: ${{ github.token }}
         run: node scripts/phone-repeat-request.ts
       # Fix 4 of the daily velocity review: an affected request of the whole change on a branch that names no last pass
