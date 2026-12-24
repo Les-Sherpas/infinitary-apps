@@ -14,14 +14,32 @@ interface PhoneCallTrack {
 object PhoneCallOpening {
     /** A phone that plays nothing within this opens no call. */
     const val SOUND_LIMIT_MS = 5_000L
-    /** A route that gave no timestamp for this long, while the phone took what was written, gives none at all. */
-    const val NO_TIMESTAMP_MS = 1_000L
+    /** A second of silence, which a phone whose timestamp has not moved by then is taken to have played. */
+    const val UNTIMED_FRAMES = PhoneContract.callAudioOutRate
+    /** As long as Android's own phone calls give a Bluetooth headset to join. */
+    const val HEADSET_LIMIT_MS = 5_000L
     const val LOOK_MS = 10L
 
     /**
+     * Returns once the phone holds the device the call asked it for, or after `HEADSET_LIMIT_MS` without it, when the
+     * call goes on with the one it holds. Throws when the call is `over`.
+     *
+     * A Bluetooth headset joins only once its voice link is up, and Android plays the call on the phone itself until
+     * then, so its output plays where the person wearing the headset may not hear it.
+     */
+    fun awaitDevice(there: () -> Boolean, over: () -> Boolean, now: () -> Long, rest: (Long) -> Unit) {
+        val until = now() + HEADSET_LIMIT_MS
+        while (!there() && now() < until) {
+            if (over()) throw PhoneError.Unavailable
+            rest(LOOK_MS)
+        }
+    }
+
+    /**
      * Returns once the phone's output plays, so the call comes on only when its first reply can be heard: once the
-     * output's timestamp moves, or, on a route that gives none, once the phone has taken silence for `NO_TIMESTAMP_MS`.
-     * Throws when neither came in time, the track failed, or the call is `over`.
+     * output's timestamp moves, or, where it gives none or one that stands still, once the phone has taken
+     * `UNTIMED_FRAMES`, which it does only as its output uses them. Throws when neither came in time, the track failed,
+     * or the call is `over`.
      *
      * Silence is written until then, however much it takes: Android starts a track only once its whole buffer is full,
      * and a route such as Bluetooth may have a long one.
@@ -30,18 +48,14 @@ object PhoneCallOpening {
         val silence = ByteArray(PhoneContract.callAudioOutRate / 10 * 2)
         val until = now() + SOUND_LIMIT_MS
         var first: Long? = null
-        var untimed: Long? = null
         while (now() < until) {
             if (over() || track.write(silence) < 0) throw PhoneError.Unavailable
             val played = track.played()
             if (played != null) {
                 val before = first ?: played.also { first = it }
                 if (played > before) return
-                untimed = null
-            } else if (track.taken() > 0) {
-                val since = untimed ?: now().also { untimed = it }
-                if (now() - since >= NO_TIMESTAMP_MS) return
             }
+            if (track.taken() >= UNTIMED_FRAMES) return
             rest(LOOK_MS)
         }
         throw PhoneError.Unavailable
