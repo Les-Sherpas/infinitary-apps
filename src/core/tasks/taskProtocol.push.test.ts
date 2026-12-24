@@ -784,7 +784,8 @@ describe("a board pushed from nothing", () => {
   it("answers a read of a built board behind the beat the work before it kept waiting", async () => {
     const f = taskProtocolFixture({ sendTurn: onTurnAfterTimers });
     f.tasks.create({ id: "notes", title: "Draft the notes", prompt: "Draft them", repoId: "r1" });
-    f.protocol.board();
+    // The push the write asked for is out, so the read's board is the next one built.
+    await expect.poll(() => f.carried()).toHaveLength(1);
     const ran: string[] = [];
     const beat = setInterval(() => ran.push("beat"), 10);
     const board = vi.spyOn(f.protocol, "board").mockImplementationOnce((read) => {

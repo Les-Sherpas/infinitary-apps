@@ -304,7 +304,7 @@ A whole board is the largest answer the home writes, and most of its rows stay t
 The home keeps each row's JSON, and the links' list's, for as long as the board's row cache holds that object, and joins them into the answer (`boardText`, `src/core/connection/boardText.ts`), so a read writes only the rows that changed since the last.
 The cache replaces a row that changes and never writes into one, which is what lets a kept text stand for its row.
 The answer is built and sent on a turn of its own, once any push built before it is out (`TaskProtocol.boardRead`, `docs/task-record.md`).
-`src/core/connection/boardText.property.test.ts` holds the answer byte for byte the JSON of a board built from nothing, after every write of seeded random records.
+`src/core/connection/boardText.property.test.ts` holds the answer byte for byte the JSON of the board the home holds, after every write of seeded random records.
 
 ### Holding for a move
 

@@ -1,7 +1,7 @@
 import type { Card } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
 import type { CorePushChannel, PushPayload } from "@shared/ipc";
-import type { TaskBoard, TaskBoardDelta, TaskBoardRead } from "@shared/tasks";
+import type { TaskBoard, TaskBoardDelta } from "@shared/tasks";
 import { type Mock, vi } from "vitest";
 import { modelReasonOf } from "../../src/core/routing/modelReason";
 import { servedSlots } from "../../src/core/routing/router";
@@ -53,7 +53,7 @@ export type TaskProtocolFixture = {
   boards: () => TaskBoard[];
   deltas: () => TaskBoardDelta[];
   carried: () => { channel: CorePushChannel; payload: unknown }[];
-  fresh: (read?: TaskBoardRead) => TaskBoard;
+  fresh: () => TaskBoard;
   settle: () => Promise<unknown>;
   tick: (ms?: number) => number;
   clock: () => number;
@@ -137,14 +137,14 @@ export function taskProtocolFixture(
     },
   });
   /** The board a protocol that kept nothing builds from the same record and cards (INF-2078). */
-  const fresh = (read?: TaskBoardRead) => {
+  const fresh = () => {
     const other = new TaskProtocol({
       ...protocolOptions,
       broadcastEvent: () => {},
       emit: () => {},
     });
     try {
-      return other.board(read);
+      return other.board();
     } finally {
       other.dispose();
     }

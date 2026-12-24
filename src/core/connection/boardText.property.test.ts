@@ -14,11 +14,11 @@ import { resultText } from "./heldAnswers";
  * rule, checked over seeded random records of real writes:
  *
  * The frame that answers a read of the board is byte for byte the JSON of the
- * board the record gives at that read, whatever was written, added, closed or
+ * board the home holds at that read, whatever was written, added, closed or
  * removed since the last one, for a read of the whole board and for one
  * without its closed rows.
  *
- * What the record gives is a second protocol's board, built from nothing.
+ * That the board the home holds is the record's is `taskProtocol.cache.test.ts`'s.
  */
 
 const SEED = 17207;
@@ -49,6 +49,7 @@ function record(seed: number) {
   let made = 0;
   const ids = () => tasks.list().map((task) => task.id);
   const some = () => pickFrom(next, ids());
+  const hasParts = (id: string) => tasks.list().some((task) => task.parentId === id);
   const create = () => {
     const parent = next() < 0.3 && made > 0 ? tasks.get(some()) : undefined;
     made += 1;
@@ -82,7 +83,11 @@ function record(seed: number) {
       }
     },
     pin: () => void tasks.setPinned(some(), next() < 0.6, { actor: "captain" }),
-    remove: () => void tasks.archive.discardFailedSpawn(some()),
+    // The one task the app removes on its own: a start that failed before its crewmate ran.
+    remove: () => {
+      const failed = tasks.list().filter((task) => task.status === "active" && !hasParts(task.id));
+      if (failed.length > 0) tasks.archive.discardFailedSpawn(pickFrom(next, failed).id);
+    },
     card: () => {
       cards.push({
         id: `card-${cards.length}-${made}`,
@@ -117,8 +122,8 @@ function record(seed: number) {
 const wholeFrame = (id: number, value: TaskBoard) =>
   JSON.stringify({ t: "result", id, ok: true, value });
 
-describe("formal verification: a read of the board carries the board the record gives", () => {
-  it("answers byte for byte the JSON of a board built from nothing, after every write", () => {
+describe("formal verification: a read of the board carries the board the home holds", () => {
+  it("answers byte for byte the board's own JSON, after every write", () => {
     const reached = new Map<string, number>();
     let reads = 0;
     for (let n = 0; n < CASES; n += 1) {
@@ -139,7 +144,10 @@ describe("formal verification: a read of the board carries the board the record 
           undefined,
           boardText,
         );
-        expect(text, where).toBe(wholeFrame(reads, f.fresh(read)));
+        const whole = wholeFrame(reads, board);
+        // Read first, so a difference names its row and field; then byte for byte.
+        expect(JSON.parse(text), where).toEqual(JSON.parse(whole));
+        expect(text, where).toBe(whole);
         expect(wholeBytes, where).toBe(Buffer.byteLength(text));
         reads += 1;
         reached.set(name, (reached.get(name) ?? 0) + 1);
