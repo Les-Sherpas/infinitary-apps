@@ -171,6 +171,14 @@ describe("Critique's model menu", () => {
     expect(h.shown()?.body).toContain(
       m.cardPlanCritiquePickedMiss({ model: "spent-1", reason: m.recordModelMenuMissSpent() }),
     );
+    // The planner's timeline words the reason in the reader's language too.
+    const note = h.tasks
+      .timeline(h.taskId)
+      .find((event) => event.text.includes(m.recordModelMenuMissSpent()));
+    expect(note?.data?.said).toEqual({
+      m: "recordNoteReviewPlanCritiqueNotRun",
+      a: { why: { m: "recordModelMenuMissSpent" } },
+    });
     // The card keeps its Critique, so another pick or Auto can try again.
     expect(h.shown()?.actions.filter((action) => action.critique)).toHaveLength(1);
   });

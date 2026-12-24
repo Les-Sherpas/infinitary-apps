@@ -400,7 +400,8 @@ export class PlanCritiques {
     // A picked model that cannot take the critique now starts none, and the line says why.
     const start = async (target: PickTarget | undefined) => {
       if (target && "miss" in target) {
-        this.notRun(planner.id, shown, "picked", target.why, trimmed, {
+        const why = saidPart(SWITCH_MISS_MESSAGES[target.miss]);
+        this.notRun(planner.id, shown, "picked", why, trimmed, {
           model: target.name,
           miss: target.miss,
         });
