@@ -149,7 +149,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 
 | File | Depends on | Budget |
 | --- | --- | --- |
-| `src/core/freeze/freezeRecorder.integration.test.ts` | a worker thread watching the test's own main thread on the real clock, which the test holds busy and waiting, once after loading 30 MB of source | 10 s (Mac fastest per case 1.1 s, 1.4 s with the source) |
+| `src/core/freeze/freezeRecorder.integration.test.ts` | a worker thread watching the test's own main thread on the real clock, which the test holds busy and waiting, once after loading 30 MB of source; a Node child with 32 MB of heap adding a pass to a 38 MB record, and one writing a stall to a full record | 10 s (Mac fastest per case 1.1 s, 1.4 s with the source) |
 | `src/core/storage/storageThreads.integration.test.ts` | a Node process of its own per case that loads the database thread or the transcript copy thread through the module runner and must end on its own once its last answer is printed | 5 s default (Mac slowest case 0.38 s) |
 | `tests/scale-check.test.ts` | independent records seeded through the app's writers (3,400 and 13,600 closed tasks, then 1,487 live beside 3,400 closed) and the repeated reads over them | 300 s (Linux 37 s for the file alone on a branch check; Mac fastest 28 s with `tests/statement-check.test.ts`, on a loaded host) |
 | `tests/browser-fresh-home.test.ts` | the browser layer's fresh and seeded homes: a real core booted three times on throwaway folders, which asks a login shell for its search path and runs git, and a headless Chromium | 5 s default (Linux check slowest case 0.40 s, Mac fastest per case 0.77 s); 10 s on the Chromium case (Linux fastest 1.46 s) |

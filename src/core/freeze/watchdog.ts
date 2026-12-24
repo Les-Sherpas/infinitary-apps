@@ -1,6 +1,7 @@
 import { Worker } from "node:worker_threads";
 import { settingFrom } from "@shared/envSettings";
 import { isAlphaVersion } from "@shared/semver";
+import { RECORD_FILE_SOURCE } from "./recordFile";
 
 /**
  * The freeze recorder's watchdog (docs/freeze-recorder.md), kept apart from
@@ -85,6 +86,7 @@ const os = require("node:os");
 const { randomUUID } = require("node:crypto");
 const { execFile } = require("node:child_process");
 const { lateMs, systemMs, armed } = workerData;
+${RECORD_FILE_SOURCE}
 
 // Milliseconds on the process's monotonic clock, which every thread reads
 // alike and which stops while the computer sleeps. The main thread stamps
@@ -146,9 +148,9 @@ let beatHeard = false;
 let fastestProbe = null;
 let windowState = null;
 // The minute pass's step running and the steps whose work is unsettled, as
-// the main thread last said (./passSteps.ts), and its pass record.
+// the main thread last said (./passSteps.ts), and what adds to its pass record.
 let stepMark = null;
-let passLines = null;
+let appendPass = null;
 let passWriting = Promise.resolve();
 let tickAt = monoNow();
 let tickWall = Date.now();
@@ -453,33 +455,19 @@ function persist(line) {
       ids = ids.slice(-record.maxLines);
     }
     try {
-      fs.writeFileSync(record.path + ".next", lines.join("\n") + "\n", { mode: 0o600 });
-      fs.renameSync(record.path + ".next", record.path);
+      replaceRecord(record.path, lines);
     } catch {}
   });
 }
 
-// The pass record is written off this thread's timer, in turn, so a large
-// file never holds the watch long enough to look like the computer slept.
+// The pass record is written off this thread's timer, in turn, so trimming a
+// large file never holds the watch long enough to look like the computer slept.
 function writePass(pass) {
   const line = { at: pass.at, steps: pass.steps };
   if (pass.tallied && pass.tallied.length) line.tallied = pass.tallied;
   if (record.build) line.build = record.build;
-  passWriting = passWriting.then(async () => {
-    if (passLines === null) {
-      try {
-        passLines = (await fs.promises.readFile(record.passPath, "utf8")).split("\n").filter(Boolean);
-      } catch {
-        passLines = [];
-      }
-    }
-    passLines.push(JSON.stringify(line));
-    passLines = passLines.slice(-record.passMaxLines);
-    try {
-      await fs.promises.writeFile(record.passPath + ".next", passLines.join("\n") + "\n", { mode: 0o600 });
-      await fs.promises.rename(record.passPath + ".next", record.passPath);
-    } catch {}
-  });
+  appendPass ??= appendingTo(record.passPath, record.passMaxLines);
+  passWriting = passWriting.then(() => appendPass(JSON.stringify(line)));
 }
 
 function write(done) {

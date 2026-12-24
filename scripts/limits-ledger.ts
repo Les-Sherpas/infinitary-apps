@@ -538,7 +538,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest lines drop so the file on disk stays small; the newest stalls are kept",
     ),
     PASS_RECORD_MAX_LINES: physical(
-      "the oldest passes drop so the file on disk stays small; the newest day is kept",
+      "the oldest passes drop once the file is a tenth over, so it stays small; the newest day is kept",
     ),
   },
   "src/core/freeze/memoryRecorder.ts": {
