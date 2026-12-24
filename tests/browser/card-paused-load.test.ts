@@ -7,9 +7,11 @@ import { expect, test } from "vitest";
 /**
  * A card body reads the same wherever its loading pauses (INF-17315, a bug
  * found under issue #699): every word shows, and each address, task key and
- * knowledge reference links whole. The bridge once rewrote links while the browser was still
- * reading the body, so a pause between a too-long link's tag and its words
- * lost the words, and a pause inside an address linked only its first part.
+ * knowledge reference links whole. The bridge once rewrote links while the
+ * browser was still reading the body, so a pause between a too-long link's tag
+ * and its words lost the words, and a pause inside an address linked only its
+ * first part. A too-long link stays a link until the body is read, so a press
+ * on it in a pause must open nothing (issue #699).
  *
  * The real bridge and frame document load in a same-origin frame, not a
  * card's sandboxed one: only there can the page hand the browser the body
@@ -21,7 +23,7 @@ const TOO_LONG = `https://e.test/${"a".repeat(FRAME_LINK_HREF_MAX)}`;
 const BODY = [
   "<p>Open https://openrouter.ai/settings/keys and sign in, as f-k3m9p2 says.</p>",
   "<p>INF-1234 follows INF-12, tracked at https://acme.atlassian.net/browse/INF-12.</p>",
-  `<p><a href="${TOO_LONG}">Open the long report</a> or <a href="https://example.com/short">the short one</a>.</p>`,
+  `<p><a href="${TOO_LONG}">Open the <b>long</b> report</a> or <a href="https://example.com/short">the short one</a>.</p>`,
 ].join("\n");
 
 /** The body as it reads once loaded, with INF-12 the one recorded task and f-k3m9p2 the one entry. */
@@ -39,6 +41,7 @@ const LOADED = {
     "https://acme.atlassian.net/browse/INF-12: https://acme.atlassian.net/browse/INF-12",
     "https://example.com/short: the short one",
   ],
+  opened: [] as string[],
 };
 
 const SOURCE = buildFrameDocument({ csp: frameCsp([]), theme: "dark", style: "", html: BODY });
@@ -55,7 +58,7 @@ const PAUSES = Array.from({ length: SOURCE.length + 1 }, (_, at) => at).filter(
   (at) => at >= START && (at <= LETTERS || at >= LETTERS + FRAME_LINK_HREF_MAX),
 );
 
-/** Loads the body, pausing at each of `pauses`, and answers what it reads as once loaded. */
+/** Loads the body, pausing at each of `pauses` to press the too-long link, and answers what it reads as once loaded. */
 async function load(pauses: number[]): Promise<typeof LOADED> {
   const frame = document.createElement("iframe");
   document.body.append(frame);
@@ -78,6 +81,12 @@ async function load(pauses: number[]): Promise<typeof LOADED> {
     return answered;
   };
 
+  const opened: string[] = [];
+  const hearOpened = (event: MessageEvent) => {
+    if (event.source === view && event.data.type === "link") opened.push(event.data.href);
+  };
+  addEventListener("message", hearOpened);
+
   const ready = said("ready");
   body.open();
   body.write(SOURCE.slice(0, START));
@@ -92,6 +101,9 @@ async function load(pauses: number[]): Promise<typeof LOADED> {
     body.write(SOURCE.slice(written, at));
     written = at;
     await pause();
+    // The next pause's answer comes after anything this press posts.
+    for (const link of body.querySelectorAll("a"))
+      if (link.href.length > FRAME_LINK_HREF_MAX) link.click();
   }
   const loaded = new Promise((resolve) => view.addEventListener("load", resolve, { once: true }));
   body.write(SOURCE.slice(written));
@@ -104,12 +116,14 @@ async function load(pauses: number[]): Promise<typeof LOADED> {
       const { infTask, infEntry } = link.dataset;
       return `${link.getAttribute("href") ?? infTask ?? infEntry}: ${link.textContent}`;
     }),
+    opened,
   };
+  removeEventListener("message", hearOpened);
   frame.remove();
   return read;
 }
 
-test("a card body shows every word and links each address whole wherever its loading pauses", async () => {
+test("a card body shows every word, links each address whole and opens no too-long link wherever its loading pauses", async () => {
   const misread: object[] = [];
   for (const pauses of [[], ...PAUSES.map((at) => [at]), PAUSES]) {
     const read = await load(pauses);
