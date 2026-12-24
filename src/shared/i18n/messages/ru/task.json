@@ -34,6 +34,7 @@
     "many": "{count} отменено",
     "other": "{count} отменены"
   },
+  "taskChecksCannotReadAll": "не удаётся прочитать все проверки",
   "taskChecksDidNotStart": "не запустилась",
   "taskChecksDidNotStartCount": {
     "plural": "count",
