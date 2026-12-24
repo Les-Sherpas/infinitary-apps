@@ -4,14 +4,15 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /**
- * A merge batch regenerates the phone's generated files, the app parts list
- * and the published contract itself, before its checks run (docs/testing.md, "The swept batch";
- * the captain's pick in the daily velocity review, and the app parts list
- * since INF-6259's weekly audit). Each approved change regenerated them from
- * its own base, so changes combined in one batch can leave a generated file
- * out of step with the sources they changed together, which `pnpm check`
- * then fails. batch-checks.yml's first job runs this on the batch's
- * version:
+ * A merge batch regenerates the phone's generated files, the app parts list,
+ * the published contract and the seats' call templates itself, before its
+ * checks run (docs/testing.md, "The swept batch"; the captain's pick in the
+ * daily velocity review, the app parts list since INF-6259's weekly audit
+ * and the seats' call templates since INF-16913's). Each approved change
+ * regenerated them from its own base, so changes combined in one batch can
+ * leave a generated file out of step with the sources they changed together,
+ * which `pnpm check` then fails. batch-checks.yml's first job runs this on
+ * the batch's version:
  *
  *   node scripts/batch-regenerate.ts --out <folder>
  *
@@ -48,6 +49,7 @@ export const BATCH_GENERATORS = [
   "scripts/generate-phone-scene.ts",
   "scripts/generate-phone-cards.ts",
   "scripts/generate-phone-settings.ts",
+  "scripts/generate-seat-templates.ts",
 ] as const;
 
 /**

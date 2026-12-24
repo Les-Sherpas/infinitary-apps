@@ -272,12 +272,11 @@ A pull request no longer starts journeys, so a crewmate whose change it selects 
 A blocked main thread can spend almost no processor time, so `pnpm check` enforces one wait rule in `scripts/main-thread-waits.ts`:
 
 - In `src/main`, `src/core` and `src/shared`, `execSync`, `execFileSync` and `spawnSync` need a reason in `LISTED_WAITS` until the file stops waiting, and every `utilityProcess.fork` goes directly inside `stopsWithoutWaiting`.
-- In `src/main` and `src/core`, each file's synchronous `node:fs` references, including callbacks, must match `scripts/main-thread-files.json`, and a change may not raise their total against its base.
+- In `src/main` and `src/core`, a change may not raise the total of synchronous `node:fs` references, including callbacks, against its base.
   Use asynchronous I/O or a worker instead.
-  When removing a reference, lower that file's count or delete its entry at zero.
-  A split that moves references between files lists each file's new count, since moving adds none to the total.
-  The check counts the base's references in its code, not its list: a held batch's version can list fewer than its combined code holds, and its fix's list update adds none.
-  So a change may also add a reference in one file while it removes one elsewhere.
+  The check counts the base's references in its code, so a split that moves references between files adds none, and a change may add a reference in one file while it removes one elsewhere.
+  It keeps no per-file list: one written before main or another change in the same batch split a file read out of step once the two were combined (INF-16913).
+  `node scripts/main-thread-waits.ts --list` prints each file's count.
   The TypeScript parser skips worker source in strings, not expressions inside templates.
 
 The journey sees only the work it drives, and only stalls of 50 ms or more, the recorder's threshold.
