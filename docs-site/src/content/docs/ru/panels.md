@@ -1,27 +1,4 @@
 ---
-source:
-  start:
-    "36cb9da5d82b7fde"
-  "#the-apps-own-panels":
-    "34f3e368de2569f9"
-  "#arrange-your-panels":
-    "03bec221a1bf3117"
-  "#show-a-panel-only-in-some-projects":
-    "64037fac2732e70e"
-  "#remove-a-panel":
-    "2ff4bf3ec6a9225b"
-  "#use-the-keyboard":
-    "8f105bc859d03d84"
-  "#panels-your-first-mate-builds-for-you":
-    "ff78e25c6348225f"
-  "#files-a-panel-shows":
-    "6168c3b263e83377"
-  "#what-a-panel-can-read":
-    "ea4faf6d21434ec4"
-  "#panels-from-your-projects":
-    "ea85538008423599"
-  "#turn-your-panels-off":
-    "8fe81eec21e4708d"
 title: Панели
 description: Панели располагаются слева и справа в окне и показывают ваши задачи, активность экипажа и всё остальное, что вы попросите старпома сделать.
 ---

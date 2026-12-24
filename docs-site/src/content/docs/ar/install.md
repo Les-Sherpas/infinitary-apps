@@ -1,19 +1,4 @@
 ---
-source:
-  start:
-    "c66c3127740a6480"
-  "#on-a-mac":
-    "41e34bebe6aafab9"
-  "#on-linux":
-    "a4001792478fe924"
-  "#on-windows":
-    "a0062e6fc6ecb262"
-  "#on-iphone-and-ipad":
-    "37bf114272f9b390"
-  "#what-you-need":
-    "8edaeb9a7c639d07"
-  "#your-first-launch":
-    "fb31037e15ecc404"
 title: التثبيت
 description: نزّل الإصدار المستقر من Infinitary لـ Mac أو Linux أو Windows، أو احصل عليه لـ iPhone وiPad من App Store.
 ---

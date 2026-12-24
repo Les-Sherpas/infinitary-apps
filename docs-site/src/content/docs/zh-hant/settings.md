@@ -1,21 +1,4 @@
 ---
-source:
-  start:
-    "fbd0ab74252b686a"
-  "#the-sections":
-    "08a7ecd211af637e"
-  "#general":
-    "abc9ece81fe48be8"
-  "#appearance":
-    "639faa02c09bcb75"
-  "#fonts":
-    "1aabbfb466bd221d"
-  "#language":
-    "f15e166776720f31"
-  "#sound":
-    "ce8c318fad843683"
-  "#runbooks":
-    "c087bb55ce4698c1"
 title: 設定
 description: 設定的每個部分裡有什麼；這裡說明「一般」和「外觀」，其他部分附上連結。
 ---

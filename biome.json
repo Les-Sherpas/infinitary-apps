@@ -19,7 +19,8 @@
       "!src/core/runbooks/parts/map.*.js",
       "!tests/share-page/cards",
       "!tests/helpers/readLedger.json",
-      "!src/core/storage/migrationOrder.generated.ts"
+      "!src/core/storage/migrationOrder.generated.ts",
+      "!src/core/prompts/wording.generated.json"
     ]
   },
   "formatter": {

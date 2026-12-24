@@ -1165,7 +1165,7 @@ if (refused.length > 0) {
  * pages against main's current version": Vietnamese reached main while
  * changes that left main before it were in flight; each passed its own check
  * and held the batch three times on its missing words and pages. The real
- * step script runs in a scratch clone whose three language checks are
+ * step script runs in a scratch clone whose checks are
  * stand-ins: the catalog check refuses a word some language in
  * `languages.txt` lacks, and every check prints what it read.
  */
@@ -1193,6 +1193,7 @@ import { existsSync } from "node:fs";
 console.log("keyboard read " + (existsSync("node_modules/borrowed") ? "the working copy's packages" : "no packages"));
 `;
   const PAGES_CHECK = `console.log("pages read " + process.argv.slice(2).join(" "));\n`;
+  const RECORDS_CHECK = `console.log("records read " + process.argv.slice(2).join(" "));\n`;
 
   function scratch() {
     const dir = scratchDir("infinitary-languages-step-");
@@ -1227,6 +1228,7 @@ console.log("keyboard read " + (existsSync("node_modules/borrowed") ? "the worki
       "scripts/generate-messages.ts": CATALOG_CHECK,
       "scripts/docs-site-keyboard.ts": KEYBOARD_CHECK,
       "scripts/docs-site-languages.ts": PAGES_CHECK,
+      "scripts/generate-review-fingerprints.ts": RECORDS_CHECK,
       "languages.txt": "es\n",
       "words/en.txt": "Accounts\n",
       "words/es.txt": "Accounts (es)\n",
@@ -1268,6 +1270,7 @@ console.log("keyboard read " + (existsSync("node_modules/borrowed") ? "the worki
       // Every check runs past a failed one, so one run names everything to add.
       "keyboard read the working copy's packages",
       "pages read --check",
+      "records read --check",
     ]);
     // The merge was checked out beside the working copy and removed after.
     expect(git("status", "--porcelain")).toBe("");

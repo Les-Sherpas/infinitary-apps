@@ -1,21 +1,4 @@
 ---
-source:
-  start:
-    "f8edccc49284a759"
-  "#how-infinitary-reads-a-waiting-run":
-    "22fe1fdca560c69d"
-  "#github-actions":
-    "0f635130870f4b70"
-  "#keep-queue-max-on-a-shared-group":
-    "daa6c18396d75770"
-  "#gitlab-ci":
-    "96c8f3fd87c426ed"
-  "#bitbucket-pipelines":
-    "c8e88d4382d57da3"
-  "#ask-the-first-mate":
-    "7ee76a7b258a8421"
-  "#next":
-    "a842488fff21d978"
 title: Quand votre CI accepte peu d’exécutions à la fois
 description: Limitez les exécutions des vérifications d’un projet à ce que ses exécuteurs peuvent prendre, dans ses propres fichiers de CI, et voyez comment Infinitary lit une exécution qui attend dans cette file.
 ---
