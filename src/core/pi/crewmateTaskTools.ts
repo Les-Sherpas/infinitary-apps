@@ -111,7 +111,7 @@ export const SIGNS_OFF_DESCRIPTION = "Closes your answer as Done does.";
  * (`putOffRefusal`, `checkPutOffUntil`).
  */
 export const PUTS_OFF_DESCRIPTION =
-  "On your card whose captain's message asks to see it later: the moment, as an action's until. It leaves Waiting on you and comes back then.";
+  "On your card whose captain's message asks to see it later: the moment, as an action's until.";
 
 /**
  * What a crewmate's settling line does (#454, the captain's pick on
@@ -121,7 +121,7 @@ export const PUTS_OFF_DESCRIPTION =
  * conditions (`crewmateSettleRefusal`).
  */
 export const SETTLES_DESCRIPTION =
-  "On your decision the captain's message settled: what it decided, in a few words. Its choices go and their message is its answer.";
+  "On your decision the captain's message settled: what it decided, in a few words.";
 
 /**
  * Correct a required action's words (docs/required-actions.md, "Correcting
@@ -202,16 +202,8 @@ export function fileFollowupToolFor(mode?: AppToolWordsMode) {
           "What you found, in plain words: the evidence on the current main line, what it breaks and for whom, and what you are unsure of",
       }),
       blocks_me: Type.Optional(Type.Boolean()),
-      test_failure: Type.Optional(
-        Type.Boolean({
-          description: "A test failure; pass test_path too.",
-        }),
-      ),
-      test_path: Type.Optional(
-        Type.String({
-          description: "The failing test's path.",
-        }),
-      ),
+      test_failure: Type.Optional(Type.Boolean()),
+      test_path: Type.Optional(Type.String()),
       issue: Type.Optional(
         Type.Integer({
           description: "Unsafe data reader only: the open issue of your project it answers.",
@@ -396,10 +388,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
       stop: Type.Optional(
         Type.Object(
           {
-            why: Type.String({
-              description:
-                "The project instruction, check or captain's words that say to pause or ask.",
-            }),
+            why: Type.String(),
             until: Type.String({ description: "What starts it again." }),
             owner: stringEnum([...CREW_STOP_OWNERS], {
               description:

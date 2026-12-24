@@ -443,18 +443,17 @@ const SHAPE_FIELD_RULES = {
     "Low, medium or high; premium needs the captain's premium ask. To the captain a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
   kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. The classifier sorts what you omit; review is host-owned.",
   delivery_ask:
-    "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged. Or when a standing direction says so, cited in direction.",
+    "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged.",
   basis: BASIS_DESCRIPTION,
   premium_ask:
     'True only when the user asked for an on demand (premium) model or the best model in words, or clicked your "Try an on demand model" action. Never your own judgment.',
   override_speed: "As update_task.crew_speed.",
   override_reasoning: "As update_task.reasoning.",
   override_model_id:
-    "The user-named model, as the task-settings guide says. Only when named by the user; it wins when available; otherwise the task waits for a computer serving it. Omit for normal routing.",
+    "The user-named model. Only when named by the user; it wins when available; otherwise the task waits for a computer serving it. Omit for normal routing.",
   escalate_from:
     "Task (id or key) whose result the user rejected, only under the escalation rule. The host stops that attempt, keeps its branch and report, and runs this one a tier up.",
-  rigor_ask:
-    "Only when the user said in words how careful to be. Or when a standing direction says so, cited in direction.",
+  rigor_ask: "Only when the user said in words how careful to be.",
   autonomy_ask:
     "Only when the user said in words whether this task merges its green work itself (true) or asks first (false). The repository default is unchanged.",
   runs_on_ask: "As update_task's runs_on.",
@@ -464,15 +463,14 @@ const SHAPE_FIELD_RULES = {
   in_folder: "Operate in the project's folder; ships nothing.",
   skipped_plan_because:
     "For a direct build without a chosen basis, which sequences test parts passed. The host shows it unjudged.",
-  review_of:
-    "Task whose committed work an independent reviewer checks read-only; its fields: the delivery guide.",
+  review_of: "Task whose committed work an independent reviewer checks read-only.",
   repairs_batch:
     "True only on the one task you start to repair a project's held batch, as its wake says.",
 } as const satisfies Record<keyof typeof SHAPE_FIELDS, string>;
 
 /** What each wait in spawn_crewmate's `start_after` group means, on the group (v4.13). */
 const START_AFTER_FIELD_RULES = {
-  after_task: "the named task finishes; the same as one blocked_by entry",
+  after_task: "the named task finishes",
   when_quota_resets:
     "quota returns for a scope: a provider name from the quota line, or bucket:<premium|high|medium|low>",
   at_time: "an ISO 8601 date-time",
@@ -487,7 +485,7 @@ export const SHAPE_GROUP_DESCRIPTION = groupDescription(
 
 /** What spawn_crewmate's `start_after` group holds (contract v4.12, primitives P7; its fields' rules since v4.13). */
 export const START_AFTER_GROUP_DESCRIPTION = groupDescription(
-  "Queue this work instead of starting it now, until one of these; omit the group to start now.",
+  "Queue this work instead of starting it now, until one of these.",
   START_AFTER_FIELD_RULES,
 );
 
@@ -575,7 +573,7 @@ export const BRANCH_PARAM = Type.String({
  */
 export const INTO_PARAM = Type.String({
   description:
-    "The branch this task starts from and its change goes into, when the captain names a branch for this one piece of work; it wins over the project's working branch. Its rules: the delivery guide.",
+    "The branch this task starts from and its change goes into, when the captain names a branch for this one piece of work.",
 });
 
 /** What a tool call's own-branch check answers: the refusal, or the branch it keeps and a note. */
@@ -915,8 +913,8 @@ export function createCrewTools(delegate: CrewDelegate) {
       "Send guidance, feedback or a follow-up to a crewmate's running or idle task. " +
       "Messages expect a correlated response by default; guidance-only response_mode needs none. Responses wake you at once.",
     parameters: Type.Object({
-      task_id: Type.String({ description: "Task id or key from context or spawn" }),
-      message: Type.String({ description: "What the crewmate should know or do next" }),
+      task_id: Type.String(),
+      message: Type.String(),
       // Its default and guidance-only behavior are in the tool description.
       response_mode: Type.Optional(stringEnum(["expected", "guidance-only"])),
       response_context: Type.Optional(
@@ -998,7 +996,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       "the crewmate waits until steered. 'cancel' ends the task. " +
       "Never send lifecycle instructions as steer text.",
     parameters: Type.Object({
-      task_id: Type.String({ description: "Task id or key" }),
+      task_id: Type.String(),
       mode: stringEnum(["interrupt", "cancel"]),
       closing_sentence: Type.Optional(
         Type.String({
@@ -1036,21 +1034,18 @@ export function createCrewTools(delegate: CrewDelegate) {
       "if already merged and no question or other pull request is open; on Bitbucket it only closes an already-merged one, and a new merge needs the merge card's approval, even with autonomy on. land merges locally, never for direct-PR. " +
       "discard removes unwanted work unmerged; never discard results. done closes it and names why: answered " +
       "(an answer reported or handed on), finished (verified work with nothing to merge), released (you independently " +
-      "verified its delivery through an external release; evidence names it), carried_on (carried_by) or merged (delivered_in: any pull request in its project, or a commit on main). " +
+      "verified its delivery through an external release; evidence names it), carried_on (carried_by: the task doing its work) or merged (delivered_in: any pull request in its project, or a commit on main). " +
       "Every close stops its crewmate and keeps its work. done leaves its pull request open and records it; " +
       "carried_on closes it. Closing on your own, done holds for open decisions, parts, waits and delivery proof: " +
       "a report, its pull request closed or merged, and its work merged or named elsewhere. " +
       "captain_words passes them all. Use crew_status to pick the task id; never guess among several matches.",
     parameters: Type.Object({
-      task_id: Type.String({ description: "Task id" }),
+      task_id: Type.String(),
       mode: stringEnum(["merge-pr", "land", "discard", "done"]),
       why: Type.Optional(stringEnum([...DONE_WHYS])),
-      carried_by: Type.Optional(
-        Type.String({ description: "For carried_on: task (key or id) carrying its work" }),
-      ),
-      delivered_in: Type.Optional(
-        Type.String({ description: "For merged: pull request number or commit id" }),
-      ),
+      // The description says which close each goes with and what it names.
+      carried_by: Type.Optional(Type.String()),
+      delivered_in: Type.Optional(Type.String()),
       evidence: Type.Optional(
         Type.String({ description: "For done: release or result; required for released" }),
       ),
@@ -1110,7 +1105,7 @@ export function createCrewTools(delegate: CrewDelegate) {
     name: "move_task",
     label: "Move task",
     description:
-      "Moves started work to another work computer or this computer at a safe pause; what it waits for and keeps: the task-settings guide. " +
+      "Moves started work to another work computer or this computer at a safe pause. " +
       "Only on the captain's ask, never to balance load. " +
       "Off a computer out of reach it refuses, saying what stays behind; leave_behind, only once " +
       "the captain heard that and said yes, continues from the commit this computer holds.",
@@ -1190,9 +1185,7 @@ export function createCrewStatusTool(crewStatus: (taskId?: string) => CrewStatus
       "Fresh state of the crew: with task_id one task's full state; without it a line per crewmate " +
       "running, flagged or waiting, the rest counted. Check a task here before steering or re-escalating.",
     parameters: Type.Object({
-      task_id: Type.Optional(
-        Type.String({ description: "One task id for its full state; omit for the crew's lines" }),
-      ),
+      task_id: Type.Optional(Type.String()),
     }),
     run: async (params) => {
       const entries = crewStatus(params.task_id);
