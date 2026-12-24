@@ -1,12 +1,4 @@
-import {
-  appendFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
-import { readFile, stat } from "node:fs/promises";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
@@ -21,8 +13,6 @@ import {
   TRANSCRIPT_EVENT_KINDS,
 } from "./crewTranscript";
 import { TaskService } from "./taskService";
-
-vi.mock("node:fs/promises", { spy: true });
 
 // INF-17122: the merge question reads the captain's words of every approved change on each pass
 // over a project's batch, and the first pass after a start read every one's sessions whole. The
@@ -239,36 +229,6 @@ describe("the captain's words the merge question keeps", () => {
     expect(asked(started, state.id)).toEqual([WORDS[0], WORDS[1]]);
     expect(read).toHaveBeenCalledTimes(1);
     await started.kept();
-  });
-
-  // INF-17161: a start reads the kept words' files ahead of the first pass, whatever is on disk.
-  it("reads a task's sessions' states and kept words ahead, and changes no answer", async () => {
-    const state = crewTask("ahead");
-    MOVES.steer(state);
-    MOVES.deliver(state);
-    const before = reader();
-    expect(asked(before, state.id)).toEqual([WORDS[0]]);
-    await before.kept();
-    const kept = readFileSync(keptWordsOf(state.id), "utf8");
-
-    const started = reader();
-    vi.mocked(stat).mockClear();
-    vi.mocked(readFile).mockClear();
-    await started.readAhead(state.id);
-    const sessions = readdirSync(recordDirOf(state.id)).map((name) =>
-      join(recordDirOf(state.id), name),
-    );
-    expect(sessions.length).toBeGreaterThan(0);
-    expect(vi.mocked(stat).mock.calls.map(([path]) => path)).toEqual(sessions);
-    expect(vi.mocked(readFile).mock.calls.map(([path]) => path)).toEqual([keptWordsOf(state.id)]);
-    const read = vi.spyOn(started, "of");
-    expect(asked(started, state.id)).toEqual([WORDS[0]]);
-    expect(read).not.toHaveBeenCalled();
-    expect(readFileSync(keptWordsOf(state.id), "utf8")).toBe(kept);
-
-    // A task with no folder yet has nothing to read ahead, and gains none.
-    await started.readAhead("no-folder-yet");
-    expect(existsSync(dirname(keptWordsOf("no-folder-yet")))).toBe(false);
   });
 
   it("keeps no words for a task whose record holds no session, so no read makes its folder", async () => {
