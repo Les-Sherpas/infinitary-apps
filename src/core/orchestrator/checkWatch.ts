@@ -315,14 +315,16 @@ export class CheckWatcher {
     if (delivery?.prNumber === undefined) {
       // A branch-only change has no merge to confirm and no quiet refresh:
       // it is read when a turn ends, when a run starts on it, and each tick
-      // while its merge card waits on the version.
-      if (!this.watchesChange(record) || !this.refreshesChecks(record)) return false;
+      // while its merge card waits on the version. Those moments are asked
+      // first: whether the app reads the change at all reads its project and
+      // its work posture, and most live tasks with a pushed branch have none
+      // of them on a given tick (INF-17121).
       const lastRead = this.lastRead(record);
-      return (
+      const asked =
         this.turnSince(record) ||
         (delivery?.runWatches ?? []).some((watch) => watch.since > lastRead) ||
-        (this.host.versionAwaited?.(record) === true && now >= lastRead + CHECK_WATCH_FAST_MS)
-      );
+        (this.host.versionAwaited?.(record) === true && now >= lastRead + CHECK_WATCH_FAST_MS);
+      return asked && this.watchesChange(record) && this.refreshesChecks(record);
     }
     // A named pull request stays monitored until the task closes. Only
     // its checks skip refresh behind another task (INF-721 friction 6);
