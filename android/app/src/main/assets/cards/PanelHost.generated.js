@@ -165317,7 +165317,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `ثلاثة أسئلة قصيرة لكل بطاقة. وحين تجيب نماذجك أنت، يستغرق ذلك بضع ثوانٍ وقدرًا قليلًا من رصيد باقتك في كل مرة.`;
       case "cs":
-        return `Dvě krátké otázky na kartu. Když odpovídají vaše vlastní modely, trvá to pokaždé pár sekund a stojí to trochu z limitu vašeho tarifu.`;
+        return `Tři krátké otázky na kartu. Když odpovídají vaše vlastní modely, trvá to pokaždé pár sekund a stojí to trochu z limitu vašeho tarifu.`;
       case "de":
         return `Drei kurze Fragen pro Karte. Wenn deine eigenen Modelle antworten, dauert das jedes Mal ein paar Sekunden und kostet etwas vom Kontingent deines Tarifs.`;
       case "es":
@@ -165387,7 +165387,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `حين يعرض عليك فرد من الطاقم بطاقة، يعرف هل جملها قصيرة، وهل تقول بدايتها موضوعها وأين وصل ذلك العمل، وهل تقول ما الذي سيحدث بعد ذلك، فيعيد كتابتها قبل أن تضطر إلى الطلب. ويقرأ لذلك عنوان البطاقة ونصها الظاهر.`;
       case "cs":
-        return `Když vám člen posádky ukáže kartu, dozví se, zda jsou její věty krátké a zda její úvod říká, co pro vás znamená, takže ji může přepsat dřív, než se budete muset ptát. Čte nadpis karty a její otevřený text.`;
+        return `Když vám člen posádky ukáže kartu, dozví se, zda jsou její věty krátké, zda její úvod říká, čeho se týká a v jakém stavu ta práce je, a zda říká, co bude dál, takže kartu může přepsat dřív, než se budete muset ptát. Čte nadpis karty a její otevřený text.`;
       case "de":
         return `Wenn ein Crewmitglied dir eine Karte zeigt, erfährt es, ob die Sätze der Karte kurz sind, ob ihr Anfang sagt, worum es geht und wo diese Arbeit steht, und ob sie sagt, was als Nächstes passiert, damit es die Karte umschreiben kann, bevor du fragen musst. Gelesen werden Titel und offener Text der Karte.`;
       case "es":
