@@ -276,11 +276,12 @@ Each input the first mate is served opens with one context, and a context carrie
   An unread steer, a failed turn or a refused delivery sends its changes again in the next input.
   Two inputs built before either was read are applied in the order they were read.
 - **A new conversation starts complete.**
-  A fold of the conversation, a restart, a session on a new conversation id (a fresh start, a renewal, a move or a context recovery) and a rewrite of the conversation's files by the sweep for words from outside each reset the view, so the next context is complete again.
+  A fold of the conversation, a restart, a session on a new conversation id (a fresh start, a renewal, a move or a context recovery) and a rewrite of the conversation's files by the sweep for words from outside each reset the view, so the next context is complete again, whole in every case but a fold ("A fold serves a compact context", below).
   A session reopened on the same conversation id, such as after an account change, a model change or Retry, keeps the view: that conversation still holds what it read (`ContextDelivery.attach`; `contextDelivery.bounded.test.ts` runs every order of six such events).
   An input sent before the reset and read after that complete context still counts, in read order, so a stale fact it puts back goes again in the next input.
 - **The saved sections.**
   `project_scopes`, `repos` (by repo id), `crew` (by task id), `computers`, `computer_versions`, `secrets_locked`, `backlog_note`, `backlog` (by project), `firstmate_tasks` (by task id), `open_cards_note`, `open_cards` (by card id), `open_asks_note`, `open_asks_unlisted`, `open_asks` (by ask id), `introduction`, `schedules` (by id), `recent_fleet_outcomes` (by outcome, rolling), `directions`, `saved_knowledge`, `surfaces`, `integrations`, `models_by_intelligence_bucket`, `quota`, `project_filter`, `captain_time_zone`, `captain_language` and `self_source`.
+  After a fold, `crew_lines` (by task key), `repo_lines` (by repo id), `open_card_lines` (by card id) and `open_ask_lines` (by ask id) hold rows of `crew`, `repos`, `open_cards` and `open_asks` as lines.
   `secrets_locked` points the first mate to the unlock card only while Secrets remains locked after a Linux start.
   A row carries the time a fact runs from, never an elapsed time, so it changes when its fact does and never with the clock; `as_of` says when the input was read.
   `directions` is one section: when any direction changes, every current direction goes again whole under its authority line, so the model never holds part of the set.
@@ -300,8 +301,18 @@ Each input the first mate is served opens with one context, and a context carrie
 - **Tasks assigned to the first mate stay listed.**
   `firstmate_tasks` lists each live task assigned to the first mate (`docs/task-graph.md`, "A task assigned to the first mate"), such as an after-merge step a merge left to it: its key, title, goal, where it stands - waiting for its blockers, due at the next sweep, unstarted, or handed to the first mate - what it waits for, for a step its origin's key and why, since when it stood and how it closes.
   It goes whole in each new conversation and after a fold, then as a row joins, changes or closes, and the `backlog` count leaves those tasks out.
-- **A fold reads open work back.**
-  After a fold, the next context carries `recovery` (`FOLD_RECOVERY`): before going on, the first mate reads `open_work` with `index`, one short row for every message of the captain's not yet ended and every open card as the app holds them now, and reads a row whole by `ask` or `card` before acting on it.
+- **A fold serves a compact context.**
+  After a fold, the next context is complete and compact (INF-16820): the same sections as a new conversation's, with most rows as one line each, so it stays under 30,000 tokens on a record of 228 started tasks.
+  A new or replacement conversation still gets every row whole (`ContextDelivery.reset`, `completeAs`).
+  `crew` keeps the whole row of each task that is running or flagged, and `crew_lines` holds the rest: key, short title and what the task waits on, or that it sits in the backlog.
+  `open_card_lines` and `open_ask_lines` hold one line per open card and open message, every message included; `repo_lines` holds each project's repository id and merge policy, whose project `project_scopes` names; a personal workspace's row stays whole.
+  Every other section goes as in a new conversation: directions whole, computers, models, schedules, integrations and the first mate's own tasks among them.
+  The one home of how to read lines is the context's `delivery` words (`DELIVERY_COMPACT`): words in a line are cut short, and the first mate reads a row whole, a task by its key, a card or message by `open_work`, before it acts on one.
+  A row held as a line comes whole, once, on its first change after the fold, and takes the line's place; `removed` takes a line away by the same id or by the key it is named by.
+  A row the first mate read after the fold from an input built before it also counts as part of a row, so it goes whole again.
+  The context carries `recovery` (`FOLD_RECOVERY`): carry on from this context, not from the summary alone, with no list to read first.
+- **Open work is read on demand.**
+  `open_work` with `index` reads one short row for every message of the captain's not yet ended and every open card as the app holds them now, and `ask` or `card` reads a row whole.
   A bare `open_work` reads the full overview: each message's first 400 characters and the tasks it lists, and each card's choices and the captain's words it still owes an answer to.
   `open_work` with `search` lists cards open or closed whose title or task's title holds every word, newest first, twenty a page, each with its task, and its place or when it closed; `next` reads the following page.
   A card the stack does not draw carries its `place` in the index, the overview and `open_cards`, and a card read always does (`docs/card-threads.md`, "Where a card is").
@@ -314,7 +325,7 @@ Each input the first mate is served opens with one context, and a context carrie
   The recovery stays on each input until one carrying it is read, and its steer is never redelivered as the captain's words.
   `src/core/orchestrator/openWork.ts` reads the owners' saved records and changes nothing.
 - **The first mate on Claude writes its own fold summary.**
-  Its fold keeps what the complete context, the open-work read and the task record cannot give back: the captain's live asks quoted whole, its promises and waiting steps, its work in flight and the captain's rulings, in up to 6,000 tokens (`FIRSTMATE_SUMMARY_INSTRUCTIONS`; `docs/claude-client.md`, "The first mate's summary").
+  Its fold keeps what the context after a fold and the task record cannot give back: the captain's live asks quoted whole, its promises and waiting steps, its work in flight and the captain's rulings, in up to 6,000 tokens (`FIRSTMATE_SUMMARY_INSTRUCTIONS`; `docs/claude-client.md`, "The first mate's summary").
 - **A crewmate's fold sends it back to its record.**
   After a crewmate's conversation folds, its next turn's input says so ahead of the words that came after the fold, and tells it to read its brief, the captain's replies under its cards and its open cards from its task record with `tasks` before going on, naming where its whole conversation is saved (`crewFolds.ts`, `CrewSessions.foldToTell`).
   A task with a saved Progress list hears that list whole on the same line, since a summary may not keep it (`docs/task-record.md`, "The plan a crewmate reports").
@@ -327,7 +338,7 @@ Each input the first mate is served opens with one context, and a context carrie
   A conversation on a computer that does not report its folds hears on every turn after its first that it may have folded, with the same reread.
   A line weighed against one frame while no conversation is open counts the fold line its reopen tells (`CrewSessions.foldToTellOnOpen`, `candidateFrameBytes`).
 
-`src/core/orchestrator/contextDelivery.test.ts` and the "INF-1712" tests in `src/core/orchestrator/firstmateAgent.context.test.ts` hold the first mate's fold, and `src/core/orchestrator/crewTurns.test.ts` ("a crewmate's turn after its conversation folded into a summary"), `src/core/orchestrator/crewTurns.folds.test.ts` and `src/core/orchestrator/crewFolds.test.ts` hold the crewmate's; `latestContext` in `tests/e2e/providerRequest.ts` folds a request's contexts in order the way the model reads them.
+`src/core/orchestrator/contextDelivery.test.ts`, `contextDelivery.readBack.test.ts`, `contextDelivery.bounded.test.ts` and the "INF-1712" and "INF-16820" tests in `src/core/orchestrator/firstmateAgent.context.test.ts` hold the first mate's fold, with `tests/e2e/firstmate-fold-context.spec.ts` in the running app, and `src/core/orchestrator/crewTurns.test.ts` ("a crewmate's turn after its conversation folded into a summary"), `src/core/orchestrator/crewTurns.folds.test.ts` and `src/core/orchestrator/crewFolds.test.ts` hold the crewmate's; `latestContext` in `tests/e2e/providerRequest.ts` folds a request's contexts in order the way the model reads them.
 
 ## What the served text may name
 

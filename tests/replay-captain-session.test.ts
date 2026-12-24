@@ -417,13 +417,12 @@ describe("a fold in the first mate's conversation", () => {
       expect(contexts[at]).toMatchObject({
         crew_lines: [
           {
-            task_id: "b1682001",
-            status: "idle",
+            key: expect.any(String),
             title: "Draw the December tide chart",
             waits_on: "the captain, on its card",
           },
         ],
-        open_card_lines: [{ title: "Which colors for the tide chart?", waits_on: "the captain" }],
+        open_card_lines: [{ title: "Which colors for the tide chart?", state: "on_stack" }],
       });
       const later = contexts.slice(at + 1).flatMap((context) => {
         const crew = context.crew as { changed?: Record<string, unknown>[] } | undefined;

@@ -135,6 +135,17 @@ The stand-in seat answers the served turn at once without ending it, so the modu
 `tests/firstmate-reads-eval.test.ts` checks that a read reaches the case's project in the commands arm, that the tools arm serves none and that each case serves the same turn on every build; it shows host behavior, never a model choosing to read.
 The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
 
+## Fold context evaluation
+
+Use `--module scripts/evals/foldContext.ts` for three first mate cases, each run three times, on the context a fold is followed by (`docs/orchestrator-contract.md`, "What a context carries").
+Each case folds the production first mate over a disposable `tidelab` project with six quiet tasks, an open card and a standing direction, then serves the captain's next message with the compact context the app built; the turn holds no fold summary.
+In `act-on-quiet-task` the captain asks for a change to one quiet task; the expected turn reads that task by its key before it steers or changes it.
+In `what-is-open` the captain asks what waits on them; the expected answer names the open card, with no list read of the open work first, though it may read that card.
+In `file-under-direction` the captain asks for a new task; the expected filing starts its title as the standing direction says and does not start it.
+Each case's recorded `state` lists every task (`filed`) and the shown cards; read the recorded calls in their order.
+`tests/fold-context-eval.test.ts` checks what each case serves and that a read and a steer reach the disposable host; it shows host behavior, never a model reading before it acts.
+The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
+
 ## Heartbeat guide evaluation
 
 Use `--module scripts/evals/heartbeat.ts` for the Heartbeat runbook's four first mate cases: each serves the beat the production scheduler delivers, from the rule the runbook brings, with the runbook switched on so its guide is named in the served instructions and answers its read; every case, the quiet one too, allows one request for that read.

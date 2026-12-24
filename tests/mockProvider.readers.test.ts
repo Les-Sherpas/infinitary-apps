@@ -796,18 +796,24 @@ describe("newestOpenAsk names the message the served turn carries", () => {
 
   // INF-16820: a fold's complete context lists the messages as lines, in their own section.
   it("reads the lines a context after a fold lists, until a row takes a line's place", () => {
-    const line = { ...inTurn, words: "Read the gas meter, then the water meter", state: IN_TURN };
+    const words = "Read the gas meter, then the water meter";
+    const line = { ask_id: "5ca3c26b", words, state: IN_TURN };
+    const older = { ask_id: "0b1c2d3e", words: "Oil the hinge", state: IN_TURN };
     const folded = {
       delivery: DELIVERY_COMPACT,
       open_asks_note: note,
-      open_ask_lines: [line, { ...earlier, words: "Carry the crates" }],
+      open_ask_lines: [
+        line,
+        older,
+        { ask_id: earlier.ask_id, words: "Carry the crates", state: earlier.state },
+      ],
     };
     const started = { ask_id: "aa009ef0", sent: "2026-12-10T21:16:30.112Z", state: IN_TURN };
     expect(newestOpenAsk(served(complete([started]), folded))).toBe("5ca3c26b");
     expect(
       newestOpenAsk(served(folded, changes({ changed: [{ ...inTurn, state: "working" }] }))),
-    ).toBeUndefined();
-    expect(newestOpenAsk(served(folded, changes({ removed: ["5ca3c26b"] })))).toBeUndefined();
+    ).toBe("0b1c2d3e");
+    expect(newestOpenAsk(served(folded, changes({ removed: ["5ca3c26b"] })))).toBe("0b1c2d3e");
   });
 
   // askCapture.ts cuts ids from a UUID's hex digits, so some read as a

@@ -1598,7 +1598,7 @@ export function newestOpenAsk(served: string): string | undefined {
  * complete context lists every open message; a context of changes lists
  * only the rows that changed, replacing earlier rows by ask_id, and the ids
  * it removed. A complete context after a fold lists them as open_ask_lines,
- * which a later changed or removed row replaces. Each row is a table line (`<ask_id>,"<sent>",<state>`) or,
+ * newest first and without their times, which a later changed or removed row replaces. Each row is a table line (`<ask_id>,"<sent>",<state>`) or,
  * when a row carries a nested field such as `running`, a list item
  * (`- ask_id: ...` then `sent:` and `state:`). The encoder quotes an id that
  * reads as a number (all digits, or digits around one e), wherever it
@@ -1611,15 +1611,20 @@ export function inTurnOpenAsks(served: string): string[] {
     // A complete context lists every open message, or none by leaving the section out.
     if (/^delivery: "?complete/m.test(text) || /^removed_sections.*\bopen_asks\b/m.test(text))
       rows.clear();
-    const rest = ["open_ask_lines", "open_asks"].flatMap((section) => {
-      const at = text.search(new RegExp(`^${section}[[:]`, "m"));
+    const section = (name: string) => {
+      const at = text.search(new RegExp(`^${name}[[:]`, "m"));
       if (at < 0) return [];
       const lines = text.slice(at).split("\n").slice(1);
       const end = lines.findIndex((line) => !/^\s/.test(line));
       return end < 0 ? lines : lines.slice(0, end);
+    };
+    // Every line sorts before a row that has its time, and each before the line above it.
+    section("open_ask_lines").forEach((line, n) => {
+      const id = line.match(/^\s*"?([0-9a-f]{8})"?,/)?.[1];
+      if (id) rows.set(id, { sent: `0${9999 - n}`, inTurn: line.includes(IN_TURN) });
     });
     let item: { sent: string; inTurn: boolean } | undefined;
-    for (const line of rest) {
+    for (const line of section("open_asks")) {
       const removed = line.match(/^\s*removed\[\d+\]: (.*)$/);
       if (removed)
         for (const id of removed[1]?.split(",") ?? []) rows.delete(id.trim().replaceAll('"', ""));

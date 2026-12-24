@@ -35,6 +35,8 @@ export type ContextSection =
       rolling?: true;
       /** The section a compact context puts this section's lines in (`ContextRow.line`). */
       lines?: string;
+      /** The field its lines name their row by, when they leave out the row's id. */
+      lineId?: string;
     }
   /**
    * `value` undefined: the section is empty now. `same`, when given, decides "unchanged" in
@@ -63,9 +65,14 @@ type RowView = string | Map<string, FieldView> | LineView;
 /**
  * A row the model holds only as its line: the facts the row stood at when the line went out,
  * which decide its first change. `given` is the part of the row an input built earlier but read
- * later put in the line's place: the next input sends the row whole, over those fields.
+ * later put in the line's place: the next input sends the row whole, over those fields. `name`
+ * is what the line calls its row, when not by its id.
  */
-type LineView = { stood: Map<string, FieldView>; given?: Map<string, FieldView> };
+type LineView = {
+  stood: Map<string, FieldView>;
+  given?: Map<string, FieldView>;
+  name?: string;
+};
 type View = Map<string, string | Map<string, RowView>>;
 
 type RowChange =
@@ -74,7 +81,8 @@ type RowChange =
   | { fields: Map<string, FieldView> };
 
 type Change =
-  | { kind: "rows"; set: Map<string, RowChange>; removed: string[] }
+  /** `lines`: the removed ids whose line the input took away by the name the line gives. */
+  | { kind: "rows"; set: Map<string, RowChange>; removed: string[]; lines: Set<string> }
   | { kind: "whole"; set?: string; removed?: true };
 
 /** How a complete context lists its rows: each whole, or as their lines (`ContextRow.line`). */
@@ -98,7 +106,7 @@ const DELIVERY_LATER =
   "A later context with delivery changes carries only what changed since the last context you read: a section, row or field not listed there is unchanged. A changed row carries its id fields and only its fields that changed, each replacing that field of the row you hold; a field given as an empty string is now empty; a row you have not read since this complete context comes whole. A time inside a crew row (reported_at, the since-times in line_wait and job, the time in check_back) is as of when that field's words last changed or the row came whole; crew_status reads it now. quota is sent again when an account's state changes, such as running out, coming back, a held reading or a reader offer; its percentages in between are as of when it was sent, and app_state with action refresh-usage reads current usage. removed names row ids no longer current; removed_sections names sections now empty.";
 export const DELIVERY_COMPLETE = `complete: every saved section as it stands now; a section not listed is empty. ${DELIVERY_LATER}`;
 // After a fold (INF-16820, part 4 of the same plan): the sections of lines are named here, once.
-export const DELIVERY_COMPACT = `complete, compact after a fold: every saved section as it stands now; a section not listed is empty. Rows with nothing under way come as one line each: crew_lines, repo_lines, open_card_lines and open_ask_lines hold the rows of crew, repos, open_cards and open_asks that are not listed there. A line names its row and says less than the row: before you act on one, read it whole, a task with tasks by key, a card or message with open_work by card or ask, a project's folder with tasks with projects. A row you hold as a line comes whole, once, the first time it changes, and that row takes the line's place; until then the line stands. removed under crew, repos, open_cards or open_asks takes away a line with that id too. ${DELIVERY_LATER}`;
+export const DELIVERY_COMPACT = `complete, compact after a fold: every saved section as it stands now; a section not listed is empty. crew_lines, repo_lines, open_card_lines and open_ask_lines hold, one line each, the rows of crew, repos, open_cards and open_asks not listed there. A task in crew_lines is idle, or in the backlog where its waits_on begins so; project_scopes names each project in repo_lines; an open card waits on the captain unless its state says who else. Words in a line are cut short: before you act on one, read it whole, a task with tasks by key, a card or message with open_work by card or ask, a project's folder with tasks with projects. A row you hold as a line comes whole, once, the first time it changes, and that row takes the line's place; until then the line stands. removed under crew, repos, open_cards or open_asks takes away a line with that id or key too. ${DELIVERY_LATER}`;
 export const DELIVERY_CHANGES = "changes";
 
 export class ContextDelivery {
@@ -189,7 +197,8 @@ export class ContextDelivery {
       for (const row of section.rows) {
         const now = rowView(row);
         if (compact && section.lines && row.line && now instanceof Map) {
-          rows.set(row.id, { stood: now });
+          const name = section.lineId ? row.line[section.lineId] : undefined;
+          rows.set(row.id, { stood: now, ...(typeof name === "string" ? { name } : {}) });
           lines.push(row.line);
           continue;
         }
@@ -208,7 +217,7 @@ export class ContextDelivery {
         }
       }
       const gone = [...prior.keys()].filter((id) => !rows.has(id));
-      const removed = section.rolling ? [] : gone;
+      const removed = section.rolling ? [] : removedNames(prior, gone);
       view.set(name, rows);
       if (complete) {
         if (changed.length > 0) payload[name] = changed;
@@ -220,7 +229,7 @@ export class ContextDelivery {
         };
       }
       // A rolling section's row that left drops from the model's view unannounced.
-      changes.set(name, { kind: "rows", set, removed: gone });
+      changes.set(name, { kind: "rows", set, removed: gone, lines: linesOf(prior, gone) });
     }
     // A section the model holds that this render does not name at all is gone.
     if (!complete) {
@@ -228,8 +237,14 @@ export class ContextDelivery {
         if (name in sections) continue;
         if (was instanceof Map) {
           if (was.size === 0) continue;
-          payload[name] = { removed: [...was.keys()] };
-          changes.set(name, { kind: "rows", set: new Map(), removed: [...was.keys()] });
+          const gone = [...was.keys()];
+          payload[name] = { removed: removedNames(was, gone) };
+          changes.set(name, {
+            kind: "rows",
+            set: new Map(),
+            removed: gone,
+            lines: linesOf(was, gone),
+          });
         } else {
           removedSections.push(name);
           changes.set(name, { kind: "whole", removed: true });
@@ -335,8 +350,7 @@ function rowDiff(
 /** A held row after its reader takes these fields: a field shown empty leaves it. */
 function withFields(held: RowView, fields: Map<string, FieldView>): RowView {
   if (typeof held === "string") return new Map(fields);
-  if (!(held instanceof Map))
-    return { stood: held.stood, given: laid(held.given ?? new Map(), fields) };
+  if (!(held instanceof Map)) return { ...held, given: laid(held.given ?? new Map(), fields) };
   return laid(held, fields);
 }
 
@@ -361,14 +375,21 @@ function applyChanges(view: View, changes: Map<string, Change>): void {
     }
     const was = view.get(name);
     const rows = was instanceof Map ? was : new Map<string, RowView>();
-    for (const id of change.removed) rows.delete(id);
+    for (const id of change.removed) {
+      const held = rows.get(id);
+      // An input built before the fold names the row by its id alone, which a line named
+      // otherwise outlives: the next input sends the row whole or takes the line away.
+      if (isLine(held) && held.name !== undefined && !change.lines.has(id))
+        rows.set(id, { ...held, given: new Map() });
+      else rows.delete(id);
+    }
     for (const [id, row] of change.set) {
       if ("whole" in row) {
         // A reader merges a changed row over the one it holds, whole or not, so a field
         // only an earlier input read out of order sent stays with it; the view keeps it
         // too, and the next input sends that field empty.
-        const line = rows.get(id);
-        const held = line instanceof Map || typeof line !== "object" ? line : line.given;
+        const was = rows.get(id);
+        const held = isLine(was) ? was.given : was;
         rows.set(
           id,
           held instanceof Map && row.whole instanceof Map
@@ -399,7 +420,27 @@ function cloneView(view: View): View {
 function cloneRow(row: RowView): RowView {
   if (typeof row === "string") return row;
   if (row instanceof Map) return new Map(row);
-  return { stood: new Map(row.stood), ...(row.given ? { given: new Map(row.given) } : {}) };
+  return {
+    ...row,
+    stood: new Map(row.stood),
+    ...(row.given ? { given: new Map(row.given) } : {}),
+  };
+}
+
+function isLine(row: RowView | undefined): row is LineView {
+  return typeof row === "object" && !(row instanceof Map);
+}
+
+/** What `removed` lists for these rows: each id, and beside it the name its line gives. */
+function removedNames(prior: Map<string, RowView>, gone: readonly string[]): string[] {
+  return gone.flatMap((id) => {
+    const row = prior.get(id);
+    return isLine(row) && row.name !== undefined ? [id, row.name] : [id];
+  });
+}
+
+function linesOf(prior: Map<string, RowView>, gone: readonly string[]): Set<string> {
+  return new Set(gone.filter((id) => isLine(prior.get(id))));
 }
 
 /** Key order never makes a row look changed. */

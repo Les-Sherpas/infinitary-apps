@@ -69,7 +69,7 @@ import {
   DELIVERY_COMPLETE,
 } from "./contextDelivery";
 import type { FirstmateAgentOptions } from "./firstmateAgent";
-import { askLines, asksInTurn, cardLine, IN_TURN, openWorkHost } from "./openWork";
+import { askLines, asksInTurn, cardLine, IN_TURN, lineText, openWorkHost } from "./openWork";
 import type { ProjectFilter } from "./projectFilter";
 import {
   answersWithAuthorWordsMarked,
@@ -111,7 +111,8 @@ const THREAD_OWED_WORDS: Record<ThreadOwed, string> = {
 const CARD_EXCERPT_LIMIT = 80;
 
 /** A task line's title and what it waits on after a fold; the whole is one read by key away. */
-const LINE_WORDS = 60;
+const LINE_TITLE = 48;
+const LINE_WAIT = 28;
 
 /** Why the captain's sequences file was not served, in the feed's words. */
 const SEQUENCES_FALLBACK_WORDS: Record<SequencesFallback, string> = {
@@ -870,7 +871,7 @@ export class FirstmateContext {
     const whole = (value: unknown): ContextSection => ({ kind: "whole", value });
     const rows = (
       entries: readonly ContextRow[],
-      shape: { rolling?: true; lines?: string } = {},
+      shape: { rolling?: true; lines?: string; lineId?: string } = {},
     ): ContextSection => ({ kind: "rows", rows: entries, ...shape });
 
     // Plain JavaScript values; the whole payload goes to the TOON encoder at
@@ -904,21 +905,18 @@ export class FirstmateContext {
                   ...(repo.rigor ? { rigor: repo.rigor } : {}),
                 }),
           },
-          // Its delivery and autonomy too, which no read gives back; project_scopes names its project.
-          ...(lines
-            ? {
-                line: {
-                  repo_id: repo.id,
-                  name: repo.name,
-                  delivery: repo.kind === "personal" ? "builds in place" : repo.delivery,
-                  autonomy: repo.kind === "personal" ? "" : repo.autonomy,
-                },
-              }
+          // Its delivery and autonomy, which no read gives back; project_scopes names every
+          // project but a personal one, whose row goes whole.
+          ...(lines && repo.kind !== "personal"
+            ? { line: { repo_id: repo.id, delivery: repo.delivery, autonomy: repo.autonomy } }
             : {}),
         })),
         { lines: "repo_lines" },
       ),
-      crew: rows(this.rosterRows(lines ? stage : undefined), { lines: "crew_lines" }),
+      crew: rows(this.rosterRows(lines ? stage : undefined), {
+        lines: "crew_lines",
+        lineId: "key",
+      }),
       // Served only while another computer runs work, so one computer pays nothing (INF-992).
       computers: whole(
         this.options.supervisor.placement.computersListed()
@@ -1367,7 +1365,7 @@ export class FirstmateContext {
       });
   }
 
-  /** A quiet task's line after a fold: its key, status and short title, and the one thing it waits on first. */
+  /** A quiet task's line after a fold: its key and short title, and the one thing it waits on first. */
   private crewLine(
     record: TaskRecord,
     entry: CrewStatusEntry,
@@ -1379,23 +1377,22 @@ export class FirstmateContext {
     const waitsOn = asking
       ? "the captain, on its card"
       : answered
-        ? "the captain's Done on its answer"
+        ? "the captain's Done"
         : holding.length > 0
           ? holding.map((blocker) => blocker.key || blocker.id).join(" ")
           : (entry.hold ??
             entry.gate ??
             (entry.times?.checkBackUntil !== undefined
-              ? `check back: ${entry.times.checkBackFor ?? ""}`
+              ? (entry.times.checkBackFor ?? "")
               : (entry.review ?? "")));
     return {
-      task_id: record.id,
-      key: record.key ?? "",
-      status: entry.status,
+      key: record.key || record.id,
       title: this.taskTitle({
         id: record.id,
-        title: cutText(record.shortTitle || record.title, LINE_WORDS),
+        title: lineText(record.shortTitle || record.title, LINE_TITLE),
       }),
-      waits_on: cutText(waitsOn, LINE_WORDS),
+      // i18n-exempt: served to the first mate model, not shown to a person
+      waits_on: lineText(entry.status === "backlog" ? `backlog: ${waitsOn}` : waitsOn, LINE_WAIT),
     };
   }
 
@@ -1613,8 +1610,10 @@ function nothingUnderWay(entry: CrewStatusEntry): boolean {
   const times = entry.times;
   return (
     (entry.status === "idle" || entry.status === "backlog") &&
-    // A restart it carried on from stays on its row as history (`RESTART_RESUMED_WORDS`).
-    (!entry.restart || entry.restart.text === RESTART_RESUMED_WORDS) &&
+    // A restart it carried on from, or has reported since, stays on its row as history.
+    (!entry.restart ||
+      entry.restart.text === RESTART_RESUMED_WORDS ||
+      (times?.reportedAt ?? 0) > Date.parse(entry.restart.at)) &&
     !entry.away &&
     times?.stalledSince === undefined &&
     times?.jobSince === undefined &&

@@ -223,7 +223,7 @@ export class FirstmateSessionEvents {
   /**
    * The backend folded the conversation into a summary (INF-1712): what the
    * model read of the saved facts may be gone, so the next input is
-   * complete and tells it to re-read the open messages and cards. Inside a
+   * complete, its quiet rows as lines (INF-16820). Inside a
    * running turn that input is steered in at once, so the turn does not go
    * on from the summary alone; an unread steer leaves it for the next input.
    */

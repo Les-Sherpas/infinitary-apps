@@ -6,6 +6,7 @@ import type { LoadRun } from "@shared/load";
 import type { ModelsCatalogView, Slot } from "@shared/quota";
 import { describe, expect, it, vi } from "vitest";
 import {
+  CONTEXT_LINE_IDS,
   CONTEXT_LINES,
   CONTEXT_ROW_IDS,
   CONTEXT_TURN_ONLY,
@@ -702,8 +703,9 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
         expect(after[name], name).toEqual(value);
         continue;
       }
-      const id = CONTEXT_ROW_IDS[name] as string;
+      const id = CONTEXT_LINE_IDS[name] ?? (CONTEXT_ROW_IDS[name] as string);
       const rows = value as Record<string, unknown>[];
+      expect(idsOf(rows, id)).not.toContain(undefined);
       expect([...idsOf(after[name], id), ...idsOf(after[lines], id)].sort(), name).toEqual(
         idsOf(rows, id).sort(),
       );
@@ -734,6 +736,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
         { id: "t2", title: "Fix the gauge", status: "idle" },
         { id: "t3", title: "Oil the hinge", status: "idle" },
         { id: "t4", title: "Paint the case", status: "idle" },
+        { id: "t5", title: "Weigh the crates", status: "idle" },
       ] satisfies TaskSeed[],
       seedCards: [
         {
@@ -752,22 +755,37 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
       tasks.capture.attachAsk(`ask-${n}`, "t1", "tool:steer_crewmate");
       tasks.capture.closeAsk(`ask-${n}`, "closed");
     }
-    // A restart t2 carried on from is history; the one t4 has not carried on from is under way.
-    tasks.note("t2", RESTART_RESUMED_WORDS, { data: { restartOutcome: { outcome: "resumed" } } });
+    // A restart t2 carried on from is history, as is one t5 reported after; the one t4 has not
+    // carried on from is under way.
+    tasks.note("t5", "Has not carried on after the app reopened: out of reach.", {
+      news: false,
+      data: { restartOutcome: { outcome: "waiting", reason: "out of reach" } },
+    });
+    vi.setSystemTime(Date.now() + 60_000);
+    tasks.turns.recordReport("t5", { text: "Weighed them all." });
+    tasks.note("t2", RESTART_RESUMED_WORDS, {
+      news: false,
+      data: { restartOutcome: { outcome: "resumed" } },
+    });
     tasks.note("t4", "Has not carried on after the app reopened: out of reach.", {
+      news: false,
       data: { restartOutcome: { outcome: "waiting", reason: "out of reach" } },
     });
     const first = await turn(fixture, "what is going on?");
-    expect(first.crew.map((row) => row.task_id).sort()).toEqual(["t1", "t2", "t3", "t4"]);
+    expect(first.crew.map((row) => row.task_id).sort()).toEqual(["t1", "t2", "t3", "t4", "t5"]);
     fixture.session.emit({ type: "context_compacted" });
     const folded = (await turn(fixture, "after the fold")) as Record<string, unknown>;
     expect((folded.crew as { task_id: string }[]).map((row) => row.task_id)).toEqual(["t1", "t4"]);
-    const line = (id: string, title: string, waits_on: string) =>
-      expect.objectContaining({ task_id: id, status: "idle", title, waits_on });
-    expect(folded.crew_lines).toHaveLength(2);
+    const line = (id: string, title: string, waits_on: string) => ({
+      key: tasks.get(id)?.key || id,
+      title,
+      waits_on,
+    });
+    expect(folded.crew_lines).toHaveLength(3);
     expect(folded.crew_lines).toEqual(
       expect.arrayContaining([
         line("t2", "Fix the gauge", ""),
+        line("t5", "Weigh the crates", ""),
         line("t3", "Oil the hinge", "the captain, on its card"),
       ]),
     );
@@ -778,8 +796,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
         kind: "decision",
         task: tasks.get("t3")?.key || "t3",
         title: "Which oil?",
-        place: "on_stack",
-        waits_on: "the captain",
+        state: "on_stack",
       },
     ]);
     // Every open message, past the newest few a new conversation lists.

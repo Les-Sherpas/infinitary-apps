@@ -28,6 +28,9 @@ export const CONTEXT_LINES: Readonly<Record<string, string>> = {
   open_asks: "open_ask_lines",
 };
 
+/** The field a section's lines name their row by, where not by its id. */
+export const CONTEXT_LINE_IDS: Readonly<Record<string, string>> = { crew: "key" };
+
 /** Row sections that add new rows as they come, their oldest leaving unannounced. */
 export const CONTEXT_ROLLING: readonly string[] = ["recent_fleet_outcomes"];
 
@@ -48,6 +51,7 @@ export type ContextShape = {
   ids: Readonly<Record<string, string>>;
   rolling: readonly string[];
   lines?: Readonly<Record<string, string>>;
+  lineIds?: Readonly<Record<string, string>>;
   turnOnly: readonly string[];
 };
 
@@ -55,6 +59,7 @@ const FIRST_MATE: ContextShape = {
   ids: CONTEXT_ROW_IDS,
   rolling: CONTEXT_ROLLING,
   lines: CONTEXT_LINES,
+  lineIds: CONTEXT_LINE_IDS,
   turnOnly: CONTEXT_TURN_ONLY,
 };
 
@@ -106,12 +111,13 @@ export function readContext(
     next[name] = rows;
     const lines = shape.lines?.[name];
     if (!id || !lines || !Array.isArray(next[lines])) continue;
+    const lineId = shape.lineIds?.[name] ?? id;
     const gone = new Set([
       ...(value.removed ?? []),
-      ...(value.changed ?? []).map((row) => String(row[id])),
+      ...(value.changed ?? []).map((row) => String(row[lineId])),
     ]);
     const left = (next[lines] as Record<string, unknown>[]).filter(
-      (line) => !gone.has(String(line[id])),
+      (line) => !gone.has(String(line[lineId])),
     );
     if (left.length > 0) next[lines] = left;
     else delete next[lines];

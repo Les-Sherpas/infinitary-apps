@@ -270,7 +270,7 @@ function openPlace(host: OpenWorkHost, cardId: string): string {
 }
 
 // i18n-exempt: served to the first mate in English
-const ON_STACK_PLACE = "on the captain's stack";
+export const ON_STACK_PLACE = "on the captain's stack";
 
 /** Every message not yet ended, oldest first: open threads, then those in a turn, then unanswered notices. */
 function openMessages(host: OpenWorkHost) {
@@ -347,35 +347,52 @@ function indexCard(host: OpenWorkHost, card: Card) {
   };
 }
 
-/** The words a fold's line gives of a message: enough to know it by. */
-const LINE_ASK_WORDS = 48;
+/** The words a fold's line gives of a message and of a card's title: enough to know it by. */
+const LINE_ASK_WORDS = 28;
+const LINE_CARD_TITLE = 48;
+
+/**
+ * Words cut for a fold's line, at a word's end and with no mark of the cut:
+ * hundreds of lines go out at once, where a mark and a broken word on each
+ * cost more than the words they stand for. The context says its lines are cut.
+ */
+export function lineText(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = cutText(text, max + 1);
+  const space = cut.lastIndexOf(" ");
+  return (space > max / 2 ? cut.slice(0, space) : cutText(text, max)).replace(/[\s,;:.(-]+$/, "");
+}
 
 /**
  * The open messages as the lines a fold's context carries, by ask id. Every
  * line has every field, so the encoder writes them as one table and names
- * the fields once, and its time stops at the minute: a captain with a
- * hundred open messages gets a hundred of these after every fold.
+ * the fields once. They stand newest first and carry no time: a captain with
+ * a hundred open messages gets a hundred of these after every fold.
  */
 export function askLines(host: OpenWorkHost): Map<string, Record<string, unknown>> {
   return new Map(
     openAskStates(host).map(({ ask, state }) => {
-      const { ask_id, sent, words } = messageOf(ask, LINE_ASK_WORDS);
-      return [ask_id, { ask_id, sent: `${sent.slice(0, 16)}Z`, words: words ?? "", state }];
+      const words = lineText(ask.text.replace(/\s+/g, " ").trim(), LINE_ASK_WORDS);
+      return [ask.id, { ask_id: ask.id, words, state }];
     }),
   );
 }
 
-/** An open card as its line in a fold's context, with every field as `askLines` has. */
+/**
+ * An open card as its line in a fold's context, with every field as `askLines` has. Its `state`
+ * is its place while it waits on the captain, as nearly every open card does, else who owes it.
+ */
 export function cardLine(host: OpenWorkHost, card: Card): Record<string, unknown> {
-  const { kind, task, title, waits_on } = indexCard(host, card);
+  const { kind, task } = indexCard(host, card);
   const place = host.place(card.id);
+  const owed = host.owed(card.id);
   return {
     card_id: card.id,
     kind,
     task: task ?? "",
-    title,
-    place: place ? cardPlaceLabel(place) : "",
-    waits_on,
+    title: host.served.servedCardWords(card, lineText(card.title, LINE_CARD_TITLE)),
+    // i18n-exempt: served to the first mate in English
+    state: owed === "none" && place ? cardPlaceLabel(place) : `waits on ${OWED[owed]}`,
   };
 }
 

@@ -252,7 +252,8 @@ describe("a reader of the delivery rule gets the crew back (bounded check)", () 
  * one at the fold, and one after it.
  */
 describe("a reader of the compact context after a fold gets the crew back (bounded check)", () => {
-  const LINED = { ...SHAPE, lines: { crew: "crew_lines" } };
+  const KEY = "MET-7";
+  const LINED = { ...SHAPE, lines: { crew: "crew_lines" }, lineIds: { crew: "key" } };
   const quiet = (row: Row) => row?.status === "idle";
   const lined = (state: Row): Record<string, ContextSection> => {
     const crew = section([state], ["t1"]);
@@ -261,9 +262,10 @@ describe("a reader of the compact context after a fold gets the crew back (bound
       crew: {
         ...crew,
         lines: "crew_lines",
+        lineId: "key",
         rows: crew.rows.map((row) => ({
           ...row,
-          ...(quiet(state) ? { line: { task_id: row.id, title: "Fix the gauge" } } : {}),
+          ...(quiet(state) ? { line: { key: KEY, title: "Fix the gauge" } } : {}),
         })),
       },
     };
@@ -287,10 +289,20 @@ describe("a reader of the compact context after a fold gets the crew back (bound
     const states: Row[] = [undefined];
     for (const status of ["running", "idle"])
       for (const reported_at of TIMES) {
-        states.push({ status, reported_at });
+        states.push({ key: KEY, status, reported_at });
       }
-    states.push({ status: "idle", reported_at: TIMES[0] as string, hold: "the captain's yes" });
-    states.push({ status: "running", reported_at: TIMES[0] as string, hold: "the captain's yes" });
+    states.push({
+      key: KEY,
+      status: "idle",
+      reported_at: TIMES[0] as string,
+      hold: "the captain's yes",
+    });
+    states.push({
+      key: KEY,
+      status: "running",
+      reported_at: TIMES[0] as string,
+      hold: "the captain's yes",
+    });
     let cases = 0;
     const failures: string[] = [];
     for (const before of states)
