@@ -171,7 +171,13 @@ export class FirstmateLane {
     if (this.host.disposed() || this.host.running()) return;
     // A quit that lands while the drain waits ends it before it reads the
     // lane again: the rows stay undelivered for the next boot.
-    const session = await this.host.seat.ensureSession();
+    let session = await this.host.seat.ensureSession();
+    // After the attach and before another, as a captain's message reads them (`converseInWords`).
+    if (session && this.host.options.mainThreadTurn) {
+      await this.host.context.ahead.read(() => this.host.disposed() || this.host.running());
+      if (this.host.disposed() || this.host.running()) return;
+      session = await this.host.seat.ensureSession();
+    }
     if (this.host.disposed() || !session || session.isStreaming() || this.host.running()) return;
     // Paused (no account can serve): rows stay queued for a later drain.
     const admitted = await this.host.seat.admitTurn(session);

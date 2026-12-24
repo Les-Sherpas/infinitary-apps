@@ -28,6 +28,7 @@ import { isHostRaisedShape } from "../storage/changeStore";
 import type { AppDatabase } from "../storage/db";
 import { withPresentationReads } from "../storage/presentationReads";
 import type { ProjectRecord, ProjectStore } from "../storage/projectStore";
+import { writeStamp } from "../storage/statements";
 import type {
   ConcernedTaskEvent,
   StartMove,
@@ -428,6 +429,11 @@ export class TaskService {
   /** The board sequence of the last committed mutation (0 on a fresh database). */
   boardSeq(): number {
     return this.writer.store.boardSeq();
+  }
+
+  /** Moves with every write to the saved record, whatever wrote it (`writeStamp`). */
+  writeStamp(): string {
+    return writeStamp(this.options.db);
   }
 
   /** Reads ahead, into the current projection, what a pass reads of each of these tasks (`readAheadLive`). */
