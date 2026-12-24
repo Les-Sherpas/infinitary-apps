@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "iphone-arabic-lines-right-to-left",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Arabic sentences that open with an English word read right to left on the iPhone",
+      "body": "In the iPhone and iPad app in Arabic, a sentence that opens with an English word or name, such as Infinitary or Tailscale, now reads right to left with its full stop at its end. Before, the whole line was laid out left to right, so its parts stood in the wrong order.",
+      "noPicture": "The phone check has not taken this change's pictures yet; they replace this line.",
+      "noDocsSite": "The docs site does not describe how the phones lay out Arabic lines; only their reading direction changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
