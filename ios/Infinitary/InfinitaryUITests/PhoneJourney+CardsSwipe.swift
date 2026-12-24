@@ -115,7 +115,7 @@ extension PhoneJourney {
         picture("swipe-menu-open")
 
         // Tap outside the popover (near top of screen) to dismiss without sending.
-        tapOnPhone(app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)))
+        holdOnPhone(app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)))
         XCTAssertTrue(deferRow.waitForAbsence(timeout: 10), "Outside tap must close the menu")
         XCTAssertTrue(cardHeading(menu).waitForPresence(timeout: 10), "Closing the menu must keep the card on Home")
         waitForSteadyTarget(cardHeading(menu))
@@ -139,7 +139,7 @@ extension PhoneJourney {
         let discardRow = app.buttons["swipe-menu-row-discard"].firstMatch
         XCTAssertTrue(discardRow.waitForPresence(timeout: 10), "Red-only other button must open a one-row menu: \(app.debugDescription)")
         picture("swipe-menu-red")
-        tapOnPhone(app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)))
+        holdOnPhone(app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)))
         XCTAssertTrue(discardRow.waitForAbsence(timeout: 10), app.debugDescription)
         XCTAssertTrue(cardHeading(red).waitForPresence(timeout: 10), "Dismissing red menu must keep the card")
         waitForSteadyTarget(cardHeading(red))

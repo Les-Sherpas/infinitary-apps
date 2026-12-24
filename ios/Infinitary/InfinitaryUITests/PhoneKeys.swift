@@ -125,6 +125,12 @@ let englishPhone = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     tapOnPhone("\(toggle)", steady: toggle) { toggle.press(forDuration: 0.4) }
 }
 
+/// An outside tap that closes a popover is held past SpringBoard's decision too. In phone run 51446109313 SpringBoard
+/// handled a 0.05 s tap's lift 46 ms after XCTest had taken its touch screen away, and the popover stayed open.
+@MainActor func holdOnPhone(_ point: XCUICoordinate) {
+    tapOnPhone("\(point)", steady: point.referencedElement) { point.press(forDuration: 0.4) }
+}
+
 @MainActor private func tapOnPhone(_ target: String, steady: XCUIElement?, repeatDiscarded: Bool = true, _ tap: () -> Void) {
     var ignored: [String] = []
     for _ in 0..<2 {
