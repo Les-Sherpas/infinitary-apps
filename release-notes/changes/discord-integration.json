@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "settings",
       "title": "Connect Discord through a bot of your own",
-      "body": "A Discord button in Settings → Integrations opens a short setup: make an application in Discord's Developer Portal, turn on Message Content Intent, paste its bot token and add the bot to a server. Your first mate and crew can then list servers and channels, read and search messages and threads, save attachments, post and reply in a channel, a thread or your direct messages, start threads, react, and edit or delete the bot's own messages, each send asking you first. A yes to send covers one channel, and deleting asks every time. Posts ping nobody unless they name them, and never @everyone, @here or a role.",
+      "body": "A Discord button in Settings → Integrations opens a short setup: make an application in Discord's Developer Portal, turn on Message Content Intent, paste its bot token and add the bot to a server. Your first mate and crew can then list servers and channels, read and search messages and threads, save attachments, post and reply in a channel, a thread or your direct messages, start threads, react, and edit or delete the bot's own messages. Each send asks you first, a yes covers one channel, and deleting asks every time. Posts ping only people they name, never @everyone, @here or a role.",
       "picture": {
         "dark": "discord-integration-dark.webp",
         "light": "discord-integration-light.webp",
