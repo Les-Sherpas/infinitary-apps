@@ -259,7 +259,7 @@ describe("a task's rows read ahead of its by-key read", () => {
       const searched = vi.spyOn(TaskEventStore.prototype, "hasNoteWith");
       for (const table of ["task_events", "cards"]) {
         const ahead = tableRowsRead(table, warm);
-        expect(ahead.answer).toEqual([{ type: "answer", id: 1, answer: null }]);
+        expect(ahead.answer).toEqual([{ type: "answer", id: 1, answer: { warmed: true } }]);
         // The reads ahead answer plain columns, a table's id first.
         const held = ahead.rows.map((columns) => (columns as unknown as unknown[])[0]);
         const read = tableRowsRead(table, row);
