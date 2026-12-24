@@ -289,7 +289,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           description: "Registered repo id from context; omitted child inherits parent's",
         }),
       ),
-      parent: Type.Optional(Type.String({ description: "Parent task (id or key)" })),
+      parent: Type.Optional(Type.String()),
       blocked_by: Type.Optional(
         Type.Array(Type.String(), {
           description: "Prerequisite ids/keys. Required for when-ready; [] declares none.",

@@ -996,7 +996,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       "the crewmate waits until steered. 'cancel' ends the task. " +
       "Never send lifecycle instructions as steer text.",
     parameters: Type.Object({
-      task_id: Type.String({ description: "Task id or key" }),
+      task_id: Type.String(),
       mode: stringEnum(["interrupt", "cancel"]),
       closing_sentence: Type.Optional(
         Type.String({
@@ -1185,9 +1185,7 @@ export function createCrewStatusTool(crewStatus: (taskId?: string) => CrewStatus
       "Fresh state of the crew: with task_id one task's full state; without it a line per crewmate " +
       "running, flagged or waiting, the rest counted. Check a task here before steering or re-escalating.",
     parameters: Type.Object({
-      task_id: Type.Optional(
-        Type.String({ description: "One task id for its full state; omit for the crew's lines" }),
-      ),
+      task_id: Type.Optional(Type.String()),
     }),
     run: async (params) => {
       const entries = crewStatus(params.task_id);
