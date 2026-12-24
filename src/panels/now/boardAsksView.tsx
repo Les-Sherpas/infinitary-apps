@@ -205,7 +205,7 @@ export function BoardAsksView({
                   })}
                 </span>
               </header>
-              <p className="fm-board-ask-words" data-board-ask-words="" title={row.words}>
+              <p className="fm-board-ask-words" data-board-ask-words="">
                 {row.words}
               </p>
               <div className="fm-board-rows fm-board-ask-lines">{row.lines.map(line)}</div>
