@@ -250,6 +250,8 @@ Non-negotiable baseline (enforced by a startup assertion in dev builds):
   `selfSource/resolve.ts` reads app-relative source facts anew when a conversation opens, checks both installed maps against the running app version and verifies indexed files are readable within the source root.
   Session opening and the drains of the first mate's lane (wakes, card clicks and messages kept for later) await its asynchronous filesystem checks, a bounded number of files at a time, instead of walking every indexed file synchronously on the main thread.
   A captain's message does not wait on the walk (`SourceFactsRead`): the app reads the facts at launch, a captain's turn carries the newest read's facts while the source's stamp (`selfSourceStamp`: version, root, commit and each index file's size, time and inode) is the one that read was taken under, and the read runs again when that turn ends; with no read yet or a changed stamp, the turn waits for a read.
+  A drain holding the captain's rows, such as a card click or parked words, takes the newest read the same way; other drains wait for a read.
+  One walk runs at a time per stamp: every read asked while a walk under the same stamp is under way joins it, so drains and messages during the launch's walk add no walks of their own.
   Each read still detects missing, moved or escaping files; a file lost meanwhile shows in the facts of the first turn that waits for or carries a read taken after the loss, which for a captain's turn may be one turn later.
   Development checkouts are explicitly mutable, with the running version but no frozen source commit claim.
   Every local crewmate receives these facts before its contract is stamped, identically for Pi and Claude.
