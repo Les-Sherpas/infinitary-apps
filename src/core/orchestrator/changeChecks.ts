@@ -188,15 +188,15 @@ export class ChangeChecks {
   }
 
   /**
-   * What the host answered a watched reading, handed on in a turn of its own
-   * (`ReadingTurns`). A failed read takes its turn too: a host that is down
-   * fails every reading at once.
+   * What the host answered a watched reading, handed on in that reading's own
+   * turn (`ReadingTurns`). A failed read takes its turn too: a host that is
+   * down fails every reading at once.
    */
-  private async inTurn<T>(answer: Promise<T>): Promise<T> {
+  private async inTurn<T>(reading: object, answer: Promise<T>): Promise<T> {
     try {
       return await answer;
     } finally {
-      await this.turns.next();
+      await this.turns.next(reading);
     }
   }
 
@@ -216,14 +216,16 @@ export class ChangeChecks {
     // Each stretch between two waits reads its project several times over, and the row holds
     // the project's batch record, hundreds of kilobytes on a long one: a stretch shares one read.
     const shared = <T>(run: () => T): T => this.options.repos.readProjection(run);
+    const reading = {};
+    const inTurn = <T>(answer: Promise<T>): Promise<T> => this.inTurn(reading, answer);
     try {
-      let change = await this.inTurn(this.checkChange(record, branch, forge, located.repo));
+      let change = await inTurn(this.checkChange(record, branch, forge, located.repo));
       if (!change && branch === record.branch && this.context.ownBatch(taskId))
-        change = await this.inTurn(
+        change = await inTurn(
           this.context.pushedBranch(forge, branch, record.delivery, located.repo?.workingBranch),
         );
       if (!change) {
-        const pull = await this.inTurn(this.namedPull(forge, current.number));
+        const pull = await inTurn(this.namedPull(forge, current.number));
         this.assertCheckTarget(record);
         if (pull) this.observeContribution(record, forge, pull);
         this.record(record.id, pull?.merged ? "merged" : "no-pr");
@@ -233,18 +235,18 @@ export class ChangeChecks {
       }
       change = await this.readiness.readyPrerequisite(taskId, forge, change);
       const batched = this.batchOf(record, branch);
-      const read = hostChecks(await this.inTurn(forge.checks(change)));
+      const read = hostChecks(await inTurn(forge.checks(change)));
       const checks = batched
         ? shared(() => this.withBatchCheck(taskId, batched, change.headSha, read))
         : read;
-      const main = await this.inTurn(this.mainEvidence(record, forge, change, checks));
+      const main = await inTurn(this.mainEvidence(record, forge, change, checks));
       this.assertCheckTarget(record, change);
       if (
         contributesUpstream(record.delivery?.contribution) &&
         change.number !== undefined &&
         forge.pull
       ) {
-        const pull = await this.inTurn(forge.pull(change.number));
+        const pull = await inTurn(forge.pull(change.number));
         this.assertCheckTarget(record, change);
         this.observeContribution(record, forge, pull);
       }
@@ -276,7 +278,7 @@ export class ChangeChecks {
         change.number !== undefined &&
         forge.pull &&
         (readDraft || !this.checksPending(record, { change, forge, ...project }, checks))
-          ? await this.inTurn(forge.pull(change.number).catch(() => undefined))
+          ? await inTurn(forge.pull(change.number).catch(() => undefined))
           : undefined;
       this.assertCheckTarget(record, change);
       return shared((): WatchedReading => {

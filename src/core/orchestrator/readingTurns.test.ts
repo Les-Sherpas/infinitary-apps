@@ -2,30 +2,32 @@
  * The line a minute's check readings take (INF-17159: answers that landed
  * together had 48 readings record in one stretch of about a second, and
  * spread over turns with nothing held they set off a board push every few
- * readings). The real `ReadingTurns`, with the test playing the event loop's
- * turns.
+ * readings). The real `ReadingTurns`, with the test playing the event loop.
  *
- * Its rule, checked over every case up to a bound: each reading goes on
- * exactly once, in the order the answers came, one in a turn, with the
- * board's updates held until its writes are in; once the line is empty the
- * hold is let go.
+ * Its rule, checked over every case up to a bound: each answer goes on
+ * exactly once; no two readings go on in one turn of the event loop; readings
+ * take their turns in the order their answers came; a reading with no other
+ * behind or before it never waits; and the board's updates are held until the
+ * last one's writes are in, then let go.
  */
 import { expect, it } from "vitest";
 import { ReadingTurns } from "./readingTurns";
 
-/** Answers that land in one turn; with `again`, each reading then waits for one answer more. */
-type Landing = { answers: number; again: boolean };
+/** When a reading's second answer comes: never, at once in the turn it has, or in the next one. */
+const SECOND = ["never", "at once", "next turn"] as const;
+type Second = (typeof SECOND)[number];
+/** The readings whose first answers land together in one turn. */
+type Landing = { readings: number; second: Second };
 
 /**
- * Plays rounds of the event loop: in each, one turn brings its answers, then
- * each turn the line asked for before that runs, as Node runs a round's
- * immediates.
+ * Plays turns of the event loop as Node runs them: the host's answers land,
+ * then the immediates asked for before that run, one after another.
  */
 async function play(landings: readonly Landing[]) {
-  const later: (() => void)[] = [];
+  let later: (() => void)[] = [];
+  let coming: (() => void)[] = [];
   let holds = 0;
   let turn = 0;
-  let asked = 0;
   const turns = new ReadingTurns(
     () => {
       holds += 1;
@@ -35,77 +37,92 @@ async function play(landings: readonly Landing[]) {
     },
     (run) => later.push(run),
   );
-  const wentOn: { id: number; turn: number; holds: number }[] = [];
-  const answer = async (again: boolean) => {
-    const id = asked++;
-    await turns.next();
-    if (again) void answer(false);
+  let answers = 0;
+  let readings = 0;
+  const wentOn: { reading: number; first: boolean; waited: number; turn: number; holds: number }[] =
+    [];
+  const answer = async (reading: { id: number }, second: Second, first = true) => {
+    answers += 1;
+    const landed = turn;
+    await turns.next(reading);
+    const went = turn;
+    if (second === "at once") void answer(reading, "never", false);
+    if (second === "next turn") coming.push(() => void answer(reading, "never", false));
     // The watch's own write follows the reading's, a wait or two later in the same turn.
     await Promise.resolve();
-    wentOn.push({ id, turn, holds });
+    wentOn.push({ reading: reading.id, first, waited: went - landed, turn, holds });
   };
-  const inTurn = async (run: () => void) => {
-    turn += 1;
-    run();
-    await new Promise<void>((resolve) => process.nextTick(resolve));
-  };
+  const settle = () => new Promise<void>((resolve) => process.nextTick(resolve));
   // A line that never empties ends the play at the bound, and `stillAsking` says so.
-  for (let round = 0; round < landings.length + 50; round += 1) {
-    const landing = landings[round];
-    if (!landing && later.length === 0) break;
-    if (landing?.answers)
-      await inTurn(() => {
-        for (let i = 0; i < landing.answers; i += 1) void answer(landing.again);
-      });
-    for (const run of later.splice(0)) await inTurn(run);
+  for (; turn < landings.length + 60; turn += 1) {
+    const landing = landings[turn];
+    if (turn >= landings.length && later.length === 0 && coming.length === 0) break;
+    const landed = coming;
+    coming = [];
+    for (const land of landed) land();
+    for (let i = 0; i < (landing?.readings ?? 0); i += 1)
+      void answer({ id: readings++ }, landing?.second ?? "never");
+    await settle();
+    const immediates = later;
+    later = [];
+    for (const run of immediates) {
+      run();
+      await settle();
+    }
   }
-  return { asked, wentOn, holds, stillAsking: later.length };
+  return { answers, wentOn, holds, stillAsking: later.length };
 }
 
-// Bound: four rounds, each bringing 0 to 4 answers whose readings wait once
-// more or not; 9^4 = 6,561 cases, gaps that empty the line among them.
-it("hands on every reading once, in order, one in a turn, and holds the board's updates until the last has written", async () => {
-  const perRound: Landing[] = [{ answers: 0, again: false }];
-  for (let answers = 1; answers <= 4; answers += 1)
-    for (const again of [false, true]) perRound.push({ answers, again });
+// Bound: four turns, each bringing the first answers of 0 to 4 readings, whose second answers
+// come never, at once or in the next turn; 13^4 = 28,561 cases, gaps that empty the line among them.
+it("hands the turn to one reading at a time, in order, never delays a lone one, and holds the board's updates until the last has written", async () => {
+  const perTurn: Landing[] = [{ readings: 0, second: "never" }];
+  for (let readings = 1; readings <= 4; readings += 1)
+    for (const second of SECOND) perTurn.push({ readings, second });
   let cases = 0;
-  for (const first of perRound)
-    for (const second of perRound)
-      for (const third of perRound)
-        for (const fourth of perRound) {
-          const landings = [first, second, third, fourth];
+  for (const a of perTurn)
+    for (const b of perTurn)
+      for (const c of perTurn)
+        for (const d of perTurn) {
+          const landings = [a, b, c, d];
+          const readings = landings.reduce((sum, landing) => sum + landing.readings, 0);
           const total = landings.reduce(
-            (sum, { answers, again }) => sum + answers * (again ? 2 : 1),
+            (sum, landing) => sum + landing.readings * (landing.second === "never" ? 1 : 2),
             0,
           );
-          const { asked, wentOn, holds, stillAsking } = await play(landings);
+          const { answers, wentOn, holds, stillAsking } = await play(landings);
+          const inTurn = new Map<number, number>();
+          let shared = 0;
+          for (const { turn, reading } of wentOn) {
+            if (inTurn.has(turn) && inTurn.get(turn) !== reading) shared += 1;
+            inTurn.set(turn, reading);
+          }
+          const order = wentOn.filter(({ first }) => first).map(({ reading }) => reading);
           const seen = {
-            asked,
-            order: wentOn.map(({ id }) => id),
-            turns: new Set(wentOn.map(({ turn }) => turn)).size,
-            unheld: wentOn.filter((reading) => reading.holds !== 1).length,
+            answers,
+            wentOn: wentOn.length,
+            order: order.every((reading, at) => reading === at) ? readings : order,
+            shared,
+            loneWaits: readings === 1 ? wentOn.filter(({ waited }) => waited > 0).length : 0,
+            unheld: wentOn.filter((went) => went.holds !== 1).length,
             holds,
             stillAsking,
           };
+          const rule = {
+            answers: total,
+            wentOn: total,
+            order: readings,
+            shared: 0,
+            loneWaits: 0,
+            unheld: 0,
+            holds: 0,
+            stillAsking: 0,
+          };
           if (
-            seen.asked !== total ||
-            seen.order.length !== total ||
-            seen.order.some((id, at) => id !== at) ||
-            seen.turns !== total ||
-            seen.unheld ||
-            seen.holds ||
-            seen.stillAsking
+            Object.entries(rule).some(([fact, value]) => seen[fact as keyof typeof seen] !== value)
           )
-            expect({ landings, ...seen }).toEqual({
-              landings,
-              asked: total,
-              order: Array.from({ length: total }, (_, at) => at),
-              turns: total,
-              unheld: 0,
-              holds: 0,
-              stillAsking: 0,
-            });
+            expect({ landings, ...seen }).toEqual({ landings, ...rule });
           cases += 1;
         }
-  expect(cases).toBe(9 ** 4);
+  expect(cases).toBe(13 ** 4);
 });
