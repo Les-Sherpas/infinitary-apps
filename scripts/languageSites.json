@@ -2185,6 +2185,7 @@
           "data-grouped-pill text: Tmux",
           "data-grouped-pill text: VS Code",
           "data-grouped-pill text: Vim",
+          "kbd text: ⌃⇧M",
           "kbd text: ⌃⇧O"
         ]
       }
