@@ -11,9 +11,10 @@ import { REVIEW_CAREFULLY_MARKER, type Scenario } from "../mockProvider";
 import { calledTool, providerMessages, sinceLastUser } from "../providerRequest";
 import { liveReviewAnswer, MOCK_REVIEWED_CHANGE, REVIEW_BRIEF_MARKER } from "./reviewedTier";
 
-// Journeys take the button's words from here: one more journey importing
-// vocabulary directly would make it a hub, and an edit to it would stop
-// selecting its readers (scripts/affected-journeys.ts, JOURNEY_SELECTION_CAP).
+// The review model journey takes the button's words from here: one more
+// journey importing vocabulary directly would make it a hub, and an edit to it
+// would stop selecting its readers (scripts/affected-journeys.ts,
+// JOURNEY_SELECTION_CAP).
 export { REVIEW_CAREFULLY_WORDS };
 
 /**
