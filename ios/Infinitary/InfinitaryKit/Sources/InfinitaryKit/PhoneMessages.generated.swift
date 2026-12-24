@@ -3367,6 +3367,7 @@ public enum PhoneMessages {
     public static func `panelFailingLooking`() -> String { PhoneWords.format("panelFailingLooking", []) }
     public static func `panelFailingPlace`(`count`: Int, `place`: String, `time`: String) -> String { PhoneWords.format("panelFailingPlace", [`count`, `place`, `time`]) }
     public static func `panelFailingStillShows`() -> String { PhoneWords.format("panelFailingStillShows", []) }
+    public static func `panelHeaderSearchTasks`() -> String { PhoneWords.format("panelHeaderSearchTasks", []) }
     public static func `panelHide`() -> String { PhoneWords.format("panelHide", []) }
     public static func `panelIntegrationAskAgain`() -> String { PhoneWords.format("panelIntegrationAskAgain", []) }
     public static func `panelIntegrationAsking`(`action`: String, `place`: String) -> String { PhoneWords.format("panelIntegrationAsking", [`action`, `place`]) }
@@ -12234,6 +12235,7 @@ extension PhoneWords {
         "panelFailingLooking": [],
         "panelFailingPlace": ["count", "place", "time"],
         "panelFailingStillShows": [],
+        "panelHeaderSearchTasks": [],
         "panelHide": [],
         "panelIntegrationAskAgain": [],
         "panelIntegrationAsking": ["action", "place"],

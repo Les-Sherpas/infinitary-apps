@@ -3755,6 +3755,7 @@
         <item quantity="other">Lesen aus %2$s schlägt seit %3$s fehl, %1$s Versuche in Folge.</item>
     </plurals>
     <string name="panelFailingStillShows">Das Panel zeigt weiter, was es zuletzt gelesen hat.</string>
+    <string name="panelHeaderSearchTasks">Aufgaben durchsuchen</string>
     <string name="panelHide">Ausblenden</string>
     <string name="panelIntegrationAskAgain">Erneut fragen</string>
     <string name="panelIntegrationAsking">Dieses Panel bittet um Erlaubnis für „%1$s“ auf %2$s. Seine Freigabekarte ist offen.</string>

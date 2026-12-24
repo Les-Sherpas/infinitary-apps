@@ -4015,6 +4015,7 @@
         <item quantity="other">Чтение из %2$s не удаётся с %3$s: %1$s попытки подряд.</item>
     </plurals>
     <string name="panelFailingStillShows">Панель по-прежнему показывает то, что прочитала в последний раз.</string>
+    <string name="panelHeaderSearchTasks">Поиск задач</string>
     <string name="panelHide">Скрыть</string>
     <string name="panelIntegrationAskAgain">Спросить снова</string>
     <string name="panelIntegrationAsking">Эта панель просит разрешения на действие «%1$s» в %2$s. Карточка с запросом уже показана.</string>

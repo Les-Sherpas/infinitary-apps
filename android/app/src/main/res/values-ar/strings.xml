@@ -4275,6 +4275,7 @@
         <item quantity="other">القراءة من %2$s تفشل منذ %3$s، %1$s محاولة متتالية.</item>
     </plurals>
     <string name="panelFailingStillShows">لا تزال اللوحة تعرض آخر ما قرأته.</string>
+    <string name="panelHeaderSearchTasks">البحث في المهام</string>
     <string name="panelHide">إخفاء</string>
     <string name="panelIntegrationAskAgain">الطلب مجددًا</string>
     <string name="panelIntegrationAsking">تطلب هذه اللوحة الإذن بـ: %1$s على %2$s. بطاقة الموافقة الخاصة بها معروضة.</string>

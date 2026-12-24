@@ -3232,6 +3232,7 @@
 "panelFailingHeading" = "背景讀取一直失敗";
 "panelFailingLooking" = "大副正在查看。";
 "panelFailingStillShows" = "面板仍顯示它上次讀取的內容。";
+"panelHeaderSearchTasks" = "搜尋任務";
 "panelHide" = "隱藏";
 "panelIntegrationAskAgain" = "再問一次";
 "panelIntegrationAsking" = "這個面板要求在 %2$@ 上%1$@。它的核准卡片已顯示。";

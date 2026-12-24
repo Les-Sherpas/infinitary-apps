@@ -3055,6 +3055,7 @@
   {"said":{"m":"panelFailingPlace","a":{"count":2,"place":"‹place›","time":"‹time›"}},"words":"Reads from ‹place› have failed since ‹time›, 2 tries in a row."},
   {"said":{"m":"panelFailingPlace","a":{"count":1234,"place":"‹place›","time":"‹time›"}},"words":"Reads from ‹place› have failed since ‹time›, 1,234 tries in a row."},
   {"said":{"m":"panelFailingStillShows"},"words":"The panel still shows what it last read."},
+  {"said":{"m":"panelHeaderSearchTasks"},"words":"Search tasks"},
   {"said":{"m":"panelHide"},"words":"Hide"},
   {"said":{"m":"panelIntegrationAskAgain"},"words":"Ask again"},
   {"said":{"m":"panelIntegrationAsking","a":{"action":"‹action›","place":"‹place›"}},"words":"This panel asks to ‹action› on ‹place›. Its approval card is up."},

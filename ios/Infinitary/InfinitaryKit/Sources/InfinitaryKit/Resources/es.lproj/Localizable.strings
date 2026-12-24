@@ -3232,6 +3232,7 @@
 "panelFailingHeading" = "Las lecturas en segundo plano están fallando";
 "panelFailingLooking" = "El primer oficial lo está revisando.";
 "panelFailingStillShows" = "El panel sigue mostrando lo último que leyó.";
+"panelHeaderSearchTasks" = "Buscar tareas";
 "panelHide" = "Ocultar";
 "panelIntegrationAskAgain" = "Volver a preguntar";
 "panelIntegrationAsking" = "Este panel pide permiso para %1$@ en %2$@. Su tarjeta de aprobación está abierta.";

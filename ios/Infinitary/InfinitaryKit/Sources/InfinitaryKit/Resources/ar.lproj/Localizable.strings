@@ -3232,6 +3232,7 @@
 "panelFailingHeading" = "القراءات الخلفية تفشل";
 "panelFailingLooking" = "نائب القبطان يتحقق من الأمر.";
 "panelFailingStillShows" = "لا تزال اللوحة تعرض آخر ما قرأته.";
+"panelHeaderSearchTasks" = "البحث في المهام";
 "panelHide" = "إخفاء";
 "panelIntegrationAskAgain" = "الطلب مجددًا";
 "panelIntegrationAsking" = "تطلب هذه اللوحة الإذن بـ: %1$@ على %2$@. بطاقة الموافقة الخاصة بها معروضة.";
