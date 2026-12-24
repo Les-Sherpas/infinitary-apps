@@ -126,6 +126,12 @@ export function taskEntriesPagePrintsWhole(
   return shaped !== undefined && fitsShellWhole(shaped) && printedLength(shaped) <= most;
 }
 
+/** Whether a tasks list prints whole through the shell once shaped, as a wide search page is packed to (src/core/pi/listPages.ts). */
+export function tasksListPrintsWhole(commandName: string, rawText: string): boolean {
+  const shaped = shapeTasksList(commandName, rawText);
+  return shaped !== undefined && fitsShellWhole(shaped);
+}
+
 function countBy(values: Iterable<string>): Record<string, number> {
   const counts: Record<string, number> = {};
   for (const v of values) {

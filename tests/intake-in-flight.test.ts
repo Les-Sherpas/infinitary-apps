@@ -276,6 +276,43 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
     ]);
   });
 
+  it("stops at the page where the finds holding the whole title end", () => {
+    // INF-8383: after every task whose title or goal holds the text, a search lists the tasks
+    // holding only some of its words, which for these titles was most of the live record.
+    const page = (match: string[]) =>
+      [
+        "shown: 2",
+        "total: 944",
+        "next: eyJjdXQiOiJkNzJkMDYyOSIsInNraXAiOjJ9",
+        "tasks[2]:",
+        "  - key: INF-13648",
+        "    status: open",
+        "    title: Outside intake drafts to send",
+        "    match:",
+        "      in: title",
+        "  - key: INF-13758",
+        "    status: running",
+        "    title: Intake list misses open in-flight intake tasks",
+        "    match:",
+        "      in: goal",
+        ...match,
+        "help[1]: Run `infinitary-task-axi tasks --key <KEY>` for a task's overview",
+      ].join("\n");
+    const files = (match: string[]) =>
+      inFlightFrom(answers({ ...LISTS, "tasks-drafts-1": page(match) })).reads.map(
+        (read) => read.file,
+      );
+    expect(files(['      snippet: "…the outside intake list grepped its drafts"'])).toEqual([
+      "goal-INF-13648",
+      "goal-INF-13649",
+    ]);
+    expect(files(['      snippet: "…relisted what outside intake drafts to send hold"'])).toEqual([
+      "tasks-drafts-2",
+      "goal-INF-13648",
+      "goal-INF-13649",
+    ]);
+  });
+
   it("reads the next page a page names, and refuses a page whose read the app no longer keeps", () => {
     const token = "eyJjdXQiOiJkNzJkMDYyOS03MTA2LTQ4MTgtYjY1Yy1kODQ1MTE3MjMwOGQiLCJza2lwIjoyfQ";
     const first = DRAFTS_TABLE.replace("total: 2", `total: 4\nnext: ${token}`);

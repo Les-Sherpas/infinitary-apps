@@ -49,6 +49,18 @@ function rowsOf(answer, file) {
   throw new Error(`${file} holds no task list${said}: read it again from its first page`);
 }
 
+/**
+ * Whether a list's last row shows its whole-title finds ended: the search lists every task whose
+ * title or goal holds the title before any that holds only some of its words, and `match.in` alone
+ * does not tell them apart, since such a word find can sit in a goal too. A row with no `match`,
+ * from an app that finds whole titles only, never ends the list.
+ */
+function pastTitle(row, title) {
+  if (!row?.match) return false;
+  const held = `${row.title}\n${row.match.snippet ?? ""}`.toLowerCase();
+  return !held.includes(title.toLowerCase());
+}
+
 /** A goal answer's text, or null when the record holds no task by that key. */
 function goalOf(answer, file) {
   if (answer.field === "goal" && typeof answer.value === "string") return answer.value;
@@ -92,12 +104,13 @@ export function inFlightFrom(answers) {
         break;
       }
       const answer = answers[name];
-      for (const row of rowsOf(answer, name)) {
+      const rows = rowsOf(answer, name);
+      for (const row of rows) {
         const kind = IN_FLIGHT_TITLES.find((entry) => String(row.title).startsWith(entry.title));
         if (!kind || CLOSED.has(row.status) || live.has(row.key)) continue;
         live.set(row.key, { key: row.key, title: row.title, takes: kind.takes });
       }
-      if (!answer.next) break;
+      if (!answer.next || pastTitle(rows.at(-1), title)) break;
       if (!/^[A-Za-z0-9_=-]+$/.test(String(answer.next))) throw new Error(`${name} holds a next page this script cannot name`);
       command = `infinitary-task-axi tasks --next ${answer.next} --limit 100`;
     }

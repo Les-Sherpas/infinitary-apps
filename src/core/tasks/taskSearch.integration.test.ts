@@ -8,7 +8,8 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
 import { bundleRecordProcess } from "../../../tests/helpers/recordProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { shapeAppToolAnswer } from "../axi/appToolAnswers";
+import { SHELL_WHOLE_MAX_CHARACTERS, shapeAppToolAnswer } from "../axi/appToolAnswers";
+import { renderAppToolReply } from "../axi/appToolCommands";
 import { TASK_AXI_COMMAND } from "../axi/appToolRegistry";
 import { CardService } from "../orchestrator/cardService";
 import { holdsReaderData, withoutReaderMarks } from "../orchestrator/readerData";
@@ -212,7 +213,8 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
   it("ends a search page at the rows its reader keeps whole, and its next pages miss no row", async () => {
     // INF-9156: a runtime kept about 9.8 KB of a longer tool answer, from its
     // start and end, and the rows in the cut middle were missed. A caller that
-    // asks for more rows reads up to 50,000 characters, the most a list answers.
+    // asks for more rows reads up to 50,000 characters, the most a list answers,
+    // and through the crew's command no more than its shell shows whole.
     const w = world();
     try {
       for (let index = 0; index < 100; index++)
@@ -237,6 +239,14 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
         for (;;) {
           pages++;
           expect(Buffer.byteLength(answer)).toBeLessThanOrEqual(bytes);
+          const printed = renderAppToolReply(
+            TASK_AXI_COMMAND,
+            "tasks",
+            { kind: "answer", answer: { text: answer } },
+            [],
+            { toolName: "tasks", params: { text } },
+          );
+          expect(printed.length).toBeLessThanOrEqual(SHELL_WHOLE_MAX_CHARACTERS);
           const rows = rowsOf(answer);
           expect(rows.length).toBeGreaterThan(0);
           seen.push(...rows.map((row) => row.key));

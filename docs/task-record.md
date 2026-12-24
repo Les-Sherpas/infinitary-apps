@@ -983,7 +983,8 @@ The answer's order:
 The same index and words give the same order on every search; a refill may rank otherwise.
 
 A page holds the title and goal matches up to the limit, then word matches until it holds 10 rows; later pages follow the kept order (`selectTasks`, `matchTasks`).
-A page may hold fewer rows than that: it ends at the last whole row within 8,000 bytes (`SEARCH_PAGE_BYTES`, `src/core/pi/listPages.ts`), so no runtime cuts its middle, or, when the caller names a `limit` past the default 30, within the 50,000-character band every list keeps, and `next` starts at the first row not shown.
+A page may hold fewer rows than that: it ends at the last whole row within 8,000 bytes (`SEARCH_PAGE_BYTES`, `src/core/pi/listPages.ts`), so no runtime cuts its middle, or, when the caller names a `limit` past the default 30, within both the 50,000-character band every list keeps and the 30,000 characters a crewmate's shell shows whole once the command shapes the page (`tasksListPrintsWhole`), and `next` starts at the first row not shown.
+A search inside a review window keeps that window's page size instead (`docs/axi-commands.md`, "Reading a review window").
 Each row keeps its compact fields and adds `match`: `in` names where it matched, `ref` the report, card or message, and outside the title a `snippet` of at most 200 characters around the first match.
 A search serves only words the task's by-key read serves, and the words of a data reader (`unsafe_data_reader`), or words saved marked as a reader's, keep their reader-data fence in the snippet (`src/core/orchestrator/readerData.ts`).
 A captain's message holding a reader card's words is fenced on every task it reached, by the timeline's own rule (`askHoldsReaderWords`, `docs/agents-reach.md`, "An unsafe data reader").

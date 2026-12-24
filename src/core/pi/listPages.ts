@@ -1,5 +1,7 @@
 import { setImmediate as nextTurn } from "node:timers/promises";
 import type { ReviewWindow } from "@shared/reviewWindow";
+import { tasksListPrintsWhole } from "../axi/appToolAnswers";
+import { TASK_AXI_COMMAND } from "../axi/appToolRegistry";
 import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
 import {
   TASK_QUERY_DEFAULT_LIMIT,
@@ -76,7 +78,9 @@ const SEARCH_PAGE_BYTES = 8_000;
 /**
  * A text search's page: as many whole rows as fit, and a More line naming the
  * rest's `next`. A caller that asked for more rows than the default takes a
- * longer answer, up to the band every list fits.
+ * longer answer, up to both bands a crewmate reads it through, as a review
+ * window's page is (`fitsWindowPage`): the list's own, and the shell's once
+ * the command shapes it.
  */
 export async function searchListPage(
   cut: { id: string; order: string[] },
@@ -87,7 +91,7 @@ export async function searchListPage(
 ): Promise<string> {
   const fits =
     limit > TASK_QUERY_DEFAULT_LIMIT
-      ? fitsPage
+      ? (text: string) => fitsPage(text) && tasksListPrintsWhole(TASK_AXI_COMMAND, text)
       : (text: string) => Buffer.byteLength(text) <= SEARCH_PAGE_BYTES;
   const draw = (count: number) => {
     const text = tasksListText({ rows: rows.slice(0, count), total: cut.order.length });
