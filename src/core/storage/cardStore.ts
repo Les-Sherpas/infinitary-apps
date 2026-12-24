@@ -704,7 +704,7 @@ export class CardStore {
       action,
       ending,
       resolvedAt: row.resolved_at,
-      ...(host ? { by: "host" as const } : {}),
+      ...(ending.how === "chose" && ending.by === "host" ? { by: "host" as const } : {}),
       ...(carried ? { carried } : {}),
       ...(offer?.kind === "offer" ? { offer: offer.payload } : {}),
       ...(answers?.success && answers.data.length > 0 ? { answers: answers.data } : {}),
