@@ -270,13 +270,17 @@ test("a first mate whose main thread is stuck or busy is never restarted, and on
     const ran = run(env, [], ["--inspect=0"]);
     await ran.started();
     const inside = await insideOf(ran.error);
-    // Its guard sees it run before anything goes wrong.
-    await sleep(6 * TIMES.beat);
     return { ran, inside, userDataDir };
   };
+  // One after another: on Linux, runs started together can claim one display between them.
+  const notAnswering = [];
+  for (const source of Object.values(NOT_ANSWERING))
+    notAnswering.push({ source, ...(await start()) });
+  const stopped = await start();
+  // Each guard sees its server run before anything goes wrong.
+  await sleep(6 * TIMES.beat);
   await Promise.all([
-    ...Object.values(NOT_ANSWERING).map(async (source) => {
-      const { ran, inside, userDataDir } = await start();
+    ...notAnswering.map(async ({ source, ran, inside, userDataDir }) => {
       void inside(source);
       await sleep(PAST_THE_END);
       expect(await inside("6 * 7")).toBe(42);
@@ -285,7 +289,7 @@ test("a first mate whose main thread is stuck or busy is never restarted, and on
       expect(existsSync(join(userDataDir, SILENCE_RECORD_FILE))).toBe(false);
     }),
     (async () => {
-      const { ran, inside, userDataDir } = await start();
+      const { ran, inside, userDataDir } = stopped;
       ran.child.kill("SIGSTOP");
       await sleep(PAST_THE_END);
       const state = execFileSync("ps", ["-o", "stat=", "-p", String(ran.child.pid)]);
