@@ -1,6 +1,6 @@
 import type { BigIntStats } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import { lstat, mkdir, open, readdir, rename, rm } from "../plainFs";
+import { lstat, mkdir, open, readdir, rename, rm, rmdir } from "../plainFs";
 import { cloneEntry, copyMetadata, swapEntries, unsharedBytes } from "./macFiles";
 
 /**
@@ -85,18 +85,25 @@ const unchanged = (before: BigIntStats, now: BigIntStats | null): boolean =>
 
 type Traded = { file: string; aside: string; before: BigIntStats; clone: BigIntStats };
 
-/** Deletes each file that left its path, unless it was written since: then it goes back. */
+/** Deletes a file that left its path, unless it was written since: then it goes back. */
+async function settleOne({ file, aside, before, clone }: Traded): Promise<void> {
+  if (!unchanged(before, await lstat(aside, { bigint: true }).catch(() => null))) {
+    if (unchanged(clone, await lstat(file, { bigint: true }).catch(() => null)))
+      swapEntries(aside, file);
+    // Both were written: neither is dropped.
+    else await rename(aside, join(dirname(file), `${basename(file)}.${before.ino}`));
+  }
+  await rm(aside, { force: true });
+}
+
 async function settle(traded: readonly Traded[]): Promise<void> {
   if (traded.length === 0) return;
   await new Promise((resolve) => setTimeout(resolve, SETTLE_MS));
-  for (const { file, aside, before, clone } of traded) {
-    if (!unchanged(before, await lstat(aside, { bigint: true }).catch(() => null))) {
-      if (unchanged(clone, await lstat(file, { bigint: true }).catch(() => null)))
-        swapEntries(aside, file);
-      // Both were written: neither is dropped.
-      else await rename(aside, join(dirname(file), `${basename(file)}.${before.ino}`));
-    }
-    await rm(aside, { force: true });
+  for (const each of traded) {
+    // One that cannot go back, such as when its folder was deleted meanwhile, stays aside and the others still go back.
+    await settleOne(each).catch((caught: unknown) => {
+      console.warn(`[resting-files] ${each.file} stays at ${each.aside}:`, caught);
+    });
   }
 }
 
@@ -153,7 +160,8 @@ export async function shareFiles(
     }
   } finally {
     await settle(traded);
-    await rm(scratch, { recursive: true, force: true });
+    // Only when empty: what is still in it could not go back.
+    await rmdir(scratch).catch(() => undefined);
   }
   return freed;
 }

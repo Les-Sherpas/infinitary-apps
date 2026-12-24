@@ -172,9 +172,11 @@ An open task keeps its working copy and temporary folder until it closes, so wha
   A branch switch, a rebase or a second checkout writes whole files that a clone would have shared.
   Each file of 16 KB or more whose bytes equal a clean file of the same name trades places, in one step, with a clone of it that carries its permissions, times and attributes.
   The file that left its path is kept for a second: if a program that already had it open wrote to it meanwhile, it goes back, and if both versions were written, both stay.
+  One that cannot go back, such as when its folder was deleted meanwhile, stays in `worktree-trash/` until the app next starts.
 
 A task is at rest two hours after its last turn, with no turn, background job or client work running and no program holding either folder; a check that cannot be made counts as held.
-The pass runs every ten minutes, takes at most ten tasks, the longest at rest first, and looks at a task again only once it has worked since.
+The pass runs every ten minutes and takes at most ten tasks: those no pass has taken yet, the longest at rest first, then those taken longest ago, so tasks a program holds never keep the others waiting.
+A task it freed is due again only once it has worked since.
 A working copy the app did not make, such as a project's own folder, is never touched.
 Everything no tool marks stays whatever its size: installed packages, downloads, models, test results, and builds without a mark.
 

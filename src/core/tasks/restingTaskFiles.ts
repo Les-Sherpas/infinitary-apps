@@ -50,6 +50,8 @@ export type RestingTaskFilesOptions = {
 export class RestingTaskFiles {
   /** The `lastWorked` each task was freed at: a task that has not worked since has nothing new. */
   private readonly freed = new Map<string, number>();
+  /** When a pass last took each task. */
+  private readonly taken = new Map<string, number>();
   private running: Promise<void> | undefined;
 
   constructor(private readonly options: RestingTaskFilesOptions) {}
@@ -69,16 +71,20 @@ export class RestingTaskFiles {
   private async pass(): Promise<void> {
     const tasks = await this.options.tasks();
     const open = new Set(tasks.map((task) => task.id));
-    for (const id of this.freed.keys()) if (!open.has(id)) this.freed.delete(id);
+    for (const known of [this.freed, this.taken])
+      for (const id of known.keys()) if (!open.has(id)) known.delete(id);
     const now = this.options.now();
     const due = tasks
       .flatMap((task) => (task.lastWorked === null ? [] : [{ ...task, since: task.lastWorked }]))
       .filter(({ id, since }) => now - since >= REST_MS && this.freed.get(id) !== since)
-      .sort((a, b) => a.since - b.since)
+      // A task a program holds for days stays due: taken first each time, ten of them would keep every other one waiting.
+      .sort(
+        (a, b) => (this.taken.get(a.id) ?? 0) - (this.taken.get(b.id) ?? 0) || a.since - b.since,
+      )
       .slice(0, TASKS_PER_PASS);
     const clean = new Map<string, Promise<CleanFiles>>();
     for (const task of due) {
-      // The longest at rest goes first, so a task that fails must not keep the others waiting.
+      this.taken.set(task.id, now);
       const freed = await this.free(task, clean).catch((caught: unknown) => {
         console.warn(`[resting-files] ${task.id} could not be freed:`, caught);
         return false;

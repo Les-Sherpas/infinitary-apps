@@ -29,6 +29,7 @@ import { WorkspaceService } from "../workspace/workspaceService";
 import { homeRestingTasks } from "./homeTaskFiles";
 import {
   REST_MS,
+  RESTING_PASS_MS,
   type RestingTask,
   RestingTaskFiles,
   type RestingTaskFilesOptions,
@@ -209,6 +210,28 @@ describe("when a task's files may be freed", () => {
     expect(built.map((dir) => existsSync(dir))).toEqual([true, false]);
   });
 
+  it("reaches every task even when ten are always held", async () => {
+    const root = realpathSync(scratchDir("infinitary-resting-held-"));
+    const temp = (id: string) => join(root, "crewmates", id, "temp");
+    const ids = [...Array.from({ length: 10 }, (_, index) => `held-${index}`), "free"];
+    for (const id of ids) cache(join(temp(id), "swift-build"));
+    let now = NOW;
+    const { files } = await setup({
+      tasks: () => ids.map((id, index) => ({ id, work: null, temp: temp(id), lastWorked: index })),
+      holders: async ([dir]) => ({
+        status: "checked",
+        holders: dir === temp("free") ? [] : [holder],
+      }),
+      now: () => now,
+    });
+    const left = () => ids.filter((id) => existsSync(join(temp(id), "swift-build")));
+    await files.sweep();
+    expect(left()).toEqual(ids);
+    now += RESTING_PASS_MS;
+    await files.sweep();
+    expect(left()).toEqual(ids.slice(0, 10));
+  });
+
   it("looks again only once the task has worked since", async () => {
     const { temp, files, record } = await setup({});
     await files.sweep();
@@ -381,5 +404,37 @@ describe.runIf(process.platform === "darwin")("a resting task's files on a Mac",
     const other = readdirSync(dirname(first)).filter((name) => !["a.bin", "b.bin"].includes(name));
     expect(other).toHaveLength(1);
     expect(readFileSync(join(copy, other[0] ?? ""), "utf8").startsWith("written late")).toBe(true);
+  });
+
+  it("still puts the others back when one file's folder is gone", async () => {
+    const root = realpathSync(scratchDir("infinitary-sharing-gone-"));
+    const [clean, copy, scratch] = ["clean", "copy", "scratch"].map((name) => join(root, name)) as [
+      string,
+      string,
+      string,
+    ];
+    for (const dir of [clean, copy])
+      for (const name of ["one", "two", "three"])
+        write(join(dir, name, `${name}.bin`), "x".repeat(32 * KIB));
+    // In the order the pass meets them: the first two are shared when it asks a third time.
+    const [first = "", second = ""] = readdirSync(copy).map((name) =>
+      join(copy, name, `${name}.bin`),
+    );
+    const open = [first, second].map((file) => openSync(file, "r+"));
+    let asked = 0;
+    await shareFiles(copy, await cleanFiles(clean), {
+      scratch,
+      goOn: () => {
+        if (++asked === 3) {
+          for (const file of open) writeSync(file, "written late", 0);
+          rmSync(dirname(first), { recursive: true });
+        }
+        return true;
+      },
+    });
+    for (const file of open) closeSync(file);
+    expect(readFileSync(second, "utf8").startsWith("written late")).toBe(true);
+    const aside = readdirSync(scratch).map((name) => readFileSync(join(scratch, name), "utf8"));
+    expect(aside.map((text) => text.slice(0, 12))).toEqual(["written late"]);
   });
 });
