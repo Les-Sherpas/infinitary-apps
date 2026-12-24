@@ -17,6 +17,7 @@ The first mate does not close someone else's card to relay the captain's words (
 `CardStore` owns it beside `card_revisions`, and a thread dies with its card - `deleteForTask` removes both in one transaction, so the D-13 purge and a task's own close need no new rule.
 
 `CardService.addMessage` is the single writer: the captain's reply, an author's prose answer and the host's own revision line all go through it, so nothing writes a thread row without the `inf:cards:thread` push that paints it.
+Each push carries the whole thread, and so does the answer to a reply, a card's first read of its thread and a re-read after a gap; the window applies such an answer only when no push replaced the thread while it was out (`askThread`, `src/renderer/src/app/askThread.ts`), so an older copy never takes a newer line away (INF-17508).
 
 A captain reply on a crewmate's card is a captain STEER to that crewmate - the same control-plane path a card click takes - stamped `via: "thread"` (`steerViaSchema`) with the card's id, carrying `THREAD_STEER_PREAMBLE` and then the captain's words verbatim.
 Delivery is not awaited, exactly as a card click's round-trip is not: the message is on the record the moment it is typed, and a delivery failure is a feed line rather than a lost reply.
