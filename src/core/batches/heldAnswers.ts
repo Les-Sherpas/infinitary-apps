@@ -122,7 +122,8 @@ export const NO_DECLARED_FIX_REFUSAL =
 /**
  * Remove `taskId`'s fix declaration from `record` and, when `restore` and the batch goes on
  * held as it was (`restoresHeldVersion`), put the held version back on the batch branch if
- * its early run sat there (shared by `withdrawFixAnswer` and `answerHeldBatch`).
+ * its early run sat there (shared by `withdrawFixAnswer`, `declarePassedAnswer` and
+ * `answerHeldBatch`).
  */
 async function applyFixWithdrawal(
   owner: HeldAnswersOwner,
@@ -253,7 +254,7 @@ export async function declarePassedAnswer(
       owner.save(repoId, next);
       return;
     }
-    const done = await applyFixWithdrawal(owner, owner.repo(repoId), next, withdrawFix);
+    const done = await applyFixWithdrawal(owner, owner.repo(repoId), next, withdrawFix, true);
     if (done.refused !== undefined) {
       refused = "no-fix";
       return;

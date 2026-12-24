@@ -13,8 +13,15 @@ import { failed, passed, REPO, running, setup } from "../../../tests/helpers/bat
 // 2. Once a declared fix joined a batch that held, every later push of that batch carries a
 //    version of the fix, while the fix's task is open and its declaration stands.
 //
-// Bounded check: every pair of events named below, each followed by a pass, run on the real
-// Batches over its stand-in host (`batchesHarness.ts`).
+// And a third bug, found by the typecheck of the batch where the two changes first met: a pass
+// declared with the fix withdrawn left the early run's commit on the branch. Its rule:
+//
+// 3. Once the held version is declared passed, that version is the one on its batch's branch and
+//    the one that merges, whatever the fix's early run was doing and whether the declaration
+//    keeps the fix or withdraws it.
+//
+// Bounded check: every combination of the events named below, each followed by a pass, run on
+// the real Batches over its stand-in host (`batchesHarness.ts`).
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
@@ -131,6 +138,14 @@ async function earlyRunEvent(home: Home, held: string, event: EarlyRunEvent, fai
   await home.pass();
 }
 
+const EARLY_RUN_AT = ["still runs", "passed", "failed"] as const;
+const PASS_DECLARED = [
+  "leaving the fix as it is",
+  "declaring the fix beside it",
+  "withdrawing the fix beside it",
+] as const;
+const AFTER_THE_PASS = ["another pass", "the fix is approved", "the app restarts"] as const;
+
 const JOINED_EVENTS = [
   "the fix's approval moves to its next version",
   "the fix's story is confirmed at its next version",
@@ -195,6 +210,52 @@ describe("a held batch's repair (bounded check)", () => {
       }
     vi.restoreAllMocks();
     expect(cases).toBe(25);
+    expect(broken).toEqual([]);
+  }, 120_000);
+
+  it("merges the held version once it is declared passed, for every state of the fix's early run, every way to declare it and each next event", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const broken: string[] = [];
+    let cases = 0;
+    for (const run of EARLY_RUN_AT)
+      for (const declared of PASS_DECLARED)
+        for (const then of AFTER_THE_PASS) {
+          cases++;
+          const at = `early run ${run} / declared ${declared} / ${then}`;
+          const failedAt: Failed = new Map();
+          const { home, held } = await heldWithEarlyRun(failedAt);
+          const branch = home.open().branch;
+          if (run === "passed") home.host.report([passed("build"), passed("unit-tests")]);
+          if (run === "failed") reportFailed(home, failedAt);
+          await home.pass();
+          if (home.host.branches.get(branch) === held) {
+            broken.push(`${at}: no early run sat on the branch`);
+            continue;
+          }
+          const fix =
+            declared === "declaring the fix beside it"
+              ? FIX.taskId
+              : declared === "withdrawing the fix beside it"
+                ? { withdraw: FIX.taskId }
+                : undefined;
+          // One check still runs at the held version, so the next event comes before the merge.
+          const answered = [passed("build"), failed("unit-tests")];
+          home.host.checks.set(held, [...answered, running("journeys")]);
+          home.host.ready("clean");
+          const refused = await home.batches.declarePassed(REPO, held, fix, FIX.taskId);
+          if (refused) broken.push(`${at}: refused as ${refused}`);
+          await earlyRunEvent(home, held, then, failedAt);
+          const on = home.host.branches.get(branch);
+          if (on !== held) broken.push(`${at}: the branch holds ${on}`);
+          home.host.checks.set(held, [...answered, passed("journeys")]);
+          await home.pass();
+          await home.pass();
+          const merged = home.host.merges.map((merge) => merge.head);
+          if (merged.length !== 1 || merged[0] !== held)
+            broken.push(`${at}: merged ${merged.join(", ") || "nothing"}`);
+        }
+    vi.restoreAllMocks();
+    expect(cases).toBe(27);
     expect(broken).toEqual([]);
   }, 120_000);
 
