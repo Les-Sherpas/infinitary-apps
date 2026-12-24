@@ -615,7 +615,7 @@ describe("a look Discord refuses", () => {
       ["message_posted", S.general, JO],
       ["direct_message", S.direct, SAM],
     ] as const) {
-      const filter = event === "message_posted" ? { channel } : {};
+      const filter: Record<string, string> = event === "message_posted" ? { channel } : {};
       const first = await h.look(event, null, filter);
       const posted = Array.from({ length: 450 }, (_, n) => h.post(10 + n, { channel, by }));
       const told: string[][] = [];
