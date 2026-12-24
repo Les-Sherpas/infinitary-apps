@@ -231,7 +231,7 @@ internal fun NoteEditor(
     }
     val excerpt: @Composable (Modifier) -> Unit = { excerptModifier ->
         Text(
-            pick.note["excerpt"].text.orEmpty(), style = PhoneFonts.caption, color = palette.secondary,
+            pick.note["excerpt"].text.orEmpty(), style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.secondary,
             maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis,
             modifier = excerptModifier.noteBar(palette.line).padding(start = PhoneTheme.space2).testTag("note-excerpt"),
         )
@@ -322,7 +322,7 @@ internal fun QueuedNotes(
                 Text(words, style = PhoneFonts.caption, color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }) {
                 failures[PhoneCardNotes.id(note)]?.let {
-                    Text(it, style = PhoneFonts.caption, color = palette.warning, modifier = Modifier.testTag("queued-note-status"))
+                    Text(it, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.warning, modifier = Modifier.testTag("queued-note-status"))
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2, Alignment.End)) {
                     NoteLink(PhoneCardWords.noteEdit, enabled, "queued-note-edit") { onEdit(note) }
@@ -382,7 +382,7 @@ private fun NoteRow(
         verticalArrangement = Arrangement.spacedBy(2.dp)) {
         label(PhoneCardWords.noteLabel(note["kind"].text.orEmpty(), note["excerpt"].text.orEmpty()))
         Text(
-            note["comment"].text?.takeIf { it.isNotEmpty() } ?: PhoneCardWords.emptyNote, style = PhoneFonts.caption, color = palette.text,
+            note["comment"].text?.takeIf { it.isNotEmpty() } ?: PhoneCardWords.emptyNote, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.text,
             maxLines = commentLines ?: Int.MAX_VALUE, overflow = TextOverflow.Ellipsis,
         )
         below()

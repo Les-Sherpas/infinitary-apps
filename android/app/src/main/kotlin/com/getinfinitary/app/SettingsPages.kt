@@ -87,6 +87,7 @@ import com.getinfinitary.kit.PhoneRulePage
 import com.getinfinitary.kit.PhoneRunbooksPage
 import com.getinfinitary.kit.PhoneSettings
 import com.getinfinitary.kit.PhoneUsagePage
+import com.getinfinitary.kit.PhoneWords
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
@@ -194,7 +195,7 @@ private fun AccountRow(row: PhoneIntelligencePage.Row, modifier: Modifier) {
             }
             row.group?.caption?.let { Text(it, style = PhoneFonts.micro, color = palette.muted, modifier = Modifier.testTag("intelligence-caption-${row.id}")) }
             Column(Modifier.alpha(if (row.group?.dimmed == true) 0.62f else 1f), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-                Text(listOf(row.name, row.sub).filter { it.isNotEmpty() }.joinToString(" · "), style = PhoneFonts.mono,
+                Text(if (row.sub.isEmpty()) PhoneWords.apart(row.name) else PhoneWords.led(row.name, row.sub, " · "), style = PhoneFonts.mono,
                     color = palette.secondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 for (meter in row.meters) AllowanceMeter(meter)
             }
@@ -369,7 +370,7 @@ private fun RuleRow(rule: PhoneAutomationPage.Rule, enabled: Boolean, open: () -
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
                 Dot(rule.tone)
-                Text(rule.title, style = PhoneFonts.body, color = palette.text, modifier = Modifier.weight(1f))
+                Text(rule.title, style = PhoneFonts.body.ownDirectionFromLeading(), color = palette.text, modifier = Modifier.weight(1f))
                 RowChevron()
             }
             // The two lines start under the name, past the dot.
@@ -462,10 +463,10 @@ private fun RunRow(run: PhoneRulePage.Run, ledTo: String, open: Boolean, toggle:
             Text(run.state, style = PhoneFonts.body, color = palette.text)
         }
         Text(run.line, style = PhoneFonts.mono, color = palette.secondary)
-        run.note?.let { Text(it, style = PhoneFonts.caption, color = palette.secondary) }
+        run.note?.let { Text(it, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.secondary) }
         if (run.led.isNotEmpty()) {
             Text(ledTo, style = PhoneFonts.caption, color = palette.muted, modifier = Modifier.padding(top = 2.dp))
-            for (led in run.led) Text(led, style = PhoneFonts.caption, color = palette.text)
+            for (led in run.led) Text(led, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.text)
         }
         Row(
             Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClick = toggle).testTag("rule-run-prompt-${run.id}"),
@@ -495,7 +496,7 @@ internal fun RuleReviewPage(page: PhoneRulePage, review: PhoneRulePage.Review, s
     Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space4)) {
         Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
             PageName(review.title)
-            Text(page.title, style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("review-rule"))
+            Text(page.title, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.secondary, modifier = Modifier.testTag("review-rule"))
         }
         Facts(review.facts, "review")
         Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
@@ -552,7 +553,7 @@ internal fun UsagePage(page: PhoneUsagePage, settings: PhoneSettings) {
                             .testTag("usage-where-${place.id}"),
                         horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
                     ) {
-                        Text(place.name, style = if (top) PhoneFonts.body else PhoneFonts.callout, color = if (top) palette.text else palette.secondary,
+                        Text(place.name, style = (if (top) PhoneFonts.body else PhoneFonts.callout).ownDirectionFromLeading(), color = if (top) palette.text else palette.secondary,
                             modifier = Modifier.weight(1f).padding(start = if (top) 0.dp else PhoneTheme.space4))
                         Text(place.value, style = PhoneFonts.mono, color = if (top) palette.text else palette.secondary)
                     }
@@ -663,7 +664,7 @@ internal fun ProjectsPage(page: PhoneProjectsPage, open: (String) -> Unit) {
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
                     ) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(project.name, style = PhoneFonts.body, color = palette.text)
+                            Text(project.name, style = PhoneFonts.body.ownDirectionFromLeading(), color = palette.text)
                             if (project.line.isNotEmpty()) Text(project.line, style = PhoneFonts.caption, color = palette.secondary)
                         }
                         RowChevron()
@@ -832,11 +833,11 @@ private fun RunbookRow(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(book.name, style = PhoneFonts.body, color = palette.text)
-            if (book.description.isNotEmpty()) Text(book.description, style = PhoneFonts.caption, color = palette.secondary)
+            Text(book.name, style = PhoneFonts.body.ownDirectionFromLeading(), color = palette.text)
+            if (book.description.isNotEmpty()) Text(book.description, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.secondary)
             book.from?.let { Text(it, style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.testTag("runbook-from-${book.id}")) }
-            for (note in book.notes.orEmpty()) Text(note, style = PhoneFonts.caption, color = palette.secondary)
-            book.error?.let { Text(it, style = PhoneFonts.caption, color = palette.warning, modifier = Modifier.testTag("runbook-error-${book.id}")) }
+            for (note in book.notes.orEmpty()) Text(note, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.secondary)
+            book.error?.let { Text(it, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.warning, modifier = Modifier.testTag("runbook-error-${book.id}")) }
             book.apply?.let { change ->
                 PhoneButton(change.label, enabled = enabled, tag = "runbook-apply-${book.id}") { apply(change.commit) }
             }
@@ -926,7 +927,7 @@ internal fun Pills(
                 contentAlignment = Alignment.Center,
             ) {
                 val words = @Composable {
-                    Text(choice.label, style = style.copy(fontWeight = if (on) FontWeight.Medium else FontWeight.Normal),
+                    Text(choice.label, style = style.copy(fontWeight = if (on) FontWeight.Medium else FontWeight.Normal).ownDirection(),
                         color = if (on) palette.text else palette.secondary, textAlign = TextAlign.Center)
                 }
                 if (spoken == null) words()
@@ -969,7 +970,7 @@ private fun Facts(facts: List<PhoneFact>, name: String) {
             if (fact.prompt == true) SelectionContainer {
                 Text(fact.value, style = PhoneFonts.mono.ownDirection(), color = palette.text,
                     modifier = Modifier.fillMaxWidth().background(palette.surface, RoundedCornerShape(PhoneTheme.controlRadius)).padding(PhoneTheme.space3))
-            } else for (line in fact.lines ?: listOf(fact.value)) Text(line, style = PhoneFonts.body, color = palette.text)
+            } else for (line in fact.lines ?: listOf(fact.value)) Text(line, style = PhoneFonts.body.ownDirectionFromLeading(), color = palette.text)
         }
     }
 }
@@ -999,13 +1000,13 @@ private fun ChoiceHeading(title: String, description: String) {
 /** The name a page under a section leads with: a rule's, a project's, or a review's question. It wraps rather than cuts. */
 @Composable
 internal fun PageName(words: String) {
-    Text(words, style = PhoneFonts.title, color = LocalPalette.current.text,
+    Text(words, style = PhoneFonts.title.ownDirectionFromLeading(), color = LocalPalette.current.text,
         modifier = Modifier.semantics { heading() }.testTag("phone-settings-page-name"))
 }
 
 @Composable
 private fun SectionLabel(words: String) {
-    Text(words.uppercase(), style = PhoneFonts.micro.copy(letterSpacing = PhoneFonts.micro.fontSize * 0.06f), color = LocalPalette.current.secondary,
+    Text(words.uppercase(), style = PhoneFonts.micro.copy(letterSpacing = PhoneFonts.micro.fontSize * 0.06f).ownDirectionFromLeading(), color = LocalPalette.current.secondary,
         modifier = Modifier.semantics { heading() })
 }
 
@@ -1018,7 +1019,7 @@ private fun NoteLine(words: String, color: Color = LocalPalette.current.secondar
 /** Why a change did not go through, in the computer's words. */
 @Composable
 private fun ProblemLine(problem: String?) {
-    if (problem != null) Text(problem, style = PhoneFonts.callout, color = LocalPalette.current.warning, modifier = Modifier.testTag("phone-settings-problem"))
+    if (problem != null) Text(problem, style = PhoneFonts.callout.ownDirectionFromLeading(), color = LocalPalette.current.warning, modifier = Modifier.testTag("phone-settings-problem"))
 }
 
 /** The computer's status dot: one small dot a row, a hollow ring for nothing read yet. */

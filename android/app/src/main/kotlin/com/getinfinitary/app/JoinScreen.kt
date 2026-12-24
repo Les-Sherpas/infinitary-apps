@@ -237,7 +237,7 @@ private fun NearbyLine(found: List<NearbyComputer>, refused: Boolean, onScan: ()
             ) {
                 Box(Modifier.size(8.dp).background(palette.accent, CircleShape))
                 Spacer(Modifier.size(PhoneTheme.space2))
-                Text(computer.name, style = PhoneFonts.callout, color = palette.text, modifier = Modifier.weight(1f))
+                Text(computer.name, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.text, modifier = Modifier.weight(1f))
                 Text(PhoneMessages.`phoneJoinNearbyScan`(), style = PhoneFonts.callout, color = palette.accent)
             }
         }

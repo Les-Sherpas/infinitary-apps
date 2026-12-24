@@ -772,7 +772,7 @@ private fun SettingsRow(
             Spacer(Modifier.width(PhoneTheme.space3))
         }
         Column(Modifier.weight(1f)) {
-            Text(title, style = PhoneFonts.body, color = palette.text)
+            Text(title, style = PhoneFonts.body.ownDirectionFromLeading(), color = palette.text)
             Text(detail, style = PhoneFonts.caption, color = palette.secondary, maxLines = 2)
         }
         RowChevron()
