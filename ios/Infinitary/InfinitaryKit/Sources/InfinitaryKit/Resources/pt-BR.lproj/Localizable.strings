@@ -8250,6 +8250,10 @@
 "settleFollowupDeferred" = "depois desta mesclagem, aguarda você pressionar Iniciar";
 "settleFollowupDeferredSentence" = "Aguarda esta mesclagem e depois que você pressione Iniciar. Não segura esta mesclagem.";
 "settleFollowupFilingVerdict" = "Parecer do seu imediato: %1$@";
+"settleHoldCommitAfterCard" = "chegou um commit mais recente depois do cartão de mesclagem dela - o tripulante dela precisa mostrar o cartão de novo";
+"settleHoldCrewmateWaiting" = "o tripulante dela está esperando você - responda a ele ou mescle você mesmo";
+"settleHoldOpenQuestion" = "uma pergunta sobre ela espera sua resposta - responda ou mescle você mesmo";
+"settleHoldStoryNotReady" = "a história dela ainda não corresponde à versão a mesclar - o tripulante dela precisa atualizá-la";
 "settleIntoBranch" = "para %1$@";
 "settleLinesGenerated" = "%1$@ geradas";
 "settleLinesGeneratedRest" = "%1$@ em arquivos gerados";

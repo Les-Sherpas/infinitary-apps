@@ -280807,6 +280807,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your first mate’s verdict: ${verdict}`;
   }
+  function settleHoldCommitAfterCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جاء إيداع أحدث بعد بطاقة الدمج الخاصة بها - على فرد الطاقم الخاص بها أن يعرض البطاقة من جديد`;
+      case "cs":
+        return `po její kartě sloučení přišel novější commit – její člen posádky musí kartu ukázat znovu`;
+      case "de":
+        return `nach ihrer Karte zum Zusammenführen kam ein neuerer Commit – ihr Crewmitglied muss die Karte erneut zeigen`;
+      case "es":
+        return `llegó una confirmación más reciente después de su tarjeta de fusión: su tripulante tiene que volver a mostrar la tarjeta`;
+      case "fr":
+        return `un commit plus récent est arrivé après sa carte de fusion – son équipier doit montrer la carte à nouveau`;
+      case "ja":
+        return `マージカードの後に新しいコミットが来ました - 担当の乗組員がカードをもう一度出す必要があります`;
+      case "ko":
+        return `병합 카드 뒤에 더 새 커밋이 들어왔어요. 선원이 카드를 다시 보여줘야 해요`;
+      case "pl":
+        return `po jej karcie scalenia przyszedł nowszy commit – jej członek załogi musi pokazać kartę ponownie`;
+      case "pt-BR":
+        return `chegou um commit mais recente depois do cartão de mesclagem dela - o tripulante dela precisa mostrar o cartão de novo`;
+      case "ru":
+        return `после её карточки слияния пришёл более новый коммит — её член экипажа должен снова показать карточку`;
+      case "vi":
+        return `một commit mới hơn đã đến sau thẻ gộp của nó - thủy thủ của nó cần hiện lại thẻ`;
+      case "zh-Hans":
+        return `它的合并卡片之后又来了一个更新的提交——它的船员需要重新出示卡片`;
+      case "zh-Hant":
+        return `它的合併卡片之後又來了更新的提交，負責的船員需要重新出示卡片`;
+      case "en-XA":
+        return `[á ñéŵéŕ çöɱɱîţ çáɱé áƒţéŕ îţš ɱéŕĝé çáŕð - îţš çŕéŵɱáţé ñééðš ţö šĥöŵ ţĥé çáŕð áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a newer commit came after its merge card - its crewmate needs to show the card again‬`;
+    }
+    return `a newer commit came after its merge card - its crewmate needs to show the card again`;
+  }
+  function settleHoldCrewmateWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرد الطاقم الخاص بها ينتظرك - أجبه، أو ادمجها بنفسك`;
+      case "cs":
+        return `její člen posádky čeká na vás – odpovězte mu, nebo ji slučte sami`;
+      case "de":
+        return `ihr Crewmitglied wartet auf dich – antworte ihm oder führe sie selbst zusammen`;
+      case "es":
+        return `su tripulante te está esperando: respóndele o fusiónala tú`;
+      case "fr":
+        return `son équipier vous attend – répondez-lui, ou fusionnez-la vous-même`;
+      case "ja":
+        return `担当の乗組員があなたを待っています - 返答するか、自分でマージしてください`;
+      case "ko":
+        return `선원이 선장님을 기다리고 있어요. 답하거나 직접 병합하세요`;
+      case "pl":
+        return `jej członek załogi czeka na ciebie – odpowiedz mu albo scal ją sam`;
+      case "pt-BR":
+        return `o tripulante dela está esperando você - responda a ele ou mescle você mesmo`;
+      case "ru":
+        return `её член экипажа ждёт вас — ответьте ему или выполните слияние сами`;
+      case "vi":
+        return `thủy thủ của tác vụ đang chờ bạn - hãy trả lời, hoặc tự gộp`;
+      case "zh-Hans":
+        return `它的船员在等你——回复它，或者自己合并`;
+      case "zh-Hant":
+        return `負責的船員在等你，請回覆它，或自己合併`;
+      case "en-XA":
+        return `[îţš çŕéŵɱáţé îš ŵáîţîñĝ öñ ýöû - áñšŵéŕ îţ, öŕ þŕéšš Ṁéŕĝé ýöûŕšéļƒ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its crewmate is waiting on you - answer it, or press Merge yourself‬`;
+    }
+    return `its crewmate is waiting on you - answer it, or press Merge yourself`;
+  }
+  function settleHoldOpenQuestion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سؤال عنها ينتظر إجابتك - أجب عنه، أو ادمجها بنفسك`;
+      case "cs":
+        return `otázka k ní čeká na vaši odpověď – odpovězte na ni, nebo ji slučte sami`;
+      case "de":
+        return `eine Frage dazu wartet auf deine Antwort – beantworte sie oder führe sie selbst zusammen`;
+      case "es":
+        return `una pregunta sobre ella espera tu respuesta: respóndela o fusiónala tú`;
+      case "fr":
+        return `une question à son sujet attend votre réponse – répondez-y, ou fusionnez-la vous-même`;
+      case "ja":
+        return `これについての質問があなたの返答を待っています - 答えるか、自分でマージしてください`;
+      case "ko":
+        return `이 작업에 대한 질문이 선장님의 답을 기다리고 있어요. 답하거나 직접 병합하세요`;
+      case "pl":
+        return `pytanie o nią czeka na twoją odpowiedź – odpowiedz na nie albo scal ją sam`;
+      case "pt-BR":
+        return `uma pergunta sobre ela espera sua resposta - responda ou mescle você mesmo`;
+      case "ru":
+        return `вопрос о ней ждёт вашего ответа — ответьте на него или выполните слияние сами`;
+      case "vi":
+        return `một câu hỏi về tác vụ đang chờ bạn trả lời - hãy trả lời, hoặc tự gộp`;
+      case "zh-Hans":
+        return `关于它的一个问题在等你回答——回答它，或者自己合并`;
+      case "zh-Hant":
+        return `有個關於它的問題在等你回答，請回答，或自己合併`;
+      case "en-XA":
+        return `[á ǫûéšţîöñ áƀöûţ îţ îš ŵáîţîñĝ ƒöŕ ýöûŕ áñšŵéŕ - áñšŵéŕ îţ, öŕ þŕéšš Ṁéŕĝé ýöûŕšéļƒ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a question about it is waiting for your answer - answer it, or press Merge yourself‬`;
+    }
+    return `a question about it is waiting for your answer - answer it, or press Merge yourself`;
+  }
+  function settleHoldStoryNotReady() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قصتها لا تطابق بعد النسخة المراد دمجها - على فرد الطاقم الخاص بها أن يحدّثها`;
+      case "cs":
+        return `její příběh zatím neodpovídá verzi ke sloučení – její člen posádky ho musí aktualizovat`;
+      case "de":
+        return `ihre Geschichte passt noch nicht zur Version, die zusammengeführt wird – ihr Crewmitglied muss sie aktualisieren`;
+      case "es":
+        return `su historia aún no coincide con la versión que se va a fusionar: su tripulante tiene que actualizarla`;
+      case "fr":
+        return `son récit ne correspond pas encore à la version à fusionner – son équipier doit le mettre à jour`;
+      case "ja":
+        return `ストーリーがまだマージするバージョンと合っていません - 担当の乗組員が更新する必要があります`;
+      case "ko":
+        return `스토리가 아직 병합할 버전과 맞지 않아요. 선원이 업데이트해야 해요`;
+      case "pl":
+        return `jej opis zmiany nie pasuje jeszcze do wersji do scalenia – jej członek załogi musi go zaktualizować`;
+      case "pt-BR":
+        return `a história dela ainda não corresponde à versão a mesclar - o tripulante dela precisa atualizá-la`;
+      case "ru":
+        return `её история пока не совпадает с версией для слияния — её член экипажа должен её обновить`;
+      case "vi":
+        return `bản mô tả của nó chưa khớp với phiên bản cần gộp - thủy thủ của nó cần cập nhật`;
+      case "zh-Hans":
+        return `它的改动说明还没对上要合并的版本——它的船员需要更新`;
+      case "zh-Hant":
+        return `它的變更說明還沒對上要合併的版本，負責的船員需要更新`;
+      case "en-XA":
+        return `[îţš šţöŕý ðöéš ñöţ ɱáţçĥ ţĥé ṽéŕšîöñ ţö ɱéŕĝé ýéţ - îţš çŕéŵɱáţé ñééðš ţö ûþðáţé îţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its story does not match the version to merge yet - its crewmate needs to update it‬`;
+    }
+    return `its story does not match the version to merge yet - its crewmate needs to update it`;
+  }
   function settleIntoBranch(input2) {
     const branch = input2.branch;
     switch (currentLanguage()) {
@@ -322425,6 +322565,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleFollowupDeferred,
     settleFollowupDeferredSentence,
     settleFollowupFilingVerdict,
+    settleHoldCommitAfterCard,
+    settleHoldCrewmateWaiting,
+    settleHoldOpenQuestion,
+    settleHoldStoryNotReady,
     settleIntoBranch,
     settleLinesGenerated,
     settleLinesGeneratedRest,
@@ -330455,6 +330599,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleFollowupDeferred": [],
     "settleFollowupDeferredSentence": [],
     "settleFollowupFilingVerdict": ["verdict"],
+    "settleHoldCommitAfterCard": [],
+    "settleHoldCrewmateWaiting": [],
+    "settleHoldOpenQuestion": [],
+    "settleHoldStoryNotReady": [],
     "settleIntoBranch": ["branch"],
     "settleLinesGenerated": ["lines"],
     "settleLinesGeneratedRest": ["lines"],
@@ -348067,8 +348215,33 @@ ${FRAME_KEYBOARD_SCRIPT}
       line: /* @__PURE__ */ saidPart("feedReviewBranchHasCommit")
     }
   ];
+  const MERGE_HOLD_REFUSAL = {
+    captainWait: (reason) => `the crewmate is waiting on the captain: ${reason}`,
+    openQuestion: (title) => `the open question "${title}" needs an answer`,
+    storyNotReady: "the newest story is not ready at this version.",
+    commitAfterCard: "another commit came after the merge card."
+  };
+  const MERGE_HOLD_RULES = [
+    {
+      test: (error2) => error2.startsWith(MERGE_HOLD_REFUSAL.captainWait("")),
+      line: /* @__PURE__ */ saidPart("settleHoldCrewmateWaiting")
+    },
+    {
+      test: (error2) => /^the open question "[\s\S]*" needs an answer\./.test(error2),
+      line: /* @__PURE__ */ saidPart("settleHoldOpenQuestion")
+    },
+    {
+      test: (error2) => error2.startsWith(MERGE_HOLD_REFUSAL.storyNotReady),
+      line: /* @__PURE__ */ saidPart("settleHoldStoryNotReady")
+    },
+    {
+      test: (error2) => error2.startsWith(MERGE_HOLD_REFUSAL.commitAfterCard),
+      line: /* @__PURE__ */ saidPart("settleHoldCommitAfterCard")
+    }
+  ];
   const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
   const RULES = [
+    ...MERGE_HOLD_RULES,
     ...GIT_RULES,
     ...REVIEW_COPY_RULES,
     {

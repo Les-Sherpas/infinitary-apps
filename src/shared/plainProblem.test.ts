@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { softHoldWords } from "./holds";
+import * as m from "./i18n/messages.generated";
 import {
   crewProblem,
   isProviderRefusal,
@@ -192,6 +194,26 @@ describe("plainProblem", () => {
     expect(plainProblem("request to https://api.x.ai failed: getaddrinfo ENOTFOUND api.x.ai")).toBe(
       "could not reach the provider - try again",
     );
+  });
+
+  // Outside issue #1408: the merge boundary's refusal of a local merge the
+  // app took read "something went wrong - try again" in Activity.
+  it("names the merge boundary's soft hold a local merge was refused by", () => {
+    const decisions = softHoldWords("decisions", "firstmate");
+    const story = softHoldWords("story", "firstmate");
+    const cases: Array<[string, string]> = [
+      [
+        `the crewmate is waiting on the captain: merge the change. ${decisions}`,
+        m.settleHoldCrewmateWaiting(),
+      ],
+      [
+        `the open question "Which meter reads first?" needs an answer. ${decisions}`,
+        m.settleHoldOpenQuestion(),
+      ],
+      [`the newest story is not ready at this version. ${story}`, m.settleHoldStoryNotReady()],
+      [`another commit came after the merge card. ${story}`, m.settleHoldCommitAfterCard()],
+    ];
+    for (const [error, line] of cases) expect(plainProblem(error), error).toBe(line);
   });
 
   it("falls back to a plain line instead of passing unknown text through", () => {

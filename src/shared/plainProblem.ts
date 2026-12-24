@@ -214,6 +214,42 @@ const REVIEW_COPY_RULES: readonly Rule[] = [
   },
 ];
 
+/**
+ * The merge boundary's soft holds on a merge the captain did not click
+ * (`SettleService`'s last look), in the words its refusal opens with. A
+ * local merge throws that refusal from inside the land (`landTaskWork`), so
+ * it reaches the feed as a problem, and these rules name the hold where the
+ * fallback would ask the person to try a merge that would be held again
+ * (#1408). The settle service builds each refusal from these, so the rule
+ * and the refusal cannot drift apart.
+ */
+// i18n-exempt: the refusal is served to the first mate and stays English; Activity reads the rules' catalog lines
+export const MERGE_HOLD_REFUSAL = {
+  captainWait: (reason: string) => `the crewmate is waiting on the captain: ${reason}`,
+  openQuestion: (title: string) => `the open question "${title}" needs an answer`,
+  storyNotReady: "the newest story is not ready at this version.",
+  commitAfterCard: "another commit came after the merge card.",
+} as const;
+
+const MERGE_HOLD_RULES: readonly Rule[] = [
+  {
+    test: (error) => error.startsWith(MERGE_HOLD_REFUSAL.captainWait("")),
+    line: saidPart("settleHoldCrewmateWaiting"),
+  },
+  {
+    test: (error) => /^the open question "[\s\S]*" needs an answer\./.test(error),
+    line: saidPart("settleHoldOpenQuestion"),
+  },
+  {
+    test: (error) => error.startsWith(MERGE_HOLD_REFUSAL.storyNotReady),
+    line: saidPart("settleHoldStoryNotReady"),
+  },
+  {
+    test: (error) => error.startsWith(MERGE_HOLD_REFUSAL.commitAfterCard),
+    line: saidPart("settleHoldCommitAfterCard"),
+  },
+];
+
 /** The model's context limit, as the first mate's own failure reads it. */
 const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
 
@@ -226,6 +262,7 @@ const CREW_CONVERSATION_FULL_LINE =
   "the conversation grew too long for the model - it goes on in a new conversation";
 
 const RULES: readonly Rule[] = [
+  ...MERGE_HOLD_RULES,
   ...GIT_RULES,
   ...REVIEW_COPY_RULES,
   {

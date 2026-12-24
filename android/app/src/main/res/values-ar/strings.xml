@@ -10557,6 +10557,10 @@
     <string name="settleFollowupDeferred">بعد دمج هذا، تنتظر أن تضغط على بدء</string>
     <string name="settleFollowupDeferredSentence">تنتظر دمج هذا، ثم تنتظر أن تضغط على بدء. لا تؤخر هذا الدمج.</string>
     <string name="settleFollowupFilingVerdict">حكم نائب القبطان: %1$s</string>
+    <string name="settleHoldCommitAfterCard">جاء إيداع أحدث بعد بطاقة الدمج الخاصة بها - على فرد الطاقم الخاص بها أن يعرض البطاقة من جديد</string>
+    <string name="settleHoldCrewmateWaiting">فرد الطاقم الخاص بها ينتظرك - أجبه، أو ادمجها بنفسك</string>
+    <string name="settleHoldOpenQuestion">سؤال عنها ينتظر إجابتك - أجب عنه، أو ادمجها بنفسك</string>
+    <string name="settleHoldStoryNotReady">قصتها لا تطابق بعد النسخة المراد دمجها - على فرد الطاقم الخاص بها أن يحدّثها</string>
     <string name="settleIntoBranch">إلى الفرع %1$s</string>
     <string name="settleLinesGenerated">%1$s مولّدة</string>
     <string name="settleLinesGeneratedRest">%1$s في ملفات مولّدة</string>

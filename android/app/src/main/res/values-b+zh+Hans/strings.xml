@@ -9117,6 +9117,10 @@
     <string name="settleFollowupDeferred">合并后，等待你按下开始</string>
     <string name="settleFollowupDeferredSentence">等待这次合并，然后等待你按下开始。它不会拖住这次合并。</string>
     <string name="settleFollowupFilingVerdict">大副的判断：%1$s</string>
+    <string name="settleHoldCommitAfterCard">它的合并卡片之后又来了一个更新的提交——它的船员需要重新出示卡片</string>
+    <string name="settleHoldCrewmateWaiting">它的船员在等你——回复它，或者自己合并</string>
+    <string name="settleHoldOpenQuestion">关于它的一个问题在等你回答——回答它，或者自己合并</string>
+    <string name="settleHoldStoryNotReady">它的改动说明还没对上要合并的版本——它的船员需要更新</string>
     <string name="settleIntoBranch">合入 %1$s</string>
     <string name="settleLinesGenerated">生成文件 %1$s</string>
     <string name="settleLinesGeneratedRest">生成文件中 %1$s</string>

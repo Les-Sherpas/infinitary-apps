@@ -8250,6 +8250,10 @@
 "settleFollowupDeferred" = "بعد دمج هذا، تنتظر أن تضغط على بدء";
 "settleFollowupDeferredSentence" = "تنتظر دمج هذا، ثم تنتظر أن تضغط على بدء. لا تؤخر هذا الدمج.";
 "settleFollowupFilingVerdict" = "حكم نائب القبطان: %1$@";
+"settleHoldCommitAfterCard" = "جاء إيداع أحدث بعد بطاقة الدمج الخاصة بها - على فرد الطاقم الخاص بها أن يعرض البطاقة من جديد";
+"settleHoldCrewmateWaiting" = "فرد الطاقم الخاص بها ينتظرك - أجبه، أو ادمجها بنفسك";
+"settleHoldOpenQuestion" = "سؤال عنها ينتظر إجابتك - أجب عنه، أو ادمجها بنفسك";
+"settleHoldStoryNotReady" = "قصتها لا تطابق بعد النسخة المراد دمجها - على فرد الطاقم الخاص بها أن يحدّثها";
 "settleIntoBranch" = "إلى الفرع %1$@";
 "settleLinesGenerated" = "%1$@ مولّدة";
 "settleLinesGeneratedRest" = "%1$@ في ملفات مولّدة";

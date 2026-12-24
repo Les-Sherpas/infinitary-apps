@@ -9405,6 +9405,10 @@
     <string name="settleFollowupDeferred">nach dem Zusammenführen wartet sie auf dein Starten</string>
     <string name="settleFollowupDeferredSentence">Sie wartet, bis dies zusammengeführt ist, danach auf dein Starten. Sie hält dieses Zusammenführen nicht auf.</string>
     <string name="settleFollowupFilingVerdict">Urteil deines ersten Offiziers: %1$s</string>
+    <string name="settleHoldCommitAfterCard">nach ihrer Karte zum Zusammenführen kam ein neuerer Commit – ihr Crewmitglied muss die Karte erneut zeigen</string>
+    <string name="settleHoldCrewmateWaiting">ihr Crewmitglied wartet auf dich – antworte ihm oder führe sie selbst zusammen</string>
+    <string name="settleHoldOpenQuestion">eine Frage dazu wartet auf deine Antwort – beantworte sie oder führe sie selbst zusammen</string>
+    <string name="settleHoldStoryNotReady">ihre Geschichte passt noch nicht zur Version, die zusammengeführt wird – ihr Crewmitglied muss sie aktualisieren</string>
     <string name="settleIntoBranch">in %1$s</string>
     <string name="settleLinesGenerated">%1$s generiert</string>
     <string name="settleLinesGeneratedRest">%1$s in generierten Dateien</string>

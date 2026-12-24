@@ -9981,6 +9981,10 @@
     <string name="settleFollowupDeferred">po tomto sloučení čeká na vaše „Spustit“</string>
     <string name="settleFollowupDeferredSentence">Čeká, až se tato změna sloučí, a pak na vaše „Spustit“. Toto sloučení nezdržuje.</string>
     <string name="settleFollowupFilingVerdict">Verdikt vašeho prvního důstojníka: %1$s</string>
+    <string name="settleHoldCommitAfterCard">po její kartě sloučení přišel novější commit – její člen posádky musí kartu ukázat znovu</string>
+    <string name="settleHoldCrewmateWaiting">její člen posádky čeká na vás – odpovězte mu, nebo ji slučte sami</string>
+    <string name="settleHoldOpenQuestion">otázka k ní čeká na vaši odpověď – odpovězte na ni, nebo ji slučte sami</string>
+    <string name="settleHoldStoryNotReady">její příběh zatím neodpovídá verzi ke sloučení – její člen posádky ho musí aktualizovat</string>
     <string name="settleIntoBranch">do větve %1$s</string>
     <string name="settleLinesGenerated">generované: %1$s</string>
     <string name="settleLinesGeneratedRest">%1$s v generovaných souborech</string>

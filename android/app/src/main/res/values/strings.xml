@@ -9405,6 +9405,10 @@
     <string name="settleFollowupDeferred">after this merges, waits for your Start</string>
     <string name="settleFollowupDeferredSentence">It waits for this to merge, then for your Start. It does not hold this merge up.</string>
     <string name="settleFollowupFilingVerdict">Your first mate’s verdict: %1$s</string>
+    <string name="settleHoldCommitAfterCard">a newer commit came after its merge card - its crewmate needs to show the card again</string>
+    <string name="settleHoldCrewmateWaiting">its crewmate is waiting on you - answer it, or press Merge yourself</string>
+    <string name="settleHoldOpenQuestion">a question about it is waiting for your answer - answer it, or press Merge yourself</string>
+    <string name="settleHoldStoryNotReady">its story does not match the version to merge yet - its crewmate needs to update it</string>
     <string name="settleIntoBranch">into %1$s</string>
     <string name="settleLinesGenerated">%1$s generated</string>
     <string name="settleLinesGeneratedRest">%1$s in generated files</string>

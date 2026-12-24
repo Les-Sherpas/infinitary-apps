@@ -9981,6 +9981,10 @@
     <string name="settleFollowupDeferred">после слияния ждёт, пока вы нажмёте «Запустить»</string>
     <string name="settleFollowupDeferredSentence">Она ждёт, пока это изменение будет слито, а затем — пока вы нажмёте «Запустить». Это слияние она не задерживает.</string>
     <string name="settleFollowupFilingVerdict">Вердикт вашего старпома: %1$s</string>
+    <string name="settleHoldCommitAfterCard">после её карточки слияния пришёл более новый коммит — её член экипажа должен снова показать карточку</string>
+    <string name="settleHoldCrewmateWaiting">её член экипажа ждёт вас — ответьте ему или выполните слияние сами</string>
+    <string name="settleHoldOpenQuestion">вопрос о ней ждёт вашего ответа — ответьте на него или выполните слияние сами</string>
+    <string name="settleHoldStoryNotReady">её история пока не совпадает с версией для слияния — её член экипажа должен её обновить</string>
     <string name="settleIntoBranch">в %1$s</string>
     <string name="settleLinesGenerated">сгенерировано %1$s</string>
     <string name="settleLinesGeneratedRest">%1$s в сгенерированных файлах</string>

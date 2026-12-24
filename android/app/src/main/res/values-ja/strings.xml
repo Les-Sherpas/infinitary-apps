@@ -9117,6 +9117,10 @@
     <string name="settleFollowupDeferred">このマージ後、あなたが開始を押すのを待ちます</string>
     <string name="settleFollowupDeferredSentence">このマージを待ち、その後あなたが開始を押すのを待ちます。このマージを止めません。</string>
     <string name="settleFollowupFilingVerdict">一等航海士の判断: %1$s</string>
+    <string name="settleHoldCommitAfterCard">マージカードの後に新しいコミットが来ました - 担当の乗組員がカードをもう一度出す必要があります</string>
+    <string name="settleHoldCrewmateWaiting">担当の乗組員があなたを待っています - 返答するか、自分でマージしてください</string>
+    <string name="settleHoldOpenQuestion">これについての質問があなたの返答を待っています - 答えるか、自分でマージしてください</string>
+    <string name="settleHoldStoryNotReady">ストーリーがまだマージするバージョンと合っていません - 担当の乗組員が更新する必要があります</string>
     <string name="settleIntoBranch">%1$s へ</string>
     <string name="settleLinesGenerated">生成ファイル %1$s</string>
     <string name="settleLinesGeneratedRest">生成ファイルで %1$s</string>
