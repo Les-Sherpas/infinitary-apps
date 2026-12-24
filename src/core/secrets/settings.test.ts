@@ -1214,8 +1214,8 @@ describe("trusted Secrets settings", () => {
     await f.click(SECRETS_WORDS.once, offer);
     expect(f.confirms()).toBe(0);
     expect(f.sent).toEqual([]);
-    // The card took its pass with it, so the late press runs nothing that could answer it.
-    expect((await f.settings.view()).message).toBeNull();
+    // A pass left live would answer that the request is gone; the late press leaves the line as the save left it.
+    expect((await f.settings.view()).message).toBe(SECRETS_WORDS.saved);
   });
 
   it("clears a refused confirmation notice when the reoffered card completes the use", async () => {
