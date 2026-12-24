@@ -61,6 +61,7 @@ Legacy lines remain readable and unchanged.
 New lines have an `incidentId` and a `status`: `started`, `completed` or `interrupted`.
 The watchdog atomically replaces a start with its completion under the same identity, retaining one snapshot per incident within the existing line bound.
 It keeps each kept line's identity beside it, so a rewrite finds an incident's line without parsing the others.
+A rewrite hands the new file each line's own bytes, never the whole record as one text.
 At the next recorder start it marks unfinished starts interrupted, recording when it observed the interruption, never inventing an end, duration, processor time or names.
 An interrupted line remains interrupted on later starts.
 A completed line holds when the stall began, the time between the heartbeat before it and the one that ended it as the main thread stamped them (`wallMs`), the main thread's own processor time in it (`cpuMs`) and one captured JavaScript location, innermost first, each frame with its function name, file name, line and column.
@@ -128,7 +129,9 @@ The main thread keeps each run's own time until its next heartbeat and sends the
 Its sum against the stall's `wallMs` is the share of the stall the steps account for; the rest ran in no step (INF-7202 found two thirds of the stall time there, and stalls that looked like several short pieces run back to back).
 
 The pass record is `minute-passes.jsonl` in the app's data folder (`AppPaths.passRecordPath`), written only by the watchdog, off its watching timer so a large file never looks like the computer slept.
-It keeps the newest day of passes (`PASS_RECORD_MAX_LINES`) and drops older ones.
+It keeps at least the newest day of passes (`PASS_RECORD_MAX_LINES`): the watchdog appends each pass and, once the file is a tenth over, copies the newest day into a new file and puts it in the old one's place.
+It holds none of the record in memory and copies in pieces, because a day of passes measured 38 MB on one alpha user's computer and joining it into one text every minute ended the whole app while memory was short (INF-17458, `src/core/freeze/recordFile.ts`).
+A crash in a trim leaves the record as it was; a crash in an append can leave part of that one line at the end with no newline after it, which the next run's first pass removes, so a reader takes only lines a newline ends.
 Each line is one pass: when it began, the build identity, and every step run from its start to the next pass's start, board pushes and refreshes the crew set off included, each with when it started after the pass began (`startMs`), its synchronous time (`syncMs`), the main thread's own processor time in that (`cpuMs`), any `triggers` that set it off, and, for a step that returned a promise, when it settled after the step started (`workMs`), or `unsettled` when it had not by the next pass.
 A pass's line is written when the next pass starts, so a run's last pass is never written.
 A step that runs many times a minute is tallied: its runs within the pass are added up per name in the line's `tallied`, each with its runs, synchronous time, processor time and longest run (`maxSyncMs`), instead of listed one by one, and its promise is not followed.
