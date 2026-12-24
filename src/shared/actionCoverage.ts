@@ -522,6 +522,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "This computer's window answering what its first mate asked of it; nothing is set",
   ],
+  "inf:own-window:secret-copy": [
+    "credential",
+    "This computer's own window takes the value of a Copy value the person confirmed, once, to write it; no agent or renderer receives the value",
+  ],
   "inf:window:front": [
     "window",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown

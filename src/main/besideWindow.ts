@@ -5,6 +5,7 @@ import type { JoinedHome } from "@core/devices/joinedHome";
 import { STOPPED_RUN_WAIT_MS } from "@core/helper/lock";
 import type { KickOutcome } from "@core/helper/runAgent";
 import type { HostNotifications, HostPanelCapture, HostPresence } from "@core/host";
+import type { SecretClipboard } from "@core/secrets/clipboard";
 import { AskedInstall } from "@core/update/homeUpdate";
 import type { UpdateChecker } from "@core/update/updateChecker";
 import type { CommandNotice } from "@shared/commandNotice";
@@ -28,6 +29,7 @@ import {
   ownWindowAskedSchema,
 } from "@shared/ownWindow";
 import { type ShellPreferences, shellPreferencesSchema } from "@shared/preferences";
+import { SECRET_COPY_WORDS } from "@shared/secrets";
 import type { UpdateStatus } from "@shared/update";
 import type { WindowKeyReminders } from "@shared/windowAnswer";
 import {
@@ -45,6 +47,7 @@ import type { RunStatus } from "./runStatus";
 import { startReading } from "./startReading";
 import { LocalWindow, type LocalWindowOptions } from "./view/localWindow";
 import { answerOwnApp, OWN_APP } from "./view/ownApp";
+import { PairedClipboard } from "./view/pairedClipboard";
 import { ViewLook } from "./view/viewLook";
 import { ViewNotices } from "./view/viewNotices";
 import type { PreferenceSource } from "./windowSize";
@@ -119,6 +122,12 @@ export type BesideOptions = {
   ) => Promise<{ archive: string; key: string } | "cancelled" | "no-window">;
   /** A picture of one panel as this program's window draws it (`HostPanelCapture`). */
   capturePanel?: HostPanelCapture["capturePanel"];
+  /**
+   * This program's own Copy value writer (`HostCapabilities.secrets.clipboard`),
+   * which writes on the person's own display for a first mate that cannot
+   * (`window-secret-copy.md`); absent, such a copy writes nothing.
+   */
+  secretClipboard?: SecretClipboard;
   /**
    * Whether this window installs an update itself, for a first mate that
    * cannot replace the copy with no window (docs/alpha.md, "Saving work
@@ -278,6 +287,13 @@ export class BesideWindow {
    * of the new home, which the command left for it.
    */
   private moved = false;
+  /**
+   * The Copy value this window wrote for its first mate, which it clears
+   * after `SECRET_COPY_SECONDS`, on the first mate's ask and as the window
+   * closes, even when the first mate can no longer ask (docs/secrets.md,
+   * "Copying a value").
+   */
+  private readonly secretCopy: PairedClipboard | undefined;
 
   /** Whether this window starts the command itself, so leaving it lets nothing start it again. */
   get startsCommand(): boolean {
@@ -314,6 +330,10 @@ export class BesideWindow {
     const { beside } = options;
     this.asked = new AskedInstall(options.updates);
     this.startedAt = beside.startedAt ?? null;
+    // The first mate's own view says what is copied; the window's clear has nothing to tell.
+    this.secretCopy = beside.secretClipboard
+      ? new PairedClipboard(beside.secretClipboard, () => {})
+      : undefined;
     this.joined = joinedRun(beside.status());
     this.look = new ViewLook(beside.look, (value) =>
       options.broadcast("inf:shell:preferences", value),
@@ -806,6 +826,7 @@ export class BesideWindow {
     this.stopReading();
     this.stopOwnerLater();
     this.notices.stop();
+    this.secretCopy?.close();
     this.window.close();
   }
 
@@ -887,14 +908,40 @@ export class BesideWindow {
           kind: "secrets-recovery",
           paths: choose ? await choose(ask.step) : "no-window",
         };
-      } else
-        answer = { kind: "choose-files", paths: await chooseFiles({ multiple: ask.multiple }) };
+      } else if (ask.kind === "secret-copy")
+        answer = { kind: "secret-copy", written: await this.writeSecretCopy(ask) };
+      else answer = { kind: "choose-files", paths: await chooseFiles({ multiple: ask.multiple }) };
     } catch (error) {
       answer = { kind: "failed", message: (error as Error).message };
     }
     await this.window.dispatch("inf:own-window:answer", [id, answer]).catch(() => {
       // The first mate left: its ask ended with the connection.
     });
+  }
+
+  /**
+   * Copy value's write or clear for the first mate, with this program's own
+   * writer (`window-secret-copy.md`): the value is taken once by the ask's
+   * token, written, and zero-filled. A write that may have changed the
+   * clipboard throws, so the first mate ends the copy `unknown`.
+   */
+  private async writeSecretCopy(
+    ask: Extract<OwnWindowAsk, { kind: "secret-copy" }>,
+  ): Promise<boolean> {
+    if (ask.step === "clear") {
+      await this.secretCopy?.clear();
+      return false;
+    }
+    if (!this.secretCopy || !ask.token) return false;
+    const { value } = await this.window.dispatch("inf:own-window:secret-copy", [ask.token]);
+    const bytes = Buffer.from(value, "base64");
+    try {
+      const failed = await this.secretCopy.write("beside", bytes);
+      if (failed === SECRET_COPY_WORDS.unknown) throw new Error(failed);
+      return failed === null;
+    } finally {
+      bytes.fill(0);
+    }
   }
 
   /**
