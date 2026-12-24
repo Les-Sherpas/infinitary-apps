@@ -7575,6 +7575,7 @@
 "settingsSecretsDeleteHistory" = "기록 삭제";
 "settingsSecretsDeviceCode" = "코드 %1$@";
 "settingsSecretsEndAllowance" = "접근 끝내기";
+"settingsSecretsEndNotSaved" = "액세스가 종료되었지만 이를 저장하지 못했어요. Infinitary를 다시 시작하면 되살아날 수 있어요. 그러면 다시 종료하세요.";
 "settingsSecretsExportFailed" = "기록을 내보낼 수 없었어요.";
 "settingsSecretsExportHistory" = "기록 내보내기";
 "settingsSecretsFailedMissingBeside" = "옆에 필요한 파일이 사본에 없었음";

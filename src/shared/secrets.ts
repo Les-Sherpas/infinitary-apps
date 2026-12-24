@@ -307,7 +307,7 @@ export const secretsViewSchema = z.strictObject({
   recoveryAvailable: z.boolean(),
   reads: z.array(secretReadPermissionSchema),
   /**
-   * The task allowances this computer holds in memory (docs/secrets.md,
+   * The task allowances this computer holds (docs/secrets.md,
    * "Allow for this task"); absent from an older home.
    */
   allowances: z.array(secretTaskAllowanceSchema).optional(),

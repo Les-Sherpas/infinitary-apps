@@ -99,7 +99,7 @@ Wähl dann:
 
 - **Nur dieses Mal** gibt das Geheimnis nur diesem Lauf.
 - **Für diese Aufgabe erlauben** gibt es diesem Lauf und lässt jedes Programm in dieser Aufgabe dieselben Geheimnisse erneut nutzen, bis die Aufgabe endet, mit beliebigen Argumenten oder Skripten.
-  Das gilt, bis die Aufgabe geschlossen wird, Infinitary neu startet, du das Geheimnis ersetzt oder in Einstellungen → Geheimnisse in der Zeile des Geheimnisses auf **Zugriff beenden** drückst.
+  Das gilt auch über Neustarts von Infinitary hinweg, bis die Aufgabe geschlossen wird, du das Geheimnis ersetzt oder in Einstellungen → Geheimnisse in der Zeile des Geheimnisses auf **Zugriff beenden** drückst.
   Es wird nur für die Aufgabe eines Crewmitglieds angeboten und nie für ein Geheimnis, das jedes Mal fragen soll.
   Du kannst es auch auf einem Telefon, Mac oder Windows-PC wählen, der Geheimnisse freigibt, sodass eine Reihe von Läufen einer Aufgabe dich nur einmal fragt.
   Läuft das Programm auf einem anderen Computer, der Arbeit ausführt, gilt es nur für die Läufe dieser Aufgabe auf diesem Computer, und die Zeile neben der Schaltfläche nennt den Computer.

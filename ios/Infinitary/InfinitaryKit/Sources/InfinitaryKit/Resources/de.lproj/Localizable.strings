@@ -7573,6 +7573,7 @@
 "settingsSecretsDeleteHistory" = "Verlauf löschen";
 "settingsSecretsDeviceCode" = "Code %1$@";
 "settingsSecretsEndAllowance" = "Zugriff beenden";
+"settingsSecretsEndNotSaved" = "Der Zugriff ist beendet, aber das konnte nicht gespeichert werden. Er kann zurückkehren, wenn Infinitary neu startet. Beende ihn dann noch einmal.";
 "settingsSecretsExportFailed" = "Der Verlauf konnte nicht exportiert werden.";
 "settingsSecretsExportHistory" = "Verlauf exportieren";
 "settingsSecretsFailedMissingBeside" = "Eine Datei, die es daneben braucht, fehlte in seiner Kopie";

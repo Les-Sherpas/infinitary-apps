@@ -2352,6 +2352,7 @@
   "settingsSecretsDeleteHistory": "删除历史记录",
   "settingsSecretsDeviceCode": "代码 {code}",
   "settingsSecretsEndAllowance": "结束访问",
+  "settingsSecretsEndNotSaved": "访问已结束，但未能保存这一更改。Infinitary 重启后，访问可能会恢复。如果恢复，请再次结束。",
   "settingsSecretsExportFailed": "无法导出历史记录。",
   "settingsSecretsExportHistory": "导出历史记录",
   "settingsSecretsFailedMissingBeside": "副本中缺少它旁边需要的文件",

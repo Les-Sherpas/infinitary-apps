@@ -9262,6 +9262,7 @@
     <string name="settingsSecretsDeleteHistory">Smazat historii</string>
     <string name="settingsSecretsDeviceCode">Kód %1$s</string>
     <string name="settingsSecretsEndAllowance">Ukončit přístup</string>
+    <string name="settingsSecretsEndNotSaved">Přístup je ukončen, ale nepodařilo se to uložit. Po restartování aplikace Infinitary se může vrátit. Pokud se vrátí, ukončete ho znovu.</string>
     <string name="settingsSecretsExportFailed">Historii se nepodařilo exportovat.</string>
     <string name="settingsSecretsExportHistory">Exportovat historii</string>
     <string name="settingsSecretsFailedMissingBeside">Kopii chyběl soubor, který program potřebuje vedle sebe</string>

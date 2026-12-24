@@ -2406,6 +2406,7 @@
   "settingsSecretsDeleteHistory": "Delete history",
   "settingsSecretsDeviceCode": "Code {code}",
   "settingsSecretsEndAllowance": "End access",
+  "settingsSecretsEndNotSaved": "Access ended, but that could not be saved. It may come back when Infinitary restarts. If it does, end it again.",
   "settingsSecretsExportFailed": "History could not be exported.",
   "settingsSecretsExportHistory": "Export history",
   "settingsSecretsFailedMissingBeside": "A file it needs beside it was missing from its copy",

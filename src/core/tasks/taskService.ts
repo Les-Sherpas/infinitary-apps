@@ -769,6 +769,14 @@ export class TaskService {
     return this.writer.events.listOfKinds(id, kinds);
   }
 
+  /** Whether the task closed at or after `since`, read from its history: opening it again clears `closedAt`. */
+  closedSince(id: string, since: number): boolean {
+    return this.timeline(id).some(
+      ({ at, data }) =>
+        at >= since && (data?.status === "done" || data?.status === "dropped") && !!data.reason,
+    );
+  }
+
   /** The task's events of `kind` dated inside [since, until], decoding no other. */
   eventsOfKindBetween(
     id: string,

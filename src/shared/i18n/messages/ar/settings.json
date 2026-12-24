@@ -2622,6 +2622,7 @@
   "settingsSecretsDeleteHistory": "حذف السجل",
   "settingsSecretsDeviceCode": "الرمز {code}",
   "settingsSecretsEndAllowance": "إنهاء الوصول",
+  "settingsSecretsEndNotSaved": "انتهى الوصول، لكن تعذّر حفظ ذلك. قد يعود عند إعادة تشغيل Infinitary. إن عاد، فأنهِه مرة أخرى.",
   "settingsSecretsExportFailed": "تعذّر تصدير السجل.",
   "settingsSecretsExportHistory": "تصدير السجل",
   "settingsSecretsFailedMissingBeside": "كان ملف يحتاجه بجانبه مفقودًا من نسخته",

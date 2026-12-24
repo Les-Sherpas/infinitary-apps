@@ -9262,6 +9262,7 @@
     <string name="settingsSecretsDeleteHistory">Usuń historię</string>
     <string name="settingsSecretsDeviceCode">Kod %1$s</string>
     <string name="settingsSecretsEndAllowance">Zakończ dostęp</string>
+    <string name="settingsSecretsEndNotSaved">Dostęp zakończony, ale nie udało się tego zapisać. Może wrócić po ponownym uruchomieniu Infinitary. Jeśli wróci, zakończ go jeszcze raz.</string>
     <string name="settingsSecretsExportFailed">Nie udało się wyeksportować historii.</string>
     <string name="settingsSecretsExportHistory">Eksportuj historię</string>
     <string name="settingsSecretsFailedMissingBeside">W jego kopii brakowało pliku, którego potrzebuje obok siebie</string>

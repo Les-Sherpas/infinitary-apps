@@ -2514,6 +2514,7 @@
   "settingsSecretsDeleteHistory": "Smazat historii",
   "settingsSecretsDeviceCode": "Kód {code}",
   "settingsSecretsEndAllowance": "Ukončit přístup",
+  "settingsSecretsEndNotSaved": "Přístup je ukončen, ale nepodařilo se to uložit. Po restartování aplikace Infinitary se může vrátit. Pokud se vrátí, ukončete ho znovu.",
   "settingsSecretsExportFailed": "Historii se nepodařilo exportovat.",
   "settingsSecretsExportHistory": "Exportovat historii",
   "settingsSecretsFailedMissingBeside": "Kopii chyběl soubor, který program potřebuje vedle sebe",

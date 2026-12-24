@@ -16,7 +16,22 @@ Use this contract for owned persistent credentials, explicit adapters to vendor 
 Do not copy platform root keys into the store they unlock.
 Do not use task names, project labels, working directories, process names or task-channel bearer files as authenticated secret authority.
 The captain selected program-and-exact-operation authority in INF-1093; ordinary task shells remain unrestricted and there is no cross-task isolation guarantee.
-INF-7339 added one task-sized yes, Allow for this task: exactly these secrets for one task, any arguments or script and, since INF-15946's plan, part 2, any program in that task, held only in the protected owner's memory and confirmed by the person in the first mate's computer's own window; it covers runs on that computer, or, since INF-10598's plan, on the one computer that runs work the program ran on, whose build binds the next run in place ([`../docs/secrets.md`](../docs/secrets.md), "Allow for this task").
+INF-7339 added one task-sized yes,
+Allow for this task:
+exactly these secrets for one task,
+any arguments or script and,
+since INF-15946's plan,
+part 2,
+any program in that task,
+kept sealed by the protected owner until the task closes,
+through restarts,
+and confirmed by the person in the first mate's computer's own window;
+it covers runs on that computer,
+or,
+since INF-10598's plan,
+on the one computer that runs work the program ran on,
+whose build binds the next run in place ([`../docs/secrets.md`](../docs/secrets.md),
+"Allow for this task").
 The task it names is the app's own channel's word for who asked, so any same-user program holding that task's channel can use the allowance while it lasts; that is the accepted boundary, not a task identity.
 Do not use secret permission as deployment, purchase, submission, release or merge consent.
 
@@ -94,7 +109,7 @@ Changed code, dependencies, configuration, sealed records, policy or destination
 An unknown external effect is not retried; reconciliation or provider idempotency is required.
 Cleanup failure is unknown, not a claim of secure erasure.
 Removing a local record, ending future access and revoking a provider credential are distinct outcomes.
-Pending and transient permissions must not survive restart, while explicitly saved rules may authorize new operations, never replay an interrupted effect.
+Pending and transient permissions must not survive restart, while explicitly saved rules and a task's Allow for this task may authorize new operations, never replay an interrupted effect.
 Settings and secure entry use the host capability the app supplies on macOS, Linux and Windows; each consumer migration remains separate work.
 Encrypted recovery needs a separately held recovery key; platform/non-exportable keys use their owner's recovery or enrollment.
 The private archive, native file choices, history-preserving restore coordinator and Settings recovery controls share the protected owner ([`../docs/secrets.md`](../docs/secrets.md), "Recovery boundary").

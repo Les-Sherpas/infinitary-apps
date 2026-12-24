@@ -239,7 +239,7 @@ export function interactiveUnlock(
 ): () => Promise<boolean> {
   const answers = async (custody: SecretCustody) => {
     let answered = true;
-    for (const slot of ["root", "authority-head"] as const) {
+    for (const slot of ["root", "authority-head", "task-uses-head"] as const) {
       const read = await custody.read(slot);
       if (read.kind === "value") read.bytes.fill(0);
       else if (read.kind !== "absent") answered = false;

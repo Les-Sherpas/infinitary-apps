@@ -7076,6 +7076,7 @@
   {"said":{"m":"settingsSecretsDeleteHistory"},"words":"Delete history"},
   {"said":{"m":"settingsSecretsDeviceCode","a":{"code":"‹code›"}},"words":"Code ‹code›"},
   {"said":{"m":"settingsSecretsEndAllowance"},"words":"End access"},
+  {"said":{"m":"settingsSecretsEndNotSaved"},"words":"Access ended, but that could not be saved. It may come back when Infinitary restarts. If it does, end it again."},
   {"said":{"m":"settingsSecretsExportFailed"},"words":"History could not be exported."},
   {"said":{"m":"settingsSecretsExportHistory"},"words":"Export history"},
   {"said":{"m":"settingsSecretsFailedMissingBeside"},"words":"A file it needs beside it was missing from its copy"},

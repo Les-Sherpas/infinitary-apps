@@ -7859,6 +7859,7 @@ object PhoneMessages {
     fun `settingsSecretsDeleteHistory`(): String = PhoneWords.format("settingsSecretsDeleteHistory", listOf())
     fun `settingsSecretsDeviceCode`(`code`: String): String = PhoneWords.format("settingsSecretsDeviceCode", listOf(`code`))
     fun `settingsSecretsEndAllowance`(): String = PhoneWords.format("settingsSecretsEndAllowance", listOf())
+    fun `settingsSecretsEndNotSaved`(): String = PhoneWords.format("settingsSecretsEndNotSaved", listOf())
     fun `settingsSecretsExportFailed`(): String = PhoneWords.format("settingsSecretsExportFailed", listOf())
     fun `settingsSecretsExportHistory`(): String = PhoneWords.format("settingsSecretsExportHistory", listOf())
     fun `settingsSecretsFailedMissingBeside`(): String = PhoneWords.format("settingsSecretsFailedMissingBeside", listOf())

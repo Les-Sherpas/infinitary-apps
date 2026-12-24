@@ -7573,6 +7573,7 @@
 "settingsSecretsDeleteHistory" = "刪除歷史紀錄";
 "settingsSecretsDeviceCode" = "代碼 %1$@";
 "settingsSecretsEndAllowance" = "結束存取";
+"settingsSecretsEndNotSaved" = "存取已結束，但無法儲存這項變更。Infinitary 重新啟動後，存取可能會恢復。如果恢復，請再次結束。";
 "settingsSecretsExportFailed" = "無法匯出歷史紀錄。";
 "settingsSecretsExportHistory" = "匯出歷史紀錄";
 "settingsSecretsFailedMissingBeside" = "副本中缺少它旁邊需要的檔案";

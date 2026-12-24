@@ -81,18 +81,24 @@ The older `inf:secrets:rehearse` request evaluates the same way for Settings, wh
 
 ## Native custody
 
-Custody holds only what the owner cannot protect on its own: a 32-byte random root key, the head of the protected rules record, and the selected directory of a recovered home.
+Custody holds only what the owner cannot protect on its own:
+a 32-byte random root key,
+the head of the protected rules record,
+the digest of the saved task allowances,
+and the selected directory of a recovered home.
 Values never live in custody.
-An existing home keeps its two slots separate.
+An existing home keeps its root and authority head in two separate slots.
 A recovered home carries its root, authority head and directory identifier together inside the native root item, so their activation is one native write rather than a file-controlled pointer or a multi-item transaction.
+The task allowances' digest is its own item, `task-uses-head`, in either home, made by the first Allow for this task ("Allow for this task").
+It names one home's sealed file, so after a recovery or Start over it matches nothing in the new home.
 Each app flavor uses its own custody name, so the local dev bundle and an isolated run from source never read the release root.
 `pnpm dev` on the person's own data folder is the release flavor for its folders and reads the release root, as the installed app does (`docs/saved-data-compatibility.md`, "A run from source").
 On a Mac every Electron signed with the local development identity shares one designated requirement, so an Always Allow the person gives `pnpm dev` on the release root lets every such build on that Mac read it.
 Every adapter reports what the platform answered (`value`, `absent`, `locked` or `unavailable`) and never falls back to a file, an environment variable or another store.
 A Linux computer whose TPM can seal keeps its custody in files sealed under that TPM instead: a store chosen for that computer, never a fallback, and a sealed file the TPM cannot open reads unavailable, never absent.
 Each adapter can also remove a slot's item for Reset Infinitary (`docs/reset.md`) or, on Linux, retire the old head after a move, answering `removed`, `absent`, `locked` or `unavailable`.
-The standby lock's custody, under its own name, uses a third slot, `post-quantum`, for its ML-KEM half (`docs/devices.md`, "The post-quantum half").
-It also keeps a fourth, `forge-sign-ins`, the key a computer that runs work seals its own code-host sign-ins with (`docs/helper.md`, "Its own sign-ins").
+The standby lock's custody, under its own name, uses a slot of its own, `post-quantum`, for its ML-KEM half (`docs/devices.md`, "The post-quantum half").
+It also keeps `forge-sign-ins`, the key a computer that runs work seals its own code-host sign-ins with (`docs/helper.md`, "Its own sign-ins").
 
 On macOS, [`../src/main/host/darwinSecretCustody.ts`](../src/main/host/darwinSecretCustody.ts) keeps each slot as a generic password item in one keychain file it opens by its path, through Security.framework in the app's own process.
 The app aims it at the account's own login keychain, and a check at a scratch keychain file it made.
@@ -123,7 +129,12 @@ Linux custody therefore protects the sealed files and mediates requests through 
 A stronger boundary needs a separately proven custody design; a sandboxed app's per-application Secret portal alone does not isolate Infinitary's unrestricted crew shells.
 The app composes Linux custody with this boundary ("In the app").
 
-On Windows, [`../src/main/host/windowsSecretCustody.ts`](../src/main/host/windowsSecretCustody.ts) keeps each slot as a generic credential in Windows Credential Manager, named for the flavor's custody name and the slot (`Infinitary Secrets/root`, `Infinitary Secrets/authority-head`), through advapi32 in the app's own process.
+On Windows,
+[`../src/main/host/windowsSecretCustody.ts`](../src/main/host/windowsSecretCustody.ts) keeps each slot as a generic credential in Windows Credential Manager,
+named for the flavor's custody name and the slot (`Infinitary Secrets/root`,
+`Infinitary Secrets/authority-head`,
+`Infinitary Secrets/task-uses-head`),
+through advapi32 in the app's own process.
 Each is kept for this person on this PC alone (`CRED_PERSIST_LOCAL_MACHINE`), so a roaming profile never carries the root to another PC.
 Credential Manager opens with the person's Windows session and has no lock of its own: it never asks the person anything, and there is no Unlock gesture.
 A credential that is not there reads `absent`; any other refusal, such as a run outside a signed-in session where Windows keeps no credentials, reads `unavailable`, never `lost`.
@@ -156,7 +167,11 @@ When a probe still works, the restart card and Settings → Secrets offer **Reco
 Only an explicit recovery request locks the copy's collection if needed, checks it is locked, calls GNOME's password method and verifies that the same root item opened.
 GNOME accepts an unchecked password on an already open collection, so an ordinary Unlock or an open store never confirms recovery.
 A wrong password leaves the collection locked.
-`recoverSeal.ts` authenticates the home and every value with that copy, then stages a fresh generation through the restore writer, retaining history but resetting saved Allows, Always allowed and approving devices.
+`recoverSeal.ts` authenticates the home and every value with that copy,
+then stages a fresh generation through the restore writer,
+retaining history but resetting saved Allows,
+task allowances,
+Always allowed and approving devices.
 The writer checks the confirmed copy and the failed credential again before replacing the root and verifying the new seal.
 A locked GNOME copy can still take a password.
 A missing or unreadable copy, KWallet and KeePassXC instead need a backup or Start over with the computer's own confirmation.
@@ -223,7 +238,11 @@ On macOS the app composes the Keychain custody on the account's own login keycha
 First a silent Keychain process reads that file's lock, and when it is locked, or its lock cannot be read, a fresh one unlocks that same file by its path with macOS's own dialog: the app's own process touched the store silently first, so it can never show that dialog itself ([architecture](architecture.md), "The latch").
 Unlock never searches for the store holding an item, so it opens the file custody uses even when another keychain holds an item of the same name.
 Then one read of each slot in the app's own process, with the Keychain's dialog allowed, lets the person trust the app with an item again, a dialog the latch does not cover.
-Only the dialog's Always Allow trusts the app from then on: its default Allow hands the value once and changes nothing, so Unlock then reads each slot silently, as Secrets opens, and answers unlocked only when both reads work.
+Only the dialog's Always Allow trusts the app from then on:
+its default Allow hands the value once and changes nothing,
+so Unlock then reads each slot silently,
+as Secrets opens,
+and answers unlocked only when every read works.
 An Unlock that answers locked keeps Unlock on the ask card ("Asking to keep a secret") and in Settings, with a line saying to unlock again and choose Always Allow on each Keychain dialog.
 That read waits until the person answers, on one of Koffi's native worker threads, so the app's main thread keeps running while the dialog is up; silent custody calls take a few milliseconds and stay on the main thread.
 Whether the Keychain may show a dialog is one setting for the whole process, so every custody call in the process, of every custody name, Reset's removal of Chromium's window key included, waits for the one before it (`inKeychainTurn`): no silent call turns the dialog off under a waiting read or is allowed a dialog of its own, and each waits until the person answers.
@@ -649,10 +668,43 @@ A phone signs at most a task allowance.
 An approving Mac or Windows PC can also sign Always allow or Allow for 10 minutes.
 It covers a run on this computer, or on a computer that runs work whose build lists `secret-task-yes-elsewhere` ("On a computer that runs work"); a computer without that change keeps a card with Only this time and Always allow, since it would run the next run from private copies.
 One press asks the system once (`ProtectedSecrets.confirmTaskUse`), for a proof bound to the use's digest and the task, or a device's task decision gives a proof spent only as a task yes (`RemoteApprovals.spendTask`), and either grants the allowance once the use is approved (`TaskUses` in `src/core/secrets/taskUses.ts`).
-The allowance is held only in the protected owner's memory and binds the task, the computer the programs run on (this one, or a computer that runs work by its device id), and each secret at its exact version and record, and no program, so a yes for one computer never covers another, and a task moved to another computer asks again.
+The allowance binds the task,
+the computer the programs run on (this one,
+or a computer that runs work by its device id),
+and each secret at its exact version and record,
+and no program,
+so a yes for one computer never covers another,
+and a task moved to another computer asks again.
 A task holds one allowance on each computer: a later Allow for this task in the same task there adds its secrets to it, and a run is covered when every secret it names is in it at the record the run uses, so a run naming one of two allowed secrets runs too, and one that adds a secret the task was not allowed asks.
 Those records are the ones the use prepared and the card showed, still saved by version and revision when the confirmation returns; a secret removed and added again meanwhile, at the same version, grants nothing.
-It ends when the task closes, the app restarts, Secrets is restored or started over, or the person presses End access on a secret's row, which ends it for every secret it covers; a secret replaced or forgotten drops out of it, and the others it covers stay covered.
+It ends when the task closes,
+Secrets is restored or started over,
+or the person presses End access on a secret's row,
+which ends it for every secret it covers;
+a secret replaced or forgotten drops out of it,
+and the others it covers stay covered.
+It holds through restarts of Infinitary (INF-17050,
+the captain's choice):
+the protected owner saves every allowance in `<userData>/secrets/task-uses.json`,
+sealed with a key of its own,
+and keeps that record's digest in native custody (`SavedTaskUses` in `src/core/secrets/savedTaskUses.ts`).
+The file names tasks, computers, programs and secret references, and never a value.
+Any program of this user can write the file,
+so it counts only while its seal checks and its digest is the one custody holds:
+an edited file,
+or an older one put back after its allowance ended,
+covers nothing and asks again,
+and that start saves an empty record.
+Custody takes the new digest before the file is written, so a stop between the two costs a card and never brings an ended allowance back.
+An end covers nothing from the moment it is made, and End access, a replaced or forgotten secret and a task's close each answer once the end was saved or refused.
+Custody alone decides whether an end lasts: once it took the new digest, an end whose file the disk refused still holds after a restart.
+When custody refused it, Settings says that End access could not be saved and that the access may come back when Infinitary restarts.
+A task that closed while Infinitary was not running,
+or while Secrets were locked,
+loses its allowance as Secrets opens,
+even if it is open again by then:
+the owner reads the close from the task's saved history (`TaskService.closedSince`).
+A digest custody cannot read, as while a keyring is locked, reads as no allowance, and one that could not be saved holds until Infinitary stops.
 The use on the card runs where it is too (INF-7917's plan, the captain's choice): once the press grants the allowance, the owner binds the same run again in place and starts that, and when its facts or operation key differ from the card's it starts nothing and ends invalidated.
 On a computer that runs work, the home's values carry `inPlace` to a computer that lists `secret-first-run-in-place`, which binds the run again in place the same way; one without the change starts that first run from its private copies.
 A later run of any program with those secrets from that task needs no card and runs the script where it is, so the files beside it load (`prepareRecipient`'s `inPlace`).
@@ -1103,7 +1155,7 @@ It is local evidence, not an immutable audit log.
 
 These remain unproven in the app:
 
-- Saved decisions, phone approvals, history export and storage use, and End access against native custody, beyond the journeys' disposable custody.
+- Saved decisions, saved task allowances, phone approvals, history export and storage use, and End access against native custody, beyond the journeys' disposable custody.
 - An Allow from a real iPhone or iPad, whose Secure Enclave key and Face ID, Touch ID or passcode only a device has.
 - An Allow from a second Mac's real Touch ID and Keychain, and a program run on a real computer that runs work over its work route.
 - An Allow on a real Windows PC through Windows Hello or the Windows password, which only a person at the PC can answer.
@@ -1122,7 +1174,11 @@ History stays until the captain deletes it, with export and a clear storage-use 
 History records metadata, not values or full request bodies, and is not immutable audit evidence.
 Shell support includes exact one-off commands/scripts and reusable reviewed scripts, never implicit evaluation of an arbitrary command string.
 New secret policy is Ask; Never overrides Ask, then Allow, with all required secrets evaluated conjunctively.
-Fresh human authentication, a 300-second window on each confirmation and one-use program approval remain required; a task's ask waits for the captain, and Allow for this task is the one program yes beyond one use, held in memory for one task ("Allow for this task").
+Fresh human authentication,
+a 300-second window on each confirmation and one-use program approval remain required;
+a task's ask waits for the captain,
+and Allow for this task is the one program yes beyond one use,
+kept for one task until it closes ("Allow for this task").
 The optional 600-second/20-use permission applies only to supported brokered reads through the protected owner, not unrestricted commands or renewal.
 Settings → Secrets exposes searchable metadata with each secret's last use, saved decisions, phone approvals, history and recovery, trusted Add/Replace, End access and export/storage display through the host seam, which the app fills on macOS, Linux and Windows.
 Without that capability, Settings offers a Secrets tab only where the first mate's computer keeps task browsers, holding Signed-in sites alone under one line naming that computer and saying it keeps no protected secrets, and command search offers Open Secrets only then (`secretsTabOf`, `readSecretsOffer`; INF-15602's plan, the captain's pick "A Secrets tab holding only Signed-in sites"); Move from another tool and every other act on secrets stay off: nothing a person can open and not use.

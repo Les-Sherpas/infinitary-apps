@@ -8700,6 +8700,7 @@
     <string name="settingsSecretsDeleteHistory">Verlauf löschen</string>
     <string name="settingsSecretsDeviceCode">Code %1$s</string>
     <string name="settingsSecretsEndAllowance">Zugriff beenden</string>
+    <string name="settingsSecretsEndNotSaved">Der Zugriff ist beendet, aber das konnte nicht gespeichert werden. Er kann zurückkehren, wenn Infinitary neu startet. Beende ihn dann noch einmal.</string>
     <string name="settingsSecretsExportFailed">Der Verlauf konnte nicht exportiert werden.</string>
     <string name="settingsSecretsExportHistory">Verlauf exportieren</string>
     <string name="settingsSecretsFailedMissingBeside">Eine Datei, die es daneben braucht, fehlte in seiner Kopie</string>

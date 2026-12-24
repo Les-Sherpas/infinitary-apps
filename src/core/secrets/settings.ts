@@ -156,6 +156,8 @@ export type SecretsSettingsOptions = {
   asked?: (task: string | null, ended: SecretAskEnded) => void;
   /** Whether an asking task is still open: a closed task's ask keeps nothing. */
   taskOpen?: (task: string) => boolean;
+  /** Whether the task closed at or after `since`, even if it is open again (`TaskService.closedSince`). */
+  taskClosedSince?: (task: string, since: number) => boolean;
   keyBrings?: (nonce: ChallengeNonce) => SecretApprovals["brings"];
   /**
    * A change a window on another computer made, which the feed names with
@@ -414,6 +416,10 @@ export class SecretsSettings {
       const open = (task: string) => this.options.taskOpen?.(task) !== false;
       for (const { task, receipt } of cutOffTasks(opened.protected.cutOff(), open))
         this.options.settled?.(task, receipt, true);
+      if (opened.protected.availability === "available")
+        await opened.protected.endClosedTaskAllowances(
+          (task, since) => !open(task) || this.options.taskClosedSince?.(task, since) === true,
+        );
       await this.appServices.sweepUnnamed(opened);
       return this.owner;
     } finally {
@@ -901,7 +907,9 @@ export class SecretsSettings {
       }
       case "end-allowance": {
         const kept = owner.protected.taskAllowances().find((one) => one.id === action.id);
-        if (owner.protected.endTaskAllowance({ id: action.id }) && kept)
+        const { ended, saved } = await owner.protected.endTaskAllowance({ id: action.id });
+        if (!saved) this.message = m.settingsSecretsEndNotSaved();
+        if (ended && kept)
           await this.changedHere("ended", () =>
             this.namesOf(
               owner,
@@ -1151,7 +1159,8 @@ export class SecretsSettings {
   async taskClosed(task: string): Promise<void> {
     const owner = this.owner;
     if (!owner) return;
-    let ended = owner.protected.endTaskAllowance({ task });
+    // A close the save missed ends the allowance at the next start (`ready`).
+    let { ended } = await owner.protected.endTaskAllowance({ task });
     for (const receipt of owner.requests.receipts()) {
       if (receipt.state !== "waiting" || !this.requesters.names(receipt.request, task)) continue;
       const open = this.requesters

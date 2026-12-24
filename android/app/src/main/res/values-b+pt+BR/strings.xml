@@ -8981,6 +8981,7 @@
     <string name="settingsSecretsDeleteHistory">Excluir histórico</string>
     <string name="settingsSecretsDeviceCode">Código %1$s</string>
     <string name="settingsSecretsEndAllowance">Encerrar acesso</string>
+    <string name="settingsSecretsEndNotSaved">O acesso foi encerrado, mas não foi possível salvar isso. Ele pode voltar quando o Infinitary reiniciar. Se voltar, encerre de novo.</string>
     <string name="settingsSecretsExportFailed">Não foi possível exportar o histórico.</string>
     <string name="settingsSecretsExportHistory">Exportar histórico</string>
     <string name="settingsSecretsFailedMissingBeside">Faltava na cópia um arquivo de que ele precisa ao lado</string>

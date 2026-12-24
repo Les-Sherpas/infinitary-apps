@@ -8419,6 +8419,7 @@
     <string name="settingsSecretsDeleteHistory">履歴を削除</string>
     <string name="settingsSecretsDeviceCode">コード %1$s</string>
     <string name="settingsSecretsEndAllowance">アクセスを終了</string>
+    <string name="settingsSecretsEndNotSaved">アクセスは終了しましたが、それを保存できませんでした。Infinitary を再起動すると元に戻ることがあります。その場合は、もう一度終了してください。</string>
     <string name="settingsSecretsExportFailed">履歴を書き出せませんでした。</string>
     <string name="settingsSecretsExportHistory">履歴を書き出す</string>
     <string name="settingsSecretsFailedMissingBeside">隣に必要なファイルがコピーにありませんでした</string>

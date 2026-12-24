@@ -99,7 +99,7 @@ Then choose:
 
 - **Only this time** gives the secret to this run only.
 - **Allow for this task** gives it to this run, and lets any program in that task use the same secrets again until the task closes, with any arguments or script.
-  It lasts until the task closes, Infinitary restarts, you replace the secret, or you press **End access** on the secret's row in Settings → Secrets.
+  It lasts through restarts of Infinitary, until the task closes, you replace the secret, or you press **End access** on the secret's row in Settings → Secrets.
   It is offered only for a crewmate's task, and never for a secret set to ask every time.
   You can also choose it on a phone, Mac or Windows PC that approves secret uses, so a task's series of runs asks you once.
   When the program runs on another computer that runs work, it covers that task's runs on that computer only, and the line beside the button names the computer.

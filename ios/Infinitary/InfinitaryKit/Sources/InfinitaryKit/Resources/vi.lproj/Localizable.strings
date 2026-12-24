@@ -7573,6 +7573,7 @@
 "settingsSecretsDeleteHistory" = "Xóa lịch sử";
 "settingsSecretsDeviceCode" = "Mã %1$@";
 "settingsSecretsEndAllowance" = "Kết thúc quyền truy cập";
+"settingsSecretsEndNotSaved" = "Quyền truy cập đã kết thúc, nhưng không lưu được thay đổi này. Quyền có thể trở lại khi Infinitary khởi động lại. Nếu vậy, hãy kết thúc lần nữa.";
 "settingsSecretsExportFailed" = "Không thể xuất lịch sử.";
 "settingsSecretsExportHistory" = "Xuất lịch sử";
 "settingsSecretsFailedMissingBeside" = "Bản sao thiếu một tệp cần có bên cạnh";

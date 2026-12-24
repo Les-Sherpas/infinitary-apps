@@ -14,8 +14,15 @@ import { hostPlatform } from "../platform";
  * `forge-sign-ins` is the standby lock's store's too: the key a computer that
  * runs work seals its own sign-ins where projects live with
  * (`src/core/forge/signInValues.ts`, docs/helper.md, "Its own sign-ins").
+ * `task-uses-head` does for the saved task allowances what `authority-head`
+ * does for the rules (`savedTaskUses.ts`); it is absent until the first one.
  */
-export type CustodySlot = "root" | "authority-head" | "post-quantum" | "forge-sign-ins";
+export type CustodySlot =
+  | "root"
+  | "authority-head"
+  | "task-uses-head"
+  | "post-quantum"
+  | "forge-sign-ins";
 
 export type CustodyRead =
   | { kind: "value"; bytes: Buffer }
@@ -112,14 +119,14 @@ export interface SecretCustody {
 export type CustodyRefusal = "locked" | "unavailable" | "uninitialized" | "lost";
 
 /** What each derived key protects. One root, separate keys, so no key does two jobs. */
-type Purpose = "values" | "entries" | "authority" | "journal";
+type Purpose = "values" | "entries" | "authority" | "journal" | "task-uses";
 
 const ROOT_BYTES = 32;
 
 /**
  * The root key, read from custody once per open and never written anywhere
  * else. Subkeys are derived (HKDF-SHA256) so a value seal, an entry check, the
- * authority record and the journal never share a key.
+ * authority record, the journal and the saved task allowances never share a key.
  */
 export class RootKeys {
   private readonly keys: Map<Purpose, Buffer>;
@@ -127,7 +134,7 @@ export class RootKeys {
   readonly fingerprint: string;
 
   private constructor(root: Buffer) {
-    const purposes: Purpose[] = ["values", "entries", "authority", "journal"];
+    const purposes: Purpose[] = ["values", "entries", "authority", "journal", "task-uses"];
     this.keys = new Map(
       purposes.map((purpose) => [
         purpose,
