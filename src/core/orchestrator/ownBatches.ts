@@ -581,7 +581,7 @@ export function createOwnBatches(owners: {
       ),
     note: owners.note,
     ...(owners.checksRead ? { checksRead: owners.checksRead } : {}),
-    taskNote: (taskId, text) => tasks.note(taskId, text, { news: true }),
+    taskNote: (taskId, line) => tasks.note(taskId, line, { news: true }),
     ...owners.git,
   });
   owners.ticker.register("batches", TICK_PERIOD_MS, () => batches.sweep());

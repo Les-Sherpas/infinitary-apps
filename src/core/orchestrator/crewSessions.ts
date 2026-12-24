@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { basename, isAbsolute, join } from "node:path";
 import { isCustomApiProvider } from "@shared/customApi";
 import { COMPUTER, HOME } from "@shared/deviceNames";
+import { said, saidPart } from "@shared/i18n/said";
 import { NO_POLICY } from "@shared/managedPolicy";
 import { offeringKey, parseOfferingKey } from "@shared/modelSlots";
 import type { InterruptEventData } from "@shared/provenance";
@@ -399,8 +400,8 @@ export class CrewSessions {
       this.core.options.tasks.note(
         task.id,
         movedTo
-          ? `it moved to a new conversation on ${movedTo}, which cannot reopen its earlier one; the earlier one is kept`
-          : "its earlier conversation could not be reopened, so it starts a fresh one",
+          ? said("recordNoteCrewMovedConversation", { computer: movedTo })
+          : said("recordNoteCrewEarlierConversationUnopenable"),
         { news: true },
       );
     }
@@ -1427,7 +1428,9 @@ export class CrewSessions {
       this.core.watch.recordUndeliveredGuidance(
         task.id,
         task.title,
-        `the task ${status} first`,
+        status === "cancelled"
+          ? saidPart("recordNoteCrewWhyTaskCancelled")
+          : saidPart("recordNoteCrewWhyTaskFailed"),
         undeliveredRows,
       );
     }

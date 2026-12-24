@@ -1,4 +1,4 @@
-import { englishOf, said } from "@shared/i18n/said";
+import { englishOf, said, saidPartSchema } from "@shared/i18n/said";
 import type { Batches } from "../batches/batches";
 import { loopNotePlain } from "../batches/line";
 import { behindNotePlain } from "../batches/lineBehind";
@@ -24,9 +24,18 @@ export function batchPlaceAttempt(
       ? said("mergedWithBatchOn", { change: label, place: forge.place })
       : said("mergedWithBatchWhereItLives", { change: label });
     const line = englishOf(lineSaid);
+    const url = place.receipt.url;
+    // The close's line as a fact: the batch's merge line and its address.
+    const linePart = saidPartSchema.safeParse(lineSaid);
+    const textSaid = !linePart.success
+      ? undefined
+      : url
+        ? said("recordClosedMergeLineAt", { line: linePart.data, url })
+        : said("recordClosedMergeLine", { line: linePart.data });
     return {
       ok: true,
-      text: `${line}.${place.receipt.url ? ` ${place.receipt.url}` : ""}`,
+      text: `${line}.${url ? ` ${url}` : ""}`,
+      ...(textSaid ? { textSaid } : {}),
       line,
       lineSaid,
       receipt: {

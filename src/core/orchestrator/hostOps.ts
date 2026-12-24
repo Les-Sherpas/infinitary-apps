@@ -14,7 +14,7 @@ import {
   FSEVENTSD_RESTART_OP,
 } from "@shared/hostOps";
 import * as m from "@shared/i18n/messages.generated";
-import { said, saidLine } from "@shared/i18n/said";
+import { type SaidPart, said, saidLine, saidPart } from "@shared/i18n/said";
 import { slotSchema } from "@shared/modelSlots";
 import { TASK_CARD_VIA } from "@shared/provenance";
 import {
@@ -1125,15 +1125,15 @@ export class HostOps {
     return true;
   }
 
-  private sayStartedAsIs(taskId: string, why: string): void {
-    const text = `started without applying your standing directions: ${why}`;
+  private sayStartedAsIs(taskId: string, why: string | SaidPart): void {
+    const line = saidLine(said("recordNoteCrewStartedAsIs", { why }));
     // The first start's go is this line; a later Start only says it.
     if (!this.core.options.tasks.starts.hadGo(taskId))
-      this.core.options.tasks.starts.recordGo(taskId, "as-is", { text }, true);
-    else this.core.options.tasks.note(taskId, text, { news: true });
+      this.core.options.tasks.starts.recordGo(taskId, "as-is", line, true);
+    else this.core.options.tasks.note(taskId, line.said, { news: true });
   }
 
-  private startPendingAsIs(taskId: string, why: string): void {
+  private startPendingAsIs(taskId: string, why: string | SaidPart): void {
     const pending = this.pendingStarts.get(taskId);
     if (!pending) return;
     this.pendingStarts.delete(taskId);
@@ -1194,10 +1194,10 @@ export class HostOps {
       this.startPendingAsIs(
         taskId,
         outcome === "clean"
-          ? "your first mate finished its turn without starting it"
+          ? saidPart("recordNoteCrewWhyFirstmateFinishedTurn")
           : outcome === "failed"
-            ? "your first mate's turn failed"
-            : "your first mate's turn broke",
+            ? saidPart("recordNoteCrewWhyFirstmateTurnFailed")
+            : saidPart("recordNoteCrewWhyFirstmateTurnBroke"),
       );
     }
     return handled;
@@ -1212,7 +1212,7 @@ export class HostOps {
     this.restoreSavedStarts();
     for (const [taskId, pending] of [...this.pendingStarts]) {
       if (this.core.options.inbox.get(pending.rowId)) continue;
-      this.startPendingAsIs(taskId, "your first mate's request for it was lost");
+      this.startPendingAsIs(taskId, saidPart("recordNoteCrewWhyFirstmateRequestLost"));
     }
   }
 

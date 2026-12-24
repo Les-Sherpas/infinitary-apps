@@ -6,6 +6,7 @@ import {
   type BatchRecord,
   EMPTY_BATCH_RECORD,
 } from "@shared/batches";
+import type { Said } from "@shared/i18n/said";
 import type { RepoView } from "@shared/repos";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -96,7 +97,7 @@ function practiceAt(
 ) {
   let record: BatchRecord = { ...EMPTY_BATCH_RECORD, ...start };
   const told: Told[] = [];
-  const notes: { taskId: string; text: string }[] = [];
+  const notes: { taskId: string; text: string | Said }[] = [];
   const toldOpen: string[] = [];
   const forge = { defaultBranch: async () => "main" } as unknown as Forge;
   const repo = { id: "repo-meter", path: at.home, origin: null } as unknown as RepoView;
