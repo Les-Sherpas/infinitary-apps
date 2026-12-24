@@ -179,6 +179,11 @@ GitHub sorts each new outside issue and pull request with no model, and a mainta
   `waiting-on-author.yml` runs each day on hosted Ubuntu and reads only open items labeled `waiting on author` (`scripts/waiting-on-author.mjs`).
   An item starts waiting at the later of the label's newest addition and its author's newest comment, reopening or push.
   After 14 days it gets one reminder; 14 days after that reminder it closes, issues as not planned, with a note inviting a new one that links it.
+- **The intake shadow.**
+  `intake-shadow.yml` runs outside intake's reading, drafting and checking on GitHub in shadow, posting nothing (`docs/outside-intake.md`, "On GitHub, in shadow").
+  It starts on a new issue, a new comment, every 30 minutes and by hand, never on a pull request event, and checks out only the default branch.
+  A list with no model reads metadata; a reader, a drafter and a checker run Claude Code with no shell, web or write tool, signed in by a dedicated Claude plan's token, which is a secret of the `intake-agents` environment that admits only `main`; a gate with no model stores each decision as a run artifact.
+  Every job runs on GitHub's hosted Ubuntu with a read-only token and no cache, and a run starts at most 25 batches of 20, and a day 60 (`tests/intake-shadow-workflow.test.ts`).
 - **The pull request limit.**
   The project's interaction limits allow each account without write access at most 3 open pull requests, drafts not counted; GitHub offers this setting in Settings, Moderation options, Interaction limits, and only the repository's admins can read it through the API (`GET /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap`).
 
@@ -242,7 +247,7 @@ Workflows the policy does not target stay unrestricted, and none of them starts 
 
 ## Release environments
 
-At the destination, configure branch rules allowing only `main` on `desktop-release`, `mac-installer-signing`, `ios-release`, `docs-site` and `release-announcement`, and on `windows-signing` if Windows signing is enabled.
+At the destination, configure branch rules allowing only `main` on `desktop-release`, `mac-installer-signing`, `ios-release`, `docs-site`, `release-announcement` and `intake-agents`, and on `windows-signing` if Windows signing is enabled.
 Do not add a tag rule or a bypass for ordinary branch checks.
 Place credentials in the environment of their consumers, not in repository- or organization-wide secret stores accessible from the destination:
 
@@ -252,6 +257,7 @@ Place credentials in the environment of their consumers, not in repository- or o
 | `mac-installer-signing` | Developer ID certificate and password and the App Store Connect values used by signed installer verification |
 | `ios-release` | App Store Connect values used for TestFlight readiness, upload, availability and external testing |
 | `docs-site` | Docs site publishing credentials |
+| `intake-agents` | The intake shadow's Claude plan token, `CLAUDE_CODE_OAUTH_TOKEN` (`docs/outside-intake.md`, "On GitHub, in shadow") |
 | `release-announcement` | The Discord webhook and the X OAuth client ID and secret, rotating refresh token and repository-scoped Environments write token (`docs/alpha.md`, "Announcing a stable") |
 
 The signed installer workflow (`mac-installer.yml`) declares no credentials, and `release.yml` and `verify.yml` call it with `secrets: inherit`: a called workflow reads its job environment's credentials only when its caller hands its secrets on.
