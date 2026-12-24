@@ -8,7 +8,7 @@ import type { ScheduleRecord, ScheduleSpec } from "../storage/scheduleStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { closedIn } from "../tasks/taskCloses";
 import type { TaskService } from "../tasks/taskService";
-import { isStandingNotice } from "./crewFacts";
+import { leavesTaskAsItWas } from "./crewFacts";
 import { lookOnClose, TASK_CLOSED_EVENT, TASK_EVENTS_ID } from "./taskEvents";
 
 /** Lane rows that carry on an earlier turn or conversation rather than start new work. */
@@ -191,8 +191,8 @@ export class PutOffs {
 
   /**
    * Lane rows go out to the task (`CrewTurns.deliverRows`): any but a put-off
-   * card's own choice or a thread reply under one, a standing notice, or a
-   * row carrying on an earlier turn or conversation - so a job's end, a
+   * card's own choice or a thread reply under one, a standing or priority
+   * notice, or a row carrying on an earlier turn or conversation - so a job's end, a
    * batch's or a pull request's news, another's steer - is a move of the
    * task's own, kept on each of the task's put-offs made before now,
    * since a row no steer sent leaves nothing else on the record.
@@ -203,7 +203,7 @@ export class PutOffs {
     const cards = new Set(entries.map(({ card }) => card.id));
     const moves = (row: InboxRow) =>
       !cards.has(rowCardId(row) ?? "") &&
-      !isStandingNotice(row) &&
+      !leavesTaskAsItWas(row) &&
       !CARRIES_ON_KINDS.has(row.facts?.kind ?? "");
     if (!rows.some(moves)) return;
     for (const { card, putOff } of entries)
