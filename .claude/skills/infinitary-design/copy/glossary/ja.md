@@ -168,6 +168,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | MCP service (one turned on in a Google Cloud project) | MCP サービス | 「Gmail の MCP サービス」; on and off are オン and オフ. |
 | median (Usage, Cost per task) | 中央値 | The middle task of a week's finished tasks; never "average". |
 | merge | マージ | GitHub Japanese docs; 「マージ済み」 for the merged state. |
+| Merge anyway (a merge card's button on failed checks) | そのままマージ | |
 | merge queue (the host's own) | マージキュー | |
 | Merges on its own | 自動でマージ | Merge setting. |
 | message box | メッセージ欄 | 欄 is the standard word for a field. |
@@ -228,6 +229,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | repository (one of a project's) | リポジトリ | 「リポジトリを追加」「2 個のリポジトリ」. Names one of a project's repositories, or GitHub's own; what work belongs to stays プロジェクト. |
 | reset (Infinitary on this computer) | リセット | Settings → General's row that deletes everything the app keeps on this computer; distinct from 消去, which clears tasks only. |
 | review (the reviewer's pass) | レビュー | 「慎重なレビュー」 for a careful review; the rigor level stays 慎重. |
+| Review carefully (a merge card's button) | 慎重にレビュー | |
 | reviewer (the automatic review's) | レビュー担当 | The model that checks each action under 自動レビュー, as Settings calls it. |
 | revision (of a record) | 改訂 | 「改訂 {revision}」. |
 | rigor (the level) | 慎重さ | 「慎重さ：{care}」 replaces "{care} rigor". |

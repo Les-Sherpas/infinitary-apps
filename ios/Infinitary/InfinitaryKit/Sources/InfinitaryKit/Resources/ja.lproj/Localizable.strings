@@ -2853,11 +2853,14 @@
 "menuSettings" = "設定…";
 "menuWhatsNew" = "Infinitary の新機能";
 "mergeButtonAfterFixing" = "エラーを修正してからマージ";
+"mergeButtonAnyway" = "そのままマージ";
 "mergeButtonBatch" = "次の一括プルリクエストでマージ";
 "mergeButtonBranch" = "ブランチをマージ";
 "mergeButtonFailedChecks" = "失敗したチェックのままマージ";
+"mergeButtonNotNow" = "今はしない";
 "mergeButtonOnceApproved" = "承認されたらマージ";
 "mergeButtonPullRequest" = "プルリクエストをマージ";
+"mergeButtonReviewCarefully" = "慎重にレビュー";
 "mergeButtonSendForReview" = "レビューに送る";
 "mergeButtonWhenChecksPass" = "チェックに合格したらマージ";
 "mergeContinues" = "このマージの後もタスクは続きます。";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "このカードの表示後に、別のプルリクエストがこのタスクの現在の変更になりました。カードがそれを表示すると、マージが戻ります。";
 "mergeHeldPushed" = "このカードの表示後に新しいバージョンがプッシュされました。カードが新しいバージョンを表示すると、マージが戻ります。";
 "mergeHeldUnpushed" = "このタスクのブランチに、プッシュされていない新しいコミットがあります。乗組員がそれをプッシュしてこのカードをもう一度表示すると、マージが戻ります。";
+"mergeLineCloses" = "マージするとこのタスクは終了します";
+"mergeLineContinues" = "このマージの後もタスクは続きます";
 "mergeLocalConflict" = "マージできません。%1$@ の新しい作業と競合しています（%2$@）。担当の乗組員が変更を最新の状態に更新しています。";
 "mergeReadingAllLow" = "指示は、すべてのリスクが低のときだけ変更をマージします。";
 "mergeReadingAskAnyHigh" = "指示により、高のリスクがある変更はあなたが判断します。";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "%2$@ 待ち（コードオーナー: %1$@）";
 "settleBranchOpenElsewhere" = "マージ先のブランチが別のフォルダで開かれています - 先にそのフォルダを別のブランチに切り替えてください";
 "settleCannotMerge" = "マージできません：%1$@";
+"settleCare" = "慎重さ：%1$@";
 "settleChangeDraft" = "ドラフト · クリックで準備完了にします";
 "settleChangeDraftAgain" = "プルリクエストが再びドラフトになっています";
 "settleChangeDraftUnanswered" = "準備完了にする要求に応答がなく、まだドラフトのままです";
+"settleChecksLabel" = "チェック";
+"settleChecksNotRead" = "未取得";
 "settleCouldNotDiscard" = "破棄できませんでした：%1$@";
 "settleDiscardedPullOpen" = "破棄しました。プルリクエストはプロジェクトの保管先でまだ開いています：%1$@";
 "settleDiscardedPullOpenThen" = "破棄しました。プルリクエストはプロジェクトの保管先でまだ開いています：%2$@。%1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "%1$@ をマージ中";
 "settleMergingChangeAfterTurn" = "担当の乗組員が今の作業を終えたら %1$@ をマージします";
 "settleProjectAddressChanged" = "プロジェクトのアドレスが変更されました。新しいマージカードを表示してください。";
+"settleVerdictBaselineBlocked" = "メインブランチでも壊れている";
+"settleVerdictFailsOnMain" = "メインブランチでも失敗";
+"settleVerdictMissing" = "未診断";
+"settleVerdictOwnRegression" = "この変更が原因";
+"settleVerdictSuspectedFlake" = "断続的な失敗の疑い";
+"settleVerdictUnknown" = "原因は未確定";
 "shareAddYourName" = "名前を追加";
 "shareAuthorNote" = "%1$@（このカードを共有した人）";
 "shareCancel" = "キャンセル";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "一等航海士がこのタスクの質問をカードであなたに尋ねました。答えられるのはあなただけです。";
 "taskChecksAllowedToFail" = "失敗を許容";
 "taskChecksCancelled" = "キャンセル";
+"taskChecksCannotReadAll" = "一部のチェックを取得できません";
 "taskChecksDidNotStart" = "開始されず";
 "taskChecksError" = "エラー";
 "taskChecksFailed" = "失敗";

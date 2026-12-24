@@ -16,9 +16,12 @@
   "settleApprovalWaitsOnSomeOwners": "đang chờ {who} (chủ sở hữu mã: {owners})",
   "settleBranchOpenElsewhere": "nhánh đích đang mở ở một thư mục khác - hãy chuyển thư mục đó sang nhánh khác trước",
   "settleCannotMerge": "Không thể gộp: {problem}",
+  "settleCare": "Độ kỹ lưỡng {care}",
   "settleChangeDraft": "nháp · nhấn sẽ đánh dấu sẵn sàng",
   "settleChangeDraftAgain": "pull request lại đang ở trạng thái nháp",
   "settleChangeDraftUnanswered": "yêu cầu đánh dấu sẵn sàng không nhận được phản hồi và pull request vẫn đang ở trạng thái nháp",
+  "settleChecksLabel": "Các kiểm tra",
+  "settleChecksNotRead": "chưa đọc",
   "settleCouldNotDiscard": "Không thể hủy bỏ: {problem}",
   "settleDiscardedPullOpen": "Đã hủy bỏ. Pull request vẫn đang mở tại nơi lưu trữ dự án: {problem}",
   "settleDiscardedPullOpenThen": "Đã hủy bỏ. Pull request vẫn đang mở tại nơi lưu trữ dự án: {problem}. {followup}",
@@ -34,5 +37,11 @@
   "settleMergingAfterTurn": "Sẽ gộp ngay khi thủy thủ hoàn tất việc đang làm",
   "settleMergingChange": "Đang gộp {change}",
   "settleMergingChangeAfterTurn": "Sẽ gộp {change} ngay khi thủy thủ hoàn tất việc đang làm",
-  "settleProjectAddressChanged": "Địa chỉ dự án đã thay đổi. Hãy hiển thị một thẻ gộp mới."
+  "settleProjectAddressChanged": "Địa chỉ dự án đã thay đổi. Hãy hiển thị một thẻ gộp mới.",
+  "settleVerdictBaselineBlocked": "Cũng hỏng trên nhánh chính",
+  "settleVerdictFailsOnMain": "Cũng thất bại trên nhánh chính",
+  "settleVerdictMissing": "Chưa chẩn đoán",
+  "settleVerdictOwnRegression": "Do thay đổi này gây ra",
+  "settleVerdictSuspectedFlake": "Nghi là lỗi không ổn định",
+  "settleVerdictUnknown": "Chưa xác định nguyên nhân"
 }

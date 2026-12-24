@@ -16,9 +16,12 @@
   "settleApprovalWaitsOnSomeOwners": "waits on {who} (code owners: {owners})",
   "settleBranchOpenElsewhere": "the branch it merges into is open in another folder - switch that folder to another branch first",
   "settleCannotMerge": "Cannot merge: {problem}",
+  "settleCare": "{care} rigor",
   "settleChangeDraft": "draft · your click marks it ready",
   "settleChangeDraftAgain": "its pull request is a draft again",
   "settleChangeDraftUnanswered": "the ready request got no answer, and it still reads as a draft",
+  "settleChecksLabel": "Checks",
+  "settleChecksNotRead": "not read yet",
   "settleCouldNotDiscard": "Could not discard: {problem}",
   "settleDiscardedPullOpen": "Discarded. Its pull request is still open where the project lives: {problem}",
   "settleDiscardedPullOpenThen": "Discarded. Its pull request is still open where the project lives: {problem}. {followup}",
@@ -34,5 +37,11 @@
   "settleMergingAfterTurn": "Merging once its crewmate finishes what it is doing",
   "settleMergingChange": "Merging {change}",
   "settleMergingChangeAfterTurn": "Merging {change} once its crewmate finishes what it is doing",
-  "settleProjectAddressChanged": "The project address changed. Show a new merge card."
+  "settleProjectAddressChanged": "The project address changed. Show a new merge card.",
+  "settleVerdictBaselineBlocked": "Broken on main too",
+  "settleVerdictFailsOnMain": "Fails on main too",
+  "settleVerdictMissing": "Not diagnosed yet",
+  "settleVerdictOwnRegression": "Caused by this change",
+  "settleVerdictSuspectedFlake": "Suspected intermittent failure",
+  "settleVerdictUnknown": "Cause not established"
 }

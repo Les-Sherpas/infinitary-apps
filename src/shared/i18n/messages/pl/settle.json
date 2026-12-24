@@ -16,9 +16,12 @@
   "settleApprovalWaitsOnSomeOwners": "czeka na: {who} (właściciele kodu: {owners})",
   "settleBranchOpenElsewhere": "gałąź, z którą zmiana ma zostać scalona, jest otwarta w innym folderze – najpierw przełącz ten folder na inną gałąź",
   "settleCannotMerge": "Nie można scalić: {problem}",
+  "settleCare": "Staranność: {care}",
   "settleChangeDraft": "wersja robocza · twoje kliknięcie oznaczy ją jako gotową",
   "settleChangeDraftAgain": "jej pull request jest znów wersją roboczą",
   "settleChangeDraftUnanswered": "prośba o oznaczenie jako gotowy pozostała bez odpowiedzi i pull request nadal jest wersją roboczą",
+  "settleChecksLabel": "Kontrole",
+  "settleChecksNotRead": "jeszcze nie odczytano",
   "settleCouldNotDiscard": "Nie udało się odrzucić: {problem}",
   "settleDiscardedPullOpen": "Odrzucono. Pull request jest nadal otwarty tam, gdzie znajduje się projekt: {problem}",
   "settleDiscardedPullOpenThen": "Odrzucono. Pull request jest nadal otwarty tam, gdzie znajduje się projekt: {problem}. {followup}",
@@ -34,5 +37,11 @@
   "settleMergingAfterTurn": "Scalenie nastąpi, gdy członek załogi skończy to, co teraz robi",
   "settleMergingChange": "Scalanie: {change}",
   "settleMergingChangeAfterTurn": "Scalenie ({change}) nastąpi, gdy członek załogi skończy to, co teraz robi",
-  "settleProjectAddressChanged": "Adres projektu się zmienił. Pokaż nową kartę scalenia."
+  "settleProjectAddressChanged": "Adres projektu się zmienił. Pokaż nową kartę scalenia.",
+  "settleVerdictBaselineBlocked": "Zepsute także na gałęzi głównej",
+  "settleVerdictFailsOnMain": "Nie przechodzi także na gałęzi głównej",
+  "settleVerdictMissing": "Jeszcze nie zdiagnozowano",
+  "settleVerdictOwnRegression": "Spowodowane tą zmianą",
+  "settleVerdictSuspectedFlake": "Podejrzenie sporadycznego błędu",
+  "settleVerdictUnknown": "Przyczyna nieustalona"
 }

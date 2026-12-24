@@ -166,6 +166,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | MCP service (one turned on in a Google Cloud project) | service MCP | "le service MCP pour Gmail", which avoids eliding before Agenda; off is "désactivé", turn on is "activer". |
 | median (Usage, Cost per task) | médiane | The middle task of a week's finished tasks; never "average". |
 | merge | fusionner, fusion | GitHub's French docs say "fusionner"; "Fusion impossible" for "Cannot merge". |
+| Merge anyway (a merge card's button on failed checks) | Fusionner quand même | |
 | merge queue (the host's own) | file de fusion | |
 | Merges on its own | Fusionne seul | "fusionne seul" in the feed. |
 | message box | zone de message | |
@@ -228,6 +229,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | reset (Infinitary on this computer) | réinitialiser | Settings → General's row that deletes everything the app keeps on this computer; apart from "effacer", which clears tasks only. |
 | resets | se renouvelle | "se renouvelle ven."; the allowance comes back, nothing is erased. |
 | review | revue | Feminine, so its verdict agrees: "Revue réussie", "bloquée". |
+| Review carefully (a merge card's button) | Revoir minutieusement | |
 | reviewer (the one Automatic review uses) | relecteur | As Settings' Crew actions description says it. |
 | revision (of a knowledge record) | révision | Kept apart from "revue", which is review. |
 | rigor levels: Quick, Default, Careful | Rapide, Par défaut, Minutieux | The rigor label reads "Soin : {care}". |

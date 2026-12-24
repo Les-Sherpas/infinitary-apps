@@ -2853,11 +2853,14 @@
 "menuSettings" = "Settings…";
 "menuWhatsNew" = "What’s New in Infinitary";
 "mergeButtonAfterFixing" = "Merge after fixing errors";
+"mergeButtonAnyway" = "Merge anyway";
 "mergeButtonBatch" = "Merge in the next batch";
 "mergeButtonBranch" = "Merge the branch";
 "mergeButtonFailedChecks" = "Merge with failed checks";
+"mergeButtonNotNow" = "Not now";
 "mergeButtonOnceApproved" = "Merge once approved";
 "mergeButtonPullRequest" = "Merge the pull request";
+"mergeButtonReviewCarefully" = "Review carefully";
 "mergeButtonSendForReview" = "Send for review";
 "mergeButtonWhenChecksPass" = "Merge when checks pass";
 "mergeContinues" = "The task continues after this merge.";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "Another pull request became this task's current change after this card went up. Merge returns when this card shows it.";
 "mergeHeldPushed" = "A newer version was pushed after this card went up. Merge returns when this card shows the newer version.";
 "mergeHeldUnpushed" = "This task's branch has newer commits that were not pushed. Merge returns when the crewmate pushes them and shows this card again.";
+"mergeLineCloses" = "Merging closes this task";
+"mergeLineContinues" = "The task continues after this merge";
 "mergeLocalConflict" = "Cannot merge: conflict with newer work in %1$@ (%2$@). The crewmate is bringing the change up to date.";
 "mergeReadingAllLow" = "A direction merges a change only when every risk is rated low.";
 "mergeReadingAskAnyHigh" = "A direction leaves a change with any risk rated high to you.";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "waits on %2$@ (code owners: %1$@)";
 "settleBranchOpenElsewhere" = "the branch it merges into is open in another folder - switch that folder to another branch first";
 "settleCannotMerge" = "Cannot merge: %1$@";
+"settleCare" = "%1$@ rigor";
 "settleChangeDraft" = "draft · your click marks it ready";
 "settleChangeDraftAgain" = "its pull request is a draft again";
 "settleChangeDraftUnanswered" = "the ready request got no answer, and it still reads as a draft";
+"settleChecksLabel" = "Checks";
+"settleChecksNotRead" = "not read yet";
 "settleCouldNotDiscard" = "Could not discard: %1$@";
 "settleDiscardedPullOpen" = "Discarded. Its pull request is still open where the project lives: %1$@";
 "settleDiscardedPullOpenThen" = "Discarded. Its pull request is still open where the project lives: %2$@. %1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "Merging %1$@";
 "settleMergingChangeAfterTurn" = "Merging %1$@ once its crewmate finishes what it is doing";
 "settleProjectAddressChanged" = "The project address changed. Show a new merge card.";
+"settleVerdictBaselineBlocked" = "Broken on main too";
+"settleVerdictFailsOnMain" = "Fails on main too";
+"settleVerdictMissing" = "Not diagnosed yet";
+"settleVerdictOwnRegression" = "Caused by this change";
+"settleVerdictSuspectedFlake" = "Suspected intermittent failure";
+"settleVerdictUnknown" = "Cause not established";
 "shareAddYourName" = "Add your name";
 "shareAuthorNote" = "%1$@ (shared this card)";
 "shareCancel" = "Cancel";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "Your first mate put this task's question to you on a card: only you can answer it.";
 "taskChecksAllowedToFail" = "allowed to fail";
 "taskChecksCancelled" = "cancelled";
+"taskChecksCannotReadAll" = "cannot read all checks";
 "taskChecksDidNotStart" = "did not start";
 "taskChecksError" = "error";
 "taskChecksFailed" = "failed";

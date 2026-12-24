@@ -184,6 +184,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | MCP service (one turned on in a Google Cloud project) | служба MCP | Feminine, plural "службы MCP"; off is "выключена". |
 | median (Usage, Cost per task) | медиана | The middle task of a week's finished tasks; never "среднее". |
 | merge | слить, слияние | "Слить пул-реквест", as GitHub's Russian docs say "слияние"; never "смержить". |
+| Merge anyway (a merge card's button on failed checks) | Всё равно слить | |
 | merge queue (the host's own) | очередь слияния | |
 | merged locally | слито локально | The "local merge" pill is "Слито локально". |
 | Merges on its own | Сливает сам | |
@@ -254,6 +255,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | retire / Retired (a knowledge entry) | отозвать / Отозвано | |
 | Retry / Try again | Повторить / Попробовать снова | |
 | review | ревью | Neuter and indeclinable ("ревью пройдено"), so it does not collide with "проверки". |
+| Review carefully (a merge card's button) | Провести тщательное ревью | |
 | reviewer | ревьюер | The person asked to review a pull request. |
 | revision (of a knowledge entry) | редакция | "Редакция 3"; kept apart from "версия". |
 | rigor levels: Quick, Default, Careful | Быстро, Стандартно, Тщательно | Adverbs, so no gender agreement; "{care} rigor" is "Тщательность: {care}". |

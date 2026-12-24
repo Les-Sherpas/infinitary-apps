@@ -2853,11 +2853,14 @@
 "menuSettings" = "Cài đặt…";
 "menuWhatsNew" = "Có gì mới trong Infinitary";
 "mergeButtonAfterFixing" = "Gộp sau khi sửa các sự cố";
+"mergeButtonAnyway" = "Vẫn gộp";
 "mergeButtonBatch" = "Gộp trong lô tiếp theo";
 "mergeButtonBranch" = "Gộp nhánh";
 "mergeButtonFailedChecks" = "Gộp dù có kiểm tra thất bại";
+"mergeButtonNotNow" = "Để sau";
 "mergeButtonOnceApproved" = "Gộp ngay khi được phê duyệt";
 "mergeButtonPullRequest" = "Gộp pull request";
+"mergeButtonReviewCarefully" = "Rà soát kỹ";
 "mergeButtonSendForReview" = "Gửi đi rà soát";
 "mergeButtonWhenChecksPass" = "Gộp khi các kiểm tra đạt";
 "mergeContinues" = "Tác vụ sẽ tiếp tục sau lần gộp này.";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "Một pull request khác đã trở thành thay đổi hiện tại của tác vụ này sau khi thẻ này xuất hiện. Nút Gộp sẽ trở lại khi thẻ này hiển thị pull request đó.";
 "mergeHeldPushed" = "Một phiên bản mới hơn đã được đẩy lên sau khi thẻ này xuất hiện. Nút Gộp sẽ trở lại khi thẻ này hiển thị phiên bản mới hơn đó.";
 "mergeHeldUnpushed" = "Nhánh của tác vụ này có các commit mới hơn chưa được đẩy lên. Nút Gộp sẽ trở lại khi thủy thủ đẩy chúng lên và hiển thị lại thẻ này.";
+"mergeLineCloses" = "Gộp sẽ đóng tác vụ này";
+"mergeLineContinues" = "Tác vụ sẽ tiếp tục sau lần gộp này";
 "mergeLocalConflict" = "Không thể gộp: xung đột với công việc mới hơn trong %1$@ (%2$@). Thủy thủ đang cập nhật thay đổi.";
 "mergeReadingAllLow" = "Chỉ dẫn chỉ hợp nhất thay đổi khi mọi rủi ro đều thấp.";
 "mergeReadingAskAnyHigh" = "Theo chỉ dẫn, bạn quyết định thay đổi có rủi ro cao.";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "đang chờ %2$@ (chủ sở hữu mã: %1$@)";
 "settleBranchOpenElsewhere" = "nhánh đích đang mở ở một thư mục khác - hãy chuyển thư mục đó sang nhánh khác trước";
 "settleCannotMerge" = "Không thể gộp: %1$@";
+"settleCare" = "Độ kỹ lưỡng %1$@";
 "settleChangeDraft" = "nháp · nhấn sẽ đánh dấu sẵn sàng";
 "settleChangeDraftAgain" = "pull request lại đang ở trạng thái nháp";
 "settleChangeDraftUnanswered" = "yêu cầu đánh dấu sẵn sàng không nhận được phản hồi và pull request vẫn đang ở trạng thái nháp";
+"settleChecksLabel" = "Các kiểm tra";
+"settleChecksNotRead" = "chưa đọc";
 "settleCouldNotDiscard" = "Không thể hủy bỏ: %1$@";
 "settleDiscardedPullOpen" = "Đã hủy bỏ. Pull request vẫn đang mở tại nơi lưu trữ dự án: %1$@";
 "settleDiscardedPullOpenThen" = "Đã hủy bỏ. Pull request vẫn đang mở tại nơi lưu trữ dự án: %2$@. %1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "Đang gộp %1$@";
 "settleMergingChangeAfterTurn" = "Sẽ gộp %1$@ ngay khi thủy thủ hoàn tất việc đang làm";
 "settleProjectAddressChanged" = "Địa chỉ dự án đã thay đổi. Hãy hiển thị một thẻ gộp mới.";
+"settleVerdictBaselineBlocked" = "Cũng hỏng trên nhánh chính";
+"settleVerdictFailsOnMain" = "Cũng thất bại trên nhánh chính";
+"settleVerdictMissing" = "Chưa chẩn đoán";
+"settleVerdictOwnRegression" = "Do thay đổi này gây ra";
+"settleVerdictSuspectedFlake" = "Nghi là lỗi không ổn định";
+"settleVerdictUnknown" = "Chưa xác định nguyên nhân";
 "shareAddYourName" = "Thêm tên của bạn";
 "shareAuthorNote" = "%1$@ (người chia sẻ thẻ này)";
 "shareCancel" = "Hủy";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "Thuyền phó của bạn đã hỏi bạn câu hỏi của tác vụ này trên một thẻ: chỉ bạn mới trả lời được.";
 "taskChecksAllowedToFail" = "được phép thất bại";
 "taskChecksCancelled" = "đã hủy";
+"taskChecksCannotReadAll" = "không thể đọc hết các kiểm tra";
 "taskChecksDidNotStart" = "chưa khởi chạy";
 "taskChecksError" = "gặp sự cố";
 "taskChecksFailed" = "thất bại";

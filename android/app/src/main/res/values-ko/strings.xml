@@ -3204,11 +3204,14 @@
     <string name="menuSettings">설정…</string>
     <string name="menuWhatsNew">Infinitary의 새로운 기능</string>
     <string name="mergeButtonAfterFixing">오류를 고친 뒤 병합</string>
+    <string name="mergeButtonAnyway">그래도 병합</string>
     <string name="mergeButtonBatch">다음 일괄 끌어오기 요청으로 병합</string>
     <string name="mergeButtonBranch">분기 병합</string>
     <string name="mergeButtonFailedChecks">실패한 검사가 있어도 병합</string>
+    <string name="mergeButtonNotNow">나중에</string>
     <string name="mergeButtonOnceApproved">승인되면 병합</string>
     <string name="mergeButtonPullRequest">끌어오기 요청 병합</string>
+    <string name="mergeButtonReviewCarefully">신중하게 검토</string>
     <string name="mergeButtonSendForReview">검토 요청 보내기</string>
     <string name="mergeButtonWhenChecksPass">검사를 통과하면 병합</string>
     <string name="mergeContinues">이 병합 뒤에도 작업은 계속돼요.</string>
@@ -3228,6 +3231,8 @@
     <string name="mergeHeldOther">이 카드가 올라온 뒤 다른 끌어오기 요청이 이 작업의 현재 변경이 됐어요. 카드가 그것을 보여 주면 병합이 다시 생겨요.</string>
     <string name="mergeHeldPushed">이 카드가 올라온 뒤 더 새로운 버전이 푸시됐어요. 카드가 새 버전을 보여 주면 병합이 다시 생겨요.</string>
     <string name="mergeHeldUnpushed">이 작업의 브랜치에 푸시되지 않은 새 커밋이 있어요. 선원이 그 커밋을 푸시하고 이 카드를 다시 보여 주면 병합이 다시 생겨요.</string>
+    <string name="mergeLineCloses">병합하면 이 작업이 닫혀요</string>
+    <string name="mergeLineContinues">이 병합 뒤에도 작업은 계속돼요</string>
     <string name="mergeLocalConflict">병합할 수 없어요. %1$s의 최신 작업과 충돌해요(%2$s). 선원이 변경 사항을 최신 상태로 맞추고 있어요.</string>
     <string name="mergeReadingAllLow">지침은 모든 위험이 낮음일 때만 변경을 병합합니다.</string>
     <string name="mergeReadingAskAnyHigh">지침에 따라 위험이 하나라도 높음인 변경은 직접 결정합니다.</string>
@@ -8951,9 +8956,12 @@
     <string name="settleApprovalWaitsOnSomeOwners">%2$s 기다리는 중(코드 소유자: %1$s)</string>
     <string name="settleBranchOpenElsewhere">병합할 분기가 다른 폴더에서 열려 있어요. 먼저 그 폴더를 다른 분기로 바꾸세요</string>
     <string name="settleCannotMerge">병합할 수 없어요: %1$s</string>
+    <string name="settleCare">주의 수준: %1$s</string>
     <string name="settleChangeDraft">초안 · 클릭하면 준비 완료로 표시돼요</string>
     <string name="settleChangeDraftAgain">끌어오기 요청이 다시 초안이 되었어요</string>
     <string name="settleChangeDraftUnanswered">준비 완료 요청에 응답이 없었고, 아직 초안으로 보여요</string>
+    <string name="settleChecksLabel">검사</string>
+    <string name="settleChecksNotRead">아직 읽지 않음</string>
     <string name="settleCouldNotDiscard">폐기하지 못했어요: %1$s</string>
     <string name="settleDiscardedPullOpen">폐기했어요. 끌어오기 요청은 프로젝트가 있는 곳에 아직 열려 있어요: %1$s</string>
     <string name="settleDiscardedPullOpenThen">폐기했어요. 끌어오기 요청은 프로젝트가 있는 곳에 아직 열려 있어요: %2$s. %1$s</string>
@@ -8970,6 +8978,12 @@
     <string name="settleMergingChange">%1$s 병합 중</string>
     <string name="settleMergingChangeAfterTurn">선원이 하던 일을 마치면 %1$s을(를) 병합해요</string>
     <string name="settleProjectAddressChanged">프로젝트 주소가 변경되었습니다. 새 병합 카드를 표시하세요.</string>
+    <string name="settleVerdictBaselineBlocked">기본 분기에서도 깨져 있음</string>
+    <string name="settleVerdictFailsOnMain">기본 분기에서도 실패</string>
+    <string name="settleVerdictMissing">아직 진단하지 않음</string>
+    <string name="settleVerdictOwnRegression">이 변경 때문</string>
+    <string name="settleVerdictSuspectedFlake">간헐적 실패로 의심됨</string>
+    <string name="settleVerdictUnknown">원인 미확인</string>
     <string name="shareAddYourName">이름 추가</string>
     <string name="shareAuthorNote">%1$s (이 카드를 공유한 사람)</string>
     <string name="shareCancel">취소</string>
@@ -9297,6 +9311,7 @@
     <plurals name="taskChecksCancelledCount">
         <item quantity="other">취소됨 %1$s개</item>
     </plurals>
+    <string name="taskChecksCannotReadAll">모든 검사를 읽을 수 없음</string>
     <string name="taskChecksDidNotStart">시작 안 됨</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="other">시작 안 됨 %1$s개</item>

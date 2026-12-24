@@ -16,9 +16,12 @@
   "settleApprovalWaitsOnSomeOwners": "ждёт: {who} (владельцы кода: {owners})",
   "settleBranchOpenElsewhere": "ветка, в которую выполняется слияние, открыта в другой папке — сначала переключите ту папку на другую ветку",
   "settleCannotMerge": "Невозможно слить: {problem}",
+  "settleCare": "Тщательность: {care}",
   "settleChangeDraft": "черновик · ваше нажатие отметит его как готовый",
   "settleChangeDraftAgain": "его пул-реквест снова стал черновиком",
   "settleChangeDraftUnanswered": "запрос об отметке готовности остался без ответа, и пул-реквест всё ещё значится черновиком",
+  "settleChecksLabel": "Проверки",
+  "settleChecksNotRead": "ещё не прочитаны",
   "settleCouldNotDiscard": "Не удалось отбросить: {problem}",
   "settleDiscardedPullOpen": "Отброшено. Пул-реквест всё ещё открыт там, где размещён проект: {problem}",
   "settleDiscardedPullOpenThen": "Отброшено. Пул-реквест всё ещё открыт там, где размещён проект: {problem}. {followup}",
@@ -34,5 +37,11 @@
   "settleMergingAfterTurn": "Слияние выполнится, когда член экипажа закончит текущую работу",
   "settleMergingChange": "Идёт слияние {change}",
   "settleMergingChangeAfterTurn": "Слияние {change} выполнится, когда член экипажа закончит текущую работу",
-  "settleProjectAddressChanged": "Адрес проекта изменился. Покажите новую карточку слияния."
+  "settleProjectAddressChanged": "Адрес проекта изменился. Покажите новую карточку слияния.",
+  "settleVerdictBaselineBlocked": "Сломано и на основной ветке",
+  "settleVerdictFailsOnMain": "Не проходит и на основной ветке",
+  "settleVerdictMissing": "Ещё не диагностировано",
+  "settleVerdictOwnRegression": "Вызвано этим изменением",
+  "settleVerdictSuspectedFlake": "Похоже на нестабильный сбой",
+  "settleVerdictUnknown": "Причина не установлена"
 }

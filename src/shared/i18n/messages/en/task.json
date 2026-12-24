@@ -30,6 +30,7 @@
     "one": "{count} cancelled",
     "other": "{count} cancelled"
   },
+  "taskChecksCannotReadAll": "cannot read all checks",
   "taskChecksDidNotStart": "did not start",
   "taskChecksDidNotStartCount": {
     "plural": "count",

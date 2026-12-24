@@ -2974,11 +2974,14 @@ public enum PhoneMessages {
     public static func `menuSettings`() -> String { PhoneWords.format("menuSettings", []) }
     public static func `menuWhatsNew`() -> String { PhoneWords.format("menuWhatsNew", []) }
     public static func `mergeButtonAfterFixing`() -> String { PhoneWords.format("mergeButtonAfterFixing", []) }
+    public static func `mergeButtonAnyway`() -> String { PhoneWords.format("mergeButtonAnyway", []) }
     public static func `mergeButtonBatch`() -> String { PhoneWords.format("mergeButtonBatch", []) }
     public static func `mergeButtonBranch`() -> String { PhoneWords.format("mergeButtonBranch", []) }
     public static func `mergeButtonFailedChecks`() -> String { PhoneWords.format("mergeButtonFailedChecks", []) }
+    public static func `mergeButtonNotNow`() -> String { PhoneWords.format("mergeButtonNotNow", []) }
     public static func `mergeButtonOnceApproved`() -> String { PhoneWords.format("mergeButtonOnceApproved", []) }
     public static func `mergeButtonPullRequest`() -> String { PhoneWords.format("mergeButtonPullRequest", []) }
+    public static func `mergeButtonReviewCarefully`() -> String { PhoneWords.format("mergeButtonReviewCarefully", []) }
     public static func `mergeButtonSendForReview`() -> String { PhoneWords.format("mergeButtonSendForReview", []) }
     public static func `mergeButtonWhenChecksPass`() -> String { PhoneWords.format("mergeButtonWhenChecksPass", []) }
     public static func `mergeContinues`() -> String { PhoneWords.format("mergeContinues", []) }
@@ -2998,6 +3001,8 @@ public enum PhoneMessages {
     public static func `mergeHeldOther`() -> String { PhoneWords.format("mergeHeldOther", []) }
     public static func `mergeHeldPushed`() -> String { PhoneWords.format("mergeHeldPushed", []) }
     public static func `mergeHeldUnpushed`() -> String { PhoneWords.format("mergeHeldUnpushed", []) }
+    public static func `mergeLineCloses`() -> String { PhoneWords.format("mergeLineCloses", []) }
+    public static func `mergeLineContinues`() -> String { PhoneWords.format("mergeLineContinues", []) }
     public static func `mergeLocalConflict`(`branch`: String, `files`: String) -> String { PhoneWords.format("mergeLocalConflict", [`branch`, `files`]) }
     public static func `mergeReadingAllLow`() -> String { PhoneWords.format("mergeReadingAllLow", []) }
     public static func `mergeReadingAskAnyHigh`() -> String { PhoneWords.format("mergeReadingAskAnyHigh", []) }
@@ -8379,9 +8384,12 @@ public enum PhoneMessages {
     public static func `settleApprovalWaitsOnSomeOwners`(`owners`: String, `who`: String) -> String { PhoneWords.format("settleApprovalWaitsOnSomeOwners", [`owners`, `who`]) }
     public static func `settleBranchOpenElsewhere`() -> String { PhoneWords.format("settleBranchOpenElsewhere", []) }
     public static func `settleCannotMerge`(`problem`: String) -> String { PhoneWords.format("settleCannotMerge", [`problem`]) }
+    public static func `settleCare`(`care`: String) -> String { PhoneWords.format("settleCare", [`care`]) }
     public static func `settleChangeDraft`() -> String { PhoneWords.format("settleChangeDraft", []) }
     public static func `settleChangeDraftAgain`() -> String { PhoneWords.format("settleChangeDraftAgain", []) }
     public static func `settleChangeDraftUnanswered`() -> String { PhoneWords.format("settleChangeDraftUnanswered", []) }
+    public static func `settleChecksLabel`() -> String { PhoneWords.format("settleChecksLabel", []) }
+    public static func `settleChecksNotRead`() -> String { PhoneWords.format("settleChecksNotRead", []) }
     public static func `settleCouldNotDiscard`(`problem`: String) -> String { PhoneWords.format("settleCouldNotDiscard", [`problem`]) }
     public static func `settleDiscardedPullOpen`(`problem`: String) -> String { PhoneWords.format("settleDiscardedPullOpen", [`problem`]) }
     public static func `settleDiscardedPullOpenThen`(`followup`: String, `problem`: String) -> String { PhoneWords.format("settleDiscardedPullOpenThen", [`followup`, `problem`]) }
@@ -8398,6 +8406,12 @@ public enum PhoneMessages {
     public static func `settleMergingChange`(`change`: String) -> String { PhoneWords.format("settleMergingChange", [`change`]) }
     public static func `settleMergingChangeAfterTurn`(`change`: String) -> String { PhoneWords.format("settleMergingChangeAfterTurn", [`change`]) }
     public static func `settleProjectAddressChanged`() -> String { PhoneWords.format("settleProjectAddressChanged", []) }
+    public static func `settleVerdictBaselineBlocked`() -> String { PhoneWords.format("settleVerdictBaselineBlocked", []) }
+    public static func `settleVerdictFailsOnMain`() -> String { PhoneWords.format("settleVerdictFailsOnMain", []) }
+    public static func `settleVerdictMissing`() -> String { PhoneWords.format("settleVerdictMissing", []) }
+    public static func `settleVerdictOwnRegression`() -> String { PhoneWords.format("settleVerdictOwnRegression", []) }
+    public static func `settleVerdictSuspectedFlake`() -> String { PhoneWords.format("settleVerdictSuspectedFlake", []) }
+    public static func `settleVerdictUnknown`() -> String { PhoneWords.format("settleVerdictUnknown", []) }
     public static func `shareAddYourName`() -> String { PhoneWords.format("shareAddYourName", []) }
     public static func `shareAuthorNote`(`name`: String) -> String { PhoneWords.format("shareAuthorNote", [`name`]) }
     public static func `shareCancel`() -> String { PhoneWords.format("shareCancel", []) }
@@ -8709,6 +8723,7 @@ public enum PhoneMessages {
     public static func `taskChecksAllowedToFailCount`(`count`: Int) -> String { PhoneWords.format("taskChecksAllowedToFailCount", [`count`]) }
     public static func `taskChecksCancelled`() -> String { PhoneWords.format("taskChecksCancelled", []) }
     public static func `taskChecksCancelledCount`(`count`: Int) -> String { PhoneWords.format("taskChecksCancelledCount", [`count`]) }
+    public static func `taskChecksCannotReadAll`() -> String { PhoneWords.format("taskChecksCannotReadAll", []) }
     public static func `taskChecksDidNotStart`() -> String { PhoneWords.format("taskChecksDidNotStart", []) }
     public static func `taskChecksDidNotStartCount`(`count`: Int) -> String { PhoneWords.format("taskChecksDidNotStartCount", [`count`]) }
     public static func `taskChecksError`() -> String { PhoneWords.format("taskChecksError", []) }
@@ -12236,11 +12251,14 @@ extension PhoneWords {
         "menuSettings": [],
         "menuWhatsNew": [],
         "mergeButtonAfterFixing": [],
+        "mergeButtonAnyway": [],
         "mergeButtonBatch": [],
         "mergeButtonBranch": [],
         "mergeButtonFailedChecks": [],
+        "mergeButtonNotNow": [],
         "mergeButtonOnceApproved": [],
         "mergeButtonPullRequest": [],
+        "mergeButtonReviewCarefully": [],
         "mergeButtonSendForReview": [],
         "mergeButtonWhenChecksPass": [],
         "mergeContinues": [],
@@ -12260,6 +12278,8 @@ extension PhoneWords {
         "mergeHeldOther": [],
         "mergeHeldPushed": [],
         "mergeHeldUnpushed": [],
+        "mergeLineCloses": [],
+        "mergeLineContinues": [],
         "mergeLocalConflict": ["branch", "files"],
         "mergeReadingAllLow": [],
         "mergeReadingAskAnyHigh": [],
@@ -17641,9 +17661,12 @@ extension PhoneWords {
         "settleApprovalWaitsOnSomeOwners": ["owners", "who"],
         "settleBranchOpenElsewhere": [],
         "settleCannotMerge": ["problem"],
+        "settleCare": ["care"],
         "settleChangeDraft": [],
         "settleChangeDraftAgain": [],
         "settleChangeDraftUnanswered": [],
+        "settleChecksLabel": [],
+        "settleChecksNotRead": [],
         "settleCouldNotDiscard": ["problem"],
         "settleDiscardedPullOpen": ["problem"],
         "settleDiscardedPullOpenThen": ["followup", "problem"],
@@ -17660,6 +17683,12 @@ extension PhoneWords {
         "settleMergingChange": ["change"],
         "settleMergingChangeAfterTurn": ["change"],
         "settleProjectAddressChanged": [],
+        "settleVerdictBaselineBlocked": [],
+        "settleVerdictFailsOnMain": [],
+        "settleVerdictMissing": [],
+        "settleVerdictOwnRegression": [],
+        "settleVerdictSuspectedFlake": [],
+        "settleVerdictUnknown": [],
         "shareAddYourName": [],
         "shareAuthorNote": ["name"],
         "shareCancel": [],
@@ -17971,6 +18000,7 @@ extension PhoneWords {
         "taskChecksAllowedToFailCount": ["count"],
         "taskChecksCancelled": [],
         "taskChecksCancelledCount": ["count"],
+        "taskChecksCannotReadAll": [],
         "taskChecksDidNotStart": [],
         "taskChecksDidNotStartCount": ["count"],
         "taskChecksError": [],
