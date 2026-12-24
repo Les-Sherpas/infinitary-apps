@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "8861058583725f9d"
+    "6e2d904686531417"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -27,7 +27,7 @@ source:
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
-    "7933ab3dbe226270"
+    "2a9d4b6117d1c840"
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
@@ -169,6 +169,10 @@ Cuando tus palabras en el hilo deciden lo que pregunta una tarjeta de decisión,
 Las opciones de la tarjeta desaparecen, y la tarjeta sigue delante de ti marcada «Resuelta por tu respuesta», con lo decidido y un solo **Cerrar**.
 Tus palabras quedan como la respuesta de la tarjeta, así que no se vuelve a hacer la misma pregunta.
 
+Cuando tus palabras en el hilo piden volver a ver una tarjeta más tarde, por ejemplo dentro de dos horas, mañana por la mañana o cuando termine otro trabajo, su autor puede posponerla hasta entonces.
+La tarjeta sale de Esperándote, y la misma tarjeta vuelve sola en ese momento con sus opciones.
+Si ya la habías visto, sigue delante de ti marcada «Pospuesta por tu respuesta hasta las 16:30», o lo que la haga volver, con un solo **Cerrar**.
+
 ## Señalar una parte de una tarjeta {#pointing-at-part-of-a-card}
 
 Para decir de qué parte de una tarjeta hablan tus palabras, señálala.
@@ -241,6 +245,7 @@ Cada motivo por el que quieres quitar una tarjeta tiene una forma:
 - **Resuelto en otro sitio**: escribe dónde se resolvió y pulsa **Rechazar**. La tarjeta se cierra y su autor lee ese trabajo y sigue desde ahí sin rehacerlo ni deshacerlo.
 - **Ya no aplica**: escribe por qué y pulsa **Rechazar**. La tarjeta se cierra y su autor descarta la pregunta.
 - **Todavía no**: pulsa **Apartar**. La tarjeta se oculta y su trabajo sigue esperándote.
+- **Más tarde**: en el hilo, di cuándo quieres volver a verla. Su autor la pospone y vuelve sola entonces.
 - **Hablarlo**: escribe tus palabras y pulsa **Conversar**. La tarjeta sigue abierta mientras su autor responde, la corrige o la retira.
 - **Visto y listo**: pulsa **Cerrar** en una tarjeta terminada o **Entendido** en una nota. La tarjeta sale de tu pantalla y el registro no cambia.
 

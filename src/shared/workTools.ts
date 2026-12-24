@@ -8,6 +8,7 @@ import { checkChangeInputSchema } from "./checkRepair";
 import { crewResponseSchema } from "./crewResponses";
 import { CREW_STOP_OWNERS } from "./crewStopOwners";
 import { keptValidationInputSchema } from "./liveValidation";
+import { putOffUntilSchema } from "./putOff";
 import { keptRecoveryWaySchema, workWaitSchema } from "./recovery";
 import { requiredActionRevisionInputSchema } from "./requiredActions";
 import { placedCardAnswerSchema, placedCardSchema } from "./workCards";
@@ -198,6 +199,8 @@ export const WORK_TOOL_REQUESTS = {
       signsOff: z.boolean().optional(),
       /** What the captain's message decided, settling the card (`reply-settles.md`). */
       settles: z.string().optional(),
+      /** When the captain's message asked to see the card again, putting it off (`reply-puts-off.md`). */
+      putsOff: putOffUntilSchema.optional(),
       operationId: z.string().optional(),
       response: crewResponseSchema.optional(),
     }),

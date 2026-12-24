@@ -333,6 +333,7 @@ export async function approvalHost(
       body: card.body,
       actions: card.actions,
       status: "ready",
+      ...(card.awaiting ? { awaiting: card.awaiting } : {}),
       createdAt: Date.now(),
     });
     for (const text of card.replies) cards.appendMessage({ cardId: id, who: "captain", text });
