@@ -47,7 +47,7 @@ import { type BriefPart, briefText } from "./intentBrief";
 import { checkBackAsk, checkBackAskOnce } from "./jobWakes";
 import { outageFailedWake } from "./outageWakes";
 import { PlanCritiques } from "./planCritiques";
-import { isPriorityNotice } from "./priorityNotice";
+import { dropOlderNotices, isPriorityNotice } from "./priorityNotice";
 import {
   BACKLOG_STEER_LINE,
   composePrompt,
@@ -1072,6 +1072,7 @@ export class CrewTurns {
       } else if (overflowed) {
         // They are in the conversation that overflowed, and sending them
         // into it again only fails again: the first mate hears below.
+        dropOlderNotices(this.core.options.inbox, task.id, inFlight);
         this.core.options.inbox.ack(inFlight);
       } else if (providerError && !signInFailure && !tooLong) {
         this.held.afterFailure(
@@ -1228,6 +1229,7 @@ export class CrewTurns {
                 ...(report ? { report } : {}),
               })
             : [];
+        dropOlderNotices(this.core.options.inbox, task.id, consumed);
         this.core.options.inbox.ack(consumed);
         return ids;
       });

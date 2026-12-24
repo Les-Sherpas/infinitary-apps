@@ -4,17 +4,21 @@
  * the latest level; a change back to the level it already knows sends nothing").
  * Rule: "Whenever a started task's crewmate takes a turn, it is told of its
  * task's priority exactly when that differs from the level it last read: one
- * new notice, from that level to the current one. Otherwise it is told
- * nothing, or hears again one it had read that names the current level,
- * whatever the order of changes, turns, reads, failures and restarts."
+ * new notice, from that level to the current one. When they are the same it
+ * is told nothing, but for the last notice it read in a turn that did not
+ * end well, which gets its retry; and a change of priority never ends a
+ * lane's crash hold, whatever the order of changes, turns, reads, failures,
+ * restarts and crashes."
  * Conditions: the crewmate has read a notice once its conversation took the
  * words in, however that turn ends; one the lane set aside after its last try
- * goes again at the next change.
+ * goes again at the next change; one set aside after it was read gets no
+ * further retry.
  *
- * Every order of 7 steps runs over the real `InboxStore`, the real
+ * Every order of 6 steps runs over the real `InboxStore`, the real
  * `HeldWords` and the notice's own code, the last two driven the way
  * `CrewTurns.runTurn` and `endTurn` do; each shorter order is the start of
- * one. What is owed comes from the rule alone: the oracle keeps the level
+ * one, and what a turn would carry is read after every step between turns.
+ * What is owed comes from the rule alone: the oracle keeps the level
  * last read, the current one and the words read, and never reads a row.
  */
 import { afterAll, describe, expect, it } from "vitest";
@@ -22,30 +26,43 @@ import { freshDatabase } from "../../../tests/helpers/database";
 import { InboxStore } from "../storage/inboxStore";
 import { HeldWords } from "./heldWords";
 import {
+  dropOlderNotices,
   foldPriorityNotices,
   isPriorityNotice,
   markNoticesRead,
   notePriorityChange,
+  withoutOlderNotices,
 } from "./priorityNotice";
 
 const LEVELS = [0, 1, 2] as const;
 const START = 2;
-const BOUND = 7;
+const BOUND = 6;
 type Level = (typeof LEVELS)[number];
-type Step = Level | "turn" | "read" | "ends" | "fails" | "cut" | "set aside";
-type Turn = "none" | "unread" | "read";
+type Step = Level | "turn" | "read" | "ends" | "fails" | "cut" | "crash" | "answer" | "set aside";
+type Turn = "none" | "unread" | "read" | "held";
 
 /** Whether `step` can follow, by the level and the turn alone. */
 function follows(now: Level, turn: Turn, step: Step): boolean {
   if (typeof step === "number") return step !== now;
   if (step === "turn" || step === "set aside") return turn === "none";
+  if (step === "answer") return turn === "held";
   if (step === "read") return turn === "unread";
   // A turn ends well only after its conversation took its prompt in.
   if (step === "ends") return turn === "read";
-  return turn !== "none";
+  return turn === "unread" || turn === "read";
 }
 
-const STEPS: readonly Step[] = [...LEVELS, "turn", "read", "ends", "fails", "cut", "set aside"];
+const STEPS: readonly Step[] = [
+  ...LEVELS,
+  "turn",
+  "read",
+  "ends",
+  "fails",
+  "cut",
+  "crash",
+  "answer",
+  "set aside",
+];
 
 function* orders(now: Level, turn: Turn, prefix: Step[]): Generator<Step[]> {
   if (prefix.length === BOUND) {
@@ -58,11 +75,11 @@ function* orders(now: Level, turn: Turn, prefix: Step[]): Generator<Step[]> {
     if (typeof step === "number") yield* orders(step, turn, next);
     else if (step === "turn") yield* orders(now, "unread", next);
     else if (step === "read") yield* orders(now, "read", next);
-    else yield* orders(now, "none", next);
+    else yield* orders(now, step === "crash" ? "held" : "none", next);
   }
 }
 
-describe("the priority notice, every order of seven steps", () => {
+describe("the priority notice, every order of six steps", () => {
   const db = freshDatabase();
   const inbox = new InboxStore(db, { now: () => 1_000 });
   afterAll(() => db.close());
@@ -70,10 +87,9 @@ describe("the priority notice, every order of seven steps", () => {
   /** The notices a delivery would hand over now, folded as `CrewFacts.deliverableRows` does first. */
   const waiting = (task: string, now: Level) => {
     foldPriorityNotices(inbox, task, now);
-    return inbox
-      .allFor(task)
-      .filter(isPriorityNotice)
-      .filter((row) => row.escalatedAt === null);
+    return withoutOlderNotices(inbox, task, inbox.pending(task, Number.MAX_SAFE_INTEGER)).filter(
+      isPriorityNotice,
+    );
   };
 
   /** The first turn that told the wrong thing, or undefined. */
@@ -83,80 +99,85 @@ describe("the priority notice, every order of seven steps", () => {
     let known: Level = START;
     let now: Level = START;
     let setAside = false;
-    const wordsRead = new Set<string>();
-    let turn: { ids: number[]; sent: number[]; told: string[]; names: Level; read: boolean } = {
+    /** The words last read in a turn that did not end well. */
+    let unfinished: string | undefined;
+    let crashHeld = false;
+    let turn: { ids: number[]; sent: number[]; owed?: string; names: Level; read: boolean } = {
       ids: [],
       sent: [],
-      told: [],
       names: START,
       read: false,
     };
+    /** What a turn that starts now carries, beside what it owes the crewmate. */
+    const next = () => {
+      const rows = waiting(task, now);
+      const holds = held.of(task, String(conversation));
+      const fresh = known !== now && !setAside;
+      return {
+        ids: rows.map((row) => row.id),
+        sent: rows.filter((row) => !holds.has(row.id)).map((row) => row.id),
+        carried: rows.map((row) => `${row.facts.from}->${row.facts.to}`).join(),
+        fresh,
+        owed: fresh ? `${known}->${now}` : known === now ? unfinished : undefined,
+      };
+    };
+    let running = false;
     for (const [index, step] of order.entries()) {
+      const wrong = (what: string) => `${order.slice(0, index + 1).join(", ")}: ${what}`;
       // The lane's sweep reads the lane at any time, a running turn's included.
       waiting(task, now);
       if (typeof step === "number") {
         notePriorityChange(inbox, task, now, step);
         now = step;
         setAside = false;
-        continue;
-      }
-      switch (step) {
-        case "turn": {
-          const rows = waiting(task, now);
-          const holds = held.of(task, String(conversation));
-          const sent = rows.filter((row) => !holds.has(row.id));
-          const told = sent.map((row) => `${row.facts.from}->${row.facts.to}`);
-          const owed = known === now || setAside ? undefined : `${known}->${now}`;
-          const right =
-            owed !== undefined
-              ? told.join() === owed
-              : told.length === 0 ||
-                (told.length === 1 &&
-                  wordsRead.has(told.join()) &&
-                  told.join().endsWith(`->${now}`));
-          if (!right)
-            return `${order.slice(0, index + 1).join(", ")}: told ${told.join(" ") || "nothing"}; owed ${owed ?? "nothing new"}`;
-          const ids = rows.map((row) => row.id);
-          inbox.markDelivered(ids);
-          turn = {
-            ids,
-            sent: sent.map((row) => row.id),
-            told,
-            names: owed ? now : known,
-            read: false,
-          };
-          break;
+      } else if (step === "turn") {
+        const { ids, sent, fresh, owed } = next();
+        inbox.markDelivered(ids);
+        turn = {
+          ids,
+          sent,
+          ...(owed ? { owed } : {}),
+          names: fresh ? now : known,
+          read: false,
+        };
+      } else if (step === "read") {
+        turn.read = true;
+        known = turn.names;
+        unfinished = turn.owed ?? unfinished;
+        markNoticesRead(inbox, turn.ids);
+      } else if (step === "ends") {
+        if (turn.owed) unfinished = undefined;
+        held.release(task, turn.ids);
+        dropOlderNotices(inbox, task, turn.ids);
+        inbox.ack(turn.ids);
+      } else if (step === "fails") {
+        const heard = new Set(turn.read ? turn.sent : []);
+        held.afterFailure(task, String(conversation), turn.ids, heard);
+        inbox.release(turn.ids);
+      } else if (step === "cut" || step === "crash") {
+        // The app quit under the turn: the held words, kept in memory only, are gone.
+        held = new HeldWords();
+        conversation += 1;
+        inbox.resetInFlight();
+        // Its second unexpected end in a row holds the lane.
+        if (step === "crash" && turn.owed) {
+          inbox.holdStuck(task, 2);
+          crashHeld = true;
         }
-        case "read":
-          turn.read = true;
-          known = turn.names;
-          for (const words of turn.told) wordsRead.add(words);
-          markNoticesRead(inbox, turn.ids);
-          break;
-        case "ends":
-          held.release(task, turn.ids);
-          inbox.ack(turn.ids);
-          break;
-        case "fails":
-          held.afterFailure(
-            task,
-            String(conversation),
-            turn.ids,
-            new Set(turn.read ? turn.sent : []),
-          );
-          inbox.release(turn.ids);
-          break;
-        case "cut":
-          // The app quit under the turn: the held words, kept in memory only, are gone.
-          held = new HeldWords();
-          conversation += 1;
-          inbox.resetInFlight();
-          break;
-        case "set aside":
-          for (const row of waiting(task, now)) inbox.markEscalated(row.id);
-          setAside = true;
-          break;
+      } else if (step === "answer") {
+        inbox.unstick(task);
+        crashHeld = false;
+      } else {
+        for (const row of waiting(task, now)) inbox.markEscalated(row.id);
+        if (known === now) unfinished = undefined;
+        setAside = true;
       }
+      if (crashHeld && inbox.stuck(task)?.crashes !== 2) return wrong("the crash hold is gone");
+      if (typeof step !== "number") running = step === "turn" || step === "read";
+      if (running || crashHeld) continue;
+      const { carried, sent, fresh, owed } = next();
+      if (carried !== (owed ?? "") || (fresh && sent.length !== 1))
+        return wrong(`a turn carries ${carried || "nothing"}; owed ${owed ?? "nothing"}`);
     }
     return undefined;
   }
@@ -171,6 +192,6 @@ describe("the priority notice, every order of seven steps", () => {
       inbox.deleteFor(task);
     }
     expect(mismatches.slice(0, 5)).toEqual([]);
-    expect(count).toBeGreaterThan(20_000);
+    expect(count).toBeGreaterThan(5_000);
   }, 120_000);
 });

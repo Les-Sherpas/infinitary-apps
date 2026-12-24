@@ -7,6 +7,7 @@
  * losing its wait; an edit that leaves the priority alone sends none.
  */
 
+import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it } from "vitest";
 import {
   endTurn,
@@ -15,6 +16,7 @@ import {
   intentOf,
   readPrompt,
   reboot,
+  type SetupExtras,
 } from "../../../tests/helpers/crewHarness";
 import {
   failTurn,
@@ -28,6 +30,7 @@ import { piToolsOf } from "../pi/toolSpec";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
+import { PROVIDER_FAILED_RETRY_LINE } from "./wakes";
 
 fakeCrewTimersEachTest();
 
@@ -38,9 +41,9 @@ describe("the priority notice (docs/report-sort.md)", () => {
   const { clock, clockedSetup, sweepWhenDue } = idleLadderHarness();
 
   /** A crewmate mid-turn on a normal-priority task, and the first mate's update_task. */
-  async function working() {
+  async function working(extras: SetupExtras = {}) {
     const crewmate = fakeCrewmate();
-    const h = wakesThroughInbox(clockedSetup(crewmate));
+    const h = wakesThroughInbox(clockedSetup(crewmate, extras));
     const { taskId } = await h.supervisor.intake.commission({
       title: "Release",
       intent: intentOf("Publish the release once its checks pass"),
@@ -81,8 +84,8 @@ describe("the priority notice (docs/report-sort.md)", () => {
   }
 
   /** The same crewmate, idle on a check-back 90 minutes out. */
-  async function waiting() {
-    const h = await working();
+  async function waiting(extras: SetupExtras = {}) {
+    const h = await working(extras);
     h.specs[0]?.onReport?.("The check run waits its turn.", undefined, {
       checkBack: { minutes: 90, waitingFor: WAITING_FOR },
     });
@@ -191,12 +194,13 @@ describe("the priority notice (docs/report-sort.md)", () => {
     if (h.told().length === 1) await sweepWhenDue(h, h.taskId);
     expect(h.told()).toEqual(["normal (P2) -> high (P1)", edit.told]);
     readPrompt(h.crewmate);
+    const prompts = h.crewmate.promptCalls.length;
     await endTurn(h.crewmate, h.taskId, "Noted.");
-    // The read notice's own retry names a level that no longer stands, so none goes.
+    // The read notice's own retry names a level that no longer stands, so no turn starts for it.
     clock.now += minutes(30);
     await h.supervisor.watch.sweepInbox(clock.now);
     await settle();
-    expect(h.told()).toHaveLength(2);
+    expect(h.crewmate.promptCalls).toHaveLength(prompts);
     expect(h.inbox.allFor(h.taskId)).toEqual([]);
     expect(h.kept()).toMatchObject({ checkBack, gate });
   });
@@ -220,6 +224,67 @@ describe("the priority notice (docs/report-sort.md)", () => {
     );
     expect(told.at(-1)).toBe("urgent (P0) -> normal (P2)");
     await next.disposeAll();
+  });
+
+  it("keeps a read notice's retry through a change away and back while its account is spent", async () => {
+    let spent: { class: "no_headroom"; since: number } | undefined;
+    const h = await waiting({
+      accounts: {
+        selectForSpawn: () => "account-1",
+        reselectForResume: () => ({ accountId: "account-1", changed: false }),
+        labelOf: () => "Personal",
+      },
+      routedModel: { provider: CLAUDE_PROVIDER_ID, id: "claude-opus" },
+      serveability: { cutOff: () => spent, providerName: () => "Claude" },
+    });
+    await h.update({ priority: 1 });
+    readPrompt(h.crewmate);
+    await failTurn(h.crewmate, h.taskId, "upstream 529");
+    const prompts = h.crewmate.promptCalls.length;
+    spent = { class: "no_headroom", since: clock.now };
+    await h.update({ priority: 0 });
+    await h.update({ priority: 1 });
+    expect(h.supervisor.facts.laneHeld(h.taskId)).toBe(true);
+    expect(h.crewmate.promptCalls).toHaveLength(prompts);
+    spent = undefined;
+    await sweepWhenDue(h, h.taskId);
+    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
+    expect(h.crewmate.promptCalls.at(-1)).toContain(PROVIDER_FAILED_RETRY_LINE);
+    readPrompt(h.crewmate);
+    await endTurn(h.crewmate, h.taskId, "Asked again at high.");
+    expect(h.inbox.allFor(h.taskId)).toEqual([]);
+  });
+
+  it.each([
+    { notice: "read", read: true },
+    { notice: "unread", read: false },
+  ])("keeps the crash hold a $notice notice carries through changes of priority", async (at) => {
+    const h = await waiting();
+    await h.update({ priority: 0 });
+    for (const end of ["first", "second"]) {
+      if (at.read) readPrompt(h.crewmate);
+      h.crewmate.emit({
+        type: "turn_failed",
+        taskId: h.taskId,
+        error: "The other computer quit before this turn finished.",
+        cut: true,
+        unexpected: true,
+      });
+      h.crewmate.emit({ type: "turn_end", taskId: h.taskId });
+      h.crewmate.finishPrompt();
+      await settle();
+      if (end === "first") await sweepWhenDue(h, h.taskId);
+    }
+    expect(h.inbox.stuck(h.taskId)).toMatchObject({ crashes: 2 });
+    const prompts = h.crewmate.promptCalls.length;
+    for (const priority of [3, 2, 0]) {
+      await h.update({ priority });
+      clock.now += minutes(5);
+      await h.supervisor.watch.sweepInbox(clock.now);
+      await settle();
+      expect(h.inbox.stuck(h.taskId)).toMatchObject({ crashes: 2 });
+    }
+    expect(h.crewmate.promptCalls).toHaveLength(prompts);
   });
 
   it("draws one spark for a change of priority alone, as its notice lands", async () => {

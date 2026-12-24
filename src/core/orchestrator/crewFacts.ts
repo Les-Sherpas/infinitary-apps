@@ -46,7 +46,7 @@ import type { AccountServeability } from "./idleLadder";
 import { blockedText, gateText } from "./intake";
 import type { PersonalBriefFacts } from "./intentBrief";
 import { coveringApproval, keptMergeRestsNow } from "./mergeAuthorization";
-import { foldPriorityNotices, isPriorityNotice } from "./priorityNotice";
+import { foldPriorityNotices, isPriorityNotice, withoutOlderNotices } from "./priorityNotice";
 import { candidateFrameBytes, overFrame, type Remark } from "./promptContext";
 import { type LaneRest, longChecksWake, quietRow, restingNotedLine } from "./restingBuilder";
 import { reviewCoversHead, reviewPassesUnpushed } from "./reviewCarry";
@@ -437,7 +437,7 @@ export class CrewFacts {
         row.facts.restart.changed === "repair") &&
       sessionFile !== undefined &&
       row.facts.restart.from === sessionFile;
-    const rest = rows.filter(
+    const rest = withoutOlderNotices(this.core.options.inbox, taskId, rows).filter(
       (row) =>
         (row.facts?.kind !== "conversation-restart" || waited(row)) &&
         !(running && row.facts?.kind === "turn-resumed") &&
