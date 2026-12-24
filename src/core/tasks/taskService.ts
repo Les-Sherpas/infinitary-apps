@@ -750,6 +750,11 @@ export class TaskService {
     return this.writer.events.listFor(id);
   }
 
+  /** The task's events of these kinds in timeline order, decoding no other. */
+  eventsOfKinds(id: string, kinds: readonly TaskEvent["kind"][]): TaskEvent[] {
+    return this.writer.events.listOfKinds(id, kinds);
+  }
+
   /** The task's events of `kind` dated inside [since, until], decoding no other. */
   eventsOfKindBetween(
     id: string,

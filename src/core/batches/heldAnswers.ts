@@ -467,6 +467,14 @@ export function recordHeldRefusals(
   return saved;
 }
 
+/** `read`, which reads many changes' approvals, as one reading of them (`BatchesOptions.readApprovals`). */
+export function readingApprovals<T>(
+  options: Pick<BatchesOptions, "readApprovals">,
+  read: () => T,
+): T {
+  return options.readApprovals ? options.readApprovals(read) : read();
+}
+
 /**
  * Check every waiting and open-batch change against its current approval:
  * checks-held members whose approval ended stay held with an `"approval"`

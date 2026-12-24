@@ -222,6 +222,7 @@ export class KnowledgeService {
   }
 
   private changed(): void {
+    this.directions.forget();
     this.deps.changed?.();
     for (const listener of this.listeners) listener();
   }
