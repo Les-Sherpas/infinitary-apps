@@ -283,6 +283,22 @@ describe("an agent's result", () => {
     expect(read.answer).toBeUndefined();
   });
 
+  // Intent: no reader of run 51522606652 said why Claude Code could not start; the reason is named,
+  // and none of Claude Code's own words, which can echo what it read.
+  it("names why Claude Code gave no result in fixed words, never its own", () => {
+    const missing =
+      "Claude Code could not start: bubblewrap is required for subprocess env scrubbing and isolation. Install with: sudo apt-get install -y bubblewrap";
+    expect(readResult("", missing).error).toBe(
+      "Claude Code could not start: bubblewrap is not installed",
+    );
+    expect(readResult("", "Claude Code could not start: planted words").error).toBe(
+      "Claude Code could not start",
+    );
+    expect(readResult("", "planted words from an issue").error).toBe(
+      "Claude Code printed no JSON result",
+    );
+  });
+
   it("keeps the agent's read fence to the checkout's own path", () => {
     const root = mkdtempSync(join(tmpdir(), "intake-fence-"));
     dirs.push(root);

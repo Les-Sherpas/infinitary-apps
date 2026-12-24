@@ -798,7 +798,7 @@ For stable S with previous stable P, the card credits:
   A thank-you posted after its stable came out goes on the next stable's card; a thank-you on a pull request credits nothing, since its merge does.
 
 Only outside accounts count: not a bot or dependency updater and without write or admin permission from GitHub's collaborator permission answer.
-The card shares the bot test and the write permissions with intake's list (`scripts/intake/outside.mjs`) but judges by permission alone, where intake's writer test also asks for an owner, member or collaborator association.
+The card shares the bot test and the write permissions with intake's list (`scripts/intake/outside.mjs`) but judges by permission alone, where intake's writer test also asks for an owner, member, collaborator or contributor association.
 People are ranked by items, then by merged pull requests, then by login A to Z, and an item counts once.
 The reads start a day before the commit P's tag names, since work P does not hold came after it.
 

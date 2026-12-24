@@ -767,11 +767,14 @@ It starts on a new issue, a new comment, every 30 minutes and on a manual start 
 
 1. **List**, with no model: `scripts/intake/shadow/list.mjs` reads "The list"'s metadata with the run's own read-only token and decides the owed items with `owed-items.mjs`, since the window a successful run kept or, on its first run of a Pacific day, from every open item's comments.
    GitHub has no task record, so nothing is in flight.
+   The run's token cannot see a private organization membership, so a crew account that has committed reads as `CONTRIBUTOR` there; the list reads a contributor's collaborator permission too, so its replies still count as the crew's.
    The shadow posts nothing, so an unanswered item stays owed: it is read once a Pacific day for each outside act, and again only after a new one.
    It starts at most 25 batches of 20 in one run and 60 in a day, counted in a run artifact; the rest wait for a later run.
-   The window and the items read move on in a run artifact only when no job of the run failed; a manual start or a run that left batches waiting keeps the window where it was.
+   When it has batches to start, it installs Claude Code and checks that it starts with each role's settings, holding no token (`start-check.mjs`); a failed check fails the run there, before any batch is counted or read.
+   The window and the items read move on in a run artifact only when no job of the run failed or was stopped at its time limit; a manual start or a run that left batches waiting keeps the window where it was.
 2. **Read**, one job per batch: a script with no model reads the batch's items as "What a round reads" says, and a reader runs Claude Code with no tools at all, the items in its prompt, and returns the digest of "The read"; `digest.mjs` keeps only the digest's fields, and leaves out an item whose fields hold a link or break the schema, which a later run reads again.
 3. **Draft**: a drafter sees the digest, the project's files on `main` and its published releases, never an item's words, and drafts only replies whose claims rest on the item, a file or a release; a reply resting on the crew's tasks is left to the local round.
+   A batch whose read left no digest is skipped here with a notice, as the check skips one with no drafts, so a failed read spends no more of the plan.
 4. **Check**: a checker rechecks each claim against the files and releases, as "The send task" does.
 5. **Gate**, with no model: `gate.mjs` decides each draft as the send task would, from `draft-check.mjs` with the item's kind as GitHub gives it, the one-reply rule, "What is odd" and the checker's verdicts, and stores the decision; no agent certifies its own reply.
    Each claim the draft lists needs the checker's passing verdict: a claim resting on a file or a release holds only when reread, and one resting on the item passes as the reader's reading.
@@ -779,6 +782,8 @@ It starts on a new issue, a new comment, every 30 minutes and on a manual start 
 
 The three agents run Claude Code signed in by a Claude plan bought only for this, through its token from `claude setup-token`; the reader and drafter use Claude Sonnet 5.5 and the checker Claude Opus 5.5, as the local reader, proposer and send task do, and a request the model's checks flag ends its turn rather than going on with another model.
 The token is a secret of the `intake-agents` environment, which admits only `main`, and only the agent step of the read, draft and check jobs names it; `scripts/intake/shadow/agent.mjs` hands Claude Code that token and a scratch home and nothing of the job's own variables.
+Its setting that keeps the sign-in out of child processes (`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`) makes Claude Code on Linux refuse to start without bubblewrap, so `install-claude.sh` installs both.
+When Claude Code gives no result, the job prints one of a few fixed reasons, never Claude Code's own words, which can echo what it read.
 The reader has no tool; the drafter and the checker have Read, Glob and Grep, allowed only inside the checkout, and no role has a shell, a web tool or a write tool.
 An agent's answer that holds anything shaped like a sign-in or key is refused before it is stored or printed (`token-shape.mjs`), and no job holds a write to GitHub.
 When the plan's limit stops an agent, its job fails, so the run does not count as successful and the next run lists the same window again.
