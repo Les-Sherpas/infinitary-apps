@@ -27,6 +27,9 @@ export type WarmTableInput = {
   limit: number;
 };
 
+/** That a task's rows were read; the caller reads them again itself (`warmTaskRows`). */
+export type WarmTaskAnswer = { warmed: true };
+
 export type WarmTableAnswer = {
   nextRowid: number | null;
 };
@@ -62,7 +65,7 @@ export type RecordAnswer =
   | WindowUsage
   | SavedWorkPage
   | SessionTurnsRead
-  | null
+  | WarmTaskAnswer
   | WarmTableAnswer;
 export type RecordParent =
   | { type: "open"; path: string }

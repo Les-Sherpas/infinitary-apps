@@ -125,7 +125,7 @@ export class RecordReadEngine {
         return this.sessionTurns.read(request.input.path);
       case "warmTask":
         warmTaskRows(this.db, this.tasks, request.input.taskId);
-        return null;
+        return { warmed: true };
       case "warmTable":
         return warmTableChunk(
           this.db,
