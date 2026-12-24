@@ -16,7 +16,6 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { reviewOpen } from "../tasks/movingOffLine";
 import { TaskService } from "../tasks/taskService";
 import {
-  arrivingBranchTaken,
   diskFreeBytes,
   type LandingCheck,
   type LandingRefusal,
@@ -334,7 +333,7 @@ export class ComputerMoveEligibility {
     const branch = record.branch || defaultTaskBranch(record.id);
     const repoDir = record.repoDir || undefined;
     // A move to this Mac from a computer in reach reads no head: its landing replaces this
-    // Mac's branch with the arriving one (`arrivingBranchTaken`), so that branch is never
+    // Mac's branch with the arriving one (`branchTakenHere`), so that branch is never
     // read against the head. A move off a computer out of reach brings no branch, so its
     // `away.head` is read against this Mac's branch.
     const head =
@@ -401,7 +400,7 @@ export class ComputerMoveEligibility {
     if (
       at.from !== RUNS_ON_THIS_MAC &&
       !at.away &&
-      (await arrivingBranchTaken(at.repoDir, record, at.branch))
+      (await this.options.machines?.branchTakenHere(record.id, at.repoDir, at.branch))
     )
       return {
         refused: {

@@ -716,6 +716,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return this.copies.homeCopy(taskId);
   }
 
+  branchTakenHere(taskId: string, repoDir: string, branch: string): Promise<boolean> {
+    return this.copies.branchTakenHere(taskId, repoDir, branch);
+  }
+
   bringBranchHome(taskId: string, strict?: boolean, branch?: string): Promise<string | undefined> {
     return this.copies.bringBranchHome(taskId, strict, branch);
   }

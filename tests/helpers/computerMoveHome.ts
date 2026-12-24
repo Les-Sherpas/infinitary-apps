@@ -14,9 +14,10 @@ import { crewmateEvidenceDir } from "../../src/core/paths";
 import { PI_CONTROL_PROFILE } from "../../src/core/pi/controlProfile";
 import type { CrewMachines } from "../../src/core/placed/crewMachines";
 import type { SessionSpec } from "../../src/core/session/session";
+import type { TaskRecord } from "../../src/core/storage/taskRecords";
 import type { TaskService } from "../../src/core/tasks/taskService";
 import { git } from "../../src/core/workspace/git";
-import type { LandingCheck } from "../../src/core/workspace/landingRehearsal";
+import { arrivingBranchTaken, type LandingCheck } from "../../src/core/workspace/landingRehearsal";
 import { packWork, unpackWork } from "../../src/core/workspace/workMove";
 import type {
   DependencyInstall,
@@ -243,6 +244,8 @@ export function computerMoveHome() {
             }
           : undefined;
       },
+      branchTakenHere: async (taskId: string, repoDir: string, branch: string) =>
+        arrivingBranchTaken(repoDir, h.tasks.get(taskId) as TaskRecord, branch),
     } as unknown as CrewMachines;
     const browser = options.browser;
     const h0 = setup(crewmate, {

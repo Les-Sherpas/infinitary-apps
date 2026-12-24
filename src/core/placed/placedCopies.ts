@@ -677,6 +677,21 @@ export class PlacedCopies {
   }
 
   /**
+   * Whether `branch`, the task's own, is taken here by someone else's work
+   * (`arrivingBranchTaken`), for a move back to this Mac. Read as a landing
+   * of its own: an arrival writes the branch before it marks it, and a read
+   * between the two would take the task's own branch for someone else's.
+   */
+  branchTakenHere(taskId: string, repoDir: string, branch: string): Promise<boolean> {
+    return this.landing(taskId, async () => {
+      // Read once the arrival is over, since it records the commit it received.
+      const record = this.options.tasks.get(taskId);
+      if (!record) throw new Error("The task has no record here.");
+      return arrivingBranchTaken(repoDir, record, branch);
+    });
+  }
+
+  /**
    * The branch the task's working copy there has checked out, null when
    * detached, the commit it points at (INF-2490), and whether it holds work
    * left to commit, absent from a computer that does not read it with the
