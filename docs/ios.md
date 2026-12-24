@@ -2019,8 +2019,9 @@ A rerun of an old workflow still uses its old routing, so use the current workfl
 ### A phone check the placement service puts in a virtual Mac
 
 The `phone` kind in `MAC_QUEUES` keeps the exact label `mini-mac-phone` (INF-2202, DOP-246), and the `phone_small` kind names `mini-mac-phone-small`, where a request the chooser dealt into one or two jobs waits; the placement service starts it before a bigger check's phone jobs (INF-7079's fix 1; `docs/testing.md`, "Each Mac job's kind and size").
-The fleet serves both labels from every phone place the placement service runs, one on each compute Mac, never the captain's Mac mini VM; which places serve it is the fleet's setup, not this project's.
-The one native job, `native-phone`, requires the `phone` mapping, reading `phone_small` first for a small check, with no per-run override, fixed-clone switch or generic-Mac fallback.
+Each also has an urgent, a high and a low twin, such as `phone_urgent` and `phone_small_urgent`, for a request that names that priority (`docs/testing.md`, "A check's place in line").
+The fleet serves all of these labels from every phone place the placement service runs, one on each compute Mac, never the captain's Mac mini VM; which places serve it is the fleet's setup, not this project's.
+The one native job, `native-phone`, requires the `phone` mapping, reading the request's priority's kind first and `phone_small` for a small check, with no per-run override, fixed-clone switch or generic-Mac fallback.
 An absent, empty or malformed `phone` mapping supplies no runnable destination instead of redirecting to the mini, and an absent `phone_small` mapping leaves a small check on `phone`.
 The unsigned TestFlight call passes `release: true`, so each of its jobs asks for the `release_phone` kind, `mini-mac-release-phone`, ahead of `phone_small` even when it was dealt into one or two jobs; the same places serve it and the placement service starts it ahead of every other phone check; until `MAC_QUEUES` names it, the call asks for `phone` (INF-7079's fix 4; `docs/testing.md`, "Each Mac job's kind and size").
 The other queue mappings and the generic Mac labels remain unchanged for non-phone jobs.

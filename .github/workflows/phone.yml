@@ -132,6 +132,11 @@ on:
       reason:
         description: Why this branch needs every part, not its touched or named parts (required for every part on a branch)
         type: string
+      priority:
+        description: The requesting task's priority, whose queue the phone jobs wait in; normal is the ordinary queue (docs/testing.md, "A check's place in line")
+        type: choice
+        options: [urgent, high, normal, low]
+        default: normal
 
 permissions:
   contents: read
@@ -149,7 +154,8 @@ permissions:
 # behind another run, only for a free phone guest.
 
 jobs:
-  # Every input but task and reason chooses what the request checks.
+  # Every input but task, reason and priority chooses what the request checks, so a request at a new priority
+  # replaces the waiting one.
   replace-older-request:
     name: Manual request · Replace an older request of the same phone check
     if: github.workflow == 'phone' && github.ref != 'refs/heads/main' && github.run_attempt == '1'
@@ -169,7 +175,7 @@ jobs:
         with:
           check: phone
           selection: ${{ toJSON(inputs) }}
-          leave-out: task reason
+          leave-out: task reason priority
 
   # INF-2576 (the captain's choice "A, write the rules and add the phone workflow guard"): a
   # request on a branch that would run every part names its task and reason, as a full Linux
@@ -288,7 +294,7 @@ jobs:
           BRANCH: ${{ github.ref_name }}
           SELECTION: ${{ toJSON(inputs) }}
           # The replace-older-request job's leave-out, so both name this request by one mark.
-          LEAVE_OUT: task reason
+          LEAVE_OUT: task reason priority
           RUNS_TOKEN: ${{ github.token }}
         run: node scripts/phone-repeat-request.ts
       # Fix 4 of the daily velocity review: an affected request of the whole change on a branch that names no last pass
@@ -406,7 +412,10 @@ jobs:
     # bigger ones"): any other request the chooser dealt into one or two jobs asks for the small phone queue, which the
     # same phone places serve and the placement service starts ahead of bigger phone checks. Until MAC_QUEUES names a
     # queue, the phone queue. Every other phone check, a wait-clock or tool request among them, asks for the phone queue.
-    runs-on: ${{ inputs.release && fromJSON(vars.MAC_QUEUES).release_phone || needs.request.outputs.small == 'true' && fromJSON(vars.MAC_QUEUES).phone_small || fromJSON(vars.MAC_QUEUES).phone }}
+    # A request at the urgent, high or low priority asks for that priority's twin of its queue (phone_urgent,
+    # phone_small_urgent and so on) first. A queue for each, since the placement service orders queues, never the jobs
+    # inside one. MAC_QUEUES names none for normal, or for a call, which passes no priority.
+    runs-on: ${{ inputs.release && fromJSON(vars.MAC_QUEUES).release_phone || needs.request.outputs.small == 'true' && (fromJSON(vars.MAC_QUEUES)[format('phone_small_{0}', inputs.priority)] || fromJSON(vars.MAC_QUEUES).phone_small) || fromJSON(vars.MAC_QUEUES)[format('phone_{0}', inputs.priority)] || fromJSON(vars.MAC_QUEUES).phone }}
     # Each run, attempt and job waits only for a free vBoxx place, not another run's group.
     concurrency:
       group: ${{ format('phone-{0}-{1}-{2}', github.run_id, github.run_attempt, matrix.key) }}
