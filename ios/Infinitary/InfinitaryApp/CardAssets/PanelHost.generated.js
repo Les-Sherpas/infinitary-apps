@@ -6499,6 +6499,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "private-site-allow": ["consent", "Widens what every task browser may reach"],
     "device-remove": ["destructive", "Removes a computer and the work it holds"],
     "device-rename": true,
+    "device-hours": true,
     "device-ability": [
       "consent",
       "Decides whether another computer may control your first mate or take work"
@@ -91807,6 +91808,80 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Updated: ${text}`;
   }
+  function feedWorkHoursCleared(input2) {
+    const computer = input2.computer;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${who}يأخذ ${computer} مجددًا في أي وقت العمل الذي يرسله التطبيق إليه من تلقاء نفسه`;
+      case "cs":
+        return `${who}${computer} znovu kdykoli přijímá práci, kterou mu aplikace sama posílá`;
+      case "de":
+        return `${who}Arbeit, die die App ${computer} von sich aus schickt, geht wieder jederzeit`;
+      case "es":
+        return `${who}${computer} vuelve a aceptar en cualquier momento el trabajo que la app le envía por su cuenta`;
+      case "fr":
+        return `${who}${computer} prend de nouveau à toute heure le travail que l’app lui envoie d’elle-même`;
+      case "ja":
+        return `${who}${computer} はアプリが自ら送る作業を再びいつでも引き受けます`;
+      case "ko":
+        return `${who}${computer}이(가) 앱이 알아서 보내는 작업을 다시 언제든 맡아요`;
+      case "pl":
+        return `${who}${computer} znów przyjmuje o każdej porze pracę, którą aplikacja sama mu wysyła`;
+      case "pt-BR":
+        return `${who}${computer} volta a aceitar a qualquer hora o trabalho que o app envia para ele por conta própria`;
+      case "ru":
+        return `${who}${computer} снова берёт в любое время работу, которую приложение само ему отправляет`;
+      case "vi":
+        return `${who}${computer} lại nhận công việc ứng dụng tự gửi cho nó vào bất kỳ lúc nào`;
+      case "zh-Hans":
+        return `${who}${computer} 重新随时接应用自行发给它的工作`;
+      case "zh-Hant":
+        return `${who}${computer} 重新隨時接應用程式自行傳給它的工作`;
+      case "en-XA":
+        return `[${who}${computer} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ öñ îţš öŵñ áţ áñý ţîɱé áĝáîñ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${who}${computer}‮ takes work the app sends it on its own at any time again‬`;
+    }
+    return `${who}${computer} takes work the app sends it on its own at any time again`;
+  }
+  function feedWorkHoursSet(input2) {
+    const computer = input2.computer;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${who}ضُبطت الساعات التي يأخذ فيها ${computer} العمل الذي يرسله التطبيق إليه من تلقاء نفسه`;
+      case "cs":
+        return `${who}nastavena doba, kdy ${computer} přijímá práci, kterou mu aplikace sama posílá`;
+      case "de":
+        return `${who}Zeiten festgelegt, zu denen die App ${computer} von sich aus Arbeit schickt`;
+      case "es":
+        return `${who}fijó el horario en que ${computer} acepta el trabajo que la app le envía por su cuenta`;
+      case "fr":
+        return `${who}a défini les horaires où ${computer} prend le travail que l’app lui envoie d’elle-même`;
+      case "ja":
+        return `${who}アプリが自ら送る作業を ${computer} が引き受ける時間帯を設定`;
+      case "ko":
+        return `${who}${computer}이(가) 앱이 알아서 보내는 작업을 맡는 시간을 정했어요`;
+      case "pl":
+        return `${who}ustawiono godziny, w których ${computer} przyjmuje pracę, którą aplikacja sama mu wysyła`;
+      case "pt-BR":
+        return `${who}definiu o horário em que ${computer} aceita o trabalho que o app envia para ele por conta própria`;
+      case "ru":
+        return `${who}заданы часы, когда ${computer} берёт работу, которую приложение само ему отправляет`;
+      case "vi":
+        return `${who}đã đặt khung giờ ${computer} nhận công việc ứng dụng tự gửi cho nó`;
+      case "zh-Hans":
+        return `${who}设置了 ${computer} 接应用自行发给它的工作的时段`;
+      case "zh-Hant":
+        return `${who}設定了 ${computer} 接應用程式自行傳給它的工作的時段`;
+      case "en-XA":
+        return `[${who}šéţ ţĥé ĥöûŕš ${computer} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ öñ îţš öŵñ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${who}‮set the hours ‬${computer}‮ takes work the app sends it on its own‬`;
+    }
+    return `${who}set the hours ${computer} takes work the app sends it on its own`;
+  }
   function feedWriteNotSentOnWords(input2) {
     const call = input2.call;
     const place = input2.place;
@@ -116289,6 +116364,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تغيير الساعات التي يأخذ فيها حاسوب العمل الذي يرسله التطبيق إليه من تلقاء نفسه`;
+      case "cs":
+        return `Změnit dobu, kdy počítač přijímá práci, kterou mu aplikace sama posílá`;
       case "de":
         return `Zeiten ändern, zu denen ein Computer Arbeit übernimmt, die die App von sich aus schickt`;
       case "es":
@@ -122466,6 +122543,590 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Continues on ${computer}: your standing directions allow it there again.`;
   }
+  function placeHoursWait(input2) {
+    const computer = input2.computer;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها ${computer} العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy počítač ${computer} přijímá práci, kterou mu aplikace posílá; znovu začne v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App ${computer} Arbeit schickt; sie beginnen wieder um ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que ${computer} acepta el trabajo que la app le envía, que vuelve a abrirse a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où ${computer} prend le travail que l’app lui envoie, qui rouvrent à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業を ${computer} が引き受ける時間帯を待っています。次は ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `${computer}이(가) 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ${computer} przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów o ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que ${computer} aceita o trabalho que o app envia para ele, que abre de novo às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда ${computer} берёт работу, которую ему отправляет приложение; они снова начнутся в ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ ${computer} nhận công việc ứng dụng gửi cho nó, mở lại lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待 ${computer} 接应用发给它的工作的时段，下次在 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待 ${computer} 接應用程式傳給它的工作的時段，下次在 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ${computer} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours ‬${computer}‮ takes work the app sends it, which next open at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours ${computer} takes work the app sends it, which next open at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitFriday(input2) {
+    const computer = input2.computer;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها ${computer} العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الجمعة عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy počítač ${computer} přijímá práci, kterou mu aplikace posílá; znovu začne v pátek v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App ${computer} Arbeit schickt; sie beginnen wieder: Freitag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que ${computer} acepta el trabajo que la app le envía, que vuelve a abrirse el viernes a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où ${computer} prend le travail que l’app lui envoie, qui rouvrent vendredi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業を ${computer} が引き受ける時間帯を待っています。次は金曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `${computer}이(가) 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 금요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ${computer} przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: piątek, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que ${computer} aceita o trabalho que o app envia para ele, que abre de novo: sexta-feira, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда ${computer} берёт работу, которую ему отправляет приложение; они снова начнутся: пятница, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ ${computer} nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Sáu lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待 ${computer} 接应用发给它的工作的时段，下次在星期五 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待 ${computer} 接應用程式傳給它的工作的時段，下次在星期五 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ${computer} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Ƒŕîðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours ‬${computer}‮ takes work the app sends it, which next open on Friday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours ${computer} takes work the app sends it, which next open on Friday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitFridayHere(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها هذا الحاسوب العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الجمعة عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy tento počítač přijímá práci, kterou mu aplikace posílá; znovu začne v pátek v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App diesem Computer Arbeit schickt; sie beginnen wieder: Freitag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que esta computadora acepta el trabajo que la app le envía, que vuelve a abrirse el viernes a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où cet ordinateur prend le travail que l’app lui envoie, qui rouvrent vendredi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業をこのコンピューターが引き受ける時間帯を待っています。次は金曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `이 컴퓨터가 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 금요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ten komputer przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: piątek, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que este computador aceita o trabalho que o app envia para ele, que abre de novo: sexta-feira, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда этот компьютер берёт работу, которую ему отправляет приложение; они снова начнутся: пятница, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ máy tính này nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Sáu lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待这台电脑接应用发给它的工作的时段，下次在星期五 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待這台電腦接應用程式傳給它的工作的時段，下次在星期五 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Ƒŕîðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours this computer takes work the app sends it, which next open on Friday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours this computer takes work the app sends it, which next open on Friday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitHere(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها هذا الحاسوب العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy tento počítač přijímá práci, kterou mu aplikace posílá; znovu začne v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App diesem Computer Arbeit schickt; sie beginnen wieder um ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que esta computadora acepta el trabajo que la app le envía, que vuelve a abrirse a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où cet ordinateur prend le travail que l’app lui envoie, qui rouvrent à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業をこのコンピューターが引き受ける時間帯を待っています。次は ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `이 컴퓨터가 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ten komputer przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów o ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que este computador aceita o trabalho que o app envia para ele, que abre de novo às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда этот компьютер берёт работу, которую ему отправляет приложение; они снова начнутся в ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ máy tính này nhận công việc ứng dụng gửi cho nó, mở lại lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待这台电脑接应用发给它的工作的时段，下次在 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待這台電腦接應用程式傳給它的工作的時段，下次在 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours this computer takes work the app sends it, which next open at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours this computer takes work the app sends it, which next open at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitMonday(input2) {
+    const computer = input2.computer;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها ${computer} العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الإثنين عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy počítač ${computer} přijímá práci, kterou mu aplikace posílá; znovu začne v pondělí v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App ${computer} Arbeit schickt; sie beginnen wieder: Montag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que ${computer} acepta el trabajo que la app le envía, que vuelve a abrirse el lunes a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où ${computer} prend le travail que l’app lui envoie, qui rouvrent lundi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業を ${computer} が引き受ける時間帯を待っています。次は月曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `${computer}이(가) 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 월요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ${computer} przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: poniedziałek, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que ${computer} aceita o trabalho que o app envia para ele, que abre de novo: segunda-feira, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда ${computer} берёт работу, которую ему отправляет приложение; они снова начнутся: понедельник, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ ${computer} nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Hai lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待 ${computer} 接应用发给它的工作的时段，下次在星期一 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待 ${computer} 接應用程式傳給它的工作的時段，下次在星期一 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ${computer} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Ṁöñðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours ‬${computer}‮ takes work the app sends it, which next open on Monday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours ${computer} takes work the app sends it, which next open on Monday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitMondayHere(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها هذا الحاسوب العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الإثنين عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy tento počítač přijímá práci, kterou mu aplikace posílá; znovu začne v pondělí v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App diesem Computer Arbeit schickt; sie beginnen wieder: Montag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que esta computadora acepta el trabajo que la app le envía, que vuelve a abrirse el lunes a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où cet ordinateur prend le travail que l’app lui envoie, qui rouvrent lundi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業をこのコンピューターが引き受ける時間帯を待っています。次は月曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `이 컴퓨터가 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 월요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ten komputer przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: poniedziałek, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que este computador aceita o trabalho que o app envia para ele, que abre de novo: segunda-feira, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда этот компьютер берёт работу, которую ему отправляет приложение; они снова начнутся: понедельник, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ máy tính này nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Hai lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待这台电脑接应用发给它的工作的时段，下次在星期一 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待這台電腦接應用程式傳給它的工作的時段，下次在星期一 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Ṁöñðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours this computer takes work the app sends it, which next open on Monday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours this computer takes work the app sends it, which next open on Monday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitSaturday(input2) {
+    const computer = input2.computer;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها ${computer} العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم السبت عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy počítač ${computer} přijímá práci, kterou mu aplikace posílá; znovu začne v sobotu v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App ${computer} Arbeit schickt; sie beginnen wieder: Samstag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que ${computer} acepta el trabajo que la app le envía, que vuelve a abrirse el sábado a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où ${computer} prend le travail que l’app lui envoie, qui rouvrent samedi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業を ${computer} が引き受ける時間帯を待っています。次は土曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `${computer}이(가) 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 토요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ${computer} przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: sobota, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que ${computer} aceita o trabalho que o app envia para ele, que abre de novo: sábado, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда ${computer} берёт работу, которую ему отправляет приложение; они снова начнутся: суббота, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ ${computer} nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Bảy lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待 ${computer} 接应用发给它的工作的时段，下次在星期六 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待 ${computer} 接應用程式傳給它的工作的時段，下次在星期六 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ${computer} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Šáţûŕðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours ‬${computer}‮ takes work the app sends it, which next open on Saturday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours ${computer} takes work the app sends it, which next open on Saturday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitSaturdayHere(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها هذا الحاسوب العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم السبت عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy tento počítač přijímá práci, kterou mu aplikace posílá; znovu začne v sobotu v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App diesem Computer Arbeit schickt; sie beginnen wieder: Samstag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que esta computadora acepta el trabajo que la app le envía, que vuelve a abrirse el sábado a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où cet ordinateur prend le travail que l’app lui envoie, qui rouvrent samedi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業をこのコンピューターが引き受ける時間帯を待っています。次は土曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `이 컴퓨터가 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 토요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ten komputer przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: sobota, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que este computador aceita o trabalho que o app envia para ele, que abre de novo: sábado, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда этот компьютер берёт работу, которую ему отправляет приложение; они снова начнутся: суббота, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ máy tính này nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Bảy lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待这台电脑接应用发给它的工作的时段，下次在星期六 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待這台電腦接應用程式傳給它的工作的時段，下次在星期六 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Šáţûŕðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours this computer takes work the app sends it, which next open on Saturday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours this computer takes work the app sends it, which next open on Saturday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitSunday(input2) {
+    const computer = input2.computer;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها ${computer} العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الأحد عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy počítač ${computer} přijímá práci, kterou mu aplikace posílá; znovu začne v neděli v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App ${computer} Arbeit schickt; sie beginnen wieder: Sonntag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que ${computer} acepta el trabajo que la app le envía, que vuelve a abrirse el domingo a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où ${computer} prend le travail que l’app lui envoie, qui rouvrent dimanche à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業を ${computer} が引き受ける時間帯を待っています。次は日曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `${computer}이(가) 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 일요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ${computer} przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: niedziela, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que ${computer} aceita o trabalho que o app envia para ele, que abre de novo: domingo, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда ${computer} берёт работу, которую ему отправляет приложение; они снова начнутся: воскресенье, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ ${computer} nhận công việc ứng dụng gửi cho nó, mở lại vào Chủ Nhật lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待 ${computer} 接应用发给它的工作的时段，下次在星期日 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待 ${computer} 接應用程式傳給它的工作的時段，下次在星期日 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ${computer} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Šûñðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours ‬${computer}‮ takes work the app sends it, which next open on Sunday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours ${computer} takes work the app sends it, which next open on Sunday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitSundayHere(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها هذا الحاسوب العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الأحد عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy tento počítač přijímá práci, kterou mu aplikace posílá; znovu začne v neděli v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App diesem Computer Arbeit schickt; sie beginnen wieder: Sonntag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que esta computadora acepta el trabajo que la app le envía, que vuelve a abrirse el domingo a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où cet ordinateur prend le travail que l’app lui envoie, qui rouvrent dimanche à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業をこのコンピューターが引き受ける時間帯を待っています。次は日曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `이 컴퓨터가 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 일요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ten komputer przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: niedziela, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que este computador aceita o trabalho que o app envia para ele, que abre de novo: domingo, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда этот компьютер берёт работу, которую ему отправляет приложение; они снова начнутся: воскресенье, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ máy tính này nhận công việc ứng dụng gửi cho nó, mở lại vào Chủ Nhật lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待这台电脑接应用发给它的工作的时段，下次在星期日 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待這台電腦接應用程式傳給它的工作的時段，下次在星期日 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Šûñðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours this computer takes work the app sends it, which next open on Sunday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours this computer takes work the app sends it, which next open on Sunday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitThursday(input2) {
+    const computer = input2.computer;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها ${computer} العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الخميس عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy počítač ${computer} přijímá práci, kterou mu aplikace posílá; znovu začne ve čtvrtek v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App ${computer} Arbeit schickt; sie beginnen wieder: Donnerstag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que ${computer} acepta el trabajo que la app le envía, que vuelve a abrirse el jueves a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où ${computer} prend le travail que l’app lui envoie, qui rouvrent jeudi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業を ${computer} が引き受ける時間帯を待っています。次は木曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `${computer}이(가) 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 목요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ${computer} przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: czwartek, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que ${computer} aceita o trabalho que o app envia para ele, que abre de novo: quinta-feira, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда ${computer} берёт работу, которую ему отправляет приложение; они снова начнутся: четверг, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ ${computer} nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Năm lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待 ${computer} 接应用发给它的工作的时段，下次在星期四 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待 ${computer} 接應用程式傳給它的工作的時段，下次在星期四 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ${computer} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Ţĥûŕšðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours ‬${computer}‮ takes work the app sends it, which next open on Thursday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours ${computer} takes work the app sends it, which next open on Thursday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitThursdayHere(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها هذا الحاسوب العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الخميس عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy tento počítač přijímá práci, kterou mu aplikace posílá; znovu začne ve čtvrtek v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App diesem Computer Arbeit schickt; sie beginnen wieder: Donnerstag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que esta computadora acepta el trabajo que la app le envía, que vuelve a abrirse el jueves a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où cet ordinateur prend le travail que l’app lui envoie, qui rouvrent jeudi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業をこのコンピューターが引き受ける時間帯を待っています。次は木曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `이 컴퓨터가 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 목요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ten komputer przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: czwartek, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que este computador aceita o trabalho que o app envia para ele, que abre de novo: quinta-feira, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда этот компьютер берёт работу, которую ему отправляет приложение; они снова начнутся: четверг, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ máy tính này nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Năm lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待这台电脑接应用发给它的工作的时段，下次在星期四 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待這台電腦接應用程式傳給它的工作的時段，下次在星期四 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Ţĥûŕšðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours this computer takes work the app sends it, which next open on Thursday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours this computer takes work the app sends it, which next open on Thursday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitTuesday(input2) {
+    const computer = input2.computer;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها ${computer} العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الثلاثاء عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy počítač ${computer} přijímá práci, kterou mu aplikace posílá; znovu začne v úterý v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App ${computer} Arbeit schickt; sie beginnen wieder: Dienstag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que ${computer} acepta el trabajo que la app le envía, que vuelve a abrirse el martes a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où ${computer} prend le travail que l’app lui envoie, qui rouvrent mardi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業を ${computer} が引き受ける時間帯を待っています。次は火曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `${computer}이(가) 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 화요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ${computer} przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: wtorek, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que ${computer} aceita o trabalho que o app envia para ele, que abre de novo: terça-feira, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда ${computer} берёт работу, которую ему отправляет приложение; они снова начнутся: вторник, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ ${computer} nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Ba lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待 ${computer} 接应用发给它的工作的时段，下次在星期二 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待 ${computer} 接應用程式傳給它的工作的時段，下次在星期二 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ${computer} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Ţûéšðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours ‬${computer}‮ takes work the app sends it, which next open on Tuesday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours ${computer} takes work the app sends it, which next open on Tuesday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitTuesdayHere(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها هذا الحاسوب العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الثلاثاء عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy tento počítač přijímá práci, kterou mu aplikace posílá; znovu začne v úterý v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App diesem Computer Arbeit schickt; sie beginnen wieder: Dienstag, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que esta computadora acepta el trabajo que la app le envía, que vuelve a abrirse el martes a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où cet ordinateur prend le travail que l’app lui envoie, qui rouvrent mardi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業をこのコンピューターが引き受ける時間帯を待っています。次は火曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `이 컴퓨터가 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 화요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ten komputer przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: wtorek, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que este computador aceita o trabalho que o app envia para ele, que abre de novo: terça-feira, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда этот компьютер берёт работу, которую ему отправляет приложение; они снова начнутся: вторник, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ máy tính này nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Ba lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待这台电脑接应用发给它的工作的时段，下次在星期二 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待這台電腦接應用程式傳給它的工作的時段，下次在星期二 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Ţûéšðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours this computer takes work the app sends it, which next open on Tuesday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours this computer takes work the app sends it, which next open on Tuesday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitWednesday(input2) {
+    const computer = input2.computer;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها ${computer} العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الأربعاء عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy počítač ${computer} přijímá práci, kterou mu aplikace posílá; znovu začne ve středu v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App ${computer} Arbeit schickt; sie beginnen wieder: Mittwoch, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que ${computer} acepta el trabajo que la app le envía, que vuelve a abrirse el miércoles a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où ${computer} prend le travail que l’app lui envoie, qui rouvrent mercredi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業を ${computer} が引き受ける時間帯を待っています。次は水曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `${computer}이(가) 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 수요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ${computer} przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: środa, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que ${computer} aceita o trabalho que o app envia para ele, que abre de novo: quarta-feira, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда ${computer} берёт работу, которую ему отправляет приложение; они снова начнутся: среда, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ ${computer} nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Tư lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待 ${computer} 接应用发给它的工作的时段，下次在星期三 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待 ${computer} 接應用程式傳給它的工作的時段，下次在星期三 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ${computer} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Ŵéðñéšðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours ‬${computer}‮ takes work the app sends it, which next open on Wednesday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours ${computer} takes work the app sends it, which next open on Wednesday at ${time2}. Existing work stays where it started.`;
+  }
+  function placeHoursWaitWednesdayHere(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار الساعات التي يأخذ فيها هذا الحاسوب العمل الذي يرسله التطبيق إليه، وتبدأ مجددًا يوم الأربعاء عند ${time2}. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na dobu, kdy tento počítač přijímá práci, kterou mu aplikace posílá; znovu začne ve středu v ${time2}. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf die Zeiten, zu denen die App diesem Computer Arbeit schickt; sie beginnen wieder: Mittwoch, ${time2}. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando el horario en que esta computadora acepta el trabajo que la app le envía, que vuelve a abrirse el miércoles a las ${time2}. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente des horaires où cet ordinateur prend le travail que l’app lui envoie, qui rouvrent mercredi à ${time2}. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `アプリが送る作業をこのコンピューターが引き受ける時間帯を待っています。次は水曜日の ${time2} に始まります。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `이 컴퓨터가 앱이 보내는 작업을 맡는 시간을 기다리는 중이에요. 다음 시작은 수요일 ${time2}이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na godziny, w których ten komputer przyjmuje pracę, którą aplikacja mu wysyła; zaczynają się znów: środa, ${time2}. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando o horário em que este computador aceita o trabalho que o app envia para ele, que abre de novo: quarta-feira, às ${time2}. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание часов, когда этот компьютер берёт работу, которую ему отправляет приложение; они снова начнутся: среда, ${time2}. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ khung giờ máy tính này nhận công việc ứng dụng gửi cho nó, mở lại vào Thứ Tư lúc ${time2}. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待这台电脑接应用发给它的工作的时段，下次在星期三 ${time2} 开始。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待這台電腦接應用程式傳給它的工作的時段，下次在星期三 ${time2} 開始。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ĥöûŕš ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ, ŵĥîçĥ ñéẋţ öþéñ öñ Ŵéðñéšðáý áţ ${time2}. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the hours this computer takes work the app sends it, which next open on Wednesday at ‬${time2}‮. Existing work stays where it started.‬`;
+    }
+    return `Waiting for the hours this computer takes work the app sends it, which next open on Wednesday at ${time2}. Existing work stays where it started.`;
+  }
   function placeModelWait() {
     switch (currentLanguage()) {
       case "ar":
@@ -123391,6 +124052,152 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting: no account it could use may run ‬${project}‮. Add ‬${project}‮ to an account's Use on in Settings → Intelligence.‬`;
     }
     return `Waiting: no account it could use may run ${project}. Add ${project} to an account's Use on in Settings → Intelligence.`;
+  }
+  function placeWorkHoursMoveAsked(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ستنتقل من ${from} إلى ${to} عند نهاية دورها: انتهت الساعات التي يأخذ فيها ${from} العمل الذي يرسله التطبيق إليه.`;
+      case "cs":
+        return `Na konci svého kola se přesune z počítače ${from} na počítač ${to}: doba, kdy počítač ${from} přijímá práci, kterou mu aplikace posílá, skončila.`;
+      case "de":
+        return `Zieht am Ende ihres Zugs von ${from} auf ${to} um: die Zeiten, zu denen die App ${from} Arbeit schickt, sind vorbei.`;
+      case "es":
+        return `Pasa de ${from} a ${to} al final de su turno: terminó el horario en que ${from} acepta el trabajo que la app le envía.`;
+      case "fr":
+        return `Passe de ${from} à ${to} à la fin de son tour : les horaires où ${from} prend le travail que l’app lui envoie sont terminés.`;
+      case "ja":
+        return `アプリが送る作業を ${from} が引き受ける時間帯が終わったため、ターンの終わりに ${from} から ${to} へ移ります。`;
+      case "ko":
+        return `${from}이(가) 앱이 보내는 작업을 맡는 시간이 끝나서 턴이 끝나면 ${from}에서 ${to}(으)로 옮겨요.`;
+      case "pl":
+        return `Na koniec swojej tury przeniesie się z ${from} na ${to}: skończyły się godziny, w których ${from} przyjmuje pracę, którą aplikacja mu wysyła.`;
+      case "pt-BR":
+        return `Passa de ${from} para ${to} no fim do turno: o horário em que ${from} aceita o trabalho que o app envia para ele acabou.`;
+      case "ru":
+        return `В конце своего хода перейдёт с ${from} на ${to}: часы, когда ${from} берёт работу, которую ему отправляет приложение, закончились.`;
+      case "vi":
+        return `Chuyển từ ${from} sang ${to} khi hết lượt: khung giờ ${from} nhận công việc ứng dụng gửi cho nó đã kết thúc.`;
+      case "zh-Hans":
+        return `${from} 接应用发给它的工作的时段已结束，将在本轮结束时从 ${from} 移到 ${to}。`;
+      case "zh-Hant":
+        return `${from} 接應用程式傳給它的工作的時段已結束，將在本輪結束時從 ${from} 移到 ${to}。`;
+      case "en-XA":
+        return `[Ṁöṽéš ƒŕöɱ ${from} ţö ${to} áţ îţš ţûŕñ'š éñð: ţĥé ĥöûŕš ${from} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ ĥáṽé éñðéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Moves from ‬${from}‮ to ‬${to}‮ at its turn's end: the hours ‬${from}‮ takes work the app sends it have ended.‬`;
+    }
+    return `Moves from ${from} to ${to} at its turn's end: the hours ${from} takes work the app sends it have ended.`;
+  }
+  function placeWorkHoursMoved(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقلت من ${from} إلى ${to}: كانت الساعات التي يأخذ فيها ${from} العمل الذي يرسله التطبيق إليه قد انتهت.`;
+      case "cs":
+        return `Přesunut z počítače ${from} na počítač ${to}: doba, kdy počítač ${from} přijímá práci, kterou mu aplikace posílá, skončila.`;
+      case "de":
+        return `Von ${from} auf ${to} umgezogen: die Zeiten, zu denen die App ${from} Arbeit schickt, waren vorbei.`;
+      case "es":
+        return `Pasó de ${from} a ${to}: había terminado el horario en que ${from} acepta el trabajo que la app le envía.`;
+      case "fr":
+        return `Passée de ${from} à ${to} : les horaires où ${from} prend le travail que l’app lui envoie étaient terminés.`;
+      case "ja":
+        return `アプリが送る作業を ${from} が引き受ける時間帯が終わっていたため、${from} から ${to} へ移りました。`;
+      case "ko":
+        return `${from}이(가) 앱이 보내는 작업을 맡는 시간이 끝나서 ${from}에서 ${to}(으)로 옮겼어요.`;
+      case "pl":
+        return `Przeniesiono z ${from} na ${to}: skończyły się godziny, w których ${from} przyjmuje pracę, którą aplikacja mu wysyła.`;
+      case "pt-BR":
+        return `Passou de ${from} para ${to}: o horário em que ${from} aceita o trabalho que o app envia para ele tinha acabado.`;
+      case "ru":
+        return `Перешла с ${from} на ${to}: часы, когда ${from} берёт работу, которую ему отправляет приложение, закончились.`;
+      case "vi":
+        return `Đã chuyển từ ${from} sang ${to}: khung giờ ${from} nhận công việc ứng dụng gửi cho nó đã kết thúc.`;
+      case "zh-Hans":
+        return `${from} 接应用发给它的工作的时段已结束，已从 ${from} 移到 ${to}。`;
+      case "zh-Hant":
+        return `${from} 接應用程式傳給它的工作的時段已結束，已從 ${from} 移到 ${to}。`;
+      case "en-XA":
+        return `[Ṁöṽéð ƒŕöɱ ${from} ţö ${to}: ţĥé ĥöûŕš ${from} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ ĥáð éñðéð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Moved from ‬${from}‮ to ‬${to}‮: the hours ‬${from}‮ takes work the app sends it had ended.‬`;
+    }
+    return `Moved from ${from} to ${to}: the hours ${from} takes work the app sends it had ended.`;
+  }
+  function placeWorkHoursPaused(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقفة مؤقتًا على ${computer} حتى تبدأ ساعات حاسوب للعمل الذي يرسله التطبيق إليه. تنتظر الرسائل إليها.`;
+      case "cs":
+        return `Pozastaven na počítači ${computer}, dokud některému počítači nezačne doba, kdy přijímá práci, kterou mu aplikace posílá. Zprávy pro něj čekají.`;
+      case "de":
+        return `Auf ${computer} pausiert, bis die Zeiten beginnen, zu denen die App einem Computer Arbeit schickt. Nachrichten an sie warten.`;
+      case "es":
+        return `En pausa en ${computer} hasta que se abra el horario de una computadora para el trabajo que la app le envía. Los mensajes para ella esperan.`;
+      case "fr":
+        return `En pause sur ${computer} jusqu’à ce que s’ouvrent les horaires d’un ordinateur pour le travail que l’app lui envoie. Les messages qui lui sont destinés attendent.`;
+      case "ja":
+        return `アプリが送る作業をいずれかのコンピューターが引き受ける時間帯になるまで ${computer} で一時停止しています。このタスクへのメッセージは待機します。`;
+      case "ko":
+        return `어느 컴퓨터든 앱이 보내는 작업을 맡는 시간이 될 때까지 ${computer}에서 일시 중지했어요. 이 작업에 보내는 메시지는 기다려요.`;
+      case "pl":
+        return `Wstrzymano na ${computer}, aż zaczną się godziny, w których jakiś komputer przyjmuje pracę, którą aplikacja mu wysyła. Wiadomości do niej czekają.`;
+      case "pt-BR":
+        return `Pausada em ${computer} até abrir o horário de um computador para o trabalho que o app envia para ele. As mensagens para ela aguardam.`;
+      case "ru":
+        return `Приостановлена на ${computer}, пока не начнутся часы, когда какой-либо компьютер берёт работу, которую ему отправляет приложение. Сообщения ей ждут.`;
+      case "vi":
+        return `Tạm dừng trên ${computer} đến khi một máy tính tới khung giờ nhận công việc ứng dụng gửi cho nó. Tin nhắn gửi đến nó sẽ chờ.`;
+      case "zh-Hans":
+        return `已在 ${computer} 上暂停，直到某台电脑接应用发给它的工作的时段开始。发给它的消息会等待。`;
+      case "zh-Hant":
+        return `已在 ${computer} 上暫停，直到某台電腦接應用程式傳給它的工作的時段開始。傳給它的訊息會等待。`;
+      case "en-XA":
+        return `[Þáûšéð öñ ${computer} ûñţîļ á çöɱþûţéŕ'š ĥöûŕš ƒöŕ ŵöŕķ ţĥé áþþ šéñðš îţ öþéñ. Ṁéššáĝéš ţö îţ ŵáîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Paused on ‬${computer}‮ until a computer's hours for work the app sends it open. Messages to it wait.‬`;
+    }
+    return `Paused on ${computer} until a computer's hours for work the app sends it open. Messages to it wait.`;
+  }
+  function placeWorkHoursResumed(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تستمر على ${computer}: بدأت ساعاته للعمل الذي يرسله التطبيق إليه مجددًا.`;
+      case "cs":
+        return `Pokračuje na počítači ${computer}: znovu začala doba, kdy přijímá práci, kterou mu aplikace posílá.`;
+      case "de":
+        return `Läuft auf ${computer} weiter: die Zeiten, zu denen die App ihm Arbeit schickt, haben wieder begonnen.`;
+      case "es":
+        return `Sigue en ${computer}: su horario para el trabajo que la app le envía vuelve a estar abierto.`;
+      case "fr":
+        return `Continue sur ${computer} : ses horaires pour le travail que l’app lui envoie sont de nouveau ouverts.`;
+      case "ja":
+        return `${computer} で続けます。アプリが送る作業を引き受ける時間帯が再び始まりました。`;
+      case "ko":
+        return `${computer}에서 계속해요. 앱이 보내는 작업을 맡는 시간이 다시 시작됐어요.`;
+      case "pl":
+        return `Kontynuuje na ${computer}: znów trwają jego godziny na pracę, którą aplikacja mu wysyła.`;
+      case "pt-BR":
+        return `Continua em ${computer}: o horário dele para o trabalho que o app envia para ele está aberto de novo.`;
+      case "ru":
+        return `Продолжает на ${computer}: снова идут его часы для работы, которую ему отправляет приложение.`;
+      case "vi":
+        return `Tiếp tục trên ${computer}: khung giờ nhận công việc ứng dụng gửi cho nó đã mở lại.`;
+      case "zh-Hans":
+        return `在 ${computer} 上继续：它接应用发给它的工作的时段已重新开始。`;
+      case "zh-Hant":
+        return `在 ${computer} 上繼續：它接應用程式傳給它的工作的時段已重新開始。`;
+      case "en-XA":
+        return `[Çöñţîñûéš öñ ${computer}: îţš ĥöûŕš ƒöŕ ŵöŕķ ţĥé áþþ šéñðš îţ áŕé öþéñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Continues on ‬${computer}‮: its hours for work the app sends it are open again.‬`;
+    }
+    return `Continues on ${computer}: its hours for work the app sends it are open again.`;
   }
   function planNeedEvent(input2) {
     const event = input2.event;
@@ -206340,6 +207147,718 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Its work cannot start: Infinitary on ‬${device}‮ is not allowed to run in the background. On a Mac, turn it on there in System Settings › General › Login Items.‬`;
     }
     return `Its work cannot start: Infinitary on ${device} is not allowed to run in the background. On a Mac, turn it on there in System Settings › General › Login Items.`;
+  }
+  function settingsDevicesWorkHoursAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة ساعات`;
+      case "cs":
+        return `Přidat dobu`;
+      case "de":
+        return `Zeiten hinzufügen`;
+      case "es":
+        return `Añadir horario`;
+      case "fr":
+        return `Ajouter une plage horaire`;
+      case "ja":
+        return `時間帯を追加`;
+      case "ko":
+        return `시간 추가`;
+      case "pl":
+        return `Dodaj godziny`;
+      case "pt-BR":
+        return `Adicionar horário`;
+      case "ru":
+        return `Добавить часы`;
+      case "vi":
+        return `Thêm khung giờ`;
+      case "zh-Hans":
+        return `添加时段`;
+      case "zh-Hant":
+        return `新增時段`;
+      case "en-XA":
+        return `[Åðð ĥöûŕš ~~~]`;
+      case "ar-XB":
+        return `‮Add hours‬`;
+    }
+    return `Add hours`;
+  }
+  function settingsDevicesWorkHoursAllDay(input2) {
+    const days = input2.days;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${days} طوال اليوم`;
+      case "cs":
+        return `${days} celý den`;
+      case "de":
+        return `${days} ganztägig`;
+      case "es":
+        return `${days} todo el día`;
+      case "fr":
+        return `${days} toute la journée`;
+      case "ja":
+        return `${days} 終日`;
+      case "ko":
+        return `${days} 종일`;
+      case "pl":
+        return `${days} cały dzień`;
+      case "pt-BR":
+        return `${days} o dia todo`;
+      case "ru":
+        return `${days} весь день`;
+      case "vi":
+        return `${days} cả ngày`;
+      case "zh-Hans":
+        return `${days} 全天`;
+      case "zh-Hant":
+        return `${days} 全天`;
+      case "en-XA":
+        return `[${days} áļļ ðáý ~~~]`;
+      case "ar-XB":
+        return `${days}‮ all day‬`;
+    }
+    return `${days} all day`;
+  }
+  function settingsDevicesWorkHoursAny() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يأخذ في أي وقت العمل الذي يرسله التطبيق إليه من تلقاء نفسه`;
+      case "cs":
+        return `Kdykoli přijímá práci, kterou mu aplikace sama posílá`;
+      case "de":
+        return `Übernimmt jederzeit Arbeit, die die App von sich aus schickt`;
+      case "es":
+        return `Acepta en cualquier momento el trabajo que la app le envía por su cuenta`;
+      case "fr":
+        return `Prend à toute heure le travail que l’app lui envoie d’elle-même`;
+      case "ja":
+        return `アプリが自ら送る作業をいつでも引き受けます`;
+      case "ko":
+        return `앱이 알아서 보내는 작업을 언제든 맡아요`;
+      case "pl":
+        return `Przyjmuje o każdej porze pracę, którą aplikacja sama mu wysyła`;
+      case "pt-BR":
+        return `Aceita a qualquer hora o trabalho que o app envia para ele por conta própria`;
+      case "ru":
+        return `Берёт в любое время работу, которую приложение само ему отправляет`;
+      case "vi":
+        return `Nhận công việc ứng dụng tự gửi cho nó vào bất kỳ lúc nào`;
+      case "zh-Hans":
+        return `随时接应用自行发给它的工作`;
+      case "zh-Hant":
+        return `隨時接應用程式自行傳給它的工作`;
+      case "en-XA":
+        return `[Ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ öñ îţš öŵñ áţ áñý ţîɱé ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Takes work the app sends it on its own at any time‬`;
+    }
+    return `Takes work the app sends it on its own at any time`;
+  }
+  function settingsDevicesWorkHoursAnyTime() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في أي وقت`;
+      case "cs":
+        return `Kdykoli`;
+      case "de":
+        return `Jederzeit`;
+      case "es":
+        return `En cualquier momento`;
+      case "fr":
+        return `À toute heure`;
+      case "ja":
+        return `いつでも`;
+      case "ko":
+        return `언제든`;
+      case "pl":
+        return `O każdej porze`;
+      case "pt-BR":
+        return `A qualquer hora`;
+      case "ru":
+        return `В любое время`;
+      case "vi":
+        return `Bất kỳ lúc nào`;
+      case "zh-Hans":
+        return `随时`;
+      case "zh-Hant":
+        return `隨時`;
+      case "en-XA":
+        return `[Åñý ţîɱé ~~~]`;
+      case "ar-XB":
+        return `‮Any time‬`;
+    }
+    return `Any time`;
+  }
+  function settingsDevicesWorkHoursAsk(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `متى يأخذ ${device} العمل الذي يرسله التطبيق إليه من تلقاء نفسه؟`;
+      case "cs":
+        return `Kdy má ${device} přijímat práci, kterou mu aplikace sama posílá?`;
+      case "de":
+        return `Wann soll ${device} Arbeit übernehmen, die die App von sich aus schickt?`;
+      case "es":
+        return `¿Cuándo debe ${device} aceptar el trabajo que la app le envía por su cuenta?`;
+      case "fr":
+        return `Quand ${device} doit-il prendre le travail que l’app lui envoie d’elle-même ?`;
+      case "ja":
+        return `${device} は、アプリが自ら送る作業をいつ引き受けますか？`;
+      case "ko":
+        return `${device}이(가) 앱이 알아서 보내는 작업을 언제 맡을까요?`;
+      case "pl":
+        return `Kiedy ${device} ma przyjmować pracę, którą aplikacja sama mu wysyła?`;
+      case "pt-BR":
+        return `Quando ${device} deve aceitar o trabalho que o app envia para ele por conta própria?`;
+      case "ru":
+        return `Когда ${device} должен брать работу, которую приложение само ему отправляет?`;
+      case "vi":
+        return `Khi nào ${device} nên nhận công việc ứng dụng tự gửi cho nó?`;
+      case "zh-Hans":
+        return `${device} 应在什么时候接应用自行发给它的工作？`;
+      case "zh-Hant":
+        return `${device} 應在什麼時候接應用程式自行傳給它的工作？`;
+      case "en-XA":
+        return `[Ŵĥéñ šĥöûļð ${device} ţáķé ŵöŕķ ţĥé áþþ šéñðš îţ öñ îţš öŵñ? ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When should ‬${device}‮ take work the app sends it on its own?‬`;
+    }
+    return `When should ${device} take work the app sends it on its own?`;
+  }
+  function settingsDevicesWorkHoursChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير الساعات`;
+      case "cs":
+        return `Změnit dobu`;
+      case "de":
+        return `Zeiten ändern`;
+      case "es":
+        return `Cambiar horario`;
+      case "fr":
+        return `Modifier les horaires`;
+      case "ja":
+        return `時間帯を変更`;
+      case "ko":
+        return `시간 바꾸기`;
+      case "pl":
+        return `Zmień godziny`;
+      case "pt-BR":
+        return `Alterar horário`;
+      case "ru":
+        return `Изменить часы`;
+      case "vi":
+        return `Đổi khung giờ`;
+      case "zh-Hans":
+        return `更改时段`;
+      case "zh-Hant":
+        return `變更時段`;
+      case "en-XA":
+        return `[Çĥáñĝé ĥöûŕš ~~~~]`;
+      case "ar-XB":
+        return `‮Change hours‬`;
+    }
+    return `Change hours`;
+  }
+  function settingsDevicesWorkHoursChangeNamed(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير الساعات التي يأخذ فيها ${device} العمل الذي يرسله التطبيق إليه من تلقاء نفسه`;
+      case "cs":
+        return `Změnit dobu, kdy ${device} přijímá práci, kterou mu aplikace sama posílá`;
+      case "de":
+        return `Zeiten ändern, zu denen ${device} Arbeit übernimmt, die die App von sich aus schickt`;
+      case "es":
+        return `Cambiar el horario en que ${device} acepta el trabajo que la app le envía por su cuenta`;
+      case "fr":
+        return `Modifier les horaires où ${device} prend le travail que l’app lui envoie d’elle-même`;
+      case "ja":
+        return `アプリが自ら送る作業を ${device} が引き受ける時間帯を変更`;
+      case "ko":
+        return `${device}이(가) 앱이 알아서 보내는 작업을 맡는 시간 바꾸기`;
+      case "pl":
+        return `Zmień godziny, w których ${device} przyjmuje pracę, którą aplikacja sama mu wysyła`;
+      case "pt-BR":
+        return `Alterar o horário em que ${device} aceita o trabalho que o app envia para ele por conta própria`;
+      case "ru":
+        return `Изменить часы, когда ${device} берёт работу, которую приложение само ему отправляет`;
+      case "vi":
+        return `Đổi khung giờ ${device} nhận công việc ứng dụng tự gửi cho nó`;
+      case "zh-Hans":
+        return `更改 ${device} 接应用自行发给它的工作的时段`;
+      case "zh-Hant":
+        return `變更 ${device} 接應用程式自行傳給它的工作的時段`;
+      case "en-XA":
+        return `[Çĥáñĝé ţĥé ĥöûŕš ${device} ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ öñ îţš öŵñ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Change the hours ‬${device}‮ takes work the app sends it on its own‬`;
+    }
+    return `Change the hours ${device} takes work the app sends it on its own`;
+  }
+  function settingsDevicesWorkHoursDays(input2) {
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الساعات ${number2}`;
+      case "cs":
+        return `Doba ${number2}`;
+      case "de":
+        return `Zeiten ${number2}`;
+      case "es":
+        return `Horario ${number2}`;
+      case "fr":
+        return `Plage horaire ${number2}`;
+      case "ja":
+        return `時間帯 ${number2}`;
+      case "ko":
+        return `시간 ${number2}`;
+      case "pl":
+        return `Godziny ${number2}`;
+      case "pt-BR":
+        return `Horário ${number2}`;
+      case "ru":
+        return `Часы ${number2}`;
+      case "vi":
+        return `Khung giờ ${number2}`;
+      case "zh-Hans":
+        return `时段 ${number2}`;
+      case "zh-Hant":
+        return `時段 ${number2}`;
+      case "en-XA":
+        return `[Ĥöûŕš ${number2} ~~]`;
+      case "ar-XB":
+        return `‮Hours ‬${number2}`;
+    }
+    return `Hours ${number2}`;
+  }
+  function settingsDevicesWorkHoursEveryDay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم`;
+      case "cs":
+        return `každý den`;
+      case "de":
+        return `jeden Tag`;
+      case "es":
+        return `todos los días`;
+      case "fr":
+        return `tous les jours`;
+      case "ja":
+        return `毎日`;
+      case "ko":
+        return `매일`;
+      case "pl":
+        return `codziennie`;
+      case "pt-BR":
+        return `todos os dias`;
+      case "ru":
+        return `каждый день`;
+      case "vi":
+        return `mỗi ngày`;
+      case "zh-Hans":
+        return `每天`;
+      case "zh-Hant":
+        return `每天`;
+      case "en-XA":
+        return `[éṽéŕý ðáý ~~~]`;
+      case "ar-XB":
+        return `‮every day‬`;
+    }
+    return `every day`;
+  }
+  function settingsDevicesWorkHoursFrom() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من`;
+      case "cs":
+        return `Od`;
+      case "de":
+        return `Von`;
+      case "es":
+        return `Desde`;
+      case "fr":
+        return `De`;
+      case "ja":
+        return `開始`;
+      case "ko":
+        return `시작`;
+      case "pl":
+        return `Od`;
+      case "pt-BR":
+        return `De`;
+      case "ru":
+        return `С`;
+      case "vi":
+        return `Từ`;
+      case "zh-Hans":
+        return `从`;
+      case "zh-Hant":
+        return `從`;
+      case "en-XA":
+        return `[Ƒŕöɱ ~~]`;
+      case "ar-XB":
+        return `‮From‬`;
+    }
+    return `From`;
+  }
+  function settingsDevicesWorkHoursNoDays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر يومًا واحدًا على الأقل لكل مجموعة ساعات.`;
+      case "cs":
+        return `U každé doby vyberte alespoň jeden den.`;
+      case "de":
+        return `Wähl für jeden Zeitraum mindestens einen Tag.`;
+      case "es":
+        return `Elige al menos un día para cada horario.`;
+      case "fr":
+        return `Choisissez au moins un jour pour chaque plage horaire.`;
+      case "ja":
+        return `各時間帯に少なくとも1日を選んでください。`;
+      case "ko":
+        return `시간마다 요일을 하나 이상 골라 주세요.`;
+      case "pl":
+        return `Wybierz co najmniej jeden dzień dla każdego zestawu godzin.`;
+      case "pt-BR":
+        return `Escolha pelo menos um dia para cada horário.`;
+      case "ru":
+        return `Выберите хотя бы один день для каждого набора часов.`;
+      case "vi":
+        return `Hãy chọn ít nhất một ngày cho mỗi khung giờ.`;
+      case "zh-Hans":
+        return `请为每个时段至少选择一天。`;
+      case "zh-Hant":
+        return `請為每個時段至少選擇一天。`;
+      case "en-XA":
+        return `[Þîçķ áţ ļéášţ öñé ðáý ƒöŕ éáçĥ šéţ öƒ ĥöûŕš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick at least one day for each set of hours.‬`;
+    }
+    return `Pick at least one day for each set of hours.`;
+  }
+  function settingsDevicesWorkHoursOnly(input2) {
+    const hours = input2.hours;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يأخذ العمل الذي يرسله التطبيق إليه من تلقاء نفسه فقط ${hours}`;
+      case "cs":
+        return `Práci, kterou mu aplikace sama posílá, přijímá jen ${hours}`;
+      case "de":
+        return `Übernimmt Arbeit, die die App von sich aus schickt, nur ${hours}`;
+      case "es":
+        return `Acepta el trabajo que la app le envía por su cuenta solo ${hours}`;
+      case "fr":
+        return `Prend le travail que l’app lui envoie d’elle-même uniquement ${hours}`;
+      case "ja":
+        return `アプリが自ら送る作業を ${hours} のみ引き受けます`;
+      case "ko":
+        return `앱이 알아서 보내는 작업을 ${hours}에만 맡아요`;
+      case "pl":
+        return `Przyjmuje pracę, którą aplikacja sama mu wysyła, tylko ${hours}`;
+      case "pt-BR":
+        return `Aceita o trabalho que o app envia para ele por conta própria somente ${hours}`;
+      case "ru":
+        return `Берёт работу, которую приложение само ему отправляет, только ${hours}`;
+      case "vi":
+        return `Chỉ nhận công việc ứng dụng tự gửi cho nó ${hours}`;
+      case "zh-Hans":
+        return `仅在 ${hours} 接应用自行发给它的工作`;
+      case "zh-Hant":
+        return `僅在 ${hours} 接應用程式自行傳給它的工作`;
+      case "en-XA":
+        return `[Ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ öñ îţš öŵñ öñļý ${hours} ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Takes work the app sends it on its own only ‬${hours}`;
+    }
+    return `Takes work the app sends it on its own only ${hours}`;
+  }
+  function settingsDevicesWorkHoursOnlyZone(input2) {
+    const hours = input2.hours;
+    const zone = input2.zone;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يأخذ العمل الذي يرسله التطبيق إليه من تلقاء نفسه فقط ${hours} (بتوقيت ${zone})`;
+      case "cs":
+        return `Práci, kterou mu aplikace sama posílá, přijímá jen ${hours} (časové pásmo ${zone})`;
+      case "de":
+        return `Übernimmt Arbeit, die die App von sich aus schickt, nur ${hours} (Zeitzone ${zone})`;
+      case "es":
+        return `Acepta el trabajo que la app le envía por su cuenta solo ${hours} (hora de ${zone})`;
+      case "fr":
+        return `Prend le travail que l’app lui envoie d’elle-même uniquement ${hours} (heure de ${zone})`;
+      case "ja":
+        return `アプリが自ら送る作業を ${hours}（${zone} の時刻）のみ引き受けます`;
+      case "ko":
+        return `앱이 알아서 보내는 작업을 ${hours}에만 맡아요(${zone} 기준)`;
+      case "pl":
+        return `Przyjmuje pracę, którą aplikacja sama mu wysyła, tylko ${hours} (czas w strefie ${zone})`;
+      case "pt-BR":
+        return `Aceita o trabalho que o app envia para ele por conta própria somente ${hours} (horário de ${zone})`;
+      case "ru":
+        return `Берёт работу, которую приложение само ему отправляет, только ${hours} (время в поясе ${zone})`;
+      case "vi":
+        return `Chỉ nhận công việc ứng dụng tự gửi cho nó ${hours} (giờ ${zone})`;
+      case "zh-Hans":
+        return `仅在 ${hours}（${zone} 时间）接应用自行发给它的工作`;
+      case "zh-Hant":
+        return `僅在 ${hours}（${zone} 時間）接應用程式自行傳給它的工作`;
+      case "en-XA":
+        return `[Ţáķéš ŵöŕķ ţĥé áþþ šéñðš îţ öñ îţš öŵñ öñļý ${hours} (${zone} ţîɱé) ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Takes work the app sends it on its own only ‬${hours}‮ (‬${zone}‮ time)‬`;
+    }
+    return `Takes work the app sends it on its own only ${hours} (${zone} time)`;
+  }
+  function settingsDevicesWorkHoursRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة`;
+      case "cs":
+        return `Odebrat`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `제거`;
+      case "pl":
+        return `Usuń`;
+      case "pt-BR":
+        return `Remover`;
+      case "ru":
+        return `Удалить`;
+      case "vi":
+        return `Gỡ bỏ`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function settingsDevicesWorkHoursRemoveNamed(input2) {
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة الساعات ${number2}`;
+      case "cs":
+        return `Odebrat dobu ${number2}`;
+      case "de":
+        return `Zeiten ${number2} entfernen`;
+      case "es":
+        return `Quitar horario ${number2}`;
+      case "fr":
+        return `Retirer la plage horaire ${number2}`;
+      case "ja":
+        return `時間帯 ${number2} を削除`;
+      case "ko":
+        return `시간 ${number2} 제거`;
+      case "pl":
+        return `Usuń godziny ${number2}`;
+      case "pt-BR":
+        return `Remover horário ${number2}`;
+      case "ru":
+        return `Удалить часы ${number2}`;
+      case "vi":
+        return `Gỡ bỏ khung giờ ${number2}`;
+      case "zh-Hans":
+        return `移除时段 ${number2}`;
+      case "zh-Hant":
+        return `移除時段 ${number2}`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ĥöûŕš ${number2} ~~~~~]`;
+      case "ar-XB":
+        return `‮Remove hours ‬${number2}`;
+    }
+    return `Remove hours ${number2}`;
+  }
+  function settingsDevicesWorkHoursSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ الساعات`;
+      case "cs":
+        return `Uložit dobu`;
+      case "de":
+        return `Zeiten speichern`;
+      case "es":
+        return `Guardar horario`;
+      case "fr":
+        return `Enregistrer les horaires`;
+      case "ja":
+        return `時間帯を保存`;
+      case "ko":
+        return `시간 저장`;
+      case "pl":
+        return `Zapisz godziny`;
+      case "pt-BR":
+        return `Salvar horário`;
+      case "ru":
+        return `Сохранить часы`;
+      case "vi":
+        return `Lưu khung giờ`;
+      case "zh-Hans":
+        return `保存时段`;
+      case "zh-Hant":
+        return `儲存時段`;
+      case "en-XA":
+        return `[Šáṽé ĥöûŕš ~~~~]`;
+      case "ar-XB":
+        return `‮Save hours‬`;
+    }
+    return `Save hours`;
+  }
+  function settingsDevicesWorkHoursSay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خارج هذه الساعات ينتظر التطبيق أو يختار حاسوبًا آخر. العمل الذي ترسله إليه باسمه، أو تبدؤه بـ «ابدأ الآن»، يذهب في أي وقت كما كان. النهاية قبل البداية تمتد إلى ما بعد منتصف الليل.`;
+      case "cs":
+        return `Mimo tuto dobu aplikace čeká nebo vybere jiný počítač. Práce, kterou na něj pošlete jménem nebo spustíte tlačítkem „Spustit hned“, se spustí kdykoli. Konec před začátkem znamená, že doba přesahuje půlnoc.`;
+      case "de":
+        return `Außerhalb dieser Zeiten wartet die App oder wählt einen anderen Computer. Arbeit, die du ihm mit Namen schickst oder mit „Jetzt starten“ beginnst, geht weiterhin jederzeit. Ein Ende vor dem Beginn reicht über Mitternacht hinaus.`;
+      case "es":
+        return `Fuera de este horario, la app espera o elige otra computadora. El trabajo que le envías por su nombre, o que empiezas con Empezar ahora, sigue yendo en cualquier momento. Un final anterior al inicio pasa de la medianoche.`;
+      case "fr":
+        return `En dehors de ces horaires, l’app attend ou choisit un autre ordinateur. Le travail que vous lui envoyez par son nom, ou que vous lancez avec Démarrer maintenant, part toujours à toute heure. Une fin avant le début passe minuit.`;
+      case "ja":
+        return `この時間帯以外は、アプリが待つか別のコンピューターを選びます。名前を指定して送る作業や「今すぐ開始」で始める作業は、これまでどおりいつでも進みます。終了が開始より前の場合は深夜0時をまたぎます。`;
+      case "ko":
+        return `이 시간 밖에서는 앱이 기다리거나 다른 컴퓨터를 골라요. 이름을 지정해 보내거나 지금 시작으로 시작한 작업은 여전히 언제든 진행돼요. 종료가 시작보다 이르면 자정을 넘겨요.`;
+      case "pl":
+        return `Poza tymi godzinami aplikacja czeka albo wybiera inny komputer. Praca, którą wysyłasz do niego po nazwie albo zaczynasz przyciskiem Uruchom teraz, nadal idzie o każdej porze. Koniec przed początkiem sięga po północy.`;
+      case "pt-BR":
+        return `Fora deste horário, o app espera ou escolhe outro computador. O trabalho que você envia para ele pelo nome, ou começa com Começar agora, continua indo a qualquer hora. Um fim antes do início passa da meia-noite.`;
+      case "ru":
+        return `Вне этих часов приложение ждёт или выбирает другой компьютер. Работа, которую вы отправляете ему по имени или запускаете кнопкой «Запустить сейчас», по-прежнему идёт в любое время. Конец раньше начала переходит за полночь.`;
+      case "vi":
+        return `Ngoài các khung giờ này, ứng dụng sẽ chờ hoặc chọn máy tính khác. Công việc bạn gửi cho nó theo tên, hoặc bắt đầu bằng Bắt đầu ngay, vẫn đi vào bất kỳ lúc nào. Giờ kết thúc trước giờ bắt đầu sẽ kéo qua nửa đêm.`;
+      case "zh-Hans":
+        return `在这些时段以外，应用会等待或另选一台电脑。你按名称发给它的工作，或用“立即开始”开始的工作，仍随时进行。结束早于开始则跨过午夜。`;
+      case "zh-Hant":
+        return `在這些時段以外，應用程式會等待或另選一台電腦。你依名稱傳給它的工作，或用「立即開始」開始的工作，仍隨時進行。結束早於開始則跨過午夜。`;
+      case "en-XA":
+        return `[Öûţšîðé ţĥéšé ĥöûŕš ţĥé áþþ ŵáîţš öŕ þîçķš áñöţĥéŕ çöɱþûţéŕ. Ŵöŕķ ýöû šéñð ţö îţ ƀý ñáɱé, öŕ šţáŕţ ŵîţĥ Šţáŕţ ñöŵ, šţîļļ ĝöéš áţ áñý ţîɱé. Åñ éñð ƀéƒöŕé ţĥé šţáŕţ ŕûñš þášţ ɱîðñîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Outside these hours the app waits or picks another computer. Work you send to it by name, or start with Start now, still goes at any time. An end before the start runs past midnight.‬`;
+    }
+    return `Outside these hours the app waits or picks another computer. Work you send to it by name, or start with Start now, still goes at any time. An end before the start runs past midnight.`;
+  }
+  function settingsDevicesWorkHoursTo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلى`;
+      case "cs":
+        return `Do`;
+      case "de":
+        return `Bis`;
+      case "es":
+        return `Hasta`;
+      case "fr":
+        return `À`;
+      case "ja":
+        return `終了`;
+      case "ko":
+        return `종료`;
+      case "pl":
+        return `Do`;
+      case "pt-BR":
+        return `Até`;
+      case "ru":
+        return `До`;
+      case "vi":
+        return `Đến`;
+      case "zh-Hans":
+        return `至`;
+      case "zh-Hant":
+        return `至`;
+      case "en-XA":
+        return `[Ţö ~]`;
+      case "ar-XB":
+        return `‮To‬`;
+    }
+    return `To`;
+  }
+  function settingsDevicesWorkHoursWindow(input2) {
+    const days = input2.days;
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${days} من ${from} إلى ${to}`;
+      case "cs":
+        return `${days} od ${from} do ${to}`;
+      case "de":
+        return `${days} von ${from} bis ${to}`;
+      case "es":
+        return `${days} de ${from} a ${to}`;
+      case "fr":
+        return `${days} de ${from} à ${to}`;
+      case "ja":
+        return `${days} ${from}〜${to}`;
+      case "ko":
+        return `${days} ${from}~${to}`;
+      case "pl":
+        return `${days} od ${from} do ${to}`;
+      case "pt-BR":
+        return `${days} das ${from} às ${to}`;
+      case "ru":
+        return `${days} с ${from} до ${to}`;
+      case "vi":
+        return `${days} từ ${from} đến ${to}`;
+      case "zh-Hans":
+        return `${days} ${from} 至 ${to}`;
+      case "zh-Hant":
+        return `${days} ${from} 至 ${to}`;
+      case "en-XA":
+        return `[${days} ƒŕöɱ ${from} ţö ${to} ~~~~]`;
+      case "ar-XB":
+        return `${days}‮ from ‬${from}‮ to ‬${to}`;
+    }
+    return `${days} from ${from} to ${to}`;
+  }
+  function settingsDevicesWorkHoursZone(input2) {
+    const zone = input2.zone;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأوقات بتوقيت ${zone}`;
+      case "cs":
+        return `Časy v pásmu ${zone}`;
+      case "de":
+        return `Zeiten in ${zone}`;
+      case "es":
+        return `Horas en ${zone}`;
+      case "fr":
+        return `Heures du fuseau ${zone}`;
+      case "ja":
+        return `時刻は ${zone}`;
+      case "ko":
+        return `${zone} 기준 시간`;
+      case "pl":
+        return `Godziny w strefie ${zone}`;
+      case "pt-BR":
+        return `Horários em ${zone}`;
+      case "ru":
+        return `Время в поясе ${zone}`;
+      case "vi":
+        return `Giờ theo ${zone}`;
+      case "zh-Hans":
+        return `时间按 ${zone}`;
+      case "zh-Hant":
+        return `時間依 ${zone}`;
+      case "en-XA":
+        return `[Ţîɱéš îñ ${zone} ~~~]`;
+      case "ar-XB":
+        return `‮Times in ‬${zone}`;
+    }
+    return `Times in ${zone}`;
   }
   function settingsDevicesWorkJoinFailed() {
     switch (currentLanguage()) {
@@ -317358,6 +318877,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedUndelivered,
     feedUnsafeDataReaderReported,
     feedUpdated,
+    feedWorkHoursCleared,
+    feedWorkHoursSet,
     feedWriteNotSentOnWords,
     feedWriteSentOnWords,
     feedWriteUnknownOnWords,
@@ -318196,6 +319717,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeHoursPaused,
     placeHoursPausedPlain,
     placeHoursResumed,
+    placeHoursWait,
+    placeHoursWaitFriday,
+    placeHoursWaitFridayHere,
+    placeHoursWaitHere,
+    placeHoursWaitMonday,
+    placeHoursWaitMondayHere,
+    placeHoursWaitSaturday,
+    placeHoursWaitSaturdayHere,
+    placeHoursWaitSunday,
+    placeHoursWaitSundayHere,
+    placeHoursWaitThursday,
+    placeHoursWaitThursdayHere,
+    placeHoursWaitTuesday,
+    placeHoursWaitTuesdayHere,
+    placeHoursWaitWednesday,
+    placeHoursWaitWednesdayHere,
     placeModelWait,
     placeNamedModelWait,
     placeOn,
@@ -318222,6 +319759,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeUncomparedWait,
     placeUseOnNoneHere,
     placeUseOnWait,
+    placeWorkHoursMoveAsked,
+    placeWorkHoursMoved,
+    placeWorkHoursPaused,
+    placeWorkHoursResumed,
     planNeedEvent,
     planNeedPartApproved,
     planNeedPartDone,
@@ -320337,6 +321878,26 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesWindowsFirewallWay,
     settingsDevicesWorkAppPlace,
     settingsDevicesWorkBackgroundOff,
+    settingsDevicesWorkHoursAdd,
+    settingsDevicesWorkHoursAllDay,
+    settingsDevicesWorkHoursAny,
+    settingsDevicesWorkHoursAnyTime,
+    settingsDevicesWorkHoursAsk,
+    settingsDevicesWorkHoursChange,
+    settingsDevicesWorkHoursChangeNamed,
+    settingsDevicesWorkHoursDays,
+    settingsDevicesWorkHoursEveryDay,
+    settingsDevicesWorkHoursFrom,
+    settingsDevicesWorkHoursNoDays,
+    settingsDevicesWorkHoursOnly,
+    settingsDevicesWorkHoursOnlyZone,
+    settingsDevicesWorkHoursRemove,
+    settingsDevicesWorkHoursRemoveNamed,
+    settingsDevicesWorkHoursSave,
+    settingsDevicesWorkHoursSay,
+    settingsDevicesWorkHoursTo,
+    settingsDevicesWorkHoursWindow,
+    settingsDevicesWorkHoursZone,
     settingsDevicesWorkJoinFailed,
     settingsDevicesWorkNewerWork,
     settingsDevicesWorkNoBackground,
@@ -325385,6 +326946,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedUndelivered": ["why"],
     "feedUnsafeDataReaderReported": [],
     "feedUpdated": ["text"],
+    "feedWorkHoursCleared": ["computer", "who"],
+    "feedWorkHoursSet": ["computer", "who"],
     "feedWriteNotSentOnWords": ["call", "place", "why", "words"],
     "feedWriteSentOnWords": ["call", "place", "status", "words"],
     "feedWriteUnknownOnWords": ["call", "place", "words"],
@@ -326223,6 +327786,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeHoursPaused": ["computer", "direction"],
     "placeHoursPausedPlain": ["computer"],
     "placeHoursResumed": ["computer"],
+    "placeHoursWait": ["computer", "time"],
+    "placeHoursWaitFriday": ["computer", "time"],
+    "placeHoursWaitFridayHere": ["time"],
+    "placeHoursWaitHere": ["time"],
+    "placeHoursWaitMonday": ["computer", "time"],
+    "placeHoursWaitMondayHere": ["time"],
+    "placeHoursWaitSaturday": ["computer", "time"],
+    "placeHoursWaitSaturdayHere": ["time"],
+    "placeHoursWaitSunday": ["computer", "time"],
+    "placeHoursWaitSundayHere": ["time"],
+    "placeHoursWaitThursday": ["computer", "time"],
+    "placeHoursWaitThursdayHere": ["time"],
+    "placeHoursWaitTuesday": ["computer", "time"],
+    "placeHoursWaitTuesdayHere": ["time"],
+    "placeHoursWaitWednesday": ["computer", "time"],
+    "placeHoursWaitWednesdayHere": ["time"],
     "placeModelWait": [],
     "placeNamedModelWait": ["model"],
     "placeOn": ["computer"],
@@ -326249,6 +327828,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeUncomparedWait": [],
     "placeUseOnNoneHere": [],
     "placeUseOnWait": ["project"],
+    "placeWorkHoursMoveAsked": ["from", "to"],
+    "placeWorkHoursMoved": ["from", "to"],
+    "placeWorkHoursPaused": ["computer"],
+    "placeWorkHoursResumed": ["computer"],
     "planNeedEvent": ["event"],
     "planNeedPartApproved": ["part"],
     "planNeedPartDone": ["part"],
@@ -328364,6 +329947,26 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesWindowsFirewallWay": [],
     "settingsDevicesWorkAppPlace": ["device"],
     "settingsDevicesWorkBackgroundOff": ["device"],
+    "settingsDevicesWorkHoursAdd": [],
+    "settingsDevicesWorkHoursAllDay": ["days"],
+    "settingsDevicesWorkHoursAny": [],
+    "settingsDevicesWorkHoursAnyTime": [],
+    "settingsDevicesWorkHoursAsk": ["device"],
+    "settingsDevicesWorkHoursChange": [],
+    "settingsDevicesWorkHoursChangeNamed": ["device"],
+    "settingsDevicesWorkHoursDays": ["number"],
+    "settingsDevicesWorkHoursEveryDay": [],
+    "settingsDevicesWorkHoursFrom": [],
+    "settingsDevicesWorkHoursNoDays": [],
+    "settingsDevicesWorkHoursOnly": ["hours"],
+    "settingsDevicesWorkHoursOnlyZone": ["hours", "zone"],
+    "settingsDevicesWorkHoursRemove": [],
+    "settingsDevicesWorkHoursRemoveNamed": ["number"],
+    "settingsDevicesWorkHoursSave": [],
+    "settingsDevicesWorkHoursSay": [],
+    "settingsDevicesWorkHoursTo": [],
+    "settingsDevicesWorkHoursWindow": ["days", "from", "to"],
+    "settingsDevicesWorkHoursZone": ["zone"],
     "settingsDevicesWorkJoinFailed": [],
     "settingsDevicesWorkNewerWork": ["device"],
     "settingsDevicesWorkNoBackground": ["device"],
@@ -341517,6 +343120,18 @@ ${FRAME_KEYBOARD_SCRIPT}
     startAtLogin: boolean(),
     showInDock: boolean()
   });
+  const minuteOfDaySchema = number().int().min(0).max(1439);
+  const workHoursWindowSchema = strictObject({
+    /** The weekdays it starts on, 0 for Sunday through 6 for Saturday, each once. */
+    days: array(number().int().min(0).max(6)).min(1).max(7).refine((days) => new Set(days).size === days.length, "Each weekday once."),
+    from: minuteOfDaySchema,
+    to: minuteOfDaySchema
+  });
+  const workHoursSchema = strictObject({
+    /** An IANA time zone, the person's own when the hours were set; the core checks it is one. */
+    zone: string().min(1).max(64),
+    windows: array(workHoursWindowSchema).min(1).max(14)
+  });
   const workSetupReasonSchema = _enum([
     "other-home",
     "other-entry",
@@ -342071,6 +343686,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     abilities: deviceAbilitiesSchema.optional(),
     /**
+     * The hours it takes work the app places on its own (docs/devices.md,
+     * "Work hours"); absent is any time. A view that does not list
+     * `computer-work-hours` is sent the row without it.
+     */
+    workHours: workHoursSchema.optional(),
+    /**
      * The macOS user a computer that runs work runs as, as it said when it
      * joined; absent for a view.
      */
@@ -342373,7 +343994,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Whether this computer stays awake while its crew works (`computer-awake.md`). */
     awake: awakeLineSchema.optional(),
     /** Whether the first mate's computer's System resource scheduler is on (`load-scheduler.md`). */
-    scheduler: boolean().optional()
+    scheduler: boolean().optional(),
+    /** The hours this computer takes work the app places on its own (`computer-work-hours.md`); absent is any time. */
+    workHours: workHoursSchema.optional()
   });
   const USE_ON_MAX = 200;
   const useOnSchema = array(string().min(1).max(128)).min(1).max(USE_ON_MAX);
@@ -345902,6 +347525,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "out-of-reach",
     "older-firstmate",
     "work-disabled",
+    "outside-hours",
     "bound-elsewhere",
     "platform-unknown",
     "system-incompatible",
@@ -346005,7 +347629,13 @@ ${FRAME_KEYBOARD_SCRIPT}
         computerId: string().nullable(),
         name: string().max(256),
         physicalComputerId: string().regex(/^[a-f0-9]{64}$/).nullable(),
+        /**
+         * Never `outside-hours`, which an older app's strict reason list
+         * cannot read: that refusal is `outsideHours` beside it.
+         */
         rejections: array(placementRejectionSchema).max(32),
+        /** It was outside the hours it takes work the app places (docs/devices.md, "Work hours"); absent otherwise. */
+        outsideHours: literal(true).optional(),
         /** The core's one reach reading when it was compared; absent for this Mac and on a historical row. Out of reach reads connecting while it was connecting. */
         reach: computerReachSchema.optional(),
         /** It was being updated when it was compared (`DeviceView.updating`); absent otherwise. */
@@ -346063,14 +347693,20 @@ ${FRAME_KEYBOARD_SCRIPT}
     listed: literal(true).optional(),
     card: string().min(1).optional(),
     joined: literal(true).optional(),
-    hours: object({ direction: directionChangeTextSchema.optional() }).optional()
+    hours: object({
+      direction: directionChangeTextSchema.optional(),
+      workHours: literal(true).optional()
+    }).optional()
   });
   const hoursWatchSchema = object({
     watched: literal(true).optional(),
+    /** The captain's Start now placed it: no computer's own hours keep it off its computer until it closes. */
+    startNow: literal(true).optional(),
     moved: number().optional(),
     paused: object({
       on: string().min(1).nullable(),
       direction: directionChangeTextSchema.optional(),
+      workHours: literal(true).optional(),
       at: number()
     }).optional()
   });
