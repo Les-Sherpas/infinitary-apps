@@ -32,6 +32,7 @@ import { giveCacheBackAtRest } from "./storage/cacheAtRest";
 import { foldLogOffThread } from "./storage/logFold";
 import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
+import { withinQuit } from "./usageReport/usageConnection";
 import { homeViewWindows } from "./viewWindows";
 import { holdCleanups } from "./workspace/git";
 import { nameSavedWorkAgain } from "./workspace/savedWorkRefs";
@@ -422,7 +423,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.taskProtocol.dispose();
       services.quota.stop();
       const usageSent = services.stopLivenessSweep();
-      services.personal.dispose();
+      const panels = withinQuit(services.personal.dispose());
       // The query process holds a read snapshot while it runs: stop it.
       services.sql.dispose();
       services.agentSqlService.dispose();
@@ -457,6 +458,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
         catalog,
         usageSent,
         logFolded,
+        panels,
         freezeStopped,
       ]).then(() => services.stopGitRoute());
     },

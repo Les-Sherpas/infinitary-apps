@@ -543,6 +543,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/personal/personalExtensions.test.ts` | real git, at the run's own priority | 5 s default |
 | `src/core/personal/personalExtensions.projectPanels.test.ts` | real git, at the run's own priority | 5 s default |
 | `src/core/personal/personalExtensionsKeptFiles.test.ts` | real git and the real panel process, at the run's own priority | 5 s default |
+| `src/core/personal/personalExtensions.stop.bounded.test.ts` | real git and the real panel process, a panel's rebuild stopped at each of its file operations, at the run's own priority | 30 s (Linux 5.9 s for the 23 file operations; about 3 s for each other case) |
 | `src/core/personal/personalExtensions.twoBuilds.test.ts` | real git, two live panel builds at once, at the run's own priority | 5 s default |
 | `tests/test-workload.test.ts` | node | 5 s default |
 | `src/core/jobs/jobManager.test.ts` | bash jobs, the login shell | 5 s default |
