@@ -1633,6 +1633,7 @@
   "settingsLiveVoiceCostGrok": "Cada llamada usa la asignación de tu suscripción de Grok mientras dure.",
   "settingsLiveVoiceCostOpenai": "OpenAI cobra cada llamada a la cuenta de tu clave mientras dure.",
   "settingsLiveVoiceCostOpenrouter": "Cada llamada usa tu saldo de OpenRouter mientras dure.",
+  "settingsLiveVoiceDecisionsKeyApart": "Tu clave de Gemini de Decisiones se guarda aparte; la voz en vivo solo usa una clave añadida aquí.",
   "settingsLiveVoiceGeminiNone": "Google no ofrece ninguna voz en vivo para esta clave",
   "settingsLiveVoiceGeminiVoices": "Voces en vivo de Gemini",
   "settingsLiveVoiceHeading": "Voz en vivo",

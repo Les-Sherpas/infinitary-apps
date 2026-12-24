@@ -1569,6 +1569,7 @@
   "settingsLiveVoiceCostGrok": "Mỗi cuộc gọi dùng hạn mức của gói đăng ký Grok của bạn trong suốt thời gian gọi.",
   "settingsLiveVoiceCostOpenai": "OpenAI tính phí từng cuộc gọi vào tài khoản của khóa của bạn trong suốt thời gian gọi.",
   "settingsLiveVoiceCostOpenrouter": "Mỗi cuộc gọi dùng số dư OpenRouter của bạn trong suốt thời gian gọi.",
+  "settingsLiveVoiceDecisionsKeyApart": "Khóa Gemini của Quyết định được giữ riêng; giọng nói trực tiếp chỉ dùng khóa thêm ở đây.",
   "settingsLiveVoiceGeminiNone": "Google không liệt kê giọng nói trực tiếp nào cho khóa này",
   "settingsLiveVoiceGeminiVoices": "Giọng nói trực tiếp của Gemini",
   "settingsLiveVoiceHeading": "Giọng nói trực tiếp",

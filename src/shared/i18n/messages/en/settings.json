@@ -1601,6 +1601,7 @@
   "settingsLiveVoiceCostGrok": "Each call uses your Grok subscription's allowance for as long as it is on.",
   "settingsLiveVoiceCostOpenai": "OpenAI bills each call to your key's account for as long as it is on.",
   "settingsLiveVoiceCostOpenrouter": "Each call uses your OpenRouter balance for as long as it is on.",
+  "settingsLiveVoiceDecisionsKeyApart": "Your Decisions Gemini key is kept apart; Live voice spends only a key added here.",
   "settingsLiveVoiceGeminiNone": "Google lists no live voice for this key",
   "settingsLiveVoiceGeminiVoices": "Gemini live voices",
   "settingsLiveVoiceHeading": "Live voice",

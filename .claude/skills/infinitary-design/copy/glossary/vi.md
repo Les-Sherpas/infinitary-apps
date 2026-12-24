@@ -84,6 +84,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | crewmate | thủy thủ | Pairs directly with thuyền trưởng, thuyền phó and thủy thủ đoàn. |
 | custom API | API tùy chỉnh | |
 | decision record | bản ghi quyết định | What Contribution sends; "đã ẩn thông tin riêng" for redacted. |
+| decisions / decision model | quyết định / mô hình quyết định | |
 | default (a card question's option a skip sends) | mặc định | The option a skipped card question sends: "{count} mặc định". |
 | delivery | bàn giao | The record label "Bàn giao". |
 | demo / recording | bản minh họa / bản ghi | Never "video" or "clip". |

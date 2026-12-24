@@ -1601,6 +1601,7 @@
   "settingsLiveVoiceCostGrok": "Jeder Anruf verbraucht das Kontingent deines Grok-Abos, solange er läuft.",
   "settingsLiveVoiceCostOpenai": "OpenAI berechnet jeden Anruf dem Konto deines Schlüssels, solange er läuft.",
   "settingsLiveVoiceCostOpenrouter": "Jeder Anruf verbraucht dein OpenRouter-Guthaben, solange er läuft.",
+  "settingsLiveVoiceDecisionsKeyApart": "Der Gemini-Schlüssel für Entscheidungen bleibt getrennt; Live-Sprache nutzt nur einen hier hinzugefügten Schlüssel.",
   "settingsLiveVoiceGeminiNone": "Google nennt für diesen Schlüssel keine Live-Stimme",
   "settingsLiveVoiceGeminiVoices": "Gemini-Live-Stimmen",
   "settingsLiveVoiceHeading": "Live-Sprache",

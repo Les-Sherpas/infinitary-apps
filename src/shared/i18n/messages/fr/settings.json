@@ -1633,6 +1633,7 @@
   "settingsLiveVoiceCostGrok": "Chaque appel est décompté de l’allocation de votre abonnement Grok tant qu’il dure.",
   "settingsLiveVoiceCostOpenai": "OpenAI facture chaque appel au compte de votre clé tant qu’il dure.",
   "settingsLiveVoiceCostOpenrouter": "Chaque appel est débité de votre solde OpenRouter tant qu’il dure.",
+  "settingsLiveVoiceDecisionsKeyApart": "Votre clé Gemini des Décisions est gardée à part ; la voix en direct n’utilise qu’une clé ajoutée ici.",
   "settingsLiveVoiceGeminiNone": "Google ne propose aucune voix en direct pour cette clé",
   "settingsLiveVoiceGeminiVoices": "Voix en direct Gemini",
   "settingsLiveVoiceHeading": "Voix en direct",
