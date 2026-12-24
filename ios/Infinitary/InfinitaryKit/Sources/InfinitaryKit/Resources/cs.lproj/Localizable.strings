@@ -2853,11 +2853,14 @@
 "menuSettings" = "Nastavení…";
 "menuWhatsNew" = "Novinky v aplikaci Infinitary";
 "mergeButtonAfterFixing" = "Sloučit po opravě chyb";
+"mergeButtonAnyway" = "Přesto sloučit";
 "mergeButtonBatch" = "Sloučit v další dávce";
 "mergeButtonBranch" = "Sloučit větev";
 "mergeButtonFailedChecks" = "Sloučit i přes selhané kontroly";
+"mergeButtonNotNow" = "Teď ne";
 "mergeButtonOnceApproved" = "Sloučit po schválení";
 "mergeButtonPullRequest" = "Sloučit pull request";
+"mergeButtonReviewCarefully" = "Pečlivě posoudit";
 "mergeButtonSendForReview" = "Odeslat k posouzení";
 "mergeButtonWhenChecksPass" = "Sloučit, až kontroly projdou";
 "mergeContinues" = "Úkol po tomto sloučení pokračuje.";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "Po zobrazení této karty se aktuální změnou tohoto úkolu stal jiný pull request. Sloučení bude znovu možné, až ho karta zobrazí.";
 "mergeHeldPushed" = "Po zobrazení této karty byla pushnuta novější verze. Sloučení bude znovu možné, až karta zobrazí novější verzi.";
 "mergeHeldUnpushed" = "Větev tohoto úkolu má novější commity, které nebyly pushnuty. Sloučení bude znovu možné, až je člen posádky pushne a tuto kartu zobrazí znovu.";
+"mergeLineCloses" = "Sloučení tento úkol uzavře";
+"mergeLineContinues" = "Úkol po tomto sloučení pokračuje";
 "mergeLocalConflict" = "Nelze sloučit: změna koliduje s novější prací ve větvi %1$@ (%2$@). Člen posádky ji aktualizuje.";
 "mergeReadingAllLow" = "Zásada sloučí změnu jen tehdy, když jsou všechna rizika hodnocena jako nízká.";
 "mergeReadingAskAnyHigh" = "Zásada vám ponechá každou změnu, u které je některé riziko hodnoceno jako vysoké.";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "čeká na %2$@ (vlastníci kódu: %1$@)";
 "settleBranchOpenElsewhere" = "větev, do které se slučuje, je otevřená v jiné složce – nejdřív v té složce přepněte na jinou větev";
 "settleCannotMerge" = "Nelze sloučit: %1$@";
+"settleCare" = "Důkladnost: %1$@";
 "settleChangeDraft" = "koncept · vaše kliknutí ho označí jako připravený";
 "settleChangeDraftAgain" = "jeho pull request je znovu koncept";
 "settleChangeDraftUnanswered" = "žádost o označení jako připravený zůstala bez odpovědi a pull request je stále veden jako koncept";
+"settleChecksLabel" = "Kontroly";
+"settleChecksNotRead" = "zatím nenačteny";
 "settleCouldNotDiscard" = "Nepodařilo se zahodit: %1$@";
 "settleDiscardedPullOpen" = "Zahozeno. Jeho pull request je tam, kde projekt sídlí, stále otevřený: %1$@";
 "settleDiscardedPullOpenThen" = "Zahozeno. Jeho pull request je tam, kde projekt sídlí, stále otevřený: %2$@. %1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "Slučuje se %1$@";
 "settleMergingChangeAfterTurn" = "%1$@ se sloučí, až jeho člen posádky dokončí, co právě dělá";
 "settleProjectAddressChanged" = "Adresa projektu se změnila. Zobrazte novou kartu sloučení.";
+"settleVerdictBaselineBlocked" = "Rozbité i na hlavní větvi";
+"settleVerdictFailsOnMain" = "Selhává i na hlavní větvi";
+"settleVerdictMissing" = "Zatím nediagnostikováno";
+"settleVerdictOwnRegression" = "Způsobeno touto změnou";
+"settleVerdictSuspectedFlake" = "Podezření na občasné selhání";
+"settleVerdictUnknown" = "Příčina nezjištěna";
 "shareAddYourName" = "Přidat své jméno";
 "shareAuthorNote" = "%1$@ (sdílí tuto kartu)";
 "shareCancel" = "Zrušit";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "Váš první důstojník vám otázku tohoto úkolu položil na kartě: odpovědět na ni můžete jen vy.";
 "taskChecksAllowedToFail" = "smí selhat";
 "taskChecksCancelled" = "zrušena";
+"taskChecksCannotReadAll" = "nelze načíst všechny kontroly";
 "taskChecksDidNotStart" = "nespustila se";
 "taskChecksError" = "chyba";
 "taskChecksFailed" = "selhala";

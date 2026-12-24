@@ -2853,11 +2853,14 @@
 "menuSettings" = "الإعدادات…";
 "menuWhatsNew" = "ما الجديد في Infinitary";
 "mergeButtonAfterFixing" = "الدمج بعد إصلاح الأخطاء";
+"mergeButtonAnyway" = "الدمج على أي حال";
 "mergeButtonBatch" = "الدمج في الدفعة التالية";
 "mergeButtonBranch" = "دمج الفرع";
 "mergeButtonFailedChecks" = "الدمج مع الفحوصات الفاشلة";
+"mergeButtonNotNow" = "ليس الآن";
 "mergeButtonOnceApproved" = "الدمج بعد الموافقة";
 "mergeButtonPullRequest" = "دمج طلب السحب";
+"mergeButtonReviewCarefully" = "مراجعة متأنية";
 "mergeButtonSendForReview" = "الإرسال للمراجعة";
 "mergeButtonWhenChecksPass" = "الدمج عند نجاح الفحوصات";
 "mergeContinues" = "تستمر المهمة بعد هذا الدمج.";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "أصبح طلب سحب آخر هو التغيير الحالي لهذه المهمة بعد ظهور هذه البطاقة. يعود الدمج عندما تعرضه البطاقة.";
 "mergeHeldPushed" = "دُفعت نسخة أحدث بعد ظهور هذه البطاقة. يعود الدمج عندما تعرض البطاقة النسخة الأحدث.";
 "mergeHeldUnpushed" = "يحتوي فرع هذه المهمة على إيداعات أحدث لم تُدفع. يعود الدمج عندما يدفعها فرد الطاقم ويعرض هذه البطاقة من جديد.";
+"mergeLineCloses" = "يُغلق الدمج هذه المهمة";
+"mergeLineContinues" = "تستمر المهمة بعد هذا الدمج";
 "mergeLocalConflict" = "تعذّر الدمج: تعارض مع عمل أحدث في %1$@ في الملفات التالية: %2$@. يعمل فرد الطاقم على تحديث التغيير.";
 "mergeReadingAllLow" = "يدمج التوجيه التغيير فقط عندما تكون كل المخاطر منخفضة.";
 "mergeReadingAskAnyHigh" = "يترك التوجيه لك قرار أي تغيير فيه خطر عالٍ.";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "بانتظار %2$@ (مالكو الشيفرة: %1$@)";
 "settleBranchOpenElsewhere" = "الفرع الذي يُدمج فيه مفتوح في مجلد آخر - بدّل ذلك المجلد إلى فرع آخر أولًا";
 "settleCannotMerge" = "تعذّر الدمج: %1$@";
+"settleCare" = "العناية: %1$@";
 "settleChangeDraft" = "مسودة · نقرتك تجعلها جاهزة";
 "settleChangeDraftAgain" = "عاد طلب السحب الخاص بها مسودة";
 "settleChangeDraftUnanswered" = "لم يصل رد على طلب جعلها جاهزة، وما زالت تظهر كمسودة";
+"settleChecksLabel" = "الفحوصات";
+"settleChecksNotRead" = "لم تُقرأ بعد";
 "settleCouldNotDiscard" = "تعذّر التجاهل: %1$@";
 "settleDiscardedPullOpen" = "تم التجاهل. لا يزال طلب السحب الخاص بها مفتوحًا حيث يُستضاف المشروع: %1$@";
 "settleDiscardedPullOpenThen" = "تم التجاهل. لا يزال طلب السحب الخاص بها مفتوحًا حيث يُستضاف المشروع: %2$@. %1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "جارٍ دمج %1$@";
 "settleMergingChangeAfterTurn" = "سيُدمج %1$@ بعد أن ينهي فرد الطاقم ما يفعله";
 "settleProjectAddressChanged" = "تغيّر عنوان المشروع. اعرض بطاقة دمج جديدة.";
+"settleVerdictBaselineBlocked" = "معطّل على الفرع الرئيسي أيضًا";
+"settleVerdictFailsOnMain" = "يفشل على الفرع الرئيسي أيضًا";
+"settleVerdictMissing" = "لم يُشخَّص بعد";
+"settleVerdictOwnRegression" = "سببه هذا التغيير";
+"settleVerdictSuspectedFlake" = "يُشتبه في فشل متقطع";
+"settleVerdictUnknown" = "السبب غير مؤكد";
 "shareAddYourName" = "إضافة اسمك";
 "shareAuthorNote" = "%1$@ (شارك هذه البطاقة)";
 "shareCancel" = "إلغاء";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "طرح نائب القبطان سؤال هذه المهمة عليك في بطاقة: أنت وحدك من يستطيع الإجابة عنه.";
 "taskChecksAllowedToFail" = "مسموح بفشلها";
 "taskChecksCancelled" = "أُلغيت";
+"taskChecksCannotReadAll" = "تعذّرت قراءة كل الفحوصات";
 "taskChecksDidNotStart" = "لم يبدأ";
 "taskChecksError" = "خطأ";
 "taskChecksFailed" = "فشلت";

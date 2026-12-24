@@ -156,6 +156,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | MCP service (one turned on in a Google Cloud project) | serviço MCP | "o serviço MCP do Gmail", off is "desativado", turn on is "ativar". |
 | median (Usage, Cost per task) | mediana | The middle task of a week's finished tasks; never "average". |
 | merge | mesclar, mesclagem | GitHub's Portuguese docs say "mesclar uma solicitação de pull"; the noun is "mesclagem". |
+| Merge anyway (a merge card's button on failed checks) | Mesclar mesmo assim | |
 | merge queue (the host's own) | fila de mesclagem | |
 | Merges on its own / Asks first | Mescla por conta própria / Pergunta antes | |
 | message box / main message | caixa de mensagem / mensagem principal | |
@@ -222,6 +223,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | reset (Infinitary on this computer) | redefinir | Settings → General's row that deletes everything the app keeps on this computer; apart from "excluir", which clears tasks only. |
 | resets | renova | "renova sex." for an allowance. |
 | review | revisão | Feminine, so its verdict agrees: "aprovada", "bloqueada". |
+| Review carefully (a merge card's button) | Revisar com cuidado | |
 | reviewer (the automatic review's) | revisor | The model that checks each action under Revisão automática, as Settings calls it. |
 | revision (of a knowledge record) | versão | Kept apart from "revisão", which is review. |
 | rigor levels | Rápido, Padrão, Cuidadoso | "{care} rigor" is "Cuidado {care}"; the feed says "cuidado: Rápido". |

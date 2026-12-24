@@ -16,9 +16,12 @@
   "settleApprovalWaitsOnSomeOwners": "{who} 待ち（コードオーナー: {owners}）",
   "settleBranchOpenElsewhere": "マージ先のブランチが別のフォルダで開かれています - 先にそのフォルダを別のブランチに切り替えてください",
   "settleCannotMerge": "マージできません：{problem}",
+  "settleCare": "慎重さ：{care}",
   "settleChangeDraft": "ドラフト · クリックで準備完了にします",
   "settleChangeDraftAgain": "プルリクエストが再びドラフトになっています",
   "settleChangeDraftUnanswered": "準備完了にする要求に応答がなく、まだドラフトのままです",
+  "settleChecksLabel": "チェック",
+  "settleChecksNotRead": "未取得",
   "settleCouldNotDiscard": "破棄できませんでした：{problem}",
   "settleDiscardedPullOpen": "破棄しました。プルリクエストはプロジェクトの保管先でまだ開いています：{problem}",
   "settleDiscardedPullOpenThen": "破棄しました。プルリクエストはプロジェクトの保管先でまだ開いています：{problem}。{followup}",
@@ -34,5 +37,11 @@
   "settleMergingAfterTurn": "担当の乗組員が今の作業を終えたらマージします",
   "settleMergingChange": "{change} をマージ中",
   "settleMergingChangeAfterTurn": "担当の乗組員が今の作業を終えたら {change} をマージします",
-  "settleProjectAddressChanged": "プロジェクトのアドレスが変更されました。新しいマージカードを表示してください。"
+  "settleProjectAddressChanged": "プロジェクトのアドレスが変更されました。新しいマージカードを表示してください。",
+  "settleVerdictBaselineBlocked": "メインブランチでも壊れている",
+  "settleVerdictFailsOnMain": "メインブランチでも失敗",
+  "settleVerdictMissing": "未診断",
+  "settleVerdictOwnRegression": "この変更が原因",
+  "settleVerdictSuspectedFlake": "断続的な失敗の疑い",
+  "settleVerdictUnknown": "原因は未確定"
 }

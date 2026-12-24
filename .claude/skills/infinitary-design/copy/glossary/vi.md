@@ -171,6 +171,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | MCP service (one turned on in a Google Cloud project) | dịch vụ MCP | "dịch vụ MCP cho Gmail"; off is "tắt", turn on is "bật". |
 | median (Usage, Cost per task) | trung vị | The middle task of a week's finished tasks; never "trung bình" (average). |
 | merge | gộp | "Gộp pull request", "Gộp nhánh", "Không thể gộp". |
+| Merge anyway (a merge card's button on failed checks) | Vẫn gộp | |
 | merge queue (the host's own) | hàng chờ gộp | |
 | Merges on its own | Tự động gộp | |
 | message box | ô tin nhắn | |
@@ -243,6 +244,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | resets | đặt lại | "đặt lại vào Th 6" for an allowance. |
 | retire (a direction) | ngừng dùng | "Đã ngừng dùng"; kept apart from "gỡ bỏ" (Remove). |
 | review | rà soát | "Đã qua rà soát". |
+| Review carefully (a merge card's button) | Rà soát kỹ | |
 | reviewer (the one Automatic review uses) | trình rà soát | As Settings says it; "người rà soát" stays for a person who reviews a pull request. |
 | revision (of a knowledge record) | phiên bản | Kept apart from "rà soát" (review). |
 | rigor levels: Quick, Default, Careful | Nhanh, Mặc định, Cẩn thận | The setting is "Độ kỹ lưỡng"; "{care} rigor" is "Độ kỹ lưỡng {care}". |

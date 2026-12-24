@@ -2853,11 +2853,14 @@
 "menuSettings" = "Настройки…";
 "menuWhatsNew" = "Что нового в Infinitary";
 "mergeButtonAfterFixing" = "Слить после исправления ошибок";
+"mergeButtonAnyway" = "Всё равно слить";
 "mergeButtonBatch" = "Слить в следующем пакете";
 "mergeButtonBranch" = "Слить ветку";
 "mergeButtonFailedChecks" = "Слить с непройденными проверками";
+"mergeButtonNotNow" = "Не сейчас";
 "mergeButtonOnceApproved" = "Слить после одобрения";
 "mergeButtonPullRequest" = "Слить пул-реквест";
+"mergeButtonReviewCarefully" = "Провести тщательное ревью";
 "mergeButtonSendForReview" = "Отправить на ревью";
 "mergeButtonWhenChecksPass" = "Слить, когда проверки пройдут";
 "mergeContinues" = "После этого слияния задача продолжится.";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "После появления этой карточки текущим изменением задачи стал другой пул-реквест. Слияние снова станет доступно, когда карточка покажет его.";
 "mergeHeldPushed" = "После появления этой карточки была отправлена более новая версия. Слияние снова станет доступно, когда карточка покажет более новую версию.";
 "mergeHeldUnpushed" = "В ветке этой задачи есть более новые коммиты, которые не были отправлены. Слияние снова станет доступно, когда член экипажа отправит их и снова покажет эту карточку.";
+"mergeLineCloses" = "Слияние закроет эту задачу";
+"mergeLineContinues" = "После этого слияния задача продолжится";
 "mergeLocalConflict" = "Не удалось слить: конфликт с более новой работой в %1$@ (%2$@). Член экипажа обновляет изменение.";
 "mergeReadingAllLow" = "Указание сливает изменение, только когда каждый риск низкий.";
 "mergeReadingAskAnyHigh" = "По указанию решение об изменении с высоким риском принимаете вы.";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "ждёт: %2$@ (владельцы кода: %1$@)";
 "settleBranchOpenElsewhere" = "ветка, в которую выполняется слияние, открыта в другой папке — сначала переключите ту папку на другую ветку";
 "settleCannotMerge" = "Невозможно слить: %1$@";
+"settleCare" = "Тщательность: %1$@";
 "settleChangeDraft" = "черновик · ваше нажатие отметит его как готовый";
 "settleChangeDraftAgain" = "его пул-реквест снова стал черновиком";
 "settleChangeDraftUnanswered" = "запрос об отметке готовности остался без ответа, и пул-реквест всё ещё значится черновиком";
+"settleChecksLabel" = "Проверки";
+"settleChecksNotRead" = "ещё не прочитаны";
 "settleCouldNotDiscard" = "Не удалось отбросить: %1$@";
 "settleDiscardedPullOpen" = "Отброшено. Пул-реквест всё ещё открыт там, где размещён проект: %1$@";
 "settleDiscardedPullOpenThen" = "Отброшено. Пул-реквест всё ещё открыт там, где размещён проект: %2$@. %1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "Идёт слияние %1$@";
 "settleMergingChangeAfterTurn" = "Слияние %1$@ выполнится, когда член экипажа закончит текущую работу";
 "settleProjectAddressChanged" = "Адрес проекта изменился. Покажите новую карточку слияния.";
+"settleVerdictBaselineBlocked" = "Сломано и на основной ветке";
+"settleVerdictFailsOnMain" = "Не проходит и на основной ветке";
+"settleVerdictMissing" = "Ещё не диагностировано";
+"settleVerdictOwnRegression" = "Вызвано этим изменением";
+"settleVerdictSuspectedFlake" = "Похоже на нестабильный сбой";
+"settleVerdictUnknown" = "Причина не установлена";
 "shareAddYourName" = "Добавить своё имя";
 "shareAuthorNote" = "%1$@ (поделился этой карточкой)";
 "shareCancel" = "Отменить";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "Ваш старпом задал вам вопрос этой задачи на карточке: ответить на него можете только вы.";
 "taskChecksAllowedToFail" = "необязательная";
 "taskChecksCancelled" = "отменена";
+"taskChecksCannotReadAll" = "не удаётся прочитать все проверки";
 "taskChecksDidNotStart" = "не запустилась";
 "taskChecksError" = "с ошибкой";
 "taskChecksFailed" = "не пройдена";

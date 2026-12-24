@@ -179,6 +179,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | MCP service (one turned on in a Google Cloud project) | usługa MCP | Feminine, plural "usługi MCP"; off is "wyłączona". |
 | median (Usage, Cost per task) | mediana | The middle task of a week's finished tasks; never "średnia". |
 | merge | scalić, scalenie | "Scal pull request", as GitHub's Polish pages say "scalanie"; never "zmerdżować". |
+| Merge anyway (a merge card's button on failed checks) | Scal mimo to | |
 | merge queue (the host's own) | kolejka scalania | |
 | merged locally | scalono lokalnie | The "local merge" pill is "Scalono lokalnie". |
 | Merges on its own | Scala samodzielnie | |
@@ -248,6 +249,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | retire / Retired (a knowledge entry) | wycofać / Wycofane | |
 | Retry / Try again | Ponów / Spróbuj ponownie | |
 | review | recenzja | Feminine, as GitHub's Polish pages name a review, so its verdict agrees: "zaliczona", "zablokowana"; kept apart from "kontrole". |
+| Review carefully (a merge card's button) | Zrecenzuj starannie | |
 | reviewer | recenzent | The person asked to review a pull request. |
 | revision (of a knowledge entry) | rewizja | "Rewizja 3"; kept apart from "wersja". |
 | rigor levels: Quick, Default, Careful | Szybko, Standardowo, Starannie | Adverbs, so no gender agreement; "{care} rigor" is "Staranność: {care}". |

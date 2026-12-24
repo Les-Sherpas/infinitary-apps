@@ -3320,11 +3320,14 @@
     <string name="menuSettings">Settings…</string>
     <string name="menuWhatsNew">What’s New in Infinitary</string>
     <string name="mergeButtonAfterFixing">Merge after fixing errors</string>
+    <string name="mergeButtonAnyway">Merge anyway</string>
     <string name="mergeButtonBatch">Merge in the next batch</string>
     <string name="mergeButtonBranch">Merge the branch</string>
     <string name="mergeButtonFailedChecks">Merge with failed checks</string>
+    <string name="mergeButtonNotNow">Not now</string>
     <string name="mergeButtonOnceApproved">Merge once approved</string>
     <string name="mergeButtonPullRequest">Merge the pull request</string>
+    <string name="mergeButtonReviewCarefully">Review carefully</string>
     <string name="mergeButtonSendForReview">Send for review</string>
     <string name="mergeButtonWhenChecksPass">Merge when checks pass</string>
     <string name="mergeContinues">The task continues after this merge.</string>
@@ -3344,6 +3347,8 @@
     <string name="mergeHeldOther">Another pull request became this task\'s current change after this card went up. Merge returns when this card shows it.</string>
     <string name="mergeHeldPushed">A newer version was pushed after this card went up. Merge returns when this card shows the newer version.</string>
     <string name="mergeHeldUnpushed">This task\'s branch has newer commits that were not pushed. Merge returns when the crewmate pushes them and shows this card again.</string>
+    <string name="mergeLineCloses">Merging closes this task</string>
+    <string name="mergeLineContinues">The task continues after this merge</string>
     <string name="mergeLocalConflict">Cannot merge: conflict with newer work in %1$s (%2$s). The crewmate is bringing the change up to date.</string>
     <string name="mergeReadingAllLow">A direction merges a change only when every risk is rated low.</string>
     <string name="mergeReadingAskAnyHigh">A direction leaves a change with any risk rated high to you.</string>
@@ -9238,9 +9243,12 @@
     <string name="settleApprovalWaitsOnSomeOwners">waits on %2$s (code owners: %1$s)</string>
     <string name="settleBranchOpenElsewhere">the branch it merges into is open in another folder - switch that folder to another branch first</string>
     <string name="settleCannotMerge">Cannot merge: %1$s</string>
+    <string name="settleCare">%1$s rigor</string>
     <string name="settleChangeDraft">draft · your click marks it ready</string>
     <string name="settleChangeDraftAgain">its pull request is a draft again</string>
     <string name="settleChangeDraftUnanswered">the ready request got no answer, and it still reads as a draft</string>
+    <string name="settleChecksLabel">Checks</string>
+    <string name="settleChecksNotRead">not read yet</string>
     <string name="settleCouldNotDiscard">Could not discard: %1$s</string>
     <string name="settleDiscardedPullOpen">Discarded. Its pull request is still open where the project lives: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Discarded. Its pull request is still open where the project lives: %2$s. %1$s</string>
@@ -9257,6 +9265,12 @@
     <string name="settleMergingChange">Merging %1$s</string>
     <string name="settleMergingChangeAfterTurn">Merging %1$s once its crewmate finishes what it is doing</string>
     <string name="settleProjectAddressChanged">The project address changed. Show a new merge card.</string>
+    <string name="settleVerdictBaselineBlocked">Broken on main too</string>
+    <string name="settleVerdictFailsOnMain">Fails on main too</string>
+    <string name="settleVerdictMissing">Not diagnosed yet</string>
+    <string name="settleVerdictOwnRegression">Caused by this change</string>
+    <string name="settleVerdictSuspectedFlake">Suspected intermittent failure</string>
+    <string name="settleVerdictUnknown">Cause not established</string>
     <string name="shareAddYourName">Add your name</string>
     <string name="shareAuthorNote">%1$s (shared this card)</string>
     <string name="shareCancel">Cancel</string>
@@ -9592,6 +9606,7 @@
         <item quantity="one">%1$s cancelled</item>
         <item quantity="other">%1$s cancelled</item>
     </plurals>
+    <string name="taskChecksCannotReadAll">cannot read all checks</string>
     <string name="taskChecksDidNotStart">did not start</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="one">%1$s did not start</item>

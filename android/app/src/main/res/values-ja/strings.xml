@@ -3204,11 +3204,14 @@
     <string name="menuSettings">設定…</string>
     <string name="menuWhatsNew">Infinitary の新機能</string>
     <string name="mergeButtonAfterFixing">エラーを修正してからマージ</string>
+    <string name="mergeButtonAnyway">そのままマージ</string>
     <string name="mergeButtonBatch">次の一括プルリクエストでマージ</string>
     <string name="mergeButtonBranch">ブランチをマージ</string>
     <string name="mergeButtonFailedChecks">失敗したチェックのままマージ</string>
+    <string name="mergeButtonNotNow">今はしない</string>
     <string name="mergeButtonOnceApproved">承認されたらマージ</string>
     <string name="mergeButtonPullRequest">プルリクエストをマージ</string>
+    <string name="mergeButtonReviewCarefully">慎重にレビュー</string>
     <string name="mergeButtonSendForReview">レビューに送る</string>
     <string name="mergeButtonWhenChecksPass">チェックに合格したらマージ</string>
     <string name="mergeContinues">このマージの後もタスクは続きます。</string>
@@ -3228,6 +3231,8 @@
     <string name="mergeHeldOther">このカードの表示後に、別のプルリクエストがこのタスクの現在の変更になりました。カードがそれを表示すると、マージが戻ります。</string>
     <string name="mergeHeldPushed">このカードの表示後に新しいバージョンがプッシュされました。カードが新しいバージョンを表示すると、マージが戻ります。</string>
     <string name="mergeHeldUnpushed">このタスクのブランチに、プッシュされていない新しいコミットがあります。乗組員がそれをプッシュしてこのカードをもう一度表示すると、マージが戻ります。</string>
+    <string name="mergeLineCloses">マージするとこのタスクは終了します</string>
+    <string name="mergeLineContinues">このマージの後もタスクは続きます</string>
     <string name="mergeLocalConflict">マージできません。%1$s の新しい作業と競合しています（%2$s）。担当の乗組員が変更を最新の状態に更新しています。</string>
     <string name="mergeReadingAllLow">指示は、すべてのリスクが低のときだけ変更をマージします。</string>
     <string name="mergeReadingAskAnyHigh">指示により、高のリスクがある変更はあなたが判断します。</string>
@@ -8951,9 +8956,12 @@
     <string name="settleApprovalWaitsOnSomeOwners">%2$s 待ち（コードオーナー: %1$s）</string>
     <string name="settleBranchOpenElsewhere">マージ先のブランチが別のフォルダで開かれています - 先にそのフォルダを別のブランチに切り替えてください</string>
     <string name="settleCannotMerge">マージできません：%1$s</string>
+    <string name="settleCare">慎重さ：%1$s</string>
     <string name="settleChangeDraft">ドラフト · クリックで準備完了にします</string>
     <string name="settleChangeDraftAgain">プルリクエストが再びドラフトになっています</string>
     <string name="settleChangeDraftUnanswered">準備完了にする要求に応答がなく、まだドラフトのままです</string>
+    <string name="settleChecksLabel">チェック</string>
+    <string name="settleChecksNotRead">未取得</string>
     <string name="settleCouldNotDiscard">破棄できませんでした：%1$s</string>
     <string name="settleDiscardedPullOpen">破棄しました。プルリクエストはプロジェクトの保管先でまだ開いています：%1$s</string>
     <string name="settleDiscardedPullOpenThen">破棄しました。プルリクエストはプロジェクトの保管先でまだ開いています：%2$s。%1$s</string>
@@ -8970,6 +8978,12 @@
     <string name="settleMergingChange">%1$s をマージ中</string>
     <string name="settleMergingChangeAfterTurn">担当の乗組員が今の作業を終えたら %1$s をマージします</string>
     <string name="settleProjectAddressChanged">プロジェクトのアドレスが変更されました。新しいマージカードを表示してください。</string>
+    <string name="settleVerdictBaselineBlocked">メインブランチでも壊れている</string>
+    <string name="settleVerdictFailsOnMain">メインブランチでも失敗</string>
+    <string name="settleVerdictMissing">未診断</string>
+    <string name="settleVerdictOwnRegression">この変更が原因</string>
+    <string name="settleVerdictSuspectedFlake">断続的な失敗の疑い</string>
+    <string name="settleVerdictUnknown">原因は未確定</string>
     <string name="shareAddYourName">名前を追加</string>
     <string name="shareAuthorNote">%1$s（このカードを共有した人）</string>
     <string name="shareCancel">キャンセル</string>
@@ -9297,6 +9311,7 @@
     <plurals name="taskChecksCancelledCount">
         <item quantity="other">キャンセル %1$s件</item>
     </plurals>
+    <string name="taskChecksCannotReadAll">一部のチェックを取得できません</string>
     <string name="taskChecksDidNotStart">開始されず</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="other">開始されず %1$s件</item>

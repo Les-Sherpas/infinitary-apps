@@ -3784,11 +3784,14 @@
     <string name="menuSettings">الإعدادات…</string>
     <string name="menuWhatsNew">ما الجديد في Infinitary</string>
     <string name="mergeButtonAfterFixing">الدمج بعد إصلاح الأخطاء</string>
+    <string name="mergeButtonAnyway">الدمج على أي حال</string>
     <string name="mergeButtonBatch">الدمج في الدفعة التالية</string>
     <string name="mergeButtonBranch">دمج الفرع</string>
     <string name="mergeButtonFailedChecks">الدمج مع الفحوصات الفاشلة</string>
+    <string name="mergeButtonNotNow">ليس الآن</string>
     <string name="mergeButtonOnceApproved">الدمج بعد الموافقة</string>
     <string name="mergeButtonPullRequest">دمج طلب السحب</string>
+    <string name="mergeButtonReviewCarefully">مراجعة متأنية</string>
     <string name="mergeButtonSendForReview">الإرسال للمراجعة</string>
     <string name="mergeButtonWhenChecksPass">الدمج عند نجاح الفحوصات</string>
     <string name="mergeContinues">تستمر المهمة بعد هذا الدمج.</string>
@@ -3808,6 +3811,8 @@
     <string name="mergeHeldOther">أصبح طلب سحب آخر هو التغيير الحالي لهذه المهمة بعد ظهور هذه البطاقة. يعود الدمج عندما تعرضه البطاقة.</string>
     <string name="mergeHeldPushed">دُفعت نسخة أحدث بعد ظهور هذه البطاقة. يعود الدمج عندما تعرض البطاقة النسخة الأحدث.</string>
     <string name="mergeHeldUnpushed">يحتوي فرع هذه المهمة على إيداعات أحدث لم تُدفع. يعود الدمج عندما يدفعها فرد الطاقم ويعرض هذه البطاقة من جديد.</string>
+    <string name="mergeLineCloses">يُغلق الدمج هذه المهمة</string>
+    <string name="mergeLineContinues">تستمر المهمة بعد هذا الدمج</string>
     <string name="mergeLocalConflict">تعذّر الدمج: تعارض مع عمل أحدث في %1$s في الملفات التالية: %2$s. يعمل فرد الطاقم على تحديث التغيير.</string>
     <string name="mergeReadingAllLow">يدمج التوجيه التغيير فقط عندما تكون كل المخاطر منخفضة.</string>
     <string name="mergeReadingAskAnyHigh">يترك التوجيه لك قرار أي تغيير فيه خطر عالٍ.</string>
@@ -10386,9 +10391,12 @@
     <string name="settleApprovalWaitsOnSomeOwners">بانتظار %2$s (مالكو الشيفرة: %1$s)</string>
     <string name="settleBranchOpenElsewhere">الفرع الذي يُدمج فيه مفتوح في مجلد آخر - بدّل ذلك المجلد إلى فرع آخر أولًا</string>
     <string name="settleCannotMerge">تعذّر الدمج: %1$s</string>
+    <string name="settleCare">العناية: %1$s</string>
     <string name="settleChangeDraft">مسودة · نقرتك تجعلها جاهزة</string>
     <string name="settleChangeDraftAgain">عاد طلب السحب الخاص بها مسودة</string>
     <string name="settleChangeDraftUnanswered">لم يصل رد على طلب جعلها جاهزة، وما زالت تظهر كمسودة</string>
+    <string name="settleChecksLabel">الفحوصات</string>
+    <string name="settleChecksNotRead">لم تُقرأ بعد</string>
     <string name="settleCouldNotDiscard">تعذّر التجاهل: %1$s</string>
     <string name="settleDiscardedPullOpen">تم التجاهل. لا يزال طلب السحب الخاص بها مفتوحًا حيث يُستضاف المشروع: %1$s</string>
     <string name="settleDiscardedPullOpenThen">تم التجاهل. لا يزال طلب السحب الخاص بها مفتوحًا حيث يُستضاف المشروع: %2$s. %1$s</string>
@@ -10405,6 +10413,12 @@
     <string name="settleMergingChange">جارٍ دمج %1$s</string>
     <string name="settleMergingChangeAfterTurn">سيُدمج %1$s بعد أن ينهي فرد الطاقم ما يفعله</string>
     <string name="settleProjectAddressChanged">تغيّر عنوان المشروع. اعرض بطاقة دمج جديدة.</string>
+    <string name="settleVerdictBaselineBlocked">معطّل على الفرع الرئيسي أيضًا</string>
+    <string name="settleVerdictFailsOnMain">يفشل على الفرع الرئيسي أيضًا</string>
+    <string name="settleVerdictMissing">لم يُشخَّص بعد</string>
+    <string name="settleVerdictOwnRegression">سببه هذا التغيير</string>
+    <string name="settleVerdictSuspectedFlake">يُشتبه في فشل متقطع</string>
+    <string name="settleVerdictUnknown">السبب غير مؤكد</string>
     <string name="shareAddYourName">إضافة اسمك</string>
     <string name="shareAuthorNote">%1$s (شارك هذه البطاقة)</string>
     <string name="shareCancel">إلغاء</string>
@@ -10772,6 +10786,7 @@
         <item quantity="many">أُلغيت: %1$s</item>
         <item quantity="other">أُلغيت: %1$s</item>
     </plurals>
+    <string name="taskChecksCannotReadAll">تعذّرت قراءة كل الفحوصات</string>
     <string name="taskChecksDidNotStart">لم يبدأ</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="zero">لم يبدأ: %1$s</item>

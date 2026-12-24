@@ -2853,11 +2853,14 @@
 "menuSettings" = "Configuración…";
 "menuWhatsNew" = "Novedades de Infinitary";
 "mergeButtonAfterFixing" = "Fusionar tras corregir los errores";
+"mergeButtonAnyway" = "Fusionar de todos modos";
 "mergeButtonBatch" = "Fusionar en el próximo lote";
 "mergeButtonBranch" = "Fusionar la rama";
 "mergeButtonFailedChecks" = "Fusionar con las comprobaciones fallidas";
+"mergeButtonNotNow" = "Ahora no";
 "mergeButtonOnceApproved" = "Fusionar cuando se apruebe";
 "mergeButtonPullRequest" = "Fusionar la solicitud de incorporación de cambios";
+"mergeButtonReviewCarefully" = "Revisar con cuidado";
 "mergeButtonSendForReview" = "Enviar a revisión";
 "mergeButtonWhenChecksPass" = "Fusionar cuando se superen las comprobaciones";
 "mergeContinues" = "La tarea continúa después de esta fusión.";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "Otra solicitud de incorporación de cambios pasó a ser el cambio actual de esta tarea después de que apareciera esta tarjeta. Fusionar vuelve cuando la tarjeta la muestre.";
 "mergeHeldPushed" = "Se insertó una versión más reciente después de que apareciera esta tarjeta. Fusionar vuelve cuando la tarjeta muestre la versión más reciente.";
 "mergeHeldUnpushed" = "La rama de esta tarea tiene commits más recientes que no se insertaron. Fusionar vuelve cuando el tripulante los inserte y muestre esta tarjeta de nuevo.";
+"mergeLineCloses" = "Fusionar cierra esta tarea";
+"mergeLineContinues" = "La tarea continúa después de esta fusión";
 "mergeLocalConflict" = "No se puede fusionar: hay un conflicto con trabajo más reciente en %1$@ (%2$@). El tripulante está poniendo el cambio al día.";
 "mergeReadingAllLow" = "Una directriz fusiona un cambio solo cuando todos los riesgos son bajos.";
 "mergeReadingAskAnyHigh" = "Una directriz te reserva un cambio con algún riesgo alto.";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "espera a %2$@ (propietarios del código: %1$@)";
 "settleBranchOpenElsewhere" = "la rama en la que se fusiona está abierta en otra carpeta: cambia esa carpeta a otra rama primero";
 "settleCannotMerge" = "No se puede fusionar: %1$@";
+"settleCare" = "Cuidado: %1$@";
 "settleChangeDraft" = "borrador · tu clic lo marca como listo";
 "settleChangeDraftAgain" = "su solicitud de incorporación de cambios vuelve a ser un borrador";
 "settleChangeDraftUnanswered" = "la solicitud para marcarlo como listo no recibió respuesta y sigue siendo un borrador";
+"settleChecksLabel" = "Comprobaciones";
+"settleChecksNotRead" = "aún sin leer";
 "settleCouldNotDiscard" = "No se pudo descartar: %1$@";
 "settleDiscardedPullOpen" = "Descartada. Su solicitud de incorporación de cambios sigue abierta donde se aloja el proyecto: %1$@";
 "settleDiscardedPullOpenThen" = "Descartada. Su solicitud de incorporación de cambios sigue abierta donde se aloja el proyecto: %2$@. %1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "Fusionando %1$@";
 "settleMergingChangeAfterTurn" = "Fusionando %1$@ cuando su tripulante termine lo que está haciendo";
 "settleProjectAddressChanged" = "La dirección del proyecto cambió. Muestra una nueva tarjeta de fusión.";
+"settleVerdictBaselineBlocked" = "También roto en la rama principal";
+"settleVerdictFailsOnMain" = "También falla en la rama principal";
+"settleVerdictMissing" = "Aún sin diagnosticar";
+"settleVerdictOwnRegression" = "Causado por este cambio";
+"settleVerdictSuspectedFlake" = "Posible fallo intermitente";
+"settleVerdictUnknown" = "Causa no determinada";
 "shareAddYourName" = "Añade tu nombre";
 "shareAuthorNote" = "%1$@ (compartió esta tarjeta)";
 "shareCancel" = "Cancelar";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "Tu primer oficial te planteó la pregunta de esta tarea en una tarjeta: solo tú puedes responderla.";
 "taskChecksAllowedToFail" = "puede fallar";
 "taskChecksCancelled" = "cancelada";
+"taskChecksCannotReadAll" = "no se pueden leer todas las comprobaciones";
 "taskChecksDidNotStart" = "no se inició";
 "taskChecksError" = "con error";
 "taskChecksFailed" = "fallida";
