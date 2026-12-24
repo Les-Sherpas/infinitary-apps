@@ -209,30 +209,45 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     }
   });
 
-  it("ends a search page before a runtime would cut its middle, and its next pages miss no row", async () => {
+  it("ends a search page at the rows its reader keeps whole, and its next pages miss no row", async () => {
     // INF-9156: a runtime kept about 9.8 KB of a longer tool answer, from its
-    // start and end, and the rows in the cut middle were missed.
+    // start and end, and the rows in the cut middle were missed. A caller that
+    // asks for more rows reads up to 50,000 characters, the most a list answers.
     const w = world();
     try {
-      for (let index = 0; index < 34; index++)
+      for (let index = 0; index < 100; index++)
         seedTask(w.tasks, {
           id: `reply-${index}`,
           title: `Reply and close issue #${200 + index} when shipped`,
-          goal: `Reply to and close https://github.com/infinitary-labs/infinitary-apps/issues/${200 + index} as docs/outside-intake.md, "When the work ends", says once its fix ships in a tagged release.`,
+          goal: `Reply to and close https://github.com/infinitary-labs/infinitary-apps/issues/${200 + index} as docs/outside-intake.md, "When the work ends", says once its fix ships in a tagged release${index < 25 ? " with the parquet export" : ""}.`,
           status: "open",
+          // A reader's snippet carries its fence, so its row is the longer kind.
+          ...(index % 2 ? { shape: { kind: "implement", unsafe_data_reader: true } } : {}),
         });
-      const expected = w.tasks.list().map((record) => record.key);
-      const seen: string[] = [];
-      let text = (await w.tool.run({ text: "When the work ends" })).text;
-      for (;;) {
-        expect(Buffer.byteLength(text)).toBeLessThan(9_800);
-        seen.push(...rowsOf(text).map((row) => row.key));
-        const next = /More: read with next "([^"]*)"/.exec(text)?.[1];
-        if (!next) break;
-        text = (await w.tool.run({ next })).text;
+      const bounds = [
+        { text: "When the work ends", limit: undefined, finds: 100, bytes: 9_800 },
+        // Fewer finds than one default page of 30 rows still pass the size.
+        { text: "with the parquet export", limit: undefined, finds: 25, bytes: 9_800 },
+        { text: "When the work ends", limit: 100, finds: 100, bytes: 50_000 },
+      ];
+      for (const { text, limit, finds, bytes } of bounds) {
+        const seen: string[] = [];
+        let pages = 0;
+        let answer = (await w.tool.run({ text, ...(limit ? { limit } : {}) })).text;
+        for (;;) {
+          pages++;
+          expect(Buffer.byteLength(answer)).toBeLessThanOrEqual(bytes);
+          const rows = rowsOf(answer);
+          expect(rows.length).toBeGreaterThan(0);
+          seen.push(...rows.map((row) => row.key));
+          const next = /More: read with next "([^"]*)"/.exec(answer)?.[1];
+          if (!next) break;
+          answer = (await w.tool.run({ next })).text;
+        }
+        expect(pages, `${text}, limit ${limit}`).toBeGreaterThan(1);
+        expect(seen).toHaveLength(finds);
+        expect(new Set(seen).size).toBe(finds);
       }
-      expect(seen).toHaveLength(34);
-      expect([...seen].sort()).toEqual([...expected].sort());
     } finally {
       w.db.close();
     }

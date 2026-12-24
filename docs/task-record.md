@@ -923,7 +923,7 @@ An entry too long for a page keeps its short parts and names each long one with 
 Any other field, and a history read with an offset, is read from a 1-based character offset, oldest first.
 A history's `limit` beside offset 1 is the limit alone; beside a later offset it is refused, since the two count from opposite ends.
 The answer's nextOffset continues that field, and none ends it.
-A list never pages by field: its rows carry only key, status, title, waiting line, hold (a time the first mate set, `docs/task-graph.md`, "Context block") and closing reason (`taskListRow`, INF-9156).
+A list never pages by field: its rows carry only key, status, title, waiting line, hold (a time the first mate set, `docs/task-graph.md`, "Context block") and closing reason, and a text search's rows `match` (`taskListRow`, INF-9156; "Searching the record by its words").
 Each page fits the same 50,000-character band, in characters and in UTF-8 bytes, so the client does not replace it with a saved file.
 The first mate's 100,000-token cap stays the outer limit and is not this band.
 Distinct historical reports and differing closing card and offer bodies remain whole, alongside every event id, answer, action and other metadata.
@@ -983,7 +983,7 @@ The answer's order:
 The same index and words give the same order on every search; a refill may rank otherwise.
 
 A page holds the title and goal matches up to the limit, then word matches until it holds 10 rows; later pages follow the kept order (`selectTasks`, `matchTasks`).
-A search that names no `limit` ends each page at the last whole row within 8,000 bytes (`SEARCH_PAGE_BYTES`, `src/core/pi/taskTools.ts`), so no runtime cuts its middle, and `next` gives the rest; a named `limit` is kept as given.
+A page may hold fewer rows than that: it ends at the last whole row within 8,000 bytes (`SEARCH_PAGE_BYTES`, `src/core/pi/taskTools.ts`), so no runtime cuts its middle, or, when the caller names a `limit` past the default 30, within the 50,000-character band every list keeps, and `next` starts at the first row not shown.
 Each row keeps its compact fields and adds `match`: `in` names where it matched, `ref` the report, card or message, and outside the title a `snippet` of at most 200 characters around the first match.
 A search serves only words the task's by-key read serves, and the words of a data reader (`unsafe_data_reader`), or words saved marked as a reader's, keep their reader-data fence in the snippet (`src/core/orchestrator/readerData.ts`).
 A captain's message holding a reader card's words is fenced on every task it reached, by the timeline's own rule (`askHoldsReaderWords`, `docs/agents-reach.md`, "An unsafe data reader").

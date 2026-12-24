@@ -1188,15 +1188,20 @@ export function renderProjectsResult(projects: readonly TaskQueryProject[]): str
   return `Each project's folder is on ${HOME.the}:\n${JSON.stringify(projects, null, 2)}`;
 }
 
-/**
- * A list as tool text: each row's key, status, title, waiting line, hold
- * and closing reason (`taskListRow`), so a page of the largest limit still fits.
- */
-export function renderTasksList(result: { rows: TaskQueryRow[]; total: number }): string {
+function tasksListText(result: { rows: readonly TaskQueryRow[]; total: number }): string {
   if (result.rows.length === 0) return "No tasks match.";
   const rows: TaskListRow[] = result.rows.map(taskListRow);
-  const text = resultHeading(rows.length, result.total) + JSON.stringify(rows, null, 2);
-  return fitsPage(text) ? text : resultHeading(rows.length, result.total) + LIST_NOTE;
+  return resultHeading(rows.length, result.total) + JSON.stringify(rows, null, 2);
+}
+
+/**
+ * A list as tool text: each row's key, status, title, waiting line, hold and
+ * closing reason (`taskListRow`), so a page of the largest limit still fits.
+ * A text search's rows add `match` and are cut to a page by `searchListPage`.
+ */
+export function renderTasksList(result: { rows: TaskQueryRow[]; total: number }): string {
+  const text = tasksListText(result);
+  return fitsPage(text) ? text : resultHeading(result.rows.length, result.total) + LIST_NOTE;
 }
 
 /** A by-key read: the row's short fields, and each longer one named with its length. */
@@ -1488,30 +1493,35 @@ function cutAfter(
 }
 
 /**
- * The most bytes a text search's page takes when the caller names no limit.
- * A runtime keeps only the start and end of a longer tool answer, about 9.8 KB
- * of it, so rows in the cut middle would be missed (INF-9156), and each found
- * row's snippet takes a page of 30 past that.
+ * The most bytes a text search's page takes at the default limit or a smaller
+ * one. A runtime keeps only the start and end of a longer tool answer, about
+ * 9.8 KB of it, so rows in the cut middle would be missed (INF-9156), and each
+ * found row's snippet takes a page of 30 past that.
  */
 const SEARCH_PAGE_BYTES = 8_000;
 
-/** A text search's page: as many whole rows as fit, and a More line naming the rest's `next`. */
+/**
+ * A text search's page: as many whole rows as fit, and a More line naming the
+ * rest's `next`. A caller that asked for more rows than the default takes a
+ * longer answer, up to the band every list fits.
+ */
 async function searchListPage(
   cut: { id: string; order: string[] },
   skip: number,
   read: number,
-  rows: TaskQueryRow[],
+  rows: readonly TaskQueryRow[],
+  limit: number,
 ): Promise<string> {
-  const page = await packWindowPage(
-    rows.length,
-    (count) => {
-      const text = renderTasksList({ rows: rows.slice(0, count), total: cut.order.length });
-      const after = cutAfter(cut.order, skip, read, rows, count);
-      return cut.order.length > after ? `${text}\n${morePagesLine(listNext(cut.id, after))}` : text;
-    },
-    (text) => Buffer.byteLength(text) <= SEARCH_PAGE_BYTES,
-  );
-  return page.text;
+  const fits =
+    limit > TASK_QUERY_DEFAULT_LIMIT
+      ? fitsPage
+      : (text: string) => Buffer.byteLength(text) <= SEARCH_PAGE_BYTES;
+  const draw = (count: number) => {
+    const text = tasksListText({ rows: rows.slice(0, count), total: cut.order.length });
+    const after = cutAfter(cut.order, skip, read, rows, count);
+    return cut.order.length > after ? `${text}\n${morePagesLine(listNext(cut.id, after))}` : text;
+  };
+  return (await packWindowPage(rows.length, draw, fits)).text;
 }
 
 /**
@@ -1564,14 +1574,7 @@ function tasksQueryRun(
   // it was taken under, so `next` alone continues it.
   const cuts = new Map<
     string,
-    {
-      id: string;
-      filters: Omit<TaskQueryInput, "ids">;
-      order: string[];
-      size: number;
-      /** A text search read with no limit: its pages end where their bytes do. */
-      packed?: boolean;
-    }
+    { id: string; filters: Omit<TaskQueryInput, "ids">; order: string[]; size: number }
   >();
   const entryReads = taskEntryReads();
   // A cut entry, on the first page or an older one, names the character offset that reads it
@@ -1661,8 +1664,16 @@ function tasksQueryRun(
               until: cut.filters.until ?? Date.now(),
             }),
           };
-        if (cut.packed && params.limit === undefined)
-          return { text: await searchListPage(cut, at.skip, ids.length, page.rows) };
+        if (cut.filters.text?.trim())
+          return {
+            text: await searchListPage(
+              cut,
+              at.skip,
+              ids.length,
+              page.rows,
+              params.limit ?? cut.filters.limit ?? TASK_QUERY_DEFAULT_LIMIT,
+            ),
+          };
         const text = renderTasksList({ rows: page.rows, total: cut.order.length });
         const after = at.skip + ids.length;
         return {
@@ -1699,16 +1710,24 @@ function tasksQueryRun(
           text: await windowListPage(cut, 0, first.rows.length, first.rows, window, first.summary),
         };
       }
-      if (params.text?.trim() && params.limit === undefined && first.order) {
+      if (params.text?.trim()) {
+        // Every find is on this page's read when the owner names no order past it.
         const cut = {
           id: randomUUID(),
-          filters,
-          order: first.order,
+          filters: { ...filters, ...(params.limit !== undefined ? { limit: params.limit } : {}) },
+          order: first.order ?? first.rows.map((row) => row.task_id),
           size: Math.max(1, first.rows.length),
-          packed: true,
         };
-        cuts.set(query, cut);
-        return { text: await searchListPage(cut, skip, first.rows.length, first.rows) };
+        const text = await searchListPage(
+          cut,
+          skip,
+          first.rows.length,
+          first.rows,
+          params.limit ?? TASK_QUERY_DEFAULT_LIMIT,
+        );
+        if (MORE_PAGES.test(text)) cuts.set(query, cut);
+        else cuts.delete(query);
+        return { text };
       }
       const text = renderTasksList(first);
       const after = skip + first.rows.length;

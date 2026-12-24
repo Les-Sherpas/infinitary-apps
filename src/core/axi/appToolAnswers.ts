@@ -41,7 +41,15 @@ type OmittedFieldEntry = {
   role?: string;
 };
 
-const TASK_LIST_ONLY_KEYS = new Set(["key", "status", "title", "waiting", "closed_reason"]);
+const TASK_LIST_ONLY_KEYS = new Set([
+  "key",
+  "status",
+  "title",
+  "waiting",
+  "hold",
+  "closed_reason",
+  "match",
+]);
 
 function cardFieldRole(field: "card" | "card_words", offerInCard: boolean): string {
   if (field === "card_words") {
@@ -276,7 +284,7 @@ function shapeTasksList(commandName: string, rawText: string): ShapedAppAnswer |
   const parsed = tryParseJson(jsonSlice);
   if (!parsed.ok || !Array.isArray(parsed.value)) return undefined;
 
-  // taskListRow already emits only the five list fields; keep rows as produced so
+  // taskListRow already emits only the list fields (TASK_LIST_ONLY_KEYS); keep rows as produced so
   // nothing unexpected is silently dropped.
   const rows = parsed.value.filter(isRecord);
 
