@@ -98,11 +98,12 @@ function world(turned: number, resting: number) {
   };
   for (const [n, id] of turnedIds.entries()) seeded(id, n, start - MINUTE);
   for (const [n, id] of restingIds.entries()) seeded(id, turned + n, start);
-  const forge = new FakeForge();
+  const forge = Object.assign(new FakeForge(), {
+    branchHead: async (branch: string) => pushed.get(branch.replace("fm/task-", "")) ?? "",
+  });
   forge.change = null;
   forge.states = ["pending"];
   forge.names = ["Branch push · Code checks (Linux)"];
-  forge.branchHead = async (branch) => pushed.get(branch.replace("fm/task-", "")) ?? "";
   const presentations = new ChangePresentations({
     tasks,
     mediaDir: () => join(home, "media"),
