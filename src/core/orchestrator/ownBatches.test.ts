@@ -72,6 +72,41 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(at.members()).toEqual([PARSER.id]);
   });
 
+  // INF-17161: a start reads ahead what the merge question reads for every kept approval, off the
+  // main thread; a pass that asked it for all of them first would read them all from disk itself.
+  it("asks no approved change's merge question while a start still reads their answers ahead", async () => {
+    let read = () => {};
+    let reading: Promise<void> | undefined = new Promise((resolve) => {
+      read = () => {
+        reading = undefined;
+        resolve();
+      };
+    });
+    const asked: string[] = [];
+    const at = home(undefined, {
+      approvalsRead: () => reading,
+      mergeDecision: (record) => {
+        asked.push(record.id);
+        return undefined;
+      },
+    });
+    at.approve(PARSER, approvalOf(PARSER, { questionHead: PARSER.head }));
+    at.approve(EXPORT, approvalOf(EXPORT, { questionHead: EXPORT.head }));
+    const turn = () => new Promise((resolve) => setImmediate(resolve));
+    await turn();
+    // Each asked for itself alone as it joined the line.
+    expect(asked).toEqual([PARSER.id, EXPORT.id]);
+    asked.length = 0;
+    const pass = at.pass();
+    await turn();
+    expect(asked).toEqual([]);
+    expect(at.members()).toBeUndefined();
+    read();
+    await pass;
+    expect(new Set(asked)).toEqual(new Set([PARSER.id, EXPORT.id]));
+    expect(at.members()).toEqual([PARSER.id, EXPORT.id]);
+  });
+
   // An outside pull request a review task approved on its saved-story card, put in line.
   function outsideApproved(at: ReturnType<typeof home>) {
     const head = "5d4c3b2a1908f7e6d5c4b3a291807f6e5d4c3b2a";

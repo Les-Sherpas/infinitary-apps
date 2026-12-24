@@ -30,6 +30,7 @@ import { currentChange } from "../storage/changeProjection";
 import type { DecisionStore, MergeFactsDigest, MergeReceipt } from "../storage/decisionStore";
 import type { DirectionApproval, TaskRecord } from "../storage/taskRecords";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { MergeQuestionReads, type MergeReadsAhead } from "./mergeQuestionReads";
 import { mergesInOwnBatch } from "./workShape";
 
 export type MergeDecisionInputs = {
@@ -51,7 +52,7 @@ export type MergeDecisionInputs = {
   onUnreadable?(direction: MergeDirection): void;
   /** Every current direction, whatever it applies to: what a read ahead reads (`readAhead`). */
   everyDirection?(): MergeDirection[];
-};
+} & MergeReadsAhead;
 type Host = Pick<CrewSupervisorOptions, "tasks" | "repos" | "copiesOf" | "now">;
 /** What the question read of the offered card: its words and the risk radar it declared. */
 type OfferedCard = { title: string; text: string; risk?: RiskDeclaration };
@@ -187,6 +188,7 @@ function recheckEnd(changes: string, receipt: MergeReceipt | undefined): string 
 export class MergeDirections {
   private readonly pending = new Map<string, { head: string }>();
   private readonly readings: MergeReadings;
+  private readonly reads: MergeQuestionReads;
   constructor(
     private readonly host: Host,
     private readonly input: MergeDecisionInputs,
@@ -197,6 +199,14 @@ export class MergeDirections {
       () => (this.host.now ? this.host.now() : Date.now()),
       input.onUnreadable ? (d) => input.onUnreadable?.(d) : undefined,
     );
+    this.reads = new MergeQuestionReads(host.tasks, this, input);
+  }
+  /**
+   * What `current` reads for every approval standing at a start, while it is still being read
+   * ahead (`MergeQuestionReads`): whoever asks `current` for all of them waits for it first.
+   */
+  approvalsRead(): Promise<void> | undefined {
+    return this.reads.out();
   }
   enabled() {
     return this.input.models.allowsUse("merge");
@@ -293,6 +303,11 @@ export class MergeDirections {
       },
       directions: facts.directions.map((d) => ({ id: d.id, revision: d.revision, sha: short(d) })),
     };
+  }
+
+  /** The change `current` reads the ledger for, as the ledger names it; undefined where it reads nothing. */
+  ledgerTarget(record: TaskRecord, review?: string): string | undefined {
+    return target(record, review)?.key;
   }
 
   current(record: TaskRecord, review?: string, at?: string): MergeReceipt | "checking" | undefined {

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
-import { rename, writeFile } from "node:fs/promises";
-import { basename } from "node:path";
+import { readdir, readFile, rename, stat, writeFile } from "node:fs/promises";
+import { basename, join } from "node:path";
 import { sentFilesOf, sentPicturesOf, wordsWithFiles } from "@shared/attachments";
 import {
   CREW_CALL_TEXT_MAX,
@@ -236,6 +236,22 @@ export class CrewTranscripts {
       if (oldest !== undefined) this.captain.delete(oldest);
     }
     return sent;
+  }
+
+  /**
+   * What `captainSent` opens for a task whose words are kept, read off the main thread: how each
+   * session file in its record dir stands, and the kept words. It answers nothing: the reads leave
+   * them in the system's file cache, so the first `captainSent` after a start waits on no disk,
+   * and one that fails here is left to that read.
+   */
+  async readAhead(taskId: string): Promise<void> {
+    const dir = this.options.recordDirOf(taskId);
+    const keptAt = this.options.keptWordsOf?.(taskId);
+    const names = await readdir(dir).catch(() => []);
+    await Promise.allSettled([
+      ...names.filter((name) => name.endsWith(".jsonl")).map((name) => stat(join(dir, name))),
+      ...(keptAt === undefined ? [] : [readFile(keptAt)]),
+    ]);
   }
 
   /**

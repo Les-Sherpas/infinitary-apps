@@ -1820,6 +1820,7 @@ The batch branch is the app's own.
 A pull request can trail its pushed branch for a moment, so a pass that reads the pull request at an older version reads the branch itself, and waits while the branch is where the app pushed it.
 A branch at a version the record never kept, such as a push whose record was lost in a crash or a commit someone else pushed there, is combined over with a lease on the version just read, so nothing but an approved change merges through it, less the one generated commit the project's own checks may push on it ("A generated commit").
 The record is local to this home: a batch waits while the app is closed, and nothing merges it meanwhile.
+A pass asked for while a start still reads the approvals' merge answers ahead waits for that read (`docs/delivery-rigor.md`, "A kept merge approval").
 The first pass after a start reconciles each open batch from the host: a consistently verified merge is recorded with its receipts, while a sent write still awaiting delivery verification remains read-only even when the request reads closed without a merge.
 Outside that verification wait, a request closed without a merge puts its changes back in line; a branch pushed with no pull request yet is read before one is opened.
 Another person's pull request is untouched: one the captain reviews merges as its own pull request through the merge review ("A requested merge"), at the captain's click, unless it comes from outside the project and joins the next batch ("An outside pull request in a batch").

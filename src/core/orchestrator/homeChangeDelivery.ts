@@ -126,6 +126,7 @@ export function startHomeChangeDelivery({
     }),
     mergeDecision: (record, review, head) =>
       later.supervisor().mergeDirections?.current(record, review, head),
+    approvalsRead: () => later.supervisor().mergeDirections?.approvalsRead(),
     firstmate: () => later.firstmate(),
     note: (fact) => broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
     // The Batches panel reads the project again (docs/forge.md, "The Batches panel").

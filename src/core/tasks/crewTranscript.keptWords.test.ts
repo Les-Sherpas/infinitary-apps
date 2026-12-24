@@ -231,6 +231,28 @@ describe("the captain's words the merge question keeps", () => {
     await started.kept();
   });
 
+  // INF-17161: a start reads the kept words' files ahead of the first pass, whatever is on disk.
+  it("reads a task's files ahead without changing what the first read after a start answers", async () => {
+    const state = crewTask("ahead");
+    MOVES.steer(state);
+    MOVES.deliver(state);
+    const before = reader();
+    expect(asked(before, state.id)).toEqual([WORDS[0]]);
+    await before.kept();
+    const kept = readFileSync(keptWordsOf(state.id), "utf8");
+
+    const started = reader();
+    await started.readAhead(state.id);
+    const read = vi.spyOn(started, "of");
+    expect(asked(started, state.id)).toEqual([WORDS[0]]);
+    expect(read).not.toHaveBeenCalled();
+    expect(readFileSync(keptWordsOf(state.id), "utf8")).toBe(kept);
+
+    // A task with no folder yet has nothing to read ahead, and gains none.
+    await started.readAhead("no-folder-yet");
+    expect(existsSync(dirname(keptWordsOf("no-folder-yet")))).toBe(false);
+  });
+
   it("keeps no words for a task whose record holds no session, so no read makes its folder", async () => {
     tasks.create({
       id: "none",

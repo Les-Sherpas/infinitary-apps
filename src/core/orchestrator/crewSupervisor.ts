@@ -661,7 +661,10 @@ export class CrewSupervisor {
       taskAutonomy: (taskId) => this.facts.taskAutonomy(taskId),
       mergeDecision: (record, review, head) => this.mergeDirections?.current(record, review, head),
       ...(this.mergeDirections
-        ? { recheckMergeDecision: this.mergeDirections.recheck.bind(this.mergeDirections) }
+        ? {
+            recheckMergeDecision: this.mergeDirections.recheck.bind(this.mergeDirections),
+            approvalsRead: this.mergeDirections.approvalsRead.bind(this.mergeDirections),
+          }
         : {}),
       resolveTaskRef: (ref, param) => this.intake.resolveTaskRef(ref, param),
       notifyOp: (wake, origin, ref) => this.hooks.notifyOp(wake, origin, ref),

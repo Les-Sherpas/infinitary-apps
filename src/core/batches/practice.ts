@@ -104,6 +104,7 @@ export type PracticeOwner = {
     | "mergedBase"
     | "now"
     | "readApprovals"
+    | "approvalsRead"
     | "rebuild"
     | "taskNote"
     | "unmergedBase"
@@ -278,6 +279,9 @@ export class BatchPractice {
     const parent = entries.find((c) => c.taskId === parentId && c.head === parentHead);
     if (!parent) return "wait";
     if (!this.host.options.stackReplay(repo, child, parent)) return "recover";
+    // From here an answer reads the line's approvals all at once. This caller cannot wait for a
+    // start's read ahead of them, and asks again at its next look.
+    if (this.host.options.approvalsRead?.()) return "wait";
     if (
       !record.open?.stale &&
       record.open?.members.some(

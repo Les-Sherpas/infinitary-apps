@@ -78,6 +78,7 @@ export function createOwnBatches(owners: {
     };
   };
   mergeDecision?: import("./mergeDirections").MergeDirections["current"];
+  approvalsRead?: import("./mergeDirections").MergeDirections["approvalsRead"];
   firstmate: () => Pick<FirstmateAgent, "notifyOp"> | undefined;
   /** A line for the Activity feed, as a fact so it follows the language. */
   note: (fact: Said) => void;
@@ -155,6 +156,7 @@ export function createOwnBatches(owners: {
     // project, whose row holds the whole batch, and its standing directions: one projection
     // reads each once for the pass.
     readApprovals: (read) => tasks.readProjection(read),
+    ...(owners.approvalsRead ? { approvalsRead: owners.approvalsRead } : {}),
     approved: (taskId, head, repo) => {
       const kept = approval(taskId, head);
       const record = tasks.get(taskId);

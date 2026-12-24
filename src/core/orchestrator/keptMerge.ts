@@ -1,3 +1,4 @@
+import { setImmediate as nextTurn } from "node:timers/promises";
 import { currentCheckStatus } from "@shared/checkSnapshot";
 import { forgePlace } from "@shared/forge";
 import { englishOf, type Said, type SaidPart, said } from "@shared/i18n/said";
@@ -143,6 +144,8 @@ export class KeptMerge {
    */
   async runMergeAuthorization(taskId: string): Promise<void> {
     await this.approvals.queueMarksSettled(taskId);
+    const reading = this.host.approvalsRead?.();
+    if (reading) await reading;
     // Each approved pull request on the task goes ahead on its own
     // (INF-2746): the one in front runs, and when it did not merge or end
     // it steps back so the next runs in the same pass. Each runs once.
@@ -776,19 +779,34 @@ export class KeptMerge {
    * question is asked again before its batch or a tick reads it.
    */
   directionsChanged(): void {
-    for (const record of this.host.tasks.listLive()) {
-      const front = standingAuthorization(record.delivery);
-      if (!front) continue;
-      const stale = [front, ...(front.queued ?? [])].some((entry) => {
-        if (entry.issuer !== "direction" || !entry.direction) return false;
-        const reading = this.host.mergeDecision?.(record, entry.review?.id, entry.approvedHead);
-        return reading !== "checking" && reading?.row !== entry.direction.row;
-      });
-      if (stale)
-        void this.runMergeAuthorization(record.id).catch((caught: unknown) => {
-          console.warn("[settle] a kept merge approval could not run:", caught);
-        });
+    const reading = this.host.approvalsRead?.();
+    if (!reading) {
+      this.runStale();
+      return;
     }
+    void reading
+      .then(() => this.runStale())
+      .catch((caught: unknown) => {
+        console.warn("[settle] approvals issued under a direction could not be checked:", caught);
+      });
+  }
+
+  private runStale(): void {
+    // One projection for every reading: each reads the project, whose row holds the whole batch.
+    const stale = this.host.tasks.readProjection(() =>
+      this.host.tasks.listLive().filter((record) => {
+        const front = standingAuthorization(record.delivery);
+        return [...(front ? [front] : []), ...(front?.queued ?? [])].some((entry) => {
+          if (entry.issuer !== "direction" || !entry.direction) return false;
+          const reading = this.host.mergeDecision?.(record, entry.review?.id, entry.approvedHead);
+          return reading !== "checking" && reading?.row !== entry.direction.row;
+        });
+      }),
+    );
+    for (const record of stale)
+      void this.runMergeAuthorization(record.id).catch((caught: unknown) => {
+        console.warn("[settle] a kept merge approval could not run:", caught);
+      });
   }
 
   /**
@@ -797,6 +815,7 @@ export class KeptMerge {
    * approval runs once - an attempt token first reads its pull request back.
    */
   resumeMergeAuthorizations(): void {
+    const resumed: string[] = [];
     for (const record of this.host.tasks.pendingQueueRemovals())
       void this.approvals.queueMarksSettled(record.id).catch(() => {});
     for (const record of this.host.tasks.listLive()) {
@@ -821,7 +840,22 @@ export class KeptMerge {
         !detachedRepairAssessment(record)
       )
         continue;
-      void this.runMergeAuthorization(record.id).catch((caught: unknown) => {
+      resumed.push(record.id);
+    }
+    void this.resumeInTurns(resumed).catch((caught: unknown) => {
+      console.warn("[settle] the kept merge approvals could not resume:", caught);
+    });
+  }
+
+  /**
+   * Each resumed run starts on a main thread turn of its own: started together, every one of them
+   * reads its merge question, with its project's row and directions, in one stretch.
+   */
+  private async resumeInTurns(taskIds: readonly string[]): Promise<void> {
+    await this.host.approvalsRead?.();
+    for (const taskId of taskIds) {
+      await nextTurn();
+      void this.runMergeAuthorization(taskId).catch((caught: unknown) => {
         console.warn("[settle] a kept merge approval could not resume:", caught);
       });
     }

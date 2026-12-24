@@ -185,6 +185,11 @@ export type BatchesOptions = {
    */
   readApprovals?: <T>(read: () => T) => T;
   /**
+   * What `approved` reads for every kept approval after a start, while it is still being read
+   * ahead off the main thread: a pass waits for it. Absent or undefined, there is none to wait for.
+   */
+  approvalsRead?: () => Promise<void> | undefined;
+  /**
    * Whether the approval covering a task's version holds the captain's newer words its crewmate
    * has not yet answered (FI3-662): the batch keeps it, and its last look sends no merge while
    * one does (docs/forge.md, "Words to a change's crewmate"). Absent, no words hold a batch.
@@ -1024,6 +1029,9 @@ export class Batches {
   }
 
   private async step(repoId: string): Promise<void> {
+    // Before the record is read: the pass carries what it read to its last save.
+    const reading = this.options.approvalsRead?.();
+    if (reading) await reading;
     const repo = this.options.repos.get(repoId);
     if (!repo) return;
     const phases = passPhases(repoId, () => this.options.now());
