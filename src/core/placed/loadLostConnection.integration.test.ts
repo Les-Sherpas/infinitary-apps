@@ -196,11 +196,10 @@ esac
 `,
     { mode: 0o755 },
   );
-  const path = join(dir, "path");
-  mkdirSync(path);
-  writeFileSync(join(path, "sleep"), '#!/bin/sh\n[ "$1" = 2 ] || exec /bin/sleep "$1"\n', {
-    mode: 0o755,
-  });
+  // Bash reads this file as it starts, the wrapper's own children included. A stand-in on the
+  // search path would never be found: hostEnv sets PATH over any a caller names.
+  const cadence = join(dir, "cadence");
+  writeFileSync(cadence, 'sleep() { [ "$1" = 2 ] || command sleep "$1"; }\n');
   let count = 0;
   return async (answers) => {
     count += 1;
@@ -209,7 +208,7 @@ esac
     const wrapper = run(
       "/bin/bash",
       [join(packaged, "infinitary-load-run"), ...declared, "/bin/echo", "ran"],
-      { STAND_IN_ANSWERS: file, PATH: `${path}:${process.env.PATH}` },
+      { STAND_IN_ANSWERS: file, BASH_ENV: cadence },
     );
     const code = await wrapper.ended;
     const unasked = readFileSync(file, "utf8").trim();
