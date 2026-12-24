@@ -358,6 +358,19 @@ export class CheckChangeTool {
       }
       // The heads are read where the lineage is, once the branch is home.
       await this.context.branchHome(located.record);
+      const unfetched = await this.context.reviewHeadHome(
+        located.record,
+        located.dir,
+        declaredRepair.toHead,
+      );
+      if (unfetched)
+        return [
+          declared,
+          // i18n-exempt: tool refusal served only to the crewmate
+          `Repair declaration refused: ${declaredRepair.toHead.trim()} is not a commit in this project's folder here, and fetching ${unfetched} from where the project lives failed. Declare it again once that pull request shows ${declaredRepair.toHead.trim()}; report it if the fetch keeps failing.`,
+        ]
+          .filter(Boolean)
+          .join("\n");
       const whole = await wholeRepairHeads(located.dir, declaredRepair);
       if ("refused" in whole) return [declared, whole.refused].filter(Boolean).join("\n");
       const conflictRepair = whole.repair;
