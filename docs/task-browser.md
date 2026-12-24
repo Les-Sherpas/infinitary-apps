@@ -981,7 +981,7 @@ The host makes each page (`src/main/host/taskBrowser.ts`, behind `HostTaskBrowse
 - It is a hidden window of its own at 1280 by 800, or the room the captain's maximized view gives it ("The view"), never a view in the app's window: only a window's own page paints and takes input while nobody can see it.
   The core alone resizes it (`HostBrowserPage.resize`), and a second page opens at its opener's size.
   The view the captain watches draws pictures of it (above), so the page stays hidden while it is watched.
-  On Linux and Windows the built-in engine takes the page's picture from its picture stream, as the Chrome engine does on Linux (`streamCapture`, below), since a window there that is never shown never presents the frame the browser's screenshot waits for: the browser answered every other screenshot, when the next one made it draw again, with an older frame that was half drawn after a scroll (outside issues #540, #828 and #1606).
+  On Linux and Windows the built-in engine takes the page's picture from its picture stream, as the Chrome engine does there (`streamCapture`, below), since a window there that is never shown never presents the frame the browser's screenshot waits for: the browser answered every other screenshot, when the next one made it draw again, with an older frame that was half drawn after a scroll (outside issues #540, #828 and #1606).
   The page is not drawn offscreen, which answers every screenshot too: on an offscreen page a click inside a frame from another site never reaches that frame.
   Under a Wayland compositor the stream gives such a window no frame either, so a picture there still fails, now within the screenshot's bound.
   A Mac's hidden window answers every screenshot, so a Mac takes it as before.
