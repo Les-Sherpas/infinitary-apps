@@ -387,7 +387,7 @@ Each row the clicked offer drew is answered through a click on its own card at t
 A row gets only the answers to its own card's fields, mapped back to their own names, such as an approval card's ticks and offer rows, and words left in the run card's field go to the first mate.
 A row whose card refuses stays open on the next run card.
 The run card files no operation row of its own, since each row's task already waits on the captain.
-A run card that lists an unsafe data reader's card serves its words to agents marked as that card's are (`readerWroteCard`).
+A run card that lists an unsafe data reader's card serves its words to agents marked as that card's are (`readerWroteCard`), and a reply typed under any run card reads marked on every task it reaches (`docs/agents-reach.md`, "An unsafe data reader").
 A desktop view whose hello does not list `run-card` is sent the card with neither button, and the captain answers its rows from a view that has the change; the phone draws the card's body and sends its buttons as any card choice.
 
 ## A rule's notes

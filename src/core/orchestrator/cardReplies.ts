@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { attachmentWords } from "@shared/attachments";
-import { replyWithSettings } from "@shared/cardAnswerLines";
+import { cardReplyText, replyWithSettings } from "@shared/cardAnswerLines";
 import { type CardNote, noteTexts } from "@shared/cardNotes";
 import {
   anythingElseOf,
@@ -13,7 +13,6 @@ import {
   cardAnswerer,
   cardAnswersBytes,
   cardAnswersSchema,
-  cardMessageText,
   cardTakesReplies,
   type TurnImage,
 } from "@shared/cards";
@@ -142,7 +141,7 @@ export class CardReplies {
     ]
       .filter(Boolean)
       .join("\n\n");
-    const context = replyWithSettings(cardMessageText({ text, notes }), answers);
+    const context = cardReplyText(text, notes, answers);
     // The thread names what rode along: a picture is a line, never markup.
     // The row keeps the text as the author read it; the thread reads the
     // settings back apart from his words (`CardStore.messages`, FI3-617).

@@ -19,6 +19,7 @@ import type { WindowUsageRow } from "../storage/usageStore";
 import type { TagReader } from "../workspace/tagReader";
 import { alreadyAllowed } from "./alreadyAllowed";
 import { crewFilingStateOf, queueWaitOf } from "./queueWait";
+import { servedAskLines } from "./readerAskLines";
 import { servedLinkLines } from "./readerLinkLines";
 import type { ReportEntry } from "./reportEntry";
 import { servedHoldWords } from "./servedHold";
@@ -118,7 +119,7 @@ export type TaskQueryPlace = { computer: string; evidence_folder?: string };
 export type TaskQueryReach = {
   select?: (input: TaskSelectionInput) => Promise<TaskSelection>;
   pendingResponses?: (taskId: string) => import("@shared/crewResponses").ResponseRequest[];
-  timeline?: Pick<TaskTimeline, "sources">;
+  timeline?: Pick<TaskTimeline, "sources" | "replyUnder">;
   /** A project's folder on the computer where the first mate lives. */
   projectFolder?: (repoId: string) => string | undefined;
   /** The tag waits' reader of the project's tags, which a merged task's `first_tag` shares. */
@@ -731,9 +732,13 @@ function windowRow(
 function agentTimeline(
   tasks: TaskService,
   record: TaskRecord,
-  timeline: Pick<TaskTimeline, "sources">,
+  timeline: Pick<TaskTimeline, "sources" | "replyUnder">,
 ): ReturnType<TaskTimeline["sources"]> {
-  const sources = servedLinkLines(record.id, timeline.sources(record.id), tasks);
+  const sources = servedAskLines(
+    servedLinkLines(record.id, timeline.sources(record.id), tasks),
+    tasks,
+    timeline,
+  );
   return record.shape?.unsafe_data_reader ? readerTimeline(record.id, sources) : sources;
 }
 
