@@ -62,10 +62,17 @@ const START = {
   [LABELS]: labels("// first", "// last"),
 };
 
+type BatchCase = {
+  name: string;
+  order: readonly ("legend" | "export")[];
+  generated?: boolean;
+  edited?: boolean;
+};
+
 /** The batch version the change is approved again on: its changes in order, and what else it holds. */
-const BATCHES = [
-  { name: "first of two", order: ["legend", "export"], generated: false, edited: false },
-  { name: "last of two", order: ["export", "legend"], generated: false, edited: false },
+const BATCHES: readonly BatchCase[] = [
+  { name: "first of two", order: ["legend", "export"] },
+  { name: "last of two", order: ["export", "legend"] },
   { name: "first, under generated files", order: ["legend", "export"], generated: true },
   { name: "last, under generated files", order: ["export", "legend"], generated: true },
   { name: "under a later change to its lines", order: ["legend", "export"], edited: true },
@@ -75,13 +82,7 @@ const BATCHES = [
     generated: true,
     edited: true,
   },
-] as const satisfies readonly BatchCase[];
-type BatchCase = {
-  name: string;
-  order: readonly ("legend" | "export")[];
-  generated?: boolean;
-  edited?: boolean;
-};
+];
 
 /** What the version approved again does with its earlier version's files, and what is then its own. */
 const WORKS = {
