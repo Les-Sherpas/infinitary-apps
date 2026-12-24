@@ -8294,6 +8294,8 @@
     <string name="settingsRunbookProgramsName">프로그램</string>
     <string name="settingsRunbookPullCommentsDescription">선원이 병합될 때까지 자기 끌어오기 요청의 댓글에 답해요. 분명한 수정은 직접 하고, 분명하지 않은 건 선택지로 보여 드려요.</string>
     <string name="settingsRunbookPullCommentsName">끌어오기 요청 댓글</string>
+    <string name="settingsRunbookSelfImprovementDescription">설정 변경을 제안하는 주간 선원 검토와, 일등항해사가 프로젝트마다 받을 검토를 고르도록 돕는 계획 카드를 추가해요.</string>
+    <string name="settingsRunbookSelfImprovementName">자기 개선</string>
     <string name="settingsRunbookSequencesDescription">일등항해사가 계획, 구현, 수정, 조사를 어떻게 진행하는지.</string>
     <string name="settingsRunbookSequencesName">일반 작업 흐름</string>
     <string name="settingsRunbookTestingDescription">프로젝트의 계획과 코드 변경을 위한 테스트 지침.</string>

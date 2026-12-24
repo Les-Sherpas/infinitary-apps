@@ -37,7 +37,7 @@ Un manual desactivado no guía a nadie, pero se queda en la lista, para que pued
 ## Los manuales incluidos {#the-built-in-runbooks}
 
 La mayoría de los manuales incluidos empiezan activados.
-Seis empiezan desactivados hasta que los activas: **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Computer cleanup**, **Advanced architecture** y **Formal verification**.
+Siete empiezan desactivados hasta que los activas: **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Self-improvement**, **Computer cleanup**, **Advanced architecture** y **Formal verification**.
 **Computer cleanup** empieza desactivado solo en una instalación nueva: si ya usabas Infinitary, conserva el ajuste que tenías.
 
 - **Common workflows**: cómo aborda tu primer oficial la planificación, la construcción, las correcciones y la investigación.
@@ -64,6 +64,9 @@ Seis empiezan desactivados hasta que los activas: **Batched pull requests**, **P
   Consulta [Un paso que espera al trabajo](/es/tasks-and-crewmates/#a-step-that-waits-on-work).
 - **Heartbeat**: cuando un trabajo empieza a esperar sin nada que lo mencione, o tras un largo rato de calma, tu primer oficial revisa el trabajo en espera, lo hace avanzar o te pregunta una vez.
   Trae una automatización que puedes pausar en Configuración → **Automatización**, y desactivar el manual la quita.
+- **Self-improvement**: revisiones de cómo fue tu trabajo que proponen cambios en tu configuración, cada una en una tarjeta donde eliges qué pasa con cada hallazgo.
+  Trae una revisión semanal de la tripulación los lunes por la mañana, y una tarjeta de planificación donde tu primer oficial ofrece a cada uno de tus proyectos de código una revisión de desarrollo, una revisión de arquitectura y un mantenimiento del backlog, cada uno en su propio día laborable.
+  Una revisión solo lee y no cambia nada hasta que eliges; desactivar el manual quita sus automatizaciones.
 - **Computer cleanup**: una revisión que solo lee, después de que aceptas, y una tarjeta para elegir qué restos detener.
   Consulta [Lo que puedes pedir](/es/what-you-can-ask-for/#a-look-at-a-computer-under-strain).
   Mientras está activado, Infinitary también vigila el servicio de cambios de archivos de macOS en cada Mac y muestra una tarjeta cuando usa demasiada memoria, que ofrece **Reiniciar y mantener bajo control**; mientras está desactivado, Infinitary no revisa ese servicio en absoluto.

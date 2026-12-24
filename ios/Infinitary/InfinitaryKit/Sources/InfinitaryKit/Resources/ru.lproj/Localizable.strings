@@ -7451,6 +7451,8 @@
 "settingsRunbookProgramsName" = "Программы";
 "settingsRunbookPullCommentsDescription" = "Член экипажа отвечает на комментарии к своему пул-реквесту, пока тот не будет слит: очевидные исправления вносит сам, а неочевидные приносит вам на выбор.";
 "settingsRunbookPullCommentsName" = "Комментарии к пул-реквестам";
+"settingsRunbookSelfImprovementDescription" = "Добавляет еженедельный обзор работы экипажа, который предлагает изменения в вашей настройке, и карточку планирования, где старпом помогает выбрать обзоры для каждого проекта.";
+"settingsRunbookSelfImprovementName" = "Самосовершенствование";
 "settingsRunbookSequencesDescription" = "Как старпом подходит к планированию, разработке, исправлению ошибок и исследованиям.";
 "settingsRunbookSequencesName" = "Общие рабочие процессы";
 "settingsRunbookTestingDescription" = "Рекомендации по тестированию, когда в проекте планируют или меняют код.";

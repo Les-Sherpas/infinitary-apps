@@ -37,7 +37,7 @@ A runbook that is off guides nobody, but it stays in the list, so you can turn i
 ## The built-in runbooks
 
 Most built-in runbooks start on.
-Six start off until you turn them on: **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Computer cleanup**, **Advanced architecture** and **Formal verification**.
+Seven start off until you turn them on: **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Self-improvement**, **Computer cleanup**, **Advanced architecture** and **Formal verification**.
 **Computer cleanup** starts off only on a new install: if you used Infinitary before, it keeps the setting you had.
 
 - **Common workflows**: how your first mate approaches planning, building, fixing and research.
@@ -64,6 +64,9 @@ Six start off until you turn them on: **Batched pull requests**, **Pull request 
   See [A step that waits on work](/tasks-and-crewmates/#a-step-that-waits-on-work).
 - **Heartbeat**: when work starts waiting with nothing to bring it up, or after a long quiet spell, your first mate looks over the waiting work, moves it on or asks you once.
   It brings an automation you can pause in Settings → **Automation**, and turning the runbook off removes it.
+- **Self-improvement**: reviews of how your work went that propose changes to your setup, each on one card where you choose what happens to every finding.
+  It brings a weekly crew review on Monday mornings, and a planning card where your first mate offers each of your code projects a development review, an architecture review and backlog upkeep, each on its own weekday.
+  A review only reads and changes nothing until you choose; turning the runbook off removes its automations.
 - **Computer cleanup**: a look that only reads, after you agree, and a card to choose which leftovers to stop.
   See [What you can ask for](/what-you-can-ask-for/#a-look-at-a-computer-under-strain).
   While it is on, Infinitary also watches macOS's file change service on each Mac and shows a card when it uses too much memory, which offers **Restart and keep it in check**; while it is off, Infinitary does not check that service at all.

@@ -8854,6 +8854,8 @@
     <string name="settingsRunbookProgramsName">Programas</string>
     <string name="settingsRunbookPullCommentsDescription">Um tripulante responde aos comentários da sua solicitação de pull até o merge: correções claras por conta própria, as incertas como uma escolha para você.</string>
     <string name="settingsRunbookPullCommentsName">Comentários de solicitações de pull</string>
+    <string name="settingsRunbookSelfImprovementDescription">Traz uma revisão semanal da tripulação que propõe mudanças na sua configuração, e um cartão de planejamento em que o seu imediato ajuda você a escolher revisões para cada projeto.</string>
+    <string name="settingsRunbookSelfImprovementName">Autoaperfeiçoamento</string>
     <string name="settingsRunbookSequencesDescription">Como o imediato aborda planejamento, construção, correções e pesquisa.</string>
     <string name="settingsRunbookSequencesName">Fluxos de trabalho comuns</string>
     <string name="settingsRunbookTestingDescription">Orientações de teste para planejar e mudar o código de um projeto.</string>

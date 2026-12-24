@@ -7451,6 +7451,8 @@
 "settingsRunbookProgramsName" = "Programs";
 "settingsRunbookPullCommentsDescription" = "A crewmate answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you.";
 "settingsRunbookPullCommentsName" = "Pull request comments";
+"settingsRunbookSelfImprovementDescription" = "Brings a weekly crew review that proposes changes to your setup, and a planning card where your first mate helps you choose reviews for each project.";
+"settingsRunbookSelfImprovementName" = "Self-improvement";
 "settingsRunbookSequencesDescription" = "How the first mate approaches planning, building, fixing and research.";
 "settingsRunbookSequencesName" = "Common workflows";
 "settingsRunbookTestingDescription" = "Testing guidance for planning and code changes on a project.";

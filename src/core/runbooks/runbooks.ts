@@ -141,6 +141,7 @@ export const BUILTIN_RUNBOOK_ORDER = [
   "pull-comments",
   "outside-work-items",
   "heartbeat",
+  "self-improvement",
   "computer-cleanup",
   "bring-secrets",
   "from-firstmate",

@@ -2226,6 +2226,8 @@
   "settingsRunbookProgramsName": "Chương trình",
   "settingsRunbookPullCommentsDescription": "Một thủy thủ trả lời các bình luận trên pull request của mình cho đến khi gộp: tự sửa các điểm rõ ràng, đưa các điểm chưa rõ thành lựa chọn cho bạn.",
   "settingsRunbookPullCommentsName": "Bình luận pull request",
+  "settingsRunbookSelfImprovementDescription": "Thêm một buổi rà soát thủy thủ đoàn hằng tuần đề xuất thay đổi cho thiết lập của bạn, và một thẻ lập kế hoạch nơi thuyền phó giúp bạn chọn các buổi rà soát cho từng dự án.",
+  "settingsRunbookSelfImprovementName": "Tự cải thiện",
   "settingsRunbookSequencesDescription": "Cách thuyền phó tiếp cận việc lập kế hoạch, xây dựng, sửa chữa và nghiên cứu.",
   "settingsRunbookSequencesName": "Quy trình làm việc thường gặp",
   "settingsRunbookTestingDescription": "Hướng dẫn kiểm thử khi lập kế hoạch và thay đổi mã trên dự án.",
