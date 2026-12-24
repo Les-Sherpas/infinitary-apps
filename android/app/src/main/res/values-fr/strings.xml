@@ -756,6 +756,7 @@
     <string name="batchesPanelWhoStalled">Rien ne fait avancer ce lot : %1$s s’est arrêté et aucune vérification ne tourne.</string>
     <string name="batchesPanelWhoUnconfirmed">La fusion n’a pas été confirmée là où votre projet est hébergé. Rien n’a été renvoyé : Réessayer envoie une nouvelle fusion.</string>
     <string name="batchesReadWords">vos lots de modifications approuvées</string>
+    <string name="batchesRetryApprovalEnded">%3$s n’a pas été regroupé de nouveau, donc rien n’a été poussé : l’approbation de %2$s a pris fin pendant que le lot était retenu à %1$s. Approuvez de nouveau %2$s à cette version, ou renvoyez la modification dont l’approbation a pris fin ; une version approuvée plus tard attend dans la file le prochain lot.</string>
     <string name="bedrockAddressInvalid">Cette adresse ne peut pas être utilisée : écrivez-la en entier, en commençant par https://, sans identifiant, requête ni #.</string>
     <string name="bedrockAddressMoved">%1$s mène maintenant ailleurs qu’au moment où vous l’avez approuvée. Reconnectez-vous à Amazon Bedrock pour l’approuver.</string>
     <string name="bedrockAddressNotFound">%1$s est introuvable.</string>

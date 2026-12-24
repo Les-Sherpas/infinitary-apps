@@ -426,6 +426,11 @@ export type BatchReceipt = z.infer<typeof batchReceiptSchema>;
 export const batchSendBackSchema = z.object({
   taskId: z.string(),
   head: z.string(),
+  /**
+   * The change's title as its batch held it, so a batch that closes once its changes were sent
+   * back still names them among the batches that ended. Absent from an older home.
+   */
+  title: z.string().optional(),
   reason: z.string(),
   at: z.number(),
   number: z.number().int().positive().optional(),

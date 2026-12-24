@@ -272,5 +272,6 @@
   "batchesPanelWhoSentBack": "Zadanie {key} wyjęło zmiany, które nie przeszły kontroli, i naprawia resztę.",
   "batchesPanelWhoStalled": "Nic nie posuwa tego pakietu naprzód: zadanie {key} się zatrzymało i żadne kontrole nie trwają.",
   "batchesPanelWhoUnconfirmed": "Tam, gdzie znajduje się twój projekt, nie potwierdzono scalenia. Niczego nie wysłano ponownie: „Spróbuj ponownie” wyśle nowe scalenie.",
-  "batchesReadWords": "twoje pakiety zatwierdzonych zmian"
+  "batchesReadWords": "twoje pakiety zatwierdzonych zmian",
+  "batchesRetryApprovalEnded": "Pakietu {label} nie połączono ponownie, więc niczego nie wypchnięto: zatwierdzenie zadania {keys} wygasło, gdy pakiet był wstrzymany na {head}. Zatwierdź {keys} ponownie w tej wersji albo odeślij zmianę, której zatwierdzenie wygasło; wersja zatwierdzona później czeka w kolejce na następny pakiet."
 }

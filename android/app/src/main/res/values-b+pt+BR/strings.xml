@@ -756,6 +756,7 @@
     <string name="batchesPanelWhoStalled">Nada está movendo este lote: %1$s parou e nenhuma verificação está rodando.</string>
     <string name="batchesPanelWhoUnconfirmed">Onde seu projeto fica, a mesclagem não foi confirmada. Nada foi enviado de novo: Tentar de novo envia uma nova mesclagem.</string>
     <string name="batchesReadWords">seus lotes de alterações aprovadas</string>
+    <string name="batchesRetryApprovalEnded">%3$s não foi combinado de novo, então nada foi enviado: a aprovação de %2$s terminou enquanto o lote estava retido em %1$s. Aprove %2$s de novo nessa versão ou devolva a alteração cuja aprovação terminou; uma versão aprovada depois espera na fila pelo próximo lote.</string>
     <string name="bedrockAddressInvalid">Esse endereço não pode ser usado: escreva-o inteiro, começando com https://, sem login, consulta ou #.</string>
     <string name="bedrockAddressMoved">%1$s agora aponta para um lugar diferente de quando você o aprovou. Faça login no Amazon Bedrock de novo para aprová-lo.</string>
     <string name="bedrockAddressNotFound">%1$s não foi encontrado.</string>

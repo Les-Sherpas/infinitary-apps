@@ -725,6 +725,7 @@
     <string name="batchesPanelWhoStalled">Nichts bringt dieses Bündel voran: %1$s hat angehalten, und keine Überprüfungen laufen.</string>
     <string name="batchesPanelWhoUnconfirmed">Dort, wo dein Projekt liegt, wurde das Zusammenführen nicht bestätigt. Nichts wurde erneut gesendet: Erneut versuchen sendet ein neues Zusammenführen.</string>
     <string name="batchesReadWords">deine Bündel freigegebener Änderungen</string>
+    <string name="batchesRetryApprovalEnded">%3$s wurde nicht neu zusammengestellt, also wurde nichts gesendet: Die Freigabe von %2$s endete, während das Bündel bei %1$s angehalten war. Gib %2$s bei dieser Version erneut frei oder schicke die Änderung zurück, deren Freigabe endete; eine später freigegebene Version wartet in der Reihe auf das nächste Bündel.</string>
     <string name="bedrockAddressInvalid">Diese Adresse lässt sich nicht verwenden: Schreib sie vollständig, beginnend mit https://, ohne Anmeldung, Abfrage oder #.</string>
     <string name="bedrockAddressMoved">%1$s zeigt jetzt an einen anderen Ort als bei deiner Freigabe. Melde dich erneut bei Amazon Bedrock an, um sie freizugeben.</string>
     <string name="bedrockAddressNotFound">%1$s wurde nicht gefunden.</string>

@@ -221,5 +221,6 @@
   "batchesPanelWhoSentBack": "{key} が失敗した変更を外し、残りを修正しています。",
   "batchesPanelWhoStalled": "このバッチを進めているものはありません。{key} は止まっていて、実行中のチェックもありません。",
   "batchesPanelWhoUnconfirmed": "プロジェクトの保管先でマージが確認されていません。何も再送信していません。再試行すると新しいマージを送ります。",
-  "batchesReadWords": "承認済みの変更をまとめた一括プルリクエスト"
+  "batchesReadWords": "承認済みの変更をまとめた一括プルリクエスト",
+  "batchesRetryApprovalEnded": "{label} はまとめ直されず、何も送信されていません：一括プルリクエストが {head} で保留中に {keys} の承認が終了しました。そのバージョンで {keys} を再承認するか、承認が終了した変更を差し戻してください。あとで承認されたバージョンは次の一括プルリクエストを列で待ちます。"
 }

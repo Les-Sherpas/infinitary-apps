@@ -273,6 +273,7 @@ describe("a held batch", () => {
       {
         taskId: "t-parser",
         head: PARSER.head,
+        title: PARSER.title,
         reason: "its date test fails on the batch's version",
         at: expect.any(Number),
         number: 31,
@@ -1344,6 +1345,77 @@ describe("a held batch", () => {
     ).toBeUndefined();
     expect(home.members()).toEqual(["t-parser"]);
     expect(home.open().hold).toBeUndefined();
+  });
+
+  // Intent: outside request #1514, as INF-13559 reproduced it, and docs/principles.md, "A
+  // refusal carries what passes": Try again while a held member's approval ended pushes nothing,
+  // so it answers in words naming that change, the held version and what lets the batch go on.
+  it("refuses Try again in words while a held member's approval ended", async () => {
+    const home = await heldBatch();
+    const held = home.open();
+    home.approvals.delete(EXPORT.taskId);
+    await home.pass();
+    const pushes = home.heard.pushes.length;
+    const notes = home.heard.notes.length;
+    const words = `#31 was not combined again and nothing was pushed, because the approval of ${EXPORT.title} ended while the batch was held at ${held.head.slice(0, 7)}. Approve ${EXPORT.title} again at that version, or send back the change whose approval ended; a version approved later waits in line for the next batch.`;
+
+    expect(await home.batches.answer(REPO, { action: "try-again", head: held.head })).toBe(words);
+    // Settings asks the same answer, and its request fails with the same words.
+    await expect(
+      home.batches.answerOrThrow(REPO, { action: "try-again", head: held.head }),
+    ).rejects.toThrow(words);
+    expect(home.heard.pushes).toHaveLength(pushes);
+    expect(home.heard.notes).toHaveLength(notes);
+    expect(home.open()).toMatchObject({ head: held.head, hold: { head: held.head } });
+  });
+
+  // Intent: outside request #1514, as INF-13559 reproduced it: a task recorded as the held
+  // batch's repair after a member's approval ended hears that refusal once, and only it.
+  it("tells a repair recorded after a held member's approval ended once", async () => {
+    const home = await heldBatch();
+    home.approvals.delete(EXPORT.taskId);
+    await home.pass();
+    const refusal = {
+      kind: "member",
+      taskId: EXPORT.taskId,
+      head: EXPORT.head,
+      reason: "its approval ended while the batch was held",
+    };
+    expect(home.heard.repairRefused).toEqual([refusal]);
+
+    expect(await home.batches.declareFix(REPO, FIX.taskId, FIX.head)).toBeUndefined();
+    expect(await home.batches.markRepair(REPO, FIX.taskId)).toBeUndefined();
+    await home.pass();
+    expect(home.heard.repairRefused).toEqual([
+      refusal,
+      { ...refusal, repairOnly: true, repair: FIX.taskId },
+    ]);
+  });
+
+  // Intent: outside request #1514, as INF-13559 reproduced it: a held batch that closes once its
+  // changes were sent back keeps naming them among the batches that ended (Last day).
+  it("keeps the changes sent back on the entry of a batch that closed with nothing left", async () => {
+    const home = await heldBatch();
+    const held = home.open();
+    expect(
+      await home.batches.answer(REPO, {
+        action: "send-back",
+        head: held.head,
+        changes: [
+          { taskId: PARSER.taskId, reason: "its date test fails" },
+          { taskId: EXPORT.taskId, reason: "its export test fails" },
+        ],
+      }),
+    ).toBeUndefined();
+    expect(home.record().open).toBeUndefined();
+    expect(home.record().finished?.at(-1)).toMatchObject({
+      number: 31,
+      outcome: "closed",
+      members: [
+        { taskId: PARSER.taskId, title: PARSER.title },
+        { taskId: EXPORT.taskId, title: EXPORT.title },
+      ],
+    });
   });
 
   // Intent: INF-9435 approved plan part 2: batch.fix false withdraws a repair's declaration.

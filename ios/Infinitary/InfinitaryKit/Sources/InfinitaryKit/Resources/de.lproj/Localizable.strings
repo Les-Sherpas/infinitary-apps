@@ -598,6 +598,7 @@
 "batchesPanelWhoStalled" = "Nichts bringt dieses Bündel voran: %1$@ hat angehalten, und keine Überprüfungen laufen.";
 "batchesPanelWhoUnconfirmed" = "Dort, wo dein Projekt liegt, wurde das Zusammenführen nicht bestätigt. Nichts wurde erneut gesendet: Erneut versuchen sendet ein neues Zusammenführen.";
 "batchesReadWords" = "deine Bündel freigegebener Änderungen";
+"batchesRetryApprovalEnded" = "%3$@ wurde nicht neu zusammengestellt, also wurde nichts gesendet: Die Freigabe von %2$@ endete, während das Bündel bei %1$@ angehalten war. Gib %2$@ bei dieser Version erneut frei oder schicke die Änderung zurück, deren Freigabe endete; eine später freigegebene Version wartet in der Reihe auf das nächste Bündel.";
 "bedrockAddressInvalid" = "Diese Adresse lässt sich nicht verwenden: Schreib sie vollständig, beginnend mit https://, ohne Anmeldung, Abfrage oder #.";
 "bedrockAddressMoved" = "%1$@ zeigt jetzt an einen anderen Ort als bei deiner Freigabe. Melde dich erneut bei Amazon Bedrock an, um sie freizugeben.";
 "bedrockAddressNotFound" = "%1$@ wurde nicht gefunden.";
