@@ -583,6 +583,13 @@ jobs:
         if: ${{ steps.scope.outputs.gate == 'true' }}
         run: |
           evidence="$RUNNER_TEMP/phone"
+          # INF-16773's fix 2: a job of no passes runs only the package suites the chooser named, with no app build or
+          # simulator.
+          if [ -n "$PHONE_PACKAGE_TESTS" ]; then
+            suites=(); for suite in $PHONE_PACKAGE_TESTS; do suites+=(--package-test "$suite"); done
+            node scripts/test-phone.ts "${suites[@]}" --evidence "$evidence"
+            exit
+          fi
           # INF-5387's plan, piece 2: a dealt job runs exactly its passes, each device's in a folder of its own, and
           # only the request's first job runs the phone's Swift package tests.
           if [ -n "$PHONE_PLAN" ]; then
@@ -600,6 +607,7 @@ jobs:
         env:
           PHONE_DEVICE: ${{ matrix.device }}
           PHONE_PLAN: ${{ matrix.passes && toJSON(matrix.passes) || '' }}
+          PHONE_PACKAGE_TESTS: ${{ matrix.packageTests && join(matrix.packageTests, ' ') || '' }}
           PHONE_FIRST_JOB: ${{ matrix.key == 'job-1' }}
           PHONE_SHARED: ${{ strategy.job-total > 1 }}
           PHONE_PASSES: ${{ runner.temp }}/phone-passes/passes.json

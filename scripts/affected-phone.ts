@@ -4,7 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { PHONE_MESSAGES_PATH } from "./generate-messages.ts";
-import { PART_OWNERS, phoneFileOwners } from "./phone-part-owners.ts";
+import { PACKAGE_TEST_FIXTURES, PART_OWNERS, phoneFileOwners } from "./phone-part-owners.ts";
 import { before, changedMessages, changedSides, diffHunks, hostCalls, hostLines, quietLine } from "./words-diff.ts";
 import {
   dealPhonePasses, devicePartNames, PHONE_DEVICES, PHONE_JOURNEY, PHONE_PART_TIMES, PHONE_PARTS, type PhoneDealtJob, type PhoneDevice,
@@ -914,8 +914,35 @@ export function requestPasses(selection: RequestSelection): PhoneJob[] {
   });
 }
 
-/** One of phone.yml's dealt jobs, as the chooser's `jobs` output names it: its key, its check's name and its passes. */
-export type RequestJob = { key: string; label: string; passes: PhoneJob[] };
+/** One of phone.yml's dealt jobs, as the chooser's `jobs` output names it: its key, its check's name and its passes, or,
+ * for a job of no passes, the package tests (target/suite) it runs alone (`packageTestJob`). */
+export type RequestJob = { key: string; label: string; passes: PhoneJob[]; packageTests?: string[] };
+
+/** INF-16773's fix 2: a request's phone inputs split into those the parts read and the package test fixtures no part
+ * reads (PACKAGE_TEST_FIXTURES), with the package tests those fixtures ask for, each once. */
+export function packageTestInputs(reasons: readonly string[]): { partInputs: string[]; packageTests: string[] } {
+  const fixture = (path: string) => Object.hasOwn(PACKAGE_TEST_FIXTURES, path);
+  return {
+    partInputs: reasons.filter((path) => !fixture(path)),
+    packageTests: [...new Set(reasons.filter(fixture).flatMap((path) => PACKAGE_TEST_FIXTURES[path]!))],
+  };
+}
+
+/** INF-16773's fix 2 (its answer: "a request then runs those tests and skips the app build and the smoke part"):
+ * whether a request's package tests stand in for every part, which holds when its changed package test fixtures come
+ * only with generated files read as reaching no part (`generated`, as `partReach` takes it), such as the words a new
+ * desktop message regenerates. Any other part input keeps the parts it reaches, or the smoke part. */
+export function packageTestsAlone(packageTests: readonly string[], partInputs: readonly string[],
+  generated: ReadonlyMap<string, readonly string[] | undefined>): boolean {
+  return packageTests.length > 0 && partInputs.every((path) => generated.get(path)?.length === 0);
+}
+
+/** INF-16773's fix 2: the one job of a request whose package tests stand in for every part (`packageTestsAlone`): those
+ * tests alone on a phone Mac, with no app build, simulator or part. A request that keeps any part runs every package test
+ * in its first job instead. */
+export function packageTestJob(tests: readonly string[]): RequestJob {
+  return { key: "job-1", label: "Swift package tests on the Mac", passes: [], packageTests: [...tests] };
+}
 
 /**
  * Fix 2 of the phone queue review (the captain's "a request after a failed one keeps the parts that passed, when edits
@@ -1275,8 +1302,10 @@ function main(): void {
       } catch { /* An unreadable file comparison selects the gate. */ }
     }
     const decision = phoneDecision(paths, generatedDiff, { virtualMac });
+    const { partInputs, packageTests } = packageTestInputs(decision.reasons);
     const readFile = (path: string) => { try { return readFileSync(path, "utf8"); } catch { return undefined; } };
     let placement: Placement[] = [];
+    let alone = false;
     if (decision.run) {
       let testDiff: string | undefined;
       try {
@@ -1287,7 +1316,7 @@ function main(): void {
         }
       } catch { /* Counted as every part edited. */ }
       const generated = new Map<string, string[] | undefined>();
-      const changedGenerated = decision.reasons.filter((path) =>
+      const changedGenerated = partInputs.filter((path) =>
         (GENERATED_ENTRIES as readonly string[]).includes(path) || phoneWordsFile(path));
       if (changedGenerated.length) {
         const sources = new Map<string, string>();
@@ -1304,23 +1333,26 @@ function main(): void {
           generated.set(path, sources.size ? reach(diff, readFile(join(root, path)), sources, path) : undefined);
         }
       }
-      // The working tree is the change's head.
-      const read = (path: string) => readFile(join(root, path));
-      let testFiles: string[] = [];
-      try {
-        testFiles = readdirSync(join(root, UI_TESTS)).filter((name) => name.endsWith(".swift")).map((name) => UI_TESTS + name);
-      } catch { /* No UI tests left: an edited one counts every part. */ }
-      // An unreadable comparison counts every part edited.
-      const reach = paths ? partReach(decision.reasons, testDiff, testFiles, read, PHONE_PARTS, generated)
-        : names(PHONE_PARTS).map((part): PartReach => ({ part, distance: 0, why: "the change could not be read" }));
-      placement = values.request
-        ? (values.request && paths && !virtualMac ? requestedParts(decision.reasons, reach) : reach)
-          .map((each) => ({ ...each, kept: true, reason: "requested affected parts" }))
-        : placeParts(reach, partTimes(values.times ? readFile(values.times) : undefined), { virtualMac });
+      alone = !virtualMac && packageTestsAlone(packageTests, partInputs, generated);
+      if (!alone) {
+        // The working tree is the change's head.
+        const read = (path: string) => readFile(join(root, path));
+        let testFiles: string[] = [];
+        try {
+          testFiles = readdirSync(join(root, UI_TESTS)).filter((name) => name.endsWith(".swift")).map((name) => UI_TESTS + name);
+        } catch { /* No UI tests left: an edited one counts every part. */ }
+        // An unreadable comparison counts every part edited.
+        const reach = paths ? partReach(partInputs, testDiff, testFiles, read, PHONE_PARTS, generated)
+          : names(PHONE_PARTS).map((part): PartReach => ({ part, distance: 0, why: "the change could not be read" }));
+        placement = values.request
+          ? (values.request && paths && !virtualMac ? requestedParts(partInputs, reach) : reach)
+            .map((each) => ({ ...each, kept: true, reason: "requested affected parts" }))
+          : placeParts(reach, partTimes(values.times ? readFile(values.times) : undefined), { virtualMac });
+      }
     }
-    return { paths, since, decision, placement };
+    return { paths, since, decision, placement, alone, packageTests };
   };
-  const { paths, since, decision, placement } = choose(values.since);
+  const { paths, since, decision, placement, alone, packageTests } = choose(values.since);
   // Fix 2 of the phone queue review (the captain's "a request after a failed one keeps the parts that passed, when
   // edits since reach none of them"): an affected request after the branch's newest request failed leaves out each pass
   // that request passed or kept whose part the change's own edits since its version reach none of. A record or
@@ -1365,7 +1397,8 @@ function main(): void {
   // INF-5387's plan, piece 2: the request's passes dealt into jobs, one phone Mac each (`phone.yml`'s matrix).
   const passTimes = JSON.parse(readFileSync(join(root, PHONE_PART_TIMES), "utf8")) as PhonePassTimes;
   if (failed) failed.kept = keptPasses(requestPasses(selection), failed.passed, failed.reached);
-  const jobs = run ? requestJobs(selection, passTimes, failed?.kept) : [];
+  const packageOnly = alone && run && !kept.length;
+  const jobs = packageOnly ? [packageTestJob(packageTests)] : run ? requestJobs(selection, passTimes, failed?.kept) : [];
   if (values.kept) {
     mkdirSync(dirname(values.kept), { recursive: true });
     writeFileSync(values.kept, `${JSON.stringify({ passed: (failed?.kept ?? []).map(phonePassName) }, null, 2)}\n`);
@@ -1374,7 +1407,7 @@ function main(): void {
   // A request that stops at its first failed pass stops its other jobs too.
   console.log(`stop_early=${requestStopsEarly(selection)}`);
   console.log(`small=${smallPhoneCheck(jobs)}`);
-  if (values.placement) writeFileSync(values.placement, `${JSON.stringify({ run, base: base.base, ...(base.ignored ? { ignoredBase: base.ignored } : {}), ...(onBatch.batch ? { batch: onBatch.batch } : {}), ...(since ? { since: since.commit, ...(since.batch ? { sinceBatch: since.batch } : {}), ownEdits: since.files } : {}), ...(failed ? { failed: { commit: failed.commit, reachedSince: failed.reached, kept: failed.kept.map(phonePassName) } } : {}), inputs: decision.reasons, parts: placement, coverage: kept, iphoneOnly, screens, repeats }, null, 2)}\n`);
+  if (values.placement) writeFileSync(values.placement, `${JSON.stringify({ run, base: base.base, ...(base.ignored ? { ignoredBase: base.ignored } : {}), ...(onBatch.batch ? { batch: onBatch.batch } : {}), ...(since ? { since: since.commit, ...(since.batch ? { sinceBatch: since.batch } : {}), ownEdits: since.files } : {}), ...(failed ? { failed: { commit: failed.commit, reachedSince: failed.reached, kept: failed.kept.map(phonePassName) } } : {}), inputs: decision.reasons, ...(packageOnly ? { packageTests } : {}), parts: placement, coverage: kept, iphoneOnly, screens, repeats }, null, 2)}\n`);
   const row = (each: Placement) =>
     `- ${each.kept ? "Runs" : "Left"}: ${each.part}, distance ${each.distance}, ${each.minutes === undefined ? "no time" : `${each.minutes.toFixed(1)} minutes`}: ${each.reason}; ${each.why}`;
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,
@@ -1384,6 +1417,7 @@ function main(): void {
       ...(since ? [`Only the change's own edits since its last pass at ${since.commit}${since.batch ? `, read from the batch version ${since.batch} it was built on,` : ""} count; the earlier pass stays the proof for every other part. Edited since: ${since.files.join(", ") || "nothing"}.`, ""] : []),
       ...(failed ? [`The branch's newest request failed at ${failed.commit}. The change's own edits since then reach ${failed.reached.join(", ") || "no part"}; its passes of the other parts stay their proof and run again only when their part is reached. Kept: ${failed.kept.map(phonePassName).join(", ") || "none"}.`, ""] : []),
       ...(decision.run ? decision.reasons.map((reason) => `- ${reason}`) : ["No phone input the gate uses changed beyond the contract version number."]),
+      ...(packageOnly ? ["", `The change's phone inputs are package test fixtures and generated files that reach no part, so one job runs ${packageTests.join(", ")} alone on a phone Mac, with no app build or simulator.`] : []),
       "", `Ordinary coverage: ${kept.join(" ") || "none"}; complete live selection: ${repeats.full}.`,
       `On the iPhone only: ${iphoneOnly.join(" ") || "none"}.`,
       ...(explicit || !kept.length ? [] : [screens.length

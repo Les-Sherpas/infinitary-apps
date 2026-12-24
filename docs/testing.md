@@ -1342,6 +1342,9 @@ Conditional compilation or a test file it cannot read or parse keeps every part 
 Unsupported declarations, including aliases, attributed types and executable global initializers, keep full coverage rather than using a file exemption.
 An affected request keeps every part at 0 or 1, and every part when an unowned production file or an unreadable comparison leaves its reach unknown; a part at 2 is checked by the next phone release.
 A change confined to scripts, helpers or the workflow runs the short `join-read` part as a smoke check.
+A package test fixture no part reads, the words fixture `PhoneWords.generated.json` (`PACKAGE_TEST_FIXTURES` in `scripts/phone-part-owners.ts`), reaches no part (INF-16773's fix 2).
+When a request's other phone inputs are only generated files read as reaching no part, such as the words a new desktop message regenerates, the chooser deals one job of no passes that runs that fixture's package tests (`PhoneWordsTests`) alone with `swift test` on a phone Mac, with no app build, simulator or smoke part; `scripts/test-phone.ts --package-test` fails when `swift test` started none of them.
+Any other phone input keeps its parts, or the smoke part, and that request's first job runs every package test.
 The six-minute placement of a pull request's gate, `placeParts` in the chooser with the `--times` reading of a full gate's `part-times.json`, has no workflow caller since INF-2539; `tests/phone-chooser.test.ts` still holds it.
 The job summary names each kept part with its distance and reason, and the `phone-placement` artifact keeps the same as JSON.
 `tests/phone-chooser.test.ts` replays real changes merged to `main` through the chooser.
@@ -1429,6 +1432,7 @@ It keeps the `part-times.json` and `part-work.json` one gate of every part on th
 A rerun of a failed job keeps only the times and work of the passes it ran again, so that attempt's join names the others and keeps no record, as a rerun's own gate keeps no `part-times.json`.
 The joined records hold no check: each of their steps that fails only leaves a record out, so they never hold up the phone release.
 Only a request's first job runs the phone's Swift package tests, once for the request, and it holds the Mac part when one is dealt, since that part reuses their build.
+A request whose only job is the package test job runs just the package suites it names (INF-16773's fix 2).
 Two phone guests on the one rented computer reported memory pressure warnings in 5 of 29 readings while both ran (INF-2409).
 Status-only TestFlight requests start no phone or signing job.
 
