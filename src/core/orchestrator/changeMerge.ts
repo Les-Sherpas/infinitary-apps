@@ -2,7 +2,7 @@ import { CONTRIBUTION_MERGE_REFUSAL } from "@shared/contributions";
 import { contributorDisclosureLine } from "@shared/contributorDisclosure";
 import { forgeOf, hasChangeRequests } from "@shared/forge";
 import { overridePasses, softHoldWords } from "@shared/holds";
-import { englishOf, type Said, said, saidPartSchema } from "@shared/i18n/said";
+import { englishOf, type Said, said, saidPart, saidPartSchema } from "@shared/i18n/said";
 import {
   isForkReview,
   type MergeReview,
@@ -419,19 +419,21 @@ export class ChangeMerge {
       );
     if (!checked || (!checksPassed && (!status.recorded || reading?.overall !== "green"))) {
       const problem = this.options.tasks.get(taskId)?.delivery?.checks?.problem;
-      const reason = problem
-        ? `the checks cannot be read: ${problem}`
+      const plainSaid = problem
+        ? saidPart("settleHoldChecksUnread", { problem })
         : reading?.overall === "red"
-          ? "the checks failed"
+          ? saidPart("settleHoldChecksFailed")
           : reading?.overall === "no-pr"
-            ? "no open pull request was found for it"
-            : MERGE_CHECKS_HOLD_REASON;
+            ? saidPart("settleHoldNoPull")
+            : saidPart("settleHoldChecksUnfinished");
+      const reason = englishOf(plainSaid);
       return {
         ok: false,
         text: `Cannot merge yet - ${reason}. ${status.text}${unfinished ? ` ${seatWords(softHoldWords("checks", "firstmate"))}` : ""}`,
         notGreen: true,
         ...(guard ? { stop: "checks" as const } : {}),
         plain: reason,
+        plainSaid,
       };
     }
     const { change, forge } = checked;

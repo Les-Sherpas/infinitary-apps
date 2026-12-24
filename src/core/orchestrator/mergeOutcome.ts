@@ -1,4 +1,4 @@
-import type { Said } from "@shared/i18n/said";
+import type { Said, SaidPart } from "@shared/i18n/said";
 import type { SkippedRule } from "@shared/mergeReview";
 import type { MergeResult } from "../storage/mergeReceipt";
 import type { SettleRefusal } from "../tasks/taskGraph";
@@ -24,6 +24,8 @@ export type PrOutcome = {
   textSaid?: Said;
   problem?: string;
   plain?: string;
+  /** `plain` as a fact, worded where it is shown; `plain` is its English (docs/i18n.md, "Saved facts"). */
+  plainSaid?: SaidPart;
   /** The merge was refused because current readiness was not established (no sign-in or forge failure). */
   notGreen?: boolean;
   /**
