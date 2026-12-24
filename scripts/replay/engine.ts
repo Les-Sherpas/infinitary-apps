@@ -384,9 +384,16 @@ class ReplayClock {
     this.installed = true;
   }
 
-  /** Never backwards: real work between events keeps the clock moving. */
-  advanceTo(at: number): void {
-    if (at > this.now()) this.offset = at - this.realNow.call(Date);
+  /**
+   * Never backwards: real work between events keeps the clock moving. It
+   * answers the moment it moved to: `at`, or the clock's own time when that
+   * work ran past it.
+   */
+  advanceTo(at: number): number {
+    const now = this.now();
+    if (at <= now) return now;
+    this.offset = at - this.realNow.call(Date);
+    return at;
   }
 
   restore(): void {
@@ -521,10 +528,10 @@ class Replay {
       await this.settle();
       let lastTick = startAt;
       for (const event of timeline) {
-        this.clock.advanceTo(event.at);
-        if (this.clock.now() - lastTick >= TICK_MS) {
-          lastTick = this.clock.now();
-          await this.tick();
+        const at = this.clock.advanceTo(event.at);
+        if (at - lastTick >= TICK_MS) {
+          lastTick = at;
+          await this.tick(at);
         }
         await this.apply(event);
         await this.settle();
@@ -1362,8 +1369,7 @@ class Replay {
    */
   private async flush(): Promise<void> {
     for (let pass = 0; pass < 6; pass += 1) {
-      this.clock.advanceTo(Date.now() + WAKE_COALESCE_MS + 1);
-      await this.tick();
+      await this.tick(this.clock.advanceTo(Date.now() + WAKE_COALESCE_MS + 1));
       await this.settle();
       const pending = this.inbox.pending(FIRSTMATE_RECIPIENT, Date.now(), { limit: 1 }).length;
       if (pending === 0) return;
@@ -1374,9 +1380,14 @@ class Replay {
    * The supervisor's shared tick, on recorded time. The idle ladder's
    * reconcile, whose last step is the next-move check, runs before the gate
    * sweep, in the order `CrewWatch.startWatchdog` registers them.
+   *
+   * It runs at the moment the clock advanced to, never a fresh reading: the
+   * real time between the advance and a reading adds a millisecond now and
+   * then, and the ladder words an idle stretch rounded to the minute, so one
+   * that falls on a half minute (sep14's 57m 30s) would read 57m in one run
+   * and 58m in the next.
    */
-  private async tick(): Promise<void> {
-    const now = Date.now();
+  private async tick(now: number): Promise<void> {
     await this.supervisor.watch.sweepInbox(now).catch(() => {});
     this.supervisor.watch.reconcileIdle(now);
     await this.supervisor.watch.sweepGates(now).catch(() => {});
