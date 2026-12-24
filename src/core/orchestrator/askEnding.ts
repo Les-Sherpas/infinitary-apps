@@ -68,6 +68,8 @@ export type AskThread = {
   tied?: ReadonlySet<string>;
   /** The response requests the first mate asked for the message, by task. */
   requests?: readonly { taskId: string; requestId: string }[];
+  /** The cards whose choice filed work of the thread (`askCoverage`'s `anchors`). */
+  anchors?: ReadonlySet<string>;
 };
 
 /**
@@ -161,8 +163,7 @@ export class AskEnding {
   }
 
   private withCoverage(ask: AskRecord): AskThread {
-    const { work, acted, joined, tied, requests } = this.host.tasks.capture.askCoverage([ask.id]);
-    return { ask, work, acted, joined, tied, requests };
+    return { ask, ...this.host.tasks.capture.askCoverage([ask.id]) };
   }
 
   /**
@@ -253,9 +254,10 @@ export class AskEnding {
    * work, or one the first mate showed for its message.
    */
   candidate(thread: AskThread, card: Card): boolean {
-    return (
-      this.about(thread, card) && (this.shownFor(thread.ask).has(card.id) || answersByShape(card))
-    );
+    if (this.shownFor(thread.ask).has(card.id)) return true;
+    // The shape is read off the card; the task of a card that names none is a
+    // lookup, so few cards of the whole stack may reach it.
+    return answersByShape(card) && this.ofWork(thread, card);
   }
 
   /**
@@ -264,7 +266,10 @@ export class AskEnding {
    * task, so it is never about a thread that does not reach that task.
    */
   private about(thread: AskThread, card: Card): boolean {
-    if (this.shownFor(thread.ask).has(card.id)) return true;
+    return this.shownFor(thread.ask).has(card.id) || this.ofWork(thread, card);
+  }
+
+  private ofWork(thread: AskThread, card: Card): boolean {
     const taskId = this.cardTask(card);
     return taskId !== undefined && thread.work.some((task) => task.id === taskId);
   }
@@ -409,6 +414,22 @@ export class AskEnding {
     if (spoken && !this.ownWork(thread).some((task) => task.startedAt !== null))
       return { kind: "accepted", cardId: null };
     return { kind: "missing" };
+  }
+
+  /**
+   * Whether a thread read earlier, given its message as saved now, is still
+   * `working` or `waiting`: its work runs on, or the card it waited on is up
+   * and can still answer it. False says only that the thread must be read
+   * again, never how it stands.
+   */
+  stillWaits(thread: AskThread, cardId: string | undefined): boolean {
+    if (thread.ask.answeredAt !== null || thread.ask.delivery === "unresolved") return false;
+    if (this.live(thread)) return true;
+    if (cardId === undefined || this.acceptance(thread)) return false;
+    for (const card of this.host.openCards())
+      if (card.id === cardId)
+        return this.candidate(thread, card) && this.host.shownAt(card) >= thread.ask.at;
+    return false;
   }
 
   /** The card whose thread holds the newest answer to a request asked for the message. */

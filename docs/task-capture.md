@@ -127,7 +127,7 @@ The check runs at the turn's end, after reply capture and the first mate's close
    Older messages with no retained picture copies keep their text-only retry.
    It never quotes closing words, refusal text or an error, and the host's own record for it files no crewmate task.
    The message ends `unresolved`.
-5. A card that can answer the message, offered on the stage after its notice, takes the notice back (`AnswerDeliveryCheck.withdrawNotices`, run whenever a card goes up, is revised or leaves its close-out hold, on every sweep, and on a take back): the message is `covered` again and waits on that card.
+5. A card that can answer the message, offered on the stage after its notice, takes the notice back (`AnswerDeliveryCheck.withdrawNotices`, run whenever a card goes up, is revised or leaves its close-out hold, at every turn's end and sweep, and on a take back): the message is `covered` again and waits on that card.
    A notice for a message the captain took back ("Taking back a message" below) comes down for good.
    A crewmate's card still held for its close-out takes nothing back until it reaches the stage, since the captain sees neither until then.
    While its notice is up the first mate may still name the message on work, so that work's card can be the one.
@@ -136,6 +136,13 @@ The check runs at the turn's end, after reply capture and the first mate's close
    Putting a decision aside keeps its answering offer available and does not withdraw it.
    Every message has its own one retry and its own notice: a newer message about the same work never shares an older message's.
    A notice the captain answered, with Ask again or Leave it, is gone, and its message stays ended.
+
+After the messages a turn read, its end checks the other covered messages (`AnswerDeliveryCheck.readOpen`): an accepted answer becomes final, and a message whose work ended with no answer gets its retry.
+It reads the threads of only those that may have moved, since the end holds the main thread and few messages move between two turns (`WaitingThreads`, `src/core/orchestrator/waitingThreads.ts`).
+The last reading's thread is kept in memory for each message it found waiting, and that thread may only say that its message still waits: none of its tasks was written since, no card whose choice filed its work was raised on a task again, and its own work still runs, a request asked for it is still open, or the card it waited on is still up and can answer it.
+Every other message is read again in full, and nothing is ever finalized, retried or noticed from a kept thread.
+Work can leave a thread or end only by one of those writes, and work that joined since only makes its message wait longer, so the end leaves every message, retry and notice as a reading of all of them would.
+The boot, and a close while no first mate turn runs, read every open message (`AnswerDeliveryCheck.sweep`), which also refreshes the kept threads.
 
 Boot reconciles from the saved facts: a message stranded mid-turn is judged as uncovered, a retrying message whose wake was served is judged now, and a message whose parked words are still on the lane waits for them; the once-name and the fixed card id rule out a second retry or notice.
 Operational wakes and card clicks open no message and are never checked.
@@ -257,7 +264,7 @@ A card speaks only for its own task: the close line or merge line is written onl
 - Otherwise the app's one closing note goes up, marked as the answer.
 - Work no message of the captain's covers, such as work the fleet started, puts up a note only when it merged or released and nothing of the task is on the stack.
 
-Open-thread reads list every followed, unended message in one query (`TaskService.capture.openThreadAsks`), each message decoded once; each call reads current storage, with no retained thread cache.
+Open-thread reads list every followed, unended message in one query (`TaskService.capture.openThreadAsks`), each message decoded once; each call reads current storage, and only the turn's end keeps threads between two readings ("Answer delivery" above).
 The first mate's turn facts list the open messages (`open_asks`), one per row: each one's id, when it was sent, how it stands and the work that still runs for it, newest first and bounded like the task list, with a notice still up counted as unanswered; a later turn carries only the rows that changed and the ids that left, the note beside them (`open_asks_note`) says how they read, and `open_asks_unlisted` says how many older ones are not listed, so a count that moves sends that line alone; `open_work` lists every one, one per row, with its words.
 They never repeat the captain's words, which are in its conversation.
 
