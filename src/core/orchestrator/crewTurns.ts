@@ -591,7 +591,7 @@ export class CrewTurns {
     // Handed files are checked whole here before the report counts, and
     // named in it by kept name and size only, never content (INF-992).
     if (declared?.files && declared.files.length > 0) {
-      const { files, ...rest } = declared;
+      const { files } = declared;
       const dir = crewmateHandoverDir(this.core.options.paths, task.id);
       return (
         verifyHandoverFiles(dir, files)
@@ -602,7 +602,9 @@ export class CrewTurns {
               task,
               `${text}\n\n${handedFilesLine(task, files)}`,
               summary,
-              rest,
+              // The files stay declared so a validation record beside them
+              // is still the turn's report, which names them (`declaresBesideValidation`).
+              declared,
               text,
             ),
           )
