@@ -116,6 +116,42 @@ function world(options: { sameMoment?: boolean } = {}) {
 
 type World = ReturnType<typeof world>;
 
+/**
+ * Run `between` after each read a step makes before it takes the lock, where
+ * the main process's commits land beside the record process's writer. Answers
+ * the restore.
+ */
+function landBetween(db: AppDatabase, between: () => void): () => void {
+  const transaction = db.transaction;
+  let landing = false;
+  db.transaction = ((fn: (...args: unknown[]) => unknown) => {
+    const whole = transaction.call(db, fn);
+    const deferred = (...args: unknown[]) => {
+      const answer = whole.deferred(...args);
+      if (!db.inTransaction && !landing) {
+        landing = true;
+        try {
+          between();
+        } finally {
+          landing = false;
+        }
+      }
+      return answer;
+    };
+    // A bound function adds no frame of this file to the stack, so the
+    // statement check still finds the app's caller of each write.
+    return Object.assign(whole.bind(undefined), {
+      default: whole.default,
+      deferred,
+      immediate: whole.immediate,
+      exclusive: whole.exclusive,
+    });
+  }) as AppDatabase["transaction"];
+  return () => {
+    db.transaction = transaction;
+  };
+}
+
 /** Every index row, as its part and the words FTS5 holds for it at each place. */
 function indexContents(db: AppDatabase): string[] {
   db.exec(
@@ -295,6 +331,71 @@ describe("the record's word index (INF-8383 part 1)", () => {
     expect(revisions).toBeGreaterThan(0);
     expect(earlierChoices).toBeGreaterThan(0);
     expect(closings).toBeGreaterThan(0);
+  });
+
+  it("equals one rebuilt from the record when writes land between a step's read and its write", () => {
+    // The captain's choice on INF-16749's review: "Shorten each step's hold on
+    // the lock". A step reads and prepares its words before it takes the
+    // lock, so the main process's writes can commit in between; each one
+    // here lands at that moment, during a first fill and after it.
+    const rng = mulberry32(SEED + 1);
+    let landed = 0;
+    for (let round = 0; round < 40; round++) {
+      const w = world();
+      const ids: string[] = [];
+      const restore = landBetween(w.db, () => {
+        if (rng() < 0.5) return;
+        for (let n = 1 + Math.floor(rng() * 3); n > 0; n--) write(w, rng, ids);
+        landed++;
+      });
+      try {
+        const steps = 10 + Math.floor(rng() * 40);
+        for (let step = 0; step < steps; step++) {
+          write(w, rng, ids);
+          if (rng() < 0.1) w.index.empty();
+          if (rng() < 0.4) w.index.step();
+        }
+        while (w.index.step()) {}
+      } finally {
+        restore();
+      }
+      w.index.catchUpAll();
+      const kept = indexContents(w.db);
+      w.index.rebuild();
+      expect(kept, `round ${round}`).toEqual(indexContents(w.db));
+    }
+    expect(landed).toBeGreaterThan(0);
+  });
+
+  it("writes no purged task when a purge and an import land between a fill step's read and its write", () => {
+    // A purge resets the fill's cursor to the record's start, where a first
+    // fill's read may also stand; an import of another record then puts other
+    // tasks there.
+    const w = world();
+    seedTask(w.tasks, { id: "gone", title: "Archive the quokka files", status: "running" });
+    const other = world();
+    seedTask(other.tasks, { id: "kept", title: "Tidy the wombat settings", status: "running" });
+    const lines = exportTaskRecords(other.tasks);
+    w.index.empty();
+    let landed = false;
+    const restore = landBetween(w.db, () => {
+      if (landed) return;
+      landed = true;
+      w.tasks.archive.purge();
+      w.tasks.archive.importRecords(parseTaskExport(lines.join("\n")));
+    });
+    try {
+      w.index.fillStep();
+    } finally {
+      restore();
+    }
+    w.index.catchUpAll();
+    const found = (text: string) => selectTasks(w.db, { text, limit: 10, skip: 0 }).ids;
+    expect(landed).toBe(true);
+    expect(found("quokka")).toEqual([]);
+    const kept = indexContents(w.db);
+    w.index.rebuild();
+    expect(kept).toEqual(indexContents(w.db));
   });
 
   it("keeps FTS5's row count within the refill share of the rows it holds, filling again past it", () => {
