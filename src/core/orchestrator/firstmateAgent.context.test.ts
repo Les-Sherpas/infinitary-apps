@@ -144,13 +144,13 @@ describe("the backlog's count of work waiting on the captain", () => {
       session.emitTurnEnd("Listed.");
       session.resolveNextPrompt();
       await tick();
-      return { prompt, projects: heldContext(session.prompts).backlog };
+      return { about: decodeContext(prompt).about, projects: heldContext(session.prompts).backlog };
     };
     const about = `about: ${step.key} "Set System resource scheduler on your two computers"`;
     const held = await ask("what is open?");
     expect(held.projects).toEqual([expect.objectContaining({ project: "SCR", unstarted: 2 })]);
     expect(held.projects?.[0]).not.toHaveProperty("waiting_on_you");
-    expect(held.prompt).toContain(`${about} (open)`);
+    expect(held.about).toContain(`${about} (open)`);
     seedDelivery(tasks, "build", { mergedSha: "a".repeat(40) });
     tasks.close("build", { status: "done", reason: "merged", actor: "host" });
     expect(tasks.delivery.presentCaptainAction(step.id)?.state).toBe("ready");
@@ -158,7 +158,7 @@ describe("the backlog's count of work waiting on the captain", () => {
     expect(up.projects).toEqual([
       expect.objectContaining({ project: "SCR", unstarted: 1, waiting_on_you: 1 }),
     ]);
-    expect(up.prompt).toContain(`${about} (waiting on you)`);
+    expect(up.about).toContain(`${about} (waiting on you)`);
   });
 });
 
