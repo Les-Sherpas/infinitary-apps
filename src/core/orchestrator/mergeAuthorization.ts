@@ -31,6 +31,7 @@ import type {
 } from "../storage/taskRecords";
 import { type SettleRefusal, TaskGraph } from "../tasks/taskGraph";
 import type { TaskService } from "../tasks/taskService";
+import type { RepoRegistry } from "../workspace/repoRegistry";
 import {
   carefulRepairFrom,
   carefulRepairHistory,
@@ -217,6 +218,14 @@ export function putInFront(
  */
 export type HostKindAt = (host: string) => string | null | undefined;
 
+/** `HostKindAt` read from the managed projects. */
+export const configuredKindAt =
+  (repos: Pick<RepoRegistry, "list">): HostKindAt =>
+  (host) =>
+    repos.list().find((repo) => forgeLocationOf(repo)?.host === host)?.host?.kind;
+
+type PullTarget = Pick<MergeAuthorization["target"], "host" | "owner" | "name" | "prNumber">;
+
 /**
  * The same pull request on the same host, owner and repository, compared as
  * the host reads them: a host that folds a project's owner and name, as
@@ -226,11 +235,7 @@ export type HostKindAt = (host: string) => string | null | undefined;
  * names reads as GitHub's, as a numbered request's identity does
  * (`requestIdentity`).
  */
-export function samePullTarget(
-  a: MergeAuthorization["target"],
-  b: MergeAuthorization["target"],
-  kindAt?: HostKindAt,
-): boolean {
+export function samePullTarget(a: PullTarget, b: PullTarget, kindAt?: HostKindAt): boolean {
   if (a.host !== b.host || a.prNumber !== b.prNumber) return false;
   const folds = (
     changeRequestHost(kindAt?.(a.host)) ??
@@ -348,6 +353,27 @@ export function standingApprovals(delivery: TaskDelivery | null | undefined): Me
     .filter((other) => other.status === "standing")
     .map((other) => ({ ...other, guidance: top.guidance }));
   return top.status === "standing" ? [top, ...others] : others;
+}
+
+/**
+ * A reviewed pull request at the version its kept approval covers now: the
+ * one reviewed, or the newest one an accepted repair carried the approval to
+ * (docs/forge.md, "A requested merge"). A repair moves the approval and never
+ * the stored review, so whoever holds the pull request to a version reads it
+ * here. Only an approval that covers the version reviewed carries it: a
+ * review of a version nobody approved stays at that version.
+ */
+export function carriedReview(
+  delivery: TaskDelivery | null | undefined,
+  review: MergeReview,
+  kindAt?: HostKindAt,
+): MergeReview {
+  const kept = standingApprovals(delivery).find(
+    (approval) =>
+      samePullTarget(approval.target, { ...review, prNumber: review.number }, kindAt) &&
+      approvalCovers(approval, review.headSha),
+  );
+  return kept ? { ...review, headSha: candidateHead(kept) } : review;
 }
 
 /**

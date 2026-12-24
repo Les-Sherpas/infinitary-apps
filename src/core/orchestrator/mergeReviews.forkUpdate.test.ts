@@ -3,9 +3,16 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { MergeRepairDeclaration } from "@shared/checkRepair";
 import { describe, expect, it, vi } from "vitest";
-import { onGitHub, openPull } from "../../../tests/helpers/mergeReviewsHarness";
+import {
+  approveFork,
+  type ForkCard,
+  onGitHub,
+  onGitHubInBatches,
+  openPull,
+  publishForkStory,
+} from "../../../tests/helpers/mergeReviewsHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import type { MergeGuard } from "./changeMerge";
 
 // Each case chains the product's git and is not about the utility-QoS clamp, so what the
 // product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -33,9 +40,15 @@ describe("a contributor review's update declared from a computer that runs work"
    * in for the host, keeping the pull request's head at `refs/pull/23/head` as GitHub does)
    * and the contributor's branch in the working copy on the other computer: the approved
    * version and the crew's update merging main into it live only there and at the host.
+   * The approval came from a card naming the review, or from the saved-story card, whose
+   * approval names its pull request alone.
    */
-  async function placedForkReview() {
-    const at = await onGitHub();
+  async function placedForkReview(
+    card: ForkCard = "review",
+    way: "alone" | "in its batch" = "alone",
+  ) {
+    const { at, lined } =
+      way === "alone" ? { at: await onGitHub(), lined: [] } : await onGitHubInBatches();
     const home = at.task.repoDir as string;
     const scratch = scratchDir("inf-fork-update-");
     const host = join(scratch, "host.git");
@@ -68,31 +81,8 @@ describe("a contributor review's update declared from a computer that runs work"
       maintainerCanModify: true,
     });
     const review = await at.prepare();
-    seedDelivery(at.tasks, at.task.id, {
-      mergeAuthorization: {
-        version: 1,
-        id: "approval-fork",
-        generation: 1,
-        issuer: "captain",
-        at: 1,
-        card: { id: "merge-outside-pr-23", offerId: "offer-1", actionId: "merge" },
-        target: {
-          repoId: at.task.repoId ?? "",
-          host: "github.com",
-          owner: "x",
-          name: "y",
-          prNumber: review.number,
-          branch: review.branch,
-          delivery: "direct-pr",
-          method: "squash",
-        },
-        approvedHead: approved,
-        review,
-        proceedWithOpen: false,
-        status: "standing",
-        lineage: [],
-      },
-    });
+    const story = card === "story" ? await publishForkStory(at, review) : undefined;
+    approveFork(at, review, card);
     at.host.pull = { ...at.host.pull, headSha: update };
     const repair: MergeRepairDeclaration = {
       fromHead: approved,
@@ -107,7 +97,7 @@ describe("a contributor review's update declared from a computer that runs work"
       execFileSync("git", ["-C", home, "for-each-ref", "--format=%(objectname)", "refs/heads/"])
         .toString()
         .trim();
-    return { at, home, approved, update, newBase, repair, branchHeads };
+    return { at, home, approved, update, newBase, repair, branchHeads, story, lined };
   }
 
   it("keeps the captain's approval for the update, read from the pull request's head where the project lives", async () => {
@@ -139,4 +129,41 @@ describe("a contributor review's update declared from a computer that runs work"
     );
     expect(at.tasks.get(at.task.id)?.delivery?.mergeAuthorization?.lineage).toEqual([]);
   });
+
+  // Intent: INF-17445, seen on an outside pull request whose merge card was its saved-story
+  // card: the captain's kept approval covered the crew's declared update, yet every merge was
+  // refused as "The contributor's source or version changed". The goal: it merges, or joins its
+  // batch, at that update with no further review.
+  it.each(["alone", "in its batch"] as const)(
+    "merges %s at the declared update when the captain approved it on its saved-story card",
+    async (way) => {
+      const { at, update, repair, story, lined } = await placedForkReview("story", way);
+      expect(
+        await at.service.checkTool.checkForCrew(at.task.id, { conflictRepair: repair }),
+      ).toContain(`Repair accepted: the captain's kept merge approval now covers ${update}`);
+      const guard: MergeGuard = {
+        head: update,
+        prNumber: 23,
+        unattended: true,
+        beforeDispatch: () => undefined,
+      };
+
+      const merged = await at.service.merges.merge(at.task.id, guard);
+
+      const sent = at.forge.calls.filter((call) => call.startsWith("putIn"));
+      if (way === "alone") {
+        expect(merged, merged.text).toMatchObject({ ok: true, receipt: { head: update } });
+        expect(sent).toEqual([`putIn fix-rail-reflow-loop ${update}`]);
+      } else {
+        expect(merged, merged.text).toMatchObject({ ok: false, stop: "queue" });
+        expect(sent).toEqual([]);
+        expect(lined).toMatchObject([{ number: 23, head: update, title: "fix: correct the typo" }]);
+      }
+      // The story's one comment is rewritten at the update, never posted again.
+      expect(story?.writes).toEqual([
+        "POST /repos/x/y/issues/23/comments",
+        "PATCH /repos/x/y/issues/comments/41",
+      ]);
+    },
+  );
 });

@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import type { ChangeRecord } from "@shared/change";
+import { contributorDisclosureLine } from "@shared/contributorDisclosure";
 import { sameRequestLink } from "@shared/forge";
 import { type ChangeRequestKind, changeRequestKind } from "@shared/forgeKinds";
 import { notSignedInText } from "@shared/forges";
@@ -25,6 +26,7 @@ import {
   ForgeError,
   type ForgePull,
   type ForgeRepo,
+  forkStoryForge,
   isForkReview,
 } from "../forge";
 import type { StepRunner } from "../freeze/passSteps";
@@ -35,7 +37,12 @@ import { checkoutOf, git, REMOTE_TIMEOUT_MS } from "../workspace/git";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { WorkspaceService } from "../workspace/workspaceService";
 import type { ChangePresentations } from "./changePresentations";
-import type { LineageFacts, LineageQuestion } from "./mergeAuthorization";
+import {
+  carriedReview,
+  configuredKindAt,
+  type LineageFacts,
+  type LineageQuestion,
+} from "./mergeAuthorization";
 import { publicationRepo, requestAtRepo, savedRequestAtRepo } from "./publicationRepo";
 import { reviewCoversHead, sameFilesOf } from "./reviewCarry";
 import type { TypedWake } from "./wakes";
@@ -233,6 +240,35 @@ export class ChangeContext {
 
   get batches(): Batches | undefined {
     return this.options.batches?.();
+  }
+
+  /** A reviewed pull request at the version its kept approval covers now (`carriedReview`). */
+  carriedReview(taskId: string, review: MergeReview): MergeReview {
+    return carriedReview(
+      this.options.tasks.get(taskId)?.delivery,
+      review,
+      configuredKindAt(this.options.repos),
+    );
+  }
+
+  /**
+   * The forge a contributor review's story is read, published and merged
+   * through (`forkStoryForge`), held to the version `carriedReview` names. A
+   * story it republishes keeps the project's disclosure line (docs/forge.md,
+   * "Disclosing AI assistance").
+   */
+  contributorForge(
+    taskId: string,
+    forge: Forge,
+    review: MergeReview,
+    repo: RepoView | undefined,
+  ): Forge {
+    return forkStoryForge(
+      forge,
+      this.carriedReview(taskId, review),
+      taskId,
+      contributorDisclosureLine(repo),
+    );
   }
 
   /**

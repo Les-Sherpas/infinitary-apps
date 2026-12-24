@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import type { OpenChangeInput, StagedChangePresentation } from "@shared/changePresentation";
 import { contributesUpstream } from "@shared/contributions";
-import { contributorDisclosureLine } from "@shared/contributorDisclosure";
 import { forgeOf, hasChangeRequests } from "@shared/forge";
 import { overridePasses, softHoldWords } from "@shared/holds";
 import {
@@ -23,7 +22,6 @@ import {
   type ForgeChange,
   ForgeError,
   ForgeWriteError,
-  forkStoryForge,
   isForkReview,
   isSignInForgeFailure,
   PresentationAroundError,
@@ -451,7 +449,7 @@ export class ChangePublication {
     const target = located.record.delivery?.checkTarget;
     const fork = target && isForkReview(target) ? target : undefined;
     const forge = fork
-      ? forkStoryForge(located.forge, fork, taskId, contributorDisclosureLine(located.repo))
+      ? this.context.contributorForge(taskId, located.forge, fork, located.repo)
       : located.forge;
     // Own changes follow the checked-out branch; a fork review stays bound to its numbered request.
     const selected = currentChange(located.record.delivery, located.branch);
@@ -579,12 +577,7 @@ export class ChangePublication {
           return `Prepare the contributor review story with ${appTool("prepare_change")}, then pass presentation to ${appTool("open_change")}. The contributor's description stays unchanged.`;
         if (input.base !== undefined && input.base !== selected.base)
           return "The reviewed contributor change keeps its destination branch.";
-        const forge = forkStoryForge(
-          located.forge,
-          selected,
-          taskId,
-          contributorDisclosureLine(located.repo),
-        );
+        const forge = this.context.contributorForge(taskId, located.forge, selected, located.repo);
         const change = await this.options.presentations.publish(
           taskId,
           input.presentation,
