@@ -35,8 +35,12 @@ const PULL_FIELDS = ["number", "head.sha"];
 const PUSH_FIELDS = ["workflow_runs.head_sha", "workflow_runs.created_at"];
 const HOUR = 3_600_000;
 
-/** GitHub's author associations that may hold write access; any other cannot write. */
-const MAY_WRITE = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
+/**
+ * GitHub's author associations that may hold write access; any other cannot write. A workflow's own
+ * token cannot see a private organization membership, so there a member who has committed reads as
+ * CONTRIBUTOR; the collaborator permission then decides, as for the others.
+ */
+const MAY_WRITE = new Set(["OWNER", "MEMBER", "COLLABORATOR", "CONTRIBUTOR"]);
 
 const NEVER_LABEL = "waiting on author";
 const FEEDBACK_LABEL = "from-app";

@@ -968,6 +968,7 @@
         "!tests/app-store-checkout.test.ts",
         "!tests/phone-since-pass-git.test.ts",
         "!tests/intake-scripts.test.ts",
+        "!tests/intake-shadow-start.test.ts",
         "!tests/intake-replay-set.test.ts",
         "!tests/intake-owed-items.test.ts",
         "!tests/file-sizes-tree.test.ts"
