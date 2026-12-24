@@ -12,7 +12,7 @@ import {
 } from "@core/files/downloadsSave";
 import type { HostCapabilities } from "@core/index";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
-import { hostPlatform } from "@core/platform";
+import { hostPlatform, hostSystemVersion } from "@core/platform";
 import { recordStarPageOpened } from "@core/releaseNotes/starAsk";
 import { writePrivateFile } from "@core/secrets/custody";
 import { readStandIns } from "@core/standIns";
@@ -32,6 +32,7 @@ import type { RecognizerClient, RecognizerPlace } from "@shared/voiceRecognizer"
 import {
   app,
   BrowserWindow,
+  clipboard,
   dialog,
   type OpenDialogOptions,
   shell as systemShell,
@@ -56,6 +57,7 @@ import { presenceWatch } from "../presence";
 import type { ResetAsk } from "../reset/inApp";
 import type { RendererSourceOptions } from "../security/rendererSource";
 import type { Shell } from "../shell";
+import { runLogTail, startDetails } from "../startDetails";
 import { readAdminStep, runAdminStep } from "../view/adminSteps";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
 import { controlWindow, windowState } from "../windowControls";
@@ -393,6 +395,26 @@ export function registerIpc(options: IpcOptions): void {
 
   // The notice over a window whose command stopped (docs/run.md, "When the command stops").
   handleInvoke("inf:app:start-here", rendererSource, () => shell.startHere());
+  handleInvoke("inf:app:start-details", rendererSource, async (_event, action) => {
+    const details = shell.commandDetails();
+    if (!details) return false;
+    const system = hostPlatform();
+    // i18n-exempt: OS identifiers in the technical report for maintainers
+    const platform = system === "darwin" ? "macOS" : system === "win32" ? "Windows" : "Linux";
+    const { facts, url } = startDetails(
+      details,
+      host.app.version,
+      `${platform} ${hostSystemVersion() ?? ""}`,
+      process.arch,
+    );
+    if (action === "report") await host.openExternal(url);
+    else {
+      // Beside a run, Electron's userData is the window's separate browser profile.
+      const tail = await runLogTail(dataDir);
+      clipboard.writeText(tail ? `${facts}\n\nrun.log\n${tail}` : facts);
+    }
+    return true;
+  });
   handleInvoke("inf:app:restart-command", rendererSource, () => shell.restartCommand());
   handleInvoke("inf:app:stop-command", rendererSource, () => shell.stopCommand());
   // Only this window's own Reset Infinitary row asks it. On a computer that

@@ -57259,6 +57259,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `arrow, up, previous`;
   }
+  function commandNoticeCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخ التفاصيل`;
+      case "cs":
+        return `Zkopírovat podrobnosti`;
+      case "de":
+        return `Details kopieren`;
+      case "es":
+        return `Copiar detalles`;
+      case "fr":
+        return `Copier les détails`;
+      case "ja":
+        return `詳細をコピー`;
+      case "ko":
+        return `세부 정보 복사`;
+      case "pl":
+        return `Kopiuj szczegóły`;
+      case "pt-BR":
+        return `Copiar detalhes`;
+      case "ru":
+        return `Копировать сведения`;
+      case "vi":
+        return `Sao chép chi tiết`;
+      case "zh-Hans":
+        return `复制详情`;
+      case "zh-Hant":
+        return `複製詳細資料`;
+      case "en-XA":
+        return `[Çöþý ðéţáîļš ~~~~]`;
+      case "ar-XB":
+        return `‮Copy details‬`;
+    }
+    return `Copy details`;
+  }
   function commandNoticeMacLogUnreadable() {
     switch (currentLanguage()) {
       case "ar":
@@ -57400,6 +57435,884 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your first mate is running but not answering. Wait for it, or start it here to connect to it again.`;
   }
+  function commandNoticePrivacy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `راجع السجل المنسوخ بحثًا عن بيانات خاصة قبل مشاركته. لا تتضمن مسودة البلاغ العام على GitHub السجل.`;
+      case "cs":
+        return `Než zkopírovaný log nasdílíte, zkontrolujte, zda neobsahuje soukromé údaje. Návrh veřejného hlášení na GitHubu log neobsahuje.`;
+      case "de":
+        return `Prüfe kopierte Protokolle vor dem Teilen auf private Angaben. Der öffentliche GitHub-Entwurf enthält kein Protokoll.`;
+      case "es":
+        return `Revisa los registros copiados antes de compartir datos privados. El borrador público de GitHub no incluye el registro.`;
+      case "fr":
+        return `Vérifiez les données privées du journal copié avant de le partager. Le brouillon public sur GitHub ne contient pas le journal.`;
+      case "ja":
+        return `共有する前にコピーしたログに個人情報がないか確認してください。GitHub の公開用の下書きにはログが含まれません。`;
+      case "ko":
+        return `공유하기 전에 복사한 로그에 개인 정보가 있는지 확인하세요. GitHub 공개 신고 초안에는 로그가 포함되지 않습니다.`;
+      case "pl":
+        return `Przed udostępnieniem sprawdź, czy skopiowany dziennik zawiera dane prywatne. Publiczna wersja robocza na GitHubie nie zawiera dziennika.`;
+      case "pt-BR":
+        return `Confira se há dados privados no registro copiado antes de compartilhar. O rascunho público no GitHub não inclui o registro.`;
+      case "ru":
+        return `Перед отправкой проверьте, нет ли личных данных в копии журнала. В публичном черновике на GitHub журнала нет.`;
+      case "vi":
+        return `Kiểm tra thông tin riêng tư trong nhật ký đã sao chép trước khi chia sẻ. Bản nháp báo cáo công khai trên GitHub không chứa nhật ký.`;
+      case "zh-Hans":
+        return `分享前请检查复制的日志中是否有隐私信息。GitHub 公开报告草稿不含日志。`;
+      case "zh-Hant":
+        return `分享前請檢查複製的記錄是否有私人資訊。GitHub 公開回報草稿不含記錄。`;
+      case "en-XA":
+        return `[Çĥéçķ çöþîéð ļöĝš ƒöŕ þŕîṽáţé îñƒöŕɱáţîöñ ƀéƒöŕé šĥáŕîñĝ. Ţĥé þûƀļîç ĜîţĤûƀ ðŕáƒţ ļéáṽéš öûţ ţĥé ļöĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Check copied logs for private information before sharing. The public GitHub draft leaves out the log.‬`;
+    }
+    return `Check copied logs for private information before sharing. The public GitHub draft leaves out the log.`;
+  }
+  function commandNoticeRepeat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت إعادة التشغيل عند الخطوة نفسها. جرّب تشغيل نائب القبطان هنا في هذه النافذة.`;
+      case "cs":
+        return `Spouštění se po restartu zastavilo ve stejném kroku. Zkuste volbu „Spustit tady“. První důstojník pak poběží v tomto okně.`;
+      case "de":
+        return `Der Neustart blieb beim selben Schritt hängen. Mit „Hier starten“ läuft dein erster Offizier in diesem Fenster.`;
+      case "es":
+        return `El reinicio se detuvo en el mismo paso. Prueba a iniciarlo aquí para que se ejecute en esta ventana.`;
+      case "fr":
+        return `Le redémarrage s’est arrêté à la même étape. Essayez de lancer votre second ici, dans cette fenêtre.`;
+      case "ja":
+        return `再起動しても同じ段階で止まりました。このウインドウで一等航海士を起動してみてください。`;
+      case "ko":
+        return `다시 시작해도 같은 단계에서 멈췄습니다. 이 창에서 일등항해사를 시작해 보세요.`;
+      case "pl":
+        return `Po ponownym uruchomieniu proces zatrzymał się na tym samym etapie. Spróbuj uruchomić pierwszego oficera w tym oknie.`;
+      case "pt-BR":
+        return `A reinicialização parou na mesma etapa. Tente iniciar o imediato aqui, nesta janela.`;
+      case "ru":
+        return `После перезапуска всё остановилось на том же шаге. Попробуйте запустить старпома в этом окне.`;
+      case "vi":
+        return `Sau khi khởi động lại vẫn bị dừng ở bước đó. Hãy thử khởi động thuyền phó trong cửa sổ này.`;
+      case "zh-Hans":
+        return `重启后仍停在同一步。请尝试在此窗口中启动大副。`;
+      case "zh-Hant":
+        return `重新啟動後仍停在同一步。請嘗試在此視窗中啟動大副。`;
+      case "en-XA":
+        return `[Ŕéšţáŕţîñĝ šţöþþéð áţ ţĥé šáɱé šţéþ. Ţŕý Šţáŕţ îţ ĥéŕé ţö ŕûñ ýöûŕ ƒîŕšţ ɱáţé îñ ţĥîš ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Restarting stopped at the same step. Try Start it here to run your first mate in this window.‬`;
+    }
+    return `Restarting stopped at the same step. Try Start it here to run your first mate in this window.`;
+  }
+  function commandNoticeReport() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإبلاغ عن هذه المشكلة`;
+      case "cs":
+        return `Nahlásit tento problém`;
+      case "de":
+        return `Problem melden`;
+      case "es":
+        return `Informar de este problema`;
+      case "fr":
+        return `Signaler ce problème`;
+      case "ja":
+        return `この問題を報告`;
+      case "ko":
+        return `이 문제 신고`;
+      case "pl":
+        return `Zgłoś ten problem`;
+      case "pt-BR":
+        return `Relatar este problema`;
+      case "ru":
+        return `Сообщить о проблеме`;
+      case "vi":
+        return `Báo cáo vấn đề này`;
+      case "zh-Hans":
+        return `报告此问题`;
+      case "zh-Hant":
+        return `回報此問題`;
+      case "en-XA":
+        return `[Ŕéþöŕţ ţĥîš þŕöƀļéɱ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Report this problem‬`;
+    }
+    return `Report this problem`;
+  }
+  function commandNoticeRestart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة التشغيل`;
+      case "cs":
+        return `Restartovat`;
+      case "de":
+        return `Neu starten`;
+      case "es":
+        return `Reiniciar`;
+      case "fr":
+        return `Redémarrer`;
+      case "ja":
+        return `再起動`;
+      case "ko":
+        return `다시 시작`;
+      case "pl":
+        return `Uruchom ponownie`;
+      case "pt-BR":
+        return `Reiniciar`;
+      case "ru":
+        return `Перезапустить`;
+      case "vi":
+        return `Khởi động lại`;
+      case "zh-Hans":
+        return `重启`;
+      case "zh-Hant":
+        return `重新啟動`;
+      case "en-XA":
+        return `[Ŕéšţáŕţ îţ ~~~~]`;
+      case "ar-XB":
+        return `‮Restart it‬`;
+    }
+    return `Restart it`;
+  }
+  function commandNoticeStartHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل هنا`;
+      case "cs":
+        return `Spustit tady`;
+      case "de":
+        return `Hier starten`;
+      case "es":
+        return `Iniciarlo aquí`;
+      case "fr":
+        return `Démarrer ici`;
+      case "ja":
+        return `ここで起動`;
+      case "ko":
+        return `여기에서 시작`;
+      case "pl":
+        return `Uruchom tutaj`;
+      case "pt-BR":
+        return `Iniciar aqui`;
+      case "ru":
+        return `Запустить здесь`;
+      case "vi":
+        return `Khởi động tại đây`;
+      case "zh-Hans":
+        return `在此启动`;
+      case "zh-Hant":
+        return `在此啟動`;
+      case "en-XA":
+        return `[Šţáŕţ îţ ĥéŕé ~~~~~]`;
+      case "ar-XB":
+        return `‮Start it here‬`;
+    }
+    return `Start it here`;
+  }
+  function commandNoticeStarting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يزال نائب القبطان يبدأ العمل`;
+      case "cs":
+        return `Váš první důstojník se stále spouští`;
+      case "de":
+        return `Dein erster Offizier startet noch`;
+      case "es":
+        return `Tu primer oficial sigue iniciándose`;
+      case "fr":
+        return `Votre second démarre encore`;
+      case "ja":
+        return `一等航海士はまだ起動中です`;
+      case "ko":
+        return `일등항해사가 아직 시작 중입니다`;
+      case "pl":
+        return `Twój pierwszy oficer nadal się uruchamia`;
+      case "pt-BR":
+        return `Seu imediato ainda está iniciando`;
+      case "ru":
+        return `Старпом ещё запускается`;
+      case "vi":
+        return `Thuyền phó vẫn đang khởi động`;
+      case "zh-Hans":
+        return `大副仍在启动`;
+      case "zh-Hant":
+        return `大副仍在啟動`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé îš šţîļļ šţáŕţîñĝ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate is still starting‬`;
+    }
+    return `Your first mate is still starting`;
+  }
+  function commandNoticeStep(input2) {
+    const count = input2.count;
+    const index = input2.index;
+    const step = input2.step;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة ${index} من ${count} · ${step}`;
+      case "cs":
+        return `Krok ${index} z ${count} · ${step}`;
+      case "de":
+        return `Schritt ${index} von ${count} · ${step}`;
+      case "es":
+        return `Paso ${index} de ${count} · ${step}`;
+      case "fr":
+        return `Étape ${index} sur ${count} · ${step}`;
+      case "ja":
+        return `ステップ ${index}/${count} · ${step}`;
+      case "ko":
+        return `${count}단계 중 ${index}단계 · ${step}`;
+      case "pl":
+        return `Krok ${index} z ${count} · ${step}`;
+      case "pt-BR":
+        return `Etapa ${index} de ${count} · ${step}`;
+      case "ru":
+        return `Шаг ${index} из ${count} · ${step}`;
+      case "vi":
+        return `Bước ${index}/${count} · ${step}`;
+      case "zh-Hans":
+        return `第 ${index} 步，共 ${count} 步 · ${step}`;
+      case "zh-Hant":
+        return `第 ${index} 步，共 ${count} 步 · ${step}`;
+      case "en-XA":
+        return `[Šţéþ ${index} öƒ ${count} · ${step} ~~~~]`;
+      case "ar-XB":
+        return `‮Step ‬${index}‮ of ‬${count}‮ · ‬${step}`;
+    }
+    return `Step ${index} of ${count} · ${step}`;
+  }
+  function commandNoticeStepAccountWarm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجهيز الحسابات`;
+      case "cs":
+        return `Příprava účtů`;
+      case "de":
+        return `Konten vorbereiten`;
+      case "es":
+        return `Preparando las cuentas`;
+      case "fr":
+        return `Préparation des comptes`;
+      case "ja":
+        return `アカウントを準備中`;
+      case "ko":
+        return `계정 준비 중`;
+      case "pl":
+        return `Przygotowywanie kont`;
+      case "pt-BR":
+        return `Preparando contas`;
+      case "ru":
+        return `Подготовка учётных записей`;
+      case "vi":
+        return `Đang chuẩn bị tài khoản`;
+      case "zh-Hans":
+        return `正在准备账户`;
+      case "zh-Hant":
+        return `正在準備帳號`;
+      case "en-XA":
+        return `[Ĝéţţîñĝ áççöûñţš ŕéáðý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Getting accounts ready‬`;
+    }
+    return `Getting accounts ready`;
+  }
+  function commandNoticeStepConnected() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتظار الرد`;
+      case "cs":
+        return `Čekání na odpověď`;
+      case "de":
+        return `Auf Antwort warten`;
+      case "es":
+        return `Esperando respuesta`;
+      case "fr":
+        return `Attente d’une réponse`;
+      case "ja":
+        return `応答を待っています`;
+      case "ko":
+        return `응답 대기 중`;
+      case "pl":
+        return `Oczekiwanie na odpowiedź`;
+      case "pt-BR":
+        return `Aguardando resposta`;
+      case "ru":
+        return `Ожидание ответа`;
+      case "vi":
+        return `Đang chờ phản hồi`;
+      case "zh-Hans":
+        return `正在等待响应`;
+      case "zh-Hant":
+        return `正在等待回應`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ á ŕéþļý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for a reply‬`;
+    }
+    return `Waiting for a reply`;
+  }
+  function commandNoticeStepCrewPlugins() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحميل الإضافات`;
+      case "cs":
+        return `Načítání pluginů`;
+      case "de":
+        return `Plug-ins laden`;
+      case "es":
+        return `Cargando complementos`;
+      case "fr":
+        return `Chargement des extensions`;
+      case "ja":
+        return `プラグインを読み込み中`;
+      case "ko":
+        return `플러그인 불러오는 중`;
+      case "pl":
+        return `Wczytywanie wtyczek`;
+      case "pt-BR":
+        return `Carregando extensões`;
+      case "ru":
+        return `Загрузка расширений`;
+      case "vi":
+        return `Đang tải tiện ích`;
+      case "zh-Hans":
+        return `正在加载插件`;
+      case "zh-Hant":
+        return `正在載入外掛程式`;
+      case "en-XA":
+        return `[Ļöáðîñĝ þļûĝîñš ~~~~~]`;
+      case "ar-XB":
+        return `‮Loading plugins‬`;
+    }
+    return `Loading plugins`;
+  }
+  function commandNoticeStepDatabaseOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح العمل المحفوظ`;
+      case "cs":
+        return `Otevírání uložené práce`;
+      case "de":
+        return `Gespeicherte Arbeit öffnen`;
+      case "es":
+        return `Abriendo el trabajo guardado`;
+      case "fr":
+        return `Ouverture du travail enregistré`;
+      case "ja":
+        return `保存した作業を開いています`;
+      case "ko":
+        return `저장된 작업 여는 중`;
+      case "pl":
+        return `Otwieranie zapisanej pracy`;
+      case "pt-BR":
+        return `Abrindo trabalho salvo`;
+      case "ru":
+        return `Открытие сохранённой работы`;
+      case "vi":
+        return `Đang mở công việc đã lưu`;
+      case "zh-Hans":
+        return `正在打开已保存的工作`;
+      case "zh-Hant":
+        return `正在開啟儲存的工作`;
+      case "en-XA":
+        return `[Öþéñîñĝ šáṽéð ŵöŕķ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Opening saved work‬`;
+    }
+    return `Opening saved work`;
+  }
+  function commandNoticeStepDevices() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث عن أجهزة الكمبيوتر`;
+      case "cs":
+        return `Vyhledávání počítačů`;
+      case "de":
+        return `Computer suchen`;
+      case "es":
+        return `Buscando ordenadores`;
+      case "fr":
+        return `Recherche des ordinateurs`;
+      case "ja":
+        return `コンピュータを検索中`;
+      case "ko":
+        return `컴퓨터 찾는 중`;
+      case "pl":
+        return `Wyszukiwanie komputerów`;
+      case "pt-BR":
+        return `Procurando computadores`;
+      case "ru":
+        return `Поиск компьютеров`;
+      case "vi":
+        return `Đang tìm máy tính`;
+      case "zh-Hans":
+        return `正在查找电脑`;
+      case "zh-Hant":
+        return `正在尋找電腦`;
+      case "en-XA":
+        return `[Ƒîñðîñĝ çöɱþûţéŕš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Finding computers‬`;
+    }
+    return `Finding computers`;
+  }
+  function commandNoticeStepDoor() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح الاتصال المحلي`;
+      case "cs":
+        return `Navazování místního spojení`;
+      case "de":
+        return `Lokale Verbindung öffnen`;
+      case "es":
+        return `Abriendo la conexión local`;
+      case "fr":
+        return `Ouverture de la connexion locale`;
+      case "ja":
+        return `ローカル接続を準備中`;
+      case "ko":
+        return `로컬 연결 여는 중`;
+      case "pl":
+        return `Otwieranie połączenia lokalnego`;
+      case "pt-BR":
+        return `Abrindo a conexão local`;
+      case "ru":
+        return `Открытие локального подключения`;
+      case "vi":
+        return `Đang mở kết nối cục bộ`;
+      case "zh-Hans":
+        return `正在建立本地连接`;
+      case "zh-Hant":
+        return `正在建立本機連線`;
+      case "en-XA":
+        return `[Öþéñîñĝ ţĥé ļöçáļ çöññéçţîöñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Opening the local connection‬`;
+    }
+    return `Opening the local connection`;
+  }
+  function commandNoticeStepFirstmateWiring() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاتصال بنائب القبطان`;
+      case "cs":
+        return `Připojování prvního důstojníka`;
+      case "de":
+        return `Ersten Offizier verbinden`;
+      case "es":
+        return `Conectando al primer oficial`;
+      case "fr":
+        return `Connexion du second`;
+      case "ja":
+        return `一等航海士に接続中`;
+      case "ko":
+        return `일등항해사 연결 중`;
+      case "pl":
+        return `Łączenie z pierwszym oficerem`;
+      case "pt-BR":
+        return `Conectando o imediato`;
+      case "ru":
+        return `Подключение старпома`;
+      case "vi":
+        return `Đang kết nối thuyền phó`;
+      case "zh-Hans":
+        return `正在连接大副`;
+      case "zh-Hant":
+        return `正在連接大副`;
+      case "en-XA":
+        return `[Çöññéçţîñĝ ţĥé ƒîŕšţ ɱáţé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Connecting the first mate‬`;
+    }
+    return `Connecting the first mate`;
+  }
+  function commandNoticeStepForges() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاتصال بخدمات استضافة المشاريع`;
+      case "cs":
+        return `Připojování ke službám, kde jsou uložené projekty`;
+      case "de":
+        return `Projektdienste verbinden`;
+      case "es":
+        return `Conectando los servicios de proyectos`;
+      case "fr":
+        return `Connexion aux hébergeurs des projets`;
+      case "ja":
+        return `プロジェクトのホストに接続中`;
+      case "ko":
+        return `프로젝트 호스트 연결 중`;
+      case "pl":
+        return `Łączenie z usługami projektów`;
+      case "pt-BR":
+        return `Conectando serviços dos projetos`;
+      case "ru":
+        return `Подключение к сервисам проектов`;
+      case "vi":
+        return `Đang kết nối dịch vụ lưu trữ dự án`;
+      case "zh-Hans":
+        return `正在连接项目托管服务`;
+      case "zh-Hant":
+        return `正在連接專案託管服務`;
+      case "en-XA":
+        return `[Çöññéçţîñĝ þŕöĵéçţ ĥöšţš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Connecting project hosts‬`;
+    }
+    return `Connecting project hosts`;
+  }
+  function commandNoticeStepLaunch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء Infinitary`;
+      case "cs":
+        return `Spouštění Infinitary`;
+      case "de":
+        return `Infinitary starten`;
+      case "es":
+        return `Iniciando Infinitary`;
+      case "fr":
+        return `Démarrage d’Infinitary`;
+      case "ja":
+        return `Infinitary を起動中`;
+      case "ko":
+        return `Infinitary 시작 중`;
+      case "pl":
+        return `Uruchamianie Infinitary`;
+      case "pt-BR":
+        return `Iniciando o Infinitary`;
+      case "ru":
+        return `Запуск Infinitary`;
+      case "vi":
+        return `Đang khởi động Infinitary`;
+      case "zh-Hans":
+        return `正在启动 Infinitary`;
+      case "zh-Hant":
+        return `正在啟動 Infinitary`;
+      case "en-XA":
+        return `[Šţáŕţîñĝ Îñƒîñîţáŕý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Starting Infinitary‬`;
+    }
+    return `Starting Infinitary`;
+  }
+  function commandNoticeStepLocalOrchestrator() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء عمل الطاقم`;
+      case "cs":
+        return `Spouštění posádky`;
+      case "de":
+        return `Crew starten`;
+      case "es":
+        return `Iniciando la tripulación`;
+      case "fr":
+        return `Démarrage de l’équipage`;
+      case "ja":
+        return `乗組員を起動中`;
+      case "ko":
+        return `승무원 시작 중`;
+      case "pl":
+        return `Uruchamianie załogi`;
+      case "pt-BR":
+        return `Iniciando a tripulação`;
+      case "ru":
+        return `Запуск команды`;
+      case "vi":
+        return `Đang khởi động thủy thủ đoàn`;
+      case "zh-Hans":
+        return `正在启动船员`;
+      case "zh-Hant":
+        return `正在啟動船員`;
+      case "en-XA":
+        return `[Šţáŕţîñĝ ţĥé çŕéŵ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Starting the crew‬`;
+    }
+    return `Starting the crew`;
+  }
+  function commandNoticeStepPersonalWorkspace() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجهيز مساحة عملك الشخصية`;
+      case "cs":
+        return `Příprava vašeho osobního pracovního prostoru`;
+      case "de":
+        return `Persönlichen Arbeitsbereich vorbereiten`;
+      case "es":
+        return `Preparando tu espacio personal`;
+      case "fr":
+        return `Préparation de votre espace personnel`;
+      case "ja":
+        return `個人用ワークスペースを準備中`;
+      case "ko":
+        return `개인 작업 공간 준비 중`;
+      case "pl":
+        return `Przygotowywanie osobistego obszaru pracy`;
+      case "pt-BR":
+        return `Preparando seu espaço pessoal`;
+      case "ru":
+        return `Подготовка личного рабочего пространства`;
+      case "vi":
+        return `Đang chuẩn bị không gian làm việc cá nhân`;
+      case "zh-Hans":
+        return `正在准备个人工作区`;
+      case "zh-Hant":
+        return `正在準備個人工作區`;
+      case "en-XA":
+        return `[Þŕéþáŕîñĝ ýöûŕ þéŕšöñáļ ŵöŕķšþáçé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Preparing your personal workspace‬`;
+    }
+    return `Preparing your personal workspace`;
+  }
+  function commandNoticeStepPiAccounts() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة تسجيلات الدخول`;
+      case "cs":
+        return `Načítání přihlášení`;
+      case "de":
+        return `Anmeldungen lesen`;
+      case "es":
+        return `Leyendo los inicios de sesión`;
+      case "fr":
+        return `Lecture des connexions`;
+      case "ja":
+        return `サインイン情報を読み込み中`;
+      case "ko":
+        return `로그인 정보 읽는 중`;
+      case "pl":
+        return `Odczytywanie logowań`;
+      case "pt-BR":
+        return `Lendo sessões`;
+      case "ru":
+        return `Чтение данных входа`;
+      case "vi":
+        return `Đang đọc thông tin đăng nhập`;
+      case "zh-Hans":
+        return `正在读取登录信息`;
+      case "zh-Hant":
+        return `正在讀取登入資訊`;
+      case "en-XA":
+        return `[Ŕéáðîñĝ šîĝñ-îñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Reading sign-ins‬`;
+    }
+    return `Reading sign-ins`;
+  }
+  function commandNoticeStepProjects() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح المشاريع`;
+      case "cs":
+        return `Otevírání projektů`;
+      case "de":
+        return `Projekte öffnen`;
+      case "es":
+        return `Abriendo los proyectos`;
+      case "fr":
+        return `Ouverture des projets`;
+      case "ja":
+        return `プロジェクトを開いています`;
+      case "ko":
+        return `프로젝트 여는 중`;
+      case "pl":
+        return `Otwieranie projektów`;
+      case "pt-BR":
+        return `Abrindo projetos`;
+      case "ru":
+        return `Открытие проектов`;
+      case "vi":
+        return `Đang mở dự án`;
+      case "zh-Hans":
+        return `正在打开项目`;
+      case "zh-Hant":
+        return `正在開啟專案`;
+      case "en-XA":
+        return `[Öþéñîñĝ þŕöĵéçţš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Opening projects‬`;
+    }
+    return `Opening projects`;
+  }
+  function commandNoticeStepSavedDataCheck() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحقق من البيانات المحفوظة`;
+      case "cs":
+        return `Kontrola uložených dat`;
+      case "de":
+        return `Gespeicherte Daten prüfen`;
+      case "es":
+        return `Comprobando los datos guardados`;
+      case "fr":
+        return `Vérification des données enregistrées`;
+      case "ja":
+        return `保存データを確認中`;
+      case "ko":
+        return `저장된 데이터 확인 중`;
+      case "pl":
+        return `Sprawdzanie zapisanych danych`;
+      case "pt-BR":
+        return `Verificando dados salvos`;
+      case "ru":
+        return `Проверка сохранённых данных`;
+      case "vi":
+        return `Đang kiểm tra dữ liệu đã lưu`;
+      case "zh-Hans":
+        return `正在检查已保存的数据`;
+      case "zh-Hant":
+        return `正在檢查儲存的資料`;
+      case "en-XA":
+        return `[Çĥéçķîñĝ šáṽéð ðáţá ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checking saved data‬`;
+    }
+    return `Checking saved data`;
+  }
+  function commandNoticeStepSettingsRunbooks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحميل الإعدادات والأدلة`;
+      case "cs":
+        return `Načítání nastavení a postupů`;
+      case "de":
+        return `Einstellungen und Handbücher laden`;
+      case "es":
+        return `Cargando los ajustes y los manuales`;
+      case "fr":
+        return `Chargement des réglages et des guides`;
+      case "ja":
+        return `設定と手順書を読み込み中`;
+      case "ko":
+        return `설정과 실행 지침 불러오는 중`;
+      case "pl":
+        return `Wczytywanie ustawień i instrukcji`;
+      case "pt-BR":
+        return `Carregando ajustes e manuais`;
+      case "ru":
+        return `Загрузка настроек и инструкций`;
+      case "vi":
+        return `Đang tải cài đặt và sổ tay`;
+      case "zh-Hans":
+        return `正在加载设置和操作手册`;
+      case "zh-Hant":
+        return `正在載入設定和操作手冊`;
+      case "en-XA":
+        return `[Ļöáðîñĝ šéţţîñĝš áñð ŕûñƀööķš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Loading settings and runbooks‬`;
+    }
+    return `Loading settings and runbooks`;
+  }
+  function commandNoticeStepShellPath() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة إعدادات سطر الأوامر`;
+      case "cs":
+        return `Načítání nastavení shellu`;
+      case "de":
+        return `Shell-Einstellungen lesen`;
+      case "es":
+        return `Leyendo los ajustes del intérprete de comandos`;
+      case "fr":
+        return `Lecture des réglages du shell`;
+      case "ja":
+        return `シェル設定を読み込み中`;
+      case "ko":
+        return `셸 설정 읽는 중`;
+      case "pl":
+        return `Odczytywanie ustawień powłoki`;
+      case "pt-BR":
+        return `Lendo ajustes do shell`;
+      case "ru":
+        return `Чтение настроек оболочки`;
+      case "vi":
+        return `Đang đọc cài đặt trình dòng lệnh`;
+      case "zh-Hans":
+        return `正在读取命令行设置`;
+      case "zh-Hant":
+        return `正在讀取命令列設定`;
+      case "en-XA":
+        return `[Ŕéáðîñĝ šĥéļļ šéţţîñĝš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Reading shell settings‬`;
+    }
+    return `Reading shell settings`;
+  }
+  function commandNoticeStepStoresQuota() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحقق من حدود الاستخدام`;
+      case "cs":
+        return `Kontrola limitů`;
+      case "de":
+        return `Kontingente prüfen`;
+      case "es":
+        return `Comprobando los límites de uso`;
+      case "fr":
+        return `Vérification des quotas`;
+      case "ja":
+        return `利用枠を確認中`;
+      case "ko":
+        return `사용 한도 확인 중`;
+      case "pl":
+        return `Sprawdzanie limitów`;
+      case "pt-BR":
+        return `Verificando limites de uso`;
+      case "ru":
+        return `Проверка лимитов`;
+      case "vi":
+        return `Đang kiểm tra hạn mức`;
+      case "zh-Hans":
+        return `正在检查额度`;
+      case "zh-Hant":
+        return `正在檢查額度`;
+      case "en-XA":
+        return `[Çĥéçķîñĝ áļļöŵáñçéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checking allowances‬`;
+    }
+    return `Checking allowances`;
+  }
+  function commandNoticeStepTaskChannel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح رسائل المهام`;
+      case "cs":
+        return `Otevírání zpráv k úkolům`;
+      case "de":
+        return `Auftragsnachrichten öffnen`;
+      case "es":
+        return `Abriendo los mensajes de tareas`;
+      case "fr":
+        return `Ouverture des messages des tâches`;
+      case "ja":
+        return `タスクのメッセージを開いています`;
+      case "ko":
+        return `작업 메시지 여는 중`;
+      case "pl":
+        return `Otwieranie wiadomości zadań`;
+      case "pt-BR":
+        return `Abrindo mensagens das tarefas`;
+      case "ru":
+        return `Открытие сообщений задач`;
+      case "vi":
+        return `Đang mở tin nhắn công việc`;
+      case "zh-Hans":
+        return `正在打开任务消息`;
+      case "zh-Hant":
+        return `正在開啟任務訊息`;
+      case "en-XA":
+        return `[Öþéñîñĝ ţášķ ɱéššáĝéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Opening task messages‬`;
+    }
+    return `Opening task messages`;
+  }
   function commandNoticeStopping() {
     switch (currentLanguage()) {
       case "ar":
@@ -57434,6 +58347,148 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your first mate is being stopped. This window starts it here once it has stopped.‬`;
     }
     return `Your first mate is being stopped. This window starts it here once it has stopped.`;
+  }
+  function commandNoticeTime(input2) {
+    const seconds = input2.seconds;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${seconds} ث في هذه الخطوة · المجموع ${total} ث`;
+      case "cs":
+        return `Tento krok: ${seconds} s · Celkem: ${total} s`;
+      case "de":
+        return `${seconds} s für diesen Schritt · ${total} s insgesamt`;
+      case "es":
+        return `${seconds} s en este paso · ${total} s en total`;
+      case "fr":
+        return `${seconds} s à cette étape · ${total} s au total`;
+      case "ja":
+        return `このステップで ${seconds} 秒 · 合計 ${total} 秒`;
+      case "ko":
+        return `이 단계에서 ${seconds}초 · 총 ${total}초`;
+      case "pl":
+        return `${seconds} s na tym etapie · łącznie ${total} s`;
+      case "pt-BR":
+        return `${seconds} s nesta etapa · ${total} s no total`;
+      case "ru":
+        return `На этом шаге ${seconds} с · всего ${total} с`;
+      case "vi":
+        return `${seconds} giây ở bước này · tổng cộng ${total} giây`;
+      case "zh-Hans":
+        return `此步骤已用 ${seconds} 秒 · 共用 ${total} 秒`;
+      case "zh-Hant":
+        return `此步驟已用 ${seconds} 秒 · 共用 ${total} 秒`;
+      case "en-XA":
+        return `[${seconds} š öñ ţĥîš šţéþ · ${total} š îñ áļļ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${seconds}‮ s on this step · ‬${total}‮ s in all‬`;
+    }
+    return `${seconds} s on this step · ${total} s in all`;
+  }
+  function commandNoticeTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستجيب Infinitary`;
+      case "cs":
+        return `Infinitary neodpovídá`;
+      case "de":
+        return `Infinitary antwortet nicht`;
+      case "es":
+        return `Infinitary no responde`;
+      case "fr":
+        return `Infinitary ne répond pas`;
+      case "ja":
+        return `Infinitary が応答しません`;
+      case "ko":
+        return `Infinitary가 응답하지 않습니다`;
+      case "pl":
+        return `Infinitary nie odpowiada`;
+      case "pt-BR":
+        return `O Infinitary não responde`;
+      case "ru":
+        return `Infinitary не отвечает`;
+      case "vi":
+        return `Infinitary không phản hồi`;
+      case "zh-Hans":
+        return `Infinitary 没有响应`;
+      case "zh-Hant":
+        return `Infinitary 沒有回應`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý îš ñöţ áñšŵéŕîñĝ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary is not answering‬`;
+    }
+    return `Infinitary is not answering`;
+  }
+  function commandNoticeUnreachable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتمل بدء التشغيل لكن تعذّر اتصال هذه النافذة. تحقق مما إذا كان برنامج الحماية يسمح بالاتصالات المحلية لتطبيق Infinitary.`;
+      case "cs":
+        return `Spouštění skončilo, ale toto okno se nemůže připojit. Zkontrolujte, zda bezpečnostní software na tomto počítači povoluje aplikaci Infinitary navázat spojení.`;
+      case "de":
+        return `Der Start ist abgeschlossen, aber dieses Fenster kann keine Verbindung herstellen. Prüfe, ob deine Sicherheitssoftware lokale Verbindungen für Infinitary zulässt.`;
+      case "es":
+        return `El inicio terminó, pero esta ventana no puede conectarse. Comprueba si el software de seguridad permite conexiones locales a Infinitary.`;
+      case "fr":
+        return `Le démarrage est terminé, mais cette fenêtre ne peut pas se connecter. Vérifiez si votre logiciel de sécurité autorise les connexions locales d’Infinitary.`;
+      case "ja":
+        return `起動は完了しましたが、このウインドウから接続できません。セキュリティソフトで Infinitary のローカル接続が許可されているか確認してください。`;
+      case "ko":
+        return `시작이 끝났지만 이 창에서 연결할 수 없습니다. 보안 소프트웨어가 Infinitary의 로컬 연결을 허용하는지 확인하세요.`;
+      case "pl":
+        return `Uruchamianie zakończone, ale to okno nie może się połączyć. Sprawdź, czy oprogramowanie zabezpieczające zezwala Infinitary na połączenia lokalne.`;
+      case "pt-BR":
+        return `A inicialização terminou, mas esta janela não consegue se conectar. Confira se o software de segurança permite conexões locais do Infinitary.`;
+      case "ru":
+        return `Запуск завершён, но окно не может подключиться. Проверьте, разрешает ли защитная программа локальные подключения Infinitary.`;
+      case "vi":
+        return `Đã khởi động xong nhưng cửa sổ này không thể kết nối. Hãy kiểm tra xem phần mềm bảo mật có cho phép Infinitary kết nối cục bộ không.`;
+      case "zh-Hans":
+        return `启动已完成，但此窗口无法连接。请检查安全软件是否允许 Infinitary 在这台电脑上进行本地连接。`;
+      case "zh-Hant":
+        return `已完成啟動，但此視窗無法連線。請檢查安全軟體是否允許 Infinitary 在這台電腦上進行本機連線。`;
+      case "en-XA":
+        return `[Šţáŕţûþ ƒîñîšĥéð, ƀûţ ţĥîš ŵîñðöŵ çáñ’ţ çöññéçţ. Çĥéçķ ŵĥéţĥéŕ šéçûŕîţý šöƒţŵáŕé áļļöŵš Îñƒîñîţáŕý ţö çöññéçţ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Startup finished, but this window can’t connect. Check whether security software allows Infinitary to connect on this computer.‬`;
+    }
+    return `Startup finished, but this window can’t connect. Check whether security software allows Infinitary to connect on this computer.`;
+  }
+  function commandNoticeWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتظر قليلاً. ستتصل هذه النافذة تلقائيًا.`;
+      case "cs":
+        return `Ještě chvíli počkejte. Toto okno se připojí automaticky.`;
+      case "de":
+        return `Gib ihm Zeit. Dieses Fenster verbindet sich automatisch.`;
+      case "es":
+        return `Dale tiempo. Esta ventana se conectará automáticamente.`;
+      case "fr":
+        return `Laissez-lui le temps. Cette fenêtre se connectera automatiquement.`;
+      case "ja":
+        return `そのままお待ちください。このウインドウが自動的に接続します。`;
+      case "ko":
+        return `기다려 주세요. 이 창에서 자동으로 연결합니다.`;
+      case "pl":
+        return `Daj mu czas. To okno połączy się automatycznie.`;
+      case "pt-BR":
+        return `Aguarde. Esta janela vai se conectar automaticamente.`;
+      case "ru":
+        return `Подождите. Это окно подключится автоматически.`;
+      case "vi":
+        return `Hãy chờ một chút. Cửa sổ này sẽ tự kết nối.`;
+      case "zh-Hans":
+        return `请稍候。此窗口会自动连接。`;
+      case "zh-Hant":
+        return `請稍候。此視窗會自動連線。`;
+      case "en-XA":
+        return `[Ĝîṽé îţ ţîɱé. Ţĥîš ŵîñðöŵ ŵîļļ çöññéçţ áûţöɱáţîçáļļý. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give it time. This window will connect automatically.‬`;
+    }
+    return `Give it time. This window will connect automatically.`;
   }
   function commandNoticeWindowCrashed() {
     switch (currentLanguage()) {
@@ -311047,11 +312102,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandMoveRightWords,
     commandMoveUp,
     commandMoveUpWords,
+    commandNoticeCopy,
     commandNoticeMacLogUnreadable,
     commandNoticeMacNeverRan,
     commandNoticeMacReason,
     commandNoticeNotAnsweringRetry,
+    commandNoticePrivacy,
+    commandNoticeRepeat,
+    commandNoticeReport,
+    commandNoticeRestart,
+    commandNoticeStartHere,
+    commandNoticeStarting,
+    commandNoticeStep,
+    commandNoticeStepAccountWarm,
+    commandNoticeStepConnected,
+    commandNoticeStepCrewPlugins,
+    commandNoticeStepDatabaseOpen,
+    commandNoticeStepDevices,
+    commandNoticeStepDoor,
+    commandNoticeStepFirstmateWiring,
+    commandNoticeStepForges,
+    commandNoticeStepLaunch,
+    commandNoticeStepLocalOrchestrator,
+    commandNoticeStepPersonalWorkspace,
+    commandNoticeStepPiAccounts,
+    commandNoticeStepProjects,
+    commandNoticeStepSavedDataCheck,
+    commandNoticeStepSettingsRunbooks,
+    commandNoticeStepShellPath,
+    commandNoticeStepStoresQuota,
+    commandNoticeStepTaskChannel,
     commandNoticeStopping,
+    commandNoticeTime,
+    commandNoticeTitle,
+    commandNoticeUnreachable,
+    commandNoticeWait,
     commandNoticeWindowCrashed,
     commandNoticeWindowNotAnswering,
     commandNoticeWindowRestarting,
@@ -318931,11 +320016,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandMoveRightWords": [],
     "commandMoveUp": [],
     "commandMoveUpWords": [],
+    "commandNoticeCopy": [],
     "commandNoticeMacLogUnreadable": [],
     "commandNoticeMacNeverRan": [],
     "commandNoticeMacReason": ["reason"],
     "commandNoticeNotAnsweringRetry": [],
+    "commandNoticePrivacy": [],
+    "commandNoticeRepeat": [],
+    "commandNoticeReport": [],
+    "commandNoticeRestart": [],
+    "commandNoticeStartHere": [],
+    "commandNoticeStarting": [],
+    "commandNoticeStep": ["count", "index", "step"],
+    "commandNoticeStepAccountWarm": [],
+    "commandNoticeStepConnected": [],
+    "commandNoticeStepCrewPlugins": [],
+    "commandNoticeStepDatabaseOpen": [],
+    "commandNoticeStepDevices": [],
+    "commandNoticeStepDoor": [],
+    "commandNoticeStepFirstmateWiring": [],
+    "commandNoticeStepForges": [],
+    "commandNoticeStepLaunch": [],
+    "commandNoticeStepLocalOrchestrator": [],
+    "commandNoticeStepPersonalWorkspace": [],
+    "commandNoticeStepPiAccounts": [],
+    "commandNoticeStepProjects": [],
+    "commandNoticeStepSavedDataCheck": [],
+    "commandNoticeStepSettingsRunbooks": [],
+    "commandNoticeStepShellPath": [],
+    "commandNoticeStepStoresQuota": [],
+    "commandNoticeStepTaskChannel": [],
     "commandNoticeStopping": [],
+    "commandNoticeTime": ["seconds", "total"],
+    "commandNoticeTitle": [],
+    "commandNoticeUnreachable": [],
+    "commandNoticeWait": [],
     "commandNoticeWindowCrashed": [],
     "commandNoticeWindowNotAnswering": [],
     "commandNoticeWindowRestarting": [],
@@ -341012,6 +342127,26 @@ ${startersHtml()}`;
     outcome: _enum(["reached", "other-key", "no-answer", "not-an-address", "no-route"]),
     at: dialAddressSchema.optional()
   });
+  const START_STEPS = [
+    "launch",
+    "saved-data-check",
+    "pi-accounts",
+    "account-warm",
+    "shell-path",
+    "database-open",
+    "settings-runbooks",
+    "projects",
+    "forges",
+    "stores-quota",
+    "devices",
+    "personal-workspace",
+    "task-channel",
+    "crew-plugins",
+    "local-orchestrator",
+    "firstmate-wiring",
+    "door",
+    "connected"
+  ];
   const commandEndingSchema = _enum([
     "quit",
     "signal",
@@ -341024,11 +342159,19 @@ ${startersHtml()}`;
   const commandNoticeSchema = strictObject({
     /**
      * `waiting` while its start entry is expected to start it again, or, on
-     * `not-answering`, while Start it here waits for that run to stop;
+     * `not-answering`, during startup or while Start it here waits for that run to stop;
      * `stopped` once Start it here is offered.
      */
     state: _enum(["waiting", "stopped"]),
     ending: commandEndingSchema,
+    start: strictObject({
+      step: _enum(START_STEPS),
+      elapsed: number().int().nonnegative(),
+      onStep: number().int().nonnegative(),
+      phase: _enum(["moving", "connecting", "stalled", "long", "unreachable"]),
+      restarts: number().int().nonnegative(),
+      repeat: literal(true).optional()
+    }).optional(),
     /**
      * Set when this window started the program itself (docs/run.md, "The
      * window starts it"): the person never ran a command, so the line speaks
