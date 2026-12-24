@@ -667,9 +667,7 @@
       {
         "on": [
           "ar-XB home/crew-summary-tags",
-          "ar-XB home/fact-labels",
-          "pl home/crew-summary-tags",
-          "pl home/fact-labels"
+          "pl home/crew-summary-tags"
         ],
         "issues": [
           "data-character-frame horizontal overflow",
@@ -698,6 +696,21 @@
           "data-crew-scene horizontal overflow",
           "data-gate-title vertical overflow",
           "fm-crew-model-names horizontal overflow",
+          "span vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB home/fact-labels",
+          "pl home/fact-labels"
+        ],
+        "issues": [
+          "data-character-frame horizontal overflow",
+          "data-crew-formation horizontal overflow",
+          "data-crew-formation vertical overflow",
+          "data-crew-scene horizontal overflow",
+          "data-gate-title vertical overflow",
+          "span vertical overflow",
           "span vertical overflow"
         ]
       },
@@ -1393,8 +1406,7 @@
       },
       {
         "on": [
-          "en-XA home/crew-summary-tags",
-          "en-XA home/fact-labels"
+          "en-XA home/crew-summary-tags"
         ],
         "issues": [
           "data-character-frame horizontal overflow",
@@ -1435,6 +1447,25 @@
           "span horizontal overflow",
           "span horizontal overflow",
           "span text: This computer",
+          "span vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/fact-labels"
+        ],
+        "issues": [
+          "data-character-frame horizontal overflow",
+          "data-crew-formation horizontal overflow",
+          "data-crew-formation vertical overflow",
+          "data-crew-scene horizontal overflow",
+          "data-first-run-gate horizontal overflow",
+          "data-gate-choice horizontal overflow",
+          "data-gate-choices horizontal overflow",
+          "data-gate-title vertical overflow",
+          "fm-gate-choice-line horizontal overflow",
+          "fm-gate-inner horizontal overflow",
+          "span vertical overflow",
           "span vertical overflow"
         ]
       },
