@@ -13,12 +13,14 @@ import { failed, passed, REPO, running, setup } from "../../../tests/helpers/bat
 // 2. Once a declared fix joined a batch that held, every later push of that batch carries a
 //    version of the fix, while the fix's task is open and its declaration stands.
 //
-// And a third bug, found by the typecheck of the batch where the two changes first met: a pass
-// declared with the fix withdrawn left the early run's commit on the branch. Its rule:
+// And a third bug: a pass declared with the fix withdrawn left the early run's commit on the
+// branch. Its rule:
 //
 // 3. Once the held version is declared passed, that version is the one on its batch's branch and
 //    the one that merges, whatever the fix's early run was doing and whether the declaration
-//    keeps the fix or withdraws it.
+//    keeps the fix or withdraws it - while its members and the default branch stand as they were,
+//    no check the declaration did not answer fails, and the host lets it merge. Where one of
+//    these does not hold, the batch may be combined again.
 //
 // Bounded check: every combination of the events named below, each followed by a pass, run on
 // the real Batches over its stand-in host (`batchesHarness.ts`).
@@ -239,6 +241,8 @@ describe("a held batch's repair (bounded check)", () => {
                 ? { withdraw: FIX.taskId }
                 : undefined;
           // One check still runs at the held version, so the next event comes before the merge.
+          // The host reads clean: a batch its branch rules block takes a fix approved meanwhile,
+          // which is outside rule 3.
           const answered = [passed("build"), failed("unit-tests")];
           home.host.checks.set(held, [...answered, running("journeys")]);
           home.host.ready("clean");
