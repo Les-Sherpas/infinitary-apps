@@ -311,16 +311,17 @@ try {
   // INF-1517: a minimized card's task (`minimizedCardId`, src/shared/taskWaiting.ts) is the sixth input.
   // INF-2928 piece 1: started work sent back to the backlog (`backlogSince`) is the seventh.
   // INF-8452: a task handed to the first mate (`firstmate` handed) is the eighth.
-  const groups = statuses.flatMap((status) => Array.from({ length: 256 }, (_, bits) => nowGroupOf({
+  // A step whose card is still held on its waits (`requiredAction.state` blocked) is the ninth.
+  const groups = statuses.flatMap((status) => Array.from({ length: 512 }, (_, bits) => nowGroupOf({
     status, ...(bits & 128 ? { firstmate: "handed" } : {}), ...(bits & 64 ? { backlogSince: 1 } : {}),
     minimizedCardId: bits & 32 ? "card" : undefined, kind: bits & 16 ? "work" : "operation",
-    requiredAction: bits & 8 ? {} : undefined,
+    requiredAction: bits & 8 ? { state: bits & 256 ? "blocked" : "ready" } : undefined,
     waitingCardId: bits & 4 ? "card" : null,
     startAttempt: bits & 2 ? { phase: "preparing" } : undefined,
     startPolicy: bits & 1 ? "on-request" : "when-ready", activity: null,
   } as Parameters<typeof nowGroupOf>[0])));
   const groupRows = Array.from({ length: groups.length / 8 }, (_, row) => "        " + groups.slice(row * 8, row * 8 + 8).map((group) => group ? `.${group}` : "nil").join(", ")).join(",\n");
-  const groupEnum = `\npublic enum PhoneTaskGroup: String, CaseIterable, Sendable {\n    case ${NOW_GROUPS.join(", ")}\n    public var title: String {\n        switch self {\n${NOW_GROUPS.map((group) => `        case .${group}: ${capitalized(NOW_GROUP_TITLES[group])}`).join("\n")}\n        }\n    }\n    public static func reading(status: String, work: Bool, required: Bool, waiting: Bool, starting: Bool, onRequest: Bool, minimized: Bool = false, backlog: Bool = false, handed: Bool = false) -> Self? {\n        guard let state = ${JSON.stringify(statuses)}.firstIndex(of: status) else { return nil }\n        let bits = (handed ? 128 : 0) + (backlog ? 64 : 0) + (minimized ? 32 : 0) + (work ? 16 : 0) + (required ? 8 : 0) + (waiting ? 4 : 0) + (starting ? 2 : 0) + (onRequest ? 1 : 0)\n        return readings[state * 256 + bits]\n    }\n    private static let readings: [Self?] = [\n${groupRows}\n    ]\n}\n`;
+  const groupEnum = `\npublic enum PhoneTaskGroup: String, CaseIterable, Sendable {\n    case ${NOW_GROUPS.join(", ")}\n    public var title: String {\n        switch self {\n${NOW_GROUPS.map((group) => `        case .${group}: ${capitalized(NOW_GROUP_TITLES[group])}`).join("\n")}\n        }\n    }\n    public static func reading(status: String, work: Bool, required: Bool, waiting: Bool, starting: Bool, onRequest: Bool, minimized: Bool = false, backlog: Bool = false, handed: Bool = false, held: Bool = false) -> Self? {\n        guard let state = ${JSON.stringify(statuses)}.firstIndex(of: status) else { return nil }\n        let bits = (held ? 256 : 0) + (handed ? 128 : 0) + (backlog ? 64 : 0) + (minimized ? 32 : 0) + (work ? 16 : 0) + (required ? 8 : 0) + (waiting ? 4 : 0) + (starting ? 2 : 0) + (onRequest ? 1 : 0)\n        return readings[state * 512 + bits]\n    }\n    private static let readings: [Self?] = [\n${groupRows}\n    ]\n}\n`;
   // A phone reads the scene from a home on this major or later without its change name.
   const { CARD_SEEN_UPDATE_SINCE, FOLDED_INTO_16_SINCE, HOME_UPDATE_FOLDED, MESSAGES_WHILE_READING, PHONE_DIAGNOSTICS_SINCE, SCENE_OBSERVATIONS_SINCE } = await runner.import<typeof import("../src/shared/contractFeatures.ts")>(join(REPO_ROOT, "src/shared/contractFeatures.ts"));
   const { HOME_UPDATE, HOME_UPDATE_CHECKS } = await runner.import<typeof import("../src/shared/homeUpdate.ts")>(join(REPO_ROOT, "src/shared/homeUpdate.ts"));
@@ -331,6 +332,8 @@ try {
   // The welcome card's title in the phone's language, as the Mac's `wordedTitle` (src/shared/welcome.ts): its body's
   // mark, and the English a saved card keeps, read from the catalog since the marked owner answers marks.
   const { WELCOME_BODY_MARK } = await runner.import<typeof import("../src/shared/welcome.ts")>(join(REPO_ROOT, "src/shared/welcome.ts"));
+  // A merge card whose Merge the Mac holds asks nothing, put aside or not (`mergeHeldOn`, src/shared/cards.ts).
+  const { MERGE_HELD_MARK } = await runner.import<typeof import("../src/shared/cards.ts")>(join(REPO_ROOT, "src/shared/cards.ts"));
   const { CARD_WORDS_MARK, SAID_LIST, SAID_TALLY } = await runner.import<typeof import("../src/shared/i18n/said.ts")>(join(REPO_ROOT, "src/shared/i18n/said.ts"));
   const welcomeTitle = (JSON.parse(readFileSync(join(REPO_ROOT, "src/shared/i18n/messages/en/welcome.json"), "utf8")) as Record<string, unknown>).welcomeTitle;
   if (typeof welcomeTitle !== "string") throw new Error("The catalog has no welcomeTitle");
@@ -363,6 +366,7 @@ try {
     "src/shared/choiceCarried.ts",
     "src/shared/connection.ts",
     "src/renderer/src/app/draftSync.ts",
+    "src/shared/cards.ts",
     "src/shared/cardLinks.ts",
     "src/shared/share/sharedCard.ts",
   ];
@@ -449,6 +453,7 @@ public enum PhoneContract {
     public static let placeThis = ${JSON.stringify(PLACE_SAID.this.m)}
     public static let placeHere = ${JSON.stringify(PLACE_SAID.here.m)}
     public static let welcomeBodyMark = ${JSON.stringify(WELCOME_BODY_MARK)}
+    public static let mergeHeldMark = ${JSON.stringify(MERGE_HELD_MARK)}
     public static let welcomeTitle = ${JSON.stringify(welcomeTitle)}
     public static let cardWordsMark = ${JSON.stringify(CARD_WORDS_MARK)}
     public static let saidList = ${JSON.stringify(SAID_LIST)}
@@ -706,6 +711,7 @@ ${cases}
     ktConst("placeThis", PLACE_SAID.this.m),
     ktConst("placeHere", PLACE_SAID.here.m),
     ktConst("welcomeBodyMark", WELCOME_BODY_MARK),
+    ktConst("mergeHeldMark", MERGE_HELD_MARK),
     ktConst("welcomeTitle", welcomeTitle),
     ktConst("cardWordsMark", CARD_WORDS_MARK),
     ktConst("saidList", SAID_LIST),
@@ -730,7 +736,7 @@ ${cases}
   const ktGroups = ktEnum("PhoneTaskGroup", NOW_GROUPS.map((group) => [group, group] as const), {
     body: `\n    val title: String\n        get() = when (this) {\n${NOW_GROUPS.map((group) => `            ${ktName(group)} -> ${ktCapitalized(NOW_GROUP_TITLES[group])}`).join("\n")}\n        }\n`,
     companion: [
-      `/** The Mac's group for a task, read from its table of every input (src/shared/nowPanel.ts). */\nfun reading(status: String, work: Boolean, required: Boolean, waiting: Boolean, starting: Boolean, onRequest: Boolean, minimized: Boolean = false, backlog: Boolean = false, handed: Boolean = false): PhoneTaskGroup? {\n    val state = ${ktStrings(statuses)}.indexOf(status)\n    if (state < 0) return null\n    val bits = (if (handed) 128 else 0) + (if (backlog) 64 else 0) + (if (minimized) 32 else 0) + (if (work) 16 else 0) + (if (required) 8 else 0) + (if (waiting) 4 else 0) + (if (starting) 2 else 0) + (if (onRequest) 1 else 0)\n    return readings[state * 256 + bits]\n}\n`,
+      `/** The Mac's group for a task, read from its table of every input (src/shared/nowPanel.ts). */\nfun reading(status: String, work: Boolean, required: Boolean, waiting: Boolean, starting: Boolean, onRequest: Boolean, minimized: Boolean = false, backlog: Boolean = false, handed: Boolean = false, held: Boolean = false): PhoneTaskGroup? {\n    val state = ${ktStrings(statuses)}.indexOf(status)\n    if (state < 0) return null\n    val bits = (if (held) 256 else 0) + (if (handed) 128 else 0) + (if (backlog) 64 else 0) + (if (minimized) 32 else 0) + (if (work) 16 else 0) + (if (required) 8 else 0) + (if (waiting) 4 else 0) + (if (starting) 2 else 0) + (if (onRequest) 1 else 0)\n    return readings[state * 512 + bits]\n}\n`,
       `private val readings: List<PhoneTaskGroup?> by lazy {\n    listOf(\n${ktGroupRows},\n    )\n}\n`,
     ],
   });

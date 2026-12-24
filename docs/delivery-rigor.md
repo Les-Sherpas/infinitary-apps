@@ -681,6 +681,7 @@ A failed batch still needs a repair.
   The redraw skips a task whose own show_merge_card is writing the card, so the two writes never race.
   While the redraw writes, its author's story calls (prepare_change, open_change, emit_card with a story and show_merge_card) wait for it to finish instead of being refused as a story operation already in progress.
   A held card is still the task's open merge card, so the author's next merge card revises it in place, while checks run too.
+  It asks the captain nothing until Merge returns (`mergeHeldOn`): its task leaves Waiting on you in Tasks, the project's waiting count and both phone apps, put aside or not, and its work is not idle on the captain (`mergeHeldOnly`, `deriveWorkPosture`).
   A first mate merge card is held and its author woken, never redrawn.
   A local conflict is different: the press already resolved the card, and the app withdraws its automatic merge note.
   The hold lives on the task (`TaskDelivery.localConflict`), not on an open decision.

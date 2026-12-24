@@ -161,7 +161,7 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
             if (task.status == "dropped") {
                 return reading("dropped", task.requiredAction?.result ?: (if (task.closedReason == "failed") PhoneMessages.phoneTaskFactsClosedFailed() else ""))
             }
-            task.requiredAction?.let { required ->
+            task.requiredAction?.takeIf(::stepAsksCaptain)?.let { required ->
                 return reading("waiting", stepStatusWords(required))
             }
             // A note's answer waits on the captain, with how long (`answerWaitWords`, src/shared/cardLeave.ts).
@@ -171,6 +171,10 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
             }
             if (task.waitingCardId != null) {
                 return reading("waiting", if (task.waitingCardMerges == true) PhoneMessages.phoneTaskFactsWaitingMerge() else PhoneMessages.phoneTaskFactsDecisionReady())
+            }
+            // A step whose card is held on its waits comes up by itself: Queued, with what brings it up.
+            task.requiredAction?.let { required ->
+                return reading("queued", stepStatusWords(required))
             }
             if (task.startAttempt?.phase == "preparing" || task.startAttempt?.phase == "checking" ||
                 (task.status == "active" && task.activity == "starting")) {
@@ -537,7 +541,11 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
     }
 }
 
-/** A step's reason beside Waiting on you, as the Mac's `stepStatusWords` reads it (src/shared/taskPresentation.ts). */
+/** Whether an open step asks the captain now, as the Mac's `stepAsksCaptain` reads it (src/shared/requiredActions.ts). */
+fun stepAsksCaptain(required: PhoneTask.RequiredAction): Boolean =
+    required.state != "blocked"
+
+/** A step's reason beside Queued or Waiting on you, as the Mac's `stepStatusWords` reads it (src/shared/taskPresentation.ts). */
 internal fun stepStatusWords(required: PhoneTask.RequiredAction): String {
     val back = required.wayBack?.let { stepWayBackWords(it) }
     return when (required.state) {

@@ -47,9 +47,25 @@ export {
   splitSettleFacts,
 } from "./settleFacts.ts";
 
-/** Eligibility uses the shown version, never the pending durable head. */
+/**
+ * Whether a card asks the captain something now, so its task lists under
+ * Waiting on you: a card with choices whose author owes no reply and whose
+ * Merge the host does not hold behind its change (`mergeHeldOn`). Eligibility
+ * uses the shown version, never the pending durable head.
+ */
 export function isReadyDecision(card: Card): boolean {
-  return !card.awaiting && card.actions.length > 0;
+  return !card.awaiting && card.actions.length > 0 && !mergeHeldOn(card);
+}
+
+/**
+ * Whether the host holds a merge card's Merge behind its change
+ * (`MERGE_HELD_MARK`, INF-4031): a newer version, a conflict or unpushed
+ * commits. Its crewmate's next card brings the Merge back, so until then
+ * the card waits on the crew and asks the captain nothing, though Discard
+ * stays. Only the host writes the mark (`withoutHeldMark`).
+ */
+export function mergeHeldOn(card: { body?: string }): boolean {
+  return card.body?.includes(MERGE_HELD_MARK) === true;
 }
 
 /**
