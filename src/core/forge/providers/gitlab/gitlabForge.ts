@@ -6,6 +6,7 @@ import type { ForgeApi } from "../../api";
 import {
   checkTimes,
   type Forge,
+  ForgeBranchMissing,
   type ForgeChange,
   type ForgeCheck,
   type ForgeCheckState,
@@ -313,11 +314,9 @@ export class GitLabForge implements Forge {
         `${this.sourcePath()}/repository/branches/${encodeURIComponent(branch)}`,
       )) as { commit?: { id?: unknown } } | null;
     } catch (caught) {
-      if (caught instanceof ForgeError && caught.failure === "sign-in") throw caught;
-      throw new ForgeError(
-        "refused",
-        `The story's branch has not been confirmed on ${this.place}. Push the reviewed version first.`,
-      );
+      if (caught instanceof ForgeError && caught.failure === "not-found")
+        throw new ForgeBranchMissing(this.place);
+      throw caught;
     }
     const sha = found?.commit?.id;
     if (typeof sha !== "string" || !/^[0-9a-f]{40,64}$/.test(sha))

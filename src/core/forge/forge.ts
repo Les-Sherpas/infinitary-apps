@@ -445,6 +445,24 @@ export class ForgeBaseMoved extends ForgeError {
 }
 
 /**
+ * The host answered that a branch does not exist there (`Forge.branchHead`):
+ * the one failed read of a branch that says anything about the branch. Every
+ * other failure is about the read, so a caller never takes one as a branch
+ * that is gone (INF-17480). Its failure stays `refused`, the verdict a story
+ * whose branch is not pushed yet was always refused with.
+ */
+export class ForgeBranchMissing extends ForgeError {
+  constructor(place: string) {
+    super(
+      "refused",
+      // i18n-exempt: an error's own words, handed on to `Error` by `ForgeError`
+      `The story's branch has not been confirmed on ${place}. Push the reviewed version first.`,
+    );
+    this.name = "ForgeBranchMissing";
+  }
+}
+
+/**
  * A merge the host took and has not confirmed: on a host whose merge names
  * no version, or one whose background merge's result could not be read,
  * such as GitHub's. An outcome not yet known, never sent again by a batch.
@@ -620,7 +638,10 @@ export interface Forge {
    * matches too; it is the change's own title, and GitLab keeps a draft's marker before it.
    */
   updateChangeBody?(change: ForgeChange, body: string, title?: string): Promise<void>;
-  /** Read the pushed branch before opening a story-bound change. */
+  /**
+   * The pushed branch's version. A branch the host says is not there throws
+   * `ForgeBranchMissing`; any other failed read keeps its own failure.
+   */
   branchHead?(branch: string): Promise<string>;
   /**
    * The page that shows what the pushed branch adds to the branch work goes

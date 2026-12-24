@@ -21,6 +21,7 @@ import { fixBase } from "../batches/combine";
 import { declarationOf, heldVersions } from "../batches/line";
 import {
   type Forge,
+  ForgeBranchMissing,
   type ForgeChange,
   ForgeError,
   type ForgePull,
@@ -257,8 +258,7 @@ export class ChangeContext {
       const url = kept ?? (await forge.branchPage?.(branch, into).catch(() => null)) ?? null;
       return { branch, headSha, url };
     } catch (caught) {
-      // The host's refusal is its answer for a branch that is not there yet.
-      if (caught instanceof ForgeError && caught.failure === "refused") return null;
+      if (caught instanceof ForgeBranchMissing) return null;
       throw caught;
     }
   }
