@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { changedPaths, PROBE_FILES } from "./affected-probes.ts";
 import { choosingTurnFolder, takeChoosingTurn } from "./choosing-turn.ts";
 import {
+  heavierWorkerShares,
   mayAskLine,
   oneRunMostMib,
   ownHoldPayload,
@@ -487,14 +488,24 @@ export function runLocalUnits(
   return runRepetitions(selection.repeat, shard, run, report, workers);
 }
 
-/** The one place every local round of `runLocalUnits` runs in, sized to its widest round, within `mostMib`. */
+/**
+ * The one place every local round of `runLocalUnits` runs in, within `mostMib`: the workers of its widest round and the
+ * memory of the round that asks the most, which one holding a file that starts the whole core can do while narrower.
+ */
 export function localRunNeeds(
   selection: LocalSelection,
   workers?: number,
   mostMib?: number,
 ): ReturnType<typeof unitRepeatsNeeds> {
-  const gates = selection.once.filter((file) => SELECTOR_GATES.includes(file)).length;
-  return unitRepeatsNeeds(Math.max(selection.repeat.length, gates, selection.once.length - gates), workers, mostMib);
+  const rounds = [
+    selection.repeat,
+    selection.once.filter((file) => SELECTOR_GATES.includes(file)),
+    selection.once.filter((file) => !SELECTOR_GATES.includes(file)),
+  ].map((files) => unitRepeatsNeeds(files.length, workers, mostMib, heavierWorkerShares(files)));
+  const asks = (round: ReturnType<typeof unitRepeatsNeeds>) => round.measuredMib ?? round.needs.memoryMib;
+  const most = rounds.reduce((held, round) => (asks(round) > asks(held) ? round : held));
+  const widest = Math.max(...rounds.map((round) => round.workers));
+  return { ...most, workers: widest, needs: { ...most.needs, processors: widest } };
 }
 
 /**
