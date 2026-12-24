@@ -17,6 +17,7 @@ import { type KeptPullReview, reviewHolds, reviewWho } from "@shared/pullReview"
 import { opensPullRequest, ownsBatches, type RepoDelivery } from "@shared/repos";
 import { mergeQuestionDecides } from "@shared/taskPolicies";
 import { type AppToolWordsMode, appTool, seatTool } from "../axi/appToolWords";
+import { standing } from "../batches/line";
 import { type ForgeRepo, forgeLocationOf } from "../forge";
 import { approvalCovers, currentChange } from "../storage/changeProjection";
 import type {
@@ -1194,6 +1195,17 @@ export function declareMergeRepair(
       // i18n-exempt: a declaration refusal served to the crewmate
       text: `Repair declaration refused: the rebuild on ${step.newBase} is no longer needed. The approval still covers ${tip}, not the late push. Keep the approved version published; if the branch has moved, report it rather than replacing the approval.`,
     };
+  // A batch whose checks run carries the approved version: moving the approval now would take
+  // the change out of it and combine the rest again, so a passing run could not land (INF-16913:
+  // a rebuild declared a minute before its batch passed cost that run). changed-work, above,
+  // stays the way to stop a version that must not land.
+  const carried = batch ? standing(batch, taskId, tip) : undefined;
+  if (carried?.state === "waiting" && carried.place === "batch")
+    return {
+      read: false,
+      // i18n-exempt: a declaration refusal served to the crewmate
+      text: REPAIR_WHILE_BATCH_RUNS(tip, step.toHead),
+    };
   if (!facts.known) {
     return {
       read: false,
@@ -1253,6 +1265,10 @@ export function declareMergeRepair(
     text: `Repair accepted: ${approvalOwner(authorization.issuer)} kept merge approval now covers ${step.toHead}. Drive its checks green and end your turn; the host merges by itself, with no new merge card.`,
   };
 }
+
+/** Why a repair of a version the open batch carries while its checks run is refused. */
+export const REPAIR_WHILE_BATCH_RUNS = (carried: string, toHead: string): string =>
+  `Repair declaration refused: the open batch carries ${carried}, the version the approval covers, and its checks are running, so the approval stays on ${carried} until the batch lands or sends the change back. Keep ${toHead} pushed and end your turn. If the batch lands, ${carried} merged and this repair is not needed; if it sends ${carried} back, you are woken and declare this repair then. If ${carried} must not land, declare changed-work instead: that ends the approval and takes the change out of the batch.`;
 
 /** What the crewmate hears once its unknown repair is recorded (FI3-663). */
 function unknownRecorded(toHead: string, issuer: MergeAuthorization["issuer"]): string {
