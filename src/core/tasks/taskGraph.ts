@@ -1255,7 +1255,7 @@ export class TaskGraph {
   requestedStartHolds<T extends TaskRecord | ClosedBlocker = TaskRecord>(
     record: TaskRecord,
     requested: "tool" | "captain",
-    linked: (TaskRecord | T)[] = this.blockers(record.id),
+    linked: readonly (TaskRecord | T)[] = this.blockers(record.id),
   ) {
     const result = taskHolds(record, "start", {
       requested,

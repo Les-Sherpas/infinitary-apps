@@ -12,7 +12,7 @@ type Facts<T extends Blocker = TaskRecord> = {
   onStack?: (id: string) => boolean;
   assigned?: boolean;
   job?: () => boolean;
-  waitingOn?: () => T[];
+  waitingOn?: () => readonly T[];
   approvedBase?: () => boolean;
   tagStartable?: () => boolean;
   requested?: "captain" | "tool";
