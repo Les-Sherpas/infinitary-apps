@@ -993,13 +993,31 @@ It tries two ways in order.
 First, another account of the provider its newest routing row chose, serving that model now with room and allowed the task's project by its Use on, takes it on the same model and conversation (`AccountSelector.runOutTarget` on the selector of the computer the account lives on, then `TaskMoves.switchAccount`, as "Moving work between Claude accounts" in `docs/claude-client.md` moves Claude work).
 That switch is the asker's, so its Activity line names whoever asked and no provider, and it answers a crash hold as any move asked for the task does.
 Otherwise it routes the task's own shape among the sign-ins where it runs, passing over a spent allowance as any start does, and moves as above to the model that routing picks.
-Neither way takes a model on an account that holds it: the first passes over that account, and the second passes over a model no other account has room for (`AccountSelector.onlyHeld`; `docs/quota.md`, "A hold on one model").
-It never serves below the level the task's newest routing row served: when the pick sits at a lower level, or nothing serves, it is refused in words naming that level and when the task's spent allowance resets (`CrewFacts.spentHold`), or that the reset is not known, and nothing changes.
+Neither way takes a model on an account that holds it:
+the first passes over that account,
+and the second passes over a model no other account has room for (`AccountSelector.onlyHeld`;
+`docs/quota.md`,
+"A hold on one model").
+It never serves below the level the task's newest routing row served:
+when the pick sits at a lower level,
+or nothing serves,
+it is refused in words naming that level and when the task's spent allowance resets (`CrewFacts.spentHold`),
+or that the reset is not known,
+and nothing changes.
 Its routing row's reasons say it was moved to carry on at its level.
 Asked while the crewmate's turn runs, it waits on the record with `carryOn` on its `model_switch`, so a quit keeps it, and at the turn's end, or before the task opens again after a quit, it tries both ways in the same order: an account switch that is refused or finds no account then routes.
-The first mate asks for one with `update_task unstick move` on a started task whose lane a spent allowance holds, on its whole account or on its one model there (`docs/inbox.md`, "A lane on a withheld account").
+The first mate asks for one with `update_task unstick move` on a started task whose lane a spent allowance holds,
+on its whole account or on its one model there (`docs/inbox.md`,
+"A lane on a withheld account").
 `TaskMoves.planCarryOn` reads the same two ways in the same order and changes nothing: it names the model the spent allowance's wake offers.
-The allowance it moves off, its provider, reset, and the model or model group it covers (`SpentHold`), is read when the move is asked, waits with it as `ranOut`, and is saved as a fact in the lines of the ask and the move, so the record says why the task moved after the allowance is back (`spentMoveLine`).
+The allowance it moves off,
+its provider,
+reset,
+and the model or model group it covers (`SpentHold`),
+is read when the move is asked,
+waits with it as `ranOut`,
+and is saved as a fact in the lines of the ask and the move,
+so the record says why the task moved after the allowance is back (`spentMoveLine`).
 
 ### Switching a started task to another model
 

@@ -272,7 +272,19 @@ A crewmate turn can be what takes the app down, such as one that runs the comput
   Its status reads "The app stopped unexpectedly twice during its turn" (`workPosture.crashHeld`, the `idle` state, on the phone too), its record opens with the same words and what happens next (`recordAttentionOf`), its bar, the task board's menu and the phone's row menu offer no Continue, since Continue would run the held turn again (`recordBarOf`, `boardMenuOf`), the idle ladder's stall card comes up without its Nudge, and the host refuses a Continue sent another way, such as `task continue` or that card's earlier Nudge (`HostOps.continueStuckTask`), and the boot's carry-on line leaves it out.
   Its timeline says it was held rather than carried on, once per hold, so the record's Now line no longer reads the carry-on of the launch before (`CrewRenewals.tellCrashHeld`).
   Other lanes, including other tasks on the same computer, go on as before.
-- **The first mate is told once** (`crash-held`, once per hold by when it was held), naming the computer it ran on when it ran on another, with the ways that can work: a steer, which unsticks the lane so its kept rows go with the new words; `update_task unstick restart`, which opens a fresh conversation told why (`CrewmateRestart` `crashed`); and `update_task unstick move`, named only when the app has another model to move it to; while a spent allowance holds the lane too, that move carries it on at its own level (`CrewRenewals.unstickMove`), and the wake names the model that way picks.
+- **The first mate is told once** (`crash-held`,
+  once per hold by when it was held),
+  naming the computer it ran on when it ran on another,
+  with the ways that can work:
+  a steer,
+  which unsticks the lane so its kept rows go with the new words;
+  `update_task unstick restart`,
+  which opens a fresh conversation told why (`CrewmateRestart` `crashed`);
+  and `update_task unstick move`,
+  named only when the app has another model to move it to;
+  while a spent allowance holds the lane too,
+  that move carries it on at its own level (`CrewRenewals.unstickMove`),
+  and the wake names the model that way picks.
   The boot tells it from the held rows themselves (`CrewRenewals.tellCrashHolds`), so a launch that ends before the wake is queued tells it at the next one; a hold on a computer that runs work is told as its cut turn ends.
 - An answer keeps the count, so an answer whose turn the app stops under again holds the lane at once and tells the first mate again.
 - A quit, an update, a restart the home asked and a computer going out of reach keep the rules of "A turn a quit or crash cut" above.
@@ -364,7 +376,13 @@ The cut-off contract on crew lanes (W1 S8; `docs/quota.md`, "Typed cut-offs"): a
   A Claude client may start a turn of its own when background work it runs finishes (`startAutonomousTurn`); the host observes it rather than delivering it, so one refused request can still go out.
   It spends no inbox attempt and folds into the standing fact.
 - **One wake when it starts, one when it ends** (`AccountHolds.checkCutOffs`).
-  `provider-cut-off {provider, class, since, resetsAt?, waitMs?, tasks, moving?}` goes out once per cut-off (`once: cut-off:<account>:<since>`) while a cut-off stands on an account with open tasks, naming every one: `tasks` wait, and `moving` move by themselves to another account (`AccountServeability.movesByItself`), so the first mate is told to spawn no follow-up for them; it replaces the failed turn's own wake (the sign-in card still goes up for a lost sign-in), and the lane's still-down wake does not fire while it stands.
+  `provider-cut-off {provider, class, since, resetsAt?, waitMs?, tasks, moving?}` goes out once per cut-off (`once: cut-off:<account>:<since>`) while a cut-off stands on an account with open tasks,
+  naming every one:
+  `tasks` wait,
+  and `moving` move by themselves to another account (`AccountServeability.movesByItself`),
+  so the first mate is told to spawn no follow-up for them;
+  it replaces the failed turn's own wake (the sign-in card still goes up for a lost sign-in),
+  and the lane's still-down wake does not fire while it stands.
   `provider-back {provider, since, tasks}` goes out once when that cut-off is gone - the same one predicate; a failure after it speaks for itself (`once: provider-back:<account>:<since>`): the lanes' kept rows are due at once (`endOutage`) and delivered, and the sign-in card a held task's turn raised comes down, since nothing is left to sign in to (`crewSignInCardId`).
   The cut-offs already told are read back from their once-names (`InboxStore.wokenNames`), so a restart neither repeats the first nor loses the second.
   Both go out under no task ref, so a task closing never purges them.
@@ -373,14 +391,36 @@ The cut-off contract on crew lanes (W1 S8; `docs/quota.md`, "Typed cut-offs"): a
 - **When it runs.**
   On every tick, when a turn records a cut-off, when the vault records or clears one (`AccountVault.onCutOffChange`), and when a computer that runs work says anything new of its sign-ins (`DeviceSignIns`), so a held lane goes on the moment a fact changes rather than at the next tick.
 - **Nothing moves a crewmate to another model on its own.**
-  The first mate decides any re-routing with its own tools: a follow-up on another model for a refused or lost sign-in, and for a spent allowance `update_task unstick move`, which carries the started task on in place at its own level (`docs/task-record.md`, "Carrying on at the same level").
+  The first mate decides any re-routing with its own tools:
+  a follow-up on another model for a refused or lost sign-in,
+  and for a spent allowance `update_task unstick move`,
+  which carries the started task on in place at its own level (`docs/task-record.md`,
+  "Carrying on at the same level").
 - **A spent allowance's wake names each task's move.**
-  Before it goes out, `AccountHolds.movesRead` asks the move itself what it would do with each waiting task now (`CrewRenewals.spentMove` over `TaskMoves.planCarryOn`), so the model a wake names is the one the move then picks while nothing changes in between.
-  Each task in the wake's facts carries its `key`, its `level`, `moveTo` (the model, "on another account" when it keeps its own; absent when no model at its level can take it), `captainWaits` (the captain chose Wait on the card a spent allowance raised for that level, `SpentStarts.waitChosen`, kept until the reset or a restart of the app) and `captainModel` (the model the captain named for the task), and `waitMs` is how long the reset was away when the wake went out.
+  Before it goes out,
+  `AccountHolds.movesRead` asks the move itself what it would do with each waiting task now (`CrewRenewals.spentMove` over `TaskMoves.planCarryOn`),
+  so the model a wake names is the one the move then picks while nothing changes in between.
+  Each task in the wake's facts carries its `key`,
+  its `level`,
+  `moveTo` (the model,
+  "on another account" when it keeps its own;
+  absent when no model at its level can take it),
+  `captainWaits` (the captain chose Wait on the card a spent allowance raised for that level,
+  `SpentStarts.waitChosen`,
+  kept until the reset or a restart of the app) and `captainModel` (the model the captain named for the task),
+  and `waitMs` is how long the reset was away when the wake went out.
   Its words give the goal, that the work goes on, and what weighs on it: a long wait against a short one, and the captain's own choices first.
-  A standing direction to wait, or Wait on this allowance's card, is already the captain's answer, so the task waits and no card asks it again; the first mate asks when a direction says to ask, or when the wait is long and the captain named the task's model.
+  A standing direction to wait,
+  or Wait on this allowance's card,
+  is already the captain's answer,
+  so the task waits and no card asks it again;
+  the first mate asks when a direction says to ask,
+  or when the wait is long and the captain named the task's model.
   No length of wait is written in code: how long is too long depends on the work, so it is the first mate's judgment (`docs/principles.md`, "Build the agent's reach, never its verdicts").
-- **`unstick move` takes a lane a spent allowance holds**, on its whole account or on its one model there, held after a crash or by its provider's refusals too or not (`CrewRenewals.unstickMove`, the one rule the answer and every wake read).
+- **`unstick move` takes a lane a spent allowance holds**,
+  on its whole account or on its one model there,
+  held after a crash or by its provider's refusals too or not (`CrewRenewals.unstickMove`,
+  the one rule the answer and every wake read).
   The spent allowance is read first, since a move off the provider keeps no level; a lane its provider kept refusing, or a crash holds, with no spent allowance on it moves off that provider.
   A started task nothing holds is refused in words that name what passes, and `unstick restart` on a spent allowance is refused naming the move, since a new conversation would meet the same allowance.
   The one move the host makes by itself keeps the model: a task on a spent Claude account moves to another Claude account whose Use on allows its project (`ClaudeRunoutMoves`).

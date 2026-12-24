@@ -1297,7 +1297,6 @@ A started task's switch to another model that waits for its crewmate's turn is t
 Both are optional fields in JSON the tables already hold, so no migration adds them, and a task saved before them has no switch waiting and routes as it did.
 An older build's shape schema strips both on read, so it neither shows nor runs a waiting switch and routes the task by its other fields; its next write of that table drops them.
 A waiting carry-on move adds the optional `carryOn` mark to `model_switch` (`docs/task-record.md`, "Carrying on at the same level"); a build before it strips only the mark, so it runs that switch as a move off the task's provider, which may serve a lower level.
-Its optional `ranOut`, the spent allowance the move goes off, only words the move's lines; a build before it strips it and writes the lines without the allowance.
 The format revision therefore stays at 1.
 
 ## A change of effort that waits
