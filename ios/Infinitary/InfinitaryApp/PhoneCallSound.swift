@@ -134,6 +134,16 @@ private final class CallEngine: PhoneCallSoundEngine {
     /// starts it again.
     func cut() { player.stop(); if engine.isRunning { player.play() } }
 
+    /// A tenth of a second of silence. `.dataPlayedBack` calls back once the output has played it, its latency counted.
+    func sound(playedOut: @escaping @Sendable () -> Void) {
+        let frames = AVAudioFrameCount(PhoneContract.callAudioOutRate / 10)
+        guard let silence = AVAudioPCMBuffer(pcmFormat: Self.voice, frameCapacity: frames),
+              let samples = silence.floatChannelData?[0] else { return }
+        silence.frameLength = frames
+        samples.update(repeating: 0, count: Int(frames))
+        player.scheduleBuffer(silence, completionCallbackType: .dataPlayedBack) { _ in playedOut() }
+    }
+
     var output: PhoneCallOutput {
         guard let port = AVAudioSession.sharedInstance().currentRoute.outputs.first?.portType else { return .other }
         return switch port {

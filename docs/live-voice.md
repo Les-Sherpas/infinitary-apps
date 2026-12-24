@@ -143,7 +143,7 @@ Its pushes, `inf:call:live`, go to that window or phone alone: state (`connectin
 It ends when the person hangs up (`endCall`), the window goes, the connection to the first mate's computer closes, the provider closes it, or it fails; while a call is on the dictation key is the call's ("Mute") and the ambient music hushes.
 A window ends its own call when its connection to the first mate closes, on another computer or its own, since the first mate's word of that end has no connection left to come by: it hears the call end, says The call dropped and no longer has the microphone (`CallsOverLink`, `src/main/callsHere.ts`); every live voice model ends the same way, since the window's side reads only the call's own pushes.
 A window that hangs up while the call still opens gives the microphone back as soon as the system hands it over, and ends the call as soon as it learns its name.
-`src/renderer/src/call/callController.bounded.test.ts` checks that over every order of starting, hanging up, muting and the answers a start waits for, up to eight events.
+`src/renderer/src/call/callController.bounded.test.ts` checks over every order of starting, hanging up, muting, the answers a start waits for and the speakers playing or staying silent, up to eight events, that the microphone goes with the call, that it sends only while the call is on and not muted, and that the call shows as on only while its speakers play.
 
 A window reaches the first mate over a connection that outlives it, through the local door on the first mate's own computer and over the paired link from another (`docs/view.md`), so the first mate hears that connection, never the window, as the call's listener.
 So the window's own program ends the call at the first mate (`inf:call:end`) when the window that started it closes, loads another page, as a reload does, or its page dies, whether or not the app loads that page again (`CallsOverLink.start`, `src/main/callsHere.ts`).
@@ -342,7 +342,11 @@ With no call on, or no open request for a message the turn read, nothing is said
 ### Audio
 
 The window captures with Chromium's echo cancellation, noise suppression and gain control on, at 16 kHz mono, in pieces of about 100 ms (`CallCapture`, `src/renderer/src/call/callAudio.ts`), and plays the voice at 24 kHz in the same window, so the echo canceller hears what it plays.
-From the moment the call is live until it ends, the window also plays a 30 Hz sine 60 dB below full scale at its peak straight to the speakers, past the voice's level meter (`CallPlayback`; `WAKE_HUM_HZ` and `WAKE_HUM_GAIN` in `src/shared/liveVoice.ts`).
+The window says a call is live only once its speakers play, so the person hears the voice's first reply.
+Chromium says a new audio context is running before any sound reaches the device, which took up to 3 seconds on a Mac mini, so `CallPlayback.open` waits until the context's output timestamp moves, which it does only once sound reached the device.
+The microphone opens first, since opening it can move a headset to its call profile and reopen its sound, and it sends nothing until the call is live.
+Speakers that have not played within 10 seconds (`SPEAKERS_WAIT_MS`) end the call as one that could not start.
+From the moment the speakers open until the call ends, the window also plays a 30 Hz sine 60 dB below full scale at its peak straight to the speakers, past the voice's level meter (`CallPlayback`; `WAKE_HUM_HZ` and `WAKE_HUM_GAIN` in `src/shared/liveVoice.ts`), and that hum is the sound the wait hears reach the device.
 Many USB speakers, sound adapters and headsets switch their amplifier off in quiet stretches and take a quarter to half a second to switch it on again, which cut the first word of each reply; the hum keeps them on, and sits under what small speakers reproduce.
 Keep the hum under about 50 dB below full scale: louder, the echo canceller treats it as the voice talking during the call's first seconds and drops the person's first words, which a 40 dB hum did to a sentence spoken right after the call went live.
 Audio is only ever in memory: nothing writes it to disk (D-13).
@@ -413,18 +417,21 @@ A press of Call goes in this order, so a person is asked for the microphone only
 1. The phone asks the home whether a live voice model is picked and its sign-in or key holds (`inf:settings:live-voice`).
    Its hello lists `live-voice-sources`, so a pick from any provider counts.
 2. The phone asks for the microphone, the first time only.
-3. The home opens the call, and then the phone opens its sound.
+3. The home opens the call, and then the phone opens its sound; the call is live once the phone's output plays ("Sound").
 
 A hang-up at any step ends the call there, and a call started right after waits until the one before has its answer and its sound has closed.
 
 **Sound.**
 Both apps use the phone's own voice processing, which keeps the voice on the loudspeaker out of the microphone: voice processing on the audio engine on iOS, and the voice-call source with the echo canceller on Android.
 A phone that will not open it opens no call.
+Each app says the call is live only once the phone's output plays, so the person hears the voice's first reply.
+On iOS the keeper plays a tenth of a second of silence through the running engine and waits for the player to say the output played it (`.dataPlayedBack`), again after each restart that comes first; on Android the app writes the same silence and waits until the track's timestamp names a frame the output played, or, on a route that gives no timestamp, until the output took it all.
+Sound that has not played within 5 seconds opens no call.
 The audio engine on iOS stops whenever its route's channels or rate change, turning voice processing on and headphones coming or going included, and iOS says so only afterwards (`AVAudioEngineConfigurationChange`).
 So `PhoneCallSoundKeeper` (`PhoneCallSoundKeeper.swift`) watches for that notice before it makes the engine and starts the same engine again at the new route's rate; it turns voice processing on once, since a new engine's would set off another notice.
 A call with the first mate is held at arm's length, so its voice plays on the loudspeaker unless a headset, USB or Bluetooth device takes it.
 On iOS the session's `.defaultToSpeaker` alone may leave a voice-processing call on the earpiece, so after the engine first runs, after each restart and after each route change (`AVAudioSession.routeChangeNotification`) the keeper moves sound that is on the earpiece to the loudspeaker (`overrideOutputAudioPort(.speaker)`) and leaves wired, USB and Bluetooth outputs where they are.
-`PhoneCallSoundKeeperTests` checks that an engine stopped while the sound opens listens again, that later changes make no new engine, and that the earpiece alone is moved to the loudspeaker.
+`PhoneCallSoundKeeperTests` checks that an engine stopped while the sound opens listens again, that later changes make no new engine, that the earpiece alone is moved to the loudspeaker, that the sound opens only once its silence played out through the engine as it runs, and that sound that never plays out, or a hang-up while it waits, opens nothing.
 On Android the recorder and player keep running when the route changes and the app only picks the device, the headset while one is connected and otherwise the loudspeaker (`route`, `PhoneCallSound.kt`), so its sound needs no such step.
 Each phone tells the home where the voice plays, by kind alone, once its sound opens and on each change (`inf:call:output`), only to a home that lists `call-output`; the home keeps it only in the call trace ("The call trace").
 Speech leaves in pieces of 100 ms; past two seconds of pieces the home has not answered, new speech is dropped rather than heard late.
@@ -470,7 +477,7 @@ On an alpha build, for the first 20 seconds of each call, and of each session a 
 Each line has `ms` since the call or the reopened session started:
 
 - `call`, `voice` (provider and model), `card` (the voice note's length, what was sent and whether `CARD_NOTE_CHARS` cut it) and `live`, when the window was told the call is live and starts opening its microphone;
-- `piece` for each 0.1 s of the person's audio, with its place in the call's audio (`audioMs`) and loudness in dB against full scale (null for digital silence); the first piece starts as the microphone opens and the wake hum starts;
+- `piece` for each 0.1 s of the person's audio, with its place in the call's audio (`audioMs`) and loudness in dB against full scale (null for digital silence); the first piece starts as the call comes on in the window or phone, once its speakers play;
 - `score`, the speech detector's highest chance of speech in the next piece it read, when a quiet call runs;
 - `provider` for each provider event by type, with the audio times it names (`audioStartMs`, `audioEndMs`); audio, transcript and argument deltas are left out.
   An `error` event, which the realtime and GPT-Live protocols send for a refused message or a limit the session hit, is kept whenever it comes, with its `error`: the provider's `type`, `code` and `message`, such as `invalid_request_error`, `session_expired` and the words saying which limit.

@@ -154,8 +154,9 @@ interface PhoneCallAudio {
     /** Asks once for the microphone; false while the phone keeps it shut. */
     suspend fun allowed(): Boolean
     /**
-     * `hear` gets 16 kHz mono samples in order on the session's thread; `lost` runs when the phone takes the sound away,
-     * as a phone call does; `played` gets where the voice plays once the sound opens and again on each change.
+     * Opens the sound and returns once the phone's output plays, so the call comes on only when its first reply can be
+     * heard. `hear` gets 16 kHz mono samples in order on the session's thread; `lost` runs when the phone takes the sound
+     * away, as a phone call does; `played` gets where the voice plays once the sound opens and again on each change.
      */
     suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit, played: (PhoneCallOutput) -> Unit)
     fun play(pcm: ByteArray)

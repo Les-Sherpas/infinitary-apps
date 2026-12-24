@@ -148,8 +148,9 @@ struct PhoneCallsShown: Decodable, Sendable { let shown: Bool }
 @MainActor public protocol PhoneCallAudio: AnyObject {
     /// Asks once for the microphone; false while the phone keeps it shut.
     func allowed() async -> Bool
-    /// `hear` gets 16 kHz mono samples in order; `lost` runs when the phone takes the sound away, as a phone call does;
-    /// `played` gets where the voice plays once the sound is open and again on each change.
+    /// Opens the sound and returns once the phone's output plays, so the call comes on only when its first reply can be
+    /// heard. `hear` gets 16 kHz mono samples in order; `lost` runs when the phone takes the sound away, as a phone call
+    /// does; `played` gets where the voice plays once the sound is open and again on each change.
     func start(hear: @escaping @MainActor ([Float]) -> Void, lost: @escaping @MainActor () -> Void,
                played: @escaping @MainActor (PhoneCallOutput) -> Void) async throws
     func play(_ pcm: Data)

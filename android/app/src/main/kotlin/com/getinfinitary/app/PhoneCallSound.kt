@@ -9,6 +9,7 @@ import android.media.AudioFocusRequest
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
+import android.media.AudioTimestamp
 import android.media.AudioTrack
 import android.media.MediaRecorder
 import android.media.audiofx.AcousticEchoCanceler
@@ -136,7 +137,34 @@ private class OpenSound(
         record.startRecording()
         if (record.recordingState != AudioRecord.RECORDSTATE_RECORDING) throw PhoneError.Unavailable
         track.play()
+        playOut(track)
         workers = listOf(thread(name = "call microphone") { listen(record) }, thread(name = "call voice") { speak(track) })
+    }
+
+    /**
+     * Plays a tenth of a second of silence and returns once the phone's output plays it, so the call comes on only when
+     * its first reply can be heard: the track's timestamp names a frame the output has played, or, on a route that gives
+     * no timestamp, the output has taken the whole silence. A phone that plays nothing within `SOUND_LIMIT_MS` opens no
+     * call.
+     */
+    private fun playOut(track: AudioTrack) {
+        val frames = PhoneContract.callAudioOutRate / 10
+        val silence = ByteArray(frames * 2)
+        var written = 0
+        val stamp = AudioTimestamp()
+        val until = SystemClock.elapsedRealtime() + SOUND_LIMIT_MS
+        while (SystemClock.elapsedRealtime() < until) {
+            // A blocking write would wait for an output that never plays, past the limit.
+            if (written < silence.size) {
+                val count = track.write(silence, written, silence.size - written, AudioTrack.WRITE_NON_BLOCKING)
+                if (count < 0) throw PhoneError.Unavailable
+                written += count
+            }
+            if (track.getTimestamp(stamp) && stamp.framePosition > 0) return
+            if (track.playbackHeadPosition >= frames) return
+            Thread.sleep(LOOK_MS)
+        }
+        throw PhoneError.Unavailable
     }
 
     fun play(pcm: ByteArray) { queue.add(pcm) }
@@ -224,6 +252,8 @@ private class OpenSound(
 
     private companion object {
         const val STEP_MS = 20L
+        const val SOUND_LIMIT_MS = 5_000L
+        const val LOOK_MS = 10L
         /** The kind of output a device is, never its name. */
         fun outputOf(type: Int) = when (type) {
             AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> PhoneCallOutput.Loudspeaker
