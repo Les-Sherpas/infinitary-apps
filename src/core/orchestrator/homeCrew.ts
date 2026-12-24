@@ -210,7 +210,7 @@ export function startHomeCrew({
   auth: Pick<PiAuthService, "accountless">;
   /** Every computer's account selector (`HomeRouting.selectors`). */
   selectors: HomeRouting["selectors"];
-  recordReader: Pick<RecordReader, "tasks" | "windowUsage">;
+  recordReader: Pick<RecordReader, "tasks" | "windowUsage" | "cards">;
   noteCutOff: HomeQuota["noteCutOff"];
   costLimitStore: CostLimitStore;
   recordUsage: HomeUsage["recordUsage"];
@@ -440,6 +440,7 @@ export function startHomeCrew({
         }),
     },
     taskSelection: host.recordProcess ? (input) => recordReader.tasks(input) : undefined,
+    cardSlices: host.recordProcess ? (slice) => recordReader.cards(slice) : undefined,
     windowUsage: host.recordProcess
       ? (input) => recordReader.windowUsage(input)
       : async (input) => usageStore.windowUsage(input),

@@ -27,7 +27,6 @@ import { englishOf } from "@shared/i18n/said";
 import { heldMerges } from "@shared/mergeHeld";
 import { pastCardEndingSaid } from "@shared/pastCard";
 import { type KeptPutOff, keptPutOffSchema } from "@shared/putOff";
-import { foldForSearch } from "@shared/searchText";
 import type { TaskCardRow } from "@shared/tasks";
 import { type MarkedThrough, markedThroughOf } from "@shared/through";
 import { throughNow } from "../askedFromTheCommand";
@@ -50,12 +49,12 @@ import {
   revisionOf,
   riskOf,
 } from "./cardRowReaders";
+import { type CardSearchSlice, type CardSearchSliceAnswer, selectCardSlice } from "./cardSearch";
 import { CardThreadStore, type ThreadSummary } from "./cardThreadStore";
 import type { AppDatabase } from "./db";
 import { presentationRead } from "./presentationReads";
 import { QuietUpdates } from "./quietUpdates";
 import { prepared } from "./statements";
-import { registerTaskSearch } from "./taskSelection";
 
 export { type CaptainCardInput, updateSightingId } from "./cardEvidenceStore";
 export type { CardRevision } from "./cardRowReaders";
@@ -225,19 +224,6 @@ function fromRow(row: Row): Card | undefined {
   });
   return parsed.success ? parsed.data : undefined;
 }
-
-/** One card the first mate's card search found (`CardStore.searchByWords`). */
-export type CardSearchRow = {
-  id: string;
-  author: Card["author"];
-  title: string;
-  createdAt: number;
-  taskId?: string;
-  taskKey?: string;
-  taskTitle?: string;
-  /** When it closed; absent while it is open. */
-  closedAt?: number;
-};
 
 function refOf(row: Row): DuplicateCardRef {
   return { id: row.id, title: row.title, resolved: row.resolved_at !== null };
@@ -769,61 +755,9 @@ export class CardStore {
     return row ? fromRow(row) : undefined;
   }
 
-  /**
-   * Cards open or closed whose title or task's title holds every word,
-   * newest first, as the first mate's card search reads them. Words compare folded and by substring,
-   * as task search does (`foldForSearch`). `before` is the last row of the
-   * page before, so a card that arrives between pages shifts nothing.
-   */
-  searchByWords(
-    words: readonly string[],
-    limit: number,
-    before?: { at: number; id: string },
-  ): CardSearchRow[] {
-    const folded = words.map((word) => foldForSearch(word)).filter((word) => word.length > 0);
-    if (folded.length === 0) return [];
-    registerTaskSearch(this.db);
-    const rows = prepared(
-      this.db,
-      // One statement for any count of words, so it is planned once: a card
-      // stays when no word misses both its title and its task's title.
-      // i18n-exempt: SQL, never shown
-      `SELECT c.id, c.task_id, c.author, c.title, c.created_at, c.resolved_at, t.key AS task_key, t.title AS task_title
-       FROM cards AS c LEFT JOIN tasks AS t ON t.id = c.task_id
-       WHERE NOT EXISTS (
-         SELECT 1 FROM json_each(?) AS w
-         WHERE instr(task_search_fold(c.title), w.value) = 0
-           AND instr(task_search_fold(COALESCE(t.title, '')), w.value) = 0
-       )
-       AND (? IS NULL OR c.created_at < ? OR (c.created_at = ? AND c.id < ?))
-       ORDER BY c.created_at DESC, c.id DESC LIMIT ?`,
-    ).all(
-      JSON.stringify(folded),
-      before?.at ?? null,
-      before?.at ?? null,
-      before?.at ?? null,
-      before?.id ?? null,
-      limit,
-    ) as {
-      id: string;
-      task_id: string | null;
-      author: Card["author"];
-      title: string;
-      created_at: number;
-      resolved_at: number | null;
-      task_key: string | null;
-      task_title: string | null;
-    }[];
-    return rows.map((row) => ({
-      id: row.id,
-      author: row.author,
-      title: row.title,
-      createdAt: row.created_at,
-      ...(row.task_id ? { taskId: row.task_id } : {}),
-      ...(row.task_key ? { taskKey: row.task_key } : {}),
-      ...(row.task_title ? { taskTitle: row.task_title } : {}),
-      ...(row.resolved_at !== null ? { closedAt: row.resolved_at } : {}),
-    }));
+  /** One slice of the first mate's card search (`searchCards`), read in this process. */
+  searchSlice(slice: CardSearchSlice): CardSearchSliceAnswer {
+    return selectCardSlice(this.db, slice);
   }
 
   /**

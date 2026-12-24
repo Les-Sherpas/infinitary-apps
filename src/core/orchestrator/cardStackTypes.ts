@@ -10,6 +10,7 @@ import type { CrewResponse } from "@shared/crewResponses";
 import type { FmEvent } from "@shared/events";
 import type { KeptCardDraft } from "@shared/putOff";
 import type { StepRunner } from "../freeze/passSteps";
+import type { CardSliceRead } from "../storage/cardSearch";
 import type { CardStore } from "../storage/cardStore";
 import type { TaskService } from "../tasks/taskService";
 import type { AskEnding } from "./askEnding";
@@ -47,6 +48,8 @@ export type CardServiceHost = {
   step?: StepRunner;
   tasks: TaskService;
   cardStore: CardStore;
+  /** Reads the card search off this thread; absent, `cardStore` reads it here. */
+  cardSlices?: CardSliceRead | undefined;
   /** A card placed, revised or gone on a task: the ladder's captain gate follows. */
   syncCaptainGate(taskId: string, now: number): void;
   /** An answer task closes on its card's resolution (Task B); whether it did. */

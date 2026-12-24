@@ -8,6 +8,8 @@ import { outsideCensus } from "../../../tests/helpers/statementCheck";
 import { watchStatements } from "../../../tests/helpers/statementRuns";
 import { PlacedWorkScores } from "../routing/placedWork";
 import { forkChildProcess } from "../sql/forkChildProcess";
+import { type CardSearchRow, searchCards } from "../storage/cardSearch";
+import { CardStore } from "../storage/cardStore";
 import { CostLimitStore } from "../storage/costLimitStore";
 import { openDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
@@ -214,6 +216,82 @@ describe("finding A: the actual background record reader", () => {
     const short = await busiestTurn(10, 5);
     const long = await busiestTurn(400, 100);
     expect(long).toEqual({ busiest: short.busiest, rows: 100, total: 400, tokens: 400_000 });
+  });
+
+  // Folding every card's title waits seconds for the disk on a long record,
+  // so none of the search may run on the core's thread.
+  it("answers the first mate's card search slice by slice in the record process, as the core's own thread reads it", async () => {
+    const dir = scratchDir("infinitary-record-cards-");
+    const db = openDatabase(dir);
+    const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+    let progress: ReturnType<typeof setImmediate> | undefined;
+    try {
+      const tasks = new TaskService({ db, now: () => AT });
+      const store = new CardStore(db);
+      seedTask(tasks, { id: "reach", title: "Send the weekly reach export", status: "running" });
+      // More cards than one slice reads, made out of rowid order and tied in twos.
+      const CARDS = 4_500;
+      outsideCensus(() =>
+        db.transaction(() => {
+          for (let index = 0; index < CARDS; index++)
+            store.upsert({
+              id: `card-${index}`,
+              ...(index % 90 === 0 ? { taskId: "reach" } : {}),
+              author: "crewmate",
+              priority: 30,
+              title: index % 70 === 0 ? `Allow reach audit ${index}?` : `Review report ${index}`,
+              meta: "crewmate 1",
+              body: "<p>One question.</p>",
+              actions: [{ id: "yes", label: "Yes", default: true }],
+              status: "ready",
+              createdAt: AT + ((Math.floor(index / 2) * 7) % 1_000),
+            });
+        })(),
+      );
+      let parentTurns = 0;
+      const tick = () => {
+        parentTurns++;
+        progress = setImmediate(tick);
+      };
+      progress = setImmediate(tick);
+      const slices = vi.spyOn(reader, "cards");
+      const onParent = vi.spyOn(CardStore.prototype, "searchSlice");
+      const pages: CardSearchRow[][] = [];
+      let before: { at: number; id: string } | undefined;
+      do {
+        const page: CardSearchRow[] = await searchCards((slice) => reader.cards(slice), {
+          words: ["REACH"],
+          limit: 21,
+          ...(before ? { before } : {}),
+        });
+        pages.push(page);
+        const last = page.at(-1);
+        before = page.length === 21 && last ? { at: last.createdAt, id: last.id } : undefined;
+      } while (before);
+      expect(onParent).not.toHaveBeenCalled();
+      expect(parentTurns).toBeGreaterThan(0);
+      expect(slices).toHaveBeenCalledTimes(3 * pages.length);
+      const listed = pages.flat();
+      const matching = Array.from({ length: CARDS }, (_, index) => index).filter(
+        (index) => index % 90 === 0 || index % 70 === 0,
+      );
+      expect(listed.map((row) => row.id).sort()).toEqual(
+        matching.map((index) => `card-${index}`).sort(),
+      );
+      // Every page together is the one list a single read here gives, in its order.
+      const { rows } = store.searchSlice({
+        words: ["REACH"],
+        limit: CARDS,
+        after: 0,
+        span: CARDS,
+      });
+      expect(listed).toEqual(rows);
+    } finally {
+      vi.restoreAllMocks();
+      if (progress) clearImmediate(progress);
+      await reader.dispose();
+      db.close();
+    }
   });
 
   // INF-6716: while Settings → Usage is open its reads run again after

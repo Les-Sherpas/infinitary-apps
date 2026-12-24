@@ -43,12 +43,8 @@ import { decidedCardWidth } from "../pi/cardWidth";
 import type { WritingModel } from "../session/session";
 import type { EmittedCardInput } from "../session/tools";
 import { chosenSpelling } from "../storage/cardRowEnding";
-import type {
-  CardResolution,
-  CardSearchRow,
-  CardStore,
-  DuplicateResult,
-} from "../storage/cardStore";
+import { type CardSearchInput, type CardSearchRow, searchCards } from "../storage/cardSearch";
+import type { CardResolution, DuplicateResult } from "../storage/cardStore";
 import type { SeenMergeAct } from "../storage/taskRecords";
 import { cardAskedOf } from "../tasks/taskOrigin";
 import { CardEmits, cardEmitter, FIRSTMATE_CARD_PREFIX, type OwnCardWrite } from "./cardEmit";
@@ -382,9 +378,18 @@ export class CardService {
     return this.host.cardStore.get(id);
   }
 
-  /** Cards open or closed found by words in their title or task's title (`CardStore.searchByWords`). */
-  search(...args: Parameters<CardStore["searchByWords"]>): CardSearchRow[] {
-    return this.host.cardStore.searchByWords(...args);
+  /** Cards open or closed found by words in their title or task's title, newest first (`searchCards`). */
+  search(
+    words: readonly string[],
+    limit: number,
+    before?: CardSearchInput["before"],
+  ): Promise<CardSearchRow[]> {
+    const { cardSlices, cardStore } = this.host;
+    return searchCards(cardSlices ?? ((slice) => cardStore.searchSlice(slice)), {
+      words,
+      limit,
+      ...(before ? { before } : {}),
+    });
   }
 
   /** The action that resolved a card, while it stays resolved (`CardStore.chosenAction`). */

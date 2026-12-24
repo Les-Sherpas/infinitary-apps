@@ -9,6 +9,7 @@ import type {
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { HostChildProcess, HostChildSpawner } from "../host";
 import type { PlacedWorkAnswer, PlacedWorkRead } from "../routing/placedWork";
+import type { CardSearchSlice, CardSearchSliceAnswer } from "../storage/cardSearch";
 import type { RecentFamilies } from "../storage/costLimitStore";
 import type { WarmableTable } from "../storage/queryIndexes";
 import type { SavedWorkPage } from "../storage/savedWork";
@@ -78,6 +79,11 @@ export class RecordReader {
   /** The window's search of earlier work (`TaskProtocol.search`). */
   closed(input: ClosedTaskSearchInput): Promise<ClosedTaskSearch> {
     return this.read({ kind: "closed", input }) as Promise<ClosedTaskSearch>;
+  }
+
+  /** One slice of the first mate's card search (`searchCards`). */
+  cards(input: CardSearchSlice): Promise<CardSearchSliceAnswer> {
+    return this.read({ kind: "cards", input }) as Promise<CardSearchSliceAnswer>;
   }
 
   /**
