@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import {
   chmodSync,
   closeSync,
@@ -18,6 +19,7 @@ import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { PlacedTasks } from "../helper/placedTasks";
+import { hostEnv } from "../hostEnv";
 import { appPathsFor } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
 import { git } from "../workspace/git";
@@ -186,6 +188,27 @@ describe("when a task's files may be freed", () => {
     expect(readdirSync(temp)).toHaveLength(1);
   });
 
+  it("goes on to the next task when one cannot be freed", async () => {
+    const root = realpathSync(scratchDir("infinitary-resting-next-"));
+    const temp = (id: string) => join(root, "crewmates", id, "temp");
+    const built = ["first", "second"].map((id) => cache(join(temp(id), "swift-build")));
+    const { files } = await setup({
+      tasks: () =>
+        ["first", "second"].map((id, index) => ({
+          id,
+          work: null,
+          temp: temp(id),
+          lastWorked: index,
+        })),
+      holders: async ([dir]) => {
+        if (dir === temp("first")) throw new Error("the list of programs could not be read");
+        return { status: "checked", holders: [] };
+      },
+    });
+    await files.sweep();
+    expect(built.map((dir) => existsSync(dir))).toEqual([true, false]);
+  });
+
   it("looks again only once the task has worked since", async () => {
     const { temp, files, record } = await setup({});
     await files.sweep();
@@ -245,6 +268,19 @@ describe("which tasks a computer lists for the pass", () => {
 
 // Clones and the clean checkout they come from exist on a Mac's APFS only.
 describe.runIf(process.platform === "darwin")("a resting task's files on a Mac", () => {
+  it("clears the folders Xcode's build system marks and keeps the test results beside them", async () => {
+    const { temp, files } = await setup({});
+    const results = write(join(temp, "derived", "Logs", "Test", "run.xcresult", "Info.plist"));
+    const products = dirname(write(join(temp, "derived", "Build", "Products", "App.o")));
+    execFileSync(
+      "/usr/bin/xattr",
+      ["-w", "com.apple.xcode.CreatedByBuildSystem", "true", products],
+      { env: hostEnv() },
+    );
+    await files.sweep();
+    expect([products, results].map((path) => existsSync(path))).toEqual([false, true]);
+  });
+
   it("shares unchanged files with the clean checkout again and leaves edits as they are", async () => {
     const root = realpathSync(scratchDir("infinitary-resting-mac-"));
     const repo = join(root, "project");

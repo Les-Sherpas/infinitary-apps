@@ -92,7 +92,7 @@ const XATTR_NOFOLLOW = 0x0001;
 export function hasAttribute(path: string, name: string): boolean {
   const getxattr = call(
     // i18n-exempt: a C declaration koffi binds, never shown to a person
-    "ssize_t getxattr(const char *path, const char *name, void *value, size_t size, uint32_t position, int options)",
+    "int64_t getxattr(const char *path, const char *name, void *value, size_t size, uint32_t position, int options)",
   );
   return getxattr(path, name, null, 0, 0, XATTR_NOFOLLOW) >= 0;
 }

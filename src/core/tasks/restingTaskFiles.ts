@@ -78,7 +78,12 @@ export class RestingTaskFiles {
       .slice(0, TASKS_PER_PASS);
     const clean = new Map<string, Promise<CleanFiles>>();
     for (const task of due) {
-      if (await this.free(task, clean)) this.freed.set(task.id, task.since);
+      // The longest at rest goes first, so a task that fails must not keep the others waiting.
+      const freed = await this.free(task, clean).catch((caught: unknown) => {
+        console.warn(`[resting-files] ${task.id} could not be freed:`, caught);
+        return false;
+      });
+      if (freed) this.freed.set(task.id, task.since);
     }
   }
 
