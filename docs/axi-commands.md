@@ -29,7 +29,7 @@ The packaged app ships the folder outside its archive (`electron-builder.yml`), 
 The packaged app's run-as-node fuse is off, so a shell has no Node to run: the launcher uses only shell builtins and the system's curl (`/usr/bin/curl`, read with `-q` so no `~/.curlrc` adds options, and with no proxy).
 A bare `-v` answers at once from `INFINITARY_AXI_VERSION`, without the app.
 Anything else goes to the app as one request, each argument its own form field in order, with the command's name, the path it ran from, the shell's working folder (in Windows form, `C:/...`, under Git Bash), the shell's limit, when the shell started and the shell's id; the app's answer is the command's exit code on its first line and what it prints after it.
-A shell with no channel, or a channel that does not answer, prints an error with code `NO_CHANNEL` and exits 1.
+A shell with no channel, or a channel that does not answer, prints an error with code `NO_CHANNEL` and exits 1; a load wrapper's claim, which may ask again, has codes of its own ("The load command").
 
 ## The channel
 
@@ -97,7 +97,8 @@ Its bare invocation goes to the native Bash wrapper too, which prints the task's
 Its `run --processors <number> --memory-mib <number> -- <program> [arguments]` path dispatches to the native Bash wrapper before the generic request path, so the program retains the caller's streams and environment.
 The wrapper's `claim` requests carry only its process identity, demand and optional outer hold.
 A claim timeout does not end the wrapper's group or discard its queue position.
-The common launcher also distinguishes a claim's transport timeout from a channel refusal; only that idempotent operation may repeat before launch after its answer was lost.
+The common launcher also distinguishes a claim's transport timeout (`CLAIM_UNAVAILABLE`) and its lost connection (`CLAIM_UNREACHED`: curl's exits 7, 18, 52, 55 and 56) from a channel refusal; only that idempotent operation may repeat before launch after its answer was lost.
+The wrapper bounds how many lost connections in a row it waits through ([Declared heavy runs](heavy-runs.md), "Asking and running").
 The host may still finish a timed-out claim, so recovery always asks with the same identity and requires a fresh admission reply before executing the program.
 A separate `receipt` operation records the exact living payload identity after launch; only that receipt can repeat after launch through `RECEIPT_UNAVAILABLE`.
 The native supervisor keeps the payload in the same group, preserves its streams and signal behavior, and cancels receipt pursuit when it finishes.
