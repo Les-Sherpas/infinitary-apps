@@ -6354,13 +6354,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>готово: %1$ld</string>
+      <string>%1$ld готово</string>
       <key>few</key>
-      <string>готово: %1$ld</string>
+      <string>%1$ld готово</string>
       <key>many</key>
-      <string>готово: %1$ld</string>
+      <string>%1$ld готово</string>
       <key>other</key>
-      <string>готово: %1$ld</string>
+      <string>%1$ld готово</string>
     </dict>
   </dict>
   <key>uiTaskFactsFoldedMore</key>

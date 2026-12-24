@@ -5720,11 +5720,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld terminée</string>
+      <string>%1$ld faite</string>
       <key>many</key>
-      <string>%1$ld terminées</string>
+      <string>%1$ld faites</string>
       <key>other</key>
-      <string>%1$ld terminées</string>
+      <string>%1$ld faites</string>
     </dict>
   </dict>
   <key>uiTaskFactsFoldedMore</key>

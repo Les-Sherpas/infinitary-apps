@@ -4452,7 +4452,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%1$ld đã xong</string>
+      <string>%1$ld xong</string>
     </dict>
   </dict>
   <key>uiTaskFactsFoldedMore</key>
@@ -4466,7 +4466,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>còn %1$ld mục</string>
+      <string>còn %1$ld</string>
     </dict>
   </dict>
   <key>uiTaskFactsPlanSkipped</key>
