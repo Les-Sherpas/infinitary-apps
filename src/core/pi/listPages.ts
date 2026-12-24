@@ -22,12 +22,15 @@ import { packWindowPage, renderWindowTasks, windowRowThatFits } from "./windowPa
 export const TASK_QUERY_PAGE_CHARACTERS = ANSWER_WHOLE_MAX_CHARACTERS;
 
 /** A list that stops short ends by naming the read that continues its one cut. */
+// i18n-exempt: served to the crew in English
 export const morePagesLine = (next: string) => `More: read with next "${next}" for the next page.`;
 export const MORE_PAGES = /\nMore: read with next "[^"]*" for the next page\.$/;
 export const LIST_NOTE =
+  // i18n-exempt: served to the crew in English
   "This list does not fit one read. Narrow it with status, text, parent or a smaller limit.";
 
 export function resultHeading(count: number, total: number): string {
+  // i18n-exempt: served to the crew in English
   return `${count} of ${total} matching task${total === 1 ? "" : "s"}:\n`;
 }
 
@@ -39,6 +42,7 @@ export function fitsPage(text: string): boolean {
 }
 
 export function tasksListText(result: { rows: readonly TaskQueryRow[]; total: number }): string {
+  // i18n-exempt: served to the crew in English
   if (result.rows.length === 0) return "No tasks match.";
   const rows: TaskListRow[] = result.rows.map(taskListRow);
   return resultHeading(rows.length, result.total) + JSON.stringify(rows, null, 2);
