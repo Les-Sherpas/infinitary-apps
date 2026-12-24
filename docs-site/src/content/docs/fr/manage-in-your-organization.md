@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "bcfe0124791f5e50"
+    "4da4e3b42c41b2de"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -523,8 +523,11 @@ Quand un profil ou une clé du Registre déjà lu une fois ne répond pas en 10 
 - Avec l’accès à distance désactivé, Réglages → **Appareils** indique que votre organisation l’a désactivé, et ne propose aucun moyen de jumeler.
   Les appareils jumelés restent listés, et se reconnectent une fois la stratégie levée, sans nouveau jumelage.
   L’iPhone ou l’iPad de la personne affiche l’ordinateur géré comme hors de portée.
+  Le premier lancement ne propose que **Cet ordinateur** comme endroit où vit le second, avec la ligne de votre organisation en dessous (voir [Premier lancement](/fr/first-launch/#on-a-computer-your-organization-manages)).
 - Quand seuls certains types de connexion à distance sont autorisés, Réglages → **Appareils** nomme les types que votre organisation autorise et ne propose d’ajouter que ceux-là.
   L’interrupteur **Peut contrôler votre second** ou **Peut prendre du travail** d’un ordinateur jumelé apparaît désactivé quand son type est laissé de côté, avec votre organisation pour raison.
+  Le premier lancement ne propose que les choix que ces types laissent ouverts : **Cet ordinateur** toujours, **Un autre ordinateur** et **Un qui tourne déjà** seulement si `computer-windows` est autorisé.
+  Sa ligne sur le déplacement du second plus tard ne s’affiche que si `work-computers` est autorisé.
 - Avec les Diagnostics désactivés, leur ligne dans Réglages → **Général** affiche **Désactivé**, avec l’endroit qui le fixe, à la place de l’interrupteur.
 - Avec les rapports d’utilisation désactivés, leur ligne dans Réglages → **Intelligence** affiche **Désactivé** de la même façon, et ne propose que **Retirer** pour une connexion déjà enregistrée.
 - Avec un accord obligatoire, sa ligne nomme la règle, et chaque accord en cours est listé avec **Retirer tous les accords** à côté.

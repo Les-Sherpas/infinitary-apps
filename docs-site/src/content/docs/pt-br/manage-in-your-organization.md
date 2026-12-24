@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "bcfe0124791f5e50"
+    "4da4e3b42c41b2de"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -523,8 +523,11 @@ Quando um perfil ou uma chave do registro já lido uma vez não responde em 10 s
 - Com o acesso remoto desativado, Ajustes → **Dispositivos** diz que sua organização o desativou e não oferece nenhuma forma de parear.
   Os dispositivos pareados continuam listados e se conectam de novo quando a política é suspensa, sem parear outra vez.
   O iPhone ou iPad da pessoa mostra o computador gerenciado como fora de alcance.
+  A primeira abertura oferece só **Este computador** como lugar onde o imediato mora, com a linha da sua organização abaixo (veja [Primeira abertura](/pt-br/first-launch/#on-a-computer-your-organization-manages)).
 - Com só alguns tipos de conexão remota permitidos, Ajustes → **Dispositivos** mostra os tipos que sua organização permite e oferece adicionar só esses.
   O interruptor **Pode controlar seu imediato** ou **Pode aceitar trabalho** de um computador pareado aparece desativado quando o tipo dele fica de fora, com sua organização como motivo.
+  A primeira abertura oferece só as escolhas que esses tipos deixam abertas: **Este computador** sempre, e **Outro computador** e **Um que já está rodando** só quando `computer-windows` é permitido.
+  A linha sobre mudar o imediato depois só aparece quando `work-computers` é permitido.
 - Com o Diagnóstico desativado, a linha dele em Ajustes → **Geral** mostra **Desativado**, com o lugar que o define, no lugar do interruptor.
 - Com os relatórios de uso desativados, a linha deles em Ajustes → **Inteligência** mostra **Desativado** do mesmo jeito, e oferece só **Remover** para uma conexão já salva.
 - Com uma permissão exigida, a linha dela nomeia a regra, e cada permissão em vigor aparece listada com **Encerrar todas as permissões** ao lado.

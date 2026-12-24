@@ -450,8 +450,11 @@ When a profile or registry key gives no answer within 10 seconds after it was re
 - With remote access off, Settings → **Devices** says your organization turned it off, and offers no way to pair.
   Paired devices stay listed, and connect again once the policy lifts, without pairing again.
   The person's iPhone or iPad shows the managed computer as out of reach.
+  The first launch offers only **This computer** as the place where the first mate lives, with your organization's line under it (see [First launch](/first-launch/#on-a-computer-your-organization-manages)).
 - With only some kinds of remote connection allowed, Settings → **Devices** names the kinds your organization allows and offers to add only those.
   A paired computer's **Can control your first mate** or **Can take work** switch reads off when its kind is left out, with your organization as the reason.
+  The first launch offers only the choices those kinds leave open: **This computer** always, and **Another computer** and **One already running** only with `computer-windows` allowed.
+  Its line about moving the first mate later shows only with `work-computers` allowed.
 - With Diagnostics off, its row in Settings → **General** reads **Off**, with the place that sets it, in place of the switch.
 - With usage reporting off, its row in Settings → **Intelligence** reads **Off** in the same way, and offers only **Remove** for a connection already saved.
 - With a yes required, its row names the rule, and each yes standing is listed with **End every yes** beside it.

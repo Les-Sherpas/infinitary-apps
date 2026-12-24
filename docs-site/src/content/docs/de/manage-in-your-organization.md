@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "bcfe0124791f5e50"
+    "4da4e3b42c41b2de"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -523,8 +523,11 @@ Antwortet ein Profil oder Registrierungsschlüssel, der schon einmal gelesen wur
 - Ist der Fernzugriff aus, sagt Einstellungen → **Geräte**, dass deine Organisation ihn ausgeschaltet hat, und bietet keine Möglichkeit zum Koppeln.
   Gekoppelte Geräte bleiben aufgelistet und verbinden sich wieder, sobald die Richtlinie aufgehoben ist, ohne erneutes Koppeln.
   Das iPhone oder iPad der Person zeigt den verwalteten Computer als außer Reichweite.
+  Der erste Start bietet nur **Dieser Computer** als Ort an, an dem der erste Offizier wohnt, mit der Zeile deiner Organisation darunter (siehe [Der erste Start](/de/first-launch/#on-a-computer-your-organization-manages)).
 - Sind nur einige Arten von Fernverbindungen erlaubt, nennt Einstellungen → **Geräte** die Arten, die deine Organisation erlaubt, und bietet nur an, diese hinzuzufügen.
   Der Schalter **Kann deinen ersten Offizier steuern** oder **Kann Arbeit übernehmen** eines gekoppelten Computers steht auf aus, wenn seine Art ausgelassen ist, mit deiner Organisation als Grund.
+  Der erste Start bietet nur die Möglichkeiten an, die diese Arten offen lassen: **Dieser Computer** immer, **Ein anderer Computer** und **Einer, der schon läuft** nur, wenn `computer-windows` erlaubt ist.
+  Seine Zeile über den späteren Umzug des ersten Offiziers erscheint nur, wenn `work-computers` erlaubt ist.
 - Ist die Diagnose aus, zeigt ihre Zeile in Einstellungen → **Allgemein** statt des Schalters **Aus**, mit dem Ort, der es festlegt.
 - Sind die Nutzungsberichte aus, zeigt ihre Zeile in Einstellungen → **Intelligenz** auf dieselbe Weise **Aus** und bietet für eine bereits gespeicherte Verbindung nur **Entfernen** an.
 - Ist eine Zustimmung erforderlich, nennt ihre Zeile die Regel, und jede geltende Zustimmung steht in der Liste, mit **Jede Zustimmung beenden** daneben.
