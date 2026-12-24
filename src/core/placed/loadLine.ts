@@ -305,9 +305,13 @@ export class LoadLine {
    * order listed, kept or already taken, so an order sent again gives none twice.
    */
   private readonly placesSeen = new Set<string>();
-  /** Places of waiting runs an app restart ended, saved beside the holds (#2120). */
+  /** Places of runs an app restart ended, waiting or running, saved beside the holds (#2120). */
   private readonly away: RestartPlaces;
-  /** Holds restored waiting that no claim since verified: the quit ended their wrappers. */
+  /**
+   * Holds restored from the last app lifetime that nothing since showed alive: no verified
+   * claim, nor, for a running one, a process table listing its program. One whose group is
+   * gone ended while the app was away, so it leaves with a saved place (`keepRestartPlaces`).
+   */
   private readonly unclaimed = new Set<string>();
   /**
    * Holds whose wrapper may have been told to start: a claim answered running,
@@ -503,7 +507,7 @@ export class LoadLine {
     for (const held of this.held) {
       this.track(held);
       if (held.launch) this.verified.set(held.id, this.now());
-      if (held.state === "waiting") this.unclaimed.add(held.id);
+      this.unclaimed.add(held.id);
       if (held.state !== "running") continue;
       this.granted.add(held.id);
       this.restoredRunning.add(held.id);
@@ -668,6 +672,7 @@ export class LoadLine {
             .filter((held) => !predates(held) && programExited(held, byPid))
             .map((held) => [held.id, living.get(held.pid) ?? 0]),
         );
+        this.markProgramEnds();
         // Windows starts no receipt worker, so its runs' launches come from the table.
         if (this.jobs())
           this.runCalls.tableLaunches(
@@ -731,6 +736,17 @@ export class LoadLine {
     }
     // A reading can change a waiting run's reason without changing the saved line.
     this.notify();
+  }
+
+  /**
+   * A restored run this table shows running survived the restart, so its end is its own from
+   * here on. A program seen to end while the app runs is saved as over, so a later restart
+   * that ends only what it left behind keeps no place for it.
+   */
+  private markProgramEnds(): void {
+    for (const id of this.restoredRunning) if (!this.exited.has(id)) this.unclaimed.delete(id);
+    const over = (held: Held) => this.exited.has(held.id) && !this.unclaimed.has(held.id);
+    this.commit(this.held.map((held) => (over(held) ? { ...held, over: true as const } : held)));
   }
 
   /** Moves each running hold's quiet stretch on by one process table (`nextQuietStretch`). */
@@ -1042,7 +1058,10 @@ export class LoadLine {
         demand: held.demand,
         joined: held.joined ?? wall,
       };
-      const windowUsedMs = this.windowUsed(held);
+      // A run that started could have been first in line, so the restart spends its window too.
+      const windowUsedMs = this.restoredRunning.has(held.id)
+        ? PASSING_WINDOW_MS
+        : this.windowUsed(held);
       const free = (other: Held) => !this.granted.has(other.id) && !this.unclaimed.has(other.id);
       const rejoined = rejoinBehind(next, place, free);
       next = rejoined.next;
@@ -1465,8 +1484,8 @@ export class LoadLine {
   /**
    * `keep` holds a leaving waiter's place for `KEPT_PLACE_MS`: only a run whose
    * group or caller ended keeps one, never one that leaves for a move or can never fit.
-   * A waiter restored at boot that no claim since verified keeps a saved place
-   * instead (`keepRestartPlaces`), even if admitted uncollected before its group's end was seen.
+   * A run restored at boot that ended while the app was away (`unclaimed`) keeps a saved place
+   * instead (`keepRestartPlaces`), waiting or running, unless it was already over (`Held.over`).
    * `moving` names waiting runs that leave for their task's move: the home keeps
    * their place until the move ends, so each ended record carries it (`place`).
    */
@@ -1484,7 +1503,7 @@ export class LoadLine {
       (held) =>
         keep &&
         this.unclaimed.has(held.id) &&
-        !this.granted.has(held.id) &&
+        !held.over &&
         !this.cancelling.has(held.id) &&
         !moving?.has(held.id) &&
         !next.some((row) => row.id === held.id),
@@ -1515,7 +1534,7 @@ export class LoadLine {
       this.baselines.delete(held.id);
       this.unclaimed.delete(held.id);
       const waiter = held.state === "waiting" && !restarted.includes(held);
-      if (keep && waiter && !this.cancelling.has(held.id)) {
+      if (keep && waiter && !held.over && !this.cancelling.has(held.id)) {
         const usedBefore = this.used.get(held.id);
         const since =
           this.front?.id === held.id
