@@ -417,7 +417,7 @@ export type EmittedCard = {
  */
 export type ShownWithLine = { shown: string; line: string };
 
-type CardWriteResult = string | CardMutation | ShownWithLine | undefined;
+type CardWriteResult = string | CardMutation | NotedMutation | ShownWithLine | undefined;
 
 export type OnCardEmitted = (card: EmittedCard) => CardWriteResult | Promise<CardWriteResult>;
 
@@ -438,12 +438,30 @@ export type ReplyAlone = {
   settles?: string;
   /** Passed only beside `settles`, so the host refuses the mark on a progress line. */
   interim?: boolean;
+  /**
+   * The call passed answering true. A line marks no card as an answer, so
+   * the host says what the mark did on that card (INF-16917).
+   */
+  answering?: true;
 };
+
+/**
+ * A write on someone else's card with words its receipt adds after the
+ * host's, which only the writer's turn knows, such as a message its line
+ * leaves open (INF-16917).
+ */
+export type NotedMutation = { mutation: CardMutation; note: string };
+
+function mutationReceipt(written: CardMutation | NotedMutation): string {
+  return "mutation" in written
+    ? `${cardMutationText(written.mutation)} ${written.note}`
+    : cardMutationText(written);
+}
 
 /** The line's mutation, or the words a sign-off answers with. */
 export type OnReplyAlone = (
   reply: ReplyAlone,
-) => CardMutation | string | Promise<CardMutation | string>;
+) => CardMutation | NotedMutation | string | Promise<CardMutation | NotedMutation | string>;
 
 /** The refusal of a first mate emit_card that marks signs_off beside a body (INF-6317). */
 // i18n-exempt: a refusal served only to the first mate's model
@@ -1294,7 +1312,7 @@ async function emitCard(
         .filter(Boolean)
         .join(" ");
     if (typeof shown === "object")
-      return [cardMutationText(shown), dropped].filter(Boolean).join(" ");
+      return [mutationReceipt(shown), dropped].filter(Boolean).join(" ");
     const said = `Card shown from presentation ${params.presentation}${shown ? ` (${shown})` : ""}`;
     return dropped ? `${said}. ${dropped}` : said;
   }
@@ -1322,8 +1340,9 @@ async function emitCard(
       ...(params.signs_off === true ? { signsOff: true } : {}),
       ...(params.settles !== undefined ? { settles: params.settles } : {}),
       ...(params.settles !== undefined && params.interim === true ? { interim: true } : {}),
+      ...(params.answering === true ? { answering: true as const } : {}),
     });
-    return typeof written === "string" ? written : cardMutationText(written);
+    return typeof written === "string" ? written : mutationReceipt(written);
   }
   const title = cardTitle(params);
   if ((params.body !== undefined) === (params.body_file !== undefined)) {
@@ -1487,7 +1506,7 @@ async function emitCard(
   // A write on someone else's card answers what the host saved, typed.
   if (typeof shown === "object" && "line" in shown)
     return `Card shown: ${title} (${shown.shown}). ${shown.line}`;
-  if (typeof shown === "object") return cardMutationText(shown);
+  if (typeof shown === "object") return mutationReceipt(shown);
   return typeof shown === "string" && shown
     ? `Card shown: ${title} (${shown})`
     : `Card shown: ${title}`;

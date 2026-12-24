@@ -351,6 +351,49 @@ describe("FirstmateAgent answer delivery", () => {
     expect(f.session.prompts[2]).not.toContain(ANSWER_MISSING_OPENING);
   });
 
+  // INF-16917, the first mate's Dec 22 session: its card for a message typed in
+  // the main input was refused beside a crewmate's plan card, and it wrote its
+  // answer there as a reply alone with answering true. The receipt said only
+  // "a comment; it ends no question", so it ended its turn on that comment.
+  it("tells a first mate whose line on a crewmate's card passed answering true that the line answers nothing and the typed message is still open (INF-16917)", async () => {
+    const f = setup({
+      silent: true,
+      seedTasks: [{ id: "t165", title: "Plan structural cures", status: "idle" }],
+      seedCards: [crewCard("card-t165-plan", "t165", "Plan: six structural cures", "Six cures.")],
+    });
+    vi.advanceTimersByTime(1_000);
+    await f.agent.converse("did the critique start?");
+    const askId = f.tasks.capture.listAsks()[0]?.id;
+    const tools = toolsOf(f.specs);
+    const answer = {
+      title: "The critique started",
+      body: "<p>Your click started it, and it is reading the plan now.</p>",
+      related: ["t165"],
+    };
+    await expect(tools.get("emit_card")?.execute("c1", answer)).rejects.toThrow(
+      /on screen\. When this card answers the message the captain typed to you, send it again with answering true: a line on that card does not answer that message\. Otherwise write on that card/,
+    );
+    const line = {
+      id: "card-t165-plan",
+      reply: "Yes, the critique started: it is reading this plan now.",
+      answering: true,
+    };
+    const written = await tools.get("emit_card")?.execute("c2", line);
+    expect(written?.content[0]?.text).toContain(
+      `a comment; it ends no question. The card itself is unchanged (title, body, choices). Your answering true did nothing: a line on someone else's card marks no answer. Your line does not answer the captain's message ${askId} ("did the critique start?"), typed to you in the main message box, which is still open: send your own card with answering true to answer it.`,
+    );
+
+    // Once its own answering card is up, nothing is left open to name.
+    await tools.get("emit_card")?.execute("c3", { ...answer, answering: true });
+    const again = await tools.get("emit_card")?.execute("c4", line);
+    expect(again?.content[0]?.text).toContain(
+      "Your answering true did nothing: a line on someone else's card marks no answer.",
+    );
+    expect(again?.content[0]?.text).not.toContain("still open");
+    await finish(f);
+    expect(states(f)).toEqual(["covered"]);
+  });
+
   it("does not count a refused card or a reaction after it, names the card that owns the work, and raises one notice when the retry fails too", async () => {
     const f = setup({
       silent: true,
