@@ -3,10 +3,10 @@ import { rm } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, normalize, sep } from "node:path";
 import { preparedPublicationRemote } from "@shared/contributions";
 import { HERE, PLACE_SAID } from "@shared/deviceNames";
-import { englishOf, said, saidLine } from "@shared/i18n/said";
+import { englishOf, type SaidLine, said, saidLine } from "@shared/i18n/said";
 import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { AUTOMATIC_COMPUTER, type ComputerMove } from "@shared/placement";
-import { agoWords, leftBehindLine, moveOutOfReach } from "@shared/recordBar";
+import { agoWords, leftBehindSaid, moveOutOfReach } from "@shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { MoveDestination, MoveOptions, TaskView } from "@shared/tasks";
 import { seatTool } from "../axi/appToolWords";
@@ -19,7 +19,7 @@ import {
   crewmateTempDir,
 } from "../paths";
 import { errorText } from "../personal/errorText";
-import { hoursMoveLine } from "../placed/hoursEnd";
+import { type ComputerSaid, hoursMoveLine } from "../placed/hoursEnd";
 import { MovedPlaces } from "../placed/movedPlaces";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -89,6 +89,7 @@ export class ComputerMoves {
     },
   ) {
     this.eligibility = new ComputerMoveEligibility(options, {
+      computerSaid: (id) => computerSaid(id, this.computerName(id)),
       now: () => host.now(),
       runtime: (id) => host.runtime(id),
       isPersonalTask: (id) => host.isPersonalTask(id),
@@ -137,11 +138,7 @@ export class ComputerMoves {
     if (!read.ok) return read;
     return {
       ...read,
-      destinations: read.destinations.map(({ id, name, unavailable }) => ({
-        id,
-        name,
-        ...(unavailable ? { unavailable } : {}),
-      })),
+      destinations: read.destinations.map(({ unanswered: _unanswered, ...shown }) => shown),
     };
   }
 
@@ -168,6 +165,7 @@ export class ComputerMoves {
         id,
         name: this.computerName(id),
         ...(refused ? { unavailable: refused.text } : {}),
+        ...(refused?.said ? { unavailableSaid: refused.said } : {}),
         ...(refused?.unanswered ? { unanswered: true } : {}),
       });
     }
@@ -175,7 +173,7 @@ export class ComputerMoves {
       ok: true,
       from: this.computerName(from),
       destinations,
-      ...(away ? { leftBehind: away.line } : {}),
+      ...(away ? { leftBehind: away.line.text, leftBehindSaid: away.line.said } : {}),
     };
   }
 
@@ -186,7 +184,7 @@ export class ComputerMoves {
    */
   private async awayLine(
     record: TaskRecord,
-  ): Promise<{ head: string; at?: number; line: string } | { refused: string }> {
+  ): Promise<{ head: string; at?: number; line: SaidLine } | { refused: string }> {
     const from = this.computerName(this.computerOf(record));
     const home = await this.options.machines?.homeCopy?.(record.id).catch(() => undefined);
     if (!home)
@@ -196,11 +194,12 @@ export class ComputerMoves {
     return {
       head: home.head,
       ...(home.at !== undefined ? { at: home.at } : {}),
-      line: leftBehindLine(
-        from,
-        home.head,
-        home.at !== undefined ? { at: home.at, now: this.host.now() } : undefined,
-        HERE.this,
+      line: saidLine(
+        leftBehindSaid(
+          from,
+          home.head,
+          home.at !== undefined ? { at: home.at, now: this.host.now() } : undefined,
+        ),
       ),
     };
   }
@@ -269,7 +268,7 @@ export class ComputerMoves {
     if (away && !leaveBehind)
       return {
         ok: false,
-        text: `${handle} did not move: ${moveOutOfReach(fromName)} ${away.line} Move it to ${toName} leaving that behind only on the captain's yes, or wait for ${fromName} to be back and it moves with everything.`,
+        text: `${handle} did not move: ${moveOutOfReach(fromName)} ${away.line.text} Move it to ${toName} leaving that behind only on the captain's yes, or wait for ${fromName} to be back and it moves with everything.`,
       };
     if (away && kept.length)
       return {
@@ -1104,7 +1103,7 @@ function committedPath(move: ComputerMove): MovePath {
 }
 
 /** This computer fills a saved fact's blank as its catalog part, so every language words it. */
-function computerSaid(id: string, name: string): string | typeof PLACE_SAID.this {
+function computerSaid(id: string, name: string): ComputerSaid {
   return id === RUNS_ON_THIS_MAC ? PLACE_SAID.this : name;
 }
 

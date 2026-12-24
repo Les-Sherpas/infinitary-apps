@@ -1873,9 +1873,14 @@
     <string name="crewmateMoveCancelAsked">正在取消它到 %2$s 的移動；%1$s 確認取消後，它留在 %1$s</string>
     <string name="crewmateMoveCancelConfirmed">%1$s 已確認取消，因此它留在那裡</string>
     <string name="crewmateMoveCancelled">它到 %2$s 的移動已取消；它留在 %1$s</string>
+    <string name="crewmateMoveCommandsFinish">它啟動的指令執行完</string>
+    <string name="crewmateMoveComputerInReach">%1$s 恢復連絡</string>
+    <string name="crewmateMoveMergeSettles">它的合併處理完</string>
+    <string name="crewmateMoveModelSwitchEnds">它的模型切換完成</string>
     <string name="crewmateMoveNoAnswer">%1$s 沒有回答能否接收這個任務（%2$s）。等它回答後再請求一次。</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s 沒有回答能否接收這個任務（%2$s）。移動會等待並再次詢問。</string>
     <string name="crewmateMoveNotStarted">它到 %3$s 的移動沒有開始：%2$s 它留在 %1$s。</string>
+    <string name="crewmateMovePageCloses">它的瀏覽器關閉</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">分支 %1$s 在這個任務要移到的地方已被另一個工作副本簽出，所以移動保持原樣。等那裡沒有工作副本簽出它後，任務就會移過去。</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">這個任務要移到的地方的分支 %1$s 含有這個任務沒有的提交，所以移動保持原樣。等這個分支不在了，或只含任務已有的提交後，任務就會移過去。</string>
     <string name="crewmateMoveRefusedBranchOtherTask">這個任務要移到的地方的分支 %1$s 屬於另一個任務，所以移動保持原樣。等這個分支不在了，任務就會移過去。</string>
@@ -1888,11 +1893,13 @@
     <string name="crewmateMoveRefusedSpace">要移到的電腦在放任務工作副本的地方還有 %1$s 可用空間，而任務的工作大約需要 %2$s。等空出這麼多空間後，任務就會移過去。</string>
     <string name="crewmateMoveRefusedUnreachable">要移到的電腦無法連到專案所在的地方，所以無法建立任務的工作副本。等那台電腦能取得專案後（例如在專案所在的地方登入後），任務就會移過去。</string>
     <string name="crewmateMoveReviewAsksFirstmate">你的大副回覆獨立審查</string>
-    <string name="crewmateMoveReviewReadsValidation">獨立審查讀取實際驗證</string>
+    <string name="crewmateMoveReviewFinishes">它的獨立審查完成</string>
+    <string name="crewmateMoveReviewReadsValidation">獨立審查讀完實際驗證</string>
     <string name="crewmateMoveSourceConfirms">%1$s 確認這次移動</string>
     <string name="crewmateMoveSourceSilent">%1$s 已連線但沒有回應，因此這次移動無法在那裡繼續</string>
     <string name="crewmateMoveSpentThere">%1$s 上 %2$s 的額度已用完；額度將在 %3$s 重設。</string>
     <string name="crewmateMoveSpentThereUnread">%1$s 上 %2$s 的額度已用完，也沒有讀數說明額度何時重設。</string>
+    <string name="crewmateMoveTurnEnds">船員的這一輪結束</string>
     <string name="crewmateNoOutput">沒有輸出</string>
     <string name="crewmateNoResult">沒有結果</string>
     <string name="crewmateOpen">展開</string>
@@ -5256,9 +5263,32 @@
         <item quantity="other">知識 %1$s</item>
     </plurals>
     <string name="recordMoreValidation">實際驗證</string>
+    <string name="recordMoveCancel">取消移動</string>
     <string name="recordMoveCancelling">正在取消移動：%1$s 確認後，它留在 %1$s。在此之前，傳給它的訊息會等待。</string>
+    <string name="recordMoveCancellingHere">正在取消移動：這台電腦確認後，它留在這台電腦。在此之前，傳給它的訊息會等待。</string>
+    <string name="recordMoveConfirm">移動</string>
+    <string name="recordMoveCrossing">正在移到 %1$s。</string>
+    <plurals name="recordMoveHoursAgo">
+        <item quantity="other">%1$s 小時前</item>
+    </plurals>
     <string name="recordMoveKeepsWorking">在此之前，它會繼續工作。</string>
+    <string name="recordMoveLastTry">上次嘗試：%1$s。</string>
+    <string name="recordMoveLeavesBehind">它會從提交 %1$s 繼續。只有 %2$s 持有的內容留在那裡：之後的提交、未提交的修改、git 不追蹤的檔案，以及那裡任務資料夾中的檔案。</string>
+    <string name="recordMoveLeavesBehindSince">它會從提交 %2$s（%1$s由%4$s帶回）繼續。只有 %3$s 持有的內容留在那裡：之後的提交、未提交的修改、git 不追蹤的檔案，以及那裡任務資料夾中的檔案。</string>
     <string name="recordMoveMessagesWait">傳給它的訊息會等到它在那裡開啟後再送達。</string>
+    <plurals name="recordMoveMinutesAgo">
+        <item quantity="other">%1$s 分鐘前</item>
+    </plurals>
+    <string name="recordMoveNamedComputer">%1$s</string>
+    <string name="recordMoveOpen">移到另一台電腦</string>
+    <string name="recordMoveOutOfReach">%1$s 連絡不上。</string>
+    <string name="recordMoveRetiring">已移到 %2$s。正在移除它留在 %1$s 上的工作副本。</string>
+    <string name="recordMoveStarts">它會移到 %1$s。</string>
+    <string name="recordMoveTaskTo">把 %1$s 移到</string>
+    <string name="recordMoveThisComputer">這台電腦</string>
+    <string name="recordMoveTo">移到</string>
+    <string name="recordMoveWaits">%2$s後，它會移到 %1$s。</string>
+    <string name="recordMoveWithout">不帶它移動</string>
     <string name="recordMovedAfterSafeguards">%1$s 的安全機制擋下了一則回覆，已從 %1$s 換到 %2$s。</string>
     <string name="recordMovedFromTo">已從 %1$s 換到 %2$s。</string>
     <string name="recordMovedJoined">已加入 %2$s，保留 %1$s</string>

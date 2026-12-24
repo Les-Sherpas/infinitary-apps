@@ -53,6 +53,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | call (a voice call with the first mate) | 通話 | Kept apart from 呼叫, one request an integration sends. |
 | call (one request an integration action sends) | 呼叫 | 「停止了這次呼叫」. |
 | Can run your first mate, Runs your first mate (a computer's switches) | 可以執行你的大副; 執行你的大副 | Same verb as the runner's fixed reason. |
+| Cancel move (a task's move that waits) | 取消移動 | The record's button while the move waits. |
 | captain | 船長 | The usual title a crew uses for a ship's captain; also the welcome's form of address. |
 | card | 卡片 | Counter 張. |
 | certificate | 憑證 | Taiwan's word; 證書 reads as mainland in this sense. |
@@ -173,6 +174,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | middle half (Usage, Cost per task) | 中間一半 | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | 模型 | Standard. |
 | mount (a FUSE file system's, on Linux) | 掛載 | |
+| Move to a computer (the button on a task's record) | 移到另一台電腦 | Opens the picker beside 移到; its confirm button is 移動. |
 | Move without it (a task's move, when the computer it runs on is out of reach) | 不帶它移動 | The record's button beside Cancel move; "it" is what stays behind on the other computer. |
 | Mute / Unmute (on a call) | 靜音 / 取消靜音 | The call controls; 已靜音 while muted. |
 | Not now | 暫時不要 | The decline button. |

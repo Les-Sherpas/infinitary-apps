@@ -1,3 +1,5 @@
+import type { MessageName } from "@shared/i18n/messages.generated";
+import type { Said } from "@shared/i18n/said";
 import type { TaskExecution } from "../storage/taskExecutionStore";
 import type { PLACEMENT_FIELDS } from "../storage/taskOwnedShapeStore";
 import type { MovedFolder } from "../workspace/workMove";
@@ -35,8 +37,8 @@ export const MOVE_PATHS = ["computer", "home", "away"] as const satisfies readon
  * the crewmate never reads, such as the home's own bookkeeping, has none.
  */
 export type Outcome =
-  /** The move waits until it is over; the words are what the record's footer says it waits for. */
-  | { readonly waits: string }
+  /** The move waits until it is over; the fact is what the record's footer says it waits for. */
+  | { readonly waits: Said }
   /** The move carries it to the destination; the words say how. */
   | { readonly crosses: string }
   /** The destination makes its own; the words say how. */
@@ -70,16 +72,17 @@ export type CrossingRow = {
 } & { readonly [P in MovePath]: Outcome };
 
 /**
- * What a move waits for: a person reads these in the task's record ("Moves to
- * Mac mini once its crewmate's current turn ends"), so they stay counted as
- * words typed in, apart from the map's other words.
+ * What a move waits for, as the task's record says it ("Moves to Mac mini
+ * once its crewmate's current turn ends"). Written out rather than built with
+ * `said`, since `scripts/move-crossing.ts` loads this file in plain Node,
+ * which resolves no `@shared` import.
  */
 const WAITS = {
-  turn: "its crewmate's current turn ends",
-  commands: "the commands it started finish",
-  page: "its browser is closed",
-  modelSwitch: "its switch to another model ends",
-} as const;
+  turn: { m: "crewmateMoveTurnEnds" },
+  commands: { m: "crewmateMoveCommandsFinish" },
+  page: { m: "crewmateMovePageCloses" },
+  modelSwitch: { m: "crewmateMoveModelSwitchEnds" },
+} as const satisfies Record<string, { m: MessageName }>;
 
 // i18n-exempt: the outcomes other than WAITS are the build's and the crewmate's words, never shown to a person
 export const MOVE_CROSSING = {
@@ -550,7 +553,7 @@ export function outcomeKind(store: CrossingStore, path: MovePath): OutcomeKind {
 }
 
 /** What the move waits for, for a store whose outcome on this path is to wait; otherwise none. */
-export function waitsFor(store: CrossingStore, path: MovePath): string | undefined {
+export function waitsFor(store: CrossingStore, path: MovePath): Said | undefined {
   const outcome: Outcome = MOVE_CROSSING[store][path];
   return "waits" in outcome ? outcome.waits : undefined;
 }

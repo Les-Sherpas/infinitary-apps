@@ -66856,6 +66856,147 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its move to ${to} was cancelled; it stays on ${from}`;
   }
+  function crewmateMoveCommandsFinish() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتهي الأوامر التي بدأتها`;
+      case "cs":
+        return `doběhnou jím spuštěné příkazy`;
+      case "de":
+        return `die Befehle, die sie gestartet hat, fertig sind`;
+      case "es":
+        return `terminen los comandos que inició`;
+      case "fr":
+        return `les commandes qu’elle a lancées sont terminées`;
+      case "ja":
+        return `開始したコマンドの完了`;
+      case "ko":
+        return `시작한 명령 완료`;
+      case "pl":
+        return `zakończą się uruchomione przez nie polecenia`;
+      case "pt-BR":
+        return `os comandos que ela iniciou terminarem`;
+      case "ru":
+        return `завершатся запущенные ею команды`;
+      case "vi":
+        return `các lệnh nó đã chạy hoàn tất`;
+      case "zh-Hans":
+        return `它启动的命令运行完`;
+      case "zh-Hant":
+        return `它啟動的指令執行完`;
+      case "en-XA":
+        return `[ţĥé çöɱɱáñðš îţ šţáŕţéð ƒîñîšĥ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the commands it started finish‬`;
+    }
+    return `the commands it started finish`;
+  }
+  function crewmateMoveComputerInReach(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يصبح ${computer} في المتناول`;
+      case "cs":
+        return `bude počítač ${computer} v dosahu`;
+      case "de":
+        return `${computer} in Reichweite ist`;
+      case "es":
+        return `${computer} esté al alcance`;
+      case "fr":
+        return `${computer} est à portée`;
+      case "ja":
+        return `${computer} との連絡の再開`;
+      case "ko":
+        return `${computer} 연락 재개`;
+      case "pl":
+        return `komputer ${computer} będzie w zasięgu`;
+      case "pt-BR":
+        return `${computer} estiver ao alcance`;
+      case "ru":
+        return `компьютер ${computer} будет в пределах досягаемости`;
+      case "vi":
+        return `${computer} ở trong tầm với`;
+      case "zh-Hans":
+        return `${computer} 恢复联系`;
+      case "zh-Hant":
+        return `${computer} 恢復連絡`;
+      case "en-XA":
+        return `[${computer} îš îñ ŕéáçĥ ~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ is in reach‬`;
+    }
+    return `${computer} is in reach`;
+  }
+  function crewmateMoveMergeSettles() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يُحسم دمجها`;
+      case "cs":
+        return `se dokončí jeho sloučení`;
+      case "de":
+        return `ihre Zusammenführung abgeschlossen ist`;
+      case "es":
+        return `se resuelva su fusión`;
+      case "fr":
+        return `sa fusion est conclue`;
+      case "ja":
+        return `マージの確定`;
+      case "ko":
+        return `병합 마무리`;
+      case "pl":
+        return `zakończy się jego scalanie`;
+      case "pt-BR":
+        return `a mesclagem dela for concluída`;
+      case "ru":
+        return `завершится её слияние`;
+      case "vi":
+        return `việc gộp của nó hoàn tất`;
+      case "zh-Hans":
+        return `它的合并处理完`;
+      case "zh-Hant":
+        return `它的合併處理完`;
+      case "en-XA":
+        return `[îţš ɱéŕĝé îš šéţţļéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮its merge is settled‬`;
+    }
+    return `its merge is settled`;
+  }
+  function crewmateMoveModelSwitchEnds() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يكتمل انتقالها إلى نموذج آخر`;
+      case "cs":
+        return `skončí jeho přechod na jiný model`;
+      case "de":
+        return `ihr Wechsel zu einem anderen Modell abgeschlossen ist`;
+      case "es":
+        return `termine su cambio a otro modelo`;
+      case "fr":
+        return `son passage à un autre modèle est terminé`;
+      case "ja":
+        return `別のモデルへの切り替えの完了`;
+      case "ko":
+        return `다른 모델로의 전환 완료`;
+      case "pl":
+        return `zakończy się jego zmiana na inny model`;
+      case "pt-BR":
+        return `a troca dela para outro modelo terminar`;
+      case "ru":
+        return `завершится её переход на другую модель`;
+      case "vi":
+        return `việc chuyển sang mô hình khác hoàn tất`;
+      case "zh-Hans":
+        return `它的模型切换完成`;
+      case "zh-Hant":
+        return `它的模型切換完成`;
+      case "en-XA":
+        return `[îţš šŵîţçĥ ţö áñöţĥéŕ ɱöðéļ éñðš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its switch to another model ends‬`;
+    }
+    return `its switch to another model ends`;
+  }
   function crewmateMoveNoAnswer(input2) {
     const computer = input2.computer;
     const error2 = input2.error;
@@ -66967,6 +67108,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Its move to ‬${to}‮ did not start: ‬${reason}‮ It stays on ‬${from}‮.‬`;
     }
     return `Its move to ${to} did not start: ${reason} It stays on ${from}.`;
+  }
+  function crewmateMovePageCloses() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يُغلق متصفحها`;
+      case "cs":
+        return `se zavře jeho prohlížeč`;
+      case "de":
+        return `ihr Browser geschlossen ist`;
+      case "es":
+        return `se cierre su navegador`;
+      case "fr":
+        return `son navigateur est fermé`;
+      case "ja":
+        return `ブラウザーの終了`;
+      case "ko":
+        return `브라우저 종료`;
+      case "pl":
+        return `jego przeglądarka zostanie zamknięta`;
+      case "pt-BR":
+        return `o navegador dela for fechado`;
+      case "ru":
+        return `закроется её браузер`;
+      case "vi":
+        return `trình duyệt của nó được đóng`;
+      case "zh-Hans":
+        return `它的浏览器关闭`;
+      case "zh-Hant":
+        return `它的瀏覽器關閉`;
+      case "en-XA":
+        return `[îţš ƀŕöŵšéŕ îš çļöšéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮its browser is closed‬`;
+    }
+    return `its browser is closed`;
   }
   function crewmateMoveRefusedBranchCheckedOut(input2) {
     const branch = input2.branch;
@@ -67368,25 +67544,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `يجيب نائب القبطان على المراجعة المستقلة`;
       case "cs":
-        return `váš první důstojník odpovídá na jeho nezávislé posouzení`;
+        return `váš první důstojník odpoví na jeho nezávislé posouzení`;
       case "de":
-        return `dein erster Offizier seinem unabhängigen Review antwortet`;
+        return `dein erster Offizier auf ihr unabhängiges Review antwortet`;
       case "es":
         return `tu primer oficial responda a su revisión independiente`;
       case "fr":
         return `votre second répond à sa revue indépendante`;
       case "ja":
-        return `一等航海士が独立レビューに答える`;
+        return `一等航海士による独立レビューへの回答`;
       case "ko":
-        return `일등항해사가 독립 검토에 답하면`;
+        return `일등항해사의 독립 검토 답변`;
       case "pl":
-        return `twój pierwszy oficer odpowiada jego niezależnej recenzji`;
+        return `twój pierwszy oficer odpowie na jego niezależną recenzję`;
       case "pt-BR":
         return `seu imediato responder à revisão independente`;
       case "ru":
         return `ваш старпом ответит на независимое ревью`;
       case "vi":
-        return `thuyền phó của bạn trả lời đánh giá độc lập`;
+        return `thuyền phó của bạn trả lời đợt rà soát độc lập của nó`;
       case "zh-Hans":
         return `你的大副答复独立审查`;
       case "zh-Hant":
@@ -67398,34 +67574,69 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your first mate answers its independent review`;
   }
+  function crewmateMoveReviewFinishes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتهي مراجعتها المستقلة`;
+      case "cs":
+        return `skončí jeho nezávislé posouzení`;
+      case "de":
+        return `ihr unabhängiges Review abgeschlossen ist`;
+      case "es":
+        return `termine su revisión independiente`;
+      case "fr":
+        return `sa revue indépendante est terminée`;
+      case "ja":
+        return `独立レビューの完了`;
+      case "ko":
+        return `독립 검토 완료`;
+      case "pl":
+        return `zakończy się jego niezależna recenzja`;
+      case "pt-BR":
+        return `a revisão independente terminar`;
+      case "ru":
+        return `завершится её независимое ревью`;
+      case "vi":
+        return `đợt rà soát độc lập của nó hoàn tất`;
+      case "zh-Hans":
+        return `它的独立审查完成`;
+      case "zh-Hant":
+        return `它的獨立審查完成`;
+      case "en-XA":
+        return `[îţš îñðéþéñðéñţ ŕéṽîéŵ ƒîñîšĥéš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its independent review finishes‬`;
+    }
+    return `its independent review finishes`;
+  }
   function crewmateMoveReviewReadsValidation() {
     switch (currentLanguage()) {
       case "ar":
         return `تقرأ المراجعة المستقلة التحقق المباشر`;
       case "cs":
-        return `jeho nezávislé posouzení čte jeho ověření naživo`;
+        return `jeho nezávislé posouzení přečte jeho ověření naživo`;
       case "de":
-        return `sein unabhängiges Review die Live-Prüfung gelesen hat`;
+        return `ihr unabhängiges Review die Live-Prüfung gelesen hat`;
       case "es":
         return `su revisión independiente lea la validación en vivo`;
       case "fr":
         return `sa revue indépendante a lu la validation en direct`;
       case "ja":
-        return `独立レビューが実地検証を読む`;
+        return `独立レビューによる実地検証の確認`;
       case "ko":
-        return `독립 검토가 실제 검증을 읽으면`;
+        return `독립 검토의 실제 검증 확인`;
       case "pl":
-        return `jego niezależna recenzja czyta jego walidację na żywo`;
+        return `jego niezależna recenzja przeczyta jego walidację na żywo`;
       case "pt-BR":
         return `a revisão independente ler a validação ao vivo`;
       case "ru":
         return `независимое ревью прочтёт проверку вживую`;
       case "vi":
-        return `đánh giá độc lập đọc phần kiểm chứng trực tiếp`;
+        return `đợt rà soát độc lập của nó đọc xong phần kiểm chứng trực tiếp`;
       case "zh-Hans":
-        return `独立审查读取实测验证`;
+        return `独立审查读完实测验证`;
       case "zh-Hant":
-        return `獨立審查讀取實際驗證`;
+        return `獨立審查讀完實際驗證`;
       case "en-XA":
         return `[îţš îñðéþéñðéñţ ŕéṽîéŵ ŕéáðš îţš ļîṽé ṽáļîðáţîöñ ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -67439,23 +67650,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `يؤكد ${computer} النقل`;
       case "cs":
-        return `počítač ${computer} potvrdí přesun`;
+        return `${computer} potvrdí přesun`;
       case "de":
-        return `${computer} den Umzug bestätigt`;
+        return `der Umzug von ${computer} bestätigt ist`;
       case "es":
         return `${computer} confirme la mudanza`;
       case "fr":
         return `${computer} confirme le déplacement`;
       case "ja":
-        return `${computer} が移動を確認する`;
+        return `${computer} による移動の確認`;
       case "ko":
-        return `${computer}이(가) 이동을 확인하면`;
+        return `${computer}의 이동 확인`;
       case "pl":
-        return `komputer ${computer} potwierdza przeniesienie`;
+        return `${computer} potwierdzi przeniesienie`;
       case "pt-BR":
         return `${computer} confirmar a mudança`;
       case "ru":
-        return `компьютер ${computer} подтвердит перенос`;
+        return `${computer} подтвердит перенос`;
       case "vi":
         return `${computer} xác nhận việc di chuyển`;
       case "zh-Hans":
@@ -67579,6 +67790,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The allowance for ‬${model}‮ on ‬${computer}‮ is used up, and no reading says when it resets.‬`;
     }
     return `The allowance for ${model} on ${computer} is used up, and no reading says when it resets.`;
+  }
+  function crewmateMoveTurnEnds() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتهي الجولة الحالية لفرد طاقمها`;
+      case "cs":
+        return `skončí aktuální kolo jeho člena posádky`;
+      case "de":
+        return `der aktuelle Durchgang ihres Crewmitglieds endet`;
+      case "es":
+        return `termine el turno actual de su tripulante`;
+      case "fr":
+        return `le tour en cours de son équipier se termine`;
+      case "ja":
+        return `担当の乗組員の今のターンの終了`;
+      case "ko":
+        return `담당 선원의 현재 차례 종료`;
+      case "pl":
+        return `skończy się bieżąca tura jego członka załogi`;
+      case "pt-BR":
+        return `o turno atual do tripulante terminar`;
+      case "ru":
+        return `закончится текущий ход её члена экипажа`;
+      case "vi":
+        return `lượt hiện tại của thủy thủ kết thúc`;
+      case "zh-Hans":
+        return `船员的这一轮结束`;
+      case "zh-Hant":
+        return `船員的這一輪結束`;
+      case "en-XA":
+        return `[îţš çŕéŵɱáţé'š çûŕŕéñţ ţûŕñ éñðš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its crewmate's current turn ends‬`;
+    }
+    return `its crewmate's current turn ends`;
   }
   function crewmateNoOutput() {
     switch (currentLanguage()) {
@@ -141089,6 +141335,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `live validation`;
   }
+  function recordMoveCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء النقل`;
+      case "cs":
+        return `Zrušit přesun`;
+      case "de":
+        return `Umzug abbrechen`;
+      case "es":
+        return `Cancelar la mudanza`;
+      case "fr":
+        return `Annuler le déplacement`;
+      case "ja":
+        return `移動をキャンセル`;
+      case "ko":
+        return `옮기기 취소`;
+      case "pl":
+        return `Anuluj przeniesienie`;
+      case "pt-BR":
+        return `Cancelar mudança`;
+      case "ru":
+        return `Отменить перенос`;
+      case "vi":
+        return `Hủy chuyển`;
+      case "zh-Hans":
+        return `取消移动`;
+      case "zh-Hant":
+        return `取消移動`;
+      case "en-XA":
+        return `[Çáñçéļ ɱöṽé ~~~~]`;
+      case "ar-XB":
+        return `‮Cancel move‬`;
+    }
+    return `Cancel move`;
+  }
   function recordMoveCancelling(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -141125,6 +141406,244 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cancelling the move: it stays on ${computer} once ${computer} confirms. Messages to it wait until then.`;
   }
+  function recordMoveCancellingHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ إلغاء النقل: تبقى على هذا الحاسوب حالما يؤكد هذا الحاسوب ذلك. تنتظر الرسائل الموجهة إليها حتى ذلك الحين.`;
+      case "cs":
+        return `Přesun se ruší: úkol zůstane na tomto počítači, jakmile to tento počítač potvrdí. Zprávy pro něj do té doby počkají.`;
+      case "de":
+        return `Umzug wird abgebrochen: Sie bleibt auf diesem Computer, sobald dieser Computer es bestätigt. Nachrichten an sie warten bis dahin.`;
+      case "es":
+        return `Cancelando la mudanza: se queda en esta computadora cuando esta computadora lo confirme. Los mensajes para ella esperan hasta entonces.`;
+      case "fr":
+        return `Annulation du déplacement : elle reste sur cet ordinateur dès que cet ordinateur le confirme. Les messages qui lui sont adressés attendent jusque-là.`;
+      case "ja":
+        return `移動を取り消しています。このコンピューターが確認すると、このコンピューターに残ります。それまでメッセージは待機します。`;
+      case "ko":
+        return `이동을 취소하는 중이에요. 이 컴퓨터가 확인하면 이 컴퓨터에 남아요. 그때까지 메시지는 대기해요.`;
+      case "pl":
+        return `Anulowanie przeniesienia: zadanie zostaje na tym komputerze, gdy tylko ten komputer to potwierdzi. Do tego czasu wiadomości do niego czekają.`;
+      case "pt-BR":
+        return `Cancelando a mudança: ela fica neste computador quando este computador confirmar. As mensagens para ela esperam até lá.`;
+      case "ru":
+        return `Перенос отменяется: задача останется на этом компьютере, как только этот компьютер это подтвердит. Сообщения для неё подождут до тех пор.`;
+      case "vi":
+        return `Đang hủy việc di chuyển: tác vụ sẽ ở lại trên máy tính này sau khi máy tính này xác nhận. Tin nhắn gửi cho nó sẽ chờ đến lúc đó.`;
+      case "zh-Hans":
+        return `正在取消移动：这台电脑确认后，它留在这台电脑。在此之前，发给它的消息会等待。`;
+      case "zh-Hant":
+        return `正在取消移動：這台電腦確認後，它留在這台電腦。在此之前，傳給它的訊息會等待。`;
+      case "en-XA":
+        return `[Çáñçéļļîñĝ ţĥé ɱöṽé: îţ šţáýš öñ ţĥîš çöɱþûţéŕ öñçé ţĥîš çöɱþûţéŕ çöñƒîŕɱš. Ṁéššáĝéš ţö îţ ŵáîţ ûñţîļ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cancelling the move: it stays on this computer once this computer confirms. Messages to it wait until then.‬`;
+    }
+    return `Cancelling the move: it stays on this computer once this computer confirms. Messages to it wait until then.`;
+  }
+  function recordMoveConfirm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقل`;
+      case "cs":
+        return `Přesunout`;
+      case "de":
+        return `Verschieben`;
+      case "es":
+        return `Mover`;
+      case "fr":
+        return `Déplacer`;
+      case "ja":
+        return `移す`;
+      case "ko":
+        return `옮기기`;
+      case "pl":
+        return `Przenieś`;
+      case "pt-BR":
+        return `Mover`;
+      case "ru":
+        return `Перенести`;
+      case "vi":
+        return `Chuyển`;
+      case "zh-Hans":
+        return `移动`;
+      case "zh-Hant":
+        return `移動`;
+      case "en-XA":
+        return `[Ṁöṽé ~~]`;
+      case "ar-XB":
+        return `‮Move‬`;
+    }
+    return `Move`;
+  }
+  function recordMoveCrossing(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتقل الآن إلى ${to}.`;
+      case "cs":
+        return `Právě se přesouvá na ${to}.`;
+      case "de":
+        return `Sie zieht gerade zu ${to} um.`;
+      case "es":
+        return `Se está mudando a ${to}.`;
+      case "fr":
+        return `Déplacement vers ${to} en cours.`;
+      case "ja":
+        return `${to} へ移動しています。`;
+      case "ko":
+        return `${to}(으)로 옮겨 가는 중이에요.`;
+      case "pl":
+        return `Trwa przenoszenie na ${to}.`;
+      case "pt-BR":
+        return `Ela está indo para ${to} agora.`;
+      case "ru":
+        return `Сейчас переносится на ${to}.`;
+      case "vi":
+        return `Đang chuyển sang ${to}.`;
+      case "zh-Hans":
+        return `正在移到 ${to}。`;
+      case "zh-Hant":
+        return `正在移到 ${to}。`;
+      case "en-XA":
+        return `[Ṁöṽîñĝ ţö ${to} ñöŵ. ~~~~~]`;
+      case "ar-XB":
+        return `‮Moving to ‬${to}‮ now.‬`;
+    }
+    return `Moving to ${to} now.`;
+  }
+  function recordMoveHoursAgo(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `قبل ${count} ساعة`;
+          case "one":
+            return `قبل ${count} ساعة`;
+          case "two":
+            return `قبل ${count} ساعتين`;
+          case "few":
+            return `قبل ${count} ساعات`;
+          case "many":
+            return `قبل ${count} ساعةً`;
+          default:
+            return `قبل ${count} ساعة`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `před ${count} hodinou`;
+          case "few":
+            return `před ${count} hodinami`;
+          case "many":
+            return `před ${count} hodiny`;
+          default:
+            return `před ${count} hodinami`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `vor ${count} Stunde`;
+          default:
+            return `vor ${count} Stunden`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `hace ${count} hora`;
+          case "many":
+            return `hace ${count} de horas`;
+          default:
+            return `hace ${count} horas`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `il y a ${count} heure`;
+          case "many":
+            return `il y a ${count} heures`;
+          default:
+            return `il y a ${count} heures`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}時間前`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}시간 전`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} godzinę temu`;
+          case "few":
+            return `${count} godziny temu`;
+          case "many":
+            return `${count} godzin temu`;
+          default:
+            return `${count} godziny temu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `há ${count} hora`;
+          case "many":
+            return `há ${count} horas`;
+          default:
+            return `há ${count} horas`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} час назад`;
+          case "few":
+            return `${count} часа назад`;
+          case "many":
+            return `${count} часов назад`;
+          default:
+            return `${count} часа назад`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} giờ trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 小时前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 小時前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ĥöûŕ áĝö ~~~]`;
+          default:
+            return `[${count} ĥöûŕš áĝö ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ hour ago‬`;
+          default:
+            return `${count}‮ hours ago‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} hour ago`;
+      default:
+        return `${count} hours ago`;
+    }
+  }
   function recordMoveKeepsWorking() {
     switch (currentLanguage()) {
       case "ar":
@@ -141160,6 +141679,118 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `It keeps working until then.`;
   }
+  function recordMoveLastTry(input2) {
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `آخر محاولة: ${problem}.`;
+      case "cs":
+        return `Poslední pokus: ${problem}.`;
+      case "de":
+        return `Letzter Versuch: ${problem}.`;
+      case "es":
+        return `Último intento: ${problem}.`;
+      case "fr":
+        return `Dernière tentative : ${problem}.`;
+      case "ja":
+        return `前回の試行：${problem}。`;
+      case "ko":
+        return `지난 시도: ${problem}.`;
+      case "pl":
+        return `Ostatnia próba: ${problem}.`;
+      case "pt-BR":
+        return `Última tentativa: ${problem}.`;
+      case "ru":
+        return `Последняя попытка: ${problem}.`;
+      case "vi":
+        return `Lần thử trước: ${problem}.`;
+      case "zh-Hans":
+        return `上次尝试：${problem}。`;
+      case "zh-Hant":
+        return `上次嘗試：${problem}。`;
+      case "en-XA":
+        return `[Ļášţ ţŕý: ${problem}. ~~~~]`;
+      case "ar-XB":
+        return `‮Last try: ‬${problem}‮.‬`;
+    }
+    return `Last try: ${problem}.`;
+  }
+  function recordMoveLeavesBehind(input2) {
+    const commit = input2.commit;
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تكمل من الإيداع ${commit}. ما يحتفظ به ${computer} وحده يبقى هناك: الإيداعات اللاحقة، والتعديلات غير المودعة، والملفات التي لا يتتبعها git، وملفات مجلدات المهمة هناك.`;
+      case "cs":
+        return `Bude pokračovat od commitu ${commit}. Co má jen počítač ${computer}, zůstává tam: novější commity, úpravy bez commitu, soubory, které git nesleduje, a soubory v tamních složkách úkolu.`;
+      case "de":
+        return `Sie macht mit dem Commit ${commit} weiter. Was nur ${computer} hat, bleibt dort: spätere Commits, nicht committete Änderungen, Dateien, die git nicht verfolgt, und die Dateien in ihren Aufgabenordnern dort.`;
+      case "es":
+        return `Continúa desde la confirmación ${commit}. Lo que solo tiene ${computer} se queda allí: las confirmaciones posteriores, los cambios sin confirmar, los archivos que git no sigue y los archivos de sus carpetas de tarea allí.`;
+      case "fr":
+        return `Elle reprend à partir du commit ${commit}. Ce que seul ${computer} détient y reste : les commits suivants, les modifications non commitées, les fichiers que git ne suit pas et les fichiers de ses dossiers de tâche là-bas.`;
+      case "ja":
+        return `コミット ${commit} から続きます。${computer} だけが持っているものはそこに残ります：それ以降のコミット、コミットしていない編集、git が追跡していないファイル、そしてそこのタスクフォルダーのファイルです。`;
+      case "ko":
+        return `커밋 ${commit}부터 이어져요. ${computer}에만 있는 것은 그곳에 남아요: 그 이후의 커밋, 커밋하지 않은 편집, git이 추적하지 않는 파일, 그리고 그곳의 작업 폴더에 있는 파일이에요.`;
+      case "pl":
+        return `Będzie kontynuowane od commita ${commit}. To, co ma tylko komputer ${computer}, zostaje na nim: commity późniejsze niż ten, zmiany bez commita, pliki, których git nie śledzi, oraz pliki w tamtejszych folderach zadania.`;
+      case "pt-BR":
+        return `Ela continua a partir do commit ${commit}. O que só ${computer} tem fica lá: commits posteriores, edições sem commit, arquivos que o git não acompanha e os arquivos das pastas de tarefa dela lá.`;
+      case "ru":
+        return `Она продолжится с коммита ${commit}. Всё, что есть только на компьютере ${computer}, остаётся там: коммиты после этого, изменения без коммита, файлы, которые git не отслеживает, и файлы в папках задачи на нём.`;
+      case "vi":
+        return `Nó tiếp tục từ commit ${commit}. Những gì chỉ có trên ${computer} sẽ ở lại đó: các commit sau mốc đó, các chỉnh sửa chưa commit, các tệp git không theo dõi và các tệp trong thư mục tác vụ của nó ở đó.`;
+      case "zh-Hans":
+        return `它会从提交 ${commit} 继续。只有 ${computer} 持有的内容留在那里：之后的提交、未提交的修改、git 不跟踪的文件，以及那里任务文件夹中的文件。`;
+      case "zh-Hant":
+        return `它會從提交 ${commit} 繼續。只有 ${computer} 持有的內容留在那裡：之後的提交、未提交的修改、git 不追蹤的檔案，以及那裡任務資料夾中的檔案。`;
+      case "en-XA":
+        return `[Îţ çöñţîñûéš ƒŕöɱ çöɱɱîţ ${commit}. Ŵĥáţ öñļý ${computer} ĥöļðš šţáýš ţĥéŕé: çöɱɱîţš áƒţéŕ ţĥáţ öñé, éðîţš ñöţ çöɱɱîţţéð, ƒîļéš ĝîţ ðöéš ñöţ ţŕáçķ, áñð ţĥé ƒîļéš îñ îţš ţášķ ƒöļðéŕš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It continues from commit ‬${commit}‮. What only ‬${computer}‮ holds stays there: commits after that one, edits not committed, files git does not track, and the files in its task folders there.‬`;
+    }
+    return `It continues from commit ${commit}. What only ${computer} holds stays there: commits after that one, edits not committed, files git does not track, and the files in its task folders there.`;
+  }
+  function recordMoveLeavesBehindSince(input2) {
+    const ago = input2.ago;
+    const commit = input2.commit;
+    const computer = input2.computer;
+    const home = input2.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تكمل من الإيداع ${commit} الذي أعاده ${home} ${ago}. ما يحتفظ به ${computer} وحده يبقى هناك: الإيداعات اللاحقة، والتعديلات غير المودعة، والملفات التي لا يتتبعها git، وملفات مجلدات المهمة هناك.`;
+      case "cs":
+        return `Bude pokračovat od commitu ${commit}, který ${home} přenesl ${ago}. Co má jen počítač ${computer}, zůstává tam: novější commity, úpravy bez commitu, soubory, které git nesleduje, a soubory v tamních složkách úkolu.`;
+      case "de":
+        return `Sie macht mit dem Commit ${commit} weiter, der ${ago} von ${home} geholt wurde. Was nur ${computer} hat, bleibt dort: spätere Commits, nicht committete Änderungen, Dateien, die git nicht verfolgt, und die Dateien in ihren Aufgabenordnern dort.`;
+      case "es":
+        return `Continúa desde la confirmación ${commit}, que ${home} trajo ${ago}. Lo que solo tiene ${computer} se queda allí: las confirmaciones posteriores, los cambios sin confirmar, los archivos que git no sigue y los archivos de sus carpetas de tarea allí.`;
+      case "fr":
+        return `Elle reprend à partir du commit ${commit}, que ${home} a rapporté ${ago}. Ce que seul ${computer} détient y reste : les commits suivants, les modifications non commitées, les fichiers que git ne suit pas et les fichiers de ses dossiers de tâche là-bas.`;
+      case "ja":
+        return `コミット ${commit}（${ago}、${home}が持ち帰ったもの）から続きます。${computer} だけが持っているものはそこに残ります：それ以降のコミット、コミットしていない編集、git が追跡していないファイル、そしてそこのタスクフォルダーのファイルです。`;
+      case "ko":
+        return `${ago} ${home}에 가져온 커밋 ${commit}부터 이어져요. ${computer}에만 있는 것은 그곳에 남아요: 그 이후의 커밋, 커밋하지 않은 편집, git이 추적하지 않는 파일, 그리고 그곳의 작업 폴더에 있는 파일이에요.`;
+      case "pl":
+        return `Będzie kontynuowane od commita ${commit}, który ${home} pobrał ${ago}. To, co ma tylko komputer ${computer}, zostaje na nim: commity późniejsze niż ten, zmiany bez commita, pliki, których git nie śledzi, oraz pliki w tamtejszych folderach zadania.`;
+      case "pt-BR":
+        return `Ela continua a partir do commit ${commit}, que ${home} trouxe ${ago}. O que só ${computer} tem fica lá: commits posteriores, edições sem commit, arquivos que o git não acompanha e os arquivos das pastas de tarefa dela lá.`;
+      case "ru":
+        return `Она продолжится с коммита ${commit}, который ${home} забрал ${ago}. Всё, что есть только на компьютере ${computer}, остаётся там: коммиты после этого, изменения без коммита, файлы, которые git не отслеживает, и файлы в папках задачи на нём.`;
+      case "vi":
+        return `Nó tiếp tục từ commit ${commit}, được ${home} mang về ${ago}. Những gì chỉ có trên ${computer} sẽ ở lại đó: các commit sau mốc đó, các chỉnh sửa chưa commit, các tệp git không theo dõi và các tệp trong thư mục tác vụ của nó ở đó.`;
+      case "zh-Hans":
+        return `它会从提交 ${commit}（${ago}由${home}取回）继续。只有 ${computer} 持有的内容留在那里：之后的提交、未提交的修改、git 不跟踪的文件，以及那里任务文件夹中的文件。`;
+      case "zh-Hant":
+        return `它會從提交 ${commit}（${ago}由${home}帶回）繼續。只有 ${computer} 持有的內容留在那裡：之後的提交、未提交的修改、git 不追蹤的檔案，以及那裡任務資料夾中的檔案。`;
+      case "en-XA":
+        return `[Îţ çöñţîñûéš ƒŕöɱ çöɱɱîţ ${commit}, ŵĥîçĥ ${home} ƀŕöûĝĥţ ĥéŕé ${ago}. Ŵĥáţ öñļý ${computer} ĥöļðš šţáýš ţĥéŕé: çöɱɱîţš áƒţéŕ ţĥáţ öñé, éðîţš ñöţ çöɱɱîţţéð, ƒîļéš ĝîţ ðöéš ñöţ ţŕáçķ, áñð ţĥé ƒîļéš îñ îţš ţášķ ƒöļðéŕš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It continues from commit ‬${commit}‮, which ‬${home}‮ brought here ‬${ago}‮. What only ‬${computer}‮ holds stays there: commits after that one, edits not committed, files git does not track, and the files in its task folders there.‬`;
+    }
+    return `It continues from commit ${commit}, which ${home} brought here ${ago}. What only ${computer} holds stays there: commits after that one, edits not committed, files git does not track, and the files in its task folders there.`;
+  }
   function recordMoveMessagesWait() {
     switch (currentLanguage()) {
       case "ar":
@@ -141194,6 +141825,496 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Messages to it wait until it is open there.‬`;
     }
     return `Messages to it wait until it is open there.`;
+  }
+  function recordMoveMinutesAgo(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `قبل ${count} دقيقة`;
+          case "one":
+            return `قبل ${count} دقيقة`;
+          case "two":
+            return `قبل ${count} دقيقتين`;
+          case "few":
+            return `قبل ${count} دقائق`;
+          case "many":
+            return `قبل ${count} دقيقةً`;
+          default:
+            return `قبل ${count} دقيقة`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `před ${count} minutou`;
+          case "few":
+            return `před ${count} minutami`;
+          case "many":
+            return `před ${count} minuty`;
+          default:
+            return `před ${count} minutami`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `vor ${count} Minute`;
+          default:
+            return `vor ${count} Minuten`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `hace ${count} minuto`;
+          case "many":
+            return `hace ${count} de minutos`;
+          default:
+            return `hace ${count} minutos`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `il y a ${count} minute`;
+          case "many":
+            return `il y a ${count} minutes`;
+          default:
+            return `il y a ${count} minutes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}分前`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}분 전`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} minutę temu`;
+          case "few":
+            return `${count} minuty temu`;
+          case "many":
+            return `${count} minut temu`;
+          default:
+            return `${count} minuty temu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `há ${count} minuto`;
+          case "many":
+            return `há ${count} minutos`;
+          default:
+            return `há ${count} minutos`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} минуту назад`;
+          case "few":
+            return `${count} минуты назад`;
+          case "many":
+            return `${count} минут назад`;
+          default:
+            return `${count} минуты назад`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} phút trước`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 分钟前`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 分鐘前`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ɱîñûţé áĝö ~~~~]`;
+          default:
+            return `[${count} ɱîñûţéš áĝö ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ minute ago‬`;
+          default:
+            return `${count}‮ minutes ago‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} minute ago`;
+      default:
+        return `${count} minutes ago`;
+    }
+  }
+  function recordMoveNamedComputer(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${computer}`;
+      case "cs":
+        return `počítač ${computer}`;
+      case "de":
+        return `${computer}`;
+      case "es":
+        return `${computer}`;
+      case "fr":
+        return `${computer}`;
+      case "ja":
+        return `${computer}`;
+      case "ko":
+        return `${computer}`;
+      case "pl":
+        return `komputer ${computer}`;
+      case "pt-BR":
+        return `${computer}`;
+      case "ru":
+        return `компьютер ${computer}`;
+      case "vi":
+        return `${computer}`;
+      case "zh-Hans":
+        return `${computer}`;
+      case "zh-Hant":
+        return `${computer}`;
+      case "en-XA":
+        return `[${computer} ]`;
+      case "ar-XB":
+        return `${computer}`;
+    }
+    return `${computer}`;
+  }
+  function recordMoveOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النقل إلى حاسوب`;
+      case "cs":
+        return `Přesunout na počítač`;
+      case "de":
+        return `Auf einen Computer verschieben`;
+      case "es":
+        return `Mover a una computadora`;
+      case "fr":
+        return `Déplacer vers un ordinateur`;
+      case "ja":
+        return `コンピューターへ移す`;
+      case "ko":
+        return `컴퓨터로 옮기기`;
+      case "pl":
+        return `Przenieś na komputer`;
+      case "pt-BR":
+        return `Mover para um computador`;
+      case "ru":
+        return `Перенести на компьютер`;
+      case "vi":
+        return `Chuyển sang một máy tính`;
+      case "zh-Hans":
+        return `移到一台电脑`;
+      case "zh-Hant":
+        return `移到另一台電腦`;
+      case "en-XA":
+        return `[Ṁöṽé ţö á çöɱþûţéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Move to a computer‬`;
+    }
+    return `Move to a computer`;
+  }
+  function recordMoveOutOfReach(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${computer} خارج المتناول.`;
+      case "cs":
+        return `Počítač ${computer} je mimo dosah.`;
+      case "de":
+        return `${computer} ist außer Reichweite.`;
+      case "es":
+        return `${computer} está fuera de alcance.`;
+      case "fr":
+        return `${computer} est hors de portée.`;
+      case "ja":
+        return `${computer} と連絡がつきません。`;
+      case "ko":
+        return `${computer}에 연락이 닿지 않아요.`;
+      case "pl":
+        return `Komputer ${computer} jest poza zasięgiem.`;
+      case "pt-BR":
+        return `${computer} está fora de alcance.`;
+      case "ru":
+        return `Компьютер ${computer} вне досягаемости.`;
+      case "vi":
+        return `${computer} đang ngoài tầm với.`;
+      case "zh-Hans":
+        return `${computer} 无法联系。`;
+      case "zh-Hant":
+        return `${computer} 連絡不上。`;
+      case "en-XA":
+        return `[${computer} îš öûţ öƒ ŕéáçĥ. ~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ is out of reach.‬`;
+    }
+    return `${computer} is out of reach.`;
+  }
+  function recordMoveRetiring(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقلت إلى ${to}. تجري إزالة نسخة العمل التي تركتها على ${from}.`;
+      case "cs":
+        return `Přesunuto na ${to}. Předchozí pracovní kopii odstraňuje ${from}.`;
+      case "de":
+        return `Sie ist zu ${to} umgezogen. Die Arbeitskopie, die sie auf ${from} zurückließ, wird entfernt.`;
+      case "es":
+        return `Se mudó a ${to}. Se está quitando la copia de trabajo que dejó en ${from}.`;
+      case "fr":
+        return `Elle est passée sur ${to}. Suppression de la copie de travail laissée sur ${from}.`;
+      case "ja":
+        return `${to} へ移りました。${from} に残った作業コピーを削除しています。`;
+      case "ko":
+        return `${to}(으)로 옮겨 갔어요. ${from}에 남은 작업 사본을 제거하는 중이에요.`;
+      case "pl":
+        return `Przeniesiono na ${to}. Poprzednią kopię roboczą usuwa ${from}.`;
+      case "pt-BR":
+        return `Ela foi para ${to}. A cópia de trabalho anterior está sendo removida por ${from}.`;
+      case "ru":
+        return `Перенесена на ${to}. Прежнюю рабочую копию удаляет ${from}.`;
+      case "vi":
+        return `Đã chuyển sang ${to}. Đang gỡ bản sao làm việc nó để lại trên ${from}.`;
+      case "zh-Hans":
+        return `已移到 ${to}。正在移除它留在 ${from} 上的工作副本。`;
+      case "zh-Hant":
+        return `已移到 ${to}。正在移除它留在 ${from} 上的工作副本。`;
+      case "en-XA":
+        return `[Ṁöṽéð ţö ${to}. Ŕéɱöṽîñĝ ţĥé ŵöŕķîñĝ çöþý îţ ļéƒţ öñ ${from}. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Moved to ‬${to}‮. Removing the working copy it left on ‬${from}‮.‬`;
+    }
+    return `Moved to ${to}. Removing the working copy it left on ${from}.`;
+  }
+  function recordMoveStarts(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتقل إلى ${to}.`;
+      case "cs":
+        return `Přesune se na ${to}.`;
+      case "de":
+        return `Sie zieht zu ${to} um.`;
+      case "es":
+        return `Se muda a ${to}.`;
+      case "fr":
+        return `Elle passe sur ${to}.`;
+      case "ja":
+        return `${to} へ移ります。`;
+      case "ko":
+        return `${to}(으)로 옮겨 가요.`;
+      case "pl":
+        return `Zostanie przeniesione na ${to}.`;
+      case "pt-BR":
+        return `Ela vai para ${to}.`;
+      case "ru":
+        return `Переносится на ${to}.`;
+      case "vi":
+        return `Tác vụ sẽ chuyển sang ${to}.`;
+      case "zh-Hans":
+        return `它会移到 ${to}。`;
+      case "zh-Hant":
+        return `它會移到 ${to}。`;
+      case "en-XA":
+        return `[Ṁöṽîñĝ ţö ${to}. ~~~~]`;
+      case "ar-XB":
+        return `‮Moving to ‬${to}‮.‬`;
+    }
+    return `Moving to ${to}.`;
+  }
+  function recordMoveTaskTo(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقل ${key} إلى`;
+      case "cs":
+        return `Přesunout ${key} na`;
+      case "de":
+        return `${key} verschieben auf`;
+      case "es":
+        return `Mover ${key} a`;
+      case "fr":
+        return `Déplacer ${key} vers`;
+      case "ja":
+        return `${key} の移動先`;
+      case "ko":
+        return `${key} 옮길 곳`;
+      case "pl":
+        return `Przenieś ${key} na`;
+      case "pt-BR":
+        return `Mover ${key} para`;
+      case "ru":
+        return `Перенести ${key} на`;
+      case "vi":
+        return `Chuyển ${key} sang`;
+      case "zh-Hans":
+        return `把 ${key} 移到`;
+      case "zh-Hant":
+        return `把 ${key} 移到`;
+      case "en-XA":
+        return `[Ṁöṽé ${key} ţö ~~~]`;
+      case "ar-XB":
+        return `‮Move ‬${key}‮ to‬`;
+    }
+    return `Move ${key} to`;
+  }
+  function recordMoveThisComputer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الحاسوب`;
+      case "cs":
+        return `tento počítač`;
+      case "de":
+        return `diesen Computer`;
+      case "es":
+        return `esta computadora`;
+      case "fr":
+        return `cet ordinateur`;
+      case "ja":
+        return `このコンピューター`;
+      case "ko":
+        return `이 컴퓨터`;
+      case "pl":
+        return `ten komputer`;
+      case "pt-BR":
+        return `este computador`;
+      case "ru":
+        return `этот компьютер`;
+      case "vi":
+        return `máy tính này`;
+      case "zh-Hans":
+        return `这台电脑`;
+      case "zh-Hant":
+        return `這台電腦`;
+      case "en-XA":
+        return `[ţĥîš çöɱþûţéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮this computer‬`;
+    }
+    return `this computer`;
+  }
+  function recordMoveTo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النقل إلى`;
+      case "cs":
+        return `Přesunout na`;
+      case "de":
+        return `Verschieben auf`;
+      case "es":
+        return `Mover a`;
+      case "fr":
+        return `Déplacer vers`;
+      case "ja":
+        return `移動先`;
+      case "ko":
+        return `옮길 곳`;
+      case "pl":
+        return `Przenieś na`;
+      case "pt-BR":
+        return `Mover para`;
+      case "ru":
+        return `Перенести на`;
+      case "vi":
+        return `Chuyển sang`;
+      case "zh-Hans":
+        return `移到`;
+      case "zh-Hant":
+        return `移到`;
+      case "en-XA":
+        return `[Ṁöṽé ţö ~~~]`;
+      case "ar-XB":
+        return `‮Move to‬`;
+    }
+    return `Move to`;
+  }
+  function recordMoveWaits(input2) {
+    const to = input2.to;
+    const waits = input2.waits;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتقل إلى ${to} حالما ${waits}.`;
+      case "cs":
+        return `Přesune se na ${to}, až ${waits}.`;
+      case "de":
+        return `Sie zieht zu ${to} um, sobald ${waits}.`;
+      case "es":
+        return `Se muda a ${to} cuando ${waits}.`;
+      case "fr":
+        return `Elle passe sur ${to} dès que ${waits}.`;
+      case "ja":
+        return `${waits}後、${to} へ移ります。`;
+      case "ko":
+        return `${waits} 후 ${to}(으)로 옮겨 가요.`;
+      case "pl":
+        return `Zostanie przeniesione na ${to}, gdy ${waits}.`;
+      case "pt-BR":
+        return `Ela vai para ${to} quando ${waits}.`;
+      case "ru":
+        return `Перенесётся на ${to}, когда ${waits}.`;
+      case "vi":
+        return `Tác vụ sẽ chuyển sang ${to} khi ${waits}.`;
+      case "zh-Hans":
+        return `${waits}后，它会移到 ${to}。`;
+      case "zh-Hant":
+        return `${waits}後，它會移到 ${to}。`;
+      case "en-XA":
+        return `[Ṁöṽéš ţö ${to} öñçé ${waits}. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Moves to ‬${to}‮ once ‬${waits}‮.‬`;
+    }
+    return `Moves to ${to} once ${waits}.`;
+  }
+  function recordMoveWithout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النقل بدونه`;
+      case "cs":
+        return `Přesunout bez toho`;
+      case "de":
+        return `Ohne das verschieben`;
+      case "es":
+        return `Mover sin eso`;
+      case "fr":
+        return `Déplacer sans cela`;
+      case "ja":
+        return `それなしで移す`;
+      case "ko":
+        return `그것 없이 옮기기`;
+      case "pl":
+        return `Przenieś bez tego`;
+      case "pt-BR":
+        return `Mover sem isso`;
+      case "ru":
+        return `Перенести без этого`;
+      case "vi":
+        return `Chuyển mà không có phần đó`;
+      case "zh-Hans":
+        return `不带它移动`;
+      case "zh-Hant":
+        return `不帶它移動`;
+      case "en-XA":
+        return `[Ṁöṽé ŵîţĥöûţ îţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Move without it‬`;
+    }
+    return `Move without it`;
   }
   function recordMovedAfterSafeguards(input2) {
     const from = input2.from;
@@ -315946,9 +317067,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateMoveCancelAsked,
     crewmateMoveCancelConfirmed,
     crewmateMoveCancelled,
+    crewmateMoveCommandsFinish,
+    crewmateMoveComputerInReach,
+    crewmateMoveMergeSettles,
+    crewmateMoveModelSwitchEnds,
     crewmateMoveNoAnswer,
     crewmateMoveNoAnswerWaiting,
     crewmateMoveNotStarted,
+    crewmateMovePageCloses,
     crewmateMoveRefusedBranchCheckedOut,
     crewmateMoveRefusedBranchHoldsMore,
     crewmateMoveRefusedBranchOtherTask,
@@ -315961,11 +317087,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateMoveRefusedSpace,
     crewmateMoveRefusedUnreachable,
     crewmateMoveReviewAsksFirstmate,
+    crewmateMoveReviewFinishes,
     crewmateMoveReviewReadsValidation,
     crewmateMoveSourceConfirms,
     crewmateMoveSourceSilent,
     crewmateMoveSpentThere,
     crewmateMoveSpentThereUnread,
+    crewmateMoveTurnEnds,
     crewmateNoOutput,
     crewmateNoResult,
     crewmateOpen,
@@ -317897,9 +319025,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordMoreGoesInto,
     recordMoreKnowledge,
     recordMoreValidation,
+    recordMoveCancel,
     recordMoveCancelling,
+    recordMoveCancellingHere,
+    recordMoveConfirm,
+    recordMoveCrossing,
+    recordMoveHoursAgo,
     recordMoveKeepsWorking,
+    recordMoveLastTry,
+    recordMoveLeavesBehind,
+    recordMoveLeavesBehindSince,
     recordMoveMessagesWait,
+    recordMoveMinutesAgo,
+    recordMoveNamedComputer,
+    recordMoveOpen,
+    recordMoveOutOfReach,
+    recordMoveRetiring,
+    recordMoveStarts,
+    recordMoveTaskTo,
+    recordMoveThisComputer,
+    recordMoveTo,
+    recordMoveWaits,
+    recordMoveWithout,
     recordMovedAfterSafeguards,
     recordMovedFromTo,
     recordMovedJoined,
@@ -323959,9 +325106,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateMoveCancelAsked": ["from", "to"],
     "crewmateMoveCancelConfirmed": ["computer"],
     "crewmateMoveCancelled": ["from", "to"],
+    "crewmateMoveCommandsFinish": [],
+    "crewmateMoveComputerInReach": ["computer"],
+    "crewmateMoveMergeSettles": [],
+    "crewmateMoveModelSwitchEnds": [],
     "crewmateMoveNoAnswer": ["computer", "error"],
     "crewmateMoveNoAnswerWaiting": ["computer", "error"],
     "crewmateMoveNotStarted": ["from", "reason", "to"],
+    "crewmateMovePageCloses": [],
     "crewmateMoveRefusedBranchCheckedOut": ["branch"],
     "crewmateMoveRefusedBranchHoldsMore": ["branch"],
     "crewmateMoveRefusedBranchOtherTask": ["branch"],
@@ -323974,11 +325126,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateMoveRefusedSpace": ["free", "need"],
     "crewmateMoveRefusedUnreachable": [],
     "crewmateMoveReviewAsksFirstmate": [],
+    "crewmateMoveReviewFinishes": [],
     "crewmateMoveReviewReadsValidation": [],
     "crewmateMoveSourceConfirms": ["computer"],
     "crewmateMoveSourceSilent": ["computer"],
     "crewmateMoveSpentThere": ["computer", "model", "time"],
     "crewmateMoveSpentThereUnread": ["computer", "model"],
+    "crewmateMoveTurnEnds": [],
     "crewmateNoOutput": [],
     "crewmateNoResult": [],
     "crewmateOpen": [],
@@ -325910,9 +327064,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordMoreGoesInto": [],
     "recordMoreKnowledge": ["count"],
     "recordMoreValidation": [],
+    "recordMoveCancel": [],
     "recordMoveCancelling": ["computer"],
+    "recordMoveCancellingHere": [],
+    "recordMoveConfirm": [],
+    "recordMoveCrossing": ["to"],
+    "recordMoveHoursAgo": ["count"],
     "recordMoveKeepsWorking": [],
+    "recordMoveLastTry": ["problem"],
+    "recordMoveLeavesBehind": ["commit", "computer"],
+    "recordMoveLeavesBehindSince": ["ago", "commit", "computer", "home"],
     "recordMoveMessagesWait": [],
+    "recordMoveMinutesAgo": ["count"],
+    "recordMoveNamedComputer": ["computer"],
+    "recordMoveOpen": [],
+    "recordMoveOutOfReach": ["computer"],
+    "recordMoveRetiring": ["from", "to"],
+    "recordMoveStarts": ["to"],
+    "recordMoveTaskTo": ["key"],
+    "recordMoveThisComputer": [],
+    "recordMoveTo": [],
+    "recordMoveWaits": ["to", "waits"],
+    "recordMoveWithout": [],
     "recordMovedAfterSafeguards": ["from", "to"],
     "recordMovedFromTo": ["from", "to"],
     "recordMovedJoined": ["key", "project"],
@@ -355020,6 +356193,8 @@ ${startersHtml()}`;
     to: string(),
     state: _enum(["waiting", "moving", "retiring"]),
     waitingFor: array(string()),
+    /** `waitingFor`'s facts in the same order, for a window to word in its own language. */
+    waitingForSaid: array(saidSchema).optional(),
     problem: string().optional(),
     /**
      * A waiting move whose computer went out of reach: what stays behind if
@@ -355027,6 +356202,7 @@ ${startersHtml()}`;
      * by device id or `this-mac` for that move. Absent otherwise.
      */
     leftBehind: string().optional(),
+    leftBehindSaid: saidSchema.optional(),
     toId: string().optional(),
     /**
      * What happens to messages to the task now: `wait` while the move holds
@@ -355047,7 +356223,9 @@ ${startersHtml()}`;
     id: string(),
     name: string(),
     /** Absent when it can take the task now. */
-    unavailable: string().optional()
+    unavailable: string().optional(),
+    /** The fact `unavailable` was worded from; absent for a reason that is English alone. */
+    unavailableSaid: saidSchema.optional()
   });
   discriminatedUnion("ok", [
     object({
@@ -355059,7 +356237,8 @@ ${startersHtml()}`;
        * it moves now, in one line, which the move must leave behind. Absent
        * when that computer is in reach.
        */
-      leftBehind: string().optional()
+      leftBehind: string().optional(),
+      leftBehindSaid: saidSchema.optional()
     }),
     object({ ok: literal(false), text: string().min(1) })
   ]);

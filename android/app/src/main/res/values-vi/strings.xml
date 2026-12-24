@@ -1873,9 +1873,14 @@
     <string name="crewmateMoveCancelAsked">Đang hủy việc chuyển sang %2$s; tác vụ sẽ ở lại trên %1$s khi %1$s xác nhận hủy</string>
     <string name="crewmateMoveCancelConfirmed">%1$s đã xác nhận hủy, nên tác vụ ở lại đó</string>
     <string name="crewmateMoveCancelled">Việc chuyển sang %2$s đã bị hủy; tác vụ ở lại trên %1$s</string>
+    <string name="crewmateMoveCommandsFinish">các lệnh nó đã chạy hoàn tất</string>
+    <string name="crewmateMoveComputerInReach">%1$s ở trong tầm với</string>
+    <string name="crewmateMoveMergeSettles">việc gộp của nó hoàn tất</string>
+    <string name="crewmateMoveModelSwitchEnds">việc chuyển sang mô hình khác hoàn tất</string>
     <string name="crewmateMoveNoAnswer">%1$s chưa trả lời liệu có nhận được tác vụ không (%2$s). Hãy yêu cầu lại khi máy trả lời.</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s chưa trả lời liệu có nhận được tác vụ không (%2$s). Việc chuyển sẽ chờ và hỏi lại.</string>
     <string name="crewmateMoveNotStarted">Việc chuyển sang %3$s chưa bắt đầu: %2$s Tác vụ ở lại trên %1$s.</string>
+    <string name="crewmateMovePageCloses">trình duyệt của nó được đóng</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">Nhánh %1$s đang được checkout trong một bản sao làm việc khác ở nơi tác vụ chuyển đến, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi không còn bản sao làm việc nào ở đó checkout nhánh này.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">Nhánh %1$s ở nơi tác vụ chuyển đến có commit mà tác vụ này không có, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn hoặc chỉ chứa commit mà tác vụ có.</string>
     <string name="crewmateMoveRefusedBranchOtherTask">Nhánh %1$s ở nơi tác vụ chuyển đến thuộc về một tác vụ khác, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn.</string>
@@ -1887,12 +1892,14 @@
     <string name="crewmateMoveRefusedOtherOrigin">Máy tính mà tác vụ chuyển đến giữ một bản clone của dự án từ địa chỉ khác. Tác vụ chuyển đến đó khi bản clone đó được xóa.</string>
     <string name="crewmateMoveRefusedSpace">Máy tính mà tác vụ chuyển đến còn trống %1$s ở nơi đặt bản sao làm việc, và công việc của tác vụ cần khoảng %2$s. Tác vụ chuyển đến đó khi trống được chừng ấy.</string>
     <string name="crewmateMoveRefusedUnreachable">Máy tính mà tác vụ chuyển đến không kết nối được tới nơi lưu dự án, nên không thể tạo bản sao làm việc của tác vụ. Tác vụ chuyển đến đó khi máy tính đó lấy được dự án, chẳng hạn khi đã đăng nhập ở nơi lưu dự án.</string>
-    <string name="crewmateMoveReviewAsksFirstmate">thuyền phó của bạn trả lời đánh giá độc lập</string>
-    <string name="crewmateMoveReviewReadsValidation">đánh giá độc lập đọc phần kiểm chứng trực tiếp</string>
+    <string name="crewmateMoveReviewAsksFirstmate">thuyền phó của bạn trả lời đợt rà soát độc lập của nó</string>
+    <string name="crewmateMoveReviewFinishes">đợt rà soát độc lập của nó hoàn tất</string>
+    <string name="crewmateMoveReviewReadsValidation">đợt rà soát độc lập của nó đọc xong phần kiểm chứng trực tiếp</string>
     <string name="crewmateMoveSourceConfirms">%1$s xác nhận việc di chuyển</string>
     <string name="crewmateMoveSourceSilent">%1$s đang kết nối nhưng không phản hồi, nên việc di chuyển không thể tiếp tục ở đó</string>
     <string name="crewmateMoveSpentThere">Hạn mức cho %2$s trên %1$s đã dùng hết; hạn mức đặt lại lúc %3$s.</string>
     <string name="crewmateMoveSpentThereUnread">Hạn mức cho %2$s trên %1$s đã dùng hết, và chưa có lần đọc hạn mức nào cho biết khi nào đặt lại.</string>
+    <string name="crewmateMoveTurnEnds">lượt hiện tại của thủy thủ kết thúc</string>
     <string name="crewmateNoOutput">không có đầu ra</string>
     <string name="crewmateNoResult">không có kết quả</string>
     <string name="crewmateOpen">mở</string>
@@ -5256,9 +5263,32 @@
         <item quantity="other">kiến thức %1$s</item>
     </plurals>
     <string name="recordMoreValidation">kiểm chứng trực tiếp</string>
+    <string name="recordMoveCancel">Hủy chuyển</string>
     <string name="recordMoveCancelling">Đang hủy việc di chuyển: tác vụ sẽ ở lại trên %1$s sau khi %1$s xác nhận. Tin nhắn gửi cho nó sẽ chờ đến lúc đó.</string>
+    <string name="recordMoveCancellingHere">Đang hủy việc di chuyển: tác vụ sẽ ở lại trên máy tính này sau khi máy tính này xác nhận. Tin nhắn gửi cho nó sẽ chờ đến lúc đó.</string>
+    <string name="recordMoveConfirm">Chuyển</string>
+    <string name="recordMoveCrossing">Đang chuyển sang %1$s.</string>
+    <plurals name="recordMoveHoursAgo">
+        <item quantity="other">%1$s giờ trước</item>
+    </plurals>
     <string name="recordMoveKeepsWorking">Tác vụ vẫn tiếp tục làm việc cho đến lúc đó.</string>
+    <string name="recordMoveLastTry">Lần thử trước: %1$s.</string>
+    <string name="recordMoveLeavesBehind">Nó tiếp tục từ commit %1$s. Những gì chỉ có trên %2$s sẽ ở lại đó: các commit sau mốc đó, các chỉnh sửa chưa commit, các tệp git không theo dõi và các tệp trong thư mục tác vụ của nó ở đó.</string>
+    <string name="recordMoveLeavesBehindSince">Nó tiếp tục từ commit %2$s, được %4$s mang về %1$s. Những gì chỉ có trên %3$s sẽ ở lại đó: các commit sau mốc đó, các chỉnh sửa chưa commit, các tệp git không theo dõi và các tệp trong thư mục tác vụ của nó ở đó.</string>
     <string name="recordMoveMessagesWait">Tin nhắn gửi cho tác vụ sẽ chờ cho đến khi nó mở ở đó.</string>
+    <plurals name="recordMoveMinutesAgo">
+        <item quantity="other">%1$s phút trước</item>
+    </plurals>
+    <string name="recordMoveNamedComputer">%1$s</string>
+    <string name="recordMoveOpen">Chuyển sang một máy tính</string>
+    <string name="recordMoveOutOfReach">%1$s đang ngoài tầm với.</string>
+    <string name="recordMoveRetiring">Đã chuyển sang %2$s. Đang gỡ bản sao làm việc nó để lại trên %1$s.</string>
+    <string name="recordMoveStarts">Tác vụ sẽ chuyển sang %1$s.</string>
+    <string name="recordMoveTaskTo">Chuyển %1$s sang</string>
+    <string name="recordMoveThisComputer">máy tính này</string>
+    <string name="recordMoveTo">Chuyển sang</string>
+    <string name="recordMoveWaits">Tác vụ sẽ chuyển sang %1$s khi %2$s.</string>
+    <string name="recordMoveWithout">Chuyển mà không có phần đó</string>
     <string name="recordMovedAfterSafeguards">Đã chuyển từ %1$s sang %2$s sau khi cơ chế bảo vệ của %1$s chặn một câu trả lời.</string>
     <string name="recordMovedFromTo">Đã chuyển từ %1$s sang %2$s.</string>
     <string name="recordMovedJoined">đã chuyển vào dự án %2$s, vẫn giữ %1$s</string>

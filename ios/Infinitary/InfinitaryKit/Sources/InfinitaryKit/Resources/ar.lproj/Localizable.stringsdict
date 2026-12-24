@@ -4491,6 +4491,54 @@
       <string>المعرفة: %1$ld</string>
     </dict>
   </dict>
+  <key>recordMoveHoursAgo</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>قبل %1$ld ساعة</string>
+      <key>one</key>
+      <string>قبل %1$ld ساعة</string>
+      <key>two</key>
+      <string>قبل %1$ld ساعتين</string>
+      <key>few</key>
+      <string>قبل %1$ld ساعات</string>
+      <key>many</key>
+      <string>قبل %1$ld ساعةً</string>
+      <key>other</key>
+      <string>قبل %1$ld ساعة</string>
+    </dict>
+  </dict>
+  <key>recordMoveMinutesAgo</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>قبل %1$ld دقيقة</string>
+      <key>one</key>
+      <string>قبل %1$ld دقيقة</string>
+      <key>two</key>
+      <string>قبل %1$ld دقيقتين</string>
+      <key>few</key>
+      <string>قبل %1$ld دقائق</string>
+      <key>many</key>
+      <string>قبل %1$ld دقيقةً</string>
+      <key>other</key>
+      <string>قبل %1$ld دقيقة</string>
+    </dict>
+  </dict>
   <key>recordNoteCrewAnsweringAgain</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

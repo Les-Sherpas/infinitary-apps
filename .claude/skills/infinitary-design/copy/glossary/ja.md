@@ -50,6 +50,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | call (a voice call with the first mate) | 通話 | Kept apart from 呼び出し, one request an integration sends. |
 | call (one request an integration action sends) | 呼び出し | 「呼び出しを停止」. |
 | Can run your first mate, Runs your first mate (a computer's switches) | 一等航海士を実行できる; 一等航海士を実行している | Same verb as the runner's fixed reason. |
+| Cancel move (a task's move that waits) | 移動をキャンセル | The record's button while the move waits. |
 | captain | 船長 | The usual word for a ship's captain, used as a form of address (「ようこそ、船長」). |
 | card | カード | Plain loanword. |
 | Careful | 慎重 | Rigor level. |
@@ -177,6 +178,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | model | モデル | Standard. |
 | Motion (macOS's Accessibility page, macOS 26 and later) | 視差効果 | macOS's own Japanese name for the page, used only in the path to Reduce motion; never モーション. |
 | mount (a FUSE file system's, on Linux) | マウント | |
+| Move to a computer (the button on a task's record) | コンピューターへ移す | Opens the picker beside 移動先; its confirm button is 移す. |
 | Move without it (a task's move, when the computer it runs on is out of reach) | それなしで移す | The record's button beside Cancel move; "it" is what stays behind on the other computer. |
 | Mute / Unmute (on a call) | ミュート / ミュートを解除 | The call controls; 「ミュート中」 while muted. |
 | Not now | 今はしない | Consent button. |

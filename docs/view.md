@@ -415,6 +415,8 @@ The first mate's core writes its own computer as this computer (`HERE`, `src/sha
   The body is markup, so the name goes in escaped, and the change bars' marks move with the words before them (`namedCard`, `src/shared/namedCards.ts`).
   A phone gets the same cards named by the first mate's computer itself, which names them before it answers or pushes them on the phone's connection (`phoneNamed`, `src/core/connection/phoneNamed.ts`), and the push that tells a phone of a new card names it before sealing it (`cardNotifiers`' `homeName`, `docs/phone-push.md`).
 
+A task's move to another computer is worded by the window from its facts, so the window names the first mate's computer itself: where the move stands, the computers it can go to and what stays behind (`useHereAs` and `useSaidAs` in `src/renderer/src/devices/useFirstMatePlace.ts`; `docs/i18n.md`, "Saved facts").
+
 `hereAs` names this computer in every catalog language, not only English: `HERE_IN` lists each language's forms, a case that needs a preposition included, such as German's "dieses Computers" or Portuguese's "neste computador" (`docs/i18n.md`, "This computer by its name").
 The computers readings (`computers.resources`) label the first mate's computer by its own name, with `computerId` still null, since every window draws the same readings, and Activity's resource lines name it the same way.
 

@@ -2035,9 +2035,14 @@
     <string name="crewmateMoveCancelAsked">A mudança para %2$s está sendo cancelada; ela fica em %1$s quando %1$s confirmar o cancelamento</string>
     <string name="crewmateMoveCancelConfirmed">%1$s confirmou o cancelamento, então ela fica lá</string>
     <string name="crewmateMoveCancelled">A mudança para %2$s foi cancelada; ela fica em %1$s</string>
+    <string name="crewmateMoveCommandsFinish">os comandos que ela iniciou terminarem</string>
+    <string name="crewmateMoveComputerInReach">%1$s estiver ao alcance</string>
+    <string name="crewmateMoveMergeSettles">a mesclagem dela for concluída</string>
+    <string name="crewmateMoveModelSwitchEnds">a troca dela para outro modelo terminar</string>
     <string name="crewmateMoveNoAnswer">%1$s não respondeu se pode receber a tarefa (%2$s). Peça de novo quando responder.</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s não respondeu se pode receber a tarefa (%2$s). A mudança espera e pergunta de novo.</string>
     <string name="crewmateMoveNotStarted">A mudança para %3$s não começou: %2$s Ela fica em %1$s.</string>
+    <string name="crewmateMovePageCloses">o navegador dela for fechado</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">O branch %1$s está em uso em outra cópia de trabalho para onde esta tarefa vai, então a mudança o deixou como estava. A tarefa vai para lá quando nenhuma cópia de trabalho lá estiver usando esse branch.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">O branch %1$s para onde esta tarefa vai tem commits que esta tarefa não tem, então a mudança o deixou como estava. A tarefa vai para lá quando esse branch sumir ou tiver só commits que a tarefa tem.</string>
     <string name="crewmateMoveRefusedBranchOtherTask">O branch %1$s para onde esta tarefa vai pertence a outra tarefa, então a mudança o deixou como estava. A tarefa vai para lá quando esse branch sumir.</string>
@@ -2050,11 +2055,13 @@
     <string name="crewmateMoveRefusedSpace">O computador de destino tem %1$s livres onde fica a cópia de trabalho da tarefa, e o trabalho da tarefa precisa de cerca de %2$s. A tarefa vai para lá quando houver esse espaço livre.</string>
     <string name="crewmateMoveRefusedUnreachable">O computador de destino não conseguiu alcançar o projeto onde ele fica, então não conseguiu criar a cópia de trabalho da tarefa. A tarefa vai para lá quando esse computador conseguir buscar o projeto, por exemplo depois de entrar na conta onde o projeto fica.</string>
     <string name="crewmateMoveReviewAsksFirstmate">seu imediato responder à revisão independente</string>
+    <string name="crewmateMoveReviewFinishes">a revisão independente terminar</string>
     <string name="crewmateMoveReviewReadsValidation">a revisão independente ler a validação ao vivo</string>
     <string name="crewmateMoveSourceConfirms">%1$s confirmar a mudança</string>
     <string name="crewmateMoveSourceSilent">%1$s está conectado, mas não responde, então a mudança não pode continuar lá</string>
     <string name="crewmateMoveSpentThere">A franquia de %2$s em %1$s acabou; ela renova às %3$s.</string>
     <string name="crewmateMoveSpentThereUnread">A franquia de %2$s em %1$s acabou, e nenhuma leitura diz quando ela renova.</string>
+    <string name="crewmateMoveTurnEnds">o turno atual do tripulante terminar</string>
     <string name="crewmateNoOutput">sem saída</string>
     <string name="crewmateNoResult">sem resultado</string>
     <string name="crewmateOpen">abrir</string>
@@ -5630,9 +5637,36 @@
         <item quantity="other">conhecimento %1$s</item>
     </plurals>
     <string name="recordMoreValidation">validação ao vivo</string>
+    <string name="recordMoveCancel">Cancelar mudança</string>
     <string name="recordMoveCancelling">Cancelando a mudança: ela fica em %1$s quando %1$s confirmar. As mensagens para ela esperam até lá.</string>
+    <string name="recordMoveCancellingHere">Cancelando a mudança: ela fica neste computador quando este computador confirmar. As mensagens para ela esperam até lá.</string>
+    <string name="recordMoveConfirm">Mover</string>
+    <string name="recordMoveCrossing">Ela está indo para %1$s agora.</string>
+    <plurals name="recordMoveHoursAgo">
+        <item quantity="one">há %1$s hora</item>
+        <item quantity="many">há %1$s horas</item>
+        <item quantity="other">há %1$s horas</item>
+    </plurals>
     <string name="recordMoveKeepsWorking">Até lá, ela continua trabalhando.</string>
+    <string name="recordMoveLastTry">Última tentativa: %1$s.</string>
+    <string name="recordMoveLeavesBehind">Ela continua a partir do commit %1$s. O que só %2$s tem fica lá: commits posteriores, edições sem commit, arquivos que o git não acompanha e os arquivos das pastas de tarefa dela lá.</string>
+    <string name="recordMoveLeavesBehindSince">Ela continua a partir do commit %2$s, que %4$s trouxe %1$s. O que só %3$s tem fica lá: commits posteriores, edições sem commit, arquivos que o git não acompanha e os arquivos das pastas de tarefa dela lá.</string>
     <string name="recordMoveMessagesWait">As mensagens para ela esperam até que ela esteja aberta lá.</string>
+    <plurals name="recordMoveMinutesAgo">
+        <item quantity="one">há %1$s minuto</item>
+        <item quantity="many">há %1$s minutos</item>
+        <item quantity="other">há %1$s minutos</item>
+    </plurals>
+    <string name="recordMoveNamedComputer">%1$s</string>
+    <string name="recordMoveOpen">Mover para um computador</string>
+    <string name="recordMoveOutOfReach">%1$s está fora de alcance.</string>
+    <string name="recordMoveRetiring">Ela foi para %2$s. A cópia de trabalho anterior está sendo removida por %1$s.</string>
+    <string name="recordMoveStarts">Ela vai para %1$s.</string>
+    <string name="recordMoveTaskTo">Mover %1$s para</string>
+    <string name="recordMoveThisComputer">este computador</string>
+    <string name="recordMoveTo">Mover para</string>
+    <string name="recordMoveWaits">Ela vai para %1$s quando %2$s.</string>
+    <string name="recordMoveWithout">Mover sem isso</string>
     <string name="recordMovedAfterSafeguards">Mudou de %1$s para %2$s depois que as salvaguardas de %1$s interromperam uma resposta.</string>
     <string name="recordMovedFromTo">Mudou de %1$s para %2$s.</string>
     <string name="recordMovedJoined">entrou em %2$s, mantendo %1$s</string>

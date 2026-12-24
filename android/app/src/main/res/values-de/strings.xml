@@ -1954,9 +1954,14 @@
     <string name="crewmateMoveCancelAsked">Ihr Umzug auf %2$s wird abgebrochen; sie bleibt auf %1$s, sobald %1$s den Abbruch bestätigt</string>
     <string name="crewmateMoveCancelConfirmed">%1$s hat den Abbruch bestätigt, deshalb bleibt sie dort</string>
     <string name="crewmateMoveCancelled">Ihr Umzug auf %2$s wurde abgebrochen; sie bleibt auf %1$s</string>
+    <string name="crewmateMoveCommandsFinish">die Befehle, die sie gestartet hat, fertig sind</string>
+    <string name="crewmateMoveComputerInReach">%1$s in Reichweite ist</string>
+    <string name="crewmateMoveMergeSettles">ihre Zusammenführung abgeschlossen ist</string>
+    <string name="crewmateMoveModelSwitchEnds">ihr Wechsel zu einem anderen Modell abgeschlossen ist</string>
     <string name="crewmateMoveNoAnswer">%1$s hat nicht beantwortet, ob es die Aufgabe übernehmen kann (%2$s). Frag erneut, sobald es antwortet.</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s hat nicht beantwortet, ob es die Aufgabe übernehmen kann (%2$s). Der Umzug wartet und fragt erneut.</string>
     <string name="crewmateMoveNotStarted">Ihr Umzug auf %3$s hat nicht begonnen: %2$s Sie bleibt auf %1$s.</string>
+    <string name="crewmateMovePageCloses">ihr Browser geschlossen ist</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">Der Branch %1$s ist dort, wohin diese Aufgabe umzieht, in einer anderen Arbeitskopie ausgecheckt, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald keine Arbeitskopie dort ihn mehr ausgecheckt hat.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">Der Branch %1$s dort, wohin diese Aufgabe umzieht, enthält Commits, die diese Aufgabe nicht hat, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Branch weg ist oder nur Commits enthält, die die Aufgabe hat.</string>
     <string name="crewmateMoveRefusedBranchOtherTask">Der Branch %1$s dort, wohin diese Aufgabe umzieht, gehört zu einer anderen Aufgabe, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Branch weg ist.</string>
@@ -1968,12 +1973,14 @@
     <string name="crewmateMoveRefusedOtherOrigin">Der Computer, auf den sie umzieht, hat einen Klon des Projekts von einer anderen Adresse. Die Aufgabe zieht dorthin um, sobald dieser Klon entfernt ist.</string>
     <string name="crewmateMoveRefusedSpace">Der Computer, auf den sie umzieht, hat %1$s frei, wo die Arbeitskopie der Aufgabe hinkommt, und die Arbeit der Aufgabe braucht etwa %2$s. Die Aufgabe zieht dorthin um, sobald so viel frei ist.</string>
     <string name="crewmateMoveRefusedUnreachable">Der Computer, auf den sie umzieht, konnte das Projekt dort, wo es liegt, nicht erreichen und deshalb die Arbeitskopie der Aufgabe nicht anlegen. Die Aufgabe zieht dorthin um, sobald dieser Computer das Projekt abrufen kann, etwa sobald er dort angemeldet ist, wo das Projekt liegt.</string>
-    <string name="crewmateMoveReviewAsksFirstmate">dein erster Offizier seinem unabhängigen Review antwortet</string>
-    <string name="crewmateMoveReviewReadsValidation">sein unabhängiges Review die Live-Prüfung gelesen hat</string>
-    <string name="crewmateMoveSourceConfirms">%1$s den Umzug bestätigt</string>
+    <string name="crewmateMoveReviewAsksFirstmate">dein erster Offizier auf ihr unabhängiges Review antwortet</string>
+    <string name="crewmateMoveReviewFinishes">ihr unabhängiges Review abgeschlossen ist</string>
+    <string name="crewmateMoveReviewReadsValidation">ihr unabhängiges Review die Live-Prüfung gelesen hat</string>
+    <string name="crewmateMoveSourceConfirms">der Umzug von %1$s bestätigt ist</string>
     <string name="crewmateMoveSourceSilent">%1$s ist verbunden, antwortet aber nicht, deshalb kann der Umzug dort nicht weitergehen</string>
     <string name="crewmateMoveSpentThere">Das Kontingent für %2$s auf %1$s ist aufgebraucht; es wird um %3$s zurückgesetzt.</string>
     <string name="crewmateMoveSpentThereUnread">Das Kontingent für %2$s auf %1$s ist aufgebraucht, und keine Messung sagt, wann es zurückgesetzt wird.</string>
+    <string name="crewmateMoveTurnEnds">der aktuelle Durchgang ihres Crewmitglieds endet</string>
     <string name="crewmateNoOutput">keine Ausgabe</string>
     <string name="crewmateNoResult">kein Ergebnis</string>
     <string name="crewmateOpen">öffnen</string>
@@ -5443,9 +5450,34 @@
         <item quantity="other">Wissen %1$s</item>
     </plurals>
     <string name="recordMoreValidation">Live-Prüfung</string>
+    <string name="recordMoveCancel">Umzug abbrechen</string>
     <string name="recordMoveCancelling">Umzug wird abgebrochen: Sie bleibt auf %1$s, sobald %1$s es bestätigt. Nachrichten an sie warten bis dahin.</string>
+    <string name="recordMoveCancellingHere">Umzug wird abgebrochen: Sie bleibt auf diesem Computer, sobald dieser Computer es bestätigt. Nachrichten an sie warten bis dahin.</string>
+    <string name="recordMoveConfirm">Verschieben</string>
+    <string name="recordMoveCrossing">Sie zieht gerade zu %1$s um.</string>
+    <plurals name="recordMoveHoursAgo">
+        <item quantity="one">vor %1$s Stunde</item>
+        <item quantity="other">vor %1$s Stunden</item>
+    </plurals>
     <string name="recordMoveKeepsWorking">Bis dahin arbeitet sie weiter.</string>
+    <string name="recordMoveLastTry">Letzter Versuch: %1$s.</string>
+    <string name="recordMoveLeavesBehind">Sie macht mit dem Commit %1$s weiter. Was nur %2$s hat, bleibt dort: spätere Commits, nicht committete Änderungen, Dateien, die git nicht verfolgt, und die Dateien in ihren Aufgabenordnern dort.</string>
+    <string name="recordMoveLeavesBehindSince">Sie macht mit dem Commit %2$s weiter, der %1$s von %4$s geholt wurde. Was nur %3$s hat, bleibt dort: spätere Commits, nicht committete Änderungen, Dateien, die git nicht verfolgt, und die Dateien in ihren Aufgabenordnern dort.</string>
     <string name="recordMoveMessagesWait">Nachrichten an sie warten, bis sie dort geöffnet ist.</string>
+    <plurals name="recordMoveMinutesAgo">
+        <item quantity="one">vor %1$s Minute</item>
+        <item quantity="other">vor %1$s Minuten</item>
+    </plurals>
+    <string name="recordMoveNamedComputer">%1$s</string>
+    <string name="recordMoveOpen">Auf einen Computer verschieben</string>
+    <string name="recordMoveOutOfReach">%1$s ist außer Reichweite.</string>
+    <string name="recordMoveRetiring">Sie ist zu %2$s umgezogen. Die Arbeitskopie, die sie auf %1$s zurückließ, wird entfernt.</string>
+    <string name="recordMoveStarts">Sie zieht zu %1$s um.</string>
+    <string name="recordMoveTaskTo">%1$s verschieben auf</string>
+    <string name="recordMoveThisComputer">diesen Computer</string>
+    <string name="recordMoveTo">Verschieben auf</string>
+    <string name="recordMoveWaits">Sie zieht zu %1$s um, sobald %2$s.</string>
+    <string name="recordMoveWithout">Ohne das verschieben</string>
     <string name="recordMovedAfterSafeguards">Von %1$s zu %2$s gewechselt, nachdem die Schutzmechanismen von %1$s eine Antwort gestoppt hatten.</string>
     <string name="recordMovedFromTo">Von %1$s zu %2$s gewechselt.</string>
     <string name="recordMovedJoined">in %2$s übernommen, behält %1$s</string>

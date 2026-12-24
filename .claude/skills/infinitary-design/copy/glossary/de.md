@@ -57,6 +57,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | call (a voice call with the first mate) | Anruf | Masculine; the same word as an integration's "Aufruf" would blur the two, so a voice call is always "Anruf". |
 | call (one request an integration action sends) | Aufruf | Masculine; "{place} hat den Aufruf gestoppt". |
 | Can run your first mate, Runs your first mate (a computer's switches) | Kann deinen ersten Offizier ausführen; Führt deinen ersten Offizier aus | Same verb as the runner's fixed reason. |
+| Cancel move (a task's move that waits) | Umzug abbrechen | The record's button while the move waits. |
 | captain | Kapitän | The usual word a ship's crew uses; masculine default form, see Register. |
 | card | Karte | |
 | certificate | Zertifikat | "CA-Zertifikat" for an organization certificate. |
@@ -179,6 +180,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | model | Modell | |
 | Models board | Modelltafel | The board of models under Intelligenz in the settings. |
 | mount (a FUSE file system's, on Linux) | Mount | Masculine, plural "Mounts"; the Linux word, kept. |
+| Move to a computer (the button on a task's record) | Auf einen Computer verschieben | Opens the picker beside Verschieben auf; its confirm button is Verschieben. |
 | Move without it (a task's move, when the computer it runs on is out of reach) | Ohne das verschieben | The record's button beside Cancel move; "it" is what stays behind on the other computer. |
 | Not now | Nicht jetzt | |
 | note (a comment pointed at part of a card) | Notiz | The queued comment, "2 Notizen senden"; a note card stays "Hinweis". |

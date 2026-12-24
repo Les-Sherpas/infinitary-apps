@@ -3369,6 +3369,42 @@
       <string>connaissances : %1$ld</string>
     </dict>
   </dict>
+  <key>recordMoveHoursAgo</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>il y a %1$ld heure</string>
+      <key>many</key>
+      <string>il y a %1$ld heures</string>
+      <key>other</key>
+      <string>il y a %1$ld heures</string>
+    </dict>
+  </dict>
+  <key>recordMoveMinutesAgo</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>il y a %1$ld minute</string>
+      <key>many</key>
+      <string>il y a %1$ld minutes</string>
+      <key>other</key>
+      <string>il y a %1$ld minutes</string>
+    </dict>
+  </dict>
   <key>recordNoteCrewAnsweringAgain</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

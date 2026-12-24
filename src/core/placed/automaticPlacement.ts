@@ -4,6 +4,7 @@ import { speaksSince } from "@shared/contractFeatures";
 import { chipWords, HERE, SYSTEM_WORDS } from "@shared/deviceNames";
 import { type ComputerReach, type DeviceView, deviceLabel, deviceTakesWork } from "@shared/devices";
 import { forgeOf, forgePlace, type KnownForgeHost, withoutSignIn } from "@shared/forge";
+import type { Said } from "@shared/i18n/said";
 import type { ComputerLoadReading } from "@shared/load";
 import { namesOffering, offeringKey } from "@shared/modelSlots";
 import {
@@ -73,10 +74,11 @@ type Read = { result: Promise<Facts | null>; started: number };
 const DECIDING_SAMPLE_MS = 1_000;
 
 /**
- * Why a started task cannot move to a computer: the words, and whether that
- * computer did not answer while it was asked, which says nothing of the task.
+ * Why a started task cannot move to a computer: the words, the fact they were
+ * worded from where one is kept, and whether that computer did not answer
+ * while it was asked, which says nothing of the task.
  */
-export type MoveRefusal = { text: string; unanswered?: true };
+export type MoveRefusal = { text: string; said?: Said; unanswered?: true };
 
 export type AutomaticChoice = {
   computerId: string | null;

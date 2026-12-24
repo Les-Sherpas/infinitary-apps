@@ -1954,9 +1954,14 @@
     <string name="crewmateMoveCancelAsked">Its move to %2$s is being cancelled; it stays on %1$s once %1$s confirms the cancel</string>
     <string name="crewmateMoveCancelConfirmed">%1$s confirmed the cancel, so it stays there</string>
     <string name="crewmateMoveCancelled">Its move to %2$s was cancelled; it stays on %1$s</string>
+    <string name="crewmateMoveCommandsFinish">the commands it started finish</string>
+    <string name="crewmateMoveComputerInReach">%1$s is in reach</string>
+    <string name="crewmateMoveMergeSettles">its merge is settled</string>
+    <string name="crewmateMoveModelSwitchEnds">its switch to another model ends</string>
     <string name="crewmateMoveNoAnswer">%1$s did not answer whether it can take the task (%2$s). Ask again once it answers.</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s did not answer whether it can take the task (%2$s). The move waits and asks again.</string>
     <string name="crewmateMoveNotStarted">Its move to %3$s did not start: %2$s It stays on %1$s.</string>
+    <string name="crewmateMovePageCloses">its browser is closed</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">The branch %1$s is checked out in another working copy where this task moves, so the move left it as it was. The task moves there once no working copy there has it checked out.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">The branch %1$s where this task moves holds commits this task does not have, so the move left it as it was. The task moves there once that branch is gone or holds only commits the task has.</string>
     <string name="crewmateMoveRefusedBranchOtherTask">The branch %1$s where this task moves belongs to another task, so the move left it as it was. The task moves there once that branch is gone.</string>
@@ -1969,11 +1974,13 @@
     <string name="crewmateMoveRefusedSpace">The computer it moves to has %1$s free where the task\'s working copy goes, and the task\'s work needs about %2$s. The task moves there once that much is free.</string>
     <string name="crewmateMoveRefusedUnreachable">The computer it moves to could not reach the project where it lives, so it could not make the task\'s working copy. The task moves there once that computer can fetch the project, such as once it is signed in where the project lives.</string>
     <string name="crewmateMoveReviewAsksFirstmate">your first mate answers its independent review</string>
+    <string name="crewmateMoveReviewFinishes">its independent review finishes</string>
     <string name="crewmateMoveReviewReadsValidation">its independent review reads its live validation</string>
     <string name="crewmateMoveSourceConfirms">%1$s confirms the move</string>
     <string name="crewmateMoveSourceSilent">%1$s is connected but does not answer, so the move cannot go on there</string>
     <string name="crewmateMoveSpentThere">The allowance for %2$s on %1$s is used up; it resets at %3$s.</string>
     <string name="crewmateMoveSpentThereUnread">The allowance for %2$s on %1$s is used up, and no reading says when it resets.</string>
+    <string name="crewmateMoveTurnEnds">its crewmate\'s current turn ends</string>
     <string name="crewmateNoOutput">no output</string>
     <string name="crewmateNoResult">no result</string>
     <string name="crewmateOpen">open</string>
@@ -5443,9 +5450,34 @@
         <item quantity="other">knowledge %1$s</item>
     </plurals>
     <string name="recordMoreValidation">live validation</string>
+    <string name="recordMoveCancel">Cancel move</string>
     <string name="recordMoveCancelling">Cancelling the move: it stays on %1$s once %1$s confirms. Messages to it wait until then.</string>
+    <string name="recordMoveCancellingHere">Cancelling the move: it stays on this computer once this computer confirms. Messages to it wait until then.</string>
+    <string name="recordMoveConfirm">Move</string>
+    <string name="recordMoveCrossing">Moving to %1$s now.</string>
+    <plurals name="recordMoveHoursAgo">
+        <item quantity="one">%1$s hour ago</item>
+        <item quantity="other">%1$s hours ago</item>
+    </plurals>
     <string name="recordMoveKeepsWorking">It keeps working until then.</string>
+    <string name="recordMoveLastTry">Last try: %1$s.</string>
+    <string name="recordMoveLeavesBehind">It continues from commit %1$s. What only %2$s holds stays there: commits after that one, edits not committed, files git does not track, and the files in its task folders there.</string>
+    <string name="recordMoveLeavesBehindSince">It continues from commit %2$s, which %4$s brought here %1$s. What only %3$s holds stays there: commits after that one, edits not committed, files git does not track, and the files in its task folders there.</string>
     <string name="recordMoveMessagesWait">Messages to it wait until it is open there.</string>
+    <plurals name="recordMoveMinutesAgo">
+        <item quantity="one">%1$s minute ago</item>
+        <item quantity="other">%1$s minutes ago</item>
+    </plurals>
+    <string name="recordMoveNamedComputer">%1$s</string>
+    <string name="recordMoveOpen">Move to a computer</string>
+    <string name="recordMoveOutOfReach">%1$s is out of reach.</string>
+    <string name="recordMoveRetiring">Moved to %2$s. Removing the working copy it left on %1$s.</string>
+    <string name="recordMoveStarts">Moving to %1$s.</string>
+    <string name="recordMoveTaskTo">Move %1$s to</string>
+    <string name="recordMoveThisComputer">this computer</string>
+    <string name="recordMoveTo">Move to</string>
+    <string name="recordMoveWaits">Moves to %1$s once %2$s.</string>
+    <string name="recordMoveWithout">Move without it</string>
     <string name="recordMovedAfterSafeguards">Moved from %1$s to %2$s after %1$s\'s safeguards stopped a reply.</string>
     <string name="recordMovedFromTo">Moved from %1$s to %2$s.</string>
     <string name="recordMovedJoined">joined %2$s, keeping %1$s</string>

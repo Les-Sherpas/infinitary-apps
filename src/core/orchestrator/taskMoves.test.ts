@@ -148,7 +148,12 @@ describe("a started task's move", () => {
           name: "Office iMac",
           unavailable: "Infinitary on Office iMac cannot take a started task yet. Update it first.",
         },
-        { id: AWAY, name: "Spare MacBook Pro", unavailable: moveOutOfReach("Spare MacBook Pro") },
+        {
+          id: AWAY,
+          name: "Spare MacBook Pro",
+          unavailable: "Spare MacBook Pro is out of reach.",
+          unavailableSaid: { m: "recordMoveOutOfReach", a: { computer: "Spare MacBook Pro" } },
+        },
       ],
     });
     expect(await h.supervisor.moves.moveOptions("nope")).toEqual({

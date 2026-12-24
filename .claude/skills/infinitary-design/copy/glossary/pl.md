@@ -63,6 +63,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Can control your first mate (a computer's switch in Settings → Devices) | Może sterować twoim pierwszym oficerem | Quoted „Może sterować twoim pierwszym oficerem” mid-sentence; a computer it is off for "nie może sterować". |
 | Can run your first mate, Runs your first mate (a computer's switches) | Może uruchamiać twojego pierwszego oficera; Uruchamia twojego pierwszego oficera | "Uruchamiać" for the capability and the switch; "działa na nim twój pierwszy oficer" in a sentence. |
 | Can take work (a computer's switch in Settings → Devices) | Może przyjmować pracę | Quoted „Może przyjmować pracę” mid-sentence; "przyjmuje pracę" for a computer that takes work. |
+| Cancel move (a task's move that waits) | Anuluj przeniesienie | The record's button while the move waits. |
 | captain | kapitan | The word a ship's crew uses; masculine default, see the register. |
 | card | karta | Feminine; "karty", "kart". |
 | certificate | certyfikat | "Certyfikat urzędu certyfikacji" for an organization certificate. |
@@ -191,6 +192,8 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Models board | Tablica modeli | The board of models under Inteligencja in Settings. |
 | mount (a FUSE file system's, on Linux) | zamontowanie | "limit zamontowań" for FUSE's limit. |
 | move (a task or a project to another computer) | przeniesienie / przenieść | |
+| Move to a computer (the button on a task's record) | Przenieś na komputer | Opens the picker beside Przenieś na; its confirm button is Przenieś. |
+| Move without it (a task's move, when the computer it runs on is out of reach) | Przenieś bez tego | The record's button beside Cancel move; "it" is what stays behind on the other computer. |
 | Not now | Nie teraz | |
 | note (a comment pointed at part of a card) | uwaga | The queued comment, "Wyślij 2 uwagi"; a note card stays "notatka". |
 | Notifications (the phone's Settings row) | Powiadomienia | Under This phone. |

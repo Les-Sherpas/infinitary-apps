@@ -1873,9 +1873,14 @@
     <string name="crewmateMoveCancelAsked">%2$s への移動を取り消しています。%1$s が取り消しを確認すると %1$s に残ります</string>
     <string name="crewmateMoveCancelConfirmed">%1$s が取り消しを確認したため、そちらに残ります</string>
     <string name="crewmateMoveCancelled">%2$s への移動は取り消されました。%1$s に残ります</string>
+    <string name="crewmateMoveCommandsFinish">開始したコマンドの完了</string>
+    <string name="crewmateMoveComputerInReach">%1$s との連絡の再開</string>
+    <string name="crewmateMoveMergeSettles">マージの確定</string>
+    <string name="crewmateMoveModelSwitchEnds">別のモデルへの切り替えの完了</string>
     <string name="crewmateMoveNoAnswer">%1$s はタスクを受け取れるかどうか応答しませんでした（%2$s）。応答したらもう一度依頼してください。</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s はタスクを受け取れるかどうか応答しませんでした（%2$s）。移動は待機して、もう一度確認します。</string>
     <string name="crewmateMoveNotStarted">%3$s への移動は始まりませんでした: %2$s %1$s に残ります。</string>
+    <string name="crewmateMovePageCloses">ブラウザーの終了</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">ブランチ %1$s は移動先で別の作業コピーにチェックアウトされているため、移動はそのままにしました。移動先のどの作業コピーもチェックアウトしていない状態になったら、タスクはそこへ移動します。</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">移動先のブランチ %1$s にはこのタスクにないコミットがあるため、移動はそのままにしました。そのブランチがなくなるか、タスクにあるコミットだけになったら、タスクはそこへ移動します。</string>
     <string name="crewmateMoveRefusedBranchOtherTask">移動先のブランチ %1$s は別のタスクのものなので、移動はそのままにしました。そのブランチがなくなったら、タスクはそこへ移動します。</string>
@@ -1887,12 +1892,14 @@
     <string name="crewmateMoveRefusedOtherOrigin">移動先のコンピューターには、別のアドレスから取得したプロジェクトのクローンがあります。そのクローンが削除されたら、タスクはそこへ移動します。</string>
     <string name="crewmateMoveRefusedSpace">移動先のコンピューターでは、タスクの作業コピーを置く場所の空きが %1$s で、タスクの作業には約 %2$s 必要です。それだけ空いたら、タスクはそこへ移動します。</string>
     <string name="crewmateMoveRefusedUnreachable">移動先のコンピューターはプロジェクトの置き場所に接続できなかったため、タスクの作業コピーを作れませんでした。そのコンピューターがプロジェクトを取得できるようになったら（たとえばプロジェクトの置き場所にサインインしたら）、タスクはそこへ移動します。</string>
-    <string name="crewmateMoveReviewAsksFirstmate">一等航海士が独立レビューに答える</string>
-    <string name="crewmateMoveReviewReadsValidation">独立レビューが実地検証を読む</string>
-    <string name="crewmateMoveSourceConfirms">%1$s が移動を確認する</string>
+    <string name="crewmateMoveReviewAsksFirstmate">一等航海士による独立レビューへの回答</string>
+    <string name="crewmateMoveReviewFinishes">独立レビューの完了</string>
+    <string name="crewmateMoveReviewReadsValidation">独立レビューによる実地検証の確認</string>
+    <string name="crewmateMoveSourceConfirms">%1$s による移動の確認</string>
     <string name="crewmateMoveSourceSilent">%1$s は接続されていますが応答しないため、そちらでは移動を続けられません</string>
     <string name="crewmateMoveSpentThere">%1$s の %2$s の利用枠を使い切りました。%3$s にリセットされます。</string>
     <string name="crewmateMoveSpentThereUnread">%1$s の %2$s の利用枠を使い切りました。リセットの時刻はわかりません。</string>
+    <string name="crewmateMoveTurnEnds">担当の乗組員の今のターンの終了</string>
     <string name="crewmateNoOutput">出力なし</string>
     <string name="crewmateNoResult">結果なし</string>
     <string name="crewmateOpen">開く</string>
@@ -5256,9 +5263,32 @@
         <item quantity="other">ナレッジ%1$s件</item>
     </plurals>
     <string name="recordMoreValidation">実地検証</string>
+    <string name="recordMoveCancel">移動をキャンセル</string>
     <string name="recordMoveCancelling">移動を取り消しています。%1$s が確認すると %1$s に残ります。それまでメッセージは待機します。</string>
+    <string name="recordMoveCancellingHere">移動を取り消しています。このコンピューターが確認すると、このコンピューターに残ります。それまでメッセージは待機します。</string>
+    <string name="recordMoveConfirm">移す</string>
+    <string name="recordMoveCrossing">%1$s へ移動しています。</string>
+    <plurals name="recordMoveHoursAgo">
+        <item quantity="other">%1$s時間前</item>
+    </plurals>
     <string name="recordMoveKeepsWorking">それまでは作業を続けます。</string>
+    <string name="recordMoveLastTry">前回の試行：%1$s。</string>
+    <string name="recordMoveLeavesBehind">コミット %1$s から続きます。%2$s だけが持っているものはそこに残ります：それ以降のコミット、コミットしていない編集、git が追跡していないファイル、そしてそこのタスクフォルダーのファイルです。</string>
+    <string name="recordMoveLeavesBehindSince">コミット %2$s（%1$s、%4$sが持ち帰ったもの）から続きます。%3$s だけが持っているものはそこに残ります：それ以降のコミット、コミットしていない編集、git が追跡していないファイル、そしてそこのタスクフォルダーのファイルです。</string>
     <string name="recordMoveMessagesWait">メッセージは移動先で開かれるまで待機します。</string>
+    <plurals name="recordMoveMinutesAgo">
+        <item quantity="other">%1$s分前</item>
+    </plurals>
+    <string name="recordMoveNamedComputer">%1$s</string>
+    <string name="recordMoveOpen">コンピューターへ移す</string>
+    <string name="recordMoveOutOfReach">%1$s と連絡がつきません。</string>
+    <string name="recordMoveRetiring">%2$s へ移りました。%1$s に残った作業コピーを削除しています。</string>
+    <string name="recordMoveStarts">%1$s へ移ります。</string>
+    <string name="recordMoveTaskTo">%1$s の移動先</string>
+    <string name="recordMoveThisComputer">このコンピューター</string>
+    <string name="recordMoveTo">移動先</string>
+    <string name="recordMoveWaits">%2$s後、%1$s へ移ります。</string>
+    <string name="recordMoveWithout">それなしで移す</string>
     <string name="recordMovedAfterSafeguards">%1$s の安全機能が返信を止めたため、%1$s から %2$s に切り替えました。</string>
     <string name="recordMovedFromTo">%1$s から %2$s に切り替えました。</string>
     <string name="recordMovedJoined">%1$s のまま %2$s に加わりました</string>

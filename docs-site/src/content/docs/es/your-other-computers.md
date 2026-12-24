@@ -229,7 +229,7 @@ Una computadora con Linux no puede saber si alguien la está usando.
 Una tarea que inicias con **Empezar ahora** empieza de todos modos.
 Configuración → **Dispositivos** cita la directriz en la fila de cada computadora, y la **Actividad** de la tarea dice qué directriz siguió.
 El trabajo que ya está en marcha también las sigue: cuando termina el horario de una computadora, una tarea que Automático empezó allí pasa a una computadora que tus directrices permiten al terminar su turno, o se pausa donde está hasta que una pueda tomarla, y su **Actividad** dice por qué, citando la directriz.
-Una directriz puede decir en cambio que ese trabajo termina donde está, se mueve o se pausa, y una tarea que pusiste en una computadora, que mantuviste allí o cuyo traslado cancelaste, se queda.
+Una directriz puede decir en cambio que ese trabajo termina donde está, se mueve o se pausa, y una tarea que pusiste en una computadora, que mantuviste allí o cuya mudanza cancelaste, se queda.
 Cuando una directriz pide algo sobre tus computadoras que nada puede seguir, como cuántas tareas toma una, tu primer oficial te lo dice.
 
 Una computadora también puede hacer trabajo como otro usuario en la computadora donde vive tu primer oficial.
@@ -287,13 +287,13 @@ El tripulante puede terminar o reanudar el programa. Infinitary nunca lo reanuda
 Una tarea iniciada puede pasar a otra computadora que hace trabajo.
 Abre su registro y presiona **Mover a una computadora**, y luego elige adónde va.
 Conserva su clave, su rama, sus archivos y su registro.
-La tarea se mueve cuando su tripulante termina lo que está haciendo; hasta entonces puedes presionar **Cancelar el traslado**.
+La tarea se mueve cuando su tripulante termina lo que está haciendo; hasta entonces puedes presionar **Cancelar la mudanza**.
 
 Cuando la computadora donde se ejecuta una tarea está apagada o fuera de alcance, **Mover a una computadora** sigue funcionando.
 La tarea continúa entonces desde la confirmación más reciente que la computadora donde vive tu primer oficial trajo de ella.
 Antes de moverla, una línea debajo de las computadoras nombra esa confirmación, dice hace cuánto se trajo y enumera lo que se queda en la otra computadora: las confirmaciones posteriores a esa, las ediciones sin confirmar, los archivos que git no sigue y los archivos de sus carpetas de tarea allí.
 Presiona **Mover sin eso** para seguir con la misma tarea, sus tarjetas y su rama en la computadora que elijas, en una conversación nueva a la que se le dice qué puede faltar.
-Un traslado que esperaba a su tripulante cuando esa computadora quedó fuera de alcance ofrece **Mover sin eso** junto a **Cancelar el traslado**, y también uno cuya computadora sigue conectada pero no ha respondido nada durante 15 minutos.
+Una mudanza que esperaba al tripulante de la tarea cuando esa computadora quedó fuera de alcance ofrece **Mover sin eso** junto a **Cancelar la mudanza**, y también una cuya computadora sigue conectada pero no ha respondido nada durante 15 minutos.
 Cuando la otra computadora vuelve, deja de trabajar en la tarea y guarda su trabajo sin fusionar en la computadora donde vive tu primer oficial.
 
 ## Archivos en otra computadora {#files-on-another-computer}

@@ -287,13 +287,13 @@ Das Crewmitglied kann das Programm beenden oder fortsetzen. Infinitary setzt es 
 Eine gestartete Aufgabe kann auf einen anderen Computer wechseln, der Arbeit ausführt.
 Öffne ihr Protokoll und drück **Auf einen Computer verschieben**, dann wähl, wohin sie geht.
 Sie behält ihr Kürzel, ihren Branch, ihre Dateien und ihr Protokoll.
-Die Aufgabe zieht um, sobald ihr Crewmitglied beendet hat, was es gerade tut; bis dahin kannst du **Verschieben abbrechen** drücken.
+Die Aufgabe zieht um, sobald ihr Crewmitglied beendet hat, was es gerade tut; bis dahin kannst du **Umzug abbrechen** drücken.
 
 Ist der Computer, auf dem eine Aufgabe läuft, ausgeschaltet oder außer Reichweite, funktioniert **Auf einen Computer verschieben** trotzdem.
 Die Aufgabe macht dann mit dem neuesten Commit weiter, den der Computer, auf dem dein erster Offizier lebt, von dort zurückgeholt hat.
 Bevor du sie verschiebst, nennt eine Zeile unter den Computern diesen Commit, sagt, wie lange es her ist, dass er geholt wurde, und zählt auf, was auf dem anderen Computer zurückbleibt: Commits nach diesem, nicht committete Änderungen, Dateien, die git nicht verfolgt, und die Dateien in den Aufgabenordnern dort.
 Drück **Ohne das verschieben**, um mit derselben Aufgabe, ihren Karten und ihrem Branch auf dem Computer weiterzumachen, den du auswählst, in einer neuen Unterhaltung, die erfährt, was fehlen kann.
-Ein Verschieben, das auf sein Crewmitglied wartete, als jener Computer außer Reichweite geriet, bietet **Ohne das verschieben** neben **Verschieben abbrechen** an, und ebenso eines, dessen Computer verbunden bleibt, aber seit 15 Minuten nichts beantwortet.
+Ein Umzug, der auf das Crewmitglied der Aufgabe wartete, als jener Computer außer Reichweite geriet, bietet **Ohne das verschieben** neben **Umzug abbrechen** an, und ebenso einer, dessen Computer verbunden bleibt, aber seit 15 Minuten nichts beantwortet.
 Ist der andere Computer wieder da, hört er auf, an der Aufgabe zu arbeiten, und sichert seine nicht zusammengeführte Arbeit auf dem Computer, auf dem dein erster Offizier lebt.
 
 ## Dateien auf einem anderen Computer {#files-on-another-computer}

@@ -2035,9 +2035,14 @@
     <string name="crewmateMoveCancelAsked">Son déplacement vers %2$s est en cours d\'annulation ; elle reste sur %1$s dès que %1$s confirme l\'annulation</string>
     <string name="crewmateMoveCancelConfirmed">%1$s a confirmé l\'annulation, donc elle reste là-bas</string>
     <string name="crewmateMoveCancelled">Son déplacement vers %2$s a été annulé ; elle reste sur %1$s</string>
+    <string name="crewmateMoveCommandsFinish">les commandes qu’elle a lancées sont terminées</string>
+    <string name="crewmateMoveComputerInReach">%1$s est à portée</string>
+    <string name="crewmateMoveMergeSettles">sa fusion est conclue</string>
+    <string name="crewmateMoveModelSwitchEnds">son passage à un autre modèle est terminé</string>
     <string name="crewmateMoveNoAnswer">%1$s n’a pas répondu s’il peut prendre la tâche (%2$s). Redemande quand il répond.</string>
     <string name="crewmateMoveNoAnswerWaiting">%1$s n’a pas répondu s’il peut prendre la tâche (%2$s). Le déplacement attend et redemande.</string>
     <string name="crewmateMoveNotStarted">Son déplacement vers %3$s n’a pas commencé : %2$s Elle reste sur %1$s.</string>
+    <string name="crewmateMovePageCloses">son navigateur est fermé</string>
     <string name="crewmateMoveRefusedBranchCheckedOut">La branche %1$s est extraite dans une autre copie de travail là où cette tâche se déplace, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès qu’aucune copie de travail là-bas ne l’a extraite.</string>
     <string name="crewmateMoveRefusedBranchHoldsMore">La branche %1$s là où cette tâche se déplace contient des commits que cette tâche n’a pas, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès que cette branche a disparu ou ne contient que des commits de la tâche.</string>
     <string name="crewmateMoveRefusedBranchOtherTask">La branche %1$s là où cette tâche se déplace appartient à une autre tâche, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès que cette branche a disparu.</string>
@@ -2050,11 +2055,13 @@
     <string name="crewmateMoveRefusedSpace">L’ordinateur vers lequel elle se déplace a %1$s libres là où va la copie de travail de la tâche, et le travail de la tâche demande environ %2$s. La tâche s’y déplace dès que cet espace est libre.</string>
     <string name="crewmateMoveRefusedUnreachable">L’ordinateur vers lequel elle se déplace n’a pas pu joindre le projet là où il est hébergé, donc il n’a pas pu créer la copie de travail de la tâche. La tâche s’y déplace dès que cet ordinateur peut récupérer le projet, par exemple une fois connecté là où le projet est hébergé.</string>
     <string name="crewmateMoveReviewAsksFirstmate">votre second répond à sa revue indépendante</string>
+    <string name="crewmateMoveReviewFinishes">sa revue indépendante est terminée</string>
     <string name="crewmateMoveReviewReadsValidation">sa revue indépendante a lu la validation en direct</string>
     <string name="crewmateMoveSourceConfirms">%1$s confirme le déplacement</string>
     <string name="crewmateMoveSourceSilent">%1$s est connecté mais ne répond pas, donc le déplacement ne peut pas continuer là-bas</string>
     <string name="crewmateMoveSpentThere">L’allocation pour %2$s sur %1$s est épuisée ; elle se réinitialise à %3$s.</string>
     <string name="crewmateMoveSpentThereUnread">L’allocation pour %2$s sur %1$s est épuisée, et aucune mesure n’indique quand elle se réinitialise.</string>
+    <string name="crewmateMoveTurnEnds">le tour en cours de son équipier se termine</string>
     <string name="crewmateNoOutput">aucune sortie</string>
     <string name="crewmateNoResult">aucun résultat</string>
     <string name="crewmateOpen">ouvrir</string>
@@ -5630,9 +5637,36 @@
         <item quantity="other">connaissances : %1$s</item>
     </plurals>
     <string name="recordMoreValidation">validation en direct</string>
+    <string name="recordMoveCancel">Annuler le déplacement</string>
     <string name="recordMoveCancelling">Annulation du déplacement : elle reste sur %1$s dès que %1$s le confirme. Les messages qui lui sont adressés attendent jusque-là.</string>
+    <string name="recordMoveCancellingHere">Annulation du déplacement : elle reste sur cet ordinateur dès que cet ordinateur le confirme. Les messages qui lui sont adressés attendent jusque-là.</string>
+    <string name="recordMoveConfirm">Déplacer</string>
+    <string name="recordMoveCrossing">Déplacement vers %1$s en cours.</string>
+    <plurals name="recordMoveHoursAgo">
+        <item quantity="one">il y a %1$s heure</item>
+        <item quantity="many">il y a %1$s heures</item>
+        <item quantity="other">il y a %1$s heures</item>
+    </plurals>
     <string name="recordMoveKeepsWorking">D\'ici là, elle continue de travailler.</string>
+    <string name="recordMoveLastTry">Dernière tentative : %1$s.</string>
+    <string name="recordMoveLeavesBehind">Elle reprend à partir du commit %1$s. Ce que seul %2$s détient y reste : les commits suivants, les modifications non commitées, les fichiers que git ne suit pas et les fichiers de ses dossiers de tâche là-bas.</string>
+    <string name="recordMoveLeavesBehindSince">Elle reprend à partir du commit %2$s, que %4$s a rapporté %1$s. Ce que seul %3$s détient y reste : les commits suivants, les modifications non commitées, les fichiers que git ne suit pas et les fichiers de ses dossiers de tâche là-bas.</string>
     <string name="recordMoveMessagesWait">Les messages qui lui sont adressés attendent qu\'elle soit ouverte là-bas.</string>
+    <plurals name="recordMoveMinutesAgo">
+        <item quantity="one">il y a %1$s minute</item>
+        <item quantity="many">il y a %1$s minutes</item>
+        <item quantity="other">il y a %1$s minutes</item>
+    </plurals>
+    <string name="recordMoveNamedComputer">%1$s</string>
+    <string name="recordMoveOpen">Déplacer vers un ordinateur</string>
+    <string name="recordMoveOutOfReach">%1$s est hors de portée.</string>
+    <string name="recordMoveRetiring">Elle est passée sur %2$s. Suppression de la copie de travail laissée sur %1$s.</string>
+    <string name="recordMoveStarts">Elle passe sur %1$s.</string>
+    <string name="recordMoveTaskTo">Déplacer %1$s vers</string>
+    <string name="recordMoveThisComputer">cet ordinateur</string>
+    <string name="recordMoveTo">Déplacer vers</string>
+    <string name="recordMoveWaits">Elle passe sur %1$s dès que %2$s.</string>
+    <string name="recordMoveWithout">Déplacer sans cela</string>
     <string name="recordMovedAfterSafeguards">Passage de %1$s à %2$s après que les garde-fous de %1$s ont arrêté une réponse.</string>
     <string name="recordMovedFromTo">Passage de %1$s à %2$s.</string>
     <string name="recordMovedJoined">a rejoint %2$s et garde %1$s</string>

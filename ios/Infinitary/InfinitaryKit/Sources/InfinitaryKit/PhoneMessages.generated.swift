@@ -1713,9 +1713,14 @@ public enum PhoneMessages {
     public static func `crewmateMoveCancelAsked`(`from`: String, `to`: String) -> String { PhoneWords.format("crewmateMoveCancelAsked", [`from`, `to`]) }
     public static func `crewmateMoveCancelConfirmed`(`computer`: String) -> String { PhoneWords.format("crewmateMoveCancelConfirmed", [`computer`]) }
     public static func `crewmateMoveCancelled`(`from`: String, `to`: String) -> String { PhoneWords.format("crewmateMoveCancelled", [`from`, `to`]) }
+    public static func `crewmateMoveCommandsFinish`() -> String { PhoneWords.format("crewmateMoveCommandsFinish", []) }
+    public static func `crewmateMoveComputerInReach`(`computer`: String) -> String { PhoneWords.format("crewmateMoveComputerInReach", [`computer`]) }
+    public static func `crewmateMoveMergeSettles`() -> String { PhoneWords.format("crewmateMoveMergeSettles", []) }
+    public static func `crewmateMoveModelSwitchEnds`() -> String { PhoneWords.format("crewmateMoveModelSwitchEnds", []) }
     public static func `crewmateMoveNoAnswer`(`computer`: String, `error`: String) -> String { PhoneWords.format("crewmateMoveNoAnswer", [`computer`, `error`]) }
     public static func `crewmateMoveNoAnswerWaiting`(`computer`: String, `error`: String) -> String { PhoneWords.format("crewmateMoveNoAnswerWaiting", [`computer`, `error`]) }
     public static func `crewmateMoveNotStarted`(`from`: String, `reason`: String, `to`: String) -> String { PhoneWords.format("crewmateMoveNotStarted", [`from`, `reason`, `to`]) }
+    public static func `crewmateMovePageCloses`() -> String { PhoneWords.format("crewmateMovePageCloses", []) }
     public static func `crewmateMoveRefusedBranchCheckedOut`(`branch`: String) -> String { PhoneWords.format("crewmateMoveRefusedBranchCheckedOut", [`branch`]) }
     public static func `crewmateMoveRefusedBranchHoldsMore`(`branch`: String) -> String { PhoneWords.format("crewmateMoveRefusedBranchHoldsMore", [`branch`]) }
     public static func `crewmateMoveRefusedBranchOtherTask`(`branch`: String) -> String { PhoneWords.format("crewmateMoveRefusedBranchOtherTask", [`branch`]) }
@@ -1728,11 +1733,13 @@ public enum PhoneMessages {
     public static func `crewmateMoveRefusedSpace`(`free`: String, `need`: String) -> String { PhoneWords.format("crewmateMoveRefusedSpace", [`free`, `need`]) }
     public static func `crewmateMoveRefusedUnreachable`() -> String { PhoneWords.format("crewmateMoveRefusedUnreachable", []) }
     public static func `crewmateMoveReviewAsksFirstmate`() -> String { PhoneWords.format("crewmateMoveReviewAsksFirstmate", []) }
+    public static func `crewmateMoveReviewFinishes`() -> String { PhoneWords.format("crewmateMoveReviewFinishes", []) }
     public static func `crewmateMoveReviewReadsValidation`() -> String { PhoneWords.format("crewmateMoveReviewReadsValidation", []) }
     public static func `crewmateMoveSourceConfirms`(`computer`: String) -> String { PhoneWords.format("crewmateMoveSourceConfirms", [`computer`]) }
     public static func `crewmateMoveSourceSilent`(`computer`: String) -> String { PhoneWords.format("crewmateMoveSourceSilent", [`computer`]) }
     public static func `crewmateMoveSpentThere`(`computer`: String, `model`: String, `time`: String) -> String { PhoneWords.format("crewmateMoveSpentThere", [`computer`, `model`, `time`]) }
     public static func `crewmateMoveSpentThereUnread`(`computer`: String, `model`: String) -> String { PhoneWords.format("crewmateMoveSpentThereUnread", [`computer`, `model`]) }
+    public static func `crewmateMoveTurnEnds`() -> String { PhoneWords.format("crewmateMoveTurnEnds", []) }
     public static func `crewmateNoOutput`() -> String { PhoneWords.format("crewmateNoOutput", []) }
     public static func `crewmateNoResult`() -> String { PhoneWords.format("crewmateNoResult", []) }
     public static func `crewmateOpen`() -> String { PhoneWords.format("crewmateOpen", []) }
@@ -4884,9 +4891,28 @@ public enum PhoneMessages {
     public static func `recordMoreGoesInto`() -> String { PhoneWords.format("recordMoreGoesInto", []) }
     public static func `recordMoreKnowledge`(`count`: Int) -> String { PhoneWords.format("recordMoreKnowledge", [`count`]) }
     public static func `recordMoreValidation`() -> String { PhoneWords.format("recordMoreValidation", []) }
+    public static func `recordMoveCancel`() -> String { PhoneWords.format("recordMoveCancel", []) }
     public static func `recordMoveCancelling`(`computer`: String) -> String { PhoneWords.format("recordMoveCancelling", [`computer`]) }
+    public static func `recordMoveCancellingHere`() -> String { PhoneWords.format("recordMoveCancellingHere", []) }
+    public static func `recordMoveConfirm`() -> String { PhoneWords.format("recordMoveConfirm", []) }
+    public static func `recordMoveCrossing`(`to`: String) -> String { PhoneWords.format("recordMoveCrossing", [`to`]) }
+    public static func `recordMoveHoursAgo`(`count`: Int) -> String { PhoneWords.format("recordMoveHoursAgo", [`count`]) }
     public static func `recordMoveKeepsWorking`() -> String { PhoneWords.format("recordMoveKeepsWorking", []) }
+    public static func `recordMoveLastTry`(`problem`: String) -> String { PhoneWords.format("recordMoveLastTry", [`problem`]) }
+    public static func `recordMoveLeavesBehind`(`commit`: String, `computer`: String) -> String { PhoneWords.format("recordMoveLeavesBehind", [`commit`, `computer`]) }
+    public static func `recordMoveLeavesBehindSince`(`ago`: String, `commit`: String, `computer`: String, `home`: String) -> String { PhoneWords.format("recordMoveLeavesBehindSince", [`ago`, `commit`, `computer`, `home`]) }
     public static func `recordMoveMessagesWait`() -> String { PhoneWords.format("recordMoveMessagesWait", []) }
+    public static func `recordMoveMinutesAgo`(`count`: Int) -> String { PhoneWords.format("recordMoveMinutesAgo", [`count`]) }
+    public static func `recordMoveNamedComputer`(`computer`: String) -> String { PhoneWords.format("recordMoveNamedComputer", [`computer`]) }
+    public static func `recordMoveOpen`() -> String { PhoneWords.format("recordMoveOpen", []) }
+    public static func `recordMoveOutOfReach`(`computer`: String) -> String { PhoneWords.format("recordMoveOutOfReach", [`computer`]) }
+    public static func `recordMoveRetiring`(`from`: String, `to`: String) -> String { PhoneWords.format("recordMoveRetiring", [`from`, `to`]) }
+    public static func `recordMoveStarts`(`to`: String) -> String { PhoneWords.format("recordMoveStarts", [`to`]) }
+    public static func `recordMoveTaskTo`(`key`: String) -> String { PhoneWords.format("recordMoveTaskTo", [`key`]) }
+    public static func `recordMoveThisComputer`() -> String { PhoneWords.format("recordMoveThisComputer", []) }
+    public static func `recordMoveTo`() -> String { PhoneWords.format("recordMoveTo", []) }
+    public static func `recordMoveWaits`(`to`: String, `waits`: String) -> String { PhoneWords.format("recordMoveWaits", [`to`, `waits`]) }
+    public static func `recordMoveWithout`() -> String { PhoneWords.format("recordMoveWithout", []) }
     public static func `recordMovedAfterSafeguards`(`from`: String, `to`: String) -> String { PhoneWords.format("recordMovedAfterSafeguards", [`from`, `to`]) }
     public static func `recordMovedFromTo`(`from`: String, `to`: String) -> String { PhoneWords.format("recordMovedFromTo", [`from`, `to`]) }
     public static func `recordMovedJoined`(`key`: String, `project`: String) -> String { PhoneWords.format("recordMovedJoined", [`key`, `project`]) }
@@ -11119,9 +11145,14 @@ extension PhoneWords {
         "crewmateMoveCancelAsked": ["from", "to"],
         "crewmateMoveCancelConfirmed": ["computer"],
         "crewmateMoveCancelled": ["from", "to"],
+        "crewmateMoveCommandsFinish": [],
+        "crewmateMoveComputerInReach": ["computer"],
+        "crewmateMoveMergeSettles": [],
+        "crewmateMoveModelSwitchEnds": [],
         "crewmateMoveNoAnswer": ["computer", "error"],
         "crewmateMoveNoAnswerWaiting": ["computer", "error"],
         "crewmateMoveNotStarted": ["from", "reason", "to"],
+        "crewmateMovePageCloses": [],
         "crewmateMoveRefusedBranchCheckedOut": ["branch"],
         "crewmateMoveRefusedBranchHoldsMore": ["branch"],
         "crewmateMoveRefusedBranchOtherTask": ["branch"],
@@ -11134,11 +11165,13 @@ extension PhoneWords {
         "crewmateMoveRefusedSpace": ["free", "need"],
         "crewmateMoveRefusedUnreachable": [],
         "crewmateMoveReviewAsksFirstmate": [],
+        "crewmateMoveReviewFinishes": [],
         "crewmateMoveReviewReadsValidation": [],
         "crewmateMoveSourceConfirms": ["computer"],
         "crewmateMoveSourceSilent": ["computer"],
         "crewmateMoveSpentThere": ["computer", "model", "time"],
         "crewmateMoveSpentThereUnread": ["computer", "model"],
+        "crewmateMoveTurnEnds": [],
         "crewmateNoOutput": [],
         "crewmateNoResult": [],
         "crewmateOpen": [],
@@ -14290,9 +14323,28 @@ extension PhoneWords {
         "recordMoreGoesInto": [],
         "recordMoreKnowledge": ["count"],
         "recordMoreValidation": [],
+        "recordMoveCancel": [],
         "recordMoveCancelling": ["computer"],
+        "recordMoveCancellingHere": [],
+        "recordMoveConfirm": [],
+        "recordMoveCrossing": ["to"],
+        "recordMoveHoursAgo": ["count"],
         "recordMoveKeepsWorking": [],
+        "recordMoveLastTry": ["problem"],
+        "recordMoveLeavesBehind": ["commit", "computer"],
+        "recordMoveLeavesBehindSince": ["ago", "commit", "computer", "home"],
         "recordMoveMessagesWait": [],
+        "recordMoveMinutesAgo": ["count"],
+        "recordMoveNamedComputer": ["computer"],
+        "recordMoveOpen": [],
+        "recordMoveOutOfReach": ["computer"],
+        "recordMoveRetiring": ["from", "to"],
+        "recordMoveStarts": ["to"],
+        "recordMoveTaskTo": ["key"],
+        "recordMoveThisComputer": [],
+        "recordMoveTo": [],
+        "recordMoveWaits": ["to", "waits"],
+        "recordMoveWithout": [],
         "recordMovedAfterSafeguards": ["from", "to"],
         "recordMovedFromTo": ["from", "to"],
         "recordMovedJoined": ["key", "project"],
@@ -19002,6 +19054,8 @@ extension PhoneWords {
         "recordHandoffCard": "count",
         "recordHandoffFix": "count",
         "recordMoreKnowledge": "count",
+        "recordMoveHoursAgo": "count",
+        "recordMoveMinutesAgo": "count",
         "recordNoteCrewAnsweringAgain": "count",
         "recordNoteCrewLintAtCommit": "count",
         "recordNoteCrewQuietSteersUnread": "count",

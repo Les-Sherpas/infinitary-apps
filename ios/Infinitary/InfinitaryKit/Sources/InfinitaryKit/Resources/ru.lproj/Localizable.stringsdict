@@ -3743,6 +3743,46 @@
       <string>знания: %1$ld</string>
     </dict>
   </dict>
+  <key>recordMoveHoursAgo</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld час назад</string>
+      <key>few</key>
+      <string>%1$ld часа назад</string>
+      <key>many</key>
+      <string>%1$ld часов назад</string>
+      <key>other</key>
+      <string>%1$ld часа назад</string>
+    </dict>
+  </dict>
+  <key>recordMoveMinutesAgo</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld минуту назад</string>
+      <key>few</key>
+      <string>%1$ld минуты назад</string>
+      <key>many</key>
+      <string>%1$ld минут назад</string>
+      <key>other</key>
+      <string>%1$ld минуты назад</string>
+    </dict>
+  </dict>
   <key>recordNoteCrewAnsweringAgain</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
