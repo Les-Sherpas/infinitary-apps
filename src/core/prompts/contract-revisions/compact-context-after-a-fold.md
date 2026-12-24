@@ -21,6 +21,7 @@ A new or replacement conversation still gets every row whole, under `DELIVERY_CO
 Token cost, counted for Claude Opus 5.6 on a copied record brought to a live one's size, 268 started tasks with 75 idle ones waiting in the heavy-run line: about 25,700 tokens without directions, computers, models and schedules, and about 34,000 with them, counted from text of the live lengths.
 38 running or flagged tasks' whole rows take 9,800 of that, 230 task lines 5,000, the directions 6,300 as a table against 7,400 as text, and the projects 1,700.
 Each further quiet task adds about 22, and each running one about 260.
+The plan's limit was 30,000 tokens; shown the count, the captain raised it to 38,000 and kept running tasks' rows whole.
 The open work index it no longer asks for came to up to 16,000 more.
 The fixed context shrinks by the clause cut below.
 

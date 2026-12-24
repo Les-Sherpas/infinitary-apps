@@ -836,7 +836,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     const whole4 = first.crew.find((row) => row.task_id === "t4") as Record<string, unknown>;
     const [row1, row4] = folded.crew as Record<string, unknown>[];
     expect([row1?.task_id, row4?.task_id]).toEqual(["t1", "t4"]);
-    // The plan's 30,000-token limit: whole rows name their fields once, as one table, and lose none.
+    // The context's size limit, 38,000 tokens: whole rows name their fields once, as one table, and lose none.
     expect(Object.keys(row1 ?? {})).toEqual(Object.keys(row4 ?? {}));
     expect(row1?.restart).toBe("");
     for (const [field, value] of Object.entries(whole4))
