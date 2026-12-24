@@ -1353,9 +1353,13 @@ export class IncomingHomeMove {
       // Remove the clone's synthetic origin before restoring refs/remotes/origin/*.
       // Otherwise remote removal deletes the very tracking refs we just fetched.
       await git(to, ["remote", "remove", "origin"]);
-      await git(to, ["fetch", "--update-head-ok", bundle, "+refs/*:refs/*"], {
-        timeoutMs: 30 * 60_000,
-      });
+      // No cleanup: nothing waits for one, and it could still be writing in this folder when a later
+      // step fails and the undo removes it. The project's next fetch asks for it.
+      await git(
+        to,
+        ["fetch", "--no-auto-maintenance", "--update-head-ok", bundle, "+refs/*:refs/*"],
+        { timeoutMs: 30 * 60_000 },
+      );
     } else if (fromRemotes && project.remotes[0] && (await cloned(project.remotes[0], to))) {
       // Taking over: cloned again from where it lives, with this computer's own sign-in.
     } else {
