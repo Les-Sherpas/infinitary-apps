@@ -7679,7 +7679,7 @@
     <string name="settingsLiveVoiceThrough">%1$s qua %2$s</string>
     <string name="settingsLiveVoiceTurnOn">Bật</string>
     <string name="settingsLiveVoiceTurnOnTitle">Nói chuyện qua %1$s</string>
-    <string name="settingsLiveVoiceUnavailable">%1$s · đăng nhập hoặc khóa của nó không còn nữa</string>
+    <string name="settingsLiveVoiceUnavailable">%1$s · không khả dụng. Hãy chọn giọng khác.</string>
     <string name="settingsLiveVoiceUnlockBedrock">Kết nối Amazon Bedrock</string>
     <string name="settingsLiveVoiceUnlockGrok">Đăng nhập Grok</string>
     <string name="settingsLiveVoiceUnlockOpenai">Thêm khóa OpenAI</string>

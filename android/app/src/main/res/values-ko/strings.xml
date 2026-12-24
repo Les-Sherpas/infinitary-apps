@@ -7679,7 +7679,7 @@
     <string name="settingsLiveVoiceThrough">%2$s 경유 %1$s</string>
     <string name="settingsLiveVoiceTurnOn">켜기</string>
     <string name="settingsLiveVoiceTurnOnTitle">%1$s(으)로 대화하기</string>
-    <string name="settingsLiveVoiceUnavailable">%1$s · 로그인 또는 키가 없어졌어요</string>
+    <string name="settingsLiveVoiceUnavailable">%1$s · 사용할 수 없어요. 다른 목소리를 고르세요.</string>
     <string name="settingsLiveVoiceUnlockBedrock">Amazon Bedrock 연결</string>
     <string name="settingsLiveVoiceUnlockGrok">Grok에 로그인</string>
     <string name="settingsLiveVoiceUnlockOpenai">OpenAI 키 추가</string>

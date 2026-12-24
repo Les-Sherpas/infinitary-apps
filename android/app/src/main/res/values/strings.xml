@@ -7935,7 +7935,7 @@
     <string name="settingsLiveVoiceThrough">%1$s through %2$s</string>
     <string name="settingsLiveVoiceTurnOn">Turn on</string>
     <string name="settingsLiveVoiceTurnOnTitle">Talk through %1$s</string>
-    <string name="settingsLiveVoiceUnavailable">%1$s · its sign-in or key is gone</string>
+    <string name="settingsLiveVoiceUnavailable">%1$s · unavailable. Pick another voice.</string>
     <string name="settingsLiveVoiceUnlockBedrock">Connect Amazon Bedrock</string>
     <string name="settingsLiveVoiceUnlockGrok">Sign in to Grok</string>
     <string name="settingsLiveVoiceUnlockOpenai">Add an OpenAI key</string>

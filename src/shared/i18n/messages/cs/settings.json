@@ -1736,7 +1736,7 @@
   "settingsLiveVoiceThrough": "{model} přes {provider}",
   "settingsLiveVoiceTurnOn": "Zapnout",
   "settingsLiveVoiceTurnOnTitle": "Mluvit přes model {model}",
-  "settingsLiveVoiceUnavailable": "{model} · přihlášení nebo klíč už není k dispozici",
+  "settingsLiveVoiceUnavailable": "{model} · nedostupný. Vyberte jiný hlas.",
   "settingsLiveVoiceUnlockBedrock": "Připojit Amazon Bedrock",
   "settingsLiveVoiceUnlockGrok": "Přihlásit se ke Groku",
   "settingsLiveVoiceUnlockOpenai": "Přidat klíč OpenAI",

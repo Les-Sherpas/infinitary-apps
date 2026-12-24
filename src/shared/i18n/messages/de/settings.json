@@ -1666,7 +1666,7 @@
   "settingsLiveVoiceThrough": "{model} über {provider}",
   "settingsLiveVoiceTurnOn": "Einschalten",
   "settingsLiveVoiceTurnOnTitle": "Über {model} sprechen",
-  "settingsLiveVoiceUnavailable": "{model} · seine Anmeldung oder sein Schlüssel ist weg",
+  "settingsLiveVoiceUnavailable": "{model} · nicht verfügbar. Wähl eine andere Stimme.",
   "settingsLiveVoiceUnlockBedrock": "Amazon Bedrock verbinden",
   "settingsLiveVoiceUnlockGrok": "Bei Grok anmelden",
   "settingsLiveVoiceUnlockOpenai": "OpenAI-Schlüssel hinzufügen",

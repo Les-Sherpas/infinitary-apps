@@ -291,8 +291,6 @@ export type VoiceSetup = {
   tools: readonly VoiceTool[];
   /** The instructions for a voice that calls no tool and marks when it needs work instead, as GPT-Live does. */
   marking: string;
-  /** What a voice whose tool calls hold its speech until their result is told after the instructions, as Gemini 3.1 Live is. */
-  callFirst: string;
   /**
    * Words typed before the session opened, which GPT-Live answers first.
    * Told of them while it runs, it speaks of doing the work and marks nothing.
@@ -788,17 +786,6 @@ export const GEMINI_REFUSED = 1007;
 export const GEMINI_REPEATED_CALL = "toolCall.repeated";
 
 /**
- * Whether a Gemini Live model's tool calls hold its speech until their
- * result. Google documents gemini-3.1-flash-live-preview as never running a
- * call asynchronously, whatever behavior its declaration names, and its other
- * Live models, 2.5 among them, as running NON_BLOCKING calls while they go on
- * speaking; Google's model list has no field that says which.
- */
-export function holdsSpeech(model: string): boolean {
-  return model.startsWith("gemini-3.1-flash-live");
-}
-
-/**
  * Google's words in a Live close for a key whose project reached a limit:
  * its prepaid credit ran out, or its quota did. The close carries no typed
  * field for either, and its code, 1011, is also Google's close for an
@@ -832,15 +819,14 @@ export async function openGeminiVoice(input: {
 }): Promise<VoiceSession> {
   const { carry } = input;
   const opening = openingCard(Boolean(carry));
-  const told = holdsSpeech(input.model)
-    ? `${input.setup.instructions}\n\n${input.setup.callFirst}`
-    : input.setup.instructions;
   const instructions = carry
     ? cardInstructions(
-        carry.resume ? told : retoldInstructions(told, recentTurns(carry.said, RETOLD_BYTES)),
+        carry.resume
+          ? input.setup.instructions
+          : retoldInstructions(input.setup.instructions, recentTurns(carry.said, RETOLD_BYTES)),
         carry.card,
       )
-    : told;
+    : input.setup.instructions;
   const socket = (input.open ?? openSocket)(
     `${input.url}?access_token=${encodeURIComponent(input.token)}`,
     {},
@@ -894,8 +880,9 @@ export async function openGeminiVoice(input: {
   // that Gemini Live can make the same call twice, and Gemini 4 Live made it
   // again about half a second after its result, with nothing said between:
   // such a call is answered and never runs again. Hearing the captain clears
-  // it, so words asked again run again; Gemini 2.5 sends no voice activity,
-  // and its transcript of the words comes before their call.
+  // it, so words asked again run again; the transcript clears it too, since a
+  // voice may send no voice activity, as Gemini 2.5 did, and only write the
+  // words out before their call.
   const sinceHeard = new Map<string, { id: string; aloud: boolean }>();
   const spokenResults = new Set<string>();
   const heardAgain = () => {

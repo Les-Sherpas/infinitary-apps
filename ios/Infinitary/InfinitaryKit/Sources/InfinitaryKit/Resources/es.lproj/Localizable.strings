@@ -6908,7 +6908,7 @@
 "settingsLiveVoiceThrough" = "%1$@ mediante %2$@";
 "settingsLiveVoiceTurnOn" = "Activar";
 "settingsLiveVoiceTurnOnTitle" = "Hablar mediante %1$@";
-"settingsLiveVoiceUnavailable" = "%1$@ · su inicio de sesión o su clave ya no está";
+"settingsLiveVoiceUnavailable" = "%1$@ · no disponible. Elige otra voz.";
 "settingsLiveVoiceUnlockBedrock" = "Conectar Amazon Bedrock";
 "settingsLiveVoiceUnlockGrok" = "Iniciar sesión en Grok";
 "settingsLiveVoiceUnlockOpenai" = "Agregar una clave de OpenAI";

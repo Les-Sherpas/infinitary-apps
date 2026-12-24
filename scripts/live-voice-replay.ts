@@ -11,7 +11,7 @@
  * names (`./live-voice/signIns.ts`):
  *   OPENROUTER_API_KEY=… node scripts/live-voice-replay.ts --voice grok-openrouter --out <folder>
  *   OPENAI_API_KEY=… node scripts/live-voice-replay.ts --voice gpt-live,gpt-realtime --calls 1 --out <folder>
- *   GEMINI_API_KEY=… node scripts/live-voice-replay.ts --voice gemini-2.5-native-audio,gemini-3.1-live,gemini-3.8-live --out <folder>
+ *   GEMINI_API_KEY=… node scripts/live-voice-replay.ts --voice gemini-3.8-live --out <folder>
  *   node scripts/live-voice-replay.ts --voice grok --grok-account <id> --out <folder>
  *   node scripts/live-voice-replay.ts --voice nova-2.5-sonic,nova-2-sonic --bedrock-account <id> --out <folder>
  *
@@ -128,16 +128,6 @@ const VOICES: Record<string, Voice> = {
     marks: true,
   },
   // Gemini voices open as the app opens them: a one-session token from the key, then the token's own address.
-  "gemini-2.5-native-audio": {
-    pick: { source: "gemini", model: "gemini-2.5-flash-native-audio-latest" },
-    key: "GEMINI_API_KEY",
-    turnless: true,
-  },
-  "gemini-3.1-live": {
-    pick: { source: "gemini", model: "gemini-3.1-flash-live-preview" },
-    key: "GEMINI_API_KEY",
-    turnless: true,
-  },
   "gemini-3.8-live": {
     pick: { source: "gemini", model: "gemini-3.8-live" },
     key: "GEMINI_API_KEY",
