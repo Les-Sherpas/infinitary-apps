@@ -8,9 +8,9 @@
  *   node scripts/migration-order.ts --write   writes the generated order
  *
  * Main's order is read at RELEASED_MIGRATIONS_AT, at CHANGE_BASE, or where the
- * branch left main. A merge batch's checkout holds one commit, where the last
- * of these is the batch itself, so batch-checks.yml fetches main and names it
- * in RELEASED_MIGRATIONS_AT, and a named commit that cannot be read fails.
+ * branch left main. A merge batch must follow main's newest order, not the one
+ * it left, so batch-checks.yml fetches main and names it in
+ * RELEASED_MIGRATIONS_AT, and a named commit that cannot be read fails.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";

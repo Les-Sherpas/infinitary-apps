@@ -1,19 +1,4 @@
 ---
-source:
-  start:
-    "e463f02983938130"
-  "#share-a-card":
-    "4e31fa48fac0f0a7"
-  "#after-you-share":
-    "3ddb13ffc16c7402"
-  "#what-people-with-the-link-can-do":
-    "cf608332f2306fd0"
-  "#what-came-in-from-the-link":
-    "684ca5c38af7a9cb"
-  "#free-links":
-    "f0e2ca74a5aec849"
-  "#sealed-so-we-cannot-read-it":
-    "e02914792330f886"
 title: Compartilhar um cartão como link
 description: Envie um cartão a qualquer pessoa como uma página web que ela pode ler, votar e comentar com notas, veja no Infinitary o que disseram e encerre o link quando terminar.
 ---

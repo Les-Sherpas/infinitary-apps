@@ -1,21 +1,4 @@
 ---
-source:
-  start:
-    "f8edccc49284a759"
-  "#how-infinitary-reads-a-waiting-run":
-    "22fe1fdca560c69d"
-  "#github-actions":
-    "0f635130870f4b70"
-  "#keep-queue-max-on-a-shared-group":
-    "daa6c18396d75770"
-  "#gitlab-ci":
-    "96c8f3fd87c426ed"
-  "#bitbucket-pipelines":
-    "c8e88d4382d57da3"
-  "#ask-the-first-mate":
-    "7ee76a7b258a8421"
-  "#next":
-    "a842488fff21d978"
 title: CI가 한 번에 적은 실행만 받을 때
 description: 프로젝트 자체의 CI 파일에서 프로젝트의 검사 실행을 실행기가 감당할 수 있는 만큼으로 제한하는 방법과, 그 대기열에서 기다리는 실행을 Infinitary가 어떻게 읽는지 알아봐요.
 ---

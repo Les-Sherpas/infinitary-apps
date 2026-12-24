@@ -1,21 +1,4 @@
 ---
-source:
-  start:
-    "f8edccc49284a759"
-  "#how-infinitary-reads-a-waiting-run":
-    "22fe1fdca560c69d"
-  "#github-actions":
-    "0f635130870f4b70"
-  "#keep-queue-max-on-a-shared-group":
-    "daa6c18396d75770"
-  "#gitlab-ci":
-    "96c8f3fd87c426ed"
-  "#bitbucket-pipelines":
-    "c8e88d4382d57da3"
-  "#ask-the-first-mate":
-    "7ee76a7b258a8421"
-  "#next":
-    "a842488fff21d978"
 title: Когда ваша CI тянет лишь несколько запусков сразу
 description: Ограничьте запуски проверок проекта тем, что выдерживают его раннеры, в его собственных файлах CI, и узнайте, как Infinitary читает запуск, который ждёт в этой очереди.
 ---

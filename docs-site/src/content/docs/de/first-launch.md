@@ -1,27 +1,4 @@
 ---
-source:
-  start:
-    "58f760ea0cb8cda0"
-  "#what-the-window-shows":
-    "a42188c82c0713ad"
-  "#connect-a-subscription":
-    "4bd296e5db7148ca"
-  "#set-it-up-on-another-computer":
-    "7d5b8745b4e7e204"
-  "#with-commands":
-    "854ccbe3edcaf9a2"
-  "#if-your-first-mate-already-lives-on-another-computer":
-    "d8878be2e3628b82"
-  "#the-diagnostics-notice":
-    "1391c90b9f61dd6d"
-  "#what-greets-you-after-sign-in":
-    "b46ed796cb1e9b44"
-  "#your-first-crewmate":
-    "fcdc6b0e84fb759e"
-  "#add-your-first-project":
-    "c9e6ee30d7a4c9d6"
-  "#later-launches":
-    "929dc9f5544022f1"
 title: Der erste Start
 description: Was Infinitary beim ersten Öffnen zeigt, wie du wählst, wo dein erster Offizier lebt, wie du ein Abo verbindest und wie du dein erstes Projekt hinzufügst.
 ---

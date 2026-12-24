@@ -1906,7 +1906,8 @@ After a rebase merge the receipts skip it by its subject, and a squash of a batc
 This repository's batch runs the phone's generators,
 the app parts list's,
 the published contract's,
-the seats' call templates' and the migration order's this way (`docs/testing.md`,
+the seats' call templates',
+the migration order's and the review fingerprints' this way (`docs/testing.md`,
 "The swept batch").
 
 ### A clash only in generated files

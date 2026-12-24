@@ -1,19 +1,4 @@
 ---
-source:
-  start:
-    "e463f02983938130"
-  "#share-a-card":
-    "4e31fa48fac0f0a7"
-  "#after-you-share":
-    "3ddb13ffc16c7402"
-  "#what-people-with-the-link-can-do":
-    "cf608332f2306fd0"
-  "#what-came-in-from-the-link":
-    "684ca5c38af7a9cb"
-  "#free-links":
-    "f0e2ca74a5aec849"
-  "#sealed-so-we-cannot-read-it":
-    "e02914792330f886"
 title: Chia sẻ thẻ dưới dạng liên kết
 description: Gửi một thẻ cho bất kỳ ai dưới dạng trang web họ có thể đọc, bình chọn và để lại ghi chú, xem trong Infinitary những gì họ nói, rồi kết thúc liên kết khi bạn xong việc.
 ---
