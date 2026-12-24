@@ -789,6 +789,9 @@ An agent's answer that holds anything shaped like a sign-in or key is refused be
 When the plan's limit stops an agent, its job fails, so the run does not count as successful and the next run lists the same window again.
 Each agent's usage record keeps how many tool calls its settings refused and which tools, never what they asked for.
 
+The steps with no model read GitHub through `github.mjs`, which sends a read again twice, after a short pause each time, when the network fails or GitHub answers a 5xx.
+A read that still fails names its request and the network code or status, never a header.
+
 The list takes the day's count and the window from the newest artifact of each that this workflow's own run on `main` made, picked by when it was made (`newest-artifact.mjs`): any run of the repository, an outside pull request's included, can upload an artifact by the same name, and GitHub lists artifacts by id, where one can sort below another made most of an hour earlier.
 A failed run's count is taken too, since its batches started; a window is only ever saved by a run with no failed job.
 When GitHub does not hand one over, the run stops before it starts a batch.
