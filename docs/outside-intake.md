@@ -792,8 +792,9 @@ Each agent's usage record keeps how many tool calls its settings refused and whi
 The list takes the day's count and the window from the newest artifact of each, picked by when it was made (`newest-artifact.mjs`): GitHub lists artifacts by id, and an artifact can sort below one made most of an hour earlier.
 When GitHub does not hand one over, the run stops before it starts a batch.
 
-To start a failed run again, choose Re-run all jobs: the list runs again and counts what it starts.
-Re-run failed jobs, or starting one job again, reuses the earlier list without counting, so `agent.mjs` starts an agent only in the attempt whose list counted its batch; in any other the read, draft and check jobs fail with that advice and use none of the plan.
+To read a failed run's items again, start a new run with Run workflow, or wait for the next timer: either lists and counts afresh, and the failed run left the window where it was.
+Re-run failed jobs, or starting one job again, reuses the run's earlier list without counting, so `agent.mjs` starts an agent only in the attempt whose list counted its batch; in any other the read, draft and check jobs fail with that advice and use none of the plan.
+Do not choose Re-run all jobs: GitHub first deletes the run's artifacts, its count of the day among them, so the new list can count from an older one and pass the cap.
 The gate and the cursor job run no agent, so they can still run again on their own.
 
 `node scripts/intake/shadow/compare.mjs --shadow DIR --comments FILE --permissions FILE` compares downloaded artifacts with the replies the local rounds posted: over the outside acts the local round answered, one row for each item and act however often the shadow read it, whether the shadow would have sent the same disposition; how many tokens each item read cost; and how many items ran before a plan limit stopped runs.

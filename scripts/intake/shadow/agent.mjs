@@ -152,7 +152,7 @@ export function claudeArgs(role, { settingsFile, promptFile }) {
  */
 export function uncountedAttempt({ listAttempt, runAttempt }) {
   if (!runAttempt || listAttempt === runAttempt) return null;
-  return `Not started: this is attempt ${runAttempt} of the run, and its batches were counted in attempt ${listAttempt || "unknown"}. Choose Re-run all jobs instead, which lists and counts them again.`;
+  return `Not started: this is attempt ${runAttempt} of the run, and its batches were counted in attempt ${listAttempt || "unknown"}. Start a new run instead, with Run workflow on this workflow's page: it lists and counts again.`;
 }
 
 /**

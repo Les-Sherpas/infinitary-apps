@@ -79,13 +79,13 @@ describe("an intake shadow run started again", { timeout: 20_000 }, () => {
     "starts the %s job's agent only in the attempt whose list counted its batch",
     (id) => {
       expect(agentStep(id, { listed: 1, now: 1 })).toMatchObject({ status: 0, started: true });
-      // Re-run all jobs: the list runs again, in the new attempt.
+      // A new attempt that runs the list again, as after a list that failed.
       expect(agentStep(id, { listed: 2, now: 2 })).toMatchObject({ status: 0, started: true });
       // Re-run failed jobs: the new attempt reuses the first one's list.
       const failedOnly = agentStep(id, { listed: 1, now: 2 });
       expect(failedOnly.started).toBe(false);
       expect(failedOnly.status).not.toBe(0);
-      expect(failedOnly.said).toMatch(/^::error::.*Re-run all jobs/m);
+      expect(failedOnly.said).toMatch(/^::error::.*Start a new run/m);
     },
   );
 });
