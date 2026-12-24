@@ -69,12 +69,15 @@ export function rewriteRecordPaths(
   const update = updater(db, froms, to, fromSep);
   update("repos", "path");
   rewriteTaskFolders(db, froms, to, fromSep);
+  // i18n-exempt: SQL
   if (columns(db, "plugins").has("source")) update("plugins", "spec", "source = 'path'");
   // Settings hold JSON: the Firstmate's own session file is one.
+  // i18n-exempt: SQL
   const settings = db.prepare("SELECT key, value FROM settings").all() as {
     key: string;
     value: string;
   }[];
+  // i18n-exempt: SQL
   const write = db.prepare("UPDATE settings SET value = ? WHERE key = ?");
   for (const row of settings) {
     let parsed: unknown;
@@ -113,6 +116,7 @@ export function repairMovedTaskFolders(userDataDir: string, db: Database.Databas
  */
 export function repairForeignHomePaths(userDataDir: string, db: Database.Database): void {
   if (!columns(db, "repos").has("path")) return;
+  // i18n-exempt: SQL
   const personal = db
     .prepare("SELECT path FROM repos WHERE name = ?")
     .get(PERSONAL_WORKSPACE_NAME) as { path: string } | undefined;
