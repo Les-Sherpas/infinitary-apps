@@ -219,6 +219,7 @@ public enum PhoneRequest: String, Sendable {
     case cardLinkCounts = "inf:card-link-input:counts"
     case cardLinkInput = "inf:card-link-input:card"
     case cardLinkRemove = "inf:card-link-input:remove"
+    case privateSites = "inf:browser:private-sites"
     public var changes: Bool {
         switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .callOutput, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
     }

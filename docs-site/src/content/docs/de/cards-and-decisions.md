@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "e6c8713230062798"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -266,6 +266,8 @@ Sie funktioniert genauso in einer früheren Karte, in [der ganzen Unterhaltung](
 Eine Webadresse in einer Karte öffnet sich in deinem Standardbrowser, wenn du sie anklickst, antippst oder auf ihr Enter drückst.
 Das gilt auch für eine Adresse, die ein Crewmitglied als einfachen Text geschrieben hat, etwa in einem Schritt, der eine Anmeldeseite nennt, auf deinem Computer und auf deinem iPhone oder iPad.
 Das betrifft Adressen, die mit https:// beginnen, und http://-Adressen auf deinem eigenen Computer.
+Das betrifft auch eine http://-Adresse zu einer Website auf deiner Liste [Private Websites](/de/the-crews-browser/#private-sites), etwa eine Vorschau, die ein anderer deiner Computer unter `http://macbook:8300/` zeigt, sobald `macbook` eingetragen ist.
+Eine Adresse aus Zahlen, etwa `http://192.168.1.20:8300/`, bleibt als Text stehen.
 Eine lange Adresse bricht innerhalb der Karte um.
 Eine Adresse, die die App nicht öffnen kann, bleibt als Text stehen, in der Karte und in ihrem Verlauf, damit sie nie wie ein Link aussieht, der nichts tut.
 Eine Adresse im Verlauf einer Karte, in deinen Antworten und in denen der Crew, öffnet sich genauso.

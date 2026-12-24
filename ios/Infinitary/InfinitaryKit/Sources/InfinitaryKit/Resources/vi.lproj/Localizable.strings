@@ -6641,7 +6641,7 @@
 "settingsPolicyUsageConnection" = "Báo cáo sử dụng";
 "settingsPolicyUsageConnectionOff" = "Tắt. Mức sử dụng của thủy thủ đoàn không đến kết nối báo cáo nào được thêm trong Cài đặt.";
 "settingsPrivateSitesEmpty" = "Chưa có trang nào trong danh sách. Khi một thủy thủ cần truy cập, thuyền phó sẽ hỏi bạn trước.";
-"settingsPrivateSitesLead" = "Các trang trong mạng văn phòng, gia đình hoặc VPN mà trình duyệt tác vụ được phép mở. Danh sách này áp dụng trên tất cả máy tính của bạn.";
+"settingsPrivateSitesLead" = "Các trang trong mạng văn phòng, gia đình hoặc VPN mà trình duyệt tác vụ và liên kết trên thẻ được phép mở. Danh sách này áp dụng trên tất cả máy tính của bạn.";
 "settingsPrivateSitesOpen" = "Trang web";
 "settingsPrivateSitesTitle" = "Trang riêng tư";
 "settingsProjectsAccounts" = "Tài khoản";

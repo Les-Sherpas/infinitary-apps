@@ -466,7 +466,7 @@ const actionLines = {
     change: "inf:browser:private-sites:add",
     current: "inf:browser:private-sites",
     value: z.strictObject({ site: z.string().min(1).max(2_048) }),
-    line: "Offer to let task browsers on every computer reach a private site - one on an office, home or VPN network - when a crewmate's report or the captain names one: app_change puts up the app's own card, and only the captain's Allow click adds it to Settings → Integrations → Private sites. Pass site: the name the crewmate gave (wiki.corp.example), or a suffix of two or more parts (.corp.example.com) for every name under it, never an address. A listed site opens over https or http from any page; it never reaches loopback, link-local or cloud metadata addresses, so a program that listens only inside this computer stays out of reach.",
+    line: "Offer to let task browsers on every computer reach a private site - one on an office, home or VPN network - when a crewmate's report or the captain names one: app_change puts up the app's own card, and only the captain's Allow click adds it to Settings → Integrations → Private sites. Pass site: the name the crewmate gave (wiki.corp.example), or a suffix of two or more parts (.corp.example.com) for every name under it, never an address. A listed site opens over https or http from any page, and a card's plain http link to it opens too; it never reaches loopback, link-local or cloud metadata addresses, so a program that listens only inside this computer stays out of reach.",
     toRequest: (v) => [v.site],
     readValue: (c) => ({ privateSites: (c as PrivateSitesView).sites }),
     done: (v) => `allowed ${String(v.site)} for task browsers`,
@@ -486,7 +486,7 @@ const actionLines = {
           suffix
             ? `Task browsers on all your computers could then open every site whose name ends in ${site}, on an office, home or VPN network, over https or http.`
             : `Task browsers on all your computers could then open ${site} on an office, home or VPN network, over https or http.`,
-          "Any page a crewmate opens could reach it too, as in an ordinary browser. It never reaches a program that listens only inside this computer, or cloud metadata addresses. You can remove it in Settings → Integrations → Private sites.",
+          "Any page a crewmate opens could reach it too, as in an ordinary browser, and a card's plain http link to it would open in your browser. It never reaches a program that listens only inside this computer, or cloud metadata addresses. You can remove it in Settings → Integrations → Private sites.",
         ],
         label: "Allow",
         decline: "Not now",

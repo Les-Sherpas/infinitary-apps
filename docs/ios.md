@@ -387,6 +387,7 @@ A revision that came while the back showed puts a dot on Card's chevron, with th
 The thread shows each message as the Mac's does: who wrote it (you, crew, mate or app) in its color, its time, its words, and a captain's settings folded on one line, then a working line while its author is at work.
 The thread's words (the count, `1 new`, Card, `updated`) are the Mac's own, from `src/renderer/src/cards/threadWords.ts`.
 An address in a message's words that the safe opener takes is a link a tap opens in the device's default browser, split where the Mac splits it (`PhoneLinkedWords`): the pattern, punctuation and hosts are `src/shared/linkify.ts`'s, generated into `PhoneAddressRule`, and the kit's test replays the Mac's own split of the same messages; task keys in a message stay words.
+Plain http to a name on the captain's Private sites list is a link too (`docs/task-browser.md`, "Private sites"): `ReadOnlySession.privateSites` reads the list from the home once per welcome and follows the `inf:browser:private-sites` push, a failed read leaves it empty, and `PhoneCardOpens.generated.json` replays the Mac's own `isSafeCardHref` on seeded addresses and lists so the kit's `opens` cannot drift.
 A line someone other than the card's answerer wrote carries the same small line as on the Mac, "Revised by …" or "Written by …", and ", after the card closed" on a clarification (`PhoneCardWords.contributor`, generated from `contributorWords`; `docs/card-threads.md`, "Shared cards").
 The body's change bars mark the parts the revised line counts, and the body's task keys open their records: every key of a task the phone holds links, the card's own task's included, as on the Mac (`docs/card-authoring.md`, "Task keys").
 A card that takes replies takes notes on its body as the Mac's do (INF-3296; `docs/card-threads.md`, "Pointing at a card"), once the home is on major 16 or later or lists `card-annotations`.
@@ -471,7 +472,7 @@ The cover is a second, read-only host of the same body, stamped with the part's 
 Inside, a drag moves the map, a pinch zooms, a tap chooses a box, a tap on the chosen box or Open goes in, and Fit or turning the device refits it.
 The cover's map tells its host each place it reaches, and Done hands the last one back to the card's map, which goes there.
 Both web views disable system link previews as well as refusing navigation.
-A body's link leaves only on the captain's own press, when the parent's `isSafeCardHref` admits it, and native code checks its scheme again before the system opens it.
+A body's link leaves only on the captain's own press, when the parent's `isSafeCardHref` admits it with the session's Private sites list (sent to the card host at mount and on each change, `phoneCard.privateSites`), and native code checks its scheme again before the system opens it.
 An address longer than the frame's link message can carry stays words, as on the computer.
 MP4 recordings use the native player, whose resource loader serves only bounded bytes read through the pinned connection and writes nothing to disk.
 The asset refuses all external references, and the player disables external playback and picture-in-picture.

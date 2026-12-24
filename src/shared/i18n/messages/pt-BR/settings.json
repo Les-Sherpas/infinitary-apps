@@ -1971,7 +1971,7 @@
   "settingsPolicyUsageConnection": "Relatórios de uso",
   "settingsPolicyUsageConnectionOff": "Desativados. O uso da sua tripulação não vai para nenhuma conexão de relatórios adicionada nos Ajustes.",
   "settingsPrivateSitesEmpty": "Nenhum listado. Quando um tripulante precisar de um, seu imediato pergunta a você primeiro.",
-  "settingsPrivateSitesLead": "Sites da rede do seu escritório, da sua casa ou da sua VPN que os navegadores das tarefas podem abrir. A lista vale em todos os seus computadores.",
+  "settingsPrivateSitesLead": "Sites da rede do seu escritório, da sua casa ou da sua VPN que os navegadores das tarefas e os links dos cartões podem abrir. A lista vale em todos os seus computadores.",
   "settingsPrivateSitesOpen": "Site",
   "settingsPrivateSitesTitle": "Sites privados",
   "settingsProjectsAccounts": "Contas",

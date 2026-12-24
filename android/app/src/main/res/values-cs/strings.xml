@@ -8132,7 +8132,7 @@
     <string name="settingsPolicyUsageConnection">Hlášení využití</string>
     <string name="settingsPolicyUsageConnectionOff">Vypnuto. Využití vaší posádky se neodesílá přes žádné připojení pro hlášení přidané v Nastavení.</string>
     <string name="settingsPrivateSitesEmpty">Žádné nejsou uvedené. Když nějaký bude člen posádky potřebovat, první důstojník se vás nejdřív zeptá.</string>
-    <string name="settingsPrivateSitesLead">Weby ve vaší kancelářské, domácí nebo VPN síti, které smějí otevírat prohlížeče úkolů. Seznam platí na všech vašich počítačích.</string>
+    <string name="settingsPrivateSitesLead">Weby ve vaší kancelářské, domácí nebo VPN síti, které smějí otevírat prohlížeče úkolů a odkazy na kartách. Seznam platí na všech vašich počítačích.</string>
     <string name="settingsPrivateSitesOpen">Web</string>
     <string name="settingsPrivateSitesTitle">Soukromé weby</string>
     <string name="settingsProjectsAccounts">Účty</string>

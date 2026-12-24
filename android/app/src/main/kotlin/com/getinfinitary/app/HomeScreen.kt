@@ -590,6 +590,7 @@ internal fun CardPage(
     val linkRevision = linkCounts[card.id]?.revision
     var linkInput by remember(card.id) { mutableStateOf<JsonElement?>(null) }
     LaunchedEffect(card.id, linkRevision) { if (linkRevision != null) session.cardLinkInput(card.id)?.let { linkInput = it.value } }
+    val privateSites by session.privateSites.collectAsState()
     val density = LocalDensity.current.density
     // INF-3296's phone piece: Point at, Annotate and the note editor, with the notes the card's draft queues for the reply.
     val queuedNotes = queued[card.id].orEmpty()
@@ -1375,6 +1376,7 @@ internal fun CardPage(
                     update = {
                         it.declare(card); it.front = front; it.visibility = if (faceUp) View.VISIBLE else View.INVISIBLE
                         linkInput?.let(it::votes)
+                        it.privateSites(privateSites)
                     },
                     onRelease = { body ->
                         drawnBody.compareAndSet(body, null)

@@ -2011,7 +2011,7 @@
   "settingsPolicyUsageConnection": "Hlášení využití",
   "settingsPolicyUsageConnectionOff": "Vypnuto. Využití vaší posádky se neodesílá přes žádné připojení pro hlášení přidané v Nastavení.",
   "settingsPrivateSitesEmpty": "Žádné nejsou uvedené. Když nějaký bude člen posádky potřebovat, první důstojník se vás nejdřív zeptá.",
-  "settingsPrivateSitesLead": "Weby ve vaší kancelářské, domácí nebo VPN síti, které smějí otevírat prohlížeče úkolů. Seznam platí na všech vašich počítačích.",
+  "settingsPrivateSitesLead": "Weby ve vaší kancelářské, domácí nebo VPN síti, které smějí otevírat prohlížeče úkolů a odkazy na kartách. Seznam platí na všech vašich počítačích.",
   "settingsPrivateSitesOpen": "Web",
   "settingsPrivateSitesTitle": "Soukromé weby",
   "settingsProjectsAccounts": "Účty",

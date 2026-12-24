@@ -216,6 +216,11 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   crewOnly(
     "A change story is the exception: it is read where the project lives, so it carries no clock time or time zone.",
   ),
+  // Outside request #660 (INF-17072's plan, question plain-http): a card opens
+  // plain http only to loopback and to names on the captain's Private sites list.
+  crewOnly(
+    "Link a page your computer serves for the captain's other devices as http://<name those devices resolve>:<port>/, listening where they reach it; a card opens plain http only to loopback and to names on the captain's Private sites list, so name an unlisted one in your report and the first mate offers to allow it. A bare name:port stays words.",
+  ),
   crewOnly(
     "Commits, pull requests, change stories, code, comments and documents keep the project's own language.",
   ),

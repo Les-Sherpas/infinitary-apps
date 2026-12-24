@@ -7884,7 +7884,7 @@
     <string name="settingsPolicyUsageConnection">Rapports d’utilisation</string>
     <string name="settingsPolicyUsageConnectionOff">Désactivés. L’utilisation de votre équipage ne va vers aucune connexion de rapport ajoutée dans les Réglages.</string>
     <string name="settingsPrivateSitesEmpty">Aucun pour l’instant. Quand un équipier en a besoin d’un, votre second vous demande d’abord.</string>
-    <string name="settingsPrivateSitesLead">Les sites du réseau de votre bureau, de votre domicile ou de votre VPN que les navigateurs des tâches peuvent ouvrir. La liste s’applique à tous vos ordinateurs.</string>
+    <string name="settingsPrivateSitesLead">Les sites du réseau de votre bureau, de votre domicile ou de votre VPN que les navigateurs des tâches et les liens des cartes peuvent ouvrir. La liste s’applique à tous vos ordinateurs.</string>
     <string name="settingsPrivateSitesOpen">Site</string>
     <string name="settingsPrivateSitesTitle">Sites privés</string>
     <string name="settingsProjectsAccounts">Comptes</string>

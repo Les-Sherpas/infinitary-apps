@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "bdf09ef89570d32c"
   "#private-sites":
-    "06be0830f254c7a1"
+    "c0a268e35a9cd41a"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -196,6 +196,7 @@ Danh sách nằm dưới **Trang riêng tư** trong Cài đặt → **Tích hợ
 
 Một trang đã liệt kê mở qua https hoặc http, từ bất kỳ trang nào, như trong một trình duyệt thông thường.
 Nó không bao giờ đến được một chương trình chỉ lắng nghe bên trong chính máy tính đó.
+Một liên kết đến trang đã liệt kê trong thẻ hoặc trong chuỗi trao đổi của thẻ cũng mở trong trình duyệt mặc định của bạn, qua https hoặc http ([Liên kết trong thẻ](/vi/cards-and-decisions/#links-in-a-card)).
 
 ## Mua hàng và đặt chỗ là việc của bạn {#purchases-and-bookings-are-yours}
 

@@ -1931,7 +1931,7 @@
   "settingsPolicyUsageConnection": "Usage reporting",
   "settingsPolicyUsageConnectionOff": "Off. Your crew’s usage goes to no reporting connection added in Settings.",
   "settingsPrivateSitesEmpty": "None listed. When a crewmate needs one, your first mate asks you first.",
-  "settingsPrivateSitesLead": "Sites on your office, home or VPN network that task browsers may open. The list applies on all your computers.",
+  "settingsPrivateSitesLead": "Sites on your office, home or VPN network that task browsers and links on cards may open. The list applies on all your computers.",
   "settingsPrivateSitesOpen": "Site",
   "settingsPrivateSitesTitle": "Private sites",
   "settingsProjectsAccounts": "Accounts",

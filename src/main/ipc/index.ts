@@ -11,7 +11,7 @@ import {
   saveIntoDownloads,
 } from "@core/files/downloadsSave";
 import type { HostCapabilities } from "@core/index";
-import { isAllowedOpenExternalUrl } from "@core/openExternal";
+import { opensFromCard } from "@core/openExternal";
 import { hostPlatform } from "@core/platform";
 import { recordStarPageOpened } from "@core/releaseNotes/starAsk";
 import { writePrivateFile } from "@core/secrets/custody";
@@ -347,9 +347,14 @@ export function registerIpc(options: IpcOptions): void {
 
   // A refusal or a failure leaves a quiet line (docs/ui-plugins.md, "A
   // frame's links"); refusal returns `{ ok: false, refused: true }` so the
-  // window can surface it.
-  handleInvoke("inf:app:open-external", rendererSource, async (_event, url) => {
-    if (!isAllowedOpenExternalUrl(url)) {
+  // window can surface it. Plain http to a name off this computer opens only
+  // when the home's Private sites list covers it (`opensFromCard`).
+  handleInvoke("inf:app:open-external", rendererSource, async (event, url) => {
+    const opens = await opensFromCard(url, async () => {
+      const view = await shell.dispatch("inf:browser:private-sites", [], viewerOf(event.sender));
+      return view.sites;
+    });
+    if (!opens) {
       console.warn(`[infinitary] link ${url}: not opened, it is not an address the app opens`);
       return { ok: false as const, refused: true as const };
     }

@@ -128,7 +128,8 @@ try {
   const { arrangePanels, RAIL_SLOTS } = await runner.import<typeof import("../src/shared/panelArrangement.ts")>(join(REPO_ROOT, "src/shared/panelArrangement.ts"));
   const { offForFocus, panelShowsIn } = await runner.import<typeof import("../src/shared/panelProjects.ts")>(join(REPO_ROOT, "src/shared/panelProjects.ts"));
   const { isPanelHidden } = await runner.import<typeof import("../src/shared/preferences.ts")>(join(REPO_ROOT, "src/shared/preferences.ts"));
-  const { OPEN_EXTERNAL_HREF_MAX, splitCardBodyUrls } = await runner.import<typeof import("../src/shared/linkify.ts")>(join(REPO_ROOT, "src/shared/linkify.ts"));
+  const { OPEN_EXTERNAL_HREF_MAX, isSafeCardHref, splitCardBodyUrls } = await runner.import<typeof import("../src/shared/linkify.ts")>(join(REPO_ROOT, "src/shared/linkify.ts"));
+  const { cardOpenCases } = await runner.import<typeof import("../src/shared/linkify.privateSitesCases.ts")>(join(REPO_ROOT, "src/shared/linkify.privateSitesCases.ts"));
   const outputs = {
     "ios/Infinitary/InfinitaryApp/PhoneSceneData.generated.json": {
       orbit: DEFAULT_ORBIT, remoteTrip: REMOTE_TRIP, program: Object.fromEntries(Object.entries(CONSTELLATION).filter(([, value]) => typeof value === "number")),
@@ -166,6 +167,7 @@ try {
     "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhonePanelOrder.generated.json": panelOrderReadings(),
     "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhonePanelProjects.generated.json": panelProjectsReadings(),
     "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneLinkedWords.generated.json": addressReadings(),
+    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneCardOpens.generated.json": cardOpenReadings(),
     "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneProjectFocus.generated.json": projectFocusReadings(),
   };
   /**
@@ -177,7 +179,7 @@ try {
     return head + "a".repeat(total - head.length);
   }
   function addressReadings() {
-    return [
+    const plain = [
       "Open https://openrouter.ai/settings/keys and sign in.",
       "I kept your harbour reply with this chart. Its survey is at https://www.charts.noaa.gov/ChartCatalog/, and the older copy at http://www.charts.noaa.gov/old.",
       "PR is up: https://github.com/acme/repo.",
@@ -193,6 +195,21 @@ try {
       address(OPEN_EXTERNAL_HREF_MAX),
       address(OPEN_EXTERNAL_HREF_MAX + 1),
     ].map((text) => ({ text, parts: splitCardBodyUrls(text) }));
+    // #660: plain http to a name the captain's Private sites list covers links too; a written-out address never does.
+    const listed: Array<{ text: string; sites: string[] }> = [
+      {
+        text: "Preview at http://macbook:8300/ or http://macbook.tail1234.ts.net:8300/, not http://studio:8300/ or http://192.168.1.20:8300/ or bare macbook:8300.",
+        sites: ["macbook", ".tail1234.ts.net"],
+      },
+      { text: "The NAS is at http://NAS.home.arpa:5000/ and the printer at http://printer.local./status.", sites: ["nas.home.arpa", "printer.local"] },
+      { text: "Someone typed an address into the list: http://10.0.0.5:8080/ stays words, http://wiki.corp.example/ links.", sites: ["10.0.0.5", ".corp.example"] },
+      { text: "With nothing listed, http://macbook:8300/ stays words and http://localhost:8300/ links.", sites: [] },
+    ];
+    return [...plain, ...listed.map(({ text, sites }) => ({ text, sites, parts: splitCardBodyUrls(text, undefined, sites) }))];
+  }
+  /** #660: the opener's answer on generated addresses and lists, for the phones' twins to replay (linkify.privateSites.test.ts). */
+  function cardOpenReadings() {
+    return cardOpenCases().map(({ address, sites }) => ({ address, sites, opens: address.length <= OPEN_EXTERNAL_HREF_MAX && isSafeCardHref(address, sites) }));
   }
   /** INF-3830 piece 2: the computer's rails read as one column, left top to right bottom, for the phone's panel order to replay. */
   function panelOrderReadings() {

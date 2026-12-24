@@ -906,6 +906,12 @@ export type HostMessage =
    */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "question-key"; key: QuestionKey; shift: boolean }
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "tasks"; keys: string[] }
+  /**
+   * The captain's Private sites list as the window heard it from the home (docs/task-browser.md,
+   * "Private sites"), for a card's body whose `keys` said `addresses`: plain http to a name it covers
+   * links as an address the safe opener takes (src/shared/linkify.ts). Sent again on every change.
+   */
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "sites"; sites: string[] }
   /** The linked key a rest elsewhere in the window lights (INF-237), or null: the bridge marks `data-inf-lit` on each split key with it (`[data-inf-key]`) and on each lone link an author wrote to it. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "lit"; key: string | null }
   /** The knowledge entries the body names that the window reads, with each reference's words. */

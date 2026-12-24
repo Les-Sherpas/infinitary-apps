@@ -190,6 +190,12 @@ export type FrameMountSpec = {
    */
   addresses?: true;
   /**
+   * The captain's Private sites list as the window heard it from the home,
+   * for a mount with `addresses`: the bridge links plain http to a name it
+   * covers (src/shared/linkify.ts). Pushed after `keys` and on every change.
+   */
+  privateSites?: readonly string[];
+  /**
    * The one of those keys a rest elsewhere in the window lights (INF-237),
    * or null: pushed with the keys and again to every new document.
    */
@@ -656,6 +662,13 @@ export class FrameController {
     if (this.ready && keys) this.port.post({ fm: V, type: "tasks", keys: [...keys] });
   }
 
+  /** Pushes the Private sites list a card body links by; a document not yet born gets it on its `ready`. */
+  setPrivateSites(sites: readonly string[] | undefined): void {
+    this.spec = { ...this.spec, privateSites: sites };
+    if (this.ready && sites && this.spec.addresses)
+      this.port.post({ fm: V, type: "sites", sites: [...sites] });
+  }
+
   /** Pushes the key a rest elsewhere lights; a document not yet born gets it on its `ready`. */
   setLitKey(key: string | null): void {
     if ((this.spec.litKey ?? null) === key) return;
@@ -768,6 +781,9 @@ export class FrameController {
             ...(this.spec.onSound ? { sound: true as const } : {}),
             ...(this.spec.addresses ? { addresses: true as const } : {}),
           });
+        }
+        if (this.spec.addresses && this.spec.privateSites) {
+          this.port.post({ fm: V, type: "sites", sites: [...this.spec.privateSites] });
         }
         if (this.spec.taskKeys) {
           this.port.post({ fm: V, type: "tasks", keys: [...this.spec.taskKeys] });

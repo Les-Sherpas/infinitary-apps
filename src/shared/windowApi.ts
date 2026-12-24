@@ -1063,6 +1063,8 @@ export type FirstmateApi = {
     /** Add a name or suffix the captain typed or allowed on the app's card. */
     addPrivateSite: (site: string) => Promise<PrivateSiteChange>;
     removePrivateSite: (site: string) => Promise<PrivateSiteChange>;
+    /** The list, whole, after every change at the home (a card's links follow it). */
+    onPrivateSites: (listener: (view: PrivateSitesView) => void) => () => void;
     /** The captain's own pointer, keys and pasted text, while he has control; recorded nowhere. */
     input: (taskId: string, input: TaskBrowserInput) => Promise<TaskBrowserInputResult>;
     /** The room the maximized view gives the watched page, or null to give it back its own size. */

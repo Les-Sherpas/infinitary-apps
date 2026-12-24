@@ -7636,7 +7636,7 @@
     <string name="settingsPolicyUsageConnection">Usage reporting</string>
     <string name="settingsPolicyUsageConnectionOff">Off. Your crew’s usage goes to no reporting connection added in Settings.</string>
     <string name="settingsPrivateSitesEmpty">None listed. When a crewmate needs one, your first mate asks you first.</string>
-    <string name="settingsPrivateSitesLead">Sites on your office, home or VPN network that task browsers may open. The list applies on all your computers.</string>
+    <string name="settingsPrivateSitesLead">Sites on your office, home or VPN network that task browsers and links on cards may open. The list applies on all your computers.</string>
     <string name="settingsPrivateSitesOpen">Site</string>
     <string name="settingsPrivateSitesTitle">Private sites</string>
     <string name="settingsProjectsAccounts">Accounts</string>

@@ -1891,7 +1891,7 @@
   "settingsPolicyUsageConnection": "사용량 보고",
   "settingsPolicyUsageConnectionOff": "꺼짐. 선원들의 사용량은 설정에서 추가한 보고 연결로 가지 않아요.",
   "settingsPrivateSitesEmpty": "아직 없어요. 선원에게 필요하면 일등항해사가 먼저 물어봐요.",
-  "settingsPrivateSitesLead": "작업 브라우저가 열 수 있는 사무실, 집, VPN 네트워크의 사이트예요. 이 목록은 내 모든 컴퓨터에 적용돼요.",
+  "settingsPrivateSitesLead": "작업 브라우저와 카드의 링크가 열 수 있는 사무실, 집, VPN 네트워크의 사이트예요. 이 목록은 내 모든 컴퓨터에 적용돼요.",
   "settingsPrivateSitesOpen": "사이트",
   "settingsPrivateSitesTitle": "비공개 사이트",
   "settingsProjectsAccounts": "계정",

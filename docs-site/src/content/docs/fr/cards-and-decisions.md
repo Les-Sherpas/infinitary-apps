@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "e6c8713230062798"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -266,6 +266,8 @@ Elle marche de la même façon dans une carte passée, dans [toute la conversati
 Une adresse web dans une carte s’ouvre dans votre navigateur par défaut quand vous cliquez dessus, la touchez ou appuyez sur Entrée.
 Cela vaut aussi pour une adresse qu’un membre d’équipage a écrite en texte simple, comme une étape qui dit d’ouvrir une page de connexion, sur votre ordinateur et sur votre iPhone ou iPad.
 Cela concerne les adresses qui commencent par https://, et les adresses http:// de votre propre ordinateur.
+Cela concerne aussi une adresse http:// vers un site de votre liste [Sites privés](/fr/the-crews-browser/#private-sites), comme un aperçu qu’un autre de vos ordinateurs affiche à `http://macbook:8300/` une fois `macbook` listé.
+Une adresse écrite en chiffres, comme `http://192.168.1.20:8300/`, reste du texte.
 Une longue adresse passe à la ligne dans la carte.
 Une adresse que l’app ne peut pas ouvrir reste du texte, dans la carte et dans son fil, pour ne jamais ressembler à un lien qui ne fait rien.
 Une adresse dans le fil d’une carte, dans vos réponses comme dans celles de l’équipage, s’ouvre de la même façon.

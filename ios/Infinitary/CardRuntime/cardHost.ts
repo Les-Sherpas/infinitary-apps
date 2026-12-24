@@ -36,6 +36,7 @@ declare global {
       expanded(index: number, state: string): void; textScale(value: number): void; pressMoved(): void;
       fill(answers: unknown): boolean;
       reads(value: CardReads): void; push(channel: string, payload: unknown): void; resync(): void;
+      privateSites(sites: string[]): void;
       votes(value: unknown): void; preview(value: Preview): Promise<void>; stylesheet(): string;
     };
   }
@@ -69,6 +70,11 @@ type Input = {
    * author's vote drawing, as the Mac's does, and `phoneCard.votes` hands it the counts.
    */
   votes?: boolean;
+  /**
+   * #660: the captain's Private sites list as the phone heard it from the computer, so plain http to a name it covers
+   * links and opens from the body, as on the Mac (src/shared/linkify.ts); `phoneCard.privateSites` hands each change.
+   */
+  privateSites?: string[];
 } & CardReads;
 /**
  * The Share panel's finished page (docs/card-links.md, "Sharing from a phone"): the copy the computer built, drawn as the
@@ -122,6 +128,7 @@ const sendVotes = () => {
 let handedBack: { index: number; state: string } | undefined;
 let bodyDrawn = false;
 let linked: string[] = [];
+let privateSites: string[] = [];
 /** The body whose first drawing had this page's accessibility tree rebuilt (`rebuildsAccessibility`). */
 let rebuiltFor: string | undefined;
 /**
@@ -194,6 +201,7 @@ window.addEventListener("message", (event: MessageEvent) => {
     send({ type: "width", width: input.width });
     // A Text Size change while the body loaded reaches it before it draws.
     send({ type: "text-scale", scale });
+    send({ type: "sites", sites: privateSites });
     if (linked.length > 0) send({ type: "tasks", keys: linked });
     // INF-1562: a picture comes over the connection and waits while the computer is out of reach, so the body draws
     // and takes its height without it; WebKit's fonts.ready alone would wait for every picture.
@@ -287,7 +295,7 @@ window.addEventListener("message", (event: MessageEvent) => {
       break;
     // INF-1524: a link opens in the phone's own browser, a draft goes to the message box and a key opens its record.
     case "link":
-      if (pressed() && isSafeCardHref(message.href)) void native({ type: "link", href: message.href }).catch(() => {});
+      if (pressed() && isSafeCardHref(message.href, privateSites)) void native({ type: "link", href: message.href }).catch(() => {});
       break;
     case "draft":
       if (pressed()) void native({ type: "draft", text: message.text }).catch(() => {});
@@ -364,6 +372,7 @@ window.phoneCard = {
     const worded = app === undefined ? wordSaidBody(given.body) : { body: app, at: () => 0 };
     const value = worded.body === given.body ? given : { ...given, body: worded.body, ...(given.marks ? { marks: given.marks.map(worded.at) } : {}) };
     input = value;
+    privateSites = value.privateSites ?? [];
     previewRevision = undefined;
     if (!value.votes) voteInput = undefined;
     scale = textScale(value.textScale);
@@ -477,6 +486,11 @@ window.phoneCard = {
   // A push from the computer, or a reload of what the phone held, which the card's live reads read again on.
   push(channel, payload) { reads.push(channel, payload); },
   resync() { reads.resync(); },
+  // #660: the list changed at the computer; the body links and unlinks its plain http addresses by it.
+  privateSites(sites) {
+    privateSites = sites.filter((site) => typeof site === "string");
+    if (documentID) send({ type: "sites", sites: privateSites });
+  },
   // The shared card's counts changed, or first came: the frame draws them beside its options.
   votes(value) {
     const parsed = cardLinkInputSchema.safeParse(value);

@@ -192307,6 +192307,28 @@
         ]
       }
     },
+    "inf:browser:private-sites": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 253
+            }
+          }
+        },
+        "required": [
+          "available",
+          "sites"
+        ]
+      }
+    },
     "inf:forges": {
       "payload": {
         "type": "object",

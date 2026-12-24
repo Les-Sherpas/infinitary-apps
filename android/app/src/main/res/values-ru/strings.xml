@@ -8132,7 +8132,7 @@
     <string name="settingsPolicyUsageConnection">Отчёты об использовании</string>
     <string name="settingsPolicyUsageConnectionOff">Отключены. Использование вашего экипажа не уходит ни в одно подключение для отчётов, добавленное в настройках.</string>
     <string name="settingsPrivateSitesEmpty">Список пуст. Когда члену экипажа понадобится такой сайт, ваш старпом сначала спросит вас.</string>
-    <string name="settingsPrivateSitesLead">Сайты в вашей офисной, домашней сети или в сети VPN, которые могут открывать браузеры задач. Список действует на всех ваших компьютерах.</string>
+    <string name="settingsPrivateSitesLead">Сайты в вашей офисной, домашней сети или в сети VPN, которые могут открывать браузеры задач и ссылки на карточках. Список действует на всех ваших компьютерах.</string>
     <string name="settingsPrivateSitesOpen">Сайт</string>
     <string name="settingsPrivateSitesTitle">Частные сайты</string>
     <string name="settingsProjectsAccounts">Аккаунты</string>

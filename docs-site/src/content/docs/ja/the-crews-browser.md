@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "bdf09ef89570d32c"
   "#private-sites":
-    "06be0830f254c7a1"
+    "c0a268e35a9cd41a"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -197,6 +197,7 @@ Escape を押すと、メモを残さずに **指し示す** を終了します�
 
 登録したサイトは、通常のブラウザと同じように、どのページからでも https または http で開けます。
 コンピューターの内部だけで待ち受けているプログラムには、決して接続しません。
+カードやそのスレッドにある登録済みサイトへのリンクも、https または http で既定のブラウザに開きます（[カード内のリンク](/ja/cards-and-decisions/#links-in-a-card)）。
 
 ## 購入と予約はあなたが行います {#purchases-and-bookings-are-yours}
 

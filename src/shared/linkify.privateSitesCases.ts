@@ -1,0 +1,112 @@
+/**
+ * Generated addresses and Private sites lists for the check that every copy of
+ * the card opener agrees on one rule (#660; src/core/openExternal.privateSites.test.ts, and
+ * the phone kits' replay of PhoneCardOpens.generated.json): a card opens https
+ * to any valid address, and plain http exactly when its host is loopback, a
+ * `.localhost` name, or a name - never a written-out address - the list covers.
+ *
+ * Each host is typed with what it is and which entries cover it, so a case's
+ * expected answer is read from this table, never from the code under check.
+ * Seeded, so every run and every generated fixture holds the same cases.
+ */
+
+type Host = {
+  host: string;
+  /** loopback: this device's own names; name: a name the list may cover; address: a written-out address. */
+  kind: "loopback" | "name" | "address";
+  /** The list entries that cover it (`ENTRIES`). */
+  coveredBy: readonly string[];
+  /** False where a web address cannot hold this host at all, so nothing opens it. */
+  valid?: false;
+};
+
+/** Entries as the captain keeps them (normalized: lower case, a suffix with its leading dot). */
+export const ENTRIES = [
+  "macbook",
+  ".tail1234.ts.net",
+  ".corp.example",
+  "nas.home.arpa",
+  "printer.local",
+  "studio",
+] as const;
+
+export const HOSTS: readonly Host[] = [
+  { host: "localhost", kind: "loopback", coveredBy: [] },
+  { host: "127.0.0.1", kind: "loopback", coveredBy: [] },
+  { host: "[::1]", kind: "loopback", coveredBy: [] },
+  { host: "app.localhost", kind: "loopback", coveredBy: [] },
+  { host: "macbook", kind: "name", coveredBy: ["macbook"] },
+  { host: "MacBook", kind: "name", coveredBy: ["macbook"] },
+  { host: "macbook.", kind: "name", coveredBy: ["macbook"] },
+  { host: "studio", kind: "name", coveredBy: ["studio"] },
+  { host: "macbook.tail1234.ts.net", kind: "name", coveredBy: [".tail1234.ts.net"] },
+  { host: "tail1234.ts.net", kind: "name", coveredBy: [] },
+  { host: "build.corp.example", kind: "name", coveredBy: [".corp.example"] },
+  { host: "corp.example", kind: "name", coveredBy: [] },
+  { host: "evil-corp.example", kind: "name", coveredBy: [] },
+  { host: "wiki.corp.example.com", kind: "name", coveredBy: [] },
+  { host: "printer.local", kind: "name", coveredBy: ["printer.local"] },
+  { host: "nas.home.arpa", kind: "name", coveredBy: ["nas.home.arpa"] },
+  { host: "macbook.example.com", kind: "name", coveredBy: [] },
+  { host: "192.168.1.20", kind: "address", coveredBy: [] },
+  { host: "100.101.102.103", kind: "address", coveredBy: [] },
+  { host: "10.0.0.5", kind: "address", coveredBy: [] },
+  { host: "[fd00::1]", kind: "address", coveredBy: [] },
+  { host: "foo.0x1f", kind: "address", coveredBy: [], valid: false },
+];
+
+const SCHEMES = ["http", "https", "HTTP", "ftp"] as const;
+const PORTS = ["", ":8300", ":5173", ":80"] as const;
+const PATHS = ["", "/", "/preview/", "/a?q=1#top"] as const;
+
+/** mulberry32: a small seeded generator, so the cases never change between runs. */
+function seeded(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4_294_967_296;
+  };
+}
+
+export const CARD_OPEN_SEED = 660;
+export const CARD_OPEN_CASES = 400;
+
+export type CardOpenCase = { address: string; sites: string[]; expected: boolean };
+
+/** Whether the rule opens an address made of this scheme and host under this list. */
+function expectedOpens(scheme: string, host: Host, sites: readonly string[]): boolean {
+  if (host.valid === false) return false;
+  const lower = scheme.toLowerCase();
+  if (lower === "https") return true;
+  if (lower !== "http") return false;
+  if (host.kind === "loopback") return true;
+  if (host.kind === "address") return false;
+  return host.coveredBy.some((entry) => sites.includes(entry));
+}
+
+export function cardOpenCasesWithExpected(
+  count = CARD_OPEN_CASES,
+  seed = CARD_OPEN_SEED,
+): CardOpenCase[] {
+  const next = seeded(seed);
+  const pick = <T>(from: readonly T[]): T => from[Math.floor(next() * from.length)] as T;
+  const cases: CardOpenCase[] = [];
+  for (let i = 0; i < count; i++) {
+    const scheme = pick(SCHEMES);
+    const host = pick(HOSTS);
+    const sites: string[] = ENTRIES.filter(() => next() < 0.4);
+    // One in five lists holds a hand-edited entry shaped like an address, which must open nothing either.
+    if (next() < 0.2) sites.push(pick(["192.168.1.20", ".1.20", "10.0.0.5"]));
+    const address = `${scheme}://${host.host}${pick(PORTS)}${pick(PATHS)}`;
+    cases.push({ address, sites, expected: expectedOpens(scheme, host, sites) });
+  }
+  return cases;
+}
+
+/** The cases without their answers, for a generator that writes each copy's own answer beside them. */
+export function cardOpenCases(): Array<{ address: string; sites: string[] }> {
+  return cardOpenCasesWithExpected().map(({ address, sites }) => ({ address, sites }));
+}

@@ -39,6 +39,7 @@ import { CardRefusedLink } from "./CardRefusedLink";
 import { closeCardFindFrom } from "./cardFind";
 import { recordOpenSections, recordReadingPlaceId, useCardReadingPlace } from "./cardReadingPlace";
 import type { HtmlCardBody } from "./PrototypeBody";
+import { privateSitesNow } from "./privateSitesView";
 import { RecordCost } from "./RecordCost";
 import { RecordAttention, RecordDelivered, RecordGoal, RecordRelations } from "./RecordHead";
 import { RecordModelValue, RecordTierValue } from "./RecordModelMenu";
@@ -368,7 +369,7 @@ export function RecordCard({
   const [refusedState, setRefusedState] = useState<{ taskId: string; href: string } | null>(null);
   const refusedLink = refusedState?.taskId === taskId ? refusedState.href : null;
   const openLink = (href: string) => {
-    if (!isSafeCardHref(href)) {
+    if (!isSafeCardHref(href, privateSitesNow())) {
       setRefusedState({ taskId, href });
       return;
     }

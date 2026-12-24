@@ -171,6 +171,7 @@ The list is under **Private sites** in Settings → **Integrations**, and applie
 
 A listed site opens over https or http, from any page, as in an ordinary browser.
 It never reaches a program that listens only inside the computer itself.
+A link to a listed site in a card or its thread opens in your default browser too, over https or http ([Links in a card](/cards-and-decisions/#links-in-a-card)).
 
 ## Purchases and bookings are yours
 

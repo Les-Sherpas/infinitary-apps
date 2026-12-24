@@ -7388,7 +7388,7 @@
     <string name="settingsPolicyUsageConnection">用量回報</string>
     <string name="settingsPolicyUsageConnectionOff">已關閉。船員的用量不會傳到在設定中新增的任何回報連線。</string>
     <string name="settingsPrivateSitesEmpty">還沒有列出任何網站。船員需要某個網站時，你的大副會先問你。</string>
-    <string name="settingsPrivateSitesLead">任務瀏覽器可以開啟的、位於你的辦公室、家庭或 VPN 網路上的網站。此清單適用於你的所有電腦。</string>
+    <string name="settingsPrivateSitesLead">任務瀏覽器和卡片上的連結可以開啟的、位於你的辦公室、家庭或 VPN 網路上的網站。此清單適用於你的所有電腦。</string>
     <string name="settingsPrivateSitesOpen">網站</string>
     <string name="settingsPrivateSitesTitle">私人網站</string>
     <string name="settingsProjectsAccounts">帳號</string>

@@ -851,9 +851,10 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-16337 finding 1 (the captain's start: an instruction tweak only) also puts words to copy from a step or a reply in such a block.
   // INF-16652's approved plan (part cards-take-asked-form, the captain's free-always) lets any body bring style, canvas and script, frees motion
   // and lets the captain's asked form override core authoring guidance.
+  // #660's approved plan (plain http to listed private sites) has a crewmate link a page its computer serves by a name the captain's devices resolve.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "211d1901ca7f971e008190752e19d9f50c8a3d9a35abc044258ce55675d68d9f",
+    "bf749a29626a5e76c80695c10024001ff13e56ee7d60d0ec3690a7cd956412cc",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.

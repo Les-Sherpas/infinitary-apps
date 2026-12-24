@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "bdf09ef89570d32c"
   "#private-sites":
-    "06be0830f254c7a1"
+    "c0a268e35a9cd41a"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -196,6 +196,7 @@ Antigravity 上的船員用它們自己的搜尋工具搜尋。
 
 列入清單的網站可以透過 https 或 http、從任何網頁打開，就像一般的瀏覽器一樣。
 它絕不會連到只在電腦內部監聽的程式。
+卡片或其討論串中指向清單中網站的連結，也會透過 https 或 http 在你的預設瀏覽器中開啟（[卡片中的連結](/zh-hant/cards-and-decisions/#links-in-a-card)）。
 
 ## 購買和訂位由你決定 {#purchases-and-bookings-are-yours}
 

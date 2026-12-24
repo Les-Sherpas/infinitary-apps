@@ -116,6 +116,9 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
   // Cards shared as links: no read names it; Settings and the Share panel subscribe directly.
   "inf:card-links": (_channel, listener) => window.infinitary.cardLinks.onChange(listener),
+  // The captain's Private sites list: no read names it; a card's links follow it directly.
+  "inf:browser:private-sites": (_channel, listener) =>
+    window.infinitary.browser.onPrivateSites(listener),
   // Counts of votes and notes from cards' links: no read names it; the card corner subscribes directly.
   "inf:card-link-input": (_channel, listener) => window.infinitary.cardLinks.onInput(listener),
   // The release notes the app showed: no read names it; the shell store subscribes directly.

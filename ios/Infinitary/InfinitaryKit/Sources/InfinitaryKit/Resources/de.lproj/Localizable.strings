@@ -6641,7 +6641,7 @@
 "settingsPolicyUsageConnection" = "Nutzungsberichte";
 "settingsPolicyUsageConnectionOff" = "Aus. Die Nutzung deiner Crew geht an keine Berichtsverbindung, die in den Einstellungen hinzugefügt wurde.";
 "settingsPrivateSitesEmpty" = "Keine eingetragen. Wenn ein Crewmitglied eine braucht, fragt dein erster Offizier dich zuerst.";
-"settingsPrivateSitesLead" = "Websites im Netz deines Büros, deines Zuhauses oder deines VPN, die Aufgabenbrowser öffnen dürfen. Die Liste gilt auf all deinen Computern.";
+"settingsPrivateSitesLead" = "Websites im Netz deines Büros, deines Zuhauses oder deines VPN, die Aufgabenbrowser und Links auf Karten öffnen dürfen. Die Liste gilt auf all deinen Computern.";
 "settingsPrivateSitesOpen" = "Website";
 "settingsPrivateSitesTitle" = "Private Websites";
 "settingsProjectsAccounts" = "Konten";

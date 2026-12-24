@@ -71,6 +71,7 @@ import {
   knowledgeReferenceGesture,
   useKnowledgeLinks,
 } from "./knowledgeLinks";
+import { privateSitesNow, usePrivateSites } from "./privateSitesView";
 import {
   buildPrototypeSrcdoc,
   CHANGE_GUTTER_PX,
@@ -602,6 +603,7 @@ function cardFrameSpec(
   onUnresponsive?: () => void,
   onDrawn?: (held: boolean) => void,
   controller?: () => FrameController | null,
+  privateSites: readonly string[] = [],
 ): FrameMountSpec {
   const admitted = () => props.admit?.() ?? true;
   const interaction = () => {
@@ -636,6 +638,7 @@ function cardFrameSpec(
     onInteraction: interaction,
     onLiveChange: interaction,
     addresses: true,
+    privateSites,
     onResize: (reported) => setHeight(cardBodyHeight(reported, props.floor)),
     // A drawing counts at the frame's own width, once the frame is back at
     // it (./drawnAtWidth).
@@ -656,6 +659,7 @@ function cardFrameSpec(
         admitted,
         whenFocused: (then, otherwise) => whenFrameHeld(() => frameRef.current, then, otherwise),
         focusedOn: () => describeFocus(document.activeElement),
+        privateSites: privateSitesNow,
         open: (address) => window.infinitary.app.openExternal(address),
         onRefused: props.onRefusedLink,
         onOpened: props.onOpenedLink,
@@ -1072,6 +1076,7 @@ function SrcdocCardBody(props: SrcdocProps) {
   const fade = reveal && fadeDocument === shown;
 
   const drawing = useDrawnAtWidth(frameRef, shown);
+  const privateSites = usePrivateSites();
   const controllerRef = useFrameController(
     frameRef,
     {
@@ -1088,6 +1093,7 @@ function SrcdocCardBody(props: SrcdocProps) {
           if (shown === srcdoc || props.inPlace) props.onDrawn?.();
         },
         () => controllerRef.current,
+        privateSites,
       ),
       ...(markup !== undefined ? { markup } : {}),
     },
@@ -1235,6 +1241,7 @@ function ScriptedCardBody(props: SrcdocProps) {
 
   const documentKey = state.phase === "mounted" ? state.mount.url : undefined;
   const drawing = useDrawnAtWidth(frameRef, documentKey);
+  const privateSites = usePrivateSites();
   const controllerRef = useFrameController(
     frameRef,
     cardFrameSpec(
@@ -1261,6 +1268,7 @@ function ScriptedCardBody(props: SrcdocProps) {
         props.onDrawn?.();
       },
       () => controllerRef.current,
+      privateSites,
     ),
     theme,
     documentKey,

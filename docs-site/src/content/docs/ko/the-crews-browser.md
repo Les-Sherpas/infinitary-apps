@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "bdf09ef89570d32c"
   "#private-sites":
-    "06be0830f254c7a1"
+    "c0a268e35a9cd41a"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -197,6 +197,7 @@ Escape는 메모 없이 **가리키기**를 끝내요.
 
 등록한 사이트는 일반 브라우저처럼 어느 페이지에서든 https나 http로 열려요.
 컴퓨터 안에서만 수신하는 프로그램에는 절대 닿지 않아요.
+카드나 그 스레드에 있는, 등록한 사이트로 가는 링크도 https나 http로 기본 브라우저에서 열려요([카드 속 링크](/ko/cards-and-decisions/#links-in-a-card)).
 
 ## 구매와 예약은 선장님 몫이에요 {#purchases-and-bookings-are-yours}
 

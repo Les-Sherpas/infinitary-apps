@@ -55,6 +55,7 @@ import { lendAskSchema, lentDraftSchema } from "./overlayDraft";
 import { appPanelsSchema } from "./personal/appPanels";
 import { personalSnapshotSchema, personalStoreChangeSchema } from "./personal/manifest";
 import { shellPreferencesSchema } from "./preferences";
+import { privateSitesViewSchema } from "./privateSites";
 import { authNoticeSchema, authPromptSchema } from "./providers";
 import { quotaSnapshotViewSchema } from "./quota";
 import { releaseNotesViewSchema } from "./releaseTracking";
@@ -396,6 +397,9 @@ export const pushContract = {
   "inf:card-link-input": { payload: cardLinkInputCountsSchema, surface: "core" },
   // The release notes the app showed, whole, after a new one is shown.
   "inf:release-notes": { payload: releaseNotesViewSchema, surface: "core" },
+  // The captain's Private sites list, whole, after every change at the home: a
+  // card opens plain http to a name it covers (docs/task-browser.md, "Private sites").
+  "inf:browser:private-sites": { payload: privateSitesViewSchema, surface: "core" },
   // The sign-ins where projects live, whole, after every change (PR 1.2).
   "inf:forges": { payload: forgesViewSchema, surface: "core" },
   // The integrations, whole, after every change to one or to a sign-in it reads.

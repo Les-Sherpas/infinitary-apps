@@ -216,6 +216,20 @@ describe("the audience rule (INF-2142's approved plan)", () => {
   });
 });
 
+describe("a crewmate's link to a page its computer serves (#660, the captain's approved plan: plain http to listed private sites)", () => {
+  it("reaches a crewmate and not the first mate, and keeps a bare name:port as words", () => {
+    const prompt = buildCrewmateSystemPrompt("claude");
+    expect(prompt).toContain(
+      "as http://<name those devices resolve>:<port>/, listening where they reach it",
+    );
+    expect(prompt).toContain(
+      "so name an unlisted one in your report and the first mate offers to allow it.",
+    );
+    expect(prompt).toContain("A bare name:port stays words.");
+    expect(buildFirstmateSystemPrompt()).not.toContain("<name those devices resolve>");
+  });
+});
+
 describe("the default rule on tests (FI3-1756, the captain's approved plan)", () => {
   it("reaches every crewmate once, whatever its backend, delivery or care", () => {
     // A test is written on every task that writes code, so no procedure

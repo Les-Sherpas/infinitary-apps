@@ -7884,7 +7884,7 @@
     <string name="settingsPolicyUsageConnection">Relatórios de uso</string>
     <string name="settingsPolicyUsageConnectionOff">Desativados. O uso da sua tripulação não vai para nenhuma conexão de relatórios adicionada nos Ajustes.</string>
     <string name="settingsPrivateSitesEmpty">Nenhum listado. Quando um tripulante precisar de um, seu imediato pergunta a você primeiro.</string>
-    <string name="settingsPrivateSitesLead">Sites da rede do seu escritório, da sua casa ou da sua VPN que os navegadores das tarefas podem abrir. A lista vale em todos os seus computadores.</string>
+    <string name="settingsPrivateSitesLead">Sites da rede do seu escritório, da sua casa ou da sua VPN que os navegadores das tarefas e os links dos cartões podem abrir. A lista vale em todos os seus computadores.</string>
     <string name="settingsPrivateSitesOpen">Site</string>
     <string name="settingsPrivateSitesTitle">Sites privados</string>
     <string name="settingsProjectsAccounts">Contas</string>

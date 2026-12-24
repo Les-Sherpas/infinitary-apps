@@ -303,6 +303,17 @@ import SwiftUI
         view?.evaluateJavaScript("window.phoneCard?.pressMoved()", completionHandler: nil)
     }
 
+    /// The computer's Private sites list (`ReadOnlySession.privateSites`): a body not yet mounted takes it with its mount,
+    /// and a shown one takes each change, so its links open plain http to a name the list covers, as on the Mac.
+    @ObservationIgnored private var sentSites: [String] = []
+    func updatePrivateSites() {
+        let sites = session.privateSites
+        guard sites != sentSites else { return }
+        sentSites = sites
+        guard mounted, let view else { return }
+        view.callAsyncJavaScript("window.phoneCard?.privateSites(sites)", arguments: ["sites": sites], in: nil, in: .page, completionHandler: nil)
+    }
+
     /// The device's Text Size: a body not yet mounted takes it with its mount, and a shown one redraws at it in place.
     func updateTextScale(_ scale: Double) {
         guard scale != textScale else { return }
@@ -451,7 +462,8 @@ import SwiftUI
         // read-only body locks every button in it.
         var input: PhoneJSON = .object(["body": .string(card.body), "theme": .string(theme), "colorTheme": colorTheme?.frameValue ?? .null, "textScale": .number(textScale), "language": .string(PhoneWords.language), "readOnly": .bool(part == .facts || (part == .body && card.isPast)),
             "fill": fill, "actions": .array(part != .body ? [] : actions), "width": card.value["width"] == .null ? .string("wide") : card.value["width"],
-            "keys": .array(keys.map(PhoneJSON.string))])
+            "keys": .array(keys.map(PhoneJSON.string)), "privateSites": .array(session.privateSites.map(PhoneJSON.string))])
+        sentSites = session.privateSites
         if part == .body, case .object(var fields) = input {
             if votes { fields["votes"] = .bool(true) }
             var facts: [String: PhoneJSON] = ["actions": .array(card.actions)]
@@ -716,6 +728,7 @@ struct CardWebView: UIViewRepresentable {
     func updateUIView(_ slot: CardWebSlot, context: Context) {
         host.updateTheme(scheme == .dark ? "dark" : "light", colorTheme: PhoneDrawnTheme.shown(colorTheme, dark: scheme == .dark))
         host.updateTextScale(PhoneTextSize.scale(for: typeSize))
+        host.updatePrivateSites()
         host.revealIfShown()
     }
     static func dismantleUIView(_ slot: CardWebSlot, coordinator: ()) {

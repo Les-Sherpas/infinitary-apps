@@ -8628,7 +8628,7 @@
     <string name="settingsPolicyUsageConnection">تقارير الاستخدام</string>
     <string name="settingsPolicyUsageConnectionOff">متوقفة. لا يذهب استخدام طاقمك إلى أي اتصال تقارير مضاف في الإعدادات.</string>
     <string name="settingsPrivateSitesEmpty">لا شيء مدرج. حين يحتاج فرد من الطاقم إلى موقع، يسألك نائب القبطان أولًا.</string>
-    <string name="settingsPrivateSitesLead">مواقع على شبكة مكتبك أو منزلك أو شبكتك الافتراضية الخاصة يجوز لمتصفحات المهام فتحها. تنطبق القائمة على كل حواسيبك.</string>
+    <string name="settingsPrivateSitesLead">مواقع على شبكة مكتبك أو منزلك أو شبكتك الافتراضية الخاصة يجوز لمتصفحات المهام والروابط في البطاقات فتحها. تنطبق القائمة على كل حواسيبك.</string>
     <string name="settingsPrivateSitesOpen">موقع</string>
     <string name="settingsPrivateSitesTitle">المواقع الخاصة</string>
     <string name="settingsProjectsAccounts">الحسابات</string>

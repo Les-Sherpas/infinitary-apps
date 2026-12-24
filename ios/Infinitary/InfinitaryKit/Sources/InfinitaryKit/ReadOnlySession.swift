@@ -175,6 +175,10 @@ import Observation
     /// heard at the welcome or in a look push; nil until heard. A device that has not chosen its own starts from it,
     /// once (`PhoneCrewGrouping`); this device's choice is never sent to the computer.
     public private(set) var crewGrouping: String?
+    /// The captain's Private sites list (`inf:browser:private-sites`), read at each welcome and kept by its push: a card's
+    /// body and its thread open plain http to a name it covers (`PhoneLinkedWords.opens`). Empty before it is heard and
+    /// against a computer that does not answer it, so plain http opens only to loopback names.
+    public private(set) var privateSites: [String] = []
     /// Whether the computer answers its grouping, so the phone's Appearance offers its own choice.
     public private(set) var homeGroupsCrew = false
     /// Whether the computer counts a saved interval rule's preview from that rule's own next run when the phone names
@@ -842,6 +846,24 @@ import Observation
         }
     }
 
+    /// Whether this welcome's list was read; a replay brings its missed pushes, so only a reload reads it again.
+    @ObservationIgnored private var sitesRead = false
+    /// Reads the Private sites list once a reload reaches the computer; its push carries each later change.
+    private func readPrivateSites() {
+        guard !sitesRead, contact == "in-reach" else { return }
+        sitesRead = true
+        Task { [weak self] in
+            let value = try? await self?.request(.privateSites, as: PhoneJSON.self)
+            // A computer that does not answer the read keeps no list, so a list heard from another computer goes.
+            self?.heardPrivateSites(value ?? .null)
+        }
+    }
+
+    private func heardPrivateSites(_ value: PhoneJSON) {
+        let sites = value["sites"].list.compactMap(\.text)
+        if sites != privateSites { privateSites = sites }
+    }
+
     /// Reads every open card's draft, once the cards are read at each welcome and whenever a card or opening arrives.
     private func readDrafts() {
         guard homeKeepsDrafts, contact == "in-reach" else { return }
@@ -1287,7 +1309,7 @@ import Observation
             hear(); framed = .now
             if let welcomed = PhoneTakeOver.welcomed(mac, frame: frame) { mac = welcomed; onMacChanged?(mac) }
             if let kept = PhoneHomeMove.kept(mac, welcome: homeNumber) { mac = kept; onMacChanged?(mac) }
-            if catchUp == "reload" { self.sequence = seq; primed = false; notified = [:]; awaited = []; caughtUp = false; owed = [] }
+            if catchUp == "reload" { self.sequence = seq; primed = false; notified = [:]; awaited = []; caughtUp = false; owed = []; sitesRead = false }
             access = frame["access"] as? String == "full" ? "full" : "read"
             homeVersion = frame["protocolVersion"] as? String
             self.epoch = epoch
@@ -1415,6 +1437,9 @@ import Observation
             if let channel = frame["channel"] as? String, channel == "inf:card-links" || channel == "inf:card-link-input",
                let payload = frame["payload"] {
                 heardCardLinks(channel, payload)
+            }
+            if frame["channel"] as? String == "inf:browser:private-sites", let payload = frame["payload"] {
+                if let value = try? PhoneJSON.read(payload) { heardPrivateSites(value) }
             }
             // A whole board is newer than every delta before it.
             if frame["channel"] as? String == "inf:tasks", frame["payload"] != nil { boardDeltasWaiting = [] }
@@ -1613,7 +1638,7 @@ import Observation
         if reached { reachRoute() }
         contact = "in-reach"
         if missed { missed = false; returns += 1 }
-        if reached { reaches += 1; followers.welcome(); onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping()
+        if reached { reaches += 1; followers.welcome(); onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping(); readPrivateSites()
             if resyncOnReach { resyncOnReach = false; onPanelResync?(); for page in readPages.values { page.resync() } }
             conversationReadable = true; readStrip()
             if let id = openOnReach { openOnReach = nil; openCard(id) }

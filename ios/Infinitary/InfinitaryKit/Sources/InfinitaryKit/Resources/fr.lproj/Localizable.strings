@@ -6641,7 +6641,7 @@
 "settingsPolicyUsageConnection" = "Rapports d’utilisation";
 "settingsPolicyUsageConnectionOff" = "Désactivés. L’utilisation de votre équipage ne va vers aucune connexion de rapport ajoutée dans les Réglages.";
 "settingsPrivateSitesEmpty" = "Aucun pour l’instant. Quand un équipier en a besoin d’un, votre second vous demande d’abord.";
-"settingsPrivateSitesLead" = "Les sites du réseau de votre bureau, de votre domicile ou de votre VPN que les navigateurs des tâches peuvent ouvrir. La liste s’applique à tous vos ordinateurs.";
+"settingsPrivateSitesLead" = "Les sites du réseau de votre bureau, de votre domicile ou de votre VPN que les navigateurs des tâches et les liens des cartes peuvent ouvrir. La liste s’applique à tous vos ordinateurs.";
 "settingsPrivateSitesOpen" = "Site";
 "settingsPrivateSitesTitle" = "Sites privés";
 "settingsProjectsAccounts" = "Comptes";

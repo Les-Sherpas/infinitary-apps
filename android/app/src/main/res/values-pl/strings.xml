@@ -8132,7 +8132,7 @@
     <string name="settingsPolicyUsageConnection">Raportowanie użycia</string>
     <string name="settingsPolicyUsageConnectionOff">Wyłączone. Użycie twojej załogi nie trafia do żadnego połączenia raportującego dodanego w Ustawieniach.</string>
     <string name="settingsPrivateSitesEmpty">Brak pozycji. Gdy członek załogi będzie potrzebować takiej strony, twój pierwszy oficer najpierw cię zapyta.</string>
-    <string name="settingsPrivateSitesLead">Strony w twojej sieci firmowej, domowej lub VPN, które mogą otwierać przeglądarki zadań. Lista obowiązuje na wszystkich twoich komputerach.</string>
+    <string name="settingsPrivateSitesLead">Strony w twojej sieci firmowej, domowej lub VPN, które mogą otwierać przeglądarki zadań i linki na kartach. Lista obowiązuje na wszystkich twoich komputerach.</string>
     <string name="settingsPrivateSitesOpen">Strona</string>
     <string name="settingsPrivateSitesTitle">Strony prywatne</string>
     <string name="settingsProjectsAccounts">Konta</string>

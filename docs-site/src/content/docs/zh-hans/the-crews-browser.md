@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "bdf09ef89570d32c"
   "#private-sites":
-    "06be0830f254c7a1"
+    "c0a268e35a9cd41a"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -196,6 +196,7 @@ Antigravity 上的船员用它们自己的搜索工具搜索。
 
 列表中的网站可以通过 https 或 http 从任何网页打开，就像在普通浏览器中一样。
 它永远无法访问只在电脑内部监听的程序。
+卡片或其讨论中指向列表中网站的链接，也会通过 https 或 http 在你的默认浏览器中打开（[卡片中的链接](/zh-hans/cards-and-decisions/#links-in-a-card)）。
 
 ## 购买和预订由你来做 {#purchases-and-bookings-are-yours}
 

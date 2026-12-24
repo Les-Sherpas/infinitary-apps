@@ -209,7 +209,7 @@ Non-negotiable baseline (enforced by a startup assertion in dev builds):
   No frame policy covers WebRTC, so every web contents the app creates sets `disable_non_proxied_udp`, and every script a body's frame runs opens with a guard that deletes `RTCPeerConnection` from its realm, so a body's script reaches no STUN or TURN server on the desktop or the phones (`docs/live-prototype-security.md`, "WebRTC").
   Card chrome (chip, title, close, pager, and footer actions) is app-owned React; only the body is freeform.
 - **Navigation lockdown**: `will-navigate` prevented; `setWindowOpenHandler` denies, routing vetted `https:` URLs through `shell.openExternal` behind a github-only allowlist.
-  Plain-text card links call `inf:app:open-external` (any `https:` plus `http` loopback) so they do not depend on that host list.
+  Plain-text card links call `inf:app:open-external` (any `https:` plus `http` to loopback and to a name on the captain's private sites list, read from the home before each such open) so they do not depend on that host list.
 - **Permissions**: deny all except `media` (microphone) and `clipboard-sanitized-write` (Projects' copy-code button) for our own renderer document.
   Clipboard reads and foreign documents remain denied.
 - **The task browser** (captain-approved 2026-10-04 with the task browser design, rev-10; `docs/task-browser.md`): each task may have one browser of its own, on the computer it runs on, which its crewmate drives; a task on a computer that runs work has its browser there, owned by that computer's own `TaskBrowsers`, while the captain reads and drives it from the home (`docs/task-browser.md`, "On another computer").

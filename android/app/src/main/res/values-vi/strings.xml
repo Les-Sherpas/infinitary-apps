@@ -7388,7 +7388,7 @@
     <string name="settingsPolicyUsageConnection">Báo cáo sử dụng</string>
     <string name="settingsPolicyUsageConnectionOff">Tắt. Mức sử dụng của thủy thủ đoàn không đến kết nối báo cáo nào được thêm trong Cài đặt.</string>
     <string name="settingsPrivateSitesEmpty">Chưa có trang nào trong danh sách. Khi một thủy thủ cần truy cập, thuyền phó sẽ hỏi bạn trước.</string>
-    <string name="settingsPrivateSitesLead">Các trang trong mạng văn phòng, gia đình hoặc VPN mà trình duyệt tác vụ được phép mở. Danh sách này áp dụng trên tất cả máy tính của bạn.</string>
+    <string name="settingsPrivateSitesLead">Các trang trong mạng văn phòng, gia đình hoặc VPN mà trình duyệt tác vụ và liên kết trên thẻ được phép mở. Danh sách này áp dụng trên tất cả máy tính của bạn.</string>
     <string name="settingsPrivateSitesOpen">Trang web</string>
     <string name="settingsPrivateSitesTitle">Trang riêng tư</string>
     <string name="settingsProjectsAccounts">Tài khoản</string>

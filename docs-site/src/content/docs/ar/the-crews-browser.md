@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "bdf09ef89570d32c"
   "#private-sites":
-    "06be0830f254c7a1"
+    "c0a268e35a9cd41a"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -196,6 +196,7 @@ description: يستطيع فرد الطاقم فتح المواقع في متص�
 
 يُفتح الموقع المدرج عبر https أو http، من أي صفحة، كما في متصفح عادي.
 لا يصل أبدًا إلى برنامج لا يستمع إلا داخل الحاسوب نفسه.
+ويُفتح رابط الموقع المدرج في البطاقة أو في سلسلتها في متصفحك الافتراضي أيضًا، عبر https أو http ([الروابط في البطاقة](/ar/cards-and-decisions/#links-in-a-card)).
 
 ## الشراء والحجز قرارك أنت {#purchases-and-bookings-are-yours}
 

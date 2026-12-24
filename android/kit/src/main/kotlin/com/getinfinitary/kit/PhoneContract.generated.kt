@@ -237,6 +237,7 @@ enum class PhoneRequest(val raw: String) {
     `cardLinkCounts`("inf:card-link-input:counts"),
     `cardLinkInput`("inf:card-link-input:card"),
     `cardLinkRemove`("inf:card-link-input:remove"),
+    `privateSites`("inf:browser:private-sites"),
     ;
 
     val changes: Boolean

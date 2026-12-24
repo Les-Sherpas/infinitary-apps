@@ -268,6 +268,7 @@ When the captain's own press on the shown card (or a past card or task record) h
 The window says it heard the frame (`FrameController.receive`), or why it dropped the message first: outside the envelope, from a document the frame no longer shows, or after the frame was gone.
 A card frame's host then says why it did not open it - not an address a card may open (`isSafeCardHref`), its card not the one on screen, or its frame not holding the window's focus, naming what the window's page held (`whenFrameHeld`) - or that it is opening it, and why the main process refused or the system could not.
 The main process says when `inf:app:open-external` refuses an address (answering `{ ok: false, refused: true }`) or the system fails to open it.
+A card frame's host sends its bridge the captain's private sites list (the `sites` message, `FrameController.setPrivateSites`) once it is ready and on each change, so the bridge links and opens a listed name over http exactly as `isSafeCardHref` does, and a link it made to a site no longer listed turns back into words.
 An address longer than the frame's `link` message can carry stays words, including one the author already wrote as a link, so that press never becomes a message the window drops.
 A click that leaves no line at all never became a `link` message in its frame.
 The window's lines are on its developer console, and on the Terminal for an app started from it with `ELECTRON_ENABLE_LOGGING=1`; the main process's are on the Terminal it was started from.

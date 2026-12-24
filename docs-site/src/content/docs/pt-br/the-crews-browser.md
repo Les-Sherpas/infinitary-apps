@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "bdf09ef89570d32c"
   "#private-sites":
-    "06be0830f254c7a1"
+    "c0a268e35a9cd41a"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -196,6 +196,7 @@ A lista fica em **Sites privados**, em Ajustes → **Integrações**, e vale em 
 
 Um site da lista abre por https ou http, a partir de qualquer página, como em um navegador comum.
 Ele nunca alcança um programa que escuta apenas dentro do próprio computador.
+Um link para um site da lista em um cartão ou na conversa dele também abre no seu navegador padrão, por https ou http ([Links em um cartão](/pt-br/cards-and-decisions/#links-in-a-card)).
 
 ## Compras e reservas são decisão sua {#purchases-and-bookings-are-yours}
 

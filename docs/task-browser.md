@@ -195,6 +195,9 @@ Its public answers and its private-network answers are dialed; this computer's l
 Any page of a task's browser reaches a listed site, as an ordinary browser does, over https or http.
 An address written out stays refused even when its name is listed, so a site is reached by its name alone.
 
+A card's link opens a listed site too: a card, its thread and the phones open `http://` to a name the list covers, beside https anywhere and http to loopback, and an address written out stays words there as well (`isSafeCardHref`, `src/shared/linkify.ts`; `docs/card-authoring.md`, "Links").
+Each window and phone reads the list from the home (`inf:browser:private-sites`) and hears each add or Remove, so a site removed from the list stops opening from a card at once; the main process reads it again before it opens a plain http link (`opensFromCard`, `src/core/openExternal.ts`).
+
 The fence is the page's, not the crewmate's: a hostile page cannot reach the rest of this Mac or its network through the task's browser, beyond the private sites the captain listed, while the crewmate's own shell stays socially isolated (`docs/architecture.md` §4).
 
 ## What a crewmate reads

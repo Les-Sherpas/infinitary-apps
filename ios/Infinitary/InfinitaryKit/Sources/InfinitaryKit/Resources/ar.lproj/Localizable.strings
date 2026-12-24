@@ -6641,7 +6641,7 @@
 "settingsPolicyUsageConnection" = "تقارير الاستخدام";
 "settingsPolicyUsageConnectionOff" = "متوقفة. لا يذهب استخدام طاقمك إلى أي اتصال تقارير مضاف في الإعدادات.";
 "settingsPrivateSitesEmpty" = "لا شيء مدرج. حين يحتاج فرد من الطاقم إلى موقع، يسألك نائب القبطان أولًا.";
-"settingsPrivateSitesLead" = "مواقع على شبكة مكتبك أو منزلك أو شبكتك الافتراضية الخاصة يجوز لمتصفحات المهام فتحها. تنطبق القائمة على كل حواسيبك.";
+"settingsPrivateSitesLead" = "مواقع على شبكة مكتبك أو منزلك أو شبكتك الافتراضية الخاصة يجوز لمتصفحات المهام والروابط في البطاقات فتحها. تنطبق القائمة على كل حواسيبك.";
 "settingsPrivateSitesOpen" = "موقع";
 "settingsPrivateSitesTitle" = "المواقع الخاصة";
 "settingsProjectsAccounts" = "الحسابات";

@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "e6c8713230062798"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -266,6 +266,8 @@ Tìm kiếm hoạt động giống vậy trong một thẻ đã qua, trong [toà
 Một địa chỉ web trong thẻ sẽ mở trong trình duyệt mặc định của bạn khi bạn nhấp, chạm hoặc nhấn Enter vào nó.
 Điều đó bao gồm cả địa chỉ mà một thủy thủ viết dưới dạng chữ thường, chẳng hạn một bước bảo mở trang đăng nhập, trên máy tính của bạn và trên iPhone hoặc iPad của bạn.
 Nó nhận các địa chỉ bắt đầu bằng https://, và các địa chỉ http:// trên chính máy tính của bạn.
+Nó cũng nhận một địa chỉ http:// đến một trang trong danh sách [Trang riêng tư](/vi/the-crews-browser/#private-sites) của bạn, chẳng hạn bản xem trước mà một máy tính khác của bạn hiển thị tại `http://macbook:8300/` khi `macbook` đã được liệt kê.
+Một địa chỉ viết bằng số, chẳng hạn `http://192.168.1.20:8300/`, vẫn giữ nguyên là chữ.
 Một địa chỉ dài sẽ xuống dòng bên trong thẻ.
 Một địa chỉ mà ứng dụng không mở được sẽ giữ nguyên là chữ, trong thẻ và trong chuỗi trao đổi, để không bao giờ trông như một liên kết không làm gì cả.
 Một địa chỉ trong chuỗi trao đổi của thẻ, trong câu trả lời của bạn và của thủy thủ đoàn, cũng mở theo cách đó.

@@ -89,6 +89,9 @@ const requests = {
   cardLinkCreate: "inf:card-links:create", cardLinkUpdate: "inf:card-links:update", cardLinkEnd: "inf:card-links:end",
   cardLinkDecision: "inf:card-links:show-decision", cardLinkCounts: "inf:card-link-input:counts",
   cardLinkInput: "inf:card-link-input:card", cardLinkRemove: "inf:card-link-input:remove",
+  // #660: the captain's Private sites list, by which a card's plain http addresses link (src/shared/linkify.ts); the
+  // push of the same name hands each change.
+  privateSites: "inf:browser:private-sites",
 };
 for (const channel of Object.values(requests)) {
   if (contract.requests[channel]?.reach !== "views") throw new Error(`The phone cannot ask ${channel}`);

@@ -461,6 +461,7 @@ private struct ThreadFoot: Equatable {
 private struct PhoneThreadMessage: View {
     let message: PhoneJSON
     let onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)?
+    @Environment(\.phoneSentSession) private var session
     @State private var settingsOpen = false
 
     private var who: String { message["who"].text ?? "host" }
@@ -485,7 +486,7 @@ private struct PhoneThreadMessage: View {
             let files = who == "captain" ? PhoneSentFile.list(message["files"]) : []
             let words = PhoneSentLine.words(message)
             if !words.isEmpty || (message["notes"].list.isEmpty && sent == nil && files.isEmpty) {
-                Text(Self.linkedWords(words)).textSelection(.enabled)
+                Text(Self.linkedWords(words, sites: session?.privateSites ?? [])).textSelection(.enabled)
                     .foregroundStyle(who == "host" ? PhoneTheme.secondary : PhoneTheme.text)
             }
             if !message["notes"].list.isEmpty { PhoneThreadNotes(notes: message["notes"].list, onReveal: onNote) }
@@ -515,9 +516,10 @@ private struct PhoneThreadMessage: View {
     }
 
     /// INF-7045's plan, part 2: the reply's words with each address the safe opener takes a link, split where the Mac
-    /// splits them (`PhoneLinkedWords`); a tap opens it in the phone's default browser, as a body's link does.
-    static func linkedWords(_ text: String) -> AttributedString {
-        PhoneLinkedWords.parts(text).reduce(into: AttributedString()) { words, part in
+    /// splits them (`PhoneLinkedWords`); a tap opens it in the phone's default browser, as a body's link does. `sites`
+    /// is the computer's Private sites list, so plain http to a name it covers opens as on the Mac.
+    static func linkedWords(_ text: String, sites: [String] = []) -> AttributedString {
+        PhoneLinkedWords.parts(text, sites: sites).reduce(into: AttributedString()) { words, part in
             switch part {
             case .text(let value):
                 words += AttributedString(value)

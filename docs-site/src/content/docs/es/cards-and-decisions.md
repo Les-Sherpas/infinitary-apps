@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "e6c8713230062798"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -266,6 +266,8 @@ Funciona igual en una tarjeta anterior, en [toda la conversación](/es/the-first
 Una dirección web en una tarjeta se abre en tu navegador predeterminado cuando haces clic en ella, la tocas o pulsas Intro sobre ella.
 Eso incluye una dirección que un tripulante escribió como texto normal, como un paso que dice que abras una página de inicio de sesión, en tu computadora y en tu iPhone o iPad.
 Se aplica a las direcciones que empiezan por https:// y a las direcciones http:// de tu propia computadora.
+También se aplica a una dirección http:// de un sitio de tu lista de [Sitios privados](/es/the-crews-browser/#private-sites), como una vista previa que otra de tus computadoras muestra en `http://macbook:8300/` una vez que `macbook` está en la lista.
+Una dirección escrita con números, como `http://192.168.1.20:8300/`, se queda como texto.
 Una dirección larga se ajusta dentro de la tarjeta.
 Una dirección que la app no puede abrir se queda como texto, en la tarjeta y en su hilo, para que nunca parezca un enlace que no hace nada.
 Una dirección en el hilo de una tarjeta, en tus respuestas y en las de la tripulación, se abre de la misma manera.

@@ -296,6 +296,7 @@ class CardBody(
             "actions" to JsonArray((if (card.isPast || covering != null) emptyList() else actions).map(::JsonPrimitive)),
             "width" to (card.value["width"]?.takeUnless { it is JsonNull } ?: JsonPrimitive("wide")),
             "keys" to JsonArray(emptyList()),
+            "privateSites" to JsonArray(sentSites.map(::JsonPrimitive)),
             // The WebView at times keeps stale parts of the page's and the body's accessibility trees, which then miss
             // words on screen; each is rebuilt once as the body first reports drawn (docs/android.md, "Home").
             "rebuildsAccessibility" to JsonPrimitive(true),
@@ -315,6 +316,17 @@ class CardBody(
         moment("mounted")
         handedBack?.let { handBack(it) }
         handedBack = null
+    }
+
+    /**
+     * The computer's Private sites list (`PhoneSession.privateSites`): a body not yet mounted takes it with its mount, and a
+     * shown one takes each change, so its links open plain http to a name the list covers, as on the computer.
+     */
+    private var sentSites: List<String> = session.privateSites.value
+    fun privateSites(sites: List<String>) {
+        if (closed || sites == sentSites) return
+        sentSites = sites
+        if (mounted) evaluateJavascript("window.phoneCard?.privateSites(${PhoneJson.write(JsonArray(sites.map(::JsonPrimitive)))})", null)
     }
 
     /**

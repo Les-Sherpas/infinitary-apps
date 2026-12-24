@@ -6641,7 +6641,7 @@
 "settingsPolicyUsageConnection" = "Raportowanie użycia";
 "settingsPolicyUsageConnectionOff" = "Wyłączone. Użycie twojej załogi nie trafia do żadnego połączenia raportującego dodanego w Ustawieniach.";
 "settingsPrivateSitesEmpty" = "Brak pozycji. Gdy członek załogi będzie potrzebować takiej strony, twój pierwszy oficer najpierw cię zapyta.";
-"settingsPrivateSitesLead" = "Strony w twojej sieci firmowej, domowej lub VPN, które mogą otwierać przeglądarki zadań. Lista obowiązuje na wszystkich twoich komputerach.";
+"settingsPrivateSitesLead" = "Strony w twojej sieci firmowej, domowej lub VPN, które mogą otwierać przeglądarki zadań i linki na kartach. Lista obowiązuje na wszystkich twoich komputerach.";
 "settingsPrivateSitesOpen" = "Strona";
 "settingsPrivateSitesTitle" = "Strony prywatne";
 "settingsProjectsAccounts" = "Konta";
