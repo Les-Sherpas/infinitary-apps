@@ -133,6 +133,19 @@ struct PhoneChromeTests {
         }
     }
 
+    /// The plan's 40 points are the reader's: a page pulled 34 points past its top bounces back without counting, so the
+    /// next 11 points of reading keep the bar, as an iPhone 16 simulator's Panels page read it.
+    @Test func aBouncePastTheTopIsNotReading() {
+        var chrome = PhoneChrome()
+        func read(_ offset: Double) { chrome.scrolled(PhoneChrome.Reading(offset: offset, travel: 1_266, overflow: 1_266, zone: 0)) }
+        for offset in [0.0, -34, -20, 0, 11] { read(offset) }
+        #expect(!chrome.hidden, "11 points of reading hid the bar")
+        read(39)
+        #expect(!chrome.hidden)
+        read(40)
+        #expect(chrome.hidden, "40 points of reading hide it")
+    }
+
     /// A pin that comes while hidden shows the chrome at once, and once it goes, reading hides it again.
     @Test func aPinShowsHiddenChromeAndLetsItGo() {
         var chrome = PhoneChrome()

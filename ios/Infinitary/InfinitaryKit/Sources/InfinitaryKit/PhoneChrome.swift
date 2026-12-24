@@ -68,8 +68,10 @@ public struct PhoneChrome: Equatable, Sendable {
 
     /// A reading of the card's scroller after it moved.
     public mutating func scrolled(_ reading: Reading) {
-        let delta = reading.offset - (last ?? reading.offset)
-        last = reading.offset
+        // iOS pulls the page past its top and bounces it back, which reads nothing. Android's scrollers stop at the top.
+        let offset = max(0, reading.offset)
+        let delta = offset - (last ?? offset)
+        last = offset
         if delta > 0 { run = run > 0 ? run + delta : delta } else if delta < 0 { run = run < 0 ? run + delta : delta }
         let distance = reading.travel - reading.offset
         if !pins.isEmpty || reading.overflow < Self.leastOverflow || reading.offset <= Self.topSlack

@@ -764,7 +764,7 @@ While the pill is away the card's head shows the pager's count.
 The words being read keep their place on screen while the edges move: as the top bar leaves or returns, Home's top inset moves (`PhoneMessageContext.topShift`) and the side of the card that shows scrolls by as far as its scroller's top moves on screen, frame by frame, under a finger, in a coast or at rest (`PhoneWordsHold`), so a finger keeps the line it touched, a rebase making that move no travel (`PhoneChrome.rebase`); only a finger's drag and its coast count as travel (`PhoneMessageContext.readerScrolls`); a thread resting at its foot keeps the foot, and a turn of the phone or a new window size moves no words.
 Near the top, hiding waits until that move still leaves the words past the top's 8 points (`PhoneChrome.Reading.lift`).
 The card's back feeds the same rule, its foot, the reply field, staying in place with no end zone.
-Panels' column steps the top bar aside by the same rule as it is read, and a panel that fills its rail keeps its height meanwhile (`panelsTopChanged`); Tasks and Activity keep their bar.
+Panels' column steps the top bar aside by the same rule as it is read, and a panel that fills its rail keeps its height meanwhile, as the column's top margin stays while the bar moves (`PhonePanelsTop`); Tasks and Activity keep their bar.
 
 ### Grouping the crew
 

@@ -339,14 +339,38 @@ import SwiftUI
     }
 }
 
+/// The top margin of the Panels column's scroller: the inset the top bar and the lines under it take while they show. The
+/// margin stays as the bar steps aside, and the scroller runs under the bar, so nothing in it changes as the bar moves and
+/// the words keep their place. Left to the safe area, iOS takes the bar's height out twice from a page a finger holds,
+/// which puts the page at its top and brings the bar straight back.
+struct PhonePanelsTop: Equatable {
+    private(set) var margin: CGFloat = 0
+    /// The column's height below the margin.
+    private(set) var room: CGFloat = 600
+    private var top: CGFloat = 0
+    private var width: CGFloat?
+
+    /// The column's size and top inset. While the bar shows, an inset that shrinks is a line under it leaving, and one that
+    /// grows may be the bar still on its way back, which is not yet the inset at rest. A new width is a new layout.
+    mutating func read(_ size: CGSize, top: CGFloat, barAside: Bool) {
+        if width != size.width || (!barAside && top < self.top) { margin = top }
+        else if !barAside { margin = max(margin, top) }
+        width = size.width; self.top = top
+        room = size.height + top - margin
+    }
+    /// A drag began with the bar in place, so the inset now is the one at rest: a line may have left while the bar was
+    /// aside. An animation's completion cannot say so, since the navigation bar's return is not one of SwiftUI's.
+    mutating func dragBegan() {
+        room += margin - top
+        margin = top
+    }
+}
+
 /// The Panels tab: every panel under its title, its status mark and an added one's owner word, one under another, at the column's width.
 struct PhonePanelsColumn: View {
     let model: PhonePanelsModel
-    @State private var room: CGFloat = 600
+    @State private var top = PhonePanelsTop()
     @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
-
-    /// The height of a panel that fills its rail, in a column `room` tall of which the top bar left `barRoom` for reading.
-    static func fillHeight(room: CGFloat, barRoom: CGFloat) -> CGFloat { max(240, (room - barRoom) * 0.7) }
 
     var body: some View {
         ScrollView {
@@ -354,7 +378,7 @@ struct PhonePanelsColumn: View {
                 ForEach(model.drawn) { panel in
                     if let host = model.hosts[panel.id] {
                         PhonePanelSection(panel: panel, host: host, folded: model.folded.contains(panel.id),
-                                          pressing: { model.pressing.contains($0.key(panel.id)) }, fillHeight: Self.fillHeight(room: room, barRoom: messageContext?.panelsBarRoom ?? 0),
+                                          pressing: { model.pressing.contains($0.key(panel.id)) }, fillHeight: max(240, top.room * 0.7),
                                           fold: { model.toggleFold(panel.id) }, statusPress: { model.statusPress($0, of: panel) },
                                           press: { model.press($0, of: panel) })
                     }
@@ -363,22 +387,24 @@ struct PhonePanelsColumn: View {
             .padding(.horizontal, PhoneTheme.space4).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space5)
             .frame(maxWidth: PhoneColumn.inside + 2 * PhoneTheme.space4).frame(maxWidth: .infinity)
         }
-        .background {
-            GeometryReader { geometry in
-                Color.clear.onChange(of: [geometry.size.height, geometry.safeAreaInsets.top, geometry.size.width], initial: true) { _, reading in
-                    room = reading[0]
-                    messageContext?.panelsTopChanged(reading[1], width: reading[2], windowTop: phoneWindowTop())
-                }
-            }
-        }
+        .contentMargins(.top, top.margin, for: .automatic)
         // The captain's full-screen reading: the column's scroll steps the top bar aside (`PhoneMessageContext.panelsScrolled`).
         .onScrollGeometryChange(for: [Double].self) { geometry in
             [geometry.contentOffset.y + geometry.contentInsets.top,
              geometry.contentSize.height + geometry.contentInsets.top + geometry.contentInsets.bottom - geometry.containerSize.height,
              geometry.contentInsets.top]
         } action: { _, reading in messageContext?.panelsScrolled(offset: reading[0], travel: reading[1], inset: reading[2]) }
-        .onScrollPhaseChange { _, phase in if phase == .interacting { messageContext?.panelsDragBegan() } }
+        .onScrollPhaseChange { _, phase in if phase == .interacting, messageContext?.panelsBarHidden != true { top.dragBegan() } }
         .accessibilityIdentifier("panels-list")
+        .ignoresSafeArea(.container, edges: .top)
+        .background {
+            GeometryReader { geometry in
+                let reading = [geometry.size.width, geometry.size.height, geometry.safeAreaInsets.top]
+                Color.clear.onChange(of: reading, initial: true) { _, reading in
+                    top.read(CGSize(width: reading[0], height: reading[1]), top: reading[2], barAside: messageContext?.panelsBarHidden == true)
+                }
+            }
+        }
     }
 }
 

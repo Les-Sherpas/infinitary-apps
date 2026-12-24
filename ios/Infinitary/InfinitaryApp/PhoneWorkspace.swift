@@ -159,47 +159,12 @@ extension EnvironmentValues {
     var panelsReadable = false
 
     @ObservationIgnored private var panelsInset: Double?
-    /// One reading of the Panels column's scroller: `inset` is its top inset, which the bar's leaving changes, so a
-    /// reading whose inset moved starts a new run rather than counting the layout's move as travel.
+    /// One reading of the Panels column's scroller, whose `inset` is its top margin (`PhonePanelsTop`). The bar's leaving
+    /// changes nothing in it; a line under the bar that comes or goes does, and never counts as travel.
     func panelsScrolled(offset: Double, travel: Double, inset: Double) {
         guard panelsReadable else { return }
         if panelsInset != inset { panelsInset = inset; panelsRule.rebase() }
-        if !panelsRule.hidden { panelsOverflow = travel }
-        panelsChrome { $0.scrolled(.init(offset: offset, travel: travel, overflow: panelsOverflow, zone: 0, lift: panelsLift)) }
-    }
-    /// The column's overflow with the bar in place, as `restOverflow` is the card's.
-    @ObservationIgnored private var panelsOverflow: Double = 0
-    /// How far the column's offset drops when the bar steps aside, as `topLift` is the card's.
-    @ObservationIgnored private var panelsLift: Double = 0
-    /// The column's top inset with the bar in place, and the insets and width last read.
-    @ObservationIgnored private var panelsRestTop: CGFloat = 0
-    @ObservationIgnored private var panelsTop: CGFloat = 0
-    @ObservationIgnored private var panelsWindowTop: CGFloat = 0
-    @ObservationIgnored private var panelsWidth: CGFloat?
-    /// The room the bar has left the column while it is read. A panel that fills its rail leaves it out of its height:
-    /// growing by it would move every panel below.
-    private(set) var panelsBarRoom: CGFloat = 0
-
-    /// The Panels column's top inset or width changed; `windowTop` is the window's own top inset. While the bar shows, an
-    /// inset that shrinks is a line under the bar leaving, and one that grows may be the bar still on its way back, which
-    /// is not yet the inset at rest. A new width is a new layout.
-    func panelsTopChanged(_ top: CGFloat, width: CGFloat, windowTop: CGFloat) {
-        if panelsWidth != width || (!panelsBarHidden && top < panelsTop) { panelsRestTop = top }
-        else if !panelsBarHidden { panelsRestTop = max(panelsRestTop, top) }
-        panelsWidth = width; panelsTop = top; panelsWindowTop = windowTop
-        panelsRested()
-    }
-    /// A new drag began. With the bar in place, the inset now is the one at rest: a line under the bar may have left while
-    /// it was aside. An animation's completion cannot say so, since the navigation bar's return is not one of SwiftUI's.
-    func panelsDragBegan() {
-        guard !panelsBarHidden else { return }
-        panelsRestTop = panelsTop
-        panelsRested()
-    }
-    private func panelsRested() {
-        panelsLift = Double(max(0, panelsRestTop - panelsWindowTop))
-        let room = max(0, panelsRestTop - panelsTop)
-        if room != panelsBarRoom { panelsBarRoom = room }
+        panelsChrome { $0.scrolled(.init(offset: offset, travel: travel, overflow: travel, zone: 0)) }
     }
 
     func panelsChrome(_ change: (inout PhoneChrome) -> Void) {
