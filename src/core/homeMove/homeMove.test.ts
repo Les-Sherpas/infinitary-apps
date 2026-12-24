@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, posix, sep, win32 } from "node:path";
 import {
   HOME_MOVE_ORDERS_IN_FLIGHT,
   HOME_MOVE_STEPS,
@@ -15,7 +15,8 @@ import {
 } from "@shared/homeMove";
 import { REMOTE_ACCESS_DISABLED } from "@shared/managedPolicy";
 import { moveOutOfReach } from "@shared/recordBar";
-import { describe, expect, it, vi } from "vitest";
+import Database from "better-sqlite3";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { setup as cardServiceSetup } from "../../../tests/helpers/cardServiceHarness";
 import {
   destination,
@@ -34,11 +35,13 @@ import { readHomeNumber } from "../devices/homeNumber";
 import { DevicePairing } from "../devices/pairing";
 import type { CoreEventSink } from "../events";
 import { openDatabase } from "../storage/db";
+import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { clearManagedOriginPush, setManagedOriginPush } from "../workspace/git";
 import { HOME_ARRIVING_DIR } from "./arriving";
 import { leaveBehind } from "./leaveBehind";
 import { START_HERE_OFFER_MS } from "./outgoing";
+import { OutgoingRecord } from "./outgoingRecord";
 import { PACK_BYTES } from "./packs";
 import { movePending } from "./pendingMove";
 import { MOVED_AWAY_DIR, restoreAside, setAsideRecord } from "./record";
@@ -909,6 +912,97 @@ describe("moving the first mate to a computer that runs work", () => {
       dropped: false,
     });
     expect(existsSync(join(to.homeData, "firstmate.db"))).toBe(true);
+  });
+
+  // #1550 (and #681): a home moved from Windows to Linux kept its Windows paths, and each
+  // project landed in a folder named after its whole Windows path. The old home here is the
+  // other kind of computer from the one the test runs on.
+  it("reads the old home's paths with that home's own rules when it was another kind of computer", async () => {
+    const other = sep === "\\" ? posix : win32;
+    const [oldData, oldHomeDir, elsewhere] =
+      other === win32
+        ? ["C:\\Users\\Ada\\AppData\\Roaming\\Infinitary", "C:\\Users\\Ada", "D:\\work\\api"]
+        : ["/home/ada/.config/Infinitary", "/home/ada", "/srv/work/api"];
+    const old = oldHome();
+    const api = join(old.homeDir, "..", "elsewhere", "api");
+    mkdirSync(api, { recursive: true });
+    sh(api, "init", "-q", "-b", "main");
+    const website = other.join(oldHomeDir, "code", "website");
+    const asSaved = new Map([
+      [old.project, website],
+      [api, elsewhere],
+    ]);
+    // The record as the old home keeps it, in its own form; opened without the app's own open.
+    const db = new Database(join(old.userData, "firstmate.db"));
+    db.prepare("UPDATE repos SET path = ? WHERE id = 'r1'").run(website);
+    const repo = db.prepare(
+      "INSERT INTO repos (id, path, name, added_at, setup_kind, origin, delivery, autonomy, rigor, kind) VALUES (?, ?, ?, 1, ?, NULL, ?, ?, 'standard', ?)",
+    );
+    repo.run(
+      "personal",
+      other.join(oldData, "fleet", "personal"),
+      "personal",
+      "init",
+      "local-only",
+      1,
+      "personal",
+    );
+    repo.run("api", elsewhere, "api", "adopt", "direct-pr", 0, "project");
+    seedTask(new TaskService({ db, now: () => 5_000 }), {
+      id: "task-2",
+      title: "Fix the header",
+      repoDir: website,
+      worktreeDir: other.join(oldData, "worktrees", "task-2"),
+      status: "idle",
+    });
+    db.close();
+    const send = OutgoingRecord.prototype.sendManifest;
+    const sent = vi.spyOn(OutgoingRecord.prototype, "sendManifest").mockImplementation(function (
+      this: OutgoingRecord,
+      running,
+      head,
+      list,
+    ) {
+      const saved = {
+        ...head,
+        from: { userData: oldData, homeDir: oldHomeDir },
+        projects: head.projects.map((p) => ({ ...p, path: asSaved.get(p.path) ?? p.path })),
+      };
+      return send.call(this, running, saved, list);
+    });
+    onTestFinished(() => sent.mockRestore());
+    const to = destination();
+    const { outgoing, progress } = move(old, to, {
+      projects: () => [
+        { id: "r1", path: old.project },
+        { id: "api", path: api },
+      ],
+    });
+    await outgoing.start("mini");
+    expect(await finished(progress)).toMatchObject({ stage: "moved" });
+
+    const moved = openDatabase(to.homeData);
+    const paths = Object.fromEntries(
+      (moved.prepare("SELECT id, path FROM repos").all() as { id: string; path: string }[]).map(
+        (row) => [row.id, row.path],
+      ),
+    );
+    const task = moved
+      .prepare("SELECT repo_dir, worktree_dir FROM tasks WHERE id = 'task-2'")
+      .get() as { repo_dir: string; worktree_dir: string };
+    moved.close();
+    expect(paths).toEqual({
+      personal: join(to.homeData, "fleet", "personal"),
+      r1: join(to.homeDir, "code", "website"),
+      api: join(to.homeData, "fleet", "api"),
+    });
+    expect(task).toEqual({
+      repo_dir: join(to.homeDir, "code", "website"),
+      worktree_dir: join(to.homeData, "worktrees", "task-2"),
+    });
+    expect(sh(paths.r1 ?? "", "branch", "--format=%(refname:short)", "--all")).toContain(
+      "fm/task-1",
+    );
   });
 
   it("carries the local-only repository of tasks with no project, setting the destination's own aside", async () => {
