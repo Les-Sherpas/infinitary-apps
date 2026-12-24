@@ -1,6 +1,7 @@
 import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { deferred } from "../../../tests/helpers/deferred";
 import {
   disposeRuntimes,
   harness,
@@ -50,8 +51,8 @@ afterEach(() => {
 
 /** Holds the first file operation `at` names; `reached` is null when the rebuild ends without one. */
 function hold(at: (operation: string, step: number) => boolean) {
-  const reached = Promise.withResolvers<string | null>();
-  const go = Promise.withResolvers<void>();
+  const reached = deferred<string | null>();
+  const go = deferred<void>();
   let step = 0;
   let holding = false;
   files.before = (operation) => {
