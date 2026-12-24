@@ -29,12 +29,26 @@ import { type FoldedLog, type LogFolding, sqliteThread } from "./sqliteThread";
 //    until one that does not.
 // 5. A log whose threshold another owner set to 0 is left to it.
 //
+// The rules hold for a commit of the word index's writer too, which comes from
+// another process and never folds the log itself (`index`, the review of
+// INF-16648), so rule 4 waits for the next commit on the main thread.
+//
 // The database, its log and the thread that folds are real; the test stands in
 // only for the moment a fold runs and the moment its answer lands.
 
 const BOUND = 4;
 /** `crossed` is a fold a note's commit lands in the middle of; `taken` and `given`, another owner of the log's folding. */
-type Step = "note" | "bulk" | "look" | "fold" | "crossed" | "answer" | "fail" | "taken" | "given";
+type Step =
+  | "note"
+  | "bulk"
+  | "index"
+  | "look"
+  | "fold"
+  | "crossed"
+  | "answer"
+  | "fail"
+  | "taken"
+  | "given";
 
 /** Pages a commit writes beside its rows' own: the schema's first page and the table's inner pages. */
 const INNER_PAGES = 25;
@@ -46,7 +60,7 @@ afterAll(() => {
 
 const logged = () => {
   const made = loggedDatabase();
-  open.push(made.db);
+  open.push(made.db, made.writer);
   return made;
 };
 
@@ -64,7 +78,7 @@ function heldClock() {
 
 /** Plays one order on `db`, then a pause in the writes and the stop; answers the steps that could have come next. */
 async function play(
-  { db, commit }: ReturnType<typeof logged>,
+  { db, commit, elsewhere }: ReturnType<typeof logged>,
   order: readonly Step[],
 ): Promise<Step[]> {
   const label = order.join(", ");
@@ -76,20 +90,21 @@ async function play(
   let taken: number | undefined;
   const threshold = () => db.pragma("wal_autocheckpoint", { simple: true }) as number;
 
-  const write = (kind: "note" | "bulk") => {
+  const write = (kind: "note" | "bulk", by = commit) => {
     const before = logOf(db);
-    commit(kind);
+    by(kind);
     const after = logOf(db);
     const startsOver = isWhole(before);
     if (startsOver)
       expect(after.frames, `rule 3, ${label}`).toBeLessThanOrEqual(LOG_ROWS[kind] + INNER_PAGES);
-    if (failed && taken === undefined && after.frames >= LOG_FOLD_FRAMES)
+    if (by === commit && failed && taken === undefined && after.frames >= LOG_FOLD_FRAMES)
       expect(isWhole(after), `rule 4, ${label}`).toBe(true);
     else expect(after.folded, `rule 1, ${label}`).toBe(startsOver ? 0 : before.folded);
   };
   const steps: Record<Step, () => unknown> = {
     note: () => write("note"),
     bulk: () => write("bulk"),
+    index: () => write("bulk", elsewhere),
     look: () => {
       const { asks } = thread;
       clock.look();
@@ -123,6 +138,7 @@ async function play(
   const canAct = (): Step[] => [
     "note",
     "bulk",
+    "index",
     "look",
     ...(thread.next === "asked" ? (["fold", "crossed"] as const) : []),
     ...(thread.next === "folded" ? (["answer"] as const) : []),
@@ -139,9 +155,9 @@ async function play(
   }
   const next = canAct();
 
-  // The writes pause after one last note, and looks go on until none asks for a fold.
+  // The writes pause after one last note, the index's where it wrote last, and looks go on until none asks for a fold.
   if (taken !== undefined) await steps.given();
-  write("note");
+  write("note", order.at(-1) === "index" ? elsewhere : commit);
   for (let round = 0; round < 4; round++) {
     clock.look();
     if (thread.next === "asked") await steps.fold();

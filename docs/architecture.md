@@ -1049,7 +1049,8 @@ Cadences count the design's one-minute period (`TICK_PERIOD_MS`).
 A development or end-to-end run may shorten the interval's period with `INFINITARY_TICK_PERIOD_MS` (`tickPeriodFor`), and every pass then runs sooner in proportion, so a journey waiting on a sweep need not wait out the minute; a packaged build always ticks once a minute.
 
 **The record's log** (`src/core/storage/logFold.ts`): SQLite keeps each commit in a write-ahead log, and by itself folds the log back into the database's file inside the commit that finds it 1,000 pages long, so that one save copies every page and waits for the disk on the main thread.
-The database thread (`src/core/storage/sqliteThread.ts`) folds it instead: a look every five seconds that finds new writes asks it to, and it folds only a log that long.
+The database thread (`src/core/storage/sqliteThread.ts`) folds it instead: a look every five seconds that finds new writes, the word index's from the record process among them, asks it to, and it folds only a log that long.
+The word index's writer never folds the log itself (`src/core/recordReads/recordProcess.ts`).
 A save waits for a fold only while the fold flushes the log itself, the one file both write; it never waits for the pages copied or for the database's own, longer flush.
 SQLite's own fold stays as the limit, at 16,000 pages, and at its own 1,000 again while the thread's folds fail.
 While copies are kept on other computers, their stream decides when each log is folded, on the same thread (`docs/devices.md`, "One numbered stream").

@@ -17,10 +17,16 @@ export const LOG_PAGE = 512;
 /** Rows a commit changes, each filling a page: a task's note, a board's worth, and a commit past the threshold alone. */
 export const LOG_ROWS = { note: 6, board: 350, bulk: LOG_FOLD_FRAMES + 50 };
 
-/** A WAL database of `LOG_ROWS.bulk` rows, and one commit that writes over the first of them. */
+/**
+ * A WAL database of `LOG_ROWS.bulk` rows, and one commit that writes over the
+ * first of them: `commit` on the database's own connection, `elsewhere` on one
+ * that never folds the log, as the word index's writer in the record process.
+ */
 export function loggedDatabase(): {
   db: AppDatabase;
   commit: (kind: keyof typeof LOG_ROWS) => void;
+  writer: AppDatabase;
+  elsewhere: (kind: keyof typeof LOG_ROWS) => void;
 } {
   const db = new Database(join(scratchDir("infinitary-held-log-"), "record.db"));
   db.pragma(`page_size = ${LOG_PAGE}`);
@@ -31,15 +37,17 @@ export function loggedDatabase(): {
   db.transaction(() => {
     for (let row = 0; row < LOG_ROWS.bulk; row++) insert.run("x".repeat(400));
   })();
-  const update = db.prepare("UPDATE notes SET text = ? WHERE id <= ?");
+  const writer = new Database(db.name, { fileMustExist: true });
+  writer.pragma("wal_autocheckpoint = 0");
   let commits = 0;
-  return {
-    db,
-    commit: (kind) => {
+  const commitOn = (on: AppDatabase) => {
+    const update = on.prepare("UPDATE notes SET text = ? WHERE id <= ?");
+    return (kind: keyof typeof LOG_ROWS) => {
       commits += 1;
       update.run(`${commits}`.padEnd(400, "y"), LOG_ROWS[kind]);
-    },
+    };
   };
+  return { db, commit: commitOn(db), writer, elsewhere: commitOn(writer) };
 }
 
 export function logOf(db: AppDatabase): FoldedLog {

@@ -1449,7 +1449,8 @@ export class StandbyStream {
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true, mode: 0o700 });
     try {
-      // One turn: nothing writes between the logs' end and each database's read pinned.
+      // One turn, so of the home's writers only the word index's, in the record process, can commit
+      // between the logs' end and a read pinned. The next change then holds those pages again.
       this.flush();
       const seq = this.seq;
       const stream = this.stream;

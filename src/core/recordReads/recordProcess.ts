@@ -23,6 +23,10 @@ function receive(message: RecordParent): void {
       // The word index's writer has a connection of its own, so the main
       // process never waits on its steps but for the record's write lock.
       const writer = new Database(message.path, { fileMustExist: true });
+      // The main process owns the log's folding (`foldLogOffThread`, and
+      // `StandbyLogs` while copies are kept): a fold inside a step's commit
+      // could take in frames the copies' stream has not read.
+      writer.pragma("wal_autocheckpoint = 0");
       engine = new RecordReadEngine(
         db,
         hasTaskSearchIndex(writer) ? new TaskSearchIndex(writer) : undefined,

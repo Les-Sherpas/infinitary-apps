@@ -1336,6 +1336,7 @@ A change of a database the home writes in WAL mode, the record's database and kn
 While any computer is named the home decides when the log is folded back (`StandbyLogs`, `src/core/standby/logs.ts`): only as far as it was read, once as many pages gathered as SQLite's own threshold; SQLite would otherwise fold it and begin it again at any write, and pages not yet read would be lost.
 The database thread folds it, as it folds the record's log when no computer is named (`docs/architecture.md`, "The record's log").
 A read of the database, begun in the turn that read the log to its end and held open until the fold ends, keeps the pages written meanwhile: SQLite folds nothing past an open read's end and begins no log again under one.
+The word index's writer, in the record process, never folds the log, and where a commit of its lands between that turn's read and the read held open, the fold waits for the next read of the log.
 A fold the thread failed runs on the main thread instead, right after the next read of the log in the same turn.
 A log that began again unread anyway starts a new stream.
 So does a change the home cannot keep on its disk, or a turn that could not read the record's changes: every copy then takes a full copy rather than miss one.
