@@ -91,7 +91,7 @@ async function askAs(name: string, url: string): Promise<{ title: string }> {
 /** Which of its cards scene-drift-card raised: each run raises the next, so the number counts its runs. */
 const cardOf = ({ title }: { title: string }) => Number(title.split(" ").at(-1));
 
-// INF-17321: the emulator's network dropped under SceneTierJourney's scene-drift-card, which then had no answer.
+// INF-17321: three Android journeys lost a control's answer with its connection, and could not tell whether it had run.
 test("an ask whose connection broke is asked again by its name and takes the first run's answer", async () => {
   const url = `${home.url}/scene-drift-card`;
   const before = cardOf(await askAs("before", url));
