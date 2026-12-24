@@ -197,6 +197,7 @@
   "devicesMoveLookOff": "Dein erster Offizier kann nicht nach Platz suchen, solange der Leitfaden Computer cleanup aus ist. Schalte ihn zuerst unter Einstellungen, Leitfäden ein.",
   "devicesMoveLookRoom": "{computer} hat jetzt Platz für den Umzug.",
   "devicesMoveLookStarted": "Dein erster Offizier beginnt eine Durchsicht auf {computer}. Seine Karte listet, was weg kann.",
+  "devicesMoveOverSsh": "{device} erreicht deinen ersten Offizier nur über die SSH-Verbindung dieses Computers und ist deshalb nicht mehr erreichbar, sobald dein erster Offizier auf {computer} läuft. Füge {device} nach dem Umzug von dort aus erneut hinzu.",
   "devicesMovePanelBarLabel": "Wie weit der Umzug auf {computer} ist",
   "devicesMovePanelBarText": "{percent} %, {step}",
   "devicesMovePanelBarTextLeft": "{percent} %, {step}, {left}",

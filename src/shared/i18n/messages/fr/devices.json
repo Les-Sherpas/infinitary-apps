@@ -200,6 +200,7 @@
   "devicesMoveLookOff": "Votre second ne peut pas chercher d’espace tant que la procédure Computer cleanup est désactivée. Activez-la d’abord dans Réglages, Procédures.",
   "devicesMoveLookRoom": "{computer} a maintenant la place pour le déplacement.",
   "devicesMoveLookStarted": "Votre second commence un examen sur {computer}. Sa carte listera ce qui peut partir.",
+  "devicesMoveOverSsh": "{device} ne joint votre second que par la connexion SSH de cet ordinateur, il sera donc hors de portée dès que votre second tournera sur {computer}. Ajoutez à nouveau {device} depuis là-bas après le déplacement.",
   "devicesMovePanelBarLabel": "Avancement du déplacement vers {computer}",
   "devicesMovePanelBarText": "{percent} %, {step}",
   "devicesMovePanelBarTextLeft": "{percent} %, {step}, {left}",

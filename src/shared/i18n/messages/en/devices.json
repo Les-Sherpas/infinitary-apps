@@ -197,6 +197,7 @@
   "devicesMoveLookOff": "Your first mate cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings, Runbooks, first.",
   "devicesMoveLookRoom": "{computer} has room for the move now.",
   "devicesMoveLookStarted": "Your first mate is starting a look on {computer}. Its card will list what can go.",
+  "devicesMoveOverSsh": "{device} reaches your first mate only through this computer's SSH connection, so it is out of reach once your first mate runs on {computer}. Add it again from there after the move.",
   "devicesMovePanelBarLabel": "How far the move to {computer} has gone",
   "devicesMovePanelBarText": "{percent}%, {step}",
   "devicesMovePanelBarTextLeft": "{percent}%, {step}, {left}",

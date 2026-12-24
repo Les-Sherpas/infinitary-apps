@@ -2256,6 +2256,7 @@
     <string name="devicesMoveLookOff">Tu primer oficial no puede buscar espacio mientras el manual Computer cleanup esté desactivado. Actívalo primero en Configuración, Manuales.</string>
     <string name="devicesMoveLookRoom">%1$s ya tiene espacio para la mudanza.</string>
     <string name="devicesMoveLookStarted">Tu primer oficial está empezando una revisión en %1$s. Su tarjeta listará lo que se puede quitar.</string>
+    <string name="devicesMoveOverSsh">%2$s llega a tu primer oficial solo a través de la conexión SSH de esta computadora, así que queda fuera de alcance en cuanto tu primer oficial se ejecute en %1$s. Agrega %2$s de nuevo desde allí después de la mudanza.</string>
     <string name="devicesMovePanelBarLabel">Cuánto ha avanzado la mudanza a %1$s</string>
     <string name="devicesMovePanelBarText">%1$s %%, %2$s</string>
     <string name="devicesMovePanelBarTextLeft">%2$s %%, %3$s, %1$s</string>

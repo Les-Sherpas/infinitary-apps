@@ -1833,6 +1833,7 @@
 "devicesMoveLookOff" = "Computer cleanup 作業手冊關閉時，你的大副無法查找可騰出的空間。請先在 設定、作業手冊 中開啟它。";
 "devicesMoveLookRoom" = "%1$@ 現在有足夠空間進行移動。";
 "devicesMoveLookStarted" = "你的大副正在 %1$@ 上開始查看。它的卡片會列出可以刪除的內容。";
+"devicesMoveOverSsh" = "%2$@ 只透過這台電腦的 SSH 連線與你的大副相連，所以一旦你的大副在 %1$@ 上執行，它就無法連線。搬移後請從那裡重新加入 %2$@。";
 "devicesMovePanelBarLabel" = "搬移到 %1$@ 的進度";
 "devicesMovePanelBarText" = "%1$@%%，%2$@";
 "devicesMovePanelBarTextLeft" = "%2$@%%，%3$@，%1$@";

@@ -2172,6 +2172,7 @@
     <string name="devicesMoveLookOff">Your first mate cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings, Runbooks, first.</string>
     <string name="devicesMoveLookRoom">%1$s has room for the move now.</string>
     <string name="devicesMoveLookStarted">Your first mate is starting a look on %1$s. Its card will list what can go.</string>
+    <string name="devicesMoveOverSsh">%2$s reaches your first mate only through this computer\'s SSH connection, so it is out of reach once your first mate runs on %1$s. Add it again from there after the move.</string>
     <string name="devicesMovePanelBarLabel">How far the move to %1$s has gone</string>
     <string name="devicesMovePanelBarText">%1$s%%, %2$s</string>
     <string name="devicesMovePanelBarTextLeft">%2$s%%, %3$s, %1$s</string>

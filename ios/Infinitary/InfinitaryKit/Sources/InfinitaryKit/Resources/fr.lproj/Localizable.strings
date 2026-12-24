@@ -1833,6 +1833,7 @@
 "devicesMoveLookOff" = "Votre second ne peut pas chercher d’espace tant que la procédure Computer cleanup est désactivée. Activez-la d’abord dans Réglages, Procédures.";
 "devicesMoveLookRoom" = "%1$@ a maintenant la place pour le déplacement.";
 "devicesMoveLookStarted" = "Votre second commence un examen sur %1$@. Sa carte listera ce qui peut partir.";
+"devicesMoveOverSsh" = "%2$@ ne joint votre second que par la connexion SSH de cet ordinateur, il sera donc hors de portée dès que votre second tournera sur %1$@. Ajoutez à nouveau %2$@ depuis là-bas après le déplacement.";
 "devicesMovePanelBarLabel" = "Avancement du déplacement vers %1$@";
 "devicesMovePanelBarText" = "%1$@ %%, %2$@";
 "devicesMovePanelBarTextLeft" = "%2$@ %%, %3$@, %1$@";

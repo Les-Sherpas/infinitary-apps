@@ -200,6 +200,7 @@
   "devicesMoveLookOff": "Tu primer oficial no puede buscar espacio mientras el manual Computer cleanup esté desactivado. Actívalo primero en Configuración, Manuales.",
   "devicesMoveLookRoom": "{computer} ya tiene espacio para la mudanza.",
   "devicesMoveLookStarted": "Tu primer oficial está empezando una revisión en {computer}. Su tarjeta listará lo que se puede quitar.",
+  "devicesMoveOverSsh": "{device} llega a tu primer oficial solo a través de la conexión SSH de esta computadora, así que queda fuera de alcance en cuanto tu primer oficial se ejecute en {computer}. Agrega {device} de nuevo desde allí después de la mudanza.",
   "devicesMovePanelBarLabel": "Cuánto ha avanzado la mudanza a {computer}",
   "devicesMovePanelBarText": "{percent} %, {step}",
   "devicesMovePanelBarTextLeft": "{percent} %, {step}, {left}",

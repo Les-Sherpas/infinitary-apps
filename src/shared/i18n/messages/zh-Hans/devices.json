@@ -194,6 +194,7 @@
   "devicesMoveLookOff": "Computer cleanup 操作手册关闭时，你的大副无法查找可腾出的空间。请先在 设置、操作手册 中打开它。",
   "devicesMoveLookRoom": "{computer} 现在有足够空间进行移动。",
   "devicesMoveLookStarted": "你的大副正在 {computer} 上开始查看。它的卡片会列出可以删除的内容。",
+  "devicesMoveOverSsh": "{device} 只通过这台电脑的 SSH 连接与你的大副相连，所以一旦你的大副在 {computer} 上运行，它就无法连接。搬移后请从那里重新添加 {device}。",
   "devicesMovePanelBarLabel": "搬移到 {computer} 的进度",
   "devicesMovePanelBarText": "{percent}%，{step}",
   "devicesMovePanelBarTextLeft": "{percent}%，{step}，{left}",

@@ -467,8 +467,19 @@ export class OutgoingHomeMove {
     // Where the devices go first is the first note, after every line that blocks.
     if (reached && addressCheck !== "reached")
       gaps.push({ id: "reached", level: "notes", text: words.reached(shown, reached) });
+    const overSsh = this.host.sshComputers();
     // What your other devices found follows and never blocks: the captain's answer was to warn.
-    if (devices) gaps.push(...devicesLines(shown, devices));
+    // A computer only this computer's SSH reaches stays out of reach whatever it dialed,
+    // so its own SSH note below is its only line.
+    if (devices) {
+      const sshOnly = new Set(overSsh.map((computer) => computer.id));
+      gaps.push(
+        ...devicesLines(
+          shown,
+          devices.filter((device) => !sshOnly.has(device.id)),
+        ),
+      );
+    }
     const moving = tasks.filter((task) => task.movable);
     if (moving.length)
       gaps.push({ id: "tasks", level: "notes", text: words.tasksMoveFirst(moving.length, name) });
@@ -476,7 +487,7 @@ export class OutgoingHomeMove {
       gaps.push({ id: "own-record", level: "notes", text: words.ownRecord(name) });
     const signIns = await signInsLine(this.host, deviceId, name);
     gaps.push(...signIns.gaps);
-    for (const computer of this.host.sshComputers())
+    for (const computer of overSsh)
       gaps.push({
         id: `ssh-${computer.id}`.slice(0, 64),
         level: "notes",

@@ -1939,6 +1939,7 @@
   {"said":{"m":"devicesMoveLookOff"},"words":"Your first mate cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings, Runbooks, first."},
   {"said":{"m":"devicesMoveLookRoom","a":{"computer":"‹computer›"}},"words":"‹computer› has room for the move now."},
   {"said":{"m":"devicesMoveLookStarted","a":{"computer":"‹computer›"}},"words":"Your first mate is starting a look on ‹computer›. Its card will list what can go."},
+  {"said":{"m":"devicesMoveOverSsh","a":{"computer":"‹computer›","device":"‹device›"}},"words":"‹device› reaches your first mate only through this computer's SSH connection, so it is out of reach once your first mate runs on ‹computer›. Add it again from there after the move."},
   {"said":{"m":"devicesMovePanelBarLabel","a":{"computer":"‹computer›"}},"words":"How far the move to ‹computer› has gone"},
   {"said":{"m":"devicesMovePanelBarText","a":{"percent":"‹percent›","step":"‹step›"}},"words":"‹percent›%, ‹step›"},
   {"said":{"m":"devicesMovePanelBarTextLeft","a":{"left":"‹left›","percent":"‹percent›","step":"‹step›"}},"words":"‹percent›%, ‹step›, ‹left›"},

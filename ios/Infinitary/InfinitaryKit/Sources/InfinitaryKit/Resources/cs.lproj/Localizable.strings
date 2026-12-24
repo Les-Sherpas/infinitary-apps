@@ -1833,6 +1833,7 @@
 "devicesMoveLookOff" = "Váš první důstojník nemůže hledat volné místo, dokud je vypnutý postup „Úklid počítače“. Nejdřív ho zapněte v Nastavení, v části Postupy.";
 "devicesMoveLookRoom" = "Na počítači %1$@ je teď pro přesun dost místa.";
 "devicesMoveLookStarted" = "Váš první důstojník začíná na počítači %1$@ hledat volné místo. Na jeho kartě bude seznam toho, co lze odstranit.";
+"devicesMoveOverSsh" = "Počítač %2$@ se k vašemu prvnímu důstojníkovi dostane jen přes spojení SSH tohoto počítače, takže jakmile první důstojník poběží na počítači %1$@, bude mimo dosah. Po přesunu počítač %2$@ odtamtud přidejte znovu.";
 "devicesMovePanelBarLabel" = "Průběh přesunu na počítač %1$@";
 "devicesMovePanelBarText" = "%1$@ %%, %2$@";
 "devicesMovePanelBarTextLeft" = "%2$@ %%, %3$@, %1$@";

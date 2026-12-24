@@ -194,6 +194,7 @@
   "devicesMoveLookOff": "Thuyền phó của bạn không thể tìm dung lượng trống khi quy trình Dọn dẹp máy tính đang tắt. Hãy bật nó trong Cài đặt, Quy trình trước.",
   "devicesMoveLookRoom": "{computer} hiện đã đủ chỗ cho việc chuyển sang.",
   "devicesMoveLookStarted": "Thuyền phó của bạn đang bắt đầu kiểm tra trên {computer}. Thẻ của thuyền phó sẽ liệt kê những gì có thể dọn bớt.",
+  "devicesMoveOverSsh": "{device} chỉ kết nối tới thuyền phó qua kết nối SSH của máy tính này, nên sẽ ngoài tầm với khi thuyền phó chạy trên {computer}. Sau khi chuyển, hãy thêm lại {device} từ đó.",
   "devicesMovePanelBarLabel": "Tiến độ chuyển sang {computer}",
   "devicesMovePanelBarText": "{percent}%, {step}",
   "devicesMovePanelBarTextLeft": "{percent}%, {step}, {left}",

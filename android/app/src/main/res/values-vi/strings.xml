@@ -2088,6 +2088,7 @@
     <string name="devicesMoveLookOff">Thuyền phó của bạn không thể tìm dung lượng trống khi quy trình Dọn dẹp máy tính đang tắt. Hãy bật nó trong Cài đặt, Quy trình trước.</string>
     <string name="devicesMoveLookRoom">%1$s hiện đã đủ chỗ cho việc chuyển sang.</string>
     <string name="devicesMoveLookStarted">Thuyền phó của bạn đang bắt đầu kiểm tra trên %1$s. Thẻ của thuyền phó sẽ liệt kê những gì có thể dọn bớt.</string>
+    <string name="devicesMoveOverSsh">%2$s chỉ kết nối tới thuyền phó qua kết nối SSH của máy tính này, nên sẽ ngoài tầm với khi thuyền phó chạy trên %1$s. Sau khi chuyển, hãy thêm lại %2$s từ đó.</string>
     <string name="devicesMovePanelBarLabel">Tiến độ chuyển sang %1$s</string>
     <string name="devicesMovePanelBarText">%1$s%%, %2$s</string>
     <string name="devicesMovePanelBarTextLeft">%2$s%%, %3$s, %1$s</string>

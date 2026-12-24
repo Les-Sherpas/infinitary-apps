@@ -203,6 +203,7 @@
   "devicesMoveLookOff": "Twój pierwszy oficer nie może szukać miejsca, gdy procedura „Porządki na komputerze” jest wyłączona. Najpierw włącz ją w sekcji Ustawienia → Procedury.",
   "devicesMoveLookRoom": "Na komputerze {computer} jest już dość miejsca na przeniesienie.",
   "devicesMoveLookStarted": "Twój pierwszy oficer zaczyna przegląd komputera {computer}. Jego karta wymieni, co można usunąć.",
+  "devicesMoveOverSsh": "Komputer {device} łączy się z twoim pierwszym oficerem tylko przez połączenie SSH tego komputera, więc gdy pierwszy oficer zacznie działać na komputerze {computer}, straci z nim połączenie. Po przeniesieniu dodaj stamtąd komputer {device} ponownie.",
   "devicesMovePanelBarLabel": "Jak daleko zaszło przeniesienie na komputer {computer}",
   "devicesMovePanelBarText": "{percent}%, {step}",
   "devicesMovePanelBarTextLeft": "{percent}%, {step}, {left}",

@@ -2340,6 +2340,7 @@
     <string name="devicesMoveLookOff">Váš první důstojník nemůže hledat volné místo, dokud je vypnutý postup „Úklid počítače“. Nejdřív ho zapněte v Nastavení, v části Postupy.</string>
     <string name="devicesMoveLookRoom">Na počítači %1$s je teď pro přesun dost místa.</string>
     <string name="devicesMoveLookStarted">Váš první důstojník začíná na počítači %1$s hledat volné místo. Na jeho kartě bude seznam toho, co lze odstranit.</string>
+    <string name="devicesMoveOverSsh">Počítač %2$s se k vašemu prvnímu důstojníkovi dostane jen přes spojení SSH tohoto počítače, takže jakmile první důstojník poběží na počítači %1$s, bude mimo dosah. Po přesunu počítač %2$s odtamtud přidejte znovu.</string>
     <string name="devicesMovePanelBarLabel">Průběh přesunu na počítač %1$s</string>
     <string name="devicesMovePanelBarText">%1$s %%, %2$s</string>
     <string name="devicesMovePanelBarTextLeft">%2$s %%, %3$s, %1$s</string>

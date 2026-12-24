@@ -164,7 +164,7 @@ export const HOME_MOVE_WORDS = {
     m.devicesMoveFirstMateStops({ computer: name, provider: formatList(providers, "or") }),
   destinationSsh: (computer: string) => m.devicesMoveDestinationSsh({ computer }),
   overSsh: (computer: string, name: string) =>
-    `${computer} reaches your first mate only through ${HERE.this}'s SSH connection, so it is out of reach once your first mate runs on ${name}. Add it again from there after the move.`,
+    m.devicesMoveOverSsh({ device: computer, computer: name }),
   secrets: (name: string) =>
     `Your Secrets stay on ${HERE.this}, sealed by its own keychain. Add them again on ${name} after the move.`,
   secretsGo: (name: string) =>

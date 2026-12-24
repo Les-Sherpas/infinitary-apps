@@ -2256,6 +2256,7 @@
     <string name="devicesMoveLookOff">Votre second ne peut pas chercher d’espace tant que la procédure Computer cleanup est désactivée. Activez-la d’abord dans Réglages, Procédures.</string>
     <string name="devicesMoveLookRoom">%1$s a maintenant la place pour le déplacement.</string>
     <string name="devicesMoveLookStarted">Votre second commence un examen sur %1$s. Sa carte listera ce qui peut partir.</string>
+    <string name="devicesMoveOverSsh">%2$s ne joint votre second que par la connexion SSH de cet ordinateur, il sera donc hors de portée dès que votre second tournera sur %1$s. Ajoutez à nouveau %2$s depuis là-bas après le déplacement.</string>
     <string name="devicesMovePanelBarLabel">Avancement du déplacement vers %1$s</string>
     <string name="devicesMovePanelBarText">%1$s %%, %2$s</string>
     <string name="devicesMovePanelBarTextLeft">%2$s %%, %3$s, %1$s</string>

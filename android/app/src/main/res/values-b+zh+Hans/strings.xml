@@ -2088,6 +2088,7 @@
     <string name="devicesMoveLookOff">Computer cleanup 操作手册关闭时，你的大副无法查找可腾出的空间。请先在 设置、操作手册 中打开它。</string>
     <string name="devicesMoveLookRoom">%1$s 现在有足够空间进行移动。</string>
     <string name="devicesMoveLookStarted">你的大副正在 %1$s 上开始查看。它的卡片会列出可以删除的内容。</string>
+    <string name="devicesMoveOverSsh">%2$s 只通过这台电脑的 SSH 连接与你的大副相连，所以一旦你的大副在 %1$s 上运行，它就无法连接。搬移后请从那里重新添加 %2$s。</string>
     <string name="devicesMovePanelBarLabel">搬移到 %1$s 的进度</string>
     <string name="devicesMovePanelBarText">%1$s%%，%2$s</string>
     <string name="devicesMovePanelBarTextLeft">%2$s%%，%3$s，%1$s</string>

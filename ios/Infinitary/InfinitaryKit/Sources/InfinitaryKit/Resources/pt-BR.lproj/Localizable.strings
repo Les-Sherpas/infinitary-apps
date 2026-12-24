@@ -1833,6 +1833,7 @@
 "devicesMoveLookOff" = "Seu imediato não pode procurar espaço enquanto o manual Computer cleanup estiver desligado. Ligue-o primeiro em Ajustes, Manuais.";
 "devicesMoveLookRoom" = "%1$@ agora tem espaço para a mudança.";
 "devicesMoveLookStarted" = "Seu imediato está começando uma verificação em %1$@. O cartão dele vai listar o que pode sair.";
+"devicesMoveOverSsh" = "%2$@ só alcança seu imediato pela conexão SSH deste computador, então fica fora de alcance assim que seu imediato rodar em %1$@. Adicione %2$@ de novo a partir de lá depois da mudança.";
 "devicesMovePanelBarLabel" = "Quanto a mudança para %1$@ já avançou";
 "devicesMovePanelBarText" = "%1$@%%, %2$@";
 "devicesMovePanelBarTextLeft" = "%2$@%%, %3$@, %1$@";

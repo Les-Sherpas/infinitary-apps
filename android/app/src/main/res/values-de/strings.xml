@@ -2172,6 +2172,7 @@
     <string name="devicesMoveLookOff">Dein erster Offizier kann nicht nach Platz suchen, solange der Leitfaden Computer cleanup aus ist. Schalte ihn zuerst unter Einstellungen, Leitfäden ein.</string>
     <string name="devicesMoveLookRoom">%1$s hat jetzt Platz für den Umzug.</string>
     <string name="devicesMoveLookStarted">Dein erster Offizier beginnt eine Durchsicht auf %1$s. Seine Karte listet, was weg kann.</string>
+    <string name="devicesMoveOverSsh">%2$s erreicht deinen ersten Offizier nur über die SSH-Verbindung dieses Computers und ist deshalb nicht mehr erreichbar, sobald dein erster Offizier auf %1$s läuft. Füge %2$s nach dem Umzug von dort aus erneut hinzu.</string>
     <string name="devicesMovePanelBarLabel">Wie weit der Umzug auf %1$s ist</string>
     <string name="devicesMovePanelBarText">%1$s %%, %2$s</string>
     <string name="devicesMovePanelBarTextLeft">%2$s %%, %3$s, %1$s</string>

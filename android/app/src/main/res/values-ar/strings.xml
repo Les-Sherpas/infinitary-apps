@@ -2508,6 +2508,7 @@
     <string name="devicesMoveLookOff">لا يستطيع نائب القبطان البحث عن مساحة ما دام دليل التشغيل Computer cleanup متوقفًا. شغّله أولًا من الإعدادات، أدلة التشغيل.</string>
     <string name="devicesMoveLookRoom">في %1$s الآن مساحة تكفي للنقل.</string>
     <string name="devicesMoveLookStarted">يبدأ نائب القبطان فحصًا على %1$s. ستعرض بطاقته ما يمكن حذفه.</string>
+    <string name="devicesMoveOverSsh">لا يصل %2$s إلى نائب القبطان إلا عبر اتصال SSH من هذا الحاسوب، لذا يصبح خارج الوصول بمجرد أن يعمل نائب القبطان على %1$s. أضف %2$s مرة أخرى من هناك بعد النقل.</string>
     <string name="devicesMovePanelBarLabel">مدى تقدّم النقل إلى %1$s</string>
     <string name="devicesMovePanelBarText">%1$s%%، %2$s</string>
     <string name="devicesMovePanelBarTextLeft">%2$s%%، %3$s، %1$s</string>

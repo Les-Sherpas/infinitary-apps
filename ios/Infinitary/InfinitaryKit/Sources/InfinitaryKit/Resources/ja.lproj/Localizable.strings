@@ -1833,6 +1833,7 @@
 "devicesMoveLookOff" = "Computer cleanup ランブックがオフの間は、一等航海士は空き容量を探せません。先に 設定、ランブック でオンにしてください。";
 "devicesMoveLookRoom" = "%1$@ に移動するための空きができました。";
 "devicesMoveLookStarted" = "一等航海士が %1$@ で調査を始めています。そのカードに削除できるものが並びます。";
+"devicesMoveOverSsh" = "%2$@ はこのコンピューターの SSH 接続を通してのみ一等航海士に接続するため、一等航海士が %1$@ で動き始めると接続できなくなります。移動後、そこから %2$@ をもう一度追加してください。";
 "devicesMovePanelBarLabel" = "%1$@ への移動の進み具合";
 "devicesMovePanelBarText" = "%1$@%%、%2$@";
 "devicesMovePanelBarTextLeft" = "%2$@%%、%3$@、%1$@";

@@ -1833,6 +1833,7 @@
 "devicesMoveLookOff" = "Tu primer oficial no puede buscar espacio mientras el manual Computer cleanup esté desactivado. Actívalo primero en Configuración, Manuales.";
 "devicesMoveLookRoom" = "%1$@ ya tiene espacio para la mudanza.";
 "devicesMoveLookStarted" = "Tu primer oficial está empezando una revisión en %1$@. Su tarjeta listará lo que se puede quitar.";
+"devicesMoveOverSsh" = "%2$@ llega a tu primer oficial solo a través de la conexión SSH de esta computadora, así que queda fuera de alcance en cuanto tu primer oficial se ejecute en %1$@. Agrega %2$@ de nuevo desde allí después de la mudanza.";
 "devicesMovePanelBarLabel" = "Cuánto ha avanzado la mudanza a %1$@";
 "devicesMovePanelBarText" = "%1$@ %%, %2$@";
 "devicesMovePanelBarTextLeft" = "%2$@ %%, %3$@, %1$@";
