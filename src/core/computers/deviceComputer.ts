@@ -27,7 +27,7 @@ export type DeviceComputerOptions = {
  * spent allowance's cut-off stands until its reset, as the home's own
  * vault lets one go (`AccountVault.cutOff`).
  */
-export function signInsNowOf(said: ComputerSignIns, now: number): SignInsNow {
+export function signInsNowOf(said: Omit<ComputerSignIns, "served">, now: number): SignInsNow {
   return {
     accounts: said.accounts.map((row) => ({
       id: row.id,
@@ -66,7 +66,7 @@ export function deviceComputer(options: DeviceComputerOptions, deviceId: string)
     supports: (change) => listsChange(options.versions.version(deviceId)?.changes, change),
     signIns: {
       now: () => {
-        const last = signIns.lastSaid(deviceId);
+        const last = signIns.lastSaidAccounts(deviceId);
         return last ? signInsNowOf(last, options.now()) : null;
       },
       said,
