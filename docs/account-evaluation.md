@@ -447,6 +447,8 @@ The Claude crewmate keeps the run inside its turn:
   No environment secret or command-line secret is set.
 - Registry bytes are hashed before and after.
   If the running app itself changes account metadata, the evaluation becomes invalid too; never restore an older registry over the app's newer one.
+  A paired comparison, which runs for hours, reads only its own account's sign-in from that file (`comparedSignIn` in `scripts/evals/claudeCodeCompareRuntime.ts`): the row's id, provider, kind, enabled state, creation time and login.
+  Another account's row, a pin or a mark the app keeps on the compared account, such as a spent allowance, does not void it.
 - `tests/eval-auth-turn-taking.test.ts` runs two processes against one disposable auth file and a single-use expired fake OAuth server, for both provider ids.
   The installed Pi resolver and file store refresh exactly once, both processes receive the new auth and both resolve again.
   This verifies the shared refresh-lock mechanism, not the real providers' OAuth endpoints, and spends no allowance.
@@ -765,7 +767,7 @@ Every sheet binds that source and the manifest's Claude client: the executable e
 Name the same Claude account and `claude-opus-5-5` for both roles.
 Both sides use `xhigh` effort and no retries.
 The Infinitary trial runs a fresh first mate filing turn with the original words and the production prompt, then the production Default builder on the task's prepared intent brief, ending at the first accepted story.
-The plain trial refuses an account folder holding user instructions (`CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md` or `rules/`), settings, agents, skills or commands, and any `plugins/` entry besides the client's own plugin directory cache (`plugin-directory-cache-v2.json`) and its built-in AGENTS.md loader's usage record (`store/cc-plugin-agents-md_builtin-*.json`); the refusal names the entry it found.
+The plain trial refuses an account folder holding user instructions (`CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md` or `rules/`), settings, agents or commands, any `skills/` entry besides `synced/`, where the client keeps what claude.ai synced, and any `plugins/` entry besides its own `synced/`, the client's own plugin directory cache (`plugin-directory-cache-v2.json`) and its built-in AGENTS.md loader's usage record (`store/cc-plugin-agents-md_builtin-*.json`); the refusal names the entry it found.
 It also refuses workspace ancestors holding `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, `.claude/CLAUDE.md`, `.claude/AGENTS.md` or `.claude/rules/`, each of which Claude Code 2.1.346 can load from any folder above the working copy.
 The working copy's own instructions load as they would for anyone running Claude Code there; that client loads `AGENTS.md` files, the working copy's own included, only when the working copy has no `CLAUDE.md`.
 Use a dedicated evaluation account, not a personal Claude configuration.
@@ -805,6 +807,9 @@ It is the home folder of every command a builder runs, through the case's shell 
 Each seat's Claude client keeps the computer's own home folder, where the account's folder and its sign-in live: on a Mac the sign-in sits in that home's Keychain, and under the case home the client answers "Not logged in" before any request.
 Every seat, the first mate's included, runs the manifest's client with its advisor off (`CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1`, `comparisonClientEnv` in `scripts/evals/runner.ts`).
 Claude Code 2.1.356 adds the advisor to every Opus 5.5 request as a server tool without `max_uses`, the only bound the API gives a server tool's calls, so the input gate would refuse each request; with it off on both sides the pair stays matched, and the comparison does not measure the advisor.
+Every seat also runs with claude.ai syncing off: `syncClaudeAiSkills` and `syncClaudeAiPlugins` are false in the settings it is handed (`scripts/evals/claudeCodeCompareClient.ts`).
+The client then neither downloads the account's claude.ai skills and plugins nor loads the ones already in the account folder, which stay where they are.
+The client documents only the skills setting; on 2.1.356 both were checked in a box against a stand-in for claude.ai, where a client reading the person's settings loads a synced skill and a synced plugin without them and neither with them.
 Name an offline dependency cache in the install command when the project needs one.
 Neither working copy has a remote, normal `git push` and `gh` are refused, and only the Infinitary builder can reach its disposable task channel.
 Use reviewed local source, install commands and hidden tests.
