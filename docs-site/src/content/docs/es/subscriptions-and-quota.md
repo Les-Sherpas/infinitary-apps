@@ -22,6 +22,8 @@ source:
     "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#persistent-reasoning":
+    "8eced0440628bf26"
   "#decision-models":
     "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
@@ -254,6 +256,19 @@ El trabajo de la tripulación y los resúmenes de sus conversaciones usan esa el
 
 Cada respuesta de Grok indica la velocidad con la que se sirvió, y el panel del modelo dice qué velocidad sirvió Grok por última vez en el último día.
 Si la velocidad elegida no está disponible, la tarea usa **Standard** en el mismo modelo y cuenta, y explica el motivo en su Actividad.
+
+## Razonamiento Persistent {#persistent-reasoning}
+
+Algunos modelos GPT ofrecen **Persistent** con un inicio de sesión de ChatGPT, el nivel de razonamiento de OpenAI por encima de **Máximo** para trabajo de larga duración, como GPT-6.3 Astra.
+En **Modelos**, abre el menú de razonamiento de ese modelo en un nivel y elige **Persistent**, después de **Máximo**, o pídele a tu primer oficial que dé razonamiento Persistent a una tarea.
+Solo tú lo eliges: tu primer oficial nunca elige Persistent por su cuenta.
+
+Una tarea en Persistent trabaja hasta 24 horas desde su primer turno en Persistent, y cada turno le dice a su tripulante el plazo y la hora actual.
+Pasado el plazo, la tarea sigue en **Máximo**.
+El cuidado Rápido ejecuta en **Máximo** una elección de Persistent hecha en **Modelos**, mientras que una tarea para la que nombraste Persistent lo conserva.
+Los resúmenes de conversación, tu primer oficial y Decisiones siguen en el nivel que usan ahora.
+Si OpenAI rechaza Persistent, o la lista de tu cuenta deja de ofrecerlo, la tarea usa **Máximo** en el mismo modelo y cuenta, y explica el motivo en su Actividad.
+Una versión anterior de Infinitary, u otra computadora que aún no se actualizó, ejecuta la elección como **Máximo**.
 
 ## Modelos de decisión {#decision-models}
 

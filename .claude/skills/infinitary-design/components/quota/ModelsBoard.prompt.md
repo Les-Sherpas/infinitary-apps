@@ -18,6 +18,7 @@ Where a control sits says how far it reaches (captain's pick from the three-way 
   The row wraps naturally on narrow layouts, never clipping the menu.
   Each lane names its default reasoning under its unchanged work hint.
   The menu includes Use level default and only the backend's supported choices from Low through Extra high.
+  A GPT model whose ChatGPT list offers Persistent adds Persistent after Max, saved per level as Max plus a Persistent mark so an older version reads Max; a saved Persistent the list stopped offering stays visible beside its effective Max.
   Beside it, muted mono words name the effective level and whether it is inherited or chosen, including Quick care.
   Fixed models show None or Model's own without a menu; unknown support says reasoning choices are unavailable.
   A saved choice that lost support stays visible beside its effective value, and Use level default can clear it.

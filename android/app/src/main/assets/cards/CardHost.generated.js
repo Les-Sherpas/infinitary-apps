@@ -248062,6 +248062,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `None`;
   }
+  function settingsReasoningPersistent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Persistent`;
+      case "cs":
+        return `Persistent`;
+      case "de":
+        return `Persistent`;
+      case "es":
+        return `Persistent`;
+      case "fr":
+        return `Persistent`;
+      case "ja":
+        return `Persistent`;
+      case "ko":
+        return `Persistent`;
+      case "pl":
+        return `Persistent`;
+      case "pt-BR":
+        return `Persistent`;
+      case "ru":
+        return `Persistent`;
+      case "vi":
+        return `Persistent`;
+      case "zh-Hans":
+        return `Persistent`;
+      case "zh-Hant":
+        return `Persistent`;
+      case "en-XA":
+        return `[Þéŕšîšţéñţ ~~~~]`;
+      case "ar-XB":
+        return `‮Persistent‬`;
+    }
+    return `Persistent`;
+  }
   function settingsReasoningSaveFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -320675,6 +320710,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsReasoningMinimal,
     settingsReasoningModelsOwn,
     settingsReasoningNone,
+    settingsReasoningPersistent,
     settingsReasoningSaveFailed,
     settingsReasoningSavedUnavailable,
     settingsReasoningUnavailable,
@@ -328688,6 +328724,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsReasoningMinimal": [],
     "settingsReasoningModelsOwn": [],
     "settingsReasoningNone": [],
+    "settingsReasoningPersistent": [],
     "settingsReasoningSaveFailed": [],
     "settingsReasoningSavedUnavailable": ["reasoning"],
     "settingsReasoningUnavailable": [],
@@ -331420,8 +331457,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   });
   const reasoningSchema = object({
     level: _enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),
-    lower: _enum(["quick", "capped"]).optional()
+    lower: _enum(["quick", "capped"]).optional(),
+    /**
+     * The session runs OpenAI's Persistent level: opened at Max, its crew
+     * requests sent as Persistent (docs/model-lists.md, "Persistent"). Only
+     * with `level` max, so a reader that knows no Persistent names Max.
+     */
+    persistent: literal(true).optional()
   });
+  object({
+    sent: _enum(["persistent", "max"]),
+    /** The time budget's end (epoch ms). */
+    until: number().int().nonnegative().optional(),
+    /** Why the request went at Max. */
+    reason: string().max(500).optional()
+  });
+  object({ until: number().int().nonnegative() }).nullable();
   const planEventSchema = object({
     integration: string().trim().min(1).max(100),
     event: string().trim().min(1).max(100),
@@ -347051,9 +347102,16 @@ ${startersHtml()}`;
   const slotSchema = _enum(["premium", "high", "medium", "low"]);
   const slotMembershipSchema = union([slotSchema, array(slotSchema)]).transform((value) => Array.isArray(value) ? value : [value]);
   const reasoningChoiceSchema = _enum(["low", "medium", "high", "xhigh", "max"]);
+  _enum([...reasoningChoiceSchema.options, "persistent"]);
   const reasoningCapabilitiesSchema = object({
     levels: array(reasoningChoiceSchema),
-    fixed: _enum(["off", "default"]).optional()
+    fixed: _enum(["off", "default"]).optional(),
+    /**
+     * The account's own model list names OpenAI's Persistent level for this
+     * model (`supported_reasoning_levels`), read within the last day on some
+     * account; absent offers none.
+     */
+    persistent: literal(true).optional()
   });
   const reasoningOverridesSchema = record(
     string(),
@@ -347069,6 +347127,12 @@ ${startersHtml()}`;
     reasoning: reasoningOverridesSchema.optional(),
     /** Per offering, shared by every account; absent means Standard. */
     speed: record(string(), crewSpeedSchema).optional(),
+    /**
+     * offering → the levels whose reasoning choice is Persistent. Each such
+     * level's `reasoning` choice is Max, so a version that knows no Persistent
+     * reads Max and drops this mark when it next saves.
+     */
+    persistent: record(string(), array(slotSchema)).optional(),
     /**
      * offering → when it arrived as announced news (epoch ms), for the board's
      * "new" mark. Saved, so a later catalog read or a restart keeps the mark
@@ -347110,6 +347174,8 @@ ${startersHtml()}`;
       slotSchema,
       object({
         chosen: reasoningChoiceSchema.optional(),
+        /** The choice is Persistent; `chosen` is then Max, which a view that knows no Persistent shows. */
+        persistent: literal(true).optional(),
         effective: reasoningSchema.optional()
       })
     ).optional(),
@@ -349707,6 +349773,12 @@ ${startersHtml()}`;
      */
     servedSpeed: crewSpeedSchema.optional(),
     servedSpeedAt: number().int().nonnegative().optional(),
+    /**
+     * Until when the account's own list, as that computer read it, names
+     * OpenAI's Persistent reasoning level for the model (docs/model-lists.md,
+     * "Persistent"). An older computer sends none, so none is offered there.
+     */
+    persistentUntil: number().int().nonnegative().optional(),
     reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
     provider: string().min(1).max(256),
     id: string().min(1).max(256),
@@ -352945,6 +353017,8 @@ ${startersHtml()}`;
     by: _enum(["captain", "firstmate"]),
     running: reasoningSchema.shape.level.optional(),
     before: reasoningChoiceSchema.optional(),
+    /** `before` was Persistent (Max with its mark), with its time budget's start when one began. */
+    beforePersistent: object({ since: number().int().nonnegative().optional() }).optional(),
     /** Asked while a reopen opened the conversation, after that open read the record. */
     opening: literal(true).optional()
   });
@@ -353085,6 +353159,18 @@ ${startersHtml()}`;
      * capped to what the serving model offers; absent inherits them.
      */
     override_reasoning: reasoningChoiceSchema.optional(),
+    /**
+     * The captain named OpenAI's Persistent level for this task: only beside
+     * `override_reasoning` max, so a version that knows no Persistent runs Max
+     * (docs/task-record.md, "Requested reasoning").
+     */
+    override_persistent: literal(true).optional(),
+    /**
+     * When the task's first Persistent request went (epoch ms): its time budget
+     * runs from here (docs/model-lists.md, "Persistent"). Naming Persistent
+     * again clears it, so a new budget starts.
+     */
+    persistent_since: number().int().nonnegative().optional(),
     /** The task the captain rejected; the Firstmate's escalation ask (S4). */
     escalate_from: string().optional(),
     /** The host's stamp for that ask (S4). */
@@ -353416,6 +353502,7 @@ ${startersHtml()}`;
     override_model_id: true,
     override_speed: true,
     override_reasoning: true,
+    override_persistent: true,
     escalate_from: true,
     rigor_ask: true,
     delivery_ask: true,

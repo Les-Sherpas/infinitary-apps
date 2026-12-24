@@ -185,6 +185,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | pace (the crew's work, to a budget) | 控制工作節奏 | 依你設定的金額控制工作節奏. |
 | panel | 面板 | Counter 個. |
 | part (of a task) | 部分 | 各個部分 for its parts. |
+| Persistent (OpenAI's reasoning level, after Max) | Persistent | OpenAI's own name for the level, kept in English as Ultrafast and Fast are. |
 | personal context (Knowledge) | 個人背景 | What the person tells the first mate about themselves. |
 | phone | 手機 | Standard. |
 | pin (a task) | 釘選 | Taiwan's word, as for a pinned model. |

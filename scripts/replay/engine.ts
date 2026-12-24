@@ -292,7 +292,13 @@ export type SessionReport = {
      */
     programs: { title: string; parent: boolean; bound: number; started: boolean }[];
     /** The host-stamped task shape, for replaying deliverable declarations. */
-    task_shapes: { title: string; deliverable: string | null; kind: string | null }[];
+    task_shapes: {
+      title: string;
+      deliverable: string | null;
+      kind: string | null;
+      /** The effort named for the task, Persistent included, or null when none is. */
+      reasoning: string | null;
+    }[];
   };
 };
 
@@ -1623,6 +1629,9 @@ class Replay {
           title: record.title,
           deliverable: record.shape?.deliverable ?? null,
           kind: record.shape?.kind ?? null,
+          reasoning: record.shape?.override_persistent
+            ? "persistent"
+            : (record.shape?.override_reasoning ?? null),
         })),
         programs: records.flatMap((record) =>
           record.shape?.program

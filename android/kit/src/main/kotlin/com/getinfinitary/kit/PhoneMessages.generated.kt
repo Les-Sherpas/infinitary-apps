@@ -7662,6 +7662,7 @@ object PhoneMessages {
     fun `settingsReasoningMinimal`(): String = PhoneWords.format("settingsReasoningMinimal", listOf())
     fun `settingsReasoningModelsOwn`(): String = PhoneWords.format("settingsReasoningModelsOwn", listOf())
     fun `settingsReasoningNone`(): String = PhoneWords.format("settingsReasoningNone", listOf())
+    fun `settingsReasoningPersistent`(): String = PhoneWords.format("settingsReasoningPersistent", listOf())
     fun `settingsReasoningSaveFailed`(): String = PhoneWords.format("settingsReasoningSaveFailed", listOf())
     fun `settingsReasoningSavedUnavailable`(`reasoning`: String): String = PhoneWords.format("settingsReasoningSavedUnavailable", listOf(`reasoning`))
     fun `settingsReasoningUnavailable`(): String = PhoneWords.format("settingsReasoningUnavailable", listOf())

@@ -52,6 +52,7 @@ import {
   composePrompt,
   computersNoteFor,
   directionsFor,
+  timeBudgetNoteFor,
   timeZoneNoteFor,
 } from "./promptContext";
 import { closingWords } from "./readerData";
@@ -271,6 +272,8 @@ export class CrewTurns {
     if (options.rows?.some((row) => held.has(row.id)))
       ({ text: laneText, images: laneImages } = laneOf(options.rows));
     const foldsHeard = this.core.facts.foldsHeard(task.id);
+    // Every Persistent turn says the time now, so it is never a held fact.
+    const timeBudget = timeBudgetNoteFor(this.core, task.id, task);
     const compose = (
       directions?: string,
       computers?: string,
@@ -288,6 +291,7 @@ export class CrewTurns {
         directions,
         computers,
         timeZone,
+        timeBudget,
         assignment,
         holdsPending: (snapshot) =>
           !servesDirections(task.heldPending, task.session?.sessionId, snapshot, foldsHeard),

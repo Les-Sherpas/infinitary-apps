@@ -269,14 +269,22 @@ export class TaskPlacement {
       feed?: boolean;
       reasoning?: { model: string; reasoning: Reasoning };
     },
-    effort?: { override_reasoning: ReasoningChoice | undefined },
+    effort?: {
+      override_reasoning: ReasoningChoice | undefined;
+      override_persistent?: true | undefined;
+      persistent_since?: number | undefined;
+    },
   ): void {
     const at = this.writer.now();
     this.writer.write(() => {
       const record = this.writer.mustGet(id);
       if (!record.shape?.effort_switch && !next && !effort && !line) return;
       let shape = withShapeKey(record.shape, "effort_switch", next ?? undefined);
-      if (effort) shape = withShapeKey(shape, "override_reasoning", effort.override_reasoning);
+      if (effort) {
+        shape = withShapeKey(shape, "override_reasoning", effort.override_reasoning);
+        shape = withShapeKey(shape, "override_persistent", effort.override_persistent);
+        shape = withShapeKey(shape, "persistent_since", effort.persistent_since);
+      }
       this.writer.patch(id, { shape, updatedAt: at });
       if (line)
         this.writer.addEvent({
@@ -294,6 +302,28 @@ export class TaskPlacement {
           feed: line.feed === true,
         });
     })();
+  }
+
+  /**
+   * The start of the task's Persistent time budget (`persistent_since`):
+   * `at` for its first request sent at Persistent, the saved start after,
+   * so the deadline never moves while Persistent stays named.
+   */
+  persistentSince(id: string, at: number): number {
+    let since = at;
+    this.writer.write(() => {
+      const record = this.writer.mustGet(id);
+      const saved = record.shape?.persistent_since;
+      if (saved !== undefined) {
+        since = saved;
+        return;
+      }
+      this.writer.patch(id, {
+        shape: withShapeKey(record.shape, "persistent_since", at),
+        updatedAt: at,
+      });
+    })();
+    return since;
   }
 
   /** Marks a move confirmed once the computer it leaves answered for it, when it is still the move `at` names. */

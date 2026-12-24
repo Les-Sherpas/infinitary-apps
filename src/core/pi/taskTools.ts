@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { CostLimit } from "@shared/costLimit";
 import { HOME } from "@shared/deviceNames";
 import { HOLD_KINDS, isOverridable, type OverridableHold, overrideRefusal } from "@shared/holds";
-import { type ReasoningChoice, reasoningChoiceSchema } from "@shared/modelSlots";
+import { type ReasoningPick, reasoningPickSchema } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
 import { type PlanEvent, planEventSchema } from "@shared/planEvent";
 import type { PlanChange } from "@shared/planParts";
@@ -152,7 +152,7 @@ export type TaskToolsDelegate = {
     refusal?: string;
     speed?: import("@shared/crewSpeed").CrewSpeed | null;
     /** The reasoning effort the user named (override_reasoning); null inherits Models. */
-    reasoning?: ReasoningChoice | null;
+    reasoning?: ReasoningPick | null;
     /** Where the captain said it runs: a device id or `this-mac`; null follows its parent's or project's again. */
     runsOn?: string | null;
     placementRequirements?: PlacementRequirements | null;
@@ -570,7 +570,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         }),
       ),
       reasoning: Type.Optional(
-        Type.Union([stringEnum(reasoningChoiceSchema.options), Type.Null()], {
+        Type.Union([stringEnum(reasoningPickSchema.options), Type.Null()], {
           description:
             "Captain-named effort for open or started work; null inherits Models. On started work: the task-settings guide.",
         }),

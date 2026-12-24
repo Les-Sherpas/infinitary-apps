@@ -2296,6 +2296,7 @@
   "settingsReasoningMinimal": "Mínimo",
   "settingsReasoningModelsOwn": "Padrão do modelo",
   "settingsReasoningNone": "Nenhum",
+  "settingsReasoningPersistent": "Persistent",
   "settingsReasoningSaveFailed": "Não foi possível salvar o raciocínio. Sua escolha anterior continua aparecendo. Tente de novo.",
   "settingsReasoningSavedUnavailable": "{reasoning} · salvo, indisponível",
   "settingsReasoningUnavailable": "Opções de raciocínio indisponíveis",

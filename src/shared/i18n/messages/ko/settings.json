@@ -2184,6 +2184,7 @@
   "settingsReasoningMinimal": "최소",
   "settingsReasoningModelsOwn": "모델 기본값",
   "settingsReasoningNone": "없음",
+  "settingsReasoningPersistent": "Persistent",
   "settingsReasoningSaveFailed": "추론을 저장할 수 없었어요. 이전 선택이 그대로 보여요. 다시 시도하세요.",
   "settingsReasoningSavedUnavailable": "{reasoning} · 저장됨, 사용 불가",
   "settingsReasoningUnavailable": "추론 선택지를 쓸 수 없음",

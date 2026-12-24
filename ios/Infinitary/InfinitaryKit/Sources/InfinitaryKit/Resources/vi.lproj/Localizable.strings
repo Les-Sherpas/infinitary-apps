@@ -7383,6 +7383,7 @@
 "settingsReasoningMinimal" = "Tối thiểu";
 "settingsReasoningModelsOwn" = "Mặc định của mô hình";
 "settingsReasoningNone" = "Không";
+"settingsReasoningPersistent" = "Persistent";
 "settingsReasoningSaveFailed" = "Không thể lưu mức suy luận. Lựa chọn trước đó của bạn vẫn được giữ. Hãy thử lại.";
 "settingsReasoningSavedUnavailable" = "%1$@ · đã lưu, không khả dụng";
 "settingsReasoningUnavailable" = "Các lựa chọn suy luận không khả dụng";

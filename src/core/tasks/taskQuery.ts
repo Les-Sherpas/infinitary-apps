@@ -253,7 +253,7 @@ export type TaskQueryRow = {
   /** Explicit task override; absent inherits the selected model’s default. */
   crew_speed?: import("@shared/crewSpeed").CrewSpeed;
   /** The captain's named effort for this task; absent inherits Settings → Models. */
-  reasoning?: import("@shared/modelSlots").ReasoningChoice;
+  reasoning?: import("@shared/modelSlots").ReasoningPick;
   /**
    * The row's latest report. Only a fetch BY KEY carries it (Task B): a
    * builder that names an investigation as its basis reads the answer back
@@ -889,7 +889,14 @@ function toRow(
     ...(record.closedReason ? { closed_reason: record.closedReason } : {}),
     ...(record.goal ? { goal: record.goal } : {}),
     ...(record.shape?.override_speed ? { crew_speed: record.shape.override_speed } : {}),
-    ...(record.shape?.override_reasoning ? { reasoning: record.shape.override_reasoning } : {}),
+    ...(record.shape?.override_reasoning
+      ? {
+          reasoning:
+            record.shape.override_persistent && record.shape.override_reasoning === "max"
+              ? ("persistent" as const)
+              : record.shape.override_reasoning,
+        }
+      : {}),
     ...(record.shape?.basis ? { basis: record.shape.basis } : {}),
     ...(builtOnBy.length > 0 ? { built_on_by: builtOnBy } : {}),
     ...(record.shape?.branch_from ? { branch_from: record.shape.branch_from } : {}),

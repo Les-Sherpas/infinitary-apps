@@ -185,6 +185,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | panel | panneau | |
 | part (of a task) | partie | Feminine: "toutes les parties". |
 | passcode (iOS) | code | As French iOS says "Face ID et code". |
+| Persistent (OpenAI's reasoning level, after Max) | Persistent | OpenAI's own name for the level, kept in English as Ultrafast and Fast are. |
 | phone | téléphone | |
 | plan | forfait | The word on a French bill. |
 | planner / executor (the two models an Antigravity Orchestrator model pairs) | planificateur / exécutant | Masculine. |

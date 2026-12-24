@@ -9030,6 +9030,7 @@
     <string name="settingsReasoningMinimal">Minimální</string>
     <string name="settingsReasoningModelsOwn">Podle modelu</string>
     <string name="settingsReasoningNone">Žádné</string>
+    <string name="settingsReasoningPersistent">Persistent</string>
     <string name="settingsReasoningSaveFailed">Uvažování se nepodařilo uložit. Stále se zobrazuje vaše předchozí volba. Zkuste to znovu.</string>
     <string name="settingsReasoningSavedUnavailable">%1$s · uloženo, nedostupné</string>
     <string name="settingsReasoningUnavailable">Volby uvažování nejsou dostupné</string>
