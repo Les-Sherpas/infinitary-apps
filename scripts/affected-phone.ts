@@ -1180,47 +1180,125 @@ function draws(edit: string, { before, after }: EditSides): boolean {
   return reached.has(from.length) && from.length + ahead === to.length;
 }
 
+/** Reads a file's sides at the last pass's edit and at the edit now. */
+export type ReadSides = (path: string) => { since: EditSides; now: EditSides };
+
+/**
+ * Whether an edit at the last pass and one now, each its lines as fileEdits lists them, are the same edit. Lines in
+ * another order are the same edit only when git drew it from another line: the lines of one version, in their order,
+ * then draw the other's edit in the file `read` gives. An edit that reorders its own lines is a newer one, since no pass
+ * ran them in that order.
+ */
+function sameEdit(pass: string, now: string, read?: () => ReturnType<ReadSides>): boolean {
+  if (pass === now) return true;
+  const sorted = (edit: string) => edit.split("\n").sort().join("\n");
+  if (!read || sorted(pass) !== sorted(now)) return false;
+  const sides = read();
+  return draws(pass, sides.now) || draws(now, sides.since);
+}
+
 /**
  * INF-4071 (the captain's "Only the change's own edits"): the files whose edit differs between the change as it stood
  * at its last passing version and the change now, each read from its own merge point. A file whose edit is the same
- * counts nothing, even when bringing the branch up to date moved main's lines around it, and a file the change no
- * longer edits counts, since its version now is not the one that passed. The same lines in another order are the same
- * edit only when git drew it from another line: the lines of one version, in their order, then draw the other's edit
- * in the file `read` gives. An edit that reorders its own lines counts, since no pass ran them in that order.
+ * (sameEdit) counts nothing, even when bringing the branch up to date moved main's lines around it, and a file the
+ * change no longer edits counts, since its version now is not the one that passed.
  */
-export function ownEdits(
-  since: string, now: string, read?: (path: string) => { since: EditSides; now: EditSides },
-): string[] {
+export function ownEdits(since: string, now: string, read?: ReadSides): string[] {
   const before = fileEdits(since);
   const after = fileEdits(now);
-  const sorted = (edit: string) => edit.split("\n").sort().join("\n");
   const same = (path: string) => {
     const pass = before.get(path);
     const current = after.get(path);
-    if (pass === current) return true;
-    if (!read || pass === undefined || current === undefined || sorted(pass) !== sorted(current)) return false;
-    const sides = read(path);
-    return draws(pass, sides.now) || draws(current, sides.since);
+    return pass !== undefined && current !== undefined && sameEdit(pass, current, read && (() => read(path)));
   };
   return [...new Set([...before.keys(), ...after.keys()])].sort().filter((path) => !same(path));
 }
 
+/** A zero-context diff section's hunks, each its `@@` line and then its own lines. */
+function sectionHunks(section: string): string[][] {
+  const hunks: string[][] = [];
+  for (const line of section.split("\n")) {
+    if (line.startsWith("@@")) hunks.push([line]);
+    else hunks.at(-1)?.push(line);
+  }
+  return hunks;
+}
+
+const editedLines = (hunk: readonly string[]) => hunk.slice(1).filter((line) => /^[+-]/.test(line));
+
+/** A file with only some of its zero-context hunks applied. */
+function withHunks(before: string, hunks: readonly string[][]): EditSides {
+  const lines = before.split("\n");
+  for (const hunk of hunks.toReversed()) {
+    const [, start, count] = /^@@ -(\d+)(?:,(\d+))? /.exec(hunk[0]!)!;
+    const removed = count === undefined ? 1 : Number(count);
+    // With no removed line, git names the line the added ones follow.
+    lines.splice(Number(start) - (removed ? 1 : 0), removed,
+      ...editedLines(hunk).filter((line) => line.startsWith("+")).map((line) => line.slice(1)));
+  }
+  return { before, after: lines.join("\n") };
+}
+
+/**
+ * The hunks of a file's edit now that its edit at the last pass held too. The two edits' hunks are read in order and
+ * cut wherever both have reached the same lines, `newer` ones aside, so that each run between two cuts is compared
+ * alone, and a block that changed leaves the ones around it proven. Blocks that traded places share a run with any block
+ * they moved past, and none of them is proven, since the lines alone cannot say which one moved.
+ */
+function provenHunks(
+  pass: readonly string[][], now: readonly string[][], newer: ReadonlySet<string>, read?: () => ReturnType<ReadSides>,
+): Set<string[]> {
+  const proven = new Set<string[]>();
+  const matched = (hunk: string[]) => editedLines(hunk).filter((line) => !newer.has(line.slice(1)));
+  // Without a line to match, a hunk stands at no cut.
+  const left = { pass: pass.filter((hunk) => matched(hunk).length), now: now.filter((hunk) => matched(hunk).length) };
+  let run = { pass: [] as string[][], now: [] as string[][] };
+  // How many more of each line, then of all lines, the run's hunks at the pass hold.
+  const more = new Map<string, number>();
+  let ahead = 0;
+  while (left.pass.length || left.now.length) {
+    const side = left.pass.length && (ahead <= 0 || !left.now.length) ? "pass" : "now";
+    const step = side === "pass" ? 1 : -1;
+    const hunk = left[side].shift()!;
+    run[side].push(hunk);
+    for (const line of matched(hunk)) {
+      const count = (more.get(line) ?? 0) + step;
+      if (count) more.set(line, count);
+      else more.delete(line);
+      ahead += step;
+    }
+    if (more.size) continue;
+    const { pass: passRun, now: nowRun } = run;
+    const alone = read && (() => {
+      const sides = read();
+      return { since: withHunks(sides.since.before, passRun), now: withHunks(sides.now.before, nowRun) };
+    });
+    const edit = (hunks: string[][]) => hunks.flatMap(editedLines).join("\n");
+    if (sameEdit(edit(passRun), edit(nowRun), alone)) for (const each of nowRun) proven.add(each);
+    run = { pass: [], now: [] };
+  }
+  return proven;
+}
+
 /**
  * The zero-context diff a words, generated-file or test reader reads after a pass: `changeDiff`, those files' diff over
- * the whole change, keeping only the hunks that carry a line whose count differs between the change's own edit at its
- * last pass (`passEdit`) and now (`nowEdit`), each read from its own merge point as ownEdits reads them. An edit the
- * pass already proved then counts for nothing, and a hunk mixing it with a newer line is kept whole. Kept hunks are a
- * subset of the whole change's, so a request after a pass never reaches a part the whole change would not. A kept
- * hunk's old side is renumbered against the file with only the kept hunks undone, since `before` rebuilds the old file
- * from them and reads removed lines there. A file with no line of its own to match, such as a binary or mode-only edit,
- * is kept whole.
+ * the whole change, leaving out each hunk the change's own edit at its last pass (`passEdit`) held as the edit now
+ * (`nowEdit`) does, each read from its own merge point as ownEdits reads them, with `read` giving the file at both
+ * (provenHunks). An edit the pass already proved then counts for nothing, while one that lost a line or only puts its
+ * lines in another order is kept, as is every hunk with a line whose count differs, whole. Kept hunks are a subset of
+ * the whole change's, so a request after a pass never reaches a part the whole change would not. A kept hunk's old side
+ * is renumbered against the file with only the kept hunks undone, since `before` rebuilds the old file from them and
+ * reads removed lines there. A file whose lines all have the count they had, such as one with a binary, mode-only or
+ * reordering edit and nothing newer, is kept whole.
  */
-export function sinceDiff(changeDiff: string, passEdit: string, nowEdit: string): string {
-  const pass = fileEdits(passEdit);
-  const now = fileEdits(nowEdit);
-  const count = (edit: string | undefined) => {
+export function sinceDiff(changeDiff: string, passEdit: string, nowEdit: string, read?: ReadSides): string {
+  const fileHunks = (edit: string) => new Map(edit.split(/^(?=diff --git )/m)
+    .flatMap((section) => [...fileEdits(section).keys()].map((path) => [path, sectionHunks(section)] as const)));
+  const pass = fileHunks(passEdit);
+  const now = fileHunks(nowEdit);
+  const count = (hunks: string[][] = []) => {
     const counts = new Map<string, number>();
-    for (const line of edit?.split("\n") ?? []) if (/^[+-]/.test(line)) counts.set(line, (counts.get(line) ?? 0) + 1);
+    for (const line of hunks.flatMap(editedLines)) counts.set(line, (counts.get(line) ?? 0) + 1);
     return counts;
   };
   return changeDiff.split(/^(?=diff --git )/m).map((section) => {
@@ -1238,21 +1316,19 @@ export function sinceDiff(changeDiff: string, passEdit: string, nowEdit: string)
     const own = new Set([...new Set([...before.keys(), ...after.keys()])]
       .filter((line) => before.get(line) !== after.get(line)).map((line) => line.slice(1)));
     if (!own.size) return section;
-    const hunks: string[][] = [];
-    for (const line of lines.slice(start)) {
-      if (line.startsWith("@@")) hunks.push([line]);
-      else hunks.at(-1)!.push(line);
-    }
+    const hunks = sectionHunks(section);
+    const proven = provenHunks(pass.get(path) ?? [], hunks, own, read && (() => read(path)));
     let offset = 0;
     let dropped = false;
     const kept: string[] = [];
-    for (const [head, ...body] of hunks) {
+    for (const hunk of hunks) {
+      const [head, ...body] = hunk;
       const parts = /^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(.*)$/.exec(head!);
       if (!parts) return section;
       const oldCount = parts[1] === undefined ? 1 : Number(parts[1]);
       const newStart = Number(parts[2]);
       const newCount = parts[3] === undefined ? 1 : Number(parts[3]);
-      if (!body.some((line) => /^[+-]/.test(line) && own.has(line.slice(1)))) { dropped = true; continue; }
+      if (proven.has(hunk) && !editedLines(hunk).some((line) => own.has(line.slice(1)))) { dropped = true; continue; }
       // git names the line before a removal on the new side, and the line before an insertion on the old side.
       const oldStart = (newCount === 0 ? newStart + 1 : oldCount === 0 ? newStart - 1 : newStart) + offset;
       kept.push(dropped ? `@@ -${oldStart},${oldCount} +${newStart},${newCount} @@${parts[4]}` : head!, ...body);
@@ -1324,7 +1400,7 @@ function main(): void {
     } catch { /* An unreadable comparison must not silently omit the gate. */ }
     // INF-4071: after a pass, only the files the change's own edits since that version reach count; the others keep
     // the earlier pass as their proof. A last pass that cannot be read leaves the whole change counted.
-    let since: { commit: string; files: string[]; batch?: string; passEdit: string; nowEdit: string } | undefined;
+    let since: { commit: string; files: string[]; batch?: string; passEdit: string; nowEdit: string; read: ReadSides } | undefined;
     if (sinceCommit && paths) {
       try {
         const edit = (from: string, to: string) => git(["diff", "-U0", "--full-index", "--no-renames", `${from}...${to}`, "--"]);
@@ -1340,8 +1416,9 @@ function main(): void {
         };
         const atPass = sides(last.base, sinceCommit);
         const atHead = sides(base.base, values.head);
-        const files = ownEdits(passEdit, nowEdit, (path) => ({ since: atPass(path), now: atHead(path) }));
-        since = { commit: sinceCommit, files, passEdit, nowEdit, ...(last.batch ? { batch: last.batch } : {}) };
+        const read: ReadSides = (path) => ({ since: atPass(path), now: atHead(path) });
+        const files = ownEdits(passEdit, nowEdit, read);
+        since = { commit: sinceCommit, files, passEdit, nowEdit, read, ...(last.batch ? { batch: last.batch } : {}) };
         paths = files;
       } catch {
         console.error(`Phone version ${sinceCommit} could not be read; comparing the whole change with ${base.base}.`);
@@ -1355,7 +1432,7 @@ function main(): void {
     // the pass already proved reaches no part again.
     const changeDiff = (files: string[]) => {
       const diff = git(["diff", "-U0", "--no-renames", range, "--", ...files]);
-      return since ? sinceDiff(diff, since.passEdit, since.nowEdit) : diff;
+      return since ? sinceDiff(diff, since.passEdit, since.nowEdit, since.read) : diff;
     };
     let generatedDiff: string | undefined;
     if (paths?.includes(GENERATED_CONTRACT)) {
