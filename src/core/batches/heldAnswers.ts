@@ -234,8 +234,8 @@ export async function declarePassedAnswer(
     const next = by ? repaired(passed, by) : passed;
     return declareFix ? declared(next, declareFix, at) : next;
   };
-  // A withdrawal beside it goes in the same turn: the pass this declaration asks for starts
-  // before a second turn could, and a slow one would leave a withdrawal asked after it to wait.
+  // The withdrawal goes in the same turn, so no pass starts between the two and a slow pass
+  // cannot leave it waiting until it is dropped.
   await owner.serial(repoId, async () => {
     const next = passedOn(owner.record(repoId));
     if (refused) return;

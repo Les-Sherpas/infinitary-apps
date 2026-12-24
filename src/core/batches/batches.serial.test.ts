@@ -279,7 +279,7 @@ describe("a turn's own request", () => {
     expect(at.signals.map((signal) => signal?.aborted)).toEqual([true, undefined]);
   });
 
-  it("records passed and withdraws the repair's fix in one turn, before the pass that declaration asks for reads the host", async () => {
+  it("records passed and withdraws the repair's fix in one answer, before the pass that declaration asks for reads the host", async () => {
     const at = await heldWithSlowHost();
     await at.declare();
     await at.letGo();
