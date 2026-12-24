@@ -1,7 +1,7 @@
 # Trim first mate tool text a guide or a neighbour already says
 
-The first mate core read 747 tokens over its budget (22,567 against 21,820) after the spawn citations (about 180 tokens), the review-window reads (about 60), the card reads, views and files (about 90), the composition guide with the words around it (about 290) and the put-off by reply with the shorter task and crew reads (about 190) joined it.
-This trim takes 875 tokens out, so the core reads 21,692 and keeps 128 tokens of room for the next growth.
+The first mate core read 756 tokens over its budget (22,576 against 21,820) after the spawn citations (about 180 tokens), the review-window reads (about 60), the card reads, views and files (about 90), the composition guide with the words around it (about 290) and the put-off by reply with the shorter task and crew reads (about 190) joined it.
+This trim takes 875 tokens out, so the core reads 21,701 and keeps 119 tokens of room for the next growth.
 Both budgets are unchanged; the crewmate's own trim is `trim-crewmate-field-repeats.md`.
 The words cost the fixed context two entries on the core's GUIDES line, five words in `settle_task` and six in `open_work`; what moves joins the delivery, required-actions, schedules and directions guides, which are read only when their moment comes.
 
@@ -23,7 +23,7 @@ What moves into a guide:
 
 Each rule taken out of a tool text is still said in one home, which `tests/firstmate-fixed-context.test.ts`'s ledger names: the core's GUIDES line, CARD REPLIES, the delivery, required-actions, schedules and directions guides, the flagged correction-review and next-move wakes, `spawn_crewmate`'s `direction`, `start_after`, `blocked_by`, `ask_id` and shape, `create_task`'s `start_policy` and `blocked_by`, `emit_card`'s `actions` and `puts_off`, `spawn_crewmate`'s `parent`, and the descriptions of `crew_status`, `open_work`, `flag_missed_escalation` and `personalize`.
 No rule's home is a refusal, and no protected sentence moves.
-It stops at 128 tokens of room rather than the 90% target (19,638 tokens): the captain left how far to trim to the trimmer's judgment, and the remaining text is either a protected sentence, pinned by a test, shared with the crewmate, or a rule a turn needs where it is.
+It stops at 119 tokens of room rather than the 90% target (19,638 tokens): the captain left how far to trim to the trimmer's judgment, and the remaining text is either a protected sentence, pinned by a test, shared with the crewmate, or a rule a turn needs where it is.
 
 Served sentences removed or altered (`node scripts/served-sentences.ts`): first mate 73.
 
