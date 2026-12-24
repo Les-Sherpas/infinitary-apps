@@ -7,7 +7,7 @@ const REVISED_PREFIX = "revised: ";
 
 /**
  * The line a revision wrote before it said what it changed
- * (`revisionLineWords` in the core): what a thread saved then reads.
+ * (`revisionLine` in the core): what a thread saved then reads.
  */
 export function revisedLineWords(title: string): string {
   return `${REVISED_PREFIX}${title}`;

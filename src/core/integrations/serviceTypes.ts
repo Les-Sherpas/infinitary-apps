@@ -1,6 +1,7 @@
 import type { ReviewVerdict } from "@shared/actionGate";
 import type { ApprovalMode } from "@shared/approvalMode";
 import type { AuditBody } from "@shared/auditEvents";
+import type { Said } from "@shared/i18n/said";
 import type { IntegrationPlacesView, IntegrationsView } from "@shared/integrations";
 import type { McpPolicy } from "@shared/mcpPolicy";
 import type { OpenTaskAllowances } from "../yeses/integrationYeses";
@@ -101,7 +102,7 @@ export type IntegrationsServiceOptions = {
    */
   jobs?: {
     models: () => InsideJobModels;
-    note: (taskId: string, text: string) => void;
+    note: (taskId: string, line: string | Said) => void;
   };
   /**
    * The crew's mode on the computer a task runs on, and the action gate's

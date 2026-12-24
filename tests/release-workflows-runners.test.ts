@@ -620,7 +620,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "release.yml:upload",
     // INF-14511's goal: the shared card page's archive, built beside the release's other Linux jobs.
     "release.yml:share-page",
-    // Its browsers' system libraries install with sudo, which only GitHub's hosted machines give.
+    // Its browsers run in a container, and some of the project's own Linux machines are containers themselves.
     "share-page.yml:browsers",
     "ios-release.yml:resolve",
     // The Apple readiness job must not bring its credentials onto the fleet.
@@ -655,6 +655,8 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "claude-managed-tier.yml:tier",
     // The AppImage restart check needs FUSE, which a container has none of.
     "appimage-relaunch.yml:restart",
+    // The Linux Secrets probe requires a disposable VM with KVM and swtpm.
+    "linux-secrets.yml:reboot",
     // Its callers (INF-2441): main.yml, the swept batch and a Linux-only request.
     "linux-startup.yml:runtime-facts",
     // INF-2465: main's wait for the alpha cut, which main.yml alone calls;
@@ -1368,4 +1370,39 @@ describe("windows.yml's runners", () => {
         );
     },
   );
+
+  // The captain's "i want the full priority order to be respected, not just one urgent lane": a request names its
+  // task's priority, and each priority but normal has a queue of its own.
+  it.each(["check", "update"])("sends %s to its request's own priority queue", (id) => {
+    const MAC_QUEUES = JSON.stringify({
+      windows_11_urgent: "shell-pc-win11-urgent",
+      windows_11_high: "shell-pc-win11-high",
+      windows_11_low: "shell-pc-win11-low",
+    });
+    const at = (inputs: Record<string, unknown>, vars: Record<string, string> = { MAC_QUEUES }) =>
+      runner(id, vars, false, inputs);
+    expect(at({ priority: "urgent" })).toBe("shell-pc-win11-urgent");
+    expect(at({ priority: "high" })).toBe("shell-pc-win11-high");
+    expect(at({ priority: "normal" })).toBe("shell-pc-win11");
+    expect(at({ priority: "low" })).toBe("shell-pc-win11-low");
+    expect(at({})).toBe("shell-pc-win11");
+    // A priority no queue is named for waits in the ordinary queue, with the variable set or not.
+    for (const vars of [{}, { MAC_QUEUES: "{}" }] as Record<string, string>[])
+      expect(at({ priority: "urgent" }, vars)).toBe("shell-pc-win11");
+    // A release's and a merge batch's calls keep their own queues.
+    expect(at({ queue: "release" })).toBe("shell-pc-win11-release");
+    expect(at({ queue: "batch" })).toBe("shell-pc-win11-batch");
+  });
+
+  it("offers a Windows request the four priorities, normal unless it names one, and a call none", () => {
+    const { on } = loadYamlFile(".github/workflows/windows.yml") as {
+      on: Record<"workflow_dispatch" | "workflow_call", { inputs: Record<string, unknown> }>;
+    };
+    expect(on.workflow_dispatch.inputs.priority).toMatchObject({
+      type: "choice",
+      options: ["urgent", "high", "normal", "low"],
+      default: "normal",
+    });
+    expect(on.workflow_call.inputs).not.toHaveProperty("priority");
+  });
 });

@@ -5,6 +5,7 @@
   "shellAmbientStyleNamed": "스타일: {name}",
   "shellCallAgain": "다시 전화하기",
   "shellCallBusy": "다른 창에서 이미 통화 중이에요.",
+  "shellCallDismiss": "닫기",
   "shellCallDropped": "통화가 끊겼어요.",
   "shellCallNotStarted": "통화를 시작할 수 없었어요.",
   "shellCallOpenSettings": "설정 열기",

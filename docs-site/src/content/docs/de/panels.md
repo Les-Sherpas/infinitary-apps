@@ -16,6 +16,8 @@ source:
     "ff78e25c6348225f"
   "#files-a-panel-shows":
     "6168c3b263e83377"
+  "#what-a-panel-can-read":
+    "ea4faf6d21434ec4"
   "#panels-from-your-projects":
     "ea85538008423599"
   "#turn-your-panels-off":
@@ -143,6 +145,13 @@ Blättere und zoome in einem PDF mit den Pfeiltasten und + oder -, spiel ein Vid
 Das Panel behält von jeder Datei eine eigene Kopie, bis zu 2 GB, und gibt die ältesten zuerst ab.
 Seine Kopien verschwinden, wenn du das Panel entfernst.
 Auf deinem iPhone oder iPad öffnet sich die Datei stattdessen in der Vorschau deines Telefons, wie [die Dateien einer Karte](/de/iphone-and-ipad/#open-a-cards-files).
+
+## Was ein Panel lesen kann {#what-a-panel-can-read}
+
+Ein Panel liest nur, was seine Karte beim Hinzufügen genannt hat, zum Beispiel deine Aufgaben oder die Tokens, die jede Aufgabe verbraucht hat.
+Ein Panel kann auch deine Karten und was du darauf gewählt hast lesen, deine Antworten auf Karten, den Verlauf unter deinen Karten und deine Nachrichten an deinen ersten Offizier.
+Seine Karte nennt jedes davon, bevor du **Hinzufügen** wählst, und eine neuere Version, die eines davon will, fragt erneut.
+Ein Panel liest nie den ganzen Text einer Karte oder deine Einstellungen.
 
 ## Panels aus deinen Projekten {#panels-from-your-projects}
 

@@ -1,5 +1,5 @@
 import { type PastCard, scriptChooser } from "./cards";
-import { SETTLED_BY_REPLY_ACTION_ID } from "./endedCard.ts";
+import { PUT_OFF_BY_REPLY_ACTION_ID, SETTLED_BY_REPLY_ACTION_ID } from "./endedCard.ts";
 import {
   cardTextSaid,
   englishOf,
@@ -38,6 +38,8 @@ export function pastEndingSaid(
       // Its author marked the captain's reply as settling it (#454): the
       // captain's words decided it, never a choice of the author's.
       if (ending.actionId === SETTLED_BY_REPLY_ACTION_ID) return said("pastEndingSettledByReply");
+      // Its author put it off on the captain's thread words: their words chose the moment.
+      if (ending.actionId === PUT_OFF_BY_REPLY_ACTION_ID) return said("pastEndingPutOffByReply");
       if (ending.by === "firstmate") return said("pastEndingFirstmateChose", { label });
       if (ending.by === "crewmate") return said("pastEndingCrewmateChose", { label });
       // The app's choice under a Decision cards setting (docs/fleet.md), never the captain's.

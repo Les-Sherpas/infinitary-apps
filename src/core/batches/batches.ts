@@ -69,6 +69,7 @@ import {
   type HeldAnswersOwner,
   markRepairAnswer,
   NO_DECLARED_FIX_REFUSAL,
+  readingApprovals,
   reconcileCurrentApprovals,
   recordHeldRefusals,
   withdrawFixAnswer,
@@ -90,6 +91,7 @@ import {
   heldVersions,
   hold,
   type LinePlace,
+  namesChange,
   nextBatchAt,
   pausedAt,
   placeOf,
@@ -175,6 +177,12 @@ export type BatchesOptions = {
     head: string,
     repo: RepoView,
   ) => boolean | "former-address" | "checking";
+  /**
+   * One reading of every change's approval, as a pass over the line and the open batch takes it:
+   * what each `approved` answer reads of the records, settings and projects is read once for the
+   * whole reading (`TaskService.readProjection`). Absent, each answer reads its own.
+   */
+  readApprovals?: <T>(read: () => T) => T;
   /**
    * Whether the approval covering a task's version holds the captain's newer words its crewmate
    * has not yet answered (FI3-662): the batch keeps it, and its last look sends no merge while
@@ -346,7 +354,8 @@ export type BatchesOptions = {
   note: (fact: Said) => void;
   /** Open batch checks or waiting-line practice snapshot changed: the Batches panel reads again. */
   checksRead?: (repoId: string) => void;
-  taskNote: (taskId: string, text: string) => void;
+  /** A line on a task's record: a fact, worded where it is read, or words as written. */
+  taskNote: (taskId: string, line: string | Said) => void;
   combine?: (input: CombineInput) => Promise<Combined>;
   /** Whether a change in line clashes with the open batch's version; injectable for a test. */
   clashes?: typeof clashesWithBatch;
@@ -570,7 +579,7 @@ export class Batches {
    * repair's declaration of the held batch's fix is marked so, whichever came first.
    */
   async enqueue(repoId: string, change: BatchChange): Promise<void> {
-    await this.write(repoId, "write", (record) => {
+    await this.write(repoId, "write", change.taskId, (record) => {
       // Still a fix after its batch was closed and put back in line, until a batch merges or ends.
       const fix = declarationsOf(record, change).length > 0;
       const repo = this.options.repos.get(repoId);
@@ -609,7 +618,7 @@ export class Batches {
     only?: (place: LinePlace) => boolean,
   ): Promise<void> {
     let left: LinePlace | undefined;
-    const changed = await this.write(repoId, "write", (record) => {
+    const changed = await this.write(repoId, "write", taskId, (record) => {
       left = placeOf(record, taskId);
       if (only && (!left || !only(left))) {
         left = undefined;
@@ -627,7 +636,9 @@ export class Batches {
    * story revised under a kept approval is. The version already waiting
    * keeps its place and takes the story's title and words, and the pull
    * request that carries it is described again from the story as it reads
-   * now; any other version of the task leaves the line and the batch.
+   * now; any other version of the task leaves the line and the batch. A change
+   * the record names nowhere has nothing there to revise, so it takes no turn
+   * and answers while a pass runs, unless a write asked first may still add it.
    */
   async revise(
     repoId: string,
@@ -637,7 +648,9 @@ export class Batches {
     replacedPassedTrial?: { head: string; cause: "words" | "version"; version: string };
   }> {
     let member = false;
-    const changed = await this.write(repoId, "crew", (record) => {
+    const nothingToRevise =
+      !this.turns.writing(repoId, change.taskId) && !namesChange(this.record(repoId), change);
+    const revised = (record: BatchRecord): BatchRecord => {
       const restored = [...record.line, ...(record.open?.members ?? [])].find(
         (entry) =>
           entry.taskId === change.taskId &&
@@ -662,7 +675,8 @@ export class Batches {
       // A story can read differently under the same title and words.
       if (member) this.stories.described.delete(repoId);
       return JSON.stringify(next) === JSON.stringify(record) ? record : next;
-    });
+    };
+    const changed = !nothingToRevise && (await this.write(repoId, "crew", change.taskId, revised));
     // Check before kicking off `startTrial` whether this confirm will restart an already-passed
     // early run with the same files, sharing `trialStartTarget` so eligibility cannot drift.
     const { branch } = change;
@@ -719,8 +733,8 @@ export class Batches {
       repo: (repoId) => this.options.repos.get(repoId),
       record: (repoId) => this.record(repoId),
       save: (repoId, record) => this.save(repoId, record),
-      write: (repoId, change) => this.write(repoId, "crew", change),
-      serial: (repoId, run) => this.serial(repoId, "crew", run),
+      write: (repoId, taskId, change) => this.write(repoId, "crew", taskId, change),
+      serial: (repoId, taskId, run) => this.serial(repoId, "crew", run, taskId),
       pass: (repoId) => this.pass(repoId),
       forgeFor: (repo) => this.options.forgeFor(repo),
       now: () => this.options.now(),
@@ -735,7 +749,7 @@ export class Batches {
       recombine: (repo, record, join) => this.recombine(repo, record, join),
       clashesEnded: (repoId) => this.clashesEnded(repoId),
       note: (fact) => this.options.note(fact),
-      taskNote: (taskId, text) => this.options.taskNote(taskId, text),
+      taskNote: (taskId, line) => this.options.taskNote(taskId, line),
       sentBack: (change, sent, earlier) => this.options.sentBack(change, sent, earlier),
       settle: (taskIds) => this.options.settle(taskIds),
       ...(this.options.repairRefused ? { repairRefused: this.options.repairRefused } : {}),
@@ -970,28 +984,36 @@ export class Batches {
   /**
    * One change to a project's record, in turn with its passes (`BatchTurns`), and ahead of
    * those waiting. `crew` marks a write a crewmate's request asked for, which may leave the
-   * queue unrun and reject with why. Answers whether the record changed.
+   * queue unrun and reject with why. `taskId` is the task it may put in the record
+   * (`BatchTurns.take`). Answers whether the record changed.
    */
   private write(
     repoId: string,
     kind: "write" | "crew",
+    taskId: string | undefined,
     change: (record: BatchRecord) => BatchRecord,
   ): Promise<boolean> {
-    return this.serial(repoId, kind, async () => {
-      const record = this.record(repoId);
-      const next = change(record);
-      if (next === record) return false;
-      this.save(repoId, next);
-      return true;
-    });
+    return this.serial(
+      repoId,
+      kind,
+      async () => {
+        const record = this.record(repoId);
+        const next = change(record);
+        if (next === record) return false;
+        this.save(repoId, next);
+        return true;
+      },
+      taskId,
+    );
   }
 
   private serial<T>(
     repoId: string,
     kind: Exclude<TurnKind, "pass">,
     run: () => Promise<T>,
+    taskId?: string,
   ): Promise<T> {
-    return this.turns.take(repoId, kind, run);
+    return this.turns.take(repoId, kind, run, taskId);
   }
 
   private async step(repoId: string): Promise<void> {
@@ -1061,15 +1083,17 @@ export class Batches {
 
   /** A kept approval covers a version only at its approved repository. */
   private withCurrentApprovals(repo: RepoView, record: BatchRecord): BatchRecord {
-    return reconcileCurrentApprovals(
-      {
-        ...this.heldAnswers,
-        approved: this.options.approved,
-        ...(this.options.leftLine ? { leftLine: this.options.leftLine } : {}),
-        addressMoved: this.options.addressMoved,
-      },
-      repo,
-      record,
+    return readingApprovals(this.options, () =>
+      reconcileCurrentApprovals(
+        {
+          ...this.heldAnswers,
+          approved: this.options.approved,
+          ...(this.options.leftLine ? { leftLine: this.options.leftLine } : {}),
+          addressMoved: this.options.addressMoved,
+        },
+        repo,
+        record,
+      ),
     );
   }
 
@@ -1668,7 +1692,7 @@ export class Batches {
     const forge = repo ? this.options.forgeFor(repo) : undefined;
     if (!forge?.mergeWays) return undefined;
     const ways = await forge.mergeWays();
-    await this.write(repoId, "write", (record) =>
+    await this.write(repoId, "write", undefined, (record) =>
       JSON.stringify(record.ways) === JSON.stringify(ways) ? record : { ...record, ways },
     );
     return ways;

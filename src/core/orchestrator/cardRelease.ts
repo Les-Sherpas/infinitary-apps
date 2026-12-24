@@ -7,7 +7,7 @@ import type {
   CardThread,
 } from "@shared/cards";
 import { cardWord, mergeEffectOf, onStage } from "@shared/cards";
-import * as m from "@shared/i18n/messages.generated";
+import { said } from "@shared/i18n/said";
 import type { CardEvidence } from "./cardEvidence";
 import type { CardAuthorRef, CardServiceHost, CloseOut } from "./cardStackTypes";
 import type { CardStage } from "./cardStage";
@@ -292,7 +292,7 @@ export class CardRelease {
     // answered with no push, or a push with no checks to run, returns once
     // the crewmate's work ends, unnoted.
     if (checking && card.taskId && !this.reworkNoted(card.taskId, card))
-      this.host.tasks.note(card.taskId, m.taskNoteReworkHeld({ title: card.title }), {
+      this.host.tasks.note(card.taskId, said("taskNoteReworkHeld", { title: card.title }), {
         news: false,
         data: {
           cardId: card.id,

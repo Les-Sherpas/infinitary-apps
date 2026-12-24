@@ -7,7 +7,7 @@ source:
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
-    "afd182ab4ca0e4e3"
+    "4dde439a38c0c61b"
   "#approval-modes-and-automatic-review":
     "74c2ed780ebd2606"
   "#the-reviewers-rules":
@@ -132,6 +132,7 @@ Em um computador cuja própria política o define como `true`, nenhum outro disp
 - uma janela em outro computador, ou um celular ou tablet, controlando o imediato que vive ali.
 
 A pessoa responde na janela do Infinitary nesse computador, em uma notificação do sistema com **Permitir** e **Agora não**, ou, em um computador sem tela, com `work allow` e `work end` em um terminal.
+Para permitir que uma janela ou um telefone controle um imediato sem tela, execute `infinitary allow` em um terminal no computador do imediato.
 Um programa que a tripulação iniciou não pode responder.
 Uma permissão nomeia o dispositivo que pediu e dura 8 horas, a menos que a pessoa a encerre antes nos Ajustes ou com `work end`.
 Uma atualização pergunta toda vez, nomeando a versão que está ali e a versão para a qual mudaria.

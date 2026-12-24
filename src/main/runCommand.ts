@@ -14,6 +14,7 @@ import { APP_IDENTITIES } from "@shared/codeNames";
 import { COMPUTER } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { RESOURCE_READ_TIMEOUT_MS } from "@shared/resources";
+import { START_STEPS, type StartStep } from "@shared/startStep";
 import { z } from "zod";
 import { type RunEnvironment, RunEnvironmentSchema } from "./runEnvironment";
 import { commandWords } from "./workCommand";
@@ -174,6 +175,11 @@ export const RUN_MARKER = RUN_RECORD_FILE;
 
 export const RUN_LAST_STOP = "run-last-stop.json";
 export const RunMarkerSchema = z.object({
+  // Unknown progress from another version must never hide a live process.
+  progress: z
+    .object({ step: z.enum(START_STEPS), since: z.string().datetime() })
+    .optional()
+    .catch(undefined),
   pid: z.number().int().positive(),
   startedAt: z.string().datetime(),
   environment: RunEnvironmentSchema.optional(),
@@ -238,11 +244,13 @@ export function markRunning(
   agent = false,
   birth?: string | null,
   recovers?: (note: (can: boolean, pipes?: RunMarker["pipes"]) => void) => void,
+  track?: (record: (step: StartStep) => void) => void,
 ): (end?: RunEnd) => void {
   const path = join(dataDir, RUN_MARKER);
   let marker: RunMarker = {
     pid,
     startedAt: now.toISOString(),
+    ...(track ? { progress: { step: "launch" as const, since: now.toISOString() } } : {}),
     ...(agent ? { agent } : {}),
     ...(birth ? { birth } : {}),
   };
@@ -259,6 +267,15 @@ export function markRunning(
     );
   else if (environment) marker = { ...marker, environment };
   writeRunRecord(path, marker);
+  track?.((step) => {
+    if (ended || marker.progress?.step === step) return;
+    marker = { ...marker, progress: { step, since: new Date().toISOString() } };
+    try {
+      writeRunRecord(path, marker);
+    } catch (error) {
+      console.warn("[start] progress", error);
+    }
+  });
   recovers?.((can, pipes) => {
     if (ended || (marker.recovers === true) === can) return;
     const { recovers: _was, pipes: _held, ...rest } = marker;

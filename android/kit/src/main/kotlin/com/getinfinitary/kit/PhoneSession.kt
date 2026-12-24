@@ -164,7 +164,7 @@ class PhoneSession(
      */
     val notice: StateFlow<PhoneNotice?> = attention.notice
     /** How the call reaches the home, asking only what the home's welcome lists. */
-    internal val callLink = PhoneSessionCallLink(::ask) { homeTakesCallOutput }
+    internal val callLink = PhoneSessionCallLink(::ask, ::tell) { homeTakesCallOutput }
     /** The call with the first mate this phone holds, if any (docs/live-voice.md, "From a phone"). */
     val call = PhoneCall(scope, callLink, now)
     private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) },
@@ -436,6 +436,13 @@ class PhoneSession(
      * grant, and a press meanwhile fails as any change does out of reach.
      */
     var panelChangesOn = false
+        private set
+
+    /**
+     * The computer keeps the captain's first tap in a panel's page (`panel-pressed-once`) and serves it on the panel's
+     * entry, so a panel's page sends it (docs/live-prototype-security.md, "Sound"); an older computer keeps none.
+     */
+    var keepsPanelPresses = false
         private set
 
     /** Hears [panelChangesOn] change, so each panel's page is mounted again with its grant or without it. */
@@ -913,6 +920,7 @@ class PhoneSession(
         servesAppPanels = _servesPanels.value && PhonePanelRequest.appPanelsChange in changes
         val grants = _servesPanels.value && PhonePanelRequest.settingsChange in changes && _access.value == "full"
         if (grants != panelChangesOn) { panelChangesOn = grants; onPanelGrant?.invoke() }
+        keepsPanelPresses = _servesPanels.value && PhonePanelRequest.pressedChange in changes
         if (catchUp == "reload") resyncOnReach = true
         homeTakesSignInReturn = folded || PhoneGoogleWords.signInReturn in changes
         update.welcomed(frame["protocolVersion"].text, changes)
@@ -1029,7 +1037,7 @@ class PhoneSession(
                 // Each panel's reads then run once for the whole replay rather than once a push.
                 val catchUp = held
                 if (catchUp != null) catchUp.panelPushes += push else onPanelPush?.invoke(listOf(push))
-                for ((page, _) in readPages.values.toList()) page(push)
+                if (channel in PhonePanelRequest.pagePushes) for ((page, _) in readPages.values.toList()) page(push)
             }
         } finally {
             if (seq >= welcomeSeq) { showHeld(); settleCatchUp() }
@@ -1321,6 +1329,12 @@ class PhoneSession(
      */
     suspend fun ask(channel: PhoneRequest, args: List<JsonElement> = emptyList(), waits: Boolean = true): JsonElement =
         invoke(channel.raw, changes = channel.changes, args, waits)
+
+    /** Sends a request whose answer nothing here waits for; returns once the phone has written it out to the network. */
+    private suspend fun tell(channel: PhoneRequest, args: List<JsonElement>) {
+        val (socket, asked) = invocation(channel.raw, channel.changes, args)
+        socket.send(asked.text); socket.written()
+    }
 
     /**
      * A change shown at the tap: `kind` is drawn over the computer's snapshot at once and kept until the computer's own
@@ -1618,23 +1632,27 @@ class PhoneSession(
         return followers.ask(channel, args) { sendCall(channel, false, args, waits) }
     }
 
-    private suspend fun sendCall(channel: String, changes: Boolean, args: List<JsonElement>, waits: Boolean): JsonElement {
+    /** One request ready to send and the connection it goes on, or why this phone may not ask it now. */
+    private fun invocation(channel: String, changes: Boolean, args: List<JsonElement>): Pair<PhoneSocket, PhoneInvocation> {
         val socket = socket
         if (contact != PhoneReach.InReach || socket == null || removed) throw PhoneError.Unavailable
         if (changes && !(messagesWhileReading && plainWords(channel, args)) && !(homeUpdates && PhoneSessionHomeUpdate.homeUpdateAsk(channel, args))) {
             changeRefusal?.let { throw PhoneError.Refused(it) }
         }
         nextId += 1
-        val id = nextId
-        val text = PhoneJson.write(PhoneJson.obj("t" to JsonPrimitive("invoke"), "id" to JsonPrimitive(id), "channel" to JsonPrimitive(channel), "args" to JsonArray(args)))
-        if (overLimit(text, minOf(PhoneContract.maxFrameBytes, PhoneSocket.MOST_BYTES))) throw PhoneError.Refused(PhoneMessages.`phoneComposerTooLong`())
+        return socket to PhoneInvocation(nextId, channel, args)
+    }
+
+    private suspend fun sendCall(channel: String, changes: Boolean, args: List<JsonElement>, waits: Boolean): JsonElement {
+        val (socket, asked) = invocation(channel, changes, args)
+        val id = asked.id
         return suspendCancellableCoroutine { continuation ->
             calls[id] = changes to continuation
             if (waits) waitingSince[id] = now()
             // A cancelled read stops waiting at once and its late answer finds no call; a change keeps waiting, since
             // its outcome is the computer's to report.
             continuation.invokeOnCancellation { if (!changes) { calls.remove(id); waitingSince.remove(id) } }
-            try { socket.send(text) } catch (_: Throwable) { failCall(id) }
+            try { socket.send(asked.text) } catch (_: Throwable) { failCall(id) }
         }
     }
 

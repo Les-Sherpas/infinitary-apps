@@ -25,7 +25,7 @@ import { deviceAbilitySchema } from "./deviceAbilities.ts";
 import { deviceMakeSchema } from "./deviceArrival.ts";
 import { cardEndedSchema } from "./endedCard.ts";
 import * as m from "./i18n/messages.generated.ts";
-import { saidPartSchema } from "./i18n/said.ts";
+import { englishOf, said, saidMark, saidPartSchema, saidSchema, wordSaid } from "./i18n/said.ts";
 import { pastCarriedSchema } from "./pastCarried.ts";
 import { putOffUntilSchema } from "./putOff.ts";
 import { reasoningSchema, reasoningWord } from "./reasoning.ts";
@@ -430,10 +430,17 @@ export function keepsTaskOpen(card: Pick<Card, "author" | "actions">): boolean {
  * card's own merge and the task's open cards and pull requests, never from
  * its words.
  */
-export const MERGE_CLOSES_WORDS = {
-  closes: "Merging closes this task",
-  continues: "The task continues after this merge",
+const MERGE_CLOSES_SAID = {
+  closes: said("mergeLineCloses"),
+  continues: said("mergeLineContinues"),
 } as const;
+type MergeCloses = keyof typeof MERGE_CLOSES_SAID;
+const MERGE_CLOSES_KINDS: readonly MergeCloses[] = ["closes", "continues"];
+
+export const MERGE_CLOSES_WORDS: Readonly<Record<MergeCloses, string>> = {
+  closes: englishOf(MERGE_CLOSES_SAID.closes),
+  continues: englishOf(MERGE_CLOSES_SAID.continues),
+};
 
 /** The merge line's mark, which readers find it by. */
 export const MERGE_CLOSES_MARK = "data-merge-closes";
@@ -449,16 +456,25 @@ export function mergeClosesLine(
   othersOpen = false,
 ): string | undefined {
   const merge = actions.map((action) => mergeEffectOf(action)).find(Boolean);
-  const words = merge
-    ? merge.after === "close" && !othersOpen
-      ? MERGE_CLOSES_WORDS.closes
-      : MERGE_CLOSES_WORDS.continues
-    : undefined;
-  return words ? mergeClosesMarkup(words) : undefined;
+  if (!merge) return undefined;
+  return mergeClosesMarkup(merge.after === "close" && !othersOpen ? "closes" : "continues");
 }
 
-function mergeClosesMarkup(words: string): string {
-  return `<p class="inf-merge-closes" ${MERGE_CLOSES_MARK}>${words}</p>`;
+/**
+ * The line carries its fact, so a phone or a past card that draws the strip
+ * as the host wrote it words the line in its reader's language
+ * (`wordSaidMarks`).
+ */
+function mergeClosesMarkup(kind: MergeCloses): string {
+  return saidMark(MERGE_CLOSES_SAID[kind], "p", `class="inf-merge-closes" ${MERGE_CLOSES_MARK}`);
+}
+
+/** Both ways a saved card may hold the line: with its fact, and the English alone that cards saved before it carried one still hold. */
+function mergeClosesMarkups(kind: MergeCloses): string[] {
+  return [
+    mergeClosesMarkup(kind),
+    `<p class="inf-merge-closes" ${MERGE_CLOSES_MARK}>${MERGE_CLOSES_WORDS[kind]}</p>`,
+  ];
 }
 
 /**
@@ -468,8 +484,7 @@ function mergeClosesMarkup(words: string): string {
  */
 export function withoutMergeClosesLine(body: string): string {
   let next = body;
-  for (const words of Object.values(MERGE_CLOSES_WORDS)) {
-    const line = mergeClosesMarkup(words);
+  for (const line of MERGE_CLOSES_KINDS.flatMap(mergeClosesMarkups)) {
     next = next.replace(`${SETTLE_FACTS_OPEN}${line}</div>`, "").replace(line, "");
   }
   return next;
@@ -492,22 +507,25 @@ export function withMergeClosesLine(
 }
 
 /**
- * A strip without its merge line, and the line's words: the stage draws the
- * line at the start of the card's buttons row, beside the buttons it
- * describes, and the strip's frame draws the rest. `strip` is undefined when
- * the line was all the strip held. A strip with no merge line comes back as
- * it is; the phone and a past card keep the line where the host wrote it, as
- * the strip's last part.
+ * A strip without its merge line, and the line's words in the process's
+ * language: the stage draws the line at the start of the card's buttons
+ * row, beside the buttons it describes, and the strip's frame draws the
+ * rest. `strip` is undefined when the line was all the strip held. A strip
+ * with no merge line comes back as it is; the phone and a past card keep the
+ * line where the host wrote it, as the strip's last part.
  */
 export function splitMergeClosesLine(strip: string): {
   strip: string | undefined;
   words: string | undefined;
 } {
-  for (const words of Object.values(MERGE_CLOSES_WORDS)) {
-    const line = mergeClosesMarkup(words);
-    if (!strip.includes(line)) continue;
+  for (const kind of MERGE_CLOSES_KINDS) {
+    const line = mergeClosesMarkups(kind).find((markup) => strip.includes(markup));
+    if (!line) continue;
     const rest = strip.replace(line, "");
-    return { strip: rest === `${SETTLE_FACTS_OPEN}</div>` ? undefined : rest, words };
+    return {
+      strip: rest === `${SETTLE_FACTS_OPEN}</div>` ? undefined : rest,
+      words: wordSaid(MERGE_CLOSES_SAID[kind]) ?? MERGE_CLOSES_WORDS[kind],
+    };
   }
   return { strip, words: undefined };
 }
@@ -983,6 +1001,12 @@ export const cardMessageSchema = z.strictObject({
   who: cardMessageWhoSchema,
   /** Prose only - no actions, no script, no figure (captain's Q4 B). */
   text: z.string(),
+  /**
+   * The fact the host's line was worded from, its `text` the fact's English
+   * (docs/i18n.md, "Saved facts"), such as a revision's line: a view that reads
+   * it words the line in its own language (`thread-line-said.md`).
+   */
+  said: saidSchema.optional(),
   at: z.number(),
   /**
    * On a captain's reply: the settings and answers the card sent with his

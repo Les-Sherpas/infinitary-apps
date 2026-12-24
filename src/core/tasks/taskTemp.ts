@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileSizeWords } from "@shared/attachments";
+import { said } from "@shared/i18n/said";
 import type { KeptFilesKeep } from "@shared/keptFiles";
 import { removeCrewSignIns } from "../antigravity/antigravityHomes";
 import { type AppPaths, crewmateSessionsDir } from "../paths";
@@ -385,10 +386,14 @@ export class TaskTempFiles {
   // again, so its check reads the task's notes alone, never its history.
   private noteRemoved(taskId: string, closedAt: number, bytes: number): void {
     if (this.options.tasks.hasNoteWith(taskId, "tempRemoved", closedAt)) return;
-    this.options.tasks.note(taskId, `temporary files removed, ${fileSizeWords(bytes)}`, {
-      news: false,
-      data: { tempRemoved: closedAt, bytes },
-    });
+    this.options.tasks.note(
+      taskId,
+      said("recordNoteTaskTempRemoved", { size: fileSizeWords(bytes) }),
+      {
+        news: false,
+        data: { tempRemoved: closedAt, bytes },
+      },
+    );
   }
 
   private noteKept(taskId: string, closedAt: number, bytes: number): void {
@@ -408,7 +413,7 @@ export class TaskTempFiles {
 
   private notePending(taskId: string, reason: string): void {
     if (this.options.tasks.hasNoteWith(taskId, "tempPending", reason)) return;
-    this.options.tasks.note(taskId, `temporary files kept: ${reason}`, {
+    this.options.tasks.note(taskId, said("recordNoteTaskTempPending", { reason }), {
       news: false,
       data: { tempPending: reason },
     });

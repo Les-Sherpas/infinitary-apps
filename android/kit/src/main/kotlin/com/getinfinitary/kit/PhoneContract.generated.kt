@@ -577,6 +577,7 @@ object PhonePastEnding {
         val by = endedBy ?: "captain"
         return when {
             how == "chose" && actionId == "settled-by-reply" -> PhoneMessages.`pastEndingSettledByReply`()
+            how == "chose" && actionId == "put-off-by-reply" -> PhoneMessages.`pastEndingPutOffByReply`()
             how == "chose" && (by == "firstmate") -> PhoneMessages.`pastEndingFirstmateChose`(`label` = shown)
             how == "chose" && (by == "crewmate") -> PhoneMessages.`pastEndingCrewmateChose`(`label` = shown)
             how == "chose" && (by == "host") -> PhoneMessages.`pastEndingChosenAutomatically`(`label` = shown)
@@ -748,6 +749,7 @@ enum class PhonePanelRequest(val raw: String) {
     `pluginsKeptFile`("inf:plugins:kept-file"),
     `pluginsLibrary`("inf:plugins:library"),
     `pluginsPersonalList`("inf:plugins:personal:list"),
+    `pluginsPressed`("inf:plugins:pressed"),
     `pluginsRetry`("inf:plugins:retry"),
     `pluginsSettingsChange`("inf:plugins:settings:change"),
     `pluginsUpdate`("inf:plugins:update"),
@@ -774,13 +776,16 @@ enum class PhonePanelRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `pluginsAllow`, `pluginsAskAgain`, `pluginsAskFirstmate`, `pluginsDb`, `pluginsFetch`, `pluginsIntegrations`, `pluginsInvoke`, `pluginsRetry`, `pluginsSettingsChange`, `pluginsUpdate`, `taskPin`, `taskRun` -> true
+            `pluginsAllow`, `pluginsAskAgain`, `pluginsAskFirstmate`, `pluginsDb`, `pluginsFetch`, `pluginsIntegrations`, `pluginsInvoke`, `pluginsPressed`, `pluginsRetry`, `pluginsSettingsChange`, `pluginsUpdate`, `taskPin`, `taskRun` -> true
             else -> false
         }
 
     companion object {
-        /** The pushes a panel's page hears: what its reads re-read on, and its store's and the panel list's own. */
+        /** The pushes the phone hears for its panels: what a page hears, and the panel list's own. */
         val pushes: Set<String> = setOf("inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
+
+        /** The pushes a panel's or card's page hears: what the reads it may declare re-read on, and its store's, cards' and feed's. */
+        val pagePushes: Set<String> = setOf("inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:db", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
 
         /** The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work. */
         val cardReads: Set<PhonePanelRequest> by lazy { setOf(`automationKept`, `automationList`, `batchesList`, `cardsList`, `computersResources`, `feedRecent`, `forgesChanges`, `knowledgeCollections`, `knowledgeConcepts`, `knowledgeDirection`, `knowledgeDirections`, `knowledgeEntry`, `knowledgeFindings`, `knowledgeGraph`, `quotaSnapshot`, `settingsCurrent`, `sqlQuery`, `tasksBoard`, `tasksDetail`, `tasksSearch`) }
@@ -788,6 +793,7 @@ enum class PhonePanelRequest(val raw: String) {
         const val change = "panels-on-the-phone"
         const val appPanelsChange = "app-panels-on-the-phone"
         const val settingsChange = "panel-settings-from-a-view"
+        const val pressedChange = "panel-pressed-once"
         /** The settings a panel may be granted that a phone may change: those that live with the first mate. */
         val sharedChanges: Set<String> = setOf("account-pause", "account-prefer", "account-rename", "account-use-on", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "crew-reasoning", "crew-slots", "crew-slots-reset", "crew-speed", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-keep", "device-rename", "device-try-again", "firstmate-account", "firstmate-model", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "model-pins", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point")
 

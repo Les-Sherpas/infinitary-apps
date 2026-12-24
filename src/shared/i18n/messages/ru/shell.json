@@ -5,6 +5,7 @@
   "shellAmbientStyleNamed": "Стиль: {name}",
   "shellCallAgain": "Позвонить снова",
   "shellCallBusy": "Звонок уже идёт в другом окне.",
+  "shellCallDismiss": "Закрыть",
   "shellCallDropped": "Звонок прервался.",
   "shellCallNotStarted": "Не удалось начать звонок.",
   "shellCallOpenSettings": "Открыть настройки",

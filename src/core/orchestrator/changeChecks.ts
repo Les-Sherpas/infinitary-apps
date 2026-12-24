@@ -70,6 +70,7 @@ import { approvalOwner, type MergeIssuer } from "./mergeIssuerWords";
 import { ProjectRuns } from "./projectRuns";
 import { told as toldOfComments } from "./pullComments";
 import { observePullReview } from "./pullReviews";
+import { ReadingTurns } from "./readingTurns";
 
 /**
  * `merged`: no open change for the branch, and the pull request the task
@@ -128,6 +129,8 @@ export class ChangeChecks {
     if ("said" in located) return undefined;
     return { project: located.repo?.id ?? located.dir, forge: located.forge };
   });
+  /** The line the minute's readings take, the check watch's and the run watch's. */
+  readonly turns = new ReadingTurns(() => this.options.holdUpdates?.());
 
   constructor(
     private readonly context: ChangeContext,
@@ -198,17 +201,19 @@ export class ChangeChecks {
     const project = projectOf(located);
     const current = currentChange(record.delivery, located.branch);
     const branch = current.branch;
+    // Each stretch between two waits reads its project several times over, and the row holds
+    // the project's batch record, hundreds of kilobytes on a long one: a stretch shares one read.
+    const shared = <T>(run: () => T): T => this.options.repos.readProjection(run);
+    const reading = {};
+    const inTurn = <T>(answer: Promise<T>): Promise<T> => this.turns.after(reading, answer);
     try {
-      let change = await this.checkChange(record, branch, forge, located.repo);
+      let change = await inTurn(this.checkChange(record, branch, forge, located.repo));
       if (!change && branch === record.branch && this.context.ownBatch(taskId))
-        change = await this.context.pushedBranch(
-          forge,
-          branch,
-          record.delivery,
-          located.repo?.workingBranch,
+        change = await inTurn(
+          this.context.pushedBranch(forge, branch, record.delivery, located.repo?.workingBranch),
         );
       if (!change) {
-        const pull = await this.namedPull(forge, current.number);
+        const pull = await inTurn(this.namedPull(forge, current.number));
         this.assertCheckTarget(record);
         if (pull) this.observeContribution(record, forge, pull);
         this.record(record.id, pull?.merged ? "merged" : "no-pr");
@@ -218,16 +223,18 @@ export class ChangeChecks {
       }
       change = await this.readiness.readyPrerequisite(taskId, forge, change);
       const batched = this.batchOf(record, branch);
-      const read = hostChecks(await forge.checks(change));
-      const checks = batched ? this.withBatchCheck(taskId, batched, change.headSha, read) : read;
-      const main = await this.mainEvidence(record, forge, change, checks);
+      const read = hostChecks(await inTurn(forge.checks(change)));
+      const checks = batched
+        ? shared(() => this.withBatchCheck(taskId, batched, change.headSha, read))
+        : read;
+      const main = await inTurn(this.mainEvidence(record, forge, change, checks));
       this.assertCheckTarget(record, change);
       if (
         contributesUpstream(record.delivery?.contribution) &&
         change.number !== undefined &&
         forge.pull
       ) {
-        const pull = await forge.pull(change.number);
+        const pull = await inTurn(forge.pull(change.number));
         this.assertCheckTarget(record, change);
         this.observeContribution(record, forge, pull);
       }
@@ -237,7 +244,7 @@ export class ChangeChecks {
       // host requires"). A failed read keeps the last review reading.
       // Do not read the full draft on each fast tick. Refresh recipients on slow reads
       // and after a crew turn, which may have requested a reviewer on this draft.
-      const origin = this.context.approvedOrigin(taskId);
+      const origin = change.draft ? this.context.approvedOrigin(taskId) : null;
       const handoff = record.delivery?.draftHandoff;
       const watch = record.delivery?.ciWatch;
       const refresh = afterTurn || !watch || watch.tries >= CHECK_WATCH_FAST_READS;
@@ -259,71 +266,75 @@ export class ChangeChecks {
         change.number !== undefined &&
         forge.pull &&
         (readDraft || !this.checksPending(record, { change, forge, ...project }, checks))
-          ? await forge.pull(change.number).catch(() => undefined)
+          ? await inTurn(forge.pull(change.number).catch(() => undefined))
           : undefined;
       this.assertCheckTarget(record, change);
-      // The reading's record writes run as one step, after every read came back.
-      const observationId = (this.options.step ?? unstepped)("evidence-record", () => {
-        if (reviewed) this.observeReview(taskId, reviewed);
-        const observed = this.observeChecks(taskId, change.headSha, checks, false);
-        // The watch's own reading leaves the watch as it is (`watchAfter`),
-        // whether its checks still run or not.
-        this.record(
-          record.id,
-          "pending",
-          { change, forge, ...project },
-          "watch",
-          false,
-          checks.items,
-          checks.complete,
-          checks.problem,
-          main,
-        );
-        return observed;
-      });
-      if (checks.problem)
+      return shared((): WatchedReading => {
+        // The reading's record writes run as one step, after every read came back.
+        const observationId = (this.options.step ?? unstepped)("evidence-record", () => {
+          if (reviewed) this.observeReview(taskId, reviewed);
+          const observed = this.observeChecks(taskId, change.headSha, checks, false);
+          // The watch's own reading leaves the watch as it is (`watchAfter`),
+          // whether its checks still run or not.
+          this.record(
+            record.id,
+            "pending",
+            { change, forge, ...project },
+            "watch",
+            false,
+            checks.items,
+            checks.complete,
+            checks.problem,
+            main,
+          );
+          return observed;
+        });
+        if (checks.problem)
+          return {
+            kind: "failed",
+            transient: false,
+            problem: checks.problem,
+            observationId,
+            recorded: true,
+          };
+        if (this.checksPending(record, { change, forge, ...project }, checks)) {
+          const failing = named(checks.items.filter((check) => isRedCheckState(check.state)));
+          const batch = this.batchWake(
+            batched ?? this.context.ownBatch(taskId),
+            taskId,
+            change.headSha,
+          );
+          return {
+            kind: "pending",
+            observationId,
+            head: change.headSha,
+            change: words,
+            pending: named(checks.items.filter((check) => check.state === "pending")),
+            ...(noneStarted(checks) ? { noneStarted: true } : {}),
+            ...(checks.items.some(
+              (check) =>
+                check.name !== BATCH_CHECK &&
+                check.state !== "pending" &&
+                check.state !== "skipped",
+            )
+              ? { someFinished: true as const }
+              : {}),
+            ...(change.number === undefined ? { branch: true as const } : {}),
+            ...(failing.length > 0 ? { failing } : {}),
+            ...(batch ? { batch } : {}),
+          };
+        }
         return {
-          kind: "failed",
-          transient: false,
-          problem: checks.problem,
-          observationId,
-          recorded: true,
-        };
-      if (this.checksPending(record, { change, forge, ...project }, checks)) {
-        const failing = named(checks.items.filter((check) => isRedCheckState(check.state)));
-        const batch = this.batchWake(
-          batched ?? this.context.ownBatch(taskId),
-          taskId,
-          change.headSha,
-        );
-        return {
-          kind: "pending",
+          kind: "finished",
           observationId,
           head: change.headSha,
           change: words,
-          pending: named(checks.items.filter((check) => check.state === "pending")),
-          ...(noneStarted(checks) ? { noneStarted: true } : {}),
-          ...(checks.items.some(
-            (check) =>
-              check.name !== BATCH_CHECK && check.state !== "pending" && check.state !== "skipped",
-          )
-            ? { someFinished: true as const }
+          checks: named(checks.items),
+          ...(reviewed?.state === "open" && !reviewed.merged && reviewed.headSha === change.headSha
+            ? { readiness: reviewed.readiness }
             : {}),
-          ...(change.number === undefined ? { branch: true as const } : {}),
-          ...(failing.length > 0 ? { failing } : {}),
-          ...(batch ? { batch } : {}),
         };
-      }
-      return {
-        kind: "finished",
-        observationId,
-        head: change.headSha,
-        change: words,
-        checks: named(checks.items),
-        ...(reviewed?.state === "open" && !reviewed.merged && reviewed.headSha === change.headSha
-          ? { readiness: reviewed.readiness }
-          : {}),
-      };
+      });
     } catch (caught) {
       if (isSignInForgeFailure(caught)) {
         return {

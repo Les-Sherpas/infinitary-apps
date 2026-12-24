@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "35e85bba896dfa0b"
+    "5a34e28f2c49d511"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,6 +106,7 @@ Para trocar a tecla ou desativar o ditado, use **Ditado** em [Ajustes → Geral]
 
 Em uma ligação, você fala com o seu imediato em voz alta, e ele responde em voz alta.
 Ele sabe qual cartão está à sua frente e faz o que você pede, como faria com uma mensagem digitada.
+Pergunte sobre esse cartão e ele responde com o que o cartão diz; quando a parte que ele ouve não diz, como o que um botão de um cartão longo vai fazer, ele consulta o cartão primeiro e responde em poucos segundos, em vez de dizer que não sabe.
 Numa chamada, ele também percorre seus cartões assim que você pede: o próximo cartão, o anterior ou o próximo novo, um cartão pelo título, rolar o cartão à sua frente, maximizá-lo, sua conversa e as abas de um cartão de tarefa, e deixar o cartão à sua frente de lado ou trazer todos os cartões de volta.
 Ele também responde por você o cartão da frente: escolhe opções, digita nos campos e na caixa de resposta, responde na conversa dele e aperta um botão dizendo o nome dele.
 Ele só aperta um botão ou escolhe uma opção quando você pede exatamente o que ela faz.
@@ -145,6 +146,7 @@ Durante a ligação:
 
 Pressione **Encerrar ligação**, ou ⌥⌘C de novo, para desligar; Esc nunca encerra uma ligação.
 Se uma ligação cair ou não conseguir começar, uma linha abaixo da caixa de mensagem diz o porquê, com um botão para o que fazer em seguida.
+Toque em **Dispensar** para tirar a linha.
 Os apps de iPhone, iPad e Android ligam para o seu imediato do mesmo jeito, pelo seu computador ([iPhone e iPad](/pt-br/iphone-and-ipad/#talk-to-your-first-mate)).
 O que uma ligação envia, e para quem, está em [O que sai do seu computador](/pt-br/what-leaves-your-computer/#calls-with-your-first-mate).
 

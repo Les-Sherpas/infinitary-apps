@@ -91,7 +91,7 @@ jobs:
         run: |
           android --version
           android sdk update emulator
-          bash scripts/android-play-capture.sh "$PROFILE" "$RUNNER_TEMP/play-pictures"
+          node scripts/android-play-capture.ts "$PROFILE" "$RUNNER_TEMP/play-pictures"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: play-sample-${{ matrix.profile }}

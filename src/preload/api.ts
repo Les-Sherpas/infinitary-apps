@@ -155,6 +155,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           : invoke("inf:app:choose-file", startAt),
       savePicture: (name, png) => invoke("inf:app:save-picture", name, png),
       startHere: () => invoke("inf:app:start-here"),
+      startDetails: (action) => invoke("inf:app:start-details", action),
       restartCommand: () => invoke("inf:app:restart-command"),
       stopCommand: () => invoke("inf:app:stop-command"),
       quit: () => invoke("inf:app:quit"),
@@ -410,6 +411,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       nearby: (watching) => invoke("inf:devices:nearby", watching),
       onNearby: (listener) => subscribe("inf:devices:nearby", listener),
       addresses: () => invoke("inf:devices:addresses"),
+      macPrompt: (taskId) =>
+        taskId ? invoke("inf:devices:mac-prompt", taskId) : invoke("inf:devices:mac-prompt"),
+      stopCommand: (taskId, token) => invoke("inf:devices:stop-command", taskId, token),
+      screenSharing: () => invoke("inf:devices:screen-sharing"),
       onAddresses: (listener) => subscribe("inf:devices:addresses", listener),
       tailscale: () => invoke("inf:devices:tailscale:get"),
       tailscaleDevices: () => invoke("inf:devices:tailscale:devices"),
@@ -750,6 +755,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:models:reasoning:set", () =>
           invoke("inf:models:reasoning:set", key, slot, level),
         ),
+      setPersistentReasoning: (key, slot) =>
+        readableRequest("inf:models:reasoning:persistent:set", () =>
+          invoke("inf:models:reasoning:persistent:set", key, slot),
+        ),
       resetSlots: (providerId) =>
         readableRequest("inf:models:slots:reset", () =>
           providerId === undefined
@@ -889,6 +898,14 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     },
     auth: {
       providers: () => invoke("inf:auth:providers"),
+      missingClients: (deviceId) =>
+        deviceId
+          ? invoke("inf:auth:missing-clients", deviceId)
+          : invoke("inf:auth:missing-clients"),
+      installClient: (client, deviceId) =>
+        deviceId
+          ? invoke("inf:auth:install-client", client, deviceId)
+          : invoke("inf:auth:install-client", client),
       replyPrompt: (promptId, value, signInId) =>
         signInId
           ? invoke("inf:auth:prompt-reply", promptId, value, signInId)
@@ -1145,6 +1162,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       remove: (id) => invoke("inf:integrations:remove", id),
       check: (id) => invoke("inf:integrations:check", id),
       secret: (id, slot, value) => invoke("inf:integrations:secret", id, slot, value),
+      discord: (request) =>
+        readableRequest("inf:integrations:discord", () =>
+          invoke("inf:integrations:discord", request),
+        ),
       keepClient: (kind, file, target) =>
         target
           ? invoke("inf:integrations:client", kind, file, target)

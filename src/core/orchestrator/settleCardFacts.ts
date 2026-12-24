@@ -25,6 +25,7 @@ import {
   CHECKS_UNREADABLE_WORDS,
   checkQueuedWords,
   checkSnapshotState,
+  checkSnapshotStateSaid,
   currentCheckSummary,
   ownChecks,
 } from "@shared/checkSnapshot";
@@ -42,6 +43,7 @@ import { overrideCellWords, overrideWords, standingOverride } from "@shared/hold
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
+  cardWordsMark,
   englishOf,
   type Said,
   said,
@@ -73,13 +75,15 @@ import {
   changeLinesShortWords,
   changeLinesWords,
   DEFAULT_WORKSPACE_WORD,
+  MERGE_ANYWAY_SAID,
   MERGE_ANYWAY_WORDS,
+  MERGE_NOT_NOW_SAID,
+  REVIEW_CAREFULLY_SAID,
   REVIEW_EARLIER_WORDS,
   REVIEW_WORDS,
-  RIGOR_REFERENCE_WORD,
-  RIGOR_WORDS,
   RUN_WATCH_WORDS,
   reviewSameFilesWords,
+  rigorReferenceSaid,
 } from "@shared/vocabulary";
 import { goesIntoOwnBranch } from "@shared/workingBranch";
 import { changeLineBatchBases } from "../batches/line";
@@ -566,7 +570,8 @@ export class SettleFacts {
     const state = (
       fact: SettleFact,
       dot: FactDotState,
-      label: string | undefined,
+      /** Words, or a fact each window words in its own language. */
+      label: string | Said | undefined,
       value: string,
       rest?: string,
       /** More attributes for the state, such as which section it counts. */
@@ -575,9 +580,12 @@ export class SettleFacts {
       const level = LEVEL_OF_DOT[dot];
       const stop = rest && !value.includes("<a ") ? ' tabindex="0"' : "";
       const title = rest ? ` title="${escapeCardText(rest)}"` : "";
+      const named = !label
+        ? ""
+        : `${typeof label === "string" ? `<span class="inf-foot-k">${label}</span>` : saidMark(label, "span", 'class="inf-foot-k"')} `;
       states.push({
         level,
-        html: `<span class="inf-foot-state${label ? "" : " inf-foot-alone"}" data-fact="${fact}"${attributes ? ` ${attributes}` : ""} data-level="${level}"${title}${stop}>${statusDot(dot)}${label ? `<span class="inf-foot-k">${label}</span> ` : ""}<span class="${SETTLE_FACT_VALUE_CLASS}">${value}</span></span>${rest ? `<span class="inf-foot-rest" data-rest="${fact}" aria-hidden="true">${escapeCardText(rest)}</span>` : ""}`,
+        html: `<span class="inf-foot-state${label ? "" : " inf-foot-alone"}" data-fact="${fact}"${attributes ? ` ${attributes}` : ""} data-level="${level}"${title}${stop}>${statusDot(dot)}${named}<span class="${SETTLE_FACT_VALUE_CLASS}">${value}</span></span>${rest ? `<span class="inf-foot-rest" data-rest="${fact}" aria-hidden="true">${escapeCardText(rest)}</span>` : ""}`,
       });
     };
     const ci = factsDelivery?.ci;
@@ -617,17 +625,24 @@ export class SettleFacts {
           ? `<span class="inf-foot-age"> · ${checksFinishedAgo(span.finishedAt, now)}</span>`
           : "";
       const alone = STANDALONE_CHECK_WORDS.has(word);
+      // The state alone carries its fact, so each window words it in its own
+      // language; with how long the checks have run beside it, it stays as
+      // the crew reads it.
+      const value =
+        reading && words === word
+          ? saidMark(checkSnapshotStateSaid(reading))
+          : escapeCardText(words);
       state(
         "checks",
         dot,
-        alone ? undefined : "Checks",
-        `${escapeCardText(words)}${age}`,
+        alone ? undefined : CHECKS_LABEL_SAID,
+        `${value}${age}`,
         checksRestWords(span, ciAt, detail === words ? undefined : detail),
       );
       // Why the app could not read them all, in the open under the line.
       if (observed?.problem) needs.push(why("checks", escapeCardText(observed.problem)));
     } else if (opensPullRequest(delivery)) {
-      state("checks", "idle", "Checks", CHECKS_NOT_READ_WORDS);
+      state("checks", "idle", CHECKS_LABEL_SAID, saidMark(said("settleChecksNotRead")));
     }
     // Each requested run the app watches for the version on offer, such as
     // a phone check, in a state of its own named by the run: the Checks
@@ -858,7 +873,7 @@ export class SettleFacts {
     // shows only when it is not Default (the captain's answer 3).
     const policies = this.options.tasks.policiesOf(record);
     if (policies && policies.rigor.value !== "standard")
-      ref("care", RIGOR_WORDS[policies.rigor.value], undefined, ` ${RIGOR_REFERENCE_WORD}`);
+      ref("care", saidMark(rigorReferenceSaid(policies.rigor.value)));
     // A Review finding card names the change it asks about and none of its
     // states or what needs the captain under them.
     const shown = part === "whole" ? states : [];
@@ -876,7 +891,12 @@ export class SettleFacts {
             .join("")}</span>`
         : ""
     }<span class="inf-foot-ref">${refs.join("")}</span></p>${filesLine}`;
-    return `${SETTLE_FACTS_OPEN}${line}${needed.length > 0 ? `<section class="inf-foot-needs">${needed.join("")}</section>` : ""}</div>`;
+    // The host's own buttons beside the merge carry English labels, which
+    // the served record and the crew read; the facts they were worded from
+    // ride the strip, so each window and phone words them in its own
+    // language (`wordedCardText`).
+    const buttons = part === "whole" ? HOST_BUTTONS_MARK : "";
+    return `${SETTLE_FACTS_OPEN}${buttons}${line}${needed.length > 0 ? `<section class="inf-foot-needs">${needed.join("")}</section>` : ""}</div>`;
   }
 
   /**
@@ -1402,6 +1422,14 @@ const LEVEL_OF_DOT: Record<FactDotState, SettleLevel> = {
   idle: "waiting",
   ok: "ok",
 };
+
+const CHECKS_LABEL_SAID = said("settleChecksLabel");
+
+const HOST_BUTTONS_MARK = cardWordsMark([
+  MERGE_NOT_NOW_SAID,
+  REVIEW_CAREFULLY_SAID,
+  MERGE_ANYWAY_SAID,
+]);
 
 /**
  * Checks words that say the whole state by themselves, so the status line

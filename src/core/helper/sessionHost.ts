@@ -29,7 +29,7 @@ import {
 import { WORK_RELEASE_ORDER, WORK_SAVE_ORDER } from "@shared/workUpdate";
 import { ANTIGRAVITY_ON_COMPUTERS, checkAntigravitySave } from "../antigravity/placedContract";
 import { isBridgedAppTool } from "../axi/appToolRegistry";
-import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
+import { appToolWordsFor, servedAsTools, splitAppCommands } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
 import { heldCommandTool, READER_RECORD_REFUSALS } from "../axi/crewCommandTool";
 import { contractChange, listsChange } from "../connection/contractChanges";
@@ -91,6 +91,7 @@ import { conversationHostedTools } from "./besideHosted";
 import { homeActionGate, homeCrewHooks } from "./homeActionGate";
 import { jobEndForHome } from "./jobEndForHome";
 import { heldAccountLeavesOut, LEFT_OUT_HERE } from "./ownAccounts";
+import { persistentThere } from "./persistentThere";
 import { keepOrdered } from "./personalCopy";
 import { SecretUsesThere } from "./secretUses";
 import type { SessionHostOptions } from "./sessionHostOptions";
@@ -672,6 +673,7 @@ export class SessionHost {
       case "inf:session:clean-temp": {
         if (held.session || held.opening || held.state.running || !held.state.closed)
           throw new Error("This task's conversation is not closed here yet.");
+        this.options.shellGroups?.forget(held.task);
         // With a keep, the files move into this computer's kept-files folder instead (`kept-files-there.md`).
         const [{ keep }] = request as WorkOrderRequest<"inf:session:clean-files">;
         answer = await (channel === "inf:session:clean-files"
@@ -935,7 +937,7 @@ export class SessionHost {
         : spec.fenced
           ? [heldTool]
           : serveAnswerFiles([heldTool], folders.temp);
-      const tools = split ? [...split.kept, ...carried] : bound;
+      const tools = split ? [...split.kept, ...carried] : servedAsTools(bound);
       // Grant the forwarded bound app tools to this computer's AxiChannel so
       // the bridged task commands work here too (panel tools stay home-only);
       // commands its command tool runs are granted to no shell.
@@ -984,6 +986,14 @@ export class SessionHost {
             );
           },
         },
+        ...(spec.persistent
+          ? {
+              persistent: persistentThere(
+                (channel, fields) => this.call(held, channel, fields),
+                (line) => this.log(line),
+              ),
+            }
+          : {}),
         thinking: {
           level: spec.thinking.level,
           ...(spec.thinking.quick ? { quick: true } : {}),

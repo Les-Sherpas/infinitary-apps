@@ -305,6 +305,10 @@
   "cardEndedLineCrewmateReason": "Its crewmate ended this card: {reason}. Nothing on it waits on you.",
   "cardEndedLineFirstmate": "Your first mate ended this card. Nothing on it waits on you.",
   "cardEndedLineFirstmateReason": "Your first mate ended this card: {reason}. Nothing on it waits on you.",
+  "cardEndedPutOffCloseLine": "Put off until {task} closes by your reply. It comes back then.",
+  "cardEndedPutOffEventLine": "Put off until an event from {source} by your reply. It comes back then.",
+  "cardEndedPutOffTimeLine": "Put off until {time} by your reply. It comes back then.",
+  "cardEndedPutOffWordLine": "Put off until your word, by your reply. Your first mate brings it back when you ask.",
   "cardEndedSettledLine": "Settled by your reply: {reason}. Nothing on it waits on you.",
   "cardFileInChange": "in the change",
   "cardFileInFolder": "saved in the folder {folder}",
@@ -606,6 +610,11 @@
     "other": "{count} more sections"
   },
   "cardRevisionLineNamed": "“{name}”",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "one": "“{name} {number}”",
+    "other": "“{name} {number}”"
+  },
   "cardRevisionLinePreview": "the preview",
   "cardRevisionLineQuestion": "the question",
   "cardRevisionLineQuiet": "Changed {parts}; the question and its choices are unchanged",
@@ -731,6 +740,7 @@
   "cardSinceSeenApproved": "You approved an earlier version · {when}",
   "cardSinceSeenChose": "You chose “{button}” · {when}",
   "cardSinceSeenSaw": "Since the card you saw · {when}",
+  "cardSkipStripCallLine": "{change} at {version} · squash · skipping",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "{place} says your sign-in is exempt from the rule set {names}, so it applies none of its rules to this merge.",

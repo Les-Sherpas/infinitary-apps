@@ -164,5 +164,9 @@
   "panelTitleBatches": "批次",
   "panelTitleKnowledge": "知識",
   "panelTitleTasks": "任務",
-  "panelUnresponsiveLine": "這個面板停止回應了。"
+  "panelUnresponsiveLine": "這個面板停止回應了。",
+  "panelViewCaptainMessages": "你傳給大副的訊息",
+  "panelViewCardAnswers": "你在卡片上的回答",
+  "panelViewCardThreads": "你卡片下的討論串",
+  "panelViewCards": "你的卡片和你在上面的選擇"
 }

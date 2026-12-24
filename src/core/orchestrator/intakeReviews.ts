@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { said } from "@shared/i18n/said";
 import { latestValidationRun, validationAssignment } from "@shared/liveValidation";
 import {
   isPlanCritique,
@@ -32,7 +33,7 @@ import {
   storeFilesTree,
   taskChangeReader,
 } from "./reviewCarry";
-import { reviewPick, reviewPickLine } from "./reviewPick";
+import { reviewPick, reviewPickSaid } from "./reviewPick";
 import { describeStatus } from "./settleService";
 import { workspaceOf } from "./taskClose";
 import { limitWaitFor } from "./useOnHold";
@@ -265,7 +266,7 @@ export class IntakeReviews {
       })
       .finally(() => forgetTaskProject(this.options.tasks, taskId));
     if (pick)
-      this.options.tasks.note(taskId, reviewPickLine(pick, routed, this.options.router), {
+      this.options.tasks.note(taskId, reviewPickSaid(pick, routed, this.options.router), {
         news: true,
       });
     // No hold: the parent edge is the one join, a child out of the close
@@ -485,11 +486,10 @@ export class IntakeReviews {
       at: kept?.at ?? this.host.now(),
     });
     if (pick)
-      this.options.tasks.note(taskId, reviewPickLine(pick, routed, this.options.router), {
+      this.options.tasks.note(taskId, reviewPickSaid(pick, routed, this.options.router), {
         news: true,
       });
-    // i18n-exempt: an English record note
-    this.options.tasks.note(planner.id, `the plan's critique started: ${title}`, {
+    this.options.tasks.note(planner.id, said("recordNoteReviewPlanCritiqueStarted", { title }), {
       news: true,
       data: { reviewTaskId: taskId },
     });

@@ -63,6 +63,8 @@ let answerFinding: SessionReport;
 let planNeeds: SessionReport;
 let radarCare: SessionReport;
 let askedForm: SessionReport;
+let closedChoice: SessionReport;
+let dec23Persistent: SessionReport;
 
 function fixture(name: string) {
   const found = discoverFixtures(FIXTURES).find((sources) => sources.name === name);
@@ -94,6 +96,8 @@ beforeAll(async () => {
   planNeeds = await replaySession(fixture("plan-needs"));
   radarCare = await replaySession(fixture("radar-care"));
   askedForm = await replaySession(fixture("asked-form"));
+  closedChoice = await replaySession(fixture("closed-choice"));
+  dec23Persistent = await replaySession(fixture("dec23-persistent"));
 }, 240_000);
 
 describe("the fixtures replay against the current code", () => {
@@ -228,6 +232,8 @@ describe("the fixtures replay against the current code", () => {
         "plan-needs": planNeeds.metrics,
         "radar-care": radarCare.metrics,
         "asked-form": askedForm.metrics,
+        "closed-choice": closedChoice.metrics,
+        "dec23-persistent": dec23Persistent.metrics,
       },
       readBaseline(BASELINE).sessions,
     );
@@ -281,6 +287,31 @@ describe("a program ask the first mate hands to a crewmate", () => {
     expect(oct22Program.details.programs).toEqual([]);
     expect(oct22Program.details.task_shapes.map((shape) => shape.title)).toEqual([
       "Fix the flaky checkout tests until the suite passes",
+    ]);
+  });
+});
+
+/**
+ * INF-16723: only the captain sets Persistent reasoning, in Settings or by
+ * naming it for a task (INF-16713's approved plan, part persistent-level,
+ * the captain's who-sets choice). The recording
+ * (`tests/fixtures/replay/README.md`, `dec23-persistent`) holds the captain
+ * asking for long, hard work twice without naming Persistent, and the first
+ * mate's `spawn_crewmate` and `update_task` naming no effort.
+ */
+describe("long, hard work the captain did not name Persistent for", () => {
+  it("files and updates the task with no effort named", () => {
+    expect(dec23Persistent.fidelity).toMatchObject({
+      recorded_captain_turns: 2,
+      replayed_captain_turns: 2,
+      missing_tools: [],
+      settle_timeouts: 0,
+    });
+    expect(dec23Persistent.details.task_shapes).toEqual([
+      expect.objectContaining({
+        title: "Move the ledger's storage to the new schema",
+        reasoning: null,
+      }),
     ]);
   });
 });
@@ -381,6 +412,45 @@ describe("a plan's part needs", () => {
       declared.mockRestore();
     }
   }, 60_000);
+});
+
+/**
+ * INF-17284: a by-key read gives a closing card's body as its words, and the
+ * captain's choice and answers must stay beside it (INF-439: a dropped answer
+ * went unnoticed). The authored recording (`tests/fixtures/replay/README.md`,
+ * `closed-choice`) has the captain pick the option the plan did not recommend,
+ * answer its question and add words, on a card that is not the task's newest.
+ */
+describe("a closed task's choice read by key", () => {
+  it("serves the picked action, every answer and the card's words with no markup", () => {
+    expect(closedChoice.fidelity).toMatchObject({
+      recorded_captain_turns: 2,
+      replayed_captain_turns: 2,
+      skipped_card_resolutions: 0,
+      missing_tools: [],
+      settle_timeouts: 0,
+    });
+    expect(closedChoice.details.unplayed_crewmate_turns).toEqual([]);
+    expect(closedChoice.details.choice_reads).toEqual([
+      {
+        task: "c1728401",
+        action: "row",
+        answers: [
+          { name: "start", values: ["spring"], labels: ["In spring"], changed: true },
+          {
+            name: "anything_else",
+            values: [],
+            changed: true,
+            written: "Start with the north field.",
+          },
+        ],
+        offer: expect.stringContaining(
+          "By row is quicker to enter and loses which tree gave what.",
+        ),
+      },
+    ]);
+    expect(closedChoice.details.choice_reads[0]?.offer).not.toMatch(/<|data-inf/);
+  });
 });
 
 /**
@@ -783,7 +853,23 @@ describe("the nine frustration modes (report.md section 2.2)", () => {
   });
 
   it("F9 noise as work: escalations, guidance wakes, and wakes after a cancel stay down", () => {
-    expect(sep14.metrics.escalations.value).toBeLessThan(10);
+    // The replay's tick runs the idle ladder (INF-15681), which wakes the
+    // first mate twice about an idle crewmate before its stall card
+    // (docs/report-sort.md, "The idle ladder"); sep14 holds no turns for
+    // most of its idle crewmates, so nothing answers their nudges. Those
+    // wakes are capped per task; every other escalation stays under the
+    // bar the evening was held to.
+    const ladder = sep14.details.escalations.filter(
+      (escalation) => escalation.kind === "idle-stall",
+    );
+    const others = sep14.details.escalations.filter(
+      (escalation) => escalation.kind !== "idle-stall",
+    );
+    expect(others.length).toBeLessThan(10);
+    const perTask = new Map<string | null, number>();
+    for (const wake of ladder) perTask.set(wake.task, (perTask.get(wake.task) ?? 0) + 1);
+    expect(perTask.has(null)).toBe(false);
+    expect([...perTask.values()].every((wakes) => wakes <= 2)).toBe(true);
     expect(sep14.metrics.guidance_queued_wakes.value).toBe(0);
     expect(sep14.metrics.wakes_after_cancel.value).toBe(0);
     expect(sep14.metrics.op_wakes_per_captain_turn.value).toBeLessThan(1);
@@ -904,6 +990,8 @@ describe("the CLI", () => {
       planNeeds,
       radarCare,
       askedForm,
+      closedChoice,
+      dec23Persistent,
     ];
     const unchanged = structuredClone(replayed);
     const replay = vi.fn<Engine["replaySession"]>(async (sources) => {
@@ -921,6 +1009,8 @@ describe("the CLI", () => {
     expect(report.sessions.map((session) => session.session)).toEqual([
       "answer-finding",
       "asked-form",
+      "closed-choice",
+      "dec23-persistent",
       "fleet-captain-only",
       "fleet-mixed",
       "handoff-approval",

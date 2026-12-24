@@ -13,20 +13,20 @@ import {
 import type { WorkShape } from "@shared/routingPolicy";
 import {
   type BacklogStart,
-  backlogActivity,
-  CAPTAIN_STOP_ACTIVITY,
+  backlogActivitySaid,
+  CAPTAIN_STOP_ACTIVITY_SAID,
   captainStopRefusal,
   crewStopActivity,
-  leftBacklogActivity,
+  leftBacklogActivitySaid,
   QUEUE_POLICY,
-  QUEUED_ACTIVITY,
+  QUEUED_ACTIVITY_SAID,
   queueClosedRefusal,
   queueMissingRefusal,
   queuePartsRefusal,
   queueStartedBacklogRefusal,
   queueStartedRefusal,
   startedOnActivity,
-  UNQUEUED_ACTIVITY,
+  UNQUEUED_ACTIVITY_SAID,
 } from "@shared/taskQueue";
 import {
   CAPTAIN_PART_REF,
@@ -184,7 +184,7 @@ export class TaskStarts {
       // The link moves the outstanding waits with it (`moveWaits`).
       this.tasks.graph.link(id, fresh.id, "replaced-by", input.actor);
       this.tasks.capture.carryStartAgain(id, fresh.id);
-      this.tasks.note(id, `Started again as ${fresh.key}.`, {
+      this.tasks.note(id, said("recordNoteTaskStartedAgainAs", { key: fresh.key }), {
         actor: input.actor,
         news: true,
         data: {
@@ -292,20 +292,26 @@ export class TaskStarts {
             recoveryAt: null,
             updatedAt: at,
           });
-          const crewLine = input.stop ? crewStopActivity(input.stop) : input.line;
+          const line = input.stop
+            ? crewStopActivity(input.stop)
+            : (input.line ??
+              saidLine(
+                backlogActivitySaid(
+                  input.actor === "captain" ? "captain" : "firstmate",
+                  input.reason,
+                ),
+              ));
           this.writer.addEvent({
             taskId: id,
             at,
             actor: input.actor,
             kind: "note",
-            text:
-              crewLine?.text ??
-              backlogActivity(input.actor === "captain" ? "captain" : "firstmate", input.reason),
+            text: line.text,
             data: {
               backlog: "entered",
               ...(input.reason ? { reason: input.reason } : {}),
-              ...(input.stop ? { crewStop: input.stop, said: crewLine?.said } : {}),
-              ...(input.line ? { said: input.line.said } : {}),
+              ...(input.stop ? { crewStop: input.stop } : {}),
+              said: line.said,
               ...(input.via ? { via: input.via } : {}),
               ...(input.panel ? { panel: input.panel } : {}),
               news: true,
@@ -330,13 +336,15 @@ export class TaskStarts {
           ...(record.startNotice ? { startNotice: null } : {}),
           updatedAt: at,
         });
+        const line = saidLine(op === "queue-task" ? QUEUED_ACTIVITY_SAID : UNQUEUED_ACTIVITY_SAID);
         this.writer.addEvent({
           taskId: id,
           at,
           actor: input.actor,
           kind: "note",
-          text: op === "queue-task" ? QUEUED_ACTIVITY : UNQUEUED_ACTIVITY,
+          text: line.text,
           data: {
+            said: line.said,
             startPolicy,
             ...(input.via ? { via: input.via } : {}),
             ...(input.panel ? { panel: input.panel } : {}),
@@ -377,23 +385,23 @@ export class TaskStarts {
       // beside the basis a first mate's start rested on.
       const line = basis
         ? startedOnActivity(basis, input.crashHeld)
-        : input.crashHeld
-          ? saidLine(
-              said(
-                actor === "captain"
-                  ? "taskRecordLeftBacklogHeldYou"
-                  : "taskRecordLeftBacklogHeldFirstmate",
-              ),
-            )
-          : undefined;
+        : saidLine(
+            input.crashHeld
+              ? said(
+                  actor === "captain"
+                    ? "taskRecordLeftBacklogHeldYou"
+                    : "taskRecordLeftBacklogHeldFirstmate",
+                )
+              : leftBacklogActivitySaid(actor),
+          );
       this.writer.addEvent({
         taskId: id,
         at,
         actor: input.actor,
         kind: "note",
-        text: line?.text ?? leftBacklogActivity(actor),
+        text: line.text,
         data: {
-          ...(line ? { said: line.said } : {}),
+          said: line.said,
           backlog: "left",
           waited: at - record.backlogSince,
           ...(basis ? { basis } : {}),
@@ -436,13 +444,14 @@ export class TaskStarts {
           startNotice: noticeWithoutRoom(record.startNotice),
           updatedAt: at,
         });
+        const line = saidLine(CAPTAIN_STOP_ACTIVITY_SAID);
         this.writer.addEvent({
           taskId: id,
           at,
           actor,
           kind: "note",
-          text: CAPTAIN_STOP_ACTIVITY,
-          data: { captainStop: true },
+          text: line.text,
+          data: { captainStop: true, said: line.said },
           feed: false,
         });
         return { ok: true, changed: true };

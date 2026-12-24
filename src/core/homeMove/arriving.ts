@@ -49,8 +49,7 @@ import { rewriteDatabases } from "../folderMove/rewrite";
 import { hostEnv } from "../hostEnv";
 import { findProgram } from "../integrations/providers/mcp/program";
 import type { SecretCustody } from "../secrets/custody";
-import { keepHalf, readStandbyLock } from "../standby/lock";
-import { makeLock } from "../standby/sealedSecrets";
+import { keepHalf, keepStandbyLock, readStandbyLock } from "../standby/lock";
 import { git, placeMovedPushes } from "../workspace/git";
 import { initRepository } from "../workspace/objectFormat";
 import {
@@ -358,20 +357,12 @@ export class IncomingHomeMove {
     const custody = this.options.lock;
     const dir = this.dirOf(move);
     if (!custody || existsSync(join(dir, ARRIVED_FILE))) return { key: null };
-    const held = await readStandbyLock(custody);
+    const held = await keepStandbyLock(custody);
     if (held === "unavailable") return { key: null };
-    let key = held?.publicKey;
-    if (!key) {
-      const made = makeLock();
-      const bytes = Buffer.from(JSON.stringify(made));
-      try {
-        if ((await custody.write("root", bytes)) !== "stored") return { key: null };
-      } finally {
-        bytes.fill(0);
-      }
+    const { key } = held;
+    if (held.made) {
       mkdirSync(dir, { recursive: true, mode: 0o700 });
-      writePrivate(join(dir, LOCK_MADE_FILE), `${JSON.stringify({ key: made.publicKey })}\n`);
-      key = made.publicKey;
+      writePrivate(join(dir, LOCK_MADE_FILE), `${JSON.stringify({ key })}\n`);
     }
     const half = hybrid ? await keepHalf(custody) : undefined;
     return { key, ...(half && half !== "unavailable" ? { pq: half.publicKey } : {}) };

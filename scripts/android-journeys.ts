@@ -51,6 +51,7 @@ import {
   FOLD_STATES_FILE,
   foldStatesFromZero,
 } from "./android-devices.ts";
+import { adbAsync, adbThroughDrop, BACK_MS, type DeviceList, type LinkWatch, watchLink } from "./android-adb-link.ts";
 import { keepAndroidJourneyPass, readAndroidJourneyPasses } from "./android-journey-passes.ts";
 import {
   DEVICE_BRIDGE_APK,
@@ -220,31 +221,6 @@ function keptReports(kept: string): string[] {
     .map((path) => readFileSync(join(kept, path), "utf8"));
 }
 
-/** One device list the adb server sent, as each device's serial and state, and when the runner read it. */
-export type DeviceList = { at: number; devices: Record<string, string> };
-
-/**
- * Each whole device list in what `adb track-devices` has printed so far, and the bytes of a list not yet whole. The adb
- * server sends the whole list again each time a device's state changes, as four hex digits giving its length in bytes
- * and then one `serial\tstate` line per device, so a link that drops and comes back within a second still shows as
- * lists of their own.
- */
-export function deviceLists(stream: Buffer): { lists: Record<string, string>[]; rest: Buffer } {
-  const lists: Record<string, string>[] = [];
-  let at = 0;
-  while (stream.length - at >= 4) {
-    const prefix = stream.subarray(at, at + 4).toString("latin1");
-    if (!/^[0-9a-f]{4}$/i.test(prefix))
-      throw new Error(`adb track-devices printed ${JSON.stringify(prefix)} where a list's length belongs`);
-    const length = Number.parseInt(prefix, 16);
-    if (stream.length - at - 4 < length) break;
-    const text = stream.subarray(at + 4, at + 4 + length).toString("utf8");
-    lists.push(Object.fromEntries(text.split("\n").filter(Boolean).map((line) => line.split("\t") as [string, string])));
-    at += 4 + length;
-  }
-  return { lists, rest: stream.subarray(at) };
-}
-
 /** A device that left the adb server's list or went from `device` to another state while a class ran. */
 export type LinkDrop = { serial: string; lostAt: number; state: string; backAt?: number };
 
@@ -310,49 +286,6 @@ export function linkLines(
   return [`${testClass}: ${happened.join("; ")}; ${kept}`];
 }
 
-type LinkWatch = {
-  /** Whether a list read since `since` holds a device the watch's first list held online in another state or gone. */
-  droppedSince: (since: number) => boolean;
-  stop: () => Promise<{ lists: DeviceList[]; endedAt?: number }>;
-};
-
-/**
- * Follows the adb server's device list until `stop`. The server pushes each change as it happens, so no drop between two
- * readings is missed, and a watch the server ended on its own (`endedAt`) means the server itself went away.
- */
-function watchLink(): LinkWatch {
-  const child = spawn("adb", ["track-devices"], { stdio: ["ignore", "pipe", "inherit"] });
-  const lists: DeviceList[] = [];
-  let rest: Buffer = Buffer.alloc(0);
-  let stopping = false;
-  let endedAt: number | undefined;
-  child.stdout!.on("data", (chunk: Buffer) => {
-    const at = Date.now();
-    const read = deviceLists(Buffer.concat([rest, chunk]));
-    rest = read.rest;
-    for (const devices of read.lists) lists.push({ at, devices });
-  });
-  const closed = new Promise<void>((done) => {
-    child.once("error", () => done());
-    child.once("close", () => {
-      if (!stopping) endedAt = Date.now();
-      done();
-    });
-  });
-  return {
-    droppedSince: (since) => {
-      const online = Object.entries(lists[0]?.devices ?? {}).filter(([, state]) => state === "device").map(([serial]) => serial);
-      return lists.some(({ at, devices }) => at >= since && online.some((serial) => devices[serial] !== "device"));
-    },
-    stop: async () => {
-      stopping = true;
-      if (child.exitCode === null && child.signalCode === null) child.kill("SIGTERM");
-      await closed;
-      return { lists, endedAt };
-    },
-  };
-}
-
 /**
  * Where each class's adb link record is kept, which the workflow keeps as the job's `android-adb-link-job-<n>` whether
  * the class passed or not, since a class runs on through a drop.
@@ -401,48 +334,6 @@ function gradle(args: string[], env: NodeJS.ProcessEnv = process.env): Promise<n
 /** The app and its instrumented test APK, which `:app:fetchJourneyInputs` builds. */
 const APP_APK = join(REPO, "android/app/build/outputs/apk/debug/app-debug.apk");
 const TEST_APK = join(REPO, "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk");
-
-type AdbAnswer = { status: number | null; stdout: string; stderr: string };
-
-/**
- * One `adb` command that leaves the event loop free while it runs, so the link watch reads each device list as the adb
- * server sends it and keeps its true time.
- */
-function adbAsync(args: readonly string[], timeoutMs = 600_000): Promise<AdbAnswer> {
-  const child = spawn("adb", args, { stdio: ["ignore", "pipe", "pipe"] });
-  let stdout = "";
-  let stderr = "";
-  child.stdout!.on("data", (chunk: Buffer) => (stdout += chunk.toString("utf8")));
-  child.stderr!.on("data", (chunk: Buffer) => (stderr += chunk.toString("utf8")));
-  const limit = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
-  return new Promise((done) => {
-    child.once("error", (error) => done({ status: null, stdout, stderr: `${stderr}${error}` }));
-    child.once("close", (status) => {
-      clearTimeout(limit);
-      done({ status, stdout, stderr });
-    });
-  });
-}
-
-/** How long the runner waits for the emulator to come back after a drop before it calls the class's run lost. */
-const BACK_MS = 180_000;
-
-/**
- * An `adb` step of a class's run. A step that failed while the watch saw the emulator leave is the drop's doing, not
- * the step's, so once the emulator is back the step is sent again; every such step is safe to send twice. A step that
- * failed with the link held fails the class.
- */
-async function adbThroughDrop(watch: LinkWatch, ...args: string[]): Promise<string> {
-  const sent = Date.now();
-  const first = await adbAsync(args);
-  if (first.status === 0) return first.stdout;
-  const back = await adbAsync(["wait-for-device"], BACK_MS);
-  if (back.status === 0 && watch.droppedSince(sent)) {
-    const again = await adbAsync(args);
-    if (again.status === 0) return again.stdout;
-  }
-  throw new Error(`adb ${args.join(" ")} failed: ${first.stderr || first.stdout}`);
-}
 
 /**
  * Runs one instrumented class on the emulator, detached from the adb link (scripts/android-instrument.ts): the app is

@@ -164,5 +164,9 @@
   "panelTitleBatches": "一括プルリクエスト",
   "panelTitleKnowledge": "ナレッジ",
   "panelTitleTasks": "タスク",
-  "panelUnresponsiveLine": "このパネルは応答しなくなりました。"
+  "panelUnresponsiveLine": "このパネルは応答しなくなりました。",
+  "panelViewCaptainMessages": "一等航海士へのメッセージ",
+  "panelViewCardAnswers": "カードでの回答",
+  "panelViewCardThreads": "カードのスレッド",
+  "panelViewCards": "カードと、そこで選んだ内容"
 }

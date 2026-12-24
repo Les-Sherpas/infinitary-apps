@@ -19,6 +19,7 @@ The exception is allowance (INF-9161, the captain's near-floor answer): while a 
 It then goes to another provider's model above the floor or with no reading, and stays on the builder's provider only when every other provider's model there is at or below the floor or on credits, ranking only the builder's models above the floor.
 With the builder's side at or below the floor too, the review goes to another provider as before.
 A model with no reading counts as unknown, never as nearly spent; a review never drops a level for any of this, premium stays out of automatic picks, and pins, a named model and a review's preferred model still come first.
+A review started on a named model is recorded under that model's rule R0, never R9, so Why this model says the person asked for it; when nothing serves the named model, the ladder that takes over still prefers another provider than the builder's.
 The same rule serves this Mac's pool, a computer's own pool, a reopen's route and the repair assessment.
 When the placement changed which model the review got, the routing row saves it as `selection.reviewer` (`kept` on the builder's provider, or `away` from it while a builder-provider model ranked ahead), with the model it passed over, and Why this model names that model.
 A person steers it through the first mate: "review my changes with <model>" becomes a standing direction the reviewer question reads (`docs/decision-models.md`), and "move <task> to <model>" moves one running review (`update_task` `override_model_id`).
@@ -246,6 +247,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Settings → Intelligence → Models offers a reasoning menu beside each model in each used level.
   An explicit provider/model/served-level choice overrides that default, after routing, and keeps its chosen level under Quick care, bounded by the executing backend's capabilities.
   A reasoning effort the captain named for the task (`override_reasoning` on its shape) outranks that choice for this task alone and is treated the same way; the Settings choice is unchanged.
+  Persistent, OpenAI's level above Max, opens at Max and goes as Persistent per request (`docs/model-lists.md`, "Persistent"); Quick care steps a Settings Persistent down to Max, and a Persistent the captain named stays.
   An inherited choice whose derived rigor is Quick moves one offered rung below that clamped level, if possible.
   Standard and reviewed rigor, answers, reviewers and the personal workspace do not step down.
   A named model or premium ask with inherited reasoning still takes the adjustment; an escalation raises the slot first.

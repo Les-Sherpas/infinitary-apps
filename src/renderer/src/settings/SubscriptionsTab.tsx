@@ -37,7 +37,6 @@ import { ComputerAccountGroups } from "./DeviceSignIns";
 import { DECISIONS_ITEM } from "./decisionsLanding";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
 import { ImageGenerationSection } from "./ImageGenerationSection";
-import { LiveVoiceGroup } from "./LiveVoiceGroup";
 import { LIVE_VOICE_ITEM } from "./liveVoiceLanding";
 import { ModelsSection } from "./ModelsSection";
 import { checkModels, offersModelCheck, useModelChecks } from "./modelChecks";
@@ -228,6 +227,11 @@ function webSearchAccountsKey(accounts: readonly AccountView[]): string {
   return accounts
     .map((account) => `${account.providerId}:${account.id}:${account.enabled ? 1 : 0}`)
     .join(",");
+}
+
+/** Whether a setting's first read has answered: with its value, or with the error a failed read leaves. */
+function answered(read: { value: unknown; error: string | null }): boolean {
+  return read.value !== null || read.error !== null;
 }
 
 /** Live voice's and Decisions' reason to read again: an account, its switch or its sign-in changed. */
@@ -829,7 +833,7 @@ export function SubscriptionsTab() {
                       : {}),
                     ...(modelChecks[account.id] ? { modelCheck: modelChecks[account.id] } : {}),
                   })}
-                  foot={{ providers }}
+                  foot={{ providers, setup: { onInstalled: refresh } }}
                   inviteRename={inviteRename}
                   framed={!tabbed}
                 />
@@ -863,10 +867,10 @@ export function SubscriptionsTab() {
             />
           }
           models={
-            // Whenever any model can be placed, a custom API's alone included.
-            routing?.dormantPins?.length ||
-            (snapshot && snapshot.providers.length > 0) ||
-            (slots && slots.models.length + slots.byName.length > 0) ? (
+            // The slots and pins say whether the Live voice list sits inside the Models board
+            // or alone, so the block waits for both: a list drawn alone and then again inside
+            // the board loses the focus Call puts on it, which falls to the page.
+            answered(slotSave) && answered(routingSave) ? (
               <ModelsSection
                 accountsKey={liveVoiceAccountsKey(accounts)}
                 decisionsError={decisionSave.error}
@@ -887,7 +891,11 @@ export function SubscriptionsTab() {
                   slotSave.save(() => window.infinitary.models.setSpeed(key, speed))
                 }
                 onSetReasoning={(key, slot, level) =>
-                  slotSave.save(() => window.infinitary.models.setReasoning(key, slot, level))
+                  slotSave.save(() =>
+                    level === "persistent"
+                      ? window.infinitary.models.setPersistentReasoning(key, slot)
+                      : window.infinitary.models.setReasoning(key, slot, level),
+                  )
                 }
                 onResetSlots={() => {
                   void slotSave.save(() => window.infinitary.models.resetSlots());
@@ -905,10 +913,7 @@ export function SubscriptionsTab() {
                   void decisionSave.save(() => window.infinitary.models.setDecisionUse(request));
                 }}
               />
-            ) : (
-              // Live voice lists every provider even with nothing to place on the board.
-              <LiveVoiceGroup accountsKey={liveVoiceAccountsKey(accounts)} />
-            )
+            ) : null
           }
           webSearch={<WebSearchSection accountsKey={webSearchAccountsKey(accounts)} />}
           imageGeneration={

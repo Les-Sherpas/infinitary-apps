@@ -38,6 +38,7 @@
     "many": "أُلغيت: {count}",
     "other": "أُلغيت: {count}"
   },
+  "taskChecksCannotReadAll": "تعذّرت قراءة كل الفحوصات",
   "taskChecksDidNotStart": "لم يبدأ",
   "taskChecksDidNotStartCount": {
     "plural": "count",

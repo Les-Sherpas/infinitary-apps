@@ -2,6 +2,7 @@ import type { ForgeSignInState } from "@shared/forges";
 import type {
   IntegrationAppChoice,
   IntegrationClientView,
+  IntegrationDiscordView,
   IntegrationDoorView,
   IntegrationEffect,
   IntegrationKind,
@@ -273,6 +274,8 @@ export type IntegrationConnection = {
    * goes through: Settings says so on the row with where to add them.
    */
   outOfCredits?: true;
+  /** A Discord row's bot, for Settings alone (`IntegrationView.discord`). */
+  discord?: IntegrationDiscordView;
 };
 
 /** An action's answer: words for the caller, or a refusal that says why and what to do. */

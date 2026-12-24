@@ -3,7 +3,7 @@ source:
   start:
     "989446edf4bba757"
   "#what-you-need":
-    "d78ccea7d31cbdb1"
+    "f67ebb61aff5f5ea"
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
@@ -54,7 +54,7 @@ description: شغّل Infinitary بأمر على خادم Linux أو حاسوب 
   إذا كنت قد أعددت نائب قبطان هناك بالفعل، فانظر [إذا كان لحاسوبك الآخر نائب قبطان بالفعل](#if-your-other-computer-already-has-a-first-mate).
 - **اشتراك ذكاء اصطناعي.**
   تسجّل الدخول إليه من حاسوبك الآخر في النهاية.
-  إذا كنت تستخدم Claude، فثبّت Claude Code أولًا على الحاسوب الذي بلا شاشة.
+  يمكنك تثبيت Claude Code من حاسوبك الآخر في الإعدادات ← الذكاء.
 
 ## 1. تثبيت Infinitary {#1-install-infinitary}
 

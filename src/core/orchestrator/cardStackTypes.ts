@@ -8,6 +8,7 @@ import type {
 } from "@shared/cards";
 import type { CrewResponse } from "@shared/crewResponses";
 import type { FmEvent } from "@shared/events";
+import type { KeptCardDraft } from "@shared/putOff";
 import type { StepRunner } from "../freeze/passSteps";
 import type { CardStore } from "../storage/cardStore";
 import type { TaskService } from "../tasks/taskService";
@@ -138,6 +139,14 @@ export type CardServiceHost = {
    * recommendation (`CardActions.recommendAgain`).
    */
   recommendAgain?: (card: Card) => void;
+  /**
+   * What the captain left on an open card's draft as its author puts it off,
+   * read before the resolve deletes it (`CardDrafts.kept`); absent, nothing
+   * is kept.
+   */
+  keptDraft?: (cardId: string) => KeptCardDraft | undefined;
+  /** A put-off card came back: what the captain left on it becomes its new opening's draft (`CardDrafts.giveBack`). */
+  giveBackDraft?: (cardId: string, lifecycle: string | undefined, draft: KeptCardDraft) => void;
   /** The app build every observation is stamped with (docs/card-evidence.md). */
   build?: string;
   /**

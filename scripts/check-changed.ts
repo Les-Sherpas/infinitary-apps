@@ -27,7 +27,9 @@ import { rebaseRecheck, recordProof, workingTree } from "./rebase-recheck.ts";
  * typecheck. It is optional: a push's proof is the branch check's own
  * `code-checks` job on GitHub, which runs every step here that can fail
  * (INF-16644's answer; docs/testing.md, "A push's proof"). Each step measures
- * from the base the branch check would (`changeBase`). After a rebase that
+ * from the base the branch check would (`changeBase`), except that the branch
+ * check's size headroom leaves out the lines of a change this one is started
+ * on, which only GitHub's record can name. After a rebase that
  * brought in only others' changes since its last pass it re-checks only what
  * that rebase changed (`rebase-recheck.ts`). Together they take seconds, so
  * they run side by side, as many at once as the job has cores and the
@@ -300,8 +302,8 @@ export function fullCheckSteps({
       command: "node",
       args: ["scripts/release-notes.ts", "change", "--base", base],
     });
-  // The branch check's size headroom, against the same base, uncommitted
-  // edits included.
+  // The branch check's size headroom, uncommitted edits included, and the
+  // lines of any change this one is started on.
   steps.push({
     label: "size headroom",
     command: "node",

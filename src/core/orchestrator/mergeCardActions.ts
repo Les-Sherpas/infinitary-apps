@@ -12,6 +12,7 @@ import {
   overridePasses,
   overrideWords,
 } from "@shared/holds";
+import { said } from "@shared/i18n/said";
 import { storyAtOrigin } from "@shared/presentationDestination";
 import { offersReviewDraft } from "@shared/pullReview";
 import { opensPullRequest } from "@shared/repos";
@@ -472,14 +473,18 @@ export class MergeCardActions {
       // when they differ (INF-3141).
       const offered = builder.delivery?.headSha;
       const at = assigned.head.slice(0, 7);
+      const key = review?.key || reviewId;
+      const newer = offered && offered !== assigned.head ? offered.slice(0, 7) : undefined;
       if (this.core.options.tasks.get(taskId))
         this.core.options.tasks.note(
           taskId,
-          `the app started review ${review?.key || reviewId} of version ${at}${
-            offered && offered !== assigned.head
-              ? `, newer than ${offered.slice(0, 7)} on the merge card`
-              : ""
-          }${assigned.uncommitted ? "; edits not yet committed are not in it" : ""}`,
+          newer !== undefined
+            ? assigned.uncommitted
+              ? said("recordNoteMergeReviewStartedNewerUncommitted", { key, at, newer })
+              : said("recordNoteMergeReviewStartedNewer", { key, at, newer })
+            : assigned.uncommitted
+              ? said("recordNoteMergeReviewStartedUncommitted", { key, at })
+              : said("recordNoteMergeReviewStarted", { key, at }),
           { news: true, data: { reviewTaskId: reviewId } },
         );
       this.toldBuilder(

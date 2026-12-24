@@ -21,6 +21,13 @@ When your first mate lives on a Mac, the line under the list there reads "Kept o
 On a computer that controls it, the line names that Mac instead, such as "Kept on Mac mini, where your first mate lives. Your crew uses them but never sees them."
 On Linux and Windows, it says your crew uses them only with your approval, but any program you run can reach them while your system's secret store is unlocked.
 
+On Linux without a screen, or after a locked start, Infinitary uses the computer’s TPM if it can, once you unlock the keyring.
+Without a secret store, a computer that uses the TPM keeps no keyring copy.
+The TPM opens Secrets at startup.
+Programs running as you can read them from then on.
+Encrypt the disk to protect them if someone takes the computer.
+systemd 250–255: Other members of the tss group can also open them.
+
 Secrets stay on the computer where your first mate lives.
 On a computer that controls your first mate from elsewhere, **Settings**, then **Secrets** shows the same secrets.
 There you can add, replace and forget a secret, end access, review or cancel a waiting request, and export or delete **Use history**.
@@ -246,6 +253,14 @@ With GNOME Keyring, enter the keyring password on the card, even from another co
 With KWallet or KeePassXC, unlock the store on the Linux computer itself.
 The card disappears from every window as soon as Secrets opens.
 
+If the TPM changes or is cleared, choose **Recover Secrets** on the card or in Settings → Secrets and enter your GNOME Keyring password.
+Infinitary locks the keyring to check your password.
+A wrong password leaves it locked.
+Recovery keeps your values but resets saved permissions, Always allowed and approving devices.
+If you forget the password, use KWallet or KeePassXC, or have no usable copy, restore a backup or choose **Start over** in Settings → Secrets. The computer must confirm it’s you. Starting over clears your values. If your computer uses a keyring, Infinitary saves a new recovery copy there. If it’s locked, Infinitary saves the copy the next time it reads Secrets with the keyring open.
+
+If the TPM still opens Secrets but the keyring blocks a replacement, choose **Unlock**, then try again. After a TPM failure on a computer that runs work, sign in to your code host again there.
+
 If your computer's secret store is locked, Secrets shows **Storage locked**, with **Unlock or check again**.
 Requests keep waiting until it opens.
 
@@ -253,7 +268,7 @@ If Secrets could not confirm whether a save was kept, it stops until you restart
 After the restart, Secrets keeps the save only if your secret store took it.
 
 On Linux, a secret store with no keyring yet shows **No keyring**, with **Set up keyring**: your system asks, on the Linux computer itself, for the new keyring's password; choose your login password so the keyring opens each time you log in.
-With no secret store running, Secrets shows **No secret store**: install GNOME Keyring, or turn on the secret store in KWallet or KeePassXC, then press **Check again**.
+If neither a secret store nor the TPM is available, Secrets shows **No secret store**: install GNOME Keyring, or turn on the secret store in KWallet or KeePassXC, then press **Check again**.
 A card asking you to add a secret shows the same step in place of **Save secret**.
 
 If your first mate lives on a Linux computer with no screen, the secret store's own prompt has nowhere to show.

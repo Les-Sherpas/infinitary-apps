@@ -12,6 +12,10 @@ export type ContractDependency = {
   includeTests?: true;
 };
 
+/** The migrations list, the generated order after it, and each step in a file of its own. */
+const isMigrationLedger = (path: string): boolean =>
+  /^src\/core\/storage\/(migrations|migrationOrder\.generated|migration-steps\/[^/]+)\.ts$/.test(path);
+
 /**
  * Explicit indirect contracts that capped two-hop reach does not cover:
  * hub middle modules (> TWO_HOP_IMPORTER_CAP test importers), chains of
@@ -91,6 +95,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/idleLadder.served.test.ts",
       "src/core/orchestrator/idleLadder.waits.test.ts",
       "src/core/orchestrator/modelSwitch.test.ts",
+      "src/core/orchestrator/persistentAsk.test.ts",
       "src/core/orchestrator/restingBuilder.test.ts",
       "src/core/orchestrator/settleOwners.autonomy.test.ts",
       "src/core/orchestrator/spentStarts.rule.test.ts",
@@ -178,7 +183,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   },
   {
     owns: (path) =>
-      path === "src/core/storage/migrations.ts" || path === "src/core/storage/schemaMigrations.ts",
+      isMigrationLedger(path) || path === "src/core/storage/schemaMigrations.ts",
     readers: [
       "src/core/storage/decisionMigrations.test.ts",
       "src/core/storage/inboxMigrations.test.ts",
@@ -255,6 +260,16 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       path === "src/core/orchestrator/changePublication.ts" ||
       path === "src/core/orchestrator/changeContext.ts",
     readers: ["src/core/placed/placedWorkingCopies.test.ts"],
+  },
+  // Entry folders a test loads by listing them (scripts/entries.ts), which the
+  // import walk does not follow.
+  {
+    owns: (path) => path.startsWith("tests/firstmate-ledger/"),
+    readers: ["tests/firstmate-fixed-context.test.ts"],
+  },
+  {
+    owns: (path) => /^scripts\/live-voice\/(calls|cards)\//.test(path),
+    readers: ["tests/live-voice-score.test.ts", "tests/live-voice-words.test.ts"],
   },
   // The fixed-context ledgers pin the tool words served to the first mate
   // and a crewmate, through the supervisor and its tool modules (widened to
@@ -545,9 +560,11 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     readers: ["src/core/core.projects.test.ts"],
   },
   // The thread migrations read cardThreadRows through cardStore and
-  // tests/helpers/cardServiceHarness.ts (three hops).
+  // tests/helpers/cardServiceHarness.ts (three hops), and cardStore itself
+  // through that harness, which has more test importers than TWO_HOP_IMPORTER_CAP.
   {
-    owns: (path) => path === "src/core/storage/cardThreadRows.ts",
+    owns: (path) =>
+      path === "src/core/storage/cardThreadRows.ts" || path === "src/core/storage/cardStore.ts",
     readers: ["src/core/storage/cardThreadMigrations.test.ts"],
   },
   // CardStore is a hub over TWO_HOP_IMPORTER_CAP, so its thread and evidence
@@ -999,6 +1016,21 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "src/core/orchestrator/answerDelivery.ts",
     readers: ["src/core/orchestrator/firstmateAgent.deliveryCards.test.ts"],
   },
+  // These tests pin refusals that cardLint.ts words and reach it only through the first
+  // mate's or the crew's harness, past the import walk: a reworded refusal of a first
+  // mate's card beside a crewmate's card passed its branch check and failed merge batch
+  // #2659 (INF-16917). Its own test pins only some of the same words.
+  {
+    owns: (path) => path === "src/core/pi/cardLint.ts",
+    readers: [
+      "src/core/orchestrator/cardActions.merge.test.ts",
+      "src/core/orchestrator/crewmateCards.completion.test.ts",
+      "src/core/orchestrator/firstmateAgent.actions.test.ts",
+      "src/core/orchestrator/firstmateAgent.capture.test.ts",
+      "src/core/orchestrator/firstmateAgent.delivery.test.ts",
+      "src/core/orchestrator/firstmateAgent.deliveryCards.test.ts",
+    ],
+  },
   // src/shared/cards.ts re-exports what a card's footer click carries from
   // src/shared/cardAnswers.ts and is a hub over TWO_HOP_IMPORTER_CAP, so the tests
   // that name those exports through it, parse or call them as they run, browser tests
@@ -1227,7 +1259,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   // (a hub over TWO_HOP_IMPORTER_CAP), which runs migrations and builds indexes.
   {
     owns: (path) =>
-      path === "src/core/storage/migrations.ts" ||
+      isMigrationLedger(path) ||
       path === "src/core/storage/schemaMigrations.ts" ||
       path === "src/core/storage/queryIndexes.ts",
     readers: [

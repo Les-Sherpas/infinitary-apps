@@ -1,3 +1,4 @@
+import { englishOf } from "@shared/i18n/said";
 import type { MergeReview } from "@shared/mergeReview";
 import { describe, expect, it, vi } from "vitest";
 import { BatchHostForge, commitId, standInGit } from "../../../tests/helpers/batchHost";
@@ -1421,7 +1422,7 @@ describe("an approval that ends while its change waits, wired to the task record
         .timeline(EXPORT.id)
         .filter((event) => event.kind === "note")
         .map((event) => event.text),
-    ).toContain(BATCH_WORDS.clashMerged);
+    ).toContain(englishOf(BATCH_WORDS.clashMerged));
   });
 
   it("leaves a clash that ends at a merge to the kept merge while the approval stands", async () => {

@@ -486,6 +486,20 @@ async function readStored(path: string): Promise<Stored | undefined> {
   }
 }
 
+/** The copy has no trusted head. Authenticate its directory, never import its rules. */
+export async function copiedHome(dir: string, keys: RootKeys): Promise<string | undefined> {
+  for (const name of ["authority.json", "authority.next.json"]) {
+    const stored = await readStored(join(dir, name));
+    if (
+      stored &&
+      keys.verify("authority", canonical(stored.authority), stored.mac) &&
+      validAuthority(stored.authority)
+    )
+      return stored.authority.home;
+  }
+  return undefined;
+}
+
 /** Unchanged members must keep their order and multiplicity as well as their fields. */
 function isSubsequence<T>(current: readonly T[], next: readonly T[]): boolean {
   let at = 0;

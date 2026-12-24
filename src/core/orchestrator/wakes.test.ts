@@ -7,6 +7,7 @@ import {
   answerRepairOnce,
   BROWSER_GONE_OPENING,
   isCardClosedSteer,
+  THREAD_STEER_PREAMBLE,
 } from "./captainWakes";
 import { crewHoldWays, idleStallWays } from "./holds";
 import {
@@ -15,6 +16,7 @@ import {
   IDLE_STEP_NUDGE_TEXT,
   IDLE_THREAD_NUDGE_TEXT,
   idleNudge,
+  isIdleNudge,
 } from "./idleWakes";
 import { REVIEW_FIX_RULES, renderRigorSection } from "./intentBrief";
 import { jobBoundWake } from "./jobWakes";
@@ -149,6 +151,28 @@ describe("renderWake", () => {
     expect(noted).not.toContain("completion card -");
     expect(renderWake(idleNudge(false, undefined, true, [], true))).toBe(IDLE_STEP_NUDGE_TEXT);
     expect(renderWake(idleNudge(true, undefined, false, [], true))).toBe(IDLE_THREAD_NUDGE_TEXT);
+  });
+
+  // INF-15681: the replay plays a nudge its recording never saw as a silent
+  // turn, so each form the ladder sends reads as a nudge, and no other steer does.
+  it("reads every form of the ladder's nudge, and no other steer, as a nudge (INF-15681)", () => {
+    const note = { id: "card-t1-out", title: "Released 0.1.30" };
+    const stop = { on: "checks" as const, head: "4a2a7a4582d", red: ["lint"] };
+    const forms = [
+      idleNudge(),
+      idleNudge(true),
+      idleNudge(true, undefined, false, [note], false, true),
+      idleNudge(false, note),
+      idleNudge(false, note, true),
+      idleNudge(false, note, false, [], true),
+      idleNudge(false, undefined, true),
+      idleNudge(false, undefined, false, [], true),
+      idleNudge(false, undefined, false, [], false, false, stop),
+    ];
+    expect(forms.filter((nudge) => !isIdleNudge(renderWake(nudge)))).toEqual([]);
+    const card = { id: "card-t1-answer", title: "The answer" };
+    expect(isIdleNudge(renderWake({ facts: { kind: "card-closed", card } }))).toBe(false);
+    expect(isIdleNudge(THREAD_STEER_PREAMBLE)).toBe(false);
   });
 
   it("a legacy card-closed wake never instructs its author to finish", () => {

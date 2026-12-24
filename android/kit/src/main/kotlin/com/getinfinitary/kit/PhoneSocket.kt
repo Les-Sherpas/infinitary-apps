@@ -3,11 +3,16 @@ package com.getinfinitary.kit
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ClosedReceiveChannelException
+import kotlinx.coroutines.delay
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
 import okhttp3.Response
 import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 import okhttp3.internal.ws.RealWebSocket
 import okio.ByteString
+import okio.utf8Size
 
 /** The connection's socket: a WebSocket to the computer, or a test's stand-in. The session reads both alike. */
 interface PhoneSocket {
@@ -22,6 +27,9 @@ interface PhoneSocket {
     /** Sends one text message; throws once the socket has ended. */
     fun send(text: String)
 
+    /** Returns once every message sent so far is written out to the network, or the socket ended. A stand-in has no network to wait on. */
+    suspend fun written() {}
+
     /** The next text message, in arrival order; throws `PhoneSocketEnded` once the socket ended. */
     suspend fun receive(): String
 
@@ -35,6 +43,15 @@ interface PhoneSocket {
     val closeCode: Int?
 
     fun cancel(code: Int = 1001)
+}
+
+/** One request as the computer reads it; one longer than a message may be is refused before anything is sent. */
+internal class PhoneInvocation(val id: Int, channel: String, args: List<JsonElement>) {
+    val text = PhoneJson.write(PhoneJson.obj("t" to JsonPrimitive("invoke"), "id" to JsonPrimitive(id), "channel" to JsonPrimitive(channel), "args" to JsonArray(args)))
+
+    init {
+        if (overLimit(text, minOf(PhoneContract.maxFrameBytes, PhoneSocket.MOST_BYTES))) throw PhoneError.Refused(PhoneMessages.`phoneComposerTooLong`())
+    }
 }
 
 class PhoneSocketEnded(val code: Int?, cause: Throwable? = null) : Exception("The connection ended", cause)
@@ -89,8 +106,19 @@ internal class OkHttpPhoneSocket(private val maxBytes: Int) : PhoneSocket {
         messages.close()
     }
 
-    override fun send(text: String) {
+    /** The UTF-8 bytes of every message OkHttp took, the unit its `queueSize` counts those not yet written in. */
+    private var taken = 0L
+
+    // One lock holds the count and OkHttp's queue together, so `written` never reads one without the other.
+    override fun send(text: String) = synchronized(this) {
         if (ended != null || !socket.send(text)) throw PhoneSocketEnded(code, ended)
+        taken += text.utf8Size()
+    }
+
+    /** OkHttp says how much still waits but never when a message has gone, so this looks again until it has. */
+    override suspend fun written() {
+        val upTo = synchronized(this) { taken }
+        while (ended == null && synchronized(this) { taken - socket.queueSize() } < upTo) delay(WRITTEN_LOOK_MS)
     }
 
     override suspend fun receive(): String = try {
@@ -129,6 +157,11 @@ internal class OkHttpPhoneSocket(private val maxBytes: Int) : PhoneSocket {
     override fun cancel(code: Int) {
         if (!socket.close(code, null)) socket.cancel()
         end(null)
+    }
+
+    private companion object {
+        /** Well inside the 100 ms between two pieces of a call's speech. */
+        const val WRITTEN_LOOK_MS = 20L
     }
 }
 

@@ -8,6 +8,7 @@ import { CREW_WRITE_TURN_MS } from "../batches/turns";
 import { BATCH_TURN_WORDS } from "../batches/words";
 import { type ForgePull, presentationCommitMessage } from "../forge";
 import { currentRequest, RequestLimit } from "../session/requestLimit";
+import { ChangePresentations } from "./changePresentations";
 import { BATCH_OPEN_WORDS } from "./changePublication";
 import { BATCH_DECLARATION_WORDS } from "./checkChangeTool";
 import { MERGE_CARD_WORDS } from "./mergeCardSteps";
@@ -107,6 +108,62 @@ async function heldBatch(crew: ReturnType<typeof crewHome>) {
   await at.pass();
   expect(at.open()?.hold).toMatchObject({ reason: "checks", checks: ["unit-tests"] });
 }
+
+// Intent: INF-17141's proposals A and B, after 48 open_change calls on Dec 23 ended at the home's
+// limit with the step "starting", most for changes no approval had put in any batch.
+describe("open_change for a change no approval put in its project's batches", () => {
+  it("confirms the story at once while a pass runs, and the merge card's walk finds it confirmed", async () => {
+    const crew = crewHome();
+    const { at } = crew;
+    await heldBatch(crew);
+    at.prepare();
+    const before = at.batches.record(REPO);
+
+    const answer = await crew.slowPass();
+    const opened = await crew.open(1);
+    expect(opened).toBe(BATCH_OPEN_WORDS.confirmed(BRANCH));
+    expect(at.batches.record(REPO)).toEqual(before);
+    expect(await crew.walk()).toEqual({
+      did: [],
+      ready: { revision: 1, title: STORY.title, head: HEAD },
+    });
+    await answer();
+  });
+
+  it("names the step it is at while the host or the story's confirmation does not answer", async () => {
+    const crew = crewHome();
+    const { at } = crew;
+    at.prepare();
+    const steps = () => crew.requests.steps(TASK).map(({ step }) => step);
+    const { changeFor } = at.forge;
+    let answerHost = () => {};
+    at.forge.changeFor = async (...asked: Parameters<typeof changeFor>) => {
+      await new Promise<void>((resolve) => {
+        answerHost = resolve;
+      });
+      return changeFor.apply(at.forge, asked);
+    };
+    let confirm = () => {};
+    const { confirmBranch } = ChangePresentations.prototype;
+    const confirming = vi
+      .spyOn(ChangePresentations.prototype, "confirmBranch")
+      .mockImplementation(async function (this: ChangePresentations, ...asked) {
+        await new Promise<void>((resolve) => {
+          confirm = resolve;
+        });
+        return confirmBranch.apply(this, asked);
+      });
+
+    const opened = crew.open(1);
+    await vi.waitFor(() => expect(steps()).toEqual(["reading the pull request"]));
+    at.forge.changeFor = changeFor;
+    answerHost();
+    await vi.waitFor(() => expect(steps()).toEqual(["confirming the story"]));
+    await vi.waitFor(() => expect(confirming).toHaveBeenCalled());
+    confirm();
+    expect(await opened).toBe(BATCH_OPEN_WORDS.confirmed(BRANCH));
+  });
+});
 
 describe("a crewmate's write to its project's batches that waited 2 minutes behind a pass", () => {
   it("answers show_merge_card that nothing was recorded, keeps the batch's words, and confirms the revised story on the next call", async () => {

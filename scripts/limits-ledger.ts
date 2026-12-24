@@ -66,6 +66,13 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a hook's output past 64 KiB per stream is not read; its exit code still decides, and the hook writes its answer first",
     ),
   },
+  "src/shared/reasoning.ts": {
+    // The captain picked a 24-hour Persistent time budget on its live check.
+    PERSISTENT_BUDGET_MS: {
+      rests: "consent",
+      way: "past it the crewmate carries on at Max and the record says so; the captain names another effort for the task, or names Persistent anew after one, which starts a new budget",
+    },
+  },
   "src/shared/planParts.ts": {
     PLAN_PART_GOAL_MAX: record(
       "shorten the part's goal to 2,000 characters or fewer, named in emit_card's parts description and its refusal",
@@ -213,6 +220,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       rests: "consent",
       way: "an answer past 16 MB is read as a failed request, which the crewmate reads in fixed words and may ask again",
     },
+  },
+  // A call turn's push crosses the connection to the phone in one message; its schema bounds each text field.
+  "src/shared/liveVoice.ts": {
+    CALL_TURN_TEXT_MAX: physical(
+      "the turn's text is cut to its first 20,000 characters; the captain's ask and the first mate's answer stay whole in the conversation",
+    ),
   },
   // A live voice model list or session token from Google is a few kilobytes; the bound keeps a broken answer out of memory.
   "src/core/call/liveVoiceKeys.ts": {
@@ -525,7 +538,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest lines drop so the file on disk stays small; the newest stalls are kept",
     ),
     PASS_RECORD_MAX_LINES: physical(
-      "the oldest passes drop so the file on disk stays small; the newest day is kept",
+      "the oldest passes drop once the file is a tenth over, so it stays small; the newest day is kept",
     ),
   },
   "src/core/freeze/memoryRecorder.ts": {
@@ -638,6 +651,17 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "the address is refused in words naming 1024 to 65535; serve it on a higher port, or the administrator lifts restrictLoopbackMcp",
     },
     MCP_LOOPBACK_PORT_MAX: physical("no port is higher; the refusal names 1024 to 65535"),
+  },
+  // A Discord attachment is held whole in the core's memory between Discord and the hand-over folder.
+  "src/core/integrations/providers/discord/discordActions.ts": {
+    ATTACHMENT_MAX: physical(
+      "save_attachment refuses a larger file before fetching it, in words that ask the captain to download it from Discord",
+    ),
+  },
+  // Discord's own API: a bot's message holds at most 2,000 characters, and one read of a channel lists at most 100.
+  "src/shared/discord.ts": {
+    DISCORD_MESSAGE_MAX: outside("the crew splits longer words into several messages"),
+    DISCORD_READ_MAX: outside("the crew reads further with before, after or around"),
   },
   "src/core/integrations/providers/mcp/store.ts": {
     SCOPE_MAX: outside(
@@ -1070,6 +1094,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/main/host/claudeKeychainTool.ts": {
     MAX_OUTPUT: physical("the read counts as incomplete or untrusted; the next refresh retries"),
   },
+  "src/main/host/linuxCredentials.ts": {
+    MAX_REPLY_BYTES: physical(
+      "a larger systemd reply refuses the seal; repair the service and restart",
+    ),
+  },
   "src/main/host/linuxSecretCustody.ts": {
     KEYRING_PROMPT_LIMIT_MS: physical("Unlock cancels the store's prompt and stops waiting on it, and the card offers Set up keyring again, whose next press opens a fresh prompt"),
   },
@@ -1384,6 +1413,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/shared/sql.ts": {
     SQL_LIMITS: physical("cut at a whole row, marked truncated; a narrower query reads more"),
+    SQL_AGENT_LIMITS: outside(
+      "a query stops inside the agent's three-second shell, which ends a longer call; a narrower query, or a crewmate's --out of a paged query, reads more",
+    ),
   },
   "src/shared/sshConnection.ts": {
     SSH_MESSAGE_MAX_BYTES: physical("a longer line ends the SSH session; the app's own lines stay short"),

@@ -433,6 +433,12 @@ export class Shell {
     return this.mode?.kind === "beside" ? this.mode.beside.startHere() : false;
   }
 
+  commandDetails() {
+    return this.mode?.kind === "beside" && !this.shownView()
+      ? this.mode.beside.commandDetails()
+      : null;
+  }
+
   /**
    * Restart it, on the notice over the window opened beside a command that
    * runs and does not answer (docs/run.md, "A command that runs and does
@@ -1078,6 +1084,7 @@ export class Shell {
     const workDir = primary ? this.options.work?.dataDir : undefined;
     const signal = this.options.policy?.remoteAccessSignal(["computer-windows"]);
     const view: ViewBackend = new ViewBackend({
+      chooseBrowserFiles: this.options.chooseBrowserFiles,
       ...(signal ? { remoteAccessSignal: signal } : {}),
       // Reached over that Mac's own SSH, it dials the route its work keeps.
       ...(workDir && record.grant.via === "ssh"

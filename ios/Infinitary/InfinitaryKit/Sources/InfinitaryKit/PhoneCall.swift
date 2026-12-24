@@ -134,6 +134,7 @@ struct PhoneCallsShown: Decodable, Sendable { let shown: Bool }
     /// `none`, `ready` or `unavailable`: the live voice model picked on the home.
     func liveVoiceState() async throws -> String
     func startCall(card: String?) async throws -> PhoneCallStarted
+    /// Returns once the phone has written the speech out to the network; it never waits for the home's answer.
     func sendSpeech(_ callID: String, _ pcm: Data) async throws
     func showOnCall(_ callID: String, card: String?) async throws
     /// Where the phone plays the voice now (`inf:call:output`); a home without `call-output` is told nothing.
@@ -291,8 +292,8 @@ struct PhoneCallCaptions {
         /// Speech that came before the loudspeaker was open.
         var early: [Data] = []
         var card: String?
-        /// Pieces of speech sent that the home has not answered.
-        var unanswered = 0
+        /// Pieces of speech the phone has not written out to the network.
+        var unsent = 0
         /// Where the voice played as the home was last told.
         var output: PhoneCallOutput?
         /// The newest move's run: moves run one after another, in the order the voice made them.
@@ -308,8 +309,10 @@ struct PhoneCallCaptions {
     @ObservationIgnored private var gate = PhoneSpeechGate()
     @ObservationIgnored private var captions = PhoneCallCaptions() { didSet { if caption != captions.shown { caption = captions.shown } } }
 
-    /// Past two seconds of speech the home has not answered, new speech is dropped rather than heard late.
-    static let unansweredPieces = 20
+    /// Past two seconds of speech still waiting to leave the phone, new speech is dropped rather than heard late. The
+    /// home's answers say nothing of that: they come behind whatever the home is sending, such as a long board, and
+    /// counting them dropped speech the network was carrying on time.
+    static let unsentPieces = 20
 
     public init() {}
 
@@ -449,11 +452,11 @@ struct PhoneCallCaptions {
     }
 
     private func hear(_ call: Attempt, _ samples: [Float]) {
-        guard !call.over, call.sound, let id = call.id, let piece = gate.hear(samples), call.unanswered < Self.unansweredPieces else { return }
-        call.unanswered += 1
+        guard !call.over, call.sound, let id = call.id, let piece = gate.hear(samples), call.unsent < Self.unsentPieces else { return }
+        call.unsent += 1
         Task { [link] in
             try? await link?.sendSpeech(id, piece)
-            call.unanswered -= 1
+            call.unsent -= 1
         }
     }
 

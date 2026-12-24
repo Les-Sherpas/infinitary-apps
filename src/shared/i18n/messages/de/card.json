@@ -305,6 +305,10 @@
   "cardEndedLineCrewmateReason": "Sein Crewmitglied hat diese Karte beendet: {reason}. Nichts darauf wartet auf dich.",
   "cardEndedLineFirstmate": "Dein erster Offizier hat diese Karte beendet. Nichts darauf wartet auf dich.",
   "cardEndedLineFirstmateReason": "Dein erster Offizier hat diese Karte beendet: {reason}. Nichts darauf wartet auf dich.",
+  "cardEndedPutOffCloseLine": "Durch deine Antwort verschoben, bis {task} abgeschlossen ist. Dann kommt sie wieder.",
+  "cardEndedPutOffEventLine": "Durch deine Antwort verschoben bis zu einem Ereignis von {source}. Dann kommt sie wieder.",
+  "cardEndedPutOffTimeLine": "Durch deine Antwort verschoben bis {time}. Dann kommt sie wieder.",
+  "cardEndedPutOffWordLine": "Durch deine Antwort verschoben, bis du es sagst. Dein erster Offizier holt sie zurück, wenn du darum bittest.",
   "cardEndedSettledLine": "Durch deine Antwort entschieden: {reason}. Nichts darauf wartet auf dich.",
   "cardFileInChange": "in der Änderung",
   "cardFileInFolder": "im Ordner {folder} gesichert",
@@ -606,6 +610,11 @@
     "other": "{count} weitere Abschnitte"
   },
   "cardRevisionLineNamed": "„{name}“",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "one": "„{name} {number}“",
+    "other": "„{name} {number}“"
+  },
   "cardRevisionLinePreview": "Vorschau",
   "cardRevisionLineQuestion": "Frage",
   "cardRevisionLineQuiet": "{parts} geändert; Frage und Auswahl unverändert",
@@ -731,6 +740,7 @@
   "cardSinceSeenApproved": "Du hast eine frühere Version genehmigt · {when}",
   "cardSinceSeenChose": "Du hast „{button}“ gewählt · {when}",
   "cardSinceSeenSaw": "Seit der Karte, die du gesehen hast · {when}",
+  "cardSkipStripCallLine": "{change} bei {version} · Squash · überspringt",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "{place} sagt, dass deine Anmeldung vom Regelsatz {names} ausgenommen ist, daher wendet es keine seiner Regeln auf dieses Zusammenführen an.",

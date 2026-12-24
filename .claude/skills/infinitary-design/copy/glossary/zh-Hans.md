@@ -34,6 +34,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Approves secret uses (switch) | 批准机密使用 | The computer's Settings → Devices should show the same words. |
 | Ask first | 先询问 | a Crew actions mode |
 | Asks you (the other choice of that setting) | “询问你” | |
+| assessment (a repair's) | 评估 |  |
 | audit log / audit event (sent to an organization's collector) | 审计日志 / 审计事件 | What the crew did outside a person's projects, as the administrator guide names it. |
 | Automatic review | 自动审查 | a Crew actions mode |
 | Automation / an automation | 自动化 | The Settings section and one scheduled prompt alike, counted with 项. |
@@ -42,6 +43,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | batch (your approved changes, combined) | 这批改动 | 批量 stays the adjective in 批量检查 and 批量拉取请求. |
 | batched pull request | 批量拉取请求 | |
 | borderless (a game's display mode) | 无边框 | As games name it in their display settings. |
+| bot (a Discord bot) | 机器人 | Discord's own Simplified Chinese word. |
 | branch | 分支 | |
 | bring up to date | 更新到最新 | Used instead of rebase and conflict where the app speaks. |
 | budget (an account's spending budget) | 预算 / 支出预算 | An amount in US dollars per day, week or month; kept apart from 额度 (a plan's allowance). |
@@ -77,6 +79,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | crew sections (a runbook's) | 船员章节 | What a runbook tells its crewmates. |
 | Crew use (a secret's label for Always allowed or Asks you) | 船员使用 | |
 | crewmate | 船员 | One helper of the first mate. |
+| critique (a plan's) | 评审 |  |
 | custom API (a connection the person adds) | 自定义 API | The Accounts form and its chip; a saved one is a 连接 (connection), and Disconnect is 断开连接. |
 | decision (a card kind) | 决定 | |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 决定卡片 / 问我 / 推荐默认 / 自动决定 | |
@@ -120,6 +123,8 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | gate (the checks work passes before it merges) | 把关 | The same word as the Rigor setting: 不经过任何把关. |
 | Group Policy (Windows) | 组策略 | Microsoft's own Simplified Chinese name. |
 | guest (an anonymous viewer of a shared card) | 访客 | “访客 3”. |
+| guidance (words held for a crewmate) | 引导 |  |
+| hand-over folder | 交接文件夹 |  |
 | harness (what the first mate and crew run in) | 运行环境 | Infinitary itself, as against the programs it runs models through. |
 | header (an extra request header) | 请求头 | Short form of 请求标头, as Chinese developer docs say it. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
@@ -139,6 +144,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Intelligence | 智能 | |
 | issue (where the project lives) | 议题 | |
 | join (the phone joins a computer) | 连接 |  |
+| kept job (a task left running) | 作业 |  |
 | key (an integration's key) | 密钥 | Named by its place, such as Linear 密钥, instead of token or secret. |
 | keyring (a Linux secret store's) | 密钥环 | The store's own container for secrets, as GNOME Keyring names it. |
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | 计划、调研、查询、复现、实现、修复、维护、审查、运维、不明确 | Usage's kinds; step label “1 类型”. |
@@ -158,6 +164,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | MCP service (one turned on in a Google Cloud project) | MCP 服务 | “Gmail 的 MCP 服务”; on and off are 开启 and 关闭. |
 | median (Usage, Cost per task) | 中位数 | The middle task of a week's finished tasks; never "average". |
 | merge | 合并 | |
+| Merge anyway (a merge card's button on failed checks) | 仍然合并 | |
 | merge queue (the host's own) | 合并队列 | |
 | merged locally | 本地合并 | |
 | Merges on its own / Asks first | 自动合并 / 先询问 | Used instead of autonomy. |
@@ -180,6 +187,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | panel | 面板 | |
 | part (of a program or task) | 部分 / 组成部分 | |
 | passcode (iOS) | 密码 | iOS's word. |
+| Persistent (OpenAI's reasoning level, after Max) | Persistent | OpenAI's own name for the level, kept in English as Ultrafast and Fast are. |
 | personal context | 个人背景 | What the person tells the first mate about themselves, kept in Knowledge. |
 | phone | 手机 | |
 | pin (a task) | 固定 | As for a pinned model. |
@@ -192,6 +200,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | polkit authentication agent (Linux, the desktop program that asks for the password) | polkit 身份验证代理 | The technical name Linux guides use; never an AI agent (智能体). |
 | port (a computer's SSH port) | 端口 | |
 | PR #N | PR #N | Kept as is in mono. |
+| practice version (of the next batch) | 预演版本 |  |
 | press (a button) / press (a key) | 点击 / 按 | |
 | priority: urgent / high / normal / low (a task's) | 紧急 / 高 / 普通 / 低 | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | private network | 私有网络 | A network that joins computers wherever they are. |
@@ -221,9 +230,11 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | report (flag a model's words, the phone's Report) | 举报 | “举报这张卡片”“发送举报”. Not a crewmate's report (汇报). |
 | report (of a shared page, to Infinitary) | 举报 | A report about a shared page, kept apart from 汇报. |
 | repository (one of a project's) | 仓库 | GitHub's own Simplified Chinese word; 「添加仓库」「2 个仓库」. Names one of a project's repositories; what work belongs to stays 项目. |
+| required action (a step only you can take) | 所需操作 |  |
 | reset (Infinitary on this computer) | 重置 | Settings → General's row that deletes everything the app keeps on this computer; distinct from 清除, which clears tasks only. |
 | review (the reviewer's pass) | 审查 | |
 | Review carefully (a merge card's button) | 仔细审查 | Raises the task to 谨慎. |
+| Review carefully (a merge card's button) | 仔细审查 | |
 | reviewer (Automatic review's) | 审查者 | The decision model that checks an action under Automatic review. |
 | revision (of a record) | 修订 | 修订 {revision}. |
 | rigor levels: Quick, Default, Careful | 快速、默认、谨慎 | A record cell reads 快速把关, and a settings line reads 把关：谨慎. |
@@ -239,11 +250,13 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Secrets approvals (the phone's Settings row) | 机密批准 | Under This phone. |
 | send back (a change out of a batch) | 退回 | |
 | server (a custom API's) | 服务器 | Only for the custom API's server, never for a computer of the person's. |
+| server (a Discord server) | 服务器 | Discord's own word for a community, never a computer of the person's. |
 | Set by your organization (Settings → General) | 由你的组织设置 | The section a managed computer shows. |
 | Settings | 设置 | |
 | sign-in / sign in | 登录 | Used instead of token, OAuth or credential. |
 | Signed-in sites (Settings → Secrets) | 已登录的网站 | The sites the crew's browser stays signed in to. |
 | skills (an agent's) | 技能 | |
+| squash (the host's merge method) | 压缩合并 | GitHub's Chinese docs. |
 | standing direction | 长期指引 | 指引 with 长期 for standing. |
 | standing reply (your words kept on a task, which pass its holds) | 有效回复 | |
 | start | 开始 | |
@@ -251,6 +264,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Startup disk | 启动磁盘 | The system volume, not a user-chosen disk name. |
 | Steer (button) | 引导 |  |
 | stop | 停止 | |
+| stop command (one a task registered) | 停止步骤 |  |
 | story (a change's) | 改动说明 | |
 | subscription | 订阅 | |
 | System resource scheduler (a computer's switch; heavy runs wait their turn) | 系统资源调度器 | The per-computer switch under 工作时; 调度器 is the usual word for a scheduler. |
@@ -268,12 +282,14 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | the code (the join code to scan) | 二维码 |  |
 | the project's host | 项目的托管平台 | |
 | the record (a task's record) | 记录 / 任务记录 | |
+| the task's lane (where its guidance waits) | 任务的队列 |  |
 | Theme: Device / Dark / Light | 主题：跟随设备 / 深色 / 浅色 |  |
 | this computer | 这台电脑 | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | 这台手机; 这台 iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (on a card) | 讨论 | Short and plain, used for a card's replies. |
 | token (a collector's) | 令牌 | What a headers command prints for the collector. |
 | token (a custom API's token command) | 令牌 | Only on that form, where the person chose a command that prints one; model sizes stay "token" as on the usage line. |
+| token (a Discord bot's) | 令牌 | 机器人令牌, as Discord's Chinese pages name it; its Reset Token button stays English. |
 | token (on the Usage page) | token | Billable tokens stay as token, as in the first-run check line. |
 | top bar | 顶部栏 | The bar across the top of the window. |
 | turn (one answer a model serves) | 一轮 | “处理这一轮”. |
@@ -285,6 +301,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | version | 版本 | Used instead of SHA, hash or head. |
 | vote (on a shared card's options) | 投票、票 | A count takes 票: “{count} 票”. |
 | waiting on others (sub-line under Working) | 等待他人 | |
+| warm working copy | 预先准备好的工作副本 |  |
 | watch (on a crewmate's change while its checks run) | 关注 | “结束关注”. |
 | web search (Settings > Intelligence list) | 网页搜索 | Exa Free keeps its own name. |
 | where the project lives | 项目托管处 | Used instead of remote, origin or upstream. |

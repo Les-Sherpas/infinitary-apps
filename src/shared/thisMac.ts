@@ -329,6 +329,10 @@ export const thisMacSchema = z.discriminatedUnion("role", [
 ]);
 export type ThisMac = z.infer<typeof thisMacSchema>;
 
+export function screenSharingHost(window: ThisMac | null, mac: boolean): string | null {
+  return mac && window?.role === "view" ? window.address : null;
+}
+
 /**
  * How joining another Mac with a pasted link went (docs/view.md). A refusal
  * names what happened, never the link: `not-a-link` text that is not one,

@@ -6,6 +6,7 @@ import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
+import { closeInterruptedSetups } from "./accounts/clientSetup";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
 import { initAttachmentsDir } from "./attachments";
@@ -19,8 +20,9 @@ import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./clau
 import { claudeCrewMode } from "./claude/claudePermissionMode";
 import { lateSavedResetCalls, type SavedResets } from "./codex/savedResets";
 import type { Computer, SignInsNow } from "./computers/computers";
+import { FOLDER_BUNDLE_CHANGE, folderComputersOf } from "./computers/folders";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
-import type { CoreServices } from "./coreServices";
+import type { CoreServiceOptions, CoreServices } from "./coreServices";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";
@@ -91,7 +93,7 @@ import type { ActionGate } from "./policy/actionGateService";
 import { policyOnComputer, SaidPolicies } from "./policy/computerPolicies";
 import { crewApprovals } from "./policy/crewApprovals";
 import { startLocalYes } from "./policy/localYesWiring";
-import { createManagedPolicy, type ManagedPolicyOwner } from "./policy/managedPolicy";
+import { createManagedPolicy } from "./policy/managedPolicy";
 import { POLICY_ADDRESS_FOLDER, policyUserAgent } from "./policy/policyAddress";
 import { policyChangeRecordPath } from "./policy/policyChangeRecord";
 import { ShellPreferencesService } from "./preferences/shellPreferences";
@@ -117,7 +119,7 @@ import { startHomeSessionFactories } from "./session/homeSessionFactories";
 import { LOCAL_MACHINE_ID, type SessionFactories } from "./session/session";
 import { startHomeSharing } from "./sharing/homeSharing";
 import { newestProvider, OutputReports } from "./sharing/outputReport";
-import { SqlService } from "./sql/sqlService";
+import { startHomeSql } from "./sql/homeSql";
 import { SettledBeforeAct } from "./standby/settled";
 import { readStandIns } from "./standIns";
 import { StartTimings } from "./startTimings";
@@ -146,29 +148,15 @@ import { adoptBundledGit } from "./workspace/bundledGit";
 import { sshHostName } from "./workspace/sshHostName";
 
 /**
- * The core composition root (daemon study D1,
- * data/fm3000-daemon-process-study-s1 section 4.5).
- *
- * Everything the app actually IS - the Firstmate agent, the supervisor and
- * the supervision session, the model sessions, the durable inbox, jobs, the
- * scheduler, quota, the account vault, routing, workspaces, the stores - is
- * built here, in plain Node. The only way out to the desktop shell is
- * `host` (src/core/host.ts); the only way back to a client is `emit`. That
- * is the whole reason src/core/ is import-fenced against Electron.
+ * Boot order belongs here; only `host` and `emit` cross the boundary to the
+ * desktop shell, keeping the core independent of Electron (docs/architecture.md §17).
  */
 export async function createServices(
   host: HostCapabilities,
   emit: CoreEventSink,
-  // `paused`: a home stopped mid-move starts no timer, recovery or quota reading (docs/devices.md, "The stop").
-  // `accepted`: told once the saved data is accepted, before anything starts; it may throw to start nothing.
-  options: {
-    computerLanguage?: string;
-    paused?: boolean;
-    accepted?: () => void;
-    policy?: ManagedPolicyOwner;
-  } = {},
+  options: CoreServiceOptions = {},
 ): Promise<CoreServices> {
-  const startTimings = new StartTimings();
+  const startTimings = new StartTimings(undefined, undefined, options.progress);
   const paths = appPathsFor(host.app.userDataDir);
   // Refuse before account warming, shell probes, counters or any service writes.
   assertSavedDataCompatible(paths.userData);
@@ -197,7 +185,6 @@ export async function createServices(
       },
     }));
   const stopPolicyPush = policy.subscribe((current) => emit("inf:policy", current));
-  const yesAtHome = startLocalYes({ paths, host, policy, emit, devices: () => devices });
   const saidPolicies = new SaidPolicies();
   // A journey's Claude Code policy, read where the organization's
   // server-managed settings would be (docs/harness-policies.md, "In a journey").
@@ -224,7 +211,9 @@ export async function createServices(
   // A sign-in or sign-out first holds the Firstmate's seat off the account
   // it rewrites (W1 S9); late-bound because the agent is built below.
   let holdSeat: ((accountId: string) => Promise<() => void>) | undefined;
+  let atHome = () => false;
   const { own, claudeBackend } = startHomeAccounts({
+    atHome: () => atHome(),
     host,
     paths,
     standIns,
@@ -254,15 +243,7 @@ export async function createServices(
   // The one decision ledger (P6): routing, account and whose-turn sort rows,
   // one writer.
   const ledger = new DecisionStore(db);
-  // The `sql` read (plugin data surface, Phase B): a process of its own with
-  // its own read-only connection, started on the first query. The database
-  // path goes to it and to no plugin.
   const recordReader = new RecordReader(host.recordProcess, join(paths.userData, "firstmate.db"));
-  const sql = new SqlService({
-    spawner: host.sqlProcess,
-    databasePath: join(paths.userData, "firstmate.db"),
-    log: (message) => console.warn(`[infinitary] sql: ${message}`),
-  });
   // The person's own-server hosts the app knows (GitHub Enterprise), read from the sign-ins below.
   let knownForgeHosts: () => KnownForgeHost[] = () => [];
   const knownHosts = () => knownForgeHosts();
@@ -345,10 +326,17 @@ export async function createServices(
     readFacts: (read) => readTaskFacts(read),
   });
   attachHomeProjectGit(gitRoute, tasks, repos);
+  const { sql, agentSql, agentSqlService } = startHomeSql({
+    sqlProcess: host.sqlProcess,
+    databasePath: join(paths.userData, "firstmate.db"),
+    db,
+    tasks,
+  });
   const cardStore = new CardStore(db);
   const preferences = new ShellPreferencesService(settings, emit);
   // Boot recovery and the inbox below word their turns in the captain's choice.
   await speakChoice(settings.getAppearance().language, options.computerLanguage);
+  if (!options.paused) closeInterruptedSetups(tasks);
   const sharing = startHomeSharing({ host, settings, emit, tasks, policy });
   const { launchWatch, enteredSafeMode, personalPanelsEnabled } = watchHomeLaunch({
     settings,
@@ -446,6 +434,14 @@ export async function createServices(
     log: (line) => console.warn(`[jobs] ${line}`),
   });
   const shellGroups = shellGroupsOf(tasks);
+  const yesAtHome = startLocalYes({
+    paths,
+    host,
+    policy,
+    emit,
+    shellGroups,
+    devices: () => devices,
+  });
   const jobs = new JobManager({
     rows: jobRows,
     onExit: (exit) => jobEnds.exited(exit),
@@ -615,7 +611,9 @@ export async function createServices(
     settings.readProjection(() =>
       repos.readProjection(() =>
         devices.readProjection(() =>
-          deviceSignIns.readProjection(() => computerLoads.readProjection(read)),
+          deviceSignIns.readProjection(() =>
+            computerLoads.readProjection(() => knowledge.directions.readProjection(read)),
+          ),
         ),
       ),
     );
@@ -673,6 +671,7 @@ export async function createServices(
     board: () => taskProtocol.board(),
     homeName,
   });
+  atHome = () => someoneHere.atHome();
   const sourceLocation = {
     isPackaged: host.app.packaged,
     resourcesPath: host.app.resourcesDir,
@@ -685,6 +684,7 @@ export async function createServices(
   const selfSourceDir = runbookSource;
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
+    holdUpdates: () => holdUpdates(),
     tasks,
     repos,
     forgeFor,
@@ -736,6 +736,7 @@ export async function createServices(
   const {
     integrations,
     inbox: integrationInbox,
+    discord: integrationDiscord,
     panelAsks,
     outsideReads,
     moveKeys: moveIntegrationKeys,
@@ -989,6 +990,7 @@ export async function createServices(
     selectors: homeRouting.selectors,
     recordReader,
     noteCutOff,
+    agentSql,
     costLimitStore,
     recordUsage,
     usageStore,
@@ -1333,6 +1335,7 @@ export async function createServices(
     source,
     sourceLocation,
     noteCutOff,
+    agentSql,
     recordUsage,
     ledger,
     preferences,
@@ -1370,7 +1373,7 @@ export async function createServices(
     policy,
     tasks,
     card: (cardId) => cardStore.get(cardId),
-    chosenAction: (cardId) => cardStore.chosenAction(cardId),
+    ending: (cardId) => cardStore.ending(cardId),
     homeKey: () => devices.identity().key,
     computerNames: () => [
       homeName(),
@@ -1465,6 +1468,21 @@ export async function createServices(
     homeDevices,
     placedCopies: placed.copies,
     saidPolicies,
+    ownFiles: () => files.own,
+  });
+  // A folder on a computer that runs work, added as a project (docs/fleet.md, "A folder on another computer").
+  const folderComputers = folderComputersOf(computerPort, () => files.computers());
+  repos.bindFolders(folderComputers, (...args) => files.fetchCopy(...args));
+  projectSetups.bindFolders({
+    at: folderComputers,
+    reachable: () =>
+      files
+        .computers()
+        .filter(
+          (computer) =>
+            computer.inReach && computerPort.at(computer.id).supports(FOLDER_BUNDLE_CHANGE),
+        ),
+    homeName,
   });
   if (!options.paused) ticker.start();
   // R2 wakes: the agent through its inbox (origin the `agent` stamp), a crewmate's next turn.
@@ -1693,6 +1711,7 @@ export async function createServices(
     },
     pluginFetch: createMediatedFetch(),
     sql,
+    agentSqlService,
     recordReader,
     personal,
     removePanel,
@@ -1716,6 +1735,7 @@ export async function createServices(
     forges: forgeSignIns,
     integrations,
     integrationInbox,
+    integrationDiscord,
     secrets,
     secretBrings,
     savedOutsideData,

@@ -231,6 +231,7 @@ function makeServices(deviceSignIns: DeviceSignIns, homeAccounts = [MINI_ACCOUNT
             reads: () => false,
             speeds: () => undefined,
             speedExpiresAt: () => undefined,
+            persistentUntil: () => undefined,
             servedSpeed: () => undefined,
             noteServedSpeed: () => {},
           },
@@ -252,6 +253,7 @@ function makeServices(deviceSignIns: DeviceSignIns, homeAccounts = [MINI_ACCOUNT
         firstRun: () => ({ reconcile: () => {} }),
         now: () => 1,
         copies: {} as never,
+        folders: {} as never,
         policy: { current: () => UNMANAGED },
       },
       {
@@ -260,6 +262,7 @@ function makeServices(deviceSignIns: DeviceSignIns, homeAccounts = [MINI_ACCOUNT
         reachOf: () => "in-reach",
         versions: { version: () => undefined },
         copies: { copiesOn: () => ({}) as never },
+        orders: { ask: async () => ({}) },
       },
     ),
     broadcastEvent: () => {},

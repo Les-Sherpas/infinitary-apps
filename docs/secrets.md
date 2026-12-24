@@ -83,13 +83,14 @@ The older `inf:secrets:rehearse` request evaluates the same way for Settings, wh
 
 Custody holds only what the owner cannot protect on its own: a 32-byte random root key, the head of the protected rules record, and the selected directory of a recovered home.
 Values never live in custody.
-An existing home keeps its two native items unchanged.
+An existing home keeps its two slots separate.
 A recovered home carries its root, authority head and directory identifier together inside the native root item, so their activation is one native write rather than a file-controlled pointer or a multi-item transaction.
 Each app flavor uses its own custody name, so the local dev bundle and an isolated run from source never read the release root.
 `pnpm dev` on the person's own data folder is the release flavor for its folders and reads the release root, as the installed app does (`docs/saved-data-compatibility.md`, "A run from source").
 On a Mac every Electron signed with the local development identity shares one designated requirement, so an Always Allow the person gives `pnpm dev` on the release root lets every such build on that Mac read it.
 Every adapter reports what the platform answered (`value`, `absent`, `locked` or `unavailable`) and never falls back to a file, an environment variable or another store.
-Each adapter can also remove a slot's item, which only Reset Infinitary asks (`docs/reset.md`), answering `removed`, `absent`, `locked` or `unavailable`.
+A Linux computer whose TPM can seal keeps its custody in files sealed under that TPM instead: a store chosen for that computer, never a fallback, and a sealed file the TPM cannot open reads unavailable, never absent.
+Each adapter can also remove a slot's item for Reset Infinitary (`docs/reset.md`) or, on Linux, retire the old head after a move, answering `removed`, `absent`, `locked` or `unavailable`.
 The standby lock's custody, under its own name, uses a third slot, `post-quantum`, for its ML-KEM half (`docs/devices.md`, "The post-quantum half").
 It also keeps a fourth, `forge-sign-ins`, the key a computer that runs work seals its own code-host sign-ins with (`docs/helper.md`, "Its own sign-ins").
 
@@ -100,14 +101,14 @@ That is the operating system's program identity, not a promise that a reusable d
 Production custody proof must use the packaged, integrity-checked app with its code-loading and debugging fuses, not infer that boundary from a scratch runtime's successful Keychain calls.
 Every read and write is silent unless the caller asks for interaction: a locked keychain answers `locked`, never a dialog the person did not ask for.
 
-On Linux, [`../src/main/host/linuxSecretCustody.ts`](../src/main/host/linuxSecretCustody.ts) keeps each slot as an item of the schema `app.infinitary.Secrets`, creating it in the default collection through libsecret on the session bus and replacing an existing item in its original collection.
+The Linux Secret Service adapter [`../src/main/host/linuxSecretCustody.ts`](../src/main/host/linuxSecretCustody.ts) keeps each slot as an item of the schema `app.infinitary.Secrets`, creating it in the default collection through libsecret on the session bus and replacing an existing item in its original collection.
 It refuses libsecret's file backend.
-With no store on the session bus it keeps nothing, so the Ubuntu and Fedora packages recommend one, GNOME Keyring first, and the Arch recipe lists them as optional ([Linux packages](linux-packages.md), "A secret store").
+With no store on the session bus this adapter alone keeps nothing, so the Ubuntu and Fedora packages recommend one, GNOME Keyring first, and the Arch recipe lists them as optional ([Linux packages](linux-packages.md), "A secret store").
 Reads search for unlocked and locked paths separately: a locked match returns `locked`, without calling Unlock or Prompt.
 Its schema is made with `SECRET_SCHEMA_DONT_MATCH_NAME`, so searches match the store and slot alone: GNOME Keyring loads a keyring that is locked at its start, as after an automatic login, without each item's plain `xdg:schema`, and a search naming the schema would find nothing there and read a locked root as absent, then `lost`.
 Writes still set `xdg:schema` on each item.
 Writes check the collection before creating an item, never run a returned creation prompt, and replace existing items through SetSecret, which cannot request an unlock.
-Only two explicit capabilities may unlock: `LinuxSecretCustody.unlock()` invokes the service's unlock flow and its prompt, and `keyringPassword.open` sends a password typed in a window to GNOME Keyring's own password methods ("Opening GNOME Keyring with its password"); each checks the resulting lock state rather than treating a dismissed prompt or a sent password as success.
+Outside recovery, only two explicit capabilities may unlock: `LinuxSecretCustody.unlock()` invokes the service's unlock flow and its prompt, and `keyringPassword.open` sends a password typed in a window to GNOME Keyring's own password methods ("Opening GNOME Keyring with its password"); each checks the resulting lock state rather than treating a dismissed prompt or a sent password as success.
 The same gesture makes the default keyring when the store has none ("When the store needs setting up").
 Potentially blocking service calls run in Koffi's native worker pool; local memory allocation, decoding and release do not make service calls.
 Each operation owns a fresh service proxy, rather than keeping a process-wide encrypted session whose daemon may have restarted.
@@ -129,11 +130,56 @@ A credential that is not there reads `absent`; any other refusal, such as a run 
 Credential Manager trusts the person's session as GNOME Keyring does: any program running as this Windows user can read these credentials, an agent's ordinary shell included, and with the root and the sealed files read every value and bypass Infinitary's approval path.
 Windows custody therefore protects the sealed files and mediates requests through Infinitary, as Linux custody does, without promising to stop an unrestricted same-user program.
 
+#### Linux TPM custody
+
+`src/main/host/linuxSealedCustody.ts` selects the store without a setting on a computer without a session screen (`sessionScreen.ts`) or after a start found the store locked.
+A desktop whose login opens the keyring keeps that store.
+A locked start leaves a request to move, not permission to open the keyring.
+Once it opens, the adapter seals and reads back every present slot under that flavor and custody name before publishing the whole directory by rename.
+The private, synced credential files live in `~/.local/share/infinitary-credentials/` outside the app data folder, so deleting the data folder does not reset custody.
+The keyring keeps a copy of the root, with the generation id for a recovered home but no authority head; its separate head item goes too.
+An interrupted retirement resumes on an open keyring, never by selecting that keyring again.
+Where no Secret Service exists or the libsecret client cannot load, the first write on an eligible TPM computer selects the seal alone.
+A missing credential reads `absent`; a present one that fails to open reads `unavailable` with cause `seal`, not a lost key to replace.
+
+`linuxCredentials.ts` checks systemd's version, rejects containers and temporary host-key storage, checks `systemd-creds has-tpm2` where available (251 onwards), and requires a random probe to seal and open without a prompt.
+On 256 and later it calls `io.systemd.Credentials` at `/run/systemd/io.systemd.Credentials` with the caller's user scope and requires a scoped host-plus-TPM credential id on every write and read.
+On 259 and later it first tries `withKey: host_tpm2` on the probe only: a service that drops the user scope with an explicit key must pass the same check with automatic user scope instead.
+A host-only credential never qualifies.
+On 250–255 it requires read/write access to `/dev/tpmrm0` and runs `systemd-creds encrypt --with-key=tpm2 --tpm2-pcrs=` with the credential name and plaintext on stdin.
+Programs running as the person can open Secrets from boot; on 250–255 other members of `tss` can also open the seals if they get the files.
+The disk or backup alone lacks the TPM, but someone holding the whole computer can open Secrets unless disk encryption protects it.
+Approval still mediates uses through Infinitary, not a same-user program reading the store itself.
+
+A cleared chip, a new motherboard or changed machine identity can prevent opening; on 256–257 a Secure Boot change can also break the PCR 7 binding.
+When a probe still works, the restart card and Settings → Secrets offer **Recover Secrets** for a GNOME Keyring copy.
+Only an explicit recovery request locks the copy's collection if needed, checks it is locked, calls GNOME's password method and verifies that the same root item opened.
+GNOME accepts an unchecked password on an already open collection, so an ordinary Unlock or an open store never confirms recovery.
+A wrong password leaves the collection locked.
+`recoverSeal.ts` authenticates the home and every value with that copy, then stages a fresh generation through the restore writer, retaining history but resetting saved Allows, Always allowed and approving devices.
+The writer checks the confirmed copy and the failed credential again before replacing the root and verifying the new seal.
+A locked GNOME copy can still take a password.
+A missing or unreadable copy, KWallet and KeePassXC instead need a backup or Start over with the computer's own confirmation.
+The computer's own Settings also offers Start over beside Recover Secrets for a forgotten password, only where it can ask for that confirmation.
+Without the old root, restoring a backup or starting over cannot carry the local history into the new home.
+On a keyring-backed home, a confirmed replacement marks the former copy unusable before activating the new seal.
+It then writes the active root and generation to the open keyring, even if the former item is missing or malformed.
+If the keyring is locked or unreachable, retirement retries on later reads and drops the marker only after the copy matches the active seal.
+Until then the TPM opens the new home, but a second TPM failure cannot offer the former copy for recovery.
+A home selected without a secret store keeps the seal alone.
+On a healthy seal, replacing the home requires updating its copy.
+A locked write refuses the replacement with `locked`, never an unknown result, so the existing owner stays usable.
+Settings then offers Unlock without recovery; only after a separate retry does the replacement proceed.
+
+Standby slots never supply a recovery copy for the primary home.
+A failed standby read stays unavailable.
+When systemd can still seal, a request for a new lock or keeping a new sign-in may replace only the same still-failing credential with a verified fresh key (`docs/devices.md`, “Secrets on a computer that keeps a copy”; `docs/forge.md`, “Where a sign-in is kept”).
+
 #### When the store needs setting up
 
-A first key needs the store's default keyring, and on Linux two common setups have none: a store started on demand that has never made a keyring, as with automatic login or a desktop other than GNOME, and a session where nothing serves the Secret Service at all.
-Custody's optional `setup()` reads which, without a prompt (`CustodySetup`): `no-keyring` where the store answers and its `default` alias reads `/`, `no-store` where the session bus has none running and none it can start, or there is no session bus.
-It works from the bus's own facts (`NameHasOwner`, `ListActivatableNames`, `ReadAlias`), never a library message, and a reading it cannot make answers nothing rather than a guess. macOS and Windows answer no reading: their stores always have somewhere to keep a key.
+A first key in the Secret Service needs the store's default keyring, and on Linux two common setups have none: a store started on demand that has never made a keyring, as with automatic login or a desktop other than GNOME, and a session where nothing serves the Secret Service at all.
+Custody's optional `setup()` reads which, without a prompt (`CustodySetup`): `no-keyring` where the store answers and its `default` alias reads `/`, `no-store` where the session bus has none running and none it can start, there is no session bus, or the libsecret client cannot load.
+With libsecret loaded it works from the bus's own facts (`NameHasOwner`, `ListActivatableNames`, `ReadAlias`), never a library message, and a reading it cannot make answers nothing rather than a guess. macOS and Windows answer no reading: their stores always have somewhere to keep a key.
 `ProtectedSecrets.setup()` asks only while the owner reads `uninitialized` or `unavailable`, so a store already holding the root is never asked, and the Secrets view carries the answer as its optional `setup`.
 
 The Linux Unlock gesture makes a missing keyring with libsecret's asynchronous `secret_collection_create` under the alias `default`, which runs the store's own prompt to choose the new keyring's password on the Linux computer itself.
@@ -188,9 +234,9 @@ Where an installed Mac app's window starts that same run through that agent and 
 The recovery files' pickers alone come from the window in both cases, since a run has no window to show them over ("Recovery boundary").
 A run outside that session, such as one typed over a remote connection or a system job an earlier version set up, reads Secrets as locked, never lost, even after the account logs in at the Mac.
 Unlock cannot help it: the window opened beside it asks the run's own process, which cannot show either dialog ([run](run.md), "The window opened beside it").
-On Linux it composes the Secret Service custody, polkit and the custody's own unlock.
+On Linux it composes `linuxSealedCustody` over the Secret Service for both Secrets and Standby Secrets, with the session screen reading, polkit and the keyring’s own unlock.
 On Windows it composes the Credential Manager custody and Windows Hello with the password behind it ("Trusted approvals"), with no Unlock, the confirmation's dialog belonging to the app's focused window (`confirmationWindow`, `src/main/windows.ts`) or standing on its own in a run with no window.
-Where the platform's native store cannot load (no Security framework, no libsecret, or no Credential Manager), the app supplies no capability rather than a tab that cannot open.
+Where the Mac or Windows native store cannot load (no Security framework or no Credential Manager), the app supplies no capability rather than a tab that cannot open.
 The custody opens the login keychain by its path under the home folder the account's user record names, never the default keychain, because a run outside the logged-in session, such as a system job, can get the Mac's System Keychain as its default.
 That path ignores `HOME`, so a check that injects this composition reaches the account's real login keychain even under a throwaway home folder; only the data-folder rule above keeps end-to-end launches off it, and a check names a scratch keychain file instead.
 A data folder removed while its flavor's custody items remain opens as `tampered` (Reset Infinitary removes those items with the folder, `docs/reset.md`), the same reading as a rolled-back rules record, and offers a restore from recovery files or Start over ("Starting over").
@@ -343,7 +389,9 @@ Where the first mate's store is GNOME Keyring, the view says so (`keyringPasswor
 A password that leaves the keyring locked answers that it was wrong, and one sent for a keyring that no longer needs it answers that the keyring changed.
 For any other store the window shows Unlock off, with a line saying only that computer's own screen opens it.
 
-If the first silent open on Linux finds Secrets locked, `inf:secrets:shown` carries `restartLock`: one id for that start, the computer's name and whether GNOME Keyring can take the password.
+If the first silent open on Linux finds Secrets locked or a seal that cannot open, `inf:secrets:shown` carries `restartLock`: one id for that start, the computer's name and whether GNOME Keyring can take the password.
+A missing store with no TPM access or libraries is not a lock.
+Both the restart card and Settings show seal recovery only to the local window or a controlling computer that understands it.
 Every controlling window and the first mate's own window show one card explaining that the crew's secrets, sign-ins made in Integrations, Google and MCP keys are unavailable.
 The card uses the same `KeyringPasswordForm` and Unlock request, or directs the person to unlock the store on the Linux computer for KWallet and KeePassXC.
 The first mate's context names that card instead of suggesting an unlock script; the password never becomes a card reply or draft.
@@ -790,7 +838,8 @@ Secrets stays on there, because its storage also keeps the app's own sign-ins, w
 - A new ask to keep a secret, from a crewmate, a computer that runs work or the first mate's `ask_secret`, and a new bring answer `unavailable` with words to say so in a report (`SECRET_ASK_WORDS.cannotConfirm`, `SECRET_BRING_WORDS.cannotConfirm`), and raise no card; asking again for one already waiting answers that it waits, since its card can still finish.
 - Settings -> Devices in this computer's own window turns off Approves secret uses with the same note, and Remove on a saved decision and Stop approvals are off too, because each saves under this computer's own confirmation; a phone's offered key raises no code card (`enroll`) unless an eligible controlling computer turned its switch on and takes the confirmation ("Setting up from a computer that controls it").
 - Where storage needs recovery, a local Restore from backup or Start over still needs local confirmation.
-  A paired Mac or Windows PC can sign instead if the running owner still holds its verified enrollment.
+  A paired Mac or Windows PC can sign instead if the running owner still holds its verified enrollment, except when replacing a failed Linux seal.
+  Replacing that seal with a backup or an empty home always needs local confirmation.
   Without trusted authority, no window can substitute a pairing or an archive for confirmation.
 
 With an enrolled phone, Mac or Windows PC that may still approve (not a computer whose Can control your first mate is off), such as one a move carried over, every use can still be allowed once from that device: Settings names it in a quieter line, and Add secret, Move from another tool and the crew's asks stay on, while Approves secret uses stays off in this computer's own window.
@@ -1152,6 +1201,7 @@ A missing or malformed selected generation refuses instead of falling back to le
 Older builds that cannot read the native envelope refuse its non-root-sized item rather than creating a new root.
 This boundary does not itself authorize restoring or delete previous history.
 `ProtectedSecrets.restoreRecovery` requires an authenticated archive and fresh local confirmation or a signed confirmation from the approving computer before pausing its request coordinator and staging.
+Replacing a failed Linux seal requires local confirmation even if the running owner still knows an approving computer.
 The pause refuses an executing effect, drains unfinished preparation and confirmation, invalidates unused approvals and blocks new submissions until it is released.
 Undelivered broker results also refuse recovery; already delivered values and external effects cannot be recalled.
 `recoveryStage.ts` creates a fresh root and empty authority, re-seals the values, and verifies their reads before syncing the value directory, generation directory, recovered parent and base on macOS and Linux.
@@ -1198,10 +1248,11 @@ A window that cannot approve sees before moving that the Secrets stay behind; an
 
 A data folder removed while its flavor's custody items remain opens as `tampered` (Reset Infinitary removes those items with the folder, `docs/reset.md`), the same reading as a rolled-back rules record: the owner cannot tell a removed folder from an agent hiding one, so it never treats leftover items as a fresh start.
 A root missing beside sealed records opens as `lost`, and a damaged rules record as `tampered`, with the same way out.
-`ProtectedSecrets.startOver` is that way out when no recovery backup exists: Settings → Secrets offers Start over only where storage reads `lost` or `tampered`, and an available, uninitialized, locked or unavailable store is left as it is without asking anything.
+`ProtectedSecrets.startOver` is that way out when no recovery backup exists: Settings → Secrets offers Start over where storage reads `lost` or `tampered`, or a failed Linux seal can be replaced.
+An available, uninitialized, locked or otherwise unavailable store is left as it is without asking anything.
 An owner that opened without its records keeps that opening's reading, so Start over opens the store again before asking, as every read does ("Native custody"): a data folder or root item that came back while the app ran is used, never replaced.
 Settings → Secrets reads again when its window comes back to the front while storage reads locked, lost or unavailable, so a store unlocked in another program, such as GNOME Keyring after an automatic login, shows its secrets without reopening the window.
-It asks for fresh local or signed confirmation with its own reason, then runs restore's path with no archive: the same pause of the request coordinator, a fresh root and empty authority in a new generation, the readable history re-keyed, and one native activation that replaces the leftover custody.
+It asks for the same confirmation as restore with its own reason, then runs restore's path with no archive: the same pause of the request coordinator, a fresh root and empty authority in a new generation, the readable history re-keyed, and one native activation that replaces the leftover custody.
 The values the old root sealed stay where they were, unreadable for good; nothing is imported and no history row is marked recovered.
 Refused confirmation, running uses or uncollected results change nothing, and a changed or unknown activation is never repeated.
 A started or unknown outcome retires the old owner and invalidates earlier Settings offers, exactly as a restore does.

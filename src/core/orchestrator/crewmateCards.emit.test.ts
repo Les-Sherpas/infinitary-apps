@@ -1393,10 +1393,11 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     asked.resolve({
       "clear-sentences": answer("fails"),
       // A reading no model could answer says nothing.
-      "effect-stated": answer("unclear", "failed"),
+      oriented: answer("unclear", "failed"),
+      "next-step": answer("fails"),
     });
     expect(await shown).toBe(
-      `card-${taskId}-done Reader check: the card is up; the decision model read it as not passing clear sentences. If you agree, revise it once under the same id; if not, leave it as it is.`,
+      `card-${taskId}-done Reader check: the card is up; the decision model read it as not passing clear sentences and next step. If you agree, revise it once under the same id; if not, leave it as it is.`,
     );
 
     on = false;

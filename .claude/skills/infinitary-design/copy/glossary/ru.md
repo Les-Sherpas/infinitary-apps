@@ -39,6 +39,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Ask first | Сначала спрашивать | a Crew actions mode |
 | Asks first | Сначала спрашивает | |
 | Asks you (the other choice of that setting) | «Спрашивает вас» | |
+| assessment (a repair's) | оценка |  |
 | audit log, audit event (sent to an organization's collector) | журнал аудита, событие аудита | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Автоматическое ревью | a Crew actions mode |
 | Automation | Автоматизация | The Settings section; one of them is "автоматизация", feminine. |
@@ -52,6 +53,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Blast radius (a change's risk) | Охват | |
 | board column | столбец | "Колонка" already names the rail. |
 | borderless (a game's display mode) | без рамки | As games name it in their display settings. |
+| bot (a Discord bot) | бот | Masculine animate, «бота», «боту». |
 | branch | ветка | Feminine; "main branch" is "основная ветка". |
 | brief (a crewmate's) | постановка задачи | Kept apart from "задание", a job. |
 | bring up to date | обновить, привести в актуальное состояние | Replaces rebase and conflict; "расходится с более новой работой" says what happened. |
@@ -89,6 +91,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | crew sections (a runbook's) | разделы для экипажа | What a runbook tells its crewmates; a list item in a merge card's runbook line. |
 | Crew use (a secret's label for Always allowed or Asks you) | Использование экипажем | |
 | crewmate | член экипажа | Masculine, plural "члены экипажа"; "его член экипажа". |
+| critique (a plan's) | критика |  |
 | custom API | свой API | A connection to a model server the person adds; "Добавить свой API". |
 | decision / note (card kinds) | решение / заметка | |
 | Decision cards (a project setting) | «Карточки решений» | Its values: «Спрашивать меня», «Рекомендовать варианты», «Решать автоматически». |
@@ -135,6 +138,8 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | General (Settings section) | Основные | As macOS Russian names its General settings. |
 | Group Policy (Windows) | групповая политика | Windows' own Russian word. |
 | guest (an anonymous viewer of a shared card) | гость | "Гость 3". |
+| guidance (words held for a crewmate) | сообщение |  |
+| hand-over folder | папка передачи |  |
 | harness (the program the crew runs in, which enforces its rules) | среда выполнения | "Infinitary — собственная среда выполнения". |
 | header (a request header) | заголовок | In the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
 | heartbeat (a computer's regular report to the collector) | пульс | As Azure Monitor's Russian names it. |
@@ -154,6 +159,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | issue (where the project lives) | issue | Kept in Latin letters as Russian developers say it, masculine: "новый issue". |
 | job (what a task is allowed to run, or a kept job) | задание | Kept apart from "задача"; "Продолжают работать" for kept running jobs. |
 | join (the phone joins a computer) | подключиться к | "Подключиться к компьютеру {computer}?", "Подключиться снова". |
+| kept merge approval | сохранённое одобрение слияния | One that ended «больше не действует». |
 | Kept working files | Хранимые рабочие файлы | The folder a closed task's working files move into. |
 | key (an integration's key) | ключ | "Ключ Linear", "ключ API". |
 | Keyboard (Settings section) | Клавиатура | |
@@ -179,6 +185,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | MCP service (one turned on in a Google Cloud project) | служба MCP | Feminine, plural "службы MCP"; off is "выключена". |
 | median (Usage, Cost per task) | медиана | The middle task of a week's finished tasks; never "среднее". |
 | merge | слить, слияние | "Слить пул-реквест", as GitHub's Russian docs say "слияние"; never "смержить". |
+| Merge anyway (a merge card's button on failed checks) | Всё равно слить | |
 | merge queue (the host's own) | очередь слияния | |
 | merged locally | слито локально | The "local merge" pill is "Слито локально". |
 | Merges on its own | Сливает сам | |
@@ -202,6 +209,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | panel | панель | Feminine. |
 | part (of a task) | часть | Plural "части", as in "Свернуть все части". |
 | passcode (iOS) | код-пароль | iOS Russian says "Face ID и код-пароль". |
+| Persistent (OpenAI's reasoning level, after Max) | Persistent | OpenAI's own name for the level, kept in English as Ultrafast and Fast are. |
 | phone | телефон | |
 | picture | изображение | |
 | pin / unpin (a task) | закрепить / открепить | |
@@ -214,6 +222,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | polkit authentication agent (Linux, the desktop program that asks for the password) | агент аутентификации polkit | The technical name Linux guides use; never an AI agent ("ИИ-агент"). |
 | port (a computer's SSH port) | порт | "его порт, если это не 22". |
 | PR #N | PR #N | Stays as is, in mono. |
+| practice version (of the next batch) | пробная версия |  |
 | preset (keyboard) | набор | "Набор сочетаний клавиш" where the sentence needs it. |
 | priority: urgent / high / normal / low (a task's) | Срочно / Высокий / Обычный / Низкий | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | проект | |
@@ -243,10 +252,12 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | report (flag a model's words, the phone's Report) | пожаловаться, жалоба | «Пожаловаться на карточку», «Отправить жалобу». Not a crewmate's report (отчёт). |
 | report (of a shared page, to Infinitary) | пожаловаться, жалоба | "Пожаловаться на страницу"; kept apart from "отчёт", a crewmate's report. |
 | repository (one of a project's) | репозиторий | Masculine, plural "репозитории"; "Добавить репозиторий", "2 репозитория". Names one of a project's repositories; what work belongs to stays "проект". |
+| required action (a step only you can take) | обязательное действие |  |
 | reset (Infinitary on this computer) | сбросить | Settings → General's row that deletes everything the app keeps on this computer; apart from "удалить безвозвратно", which clears tasks only. |
 | retire / Retired (a knowledge entry) | отозвать / Отозвано | |
 | Retry / Try again | Повторить / Попробовать снова | |
 | review | ревью | Neuter and indeclinable ("ревью пройдено"), so it does not collide with "проверки". |
+| Review carefully (a merge card's button) | Провести тщательное ревью | |
 | reviewer | ревьюер | The person asked to review a pull request. |
 | revision (of a knowledge entry) | редакция | "Редакция 3"; kept apart from "версия". |
 | rigor levels: Quick, Default, Careful | Быстро, Стандартно, Тщательно | Adverbs, so no gender agreement; "{care} rigor" is "Тщательность: {care}". |
@@ -263,12 +274,14 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Secrets | Секреты | As GitHub's Russian docs name secrets. |
 | Secrets approvals (the phone's Settings row) | Одобрение секретов | Under This phone. |
 | send back (a change out of a batch) | вернуть | "Вернуть с объяснением"; the change "возвращается" to its crewmate. |
+| server (a Discord server) | сервер | Discord's own Russian word, «на сервер». |
 | session (a provider's allowance window, such as Claude's five hours) | сеанс | "лимит на сеанс"; never сессия, and never for a conversation. |
 | Settings | Настройки | Plural, so "Настройки открыты". |
 | Sharing (Settings section) | Общий доступ | As macOS Russian names Sharing. |
 | sign-in / sign in | вход / войти | "войти снова". |
 | skills (an agent's) | навыки | |
 | spending budget (a pay-per-use account's own amount per day, week or month) | бюджет расходов | «Бюджет» alone on the button, the row and the task's facts; the menu item says «Бюджет расходов» and the command «Задать бюджет расходов»; the crew «распределяет работу» (paces) within it. Kept apart from «лимит» (a plan's allowance). |
+| squash (the host's merge method) | squash | Kept in Latin letters as GitHub's method name. |
 | standing reply (your words kept on a task, which pass its holds) | постоянный ответ | |
 | start | запустить | |
 | starter | заготовка | A button that begins a sentence in the message box. |
@@ -288,6 +301,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | tenant (a Microsoft Entra tenant) | клиент | Microsoft's own Russian word ("ограничения клиентов"); in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's) | тестовый звонок | The one short call that checks a live voice model when it is picked. |
 | Text size; Text Size, Control Center (iOS's own names) | Размер текста; Размер текста, Пункт управления | iOS's own Russian names for the control. |
+| the branch work goes into | ветка, в которую идёт работа | Never «основная ветка». |
 | the checks | проверки | |
 | the checks are running | проверки выполняются | |
 | the checks failed | проверки не пройдены | |
@@ -298,6 +312,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | this computer | этот компьютер | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Этот телефон; Этот iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | переписка | Kept apart from "ветка", a branch. |
+| token (a Discord bot's) | токен | «токен бота»; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | токен | Only in the custom API form; "токены" also for counted model tokens. |
 | top bar | верхняя панель | "на верхней панели". |
 | turn (a first mate's or crewmate's) | ход | "Шаг" stays for a step. |
@@ -310,6 +325,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | vote (on a shared card's options) | голос, голосование | "голоса", "голосов"; to vote is "проголосовать". |
 | waiting on others (sub-line under Working) | ждёт других | |
 | Waiting on you (board lane) | Ждёт вас | |
+| warm working copy | заранее подготовленная рабочая копия |  |
 | watch (on a crewmate's change while its checks run) | отслеживание, отслеживать | «Отслеживание заканчивается». |
 | web search (Settings > Intelligence list) | веб-поиск | Exa Free keeps its own name. |
 | Website sign-ins | Входы на сайты | |

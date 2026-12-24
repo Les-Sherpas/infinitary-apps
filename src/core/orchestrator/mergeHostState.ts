@@ -1,5 +1,5 @@
 import { fixedHoldWords } from "@shared/holds";
-import { englishOf, type Said, said } from "@shared/i18n/said";
+import { englishOf, type Said, type SaidPart, said, saidPart } from "@shared/i18n/said";
 import { type KeptPullReview, reviewHolds, reviewWho } from "@shared/pullReview";
 import { appTool } from "../axi/appToolWords";
 import type { Forge, ForgeChange, ForgePull, ForgeReadiness } from "../forge";
@@ -85,13 +85,20 @@ export function otherMergedFacts(
   change: string,
   merged: string | undefined,
   approved: string | undefined,
-): { told: string; line?: { line: string; lineSaid: Said } } {
-  const newer = approved === undefined ? undefined : otherMerged(approved, merged);
+): { told: string; toldSaid?: SaidPart; line?: { line: string; lineSaid: Said } } {
+  if (approved === undefined) return { told: "" };
+  const newer = otherMerged(approved, merged);
   if (!newer) return { told: "" };
   const lineSaid = place ? said("mergedChangeNewerOn", { change, place }) : undefined;
+  // The told sentence as a fact, without its leading space, for a saved line to fill a blank with.
+  const toldSaid =
+    place !== null
+      ? saidPart("recordNoteMergeToldNewerOn", { place, newer, approved })
+      : saidPart("recordNoteMergeToldNewerHost", { newer, approved });
   return {
-    // i18n-exempt: served to the crewmate in the merge answer, stays English
-    told: ` ${place ?? "The host"} merged version ${newer}, not the approved version ${approved}: a push landed after the merge was approved, and its work is merged without approval. The task's merge line tells the captain.`,
+    // Served to the crewmate in the merge answer, in English.
+    told: ` ${englishOf(toldSaid)}`,
+    toldSaid,
     ...(lineSaid ? { line: { line: englishOf(lineSaid), lineSaid } } : {}),
   };
 }

@@ -34,15 +34,16 @@ function wordsLines(path: string, text: string, changed: readonly number[]): (st
 }
 
 /**
- * The message names a source may call: each member it reads through `PhoneMessages` or an import's other name for it,
- * and each word it writes as a whole string, as a lookup by name would. Undefined when it names `PhoneMessages` any
- * other way, such as passing the object along, which this reader cannot follow.
+ * The message names a source may call: each member it calls or refers to (`PhoneMessages::name`) through `PhoneMessages`
+ * or an import's other name for it, and each word it writes as a whole string, as a lookup by name would. Undefined when
+ * it names `PhoneMessages` any other way, such as passing the object along or reading its class (`PhoneMessages::class`),
+ * which can reach any message, so this reader cannot follow it.
  */
 export function namesCalled(text: string): Set<string> | undefined {
   const names = ["PhoneMessages", ...[...text.matchAll(/^import\s+com\.getinfinitary\.kit\.PhoneMessages\s+as\s+(\w+)/gm)].map((each) => each[1]!)];
   const holder = `(?:${names.join("|")})`;
   const rest = text.replace(/^import\s+com\.getinfinitary\.kit\.PhoneMessages\b.*$/gm, "");
-  const member = new RegExp(`\\b${holder}\\s*\\.\\s*\`?([\\w$]+)\`?`, "g");
+  const member = new RegExp(`\\b${holder}\\s*(?:\\.|::(?!\\s*class\\b))\\s*\`?([\\w$]+)\`?`, "g");
   // Prose in a comment may name the object; a call written in one still counts below.
   const code = rest.split("\n").filter((line) => !/^\s*(\/\/|\/\*|\*)/.test(line)).join("\n");
   if (new RegExp(`\\b${holder}\\b`).test(code.replace(member, ""))) return undefined;

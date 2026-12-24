@@ -19,7 +19,10 @@ import {
   splitSettleFacts,
   takesTaskFacts,
   withMergeClosesLine,
+  withoutMergeClosesLine,
 } from "./cards";
+import { inLanguage } from "./i18n/current";
+import { wordSaidMarks } from "./i18n/said";
 import { legacyActionEffect, migrateLegacyActions } from "./legacyCardActions";
 
 /**
@@ -378,6 +381,35 @@ describe("the merge card's closes line", () => {
 
   it("leaves a strip that carries no line as it is", () => {
     expect(splitMergeClosesLine(strip)).toEqual({ strip, words: undefined });
+  });
+
+  // INF-16965: the line shows in the reader's language, on the stage beside
+  // the buttons and where a phone or a past card draws it in the strip, while
+  // the card saves the English.
+  it("words the line in the reader's language wherever it is drawn", () => {
+    const shown = withMergeClosesLine(strip, card.actions) ?? "";
+    expect(inLanguage("de", () => splitMergeClosesLine(shown).words)).toBe(
+      "Das Zusammenführen schließt diese Aufgabe",
+    );
+    expect(inLanguage("ja", () => splitMergeClosesLine(shown).words)).toBe(
+      "マージするとこのタスクは終了します",
+    );
+    const continued = withMergeClosesLine(strip, requestMerge.actions) ?? "";
+    expect(inLanguage("de", () => wordSaidMarks(continued))).toContain(
+      ">Die Aufgabe geht nach diesem Zusammenführen weiter</p></div>",
+    );
+    expect(inLanguage("de", () => withMergeClosesLine(strip, card.actions))).toContain(
+      ">Merging closes this task</p></div>",
+    );
+  });
+
+  it("still finds the line a card saved before it carried its fact", () => {
+    const saved = `${strip.slice(0, -"</div>".length)}<p class="inf-merge-closes" data-merge-closes>The task continues after this merge</p></div>`;
+    expect(inLanguage("de", () => splitMergeClosesLine(saved))).toEqual({
+      strip,
+      words: "Die Aufgabe geht nach diesem Zusammenführen weiter",
+    });
+    expect(withoutMergeClosesLine(`<p>Merge it.</p>${saved}`)).toBe(`<p>Merge it.</p>${strip}`);
   });
 });
 

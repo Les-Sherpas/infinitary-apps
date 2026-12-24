@@ -16,9 +16,12 @@
   "settleApprovalWaitsOnSomeOwners": "بانتظار {who} (مالكو الشيفرة: {owners})",
   "settleBranchOpenElsewhere": "الفرع الذي يُدمج فيه مفتوح في مجلد آخر - بدّل ذلك المجلد إلى فرع آخر أولًا",
   "settleCannotMerge": "تعذّر الدمج: {problem}",
+  "settleCare": "العناية: {care}",
   "settleChangeDraft": "مسودة · نقرتك تجعلها جاهزة",
   "settleChangeDraftAgain": "عاد طلب السحب الخاص بها مسودة",
   "settleChangeDraftUnanswered": "لم يصل رد على طلب جعلها جاهزة، وما زالت تظهر كمسودة",
+  "settleChecksLabel": "الفحوصات",
+  "settleChecksNotRead": "لم تُقرأ بعد",
   "settleCouldNotDiscard": "تعذّر التجاهل: {problem}",
   "settleDiscardedPullOpen": "تم التجاهل. لا يزال طلب السحب الخاص بها مفتوحًا حيث يُستضاف المشروع: {problem}",
   "settleDiscardedPullOpenThen": "تم التجاهل. لا يزال طلب السحب الخاص بها مفتوحًا حيث يُستضاف المشروع: {problem}. {followup}",
@@ -34,5 +37,11 @@
   "settleMergingAfterTurn": "سيتم الدمج بعد أن ينهي فرد الطاقم ما يفعله",
   "settleMergingChange": "جارٍ دمج {change}",
   "settleMergingChangeAfterTurn": "سيُدمج {change} بعد أن ينهي فرد الطاقم ما يفعله",
-  "settleProjectAddressChanged": "تغيّر عنوان المشروع. اعرض بطاقة دمج جديدة."
+  "settleProjectAddressChanged": "تغيّر عنوان المشروع. اعرض بطاقة دمج جديدة.",
+  "settleVerdictBaselineBlocked": "معطّل على الفرع الرئيسي أيضًا",
+  "settleVerdictFailsOnMain": "يفشل على الفرع الرئيسي أيضًا",
+  "settleVerdictMissing": "لم يُشخَّص بعد",
+  "settleVerdictOwnRegression": "سببه هذا التغيير",
+  "settleVerdictSuspectedFlake": "يُشتبه في فشل متقطع",
+  "settleVerdictUnknown": "السبب غير مؤكد"
 }

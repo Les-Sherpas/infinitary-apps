@@ -1,7 +1,7 @@
 import { formatUsd } from "@shared/costLimit";
 import { DONE_WHYS, type DoneWhy } from "@shared/deliveryFacts";
 import { softHoldWords } from "@shared/holds";
-import { type ReasoningChoice, reasoningChoiceSchema } from "@shared/modelSlots";
+import { type ReasoningPick, reasoningPickSchema, savedPick } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
 import type { RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
@@ -16,6 +16,7 @@ import { formatServedLocalTime } from "../prompts/timeZone";
 import { boundTool, stringEnum } from "../session/tools";
 import type { CardRefusalReason } from "../storage/taskRecords";
 import type { SettleRefusal } from "../tasks/taskGraph";
+import { crewStatusLines } from "./crewStatusLines";
 
 export const PLACEMENT_REQUIREMENTS_PARAM = Type.Object(
   {
@@ -752,7 +753,7 @@ export function createCrewTools(delegate: CrewDelegate) {
             premium_ask: Type.Optional(Type.Boolean()),
             override_model_id: Type.Optional(Type.String()),
             override_speed: Type.Optional(stringEnum(["standard", "fast", "ultrafast"])),
-            override_reasoning: Type.Optional(stringEnum(reasoningChoiceSchema.options)),
+            override_reasoning: Type.Optional(stringEnum(reasoningPickSchema.options)),
             escalate_from: Type.Optional(Type.String()),
             rigor_ask: Type.Optional(stringEnum(["quick", "standard", "reviewed"])),
             autonomy_ask: Type.Optional(Type.Boolean()),
@@ -1186,13 +1187,16 @@ export function createCrewStatusTool(crewStatus: (taskId?: string) => CrewStatus
     name: "crew_status",
     label: "Crew status",
     description:
-      "Fresh structured state of the crew - one task or all. Check here before steering " +
-      "or re-escalating.",
+      "Fresh state of the crew: with task_id one task's full state; without it a line per crewmate " +
+      "running, flagged or waiting, the rest counted. Check a task here before steering or re-escalating.",
     parameters: Type.Object({
-      task_id: Type.Optional(Type.String({ description: "One task id; omit for the whole crew" })),
+      task_id: Type.Optional(
+        Type.String({ description: "One task id for its full state; omit for the crew's lines" }),
+      ),
     }),
     run: async (params) => {
       const entries = crewStatus(params.task_id);
+      if (!params.task_id && entries.length > 0) return { text: crewStatusLines(entries) };
       const shown = entries.map(({ times: _times, ...entry }) => entry);
       return { text: shown.length > 0 ? JSON.stringify(shown, null, 2) : "No crew right now." };
     },
@@ -1213,7 +1217,7 @@ function shapeAskFrom(params: {
   premium_ask?: boolean;
   override_model_id?: string;
   override_speed?: import("@shared/crewSpeed").CrewSpeed;
-  override_reasoning?: ReasoningChoice;
+  override_reasoning?: ReasoningPick;
   escalate_from?: string;
   rigor_ask?: Rigor;
   delivery_ask?: RepoDelivery;
@@ -1245,7 +1249,14 @@ function shapeAskFrom(params: {
     ...(params.premium_ask ? { premium_ask: true as const } : {}),
     ...(override ? { override_model_id: override } : {}),
     ...(params.override_speed ? { override_speed: params.override_speed } : {}),
-    ...(params.override_reasoning ? { override_reasoning: params.override_reasoning } : {}),
+    ...(params.override_reasoning
+      ? {
+          override_reasoning: savedPick(params.override_reasoning).level,
+          ...(params.override_reasoning === "persistent"
+            ? { override_persistent: true as const }
+            : {}),
+        }
+      : {}),
     ...(escalateFrom ? { escalate_from: escalateFrom } : {}),
     ...(params.rigor_ask ? { rigor_ask: params.rigor_ask } : {}),
     ...(params.delivery_ask ? { delivery_ask: params.delivery_ask } : {}),

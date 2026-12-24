@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { basename, isAbsolute, join } from "node:path";
 import { isCustomApiProvider } from "@shared/customApi";
 import { COMPUTER, HOME } from "@shared/deviceNames";
+import { said, saidPart } from "@shared/i18n/said";
 import { NO_POLICY } from "@shared/managedPolicy";
 import { offeringKey, parseOfferingKey } from "@shared/modelSlots";
 import type { InterruptEventData } from "@shared/provenance";
@@ -15,7 +16,7 @@ import { capWithOverflow } from "../overflow";
 import { crewmateSessionsDir } from "../paths";
 import { NeedsNewConversation, NothingOpenedThere } from "../placed/crewMachines";
 import { parseAccountKey } from "../placed/placedAccounts";
-import { sameModel } from "../placed/placedSpecs";
+import { PERSISTENT_REASONING, sameModel } from "../placed/placedSpecs";
 import { runbooksUnder, sessionPolicy } from "../policy/sessionPolicy";
 import { crewRunbookText, crewServing } from "../runbooks/runbooks";
 import { compactionNow, SESSION_COMPACTION, summaryCompaction } from "../session/compaction";
@@ -28,6 +29,7 @@ import { OpenReads } from "../session/openReads";
 import {
   LOCAL_MACHINE_ID,
   type ModelSession,
+  type PersistentAsk,
   recordNameOf,
   type SessionBinding,
   type SessionEvent,
@@ -275,6 +277,11 @@ export class CrewSessions {
         });
       delete spec.speed;
     }
+    // What an earlier conversation sent says nothing of this one.
+    task.persistentSent = undefined;
+    // A home ask answers at once; awaiting it anyway would let other work run inside the open.
+    const persistentSettled = this.settlePersistent(spec, binding, crewmate.machineId);
+    if (persistentSettled) await persistentSettled;
     // A fenced session's reads stop at its working copy, so skills staged
     // outside it would be offered and then refused.
     const optedIn = this.core.options.personalResourcesEnabled?.() === true;
@@ -399,8 +406,8 @@ export class CrewSessions {
       this.core.options.tasks.note(
         task.id,
         movedTo
-          ? `it moved to a new conversation on ${movedTo}, which cannot reopen its earlier one; the earlier one is kept`
-          : "its earlier conversation could not be reopened, so it starts a fresh one",
+          ? said("recordNoteCrewMovedConversation", { computer: movedTo })
+          : said("recordNoteCrewEarlierConversationUnopenable"),
         { news: true },
       );
     }
@@ -420,6 +427,50 @@ export class CrewSessions {
       );
       this.recordRestart(task.id, task.key, machine, restart);
     }
+  }
+
+  /**
+   * Persistent rides only a Pi conversation on an OpenAI model, on a
+   * computer that sends it (docs/model-lists.md, "Persistent"). Anywhere
+   * else a task that asks for it opens at Max, and the record says why. A
+   * conversation that will send its first request at Persistent says so
+   * from its open (`SessionSpec.persistent.opens`).
+   */
+  private settlePersistent(
+    spec: SessionSpec,
+    binding: SessionBinding,
+    machine: string,
+  ): Promise<void> | undefined {
+    const policy = spec.persistent;
+    if (!policy) return undefined;
+    // i18n-exempt: a stand-in name in a task record note, which is English
+    const model = spec.model ?? { provider: "anthropic-claude", id: "This model" };
+    // i18n-exempt: a reason in a task record note, which is English as every speed reason is
+    const instead =
+      binding.backend !== "pi" || model.provider !== "openai-codex"
+        ? "this model does not offer Persistent"
+        : machine !== LOCAL_MACHINE_ID &&
+            !this.core.options.machines?.listsChange?.(machine, PERSISTENT_REASONING)
+          ? "the computer that runs it must be updated to send Persistent"
+          : undefined;
+    const settle = (ask: PersistentAsk): void => {
+      if (instead) {
+        if (ask)
+          policy.record(model, {
+            sent: "max",
+            ...("until" in ask ? { until: ask.until } : {}),
+            reason: instead,
+          });
+        delete spec.persistent;
+        return;
+      }
+      if (ask && "until" in ask && ask.until > this.core.now() && spec.thinking.level === "max")
+        policy.opens = true;
+    };
+    const asked = policy.ask(model);
+    if (asked instanceof Promise) return asked.then(settle);
+    settle(asked);
+    return undefined;
   }
 
   /**
@@ -1427,7 +1478,9 @@ export class CrewSessions {
       this.core.watch.recordUndeliveredGuidance(
         task.id,
         task.title,
-        `the task ${status} first`,
+        status === "cancelled"
+          ? saidPart("recordNoteCrewWhyTaskCancelled")
+          : saidPart("recordNoteCrewWhyTaskFailed"),
         undeliveredRows,
       );
     }

@@ -13,8 +13,7 @@ import { ModelWaitError, NotAcceptedError, OpenedNothingError } from "./taskMove
 export { CONTEXT_CONTINUE_TEXT };
 
 /** The task's timeline line when a new conversation replaces one over the model's context limit. */
-const CONTEXT_RENEWED_NOTE =
-  "its conversation reached the model's context limit, so it continues in a new one; the earlier one is kept";
+const CONTEXT_RENEWED_NOTE = said("recordNoteCrewContextRenewed");
 
 /**
  * A crewmate's conversation let go for a fresh one (docs/inbox.md, "Stuck at
@@ -187,9 +186,8 @@ export class CrewRenewals {
       full
         ? CONTEXT_RENEWED_NOTE
         : crashed
-          ? // i18n-exempt: a restart reason's note stays English (docs/i18n.md)
-            "the first mate restarted it in a new conversation, because the app stopped unexpectedly twice in a row while its turn ran; the earlier one is kept"
-          : "the first mate restarted it in a new conversation, because the provider kept refusing its requests the same way; the earlier one is kept",
+          ? said("recordNoteCrewRestartedAfterCrashes")
+          : said("recordNoteCrewRestartedAfterRefusals"),
       { news: false },
     );
     if (task) {
@@ -229,9 +227,13 @@ export class CrewRenewals {
           // i18n-exempt: a tool answer served to the agent, not shown to a person
           text: `${handle} opens its new conversation on its next try: ${message}`,
         };
-      this.core.options.tasks.note(taskId, `its new conversation could not open: ${message}`, {
-        news: true,
-      });
+      this.core.options.tasks.note(
+        taskId,
+        said("recordNoteCrewNewConversationFailed", { message }),
+        {
+          news: true,
+        },
+      );
       return { ok: false, text: `${handle}'s new conversation could not open: ${message}` };
     }
   }
@@ -362,9 +364,13 @@ export class CrewRenewals {
       )
         return;
       const message = caught instanceof Error ? caught.message : String(caught);
-      this.core.options.tasks.note(task.id, `its new conversation could not open: ${message}`, {
-        news: true,
-      });
+      this.core.options.tasks.note(
+        task.id,
+        said("recordNoteCrewNewConversationFailed", { message }),
+        {
+          news: true,
+        },
+      );
       this.core.routeCrewEvent(
         task.id,
         {

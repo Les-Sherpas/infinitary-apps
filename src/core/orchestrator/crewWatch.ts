@@ -1,6 +1,7 @@
 import { resolve as resolvePath } from "node:path";
 import type { FmEvent } from "@shared/events";
 import { reportSummary } from "@shared/feed";
+import { englishOf, type SaidPart, said, saidPart } from "@shared/i18n/said";
 import { formatDurationShort } from "@shared/quotaSignals";
 import { cutText } from "@shared/textCut";
 import { interruptedJobNote } from "../bootRecovery";
@@ -124,6 +125,7 @@ export class CrewWatch {
           inbox: options.inbox,
           read: readRunWatch,
           ...(options.othersRunning ? { othersRunning: options.othersRunning } : {}),
+          ...(options.readingTurns ? { turns: options.readingTurns } : {}),
           steer: (taskId, wake) => this.core.steer.steerInternal(taskId, wake, SUPERVISOR_STEER),
           ...(options.readRunBatch ? { batchOf: options.readRunBatch } : {}),
         })
@@ -135,6 +137,7 @@ export class CrewWatch {
           inbox: options.inbox,
           read: readCheckWatch,
           ...(options.othersRunning ? { othersRunning: options.othersRunning } : {}),
+          ...(options.readingTurns ? { turns: options.readingTurns } : {}),
           ...(options.readComments ? { readComments: options.readComments } : {}),
           ...(options.readPull
             ? {
@@ -674,11 +677,7 @@ export class CrewWatch {
         "stopped",
         "it ran on a subscription Infinitary does not offer now",
       );
-      this.orphanTaskGuidance(
-        taskId,
-        record,
-        "it ran on a subscription Infinitary does not offer now",
-      );
+      this.orphanTaskGuidance(taskId, record, saidPart("recordNoteCrewWhySubscriptionGone"));
       return;
     }
     // A task a previous process left idle or interrupted: resume and
@@ -733,7 +732,7 @@ export class CrewWatch {
   private orphanTaskGuidance(
     taskId: string,
     record: TaskRecord | undefined,
-    why = "the task is gone",
+    why: SaidPart = saidPart("recordNoteCrewWhyTaskGone"),
   ): void {
     const rows = this.core.options.inbox.allFor(taskId);
     this.core.options.inbox.deleteFor(taskId);
@@ -750,23 +749,24 @@ export class CrewWatch {
   recordUndeliveredGuidance(
     taskId: string,
     title: string | undefined,
-    why: string,
+    why: string | SaidPart,
     rows: InboxRow[],
   ): void {
+    const whyText = typeof why === "string" ? why : englishOf(why);
     // A person reads this on the record: the captain's words stay, the files that rode them do not.
     const guidance = capWithOverflow(laneText(rows.map(withoutFiles)), "undelivered-guidance");
     if (this.core.options.tasks.get(taskId)) {
-      this.core.options.tasks.note(taskId, `guidance never delivered - ${why}: ${guidance}`, {
-        news: true,
-        feed: true,
-        data: { undelivered: rows.length, why },
-      });
+      this.core.options.tasks.note(
+        taskId,
+        said("recordNoteCrewGuidanceNeverDelivered", { why, guidance }),
+        { news: true, feed: true, data: { undelivered: rows.length, why: whyText } },
+      );
       return;
     }
     const summary = reportSummary(guidance);
     this.core.options.broadcastEvent({
       type: "firstmate_note",
-      text: `Guidance for ${title ? `"${title}"` : "a task that no longer exists"} was never delivered - ${why}${summary ? `: ${summary}` : "."}`,
+      text: `Guidance for ${title ? `"${title}"` : "a task that no longer exists"} was never delivered - ${whyText}${summary ? `: ${summary}` : "."}`,
     });
   }
 
@@ -936,7 +936,10 @@ export class CrewWatch {
     for (const read of answered)
       this.core.options.tasks.note(
         task.id,
-        `answered ${read.tool} "ask again" for the crewmate: it had no answer for ${formatDurationShort(Math.max(0, now - read.since))}`,
+        said("recordNoteCrewAnsweredAskAgain", {
+          tool: read.tool,
+          waited: formatDurationShort(Math.max(0, now - read.since)),
+        }),
         { news: true },
       );
     const unread = [...task.unreadSteers];
@@ -1111,16 +1114,26 @@ export class CrewWatch {
       for (const steer of queued) steer.woken = true;
       const request = calls.length === 0 ? task.requestSince : undefined;
       const waits = [
-        ...calls.map(
-          (call) => `inside ${call.tool} for ${formatDurationShort(Math.max(0, now - call.since))}`,
+        ...calls.map((call) =>
+          saidPart("recordNoteCrewQuietInsideCall", {
+            tool: call.tool,
+            waited: formatDurationShort(Math.max(0, now - call.since)),
+          }),
         ),
         ...(unread.length > 0
-          ? [`${unread.length} steer${unread.length === 1 ? "" : "s"} unread`]
+          ? [saidPart("recordNoteCrewQuietSteersUnread", { count: unread.length })]
           : []),
       ];
+      // One wait is its own message; several are one fill of their English.
+      const [wait] = waits;
       this.core.options.tasks.note(
         task.id,
-        `quiet for ${minutes} minutes; may be stuck${waits.length > 0 ? `; ${waits.join("; ")}` : ""}`,
+        wait === undefined
+          ? said("recordNoteCrewQuietMayBeStuck", { minutes: String(minutes) })
+          : said("recordNoteCrewQuietMayBeStuckOn", {
+              minutes: String(minutes),
+              waits: waits.length === 1 ? wait : waits.map((part) => englishOf(part)).join("; "),
+            }),
         { news: true },
       );
       this.core.routeCrewEvent(
@@ -1150,7 +1163,13 @@ export class CrewWatch {
       // quiet turn gives the captain nothing to do yet (INF-3060 finding
       // 6) and the first mate hears it at QUIET_CARD_MS.
       task.quietLevel = 1;
-      this.core.options.tasks.note(task.id, `quiet for ${minutes} minutes`, { news: true });
+      this.core.options.tasks.note(
+        task.id,
+        said("recordNoteCrewQuietFor", { minutes: String(minutes) }),
+        {
+          news: true,
+        },
+      );
     }
   }
 
@@ -1234,11 +1253,19 @@ export class CrewWatch {
    * wake"). Runs on the shared tick.
    */
   async pollCheckWatches(now: number): Promise<void> {
-    await Promise.all([
-      this.checkWatch?.poll(now),
-      this.runWatch?.poll(now),
-      this.mainCheckWake?.poll(now),
-    ]);
+    // One projection over the pass's synchronous stretch, up to each read's
+    // first wait on the forge: without it the due look over every live task
+    // reads each task's project row again, and a project holding a held
+    // batch's record is a row of hundreds of kilobytes (INF-17121: 162 to
+    // 266 ms a pass on a copy of the captain's record). A write inside
+    // clears it; what runs after an await reads afresh.
+    await this.core.options.tasks.readProjection(() =>
+      Promise.all([
+        this.checkWatch?.poll(now),
+        this.runWatch?.poll(now),
+        this.mainCheckWake?.poll(now),
+      ]),
+    );
     // The work after the reads come back is outside the pass's own step.
     const step = this.core.options.step ?? unstepped;
     step("settle-facts", () => this.core.cards.refreshSettleFacts());

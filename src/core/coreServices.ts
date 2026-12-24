@@ -57,6 +57,7 @@ import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
 import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
+import type { DiscordBinding } from "./integrations/providers/discord/discordIntegration";
 import type { JobManager } from "./jobs/jobManager";
 import type { KnowledgeService } from "./knowledge/knowledgeService";
 import type { ServedModels } from "./models/servedModels";
@@ -121,6 +122,16 @@ import type { ProjectContributions } from "./workspace/projectContributions";
 import type { ProjectSetups } from "./workspace/projectSetups";
 import type { RepoRegistry } from "./workspace/repoRegistry";
 import type { WorkspaceService } from "./workspace/workspaceService";
+
+export type CoreServiceOptions = {
+  computerLanguage?: string;
+  /** A home stopped mid-move starts no timer, recovery or quota reading (docs/devices.md, "The stop"). */
+  paused?: boolean;
+  /** Called once the saved data is accepted, before anything starts; it may throw to start nothing. */
+  accepted?: () => void;
+  progress?: (step: import("@shared/startStep").StartStep) => void;
+  policy?: ManagedPolicyOwner;
+};
 
 /**
  * The services the app wiring hands the shell (`createServices` in
@@ -236,6 +247,8 @@ export type CoreServices = {
   pluginFetch: MediatedFetch;
   /** The `sql` read's engine: the query process over the published views. */
   sql: SqlService;
+  /** The agents' own query process (docs/ui-plugins.md, "Agents' queries"). */
+  agentSqlService: SqlService;
   recordReader: import("./recordReads/recordReader").RecordReader;
   /** Personal extensions (talk-to-personalize Step 2): the seeded workspace, compiled and served. */
   personal: PersonalExtensions;
@@ -279,6 +292,8 @@ export type CoreServices = {
   integrations: IntegrationsService;
   /** The inbox integration's door, key and receipts (docs/integrations.md, "The inbox"). */
   integrationInbox: Inbox;
+  /** The Discord binding's own asks: a new token for a row, and which team member is the person. */
+  integrationDiscord: DiscordBinding;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */
   secrets: SecretsSettings;
   /** Bringing secrets from another tool: Infinitary's own card and the window's Bring (docs/secrets.md). */

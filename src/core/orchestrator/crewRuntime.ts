@@ -197,6 +197,11 @@ export type MoveTarget = {
   fresh?: true;
 };
 
+/** Whether the running turn leaves its task as it was: a quiet look, or a priority notice alone. */
+export function isQuietTurn(task: Pick<TaskRuntime, "quietLook" | "priorityTurn">): boolean {
+  return task.quietLook !== undefined || task.priorityTurn === true;
+}
+
 /**
  * Runs `work` in the words the task's open conversation names the app's
  * tools in (`TaskRuntime.appToolWords`): tools when it has none. Every path
@@ -385,6 +390,11 @@ export type TaskRuntime = {
    */
   quietLook?: number;
   /**
+   * The running turn reads only a priority notice (`priorityNotice.ts`), so
+   * it leaves the task as it was, as a look does. Cleared as `quietLook` is.
+   */
+  priorityTurn?: true;
+  /**
    * The turns in a row an interrupt ended after their quiet check, until
    * the crewmate is at work again: the next quiet wake names them.
    */
@@ -411,6 +421,8 @@ export type TaskRuntime = {
   heldComputers?: HeldDirections;
   /** The captain's time zone line this conversation holds, held the same way (`timeZoneNoteFor`). */
   heldTimeZone?: HeldDirections;
+  /** What its open conversation's newest crew request went at under Persistent (`timeBudgetNoteFor`). */
+  persistentSent?: "persistent" | "max";
   /** Its open conversation's shell has the files command, which that paragraph names (`crewmateCopiesFiles`). */
   copiesFiles?: boolean;
   /**

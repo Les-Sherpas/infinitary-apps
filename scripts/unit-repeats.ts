@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { changedPaths, PROBE_FILES } from "./affected-probes.ts";
+import { choosingTurnFolder, takeChoosingTurn } from "./choosing-turn.ts";
 import {
   mayAskLine,
   oneRunMostMib,
@@ -712,6 +713,13 @@ async function main(): Promise<void> {
     );
     return;
   }
+  // A run about to wait in line chooses in turn; its hold's payload chooses again inside the memory the line gave it.
+  // The turn lasts until `takeHeavyRunPlace` replaces this process, which frees what choosing loaded and drops the
+  // turn's lock together. Without `process.execve` (Windows) a waiting run keeps both, so it takes no turn.
+  const turn =
+    args.includes("--run") && !ownHoldPayload() && mayAskLine() && process.execve
+      ? await takeChoosingTurn(choosingTurnFolder(ROOT))
+      : undefined;
   const whole = selectLocalUnits(changed, ROOT, lockfilePatch);
   const shard = args.includes("--shard") ? value("--shard", "") : undefined;
   const workers = args.includes("--workers") ? value("--workers", "") : undefined;
@@ -745,6 +753,8 @@ async function main(): Promise<void> {
       `This computer's load line gives one run at most ${sized.needs.memoryMib} MiB, so this run asks that, below the ${sized.measuredMib} MiB a round this wide asks where it fits; it may use more than it declares.`,
     ]);
   const place = await takeHeavyRunPlace("unit-repeats", { needs: sized.needs, rerun: thisRun() });
+  // The line did not answer, so this process goes on to its rounds.
+  turn?.end();
   try {
     const effectiveWorkers = place.needs || place.hold ? String(sized.workers) : workers;
     const childEnv = place.hold

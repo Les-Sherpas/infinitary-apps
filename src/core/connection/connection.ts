@@ -85,6 +85,7 @@ import {
   PLAN_STEPS_IN_BODY,
   SENT_FILES,
   SENT_PICTURES,
+  THREAD_LINE_SAID,
 } from "./cardCompatibility";
 import { describeCatchUp, watchCatchUp } from "./catchUpLog";
 import type { Client, Listening, Run } from "./connectionState";
@@ -828,6 +829,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         // An older desktop reads a thread line strictly; a phone gets the pictures once it lists them.
         sent: listsChange(hello.changes, SENT_PICTURES),
         sentFiles: listsChange(hello.changes, SENT_FILES),
+        // A view that words no thread line's fact, the phone included, reads it in this home's language.
+        lineSaid: listsChange(hello.changes, THREAD_LINE_SAID),
         planSteps: listsChange(hello.changes, PLAN_STEPS_IN_BODY),
         fseventsd: listsChange(hello.changes, FSEVENTSD_RESOURCE_READING),
         fseventsdAutomatic: listsChange(hello.changes, FSEVENTSD_AUTO_RESTART),
@@ -1311,6 +1314,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           options.localDoorRun,
         );
         localPart = { server, door: held.open };
+        options.localDoorOpened?.();
       } catch (error) {
         server?.close();
         onProblem(`could not open the local door: ${(error as Error).message}`);

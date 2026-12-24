@@ -2,6 +2,8 @@
 source:
   start:
     "d3d868fc33767f98"
+  "#infinitary-is-not-answering":
+    "369385412e336e9c"
   "#a-subscription-needs-you-to-sign-in-again":
     "f42f9260cfecf48f"
   "#your-plans-allowance-ran-out":
@@ -33,6 +35,14 @@ description: Infinitary でよくある問題と、それぞれでアプリに�
 ---
 
 以下の各問題は、Infinitary に表示される言葉から始まります。
+
+## Infinitary が応答しません {#infinitary-is-not-answering}
+
+ステップが進んでいる間はお待ちください。同じステップで 30 秒、または合計 3 分経ったら再起動を試せます。改善しなければ、このウインドウで起動してみてください。
+起動後にローカル接続が拒否されたと表示された場合は、セキュリティソフトで Infinitary のローカル接続が許可されているか確認してください。
+
+「詳細をコピー」には run.log の最大 50 行が含まれます。「この問題を報告」で下書きが開き、内容を確認して GitHub アカウントで送信できます。
+共有する前にコピーしたログに個人情報がないか確認してください。GitHub の公開用の下書きにはログが含まれません。
 
 ## サブスクリプションにもう一度サインインする必要がある {#a-subscription-needs-you-to-sign-in-again}
 

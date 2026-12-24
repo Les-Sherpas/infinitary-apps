@@ -3,7 +3,7 @@ import type { AttachmentRef } from "@shared/attachments";
 import { isClientIssueReason } from "@shared/claudeClient";
 import { preparedPublicationRemote } from "@shared/contributions";
 import { COMPUTER, HERE } from "@shared/deviceNames";
-import { said, saidLine } from "@shared/i18n/said";
+import { type Said, said, saidLine, saidPart } from "@shared/i18n/said";
 import { levelModel, levelModels, levelName } from "@shared/levelWords";
 import { placementNamedModelWait, UNCOMPARED_WAIT } from "@shared/placement";
 import type { TASK_CARD_VIA } from "@shared/provenance";
@@ -97,22 +97,29 @@ function gateClearedText(gate: TaskGate): string {
  * refresh of the default branch is said, never hidden - the task still
  * starts, from what this machine last saw.
  */
-function worktreeText(acquired: WorktreeAcquisition, where?: string, branch?: string): string {
-  const on = where ? ` on ${where}` : "";
+function worktreeSaid(acquired: WorktreeAcquisition, where?: string, branch?: string): Said {
   const copy =
     acquired.source === "pool"
-      ? `a warm working copy was reused${on}`
-      : `a new working copy was made${on}`;
+      ? where
+        ? saidPart("recordNoteCrewWarmCopyReusedOn", { computer: where })
+        : saidPart("recordNoteCrewWarmCopyReused")
+      : where
+        ? saidPart("recordNoteCrewNewCopyMadeOn", { computer: where })
+        : saidPart("recordNoteCrewNewCopyMade");
   const { base } = acquired;
   const prefix = branch ? `${taskRemoteName(branch)}/` : "";
   const ref = prefix && base.ref.startsWith(prefix) ? base.ref.slice(prefix.length) : base.ref;
   switch (base.fetch) {
     case "fetched":
-      return `${copy}, starting from the latest ${ref}`;
+      return said("recordNoteCrewCopyFromLatest", { copy, ref });
     case "failed":
-      return `${copy}; ${ref} could not be refreshed (${base.fetchError ?? "unknown error"}), so it starts from the last one this machine saw`;
+      return base.fetchError === undefined
+        ? said("recordNoteCrewCopyRefreshFailedUnknown", { copy, ref })
+        : said("recordNoteCrewCopyRefreshFailed", { copy, ref, error: base.fetchError });
     case "none":
-      return `${copy}, starting from ${ref === "HEAD" ? "the project's current commit" : ref}`;
+      return ref === "HEAD"
+        ? said("recordNoteCrewCopyFromCurrentCommit", { copy })
+        : said("recordNoteCrewCopyFrom", { copy, ref });
   }
 }
 
@@ -784,7 +791,7 @@ export class CrewStarts {
         const where = elsewhere ? this.core.options.machines?.nameOf(machine) : undefined;
         this.core.options.tasks.note(
           taskId,
-          worktreeText(acquired, where, task.workspace?.branch ?? elsewhere?.branch),
+          worktreeSaid(acquired, where, task.workspace?.branch ?? elsewhere?.branch),
           {
             news: false,
             data: {

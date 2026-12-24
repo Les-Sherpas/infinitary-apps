@@ -59,6 +59,21 @@ const CASES: WordsCases<FirstmateOutageWakeKind> = {
       words:
         '[fm-op] crewmate 61\'s turn on task 479823ee "Restructure the wakes file" failed at the provider: The server refused the request (400). The server\'s reason: "The block is bound to a different conversation.". Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. You will hear when it answers again, and if it is still failing in 15 minutes. You can still steer or interrupt it.',
     },
+    {
+      // Outside issue #2037: a spent allowance gets no still-down wake, so its first wake promises none.
+      name: "on a spent allowance",
+      wake: {
+        facts: {
+          kind: "outage-failed",
+          task: TASK,
+          crewmate: "crewmate 61",
+          error: "You have hit your ChatGPT usage limit (plus plan). Try again in ~212 min.",
+          spentAllowance: true,
+        },
+      },
+      words:
+        "[fm-op] crewmate 61's turn on task 479823ee \"Restructure the wakes file\" failed at the provider: You have hit your ChatGPT usage limit (plus plan). Try again in ~212 min.. Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. Its plan's allowance ran out and comes back when it resets, so you will hear when it answers again, not while it waits. You can still steer or interrupt it.",
+    },
   ],
   "outage-still-down": [
     {
@@ -101,6 +116,38 @@ const CASES: WordsCases<FirstmateOutageWakeKind> = {
       },
       words:
         '[fm-op] crewmate 61 on task 479823ee "Restructure the wakes file" is answering again after 3 failed tries at the provider; its guidance went through.',
+    },
+  ],
+  "connection-back": [
+    {
+      name: "on a computer that runs work, with another crewmate that failed there",
+      wake: {
+        facts: {
+          kind: "connection-back",
+          task: TASK,
+          crewmate: "crewmate 61",
+          computer: "Studio laptop",
+          wentOn: [
+            { id: "5b1e07aa", title: "Merge cards" },
+            { id: "9c4d2f10", title: "Test audit" },
+          ],
+        },
+      },
+      words:
+        '[fm-op] crewmate 61 on task 479823ee "Restructure the wakes file" reached the provider again from Studio laptop, so its lost connection is over. The kept guidance of the other crewmates that failed there goes out now: task 5b1e07aa "Merge cards", task 9c4d2f10 "Test audit". Their own recoveries wake you no more. A failure to reach the provider there wakes you again.',
+    },
+    {
+      name: "on the first mate's own computer, with no other crewmate",
+      wake: {
+        facts: {
+          kind: "connection-back",
+          task: TASK,
+          crewmate: "crewmate 61",
+          wentOn: [],
+        },
+      },
+      words:
+        '[fm-op] crewmate 61 on task 479823ee "Restructure the wakes file" reached the provider again from this computer, so its lost connection is over. A failure to reach the provider there wakes you again.',
     },
   ],
   "provider-stuck": [

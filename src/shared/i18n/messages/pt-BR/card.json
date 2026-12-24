@@ -323,6 +323,10 @@
   "cardEndedLineCrewmateReason": "O tripulante encerrou este cartão: {reason}. Nada nele aguarda você.",
   "cardEndedLineFirstmate": "Seu imediato encerrou este cartão. Nada nele aguarda você.",
   "cardEndedLineFirstmateReason": "Seu imediato encerrou este cartão: {reason}. Nada nele aguarda você.",
+  "cardEndedPutOffCloseLine": "Adiado pela sua resposta até {task} ser encerrada. Ele volta nesse momento.",
+  "cardEndedPutOffEventLine": "Adiado pela sua resposta até um evento de {source}. Ele volta nesse momento.",
+  "cardEndedPutOffTimeLine": "Adiado pela sua resposta até {time}. Ele volta nesse momento.",
+  "cardEndedPutOffWordLine": "Adiado pela sua resposta até você dizer. Seu imediato o traz de volta quando você pedir.",
   "cardEndedSettledLine": "Resolvido pela sua resposta: {reason}. Nada nele aguarda você.",
   "cardFileInChange": "na mudança",
   "cardFileInFolder": "salvo na pasta {folder}",
@@ -639,6 +643,12 @@
     "other": "mais {count} seções"
   },
   "cardRevisionLineNamed": "“{name}”",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "one": "“{name} {number}”",
+    "many": "“{name} {number}”",
+    "other": "“{name} {number}”"
+  },
   "cardRevisionLinePreview": "a prévia",
   "cardRevisionLineQuestion": "a pergunta",
   "cardRevisionLineQuiet": "Alterações: {parts}; a pergunta e as opções não mudaram",
@@ -772,6 +782,7 @@
   "cardSinceSeenApproved": "Você aprovou uma versão anterior · {when}",
   "cardSinceSeenChose": "Você escolheu “{button}” · {when}",
   "cardSinceSeenSaw": "Desde o cartão que você viu · {when}",
+  "cardSkipStripCallLine": "{change} em {version} · squash · ignorando",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "{place} informa que seu login está isento do conjunto de regras {names}, então nenhuma das regras dele se aplica a esta mesclagem.",

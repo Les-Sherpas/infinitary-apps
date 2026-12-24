@@ -3,7 +3,7 @@ source:
   start:
     "989446edf4bba757"
   "#what-you-need":
-    "d78ccea7d31cbdb1"
+    "f67ebb61aff5f5ea"
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
@@ -54,7 +54,7 @@ description: Запустите Infinitary командой на сервере 
   Если вы уже настроили там старпома, см. [Если на другом компьютере уже есть старпом](#if-your-other-computer-already-has-a-first-mate).
 - **Подписка на ИИ.**
   В неё вы войдёте с другого компьютера в самом конце.
-  Если вы пользуетесь Claude, сначала установите Claude Code на компьютер без экрана.
+  Вы можете установить Claude Code с другого компьютера в разделе «Настройки» → «Интеллект».
 
 ## 1. Установите Infinitary {#1-install-infinitary}
 

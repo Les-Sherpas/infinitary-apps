@@ -34,6 +34,14 @@ A captain reply reaches the original card, the planner revises that card and rep
 The second starts one on-request builder grounded in that plan, and the builder plays its first recorded turn.
 Both choices are labeled in `tests/fixtures/approval-labels/labels.jsonl` so the gate distinguishes the miss from the start.
 
+## The Persistent recording: `dec23-persistent`
+
+`dec23-persistent/` is two first mate turns written by hand for INF-16723, like `oct22-program`: the captain asks for long, hard work on a fictional ledger's schema move, then says it will take most of the day, and never names Persistent reasoning.
+The first mate answers with one `spawn_crewmate` and one `update_task`, neither naming an effort, as the served guide asks, since only the captain chooses Persistent.
+The tool answers are written in the live host's words with a made-up key and id, and its tables are empty.
+`tests/replay-captain-session.test.ts` replays it and checks that the task holds no named effort; it has a baseline row like the others.
+It shows the host keeps what the guide serves; it is not evidence that a live model writes it.
+
 ## The finished-answer recording: `answer-finding`
 
 `answer-finding/` is an independently authored recording about a fictional docs project, written by hand for INF-8358.
@@ -62,6 +70,15 @@ The first matches a standing direction asking a careful review of a change rated
 The second matches a direction letting a change rated low on every dimension run at Default; the recorded answer sets its rigor to Default citing it and starts no review.
 The third reads high on Sensitivity with no direction naming a reading, and the recorded answer takes no action.
 `tests/replay-captain-session.test.ts` checks both care edits with their directions, the one review, and that the third wake stays unacted.
+Its cards carry no plain-language labels, so it adds nothing to the copy rows.
+
+## The closed-choice recording: `closed-choice`
+
+`closed-choice/` is an independently authored recording about a fictional orchard app, written by hand for INF-17284.
+A planner puts up its plan card and then a note, and the captain picks the action the plan did not recommend, answers its question with the option it did not recommend and adds words of their own; the choice closes the plan.
+The captain then asks what they picked, and the first mate reads the task by key.
+The plan's card is not the task's newest, so only the read's `resolution` holds what the captain chose from.
+`tests/replay-captain-session.test.ts` checks that the read holds the picked action, both answers and the card's words, with no markup.
 Its cards carry no plain-language labels, so it adds nothing to the copy rows.
 
 ## The Claude-served recording: `sep26-claude`

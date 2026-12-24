@@ -1,5 +1,6 @@
+import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
-import { openInMemoryDatabase } from "../storage/db";
+import { freshDatabase } from "../../../tests/helpers/database";
 import { FIRSTMATE_USAGE_TASK_ID, UsageStore } from "../storage/usageStore";
 import { seedTask } from "./seedTask";
 import { queryTasksAsync, type TaskQueryResult } from "./taskQuery";
@@ -90,7 +91,7 @@ const tokensOf = (row: WindowTokens): WindowTokens => ({
 });
 
 function world() {
-  const db = openInMemoryDatabase();
+  const db = freshDatabase();
   let clock = SINCE + HOUR;
   const tasks = new TaskService({ db, strict: true, now: () => clock });
   tasks.projects.ensureForRepo({ id: "infinitary", name: "Infinitary" }, "INF");
@@ -246,6 +247,100 @@ describe("a review window's token use", () => {
           ).toEqual(Object.fromEntries([...ownModels].map(([key, part]) => [key, sum(part)])));
           expect(row.rule?.id, `${label} ${row.task_id}`).toBe(ruleOf.get(row.task_id));
         }
+      } finally {
+        db.close();
+      }
+    }
+  });
+
+  // INF-16678's plan names "the automation rule its work came from" on a row and token use "by
+  // rule" in the summary. The totals read every task's rule in one statement (`firstRunsOf`,
+  // INF-17247) and a row reads its own (`windowRuleOf`), so the two must name the same rule: a
+  // task's first run note's, else, for a program's part, its program's.
+  it("counts each task under the rule its row names, a program's part under its program's (seed 17247)", async () => {
+    const next = seededRandom(17247);
+    const RULES = {
+      "r-weekly-review": "Weekly review",
+      "r-nightly-audit": "Nightly audit",
+      "r-unnamed": undefined,
+    } as const;
+    const rules = Object.keys(RULES) as (keyof typeof RULES)[];
+    for (let run = 0; run < 60; run++) {
+      const { db, tasks, usage, read } = world();
+      try {
+        const ruleOf = new Map<string, keyof typeof RULES>();
+        const input = new Map<string, number>();
+        const count = 2 + Math.floor(next() * 8);
+        for (let index = 0; index < count; index++) {
+          const id = `t${index}`;
+          const parentId = index > 0 && next() < 0.7 ? `t${Math.floor(next() * index)}` : undefined;
+          const part = parentId !== undefined && next() < 0.7;
+          seedTask(tasks, {
+            id,
+            title: `Check the ${id} package`,
+            repoId: "infinitary",
+            status: "idle",
+            ...(parentId ? { parentId } : {}),
+            ...(part
+              ? {
+                  shape: {
+                    kind: "chore",
+                    program_part: { call: index, hash: `h${index}`, label: "check" },
+                  } as WorkShape,
+                }
+              : {}),
+          });
+          const inherited = part ? ruleOf.get(parentId) : undefined;
+          if (inherited) ruleOf.set(id, inherited);
+          if (next() < 0.4) {
+            const origin = pick(next, rules);
+            const name = RULES[origin];
+            tasks.capture.saveOrigin(id, {
+              kind: "automation",
+              ruleId: origin,
+              ...(name ? { name } : {}),
+            });
+            ruleOf.set(id, origin);
+          }
+          const tokens = 1 + Math.floor(next() * 50_000);
+          input.set(id, tokens);
+          usage.record({
+            taskId: id,
+            model: MODELS[0],
+            at: SINCE + index * HOUR,
+            usage: { input: tokens },
+          });
+        }
+        const result = await read();
+        const label = `case ${run}`;
+        expect(
+          Object.fromEntries(result.rows.map((row) => [row.task_id, row.rule])),
+          label,
+        ).toEqual(
+          Object.fromEntries(
+            [...input.keys()].map((id) => {
+              const rule = ruleOf.get(id);
+              const name = rule && RULES[rule];
+              return [id, rule && { id: rule, ...(name ? { name } : {}) }];
+            }),
+          ),
+        );
+        const totals = new Map<string, number>();
+        for (const [id, rule] of ruleOf)
+          totals.set(rule, (totals.get(rule) ?? 0) + (input.get(id) ?? 0));
+        expect(
+          Object.fromEntries(
+            (result.summary?.by_rule ?? []).map((row) => [row.rule, [row.name, row.input]]),
+          ),
+          label,
+        ).toEqual(
+          Object.fromEntries(
+            [...totals].map(([rule, tokens]) => [
+              rule,
+              [RULES[rule as keyof typeof RULES], tokens],
+            ]),
+          ),
+        );
       } finally {
         db.close();
       }

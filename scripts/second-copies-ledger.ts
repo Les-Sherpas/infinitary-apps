@@ -88,6 +88,7 @@ export const LEDGER: Ledger = {
       stands("owns", "a crewmate's session, its folders, files and tools are made on the computer that runs the task, so the home takes the placed way for another computer", 16),
       stands("older", "a crewmate is told of the app's own search tool only where its computer's contract has the change that adds it", 1),
       stands("link", "a moved task's new conversation is told what the crossing map leaves on the computer it left, which reads whether it left this Mac", 1),
+      stands("older", "a computer sends Persistent only where its contract lists the change that adds it, so another computer's version is weighed before its conversation opens", 1),
     ],
     "src/core/orchestrator/customConnection.ts": [
       stands("owns", "a custom connection lives on the computer that runs the task, so its removal is read from that computer's own accounts", 1),
@@ -107,7 +108,7 @@ export const LEDGER: Ledger = {
     ],
     "src/core/orchestrator/crewToolHooks.ts": [
       stands("owns", TOOLS_THERE, 9),
-      stands("older", "a computer takes knowledge tools and merge-card calls only where its contract lists the change that adds them", 2),
+      stands("older", "a computer takes knowledge tools, merge-card calls and record queries only where its contract lists the change that adds them", 3),
       stands("one record", "the first mate runs only at the home, so a policy met there names the first mate, and one met on another computer names that computer", 1),
       stands("owns", FILES_THERE, 1),
     ],
@@ -145,7 +146,10 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/moveTellings.ts": [stands("link", MOVES, 1)],
     "src/core/orchestrator/personalRead.ts": [stands("owns", "the personal workspace's version is read on the computer that holds it", 1)],
     "src/core/orchestrator/pictureHandover.ts": [stands("owns", FILES_THERE, 1)],
-    "src/core/orchestrator/promptContext.ts": [stands("older", "a computer takes the files command only where its contract lists the change that adds it, so a message to a task not yet opened is weighed with it only there", 1)],
+    "src/core/orchestrator/promptContext.ts": [
+      stands("older", "a computer takes the files command only where its contract lists the change that adds it, so a message to a task not yet opened is weighed with it only there", 1),
+      stands("owns", "a computer that runs work reads its own account's model list as it sends a Persistent request, so the home weighs a time budget against its own list only for a task that runs here", 1),
+    ],
     "src/core/orchestrator/reportIntake.ts": [stands("one record", BRANCH_HOME, 2)],
     "src/core/orchestrator/reportSort.ts": [stands("link", OUT_OF_REACH, 3)],
     "src/core/orchestrator/repositoryMoves.ts": [stands("link", MOVES, 1)],
@@ -197,7 +201,7 @@ export const LEDGER: Ledger = {
     "src/core/tasks/taskStarts.ts": [stands("owns", "a task on a computer that runs work has its working copy there, none here", 1)],
     "src/core/tasks/taskTemp.ts": [stands("owns", FILES_THERE, 1)],
     "src/core/workspace/projectChanges.ts": [stands("one record", RUNS_ON_NULL, 1)],
-    "src/core/workspace/projectSetups.ts": [stands("one record", RUNS_ON_NULL, 2)],
+    "src/core/workspace/projectSetups.ts": [stands("one record", RUNS_ON_NULL, 2), stands("one record", "the projects folder and its record live at the home, so a folder named on the home is linked where it is and a folder on another computer is copied home", 2)],
     "src/core/workspace/repoRegistry.ts": [stands("owns", FILES_THERE, 1)],
     "src/panels/now/cards/board.tsx": [stands("link", OUT_OF_REACH, 1)],
     "src/panels/now/row.tsx": [stands("link", OUT_OF_REACH, 3)],
@@ -366,6 +370,7 @@ export const LEDGER: Ledger = {
     "src/shared/devices.ts deviceTakesWork":
       "whether a computer's Can take work switch is on; contractFeatures' takesWork reads whether a version can run work",
     "src/shared/devices.ts deviceNamed": "finds a computer by name; knowledge's named finds an entry",
+    "src/shared/forge.ts isFolderRemote": "whether a remote's address names no host; readPolicy's isFolder asks whether a path on disk is a folder",
   },
 
   flags: {
@@ -417,6 +422,7 @@ export const LEDGER: Ledger = {
       stands("link", "files a closed task kept on another computer are swept when that computer is back in reach", 9),
     ],
     "src/core/tasks/taskStarts.ts": [stands("owns", "a task on a computer that runs work has its working copy there, none here", 1)],
+    "src/core/workspace/projectSetups.ts": [stands("one record", "the missing-folder refusal names the similar folders it found on other computers apart from the home's, so the first mate can bring one", 4)],
     "src/renderer/src/character/crew/computers.ts": [stands("one record", "the crew drawing places each task at the computer its record names, and the home for none", 6)],
     "src/renderer/src/design/core/TaskResourceUse.tsx": [stands("one record", NULL_IS_HOME, 1)],
     "src/shared/placement.ts": [stands("one record", NULL_IS_HOME, 2)],

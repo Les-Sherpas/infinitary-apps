@@ -3,7 +3,7 @@ import type { KeptFilesKeep } from "@shared/keptFiles";
 import { removeStaging } from "../session/stagingFolders";
 import type { KeptWorkingFiles } from "./keptWorkingFiles";
 import { keptLeftoversNote } from "./keptWorkingFiles";
-import { APP_KEPT_PARTS, leftoverNames, removedWords, removeTaskLeftovers } from "./taskLeftovers";
+import { APP_KEPT_PARTS, leftoverNames, removedSaid, removeTaskLeftovers } from "./taskLeftovers";
 
 export { APP_KEPT_PARTS } from "./taskLeftovers";
 
@@ -410,7 +410,7 @@ export class ClosedTaskFiles {
         )
     )
       return;
-    this.options.tasks.note(taskId, removedWords(names, bytes), {
+    this.options.tasks.note(taskId, removedSaid(names, bytes), {
       news: false,
       data: { removedFiles: names, bytes, ...placed },
     });

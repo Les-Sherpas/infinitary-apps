@@ -3,7 +3,7 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "c5bba8ab6df7d818"
+    "169b0c82936a5163"
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
@@ -53,6 +53,9 @@ Die Zeile **Projekt hinzufügen** hat vier Schaltflächen:
 1. **Ordner auf diesem Computer** fügt einen Ordner hinzu, den du schon auf dem Computer hast, auf dem dein erster Offizier lebt.
    Auf einem Computer, der deinen ersten Offizier steuert, nennt die Option den Computer deines ersten Offiziers, etwa **Ordner auf Mac mini**, und nimmt den Pfad des Ordners dort.
    Wenn der Ordner noch kein git nutzt, startet Infinitary dort git mit einem leeren ersten Commit.
+   Für jeden anderen Computer, der Arbeit für deinen ersten Offizier ausführt, hat die Zeile auch eine Schaltfläche wie **Ordner auf Studio Mac**: Gib dort den Pfad des Ordners ein, und Infinitary kopiert den Ordner in deinen Projektordner, mit jedem Branch, jedem Tag und jeder Änderung, die noch nicht committet ist.
+   Dateien, die git ignoriert, etwa `.env`, bleiben zurück, und der Ordner auf jenem Computer bleibt, wie er ist, und bekommt nichts von der Arbeit deiner Crew; in einem Fenster auf jenem Computer macht **Ordner auf diesem Computer** dieselbe Kopie über seine Ordnerauswahl.
+   Bei einem Ordner ohne git werden seine Dateien der erste Commit der Kopie, und nur Dateien, die seine `.gitignore` nennt, bleiben zurück.
 2. **Projekt auf GitHub**, **Projekt auf GitLab** oder **Projekt auf Bitbucket** klont ein Projekt von dort, wo es liegt.
    Wähl es unter **Deine Projekte auf GitHub**, such es mit **Projekt suchen** oder füg seinen Link ein.
    Bei vielen Projekten sind vielleicht nicht alle geprüft, und die Liste sagt das; füg den Link ein, um ein fehlendes Projekt hinzuzufügen.

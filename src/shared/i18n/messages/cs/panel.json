@@ -170,5 +170,9 @@
   "panelTitleBatches": "Dávky",
   "panelTitleKnowledge": "Znalosti",
   "panelTitleTasks": "Úkoly",
-  "panelUnresponsiveLine": "Tento panel přestal reagovat."
+  "panelUnresponsiveLine": "Tento panel přestal reagovat.",
+  "panelViewCaptainMessages": "vaše zprávy prvnímu důstojníkovi",
+  "panelViewCardAnswers": "vaše odpovědi na kartách",
+  "panelViewCardThreads": "vlákna pod vašimi kartami",
+  "panelViewCards": "vaše karty a co jste na nich zvolili"
 }

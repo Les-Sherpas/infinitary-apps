@@ -16,6 +16,8 @@ source:
     "ff78e25c6348225f"
   "#files-a-panel-shows":
     "6168c3b263e83377"
+  "#what-a-panel-can-read":
+    "ea4faf6d21434ec4"
   "#panels-from-your-projects":
     "ea85538008423599"
   "#turn-your-panels-off":
@@ -143,6 +145,13 @@ Passe as páginas e dê zoom em um PDF com as setas e + ou -, reproduza um víde
 O painel guarda sua própria cópia de cada arquivo, até 2 GB, e descarta as mais antigas primeiro.
 As cópias vão embora quando você remove o painel.
 No seu iPhone ou iPad, o arquivo abre no visualizador do seu celular, como [os arquivos de um cartão](/pt-br/iphone-and-ipad/#open-a-cards-files).
+
+## O que um painel pode ler {#what-a-panel-can-read}
+
+Um painel lê só o que o cartão dele nomeou quando você o adicionou, como suas tarefas ou os tokens que cada tarefa usou.
+Um painel também pode ler seus cartões e o que você escolheu neles, suas respostas nos cartões, as conversas dos seus cartões e suas mensagens ao seu imediato.
+O cartão dele nomeia cada um desses antes de você escolher **Adicionar**, e uma versão mais nova que queira um deles pergunta de novo.
+Um painel nunca lê o texto completo de um cartão nem suas configurações.
 
 ## Painéis dos seus projetos {#panels-from-your-projects}
 

@@ -38,6 +38,7 @@ export const WARM_TABLE_COLUMNS = {
   cards: "rowid",
   card_messages: "rowid",
   task_placement_requests: "value_json",
+  task_contracts: "value_json",
 } as const;
 
 export type WarmableTable = keyof typeof WARM_TABLE_COLUMNS;
@@ -145,6 +146,10 @@ const OBSOLETE_QUERY_INDEXES = ["task_contracts_issue"] as const;
  * computer, which each launch reads to name again a save whose ref is gone
  * (`savedWorkPage`), instead of every event of the record.
  *
+ * The reader index holds only the unsafe data readers, which each agent's
+ * query over the record's views reads to know whose words to hold
+ * (`TaskOwnedShapeStore.readerTasks`), instead of every task's contract.
+ *
  * `openCheckedDatabase(..., { deferQueryIndexes: true })` leaves missing or
  * changed indexes for `schedulePendingQueryIndexes` after the core runs, so
  * a first start after an update never stalls database open scanning history
@@ -152,6 +157,11 @@ const OBSOLETE_QUERY_INDEXES = ["task_contracts_issue"] as const;
  */
 // i18n-exempt: SQL, never shown to a person
 export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
+  {
+    name: "task_contracts_reader",
+    table: "task_contracts",
+    sql: "CREATE INDEX task_contracts_reader ON task_contracts (task_id) WHERE json_extract(value_json, '$.unsafe_data_reader') = 1",
+  },
   {
     name: "usage_events_account_at",
     table: "usage_events",

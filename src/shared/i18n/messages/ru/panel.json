@@ -170,5 +170,9 @@
   "panelTitleBatches": "Пакеты",
   "panelTitleKnowledge": "Знания",
   "panelTitleTasks": "Задачи",
-  "panelUnresponsiveLine": "Эта панель перестала отвечать."
+  "panelUnresponsiveLine": "Эта панель перестала отвечать.",
+  "panelViewCaptainMessages": "ваши сообщения старпому",
+  "panelViewCardAnswers": "ваши ответы на карточках",
+  "panelViewCardThreads": "переписку под вашими карточками",
+  "panelViewCards": "ваши карточки и то, что вы на них выбрали"
 }

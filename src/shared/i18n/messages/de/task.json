@@ -30,6 +30,7 @@
     "one": "{count} abgebrochen",
     "other": "{count} abgebrochen"
   },
+  "taskChecksCannotReadAll": "nicht alle Überprüfungen lesbar",
   "taskChecksDidNotStart": "nicht gestartet",
   "taskChecksDidNotStartCount": {
     "plural": "count",

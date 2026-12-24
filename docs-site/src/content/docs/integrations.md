@@ -274,6 +274,37 @@ To connect another X account, press **X** again, keep **The app X uses** picked,
 Removing an X row forgets its sign-in; X keeps your app's access until you remove it in X's connected apps, which the tab offers to open.
 Your first mate can offer X on a card too: its **Open Integrations** opens this setup, and nothing starts until you press **Connect**.
 
+#### Discord
+
+**Discord**, beside **X**, connects Discord through a bot you make in Discord's Developer Portal, since Discord lets an app like Infinitary in no other way.
+One Discord row covers every server the bot is in.
+
+1. Press **Discord**, which opens **Connect Discord through a bot of your own**.
+2. Press **Open the Developer Portal**, sign in to Discord, press **New Application** and give it a name.
+3. On the application's **Bot** page, turn on **Message Content Intent**, turn **Public Bot** off, and save the changes.
+4. On the same page, press **Reset Token**, then copy the token into the setup.
+5. Press **Connect**. Infinitary checks the token with Discord.
+6. Press **Add to a server**, pick a server and press **Authorize**. Adding a bot needs the **Manage Server** permission in that server.
+7. Press **Check now** to list the bot's servers, then **Done**.
+
+Infinitary keeps the token in [Secrets](/secrets/) and sends it only to Discord; your first mate and your crew never see it.
+While **Message Content Intent** is off, the bot reads messages without their words, and the setup and the row say so with **Open the bot's page**.
+The bot posts under its own name, never yours, and reads only the channels a server lets it into.
+Its invite asks for no moderation, role, channel or server settings, so your first mate and crew can do none of those.
+
+Your first mate and crew reach these Discord actions: listing the servers and the channels the bot can see, reading messages, a message by its link, threads, pins and a member, searching a server's messages, and saving an attachment as a file, which read; posting a message, a reply or a message in your own direct messages, and starting a thread, which send; and adding a reaction, editing the bot's own message and deleting it, which change.
+**Allow for this task** and **Always allow here** on a post cover that one channel, so posting in another channel still asks you.
+Deleting a message asks you every time.
+A post pings only the members it names, and never @everyone, @here or a role.
+Your direct messages are the application owner's; when a Discord team owns the application, the row asks which member is you.
+The bot can message you directly only while you share a server with it and allow direct messages from that server's members, in the server's **Privacy Settings** in Discord.
+Discord forbids using the words of messages to train an AI model without its permission; what your AI provider trains on is decided by that provider's own terms.
+When Discord asks Infinitary to slow down, that action waits as long as Discord says before it runs again.
+When Discord stops accepting the token, the row says **needs a sign-in again**; paste a new token from **Reset Token** on the row.
+To connect another bot, press **Discord** again.
+Removing a Discord row forgets its token; the token keeps working until you reset it or delete the application in the Developer Portal, which the tab offers to open.
+Your first mate can offer Discord on a card too: its **Open Integrations** opens this setup, and nothing starts until you press **Connect**.
+
 #### A server that needs an app of your own
 
 Some services, such as Slack, Asana, HubSpot and GitHub, do not let Infinitary register itself to sign in.

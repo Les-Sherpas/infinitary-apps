@@ -45,6 +45,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Ask first (a Crew actions mode) | Nejdřív se zeptat | The mode's name; a task's "Asks first" stays "Nejdřív se zeptá". |
 | Asks first | Nejdřív se zeptá | |
 | Asks you (the other choice of that setting) | „Zeptá se vás“ | |
+| assessment (a repair's) | posouzení | The same word as a review: "posouzení opravy". |
 | audit event | událost auditu | Feminine, plural "události auditu"; one record of the audit log an administrator's collector receives. |
 | audit log (sent to an organization's collector) | protokol auditu | Masculine; kept apart from a check's "log". |
 | Auto (a model or reasoning choice) | Automaticky | |
@@ -57,6 +58,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | batch check | kontrola dávky | The checks of a batch of approved changes, run together. |
 | batched pull request | hromadný pull request | |
 | borderless (a game's display mode) | bez okrajů | As games name it in their display settings. |
+| bot (a Discord bot) | bot | Masculine animate, „bota“, „botovi“. |
 | branch | větev | Feminine; "main branch" is "hlavní větev". |
 | brief (a crewmate's) | zadání | |
 | bring up to date | aktualizovat | Replaces rebase and conflict; "koliduje s novější prací" says what happened. |
@@ -96,6 +98,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | crew section (a runbook's guidance for crewmates) | oddíl pro posádku | Masculine, plural "oddíly pro posádku"; listed among a runbook's changed parts. |
 | Crew use (a secret's label for Always allowed or Asks you) | Použití posádkou | |
 | crewmate | člen posádky | Masculine; "jeho člen posádky". |
+| critique (a plan's) | kritika | Feminine: "kritika plánu". |
 | custom API | vlastní API | A connection to a model server the person adds; "Přidat vlastní API". |
 | decision / note (card kinds) | rozhodnutí / oznámení | "Oznámení" keeps the card kind apart from a "připomínka". |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Karty rozhodnutí / Zeptat se mě / Doporučit výchozí volby / Rozhodnout automaticky | |
@@ -145,6 +148,8 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | gate (what work passes before it merges) | brána | Kept apart from "kontroly" and "posouzení". |
 | Group Policy (Windows) | Zásady skupiny | Windows' own Czech name; kept apart from a direction, "zásada", by „skupiny“. |
 | guest (an anonymous viewer of a shared card) | host | "Host 3"; kept apart from "hostitel", the project's host. |
+| guidance (words held for a crewmate) | usměrnění | Neuter; kept apart from "pokyny", a person's instructions. |
+| hand-over folder | složka pro předání | |
 | harness (the program the crew runs in, which enforces its rules) | běhové prostředí | Neuter; "Infinitary je svým vlastním běhovým prostředím". |
 | header (a request header) | hlavička | Feminine; in the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
 | heartbeat (the metric a computer sends its collector) | heartbeat | Masculine; the established IT word. |
@@ -163,6 +168,8 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Intelligence | Inteligence | |
 | issue (where the project lives) | issue | GitHub's own word, neuter and not declined ("nové issue", "2 issue"). |
 | join (the phone joins a computer) | připojit se k | "Připojit se k počítači {computer}?", "Znovu připojit". |
+| kept job (a task left running) | zachovaná úloha | Feminine: "úloha „{label}“ dál běží". |
+| kept merge approval | zachované schválení sloučení | "od kapitána", "od aplikace" names whose it is. |
 | key (an integration's key) | klíč | "klíč pro Linear", "klíč API". |
 | key, shortcut (on the keyboard) | klávesa, klávesová zkratka | Kept apart from "klíč". |
 | Keychain (macOS) | Klíčenka | macOS's own Czech name. |
@@ -189,6 +196,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | MCP service (one turned on in a Google Cloud project) | služba MCP | Feminine, plural "služby MCP"; off is "vypnutá". |
 | median (Usage, Cost per task) | medián | The middle task of a week's finished tasks; never "průměr". |
 | merge | sloučit, sloučení | "Sloučit pull request", "Sloučeno". |
+| Merge anyway (a merge card's button on failed checks) | Přesto sloučit | |
 | merge queue (the host's own) | fronta sloučení | |
 | merged locally | sloučeno lokálně | The "local merge" pill is "Lokálně sloučeno". |
 | Merges on its own | Slučuje sám | |
@@ -211,6 +219,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | panel | panel | Masculine, plural "panely". |
 | part (of a task) | část | Plural "části", as in "Sbalit všechny části". |
 | passcode (iOS) | kód | iOS Czech says "Face ID a kód". |
+| Persistent (OpenAI's reasoning level, after Max) | Persistent | OpenAI's own name for the level, kept in English as Ultrafast and Fast are. |
 | phone | telefon | |
 | pin / unpin (a task) | připnout / odepnout | |
 | plan (a task's steps) | plán | |
@@ -222,6 +231,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | polkit authentication agent (Linux, the desktop program that asks for the password) | ověřovací agent polkit | The technical name Linux guides use; never an AI agent ("agent AI"). |
 | port (a computer's SSH port) | port | Masculine: "jeho port, pokud to není 22". |
 | PR #N | PR #N | Stays as is, in mono. |
+| practice version (of the next batch) | zkušební verze | |
 | preset (keyboard) | předvolba | |
 | priority: urgent / high / normal / low (a task's) | Naléhavá / Vysoká / Běžná / Nízká | Agrees with "priorita"; the record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | Progress | Průběh | Kept apart from "postup", a runbook. |
@@ -252,11 +262,13 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | report (flag a model's words, the phone's Report) | nahlásit, nahlášení | „Nahlásit tuto kartu“, „Odeslat nahlášení“; not a crewmate's report ("hlášení"). |
 | report (of a shared page, to Infinitary) | nahlásit, nahlášení | „Nahlásit tuto stránku“; kept apart from "hlášení", a crewmate's report. |
 | repository (one of a project's) | repozitář | Masculine, plural "repozitáře"; "Přidat repozitář". Names one of a project's repositories; what work belongs to stays projekt. |
+| required action (a step only you can take) | požadovaný krok, krok | As the `cardRequiredAction*` strings say. |
 | rerun | opakování | |
 | reset (Infinitary on this computer) | resetovat | Settings → General's row that deletes everything the app keeps on this computer; apart from "trvale smazat", which clears tasks only. |
 | Reset (keys, levels or panels to their defaults) | Obnovit | Infinitary itself keeps "resetovat". |
 | retire (a knowledge entry) | vyřadit | "Vyřazeno". |
 | review | posouzení | Neuter; the reviewer is "posuzovatel", kept apart from "kontroly". |
+| Review carefully (a merge card's button) | Pečlivě posoudit | |
 | reviewer (the one Automatic review uses) | posuzovatel | Masculine, matching "posouzení". |
 | revision (of a knowledge entry) | revize | "Revize 3"; kept apart from "verze". |
 | rigor levels: Quick, Default, Careful | Rychlá, Výchozí, Pečlivá | Agreeing with "důkladnost"; "{care} rigor" is "Důkladnost: {care}". |
@@ -274,18 +286,21 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Secrets | Tajné údaje | One of them is "tajný údaj", masculine. |
 | Secrets approvals (the phone's Settings row) | Schvalování tajných údajů | Under This phone. |
 | send back (a change out of a batch) | vrátit | "Vrátit s odůvodněním"; the change "se vrací" to its crewmate. |
+| server (a Discord server) | server | Masculine, „na serveru“. |
 | Set by your organization (Settings → General) | Nastaveno vaší organizací | |
 | Settings | Nastavení | Neuter. |
 | sign-in / sign in | přihlášení / přihlásit se | "znovu se přihlásit". |
 | skill | dovednost | |
 | skill (a runbook's, for crewmates) | dovednost | The same word as any skill. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | rozpočet výdajů | „Rozpočet“ alone on the button, the row and the task's facts; the crew "rozvrhne práci" (paces) within it. |
+| squash (the host's merge method) | squash | Kept as GitHub's method name. |
 | standing reply (your words kept on a task, which pass its holds) | trvalá odpověď | |
 | start | spustit | |
 | starter | námět | A button that begins a sentence in the message box. |
 | Startup disk | Spouštěcí disk | The system volume, not a user-chosen disk name. |
 | Steer (button) | Nasměrovat |  |
 | stop | zastavit | |
+| stop command (one a task registered) | příkaz k zastavení | |
 | story (a change's) | příběh | |
 | subscription | předplatné | |
 | tab (in the app) | záložka | Kept apart from "karta", a card. |
@@ -299,16 +314,19 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | tenant (a Microsoft Entra tenant) | tenant | Masculine, as Microsoft's own Czech docs keep it; in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's check) | zkušební hovor | Masculine, as "hovor". |
 | Text size; Text Size, Control Center (iOS's own names) | Velikost textu; Velikost textu, Ovládací centrum | iOS's own Czech names for the control. |
+| the branch work goes into | větev, do které míří práce | |
 | the checks | kontroly | |
 | the checks are running | kontroly běží | |
 | the checks failed | kontroly selhaly | |
 | the checks passed | kontroly prošly | |
 | the project's host | hostitel projektu | |
 | the record (a task's record) | záznam, záznam úkolu | A record of every task. |
+| the task's lane (where its guidance waits) | fronta úkolu | |
 | Theme: Device / Dark / Light | Motiv: Zařízení / Tmavý / Světlý | Kept apart from "Vzhled" (Appearance). |
 | this computer | tento počítač | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). A blank it fills stands where the nominative or accusative reads ("Programy, které spouští {computer}", "nic neposílá mimo {here}", "přesunul na {computer}"), since a computer's name fills the same blank. |
 | This phone, This iPad (the phone's Settings side) | Tento telefon; Tento iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | vlákno | |
+| token (a Discord bot's) | token | Masculine, „token bota“; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | token | Masculine; only in the custom API form, plural "tokeny" for counted model tokens. |
 | top bar | horní lišta | Feminine, as the rail's "lišta". |
 | turn (an agent's) | kolo | |
@@ -323,6 +341,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | vote (on a shared card's options) | hlas, hlasovat | "hlasy", "hlasů"; voting is "hlasování". |
 | waiting on others (sub-line under Working) | čeká na ostatní | |
 | Waiting on you (board lane) | Čeká na vás | |
+| warm working copy | připravená pracovní kopie | |
 | watch (on a crewmate's change while its checks run) | sledování, sledovat | "Sledování končí". |
 | web search (Settings > Intelligence list) | vyhledávání na webu | Exa Free keeps its own name. |
 | welcome screen | uvítací obrazovka | |

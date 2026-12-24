@@ -23,6 +23,7 @@ import { cancelWhyRefusal, clickedMergeCards, writeCancelledLines } from "./canc
 import { captainWordsIn, SCHEDULED_CITES_DIRECTION } from "./captainOverrides";
 import { cardHeldStartRefusal, unreadFirstmateChoices } from "./cardHeldStart";
 import { cardMutationText } from "./cardMutationText";
+import { persistentBefore } from "./effortSwitches";
 import type { FirstmateAgentOptions, FirstmateTurn } from "./firstmateAgent";
 import { servedNewestBody, servedResolutionForTask } from "./readerResolution";
 import { startedReply } from "./replyLine";
@@ -475,6 +476,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
               ? { verdict: cutText(input.verdict?.trim() ?? "", 280) || null }
               : {}),
           };
+          let priorityTold = false;
           const changes = tasks.atomic(
             () => {
               const waited = tasks.graph.waitingOn(record.id).length > 0;
@@ -538,6 +540,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                 });
                 if (held) throw new TaskGraphRefusal(held);
               }
+              priorityTold = supervisor.notePriority(record.id, record.priority);
               return changed;
             },
             () => {},
@@ -554,7 +557,12 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
           const effort =
             input.reasoning !== undefined &&
             tasks.get(record.id)?.shape?.override_reasoning !== effortBefore
-              ? supervisor.moves.efforts.asked(record.id, "firstmate", effortBefore)
+              ? supervisor.moves.efforts.asked(
+                  record.id,
+                  "firstmate",
+                  effortBefore,
+                  persistentBefore(record.shape),
+                )
               : undefined;
           const effortText = effort && !move?.ok ? effort.text : undefined;
           const repositoryMove =
@@ -617,6 +625,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
           const policyNote = input.policies
             ? supervisor.policiesChanged(record.id, input.policies, beforePolicies)
             : "";
+          if (priorityTold) supervisor.deliverPriority(record.id);
           const ended = tasks.get(record.id)?.delivery?.mergeAuthorization;
           const wrote =
             clicked.length && ended?.status !== "standing"
@@ -627,18 +636,18 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
           if (runsOn !== undefined || input.parent !== undefined || input.project !== undefined)
             supervisor.placement.runsOnChanged(record.id);
           // Policy edits alone never dispatch a queued row.
-          if (
-            Object.keys(input).some(
-              (key) => key !== "task" && key !== "policies" && key !== "direction",
-            )
-          ) {
+          const edited = Object.keys(input).filter(
+            (key) => key !== "task" && key !== "policies" && key !== "direction",
+          );
+          if (edited.length > 0) {
             // An edit its crewmate never hears still sparks to it: its task
-            // changed (INF-759). A policy notice sparks as it lands.
-            supervisor.steer.announceReach(record.id);
+            // changed (INF-759). A policy or priority notice sparks as it lands.
+            if (!priorityTold || edited.some((key) => key !== "priority"))
+              supervisor.steer.announceReach(record.id);
             supervisor.intake.graphChanged();
           }
           const now = tasks.get(record.id);
-          return `Updated ${now?.key || record.id}: ${changes.join(", ")}.${policyNote ? ` ${policyNote}` : ""}${wrote.length ? ` The app wrote your reason as your line under card ${wrote.join(", ")}, where the captain's merge click ended.` : ""}${repositoryMove ? ` ${repositoryMove.text}` : ""}${move ? ` ${move.text}` : ""}${effortText ? ` ${effortText}` : ""}${backlog ? ` ${backlog.text}` : ""}${stopText ? ` ${stopText}` : ""}${part ? ` ${part.text}` : ""}`;
+          return `Updated ${now?.key || record.id}: ${changes.join(", ")}.${priorityTold ? " The app tells its crewmate the new priority." : ""}${policyNote ? ` ${policyNote}` : ""}${wrote.length ? ` The app wrote your reason as your line under card ${wrote.join(", ")}, where the captain's merge click ended.` : ""}${repositoryMove ? ` ${repositoryMove.text}` : ""}${move ? ` ${move.text}` : ""}${effortText ? ` ${effortText}` : ""}${backlog ? ` ${backlog.text}` : ""}${stopText ? ` ${stopText}` : ""}${part ? ` ${part.text}` : ""}`;
         })();
         // The change took effect: the task is the message's work.
         if (about) host.asks.attach(about, "update_task");

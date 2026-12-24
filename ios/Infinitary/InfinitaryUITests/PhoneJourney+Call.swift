@@ -157,6 +157,12 @@ extension PhoneJourney {
         _ = try await home("online")
         callIsOffered()
         try await callReads("A lost phone closes the voice") { $0.opened == 4 && $0.closed == 4 }
+
+        // The captain's ask of the dropped call's line: "this banner should have a dismiss button, right?"
+        tapOnPhone(app.buttons["call-problem-dismiss"])
+        XCTAssertTrue(app.staticTexts["call-problem"].waitForAbsence(timeout: 10), "Dismiss takes the line away")
+        callIsOver()
+        try await callReads("Dismiss calls nobody") { $0.opened == 4 && $0.closed == 4 }
     }
 
     /// A keyboard's keys start, mute and end a call (docs/keyboard.md), with focus in no field, from any tab while one is on.

@@ -137,6 +137,7 @@ interface PhoneCallLink {
     /** `none`, `ready` or `unavailable`: the live voice model picked on the home. */
     suspend fun liveVoiceState(): String
     suspend fun startCall(card: String?): PhoneCallStarted
+    /** Returns once the phone has written the speech out to the network; it never waits for the home's answer. */
     suspend fun sendSpeech(callId: String, pcm: ByteArray)
     suspend fun showOnCall(callId: String, card: String?)
     /** Where the phone plays the voice now (`inf:call:output`); a home without `call-output` is told nothing. */
@@ -318,8 +319,8 @@ class PhoneCall internal constructor(
         var sound = false
         /** Speech that came before the loudspeaker was open. */
         val early = mutableListOf<ByteArray>()
-        /** Pieces of speech sent that the home has not answered. */
-        var unanswered = 0
+        /** Pieces of speech the phone has not written out to the network. */
+        var unsent = 0
         /** Where the voice played as the home was last told. */
         var output: PhoneCallOutput? = null
         /** The newest move's run: moves run one after another, in the order the voice made them. */
@@ -470,11 +471,11 @@ class PhoneCall internal constructor(
         val id = call.id
         if (call.over || !call.sound || id == null) return
         val piece = gate.hear(samples) ?: return
-        if (call.unanswered >= UNANSWERED_PIECES) return
-        call.unanswered += 1
+        if (call.unsent >= UNSENT_PIECES) return
+        call.unsent += 1
         scope.launch {
             answered { link.sendSpeech(id, piece) }
-            call.unanswered -= 1
+            call.unsent -= 1
         }
     }
 
@@ -515,8 +516,12 @@ class PhoneCall internal constructor(
     private fun caption(change: PhoneCallCaptions.() -> Unit) { captions.change(); show { copy(caption = captions.shown) } }
 
     companion object {
-        /** Past two seconds of speech the home has not answered, new speech is dropped rather than heard late. */
-        private const val UNANSWERED_PIECES = 20
+        /**
+         * Past two seconds of speech still waiting to leave the phone, new speech is dropped rather than heard late. The
+         * home's answers say nothing of that: they come behind whatever the home is sending, such as a long board, and
+         * counting them dropped speech the network was carrying on time.
+         */
+        private const val UNSENT_PIECES = 20
 
         /** How long a call has run, as its timer reads: 0:07, 12:40, 1:02:09. */
         fun length(ms: Long): String {
@@ -537,11 +542,13 @@ class PhoneCall internal constructor(
 }
 
 /**
- * The phone's call over the paired connection. A start, a card and an end are changes; speech is too, but one piece the
- * home is slow to answer, or a voice slow to open, is never a home that stopped answering.
+ * The phone's call over the paired connection. A start, a card and an end are changes; speech is too, but nothing waits
+ * for a piece's answer, and a voice slow to open is never a home that stopped answering.
  */
 internal class PhoneSessionCallLink(
     private val ask: suspend (PhoneRequest, List<JsonElement>, Boolean) -> JsonElement,
+    /** Sends a request and returns once it is written out, never waiting for its answer. */
+    private val tell: suspend (PhoneRequest, List<JsonElement>) -> Unit,
     /** The home's welcome lists `call-output`. */
     private val takesOutput: () -> Boolean,
 ) : PhoneCallLink {
@@ -552,7 +559,7 @@ internal class PhoneSessionCallLink(
         return PhoneCallStarted(answer["started"].flag, answer["callId"].text, answer["reason"].text)
     }
     override suspend fun sendSpeech(callId: String, pcm: ByteArray) {
-        ask(PhoneRequest.`callAudio`, listOf(JsonPrimitive(callId), JsonPrimitive(Base64.getEncoder().encodeToString(pcm))), false)
+        tell(PhoneRequest.`callAudio`, listOf(JsonPrimitive(callId), JsonPrimitive(Base64.getEncoder().encodeToString(pcm))))
     }
     override suspend fun showOnCall(callId: String, card: String?) {
         ask(PhoneRequest.`callCard`, listOf(JsonPrimitive(callId), card?.let(::JsonPrimitive) ?: JsonNull), true)

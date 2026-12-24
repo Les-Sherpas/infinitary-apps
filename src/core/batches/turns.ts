@@ -44,10 +44,10 @@ export type BatchTurnsOptions = {
   schedule?: (ms: number, run: () => void) => () => void;
 };
 
-type Turn = { kind: TurnKind; start: () => Promise<void> };
+type Turn = { kind: TurnKind; taskId?: string | undefined; start: () => Promise<void> };
 
 type Line = {
-  running?: { kind: TurnKind; since: number };
+  running?: { kind: TurnKind; taskId?: string | undefined; since: number };
   writes: Turn[];
   /** Passes and jobs, in the order they were asked; the waiting pass moves to the back when asked again. */
   others: Turn[];
@@ -105,8 +105,17 @@ export class BatchTurns {
 
   constructor(private readonly options: BatchTurnsOptions) {}
 
-  /** A turn for `work` of `kind`; answers what it answered, or why a crew write left unrun. */
-  take<T>(repoId: string, kind: Exclude<TurnKind, "pass">, work: () => Promise<T>): Promise<T> {
+  /**
+   * A turn for `work` of `kind`; answers what it answered, or why a crew write left unrun.
+   * `taskId` is the task a write may put in the record: a write that can add one always names
+   * it, since `writing` answers a later ask for that task from it.
+   */
+  take<T>(
+    repoId: string,
+    kind: Exclude<TurnKind, "pass">,
+    work: () => Promise<T>,
+    taskId?: string,
+  ): Promise<T> {
     const line = this.line(repoId);
     const request = this.options.request?.();
     const inAsk = AsyncLocalStorage.snapshot();
@@ -114,6 +123,7 @@ export class BatchTurns {
       let release = () => {};
       const turn: Turn = {
         kind,
+        taskId,
         start: () => {
           release();
           if (kind !== "job") request?.step(BATCH_TURN_WORDS.recording(this.options.name(repoId)));
@@ -183,6 +193,15 @@ export class BatchTurns {
     return done;
   }
 
+  /** Whether a write that may put `taskId` in the project's record waits its turn or runs now. */
+  writing(repoId: string, taskId: string): boolean {
+    const line = this.lines.get(repoId);
+    return (
+      line?.running?.taskId === taskId ||
+      (line?.writes.some((turn) => turn.taskId === taskId) ?? false)
+    );
+  }
+
   private line(repoId: string): Line {
     const known = this.lines.get(repoId);
     if (known) return known;
@@ -199,7 +218,7 @@ export class BatchTurns {
       this.lines.delete(repoId);
       return;
     }
-    line.running = { kind: turn.kind, since: this.options.now() };
+    line.running = { kind: turn.kind, taskId: turn.taskId, since: this.options.now() };
     void turn.start().then(() => {
       line.running = undefined;
       this.next(repoId);

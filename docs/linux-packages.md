@@ -75,6 +75,8 @@ A Claude crewmate's crew shell also looks in NixOS's system profile and on the s
 Nix has no way to say that one package replaces another: `nix-env` refuses to install the Infinitary package beside Firstmate 3000's, whose `firstmate-3000` command it shares, until `nix-env -e` takes the older one away.
 Omarchy is Arch with its own desktop, so it takes the Arch recipe.
 The Nix package builds against nixpkgs' own libraries with `autoPatchelfHook`, and its wrapper puts its own git on the search path.
+Its `lib/infinitary/libvulkan.so.1` links to nixpkgs' Vulkan loader in place of Electron's, so the voice helper finds the drivers NixOS keeps under `/run/opengl-driver`: the helper's graphics library opens the loader beside the executable before any search path, and Electron's looks only under `/etc/xdg` and `/usr`.
+The Nix check requires that link to resolve into the store's `vulkan-loader`.
 Its recipe takes only nixpkgs' own names as arguments and fixes its download inside the derivation: `callPackage` fills every argument nixpkgs has a name for, a defaulted one too, and nixpkgs' `src` is an alias that fails when read.
 A package file on the computer replaces the download through `overrideAttrs`, as the recipe's header shows.
 Never edit a rendered copy by hand.
@@ -111,7 +113,13 @@ The installed-package check parses the installed policy and checks its ownership
 
 ## A secret store
 
-Secrets keeps its keys in the session's secret store (`docs/secrets.md`), and a computer with none cannot keep a secret.
+Secrets uses the session's secret store or the computer’s TPM ([Secrets](secrets.md), “Linux TPM custody”).
+The deb recommends `libtss2-esys-3.0.2-0t64 | libtss2-esys-3.0.2-0` and `libtss2-rc0t64 | libtss2-rc0`; the rpm recommends `tpm2-tss` and the Arch recipe lists it as optional.
+These libraries bring the TPM device rule on Ubuntu, not membership in `tss`, which systemd 250–255 needs unless the account already has device access.
+A newer systemd serves user credentials through its own socket.
+The restart card names the libraries when they are missing, including on AppImage and Nix installs.
+
+A session store is the only option without a usable TPM and keeps the recovery copy when both are available.
 So each package names the stores its system's package manager knows, GNOME Keyring first: the Ubuntu package recommends `gnome-keyring | kwallet6 | libkf5wallet-bin | keepassxc-full | keepassxc (<< 2.7.7)`, the Fedora package carries `(gnome-keyring or kf6-kwallet or keepassxc)` as a weak dependency and suggests `gnome-keyring`, and the Arch recipe lists `gnome-keyring`, `kwallet` and `keepassxc` as optional dependencies.
 KWallet's store is `kwallet6` on Ubuntu 26.04 and Debian 13 and `libkf5wallet-bin` on Ubuntu 24.04.
 Debian splits KeePassXC from 2.7.7 into `keepassxc-full` and `keepassxc-minimal`, whose minimal build has no Secret Service, so only the full build or an older unsplit `keepassxc`, such as Ubuntu 24.04's, counts as a store.

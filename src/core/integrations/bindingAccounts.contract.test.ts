@@ -7,6 +7,7 @@ import { hostEnv } from "../hostEnv";
 import type { IntegrationBinding } from "./binding";
 import { INFINITARY_COMMAND } from "./commandWords";
 import {
+  discordIntegration,
   forgeHostIntegration,
   githubIntegration,
   googleIntegration,
@@ -66,6 +67,13 @@ function registered(): Record<IntegrationKind, IntegrationBinding> {
       open: async () => {},
       now: Date.now,
       changed: () => {},
+    }),
+    discord: discordIntegration({
+      root: join(root, "integrations"),
+      keys: integrationKeys().keys,
+      now: Date.now,
+      changed: () => {},
+      version: "0.0.0-test",
     }),
     mcp: mcpIntegration({
       root: join(root, "integrations"),

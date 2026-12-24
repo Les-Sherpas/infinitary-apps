@@ -3,7 +3,7 @@ source:
   start:
     "5ffdeffef38e862c"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "eb71dabc5f87aeaf"
   "#name-your-accounts":
     "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
@@ -22,6 +22,8 @@ source:
     "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#persistent-reasoning":
+    "8eced0440628bf26"
   "#decision-models":
     "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
@@ -65,6 +67,7 @@ description: AI サブスクリプションの追加方法、プランの利用�
 
 1. 設定を開き、**インテリジェンス** を選びます。
 2. **AI サブスクリプション** のいちばん下の **アカウントを追加** で、プロバイダーを選びます：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenRouter、Amazon Bedrock のいずれかです。
+   Claude Code または Codex CLI がない場合は、プロバイダーの横の**インストール**を選ぶと、指定したコンピューターで管理者権限を使わずに提供元のインストーラーを実行するタスクが始まります。
 3. プロバイダーの求める方法でサインインします。
    ブラウザが開くもの、サイトで入力するコードが表示されるもの、キーを貼り付けるものがあります。
 4. サインインが終わると、新しいアカウントが一覧に表示されます。
@@ -255,6 +258,19 @@ Codex と Grok のモデルでは、費用を上げて乗組員をより速く�
 
 Grok の各返答は処理した速度を伝え、モデルのパネルには過去 1 日に Grok が最後に処理した速度が表示されます。
 選んだ速度を使えないときは、タスクは同じモデルとアカウントで **Standard** を使い、その理由をアクティビティで伝えます。
+
+## Persistent 推論 {#persistent-reasoning}
+
+ChatGPT でサインインした一部の GPT モデルは、長時間の作業向けに **最大** より上の OpenAI の推論レベル **Persistent** を提供します。GPT-6.3 Astra などです。
+**モデル** で、あるレベルにあるそのモデルの推論メニューを開いて **最大** の次にある **Persistent** を選ぶか、一等航海士に頼んで 1 つのタスクに Persistent 推論を使わせます。
+選べるのはあなただけです。一等航海士が自分から Persistent を選ぶことはありません。
+
+Persistent のタスクは最初の Persistent のターンから最大 24 時間作業し、各ターンで乗組員に期限と現在の時刻を伝えます。
+期限を過ぎると、タスクは **最大** で作業を続けます。
+クイックの慎重さでは **モデル** で選んだ Persistent を **最大** で実行しますが、あなたが Persistent を指定したタスクはそのまま使います。
+会話の要約、一等航海士、意思決定は今使っているレベルのままです。
+OpenAI が Persistent を拒否したり、アカウントの一覧に Persistent がなくなったりしたときは、タスクは同じモデルとアカウントで **最大** を使い、その理由をアクティビティで伝えます。
+古いバージョンの Infinitary や、まだ更新していない別のコンピューターでは、この選択は **最大** として実行されます。
 
 ## 判断モデル {#decision-models}
 

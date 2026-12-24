@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { expect, it } from "vitest";
 import {
+  BATCH_GENERATOR_ARGUMENTS,
   BATCH_GENERATORS,
   changedFiles,
   commitMessage,
@@ -17,6 +18,7 @@ import {
   phoneFiles,
   readCatalogs,
 } from "../scripts/generate-messages.ts";
+import { ORDER_FILE } from "../scripts/migration-order.ts";
 import { loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 import { SEAT_TEMPLATES_FILE } from "./helpers/seatTemplates.ts";
@@ -126,6 +128,14 @@ it("regenerates the published contract, and the project marks the file it writes
 it("regenerates the seats' call templates list, and the project marks the file it writes generated", () => {
   expect(BATCH_GENERATORS).toContain("scripts/generate-seat-templates.ts");
   expect(notGenerated(process.cwd(), [SEAT_TEMPLATES_FILE])).toEqual([]);
+});
+
+// INF-17172, the captain's pick: each change adds its migration as a file of
+// its own, so only the batch can put two of them in one order.
+it("writes the migration order, and the project marks the file it writes generated", () => {
+  expect(BATCH_GENERATORS).toContain("scripts/migration-order.ts");
+  expect(BATCH_GENERATOR_ARGUMENTS["scripts/migration-order.ts"]).toEqual(["--write"]);
+  expect(notGenerated(process.cwd(), [ORDER_FILE])).toEqual([]);
 });
 
 // A change built on an older compiler carries only the message files that

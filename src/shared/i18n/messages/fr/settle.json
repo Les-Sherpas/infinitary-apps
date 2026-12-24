@@ -16,9 +16,12 @@
   "settleApprovalWaitsOnSomeOwners": "attend {who} (propriétaires du code : {owners})",
   "settleBranchOpenElsewhere": "la branche dans laquelle il fusionne est ouverte dans un autre dossier – passez d'abord ce dossier sur une autre branche",
   "settleCannotMerge": "Fusion impossible : {problem}",
+  "settleCare": "Soin : {care}",
   "settleChangeDraft": "brouillon · votre clic la marque comme prête",
   "settleChangeDraftAgain": "sa demande de tirage est de nouveau un brouillon",
   "settleChangeDraftUnanswered": "la demande pour la marquer comme prête est restée sans réponse, et elle est toujours en brouillon",
+  "settleChecksLabel": "Vérifications",
+  "settleChecksNotRead": "pas encore lues",
   "settleCouldNotDiscard": "Abandon impossible : {problem}",
   "settleDiscardedPullOpen": "Abandonnée. Sa demande de tirage est toujours ouverte là où le projet est hébergé : {problem}",
   "settleDiscardedPullOpenThen": "Abandonnée. Sa demande de tirage est toujours ouverte là où le projet est hébergé : {problem}. {followup}",
@@ -34,5 +37,11 @@
   "settleMergingAfterTurn": "Fusion dès que son équipier aura fini ce qu’il fait",
   "settleMergingChange": "Fusion de {change}",
   "settleMergingChangeAfterTurn": "Fusion de {change} dès que son équipier aura fini ce qu’il fait",
-  "settleProjectAddressChanged": "L’adresse du projet a changé. Affichez une nouvelle carte de fusion."
+  "settleProjectAddressChanged": "L’adresse du projet a changé. Affichez une nouvelle carte de fusion.",
+  "settleVerdictBaselineBlocked": "Cassé aussi sur la branche principale",
+  "settleVerdictFailsOnMain": "Échoue aussi sur la branche principale",
+  "settleVerdictMissing": "Pas encore diagnostiqué",
+  "settleVerdictOwnRegression": "Causé par cette modification",
+  "settleVerdictSuspectedFlake": "Échec intermittent présumé",
+  "settleVerdictUnknown": "Cause non établie"
 }

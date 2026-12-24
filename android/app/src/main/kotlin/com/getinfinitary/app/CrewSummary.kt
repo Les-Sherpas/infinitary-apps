@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -40,6 +41,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -47,6 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSession
@@ -424,7 +427,10 @@ private fun PlanDots(nodes: List<PhoneTaskFacts.PlanNode>) {
             .testTag("crew-summary-plan-dots").clearAndSetSemantics {},
     ) {
         val column = maxWidth / maxOf(1, nodes.size)
-        Canvas(Modifier.fillMaxWidth().height(markY + 12.dp)) {
+        // A canvas draws from the left in every language, while the labels' offset starts where reading does, so in a
+        // right-to-left language the dots and their line are turned over to stand with their labels (INF-17292).
+        val turn = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
+        Canvas(Modifier.fillMaxWidth().height(markY + 12.dp).scale(scaleX = turn, scaleY = 1f)) {
             val step = size.width / maxOf(1, nodes.size)
             val y = markY.toPx() + 6.dp.toPx()
             nodes.forEachIndexed { index, node ->

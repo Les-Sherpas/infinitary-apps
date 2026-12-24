@@ -2,6 +2,8 @@
 source:
   start:
     "d3d868fc33767f98"
+  "#infinitary-is-not-answering":
+    "369385412e336e9c"
   "#a-subscription-needs-you-to-sign-in-again":
     "f42f9260cfecf48f"
   "#your-plans-allowance-ran-out":
@@ -33,6 +35,14 @@ description: Problemas comuns no Infinitary, as palavras que o app mostra para c
 ---
 
 Cada problema abaixo começa com as palavras que o Infinitary mostra para você.
+
+## O Infinitary não responde {#infinitary-is-not-answering}
+
+Aguarde enquanto as etapas avançam. Após 30 segundos na mesma etapa ou 3 minutos no total, tente reiniciar. Se não funcionar, tente iniciar aqui.
+Se a janela indicar que a conexão local foi recusada após a inicialização, confira se o software de segurança permite conexões locais do Infinitary.
+
+Copiar detalhes inclui até 50 linhas de run.log. Relatar este problema abre um rascunho para revisar e enviar com uma conta do GitHub.
+Confira se há dados privados no registro copiado antes de compartilhar. O rascunho público no GitHub não inclui o registro.
 
 ## Uma assinatura precisa que você faça login de novo {#a-subscription-needs-you-to-sign-in-again}
 

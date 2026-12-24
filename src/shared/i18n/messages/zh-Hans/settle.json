@@ -16,9 +16,12 @@
   "settleApprovalWaitsOnSomeOwners": "等待 {who}（代码所有者：{owners}）",
   "settleBranchOpenElsewhere": "要合并进的分支在另一个文件夹中打开着——请先把那个文件夹切换到其他分支",
   "settleCannotMerge": "无法合并：{problem}",
+  "settleCare": "{care}把关",
   "settleChangeDraft": "草稿 · 你点击后会标为就绪",
   "settleChangeDraftAgain": "它的拉取请求又变回了草稿",
   "settleChangeDraftUnanswered": "标为就绪的请求没有得到回应，它仍显示为草稿",
+  "settleChecksLabel": "检查",
+  "settleChecksNotRead": "尚未读取",
   "settleCouldNotDiscard": "无法丢弃：{problem}",
   "settleDiscardedPullOpen": "已丢弃。它的拉取请求在项目托管处仍处于打开状态：{problem}",
   "settleDiscardedPullOpenThen": "已丢弃。它的拉取请求在项目托管处仍处于打开状态：{problem}。{followup}",
@@ -34,5 +37,11 @@
   "settleMergingAfterTurn": "等它的船员做完手头的事，就合并",
   "settleMergingChange": "正在合并 {change}",
   "settleMergingChangeAfterTurn": "等它的船员做完手头的事，就合并 {change}",
-  "settleProjectAddressChanged": "项目地址已更改。请显示一张新的合并卡片。"
+  "settleProjectAddressChanged": "项目地址已更改。请显示一张新的合并卡片。",
+  "settleVerdictBaselineBlocked": "主分支上也已损坏",
+  "settleVerdictFailsOnMain": "主分支上也未通过",
+  "settleVerdictMissing": "尚未诊断",
+  "settleVerdictOwnRegression": "由本次改动导致",
+  "settleVerdictSuspectedFlake": "疑似偶发失败",
+  "settleVerdictUnknown": "原因未确定"
 }

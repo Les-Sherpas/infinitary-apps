@@ -1217,7 +1217,8 @@ Do not repeat this call; read ${name} to check what happened first.`
    */
   async add(
     kind: IntegrationKind,
-    input: { name: string } & Record<string, unknown>,
+    /** A kind whose rows take automatic names (Discord's) is added with none. */
+    input: { name?: string } & Record<string, unknown>,
     signIn = false,
     /** The window's id for the sign-in this addition may wait on. */
     attempt?: string,
@@ -1231,12 +1232,16 @@ Do not repeat this call; read ${name} to check what happened first.`
       );
     // The name and the id are held before the place is asked, so an addition
     // or a sign-in that overlaps this one cannot take either (INF-948).
-    assertNameFree(this.names, input.name);
     const by = Symbol(kind);
-    this.names.claim(input.name, kind, by);
+    if (input.name !== undefined) {
+      assertNameFree(this.names, input.name);
+      this.names.claim(input.name, kind, by);
+    }
     // Only Settings' own form signs in, in the person's browser; the first
     // mate's addition of a server that asks for one is refused with words.
-    const waiting = signIn ? this.waitForSignIn(input.name, attempt) : undefined;
+    const waiting = signIn
+      ? this.waitForSignIn(input.name ?? INTEGRATION_KIND_NAMES[kind], attempt)
+      : undefined;
     let id: string;
     try {
       id = await binding.add(
@@ -1697,6 +1702,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       ...(row.connection.held ? { held: row.connection.held } : {}),
       ...(row.connection.blocked ? { blocked: true as const } : {}),
       ...(row.connection.outOfCredits ? { outOfCredits: true as const } : {}),
+      ...(row.connection.discord ? { discord: row.connection.discord } : {}),
       ...(row.binding.client ? { client: row.binding.client(row.connection.id) } : {}),
       ...(row.binding.asksItself ? { asker: row.binding.asksItself.name } : {}),
       groupRules: [...(reads.groupRules()[row.ref]?.allow ?? [])],

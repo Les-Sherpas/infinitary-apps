@@ -23,4 +23,13 @@ export type AgentResult = {
   costUsd?: number | null;
   denials?: { count: number; tools: string[] };
 };
-export function readResult(stdout: string): AgentResult;
+export function noResultReason(stderr: string): string;
+export function readResult(stdout: string, stderr?: string): AgentResult;
+export function prepareRun(role: string, folders: { cwd: string; home: string }): string[];
+export function runClaude(run: {
+  claude: string;
+  args: string[];
+  env: Record<string, string>;
+  cwd: string;
+  input: string;
+}): Promise<{ stdout: string; stderr: string; code: number | null }>;

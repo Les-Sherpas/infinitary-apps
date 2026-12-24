@@ -20,6 +20,8 @@ import {
   CREW_LABELS,
   DEVICE_ADDS_BY_ADDRESS,
   DEVICE_SAVED_NAMES,
+  DISCORD_INTEGRATION,
+  DISCORD_UNREAD,
   FORGE_ACCOUNT_ADDRESS,
   FORGE_ACCOUNTS,
   FORGE_ACCOUNTS_UNREAD,
@@ -35,6 +37,7 @@ import {
   MCP_OWN_APP_TOKEN_HOST,
   OWN_COLOR_THEMES,
   PACKAGE_INSTALL_ORDER,
+  PACKAGE_INSTALL_ORDER_FIELDS,
   PACKAGE_KEPT_COPY,
   PHONE_TAILSCALE,
   PRIVATE_DETAILS_SHOWN,
@@ -172,8 +175,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, DEVICE_ABILITIES_CHANGE) ? [] : ["abilities"]),
     // A computer on its system package, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, SYSTEM_PACKAGE_HELLO) ? [] : ["systemPackage"]),
-    // A computer's package install order and its line, which an older view's strict device list cannot read.
-    ...(listsChange(hello.changes, PACKAGE_INSTALL_ORDER) ? [] : ["packageOrder", "packageLine"]),
+    // A computer's package install order, its line by hand and that line's Ubuntu guess, which an older view's strict device list cannot read.
+    ...(listsChange(hello.changes, PACKAGE_INSTALL_ORDER) ? [] : PACKAGE_INSTALL_ORDER_FIELDS),
     ...(listsChange(hello.changes, MCP_COMMAND_EDIT) ? [] : ["runsRevision"]),
     // Where an MCP server's row runs, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, INTEGRATION_RUNS_AT) ? [] : ["runsAt"]),
@@ -187,6 +190,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, MCP_OWN_APP_TOKEN_HOST) ? [] : ["signInTokenHost"]),
     // X's credits line, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, X_INTEGRATION) ? [] : ["outOfCredits"]),
+    // Discord's rows and chip, a kind an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, DISCORD_INTEGRATION) ? [] : [DISCORD_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
     // A switch's policy reason, which an older view's strict device list cannot read.

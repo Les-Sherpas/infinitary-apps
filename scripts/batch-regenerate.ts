@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 
 /**
  * A merge batch regenerates the phone's generated files, the app parts list,
- * the published contract and the seats' call templates itself, before its
- * checks run (docs/testing.md, "The swept batch"; the captain's pick in the
+ * the published contract, the seats' call templates and the migration order
+ * itself, before its checks run (docs/testing.md, "The swept batch"; the captain's pick in the
  * daily velocity review, the app parts list since INF-6259's weekly audit
  * and the seats' call templates since INF-16913's). Each approved change
  * regenerated them from its own base, so changes combined in one batch can
@@ -50,15 +50,18 @@ export const BATCH_GENERATORS = [
   "scripts/generate-phone-cards.ts",
   "scripts/generate-phone-settings.ts",
   "scripts/generate-seat-templates.ts",
+  "scripts/migration-order.ts",
 ] as const;
 
 /**
  * What the batch runs a generator with, beside its path. The message
  * compiler's bare run would also lay out the catalogs and glossaries, which
- * are each change's own and not marked generated.
+ * are each change's own and not marked generated; the migration order's only
+ * checks.
  */
 export const BATCH_GENERATOR_ARGUMENTS: Partial<Record<(typeof BATCH_GENERATORS)[number], readonly string[]>> = {
   "scripts/generate-messages.ts": ["--phone"],
+  "scripts/migration-order.ts": ["--write"],
 };
 
 /**

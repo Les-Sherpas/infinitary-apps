@@ -35,6 +35,7 @@ import {
 } from "../prompts/liveVoiceCall";
 import { CallBridge, type WorkResult } from "./callBridge";
 import { type CallTrace, type CallTraces, NO_TRACES } from "./callTrace";
+import { type CallTurnEvent, CallTurns, ReplyClock } from "./callTurns";
 import { cardNoteOf, cardVersionOf } from "./cardNote";
 import { type LiveVoiceModels, NoVoice, type OpenedVoice } from "./liveVoiceModels";
 import {
@@ -81,17 +82,21 @@ export type CallListener = {
   held?: boolean;
   /** It is a phone, whose own tap leaves some buttons to the computer, so its voice leaves them there too. */
   phone?: boolean;
+  /** It reads the call's turns and the reply each piece of audio belongs to (`call-turns`). */
+  turns?: boolean;
 };
 
 const CALL_VOICE_MOVES = contractChange("call-voice-moves");
 const CALL_VOICE_VIEW = contractChange("call-voice-view");
 const CALL_VOICE_HELD_PRESSES = contractChange("call-voice-held-presses");
+const CALL_TURNS = contractChange("call-turns");
 
 export function callCapabilities(changes: readonly string[] | null | undefined) {
   return {
     moves: listsChange(changes, CALL_VOICE_MOVES),
     viewSwitch: listsChange(changes, CALL_VOICE_VIEW),
     held: listsChange(changes, CALL_VOICE_HELD_PRESSES),
+    turns: listsChange(changes, CALL_TURNS),
   };
 }
 
@@ -107,6 +112,8 @@ export type CallFirstMate = {
     visibleCardId?: string;
     spoken: true;
     replaces?: string;
+    /** The call's turn the request belongs to (docs/live-voice.md, "Turns"), which its message keeps. */
+    callTurn?: string;
     onAsk: (askId: string) => void;
   }): Promise<void>;
   /** The reply to these spoken messages went to the live voice to say: it answers them. */
@@ -174,6 +181,13 @@ type Call = {
    */
   lastAsk?: string;
   timers: Map<string, NodeJS.Timeout>;
+  /** The call's turns (`callTurns.ts`), in memory for the call alone. */
+  turns: CallTurns;
+  replies: ReplyClock;
+  /** When the call started, which the turns' clock counts from. */
+  startedAt: number;
+  /** The wait for the next moment time alone changes a turn or ends a reply. */
+  turnTimer?: NodeJS.Timeout;
   ended: boolean;
   unsubscribe: () => void;
   /** The held press waiting for the captain's yes, if any. */
@@ -237,6 +251,9 @@ export class Calls {
       bridge: new CallBridge(),
       trace: (this.options.traces ?? NO_TRACES).open(id),
       timers: new Map(),
+      turns: new CallTurns(`${id}.`),
+      replies: new ReplyClock(`${id}.`),
+      startedAt: Date.now(),
       ended: false,
       unsubscribe: () => {},
       tick: 0,
@@ -344,6 +361,8 @@ export class Calls {
   /** Ends the call; `detail` is what its session's end said, which only the trace keeps. */
   private finish(call: Call, reason: CallEnd, detail?: VoiceClosedDetail): void {
     if (call.ended) return;
+    this.turn(call, [{ at: this.clock(call), kind: "end" }]);
+    clearTimeout(call.turnTimer);
     call.ended = true;
     delete call.arm;
     call.unsubscribe();
@@ -393,38 +412,57 @@ export class Calls {
   private events(call: Call): VoiceEvents {
     return {
       audio: (pcm) => {
-        if (!call.ended)
-          call.listener.hear({
-            kind: "audio",
-            callId: call.id,
-            pcm: pcm.toString("base64"),
-          });
+        if (call.ended) return;
+        this.turn(call, call.replies.audio(this.clock(call), pcm.length));
+        const reply = call.listener.turns ? call.replies.reply : undefined;
+        call.listener.hear({
+          kind: "audio",
+          callId: call.id,
+          pcm: pcm.toString("base64"),
+          ...(reply ? { reply } : {}),
+        });
       },
       cut: () => {
-        if (!call.ended) call.listener.hear({ kind: "cut", callId: call.id });
+        if (call.ended) return;
+        this.turn(call, call.replies.cut(this.clock(call)));
+        call.listener.hear({ kind: "cut", callId: call.id });
       },
       heard: (text, item) => {
         call.trace.words("heard", text);
         this.heardWords(call, text, item);
-        if (!call.ended)
-          call.listener.hear({
-            kind: "words",
-            callId: call.id,
-            who: "captain",
-            text,
-          });
+        if (call.ended) return;
+        this.turn(call, [{ at: this.clock(call), kind: "heard", text, ...(item ? { item } : {}) }]);
+        if (!text.trim()) return;
+        call.listener.hear({
+          kind: "words",
+          callId: call.id,
+          who: "captain",
+          text,
+        });
+      },
+      // Words still being written out reach turns alone: an older window or
+      // phone draws each words push as new words, and `heard` brings the whole.
+      hearing: (text, item) => {
+        call.trace.hearing(text);
+        if (call.ended) return;
+        this.turn(call, [{ at: this.clock(call), kind: "heard", text, item, interim: true }]);
       },
       said: (text) => {
         call.trace.words("said", text);
         const arm = call.arm;
         if (arm && arm.readBack === undefined && text.trim()) arm.readBack = ++call.tick;
-        if (!call.ended)
-          call.listener.hear({
-            kind: "words",
-            callId: call.id,
-            who: "first-mate",
-            text,
-          });
+        if (call.ended) return;
+        const at = this.clock(call);
+        this.turn(call, call.replies.said(at, text));
+        call.listener.hear({
+          kind: "words",
+          callId: call.id,
+          who: "first-mate",
+          text,
+        });
+      },
+      speaking: (on) => {
+        if (!call.ended) this.turn(call, [{ at: this.clock(call), kind: "speech", on }]);
       },
       work: (request) => this.work(call, request),
       press: (press) => this.press(call, press),
@@ -440,10 +478,13 @@ export class Calls {
       closed: (how, detail) =>
         this.finish(call, how === "failed" ? "failed" : "provider-closed", detail),
       taken: (item) => {
-        if (!item || call.taken.has(item)) return;
-        call.taken.set(item, ++call.tick);
-        const oldest = call.taken.keys().next().value;
-        if (call.taken.size > TAKEN_KEPT && oldest !== undefined) call.taken.delete(oldest);
+        if (!item) return;
+        if (!call.taken.has(item)) {
+          call.taken.set(item, ++call.tick);
+          const oldest = call.taken.keys().next().value;
+          if (call.taken.size > TAKEN_KEPT && oldest !== undefined) call.taken.delete(oldest);
+        }
+        if (!call.ended) this.turn(call, [{ at: this.clock(call), kind: "taken", item }]);
       },
       provider: (event) => call.trace.provider(event),
       scored: (score) => call.trace.score(score),
@@ -463,17 +504,28 @@ export class Calls {
     const replaces = request.finishesLast ? call.lastAsk : undefined;
     let askId: string | undefined;
     if (text) {
+      const at = this.clock(call);
+      this.turn(call, [
+        { at, kind: "request", id: request.id, text, ...(replaces ? { replaces } : {}) },
+      ]);
+      const callTurn = call.turns.turnOf(request.id);
       void this.options.firstMate
         .converse({
           text,
           ...(call.cardId ? { visibleCardId: call.cardId } : {}),
           spoken: true,
           ...(replaces ? { replaces } : {}),
+          ...(callTurn ? { callTurn } : {}),
           onAsk: (id) => {
             askId = id;
           },
         })
-        .catch(() => this.send(call, call.bridge.unsent(request.id)));
+        .catch(() => this.failed(call, call.bridge.unsent(request.id)));
+      this.turn(call, [
+        askId
+          ? { at, kind: "asked", id: request.id, ask: askId }
+          : { at, kind: "unsent", id: request.id },
+      ]);
     }
     if (askId) call.lastAsk = askId;
     else delete call.lastAsk;
@@ -505,6 +557,8 @@ export class Calls {
     // as a move would otherwise take back an earlier, unanswered request.
     delete call.lastAsk;
     const session = call.opened?.session;
+    if (call.listener.moves && isVoiceCardAct(press.move))
+      this.turn(call, [{ at: this.clock(call), kind: "press", id: press.id, move: press.move }]);
     if (call.listener.moves && press.move === "card.confirm") {
       this.confirm(call, press.id, press);
       return;
@@ -529,6 +583,7 @@ export class Calls {
       session?.sendResult(press.id, moveRefusedResult(VOICE_MOVE_REFUSALS.sayWhichView), true);
       return;
     }
+    this.turn(call, [{ at: this.clock(call), kind: "press", id: press.id, move }]);
     call.moves.set(press.id, {
       move,
       timer: setTimeout(() => {
@@ -713,16 +768,72 @@ export class Calls {
 
   private heard(call: Call, event: FmEvent): void {
     if (call.ended) return;
-    if (event.type === "user_turn" && event.askId) call.bridge.opened(event.askId);
-    else if (event.type === "firstmate_reply" && event.askId && !event.withdrawn) {
+    if (event.type === "user_turn") {
+      if (event.askId) call.bridge.opened(event.askId);
+      if (!event.spoken) this.turn(call, [{ at: this.clock(call), kind: "typed" }]);
+    } else if (event.type === "firstmate_reply" && event.askId && !event.withdrawn) {
       // An answered request is no longer under way, so nothing said after its
       // answer finishes it: real voices flagged a new request as finishing an
       // answered one, which would take that one back and undo what it did.
       if (event.askId === call.lastAsk) delete call.lastAsk;
-      const answered = this.send(call, call.bridge.replied(event.askId, event.words ?? event.text));
+      const text = event.words ?? event.text;
+      const results = call.bridge.replied(event.askId, text);
+      const answered = this.send(call, results);
+      this.turn(call, [
+        {
+          at: this.clock(call),
+          kind: "answer",
+          ask: event.askId,
+          text,
+          also: answered,
+          spoken: results.some((result) => result.speak),
+        },
+      ]);
       if (answered.length > 0) this.options.firstMate.spokenOnCall(answered);
     } else if (event.type === "turn_failed" && event.taskId === "firstmate")
-      this.send(call, call.bridge.failed());
+      this.failed(call, call.bridge.failed());
+  }
+
+  /** Requests that failed: the voice hears so, and their turns stop working with no answer. */
+  private failed(call: Call, results: WorkResult[]): void {
+    const asks = this.send(call, results);
+    const newest = asks.at(-1);
+    if (newest)
+      this.turn(call, [
+        {
+          at: this.clock(call),
+          kind: "answer",
+          ask: newest,
+          also: asks,
+          spoken: results.some((r) => r.speak),
+        },
+      ]);
+  }
+
+  /** Milliseconds since the call started: the turns' clock. */
+  private clock(call: Call): number {
+    return Date.now() - call.startedAt;
+  }
+
+  /**
+   * Feeds the call's turns and sends each turn that changed to a listener
+   * that reads them; then waits for the next moment time alone changes one.
+   */
+  private turn(call: Call, events: readonly CallTurnEvent[]): void {
+    if (call.ended) return;
+    for (const event of events)
+      for (const turn of call.turns.step(event))
+        if (call.listener.turns) call.listener.hear({ kind: "turn", callId: call.id, turn });
+    clearTimeout(call.turnTimer);
+    const times = [call.turns.deadline, call.replies.deadline].filter(
+      (time): time is number => time !== undefined,
+    );
+    if (times.length === 0) return;
+    const wait = Math.max(0, Math.min(...times) - this.clock(call));
+    call.turnTimer = setTimeout(() => {
+      const at = this.clock(call);
+      this.turn(call, [...call.replies.pass(at), { at, kind: "tick" }]);
+    }, wait);
   }
 
   /** Hands results to the live session; answers the messages of those it took. */

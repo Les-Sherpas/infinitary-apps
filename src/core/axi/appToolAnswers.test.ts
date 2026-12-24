@@ -12,6 +12,7 @@ import {
   TASKS_QUERY_TOOL,
 } from "../pi/taskTools";
 import { bindTool } from "../session/tools";
+import { servedSqlRows } from "../sql/agentSqlAnswers";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
@@ -754,6 +755,31 @@ describe("appToolAnswers AXI output shaping", () => {
     expect(planDecoded.help).toContain(
       "If an item has moved, send the whole list with your next note.",
     );
+  });
+
+  // Intent: INF-16650's plan, part 1 (`agent-sql`): an agent's query answer shows at most 8,000
+  // characters; the command prints the answer as its tool served it, so its reply adds nothing.
+  it("prints a sql answer as its tool served it, a cut one within 8,000 characters", () => {
+    for (const count of [0, 1, 2_000]) {
+      const rows = Array.from({ length: count }, (_, i) => ({
+        project_key: i % 2 === 0 ? "INF" : "MTR",
+        title: `Fix the merge card's checks line for batch ${i}`,
+        closed_at: 1_797_000_000_000 + i * 60_000,
+      }));
+      const served = servedSqlRows(
+        { columns: ["project_key", "title", "closed_at"], rows, truncated: false, elapsedMs: 14 },
+        "crewmate",
+      );
+      const { output } = renderAndDecode(
+        "infinitary-task-axi",
+        "sql",
+        "sql",
+        { query: "SELECT project_key, title, closed_at FROM v_tasks_v1" },
+        served,
+      );
+      expect(output.trimEnd(), `${count} rows`).toBe(served.trimEnd());
+      expect(output.trimEnd().length, `${count} rows`).toBeLessThanOrEqual(8_000);
+    }
   });
 
   it("shapes a real TaskService TASKS_QUERY_TOOL overview through appToolAxi and retrieves omitted card_words via --field", async () => {

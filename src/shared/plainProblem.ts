@@ -7,7 +7,7 @@ import {
 import { CLAUDE_ACCESS_REFUSED_LINE, type ClaudeAccessSource } from "./claudeAccess";
 import { HERE } from "./deviceNames";
 import { formatTime } from "./i18n/format";
-import { englishOf, type SaidPart, saidPart } from "./i18n/said.ts";
+import { englishOf, type Said, type SaidPart, said, saidPart } from "./i18n/said.ts";
 
 /**
  * What a failure means for the person, in the vocabulary's words (roadmap
@@ -259,13 +259,7 @@ const RULES: readonly Rule[] = [
       ) || isMessageTooBig(error),
     line: CONVERSATION_FULL_LINE,
   },
-  {
-    test: (error) =>
-      /\b(?:ECONNREFUSED|ECONNRESET|ENOTFOUND|ETIMEDOUT|EAI_AGAIN|EHOSTUNREACH|ENETUNREACH)\b|\bconnection error\b|\bfetch failed\b|\bsocket hang up\b|\bnetwork error\b/i.test(
-        error,
-      ),
-    line: "could not reach the provider - try again",
-  },
+  { test: isConnectionFailure, line: "could not reach the provider - try again" },
   {
     test: (error) =>
       /^\s*5\d\d\b|\(5\d\d\)|\b(?:status(?:\s+code)?|code|upstream)["']?\s*[:=]?\s*["']?5\d\d\b|\boverloaded\b|\binternal server error\b|\bservice unavailable\b|\bbad gateway\b/i.test(
@@ -282,6 +276,20 @@ const RULES: readonly Rule[] = [
     line: "it was stopped before it finished",
   },
 ];
+
+/**
+ * A failure to reach the provider at all - no name lookup, no connection,
+ * a connection dropped - rather than an answer it gave: what a computer
+ * that lost its network meets on every turn (docs/inbox.md, "A computer
+ * that cannot reach the provider"). Read from the words both clients
+ * write, such as "API Error: Can't reach the API server — check your
+ * internet or DNS (ENOTFOUND)" and "fetch failed: Connect Timeout Error".
+ */
+export function isConnectionFailure(error: string): boolean {
+  return /\b(?:ECONNREFUSED|ECONNRESET|ENOTFOUND|ETIMEDOUT|EAI_AGAIN|EHOSTUNREACH|ENETUNREACH)\b|\bconnection error\b|\bfetch failed\b|\bsocket hang up\b|\bnetwork error\b/i.test(
+    error,
+  );
+}
 
 /**
  * The fold a provider outage's feed lines share (`data.feedOnce`): one
@@ -320,9 +328,9 @@ export function retriedProblemLine(
     : `Problem: ${what} - the app tries again on its own (${tries} failed since ${feedClock(retry.since)})`;
 }
 
-/** The feed line when the crewmate answers again after an outage. */
-export function answeringAgainLine(failures: number): string {
-  return `Answering again after ${failures} failed ${failures === 1 ? "try" : "tries"} at its provider`;
+/** The feed line when the crewmate answers again after an outage, as a fact. */
+export function answeringAgainSaid(failures: number): Said {
+  return said("recordNoteCrewAnsweringAgain", { count: failures });
 }
 
 /** The fallback when no known shape matches: plain, and still true. */
@@ -499,6 +507,16 @@ export function failureProblem(
  */
 export function isProviderRefusal(error: string | undefined): boolean {
   return crewProblem(error) === PROVIDER_REFUSED_LINE;
+}
+
+/**
+ * Whether a crewmate's provider failure is its plan's allowance running out,
+ * by the feed line's own reading: it waits for the reset, so the honest
+ * retry's still-down wake would tell the first mate nothing its first wake
+ * did not (outside issue #2037).
+ */
+export function isSpentAllowance(error: string | undefined, typed?: TypedFailure): boolean {
+  return crewProblem(error, typed) === ALLOWANCE_LINE;
 }
 
 /**

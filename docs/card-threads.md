@@ -174,7 +174,7 @@ The crewmate's `emit_card` has its own `interim` parameter, so a revision made w
 The steer preamble's do-this sentence says the answer names the captain's message in `answers_message`, by the number its per-card line gives.
 Putting a card aside never asks to discard an unanswered reply; its hold and draft remain until its author answers.
 
-**Signing off** (INF-2845, the captain's direction A): a reply resolves nothing, except a line its author marks `signs_off`, or `settles` ("Settled by your reply" below): a crewmate's, or the first mate's on its own card.
+**Signing off** (INF-2845, the captain's direction A): a reply resolves nothing, except a line its author marks `signs_off`, `settles` ("Settled by your reply" below) or `puts_off` ("Put off by your reply" below): a crewmate's, or the first mate's on its own card.
 When the captain's line under its answer says they are finished with it, in whatever words, the crewmate answers it naming the message in `answers_message` with `signs_off` true.
 Thanks or an acknowledgement that they read it, alone, ends nothing (#1386): the crewmate answers it with no mark, the card and its choices stay up, and it relays the line to no one as an ending.
 The card resolves as read, the message takes it as its answer, and the answer task closes as answered (`docs/task-capture.md`, "How a message ends"), in the crewmate's name: Activity reads "Its crewmate signed the answer off under your reply", never that the captain chose Done.
@@ -200,6 +200,18 @@ The author judges the words; the rule's home is the thread steer's preamble for 
 The host refuses the mark with its reason and writes nothing (`crewmateSettleRefusal`, `firstmateSettleRefusal` in `cardSignOff.ts`): on anyone else's card, on a card with no choices, on an interim line, beside `signs_off`, without words or `answers_message`, when it names a message other than the one the card waits on, and on a card only the captain's click answers: a merge, settle, write or host action, a browser hand-off, or a marked yes (`allows`) or live validation question (`validation_request`) its task keeps on it.
 Where the mark is refused, the card's choices stay for the captain's click, and its author answers in the thread without the mark (the captain's plan on INF-11646: "Those choices stay.").
 The mark crosses from a computer that runs work in `inf:work:reply`'s `settles`; an older home drops it, and the line is written as a plain answer.
+
+**Put off by your reply** (#1318, INF-13176 part put-off-by-reply): a card the captain asks to see later leaves Waiting on you on their words, as a Not until click puts it off (`docs/card-authoring.md`, "Not until").
+When the captain's words under a card ask to see it again later, in whatever words, its author answers them naming the message in `answers_message` with `puts_off`: the moment, in a put-off choice's `until` shape (a time, a task's close, an event, or their word).
+A crewmate passes it on `reply`; the first mate passes it on `emit_card` as a reply alone on its own card (`CardThreads.putOffFromFirstmate`).
+The line is written first; the card then resolves as a choice of one action, `put-off-by-reply`, carrying that `until`, so like a Not until click it answers nothing, keeps its task and decision row open, and `PutOffs.keep` saves the put-off with the Automation rule that raises the same card, with its own body and choices, at its moment.
+The card comes back with the picks, field words and notes the captain left on it, which the put-off keeps from the card's draft before the resolve deletes it (`docs/card-authoring.md`, "Not until").
+A card the captain had seen stays in front of them, ended, with one Close and the line "Put off until 4:30 PM by your reply" or what else brings it back (`putOffLineOf` in `src/shared/endedCard.ts`); the past card reads "Put off by your reply".
+While it is put off, an `emit_card` under its id is refused, so it never comes back early; the captain's word brings it back sooner through the first mate's `update_task` `raise_put_off`.
+The author judges the words; the rule's home is the thread steer's preamble for a crewmate, which also says a `check_back` hides no card and never to promise to raise the card again, and the about line of the first mate's turn.
+The host refuses the mark with its reason and writes nothing (`putOffRefusal` in `cardPutOff.ts`): on anyone else's card, on a crewmate's card whose task is closed, on the app's own cards and a required action's step, which keep their own Not now, on a merge card the app is merging under the captain's standing approval, on an interim line, beside `settles` or `signs_off`, without `answers_message` or naming a message other than the one the card waits on, and on any moment `emit_card` refuses for a Not until choice, a close of the card's own task included (`checkPutOffUntil` in `putOffChecks.ts`).
+A merge, a consent or a write may be put off: the put-off answers nothing, and the card comes back with its choices for the captain's click.
+The mark crosses from a computer that runs work in `inf:work:reply`'s `putsOff`; an older home drops it, and the line is written as a plain answer.
 
 ## Where a card is
 
@@ -372,9 +384,10 @@ After the close-out, a revision nobody asked about needs no `reply`.
 The app reads only that typed state, never the words of the answer.
 
 **A revision's line** (INF-11335, the captain's "why this card keeps getting advised? bug?": each recheck of a review card read "revised:" and its title, whatever it changed).
-A revision of a card that has a thread writes one host line saying what it changed, read from typed facts alone (`revisionLineWords` in `src/core/orchestrator/revisionLine.ts`): the title, the question, the text under no heading, each section by its heading's words (three, then a count of the rest), the preview, the choices, or the card when nothing it changed has a place.
+A revision of a card that has a thread writes one host line saying what it changed, read from typed facts alone (`revisionLine` in `src/core/orchestrator/revisionLine.ts`): the title, the question, the text under no heading, each section by its heading's words (three, then a count of the rest), the preview, the choices, or the card when nothing it changed has a place.
 On a decision whose revision asks what the version before asked (`asksTheSame`, below), the line adds that the question and its choices are unchanged, such as "Changed “Checked”; the question and its choices are unchanged".
-The line is worded in the app's language when it is written and kept as words, as the line before it was; the change links under it name the same places.
+The line is saved in English beside the fact it was worded from (`said` on the line, docs/i18n.md, "Saved facts"), so the thread, its collapsed cue and the task's Activity word it in the window's language when they show it, and a thread written before a language change follows it; the change links under it name the same places.
+A line saved before the fact reads as saved, and a desktop or phone that does not list `thread-line-said` gets the line worded in the home's language.
 A line saved before reads "revised:" and its title, and one saved before revisions kept their links says its links are unavailable (`isRevisedLine`).
 
 **A quiet revision** updates a decision without bringing it back or counting it as new.
@@ -405,9 +418,10 @@ A required body made the first mate resend a card only to answer under it, and a
 A required title made a first mate on commands open every sign-off with a reply alone the command refused before it ran, for want of `--title` (INF-15553), and one on typed tools write a title the host threw away.
 Each field's own description says a reply alone leaves it out, and each is short enough to be its placeholder in emit's call template, since that template is all a first mate on commands is served of either rule: body's, once worded past the placeholder's 64 characters, showed as `--body "<body>"`, and a Claude first mate on commands sent the card's body with every sign-off and settle reply, which the host refused (INF-16635).
 A call with no body and no `reply` or no `id` is refused naming the fix, and nothing is shown; so is a call with a body and no title.
-A call with no body that names `reads`, `sql`, `files` or `actions` is refused naming them, and nothing is written: the line leaves the card as it is, so they would be dropped with no word, and a card's reads, views, files and buttons change only with its body (`replyAloneReachRefusal` in `cardTool.ts`, INF-16935 and INF-16945).
-An empty list names nothing, so a call giving one still writes its line.
-`src/core/pi/cardTool.replyAloneReach.bounded.test.ts` checks it through typed tools, Pi and a command line for each of the four left out, empty or naming entries, on every reply alone shape (486 cases a door).
+A call with no body that names `reads`, `sql`, `files`, `actions`, `required_actions`, `validation_request`, `holds_place`, `width` or `asks_again` is refused naming them, and nothing is written: the line leaves the card as it is, so they would be dropped with no word, and a card's reads, views, files, buttons, steps and gap request change only with its body (`replyAloneReachRefusal` in `cardTool.ts`, INF-16935, INF-16945, INF-17076 and INF-17102).
+None of the last three could act on a line: `holds_place` brings a card forward only when it arrives, and a line never moves its card; `width` sizes a body the line leaves as it is; and `asks_again` only lets a decision past the repeated-question refusal, while a line asks nothing.
+An empty list names nothing, and neither does `holds_place` false, which every card reads as left out, so a call giving one still writes its line.
+`src/core/pi/cardTool.replyAloneReach.bounded.test.ts` checks it through typed tools, Pi and a command line on every reply alone shape: each of the five lists left out, empty or naming entries, and `validation_request` left out or given, with the last three left out; then each state of `holds_place` (left out, false or true), `width` (left out, wide or full) and `asks_again` (left out or given) with each of the six earlier fields left out or naming entries (12,592 cases a door).
 Its closing words land as prose (`recordFirstmateThreadAnswer`) only while the reply still waits and it wrote no line there since the captain's, and they leave the question open.
 A parked idle turn keeps the card on its inbox ref (`captain-turn:card:<id>`); a mid-turn reply rides the existing steer with the about line in context, and since v4.14 the turn's closing words land under it too, because the card now waits for an answer across restarts.
 Closing words written into a card's replies count as the action the answer-delivery check looks for (`docs/task-capture.md`); a reply the turn answered with nothing is retried once, under the same card.
@@ -764,6 +778,7 @@ The author's own close-out still ends what its turn held, so its next turn revis
 A revision the stage takes at once, such as the first mate's on a card that waits on nobody, holds nothing and waits for no one's turn.
 
 The receipt is read from the typed result the host saved (`CardMutation`, `cardMutationText`), never written ahead of it: `created`, `revised`, `reply-only`, `unchanged` or `refused`, with the current revision, what stayed as it was, whether the captain sees it now or when the writer's turn ends, and what the line did to the captain's question.
+A first mate's line on someone else's card that ends no question and passed `answering` true adds that the mark did nothing there, and names each message the captain typed to the first mate in the main message box that has no answering card up and no work running, as still open, with the step that answers it: its own card with `answering` true.
 
 Desktop and phone show the same words under such a line, from one owner (`contributorWords` in `threadWords.ts`, generated into `PhoneCardWords.contributor`): "Revised by …" under a revision's line, "Written by …" under a reply, and ", after the card closed" on a clarification.
 

@@ -65,6 +65,7 @@ import { stagePluginTrees } from "../session/stagedPlugins";
 import { claimStagingFolder } from "../session/stagingFolders";
 import { createWebSearchTool, runCodexSearch, servesCodexSearch } from "./codexSearch";
 import { PI_CONTROL_PROFILE } from "./controlProfile";
+import { type PersistentState, persistentRuntime } from "./crewPersistent";
 import { speedRuntime } from "./crewSpeed";
 import { withoutCompactedThinking } from "./customCompactedThinking";
 import { customCompaction } from "./customCompaction";
@@ -145,6 +146,11 @@ export type PiSessionDeps = {
     accountId: string | undefined,
     modelId: string,
   ) => readonly CrewSpeed[] | undefined | Promise<readonly CrewSpeed[] | undefined>;
+  /** Whether an account's own list here names Persistent for a model now (`ServedModels.persistent`). */
+  persistentOffered?: (
+    accountId: string | undefined,
+    modelId: string,
+  ) => boolean | Promise<boolean>;
   /** Keeps what a reply to a faster crew request served, where replies are the provider's availability. */
   onServedSpeed?: (accountId: string, modelId: string, speed: CrewSpeed) => void;
   /**
@@ -479,6 +485,8 @@ class PiRollingSession implements ModelSession {
       instructions: { current: ServedInstructions | undefined };
       /** What a coding session opened at on its spec's model. */
       reasoning?: Reasoning;
+      /** What a crew session's Persistent requests last went at (`persistentRuntime`). */
+      persistent?: { state: PersistentState; opens: boolean };
       /** A coding session's shell commands, which its bash runner shares (`openCoding`). */
       shellCalls?: ShellCalls;
       /** The runtime's summary guard; a local session has none (`guardSummaries`). */
@@ -849,7 +857,11 @@ class PiRollingSession implements ModelSession {
   }
 
   reasoning(): Reasoning | undefined {
-    return this.options.reasoning;
+    const reasoning = this.options.reasoning;
+    const persistent = this.options.persistent;
+    if (reasoning?.level !== "max" || !persistent) return reasoning;
+    const sent = persistent.state.sent ?? (persistent.opens ? "persistent" : "max");
+    return sent === "persistent" ? { ...reasoning, persistent: true } : reasoning;
   }
 
   async steer(text: string, images?: SessionImage[], order?: string): Promise<void> {
@@ -1521,6 +1533,7 @@ async function openCoding(
   binding: Extract<SessionSpec["binding"], { backend: "pi" }>,
   staged: string | undefined,
   ownTools: readonly ToolDefinition[] = [],
+  persistent?: PersistentState,
 ): Promise<ModelSession> {
   const request = spec.bounds?.request;
   const sessionFile = record.resume?.backend === "pi" ? record.resume.sessionFile : undefined;
@@ -1657,6 +1670,9 @@ async function openCoding(
     stamp: record.stamp,
     instructions: { current: undefined },
     ...(reasoning ? { reasoning } : {}),
+    ...(persistent
+      ? { persistent: { state: persistent, opens: spec.persistent?.opens === true } }
+      : {}),
     shellCalls,
   });
 }
@@ -1698,17 +1714,21 @@ export function createPiSessionFactory(deps: PiSessionDeps): SessionFactory {
               ),
             ]
           : [];
+      const persistent: PersistentState | undefined = spec.persistent ? {} : undefined;
       if (originalBinding.backend === "pi") {
+        const fast = speedRuntime(
+          originalBinding.runtime,
+          spec,
+          deps.speedCapabilities ?? (() => undefined),
+          deps.onServedSpeed,
+        );
         spec = {
           ...spec,
           binding: {
             ...originalBinding,
-            runtime: speedRuntime(
-              originalBinding.runtime,
-              spec,
-              deps.speedCapabilities ?? (() => undefined),
-              deps.onServedSpeed,
-            ),
+            runtime: persistent
+              ? persistentRuntime(fast, spec, persistent, deps.persistentOffered ?? (() => false))
+              : fast,
           },
         };
       }
@@ -1739,6 +1759,7 @@ export function createPiSessionFactory(deps: PiSessionDeps): SessionFactory {
             binding,
             staging?.dir,
             searchTools,
+            persistent,
           );
           if (staging) void session.closed().then(staging.release, staging.release);
           return session;

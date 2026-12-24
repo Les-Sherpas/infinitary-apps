@@ -16,6 +16,8 @@ source:
     "ff78e25c6348225f"
   "#files-a-panel-shows":
     "6168c3b263e83377"
+  "#what-a-panel-can-read":
+    "ea4faf6d21434ec4"
   "#panels-from-your-projects":
     "ea85538008423599"
   "#turn-your-panels-off":
@@ -143,6 +145,13 @@ Pasa las páginas y haz zoom en un PDF con las flechas y + o -, reproduce un vid
 El panel guarda su propia copia de cada archivo, hasta 2 GB, y suelta primero las más antiguas.
 Sus copias se van cuando quitas el panel.
 En tu iPhone o iPad, el archivo se abre en el visor de tu teléfono, como [los archivos de una tarjeta](/es/iphone-and-ipad/#open-a-cards-files).
+
+## Lo que un panel puede leer {#what-a-panel-can-read}
+
+Un panel lee solo lo que su tarjeta nombró cuando lo agregaste, como tus tareas o los tokens que usó cada tarea.
+Un panel también puede leer tus tarjetas y lo que elegiste en ellas, tus respuestas en las tarjetas, los hilos de tus tarjetas y tus mensajes a tu primer oficial.
+Su tarjeta nombra cada uno de estos antes de que elijas **Agregar**, y una versión más nueva que quiera uno vuelve a preguntar.
+Un panel nunca lee el texto completo de una tarjeta ni tus ajustes.
 
 ## Paneles de tus proyectos {#panels-from-your-projects}
 

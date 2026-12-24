@@ -594,6 +594,7 @@ export function phonePanelControls(
         listed: panel !== undefined,
         stopped: panel?.stopped?.reason ?? null,
         tally: tally.value ?? null,
+        pressed: panel?.pressed === true,
       };
     },
   };

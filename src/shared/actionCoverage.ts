@@ -43,6 +43,10 @@ const CARD_CLICKS: ActionException = ["consent", "Captain card clicks"];
 /** Operations which are not app settings, with the reason they stay outside the table. */
 // i18n-exempt: coverage reasons, read by the coverage check and its tests, never shown
 export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionException>> = {
+  "inf:models:reasoning:persistent:set": [
+    "ruling",
+    "The captain ruled that only they choose Persistent reasoning, in Settings or by naming it for one task",
+  ],
   "inf:secrets:entry": [
     "credential",
     "The captain's trusted secure entry; never a first mate operation or an agent-authored form",
@@ -70,6 +74,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:secrets:bring": [
     "credential",
     "The captain's ticks on a bring card the app drew, sent with its one-time pass; it carries no value and is never a first mate operation",
+  ],
+  "inf:auth:install-client": [
+    "consent",
+    "Only the person's own Install on the named computer starts its vendor installer",
   ],
   "inf:accounts:allowance-reader": [
     "consent",
@@ -367,6 +375,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:browser:stop": ["window", "The captain's click in a task's browser view; nothing is set"],
   "inf:browser:reopen": ["window", "The captain's click in a task's browser view; nothing is set"],
+  "inf:devices:stop-command": [
+    "window",
+    "Stops only the command waiting on the task's live macOS question",
+  ],
   "inf:browser:take": ["window", "The captain's click in a task's browser view; nothing is set"],
   "inf:browser:ask": [
     "consent",
@@ -555,6 +567,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:work:start-program": WORK_REQUEST,
   "inf:work:progress": WORK_REQUEST,
   "inf:work:speed-note": WORK_REQUEST,
+  "inf:work:persistent-note": WORK_REQUEST,
   "inf:work:report": WORK_REQUEST,
   "inf:work:reply": WORK_REQUEST,
   "inf:work:revise-required-action": WORK_REQUEST,
@@ -871,6 +884,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "credential",
     "Writes the Secrets' recovery file where the person chose; it holds what unlocks every secret",
   ],
+  "inf:devices:screen-sharing": [
+    "window",
+    "Opens Screen Sharing from the window the person is using",
+  ],
   "inf:app:open-external": [
     "window",
     "Opens a page in the browser of the computer whose window asked; the first mate puts a link on a card",
@@ -886,6 +903,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:app:start-here": [
     "destructive",
     "Starts the app as this computer's own first mate after the command it followed stopped",
+  ],
+  "inf:app:start-details": [
+    "window",
+    "Copies startup details or opens a public issue draft only from the window's notice",
   ],
   "inf:app:restart-command": [
     "destructive",

@@ -2,6 +2,8 @@
 source:
   start:
     "d3d868fc33767f98"
+  "#infinitary-is-not-answering":
+    "369385412e336e9c"
   "#a-subscription-needs-you-to-sign-in-again":
     "f42f9260cfecf48f"
   "#your-plans-allowance-ran-out":
@@ -33,6 +35,14 @@ description: Infinitary 中的常见问题、应用针对每个问题显示的�
 ---
 
 下面的每个问题都以 Infinitary 显示给你的文字开头。
+
+## Infinitary 没有响应 {#infinitary-is-not-answering}
+
+如果步骤还在变化，请继续等待。在同一步停留 30 秒或总计达到 3 分钟后，可以尝试重启。如果仍然无效，请尝试在此窗口中启动。
+如果窗口提示启动完成后本地连接被拒绝，请检查安全软件是否允许 Infinitary 在这台电脑上进行本地连接。
+
+“复制详情”会复制 run.log 中最多 50 行内容。“报告此问题”会打开草稿，供你检查后使用 GitHub 账户提交。
+分享前请检查复制的日志中是否有隐私信息。GitHub 公开报告草稿不含日志。
 
 ## 某个订阅需要你重新登录 {#a-subscription-needs-you-to-sign-in-again}
 

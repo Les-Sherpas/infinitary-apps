@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { ACTIONS, type ActionActor, type ActionName, runsOnDoneSaid } from "@shared/actions";
 import { byWho } from "@shared/feed";
+import type { SaidPart } from "@shared/i18n/said";
 import { type RepoView, repoConfiguredEvent } from "@shared/repos";
 import type { CoreServices } from "../coreServices";
 import { fromAnotherWindow } from "../secrets/fromAWindow";
@@ -65,7 +66,7 @@ export function createActionTrail(
   ): void {
     const { panel, window } = actor;
     const run = runOf(name, step.target, actor);
-    const named = panel ? { panel } : {};
+    const named = panelNamed(actor);
     const from = (run ? run.from : step.from) as Record<string, unknown>;
     const settledText = ACTIONS[name].settled?.(from, value);
     // A step at another computer's window names that computer, as a change asked of it does.
@@ -201,7 +202,7 @@ export function createActionTrail(
         ...repoConfiguredEvent(value.repo as RepoView),
         ...(value.description ? { description: value.description as string } : {}),
         actor: actor.kind,
-        ...(actor.kind === "captain" && actor.panel ? { panel: actor.panel } : {}),
+        ...(actor.kind === "captain" ? panelNamed(actor) : {}),
       });
     else if (name === "project-runs-on") {
       const repo = value.repo as RepoView;
@@ -213,7 +214,7 @@ export function createActionTrail(
         text,
         said: runsOnDoneSaid(value),
         actor: actor.kind,
-        ...(actor.kind === "captain" && actor.panel ? { panel: actor.panel } : {}),
+        ...(actor.kind === "captain" ? panelNamed(actor) : {}),
       });
     } else if (!(name === "secret-end-read" && fromAnotherWindow()))
       // Secrets writes the one feed line for a read ended in another computer's
@@ -223,9 +224,22 @@ export function createActionTrail(
         text,
         ...(said ? { said } : {}),
         actor: actor.kind,
-        ...(actor.kind === "captain" && actor.panel ? { panel: actor.panel } : {}),
+        ...(actor.kind === "captain" ? panelNamed(actor) : {}),
       });
   }
 
   return { runOf, trail };
+}
+
+/**
+ * The panel a captain's change came from, as its Activity line names it: the
+ * title, and the title's saved fact for one of the app's own panels; nothing
+ * for a change from Settings.
+ */
+function panelNamed(actor: Extract<ActionActor, { kind: "captain" }>): {
+  panel?: string;
+  panelSaid?: SaidPart;
+} {
+  if (!actor.panel) return {};
+  return { panel: actor.panel, ...(actor.panelSaid ? { panelSaid: actor.panelSaid } : {}) };
 }

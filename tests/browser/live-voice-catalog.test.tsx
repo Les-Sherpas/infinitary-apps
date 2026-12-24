@@ -192,17 +192,17 @@ test("a pick the first mate's computer refuses says so beside its row", async ()
   );
 });
 
-// Review of INF-16364: a saved pick no row carries still says it is gone, as it did before the list.
-test("a pick its ready provider no longer lists is named as gone", async () => {
+// Review of INF-16364: a saved pick no row carries is still named, as it was before the list.
+test("a pick its ready provider no longer lists is named as unavailable", async () => {
   const kept = {
     source: "gemini",
-    model: "gemini-live-2.5-flash",
-    name: "Gemini Live 2.5 Flash",
+    model: "gemini-3.8-live",
+    name: "Gemini 3.8 Live",
   } as const;
   bridge.answer("inf:settings:live-voice", {
     ...GROK_ONLY,
-    pick: { source: "gemini", model: "gemini-2.0-flash-live-001" },
-    state: "unavailable",
+    pick: { source: "gemini", model: "gemini-2.5-flash-native-audio-latest" },
+    state: "none",
     models: [GROK, kept],
     geminiKey: "kept",
     sources: GROK_ONLY.sources?.map((entry) =>
@@ -220,7 +220,7 @@ test("a pick its ready provider no longer lists is named as gone", async () => {
   flushSync(() => root.render(<LiveVoiceGroup />));
   await expect
     .poll(() => text("[data-live-voice-pick-gone]"))
-    .toBe(m.settingsLiveVoiceUnavailable({ model: "gemini-2.0-flash-live-001" }));
+    .toBe(m.settingsLiveVoiceUnavailable({ model: "gemini-2.5-flash-native-audio-latest" }));
   expect(
     [...document.querySelectorAll('[role="radio"]')].map((radio) =>
       radio.getAttribute("aria-checked"),

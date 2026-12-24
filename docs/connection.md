@@ -88,7 +88,7 @@ It follows the phone door's pattern (`docs/devices.md`, "A phone that joins by i
   Every program of that account can read it, a crewmate's shell included, so the captain's command also refuses a request from the crew's programs (`docs/axi-commands.md`, "Never the crew's"); the connection's path admits by the key alone.
 - **Its listener.**
   The same TLS 1.3, with a key of the door's own, made in memory each run and never written, so pairing still writes nothing, not even the home's key, until the first link (`docs/devices.md`).
-  The client pins it as every dial is, and shows no key of its own.
+  The client pins it as every dial is, and shows no key of its own; the door asks for none, since macOS's curl cannot answer that request from Node 26.
   An upgrade on `CONNECTION_PATH` carrying the key in `x-infinitary-local-key` (`LOCAL_DOOR_KEY_HEADER`) is admitted; a wrong or missing key is 401, an `Origin` 403 and another path 404, before any frame.
   It answers no pairing and no download of the app: every plain request is 426 on `CONNECTION_PATH` and 404 elsewhere, except a POST on `COMMAND_PATH` (`/command`) carrying the same key, which goes to the captain's own command, `infinitary-axi`, while the app wires one (`docs/axi-commands.md`, "Infinitary from your terminal"); a wrong key there is 401 and an `Origin` 403.
 - **What a local client is.**
@@ -290,12 +290,21 @@ A view refuses a request whose frame would still pass the limit itself, or whose
 A view on a slow link asks the same reads again on every push that might change them, such as a task's record on each board, card and turn push, and most answers are the one it already holds.
 A view whose home lists `held-answers` keeps each read's newest answer, by channel and arguments, with its digest: the unpadded base64url SHA-256 of the answer's value as JSON text (`HeldAnswers`, `src/core/connection/heldAnswers.ts`).
 It keeps only reads (`effect: "read"`), answers of at least `HELD_MIN_BYTES` (256 bytes), and at most `HELD_LIMITS`, 128 answers and 8 MiB of their text, dropping the least recently asked first.
+It never keeps the board (`inf:tasks:board`), which carries the moment it was read, so no two answers have the same digest (`NEVER_HELD`).
 Asking a read it holds an answer to, its `invoke` names that digest as `held`.
 The home builds the answer as it always does, for that view, and when the digest of the value it would send is `held`, it sends `{"t":"result","id":…,"ok":true,"held":true}` with no value (`resultText`); otherwise it sends the whole answer, which replaces the one the view kept.
 The view hands back the answer it held, parsed again from its kept text, so a held answer is exactly the value a whole one would have carried.
 The home's reload weights still count the whole answer's bytes.
 A home without the change reads no `held` field and answers whole; the phone names no digest.
 `src/core/connection/heldAnswers.test.ts` holds an unchanged record crossing in under 200 bytes, a changed one whole, no digest to a home that does not list the change, and a seeded property, with reads of the same keys in flight together, that every read resolves the JSON the home would have sent.
+
+### The board's own text
+
+A whole board is the largest answer the home writes, and most of its rows stay the same from one read to the next.
+The home keeps each row's JSON, and the links' list's, for as long as the board's row cache holds that object, and joins them into the answer (`boardText`, `src/core/connection/boardText.ts`), so a read writes only the rows that changed since the last.
+The cache replaces a row that changes and never writes into one, which is what lets a kept text stand for its row.
+The answer is built and sent on a turn of its own, once any push built before it is out (`TaskProtocol.boardRead`, `docs/task-record.md`).
+`src/core/connection/boardText.property.test.ts` holds the answer byte for byte the JSON of the board the home holds, after every write of seeded random records.
 
 ### Holding for a move
 

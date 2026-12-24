@@ -143,6 +143,8 @@ type TurnPayload =
       captainPlace?: CaptainInputPlace;
       /** Spoken on a call (docs/live-voice.md); set only by the call's bridge. */
       spoken?: true;
+      /** The call's turn it was spoken in (docs/live-voice.md, "Turns"); set only by the call. */
+      callTurn?: string;
       /** Hears the message's id once it is saved, before anything else runs. */
       onAsk?: (askId: string) => void;
     };
@@ -368,7 +370,8 @@ export class FirstmateAgent {
       takeBacks: this.takeBacks,
       pictures: this.pictures,
       announceLimitCut: () => this.announceLimitCut(),
-      sourceFacts: () => this.sourceRead.fresh(),
+      sourceFacts: (forCaptain) =>
+        forCaptain ? this.sourceRead.forCaptain() : this.sourceRead.fresh(),
       runTurn: (...turn) => this.runTurn(...turn),
       drain: () => this.drainInbox(),
     });
@@ -607,6 +610,7 @@ export class FirstmateAgent {
       ...(typedUnder ? { typedUnder } : {}),
       ...(correctionOf ? { correctionOf } : {}),
       ...(typeof turn !== "string" && turn.spoken ? { spoken: true as const } : {}),
+      ...(typeof turn !== "string" && turn.callTurn ? { callTurn: turn.callTurn } : {}),
     });
     if (typeof turn !== "string") turn.onAsk?.(ask.id);
     // The feed line is the receipt: fire before session work so submit
@@ -631,8 +635,10 @@ export class FirstmateAgent {
     }
     this.takeBacks.handing(ask.id);
     if (correctionOf) this.takeBacks.replaced(correctionOf, trimmed);
+    // A reply under a reader's card reads with that card's words marked; the ask keeps it as typed.
+    const words = this.options.supervisor.cards.threads.servedAsk(ask) ?? trimmed;
     const accepted: AcceptedSteer = {
-      words: trimmed,
+      words,
       attachments,
       aboutCardId,
       askId: ask.id,
@@ -690,7 +696,7 @@ export class FirstmateAgent {
     const riding = images ? ridingAndMore(images).riding : undefined;
     const userBody = renderWake(
       captainTurn(
-        trimmed,
+        words,
         false,
         attachments,
         undefined,

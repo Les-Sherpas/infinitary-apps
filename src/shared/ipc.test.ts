@@ -344,6 +344,7 @@ describe("ipc contract", () => {
       "inf:app:restart-command",
       // Wrapped's save sheet, on the window the person pressed Save picture in (docs/usage.md).
       "inf:app:save-picture",
+      "inf:app:start-details",
       "inf:app:start-here",
       "inf:app:stop-command",
       "inf:cards:open-saved-file",
@@ -373,6 +374,8 @@ describe("ipc contract", () => {
       "inf:composer:keep",
       "inf:composer:lent",
       "inf:composer:take-kept",
+      // The controlling computer owns the file picker (docs/task-browser.md).
+      "inf:devices:browser-files",
       // A move from a controlling window: only that computer's program may confirm the transfer of Secrets.
       "inf:devices:confirm-move",
       // Control it from here, once a home turned this computer's control back on: the window follows that grant, switching only itself (docs/view.md, "A computer that cannot control").
@@ -396,6 +399,7 @@ describe("ipc contract", () => {
       "inf:devices:reach",
       // Try it under the Controlling row while out of reach (docs/view.md, "Out of reach: another address").
       "inf:devices:reach-at",
+      "inf:devices:screen-sharing",
       "inf:devices:secret-recovery",
       "inf:devices:set-up-here",
       // Try again on a Mac whose work could not be set up (docs/view.md, "A Mac that runs work").
@@ -546,6 +550,8 @@ describe("ipc contract", () => {
       "inf:app:healthcheck",
       "inf:app:reset-scope",
       "inf:auth:cancel",
+      "inf:auth:install-client",
+      "inf:auth:missing-clients",
       "inf:auth:prompt-reply",
       "inf:auth:providers",
       "inf:automation:apply",
@@ -661,6 +667,7 @@ describe("ipc contract", () => {
       "inf:devices:invite",
       "inf:devices:keep",
       "inf:devices:list",
+      "inf:devices:mac-prompt",
       "inf:devices:nearby",
       "inf:devices:own-name",
       "inf:devices:phone-tailscale",
@@ -678,6 +685,7 @@ describe("ipc contract", () => {
       "inf:devices:sign-ins",
       "inf:devices:sign-out",
       "inf:devices:stop",
+      "inf:devices:stop-command",
       "inf:devices:tailscale:devices",
       "inf:devices:tailscale:get",
       "inf:devices:tailscale:logout",
@@ -718,6 +726,7 @@ describe("ipc contract", () => {
       "inf:integrations:check",
       "inf:integrations:client",
       "inf:integrations:configure",
+      "inf:integrations:discord",
       "inf:integrations:forget-place",
       "inf:integrations:group-rule",
       "inf:integrations:inbox-link",
@@ -748,6 +757,7 @@ describe("ipc contract", () => {
       "inf:live-voice:key:set",
       "inf:models:available",
       "inf:models:check",
+      "inf:models:reasoning:persistent:set",
       "inf:models:reasoning:set",
       "inf:models:slots",
       "inf:models:slots:reset",
@@ -965,6 +975,8 @@ describe("ipc contract", () => {
       "inf:work:knowledge",
       "inf:work:media",
       "inf:work:open-change",
+      "inf:work:persistent",
+      "inf:work:persistent-note",
       "inf:work:picture",
       "inf:work:policy",
       "inf:work:prepare-change",
@@ -988,6 +1000,7 @@ describe("ipc contract", () => {
       "inf:work:sign-ins",
       "inf:work:speed",
       "inf:work:speed-note",
+      "inf:work:sql",
       "inf:work:start-program",
       "inf:work:tailscale",
       "inf:work:task-command-facts",

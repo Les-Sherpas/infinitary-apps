@@ -288,6 +288,7 @@ export type ConnectionOptions = {
    * Absent where no command runs it.
    */
   localDoorRun?: LocalDoorRun;
+  localDoorOpened?: () => void;
   /**
    * The captain's own command at the local door (docs/axi-commands.md,
    * "Infinitary from your terminal"): a POST on `COMMAND_PATH` carrying the

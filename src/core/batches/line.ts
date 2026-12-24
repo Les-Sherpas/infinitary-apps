@@ -18,7 +18,7 @@ import {
 } from "@shared/batches";
 import { BATCH_WAITING_WORDS } from "../forge";
 import { type Combined, LEFT_OUT_WORDS } from "./combine";
-import { behindNoteWords, goesBehind, type LineBehind, lineBehind } from "./lineBehind";
+import { behindNoteWords, goesBehind, type LineBehind, lineBehind, waitingOn } from "./lineBehind";
 import { type LineLoop, lineLoops } from "./lineLoops";
 import {
   awaitedJoins,
@@ -149,24 +149,6 @@ export function mergedWith(
   merged?: (id: string) => string | undefined,
 ) {
   return record.receipts.find((entry) => entry.taskId === taskId)?.head ?? merged?.(taskId);
-}
-
-/** A moved member orders the line but cannot hold up its rebuilt change. */
-function waitingOn(
-  change: BatchChange,
-  changes: readonly BatchChange[],
-  carried: ReadonlySet<string>,
-  closed: (id: string) => boolean,
-  heads: ReadonlyMap<string, string>,
-) {
-  const base = goesBehind(change, changes);
-  if (base !== undefined && !carried.has(base) && !closed(base)) return base;
-  return change.onBatch?.members.find(
-    (member) =>
-      member.taskId !== change.taskId &&
-      !carried.has(member.taskId) &&
-      heads.get(member.taskId) === member.head,
-  )?.taskId;
 }
 
 /** A single snapshot for readers of the whole line. Practice counts the open
@@ -588,6 +570,24 @@ export function placeOf(record: BatchRecord, taskId: string): LinePlace | undefi
   if (waiting) return { taskId, head: waiting.head, place: "line", ...named(waiting) };
   const left = record.leftOut.findLast(mine);
   return left ? { taskId, head: left.head, place: "left-out", ...named(left) } : undefined;
+}
+
+/**
+ * Whether the record names a change's task in line, in the open batch, left out, sent back, in
+ * a rebuild or in a declared fix, or its commit in another task's declared fix. One it names
+ * nowhere has no place, words or early run there for a confirmed story to change.
+ */
+export function namesChange(
+  record: BatchRecord,
+  change: Pick<BatchChange, "taskId" | "head">,
+): boolean {
+  const mine = (entry: { taskId: string }) => entry.taskId === change.taskId;
+  return (
+    placeOf(record, change.taskId) !== undefined ||
+    (record.sentBack ?? []).some(mine) ||
+    (record.rebuilds ?? []).some(mine) ||
+    declarationsOf(record, change).length > 0
+  );
 }
 
 /**

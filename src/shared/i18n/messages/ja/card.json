@@ -287,6 +287,10 @@
   "cardEndedLineCrewmateReason": "担当の乗組員がこのカードを終了しました: {reason}。このカードであなたを待っているものはありません。",
   "cardEndedLineFirstmate": "一等航海士がこのカードを終了しました。このカードであなたを待っているものはありません。",
   "cardEndedLineFirstmateReason": "一等航海士がこのカードを終了しました: {reason}。このカードであなたを待っているものはありません。",
+  "cardEndedPutOffCloseLine": "あなたの返信で {task} が閉じるまで後回しにしました。そのときに戻ってきます。",
+  "cardEndedPutOffEventLine": "あなたの返信で {source} からのイベントまで後回しにしました。そのときに戻ってきます。",
+  "cardEndedPutOffTimeLine": "あなたの返信で {time} まで後回しにしました。そのときに戻ってきます。",
+  "cardEndedPutOffWordLine": "あなたの返信で、あなたの指示まで後回しにしました。頼めば一等航海士が戻します。",
   "cardEndedSettledLine": "あなたの返信で決まりました: {reason}。このカードであなたを待っているものはありません。",
   "cardFileInChange": "変更に含まれる",
   "cardFileInFolder": "フォルダ {folder} に保存しました",
@@ -573,6 +577,10 @@
     "other": "ほか{count}セクション"
   },
   "cardRevisionLineNamed": "「{name}」",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "other": "「{name} {number}」"
+  },
   "cardRevisionLinePreview": "プレビュー",
   "cardRevisionLineQuestion": "質問",
   "cardRevisionLineQuiet": "{parts}を変更。質問と選択肢は変わっていません",
@@ -690,6 +698,7 @@
   "cardSinceSeenApproved": "以前のバージョンを承認しました · {when}",
   "cardSinceSeenChose": "「{button}」を選択しました · {when}",
   "cardSinceSeenSaw": "前に見たカードから · {when}",
+  "cardSkipStripCallLine": "{version} の {change} · スカッシュ · スキップ",
   "cardSkipStripExempt": {
     "plural": "count",
     "other": "{place} によると、あなたのサインインはルールセット {names} の適用を免除されているため、そのルールはこのマージに一切適用されません。"

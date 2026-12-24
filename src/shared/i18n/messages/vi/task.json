@@ -28,6 +28,7 @@
     "plural": "count",
     "other": "{count} đã hủy"
   },
+  "taskChecksCannotReadAll": "không thể đọc hết các kiểm tra",
   "taskChecksDidNotStart": "chưa khởi chạy",
   "taskChecksDidNotStartCount": {
     "plural": "count",

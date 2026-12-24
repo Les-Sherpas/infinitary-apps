@@ -19,9 +19,12 @@ import {
   settingsFor,
 } from "../scripts/intake/shadow/agent.mjs";
 import { BATCHES_PER_RUN } from "../scripts/intake/shadow/list.mjs";
+import { type Artifact, newestArtifact } from "../scripts/intake/shadow/newest-artifact.mjs";
+import { artifactReader, OWN_RUN } from "./helpers/intakeArtifacts";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 type Step = {
+  id?: string;
   uses?: string;
   run?: string;
   with?: Record<string, unknown>;
@@ -146,29 +149,61 @@ describe("the intake shadow's workflow", () => {
 
   // A bot's comment starts a run whose list is skipped, and a failed cursor job would sit on
   // main's newest commit as a failed check (docs/forge.md, "A main failure's wake").
-  it("keeps the list's cursor only after a list ran and no job failed", () => {
+  it("keeps the list's cursor only after a list ran and no job failed or was stopped", () => {
     const keep = workflow.jobs["keep-cursor"] as Job & { needs: string[]; if: string };
     expect(keep.needs).toEqual(["list", "read", "draft", "check", "gate"]);
     expect(keep.if).toBe(
-      "${{ !cancelled() && needs.list.result == 'success' && !contains(needs.*.result, 'failure') }}",
+      "${{ !cancelled() && needs.list.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}",
     );
   });
 
   // A cursor is renewed only by a whole successful run and kept 2 days, so after 2 days of failed
   // runs the newest one has expired, and downloading it would fail every later list.
-  it("takes the ledger and cursor only from artifacts that have not expired", () => {
-    const find = workflow.jobs.list!.steps.find((step) =>
-      step.run?.includes("intake-shadow-ledger"),
+  it("takes the ledger and cursor only from artifacts that have not expired", async () => {
+    const row = (id: number, created_at: string, expired: boolean) => ({
+      id,
+      created_at,
+      expired,
+      workflow_run: { id: 51540246865 },
+    });
+    const newest = (artifacts: Artifact[]) =>
+      newestArtifact(
+        artifactReader(artifacts, { runs: { 51540246865: OWN_RUN } }),
+        "intake-shadow-cursor",
+      );
+    const expired = row(17748559947, "2026-12-24T07:55:40Z", true);
+    expect(await newest([expired])).toBeNull();
+    expect((await newest([expired, row(17747039678, "2026-12-24T07:26:10Z", false)]))?.id).toBe(
+      17747039678,
     );
-    const lookups = find!
-      .run!.split("\n")
-      .filter((line) => line.includes("actions/artifacts?name="));
-    expect(lookups.map((line) => /name=([\w-]+)/.exec(line)![1])).toEqual([
-      "intake-shadow-ledger",
-      "intake-shadow-cursor",
-    ]);
-    for (const line of lookups)
-      expect(line).toContain("[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty");
+  });
+
+  // Intent: run 51522606652 counted 25 batches and failed each, since Claude Code could not start.
+  it("checks that Claude Code starts, with no token, before the ledger counts a batch", () => {
+    const steps = workflow.jobs.list!.steps;
+    const at = (part: string) => steps.findIndex((step) => JSON.stringify(step).includes(part));
+    const install = at("install-claude.sh");
+    const check = at("start-check.mjs");
+    const list = steps.findIndex((step) => step.id === "list");
+    expect(list).toBeGreaterThanOrEqual(0);
+    expect(install).toBeGreaterThan(list);
+    expect(check).toBeGreaterThan(install);
+    expect(at("list/ledger.json")).toBeGreaterThan(check);
+    expect(steps[check]!.env).toBeUndefined();
+    for (const id of ["draft", "check", "gate"])
+      expect((workflow.jobs[id] as Job & { if: string }).if, id).toContain(
+        "needs.list.result == 'success'",
+      );
+  });
+
+  it("installs Claude Code with what it needs to start in every job that runs it", () => {
+    for (const id of ["list", ...AGENT_JOBS]) {
+      const steps = workflow.jobs[id]!.steps;
+      const install = steps.findIndex((s) => s.run?.includes("shadow/install-claude.sh"));
+      const run = steps.findIndex((s) => s.run?.includes("claude-code/node_modules/.bin/claude"));
+      expect(install, id).toBeGreaterThanOrEqual(0);
+      expect(run, id).toBeGreaterThan(install);
+    }
   });
 
   it("reads at most 25 batches at once, and runs one list at a time", () => {

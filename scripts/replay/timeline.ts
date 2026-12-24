@@ -9,6 +9,7 @@ import type {
   DeliveryActionKind,
   DeliveryNote,
 } from "../../src/core/orchestrator/answerDelivery.ts";
+import { type CardAnswer, cardAnswersSchema } from "../../src/shared/cardAnswers.ts";
 import { taskIdFromSpawnResult } from "../extract-dispatch-corpus.ts";
 import {
   numberColumn,
@@ -50,6 +51,8 @@ export type TimelineEvent =
       title: string;
       action: string;
       source: "chrome" | "frame";
+      /** The answers the click sent, as the card's row saved them (`answers_json`). */
+      answers?: CardAnswer[];
     }
   | {
       at: number;
@@ -309,6 +312,8 @@ export function recordedTimeline(recording: {
       );
       if (turn) timeline.cardChoiceTurns.add(turn);
     }
+    const saved = stringColumn(row, "answers_json");
+    const answers = saved ? cardAnswersSchema.parse(JSON.parse(saved)) : [];
     events.push({
       at: resolvedAt,
       order: order++,
@@ -318,6 +323,7 @@ export function recordedTimeline(recording: {
       title,
       action,
       source,
+      ...(answers.length > 0 ? { answers } : {}),
     });
   }
   for (const row of tables.card_messages) {

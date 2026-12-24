@@ -22,6 +22,8 @@ source:
     "ac4e0d07820e5b76"
   "#x":
     "54d206328fd43375"
+  "#discord":
+    "8c3f46c347df98f4"
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
@@ -310,6 +312,37 @@ O que seu imediato e sua tripulação leem do X fica nas conversas salvas deles 
 Para conectar outra conta do X, pressione **X** de novo, mantenha **O app que X usa** escolhido e dê outro nome à linha dele.
 Remover uma linha do X esquece o login dela; o X mantém o acesso do seu app até você removê-lo nos apps conectados do X, que a aba oferece abrir.
 Seu imediato também pode oferecer o X em um cartão: o **Abrir Integrações** dele abre esta configuração, e nada começa até você pressionar **Conectar**.
+
+#### Discord {#discord}
+
+**Discord**, ao lado de **X**, conecta o Discord por um bot que você cria no Developer Portal do Discord, já que o Discord não deixa entrar um app como o Infinitary de outro jeito.
+Uma linha do Discord cobre todos os servidores em que o bot está.
+
+1. Pressione **Discord**, que abre **Conectar o Discord por um bot seu**.
+2. Pressione **Abrir o Developer Portal**, entre no Discord, pressione **New Application** e dê um nome a ele.
+3. Na página **Bot** do aplicativo, ative **Message Content Intent**, desative **Public Bot** e salve as alterações.
+4. Na mesma página, pressione **Reset Token** e depois copie o token para a configuração.
+5. Pressione **Conectar**. O Infinitary verifica o token com o Discord.
+6. Pressione **Adicionar a um servidor**, escolha um servidor e pressione **Authorize**. Para adicionar um bot, é preciso a permissão **Manage Server** nesse servidor.
+7. Pressione **Verificar agora** para listar os servidores do bot e depois **Concluído**.
+
+O Infinitary guarda o token em [Segredos](/pt-br/secrets/) e o envia só para o Discord; seu imediato e sua tripulação nunca o veem.
+Enquanto **Message Content Intent** está desativado, o bot lê as mensagens sem o texto delas, e a configuração e a linha avisam com **Abrir a página do bot**.
+O bot publica com o próprio nome, nunca com o seu, e lê só os canais em que um servidor o deixa entrar.
+O convite dele não pede nenhum ajuste de moderação, cargos, canais ou servidor, então seu imediato e sua tripulação não podem fazer nada disso.
+
+Seu imediato e sua tripulação alcançam estas ações do Discord: listar os servidores e os canais que o bot vê, ler mensagens, uma mensagem pelo link dela, threads, fixados e um membro, pesquisar as mensagens de um servidor e salvar um anexo como arquivo, que leem; publicar uma mensagem, uma resposta ou uma mensagem nas suas próprias mensagens diretas e iniciar uma thread, que enviam; e adicionar uma reação, editar a própria mensagem do bot e excluí-la, que alteram.
+**Permitir nesta tarefa** e **Sempre permitir aqui** em uma publicação cobrem aquele único canal, então publicar em outro canal ainda pergunta a você.
+Excluir uma mensagem pergunta a você toda vez.
+Uma publicação só menciona os membros que nomeia, e nunca @everyone, @here ou um cargo.
+Suas mensagens diretas são as do dono do aplicativo; quando uma equipe do Discord é dona do aplicativo, a linha pergunta qual membro é você.
+O bot só pode enviar mensagens diretas a você enquanto vocês compartilharem um servidor e você permitir mensagens diretas dos membros desse servidor, nas **Configurações de privacidade** do servidor no Discord.
+O Discord proíbe usar o texto das mensagens para treinar um modelo de IA sem a permissão dele; com o que o seu provedor de IA treina é decidido pelos termos desse provedor.
+Quando o Discord pede ao Infinitary para ir mais devagar, essa ação espera o tempo que o Discord disser antes de rodar de novo.
+Quando o Discord deixa de aceitar o token, a linha diz **precisa fazer login de novo**; cole na linha um token novo de **Reset Token**.
+Para conectar outro bot, pressione **Discord** de novo.
+Remover uma linha do Discord esquece o token dela; o token continua funcionando até você redefini-lo ou excluir o aplicativo no Developer Portal, que a aba oferece abrir.
+Seu imediato também pode oferecer o Discord em um cartão: o **Abrir Integrações** dele abre esta configuração, e nada começa até você pressionar **Conectar**.
 
 #### Um servidor que precisa de um app seu {#a-server-that-needs-an-app-of-your-own}
 

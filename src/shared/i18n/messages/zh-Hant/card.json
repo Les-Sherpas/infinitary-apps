@@ -287,6 +287,10 @@
   "cardEndedLineCrewmateReason": "它的船員結束了這張卡片：{reason}。這張卡片上沒有等你處理的事。",
   "cardEndedLineFirstmate": "你的大副結束了這張卡片。這張卡片上沒有等你處理的事。",
   "cardEndedLineFirstmateReason": "你的大副結束了這張卡片：{reason}。這張卡片上沒有等你處理的事。",
+  "cardEndedPutOffCloseLine": "已按你的回覆延後到 {task} 關閉。屆時會回來。",
+  "cardEndedPutOffEventLine": "已按你的回覆延後到 {source} 傳來事件。屆時會回來。",
+  "cardEndedPutOffTimeLine": "已按你的回覆延後到 {time}。屆時會回來。",
+  "cardEndedPutOffWordLine": "已按你的回覆延後，等你發話。你開口後，大副會把它放回來。",
   "cardEndedSettledLine": "已按你的回覆定下：{reason}。這張卡片上沒有等你處理的事。",
   "cardFileInChange": "在這次變更中",
   "cardFileInFolder": "已儲存到檔案夾 {folder}",
@@ -573,6 +577,10 @@
     "other": "另外 {count} 個小節"
   },
   "cardRevisionLineNamed": "「{name}」",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "other": "「{name} {number}」"
+  },
   "cardRevisionLinePreview": "預覽",
   "cardRevisionLineQuestion": "問題",
   "cardRevisionLineQuiet": "修改了{parts}；問題和選項沒有變化",
@@ -690,6 +698,7 @@
   "cardSinceSeenApproved": "你核准了較早的版本 · {when}",
   "cardSinceSeenChose": "你選擇了「{button}」 · {when}",
   "cardSinceSeenSaw": "自你看過的卡片以來 · {when}",
+  "cardSkipStripCallLine": "{change}（{version}）· 壓縮合併 · 略過",
   "cardSkipStripExempt": {
     "plural": "count",
     "other": "{place} 表示你的登入不受規則集 {names} 約束，因此其中的規則都不會套用到這次合併。"

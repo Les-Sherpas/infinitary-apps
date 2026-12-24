@@ -32,8 +32,8 @@ import {
   MERGE_WORDS,
   mergeWordsFor,
   REVIEW_CAREFULLY_WORDS,
-  SKIP_RULES_MERGE_WORDS,
   sendWriteWords,
+  skipRulesMergeWords,
   submitFeedbackWords,
 } from "@shared/vocabulary";
 import { NEVER_SENT_AGAIN, type WriteAsk } from "@shared/writeAsk";
@@ -285,7 +285,7 @@ export class CrewmateCards {
 
   /**
    * The reader check on a crewmate's own card (docs/card-authoring.md, "The
-   * reader check"): once the card is up, its two readings are asked and
+   * reader check"): once the card is up, its readings are asked and
    * any that did not pass are added to the answer as facts. A refused card
    * is never read, and a check that is off, fails or finds nothing adds
    * nothing; the card is never held for it.
@@ -1584,7 +1584,7 @@ export class CrewmateCards {
       id: "merge",
       label: review?.skips
         ? review.skips.rules.length
-          ? SKIP_RULES_MERGE_WORDS
+          ? skipRulesMergeWords()
           : failedChecksMergeWords()
         : reviewed?.batch
           ? MERGE_WORDS.batch

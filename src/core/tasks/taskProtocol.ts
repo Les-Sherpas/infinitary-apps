@@ -428,15 +428,17 @@ export class TaskProtocol {
       await (this.warming ?? this.warm(false)).ended;
       waited = true;
     }
-    // The last part's turn also brings in the rows written meanwhile and
-    // builds the push, which is sent on a turn after it (`push`). The answer,
-    // sent whole, takes a turn of its own once that push is out: asked for on
-    // the same turn as the send's, the two shared one, about 190 ms of the
+    // The answer is sent whole, so it takes a turn of its own, once any push
+    // built is out: the last part's turn also builds the push, and asked for
+    // on the same turn as the send's, the two shared one, about 190 ms of the
     // main thread on hosted Linux at a record the captain's size (INF-16804).
-    if (waited) {
-      await this.sending?.sent;
-      await new Promise<void>((resolve) => this.nextTurn(resolve));
-    }
+    // A read that waited for no part is asked on the turn of whatever ran
+    // before it was heard, so its own turn comes past the next due timers:
+    // behind a presentation pass while nine crewmates started, the two were
+    // one stall of 267 ms on hosted Linux (INF-17207).
+    await this.sending?.sent;
+    const turn = waited ? this.nextTurn : this.sendTurn;
+    await new Promise<void>((resolve) => turn(resolve));
     return this.board(read);
   }
 

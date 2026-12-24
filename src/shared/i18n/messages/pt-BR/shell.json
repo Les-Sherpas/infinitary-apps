@@ -5,6 +5,7 @@
   "shellAmbientStyleNamed": "Estilo: {name}",
   "shellCallAgain": "Ligar de novo",
   "shellCallBusy": "Já há uma ligação em andamento em outra janela.",
+  "shellCallDismiss": "Dispensar",
   "shellCallDropped": "A ligação caiu.",
   "shellCallNotStarted": "A ligação não pôde começar.",
   "shellCallOpenSettings": "Abrir ajustes",

@@ -72,35 +72,37 @@ jobs:
       # owed-items.mjs reads saved answers with this one package; the sparse
       # checkout has no package.json, so nothing else installs.
       - run: npm install --no-save --no-package-lock --ignore-scripts @toon-format/toon@4.1.1
-      - name: Find the day's ledger
-        id: ledger
+      # Any run of the repository may upload an artifact by these names, an
+      # outside pull request's included, so newest-artifact.mjs takes only one
+      # that a run of this workflow on main made. Fetched by id:
+      # download-artifact takes a name's highest id in a run, which is not
+      # always the newest once the run was started again.
+      - name: Fetch the newest ledger and cursor
         env:
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          run_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=intake-shadow-ledger&per_page=1" --jq '[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty')"
-          echo "run=$run_id" >> "$GITHUB_OUTPUT"
-          cursor_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=intake-shadow-cursor&per_page=1" --jq '[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty')"
-          echo "cursor=$cursor_id" >> "$GITHUB_OUTPUT"
-      - if: ${{ steps.ledger.outputs.run != '' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: intake-shadow-ledger
-          path: ${{ runner.temp }}/ledger-in
-          run-id: ${{ steps.ledger.outputs.run }}
-          github-token: ${{ github.token }}
-      - if: ${{ steps.ledger.outputs.cursor != '' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: intake-shadow-cursor
-          path: ${{ runner.temp }}/cursor-in
-          run-id: ${{ steps.ledger.outputs.cursor }}
-          github-token: ${{ github.token }}
+          for kind in ledger cursor; do
+            id="$(node scripts/intake/shadow/newest-artifact.mjs --name "intake-shadow-$kind")"
+            if [ -n "$id" ]; then
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$kind.zip"
+              unzip -q "$RUNNER_TEMP/$kind.zip" -d "$RUNNER_TEMP/$kind-in"
+            fi
+          done
       - name: List, with no model
         id: list
         env:
           GITHUB_TOKEN: ${{ github.token }}
           ITEMS: ${{ inputs.items }}
         run: node scripts/intake/shadow/list.mjs --out "$RUNNER_TEMP/list" --ledger "$RUNNER_TEMP/ledger-in/ledger.json" --cursor "$RUNNER_TEMP/cursor-in/cursor.json" --items "$ITEMS"
+      # Before the ledger counts the batches: a Claude Code that cannot start
+      # fails here once, with no token, and leaves the day's cap unspent.
+      - if: ${{ steps.list.outputs.batches != '[]' }}
+        run: bash scripts/intake/shadow/install-claude.sh "$RUNNER_TEMP/claude-code"
+      - name: Check that Claude Code starts, with no token
+        if: ${{ steps.list.outputs.batches != '[]' }}
+        run: |
+          node scripts/intake/shadow/start-check.mjs --claude "$RUNNER_TEMP/claude-code/node_modules/.bin/claude" \
+            --cwd "$RUNNER_TEMP/start-cwd" --home "$RUNNER_TEMP/start-home"
       # The ledger counts every started batch against the day's cap, so it is
       # kept at once; the cursor moves only once the whole run succeeds.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -151,7 +153,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
-      - run: npm install --prefix "$RUNNER_TEMP/claude-code" --no-save --no-package-lock "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+      - run: bash scripts/intake/shadow/install-claude.sh "$RUNNER_TEMP/claude-code"
       - name: Read the items, with no model
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -177,7 +179,7 @@ jobs:
 
   draft:
     needs: [list, read]
-    if: ${{ !cancelled() && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
+    if: ${{ !cancelled() && needs.list.result == 'success' && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Draft batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -200,12 +202,24 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
+      # A pattern, since a name that matches nothing fails the job.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: intake-digest-${{ matrix.batch.index }}
+          pattern: intake-digest-${{ matrix.batch.index }}
           path: ${{ runner.temp }}/in
-      - run: npm install --prefix "$RUNNER_TEMP/claude-code" --no-save --no-package-lock "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+          merge-multiple: true
+      - name: Look for the batch's digest
+        id: digest
+        run: |
+          if [ -f "$RUNNER_TEMP/in/digest-$INDEX.json" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipped: the read step left no digest for this batch, so there is nothing to draft."
+          fi
+      - if: ${{ steps.digest.outputs.found == 'true' }}
+        run: bash scripts/intake/shadow/install-claude.sh "$RUNNER_TEMP/claude-code"
       - name: Read the published releases, with no model
+        if: ${{ steps.digest.outputs.found == 'true' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -213,6 +227,7 @@ jobs:
           cp "$RUNNER_TEMP/in/digest-$INDEX.json" .intake-shadow/digests.json
           node scripts/intake/shadow/releases.mjs --out .intake-shadow/releases.json
       - name: Drafter, reading files in the checkout only
+        if: ${{ steps.digest.outputs.found == 'true' }}
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
@@ -231,7 +246,7 @@ jobs:
 
   check:
     needs: [list, draft]
-    if: ${{ !cancelled() && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
+    if: ${{ !cancelled() && needs.list.result == 'success' && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Check batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -253,12 +268,24 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
+      # A pattern, since a name that matches nothing fails the job.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: intake-drafts-${{ matrix.batch.index }}
+          pattern: intake-drafts-${{ matrix.batch.index }}
           path: ${{ runner.temp }}/in
-      - run: npm install --prefix "$RUNNER_TEMP/claude-code" --no-save --no-package-lock "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+          merge-multiple: true
+      - name: Look for the batch's drafts
+        id: drafts
+        run: |
+          if [ -f "$RUNNER_TEMP/in/drafts-$INDEX.json" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipped: the draft step left no drafts for this batch, so there is nothing to check."
+          fi
+      - if: ${{ steps.drafts.outputs.found == 'true' }}
+        run: bash scripts/intake/shadow/install-claude.sh "$RUNNER_TEMP/claude-code"
       - name: Read the published releases, with no model
+        if: ${{ steps.drafts.outputs.found == 'true' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -266,6 +293,7 @@ jobs:
           cp "$RUNNER_TEMP/in/drafts-$INDEX.json" .intake-shadow/drafts.json
           node scripts/intake/shadow/releases.mjs --out .intake-shadow/releases.json
       - name: Checker, reading files in the checkout only
+        if: ${{ steps.drafts.outputs.found == 'true' }}
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
@@ -284,7 +312,7 @@ jobs:
 
   gate:
     needs: [list, read, draft, check]
-    if: ${{ !cancelled() && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
+    if: ${{ !cancelled() && needs.list.result == 'success' && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Gate batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -336,10 +364,11 @@ jobs:
 
   keep-cursor:
     # The list's window and the items read today move on only when no job of
-    # this run failed; otherwise the next run lists the same window again. A
+    # this run failed or was stopped, which is how a time cap ends a job;
+    # otherwise the next run lists the same window again. A
     # run a bot's comment starts skips the list and leaves no candidate.
     needs: [list, read, draft, check, gate]
-    if: ${{ !cancelled() && needs.list.result == 'success' && !contains(needs.*.result, 'failure') }}
+    if: ${{ !cancelled() && needs.list.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Keep the list's cursor
     runs-on: ubuntu-24.04
     timeout-minutes: 5

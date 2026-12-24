@@ -217,6 +217,7 @@ describe("createEmitCardTool", () => {
       "actions",
       "signs_off",
       "settles",
+      "puts_off",
       "task_id",
       "review_task_id",
       "related",

@@ -1,3 +1,4 @@
+import { setImmediate as nextTurn } from "node:timers/promises";
 import { type ReviewWindow, reviewWindowWords } from "@shared/reviewWindow";
 import { windowPagePrintsWhole } from "../axi/appToolAnswers";
 import { TASK_AXI_COMMAND } from "../axi/appToolRegistry";
@@ -23,20 +24,23 @@ export function fitsWindowPage(text: string): boolean {
 /**
  * The most leading items whose page fits, at least one: `render(count)`
  * draws the page of the first `count`. Pages grow with their items, so the
- * largest count that fits is found by halving.
+ * largest count that fits is found by halving, each page tried in a turn of
+ * its own, since a draw prints its rows both ways a crewmate reads them.
  */
-export function packWindowPage(
+export async function packWindowPage(
   count: number,
   render: (count: number) => string,
-): { count: number; text: string } {
+): Promise<{ count: number; text: string }> {
   if (count === 0) return { count: 0, text: render(0) };
   let low = 1;
   let high = count;
   while (low < high) {
+    await nextTurn();
     const mid = Math.ceil((low + high) / 2);
     if (fitsWindowPage(render(mid))) low = mid;
     else high = mid - 1;
   }
+  await nextTurn();
   return { count: low, text: render(low) };
 }
 

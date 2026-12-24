@@ -374,7 +374,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     const answer = await text("update_task", { task: "SCR-1", reasoning: "low" });
     expect(answer).toContain("Updated SCR-1: reasoning low.");
     expect(tasks.get(id)?.shape?.override_reasoning).toBe("low");
-    expect(asked).toHaveBeenCalledWith(id, "firstmate", undefined);
+    expect(asked).toHaveBeenCalledWith(id, "firstmate", undefined, undefined);
   });
 
   // The approved plan for outside request #1964, part 2: "A model switch asked
@@ -414,7 +414,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       reasoning: "low",
     });
     expect(move).toHaveBeenCalledWith(id, { by: "firstmate", model: "claude-fable-5-1" });
-    expect(asked).toHaveBeenCalledWith(id, "firstmate", undefined);
+    expect(asked).toHaveBeenCalledWith(id, "firstmate", undefined, undefined);
     expect(order).toEqual(["move", "effort"]);
     expect(tasks.get(id)?.shape?.override_reasoning).toBe("low");
     expect(answer).toContain("moves to Fable 5.1 once its crewmate's turn ends.");

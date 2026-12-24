@@ -24788,14 +24788,35 @@ ${events}` : prompt;
   }
   const reasoningSchema = object({
     level: _enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),
-    lower: _enum(["quick", "capped"]).optional()
+    lower: _enum(["quick", "capped"]).optional(),
+    /**
+     * The session runs OpenAI's Persistent level: opened at Max, its crew
+     * requests sent as Persistent (docs/model-lists.md, "Persistent"). Only
+     * with `level` max, so a reader that knows no Persistent names Max.
+     */
+    persistent: literal(true).optional()
   });
+  object({
+    sent: _enum(["persistent", "max"]),
+    /** The time budget's end (epoch ms). */
+    until: number().int().nonnegative().optional(),
+    /** Why the request went at Max. */
+    reason: string().max(500).optional()
+  });
+  object({ until: number().int().nonnegative() }).nullable();
   const slotSchema = _enum(["premium", "high", "medium", "low"]);
   const slotMembershipSchema = union([slotSchema, array(slotSchema)]).transform((value) => Array.isArray(value) ? value : [value]);
   const reasoningChoiceSchema = _enum(["low", "medium", "high", "xhigh", "max"]);
+  _enum([...reasoningChoiceSchema.options, "persistent"]);
   const reasoningCapabilitiesSchema = object({
     levels: array(reasoningChoiceSchema),
-    fixed: _enum(["off", "default"]).optional()
+    fixed: _enum(["off", "default"]).optional(),
+    /**
+     * The account's own model list names OpenAI's Persistent level for this
+     * model (`supported_reasoning_levels`), read within the last day on some
+     * account; absent offers none.
+     */
+    persistent: literal(true).optional()
   });
   const reasoningOverridesSchema = record(
     string(),
@@ -24811,6 +24832,12 @@ ${events}` : prompt;
     reasoning: reasoningOverridesSchema.optional(),
     /** Per offering, shared by every account; absent means Standard. */
     speed: record(string(), crewSpeedSchema).optional(),
+    /**
+     * offering → the levels whose reasoning choice is Persistent. Each such
+     * level's `reasoning` choice is Max, so a version that knows no Persistent
+     * reads Max and drops this mark when it next saves.
+     */
+    persistent: record(string(), array(slotSchema)).optional(),
     /**
      * offering → when it arrived as announced news (epoch ms), for the board's
      * "new" mark. Saved, so a later catalog read or a restart keeps the mark
@@ -24852,6 +24879,8 @@ ${events}` : prompt;
       slotSchema,
       object({
         chosen: reasoningChoiceSchema.optional(),
+        /** The choice is Persistent; `chosen` is then Max, which a view that knows no Persistent shows. */
+        persistent: literal(true).optional(),
         effective: reasoningSchema.optional()
       })
     ).optional(),
@@ -26708,6 +26737,26 @@ ${events}` : prompt;
     outcome: _enum(["reached", "other-key", "no-answer", "not-an-address", "no-route"]),
     at: dialAddressSchema.optional()
   });
+  const START_STEPS = [
+    "launch",
+    "saved-data-check",
+    "pi-accounts",
+    "account-warm",
+    "shell-path",
+    "database-open",
+    "settings-runbooks",
+    "projects",
+    "forges",
+    "stores-quota",
+    "devices",
+    "personal-workspace",
+    "task-channel",
+    "crew-plugins",
+    "local-orchestrator",
+    "firstmate-wiring",
+    "door",
+    "connected"
+  ];
   const commandEndingSchema = _enum([
     "quit",
     "signal",
@@ -26720,11 +26769,19 @@ ${events}` : prompt;
   const commandNoticeSchema = strictObject({
     /**
      * `waiting` while its start entry is expected to start it again, or, on
-     * `not-answering`, while Start it here waits for that run to stop;
+     * `not-answering`, during startup or while Start it here waits for that run to stop;
      * `stopped` once Start it here is offered.
      */
     state: _enum(["waiting", "stopped"]),
     ending: commandEndingSchema,
+    start: strictObject({
+      step: _enum(START_STEPS),
+      elapsed: number().int().nonnegative(),
+      onStep: number().int().nonnegative(),
+      phase: _enum(["moving", "connecting", "stalled", "long", "unreachable"]),
+      restarts: number().int().nonnegative(),
+      repeat: literal(true).optional()
+    }).optional(),
     /**
      * Set when this window started the program itself (docs/run.md, "The
      * window starts it"): the person never ran a command, so the line speaks
@@ -28345,6 +28402,8 @@ ${events}` : prompt;
     return cutOff;
   }
   const machineLoginOutcomeSchema = _enum(["signed-out", "kept", "not-signed-out"]);
+  const setupClient = _enum(["claude", "codex"]);
+  array(setupClient).max(2);
   const customFileWarningSchema = _enum([
     /** `apiKey`: the key is typed on each computer instead. */
     "key",
@@ -28656,6 +28715,12 @@ ${events}` : prompt;
      */
     servedSpeed: crewSpeedSchema.optional(),
     servedSpeedAt: number().int().nonnegative().optional(),
+    /**
+     * Until when the account's own list, as that computer read it, names
+     * OpenAI's Persistent reasoning level for the model (docs/model-lists.md,
+     * "Persistent"). An older computer sends none, so none is offered there.
+     */
+    persistentUntil: number().int().nonnegative().optional(),
     reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
     provider: string().min(1).max(256),
     id: string().min(1).max(256),
@@ -28758,6 +28823,12 @@ ${events}` : prompt;
     })
   ]);
   ({
+    "inf:sign-ins:missing-clients": {
+      request: tuple([])
+    },
+    "inf:sign-ins:install-client": {
+      request: tuple([setupClient])
+    },
     "inf:sign-ins:list": {
       request: tuple([])
     },
@@ -29421,6 +29492,7 @@ ${events}` : prompt;
   const repoSetupKindSchema = _enum(["clone", "init", "adopt"]);
   const projectKeyChoiceSchema = string().trim().min(1).max(16);
   const projectJoinSchema = string().trim().min(1).max(16);
+  const folderComputerSchema = string().trim().min(1).max(64);
   discriminatedUnion("kind", [
     strictObject({
       kind: literal("clone"),
@@ -29450,7 +29522,14 @@ ${events}` : prompt;
       key: projectKeyChoiceSchema.optional(),
       project: projectJoinSchema.optional(),
       /** The account the person chose under Account, used only when several could serve the project. */
-      accountChoice: string().min(1).max(100).optional()
+      accountChoice: string().min(1).max(100).optional(),
+      /**
+       * The device id of the computer that runs work the folder is on: the
+       * home copies it into the projects folder and the folder there stays as
+       * it is (docs/fleet.md, "A folder on another computer"). Absent, the
+       * folder is on the home and is added where it is.
+       */
+      computer: folderComputerSchema.optional()
     })
   ]);
   const repoKindSchema = _enum(["project", "personal"]);
@@ -29673,7 +29752,9 @@ ${events}` : prompt;
      * is instead of cloning a second copy (docs/fleet.md, "Adding a removed
      * project back").
      */
-    leftFolder: string().optional()
+    leftFolder: string().optional(),
+    /** The computer and folder a folder on another computer was copied from; the copy is `repo.path`. */
+    copiedFrom: object({ computer: string(), folder: string() }).optional()
   });
   discriminatedUnion("kind", [
     object({ kind: literal("card"), cardId: string().min(1) }),
@@ -29972,6 +30053,8 @@ ${events}` : prompt;
     through: throughSchema.optional(),
     /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
     spoken: literal(true).optional(),
+    /** The call's turn it was spoken in (docs/live-voice.md, "Turns"); absent from an older core. */
+    callTurn: string().optional(),
     /** The message's id, which a take back names; absent from an older core. */
     askId: string().optional(),
     /**
@@ -30479,6 +30562,11 @@ ${events}` : prompt;
       actor: _enum(["captain", "firstmate"]).optional(),
       /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
+      /**
+       * That title as a saved fact, for one of the app's own panels, so the line names
+       * the panel in its reader's language (docs/i18n.md, "Saved facts"); `panel` is its English.
+       */
+      panelSaid: saidPartSchema.optional(),
       repoId: string(),
       name: string(),
       delivery: repoDeliverySchema,
@@ -30532,6 +30620,11 @@ ${events}` : prompt;
       actor: _enum(["captain", "firstmate"]).optional(),
       /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
+      /**
+       * That title as a saved fact, for one of the app's own panels, so the line names
+       * the panel in its reader's language (docs/i18n.md, "Saved facts"); `panel` is its English.
+       */
+      panelSaid: saidPartSchema.optional(),
       repoId: string(),
       name: string(),
       runsOn: string().nullable(),
@@ -30758,6 +30851,11 @@ ${events}` : prompt;
       /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
       /**
+       * That title as a saved fact, for one of the app's own panels, so the line names
+       * the panel in its reader's language (docs/i18n.md, "Saved facts"); `panel` is its English.
+       */
+      panelSaid: saidPartSchema.optional(),
+      /**
        * The whole line as a fact, its lead included (`doneSaid` on the
        * action), worded where it is shown (docs/i18n.md, "Saved facts");
        * `text` stays the action's English words without the lead.
@@ -30818,6 +30916,8 @@ ${events}` : prompt;
       through: throughSchema.optional(),
       /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
       spoken: literal(true).optional(),
+      /** The call's turn it was spoken in (docs/live-voice.md, "Turns"). Absent from an older core. */
+      callTurn: string().optional(),
       /** The message's id, which a take back names (src/shared/lastTurn.ts). Absent from an older core. */
       askId: string().optional(),
       /** When the core accepted the message, in ms since the epoch. Absent from an older core. */

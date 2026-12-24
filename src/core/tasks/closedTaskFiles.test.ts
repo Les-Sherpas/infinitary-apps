@@ -316,6 +316,7 @@ describe("a closed task's leftover files", () => {
       removedFiles: ["build.log", "evidence", "lab"],
       bytes: 5000,
       news: false,
+      said: { m: "recordNoteTaskLeftoversRemovedEvidenceAnd", a: { count: 2, size: "5 KB" } },
     });
     expect(note?.feed).toBe(false);
     await workspace.deletionsSettled();

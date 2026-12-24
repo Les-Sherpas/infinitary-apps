@@ -1283,6 +1283,26 @@
       <string>%1$ld dalších oddílů</string>
     </dict>
   </dict>
+  <key>cardRevisionLineNamedNumbered</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@number@</string>
+    <key>number</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>„%1$@ %2$ld“</string>
+      <key>few</key>
+      <string>„%1$@ %2$ld“</string>
+      <key>many</key>
+      <string>„%1$@ %2$ld“</string>
+      <key>other</key>
+      <string>„%1$@ %2$ld“</string>
+    </dict>
+  </dict>
   <key>cardRunFinished</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3623,6 +3643,26 @@
       <string>před %1$ld min</string>
     </dict>
   </dict>
+  <key>recordCompacted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld dřívější událost sbalena</string>
+      <key>few</key>
+      <string>%1$ld dřívější události sbaleny</string>
+      <key>many</key>
+      <string>%1$ld dřívější události sbaleno</string>
+      <key>other</key>
+      <string>%1$ld dřívějších událostí sbaleno</string>
+    </dict>
+  </dict>
   <key>recordFoldedMore</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3701,6 +3741,226 @@
       <string>znalosti %1$ld</string>
       <key>other</key>
       <string>znalosti %1$ld</string>
+    </dict>
+  </dict>
+  <key>recordNoteCrewAnsweringAgain</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Odpovídá znovu po %1$ld neúspěšném pokusu u svého poskytovatele</string>
+      <key>few</key>
+      <string>Odpovídá znovu po %1$ld neúspěšných pokusech u svého poskytovatele</string>
+      <key>many</key>
+      <string>Odpovídá znovu po %1$ld neúspěšného pokusu u svého poskytovatele</string>
+      <key>other</key>
+      <string>Odpovídá znovu po %1$ld neúspěšných pokusech u svého poskytovatele</string>
+    </dict>
+  </dict>
+  <key>recordNoteCrewLintAtCommit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>lint při commitu: %1$ld nález – %2$@</string>
+      <key>few</key>
+      <string>lint při commitu: %1$ld nálezy – %2$@</string>
+      <key>many</key>
+      <string>lint při commitu: %1$ld nálezu – %2$@</string>
+      <key>other</key>
+      <string>lint při commitu: %1$ld nálezů – %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteCrewQuietSteersUnread</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld nepřečtené nasměrování</string>
+      <key>few</key>
+      <string>%1$ld nepřečtená nasměrování</string>
+      <key>many</key>
+      <string>%1$ld nepřečteného nasměrování</string>
+      <key>other</key>
+      <string>%1$ld nepřečtených nasměrování</string>
+    </dict>
+  </dict>
+  <key>recordNoteHostKeptCommits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>jeho %1$ld commit, který ještě není sloučený</string>
+      <key>few</key>
+      <string>jeho %1$ld commity, které ještě nejsou sloučené</string>
+      <key>many</key>
+      <string>jeho %1$ld commitu, které ještě nejsou sloučené</string>
+      <key>other</key>
+      <string>jeho %1$ld commitů, které ještě nejsou sloučené</string>
+    </dict>
+  </dict>
+  <key>recordNoteHostKeptCommitsAndEdits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>jeho %1$ld commit, který ještě není sloučený, a necommitnuté úpravy</string>
+      <key>few</key>
+      <string>jeho %1$ld commity, které ještě nejsou sloučené, a necommitnuté úpravy</string>
+      <key>many</key>
+      <string>jeho %1$ld commitu, které ještě nejsou sloučené, a necommitnuté úpravy</string>
+      <key>other</key>
+      <string>jeho %1$ld commitů, které ještě nejsou sloučené, a necommitnuté úpravy</string>
+    </dict>
+  </dict>
+  <key>recordNoteMergeBatchSentBack</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ze zadržené dávky byla vrácena jedna změna: %2$@</string>
+      <key>few</key>
+      <string>Ze zadržené dávky byly vráceny %1$ld změny: %2$@</string>
+      <key>many</key>
+      <string>Ze zadržené dávky bylo vráceno %1$ld změny: %2$@</string>
+      <key>other</key>
+      <string>Ze zadržené dávky bylo vráceno %1$ld změn: %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteMergeBatchSentBackFix</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ze zadržené dávky byla vrácena jedna změna a změna tohoto úkolu byla prohlášena za opravu dávky: %2$@</string>
+      <key>few</key>
+      <string>Ze zadržené dávky byly vráceny %1$ld změny a změna tohoto úkolu byla prohlášena za opravu dávky: %2$@</string>
+      <key>many</key>
+      <string>Ze zadržené dávky bylo vráceno %1$ld změny a změna tohoto úkolu byla prohlášena za opravu dávky: %2$@</string>
+      <key>other</key>
+      <string>Ze zadržené dávky bylo vráceno %1$ld změn a změna tohoto úkolu byla prohlášena za opravu dávky: %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoverKeepsHanded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>jeho zachovaná úloha přešla na úkol %2$@</string>
+      <key>few</key>
+      <string>jeho %1$ld zachované úlohy přešly na úkol %2$@</string>
+      <key>many</key>
+      <string>jeho %1$ld zachované úlohy přešlo na úkol %2$@</string>
+      <key>other</key>
+      <string>jeho %1$ld zachovaných úloh přešlo na úkol %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoverStopsHanded</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>jeho příkaz k zastavení přešel na úkol %2$@</string>
+      <key>few</key>
+      <string>jeho %1$ld příkazy k zastavení přešly na úkol %2$@</string>
+      <key>many</key>
+      <string>jeho %1$ld příkazu k zastavení přešlo na úkol %2$@</string>
+      <key>other</key>
+      <string>jeho %1$ld příkazů k zastavení přešlo na úkol %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoversRemoved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>zbylé soubory odstraněny: %1$ld věc, kterou zanechal jeho člen posádky, %2$@</string>
+      <key>few</key>
+      <string>zbylé soubory odstraněny: %1$ld věci, které zanechal jeho člen posádky, %2$@</string>
+      <key>many</key>
+      <string>zbylé soubory odstraněny: %1$ld věci, které zanechal jeho člen posádky, %2$@</string>
+      <key>other</key>
+      <string>zbylé soubory odstraněny: %1$ld věcí, které zanechal jeho člen posádky, %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věc, kterou zanechal jeho člen posádky, %2$@</string>
+      <key>few</key>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věci, které zanechal jeho člen posádky, %2$@</string>
+      <key>many</key>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věci, které zanechal jeho člen posádky, %2$@</string>
+      <key>other</key>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld dalších věcí, které zanechal jeho člen posádky, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>

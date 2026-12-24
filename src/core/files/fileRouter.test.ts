@@ -12,6 +12,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import type { FileOrderChannel } from "@shared/files";
+import { englishOf } from "@shared/i18n/said";
 import Database from "better-sqlite3";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -125,7 +126,8 @@ function setUp(options: { tamper?: boolean; builder?: boolean; renamed?: boolean
       const file = handoverFileName(name, sha256);
       return { file, path: await deliverHandoverFile(path, handover.get(task) ?? "", file) };
     },
-    note: (task, text) => notes.push({ task, text }),
+    note: (task, line) =>
+      notes.push({ task, text: typeof line === "string" ? line : englishOf(line) }),
     stagingDir: fetchedDir,
   });
   return {

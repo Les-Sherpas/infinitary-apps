@@ -5,7 +5,7 @@ import { CUT_OFF_CLASSES } from "./authFailure";
 import { deviceAbilitySchema } from "./deviceAbilities";
 import { deviceKindSchema, foundToolsSchema } from "./devices";
 import { emoteWords, FIRSTMATE_EMOTES } from "./emotes";
-import { saidSchema } from "./i18n/said";
+import { saidPartSchema, saidSchema } from "./i18n/said";
 import { lastTurnEligibilitySchema } from "./lastTurn";
 import { slotSchema } from "./modelSlots";
 import {
@@ -333,6 +333,11 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     actor: z.enum(["captain", "firstmate"]).optional(),
     /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
     panel: z.string().optional(),
+    /**
+     * That title as a saved fact, for one of the app's own panels, so the line names
+     * the panel in its reader's language (docs/i18n.md, "Saved facts"); `panel` is its English.
+     */
+    panelSaid: saidPartSchema.optional(),
     repoId: z.string(),
     name: z.string(),
     delivery: repoDeliverySchema,
@@ -386,6 +391,11 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     actor: z.enum(["captain", "firstmate"]).optional(),
     /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
     panel: z.string().optional(),
+    /**
+     * That title as a saved fact, for one of the app's own panels, so the line names
+     * the panel in its reader's language (docs/i18n.md, "Saved facts"); `panel` is its English.
+     */
+    panelSaid: saidPartSchema.optional(),
     repoId: z.string(),
     name: z.string(),
     runsOn: z.string().nullable(),
@@ -615,6 +625,11 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
     panel: z.string().optional(),
     /**
+     * That title as a saved fact, for one of the app's own panels, so the line names
+     * the panel in its reader's language (docs/i18n.md, "Saved facts"); `panel` is its English.
+     */
+    panelSaid: saidPartSchema.optional(),
+    /**
      * The whole line as a fact, its lead included (`doneSaid` on the
      * action), worded where it is shown (docs/i18n.md, "Saved facts");
      * `text` stays the action's English words without the lead.
@@ -675,6 +690,8 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     through: throughSchema.optional(),
     /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
     spoken: z.literal(true).optional(),
+    /** The call's turn it was spoken in (docs/live-voice.md, "Turns"). Absent from an older core. */
+    callTurn: z.string().optional(),
     /** The message's id, which a take back names (src/shared/lastTurn.ts). Absent from an older core. */
     askId: z.string().optional(),
     /** When the core accepted the message, in ms since the epoch. Absent from an older core. */

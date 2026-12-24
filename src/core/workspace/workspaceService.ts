@@ -210,7 +210,7 @@ export {
   type KeptWork,
   keptRefFor,
   keptRefsFor,
-  keptWorkWords,
+  keptWorkSaid,
   OLDER_KEPT_REF_PREFIX,
   OLDER_SEEDED_REF,
   SEEDED_REF,

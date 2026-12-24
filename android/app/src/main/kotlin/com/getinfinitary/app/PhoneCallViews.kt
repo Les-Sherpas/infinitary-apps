@@ -348,10 +348,10 @@ internal fun PhoneCallCaptionLines(caption: PhoneCallCaption, working: Boolean) 
 
 /**
  * The line under the message box after a call that ended without the captain, or could not start, with the one thing to
- * do about it. It stays until they call again or send a message.
+ * do about it. It stays until they dismiss it, call again or send a message.
  */
 @Composable
-internal fun PhoneCallNotice(problem: PhoneCall.Problem, computer: String, again: () -> Unit) {
+internal fun PhoneCallNotice(problem: PhoneCall.Problem, computer: String, again: () -> Unit, dismiss: () -> Unit) {
     val context = LocalContext.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
         Text(
@@ -379,5 +379,6 @@ internal fun PhoneCallNotice(problem: PhoneCall.Problem, computer: String, again
                 Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)),
             ) else again()
         }
+        CallControl(PhoneIcons.close, PhoneMessages.`phoneNoticeDismiss`(), "call-problem-dismiss", LocalPalette.current.muted, press = dismiss)
     }
 }

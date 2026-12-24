@@ -5,6 +5,7 @@ import { AT, FINISHED, GROK, row, snapshot } from "../../../tests/helpers/placed
 import { bundleRecordProcess } from "../../../tests/helpers/recordProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { outsideCensus } from "../../../tests/helpers/statementCheck";
+import { watchStatements } from "../../../tests/helpers/statementRuns";
 import { PlacedWorkScores } from "../routing/placedWork";
 import { forkChildProcess } from "../sql/forkChildProcess";
 import { CostLimitStore } from "../storage/costLimitStore";
@@ -14,6 +15,7 @@ import { homeUsage, usageReads } from "../storage/homeUsage";
 import { SettingsStore } from "../storage/settingsStore";
 import { FIRSTMATE_USAGE_TASK_ID, UsageStore } from "../storage/usageStore";
 import { seedTask } from "../tasks/seedTask";
+import { queryTasksAsync } from "../tasks/taskQuery";
 import { TaskService } from "../tasks/taskService";
 import { RECORD_READER_TIMEOUTS, RecordReader } from "./recordReader";
 
@@ -153,6 +155,65 @@ describe("finding A: the actual background record reader", () => {
           .toBe(false);
       db.close();
     }
+  });
+
+  // INF-17247's goal: "a task read over a past window (since and until) holds the main thread
+  // under 50 ms per stretch". Milliseconds depend on the computer, so this counts what makes a
+  // stretch long: the statements the core's busiest turn runs and the rows they answer.
+  it("reads a review window with no turn of the core that grows with its page or its window", async () => {
+    const busiestTurn = async (count: number, limit: number) => {
+      const dir = scratchDir("infinitary-window-read-");
+      const db = openDatabase(dir);
+      const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));
+      const tasks = new TaskService({ db, now: () => AT });
+      const usage = new UsageStore(db);
+      outsideCensus(() =>
+        db.transaction(() => {
+          for (let index = 0; index < count; index++) {
+            const id = `history-${index}`;
+            seedTask(tasks, { id, title: `Review session report ${index}`, status: "running" });
+            tasks.capture.saveOrigin(id, { kind: "automation", ruleId: "r-nightly-audit" });
+            usage.record({ taskId: id, model: GROK, usage: { input: 1_000 }, at: AT });
+          }
+        })(),
+      );
+      const read = () =>
+        queryTasksAsync(
+          tasks,
+          { since: AT - DAY, until: AT, limit },
+          undefined,
+          undefined,
+          undefined,
+          {
+            select: (input) => reader.tasks(input),
+            windowUsage: (input) => reader.windowUsage(input),
+          },
+        );
+      let busiest = 0;
+      let turn = 0;
+      let beat: ReturnType<typeof setImmediate> | undefined;
+      const restore = watchStatements(db.prepare("SELECT 1"), (run) => {
+        turn += 1 + run.rows.length;
+        busiest = Math.max(busiest, turn);
+      });
+      const nextTurn = () => {
+        turn = 0;
+        beat = setImmediate(nextTurn);
+      };
+      try {
+        beat = setImmediate(nextTurn);
+        const { rows, total, summary } = await read();
+        return { busiest, rows: rows.length, total, tokens: summary?.by_rule[0]?.input };
+      } finally {
+        clearImmediate(beat);
+        restore();
+        await reader.dispose();
+        db.close();
+      }
+    };
+    const short = await busiestTurn(10, 5);
+    const long = await busiestTurn(400, 100);
+    expect(long).toEqual({ busiest: short.busiest, rows: 100, total: 400, tokens: 400_000 });
   });
 
   // INF-6716: while Settings → Usage is open its reads run again after

@@ -10,7 +10,7 @@ import {
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { dirname, join } from "node:path";
-import { decode } from "@toon-format/toon";
+import { decode, encode } from "@toon-format/toon";
 import { describe, expect, it } from "vitest";
 import { comparisonEvaluation } from "../scripts/evals/claudeCodeCompare.ts";
 import {
@@ -23,6 +23,7 @@ import {
   type ComparisonTrial,
   scoreComparison,
 } from "../scripts/evals/claudeCodeCompareScore.ts";
+import { drewNumberLikeId } from "../scripts/evals/firstmateSignOff.ts";
 import { startInputGate } from "../scripts/evals/inputGate.ts";
 import {
   claudeConnection,
@@ -803,8 +804,8 @@ it("refuses a comparison sheet whose named client is gone or reports another ver
 const SHAKEDOWN_WORDS =
   'our intake round card should default all new tasks to "start now" not "file it for later"';
 
-/** The comparison's first mate seat for the shakedown's Infinitary case, as the runner prepares it. */
-async function shakedownFirstmateSeat() {
+/** The comparison's first mate seat for one Infinitary case with `words`, as the runner prepares it. */
+async function firstmateSeatFor(words: string) {
   const root = scratchDir("compare-firstmate-");
   const mirror = join(root, "mirror");
   mkdirSync(mirror, { recursive: true });
@@ -848,8 +849,8 @@ async function shakedownFirstmateSeat() {
         base: git("rev-parse", "HEAD"),
         install: "true",
         delivery: "queue-pr" as const,
-        words: SHAKEDOWN_WORDS,
-        goal: SHAKEDOWN_WORDS,
+        words,
+        goal: words,
         seen: false,
         acceptance: { patch, command: ["/bin/true"] },
       })),
@@ -875,17 +876,18 @@ async function shakedownFirstmateSeat() {
   }
   const [context, captain] = parseServedInput(seat.prompt) ?? [];
   const body = context?.kind === "context" ? context.body : "";
-  const block = decode(body.slice(body.indexOf("\n") + 1)) as {
-    repos?: unknown;
+  const table = body.slice(body.indexOf("\n") + 1);
+  const block = decode(table) as {
+    repos?: { repo_id: string }[];
     open_asks?: { ask_id: string }[];
   };
-  return { seat, project, command, block, captain };
+  return { seat, project, command, table, block, captain };
 }
 
 // INF-16774: the app's first mate finds where new work goes in its context block's repos table, so the
 // comparison's first mate seat gets that block too, and words naming no project still file in the case's.
 it("serves the first mate seat its case project's repos row and projects read, so words naming no project file there", async () => {
-  const { seat, project, command, block, captain } = await shakedownFirstmateSeat();
+  const { seat, project, command, block, captain } = await firstmateSeatFor(SHAKEDOWN_WORDS);
   try {
     expect(block.repos).toEqual([
       expect.objectContaining({ name: "infinitary", repo_id: project.id }),
@@ -913,7 +915,7 @@ it("serves the first mate seat its case project's repos row and projects read, s
 // files, so the comparison's seat holds its served turn as that turn and pays no refused filing call; a
 // message no step has read still waits for its own step, as in the app.
 it("lets the first mate seat name the message its served turn carries, and still refuses one no step read", async () => {
-  const { seat, project, command, block } = await shakedownFirstmateSeat();
+  const { seat, project, command, block } = await firstmateSeatFor(SHAKEDOWN_WORDS);
   try {
     const served = block.open_asks?.map(({ ask_id }) => ask_id) ?? [];
     expect(served).toHaveLength(1);
@@ -937,6 +939,44 @@ it("lets the first mate seat name the message its served turn carries, and still
       text: SHAKEDOWN_WORDS,
     });
     expect((seat as WorkspaceHost).finished?.()).toBe(true);
+  } finally {
+    await seat.close();
+  }
+});
+
+// INF-17068: the full comparison's toml-rs case (t11) quotes its issue's Cargo.toml, edition = "2021",
+// and the seat refused every attempt as a drawn number-like id. Only a drawn id the frame quotes counts.
+it("builds the first mate seat for words that quote a number, and still counts a drawn id the frame quotes", async () => {
+  // The reproducing steps of toml-rs's issue, as the case serves them.
+  const words = [
+    "# `toml-rs` produces unquoted and invalid table headers for struct fields renamed with special characters",
+    "",
+    "## Reproducing the Issue",
+    "",
+    "**`Cargo.toml`**",
+    "",
+    "```toml",
+    "[package]",
+    'name = "toml_bug"',
+    'version = "0.1.0"',
+    'edition = "2021"',
+    "",
+    "[dependencies]",
+    'serde = { version = "1.0", features = ["derive"] }',
+    'toml = "1.1.7"',
+    "```",
+  ].join("\n");
+  const { seat, table, block, captain } = await firstmateSeatFor(words);
+  try {
+    expect(withoutWordsMarks(captain?.body ?? "")).toContain('edition = "2021"');
+    expect(drewNumberLikeId(seat.prompt, words)).toBe(false);
+    // The encoder quotes a repo id drawn as digits, as the frame would serve it.
+    expect(encode(block)).toBe(table);
+    const drawn = encode({
+      ...block,
+      repos: block.repos?.map((row) => ({ ...row, repo_id: "12345678" })),
+    });
+    expect(drewNumberLikeId(seat.prompt.replace(table, drawn), words)).toBe(true);
   } finally {
     await seat.close();
   }

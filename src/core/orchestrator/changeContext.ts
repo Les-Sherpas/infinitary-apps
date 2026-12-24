@@ -77,6 +77,11 @@ export type ChangeDeliveryOptions = {
    * recorder (docs/freeze-recorder.md, "Work outside the pass"); absent, they only run.
    */
   step?: StepRunner;
+  /**
+   * Holds the board's push and the presentation refresh until the function it
+   * returns is called (`startHomeWorkPresentation`), for writes spread over turns.
+   */
+  holdUpdates?: () => () => void;
   prepareContribution?: (taskId: string) => Promise<string | undefined>;
   tasks: TaskService;
   repos: RepoRegistry;
@@ -359,7 +364,7 @@ export class ChangeContext {
       };
     }
     const destination = repo ? publicationRepo(record, repo) : repo;
-    const ownHandle = this.options.tasks.changeFor(record.id)?.handle;
+    const ownHandle = this.options.tasks.changeHandleFor(record.id);
     const ownNumber = record.delivery?.checkTarget ? ownHandle?.number : record.delivery?.prNumber;
     const ownURL = record.delivery?.checkTarget ? ownHandle?.url : record.delivery?.prUrl;
     if (
@@ -461,7 +466,7 @@ export class ChangeContext {
         : undefined) ??
       (ledger && storyNumberOf(ledger)) ??
       (branch === record.branch
-        ? this.options.tasks.changeFor(record.id)?.handle?.number
+        ? this.options.tasks.changeHandleFor(record.id)?.number
         : undefined);
     return number === undefined ? undefined : { number };
   }
@@ -487,7 +492,7 @@ export class ChangeContext {
   /** Saved own requests may be read only in the destination held with that request. */
   savedOwnNumber(located: Located): number | undefined {
     const { record, repo } = located;
-    const handle = this.options.tasks.changeFor(record.id)?.handle;
+    const handle = this.options.tasks.changeHandleFor(record.id);
     const number = record.delivery?.checkTarget ? handle?.number : record.delivery?.prNumber;
     const url = record.delivery?.checkTarget ? handle?.url : record.delivery?.prUrl;
     return number !== undefined &&

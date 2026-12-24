@@ -87,6 +87,7 @@ export type CoreOptions = {
    * one already stopping throws, so the core starts nothing.
    */
   accepted?: () => void;
+  progress?: (step: import("@shared/startStep").StartStep) => void;
   /**
    * This computer's own work service a move put beside the first mate
    * (docs/devices.md, "Work a move left beside the first mate"): stopped and
@@ -198,6 +199,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     ...(options.policy ? { policy: options.policy } : {}),
     ...(options.computerLanguage ? { computerLanguage: options.computerLanguage } : {}),
     ...(paused ? { paused } : {}),
+    ...(options.progress ? { progress: options.progress } : {}),
     ...(options.accepted ? { accepted: options.accepted } : {}),
   }).catch((caught: unknown) => {
     letCleanupsRun();
@@ -407,6 +409,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.personal.dispose();
       // The query process holds a read snapshot while it runs: stop it.
       services.sql.dispose();
+      services.agentSqlService.dispose();
       const records = services.recordReader.dispose();
       stopSendingCustom();
       services.deviceSignIns.dispose();

@@ -21,7 +21,13 @@ import {
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { DELIVERED_ASK_LIMIT } from "../tasks/reportEntry";
 import { cardPictureRoot } from "./cardImages";
-import { closeCardToolFor, emitCardToolFor } from "./cardTool";
+import {
+  closeCardToolFor,
+  emitCardToolFor,
+  putOffUntil,
+  type UntilParam,
+  untilParamSchema,
+} from "./cardTool";
 import { CONVERSATION_TOOL } from "./conversationTool";
 import {
   CHECK_CHANGE_TOOL,
@@ -36,6 +42,7 @@ import {
 import { GENERATE_IMAGE_TOOL } from "./generateImageTool";
 import { READER_USE_INTEGRATION_TOOL, readerIntegrationsToolFor } from "./integrationTools";
 import { capturePanelToolFor, LINT_PANEL_TOOL, placePanelToolFor } from "./panelTools";
+import { SQL_TOOL } from "./sqlTool";
 import { SHORT_TITLE_DESCRIPTION, TASKS_QUERY_TOOL } from "./taskTools";
 import { keepValidationEvidence } from "./validationEvidence";
 import { WEB_READ_TOOL } from "./webReadTool";
@@ -96,6 +103,15 @@ export const REPLY_TOOL_DESCRIPTION = [
  * this; the host checks only the typed conditions (`signOffRefusal`).
  */
 export const SIGNS_OFF_DESCRIPTION = "Closes your answer as Done does.";
+
+/**
+ * What a crewmate's putting-off line does (INF-13176 part put-off-by-reply).
+ * When the captain's words ask for it is the thread steer's to say
+ * (`threadSteerPreamble`); the host checks only typed conditions
+ * (`putOffRefusal`, `checkPutOffUntil`).
+ */
+export const PUTS_OFF_DESCRIPTION =
+  "On your card whose captain's message asks to see it later: the moment, as an action's until. It leaves Waiting on you and comes back then.";
 
 /**
  * What a crewmate's settling line does (#454, the captain's pick on
@@ -392,7 +408,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
           },
           {
             description:
-              "When the project's instructions, a check that asks for a person or the captain's words say to pause or ask before a review handoff or repair goes on: your task (a reviewer: the change it reads) moves to the backlog, and nothing returns to review or hands off until a recorded start. Never for an ordinary wait on the captain.",
+              "When the project's instructions, a check that asks for a person or the captain's words say to pause or ask before a review handoff or repair goes on: your task (a reviewer: the change it reads) moves to the backlog, and nothing returns to review or hands off until a recorded start. When the captain ends it, your open card asks them how the work goes on. Never for an ordinary wait on the captain.",
           },
         ),
       ),
@@ -599,6 +615,9 @@ export const REPLY_TOOL = crewmateTool({
       }),
     ),
     settles: Type.Optional(Type.String({ description: SETTLES_DESCRIPTION })),
+    puts_off: Type.Optional(
+      Type.Unsafe<UntilParam>({ ...untilParamSchema, description: PUTS_OFF_DESCRIPTION }),
+    ),
     // A resent operation_id answers with its first result, which says so.
     operation_id: Type.Optional(Type.String()),
     response: Type.Optional(
@@ -627,6 +646,7 @@ export const REPLY_TOOL = crewmateTool({
               : {}),
             ...(params.signs_off === true ? { signsOff: true } : {}),
             ...(params.settles !== undefined ? { settles: params.settles } : {}),
+            ...(params.puts_off !== undefined ? { putsOff: putOffUntil(params.puts_off) } : {}),
             ...(params.operation_id?.trim() ? { operationId: params.operation_id.trim() } : {}),
             ...(params.response
               ? {
@@ -720,6 +740,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     reviseRequiredActionToolFor(mode),
     TASKS_QUERY_TOOL,
     CONVERSATION_TOOL,
+    SQL_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,
     LINT_PANEL_TOOL,

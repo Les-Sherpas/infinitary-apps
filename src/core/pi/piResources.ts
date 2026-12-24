@@ -154,6 +154,25 @@ export function crewmateTimeZoneNote(timeZone: string): string {
   return `The captain's local time zone is ${timeZone}. This supersedes any earlier time zone or offset in this conversation.`;
 }
 
+/**
+ * The time budget a turn at OpenAI's Persistent reasoning carries, every
+ * such turn (docs/model-lists.md, "Persistent"): the deadline and the time
+ * now, in the captain's zone. Its wording is the brief that won INF-16722's
+ * live check against Max, with the app's own rule for waiting; Codex's own
+ * Persistent block is never served.
+ */
+export function crewmateTimeBudgetNote(until: string, now: string): string {
+  // i18n-exempt: served to a crewmate model, not shown to a person
+  return [
+    "Time budget (Persistent reasoning):",
+    `- You have until ${until} for this task. It is ${now} now. Read the time with \`date\` whenever you need it, especially after long runs.`,
+    '- Use the time to keep improving and verifying your result. Before you finish, ask yourself what you would do next if told "keep going"; if that would meaningfully improve or verify the result, do it.',
+    "- To wait on something, such as a check, a reply or a run, end your turn: the app wakes you when it arrives, so never hold the turn open to wait.",
+    "- Stay within this task's scope: no unrelated changes and no work beyond it.",
+    "- Send your report before the deadline.",
+  ].join("\n");
+}
+
 /** The captain's language, as a crewmate's prompt names it (docs/i18n.md, "The crew's language"). */
 export type CrewmateLanguage = {
   /** Named for served text, such as `Simplified Chinese (zh-Hans)`. */

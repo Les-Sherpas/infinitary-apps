@@ -9,7 +9,7 @@ source:
   "#watch-it-work":
     "5c437ad4a0b07294"
   "#take-control":
-    "80e0d46038b47f19"
+    "2d157be90753c8b5"
   "#point-at-a-place-on-the-page":
     "510b7d8da72dba9b"
   "#when-a-page-needs-you":
@@ -115,6 +115,7 @@ Khi bạn đang điều khiển:
 - một trang web không trả lời qua https, hoặc một liên kết dẫn tới http thường, sẽ đưa ra **Mở qua http** ở dòng dưới ô địa chỉ; cú nhấp của bạn mở trang đó qua http cho đến khi bạn trả lại quyền điều khiển, ô địa chỉ ghi **Không bảo mật** trong lúc bạn ở đó, và thủy thủ vẫn chỉ mở trang web qua https;
 - một trang yêu cầu camera, micrô, bộ nhớ tạm hoặc thông báo của bạn sẽ hỏi bạn ở một dòng phía trên trang, với **Cho phép một lần** và **Để sau**, và Trả lại quyền điều khiển sẽ thu hồi những gì bạn đã cho phép;
 - một trang yêu cầu một tệp sẽ mở trình chọn tệp riêng của Infinitary cho bạn.
+  Với trang trên máy tính của thuyền phó, hãy chọn tệp trên máy tính bạn đang dùng.
 
 Sau khi bạn trao lại, thủy thủ nhìn lại trang từ đầu.
 Thủy thủ không đọc những gì bạn đã gõ vào các ô của trang: chúng hiển thị là đã điền, với nội dung được ẩn.

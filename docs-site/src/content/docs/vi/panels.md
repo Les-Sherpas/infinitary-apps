@@ -16,6 +16,8 @@ source:
     "ff78e25c6348225f"
   "#files-a-panel-shows":
     "6168c3b263e83377"
+  "#what-a-panel-can-read":
+    "ea4faf6d21434ec4"
   "#panels-from-your-projects":
     "ea85538008423599"
   "#turn-your-panels-off":
@@ -143,6 +145,13 @@ Lật trang và phóng to một tệp PDF bằng các phím mũi tên và + ho�
 Bảng giữ bản sao riêng của từng tệp, tối đa 2 GB, và bỏ những bản cũ nhất trước.
 Các bản sao của nó biến mất khi bạn gỡ bỏ bảng.
 Trên iPhone hoặc iPad, tệp mở trong trình xem của điện thoại, giống như [tệp của thẻ](/vi/iphone-and-ipad/#open-a-cards-files).
+
+## Những gì một bảng có thể đọc {#what-a-panel-can-read}
+
+Một bảng chỉ đọc những gì thẻ của nó đã nêu khi bạn thêm nó, chẳng hạn các nhiệm vụ của bạn hoặc số token mỗi nhiệm vụ đã dùng.
+Một bảng cũng có thể đọc các thẻ của bạn và lựa chọn của bạn trên đó, câu trả lời của bạn trên thẻ, chuỗi trao đổi dưới các thẻ của bạn và tin nhắn của bạn gửi thuyền phó.
+Thẻ của nó nêu từng mục này trước khi bạn chọn **Thêm**, và một phiên bản mới hơn muốn một mục trong số đó sẽ hỏi lại.
+Một bảng không bao giờ đọc toàn bộ nội dung của một thẻ hay cài đặt của bạn.
 
 ## Bảng từ các dự án của bạn {#panels-from-your-projects}
 

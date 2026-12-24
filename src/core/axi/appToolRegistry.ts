@@ -94,6 +94,11 @@ export const APP_TOOL_COMMANDS = [
         does: "read the captain's conversation",
         shows: ["since"],
       },
+      {
+        verb: "sql",
+        tool: "sql",
+        does: "count with SQL",
+      },
     ],
   },
   {

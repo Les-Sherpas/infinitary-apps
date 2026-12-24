@@ -3,7 +3,7 @@ source:
   start:
     "5ffdeffef38e862c"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "eb71dabc5f87aeaf"
   "#name-your-accounts":
     "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
@@ -22,6 +22,8 @@ source:
     "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#persistent-reasoning":
+    "8eced0440628bf26"
   "#decision-models":
     "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
@@ -65,6 +67,7 @@ Um ponto depois do nome de um computador quer dizer que uma conta lá precisa qu
 
 1. Abra os Ajustes e escolha **Inteligência**.
 2. No pé de **Assinaturas de IA**, em **Adicionar conta**, escolha seu provedor: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter ou Amazon Bedrock.
+   Se faltar o Claude Code ou a CLI do Codex, escolha **Instalar** ao lado do provedor para iniciar uma tarefa que executa o instalador dele no computador indicado sem direitos de administrador.
 3. Faça login do jeito que o provedor pedir.
    Alguns abrem seu navegador, alguns mostram um código para digitar no site deles, e alguns pedem uma chave que você cola.
 4. Quando o login terminar, a nova conta aparece na lista.
@@ -254,6 +257,19 @@ O trabalho da tripulação e os resumos das conversas dela usam essa escolha; se
 
 Cada resposta do Grok informa a velocidade com que foi atendida, e o painel do modelo mostra qual velocidade o Grok atendeu por último no último dia.
 Quando a velocidade escolhida não está disponível, a tarefa usa **Standard** no mesmo modelo e conta e explica o motivo na Atividade dela.
+
+## Raciocínio Persistent {#persistent-reasoning}
+
+Alguns modelos GPT oferecem **Persistent** com um login do ChatGPT, o nível de raciocínio da OpenAI acima de **Máximo** para trabalhos de longa duração, como o GPT-6.3 Astra.
+Em **Modelos**, abra o menu de raciocínio desse modelo em um nível e escolha **Persistent**, depois de **Máximo**, ou peça ao seu imediato que dê raciocínio Persistent a uma tarefa.
+Só você o escolhe: seu imediato nunca escolhe Persistent por conta própria.
+
+Uma tarefa em Persistent trabalha por até 24 horas a partir do primeiro turno em Persistent, e cada turno informa ao tripulante o prazo e a hora atual.
+Depois do prazo, a tarefa continua em **Máximo**.
+O cuidado Rápido executa em **Máximo** uma escolha de Persistent feita em **Modelos**, enquanto uma tarefa para a qual você nomeou Persistent a mantém.
+Os resumos de conversa, seu imediato e Decisões continuam no nível que usam hoje.
+Quando a OpenAI recusa Persistent, ou a lista da sua conta deixa de oferecê-lo, a tarefa usa **Máximo** no mesmo modelo e conta e explica o motivo na Atividade dela.
+Uma versão anterior do Infinitary, ou outro computador que ainda não foi atualizado, executa a escolha como **Máximo**.
 
 ## Modelos de decisão {#decision-models}
 

@@ -13,7 +13,7 @@ import {
 } from "@shared/cards";
 import type { ConversationPage, ConversationPageRequest } from "@shared/conversation";
 import { reportSummary } from "@shared/feed";
-import { englishOf, said } from "@shared/i18n/said";
+import { englishOf, said, saidLine } from "@shared/i18n/said";
 import type { LastTurn, LastTurnReply } from "@shared/lastTurn";
 import type { ConversationWindowInput } from "@shared/reviewWindow";
 import { savedTaskTitle } from "@shared/taskTitle";
@@ -47,7 +47,7 @@ import {
   HOST_MARK_KEY,
   ORIGIN_NOTE_KEY,
   originAbout,
-  originNoteText,
+  originNoteSaid,
   RUN_NOTE_KEY,
   type SavedOrigin,
   STARTED_RUN_KEY,
@@ -81,6 +81,8 @@ export type OpenAskInput = {
   correctionOf?: string;
   /** Spoken on a call with the first mate (docs/live-voice.md). */
   spoken?: true;
+  /** The call's turn it was spoken in (docs/live-voice.md, "Turns"). */
+  callTurn?: string;
 };
 
 /**
@@ -309,10 +311,10 @@ export class TaskCapture {
   }
 
   private startedRun(id: string): AutomationOrigin | undefined {
-    const events = this.writer.events.listFor(id);
-    for (let index = events.length - 1; index >= 0; index--) {
-      const event = events[index];
-      const run = event ? startedRunOf(event) : undefined;
+    // The merge question reads this for every approved change on each pass: only the notes that
+    // hold a started run are decoded, never the task's whole history.
+    for (const event of this.writer.events.newestWithObject(id, "note", STARTED_RUN_KEY)) {
+      const run = startedRunOf(event);
       if (run) return run;
     }
     return undefined;
@@ -382,15 +384,17 @@ export class TaskCapture {
       const origin = this.savedOrigin(fromId) ?? run;
       if (!origin || (!run && !marked)) return;
       const reporter = origin.kind === "report" ? this.writer.store.get(origin.taskId) : undefined;
+      const line = saidLine(originNoteSaid(origin, reporter?.key || reporter?.title));
       this.writer.addEvent({
         taskId: toId,
         at: this.writer.now(),
         actor: "host",
         kind: "note",
-        text: originNoteText(origin, reporter?.key || reporter?.title),
+        text: line.text,
         data: {
           ...(run ? { [RUN_NOTE_KEY]: run } : {}),
           ...(marked ? { [HOST_MARK_KEY]: true } : {}),
+          said: line.said,
         },
         feed: false,
       });
@@ -476,16 +480,18 @@ export class TaskCapture {
       const reporter = origin.kind === "report" ? this.writer.store.get(origin.taskId) : undefined;
       // A report's work keeps the run its reporter came from beside it.
       const run = origin.kind === "report" ? this.automationRun(origin.taskId) : undefined;
+      const line = saidLine(originNoteSaid(origin, reporter?.key || reporter?.title));
       this.writer.addEvent({
         taskId,
         at: this.writer.now(),
         actor: "host",
         kind: "note",
-        text: originNoteText(origin, reporter?.key || reporter?.title),
+        text: line.text,
         data: {
           [ORIGIN_NOTE_KEY]: origin,
           ...(run ? { [RUN_NOTE_KEY]: run } : {}),
           ...(hostMarked ? { [HOST_MARK_KEY]: true } : {}),
+          said: line.said,
         },
         feed: false,
       });
@@ -834,6 +840,7 @@ export class TaskCapture {
       ...(through ? { through } : {}),
       // A call's voice answering a card says its words, like a message said on the call.
       ...(input.spoken || throughNow() === THROUGH_THE_VOICE ? { spoken: true as const } : {}),
+      ...(input.callTurn ? { callTurn: input.callTurn } : {}),
       ...(input.typedUnder ? { typedUnder: input.typedUnder } : {}),
       ...(input.correctionOf ? { correctionOf: input.correctionOf } : {}),
     };
@@ -1315,7 +1322,7 @@ export class TaskCapture {
     id: string,
     handoff: { taskId: string } | { cardId: string; action: string },
   ): void {
-    this.tasks.note(id, "Its result was handed on.", {
+    this.tasks.note(id, said("recordNoteTaskResultHandedOn"), {
       news: false,
       feed: false,
       data: { resultHandoff: handoff, journal: true },
@@ -1337,7 +1344,7 @@ export class TaskCapture {
    * from (INF-4526).
    */
   recordStartedFromCard(id: string, start: { cardId: string; reply: number }): void {
-    this.tasks.note(id, "Started from your reply under a card.", {
+    this.tasks.note(id, said("recordNoteTaskStartedFromReply"), {
       news: false,
       feed: false,
       data: { startedFromCard: start, journal: true },

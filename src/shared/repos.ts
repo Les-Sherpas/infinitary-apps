@@ -43,6 +43,9 @@ export const projectKeyChoiceSchema = z.string().trim().min(1).max(16);
  */
 export const projectJoinSchema = z.string().trim().min(1).max(16);
 
+/** A computer that runs work, by its device id, that a folder is added from (`folder-bundle`). */
+export const folderComputerSchema = z.string().trim().min(1).max(64);
+
 export const repoSetupSpecSchema = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("clone"),
@@ -73,6 +76,13 @@ export const repoSetupSpecSchema = z.discriminatedUnion("kind", [
     project: projectJoinSchema.optional(),
     /** The account the person chose under Account, used only when several could serve the project. */
     accountChoice: z.string().min(1).max(100).optional(),
+    /**
+     * The device id of the computer that runs work the folder is on: the
+     * home copies it into the projects folder and the folder there stays as
+     * it is (docs/fleet.md, "A folder on another computer"). Absent, the
+     * folder is on the home and is added where it is.
+     */
+    computer: folderComputerSchema.optional(),
   }),
 ]);
 export type RepoSetupSpec = z.infer<typeof repoSetupSpecSchema>;
@@ -668,6 +678,8 @@ export const repoSetupResultSchema = z.object({
    * project back").
    */
   leftFolder: z.string().optional(),
+  /** The computer and folder a folder on another computer was copied from; the copy is `repo.path`. */
+  copiedFrom: z.object({ computer: z.string(), folder: z.string() }).optional(),
 });
 export type RepoSetupResult = z.infer<typeof repoSetupResultSchema>;
 
@@ -699,6 +711,20 @@ export type RepoSetupCheck =
       project?: { key: string; name: string };
       /** The folder a removed project left, which the setup links where it is. */
       leftFolder?: string;
+      /**
+       * The computer that runs work the folder is on, by name, and the folder
+       * as it resolved it there: the setup copies it into the projects folder.
+       */
+      from?: {
+        computer: string;
+        folder: string;
+        git: boolean;
+        /**
+         * The folder's origin when it is a folder on that computer: the copy
+         * keeps it under this name instead, never as its origin (`remotesForCopy`).
+         */
+        folderOrigin?: { name: string; url: string };
+      };
     };
 
 /**

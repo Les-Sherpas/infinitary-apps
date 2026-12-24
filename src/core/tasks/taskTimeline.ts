@@ -1,9 +1,7 @@
 import { shownLineText } from "@shared/attachments";
 import { DECLINE_ACTION_ID } from "@shared/cardLeave";
-import { noteTexts } from "@shared/cardNotes";
-import type { Card, CardMessage, CardObservation, CardObservationKind } from "@shared/cards";
+import type { CardMessage, CardObservation, CardObservationKind } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
-import { reportSummary } from "@shared/feed";
 import { inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import {
@@ -34,7 +32,8 @@ import {
   timelineConversationSaid,
   timelineSummaryLine,
 } from "@shared/timelineWords";
-import { withoutReaderMarks } from "../orchestrator/readerData";
+import { withoutReaderMarks, withoutReaderMarksIn } from "../orchestrator/readerData";
+import { type ReplyUnder, replyUnder, type TypedUnder } from "../orchestrator/readerReplies";
 import type { CardStore } from "../storage/cardStore";
 import {
   type ConcernedTaskEvent,
@@ -55,6 +54,7 @@ import {
 import { type ReportEntry, reportEntryOf } from "./reportEntry";
 import { savedSaid } from "./taskFeed";
 import type { TaskService } from "./taskService";
+import { threadLineSummary } from "./threadLineSummary";
 
 /**
  * The one reader of a task's durable entries (INF-1296 piece 1,
@@ -271,13 +271,16 @@ export class TaskTimeline {
                   }),
             };
           }
-          case "card-message":
+          case "card-message": {
+            const said = record.message.said;
             return {
               entry,
+              summarySaid: said,
+              textParts: said ? [said] : undefined,
+              ...(said ? { textSaid: said } : {}),
               text: shownLineText(record.message),
-              summarySaid: undefined,
-              textParts: undefined,
             };
+          }
           case "session-action":
             return {
               entry,
@@ -370,14 +373,9 @@ export class TaskTimeline {
    * thread (`AskRecord.typedUnder`), each as the record keeps it; either is
    * absent when this timeline holds no cards or the record no longer does.
    */
-  replyUnder(typed: { cardId: string; line: number }): { card?: Card; message?: CardMessage } {
+  replyUnder(typed: TypedUnder): ReplyUnder {
     const cards = this.options.cards;
-    const card = cards?.get(typed.cardId);
-    const message = cards?.messageById(typed.line);
-    return {
-      ...(card ? { card } : {}),
-      ...(message?.cardId === typed.cardId ? { message } : {}),
-    };
+    return cards ? replyUnder(cards, typed) : {};
   }
 
   /**
@@ -738,12 +736,18 @@ function eventRecord(tasks: TaskService, event: TaskEvent): TimelineRecord {
 }
 
 /**
- * A note its writer saved as a fact, whose summary is its whole text. Any
- * other line saved as a fact, such as a failure naming a long error, keeps
- * the one-line summary every reading has, worded from its fact.
+ * A note its writer saved as a fact whose text is one line, however long,
+ * so its summary is that whole line. Any other line saved as a fact, such as
+ * a note quoting a crewmate's several lines or a failure naming a long error,
+ * keeps the one-line summary every reading has, worded from its fact, and its
+ * whole text below it, as a note saved as words reads.
  */
 function readsWhole(event: TaskEvent): boolean {
-  return event.kind === "note" && savedSaid(event.data?.said) !== undefined;
+  return (
+    event.kind === "note" &&
+    savedSaid(event.data?.said) !== undefined &&
+    !event.text.trim().includes("\n")
+  );
 }
 
 function eventEntry(taskId: string, event: TaskEvent, words?: string): Placed {
@@ -756,7 +760,7 @@ function eventEntry(taskId: string, event: TaskEvent, words?: string): Placed {
       taskId,
       at: event.at,
       actor: { kind: event.actor },
-      // A note saved as a fact reads whole, so the window can word it in its own language.
+      // A one-line note saved as a fact reads whole, so the window can word it in its own language.
       summary: readsWhole(event) ? summary.trim() : timelineSummaryLine(summary),
       content: {
         kind: EVENT_CONTENT[event.kind],
@@ -994,16 +998,13 @@ function effectSaid(
 }
 
 function messageEntry(taskId: string, message: CardMessage): Placed {
-  const words = [shownLineText(message), ...noteTexts(message.notes ?? [])]
-    .filter(Boolean)
-    .join("\n");
   return {
     entry: entry({
       id: messageId(message.id),
       taskId,
       at: message.at,
       actor: { kind: message.who },
-      summary: timelineSummaryLine(reportSummary(words) || words),
+      summary: threadLineSummary(message),
       content: {
         kind: "card-message",
         version: 1,
@@ -1077,10 +1078,15 @@ function countByFile(actions: readonly SourcedAction[]): Record<string, number> 
   return counts;
 }
 
-/** A task event as the person's history shows it: a reader's words without their marks. */
+/**
+ * A task event as the person's history shows it: a reader's words without
+ * their marks, in its text and in the saved fact its line is worded from,
+ * whose English replaces the text (`retainedLine`).
+ */
 function shownEvent<T extends TaskEvent>(event: T): T {
   const text = withoutReaderMarks(event.text);
-  return text === event.text ? event : { ...event, text };
+  const data = event.data && withoutReaderMarksIn(event.data);
+  return text === event.text && data === event.data ? event : { ...event, text, data };
 }
 
 function cursorOf(cut: TimelineCut, after: SortKey): string {

@@ -34,6 +34,7 @@
     "many": "{count} zrušeno",
     "other": "{count} zrušeno"
   },
+  "taskChecksCannotReadAll": "nelze načíst všechny kontroly",
   "taskChecksDidNotStart": "nespustila se",
   "taskChecksDidNotStartCount": {
     "plural": "count",

@@ -341,6 +341,10 @@
   "cardEndedLineCrewmateReason": "Członek załogi zakończył tę kartę: {reason}. Nic w tej sprawie nie czeka na ciebie.",
   "cardEndedLineFirstmate": "Twój pierwszy oficer zakończył tę kartę. Nic w tej sprawie nie czeka na ciebie.",
   "cardEndedLineFirstmateReason": "Twój pierwszy oficer zakończył tę kartę: {reason}. Nic w tej sprawie nie czeka na ciebie.",
+  "cardEndedPutOffCloseLine": "Odroczona twoją odpowiedzią do zamknięcia {task}. Wtedy wróci.",
+  "cardEndedPutOffEventLine": "Odroczona twoją odpowiedzią do zdarzenia ze źródła {source}. Wtedy wróci.",
+  "cardEndedPutOffTimeLine": "Odroczona twoją odpowiedzią do {time}. Wtedy wróci.",
+  "cardEndedPutOffWordLine": "Odroczona twoją odpowiedzią, aż dasz znać. Pierwszy oficer przywróci ją, gdy poprosisz.",
   "cardEndedSettledLine": "Rozstrzygnięte twoją odpowiedzią: {reason}. Nic w tej sprawie nie czeka na ciebie.",
   "cardFileInChange": "w zmianie",
   "cardFileInFolder": "zapisany w folderze {folder}",
@@ -672,6 +676,13 @@
     "other": "jeszcze {count} sekcji"
   },
   "cardRevisionLineNamed": "„{name}”",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "one": "„{name} {number}”",
+    "few": "„{name} {number}”",
+    "many": "„{name} {number}”",
+    "other": "„{name} {number}”"
+  },
   "cardRevisionLinePreview": "podgląd",
   "cardRevisionLineQuestion": "pytanie",
   "cardRevisionLineQuiet": "Zmieniono: {parts}; pytanie i jego opcje pozostały bez zmian",
@@ -813,6 +824,7 @@
   "cardSinceSeenApproved": "Zatwierdzono wcześniejszą wersję · {when}",
   "cardSinceSeenChose": "Wybrano „{button}” · {when}",
   "cardSinceSeenSaw": "Od ostatnio widzianej karty · {when}",
+  "cardSkipStripCallLine": "{change} w wersji {version} · squash · z pominięciem",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "Serwis {place} podaje, że twoje logowanie jest zwolnione z zestawu reguł {names}, więc żadna z jego reguł nie obowiązuje przy tym scaleniu.",

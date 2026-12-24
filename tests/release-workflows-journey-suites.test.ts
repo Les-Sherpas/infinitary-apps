@@ -2,7 +2,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { requestJobs } from "../scripts/affected-phone";
+import { packageTestJob, requestJobs } from "../scripts/affected-phone";
 import { DESKTOP_GROUPS, PARALLEL_GROUPS } from "../scripts/check-lanes.mjs";
 import { legacyJobName } from "../scripts/ci-job-names.mjs";
 import { PHONE_PART_TIMES, PHONE_PARTS } from "../scripts/phone-test-plan";
@@ -279,6 +279,33 @@ it.each(
     ...(key === "job-1" ? [] : ["--skip-package-tests"]),
     "--passes",
     PASSES,
+    "--evidence",
+  ]);
+  expect(call.at(-1)).toMatch(/\/phone$/);
+});
+
+// INF-16773's fix 2 (the captain's "a change to the words fixture runs the Swift word test alone, with no app build or
+// simulator part"): the chooser's job of no passes runs test-phone's package tests alone, with no plan.
+it("runs only the named package suites for the chooser's package test job", () => {
+  const phone = loadYamlFile(".github/workflows/phone.yml") as {
+    jobs: Record<string, { steps: { id?: string; run?: string; env?: Record<string, string> }[] }>;
+  };
+  const gate = phone.jobs["native-phone"]!.steps.find((step) => step.id === "both")!;
+  const matrix = packageTestJob(["InfinitaryKitTests/PhoneWordsTests"]);
+  const env = (name: string) =>
+    workflowString(gate.env![name]!, { matrix, runner: { temp: "/runner/temp" } });
+  const call = recordedWorkflowCall(gate.run!, {
+    PHONE_DEVICE: env("PHONE_DEVICE"),
+    PHONE_PLAN: env("PHONE_PLAN"),
+    PHONE_PACKAGE_TESTS: env("PHONE_PACKAGE_TESTS"),
+    PHONE_FIRST_JOB: env("PHONE_FIRST_JOB"),
+    PHONE_PASSES: PASSES,
+  });
+  expect(call.slice(0, -1)).toEqual([
+    "node",
+    "scripts/test-phone.ts",
+    "--package-test",
+    "InfinitaryKitTests/PhoneWordsTests",
     "--evidence",
   ]);
   expect(call.at(-1)).toMatch(/\/phone$/);

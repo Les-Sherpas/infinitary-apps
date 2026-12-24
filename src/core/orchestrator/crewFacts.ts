@@ -46,6 +46,7 @@ import type { AccountServeability } from "./idleLadder";
 import { blockedText, gateText } from "./intake";
 import type { PersonalBriefFacts } from "./intentBrief";
 import { coveringApproval, keptMergeRestsNow } from "./mergeAuthorization";
+import { foldPriorityNotices, isPriorityNotice, withoutOlderNotices } from "./priorityNotice";
 import { candidateFrameBytes, overFrame, type Remark } from "./promptContext";
 import { type LaneRest, longChecksWake, quietRow, restingNotedLine } from "./restingBuilder";
 import { reviewCoversHead, reviewPassesUnpushed } from "./reviewCarry";
@@ -77,6 +78,15 @@ export function isStandingNotice(row: InboxRow): boolean {
     row.facts?.kind === "task-allowed-changed" ||
     row.facts?.kind === "review-from-card"
   );
+}
+
+/**
+ * A row that moves nothing by being read: a standing notice, or the priority
+ * notice, which starts a turn of its own and still ends nothing the task
+ * waits for.
+ */
+export function leavesTaskAsItWas(row: InboxRow): boolean {
+  return isStandingNotice(row) || isPriorityNotice(row);
 }
 
 /** Whether a lane row is due as `InboxStore.pending` selects one, its limit aside. */
@@ -216,6 +226,8 @@ export class CrewFacts {
   deliverableRows(taskId: string, now: number, through = Number.POSITIVE_INFINITY): InboxRow[] {
     // Beside the backlog's hold: a resting builder's notices go to its timeline, never to a turn.
     this.keepRestingQuiet(taskId);
+    const priority = this.core.options.tasks.get(taskId)?.priority;
+    if (priority !== undefined) foldPriorityNotices(this.core.options.inbox, taskId, priority);
     // A row past the newest a send let through (`admit`) is not due to this delivery. A change its
     // crew stopped hears no review handoff until a recorded start, whatever a send let through (#357).
     const stopped = this.crewStopped(taskId);
@@ -425,10 +437,13 @@ export class CrewFacts {
         row.facts.restart.changed === "repair") &&
       sessionFile !== undefined &&
       row.facts.restart.from === sessionFile;
-    const rest = rows.filter(
+    const rest = withoutOlderNotices(this.core.options.inbox, taskId, rows).filter(
       (row) =>
         (row.facts?.kind !== "conversation-restart" || waited(row)) &&
-        !(running && row.facts?.kind === "turn-resumed"),
+        !(running && row.facts?.kind === "turn-resumed") &&
+        // A steer cannot be taken back, so a priority notice waits for the
+        // turn's end, where every change before it is read still folds in.
+        !(running && isPriorityNotice(row)),
     );
     // A policy, override or kept-copy notice alone is guidance, not permission to resume or start.
     if (!this.core.tasks.get(taskId)?.turn.running && rest.every(isStandingNotice)) return [];

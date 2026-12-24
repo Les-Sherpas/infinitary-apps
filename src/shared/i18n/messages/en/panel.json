@@ -166,5 +166,9 @@
   "panelTitleBatches": "Batches",
   "panelTitleKnowledge": "Knowledge",
   "panelTitleTasks": "Tasks",
-  "panelUnresponsiveLine": "This panel stopped responding."
+  "panelUnresponsiveLine": "This panel stopped responding.",
+  "panelViewCaptainMessages": "your messages to the first mate",
+  "panelViewCardAnswers": "your answers on cards",
+  "panelViewCardThreads": "the threads under your cards",
+  "panelViewCards": "your cards and what you chose on them"
 }

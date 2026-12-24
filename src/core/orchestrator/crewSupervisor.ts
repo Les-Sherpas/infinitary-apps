@@ -73,6 +73,7 @@ import {
   remindUnfiledPlans,
   startApprovedPlan,
 } from "./planStarts";
+import { notePriorityChange } from "./priorityNotice";
 import { publicationRepo } from "./publicationRepo";
 import { removePurgedFolders } from "./purgedFolders";
 import { ReportIntake } from "./reportIntake";
@@ -480,6 +481,8 @@ export class CrewSupervisor {
       },
       chooseAutomatically: (card) => this.cardActions.chooseAutomatically(card.id),
       recommendAgain: (card) => this.cardActions.recommendAgain(card.id),
+      ...(options.keptCardDraft ? { keptDraft: options.keptCardDraft } : {}),
+      ...(options.giveBackCardDraft ? { giveBackDraft: options.giveBackCardDraft } : {}),
       checkCardResponse: (_taskId, response, card) =>
         this.reportIntake.checkCardResponse(response, card),
       submitCardResponse: (taskId, response, text, line) => {
@@ -1387,6 +1390,22 @@ export class CrewSupervisor {
       before,
       mergeSent: this.settling.locks.mergeWasSent(taskId),
     });
+  }
+
+  /**
+   * A started task's priority moved from `before`: its crewmate's notice, in
+   * the edit's own transaction so a quit between them loses neither. Answers
+   * whether one waits, for `deliverPriority` once the edit is saved.
+   */
+  notePriority(taskId: string, before: number): boolean {
+    const record = this.options.tasks.get(taskId);
+    if (record?.status !== "active") return false;
+    return notePriorityChange(this.options.inbox, taskId, before, record.priority);
+  }
+
+  /** The notice goes to an idle crewmate now; a running turn reads it once it ends. */
+  deliverPriority(taskId: string): void {
+    void this.watch.sweepTaskLane(taskId, this.now());
   }
 
   /** The work a task waits on and what holds it, as the idle ladder reads them, for the Heartbeat's standing list. */

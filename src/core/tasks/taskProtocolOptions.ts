@@ -165,9 +165,10 @@ export type TaskProtocolOptions = {
    */
   nextTurn?: (run: () => void) => () => void;
   /**
-   * Sends a board a push built on a later turn of the main thread, one
-   * past the next due timers (`onTurnAfterTimers` by default), and answers
-   * how to call it off (`TaskProtocol.push`).
+   * Sends a board a push built, or answers a read of a built board, on a
+   * later turn of the main thread, one past the next due timers
+   * (`onTurnAfterTimers` by default), and answers how to call it off
+   * (`TaskProtocol.push`, `TaskProtocol.boardRead`).
    */
   sendTurn?: (run: () => void) => () => void;
   /** How many rows a board from nothing reads or views on one turn (`BOARD_PAGE_ROWS` by default). */

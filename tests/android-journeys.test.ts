@@ -1,13 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import {
-  type DeviceList,
-  deviceLists,
-  failureLines,
-  linkDrop,
-  linkLines,
-  runUnfinished,
-} from "../scripts/android-journeys.ts";
+import { type DeviceList, deviceLists } from "../scripts/android-adb-link.ts";
+import { failureLines, linkDrop, linkLines, runUnfinished } from "../scripts/android-journeys.ts";
 
 // The ask: a failed Android journey's words stay in its job's log after its reports' three-day artifact expires, since a
 // PanelsTabJourney failure could not be read back once its artifact had gone. The reports are real ones from the Android

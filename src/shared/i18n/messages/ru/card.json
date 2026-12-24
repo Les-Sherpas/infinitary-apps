@@ -341,6 +341,10 @@
   "cardEndedLineCrewmateReason": "Член экипажа завершил эту карточку: {reason}. Здесь вас ничего не ждёт.",
   "cardEndedLineFirstmate": "Ваш старпом завершил эту карточку. Здесь вас ничего не ждёт.",
   "cardEndedLineFirstmateReason": "Ваш старпом завершил эту карточку: {reason}. Здесь вас ничего не ждёт.",
+  "cardEndedPutOffCloseLine": "Отложено вашим ответом до закрытия {task}. Тогда карточка вернётся.",
+  "cardEndedPutOffEventLine": "Отложено вашим ответом до события из {source}. Тогда карточка вернётся.",
+  "cardEndedPutOffTimeLine": "Отложено вашим ответом до {time}. Тогда карточка вернётся.",
+  "cardEndedPutOffWordLine": "Отложено вашим ответом до вашего слова. Старпом вернёт карточку, когда попросите.",
   "cardEndedSettledLine": "Решено вашим ответом: {reason}. Здесь вас ничего не ждёт.",
   "cardFileInChange": "в изменении",
   "cardFileInFolder": "сохранён в папке {folder}",
@@ -672,6 +676,13 @@
     "other": "ещё {count} раздела"
   },
   "cardRevisionLineNamed": "«{name}»",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "one": "«{name} {number}»",
+    "few": "«{name} {number}»",
+    "many": "«{name} {number}»",
+    "other": "«{name} {number}»"
+  },
   "cardRevisionLinePreview": "предпросмотр",
   "cardRevisionLineQuestion": "вопрос",
   "cardRevisionLineQuiet": "Изменено: {parts}; вопрос и варианты ответа не изменились",
@@ -813,6 +824,7 @@
   "cardSinceSeenApproved": "Вы одобрили более раннюю версию · {when}",
   "cardSinceSeenChose": "Вы выбрали «{button}» · {when}",
   "cardSinceSeenSaw": "После карточки, которую вы видели · {when}",
+  "cardSkipStripCallLine": "{change} на версии {version} · squash · в обход",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "{place} сообщает, что ваш вход освобождён от набора правил {names}, поэтому ни одно из его правил к этому слиянию не применяется.",

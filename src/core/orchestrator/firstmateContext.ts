@@ -56,6 +56,7 @@ import { type TaskCardClick, TaskService } from "../tasks/taskService";
 import { waitedTaskWords } from "../tasks/taskWaits";
 import type { TurnOrigin } from "./askCapture";
 import { cardEmitter } from "./cardEmit";
+import { putOffRefusal } from "./cardPutOff";
 import { firstmateSettleRefusal, firstmateSignOffRefusal } from "./cardSignOff";
 import type { ThreadOwed } from "./cardThreads";
 import {
@@ -404,7 +405,7 @@ export class FirstmateContext {
   }
 
   private cardResolutionLines(
-    { card: stored, offer, action, resolvedAt, answers, through }: CardResolution,
+    { card: stored, offer, ending, resolvedAt, answers, through }: CardResolution,
     now: number,
   ): string[] {
     const card = offer
@@ -415,19 +416,25 @@ export class FirstmateContext {
       ? `on ${task?.key || card.taskId} (task_id: ${card.taskId})`
       : "no task";
     const mark = this.readerMark(card);
-    const label = card.actions.find((entry) => entry.id === action)?.label ?? action;
-    // A captain's "close" is only ever a live note's own button (INF-2794):
-    // Done on a saved answer, which closes its task answered, or Got it on
-    // any other note. Putting a card aside resolves nothing (INF-8358).
-    // Done is read from the line it writes on the task with the note's
-    // resolution, never from the task's close: that is recorded only once the
-    // crewmate has stopped, and a turn built in between heard Got it (INF-11523).
+    // A captain's resolution that chose no action is only ever a live note's
+    // own button (INF-2794): Done on a saved answer, which closes its task
+    // answered, or Got it on any other note; a declared action spelled
+    // `close` is a choice like any other. Putting a card aside resolves
+    // nothing (INF-8358). A row saved before its ending was typed reads
+    // Done from the line it writes on the task with the note's resolution,
+    // never from the task's close: that is recorded only once the crewmate
+    // has stopped, and a turn built in between heard Got it (INF-11523).
     // i18n-exempt: the first mate's context line, never shown to a person
     const what =
-      action !== "close"
-        ? `chose "${mark(label)}"`
-        : card.taskId !== undefined &&
-            this.options.tasks.capture.cardResolvedAs(card.taskId, card.id, ANSWER_DONE_ACTION_ID)
+      ending.how === "chose"
+        ? `chose "${mark(card.actions.find((entry) => entry.id === ending.choice)?.label ?? ending.choice)}"`
+        : ending.how === "answer-done" ||
+            (card.taskId !== undefined &&
+              this.options.tasks.capture.cardResolvedAs(
+                card.taskId,
+                card.id,
+                ANSWER_DONE_ACTION_ID,
+              ))
           ? "marked the answer Done"
           : "read the note (Got it)";
     // A choice the captain's own command made says so, as a panel's click names its panel.
@@ -517,12 +524,13 @@ export class FirstmateContext {
         const about = card.taskId
           ? `on ${task?.key || card.taskId} (task_id: ${card.taskId})`
           : "no task";
-        const cut = cutText(
-          cardMessageText(last).replace(/\s+/g, " ").trim(),
-          THREAD_EXCERPT_CHARS,
-        );
-        // An unsafe data reader's line is marked after the cut, so no cut splits its marks.
-        const excerpt = cards.threads.fromReader(card, last) ? readerDataLine(cut, last.at) : cut;
+        const text = cardMessageText(last);
+        const cut = cutText(text.replace(/\s+/g, " ").trim(), THREAD_EXCERPT_CHARS);
+        // A line its card read marks any of - an unsafe data reader's, or a
+        // reply whose notes carry a reader card's words - is marked whole
+        // after the cut, so no cut splits its marks.
+        const excerpt =
+          cards.threads.servedLine(card, last) === text ? cut : readerDataLine(cut, last.at);
         return `- card ${card.id} "${this.readerMark(card)(card.title)}" ${about}: ${count} message${
           count === 1 ? "" : "s"
         }, last from ${last.who}${last.through ? ` ${fromWords(last.through)}` : ""} ${ageText(now - last.at)} - "${excerpt}" (${THREAD_OWED_WORDS[owed]})`;
@@ -796,13 +804,32 @@ export class FirstmateContext {
         ? // i18n-exempt: the about line, served only to the first mate's model
           "; when their words decide what this decision asks, however put, pass settles with that reply, naming what they decided: its choices go and their message is its answer"
         : "";
+    // The puts_off mark is said only where the host would take it, as the
+    // settles mark is (INF-13176): whether the words ask to see the card
+    // later, and when, is the first mate's judgment.
+    const putOffGuide =
+      asked !== undefined &&
+      !aboutCard?.ended &&
+      putOffRefusal({
+        caller: { actor: "firstmate" },
+        card: aboutCard,
+        record: aboutCard?.taskId ? this.options.tasks.get(aboutCard.taskId) : undefined,
+        answersMessage: asked,
+        waitingOn: asked,
+        interim: false,
+        settles: false,
+        signsOff: false,
+      }) === undefined
+        ? // i18n-exempt: the about line, served only to the first mate's model
+          "; when their words ask to see this card later, however put, pass puts_off with that reply naming the moment: the same card comes back then, so never promise to raise it yourself"
+        : "";
     // i18n-exempt: the about line, served only to the first mate's model
     const endedGuide = aboutCard?.ended
       ? "; its author ended it, and it stays on the captain's screen marked ended"
       : "";
     const answerGuide =
       asked !== undefined
-        ? ` as message ${asked}; answer it with an ${seatTool("emit_card")} reply on this id naming answers_message ${asked}, since your closing words alone leave it open${signOffGuide}${settleGuide}`
+        ? ` as message ${asked}; answer it with an ${seatTool("emit_card")} reply on this id naming answers_message ${asked}, since your closing words alone leave it open${signOffGuide}${settleGuide}${putOffGuide}`
         : "";
     const aboutCardLine = aboutCard
       ? `about: card ${aboutCard.id} (${cardPresentation(aboutCard)}) "${this.readerMark(aboutCard)(aboutCard.title)}" - the captain replied in its thread${answerGuide}${endedGuide}${requiredActionGuide}${hostAlertGuide}`

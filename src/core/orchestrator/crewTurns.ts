@@ -6,7 +6,9 @@ import { isRepairAssessment } from "@shared/checkRepair";
 import { reportSummary } from "@shared/feed";
 import { englishOf, said, saidLine } from "@shared/i18n/said";
 import {
+  isConnectionFailure,
   isProviderRefusal,
+  isSpentAllowance,
   refusalWords,
   type TypedFailure,
   turnRefusalWords,
@@ -26,15 +28,16 @@ import { verifyHandoverFiles } from "../tasks/handoverFiles";
 import { TaskService } from "../tasks/taskService";
 import type { ReportDeclaration } from "../tasks/taskTurns";
 import { gitFailure } from "../workspace/git";
-import { installText } from "../workspace/installText";
+import { installSaid } from "../workspace/installText";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import { AccountRefusals } from "./accountRefusals";
+import { computerOfTask, openTasksOn, tellConnectionBack } from "./crewConnection";
 import type { CrewCore } from "./crewCore";
 import { servesDirections } from "./crewDirections";
-import { isStandingNotice } from "./crewFacts";
+import { leavesTaskAsItWas } from "./crewFacts";
 import { handedFold } from "./crewFolds";
 import { CONTEXT_CONTINUE_TEXT, CrewRenewals } from "./crewRenewals";
-import { inTaskWords, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
+import { inTaskWords, isQuietTurn, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
 import { handServedFacts } from "./crewServedFacts";
 import { CrewServing } from "./crewServing";
 import type { PersonalLiveDelegate } from "./crewSupervisorOptions";
@@ -44,13 +47,15 @@ import { HeldWords } from "./heldWords";
 import { JOB_BOUND_MS } from "./idleLadder";
 import { type BriefPart, briefText } from "./intentBrief";
 import { checkBackAsk, checkBackAskOnce } from "./jobWakes";
-import { outageFailedWake } from "./outageWakes";
+import { outageFailedWake, type SameComputer } from "./outageWakes";
 import { PlanCritiques } from "./planCritiques";
+import { dropOlderNotices, isPriorityNotice } from "./priorityNotice";
 import {
   BACKLOG_STEER_LINE,
   composePrompt,
   computersNoteFor,
   directionsFor,
+  timeBudgetNoteFor,
   timeZoneNoteFor,
 } from "./promptContext";
 import { closingWords } from "./readerData";
@@ -70,8 +75,8 @@ import {
  * The task timeline's line for a turn whose end never arrived, ended once
  * the live session that ran it said it no longer works (INF-2332).
  */
-export const UNHEARD_END_NOTE =
-  "its turn had already ended where it ran, but that end never arrived; ended here as interrupted";
+const UNHEARD_END_SAID = said("recordNoteCrewTurnEndUnheard");
+export const UNHEARD_END_NOTE = englishOf(UNHEARD_END_SAID);
 
 /** Lane rows that are the crewmate's own work, sent by nobody: they draw no spark (INF-759). */
 const OWN_LANE_KINDS: ReadonlySet<string> = new Set([
@@ -86,7 +91,8 @@ const OWN_LANE_KINDS: ReadonlySet<string> = new Set([
  * the next one (WI-5), and the fold that keeps one such line per task in
  * the feed (`feedOnce`, `recentFeed`; INF-1137).
  */
-export const QUEUED_GUIDANCE_LINE = "Delivered guidance that waited for its turn to end";
+const QUEUED_GUIDANCE_SAID = said("recordNoteCrewQueuedGuidanceDelivered");
+export const QUEUED_GUIDANCE_LINE = englishOf(QUEUED_GUIDANCE_SAID);
 
 export { BACKLOG_STEER_LINE } from "./promptContext";
 
@@ -163,7 +169,7 @@ export class CrewTurns {
       );
       if (install.outcome !== "skipped" && this.core.options.tasks.get(task.id)) {
         // A failed install is news: the crewmate's first turn runs without it.
-        this.core.options.tasks.note(task.id, installText(install), {
+        this.core.options.tasks.note(task.id, installSaid(install), {
           news: install.outcome === "failed",
           data: {
             install: install.outcome,
@@ -269,6 +275,8 @@ export class CrewTurns {
     if (options.rows?.some((row) => held.has(row.id)))
       ({ text: laneText, images: laneImages } = laneOf(options.rows));
     const foldsHeard = this.core.facts.foldsHeard(task.id);
+    // Every Persistent turn says the time now, so it is never a held fact.
+    const timeBudget = timeBudgetNoteFor(this.core, task.id, task);
     const compose = (
       directions?: string,
       computers?: string,
@@ -286,6 +294,7 @@ export class CrewTurns {
         directions,
         computers,
         timeZone,
+        timeBudget,
         assignment,
         holdsPending: (snapshot) =>
           !servesDirections(task.heldPending, task.session?.sessionId, snapshot, foldsHeard),
@@ -498,9 +507,11 @@ export class CrewTurns {
     // A quiet look (docs/report-sort.md, "The quiet look") leaves the task as
     // it was: its idle episode, its check-back and the gate that times it,
     // and whatever its last report declared all stand, until a report or
-    // another row makes the look an ordinary turn (`endQuietLook`).
+    // another row makes the look an ordinary turn (`endQuietTurn`). A turn that
+    // reads only a priority notice leaves it so too (`priorityNotice.ts`).
     task.quietLook = continuation ? undefined : this.quietLookRow(inboxIds);
-    if (task.quietLook === undefined) this.moveOn(task, inboxIds);
+    task.priorityTurn = !continuation && this.readsOnlyPriority(inboxIds) ? true : undefined;
+    if (!isQuietTurn(task)) this.moveOn(task, inboxIds);
     this.core.facts.broadcastCrewCounts();
     this.core.options.tasks.turns.setActivity(task.id, "running");
     // A build the host started for its page is left alone while the turn runs.
@@ -550,14 +561,33 @@ export class CrewTurns {
     return row?.facts?.kind === "quiet-look" ? row.id : undefined;
   }
 
+  /** Whether this turn's rows are a priority notice, with nothing beside it but notices. */
+  private readsOnlyPriority(inboxIds: number[]): boolean {
+    return (
+      this.movesNothing(inboxIds) &&
+      inboxIds.some((id) => {
+        const row = this.core.options.inbox.get(id);
+        return row !== undefined && isPriorityNotice(row);
+      })
+    );
+  }
+
+  private movesNothing(inboxIds: readonly number[]): boolean {
+    return inboxIds.every((id) => {
+      const row = this.core.options.inbox.get(id);
+      return row !== undefined && leavesTaskAsItWas(row);
+    });
+  }
+
   /**
-   * The look did more than look: the crewmate reported, or another row
-   * joined its turn. From here it is an ordinary turn, which moves the task
+   * The quiet turn did more than read: the crewmate reported, or another
+   * row joined its turn. From here it is an ordinary turn, which moves the task
    * as any turn does.
    */
-  private endQuietLook(task: TaskRuntime, inboxIds: number[]): void {
-    if (task.quietLook === undefined) return;
+  private endQuietTurn(task: TaskRuntime, inboxIds: number[]): void {
+    if (!isQuietTurn(task)) return;
     task.quietLook = undefined;
+    task.priorityTurn = undefined;
     this.moveOn(task, inboxIds);
   }
 
@@ -565,11 +595,11 @@ export class CrewTurns {
     const record = this.core.options.tasks.get(taskId);
     if (!record || record.recoveryAt == null) return false;
     // A notice the ladder's nudge carries along is not the task moving: it
-    // could not start a turn alone (`isStandingNotice`), so the episode and
+    // moves nothing by being read (`leavesTaskAsItWas`), so the episode and
     // its rungs go on (INF-7116, the stall steps climb behind a notice).
     const moving = inboxIds.filter((id) => {
       const row = this.core.options.inbox.get(id);
-      return row === undefined || !isStandingNotice(row);
+      return row === undefined || !leavesTaskAsItWas(row);
     });
     return this.core.options.tasks.turns.onlyLadderSteers(taskId, moving);
   }
@@ -587,7 +617,7 @@ export class CrewTurns {
     declared?: ReportDeclaration,
   ): string | Promise<string> {
     if (!task.turn.busy) this.startAutonomousTurn(task);
-    this.endQuietLook(task, [...task.turn.rows]);
+    this.endQuietTurn(task, [...task.turn.rows]);
     // Handed files are checked whole here before the report counts, and
     // named in it by kept name and size only, never content (INF-992).
     if (declared?.files && declared.files.length > 0) {
@@ -778,7 +808,7 @@ export class CrewTurns {
       task.lastTurnError = error;
       task.lastTurnCutOff = cutOff;
     }
-    if (unheard) this.core.options.tasks.note(task.id, UNHEARD_END_NOTE, { news: true });
+    if (unheard) this.core.options.tasks.note(task.id, UNHEARD_END_SAID, { news: true });
     const interrupted = task.turn.takeStop() || unheard === true;
     this.turnComplete(task, { interrupted, promptUnread });
   }
@@ -916,10 +946,13 @@ export class CrewTurns {
     // A look that read another row did more than look: it moved the task.
     const lookRow = task.quietLook;
     const joined = task.turn.rows.filter((id) => id !== lookRow && !unread.has(id));
-    if (lookRow !== undefined && joined.length > 0) this.endQuietLook(task, joined);
-    // A look still quiet leaves nothing: its closing words are no report.
-    const quiet = task.quietLook !== undefined;
+    if (task.priorityTurn ? !this.movesNothing(joined) : joined.length > 0)
+      this.endQuietTurn(task, joined);
+    // A turn still quiet leaves nothing: its closing words are no report.
+    const quiet = isQuietTurn(task);
+    const priorityTurn = task.priorityTurn === true;
     task.quietLook = undefined;
+    task.priorityTurn = undefined;
     const { text: finalText, headline } = closingWords(this.core.options.tasks.get(task.id), task);
     // A paused turn's last words are where it stopped, never its report.
     const candidate =
@@ -1003,11 +1036,14 @@ export class CrewTurns {
           }),
       );
     }
-    if (quiet && (providerError || paused || cut)) {
+    if (quiet && (paused || (!priorityTurn && (providerError || cut)))) {
       // Nothing waits on a look that failed or was cut: its row goes rather
       // than going again past the cache's hour, and the task rests as it was.
+      // A priority notice is news, so a paused one goes again in a quiet turn
+      // of its own, and a failed or cut one takes the honest retry below.
       this.held.release(task.id, inFlight);
-      this.core.options.inbox.ack(inFlight);
+      if (priorityTurn) this.core.options.inbox.reparkUndelivered(inFlight);
+      else this.core.options.inbox.ack(inFlight);
       // A pause's carry-on row would run the look again as an ordinary turn.
       if (paused?.row !== undefined) this.core.options.inbox.withdraw([paused.row]);
       task.turn.rest();
@@ -1042,6 +1078,7 @@ export class CrewTurns {
       } else if (overflowed) {
         // They are in the conversation that overflowed, and sending them
         // into it again only fails again: the first mate hears below.
+        dropOlderNotices(this.core.options.inbox, task.id, inFlight);
         this.core.options.inbox.ack(inFlight);
       } else if (providerError && !signInFailure && !tooLong) {
         this.held.afterFailure(
@@ -1108,8 +1145,34 @@ export class CrewTurns {
             ...(stuck ? { stuck: true as const } : {}),
           }
         : undefined;
-    if (!providerError && !paused && !cut && outage.failures > 0)
-      this.core.ladder.endOutage(task, outage.failures, outage.since);
+    // A lost connection is told once per computer (docs/inbox.md, "A
+    // computer that cannot reach the provider"), and so is its end: the
+    // first turn there that goes through.
+    const machine = computerOfTask(this.core, task.id);
+    const outages = this.core.ladder.computerOutages;
+    const answeredThere = !providerError && !paused && !cut;
+    const connectionBack = answeredThere ? outages.answered(machine, task.id) : undefined;
+    // Only a lane the host retries joins the computer's outage: its back
+    // wake sends every failed crewmate's guidance again.
+    const computerOutage =
+      retrying && !cutOff && !recoverContext && isConnectionFailure(providerError)
+        ? outages.failed(machine, task.id)
+        : undefined;
+    const computer = this.core.moves.computerName(machine);
+    const sameComputer: SameComputer | undefined = computerOutage?.first
+      ? {
+          computer,
+          tasks: openTasksOn(this.core, machine).filter((other) => other.id !== task.id),
+        }
+      : undefined;
+    if (answeredThere && outage.failures > 0)
+      this.core.ladder.endOutage(
+        task,
+        outage.failures,
+        outage.since,
+        connectionBack?.spokenFor === true,
+      );
+    if (connectionBack?.ended) tellConnectionBack(this.core, task, computer, connectionBack.ended);
     // A refusal is told once per account and words (docs/inbox.md, "The
     // same refusal on one account"); a turn that went through ends that.
     // A model's typed refusal belongs to its conversation, never the
@@ -1198,6 +1261,7 @@ export class CrewTurns {
                 ...(report ? { report } : {}),
               })
             : [];
+        dropOlderNotices(this.core.options.inbox, task.id, consumed);
         this.core.options.inbox.ack(consumed);
         return ids;
       });
@@ -1279,8 +1343,14 @@ export class CrewTurns {
           accountId: task.accountId ?? null,
           deviceId: this.core.options.tasks.get(task.id)?.deviceId ?? null,
         });
+      // The failure as recorded, which the ladder's still-down wake reads too.
+      const recorded = retrying ? this.core.options.tasks.turns.lastFailure(task.id) : undefined;
       const failedOp: TypedWake = retrying
-        ? outageFailedWake(task, error, keptReport, sameAccount, serverReason)
+        ? outageFailedWake(task, error, keptReport, sameAccount, serverReason, {
+            spentAllowance:
+              recorded !== undefined && isSpentAllowance(recorded.error, recorded.typed),
+            ...(sameComputer ? { sameComputer } : {}),
+          })
         : {
             facts: {
               kind: "turn-failed",
@@ -1321,7 +1391,11 @@ export class CrewTurns {
           released?.refusals ?? 0,
           serverReason,
         );
-      } else if (firstFailure && !accountTells && !toldForAccount) {
+      } else if (
+        (computerOutage ? computerOutage.first : firstFailure) &&
+        !accountTells &&
+        !toldForAccount
+      ) {
         this.core.routeCrewEvent(task.id, failedOp, "agent");
       }
     } else if (options.interrupted) {
@@ -1500,9 +1574,12 @@ export class CrewTurns {
       if (commit.committed && commit.sha) {
         this.core.options.tasks.note(
           task.id,
-          `committed ${commit.sha.slice(0, 7)} in the personal workspace${
-            commit.touched.length > 0 ? ` (${commit.touched.join(", ")})` : ""
-          }`,
+          commit.touched.length > 0
+            ? said("recordNoteCrewCommittedPersonalTouched", {
+                sha: commit.sha.slice(0, 7),
+                files: commit.touched.join(", "),
+              })
+            : said("recordNoteCrewCommittedPersonal", { sha: commit.sha.slice(0, 7) }),
           { news: true, data: { commit: commit.sha, touched: commit.touched } },
         );
       }
@@ -1513,7 +1590,7 @@ export class CrewTurns {
           .join("; ");
         this.core.options.tasks.note(
           task.id,
-          `lint at commit: ${commit.findings.length} finding${commit.findings.length === 1 ? "" : "s"} - ${summary}`,
+          said("recordNoteCrewLintAtCommit", { count: commit.findings.length, summary }),
           { news: false, data: { findings: commit.findings } },
         );
       }
@@ -1536,14 +1613,10 @@ export class CrewTurns {
     const record = this.core.options.tasks.get(task.id);
     if (!record) return;
     const reason = gitFailure(caught);
-    this.core.options.tasks.note(
-      task.id,
-      `could not commit the personal workspace, so its changes are saved there uncommitted: ${reason}`,
-      {
-        news: true,
-        data: { commitFailed: caught instanceof Error ? caught.message : String(caught) },
-      },
-    );
+    this.core.options.tasks.note(task.id, said("recordNoteCrewPersonalCommitFailed", { reason }), {
+      news: true,
+      data: { commitFailed: caught instanceof Error ? caught.message : String(caught) },
+    });
     if (TaskService.isClosed(record)) return;
     this.core.routeCrewEvent(
       task.id,
@@ -1597,7 +1670,8 @@ export class CrewTurns {
     const pictures = this.core.facts.rowPictures(task.id, rows);
     if (pictures.blocked) return;
     const announce =
-      options.announce === true && rows.some((row) => !OWN_LANE_KINDS.has(row.facts?.kind ?? ""));
+      options.announce === true &&
+      rows.some((row) => !OWN_LANE_KINDS.has(row.facts?.kind ?? "") && !isPriorityNotice(row));
     // Every turn sent into a conversation over the model's context limit
     // fails the same way: what woke the task opens a new conversation and
     // goes there as its first turn.
@@ -1640,7 +1714,7 @@ export class CrewTurns {
     delivered: readonly number[],
   ): void {
     if (!announce && delivered.length === 0) return;
-    this.core.options.tasks.note(taskId, QUEUED_GUIDANCE_LINE, {
+    this.core.options.tasks.note(taskId, QUEUED_GUIDANCE_SAID, {
       news: false,
       ...(announce ? { feed: true } : {}),
       data: {
@@ -1656,8 +1730,8 @@ export class CrewTurns {
    * reaches it (INF-759). The crewmate's own rows - a job's result, a
    * renewed conversation's reason - were sent by nobody and draw nothing;
    * a row delivered again already drew its spark. A row other than a
-   * put-off card's own choice or reply, a standing notice or a row carrying
-   * on an earlier turn ends a put-off's hold (`PutOffs.noteRowsOut`).
+   * put-off card's own choice or reply, a standing or priority notice or a
+   * row carrying on an earlier turn ends a put-off's hold (`PutOffs.noteRowsOut`).
    */
   deliverRows(taskId: string, rows: readonly InboxRow[]): number[] {
     const ids = rows.map((row) => row.id);

@@ -271,7 +271,7 @@ class PhoneSceneRoster(
         fun computerID(task: SceneTask): String {
             task.executionDeviceId?.let { return it }
             // An older home's named remote place is not this computer and its reach is unknown.
-            task.place?.let { return "legacy:" + (it.name ?: it.where) }
+            task.place?.let { return "legacy:" + it.key }
             return "home"
         }
 

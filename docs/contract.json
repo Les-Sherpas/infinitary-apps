@@ -1537,6 +1537,9 @@
                 "type": "boolean",
                 "const": true
               },
+              "callTurn": {
+                "type": "string"
+              },
               "askId": {
                 "type": "string"
               },
@@ -1626,6 +1629,9 @@
                       "spoken": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "callTurn": {
+                        "type": "string"
                       },
                       "askId": {
                         "type": "string"
@@ -1765,6 +1771,9 @@
                     "spoken": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "callTurn": {
+                      "type": "string"
                     },
                     "takenBack": {
                       "type": "boolean",
@@ -6431,6 +6440,11 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 100
+                  },
+                  "computer": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
                   }
                 },
                 "required": [
@@ -8957,6 +8971,21 @@
           },
           "leftFolder": {
             "type": "string"
+          },
+          "copiedFrom": {
+            "type": "object",
+            "properties": {
+              "computer": {
+                "type": "string"
+              },
+              "folder": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "computer",
+              "folder"
+            ]
           }
         },
         "required": [
@@ -25178,6 +25207,68 @@
         ]
       }
     },
+    "inf:devices:mac-prompt": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "maxItems": 1
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "computer": {
+                "type": "string"
+              },
+              "token": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "computer"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "inf:devices:stop-command": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
     "inf:devices:address:set": {
       "effect": "change",
       "reach": "views",
@@ -29665,6 +29756,11 @@
                                   "minimum": 0,
                                   "maximum": 9007199254740991
                                 },
+                                "persistentUntil": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
                                 "reasoningCapabilities": {
                                   "type": "object",
                                   "properties": {
@@ -29687,6 +29783,10 @@
                                         "off",
                                         "default"
                                       ]
+                                    },
+                                    "persistent": {
+                                      "type": "boolean",
+                                      "const": true
                                     }
                                   },
                                   "required": [
@@ -40051,6 +40151,86 @@
                     "text": {
                       "type": "string"
                     },
+                    "said": {
+                      "type": "object",
+                      "properties": {
+                        "m": {
+                          "type": "string"
+                        },
+                        "a": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "m": {
+                                    "type": "string"
+                                  },
+                                  "a": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "time": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "time"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "m"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "m"
+                      ]
+                    },
                     "at": {
                       "type": "number"
                     },
@@ -40885,6 +41065,86 @@
                 },
                 "text": {
                   "type": "string"
+                },
+                "said": {
+                  "type": "object",
+                  "properties": {
+                    "m": {
+                      "type": "string"
+                    },
+                    "a": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "time": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "time"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "m": {
+                                "type": "string"
+                              },
+                              "a": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "time": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "time"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "m"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "m"
+                  ]
                 },
                 "at": {
                   "type": "number"
@@ -46424,6 +46684,86 @@
                     "text": {
                       "type": "string"
                     },
+                    "said": {
+                      "type": "object",
+                      "properties": {
+                        "m": {
+                          "type": "string"
+                        },
+                        "a": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "m": {
+                                    "type": "string"
+                                  },
+                                  "a": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "time": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "time"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "m"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "m"
+                      ]
+                    },
                     "at": {
                       "type": "number"
                     },
@@ -48451,6 +48791,86 @@
                 "text": {
                   "type": "string"
                 },
+                "said": {
+                  "type": "object",
+                  "properties": {
+                    "m": {
+                      "type": "string"
+                    },
+                    "a": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "time": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "time"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "m": {
+                                "type": "string"
+                              },
+                              "a": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "time": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "time"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "m"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "m"
+                  ]
+                },
                 "at": {
                   "type": "number"
                 },
@@ -49663,6 +50083,86 @@
                 },
                 "text": {
                   "type": "string"
+                },
+                "said": {
+                  "type": "object",
+                  "properties": {
+                    "m": {
+                      "type": "string"
+                    },
+                    "a": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "time": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "time"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "m": {
+                                "type": "string"
+                              },
+                              "a": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "time": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "time"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "m"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "m"
+                  ]
                 },
                 "at": {
                   "type": "number"
@@ -51656,6 +52156,60 @@
             ]
           }
         ]
+      }
+    },
+    "inf:auth:missing-clients": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "maxItems": 1
+      },
+      "response": {
+        "maxItems": 2,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "claude",
+            "codex"
+          ]
+        }
+      }
+    },
+    "inf:auth:install-client": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "enum": [
+              "claude",
+              "codex"
+            ]
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "boolean"
       }
     },
     "inf:auth:providers": {
@@ -61117,6 +61671,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -61522,6 +62077,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -61604,6 +62230,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -61811,6 +62438,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -61946,6 +62574,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -62351,6 +62980,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -62433,6 +63133,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -62640,6 +63341,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -62716,6 +63418,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -63121,6 +63824,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -63203,6 +63977,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -63410,6 +64185,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -63490,6 +64266,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -63895,6 +64672,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -63977,6 +64825,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -64184,6 +65033,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -64651,6 +65501,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -65056,6 +65907,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -65138,6 +66060,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -65345,6 +66268,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -65409,6 +66333,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -65814,6 +66739,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -65896,6 +66892,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -66103,6 +67100,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -66183,6 +67181,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -66588,6 +67587,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -66670,6 +67740,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -66877,6 +67948,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -66919,6 +67991,7 @@
               "github-enterprise",
               "bitbucket",
               "google",
+              "discord",
               "mcp",
               "inbox",
               "stand-in"
@@ -66985,6 +68058,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -67390,6 +68464,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -67472,6 +68617,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -67679,6 +68825,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -67721,6 +68868,7 @@
               "github-enterprise",
               "bitbucket",
               "google",
+              "discord",
               "mcp",
               "inbox",
               "stand-in"
@@ -67771,6 +68919,7 @@
                         "github-enterprise",
                         "bitbucket",
                         "google",
+                        "discord",
                         "mcp",
                         "inbox",
                         "stand-in"
@@ -68176,6 +69325,77 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "discord": {
+                      "type": "object",
+                      "properties": {
+                        "application": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        },
+                        "messageContent": {
+                          "type": "boolean"
+                        },
+                        "servers": {
+                          "maxItems": 200,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "team": {
+                          "type": "object",
+                          "properties": {
+                            "members": {
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "pattern": "^\\d{1,20}$"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 100
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ]
+                              }
+                            },
+                            "you": {
+                              "type": "string",
+                              "pattern": "^\\d{1,20}$"
+                            }
+                          },
+                          "required": [
+                            "members"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "application",
+                        "messageContent",
+                        "servers"
+                      ]
+                    },
                     "groupRules": {
                       "type": "array",
                       "items": {
@@ -68258,6 +69478,7 @@
                         "github-enterprise",
                         "bitbucket",
                         "google",
+                        "discord",
                         "mcp",
                         "inbox",
                         "stand-in"
@@ -68465,6 +69686,917 @@
                       "github-enterprise",
                       "bitbucket",
                       "google",
+                      "discord",
+                      "mcp",
+                      "inbox",
+                      "stand-in"
+                    ]
+                  },
+                  "connection": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,47}$"
+                  },
+                  "account": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 320
+                  }
+                },
+                "required": [
+                  "kind",
+                  "connection",
+                  "account"
+                ]
+              }
+            },
+            "required": [
+              "integrations",
+              "addable"
+            ]
+          }
+        },
+        "required": [
+          "view"
+        ]
+      }
+    },
+    "inf:integrations:discord": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "ask": {
+                    "type": "string",
+                    "const": "add"
+                  },
+                  "token": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  }
+                },
+                "required": [
+                  "ask",
+                  "token"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "ask": {
+                    "type": "string",
+                    "const": "token"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,47}$"
+                  },
+                  "token": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  }
+                },
+                "required": [
+                  "ask",
+                  "id",
+                  "token"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "ask": {
+                    "type": "string",
+                    "const": "you"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,47}$"
+                  },
+                  "member": {
+                    "type": "string",
+                    "pattern": "^\\d{1,20}$"
+                  }
+                },
+                "required": [
+                  "ask",
+                  "id",
+                  "member"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,47}$"
+          },
+          "view": {
+            "type": "object",
+            "properties": {
+              "integrations": {
+                "maxItems": 64,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]{0,47}$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "github",
+                        "gitlab",
+                        "github-enterprise",
+                        "bitbucket",
+                        "google",
+                        "discord",
+                        "mcp",
+                        "inbox",
+                        "stand-in"
+                      ]
+                    },
+                    "host": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "renamed": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "for": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "for"
+                      ]
+                    },
+                    "account": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 100
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "health": {
+                      "type": "string",
+                      "enum": [
+                        "ok",
+                        "needs_reauth",
+                        "unavailable",
+                        "unknown"
+                      ]
+                    },
+                    "paused": {
+                      "type": "boolean"
+                    },
+                    "runs": {
+                      "type": "string",
+                      "maxLength": 2048
+                    },
+                    "runsRevision": {
+                      "type": "string",
+                      "minLength": 64,
+                      "maxLength": 64
+                    },
+                    "runsAt": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "program"
+                            }
+                          },
+                          "required": [
+                            "kind"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "address"
+                            },
+                            "host": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 255
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "host"
+                          ]
+                        }
+                      ]
+                    },
+                    "actions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "effect": {
+                            "type": "string",
+                            "enum": [
+                              "reads",
+                              "changes",
+                              "sends"
+                            ]
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "rule": {
+                            "type": "string",
+                            "enum": [
+                              "allow",
+                              "ask",
+                              "never"
+                            ]
+                          },
+                          "placeKept": {
+                            "type": "object",
+                            "properties": {
+                              "asker": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "at": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "asker",
+                              "label",
+                              "at"
+                            ]
+                          },
+                          "blocked": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "destructive": {
+                            "type": "boolean",
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "label",
+                          "effect",
+                          "enabled",
+                          "rule"
+                        ]
+                      }
+                    },
+                    "events": {
+                      "maxItems": 256,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "every": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "filters": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                },
+                                "defaultValue": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "label"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "label",
+                          "every"
+                        ]
+                      }
+                    },
+                    "secrets": {
+                      "maxItems": 32,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "kept": {
+                            "type": "boolean"
+                          },
+                          "optional": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "label",
+                          "kept"
+                        ]
+                      }
+                    },
+                    "door": {
+                      "type": "object",
+                      "properties": {
+                        "command": {
+                          "type": "string",
+                          "maxLength": 4096
+                        },
+                        "line": {
+                          "type": "string",
+                          "maxLength": 8192
+                        },
+                        "link": {
+                          "type": "object",
+                          "properties": {
+                            "state": {
+                              "type": "string",
+                              "enum": [
+                                "linked",
+                                "offered",
+                                "unwritable",
+                                "taken"
+                              ]
+                            },
+                            "path": {
+                              "type": "string",
+                              "maxLength": 4096
+                            }
+                          },
+                          "required": [
+                            "state",
+                            "path"
+                          ]
+                        },
+                        "oldName": {
+                          "type": "object",
+                          "properties": {
+                            "at": {
+                              "type": "number"
+                            },
+                            "cwd": {
+                              "type": "string",
+                              "maxLength": 4096
+                            }
+                          },
+                          "required": [
+                            "at",
+                            "cwd"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "command",
+                        "line",
+                        "link"
+                      ]
+                    },
+                    "signIn": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "held": {
+                      "type": "string",
+                      "enum": [
+                        "loopback-policy"
+                      ]
+                    },
+                    "blocked": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "client": {
+                      "type": "object",
+                      "properties": {
+                        "kept": {
+                          "type": "boolean"
+                        },
+                        "refused": {
+                          "type": "string",
+                          "enum": [
+                            "invalid_client",
+                            "deleted_client"
+                          ]
+                        },
+                        "retiring": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "runClient": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "endsAt": {
+                          "type": "number"
+                        },
+                        "mcp": {
+                          "type": "object",
+                          "properties": {
+                            "refused": {
+                              "type": "string",
+                              "enum": [
+                                "agent",
+                                "service"
+                              ]
+                            },
+                            "services": {
+                              "minItems": 1,
+                              "maxItems": 2,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "gmail",
+                                  "calendar"
+                                ]
+                              }
+                            },
+                            "off": {
+                              "minItems": 1,
+                              "maxItems": 5,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "gmail",
+                                  "calendar",
+                                  "drive",
+                                  "docs",
+                                  "sheets"
+                                ]
+                              }
+                            },
+                            "link": {
+                              "type": "string",
+                              "maxLength": 2048
+                            }
+                          },
+                          "required": [
+                            "refused",
+                            "link"
+                          ]
+                        },
+                        "withoutDrive": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "kept"
+                      ]
+                    },
+                    "asker": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "outOfCredits": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "discord": {
+                      "type": "object",
+                      "properties": {
+                        "application": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        },
+                        "messageContent": {
+                          "type": "boolean"
+                        },
+                        "servers": {
+                          "maxItems": 200,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "team": {
+                          "type": "object",
+                          "properties": {
+                            "members": {
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "pattern": "^\\d{1,20}$"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 100
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ]
+                              }
+                            },
+                            "you": {
+                              "type": "string",
+                              "pattern": "^\\d{1,20}$"
+                            }
+                          },
+                          "required": [
+                            "members"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "application",
+                        "messageContent",
+                        "servers"
+                      ]
+                    },
+                    "groupRules": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "reads",
+                          "changes"
+                        ]
+                      }
+                    },
+                    "takesUseOn": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "useOn": {
+                      "minItems": 1,
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    },
+                    "useOnUnread": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "several": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "name",
+                    "account",
+                    "health",
+                    "paused",
+                    "actions"
+                  ]
+                }
+              },
+              "refreshPending": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,47}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "revision": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "revision"
+                ]
+              },
+              "addable": {
+                "maxItems": 16,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "github",
+                        "gitlab",
+                        "github-enterprise",
+                        "bitbucket",
+                        "google",
+                        "discord",
+                        "mcp",
+                        "inbox",
+                        "stand-in"
+                      ]
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "client": {
+                      "type": "object",
+                      "properties": {
+                        "kept": {
+                          "type": "boolean"
+                        },
+                        "refused": {
+                          "type": "string",
+                          "enum": [
+                            "invalid_client",
+                            "deleted_client"
+                          ]
+                        },
+                        "retiring": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "runClient": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "endsAt": {
+                          "type": "number"
+                        },
+                        "mcp": {
+                          "type": "object",
+                          "properties": {
+                            "refused": {
+                              "type": "string",
+                              "enum": [
+                                "agent",
+                                "service"
+                              ]
+                            },
+                            "services": {
+                              "minItems": 1,
+                              "maxItems": 2,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "gmail",
+                                  "calendar"
+                                ]
+                              }
+                            },
+                            "off": {
+                              "minItems": 1,
+                              "maxItems": 5,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "gmail",
+                                  "calendar",
+                                  "drive",
+                                  "docs",
+                                  "sheets"
+                                ]
+                              }
+                            },
+                            "link": {
+                              "type": "string",
+                              "maxLength": 2048
+                            }
+                          },
+                          "required": [
+                            "refused",
+                            "link"
+                          ]
+                        },
+                        "withoutDrive": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "kept"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "name"
+                  ]
+                }
+              },
+              "appEvents": {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]{0,47}$"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "events": {
+                      "maxItems": 32,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "every": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "filters": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                },
+                                "defaultValue": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "label"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "label",
+                          "every"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "events"
+                  ]
+                }
+              },
+              "signingIn": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "attempt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "page": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8192
+                  },
+                  "tokenHost": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8192
+                  }
+                },
+                "required": [
+                  "name",
+                  "page"
+                ]
+              },
+              "otherAccount": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "github",
+                      "gitlab",
+                      "github-enterprise",
+                      "bitbucket",
+                      "google",
+                      "discord",
                       "mcp",
                       "inbox",
                       "stand-in"
@@ -68611,6 +70743,7 @@
                         "github-enterprise",
                         "bitbucket",
                         "google",
+                        "discord",
                         "mcp",
                         "inbox",
                         "stand-in"
@@ -69016,6 +71149,77 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "discord": {
+                      "type": "object",
+                      "properties": {
+                        "application": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        },
+                        "messageContent": {
+                          "type": "boolean"
+                        },
+                        "servers": {
+                          "maxItems": 200,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "team": {
+                          "type": "object",
+                          "properties": {
+                            "members": {
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "pattern": "^\\d{1,20}$"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 100
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ]
+                              }
+                            },
+                            "you": {
+                              "type": "string",
+                              "pattern": "^\\d{1,20}$"
+                            }
+                          },
+                          "required": [
+                            "members"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "application",
+                        "messageContent",
+                        "servers"
+                      ]
+                    },
                     "groupRules": {
                       "type": "array",
                       "items": {
@@ -69098,6 +71302,7 @@
                         "github-enterprise",
                         "bitbucket",
                         "google",
+                        "discord",
                         "mcp",
                         "inbox",
                         "stand-in"
@@ -69305,6 +71510,7 @@
                       "github-enterprise",
                       "bitbucket",
                       "google",
+                      "discord",
                       "mcp",
                       "inbox",
                       "stand-in"
@@ -69375,6 +71581,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -69780,6 +71987,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -69862,6 +72140,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -70069,6 +72348,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -70142,6 +72422,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -70547,6 +72828,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -70629,6 +72981,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -70836,6 +73189,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -70878,6 +73232,7 @@
               "github-enterprise",
               "bitbucket",
               "google",
+              "discord",
               "mcp",
               "inbox",
               "stand-in"
@@ -70959,6 +73314,7 @@
                         "github-enterprise",
                         "bitbucket",
                         "google",
+                        "discord",
                         "mcp",
                         "inbox",
                         "stand-in"
@@ -71364,6 +73720,77 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "discord": {
+                      "type": "object",
+                      "properties": {
+                        "application": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        },
+                        "messageContent": {
+                          "type": "boolean"
+                        },
+                        "servers": {
+                          "maxItems": 200,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "team": {
+                          "type": "object",
+                          "properties": {
+                            "members": {
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "pattern": "^\\d{1,20}$"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 100
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ]
+                              }
+                            },
+                            "you": {
+                              "type": "string",
+                              "pattern": "^\\d{1,20}$"
+                            }
+                          },
+                          "required": [
+                            "members"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "application",
+                        "messageContent",
+                        "servers"
+                      ]
+                    },
                     "groupRules": {
                       "type": "array",
                       "items": {
@@ -71446,6 +73873,7 @@
                         "github-enterprise",
                         "bitbucket",
                         "google",
+                        "discord",
                         "mcp",
                         "inbox",
                         "stand-in"
@@ -71653,6 +74081,7 @@
                       "github-enterprise",
                       "bitbucket",
                       "google",
+                      "discord",
                       "mcp",
                       "inbox",
                       "stand-in"
@@ -71782,6 +74211,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -72187,6 +74617,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -72269,6 +74770,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -72476,6 +74978,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -72533,6 +75036,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -72938,6 +75442,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -73020,6 +75595,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -73227,6 +75803,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -74875,6 +77452,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -74932,6 +77513,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -74954,6 +77539,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75033,6 +77622,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -75090,6 +77683,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -75112,6 +77709,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75230,6 +77831,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -75287,6 +77892,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -75309,6 +77918,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75388,6 +78001,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -75445,6 +78062,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -75467,6 +78088,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75581,6 +78206,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -75638,6 +78267,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -75660,6 +78293,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75739,6 +78376,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -75796,6 +78437,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -75818,6 +78463,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75950,6 +78599,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -76007,6 +78660,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -76029,6 +78686,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -76108,6 +78769,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -76165,6 +78830,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -76187,6 +78856,386 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "level"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "isNew": {
+                  "type": "boolean"
+                },
+                "place": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "provider",
+                "providerLabel",
+                "id",
+                "label",
+                "slots"
+              ]
+            }
+          },
+          "usingDefaults": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "models",
+          "byName",
+          "usingDefaults"
+        ]
+      }
+    },
+    "inf:models:reasoning:persistent:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "premium",
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "providerLabel": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  }
+                },
+                "reasoningCapabilities": {
+                  "type": "object",
+                  "properties": {
+                    "levels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      }
+                    },
+                    "fixed": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "default"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "levels"
+                  ]
+                },
+                "speed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
+                "speeds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "fast",
+                      "ultrafast"
+                    ]
+                  }
+                },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
+                "reasoning": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "chosen": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "effective": {
+                        "type": "object",
+                        "properties": {
+                          "level": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "minimal",
+                              "low",
+                              "medium",
+                              "high",
+                              "xhigh",
+                              "max",
+                              "default"
+                            ]
+                          },
+                          "lower": {
+                            "type": "string",
+                            "enum": [
+                              "quick",
+                              "capped"
+                            ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "level"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "isNew": {
+                  "type": "boolean"
+                },
+                "place": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "provider",
+                "providerLabel",
+                "id",
+                "label",
+                "slots"
+              ]
+            }
+          },
+          "byName": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "providerLabel": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  }
+                },
+                "reasoningCapabilities": {
+                  "type": "object",
+                  "properties": {
+                    "levels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      }
+                    },
+                    "fixed": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "default"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "levels"
+                  ]
+                },
+                "speed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
+                "speeds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "fast",
+                      "ultrafast"
+                    ]
+                  }
+                },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
+                "reasoning": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "chosen": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "effective": {
+                        "type": "object",
+                        "properties": {
+                          "level": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "minimal",
+                              "low",
+                              "medium",
+                              "high",
+                              "xhigh",
+                              "max",
+                              "default"
+                            ]
+                          },
+                          "lower": {
+                            "type": "string",
+                            "enum": [
+                              "quick",
+                              "capped"
+                            ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -76302,6 +79351,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -76359,6 +79412,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -76381,6 +79438,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -76460,6 +79521,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -76517,6 +79582,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -76539,6 +79608,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -100010,6 +103083,10 @@
                   "quick",
                   "capped"
                 ]
+              },
+              "persistent": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [
@@ -137697,6 +140774,18 @@
               },
               "takesPassword": {
                 "type": "boolean"
+              },
+              "seal": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "device",
+                  "recover",
+                  "no-copy",
+                  "unavailable",
+                  "libraries",
+                  "access"
+                ]
               }
             },
             "required": [
@@ -138633,6 +141722,22 @@
           },
           "keyringPassword": {
             "type": "boolean"
+          },
+          "seal": {
+            "type": "string",
+            "enum": [
+              "user",
+              "device",
+              "recover",
+              "no-copy",
+              "unavailable",
+              "libraries",
+              "access"
+            ]
+          },
+          "copyLocked": {
+            "type": "boolean",
+            "const": true
           },
           "copied": {
             "type": "object",
@@ -139672,6 +142777,22 @@
           "keyringPassword": {
             "type": "boolean"
           },
+          "seal": {
+            "type": "string",
+            "enum": [
+              "user",
+              "device",
+              "recover",
+              "no-copy",
+              "unavailable",
+              "libraries",
+              "access"
+            ]
+          },
+          "copyLocked": {
+            "type": "boolean",
+            "const": true
+          },
           "copied": {
             "type": "object",
             "properties": {
@@ -139911,6 +143032,10 @@
                       },
                       "create": {
                         "type": "boolean"
+                      },
+                      "recover": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -141224,6 +144349,22 @@
           },
           "keyringPassword": {
             "type": "boolean"
+          },
+          "seal": {
+            "type": "string",
+            "enum": [
+              "user",
+              "device",
+              "recover",
+              "no-copy",
+              "unavailable",
+              "libraries",
+              "access"
+            ]
+          },
+          "copyLocked": {
+            "type": "boolean",
+            "const": true
           },
           "copied": {
             "type": "object",
@@ -143307,6 +146448,86 @@
                       },
                       "text": {
                         "type": "string"
+                      },
+                      "said": {
+                        "type": "object",
+                        "properties": {
+                          "m": {
+                            "type": "string"
+                          },
+                          "a": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {
+                              "anyOf": [
+                                {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "time": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "time"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "m": {
+                                      "type": "string"
+                                    },
+                                    "a": {
+                                      "type": "object",
+                                      "propertyNames": {
+                                        "type": "string"
+                                      },
+                                      "additionalProperties": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "number"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "time": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "time"
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "m"
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "m"
+                        ]
                       },
                       "at": {
                         "type": "number"
@@ -159751,6 +162972,91 @@
               "settles": {
                 "type": "string"
               },
+              "putsOff": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "close"
+                      },
+                      "task": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "task"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "date"
+                      },
+                      "at": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "at"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "event"
+                      },
+                      "integration": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 48
+                      },
+                      "event": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 48
+                      },
+                      "filter": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "integration",
+                      "event"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "word"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  }
+                ]
+              },
               "operationId": {
                 "type": "string"
               },
@@ -160249,6 +163555,132 @@
         "required": [
           "rounds",
           "more"
+        ]
+      }
+    },
+    "inf:work:sql": {
+      "effect": "read",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "callId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "stay": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "input": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "param": {
+                    "maxItems": 32,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            },
+            "required": [
+              "task",
+              "callId",
+              "input"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "refused": {
+                "type": "string",
+                "enum": [
+                  "sql_view_not_declared",
+                  "sql_not_readonly",
+                  "sql_invalid",
+                  "sql_timeout",
+                  "sql_too_large"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "refused",
+              "message"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "elapsedMs": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "columns",
+              "rows",
+              "truncated",
+              "elapsedMs"
+            ]
+          }
         ]
       }
     },
@@ -164521,6 +167953,169 @@
           "standard",
           "fast",
           "ultrafast"
+        ]
+      }
+    },
+    "inf:work:persistent-note": {
+      "effect": "change",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "callId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "stay": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "model": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id"
+                ]
+              },
+              "selection": {
+                "type": "object",
+                "properties": {
+                  "sent": {
+                    "type": "string",
+                    "enum": [
+                      "persistent",
+                      "max"
+                    ]
+                  },
+                  "until": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "sent"
+                ]
+              }
+            },
+            "required": [
+              "task",
+              "callId",
+              "model",
+              "selection"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "inf:work:persistent": {
+      "effect": "read",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "callId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "stay": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "model": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id"
+                ]
+              }
+            },
+            "required": [
+              "task",
+              "callId",
+              "model"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "until": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "until"
+            ]
+          },
+          {
+            "type": "null"
+          }
         ]
       }
     },
@@ -170355,6 +173950,46 @@
                                 "panel": {
                                   "type": "string"
                                 },
+                                "panelSaid": {
+                                  "type": "object",
+                                  "properties": {
+                                    "m": {
+                                      "type": "string"
+                                    },
+                                    "a": {
+                                      "type": "object",
+                                      "propertyNames": {
+                                        "type": "string"
+                                      },
+                                      "additionalProperties": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "number"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "time": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "time"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "m"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "repoId": {
                                   "type": "string"
                                 },
@@ -170484,6 +174119,46 @@
                                 },
                                 "panel": {
                                   "type": "string"
+                                },
+                                "panelSaid": {
+                                  "type": "object",
+                                  "properties": {
+                                    "m": {
+                                      "type": "string"
+                                    },
+                                    "a": {
+                                      "type": "object",
+                                      "propertyNames": {
+                                        "type": "string"
+                                      },
+                                      "additionalProperties": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "number"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "time": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "time"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "m"
+                                  ],
+                                  "additionalProperties": false
                                 },
                                 "repoId": {
                                   "type": "string"
@@ -171350,6 +175025,46 @@
                                 "panel": {
                                   "type": "string"
                                 },
+                                "panelSaid": {
+                                  "type": "object",
+                                  "properties": {
+                                    "m": {
+                                      "type": "string"
+                                    },
+                                    "a": {
+                                      "type": "object",
+                                      "propertyNames": {
+                                        "type": "string"
+                                      },
+                                      "additionalProperties": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "number"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "time": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "time"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "m"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "said": {
                                   "type": "object",
                                   "properties": {
@@ -171566,6 +175281,9 @@
                                 "spoken": {
                                   "type": "boolean",
                                   "const": true
+                                },
+                                "callTurn": {
+                                  "type": "string"
                                 },
                                 "askId": {
                                   "type": "string"
@@ -172584,6 +176302,10 @@
                                             "quick",
                                             "capped"
                                           ]
+                                        },
+                                        "persistent": {
+                                          "type": "boolean",
+                                          "const": true
                                         }
                                       },
                                       "required": [
@@ -175929,6 +179651,11 @@
                             "minimum": 0,
                             "maximum": 9007199254740991
                           },
+                          "persistentUntil": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
                           "reasoningCapabilities": {
                             "type": "object",
                             "properties": {
@@ -175951,6 +179678,10 @@
                                   "off",
                                   "default"
                                 ]
+                              },
+                              "persistent": {
+                                "type": "boolean",
+                                "const": true
                               }
                             },
                             "required": [
@@ -177610,6 +181341,44 @@
               "panel": {
                 "type": "string"
               },
+              "panelSaid": {
+                "type": "object",
+                "properties": {
+                  "m": {
+                    "type": "string"
+                  },
+                  "a": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "time": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "time"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "m"
+                ]
+              },
               "repoId": {
                 "type": "string"
               },
@@ -177739,6 +181508,44 @@
               },
               "panel": {
                 "type": "string"
+              },
+              "panelSaid": {
+                "type": "object",
+                "properties": {
+                  "m": {
+                    "type": "string"
+                  },
+                  "a": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "time": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "time"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "m"
+                ]
               },
               "repoId": {
                 "type": "string"
@@ -178592,6 +182399,44 @@
               "panel": {
                 "type": "string"
               },
+              "panelSaid": {
+                "type": "object",
+                "properties": {
+                  "m": {
+                    "type": "string"
+                  },
+                  "a": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "time": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "time"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "m"
+                ]
+              },
               "said": {
                 "type": "object",
                 "properties": {
@@ -178804,6 +182649,9 @@
               "spoken": {
                 "type": "boolean",
                 "const": true
+              },
+              "callTurn": {
+                "type": "string"
               },
               "askId": {
                 "type": "string"
@@ -181615,6 +185463,86 @@
                 },
                 "text": {
                   "type": "string"
+                },
+                "said": {
+                  "type": "object",
+                  "properties": {
+                    "m": {
+                      "type": "string"
+                    },
+                    "a": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "time": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "time"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "m": {
+                                "type": "string"
+                              },
+                              "a": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "time": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "time"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "m"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "m"
+                  ]
                 },
                 "at": {
                   "type": "number"
@@ -192646,6 +196574,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -193051,6 +196980,77 @@
                   "type": "boolean",
                   "const": true
                 },
+                "discord": {
+                  "type": "object",
+                  "properties": {
+                    "application": {
+                      "type": "string",
+                      "pattern": "^\\d{1,20}$"
+                    },
+                    "messageContent": {
+                      "type": "boolean"
+                    },
+                    "servers": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^\\d{1,20}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 100
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    },
+                    "team": {
+                      "type": "object",
+                      "properties": {
+                        "members": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^\\d{1,20}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "you": {
+                          "type": "string",
+                          "pattern": "^\\d{1,20}$"
+                        }
+                      },
+                      "required": [
+                        "members"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "application",
+                    "messageContent",
+                    "servers"
+                  ]
+                },
                 "groupRules": {
                   "type": "array",
                   "items": {
@@ -193133,6 +197133,7 @@
                     "github-enterprise",
                     "bitbucket",
                     "google",
+                    "discord",
                     "mcp",
                     "inbox",
                     "stand-in"
@@ -193340,6 +197341,7 @@
                   "github-enterprise",
                   "bitbucket",
                   "google",
+                  "discord",
                   "mcp",
                   "inbox",
                   "stand-in"
@@ -198095,6 +202097,11 @@
                                   "minimum": 0,
                                   "maximum": 9007199254740991
                                 },
+                                "persistentUntil": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
                                 "reasoningCapabilities": {
                                   "type": "object",
                                   "properties": {
@@ -198117,6 +202124,10 @@
                                         "off",
                                         "default"
                                       ]
+                                    },
+                                    "persistent": {
+                                      "type": "boolean",
+                                      "const": true
                                     }
                                   },
                                   "required": [
@@ -198884,6 +202895,10 @@
               },
               "pcm": {
                 "type": "string"
+              },
+              "reply": {
+                "type": "string",
+                "maxLength": 200
               }
             },
             "required": [
@@ -199097,6 +203112,162 @@
               "kind",
               "callId",
               "browser"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "turn"
+              },
+              "callId": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "words": {
+                    "maxItems": 1000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 20000
+                        },
+                        "settled": {
+                          "type": "boolean"
+                        },
+                        "sent": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "text",
+                        "settled",
+                        "sent"
+                      ]
+                    }
+                  },
+                  "requests": {
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "ask": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 20000
+                        },
+                        "open": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "text",
+                        "open"
+                      ]
+                    }
+                  },
+                  "presses": {
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "move": {
+                          "type": "string",
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "move"
+                      ]
+                    }
+                  },
+                  "hearing": {
+                    "type": "boolean"
+                  },
+                  "working": {
+                    "type": "boolean"
+                  },
+                  "voice": {
+                    "type": "object",
+                    "properties": {
+                      "reply": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "text": {
+                        "type": "string",
+                        "maxLength": 20000
+                      },
+                      "ended": {
+                        "type": "string",
+                        "enum": [
+                          "done",
+                          "cut"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "reply",
+                      "text"
+                    ]
+                  },
+                  "answer": {
+                    "type": "string",
+                    "maxLength": 20000
+                  },
+                  "closed": {
+                    "type": "string",
+                    "enum": [
+                      "answered",
+                      "quiet",
+                      "typed",
+                      "ended"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "words",
+                  "requests",
+                  "presses",
+                  "hearing",
+                  "working"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "callId",
+              "turn"
             ]
           }
         ]
@@ -200915,6 +205086,11 @@
                                   "minimum": 0,
                                   "maximum": 9007199254740991
                                 },
+                                "persistentUntil": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
                                 "reasoningCapabilities": {
                                   "type": "object",
                                   "properties": {
@@ -200937,6 +205113,10 @@
                                         "off",
                                         "default"
                                       ]
+                                    },
+                                    "persistent": {
+                                      "type": "boolean",
+                                      "const": true
                                     }
                                   },
                                   "required": [
@@ -201450,6 +205630,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -201785,6 +205969,9 @@
                       ]
                     },
                     "speed": {
+                      "type": "boolean"
+                    },
+                    "persistent": {
                       "type": "boolean"
                     },
                     "binding": {
@@ -202320,6 +206507,10 @@
                         "quick",
                         "capped"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -203604,6 +207795,10 @@
                         "quick",
                         "capped"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -205710,6 +209905,46 @@
     "forgesSince": "1.63.0",
     "customSince": "2.6.0",
     "requests": {
+      "inf:sign-ins:missing-clients": {
+        "effect": "read",
+        "request": {
+          "type": "array",
+          "items": false,
+          "maxItems": 0
+        },
+        "response": {
+          "maxItems": 2,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "claude",
+              "codex"
+            ]
+          }
+        }
+      },
+      "inf:sign-ins:install-client": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string",
+              "enum": [
+                "claude",
+                "codex"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "boolean"
+        }
+      },
       "inf:sign-ins:list": {
         "effect": "read",
         "request": {
@@ -207092,6 +211327,11 @@
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
+                        "persistentUntil": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
                         "reasoningCapabilities": {
                           "type": "object",
                           "properties": {
@@ -207114,6 +211354,10 @@
                                 "off",
                                 "default"
                               ]
+                            },
+                            "persistent": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -214764,6 +219008,272 @@
           },
           "required": [
             "ok"
+          ]
+        }
+      },
+      "inf:files:folder": {
+        "effect": "read",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "path"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "folder": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "git": {
+              "type": "boolean"
+            },
+            "branch": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "remotes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "url": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "name",
+                  "url"
+                ]
+              }
+            }
+          },
+          "required": [
+            "folder",
+            "name",
+            "git",
+            "branch",
+            "remotes"
+          ]
+        }
+      },
+      "inf:files:bundle": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "path"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "copy": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "size": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "size",
+                "sha256"
+              ]
+            },
+            "facts": {
+              "type": "object",
+              "properties": {
+                "folder": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "git": {
+                  "type": "boolean"
+                },
+                "branch": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "remotes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "url": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "url"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "folder",
+                "name",
+                "git",
+                "branch",
+                "remotes"
+              ]
+            },
+            "branch": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "head": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "worktree": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "facts",
+            "branch",
+            "head",
+            "worktree"
+          ]
+        }
+      },
+      "inf:files:find": {
+        "effect": "read",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "folders": {
+              "maxItems": 16,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "folders"
           ]
         }
       }

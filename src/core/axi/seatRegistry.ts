@@ -198,6 +198,8 @@ export const SEAT_COMMANDS = [
       showsWhenNeeded: ["closing_sentence", ...SOURCE_FIELDS],
     },
     "open-work": { tool: "open_work", showsWhenNeeded: ["index"] },
+    // Only a first mate on commands holds it (`sqlTool.ts`).
+    sql: { tool: "sql", showsWhenNeeded: ["param"] },
   }),
   seatCommand(KNOWLEDGE_AXI_COMMAND, {
     search: "knowledge",

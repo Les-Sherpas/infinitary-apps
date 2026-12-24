@@ -861,7 +861,7 @@ function behindWords(based: "behind" | "unread", builtOn: string): string {
     : LEFT_OUT_WORDS.behindBase(builtOn);
 }
 
-async function contains(
+export async function contains(
   repoDir: string,
   head: string,
   ancestor: string,

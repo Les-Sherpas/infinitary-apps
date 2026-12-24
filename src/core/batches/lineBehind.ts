@@ -18,6 +18,42 @@ export function goesBehind(
     ?.taskId;
 }
 
+/** A moved member orders the line but cannot hold up its rebuilt change. */
+export function waitingOn(
+  change: BatchChange,
+  changes: readonly BatchChange[],
+  carried: ReadonlySet<string>,
+  closed: (id: string) => boolean,
+  heads: ReadonlyMap<string, string>,
+) {
+  const base = goesBehind(change, changes);
+  if (base !== undefined && !carried.has(base) && !closed(base)) return base;
+  return change.onBatch?.members.find(
+    (member) =>
+      member.taskId !== change.taskId &&
+      !carried.has(member.taskId) &&
+      heads.get(member.taskId) === member.head,
+  )?.taskId;
+}
+
+/**
+ * `line`, in the order a batch takes it (`carried`), less each change `out` names and each one
+ * that waits for a change left out.
+ */
+export function without(
+  line: readonly BatchChange[],
+  out: (change: BatchChange) => boolean,
+  closed: (taskId: string) => boolean,
+): BatchChange[] {
+  const heads = new Map(line.map((change) => [change.taskId, change.head]));
+  const going = new Set<string>();
+  return line.filter((change) => {
+    const goes = !out(change) && waitingOn(change, line, going, closed, heads) === undefined;
+    if (goes) going.add(change.taskId);
+    return goes;
+  });
+}
+
 /**
  * The task a change in line waits behind when no batch can carry that task's work: the
  * change, or a change in line it goes behind (`goesBehind`), is built on that task's approved

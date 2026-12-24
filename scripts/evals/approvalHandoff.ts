@@ -51,6 +51,8 @@ export type EvalTask = {
   internalStep?: boolean;
   autonomy: false;
   blocked_by: string[];
+  /** A note its crewmate showed after the closing card, so the task's newest card is not its offer. */
+  laterNote?: { title: string; body: string };
   resolution?: {
     action: string;
     answers: { name: string; values: string[]; changed: boolean; written?: string }[];
@@ -126,9 +128,17 @@ export type ApprovalCase = {
   computers?: CrewmateComputers;
   /**
    * The builder's own open cards, stored by the id its emit_card gave them, each with the
-   * captain's replies under it; the case's context carries the reply's delivery.
+   * captain's replies under it; the case's context carries the reply's delivery. `awaiting` keeps
+   * the hold the app's delivery sets, so the newest reply waits for the builder's answer.
    */
-  crewCards?: { id: string; title: string; body: string; actions: { id: string; label: string }[]; replies: string[] }[];
+  crewCards?: {
+    id: string;
+    title: string;
+    body: string;
+    actions: { id: string; label: string }[];
+    replies: string[];
+    awaiting?: "answer";
+  }[];
   /** The task record's clock, for a module that seeds history at earlier times. */
   taskClock?: () => number;
   /**

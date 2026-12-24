@@ -13,6 +13,7 @@ import { wireRepairImpact } from "@shared/checkRepair";
 import { changesStoryAround, keepsCardTypefaces } from "@shared/contractFeatures";
 import { HOME } from "@shared/deviceNames";
 import type { WorkInvokeChannel } from "@shared/ipc";
+import { sqlRefusal } from "@shared/sql";
 import { PLACED_COPY_CHUNK_BYTES, placedCardAnswerSchema, placedSecretsSchema } from "@shared/work";
 import { toolTextSchema, WORK_TOOL_REQUESTS, type WorkToolChannel } from "@shared/workTools";
 import { appTool } from "../axi/appToolWords";
@@ -26,7 +27,7 @@ import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
 import { verifyKeptValidationEvidenceSync } from "../pi/validationEvidence";
 import type { SecretsCatalog } from "../secrets/requests";
 import { answersInWords, fieldsOf, forwardedCallbacks } from "../session/toolCrossing";
-import { CardRefusedError, type CrewmateToolDelegate } from "../session/tools";
+import { CardRefusedError, type CrewmateToolDelegate, callWithSignal } from "../session/tools";
 import { HANDOVER_OUT_DIR_NAME } from "../tasks/handoverFiles";
 import { integrationsAskedOfHome } from "./integrationsThere";
 import {
@@ -89,6 +90,9 @@ const GITHUB_WRITE_REPLACES = contractChange("github-write-replaces");
 const PLACED_REPLACES_REFUSAL =
   // i18n-exempt: served to the crewmate as a tool answer
   "Refused: the home app is too old to reword a waiting write, so nothing was kept or sent. Update Infinitary on the home computer, or leave the write as it is.";
+
+/** A crewmate's query over the record's views, asked of the home (`agent-sql.md`). */
+const AGENT_SQL = contractChange("agent-sql");
 
 /** A read that keeps only some fields of its answer (`github-read-fields.md`). */
 const GITHUB_READ_FIELDS = contractChange("github-read-fields");
@@ -202,6 +206,7 @@ export function toolCallbacks(
   return {
     taskId: asks.task,
     cwd: folders.work,
+    tempDir: folders.temp,
     picturesDir: folders.cards,
     ...(options.protectedPlaces ? { protectedPlaces: options.protectedPlaces } : {}),
     cardBodiesDir: folders.cardBodies,
@@ -464,6 +469,25 @@ export function toolCallbacks(
               },
               toolSignal,
             ),
+    ...(forwarded.onSql
+      ? {
+          onSql: (
+            input: Parameters<NonNullable<typeof forwarded.onSql>>[0],
+            signal?: AbortSignal,
+          ) =>
+            listsChange(options.homeChanges?.() ?? null, AGENT_SQL)
+              ? callWithSignal(
+                  forwarded.onSql as NonNullable<typeof forwarded.onSql>,
+                  [input],
+                  signal,
+                )
+              : sqlRefusal(
+                  "sql_invalid",
+                  // i18n-exempt: served to the crewmate as a tool answer
+                  `Refused: ${HOME.the} runs an older Infinitary that cannot run queries yet. Nothing was read.`,
+                ),
+        }
+      : {}),
     onGithubRead: (input, signal) => {
       // An older home drops fields it does not know and would answer whole.
       if (

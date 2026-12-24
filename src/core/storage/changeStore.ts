@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type {
   ChangeChecks,
   ChangeConsent,
+  ChangeHandle,
   ChangeReceipt,
   ChangeRecord,
   ChangeStory,
@@ -163,21 +164,24 @@ function version(row: VersionRow): ChangeVersion {
   };
 }
 
+function handleOf(row: ChangeRow): ChangeHandle | null {
+  return row.handle_kind && row.handle_number !== null
+    ? {
+        kind: row.handle_kind,
+        number: row.handle_number,
+        ...(row.handle_url ? { url: row.handle_url } : {}),
+        ...(row.handle_label ? { label: row.handle_label } : {}),
+      }
+    : null;
+}
+
 function record(row: ChangeRow, versions: VersionRow[]): ChangeRecord {
   return {
     id: row.id,
     repoId: row.repo_id,
     base: row.base,
     head: { branch: row.head_branch },
-    handle:
-      row.handle_kind && row.handle_number !== null
-        ? {
-            kind: row.handle_kind,
-            number: row.handle_number,
-            ...(row.handle_url ? { url: row.handle_url } : {}),
-            ...(row.handle_label ? { label: row.handle_label } : {}),
-          }
-        : null,
+    handle: handleOf(row),
     raisedBy: JSON.parse(row.raised_by_json),
     taskId: row.task_id,
     override: parsed(row.override_json),
@@ -241,6 +245,17 @@ export class ChangeStore {
   forTask(taskId: string): ChangeRecord | undefined {
     const row = this.rowForTask(taskId);
     return row ? record(row, this.versionsOf(row.id)) : undefined;
+  }
+
+  /**
+   * `forTask`'s handle alone, read without the change's versions: every
+   * version keeps its checks reading, so the whole change of a task that
+   * pushed often runs to many rows, and the check watch asks for the handle
+   * of each change it reads every minute.
+   */
+  handleForTask(taskId: string): ChangeHandle | null | undefined {
+    const row = this.rowForTask(taskId);
+    return row ? handleOf(row) : undefined;
   }
 
   /**

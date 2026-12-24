@@ -42,7 +42,9 @@ class PhoneCallTest {
             startCards += card; started += "call-${started.size + 1}"
             return CompletableDeferred<PhoneCallStarted>().also(starts::add).await()
         }
-        override suspend fun sendSpeech(callId: String, pcm: ByteArray) { spoke += pcm }
+        /** While set, the network takes nothing: each piece sent waits on it to be written out. */
+        var stalled: CompletableDeferred<Unit>? = null
+        override suspend fun sendSpeech(callId: String, pcm: ByteArray) { spoke += pcm; stalled?.await() }
         override suspend fun showOnCall(callId: String, card: String?) { cards += card }
         val moved = mutableMapOf<String, PhoneVoiceMoved>()
         override suspend fun answerMove(callId: String, moveId: String, moved: PhoneVoiceMoved) { this.moved[moveId] = moved }
@@ -148,6 +150,53 @@ class PhoneCallTest {
             computer.inbox.close(); runCurrent()
             session.stop(); runCurrent()
         }
+    }
+
+    // Two traced calls lost up to three seconds of speech right after the 20th piece: the home heard each piece at once,
+    // but its answers came late, behind a long board.
+    @Test fun everyPieceOfSpeechLeavesWhileTheHomesAnswersAreLate() = runTest {
+        val computer = StandInComputer(mapOf(
+            PhoneRequest.`callShown`.raw to StandInComputer.json(mapOf("shown" to true)),
+            PhoneRequest.`liveVoice`.raw to StandInComputer.json(mapOf("state" to "ready")),
+            PhoneRequest.`callStart`.raw to StandInComputer.json(mapOf("started" to true, "callId" to "call-1")),
+        ))
+        val session = PhoneSession(
+            mac = JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio"),
+            dialer = { computer },
+            scope = backgroundScope, appVersion = "1.0.0",
+            now = { testScheduler.currentTime }, wall = { testScheduler.currentTime }, random = { 1.0 },
+            decoding = StandardTestDispatcher(testScheduler),
+        )
+        val sound = Sound()
+        session.call.audio = sound
+        session.start(); runCurrent()
+        while (computer.sent.isEmpty()) { advanceTimeBy(1_000); runCurrent() }
+        computer.welcome(seq = 0, catchUp = "reload", changes = listOf(PhoneContract.callsOffered)); runCurrent()
+        repeat(3) { computer.answer(); runCurrent() }
+        session.call.start(null); runCurrent()
+        computer.answer(only = PhoneRequest.`liveVoice`.raw); runCurrent()
+        sound.asked.removeFirst().complete(true); runCurrent()
+        computer.answer(only = PhoneRequest.`callStart`.raw); runCurrent()
+        sound.opening.removeFirst().complete(Unit); runCurrent()
+        repeat(60) { sound.hear?.invoke(FloatArray(1600) { 0.5f }); runCurrent() }
+        assertEquals(60, computer.invokes.count { it["channel"].text == PhoneRequest.`callAudio`.raw })
+        computer.inbox.close(); runCurrent()
+        session.stop(); runCurrent()
+    }
+
+    // The other half of the same rule: speech the network does not take is still dropped past two seconds of it.
+    @Test fun speechTheNetworkDoesNotTakeIsDroppedPastTwoSecondsUntilItDoes() {
+        val bench = Bench()
+        bench.connect()
+        val stalled = CompletableDeferred<Unit>()
+        bench.home.stalled = stalled
+        repeat(30) { bench.speak() }
+        assertEquals(20, bench.home.spoke.size)
+        bench.home.stalled = null
+        stalled.complete(Unit); bench.settle()
+        bench.speak()
+        assertEquals(21, bench.home.spoke.size)
+        bench.close()
     }
 
     private enum class Event { Press, Yes, No, Named, HangUp, Left, Drop, Mute, Speak }

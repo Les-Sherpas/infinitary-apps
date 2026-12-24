@@ -16,9 +16,12 @@
   "settleApprovalWaitsOnSomeOwners": "aguarda {who} (donos do código: {owners})",
   "settleBranchOpenElsewhere": "o branch em que ele é mesclado está aberto em outra pasta - mude essa pasta para outro branch primeiro",
   "settleCannotMerge": "Não é possível mesclar: {problem}",
+  "settleCare": "Cuidado {care}",
   "settleChangeDraft": "rascunho · seu clique o marca como pronto",
   "settleChangeDraftAgain": "a solicitação de pull dela voltou a ser um rascunho",
   "settleChangeDraftUnanswered": "o pedido para marcá-lo como pronto ficou sem resposta, e ele ainda aparece como rascunho",
+  "settleChecksLabel": "Verificações",
+  "settleChecksNotRead": "ainda não lidas",
   "settleCouldNotDiscard": "Não foi possível descartar: {problem}",
   "settleDiscardedPullOpen": "Descartada. A solicitação de pull dela continua aberta onde o projeto fica: {problem}",
   "settleDiscardedPullOpenThen": "Descartada. A solicitação de pull dela continua aberta onde o projeto fica: {problem}. {followup}",
@@ -34,5 +37,11 @@
   "settleMergingAfterTurn": "Mesclando assim que o tripulante terminar o que está fazendo",
   "settleMergingChange": "Mesclando {change}",
   "settleMergingChangeAfterTurn": "Mesclando {change} assim que o tripulante terminar o que está fazendo",
-  "settleProjectAddressChanged": "O endereço do projeto mudou. Mostre um novo cartão de mesclagem."
+  "settleProjectAddressChanged": "O endereço do projeto mudou. Mostre um novo cartão de mesclagem.",
+  "settleVerdictBaselineBlocked": "Quebrado também no branch principal",
+  "settleVerdictFailsOnMain": "Falha também no branch principal",
+  "settleVerdictMissing": "Ainda sem diagnóstico",
+  "settleVerdictOwnRegression": "Causado por esta alteração",
+  "settleVerdictSuspectedFlake": "Suspeita de falha intermitente",
+  "settleVerdictUnknown": "Causa não determinada"
 }

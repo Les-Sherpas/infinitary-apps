@@ -100,23 +100,22 @@ describe("the branch check's Windows-only tests", () => {
   });
 
   const tests = windows.tests?.steps ?? [];
-  const fixed = tests.filter((step) => /vitest run \S+\.test\.tsx?$/.test(step.run ?? ""));
+  const listedRun = tests.find((step) => step.name === "Run each Windows-only test");
   const named = tests.find((step) => step.env?.TESTS !== undefined);
 
   it("runs only the named files and builds nothing when a call names them", () => {
     const call = { inputs: { tests: registry } };
     expect(workflowValue(windows.build?.if ?? "", call)).toBe(false);
-    expect(fixed.length).toBeGreaterThan(0);
-    for (const step of fixed) expect(workflowValue(step.if ?? "true", call), step.name).toBe(false);
+    expect(workflowValue(listedRun?.if ?? "true", call)).toBe(false);
     expect(workflowValue(named?.if ?? "", call)).toBe(true);
   });
 
   it.each([
     ["a batch's call", { inputs: { tests: "" } }],
     ["a request by hand", { inputs: {} }],
-  ])("runs every fixed test and the build for %s", (_kind, call) => {
+  ])("runs every listed test and the build for %s", (_kind, call) => {
     expect(workflowValue(windows.build?.if ?? "", call)).toBe(true);
-    for (const step of fixed) expect(workflowValue(step.if ?? "true", call), step.name).toBe(true);
+    expect(workflowValue(listedRun?.if ?? "true", call)).toBe(true);
     expect(workflowValue(named?.if ?? "", call)).toBe(false);
   });
 

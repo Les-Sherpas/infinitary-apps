@@ -18,7 +18,8 @@
       "!src/core/runbooks/parts/map.js",
       "!src/core/runbooks/parts/map.*.js",
       "!tests/share-page/cards",
-      "!tests/helpers/readLedger.json"
+      "!tests/helpers/readLedger.json",
+      "!src/core/storage/migrationOrder.generated.ts"
     ]
   },
   "formatter": {
@@ -409,6 +410,9 @@
         "!src/core/batches/combine.outside.test.ts",
         "!src/core/batches/combine.credit.test.ts",
         "!src/core/batches/practice.test.ts",
+        "!src/core/batches/practice.waits.test.ts",
+        "!src/core/batches/practice.moves.bounded.test.ts",
+        "!src/core/batches/ownEdits.bounded.test.ts",
         "!src/core/batches/rebuild.excluded.test.ts",
         "!src/core/orchestrator/baseFollow.test.ts",
         "!src/core/orchestrator/repairLineage.bounded.test.ts",
@@ -776,6 +780,9 @@
         "!src/core/orchestrator/reviewCopy.bounded.test.ts",
         "!src/core/orchestrator/reviewCopy.close.git.test.ts",
         "!src/core/computers/computerPort.contract.test.ts",
+        "!src/core/files/folderBundle.test.ts",
+        "!src/core/files/folderBundle.bounded.test.ts",
+        "!src/core/workspace/repoRegistry.folderElsewhere.test.ts",
         "!src/core/workspace/naming.test.ts",
         "!tests/naming-replacement.test.ts",
         "!tests/wording-change-command.test.ts",
@@ -860,6 +867,8 @@
         "!tests/check-changed-base.test.ts",
         "!tests/push-proof.test.ts",
         "!tests/main-thread-waits-base.test.ts",
+        "!tests/migration-order.test.ts",
+        "!tests/page-notes.test.ts",
         "!tests/ensure-electron-installed.test.ts",
         "!tests/electron-builder-tools.test.ts",
         "!tests/pnpm-action.test.ts",
@@ -880,6 +889,7 @@
         "!tests/mac-check-lock.test.ts",
         "!tests/journey-checkouts.test.ts",
         "!tests/journey-timing-workflow.test.ts",
+        "!tests/choosing-turn.test.ts",
         "!tests/heavy-run-place.test.ts",
         "!tests/heavy-run-place-phone.test.ts",
         "!tests/phone-activity.test.ts",
@@ -933,6 +943,7 @@
         "!tests/replay-synthetic-recordings.test.ts",
         "!tests/replay-claude-session.test.ts",
         "!tests/next-call-resume.integration.test.ts",
+        "!tests/intake-shadow-newest.integration.test.ts",
         "!tests/replay-gate-catches-lint.test.ts",
         "!tests/replay-gate-catches-lock-refusal.test.ts",
         "!tests/run-temp-root.test.ts",
@@ -965,6 +976,7 @@
         "!tests/app-store-checkout.test.ts",
         "!tests/phone-since-pass-git.test.ts",
         "!tests/intake-scripts.test.ts",
+        "!tests/intake-shadow-start.test.ts",
         "!tests/intake-replay-set.test.ts",
         "!tests/intake-owed-items.test.ts",
         "!tests/file-sizes-tree.test.ts"

@@ -10,6 +10,9 @@ import {
   appCommandsNote,
   appToolTextTokens,
   appToolWordsFor,
+  commandOnlyNote,
+  commandOnlyTools,
+  servedAsTools,
   splitAppCommands,
   unservedToolTokens,
 } from "../axi/appToolSwitch";
@@ -577,13 +580,15 @@ function servedCrewmateSpec(
       : held
         ? [held]
         : [];
-  const tools = split ? [...split.kept, ...carried] : answered;
+  const tools = split ? [...split.kept, ...carried] : servedAsTools(answered);
+  // An unsafe data reader has no shell, so it holds no command-only tool on tools.
+  const shellCommands = split || spec.fenced ? [] : commandOnlyTools(answered);
   const commandsNote = split
     ? appCommandsNote(
         split.commands,
         held ? { kind: "tool", name: toolName, files: !spec.fenced } : { kind: "shell" },
       )
-    : undefined;
+    : commandOnlyNote(shellCommands);
   const instructions =
     buildCrewmateSystemPrompt(
       binding.backend,
@@ -652,6 +657,14 @@ function servedCrewmateSpec(
           },
         }
       : {}),
+    ...(spec.persistent
+      ? {
+          persistent: {
+            ask: spec.persistent,
+            record: (model, selection) => spec.onPersistent?.(model, selection),
+          },
+        }
+      : {}),
     ...(spec.model ? { model: spec.model } : {}),
     thinking: {
       level: spec.thinkingLevel ?? CREWMATE_THINKING,
@@ -665,6 +678,7 @@ function servedCrewmateSpec(
     tools,
     ...(split ? { appCommands: split.commands } : {}),
     ...(held ? { appCommandTool: true as const } : {}),
+    ...(shellCommands.length > 0 ? { shellCommands } : {}),
     ...(spec.shell ? { shell: spec.shell } : {}),
     ...(spec.browserEligible ? { browserEligible: true as const } : {}),
     ...(spec.load ? { load: true } : {}),

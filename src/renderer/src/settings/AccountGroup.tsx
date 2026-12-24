@@ -156,7 +156,7 @@ export function AccountGroup({
   off?: AccountOff;
   extras?: (account: AccountView) => RowExtras;
   /** The Add account foot's chips; absent while the computer has said nothing yet. */
-  foot?: Pick<ProviderChipsProps, "providers" | "signInOff" | "place" | "custom">;
+  foot?: Pick<ProviderChipsProps, "providers" | "signInOff" | "place" | "custom" | "setup">;
   /** A new account to rename at once, unless its sign-in named it. */
   inviteRename?: string | null;
   /** False inside the computer tabs' box, which draws the list's edge for every computer. */

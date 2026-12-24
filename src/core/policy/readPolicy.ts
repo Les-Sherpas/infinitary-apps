@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { userInfo } from "node:os";
 import { join, posix, win32 } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import {
   POLICY_ADDRESS_KEY,
   POLICY_ADDRESS_LENGTH_MAX,
@@ -57,6 +58,12 @@ export const POLICY_DROP_IN = "managed-policy.d";
 /** A configuration profile's own keys start with this; they are the profile's, not the policy's. */
 // i18n-exempt: a key prefix macOS profiles use, never words shown to a person
 const PROFILE_OWN_KEYS = "Payload";
+/**
+ * The one key macOS itself writes into the managed preferences of a profile
+ * installed by hand. It is matched whole, never by its underscore, so a key
+ * an administrator wrote with one is still listed.
+ */
+const MANUAL_PROFILE_MARK = "_manualProfile";
 /** The Windows policy key, read under both HKLM and HKCU. */
 export const POLICY_REGISTRY_KEY = "SOFTWARE\\Policies\\Infinitary";
 
@@ -357,11 +364,11 @@ export function addressNamedBy(source: object): PolicyAddressConfig | undefined 
  * rather than guessed at. A list or map item the key does not know is
  * listed and allows, blocks or locks nothing; a choice the key does not know
  * is listed and counts as its strictest; an unknown key is listed and does
- * nothing. A Mac profile's own `Payload…` keys are the profile's, not the
- * policy's. On a source on the computer (`local`), the policy address keys
- * name an address (`addressNamedBy`); in a policy address's own answer they
- * are unknown keys, so an answer can never name another address or its own
- * keys.
+ * nothing. A Mac profile's own `Payload…` keys are the profile's, and the
+ * mark on one installed by hand is macOS's; neither is listed. On a source
+ * on the computer (`local`), the policy address keys name an address
+ * (`addressNamedBy`); in a policy address's own answer they are unknown
+ * keys, so an answer can never name another address or its own keys.
  */
 export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
   kind: PolicySourceKind,
@@ -380,6 +387,7 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
   const unknownKeys: string[] = [];
   const unknownValues: PolicyUnknownValue[] = [];
   const localValues: Record<string, unknown> = {};
+  const macProfile = kind === "mac-profile" || kind === "mac-profile-user";
   /** Lists an item, list name or choice this version does not know; it allows and adds nothing. */
   const unknown = (key: string, value: string): false => {
     if (unknownValues.length < POLICY_UNKNOWN_VALUES_MAX)
@@ -396,7 +404,9 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
     }
     const rule = Object.hasOwn(rules, key) ? rules[key] : undefined;
     if (!rule) {
-      if (!key.startsWith(PROFILE_OWN_KEYS) && unknownKeys.length < POLICY_UNKNOWN_KEYS_MAX)
+      const notPolicy =
+        key.startsWith(PROFILE_OWN_KEYS) || (macProfile && key === MANUAL_PROFILE_MARK);
+      if (!notPolicy && unknownKeys.length < POLICY_UNKNOWN_KEYS_MAX)
         unknownKeys.push(key.slice(0, POLICY_KEY_LENGTH_MAX));
       continue;
     }
@@ -655,38 +665,78 @@ async function jsonSource<T extends PolicyRules>(
   }
 }
 
+/** A profile's file as `plutil` gives it: not there, there but unreadable and why, or what it holds. */
+type ProfileRead = null | { problem: PolicySourceProblem } | { held: unknown };
+
 /**
  * A configuration profile's preferences, read as a file with `plutil`, never
- * through the person's own defaults domain, which they may write. Null when
- * no profile put the file there.
+ * through the person's own defaults domain, which they may write.
  */
-async function profileSource<T extends PolicyRules>(
-  io: PolicyIo,
-  kind: PolicySourceKind,
-  path: string,
-  rules: T,
-): Promise<PolicySourceOf<T> | null> {
+async function readProfile(io: PolicyIo, path: string): Promise<ProfileRead> {
   try {
     // Present at all? Its bytes are binary or XML, so only plutil reads them.
     if ((await io.readText(path)) === null) return null;
   } catch {
-    return unreadableSource(kind, path, "refused");
+    return { problem: "refused" };
   }
   // A profile's array is a JSON array here, so a list reads as any JSON source's.
   const answer = await io.run(io.plutil, ["-convert", "json", "-o", "-", "--", path]);
   // The file opened above, so plutil exiting with its own code means it could
   // not convert what the file holds; a code below 0 is plutil not starting.
   if (answer.code !== 0)
-    return unreadableSource(
-      kind,
-      path,
-      answer.timedOut ? "no-answer" : answer.code > 0 ? "not-policy" : "refused",
-    );
+    return { problem: answer.timedOut ? "no-answer" : answer.code > 0 ? "not-policy" : "refused" };
   try {
-    return sourceOf(kind, path, JSON.parse(answer.stdout), rules);
+    return { held: JSON.parse(answer.stdout) as unknown };
+  } catch {
+    return { problem: "not-policy" };
+  }
+}
+
+function profileSource<T extends PolicyRules>(
+  kind: PolicySourceKind,
+  path: string,
+  read: ProfileRead,
+  rules: T,
+): PolicySourceOf<T> | null {
+  if (read === null) return null;
+  if ("problem" in read) return unreadableSource(kind, path, read.problem);
+  try {
+    return sourceOf(kind, path, read.held, rules);
   } catch {
     return unreadableSource(kind, path, "not-policy");
   }
+}
+
+/**
+ * The computer's profile, then this account's. macOS copies a profile
+ * installed for the whole computer into each account's own folder too, so a
+ * file there that holds exactly what the computer's holds, its `PayloadUUID`
+ * included, is that one profile and is not read as a second source; anything
+ * that differs is. Leaving the copy out cannot loosen the policy, since the
+ * strictest of a source and its exact copy is the source's own value.
+ */
+async function profileSources<T extends PolicyRules>(
+  io: PolicyIo,
+  profiles: NonNullable<PolicyPlaces["profiles"]>,
+  rules: T,
+): Promise<(PolicySourceOf<T> | null)[]> {
+  const file = `${POLICY_DOMAIN}.plist`;
+  const computerPath = join(profiles.folder, file);
+  const accountPath = profiles.user ? join(profiles.folder, profiles.user, file) : undefined;
+  const [computer, account] = await Promise.all([
+    readProfile(io, computerPath),
+    accountPath ? readProfile(io, accountPath) : null,
+  ]);
+  const copied =
+    computer !== null &&
+    "held" in computer &&
+    account !== null &&
+    "held" in account &&
+    isDeepStrictEqual(account.held, computer.held);
+  return [
+    profileSource("mac-profile", computerPath, computer, rules),
+    accountPath && !copied ? profileSource("mac-profile-user", accountPath, account, rules) : null,
+  ];
 }
 
 /** One registry value as either reader gives it. */
@@ -1144,19 +1194,7 @@ export async function readPolicySources<T extends PolicyRules = typeof POLICY_KE
   rules: T = POLICY_KEY_RULES as unknown as T,
 ): Promise<PolicySourceOf<T>[]> {
   const reads: Promise<PolicySourceOf<T> | null | (PolicySourceOf<T> | null)[]>[] = [];
-  if (places.profiles) {
-    const file = `${POLICY_DOMAIN}.plist`;
-    reads.push(profileSource(io, "mac-profile", join(places.profiles.folder, file), rules));
-    if (places.profiles.user)
-      reads.push(
-        profileSource(
-          io,
-          "mac-profile-user",
-          join(places.profiles.folder, places.profiles.user, file),
-          rules,
-        ),
-      );
-  }
+  if (places.profiles) reads.push(profileSources(io, places.profiles, rules));
   if (places.registry)
     reads.push(registrySources(io, places.registry.hives, places.registry.key, rules));
   for (const folder of places.folders ?? []) reads.push(folderSources(io, folder, rules));

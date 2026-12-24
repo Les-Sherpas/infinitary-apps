@@ -16,9 +16,12 @@
   "settleApprovalWaitsOnSomeOwners": "{who} 기다리는 중(코드 소유자: {owners})",
   "settleBranchOpenElsewhere": "병합할 분기가 다른 폴더에서 열려 있어요. 먼저 그 폴더를 다른 분기로 바꾸세요",
   "settleCannotMerge": "병합할 수 없어요: {problem}",
+  "settleCare": "주의 수준: {care}",
   "settleChangeDraft": "초안 · 클릭하면 준비 완료로 표시돼요",
   "settleChangeDraftAgain": "끌어오기 요청이 다시 초안이 되었어요",
   "settleChangeDraftUnanswered": "준비 완료 요청에 응답이 없었고, 아직 초안으로 보여요",
+  "settleChecksLabel": "검사",
+  "settleChecksNotRead": "아직 읽지 않음",
   "settleCouldNotDiscard": "폐기하지 못했어요: {problem}",
   "settleDiscardedPullOpen": "폐기했어요. 끌어오기 요청은 프로젝트가 있는 곳에 아직 열려 있어요: {problem}",
   "settleDiscardedPullOpenThen": "폐기했어요. 끌어오기 요청은 프로젝트가 있는 곳에 아직 열려 있어요: {problem}. {followup}",
@@ -34,5 +37,11 @@
   "settleMergingAfterTurn": "선원이 하던 일을 마치면 병합해요",
   "settleMergingChange": "{change} 병합 중",
   "settleMergingChangeAfterTurn": "선원이 하던 일을 마치면 {change}을(를) 병합해요",
-  "settleProjectAddressChanged": "프로젝트 주소가 변경되었습니다. 새 병합 카드를 표시하세요."
+  "settleProjectAddressChanged": "프로젝트 주소가 변경되었습니다. 새 병합 카드를 표시하세요.",
+  "settleVerdictBaselineBlocked": "기본 분기에서도 깨져 있음",
+  "settleVerdictFailsOnMain": "기본 분기에서도 실패",
+  "settleVerdictMissing": "아직 진단하지 않음",
+  "settleVerdictOwnRegression": "이 변경 때문",
+  "settleVerdictSuspectedFlake": "간헐적 실패로 의심됨",
+  "settleVerdictUnknown": "원인 미확인"
 }

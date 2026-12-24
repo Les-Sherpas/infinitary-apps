@@ -15,6 +15,7 @@ import type { BrowserViewer } from "../browser/browserViews";
 import type { CoreActor, CoreDispatch } from "../dispatcher";
 import type { LoopbackEnds } from "../placed/loopbackCaller";
 import { automationFor } from "./automationCompatibility";
+import { boardText } from "./boardText";
 import {
   carriesFileKinds,
   decisionsFor,
@@ -104,7 +105,12 @@ export async function answerRequest(
     let wholeBytes: number;
     try {
       // A view that names the answer it holds hears only that it stands (`held-answers`).
-      ({ text, wholeBytes } = resultText(frame.id, outcome, frame.held));
+      ({ text, wholeBytes } = resultText(
+        frame.id,
+        outcome,
+        frame.held,
+        frame.channel === "inf:tasks:board" ? boardText : undefined,
+      ));
     } catch {
       text = JSON.stringify({
         t: "result",

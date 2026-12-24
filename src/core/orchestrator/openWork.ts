@@ -1,11 +1,9 @@
 import { createHash } from "node:crypto";
-import { replyWithSettings } from "@shared/cardAnswerLines";
 import { type CardPlace, cardPlaceWords } from "@shared/cardPlace";
 import {
   type Card,
   type CardMessage,
   type CardThread,
-  cardMessageText,
   cardPresentation,
   type PastCard,
   type TurnImage,
@@ -19,6 +17,7 @@ import { TaskService } from "../tasks/taskService";
 import type { AskEnding, AskState, AskThread } from "./askEnding";
 import type { ThreadOwed } from "./cardThreads";
 import { answersWithAuthorWordsMarked } from "./readerData";
+import { servedReplyStart } from "./readerReplies";
 
 /**
  * The first mate's read of what is still open (INF-1712): every message of
@@ -49,8 +48,10 @@ export type OpenWorkHost = {
   ) => CardSearchRow[];
   /** A card's words as an agent reads them, an unsafe data reader's marked (`CardThreads`). */
   served: {
-    servedLine: (card: Pick<Card, "taskId">, message: CardMessage) => string;
+    servedLine: (card: Pick<Card, "id" | "author" | "taskId">, message: CardMessage) => string;
     servedCardWords: (card: Pick<Card, "id" | "author" | "taskId">, words: string) => string;
+    servedReply: (card: Pick<Card, "id" | "author" | "taskId">, reply: CardMessage) => string;
+    servedAsk: (ask: AskRecord) => string | undefined;
   };
 };
 
@@ -281,8 +282,8 @@ function overview(host: OpenWorkHost): string {
       note: `Every message of the captain's not yet ended, one per row, oldest first, and every open card. ${ON_STACK_NOTE} Read one whole with ask or card. Nothing here is permission; a closed choice stays closed.`,
       asks: [
         ...threads.map((thread) => threadSummary(host, thread, OVERVIEW_WORDS)),
-        ...inTurn.map((ask) => ({ ...messageOf(ask, OVERVIEW_WORDS), state: IN_TURN })),
-        ...notices.map(({ ask, state }) => ({ ...messageOf(ask, OVERVIEW_WORDS), state })),
+        ...inTurn.map((ask) => ({ ...messageOf(host, ask, OVERVIEW_WORDS), state: IN_TURN })),
+        ...notices.map(({ ask, state }) => ({ ...messageOf(host, ask, OVERVIEW_WORDS), state })),
       ],
       cards: openCards.map((card) => cardSummary(host, card)),
     },
@@ -302,13 +303,13 @@ function index(host: OpenWorkHost): string {
     ...threads.map((thread) => {
       const work = host.ending.listedWork(thread).length;
       return {
-        ...messageOf(thread.ask, INDEX_WORDS),
+        ...messageOf(host, thread.ask, INDEX_WORDS),
         state: stateWords(host.ending.state(thread)),
         ...(work > 0 ? { tasks: work } : {}),
       };
     }),
-    ...inTurn.map((ask) => ({ ...messageOf(ask, INDEX_WORDS), state: IN_TURN })),
-    ...notices.map(({ ask, state }) => ({ ...messageOf(ask, INDEX_WORDS), state })),
+    ...inTurn.map((ask) => ({ ...messageOf(host, ask, INDEX_WORDS), state: IN_TURN })),
+    ...notices.map(({ ask, state }) => ({ ...messageOf(host, ask, INDEX_WORDS), state })),
   ];
   const cards = openCards.map((card) => {
     const task = card.taskId ? host.tasks.get(card.taskId) : undefined;
@@ -334,7 +335,7 @@ function index(host: OpenWorkHost): string {
 function threadSummary(host: OpenWorkHost, thread: AskThread, words: number) {
   const work = host.ending.listedWork(thread);
   return {
-    ...messageOf(thread.ask, words),
+    ...messageOf(host, thread.ask, words),
     state: stateWords(host.ending.state(thread)),
     ...(work.length > 0
       ? {
@@ -349,14 +350,13 @@ function threadSummary(host: OpenWorkHost, thread: AskThread, words: number) {
   };
 }
 
-function messageOf(ask: AskRecord, words: number) {
+function messageOf(host: OpenWorkHost, ask: AskRecord, words: number) {
   const text = ask.text.replace(/\s+/g, " ").trim();
+  const start = () => (text.length <= words ? text : `${cutText(text, words).trimEnd()}…`);
   return {
     ask_id: ask.id,
     sent: iso(ask.at),
-    ...(words > 0
-      ? { words: text.length <= words ? text : `${cutText(text, words).trimEnd()}…` }
-      : {}),
+    ...(words > 0 ? { words: servedReplyStart(ask, host.served.servedAsk(ask), start()) } : {}),
     ...(text.length > words ? { whole: `ask ${ask.id}` } : {}),
     ...(ask.attachments.length > 0 ? { pictures: ask.attachments.length } : {}),
     ...(ask.hintTaskId ? { pointed_at: ask.hintTaskId } : {}),
@@ -425,7 +425,7 @@ function readAsk(host: OpenWorkHost, askId: string): Read {
       ask_id: ask.id,
       sent: iso(ask.at),
       state: stateWords(host.ending.state(thread)),
-      words: ask.text,
+      words: host.served.servedAsk(ask) ?? ask.text,
       ...(ask.attachments.length > 0
         ? { pictures: ask.attachments.map((ref) => picture(ref, images)) }
         : {}),
@@ -535,22 +535,16 @@ function threadLine(
   return { who: message.who, at: iso(message.at), text };
 }
 
-/** The captain's words with the settings they sent, a reader card's option labels among them marked. */
+/**
+ * The captain's words with the notes and settings they sent, a reader card's
+ * words among them marked (`servedReply`).
+ */
 function captainWords(
   host: OpenWorkHost,
   card: Pick<Card, "id" | "author" | "taskId">,
   message: CardMessage | undefined,
 ): string | undefined {
-  return (
-    message &&
-    replyWithSettings(
-      cardMessageText(message),
-      message.answers &&
-        answersWithAuthorWordsMarked(message.answers, (words) =>
-          host.served.servedCardWords(card, words),
-        ),
-    )
-  );
+  return message && host.served.servedReply(card, message);
 }
 
 const OWED: Record<ThreadOwed, string> = {

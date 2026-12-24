@@ -100,8 +100,9 @@ import SwiftUI
     }
 
     /// INF-5531 piece 2: the live reads and views the body's own script may subscribe to now, as the Mac grants them
-    /// (docs/ui-plugins.md, "A card's reads"): the ones the card's crewmate declared, only while the card is open, and none
-    /// to a past card, a fact strip or a cover, as on the Mac. An empty object grants nothing.
+    /// (docs/ui-plugins.md, "A card's reads"): the ones the card's author, the crewmate or the first mate, declared, only
+    /// while the card is open, and none to a past card, a fact strip or a cover, as on the Mac. An empty object grants
+    /// nothing.
     static func liveReads(_ card: PhoneCard, part: Part) -> PhoneJSON {
         guard part == .body, !card.isPast, card.value["ended"] == .null else { return .object([:]) }
         var fields: [String: PhoneJSON] = [:]

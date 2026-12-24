@@ -147,7 +147,7 @@ function refused(refusal: string): VoiceCardActResult {
 
 /**
  * The answer to a press or confirm that named no version of a card that has
- * one. A voice that sends no version, as Gemini 2.5 native audio does on
+ * one. A voice that sends no version, as Gemini 2.5 native audio did on
  * every press in the call replay, would otherwise hear that the card changed,
  * tell the captain so and have nothing to press again with; this names the
  * version and the button ids the card note gives.

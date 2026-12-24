@@ -426,21 +426,43 @@ function itemSaid(check: Parameters<typeof itemWords>[0]): StateSaid {
  * refusal's reason are the task card's (`checkSnapshotSummary`).
  */
 export function checkSnapshotState(reading: CheckSnapshot): string {
-  const { overall, words } = checkSnapshotSummary(reading);
-  if (overall === "red") return STATE_WORDS.failure;
-  if (reading.problem) return CHECKS_UNREADABLE_WORDS;
-  if (reading.items.length === 0) return words;
+  return stateOf(reading).words;
+}
+
+/**
+ * `checkSnapshotState` as a fact a person's window words in its own
+ * language, case for case, as a merge card's strip shows it.
+ */
+export function checkSnapshotStateSaid(reading: CheckSnapshot): SaidPart {
+  return stateOf(reading).said;
+}
+
+function stateOf(reading: CheckSnapshot): { words: string; said: SaidPart } {
+  const { overall } = checkSnapshotSummary(reading);
+  const of = (state: ForgeCheckState) => ({
+    words: STATE_WORDS[state],
+    said: STATE_SAID[state].one(),
+  });
+  if (overall === "red") return of("failure");
+  if (reading.problem)
+    return { words: CHECKS_UNREADABLE_WORDS, said: saidPart("taskChecksCannotReadAll") };
+  if (reading.items.length === 0) {
+    // A reading with no checks tallies one item, which says why.
+    const [why] = tallyOf(reading);
+    if (why) return why;
+  }
   // Only skipped checks never read passed, even once declared (INF-3915).
-  if (noCheckRan(reading.items) && reading.complete !== false) return STATE_WORDS.skipped;
-  if (overall === "green") return STATE_WORDS.success;
+  if (noCheckRan(reading.items) && reading.complete !== false) return of("skipped");
+  if (overall === "green") return of("success");
   if (reading.complete !== false && waitsOnlyForBatch(reading.items))
-    return checksWaitingForBatchWords();
-  if (runNotStarted(reading.items)) return checkQueuedWords();
-  if (reading.items.some((check) => check.state === "pending")) return STATE_WORDS.pending;
-  if (reading.complete === false) return CHECKS_INCOMPLETE_WORDS;
+    return { words: checksWaitingForBatchWords(), said: saidPart("taskChecksWaitingForBatch") };
+  if (runNotStarted(reading.items)) return { words: checkQueuedWords(), said: QUEUED_SAID.one() };
+  if (reading.items.some((check) => check.state === "pending")) return of("pending");
+  if (reading.complete === false)
+    return { words: CHECKS_INCOMPLETE_WORDS, said: saidPart("taskChecksIncomplete") };
   if (reading.items.every((check) => !waitsToStart(check) || check.expected === true))
-    return m.taskChecksRequiredNotReported();
-  return CHECK_WAITING_TO_START_WORDS;
+    return { words: m.taskChecksRequiredNotReported(), said: REQUIRED_SAID.one() };
+  return { words: CHECK_WAITING_TO_START_WORDS, said: WAITING_TO_START_SAID.one() };
 }
 
 /**

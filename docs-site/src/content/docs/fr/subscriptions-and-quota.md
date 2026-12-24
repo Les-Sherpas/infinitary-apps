@@ -3,7 +3,7 @@ source:
   start:
     "5ffdeffef38e862c"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "eb71dabc5f87aeaf"
   "#name-your-accounts":
     "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
@@ -22,6 +22,8 @@ source:
     "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#persistent-reasoning":
+    "8eced0440628bf26"
   "#decision-models":
     "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
@@ -65,6 +67,7 @@ Un point après le nom d’un ordinateur signifie qu’un compte y demande votre
 
 1. Ouvrez les Réglages et choisissez **Intelligence**.
 2. Au bas de **Abonnements d’IA**, sous **Ajouter un compte**, choisissez votre fournisseur : Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter ou Amazon Bedrock.
+   Si Claude Code ou Codex CLI manque, choisissez **Installer** à côté du fournisseur pour lancer une tâche qui exécute son programme d’installation sur l’ordinateur indiqué sans droits d’administration.
 3. Connectez-vous de la façon que demande le fournisseur.
    Certains ouvrent votre navigateur, d’autres affichent un code à saisir sur leur site, et d’autres demandent une clé que vous collez.
 4. Une fois la connexion terminée, le nouveau compte apparaît dans la liste.
@@ -254,6 +257,19 @@ Le travail de l’équipage et les résumés de ses conversations suivent ce cho
 
 Chaque réponse de Grok indique la vitesse à laquelle elle a été servie, et le panneau du modèle indique la vitesse que Grok a servie en dernier au cours de la dernière journée.
 Quand la vitesse choisie n’est pas disponible, la tâche utilise **Standard** sur le même modèle et le même compte, et en explique la raison dans son Activité.
+
+## Raisonnement Persistent {#persistent-reasoning}
+
+Certains modèles GPT proposent **Persistent** avec une connexion ChatGPT, le niveau de raisonnement d’OpenAI au-dessus de **Max.** pour un travail de longue durée, comme GPT-6.3 Astra.
+Dans **Modèles**, ouvrez le menu de raisonnement de ce modèle dans un niveau et choisissez **Persistent**, après **Max.**, ou demandez à votre second de donner le raisonnement Persistent à une tâche.
+Vous seul le choisissez : votre second ne choisit jamais Persistent de lui-même.
+
+Une tâche en Persistent travaille jusqu’à 24 heures à partir de son premier tour en Persistent, et chaque tour indique à son équipier l’échéance et l’heure actuelle.
+Après l’échéance, la tâche continue en **Max.**.
+Le soin Rapide exécute en **Max.** un choix Persistent fait dans **Modèles**, alors qu’une tâche pour laquelle vous avez nommé Persistent le garde.
+Les résumés de conversation, votre second et les Décisions restent au niveau qu’ils utilisent aujourd’hui.
+Quand OpenAI refuse Persistent, ou que la liste de votre compte cesse de le proposer, la tâche utilise **Max.** sur le même modèle et le même compte, et en explique la raison dans son Activité.
+Une version plus ancienne d’Infinitary, ou un autre ordinateur qui n’a pas encore été mis à jour, exécute ce choix en **Max.**.
 
 ## Modèles de décision {#decision-models}
 

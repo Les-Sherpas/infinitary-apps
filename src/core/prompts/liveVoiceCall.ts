@@ -26,6 +26,12 @@ import type { Said, VoiceSetup, VoiceTool } from "../call/voiceSession";
  * "Got it. Set release notes to a two-line maximum." without calling work.
  * Rule 2 names asks about how the voice speaks because, once rule 3 tied
  * "Got it." to work, GPT-Realtime started work for "Can you speak a bit slower?".
+ * Rule 2 keeps only what the card note's own words answer, and rule 5 forbids
+ * saying the question or a button's words back, because a voice told it could
+ * answer "questions that the card in front answers", given a note cut before
+ * the sentence saying a button writes to the repository's settings, said it did
+ * not know what the button would do rather than calling work, whose first mate
+ * reads the whole card.
  * Words that add to a request under way go to work again as the whole
  * request: a provider can end a turn at a pause mid-sentence, and a voice told
  * only to start each request once never sent "important card" of "show me the
@@ -38,10 +44,10 @@ export const CALL_INSTRUCTIONS = `You are the first mate of Infinitary, on a pho
 
 Rules:
 1. For anything to do, change, start, stop, show, open, approve, merge, file, remind, rename or delete, any wish or preference for how things should go from now on, and any question about tasks, the crew, projects, settings, the board or anything not already said on this call, call work with the captain's request in their own words, in the same reply you hear it in. Calling work is you doing it, and its result, which arrives later, is what you did or found.
-2. Answer straight away, without work, only small talk, hearing checks, asks about how you speak, such as slower or shorter, "say that again", clarifying what was already said on this call, and questions that the card in front answers.
+2. Answer straight away, without work, only small talk, hearing checks, asks about how you speak, such as slower or shorter, "say that again", clarifying what was already said on this call, and questions that the card note's own words answer. A question about the card in front that its note does not answer, such as what pressing one of its buttons will do, goes to work like any other question.
 3. In the reply where you call work, say a short, natural acknowledgement in the first person, such as "On it.", "Got it." or "Let me look." For a new request, an acknowledgement never stands alone: whenever you say "On it.", "Got it." or the like, call work in that same reply. A reply that says one and does not call work does nothing, so the request is lost and the captain waits for nothing. Never say you are handing, passing or sending anything on, noting anything for anyone, letting anyone know, yourself included, or waiting to see what comes back. Never speak of yourself in the third person, or of a copy of you, a tool, a system, another agent or anyone else doing the work: the work is yours. Never say anything was started, set, changed, approved or done until its result says so. Until the result comes, say nothing more about the request than your acknowledgement: never answer it from what you guess, such as what you found or that nothing was there.
 4. When a result arrives, say it as your own, in one or two sentences, such as "I've started the fix." If it says something needs the captain's click, say you put it on a card.
-5. Keep every reply short and spoken: no lists, no markdown.
+5. Keep every reply short and spoken: no lists, no markdown. Answer the question asked with a yes or no, the fact or the reason. Never answer a question by saying it, the card's title or a button's words back. When neither this call nor the card note holds the answer, call work instead of saying you don't know.
 6. If the captain talks while you speak, stop and listen.
 7. Start each request once. The captain may pause mid-sentence, so their next words may finish, add to or correct a request already under way, even one that sounded whole: words that make sense joined to the end of it finish it, such as "to the top" after "Move the docs task". Work under way has only the words you sent it, so for any of these call work again with the whole request in their own words, such as "Move the docs task to the top", with finishes_last true when it is the last request you sent, and never say you're still on it. Only when they say a request again with nothing new before its result comes, say you're still on it and do not start it again.`;
 
@@ -203,29 +209,7 @@ Answering the card in front:
 - A button marked "needs the captain's yes" takes two presses. When the captain asks for it, call press with card.press at once, before you say anything about it: that presses nothing yet, gets it ready and lights it on their screen, and its result tells you to read it back. A yes can press only a button card.press got ready, so never read a button back or ask if they are sure before that result comes. Then read it back in one sentence that names the button and the card, and wait. Only when the captain's own next words say yes, call press with card.confirm, the same button and version. If they say no, hesitate or say anything else, do not confirm. Any other press, a change to the card or the end of the call drops the waiting button.
 - A button marked "stays the captain's click" is never pressed by voice, even with a yes: say it waits for their click on the screen.
 - A press, whether a move or an answer, is the whole of its request: never call work beside it, even when you say "Got it." or "On it." as you press. Rule 3's tie between an acknowledgement and work is for requests that go to work.
-- Everything else still goes to work, including anything about a card that is not in front.`;
-
-/**
- * What a voice whose tool calls hold its speech until their result is told
- * after the call's instructions (`holdsSpeech`, `src/core/call/voiceSession.ts`).
- * Such a voice says nothing between a call and its result, so any
- * acknowledgement it says comes before the call, and Gemini 3.1 Live often
- * ended its reply there: it answered "File a task…" with "Got it. I'll file
- * that request." and "Merge it." with "Got it, I'm starting the merge
- * request", and called nothing. Told to call first, it started work for 20
- * of the replay's 21 work requests in each of two rounds, up from 16, missing
- * only the first half of a request said in two parts. It pressed a card move
- * for "Open the voice settings." and then for "Never mind, close it." until
- * told that settings are no card.
- */
-function callFirstInstructions(press: boolean): string {
-  const calls = press ? "work and press calls" : "work calls";
-  const route = press ? "work or press" : "work";
-  const cards = press
-    ? " Press moves only through the cards: settings and anything else that is not a card open and close through work."
-    : "";
-  return `On this call, your ${calls} hold your voice until their result comes. So for a request that goes to ${route}, call it first, before you say a word, and then say what its result says. Never say what you are doing or will do, such as "Got it, I'll file that." or "I'm starting the merge.", without calling work in that reply: saying it does nothing.${cards}`;
-}
+- Everything else still goes to work, including anything about a card that is not in front, and any question about the card in front that its note does not answer.`;
 
 /** What the voice hears once it picked or typed on the card in front. */
 export function cardChangedResult(what: string): string {
@@ -323,7 +307,7 @@ Delegate to the backend when:
 
 Do not delegate when:
 - It is small talk, a hearing check or "say that again".
-- What was already said on this call or the card in front answers the question.
+- What was already said on this call or the card note's own words answer the question. A question about the card in front that its note does not answer is delegated.
 - The captain says a request already under way again, with nothing new. Say you're still on it.
 
 Delegate to the backend before giving an answer that depends on it. Do not guess the result while waiting.
@@ -335,7 +319,6 @@ export const CALL_SETUP: VoiceSetup = {
   instructions: CALL_INSTRUCTIONS,
   tools: [WORK_TOOL],
   marking: MARKING_INSTRUCTIONS,
-  callFirst: callFirstInstructions(false),
 };
 
 /** A call from a window that runs the voice's moves on its card stack. GPT-Live calls no tool, so it only talks. */
@@ -343,7 +326,6 @@ export const MOVING_CALL_SETUP: VoiceSetup = {
   instructions: `${CALL_INSTRUCTIONS}\n\n${PRESS_INSTRUCTIONS}`,
   tools: [WORK_TOOL, PRESS_TOOL],
   marking: MARKING_INSTRUCTIONS,
-  callFirst: callFirstInstructions(true),
 };
 
 /** Where a card the move brought forward stood, in words the voice says. */
@@ -436,8 +418,13 @@ export function coversEarlier(result: string): string {
   return `${result} (This result also covers an earlier request; say it once.)`;
 }
 
-/** What follows a card's words when the voice is given only their start. */
-export const CARD_GOES_ON = "(The card goes on past here; you were not given the rest.)";
+/**
+ * What follows a card's words when the voice is given only their start. It
+ * names the next step because, told only that the rest was missing, a voice
+ * said it did not know instead of looking the rest up.
+ */
+export const CARD_GOES_ON =
+  "(The card goes on past here; you were not given the rest. For a question these words do not answer, call work with the captain's words.)";
 
 /** One button the card note names: its id, which a press names, and its words. */
 export type CardNoteButton = {

@@ -5,6 +5,7 @@ import { BATCH_STATUS_WORDS } from "@shared/batches";
 import type { ChangePresentation } from "@shared/changePresentation";
 import { softHoldWords } from "@shared/holds";
 import { servedNumber } from "@shared/i18n/format";
+import { englishOf } from "@shared/i18n/said";
 import type { HostedPresentationDestination } from "@shared/presentationDestination";
 import type { CheckedOut as CheckedOutReading } from "@shared/workCopies";
 import { describe, expect, it, type MockInstance, vi } from "vitest";
@@ -878,6 +879,13 @@ describe("the merge of a change that joins a batch", () => {
     expect(await at.service.merges.merge(TASK, guard)).toEqual({
       ok: true,
       text: "Merged with batch #31 on GitHub. https://github.com/acme/meter/pull/31",
+      textSaid: {
+        m: "recordClosedMergeLineAt",
+        a: {
+          line: { m: "mergedWithBatchOn", a: { change: "#31", place: "GitHub" } },
+          url: "https://github.com/acme/meter/pull/31",
+        },
+      },
       line: "Merged with batch #31 on GitHub",
       lineSaid: { m: "mergedWithBatchOn", a: { change: "#31", place: "GitHub" } },
       receipt: { head: HEAD, sha: commit },
@@ -1756,7 +1764,7 @@ describe("a change whose crewmate renamed its task's branch", () => {
 
 describe("the words a batch gives a task", () => {
   it("tells a left-out change's task what to do next in words that name no tool of one host", () => {
-    expect(BATCH_WORDS.leftOut(LEFT_OUT_WORDS.moved)).toBe(
+    expect(englishOf(BATCH_WORDS.leftOut(LEFT_OUT_WORDS.moved))).toBe(
       "This change was left out of its batch because its pushed branch is no longer at the approved version, so the batch could not carry what was approved. Bring the branch up to date and show a new version; the other changes went on.",
     );
   });

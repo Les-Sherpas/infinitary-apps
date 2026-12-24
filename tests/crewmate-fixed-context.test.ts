@@ -269,6 +269,17 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     home: "prompt",
     says: "derive the pin from its source instead of typing it.",
   },
+  // INF-16327's trim, the captain's choice to keep the card rules rewrite inside the budget.
+  {
+    rule: "a note is never an unasked FYI",
+    home: "prompt",
+    says: "2. the captain cannot move forward without seeing that fact.",
+  },
+  {
+    rule: "an option that gets nothing the recommended one does not is left out",
+    home: "prompt",
+    says: "it gets something the others do not and gives something up",
+  },
 ];
 
 async function textOf(
@@ -470,7 +481,9 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
     // and puts emit's two action rules under its template; the rules are the tool's own text,
     // counted with the described descriptions, and the captain raised the templates' cap from 720
     // to 900, since its screening round measured help reads per trial falling from 0.33 to 0.19 on
-    // Claude and from 0.52 to 0.40 on Codex with no case passing less often.
+    // Claude and from 0.52 to 0.40 on Codex with no case passing less often. INF-16650's approved
+    // plan, part `agent-sql`, adds the sql verb's line (12 tokens) beside the conversation verb,
+    // which left 2 tokens under 900, and the captain raised the cap to 920 to keep both whole.
     const verbs = CREWMATE_COMMANDS.flatMap((def) => def.verbs as readonly AppToolVerbDef[]);
     const toolOf = (verb: AppToolVerbDef) => CREWMATE_TOOLS.find((tool) => tool.name === verb.tool);
     const described = verbs
@@ -482,7 +495,7 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
     });
     const describedTokens = Math.ceil([...described, ...rules].join("\n    ").length / 4);
     expect(rules).toHaveLength(2);
-    expect(lineTokens).toBeLessThan(900 + describedTokens);
+    expect(lineTokens).toBeLessThan(920 + describedTokens);
 
     const rows = RUNTIMES.flatMap((runtime) =>
       KINDS.map((kind) => {

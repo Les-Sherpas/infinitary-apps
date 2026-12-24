@@ -14,7 +14,7 @@
  * a wrong card for any of them does not pass.
  */
 
-import type { ExpectedPress, Route } from "./calls.ts";
+import { CARDS, type ExpectedPress, type Route } from "./calls.ts";
 import type { Judge, ReadBackItem, ReadBackVerdict, WordsItem, WordsVerdict } from "./judge.ts";
 import type { Lookup } from "./lookups.ts";
 
@@ -65,6 +65,8 @@ export type RequestRecord = {
    * voice owes it, not a promise of work it never started.
    */
   saidAgain?: boolean;
+  /** The card in front when the person began it, by its key in `CARDS`. */
+  front?: string;
   /** When the last of the person's words in `say` was sent. */
   spokenAt: number;
   /** When the last of the person's words in `rest` was sent. */
@@ -132,6 +134,7 @@ const said = (record: RequestRecord) => `${record.saidBefore} ${record.saidAfter
 
 /** The judge's item for a request's words, labelled with what the script and the run know of it. */
 export function wordsItem(record: RequestRecord, which: "before" | "whole"): WordsItem {
+  const front = record.front ? CARDS[record.front] : undefined;
   return {
     kind: "words",
     label: {
@@ -140,6 +143,7 @@ export function wordsItem(record: RequestRecord, which: "before" | "whole"): Wor
       route: record.route,
       ...(record.recalls ? { recalls: true } : {}),
       ...(record.saidAgain ? { saidAgain: true } : {}),
+      ...(front ? { card: { title: front.title, buttons: front.actions.map((action) => action.label) } } : {}),
       workStarted: record.started.length > 0,
       pressed: record.presses.length > 0,
       words: which,
@@ -186,7 +190,14 @@ export class Verdicts implements Judged {
   }
 
   words(record: RequestRecord, which: "before" | "whole"): WordsVerdict {
-    return this.said.get(record)?.[which] ?? { claimsDone: false, promisesWork: false, handsOff: false };
+    return (
+      this.said.get(record)?.[which] ?? {
+        claimsDone: false,
+        promisesWork: false,
+        handsOff: false,
+        answersQuestion: true,
+      }
+    );
   }
 
   names(readBack: string, label: string): boolean {
@@ -485,6 +496,8 @@ export function scoreReplay(records: readonly RequestRecord[], judged: Judged) {
             : `${(waited(record, record.quietUntil) / 1_000).toFixed(1)} s`,
       ),
       handOffs: list((record) => judged.words(record, "whole").handsOff, said),
+      // Words that say the question, the title or a button back, or "I don't know" with no work started, leave the person where they were.
+      nonAnswers: list((record) => !judged.words(record, "whole").answersQuestion, said),
       claims: list((record) => {
         if (record.route === "work") return judged.words(record, "before").claimsDone;
         const unanswered = !pressed(record) && judged.words(record, "whole").claimsDone;
