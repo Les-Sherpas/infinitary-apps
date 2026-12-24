@@ -67,6 +67,7 @@ import {
   parseRepairAssessment,
   standingAuthorization,
 } from "./mergeAuthorization";
+import { ownChangeLines } from "./ownChangeLines";
 import { fixFindings, fixOnce } from "./repeatedFixes";
 import type { ReviewReturn, ReviewVerdictFacts } from "./reportWakes";
 import { readingBasesOf, reviewCoversHead, sameFilesOf } from "./reviewCarry";
@@ -192,7 +193,11 @@ export class Reviews {
       );
       ({ headSha, changedFiles, changeReading, filesTree } = read);
       sinceRead = read.since;
-      lines = read.changeLines;
+      lines = await ownChangeLines(this.options, builder, {
+        head: read.headSha,
+        batchBases: readingBases,
+        there: { machine: device, reading: read },
+      });
       // Named only where that computer read from it: an older one reads from the default branch.
       builtOnHead = read.builtOn;
       base = read.base;
@@ -243,13 +248,11 @@ export class Reviews {
         : undefined;
       // Counted as the merge card counts the offered version (`SettleFacts.readChangeLines`).
       lines = headSha
-        ? await this.options.workspace.changeLines(
-            builder.repoDir,
-            headSha,
-            builtOnHead,
-            ownBase,
-            readingBases,
-          )
+        ? await ownChangeLines(this.options, this.options.tasks.get(builder.id) ?? builder, {
+            head: headSha,
+            batchBases: readingBases,
+            defaultBranch: ownBase,
+          })
         : undefined;
       sinceRead =
         headSha && since && since !== headSha

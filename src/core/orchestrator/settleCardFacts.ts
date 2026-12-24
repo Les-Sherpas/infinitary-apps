@@ -97,6 +97,7 @@ import { escapeCardText } from "./cardText";
 import { checkVerdicts } from "./checkVerdicts";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { currentHandoff } from "./draftHandoff";
+import { ownChangeLines } from "./ownChangeLines";
 import { offeredDraftReview, offeredPullReview } from "./pullReviews";
 import { reviewCoversHead, reviewPassesUnpushed, reviewSameFilesAt } from "./reviewCarry";
 
@@ -1056,36 +1057,37 @@ export class SettleFacts {
     this.readingLines.add(record.id);
     void (async () => {
       const workspace = this.options.workspace;
-      // Counted from the approved version a part started on while its version still builds on it.
-      const builtOn = this.options.tasks.graph.startedOn(record);
       const batch = record.repoId ? this.options.repos.get(record.repoId)?.batch : undefined;
       const batchBases = batch
         ? changeLineBatchBases(batch, record.id, record.delivery?.headSha)
         : [];
-      const remote = record.deviceId
-        ? await this.options.machines?.revision(
-            record.deviceId,
-            record.id,
-            record.delivery?.headSha,
-            builtOn?.head,
-            ...(batchBases.length ? [batchBases] : []),
-          )
+      const { deviceId } = record;
+      const there = deviceId
+        ? await this.options.machines
+            ?.revision(
+              deviceId,
+              record.id,
+              record.delivery?.headSha,
+              this.options.tasks.graph.startedOn(record)?.head,
+              ...(batchBases.length ? [batchBases] : []),
+            )
+            .then((reading) => ({ machine: deviceId, reading }))
         : undefined;
       const head = record.deviceId
-        ? remote?.headSha
+        ? there?.reading.headSha
         : (record.delivery?.headSha ??
           (await workspace.branchHead(record.repoDir, record.branch as string)));
       if (!head || (record.delivery?.headSha && record.delivery.headSha !== head)) return;
-      const reading = record.deviceId
-        ? remote?.changeLines
-        : await workspace.changeLines(
-            record.repoDir,
-            head,
-            builtOn?.head,
-            // A task's own branch is counted from, as its review reads it.
-            await workspace.taskReviewBase(record.repoDir, record.id, false),
-            batchBases,
-          );
+      const reading = await ownChangeLines(this.options, record, {
+        head,
+        batchBases,
+        ...(there
+          ? { there }
+          : {
+              // A task's own branch is counted from, as its review reads it.
+              defaultBranch: await workspace.taskReviewBase(record.repoDir, record.id, false),
+            }),
+      });
       if (!reading) return;
       const current = this.options.tasks.get(record.id);
       // A read crossing the connection may finish after the offered version or placement moved.
