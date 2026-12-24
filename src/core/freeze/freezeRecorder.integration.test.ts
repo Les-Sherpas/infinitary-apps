@@ -1225,10 +1225,14 @@ describe("the recorder's memory reading", () => {
         });
         recorder.start();
         await expect.poll(() => readMemoryRecord(recordPath)).toHaveLength(1);
-        // The watchdog reads on its own thread, which the fake clock does not reach.
+        // The system's reading comes from a thread the fake clock does not reach, and a
+        // reading the recorder took before it came never gains it. So each try takes one
+        // more and judges that one.
         await vi.waitFor(async () => {
+          const taken = readMemoryRecord(recordPath).length;
           vi.advanceTimersByTime(MEMORY_READING_MS);
-          await expect.poll(() => readMemoryRecord(recordPath).at(-1)?.system).toBeDefined();
+          await expect.poll(() => readMemoryRecord(recordPath).length).toBeGreaterThan(taken);
+          expect(readMemoryRecord(recordPath).at(-1)?.system).toBeDefined();
         });
       } finally {
         vi.useRealTimers();
