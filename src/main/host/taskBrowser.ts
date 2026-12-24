@@ -288,6 +288,47 @@ function windowOptions(width: number, height: number): BrowserWindowConstructorO
  */
 const DRAW_OFFSCREEN = ["linux", "windows"].includes(hostPlatformProfile().system ?? "");
 
+const MOUSE_TYPES: Record<string, "mouseMove" | "mouseDown" | "mouseUp" | "mouseWheel"> = {
+  mouseMoved: "mouseMove",
+  mousePressed: "mouseDown",
+  mouseReleased: "mouseUp",
+  mouseWheel: "mouseWheel",
+};
+
+/** A protocol mouse event as Electron's own input, which an offscreen page routes into frames from another site. */
+function offscreenMouse(
+  params: Record<string, unknown>,
+): Electron.MouseInputEvent | Electron.MouseWheelInputEvent {
+  const bits = typeof params.modifiers === "number" ? params.modifiers : 0;
+  const buttons = typeof params.buttons === "number" ? params.buttons : 0;
+  const modifiers: Electron.MouseInputEvent["modifiers"] = [];
+  if (bits & 1) modifiers.push("alt");
+  if (bits & 2) modifiers.push("control");
+  if (bits & 4) modifiers.push("meta");
+  if (bits & 8) modifiers.push("shift");
+  if (buttons & 1) modifiers.push("leftButtonDown");
+  if (buttons & 2) modifiers.push("rightButtonDown");
+  if (buttons & 4) modifiers.push("middleButtonDown");
+  const type = MOUSE_TYPES[String(params.type)] ?? "mouseMove";
+  const base = {
+    type,
+    x: Math.round(Number(params.x) || 0),
+    y: Math.round(Number(params.y) || 0),
+    modifiers,
+    ...(params.button === "left" || params.button === "right" || params.button === "middle"
+      ? { button: params.button }
+      : {}),
+    ...(typeof params.clickCount === "number" ? { clickCount: params.clickCount } : {}),
+  };
+  if (type !== "mouseWheel") return base as Electron.MouseInputEvent;
+  // The protocol's deltaY grows scrolling down; a wheel's grows scrolling up.
+  return {
+    ...base,
+    deltaX: -(Number(params.deltaX) || 0),
+    deltaY: -(Number(params.deltaY) || 0),
+  } as Electron.MouseWheelInputEvent;
+}
+
 const PAGE_PREFERENCES = {
   offscreen: DRAW_OFFSCREEN,
   contextIsolation: true,
@@ -726,7 +767,15 @@ async function drivePage(
       method: string,
       params?: Record<string, unknown>,
       sessionId?: string,
-    ): Promise<T> => (await protocol.sendCommand(method, params, sessionId)) as T,
+    ): Promise<T> => {
+      if (DRAW_OFFSCREEN && method === "Input.dispatchMouseEvent" && !sessionId && params) {
+        contents.sendInputEvent(offscreenMouse(params));
+        // A command after the input reaches the page once the input has.
+        await protocol.sendCommand("Runtime.evaluate", { expression: "0" });
+        return {} as T;
+      }
+      return (await protocol.sendCommand(method, params, sessionId)) as T;
+    },
     events,
     onRefused: open.onRefused,
     allow: open.allow,

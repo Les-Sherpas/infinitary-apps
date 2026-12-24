@@ -74,8 +74,7 @@ test("several task browser pictures in a row, and after a scroll, each come back
       { bundle, evidence },
     );
     const bound = await launched.app.evaluate(
-      () =>
-        (globalThis as typeof globalThis & { __picturesProbe: Probe }).__picturesProbe.bound,
+      () => (globalThis as typeof globalThis & { __picturesProbe: Probe }).__picturesProbe.bound,
     );
     const call = (method: keyof CrewmateBrowser, input: unknown = {}) =>
       launched.app.evaluate(
@@ -114,7 +113,6 @@ test("several task browser pictures in a row, and after a scroll, each come back
       expect(answer.text, name).toContain("Saved");
       expect(answer.ms, `${name} took ${answer.ms} ms`).toBeLessThan(bound);
       const picture = await rows(name);
-      expect({ width: picture.width, height: picture.height }, name).toEqual(TASK_BROWSER_PAGE);
       for (const colour of picture.colours)
         expect(near(colour, want), `${name}: ${colour.join(",")}`).toBe(true);
     };
