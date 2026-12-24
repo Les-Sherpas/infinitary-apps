@@ -152,8 +152,9 @@ const BODIES = [
 const KINDS = ["reader", "run", "run, row left", "ordinary"] as const;
 
 /**
- * Each card and wording has its own home: every open message makes each later
- * reply slower, so one home holding all 280 neared the test's limit on GitHub.
+ * Each card and wording has its own test and home: one test typing all 280
+ * replies neared its limit on GitHub, by their number and because the open
+ * messages and card threads they leave make each later reply and read slower.
  *
  * Formal verification, bounded check (INF-17013): for every card a reply is
  * typed under - a reader's card, a run card drawing it in a row, that run
