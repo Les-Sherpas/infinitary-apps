@@ -7679,7 +7679,7 @@
     <string name="settingsLiveVoiceThrough">通过 %2$s 使用 %1$s</string>
     <string name="settingsLiveVoiceTurnOn">打开</string>
     <string name="settingsLiveVoiceTurnOnTitle">通过 %1$s 通话</string>
-    <string name="settingsLiveVoiceUnavailable">%1$s · 其登录或密钥已不存在</string>
+    <string name="settingsLiveVoiceUnavailable">%1$s · 不可用。请选择其他声音。</string>
     <string name="settingsLiveVoiceUnlockBedrock">连接 Amazon Bedrock</string>
     <string name="settingsLiveVoiceUnlockGrok">登录 Grok</string>
     <string name="settingsLiveVoiceUnlockOpenai">添加 OpenAI 密钥</string>

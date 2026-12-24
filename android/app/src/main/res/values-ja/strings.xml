@@ -7679,7 +7679,7 @@
     <string name="settingsLiveVoiceThrough">%2$s 経由の %1$s</string>
     <string name="settingsLiveVoiceTurnOn">オンにする</string>
     <string name="settingsLiveVoiceTurnOnTitle">%1$s で話す</string>
-    <string name="settingsLiveVoiceUnavailable">%1$s · サインインまたはキーがなくなりました</string>
+    <string name="settingsLiveVoiceUnavailable">%1$s · 利用不可。別の声を選んでください。</string>
     <string name="settingsLiveVoiceUnlockBedrock">Amazon Bedrock を接続</string>
     <string name="settingsLiveVoiceUnlockGrok">Grok にサインイン</string>
     <string name="settingsLiveVoiceUnlockOpenai">OpenAI キーを追加</string>

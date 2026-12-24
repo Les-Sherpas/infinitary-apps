@@ -6908,7 +6908,7 @@
 "settingsLiveVoiceThrough" = "%1$@ through %2$@";
 "settingsLiveVoiceTurnOn" = "Turn on";
 "settingsLiveVoiceTurnOnTitle" = "Talk through %1$@";
-"settingsLiveVoiceUnavailable" = "%1$@ · its sign-in or key is gone";
+"settingsLiveVoiceUnavailable" = "%1$@ · unavailable. Pick another voice.";
 "settingsLiveVoiceUnlockBedrock" = "Connect Amazon Bedrock";
 "settingsLiveVoiceUnlockGrok" = "Sign in to Grok";
 "settingsLiveVoiceUnlockOpenai" = "Add an OpenAI key";

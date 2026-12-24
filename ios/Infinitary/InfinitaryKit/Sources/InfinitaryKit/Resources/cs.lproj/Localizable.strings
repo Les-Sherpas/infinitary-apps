@@ -6908,7 +6908,7 @@
 "settingsLiveVoiceThrough" = "%1$@ přes %2$@";
 "settingsLiveVoiceTurnOn" = "Zapnout";
 "settingsLiveVoiceTurnOnTitle" = "Mluvit přes model %1$@";
-"settingsLiveVoiceUnavailable" = "%1$@ · přihlášení nebo klíč už není k dispozici";
+"settingsLiveVoiceUnavailable" = "%1$@ · nedostupný. Vyberte jiný hlas.";
 "settingsLiveVoiceUnlockBedrock" = "Připojit Amazon Bedrock";
 "settingsLiveVoiceUnlockGrok" = "Přihlásit se ke Groku";
 "settingsLiveVoiceUnlockOpenai" = "Přidat klíč OpenAI";

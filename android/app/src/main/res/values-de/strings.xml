@@ -7935,7 +7935,7 @@
     <string name="settingsLiveVoiceThrough">%1$s über %2$s</string>
     <string name="settingsLiveVoiceTurnOn">Einschalten</string>
     <string name="settingsLiveVoiceTurnOnTitle">Über %1$s sprechen</string>
-    <string name="settingsLiveVoiceUnavailable">%1$s · seine Anmeldung oder sein Schlüssel ist weg</string>
+    <string name="settingsLiveVoiceUnavailable">%1$s · nicht verfügbar. Wähl eine andere Stimme.</string>
     <string name="settingsLiveVoiceUnlockBedrock">Amazon Bedrock verbinden</string>
     <string name="settingsLiveVoiceUnlockGrok">Bei Grok anmelden</string>
     <string name="settingsLiveVoiceUnlockOpenai">OpenAI-Schlüssel hinzufügen</string>

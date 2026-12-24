@@ -229189,37 +229189,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const model = input2.model;
     switch (currentLanguage()) {
       case "ar":
-        return `${model} · لم يعد تسجيل دخوله أو مفتاحه موجودًا`;
+        return `${model} · غير متاح. اختر صوتًا آخر.`;
       case "cs":
-        return `${model} · přihlášení nebo klíč už není k dispozici`;
+        return `${model} · nedostupný. Vyberte jiný hlas.`;
       case "de":
-        return `${model} · seine Anmeldung oder sein Schlüssel ist weg`;
+        return `${model} · nicht verfügbar. Wähl eine andere Stimme.`;
       case "es":
-        return `${model} · su inicio de sesión o su clave ya no está`;
+        return `${model} · no disponible. Elige otra voz.`;
       case "fr":
-        return `${model} · sa connexion ou sa clé a disparu`;
+        return `${model} · indisponible. Choisissez une autre voix.`;
       case "ja":
-        return `${model} · サインインまたはキーがなくなりました`;
+        return `${model} · 利用不可。別の声を選んでください。`;
       case "ko":
-        return `${model} · 로그인 또는 키가 없어졌어요`;
+        return `${model} · 사용할 수 없어요. 다른 목소리를 고르세요.`;
       case "pl":
-        return `${model} · logowanie lub klucz nie są już dostępne`;
+        return `${model} · niedostępny. Wybierz inny głos.`;
       case "pt-BR":
-        return `${model} · o login ou a chave dele não existe mais`;
+        return `${model} · indisponível. Escolha outra voz.`;
       case "ru":
-        return `Модель ${model} · её вход или ключ пропал`;
+        return `Модель ${model} · недоступна. Выберите другой голос.`;
       case "vi":
-        return `${model} · đăng nhập hoặc khóa của nó không còn nữa`;
+        return `${model} · không khả dụng. Hãy chọn giọng khác.`;
       case "zh-Hans":
-        return `${model} · 其登录或密钥已不存在`;
+        return `${model} · 不可用。请选择其他声音。`;
       case "zh-Hant":
-        return `${model} · 其登入或金鑰已不存在`;
+        return `${model} · 無法使用。請選擇其他聲音。`;
       case "en-XA":
-        return `[${model} · îţš šîĝñ-îñ öŕ ķéý îš ĝöñé ~~~~~~~~~~]`;
+        return `[${model} · ûñáṽáîļáƀļé. Þîçķ áñöţĥéŕ ṽöîçé. ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${model}‮ · its sign-in or key is gone‬`;
+        return `${model}‮ · unavailable. Pick another voice.‬`;
     }
-    return `${model} · its sign-in or key is gone`;
+    return `${model} · unavailable. Pick another voice.`;
   }
   function settingsLiveVoiceUnlockBedrock() {
     switch (currentLanguage()) {

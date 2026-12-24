@@ -1631,7 +1631,7 @@
   "settingsLiveVoiceThrough": "通过 {provider} 使用 {model}",
   "settingsLiveVoiceTurnOn": "打开",
   "settingsLiveVoiceTurnOnTitle": "通过 {model} 通话",
-  "settingsLiveVoiceUnavailable": "{model} · 其登录或密钥已不存在",
+  "settingsLiveVoiceUnavailable": "{model} · 不可用。请选择其他声音。",
   "settingsLiveVoiceUnlockBedrock": "连接 Amazon Bedrock",
   "settingsLiveVoiceUnlockGrok": "登录 Grok",
   "settingsLiveVoiceUnlockOpenai": "添加 OpenAI 密钥",

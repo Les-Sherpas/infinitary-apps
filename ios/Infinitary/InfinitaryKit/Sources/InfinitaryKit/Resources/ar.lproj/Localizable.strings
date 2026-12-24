@@ -6908,7 +6908,7 @@
 "settingsLiveVoiceThrough" = "%1$@ عبر %2$@";
 "settingsLiveVoiceTurnOn" = "تشغيل";
 "settingsLiveVoiceTurnOnTitle" = "التحدث عبر %1$@";
-"settingsLiveVoiceUnavailable" = "%1$@ · لم يعد تسجيل دخوله أو مفتاحه موجودًا";
+"settingsLiveVoiceUnavailable" = "%1$@ · غير متاح. اختر صوتًا آخر.";
 "settingsLiveVoiceUnlockBedrock" = "ربط Amazon Bedrock";
 "settingsLiveVoiceUnlockGrok" = "تسجيل الدخول إلى Grok";
 "settingsLiveVoiceUnlockOpenai" = "إضافة مفتاح OpenAI";
