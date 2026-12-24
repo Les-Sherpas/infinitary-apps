@@ -263,17 +263,17 @@ export class TaskMoves {
    * where it runs, pictures its brief carries, and for a review the rule R9
    * placement away from its builder's provider, as a reopen and an account
    * switch prepare it (docs/routing.md, "Which model reviews"). A move to a
-   * named model is placed by R0 alone (`placed` false): the router labels any
+   * named model is placed by R0 alone (`reviewerRule` false): the router labels any
    * route given `avoidProvider` R9, which would drop its "You asked for this
    * model" line.
    */
-  private async prepareMoveRoute(taskId: string, record: TaskRecord, placed = true) {
+  private async prepareMoveRoute(taskId: string, record: TaskRecord, reviewerRule = true) {
     const router = this.options.router;
     if (!router) return undefined;
     const pool = await this.poolWhere(taskId);
     const images = briefCarriesPictures(this.options.tasks, taskId, record.shape ?? undefined);
     const shape = this.host.queuedShape(record);
-    const builder = placed && shape.kind === "review" ? shape.basis : undefined;
+    const builder = reviewerRule && shape.kind === "review" ? shape.basis : undefined;
     const avoidProvider = builder ? router.servedProvider(builder) : undefined;
     return router.prepare({
       ...(pool ? { pool } : {}),
@@ -413,11 +413,14 @@ export class TaskMoves {
    */
   private carryOnAfterTurn(taskId: string, ask: MoveAsk): Answer {
     const record = this.options.tasks.get(taskId);
+    // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
     const handle = `${record.key || record.id} "${record.title}"`;
+    // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
     if (this.alreadyMoving(taskId, record))
       return { ok: false, text: `${handle} is already moving.` };
     this.waitForTurn(taskId, ask, undefined);
+    // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
     return { ok: true, text: `${handle} carries on at its level once its crewmate's turn ends.` };
   }
 
@@ -531,6 +534,7 @@ export class TaskMoves {
     // level its newest routing row served.
     const kept = carryOn ? router?.servedChoice(taskId)?.slot : undefined;
     if (carryOn && router && !kept)
+      // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
       return { refused: `${handle} has no level on its record to carry on at.` };
     const routes = model !== undefined || level !== undefined || carryOn === true;
     if (!routes && !from)
@@ -571,10 +575,12 @@ export class TaskMoves {
   /** A carry-on move that found nothing at the task's level: it waits, and the words name the reset. */
   private carryOnRefused(taskId: string, handle: string, level: Slot): string {
     const reset = this.host.allowanceReset(taskId);
+    // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
     const when =
       reset !== undefined
         ? `its allowance resets at ${formatServedLocalTime(reset)}`
         : "its allowance's reset is not known";
+    // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
     return `No model for ${level} work can take ${handle} now, so it stays where it runs and ${when}.`;
   }
 
