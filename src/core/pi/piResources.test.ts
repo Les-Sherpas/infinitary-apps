@@ -856,7 +856,7 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // Its budget trim says the body and time rules in fewer words; it keeps INF-16337's copy block for a step or a reply.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "f4a762305746b3d64acd0243c020930be57bc68abbd2424f991e60c7dcfd00e5",
+    "3c0615f144264b798b54adc31b39614c69cc652e052bd6931e83465dff4ac04f",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.
