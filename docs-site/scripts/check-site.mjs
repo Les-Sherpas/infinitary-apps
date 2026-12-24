@@ -105,8 +105,9 @@ function serve() {
     });
     createReadStream(file).pipe(response);
   });
-  // Never close an idle connection: this process also makes the share picture requests, and after a stall
-  // past Node's default 5 s limit it can reuse a connection the server is closing, which reads as ECONNRESET.
+  // Never close an idle connection: this process also requests the share pictures, and when it stalls after
+  // sending one on a reused connection, Node's default idle limit runs out before the server reads the request,
+  // so the server resets the connection (ECONNRESET).
   server.keepAliveTimeout = 0;
   return new Promise((resolve) => {
     server.listen(0, "127.0.0.1", () => resolve(server));
