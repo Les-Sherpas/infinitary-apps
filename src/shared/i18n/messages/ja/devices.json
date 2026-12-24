@@ -307,6 +307,8 @@
   "devicesReachKeyUnread": "{address} のポート {port} で SSH キーを読み取れませんでした。",
   "devicesReachNone": "{address} に到達できませんでした。",
   "devicesReachOrCommand": "その後、もう一度頼むか、「そちらでコマンドを実行する」で追加してください。",
+  "devicesReachRoute": "SSH 設定が {address} に定めた経路を使えなかったため、パスワードは入力していません。",
+  "devicesReachRouteWhy": "入力すると、その経路のプロキシまたは踏み台ホストにパスワードを渡してしまいます。Infinitary が切り離せる経路を使ってください。",
   "devicesReachSend": "Infinitary の送信中に {name} への接続が切れました。",
   "devicesReachSignIn": "SSH キーを読み取った後、サインインのために {address} に到達できませんでした。",
   "devicesReachSignInPort": "SSH キーを読み取った後、サインインのために {address} のポート {port} に到達できませんでした。",

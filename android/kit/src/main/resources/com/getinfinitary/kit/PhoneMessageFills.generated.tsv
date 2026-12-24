@@ -2080,6 +2080,8 @@ devicesReachKeySilent	address,port
 devicesReachKeyUnread	address,port	
 devicesReachNone	address	
 devicesReachOrCommand		
+devicesReachRoute	address	
+devicesReachRouteWhy		
 devicesReachSend	name	
 devicesReachSignIn	address	
 devicesReachSignInPort	address,port	

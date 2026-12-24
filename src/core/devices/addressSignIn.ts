@@ -267,7 +267,9 @@ export class AddressSignIn {
       if (outcome === "off") return step.refuse("password-off");
       if (outcome === "other-system") return step.refuse("other-system");
       if (outcome !== "placed") {
-        const refused = await this.refusedOver(address, outcome.refusal);
+        const refused = outcome.reach
+          ? { refusal: outcome.refusal, reach: outcome.reach }
+          : await this.refusedOver(address, outcome.refusal);
         return step.refuse(refused.refusal, refused.reach ? { reach: refused.reach } : {});
       }
       try {

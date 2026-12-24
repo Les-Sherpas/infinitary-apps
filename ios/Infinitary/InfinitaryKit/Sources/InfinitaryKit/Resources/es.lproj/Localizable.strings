@@ -1990,6 +1990,8 @@
 "devicesReachKeyUnread" = "No se pudo leer la clave SSH de %1$@ en el puerto %2$@.";
 "devicesReachNone" = "No se pudo conectar con %1$@.";
 "devicesReachOrCommand" = "Luego vuelve a pedirlo, o agrégalo con Ejecutar un comando allí.";
+"devicesReachRoute" = "No se pudo usar la ruta que tus ajustes de SSH dan a %1$@, así que no se escribió ninguna contraseña allí.";
+"devicesReachRouteWhy" = "Escribirla habría entregado la contraseña al proxy o al host intermedio de esa ruta. Usa una ruta que Infinitary pueda mantener aparte.";
 "devicesReachSend" = "La conexión con %1$@ se cortó mientras se enviaba Infinitary.";
 "devicesReachSignIn" = "No se pudo conectar con %1$@ para iniciar sesión, tras leer su clave SSH.";
 "devicesReachSignInPort" = "No se pudo conectar con %1$@ en el puerto %2$@ para iniciar sesión, tras leer su clave SSH.";

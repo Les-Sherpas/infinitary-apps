@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { lookup } from "node:dns/promises";
 import {
   existsSync,
   mkdirSync,
@@ -23,7 +24,9 @@ import {
   standInBundle,
 } from "../../../tests/helpers/remoteLoginHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { type Socks5Proxy, startSocks5Proxy } from "../../../tests/helpers/socks5Proxy";
 import { SSH_SERVER_AVAILABLE, startSshServer } from "../../../tests/helpers/sshServer";
+import { readHostKey } from "./hostKey";
 import { hostTrustSshOptions, knownHostsLine, preferHostKey } from "./hostTrust";
 import { OWN_KEY_COMMENT } from "./ownKey";
 import { RemoteLoginRefusedError } from "./remoteLogin";
@@ -56,7 +59,11 @@ vi.mock("node:fs", async (importOriginal) => {
 beforeEach(() => {
   vi.mocked(mkdtempSync).mockClear();
 });
-afterEach(closeEach);
+const proxies: Socks5Proxy[] = [];
+afterEach(async () => {
+  await Promise.all(proxies.splice(0).map((proxy) => proxy.stop()));
+  await closeEach();
+});
 
 describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Login", () => {
   /** An invented password: no person's, and nothing this test may find kept anywhere. */
@@ -157,6 +164,195 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     ).toBe(false);
     expect(readFileSync(placedKeys, "utf8")).toBe(`${publicLine}\n`);
   }, 30_000);
+
+  /** A name only a proxy resolves, as a tailnet-only worker's: nothing else in the world answers it. */
+  const TAILNET_NAME = "worker.tailnet-only.test";
+
+  /** The ProxyCommand option the password run was given, from the runs a stand-in ssh recorded. */
+  function passwordRoutes(runs: { args: string[] }[]): string[] {
+    return runs
+      .filter((run) => run.args.includes("PubkeyAuthentication=no"))
+      .map((run) => run.args.find((arg) => arg.startsWith("ProxyCommand=")) ?? "");
+  }
+
+  it("pairs by a name only a SOCKS5 proxy resolves: the pinned key is checked through it, the password is typed once there, and the placed key signs in through it again", async () => {
+    // The fixture is honest only while nothing but the proxy knows the name.
+    await expect(lookup(TAILNET_NAME)).rejects.toMatchObject({
+      code: expect.stringMatching(/ENOTFOUND|EAI_AGAIN|ENODATA/),
+    });
+    const them = otherUser();
+    const sshd = await startSshServer({ passwords: true, home: them.home });
+    servers.push(sshd);
+    const proxy = await startSocks5Proxy({ [TAILNET_NAME]: sshd.port });
+    proxies.push(proxy);
+    const address = `${userInfo().username}@${TAILNET_NAME}`;
+    const record = join(scratchDir("infinitary-remote-record-"), "started");
+    const ssh = sshd.ssh({
+      key: "refused",
+      password: INVENTED,
+      remote: them.env,
+      settings: [`Host ${TAILNET_NAME}`, `  ProxyCommand ${proxy.command}`, ""],
+    });
+    const root = scratchDir("infinitary-remote-home-");
+    const dir = join(root, "Application Support", "devices");
+    const at = await home({ ssh, bundle: standInBundle(record), dir });
+    const placedKeys = join(them.home, ".ssh", "authorized_keys");
+
+    // The key is read through the proxy and shown for the captain's yes.
+    const checked = await at.remote.addOrAsk(address);
+    if (!("asks" in checked) || checked.asks !== "confirm") throw new Error("No check line.");
+    expect(proxy.requests()).toEqual([{ host: TAILNET_NAME, port: sshd.port, reached: true }]);
+    // The captain's key is refused through it, and the password is asked.
+    const asked = await at.remote.addOrAsk(address, { confirm: checked.line });
+    expect(asked).toEqual({ asks: "password", address, user: userInfo().username });
+    expect(proxy.requests().length).toBeGreaterThanOrEqual(2);
+
+    // A password the server's own SSH did not take, over the same route: nothing placed.
+    const wrong = await at.remote.addOrAsk(address, { password: "not-the-password" });
+    expect(wrong).toEqual({ ...asked, wrong: true });
+    expect(existsSync(placedKeys)).toBe(false);
+
+    const sent = proxy.requests().length;
+    const device = await at.remote.addOrAsk(address, { password: INVENTED });
+    expect(device).toMatchObject({ kind: "work", remoteLogin: address });
+    const publicLine = readFileSync(join(dir, "ssh-key", "id_ed25519.pub"), "utf8").trim();
+    expect(readFileSync(placedKeys, "utf8")).toBe(`${publicLine}\n`);
+
+    // Every connection after the first read went to the name through the proxy; none of them
+    // resolved it themselves, and none was refused.
+    expect(
+      proxy.requests().every((request) => request.host === TAILNET_NAME && request.reached),
+    ).toBe(true);
+    // The look, the password run and the look with the placed key, then the setup, all by the proxy.
+    expect(proxy.requests().length).toBeGreaterThanOrEqual(sent + 4);
+    const runs = sshd.sshRuns();
+    // The password run kept the route, as a copy of its own that starts no helper with an askpass.
+    const routes = passwordRoutes(runs);
+    expect(routes).toHaveLength(2);
+    for (const route of routes) {
+      expect(route).toMatch(
+        /^ProxyCommand=\/usr\/bin\/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY \/bin\/sh -c /,
+      );
+      expect(route).not.toContain("ProxyCommand=none");
+    }
+    // The proxy's helper never saw an askpass, a required one or a display, in any run.
+    expect(proxy.helperRuns().length).toBeGreaterThanOrEqual(sent + 4);
+    expect(proxy.helperRuns().filter((run) => run.askpass || run.required || run.asked)).toEqual(
+      [],
+    );
+    // The reconnect after the password run signed in with the placed key, by name.
+    const ownKey = join(dir, "ssh-key", "id_ed25519");
+    const afterPassword = runs.slice(
+      runs.findLastIndex((run) => run.args.includes("PubkeyAuthentication=no")) + 1,
+    );
+    expect(
+      afterPassword.some(
+        (run) => run.args.join(" ").includes(`-i ${ownKey}`) && run.args.includes(address),
+      ),
+    ).toBe(true);
+    // The password was typed once, never an argument or in an environment, and kept nowhere.
+    for (const run of runs) {
+      expect(run.args.join(" ")).not.toContain(INVENTED);
+      expect(run.envHeldPassword).toBe(false);
+    }
+    expect(savedText(root).some((text) => text.includes(INVENTED))).toBe(false);
+    expect(JSON.stringify(at.said)).not.toContain(INVENTED);
+    expectAskpassGone(2);
+  }, 60_000);
+
+  it("sends no password through a proxy to a Mac whose key is not the remembered one, though the proxy's helper and the settings ask for one", async () => {
+    const sshd = await startSshServer({ passwords: true });
+    servers.push(sshd);
+    const proxy = await startSocks5Proxy({ [TAILNET_NAME]: sshd.port });
+    proxies.push(proxy);
+    const address = `${userInfo().username}@${TAILNET_NAME}`;
+    const folder = join(scratchDir("infinitary-remote-trust-"), "a folder");
+    mkdirSync(folder);
+    const known = join(folder, "known_hosts");
+    execFileSync("/usr/bin/ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", join(folder, "k")]);
+    const [type = "", publicKey = ""] = readFileSync(join(folder, "k.pub"), "utf8").split(" ");
+    const other = preferHostKey([{ type, publicKey }]);
+    if (!other) throw new Error("No key.");
+    writeFileSync(known, `${knownHostsLine(address, other)}\n`, { mode: 0o600 });
+    const password = Buffer.from(INVENTED);
+    const outcome = await placeOwnKey({
+      ssh: sshd.ssh({
+        key: "refused",
+        password: INVENTED,
+        settings: [`Host ${TAILNET_NAME}`, `  ProxyCommand ${proxy.command}`, ""],
+      }),
+      address,
+      trusted: hostTrustSshOptions(known, address, other),
+      methods: ["password"],
+      publicLine: "ssh-ed25519 AAAA firstmate-3000",
+      password,
+    });
+    // SSH refused the Mac before it signed in, so nothing was typed.
+    expect(outcome).toEqual({ refusal: "host-changed" });
+    expect(password.every((byte) => byte === 0)).toBe(true);
+    // The route was really used, and its helper, which asks through any askpass it is given, got none.
+    expect(proxy.requests()).toEqual([{ host: TAILNET_NAME, port: sshd.port, reached: true }]);
+    expect(proxy.helperRuns()).toEqual([
+      { askpass: false, required: false, display: false, asked: false },
+    ]);
+    expectAskpassGone(1);
+  }, 30_000);
+
+  it("pairs through jump hosts without giving the jump's SSH an askpass, and without its sign-in ending the password run", async () => {
+    const jump = await startSshServer();
+    servers.push(jump);
+    const them = otherUser();
+    const sshd = await startSshServer({ passwords: true, home: them.home });
+    servers.push(sshd);
+    const address = `${userInfo().username}@dest.test`;
+    const ssh = sshd.ssh({
+      key: "refused",
+      password: INVENTED,
+      remote: them.env,
+      settings: [
+        "Host jump.test",
+        "  HostName 127.0.0.1",
+        `  Port ${jump.port}`,
+        `  IdentityFile ${jump.goodKey}`,
+        `  UserKnownHostsFile ${jump.knownHostsFile}`,
+        "Host dest.test",
+        "  HostName 127.0.0.1",
+        "  ProxyJump jump.test",
+        "",
+      ],
+    });
+    // The key the jump route leads to, read as the first reach reads it, is the one remembered.
+    const read = await readHostKey(ssh, address);
+    if ("refusal" in read) throw new Error(`No key: ${read.refusal}`);
+    const folder = scratchDir("infinitary-remote-trust-");
+    const known = join(folder, "known_hosts");
+    writeFileSync(known, `${knownHostsLine(address, read)}\n`, { mode: 0o600 });
+    const placedKeys = join(them.home, ".ssh", "authorized_keys");
+    const publicLine = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIInvented firstmate-3000";
+    const outcome = await placeOwnKey({
+      ssh,
+      address,
+      trusted: hostTrustSshOptions(known, address, read),
+      methods: ["password"],
+      publicLine,
+      password: Buffer.from(INVENTED),
+    });
+    // The jump's own SSH signed in on the same notes, and that did not end the password run.
+    expect(outcome).toBe("placed");
+    expect(readFileSync(placedKeys, "utf8")).toBe(`${publicLine}\n`);
+    const runs = sshd.sshRuns();
+    // The password run's jump ran as one `ssh -W` of its own, in no askpass's reach.
+    const passwordRoute = passwordRoutes(runs)[0] ?? "";
+    expect(passwordRoute).toMatch(
+      /^ProxyCommand=\/usr\/bin\/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY /,
+    );
+    expect(passwordRoute).toContain("'-W' '[%h]:%p'");
+    const jumps = runs.filter((run) => run.args.includes("-W"));
+    expect(jumps.length).toBe(2);
+    expect(jumps.filter((run) => run.askpassSet)).toEqual([]);
+    expect(runs.some((run) => run.envHeldPassword)).toBe(false);
+    expectAskpassGone(1);
+  }, 60_000);
 
   it("says a wrong password the Mac's own SSH typed, and that a Mac taking no password does not, with nothing kept", async () => {
     const takes = await startSshServer({ passwords: true });

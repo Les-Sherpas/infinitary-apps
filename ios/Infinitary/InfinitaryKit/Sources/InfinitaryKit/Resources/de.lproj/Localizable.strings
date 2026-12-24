@@ -1990,6 +1990,8 @@
 "devicesReachKeyUnread" = "Der SSH-Schlüssel von %1$@ an Port %2$@ konnte nicht gelesen werden.";
 "devicesReachNone" = "%1$@ ist nicht erreichbar.";
 "devicesReachOrCommand" = "Frag dann erneut oder füge ihn mit „Dort einen Befehl ausführen“ hinzu.";
+"devicesReachRoute" = "Die Route, die deine SSH-Einstellungen für %1$@ festlegen, ließ sich nicht verwenden, deshalb wurde dort kein Passwort eingegeben.";
+"devicesReachRouteWhy" = "Dabei hätte der Proxy oder Jump-Host auf dieser Route das Passwort erhalten. Nutze eine Route, die Infinitary trennen kann.";
 "devicesReachSend" = "Die Verbindung zu %1$@ ist beim Senden von Infinitary abgebrochen.";
 "devicesReachSignIn" = "%1$@ war nach dem Lesen seines SSH-Schlüssels zum Anmelden nicht erreichbar.";
 "devicesReachSignInPort" = "%1$@ war an Port %2$@ nach dem Lesen seines SSH-Schlüssels zum Anmelden nicht erreichbar.";

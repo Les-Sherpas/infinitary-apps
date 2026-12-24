@@ -307,6 +307,8 @@
   "devicesReachKeyUnread": "無法在連接埠 {port} 讀取 {address} 的 SSH 金鑰。",
   "devicesReachNone": "無法連到 {address}。",
   "devicesReachOrCommand": "然後再要求一次，或用「在那裡執行指令」加入它。",
+  "devicesReachRoute": "無法使用你的 SSH 設定為 {address} 指定的路由，所以沒有在那裡輸入密碼。",
+  "devicesReachRouteWhy": "輸入密碼會把它交給該路由上的代理或跳板主機。請使用 Infinitary 能隔離的路由。",
   "devicesReachSend": "傳送 Infinitary 時，與 {name} 的連線中斷了。",
   "devicesReachSignIn": "讀取 SSH 金鑰後，無法連到 {address} 來登入。",
   "devicesReachSignInPort": "讀取 SSH 金鑰後，無法透過連接埠 {port} 連到 {address} 來登入。",

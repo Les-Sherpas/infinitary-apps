@@ -319,6 +319,8 @@
   "devicesReachKeyUnread": "Impossible de lire la clé SSH de {address} sur le port {port}.",
   "devicesReachNone": "Impossible de joindre {address}.",
   "devicesReachOrCommand": "Puis redemandez, ou ajoutez-le avec Exécuter une commande là-bas.",
+  "devicesReachRoute": "Impossible d'utiliser la route que vos réglages SSH donnent à {address} : aucun mot de passe n'y a été saisi.",
+  "devicesReachRouteWhy": "Le saisir aurait remis le mot de passe au proxy ou à l'hôte de rebond de cette route. Utilisez une route qu'Infinitary peut isoler.",
   "devicesReachSend": "La connexion à {name} a été coupée pendant l’envoi d’Infinitary.",
   "devicesReachSignIn": "Impossible de joindre {address} pour se connecter, après la lecture de sa clé SSH.",
   "devicesReachSignInPort": "Impossible de joindre {address} sur le port {port} pour se connecter, après la lecture de sa clé SSH.",

@@ -61,9 +61,11 @@ export type SshServer = {
    * The ssh the home runs: the Mac's own, offering `key`, at `port` (this
    * server's unless a test points it at nothing), with `remote` as the other
    * user's environment. With `password`, the one run that signs in with a
-   * password (`PubkeyAuthentication=no`) asks for it as SSH does, through
-   * the askpass the home gave it, and takes only that invented password:
-   * this server, run as the test's own user, can check no password.
+   * password (`PubkeyAuthentication=no`) is the real ssh, route and remembered
+   * key included, asking for it through the askpass the home gave it; when
+   * what it typed is that invented password, the stand-in signs in again with
+   * the key the server lets in, since this server, run as the test's own
+   * user, can check no password.
    */
   ssh: (options?: {
     key?: SshKey;
@@ -73,16 +75,21 @@ export type SshServer = {
     downloads?: Record<string, string>;
     programs?: Record<string, string>;
     elsewhere?: boolean;
+    /** Lines ahead of the defaults, such as a route to a name only a proxy resolves. */
+    settings?: string[];
   }) => SshProgram;
   /**
    * Each run of an ssh made with `remote` or `password`, in order: its
-   * arguments, and whether its environment held the invented password.
+   * arguments, whether its environment held the invented password, and
+   * whether it named an askpass at all.
    */
-  sshRuns: () => { args: string[]; envHeldPassword: boolean }[];
+  sshRuns: () => { args: string[]; envHeldPassword: boolean; askpassSet: boolean }[];
   /** What the person's known hosts say of this server: its own key, nothing, or another key. */
   knownHosts: (state: "known" | "unknown" | "changed") => void;
   /** The stand-in for the person's known hosts, so a test can see it was not written. */
   knownHostsFile: string;
+  /** The private key this server lets in, for a settings line that signs in to it as a jump host. */
+  goodKey: string;
   /** What the agent holding the `agent` key answers each time it asks: it declines until told. */
   agentAnswers: (answer: "approve" | "decline") => void;
   /**
@@ -374,6 +381,7 @@ export async function startSshServer(
       downloads?: Record<string, string>;
       programs?: Record<string, string>;
       elsewhere?: boolean;
+      settings?: string[];
     } = {},
   ) => {
     made += 1;
@@ -381,6 +389,8 @@ export async function startSshServer(
     writeFileSync(
       settings,
       [
+        // First value wins in SSH's settings: a route's own lines come before the defaults.
+        ...(options.settings ?? []),
         "Host *",
         `  Port ${options.port ?? port}`,
         // The agent's key is named by its public half, as 1Password says to.
@@ -412,20 +422,25 @@ export async function startSshServer(
       script,
       [
         'const { spawn, spawnSync } = require("node:child_process");',
-        'const { appendFileSync } = require("node:fs");',
+        'const { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } = require("node:fs");',
         `const PASSWORD = ${JSON.stringify(options.password ?? null)};`,
         "let args = process.argv.slice(2);",
-        `appendFileSync(${JSON.stringify(runs)}, JSON.stringify({ args, envHeldPassword: PASSWORD !== null && Object.values(process.env).some((value) => typeof value === "string" && value.includes(PASSWORD)) }) + "\\n");`,
+        `appendFileSync(${JSON.stringify(runs)}, JSON.stringify({ args, askpassSet: process.env.SSH_ASKPASS !== undefined, envHeldPassword: PASSWORD !== null && Object.values(process.env).some((value) => typeof value === "string" && value.includes(PASSWORD)) }) + "\\n");`,
         "const env = { ...process.env };",
-        // The run that signs in with a password: asked as SSH asks, then
-        // signed in with the key the server lets in, never asking again.
+        // The run that signs in with a password: the real ssh first, over the
+        // same route and with the same remembered key, asking through an askpass
+        // that notes what was typed. This server can check no password, so when
+        // that was the invented one, it signs in again with the key the server
+        // lets in, never asking again.
         "if (PASSWORD !== null && args.includes('PubkeyAuthentication=no')) {",
-        "  const asked = spawnSync(process.env.SSH_ASKPASS, ['the password: '], { stdio: ['inherit', 'pipe', 'inherit'] });",
-        "  const typed = asked.status === 0 ? asked.stdout.toString('utf8').replace(/\\n$/, '') : null;",
-        "  if (typed !== PASSWORD) {",
-        "    process.stderr.write('Permission denied (publickey,password).\\n');",
-        "    process.exit(255);",
-        "  }",
+        `  const typedFile = ${JSON.stringify(join(dir, `typed-${made}`))};`,
+        "  rmSync(typedFile, { force: true });",
+        `  const noting = ${JSON.stringify(join(dir, `noting-askpass-${made}`))};`,
+        '  writeFileSync(noting, \'#!/bin/sh\\nA=$("$REAL_ASKPASS" "$@") || exit 1\\nprintf "%s" "$A" > "$TYPED_FILE"\\nprintf "%s\\\\n" "$A"\\n\', { mode: 0o700 });',
+        `  const first = spawnSync("/usr/bin/ssh", ["-F", ${JSON.stringify(settings)}, ...args], { stdio: "inherit", env: { ...env, REAL_ASKPASS: process.env.SSH_ASKPASS, TYPED_FILE: typedFile, SSH_ASKPASS: noting } });`,
+        "  const typed = existsSync(typedFile) ? readFileSync(typedFile, 'utf8') : null;",
+        "  rmSync(typedFile, { force: true });",
+        "  if (typed !== PASSWORD) process.exit(first.status ?? 255);",
         "  const asking = /^(PubkeyAuthentication|PreferredAuthentications|PasswordAuthentication|KbdInteractiveAuthentication|NumberOfPasswordPrompts|BatchMode|IdentityAgent)=/;",
         "  args = args.filter((arg, at) => !asking.test(arg) && !(arg === '-o' && asking.test(args[at + 1] ?? '')));",
         `  args = ['-o', 'BatchMode=yes', '-i', ${JSON.stringify(join(dir, "good"))}, ...args];`,
@@ -433,7 +448,7 @@ export async function startSshServer(
         "  delete env.SSH_ASKPASS_REQUIRE;",
         "}",
         // Asking SSH where it would connect carries no remote command.
-        "if (args.includes('-G')) {",
+        "if (args.includes('-G') || args.includes('-W')) {",
         `  const child = spawn("/usr/bin/ssh", ["-F", ${JSON.stringify(settings)}, ...args], { stdio: "inherit" });`,
         "  child.on('exit', (code) => { process.exitCode = code ?? 255; });",
         "  return;",
@@ -471,12 +486,20 @@ export async function startSshServer(
     ssh,
     knownHosts,
     knownHostsFile,
+    goodKey: join(dir, "good"),
     sshRuns: () =>
       existsSync(runs)
         ? readFileSync(runs, "utf8")
             .split("\n")
             .filter(Boolean)
-            .map((line) => JSON.parse(line) as { args: string[]; envHeldPassword: boolean })
+            .map(
+              (line) =>
+                JSON.parse(line) as {
+                  args: string[];
+                  envHeldPassword: boolean;
+                  askpassSet: boolean;
+                },
+            )
         : [],
     agentAnswers: (said) => writeFileSync(answer, `${said}\n`),
     agentRuns,

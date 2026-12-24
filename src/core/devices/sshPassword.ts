@@ -3,10 +3,12 @@ import { randomBytes } from "node:crypto";
 import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { RemoteLoginRefusal } from "@shared/remoteLogin";
+import type { RemoteLoginReach, RemoteLoginRefusal } from "@shared/remoteLogin";
 import { cutTextEnd } from "@shared/textCut";
+import { hostPlatform } from "../platform";
 import { FAR_SYSTEMS } from "./farSystems";
-import { SSH_FAILED, SSH_OPTIONS, type SshProgram, sshArguments, sshEnv } from "./ssh";
+import { shellWord } from "./joinCommand";
+import { runSsh, SSH_FAILED, SSH_OPTIONS, type SshProgram, sshArguments, sshEnv } from "./ssh";
 import { sshRefusal } from "./sshRefusal";
 
 /**
@@ -19,10 +21,17 @@ import { sshRefusal } from "./sshRefusal";
  * SSH asks for it through a small program of Firstmate's (`SSH_ASKPASS`),
  * which says so on SSH's own notes with a word only this run knows, then
  * reads it from SSH's input, which it shares, and hands it straight to SSH.
- * Firstmate writes it there once, only when that program asks, and only
- * before SSH has signed in, then ends that input. The remote command is a
- * fixed script that adds the public half to that user's `authorized_keys`.
+ * Firstmate writes it there once, only when that program asks, only after
+ * that SSH reported the remembered key matched, and only before SSH has
+ * signed in, then ends that input. The remote command is a fixed script that
+ * adds the public half to that user's `authorized_keys`. A route the
+ * person's settings give that address (a proxy command or jump hosts) is
+ * kept, as an isolated copy (`isolatedRoute`): the password never goes
+ * further than the one SSH that checks the key.
  */
+
+/** An address the settings give no route to: SSH goes straight there. */
+const DIRECT_ROUTE: readonly string[] = ["-o", "ProxyCommand=none", "-o", "ProxyJump=none"];
 
 /** How a Mac lets a user sign in with a password, as SSH names it. */
 export type PasswordMethod = "password" | "keyboard-interactive";
@@ -43,9 +52,14 @@ export function passwordMethods(stderr: string): PasswordMethod[] | null {
 /**
  * The options of the one run that types the password: `SSH_OPTIONS` asking
  * nothing but the password, once, with one method, its own connection (no
- * shared one, no proxy) and no key or agent offered.
+ * shared one) and no key or agent offered. `route` is the person's own
+ * route to that address, as `isolatedRoute` rebuilt it; with none, it
+ * reaches the address directly and no proxy setting applies.
  */
-export function passwordSshOptions(methods: readonly PasswordMethod[] | null): string[] {
+export function passwordSshOptions(
+  methods: readonly PasswordMethod[] | null,
+  route: readonly string[] = DIRECT_ROUTE,
+): string[] {
   const preferred = methods?.includes("password")
     ? "password"
     : methods?.length
@@ -55,10 +69,7 @@ export function passwordSshOptions(methods: readonly PasswordMethod[] | null): s
     ...SSH_OPTIONS.map((option) => (option === "BatchMode=yes" ? "BatchMode=no" : option)),
     "-o",
     "ControlPath=none",
-    "-o",
-    "ProxyCommand=none",
-    "-o",
-    "ProxyJump=none",
+    ...route,
     "-o",
     "PubkeyAuthentication=no",
     "-o",
@@ -113,7 +124,7 @@ export type PlaceKeyOutcome =
   | "off"
   /** A system Firstmate is not set up on over SSH. */
   | "other-system"
-  | { refusal: RemoteLoginRefusal };
+  | { refusal: RemoteLoginRefusal; reach?: RemoteLoginReach };
 
 export type PlaceKeyOptions = {
   ssh: SshProgram;
@@ -128,6 +139,64 @@ export type PlaceKeyOptions = {
   timeoutMs?: number;
 };
 
+/** What a helper on the route never inherits: nothing there may ask for, or be handed, the password. */
+const ROUTE_UNSET = ["-u", "SSH_ASKPASS", "-u", "SSH_ASKPASS_REQUIRE", "-u", "DISPLAY"];
+
+/**
+ * The route the password run takes to `address`, as the person's own SSH
+ * settings give it (`ssh -G`): a proxy command or jump hosts are kept, as a
+ * `ProxyCommand` of the run's own that starts them without `SSH_ASKPASS`,
+ * `SSH_ASKPASS_REQUIRE` or `DISPLAY` and with their stderr thrown away. The
+ * password is written only to the SSH that checks the remembered key, which
+ * reads it from its own input; a helper has none of that, and nothing a
+ * helper prints reaches the notes `placeOwnKey` reads (the sign-in note of a
+ * jump's own SSH would otherwise end the run before the password question).
+ * Jump hosts become one `ssh -W` helper of the same kind, signed in to as
+ * the settings say and never asked for a password. `unsafe` when a route
+ * cannot be rebuilt that way: a Windows PC has no `env -u`, and a jump host
+ * named like an option would be read as one.
+ */
+export async function isolatedRoute(
+  ssh: SshProgram,
+  address: string,
+): Promise<{ options: readonly string[] } | { unsafe: true }> {
+  const ran = await runSsh({ ssh, address, options: ["-G"], timeoutMs: 15_000 });
+  if (ran.code !== 0) return { options: DIRECT_ROUTE };
+  const command = /^proxycommand (?!none$)(.+)$/m.exec(ran.stdout)?.[1];
+  const jump = /^proxyjump (?!none$)(.+)$/m.exec(ran.stdout)?.[1];
+  if (command === undefined && jump === undefined) return { options: DIRECT_ROUTE };
+  if (hostPlatform() === "win32") return { unsafe: true };
+  const quiet = "2>/dev/null";
+  const helper = (words: string): string =>
+    `/usr/bin/env ${ROUTE_UNSET.join(" ")} ${words} ${quiet}`;
+  if (command !== undefined)
+    return {
+      options: [
+        "-o",
+        `ProxyCommand=${helper(`/bin/sh -c ${shellWord(command)}`)}`,
+        "-o",
+        "ProxyJump=none",
+      ],
+    };
+  const hops = (jump ?? "").split(",").map((hop) => hop.trim());
+  if (hops.some((hop) => hop === "" || hop.startsWith("-"))) return { unsafe: true };
+  const last = hops.pop() ?? "";
+  const words = [
+    ssh.program,
+    ...ssh.args,
+    "-o",
+    "BatchMode=yes",
+    "-W",
+    "[%h]:%p",
+    ...(hops.length > 0 ? ["-J", hops.join(",")] : []),
+    "--",
+    last,
+  ]
+    .map(shellWord)
+    .join(" ");
+  return { options: ["-o", `ProxyCommand=${helper(words)}`, "-o", "ProxyJump=none"] };
+}
+
 /** Places Firstmate's own key there with the password, typed at most once. */
 export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOutcome> {
   const { password } = options;
@@ -139,6 +208,18 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
   if (options.trusted.length === 0) {
     password.fill(0);
     return { refusal: "host-unknown" };
+  }
+  const alias = options.trusted
+    .find((option) => option.startsWith("HostKeyAlias="))
+    ?.slice("HostKeyAlias=".length);
+  if (!alias) {
+    password.fill(0);
+    return { refusal: "host-unknown" };
+  }
+  const route = await isolatedRoute(options.ssh, options.address);
+  if ("unsafe" in route) {
+    password.fill(0);
+    return { refusal: "unreachable", reach: { step: "route" } };
   }
   const nonce = randomBytes(16).toString("hex");
   const folder = mkdtempSync(join(tmpdir(), "infinitary-p-"));
@@ -162,7 +243,12 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       options.ssh,
       options.address,
       ["/bin/sh", "-c", PLACE, "firstmate", options.publicLine],
-      [...passwordSshOptions(options.methods), ...options.trusted],
+      [...passwordSshOptions(options.methods, route.options), ...options.trusted],
+    );
+    // SSH's own note that the key under that alias matched; the route's helpers cannot write it.
+    // i18n-exempt: SSH's own debug note, read and never shown
+    const pinnedNote = new RegExp(
+      `^debug1: Host '${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}' is known and matches the \\S+ host key\\.$`,
     );
     const env = { ...sshEnv(), SSH_ASKPASS: askpass, SSH_ASKPASS_REQUIRE: "force" };
     const ran = await new Promise<{
@@ -181,8 +267,18 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       let held = "";
       let typed = false;
       let signedIn = false;
+      let asked = false;
+      let pinned = false;
       const input = child.stdin;
       input?.on("error", () => {});
+      // The password goes only once this SSH has matched the remembered key and asks for it.
+      const type = () => {
+        if (typed || signedIn || !asked || !pinned || !input) return;
+        typed = true;
+        const once = Buffer.concat([password, Buffer.from("\n")]);
+        password.fill(0);
+        input.end(once, () => once.fill(0));
+      };
       const letGo = () => {
         password.fill(0);
         if (input && !input.writableEnded) input.end();
@@ -200,11 +296,12 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
           if (SIGNED_IN.test(line)) {
             signedIn = true;
             if (!typed) letGo();
-          } else if (line === `infinitary:askpass=${nonce}` && !typed && !signedIn && input) {
-            typed = true;
-            const once = Buffer.concat([password, Buffer.from("\n")]);
-            password.fill(0);
-            input.end(once, () => once.fill(0));
+          } else if (line === `infinitary:askpass=${nonce}`) {
+            asked = true;
+            type();
+          } else if (pinnedNote.test(line)) {
+            pinned = true;
+            type();
           }
         }
         if (held.length > KEEP_BYTES) held = "";

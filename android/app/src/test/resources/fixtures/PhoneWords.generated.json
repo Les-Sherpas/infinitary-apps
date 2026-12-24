@@ -2124,6 +2124,8 @@
   {"said":{"m":"devicesReachKeyUnread","a":{"address":"‹address›","port":"‹port›"}},"words":"Could not read the SSH key of ‹address› on port ‹port›."},
   {"said":{"m":"devicesReachNone","a":{"address":"‹address›"}},"words":"Could not reach ‹address›."},
   {"said":{"m":"devicesReachOrCommand"},"words":"Then ask again, or add it with Run a command there."},
+  {"said":{"m":"devicesReachRoute","a":{"address":"‹address›"}},"words":"Could not use the route your SSH settings give ‹address›, so no password was typed there."},
+  {"said":{"m":"devicesReachRouteWhy"},"words":"Typing it would have handed the password to the proxy or jump host on that route. Use a route Infinitary can keep apart."},
   {"said":{"m":"devicesReachSend","a":{"name":"‹name›"}},"words":"The connection to ‹name› dropped while sending Infinitary."},
   {"said":{"m":"devicesReachSignIn","a":{"address":"‹address›"}},"words":"Could not reach ‹address› to sign in, after reading its SSH key."},
   {"said":{"m":"devicesReachSignInPort","a":{"address":"‹address›","port":"‹port›"}},"words":"Could not reach ‹address› on port ‹port› to sign in, after reading its SSH key."},

@@ -313,6 +313,8 @@
   "devicesReachKeyUnread": "Der SSH-Schlüssel von {address} an Port {port} konnte nicht gelesen werden.",
   "devicesReachNone": "{address} ist nicht erreichbar.",
   "devicesReachOrCommand": "Frag dann erneut oder füge ihn mit „Dort einen Befehl ausführen“ hinzu.",
+  "devicesReachRoute": "Die Route, die deine SSH-Einstellungen für {address} festlegen, ließ sich nicht verwenden, deshalb wurde dort kein Passwort eingegeben.",
+  "devicesReachRouteWhy": "Dabei hätte der Proxy oder Jump-Host auf dieser Route das Passwort erhalten. Nutze eine Route, die Infinitary trennen kann.",
   "devicesReachSend": "Die Verbindung zu {name} ist beim Senden von Infinitary abgebrochen.",
   "devicesReachSignIn": "{address} war nach dem Lesen seines SSH-Schlüssels zum Anmelden nicht erreichbar.",
   "devicesReachSignInPort": "{address} war an Port {port} nach dem Lesen seines SSH-Schlüssels zum Anmelden nicht erreichbar.",

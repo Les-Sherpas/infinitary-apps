@@ -476,7 +476,29 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
 
 1. It runs only with the remembered check line (`hostTrustSshOptions`): with none, it is `host-unknown` and nothing starts.
    SSH checks the host key before it signs in, so a Mac that answers unlike the remembered one never sees the password.
-2. It asks nothing but the password, once: `BatchMode=no`, `PubkeyAuthentication=no`, `IdentityAgent=none`, one method (`password`, else `keyboard-interactive`), `NumberOfPasswordPrompts=1`, its own connection (`ControlPath=none`) and no proxy.
+2. It asks nothing but the password,
+   once:
+   `BatchMode=no`,
+   `PubkeyAuthentication=no`,
+   `IdentityAgent=none`,
+   one method (`password`,
+   else `keyboard-interactive`),
+   `NumberOfPasswordPrompts=1` and its own connection (`ControlPath=none`).
+   It keeps the route the captain's SSH settings give that address (`isolatedRoute`, `src/core/devices/sshPassword.ts`), read with `ssh -G`.
+   A `ProxyCommand` runs as the run's own `ProxyCommand` through `env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY` and a shell, with its stderr thrown away.
+   A `ProxyJump` becomes one `ssh -W` helper of the same kind, signed in to as the settings say and never asked for a password.
+   So no process on the route gets the askpass, or can write the notes the run reads: its sign-in note, such as a jump host's, would otherwise be read as this run's.
+   The password is written only after that same SSH said the remembered key matched under its alias (`Host '…' is known and matches`),
+   so a Mac that answers unlike it,
+   and a route that asks early,
+   never gets it.
+   A route this cannot rebuild safely,
+   a jump host named like an option or any proxy on a Windows PC,
+   is refused with nothing typed,
+   as `unreachable` with the step `route`:
+   "Could not use the route your SSH settings give sam@mini.local,
+   so no password was typed there."
+   Windows reads no key through a proxy either, so a proxied address never reaches this step there.
 3. The password is never an argument, in the environment or in a file.
    SSH asks for it through a small askpass script in a fresh 0700 folder (`SSH_ASKPASS`, `SSH_ASKPASS_REQUIRE=force`), which prints a word only this run knows on SSH's notes and reads one line from SSH's input, which it shares.
    Infinitary writes the password there once, only on that word and only before SSH says it signed in, then ends that input and zeroes its copy.

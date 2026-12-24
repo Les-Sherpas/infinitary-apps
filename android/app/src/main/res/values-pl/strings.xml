@@ -2539,6 +2539,8 @@
     <string name="devicesReachKeyUnread">Nie udało się odczytać klucza SSH spod adresu %1$s na porcie %2$s.</string>
     <string name="devicesReachNone">Nie udało się połączyć z adresem %1$s.</string>
     <string name="devicesReachOrCommand">Potem poproś ponownie albo dodaj go opcją „Uruchom tam polecenie”.</string>
+    <string name="devicesReachRoute">Nie można użyć trasy, którą ustawienia SSH wskazują dla %1$s, więc nie wpisano tam żadnego hasła.</string>
+    <string name="devicesReachRouteWhy">Wpisanie go przekazałoby hasło serwerowi proxy lub hostowi pośredniczącemu na tej trasie. Użyj trasy, którą Infinitary potrafi odizolować.</string>
     <string name="devicesReachSend">Połączenie z komputerem %1$s zostało zerwane podczas wysyłania Infinitary.</string>
     <string name="devicesReachSignIn">Po odczytaniu klucza SSH nie udało się połączyć z adresem %1$s, aby się zalogować.</string>
     <string name="devicesReachSignInPort">Po odczytaniu klucza SSH nie udało się połączyć z adresem %1$s na porcie %2$s, aby się zalogować.</string>

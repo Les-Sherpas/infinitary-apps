@@ -2086,6 +2086,8 @@ public enum PhoneMessages {
     public static func `devicesReachKeyUnread`(`address`: String, `port`: String) -> String { PhoneWords.format("devicesReachKeyUnread", [`address`, `port`]) }
     public static func `devicesReachNone`(`address`: String) -> String { PhoneWords.format("devicesReachNone", [`address`]) }
     public static func `devicesReachOrCommand`() -> String { PhoneWords.format("devicesReachOrCommand", []) }
+    public static func `devicesReachRoute`(`address`: String) -> String { PhoneWords.format("devicesReachRoute", [`address`]) }
+    public static func `devicesReachRouteWhy`() -> String { PhoneWords.format("devicesReachRouteWhy", []) }
     public static func `devicesReachSend`(`name`: String) -> String { PhoneWords.format("devicesReachSend", [`name`]) }
     public static func `devicesReachSignIn`(`address`: String) -> String { PhoneWords.format("devicesReachSignIn", [`address`]) }
     public static func `devicesReachSignInPort`(`address`: String, `port`: String) -> String { PhoneWords.format("devicesReachSignInPort", [`address`, `port`]) }
@@ -11535,6 +11537,8 @@ extension PhoneWords {
         "devicesReachKeyUnread": ["address", "port"],
         "devicesReachNone": ["address"],
         "devicesReachOrCommand": [],
+        "devicesReachRoute": ["address"],
+        "devicesReachRouteWhy": [],
         "devicesReachSend": ["name"],
         "devicesReachSignIn": ["address"],
         "devicesReachSignInPort": ["address", "port"],

@@ -1990,6 +1990,8 @@
 "devicesReachKeyUnread" = "无法在端口 %2$@ 读取 %1$@ 的 SSH 密钥。";
 "devicesReachNone" = "无法连接 %1$@。";
 "devicesReachOrCommand" = "然后再请求一次，或通过“在那里运行命令”添加它。";
+"devicesReachRoute" = "无法使用你的 SSH 设置为 %1$@ 指定的路由，所以没有在那里输入密码。";
+"devicesReachRouteWhy" = "输入密码会把它交给该路由上的代理或跳板主机。请使用 Infinitary 能隔离的路由。";
 "devicesReachSend" = "发送 Infinitary 时，与 %1$@ 的连接断开了。";
 "devicesReachSignIn" = "读取 SSH 密钥后，无法连接 %1$@ 进行登录。";
 "devicesReachSignInPort" = "读取 SSH 密钥后，无法通过端口 %2$@ 连接 %1$@ 进行登录。";
