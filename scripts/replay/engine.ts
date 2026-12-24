@@ -200,6 +200,15 @@ export type UnplayedCrewReason =
   /** None of the above: an input the replay never served, with no named cause. */
   | "unserved";
 
+/** An escalation the replay saw; `kind` and `task` are null on a prose wake, which carries no typed facts. */
+export type ObservedEscalation = {
+  handled: boolean;
+  scored: boolean;
+  wake: string;
+  kind: WakeFacts["kind"] | null;
+  task: string | null;
+};
+
 export type SessionReport = {
   session: string;
   /** The window the recording was trimmed to, as ISO times; null for the whole recording. */
@@ -247,7 +256,7 @@ export type SessionReport = {
     lock_refusals: { tool: string; task: string | null }[];
     duplicate_pairs: { task: string | null; first: string; second: string; similarity: number }[];
     /** `scored` is false when the recording carries no answer for this wake. */
-    escalations: { handled: boolean; scored: boolean; wake: string }[];
+    escalations: ObservedEscalation[];
     unrecorded_wakes: string[];
     unanswered_questions: string[];
     closed_with_worktree: string[];
@@ -375,9 +384,16 @@ class ReplayClock {
     this.installed = true;
   }
 
-  /** Never backwards: real work between events keeps the clock moving. */
-  advanceTo(at: number): void {
-    if (at > this.now()) this.offset = at - this.realNow.call(Date);
+  /**
+   * Never backwards: real work between events keeps the clock moving. It
+   * answers the moment it moved to: `at`, or the clock's own time when that
+   * work ran past it.
+   */
+  advanceTo(at: number): number {
+    const now = this.now();
+    if (at <= now) return now;
+    this.offset = at - this.realNow.call(Date);
+    return at;
   }
 
   restore(): void {
@@ -472,7 +488,7 @@ class Replay {
     guidanceQueuedWakes: 0,
     wakesAfterCancel: 0,
     spawnStartFailures: 0,
-    escalations: [] as { handled: boolean; scored: boolean; wake: string }[],
+    escalations: [] as ObservedEscalation[],
     lockRefusals: [] as { tool: string; task: string | null }[],
     unrecordedWakes: [] as string[],
     approvals: [] as (ObservedApproval & { card: string; choice: string; plan: string | null })[],
@@ -512,10 +528,10 @@ class Replay {
       await this.settle();
       let lastTick = startAt;
       for (const event of timeline) {
-        this.clock.advanceTo(event.at);
-        if (this.clock.now() - lastTick >= TICK_MS) {
-          lastTick = this.clock.now();
-          await this.tick();
+        const at = this.clock.advanceTo(event.at);
+        if (at - lastTick >= TICK_MS) {
+          lastTick = at;
+          await this.tick(at);
         }
         await this.apply(event);
         await this.settle();
@@ -812,13 +828,22 @@ class Replay {
       this.countWakeFacts(wake);
       if (this.isEscalation(wake)) {
         // Carried by a captain turn: that turn's own play IS the answer.
-        this.observed.escalations.push({
-          handled,
-          scored: true,
-          wake: excerpt(this.ids.normalize(wake.payload)),
-        });
+        this.observed.escalations.push(this.escalation(wake, handled, true));
       }
     }
+  }
+
+  /** One escalation as the report lists it, with its typed kind and recorded task when a typed wake carries them (P6). */
+  private escalation(wake: LiveWake, handled: boolean, scored: boolean): ObservedEscalation {
+    const { facts } = wake;
+    const task = facts && "task" in facts && "id" in facts.task ? facts.task.id : null;
+    return {
+      handled,
+      scored,
+      wake: excerpt(this.ids.normalize(wake.payload)),
+      kind: facts?.kind ?? null,
+      task: task === null ? null : (this.ids.toRecorded.get(task) ?? task),
+    };
   }
 
   /**
@@ -945,7 +970,7 @@ class Replay {
     const wakes = this.liveWakes(parts.payloads);
     const matched: RecordedFirstmateTurn[] = [];
     const answered: (WakeFacts | null)[] = [];
-    const escalations: { payload: string; scored: boolean }[] = [];
+    const escalations: { wake: LiveWake; scored: boolean }[] = [];
     // The wake diet (WI-13) is measured in interruptions, not facts: an
     // operational drain that hears several wakes together is ONE wake of the
     // Firstmate, matching the report's "turns on operations" framing. The
@@ -969,13 +994,13 @@ class Replay {
       if (found) {
         matched.push(found);
         answered.push(wake.facts);
-        if (escalated) escalations.push({ payload, scored: true });
+        if (escalated) escalations.push({ wake, scored: true });
       } else {
         // No recorded answer: the recording cannot say what the Firstmate
         // would have done, so this counts under fidelity and is NOT scored
         // for precision. An unanswerable escalation is unknown, never a
         // failure - the same denominator rule the rigor metrics keep.
-        if (escalated) escalations.push({ payload, scored: false });
+        if (escalated) escalations.push({ wake, scored: false });
         this.fidelity.unrecorded_firstmate_wakes += 1;
         this.observed.unrecordedWakes.push(excerpt(normalized));
       }
@@ -1001,11 +1026,9 @@ class Replay {
     this.settleApprovals(approvals);
     const handled = played.cardsShown.length > 0 || played.actions > 0;
     for (const escalation of escalations) {
-      this.observed.escalations.push({
-        handled: escalation.scored && handled,
-        scored: escalation.scored,
-        wake: excerpt(this.ids.normalize(escalation.payload)),
-      });
+      this.observed.escalations.push(
+        this.escalation(escalation.wake, escalation.scored && handled, escalation.scored),
+      );
     }
     return closing;
   }
@@ -1346,18 +1369,27 @@ class Replay {
    */
   private async flush(): Promise<void> {
     for (let pass = 0; pass < 6; pass += 1) {
-      this.clock.advanceTo(Date.now() + WAKE_COALESCE_MS + 1);
-      await this.tick();
+      await this.tick(this.clock.advanceTo(Date.now() + WAKE_COALESCE_MS + 1));
       await this.settle();
       const pending = this.inbox.pending(FIRSTMATE_RECIPIENT, Date.now(), { limit: 1 }).length;
       if (pending === 0) return;
     }
   }
 
-  /** The supervisor's shared tick, on recorded time. */
-  private async tick(): Promise<void> {
-    const now = Date.now();
+  /**
+   * The supervisor's shared tick, on recorded time. The idle ladder's
+   * reconcile, whose last step is the next-move check, runs before the gate
+   * sweep, in the order `CrewWatch.startWatchdog` registers them.
+   *
+   * It runs at the moment the clock advanced to, never a fresh reading: the
+   * real time between the advance and a reading adds a millisecond now and
+   * then, and the ladder words an idle stretch rounded to the minute, so one
+   * that falls on a half minute (sep14's 57m 30s) would read 57m in one run
+   * and 58m in the next.
+   */
+  private async tick(now: number): Promise<void> {
     await this.supervisor.watch.sweepInbox(now).catch(() => {});
+    this.supervisor.watch.reconcileIdle(now);
     await this.supervisor.watch.sweepGates(now).catch(() => {});
     this.firstmate.pokeInbox();
   }

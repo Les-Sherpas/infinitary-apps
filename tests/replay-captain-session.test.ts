@@ -783,7 +783,23 @@ describe("the nine frustration modes (report.md section 2.2)", () => {
   });
 
   it("F9 noise as work: escalations, guidance wakes, and wakes after a cancel stay down", () => {
-    expect(sep14.metrics.escalations.value).toBeLessThan(10);
+    // The replay's tick runs the idle ladder (INF-15681), which wakes the
+    // first mate twice about an idle crewmate before its stall card
+    // (docs/report-sort.md, "The idle ladder"); sep14 holds no turns for
+    // most of its idle crewmates, so nothing answers their nudges. Those
+    // wakes are capped per task; every other escalation stays under the
+    // bar the evening was held to.
+    const ladder = sep14.details.escalations.filter(
+      (escalation) => escalation.kind === "idle-stall",
+    );
+    const others = sep14.details.escalations.filter(
+      (escalation) => escalation.kind !== "idle-stall",
+    );
+    expect(others.length).toBeLessThan(10);
+    const perTask = new Map<string | null, number>();
+    for (const wake of ladder) perTask.set(wake.task, (perTask.get(wake.task) ?? 0) + 1);
+    expect(perTask.has(null)).toBe(false);
+    expect([...perTask.values()].every((wakes) => wakes <= 2)).toBe(true);
     expect(sep14.metrics.guidance_queued_wakes.value).toBe(0);
     expect(sep14.metrics.wakes_after_cancel.value).toBe(0);
     expect(sep14.metrics.op_wakes_per_captain_turn.value).toBeLessThan(1);
