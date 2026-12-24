@@ -7,10 +7,9 @@ import type { SessionFileLook, SessionFileRead } from "./sessionReader";
  * SQLite databases, and the transcripts they index, on a thread of their
  * own, for a store whose disk work the main thread must never wait on: the
  * completion journal (`SessionCompletionStore`), which reads a crewmate's
- * transcript as it grows and commits what it found, and the start's read of
- * the live tasks (`readLiveTasksAhead`). Each read and each commit waits for
- * the disk, and on a busy disk those waits held the whole app (the alpha.205
- * freeze record).
+ * transcript as it grows and commits what it found. Each read and each
+ * commit waits for the disk, and on a busy disk those waits held the whole
+ * app (the alpha.205 freeze record).
  *
  * - One thread runs every database's work and every read, one ask at a
  *   time, in the order asked, so a write asked before another is kept
