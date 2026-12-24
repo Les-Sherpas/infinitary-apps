@@ -22,6 +22,8 @@ source:
     "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#decision-models":
+    "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -252,6 +254,14 @@ Le travail de l’équipage et les résumés de ses conversations suivent ce cho
 
 Chaque réponse de Grok indique la vitesse à laquelle elle a été servie, et le panneau du modèle indique la vitesse que Grok a servie en dernier au cours de la dernière journée.
 Quand la vitesse choisie n’est pas disponible, la tâche utilise **Standard** sur le même modèle et le même compte, et en explique la raison dans son Activité.
+
+## Modèles de décision {#decision-models}
+
+Dans Réglages → **Intelligence** → **Modèles** → **Décisions**, vous choisissez le modèle qui répond aux questions de décision d’Infinitary, comme le type de travail d’une tâche.
+Chaque choix y figure en clair : **Automatique**, votre modèle placé le moins cher ; **Un modèle précis** parmi vos modèles placés ; **Jev** de TypeSafe et **Gemini Decision 1** de Google, chacun avec votre propre clé ; et les modèles de décision d’**OpenRouter** et d’**OpenCode Go**, avec le nombre que chacun propose.
+Un choix que vous ne pouvez pas encore utiliser dit ce qu’il lui faut, comme une clé ou une connexion, et son bouton lance cette étape.
+Quand le choix enregistré ne peut pas encore répondre, la ligne en haut du groupe le dit, avec le modèle qui répond d’ici là.
+Voyez [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#decision-models-you-turn-on) pour ce qu’un modèle que vous activez reçoit.
 
 ## Quand une allocation est épuisée {#when-an-allowance-runs-out}
 

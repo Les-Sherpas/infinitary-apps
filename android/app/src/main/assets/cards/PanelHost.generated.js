@@ -165123,40 +165123,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Each new task in a project with tags is checked against those tags, and gets the tags it fits. It reads the task's title, goal and your words, its project and the task it is part of.`;
   }
-  function settingsDecisionsActions() {
+  function settingsDecisionsAddKey(input2) {
+    const vendor = input2.vendor;
     switch (currentLanguage()) {
       case "ar":
-        return `إجراءات نموذج القرارات`;
+        return `إضافة مفتاح ${vendor}`;
       case "cs":
-        return `Akce modelu pro rozhodování`;
+        return `Přidat klíč od ${vendor}`;
       case "de":
-        return `Aktionen für das Entscheidungsmodell`;
+        return `${vendor}-Schlüssel hinzufügen`;
       case "es":
-        return `Acciones del modelo de decisiones`;
+        return `Añadir una clave de ${vendor}`;
       case "fr":
-        return `Actions du modèle de décision`;
+        return `Ajouter une clé ${vendor}`;
       case "ja":
-        return `判断用モデルの操作`;
+        return `${vendor} キーを追加`;
       case "ko":
-        return `결정 모델 동작`;
+        return `${vendor} 키 추가`;
       case "pl":
-        return `Działania modelu decyzji`;
+        return `Dodaj klucz ${vendor}`;
       case "pt-BR":
-        return `Ações do modelo de decisão`;
+        return `Adicionar uma chave do ${vendor}`;
       case "ru":
-        return `Действия модели решений`;
+        return `Добавить ключ ${vendor}`;
       case "vi":
-        return `Thao tác với mô hình quyết định`;
+        return `Thêm khóa ${vendor}`;
       case "zh-Hans":
-        return `决定模型操作`;
+        return `添加 ${vendor} 密钥`;
       case "zh-Hant":
-        return `決定模型動作`;
+        return `新增 ${vendor} 金鑰`;
       case "en-XA":
-        return `[Ðéçîšîöñ ɱöðéļ áçţîöñš ~~~~~~~~]`;
+        return `[Åðð á ${vendor} ķéý ~~~~]`;
       case "ar-XB":
-        return `‮Decision model actions‬`;
+        return `‮Add a ‬${vendor}‮ key‬`;
     }
-    return `Decision model actions`;
+    return `Add a ${vendor} key`;
   }
   function settingsDecisionsAnswerActionAllow() {
     switch (currentLanguage()) {
@@ -166586,6 +166587,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `auto · your cheapest slotted model`;
   }
+  function settingsDecisionsAutoName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تلقائي`;
+      case "cs":
+        return `Automaticky`;
+      case "de":
+        return `Automatisch`;
+      case "es":
+        return `Automático`;
+      case "fr":
+        return `Automatique`;
+      case "ja":
+        return `自動`;
+      case "ko":
+        return `자동`;
+      case "pl":
+        return `Automatycznie`;
+      case "pt-BR":
+        return `Automático`;
+      case "ru":
+        return `Авто`;
+      case "vi":
+        return `Tự động`;
+      case "zh-Hans":
+        return `自动`;
+      case "zh-Hant":
+        return `自動`;
+      case "en-XA":
+        return `[Åûţö ~~]`;
+      case "ar-XB":
+        return `‮Auto‬`;
+    }
+    return `Auto`;
+  }
+  function settingsDecisionsAutoNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجيب أرخص نموذج وضعته في مستوى`;
+      case "cs":
+        return `Odpovídá váš nejlevnější zařazený model`;
+      case "de":
+        return `Dein günstigstes eingeordnetes Modell antwortet`;
+      case "es":
+        return `Responde tu modelo más barato con nivel asignado`;
+      case "fr":
+        return `Votre modèle le moins cher placé dans un niveau répond`;
+      case "ja":
+        return `レベル内で最も安いモデルが答えます`;
+      case "ko":
+        return `수준에 둔 모델 중 가장 저렴한 모델이 답해요`;
+      case "pl":
+        return `Odpowiada twój najtańszy model przypisany do poziomu`;
+      case "pt-BR":
+        return `Seu modelo mais barato com nível responde`;
+      case "ru":
+        return `Отвечает самая дешёвая из ваших моделей на уровнях`;
+      case "vi":
+        return `Mô hình rẻ nhất trong các mức của bạn trả lời`;
+      case "zh-Hans":
+        return `由级别中最便宜的模型回答`;
+      case "zh-Hant":
+        return `由等級中最便宜的模型回答`;
+      case "en-XA":
+        return `[Ýöûŕ çĥéáþéšţ þļáçéð ɱöðéļ áñšŵéŕš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your cheapest placed model answers‬`;
+    }
+    return `Your cheapest placed model answers`;
+  }
   function settingsDecisionsCannotAnswer() {
     switch (currentLanguage()) {
       case "ar":
@@ -166979,6 +167050,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `chosen model unavailable · decisions go unanswered`;
   }
+  function settingsDecisionsConnect(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ربط ${provider}`;
+      case "cs":
+        return `Připojit ${provider}`;
+      case "de":
+        return `${provider} verbinden`;
+      case "es":
+        return `Conectar ${provider}`;
+      case "fr":
+        return `Connecter ${provider}`;
+      case "ja":
+        return `${provider} を接続`;
+      case "ko":
+        return `${provider} 연결`;
+      case "pl":
+        return `Połącz ${provider}`;
+      case "pt-BR":
+        return `Conectar ${provider}`;
+      case "ru":
+        return `Подключить ${provider}`;
+      case "vi":
+        return `Kết nối ${provider}`;
+      case "zh-Hans":
+        return `连接 ${provider}`;
+      case "zh-Hant":
+        return `連接 ${provider}`;
+      case "en-XA":
+        return `[Çöññéçţ ${provider} ~~~]`;
+      case "ar-XB":
+        return `‮Connect ‬${provider}`;
+    }
+    return `Connect ${provider}`;
+  }
   function settingsDecisionsDisclosureChoice() {
     switch (currentLanguage()) {
       case "ar":
@@ -167229,6 +167336,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Decisions`;
   }
+  function settingsDecisionsKeyActions(input2) {
+    const vendor = input2.vendor;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجراءات مفتاح ${vendor}`;
+      case "cs":
+        return `Akce klíče od ${vendor}`;
+      case "de":
+        return `Aktionen für den ${vendor}-Schlüssel`;
+      case "es":
+        return `Acciones de la clave de ${vendor}`;
+      case "fr":
+        return `Actions de la clé ${vendor}`;
+      case "ja":
+        return `${vendor} キーの操作`;
+      case "ko":
+        return `${vendor} 키 작업`;
+      case "pl":
+        return `Działania klucza ${vendor}`;
+      case "pt-BR":
+        return `Ações da chave do ${vendor}`;
+      case "ru":
+        return `Действия с ключом ${vendor}`;
+      case "vi":
+        return `Thao tác với khóa ${vendor}`;
+      case "zh-Hans":
+        return `${vendor} 密钥操作`;
+      case "zh-Hant":
+        return `${vendor} 金鑰操作`;
+      case "en-XA":
+        return `[${vendor} ķéý áçţîöñš ~~~~]`;
+      case "ar-XB":
+        return `${vendor}‮ key actions‬`;
+    }
+    return `${vendor} key actions`;
+  }
   function settingsDecisionsKeyLabel(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
@@ -167336,40 +167479,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your ${vendor} key`;
   }
-  function settingsDecisionsKeyRejected() {
+  function settingsDecisionsKeySaving() {
     switch (currentLanguage()) {
       case "ar":
-        return `رُفض المفتاح · يُستخدم أحد نماذجك`;
+        return `جارٍ حفظ المفتاح…`;
       case "cs":
-        return `klíč odmítnut · používá se jeden z vašich vlastních modelů`;
+        return `Ukládám klíč…`;
       case "de":
-        return `Schlüssel abgelehnt · eines deiner eigenen Modelle wird verwendet`;
+        return `Schlüssel wird aufbewahrt…`;
       case "es":
-        return `clave rechazada · se usa uno de tus propios modelos`;
+        return `Guardando la clave…`;
       case "fr":
-        return `clé refusée · un de vos propres modèles est utilisé`;
+        return `Enregistrement de la clé…`;
       case "ja":
-        return `キーが拒否されました · 自分のモデルの1つを使用中`;
+        return `キーを保管しています…`;
       case "ko":
-        return `키 거부됨 · 선장님의 모델 중 하나 사용 중`;
+        return `키를 보관하는 중…`;
       case "pl":
-        return `klucz odrzucony · używany jest jeden z twoich własnych modeli`;
+        return `Zachowuję klucz…`;
       case "pt-BR":
-        return `chave recusada · usando um dos seus próprios modelos`;
+        return `Guardando a chave…`;
       case "ru":
-        return `ключ отклонён · используется одна из ваших моделей`;
+        return `Сохраняю ключ…`;
       case "vi":
-        return `khóa bị từ chối · đang dùng một trong các mô hình của bạn`;
+        return `Đang giữ khóa…`;
       case "zh-Hans":
-        return `密钥被拒绝 · 正在使用你自己的一个模型`;
+        return `正在保存密钥…`;
       case "zh-Hant":
-        return `金鑰被拒 · 正在使用你自己的一個模型`;
+        return `正在保存金鑰…`;
       case "en-XA":
-        return `[ķéý ŕéĵéçţéð · ûšîñĝ öñé öƒ ýöûŕ öŵñ ɱöðéļš ~~~~~~~~~~~~~~~]`;
+        return `[Ķééþîñĝ ţĥé ķéý… ~~~~~~]`;
       case "ar-XB":
-        return `‮key rejected · using one of your own models‬`;
+        return `‮Keeping the key…‬`;
     }
-    return `key rejected · using one of your own models`;
+    return `Keeping the key…`;
   }
   function settingsDecisionsKeysFrom(input2) {
     const url = input2.url;
@@ -167555,6 +167698,173 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${model} · ${vendor} · on`;
   }
+  function settingsDecisionsLiveVoiceKeyApart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتاح Gemini المحفوظ للصوت المباشر منفصل؛ تستخدم القرارات المفتاح المضاف هنا فقط`;
+      case "cs":
+        return `Klíč Gemini pro Živý hlas je uložený zvlášť; rozhodování používá jen klíč přidaný zde`;
+      case "de":
+        return `Der Gemini-Schlüssel für Live-Sprache bleibt getrennt; Entscheidungen nutzen nur einen hier hinzugefügten Schlüssel`;
+      case "es":
+        return `Tu clave de Gemini de Voz en vivo se guarda aparte; las decisiones solo usan una clave añadida aquí`;
+      case "fr":
+        return `Votre clé Gemini de Voix en direct est gardée à part ; les décisions n’utilisent qu’une clé ajoutée ici`;
+      case "ja":
+        return `ライブ音声の Gemini キーは別に保管されます。判断ではここで追加したキーだけを使います`;
+      case "ko":
+        return `실시간 음성의 Gemini 키는 따로 보관돼요. 결정에는 여기서 추가한 키만 써요`;
+      case "pl":
+        return `Klucz Gemini dla Głosu na żywo jest przechowywany osobno; decyzje używają tylko klucza dodanego tutaj`;
+      case "pt-BR":
+        return `Sua chave do Gemini da Voz ao vivo fica separada; as decisões usam só uma chave adicionada aqui`;
+      case "ru":
+        return `Ключ Gemini для Живого голоса хранится отдельно; решения используют только ключ, добавленный здесь`;
+      case "vi":
+        return `Khóa Gemini của Giọng nói trực tiếp được giữ riêng; quyết định chỉ dùng khóa thêm ở đây`;
+      case "zh-Hans":
+        return `实时语音的 Gemini 密钥单独保存；决定只使用在这里添加的密钥`;
+      case "zh-Hant":
+        return `即時語音的 Gemini 金鑰另外保存；決定只使用在這裡新增的金鑰`;
+      case "en-XA":
+        return `[Ýöûŕ Ļîṽé ṽöîçé Ĝéɱîñî ķéý îš ķéþţ áþáŕţ; Ðéçîšîöñš šþéñðš öñļý á ķéý áððéð ĥéŕé ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your Live voice Gemini key is kept apart; Decisions spends only a key added here‬`;
+    }
+    return `Your Live voice Gemini key is kept apart; Decisions spends only a key added here`;
+  }
+  function settingsDecisionsModelCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} نموذج قرارات`;
+          case "one":
+            return `نموذج قرارات واحد`;
+          case "two":
+            return `نموذجا قرارات`;
+          case "few":
+            return `${count} نماذج قرارات`;
+          case "many":
+            return `${count} نموذجًا للقرارات`;
+          default:
+            return `${count} نموذج قرارات`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} model pro rozhodování`;
+          case "few":
+            return `${count} modely pro rozhodování`;
+          case "many":
+            return `${count} modelu pro rozhodování`;
+          default:
+            return `${count} modelů pro rozhodování`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Entscheidungsmodell`;
+          default:
+            return `${count} Entscheidungsmodelle`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} modelo de decisiones`;
+          case "many":
+            return `${count} de modelos de decisiones`;
+          default:
+            return `${count} modelos de decisiones`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} modèle de décision`;
+          case "many":
+            return `${count} de modèles de décision`;
+          default:
+            return `${count} modèles de décision`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `判断用モデル ${count} 個`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `결정 모델 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} model decyzji`;
+          case "few":
+            return `${count} modele decyzji`;
+          case "many":
+            return `${count} modeli decyzji`;
+          default:
+            return `${count} modelu decyzji`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} modelo de decisão`;
+          case "many":
+            return `${count} de modelos de decisão`;
+          default:
+            return `${count} modelos de decisão`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} модель решений`;
+          case "few":
+            return `${count} модели решений`;
+          case "many":
+            return `${count} моделей решений`;
+          default:
+            return `${count} модели решений`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} mô hình quyết định`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个决定模型`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個決定模型`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ðéçîšîöñ ɱöðéļ ~~~~~]`;
+          default:
+            return `[${count} ðéçîšîöñ ɱöðéļš ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ decision model‬`;
+          default:
+            return `${count}‮ decision models‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} decision model`;
+      default:
+        return `${count} decision models`;
+    }
+  }
   function settingsDecisionsModelPrice(input2) {
     const model = input2.model;
     const price = input2.price;
@@ -167592,6 +167902,114 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${model} · $${price} / million input tokens`;
   }
+  function settingsDecisionsNativeAbout(input2) {
+    const vendor = input2.vendor;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجيب بمفتاحك الخاص من ${vendor}`;
+      case "cs":
+        return `Odpovídá s vaším vlastním klíčem od ${vendor}`;
+      case "de":
+        return `Antwortet mit deinem eigenen ${vendor}-Schlüssel`;
+      case "es":
+        return `Responde con tu propia clave de ${vendor}`;
+      case "fr":
+        return `Répond avec votre propre clé ${vendor}`;
+      case "ja":
+        return `あなた自身の ${vendor} キーで答えます`;
+      case "ko":
+        return `내 ${vendor} 키로 답해요`;
+      case "pl":
+        return `Odpowiada z twoim własnym kluczem ${vendor}`;
+      case "pt-BR":
+        return `Responde com sua própria chave do ${vendor}`;
+      case "ru":
+        return `Отвечает с вашим собственным ключом ${vendor}`;
+      case "vi":
+        return `Trả lời bằng khóa ${vendor} của riêng bạn`;
+      case "zh-Hans":
+        return `用你自己的 ${vendor} 密钥回答`;
+      case "zh-Hant":
+        return `用你自己的 ${vendor} 金鑰回答`;
+      case "en-XA":
+        return `[Åñšŵéŕš ŵîţĥ ýöûŕ öŵñ ${vendor} ķéý ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Answers with your own ‬${vendor}‮ key‬`;
+    }
+    return `Answers with your own ${vendor} key`;
+  }
+  function settingsDecisionsNeedKey(input2) {
+    const vendor = input2.vendor;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى مفتاح API لـ ${vendor} محفوظ في الأسرار للقرارات`;
+      case "cs":
+        return `Potřebuje klíč API od ${vendor} uložený v Tajných údajích pro rozhodování`;
+      case "de":
+        return `Braucht einen ${vendor}-API-Schlüssel, unter Geheimnisse für Entscheidungen aufbewahrt`;
+      case "es":
+        return `Necesita una clave de API de ${vendor}, guardada en Secretos para decisiones`;
+      case "fr":
+        return `Nécessite une clé API ${vendor}, gardée dans Secrets pour les décisions`;
+      case "ja":
+        return `判断用にシークレットに保管した ${vendor} API キーが必要です`;
+      case "ko":
+        return `결정용으로 비밀 정보에 보관한 ${vendor} API 키가 필요해요`;
+      case "pl":
+        return `Wymaga klucza API ${vendor} przechowywanego w Sekretach dla decyzji`;
+      case "pt-BR":
+        return `Precisa de uma chave de API do ${vendor}, guardada em Segredos para decisões`;
+      case "ru":
+        return `Нужен ключ API ${vendor}, сохранённый в Секретах для решений`;
+      case "vi":
+        return `Cần một khóa API ${vendor}, được giữ trong Bí mật cho quyết định`;
+      case "zh-Hans":
+        return `需要一个 ${vendor} API 密钥，保存在机密中供决定使用`;
+      case "zh-Hant":
+        return `需要一組 ${vendor} API 金鑰，保存在機密中供決定使用`;
+      case "en-XA":
+        return `[Ñééðš á ${vendor} ÅÞÎ ķéý, ķéþţ îñ Šéçŕéţš ƒöŕ Ðéçîšîöñš ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs a ‬${vendor}‮ API key, kept in Secrets for Decisions‬`;
+    }
+    return `Needs a ${vendor} API key, kept in Secrets for Decisions`;
+  }
+  function settingsDecisionsNeedSignIn(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى تسجيل الدخول إلى ${provider}`;
+      case "cs":
+        return `Potřebuje přihlášení k ${provider}`;
+      case "de":
+        return `Braucht eine Anmeldung bei ${provider}`;
+      case "es":
+        return `Necesita un inicio de sesión de ${provider}`;
+      case "fr":
+        return `Nécessite une connexion ${provider}`;
+      case "ja":
+        return `${provider} のサインインが必要です`;
+      case "ko":
+        return `${provider} 로그인이 필요해요`;
+      case "pl":
+        return `Wymaga logowania u dostawcy ${provider}`;
+      case "pt-BR":
+        return `Precisa de um login do ${provider}`;
+      case "ru":
+        return `Нужен вход в ${provider}`;
+      case "vi":
+        return `Cần đăng nhập ${provider}`;
+      case "zh-Hans":
+        return `需要 ${provider} 登录`;
+      case "zh-Hant":
+        return `需要 ${provider} 登入`;
+      case "en-XA":
+        return `[Ñééðš á šîĝñ-îñ ţö ${provider} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs a sign-in to ‬${provider}`;
+    }
+    return `Needs a sign-in to ${provider}`;
+  }
   function settingsDecisionsPicker() {
     switch (currentLanguage()) {
       case "ar":
@@ -167626,6 +168044,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Choose the model that answers decisions‬`;
     }
     return `Choose the model that answers decisions`;
+  }
+  function settingsDecisionsProviderAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر أحد نماذجه، ولكلٍّ سعره لكل مليون رمز إدخال`;
+      case "cs":
+        return `Vyberte jeden z jeho modelů, každý s cenou za milion vstupních tokenů`;
+      case "de":
+        return `Wähle eines seiner Modelle, jedes mit Preis pro Million Eingabe-Tokens`;
+      case "es":
+        return `Elige uno de sus modelos, cada uno con su precio por millón de tokens de entrada`;
+      case "fr":
+        return `Choisissez un de ses modèles, chacun avec son prix par million de jetons d'entrée`;
+      case "ja":
+        return `モデルをひとつ選びます。それぞれ入力 100 万トークンあたりの価格つきです`;
+      case "ko":
+        return `모델 하나를 고르세요. 각각 입력 토큰 100만 개당 가격이 붙어 있어요`;
+      case "pl":
+        return `Wybierz jeden z jego modeli, każdy z ceną za milion tokenów wejściowych`;
+      case "pt-BR":
+        return `Escolha um dos modelos, cada um com preço por milhão de tokens de entrada`;
+      case "ru":
+        return `Выберите одну из его моделей, у каждой цена за миллион входных токенов`;
+      case "vi":
+        return `Chọn một mô hình của nó, mỗi mô hình có giá cho mỗi triệu token đầu vào`;
+      case "zh-Hans":
+        return `选择其中一个模型，每个都按每百万输入 token 标价`;
+      case "zh-Hant":
+        return `選擇其中一個模型，每個都按每百萬輸入 token 標價`;
+      case "en-XA":
+        return `[Þîçķ öñé öƒ îţš ɱöðéļš, éáçĥ þŕîçéð þéŕ ɱîļļîöñ îñþûţ ţöķéñš ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick one of its models, each priced per million input tokens‬`;
+    }
+    return `Pick one of its models, each priced per million input tokens`;
   }
   function settingsDecisionsProviderChoice() {
     switch (currentLanguage()) {
@@ -167812,42 +168265,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${model} (${vendor}) answers Infinitary's decision questions through ${provider}, like your other models. Questions can include task details, your replies, nearby conversation and code. Turning it on asks it one test question with none of your words.`;
   }
-  function settingsDecisionsProviderUnavailable(input2) {
-    const provider = input2.provider;
-    switch (currentLanguage()) {
-      case "ar":
-        return `${provider} غير متاح · يُستخدم أحد نماذجك`;
-      case "cs":
-        return `Poskytovatel ${provider} není dostupný · používá se jeden z vašich vlastních modelů`;
-      case "de":
-        return `${provider} nicht verfügbar · eines deiner eigenen Modelle wird verwendet`;
-      case "es":
-        return `${provider} no disponible · se usa uno de tus propios modelos`;
-      case "fr":
-        return `${provider} indisponible · un de vos propres modèles est utilisé`;
-      case "ja":
-        return `${provider} を利用できません · 自分のモデルの1つを使用中`;
-      case "ko":
-        return `${provider} 사용 불가 · 선장님의 모델 중 하나 사용 중`;
-      case "pl":
-        return `dostawca ${provider} niedostępny · używany jest jeden z twoich własnych modeli`;
-      case "pt-BR":
-        return `${provider} indisponível · usando um dos seus próprios modelos`;
-      case "ru":
-        return `провайдер ${provider} недоступен · используется одна из ваших моделей`;
-      case "vi":
-        return `${provider} không khả dụng · đang dùng một trong các mô hình của bạn`;
-      case "zh-Hans":
-        return `${provider} 不可用 · 正在使用你自己的一个模型`;
-      case "zh-Hant":
-        return `無法使用 ${provider} · 正在使用你自己的一個模型`;
-      case "en-XA":
-        return `[${provider} ûñáṽáîļáƀļé · ûšîñĝ öñé öƒ ýöûŕ öŵñ ɱöðéļš ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `${provider}‮ unavailable · using one of your own models‬`;
-    }
-    return `${provider} unavailable · using one of your own models`;
-  }
   function settingsDecisionsRemove(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
@@ -167920,6 +168337,252 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Replace ${model} key`;
   }
+  function settingsDecisionsSpecificName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نموذج محدد`;
+      case "cs":
+        return `Konkrétní model`;
+      case "de":
+        return `Ein bestimmtes Modell`;
+      case "es":
+        return `Un modelo específico`;
+      case "fr":
+        return `Un modèle précis`;
+      case "ja":
+        return `特定のモデル`;
+      case "ko":
+        return `특정 모델`;
+      case "pl":
+        return `Konkretny model`;
+      case "pt-BR":
+        return `Um modelo específico`;
+      case "ru":
+        return `Определённая модель`;
+      case "vi":
+        return `Một mô hình cụ thể`;
+      case "zh-Hans":
+        return `指定模型`;
+      case "zh-Hant":
+        return `指定模型`;
+      case "en-XA":
+        return `[Å šþéçîƒîç ɱöðéļ ~~~~~~]`;
+      case "ar-XB":
+        return `‮A specific model‬`;
+    }
+    return `A specific model`;
+  }
+  function settingsDecisionsSpecificNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أحد النماذج التي وضعتها في مستوى`;
+      case "cs":
+        return `Jeden z vašich zařazených modelů`;
+      case "de":
+        return `Eines deiner eingeordneten Modelle`;
+      case "es":
+        return `Uno de tus modelos con nivel asignado`;
+      case "fr":
+        return `Un de vos modèles placés dans un niveau`;
+      case "ja":
+        return `レベル内のモデルのひとつ`;
+      case "ko":
+        return `수준에 둔 모델 중 하나`;
+      case "pl":
+        return `Jeden z twoich modeli przypisanych do poziomu`;
+      case "pt-BR":
+        return `Um dos seus modelos com nível`;
+      case "ru":
+        return `Одна из ваших моделей на уровнях`;
+      case "vi":
+        return `Một trong các mô hình trong các mức của bạn`;
+      case "zh-Hans":
+        return `级别中的一个模型`;
+      case "zh-Hant":
+        return `等級中的一個模型`;
+      case "en-XA":
+        return `[Öñé öƒ ýöûŕ þļáçéð ɱöðéļš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One of your placed models‬`;
+    }
+    return `One of your placed models`;
+  }
+  function settingsDecisionsSpecificPicked(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${model} · أحد النماذج التي وضعتها في مستوى`;
+      case "cs":
+        return `${model} · jeden z vašich zařazených modelů`;
+      case "de":
+        return `${model} · eines deiner eingeordneten Modelle`;
+      case "es":
+        return `${model} · uno de tus modelos con nivel asignado`;
+      case "fr":
+        return `${model} · un de vos modèles placés dans un niveau`;
+      case "ja":
+        return `${model} · レベル内のモデルのひとつ`;
+      case "ko":
+        return `${model} · 수준에 둔 모델 중 하나`;
+      case "pl":
+        return `${model} · jeden z twoich modeli przypisanych do poziomu`;
+      case "pt-BR":
+        return `${model} · um dos seus modelos com nível`;
+      case "ru":
+        return `${model} · одна из ваших моделей на уровнях`;
+      case "vi":
+        return `${model} · một trong các mô hình trong các mức của bạn`;
+      case "zh-Hans":
+        return `${model} · 级别中的一个模型`;
+      case "zh-Hant":
+        return `${model} · 等級中的一個模型`;
+      case "en-XA":
+        return `[${model} · öñé öƒ ýöûŕ þļáçéð ɱöðéļš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ · one of your placed models‬`;
+    }
+    return `${model} · one of your placed models`;
+  }
+  function settingsDecisionsStateKeyKept() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المفتاح محفوظ`;
+      case "cs":
+        return `klíč uložen`;
+      case "de":
+        return `Schlüssel aufbewahrt`;
+      case "es":
+        return `clave guardada`;
+      case "fr":
+        return `clé gardée`;
+      case "ja":
+        return `キーを保管済み`;
+      case "ko":
+        return `키 보관됨`;
+      case "pl":
+        return `klucz zachowany`;
+      case "pt-BR":
+        return `chave guardada`;
+      case "ru":
+        return `ключ сохранён`;
+      case "vi":
+        return `đã giữ khóa`;
+      case "zh-Hans":
+        return `密钥已保存`;
+      case "zh-Hant":
+        return `金鑰已保存`;
+      case "en-XA":
+        return `[ķéý ķéþţ ~~~]`;
+      case "ar-XB":
+        return `‮key kept‬`;
+    }
+    return `key kept`;
+  }
+  function settingsDecisionsStateKeyRejected() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رُفض المفتاح`;
+      case "cs":
+        return `klíč odmítnut`;
+      case "de":
+        return `Schlüssel abgelehnt`;
+      case "es":
+        return `clave rechazada`;
+      case "fr":
+        return `clé refusée`;
+      case "ja":
+        return `キーが拒否されました`;
+      case "ko":
+        return `키가 거부됨`;
+      case "pl":
+        return `klucz odrzucony`;
+      case "pt-BR":
+        return `chave recusada`;
+      case "ru":
+        return `ключ отклонён`;
+      case "vi":
+        return `khóa bị từ chối`;
+      case "zh-Hans":
+        return `密钥被拒`;
+      case "zh-Hant":
+        return `金鑰被拒`;
+      case "en-XA":
+        return `[ķéý ŕéĵéçţéð ~~~~]`;
+      case "ar-XB":
+        return `‮key rejected‬`;
+    }
+    return `key rejected`;
+  }
+  function settingsDecisionsStateLocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير متصل`;
+      case "cs":
+        return `nepřipojeno`;
+      case "de":
+        return `nicht verbunden`;
+      case "es":
+        return `sin conectar`;
+      case "fr":
+        return `non connecté`;
+      case "ja":
+        return `未接続`;
+      case "ko":
+        return `연결 안 됨`;
+      case "pl":
+        return `niepołączony`;
+      case "pt-BR":
+        return `não conectado`;
+      case "ru":
+        return `не подключён`;
+      case "vi":
+        return `chưa kết nối`;
+      case "zh-Hans":
+        return `未连接`;
+      case "zh-Hant":
+        return `未連線`;
+      case "en-XA":
+        return `[ñöţ çöññéçţéð ~~~~~]`;
+      case "ar-XB":
+        return `‮not connected‬`;
+    }
+    return `not connected`;
+  }
+  function settingsDecisionsStateReady() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جاهز`;
+      case "cs":
+        return `připraveno`;
+      case "de":
+        return `bereit`;
+      case "es":
+        return `listo`;
+      case "fr":
+        return `prêt`;
+      case "ja":
+        return `準備完了`;
+      case "ko":
+        return `준비됨`;
+      case "pl":
+        return `gotowy`;
+      case "pt-BR":
+        return `pronto`;
+      case "ru":
+        return `готов`;
+      case "vi":
+        return `sẵn sàng`;
+      case "zh-Hans":
+        return `就绪`;
+      case "zh-Hant":
+        return `就緒`;
+      case "en-XA":
+        return `[ŕéáðý ~~]`;
+      case "ar-XB":
+        return `‮ready‬`;
+    }
+    return `ready`;
+  }
   function settingsDecisionsSubtitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -167954,42 +168617,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Efficient decision making‬`;
     }
     return `Efficient decision making`;
-  }
-  function settingsDecisionsTurnOff(input2) {
-    const model = input2.model;
-    switch (currentLanguage()) {
-      case "ar":
-        return `إيقاف ${model}`;
-      case "cs":
-        return `Vypnout ${model}`;
-      case "de":
-        return `${model} ausschalten`;
-      case "es":
-        return `Desactivar ${model}`;
-      case "fr":
-        return `Désactiver ${model}`;
-      case "ja":
-        return `${model} をオフにする`;
-      case "ko":
-        return `${model} 끄기`;
-      case "pl":
-        return `Wyłącz model ${model}`;
-      case "pt-BR":
-        return `Desativar ${model}`;
-      case "ru":
-        return `Выключить ${model}`;
-      case "vi":
-        return `Tắt ${model}`;
-      case "zh-Hans":
-        return `关闭 ${model}`;
-      case "zh-Hant":
-        return `關閉 ${model}`;
-      case "en-XA":
-        return `[Ţûŕñ öƒƒ ${model} ~~~]`;
-      case "ar-XB":
-        return `‮Turn off ‬${model}`;
-    }
-    return `Turn off ${model}`;
   }
   function settingsDecisionsTurnOnThrough(input2) {
     const model = input2.model;
@@ -168028,78 +168655,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Turn on ${model} through ${provider}`;
   }
-  function settingsDecisionsUseAuto() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `استخدام الاختيار التلقائي`;
-      case "cs":
-        return `Automaticky`;
-      case "de":
-        return `Automatisch`;
-      case "es":
-        return `Usar automático`;
-      case "fr":
-        return `Utiliser le mode automatique`;
-      case "ja":
-        return `自動を使う`;
-      case "ko":
-        return `자동 사용`;
-      case "pl":
-        return `Wybieraj automatycznie`;
-      case "pt-BR":
-        return `Usar automático`;
-      case "ru":
-        return `Выбирать автоматически`;
-      case "vi":
-        return `Dùng chế độ tự động`;
-      case "zh-Hans":
-        return `使用自动`;
-      case "zh-Hant":
-        return `使用自動`;
-      case "en-XA":
-        return `[Ûšé áûţö ~~~]`;
-      case "ar-XB":
-        return `‮Use auto‬`;
-    }
-    return `Use auto`;
-  }
-  function settingsDecisionsUseNative(input2) {
-    const model = input2.model;
-    const vendor = input2.vendor;
-    switch (currentLanguage()) {
-      case "ar":
-        return `استخدام ${model} (${vendor})`;
-      case "cs":
-        return `Použít ${model} (${vendor})`;
-      case "de":
-        return `${model} verwenden (${vendor})`;
-      case "es":
-        return `Usar ${model} (${vendor})`;
-      case "fr":
-        return `Utiliser ${model} (${vendor})`;
-      case "ja":
-        return `${model}（${vendor}）を使う`;
-      case "ko":
-        return `${model} 사용(${vendor})`;
-      case "pl":
-        return `Używaj modelu ${model} (${vendor})`;
-      case "pt-BR":
-        return `Usar ${model} (${vendor})`;
-      case "ru":
-        return `Использовать ${model} (${vendor})`;
-      case "vi":
-        return `Dùng ${model} (${vendor})`;
-      case "zh-Hans":
-        return `使用 ${model}（${vendor}）`;
-      case "zh-Hant":
-        return `使用 ${model}（${vendor}）`;
-      case "en-XA":
-        return `[Ûšé ${model} (${vendor}) ~~~]`;
-      case "ar-XB":
-        return `‮Use ‬${model}‮ (‬${vendor}‮)‬`;
-    }
-    return `Use ${model} (${vendor})`;
-  }
   function settingsDecisionsUseOperation(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
@@ -168135,42 +168690,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Ask ‬${model}‮ Infinitary's decision questions‬`;
     }
     return `Ask ${model} Infinitary's decision questions`;
-  }
-  function settingsDecisionsUseProvider(input2) {
-    const provider = input2.provider;
-    switch (currentLanguage()) {
-      case "ar":
-        return `استخدام نموذج قرارات من ${provider}`;
-      case "cs":
-        return `Použít model pro rozhodování od poskytovatele ${provider}`;
-      case "de":
-        return `Ein Entscheidungsmodell von ${provider} verwenden`;
-      case "es":
-        return `Usar un modelo de decisiones de ${provider}`;
-      case "fr":
-        return `Utiliser un modèle de décision ${provider}`;
-      case "ja":
-        return `${provider} の判断用モデルを使う`;
-      case "ko":
-        return `${provider} 결정 모델 사용`;
-      case "pl":
-        return `Używaj modelu decyzji od dostawcy ${provider}`;
-      case "pt-BR":
-        return `Usar um modelo de decisão do ${provider}`;
-      case "ru":
-        return `Использовать модель решений от ${provider}`;
-      case "vi":
-        return `Dùng mô hình quyết định từ ${provider}`;
-      case "zh-Hans":
-        return `使用 ${provider} 决定模型`;
-      case "zh-Hant":
-        return `使用 ${provider} 決定模型`;
-      case "en-XA":
-        return `[Ûšé á ðéçîšîöñ ɱöðéļ ƒŕöɱ ${provider} ~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Use a decision model from ‬${provider}`;
-    }
-    return `Use a decision model from ${provider}`;
   }
   function settingsDecisionsUseReason(input2) {
     const model = input2.model;
@@ -168242,41 +168761,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The answers to Infinitary's questions‬`;
     }
     return `The answers to Infinitary's questions`;
-  }
-  function settingsDecisionsUseSpecific() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `استخدام نموذج محدد`;
-      case "cs":
-        return `Použít konkrétní model`;
-      case "de":
-        return `Ein bestimmtes Modell verwenden`;
-      case "es":
-        return `Usar un modelo específico`;
-      case "fr":
-        return `Utiliser un modèle précis`;
-      case "ja":
-        return `特定のモデルを使う`;
-      case "ko":
-        return `특정 모델 사용`;
-      case "pl":
-        return `Używaj konkretnego modelu`;
-      case "pt-BR":
-        return `Usar um modelo específico`;
-      case "ru":
-        return `Использовать определённую модель`;
-      case "vi":
-        return `Dùng một mô hình cụ thể`;
-      case "zh-Hans":
-        return `使用指定模型`;
-      case "zh-Hant":
-        return `使用指定模型`;
-      case "en-XA":
-        return `[Ûšé á šþéçîƒîç ɱöðéļ ~~~~~~~]`;
-      case "ar-XB":
-        return `‮Use a specific model‬`;
-    }
-    return `Use a specific model`;
   }
   function settingsDecisionsUses() {
     switch (currentLanguage()) {
@@ -168526,6 +169010,296 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Turn on ‬${name}`;
     }
     return `Turn on ${name}`;
+  }
+  function settingsDecisionsWaitsApproval(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اخترت ${model} · يجيب أرخص نموذج وضعته في مستوى إلى أن تشغّله`;
+      case "cs":
+        return `Vybrali jste ${model} · odpovídá váš nejlevnější zařazený model, dokud ho nezapnete`;
+      case "de":
+        return `Du hast ${model} gewählt · dein günstigstes eingeordnetes Modell antwortet, bis du es einschaltest`;
+      case "es":
+        return `Elegiste ${model} · responde tu modelo más barato con nivel asignado hasta que lo actives`;
+      case "fr":
+        return `Vous avez choisi ${model} · votre modèle le moins cher placé dans un niveau répond jusqu'à ce que vous l'activiez`;
+      case "ja":
+        return `あなたが選んだのは ${model} · オンにするまでレベル内で最も安いモデルが答えます`;
+      case "ko":
+        return `${model}을(를) 골랐어요 · 켤 때까지 수준에 둔 모델 중 가장 저렴한 모델이 답해요`;
+      case "pl":
+        return `Wybrano ${model} · odpowiada twój najtańszy model przypisany do poziomu, dopóki go nie włączysz`;
+      case "pt-BR":
+        return `Você escolheu ${model} · seu modelo mais barato com nível responde até que você o ative`;
+      case "ru":
+        return `Вы выбрали ${model} · отвечает самая дешёвая из ваших моделей на уровнях, пока вы её не включите`;
+      case "vi":
+        return `Bạn đã chọn ${model} · mô hình rẻ nhất trong các mức của bạn trả lời cho đến khi bạn bật nó`;
+      case "zh-Hans":
+        return `你选择了 ${model} · 在你打开它之前，由级别中最便宜的模型回答`;
+      case "zh-Hant":
+        return `你選擇了 ${model} · 在你開啟它之前，由等級中最便宜的模型回答`;
+      case "en-XA":
+        return `[Ýöû çĥöšé ${model} · ýöûŕ çĥéáþéšţ þļáçéð ɱöðéļ áñšŵéŕš ûñţîļ ýöû ţûŕñ îţ öñ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You chose ‬${model}‮ · your cheapest placed model answers until you turn it on‬`;
+    }
+    return `You chose ${model} · your cheapest placed model answers until you turn it on`;
+  }
+  function settingsDecisionsWaitsKey(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اخترت ${model} · يجيب أرخص نموذج وضعته في مستوى إلى أن يُضاف مفتاحه`;
+      case "cs":
+        return `Vybrali jste ${model} · odpovídá váš nejlevnější zařazený model, dokud nepřidáte jeho klíč`;
+      case "de":
+        return `Du hast ${model} gewählt · dein günstigstes eingeordnetes Modell antwortet, bis sein Schlüssel hinzugefügt ist`;
+      case "es":
+        return `Elegiste ${model} · responde tu modelo más barato con nivel asignado hasta que se añada su clave`;
+      case "fr":
+        return `Vous avez choisi ${model} · votre modèle le moins cher placé dans un niveau répond jusqu'à ce que sa clé soit ajoutée`;
+      case "ja":
+        return `あなたが選んだのは ${model} · キーを追加するまでレベル内で最も安いモデルが答えます`;
+      case "ko":
+        return `${model}을(를) 골랐어요 · 키를 추가할 때까지 수준에 둔 모델 중 가장 저렴한 모델이 답해요`;
+      case "pl":
+        return `Wybrano ${model} · odpowiada twój najtańszy model przypisany do poziomu, dopóki nie dodasz jego klucza`;
+      case "pt-BR":
+        return `Você escolheu ${model} · seu modelo mais barato com nível responde até que a chave dele seja adicionada`;
+      case "ru":
+        return `Вы выбрали ${model} · отвечает самая дешёвая из ваших моделей на уровнях, пока не добавите её ключ`;
+      case "vi":
+        return `Bạn đã chọn ${model} · mô hình rẻ nhất trong các mức của bạn trả lời cho đến khi khóa của nó được thêm`;
+      case "zh-Hans":
+        return `你选择了 ${model} · 在添加它的密钥之前，由级别中最便宜的模型回答`;
+      case "zh-Hant":
+        return `你選擇了 ${model} · 在新增它的金鑰之前，由等級中最便宜的模型回答`;
+      case "en-XA":
+        return `[Ýöû çĥöšé ${model} · ýöûŕ çĥéáþéšţ þļáçéð ɱöðéļ áñšŵéŕš ûñţîļ îţš ķéý îš áððéð ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You chose ‬${model}‮ · your cheapest placed model answers until its key is added‬`;
+    }
+    return `You chose ${model} · your cheapest placed model answers until its key is added`;
+  }
+  function settingsDecisionsWaitsKeyRejected(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اخترت ${model} · يجيب أرخص نموذج وضعته في مستوى إلى أن يُستبدل مفتاحه`;
+      case "cs":
+        return `Vybrali jste ${model} · odpovídá váš nejlevnější zařazený model, dokud nenahradíte jeho klíč`;
+      case "de":
+        return `Du hast ${model} gewählt · dein günstigstes eingeordnetes Modell antwortet, bis sein Schlüssel ersetzt ist`;
+      case "es":
+        return `Elegiste ${model} · responde tu modelo más barato con nivel asignado hasta que se reemplace su clave`;
+      case "fr":
+        return `Vous avez choisi ${model} · votre modèle le moins cher placé dans un niveau répond jusqu'à ce que sa clé soit remplacée`;
+      case "ja":
+        return `あなたが選んだのは ${model} · キーを差し替えるまでレベル内で最も安いモデルが答えます`;
+      case "ko":
+        return `${model}을(를) 골랐어요 · 키를 바꿀 때까지 수준에 둔 모델 중 가장 저렴한 모델이 답해요`;
+      case "pl":
+        return `Wybrano ${model} · odpowiada twój najtańszy model przypisany do poziomu, dopóki nie zastąpisz jego klucza`;
+      case "pt-BR":
+        return `Você escolheu ${model} · seu modelo mais barato com nível responde até que a chave dele seja trocada`;
+      case "ru":
+        return `Вы выбрали ${model} · отвечает самая дешёвая из ваших моделей на уровнях, пока не замените её ключ`;
+      case "vi":
+        return `Bạn đã chọn ${model} · mô hình rẻ nhất trong các mức của bạn trả lời cho đến khi khóa của nó được thay`;
+      case "zh-Hans":
+        return `你选择了 ${model} · 在替换它的密钥之前，由级别中最便宜的模型回答`;
+      case "zh-Hant":
+        return `你選擇了 ${model} · 在替換它的金鑰之前，由等級中最便宜的模型回答`;
+      case "en-XA":
+        return `[Ýöû çĥöšé ${model} · ýöûŕ çĥéáþéšţ þļáçéð ɱöðéļ áñšŵéŕš ûñţîļ îţš ķéý îš ŕéþļáçéð ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You chose ‬${model}‮ · your cheapest placed model answers until its key is replaced‬`;
+    }
+    return `You chose ${model} · your cheapest placed model answers until its key is replaced`;
+  }
+  function settingsDecisionsWaitsListed(input2) {
+    const model = input2.model;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اخترت ${model} · يجيب أرخص نموذج وضعته في مستوى إلى أن يعرضه ${provider} مجددًا`;
+      case "cs":
+        return `Vybrali jste ${model} · odpovídá váš nejlevnější zařazený model, dokud ho ${provider} znovu neuvede`;
+      case "de":
+        return `Du hast ${model} gewählt · dein günstigstes eingeordnetes Modell antwortet, bis ${provider} es wieder führt`;
+      case "es":
+        return `Elegiste ${model} · responde tu modelo más barato con nivel asignado hasta que ${provider} vuelva a ofrecerlo`;
+      case "fr":
+        return `Vous avez choisi ${model} · votre modèle le moins cher placé dans un niveau répond jusqu'à ce que ${provider} le propose de nouveau`;
+      case "ja":
+        return `あなたが選んだのは ${model} · ${provider} がまた載せるまでレベル内で最も安いモデルが答えます`;
+      case "ko":
+        return `${model}을(를) 골랐어요 · ${provider}에 다시 나올 때까지 수준에 둔 모델 중 가장 저렴한 모델이 답해요`;
+      case "pl":
+        return `Wybrano ${model} · odpowiada twój najtańszy model przypisany do poziomu, dopóki ${provider} znowu go nie poda`;
+      case "pt-BR":
+        return `Você escolheu ${model} · seu modelo mais barato com nível responde até que o ${provider} volte a listá-lo`;
+      case "ru":
+        return `Вы выбрали ${model} · отвечает самая дешёвая из ваших моделей на уровнях, пока ${provider} снова её не предложит`;
+      case "vi":
+        return `Bạn đã chọn ${model} · mô hình rẻ nhất trong các mức của bạn trả lời cho đến khi ${provider} có lại nó`;
+      case "zh-Hans":
+        return `你选择了 ${model} · 在${provider} 重新列出它之前，由级别中最便宜的模型回答`;
+      case "zh-Hant":
+        return `你選擇了 ${model} · 在${provider} 重新列出它之前，由等級中最便宜的模型回答`;
+      case "en-XA":
+        return `[Ýöû çĥöšé ${model} · ýöûŕ çĥéáþéšţ þļáçéð ɱöðéļ áñšŵéŕš ûñţîļ ${provider} ļîšţš îţ áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You chose ‬${model}‮ · your cheapest placed model answers until ‬${provider}‮ lists it again‬`;
+    }
+    return `You chose ${model} · your cheapest placed model answers until ${provider} lists it again`;
+  }
+  function settingsDecisionsWaitsSignIn(input2) {
+    const model = input2.model;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اخترت ${model} · يجيب أرخص نموذج وضعته في مستوى إلى أن تسجّل الدخول إلى ${provider}`;
+      case "cs":
+        return `Vybrali jste ${model} · odpovídá váš nejlevnější zařazený model, dokud se nepřihlásíte k ${provider}`;
+      case "de":
+        return `Du hast ${model} gewählt · dein günstigstes eingeordnetes Modell antwortet, bis du bei ${provider} angemeldet bist`;
+      case "es":
+        return `Elegiste ${model} · responde tu modelo más barato con nivel asignado hasta que inicies sesión en ${provider}`;
+      case "fr":
+        return `Vous avez choisi ${model} · votre modèle le moins cher placé dans un niveau répond jusqu'à ce que vous soyez connecté à ${provider}`;
+      case "ja":
+        return `あなたが選んだのは ${model} · ${provider} にサインインするまでレベル内で最も安いモデルが答えます`;
+      case "ko":
+        return `${model}을(를) 골랐어요 · ${provider}에 로그인할 때까지 수준에 둔 모델 중 가장 저렴한 모델이 답해요`;
+      case "pl":
+        return `Wybrano ${model} · odpowiada twój najtańszy model przypisany do poziomu, dopóki nie zalogujesz się u dostawcy ${provider}`;
+      case "pt-BR":
+        return `Você escolheu ${model} · seu modelo mais barato com nível responde até que você faça login no ${provider}`;
+      case "ru":
+        return `Вы выбрали ${model} · отвечает самая дешёвая из ваших моделей на уровнях, пока вы не войдёте в ${provider}`;
+      case "vi":
+        return `Bạn đã chọn ${model} · mô hình rẻ nhất trong các mức của bạn trả lời cho đến khi bạn đăng nhập ${provider}`;
+      case "zh-Hans":
+        return `你选择了 ${model} · 在登录 ${provider}之前，由级别中最便宜的模型回答`;
+      case "zh-Hant":
+        return `你選擇了 ${model} · 在登入 ${provider}之前，由等級中最便宜的模型回答`;
+      case "en-XA":
+        return `[Ýöû çĥöšé ${model} · ýöûŕ çĥéáþéšţ þļáçéð ɱöðéļ áñšŵéŕš ûñţîļ ${provider} îš šîĝñéð îñ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You chose ‬${model}‮ · your cheapest placed model answers until ‬${provider}‮ is signed in‬`;
+    }
+    return `You chose ${model} · your cheapest placed model answers until ${provider} is signed in`;
+  }
+  function settingsDecisionsWhyNoModels(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعرض ${provider} أي نموذج قرارات لتسجيل دخولك الآن.`;
+      case "cs":
+        return `${provider} teď pro vaše přihlášení neuvádí žádný model pro rozhodování.`;
+      case "de":
+        return `${provider} führt für deine Anmeldung gerade kein Entscheidungsmodell.`;
+      case "es":
+        return `${provider} no ofrece ningún modelo de decisiones para tu inicio de sesión ahora mismo.`;
+      case "fr":
+        return `${provider} ne propose aucun modèle de décision pour votre connexion en ce moment.`;
+      case "ja":
+        return `${provider} は今、あなたのサインインで使える判断用モデルを載せていません。`;
+      case "ko":
+        return `${provider}에 지금 내 로그인으로 쓸 수 있는 결정 모델이 없어요.`;
+      case "pl":
+        return `${provider} nie podaje teraz żadnego modelu decyzji dla twojego logowania.`;
+      case "pt-BR":
+        return `O ${provider} não lista nenhum modelo de decisão para o seu login agora.`;
+      case "ru":
+        return `${provider} сейчас не предлагает ни одной модели решений для вашего входа.`;
+      case "vi":
+        return `${provider} hiện không có mô hình quyết định nào cho đăng nhập của bạn.`;
+      case "zh-Hans":
+        return `${provider} 目前没有为你的登录列出任何决定模型。`;
+      case "zh-Hant":
+        return `${provider} 目前沒有為你的登入列出任何決定模型。`;
+      case "en-XA":
+        return `[${provider} ļîšţš ñö ðéçîšîöñ ɱöðéļ ƒöŕ ýöûŕ šîĝñ-îñ ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${provider}‮ lists no decision model for your sign-in right now.‬`;
+    }
+    return `${provider} lists no decision model for your sign-in right now.`;
+  }
+  function settingsDecisionsWhyPaused(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تسجيل دخولك إلى ${provider} متوقف ضمن «الذكاء».`;
+      case "cs":
+        return `Vaše přihlášení k ${provider} je v Inteligenci vypnuté.`;
+      case "de":
+        return `Deine ${provider}-Anmeldung ist unter Intelligenz ausgeschaltet.`;
+      case "es":
+        return `Tu inicio de sesión de ${provider} está desactivado en Inteligencia.`;
+      case "fr":
+        return `Votre connexion ${provider} est désactivée dans Intelligence.`;
+      case "ja":
+        return `${provider} のサインインは「インテリジェンス」でオフになっています。`;
+      case "ko":
+        return `${provider} 로그인이 지능에서 꺼져 있어요.`;
+      case "pl":
+        return `Twoje logowanie u dostawcy ${provider} jest wyłączone w Inteligencji.`;
+      case "pt-BR":
+        return `Seu login de ${provider} está desativado em Inteligência.`;
+      case "ru":
+        return `Ваш вход у провайдера ${provider} выключен в разделе «Интеллект».`;
+      case "vi":
+        return `Đăng nhập ${provider} của bạn đang bị tắt trong Trí tuệ.`;
+      case "zh-Hans":
+        return `你的 ${provider} 登录已在智能中关闭。`;
+      case "zh-Hant":
+        return `你的 ${provider} 登入已在「智慧等級」中關閉。`;
+      case "en-XA":
+        return `[Ýöûŕ ${provider} šîĝñ-îñ îš ţûŕñéð öƒƒ îñ Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your ‬${provider}‮ sign-in is turned off in Intelligence.‬`;
+    }
+    return `Your ${provider} sign-in is turned off in Intelligence.`;
+  }
+  function settingsDecisionsWhySignedOut(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُجّل خروجك من ${provider}. سجّل الدخول مرة أخرى ضمن «الذكاء».`;
+      case "cs":
+        return `Vaše přihlášení k ${provider} je odhlášené. Přihlaste se znovu v Inteligenci.`;
+      case "de":
+        return `Deine ${provider}-Anmeldung ist abgemeldet. Melde dich unter Intelligenz erneut an.`;
+      case "es":
+        return `Tu inicio de sesión de ${provider} se cerró. Vuelve a iniciar sesión en Inteligencia.`;
+      case "fr":
+        return `Votre connexion ${provider} est déconnectée. Reconnectez-vous dans Intelligence.`;
+      case "ja":
+        return `${provider} のサインインはサインアウトされています。「インテリジェンス」でもう一度サインインしてください。`;
+      case "ko":
+        return `${provider} 로그인이 로그아웃되었어요. 지능에서 다시 로그인하세요.`;
+      case "pl":
+        return `Wylogowano cię u dostawcy ${provider}. Zaloguj się ponownie w Inteligencji.`;
+      case "pt-BR":
+        return `Seu login de ${provider} foi encerrado. Faça login de novo em Inteligência.`;
+      case "ru":
+        return `Вы вышли из аккаунта провайдера ${provider}. Войдите снова в разделе «Интеллект».`;
+      case "vi":
+        return `Đăng nhập ${provider} của bạn đã bị đăng xuất. Đăng nhập lại trong Trí tuệ.`;
+      case "zh-Hans":
+        return `你的 ${provider} 登录已退出。请在智能中重新登录。`;
+      case "zh-Hant":
+        return `你的 ${provider} 登入已登出。請在「智慧等級」中重新登入。`;
+      case "en-XA":
+        return `[Ýöûŕ ${provider} šîĝñ-îñ îš šîĝñéð öûţ. Šîĝñ îñ áĝáîñ îñ Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your ‬${provider}‮ sign-in is signed out. Sign in again in Intelligence.‬`;
+    }
+    return `Your ${provider} sign-in is signed out. Sign in again in Intelligence.`;
   }
   function settingsDevicesAbilities() {
     switch (currentLanguage()) {
@@ -207631,6 +208405,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Restore saved pins‬`;
     }
     return `Restore saved pins`;
+  }
+  function settingsModelsSaving() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ الحفظ…`;
+      case "cs":
+        return `Ukládám…`;
+      case "de":
+        return `Wird gespeichert…`;
+      case "es":
+        return `Guardando…`;
+      case "fr":
+        return `Enregistrement…`;
+      case "ja":
+        return `保存しています…`;
+      case "ko":
+        return `저장하는 중…`;
+      case "pl":
+        return `Zapisuję…`;
+      case "pt-BR":
+        return `Salvando…`;
+      case "ru":
+        return `Сохраняю…`;
+      case "vi":
+        return `Đang lưu…`;
+      case "zh-Hans":
+        return `正在保存…`;
+      case "zh-Hant":
+        return `正在儲存…`;
+      case "en-XA":
+        return `[Šáṽîñĝ… ~~~]`;
+      case "ar-XB":
+        return `‮Saving…‬`;
+    }
+    return `Saving…`;
   }
   function settingsModelsStartingLevelsSummary() {
     switch (currentLanguage()) {
@@ -295702,7 +296511,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionUseSavedResetReads,
     settingsDecisionUseTagsName,
     settingsDecisionUseTagsReads,
-    settingsDecisionsActions,
+    settingsDecisionsAddKey,
     settingsDecisionsAnswerActionAllow,
     settingsDecisionsAnswerActionData,
     settingsDecisionsAnswerActionHardDeny,
@@ -295741,6 +296550,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsAnswerUsualPick,
     settingsDecisionsAnswerWith,
     settingsDecisionsAuto,
+    settingsDecisionsAutoName,
+    settingsDecisionsAutoNote,
     settingsDecisionsCannotAnswer,
     settingsDecisionsCheckBusy,
     settingsDecisionsCheckNoCredit,
@@ -295752,6 +296563,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsChecking,
     settingsDecisionsChosenFallback,
     settingsDecisionsChosenHeld,
+    settingsDecisionsConnect,
     settingsDecisionsDisclosureChoice,
     settingsDecisionsDisclosureCost,
     settingsDecisionsDisclosureShared,
@@ -295759,35 +296571,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsGoogleCost,
     settingsDecisionsGoogleShared,
     settingsDecisionsHeading,
+    settingsDecisionsKeyActions,
     settingsDecisionsKeyLabel,
     settingsDecisionsKeyNotKept,
     settingsDecisionsKeyPlaceholder,
-    settingsDecisionsKeyRejected,
+    settingsDecisionsKeySaving,
     settingsDecisionsKeysFrom,
     settingsDecisionsLastAnswerSaid,
     settingsDecisionsLastAnswerTokens,
     settingsDecisionsLastAnswerUse,
     settingsDecisionsLineNative,
+    settingsDecisionsLiveVoiceKeyApart,
+    settingsDecisionsModelCount,
     settingsDecisionsModelPrice,
+    settingsDecisionsNativeAbout,
+    settingsDecisionsNeedKey,
+    settingsDecisionsNeedSignIn,
     settingsDecisionsPicker,
+    settingsDecisionsProviderAbout,
     settingsDecisionsProviderChoice,
     settingsDecisionsProviderCostAccount,
     settingsDecisionsProviderCostAllowance,
     settingsDecisionsProviderModels,
     settingsDecisionsProviderShared,
-    settingsDecisionsProviderUnavailable,
     settingsDecisionsRemove,
     settingsDecisionsReplaceKey,
+    settingsDecisionsSpecificName,
+    settingsDecisionsSpecificNote,
+    settingsDecisionsSpecificPicked,
+    settingsDecisionsStateKeyKept,
+    settingsDecisionsStateKeyRejected,
+    settingsDecisionsStateLocked,
+    settingsDecisionsStateReady,
     settingsDecisionsSubtitle,
-    settingsDecisionsTurnOff,
     settingsDecisionsTurnOnThrough,
-    settingsDecisionsUseAuto,
-    settingsDecisionsUseNative,
     settingsDecisionsUseOperation,
-    settingsDecisionsUseProvider,
     settingsDecisionsUseReason,
     settingsDecisionsUseResult,
-    settingsDecisionsUseSpecific,
     settingsDecisionsUses,
     settingsDecisionsUsesAllow,
     settingsDecisionsUsesAllowTitle,
@@ -295795,6 +296615,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsUsesNeedsApproval,
     settingsDecisionsUsesTurnOn,
     settingsDecisionsUsesTurnOnNamed,
+    settingsDecisionsWaitsApproval,
+    settingsDecisionsWaitsKey,
+    settingsDecisionsWaitsKeyRejected,
+    settingsDecisionsWaitsListed,
+    settingsDecisionsWaitsSignIn,
+    settingsDecisionsWhyNoModels,
+    settingsDecisionsWhyPaused,
+    settingsDecisionsWhySignedOut,
     settingsDevicesAbilities,
     settingsDevicesAbilityControl,
     settingsDevicesAbilityControlLine,
@@ -296830,6 +297658,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsModelsResetConfirm,
     settingsModelsResetNote,
     settingsModelsRestorePins,
+    settingsModelsSaving,
     settingsModelsStartingLevelsSummary,
     settingsModelsSummaryAlwaysUse,
     settingsModelsSummaryDecisions,
@@ -303117,7 +303946,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionUseSavedResetReads": [],
     "settingsDecisionUseTagsName": [],
     "settingsDecisionUseTagsReads": [],
-    "settingsDecisionsActions": [],
+    "settingsDecisionsAddKey": ["vendor"],
     "settingsDecisionsAnswerActionAllow": [],
     "settingsDecisionsAnswerActionData": [],
     "settingsDecisionsAnswerActionHardDeny": [],
@@ -303156,6 +303985,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsAnswerUsualPick": [],
     "settingsDecisionsAnswerWith": ["model"],
     "settingsDecisionsAuto": [],
+    "settingsDecisionsAutoName": [],
+    "settingsDecisionsAutoNote": [],
     "settingsDecisionsCannotAnswer": [],
     "settingsDecisionsCheckBusy": ["model"],
     "settingsDecisionsCheckNoCredit": ["provider"],
@@ -303167,6 +303998,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsChecking": ["model"],
     "settingsDecisionsChosenFallback": [],
     "settingsDecisionsChosenHeld": [],
+    "settingsDecisionsConnect": ["provider"],
     "settingsDecisionsDisclosureChoice": [],
     "settingsDecisionsDisclosureCost": [],
     "settingsDecisionsDisclosureShared": [],
@@ -303174,35 +304006,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsGoogleCost": ["model", "price"],
     "settingsDecisionsGoogleShared": ["model", "vendor"],
     "settingsDecisionsHeading": [],
+    "settingsDecisionsKeyActions": ["vendor"],
     "settingsDecisionsKeyLabel": ["model"],
     "settingsDecisionsKeyNotKept": [],
     "settingsDecisionsKeyPlaceholder": ["vendor"],
-    "settingsDecisionsKeyRejected": [],
+    "settingsDecisionsKeySaving": [],
     "settingsDecisionsKeysFrom": ["url"],
     "settingsDecisionsLastAnswerSaid": ["answer", "tokens", "use"],
     "settingsDecisionsLastAnswerTokens": ["tokens"],
     "settingsDecisionsLastAnswerUse": ["tokens", "use"],
     "settingsDecisionsLineNative": ["model", "vendor"],
+    "settingsDecisionsLiveVoiceKeyApart": [],
+    "settingsDecisionsModelCount": ["count"],
     "settingsDecisionsModelPrice": ["model", "price"],
+    "settingsDecisionsNativeAbout": ["vendor"],
+    "settingsDecisionsNeedKey": ["vendor"],
+    "settingsDecisionsNeedSignIn": ["provider"],
     "settingsDecisionsPicker": [],
+    "settingsDecisionsProviderAbout": [],
     "settingsDecisionsProviderChoice": [],
     "settingsDecisionsProviderCostAccount": ["model", "price", "provider"],
     "settingsDecisionsProviderCostAllowance": ["model", "price", "provider"],
     "settingsDecisionsProviderModels": ["provider"],
     "settingsDecisionsProviderShared": ["model", "provider", "vendor"],
-    "settingsDecisionsProviderUnavailable": ["provider"],
     "settingsDecisionsRemove": ["model"],
     "settingsDecisionsReplaceKey": ["model"],
+    "settingsDecisionsSpecificName": [],
+    "settingsDecisionsSpecificNote": [],
+    "settingsDecisionsSpecificPicked": ["model"],
+    "settingsDecisionsStateKeyKept": [],
+    "settingsDecisionsStateKeyRejected": [],
+    "settingsDecisionsStateLocked": [],
+    "settingsDecisionsStateReady": [],
     "settingsDecisionsSubtitle": [],
-    "settingsDecisionsTurnOff": ["model"],
     "settingsDecisionsTurnOnThrough": ["model", "provider"],
-    "settingsDecisionsUseAuto": [],
-    "settingsDecisionsUseNative": ["model", "vendor"],
     "settingsDecisionsUseOperation": ["model"],
-    "settingsDecisionsUseProvider": ["provider"],
     "settingsDecisionsUseReason": ["model"],
     "settingsDecisionsUseResult": [],
-    "settingsDecisionsUseSpecific": [],
     "settingsDecisionsUses": [],
     "settingsDecisionsUsesAllow": [],
     "settingsDecisionsUsesAllowTitle": ["model", "use"],
@@ -303210,6 +304050,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsUsesNeedsApproval": ["model"],
     "settingsDecisionsUsesTurnOn": [],
     "settingsDecisionsUsesTurnOnNamed": ["name"],
+    "settingsDecisionsWaitsApproval": ["model"],
+    "settingsDecisionsWaitsKey": ["model"],
+    "settingsDecisionsWaitsKeyRejected": ["model"],
+    "settingsDecisionsWaitsListed": ["model", "provider"],
+    "settingsDecisionsWaitsSignIn": ["model", "provider"],
+    "settingsDecisionsWhyNoModels": ["provider"],
+    "settingsDecisionsWhyPaused": ["provider"],
+    "settingsDecisionsWhySignedOut": ["provider"],
     "settingsDevicesAbilities": [],
     "settingsDevicesAbilityControl": [],
     "settingsDevicesAbilityControlLine": [],
@@ -304245,6 +305093,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsModelsResetConfirm": [],
     "settingsModelsResetNote": [],
     "settingsModelsRestorePins": [],
+    "settingsModelsSaving": [],
     "settingsModelsStartingLevelsSummary": [],
     "settingsModelsSummaryAlwaysUse": ["count"],
     "settingsModelsSummaryDecisions": ["model"],

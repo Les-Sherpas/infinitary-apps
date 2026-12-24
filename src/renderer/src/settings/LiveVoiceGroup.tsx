@@ -20,13 +20,20 @@ import {
   OPENAI_VOICE_ADDRESS,
 } from "@shared/liveVoice";
 import { BEDROCK_PROVIDER_ID, GROK_PROVIDER_ID } from "@shared/providers";
-import { type CSSProperties, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { CustomApiDialog, CustomApiForm } from "../accounts/CustomApiForm";
 import { useShellStore } from "../app/store";
-import { Button, Input, RowMenu, type RowMenuItem } from "../design";
+import { Input, RowMenu, type RowMenuItem } from "../design";
 import { ConsentDialog } from "../design/core/ConsentDialog";
 import { arrivalOf } from "./accountArrival";
 import { MODELS_WORDS } from "./modelsWords";
+import {
+  CHOICE_LABEL_STYLE,
+  CHOICE_NOTE_STYLE,
+  ChoiceProvider,
+  ChoiceRow,
+  LockedChoice,
+} from "./SupportedChoices";
 
 /** Where Google lists the person's Gemini keys. */
 const GEMINI_KEYS_URL = "aistudio.google.com/apikey";
@@ -35,15 +42,8 @@ const GEMINI_KEYS_URL = "aistudio.google.com/apikey";
 // i18n-exempt: a product's own name
 const OPENAI_CONNECTION_NAME = "OpenAI";
 
-const LABEL_STYLE = {
-  fontSize: "var(--text-xs)",
-  fontWeight: 500,
-  letterSpacing: "var(--tracking-label)",
-  textTransform: "uppercase",
-  color: "var(--fg-3)",
-} as const;
-
-const NOTE_STYLE: CSSProperties = { fontSize: "var(--text-xs)", color: "var(--fg-3)" };
+const LABEL_STYLE = CHOICE_LABEL_STYLE;
+const NOTE_STYLE = CHOICE_NOTE_STYLE;
 
 /** Where a locked source's sign-in starts: its provider's Add account in Intelligence. */
 const SIGN_IN_PROVIDER: Record<"xai" | "bedrock" | "openrouter", string> = {
@@ -190,7 +190,14 @@ export function catalogOf(view: LiveVoiceView): LiveVoiceCatalog[] {
  * one back. The list is read again when the accounts change (`accountsKey`),
  * when the key changes and when an unlock step closes.
  */
-export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
+export function LiveVoiceGroup({
+  accountsKey = "",
+  onGeminiKept,
+}: {
+  accountsKey?: string;
+  /** Hears whether a Gemini key is kept here, each time the view is read. */
+  onGeminiKept?: (kept: boolean) => void;
+}) {
   const callsShown = useShellStore((s) => s.callsShown);
   const [view, setView] = useState<LiveVoiceView | null>(null);
   const [checking, setChecking] = useState<LiveVoiceModel | null>(null);
@@ -220,11 +227,14 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
   }, []);
   // biome-ignore lint/correctness/useExhaustiveDependencies: a change of accounts is the reason to read again
   useEffect(read, [read, accountsKey]);
+  const geminiKept = view?.geminiKey === "kept" || view?.geminiKey === "rejected";
+  useEffect(() => {
+    if (view) onGeminiKept?.(geminiKept);
+  }, [view, geminiKept, onGeminiKept]);
 
   if (!view) return null;
-  const keyKept = view.geminiKey === "kept" || view.geminiKey === "rejected";
   // Secrets sends a person here to remove a key kept on an alpha, whatever build runs now.
-  if (!callsShown && !keyKept) return null;
+  if (!callsShown && !geminiKept) return null;
 
   const removeKey: RowMenuItem = {
     id: "remove-key",
@@ -374,7 +384,7 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
         data-live-voice-list=""
         style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}
       >
-        <VoiceRow
+        <ChoiceRow
           checked={!view.pick}
           disabled={checking !== null}
           name={m.settingsLiveVoiceCallsOff()}
@@ -391,46 +401,29 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
           const provider = liveVoiceSourceName(entry.source);
           const pickedHere = view.pick?.source === entry.source;
           return (
-            <section
+            <ChoiceProvider
               key={entry.source}
-              aria-label={provider}
-              data-live-voice-source={entry.source}
-              data-state={entry.state}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 2,
-                borderBlockStart: "1px solid var(--line-1)",
-                paddingBlockStart: 6,
-                marginBlockStart: 4,
-                minWidth: 0,
-              }}
+              name={m.settingsLiveVoiceProviderName({ provider })}
+              state={
+                entry.state === "ready"
+                  ? m.settingsLiveVoiceStateReady()
+                  : m.settingsLiveVoiceStateLocked()
+              }
+              tone={entry.state === "ready" ? "ok" : "muted"}
+              menu={
+                entry.source === "gemini" && geminiKept
+                  ? keyMenu([
+                      {
+                        id: "key",
+                        label: m.settingsLiveVoiceReplaceKey(),
+                        onSelect: () => setDialog({ kind: "key" }),
+                      },
+                      removeKey,
+                    ])
+                  : undefined
+              }
+              data={{ "data-live-voice-source": entry.source, "data-state": entry.state }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 24 }}>
-                <span style={LABEL_STYLE}>{m.settingsLiveVoiceProviderName({ provider })}</span>
-                <span
-                  style={{
-                    ...NOTE_STYLE,
-                    fontFamily: "var(--font-mono)",
-                    color: entry.state === "ready" ? "var(--ok)" : "var(--fg-3)",
-                    flex: 1,
-                  }}
-                >
-                  {entry.state === "ready"
-                    ? m.settingsLiveVoiceStateReady()
-                    : m.settingsLiveVoiceStateLocked()}
-                </span>
-                {entry.source === "gemini" &&
-                  keyKept &&
-                  keyMenu([
-                    {
-                      id: "key",
-                      label: m.settingsLiveVoiceReplaceKey(),
-                      onSelect: () => setDialog({ kind: "key" }),
-                    },
-                    removeKey,
-                  ])}
-              </div>
               {entry.state === "ready" ? (
                 entry.voices.length ? (
                   entry.voices.map((voice) => {
@@ -441,7 +434,7 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
                       name: voice.name,
                     };
                     return (
-                      <VoiceRow
+                      <ChoiceRow
                         key={key}
                         checked={pickKey === key}
                         disabled={checking !== null}
@@ -469,9 +462,7 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
                   <span style={NOTE_STYLE}>{m.settingsLiveVoiceGeminiNone()}</span>
                 )
               ) : (
-                <LockedRow
-                  source={entry.source}
-                  reason={entry.reason}
+                <LockedChoice
                   names={
                     entry.voices.length
                       ? m.settingsLiveVoiceVoiceList({
@@ -481,12 +472,28 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
                         })
                       : m.settingsLiveVoiceGeminiVoices()
                   }
-                  pickGone={pickedHere}
-                  land={landing === entry.source}
-                  onUnlock={() => unlock(entry.source)}
+                  need={needOf(entry.source)}
+                  warnings={[
+                    whyOf(entry.source, entry.reason),
+                    pickedHere ? m.settingsLiveVoicePickGone() : undefined,
+                  ].filter((line): line is string => Boolean(line))}
+                  act={(() => {
+                    const label = unlockWords(entry.source, entry.reason);
+                    return label
+                      ? {
+                          label,
+                          data: {
+                            "data-live-voice-unlock": entry.source,
+                            ...(landing === entry.source ? { "data-live-voice-land": "" } : {}),
+                          },
+                          onPress: () => unlock(entry.source),
+                        }
+                      : undefined;
+                  })()}
+                  data={{ "data-live-voice-locked": entry.reason }}
                 />
               )}
-            </section>
+            </ChoiceProvider>
           );
         })}
       </div>
@@ -557,142 +564,5 @@ export function LiveVoiceGroup({ accountsKey = "" }: { accountsKey?: string }) {
         </CustomApiDialog>
       )}
     </>,
-  );
-}
-
-/** One choice in the list: a radio row with its name, what it does and costs, and its own status line. */
-function VoiceRow({
-  checked,
-  disabled,
-  name,
-  label,
-  about,
-  warning,
-  status,
-  data,
-  onPick,
-}: {
-  checked: boolean;
-  disabled: boolean;
-  name: string;
-  /** Its name with its provider, where the row's own name leaves the provider out. */
-  label?: string;
-  about: string;
-  warning?: string;
-  status?: string | undefined;
-  data: Record<string, string>;
-  onPick: () => void;
-}) {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
-      <Button
-        variant="ghost"
-        size="sm"
-        role="radio"
-        aria-checked={checked}
-        {...(label ? { "aria-label": label } : {})}
-        disabled={disabled}
-        onClick={onPick}
-        {...data}
-        style={{
-          justifyContent: "flex-start",
-          height: "auto",
-          paddingBlock: 6,
-          textAlign: "start",
-          whiteSpace: "normal",
-          lineHeight: 1.4,
-          flexShrink: 1,
-          width: "100%",
-        }}
-      >
-        <span style={{ display: "flex", alignItems: "flex-start", gap: 10, minWidth: 0 }}>
-          <span
-            aria-hidden="true"
-            style={{
-              flexShrink: 0,
-              marginBlockStart: 3,
-              width: 10,
-              height: 10,
-              borderRadius: "50%",
-              border: `1px solid ${checked ? "var(--accent)" : "var(--line-2)"}`,
-              background: checked ? "var(--accent)" : "transparent",
-            }}
-          />
-          <span
-            style={{ display: "flex", flexDirection: "column", alignItems: "start", minWidth: 0 }}
-          >
-            <span style={{ color: "var(--fg-1)" }}>{name}</span>
-            <span style={{ ...NOTE_STYLE, whiteSpace: "normal" }}>{about}</span>
-            {warning && <span style={{ ...NOTE_STYLE, color: "var(--warn)" }}>{warning}</span>}
-          </span>
-        </span>
-      </Button>
-      <div
-        role="status"
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: "var(--text-xs)",
-          color: "var(--fg-2)",
-          paddingInlineStart: 30,
-        }}
-      >
-        {status}
-      </div>
-    </div>
-  );
-}
-
-/** A source that offers no voice yet: what it would offer, what it needs, why, and its one step. */
-function LockedRow({
-  source,
-  reason,
-  names,
-  pickGone,
-  land,
-  onUnlock,
-}: {
-  source: LiveVoiceSource;
-  reason: LiveVoiceLock;
-  names: string;
-  pickGone: boolean;
-  land: boolean;
-  onUnlock: () => void;
-}) {
-  const why = whyOf(source, reason);
-  const act = unlockWords(source, reason);
-  return (
-    <div
-      data-live-voice-locked={reason}
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        paddingInlineStart: 30,
-        paddingBlock: 4,
-        minWidth: 0,
-      }}
-    >
-      <span style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
-        <span style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>{names}</span>
-        <span style={NOTE_STYLE}>{needOf(source)}</span>
-        {why && <span style={{ ...NOTE_STYLE, color: "var(--warn)" }}>{why}</span>}
-        {pickGone && (
-          <span style={{ ...NOTE_STYLE, color: "var(--warn)" }}>
-            {m.settingsLiveVoicePickGone()}
-          </span>
-        )}
-      </span>
-      {act && (
-        <Button
-          variant="secondary"
-          size="sm"
-          data-live-voice-unlock={source}
-          {...(land ? { "data-live-voice-land": "" } : {})}
-          onClick={onUnlock}
-        >
-          {act}
-        </Button>
-      )}
-    </div>
   );
 }

@@ -22,6 +22,8 @@ source:
     "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#decision-models":
+    "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -253,6 +255,14 @@ Codex と Grok のモデルでは、費用を上げて乗組員をより速く�
 
 Grok の各返答は処理した速度を伝え、モデルのパネルには過去 1 日に Grok が最後に処理した速度が表示されます。
 選んだ速度を使えないときは、タスクは同じモデルとアカウントで **Standard** を使い、その理由をアクティビティで伝えます。
+
+## 判断モデル {#decision-models}
+
+設定 → **インテリジェンス** → **モデル** → **判断** では、タスクがどんな種類の仕事かなど、Infinitary の判断の質問に答えるモデルを選びます。
+そこにはすべての選択肢が見える形で並びます。**自動**（配置したモデルのうち最も安いもの）、配置したモデルから選ぶ **特定のモデル**、自分のキーで使う TypeSafe の **Jev** と Google の **Gemini Decision 1**、そして **OpenRouter** と **OpenCode Go** の判断モデル（それぞれの提供数つき）です。
+まだ使えない選択肢には、キーやサインインなど必要なものが書かれ、そのボタンでその手順を始められます。
+保存した選択肢がまだ答えられないときは、グループ上部の行がそのことと、それまでどのモデルが答えるかを示します。
+オンにしたモデルに何が送られるかは、[コンピューターから送られるもの](/ja/what-leaves-your-computer/#decision-models-you-turn-on)を参照してください。
 
 ## 利用枠がなくなったとき {#when-an-allowance-runs-out}
 

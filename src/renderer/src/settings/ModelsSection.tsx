@@ -84,9 +84,12 @@ export function ModelsSection({
   onRemoveDecisionKey,
   onSetDecisionUse,
   accountsKey,
+  decisionsError,
 }: {
   /** The accounts as they stand, whose change has Live voice read its list again. */
   accountsKey: string;
+  /** A refused decisions write's words, which the Decisions group draws beside its rows. */
+  decisionsError?: string | null;
   saving?: boolean;
   slots: ModelSlotsView | null;
   routing: RoutingSettings | null;
@@ -118,6 +121,8 @@ export function ModelsSection({
   const models = slots?.models ?? [];
   const byName = slots?.byName ?? [];
   const [resetArmed, setResetArmed] = useState(false);
+  /** Read from Live voice's own view, so Decisions' Gemini row speaks of the key Live voice shows. */
+  const [liveVoiceGeminiKept, setLiveVoiceGeminiKept] = useState(false);
   const resetButton = useRef<HTMLButtonElement>(null);
   const group = useFocusThroughSave(saving);
   useEffect(() => {
@@ -129,9 +134,15 @@ export function ModelsSection({
   const dormant = [
     ...new Map((routing?.dormantPins ?? []).map((pin) => [servedModelKey(pin), pin])).values(),
   ];
-  // Live voice lists every provider even with nothing to place on the board.
+  // Live voice lists every provider even with nothing to place on the board; Decisions is not
+  // drawn then, so its error shows beside Live voice.
   if (models.length === 0 && dormant.length === 0)
-    return <LiveVoiceGroup accountsKey={accountsKey} />;
+    return (
+      <>
+        <LiveVoiceGroup accountsKey={accountsKey} />
+        <SettingError error={decisionsError ?? null} surface="decisions" />
+      </>
+    );
 
   const restorePins = () => {
     if (!routing) return;
@@ -211,6 +222,19 @@ export function ModelsSection({
         style={{ padding: "0 18px 12px" }}
       >
         <p>{m.settingsModelsAutomaticChoice()}</p>
+        {/* The board is disabled while a write is out, so it says why (INF-10279). */}
+        <p
+          role="status"
+          data-models-saving=""
+          style={{
+            margin: 0,
+            fontFamily: "var(--font-mono)",
+            fontSize: "var(--text-xs)",
+            color: "var(--fg-2)",
+          }}
+        >
+          {saving ? m.settingsModelsSaving() : null}
+        </p>
         {dormant.length > 0 && (
           <div data-dormant-pins="">
             <p>{m.settingsModelsDormantPins()}</p>
@@ -228,6 +252,11 @@ export function ModelsSection({
           </div>
         )}
         <SettingError error={routingError ?? null} surface="model-pins" />
+        {/* The group draws its own error, but it mounts only with the panel open and both views
+            read: a failed read or a refusal landing while it is closed shows here instead. */}
+        {!(open && decisions && slots) && (
+          <SettingError error={decisionsError ?? null} surface="decisions" />
+        )}
       </div>
       {open && (
         <div
@@ -254,13 +283,16 @@ export function ModelsSection({
             <DecisionsGroup
               decisions={decisions}
               slots={slots}
+              saving={saving}
+              error={decisionsError ?? null}
+              liveVoiceGeminiKept={liveVoiceGeminiKept}
               onSetDecisions={onSetDecisions}
               onSetDecisionKey={onSetDecisionKey}
               onRemoveDecisionKey={onRemoveDecisionKey}
               onSetDecisionUse={onSetDecisionUse}
             />
           )}
-          <LiveVoiceGroup accountsKey={accountsKey} />
+          <LiveVoiceGroup accountsKey={accountsKey} onGeminiKept={setLiveVoiceGeminiKept} />
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <Button
               ref={resetButton}
