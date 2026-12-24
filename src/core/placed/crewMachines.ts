@@ -43,10 +43,11 @@ export const FRESH_OPEN = contractChange("fresh-open");
  * opens its conversation through the ordinary resume.
  */
 export class NotOpenThere extends Error {
-  constructor(taskId: string) {
+  override readonly name: string = "NotOpenThere";
+
+  constructor(taskId: string, options?: ErrorOptions) {
     // i18n-exempt: an internal signal the turn catches; no person reads it.
-    super(`Task ${taskId}'s conversation did not open there again, so its words wait.`);
-    this.name = "NotOpenThere";
+    super(`Task ${taskId}'s conversation did not open there again, so its words wait.`, options);
   }
 }
 

@@ -5,6 +5,7 @@ import {
 } from "@shared/liveValidation";
 import { isHostAssessment } from "@shared/planCritique";
 import { keepAppToolMentions, renderKeptAppToolMentions } from "../axi/appToolWords";
+import { NotOpenThere } from "../placed/crewMachines";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { currentCarefulApproval, routineRepairReviewDeferred } from "./carefulRepair";
@@ -28,17 +29,11 @@ export type ReviewServed = { text?: string; read?: ReviewRead };
 
 /**
  * A review's turn found its builder not taken up on their computer yet, so
- * nothing of it was read: the turn's words go back to their lane unspent,
- * and the lane waits for the builder (`ReviewReads.awaitsBuilder`).
+ * nothing of it was read. A `NotOpenThere`, so the turn's words go back to
+ * their lane unspent, and the lane waits for the builder (`ReviewReads.awaitsBuilder`).
  */
-export class BuilderNotTakenUp extends Error {
-  constructor(builderId: string, cause?: unknown) {
-    // i18n-exempt: an internal signal the turn catches; no person reads it.
-    super(`The review waits for its builder ${builderId} to be taken up on its computer.`, {
-      cause,
-    });
-    this.name = "BuilderNotTakenUp";
-  }
+export class BuilderNotTakenUp extends NotOpenThere {
+  override readonly name = "BuilderNotTakenUp";
 }
 
 /** What the review owner reads from the supervisor that builds it. */
@@ -170,7 +165,7 @@ export class ReviewReads {
       // The builder began opening again after the lane let this turn go, or its computer
       // went mid-read. A loss with the builder ready is no wait: the turn would only repeat.
       if (lostComputer(caught) && this.awaitsBuilder(review))
-        throw new BuilderNotTakenUp(builder.id, caught);
+        throw new BuilderNotTakenUp(builder.id, { cause: caught });
       throw caught;
     });
     if (!facts) {

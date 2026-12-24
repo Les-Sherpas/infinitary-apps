@@ -62,7 +62,6 @@ import { closingWords } from "./readerData";
 import { implausibleReport } from "./reportPlausibility";
 import { sortReport } from "./reportSort";
 import { ReportSorting, relayRecovery } from "./reportSorting";
-import { BuilderNotTakenUp } from "./reviewReads";
 import { approvalLeftOut, boundLeftOut, endTurnLeftOut, releaseLeftOut } from "./useOnHold";
 import {
   batchWakeKind,
@@ -408,12 +407,7 @@ export class CrewTurns {
         this.core.updates.waitForUpdateThere(task, behind);
       // Its conversation did not open there again before its model took the
       // turn: its words go back unspent, as for a turn an update stopped first.
-      // A review whose builder is not taken up there yet waits the same way.
-      if (
-        (caught instanceof NotOpenThere || caught instanceof BuilderNotTakenUp) &&
-        !task.turn.pause &&
-        !task.turn.closing
-      )
+      if (caught instanceof NotOpenThere && !task.turn.pause && !task.turn.closing)
         task.turn.hold({ unstarted: true, notOpen: true });
       // Its computer holds for an update no pause of this Mac's follows: its words go back
       // unspent, and go again once that save is let go (docs/helper.md, "Saving its work before
