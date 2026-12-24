@@ -469,8 +469,9 @@ export class FreezeRecorder {
     // watchdog's own unref.
     worker.unref();
     // The newest heartbeat's stamp, speed probe and fastest probe, which the
-    // watchdog reads without a message (./watchdog.ts, BEAT_SLOT).
-    const beatClock = new BigInt64Array(new SharedArrayBuffer(8 * 3));
+    // watchdog reads without a message, and a slot it writes for its sampler
+    // (./watchdog.ts, BEAT_SLOT).
+    const beatClock = new BigInt64Array(new SharedArrayBuffer(8 * 4));
     worker.postMessage({
       record: {
         path: this.options.recordPath,

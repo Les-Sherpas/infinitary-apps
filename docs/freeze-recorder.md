@@ -20,7 +20,7 @@ When no heartbeat has come for 50 ms (`FREEZE_THRESHOLD_MS`, INF-2078's plan: th
 The watchdog asks first and persists an incident start right after, before it handles the answer or another heartbeat: rewriting a record of 500 lines takes milliseconds, and a stall just past the line can end within them (INF-9755, which found a third of call paths read after their stall had ended while two rewrites went ahead of the request).
 When the next heartbeat arrives, it completes the same incident with the processor time the main thread spent during it.
 A stall's length is the gap between the stamps of the heartbeat before it and the one that ended it, so the watchdog's own work after it notices the stall, such as rewriting the record or reading the system's memory, never counts in it (INF-7493, which found stalls just past the line recorded 8 to 16 ms too long with a record an alpha user's size and, whatever its size, many never recorded).
-A gap the watchdog did not see while it lasted, such as one just past the line or one that fell while the watchdog was busy with its own work, is recorded complete when its ending heartbeat arrives, with no start, no call path and no capture times.
+A gap the watchdog did not see while it lasted, such as one just past the line or one that fell while the watchdog was busy with its own work, is recorded complete when its ending heartbeat arrives, with no start, no call path and no capture times; a long one can still hold a native sample ("The native sample").
 Elapsed times use the monotonic clock; wall time labels the record only.
 A gap through which the watchdog itself did not run for 50 ms past its next look's due time, less the time its own work took, is the whole process or computer pausing, such as for sleep, and is not recorded; the watchdog's own work, such as rewriting a large record, and its sleep until its next look never count as such a pause.
 
@@ -109,16 +109,18 @@ The absence of a `waited` or `late` mark establishes no cause.
 ## The native sample
 
 A stall that waits outside JavaScript answers for its call path only once the wait is over, so its names are what the main thread did next (INF-16226, which could not name a 48-second wait from the record).
-So on a Mac, when a stall has gone 2 seconds (`NATIVE_SAMPLE_AFTER_MS`) with no JavaScript frame read, the watchdog samples the main thread's native stack with macOS's own `/usr/bin/sample`, a stack every 10 ms for a second (`src/core/freeze/nativeSample.ts`, INF-16244).
+So on a Mac, when a stall has gone a second (`NATIVE_SAMPLE_AFTER_MS`) with no JavaScript frame read, the main thread's native stack is sampled with macOS's own `/usr/bin/sample`, a stack every 10 ms for a second (`src/core/freeze/nativeSample.ts`, INF-16244).
 Apple signs that program with the right to read another process's stacks, so it reads the signed, hardened app with no entitlement of the app's own and no question to the captain.
-It is a program of its own, started from the watchdog's thread with `hostEnv()`, so it needs nothing from the stuck thread.
-The watchdog runs one at a time, so a run of long stalls on a struggling computer never piles samplers on it; a stall that reaches its 2 seconds while another's sample is still being named waits its turn, and has none if it ends first.
+It is a program of its own, started with `hostEnv()` from a thread that does nothing else, the sampler's, so it needs nothing from the stuck thread or from the watchdog.
+The watchdog cannot start it: in the two longest waits with no call path that INF-17252 counted, its thread was stuck beside the main one for more than 3 seconds, at least once in its own write of the record.
+The sampler's thread reads the main thread's newest heartbeat from the memory the threads share, and the watchdog puts what it read on the stall that heartbeat began, once it can.
+It runs one sample at a time, so a run of long stalls on a struggling computer never piles samplers on it; a stall that reaches its second while another's sample is still being named waits its turn, and has none if it ends first.
 
 Each line, started or completed, then carries `nativeRequestedAt`, when the sample was asked for, and `native` once it is read: `samples`, how many stacks were taken, and `frames`, the most sampled call path, innermost first, each with its function's `name`, its `library`, how many of the stacks it was in and `offset`, the bytes past the name's start.
 The path ends where fewer than half the stacks agree, so a wait is named to its innermost call and busy native work to the last function most of its stacks share.
-`nativeRequestedAt` with no `native` is a sample that failed, was cut off by the app's end, or whose stall ended before its last stack: the stacks are done about 2 seconds after the request, so a stall of about 4 to 5 seconds or more is named.
+`nativeRequestedAt` with no `native` is a sample that failed, was cut off by the app's end, or whose stall ended before its last stack, which stops the sampler there: the stacks are done 1.5 to 3 seconds after the request, so a stall of about 3 seconds or more is named, and on a very busy computer one of about 4.
 Finding the stacks' names comes after the last stack, so a sample can land after the stall's line was written: it then joins that line, and the tally keeps it without counting the stall again.
-A sample that lands during the stall joins its start, so an app force-quit while stuck leaves its native stack behind.
+A sample that lands during the stall joins its start, so an app force-quit while stuck leaves its native stack behind, unless the watchdog's own write was stuck until then too.
 
 A library that ships without its functions' names, as Electron's own does, gives the nearest name it does have, so an `offset` of thousands of bytes or more means that name is not the function, only its neighbor; a function with no name at all reads `???`, its `offset` counted from its library's start.
 The library and offset still place the frame for whoever has that version's symbols.

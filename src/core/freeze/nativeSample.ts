@@ -1,7 +1,7 @@
 /**
- * How the watchdog reads the main thread's native stack
- * (docs/freeze-recorder.md, "The native sample"), as source its thread runs
- * beside its own (./watchdog.ts). It loads nothing, as the watchdog does.
+ * How the freeze recorder reads the main thread's native stack
+ * (docs/freeze-recorder.md, "The native sample"), as source a thread the
+ * watchdog starts runs (./watchdog.ts). It loads nothing, as the watchdog does.
  *
  * macOS's own `/usr/bin/sample` reads it: Apple signs that program with the
  * right to read another process's stacks, so it samples this one signed and
@@ -18,7 +18,7 @@
  * wait holds every sample to its innermost function, while busy work scatters
  * into functions seen once.
  */
-// i18n-exempt: code the watchdog's thread runs
+// i18n-exempt: code the sampler's thread runs
 export const READ_NATIVE_STACK = String.raw`
 function readNativeStack(report) {
   const text = report.split("\n");
@@ -53,19 +53,20 @@ function readNativeStack(report) {
 `;
 
 /**
- * `sampleMainThread(env, stillStalled, done)`: samples this process for a
+ * `sampleMainThread(stillStalled, done)`: samples this process for a
  * second, a stack every 10 ms, and answers `done` with the main thread's path,
  * or null when it could not be read or the stall ended first. A stack taken
  * after the stall names what ran next, and the report's own time is stamped
  * hundreds of milliseconds before its first stack, so the stall is checked
  * when `sample` says its last stack is taken. Finding the stacks' names comes
- * after that and can take many seconds on a busy computer; `done` waits for
- * it, a minute at most. The report comes through a pipe: with no `-file`,
- * `sample` would leave a copy in /tmp.
+ * after that and can take many seconds on a busy computer, so a sampler whose
+ * stall has ended is stopped before it, and `done` waits a minute at most. The
+ * report comes through a pipe: with no `-file`, `sample` would leave a copy in
+ * /tmp.
  */
-// i18n-exempt: code the watchdog's thread runs
-export const SAMPLE_MAIN_THREAD = `
-function sampleMainThread(env, stillStalled, done) {
+// i18n-exempt: code the sampler's thread runs
+const SAMPLE_MAIN_THREAD = `
+function sampleMainThread(stillStalled, done) {
   let said = "";
   let inside = null;
   const child = execFile("/usr/bin/sample", [String(process.pid), "1", "10", "-file", "/dev/stdout"],
@@ -73,7 +74,47 @@ function sampleMainThread(env, stillStalled, done) {
     (_error, report) => done(inside ? readNativeStack(String(report || "")) : null));
   child.stderr.on("data", (words) => {
     said += words;
-    if (inside === null && said.includes("Sampling completed")) inside = stillStalled();
+    if (inside !== null || !said.includes("Sampling completed")) return;
+    inside = stillStalled();
+    if (!inside) child.kill("SIGKILL");
   });
 }
+`;
+
+/**
+ * The sampler's thread. It reads the main thread's newest heartbeat from the
+ * memory the threads share and does nothing but wait and sample: work here
+ * that can wait on a disk, or on the watchdog, would lose the very stalls that
+ * hold those too. It samples each silence once, one at a time, so a run of long
+ * stalls on a struggling computer never piles samplers on it, and tells the
+ * watchdog when it asks and again with what it read.
+ */
+// i18n-exempt: code the sampler's thread runs
+export const NATIVE_SAMPLER_SOURCE = `
+const { parentPort, workerData } = require("node:worker_threads");
+const { execFile } = require("node:child_process");
+const { beatClock, slots, afterMs, env } = workerData;
+${READ_NATIVE_STACK}${SAMPLE_MAIN_THREAD}
+let sampled = 0n;
+
+function watch() {
+  const beat = Atomics.load(beatClock, slots.at);
+  const silentMs = Number(process.hrtime.bigint() - beat) / 1e6;
+  if (beat === 0n || beat === sampled || beat === Atomics.load(beatClock, slots.pathRead)) {
+    setTimeout(watch, afterMs);
+    return;
+  }
+  if (silentMs < afterMs) {
+    setTimeout(watch, Math.ceil(afterMs - silentMs));
+    return;
+  }
+  sampled = beat;
+  const requestedAt = Date.now();
+  parentPort.postMessage({ beat, requestedAt });
+  sampleMainThread(() => Atomics.load(beatClock, slots.at) === beat, (native) => {
+    if (native) parentPort.postMessage({ beat, requestedAt, native });
+    watch();
+  });
+}
+watch();
 `;
