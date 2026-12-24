@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, rmSync } from "node:fs";
+import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ACTION_NAMES, ACTIONS } from "@shared/actions";
@@ -45,6 +45,14 @@ export type HomeRead = [CoreInvokeChannel, unknown[]];
  * and numbers its story reads back.
  */
 export type HomeSeed = (userDataDir: string, input: never) => void | Promise<void>;
+
+/**
+ * An organization's policy a seeded home's boot reads: the keys of the
+ * `managed-policy.json` in a throwaway policy folder the boot names in
+ * `INFINITARY_MANAGED_POLICY_DIR`, as a journey's launch names one
+ * (docs/managed-policy.md).
+ */
+export type HomePolicy = Record<string, unknown>;
 
 /**
  * The reads with arguments the window sends a fresh home, each with the
@@ -113,18 +121,23 @@ export function holdLine(milliseconds: number): void {
 
 /**
  * Boots a real core on a throwaway data folder, after `seed` has written
- * `input` to it, and reads every core read that takes no arguments plus `asked`, then
- * stops the core and removes the folder. Its boot waits in line behind every
- * boot asked before it, and `waiting` hears when it joins the line and when its turn starts.
+ * `input` to it, under `policy` when one is given, and reads every core read
+ * that takes no arguments plus `asked`, then stops the core and removes the
+ * folders. Its boot waits in line behind every boot asked before it, and
+ * `waiting` hears when it joins the line and when its turn starts.
  */
 export async function readHome(
   seed?: HomeSeed,
   input?: unknown,
   asked: HomeRead[] = [],
   waiting?: (inLine: boolean) => void,
+  policy?: HomePolicy,
 ): Promise<FreshHomeAnswers> {
   const write = seed && ((home: string) => seed(home, input as never));
-  const [answers] = await inTurn(() => bootAndRead(write, [...ASKED, ...asked]), waiting);
+  const [answers] = await inTurn(
+    () => bootAndRead(write, [...ASKED, ...asked], undefined, policy),
+    waiting,
+  );
   return answers;
 }
 
@@ -137,10 +150,16 @@ async function bootAndRead<T>(
   seed: ((userDataDir: string) => void | Promise<void>) | undefined,
   asked: HomeRead[],
   play?: (core: Core) => Promise<T>,
+  policy?: HomePolicy,
 ): Promise<[FreshHomeAnswers, T | undefined]> {
   const home = mkdtempSync(join(tmpdir(), "infinitary-fresh-home-"));
   const userHome = mkdtempSync(join(tmpdir(), "infinitary-fresh-user-home-"));
-  const env = bootEnv(userHome);
+  const policyDir = policy && mkdtempSync(join(tmpdir(), "infinitary-fresh-home-policy-"));
+  if (policyDir) writeFileSync(join(policyDir, "managed-policy.json"), JSON.stringify(policy));
+  const env = {
+    ...bootEnv(userHome),
+    ...(policyDir ? { INFINITARY_MANAGED_POLICY_DIR: policyDir } : {}),
+  };
   const saved = Object.fromEntries(Object.keys(env).map((name) => [name, process.env[name]]));
   Object.assign(process.env, env);
   try {
@@ -206,6 +225,7 @@ async function bootAndRead<T>(
   } finally {
     rmSync(home, { recursive: true, force: true });
     rmSync(userHome, { recursive: true, force: true });
+    if (policyDir) rmSync(policyDir, { recursive: true, force: true });
     for (const [name, value] of Object.entries(saved)) {
       if (value === undefined) delete process.env[name];
       else process.env[name] = value;
