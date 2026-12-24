@@ -22,7 +22,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// The slowest history chains real git for 5.5 s at its fastest (docs/test-cohorts.md).
+// The slowest history chains real git for 5.5 s at its fastest (docs/test-cohorts/own-change-lines.md).
 vi.setConfig({ testTimeout: 30_000 });
 
 // Intent (INF-17151, the captain on a stacked change's merge card that showed +46,749 lines

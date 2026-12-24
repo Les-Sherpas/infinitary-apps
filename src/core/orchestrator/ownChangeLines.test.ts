@@ -20,7 +20,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// The case chains real git and two readings: 1.2 s at its fastest (docs/test-cohorts.md).
+// The case chains real git and two readings: 1.2 s at its fastest (docs/test-cohorts/own-change-lines.md).
 vi.setConfig({ testTimeout: 10_000 });
 
 /** The Lines cell's words in the open, with its markup taken off. */
