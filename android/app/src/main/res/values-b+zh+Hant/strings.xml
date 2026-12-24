@@ -6475,6 +6475,7 @@
     <string name="settingsForgeCommitDefault">使用 Git 設定</string>
     <string name="settingsForgeCommitEmail">電子郵件</string>
     <string name="settingsForgeCommitGit">%1$s的 Git 設定</string>
+    <string name="settingsForgeCommitGitElse">%2$s的 Git 設定，沒有則用 %1$s</string>
     <string name="settingsForgeCommitHint">任務%1$s透過這個登入做出的新提交會使用這個姓名和電子郵件。已有的提交保持原樣。</string>
     <string name="settingsForgeCommitSaveFailed">無法儲存提交身分。</string>
     <string name="settingsForgeCommitUnreadable">無法讀取已儲存的姓名</string>

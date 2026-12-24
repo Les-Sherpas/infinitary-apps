@@ -1038,6 +1038,7 @@
   "settingsForgeCommitDefault": "Použít nastavení Gitu",
   "settingsForgeCommitEmail": "E-mail",
   "settingsForgeCommitGit": "Nastavení Gitu {where}",
+  "settingsForgeCommitGitElse": "Nastavení Gitu {where}, jinak {address}",
   "settingsForgeCommitHint": "Nové commity úkolů {where} přes toto přihlášení ponesou toto jméno a e-mail. Už vytvořené commity si ponechají své.",
   "settingsForgeCommitSaveFailed": "Identitu pro commity se nepodařilo uložit.",
   "settingsForgeCommitUnreadable": "Uložené jméno nelze načíst",

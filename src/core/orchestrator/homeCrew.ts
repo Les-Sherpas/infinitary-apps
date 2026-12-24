@@ -21,7 +21,7 @@ import type { HomeDevices } from "../devices/homeDevices";
 import type { CoreEventSink } from "../events";
 import { type FeedbackHost, taskFeedback } from "../feedback/feedbackCommand";
 import type { startHomeFiles } from "../files/homeFiles";
-import { projectCommitAs } from "../forge/commitAs";
+import { projectCommitNames } from "../forge/commitAs";
 import type { HomeForges } from "../forge/homeForges";
 import type { HostCapabilities } from "../host";
 import type { HomeIntegrations } from "../integrations/homeIntegrations";
@@ -315,7 +315,7 @@ export function startHomeCrew({
       return sessionCommitName(
         cwd,
         branch ? { branch } : { taskId },
-        projectCommitAs(forgeSignIns, project),
+        projectCommitNames(forgeSignIns, project),
       );
     },
     mergeDecision: {

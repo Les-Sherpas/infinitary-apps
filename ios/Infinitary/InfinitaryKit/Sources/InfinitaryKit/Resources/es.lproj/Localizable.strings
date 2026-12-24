@@ -5800,6 +5800,7 @@
 "settingsForgeCommitDefault" = "Usar la configuración de Git";
 "settingsForgeCommitEmail" = "Correo electrónico";
 "settingsForgeCommitGit" = "Configuración de Git %1$@";
+"settingsForgeCommitGitElse" = "Configuración de Git %2$@; si no hay, %1$@";
 "settingsForgeCommitHint" = "Las nuevas confirmaciones de las tareas %1$@ con este inicio de sesión llevan este nombre y correo. Las confirmaciones ya hechas conservan los suyos.";
 "settingsForgeCommitSaveFailed" = "No se pudo guardar la identidad de los commits.";
 "settingsForgeCommitUnreadable" = "No se puede leer el nombre guardado";

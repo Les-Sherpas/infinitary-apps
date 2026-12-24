@@ -5800,6 +5800,7 @@
 "settingsForgeCommitDefault" = "Použít nastavení Gitu";
 "settingsForgeCommitEmail" = "E-mail";
 "settingsForgeCommitGit" = "Nastavení Gitu %1$@";
+"settingsForgeCommitGitElse" = "Nastavení Gitu %2$@, jinak %1$@";
 "settingsForgeCommitHint" = "Nové commity úkolů %1$@ přes toto přihlášení ponesou toto jméno a e-mail. Už vytvořené commity si ponechají své.";
 "settingsForgeCommitSaveFailed" = "Identitu pro commity se nepodařilo uložit.";
 "settingsForgeCommitUnreadable" = "Uložené jméno nelze načíst";

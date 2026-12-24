@@ -5800,6 +5800,7 @@
 "settingsForgeCommitDefault" = "Utiliser les réglages de Git";
 "settingsForgeCommitEmail" = "Adresse e-mail";
 "settingsForgeCommitGit" = "Réglages de Git %1$@";
+"settingsForgeCommitGitElse" = "Réglages de Git %2$@, sinon %1$@";
 "settingsForgeCommitHint" = "Les nouveaux commits des tâches %1$@ via cette connexion portent ce nom et cet e-mail. Les commits déjà faits gardent les leurs.";
 "settingsForgeCommitSaveFailed" = "Impossible d’enregistrer l’identité des commits.";
 "settingsForgeCommitUnreadable" = "Nom enregistré illisible";

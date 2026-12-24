@@ -6923,6 +6923,7 @@
     <string name="settingsForgeCommitDefault">Utiliser les réglages de Git</string>
     <string name="settingsForgeCommitEmail">Adresse e-mail</string>
     <string name="settingsForgeCommitGit">Réglages de Git %1$s</string>
+    <string name="settingsForgeCommitGitElse">Réglages de Git %2$s, sinon %1$s</string>
     <string name="settingsForgeCommitHint">Les nouveaux commits des tâches %1$s via cette connexion portent ce nom et cet e-mail. Les commits déjà faits gardent les leurs.</string>
     <string name="settingsForgeCommitSaveFailed">Impossible d’enregistrer l’identité des commits.</string>
     <string name="settingsForgeCommitUnreadable">Nom enregistré illisible</string>

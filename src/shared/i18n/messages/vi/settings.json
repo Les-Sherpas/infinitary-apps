@@ -990,6 +990,7 @@
   "settingsForgeCommitDefault": "Dùng cài đặt của Git",
   "settingsForgeCommitEmail": "Email",
   "settingsForgeCommitGit": "Cài đặt của Git {where}",
+  "settingsForgeCommitGitElse": "Cài đặt của Git {where}, nếu không có thì {address}",
   "settingsForgeCommitHint": "Commit mới của các tác vụ {where} qua đăng nhập này mang tên và email này. Commit đã có giữ nguyên tên và email của chúng.",
   "settingsForgeCommitSaveFailed": "Không thể lưu danh tính commit.",
   "settingsForgeCommitUnreadable": "Không thể đọc tên đã lưu",

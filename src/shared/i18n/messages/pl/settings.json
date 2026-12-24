@@ -1038,6 +1038,7 @@
   "settingsForgeCommitDefault": "Użyj ustawień Gita",
   "settingsForgeCommitEmail": "E-mail",
   "settingsForgeCommitGit": "Ustawienia Gita {where}",
+  "settingsForgeCommitGitElse": "Ustawienia Gita {where}, a bez nich {address}",
   "settingsForgeCommitHint": "Nowe commity zadań {where} tworzone przez to logowanie mają tę nazwę i ten adres e-mail. Commity już utworzone zachowują swoje.",
   "settingsForgeCommitSaveFailed": "Nie udało się zapisać tożsamości w commitach.",
   "settingsForgeCommitUnreadable": "Nie można odczytać zapisanej nazwy",

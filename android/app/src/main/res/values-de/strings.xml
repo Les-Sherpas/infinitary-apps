@@ -6699,6 +6699,7 @@
     <string name="settingsForgeCommitDefault">Git-Einstellungen verwenden</string>
     <string name="settingsForgeCommitEmail">E-Mail</string>
     <string name="settingsForgeCommitGit">Git-Einstellungen %1$s</string>
+    <string name="settingsForgeCommitGitElse">Git-Einstellungen %2$s, sonst %1$s</string>
     <string name="settingsForgeCommitHint">Neue Commits von Aufgaben %1$s über diese Anmeldung tragen diesen Namen und diese E-Mail. Bereits gemachte Commits behalten ihre.</string>
     <string name="settingsForgeCommitSaveFailed">Die Commit-Identität konnte nicht gespeichert werden.</string>
     <string name="settingsForgeCommitUnreadable">Gespeicherter Name nicht lesbar</string>

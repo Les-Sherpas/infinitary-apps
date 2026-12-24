@@ -7147,6 +7147,7 @@
     <string name="settingsForgeCommitDefault">Użyj ustawień Gita</string>
     <string name="settingsForgeCommitEmail">E-mail</string>
     <string name="settingsForgeCommitGit">Ustawienia Gita %1$s</string>
+    <string name="settingsForgeCommitGitElse">Ustawienia Gita %2$s, a bez nich %1$s</string>
     <string name="settingsForgeCommitHint">Nowe commity zadań %1$s tworzone przez to logowanie mają tę nazwę i ten adres e-mail. Commity już utworzone zachowują swoje.</string>
     <string name="settingsForgeCommitSaveFailed">Nie udało się zapisać tożsamości w commitach.</string>
     <string name="settingsForgeCommitUnreadable">Nie można odczytać zapisanej nazwy</string>

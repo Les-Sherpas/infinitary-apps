@@ -5066,6 +5066,7 @@
   {"said":{"m":"settingsForgeCommitDefault"},"words":"Use Git’s settings"},
   {"said":{"m":"settingsForgeCommitEmail"},"words":"Email"},
   {"said":{"m":"settingsForgeCommitGit","a":{"where":"‹where›"}},"words":"Git’s settings ‹where›"},
+  {"said":{"m":"settingsForgeCommitGitElse","a":{"address":"‹address›","where":"‹where›"}},"words":"Git’s settings ‹where›, else ‹address›"},
   {"said":{"m":"settingsForgeCommitHint","a":{"where":"‹where›"}},"words":"New commits by tasks ‹where› through this sign-in carry this name and email. Commits already made keep theirs."},
   {"said":{"m":"settingsForgeCommitSaveFailed"},"words":"Could not save the commit identity."},
   {"said":{"m":"settingsForgeCommitUnreadable"},"words":"Cannot read the saved name"},

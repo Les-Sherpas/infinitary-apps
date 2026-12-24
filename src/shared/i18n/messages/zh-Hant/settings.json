@@ -990,6 +990,7 @@
   "settingsForgeCommitDefault": "使用 Git 設定",
   "settingsForgeCommitEmail": "電子郵件",
   "settingsForgeCommitGit": "{where}的 Git 設定",
+  "settingsForgeCommitGitElse": "{where}的 Git 設定，沒有則用 {address}",
   "settingsForgeCommitHint": "任務{where}透過這個登入做出的新提交會使用這個姓名和電子郵件。已有的提交保持原樣。",
   "settingsForgeCommitSaveFailed": "無法儲存提交身分。",
   "settingsForgeCommitUnreadable": "無法讀取已儲存的姓名",

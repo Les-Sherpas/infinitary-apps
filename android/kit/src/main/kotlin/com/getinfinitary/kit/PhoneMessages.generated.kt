@@ -6029,6 +6029,7 @@ object PhoneMessages {
     fun `settingsForgeCommitDefault`(): String = PhoneWords.format("settingsForgeCommitDefault", listOf())
     fun `settingsForgeCommitEmail`(): String = PhoneWords.format("settingsForgeCommitEmail", listOf())
     fun `settingsForgeCommitGit`(`where`: String): String = PhoneWords.format("settingsForgeCommitGit", listOf(`where`))
+    fun `settingsForgeCommitGitElse`(`address`: String, `where`: String): String = PhoneWords.format("settingsForgeCommitGitElse", listOf(`address`, `where`))
     fun `settingsForgeCommitHint`(`where`: String): String = PhoneWords.format("settingsForgeCommitHint", listOf(`where`))
     fun `settingsForgeCommitSaveFailed`(): String = PhoneWords.format("settingsForgeCommitSaveFailed", listOf())
     fun `settingsForgeCommitUnreadable`(): String = PhoneWords.format("settingsForgeCommitUnreadable", listOf())

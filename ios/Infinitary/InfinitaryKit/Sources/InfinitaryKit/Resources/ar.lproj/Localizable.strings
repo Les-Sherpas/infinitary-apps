@@ -5800,6 +5800,7 @@
 "settingsForgeCommitDefault" = "استخدام إعدادات Git";
 "settingsForgeCommitEmail" = "البريد الإلكتروني";
 "settingsForgeCommitGit" = "إعدادات Git %1$@";
+"settingsForgeCommitGitElse" = "إعدادات Git %2$@، وإلا %1$@";
 "settingsForgeCommitHint" = "تحمل الإيداعات الجديدة للمهام %1$@ عبر تسجيل الدخول هذا هذا الاسم والبريد. تحتفظ الإيداعات السابقة بما لديها.";
 "settingsForgeCommitSaveFailed" = "تعذر حفظ هوية الالتزام.";
 "settingsForgeCommitUnreadable" = "تعذرت قراءة الاسم المحفوظ";

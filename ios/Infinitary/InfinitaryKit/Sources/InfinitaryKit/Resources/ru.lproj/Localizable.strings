@@ -5800,6 +5800,7 @@
 "settingsForgeCommitDefault" = "Использовать настройки Git";
 "settingsForgeCommitEmail" = "Эл. почта";
 "settingsForgeCommitGit" = "Настройки Git %1$@";
+"settingsForgeCommitGitElse" = "Настройки Git %2$@, иначе %1$@";
 "settingsForgeCommitHint" = "Новые коммиты задач %1$@ через этот вход несут это имя и почту. Уже сделанные коммиты сохраняют свои.";
 "settingsForgeCommitSaveFailed" = "Не удалось сохранить автора коммитов.";
 "settingsForgeCommitUnreadable" = "Не удаётся прочитать сохранённое имя";

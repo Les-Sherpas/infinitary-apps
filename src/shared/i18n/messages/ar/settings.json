@@ -1070,6 +1070,7 @@
   "settingsForgeCommitDefault": "استخدام إعدادات Git",
   "settingsForgeCommitEmail": "البريد الإلكتروني",
   "settingsForgeCommitGit": "إعدادات Git {where}",
+  "settingsForgeCommitGitElse": "إعدادات Git {where}، وإلا {address}",
   "settingsForgeCommitHint": "تحمل الإيداعات الجديدة للمهام {where} عبر تسجيل الدخول هذا هذا الاسم والبريد. تحتفظ الإيداعات السابقة بما لديها.",
   "settingsForgeCommitSaveFailed": "تعذر حفظ هوية الالتزام.",
   "settingsForgeCommitUnreadable": "تعذرت قراءة الاسم المحفوظ",

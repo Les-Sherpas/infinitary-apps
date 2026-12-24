@@ -185130,6 +185130,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Git’s settings ${where}`;
   }
+  function settingsForgeCommitGitElse(input2) {
+    const address = input2.address;
+    const where = input2.where;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعدادات Git ${where}، وإلا ${address}`;
+      case "cs":
+        return `Nastavení Gitu ${where}, jinak ${address}`;
+      case "de":
+        return `Git-Einstellungen ${where}, sonst ${address}`;
+      case "es":
+        return `Configuración de Git ${where}; si no hay, ${address}`;
+      case "fr":
+        return `Réglages de Git ${where}, sinon ${address}`;
+      case "ja":
+        return `${where}の Git の設定、なければ ${address}`;
+      case "ko":
+        return `${where} Git 설정, 없으면 ${address}`;
+      case "pl":
+        return `Ustawienia Gita ${where}, a bez nich ${address}`;
+      case "pt-BR":
+        return `Configurações do Git ${where}; se não houver, ${address}`;
+      case "ru":
+        return `Настройки Git ${where}, иначе ${address}`;
+      case "vi":
+        return `Cài đặt của Git ${where}, nếu không có thì ${address}`;
+      case "zh-Hans":
+        return `${where}的 Git 设置，没有则用 ${address}`;
+      case "zh-Hant":
+        return `${where}的 Git 設定，沒有則用 ${address}`;
+      case "en-XA":
+        return `[Ĝîţ’š šéţţîñĝš ${where}, éļšé ${address} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Git’s settings ‬${where}‮, else ‬${address}`;
+    }
+    return `Git’s settings ${where}, else ${address}`;
+  }
   function settingsForgeCommitHint(input2) {
     const where = input2.where;
     switch (currentLanguage()) {
@@ -295913,6 +295950,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsForgeCommitDefault,
     settingsForgeCommitEmail,
     settingsForgeCommitGit,
+    settingsForgeCommitGitElse,
     settingsForgeCommitHint,
     settingsForgeCommitSaveFailed,
     settingsForgeCommitUnreadable,
@@ -303319,6 +303357,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsForgeCommitDefault": [],
     "settingsForgeCommitEmail": [],
     "settingsForgeCommitGit": ["where"],
+    "settingsForgeCommitGitElse": ["address", "where"],
     "settingsForgeCommitHint": ["where"],
     "settingsForgeCommitSaveFailed": [],
     "settingsForgeCommitUnreadable": [],
@@ -319964,6 +320003,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     state: forgeSignInStateSchema,
     commitIdentity: connectionIdentityViewSchema.optional(),
     identityRevision: string().length(64).optional(),
+    /**
+     * The account's private commit address, which new commits carry when
+     * neither Commits as nor Git's settings name anyone (`forge-account-address`).
+     */
+    accountAddress: commitIdentitySchema.optional(),
     /** How many of the person's projects live on this host. */
     projects: number().int().nonnegative(),
     /** When the sign-in was made. */
@@ -320125,6 +320169,8 @@ ${FRAME_KEYBOARD_SCRIPT}
         state: forgeSignInStateSchema,
         commitIdentity: connectionIdentityViewSchema.optional(),
         identityRevision: string().length(64).optional(),
+        /** The account's private commit address there (`forge-account-address`). */
+        accountAddress: commitIdentitySchema.optional(),
         /** When the sign-in was made there. */
         since: number().int().nonnegative(),
         /** Made through that computer's own GitHub CLI, which it asks for each sign-in. */

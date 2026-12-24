@@ -7147,6 +7147,7 @@
     <string name="settingsForgeCommitDefault">Použít nastavení Gitu</string>
     <string name="settingsForgeCommitEmail">E-mail</string>
     <string name="settingsForgeCommitGit">Nastavení Gitu %1$s</string>
+    <string name="settingsForgeCommitGitElse">Nastavení Gitu %2$s, jinak %1$s</string>
     <string name="settingsForgeCommitHint">Nové commity úkolů %1$s přes toto přihlášení ponesou toto jméno a e-mail. Už vytvořené commity si ponechají své.</string>
     <string name="settingsForgeCommitSaveFailed">Identitu pro commity se nepodařilo uložit.</string>
     <string name="settingsForgeCommitUnreadable">Uložené jméno nelze načíst</string>

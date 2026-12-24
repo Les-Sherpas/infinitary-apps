@@ -7147,6 +7147,7 @@
     <string name="settingsForgeCommitDefault">Использовать настройки Git</string>
     <string name="settingsForgeCommitEmail">Эл. почта</string>
     <string name="settingsForgeCommitGit">Настройки Git %1$s</string>
+    <string name="settingsForgeCommitGitElse">Настройки Git %2$s, иначе %1$s</string>
     <string name="settingsForgeCommitHint">Новые коммиты задач %1$s через этот вход несут это имя и почту. Уже сделанные коммиты сохраняют свои.</string>
     <string name="settingsForgeCommitSaveFailed">Не удалось сохранить автора коммитов.</string>
     <string name="settingsForgeCommitUnreadable">Не удаётся прочитать сохранённое имя</string>

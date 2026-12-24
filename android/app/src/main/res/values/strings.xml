@@ -6699,6 +6699,7 @@
     <string name="settingsForgeCommitDefault">Use Git’s settings</string>
     <string name="settingsForgeCommitEmail">Email</string>
     <string name="settingsForgeCommitGit">Git’s settings %1$s</string>
+    <string name="settingsForgeCommitGitElse">Git’s settings %2$s, else %1$s</string>
     <string name="settingsForgeCommitHint">New commits by tasks %1$s through this sign-in carry this name and email. Commits already made keep theirs.</string>
     <string name="settingsForgeCommitSaveFailed">Could not save the commit identity.</string>
     <string name="settingsForgeCommitUnreadable">Cannot read the saved name</string>

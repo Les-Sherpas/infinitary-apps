@@ -1006,6 +1006,7 @@
   "settingsForgeCommitDefault": "Git-Einstellungen verwenden",
   "settingsForgeCommitEmail": "E-Mail",
   "settingsForgeCommitGit": "Git-Einstellungen {where}",
+  "settingsForgeCommitGitElse": "Git-Einstellungen {where}, sonst {address}",
   "settingsForgeCommitHint": "Neue Commits von Aufgaben {where} über diese Anmeldung tragen diesen Namen und diese E-Mail. Bereits gemachte Commits behalten ihre.",
   "settingsForgeCommitSaveFailed": "Die Commit-Identität konnte nicht gespeichert werden.",
   "settingsForgeCommitUnreadable": "Gespeicherter Name nicht lesbar",

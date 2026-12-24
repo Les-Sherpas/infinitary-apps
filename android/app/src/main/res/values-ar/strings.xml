@@ -7595,6 +7595,7 @@
     <string name="settingsForgeCommitDefault">استخدام إعدادات Git</string>
     <string name="settingsForgeCommitEmail">البريد الإلكتروني</string>
     <string name="settingsForgeCommitGit">إعدادات Git %1$s</string>
+    <string name="settingsForgeCommitGitElse">إعدادات Git %2$s، وإلا %1$s</string>
     <string name="settingsForgeCommitHint">تحمل الإيداعات الجديدة للمهام %1$s عبر تسجيل الدخول هذا هذا الاسم والبريد. تحتفظ الإيداعات السابقة بما لديها.</string>
     <string name="settingsForgeCommitSaveFailed">تعذر حفظ هوية الالتزام.</string>
     <string name="settingsForgeCommitUnreadable">تعذرت قراءة الاسم المحفوظ</string>

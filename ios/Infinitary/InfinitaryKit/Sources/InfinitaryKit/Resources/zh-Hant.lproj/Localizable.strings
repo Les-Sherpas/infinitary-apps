@@ -5800,6 +5800,7 @@
 "settingsForgeCommitDefault" = "使用 Git 設定";
 "settingsForgeCommitEmail" = "電子郵件";
 "settingsForgeCommitGit" = "%1$@的 Git 設定";
+"settingsForgeCommitGitElse" = "%2$@的 Git 設定，沒有則用 %1$@";
 "settingsForgeCommitHint" = "任務%1$@透過這個登入做出的新提交會使用這個姓名和電子郵件。已有的提交保持原樣。";
 "settingsForgeCommitSaveFailed" = "無法儲存提交身分。";
 "settingsForgeCommitUnreadable" = "無法讀取已儲存的姓名";

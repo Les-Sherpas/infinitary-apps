@@ -6475,6 +6475,7 @@
     <string name="settingsForgeCommitDefault">Git の設定を使用</string>
     <string name="settingsForgeCommitEmail">メールアドレス</string>
     <string name="settingsForgeCommitGit">%1$sの Git の設定</string>
+    <string name="settingsForgeCommitGitElse">%2$sの Git の設定、なければ %1$s</string>
     <string name="settingsForgeCommitHint">タスクが%1$sこのサインインで作る新しいコミットには、この名前とメールアドレスが入ります。作成済みのコミットはそのままです。</string>
     <string name="settingsForgeCommitSaveFailed">コミットの作成者情報を保存できませんでした。</string>
     <string name="settingsForgeCommitUnreadable">保存済みの名前を読み取れません</string>

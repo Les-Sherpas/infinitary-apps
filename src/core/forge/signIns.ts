@@ -29,6 +29,7 @@ import {
   isForgeHostName,
 } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
+import type { HostCommitNames } from "../workspace/commitName";
 import { forgeGitHosts, forgeKnownHosts } from "./forgeHostsOnFile";
 import { GITHUB_CLI_KEPT_MS, type GitHubCli, type GitHubCliToken } from "./githubCli";
 import {
@@ -51,6 +52,7 @@ import {
   messageOf,
   type Renewal,
   renewalNote,
+  reread,
   serverOf,
   whoAmI,
 } from "./signInReadings";
@@ -189,6 +191,7 @@ export type ForgeWhoAmI =
       gitUser?: string;
       /** The host's permanent number for the account, which a renamed login keeps. */
       user?: string;
+      address?: CommitIdentity;
     }
   | { state: "rejected"; status?: number }
   | { state: "unavailable"; reason: string; status?: number };
@@ -379,8 +382,8 @@ export class ForgeSignIns {
     options.cli?.onFound?.(() => this.pushView());
   }
 
-  commitIdentity(host: string): CommitIdentity | null {
-    return this.options.store.commitIdentity(host);
+  commitNames(key: string): HostCommitNames {
+    return this.options.store.commitNames(key);
   }
 
   setCommitIdentity(key: string, identity: CommitIdentity | null, expected: string): void {
@@ -418,6 +421,7 @@ export class ForgeSignIns {
           ? {
               commitIdentity: this.identityView(key, record),
               identityRevision: commitIdentityRevision(record),
+              ...(record.address ? { accountAddress: record.address } : {}),
             }
           : {}),
         projects: this.options.projectsOn(key),
@@ -840,6 +844,7 @@ export class ForgeSignIns {
       scopes: reading.scopes ?? [],
       login: reading.login,
       ...(reading.user ? { user: reading.user } : {}),
+      ...(reading.address ? { address: reading.address } : {}),
       createdAt: this.now(),
       kind: server.kind,
       gitUser: reading.gitUser ?? server.gitUser,
@@ -1013,6 +1018,8 @@ export class ForgeSignIns {
     const before = this.health.get(host);
     let next: Health;
     let answer: string;
+    // A new kept address (a display name edited on the host) goes out in the view.
+    let readdressed = false;
     if (record === "unreadable" || !provider) {
       next = { state: "unknown", login: before?.login ?? null };
       answer = "the sign-in file is unreadable";
@@ -1056,10 +1063,10 @@ export class ForgeSignIns {
       const login = before?.login ?? latest.login;
       if (reading.state === "ok") {
         next = { state: "ok", login: reading.login };
-        // A sign-in an earlier version made learns its account's permanent number here.
-        const named = reading.user ? { ...latest, user: reading.user } : latest;
+        const { record: named, readdressed: moved } = reread(latest, reading);
+        readdressed = moved;
         if (reading.login !== latest.login) this.identify(host, named, reading.login);
-        else if (named.user !== latest.user) this.options.store.write(host, named);
+        else if (named.user !== latest.user || readdressed) this.options.store.write(host, named);
       } else if (
         ("problem" in got && got.problem === "absent") ||
         (reading.state === "rejected" && renewal?.outcome !== "unavailable")
@@ -1078,7 +1085,7 @@ export class ForgeSignIns {
     if (before?.state !== next.state || before?.login !== next.login) {
       this.changed(host, before?.state ?? "unknown", next.state);
       this.pushView();
-    }
+    } else if (readdressed) this.pushView();
   }
 
   /**
@@ -1222,6 +1229,7 @@ export class ForgeSignIns {
       scopes: result.scopes,
       login: reading.state === "ok" ? reading.login : null,
       ...(reading.state === "ok" && reading.user ? { user: reading.user } : {}),
+      ...(reading.state === "ok" && reading.address ? { address: reading.address } : {}),
       createdAt: this.now(),
       ...lifetime,
       ...(server ? { kind: server.kind, gitUser: server.gitUser } : {}),

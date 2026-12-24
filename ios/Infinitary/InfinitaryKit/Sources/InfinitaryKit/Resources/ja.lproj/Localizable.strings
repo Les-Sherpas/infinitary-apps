@@ -5800,6 +5800,7 @@
 "settingsForgeCommitDefault" = "Git の設定を使用";
 "settingsForgeCommitEmail" = "メールアドレス";
 "settingsForgeCommitGit" = "%1$@の Git の設定";
+"settingsForgeCommitGitElse" = "%2$@の Git の設定、なければ %1$@";
 "settingsForgeCommitHint" = "タスクが%1$@このサインインで作る新しいコミットには、この名前とメールアドレスが入ります。作成済みのコミットはそのままです。";
 "settingsForgeCommitSaveFailed" = "コミットの作成者情報を保存できませんでした。";
 "settingsForgeCommitUnreadable" = "保存済みの名前を読み取れません";

@@ -7,7 +7,7 @@ source:
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
-    "706bd5f27a5ff0c5"
+    "84ac770fc26786cb"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -105,6 +105,8 @@ Bitbucket 项目也可以选择批量拉取请求，它的合并遵循它的主�
 
 在**设置 → 集成**中，在某台电脑那一组的登录下方，按**提交身份**旁的**更改**，为这台电脑上新的任务提交设置姓名和电子邮箱。
 选择**使用 Git 设置**可保留默认行为。
+两者都没有设置姓名时，新的提交会使用 GitHub 或 GitLab 为你的账户分配的私密提交地址，既能关联到你，又不会显示你的邮箱；**提交身份**会显示这个地址。
+在 GitHub Enterprise Server 上，这个地址可能不会关联到你的账户。
 这不会更改登录信息或以前的提交。
 
 ## 一个项目中的多个仓库 {#several-repositories-in-one-project}

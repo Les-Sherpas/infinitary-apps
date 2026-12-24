@@ -6475,6 +6475,7 @@
     <string name="settingsForgeCommitDefault">Git 설정 사용</string>
     <string name="settingsForgeCommitEmail">이메일</string>
     <string name="settingsForgeCommitGit">%1$s Git 설정</string>
+    <string name="settingsForgeCommitGitElse">%2$s Git 설정, 없으면 %1$s</string>
     <string name="settingsForgeCommitHint">작업이 %1$s 이 로그인으로 만드는 새 커밋에는 이 이름과 이메일이 들어가요. 이미 만든 커밋은 그대로예요.</string>
     <string name="settingsForgeCommitSaveFailed">커밋 작성자 정보를 저장하지 못했습니다.</string>
     <string name="settingsForgeCommitUnreadable">저장된 이름을 읽을 수 없음</string>

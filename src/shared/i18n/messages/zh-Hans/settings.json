@@ -990,6 +990,7 @@
   "settingsForgeCommitDefault": "使用 Git 设置",
   "settingsForgeCommitEmail": "电子邮箱",
   "settingsForgeCommitGit": "{where}的 Git 设置",
+  "settingsForgeCommitGitElse": "{where}的 Git 设置，没有则用 {address}",
   "settingsForgeCommitHint": "任务{where}通过这个登录做出的新提交使用这个姓名和邮箱。已有的提交保持原样。",
   "settingsForgeCommitSaveFailed": "无法保存提交身份。",
   "settingsForgeCommitUnreadable": "无法读取已保存的姓名",

@@ -6475,6 +6475,7 @@
     <string name="settingsForgeCommitDefault">Dùng cài đặt của Git</string>
     <string name="settingsForgeCommitEmail">Email</string>
     <string name="settingsForgeCommitGit">Cài đặt của Git %1$s</string>
+    <string name="settingsForgeCommitGitElse">Cài đặt của Git %2$s, nếu không có thì %1$s</string>
     <string name="settingsForgeCommitHint">Commit mới của các tác vụ %1$s qua đăng nhập này mang tên và email này. Commit đã có giữ nguyên tên và email của chúng.</string>
     <string name="settingsForgeCommitSaveFailed">Không thể lưu danh tính commit.</string>
     <string name="settingsForgeCommitUnreadable">Không thể đọc tên đã lưu</string>
