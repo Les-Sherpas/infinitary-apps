@@ -213,6 +213,7 @@
   "integrationsMcpLoopbackRule": "Chính sách của tổ chức bạn chỉ kết nối tới máy chủ MCP trên máy tính này qua localhost hoặc 127.0.0.1, với cổng từ 1024 đến 65535 ghi trong địa chỉ.",
   "integrationsMcpLoopbackSignIn": "Trang đăng nhập của máy chủ tại {host} nằm trên máy tính này, và chính sách của tổ chức bạn chỉ kết nối tới nó qua localhost hoặc 127.0.0.1, với cổng từ 1024 đến 65535 ghi trong địa chỉ.",
   "integrationsMcpNameTooLong": "Tên có thể dài tối đa {max} ký tự.",
+  "integrationsMcpNeedsFirstSignIn": "cần đăng nhập",
   "integrationsMcpNeedsSignIn": "cần đăng nhập lại",
   "integrationsMcpNoRegistration": "{name} không cho Infinitary tự đăng ký để đăng nhập. Hãy đăng ký một ứng dụng của riêng bạn ở đó, rồi kết nối bằng ID của nó trong “Dùng ứng dụng của riêng bạn” ở biểu mẫu máy chủ MCP.",
   "integrationsMcpOfferBody": "{name} yêu cầu đăng nhập, và bạn sẽ thực hiện trong trình duyệt. Các công cụ của kết nối sau đó sẽ hỏi bạn trên thẻ cho đến khi bạn chọn Luôn cho phép.",

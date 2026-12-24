@@ -484,6 +484,12 @@ export const integrationViewSchema = z
      */
     signIn: z.literal(true).optional(),
     /**
+     * With `signIn`: it has never signed in here, and a request it refused
+     * for want of a key asked for its first sign-in, so its row says Sign in
+     * rather than Sign in again (#1613); absent otherwise.
+     */
+    firstSignIn: z.literal(true).optional(),
+    /**
      * Listed but never started, and why: `loopback-policy`, an MCP server on
      * this computer at an address the administrator's `restrictLoopbackMcp`
      * refuses (docs/managed-policy.md). Absent on a row that may start.

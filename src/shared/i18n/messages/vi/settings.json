@@ -1356,6 +1356,7 @@
   "settingsIntegrationsRuleNoteAsker": "Chọn Hỏi bạn hoặc {asker} hỏi",
   "settingsIntegrationsRuleOff": "Bật thao tác này để thay đổi chế độ duyệt",
   "settingsIntegrationsRunsAt": "chạy {where}",
+  "settingsIntegrationsSignIn": "Đăng nhập",
   "settingsIntegrationsSignInAgain": "Đăng nhập lại",
   "settingsIntegrationsSignOutRemove": "Đăng xuất và gỡ bỏ",
   "settingsIntegrationsSignedIn": "đã đăng nhập",

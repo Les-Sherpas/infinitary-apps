@@ -1461,6 +1461,7 @@
   "settingsIntegrationsRuleNoteAsker": "Wybierz „Pyta ciebie” albo „Pyta {asker}”",
   "settingsIntegrationsRuleOff": "Włącz działanie, aby zmienić sposób jego zatwierdzania",
   "settingsIntegrationsRunsAt": "działa {where}",
+  "settingsIntegrationsSignIn": "Zaloguj się",
   "settingsIntegrationsSignInAgain": "Zaloguj się ponownie",
   "settingsIntegrationsSignOutRemove": "Wyloguj się i usuń",
   "settingsIntegrationsSignedIn": "zalogowano",

@@ -225,6 +225,7 @@
   "integrationsMcpLoopbackRule": "Zasady twojej organizacji pozwalają łączyć się z serwerem MCP na tym komputerze tylko pod adresem localhost lub 127.0.0.1, z portem od 1024 do 65535 zapisanym w adresie.",
   "integrationsMcpLoopbackSignIn": "Logowanie serwera pod adresem {host} odbywa się na tym komputerze, a zasady twojej organizacji pozwalają łączyć się z nim tylko pod adresem localhost lub 127.0.0.1, z portem od 1024 do 65535 zapisanym w adresie.",
   "integrationsMcpNameTooLong": "Nazwa może mieć najwyżej {max} znaków.",
+  "integrationsMcpNeedsFirstSignIn": "wymaga logowania",
   "integrationsMcpNeedsSignIn": "wymaga ponownego logowania",
   "integrationsMcpNoRegistration": "Serwer {name} nie pozwala Infinitary zarejestrować się samodzielnie na potrzeby logowania. Zarejestruj tam własną aplikację, a potem połącz się, podając jej identyfikator w sekcji „Użyj własnej aplikacji” w formularzu serwera MCP.",
   "integrationsMcpOfferBody": "Serwer {name} wymaga logowania, które wykonujesz w przeglądarce. Potem narzędzia tego serwera pytają cię na karcie, dopóki nie wybierzesz „Zawsze zezwalaj”.",

@@ -1426,6 +1426,7 @@
   "settingsIntegrationsRuleNoteAsker": "Elige «Te pregunta» o «Pregunta {asker}»",
   "settingsIntegrationsRuleOff": "Activa la acción para cambiar su aprobación",
   "settingsIntegrationsRunsAt": "se ejecuta {where}",
+  "settingsIntegrationsSignIn": "Iniciar sesión",
   "settingsIntegrationsSignInAgain": "Volver a iniciar sesión",
   "settingsIntegrationsSignOutRemove": "Cerrar sesión y quitar",
   "settingsIntegrationsSignedIn": "con sesión iniciada",

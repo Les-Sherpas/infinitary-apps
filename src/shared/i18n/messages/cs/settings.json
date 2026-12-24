@@ -1461,6 +1461,7 @@
   "settingsIntegrationsRuleNoteAsker": "Vyberte „Zeptá se vás“ nebo „{asker} se ptá“",
   "settingsIntegrationsRuleOff": "Chcete-li změnit její schvalování, akci zapněte",
   "settingsIntegrationsRunsAt": "běží {where}",
+  "settingsIntegrationsSignIn": "Přihlásit se",
   "settingsIntegrationsSignInAgain": "Znovu se přihlásit",
   "settingsIntegrationsSignOutRemove": "Odhlásit se a odebrat",
   "settingsIntegrationsSignedIn": "přihlášeno",

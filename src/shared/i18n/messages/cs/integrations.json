@@ -225,6 +225,7 @@
   "integrationsMcpLoopbackRule": "Podle politiky vaší organizace lze server MCP na tomto počítači používat jen na adrese localhost nebo 127.0.0.1 s portem od 1024 do 65535 uvedeným v adrese.",
   "integrationsMcpLoopbackSignIn": "Přihlášení serveru na adrese {host} je na tomto počítači a podle politiky vaší organizace je dostupné jen na adrese localhost nebo 127.0.0.1 s portem od 1024 do 65535 uvedeným v adrese.",
   "integrationsMcpNameTooLong": "Nejvyšší počet znaků názvu: {max}.",
+  "integrationsMcpNeedsFirstSignIn": "vyžaduje přihlášení",
   "integrationsMcpNeedsSignIn": "vyžaduje nové přihlášení",
   "integrationsMcpNoRegistration": "Služba {name} nedovolí aplikaci Infinitary, aby se pro přihlášení sama zaregistrovala. Zaregistrujte tam vlastní aplikaci a pak se připojte s jejím ID v části „Použít vlastní aplikaci“ ve formuláři serveru MCP.",
   "integrationsMcpOfferBody": "Služba {name} žádá o přihlášení, které provedete ve svém prohlížeči. Její nástroje se vás pak budou ptát na kartě, dokud nezvolíte „Vždy povolit“.",

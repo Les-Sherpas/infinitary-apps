@@ -1426,6 +1426,7 @@
   "settingsIntegrationsRuleNoteAsker": "Choisissez « Vous demande » ou « {asker} demande »",
   "settingsIntegrationsRuleOff": "Activez l’action pour modifier son approbation",
   "settingsIntegrationsRunsAt": "s’exécute {where}",
+  "settingsIntegrationsSignIn": "Se connecter",
   "settingsIntegrationsSignInAgain": "Se reconnecter",
   "settingsIntegrationsSignOutRemove": "Se déconnecter et retirer",
   "settingsIntegrationsSignedIn": "connecté",

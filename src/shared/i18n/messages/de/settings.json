@@ -1391,6 +1391,7 @@
   "settingsIntegrationsRuleNoteAsker": "Wähle „Fragt dich“ oder „{asker} fragt“",
   "settingsIntegrationsRuleOff": "Schalte die Aktion ein, um ihre Freigabe zu ändern",
   "settingsIntegrationsRunsAt": "läuft {where}",
+  "settingsIntegrationsSignIn": "Anmelden",
   "settingsIntegrationsSignInAgain": "Erneut anmelden",
   "settingsIntegrationsSignOutRemove": "Abmelden und entfernen",
   "settingsIntegrationsSignedIn": "angemeldet",

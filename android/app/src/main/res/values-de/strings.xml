@@ -2963,6 +2963,7 @@
     <string name="integrationsMcpLoopbackRule">Die Richtlinie deiner Organisation erreicht einen MCP-Server auf diesem Computer nur unter localhost oder 127.0.0.1, mit einem Port von 1024 bis 65535 in der Adresse.</string>
     <string name="integrationsMcpLoopbackSignIn">Die Anmeldung des Servers unter %1$s liegt auf diesem Computer, und die Richtlinie deiner Organisation erreicht sie nur unter localhost oder 127.0.0.1, mit einem Port von 1024 bis 65535 in der Adresse.</string>
     <string name="integrationsMcpNameTooLong">Der Name darf höchstens %1$s Zeichen lang sein.</string>
+    <string name="integrationsMcpNeedsFirstSignIn">muss angemeldet werden</string>
     <string name="integrationsMcpNeedsSignIn">muss neu angemeldet werden</string>
     <string name="integrationsMcpNoRegistration">%1$s lässt Infinitary sich nicht selbst für die Anmeldung registrieren. Registriere dort eine eigene App und verbinde dich dann mit ihrer ID unter „Eigene App verwenden“ im Formular für MCP-Server.</string>
     <string name="integrationsMcpOfferBody">%1$s verlangt eine Anmeldung, die du in deinem Browser machst. Seine Werkzeuge fragen dich danach auf einer Karte, bis du „Immer erlaubt“ wählst.</string>
@@ -7660,6 +7661,7 @@
     <string name="settingsIntegrationsRuleNoteAsker">Wähle „Fragt dich“ oder „%1$s fragt“</string>
     <string name="settingsIntegrationsRuleOff">Schalte die Aktion ein, um ihre Freigabe zu ändern</string>
     <string name="settingsIntegrationsRunsAt">läuft %1$s</string>
+    <string name="settingsIntegrationsSignIn">Anmelden</string>
     <string name="settingsIntegrationsSignInAgain">Erneut anmelden</string>
     <string name="settingsIntegrationsSignOutRemove">Abmelden und entfernen</string>
     <string name="settingsIntegrationsSignedIn">angemeldet</string>

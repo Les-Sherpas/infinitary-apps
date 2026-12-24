@@ -2864,6 +2864,7 @@
     <string name="integrationsMcpLoopbackRule">你的組織的政策只透過 localhost 或 127.0.0.1 連線這台電腦上的 MCP 伺服器，而且位址裡要寫明 1024 到 65535 之間的連接埠。</string>
     <string name="integrationsMcpLoopbackSignIn">伺服器在 %1$s 的登入位於這台電腦上，你的組織的政策只透過 localhost 或 127.0.0.1 連線它，而且位址裡要寫明 1024 到 65535 之間的連接埠。</string>
     <string name="integrationsMcpNameTooLong">名稱最多 %1$s 個字元。</string>
+    <string name="integrationsMcpNeedsFirstSignIn">需要登入</string>
     <string name="integrationsMcpNeedsSignIn">需要重新登入</string>
     <string name="integrationsMcpNoRegistration">%1$s 不允許 Infinitary 自行註冊來登入。請在那裡註冊你自己的 App，然後在 MCP 伺服器表單的「使用你自己的 App」中用它的 ID 連線。</string>
     <string name="integrationsMcpOfferBody">%1$s 需要登入，你在瀏覽器中完成。之後它的工具會在卡片上詢問你，直到你選擇「一律允許」。</string>
@@ -7404,6 +7405,7 @@
     <string name="settingsIntegrationsRuleNoteAsker">選擇「詢問你」或「%1$s 詢問」</string>
     <string name="settingsIntegrationsRuleOff">開啟這個動作後才能變更它的核准方式</string>
     <string name="settingsIntegrationsRunsAt">%1$s執行</string>
+    <string name="settingsIntegrationsSignIn">登入</string>
     <string name="settingsIntegrationsSignInAgain">重新登入</string>
     <string name="settingsIntegrationsSignOutRemove">登出並移除</string>
     <string name="settingsIntegrationsSignedIn">已登入</string>

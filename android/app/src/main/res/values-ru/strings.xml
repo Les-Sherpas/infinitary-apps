@@ -3161,6 +3161,7 @@
     <string name="integrationsMcpLoopbackRule">Политика вашей организации разрешает обращаться к MCP-серверу на этом компьютере только по адресу localhost или 127.0.0.1 с портом от 1024 до 65535, указанным в адресе.</string>
     <string name="integrationsMcpLoopbackSignIn">Вход для сервера по адресу %1$s находится на этом компьютере, а политика вашей организации разрешает обращаться к нему только по адресу localhost или 127.0.0.1 с портом от 1024 до 65535, указанным в адресе.</string>
     <string name="integrationsMcpNameTooLong">Название может содержать не более %1$s символов.</string>
+    <string name="integrationsMcpNeedsFirstSignIn">нужно войти</string>
     <string name="integrationsMcpNeedsSignIn">нужно войти снова</string>
     <string name="integrationsMcpNoRegistration">Сервер %1$s не позволяет Infinitary самостоятельно зарегистрироваться для входа. Зарегистрируйте там своё приложение, затем подключитесь с его ID в пункте «Использовать своё приложение» в форме сервера MCP.</string>
     <string name="integrationsMcpOfferBody">%1$s просит войти — это делается в браузере. Затем его инструменты будут спрашивать вас на карточке, пока вы не выберете «Разрешать всегда».</string>
@@ -8172,6 +8173,7 @@
     <string name="settingsIntegrationsRuleNoteAsker">Выберите «Спрашивает вас» или «Спрашивает %1$s»</string>
     <string name="settingsIntegrationsRuleOff">Включите действие, чтобы изменить его одобрение</string>
     <string name="settingsIntegrationsRunsAt">работает %1$s</string>
+    <string name="settingsIntegrationsSignIn">Войти</string>
     <string name="settingsIntegrationsSignInAgain">Войти снова</string>
     <string name="settingsIntegrationsSignOutRemove">Выйти и удалить</string>
     <string name="settingsIntegrationsSignedIn">вход выполнен</string>

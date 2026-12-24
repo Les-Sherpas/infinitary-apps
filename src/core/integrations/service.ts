@@ -1699,6 +1699,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       ...(row.connection.canEditRuns ? { runsRevision: commandRevision(row) } : {}),
       ...(row.connection.door ? { door: row.connection.door } : {}),
       ...(row.connection.signIn ? { signIn: true as const } : {}),
+      ...(row.connection.firstSignIn ? { firstSignIn: true as const } : {}),
       ...(row.connection.held ? { held: row.connection.held } : {}),
       ...(row.connection.blocked ? { blocked: true as const } : {}),
       ...(row.connection.outOfCredits ? { outOfCredits: true as const } : {}),

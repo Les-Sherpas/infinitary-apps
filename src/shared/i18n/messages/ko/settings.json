@@ -1356,6 +1356,7 @@
   "settingsIntegrationsRuleNoteAsker": "“매번 물어봄” 또는 “{asker}에서 물어봄” 중에서 고르세요",
   "settingsIntegrationsRuleOff": "승인 방식을 바꾸려면 동작을 켜세요",
   "settingsIntegrationsRunsAt": "{where} 실행",
+  "settingsIntegrationsSignIn": "로그인",
   "settingsIntegrationsSignInAgain": "다시 로그인",
   "settingsIntegrationsSignOutRemove": "로그아웃하고 제거",
   "settingsIntegrationsSignedIn": "로그인됨",

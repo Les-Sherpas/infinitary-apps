@@ -217,6 +217,7 @@
   "integrationsMcpLoopbackRule": "Die Richtlinie deiner Organisation erreicht einen MCP-Server auf diesem Computer nur unter localhost oder 127.0.0.1, mit einem Port von 1024 bis 65535 in der Adresse.",
   "integrationsMcpLoopbackSignIn": "Die Anmeldung des Servers unter {host} liegt auf diesem Computer, und die Richtlinie deiner Organisation erreicht sie nur unter localhost oder 127.0.0.1, mit einem Port von 1024 bis 65535 in der Adresse.",
   "integrationsMcpNameTooLong": "Der Name darf höchstens {max} Zeichen lang sein.",
+  "integrationsMcpNeedsFirstSignIn": "muss angemeldet werden",
   "integrationsMcpNeedsSignIn": "muss neu angemeldet werden",
   "integrationsMcpNoRegistration": "{name} lässt Infinitary sich nicht selbst für die Anmeldung registrieren. Registriere dort eine eigene App und verbinde dich dann mit ihrer ID unter „Eigene App verwenden“ im Formular für MCP-Server.",
   "integrationsMcpOfferBody": "{name} verlangt eine Anmeldung, die du in deinem Browser machst. Seine Werkzeuge fragen dich danach auf einer Karte, bis du „Immer erlaubt“ wählst.",

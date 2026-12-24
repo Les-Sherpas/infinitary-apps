@@ -102695,6 +102695,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A name can be at most ${max} characters long.`;
   }
+  function integrationsMcpNeedsFirstSignIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى تسجيل الدخول`;
+      case "cs":
+        return `vyžaduje přihlášení`;
+      case "de":
+        return `muss angemeldet werden`;
+      case "es":
+        return `necesita iniciar sesión`;
+      case "fr":
+        return `doit se connecter`;
+      case "ja":
+        return `サインインが必要`;
+      case "ko":
+        return `로그인해야 함`;
+      case "pl":
+        return `wymaga logowania`;
+      case "pt-BR":
+        return `precisa fazer login`;
+      case "ru":
+        return `нужно войти`;
+      case "vi":
+        return `cần đăng nhập`;
+      case "zh-Hans":
+        return `需要登录`;
+      case "zh-Hant":
+        return `需要登入`;
+      case "en-XA":
+        return `[ñééðš á šîĝñ-îñ ~~~~~]`;
+      case "ar-XB":
+        return `‮needs a sign-in‬`;
+    }
+    return `needs a sign-in`;
+  }
   function integrationsMcpNeedsSignIn() {
     switch (currentLanguage()) {
       case "ar":
@@ -219142,6 +219177,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `runs ${where}`;
   }
+  function settingsIntegrationsSignIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تسجيل الدخول`;
+      case "cs":
+        return `Přihlásit se`;
+      case "de":
+        return `Anmelden`;
+      case "es":
+        return `Iniciar sesión`;
+      case "fr":
+        return `Se connecter`;
+      case "ja":
+        return `サインイン`;
+      case "ko":
+        return `로그인`;
+      case "pl":
+        return `Zaloguj się`;
+      case "pt-BR":
+        return `Fazer login`;
+      case "ru":
+        return `Войти`;
+      case "vi":
+        return `Đăng nhập`;
+      case "zh-Hans":
+        return `登录`;
+      case "zh-Hant":
+        return `登入`;
+      case "en-XA":
+        return `[Šîĝñ îñ ~~~]`;
+      case "ar-XB":
+        return `‮Sign in‬`;
+    }
+    return `Sign in`;
+  }
   function settingsIntegrationsSignInAgain() {
     switch (currentLanguage()) {
       case "ar":
@@ -317359,6 +317429,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsMcpLoopbackRule,
     integrationsMcpLoopbackSignIn,
     integrationsMcpNameTooLong,
+    integrationsMcpNeedsFirstSignIn,
     integrationsMcpNeedsSignIn,
     integrationsMcpNoRegistration,
     integrationsMcpOfferBody,
@@ -320365,6 +320436,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsRuleNoteAsker,
     settingsIntegrationsRuleOff,
     settingsIntegrationsRunsAt,
+    settingsIntegrationsSignIn,
     settingsIntegrationsSignInAgain,
     settingsIntegrationsSignOutRemove,
     settingsIntegrationsSignedIn,
@@ -325385,6 +325457,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsMcpLoopbackRule": [],
     "integrationsMcpLoopbackSignIn": ["host"],
     "integrationsMcpNameTooLong": ["max"],
+    "integrationsMcpNeedsFirstSignIn": [],
     "integrationsMcpNeedsSignIn": [],
     "integrationsMcpNoRegistration": ["name"],
     "integrationsMcpOfferBody": ["name"],
@@ -328391,6 +328464,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsRuleNoteAsker": ["asker"],
     "settingsIntegrationsRuleOff": [],
     "settingsIntegrationsRunsAt": ["where"],
+    "settingsIntegrationsSignIn": [],
     "settingsIntegrationsSignInAgain": [],
     "settingsIntegrationsSignOutRemove": [],
     "settingsIntegrationsSignedIn": [],

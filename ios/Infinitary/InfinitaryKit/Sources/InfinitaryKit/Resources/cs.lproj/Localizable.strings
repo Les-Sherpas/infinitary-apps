@@ -2564,6 +2564,7 @@
 "integrationsMcpLoopbackRule" = "Podle politiky vaší organizace lze server MCP na tomto počítači používat jen na adrese localhost nebo 127.0.0.1 s portem od 1024 do 65535 uvedeným v adrese.";
 "integrationsMcpLoopbackSignIn" = "Přihlášení serveru na adrese %1$@ je na tomto počítači a podle politiky vaší organizace je dostupné jen na adrese localhost nebo 127.0.0.1 s portem od 1024 do 65535 uvedeným v adrese.";
 "integrationsMcpNameTooLong" = "Nejvyšší počet znaků názvu: %1$@.";
+"integrationsMcpNeedsFirstSignIn" = "vyžaduje přihlášení";
 "integrationsMcpNeedsSignIn" = "vyžaduje nové přihlášení";
 "integrationsMcpNoRegistration" = "Služba %1$@ nedovolí aplikaci Infinitary, aby se pro přihlášení sama zaregistrovala. Zaregistrujte tam vlastní aplikaci a pak se připojte s jejím ID v části „Použít vlastní aplikaci“ ve formuláři serveru MCP.";
 "integrationsMcpOfferBody" = "Služba %1$@ žádá o přihlášení, které provedete ve svém prohlížeči. Její nástroje se vás pak budou ptát na kartě, dokud nezvolíte „Vždy povolit“.";
@@ -6633,6 +6634,7 @@
 "settingsIntegrationsRuleNoteAsker" = "Vyberte „Zeptá se vás“ nebo „%1$@ se ptá“";
 "settingsIntegrationsRuleOff" = "Chcete-li změnit její schvalování, akci zapněte";
 "settingsIntegrationsRunsAt" = "běží %1$@";
+"settingsIntegrationsSignIn" = "Přihlásit se";
 "settingsIntegrationsSignInAgain" = "Znovu se přihlásit";
 "settingsIntegrationsSignOutRemove" = "Odhlásit se a odebrat";
 "settingsIntegrationsSignedIn" = "přihlášeno";

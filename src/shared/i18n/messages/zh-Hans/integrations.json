@@ -213,6 +213,7 @@
   "integrationsMcpLoopbackRule": "你的组织的策略只通过 localhost 或 127.0.0.1 连接这台电脑上的 MCP 服务器，并且地址里要写明 1024 到 65535 之间的端口。",
   "integrationsMcpLoopbackSignIn": "服务器在 {host} 的登录位于这台电脑上，你的组织的策略只通过 localhost 或 127.0.0.1 连接它，并且地址里要写明 1024 到 65535 之间的端口。",
   "integrationsMcpNameTooLong": "名称最多 {max} 个字符。",
+  "integrationsMcpNeedsFirstSignIn": "需要登录",
   "integrationsMcpNeedsSignIn": "需要重新登录",
   "integrationsMcpNoRegistration": "{name} 不允许 Infinitary 自行注册来登录。请在那里注册你自己的应用，然后在 MCP 服务器表单的“使用你自己的应用”中用它的 ID 连接。",
   "integrationsMcpOfferBody": "{name} 需要登录，你在浏览器中完成。之后它的工具会在卡片上询问你，直到你选择“始终允许”。",

@@ -3062,6 +3062,7 @@
     <string name="integrationsMcpLoopbackRule">La politique de votre organisation n’atteint un serveur MCP sur cet ordinateur qu’à localhost ou 127.0.0.1, avec un port de 1024 à 65535 écrit dans l’adresse.</string>
     <string name="integrationsMcpLoopbackSignIn">La connexion du serveur à %1$s est sur cet ordinateur, et la politique de votre organisation ne l’atteint qu’à localhost ou 127.0.0.1, avec un port de 1024 à 65535 écrit dans l’adresse.</string>
     <string name="integrationsMcpNameTooLong">Le nom peut contenir au plus %1$s caractères.</string>
+    <string name="integrationsMcpNeedsFirstSignIn">doit se connecter</string>
     <string name="integrationsMcpNeedsSignIn">doit se reconnecter</string>
     <string name="integrationsMcpNoRegistration">%1$s ne laisse pas Infinitary s’enregistrer lui-même pour se connecter. Enregistrez-y votre propre app, puis connectez-vous avec son ID sous « Utiliser votre propre app » dans le formulaire de serveur MCP.</string>
     <string name="integrationsMcpOfferBody">%1$s demande une connexion, que vous faites dans votre navigateur. Ses outils vous demandent ensuite sur une carte, jusqu’à ce que vous choisissiez « Toujours autorisée ».</string>
@@ -7916,6 +7917,7 @@
     <string name="settingsIntegrationsRuleNoteAsker">Choisissez « Vous demande » ou « %1$s demande »</string>
     <string name="settingsIntegrationsRuleOff">Activez l’action pour modifier son approbation</string>
     <string name="settingsIntegrationsRunsAt">s’exécute %1$s</string>
+    <string name="settingsIntegrationsSignIn">Se connecter</string>
     <string name="settingsIntegrationsSignInAgain">Se reconnecter</string>
     <string name="settingsIntegrationsSignOutRemove">Se déconnecter et retirer</string>
     <string name="settingsIntegrationsSignedIn">connecté</string>

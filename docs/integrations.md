@@ -381,6 +381,9 @@ The servers, what each runs, its held network class and the lists it answered li
 ## MCP servers that sign in
 
 A server at an address that answers 401 with a `WWW-Authenticate` challenge asks for a sign-in, made the way the MCP authorization rules describe (`signIn.ts`).
+It may ask at any request, not only the first: Connect signs in when the handshake or the listing of its tools and resources answers 401.
+A server added without one that answers a later request with 401, such as one that refuses only its tool calls (#1613), asks for its first sign-in: the call or read answers refused, saying the captain signs in in Settings, the row shows "needs a sign-in" with Sign in on the row and in its menu (`firstSignIn` on the row, the `mcp-first-sign-in` change), and it stays so through Check now and a restart until someone signs in.
+The binding keeps each address's latest 401 challenge in memory, so that Sign in uses the documents the request's 401 named when the handshake asks for nothing; a bare 401 with no challenge, or one heard before a restart, signs in through the well-known addresses instead (RFC 9728 §3).
 Its documents name where its sign-in lives (RFC 9728, RFC 8414); Infinitary registers itself there as a new app for this server alone (RFC 7591), opens the sign-in page in the person's browser, and takes the code the browser brings back to this computer's loopback address (`src/core/integrations/loopback.ts`, which Google's sign-in uses too).
 PKCE (S256) ties the code to the sign-in, the state ties the browser's answer to the page, the issuer the browser brings back is checked (RFC 9207), and the keys are asked for this server alone (RFC 8707).
 A sign-in that does not let Infinitary register itself is refused before the browser opens, in words saying to register an app of the person's own there and connect with it under "Use an app of your own".

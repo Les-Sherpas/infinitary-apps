@@ -1356,6 +1356,7 @@
   "settingsIntegrationsRuleNoteAsker": "「確認する」か「{asker} が確認」を選択",
   "settingsIntegrationsRuleOff": "承認方法を変更するには、操作をオンにしてください",
   "settingsIntegrationsRunsAt": "{where}実行",
+  "settingsIntegrationsSignIn": "サインイン",
   "settingsIntegrationsSignInAgain": "もう一度サインイン",
   "settingsIntegrationsSignOutRemove": "サインアウトして削除",
   "settingsIntegrationsSignedIn": "サインイン済み",

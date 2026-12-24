@@ -213,6 +213,7 @@
   "integrationsMcpLoopbackRule": "你的組織的政策只透過 localhost 或 127.0.0.1 連線這台電腦上的 MCP 伺服器，而且位址裡要寫明 1024 到 65535 之間的連接埠。",
   "integrationsMcpLoopbackSignIn": "伺服器在 {host} 的登入位於這台電腦上，你的組織的政策只透過 localhost 或 127.0.0.1 連線它，而且位址裡要寫明 1024 到 65535 之間的連接埠。",
   "integrationsMcpNameTooLong": "名稱最多 {max} 個字元。",
+  "integrationsMcpNeedsFirstSignIn": "需要登入",
   "integrationsMcpNeedsSignIn": "需要重新登入",
   "integrationsMcpNoRegistration": "{name} 不允許 Infinitary 自行註冊來登入。請在那裡註冊你自己的 App，然後在 MCP 伺服器表單的「使用你自己的 App」中用它的 ID 連線。",
   "integrationsMcpOfferBody": "{name} 需要登入，你在瀏覽器中完成。之後它的工具會在卡片上詢問你，直到你選擇「一律允許」。",

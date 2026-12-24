@@ -1531,6 +1531,7 @@
   "settingsIntegrationsRuleNoteAsker": "اختر «يسألك» أو «يسأل {asker}»",
   "settingsIntegrationsRuleOff": "شغّل الإجراء لتغيير موافقته",
   "settingsIntegrationsRunsAt": "يعمل {where}",
+  "settingsIntegrationsSignIn": "تسجيل الدخول",
   "settingsIntegrationsSignInAgain": "تسجيل الدخول مجددًا",
   "settingsIntegrationsSignOutRemove": "تسجيل الخروج والإزالة",
   "settingsIntegrationsSignedIn": "مسجّل الدخول",

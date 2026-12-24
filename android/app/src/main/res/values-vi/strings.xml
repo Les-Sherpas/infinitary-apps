@@ -2864,6 +2864,7 @@
     <string name="integrationsMcpLoopbackRule">Chính sách của tổ chức bạn chỉ kết nối tới máy chủ MCP trên máy tính này qua localhost hoặc 127.0.0.1, với cổng từ 1024 đến 65535 ghi trong địa chỉ.</string>
     <string name="integrationsMcpLoopbackSignIn">Trang đăng nhập của máy chủ tại %1$s nằm trên máy tính này, và chính sách của tổ chức bạn chỉ kết nối tới nó qua localhost hoặc 127.0.0.1, với cổng từ 1024 đến 65535 ghi trong địa chỉ.</string>
     <string name="integrationsMcpNameTooLong">Tên có thể dài tối đa %1$s ký tự.</string>
+    <string name="integrationsMcpNeedsFirstSignIn">cần đăng nhập</string>
     <string name="integrationsMcpNeedsSignIn">cần đăng nhập lại</string>
     <string name="integrationsMcpNoRegistration">%1$s không cho Infinitary tự đăng ký để đăng nhập. Hãy đăng ký một ứng dụng của riêng bạn ở đó, rồi kết nối bằng ID của nó trong “Dùng ứng dụng của riêng bạn” ở biểu mẫu máy chủ MCP.</string>
     <string name="integrationsMcpOfferBody">%1$s yêu cầu đăng nhập, và bạn sẽ thực hiện trong trình duyệt. Các công cụ của kết nối sau đó sẽ hỏi bạn trên thẻ cho đến khi bạn chọn Luôn cho phép.</string>
@@ -7404,6 +7405,7 @@
     <string name="settingsIntegrationsRuleNoteAsker">Chọn Hỏi bạn hoặc %1$s hỏi</string>
     <string name="settingsIntegrationsRuleOff">Bật thao tác này để thay đổi chế độ duyệt</string>
     <string name="settingsIntegrationsRunsAt">chạy %1$s</string>
+    <string name="settingsIntegrationsSignIn">Đăng nhập</string>
     <string name="settingsIntegrationsSignInAgain">Đăng nhập lại</string>
     <string name="settingsIntegrationsSignOutRemove">Đăng xuất và gỡ bỏ</string>
     <string name="settingsIntegrationsSignedIn">đã đăng nhập</string>

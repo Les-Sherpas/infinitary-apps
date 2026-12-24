@@ -217,6 +217,7 @@
   "integrationsMcpLoopbackRule": "Your organization's policy reaches an MCP server on this computer only at localhost or 127.0.0.1, with a port from 1024 to 65535 written in the address.",
   "integrationsMcpLoopbackSignIn": "The server's sign-in at {host} is on this computer, and your organization's policy reaches it only at localhost or 127.0.0.1, with a port from 1024 to 65535 written in the address.",
   "integrationsMcpNameTooLong": "A name can be at most {max} characters long.",
+  "integrationsMcpNeedsFirstSignIn": "needs a sign-in",
   "integrationsMcpNeedsSignIn": "needs a sign-in again",
   "integrationsMcpNoRegistration": "{name} does not let Infinitary register itself to sign in. Register an app of your own there, then connect with its ID under “Use an app of your own” in the MCP server form.",
   "integrationsMcpOfferBody": "{name} asks for a sign-in, which you make in your browser. Its tools then ask you on a card until you choose Always allow.",

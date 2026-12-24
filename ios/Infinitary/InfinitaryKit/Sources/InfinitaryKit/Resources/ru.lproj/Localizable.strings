@@ -2564,6 +2564,7 @@
 "integrationsMcpLoopbackRule" = "Политика вашей организации разрешает обращаться к MCP-серверу на этом компьютере только по адресу localhost или 127.0.0.1 с портом от 1024 до 65535, указанным в адресе.";
 "integrationsMcpLoopbackSignIn" = "Вход для сервера по адресу %1$@ находится на этом компьютере, а политика вашей организации разрешает обращаться к нему только по адресу localhost или 127.0.0.1 с портом от 1024 до 65535, указанным в адресе.";
 "integrationsMcpNameTooLong" = "Название может содержать не более %1$@ символов.";
+"integrationsMcpNeedsFirstSignIn" = "нужно войти";
 "integrationsMcpNeedsSignIn" = "нужно войти снова";
 "integrationsMcpNoRegistration" = "Сервер %1$@ не позволяет Infinitary самостоятельно зарегистрироваться для входа. Зарегистрируйте там своё приложение, затем подключитесь с его ID в пункте «Использовать своё приложение» в форме сервера MCP.";
 "integrationsMcpOfferBody" = "%1$@ просит войти — это делается в браузере. Затем его инструменты будут спрашивать вас на карточке, пока вы не выберете «Разрешать всегда».";
@@ -6633,6 +6634,7 @@
 "settingsIntegrationsRuleNoteAsker" = "Выберите «Спрашивает вас» или «Спрашивает %1$@»";
 "settingsIntegrationsRuleOff" = "Включите действие, чтобы изменить его одобрение";
 "settingsIntegrationsRunsAt" = "работает %1$@";
+"settingsIntegrationsSignIn" = "Войти";
 "settingsIntegrationsSignInAgain" = "Войти снова";
 "settingsIntegrationsSignOutRemove" = "Выйти и удалить";
 "settingsIntegrationsSignedIn" = "вход выполнен";

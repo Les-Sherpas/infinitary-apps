@@ -2564,6 +2564,7 @@
 "integrationsMcpLoopbackRule" = "組織のポリシーでは、このコンピューター上の MCP サーバーには、アドレスに 1024 から 65535 までのポートを書いた localhost または 127.0.0.1 でしか接続しません。";
 "integrationsMcpLoopbackSignIn" = "%1$@ にあるサーバーのサインインはこのコンピューター上にあります。組織のポリシーでは、アドレスに 1024 から 65535 までのポートを書いた localhost または 127.0.0.1 でしか接続しません。";
 "integrationsMcpNameTooLong" = "名前は %1$@ 文字以内にしてください。";
+"integrationsMcpNeedsFirstSignIn" = "サインインが必要";
 "integrationsMcpNeedsSignIn" = "もう一度サインインが必要";
 "integrationsMcpNoRegistration" = "%1$@ は Infinitary の自己登録によるサインインを受け付けません。そこで自分のアプリを登録し、MCP サーバーのフォームの「自分のアプリを使う」でその ID を使って接続してください。";
 "integrationsMcpOfferBody" = "%1$@ はサインインを求めます。サインインはブラウザで行います。その後、ツールは「常に許可」を選ぶまでカードで確認します。";
@@ -6633,6 +6634,7 @@
 "settingsIntegrationsRuleNoteAsker" = "「確認する」か「%1$@ が確認」を選択";
 "settingsIntegrationsRuleOff" = "承認方法を変更するには、操作をオンにしてください";
 "settingsIntegrationsRunsAt" = "%1$@実行";
+"settingsIntegrationsSignIn" = "サインイン";
 "settingsIntegrationsSignInAgain" = "もう一度サインイン";
 "settingsIntegrationsSignOutRemove" = "サインアウトして削除";
 "settingsIntegrationsSignedIn" = "サインイン済み";

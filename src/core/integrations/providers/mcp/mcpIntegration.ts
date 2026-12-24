@@ -290,6 +290,14 @@ export function mcpIntegration(
    * replaces, and the token address the server's documents name now.
    */
   const exchanging = new Map<string, { signIn: McpSavedSignIn; token: string }>();
+  /**
+   * What each web server's last 401 said about its sign-in, heard on any
+   * request: a server that asks for a key only at a tool call names its
+   * documents there and nowhere a sign-in made later could ask (#1613).
+   * Memory only; after a restart a sign-in falls back to the well-known
+   * addresses.
+   */
+  const challenges = new Map<string, McpChallenge>();
   /** The network class each sign-in address the broker sends to was reached under. */
   const brokerNetworks = new Map<string, NonNullable<McpSavedServer["network"]>>();
   // i18n-exempt: a service's name
@@ -392,11 +400,16 @@ export function mcpIntegration(
       const reached = guardedMcpFetch(destination, options.resolve);
       if (isSlackAddress(runs.url)) link.slack = true;
       if (isXAddress(runs.url)) link.x = true;
-      const guarded = link.slack
+      const watched = link.slack
         ? slackWaits.watch(server.id, reached)
         : link.x
           ? xWaits.watch(server.id, reached)
           : reached;
+      const guarded: McpFetch = async (url, init) => {
+        const response = await watched(url, init);
+        if (response.status === 401) challenges.set(server.id, challengeOf(response));
+        return response;
+      };
       // Listening for a sign-in's ask sends no key: it is what a server says
       // before anyone has signed in.
       if (heard) {
@@ -489,19 +502,34 @@ export function mcpIntegration(
     if (servers.some((entry) => entry.id === id)) update(id, { health });
   };
 
-  /** The sign-in ended: the row says so, and every request refuses until the person signs in again. */
+  /**
+   * The sign-in ended, or a web server never signed in to asked for one:
+   * the row says so, and every request refuses until the person signs in.
+   */
   const signedOut = (id: string): McpSignedOutError => {
     access.delete(id);
     setHealth(id, "needs_reauth");
     return new McpSignedOutError(
-      `${nameOf(id)} is signed out. Sign in again in Settings → Integrations.`,
+      signInOf(id)
+        ? `${nameOf(id)} is signed out. Sign in again in Settings → Integrations.`
+        : `${nameOf(id)} asks for a sign-in. Sign in to it in Settings → Integrations.`,
     );
   };
 
-  /** A request a signed-in server refused even with a key just renewed: signed out. */
+  /** A saved web server that has not signed in: one whose request is refused for want of a key asks for a sign-in (#1613). */
+  const signsInFirst = (id: string): boolean => {
+    const server = servers.find((entry) => entry.id === id);
+    return server !== undefined && !signInOf(id) && isAddress(server.runs);
+  };
+
+  /**
+   * A 401 that ends a request: from a signed-in server even with a key
+   * just renewed, or from a saved web server that has no sign-in. Either
+   * way the request never reached the tool.
+   */
   const signedOutBy = (id: string, error: unknown): McpSignedOutError | undefined => {
     if (error instanceof McpSignedOutError) return error;
-    if (!signInOf(id)) return undefined;
+    if (!signInOf(id) && !signsInFirst(id)) return undefined;
     if (
       error instanceof UnauthorizedError ||
       (SdkHttpError.isInstance(error) && error.status === 401)
@@ -1064,8 +1092,9 @@ export function mcpIntegration(
       await stop(id);
       throw new McpConnectError(heldWords(server, held));
     }
-    // A signed-out row asks for nothing until the person signs in again.
-    if (server.health === "needs_reauth" && signInOf(id)) {
+    // A signed-out row, or a web row that asked for a sign-in, asks for
+    // nothing until the person signs in, so Check now cannot read it as ok.
+    if (server.health === "needs_reauth" && (signInOf(id) || isAddress(server.runs))) {
       await stop(id);
       throw signedOut(id);
     }
@@ -1192,7 +1221,11 @@ export function mcpIntegration(
     ...(serviceOf(server) === "slack" ? { about: SLACK_ABOUT } : {}),
     ...(serviceOf(server) === "x" ? { about: X_ABOUT } : {}),
     ...eventsOf(server, serviceOf(server)),
-    ...(signIns.some((entry) => entry.id === server.id) ? { signIn: true as const } : {}),
+    ...(signIns.some((entry) => entry.id === server.id)
+      ? { signIn: true as const }
+      : server.health === "needs_reauth" && isAddress(server.runs)
+        ? { signIn: true as const, firstSignIn: true as const }
+        : {}),
     ...(serviceOf(server) === "x"
       ? { fence: X_DATA_FENCE, kept: X_KEPT }
       : isAddress(server.runs)
@@ -1264,6 +1297,7 @@ export function mcpIntegration(
           adding.set(id, { name, runs, ...(network ? { network } : {}) });
         }
         let link: Link;
+        let discovered: Awaited<ReturnType<typeof listed>>;
         let challenge: McpChallenge | undefined;
         try {
           link = await connect(
@@ -1274,6 +1308,15 @@ export function mcpIntegration(
                 }
               : undefined,
           );
+          // Listed under the same ear: a server may answer the handshake
+          // without a key and ask for one only when its tools are listed.
+          try {
+            discovered = await listed(link.client);
+          } catch (error) {
+            await link.client.close().catch(() => undefined);
+            if (challenge && address) throw error;
+            throw new McpConnectError(wordsOf(error, link));
+          }
         } catch (error) {
           // A server that asks for a sign-in: the person signs in in their browser.
           if (!challenge || !address) throw error;
@@ -1286,9 +1329,15 @@ export function mcpIntegration(
             );
           mine = await signInFor(id, name, address, network ?? "public", challenge, signIn);
           link = await connectSignedIn({ id, name, runs, network });
+          try {
+            discovered = await listed(link.client);
+          } catch (error) {
+            await link.client.close().catch(() => undefined);
+            throw new McpConnectError(wordsOf(error, link));
+          }
         }
         try {
-          const lists = savedLists(await listed(link.client));
+          const lists = savedLists(discovered);
           if (address && pendingSignIns.has(id)) await noteWho(id, address, link);
           // A sign-in its wait ended (cancelled, replaced or past its time
           // limit) while the server answered is never saved.
@@ -1318,6 +1367,7 @@ export function mcpIntegration(
       } finally {
         await dropPending(id, network ?? "public", mine);
         adding.delete(id);
+        if (!servers.some((entry) => entry.id === id)) challenges.delete(id);
         if (kept.length > 0 && options.keys) await forgetKept(options.keys, kept);
       }
     },
@@ -1405,10 +1455,12 @@ export function mcpIntegration(
       const earlier = signIns.find((entry) => entry.id === id);
       const earlierToken = access.get(id)?.token;
       // What the server asks for now, heard before any key is sent.
-      let challenge: McpChallenge = {};
+      let challenge: McpChallenge | undefined;
       const probe = await connect(server, (heard) => {
         challenge = heard;
       }).catch(() => undefined);
+      // A server that answers the handshake without a key asked at a later request.
+      challenge ??= challenges.get(id) ?? {};
       await probe?.client.close().catch(() => undefined);
       // A later Sign in again may have signed in while the server answered.
       handle.signal.throwIfAborted();
@@ -1451,6 +1503,7 @@ export function mcpIntegration(
     remove: async (id) => {
       editing.delete(id);
       credits.forget(id);
+      challenges.delete(id);
       const removed = servers.find((entry) => entry.id === id);
       void stop(id);
       save(servers.filter((entry) => entry.id !== id));
@@ -1490,7 +1543,11 @@ export function mcpIntegration(
         const { uri } = input as { uri: string };
         const linked = await linkOf(id);
         const link = linked();
-        return resourceAnswer(await link.client.readResource({ uri }));
+        try {
+          return resourceAnswer(await link.client.readResource({ uri }));
+        } catch (error) {
+          throw signedOutBy(id, error) ?? error;
+        }
       }
       const service = serviceOf(server);
       const tool = offeredTools(server, service).find((entry) => entry.action === action);

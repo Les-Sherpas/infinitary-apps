@@ -1426,6 +1426,7 @@
   "settingsIntegrationsRuleNoteAsker": "Escolha “Pergunta a você” ou “{asker} pergunta”",
   "settingsIntegrationsRuleOff": "Ative a ação para mudar a aprovação dela",
   "settingsIntegrationsRunsAt": "roda {where}",
+  "settingsIntegrationsSignIn": "Fazer login",
   "settingsIntegrationsSignInAgain": "Fazer login de novo",
   "settingsIntegrationsSignOutRemove": "Sair e remover",
   "settingsIntegrationsSignedIn": "com login feito",

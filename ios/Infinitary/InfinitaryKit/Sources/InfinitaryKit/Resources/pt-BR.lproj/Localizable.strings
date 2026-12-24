@@ -2564,6 +2564,7 @@
 "integrationsMcpLoopbackRule" = "A política da sua organização só alcança um servidor MCP neste computador em localhost ou 127.0.0.1, com uma porta de 1024 a 65535 escrita no endereço.";
 "integrationsMcpLoopbackSignIn" = "O login do servidor em %1$@ está neste computador, e a política da sua organização só o alcança em localhost ou 127.0.0.1, com uma porta de 1024 a 65535 escrita no endereço.";
 "integrationsMcpNameTooLong" = "O nome pode ter no máximo %1$@ caracteres.";
+"integrationsMcpNeedsFirstSignIn" = "precisa fazer login";
 "integrationsMcpNeedsSignIn" = "precisa fazer login de novo";
 "integrationsMcpNoRegistration" = "%1$@ não deixa o Infinitary se registrar sozinho para entrar. Registre um app seu lá e conecte com o ID dele em “Usar um app seu” no formulário de servidor MCP.";
 "integrationsMcpOfferBody" = "%1$@ pede um login, que você faz no seu navegador. Depois, as ferramentas dele perguntam a você em um cartão até você escolher “Sempre permitida”.";
@@ -6633,6 +6634,7 @@
 "settingsIntegrationsRuleNoteAsker" = "Escolha “Pergunta a você” ou “%1$@ pergunta”";
 "settingsIntegrationsRuleOff" = "Ative a ação para mudar a aprovação dela";
 "settingsIntegrationsRunsAt" = "roda %1$@";
+"settingsIntegrationsSignIn" = "Fazer login";
 "settingsIntegrationsSignInAgain" = "Fazer login de novo";
 "settingsIntegrationsSignOutRemove" = "Sair e remover";
 "settingsIntegrationsSignedIn" = "com login feito";

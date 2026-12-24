@@ -2564,6 +2564,7 @@
 "integrationsMcpLoopbackRule" = "Die Richtlinie deiner Organisation erreicht einen MCP-Server auf diesem Computer nur unter localhost oder 127.0.0.1, mit einem Port von 1024 bis 65535 in der Adresse.";
 "integrationsMcpLoopbackSignIn" = "Die Anmeldung des Servers unter %1$@ liegt auf diesem Computer, und die Richtlinie deiner Organisation erreicht sie nur unter localhost oder 127.0.0.1, mit einem Port von 1024 bis 65535 in der Adresse.";
 "integrationsMcpNameTooLong" = "Der Name darf höchstens %1$@ Zeichen lang sein.";
+"integrationsMcpNeedsFirstSignIn" = "muss angemeldet werden";
 "integrationsMcpNeedsSignIn" = "muss neu angemeldet werden";
 "integrationsMcpNoRegistration" = "%1$@ lässt Infinitary sich nicht selbst für die Anmeldung registrieren. Registriere dort eine eigene App und verbinde dich dann mit ihrer ID unter „Eigene App verwenden“ im Formular für MCP-Server.";
 "integrationsMcpOfferBody" = "%1$@ verlangt eine Anmeldung, die du in deinem Browser machst. Seine Werkzeuge fragen dich danach auf einer Karte, bis du „Immer erlaubt“ wählst.";
@@ -6633,6 +6634,7 @@
 "settingsIntegrationsRuleNoteAsker" = "Wähle „Fragt dich“ oder „%1$@ fragt“";
 "settingsIntegrationsRuleOff" = "Schalte die Aktion ein, um ihre Freigabe zu ändern";
 "settingsIntegrationsRunsAt" = "läuft %1$@";
+"settingsIntegrationsSignIn" = "Anmelden";
 "settingsIntegrationsSignInAgain" = "Erneut anmelden";
 "settingsIntegrationsSignOutRemove" = "Abmelden und entfernen";
 "settingsIntegrationsSignedIn" = "angemeldet";

@@ -2864,6 +2864,7 @@
     <string name="integrationsMcpLoopbackRule">你的组织的策略只通过 localhost 或 127.0.0.1 连接这台电脑上的 MCP 服务器，并且地址里要写明 1024 到 65535 之间的端口。</string>
     <string name="integrationsMcpLoopbackSignIn">服务器在 %1$s 的登录位于这台电脑上，你的组织的策略只通过 localhost 或 127.0.0.1 连接它，并且地址里要写明 1024 到 65535 之间的端口。</string>
     <string name="integrationsMcpNameTooLong">名称最多 %1$s 个字符。</string>
+    <string name="integrationsMcpNeedsFirstSignIn">需要登录</string>
     <string name="integrationsMcpNeedsSignIn">需要重新登录</string>
     <string name="integrationsMcpNoRegistration">%1$s 不允许 Infinitary 自行注册来登录。请在那里注册你自己的应用，然后在 MCP 服务器表单的“使用你自己的应用”中用它的 ID 连接。</string>
     <string name="integrationsMcpOfferBody">%1$s 需要登录，你在浏览器中完成。之后它的工具会在卡片上询问你，直到你选择“始终允许”。</string>
@@ -7404,6 +7405,7 @@
     <string name="settingsIntegrationsRuleNoteAsker">选择“询问你”或“%1$s 询问”</string>
     <string name="settingsIntegrationsRuleOff">打开此操作后才能更改它的批准方式</string>
     <string name="settingsIntegrationsRunsAt">%1$s运行</string>
+    <string name="settingsIntegrationsSignIn">登录</string>
     <string name="settingsIntegrationsSignInAgain">重新登录</string>
     <string name="settingsIntegrationsSignOutRemove">退出登录并移除</string>
     <string name="settingsIntegrationsSignedIn">已登录</string>

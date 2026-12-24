@@ -1391,6 +1391,7 @@
   "settingsIntegrationsRuleNoteAsker": "Choose Asks you or {asker} asks",
   "settingsIntegrationsRuleOff": "Turn the action on to change its approval",
   "settingsIntegrationsRunsAt": "runs {where}",
+  "settingsIntegrationsSignIn": "Sign in",
   "settingsIntegrationsSignInAgain": "Sign in again",
   "settingsIntegrationsSignOutRemove": "Sign out and remove",
   "settingsIntegrationsSignedIn": "signed in",

@@ -3161,6 +3161,7 @@
     <string name="integrationsMcpLoopbackRule">Podle politiky vaší organizace lze server MCP na tomto počítači používat jen na adrese localhost nebo 127.0.0.1 s portem od 1024 do 65535 uvedeným v adrese.</string>
     <string name="integrationsMcpLoopbackSignIn">Přihlášení serveru na adrese %1$s je na tomto počítači a podle politiky vaší organizace je dostupné jen na adrese localhost nebo 127.0.0.1 s portem od 1024 do 65535 uvedeným v adrese.</string>
     <string name="integrationsMcpNameTooLong">Nejvyšší počet znaků názvu: %1$s.</string>
+    <string name="integrationsMcpNeedsFirstSignIn">vyžaduje přihlášení</string>
     <string name="integrationsMcpNeedsSignIn">vyžaduje nové přihlášení</string>
     <string name="integrationsMcpNoRegistration">Služba %1$s nedovolí aplikaci Infinitary, aby se pro přihlášení sama zaregistrovala. Zaregistrujte tam vlastní aplikaci a pak se připojte s jejím ID v části „Použít vlastní aplikaci“ ve formuláři serveru MCP.</string>
     <string name="integrationsMcpOfferBody">Služba %1$s žádá o přihlášení, které provedete ve svém prohlížeči. Její nástroje se vás pak budou ptát na kartě, dokud nezvolíte „Vždy povolit“.</string>
@@ -8172,6 +8173,7 @@
     <string name="settingsIntegrationsRuleNoteAsker">Vyberte „Zeptá se vás“ nebo „%1$s se ptá“</string>
     <string name="settingsIntegrationsRuleOff">Chcete-li změnit její schvalování, akci zapněte</string>
     <string name="settingsIntegrationsRunsAt">běží %1$s</string>
+    <string name="settingsIntegrationsSignIn">Přihlásit se</string>
     <string name="settingsIntegrationsSignInAgain">Znovu se přihlásit</string>
     <string name="settingsIntegrationsSignOutRemove">Odhlásit se a odebrat</string>
     <string name="settingsIntegrationsSignedIn">přihlášeno</string>

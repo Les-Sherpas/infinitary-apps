@@ -3359,6 +3359,7 @@
     <string name="integrationsMcpLoopbackRule">لا تصل سياسة مؤسستك إلى خادم MCP على هذا الحاسوب إلا عبر localhost أو 127.0.0.1، بمنفذ من 1024 إلى 65535 مكتوب في العنوان.</string>
     <string name="integrationsMcpLoopbackSignIn">تسجيل دخول الخادم في %1$s موجود على هذا الحاسوب، ولا تصل إليه سياسة مؤسستك إلا عبر localhost أو 127.0.0.1، بمنفذ من 1024 إلى 65535 مكتوب في العنوان.</string>
     <string name="integrationsMcpNameTooLong">يمكن أن يصل طول الاسم إلى %1$s حرفًا على الأكثر.</string>
+    <string name="integrationsMcpNeedsFirstSignIn">يحتاج إلى تسجيل الدخول</string>
     <string name="integrationsMcpNeedsSignIn">يحتاج إلى تسجيل الدخول مجددًا</string>
     <string name="integrationsMcpNoRegistration">لا يسمح %1$s لـ Infinitary بتسجيل نفسه لتسجيل الدخول. سجّل تطبيقًا خاصًا بك هناك، ثم اتصل بمعرّفه من خلال «استخدم تطبيقًا خاصًا بك» في نموذج خادم MCP.</string>
     <string name="integrationsMcpOfferBody">يطلب %1$s تسجيل الدخول، وتُجريه في متصفحك. بعدها تسألك أدواته في بطاقة حتى تختار «مسموح دائمًا».</string>
@@ -8684,6 +8685,7 @@
     <string name="settingsIntegrationsRuleNoteAsker">اختر «يسألك» أو «يسأل %1$s»</string>
     <string name="settingsIntegrationsRuleOff">شغّل الإجراء لتغيير موافقته</string>
     <string name="settingsIntegrationsRunsAt">يعمل %1$s</string>
+    <string name="settingsIntegrationsSignIn">تسجيل الدخول</string>
     <string name="settingsIntegrationsSignInAgain">تسجيل الدخول مجددًا</string>
     <string name="settingsIntegrationsSignOutRemove">تسجيل الخروج والإزالة</string>
     <string name="settingsIntegrationsSignedIn">مسجّل الدخول</string>

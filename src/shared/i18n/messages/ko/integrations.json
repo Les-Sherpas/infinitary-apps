@@ -213,6 +213,7 @@
   "integrationsMcpLoopbackRule": "조직의 정책은 이 컴퓨터의 MCP 서버에 주소에 1024부터 65535까지의 포트를 적은 localhost 또는 127.0.0.1로만 연결해요.",
   "integrationsMcpLoopbackSignIn": "{host}에 있는 서버의 로그인은 이 컴퓨터에 있어요. 조직의 정책은 주소에 1024부터 65535까지의 포트를 적은 localhost 또는 127.0.0.1로만 연결해요.",
   "integrationsMcpNameTooLong": "이름은 최대 {max}자까지 입력할 수 있습니다.",
+  "integrationsMcpNeedsFirstSignIn": "로그인해야 함",
   "integrationsMcpNeedsSignIn": "다시 로그인해야 함",
   "integrationsMcpNoRegistration": "{name}은(는) Infinitary가 로그인을 위해 스스로 등록하는 것을 허용하지 않아요. 거기서 내 앱을 등록한 뒤, MCP 서버 양식의 ‘내 앱 사용’에서 앱 ID로 연결하세요.",
   "integrationsMcpOfferBody": "{name}은(는) 로그인을 요청해요. 로그인은 브라우저에서 해요. 그 뒤 도구는 “항상 허용”을 고를 때까지 카드로 물어봐요.",

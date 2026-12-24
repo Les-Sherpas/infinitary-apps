@@ -1356,6 +1356,7 @@
   "settingsIntegrationsRuleNoteAsker": "選擇「詢問你」或「{asker} 詢問」",
   "settingsIntegrationsRuleOff": "開啟這個動作後才能變更它的核准方式",
   "settingsIntegrationsRunsAt": "{where}執行",
+  "settingsIntegrationsSignIn": "登入",
   "settingsIntegrationsSignInAgain": "重新登入",
   "settingsIntegrationsSignOutRemove": "登出並移除",
   "settingsIntegrationsSignedIn": "已登入",
