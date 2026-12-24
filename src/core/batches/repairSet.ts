@@ -301,9 +301,11 @@ export function fixJoinsNext(record: BatchRecord): boolean {
 
 /**
  * Whether the held version passed its checks and can still merge as it is: a rule of the
- * default branch or the merges the project allows hold it, and each ends without a new
- * version. A merge the host refused (`detail`) is never sent again at that version, and a
- * version that waits for its repair's fix (`awaits`) still carries what was sent back.
+ * default branch or the merges the project allows hold it, and each can end without a new
+ * version. When one cannot, such as a required review that asks for the fix, Try again
+ * brings the approved fix in. A merge the host refused (`detail`) is never sent again at
+ * that version, and a version that waits for its repair's fix (`awaits`) still carries what
+ * was sent back.
  */
 export function keepsHeldVersion(record: BatchRecord): boolean {
   const hold = record.open?.hold;

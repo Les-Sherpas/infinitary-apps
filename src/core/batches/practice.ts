@@ -340,8 +340,9 @@ export class BatchPractice {
     if (open?.hold && open.hold.head !== open.head) return;
     const closed = (taskId: string) =>
       open?.members.some((m) => m.taskId === taskId) || !this.host.options.live(taskId);
-    // The line as the next batch takes it once the open batch is done; a declared fix is the
-    // held batch's own, and a clashing version whose rebuild stands goes in no batch.
+    // The line as the next batch takes it once the open batch is done, without a declared fix,
+    // which is never practiced, whichever batch takes it, and without a clashing version whose
+    // rebuild stands, which goes in no batch.
     const coming = carried({ ...record, open: undefined }, "none", closed).filter(
       (change) => declarationsOf(record, change).length === 0,
     );

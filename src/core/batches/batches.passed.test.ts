@@ -142,6 +142,26 @@ describe("a held batch whose version passes on a rerun", () => {
     expect(home.heard.held).toHaveLength(1);
   });
 
+  // A rule that itself needs the fix, such as a review that asks for it, never lets that version
+  // merge: trying the batch again is then the only way the fix gets in.
+  it("combines a passed version a branch rule holds with its approved fix once the batch is tried again", async () => {
+    const home = await heldBatch();
+    const held = home.open();
+    await home.batches.declarePassed(REPO, held.head, FIX.taskId, FIX.taskId);
+    home.host.ready("blocked");
+    await home.pass();
+    home.approve(FIX);
+    await home.pass();
+    expect(home.open()).toMatchObject({ head: held.head, hold: { reason: "rules" } });
+
+    expect(
+      await home.batches.answer(REPO, { action: "try-again", head: held.head }),
+    ).toBeUndefined();
+    expect(home.open().head).not.toBe(held.head);
+    expect(home.members()).toEqual(["t-parser", "t-export", "t-fix"]);
+    expect(home.record().line).toEqual([]);
+  });
+
   it("takes an approved fix at once when the host refused the passed version's merge, which is never sent again", async () => {
     const home = await heldBatch();
     const held = home.open();

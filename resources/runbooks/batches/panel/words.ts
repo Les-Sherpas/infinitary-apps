@@ -454,8 +454,8 @@ export function waitShort(repo: PanelBatchRepo): string | undefined {
  * The waiting row's counts: how many fit, are rebuilding, wait on an earlier
  * repair, wait for another change named by its key, or are not checked yet,
  * with a held batch's declared fix named by its key, so every change in line
- * is counted once and the parts add up to the row's total. A declared fix
- * joins the held batch and is never practiced, so it is not counted as
+ * is counted once and the parts add up to the row's total. A declared fix is
+ * never practiced, whichever batch takes it, so it is not counted as
  * unchecked. Empty when nothing waits. The details card says which snapshot
  * practice read in a note of its own, so it asks for no `snapshot` marker.
  */
@@ -512,14 +512,16 @@ function waitedBatch(repo: PanelBatchRepo): { number: string; held: boolean } | 
 /**
  * Whether a declared fix in line waits for the next batch: the held batch's version passed its
  * checks and a rule or the project's allowed merges hold it, so the home answers that no fix
- * joins it (`fixJoins`). A batch that waits for another repair's fix (`awaitsFix`) answers the
- * same, yet takes every approved fix with that one.
+ * joins it (`fixJoins`). A merge the host refused (`detail`) is never sent again at that
+ * version, and a batch that waits for another repair's fix (`awaitsFix`) takes every approved
+ * fix with that one, so the home can answer the same for either while the held batch still
+ * takes the fix.
  */
 function fixGoesNext(open: PanelBatchRepo["open"]): boolean {
+  const hold = open?.hold;
   return (
     open?.number != null &&
-    open.hold != null &&
-    open.hold.reason !== "checks" &&
+    (hold?.reason === "rules" || (hold?.reason === "merge-way" && !hold.detail)) &&
     !open.awaitsFix &&
     open.fixJoins === false
   );
