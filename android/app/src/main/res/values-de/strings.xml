@@ -4746,10 +4746,13 @@
     <string name="placeDirectedAwayWait">Wartet, bis %1$s zurück ist, wie deine dauerhafte Vorgabe sagt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeDirectedChose">Automatisch hat %1$s gewählt, nach deiner dauerhaften Vorgabe „%2$s“.</string>
     <string name="placeDirectedHoldWait">Wartet, bis deine dauerhafte Vorgabe %1$s die Aufgabe erlaubt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
+    <string name="placeDirectedHoldWaitHere">Wartet, bis deine dauerhafte Vorgabe diesem Computer die Aufgabe erlaubt: „%1$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeDirectedRoomWait">Wartet auf Platz auf %1$s, wie deine dauerhafte Vorgabe sagt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
+    <string name="placeDirectedRoomWaitHere">Wartet auf Platz auf diesem Computer, wie deine dauerhafte Vorgabe sagt: „%1$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeHeldRoomWait">Wartet auf Platz, der für andere startende Aufgaben reserviert ist. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeHere">hier</string>
     <string name="placeHoldWait">Wartet, bis deine dauerhaften Vorgaben %1$s die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
+    <string name="placeHoldWaitHere">Wartet, bis deine dauerhaften Vorgaben diesem Computer die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeHoursMoveAsked">Zieht am Ende ihres Zugs von %2$s auf %3$s um, wie deine dauerhafte Vorgabe sagt: „%1$s“.</string>
     <string name="placeHoursMoveAskedPlain">Zieht am Ende ihres Zugs von %1$s auf %2$s um: deine dauerhaften Vorgaben erlauben %1$s jetzt nicht mehr.</string>
     <string name="placeHoursMoved">Von %2$s auf %3$s umgezogen, wie deine dauerhafte Vorgabe sagt: „%1$s“.</string>
@@ -4764,6 +4767,7 @@
     <string name="placeOther">Der andere Computer</string>
     <string name="placePickedAwayWait">Wartet, bis %1$s wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placePickedRoomWait">Wartet auf Platz auf %1$s: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
+    <string name="placePickedRoomWaitHere">Wartet auf Platz auf diesem Computer: Das Entscheidungsmodell hat ihn nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placePremiumModelWait">Wartet: %1$s, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeRunningAs">Läuft als %1$s</string>
     <string name="placeSignInWait">Wartet auf die %1$s-Anmeldung auf diesem Computer, die nicht mehr funktioniert. Sie startet von selbst, sobald die Anmeldung wieder funktioniert.</string>

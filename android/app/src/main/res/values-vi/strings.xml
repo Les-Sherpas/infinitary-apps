@@ -4586,10 +4586,13 @@
     <string name="placeDirectedAwayWait">Đang chờ %1$s quay lại, theo chỉ dẫn cố định của bạn: “%2$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeDirectedChose">Tự động đã chọn %1$s, theo chỉ dẫn cố định của bạn “%2$s”.</string>
     <string name="placeDirectedHoldWait">Đang chờ đến khi chỉ dẫn cố định của bạn cho phép %1$s nhận việc: “%2$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
+    <string name="placeDirectedHoldWaitHere">Đang chờ đến khi chỉ dẫn cố định của bạn cho phép máy tính này nhận việc: “%1$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeDirectedRoomWait">Đang chờ chỗ trên %1$s, theo chỉ dẫn cố định của bạn: “%2$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
+    <string name="placeDirectedRoomWaitHere">Đang chờ chỗ trên máy tính này, theo chỉ dẫn cố định của bạn: “%1$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeHeldRoomWait">Đang chờ chỗ đang được giữ cho các tác vụ khác đang bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeHere">tại đây</string>
     <string name="placeHoldWait">Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép %1$s nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
+    <string name="placeHoldWaitHere">Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép máy tính này nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeHoursMoveAsked">Chuyển từ %2$s sang %3$s khi hết lượt, như chỉ dẫn cố định của bạn nói: “%1$s”.</string>
     <string name="placeHoursMoveAskedPlain">Chuyển từ %1$s sang %2$s khi hết lượt: các chỉ dẫn cố định của bạn không còn cho phép %1$s lúc này.</string>
     <string name="placeHoursMoved">Đã chuyển từ %2$s sang %3$s, như chỉ dẫn cố định của bạn nói: “%1$s”.</string>
@@ -4604,6 +4607,7 @@
     <string name="placeOther">Máy tính kia</string>
     <string name="placePickedAwayWait">Đang chờ %1$s quay lại: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placePickedRoomWait">Đang chờ chỗ trên %1$s: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
+    <string name="placePickedRoomWaitHere">Đang chờ chỗ trên máy tính này: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placePremiumModelWait">Đang chờ: %1$s, mô hình được chỉ định cho tác vụ này, hiện ở mức Theo yêu cầu, nhưng tác vụ không đề nghị dùng mức này. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeRunningAs">Đang chạy dưới tên người dùng %1$s</string>
     <string name="placeSignInWait">Đang chờ: đăng nhập %1$s trên máy tính này không còn hoạt động. Việc sẽ tự bắt đầu khi đăng nhập hoạt động lại.</string>

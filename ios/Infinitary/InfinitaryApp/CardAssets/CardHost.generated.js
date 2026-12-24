@@ -116245,6 +116245,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting until your standing direction lets ${computer} take it: “${direction}”. Existing work stays where it started.`;
   }
+  function placeDirectedHoldWaitHere(input2) {
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار حتى يسمح توجيهك الدائم بأن يتولّاها هذا الحاسوب: «${direction}». يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká, až vaše trvalá zásada dovolí, aby ho převzal tento počítač: „${direction}“. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet, bis deine dauerhafte Vorgabe diesem Computer die Aufgabe erlaubt: „${direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando a que tu directriz permanente deje que esta computadora la tome: «${direction}». El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente que votre consigne permanente laisse cet ordinateur la prendre : « ${direction} ». Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `方針でこのコンピューターが引き受けられるようになるまで待っています:「${direction}」。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `지침이 이 컴퓨터에서 작업을 맡도록 허락할 때까지 기다리는 중이에요: “${direction}”. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie, aż twoja stała wytyczna pozwoli temu komputerowi je przejąć: „${direction}”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando sua diretriz permanente deixar este computador assumir: “${direction}”. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание, пока ваше постоянное указание не позволит этому компьютеру взять задачу: «${direction}». Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ đến khi chỉ dẫn cố định của bạn cho phép máy tính này nhận việc: “${direction}”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待你的长期指引允许这台电脑接手：“${direction}”。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待你的長期指引允許這台電腦接手：「${direction}」。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ûñţîļ ýöûŕ šţáñðîñĝ ðîŕéçţîöñ ļéţš ţĥîš çöɱþûţéŕ ţáķé îţ: “${direction}”. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting until your standing direction lets this computer take it: “‬${direction}‮”. Existing work stays where it started.‬`;
+    }
+    return `Waiting until your standing direction lets this computer take it: “${direction}”. Existing work stays where it started.`;
+  }
   function placeDirectedRoomWait(input2) {
     const computer = input2.computer;
     const direction = input2.direction;
@@ -116281,6 +116317,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting for room on ‬${computer}‮, as your standing direction says: “‬${direction}‮”. Existing work stays where it started.‬`;
     }
     return `Waiting for room on ${computer}, as your standing direction says: “${direction}”. Existing work stays where it started.`;
+  }
+  function placeDirectedRoomWaitHere(input2) {
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار سعة على هذا الحاسوب كما يقول توجيهك الدائم: «${direction}». يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na volnou kapacitu na tomto počítači, jak říká vaše trvalá zásada: „${direction}“. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf Platz auf diesem Computer, wie deine dauerhafte Vorgabe sagt: „${direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando espacio en esta computadora, como dice tu directriz permanente: «${direction}». El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente de place sur cet ordinateur, comme le dit votre consigne permanente : « ${direction} ». Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `方針どおりこのコンピューターの余裕を待っています:「${direction}」。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `지침에 따라 이 컴퓨터에 여유가 생기기를 기다리는 중이에요: “${direction}”. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na miejsce na tym komputerze, zgodnie z twoją stałą wytyczną: „${direction}”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando espaço neste computador, como diz sua diretriz permanente: “${direction}”. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание места на этом компьютере, как сказано в вашем постоянном указании: «${direction}». Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ chỗ trên máy tính này, theo chỉ dẫn cố định của bạn: “${direction}”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `按你的长期指引等待这台电脑上的空间：“${direction}”。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `依照你的長期指引等待這台電腦上的空間：「${direction}」。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ŕööɱ öñ ţĥîš çöɱþûţéŕ, áš ýöûŕ šţáñðîñĝ ðîŕéçţîöñ šáýš: “${direction}”. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for room on this computer, as your standing direction says: “‬${direction}‮”. Existing work stays where it started.‬`;
+    }
+    return `Waiting for room on this computer, as your standing direction says: “${direction}”. Existing work stays where it started.`;
   }
   function placeHeldRoomWait() {
     switch (currentLanguage()) {
@@ -116387,6 +116459,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting until your standing directions let ‬${computer}‮ take it. Existing work stays where it started.‬`;
     }
     return `Waiting until your standing directions let ${computer} take it. Existing work stays where it started.`;
+  }
+  function placeHoldWaitHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار حتى تسمح توجيهاتك الدائمة بأن يتولّاها هذا الحاسوب. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká, až vaše trvalé zásady dovolí, aby ho převzal tento počítač. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet, bis deine dauerhaften Vorgaben diesem Computer die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando a que tus directrices permanentes dejen que esta computadora la tome. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente que vos consignes permanentes laissent cet ordinateur la prendre. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `方針でこのコンピューターが引き受けられるようになるまで待っています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `지침이 이 컴퓨터에서 작업을 맡도록 허락할 때까지 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie, aż twoje stałe wytyczne pozwolą temu komputerowi je przejąć. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando suas diretrizes permanentes deixarem este computador assumir. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание, пока ваши постоянные указания не позволят этому компьютеру взять задачу. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép máy tính này nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待你的长期指引允许这台电脑接手。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待你的長期指引允許這台電腦接手。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ûñţîļ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš ļéţ ţĥîš çöɱþûţéŕ ţáķé îţ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting until your standing directions let this computer take it. Existing work stays where it started.‬`;
+    }
+    return `Waiting until your standing directions let this computer take it. Existing work stays where it started.`;
   }
   function placeHoursMoveAsked(input2) {
     const direction = input2.direction;
@@ -116895,6 +117002,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting for room on ‬${computer}‮: the decision model picked it, reading your standing directions. Existing work stays where it started.‬`;
     }
     return `Waiting for room on ${computer}: the decision model picked it, reading your standing directions. Existing work stays where it started.`;
+  }
+  function placePickedRoomWaitHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار سعة على هذا الحاسوب: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.`;
+      case "cs":
+        return `Čeká na volnou kapacitu na tomto počítači: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.`;
+      case "de":
+        return `Wartet auf Platz auf diesem Computer: Das Entscheidungsmodell hat ihn nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando espacio en esta computadora: el modelo de decisiones la eligió según tus directrices permanentes. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente de place sur cet ordinateur : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `このコンピューターの余裕を待っています。判断用モデルがあなたの方針を読んで選びました。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `이 컴퓨터에 여유가 생기기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na miejsce na tym komputerze: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando espaço neste computador: o modelo de decisões o escolheu seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание места на этом компьютере: модель решений выбрала его по вашим постоянным указаниям. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ chỗ trên máy tính này: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待这台电脑上的空间：决策模型根据你的长期指引选择了它。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待這台電腦上的空間：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ŕööɱ öñ ţĥîš çöɱþûţéŕ: ţĥé ðéçîšîöñ ɱöðéļ þîçķéð îţ, ŕéáðîñĝ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for room on this computer: the decision model picked it, reading your standing directions. Existing work stays where it started.‬`;
+    }
+    return `Waiting for room on this computer: the decision model picked it, reading your standing directions. Existing work stays where it started.`;
   }
   function placePremiumModelWait(input2) {
     const model = input2.model;
@@ -293928,10 +294070,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeDirectedAwayWait,
     placeDirectedChose,
     placeDirectedHoldWait,
+    placeDirectedHoldWaitHere,
     placeDirectedRoomWait,
+    placeDirectedRoomWaitHere,
     placeHeldRoomWait,
     placeHere,
     placeHoldWait,
+    placeHoldWaitHere,
     placeHoursMoveAsked,
     placeHoursMoveAskedPlain,
     placeHoursMoved,
@@ -293946,6 +294091,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeOther,
     placePickedAwayWait,
     placePickedRoomWait,
+    placePickedRoomWaitHere,
     placePremiumModelWait,
     placeRunningAs,
     placeSignInWait,
@@ -301335,10 +301481,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeDirectedAwayWait": ["computer", "direction"],
     "placeDirectedChose": ["computer", "direction"],
     "placeDirectedHoldWait": ["computer", "direction"],
+    "placeDirectedHoldWaitHere": ["direction"],
     "placeDirectedRoomWait": ["computer", "direction"],
+    "placeDirectedRoomWaitHere": ["direction"],
     "placeHeldRoomWait": [],
     "placeHere": [],
     "placeHoldWait": ["computer"],
+    "placeHoldWaitHere": [],
     "placeHoursMoveAsked": ["direction", "from", "to"],
     "placeHoursMoveAskedPlain": ["from", "to"],
     "placeHoursMoved": ["direction", "from", "to"],
@@ -301353,6 +301502,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeOther": [],
     "placePickedAwayWait": ["computer"],
     "placePickedRoomWait": ["computer"],
+    "placePickedRoomWaitHere": [],
     "placePremiumModelWait": ["model"],
     "placeRunningAs": ["user"],
     "placeSignInWait": ["provider"],

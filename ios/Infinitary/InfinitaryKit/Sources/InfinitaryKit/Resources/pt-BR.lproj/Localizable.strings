@@ -4103,10 +4103,13 @@
 "placeDirectedAwayWait" = "Aguardando %1$@ voltar, como diz sua diretriz permanente: “%2$@”. O trabalho existente fica onde começou.";
 "placeDirectedChose" = "O Automático escolheu %1$@, seguindo sua diretriz permanente “%2$@”.";
 "placeDirectedHoldWait" = "Aguardando sua diretriz permanente deixar %1$@ assumir: “%2$@”. O trabalho existente fica onde começou.";
+"placeDirectedHoldWaitHere" = "Aguardando sua diretriz permanente deixar este computador assumir: “%1$@”. O trabalho existente fica onde começou.";
 "placeDirectedRoomWait" = "Aguardando espaço em %1$@, como diz sua diretriz permanente: “%2$@”. O trabalho existente fica onde começou.";
+"placeDirectedRoomWaitHere" = "Aguardando espaço neste computador, como diz sua diretriz permanente: “%1$@”. O trabalho existente fica onde começou.";
 "placeHeldRoomWait" = "Aguardando espaço reservado para outras tarefas que estão começando. O trabalho existente fica onde começou.";
 "placeHere" = "aqui";
 "placeHoldWait" = "Aguardando suas diretrizes permanentes deixarem %1$@ assumir. O trabalho existente fica onde começou.";
+"placeHoldWaitHere" = "Aguardando suas diretrizes permanentes deixarem este computador assumir. O trabalho existente fica onde começou.";
 "placeHoursMoveAsked" = "Passa de %2$@ para %3$@ no fim do turno, como diz sua diretriz permanente: “%1$@”.";
 "placeHoursMoveAskedPlain" = "Passa de %1$@ para %2$@ no fim do turno: suas diretrizes permanentes não permitem mais %1$@ agora.";
 "placeHoursMoved" = "Passou de %2$@ para %3$@, como diz sua diretriz permanente: “%1$@”.";
@@ -4121,6 +4124,7 @@
 "placeOther" = "O outro computador";
 "placePickedAwayWait" = "Aguardando %1$@ voltar: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.";
 "placePickedRoomWait" = "Aguardando espaço em %1$@: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.";
+"placePickedRoomWaitHere" = "Aguardando espaço neste computador: o modelo de decisões o escolheu seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.";
 "placePremiumModelWait" = "Aguardando: %1$@, o modelo indicado para esta tarefa, agora está em Sob demanda, e nenhum modelo sob demanda foi pedido. O trabalho existente fica onde começou.";
 "placeRunningAs" = "Rodando como %1$@";
 "placeSignInWait" = "Aguardando o login do %1$@ neste computador, que não funciona mais. Ela começa sozinha assim que o login voltar a funcionar.";

@@ -4103,10 +4103,13 @@
 "placeDirectedAwayWait" = "Čeká, až se počítač %1$@ vrátí, jak říká vaše trvalá zásada: „%2$@“. Rozpracovaná práce zůstává tam, kde začala.";
 "placeDirectedChose" = "Režim „Automaticky“ vybral počítač %1$@ podle vaší trvalé zásady „%2$@“.";
 "placeDirectedHoldWait" = "Čeká, až vaše trvalá zásada dovolí, aby ho převzal počítač %1$@: „%2$@“. Rozpracovaná práce zůstává tam, kde začala.";
+"placeDirectedHoldWaitHere" = "Čeká, až vaše trvalá zásada dovolí, aby ho převzal tento počítač: „%1$@“. Rozpracovaná práce zůstává tam, kde začala.";
 "placeDirectedRoomWait" = "Čeká na volnou kapacitu na počítači %1$@, jak říká vaše trvalá zásada: „%2$@“. Rozpracovaná práce zůstává tam, kde začala.";
+"placeDirectedRoomWaitHere" = "Čeká na volnou kapacitu na tomto počítači, jak říká vaše trvalá zásada: „%1$@“. Rozpracovaná práce zůstává tam, kde začala.";
 "placeHeldRoomWait" = "Čeká, až se uvolní kapacita vyhrazená pro jiné úkoly, které se právě spouštějí. Rozpracovaná práce zůstává tam, kde začala.";
 "placeHere" = "tady";
 "placeHoldWait" = "Čeká, až vaše trvalé zásady dovolí, aby ho převzal počítač %1$@. Rozpracovaná práce zůstává tam, kde začala.";
+"placeHoldWaitHere" = "Čeká, až vaše trvalé zásady dovolí, aby ho převzal tento počítač. Rozpracovaná práce zůstává tam, kde začala.";
 "placeHoursMoveAsked" = "Na konci svého kola se přesune z počítače %2$@ na počítač %3$@, jak říká vaše trvalá zásada: „%1$@“.";
 "placeHoursMoveAskedPlain" = "Na konci svého kola se přesune z počítače %1$@ na počítač %2$@: vaše trvalé zásady teď už počítač %1$@ nepovolují.";
 "placeHoursMoved" = "Přesunut z počítače %2$@ na počítač %3$@, jak říká vaše trvalá zásada: „%1$@“.";
@@ -4121,6 +4124,7 @@
 "placeOther" = "Druhý počítač";
 "placePickedAwayWait" = "Čeká, až se počítač %1$@ vrátí: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.";
 "placePickedRoomWait" = "Čeká na volnou kapacitu na počítači %1$@: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.";
+"placePickedRoomWaitHere" = "Čeká na volnou kapacitu na tomto počítači: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.";
 "placePremiumModelWait" = "Čeká: model %1$@, určený pro tento úkol, je teď na úrovni „Na vyžádání“ a o model na vyžádání nebylo požádáno. Rozpracovaná práce zůstává tam, kde začala.";
 "placeRunningAs" = "Běží jako %1$@";
 "placeSignInWait" = "Čeká na přihlášení ke službě %1$@ na tomto počítači, které už nefunguje. Spustí se sám, jakmile bude znovu fungovat.";

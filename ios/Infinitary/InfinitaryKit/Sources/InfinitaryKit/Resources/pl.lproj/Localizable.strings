@@ -4103,10 +4103,13 @@
 "placeDirectedAwayWait" = "Oczekiwanie na powrót komputera %1$@, zgodnie z twoją stałą wytyczną: „%2$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeDirectedChose" = "Automatycznie wybrano %1$@ zgodnie z twoją stałą wytyczną „%2$@”.";
 "placeDirectedHoldWait" = "Oczekiwanie, aż twoja stała wytyczna pozwoli komputerowi %1$@ je przejąć: „%2$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeDirectedHoldWaitHere" = "Oczekiwanie, aż twoja stała wytyczna pozwoli temu komputerowi je przejąć: „%1$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeDirectedRoomWait" = "Oczekiwanie na miejsce na komputerze %1$@, zgodnie z twoją stałą wytyczną: „%2$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeDirectedRoomWaitHere" = "Oczekiwanie na miejsce na tym komputerze, zgodnie z twoją stałą wytyczną: „%1$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeHeldRoomWait" = "Oczekiwanie na miejsce zarezerwowane dla innych uruchamianych zadań. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeHere" = "tutaj";
 "placeHoldWait" = "Oczekiwanie, aż twoje stałe wytyczne pozwolą komputerowi %1$@ je przejąć. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeHoldWaitHere" = "Oczekiwanie, aż twoje stałe wytyczne pozwolą temu komputerowi je przejąć. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeHoursMoveAsked" = "Na koniec swojej tury przeniesie się z %2$@ na %3$@, jak mówi twoja stała wytyczna: „%1$@”.";
 "placeHoursMoveAskedPlain" = "Na koniec swojej tury przeniesie się z %1$@ na %2$@: twoje stałe wytyczne nie pozwalają teraz na %1$@.";
 "placeHoursMoved" = "Przeniesiono z %2$@ na %3$@, jak mówi twoja stała wytyczna: „%1$@”.";
@@ -4121,6 +4124,7 @@
 "placeOther" = "Drugi komputer";
 "placePickedAwayWait" = "Oczekiwanie na powrót komputera %1$@: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placePickedRoomWait" = "Oczekiwanie na miejsce na komputerze %1$@: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placePickedRoomWaitHere" = "Oczekiwanie na miejsce na tym komputerze: wybrał go model decyzji na podstawie twoich stałych wytycznych. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placePremiumModelWait" = "Oczekiwanie: %1$@, model wskazany dla tego zadania, ma teraz poziom Na żądanie, a o model na żądanie nie proszono. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeRunningAs" = "Działa jako %1$@";
 "placeSignInWait" = "Oczekiwanie na logowanie do dostawcy %1$@ na tym komputerze, które przestało działać. Zadanie uruchomi się samo, gdy logowanie znów zacznie działać.";

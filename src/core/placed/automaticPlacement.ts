@@ -576,11 +576,12 @@ export class AutomaticPlacement {
           const away =
             !this.options.work.inReach(pick.computerId ?? "") && pick.computerId !== null;
           const direction = saved?.direction;
+          const waitingFor = pick.computerId === null ? null : nameOf(pick.computerId);
           wait = {
             wait:
               pick.mode === "hold"
-                ? placementDirectedHoldWait(nameOf(pick.computerId), direction)
-                : placementPickedWait(nameOf(pick.computerId), away, direction),
+                ? placementDirectedHoldWait(waitingFor, direction)
+                : placementPickedWait(waitingFor, away, direction),
             ...(leftOut.length ? { leftOut } : {}),
           };
           return undefined;
