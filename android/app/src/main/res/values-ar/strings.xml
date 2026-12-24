@@ -1646,6 +1646,14 @@
     </plurals>
     <string name="cardSavedResetsOpenPage">افتح صفحة الاستخدام على %1$s</string>
     <string name="cardShareAllowance">الروابط المجانية المستخدمة: %1$s من %2$s.</string>
+    <plurals name="cardShareAllowanceUnlimited">
+        <item quantity="zero">%1$s رابط مجاني قيد الاستخدام، بلا حد.</item>
+        <item quantity="one">رابط مجاني واحد قيد الاستخدام، بلا حد.</item>
+        <item quantity="two">رابطان مجانيان قيد الاستخدام، بلا حد.</item>
+        <item quantity="few">%1$s روابط مجانية قيد الاستخدام، بلا حد.</item>
+        <item quantity="many">%1$s رابطًا مجانيًا قيد الاستخدام، بلا حد.</item>
+        <item quantity="other">%1$s رابط مجاني قيد الاستخدام، بلا حد.</item>
+    </plurals>
     <string name="cardShareChanged">تغيّرت البطاقة منذ أن شاركتها، و«تحديث الرابط» يرسل هذا الإصدار.</string>
     <string name="cardShareClose">إغلاق</string>
     <string name="cardShareClosed">مشاركة الروابط مغلقة حاليًا</string>

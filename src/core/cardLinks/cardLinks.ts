@@ -99,9 +99,11 @@ export class CardLinks {
   private allowance(): CardLinkAllowance {
     const now = this.deps.now();
     const inUse = this.deps.store.open(now).length;
-    const first = this.deps.store.fingerprint()?.firstLinkAt ?? null;
+    const saved = this.deps.store.fingerprint();
+    const first = saved?.firstLinkAt ?? null;
     const grows = first === null ? undefined : first + CARD_LINK_FIRST_WEEK.lengthMs;
-    if (grows !== undefined && now >= grows) return { inUse, ...CARD_LINK_ALLOWANCE };
+    if (grows !== undefined && now >= grows)
+      return { inUse, ...CARD_LINK_ALLOWANCE, ...(saved?.unlimited ? { unlimited: true } : {}) };
     return {
       inUse,
       links: CARD_LINK_FIRST_WEEK.links,
@@ -250,7 +252,8 @@ export class CardLinks {
       if (look.seen !== cardDigest(card)) return { ok: false, refusal: "changed" };
       if (!(await this.open())) return { ok: false, refusal: "closed" };
       const allowance = this.allowance();
-      if (allowance.inUse >= allowance.links) return { ok: false, refusal: "open-links" };
+      if (!allowance.unlimited && allowance.inUse >= allowance.links)
+        return { ok: false, refusal: "open-links" };
       const linkKey = newShareKey();
       const sealed = await this.sealed(card, choices, look, linkKey);
       if (!sealed.ok) return sealed;
@@ -259,8 +262,14 @@ export class CardLinks {
       const made = await this.deps.client.create(sealed.bytes, fingerprint, days);
       if (!made.ok) {
         if (made.refusal === "closed") this.status = { open: false, at: now };
+        if (made.refusal === "open-links") {
+          // The service counts again, so the app's own count comes back with it.
+          this.deps.store.countLifted(false);
+          this.changed();
+        }
         return made;
       }
+      this.deps.store.countLifted(made.value.unlimited);
       const at = this.deps.now();
       const row: CardLinkRow = {
         id: made.value.id,

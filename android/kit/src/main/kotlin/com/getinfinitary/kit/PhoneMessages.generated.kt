@@ -1165,6 +1165,7 @@ object PhoneMessages {
     fun `cardSavedResetsNow`(`account`: String, `count`: Int): String = PhoneWords.format("cardSavedResetsNow", listOf(`account`, `count`), count = `count`)
     fun `cardSavedResetsOpenPage`(`site`: String): String = PhoneWords.format("cardSavedResetsOpenPage", listOf(`site`))
     fun `cardShareAllowance`(`inUse`: String, `links`: String): String = PhoneWords.format("cardShareAllowance", listOf(`inUse`, `links`))
+    fun `cardShareAllowanceUnlimited`(`count`: Int): String = PhoneWords.format("cardShareAllowanceUnlimited", listOf(`count`), count = `count`)
     fun `cardShareChanged`(): String = PhoneWords.format("cardShareChanged", listOf())
     fun `cardShareClose`(): String = PhoneWords.format("cardShareClose", listOf())
     fun `cardShareClosed`(): String = PhoneWords.format("cardShareClosed", listOf())

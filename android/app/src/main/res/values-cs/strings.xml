@@ -1508,6 +1508,12 @@
     </plurals>
     <string name="cardSavedResetsOpenPage">Otevřít stránku využití na webu %1$s</string>
     <string name="cardShareAllowance">Používané bezplatné odkazy: %1$s z %2$s.</string>
+    <plurals name="cardShareAllowanceUnlimited">
+        <item quantity="one">Používá se %1$s bezplatný odkaz, bez omezení počtu.</item>
+        <item quantity="few">Používají se %1$s bezplatné odkazy, bez omezení počtu.</item>
+        <item quantity="many">Používá se %1$s bezplatného odkazu, bez omezení počtu.</item>
+        <item quantity="other">Používá se %1$s bezplatných odkazů, bez omezení počtu.</item>
+    </plurals>
     <string name="cardShareChanged">Karta se od sdílení změnila a „Aktualizovat odkaz“ odešle tuto verzi.</string>
     <string name="cardShareClose">Zavřít</string>
     <string name="cardShareClosed">Sdílení přes odkaz je zatím uzavřené</string>

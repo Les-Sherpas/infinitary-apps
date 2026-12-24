@@ -104,6 +104,21 @@ class PhoneCardLinksTest {
         )
     }
 
+    /**
+     * INF-17263, the captain's ask "can we grandfather my own first mate instance in, to have unlimited card shares?":
+     * the sheet says no number where the computer says the service counts none, as `cardLinksViewSchema` sends it.
+     */
+    @Test fun theAllowanceSaysNoLimitWhereTheComputerSaysNone() {
+        fun words(allowance: Map<String, Any>): String {
+            val view = PhoneCardLinks.View.read(json(mapOf("disabled" to false, "links" to emptyList<Any>(), "allowance" to allowance)))
+            return PhoneCardLinks.allowanceWords(view!!.allowance)
+        }
+        assertEquals("12 free links in use, without a limit.", words(mapOf("inUse" to 12, "links" to 10, "days" to 30, "unlimited" to true)))
+        assertEquals("1 free link in use, without a limit.", words(mapOf("inUse" to 1, "links" to 10, "days" to 30, "unlimited" to true)))
+        // A computer from before the field leaves it out.
+        assertEquals("9 of 10 free links in use.", words(mapOf("inUse" to 9, "links" to 10, "days" to 30)))
+    }
+
     @Test fun theMenuSaysHowTheCardStandsBeforeOfferingShare() {
         val link = PhoneCardLinks.Link("l-1", "c-1", "https://share.example/c/abc", 0.0, false, false)
         assertEquals(listOf(PhoneCardLinks.MenuRow.Reading), PhoneCardLinks.menuRows(null, false))

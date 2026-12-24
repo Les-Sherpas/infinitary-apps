@@ -735,6 +735,13 @@
   },
   "cardSavedResetsOpenPage": "Otwórz stronę użycia w serwisie {site}",
   "cardShareAllowance": "Używane darmowe linki: {inUse} z {links}.",
+  "cardShareAllowanceUnlimited": {
+    "plural": "count",
+    "one": "{count} darmowy link w użyciu, bez ograniczeń.",
+    "few": "{count} darmowe linki w użyciu, bez ograniczeń.",
+    "many": "{count} darmowych linków w użyciu, bez ograniczeń.",
+    "other": "{count} darmowego linku w użyciu, bez ograniczeń."
+  },
   "cardShareChanged": "Karta zmieniła się od udostępnienia, a „Zaktualizuj link” wyśle tę wersję.",
   "cardShareClose": "Zamknij",
   "cardShareClosed": "Udostępnianie linków jest na razie wstrzymane",

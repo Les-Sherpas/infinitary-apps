@@ -1245,6 +1245,24 @@
       <string>%1$@ tem %2$ld redefinições salvas que você pode usar agora para renovar a franquia.</string>
     </dict>
   </dict>
+  <key>cardShareAllowanceUnlimited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld link gratuito em uso, sem limite.</string>
+      <key>many</key>
+      <string>%1$ld de links gratuitos em uso, sem limite.</string>
+      <key>other</key>
+      <string>%1$ld links gratuitos em uso, sem limite.</string>
+    </dict>
+  </dict>
   <key>cardShareDayCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

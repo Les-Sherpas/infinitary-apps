@@ -969,6 +969,20 @@
       <string>%1$@ 有 %2$ld 次已保存的重置可以立即使用，用来恢复额度。</string>
     </dict>
   </dict>
+  <key>cardShareAllowanceUnlimited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>已使用 %1$ld 个免费链接，数量不限。</string>
+    </dict>
+  </dict>
   <key>cardShareDayCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

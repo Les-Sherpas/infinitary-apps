@@ -1383,6 +1383,26 @@
       <string>Účet %1$@ má %2$ld uložených resetů, které teď můžete uplatnit a obnovit jeho limit.</string>
     </dict>
   </dict>
+  <key>cardShareAllowanceUnlimited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Používá se %1$ld bezplatný odkaz, bez omezení počtu.</string>
+      <key>few</key>
+      <string>Používají se %1$ld bezplatné odkazy, bez omezení počtu.</string>
+      <key>many</key>
+      <string>Používá se %1$ld bezplatného odkazu, bez omezení počtu.</string>
+      <key>other</key>
+      <string>Používá se %1$ld bezplatných odkazů, bez omezení počtu.</string>
+    </dict>
+  </dict>
   <key>cardShareDayCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

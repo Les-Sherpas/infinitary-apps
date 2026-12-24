@@ -1659,6 +1659,30 @@
       <string>لدى %1$@ إعادات تعيين محفوظة (%2$ld) يمكنك استخدام إحداها الآن لتجديد رصيده.</string>
     </dict>
   </dict>
+  <key>cardShareAllowanceUnlimited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld رابط مجاني قيد الاستخدام، بلا حد.</string>
+      <key>one</key>
+      <string>رابط مجاني واحد قيد الاستخدام، بلا حد.</string>
+      <key>two</key>
+      <string>رابطان مجانيان قيد الاستخدام، بلا حد.</string>
+      <key>few</key>
+      <string>%1$ld روابط مجانية قيد الاستخدام، بلا حد.</string>
+      <key>many</key>
+      <string>%1$ld رابطًا مجانيًا قيد الاستخدام، بلا حد.</string>
+      <key>other</key>
+      <string>%1$ld رابط مجاني قيد الاستخدام، بلا حد.</string>
+    </dict>
+  </dict>
   <key>cardShareDayCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

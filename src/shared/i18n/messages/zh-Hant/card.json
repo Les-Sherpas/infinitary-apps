@@ -621,6 +621,10 @@
   },
   "cardSavedResetsOpenPage": "在 {site} 開啟用量頁面",
   "cardShareAllowance": "已使用 {inUse} 個免費連結，共 {links} 個。",
+  "cardShareAllowanceUnlimited": {
+    "plural": "count",
+    "other": "已使用 {count} 個免費連結，數量不限。"
+  },
   "cardShareChanged": "你分享之後卡片有了變化，按下「更新連結」會送出這個版本。",
   "cardShareClose": "關閉",
   "cardShareClosed": "連結分享暫時關閉",

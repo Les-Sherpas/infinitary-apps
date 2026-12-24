@@ -21,13 +21,15 @@ object PhoneCardLinks {
     /** One length in the Share sheet's Link lasts list: open to pick now, or listed with the day it opens. */
     data class Length(val days: Int, val open: Boolean, val words: String)
 
-    data class Allowance(val inUse: Int, val links: Int, val days: Int, val grows: Double?) {
+    /** [unlimited]: the share service counts no open links for this first mate; an older computer never says so. */
+    data class Allowance(val inUse: Int, val links: Int, val days: Int, val grows: Double?, val unlimited: Boolean = false) {
         companion object {
             fun read(value: JsonElement?): Allowance = Allowance(
                 inUse = value["inUse"].whole ?: 0,
                 links = value["links"].whole ?: PhoneContract.shareLinks,
                 days = value["days"].whole ?: PhoneContract.shareDays,
                 grows = value["grows"].numeric,
+                unlimited = value["unlimited"].flag,
             )
         }
     }
@@ -267,8 +269,9 @@ object PhoneCardLinks {
         }
     }
 
-    /** The allowance line: links in use, and in the first week how it grows. */
+    /** The allowance line: links in use, without a limit when the service counts none, and in the first week how it grows. */
     fun allowanceWords(allowance: Allowance): String {
+        if (allowance.unlimited) return PhoneMessages.`cardShareAllowanceUnlimited`(`count` = allowance.inUse)
         val inUse = PhoneMessages.`cardShareAllowance`(`inUse` = number(allowance.inUse), `links` = number(allowance.links))
         if (allowance.links >= PhoneContract.shareLinks) return inUse
         val links = number(allowance.links)

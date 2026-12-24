@@ -46367,6 +46367,138 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${inUse} of ${links} free links in use.`;
   }
+  function cardShareAllowanceUnlimited(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} رابط مجاني قيد الاستخدام، بلا حد.`;
+          case "one":
+            return `رابط مجاني واحد قيد الاستخدام، بلا حد.`;
+          case "two":
+            return `رابطان مجانيان قيد الاستخدام، بلا حد.`;
+          case "few":
+            return `${count} روابط مجانية قيد الاستخدام، بلا حد.`;
+          case "many":
+            return `${count} رابطًا مجانيًا قيد الاستخدام، بلا حد.`;
+          default:
+            return `${count} رابط مجاني قيد الاستخدام، بلا حد.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Používá se ${count} bezplatný odkaz, bez omezení počtu.`;
+          case "few":
+            return `Používají se ${count} bezplatné odkazy, bez omezení počtu.`;
+          case "many":
+            return `Používá se ${count} bezplatného odkazu, bez omezení počtu.`;
+          default:
+            return `Používá se ${count} bezplatných odkazů, bez omezení počtu.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} kostenloser Link in Gebrauch, ohne Begrenzung.`;
+          default:
+            return `${count} kostenlose Links in Gebrauch, ohne Begrenzung.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} enlace gratuito en uso, sin límite.`;
+          case "many":
+            return `${count} de enlaces gratuitos en uso, sin límite.`;
+          default:
+            return `${count} enlaces gratuitos en uso, sin límite.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} lien gratuit utilisé, sans limite.`;
+          case "many":
+            return `${count} de liens gratuits utilisés, sans limite.`;
+          default:
+            return `${count} liens gratuits utilisés, sans limite.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `無料リンク：${count}件を使用中。件数に上限はありません。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `무료 링크 ${count}개 사용 중이에요. 개수 제한은 없어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} darmowy link w użyciu, bez ograniczeń.`;
+          case "few":
+            return `${count} darmowe linki w użyciu, bez ograniczeń.`;
+          case "many":
+            return `${count} darmowych linków w użyciu, bez ograniczeń.`;
+          default:
+            return `${count} darmowego linku w użyciu, bez ograniczeń.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} link gratuito em uso, sem limite.`;
+          case "many":
+            return `${count} de links gratuitos em uso, sem limite.`;
+          default:
+            return `${count} links gratuitos em uso, sem limite.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Используется ${count} бесплатная ссылка, без ограничений.`;
+          case "few":
+            return `Используются ${count} бесплатные ссылки, без ограничений.`;
+          case "many":
+            return `Используется ${count} бесплатных ссылок, без ограничений.`;
+          default:
+            return `Используется ${count} бесплатной ссылки, без ограничений.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đang dùng ${count} liên kết miễn phí, không giới hạn số lượng.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已使用 ${count} 个免费链接，数量不限。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已使用 ${count} 個免費連結，數量不限。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ƒŕéé ļîñķ îñ ûšé, ŵîţĥöûţ á ļîɱîţ. ~~~~~~~~~~~~]`;
+          default:
+            return `[${count} ƒŕéé ļîñķš îñ ûšé, ŵîţĥöûţ á ļîɱîţ. ~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ free link in use, without a limit.‬`;
+          default:
+            return `${count}‮ free links in use, without a limit.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} free link in use, without a limit.`;
+      default:
+        return `${count} free links in use, without a limit.`;
+    }
+  }
   function cardShareChanged() {
     switch (currentLanguage()) {
       case "ar":
@@ -316753,6 +316885,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardSavedResetsNow,
     cardSavedResetsOpenPage,
     cardShareAllowance,
+    cardShareAllowanceUnlimited,
     cardShareChanged,
     cardShareClose,
     cardShareClosed,
@@ -324796,6 +324929,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardSavedResetsNow": ["account", "count"],
     "cardSavedResetsOpenPage": ["site"],
     "cardShareAllowance": ["inUse", "links"],
+    "cardShareAllowanceUnlimited": ["count"],
     "cardShareChanged": [],
     "cardShareClose": [],
     "cardShareClosed": [],

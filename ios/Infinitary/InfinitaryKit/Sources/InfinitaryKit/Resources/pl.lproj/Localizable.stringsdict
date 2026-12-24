@@ -1383,6 +1383,26 @@
       <string>Konto %1$@ ma %2$ld zapisanego resetu, którego możesz teraz użyć, aby odnowić jego limit.</string>
     </dict>
   </dict>
+  <key>cardShareAllowanceUnlimited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld darmowy link w użyciu, bez ograniczeń.</string>
+      <key>few</key>
+      <string>%1$ld darmowe linki w użyciu, bez ograniczeń.</string>
+      <key>many</key>
+      <string>%1$ld darmowych linków w użyciu, bez ograniczeń.</string>
+      <key>other</key>
+      <string>%1$ld darmowego linku w użyciu, bez ograniczeń.</string>
+    </dict>
+  </dict>
   <key>cardShareDayCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

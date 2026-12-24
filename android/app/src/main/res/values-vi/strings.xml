@@ -1301,6 +1301,9 @@
     </plurals>
     <string name="cardSavedResetsOpenPage">Mở trang sử dụng trên %1$s</string>
     <string name="cardShareAllowance">Đang dùng %1$s/%2$s liên kết miễn phí.</string>
+    <plurals name="cardShareAllowanceUnlimited">
+        <item quantity="other">Đang dùng %1$s liên kết miễn phí, không giới hạn số lượng.</item>
+    </plurals>
     <string name="cardShareChanged">Thẻ đã thay đổi kể từ khi bạn chia sẻ, và “Cập nhật liên kết” sẽ gửi phiên bản này.</string>
     <string name="cardShareClose">Đóng</string>
     <string name="cardShareClosed">Hiện tạm đóng việc chia sẻ liên kết</string>

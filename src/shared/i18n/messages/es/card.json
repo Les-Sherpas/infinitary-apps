@@ -697,6 +697,12 @@
   },
   "cardSavedResetsOpenPage": "Abrir la página de uso en {site}",
   "cardShareAllowance": "{inUse} de {links} enlaces gratuitos en uso.",
+  "cardShareAllowanceUnlimited": {
+    "plural": "count",
+    "one": "{count} enlace gratuito en uso, sin límite.",
+    "many": "{count} de enlaces gratuitos en uso, sin límite.",
+    "other": "{count} enlaces gratuitos en uso, sin límite."
+  },
   "cardShareChanged": "La tarjeta cambió desde que la compartiste, y «Actualizar enlace» envía esta versión.",
   "cardShareClose": "Cerrar",
   "cardShareClosed": "Compartir enlaces está cerrado por ahora",

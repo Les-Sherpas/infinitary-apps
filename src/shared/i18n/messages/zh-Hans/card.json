@@ -621,6 +621,10 @@
   },
   "cardSavedResetsOpenPage": "在 {site} 打开用量页面",
   "cardShareAllowance": "已使用 {inUse} 个免费链接，共 {links} 个。",
+  "cardShareAllowanceUnlimited": {
+    "plural": "count",
+    "other": "已使用 {count} 个免费链接，数量不限。"
+  },
   "cardShareChanged": "你分享之后卡片有了变化，点按“更新链接”会发送这个版本。",
   "cardShareClose": "关闭",
   "cardShareClosed": "链接分享暂时关闭",
