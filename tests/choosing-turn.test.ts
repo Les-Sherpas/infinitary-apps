@@ -1,7 +1,8 @@
-import { execFileSync, spawn } from "node:child_process";
+import { execFile, execFileSync, spawn } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { promisify } from "node:util";
 import { describe, expect, it, vi } from "vitest";
 import { type ChoosingTurn, choosingTurnWords, tryChoosingTurn } from "../scripts/choosing-turn";
 import { computerLines, repoRoot, start } from "./helpers/heavyRunLine";
@@ -17,6 +18,7 @@ vi.setConfig({ testTimeout: 25_000 });
 
 const MOST = 2;
 const RUNS = 4;
+const choosingTurnModule = pathToFileURL(join(repoRoot, "scripts", "choosing-turn.ts")).href;
 
 describe("a turn to choose tests", () => {
   // Every order of 5 events among 4 runs, each asking when it has no turn and ending the one it has.
@@ -45,15 +47,38 @@ describe("a turn to choose tests", () => {
     }
   });
 
+  // Only two programs ask, so a turn is free at every ask, however the two fall together.
+  it("is never refused to two programs that ask again and again at the same time", async () => {
+    const folder = scratchDir("infinitary-choosing-together-");
+    const asks = `
+import { tryChoosingTurn } from ${JSON.stringify(choosingTurnModule)};
+let refused = 0;
+for (let ask = 0; ask < 5_000; ask++) {
+  const turn = tryChoosingTurn(${JSON.stringify(folder)});
+  if (turn) turn.end();
+  else refused++;
+}
+console.log(refused);
+`;
+    const programs = ["one", "two"].map(async () => {
+      const { stdout } = await promisify(execFile)(process.execPath, [
+        "--input-type=module",
+        "-e",
+        asks,
+      ]);
+      return stdout.trim();
+    });
+    expect(await Promise.all(programs)).toEqual(["0", "0"]);
+  });
+
   it("passes on from a killed run, with never more than two of six programs choosing at once", async () => {
     const folder = scratchDir("infinitary-choosing-programs-");
     const log = join(folder, "log");
     writeFileSync(log, "");
-    const module = pathToFileURL(join(repoRoot, "scripts", "choosing-turn.ts")).href;
     // A program writes ? when it has to wait, + when it has its turn and - before it ends it. The first two stay.
     const program = (name: string, stays: boolean) => `
 import { appendFileSync } from "node:fs";
-import { takeChoosingTurn } from ${JSON.stringify(module)};
+import { takeChoosingTurn } from ${JSON.stringify(choosingTurnModule)};
 const write = (what) => appendFileSync(${JSON.stringify(log)}, what + "${name}\\n");
 const turn = await takeChoosingTurn(${JSON.stringify(folder)}, () => write("?"));
 write("+");

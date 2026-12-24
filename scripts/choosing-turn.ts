@@ -26,15 +26,18 @@ export function choosingTurnFolder(cwd: string): string {
 }
 
 /**
- * A turn to choose, or undefined while `CHOOSING_AT_ONCE` runs hold one. A turn is an exclusive transaction on an
- * empty SQLite file: the system drops its lock with the process, so a killed run never keeps a turn and no run has to
- * judge whether another still lives, as a lock file naming its owner needs.
+ * A turn to choose, or undefined while `CHOOSING_AT_ONCE` runs hold one. A turn is a write transaction on an empty
+ * SQLite file: the system drops its lock with the process, so a killed run never keeps a turn and no run has to judge
+ * whether another still lives, as a lock file naming its owner needs. `IMMEDIATE` takes that lock in one step;
+ * `EXCLUSIVE` takes it in two, where runs asking at the same moment block each other and all are refused a free turn.
  */
 export function tryChoosingTurn(folder: string): ChoosingTurn | undefined {
   for (let turn = 1; turn <= CHOOSING_AT_ONCE; turn++) {
     const file = new Database(join(folder, `choosing-tests-${turn}.lock`), { timeout: 0 });
     try {
-      file.exec("BEGIN EXCLUSIVE");
+      // Kept in memory, the transaction's journal leaves no file beside the lock when a run is killed.
+      file.pragma("journal_mode = MEMORY");
+      file.exec("BEGIN IMMEDIATE");
       return { end: () => file.close() };
     } catch (error) {
       file.close();
