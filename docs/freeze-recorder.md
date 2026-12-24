@@ -165,6 +165,7 @@ The same runner times it (`StepRunner`, `CoreServices.step`), so its stalls are 
   A crewmate turn's end saves its report, its handled guidance, its idle state and its session in one commit, since each commit runs every listener to a task change.
 - `answer-check`: the first mate's look at how each of the captain's messages stands after a task's close or a card's answer (`FirstmateAgent.checkAnswersSoon`), once for every change within 120 ms.
   It waits past the board push the same change sets off and runs before the presentation pass, so the three hold the main thread apart; while the first mate's turn runs, that turn's end reads them instead.
+  Then it delivers what it queued, such as the one retry for a message left without an answer, so that does not wait for the minute's tick.
 - `message:<channel>`, tallied: every message on the app's connections, a window's, a phone's or another computer's, as the core's dispatcher starts answering it; a request queued behind others runs its handler later as `handler:<channel>`, tallied too.
 - `settle-facts` and `held-recheck`: the check watch's work once its reads came back, and `evidence-record`, a check reading's record writes (`ChangeChecks.readWatched`), each reading's in an event-loop turn of its own.
 - `card-broadcast`, `card-presentation` and `card-order`: the card stack's broadcast timer, its presentation check, and its order check after a task change (`StackOrder`).

@@ -1,6 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { finish, retries, states } from "../../../tests/helpers/firstmateDeliveryHarness";
-import { fakeClockEachTest, setup, tick, toolsOf } from "../../../tests/helpers/firstmateHarness";
+import {
+  drained,
+  fakeClockEachTest,
+  setup,
+  tick,
+  toolsOf,
+} from "../../../tests/helpers/firstmateHarness";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -49,8 +55,10 @@ describe("the answer check after a task's close", () => {
     const { f, close, standing } = await atWork();
     await close();
     expect(standing()).toBe("covered");
-    await vi.waitFor(() => expect(standing()).toBe("retrying"));
-    await vi.waitFor(() => expect(retries(f)).toHaveLength(1));
+    // The retry's turn starts from the check itself: no tick or poke runs here.
+    await drained(f.session, 2);
+    expect(standing()).toBe("retrying");
+    expect(retries(f)).toHaveLength(1);
   });
 
   it("leaves them to the running turn's own end", async () => {

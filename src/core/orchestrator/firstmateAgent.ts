@@ -1026,7 +1026,8 @@ export class FirstmateAgent {
    * for every change meanwhile, so a task's close or a card's answer does not
    * hold the thread for that read too. Mid-turn, the turn's own end reads
    * every message (`endTurn`), and a quit's next boot reads them again
-   * (`reconcile`).
+   * (`reconcile`). What the check queued goes out with it: a poke for the
+   * same change has come and gone by now, and the next one is the tick's.
    */
   private checkAnswersSoon(): void {
     if (this.running || this.disposed || this.answerCheckTimer) return;
@@ -1034,6 +1035,7 @@ export class FirstmateAgent {
       this.answerCheckTimer = undefined;
       if (this.running) return;
       (this.options.step ?? unstepped)("answer-check", () => this.delivery.sweep());
+      void this.drainInbox();
     }, ANSWER_CHECK_WAIT_MS);
     this.answerCheckTimer.unref?.();
   }
