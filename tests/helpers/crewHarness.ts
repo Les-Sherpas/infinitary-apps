@@ -401,6 +401,8 @@ export type SetupExtras = {
   readRunWatch?: CrewSupervisorOptions["readRunWatch"];
   readMainChecks?: CrewSupervisorOptions["readMainChecks"];
   knowledge?: (repos: RepoRegistry) => KnowledgeService;
+  /** The agents' query over the record's views (`sql`); absent, no crewmate holds it. */
+  agentSql?: CrewSupervisorOptions["agentSql"];
   /** The kind classifier (S3); absent keeps S2's every-shape-unclear behaviour. */
   classifier?: import("@core/routing/kindClassifier").KindClassifier;
   /**
@@ -719,6 +721,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     inbox,
     paths,
     ...(extras.knowledge ? { knowledge: extras.knowledge(repos) } : {}),
+    ...(extras.agentSql ? { agentSql: extras.agentSql } : {}),
     ...(extras.reviewerChooser ? { reviewerChooser: extras.reviewerChooser } : {}),
     ...(router ? { router: router as unknown as import("@core/routing/router").Router } : {}),
     ...(extras.automaticReadsHours ? { automaticReadsHours: extras.automaticReadsHours } : {}),

@@ -31,6 +31,7 @@ import type { SecretsSettings } from "../secrets/settings";
 import { readSelfSourceAsync, type SelfSourceFacts, selfSourceStamp } from "../selfSource/resolve";
 import type { SessionFactories } from "../session/session";
 import type { SharingService } from "../sharing/sharingService";
+import type { AgentSql } from "../sql/agentSql";
 import type { DecisionStore } from "../storage/decisionStore";
 import type { HomeUsage } from "../storage/homeUsage";
 import type { InboxStore } from "../storage/inboxStore";
@@ -98,6 +99,7 @@ export function startHomeFirstmate({
   tasks,
   batches,
   knowledge,
+  agentSql,
   scheduler,
   keptJobs,
   selfSourceDir,
@@ -162,6 +164,7 @@ export function startHomeFirstmate({
   /** The batch record's one writer, which records a held batch's repair. */
   batches: Pick<Batches, "markRepair">;
   knowledge: KnowledgeService;
+  agentSql: AgentSql;
   scheduler: Scheduler;
   /** The jobs kept running past their task's close, which keep the Automation panel shown. */
   keptJobs: Pick<KeptJobs, "list">;
@@ -271,6 +274,7 @@ export function startHomeFirstmate({
     supervisor,
     tasks,
     knowledge,
+    agentSql,
     scheduler,
     broadcastEvent,
     selfSourceDir,

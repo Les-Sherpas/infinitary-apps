@@ -1,8 +1,10 @@
 import type { OpenEffect } from "@shared/cards";
 import { isHostAssessment } from "@shared/planCritique";
 import { assignedToFirstmate } from "@shared/routingPolicy";
+import { READER_HOLD } from "@shared/sql";
 import { taskStatusSchema } from "@shared/tasks";
 import { seatTool } from "../axi/appToolWords";
+import { readerWroteTitle } from "../orchestrator/readerData";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { ClosedBlocker, TaskLink, TaskLinkType } from "../storage/taskLinkStore";
 import type { MergeAuthorization, TaskRecord, TaskStatus } from "../storage/taskRecords";
@@ -440,6 +442,37 @@ export class TaskGraph {
       current = this.startedAgainFrom(current);
     }
     return origins;
+  }
+
+  /**
+   * The tasks whose words an agent's query over the record's views holds
+   * back, with their `READER_HOLD` bits (docs/ui-plugins.md, "Agents'
+   * queries"): each unsafe data reader, and each task whose title a reader
+   * wrote, as `readerWroteTitle` reads `titleOrigins`. The walk runs forward
+   * from the readers - their follow-ups, then the tasks each was started
+   * again into - and keeps a task only when that same rule says so, so the
+   * rule keeps its one home.
+   */
+  readerHeld(): Record<string, number> {
+    const held: Record<string, number> = {};
+    const readers = this.writer.store.shapes.readerTasks();
+    for (const id of readers) held[id] = READER_HOLD.words;
+    const seen = new Set<string>();
+    let frontier = readers.flatMap((id) =>
+      this.writer.links.listTo(id, "discovered-from").map((link) => link.fromId),
+    );
+    while (frontier.length > 0) {
+      const next: string[] = [];
+      for (const id of frontier) {
+        if (seen.has(id)) continue;
+        seen.add(id);
+        if (!readerWroteTitle(id, this)) continue;
+        held[id] = (held[id] ?? 0) | READER_HOLD.title;
+        for (const link of this.writer.links.listFrom(id, "replaced-by")) next.push(link.toId);
+      }
+      frontier = next;
+    }
+    return held;
   }
 
   /**

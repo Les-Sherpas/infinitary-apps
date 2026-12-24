@@ -1,7 +1,15 @@
 import { taskFeedKind } from "@shared/feed";
 import { type PanelSignInName, panelNamer, panelSignInNameSchema } from "@shared/panelSignIns";
-import { type SQL_VIEWS, SQL_VIEWS_MAJOR, SQL_VIEWS_MINOR } from "@shared/sql";
+import {
+  READER_HOLD,
+  SQL_AGENT_VIEWS,
+  type SQL_VIEWS,
+  SQL_VIEWS_MAJOR,
+  SQL_VIEWS_MINOR,
+  type SqlAgentViewName,
+} from "@shared/sql";
 import { z } from "zod";
+import { RUN_CARD_PREFIX } from "../orchestrator/cardIds";
 import { taskFeedLine } from "../tasks/taskFeed";
 import type { TaskEvent } from "./taskEventStore";
 import type { TaskRecord } from "./taskRecords";
@@ -109,6 +117,34 @@ const RIGOR_WITH_FILE = "COALESCE(json_extract(file_settings_json, '$.settings.r
  */
 // i18n-exempt: SQL, never shown
 const TIME_TABLE = "/* task time totals */";
+/**
+ * `v_task_tags_v1`'s source, written in place of this marker when the views
+ * are made: each task's tag rows with the tag's name, or, on a database
+ * migrating through the versions before the tags' tables, an empty row set
+ * with its columns.
+ */
+// i18n-exempt: SQL, never shown
+const TAG_ROWS = "/* task tag rows */";
+// i18n-exempt: SQL, never shown
+const TAG_ROWS_FROM_TABLES = `SELECT g.task_id AS task_id, t.key AS key, p.name AS tag, g.state AS state, g.at AS at
+FROM task_tags g
+JOIN tasks t ON t.id = g.task_id
+JOIN project_tags p ON p.id = g.tag_id AND p.project_id = t.project_id`;
+const NO_TAG_ROWS =
+  // i18n-exempt: SQL, never shown
+  "SELECT NULL AS task_id, NULL AS key, NULL AS tag, NULL AS state, NULL AS at WHERE 0";
+
+/**
+ * The values an agent's form of a view holds back (`agentViewSql`), written
+ * in place of these markers: as stored in the published view, and in the
+ * agents' form as `readerWords` when an unsafe data reader wrote them.
+ */
+const TASK_TITLE = "/* task title */";
+const TASK_GOAL = "/* task goal */";
+const TASK_BRANCH = "/* task branch */";
+const EVENT_TEXT = "/* event text */";
+const USAGE_TITLE = "/* usage title */";
+
 const NO_TIME_TOTALS =
   // i18n-exempt: SQL, never shown
   "(SELECT NULL AS task_id, NULL AS lane, NULL AS total_ms, NULL AS from_at, NULL AS to_at WHERE 0)";
@@ -180,11 +216,11 @@ export const PUBLISHED_VIEWS: readonly PublishedView[] = [
   t.status AS status,
   t.activity AS activity,
   t.closed_reason AS closed_reason,
-  t.title AS title,
-  t.goal AS goal,
+  ${TASK_TITLE} AS title,
+  ${TASK_GOAL} AS goal,
   t.priority AS priority,
   r.name AS repo_name,
-  NULLIF(t.branch, '') AS branch,
+  ${TASK_BRANCH} AS branch,
   t.assignee AS assignee,
   d.model AS model,
   d.provider AS provider,
@@ -218,7 +254,7 @@ LEFT JOIN routing_decisions d ON d.id = (
   t.key AS key,
   e.at AS at,
   e.kind AS kind,
-  fm_panel_names(e.text, ${PANEL_SIGN_IN_NAMES}) AS text,
+  ${EVENT_TEXT} AS text,
   e.feed AS feed
 FROM task_events e
 JOIN tasks t ON t.id = e.task_id
@@ -263,7 +299,7 @@ SELECT
   u.at AS at,
   u.task_id AS task_id,
   CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'FIRSTMATE' ELSE t.key END AS key,
-  CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'First mate' ELSE t.title END AS title,
+  ${USAGE_TITLE} AS title,
   t.status AS status,
   t.activity AS activity,
   u.provider AS provider,
@@ -394,6 +430,33 @@ FROM ${TIME_TABLE} k
 JOIN tasks t ON t.id = k.task_id
 LEFT JOIN projects p ON p.id = t.project_id`,
   },
+  {
+    // The task graph's links as the record keeps them (docs/task-record.md,
+    // "Links"): one row per link, each end by its id and its key. A link
+    // names no words, so its agent form is the same.
+    name: "v_task_links_v1",
+    columns: ["from_task_id", "from_key", "to_task_id", "to_key", "type", "actor", "created_at"],
+    // i18n-exempt: SQL, never shown
+    select: `SELECT
+  l.from_id AS from_task_id,
+  f.key AS from_key,
+  l.to_id AS to_task_id,
+  o.key AS to_key,
+  l.type AS type,
+  l.actor AS actor,
+  l.created_at AS created_at
+FROM task_links l
+LEFT JOIN tasks f ON f.id = l.from_id
+LEFT JOIN tasks o ON o.id = l.to_id`,
+  },
+  {
+    // Each task's tags (docs/task-tags.md): one row per task and tag, on or
+    // off, while the tag belongs to the task's own project, as the task
+    // card reads them; `tag` is the tag's name.
+    name: "v_task_tags_v1",
+    columns: ["task_id", "key", "tag", "state", "at"],
+    select: TAG_ROWS,
+  },
 ];
 
 /**
@@ -433,7 +496,7 @@ export type ViewConnection = {
   function(
     name: string,
     options: { deterministic: boolean },
-    fn: (...args: unknown[]) => string | null,
+    fn: (...args: unknown[]) => string | number | null,
   ): unknown;
 };
 
@@ -580,20 +643,160 @@ function hasTable(db: SchemaReader, name: string): boolean {
 }
 
 function publishedViews(db: SchemaReader): PublishedView[] {
+  return storedViews(db).map((view) => ({ ...view, select: heldAs(view.select, STORED) }));
+}
+
+type Held = Record<
+  | typeof TASK_TITLE
+  | typeof TASK_GOAL
+  | typeof TASK_BRANCH
+  | typeof EVENT_TEXT
+  | typeof USAGE_TITLE,
+  string
+>;
+
+/** Each held value as the record stores it: the published views' own SQL. */
+const STORED: Held = {
+  [TASK_TITLE]: "t.title",
+  [TASK_GOAL]: "t.goal",
+  [TASK_BRANCH]: "NULLIF(t.branch, '')",
+  [EVENT_TEXT]: `fm_panel_names(e.text, ${PANEL_SIGN_IN_NAMES})`,
+  // i18n-exempt: SQL, never words a person reads
+  [USAGE_TITLE]: `CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'First mate' ELSE t.title END`,
+};
+
+/**
+ * What an agent reads in place of a reader's words (docs/agents-reach.md, "An
+ * unsafe data reader"): a by-key read of the row's task, which serves them
+ * between their marks. A whole value goes, never a part, so no expression
+ * over the column can recover any of it.
+ */
+// i18n-exempt: served to agents in English, inside SQL
+function readerWords(key: string): string {
+  // i18n-exempt: served to agents in English, inside SQL
+  return `'(reader words: read ' || COALESCE(${key}, '?') || ' by key)'`;
+}
+
+const TITLE_HELD = (id: string) => `(fm_reader_hold(${id}) & ${READER_HOLD.title}) <> 0`;
+const WORDS_HELD = (id: string) => `(fm_reader_hold(${id}) & ${READER_HOLD.words}) <> 0`;
+const ANY_HELD = (id: string) => `fm_reader_hold(${id}) <> 0`;
+// i18n-exempt: SQL, never words a person reads
+const LINKED_FROM =
+  "CASE WHEN json_valid(e.data_json) THEN json_extract(e.data_json, '$.fromId') END";
+// i18n-exempt: SQL, never words a person reads
+const FILED_FROM =
+  "CASE WHEN json_valid(e.data_json) THEN json_extract(e.data_json, '$.originId') END";
+// i18n-exempt: SQL, never words a person reads
+// A run card counts whole, not only while its body draws a reader's row
+// (`readerWroteCard`): a row leaves the body once answered, while a reply
+// typed when it was drawn keeps that row's excerpts.
+const TYPED_UNDER_READER_CARD = `(e.kind = 'ask' AND EXISTS (SELECT 1 FROM captain_asks a JOIN cards c ON c.id = a.typed_card_id
+      WHERE a.id = e.ref AND (${ANY_HELD("c.task_id")}
+        OR substr(c.id, 1, ${RUN_CARD_PREFIX.length}) = '${RUN_CARD_PREFIX}')))`;
+
+/**
+ * Each held value in an agent's form. A reader's task's every timeline text
+ * goes, and so does a line on another task's timeline that points at a
+ * held task, by its `ref` or its filing origin, since such a line quotes that
+ * task's words: a follow-up's filing note the reader's why, a move the
+ * parent's title (`now under "<title>"`); on a task whose title a reader wrote, its
+ * title, goal and branch go, and so does a timeline line that names the
+ * title; a link line naming a task whose title a reader wrote goes
+ * wherever it shows, as the by-key read marks it (`servedLinkEvent`); and
+ * the captain's message typed under a reader's card - a held task's card,
+ * or a run card, which may draw a reader's card in a row - goes
+ * on whichever task it reached, since its saved text carries the excerpts of
+ * that card the captain pointed at and its settings' labels (`CardReplies`).
+ */
+const FOR_AGENTS: Held = {
+  // i18n-exempt: SQL, never words a person reads
+  [TASK_TITLE]: `CASE WHEN ${TITLE_HELD("t.id")} THEN ${readerWords("t.key")} ELSE t.title END`,
+  // i18n-exempt: SQL, never words a person reads
+  [TASK_GOAL]: `CASE WHEN ${TITLE_HELD("t.id")} THEN ${readerWords("t.key")} ELSE t.goal END`,
+  // i18n-exempt: SQL, never words a person reads
+  [TASK_BRANCH]: `CASE WHEN ${TITLE_HELD("t.id")} THEN ${readerWords("t.key")} ELSE NULLIF(t.branch, '') END`,
+  // i18n-exempt: SQL, never words a person reads
+  [EVENT_TEXT]: `CASE
+    WHEN ${WORDS_HELD("e.task_id")} OR ${ANY_HELD("e.ref")} OR ${ANY_HELD(FILED_FROM)} OR ${TYPED_UNDER_READER_CARD} THEN ${readerWords("t.key")}
+    WHEN e.kind IN ('linked', 'unlinked') AND ${TITLE_HELD(LINKED_FROM)} THEN ${readerWords("t.key")}
+    WHEN ${TITLE_HELD("e.task_id")} AND length(t.title) > 0 AND instr(e.text, t.title) > 0 THEN ${readerWords("t.key")}
+    ELSE ${STORED[EVENT_TEXT]} END`,
+  // i18n-exempt: SQL, never words a person reads
+  [USAGE_TITLE]: `CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'First mate' WHEN ${TITLE_HELD("u.task_id")} THEN ${readerWords("t.key")} ELSE t.title END`,
+};
+
+function heldAs(select: string, held: Held): string {
+  let out = select;
+  for (const [marker, sql] of Object.entries(held)) out = out.replaceAll(marker, sql);
+  return out;
+}
+
+/**
+ * The agents' forms of their views (`SQL_AGENT_VIEWS`), as TEMP views the
+ * agents' query engine makes on its own connection before it turns
+ * read-only (`SqlEngine`, agents' form). A temp view shadows the published
+ * one of its name for an unqualified name, and the engine's name proof
+ * admits no other, so an agent's query reads only these. Each is the
+ * published view's own SELECT with the reader's words held back
+ * (`FOR_AGENTS`), reading `fm_reader_hold` (`registerAgentViewFunctions`).
+ */
+export function agentViewSql(db: SchemaReader): { name: SqlAgentViewName; sql: string }[] {
+  const stored = new Map(storedViews(db).map((view) => [view.name, view.select]));
+  return SQL_AGENT_VIEWS.map((name) => ({
+    name,
+    sql: `CREATE TEMP VIEW ${quoted(name)} AS\n${heldAs(stored.get(name) ?? "", FOR_AGENTS)}`,
+  }));
+}
+
+/** The task ids whose words an agent's query holds back, with their `READER_HOLD` bits. */
+export type AgentHeld = ReadonlyMap<string, number>;
+
+/** The unsafe data readers' task ids, as `task_contracts_reader` indexes them (`queryIndexes.ts`). */
+// i18n-exempt: SQL, never shown to a person
+export const READER_TASKS_SQL =
+  "SELECT task_id FROM task_contracts WHERE json_extract(value_json, '$.unsafe_data_reader') = 1";
+
+/**
+ * What the held tasks were worked out from: the readers, the newest link
+ * row and the newest timeline line. A new reader, a follow-up filed from one
+ * (its discovered-from link and filing note) or its replacement each move
+ * it, and task_events' ids are never reused. The core reads it with the
+ * holds; the agents' query process reads it again in the same read as the
+ * query, and a mark that moved means holds worked out before that read
+ * (`SqlEngine.agentQuery`).
+ */
+// i18n-exempt: SQL, never shown to a person
+const AGENT_HELD_MARK_SQL = `SELECT COALESCE((SELECT group_concat(task_id) FROM (${READER_TASKS_SQL} ORDER BY task_id)), '')
+  || ':' || COALESCE((SELECT MAX(rowid) FROM task_links), 0)
+  || ':' || COALESCE((SELECT MAX(id) FROM task_events), 0) AS mark`;
+
+export function agentHeldMark(db: { prepare(sql: string): { get(): unknown } }): string {
+  return String((db.prepare(AGENT_HELD_MARK_SQL).get() as { mark: unknown }).mark);
+}
+
+/**
+ * `fm_reader_hold(task_id)`: the `READER_HOLD` bits of a task, from the held
+ * ids the core worked out for this query (`held`), or 0. Not deterministic:
+ * its answer moves with the record.
+ */
+export function registerAgentViewFunctions(db: ViewConnection, held: () => AgentHeld): void {
+  db.function("fm_reader_hold", { deterministic: false }, (id: unknown) =>
+    typeof id === "string" ? (held().get(id) ?? 0) : 0,
+  );
+}
+
+function storedViews(db: SchemaReader): PublishedView[] {
   const basis = hasTable(db, "task_references") ? BASIS_FROM_REFERENCES : BASIS_FROM_SHAPE;
   const executing = hasTable(db, "task_execution");
   const mode = hasTable(db, "task_delivery_evidence") ? MODE_FROM_EVIDENCE : MODE_FROM_COLUMN;
+  const specified = hasTable(db, "task_specifications");
+  const tagged = hasTable(db, "task_tags") && hasTable(db, "project_tags");
   return PUBLISHED_VIEWS.map((view) => ({
     ...view,
     select: view.select
-      .replaceAll(
-        "FROM tasks t",
-        hasTable(db, "task_specifications") ? "FROM task_records t" : "FROM tasks t",
-      )
-      .replaceAll(
-        "JOIN tasks t",
-        hasTable(db, "task_specifications") ? "JOIN task_records t" : "JOIN tasks t",
-      )
+      .replace(TAG_ROWS, tagged ? TAG_ROWS_FROM_TABLES : NO_TAG_ROWS)
+      .replaceAll(/(FROM|JOIN) tasks ([a-z]) /g, specified ? "$1 task_records $2 " : "$1 tasks $2 ")
+      .replaceAll(/(FROM|JOIN) tasks ([a-z])$/gm, specified ? "$1 task_records $2" : "$1 tasks $2")
       .replace(BASIS_COLUMN, basis)
       .replace(
         DELIVERABLE_COLUMN,

@@ -117,6 +117,36 @@ export function splitAppCommands<T extends { name: string }>(
   return { commands, kept };
 }
 
+/**
+ * Bridged tools served only as commands: a session on tools holds them in its
+ * shell alone, never as typed tools (`sql`, docs/ui-plugins.md, "Agents'
+ * queries"), following the standing aim of one set of app commands rather than
+ * a second typed path.
+ */
+export const COMMAND_ONLY_TOOLS: ReadonlySet<string> = new Set(["sql"]);
+
+/** The tools a session served its tools as tools holds: all but the command-only ones. */
+export function servedAsTools<T extends { name: string }>(tools: readonly T[]): T[] {
+  return tools.filter((tool) => !COMMAND_ONLY_TOOLS.has(tool.name));
+}
+
+/** The command-only tools among `tools`, which a session on tools holds in its shell. */
+export function commandOnlyTools<T extends { name: string }>(tools: readonly T[]): T[] {
+  return tools.filter((tool) => COMMAND_ONLY_TOOLS.has(tool.name));
+}
+
+/** What a session on tools is told of the command-only tools its shell holds. */
+export function commandOnlyNote(held: readonly HeldAppTool[]): string | undefined {
+  const lines = appCommandLines(held, true);
+  if (lines.length === 0) return undefined;
+  // i18n-exempt: served to the crew in English
+  return [
+    "Beside your tools, these app commands for this task are in your shell alone:",
+    ...lines,
+    APP_COMMANDS_HELP_LINE,
+  ].join("\n");
+}
+
 /** A bridged tool the session holds, with the schema its call template is read from. */
 export type HeldAppTool = {
   readonly name: string;

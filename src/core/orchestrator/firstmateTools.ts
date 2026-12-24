@@ -39,6 +39,7 @@ import { createInstallPluginTool } from "../pi/pluginTools";
 import { createProjectReadTools, projectFolders } from "../pi/projectReadTools";
 import { createScheduleTools } from "../pi/scheduleTools";
 import { createSecretTools } from "../pi/secretTools";
+import { createFirstmateSqlTool } from "../pi/sqlTool";
 import {
   createFlagDuplicateTool,
   createFlagMissedEscalationTool,
@@ -1174,6 +1175,8 @@ export function buildFirstmateTools(
         )
       : []),
     ...(commands ? createProjectReadTools(projectFolders(host.options.repos)) : []),
+    // Served only as a command (`infinitary-task-axi sql`), so a seat on tools never holds it.
+    ...(commands && host.options.agentSql ? [createFirstmateSqlTool(host.options.agentSql)] : []),
   ];
   // The one retry only shows an answer, and nothing more is done for a
   // message the captain took back: every work-changing tool answers with a
