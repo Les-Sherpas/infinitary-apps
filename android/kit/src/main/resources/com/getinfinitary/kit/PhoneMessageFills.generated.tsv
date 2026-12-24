@@ -5344,6 +5344,7 @@ refuseFirstMateCannotControl
 refuseFirstMateShownNow		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
 refuseNoCallIsOn		
+refuseNoCardInThisProjectIsPutAside	count	count
 refuseNoCardIsShown		
 refuseNoCardIsShownOrPutAside		
 refuseNoCardThreadIsReadAboveIts		

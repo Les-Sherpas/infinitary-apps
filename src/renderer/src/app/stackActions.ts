@@ -489,22 +489,34 @@ export async function openNotifiedCard(get: ShellGet): Promise<void> {
   get().focusCard(cardId);
 }
 
+type AsideState = Pick<ShellState, "cards"> &
+  Partial<Pick<ShellState, "letThroughCardIds" | "letThroughFocus" | "goingAsideCardIds">>;
+
 /**
  * The cards put aside that Put every card aside or bring them back would
  * bring back (INF-4002): on the stage but for being put aside, let through
  * by the project focus, and not being put aside by this window right now.
  */
-export function cardsPutAside(
-  s: Pick<ShellState, "cards"> &
-    Partial<Pick<ShellState, "letThroughCardIds" | "letThroughFocus" | "goingAsideCardIds">>,
-): Card[] {
+export function cardsPutAside(s: AsideState): Card[] {
+  return asideCards(s, false);
+}
+
+/**
+ * The cards put aside that the project focus holds back, which the key
+ * leaves put aside: its refusal names how many (#1690).
+ */
+export function cardsHeldAside(s: AsideState): Card[] {
+  return asideCards(s, true);
+}
+
+function asideCards(s: AsideState, held: boolean): Card[] {
   const holds = holdOf({
     letThroughCardIds: s.letThroughCardIds ?? [],
     letThroughFocus: s.letThroughFocus ?? null,
   });
   const going = s.goingAsideCardIds ?? [];
   return s.cards.filter(
-    (card) => card.minimized && onStage(card) && !going.includes(card.id) && !holds(card),
+    (card) => card.minimized && onStage(card) && !going.includes(card.id) && holds(card) === held,
   );
 }
 

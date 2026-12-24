@@ -5350,6 +5350,7 @@ public enum PhoneMessages {
     public static func `refuseFirstMateShownNow`() -> String { PhoneWords.format("refuseFirstMateShownNow", []) }
     public static func `refuseInfinitaryCouldNotConfirmHowThisCopy`() -> String { PhoneWords.format("refuseInfinitaryCouldNotConfirmHowThisCopy", []) }
     public static func `refuseNoCallIsOn`() -> String { PhoneWords.format("refuseNoCallIsOn", []) }
+    public static func `refuseNoCardInThisProjectIsPutAside`(`count`: Int) -> String { PhoneWords.format("refuseNoCardInThisProjectIsPutAside", [`count`]) }
     public static func `refuseNoCardIsShown`() -> String { PhoneWords.format("refuseNoCardIsShown", []) }
     public static func `refuseNoCardIsShownOrPutAside`() -> String { PhoneWords.format("refuseNoCardIsShownOrPutAside", []) }
     public static func `refuseNoCardThreadIsReadAboveIts`() -> String { PhoneWords.format("refuseNoCardThreadIsReadAboveIts", []) }
@@ -14790,6 +14791,7 @@ extension PhoneWords {
         "refuseFirstMateShownNow": [],
         "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
         "refuseNoCallIsOn": [],
+        "refuseNoCardInThisProjectIsPutAside": ["count"],
         "refuseNoCardIsShown": [],
         "refuseNoCardIsShownOrPutAside": [],
         "refuseNoCardThreadIsReadAboveIts": [],
@@ -19094,6 +19096,7 @@ extension PhoneWords {
         "recordPartsOpen": "total",
         "recordShowEarlier": "count",
         "recordUsesMore": "count",
+        "refuseNoCardInThisProjectIsPutAside": "count",
         "secretsAllowShort": "minutes",
         "secretsApprovalConfirmRead": "uses",
         "secretsApprovalNamedMany": "count",
