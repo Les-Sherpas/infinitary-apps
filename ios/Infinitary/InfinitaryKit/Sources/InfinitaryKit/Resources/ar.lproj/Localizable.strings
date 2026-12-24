@@ -4513,6 +4513,7 @@
 "recordAboutWaiter" = "%1$@، التي تنتظر هذه المهمة،";
 "recordAboutWaits" = "تنتظر %1$@ هذه المهمة.";
 "recordAgeJustNow" = "قبل لحظات";
+"recordAgeShortAgo" = "قبل %1$@";
 "recordAgeShortDays" = "%1$@ ي";
 "recordAgeShortHours" = "%1$@ س";
 "recordAgeShortMinutes" = "%1$@ د";
@@ -8925,6 +8926,8 @@
 "updateAlreadyInstalling" = "التحديث قيد التثبيت بالفعل.";
 "updateCaskFailed" = "تعذّر على Homebrew ترقية Infinitary، لذا لم يتغير شيء. شغّل %1$@ في Terminal لمعرفة السبب.";
 "updateChannelNotRecorded" = "تعذّر على Infinitary تسجيل قناة التحديث، لذا لم يُثبَّت شيء.";
+"updateChecked" = "تم التحقق قبل %1$@.";
+"updateCheckedNow" = "تم التحقق الآن.";
 "updateDownloadChecksum" = "لم يطابق التنزيل المجموع الاختباري المنشور له، لذا لم يُثبَّت شيء.";
 "updateDownloadNoWrite" = "لا يستطيع Infinitary الكتابة في %1$@. انقل التطبيق إلى مجلد تملكه، مثل مجلد المنزل، ثم حاول مرة أخرى.";
 "updateDownloadRefused" = "لم يبدأ التنزيل (أجاب الخادم بـ %1$@). حاول مرة أخرى لاحقًا.";

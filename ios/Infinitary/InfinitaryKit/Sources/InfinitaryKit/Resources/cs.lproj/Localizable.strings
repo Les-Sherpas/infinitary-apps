@@ -4513,6 +4513,7 @@
 "recordAboutWaiter" = "Úkol %1$@, který čeká na tento úkol,";
 "recordAboutWaits" = "Úkol %1$@ čeká na tento úkol.";
 "recordAgeJustNow" = "právě teď";
+"recordAgeShortAgo" = "před %1$@";
 "recordAgeShortDays" = "%1$@ d";
 "recordAgeShortHours" = "%1$@ h";
 "recordAgeShortMinutes" = "%1$@ min";
@@ -8925,6 +8926,8 @@
 "updateAlreadyInstalling" = "Aktualizace se už instaluje.";
 "updateCaskFailed" = "Homebrew nemohl aplikaci Infinitary aktualizovat, takže se nic nezměnilo. Příčinu zjistíte spuštěním příkazu %1$@ v Terminálu.";
 "updateChannelNotRecorded" = "Aplikace Infinitary nemohla zaznamenat kanál aktualizace, takže se nic nenainstalovalo.";
+"updateChecked" = "Zkontrolováno před %1$@.";
+"updateCheckedNow" = "Zkontrolováno právě teď.";
 "updateDownloadChecksum" = "Stažený soubor neodpovídal zveřejněnému kontrolnímu součtu, takže se nic nenainstalovalo.";
 "updateDownloadNoWrite" = "Aplikace Infinitary nemůže zapisovat do složky %1$@. Přesuňte aplikaci do složky, která patří vám, například do své domovské složky, a zkuste to znovu.";
 "updateDownloadRefused" = "Stahování se nespustilo (odpověď serveru: %1$@). Zkuste to později.";

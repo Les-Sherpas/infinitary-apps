@@ -4513,6 +4513,7 @@
 "recordAboutWaiter" = "このタスクを待っている %1$@ は";
 "recordAboutWaits" = "%1$@ はこのタスクを待っています。";
 "recordAgeJustNow" = "たった今";
+"recordAgeShortAgo" = "%1$@前";
 "recordAgeShortDays" = "%1$@日";
 "recordAgeShortHours" = "%1$@時間";
 "recordAgeShortMinutes" = "%1$@分";
@@ -8925,6 +8926,8 @@
 "updateAlreadyInstalling" = "アップデートはすでにインストール中です。";
 "updateCaskFailed" = "Homebrew が Infinitary をアップグレードできなかったため、何も変わっていません。理由を確認するには、ターミナルで %1$@ を実行してください。";
 "updateChannelNotRecorded" = "Infinitary はアップデートのチャンネルを記録できなかったため、何もインストールしませんでした。";
+"updateChecked" = "%1$@前に確認しました。";
+"updateCheckedNow" = "たった今確認しました。";
 "updateDownloadChecksum" = "ダウンロードが公開されたチェックサムと一致しなかったため、何もインストールしませんでした。";
 "updateDownloadNoWrite" = "Infinitary は %1$@ に書き込めません。ホームフォルダなど、自分が所有するフォルダにアプリを移動して、もう一度お試しください。";
 "updateDownloadRefused" = "ダウンロードを開始できませんでした（サーバーの応答: %1$@）。しばらくしてからもう一度お試しください。";

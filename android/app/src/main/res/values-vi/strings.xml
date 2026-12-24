@@ -5068,6 +5068,7 @@
     <plurals name="recordAgeMinutes">
         <item quantity="other">%1$s phút trước</item>
     </plurals>
+    <string name="recordAgeShortAgo">%1$s trước</string>
     <string name="recordAgeShortDays">%1$s ng</string>
     <string name="recordAgeShortHours">%1$s g</string>
     <string name="recordAgeShortMinutes">%1$s ph</string>
@@ -9897,6 +9898,8 @@
     <string name="updateAlreadyInstalling">Bản cập nhật đang được cài đặt.</string>
     <string name="updateCaskFailed">Homebrew không nâng cấp được Infinitary, nên không có gì thay đổi. Chạy %1$s trong Terminal để xem lý do.</string>
     <string name="updateChannelNotRecorded">Infinitary không thể ghi nhận kênh cập nhật, nên chưa có gì được cài đặt.</string>
+    <string name="updateChecked">Đã kiểm tra %1$s trước.</string>
+    <string name="updateCheckedNow">Vừa kiểm tra xong.</string>
     <string name="updateDownloadChecksum">Bản tải xuống không khớp với mã kiểm tra đã công bố, nên chưa có gì được cài đặt.</string>
     <string name="updateDownloadNoWrite">Infinitary không thể ghi vào %1$s. Hãy chuyển ứng dụng sang một thư mục bạn sở hữu, chẳng hạn thư mục chính của bạn, rồi thử lại.</string>
     <string name="updateDownloadRefused">Bản tải xuống không bắt đầu (máy chủ trả lời %1$s). Hãy thử lại sau.</string>

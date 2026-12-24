@@ -54,6 +54,7 @@
     "one": "{count} min ago",
     "other": "{count} min ago"
   },
+  "recordAgeShortAgo": "{age} ago",
   "recordAgeShortDays": "{days}d",
   "recordAgeShortHours": "{hours}h",
   "recordAgeShortMinutes": "{minutes}m",

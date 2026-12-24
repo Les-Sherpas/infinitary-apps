@@ -4513,6 +4513,7 @@
 "recordAboutWaiter" = "等待這項任務的 %1$@";
 "recordAboutWaits" = "%1$@ 在等待這項任務。";
 "recordAgeJustNow" = "剛剛";
+"recordAgeShortAgo" = "%1$@前";
 "recordAgeShortDays" = "%1$@ 天";
 "recordAgeShortHours" = "%1$@ 小時";
 "recordAgeShortMinutes" = "%1$@ 分鐘";
@@ -8925,6 +8926,8 @@
 "updateAlreadyInstalling" = "更新已在安裝中。";
 "updateCaskFailed" = "Homebrew 無法升級 Infinitary，所以沒有任何變化。在終端機中執行 %1$@ 查看原因。";
 "updateChannelNotRecorded" = "Infinitary 無法記錄這次更新的通道，因此未安裝任何內容。";
+"updateChecked" = "%1$@前已檢查。";
+"updateCheckedNow" = "剛剛已檢查。";
 "updateDownloadChecksum" = "下載內容與公布的總和檢查碼不符，因此未安裝任何內容。";
 "updateDownloadNoWrite" = "Infinitary 無法寫入 %1$@。請將應用程式移到你擁有的資料夾（例如你的個人資料夾），然後再試一次。";
 "updateDownloadRefused" = "下載未能開始（伺服器回應 %1$@）。請稍後再試。";

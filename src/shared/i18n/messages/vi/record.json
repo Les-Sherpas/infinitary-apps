@@ -51,6 +51,7 @@
     "plural": "count",
     "other": "{count} phút trước"
   },
+  "recordAgeShortAgo": "{age} trước",
   "recordAgeShortDays": "{days} ng",
   "recordAgeShortHours": "{hours} g",
   "recordAgeShortMinutes": "{minutes} ph",

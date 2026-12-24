@@ -60,6 +60,7 @@
     "many": "{count} мин назад",
     "other": "{count} мин назад"
   },
+  "recordAgeShortAgo": "{age} назад",
   "recordAgeShortDays": "{days} д",
   "recordAgeShortHours": "{hours} ч",
   "recordAgeShortMinutes": "{minutes} мин",

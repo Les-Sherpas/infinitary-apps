@@ -60,6 +60,7 @@
     "many": "před {count} min",
     "other": "před {count} min"
   },
+  "recordAgeShortAgo": "před {age}",
   "recordAgeShortDays": "{days} d",
   "recordAgeShortHours": "{hours} h",
   "recordAgeShortMinutes": "{minutes} min",

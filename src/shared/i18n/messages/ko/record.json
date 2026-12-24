@@ -51,6 +51,7 @@
     "plural": "count",
     "other": "{count}분 전"
   },
+  "recordAgeShortAgo": "{age} 전",
   "recordAgeShortDays": "{days}일",
   "recordAgeShortHours": "{hours}시간",
   "recordAgeShortMinutes": "{minutes}분",

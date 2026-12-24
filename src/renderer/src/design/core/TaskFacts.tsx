@@ -5,12 +5,12 @@ import { useMinute } from "./useMinute";
 export { useMinute } from "./useMinute";
 
 import { budgetSpentWords } from "@shared/budgetWords";
-import { checksFinishedAgo, checksRestWords, checksSpanWords } from "@shared/checksSpan";
+import { checksRestWords, checksSpanWords } from "@shared/checksSpan";
 import { FACT_DOT, type FactDotState } from "@shared/factDot";
-import { feedRelativeAge } from "@shared/feed";
 import { bandWords, MODEL_WHY_WORDS } from "@shared/modelChoice";
 import { resetWhen } from "@shared/modelWhy";
 import { reasoningWord } from "@shared/reasoning";
+import { feedRelativeAge, relativeAge } from "@shared/relativeAge";
 import type { TaskChecks, TaskFacts, TaskModelWhy, TaskWhyModel } from "@shared/taskFacts";
 import {
   clipPlanLine,
@@ -28,6 +28,13 @@ import { SlotBadge } from "../quota/SlotBadge";
 import { useOverflowTitle } from "./overflowTitle";
 import { useRestLabel } from "./restLabel";
 import "./taskFacts.css";
+
+/** A short age as a time past, `5m ago`, or `just now` within the minute. */
+function ageAgo(at: number, now: number): string {
+  return relativeAge(at, now).unit === "now"
+    ? m.recordAgeJustNow()
+    : m.recordAgeShortAgo({ age: feedRelativeAge(at, now) });
+}
 
 /**
  * A short age beside a fact (`2m`): its exact time shows on rest, the
@@ -48,7 +55,7 @@ export function Age({
   ago?: boolean;
 }) {
   const exact = formatDateTime(at);
-  const short = ago ? checksFinishedAgo(at, now) : feedRelativeAge(at, Math.max(now, at));
+  const short = ago ? ageAgo(at, now) : feedRelativeAge(at, now);
   const rest = useRestLabel(exact, { fact: true });
   return (
     <time

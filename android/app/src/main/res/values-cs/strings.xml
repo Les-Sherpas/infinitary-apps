@@ -5620,6 +5620,7 @@
         <item quantity="many">před %1$s min</item>
         <item quantity="other">před %1$s min</item>
     </plurals>
+    <string name="recordAgeShortAgo">před %1$s</string>
     <string name="recordAgeShortDays">%1$s d</string>
     <string name="recordAgeShortHours">%1$s h</string>
     <string name="recordAgeShortMinutes">%1$s min</string>
@@ -10866,6 +10867,8 @@
     <string name="updateAlreadyInstalling">Aktualizace se už instaluje.</string>
     <string name="updateCaskFailed">Homebrew nemohl aplikaci Infinitary aktualizovat, takže se nic nezměnilo. Příčinu zjistíte spuštěním příkazu %1$s v Terminálu.</string>
     <string name="updateChannelNotRecorded">Aplikace Infinitary nemohla zaznamenat kanál aktualizace, takže se nic nenainstalovalo.</string>
+    <string name="updateChecked">Zkontrolováno před %1$s.</string>
+    <string name="updateCheckedNow">Zkontrolováno právě teď.</string>
     <string name="updateDownloadChecksum">Stažený soubor neodpovídal zveřejněnému kontrolnímu součtu, takže se nic nenainstalovalo.</string>
     <string name="updateDownloadNoWrite">Aplikace Infinitary nemůže zapisovat do složky %1$s. Přesuňte aplikaci do složky, která patří vám, například do své domovské složky, a zkuste to znovu.</string>
     <string name="updateDownloadRefused">Stahování se nespustilo (odpověď serveru: %1$s). Zkuste to později.</string>

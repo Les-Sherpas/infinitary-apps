@@ -5436,6 +5436,7 @@
         <item quantity="many">il y a %1$s min</item>
         <item quantity="other">il y a %1$s min</item>
     </plurals>
+    <string name="recordAgeShortAgo">il y a %1$s</string>
     <string name="recordAgeShortDays">%1$s j</string>
     <string name="recordAgeShortHours">%1$s h</string>
     <string name="recordAgeShortMinutes">%1$s min</string>
@@ -10543,6 +10544,8 @@
     <string name="updateAlreadyInstalling">La mise à jour est déjà en cours d’installation.</string>
     <string name="updateCaskFailed">Homebrew n’a pas pu mettre à jour Infinitary : rien n’a changé. Lancez %1$s dans le Terminal pour voir pourquoi.</string>
     <string name="updateChannelNotRecorded">Infinitary n’a pas pu enregistrer le canal de la mise à jour ; rien n’a donc été installé.</string>
+    <string name="updateChecked">Vérifié il y a %1$s.</string>
+    <string name="updateCheckedNow">Vérifié à l’instant.</string>
     <string name="updateDownloadChecksum">Le téléchargement ne correspondait pas à sa somme de contrôle publiée ; rien n’a donc été installé.</string>
     <string name="updateDownloadNoWrite">Infinitary ne peut pas écrire dans %1$s. Déplacez l’app dans un dossier qui vous appartient, comme votre dossier personnel, puis réessayez.</string>
     <string name="updateDownloadRefused">Le téléchargement n’a pas démarré (le serveur a répondu %1$s). Réessayez plus tard.</string>

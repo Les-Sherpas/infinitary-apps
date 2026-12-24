@@ -4513,6 +4513,7 @@
 "recordAboutWaiter" = "%1$@, which waits for this task,";
 "recordAboutWaits" = "%1$@ waits for this task.";
 "recordAgeJustNow" = "just now";
+"recordAgeShortAgo" = "%1$@ ago";
 "recordAgeShortDays" = "%1$@d";
 "recordAgeShortHours" = "%1$@h";
 "recordAgeShortMinutes" = "%1$@m";
@@ -8925,6 +8926,8 @@
 "updateAlreadyInstalling" = "The update is already installing.";
 "updateCaskFailed" = "Homebrew could not upgrade Infinitary, so nothing changed. Run %1$@ in Terminal to see why.";
 "updateChannelNotRecorded" = "Infinitary could not record the update's channel, so nothing was installed.";
+"updateChecked" = "Checked %1$@ ago.";
+"updateCheckedNow" = "Checked just now.";
 "updateDownloadChecksum" = "The download did not match its published checksum, so nothing was installed.";
 "updateDownloadNoWrite" = "Infinitary cannot write in %1$@. Move the app to a folder you own, such as your home folder, and try again.";
 "updateDownloadRefused" = "The download did not start (the server answered %1$@). Try again later.";

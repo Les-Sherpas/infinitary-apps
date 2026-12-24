@@ -5068,6 +5068,7 @@
     <plurals name="recordAgeMinutes">
         <item quantity="other">%1$s 分钟前</item>
     </plurals>
+    <string name="recordAgeShortAgo">%1$s前</string>
     <string name="recordAgeShortDays">%1$s 天</string>
     <string name="recordAgeShortHours">%1$s 小时</string>
     <string name="recordAgeShortMinutes">%1$s 分钟</string>
@@ -9897,6 +9898,8 @@
     <string name="updateAlreadyInstalling">更新已在安装中。</string>
     <string name="updateCaskFailed">Homebrew 无法升级 Infinitary，所以没有任何变化。在终端中运行 %1$s 查看原因。</string>
     <string name="updateChannelNotRecorded">Infinitary 无法记录此次更新的渠道，因此未安装任何内容。</string>
+    <string name="updateChecked">%1$s前已检查。</string>
+    <string name="updateCheckedNow">刚刚已检查。</string>
     <string name="updateDownloadChecksum">下载内容与其公布的校验和不符，因此未安装任何内容。</string>
     <string name="updateDownloadNoWrite">Infinitary 无法写入 %1$s。请将应用移到你拥有的文件夹（例如你的个人文件夹）中，然后重试。</string>
     <string name="updateDownloadRefused">下载未能开始（服务器返回 %1$s）。请稍后重试。</string>

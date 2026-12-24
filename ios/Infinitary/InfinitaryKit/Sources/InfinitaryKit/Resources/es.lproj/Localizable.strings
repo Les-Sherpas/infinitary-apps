@@ -4513,6 +4513,7 @@
 "recordAboutWaiter" = "%1$@, que espera a esta tarea,";
 "recordAboutWaits" = "%1$@ espera a esta tarea.";
 "recordAgeJustNow" = "justo ahora";
+"recordAgeShortAgo" = "hace %1$@";
 "recordAgeShortDays" = "%1$@ d";
 "recordAgeShortHours" = "%1$@ h";
 "recordAgeShortMinutes" = "%1$@ min";
@@ -8925,6 +8926,8 @@
 "updateAlreadyInstalling" = "La actualización ya se está instalando.";
 "updateCaskFailed" = "Homebrew no pudo actualizar Infinitary, así que no cambió nada. Ejecuta %1$@ en Terminal para ver por qué.";
 "updateChannelNotRecorded" = "Infinitary no pudo guardar el canal de la actualización, así que no se instaló nada.";
+"updateChecked" = "Comprobado hace %1$@.";
+"updateCheckedNow" = "Comprobado ahora mismo.";
 "updateDownloadChecksum" = "La descarga no coincidía con su suma de verificación publicada, así que no se instaló nada.";
 "updateDownloadNoWrite" = "Infinitary no puede escribir en %1$@. Mueve la app a una carpeta tuya, como tu carpeta personal, e inténtalo de nuevo.";
 "updateDownloadRefused" = "La descarga no empezó (el servidor respondió %1$@). Inténtalo de nuevo más tarde.";

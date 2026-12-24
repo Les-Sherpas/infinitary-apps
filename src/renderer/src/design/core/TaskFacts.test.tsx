@@ -1,9 +1,10 @@
+import { setCurrentLanguage } from "@shared/i18n/current";
 import { modelNames } from "@shared/modelDisplayName";
 import { TASK_FACTS, taskFactsOf } from "@shared/taskFacts";
 import type { TaskDetail } from "@shared/tasks";
 import { ElementType, parseDocument } from "htmlparser2";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { RecordPaneChrome } from "../../cards/RecordPaneChrome";
 import { CrewSummary } from "../../character/crew/CrewSummary";
 import { TaskFactRows, TaskFactStrip } from "./TaskFacts";
@@ -277,6 +278,40 @@ describe("one task's facts on the crew summary and the task record", () => {
       expect(textOf(planAge as Node)).toBe("5m");
       expect(Object.fromEntries(factsOf(html)).now).toBe("Opened pull request #57.");
     }
+  });
+
+  // The ask: the desktop's short ages, and the lines built on them, read in the window's language.
+  describe("in German", () => {
+    afterEach(() => setCurrentLanguage("en"));
+    const agesOf = (html: string) => {
+      const ages: string[] = [];
+      walk(parseDocument(html) as unknown as Node, (node) => {
+        if (node.attribs?.["data-task-fact-age"] !== undefined) ages.push(textOf(node));
+      });
+      return ages;
+    };
+
+    it("says how old Now and Progress are, and how long ago the checks finished", () => {
+      const finished = (ago: number) =>
+        taskFactsOf(
+          {
+            ...task,
+            delivery: { ...task.delivery, ci: "green", ciFinishedAt: now - ago },
+          } as unknown as TaskDetail,
+          modelName,
+        );
+      setCurrentLanguage("de");
+      expect(agesOf(renderToStaticMarkup(<TaskFactRows facts={finished(0)} />))).toEqual([
+        "2 Min.",
+        "5 Min.",
+      ]);
+      expect(agesOf(renderToStaticMarkup(<TaskFactStrip facts={finished(6 * 60_000)} />))).toEqual([
+        "vor 6 Min.",
+      ]);
+      expect(agesOf(renderToStaticMarkup(<TaskFactStrip facts={finished(20_000)} />))).toEqual([
+        "gerade eben",
+      ]);
+    });
   });
 
   it("cuts a long plan on the summary's line and lists it whole on the record (INF-484 move 5)", () => {

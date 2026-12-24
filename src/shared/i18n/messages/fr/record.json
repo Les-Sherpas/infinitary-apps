@@ -57,6 +57,7 @@
     "many": "il y a {count} min",
     "other": "il y a {count} min"
   },
+  "recordAgeShortAgo": "il y a {age}",
   "recordAgeShortDays": "{days} j",
   "recordAgeShortHours": "{hours} h",
   "recordAgeShortMinutes": "{minutes} min",

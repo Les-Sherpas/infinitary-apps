@@ -4702,6 +4702,7 @@ public enum PhoneMessages {
     public static func `recordAgeHours`(`count`: Int) -> String { PhoneWords.format("recordAgeHours", [`count`]) }
     public static func `recordAgeJustNow`() -> String { PhoneWords.format("recordAgeJustNow", []) }
     public static func `recordAgeMinutes`(`count`: Int) -> String { PhoneWords.format("recordAgeMinutes", [`count`]) }
+    public static func `recordAgeShortAgo`(`age`: String) -> String { PhoneWords.format("recordAgeShortAgo", [`age`]) }
     public static func `recordAgeShortDays`(`days`: String) -> String { PhoneWords.format("recordAgeShortDays", [`days`]) }
     public static func `recordAgeShortHours`(`hours`: String) -> String { PhoneWords.format("recordAgeShortHours", [`hours`]) }
     public static func `recordAgeShortMinutes`(`minutes`: String) -> String { PhoneWords.format("recordAgeShortMinutes", [`minutes`]) }
@@ -9253,6 +9254,8 @@ public enum PhoneMessages {
     public static func `updateAlreadyInstalling`() -> String { PhoneWords.format("updateAlreadyInstalling", []) }
     public static func `updateCaskFailed`(`command`: String) -> String { PhoneWords.format("updateCaskFailed", [`command`]) }
     public static func `updateChannelNotRecorded`() -> String { PhoneWords.format("updateChannelNotRecorded", []) }
+    public static func `updateChecked`(`age`: String) -> String { PhoneWords.format("updateChecked", [`age`]) }
+    public static func `updateCheckedNow`() -> String { PhoneWords.format("updateCheckedNow", []) }
     public static func `updateDownloadChecksum`() -> String { PhoneWords.format("updateDownloadChecksum", []) }
     public static func `updateDownloadNoWrite`(`folder`: String) -> String { PhoneWords.format("updateDownloadNoWrite", [`folder`]) }
     public static func `updateDownloadRefused`(`status`: String) -> String { PhoneWords.format("updateDownloadRefused", [`status`]) }
@@ -14138,6 +14141,7 @@ extension PhoneWords {
         "recordAgeHours": ["count"],
         "recordAgeJustNow": [],
         "recordAgeMinutes": ["count"],
+        "recordAgeShortAgo": ["age"],
         "recordAgeShortDays": ["days"],
         "recordAgeShortHours": ["hours"],
         "recordAgeShortMinutes": ["minutes"],
@@ -18689,6 +18693,8 @@ extension PhoneWords {
         "updateAlreadyInstalling": [],
         "updateCaskFailed": ["command"],
         "updateChannelNotRecorded": [],
+        "updateChecked": ["age"],
+        "updateCheckedNow": [],
         "updateDownloadChecksum": [],
         "updateDownloadNoWrite": ["folder"],
         "updateDownloadRefused": ["status"],

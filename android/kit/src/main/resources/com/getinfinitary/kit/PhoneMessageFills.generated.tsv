@@ -4696,6 +4696,7 @@ recordAgeDays	count	count
 recordAgeHours	count	count
 recordAgeJustNow		
 recordAgeMinutes	count	count
+recordAgeShortAgo	age	
 recordAgeShortDays	days	
 recordAgeShortHours	hours	
 recordAgeShortMinutes	minutes	
@@ -9247,6 +9248,8 @@ uiVoiceTaskPrompt
 updateAlreadyInstalling		
 updateCaskFailed	command	
 updateChannelNotRecorded		
+updateChecked	age	
+updateCheckedNow		
 updateDownloadChecksum		
 updateDownloadNoWrite	folder	
 updateDownloadRefused	status	

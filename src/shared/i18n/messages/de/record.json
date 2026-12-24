@@ -54,6 +54,7 @@
     "one": "vor {count} Min.",
     "other": "vor {count} Min."
   },
+  "recordAgeShortAgo": "vor {age}",
   "recordAgeShortDays": "{days} Tg.",
   "recordAgeShortHours": "{hours} Std.",
   "recordAgeShortMinutes": "{minutes} Min.",

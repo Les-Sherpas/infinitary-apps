@@ -7,7 +7,7 @@ import {
   runNotStarted,
 } from "./checkSnapshot";
 import { formatTime } from "./i18n/format.ts";
-import { feedRelativeAge } from "./relativeAge";
+import { relativeAge } from "./relativeAge";
 import type { RunChecks, TaskDeliveryView } from "./tasks";
 
 /**
@@ -103,12 +103,14 @@ export function checksSpanWords(words: string, span: ChecksSpan, now: number): s
 }
 
 /**
- * How long ago finished checks finished, after their duration in the
- * checks cell: `5m ago`, or `just now` within the minute.
+ * How long ago finished checks finished, in the English a merge card's
+ * strip is written in: `5m ago`, or `just now` within the minute. The
+ * window's own checks cell says it in its language (`Age`,
+ * design/core/TaskFacts.tsx).
  */
 export function checksFinishedAgo(finishedAt: number, now: number): string {
-  const age = feedRelativeAge(finishedAt, Math.max(now, finishedAt));
-  return age === "now" ? "just now" : `${age} ago`;
+  const age = relativeAge(finishedAt, Math.max(now, finishedAt));
+  return age.unit === "now" ? "just now" : `${age.count}${age.unit} ago`;
 }
 
 function clock(at: number): string {

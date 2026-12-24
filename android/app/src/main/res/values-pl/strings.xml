@@ -5620,6 +5620,7 @@
         <item quantity="many">%1$s min temu</item>
         <item quantity="other">%1$s min temu</item>
     </plurals>
+    <string name="recordAgeShortAgo">%1$s temu</string>
     <string name="recordAgeShortDays">%1$s d</string>
     <string name="recordAgeShortHours">%1$s godz.</string>
     <string name="recordAgeShortMinutes">%1$s min</string>
@@ -10866,6 +10867,8 @@
     <string name="updateAlreadyInstalling">Aktualizacja jest już instalowana.</string>
     <string name="updateCaskFailed">Homebrew nie zdołał zaktualizować Infinitary, więc nic się nie zmieniło. Uruchom %1$s w Terminalu, żeby zobaczyć dlaczego.</string>
     <string name="updateChannelNotRecorded">Infinitary nie udało się zapisać kanału aktualizacji, więc niczego nie zainstalowano.</string>
+    <string name="updateChecked">Sprawdzono %1$s temu.</string>
+    <string name="updateCheckedNow">Sprawdzono przed chwilą.</string>
     <string name="updateDownloadChecksum">Pobrany plik nie zgadzał się z opublikowaną sumą kontrolną, więc niczego nie zainstalowano.</string>
     <string name="updateDownloadNoWrite">Infinitary nie może zapisywać w folderze %1$s. Przenieś aplikację do folderu, który należy do ciebie, na przykład do folderu domowego, i spróbuj ponownie.</string>
     <string name="updateDownloadRefused">Pobieranie się nie rozpoczęło (serwer odpowiedział %1$s). Spróbuj ponownie później.</string>

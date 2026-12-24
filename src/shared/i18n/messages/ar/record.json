@@ -66,6 +66,7 @@
     "many": "قبل {count} دقيقةً",
     "other": "قبل {count} دقيقة"
   },
+  "recordAgeShortAgo": "قبل {age}",
   "recordAgeShortDays": "{days} ي",
   "recordAgeShortHours": "{hours} س",
   "recordAgeShortMinutes": "{minutes} د",

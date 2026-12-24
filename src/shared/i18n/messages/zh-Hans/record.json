@@ -51,6 +51,7 @@
     "plural": "count",
     "other": "{count} 分钟前"
   },
+  "recordAgeShortAgo": "{age}前",
   "recordAgeShortDays": "{days} 天",
   "recordAgeShortHours": "{hours} 小时",
   "recordAgeShortMinutes": "{minutes} 分钟",

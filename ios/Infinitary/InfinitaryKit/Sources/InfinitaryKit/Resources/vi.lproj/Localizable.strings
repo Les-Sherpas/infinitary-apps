@@ -4513,6 +4513,7 @@
 "recordAboutWaiter" = "%1$@, tác vụ đang chờ tác vụ này,";
 "recordAboutWaits" = "%1$@ đang chờ tác vụ này.";
 "recordAgeJustNow" = "vừa xong";
+"recordAgeShortAgo" = "%1$@ trước";
 "recordAgeShortDays" = "%1$@ ng";
 "recordAgeShortHours" = "%1$@ g";
 "recordAgeShortMinutes" = "%1$@ ph";
@@ -8925,6 +8926,8 @@
 "updateAlreadyInstalling" = "Bản cập nhật đang được cài đặt.";
 "updateCaskFailed" = "Homebrew không nâng cấp được Infinitary, nên không có gì thay đổi. Chạy %1$@ trong Terminal để xem lý do.";
 "updateChannelNotRecorded" = "Infinitary không thể ghi nhận kênh cập nhật, nên chưa có gì được cài đặt.";
+"updateChecked" = "Đã kiểm tra %1$@ trước.";
+"updateCheckedNow" = "Vừa kiểm tra xong.";
 "updateDownloadChecksum" = "Bản tải xuống không khớp với mã kiểm tra đã công bố, nên chưa có gì được cài đặt.";
 "updateDownloadNoWrite" = "Infinitary không thể ghi vào %1$@. Hãy chuyển ứng dụng sang một thư mục bạn sở hữu, chẳng hạn thư mục chính của bạn, rồi thử lại.";
 "updateDownloadRefused" = "Bản tải xuống không bắt đầu (máy chủ trả lời %1$@). Hãy thử lại sau.";

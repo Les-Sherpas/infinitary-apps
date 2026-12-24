@@ -5068,6 +5068,7 @@
     <plurals name="recordAgeMinutes">
         <item quantity="other">%1$s分前</item>
     </plurals>
+    <string name="recordAgeShortAgo">%1$s前</string>
     <string name="recordAgeShortDays">%1$s日</string>
     <string name="recordAgeShortHours">%1$s時間</string>
     <string name="recordAgeShortMinutes">%1$s分</string>
@@ -9897,6 +9898,8 @@
     <string name="updateAlreadyInstalling">アップデートはすでにインストール中です。</string>
     <string name="updateCaskFailed">Homebrew が Infinitary をアップグレードできなかったため、何も変わっていません。理由を確認するには、ターミナルで %1$s を実行してください。</string>
     <string name="updateChannelNotRecorded">Infinitary はアップデートのチャンネルを記録できなかったため、何もインストールしませんでした。</string>
+    <string name="updateChecked">%1$s前に確認しました。</string>
+    <string name="updateCheckedNow">たった今確認しました。</string>
     <string name="updateDownloadChecksum">ダウンロードが公開されたチェックサムと一致しなかったため、何もインストールしませんでした。</string>
     <string name="updateDownloadNoWrite">Infinitary は %1$s に書き込めません。ホームフォルダなど、自分が所有するフォルダにアプリを移動して、もう一度お試しください。</string>
     <string name="updateDownloadRefused">ダウンロードを開始できませんでした（サーバーの応答: %1$s）。しばらくしてからもう一度お試しください。</string>

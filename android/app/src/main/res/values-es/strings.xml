@@ -5436,6 +5436,7 @@
         <item quantity="many">hace %1$s min</item>
         <item quantity="other">hace %1$s min</item>
     </plurals>
+    <string name="recordAgeShortAgo">hace %1$s</string>
     <string name="recordAgeShortDays">%1$s d</string>
     <string name="recordAgeShortHours">%1$s h</string>
     <string name="recordAgeShortMinutes">%1$s min</string>
@@ -10543,6 +10544,8 @@
     <string name="updateAlreadyInstalling">La actualización ya se está instalando.</string>
     <string name="updateCaskFailed">Homebrew no pudo actualizar Infinitary, así que no cambió nada. Ejecuta %1$s en Terminal para ver por qué.</string>
     <string name="updateChannelNotRecorded">Infinitary no pudo guardar el canal de la actualización, así que no se instaló nada.</string>
+    <string name="updateChecked">Comprobado hace %1$s.</string>
+    <string name="updateCheckedNow">Comprobado ahora mismo.</string>
     <string name="updateDownloadChecksum">La descarga no coincidía con su suma de verificación publicada, así que no se instaló nada.</string>
     <string name="updateDownloadNoWrite">Infinitary no puede escribir en %1$s. Mueve la app a una carpeta tuya, como tu carpeta personal, e inténtalo de nuevo.</string>
     <string name="updateDownloadRefused">La descarga no empezó (el servidor respondió %1$s). Inténtalo de nuevo más tarde.</string>

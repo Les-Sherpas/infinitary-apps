@@ -741,7 +741,7 @@ Every panel of the one shape keeps its body mounted while its dock is collapsed 
 - `rail.keep(value)`: keeps the panel's place for its next page, at most 4,096 bytes of JSON (`PANEL_CARD_KEPT_MAX_BYTES`, as a card's), in the window's memory until the panel leaves (`panelRail.forget`); `rail.kept` is what it last kept as this page was born, pushed in the first view state the runtime waits for, as a card's is.
   Tasks keeps its open groups, its search and words, the pressed tag and the list's stop (`src/panels/now/kept.ts`); Knowledge and Automation keep their list's stop.
 
-A summary part may be an age instead of words, `{ since: ms }`: the header draws it in the feed's words (`feedRelativeAge`: now, 3m, 2h, 1d) and moves it each minute (`shortParts`, `useMinuteClock` in `Rail.tsx`), so Activity's collapsed line keeps its age current with no page to tick it.
+A summary part may be an age instead of words, `{ since: ms }`: the header draws it in the feed's words (`feedRelativeAge`: now, 3m, 2h, 1d, in the window's language) and moves it each minute (`shortParts`, `useMinuteClock` in `Rail.tsx`), so Activity's collapsed line keeps its age current with no page to tick it.
 
 The rail docks only while it holds a shown panel (`[data-rail]:has(> [data-side-panel]:not([hidden]))` in `design/styles.css`), so a hidden panel takes no width.
 In a frame the four calls are actions (`PANEL_RAIL_ACTIONS`), and `collapsed` and `kept` ride view state.

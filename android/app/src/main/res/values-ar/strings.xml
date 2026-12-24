@@ -5988,6 +5988,7 @@
         <item quantity="many">قبل %1$s دقيقةً</item>
         <item quantity="other">قبل %1$s دقيقة</item>
     </plurals>
+    <string name="recordAgeShortAgo">قبل %1$s</string>
     <string name="recordAgeShortDays">%1$s ي</string>
     <string name="recordAgeShortHours">%1$s س</string>
     <string name="recordAgeShortMinutes">%1$s د</string>
@@ -11512,6 +11513,8 @@
     <string name="updateAlreadyInstalling">التحديث قيد التثبيت بالفعل.</string>
     <string name="updateCaskFailed">تعذّر على Homebrew ترقية Infinitary، لذا لم يتغير شيء. شغّل %1$s في Terminal لمعرفة السبب.</string>
     <string name="updateChannelNotRecorded">تعذّر على Infinitary تسجيل قناة التحديث، لذا لم يُثبَّت شيء.</string>
+    <string name="updateChecked">تم التحقق قبل %1$s.</string>
+    <string name="updateCheckedNow">تم التحقق الآن.</string>
     <string name="updateDownloadChecksum">لم يطابق التنزيل المجموع الاختباري المنشور له، لذا لم يُثبَّت شيء.</string>
     <string name="updateDownloadNoWrite">لا يستطيع Infinitary الكتابة في %1$s. انقل التطبيق إلى مجلد تملكه، مثل مجلد المنزل، ثم حاول مرة أخرى.</string>
     <string name="updateDownloadRefused">لم يبدأ التنزيل (أجاب الخادم بـ %1$s). حاول مرة أخرى لاحقًا.</string>

@@ -4513,6 +4513,7 @@
 "recordAboutWaiter" = "Задача %1$@, которая ждёт эту задачу,";
 "recordAboutWaits" = "Задача %1$@ ждёт эту задачу.";
 "recordAgeJustNow" = "только что";
+"recordAgeShortAgo" = "%1$@ назад";
 "recordAgeShortDays" = "%1$@ д";
 "recordAgeShortHours" = "%1$@ ч";
 "recordAgeShortMinutes" = "%1$@ мин";
@@ -8925,6 +8926,8 @@
 "updateAlreadyInstalling" = "Обновление уже устанавливается.";
 "updateCaskFailed" = "Homebrew не смог обновить Infinitary, поэтому ничего не изменилось. Чтобы узнать причину, выполните %1$@ в Терминале.";
 "updateChannelNotRecorded" = "Infinitary не удалось записать канал обновлений, поэтому ничего не установлено.";
+"updateChecked" = "Проверено %1$@ назад.";
+"updateCheckedNow" = "Проверено только что.";
 "updateDownloadChecksum" = "Загруженный файл не совпал с опубликованной контрольной суммой, поэтому ничего не установлено.";
 "updateDownloadNoWrite" = "Infinitary не может записывать в папку %1$@. Переместите приложение в папку, которая принадлежит вам, например в домашнюю, и попробуйте снова.";
 "updateDownloadRefused" = "Загрузка не началась (сервер ответил кодом %1$@). Попробуйте позже.";

@@ -5620,6 +5620,7 @@
         <item quantity="many">%1$s мин назад</item>
         <item quantity="other">%1$s мин назад</item>
     </plurals>
+    <string name="recordAgeShortAgo">%1$s назад</string>
     <string name="recordAgeShortDays">%1$s д</string>
     <string name="recordAgeShortHours">%1$s ч</string>
     <string name="recordAgeShortMinutes">%1$s мин</string>
@@ -10866,6 +10867,8 @@
     <string name="updateAlreadyInstalling">Обновление уже устанавливается.</string>
     <string name="updateCaskFailed">Homebrew не смог обновить Infinitary, поэтому ничего не изменилось. Чтобы узнать причину, выполните %1$s в Терминале.</string>
     <string name="updateChannelNotRecorded">Infinitary не удалось записать канал обновлений, поэтому ничего не установлено.</string>
+    <string name="updateChecked">Проверено %1$s назад.</string>
+    <string name="updateCheckedNow">Проверено только что.</string>
     <string name="updateDownloadChecksum">Загруженный файл не совпал с опубликованной контрольной суммой, поэтому ничего не установлено.</string>
     <string name="updateDownloadNoWrite">Infinitary не может записывать в папку %1$s. Переместите приложение в папку, которая принадлежит вам, например в домашнюю, и попробуйте снова.</string>
     <string name="updateDownloadRefused">Загрузка не началась (сервер ответил кодом %1$s). Попробуйте позже.</string>

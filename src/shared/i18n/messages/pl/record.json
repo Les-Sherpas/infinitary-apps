@@ -60,6 +60,7 @@
     "many": "{count} min temu",
     "other": "{count} min temu"
   },
+  "recordAgeShortAgo": "{age} temu",
   "recordAgeShortDays": "{days} d",
   "recordAgeShortHours": "{hours} godz.",
   "recordAgeShortMinutes": "{minutes} min",
