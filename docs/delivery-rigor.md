@@ -745,7 +745,9 @@ A failed batch still needs a repair.
   one the change was told to rebuild on or sat on in line,
   and every version the open batch's branch carried while it stayed open,
   its own and its early runs',
-  which the record keeps once the batch is combined again (`OpenBatch.earlier`) - and where the approved head and `newBase` meet,
+  which the record keeps,
+  with every change each carried,
+  once the batch is combined again or a change leaves it (`OpenBatch.earlier`) - and where the approved head and `newBase` meet,
   whichever each of the others is an ancestor of; with no such one, where they meet.
   Another task's version under the approved head is read as the base too when no record of the change names it, since a crewmate may move its branch onto one by itself (`stackedOnVersions`, INF-17265): the nearest version recorded on another task's change in the project that holds the base above and each other such version.
   It counts only while that work goes in by itself: that task's change had a merge approval at one of its versions, the task did not close without its work merging, and the version carries no earlier version of this change.

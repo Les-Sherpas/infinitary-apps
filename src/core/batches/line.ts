@@ -1586,30 +1586,36 @@ export function rebuildVersions(record: BatchRecord, taskId: string): string[] {
  * carried while it stayed open (`openBatchVersions`), a version in line or
  * in the open batch marked rebuilt on one (`onBatch`), and the held version
  * a fix was built on. Only versions that carry other changes and none of
- * its own: a version carrying an earlier version of the change would hide
- * that change's own files when its difference is read from it.
+ * its own, whichever of these names one: a version carrying an earlier
+ * version of the change would hide that change's own files when its
+ * difference is read from it.
  */
 export function builtOnVersions(record: BatchRecord, taskId: string): string[] {
-  const others = (members: readonly { taskId: string }[]) =>
-    members.length > 0 && members.every((member) => member.taskId !== taskId);
   const told = record.rebuilds?.find((entry) => entry.taskId === taskId);
   const entries = [...record.line, ...(record.open?.members ?? [])].filter(
     (entry) => entry.taskId === taskId,
   );
+  const versions = [
+    ...(told ? [told, ...(told.earlier ?? [])] : []).map(({ on, members }) => ({
+      head: on,
+      members,
+    })),
+    ...openBatchVersions(record),
+  ];
+  // An `onBatch` mark leaves the change itself out of its members (`builtOnBatch`) and a fix's
+  // held version names none, so only these lists say a marked version carried the change.
+  const carryingIt = new Set(
+    versions
+      .filter((version) => version.members.some((member) => member.taskId === taskId))
+      .map((version) => version.head),
+  );
   return [
     ...new Set([
-      ...(told ? [{ on: told.on, members: told.members }, ...(told.earlier ?? [])] : [])
-        .filter((version) => others(version.members))
-        .map((version) => version.on),
-      // builtOnBatch already leaves the change itself out of an onBatch's members.
+      ...versions.filter((version) => version.members.length > 0).map((version) => version.head),
       ...entries.flatMap((entry) => (entry.onBatch ? [entry.onBatch.head] : [])),
-      // A fix's held version is the batch it repairs, before the fix joined it.
       ...entries.flatMap((entry) => (entry.heldBase ? [entry.heldBase] : [])),
-      ...openBatchVersions(record)
-        .filter((version) => others(version.members))
-        .map((version) => version.head),
     ]),
-  ];
+  ].filter((head) => !carryingIt.has(head));
 }
 
 /** The pending or already verified batch boundaries for the count at an offered version. */
