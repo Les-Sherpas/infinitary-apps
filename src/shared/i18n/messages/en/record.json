@@ -438,9 +438,9 @@
   "recordNoteMergeBatchFormedWithout": "A new batch formed without this change. {note}. No batch carries this change until that task's change is back in line or that task closes.",
   "recordNoteMergeBatchLeftOut": "This change was left out of its batch because {reason}. Bring the branch up to date and show a new version; the other changes went on.",
   "recordNoteMergeBatchLeftOutAhead": "This change was left out of its batch because {reason}. Nothing can be done yet, since the branch work goes into does not hold that change: its merge goes on once that batch merges or that change leaves it.",
-  "recordNoteMergeBatchRebuild": "This change clashes with the open batch: {reason}. Its crewmate was told to rebuild it on the batch's version {head} now, so it goes in line right behind that batch's changes.",
+  "recordNoteMergeBatchRebuild": "This change clashes with the open batch: {reason}. Its crewmate was told to rebuild it on the batch's version {head} now, so it goes in line behind that batch's changes and those already waiting.",
   "recordNoteMergeBatchRebuildMain": "This change waits in line for the next batch, but {reason}. Its crewmate was told to bring it up to date with the branch work goes into at {head} now.",
-  "recordNoteMergeBatchRebuildWaiting": "This change clashes with the changes waiting ahead of it for the next batch: {reason}. Its crewmate was told to rebuild it now on {head}, a practice version of the next batch, so it goes in line right behind them.",
+  "recordNoteMergeBatchRebuildWaiting": "This change waits in line for the next batch, but {reason}. Its crewmate was told to rebuild it now on {head}, a practice version of the next batch, so it goes in line behind every change then waiting.",
   "recordNoteMergeBatchSentBack": {
     "plural": "count",
     "one": "Sent one change back from the held batch: {evidence}",

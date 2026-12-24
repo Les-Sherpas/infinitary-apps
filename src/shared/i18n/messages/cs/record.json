@@ -464,9 +464,9 @@
   "recordNoteMergeBatchFormedWithout": "Bez této změny vznikla nová dávka. {note}. Žádná dávka tuto změnu neponese, dokud se změna onoho úkolu nevrátí do fronty nebo se onen úkol neuzavře.",
   "recordNoteMergeBatchLeftOut": "Tato změna byla vynechána ze své dávky, protože {reason}. Aktualizujte větev a ukažte novou verzi; ostatní změny pokračovaly.",
   "recordNoteMergeBatchLeftOutAhead": "Tato změna byla vynechána ze své dávky, protože {reason}. Zatím nelze nic udělat, protože větev, do které míří práce, tuto změnu neobsahuje: její sloučení pokračuje, jakmile se ta dávka sloučí nebo ji ta změna opustí.",
-  "recordNoteMergeBatchRebuild": "Tato změna se střetává s otevřenou dávkou: {reason}. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na verzi dávky {head}, takže se zařadí do fronty hned za změny té dávky.",
+  "recordNoteMergeBatchRebuild": "Tato změna se střetává s otevřenou dávkou: {reason}. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na verzi dávky {head}, takže se zařadí do fronty za změny té dávky a za ty, které už čekají.",
   "recordNoteMergeBatchRebuildMain": "Tato změna čeká ve frontě na další dávku, ale {reason}. Její člen posádky dostal pokyn, aby ji teď aktualizoval podle větve, do které míří práce, ve verzi {head}.",
-  "recordNoteMergeBatchRebuildWaiting": "Tato změna se střetává se změnami, které na další dávku čekají před ní: {reason}. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na {head}, zkušební verzi další dávky, takže se zařadí do fronty hned za ně.",
+  "recordNoteMergeBatchRebuildWaiting": "Tato změna čeká ve frontě na další dávku, ale {reason}. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na {head}, zkušební verzi další dávky, takže se zařadí do fronty za všechny změny, které v tu chvíli čekají.",
   "recordNoteMergeBatchSentBack": {
     "plural": "count",
     "one": "Ze zadržené dávky byla vrácena jedna změna: {evidence}",

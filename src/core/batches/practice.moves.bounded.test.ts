@@ -160,7 +160,7 @@ const MOVES: Move[] = [
 
 /** Each clashing change, and every change its new version is told to carry. */
 const CARRIES: { taskId: Waiting; members: TaskId[] }[] = [
-  { taskId: "task-legend", members: ["task-member", "task-title"] },
+  { taskId: "task-legend", members: ["task-member", "task-title", "task-rows"] },
   { taskId: "task-heading", members: ["task-member", "task-title", "task-rows"] },
 ];
 
@@ -266,7 +266,7 @@ it("tells every change nothing touched and only versions that stand, whatever mo
             { move: other, step: at },
           ]);
     }
-  // Twelve moves at each of eleven steps, and every two of them at every two steps.
-  expect({ steps: still.steps, cases }).toEqual({ steps: 11, cases: 8_118 });
+  // Twelve moves at each of nineteen steps, and every two of them at every two steps.
+  expect({ steps: still.steps, cases }).toEqual({ steps: 19, cases: 24_054 });
   expect(wrong).toEqual([]);
 });

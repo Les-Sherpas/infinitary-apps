@@ -4848,9 +4848,9 @@
 "recordNoteMergeBatchFormedWithout" = "Bez této změny vznikla nová dávka. %1$@. Žádná dávka tuto změnu neponese, dokud se změna onoho úkolu nevrátí do fronty nebo se onen úkol neuzavře.";
 "recordNoteMergeBatchLeftOut" = "Tato změna byla vynechána ze své dávky, protože %1$@. Aktualizujte větev a ukažte novou verzi; ostatní změny pokračovaly.";
 "recordNoteMergeBatchLeftOutAhead" = "Tato změna byla vynechána ze své dávky, protože %1$@. Zatím nelze nic udělat, protože větev, do které míří práce, tuto změnu neobsahuje: její sloučení pokračuje, jakmile se ta dávka sloučí nebo ji ta změna opustí.";
-"recordNoteMergeBatchRebuild" = "Tato změna se střetává s otevřenou dávkou: %2$@. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na verzi dávky %1$@, takže se zařadí do fronty hned za změny té dávky.";
+"recordNoteMergeBatchRebuild" = "Tato změna se střetává s otevřenou dávkou: %2$@. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na verzi dávky %1$@, takže se zařadí do fronty za změny té dávky a za ty, které už čekají.";
 "recordNoteMergeBatchRebuildMain" = "Tato změna čeká ve frontě na další dávku, ale %2$@. Její člen posádky dostal pokyn, aby ji teď aktualizoval podle větve, do které míří práce, ve verzi %1$@.";
-"recordNoteMergeBatchRebuildWaiting" = "Tato změna se střetává se změnami, které na další dávku čekají před ní: %2$@. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na %1$@, zkušební verzi další dávky, takže se zařadí do fronty hned za ně.";
+"recordNoteMergeBatchRebuildWaiting" = "Tato změna čeká ve frontě na další dávku, ale %2$@. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na %1$@, zkušební verzi další dávky, takže se zařadí do fronty za všechny změny, které v tu chvíli čekají.";
 "recordNoteMergeBatchSentBackTask" = "Tato změna byla vrácena ze své dávky: %1$@";
 "recordNoteMergeBatchTrialNotStarted" = "Kontroly pro %1$@ se s touto opravou nespustily: %2$@. Nic nebylo pushnuto a dávka zůstává zadržena ve své verzi.";
 "recordNoteMergeBatchTrialTask" = "Kontroly pro %1$@ teď běží s touto opravou, ještě před jejím schválením. Pokud bude v této verzi schválena, jakmile projdou, dávka se sloučí tak, jak je, a nic se znovu nekombinuje.";

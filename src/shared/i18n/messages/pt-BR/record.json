@@ -451,9 +451,9 @@
   "recordNoteMergeBatchFormedWithout": "Um novo lote se formou sem esta mudança. {note}. Nenhum lote leva esta mudança até que a mudança daquela tarefa volte à fila ou aquela tarefa se encerre.",
   "recordNoteMergeBatchLeftOut": "Esta mudança ficou fora do lote dela porque {reason}. Atualize o branch e mostre uma nova versão; as outras mudanças seguiram.",
   "recordNoteMergeBatchLeftOutAhead": "Esta mudança ficou fora do lote dela porque {reason}. Ainda não há nada a fazer, já que o branch de destino não contém aquela mudança: a mesclagem desta segue assim que aquele lote for mesclado ou aquela mudança sair dele.",
-  "recordNoteMergeBatchRebuild": "Esta mudança entra em conflito com o lote aberto: {reason}. O tripulante dela foi orientado a reconstruí-la agora sobre a versão {head} do lote, para que ela entre na fila logo atrás das mudanças desse lote.",
+  "recordNoteMergeBatchRebuild": "Esta mudança entra em conflito com o lote aberto: {reason}. O tripulante dela foi orientado a reconstruí-la agora sobre a versão {head} do lote, para que ela entre na fila atrás das mudanças desse lote e das que já aguardam.",
   "recordNoteMergeBatchRebuildMain": "Esta mudança aguarda na fila pelo próximo lote, mas {reason}. O tripulante dela foi orientado a atualizá-la agora com o branch de destino em {head}.",
-  "recordNoteMergeBatchRebuildWaiting": "Esta mudança entra em conflito com as mudanças que aguardam à frente dela pelo próximo lote: {reason}. O tripulante dela foi orientado a reconstruí-la agora sobre {head}, uma versão de ensaio do próximo lote, para que ela entre na fila logo atrás delas.",
+  "recordNoteMergeBatchRebuildWaiting": "Esta mudança aguarda na fila pelo próximo lote, mas {reason}. O tripulante dela foi orientado a reconstruí-la agora sobre {head}, uma versão de ensaio do próximo lote, para que ela entre na fila atrás de todas as mudanças que estiverem aguardando nesse momento.",
   "recordNoteMergeBatchSentBack": {
     "plural": "count",
     "one": "Devolveu uma mudança do lote retido: {evidence}",

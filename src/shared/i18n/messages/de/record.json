@@ -438,9 +438,9 @@
   "recordNoteMergeBatchFormedWithout": "Ein neues Bündel wurde ohne diese Änderung gebildet. {note}. Kein Bündel nimmt diese Änderung mit, bis die Änderung jener Aufgabe wieder eingereiht ist oder jene Aufgabe geschlossen wird.",
   "recordNoteMergeBatchLeftOut": "Diese Änderung wurde aus ihrem Bündel herausgenommen: {reason}. Bring den Branch auf den neuesten Stand und zeig eine neue Version; die anderen Änderungen sind weitergegangen.",
   "recordNoteMergeBatchLeftOutAhead": "Diese Änderung wurde aus ihrem Bündel herausgenommen: {reason}. Noch lässt sich nichts tun, da der Ziel-Branch jene Änderung noch nicht enthält: Ihr Zusammenführen geht weiter, sobald jenes Bündel zusammengeführt ist oder jene Änderung es verlässt.",
-  "recordNoteMergeBatchRebuild": "Diese Änderung kollidiert mit dem offenen Bündel: {reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt auf der Version {head} des Bündels neu zu bauen, damit sie sich direkt hinter den Änderungen dieses Bündels einreiht.",
+  "recordNoteMergeBatchRebuild": "Diese Änderung kollidiert mit dem offenen Bündel: {reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt auf der Version {head} des Bündels neu zu bauen, damit sie sich hinter den Änderungen dieses Bündels und den bereits wartenden einreiht.",
   "recordNoteMergeBatchRebuildMain": "Diese Änderung wartet in der Reihe auf das nächste Bündel, aber {reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt mit dem Ziel-Branch bei {head} auf den neuesten Stand zu bringen.",
-  "recordNoteMergeBatchRebuildWaiting": "Diese Änderung kollidiert mit den Änderungen, die vor ihr auf das nächste Bündel warten: {reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt auf {head} neu zu bauen, einer Probeversion des nächsten Bündels, damit sie sich direkt hinter ihnen einreiht.",
+  "recordNoteMergeBatchRebuildWaiting": "Diese Änderung wartet in der Reihe auf das nächste Bündel, aber {reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt auf {head} neu zu bauen, einer Probeversion des nächsten Bündels, damit sie sich hinter allen dann wartenden Änderungen einreiht.",
   "recordNoteMergeBatchSentBack": {
     "plural": "count",
     "one": "Eine Änderung aus dem angehaltenen Bündel zurückgeschickt: {evidence}",

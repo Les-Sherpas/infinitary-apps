@@ -4848,9 +4848,9 @@
 "recordNoteMergeBatchFormedWithout" = "Một lô mới đã được tạo mà không có thay đổi này. %1$@. Không lô nào mang thay đổi này cho đến khi thay đổi của tác vụ đó quay lại hàng chờ hoặc tác vụ đó đóng.";
 "recordNoteMergeBatchLeftOut" = "Thay đổi này đã bị loại khỏi lô của nó vì %1$@. Hãy cập nhật nhánh và đưa ra một phiên bản mới; các thay đổi khác đã tiếp tục.";
 "recordNoteMergeBatchLeftOutAhead" = "Thay đổi này đã bị loại khỏi lô của nó vì %1$@. Chưa thể làm gì, vì nhánh đích chưa chứa thay đổi đó: việc gộp của nó sẽ tiếp tục khi lô đó được gộp hoặc thay đổi đó rời khỏi lô.";
-"recordNoteMergeBatchRebuild" = "Thay đổi này xung đột với lô đang mở: %2$@. Thủy thủ của nó đã được yêu cầu xây dựng lại nó trên phiên bản %1$@ của lô ngay bây giờ, để nó xếp hàng ngay sau các thay đổi của lô đó.";
+"recordNoteMergeBatchRebuild" = "Thay đổi này xung đột với lô đang mở: %2$@. Thủy thủ của nó đã được yêu cầu xây dựng lại nó trên phiên bản %1$@ của lô ngay bây giờ, để nó xếp hàng sau các thay đổi của lô đó và những thay đổi đang chờ sẵn.";
 "recordNoteMergeBatchRebuildMain" = "Thay đổi này đang xếp hàng chờ lô tiếp theo, nhưng %2$@. Thủy thủ của nó đã được yêu cầu cập nhật nó theo nhánh đích ở %1$@ ngay bây giờ.";
-"recordNoteMergeBatchRebuildWaiting" = "Thay đổi này xung đột với các thay đổi đang chờ phía trước nó cho lô tiếp theo: %2$@. Thủy thủ của nó đã được yêu cầu xây dựng lại nó ngay bây giờ trên %1$@, một phiên bản thử của lô tiếp theo, để nó xếp hàng ngay sau các thay đổi đó.";
+"recordNoteMergeBatchRebuildWaiting" = "Thay đổi này đang xếp hàng chờ lô tiếp theo, nhưng %2$@. Thủy thủ của nó đã được yêu cầu xây dựng lại nó ngay bây giờ trên %1$@, một phiên bản thử của lô tiếp theo, để nó xếp hàng sau mọi thay đổi đang chờ lúc đó.";
 "recordNoteMergeBatchSentBackTask" = "Thay đổi này đã bị gửi trả lại từ lô của nó: %1$@";
 "recordNoteMergeBatchTrialNotStarted" = "Các kiểm tra của %1$@ đã không bắt đầu với bản sửa này: %2$@. Chưa có gì được đẩy lên, và lô vẫn tạm giữ ở phiên bản của nó.";
 "recordNoteMergeBatchTrialTask" = "Các kiểm tra của %1$@ giờ chạy cùng bản sửa này, trước khi bản sửa được duyệt. Nếu được duyệt ở phiên bản này sau khi các kiểm tra đạt, lô sẽ được gộp đúng như hiện tại, không cần kết hợp lại.";

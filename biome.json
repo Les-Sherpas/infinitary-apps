@@ -412,6 +412,7 @@
         "!src/core/batches/combine.credit.test.ts",
         "!src/core/batches/practice.test.ts",
         "!src/core/batches/practice.waits.test.ts",
+        "!src/core/batches/practice.behind.test.ts",
         "!src/core/batches/practice.moves.bounded.test.ts",
         "!src/core/batches/ownEdits.bounded.test.ts",
         "!src/core/batches/rebuild.excluded.test.ts",

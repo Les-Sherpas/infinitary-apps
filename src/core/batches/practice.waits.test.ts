@@ -22,8 +22,8 @@ describe("which changes one practice of the waiting line holds back", () => {
   // rebuilt change carries the open batch's parser, which the slow one clashes with, and both
   // edit one generated file, a clash of their own only where batches do not write it again.
   it.each([
-    [true, ["task-rebuilt"], { state: "rebuilding" }],
-    [false, [], { state: "waiting-repair", ahead: "task-slow" }],
+    [true, ["task-slow", "task-rebuilt"], { state: "rebuilding" }],
+    [false, ["task-slow"], { state: "waiting-repair", ahead: "task-slow" }],
   ] as const)(
     "with the batches regenerating %s, tells %j past an earlier rebuild it shares only a generated file with",
     async (regenerating, toldTasks, reading) => {
@@ -78,7 +78,7 @@ describe("which changes one practice of the waiting line holds back", () => {
         ...(regenerating ? { regenerated: AT } : {}),
       });
       await home.run();
-      expect(home.toldOpen).toEqual(["task-slow"]);
+      expect(home.toldOpen).toEqual([]);
       expect(home.told.map(({ taskId }) => taskId)).toEqual(toldTasks);
       const entries = home.snapshot()?.entries;
       expect(entries?.find((entry) => entry.taskId === "task-rebuilt")).toMatchObject(reading);
