@@ -10,10 +10,12 @@ type StarHandlers = {
 };
 
 /** The star on the project (docs/release-notes.md "The star ask"). */
-export function starHandlers(services: Pick<CoreServices, "readStar" | "settings">): StarHandlers {
+export function starHandlers(
+  services: Pick<CoreServices, "homeForges" | "settings">,
+): StarHandlers {
   return {
     "inf:star:get": async () => {
-      await services.readStar();
+      await services.homeForges.readStar();
       return { starred: starAskOf(services.settings.getReleaseTracking()).star?.starred === true };
     },
     "inf:star:opened": () => {
