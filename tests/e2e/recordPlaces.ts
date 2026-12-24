@@ -103,11 +103,19 @@ export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<P
   const db = openDatabase(copyDir);
   const now = () => Date.now();
   const repos = new RepoRegistry(db, paths.fleetDir);
-  const tasks = new TaskService({ db, repos, strict: true, now });
+  const settings = new SettingsStore(db);
+  // The reads `services.ts` keeps for one pass, less those about the person's
+  // other computers, since this record has none.
+  const tasks = new TaskService({
+    db,
+    repos,
+    strict: true,
+    now,
+    readFacts: (read) => settings.readProjection(() => repos.readProjection(read)),
+  });
   tasks.delivery.terminalComputers.set(() => [{ id: TERMINAL_HOME_ID, name: "Home", opens: true }]);
   const cardStore = new CardStore(db);
   const inbox = new InboxStore(db, { now });
-  const settings = new SettingsStore(db);
   const supervisor = new CrewSupervisor({
     sessions: { pi: fakeSessionFactory() },
     bind: async (accountId) => fakeBinding(accountId),
