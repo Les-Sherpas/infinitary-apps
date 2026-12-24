@@ -25,7 +25,8 @@ import type { TimelineContentKind, TimelineReading } from "@shared/timeline";
  *   captain's or a crewmate's words;
  * - in a task's record, each Activity line it marks the same way, each
  *   reading of its timeline the host, its own steering or the first mate
- *   wrote, its newest problem, and why its start could not begin;
+ *   wrote, its newest problem, why its start could not begin, and where it
+ *   runs and why Automatic chose that computer;
  * - each card it wrote itself (`author: "host"`): its title and body, in
  *   every answer and push a card rides;
  * - a refusal it answers, in the shapes the contract's refusals take: the
@@ -92,10 +93,11 @@ function namedLine(line: FeedLine, name: () => string): FeedLine {
  * each Activity line it marks (`saidHere`), folded ones included, with the
  * pull request a line links moved with its words; each timeline reading
  * that writer wrote, which the record's Activity draws in place of its line
- * (`namedReading`); its newest problem (`plainProblem`); and why its start
+ * (`namedReading`); its newest problem (`plainProblem`); why its start
  * could not begin (`startNotice`), which the host wrote from the same failure
- * as its own Activity line. The brief, the crewmate's words and the
- * captain's stay as written.
+ * as its own Activity line; and Details' Runs on and Computer choice
+ * (`runsOn`), whose reason is the line Activity names when Automatic chose.
+ * The brief, the crewmate's words and the captain's stay as written.
  */
 function namedDetail(answer: unknown, name: () => string): unknown {
   if (!answer || typeof answer !== "object" || !Array.isArray((answer as TaskDetail).activityLog))
@@ -116,6 +118,25 @@ function namedDetail(answer: unknown, name: () => string): unknown {
     problem: detail.problem === null ? null : hereAs(detail.problem, words),
     ...(detail.startNotice
       ? { startNotice: { ...detail.startNotice, reason: hereAs(detail.startNotice.reason, words) } }
+      : {}),
+    ...(detail.runsOn ? { runsOn: namedRunsOn(detail.runsOn, words) } : {}),
+  };
+}
+
+/**
+ * The whole reason is named, as Activity names its line of the same choice,
+ * so a standing direction the reason quotes is named there too.
+ */
+function namedRunsOn(
+  runsOn: NonNullable<TaskDetail["runsOn"]>,
+  name: string,
+): NonNullable<TaskDetail["runsOn"]> {
+  return {
+    ...runsOn,
+    label: hereAs(runsOn.label, name),
+    ...(runsOn.reason === undefined ? {} : { reason: hereAs(runsOn.reason, name) }),
+    ...(runsOn.candidates
+      ? { candidates: runsOn.candidates.map((line) => hereAs(line, name)) }
       : {}),
   };
 }

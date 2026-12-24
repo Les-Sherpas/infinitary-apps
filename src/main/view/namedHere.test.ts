@@ -90,6 +90,21 @@ describe("the first mate's own record, cards and places on a computer that contr
     expect(record.timeline).toHaveLength(written.length);
   });
 
+  // INF-17004: Details' Runs on and Computer choice of a task Automatic placed on the first mate's
+  // computer name it as Activity's line of the same choice does, and keep Mac Studio's name.
+  it("names its computer where Details says the task runs and why Automatic chose it", () => {
+    const { runsOn } = there("inf:tasks:detail", ownRecord()) as TaskDetail;
+    expect(runsOn).toEqual({
+      label: "MacBook Pro",
+      source: "project",
+      reason: "Automatic chose MacBook Pro: it can run this project and had room to start.",
+      candidates: [
+        "MacBook Pro: chosen. After pending work: 6.0 CPUs and 12.0 GiB memory available.",
+        "Mac Studio: compatible, with less room to start. After pending work: 2.0 CPUs and 4.0 GiB memory available.",
+      ],
+    });
+  });
+
   it("names its computer in the cards it wrote itself, with the change bar moved", () => {
     const cards = ownCards();
     const [update, pause, soundings] = there("inf:cards:list", cards) as Card[];
