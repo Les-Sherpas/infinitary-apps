@@ -191,8 +191,8 @@ Voir [Procédures](/fr/runbooks/).
 Communauté réunit les lieux où se retrouvent les personnes qui utilisent Infinitary.
 Chaque bouton ouvre une page dans votre navigateur.
 
-- **Ajouter une étoile sur GitHub** ouvre la page du projet, où vous pouvez ajouter l’étoile vous-même.
+- **Infinitary sur GitHub** ouvre la page du projet, où vous pouvez ajouter l’étoile vous-même.
   Infinitary n’ajoute jamais d’étoile à votre place.
   Si vous êtes connecté à GitHub dans Infinitary, l’app demande à GitHub, au plus une fois par jour, si vous avez ajouté une étoile au projet, et le dit ici dès que c’est le cas.
-- **Ouvrir Discord** ouvre une invitation au Discord du projet, pour les questions et ce que chacun crée.
-- **Ouvrir X** ouvre le compte du projet sur X, pour les nouvelles et les nouvelles versions.
+- **Discord** ouvre une invitation au Discord du projet, pour les questions et ce que chacun crée.
+- **X** ouvre le compte du projet sur X, pour les nouvelles et les nouvelles versions.

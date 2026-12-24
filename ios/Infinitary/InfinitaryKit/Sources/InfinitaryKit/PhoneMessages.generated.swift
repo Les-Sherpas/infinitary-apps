@@ -5984,6 +5984,7 @@ public enum PhoneMessages {
     public static func `settingsCommunityGitHubOpen`() -> String { PhoneWords.format("settingsCommunityGitHubOpen", []) }
     public static func `settingsCommunityGitHubStarred`() -> String { PhoneWords.format("settingsCommunityGitHubStarred", []) }
     public static func `settingsCommunityGroup`() -> String { PhoneWords.format("settingsCommunityGroup", []) }
+    public static func `settingsCommunityOpen`() -> String { PhoneWords.format("settingsCommunityOpen", []) }
     public static func `settingsCommunityX`() -> String { PhoneWords.format("settingsCommunityX", []) }
     public static func `settingsCommunityXLine`() -> String { PhoneWords.format("settingsCommunityXLine", []) }
     public static func `settingsCommunityXOpen`() -> String { PhoneWords.format("settingsCommunityXOpen", []) }
@@ -15407,6 +15408,7 @@ extension PhoneWords {
         "settingsCommunityGitHubOpen": [],
         "settingsCommunityGitHubStarred": [],
         "settingsCommunityGroup": [],
+        "settingsCommunityOpen": [],
         "settingsCommunityX": [],
         "settingsCommunityXLine": [],
         "settingsCommunityXOpen": [],

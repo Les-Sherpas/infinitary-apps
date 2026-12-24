@@ -252,7 +252,8 @@ Nothing else asks: it is never a card, toast or reminder, and it offers no rewar
 
 - **The Community tab** (`src/renderer/src/settings/CommunityTab.tsx`).
   One group of three rows, GitHub, Discord and X, each with a button that opens its address in the browser; the three addresses are fixed in `src/shared/releaseTracking.ts`.
-  The GitHub row asks for a star until the person's github.com sign-in shows one, then says so quietly and its button reads Open GitHub.
+  The GitHub row asks for a star until the person's github.com sign-in shows one, then says so quietly.
+  Every button reads Open in both states, and the row's description carries the star, join or follow ask.
   It reads the star when it opens (`inf:star:get`), and a window controlling another computer reads that computer's; one that cannot answer leaves the ask.
   The tab has no limits of its own, and showing it counts as no show of the note's ask.
 - **When the note's ask shows** (`starAskDue`).

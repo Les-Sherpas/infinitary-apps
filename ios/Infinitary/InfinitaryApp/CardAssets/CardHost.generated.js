@@ -184043,37 +184043,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsCommunityDiscordLine() {
     switch (currentLanguage()) {
       case "ar":
-        return `أسئلة، وما يبنيه الناس.`;
+        return `انضم لطرح الأسئلة ورؤية ما يبنيه الناس.`;
       case "cs":
-        return `Otázky a to, co lidé tvoří.`;
+        return `Připojte se, ptejte se a podívejte se, co lidé tvoří.`;
       case "de":
-        return `Fragen, und was andere bauen.`;
+        return `Tritt bei, um Fragen zu stellen und zu sehen, was andere bauen.`;
       case "es":
-        return `Preguntas, y lo que crea la gente.`;
+        return `Únete para hacer preguntas y ver lo que crea la gente.`;
       case "fr":
-        return `Des questions, et ce que les gens construisent.`;
+        return `Rejoignez le serveur pour poser des questions et voir ce que les gens construisent.`;
       case "ja":
-        return `質問や、みんなが作っているもの。`;
+        return `参加して質問したり、みんなが作っているものを見たりできます。`;
       case "ko":
-        return `질문, 그리고 사람들이 만드는 것.`;
+        return `참여해서 질문하고 사람들이 만드는 것을 구경하세요.`;
       case "pl":
-        return `Pytania i to, co ludzie tworzą.`;
+        return `Dołącz, aby zadawać pytania i zobaczyć, co ludzie tworzą.`;
       case "pt-BR":
-        return `Perguntas, e o que as pessoas criam.`;
+        return `Entre para fazer perguntas e ver o que as pessoas criam.`;
       case "ru":
-        return `Вопросы и то, что создают люди.`;
+        return `Присоединяйтесь, чтобы задавать вопросы и видеть, что создают люди.`;
       case "vi":
-        return `Câu hỏi, và những gì mọi người tạo ra.`;
+        return `Tham gia để đặt câu hỏi và xem những gì mọi người tạo ra.`;
       case "zh-Hans":
-        return `提问，以及大家在做的东西。`;
+        return `加入后可以提问，看看大家在做什么。`;
       case "zh-Hant":
-        return `提問，以及大家在做的東西。`;
+        return `加入後可以提問，看看大家在做什麼。`;
       case "en-XA":
-        return `[Ǫûéšţîöñš, áñð ŵĥáţ þéöþļé ƀûîļð. ~~~~~~~~~~~]`;
+        return `[Ĵöîñ ţö ášķ ǫûéšţîöñš áñð šéé ŵĥáţ þéöþļé ƀûîļð. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Questions, and what people build.‬`;
+        return `‮Join to ask questions and see what people build.‬`;
     }
-    return `Questions, and what people build.`;
+    return `Join to ask questions and see what people build.`;
   }
   function settingsCommunityDiscordOpen() {
     switch (currentLanguage()) {
@@ -184148,37 +184148,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsCommunityGitHubAsk() {
     switch (currentLanguage()) {
       case "ar":
-        return `النجمة تساعد الآخرين على العثور على Infinitary.`;
+        return `ضع نجمة للمشروع لمساعدة الآخرين على العثور عليه.`;
       case "cs":
-        return `Hvězdička pomáhá ostatním najít Infinitary.`;
+        return `Dejte projektu hvězdičku a pomozte ostatním ho najít.`;
       case "de":
-        return `Ein Stern hilft anderen, Infinitary zu finden.`;
+        return `Markiere das Projekt mit einem Stern und hilf anderen, es zu finden.`;
       case "es":
-        return `Una estrella ayuda a otras personas a encontrar Infinitary.`;
+        return `Dale una estrella al proyecto para ayudar a otras personas a encontrarlo.`;
       case "fr":
-        return `Une étoile aide d’autres personnes à trouver Infinitary.`;
+        return `Ajoutez une étoile au projet pour aider d’autres personnes à le trouver.`;
       case "ja":
-        return `スターを付けると、ほかの人が Infinitary を見つけやすくなります。`;
+        return `プロジェクトにスターを付けると、ほかの人が見つけやすくなります。`;
       case "ko":
-        return `별을 누르면 다른 사람이 Infinitary를 찾는 데 도움이 돼요.`;
+        return `프로젝트에 별을 눌러 다른 사람이 찾도록 도와주세요.`;
       case "pl":
-        return `Gwiazdka pomaga innym znaleźć Infinitary.`;
+        return `Dodaj projektowi gwiazdkę, aby pomóc innym go znaleźć.`;
       case "pt-BR":
-        return `Uma estrela ajuda outras pessoas a encontrar o Infinitary.`;
+        return `Dê uma estrela ao projeto para ajudar outras pessoas a encontrá-lo.`;
       case "ru":
-        return `Звезда помогает другим найти Infinitary.`;
+        return `Поставьте проекту звезду, чтобы помочь другим его найти.`;
       case "vi":
-        return `Một ngôi sao giúp người khác tìm thấy Infinitary.`;
+        return `Tặng sao cho dự án để giúp người khác tìm thấy nó.`;
       case "zh-Hans":
-        return `点一颗星能帮助其他人发现 Infinitary。`;
+        return `给项目点一颗星，帮助其他人发现它。`;
       case "zh-Hant":
-        return `點一顆星能幫助其他人發現 Infinitary。`;
+        return `給專案點一顆星，幫助其他人發現它。`;
       case "en-XA":
-        return `[Å šţáŕ ĥéļþš öţĥéŕ þéöþļé ƒîñð Îñƒîñîţáŕý. ~~~~~~~~~~~~~~]`;
+        return `[Šţáŕ ţĥé þŕöĵéçţ ţö ĥéļþ öţĥéŕ þéöþļé ƒîñð îţ. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A star helps other people find Infinitary.‬`;
+        return `‮Star the project to help other people find it.‬`;
     }
-    return `A star helps other people find Infinitary.`;
+    return `Star the project to help other people find it.`;
   }
   function settingsCommunityGitHubOpen() {
     switch (currentLanguage()) {
@@ -184285,6 +184285,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GitHub, Discord and X`;
   }
+  function settingsCommunityOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح`;
+      case "cs":
+        return `Otevřít`;
+      case "de":
+        return `Öffnen`;
+      case "es":
+        return `Abrir`;
+      case "fr":
+        return `Ouvrir`;
+      case "ja":
+        return `開く`;
+      case "ko":
+        return `열기`;
+      case "pl":
+        return `Otwórz`;
+      case "pt-BR":
+        return `Abrir`;
+      case "ru":
+        return `Открыть`;
+      case "vi":
+        return `Mở`;
+      case "zh-Hans":
+        return `打开`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Öþéñ ~~]`;
+      case "ar-XB":
+        return `‮Open‬`;
+    }
+    return `Open`;
+  }
   function settingsCommunityX() {
     switch (currentLanguage()) {
       case "ar":
@@ -184323,37 +184358,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsCommunityXLine() {
     switch (currentLanguage()) {
       case "ar":
-        return `الأخبار والإصدارات الجديدة.`;
+        return `تابع الحساب لمعرفة الأخبار والإصدارات الجديدة.`;
       case "cs":
-        return `Novinky a nová vydání.`;
+        return `Sledujte novinky a nová vydání.`;
       case "de":
-        return `Neuigkeiten und neue Releases.`;
+        return `Folge dem Konto für Neuigkeiten und neue Releases.`;
       case "es":
-        return `Novedades y nuevas versiones.`;
+        return `Sigue la cuenta para enterarte de las novedades y las nuevas versiones.`;
       case "fr":
-        return `L’actualité et les nouvelles versions.`;
+        return `Suivez le compte pour l’actualité et les nouvelles versions.`;
       case "ja":
-        return `ニュースと新しいリリース。`;
+        return `フォローすると、ニュースや新しいリリースがわかります。`;
       case "ko":
-        return `소식과 새 릴리스.`;
+        return `팔로우하고 소식과 새 릴리스를 받아 보세요.`;
       case "pl":
-        return `Nowości i nowe wydania.`;
+        return `Obserwuj, aby śledzić nowości i nowe wydania.`;
       case "pt-BR":
-        return `Novidades e novas versões.`;
+        return `Siga a conta para receber novidades e novas versões.`;
       case "ru":
-        return `Новости и новые версии.`;
+        return `Подпишитесь, чтобы следить за новостями и новыми версиями.`;
       case "vi":
-        return `Tin tức và các bản phát hành mới.`;
+        return `Theo dõi để nhận tin tức và các bản phát hành mới.`;
       case "zh-Hans":
-        return `最新消息和新版本。`;
+        return `关注以获取最新消息和新版本。`;
       case "zh-Hant":
-        return `最新消息和新版本。`;
+        return `追蹤以取得最新消息和新版本。`;
       case "en-XA":
-        return `[Ñéŵš áñð ñéŵ ŕéļéášéš. ~~~~~~~~]`;
+        return `[Ƒöļļöŵ ƒöŕ ñéŵš áñð ñéŵ ŕéļéášéš. ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮News and new releases.‬`;
+        return `‮Follow for news and new releases.‬`;
     }
-    return `News and new releases.`;
+    return `Follow for news and new releases.`;
   }
   function settingsCommunityXOpen() {
     switch (currentLanguage()) {
@@ -319592,6 +319627,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsCommunityGitHubOpen,
     settingsCommunityGitHubStarred,
     settingsCommunityGroup,
+    settingsCommunityOpen,
     settingsCommunityX,
     settingsCommunityXLine,
     settingsCommunityXOpen,
@@ -327622,6 +327658,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsCommunityGitHubOpen": [],
     "settingsCommunityGitHubStarred": [],
     "settingsCommunityGroup": [],
+    "settingsCommunityOpen": [],
     "settingsCommunityX": [],
     "settingsCommunityXLine": [],
     "settingsCommunityXOpen": [],

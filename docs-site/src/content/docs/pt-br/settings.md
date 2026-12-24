@@ -191,8 +191,8 @@ Veja [Manuais](/pt-br/runbooks/).
 Comunidade reúne os lugares onde se encontra quem usa o Infinitary.
 Cada botão abre uma página no seu navegador.
 
-- **Dar uma estrela no GitHub** abre a página do projeto, onde você mesmo pode dar a estrela.
+- **Infinitary no GitHub** abre a página do projeto, onde você mesmo pode dar a estrela.
   O Infinitary nunca dá estrelas por você.
   Se você entrou no GitHub pelo Infinitary, ele pergunta ao GitHub, no máximo uma vez por dia, se você deu uma estrela ao projeto, e avisa aqui quando for o caso.
-- **Abrir Discord** abre um convite para o Discord do projeto, para perguntas e o que as pessoas criam.
-- **Abrir X** abre a conta do projeto no X, para novidades e novas versões.
+- **Discord** abre um convite para o Discord do projeto, para perguntas e o que as pessoas criam.
+- **X** abre a conta do projeto no X, para novidades e novas versões.

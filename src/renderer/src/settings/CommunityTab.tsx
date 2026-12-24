@@ -40,38 +40,35 @@ export function CommunityTab() {
           description={
             starred ? m.settingsCommunityGitHubStarred() : m.settingsCommunityGitHubAsk()
           }
-          control={
-            <OpenPage
-              url={STAR_PAGE_URL}
-              label={starred ? m.settingsCommunityGitHubOpen() : m.starAskButton()}
-            />
-          }
+          control={<OpenPage url={STAR_PAGE_URL} name={m.settingsCommunityGitHubOpen()} />}
         />
         <SettingRow
           id="community-discord"
           title={m.settingsCommunityDiscord()}
           description={m.settingsCommunityDiscordLine()}
-          control={<OpenPage url={DISCORD_INVITE_URL} label={m.settingsCommunityDiscordOpen()} />}
+          control={<OpenPage url={DISCORD_INVITE_URL} name={m.settingsCommunityDiscordOpen()} />}
         />
         <SettingRow
           id="community-x"
           title={m.settingsCommunityX()}
           description={m.settingsCommunityXLine()}
-          control={<OpenPage url={X_PAGE_URL} label={m.settingsCommunityXOpen()} />}
+          control={<OpenPage url={X_PAGE_URL} name={m.settingsCommunityXOpen()} />}
         />
       </div>
     </div>
   );
 }
 
-function OpenPage({ url, label }: { url: string; label: string }) {
+/** Every button reads Open; `name` tells a screen reader which page it opens. */
+function OpenPage({ url, name }: { url: string; name: string }) {
   return (
     <Button
       size="sm"
       variant="secondary"
+      aria-label={name}
       onClick={() => void window.infinitary.app.openExternal(url).catch(() => {})}
     >
-      {label}
+      {m.settingsCommunityOpen()}
     </Button>
   );
 }

@@ -189,8 +189,8 @@ Xem [Quy trình](/vi/runbooks/).
 Cộng đồng có những nơi mà người dùng Infinitary gặp nhau.
 Mỗi nút mở một trang trong trình duyệt của bạn.
 
-- **Tặng sao trên GitHub** mở trang của dự án, nơi bạn có thể tự tặng sao.
+- **Infinitary trên GitHub** mở trang của dự án, nơi bạn có thể tự tặng sao.
   Infinitary không bao giờ tặng sao thay bạn.
   Nếu bạn đã đăng nhập GitHub trong Infinitary, ứng dụng hỏi GitHub, nhiều nhất một lần mỗi ngày, xem bạn đã tặng sao cho dự án chưa, và cho biết ở đây khi bạn đã tặng.
-- **Mở Discord** mở lời mời vào Discord của dự án, dành cho câu hỏi và những gì mọi người xây dựng.
-- **Mở X** mở tài khoản của dự án trên X, dành cho tin tức và bản phát hành mới.
+- **Discord** mở lời mời vào Discord của dự án, dành cho câu hỏi và những gì mọi người xây dựng.
+- **X** mở tài khoản của dự án trên X, dành cho tin tức và bản phát hành mới.

@@ -5984,6 +5984,7 @@ object PhoneMessages {
     fun `settingsCommunityGitHubOpen`(): String = PhoneWords.format("settingsCommunityGitHubOpen", listOf())
     fun `settingsCommunityGitHubStarred`(): String = PhoneWords.format("settingsCommunityGitHubStarred", listOf())
     fun `settingsCommunityGroup`(): String = PhoneWords.format("settingsCommunityGroup", listOf())
+    fun `settingsCommunityOpen`(): String = PhoneWords.format("settingsCommunityOpen", listOf())
     fun `settingsCommunityX`(): String = PhoneWords.format("settingsCommunityX", listOf())
     fun `settingsCommunityXLine`(): String = PhoneWords.format("settingsCommunityXLine", listOf())
     fun `settingsCommunityXOpen`(): String = PhoneWords.format("settingsCommunityXOpen", listOf())

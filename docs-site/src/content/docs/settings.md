@@ -170,8 +170,8 @@ See [Runbooks](/runbooks/).
 Community has the places where people who use Infinitary meet.
 Each button opens a page in your browser.
 
-- **Star on GitHub** opens the project's page, where you can star it yourself.
+- **Infinitary on GitHub** opens the project's page, where you can star it yourself.
   Infinitary never stars anything for you.
   If you signed in to GitHub in Infinitary, it asks GitHub, at most once a day, whether you starred the project, and says so here once you have.
-- **Open Discord** opens an invite to the project's Discord, for questions and what people build.
-- **Open X** opens the project's account on X, for news and new releases.
+- **Discord** opens an invite to the project's Discord, for questions and what people build.
+- **X** opens the project's account on X, for news and new releases.

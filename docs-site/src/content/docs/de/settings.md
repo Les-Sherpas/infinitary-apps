@@ -191,8 +191,8 @@ Siehe [Leitfäden](/de/runbooks/).
 Community enthält die Orte, an denen sich Menschen treffen, die Infinitary nutzen.
 Jede Schaltfläche öffnet eine Seite in deinem Browser.
 
-- **Auf GitHub mit einem Stern markieren** öffnet die Seite des Projekts, wo du den Stern selbst vergibst.
+- **Infinitary auf GitHub** öffnet die Seite des Projekts, wo du den Stern selbst vergibst.
   Infinitary vergibt nie einen Stern für dich.
   Wenn du in Infinitary bei GitHub angemeldet bist, fragt es GitHub höchstens einmal am Tag, ob du das Projekt mit einem Stern markiert hast, und sagt es hier, sobald das so ist.
-- **Discord öffnen** öffnet eine Einladung zum Discord des Projekts, für Fragen und das, was andere bauen.
-- **X öffnen** öffnet das Konto des Projekts auf X, für Neuigkeiten und neue Versionen.
+- **Discord** öffnet eine Einladung zum Discord des Projekts, für Fragen und das, was andere bauen.
+- **X** öffnet das Konto des Projekts auf X, für Neuigkeiten und neue Versionen.

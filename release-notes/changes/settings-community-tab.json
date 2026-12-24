@@ -9,7 +9,7 @@
       "picture": {
         "dark": "settings-community-tab-dark.webp",
         "light": "settings-community-tab-light.webp",
-        "alt": "Settings open on Community: three rows, Infinitary on GitHub with a Star on GitHub button, Discord with Open Discord, and X with Open X."
+        "alt": "Settings open on Community: three rows, Infinitary on GitHub asking for a star, Discord and X, each with an Open button."
       },
       "docsSite": ["settings"],
       "provenance": {

@@ -32,6 +32,11 @@ async function recordOpened(app: ElectronApplication): Promise<() => Promise<str
   return () => app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
 }
 
+/** The captain's reply on INF-17177's merge card: every button reads Open, starred or not. */
+async function expectOpenButtons(page: Page): Promise<void> {
+  for (const [id] of PAGES) await expect(row(page, id).getByRole("button")).toHaveText("Open");
+}
+
 const rows = (page: Page) => page.locator("[data-community] [data-setting]");
 const row = (page: Page, id: string) => page.locator(`[data-setting="${id}"]`);
 
@@ -75,7 +80,10 @@ test("Community opens from command search, and each row opens its page by keyboa
     const star = row(page, "community-github");
     await expect(star).toContainText(m.settingsCommunityGitHubAsk());
     // The command leaves the first button focused, so Enter and Tab reach every page.
-    await expect(star.getByRole("button", { name: m.starAskButton() })).toBeFocused();
+    await expect(
+      star.getByRole("button", { name: m.settingsCommunityGitHubOpen(), exact: true }),
+    ).toBeFocused();
+    await expectOpenButtons(page);
     for (const [index, [id]] of PAGES.entries()) {
       if (index > 0) await page.keyboard.press("Tab");
       await expect(row(page, id).getByRole("button")).toBeFocused();
@@ -111,9 +119,7 @@ test("Community says the person starred the project, there and from a window con
     const starred = async (page: Page) => {
       const star = row(page, "community-github");
       await expect(star).toContainText(m.settingsCommunityGitHubStarred());
-      await expect(
-        star.getByRole("button", { name: m.settingsCommunityGitHubOpen(), exact: true }),
-      ).toBeVisible();
+      await expectOpenButtons(page);
     };
     await starred(pro.page);
 
