@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "rebuild-asks-named-checks",
+      "reason": "Words told only to a crewmate: a request to rebuild an approved change or bring it up to date asks for the checks the project's own rules name for that, and for its validation again only where they name none; nothing on screen changes, and a project with no such rule is asked for what it was before."
+    }
+  ]
+}
