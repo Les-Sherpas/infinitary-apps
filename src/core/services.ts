@@ -41,7 +41,6 @@ import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { PassSteps, type StepRunner } from "./freeze/passSteps";
 import { startHomeAccounts } from "./homeAccountStartup";
-import { homeSetAsideWords } from "./homeMove/outsideWordsSetAsideHome";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
 import { startHomeProjects } from "./homeProjects";
@@ -1214,13 +1213,12 @@ export async function createServices(
   // Retired worktrees a quit left half-deleted finish deleting, below the UI.
   workspace.sweepTrash();
   // What a closed task left on disk goes on its owners' clocks (docs/task-retention.md).
-  const keptFiles = startHomeTaskFiles(devices, homeName, {
+  const keptFiles = startHomeTaskFiles(homeDevices, homeName, {
     paths,
     tasks,
     placed,
     workspace,
     leftoverPrograms,
-    workDevices,
     ticker,
     settings,
     outsideReads,
@@ -1446,7 +1444,7 @@ export async function createServices(
     firstmate,
     supervisor,
     placed,
-    setAside: homeSetAsideWords(paths.userData, workDevices, devices, ticker.now),
+    setAside: homeDevices.setAsideWords(ticker.now),
     scheduleStore,
     inbox,
     ticker,
