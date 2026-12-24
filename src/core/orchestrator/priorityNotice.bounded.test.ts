@@ -2,75 +2,67 @@
  * Formal verification (bounded check, INF-17214, from the task's goal:
  * "Several changes before the crewmate reads them arrive as one notice with
  * the latest level; a change back to the level it already knows sends nothing").
- * Rule: "Whenever a started task's crewmate can take a turn, exactly one
- * priority notice waits for it when the task's priority differs from the one
- * its crewmate last read, naming that one and the current one, and none waits
- * when they are the same, whatever the order of changes, turns, failures and
- * restarts."
- * Conditions: the crewmate has read a notice once the turn that carried it
- * ends well; a notice whose turn failed or was cut counts as unread; one the
- * lane set aside after its last try goes again at the next change.
+ * Rule: "Whenever a started task's crewmate takes a turn, it is told of its
+ * task's priority exactly when that differs from the level it last read: one
+ * new notice, from that level to the current one. Otherwise it is told
+ * nothing, or hears again one it had read that names the current level,
+ * whatever the order of changes, turns, reads, failures and restarts."
+ * Conditions: the crewmate has read a notice once its conversation took the
+ * words in, however that turn ends; one the lane set aside after its last try
+ * goes again at the next change.
  *
- * Every valid sequence of 1 to 7 steps runs over the real `InboxStore` and
- * the notice's own code. The expected notice comes from the rule alone: the
- * oracle keeps the level last read and the task's level, and never reads a row.
+ * Every order of 7 steps runs over the real `InboxStore`, the real
+ * `HeldWords` and the notice's own code, the last two driven the way
+ * `CrewTurns.runTurn` and `endTurn` do; each shorter order is the start of
+ * one. What is owed comes from the rule alone: the oracle keeps the level
+ * last read, the current one and the words read, and never reads a row.
  */
 import { afterAll, describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { InboxStore } from "../storage/inboxStore";
-import { foldPriorityNotices, isPriorityNotice, notePriorityChange } from "./priorityNotice";
+import { HeldWords } from "./heldWords";
+import {
+  foldPriorityNotices,
+  isPriorityNotice,
+  markNoticesRead,
+  notePriorityChange,
+} from "./priorityNotice";
 
 const LEVELS = [0, 1, 2] as const;
 const START = 2;
 const BOUND = 7;
 type Level = (typeof LEVELS)[number];
-type Step = Level | "turn" | "ends" | "fails" | "cut" | "set aside";
+type Step = Level | "turn" | "read" | "ends" | "fails" | "cut" | "set aside";
+type Turn = "none" | "unread" | "read";
 
-/** What the rule needs to know, tracked apart from the code under test. */
-type Oracle = {
-  read: Level;
-  now: Level;
-  /** The level the running turn's notice names, once that turn ends well. */
-  reading?: Level;
-  setAside: boolean;
-};
-
-const owed = (oracle: Oracle) =>
-  oracle.setAside || oracle.read === oracle.now ? [] : [`${oracle.read}->${oracle.now}`];
-
-function allowed(oracle: Oracle, step: Step): boolean {
-  if (typeof step === "number") return step !== oracle.now;
-  if (step === "turn" || step === "set aside")
-    return oracle.reading === undefined && owed(oracle).length > 0;
-  return oracle.reading !== undefined;
+/** Whether `step` can follow, by the level and the turn alone. */
+function follows(now: Level, turn: Turn, step: Step): boolean {
+  if (typeof step === "number") return step !== now;
+  if (step === "turn" || step === "set aside") return turn === "none";
+  if (step === "read") return turn === "unread";
+  // A turn ends well only after its conversation took its prompt in.
+  if (step === "ends") return turn === "read";
+  return turn !== "none";
 }
 
-function apply(oracle: Oracle, step: Step): Oracle {
-  if (typeof step === "number") return { ...oracle, now: step, setAside: false };
-  const { reading, ...rest } = oracle;
-  switch (step) {
-    case "turn":
-      return { ...oracle, reading: oracle.now };
-    case "ends":
-      return { ...rest, read: reading ?? rest.read };
-    case "fails":
-    case "cut":
-      return rest;
-    case "set aside":
-      return { ...oracle, setAside: true };
+const STEPS: readonly Step[] = [...LEVELS, "turn", "read", "ends", "fails", "cut", "set aside"];
+
+function* orders(now: Level, turn: Turn, prefix: Step[]): Generator<Step[]> {
+  if (prefix.length === BOUND) {
+    yield prefix;
+    return;
+  }
+  for (const step of STEPS) {
+    if (!follows(now, turn, step)) continue;
+    const next = [...prefix, step];
+    if (typeof step === "number") yield* orders(step, turn, next);
+    else if (step === "turn") yield* orders(now, "unread", next);
+    else if (step === "read") yield* orders(now, "read", next);
+    else yield* orders(now, "none", next);
   }
 }
 
-const STEPS: readonly Step[] = [...LEVELS, "turn", "ends", "fails", "cut", "set aside"];
-
-function* sequences(oracle: Oracle, prefix: Step[]): Generator<Step[]> {
-  if (prefix.length > 0) yield prefix;
-  if (prefix.length === BOUND) return;
-  for (const step of STEPS)
-    if (allowed(oracle, step)) yield* sequences(apply(oracle, step), [...prefix, step]);
-}
-
-describe("the priority notice, every order up to seven steps", () => {
+describe("the priority notice, every order of seven steps", () => {
   const db = freshDatabase();
   const inbox = new InboxStore(db, { now: () => 1_000 });
   afterAll(() => db.close());
@@ -84,36 +76,101 @@ describe("the priority notice, every order up to seven steps", () => {
       .filter((row) => row.escalatedAt === null);
   };
 
-  function mismatch(task: string, sequence: readonly Step[]): string | undefined {
-    let oracle: Oracle = { read: START, now: START, setAside: false };
-    for (const [index, step] of sequence.entries()) {
-      const inFlight = inbox.inFlight(task).map((row) => row.id);
-      if (typeof step === "number") notePriorityChange(inbox, task, oracle.now, step);
-      else if (step === "turn") inbox.markDelivered(waiting(task, oracle.now).map((row) => row.id));
-      else if (step === "ends") inbox.ack(inFlight);
-      else if (step === "fails") inbox.release(inFlight);
-      else if (step === "cut") inbox.resetInFlight();
-      else for (const row of waiting(task, oracle.now)) inbox.markEscalated(row.id);
-      oracle = apply(oracle, step);
-      // A running turn takes no notice (`CrewFacts.served`), so the lane is read between turns.
-      if (oracle.reading !== undefined) continue;
-      const told = waiting(task, oracle.now).map((row) => `${row.facts.from}->${row.facts.to}`);
-      if (JSON.stringify(told) !== JSON.stringify(owed(oracle)))
-        return `${sequence.slice(0, index + 1).join(", ")}: waits ${told.join(" ") || "none"}; owed ${owed(oracle).join(" ") || "none"}`;
+  /** The first turn that told the wrong thing, or undefined. */
+  function mismatch(task: string, order: readonly Step[]): string | undefined {
+    let held = new HeldWords();
+    let conversation = 1;
+    let known: Level = START;
+    let now: Level = START;
+    let setAside = false;
+    const wordsRead = new Set<string>();
+    let turn: { ids: number[]; sent: number[]; told: string[]; names: Level; read: boolean } = {
+      ids: [],
+      sent: [],
+      told: [],
+      names: START,
+      read: false,
+    };
+    for (const [index, step] of order.entries()) {
+      // The lane's sweep reads the lane at any time, a running turn's included.
+      waiting(task, now);
+      if (typeof step === "number") {
+        notePriorityChange(inbox, task, now, step);
+        now = step;
+        setAside = false;
+        continue;
+      }
+      switch (step) {
+        case "turn": {
+          const rows = waiting(task, now);
+          const holds = held.of(task, String(conversation));
+          const sent = rows.filter((row) => !holds.has(row.id));
+          const told = sent.map((row) => `${row.facts.from}->${row.facts.to}`);
+          const owed = known === now || setAside ? undefined : `${known}->${now}`;
+          const right =
+            owed !== undefined
+              ? told.join() === owed
+              : told.length === 0 ||
+                (told.length === 1 &&
+                  wordsRead.has(told.join()) &&
+                  told.join().endsWith(`->${now}`));
+          if (!right)
+            return `${order.slice(0, index + 1).join(", ")}: told ${told.join(" ") || "nothing"}; owed ${owed ?? "nothing new"}`;
+          const ids = rows.map((row) => row.id);
+          inbox.markDelivered(ids);
+          turn = {
+            ids,
+            sent: sent.map((row) => row.id),
+            told,
+            names: owed ? now : known,
+            read: false,
+          };
+          break;
+        }
+        case "read":
+          turn.read = true;
+          known = turn.names;
+          for (const words of turn.told) wordsRead.add(words);
+          markNoticesRead(inbox, turn.ids);
+          break;
+        case "ends":
+          held.release(task, turn.ids);
+          inbox.ack(turn.ids);
+          break;
+        case "fails":
+          held.afterFailure(
+            task,
+            String(conversation),
+            turn.ids,
+            new Set(turn.read ? turn.sent : []),
+          );
+          inbox.release(turn.ids);
+          break;
+        case "cut":
+          // The app quit under the turn: the held words, kept in memory only, are gone.
+          held = new HeldWords();
+          conversation += 1;
+          inbox.resetInFlight();
+          break;
+        case "set aside":
+          for (const row of waiting(task, now)) inbox.markEscalated(row.id);
+          setAside = true;
+          break;
+      }
     }
     return undefined;
   }
 
-  it("keeps one notice from the level last read to the current one, or none when they match", () => {
+  it("tells the crewmate one new notice when the priority differs from the level it read, else none", () => {
     const mismatches: string[] = [];
     let count = 0;
-    for (const sequence of sequences({ read: START, now: START, setAside: false }, [])) {
+    for (const order of orders(START, "none", [])) {
       const task = `task-${count++}`;
-      const wrong = mismatch(task, sequence);
+      const wrong = mismatch(task, order);
       if (wrong) mismatches.push(wrong);
       inbox.deleteFor(task);
     }
     expect(mismatches.slice(0, 5)).toEqual([]);
-    expect(count).toBeGreaterThan(5_000);
+    expect(count).toBeGreaterThan(20_000);
   }, 120_000);
 });

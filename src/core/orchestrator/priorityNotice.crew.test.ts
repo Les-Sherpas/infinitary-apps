@@ -13,6 +13,7 @@ import {
   fakeCrewmate,
   fakeCrewTimersEachTest,
   intentOf,
+  readPrompt,
   reboot,
 } from "../../../tests/helpers/crewHarness";
 import {
@@ -25,6 +26,7 @@ import {
 import { createTaskTools } from "../pi/taskTools";
 import { piToolsOf } from "../pi/toolSpec";
 import { seedTask } from "../tasks/seedTask";
+import { TaskService } from "../tasks/taskService";
 import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
 
 fakeCrewTimersEachTest();
@@ -156,7 +158,7 @@ describe("the priority notice (docs/report-sort.md)", () => {
     expect(h.inbox.allFor(h.taskId)).toEqual([]);
   });
 
-  it("sends the notice again after its provider failed, with the changes since and the wait kept", async () => {
+  it("sends an unread notice again after its provider failed, with the changes since and the wait kept", async () => {
     const h = await waiting();
     const { checkBack, gate } = h.kept();
     await h.update({ priority: 0 });
@@ -168,11 +170,72 @@ describe("the priority notice (docs/report-sort.md)", () => {
     await settle();
     expect(h.told()).toHaveLength(1);
     await sweepWhenDue(h, h.taskId);
-    // The failed turn never took the first notice in, so the retry counts from the level before it.
+    // The conversation never read the first notice, so the retry counts from the level before it.
     expect(h.told()).toEqual(["normal (P2) -> urgent (P0)", "normal (P2) -> high (P1)"]);
     await endTurn(h.crewmate, h.taskId, "Noted.");
     expect(h.kept()).toMatchObject({ checkBack, gate });
     expect(h.inbox.allFor(h.taskId)).toEqual([]);
+  });
+
+  it.each([
+    { change: "a raise", to: 0, told: "high (P1) -> urgent (P0)" },
+    { change: "a lowering", to: 3, told: "high (P1) -> low (P3)" },
+    { change: "a change back", to: 2, told: "high (P1) -> normal (P2)" },
+  ])("tells of $change made after a failed turn already read the last notice", async (edit) => {
+    const h = await waiting();
+    const { checkBack, gate } = h.kept();
+    await h.update({ priority: 1 });
+    readPrompt(h.crewmate);
+    await failTurn(h.crewmate, h.taskId, "upstream 529");
+    expect(await h.update({ priority: edit.to })).toContain("tells its crewmate the new priority");
+    if (h.told().length === 1) await sweepWhenDue(h, h.taskId);
+    expect(h.told()).toEqual(["normal (P2) -> high (P1)", edit.told]);
+    readPrompt(h.crewmate);
+    await endTurn(h.crewmate, h.taskId, "Noted.");
+    // The read notice's own retry names a level that no longer stands, so none goes.
+    clock.now += minutes(30);
+    await h.supervisor.watch.sweepInbox(clock.now);
+    await settle();
+    expect(h.told()).toHaveLength(2);
+    expect(h.inbox.allFor(h.taskId)).toEqual([]);
+    expect(h.kept()).toMatchObject({ checkBack, gate });
+  });
+
+  it("tells of a change back made after the app quit under a turn that read the notice", async () => {
+    const h = await waiting();
+    await h.update({ priority: 0 });
+    readPrompt(h.crewmate);
+    await h.supervisor.disposeAll();
+    // The next start finds the cut turn as the app's own boot does.
+    h.inbox.resetInFlight();
+    const tasks = new TaskService({ db: h.db, strict: true, now: () => clock.now });
+    const reopened = fakeCrewmate();
+    const next = reboot(h, async () => reopened, { now: () => clock.now, tasks });
+    tasks.updateFields(h.taskId, { priority: 2 }, "firstmate");
+    expect(next.notePriority(h.taskId, 0)).toBe(true);
+    await next.watch.sweepInbox(clock.now);
+    await settle();
+    const told = reopened.promptCalls.flatMap((text) =>
+      [...text.matchAll(NOTICE)].map(([, from, to]) => `${from} -> ${to}`),
+    );
+    expect(told.at(-1)).toBe("urgent (P0) -> normal (P2)");
+    await next.disposeAll();
+  });
+
+  it("draws one spark for a change of priority alone, as its notice lands", async () => {
+    const h = await working();
+    const sparks = () =>
+      h.events.filter((event) => event.type === "task_event" && event.reached === true).length;
+    const before = sparks();
+    await h.update({ priority: 0 });
+    expect(sparks()).toBe(before);
+    await endTurn(h.crewmate, h.taskId, "The build is ready.");
+    expect(h.told()).toHaveLength(1);
+    expect(sparks()).toBe(before + 1);
+    await endTurn(h.crewmate, h.taskId, "Noted.");
+    // An edit its crewmate never hears of still draws its own.
+    await h.update({ title: "Release 1.4" });
+    expect(sparks()).toBe(before + 2);
   });
 
   it("sends the notice again after an update paused its turn, with the wait kept", async () => {

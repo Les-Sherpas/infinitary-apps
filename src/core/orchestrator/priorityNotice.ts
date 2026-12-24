@@ -13,6 +13,11 @@ export type PriorityNoticeFacts = {
   /** The level its crewmate knew: the one before the first change it has not read. */
   from: number;
   to: number;
+  /**
+   * Its crewmate's conversation took the words in, whatever became of that
+   * turn: the notice may go again, but its words are never rewritten.
+   */
+  read?: true;
 };
 
 export const PRIORITY_NOTICE_WORDS: KindWords<PriorityNoticeFacts> = {
@@ -29,14 +34,17 @@ export function isPriorityNotice(row: Pick<InboxRow, "facts">): row is NoticeRow
 
 type NoticeLane = Pick<
   InboxStore,
-  "allFor" | "enqueue" | "revise" | "putBack" | "withdraw" | "transaction"
+  "allFor" | "enqueue" | "get" | "noteRead" | "putBack" | "revise" | "transaction" | "withdraw"
 >;
+
+const isUnread = (row: NoticeRow) => row.facts.read === undefined;
 
 /**
  * A started task's priority moved from `before` to `now`: its unread notice
  * goes on from the level its crewmate knew, or leaves the lane when the
- * change came back to that level. A notice a running turn holds counts as
- * read. Answers whether a notice waits.
+ * change came back to that level. With none unread, its crewmate knows
+ * `before`, or a running turn hands it over now. Answers whether an unread
+ * notice waits.
  */
 export function notePriorityChange(
   inbox: NoticeLane,
@@ -46,24 +54,40 @@ export function notePriorityChange(
 ): boolean {
   if (before === now) return false;
   return inbox.transaction(() => {
-    const unread = inbox.allFor(taskId).filter(isPriorityNotice);
+    const unread = inbox.allFor(taskId).filter(isPriorityNotice).filter(isUnread);
     if (unread.length > 0) return fold(inbox, unread, now);
     inbox.enqueue(taskId, { facts: { kind: "task-priority-changed", from: before, to: now } });
     return true;
   });
 }
 
+/** The conversation took `ids` in: each notice among them is read, saved before its turn ends any way. */
+export function markNoticesRead(inbox: NoticeLane, ids: readonly number[]): void {
+  for (const id of ids) {
+    const row = inbox.get(id);
+    if (row && isPriorityNotice(row) && isUnread(row))
+      inbox.noteRead(id, { facts: { ...row.facts, read: true } });
+  }
+}
+
 /**
- * Before a delivery reads the lane: a notice its failed turn gave back and
- * one queued while that turn ran become the one notice the crewmate reads.
- * One the lane set aside stays there until the priority changes again.
+ * Before a delivery reads the lane, so at most one notice goes: a notice its
+ * failed turn gave back unread and one queued while that turn ran become
+ * one, and a read one that waits for its retry goes, since it names an older
+ * level. One the lane set aside stays there until the priority changes again.
  */
 export function foldPriorityNotices(inbox: NoticeLane, taskId: string, now: number): void {
-  const unread = inbox
+  const waiting = inbox
     .allFor(taskId)
     .filter(isPriorityNotice)
     .filter((row) => row.escalatedAt === null);
-  if (unread.length > 1) inbox.transaction(() => fold(inbox, unread, now));
+  const unread = waiting.filter(isUnread);
+  if (unread.length === 0) return;
+  inbox.transaction(() => {
+    if (unread.length > 1 && !fold(inbox, unread, now)) return;
+    const read = waiting.filter((row) => !isUnread(row));
+    inbox.withdraw(read.map((row) => row.id));
+  });
 }
 
 /** `unread`, oldest first, becomes one notice from the oldest's known level to `now`, or none. */

@@ -1691,8 +1691,8 @@ export class CrewTurns {
    * reaches it (INF-759). The crewmate's own rows - a job's result, a
    * renewed conversation's reason - were sent by nobody and draw nothing;
    * a row delivered again already drew its spark. A row other than a
-   * put-off card's own choice or reply, a standing notice or a row carrying
-   * on an earlier turn ends a put-off's hold (`PutOffs.noteRowsOut`).
+   * put-off card's own choice or reply, a standing or priority notice or a
+   * row carrying on an earlier turn ends a put-off's hold (`PutOffs.noteRowsOut`).
    */
   deliverRows(taskId: string, rows: readonly InboxRow[]): number[] {
     const ids = rows.map((row) => row.id);

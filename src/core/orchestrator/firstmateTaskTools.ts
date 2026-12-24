@@ -630,14 +630,14 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
           if (runsOn !== undefined || input.parent !== undefined || input.project !== undefined)
             supervisor.placement.runsOnChanged(record.id);
           // Policy edits alone never dispatch a queued row.
-          if (
-            Object.keys(input).some(
-              (key) => key !== "task" && key !== "policies" && key !== "direction",
-            )
-          ) {
+          const edited = Object.keys(input).filter(
+            (key) => key !== "task" && key !== "policies" && key !== "direction",
+          );
+          if (edited.length > 0) {
             // An edit its crewmate never hears still sparks to it: its task
-            // changed (INF-759). A policy notice sparks as it lands.
-            supervisor.steer.announceReach(record.id);
+            // changed (INF-759). A policy or priority notice sparks as it lands.
+            if (!priorityTold || edited.some((key) => key !== "priority"))
+              supervisor.steer.announceReach(record.id);
             supervisor.intake.graphChanged();
           }
           const now = tasks.get(record.id);

@@ -934,10 +934,11 @@ export class CrewUpdates {
 }
 
 /**
- * A quiet look an update stops (docs/report-sort.md, "The quiet look"): its
- * pause writes no note, sets no restart watch and keeps no lane row, since a
- * row would run the look again as an ordinary turn past the cache's hour;
- * the look's end drops it and the task rests as it was.
+ * A quiet turn an update stops (docs/report-sort.md, "The quiet look" and
+ * "The priority notice"): its pause writes no note, sets no restart watch and
+ * keeps no carry-on row, since that row would run it again as an ordinary
+ * turn. The turn's end drops a look's row and gives a priority notice's back
+ * to the lane, and the task rests as it was.
  */
 function pauseOfLook(update: RemoteUpdate): TurnPause {
   return { computer: update.computer, ...(update.restart ? { restart: true } : {}) };

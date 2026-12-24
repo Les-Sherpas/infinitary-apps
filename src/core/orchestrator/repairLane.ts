@@ -148,8 +148,9 @@ export type OpenChoice =
  * task with none open. The captain's words bring the builder back; the
  * first mate's reopen the one that worked last; host rows on a conversation
  * a rest let go open a repair at the highest level any of them asks, unless
- * one answers that conversation's own work (`OWN_WORK_ROWS`); any other open
- * reopens the conversation the record names.
+ * one answers that conversation's own work or tells of a new priority
+ * (`OWN_WORK_ROWS`); any other open reopens the conversation the record
+ * names.
  */
 export function openChoice(
   lane: ConversationLane | undefined,

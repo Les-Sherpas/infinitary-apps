@@ -221,6 +221,17 @@ function crewJobEnds(
   });
 }
 
+/** The session reads the prompt it was last handed, naming its order, as Pi does once its conversation holds it. */
+export function readPrompt(crewmate: FakeCrewmate): void {
+  const text = crewmate.promptCalls.at(-1) ?? "";
+  const order = crewmate.promptOrders.at(-1);
+  crewmate.emit({
+    type: "input_read",
+    textSha256: createHash("sha256").update(text).digest("hex"),
+    ...(order ? { order } : {}),
+  });
+}
+
 export function reboot(
   over: RebootOver,
   open: (spec: SessionSpec) => Promise<ModelSession>,

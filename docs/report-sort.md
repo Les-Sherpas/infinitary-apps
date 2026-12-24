@@ -248,7 +248,7 @@ Row 4r sits after every owner the table reads: an open captain card, a running j
 A row above it that wakes the first mate on its own, such as the gate's row 4, carries the same stall facts on its wake.
 A crewmate's own check-back owns its wait, with or without a job running (INF-7775 part B): a crewmate that waits for time to pass names it as `check_back` and the app's timer wakes it, so it keeps no background sleep, and no Claude client, alive only to be woken.
 With nothing running, the check-back counts as a timed wait (row 3) for `JOB_BOUND_MS` from when it was set, as a sleep counts as a job, and no longer (`checkBackPastBound`, `jobWakes.ts`); the sort and the ladder's witnesses read that one rule.
-Past the bound, one wake names the check-back to the first mate (`check-back-bound`, under `rule:job-bound`), once per check-back even across a restart, and the ladder climbs from its first rung; a turn that starts, such as the ladder's nudge, clears the check-back as any turn but a quiet look does ("The quiet look" below).
+Past the bound, one wake names the check-back to the first mate (`check-back-bound`, under `rule:job-bound`), once per check-back even across a restart, and the ladder climbs from its first rung; a turn that starts, such as the ladder's nudge, clears the check-back as any turn but a quiet look or a priority notice's does ("The quiet look" and "The priority notice" below).
 If it still stands at its time, the sweep ends it with one `timed-wait-over` steer that restarts the idle episode, as for a check-back on a running job; a due check-back is never past its bound, so the ladder's reconcile, which runs before the sweep on each tick, leaves it for that steer rather than nudging.
 The report tool's `check_back` words and the report's reply say the app wakes the crewmate then and that it starts no background sleep to wait, one rule for Pi and Claude crewmates.
 `claudeTimedWait.live.test.ts` (opt-in, `INFINITARY_CLAUDE_TIMED_WAIT_LIVE=1`) holds that a real Claude crewmate served those words waits by `check_back` with no sleep, lets its client go, and carries on at the app's wake with its conversation read from the cache.
@@ -311,7 +311,8 @@ A change of a started task's priority reaches its crewmate once, as a `task-prio
 
 - **One notice.**
   Changes made before the crewmate reads the notice fold into it: it goes from the level the crewmate last read to the latest one, and a change back to that level takes it off the lane.
-  A notice whose turn failed or was cut counts as unread, so it folds with any change made meanwhile before the next delivery (`foldPriorityNotices`).
+  A notice is read once its crewmate's conversation took its words in (`input_read`), however that turn ends, and its row keeps that (`markNoticesRead`); one whose turn failed or was cut before that is still unread and folds with any change made meanwhile before the next delivery (`foldPriorityNotices`).
+  A read notice is never rewritten: a later change, a change back included, goes as a notice of its own from the level read, and a read one still waiting for its retry leaves the lane as the new one is delivered.
 - **Between turns.**
   A running turn is never steered with it, since a steer cannot be taken back or rewritten: a crewmate at work reads it as its turn ends, and an idle one at once.
   A started task in the backlog reads it with its Start.
@@ -322,7 +323,7 @@ A change of a started task's priority reaches its crewmate once, as a `task-prio
 - **Never dropped.**
   Unlike a look, a notice its provider failed goes again by the ordinary retry, and one an update paused goes back to the lane and is read in a quiet turn of its own.
 
-`priorityNotice.crew.test.ts` holds it under a real supervisor through `update_task`, `priorityNotice.bounded.test.ts` checks the one-notice rule over every order of up to seven changes, turns, failures and cuts, and `tests/e2e/priority-notice.spec.ts` reads what a waiting crewmate's model is sent in the running app.
+`priorityNotice.crew.test.ts` holds it under a real supervisor through `update_task`, `priorityNotice.bounded.test.ts` checks what the crewmate is told over every order of up to seven changes, turns, reads, failures and cuts, with the held words of the honest retry, and `tests/e2e/priority-notice.spec.ts` reads what a waiting crewmate's model is sent in the running app.
 
 ## The idle ladder
 
@@ -357,7 +358,7 @@ The order is the rule's own:
    Such a task gets no nudge, no wake and no timer however long it stays (FI3-81 "Leave as is").
    So does a wait its crewmate declared while any card of the task, a note included, is up (FI3-435), and work its crewmate declared finished while a card of its own is up (INF-731), or with none once the first mate acted on it (INF-1428): a nudge would ask a crewmate with nothing left to do.
    So does a task with a card put off until a task closes, a time, an Automation event or the captain's word, by the captain's Not until click or by its author's reply on the captain's words (`putOff`, INF-3846, INF-13176): an Automation rule raises the card again then, so the task is stopped by the captain and nothing nudges or wakes for it, unless the task a close put-off awaits is one nobody has started, which counts as a wait on unstarted work (`waitsOnUnstarted`).
-   The witness lasts only until the task moves on its own after the click or the reply (`PutOffs.witness`): a check-back its crewmate reports, a steer that carried no put-off card's choice or reply (the host's steer after a turn that ended with its job still running included), or another lane row reaching the task, such as a job's end or a batch's or pull request's news, which the put-off keeps (`PutOffs.noteRowsOut`, from `CrewTurns.deliverRows`); a standing notice moves nothing.
+   The witness lasts only until the task moves on its own after the click or the reply (`PutOffs.witness`): a check-back its crewmate reports, a steer that carried no put-off card's choice or reply (the host's steer after a turn that ended with its job still running included), or another lane row reaching the task, such as a job's end or a batch's or pull request's news, which the put-off keeps (`PutOffs.noteRowsOut`, from `CrewTurns.deliverRows`); a standing or priority notice moves nothing.
    From then the ladder, its job and check-back bounds and the report's sort read the task as if nothing were put off, a close put-off's awaited task no longer counting among its waits, while the card still comes back at its moment; the turn that only hears the choice moves nothing.
    So does a task whose waits end only in work the captain stopped (`waitsOnStopped`, INF-6853), unless the first mate owes the captain a card for it (`captainGateOwed`).
    So does a task whose own browser is in the captain's hands - paused for the captain's help, being taken, or the captain's (`browserWithCaptain`, counted in `decisionCardOpen`; `docs/task-browser.md`, "Taking control"): the captain's Return control is the crewmate's one wake, so the card behind it may already be answered.
