@@ -5793,6 +5793,10 @@ public enum PhoneMessages {
     public static func `settingsAutomationEmpty`() -> String { PhoneWords.format("settingsAutomationEmpty", []) }
     public static func `settingsAutomationEnable`() -> String { PhoneWords.format("settingsAutomationEnable", []) }
     public static func `settingsAutomationEventAnswerChanged`() -> String { PhoneWords.format("settingsAutomationEventAnswerChanged", []) }
+    public static func `settingsAutomationEventDiscordDirectMessage`() -> String { PhoneWords.format("settingsAutomationEventDiscordDirectMessage", []) }
+    public static func `settingsAutomationEventDiscordMentioned`() -> String { PhoneWords.format("settingsAutomationEventDiscordMentioned", []) }
+    public static func `settingsAutomationEventDiscordMessagePosted`() -> String { PhoneWords.format("settingsAutomationEventDiscordMessagePosted", []) }
+    public static func `settingsAutomationEventDiscordThreadOpened`() -> String { PhoneWords.format("settingsAutomationEventDiscordThreadOpened", []) }
     public static func `settingsAutomationEventIn`(`event`: String, `integration`: String) -> String { PhoneWords.format("settingsAutomationEventIn", [`event`, `integration`]) }
     public static func `settingsAutomationEventNotConnected`() -> String { PhoneWords.format("settingsAutomationEventNotConnected", []) }
     public static func `settingsAutomationEventReleasePublished`() -> String { PhoneWords.format("settingsAutomationEventReleasePublished", []) }
@@ -5805,6 +5809,10 @@ public enum PhoneMessages {
     public static func `settingsAutomationEventWorkflowRunFinished`() -> String { PhoneWords.format("settingsAutomationEventWorkflowRunFinished", []) }
     public static func `settingsAutomationEventWorkflowRunSucceeded`() -> String { PhoneWords.format("settingsAutomationEventWorkflowRunSucceeded", []) }
     public static func `settingsAutomationEventsPreview`() -> String { PhoneWords.format("settingsAutomationEventsPreview", []) }
+    public static func `settingsAutomationFilterDiscordChannel`() -> String { PhoneWords.format("settingsAutomationFilterDiscordChannel", []) }
+    public static func `settingsAutomationFilterDiscordFrom`() -> String { PhoneWords.format("settingsAutomationFilterDiscordFrom", []) }
+    public static func `settingsAutomationFilterDiscordServer`() -> String { PhoneWords.format("settingsAutomationFilterDiscordServer", []) }
+    public static func `settingsAutomationFilterDiscordThreadChannel`() -> String { PhoneWords.format("settingsAutomationFilterDiscordThreadChannel", []) }
     public static func `settingsAutomationFilterGmailSearch`() -> String { PhoneWords.format("settingsAutomationFilterGmailSearch", []) }
     public static func `settingsAutomationFilterReleaseAtLeast`() -> String { PhoneWords.format("settingsAutomationFilterReleaseAtLeast", []) }
     public static func `settingsAutomationFilterRepository`() -> String { PhoneWords.format("settingsAutomationFilterRepository", []) }
@@ -15265,6 +15273,10 @@ extension PhoneWords {
         "settingsAutomationEmpty": [],
         "settingsAutomationEnable": [],
         "settingsAutomationEventAnswerChanged": [],
+        "settingsAutomationEventDiscordDirectMessage": [],
+        "settingsAutomationEventDiscordMentioned": [],
+        "settingsAutomationEventDiscordMessagePosted": [],
+        "settingsAutomationEventDiscordThreadOpened": [],
         "settingsAutomationEventIn": ["event", "integration"],
         "settingsAutomationEventNotConnected": [],
         "settingsAutomationEventReleasePublished": [],
@@ -15277,6 +15289,10 @@ extension PhoneWords {
         "settingsAutomationEventWorkflowRunFinished": [],
         "settingsAutomationEventWorkflowRunSucceeded": [],
         "settingsAutomationEventsPreview": [],
+        "settingsAutomationFilterDiscordChannel": [],
+        "settingsAutomationFilterDiscordFrom": [],
+        "settingsAutomationFilterDiscordServer": [],
+        "settingsAutomationFilterDiscordThreadChannel": [],
         "settingsAutomationFilterGmailSearch": [],
         "settingsAutomationFilterReleaseAtLeast": [],
         "settingsAutomationFilterRepository": [],

@@ -5556,6 +5556,10 @@
 "settingsAutomationEmpty" = "Todavía no hay automatizaciones. Crea una aquí o dile a tu primer oficial qué ejecutar y cuándo.";
 "settingsAutomationEnable" = "Activar…";
 "settingsAutomationEventAnswerChanged" = "Su respuesta cambia";
+"settingsAutomationEventDiscordDirectMessage" = "Le envías un mensaje directo al bot";
+"settingsAutomationEventDiscordMentioned" = "Alguien te menciona a ti o al bot";
+"settingsAutomationEventDiscordMessagePosted" = "Se publica un mensaje en un canal o un hilo";
+"settingsAutomationEventDiscordThreadOpened" = "Se abre un hilo o una publicación del foro";
 "settingsAutomationEventIn" = "%1$@ en %2$@";
 "settingsAutomationEventNotConnected" = "Una integración que ahora no está conectada";
 "settingsAutomationEventReleasePublished" = "Se publica una versión";
@@ -5568,6 +5572,10 @@
 "settingsAutomationEventWorkflowRunFinished" = "Termina una ejecución de un flujo de trabajo";
 "settingsAutomationEventWorkflowRunSucceeded" = "Una ejecución de un flujo de trabajo tiene éxito";
 "settingsAutomationEventsPreview" = "- (un resumen de cada evento que llegó)";
+"settingsAutomationFilterDiscordChannel" = "Canal o hilo (su ID o un enlace a él)";
+"settingsAutomationFilterDiscordFrom" = "De (el ID de un miembro o una mención, vacío para cualquiera)";
+"settingsAutomationFilterDiscordServer" = "Servidor (su ID o un enlace a algo en él, vacío para todos)";
+"settingsAutomationFilterDiscordThreadChannel" = "Canal de texto, de anuncios o de foro (su ID o un enlace a él)";
 "settingsAutomationFilterGmailSearch" = "Palabras de búsqueda (con el formato de Gmail, como from:ada@example.com; vacío para cada mensaje)";
 "settingsAutomationFilterReleaseAtLeast" = "Versión mínima (vacío para cualquier versión nueva)";
 "settingsAutomationFilterRepository" = "Repositorio (propietario/nombre)";

@@ -6255,6 +6255,10 @@
     <string name="settingsAutomationEmpty">아직 자동화가 없어요. 여기서 만들거나, 일등항해사에게 무엇을 언제 실행할지 말해 주세요.</string>
     <string name="settingsAutomationEnable">켜기…</string>
     <string name="settingsAutomationEventAnswerChanged">응답이 바뀔 때</string>
+    <string name="settingsAutomationEventDiscordDirectMessage">내가 봇에게 다이렉트 메시지를 보냄</string>
+    <string name="settingsAutomationEventDiscordMentioned">누군가 나 또는 봇을 멘션함</string>
+    <string name="settingsAutomationEventDiscordMessagePosted">채널이나 스레드에 메시지가 게시됨</string>
+    <string name="settingsAutomationEventDiscordThreadOpened">스레드나 포럼 게시물이 열림</string>
     <string name="settingsAutomationEventIn">%2$s의 %1$s</string>
     <string name="settingsAutomationEventNotConnected">지금 연결되지 않은 연동</string>
     <string name="settingsAutomationEventReleasePublished">릴리스가 게시됨</string>
@@ -6267,6 +6271,10 @@
     <string name="settingsAutomationEventWorkflowRunFinished">워크플로 실행이 끝남</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">워크플로 실행이 성공함</string>
     <string name="settingsAutomationEventsPreview">- (도착한 각 이벤트의 요약)</string>
+    <string name="settingsAutomationFilterDiscordChannel">채널 또는 스레드(ID 또는 해당 링크)</string>
+    <string name="settingsAutomationFilterDiscordFrom">보낸 사람(멤버 ID 또는 멘션, 비우면 누구나)</string>
+    <string name="settingsAutomationFilterDiscordServer">서버(ID 또는 서버 안의 링크, 비워 두면 모든 서버)</string>
+    <string name="settingsAutomationFilterDiscordThreadChannel">텍스트, 공지 또는 포럼 채널(ID 또는 해당 링크)</string>
     <string name="settingsAutomationFilterGmailSearch">검색어(Gmail 형식, 예: from:ada@example.com. 비워 두면 모든 메시지)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">최저 버전(비워 두면 모든 새 릴리스)</string>
     <string name="settingsAutomationFilterRepository">저장소(소유자/이름)</string>

@@ -5556,6 +5556,10 @@
 "settingsAutomationEmpty" = "Zatím žádné automatizace. Vytvořte si ji tady, nebo řekněte svému prvnímu důstojníkovi, co a kdy má spouštět.";
 "settingsAutomationEnable" = "Zapnout…";
 "settingsAutomationEventAnswerChanged" = "Jeho odpověď se změní";
+"settingsAutomationEventDiscordDirectMessage" = "Napíšete botovi přímou zprávu";
+"settingsAutomationEventDiscordMentioned" = "Někdo zmíní vás nebo bota";
+"settingsAutomationEventDiscordMessagePosted" = "V kanálu nebo vlákně se objeví zpráva";
+"settingsAutomationEventDiscordThreadOpened" = "Otevře se vlákno nebo příspěvek ve fóru";
 "settingsAutomationEventIn" = "%1$@ v integraci %2$@";
 "settingsAutomationEventNotConnected" = "Integrace, která teď není připojená";
 "settingsAutomationEventReleasePublished" = "Je zveřejněno vydání";
@@ -5568,6 +5572,10 @@
 "settingsAutomationEventWorkflowRunFinished" = "Běh workflow skončí";
 "settingsAutomationEventWorkflowRunSucceeded" = "Běh workflow uspěje";
 "settingsAutomationEventsPreview" = "- (shrnutí každé události, která dorazila)";
+"settingsAutomationFilterDiscordChannel" = "Kanál nebo vlákno (jeho ID nebo odkaz na něj)";
+"settingsAutomationFilterDiscordFrom" = "Od (ID člena nebo zmínka o něm, prázdné pro kohokoli)";
+"settingsAutomationFilterDiscordServer" = "Server (jeho ID nebo odkaz na místo v něm, prázdné pro každý)";
+"settingsAutomationFilterDiscordThreadChannel" = "Textový kanál, kanál oznámení nebo fórum (jeho ID nebo odkaz na něj)";
 "settingsAutomationFilterGmailSearch" = "Hledaná slova (ve tvaru, jaký používá Gmail, např. from:ada@example.com; prázdné pro každou zprávu)";
 "settingsAutomationFilterReleaseAtLeast" = "Nejnižší verze (prázdné pro každé nové vydání)";
 "settingsAutomationFilterRepository" = "Repozitář (vlastník/název)";

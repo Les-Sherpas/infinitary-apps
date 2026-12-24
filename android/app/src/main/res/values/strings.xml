@@ -6487,6 +6487,10 @@
     <string name="settingsAutomationEmpty">No automations yet. Make one here, or tell your first mate what to run and when.</string>
     <string name="settingsAutomationEnable">Turn on…</string>
     <string name="settingsAutomationEventAnswerChanged">Its answer changes</string>
+    <string name="settingsAutomationEventDiscordDirectMessage">You message the bot directly</string>
+    <string name="settingsAutomationEventDiscordMentioned">Someone mentions you or the bot</string>
+    <string name="settingsAutomationEventDiscordMessagePosted">A message is posted in a channel or thread</string>
+    <string name="settingsAutomationEventDiscordThreadOpened">A thread or forum post opens</string>
     <string name="settingsAutomationEventIn">%1$s in %2$s</string>
     <string name="settingsAutomationEventNotConnected">An integration not connected now</string>
     <string name="settingsAutomationEventReleasePublished">A release is published</string>
@@ -6499,6 +6503,10 @@
     <string name="settingsAutomationEventWorkflowRunFinished">A workflow run finishes</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">A workflow run succeeds</string>
     <string name="settingsAutomationEventsPreview">- (a summary of each event that arrived)</string>
+    <string name="settingsAutomationFilterDiscordChannel">Channel or thread (its ID or a link to it)</string>
+    <string name="settingsAutomationFilterDiscordFrom">From (a member\'s ID or mention, empty for anyone)</string>
+    <string name="settingsAutomationFilterDiscordServer">Server (its ID or a link into it, empty for every one)</string>
+    <string name="settingsAutomationFilterDiscordThreadChannel">Text, announcement or forum channel (its ID or a link to it)</string>
     <string name="settingsAutomationFilterGmailSearch">Search words (Gmail\'s own, such as from:ada@example.com; empty for every message)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Lowest version (empty for any new release)</string>
     <string name="settingsAutomationFilterRepository">Repository (owner/name)</string>

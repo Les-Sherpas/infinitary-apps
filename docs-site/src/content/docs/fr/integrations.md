@@ -412,10 +412,15 @@ Une ligne ouverte les liste avec la mention **signale**.
 - GitHub, GitLab, Bitbucket, Google et les outils en lecture seule d’un serveur MCP : **Sa réponse change**, pour une lecture que vous nommez, comme un chemin GitHub.
 - X : **Quelqu’un vous mentionne**, de n’importe qui ou d’un identifiant X que vous désignez.
 - Slack : **Quelqu’un répond dans un fil**, dans un fil que vous désignez par son lien ; **Un message est publié dans une conversation**, dans une conversation que vous désignez par son identifiant ou son lien ; et **Quelqu’un vous mentionne**, partout ou dans une conversation, un message direct qui vous est adressé comptant comme une mention.
+- Discord : **Un message est publié dans un salon ou un fil**, que vous désignez par son identifiant ou son lien ; **Un fil ou une publication de forum s’ouvre**, dans un salon textuel, d’annonces ou de forum que vous désignez ; **Quelqu’un vous mentionne ou mentionne le bot**, partout où le bot lit ou dans un serveur, une réponse à un message du bot comptant comme une mention ; et **Vous envoyez un message privé au bot**.
 
 Une automatisation Slack regarde toutes les deux minutes pour un fil ou une conversation et toutes les cinq pour les mentions, et vos propres messages ne la déclenchent jamais, pas plus que ceux de votre second et de votre équipage.
 Pour un fil ou une conversation, vous pouvez aussi désigner une personne, pour que seuls ses messages la déclenchent.
 Elle apprend où, qui, quand et le lien du message, jamais ses mots ; lire le message est une étape à part, qui vous demande d’abord comme toute autre.
+
+Une automatisation Discord regarde toutes les deux minutes pour les messages d’un salon et vos messages privés au bot, et toutes les cinq pour les fils et les mentions.
+Les messages du bot ne la déclenchent jamais, mais les vôtres oui, et pour un salon vous pouvez aussi désigner un membre, pour que seuls ses messages la déclenchent.
+Elle connaît le serveur, le salon, le fil, qui, quand et le lien du message, jamais les mots.
 
 Une automatisation X regarde toutes les cinq minutes, et vos propres publications ne la déclenchent jamais, pas plus que celles de votre second et de votre équipage.
 Elle apprend qui a publié, l’identifiant de la publication, quand et son lien, jamais les mots, et chaque publication qu’elle lit consomme vos crédits X.

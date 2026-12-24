@@ -178126,6 +178126,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its answer changes`;
   }
+  function settingsAutomationEventDiscordDirectMessage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ترسل رسالة مباشرة إلى البوت`;
+      case "cs":
+        return `Napíšete botovi přímou zprávu`;
+      case "de":
+        return `Du schreibst dem Bot eine Direktnachricht`;
+      case "es":
+        return `Le envías un mensaje directo al bot`;
+      case "fr":
+        return `Vous envoyez un message privé au bot`;
+      case "ja":
+        return `あなたがボットにダイレクトメッセージを送る`;
+      case "ko":
+        return `내가 봇에게 다이렉트 메시지를 보냄`;
+      case "pl":
+        return `Piszesz do bota wiadomość prywatną`;
+      case "pt-BR":
+        return `Você envia uma mensagem direta ao bot`;
+      case "ru":
+        return `Вы пишете боту в личные сообщения`;
+      case "vi":
+        return `Bạn nhắn tin trực tiếp cho bot`;
+      case "zh-Hans":
+        return `你给机器人发私信`;
+      case "zh-Hant":
+        return `你傳私人訊息給機器人`;
+      case "en-XA":
+        return `[Ýöû ɱéššáĝé ţĥé ƀöţ ðîŕéçţļý ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You message the bot directly‬`;
+    }
+    return `You message the bot directly`;
+  }
+  function settingsAutomationEventDiscordMentioned() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يذكرك أحدهم أو يذكر البوت`;
+      case "cs":
+        return `Někdo zmíní vás nebo bota`;
+      case "de":
+        return `Jemand erwähnt dich oder den Bot`;
+      case "es":
+        return `Alguien te menciona a ti o al bot`;
+      case "fr":
+        return `Quelqu’un vous mentionne ou mentionne le bot`;
+      case "ja":
+        return `誰かがあなたかボットをメンションする`;
+      case "ko":
+        return `누군가 나 또는 봇을 멘션함`;
+      case "pl":
+        return `Ktoś wspomina o tobie lub o bocie`;
+      case "pt-BR":
+        return `Alguém menciona você ou o bot`;
+      case "ru":
+        return `Кто-то упоминает вас или бота`;
+      case "vi":
+        return `Có người nhắc đến bạn hoặc bot`;
+      case "zh-Hans":
+        return `有人提及你或机器人`;
+      case "zh-Hant":
+        return `有人提及你或機器人`;
+      case "en-XA":
+        return `[Šöɱéöñé ɱéñţîöñš ýöû öŕ ţĥé ƀöţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Someone mentions you or the bot‬`;
+    }
+    return `Someone mentions you or the bot`;
+  }
+  function settingsAutomationEventDiscordMessagePosted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُنشر رسالة في قناة أو سلسلة`;
+      case "cs":
+        return `V kanálu nebo vlákně se objeví zpráva`;
+      case "de":
+        return `Eine Nachricht wird in einem Kanal oder Thread gepostet`;
+      case "es":
+        return `Se publica un mensaje en un canal o un hilo`;
+      case "fr":
+        return `Un message est publié dans un salon ou un fil`;
+      case "ja":
+        return `チャンネルかスレッドにメッセージが投稿される`;
+      case "ko":
+        return `채널이나 스레드에 메시지가 게시됨`;
+      case "pl":
+        return `Na kanale lub w wątku pojawia się wiadomość`;
+      case "pt-BR":
+        return `Uma mensagem é publicada em um canal ou tópico`;
+      case "ru":
+        return `В канале или ветке публикуется сообщение`;
+      case "vi":
+        return `Có tin nhắn được đăng trong một kênh hoặc chủ đề`;
+      case "zh-Hans":
+        return `有消息发布到频道或子区中`;
+      case "zh-Hant":
+        return `有訊息發布到頻道或討論串中`;
+      case "en-XA":
+        return `[Å ɱéššáĝé îš þöšţéð îñ á çĥáññéļ öŕ ţĥŕéáð ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A message is posted in a channel or thread‬`;
+    }
+    return `A message is posted in a channel or thread`;
+  }
+  function settingsAutomationEventDiscordThreadOpened() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُفتح سلسلة أو منشور في منتدى`;
+      case "cs":
+        return `Otevře se vlákno nebo příspěvek ve fóru`;
+      case "de":
+        return `Ein Thread oder Forumbeitrag wird eröffnet`;
+      case "es":
+        return `Se abre un hilo o una publicación del foro`;
+      case "fr":
+        return `Un fil ou une publication de forum s’ouvre`;
+      case "ja":
+        return `スレッドかフォーラム投稿が始まる`;
+      case "ko":
+        return `스레드나 포럼 게시물이 열림`;
+      case "pl":
+        return `Otwiera się wątek lub post na forum`;
+      case "pt-BR":
+        return `Um tópico ou uma publicação no fórum é aberto`;
+      case "ru":
+        return `Открывается ветка или публикация на форуме`;
+      case "vi":
+        return `Một chủ đề hoặc bài đăng diễn đàn được mở`;
+      case "zh-Hans":
+        return `有子区或论坛帖子开启`;
+      case "zh-Hant":
+        return `有討論串或論壇貼文開啟`;
+      case "en-XA":
+        return `[Å ţĥŕéáð öŕ ƒöŕûɱ þöšţ öþéñš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A thread or forum post opens‬`;
+    }
+    return `A thread or forum post opens`;
+  }
   function settingsAutomationEventIn(input2) {
     const event = input2.event;
     const integration = input2.integration;
@@ -178547,6 +178687,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮- (a summary of each event that arrived)‬`;
     }
     return `- (a summary of each event that arrived)`;
+  }
+  function settingsAutomationFilterDiscordChannel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القناة أو السلسلة (معرّفها أو رابط إليها)`;
+      case "cs":
+        return `Kanál nebo vlákno (jeho ID nebo odkaz na něj)`;
+      case "de":
+        return `Kanal oder Thread (die ID oder ein Link dorthin)`;
+      case "es":
+        return `Canal o hilo (su ID o un enlace a él)`;
+      case "fr":
+        return `Salon ou fil (son identifiant ou un lien vers lui)`;
+      case "ja":
+        return `チャンネルかスレッド（ID、またはそのリンク）`;
+      case "ko":
+        return `채널 또는 스레드(ID 또는 해당 링크)`;
+      case "pl":
+        return `Kanał lub wątek (jego identyfikator albo link do niego)`;
+      case "pt-BR":
+        return `Canal ou tópico (o ID dele ou um link para ele)`;
+      case "ru":
+        return `Канал или ветка (ID или ссылка)`;
+      case "vi":
+        return `Kênh hoặc chủ đề (ID của nó hoặc liên kết đến nó)`;
+      case "zh-Hans":
+        return `频道或子区（其 ID 或指向它的链接）`;
+      case "zh-Hant":
+        return `頻道或討論串（其 ID 或指向它的連結）`;
+      case "en-XA":
+        return `[Çĥáññéļ öŕ ţĥŕéáð (îţš ÎÐ öŕ á ļîñķ ţö îţ) ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Channel or thread (its ID or a link to it)‬`;
+    }
+    return `Channel or thread (its ID or a link to it)`;
+  }
+  function settingsAutomationFilterDiscordFrom() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من (معرّف عضو أو إشارة إليه، فارغ لأي شخص)`;
+      case "cs":
+        return `Od (ID člena nebo zmínka o něm, prázdné pro kohokoli)`;
+      case "de":
+        return `Von (die ID eines Mitglieds oder eine Erwähnung, leer für alle)`;
+      case "es":
+        return `De (el ID de un miembro o una mención, vacío para cualquiera)`;
+      case "fr":
+        return `De (l’identifiant d’un membre ou une mention, vide pour tout le monde)`;
+      case "ja":
+        return `送信者（メンバーの ID かメンション。空なら誰でも）`;
+      case "ko":
+        return `보낸 사람(멤버 ID 또는 멘션, 비우면 누구나)`;
+      case "pl":
+        return `Od (identyfikator członka lub wzmianka o nim, puste – ktokolwiek)`;
+      case "pt-BR":
+        return `De (o ID de um membro ou uma menção, vazio para qualquer pessoa)`;
+      case "ru":
+        return `От кого (ID участника или упоминание, пусто — от любого)`;
+      case "vi":
+        return `Từ (ID của một thành viên hoặc lượt nhắc đến họ, để trống cho bất kỳ ai)`;
+      case "zh-Hans":
+        return `来自（成员 ID 或提及，留空表示任何人）`;
+      case "zh-Hant":
+        return `來自（成員 ID 或提及，留空表示任何人）`;
+      case "en-XA":
+        return `[Ƒŕöɱ (á ɱéɱƀéŕ'š ÎÐ öŕ ɱéñţîöñ, éɱþţý ƒöŕ áñýöñé) ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮From (a member's ID or mention, empty for anyone)‬`;
+    }
+    return `From (a member's ID or mention, empty for anyone)`;
+  }
+  function settingsAutomationFilterDiscordServer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخادم (معرّفه أو رابط إلى مكان فيه، اتركه فارغًا لكل الخوادم)`;
+      case "cs":
+        return `Server (jeho ID nebo odkaz na místo v něm, prázdné pro každý)`;
+      case "de":
+        return `Server (die ID oder ein Link hinein, leer für alle)`;
+      case "es":
+        return `Servidor (su ID o un enlace a algo en él, vacío para todos)`;
+      case "fr":
+        return `Serveur (son identifiant ou un lien vers un endroit du serveur, vide pour tous)`;
+      case "ja":
+        return `サーバー（ID、またはその中へのリンク。空欄ならすべて）`;
+      case "ko":
+        return `서버(ID 또는 서버 안의 링크, 비워 두면 모든 서버)`;
+      case "pl":
+        return `Serwer (jego identyfikator albo link do miejsca na nim, puste – każdy)`;
+      case "pt-BR":
+        return `Servidor (o ID dele ou um link para algo nele, vazio para todos)`;
+      case "ru":
+        return `Сервер (ID или ссылка на что-то на нём, пусто — любой)`;
+      case "vi":
+        return `Máy chủ (ID của nó hoặc liên kết đến một nơi trong đó, để trống cho mọi máy chủ)`;
+      case "zh-Hans":
+        return `服务器（其 ID 或指向其中内容的链接，留空则为所有服务器）`;
+      case "zh-Hant":
+        return `伺服器（其 ID 或指向其中內容的連結，留空則為所有伺服器）`;
+      case "en-XA":
+        return `[Šéŕṽéŕ (îţš ÎÐ öŕ á ļîñķ îñţö îţ, éɱþţý ƒöŕ éṽéŕý öñé) ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Server (its ID or a link into it, empty for every one)‬`;
+    }
+    return `Server (its ID or a link into it, empty for every one)`;
+  }
+  function settingsAutomationFilterDiscordThreadChannel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قناة نصية أو قناة إعلانات أو منتدى (معرّفها أو رابط إليها)`;
+      case "cs":
+        return `Textový kanál, kanál oznámení nebo fórum (jeho ID nebo odkaz na něj)`;
+      case "de":
+        return `Text-, Ankündigungs- oder Forumkanal (die ID oder ein Link dorthin)`;
+      case "es":
+        return `Canal de texto, de anuncios o de foro (su ID o un enlace a él)`;
+      case "fr":
+        return `Salon textuel, d’annonces ou de forum (son identifiant ou un lien vers lui)`;
+      case "ja":
+        return `テキスト、アナウンス、フォーラムのチャンネル（ID、またはそのリンク）`;
+      case "ko":
+        return `텍스트, 공지 또는 포럼 채널(ID 또는 해당 링크)`;
+      case "pl":
+        return `Kanał tekstowy, ogłoszeniowy lub forum (jego identyfikator albo link do niego)`;
+      case "pt-BR":
+        return `Canal de texto, de anúncios ou de fórum (o ID dele ou um link para ele)`;
+      case "ru":
+        return `Текстовый канал, канал объявлений или форум (ID или ссылка)`;
+      case "vi":
+        return `Kênh văn bản, thông báo hoặc diễn đàn (ID của nó hoặc liên kết đến nó)`;
+      case "zh-Hans":
+        return `文字、公告或论坛频道（其 ID 或指向它的链接）`;
+      case "zh-Hant":
+        return `文字、公告或論壇頻道（其 ID 或指向它的連結）`;
+      case "en-XA":
+        return `[Ţéẋţ, áññöûñçéɱéñţ öŕ ƒöŕûɱ çĥáññéļ (îţš ÎÐ öŕ á ļîñķ ţö îţ) ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Text, announcement or forum channel (its ID or a link to it)‬`;
+    }
+    return `Text, announcement or forum channel (its ID or a link to it)`;
   }
   function settingsAutomationFilterGmailSearch() {
     switch (currentLanguage()) {
@@ -322090,6 +322370,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationEmpty,
     settingsAutomationEnable,
     settingsAutomationEventAnswerChanged,
+    settingsAutomationEventDiscordDirectMessage,
+    settingsAutomationEventDiscordMentioned,
+    settingsAutomationEventDiscordMessagePosted,
+    settingsAutomationEventDiscordThreadOpened,
     settingsAutomationEventIn,
     settingsAutomationEventNotConnected,
     settingsAutomationEventReleasePublished,
@@ -322102,6 +322386,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationEventWorkflowRunFinished,
     settingsAutomationEventWorkflowRunSucceeded,
     settingsAutomationEventsPreview,
+    settingsAutomationFilterDiscordChannel,
+    settingsAutomationFilterDiscordFrom,
+    settingsAutomationFilterDiscordServer,
+    settingsAutomationFilterDiscordThreadChannel,
     settingsAutomationFilterGmailSearch,
     settingsAutomationFilterReleaseAtLeast,
     settingsAutomationFilterRepository,
@@ -330169,6 +330457,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationEmpty": [],
     "settingsAutomationEnable": [],
     "settingsAutomationEventAnswerChanged": [],
+    "settingsAutomationEventDiscordDirectMessage": [],
+    "settingsAutomationEventDiscordMentioned": [],
+    "settingsAutomationEventDiscordMessagePosted": [],
+    "settingsAutomationEventDiscordThreadOpened": [],
     "settingsAutomationEventIn": ["event", "integration"],
     "settingsAutomationEventNotConnected": [],
     "settingsAutomationEventReleasePublished": [],
@@ -330181,6 +330473,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationEventWorkflowRunFinished": [],
     "settingsAutomationEventWorkflowRunSucceeded": [],
     "settingsAutomationEventsPreview": [],
+    "settingsAutomationFilterDiscordChannel": [],
+    "settingsAutomationFilterDiscordFrom": [],
+    "settingsAutomationFilterDiscordServer": [],
+    "settingsAutomationFilterDiscordThreadChannel": [],
     "settingsAutomationFilterGmailSearch": [],
     "settingsAutomationFilterReleaseAtLeast": [],
     "settingsAutomationFilterRepository": [],

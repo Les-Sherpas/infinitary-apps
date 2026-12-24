@@ -6255,6 +6255,10 @@
     <string name="settingsAutomationEmpty">Chưa có tự động hóa nào. Hãy tạo tại đây, hoặc nói với thuyền phó cần chạy việc gì và vào lúc nào.</string>
     <string name="settingsAutomationEnable">Bật…</string>
     <string name="settingsAutomationEventAnswerChanged">Câu trả lời của nó thay đổi</string>
+    <string name="settingsAutomationEventDiscordDirectMessage">Bạn nhắn tin trực tiếp cho bot</string>
+    <string name="settingsAutomationEventDiscordMentioned">Có người nhắc đến bạn hoặc bot</string>
+    <string name="settingsAutomationEventDiscordMessagePosted">Có tin nhắn được đăng trong một kênh hoặc chủ đề</string>
+    <string name="settingsAutomationEventDiscordThreadOpened">Một chủ đề hoặc bài đăng diễn đàn được mở</string>
     <string name="settingsAutomationEventIn">%1$s trong %2$s</string>
     <string name="settingsAutomationEventNotConnected">Một tích hợp hiện chưa kết nối</string>
     <string name="settingsAutomationEventReleasePublished">Có bản phát hành mới</string>
@@ -6267,6 +6271,10 @@
     <string name="settingsAutomationEventWorkflowRunFinished">Một lần chạy workflow kết thúc</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Một lần chạy workflow thành công</string>
     <string name="settingsAutomationEventsPreview">- (tóm tắt từng sự kiện đã đến)</string>
+    <string name="settingsAutomationFilterDiscordChannel">Kênh hoặc chủ đề (ID của nó hoặc liên kết đến nó)</string>
+    <string name="settingsAutomationFilterDiscordFrom">Từ (ID của một thành viên hoặc lượt nhắc đến họ, để trống cho bất kỳ ai)</string>
+    <string name="settingsAutomationFilterDiscordServer">Máy chủ (ID của nó hoặc liên kết đến một nơi trong đó, để trống cho mọi máy chủ)</string>
+    <string name="settingsAutomationFilterDiscordThreadChannel">Kênh văn bản, thông báo hoặc diễn đàn (ID của nó hoặc liên kết đến nó)</string>
     <string name="settingsAutomationFilterGmailSearch">Từ khóa tìm kiếm (theo cú pháp của Gmail, ví dụ from:ada@example.com; để trống để nhận mọi thư)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Phiên bản thấp nhất (để trống cho mọi bản phát hành mới)</string>
     <string name="settingsAutomationFilterRepository">Kho lưu trữ (chủ sở hữu/tên)</string>

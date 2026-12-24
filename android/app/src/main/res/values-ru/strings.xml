@@ -6951,6 +6951,10 @@
     <string name="settingsAutomationEmpty">Автоматизаций пока нет. Создайте её здесь или скажите старпому, что и когда запускать.</string>
     <string name="settingsAutomationEnable">Включить…</string>
     <string name="settingsAutomationEventAnswerChanged">Его ответ меняется</string>
+    <string name="settingsAutomationEventDiscordDirectMessage">Вы пишете боту в личные сообщения</string>
+    <string name="settingsAutomationEventDiscordMentioned">Кто-то упоминает вас или бота</string>
+    <string name="settingsAutomationEventDiscordMessagePosted">В канале или ветке публикуется сообщение</string>
+    <string name="settingsAutomationEventDiscordThreadOpened">Открывается ветка или публикация на форуме</string>
     <string name="settingsAutomationEventIn">%1$s в %2$s</string>
     <string name="settingsAutomationEventNotConnected">Интеграция, которая сейчас не подключена</string>
     <string name="settingsAutomationEventReleasePublished">Опубликован релиз</string>
@@ -6963,6 +6967,10 @@
     <string name="settingsAutomationEventWorkflowRunFinished">Выполнение рабочего процесса завершено</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Выполнение рабочего процесса завершилось успешно</string>
     <string name="settingsAutomationEventsPreview">- (сводка по каждому пришедшему событию)</string>
+    <string name="settingsAutomationFilterDiscordChannel">Канал или ветка (ID или ссылка)</string>
+    <string name="settingsAutomationFilterDiscordFrom">От кого (ID участника или упоминание, пусто — от любого)</string>
+    <string name="settingsAutomationFilterDiscordServer">Сервер (ID или ссылка на что-то на нём, пусто — любой)</string>
+    <string name="settingsAutomationFilterDiscordThreadChannel">Текстовый канал, канал объявлений или форум (ID или ссылка)</string>
     <string name="settingsAutomationFilterGmailSearch">Слова для поиска (в синтаксисе Gmail, например from:ada@example.com; пусто — все письма)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Наименьшая версия (пусто — любой новый релиз)</string>
     <string name="settingsAutomationFilterRepository">Репозиторий (владелец/название)</string>

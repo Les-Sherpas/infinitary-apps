@@ -5556,6 +5556,10 @@
 "settingsAutomationEmpty" = "還沒有自動化。在這裡新增一個，或告訴你的大副要執行什麼、什麼時候執行。";
 "settingsAutomationEnable" = "開啟…";
 "settingsAutomationEventAnswerChanged" = "其回答有所變化";
+"settingsAutomationEventDiscordDirectMessage" = "你傳私人訊息給機器人";
+"settingsAutomationEventDiscordMentioned" = "有人提及你或機器人";
+"settingsAutomationEventDiscordMessagePosted" = "有訊息發布到頻道或討論串中";
+"settingsAutomationEventDiscordThreadOpened" = "有討論串或論壇貼文開啟";
 "settingsAutomationEventIn" = "%2$@ 中的 %1$@";
 "settingsAutomationEventNotConnected" = "目前未連結的整合";
 "settingsAutomationEventReleasePublished" = "發布了新版本";
@@ -5568,6 +5572,10 @@
 "settingsAutomationEventWorkflowRunFinished" = "工作流程執行完成";
 "settingsAutomationEventWorkflowRunSucceeded" = "工作流程執行成功";
 "settingsAutomationEventsPreview" = "- （每個到達事件的摘要）";
+"settingsAutomationFilterDiscordChannel" = "頻道或討論串（其 ID 或指向它的連結）";
+"settingsAutomationFilterDiscordFrom" = "來自（成員 ID 或提及，留空表示任何人）";
+"settingsAutomationFilterDiscordServer" = "伺服器（其 ID 或指向其中內容的連結，留空則為所有伺服器）";
+"settingsAutomationFilterDiscordThreadChannel" = "文字、公告或論壇頻道（其 ID 或指向它的連結）";
 "settingsAutomationFilterGmailSearch" = "搜尋字詞（Gmail 自己的格式，例如 from:ada@example.com；留空則接收每封郵件）";
 "settingsAutomationFilterReleaseAtLeast" = "最低版本（留空則接收任何新版本）";
 "settingsAutomationFilterRepository" = "存放庫（擁有者/名稱）";
