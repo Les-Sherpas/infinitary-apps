@@ -65,6 +65,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -75,6 +76,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
@@ -144,6 +146,24 @@ internal fun escapeOrBackCloses(onClose: () -> Unit): Modifier {
  * to right with its line numbers first.
  */
 internal fun TextStyle.ownDirection() = copy(textDirection = TextDirection.Content)
+
+/**
+ * [ownDirection] for words set among the app's own, such as a crewmate's line beside its label: every line still begins
+ * at the app's leading side, as the iPhone's does.
+ */
+@Composable
+internal fun TextStyle.ownDirectionFromLeading() = ownDirection().copy(textAlign = leadingSide())
+
+/**
+ * The side of the screen the app's language reads from. Compose's `TextAlign.Start` is the side a text's own words read
+ * from, so under [ownDirection] it would put an English line at the left in Arabic.
+ */
+@Composable
+internal fun leadingSide() = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left
+
+/** The side of the screen the app's language reads toward, across from [leadingSide]. */
+@Composable
+internal fun trailingSide() = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Left else TextAlign.Right
 
 /**
  * A viewer's head: its title in the middle and Done at the trailing edge. Done is measured first, since its words grow
