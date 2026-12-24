@@ -690,7 +690,7 @@ jobs:
     # label GitHub hands a new runner a job of its own choosing, whichever
     # job the service started it for.
     runs-on: ${{ vars.WINDOWS_CLEAN_RUNNER || (inputs.queue == 'release' && 'shell-pc-win11-release') || (inputs.queue == 'batch' && 'shell-pc-win11-batch') || fromJSON(vars.MAC_QUEUES || '{}')[format('windows_11_{0}', inputs.priority)] || 'shell-pc-win11' }}
-    # The installer journey's 45 minutes, or the card overlay's 20 after its
+    # The installer journey's 55 minutes, or the card overlay's 20 after its
     # own install, with room.
     timeout-minutes: 80
     # Reads the installer from the run that keeps it, which for a request

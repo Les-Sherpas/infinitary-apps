@@ -2833,6 +2833,18 @@
     <string name="feedRunsOnHere">Projekt %3$s działa teraz na komputerze %1$s. Jego następne zadanie uruchomi się %2$s.</string>
     <string name="feedRunsOnThere">Projekt %1$s działa teraz %2$s. Jego następne zadanie uruchomi się tam; to już uruchomione zakończy się tam, gdzie się zaczęło.</string>
     <string name="feedServerReason">%1$s · Odpowiedź serwera: %2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="one">%1$s: przez %2$s minutę nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.</item>
+        <item quantity="few">%1$s: przez %2$s minuty nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.</item>
+        <item quantity="many">%1$s: przez %2$s minut nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.</item>
+        <item quantity="other">%1$s: przez %2$s minuty nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="one">%1$s: system wstrzymał Infinitary na %2$s minutę. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.</item>
+        <item quantity="few">%1$s: system wstrzymał Infinitary na %2$s minuty. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.</item>
+        <item quantity="many">%1$s: system wstrzymał Infinitary na %2$s minut. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.</item>
+        <item quantity="other">%1$s: system wstrzymał Infinitary na %2$s minuty. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.</item>
+    </plurals>
     <string name="feedSignedOff">Członek załogi zamknął odpowiedź po twojej odpowiedzi w jej wątku</string>
     <string name="feedStarted">Uruchomione</string>
     <string name="feedStopped">Zatrzymane</string>

@@ -75,6 +75,7 @@ Until it is made, Infinitary's work is read where it is, in Firstmate 3000's fol
 | `automatic-startup.json` | The last Linux automatic-startup outcome, which an explicit worker reports on reconnect; kept separately so an older app can still read and remove its installed service |
 | `work.log` | Notes about the conversations held here, and every console note, which Terminal never shows |
 | `service.log` | What the run the background started says |
+| `silence-guard.json`, `guard.log` | When the guard outside the run last ended it and what the home has not heard of yet, and the guard's own notes (`docs/run.md`, "When the system pauses it") |
 | `logs/` | `claude-renewals.jsonl`, how each Claude sign-in renewal here ended, newest 200, never sent, written by `ClaudeRenewalRecord` (`docs/claude-renew-probe.md`, "The record"); a removal takes it |
 | `display.auth` | On Linux, the key to the work mode's own display (below, "No screen needed"), with `display.auth.<process>.part` beside it where a start ended between writing its key and removing that file; the files command refuses both (`docs/files.md`, "What is refused"), the one-time move leaves both behind, a first mate taking over keeps the key in place and sets the part files aside (`docs/devices.md`, "The work already there") and a removal takes both |
 | `chromium/` | What Electron itself writes, even with no window, kept out of the app's own userData; the task browsers' kept profile lives there, the built-in engine's partition and Chrome's `task-browser-chrome-kept` folder, holding the sites the captain signed in to on this computer (`docs/task-browser.md`, "Signed-in sites") |
@@ -272,6 +273,7 @@ One seam sets it up, stops and starts its run, says whether it runs and takes it
 The program it starts is the one that started the join - this computer's own app for another user here, the kept copy in `app/` on another computer, a Mac's bundle or a Linux AppImage (`fetchedLauncher`) - as it starts again past its next update (`appLauncher`, `src/core/helper/launcher.ts`): a Mac's app or a Linux package's own program, never the Ubuntu, Fedora or Arch package's launcher, which the person's own starts use (`docs/linux-packages.md`, "The sandbox"), the AppImage file rather than the folder its runtime mounted for one run, and on NixOS the command its profile puts on the search path rather than one version's place in the store.
 A removal that could not finish keeps the agent, which runs again and finishes it (below, "Removed").
 What it says goes to `service.log`.
+A guard outside the run wakes it when the system pauses it, and ends a run the background started, once, when nothing in it runs (`docs/run.md`, "When the system pauses it").
 `installed.json` records the agent - its label and its file - and the kept copy, so a removal takes away exactly those.
 Nothing needs an administrator, and nothing runs as anyone but that user.
 

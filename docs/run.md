@@ -495,6 +495,39 @@ While the first mate is out of reach the window reads the command's own records 
 - A launch with an isolated data folder quits where the app would start itself again, for whatever started it; a development one notes the words it would start with in the file `INFINITARY_RELAUNCH_NOTE` names.
 - A development run may stand in the start entry with a file named by `INFINITARY_RUN_START_ENTRY` and its wait with `INFINITARY_RUN_RESTART_WAIT_MS`, and the wait for a running command to answer with `INFINITARY_RUN_ANSWER_WAIT_MS`, and a development run's command holds its note back while the file `INFINITARY_RUN_NOTE_HOLD` names is there, and its core's start while the file `INFINITARY_RUN_START_HOLD` names is there, and its started core's return to the startup while the file `INFINITARY_RUN_STARTED_HOLD` names is there, each writing that name with `.reached` after it once held and with `.stopping` after it once a stop was taken while it holds; a development window answers no launch, as one from before windows answered, with `INFINITARY_ANSWERS_NO_LAUNCH` set to 1; an installed app reads none of them.
 
+## When the system pauses it
+
+macOS can pause a whole program by itself, as it did to a first mate while the disk was full: its state still reads running, it uses no processor time, and nothing inside it can notice.
+A guard outside the server (`src/core/silence/`) wakes it, and restarts it only when nothing in it runs (the captain on INF-17278: "this should only happen when we're 100% sure the app is indeed bricked").
+Every installed app starts one beside `<app> run` and beside `<app> work run`, on Mac, Linux and Windows; a window that runs its own first mate has none, since the person sits before it.
+
+- **Its own process.**
+  The guard is a utility process (`src/main/host/silenceGuardProcess.ts` starts `guardProcess.ts`), which the system leaves running when it pauses the server, and it ends with the server.
+  One that ends by itself is started again a minute later.
+- **What it hears.**
+  The server's main thread sends a beat every 5 seconds, with the count of a second thread that does nothing but tick, so a stuck main thread still uses processor time.
+  At rest the guard only moves a timer at each beat; 10 seconds without one, it looks at the server every 5 seconds until it answers.
+- **What it reads.**
+  Processor time at the system's full precision: nanoseconds on a Mac (`proc_pid_rusage`) and per thread on Linux (`schedstat`), and processor cycles on Windows (`QueryProcessCycleTime`), compared only for equality.
+  A reading that was never seen to move while the server ran is not trusted, and then nothing is done.
+  Every reading, wake and end first checks the process by its birth, so a later program under its number is never touched.
+- **A wake** (`nextSilence` in `rule.ts`): after 60 seconds without a beat, the last 45 with no processor time, and again each minute.
+  It is a continue signal on a Mac and Linux, a resume on Windows, and on Linux also a thaw of the server's own control group where that is frozen.
+  It does nothing to a server that runs, and a server stopped by a signal or held by a debugger is left as the person put it.
+- **A restart** needs every one of these at every look for 5 minutes: no processor time used, not stopped by a signal, the guard's own looks on time, the data folder taking a file and giving it back, the second thread ticking before the silence, and three wakes that changed nothing.
+  A look that comes late, as after the computer slept, starts the 5 minutes again.
+  The guard writes the restart down first, makes sure something will start the server again, looks once more, asks through the force stop ("When the command stops") where the run reads one, and ends the process itself only without an answer. launchd and systemd start the server again by themselves; on Windows a program of the guard's own waits for the server to be gone and then runs the home's Task Scheduler entry.
+  After one restart, the next within the hour is left to the person, under the notice's Restart it.
+- **Never restarted**: a server whose main thread is stuck or busy, since it uses processor time, and one started by hand, which nothing would start again.
+- **What Activity says.**
+  Each silence that a wake ended, and each restart, is one line with how long it lasted (`server_silent`).
+  The guard keeps it in `silence-guard.json` in the data folder until the server, or for a computer that runs work its home (`inf:work:silent`), has it; its own notes go to `guard.log` there.
+- **What it cannot tell.**
+  A program that suspends the server through the system's own call, as Process Explorer's Suspend does, looks the same as the system's pause.
+  On Linux a group frozen above the server's own, or one that holds the guard too, stays frozen.
+
+A development run has no guard unless `INFINITARY_SILENCE_GUARD` says how many times faster than real it counts, 1 for real time.
+
 ## Starting at boot
 
 `<app> start-at-boot` sets the usual start at boot up for this account: on Linux it writes what the account may and prints the one line an administrator runs (INF-1228's approved plan, piece 7, the captain's answer boot=both; piece 5 of INF-1352's plan), and on a Mac it needs no administrator (INF-1659).
@@ -605,3 +638,5 @@ Its second test, against a first mate with its window, also opens that computer'
 `src/main/runStatus.test.ts` holds the account path a run hands to its host and the status it returns without guessing.
 `src/main/host/claudeKeychainAccess.integration.test.ts` checks real unlocked, locked and missing disposable stores through the child process; `keychainProcess.integration.test.ts` proves a blocked status call leaves its parent responsive.
 `src/core/connection/connection.reach.test.ts`, `src/shared/ipc.test.ts`, `src/core/devices/homeLink.test.ts`, `src/main/shell.test.ts` and `src/core/core.connection.test.ts` hold what such a view may ask and is refused, the welcome's field, a replayed page left unopened, and the page the real core sends instead of opening it; `src/renderer/src/devices/viewWords.test.tsx`, `src/renderer/src/settings/SettingsScreen.test.tsx` and `src/renderer/src/app/commandRefusals.test.ts` hold the sections, words and commands.
+`tests/e2e/silence-guard.spec.ts` pauses the built app's own run through this system's own pause, with the guard counting ten times as fast: paused once, it goes on in the same process with the turn it was in; paused past every wake, it is ended once and its service manager starts it again, and within the hour it is only woken; stuck, busy or stopped with a signal, it is left alone; and a computer that runs work does the same, with its name in the home's Activity.
+`src/core/silence/guardProcess.integration.test.ts` does it to small real programs on a Mac, Linux and Windows, and `src/core/silence/rule.bounded.test.ts` tries the rule in every order of up to 7 looks.

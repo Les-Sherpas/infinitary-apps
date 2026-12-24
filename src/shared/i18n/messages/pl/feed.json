@@ -210,6 +210,20 @@
   "feedRunsOnHere": "Projekt {name} działa teraz na komputerze {computer}. Jego następne zadanie uruchomi się {here}.",
   "feedRunsOnThere": "Projekt {name} działa teraz {where}. Jego następne zadanie uruchomi się tam; to już uruchomione zakończy się tam, gdzie się zaczęło.",
   "feedServerReason": "{line} · Odpowiedź serwera: {reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "one": "{computer}: przez {minutes} minutę nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.",
+    "few": "{computer}: przez {minutes} minuty nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.",
+    "many": "{computer}: przez {minutes} minut nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.",
+    "other": "{computer}: przez {minutes} minuty nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie."
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "one": "{computer}: system wstrzymał Infinitary na {minutes} minutę. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.",
+    "few": "{computer}: system wstrzymał Infinitary na {minutes} minuty. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.",
+    "many": "{computer}: system wstrzymał Infinitary na {minutes} minut. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.",
+    "other": "{computer}: system wstrzymał Infinitary na {minutes} minuty. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła."
+  },
   "feedSignedOff": "Członek załogi zamknął odpowiedź po twojej odpowiedzi w jej wątku",
   "feedStarted": "Uruchomione",
   "feedStopped": "Zatrzymane",

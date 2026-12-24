@@ -200,6 +200,16 @@
   "feedRunsOnHere": "{name} runs on {computer} now. Its next task starts {here}.",
   "feedRunsOnThere": "{name} runs {where} now. Its next task starts there; one already running finishes where it started.",
   "feedServerReason": "{line} · The server said: {reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "one": "Nothing in Infinitary ran on {computer} for {minutes} minute, and waking it did not help, so it was restarted.",
+    "other": "Nothing in Infinitary ran on {computer} for {minutes} minutes, and waking it did not help, so it was restarted."
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "one": "The system paused Infinitary on {computer} for {minutes} minute. It was woken and carried on where it stopped.",
+    "other": "The system paused Infinitary on {computer} for {minutes} minutes. It was woken and carried on where it stopped."
+  },
   "feedSignedOff": "Its crewmate signed the answer off under your reply",
   "feedStarted": "Started",
   "feedStopped": "Stopped",

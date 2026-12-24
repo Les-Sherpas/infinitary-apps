@@ -106,6 +106,7 @@ enum FeedChange: String {
     case `device_ability` = "device_ability"
     case `device_scheduler` = "device_scheduler"
     case `device_reset_removal` = "device_reset_removal"
+    case `server_silent` = "server_silent"
     case `device_signed_in` = "device_signed_in"
     case `device_signed_out` = "device_signed_out"
     case `turn_failed` = "turn_failed"

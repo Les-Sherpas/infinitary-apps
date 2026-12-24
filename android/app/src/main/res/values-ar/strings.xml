@@ -3019,6 +3019,22 @@
     <string name="feedRunsOnHere">يعمل %3$s الآن على %1$s. تبدأ مهمته التالية %2$s.</string>
     <string name="feedRunsOnThere">يعمل %1$s الآن %2$s. تبدأ مهمته التالية هناك؛ والمهمة التي بدأت بالفعل تنتهي حيث بدأت.</string>
     <string name="feedServerReason">%1$s · قال الخادم: %2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="zero">لم يعمل أي شيء في Infinitary على %1$s لمدة %2$s دقيقة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</item>
+        <item quantity="one">لم يعمل أي شيء في Infinitary على %1$s لمدة دقيقة واحدة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</item>
+        <item quantity="two">لم يعمل أي شيء في Infinitary على %1$s لمدة دقيقتين، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</item>
+        <item quantity="few">لم يعمل أي شيء في Infinitary على %1$s لمدة %2$s دقائق، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</item>
+        <item quantity="many">لم يعمل أي شيء في Infinitary على %1$s لمدة %2$s دقيقة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</item>
+        <item quantity="other">لم يعمل أي شيء في Infinitary على %1$s لمدة %2$s دقيقة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="zero">أوقف النظام Infinitary مؤقتًا على %1$s لمدة %2$s دقيقة. ثم أُيقظ وتابع من حيث توقف.</item>
+        <item quantity="one">أوقف النظام Infinitary مؤقتًا على %1$s لمدة دقيقة واحدة. ثم أُيقظ وتابع من حيث توقف.</item>
+        <item quantity="two">أوقف النظام Infinitary مؤقتًا على %1$s لمدة دقيقتين. ثم أُيقظ وتابع من حيث توقف.</item>
+        <item quantity="few">أوقف النظام Infinitary مؤقتًا على %1$s لمدة %2$s دقائق. ثم أُيقظ وتابع من حيث توقف.</item>
+        <item quantity="many">أوقف النظام Infinitary مؤقتًا على %1$s لمدة %2$s دقيقة. ثم أُيقظ وتابع من حيث توقف.</item>
+        <item quantity="other">أوقف النظام Infinitary مؤقتًا على %1$s لمدة %2$s دقيقة. ثم أُيقظ وتابع من حيث توقف.</item>
+    </plurals>
     <string name="feedSignedOff">اختتم فرد الطاقم الإجابة بعد ردّك تحتها</string>
     <string name="feedStarted">بدأت</string>
     <string name="feedStopped">توقفت</string>

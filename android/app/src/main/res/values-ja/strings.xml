@@ -2554,6 +2554,12 @@
     <string name="feedRunsOnHere">%3$s は今後 %1$s で実行されます。次のタスクは%2$s開始します。</string>
     <string name="feedRunsOnThere">%1$s は今後%2$s実行されます。次のタスクはそちらで開始し、実行中のタスクは開始した場所で完了します。</string>
     <string name="feedServerReason">%1$s · サーバーの説明：%2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="other">%1$sで、Infinitary の処理が %2$s 分間まったく動かず、再開もできなかったため、再起動しました。</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="other">%1$sで、システムが Infinitary を %2$s 分間一時停止していました。再開させ、止まったところから続いています。</item>
+    </plurals>
     <string name="feedSignedOff">あなたの返信を受けて、担当の乗組員が回答を締めくくりました</string>
     <string name="feedStarted">開始</string>
     <string name="feedStopped">停止</string>

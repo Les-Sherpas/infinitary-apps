@@ -1305,6 +1305,34 @@
       <string>修正了 %1$ld 次，檢查仍未通過，大副會問你接下來怎麼做</string>
     </dict>
   </dict>
+  <key>feedServerRestarted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Infinitary 在%1$@上有 %2$ld 分鐘完全沒有執行，喚醒也不起作用，因此已重新啟動。</string>
+    </dict>
+  </dict>
+  <key>feedServerWoken</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>系統在%1$@上把 Infinitary 暫停了 %2$ld 分鐘。它已被喚醒，並從停下的地方繼續。</string>
+    </dict>
+  </dict>
   <key>feedTagCheckFinished</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

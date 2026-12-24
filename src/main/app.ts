@@ -1225,6 +1225,7 @@ export async function startApp(
           // accepted (tests/e2e/run-command.spec.ts), marked reached as the start's hold is.
           await devHold("RUN_STARTED_HOLD");
           capabilities.started?.(core);
+          life.guardTells(core.services.broadcastEvent);
           // A window that runs its own first mate is connected to it once its core started.
           if (!windowless) launchMarks.mark("firstMateConnected");
           return core;

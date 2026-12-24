@@ -1863,6 +1863,46 @@
       <string>%1$ld naprawy nie doprowadziło do zaliczenia kontroli – twój pierwszy oficer zapyta cię, co robić</string>
     </dict>
   </dict>
+  <key>feedServerRestarted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$@: przez %2$ld minutę nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.</string>
+      <key>few</key>
+      <string>%1$@: przez %2$ld minuty nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.</string>
+      <key>many</key>
+      <string>%1$@: przez %2$ld minut nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.</string>
+      <key>other</key>
+      <string>%1$@: przez %2$ld minuty nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.</string>
+    </dict>
+  </dict>
+  <key>feedServerWoken</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$@: system wstrzymał Infinitary na %2$ld minutę. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.</string>
+      <key>few</key>
+      <string>%1$@: system wstrzymał Infinitary na %2$ld minuty. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.</string>
+      <key>many</key>
+      <string>%1$@: system wstrzymał Infinitary na %2$ld minut. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.</string>
+      <key>other</key>
+      <string>%1$@: system wstrzymał Infinitary na %2$ld minuty. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.</string>
+    </dict>
+  </dict>
   <key>feedTagCheckFinished</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

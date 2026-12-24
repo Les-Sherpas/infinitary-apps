@@ -2833,6 +2833,18 @@
     <string name="feedRunsOnHere">Projekt %3$s teď běží na počítači %1$s. Jeho další úkol se spustí %2$s.</string>
     <string name="feedRunsOnThere">Projekt %1$s teď běží %2$s. Jeho další úkol se spustí tam; už běžící úkol se dokončí tam, kde začal.</string>
     <string name="feedServerReason">%1$s · Odpověď serveru: %2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="one">%1$s: v Infinitary %2$s minutu nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</item>
+        <item quantity="few">%1$s: v Infinitary %2$s minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</item>
+        <item quantity="many">%1$s: v Infinitary %2$s minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</item>
+        <item quantity="other">%1$s: v Infinitary %2$s minut nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="one">%1$s: systém pozastavil Infinitary na %2$s minutu. Aplikace byla probuzena a pokračovala tam, kde přestala.</item>
+        <item quantity="few">%1$s: systém pozastavil Infinitary na %2$s minuty. Aplikace byla probuzena a pokračovala tam, kde přestala.</item>
+        <item quantity="many">%1$s: systém pozastavil Infinitary na %2$s minuty. Aplikace byla probuzena a pokračovala tam, kde přestala.</item>
+        <item quantity="other">%1$s: systém pozastavil Infinitary na %2$s minut. Aplikace byla probuzena a pokračovala tam, kde přestala.</item>
+    </plurals>
     <string name="feedSignedOff">Člen posádky odpověď potvrdil pod vaší odpovědí</string>
     <string name="feedStarted">Spuštěno</string>
     <string name="feedStopped">Zastaveno</string>

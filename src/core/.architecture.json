@@ -313,6 +313,12 @@
       "group": "The app's upkeep"
     },
     {
+      "name": "silence",
+      "path": "src/core/silence",
+      "about": "The guard outside a server that wakes one the system paused, and restarts it only when nothing in it runs",
+      "group": "The app's upkeep"
+    },
+    {
       "name": "privacy",
       "path": "src/core/privacy",
       "about": "Watches macOS's questions about other apps' data",
@@ -3082,6 +3088,41 @@
       "from": "privacy",
       "to": "shared",
       "why": "reads the words for a stopped command"
+    },
+    {
+      "from": "silence",
+      "to": "helper",
+      "why": "ends a run through its force stop"
+    },
+    {
+      "from": "silence",
+      "to": "placed",
+      "why": "reads, resumes and ends a program on Windows"
+    },
+    {
+      "from": "silence",
+      "to": "the system",
+      "why": "reads processor time and wakes or ends the server"
+    },
+    {
+      "from": "silence",
+      "to": "connection",
+      "why": "tells a home that knows the request"
+    },
+    {
+      "from": "helper",
+      "to": "silence",
+      "why": "starts the guard beside a run"
+    },
+    {
+      "from": "dispatcher",
+      "to": "silence",
+      "why": "hears a computer's wakes and restarts for Activity"
+    },
+    {
+      "from": "main",
+      "to": "silence",
+      "why": "starts the guard beside the first mate's run"
     }
   ],
   "machines": [

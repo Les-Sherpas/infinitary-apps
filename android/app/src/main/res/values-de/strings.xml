@@ -2647,6 +2647,14 @@
     <string name="feedRunsOnHere">%3$s läuft jetzt auf %1$s. Seine nächste Aufgabe startet %2$s.</string>
     <string name="feedRunsOnThere">%1$s läuft jetzt %2$s. Seine nächste Aufgabe startet dort; eine bereits laufende endet dort, wo sie begonnen hat.</string>
     <string name="feedServerReason">%1$s · Der Server meldete: %2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="one">Auf %1$s lief %2$s Minute lang nichts in Infinitary, und Wecken half nicht. Deshalb wurde es neu gestartet.</item>
+        <item quantity="other">Auf %1$s lief %2$s Minuten lang nichts in Infinitary, und Wecken half nicht. Deshalb wurde es neu gestartet.</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="one">Das System hat Infinitary auf %1$s für %2$s Minute angehalten. Es wurde geweckt und hat dort weitergemacht, wo es stehen geblieben war.</item>
+        <item quantity="other">Das System hat Infinitary auf %1$s für %2$s Minuten angehalten. Es wurde geweckt und hat dort weitergemacht, wo es stehen geblieben war.</item>
+    </plurals>
     <string name="feedSignedOff">Sein Crewmitglied hat die Antwort abgeschlossen, als du darunter geantwortet hast</string>
     <string name="feedStarted">Gestartet</string>
     <string name="feedStopped">Gestoppt</string>

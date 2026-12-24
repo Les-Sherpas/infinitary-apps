@@ -2235,6 +2235,54 @@
       <string>بعد %1$ld محاولة إصلاح لم تنجح الفحوصات - سيسألك نائب القبطان عمّا تريد فعله</string>
     </dict>
   </dict>
+  <key>feedServerRestarted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لم يعمل أي شيء في Infinitary على %1$@ لمدة %2$ld دقيقة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</string>
+      <key>one</key>
+      <string>لم يعمل أي شيء في Infinitary على %1$@ لمدة دقيقة واحدة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</string>
+      <key>two</key>
+      <string>لم يعمل أي شيء في Infinitary على %1$@ لمدة دقيقتين، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</string>
+      <key>few</key>
+      <string>لم يعمل أي شيء في Infinitary على %1$@ لمدة %2$ld دقائق، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</string>
+      <key>many</key>
+      <string>لم يعمل أي شيء في Infinitary على %1$@ لمدة %2$ld دقيقة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</string>
+      <key>other</key>
+      <string>لم يعمل أي شيء في Infinitary على %1$@ لمدة %2$ld دقيقة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.</string>
+    </dict>
+  </dict>
+  <key>feedServerWoken</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>أوقف النظام Infinitary مؤقتًا على %1$@ لمدة %2$ld دقيقة. ثم أُيقظ وتابع من حيث توقف.</string>
+      <key>one</key>
+      <string>أوقف النظام Infinitary مؤقتًا على %1$@ لمدة دقيقة واحدة. ثم أُيقظ وتابع من حيث توقف.</string>
+      <key>two</key>
+      <string>أوقف النظام Infinitary مؤقتًا على %1$@ لمدة دقيقتين. ثم أُيقظ وتابع من حيث توقف.</string>
+      <key>few</key>
+      <string>أوقف النظام Infinitary مؤقتًا على %1$@ لمدة %2$ld دقائق. ثم أُيقظ وتابع من حيث توقف.</string>
+      <key>many</key>
+      <string>أوقف النظام Infinitary مؤقتًا على %1$@ لمدة %2$ld دقيقة. ثم أُيقظ وتابع من حيث توقف.</string>
+      <key>other</key>
+      <string>أوقف النظام Infinitary مؤقتًا على %1$@ لمدة %2$ld دقيقة. ثم أُيقظ وتابع من حيث توقف.</string>
+    </dict>
+  </dict>
   <key>feedTagCheckFinished</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

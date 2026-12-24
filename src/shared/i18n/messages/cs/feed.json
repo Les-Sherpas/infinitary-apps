@@ -210,6 +210,20 @@
   "feedRunsOnHere": "Projekt {name} teď běží na počítači {computer}. Jeho další úkol se spustí {here}.",
   "feedRunsOnThere": "Projekt {name} teď běží {where}. Jeho další úkol se spustí tam; už běžící úkol se dokončí tam, kde začal.",
   "feedServerReason": "{line} · Odpověď serveru: {reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "one": "{computer}: v Infinitary {minutes} minutu nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.",
+    "few": "{computer}: v Infinitary {minutes} minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.",
+    "many": "{computer}: v Infinitary {minutes} minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.",
+    "other": "{computer}: v Infinitary {minutes} minut nic neběželo a probuzení nepomohlo, proto byla aplikace restartována."
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "one": "{computer}: systém pozastavil Infinitary na {minutes} minutu. Aplikace byla probuzena a pokračovala tam, kde přestala.",
+    "few": "{computer}: systém pozastavil Infinitary na {minutes} minuty. Aplikace byla probuzena a pokračovala tam, kde přestala.",
+    "many": "{computer}: systém pozastavil Infinitary na {minutes} minuty. Aplikace byla probuzena a pokračovala tam, kde přestala.",
+    "other": "{computer}: systém pozastavil Infinitary na {minutes} minut. Aplikace byla probuzena a pokračovala tam, kde přestala."
+  },
   "feedSignedOff": "Člen posádky odpověď potvrdil pod vaší odpovědí",
   "feedStarted": "Spuštěno",
   "feedStopped": "Zastaveno",

@@ -91553,6 +91553,272 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${line2} · The server said: ${reason}`;
   }
+  function feedServerRestarted(input2) {
+    const computer = input2.computer;
+    const minutes = formatNumber(input2.minutes);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.minutes)) {
+          case "zero":
+            return `لم يعمل أي شيء في Infinitary على ${computer} لمدة ${minutes} دقيقة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.`;
+          case "one":
+            return `لم يعمل أي شيء في Infinitary على ${computer} لمدة دقيقة واحدة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.`;
+          case "two":
+            return `لم يعمل أي شيء في Infinitary على ${computer} لمدة دقيقتين، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.`;
+          case "few":
+            return `لم يعمل أي شيء في Infinitary على ${computer} لمدة ${minutes} دقائق، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.`;
+          case "many":
+            return `لم يعمل أي شيء في Infinitary على ${computer} لمدة ${minutes} دقيقة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.`;
+          default:
+            return `لم يعمل أي شيء في Infinitary على ${computer} لمدة ${minutes} دقيقة، ولم ينفع إيقاظه، لذلك أُعيد تشغيله.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `${computer}: v Infinitary ${minutes} minutu nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.`;
+          case "few":
+            return `${computer}: v Infinitary ${minutes} minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.`;
+          case "many":
+            return `${computer}: v Infinitary ${minutes} minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.`;
+          default:
+            return `${computer}: v Infinitary ${minutes} minut nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `Auf ${computer} lief ${minutes} Minute lang nichts in Infinitary, und Wecken half nicht. Deshalb wurde es neu gestartet.`;
+          default:
+            return `Auf ${computer} lief ${minutes} Minuten lang nichts in Infinitary, und Wecken half nicht. Deshalb wurde es neu gestartet.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `Nada de Infinitary se ejecutó en ${computer} durante ${minutes} minuto y despertarlo no sirvió, así que se reinició.`;
+          case "many":
+            return `Nada de Infinitary se ejecutó en ${computer} durante ${minutes} minutos y despertarlo no sirvió, así que se reinició.`;
+          default:
+            return `Nada de Infinitary se ejecutó en ${computer} durante ${minutes} minutos y despertarlo no sirvió, así que se reinició.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `Rien dans Infinitary n’a tourné sur ${computer} pendant ${minutes} minute, et le réveiller n’a rien changé. Il a donc été redémarré.`;
+          case "many":
+            return `Rien dans Infinitary n’a tourné sur ${computer} pendant ${minutes} minutes, et le réveiller n’a rien changé. Il a donc été redémarré.`;
+          default:
+            return `Rien dans Infinitary n’a tourné sur ${computer} pendant ${minutes} minutes, et le réveiller n’a rien changé. Il a donc été redémarré.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.minutes)) {
+          default:
+            return `${computer}で、Infinitary の処理が ${minutes} 分間まったく動かず、再開もできなかったため、再起動しました。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.minutes)) {
+          default:
+            return `${computer}에서 Infinitary가 ${minutes}분 동안 전혀 실행되지 않았고 깨워도 소용이 없어 다시 시작했어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `${computer}: przez ${minutes} minutę nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.`;
+          case "few":
+            return `${computer}: przez ${minutes} minuty nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.`;
+          case "many":
+            return `${computer}: przez ${minutes} minut nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.`;
+          default:
+            return `${computer}: przez ${minutes} minuty nic w Infinitary nie działało, a wybudzenie nie pomogło, więc aplikacja została uruchomiona ponownie.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `Nada do Infinitary foi executado em ${computer} por ${minutes} minuto, e despertá-lo não adiantou. Por isso ele foi reiniciado.`;
+          case "many":
+            return `Nada do Infinitary foi executado em ${computer} por ${minutes} minutos, e despertá-lo não adiantou. Por isso ele foi reiniciado.`;
+          default:
+            return `Nada do Infinitary foi executado em ${computer} por ${minutes} minutos, e despertá-lo não adiantou. Por isso ele foi reiniciado.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `${computer}: в Infinitary ничего не выполнялось ${minutes} минуту, и возобновить работу не удалось, поэтому Infinitary перезапущен.`;
+          case "few":
+            return `${computer}: в Infinitary ничего не выполнялось ${minutes} минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен.`;
+          case "many":
+            return `${computer}: в Infinitary ничего не выполнялось ${minutes} минут, и возобновить работу не удалось, поэтому Infinitary перезапущен.`;
+          default:
+            return `${computer}: в Infinitary ничего не выполнялось ${minutes} минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.minutes)) {
+          default:
+            return `Infinitary hoàn toàn không chạy trên ${computer} trong ${minutes} phút, và đánh thức cũng không có tác dụng, nên đã được khởi động lại.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.minutes)) {
+          default:
+            return `Infinitary 在${computer}上有 ${minutes} 分钟完全没有运行，唤醒也不起作用，因此已重新启动。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.minutes)) {
+          default:
+            return `Infinitary 在${computer}上有 ${minutes} 分鐘完全沒有執行，喚醒也不起作用，因此已重新啟動。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.minutes, "en")) {
+          case "one":
+            return `[Ñöţĥîñĝ îñ Îñƒîñîţáŕý ŕáñ öñ ${computer} ƒöŕ ${minutes} ɱîñûţé, áñð ŵáķîñĝ îţ ðîð ñöţ ĥéļþ, šö îţ ŵáš ŕéšţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ñöţĥîñĝ îñ Îñƒîñîţáŕý ŕáñ öñ ${computer} ƒöŕ ${minutes} ɱîñûţéš, áñð ŵáķîñĝ îţ ðîð ñöţ ĥéļþ, šö îţ ŵáš ŕéšţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.minutes, "en")) {
+          case "one":
+            return `‮Nothing in Infinitary ran on ‬${computer}‮ for ‬${minutes}‮ minute, and waking it did not help, so it was restarted.‬`;
+          default:
+            return `‮Nothing in Infinitary ran on ‬${computer}‮ for ‬${minutes}‮ minutes, and waking it did not help, so it was restarted.‬`;
+        }
+    }
+    switch (pluralCategory(input2.minutes)) {
+      case "one":
+        return `Nothing in Infinitary ran on ${computer} for ${minutes} minute, and waking it did not help, so it was restarted.`;
+      default:
+        return `Nothing in Infinitary ran on ${computer} for ${minutes} minutes, and waking it did not help, so it was restarted.`;
+    }
+  }
+  function feedServerWoken(input2) {
+    const computer = input2.computer;
+    const minutes = formatNumber(input2.minutes);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.minutes)) {
+          case "zero":
+            return `أوقف النظام Infinitary مؤقتًا على ${computer} لمدة ${minutes} دقيقة. ثم أُيقظ وتابع من حيث توقف.`;
+          case "one":
+            return `أوقف النظام Infinitary مؤقتًا على ${computer} لمدة دقيقة واحدة. ثم أُيقظ وتابع من حيث توقف.`;
+          case "two":
+            return `أوقف النظام Infinitary مؤقتًا على ${computer} لمدة دقيقتين. ثم أُيقظ وتابع من حيث توقف.`;
+          case "few":
+            return `أوقف النظام Infinitary مؤقتًا على ${computer} لمدة ${minutes} دقائق. ثم أُيقظ وتابع من حيث توقف.`;
+          case "many":
+            return `أوقف النظام Infinitary مؤقتًا على ${computer} لمدة ${minutes} دقيقة. ثم أُيقظ وتابع من حيث توقف.`;
+          default:
+            return `أوقف النظام Infinitary مؤقتًا على ${computer} لمدة ${minutes} دقيقة. ثم أُيقظ وتابع من حيث توقف.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `${computer}: systém pozastavil Infinitary na ${minutes} minutu. Aplikace byla probuzena a pokračovala tam, kde přestala.`;
+          case "few":
+            return `${computer}: systém pozastavil Infinitary na ${minutes} minuty. Aplikace byla probuzena a pokračovala tam, kde přestala.`;
+          case "many":
+            return `${computer}: systém pozastavil Infinitary na ${minutes} minuty. Aplikace byla probuzena a pokračovala tam, kde přestala.`;
+          default:
+            return `${computer}: systém pozastavil Infinitary na ${minutes} minut. Aplikace byla probuzena a pokračovala tam, kde přestala.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `Das System hat Infinitary auf ${computer} für ${minutes} Minute angehalten. Es wurde geweckt und hat dort weitergemacht, wo es stehen geblieben war.`;
+          default:
+            return `Das System hat Infinitary auf ${computer} für ${minutes} Minuten angehalten. Es wurde geweckt und hat dort weitergemacht, wo es stehen geblieben war.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `El sistema pausó Infinitary en ${computer} durante ${minutes} minuto. Se despertó y siguió donde se había detenido.`;
+          case "many":
+            return `El sistema pausó Infinitary en ${computer} durante ${minutes} minutos. Se despertó y siguió donde se había detenido.`;
+          default:
+            return `El sistema pausó Infinitary en ${computer} durante ${minutes} minutos. Se despertó y siguió donde se había detenido.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `Le système a mis Infinitary en pause sur ${computer} pendant ${minutes} minute. Il a été réveillé et a repris là où il s’était arrêté.`;
+          case "many":
+            return `Le système a mis Infinitary en pause sur ${computer} pendant ${minutes} minutes. Il a été réveillé et a repris là où il s’était arrêté.`;
+          default:
+            return `Le système a mis Infinitary en pause sur ${computer} pendant ${minutes} minutes. Il a été réveillé et a repris là où il s’était arrêté.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.minutes)) {
+          default:
+            return `${computer}で、システムが Infinitary を ${minutes} 分間一時停止していました。再開させ、止まったところから続いています。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.minutes)) {
+          default:
+            return `${computer}에서 시스템이 Infinitary를 ${minutes}분 동안 멈춰 두었어요. 다시 깨워서 멈춘 곳부터 이어 가고 있어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `${computer}: system wstrzymał Infinitary na ${minutes} minutę. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.`;
+          case "few":
+            return `${computer}: system wstrzymał Infinitary na ${minutes} minuty. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.`;
+          case "many":
+            return `${computer}: system wstrzymał Infinitary na ${minutes} minut. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.`;
+          default:
+            return `${computer}: system wstrzymał Infinitary na ${minutes} minuty. Aplikacja została wybudzona i działa dalej od miejsca, w którym stanęła.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `O sistema pausou o Infinitary em ${computer} por ${minutes} minuto. Ele foi despertado e continuou de onde parou.`;
+          case "many":
+            return `O sistema pausou o Infinitary em ${computer} por ${minutes} minutos. Ele foi despertado e continuou de onde parou.`;
+          default:
+            return `O sistema pausou o Infinitary em ${computer} por ${minutes} minutos. Ele foi despertado e continuou de onde parou.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.minutes)) {
+          case "one":
+            return `${computer}: система приостановила Infinitary на ${minutes} минуту. Работа возобновлена с того места, где остановилась.`;
+          case "few":
+            return `${computer}: система приостановила Infinitary на ${minutes} минуты. Работа возобновлена с того места, где остановилась.`;
+          case "many":
+            return `${computer}: система приостановила Infinitary на ${minutes} минут. Работа возобновлена с того места, где остановилась.`;
+          default:
+            return `${computer}: система приостановила Infinitary на ${minutes} минуты. Работа возобновлена с того места, где остановилась.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.minutes)) {
+          default:
+            return `Hệ thống đã tạm dừng Infinitary trên ${computer} trong ${minutes} phút. Infinitary đã được đánh thức và tiếp tục từ chỗ đã dừng.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.minutes)) {
+          default:
+            return `系统在${computer}上把 Infinitary 暂停了 ${minutes} 分钟。它已被唤醒，并从停下的地方继续。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.minutes)) {
+          default:
+            return `系統在${computer}上把 Infinitary 暫停了 ${minutes} 分鐘。它已被喚醒，並從停下的地方繼續。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.minutes, "en")) {
+          case "one":
+            return `[Ţĥé šýšţéɱ þáûšéð Îñƒîñîţáŕý öñ ${computer} ƒöŕ ${minutes} ɱîñûţé. Îţ ŵáš ŵöķéñ áñð çáŕŕîéð öñ ŵĥéŕé îţ šţöþþéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ţĥé šýšţéɱ þáûšéð Îñƒîñîţáŕý öñ ${computer} ƒöŕ ${minutes} ɱîñûţéš. Îţ ŵáš ŵöķéñ áñð çáŕŕîéð öñ ŵĥéŕé îţ šţöþþéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.minutes, "en")) {
+          case "one":
+            return `‮The system paused Infinitary on ‬${computer}‮ for ‬${minutes}‮ minute. It was woken and carried on where it stopped.‬`;
+          default:
+            return `‮The system paused Infinitary on ‬${computer}‮ for ‬${minutes}‮ minutes. It was woken and carried on where it stopped.‬`;
+        }
+    }
+    switch (pluralCategory(input2.minutes)) {
+      case "one":
+        return `The system paused Infinitary on ${computer} for ${minutes} minute. It was woken and carried on where it stopped.`;
+      default:
+        return `The system paused Infinitary on ${computer} for ${minutes} minutes. It was woken and carried on where it stopped.`;
+    }
+  }
   function feedSignedOff() {
     switch (currentLanguage()) {
       case "ar":
@@ -317958,6 +318224,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedRunsOnHere,
     feedRunsOnThere,
     feedServerReason,
+    feedServerRestarted,
+    feedServerWoken,
     feedSignedOff,
     feedStarted,
     feedStopped,
@@ -326001,6 +326269,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedRunsOnHere": ["computer", "here", "name"],
     "feedRunsOnThere": ["name", "where"],
     "feedServerReason": ["line", "reason"],
+    "feedServerRestarted": ["computer", "minutes"],
+    "feedServerWoken": ["computer", "minutes"],
     "feedSignedOff": [],
     "feedStarted": [],
     "feedStopped": [],
@@ -353146,6 +353416,19 @@ ${startersHtml()}`;
       changedOn: string().optional()
     }),
     /**
+     * A server the system had paused was woken by its guard, or ended by it
+     * and started again (docs/run.md, "When the system pauses it"), after
+     * `silentMs` without a sign of life. `deviceId` and `name` are absent for
+     * the first mate's own computer.
+     */
+    object({
+      type: literal("server_silent"),
+      outcome: _enum(["woken", "restarted"]),
+      silentMs: number().int().nonnegative(),
+      deviceId: string().optional(),
+      name: string().optional()
+    }),
+    /**
      * A paired computer out of reach when Infinitary was reset came back and
      * heard it was removed, or stayed out of reach for the 30 days the reset
      * waits (docs/reset.md, "Computers out of reach"). `name` is how the old
@@ -357292,6 +357575,7 @@ ${startersHtml()}`;
     "device_ability",
     "device_scheduler",
     "device_reset_removal",
+    "server_silent",
     "device_signed_in",
     "device_signed_out",
     "turn_failed"

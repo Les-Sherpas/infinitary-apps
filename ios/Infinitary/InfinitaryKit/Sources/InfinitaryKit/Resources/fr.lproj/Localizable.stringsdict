@@ -1677,6 +1677,42 @@
       <string>%1$ld réparations n’ont pas suffi à faire réussir les vérifications – votre second va vous demander quoi faire</string>
     </dict>
   </dict>
+  <key>feedServerRestarted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Rien dans Infinitary n’a tourné sur %1$@ pendant %2$ld minute, et le réveiller n’a rien changé. Il a donc été redémarré.</string>
+      <key>many</key>
+      <string>Rien dans Infinitary n’a tourné sur %1$@ pendant %2$ld minutes, et le réveiller n’a rien changé. Il a donc été redémarré.</string>
+      <key>other</key>
+      <string>Rien dans Infinitary n’a tourné sur %1$@ pendant %2$ld minutes, et le réveiller n’a rien changé. Il a donc été redémarré.</string>
+    </dict>
+  </dict>
+  <key>feedServerWoken</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Le système a mis Infinitary en pause sur %1$@ pendant %2$ld minute. Il a été réveillé et a repris là où il s’était arrêté.</string>
+      <key>many</key>
+      <string>Le système a mis Infinitary en pause sur %1$@ pendant %2$ld minutes. Il a été réveillé et a repris là où il s’était arrêté.</string>
+      <key>other</key>
+      <string>Le système a mis Infinitary en pause sur %1$@ pendant %2$ld minutes. Il a été réveillé et a repris là où il s’était arrêté.</string>
+    </dict>
+  </dict>
   <key>feedTagCheckFinished</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -10,13 +10,22 @@ import { watchRunStop } from "@core/helper/windowsTask";
 import { configureSettingsPath } from "@core/hostEnv";
 import { ownWindowsBirth } from "@core/placed/windowsProcesses";
 import { restClock } from "@core/restClock";
+import type { StartsAgain } from "@core/silence/messages";
+import {
+  guardLogOf,
+  type ServerGuard,
+  silenceGuardHost,
+  startServerGuard,
+} from "@core/silence/serverSide";
 import { clearPrivateTemp, type DataFolderPrivacy } from "@core/storage/ownerOnly";
 import { computerTrustSettled } from "@core/trustedRoots";
 import { runLabelOf } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
+import type { FmEvent } from "@shared/events";
 import { app } from "electron";
 import { hostPlatform } from "../core/platform";
 import { readElectronKeychainStatus } from "./host/electronKeychain";
+import { createSilenceGuardSpawner } from "./host/silenceGuardProcess";
 import {
   followInstalledProgram,
   markRunning,
@@ -108,6 +117,9 @@ export class RunLife {
    * once it holds the folder; null for a run started by hand.
    */
   private agent: Parameters<typeof forgetRunAgentFiles>[0] | null = null;
+
+  /** The guard outside this run (docs/run.md, "When the system pauses it"), once its saved data is accepted. */
+  private guard: ServerGuard | undefined;
 
   constructor(private readonly resets: { forgetRunEntries: () => void }) {}
 
@@ -327,6 +339,21 @@ export class RunLife {
           restClock.every,
         );
       });
+    const guardHost = silenceGuardHost(
+      createSilenceGuardSpawner(join(mainDir, "silenceGuardProcess.js")),
+      { packaged: !isDev, setting: settingFrom(process.env, "SILENCE_GUARD") },
+    );
+    if (guardHost)
+      readers.push(() => {
+        this.guard = startServerGuard({
+          host: guardHost,
+          dataDir: app.getPath("userData"),
+          run: runStartedAt.toISOString(),
+          force: byAgent,
+          startsAgain: byAgent ? homeStartsAgain(work) : null,
+          log: guardLogOf(app.getPath("userData")),
+        });
+      });
     // The last line once the core stopped, then the process ends with its code.
     let ended = false;
     app.on("will-quit", (event) => {
@@ -334,6 +361,7 @@ export class RunLife {
       ended = true;
       event.preventDefault();
       stopForceWatch();
+      this.guard?.stop();
       leaveRun(this.end);
       const manager = work.serviceManager;
       process.stdout.write(`${RUN_WORDS.stopped}\n`, () => {
@@ -350,6 +378,14 @@ export class RunLife {
       });
     });
     return true;
+  }
+
+  /** Once its core started: Activity hears each wake and restart its guard made. */
+  guardTells(broadcastEvent: (event: FmEvent) => void): void {
+    this.guard?.tells(({ outcome, silentMs }) => {
+      broadcastEvent({ type: "server_silent", outcome, silentMs });
+      return true;
+    });
   }
 
   /** Once its first mate started: follows its installed program and says it started. */
@@ -369,4 +405,17 @@ export class RunLife {
     });
     process.stdout.write(`${RUN_WORDS.started}\n`);
   }
+}
+
+/**
+ * How the agent's run starts again once its guard ended it: launchd and
+ * systemd start one that did not end cleanly by themselves, and Task
+ * Scheduler only when asked. Null where nothing would.
+ */
+function homeStartsAgain(work: WorkContext): StartsAgain | null {
+  const manager = work.serviceManager;
+  if (!manager) return null;
+  if (!("schtasks" in manager)) return { by: "itself" };
+  const program = manager.schtasks.program;
+  return program ? { by: "asked", schtasks: program, label: runLabelOf(work.place.flavor) } : null;
 }

@@ -532,6 +532,19 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     changedOn: z.string().optional(),
   }),
   /**
+   * A server the system had paused was woken by its guard, or ended by it
+   * and started again (docs/run.md, "When the system pauses it"), after
+   * `silentMs` without a sign of life. `deviceId` and `name` are absent for
+   * the first mate's own computer.
+   */
+  z.object({
+    type: z.literal("server_silent"),
+    outcome: z.enum(["woken", "restarted"]),
+    silentMs: z.number().int().nonnegative(),
+    deviceId: z.string().optional(),
+    name: z.string().optional(),
+  }),
+  /**
    * A paired computer out of reach when Infinitary was reset came back and
    * heard it was removed, or stayed out of reach for the 30 days the reset
    * waits (docs/reset.md, "Computers out of reach"). `name` is how the old

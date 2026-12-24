@@ -98,6 +98,9 @@ export default defineConfig({
           // The process one file the files command copies is set aside in, so
           // its handle's close never drops the app's own locks (src/core/files/).
           setAsideProcess: resolve(__dirname, "src/core/files/setAsideProcess.ts"),
+          // The guard that wakes a server the system paused, which only a
+          // process outside it can (src/core/silence/).
+          silenceGuardProcess: resolve(__dirname, "src/core/silence/guardProcess.ts"),
         },
       },
     },

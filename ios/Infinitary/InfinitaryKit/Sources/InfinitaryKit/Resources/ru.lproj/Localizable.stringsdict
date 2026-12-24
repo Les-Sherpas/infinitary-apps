@@ -1863,6 +1863,46 @@
       <string>%1$ld попытки исправления не помогли пройти проверки — ваш старпом спросит вас, что делать</string>
     </dict>
   </dict>
+  <key>feedServerRestarted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$@: в Infinitary ничего не выполнялось %2$ld минуту, и возобновить работу не удалось, поэтому Infinitary перезапущен.</string>
+      <key>few</key>
+      <string>%1$@: в Infinitary ничего не выполнялось %2$ld минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен.</string>
+      <key>many</key>
+      <string>%1$@: в Infinitary ничего не выполнялось %2$ld минут, и возобновить работу не удалось, поэтому Infinitary перезапущен.</string>
+      <key>other</key>
+      <string>%1$@: в Infinitary ничего не выполнялось %2$ld минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен.</string>
+    </dict>
+  </dict>
+  <key>feedServerWoken</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$@: система приостановила Infinitary на %2$ld минуту. Работа возобновлена с того места, где остановилась.</string>
+      <key>few</key>
+      <string>%1$@: система приостановила Infinitary на %2$ld минуты. Работа возобновлена с того места, где остановилась.</string>
+      <key>many</key>
+      <string>%1$@: система приостановила Infinitary на %2$ld минут. Работа возобновлена с того места, где остановилась.</string>
+      <key>other</key>
+      <string>%1$@: система приостановила Infinitary на %2$ld минуты. Работа возобновлена с того места, где остановилась.</string>
+    </dict>
+  </dict>
   <key>feedTagCheckFinished</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

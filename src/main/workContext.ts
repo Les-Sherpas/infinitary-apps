@@ -46,6 +46,7 @@ const DEVELOPMENT_STAND_INS = [
   "CLAUDE_CLI",
   "SYSTEM_GIT",
   "RUN_NOTE_HOLD",
+  "SILENCE_GUARD",
 ] as const;
 const CARRIED_STAND_INS: readonly string[] = [
   ...DEVELOPMENT_STAND_INS.flatMap((name) => SETTING_PREFIXES.map((prefix) => `${prefix}${name}`)),

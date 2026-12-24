@@ -2554,6 +2554,12 @@
     <string name="feedRunsOnHere">%3$s 现在运行于 %1$s。它的下一个任务会%2$s开始。</string>
     <string name="feedRunsOnThere">%1$s 现在改为%2$s运行。它的下一个任务会在那里开始；已在运行的任务会在开始的地方完成。</string>
     <string name="feedServerReason">%1$s · 服务器说明：%2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="other">Infinitary 在%1$s上有 %2$s 分钟完全没有运行，唤醒也不起作用，因此已重新启动。</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="other">系统在%1$s上把 Infinitary 暂停了 %2$s 分钟。它已被唤醒，并从停下的地方继续。</item>
+    </plurals>
     <string name="feedSignedOff">船员在你的回复下结束了这份回答</string>
     <string name="feedStarted">已开始</string>
     <string name="feedStopped">已停止</string>

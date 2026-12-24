@@ -205,6 +205,18 @@
   "feedRunsOnHere": "{name} s’exécute désormais sur {computer}. Sa prochaine tâche démarre {here}.",
   "feedRunsOnThere": "{name} s’exécute désormais {where}. Sa prochaine tâche y démarre ; une tâche déjà en cours se termine là où elle a commencé.",
   "feedServerReason": "{line} · Le serveur a répondu : {reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "one": "Rien dans Infinitary n’a tourné sur {computer} pendant {minutes} minute, et le réveiller n’a rien changé. Il a donc été redémarré.",
+    "many": "Rien dans Infinitary n’a tourné sur {computer} pendant {minutes} minutes, et le réveiller n’a rien changé. Il a donc été redémarré.",
+    "other": "Rien dans Infinitary n’a tourné sur {computer} pendant {minutes} minutes, et le réveiller n’a rien changé. Il a donc été redémarré."
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "one": "Le système a mis Infinitary en pause sur {computer} pendant {minutes} minute. Il a été réveillé et a repris là où il s’était arrêté.",
+    "many": "Le système a mis Infinitary en pause sur {computer} pendant {minutes} minutes. Il a été réveillé et a repris là où il s’était arrêté.",
+    "other": "Le système a mis Infinitary en pause sur {computer} pendant {minutes} minutes. Il a été réveillé et a repris là où il s’était arrêté."
+  },
   "feedSignedOff": "Son équipier a clos la réponse quand vous y avez répondu",
   "feedStarted": "Démarrée",
   "feedStopped": "Arrêtée",

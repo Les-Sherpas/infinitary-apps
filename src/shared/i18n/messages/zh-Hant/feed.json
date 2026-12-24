@@ -195,6 +195,14 @@
   "feedRunsOnHere": "{name} 現在改在 {computer} 上執行。它的下一項任務會{here}開始。",
   "feedRunsOnThere": "{name} 現在改為{where}執行。它的下一項任務會在那裡開始；已在執行的任務會在開始的地方完成。",
   "feedServerReason": "{line} · 伺服器說明：{reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "other": "Infinitary 在{computer}上有 {minutes} 分鐘完全沒有執行，喚醒也不起作用，因此已重新啟動。"
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "other": "系統在{computer}上把 Infinitary 暫停了 {minutes} 分鐘。它已被喚醒，並從停下的地方繼續。"
+  },
   "feedSignedOff": "船員在你的回覆下結束了這份回答",
   "feedStarted": "已開始",
   "feedStopped": "已停止",

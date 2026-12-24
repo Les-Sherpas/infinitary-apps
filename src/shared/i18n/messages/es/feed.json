@@ -205,6 +205,18 @@
   "feedRunsOnHere": "{name} ahora se ejecuta en {computer}. Su próxima tarea empieza {here}.",
   "feedRunsOnThere": "{name} ahora se ejecuta {where}. Su próxima tarea empieza allí; una que ya se esté ejecutando termina donde empezó.",
   "feedServerReason": "{line} · El servidor dijo: {reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "one": "Nada de Infinitary se ejecutó en {computer} durante {minutes} minuto y despertarlo no sirvió, así que se reinició.",
+    "many": "Nada de Infinitary se ejecutó en {computer} durante {minutes} minutos y despertarlo no sirvió, así que se reinició.",
+    "other": "Nada de Infinitary se ejecutó en {computer} durante {minutes} minutos y despertarlo no sirvió, así que se reinició."
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "one": "El sistema pausó Infinitary en {computer} durante {minutes} minuto. Se despertó y siguió donde se había detenido.",
+    "many": "El sistema pausó Infinitary en {computer} durante {minutes} minutos. Se despertó y siguió donde se había detenido.",
+    "other": "El sistema pausó Infinitary en {computer} durante {minutes} minutos. Se despertó y siguió donde se había detenido."
+  },
   "feedSignedOff": "Su tripulante dio por cerrada la respuesta cuando contestaste debajo",
   "feedStarted": "Iniciada",
   "feedStopped": "Detenida",

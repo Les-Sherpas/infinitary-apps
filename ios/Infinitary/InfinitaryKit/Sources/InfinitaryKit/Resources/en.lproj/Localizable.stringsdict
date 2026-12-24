@@ -1491,6 +1491,38 @@
       <string>%1$ld repairs did not get the checks to pass - your first mate will ask you what to do</string>
     </dict>
   </dict>
+  <key>feedServerRestarted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Nothing in Infinitary ran on %1$@ for %2$ld minute, and waking it did not help, so it was restarted.</string>
+      <key>other</key>
+      <string>Nothing in Infinitary ran on %1$@ for %2$ld minutes, and waking it did not help, so it was restarted.</string>
+    </dict>
+  </dict>
+  <key>feedServerWoken</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>The system paused Infinitary on %1$@ for %2$ld minute. It was woken and carried on where it stopped.</string>
+      <key>other</key>
+      <string>The system paused Infinitary on %1$@ for %2$ld minutes. It was woken and carried on where it stopped.</string>
+    </dict>
+  </dict>
   <key>feedTagCheckFinished</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

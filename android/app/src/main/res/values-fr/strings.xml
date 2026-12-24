@@ -2740,6 +2740,16 @@
     <string name="feedRunsOnHere">%3$s s’exécute désormais sur %1$s. Sa prochaine tâche démarre %2$s.</string>
     <string name="feedRunsOnThere">%1$s s’exécute désormais %2$s. Sa prochaine tâche y démarre ; une tâche déjà en cours se termine là où elle a commencé.</string>
     <string name="feedServerReason">%1$s · Le serveur a répondu : %2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="one">Rien dans Infinitary n’a tourné sur %1$s pendant %2$s minute, et le réveiller n’a rien changé. Il a donc été redémarré.</item>
+        <item quantity="many">Rien dans Infinitary n’a tourné sur %1$s pendant %2$s minutes, et le réveiller n’a rien changé. Il a donc été redémarré.</item>
+        <item quantity="other">Rien dans Infinitary n’a tourné sur %1$s pendant %2$s minutes, et le réveiller n’a rien changé. Il a donc été redémarré.</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="one">Le système a mis Infinitary en pause sur %1$s pendant %2$s minute. Il a été réveillé et a repris là où il s’était arrêté.</item>
+        <item quantity="many">Le système a mis Infinitary en pause sur %1$s pendant %2$s minutes. Il a été réveillé et a repris là où il s’était arrêté.</item>
+        <item quantity="other">Le système a mis Infinitary en pause sur %1$s pendant %2$s minutes. Il a été réveillé et a repris là où il s’était arrêté.</item>
+    </plurals>
     <string name="feedSignedOff">Son équipier a clos la réponse quand vous y avez répondu</string>
     <string name="feedStarted">Démarrée</string>
     <string name="feedStopped">Arrêtée</string>

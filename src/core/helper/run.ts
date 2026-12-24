@@ -101,6 +101,8 @@ import { policyChangeRecordPath } from "../policy/policyChangeRecord";
 import { policyForHome, reportPolicy } from "../policy/reportPolicy";
 import { restClock } from "../restClock";
 import { beginRunNote } from "../runNote";
+import { guardLogOf, startServerGuard } from "../silence/serverSide";
+import { tellsHome } from "../silence/toHome";
 import { CopyAccess } from "../standby/copyAccess";
 import { readStandbyState, StandbyKeeper } from "../standby/keeper";
 import { StandbyLockKeeper } from "../standby/lock";
@@ -210,6 +212,17 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   // here stopped in order, which the conversations tell the home with a turn
   // that run left running (docs/inbox.md, "A turn the app stops under twice").
   const runNote = beginRunNote(dataDir, { log });
+  const guard = options.silenceGuard
+    ? startServerGuard({
+        host: options.silenceGuard,
+        dataDir,
+        run: new Date().toISOString(),
+        // Only the home's run reads a force stop.
+        force: false,
+        startsAgain: options.silenceGuard.startsAgain ? { by: "itself" } : null,
+        log: guardLogOf(dataDir),
+      })
+    : undefined;
   // The sign-ins a first mate that moved away from here left, before any loads (docs/devices.md, "The computer it leaves").
   // One that throws is taken back from its journal at the next start; the
   // work run starts with its own sign-ins meanwhile.
@@ -738,6 +751,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     stopped = true;
     // A stop asked for: what it cuts is a stop's cut, even past the let-go limit.
     runNote.end();
+    guard?.stop();
     // The home hears this computer leave before anything here lets go: it
     // stops reading it as in reach and placing work on it, and every request
     // still waiting on the home is refused. The conversations hear the stop
@@ -1134,6 +1148,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           );
       }
       if (state.contact === "in-reach") homeSlept = false;
+      if (state.contact === "in-reach") guard?.deliver();
       if (state.contact !== before?.contact) {
         try {
           writeHomeReach(dataDir, state.contact === "in-reach");
@@ -1229,6 +1244,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           link.state().contact === "in-reach" &&
           listsChange(link.state().homeChanges, MANAGED_POLICY),
       });
+      guard?.tells(tellsHome(link));
       link.start(remoteSignal);
     },
     (error: unknown) => {

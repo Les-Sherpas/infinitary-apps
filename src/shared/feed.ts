@@ -1,6 +1,7 @@
 import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import { deviceJoinedLine, deviceJoinedOnlySaid } from "./deviceJoined";
+import { PLACE_SAID } from "./deviceNames";
 import type { FmEvent } from "./events";
 import {
   englishOf,
@@ -107,6 +108,7 @@ export const FEED_EVENT_TYPES = [
   "device_ability",
   "device_scheduler",
   "device_reset_removal",
+  "server_silent",
   "device_signed_in",
   "device_signed_out",
   "turn_failed",
@@ -343,6 +345,14 @@ export function feedLineFrom(event: FmEvent): Omit<FeedLine, "at"> | null {
         said(event.on ? "feedComputerSchedulerOn" : "feedComputerSchedulerOff", {
           name: event.name,
           where: event.changedOn ? saidPart("feedChangedOn", { name: event.changedOn }) : "",
+        }),
+      );
+    case "server_silent":
+      return line(
+        "warn",
+        said(event.outcome === "woken" ? "feedServerWoken" : "feedServerRestarted", {
+          computer: event.name ?? PLACE_SAID.this,
+          minutes: Math.max(1, Math.round(event.silentMs / 60_000)),
         }),
       );
     case "device_reset_removal":

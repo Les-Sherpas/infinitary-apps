@@ -21003,6 +21003,58 @@
         ]
       }
     },
+    "inf:work:silent": {
+      "effect": "change",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "woken",
+                  "restarted"
+                ]
+              },
+              "silentMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "outcome",
+              "silentMs"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
     "inf:work:policy": {
       "effect": "change",
       "reach": "work",
@@ -174788,6 +174840,38 @@
                               "properties": {
                                 "type": {
                                   "type": "string",
+                                  "const": "server_silent"
+                                },
+                                "outcome": {
+                                  "type": "string",
+                                  "enum": [
+                                    "woken",
+                                    "restarted"
+                                  ]
+                                },
+                                "silentMs": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "deviceId": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "outcome",
+                                "silentMs"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
                                   "const": "device_reset_removal"
                                 },
                                 "deviceId": {
@@ -182159,6 +182243,38 @@
               "type",
               "name",
               "on"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "server_silent"
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "woken",
+                  "restarted"
+                ]
+              },
+              "silentMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "deviceId": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "outcome",
+              "silentMs"
             ]
           },
           {

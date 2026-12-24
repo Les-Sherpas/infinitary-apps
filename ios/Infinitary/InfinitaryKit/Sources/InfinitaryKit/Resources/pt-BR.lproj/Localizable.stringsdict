@@ -1677,6 +1677,42 @@
       <string>%1$ld tentativas de correção não fizeram as verificações passarem - seu imediato vai perguntar o que fazer</string>
     </dict>
   </dict>
+  <key>feedServerRestarted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Nada do Infinitary foi executado em %1$@ por %2$ld minuto, e despertá-lo não adiantou. Por isso ele foi reiniciado.</string>
+      <key>many</key>
+      <string>Nada do Infinitary foi executado em %1$@ por %2$ld minutos, e despertá-lo não adiantou. Por isso ele foi reiniciado.</string>
+      <key>other</key>
+      <string>Nada do Infinitary foi executado em %1$@ por %2$ld minutos, e despertá-lo não adiantou. Por isso ele foi reiniciado.</string>
+    </dict>
+  </dict>
+  <key>feedServerWoken</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>O sistema pausou o Infinitary em %1$@ por %2$ld minuto. Ele foi despertado e continuou de onde parou.</string>
+      <key>many</key>
+      <string>O sistema pausou o Infinitary em %1$@ por %2$ld minutos. Ele foi despertado e continuou de onde parou.</string>
+      <key>other</key>
+      <string>O sistema pausou o Infinitary em %1$@ por %2$ld minutos. Ele foi despertado e continuou de onde parou.</string>
+    </dict>
+  </dict>
   <key>feedTagCheckFinished</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

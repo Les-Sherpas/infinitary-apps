@@ -210,6 +210,20 @@
   "feedRunsOnHere": "Проект {name} теперь переведён на {computer}. Его следующая задача запустится {here}.",
   "feedRunsOnThere": "Проект {name} теперь работает {where}. Его следующая задача запустится там; уже запущенная завершится там, где началась.",
   "feedServerReason": "{line} · Ответ сервера: {reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "one": "{computer}: в Infinitary ничего не выполнялось {minutes} минуту, и возобновить работу не удалось, поэтому Infinitary перезапущен.",
+    "few": "{computer}: в Infinitary ничего не выполнялось {minutes} минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен.",
+    "many": "{computer}: в Infinitary ничего не выполнялось {minutes} минут, и возобновить работу не удалось, поэтому Infinitary перезапущен.",
+    "other": "{computer}: в Infinitary ничего не выполнялось {minutes} минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен."
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "one": "{computer}: система приостановила Infinitary на {minutes} минуту. Работа возобновлена с того места, где остановилась.",
+    "few": "{computer}: система приостановила Infinitary на {minutes} минуты. Работа возобновлена с того места, где остановилась.",
+    "many": "{computer}: система приостановила Infinitary на {minutes} минут. Работа возобновлена с того места, где остановилась.",
+    "other": "{computer}: система приостановила Infinitary на {minutes} минуты. Работа возобновлена с того места, где остановилась."
+  },
   "feedSignedOff": "Член экипажа завершил ответ, когда вы ответили под ним",
   "feedStarted": "Запущена",
   "feedStopped": "Остановлена",

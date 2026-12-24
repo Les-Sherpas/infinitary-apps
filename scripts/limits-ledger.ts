@@ -1524,4 +1524,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "messages past it wait on the crew job's port for the next look, five seconds later",
     ),
   },
+  "src/core/silence/record.ts": {
+    UNTOLD_MAX: physical(
+      "the oldest wake or restart Activity was never told of leaves the file; guard.log keeps its line",
+    ),
+  },
 };

@@ -55,6 +55,7 @@ vi.mock("./mediaProbe", () => ({ createMediaProbe: vi.fn(), createTypefaceProbe:
 vi.mock("./host/taskBrowser", () => ({ createTaskBrowserHost: vi.fn() }));
 vi.mock("./host/axiProcess", () => ({ createAxiProcessSpawner: vi.fn() }));
 vi.mock("./host/setAsideProcess", () => ({ createSetAsideProcessSpawner: vi.fn() }));
+vi.mock("./host/silenceGuardProcess", () => ({ createSilenceGuardSpawner: vi.fn() }));
 vi.mock("./host/resourceMemory", () => ({ readResourceMemory: vi.fn() }));
 vi.mock("./host/nativeSecrets", () => ({ nativeStandbyLock: vi.fn() }));
 vi.mock("./userDataDir", () => ({ packagedFlavor: vi.fn(), readPackageJsonAt: vi.fn() }));

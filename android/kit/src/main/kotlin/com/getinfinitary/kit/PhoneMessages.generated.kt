@@ -2370,6 +2370,8 @@ object PhoneMessages {
     fun `feedRunsOnHere`(`computer`: String, `here`: String, `name`: String): String = PhoneWords.format("feedRunsOnHere", listOf(`computer`, `here`, `name`))
     fun `feedRunsOnThere`(`name`: String, `where`: String): String = PhoneWords.format("feedRunsOnThere", listOf(`name`, `where`))
     fun `feedServerReason`(`line`: String, `reason`: String): String = PhoneWords.format("feedServerReason", listOf(`line`, `reason`))
+    fun `feedServerRestarted`(`computer`: String, `minutes`: Int): String = PhoneWords.format("feedServerRestarted", listOf(`computer`, `minutes`), count = `minutes`)
+    fun `feedServerWoken`(`computer`: String, `minutes`: Int): String = PhoneWords.format("feedServerWoken", listOf(`computer`, `minutes`), count = `minutes`)
     fun `feedSignedOff`(): String = PhoneWords.format("feedSignedOff", listOf())
     fun `feedStarted`(): String = PhoneWords.format("feedStarted", listOf())
     fun `feedStopped`(): String = PhoneWords.format("feedStopped", listOf())

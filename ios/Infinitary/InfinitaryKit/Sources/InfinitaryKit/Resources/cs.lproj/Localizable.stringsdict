@@ -1863,6 +1863,46 @@
       <string>Po %1$ld pokusech o opravu kontroly stále neprošly – váš první důstojník se vás zeptá, co dál</string>
     </dict>
   </dict>
+  <key>feedServerRestarted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$@: v Infinitary %2$ld minutu nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
+      <key>few</key>
+      <string>%1$@: v Infinitary %2$ld minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
+      <key>many</key>
+      <string>%1$@: v Infinitary %2$ld minuty nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
+      <key>other</key>
+      <string>%1$@: v Infinitary %2$ld minut nic neběželo a probuzení nepomohlo, proto byla aplikace restartována.</string>
+    </dict>
+  </dict>
+  <key>feedServerWoken</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$@: systém pozastavil Infinitary na %2$ld minutu. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
+      <key>few</key>
+      <string>%1$@: systém pozastavil Infinitary na %2$ld minuty. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
+      <key>many</key>
+      <string>%1$@: systém pozastavil Infinitary na %2$ld minuty. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
+      <key>other</key>
+      <string>%1$@: systém pozastavil Infinitary na %2$ld minut. Aplikace byla probuzena a pokračovala tam, kde přestala.</string>
+    </dict>
+  </dict>
   <key>feedTagCheckFinished</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

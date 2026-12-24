@@ -998,6 +998,7 @@ describe("ipc contract", () => {
       "inf:work:show-merge-card",
       "inf:work:sign-in",
       "inf:work:sign-ins",
+      "inf:work:silent",
       "inf:work:speed",
       "inf:work:speed-note",
       "inf:work:sql",

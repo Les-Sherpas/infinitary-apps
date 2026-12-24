@@ -1491,6 +1491,38 @@
       <string>Nach %1$ld Reparaturversuchen sind die Überprüfungen noch nicht erfolgreich – dein erster Offizier fragt dich, wie es weitergeht</string>
     </dict>
   </dict>
+  <key>feedServerRestarted</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Auf %1$@ lief %2$ld Minute lang nichts in Infinitary, und Wecken half nicht. Deshalb wurde es neu gestartet.</string>
+      <key>other</key>
+      <string>Auf %1$@ lief %2$ld Minuten lang nichts in Infinitary, und Wecken half nicht. Deshalb wurde es neu gestartet.</string>
+    </dict>
+  </dict>
+  <key>feedServerWoken</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@minutes@</string>
+    <key>minutes</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Das System hat Infinitary auf %1$@ für %2$ld Minute angehalten. Es wurde geweckt und hat dort weitergemacht, wo es stehen geblieben war.</string>
+      <key>other</key>
+      <string>Das System hat Infinitary auf %1$@ für %2$ld Minuten angehalten. Es wurde geweckt und hat dort weitergemacht, wo es stehen geblieben war.</string>
+    </dict>
+  </dict>
   <key>feedTagCheckFinished</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -2740,6 +2740,16 @@
     <string name="feedRunsOnHere">%3$s ahora se ejecuta en %1$s. Su próxima tarea empieza %2$s.</string>
     <string name="feedRunsOnThere">%1$s ahora se ejecuta %2$s. Su próxima tarea empieza allí; una que ya se esté ejecutando termina donde empezó.</string>
     <string name="feedServerReason">%1$s · El servidor dijo: %2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="one">Nada de Infinitary se ejecutó en %1$s durante %2$s minuto y despertarlo no sirvió, así que se reinició.</item>
+        <item quantity="many">Nada de Infinitary se ejecutó en %1$s durante %2$s minutos y despertarlo no sirvió, así que se reinició.</item>
+        <item quantity="other">Nada de Infinitary se ejecutó en %1$s durante %2$s minutos y despertarlo no sirvió, así que se reinició.</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="one">El sistema pausó Infinitary en %1$s durante %2$s minuto. Se despertó y siguió donde se había detenido.</item>
+        <item quantity="many">El sistema pausó Infinitary en %1$s durante %2$s minutos. Se despertó y siguió donde se había detenido.</item>
+        <item quantity="other">El sistema pausó Infinitary en %1$s durante %2$s minutos. Se despertó y siguió donde se había detenido.</item>
+    </plurals>
     <string name="feedSignedOff">Su tripulante dio por cerrada la respuesta cuando contestaste debajo</string>
     <string name="feedStarted">Iniciada</string>
     <string name="feedStopped">Detenida</string>

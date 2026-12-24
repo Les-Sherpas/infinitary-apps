@@ -2833,6 +2833,18 @@
     <string name="feedRunsOnHere">Проект %3$s теперь переведён на %1$s. Его следующая задача запустится %2$s.</string>
     <string name="feedRunsOnThere">Проект %1$s теперь работает %2$s. Его следующая задача запустится там; уже запущенная завершится там, где началась.</string>
     <string name="feedServerReason">%1$s · Ответ сервера: %2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="one">%1$s: в Infinitary ничего не выполнялось %2$s минуту, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
+        <item quantity="few">%1$s: в Infinitary ничего не выполнялось %2$s минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
+        <item quantity="many">%1$s: в Infinitary ничего не выполнялось %2$s минут, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
+        <item quantity="other">%1$s: в Infinitary ничего не выполнялось %2$s минуты, и возобновить работу не удалось, поэтому Infinitary перезапущен.</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="one">%1$s: система приостановила Infinitary на %2$s минуту. Работа возобновлена с того места, где остановилась.</item>
+        <item quantity="few">%1$s: система приостановила Infinitary на %2$s минуты. Работа возобновлена с того места, где остановилась.</item>
+        <item quantity="many">%1$s: система приостановила Infinitary на %2$s минут. Работа возобновлена с того места, где остановилась.</item>
+        <item quantity="other">%1$s: система приостановила Infinitary на %2$s минуты. Работа возобновлена с того места, где остановилась.</item>
+    </plurals>
     <string name="feedSignedOff">Член экипажа завершил ответ, когда вы ответили под ним</string>
     <string name="feedStarted">Запущена</string>
     <string name="feedStopped">Остановлена</string>

@@ -2554,6 +2554,12 @@
     <string name="feedRunsOnHere">%3$s은(는) 이제 %1$s에서 실행돼요. 다음 작업은 %2$s 시작해요.</string>
     <string name="feedRunsOnThere">%1$s은(는) 이제 %2$s 실행돼요. 다음 작업은 그곳에서 시작하고, 이미 실행 중인 작업은 시작한 곳에서 끝나요.</string>
     <string name="feedServerReason">%1$s · 서버 응답: %2$s</string>
+    <plurals name="feedServerRestarted">
+        <item quantity="other">%1$s에서 Infinitary가 %2$s분 동안 전혀 실행되지 않았고 깨워도 소용이 없어 다시 시작했어요.</item>
+    </plurals>
+    <plurals name="feedServerWoken">
+        <item quantity="other">%1$s에서 시스템이 Infinitary를 %2$s분 동안 멈춰 두었어요. 다시 깨워서 멈춘 곳부터 이어 가고 있어요.</item>
+    </plurals>
     <string name="feedSignedOff">선원이 선장 답장을 받고 답변을 마무리함</string>
     <string name="feedStarted">시작함</string>
     <string name="feedStopped">중지됨</string>

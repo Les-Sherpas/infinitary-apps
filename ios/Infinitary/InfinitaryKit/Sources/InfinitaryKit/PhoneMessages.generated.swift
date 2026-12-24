@@ -2370,6 +2370,8 @@ public enum PhoneMessages {
     public static func `feedRunsOnHere`(`computer`: String, `here`: String, `name`: String) -> String { PhoneWords.format("feedRunsOnHere", [`computer`, `here`, `name`]) }
     public static func `feedRunsOnThere`(`name`: String, `where`: String) -> String { PhoneWords.format("feedRunsOnThere", [`name`, `where`]) }
     public static func `feedServerReason`(`line`: String, `reason`: String) -> String { PhoneWords.format("feedServerReason", [`line`, `reason`]) }
+    public static func `feedServerRestarted`(`computer`: String, `minutes`: Int) -> String { PhoneWords.format("feedServerRestarted", [`computer`, `minutes`]) }
+    public static func `feedServerWoken`(`computer`: String, `minutes`: Int) -> String { PhoneWords.format("feedServerWoken", [`computer`, `minutes`]) }
     public static func `feedSignedOff`() -> String { PhoneWords.format("feedSignedOff", []) }
     public static func `feedStarted`() -> String { PhoneWords.format("feedStarted", []) }
     public static func `feedStopped`() -> String { PhoneWords.format("feedStopped", []) }
@@ -11806,6 +11808,8 @@ extension PhoneWords {
         "feedRunsOnHere": ["computer", "here", "name"],
         "feedRunsOnThere": ["name", "where"],
         "feedServerReason": ["line", "reason"],
+        "feedServerRestarted": ["computer", "minutes"],
+        "feedServerWoken": ["computer", "minutes"],
         "feedSignedOff": [],
         "feedStarted": [],
         "feedStopped": [],
@@ -18968,6 +18972,8 @@ extension PhoneWords {
         "feedBatchMergedMany": "count",
         "feedComputerCopiesKept": "count",
         "feedRepairsCapped": "rounds",
+        "feedServerRestarted": "minutes",
+        "feedServerWoken": "minutes",
         "feedTagCheckFinished": "count",
         "feedTagCheckFinishedMissed": "count",
         "filePathsAnnounce": "count",

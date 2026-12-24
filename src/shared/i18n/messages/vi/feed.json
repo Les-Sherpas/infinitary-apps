@@ -195,6 +195,14 @@
   "feedRunsOnHere": "{name} hiện chạy trên {computer}. Tác vụ tiếp theo sẽ bắt đầu {here}.",
   "feedRunsOnThere": "{name} hiện chạy {where}. Tác vụ tiếp theo sẽ bắt đầu ở đó; tác vụ đang chạy sẽ hoàn tất ở nơi nó bắt đầu.",
   "feedServerReason": "{line} · Máy chủ cho biết: {reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "other": "Infinitary hoàn toàn không chạy trên {computer} trong {minutes} phút, và đánh thức cũng không có tác dụng, nên đã được khởi động lại."
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "other": "Hệ thống đã tạm dừng Infinitary trên {computer} trong {minutes} phút. Infinitary đã được đánh thức và tiếp tục từ chỗ đã dừng."
+  },
   "feedSignedOff": "Thủy thủ đã khép lại câu trả lời sau khi bạn trả lời bên dưới",
   "feedStarted": "Đã khởi chạy",
   "feedStopped": "Đã dừng",

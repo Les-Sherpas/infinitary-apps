@@ -426,6 +426,21 @@ export const deviceChannels = {
     request: z.tuple([tailscaleStatusSchema, computerNetworkSchema.optional()]),
     response: z.strictObject({ ok: z.literal(true) }),
   },
+  // A computer that runs work says its guard woke or restarted its own
+  // server (docs/run.md, "When the system pauses it").
+  "inf:work:silent": {
+    effect: "change",
+    surface: "core",
+    reach: "work",
+    request: z.tuple([
+      z.strictObject({
+        id: z.string().min(1).max(64),
+        outcome: z.enum(["woken", "restarted"]),
+        silentMs: z.number().int().nonnegative(),
+      }),
+    ]),
+    response: z.strictObject({ ok: z.literal(true) }),
+  },
   // A computer that runs work says its administrator's policy whole as it
   // reaches the home and on each change (docs/managed-policy.md, "On every computer").
   "inf:work:policy": {
