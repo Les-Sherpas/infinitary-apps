@@ -52,7 +52,7 @@ import {
   homeHearsWhileReading,
   sideToUpdate,
 } from "@shared/contractFeatures";
-import { HERE, HOME } from "@shared/deviceNames";
+import { HOME } from "@shared/deviceNames";
 import { type DeviceFold, splitDialAddress, type ThisMac } from "@shared/devices";
 import { replayedPointing } from "@shared/events";
 import { HOME_UPDATE_CHECKS, HOME_UPDATE_STATUS, homeUpdateSchema } from "@shared/homeUpdate";
@@ -126,7 +126,7 @@ import { taskUseReadArgsFor } from "./taskUseReadings";
 import { ViewLook } from "./viewLook";
 import { ViewNotices } from "./viewNotices";
 import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTakeOver";
-import { OWN_LOOK, settingsNowWithLook } from "./windowLook";
+import { answerOwnLook, OWN_LOOK, settingsNowWithLook } from "./windowLook";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
@@ -1782,30 +1782,7 @@ export class ViewBackend {
   }
 }
 
-export function answerOwnLook(
-  look: ViewLook,
-  channel: CoreInvokeChannel,
-  rawArgs: unknown[],
-): unknown {
-  switch (channel) {
-    case "inf:shell:preferences":
-      return look.get();
-    case "inf:settings:appearance:get":
-      return look.get().appearance;
-    case "inf:settings:layout:get":
-      return look.get().layout;
-    case "inf:settings:appearance:set": {
-      const [appearance] = parseInvokeRequest("inf:settings:appearance:set", rawArgs);
-      return look.setAppearance(appearance);
-    }
-    case "inf:settings:layout:set": {
-      const [layout] = parseInvokeRequest("inf:settings:layout:set", rawArgs);
-      return look.setLayout(layout);
-    }
-    default:
-      throw new Error(`${channel} is not ${HERE.this}'s own.`);
-  }
-}
+export { answerOwnLook };
 
 /**
  * The page the browser shows when its return could not reach the first

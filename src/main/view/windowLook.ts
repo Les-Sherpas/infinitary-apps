@@ -1,7 +1,9 @@
 import { ACTIONS } from "@shared/actions";
+import { HERE } from "@shared/deviceNames";
 import { type CoreInvokeChannel, type InvokeResponse, parseInvokeRequest } from "@shared/ipc";
 import type { PanelSettingName } from "@shared/panelSettingNames";
 import { panelSettingsNow } from "@shared/panelSettings";
+import type { ViewLook } from "./viewLook";
 
 /** Channels answered from this Mac's own look. */
 export const OWN_LOOK = new Set<CoreInvokeChannel>([
@@ -11,6 +13,31 @@ export const OWN_LOOK = new Set<CoreInvokeChannel>([
   "inf:settings:layout:get",
   "inf:settings:layout:set",
 ]);
+
+export function answerOwnLook(
+  look: ViewLook,
+  channel: CoreInvokeChannel,
+  rawArgs: unknown[],
+): unknown {
+  switch (channel) {
+    case "inf:shell:preferences":
+      return look.get();
+    case "inf:settings:appearance:get":
+      return look.get().appearance;
+    case "inf:settings:layout:get":
+      return look.get().layout;
+    case "inf:settings:appearance:set": {
+      const [appearance] = parseInvokeRequest("inf:settings:appearance:set", rawArgs);
+      return look.setAppearance(appearance);
+    }
+    case "inf:settings:layout:set": {
+      const [layout] = parseInvokeRequest("inf:settings:layout:set", rawArgs);
+      return look.setLayout(layout);
+    }
+    default:
+      throw new Error(`${channel} is not ${HERE.this}'s own.`);
+  }
+}
 
 /**
  * What a window beside this computer's own first mate asks of that first mate
