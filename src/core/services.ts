@@ -421,7 +421,6 @@ export async function createServices(
     modelLabel,
     step,
     currentStep: () => passSteps.current(),
-    ownTurn: afterDueTimers,
     broadcastEvent,
     emit,
   });
@@ -1012,7 +1011,6 @@ export async function createServices(
     forgeFor,
     leftoverPrograms,
     step,
-    ownTurn: afterDueTimers,
     homePersonal,
     readBrowsers: () => browserData,
     browserDisabled,

@@ -10,6 +10,7 @@ import { claudeRunOutTarget } from "../accounts/claudeAccountCardsHost";
 import type { CredentialHealthService } from "../accounts/credentialHealthService";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
+import { afterDueTimers } from "../bootRecovery";
 import { withoutBrowserAttachment } from "../browser/browserPolicy";
 import type { openTaskChannel, startTaskBrowsers } from "../browser/homeTaskBrowsers";
 import { selectorsAttachment } from "../computers/accountChoice";
@@ -151,7 +152,6 @@ export function startHomeCrew({
   forgeFor,
   leftoverPrograms,
   step,
-  ownTurn,
   homePersonal,
   readBrowsers,
   browserDisabled,
@@ -233,7 +233,6 @@ export function startHomeCrew({
   forgeFor: HomeForges["forgeFor"];
   leftoverPrograms: LeftoverPrograms;
   step: <T>(name: string, run: () => T) => T;
-  ownTurn: () => Promise<void>;
   homePersonal: Pick<HomePersonal, "live">;
   readBrowsers: () => ReturnType<typeof startTaskBrowsers>;
   browserDisabled: (taskId: string) => boolean;
@@ -578,7 +577,7 @@ export function startHomeCrew({
     purgedFolders,
     leftovers: leftoverPrograms,
     step,
-    ownTurn,
+    ownTurn: afterDueTimers,
     personal: homePersonal.live,
     ...(host.mediaProbe ? { mediaProbe: host.mediaProbe } : {}),
     ...(host.typefaceProbe ? { typefaceProbe: host.typefaceProbe } : {}),
