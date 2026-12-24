@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { cardReplyText } from "@shared/cardAnswerLines";
+import { cardReplyText, replyWithSettings } from "@shared/cardAnswerLines";
 import type { CardNote } from "@shared/cardNotes";
 import type { Card, CardAnswer } from "@shared/cards";
 import { WINDOW_SEARCH_ORDER } from "@shared/reviewWindow";
@@ -335,7 +335,8 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
             const line = w.cards.addMessage(
               card.id,
               "captain",
-              typed,
+              // The thread line holds the settings in its text, as the reply command saves it.
+              replyWithSettings(typed, answers),
               undefined,
               answers,
               undefined,
