@@ -1567,9 +1567,15 @@ class PhoneSession(
         _pastCards.value = listOf(card) + _pastCards.value.filter { it.id != id }
     }
 
-    /** Reads a card's thread; its pushes keep it current while the card is open. */
+    /**
+     * Reads a card's thread; its pushes keep it current while the card is open. Each copy is the whole thread and an
+     * answer can land after the push of a line written since, so one a push replaced while it was out is dropped: it
+     * would take that line away.
+     */
     suspend fun readThread(id: String) {
+        val atAsk = syncedThreads[id]
         val value = read(PhoneCardRequest.`thread`.raw, listOf(JsonPrimitive(id)))
+        if (syncedThreads[id] !== atAsk) return
         syncedThreads = syncedThreads + (id to value)
         saw(PhoneSnapshot.Thread(id, value))
     }
