@@ -119,14 +119,14 @@ describe("revisionLine", () => {
       `<div class="inf-review">${review("The export skips empty rows.", checked, asked)}</div>` +
       '<figure aria-label="Rows exported"><canvas width="510" height="40"></canvas><script>draw()</script></figure>';
     expect(
-      revisionLineWords(
+      savedEnglish(
         card(styled("Reviewed at 3d60118.")),
         card(styled("Reviewed again at 96c7082.")),
       ),
     ).toBe("Changed “Checked”; the question and its choices are unchanged");
     const narrower = question.replace("Something else", "Ask me again");
     expect(
-      revisionLineWords(
+      savedEnglish(
         card(styled("Reviewed at 3d60118.")),
         card(styled("Reviewed at 3d60118.", narrower)),
       ),
