@@ -2,7 +2,6 @@ import { remotePolicyLine } from "@shared/remoteAccessWords";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { gateChoiceWords } from "../../src/renderer/src/app/firstRunGateWords";
-import { policy } from "../helpers/browserHomes/first-launch-remote-off";
 import { fakeBridge } from "./bridge";
 import { gone, shown, unansweredOf } from "./devicesTab";
 import { seededHome } from "./freshHome";
@@ -34,7 +33,9 @@ test("a computer with remote access turned off offers only This computer at its 
   const here = gateChoiceWords("here");
   expect(cards.map((card) => card.textContent)).toEqual([`${here.name}${here.line}`]);
   expect(gate.querySelector("[data-gate-later]")).toBeNull();
-  expect(gate.querySelector("[data-gate-policy]")?.textContent).toBe(remotePolicyLine(policy));
+  expect(gate.querySelector("[data-gate-policy]")?.textContent).toBe(
+    remotePolicyLine(read.effective),
+  );
   expect(gate.querySelector("[data-join-another-mac]")).toBeNull();
 
   // Section: This computer still opens the provider chips, by keys, and Where I live comes back to it alone.
