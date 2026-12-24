@@ -197,6 +197,11 @@ export type MoveTarget = {
   fresh?: true;
 };
 
+/** Whether the running turn leaves its task as it was: a quiet look, or a priority notice alone. */
+export function isQuietTurn(task: Pick<TaskRuntime, "quietLook" | "priorityTurn">): boolean {
+  return task.quietLook !== undefined || task.priorityTurn === true;
+}
+
 /**
  * Runs `work` in the words the task's open conversation names the app's
  * tools in (`TaskRuntime.appToolWords`): tools when it has none. Every path
@@ -384,6 +389,11 @@ export type TaskRuntime = {
    * turn ends, or when a report or another row makes it an ordinary turn.
    */
   quietLook?: number;
+  /**
+   * The running turn reads only a priority notice (`priorityNotice.ts`), so
+   * it leaves the task as it was, as a look does. Cleared as `quietLook` is.
+   */
+  priorityTurn?: true;
   /**
    * The turns in a row an interrupt ended after their quiet check, until
    * the crewmate is at work again: the next quiet wake names them.

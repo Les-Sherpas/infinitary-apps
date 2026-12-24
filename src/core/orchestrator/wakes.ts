@@ -65,6 +65,7 @@ import { approvalOwner, type MergeIssuer } from "./mergeIssuerWords";
 import { NAMED_TASK_WORDS, type NamedTaskFacts } from "./namedTaskWakes";
 import { NOTICE_WORDS, type NoticeFacts } from "./noticeWakes";
 import { OUTAGE_WORDS, type OutageFacts } from "./outageWakes";
+import { PRIORITY_NOTICE_WORDS, type PriorityNoticeFacts } from "./priorityNotice";
 import { QUIET_LOOK_WORDS, type QuietLookFactsKind } from "./quietLook";
 import { REPORT_WORDS, type ReportFacts } from "./reportWakes";
 import { START_WORDS, type StartFacts } from "./startWakes";
@@ -239,7 +240,8 @@ export type WakeFacts =
   | StartFacts
   | NoticeFacts
   | NamedTaskFacts
-  | QuietLookFactsKind;
+  | QuietLookFactsKind
+  | PriorityNoticeFacts;
 
 /**
  * A wake whose facts are typed, with the ways out when it is a hold. `once`
@@ -437,6 +439,7 @@ const WAKE_WORDS: KindWords<WakeFacts> = {
   ...NOTICE_WORDS,
   ...NAMED_TASK_WORDS,
   ...QUIET_LOOK_WORDS,
+  ...PRIORITY_NOTICE_WORDS,
 };
 
 /** Every wake kind, read off the map the compiler holds complete (`WAKE_WORDS`). */
