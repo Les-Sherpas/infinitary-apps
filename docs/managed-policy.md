@@ -56,6 +56,7 @@ An `allowedInstallSources` item is an entry "Install sources" below spells, and 
 A locked item is a runbook's id; an id no runbook here has is listed in the key's row in Settings, and locks nothing until such a runbook is installed.
 Every other key a source names is listed in Settings and does nothing, so a policy written for a later version of the app is never half-applied by an earlier one.
 A Mac profile's own `Payload…` keys belong to the profile and are not listed.
+The one key `_manualProfile`, which macOS adds to the managed preferences of a profile installed by hand, is not listed for a Mac profile either, while any other key that starts with an underscore is.
 
 This page covers reading, reporting and showing the policy; a part that a key turns off says on its own page how it reads the effective policy below.
 Diagnostics, the usage report and shared cards leave only from the computer that keeps the first mate, so `disableDiagnostics`, `disableUsageConnection` and `disableCardSharing` follow that computer's own policy alone, as does `disableSecretsWithoutAsking`, since Secrets decides every use there.
