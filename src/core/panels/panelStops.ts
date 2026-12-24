@@ -71,6 +71,7 @@ export class PanelStops {
    * freeze; an `unresponsive` stop keeps holding until Retry.
    */
   constructor(private readonly db: AppDatabase) {
+    // i18n-exempt: SQL, never shown to a person
     db.prepare("DELETE FROM panel_stops WHERE reason = 'exited'").run();
   }
 
