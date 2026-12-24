@@ -92,8 +92,12 @@ export type AccountNow = {
    * picture (`imageAccountsOf`).
    */
   kind?: CredentialKind;
-  /** A Claude account still on its computer's Terminal login, not a folder of its own. */
-  onTerminalLogin: boolean;
+  /**
+   * A Claude account still on its computer's Terminal login, not a folder of
+   * its own. The home reads it from disk when asked, so a rule run often
+   * takes the fields it needs by name and never copies the whole row.
+   */
+  readonly onTerminalLogin: boolean;
   /** A Claude account on access set up for Claude Code, which has no sign-in to ask for. */
   onAccess: boolean;
   /** A spent allowance cut it off (`no_headroom`) and its reset has not come. */

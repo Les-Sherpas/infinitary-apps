@@ -167,18 +167,23 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
       const claude = account.providerId === CLAUDE_PROVIDER_ID;
       const antigravity = account.providerId === ANTIGRAVITY_PROVIDER_ID;
       const organization = claude ? vault.organizationSync(account.id) : undefined;
+      let onTerminalLogin: boolean | undefined;
       return {
         id: account.id,
         providerId: account.providerId,
         label: account.label,
         enabled: account.enabled,
         kind: account.kind,
-        onTerminalLogin:
-          (claude && vault.binding(account.id).via === "default-login") ||
-          // With one account there is no folder of its own to move into.
-          (antigravity &&
-            !keepsOneAccount(ANTIGRAVITY_PROVIDER_ID) &&
-            vault.binding(account.id).via === "antigravity-login"),
+        // Read when a rule asks, once: a Claude account's binding opens its folder record on disk.
+        get onTerminalLogin() {
+          onTerminalLogin ??=
+            (claude && vault.binding(account.id).via === "default-login") ||
+            // With one account there is no folder of its own to move into.
+            (antigravity &&
+              !keepsOneAccount(ANTIGRAVITY_PROVIDER_ID) &&
+              vault.binding(account.id).via === "antigravity-login");
+          return onTerminalLogin;
+        },
         onAccess: claude && vault.accessSync(account.id) !== undefined,
         spent: vault.heldSpent(account.id),
         ...(organization ? { organization } : {}),
