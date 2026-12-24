@@ -24,4 +24,5 @@ export const EVERY_STATUS = "typeof(status) = 'text'";
  * that cover them (`tasks_selection`, `tasks_lineage`, queryIndexes.ts)
  * serve them alone, for the reason `EVERY_STATUS` gives.
  */
+// i18n-exempt: SQL, never shown to a person
 export const everyTask = (alias = ""): string => `typeof(${alias}id) = 'text'`;

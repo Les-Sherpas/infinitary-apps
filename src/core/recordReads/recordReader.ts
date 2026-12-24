@@ -310,14 +310,12 @@ export class RecordReader {
 
 /** A review window's refusal reaches the agent that asked, so it says what passes. */
 function tooSlow([read]: Pending[], limitMs: number): Error {
-  const words = "the record reader did not answer in time";
   const request = read?.request;
   const window =
     request?.kind === "windowUsage" ||
     (request?.kind === "tasks" && request.input.since !== undefined);
+  if (!window) return new Error("the record reader did not answer in time");
   return new Error(
-    window
-      ? `${words}: reading this window took over ${limitMs / 1000} seconds, so it was stopped. A shorter window passes, such as one day at a time.`
-      : words,
+    `the record reader did not answer in time: reading this window took over ${limitMs / 1000} seconds, so it was stopped. A shorter window passes, such as one day at a time.`,
   );
 }
