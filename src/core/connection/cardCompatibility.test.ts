@@ -802,6 +802,7 @@ describe("thread line fact compatibility", () => {
       answeredByCrewmate: true,
       sent: true,
       sentFiles: true,
+      revisionSaid: true,
     };
     const pushed = (lineSaid: boolean) =>
       JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, lineSaid })).payload;
@@ -832,6 +833,7 @@ describe("change link fact compatibility", () => {
   const before = "<p>Review the project.</p><p>Use another account.</p>";
   const revision = revisionLinks(card(before), card(before.replace("another", "your connected")));
   if (!revision) throw new Error("missing revision links");
+  const changed = revisionLine(card(before), card(before.replace("another", "your connected")));
   const value = cardThreadSchema.parse({
     cardId: "revision-demo",
     messages: [
@@ -839,7 +841,7 @@ describe("change link fact compatibility", () => {
         id: 2,
         cardId: "revision-demo",
         who: "host",
-        text: "Changed the text",
+        ...changed,
         at: 2,
         revision: { ...revision, released: true },
         revisionShown: { offerId: revision.offerId, targets: revision.targets },
@@ -859,6 +861,7 @@ describe("change link fact compatibility", () => {
     places: true,
     sent: true,
     sentFiles: true,
+    said: true,
   };
 
   it("gives a view without the change each link's English label alone", () => {
@@ -907,7 +910,7 @@ describe("change link fact compatibility", () => {
         id,
         cardId: "revision-demo",
         who: "host",
-        text: "Changed the text",
+        ...changed,
         at: id,
         ...(kept ? { revision: { ...revision, released: true, targets: kept } } : {}),
         ...(shown ? { revisionShown: { offerId: revision.offerId, targets: shown } } : {}),
@@ -932,6 +935,7 @@ describe("change link fact compatibility", () => {
       answeredByCrewmate: true,
       sent: true,
       sentFiles: true,
+      lineSaid: true,
     };
     for (const channel of THREAD_CHANNELS) {
       for (const answer of [
