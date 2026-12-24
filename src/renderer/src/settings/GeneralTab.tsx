@@ -28,6 +28,7 @@ import { LocalSeatSection } from "./LocalSeatSection";
 import { OffPanelList } from "./OffPanelList";
 import { OrganizationSection } from "./OrganizationSection";
 import { ResetRow } from "./ResetRow";
+import { SetAsideRow } from "./SetAsideRow";
 import { SharingSection } from "./SharingSection";
 import { ROW_GAP, SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
 import { HomeChannelRow, UpdateChannelRow } from "./UpdateChannelRow";

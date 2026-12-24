@@ -5,7 +5,6 @@ import * as m from "@shared/i18n/messages.generated";
 import { SET_ASIDE_ORDER } from "@shared/setAside";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import type { WorkDeviceVersion } from "../placed/workDevices";
 import { JOINING_FILE } from "./joinHere";
 import { MOVED_AWAY_DIR } from "./record";
 import { setAsideOnWork } from "./setAside";
@@ -61,7 +60,7 @@ function home(homeData: string, devices: Device[]) {
     homeName: () => "Studio",
     workDevices: {
       inReach: (id) => named(id)?.reached ?? false,
-      version: (id) => ({ changes: named(id)?.changes ?? [] }) as unknown as WorkDeviceVersion,
+      version: (id) => ({ contract: "1.0", takesWork: true, changes: named(id)?.changes ?? [] }),
       ask: async (id, channel, args) => {
         asked.push(id);
         expect(channel).toBe(SET_ASIDE_ORDER);
