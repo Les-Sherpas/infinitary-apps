@@ -373,8 +373,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   ] },
   // INF-3830 pieces 2 and 3: the Panels tab, its frames and the panel order; a panel's title-row buttons and its cards on Home;
   // where a panel's point.openSettings opens Settings; the status mark by a panel's title. INF-2820 piece 2: the
-  // project-filter part reads the phone's focus in a panel.
-  { parts: [...family("panels"), "project-filter"], files: [
+  // project-filter part reads the phone's focus in a panel. The languages part opens the Batches panel and its card in
+  // each language and reads their words, which the panel page takes from the language handed it at mount.
+  { parts: [...family("panels"), "project-filter", "languages"], files: [
     "ios/Infinitary/CardRuntime/panelActions.ts",
     "ios/Infinitary/CardRuntime/panelHost.ts",
     "ios/Infinitary/InfinitaryApp/CardAssets/PanelHost.generated.js",
