@@ -5,6 +5,7 @@ import { waitingForMaintainers } from "@shared/contributions";
 import type { CrewSpeed } from "@shared/crewSpeed";
 import { computerForgeName } from "@shared/deviceSetup";
 import { hasChangeRequests } from "@shared/forge";
+import { saidPart } from "@shared/i18n/said";
 import type { PlanChange } from "@shared/planParts";
 import { speedOfferFor } from "@shared/providers";
 import { compareSemver } from "@shared/semver";
@@ -1348,7 +1349,11 @@ export class CrewSupervisor {
       this.settling.locks.cancelWait(taskId, "how it merges changed");
       const ended = record.delivery?.mergeAuthorization;
       if (ended && ended.status !== "standing")
-        this.settling.approvals.dropQueued(taskId, ended, "the task's policy changed");
+        this.settling.approvals.dropQueued(
+          taskId,
+          ended,
+          saidPart("recordNoteMergeWhyPolicyChanged"),
+        );
     }
     // A native running turn hears the change now. Other sessions keep it on
     // their durable lane until work next continues, including after a quit.
@@ -1426,7 +1431,7 @@ export class CrewSupervisor {
     const ended = this.settling.approvals.endAuthorization(
       taskId,
       "revoked",
-      "the captain withdrew it",
+      saidPart("recordNoteMergeWhyCaptainWithdrew"),
       {
         holds: true,
         feed: true,

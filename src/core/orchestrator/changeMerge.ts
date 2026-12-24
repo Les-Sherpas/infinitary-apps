@@ -9,7 +9,7 @@ import {
   mergeRuleWords,
   type SkippedRule,
 } from "@shared/mergeReview";
-import { isMergeConflict } from "@shared/plainProblem";
+import { isMergeConflict, MERGE_HOLD_REFUSAL } from "@shared/plainProblem";
 import {
   assertBranchStoryAddress,
   hostedPresentation,
@@ -51,11 +51,7 @@ import {
 } from "./changeContext";
 import { UNPUSHED_COMMITS_KEPT, unpushedCommits } from "./checkedOutHead";
 import { draftMergeHoldWords, mergeHandoff } from "./draftHandoff";
-import {
-  candidateHead,
-  MERGE_CHECKS_HOLD_REASON,
-  standingAuthorization,
-} from "./mergeAuthorization";
+import { candidateHead, standingAuthorization } from "./mergeAuthorization";
 import { type MergedStory, mergedStoryOf } from "./mergedStory";
 import {
   alreadyMerged,
@@ -73,10 +69,12 @@ import {
 } from "./mergeHostState";
 import { approvalOwner, mergeApprover } from "./mergeIssuerWords";
 import {
+  guidanceOutcome,
   type MergeBoundary,
   type MergeGuard,
   type MergeStop,
   type PrOutcome,
+  reasonOf,
   withdrawnOutcome,
 } from "./mergeOutcome";
 import { approveOnce } from "./outsideApproval";
@@ -174,7 +172,7 @@ export function atDispatch(
     if (!guard && forge.mergeNamesNoVersion)
       // i18n-exempt: served to the first mate in the merge answer, stays English
       throw new MergeWithdrawn(
-        `${forge.place} merges whatever version the branch is at when it takes the merge, so the app sends it only under the captain's merge approval from the merge card, or the app's under autonomy, which reads back a merge whose outcome is unknown before sending again`,
+        `${forge.place} ${MERGE_HOLD_REFUSAL.namesNoVersion}, so the app sends it only under the captain's merge approval from the merge card, or the app's under autonomy, which reads back a merge whose outcome is unknown before sending again`,
       );
     const earlier = guard?.unresolved?.();
     if (earlier) throw new MergeWithdrawn(earlier, "outcome");
@@ -191,7 +189,7 @@ export function atDispatch(
 
 export const BATCH_MERGE_WORDS = {
   /** The feed line's reason beside `needsCard`. */
-  needsCardPlain: "it joins its batch from its merge card",
+  needsCardSaid: saidPart("settleHoldBatchNeedsCard"),
   needsCard:
     "Cannot merge yet: this project merges approved changes together, as one batch pull request. A change joins the batch from its merge card at its current version: its crewmate puts the card up, and the captain's click on it, his own words recorded as passing asking first while it is up at that version, or the task's autonomy approves that version.",
 } as const;
@@ -246,6 +244,7 @@ export class ChangeMerge {
       return {
         ok: false,
         text: CONTRIBUTION_MERGE_REFUSAL,
+        plainSaid: saidPart("settleHoldContribution"),
       };
     let attempt: MergeAttempt = { ok: false, text: "" };
     let settle = false;
@@ -302,7 +301,7 @@ export class ChangeMerge {
         return {
           ok: false,
           text: BATCH_MERGE_WORDS.needsCard,
-          plain: BATCH_MERGE_WORDS.needsCardPlain,
+          ...reasonOf(BATCH_MERGE_WORDS.needsCardSaid),
         };
       const placed = await this.outsidePlace(taskId, target, guard);
       if (placed) return placed;
@@ -343,7 +342,7 @@ export class ChangeMerge {
         return {
           ok: false,
           text: `Cannot merge: the branch's open pull request is ${checked.forge.label(checked.change)}, not the ${guard.prNumber === undefined ? "pushed branch" : numberLabel(checked.forge, guard.prNumber)} ${mergeApprover(guard.issuer)} approved.`,
-          plain: "its pull request is not the one you approved",
+          ...reasonOf(saidPart("settleHoldOtherPull")),
           stop: "identity",
         };
       }
@@ -351,7 +350,7 @@ export class ChangeMerge {
         return {
           ok: false,
           text: `Cannot merge yet: the pull request is at ${checked.change.headSha}, and ${approvalOwner(guard.issuer)} approval covers ${guard.head}. A repair of the approved change is declared with ${appTool("check_change")} conflictRepair.`,
-          plain: "it changed after the version you approved",
+          ...reasonOf(saidPart("settleHoldMoved")),
           stop: "moved",
         };
       }
@@ -488,7 +487,11 @@ export class ChangeMerge {
         (guard?.unattended || boundary?.unattended || settle || forge.mergeNamesNoVersion)
       ) {
         if (change.number === undefined)
-          return { ok: false, text: "Cannot merge: the pull request identity is missing." };
+          return {
+            ok: false,
+            text: "Cannot merge: the pull request identity is missing.",
+            plainSaid: saidPart("settleHoldNoPull"),
+          };
         const number = guard?.prNumber ?? change.number;
         const head = guard?.head ?? change.headSha;
         const { pull } = await readDecided(
@@ -518,8 +521,7 @@ export class ChangeMerge {
         ? forkStoryForge(forge, fork, taskId, contributorDisclosureLine(repo))
         : forge;
       const storied = await this.withPublishedStory(taskId, storyForge, change, guard);
-      if ("held" in storied)
-        return { ok: false, text: `Cannot merge yet: ${storied.held}.`, stop: "guidance" };
+      if ("held" in storied) return guidanceOutcome(storied.held);
       const publishedChange = storied.change;
       if (fork) {
         // Recheck the reviewed source/version after the story's awaits,
@@ -528,6 +530,7 @@ export class ChangeMerge {
           return {
             ok: false,
             text: "Cannot merge: the contributor's request is no longer open.",
+            plainSaid: saidPart("settleHoldPullNotOpen"),
             stop: "closed",
           };
       }
@@ -556,7 +559,7 @@ export class ChangeMerge {
       // The merge the project allows, read where it lives before anything is sent.
       const way = await wayToSend(forge, publishedChange);
       const held = guard?.held?.();
-      if (held) return { ok: false, text: `Cannot merge yet: ${held}.`, stop: "guidance" };
+      if (held) return guidanceOutcome(held);
       send = await sendMerge(forge, publishedChange, publishedChange.headSha, way, {
         prepare: (sent) =>
           atDispatch(
@@ -603,9 +606,15 @@ export class ChangeMerge {
       };
     const caught = send.cause;
     if (caught instanceof MergeWithdrawn) {
-      if (caught.stop !== "withdrawn")
-        // i18n-exempt: served to the crewmate in the merge answer, stays English
-        return { ok: false, text: `Cannot merge yet: ${caught.message}.`, stop: caught.stop };
+      if (caught.stop === "guidance") return guidanceOutcome(caught.message);
+      if (caught.stop === "outcome")
+        return {
+          ok: false,
+          // i18n-exempt: served to the crewmate in the merge answer, stays English
+          text: `Cannot merge yet: ${caught.message}.`,
+          plainSaid: saidPart("settleHoldEarlierMerge"),
+          stop: "outcome",
+        };
       return withdrawnOutcome(caught.refusal ?? caught.message);
     }
     const message = caught instanceof Error ? caught.message : String(caught);
@@ -658,7 +667,7 @@ export class ChangeMerge {
       text: guard
         ? `Cannot merge yet: the task's branch holds ${commits} past ${head}, the version ${mergeApprover(guard.issuer)} approved, up to ${unpushed.head}, that were never pushed. Push them; a repair of the approved change is declared with ${appTool("check_change")} conflictRepair.`
         : `Cannot merge yet: the task's branch holds ${commits} past ${head}, the version the pull request is at, up to ${unpushed.head}, that were never pushed. Its crewmate pushes them first, and the merge is of the version that push makes.`,
-      plain: "its branch has newer commits that were not pushed",
+      ...reasonOf(saidPart("settleHoldUnpushed")),
       ...(guard ? { stop: "moved" as const } : {}),
     };
   }
@@ -687,7 +696,7 @@ export class ChangeMerge {
       return {
         ok: false,
         text: BATCH_MERGE_WORDS.needsCard,
-        plain: BATCH_MERGE_WORDS.needsCardPlain,
+        ...reasonOf(BATCH_MERGE_WORDS.needsCardSaid),
       };
     const placed = batchPlaceAttempt(forge, batches.standing(repo.id, taskId, guard.head), guard);
     if (placed) return placed;
@@ -706,14 +715,14 @@ export class ChangeMerge {
       return {
         ok: false,
         text: `Cannot merge: the branch's change is ${checked.forge.label(checked.change)}, not the ${guard.prNumber === undefined ? "pushed branch" : numberLabel(checked.forge, guard.prNumber)} ${mergeApprover(guard.issuer)} approved.`,
-        plain: "its change is not the one you approved",
+        ...reasonOf(saidPart("settleHoldOtherChange")),
         stop: "identity",
       };
     if (checked && checked.change.headSha !== guard.head)
       return {
         ok: false,
         text: `Cannot merge yet: the branch is at ${checked.change.headSha}, and ${approvalOwner(guard.issuer)} approval covers ${guard.head}. A repair of the approved change is declared with ${appTool("check_change")} conflictRepair.`,
-        plain: "it changed after the version you approved",
+        ...reasonOf(saidPart("settleHoldMoved")),
         stop: "moved",
       };
     const unpushed = await this.unpushedPast(taskId, guard.head, guard);
@@ -733,18 +742,21 @@ export class ChangeMerge {
           : (checked.forge.url(checked.change) ?? null),
       );
     if (!checked || (!passed && (!status.recorded || reading?.overall !== "green"))) {
-      const reason =
+      const plainSaid = saidPart(
         reading?.overall === "red"
-          ? "the checks failed"
+          ? "settleHoldChecksFailed"
           : reading?.overall === "no-pr"
-            ? "nothing is pushed for its branch"
-            : MERGE_CHECKS_HOLD_REASON;
+            ? "settleHoldNothingPushed"
+            : "settleHoldChecksUnfinished",
+      );
+      const reason = englishOf(plainSaid);
       return {
         ok: false,
         text: `Cannot merge yet - ${reason}. ${status.text}${unfinished ? ` ${seatWords(softHoldWords("checks", "firstmate"))}` : ""}`,
         notGreen: true,
         stop: "checks",
         plain: reason,
+        plainSaid,
       };
     }
     const { change } = checked;
@@ -765,8 +777,7 @@ export class ChangeMerge {
       let commit: { title: string; body: string; squashSubject?: string };
       if (change.number !== undefined) {
         const storied = await this.withPublishedStory(taskId, forge, change, guard);
-        if ("held" in storied)
-          return { ok: false, text: `Cannot merge yet: ${storied.held}.`, stop: "guidance" };
+        if ("held" in storied) return guidanceOutcome(storied.held);
         commit = {
           title: change.title ?? "",
           squashSubject: storied.change.squashSubject,
@@ -819,7 +830,7 @@ export class ChangeMerge {
       // combine carries only the part's own difference from it (INF-6854).
       const builtOn = stacked ? undefined : this.options.tasks.graph.startedOn(fresh);
       const held = guard.held?.();
-      if (held) return { ok: false, text: `Cannot merge yet: ${held}.`, stop: "guidance" };
+      if (held) return guidanceOutcome(held);
       // The settle's own last look follows the approval's, as before a merge
       // request, so the decisions hold stops a merge the captain did not
       // click before its change goes in line.
@@ -863,7 +874,7 @@ export class ChangeMerge {
           ok: false,
           // i18n-exempt: served to the crewmate in the merge answer, stays English
           text: `Approved and in ${place.number === undefined ? "the batch being opened" : `batch ${numberLabel(forge, place.number)}`}: ${BATCH_WAITING_WORDS.toLowerCase()}. The change merges with that batch once its checks pass, as one commit of its own.`,
-          plain: BATCH_WAITING_WORDS.toLowerCase(),
+          ...reasonOf(saidPart("settleHoldBatchWaiting")),
           stop: "queue",
         };
       const elsewhere =
@@ -881,7 +892,7 @@ export class ChangeMerge {
       return {
         ok: false,
         text: `Approved and in line: ${BATCH_WAITING_WORDS.toLowerCase()}. The change merges with this project's next batch, as one commit of its own.`,
-        plain: BATCH_WAITING_WORDS.toLowerCase(),
+        ...reasonOf(saidPart("settleHoldBatchWaiting")),
         stop: "queue",
       };
     } catch (caught) {
@@ -964,8 +975,7 @@ export class ChangeMerge {
     // Read after the last await before the approving review goes out, with the settle's own
     // last look after the approval's, as mergeInBatch reads them before a change goes in line.
     const held = guard.held?.();
-    // i18n-exempt: served to the crewmate in the merge answer, stays English
-    if (held) return { ok: false, text: `Cannot merge yet: ${held}.`, stop: "guidance" };
+    if (held) return guidanceOutcome(held);
     const withdrawn =
       guard.beforeDispatch(change.headSha, true) ?? boundary?.beforeDispatch(change.headSha, true);
     if (withdrawn) return withdrawnOutcome(withdrawn);
@@ -998,7 +1008,7 @@ export class ChangeMerge {
       ok: false,
       // i18n-exempt: served to the crewmate in the merge answer, stays English
       text: `Approved and in line: ${BATCH_WAITING_WORDS.toLowerCase()}. ${numberLabel(forge, review.number)} merges with this project's next batch, which carries its author's own commits unchanged under a merge commit.`,
-      plain: BATCH_WAITING_WORDS.toLowerCase(),
+      ...reasonOf(saidPart("settleHoldBatchWaiting")),
       stop: "queue",
     };
   }

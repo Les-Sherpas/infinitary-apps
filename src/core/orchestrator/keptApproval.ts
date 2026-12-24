@@ -3,6 +3,7 @@ import { removalAnswer } from "@shared/checkRepair";
 import { failedBatch } from "@shared/checkSnapshot";
 import { hasChangeRequests } from "@shared/forge";
 import { englishOf, type SaidPart, said, saidLine, saidPart } from "@shared/i18n/said";
+import { MERGE_HOLD_REFUSAL } from "@shared/plainProblem";
 import { deliveryForRecord, opensPullRequest, ownsBatches } from "@shared/repos";
 import { forgeLocationOf } from "../forge";
 import { currentChange } from "../storage/changeProjection";
@@ -90,8 +91,8 @@ function waitOf(result: SettleOutcome, undecided: boolean): MergeWait {
 }
 
 /** Why an approval ends when its pull request is no longer one of the task's (INF-2746). */
-export const PULL_NOT_THE_TASKS =
-  "the approved pull request is no longer one of the task's changes";
+const PULL_NOT_THE_TASKS_SAID = saidPart("recordNoteMergeWhyPullNotTasks");
+export const PULL_NOT_THE_TASKS = englishOf(PULL_NOT_THE_TASKS_SAID);
 
 /**
  * Which of a task's other approvals an ended one ends with it (INF-2746):
@@ -105,6 +106,9 @@ function endsWith(ended: MergeAuthorization): ((item: MergeAuthorization) => boo
   if (ended.status === "revoked") return (item) => item.issuer !== "captain";
   return undefined;
 }
+
+const inEnglish = (why: string | SaidPart): string =>
+  typeof why === "string" ? why : englishOf(why);
 
 /** A generation past every approval the task holds, in front or not (INF-2746). */
 function nextGeneration(top: MergeAuthorization | undefined): number {
@@ -512,7 +516,7 @@ export class KeptApproval {
   dropQueued(
     taskId: string,
     ended: MergeAuthorization,
-    why: string,
+    why: string | SaidPart,
     drop: (item: MergeAuthorization) => boolean = () => true,
   ): void {
     const record = this.host.tasks.get(taskId);
@@ -538,7 +542,7 @@ export class KeptApproval {
       undefined,
       {
         ok: false,
-        text: `The kept merge approvals of ${names} ended with the approval of ${changeName(record, ended.target.prNumber)}: ${why}. Put up the merge card of each pull request that should still merge; the new card is what the captain or the app approves.`,
+        text: `The kept merge approvals of ${names} ended with the approval of ${changeName(record, ended.target.prNumber)}: ${inEnglish(why)}. Put up the merge card of each pull request that should still merge; the new card is what the captain or the app approves.`,
       },
       names,
     );
@@ -746,7 +750,7 @@ export class KeptApproval {
   endAuthorization(
     taskId: string,
     status: "revoked" | "invalidated" | "superseded",
-    why: string,
+    why: string | SaidPart,
     options: { holds?: boolean; feed?: boolean } = {},
   ): boolean {
     const record = this.host.tasks.get(taskId);
@@ -756,7 +760,7 @@ export class KeptApproval {
     if (!authorization) return false;
     const ended = endedAuthorization(authorization, {
       status,
-      reason: why,
+      reason: inEnglish(why),
       endedAt: this.host.now(),
       generation: authorization.generation + 1,
       ...(options.holds ? { holds: true } : {}),
@@ -779,7 +783,7 @@ export class KeptApproval {
   }
 
   /** The captain's or the Firstmate's interruption withdraws the approval (interrupt = revoke). */
-  revokeMergeAuthorization(taskId: string, why: string): boolean {
+  revokeMergeAuthorization(taskId: string, why: string | SaidPart): boolean {
     return this.endAuthorization(taskId, "revoked", why, { holds: true, feed: true });
   }
 
@@ -1001,7 +1005,7 @@ export class KeptApproval {
         const now = standingAuthorization(record?.delivery);
         if (!record || TaskService.isClosed(record)) return "the task closed";
         if (now?.id !== authorization.id || now.generation !== authorization.generation) {
-          return `${approvalOwner(authorization.issuer)} merge approval ended`;
+          return `${approvalOwner(authorization.issuer)} ${MERGE_HOLD_REFUSAL.approvalEnded}`;
         }
         const reading =
           now.questionHead || now.direction
@@ -1023,10 +1027,10 @@ export class KeptApproval {
         const identity = this.authorizationIdentity(record, now);
         if (identity) {
           this.endAuthorization(taskId, "invalidated", identity, { feed: true });
-          return identity;
+          return englishOf(identity);
         }
         if (candidateHead(now) !== dispatchHead || dispatchHead !== head) {
-          return "the pull request is not at the version the approval covers";
+          return MERGE_HOLD_REFUSAL.otherVersion;
         }
         if (unattended && this.locks.working(taskId)) return "its crewmate started working again";
         if (unattended && this.supersedingCard(taskId, now)) {
@@ -1153,8 +1157,8 @@ export class KeptApproval {
         taskId,
         "invalidated",
         result.stop === "closed"
-          ? "its pull request was closed without merging"
-          : "the branch's pull request is not the one approved",
+          ? saidPart("settleHoldPullClosed")
+          : saidPart("recordNoteMergeWhyNotApprovedPull"),
         { feed: true },
       );
       return undefined;
@@ -1203,7 +1207,7 @@ export class KeptApproval {
   private authorizationIdentity(
     record: TaskRecord,
     authorization: MergeAuthorization,
-  ): string | undefined {
+  ): SaidPart | undefined {
     const target = authorization.target;
     const repo = record.repoId ? this.host.repos.get(record.repoId) : undefined;
     // The approval is kept to its own pull request, never to whichever of
@@ -1217,17 +1221,17 @@ export class KeptApproval {
     const changeRepo = this.changeRepoOf(record, repo, authorization.review ?? pull?.review);
     const location = changeRepo ? forgeLocationOf(publicationRepo(record, changeRepo)) : undefined;
     return !opensPullRequest(this.host.taskDelivery(record.id))
-      ? "the project no longer delivers as a pull request"
+      ? saidPart("recordNoteMergeWhyNoPullDelivery")
       : record.repoId !== target.repoId || !repo
-        ? "the task's project is no longer the one approved"
+        ? saidPart("recordNoteMergeWhyOtherProject")
         : !hasChangeRequests(changeRepo?.host?.kind) ||
             location?.host !== target.host ||
             location.owner !== target.owner ||
             location.name !== target.name
-          ? "where the project lives changed"
+          ? saidPart("recordNoteMergeWhyPlaceChanged")
           : // The approved pull request must still be one of the task's (INF-2746).
             pull?.branch !== target.branch
-            ? PULL_NOT_THE_TASKS
+            ? PULL_NOT_THE_TASKS_SAID
             : undefined;
   }
 

@@ -151193,6 +151193,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The host would not say how the merge it took ended, so the merge stays unsent until its pull request reads merged or closed on the host; nothing is sent again.`;
   }
+  function recordNoteMergeWhyCaptainInterrupted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقف القبطان فرد الطاقم`;
+      case "cs":
+        return `kapitán přerušil člena posádky`;
+      case "de":
+        return `der Kapitän hat das Crewmitglied unterbrochen`;
+      case "es":
+        return `el capitán interrumpió al tripulante`;
+      case "fr":
+        return `le capitaine a interrompu l’équipier`;
+      case "ja":
+        return `あなたが担当の乗組員を中断しました`;
+      case "ko":
+        return `선장님이 선원을 중단했어요`;
+      case "pl":
+        return `praca członka załogi została przerwana przez ciebie`;
+      case "pt-BR":
+        return `o capitão interrompeu o tripulante`;
+      case "ru":
+        return `капитан прервал члена экипажа`;
+      case "vi":
+        return `thuyền trưởng đã ngắt thủy thủ`;
+      case "zh-Hans":
+        return `船长中断了船员`;
+      case "zh-Hant":
+        return `船長中斷了船員`;
+      case "en-XA":
+        return `[ţĥé çáþţáîñ îñţéŕŕûþţéð ţĥé çŕéŵɱáţé ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the captain interrupted the crewmate‬`;
+    }
+    return `the captain interrupted the crewmate`;
+  }
+  function recordNoteMergeWhyCaptainWithdrew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سحبها القبطان`;
+      case "cs":
+        return `kapitán ho odvolal`;
+      case "de":
+        return `der Kapitän hat sie zurückgezogen`;
+      case "es":
+        return `el capitán la retiró`;
+      case "fr":
+        return `le capitaine l’a retirée`;
+      case "ja":
+        return `あなたが取り消しました`;
+      case "ko":
+        return `선장님이 거둬들였어요`;
+      case "pl":
+        return `zostało wycofane przez ciebie`;
+      case "pt-BR":
+        return `o capitão a retirou`;
+      case "ru":
+        return `капитан его отозвал`;
+      case "vi":
+        return `thuyền trưởng đã rút lại`;
+      case "zh-Hans":
+        return `船长撤回了它`;
+      case "zh-Hant":
+        return `船長撤回了它`;
+      case "en-XA":
+        return `[ţĥé çáþţáîñ ŵîţĥðŕéŵ îţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the captain withdrew it‬`;
+    }
+    return `the captain withdrew it`;
+  }
+  function recordNoteMergeWhyFirstMateInterrupted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقف نائب القبطان فرد الطاقم`;
+      case "cs":
+        return `první důstojník přerušil člena posádky`;
+      case "de":
+        return `der erste Offizier hat das Crewmitglied unterbrochen`;
+      case "es":
+        return `el primer oficial interrumpió al tripulante`;
+      case "fr":
+        return `le second a interrompu l’équipier`;
+      case "ja":
+        return `一等航海士が担当の乗組員を中断しました`;
+      case "ko":
+        return `일등항해사가 선원을 중단했어요`;
+      case "pl":
+        return `pierwszy oficer przerwał pracę członka załogi`;
+      case "pt-BR":
+        return `o imediato interrompeu o tripulante`;
+      case "ru":
+        return `старпом прервал члена экипажа`;
+      case "vi":
+        return `thuyền phó đã ngắt thủy thủ`;
+      case "zh-Hans":
+        return `大副中断了船员`;
+      case "zh-Hant":
+        return `大副中斷了船員`;
+      case "en-XA":
+        return `[ţĥé ƒîŕšţ ɱáţé îñţéŕŕûþţéð ţĥé çŕéŵɱáţé ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the first mate interrupted the crewmate‬`;
+    }
+    return `the first mate interrupted the crewmate`;
+  }
   function recordNoteMergeWhyGuidanceChangedWork() {
     switch (currentLanguage()) {
       case "ar":
@@ -151227,6 +151332,322 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮its crewmate declared that the captain's newer guidance changes the approved work‬`;
     }
     return `its crewmate declared that the captain's newer guidance changes the approved work`;
+  }
+  function recordNoteMergeWhyMergedOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج طلب السحب بنسخة مختلفة`;
+      case "cs":
+        return `pull request byl sloučen v jiné verzi`;
+      case "de":
+        return `der Pull Request wurde in einer anderen Version zusammengeführt`;
+      case "es":
+        return `la solicitud de incorporación de cambios se fusionó en otra versión`;
+      case "fr":
+        return `la demande de tirage a été fusionnée dans une autre version`;
+      case "ja":
+        return `プルリクエストが別のバージョンでマージされました`;
+      case "ko":
+        return `끌어오기 요청이 다른 버전으로 병합됐어요`;
+      case "pl":
+        return `pull request scalono w innej wersji`;
+      case "pt-BR":
+        return `a solicitação de pull foi mesclada em outra versão`;
+      case "ru":
+        return `пул-реквест слит в другой версии`;
+      case "vi":
+        return `pull request đã được gộp ở một phiên bản khác`;
+      case "zh-Hans":
+        return `拉取请求以另一个版本合并了`;
+      case "zh-Hant":
+        return `pull request 以另一個版本合併了`;
+      case "en-XA":
+        return `[ţĥé þûļļ ŕéǫûéšţ ɱéŕĝéð áţ á ðîƒƒéŕéñţ ṽéŕšîöñ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the pull request merged at a different version‬`;
+    }
+    return `the pull request merged at a different version`;
+  }
+  function recordNoteMergeWhyNoPullDelivery() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد المشروع يُسلَّم كطلب سحب`;
+      case "cs":
+        return `projekt už neodevzdává práci jako pull request`;
+      case "de":
+        return `das Projekt liefert nicht mehr als Pull Request`;
+      case "es":
+        return `el proyecto ya no entrega como solicitud de incorporación de cambios`;
+      case "fr":
+        return `le projet ne livre plus sous forme de demande de tirage`;
+      case "ja":
+        return `プロジェクトがプルリクエストで届ける設定ではなくなりました`;
+      case "ko":
+        return `프로젝트가 더 이상 끌어오기 요청으로 전달하지 않아요`;
+      case "pl":
+        return `projekt nie dostarcza już pracy jako pull request`;
+      case "pt-BR":
+        return `o projeto não entrega mais como solicitação de pull`;
+      case "ru":
+        return `проект больше не сдаёт работу в виде пул-реквеста`;
+      case "vi":
+        return `dự án không còn giao dưới dạng pull request`;
+      case "zh-Hans":
+        return `项目不再以拉取请求的方式交付`;
+      case "zh-Hant":
+        return `專案不再以 pull request 的方式交付`;
+      case "en-XA":
+        return `[ţĥé þŕöĵéçţ ñö ļöñĝéŕ ðéļîṽéŕš áš á þûļļ ŕéǫûéšţ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the project no longer delivers as a pull request‬`;
+    }
+    return `the project no longer delivers as a pull request`;
+  }
+  function recordNoteMergeWhyNotApprovedPull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب السحب الخاص بالفرع ليس الطلب الموافَق عليه`;
+      case "cs":
+        return `pull request větve není ten schválený`;
+      case "de":
+        return `der Pull Request des Branches ist nicht der bestätigte`;
+      case "es":
+        return `la solicitud de incorporación de cambios de la rama no es la aprobada`;
+      case "fr":
+        return `la demande de tirage de la branche n’est pas celle qui a été approuvée`;
+      case "ja":
+        return `ブランチのプルリクエストが、承認されたものとは違います`;
+      case "ko":
+        return `분기의 끌어오기 요청이 승인된 요청과 달라요`;
+      case "pl":
+        return `pull request tej gałęzi nie jest tym zatwierdzonym`;
+      case "pt-BR":
+        return `a solicitação de pull do branch não é a aprovada`;
+      case "ru":
+        return `пул-реквест ветки — не тот, что был одобрен`;
+      case "vi":
+        return `pull request của nhánh không phải là pull request đã được phê duyệt`;
+      case "zh-Hans":
+        return `该分支的拉取请求不是已批准的那一个`;
+      case "zh-Hant":
+        return `該分支的 pull request 不是已核准的那一個`;
+      case "en-XA":
+        return `[ţĥé ƀŕáñçĥ'š þûļļ ŕéǫûéšţ îš ñöţ ţĥé öñé áþþŕöṽéð ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the branch's pull request is not the one approved‬`;
+    }
+    return `the branch's pull request is not the one approved`;
+  }
+  function recordNoteMergeWhyNotOwnMerge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد هذه المهمة تدمج تلقائيًا`;
+      case "cs":
+        return `tento úkol se už neslučuje sám`;
+      case "de":
+        return `diese Aufgabe führt nicht mehr selbst zusammen`;
+      case "es":
+        return `esta tarea ya no fusiona por su cuenta`;
+      case "fr":
+        return `cette tâche ne fusionne plus seule`;
+      case "ja":
+        return `このタスクは自動でマージしなくなりました`;
+      case "ko":
+        return `이 작업은 더 이상 알아서 병합하지 않아요`;
+      case "pl":
+        return `to zadanie nie scala już samodzielnie`;
+      case "pt-BR":
+        return `esta tarefa não mescla mais por conta própria`;
+      case "ru":
+        return `эта задача больше не сливается сама`;
+      case "vi":
+        return `tác vụ này không còn tự động gộp`;
+      case "zh-Hans":
+        return `这项任务不再自动合并`;
+      case "zh-Hant":
+        return `這項任務不再自行合併`;
+      case "en-XA":
+        return `[ţĥîš ţášķ ñö ļöñĝéŕ ɱéŕĝéš öñ îţš öŵñ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮this task no longer merges on its own‬`;
+    }
+    return `this task no longer merges on its own`;
+  }
+  function recordNoteMergeWhyOtherProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد مشروع المهمة هو المشروع الموافَق عليه`;
+      case "cs":
+        return `projekt úkolu už není ten schválený`;
+      case "de":
+        return `das Projekt der Aufgabe ist nicht mehr das bestätigte`;
+      case "es":
+        return `el proyecto de la tarea ya no es el aprobado`;
+      case "fr":
+        return `le projet de la tâche n’est plus celui qui a été approuvé`;
+      case "ja":
+        return `タスクのプロジェクトが、承認されたときのものではなくなりました`;
+      case "ko":
+        return `작업의 프로젝트가 승인된 프로젝트와 달라졌어요`;
+      case "pl":
+        return `projekt zadania nie jest już tym zatwierdzonym`;
+      case "pt-BR":
+        return `o projeto da tarefa não é mais o aprovado`;
+      case "ru":
+        return `проект задачи уже не тот, что был одобрен`;
+      case "vi":
+        return `dự án của tác vụ không còn là dự án đã được phê duyệt`;
+      case "zh-Hans":
+        return `任务的项目已不是批准时的那个`;
+      case "zh-Hant":
+        return `任務的專案已不是核准時的那一個`;
+      case "en-XA":
+        return `[ţĥé ţášķ'š þŕöĵéçţ îš ñö ļöñĝéŕ ţĥé öñé áþþŕöṽéð ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the task's project is no longer the one approved‬`;
+    }
+    return `the task's project is no longer the one approved`;
+  }
+  function recordNoteMergeWhyPlaceChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر مكان استضافة المشروع`;
+      case "cs":
+        return `změnilo se místo, kde je projekt uložený`;
+      case "de":
+        return `der Ort, an dem das Projekt liegt, hat sich geändert`;
+      case "es":
+        return `cambió el lugar donde está alojado el proyecto`;
+      case "fr":
+        return `le lieu d’hébergement du projet a changé`;
+      case "ja":
+        return `プロジェクトの保管先が変わりました`;
+      case "ko":
+        return `프로젝트가 있는 곳이 바뀌었어요`;
+      case "pl":
+        return `zmieniło się miejsce, w którym znajduje się projekt`;
+      case "pt-BR":
+        return `o lugar onde o projeto fica mudou`;
+      case "ru":
+        return `изменилось место, где размещён проект`;
+      case "vi":
+        return `nơi lưu trữ dự án đã thay đổi`;
+      case "zh-Hans":
+        return `项目托管处变了`;
+      case "zh-Hant":
+        return `專案所在處變了`;
+      case "en-XA":
+        return `[ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš çĥáñĝéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮where the project lives changed‬`;
+    }
+    return `where the project lives changed`;
+  }
+  function recordNoteMergeWhyPolicyChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت سياسة المهمة`;
+      case "cs":
+        return `změnilo se nastavení úkolu`;
+      case "de":
+        return `die Vorgaben der Aufgabe haben sich geändert`;
+      case "es":
+        return `cambió la política de la tarea`;
+      case "fr":
+        return `la politique de la tâche a changé`;
+      case "ja":
+        return `タスクの方針が変わりました`;
+      case "ko":
+        return `작업의 정책이 바뀌었어요`;
+      case "pl":
+        return `zmieniły się zasady zadania`;
+      case "pt-BR":
+        return `a política da tarefa mudou`;
+      case "ru":
+        return `правила задачи изменились`;
+      case "vi":
+        return `chính sách của tác vụ đã thay đổi`;
+      case "zh-Hans":
+        return `任务的策略变了`;
+      case "zh-Hant":
+        return `任務的政策變了`;
+      case "en-XA":
+        return `[ţĥé ţášķ'š þöļîçý çĥáñĝéð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the task's policy changed‬`;
+    }
+    return `the task's policy changed`;
+  }
+  function recordNoteMergeWhyPullNotTasks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد طلب السحب الموافَق عليه من تغييرات المهمة`;
+      case "cs":
+        return `schválený pull request už nepatří ke změnám úkolu`;
+      case "de":
+        return `der bestätigte Pull Request gehört nicht mehr zu den Änderungen der Aufgabe`;
+      case "es":
+        return `la solicitud de incorporación de cambios aprobada ya no es uno de los cambios de la tarea`;
+      case "fr":
+        return `la demande de tirage approuvée ne fait plus partie des modifications de la tâche`;
+      case "ja":
+        return `承認されたプルリクエストは、もうこのタスクの変更ではありません`;
+      case "ko":
+        return `승인된 끌어오기 요청이 더 이상 이 작업의 변경이 아니에요`;
+      case "pl":
+        return `zatwierdzony pull request nie należy już do zmian zadania`;
+      case "pt-BR":
+        return `a solicitação de pull aprovada não é mais uma das alterações da tarefa`;
+      case "ru":
+        return `одобренный пул-реквест больше не относится к изменениям задачи`;
+      case "vi":
+        return `pull request đã được phê duyệt không còn là một thay đổi của tác vụ`;
+      case "zh-Hans":
+        return `已批准的拉取请求不再是这项任务的改动`;
+      case "zh-Hant":
+        return `已核准的 pull request 不再是這項任務的變更`;
+      case "en-XA":
+        return `[ţĥé áþþŕöṽéð þûļļ ŕéǫûéšţ îš ñö ļöñĝéŕ öñé öƒ ţĥé ţášķ'š çĥáñĝéš ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the approved pull request is no longer one of the task's changes‬`;
+    }
+    return `the approved pull request is no longer one of the task's changes`;
+  }
+  function recordNoteMergeWhySentBack(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرجع تغييرها من دفعته: ${reason}`;
+      case "cs":
+        return `jeho změna byla vrácena z dávky: ${reason}`;
+      case "de":
+        return `ihre Änderung wurde aus ihrem Bündel zurückgeschickt: ${reason}`;
+      case "es":
+        return `su cambio fue devuelto de su lote: ${reason}`;
+      case "fr":
+        return `sa modification a été renvoyée de son lot : ${reason}`;
+      case "ja":
+        return `変更が一括プルリクエストから差し戻されました：${reason}`;
+      case "ko":
+        return `변경이 일괄 끌어오기 요청에서 돌려보내졌어요: ${reason}`;
+      case "pl":
+        return `jego zmiana została odesłana z pakietu: ${reason}`;
+      case "pt-BR":
+        return `a alteração dela foi devolvida do lote: ${reason}`;
+      case "ru":
+        return `её изменение вернули из пакета: ${reason}`;
+      case "vi":
+        return `thay đổi của nó đã bị gửi trả lại từ lô: ${reason}`;
+      case "zh-Hans":
+        return `它的改动从这批改动中被退回：${reason}`;
+      case "zh-Hant":
+        return `它的變更從批次中被退回：${reason}`;
+      case "en-XA":
+        return `[îţš çĥáñĝé ŵáš šéñţ ƀáçķ ƒŕöɱ îţš ƀáţçĥ: ${reason} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its change was sent back from its batch: ‬${reason}`;
+    }
+    return `its change was sent back from its batch: ${reason}`;
   }
   function recordNoteMergeWriteAllowed(input2) {
     const call = input2.call;
@@ -281323,6 +281744,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `it is waiting for your plan's allowance to come back - wait for it, or press Merge yourself`;
   }
+  function settleHoldAlreadyMerged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سبق دمجها`;
+      case "cs":
+        return `už je sloučená`;
+      case "de":
+        return `sie ist bereits zusammengeführt`;
+      case "es":
+        return `ya está fusionada`;
+      case "fr":
+        return `elle est déjà fusionnée`;
+      case "ja":
+        return `すでにマージされています`;
+      case "ko":
+        return `이미 병합됐어요`;
+      case "pl":
+        return `jest już scalona`;
+      case "pt-BR":
+        return `ela já foi mesclada`;
+      case "ru":
+        return `она уже слита`;
+      case "vi":
+        return `đã được gộp rồi`;
+      case "zh-Hans":
+        return `它已经合并`;
+      case "zh-Hant":
+        return `它已經合併`;
+      case "en-XA":
+        return `[îţ îš áļŕéáðý ɱéŕĝéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮it is already merged‬`;
+    }
+    return `it is already merged`;
+  }
+  function settleHoldAnswerTask() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نتيجتها إجابة وليست تغييرًا، فلا يوجد ما يُدمج`;
+      case "cs":
+        return `jejím výsledkem je odpověď, ne změna, takže není co sloučit`;
+      case "de":
+        return `sie liefert eine Antwort, keine Änderung, also gibt es nichts zusammenzuführen`;
+      case "es":
+        return `entrega una respuesta, no un cambio, así que no hay nada que fusionar`;
+      case "fr":
+        return `elle fournit une réponse, pas une modification : il n’y a donc rien à fusionner`;
+      case "ja":
+        return `成果は変更ではなく回答なので、マージするものがありません`;
+      case "ko":
+        return `변경이 아니라 답변을 내는 작업이라 병합할 것이 없어요`;
+      case "pl":
+        return `jej wynikiem jest odpowiedź, a nie zmiana, więc nie ma czego scalać`;
+      case "pt-BR":
+        return `ela entrega uma resposta, não uma alteração, então não há nada para mesclar`;
+      case "ru":
+        return `её результат — ответ, а не изменение, поэтому сливать нечего`;
+      case "vi":
+        return `tác vụ này đưa ra câu trả lời chứ không phải thay đổi, nên không có gì để gộp`;
+      case "zh-Hans":
+        return `它交付的是答复而不是改动，所以没有可合并的内容`;
+      case "zh-Hant":
+        return `它交付的是答覆而不是變更，所以沒有可以合併的內容`;
+      case "en-XA":
+        return `[îţ ðéļîṽéŕš áñ áñšŵéŕ, ñöţ á çĥáñĝé, šö ţĥéŕé îš ñöţĥîñĝ ţö ɱéŕĝé ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it delivers an answer, not a change, so there is nothing to merge‬`;
+    }
+    return `it delivers an answer, not a change, so there is nothing to merge`;
+  }
+  function settleHoldApprovalEnded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت الموافقة على دمجها`;
+      case "cs":
+        return `schválení jejího sloučení skončilo`;
+      case "de":
+        return `die Bestätigung zum Zusammenführen ist beendet`;
+      case "es":
+        return `su aprobación de fusión terminó`;
+      case "fr":
+        return `son approbation de fusion a pris fin`;
+      case "ja":
+        return `マージの承認が終了しました`;
+      case "ko":
+        return `병합 승인이 끝났어요`;
+      case "pl":
+        return `zatwierdzenie jej scalenia przestało obowiązywać`;
+      case "pt-BR":
+        return `a aprovação de mesclagem dela terminou`;
+      case "ru":
+        return `одобрение её слияния больше не действует`;
+      case "vi":
+        return `phê duyệt gộp của nó đã kết thúc`;
+      case "zh-Hans":
+        return `它的合并批准已结束`;
+      case "zh-Hant":
+        return `它的合併核准已結束`;
+      case "en-XA":
+        return `[îţš ɱéŕĝé áþþŕöṽáļ éñðéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its merge approval ended‬`;
+    }
+    return `its merge approval ended`;
+  }
   function settleHoldAsksFirst() {
     switch (currentLanguage()) {
       case "ar":
@@ -281357,6 +281883,253 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮this merge is yours to decide - press Merge on its card‬`;
     }
     return `this merge is yours to decide - press Merge on its card`;
+  }
+  function settleHoldBatchBehind(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتظر ${task}، وهي ليست في الدور لأي دفعة`;
+      case "cs":
+        return `čeká na ${task}, který není ve frontě na dávku`;
+      case "de":
+        return `sie wartet auf ${task}, und das steht für kein Bündel an`;
+      case "es":
+        return `espera a ${task}, que no está en la cola de ningún lote`;
+      case "fr":
+        return `elle attend ${task}, qui n’est dans la file d’aucun lot`;
+      case "ja":
+        return `${task} を待っていますが、${task} は一括プルリクエストの順番待ちに入っていません`;
+      case "ko":
+        return `${task} 작업을 기다리는데, 그 작업은 일괄 끌어오기 요청 대기 줄에 없어요`;
+      case "pl":
+        return `czeka na ${task}, a to zadanie nie jest w kolejce do żadnego pakietu`;
+      case "pt-BR":
+        return `ela espera ${task}, que não está na fila de nenhum lote`;
+      case "ru":
+        return `она ждёт ${task}, а эта задача не стоит в очереди на пакет`;
+      case "vi":
+        return `đang chờ ${task}, mà tác vụ đó không có trong hàng chờ của lô nào`;
+      case "zh-Hans":
+        return `它在等 ${task}，而 ${task} 没有在排队等待批量合并`;
+      case "zh-Hant":
+        return `它在等 ${task}，而 ${task} 沒有在排隊等待批次合併`;
+      case "en-XA":
+        return `[îţ ŵáîţš ƒöŕ ${task}, ŵĥîçĥ îš ñöţ îñ ļîñé ƒöŕ á ƀáţçĥ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it waits for ‬${task}‮, which is not in line for a batch‬`;
+    }
+    return `it waits for ${task}, which is not in line for a batch`;
+  }
+  function settleHoldBatchChecksFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت فحوصات دفعتها`;
+      case "cs":
+        return `kontroly její dávky selhaly`;
+      case "de":
+        return `die Überprüfungen ihres Bündels sind fehlgeschlagen`;
+      case "es":
+        return `las comprobaciones de su lote fallaron`;
+      case "fr":
+        return `les vérifications de son lot ont échoué`;
+      case "ja":
+        return `一括プルリクエストのチェックが失敗しました`;
+      case "ko":
+        return `일괄 끌어오기 요청의 검사가 실패했어요`;
+      case "pl":
+        return `kontrole jej pakietu nie powiodły się`;
+      case "pt-BR":
+        return `as verificações do lote dela falharam`;
+      case "ru":
+        return `проверки её пакета не пройдены`;
+      case "vi":
+        return `các kiểm tra của lô chứa nó không đạt`;
+      case "zh-Hans":
+        return `它所在那批改动的检查失败了`;
+      case "zh-Hant":
+        return `它所在批次的檢查失敗了`;
+      case "en-XA":
+        return `[ţĥé çĥéçķš öƒ îţš ƀáţçĥ ƒáîļéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the checks of its batch failed‬`;
+    }
+    return `the checks of its batch failed`;
+  }
+  function settleHoldBatchLeftOut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استُبعدت من دفعتها`;
+      case "cs":
+        return `byla vynechána ze své dávky`;
+      case "de":
+        return `sie wurde nicht in ihr Bündel aufgenommen`;
+      case "es":
+        return `quedó fuera de su lote`;
+      case "fr":
+        return `elle a été laissée hors de son lot`;
+      case "ja":
+        return `一括プルリクエストに含められませんでした`;
+      case "ko":
+        return `일괄 끌어오기 요청에서 빠졌어요`;
+      case "pl":
+        return `została pominięta w swoim pakiecie`;
+      case "pt-BR":
+        return `ela ficou de fora do lote`;
+      case "ru":
+        return `она не вошла в свой пакет`;
+      case "vi":
+        return `đã bị loại khỏi lô của nó`;
+      case "zh-Hans":
+        return `它没有被纳入这批改动`;
+      case "zh-Hant":
+        return `它沒有被納入批次`;
+      case "en-XA":
+        return `[îţ ŵáš ļéƒţ öûţ öƒ îţš ƀáţçĥ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it was left out of its batch‬`;
+    }
+    return `it was left out of its batch`;
+  }
+  function settleHoldBatchLoop(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتظر ${task} ضمن حلقة من التغييرات التي ينتظر بعضها بعضًا`;
+      case "cs":
+        return `čeká na ${task} v kruhu změn, které čekají jedna na druhou`;
+      case "de":
+        return `sie wartet auf ${task}, in einem Kreis von Änderungen, die aufeinander warten`;
+      case "es":
+        return `espera a ${task}, en un círculo de cambios que se esperan unos a otros`;
+      case "fr":
+        return `elle attend ${task}, dans une boucle de modifications qui s’attendent les unes les autres`;
+      case "ja":
+        return `${task} を待っていますが、変更どうしが互いを待つ循環になっています`;
+      case "ko":
+        return `${task} 작업을 기다리는데, 변경들이 서로를 기다리며 맞물려 있어요`;
+      case "pl":
+        return `czeka na ${task} w pętli zmian, które czekają na siebie nawzajem`;
+      case "pt-BR":
+        return `ela espera ${task}, em um ciclo de alterações que esperam umas pelas outras`;
+      case "ru":
+        return `она ждёт ${task} в замкнутом круге изменений, которые ждут друг друга`;
+      case "vi":
+        return `đang chờ ${task}, trong một vòng các thay đổi chờ lẫn nhau`;
+      case "zh-Hans":
+        return `它在等 ${task}，而这些改动在循环地互相等待`;
+      case "zh-Hant":
+        return `它在等 ${task}，而這些變更在循環地互相等待`;
+      case "en-XA":
+        return `[îţ ŵáîţš öñ ${task}, îñ á ļööþ öƒ çĥáñĝéš ţĥáţ ŵáîţ öñ éáçĥ öţĥéŕ ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it waits on ‬${task}‮, in a loop of changes that wait on each other‬`;
+    }
+    return `it waits on ${task}, in a loop of changes that wait on each other`;
+  }
+  function settleHoldBatchNeedsCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنضم إلى دفعتها من بطاقة الدمج الخاصة بها`;
+      case "cs":
+        return `do své dávky se zařadí ze své karty sloučení`;
+      case "de":
+        return `in ihr Bündel kommt sie über ihre Karte zum Zusammenführen`;
+      case "es":
+        return `se une a su lote desde su tarjeta de fusión`;
+      case "fr":
+        return `elle rejoint son lot depuis sa carte de fusion`;
+      case "ja":
+        return `マージカードから一括プルリクエストに加わります`;
+      case "ko":
+        return `병합 카드에서 일괄 끌어오기 요청에 들어가요`;
+      case "pl":
+        return `dołącza do swojego pakietu ze swojej karty scalenia`;
+      case "pt-BR":
+        return `ela entra no lote pelo cartão de mesclagem dela`;
+      case "ru":
+        return `она попадает в свой пакет со своей карточки слияния`;
+      case "vi":
+        return `nó vào lô từ thẻ gộp của nó`;
+      case "zh-Hans":
+        return `它要从自己的合并卡片加入这批改动`;
+      case "zh-Hant":
+        return `它要從自己的合併卡片加入批次`;
+      case "en-XA":
+        return `[îţ ĵöîñš îţš ƀáţçĥ ƒŕöɱ îţš ɱéŕĝé çáŕð ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it joins its batch from its merge card‬`;
+    }
+    return `it joins its batch from its merge card`;
+  }
+  function settleHoldBatchSentBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرجعت من دفعتها`;
+      case "cs":
+        return `byla vrácena ze své dávky`;
+      case "de":
+        return `sie wurde aus ihrem Bündel zurückgeschickt`;
+      case "es":
+        return `fue devuelta de su lote`;
+      case "fr":
+        return `elle a été renvoyée de son lot`;
+      case "ja":
+        return `一括プルリクエストから差し戻されました`;
+      case "ko":
+        return `일괄 끌어오기 요청에서 돌려보내졌어요`;
+      case "pl":
+        return `została odesłana ze swojego pakietu`;
+      case "pt-BR":
+        return `ela foi devolvida do lote`;
+      case "ru":
+        return `её вернули из пакета`;
+      case "vi":
+        return `đã bị gửi trả lại từ lô của nó`;
+      case "zh-Hans":
+        return `它从这批改动中被退回`;
+      case "zh-Hant":
+        return `它從批次中被退回`;
+      case "en-XA":
+        return `[îţ ŵáš šéñţ ƀáçķ ƒŕöɱ îţš ƀáţçĥ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it was sent back from its batch‬`;
+    }
+    return `it was sent back from its batch`;
+  }
+  function settleHoldBatchWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار فحص الدفعة`;
+      case "cs":
+        return `čeká se na kontrolu dávky`;
+      case "de":
+        return `wartet auf die Sammelprüfung`;
+      case "es":
+        return `esperando la comprobación del lote`;
+      case "fr":
+        return `en attente de la vérification groupée`;
+      case "ja":
+        return `一括チェックを待っています`;
+      case "ko":
+        return `일괄 검사를 기다리고 있어요`;
+      case "pl":
+        return `oczekiwanie na kontrolę pakietu`;
+      case "pt-BR":
+        return `aguardando a verificação em lote`;
+      case "ru":
+        return `ожидание проверки пакета`;
+      case "vi":
+        return `đang chờ kiểm tra lô`;
+      case "zh-Hans":
+        return `正在等待批量检查`;
+      case "zh-Hant":
+        return `正在等待批次檢查`;
+      case "en-XA":
+        return `[ŵáîţîñĝ ƒöŕ ţĥé ƀáţçĥ çĥéçķ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮waiting for the batch check‬`;
+    }
+    return `waiting for the batch check`;
   }
   function settleHoldChecksFailed() {
     switch (currentLanguage()) {
@@ -281534,6 +282307,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `a newer commit came after its merge card - its crewmate needs to show the card again`;
   }
+  function settleHoldContribution() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه المساهمة بانتظار المشرفين على المشروع`;
+      case "cs":
+        return `tento příspěvek čeká na správce projektu`;
+      case "de":
+        return `dieser Beitrag wartet auf die Maintainer des Projekts`;
+      case "es":
+        return `esta contribución espera a los mantenedores del proyecto`;
+      case "fr":
+        return `cette contribution attend les mainteneurs du projet`;
+      case "ja":
+        return `この貢献はプロジェクトのメンテナーを待っています`;
+      case "ko":
+        return `이 기여는 프로젝트 메인테이너를 기다리고 있어요`;
+      case "pl":
+        return `ten wkład czeka na opiekunów projektu`;
+      case "pt-BR":
+        return `esta contribuição aguarda os mantenedores do projeto`;
+      case "ru":
+        return `этот вклад ждёт сопровождающих проекта`;
+      case "vi":
+        return `đóng góp này đang chờ người bảo trì dự án`;
+      case "zh-Hans":
+        return `这项贡献正在等待项目的维护者`;
+      case "zh-Hant":
+        return `這項貢獻正在等待專案的維護者`;
+      case "en-XA":
+        return `[ţĥîš çöñţŕîƀûţîöñ ŵáîţš ƒöŕ ţĥé þŕöĵéçţ'š ɱáîñţáîñéŕš ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮this contribution waits for the project's maintainers‬`;
+    }
+    return `this contribution waits for the project's maintainers`;
+  }
   function settleHoldCrewmateWaiting() {
     switch (currentLanguage()) {
       case "ar":
@@ -281638,6 +282446,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮it is waiting for your decision - answer it, or press Merge yourself‬`;
     }
     return `it is waiting for your decision - answer it, or press Merge yourself`;
+  }
+  function settleHoldEarlierMerge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يزال التأكد من دمج سابق لطلب السحب الخاص بها جاريًا`;
+      case "cs":
+        return `dřívější sloučení jejího pull requestu se stále ověřuje`;
+      case "de":
+        return `ein früheres Zusammenführen ihres Pull Requests wird noch überprüft`;
+      case "es":
+        return `todavía se está confirmando una fusión anterior de su solicitud de incorporación de cambios`;
+      case "fr":
+        return `une fusion précédente de sa demande de tirage est encore en cours de confirmation`;
+      case "ja":
+        return `このプルリクエストの以前のマージ結果をまだ確認しています`;
+      case "ko":
+        return `이 끌어오기 요청의 이전 병합 결과를 아직 확인하고 있어요`;
+      case "pl":
+        return `wcześniejsze scalenie jej pull requesta jest jeszcze potwierdzane`;
+      case "pt-BR":
+        return `uma mesclagem anterior da solicitação de pull dela ainda está sendo confirmada`;
+      case "ru":
+        return `более раннее слияние её пул-реквеста ещё подтверждается`;
+      case "vi":
+        return `một lần gộp trước đó của pull request này vẫn đang được xác nhận`;
+      case "zh-Hans":
+        return `它的拉取请求之前的一次合并仍在确认中`;
+      case "zh-Hant":
+        return `它的 pull request 先前的一次合併仍在確認中`;
+      case "en-XA":
+        return `[áñ éáŕļîéŕ ɱéŕĝé öƒ îţš þûļļ ŕéǫûéšţ îš šţîļļ ƀéîñĝ çöñƒîŕɱéð ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮an earlier merge of its pull request is still being confirmed‬`;
+    }
+    return `an earlier merge of its pull request is still being confirmed`;
+  }
+  function settleHoldFromCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تُدمج إلا من بطاقة الدمج الخاصة بها`;
+      case "cs":
+        return `sloučit ji lze jen z její karty sloučení`;
+      case "de":
+        return `sie lässt sich nur über ihre Karte zum Zusammenführen zusammenführen`;
+      case "es":
+        return `solo se fusiona desde su tarjeta de fusión`;
+      case "fr":
+        return `elle ne se fusionne que depuis sa carte de fusion`;
+      case "ja":
+        return `マージカードからのみマージできます`;
+      case "ko":
+        return `병합 카드에서만 병합할 수 있어요`;
+      case "pl":
+        return `można ją scalić tylko z jej karty scalenia`;
+      case "pt-BR":
+        return `ela só é mesclada pelo cartão de mesclagem dela`;
+      case "ru":
+        return `её можно слить только с её карточки слияния`;
+      case "vi":
+        return `chỉ có thể gộp từ thẻ gộp của nó`;
+      case "zh-Hans":
+        return `它只能从自己的合并卡片合并`;
+      case "zh-Hant":
+        return `它只能從自己的合併卡片合併`;
+      case "en-XA":
+        return `[îţ ɱéŕĝéš öñļý ƒŕöɱ îţš ɱéŕĝé çáŕð ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it merges only from its merge card‬`;
+    }
+    return `it merges only from its merge card`;
+  }
+  function settleHoldGuidance() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يردّ فرد الطاقم الخاص بها بعد على رسالتك الأحدث`;
+      case "cs":
+        return `její člen posádky zatím neodpověděl na vaši novější zprávu`;
+      case "de":
+        return `ihr Crewmitglied hat noch nicht auf deine neuere Nachricht geantwortet`;
+      case "es":
+        return `su tripulante aún no ha respondido a tu mensaje más reciente`;
+      case "fr":
+        return `son équipier n’a pas encore répondu à votre message plus récent`;
+      case "ja":
+        return `担当の乗組員があなたの新しいメッセージにまだ答えていません`;
+      case "ko":
+        return `선원이 새로 보낸 메시지에 아직 답하지 않았어요`;
+      case "pl":
+        return `jej członek załogi nie odpowiedział jeszcze na twoją nowszą wiadomość`;
+      case "pt-BR":
+        return `o tripulante dela ainda não respondeu à sua mensagem mais recente`;
+      case "ru":
+        return `её член экипажа ещё не ответил на ваше более новое сообщение`;
+      case "vi":
+        return `thủy thủ của nó chưa trả lời tin nhắn mới hơn của bạn`;
+      case "zh-Hans":
+        return `它的船员还没有回复你较新的消息`;
+      case "zh-Hant":
+        return `負責的船員還沒有回覆你較新的訊息`;
+      case "en-XA":
+        return `[îţš çŕéŵɱáţé ĥáš ñöţ áñšŵéŕéð ýöûŕ ñéŵéŕ ɱéššáĝé ýéţ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its crewmate has not answered your newer message yet‬`;
+    }
+    return `its crewmate has not answered your newer message yet`;
   }
   function settleHoldHostBehind() {
     switch (currentLanguage()) {
@@ -281816,6 +282729,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${place} holds it for a required review or another rule on the main branch`;
   }
+  function settleHoldMergeQueue() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار طابور الدمج`;
+      case "cs":
+        return `čeká se na frontu sloučení`;
+      case "de":
+        return `wartet auf die Merge-Warteschlange`;
+      case "es":
+        return `esperando la cola de fusión`;
+      case "fr":
+        return `en attente de la file de fusion`;
+      case "ja":
+        return `マージキューを待っています`;
+      case "ko":
+        return `병합 대기열을 기다리고 있어요`;
+      case "pl":
+        return `oczekiwanie na kolejkę scalania`;
+      case "pt-BR":
+        return `aguardando a fila de mesclagem`;
+      case "ru":
+        return `ожидание очереди слияния`;
+      case "vi":
+        return `đang chờ hàng chờ gộp`;
+      case "zh-Hans":
+        return `正在等待合并队列`;
+      case "zh-Hant":
+        return `正在等待合併佇列`;
+      case "en-XA":
+        return `[ŵáîţîñĝ ƒöŕ ţĥé ɱéŕĝé ǫûéûé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮waiting for the merge queue‬`;
+    }
+    return `waiting for the merge queue`;
+  }
+  function settleHoldMergeQueueRemoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُخرجت من طابور الدمج دون دمجها`;
+      case "cs":
+        return `byla odebrána z fronty sloučení bez sloučení`;
+      case "de":
+        return `sie wurde aus der Merge-Warteschlange entfernt, ohne zusammengeführt zu werden`;
+      case "es":
+        return `la sacaron de la cola de fusión sin fusionarla`;
+      case "fr":
+        return `elle a été retirée de la file de fusion sans être fusionnée`;
+      case "ja":
+        return `マージされずにマージキューから外されました`;
+      case "ko":
+        return `병합되지 않고 병합 대기열에서 빠졌어요`;
+      case "pl":
+        return `została usunięta z kolejki scalania bez scalenia`;
+      case "pt-BR":
+        return `ela saiu da fila de mesclagem sem ser mesclada`;
+      case "ru":
+        return `её убрали из очереди слияния, не слив`;
+      case "vi":
+        return `đã bị gỡ khỏi hàng chờ gộp mà chưa gộp`;
+      case "zh-Hans":
+        return `它没有合并就被移出了合并队列`;
+      case "zh-Hant":
+        return `它沒有合併就被移出了合併佇列`;
+      case "en-XA":
+        return `[îţ ŵáš ŕéɱöṽéð ƒŕöɱ ţĥé ɱéŕĝé ǫûéûé ŵîţĥöûţ ɱéŕĝîñĝ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it was removed from the merge queue without merging‬`;
+    }
+    return `it was removed from the merge queue without merging`;
+  }
+  function settleHoldMergeWayChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت طريقة دمجها بينما كان فرد الطاقم الخاص بها يعمل`;
+      case "cs":
+        return `způsob jejího sloučení se změnil, zatímco její člen posádky pracoval`;
+      case "de":
+        return `wie sie zusammengeführt wird, hat sich geändert, während ihr Crewmitglied gearbeitet hat`;
+      case "es":
+        return `la forma de fusionarla cambió mientras su tripulante trabajaba`;
+      case "fr":
+        return `sa façon de fusionner a changé pendant que son équipier travaillait`;
+      case "ja":
+        return `担当の乗組員の作業中にマージの方法が変わりました`;
+      case "ko":
+        return `선원이 작업하는 동안 병합 방식이 바뀌었어요`;
+      case "pl":
+        return `sposób jej scalania zmienił się, gdy jej członek załogi pracował`;
+      case "pt-BR":
+        return `a forma de mesclá-la mudou enquanto o tripulante dela trabalhava`;
+      case "ru":
+        return `способ её слияния изменился, пока её член экипажа работал`;
+      case "vi":
+        return `cách gộp của nó đã thay đổi trong lúc thủy thủ của nó đang làm việc`;
+      case "zh-Hans":
+        return `它的船员工作期间，它的合并方式变了`;
+      case "zh-Hant":
+        return `船員工作期間，它的合併方式變了`;
+      case "en-XA":
+        return `[ĥöŵ îţ ɱéŕĝéš çĥáñĝéð ŵĥîļé îţš çŕéŵɱáţé ŵáš ŵöŕķîñĝ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮how it merges changed while its crewmate was working‬`;
+    }
+    return `how it merges changed while its crewmate was working`;
+  }
+  function settleHoldMoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت بعد النسخة التي وافقت عليها`;
+      case "cs":
+        return `změnila se po verzi, kterou jste schválili`;
+      case "de":
+        return `sie hat sich nach der von dir bestätigten Version geändert`;
+      case "es":
+        return `cambió después de la versión que aprobaste`;
+      case "fr":
+        return `elle a changé après la version que vous avez approuvée`;
+      case "ja":
+        return `承認したバージョンの後に変更されました`;
+      case "ko":
+        return `승인한 버전 뒤에 바뀌었어요`;
+      case "pl":
+        return `zmieniła się po wersji zatwierdzonej przez ciebie`;
+      case "pt-BR":
+        return `ela mudou depois da versão que você aprovou`;
+      case "ru":
+        return `она изменилась после одобренной вами версии`;
+      case "vi":
+        return `đã thay đổi sau phiên bản bạn phê duyệt`;
+      case "zh-Hans":
+        return `它在你批准的版本之后又有改动`;
+      case "zh-Hant":
+        return `它在你核准的版本之後又有變更`;
+      case "en-XA":
+        return `[îţ çĥáñĝéð áƒţéŕ ţĥé ṽéŕšîöñ ýöû áþþŕöṽéð ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it changed after the version you approved‬`;
+    }
+    return `it changed after the version you approved`;
+  }
   function settleHoldNoPull() {
     switch (currentLanguage()) {
       case "ar":
@@ -281850,6 +282903,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮no open pull request was found for it‬`;
     }
     return `no open pull request was found for it`;
+  }
+  function settleHoldNotPull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تُسلَّم كطلب سحب`;
+      case "cs":
+        return `neodevzdává se jako pull request`;
+      case "de":
+        return `sie wird nicht als Pull Request geliefert`;
+      case "es":
+        return `no se entrega como solicitud de incorporación de cambios`;
+      case "fr":
+        return `elle n’est pas livrée sous forme de demande de tirage`;
+      case "ja":
+        return `プルリクエストとして届ける設定ではありません`;
+      case "ko":
+        return `끌어오기 요청으로 전달하는 작업이 아니에요`;
+      case "pl":
+        return `nie jest dostarczana jako pull request`;
+      case "pt-BR":
+        return `ela não é entregue como solicitação de pull`;
+      case "ru":
+        return `она не сдаётся в виде пул-реквеста`;
+      case "vi":
+        return `tác vụ này không được giao dưới dạng pull request`;
+      case "zh-Hans":
+        return `它不以拉取请求的方式交付`;
+      case "zh-Hant":
+        return `它不以 pull request 的方式交付`;
+      case "en-XA":
+        return `[îţ ðöéš ñöţ ðéļîṽéŕ áš á þûļļ ŕéǫûéšţ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it does not deliver as a pull request‬`;
+    }
+    return `it does not deliver as a pull request`;
+  }
+  function settleHoldNothingPushed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُدفع شيء إلى فرعها`;
+      case "cs":
+        return `do její větve nebylo nic pushnuto`;
+      case "de":
+        return `für ihren Branch ist nichts gepusht`;
+      case "es":
+        return `no se ha subido nada a su rama`;
+      case "fr":
+        return `rien n’a été poussé pour sa branche`;
+      case "ja":
+        return `ブランチに何もプッシュされていません`;
+      case "ko":
+        return `분기에 푸시된 것이 없어요`;
+      case "pl":
+        return `na jej gałąź nic nie wypchnięto`;
+      case "pt-BR":
+        return `nenhum push foi feito para o branch dela`;
+      case "ru":
+        return `в её ветку ничего не отправлено`;
+      case "vi":
+        return `chưa có gì được đẩy lên nhánh của nó`;
+      case "zh-Hans":
+        return `它的分支还没有推送任何内容`;
+      case "zh-Hant":
+        return `它的分支還沒有推送任何內容`;
+      case "en-XA":
+        return `[ñöţĥîñĝ îš þûšĥéð ƒöŕ îţš ƀŕáñçĥ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮nothing is pushed for its branch‬`;
+    }
+    return `nothing is pushed for its branch`;
   }
   function settleHoldNothingToMerge() {
     switch (currentLanguage()) {
@@ -281955,6 +283078,251 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮a question about it is waiting for your answer - answer it, or press Merge yourself‬`;
     }
     return `a question about it is waiting for your answer - answer it, or press Merge yourself`;
+  }
+  function settleHoldOperationTask() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نتيجتها عملية وليست شيفرة، فلا يوجد ما يُدمج`;
+      case "cs":
+        return `jejím výsledkem je provedený úkon, ne kód, takže není co sloučit`;
+      case "de":
+        return `sie liefert einen Vorgang, keinen Code, also gibt es nichts zusammenzuführen`;
+      case "es":
+        return `entrega una operación, no código, así que no hay nada que fusionar`;
+      case "fr":
+        return `elle fournit une opération, pas du code : il n’y a donc rien à fusionner`;
+      case "ja":
+        return `成果はコードではなく操作なので、マージするものがありません`;
+      case "ko":
+        return `코드가 아니라 실행을 맡은 작업이라 병합할 것이 없어요`;
+      case "pl":
+        return `jej wynikiem jest operacja, a nie kod, więc nie ma czego scalać`;
+      case "pt-BR":
+        return `ela entrega uma operação, não código, então não há nada para mesclar`;
+      case "ru":
+        return `её результат — выполненная операция, а не код, поэтому сливать нечего`;
+      case "vi":
+        return `tác vụ này thực hiện một thao tác chứ không phải mã, nên không có gì để gộp`;
+      case "zh-Hans":
+        return `它交付的是一项操作而不是代码，所以没有可合并的内容`;
+      case "zh-Hant":
+        return `它交付的是一項操作而不是程式碼，所以沒有可以合併的內容`;
+      case "en-XA":
+        return `[îţ ðéļîṽéŕš áñ öþéŕáţîöñ, ñöţ çöðé, šö ţĥéŕé îš ñöţĥîñĝ ţö ɱéŕĝé ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it delivers an operation, not code, so there is nothing to merge‬`;
+    }
+    return `it delivers an operation, not code, so there is nothing to merge`;
+  }
+  function settleHoldOtherChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغييرها ليس التغيير الذي وافقت عليه`;
+      case "cs":
+        return `její změna není ta, kterou jste schválili`;
+      case "de":
+        return `ihre Änderung ist nicht die, die du bestätigt hast`;
+      case "es":
+        return `su cambio no es el que aprobaste`;
+      case "fr":
+        return `sa modification n’est pas celle que vous avez approuvée`;
+      case "ja":
+        return `この変更は、承認したものとは違います`;
+      case "ko":
+        return `승인한 변경과 다른 변경이에요`;
+      case "pl":
+        return `jej zmiana nie jest tą, którą zatwierdzono`;
+      case "pt-BR":
+        return `a alteração dela não é a que você aprovou`;
+      case "ru":
+        return `её изменение — не то, которое вы одобрили`;
+      case "vi":
+        return `thay đổi của nó không phải là thay đổi bạn đã phê duyệt`;
+      case "zh-Hans":
+        return `它的改动不是你批准的那一个`;
+      case "zh-Hant":
+        return `它的變更不是你核准的那一個`;
+      case "en-XA":
+        return `[îţš çĥáñĝé îš ñöţ ţĥé öñé ýöû áþþŕöṽéð ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its change is not the one you approved‬`;
+    }
+    return `its change is not the one you approved`;
+  }
+  function settleHoldOtherPull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب السحب الخاص بها ليس الطلب الذي وافقت عليه`;
+      case "cs":
+        return `její pull request není ten, který jste schválili`;
+      case "de":
+        return `ihr Pull Request ist nicht der, den du bestätigt hast`;
+      case "es":
+        return `su solicitud de incorporación de cambios no es la que aprobaste`;
+      case "fr":
+        return `sa demande de tirage n’est pas celle que vous avez approuvée`;
+      case "ja":
+        return `このプルリクエストは、承認したものとは違います`;
+      case "ko":
+        return `승인한 끌어오기 요청과 다른 요청이에요`;
+      case "pl":
+        return `jej pull request nie jest tym, który zatwierdzono`;
+      case "pt-BR":
+        return `a solicitação de pull dela não é a que você aprovou`;
+      case "ru":
+        return `её пул-реквест — не тот, который вы одобрили`;
+      case "vi":
+        return `pull request của nó không phải là pull request bạn đã phê duyệt`;
+      case "zh-Hans":
+        return `它的拉取请求不是你批准的那一个`;
+      case "zh-Hant":
+        return `它的 pull request 不是你核准的那一個`;
+      case "en-XA":
+        return `[îţš þûļļ ŕéǫûéšţ îš ñöţ ţĥé öñé ýöû áþþŕöṽéð ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its pull request is not the one you approved‬`;
+    }
+    return `its pull request is not the one you approved`;
+  }
+  function settleHoldPersonalDiscard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعمل مباشرة في مساحة عملك الشخصية، فلا يوجد ما يُتجاهل`;
+      case "cs":
+        return `pracuje přímo ve vašem osobním pracovním prostoru, takže není co zahodit`;
+      case "de":
+        return `sie arbeitet direkt in deinem persönlichen Arbeitsbereich, also gibt es nichts zu verwerfen`;
+      case "es":
+        return `trabaja directamente en tu espacio personal, así que no hay nada que descartar`;
+      case "fr":
+        return `elle travaille directement dans votre espace personnel : il n’y a donc rien à abandonner`;
+      case "ja":
+        return `個人用ワークスペースで直接作業しているので、破棄するものがありません`;
+      case "ko":
+        return `개인 작업 공간에서 바로 작업하므로 폐기할 것이 없어요`;
+      case "pl":
+        return `pracuje bezpośrednio w twoim osobistym obszarze pracy, więc nie ma czego odrzucać`;
+      case "pt-BR":
+        return `ela trabalha direto no seu espaço pessoal, então não há nada para descartar`;
+      case "ru":
+        return `она работает прямо в вашем личном рабочем пространстве, поэтому отбрасывать нечего`;
+      case "vi":
+        return `tác vụ này làm trực tiếp trong không gian làm việc cá nhân của bạn, nên không có gì để hủy bỏ`;
+      case "zh-Hans":
+        return `它直接在你的个人工作区里进行，所以没有可丢弃的内容`;
+      case "zh-Hant":
+        return `它直接在你的個人工作區裡進行，所以沒有可以捨棄的內容`;
+      case "en-XA":
+        return `[îţ ƀûîļðš îñ þļáçé öñ ýöûŕ þéŕšöñáļ ŵöŕķšþáçé, šö ţĥéŕé îš ñöţĥîñĝ ţö ðîšçáŕð ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it builds in place on your personal workspace, so there is nothing to discard‬`;
+    }
+    return `it builds in place on your personal workspace, so there is nothing to discard`;
+  }
+  function settleHoldPersonalMerge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعمل مباشرة في مساحة عملك الشخصية، فلا يوجد ما يُدمج`;
+      case "cs":
+        return `pracuje přímo ve vašem osobním pracovním prostoru, takže není co sloučit`;
+      case "de":
+        return `sie arbeitet direkt in deinem persönlichen Arbeitsbereich, also gibt es nichts zusammenzuführen`;
+      case "es":
+        return `trabaja directamente en tu espacio personal, así que no hay nada que fusionar`;
+      case "fr":
+        return `elle travaille directement dans votre espace personnel : il n’y a donc rien à fusionner`;
+      case "ja":
+        return `個人用ワークスペースで直接作業しているので、マージするものがありません`;
+      case "ko":
+        return `개인 작업 공간에서 바로 작업하므로 병합할 것이 없어요`;
+      case "pl":
+        return `pracuje bezpośrednio w twoim osobistym obszarze pracy, więc nie ma czego scalać`;
+      case "pt-BR":
+        return `ela trabalha direto no seu espaço pessoal, então não há nada para mesclar`;
+      case "ru":
+        return `она работает прямо в вашем личном рабочем пространстве, поэтому сливать нечего`;
+      case "vi":
+        return `tác vụ này làm trực tiếp trong không gian làm việc cá nhân của bạn, nên không có gì để gộp`;
+      case "zh-Hans":
+        return `它直接在你的个人工作区里进行，所以没有可合并的内容`;
+      case "zh-Hant":
+        return `它直接在你的個人工作區裡進行，所以沒有可以合併的內容`;
+      case "en-XA":
+        return `[îţ ƀûîļðš îñ þļáçé öñ ýöûŕ þéŕšöñáļ ŵöŕķšþáçé, šö ţĥéŕé îš ñöţĥîñĝ ţö ɱéŕĝé ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it builds in place on your personal workspace, so there is nothing to merge‬`;
+    }
+    return `it builds in place on your personal workspace, so there is nothing to merge`;
+  }
+  function settleHoldPullClosed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلق طلب السحب الخاص بها دون دمجه`;
+      case "cs":
+        return `její pull request byl uzavřen bez sloučení`;
+      case "de":
+        return `ihr Pull Request wurde geschlossen, ohne zusammengeführt zu werden`;
+      case "es":
+        return `su solicitud de incorporación de cambios se cerró sin fusionarse`;
+      case "fr":
+        return `sa demande de tirage a été fermée sans être fusionnée`;
+      case "ja":
+        return `プルリクエストはマージされずに閉じられました`;
+      case "ko":
+        return `끌어오기 요청이 병합되지 않고 닫혔어요`;
+      case "pl":
+        return `jej pull request został zamknięty bez scalenia`;
+      case "pt-BR":
+        return `a solicitação de pull dela foi fechada sem ser mesclada`;
+      case "ru":
+        return `её пул-реквест закрыт без слияния`;
+      case "vi":
+        return `pull request của nó đã bị đóng mà chưa gộp`;
+      case "zh-Hans":
+        return `它的拉取请求没有合并就关闭了`;
+      case "zh-Hant":
+        return `它的 pull request 沒有合併就關閉了`;
+      case "en-XA":
+        return `[îţš þûļļ ŕéǫûéšţ ŵáš çļöšéð ŵîţĥöûţ ɱéŕĝîñĝ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its pull request was closed without merging‬`;
+    }
+    return `its pull request was closed without merging`;
+  }
+  function settleHoldPullNotOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد طلب السحب الخاص بها مفتوحًا`;
+      case "cs":
+        return `její pull request už není otevřený`;
+      case "de":
+        return `ihr Pull Request ist nicht mehr offen`;
+      case "es":
+        return `su solicitud de incorporación de cambios ya no está abierta`;
+      case "fr":
+        return `sa demande de tirage n’est plus ouverte`;
+      case "ja":
+        return `プルリクエストはもう開いていません`;
+      case "ko":
+        return `끌어오기 요청이 더 이상 열려 있지 않아요`;
+      case "pl":
+        return `jej pull request nie jest już otwarty`;
+      case "pt-BR":
+        return `a solicitação de pull dela não está mais aberta`;
+      case "ru":
+        return `её пул-реквест больше не открыт`;
+      case "vi":
+        return `pull request của nó không còn mở`;
+      case "zh-Hans":
+        return `它的拉取请求已不再开放`;
+      case "zh-Hant":
+        return `它的 pull request 已不再開啟`;
+      case "en-XA":
+        return `[îţš þûļļ ŕéǫûéšţ îš ñö ļöñĝéŕ öþéñ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its pull request is no longer open‬`;
+    }
+    return `its pull request is no longer open`;
   }
   function settleHoldReviewQuestions() {
     switch (currentLanguage()) {
@@ -282095,6 +283463,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮its story does not match the version to merge yet - its crewmate needs to update it‬`;
     }
     return `its story does not match the version to merge yet - its crewmate needs to update it`;
+  }
+  function settleHoldUnpushed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في فرعها إيداعات أحدث لم تُدفع`;
+      case "cs":
+        return `její větev má novější commity, které nebyly pushnuty`;
+      case "de":
+        return `ihr Branch hat neuere Commits, die nicht gepusht wurden`;
+      case "es":
+        return `su rama tiene confirmaciones más recientes que no se han subido`;
+      case "fr":
+        return `sa branche contient des commits plus récents qui n’ont pas été poussés`;
+      case "ja":
+        return `ブランチに、まだプッシュされていない新しいコミットがあります`;
+      case "ko":
+        return `분기에 푸시되지 않은 더 새 커밋이 있어요`;
+      case "pl":
+        return `na jej gałęzi są nowsze commity, których nie wypchnięto`;
+      case "pt-BR":
+        return `o branch dela tem commits mais recentes que não receberam push`;
+      case "ru":
+        return `в её ветке есть более новые коммиты, которые не отправлены`;
+      case "vi":
+        return `nhánh của nó có các commit mới hơn chưa được đẩy lên`;
+      case "zh-Hans":
+        return `它的分支上有尚未推送的更新提交`;
+      case "zh-Hant":
+        return `它的分支上有尚未推送的較新提交`;
+      case "en-XA":
+        return `[îţš ƀŕáñçĥ ĥáš ñéŵéŕ çöɱɱîţš ţĥáţ ŵéŕé ñöţ þûšĥéð ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its branch has newer commits that were not pushed‬`;
+    }
+    return `its branch has newer commits that were not pushed`;
   }
   function settleIntoBranch(input2) {
     const branch = input2.branch;
@@ -282345,6 +283748,461 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Merging ‬${change}‮ once its crewmate finishes what it is doing‬`;
     }
     return `Merging ${change} once its crewmate finishes what it is doing`;
+  }
+  function settleProblemConflict() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتعارض مع عمل أحدث في المشروع - على فرد الطاقم الخاص بها أن يحدّثها بآخر التغييرات`;
+      case "cs":
+        return `koliduje s novější prací v projektu – její člen posádky ji musí aktualizovat`;
+      case "de":
+        return `sie kollidiert mit neuerer Arbeit im Projekt – ihr Crewmitglied muss sie auf den neuesten Stand bringen`;
+      case "es":
+        return `choca con trabajo más reciente del proyecto: su tripulante tiene que actualizarla`;
+      case "fr":
+        return `elle ne s’accorde pas avec un travail plus récent du projet – son équipier doit la mettre à jour`;
+      case "ja":
+        return `プロジェクトの新しい作業と食い違いがあります - 担当の乗組員が最新の状態にする必要があります`;
+      case "ko":
+        return `프로젝트의 더 새로운 작업과 겹쳐요. 선원이 최신 상태로 맞춰야 해요`;
+      case "pl":
+        return `rozmija się z nowszą pracą w projekcie – jej członek załogi musi ją zaktualizować`;
+      case "pt-BR":
+        return `há trabalho mais recente no projeto que não combina com ela - o tripulante dela precisa atualizá-la`;
+      case "ru":
+        return `она расходится с более новой работой в проекте — её член экипажа должен её обновить`;
+      case "vi":
+        return `không khớp với công việc mới hơn trong dự án - thủy thủ của nó cần cập nhật`;
+      case "zh-Hans":
+        return `它与项目中较新的工作有冲突——它的船员需要把它更新到最新`;
+      case "zh-Hant":
+        return `它和專案裡較新的工作有衝突，負責的船員需要把它更新到最新`;
+      case "en-XA":
+        return `[îţ çöñƒļîçţš ŵîţĥ ñéŵéŕ ŵöŕķ îñ ţĥé þŕöĵéçţ - îţš çŕéŵɱáţé ñééðš ţö ƀŕîñĝ îţ ûþ ţö ðáţé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it conflicts with newer work in the project - its crewmate needs to bring it up to date‬`;
+    }
+    return `it conflicts with newer work in the project - its crewmate needs to bring it up to date`;
+  }
+  function settleProblemDetachedHead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشروعك ليس على فرع له اسم - انتقل إلى فرع أولًا`;
+      case "cs":
+        return `váš projekt není na pojmenované větvi – nejdřív na nějakou přepněte`;
+      case "de":
+        return `dein Projekt ist auf keinem benannten Branch – wechsle zuerst zu einem`;
+      case "es":
+        return `tu proyecto no está en una rama con nombre: cambia a una primero`;
+      case "fr":
+        return `votre projet n’est pas sur une branche nommée – passez d’abord sur l’une d’elles`;
+      case "ja":
+        return `プロジェクトが名前のあるブランチにありません - 先にいずれかのブランチに切り替えてください`;
+      case "ko":
+        return `프로젝트가 이름 있는 분기에 있지 않아요. 먼저 분기로 바꾸세요`;
+      case "pl":
+        return `twój projekt nie jest na nazwanej gałęzi – najpierw przełącz się na jakąś`;
+      case "pt-BR":
+        return `seu projeto não está em um branch com nome - mude para um primeiro`;
+      case "ru":
+        return `ваш проект не на именованной ветке — сначала переключитесь на какую-нибудь`;
+      case "vi":
+        return `dự án của bạn không ở trên nhánh có tên nào - hãy chuyển sang một nhánh trước`;
+      case "zh-Hans":
+        return `你的项目不在任何有名称的分支上——请先切换到一个分支`;
+      case "zh-Hant":
+        return `你的專案不在任何有名稱的分支上，請先切換到一個分支`;
+      case "en-XA":
+        return `[ýöûŕ þŕöĵéçţ îš ñöţ öñ á ñáɱéð ƀŕáñçĥ - šŵîţçĥ ţö öñé ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your project is not on a named branch - switch to one first‬`;
+    }
+    return `your project is not on a named branch - switch to one first`;
+  }
+  function settleProblemHostRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يسمح مستضيف المشروع بذلك - اطلب إذن الوصول من مالك المشروع`;
+      case "cs":
+        return `hostitel projektu to nepovolil – požádejte vlastníka projektu o přístup`;
+      case "de":
+        return `der Host des Projekts hat es nicht erlaubt – bitte den Eigentümer des Projekts um Zugriff`;
+      case "es":
+        return `el sitio que aloja el proyecto no lo permitió: pide acceso a quien es dueño del proyecto`;
+      case "fr":
+        return `l’hébergeur du projet ne l’a pas autorisé – demandez l’accès au propriétaire du projet`;
+      case "ja":
+        return `プロジェクトのホストが許可しませんでした - プロジェクトの所有者にアクセス権を依頼してください`;
+      case "ko":
+        return `프로젝트 호스트가 허용하지 않았어요. 프로젝트 소유자에게 접근 권한을 요청하세요`;
+      case "pl":
+        return `hosting projektu na to nie pozwolił – poproś właściciela projektu o dostęp`;
+      case "pt-BR":
+        return `o host do projeto não permitiu - peça acesso ao dono do projeto`;
+      case "ru":
+        return `хостинг проекта этого не разрешил — попросите доступ у владельца проекта`;
+      case "vi":
+        return `máy chủ dự án không cho phép - hãy xin quyền truy cập từ chủ dự án`;
+      case "zh-Hans":
+        return `项目的托管平台不允许这样做——请向项目所有者申请访问权限`;
+      case "zh-Hant":
+        return `專案的主機不允許這麼做，請向專案擁有者要求存取權限`;
+      case "en-XA":
+        return `[ţĥé þŕöĵéçţ'š ĥöšţ ðîð ñöţ áļļöŵ îţ - ášķ ţĥé þŕöĵéçţ'š öŵñéŕ ƒöŕ áççéšš ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the project's host did not allow it - ask the project's owner for access‬`;
+    }
+    return `the project's host did not allow it - ask the project's owner for access`;
+  }
+  function settleProblemHostUnreached() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الوصول إلى مستضيف المشروع - حاول مرة أخرى`;
+      case "cs":
+        return `hostitel projektu není dostupný – zkuste to znovu`;
+      case "de":
+        return `der Host des Projekts war nicht erreichbar – versuche es erneut`;
+      case "es":
+        return `no se pudo conectar con el sitio que aloja el proyecto: inténtalo de nuevo`;
+      case "fr":
+        return `impossible de joindre l’hébergeur du projet – réessayez`;
+      case "ja":
+        return `プロジェクトのホストに接続できませんでした - もう一度お試しください`;
+      case "ko":
+        return `프로젝트 호스트에 연결하지 못했어요. 다시 시도하세요`;
+      case "pl":
+        return `nie udało się połączyć z hostingiem projektu – spróbuj ponownie`;
+      case "pt-BR":
+        return `não foi possível conectar ao host do projeto - tente de novo`;
+      case "ru":
+        return `не удалось связаться с хостингом проекта — попробуйте снова`;
+      case "vi":
+        return `không kết nối được với máy chủ dự án - hãy thử lại`;
+      case "zh-Hans":
+        return `无法连接项目的托管平台——请重试`;
+      case "zh-Hant":
+        return `無法連線到專案的主機，請再試一次`;
+      case "en-XA":
+        return `[çöûļð ñöţ ŕéáçĥ ţĥé þŕöĵéçţ'š ĥöšţ - ţŕý áĝáîñ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮could not reach the project's host - try again‬`;
+    }
+    return `could not reach the project's host - try again`;
+  }
+  function settleProblemLocalConflict() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تحديثها بآخر التغييرات - العمل ومشروعك غيّرا الموضع نفسه`;
+      case "cs":
+        return `nepodařilo se ji aktualizovat – práce i váš projekt změnily stejné místo`;
+      case "de":
+        return `sie konnte nicht auf den neuesten Stand gebracht werden – die Arbeit und dein Projekt haben dieselbe Stelle geändert`;
+      case "es":
+        return `no se pudo actualizar: el trabajo y tu proyecto cambiaron el mismo lugar`;
+      case "fr":
+        return `impossible de la mettre à jour – le travail et votre projet ont modifié le même endroit`;
+      case "ja":
+        return `最新の状態にできませんでした - 作業とプロジェクトが同じ箇所を変更しています`;
+      case "ko":
+        return `최신 상태로 맞추지 못했어요. 작업과 프로젝트가 같은 곳을 바꿨어요`;
+      case "pl":
+        return `nie udało się jej zaktualizować – praca i twój projekt zmieniły to samo miejsce`;
+      case "pt-BR":
+        return `não foi possível atualizá-la - o trabalho e o seu projeto mudaram o mesmo lugar`;
+      case "ru":
+        return `не удалось обновить её — работа и ваш проект изменили одно и то же место`;
+      case "vi":
+        return `không cập nhật được - phần việc này và dự án của bạn đã sửa cùng một chỗ`;
+      case "zh-Hans":
+        return `无法更新到最新——这项工作和你的项目改动了同一处`;
+      case "zh-Hant":
+        return `無法更新到最新，這項工作和你的專案改動了同一處`;
+      case "en-XA":
+        return `[çöûļð ñöţ ƀŕîñĝ îţ ûþ ţö ðáţé - ţĥé ŵöŕķ áñð ýöûŕ þŕöĵéçţ çĥáñĝéð ţĥé šáɱé þļáçé ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮could not bring it up to date - the work and your project changed the same place‬`;
+    }
+    return `could not bring it up to date - the work and your project changed the same place`;
+  }
+  function settleProblemMissingHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينقص هذا الكمبيوتر شيء تحتاج إليه`;
+      case "cs":
+        return `na tomto počítači chybí něco, co potřebuje`;
+      case "de":
+        return `auf diesem Computer fehlt etwas, das dafür nötig ist`;
+      case "es":
+        return `falta algo que necesitaba en esta computadora`;
+      case "fr":
+        return `il manque sur cet ordinateur quelque chose de nécessaire`;
+      case "ja":
+        return `必要なものがこのコンピューターにありません`;
+      case "ko":
+        return `필요한 것이 이 컴퓨터에 없어요`;
+      case "pl":
+        return `na tym komputerze brakuje czegoś, co jest potrzebne`;
+      case "pt-BR":
+        return `falta neste computador algo de que ela precisava`;
+      case "ru":
+        return `на этом компьютере не хватает чего-то нужного`;
+      case "vi":
+        return `máy tính này thiếu thứ mà tác vụ cần`;
+      case "zh-Hans":
+        return `这台电脑上缺少它需要的东西`;
+      case "zh-Hant":
+        return `這部電腦上缺少它需要的東西`;
+      case "en-XA":
+        return `[šöɱéţĥîñĝ îţ ñééðéð îš ɱîššîñĝ öñ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮something it needed is missing on this computer‬`;
+    }
+    return `something it needed is missing on this computer`;
+  }
+  function settleProblemNotSignedIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُسجَّل دخول التطبيق حيث يُستضاف المشروع - سجّل الدخول من الإعدادات ← المشاريع، أو أبقِ المشروع على هذا الكمبيوتر`;
+      case "cs":
+        return `aplikace není přihlášená tam, kde je projekt uložený – přihlaste se v Nastavení → Projekty, nebo projekt ponechte na tomto počítači`;
+      case "de":
+        return `die App ist dort, wo das Projekt liegt, nicht angemeldet – melde sie unter Einstellungen → Projekte an oder behalte das Projekt auf diesem Computer`;
+      case "es":
+        return `la app no ha iniciado sesión donde está el proyecto: inicia sesión en Configuración → Proyectos o deja el proyecto en esta computadora`;
+      case "fr":
+        return `l’app n’est pas connectée là où se trouve le projet – connectez-la dans Réglages → Projets, ou gardez le projet sur cet ordinateur`;
+      case "ja":
+        return `アプリがプロジェクトの保管先にサインインしていません - 設定 → プロジェクトでサインインするか、プロジェクトをこのコンピューターに置いたままにしてください`;
+      case "ko":
+        return `앱이 프로젝트가 있는 곳에 로그인되어 있지 않아요. 설정 → 프로젝트에서 로그인하거나 프로젝트를 이 컴퓨터에 두세요`;
+      case "pl":
+        return `aplikacja nie jest zalogowana tam, gdzie znajduje się projekt – zaloguj się w sekcji Ustawienia → Projekty albo zostaw projekt na tym komputerze`;
+      case "pt-BR":
+        return `o app não fez login onde o projeto fica - faça login em Ajustes → Projetos ou mantenha o projeto neste computador`;
+      case "ru":
+        return `приложение не вошло туда, где размещён проект — войдите в разделе Настройки → Проекты или оставьте проект на этом компьютере`;
+      case "vi":
+        return `ứng dụng chưa đăng nhập vào nơi lưu trữ dự án - hãy đăng nhập trong Cài đặt → Dự án, hoặc giữ dự án trên máy tính này`;
+      case "zh-Hans":
+        return `应用没有登录项目托管处——请在 设置 → 项目 中登录，或把项目保留在这台电脑上`;
+      case "zh-Hant":
+        return `應用程式沒有登入專案所在處，請在 設定 → 專案 中登入，或把專案留在這部電腦上`;
+      case "en-XA":
+        return `[ţĥé áþþ îš ñöţ šîĝñéð îñ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš - šîĝñ îñ ûñðéŕ Šéţţîñĝš, Þŕöĵéçţš, öŕ ķééþ ţĥé þŕöĵéçţ öñ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the app is not signed in where the project lives - sign in under Settings, Projects, or keep the project on this computer‬`;
+    }
+    return `the app is not signed in where the project lives - sign in under Settings, Projects, or keep the project on this computer`;
+  }
+  function settleProblemProjectNotFound() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر العثور على المشروع حيث يُستضاف`;
+      case "cs":
+        return `projekt se nepodařilo najít tam, kde je uložený`;
+      case "de":
+        return `das Projekt wurde dort, wo es liegt, nicht gefunden`;
+      case "es":
+        return `no se encontró el proyecto donde está alojado`;
+      case "fr":
+        return `le projet est introuvable là où il est hébergé`;
+      case "ja":
+        return `プロジェクトが保管先に見つかりませんでした`;
+      case "ko":
+        return `프로젝트가 있는 곳에서 프로젝트를 찾지 못했어요`;
+      case "pl":
+        return `nie znaleziono projektu tam, gdzie powinien się znajdować`;
+      case "pt-BR":
+        return `o projeto não foi encontrado onde ele fica`;
+      case "ru":
+        return `проект не найден там, где он размещён`;
+      case "vi":
+        return `không tìm thấy dự án ở nơi lưu trữ dự án`;
+      case "zh-Hans":
+        return `在项目托管处找不到这个项目`;
+      case "zh-Hant":
+        return `在專案所在處找不到這個專案`;
+      case "en-XA":
+        return `[ţĥé þŕöĵéçţ çöûļð ñöţ ƀé ƒöûñð ŵĥéŕé îţ ļîṽéš ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the project could not be found where it lives‬`;
+    }
+    return `the project could not be found where it lives`;
+  }
+  function settleProblemSignInAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يقبل مستضيف المشروع تسجيل الدخول على هذا الكمبيوتر - سجّل الدخول مجددًا من الإعدادات ← المشاريع`;
+      case "cs":
+        return `hostitel projektu nepřijal přihlášení na tomto počítači – přihlaste se znovu v Nastavení → Projekty`;
+      case "de":
+        return `der Host des Projekts hat die Anmeldung auf diesem Computer nicht akzeptiert – melde dich unter Einstellungen → Projekte erneut an`;
+      case "es":
+        return `el sitio que aloja el proyecto no aceptó el inicio de sesión en esta computadora: vuelve a iniciar sesión en Configuración → Proyectos`;
+      case "fr":
+        return `l’hébergeur du projet n’a pas accepté la connexion sur cet ordinateur – reconnectez-vous dans Réglages → Projets`;
+      case "ja":
+        return `プロジェクトのホストがこのコンピューターのサインインを受け付けませんでした - 設定 → プロジェクトでもう一度サインインしてください`;
+      case "ko":
+        return `프로젝트 호스트가 이 컴퓨터의 로그인을 받아들이지 않았어요. 설정 → 프로젝트에서 다시 로그인하세요`;
+      case "pl":
+        return `hosting projektu nie przyjął logowania na tym komputerze – zaloguj się ponownie w sekcji Ustawienia → Projekty`;
+      case "pt-BR":
+        return `o host do projeto não aceitou o login neste computador - faça login de novo em Ajustes → Projetos`;
+      case "ru":
+        return `хостинг проекта не принял вход на этом компьютере — войдите снова в разделе Настройки → Проекты`;
+      case "vi":
+        return `máy chủ dự án không chấp nhận đăng nhập trên máy tính này - hãy đăng nhập lại trong Cài đặt → Dự án`;
+      case "zh-Hans":
+        return `项目的托管平台没有接受这台电脑上的登录——请在 设置 → 项目 中重新登录`;
+      case "zh-Hant":
+        return `專案的主機沒有接受這部電腦上的登入，請在 設定 → 專案 中重新登入`;
+      case "en-XA":
+        return `[ţĥé þŕöĵéçţ'š ĥöšţ ðîð ñöţ áççéþţ ţĥé šîĝñ-îñ öñ ţĥîš çöɱþûţéŕ - šîĝñ îñ áĝáîñ ûñðéŕ Šéţţîñĝš, Þŕöĵéçţš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the project's host did not accept the sign-in on this computer - sign in again under Settings, Projects‬`;
+    }
+    return `the project's host did not accept the sign-in on this computer - sign in again under Settings, Projects`;
+  }
+  function settleProblemSignInRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يقبل مستضيف المشروع تسجيل الدخول على هذا الكمبيوتر`;
+      case "cs":
+        return `hostitel projektu nepřijal přihlášení na tomto počítači`;
+      case "de":
+        return `der Host des Projekts hat die Anmeldung auf diesem Computer nicht akzeptiert`;
+      case "es":
+        return `el sitio que aloja el proyecto no aceptó el inicio de sesión en esta computadora`;
+      case "fr":
+        return `l’hébergeur du projet n’a pas accepté la connexion sur cet ordinateur`;
+      case "ja":
+        return `プロジェクトのホストがこのコンピューターのサインインを受け付けませんでした`;
+      case "ko":
+        return `프로젝트 호스트가 이 컴퓨터의 로그인을 받아들이지 않았어요`;
+      case "pl":
+        return `hosting projektu nie przyjął logowania na tym komputerze`;
+      case "pt-BR":
+        return `o host do projeto não aceitou o login neste computador`;
+      case "ru":
+        return `хостинг проекта не принял вход на этом компьютере`;
+      case "vi":
+        return `máy chủ dự án không chấp nhận đăng nhập trên máy tính này`;
+      case "zh-Hans":
+        return `项目的托管平台没有接受这台电脑上的登录`;
+      case "zh-Hant":
+        return `專案的主機沒有接受這部電腦上的登入`;
+      case "en-XA":
+        return `[ţĥé þŕöĵéçţ'š ĥöšţ ðîð ñöţ áççéþţ ţĥé šîĝñ-îñ öñ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the project's host did not accept the sign-in on this computer‬`;
+    }
+    return `the project's host did not accept the sign-in on this computer`;
+  }
+  function settleProblemStopped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقف قبل أن يكتمل`;
+      case "cs":
+        return `bylo to zastaveno před dokončením`;
+      case "de":
+        return `es wurde angehalten, bevor es fertig war`;
+      case "es":
+        return `se detuvo antes de terminar`;
+      case "fr":
+        return `l’opération a été arrêtée avant la fin`;
+      case "ja":
+        return `完了する前に止められました`;
+      case "ko":
+        return `끝나기 전에 중지됐어요`;
+      case "pl":
+        return `zatrzymano to przed ukończeniem`;
+      case "pt-BR":
+        return `foi interrompido antes de terminar`;
+      case "ru":
+        return `выполнение остановили до завершения`;
+      case "vi":
+        return `đã bị dừng trước khi hoàn tất`;
+      case "zh-Hans":
+        return `它在完成之前被停止了`;
+      case "zh-Hant":
+        return `它在完成之前被停止了`;
+      case "en-XA":
+        return `[îţ ŵáš šţöþþéð ƀéƒöŕé îţ ƒîñîšĥéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it was stopped before it finished‬`;
+    }
+    return `it was stopped before it finished`;
+  }
+  function settleProblemUncommittedEdits() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في مشروعك تعديلات غير مودَعة بعد - أودِعها أو ضعها جانبًا أولًا`;
+      case "cs":
+        return `váš projekt má úpravy, které ještě nejsou v commitu – nejdřív je commitněte nebo odložte`;
+      case "de":
+        return `dein Projekt hat Änderungen, die noch nicht committet sind – committe sie oder lege sie zuerst beiseite`;
+      case "es":
+        return `tu proyecto tiene cambios que aún no están confirmados: confírmalos o apártalos primero`;
+      case "fr":
+        return `votre projet contient des changements qui ne sont pas encore commités – commitez-les ou mettez-les d’abord de côté`;
+      case "ja":
+        return `プロジェクトにまだコミットされていない編集があります - 先にコミットするか、脇に退避してください`;
+      case "ko":
+        return `프로젝트에 아직 커밋하지 않은 수정이 있어요. 먼저 커밋하거나 따로 치워 두세요`;
+      case "pl":
+        return `twój projekt ma zmiany, których jeszcze nie zacommitowano – najpierw je zacommituj albo odłóż na bok`;
+      case "pt-BR":
+        return `seu projeto tem edições que ainda não estão em um commit - faça o commit delas ou deixe-as de lado primeiro`;
+      case "ru":
+        return `в вашем проекте есть правки, которые ещё не закоммичены — сначала закоммитьте их или отложите`;
+      case "vi":
+        return `dự án của bạn có chỉnh sửa chưa commit - hãy commit hoặc cất chúng sang một bên trước`;
+      case "zh-Hans":
+        return `你的项目里有尚未提交的修改——请先提交或把它们搁置`;
+      case "zh-Hant":
+        return `你的專案裡有尚未提交的修改，請先提交或把它們擱置`;
+      case "en-XA":
+        return `[ýöûŕ þŕöĵéçţ ĥáš éðîţš ţĥáţ áŕé ñöţ çöɱɱîţţéð ýéţ - çöɱɱîţ öŕ šéţ ţĥéɱ ášîðé ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your project has edits that are not committed yet - commit or set them aside first‬`;
+    }
+    return `your project has edits that are not committed yet - commit or set them aside first`;
+  }
+  function settleProblemUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدث خطأ - حاول مرة أخرى`;
+      case "cs":
+        return `něco se pokazilo – zkuste to znovu`;
+      case "de":
+        return `etwas ist schiefgelaufen – versuche es erneut`;
+      case "es":
+        return `algo salió mal: inténtalo de nuevo`;
+      case "fr":
+        return `un problème est survenu – réessayez`;
+      case "ja":
+        return `問題が発生しました - もう一度お試しください`;
+      case "ko":
+        return `문제가 생겼어요. 다시 시도하세요`;
+      case "pl":
+        return `coś poszło nie tak – spróbuj ponownie`;
+      case "pt-BR":
+        return `algo deu errado - tente de novo`;
+      case "ru":
+        return `что-то пошло не так — попробуйте снова`;
+      case "vi":
+        return `đã có lỗi xảy ra - hãy thử lại`;
+      case "zh-Hans":
+        return `出了点问题——请重试`;
+      case "zh-Hant":
+        return `出了點問題，請再試一次`;
+      case "en-XA":
+        return `[šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ - ţŕý áĝáîñ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮something went wrong - try again‬`;
+    }
+    return `something went wrong - try again`;
   }
   function settleProjectAddressChanged() {
     switch (currentLanguage()) {
@@ -320435,7 +322293,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteMergeTookNotIn,
     recordNoteMergeTookNotInPeriod,
     recordNoteMergeTookUnread,
+    recordNoteMergeWhyCaptainInterrupted,
+    recordNoteMergeWhyCaptainWithdrew,
+    recordNoteMergeWhyFirstMateInterrupted,
     recordNoteMergeWhyGuidanceChangedWork,
+    recordNoteMergeWhyMergedOther,
+    recordNoteMergeWhyNoPullDelivery,
+    recordNoteMergeWhyNotApprovedPull,
+    recordNoteMergeWhyNotOwnMerge,
+    recordNoteMergeWhyOtherProject,
+    recordNoteMergeWhyPlaceChanged,
+    recordNoteMergeWhyPolicyChanged,
+    recordNoteMergeWhyPullNotTasks,
+    recordNoteMergeWhySentBack,
     recordNoteMergeWriteAllowed,
     recordNoteMergeWriteAllowedFor,
     recordNoteMergeWriteAllowedRest,
@@ -323855,28 +325725,56 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleFollowupDeferredSentence,
     settleFollowupFilingVerdict,
     settleHoldAllowance,
+    settleHoldAlreadyMerged,
+    settleHoldAnswerTask,
+    settleHoldApprovalEnded,
     settleHoldAsksFirst,
+    settleHoldBatchBehind,
+    settleHoldBatchChecksFailed,
+    settleHoldBatchLeftOut,
+    settleHoldBatchLoop,
+    settleHoldBatchNeedsCard,
+    settleHoldBatchSentBack,
+    settleHoldBatchWaiting,
     settleHoldChecksFailed,
     settleHoldChecksUnfinished,
     settleHoldChecksUnread,
     settleHoldClosed,
     settleHoldCommitAfterCard,
+    settleHoldContribution,
     settleHoldCrewmateWaiting,
     settleHoldCrewmateWorking,
     settleHoldDecision,
+    settleHoldEarlierMerge,
+    settleHoldFromCard,
+    settleHoldGuidance,
     settleHoldHostBehind,
     settleHoldHostComputing,
     settleHoldHostConflict,
     settleHoldHostDraft,
     settleHoldHostRules,
+    settleHoldMergeQueue,
+    settleHoldMergeQueueRemoved,
+    settleHoldMergeWayChanged,
+    settleHoldMoved,
     settleHoldNoPull,
+    settleHoldNotPull,
+    settleHoldNothingPushed,
     settleHoldNothingToMerge,
     settleHoldOfferChecking,
     settleHoldOpenQuestion,
+    settleHoldOperationTask,
+    settleHoldOtherChange,
+    settleHoldOtherPull,
+    settleHoldPersonalDiscard,
+    settleHoldPersonalMerge,
+    settleHoldPullClosed,
+    settleHoldPullNotOpen,
     settleHoldReviewQuestions,
     settleHoldScheduled,
     settleHoldSettingsChanged,
     settleHoldStoryNotReady,
+    settleHoldUnpushed,
     settleIntoBranch,
     settleLinesGenerated,
     settleLinesGeneratedRest,
@@ -323884,6 +325782,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleMergingAfterTurn,
     settleMergingChange,
     settleMergingChangeAfterTurn,
+    settleProblemConflict,
+    settleProblemDetachedHead,
+    settleProblemHostRefused,
+    settleProblemHostUnreached,
+    settleProblemLocalConflict,
+    settleProblemMissingHere,
+    settleProblemNotSignedIn,
+    settleProblemProjectNotFound,
+    settleProblemSignInAgain,
+    settleProblemSignInRefused,
+    settleProblemStopped,
+    settleProblemUncommittedEdits,
+    settleProblemUnknown,
     settleProjectAddressChanged,
     settleVerdictBaselineBlocked,
     settleVerdictFailsOnMain,
@@ -328497,7 +330408,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteMergeTookNotIn": ["words"],
     "recordNoteMergeTookNotInPeriod": ["words"],
     "recordNoteMergeTookUnread": [],
+    "recordNoteMergeWhyCaptainInterrupted": [],
+    "recordNoteMergeWhyCaptainWithdrew": [],
+    "recordNoteMergeWhyFirstMateInterrupted": [],
     "recordNoteMergeWhyGuidanceChangedWork": [],
+    "recordNoteMergeWhyMergedOther": [],
+    "recordNoteMergeWhyNoPullDelivery": [],
+    "recordNoteMergeWhyNotApprovedPull": [],
+    "recordNoteMergeWhyNotOwnMerge": [],
+    "recordNoteMergeWhyOtherProject": [],
+    "recordNoteMergeWhyPlaceChanged": [],
+    "recordNoteMergeWhyPolicyChanged": [],
+    "recordNoteMergeWhyPullNotTasks": [],
+    "recordNoteMergeWhySentBack": ["reason"],
     "recordNoteMergeWriteAllowed": ["call", "place"],
     "recordNoteMergeWriteAllowedFor": ["call", "place", "words"],
     "recordNoteMergeWriteAllowedRest": ["action", "place", "words"],
@@ -331917,28 +333840,56 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleFollowupDeferredSentence": [],
     "settleFollowupFilingVerdict": ["verdict"],
     "settleHoldAllowance": [],
+    "settleHoldAlreadyMerged": [],
+    "settleHoldAnswerTask": [],
+    "settleHoldApprovalEnded": [],
     "settleHoldAsksFirst": [],
+    "settleHoldBatchBehind": ["task"],
+    "settleHoldBatchChecksFailed": [],
+    "settleHoldBatchLeftOut": [],
+    "settleHoldBatchLoop": ["task"],
+    "settleHoldBatchNeedsCard": [],
+    "settleHoldBatchSentBack": [],
+    "settleHoldBatchWaiting": [],
     "settleHoldChecksFailed": [],
     "settleHoldChecksUnfinished": [],
     "settleHoldChecksUnread": ["problem"],
     "settleHoldClosed": [],
     "settleHoldCommitAfterCard": [],
+    "settleHoldContribution": [],
     "settleHoldCrewmateWaiting": [],
     "settleHoldCrewmateWorking": [],
     "settleHoldDecision": [],
+    "settleHoldEarlierMerge": [],
+    "settleHoldFromCard": [],
+    "settleHoldGuidance": [],
     "settleHoldHostBehind": [],
     "settleHoldHostComputing": ["place"],
     "settleHoldHostConflict": [],
     "settleHoldHostDraft": [],
     "settleHoldHostRules": ["place"],
+    "settleHoldMergeQueue": [],
+    "settleHoldMergeQueueRemoved": [],
+    "settleHoldMergeWayChanged": [],
+    "settleHoldMoved": [],
     "settleHoldNoPull": [],
+    "settleHoldNotPull": [],
+    "settleHoldNothingPushed": [],
     "settleHoldNothingToMerge": [],
     "settleHoldOfferChecking": [],
     "settleHoldOpenQuestion": [],
+    "settleHoldOperationTask": [],
+    "settleHoldOtherChange": [],
+    "settleHoldOtherPull": [],
+    "settleHoldPersonalDiscard": [],
+    "settleHoldPersonalMerge": [],
+    "settleHoldPullClosed": [],
+    "settleHoldPullNotOpen": [],
     "settleHoldReviewQuestions": [],
     "settleHoldScheduled": [],
     "settleHoldSettingsChanged": [],
     "settleHoldStoryNotReady": [],
+    "settleHoldUnpushed": [],
     "settleIntoBranch": ["branch"],
     "settleLinesGenerated": ["lines"],
     "settleLinesGeneratedRest": ["lines"],
@@ -331946,6 +333897,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleMergingAfterTurn": [],
     "settleMergingChange": ["change"],
     "settleMergingChangeAfterTurn": ["change"],
+    "settleProblemConflict": [],
+    "settleProblemDetachedHead": [],
+    "settleProblemHostRefused": [],
+    "settleProblemHostUnreached": [],
+    "settleProblemLocalConflict": [],
+    "settleProblemMissingHere": [],
+    "settleProblemNotSignedIn": [],
+    "settleProblemProjectNotFound": [],
+    "settleProblemSignInAgain": [],
+    "settleProblemSignInRefused": [],
+    "settleProblemStopped": [],
+    "settleProblemUncommittedEdits": [],
+    "settleProblemUnknown": [],
     "settleProjectAddressChanged": [],
     "settleVerdictBaselineBlocked": [],
     "settleVerdictFailsOnMain": [],
@@ -349630,7 +351594,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     const kind = [...text.matchAll(HOLD_NAMED)].at(-1)?.[1];
     return kind && Object.hasOwn(HOLDS, kind) ? kind : void 0;
   }
-  const HOST_UNREACHED_LINE = "could not reach the project's host - try again";
+  const HOST_UNREACHED_LINE = /* @__PURE__ */ saidPart("settleProblemHostUnreached");
   const FORGE_PLACE = String.raw`(?:GitHub|GitLab|[a-z0-9-]+(?:\.[a-z0-9-]+)+)`;
   const ANSWERED = `^${FORGE_PLACE} answered`;
   function answered(statuses) {
@@ -349655,25 +351619,25 @@ ${FRAME_KEYBOARD_SCRIPT}
     // REST forges phrase them (`GitHub answered <status> to <request>`).
     {
       test: (error2) => /^Not signed in to [^()]+ \([a-z0-9.-]+\)/.test(error2),
-      line: `the app is not signed in where the project lives - sign in under Settings, Projects, or keep the project on ${HERE.this}`
+      line: /* @__PURE__ */ saidPart("settleProblemNotSignedIn")
     },
     {
       test: (error2) => answered("401").test(error2),
-      line: `the project's host did not accept the sign-in on ${HERE.this} - sign in again under Settings, Projects`
+      line: /* @__PURE__ */ saidPart("settleProblemSignInAgain")
     },
     {
       test: (error2) => answered("403").test(error2),
-      line: "the project's host did not allow it - ask the project's owner for access"
+      line: /* @__PURE__ */ saidPart("settleProblemHostRefused")
     },
     {
       test: (error2) => answered("404").test(error2),
-      line: "the project could not be found where it lives"
+      line: /* @__PURE__ */ saidPart("settleProblemProjectNotFound")
     },
     {
       // The merge endpoint's refusal of a change that conflicts with newer
       // work: retrying cannot help, bringing the change up to date does.
       test: isMergeConflict,
-      line: "it conflicts with newer work in the project - its crewmate needs to bring it up to date"
+      line: /* @__PURE__ */ saidPart("settleProblemConflict")
     },
     {
       test: (error2) => new RegExp(`^could not reach ${FORGE_PLACE}: `).test(error2) || answered("50[234]").test(error2),
@@ -349683,11 +351647,11 @@ ${FRAME_KEYBOARD_SCRIPT}
       test: (error2) => /could not read (?:Username|Password) for '|Authentication failed for '|Permission denied \(publickey\)|gh auth login|HTTP 401: Bad credentials/.test(
         error2
       ),
-      line: `the project's host did not accept the sign-in on ${HERE.this}`
+      line: /* @__PURE__ */ saidPart("settleProblemSignInRefused")
     },
     {
       test: (error2) => /remote: Repository not found|Could not resolve to a Repository/.test(error2),
-      line: "the project could not be found where it lives"
+      line: /* @__PURE__ */ saidPart("settleProblemProjectNotFound")
     },
     {
       test: (error2) => /Could not resolve host: |Failed to connect to \S+ port \d+|error connecting to api\.github\.com/.test(
@@ -349697,15 +351661,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     },
     {
       test: (error2) => /^The repository has uncommitted changes/m.test(error2),
-      line: "your project has edits that are not committed yet - commit or set them aside first"
+      line: /* @__PURE__ */ saidPart("settleProblemUncommittedEdits")
     },
     {
       test: (error2) => /^The repository is on a detached HEAD/m.test(error2),
-      line: "your project is not on a named branch - switch to one first"
+      line: /* @__PURE__ */ saidPart("settleProblemDetachedHead")
     },
     {
       test: (error2) => /hit a conflict; resolve it manually/.test(error2),
-      line: "could not bring it up to date - the work and your project changed the same place"
+      line: /* @__PURE__ */ saidPart("settleProblemLocalConflict")
     },
     {
       test: (error2) => /^\S+ is checked out at .+; switch that folder to another branch first\./m.test(error2),
@@ -349740,7 +351704,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     destinationChanged: "the requested destination does not match its current delivery policy",
     crewmateWorking: "its crewmate is still working",
     crewmateWorkingWait: "the crewmate is still working; wait for its report or interrupt it first.",
-    offerChecking: "The current merge offer is being checked."
+    offerChecking: "The current merge offer is being checked.",
+    /** After whose approval it was, such as "the captain's". */
+    approvalEnded: "merge approval ended",
+    otherVersion: "the pull request is not at the version the approval covers",
+    /** After the name of where the project lives. */
+    namesNoVersion: "merges whatever version the branch is at when it takes the merge"
   };
   const opensWith = (...openings) => (error2) => openings.some((opening) => error2.startsWith(opening));
   const namesHold = (...kinds) => (error2) => {
@@ -349783,6 +351752,20 @@ ${FRAME_KEYBOARD_SCRIPT}
       line: /* @__PURE__ */ saidPart("settleHoldCrewmateWorking")
     },
     { test: opensWith(MERGE_HOLD_REFUSAL.offerChecking), line: /* @__PURE__ */ saidPart("settleHoldOfferChecking") },
+    {
+      test: (error2) => error2.replace(/\.$/, "").endsWith(` ${MERGE_HOLD_REFUSAL.approvalEnded}`),
+      line: /* @__PURE__ */ saidPart("settleHoldApprovalEnded")
+    },
+    { test: opensWith(MERGE_HOLD_REFUSAL.otherVersion), line: /* @__PURE__ */ saidPart("settleHoldMoved") },
+    {
+      test: (error2) => error2.includes(` ${MERGE_HOLD_REFUSAL.namesNoVersion}, `),
+      line: /* @__PURE__ */ saidPart("settleHoldFromCard")
+    },
+    // Why a kept approval no longer covers its task (`KeptApproval.authorizationIdentity`).
+    wordedBy(/* @__PURE__ */ saidPart("recordNoteMergeWhyNoPullDelivery")),
+    wordedBy(/* @__PURE__ */ saidPart("recordNoteMergeWhyOtherProject")),
+    wordedBy(/* @__PURE__ */ saidPart("recordNoteMergeWhyPlaceChanged")),
+    wordedBy(/* @__PURE__ */ saidPart("recordNoteMergeWhyPullNotTasks")),
     wordedBy(/* @__PURE__ */ saidPart("mergeDirectionStale")),
     wordedBy(/* @__PURE__ */ saidPart("settleProjectAddressChanged")),
     { test: namesHold("decisions"), line: /* @__PURE__ */ saidPart("settleHoldDecision") },
@@ -349794,6 +351777,16 @@ ${FRAME_KEYBOARD_SCRIPT}
     { test: namesHold("nothing-to-merge"), line: /* @__PURE__ */ saidPart("settleHoldNothingToMerge") }
   ];
   const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
+  const LOCAL_RULES = [
+    {
+      test: (error2) => /\bENOENT\b|\bcommand not found\b/i.test(error2),
+      line: /* @__PURE__ */ saidPart("settleProblemMissingHere")
+    },
+    {
+      test: (error2) => /\b(?:AbortError|aborted)\b/i.test(error2),
+      line: /* @__PURE__ */ saidPart("settleProblemStopped")
+    }
+  ];
   const RULES = [
     ...MERGE_HOLD_RULES,
     ...GIT_RULES,
@@ -349833,14 +351826,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       ),
       line: "the provider had a problem on its side - try again"
     },
-    {
-      test: (error2) => /\bENOENT\b|\bcommand not found\b/i.test(error2),
-      line: `something it needed is missing on ${HERE.this}`
-    },
-    {
-      test: (error2) => /\b(?:AbortError|aborted)\b/i.test(error2),
-      line: "it was stopped before it finished"
-    }
+    ...LOCAL_RULES
   ];
   function isConnectionFailure(error2) {
     return /\b(?:ECONNREFUSED|ECONNRESET|ENOTFOUND|ETIMEDOUT|EAI_AGAIN|EHOSTUNREACH|ENETUNREACH)\b|\bconnection error\b|\bfetch failed\b|\bsocket hang up\b|\bnetwork error\b/i.test(

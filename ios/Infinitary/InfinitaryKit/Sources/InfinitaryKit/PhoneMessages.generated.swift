@@ -5132,7 +5132,19 @@ public enum PhoneMessages {
     public static func `recordNoteMergeTookNotIn`(`words`: String) -> String { PhoneWords.format("recordNoteMergeTookNotIn", [`words`]) }
     public static func `recordNoteMergeTookNotInPeriod`(`words`: String) -> String { PhoneWords.format("recordNoteMergeTookNotInPeriod", [`words`]) }
     public static func `recordNoteMergeTookUnread`() -> String { PhoneWords.format("recordNoteMergeTookUnread", []) }
+    public static func `recordNoteMergeWhyCaptainInterrupted`() -> String { PhoneWords.format("recordNoteMergeWhyCaptainInterrupted", []) }
+    public static func `recordNoteMergeWhyCaptainWithdrew`() -> String { PhoneWords.format("recordNoteMergeWhyCaptainWithdrew", []) }
+    public static func `recordNoteMergeWhyFirstMateInterrupted`() -> String { PhoneWords.format("recordNoteMergeWhyFirstMateInterrupted", []) }
     public static func `recordNoteMergeWhyGuidanceChangedWork`() -> String { PhoneWords.format("recordNoteMergeWhyGuidanceChangedWork", []) }
+    public static func `recordNoteMergeWhyMergedOther`() -> String { PhoneWords.format("recordNoteMergeWhyMergedOther", []) }
+    public static func `recordNoteMergeWhyNoPullDelivery`() -> String { PhoneWords.format("recordNoteMergeWhyNoPullDelivery", []) }
+    public static func `recordNoteMergeWhyNotApprovedPull`() -> String { PhoneWords.format("recordNoteMergeWhyNotApprovedPull", []) }
+    public static func `recordNoteMergeWhyNotOwnMerge`() -> String { PhoneWords.format("recordNoteMergeWhyNotOwnMerge", []) }
+    public static func `recordNoteMergeWhyOtherProject`() -> String { PhoneWords.format("recordNoteMergeWhyOtherProject", []) }
+    public static func `recordNoteMergeWhyPlaceChanged`() -> String { PhoneWords.format("recordNoteMergeWhyPlaceChanged", []) }
+    public static func `recordNoteMergeWhyPolicyChanged`() -> String { PhoneWords.format("recordNoteMergeWhyPolicyChanged", []) }
+    public static func `recordNoteMergeWhyPullNotTasks`() -> String { PhoneWords.format("recordNoteMergeWhyPullNotTasks", []) }
+    public static func `recordNoteMergeWhySentBack`(`reason`: String) -> String { PhoneWords.format("recordNoteMergeWhySentBack", [`reason`]) }
     public static func `recordNoteMergeWriteAllowed`(`call`: String, `place`: String) -> String { PhoneWords.format("recordNoteMergeWriteAllowed", [`call`, `place`]) }
     public static func `recordNoteMergeWriteAllowedFor`(`call`: String, `place`: String, `words`: String) -> String { PhoneWords.format("recordNoteMergeWriteAllowedFor", [`call`, `place`, `words`]) }
     public static func `recordNoteMergeWriteAllowedRest`(`action`: String, `place`: String, `words`: String) -> String { PhoneWords.format("recordNoteMergeWriteAllowedRest", [`action`, `place`, `words`]) }
@@ -8552,28 +8564,56 @@ public enum PhoneMessages {
     public static func `settleFollowupDeferredSentence`() -> String { PhoneWords.format("settleFollowupDeferredSentence", []) }
     public static func `settleFollowupFilingVerdict`(`verdict`: String) -> String { PhoneWords.format("settleFollowupFilingVerdict", [`verdict`]) }
     public static func `settleHoldAllowance`() -> String { PhoneWords.format("settleHoldAllowance", []) }
+    public static func `settleHoldAlreadyMerged`() -> String { PhoneWords.format("settleHoldAlreadyMerged", []) }
+    public static func `settleHoldAnswerTask`() -> String { PhoneWords.format("settleHoldAnswerTask", []) }
+    public static func `settleHoldApprovalEnded`() -> String { PhoneWords.format("settleHoldApprovalEnded", []) }
     public static func `settleHoldAsksFirst`() -> String { PhoneWords.format("settleHoldAsksFirst", []) }
+    public static func `settleHoldBatchBehind`(`task`: String) -> String { PhoneWords.format("settleHoldBatchBehind", [`task`]) }
+    public static func `settleHoldBatchChecksFailed`() -> String { PhoneWords.format("settleHoldBatchChecksFailed", []) }
+    public static func `settleHoldBatchLeftOut`() -> String { PhoneWords.format("settleHoldBatchLeftOut", []) }
+    public static func `settleHoldBatchLoop`(`task`: String) -> String { PhoneWords.format("settleHoldBatchLoop", [`task`]) }
+    public static func `settleHoldBatchNeedsCard`() -> String { PhoneWords.format("settleHoldBatchNeedsCard", []) }
+    public static func `settleHoldBatchSentBack`() -> String { PhoneWords.format("settleHoldBatchSentBack", []) }
+    public static func `settleHoldBatchWaiting`() -> String { PhoneWords.format("settleHoldBatchWaiting", []) }
     public static func `settleHoldChecksFailed`() -> String { PhoneWords.format("settleHoldChecksFailed", []) }
     public static func `settleHoldChecksUnfinished`() -> String { PhoneWords.format("settleHoldChecksUnfinished", []) }
     public static func `settleHoldChecksUnread`(`problem`: String) -> String { PhoneWords.format("settleHoldChecksUnread", [`problem`]) }
     public static func `settleHoldClosed`() -> String { PhoneWords.format("settleHoldClosed", []) }
     public static func `settleHoldCommitAfterCard`() -> String { PhoneWords.format("settleHoldCommitAfterCard", []) }
+    public static func `settleHoldContribution`() -> String { PhoneWords.format("settleHoldContribution", []) }
     public static func `settleHoldCrewmateWaiting`() -> String { PhoneWords.format("settleHoldCrewmateWaiting", []) }
     public static func `settleHoldCrewmateWorking`() -> String { PhoneWords.format("settleHoldCrewmateWorking", []) }
     public static func `settleHoldDecision`() -> String { PhoneWords.format("settleHoldDecision", []) }
+    public static func `settleHoldEarlierMerge`() -> String { PhoneWords.format("settleHoldEarlierMerge", []) }
+    public static func `settleHoldFromCard`() -> String { PhoneWords.format("settleHoldFromCard", []) }
+    public static func `settleHoldGuidance`() -> String { PhoneWords.format("settleHoldGuidance", []) }
     public static func `settleHoldHostBehind`() -> String { PhoneWords.format("settleHoldHostBehind", []) }
     public static func `settleHoldHostComputing`(`place`: String) -> String { PhoneWords.format("settleHoldHostComputing", [`place`]) }
     public static func `settleHoldHostConflict`() -> String { PhoneWords.format("settleHoldHostConflict", []) }
     public static func `settleHoldHostDraft`() -> String { PhoneWords.format("settleHoldHostDraft", []) }
     public static func `settleHoldHostRules`(`place`: String) -> String { PhoneWords.format("settleHoldHostRules", [`place`]) }
+    public static func `settleHoldMergeQueue`() -> String { PhoneWords.format("settleHoldMergeQueue", []) }
+    public static func `settleHoldMergeQueueRemoved`() -> String { PhoneWords.format("settleHoldMergeQueueRemoved", []) }
+    public static func `settleHoldMergeWayChanged`() -> String { PhoneWords.format("settleHoldMergeWayChanged", []) }
+    public static func `settleHoldMoved`() -> String { PhoneWords.format("settleHoldMoved", []) }
     public static func `settleHoldNoPull`() -> String { PhoneWords.format("settleHoldNoPull", []) }
+    public static func `settleHoldNotPull`() -> String { PhoneWords.format("settleHoldNotPull", []) }
+    public static func `settleHoldNothingPushed`() -> String { PhoneWords.format("settleHoldNothingPushed", []) }
     public static func `settleHoldNothingToMerge`() -> String { PhoneWords.format("settleHoldNothingToMerge", []) }
     public static func `settleHoldOfferChecking`() -> String { PhoneWords.format("settleHoldOfferChecking", []) }
     public static func `settleHoldOpenQuestion`() -> String { PhoneWords.format("settleHoldOpenQuestion", []) }
+    public static func `settleHoldOperationTask`() -> String { PhoneWords.format("settleHoldOperationTask", []) }
+    public static func `settleHoldOtherChange`() -> String { PhoneWords.format("settleHoldOtherChange", []) }
+    public static func `settleHoldOtherPull`() -> String { PhoneWords.format("settleHoldOtherPull", []) }
+    public static func `settleHoldPersonalDiscard`() -> String { PhoneWords.format("settleHoldPersonalDiscard", []) }
+    public static func `settleHoldPersonalMerge`() -> String { PhoneWords.format("settleHoldPersonalMerge", []) }
+    public static func `settleHoldPullClosed`() -> String { PhoneWords.format("settleHoldPullClosed", []) }
+    public static func `settleHoldPullNotOpen`() -> String { PhoneWords.format("settleHoldPullNotOpen", []) }
     public static func `settleHoldReviewQuestions`() -> String { PhoneWords.format("settleHoldReviewQuestions", []) }
     public static func `settleHoldScheduled`() -> String { PhoneWords.format("settleHoldScheduled", []) }
     public static func `settleHoldSettingsChanged`() -> String { PhoneWords.format("settleHoldSettingsChanged", []) }
     public static func `settleHoldStoryNotReady`() -> String { PhoneWords.format("settleHoldStoryNotReady", []) }
+    public static func `settleHoldUnpushed`() -> String { PhoneWords.format("settleHoldUnpushed", []) }
     public static func `settleIntoBranch`(`branch`: String) -> String { PhoneWords.format("settleIntoBranch", [`branch`]) }
     public static func `settleLinesGenerated`(`lines`: String) -> String { PhoneWords.format("settleLinesGenerated", [`lines`]) }
     public static func `settleLinesGeneratedRest`(`lines`: String) -> String { PhoneWords.format("settleLinesGeneratedRest", [`lines`]) }
@@ -8581,6 +8621,19 @@ public enum PhoneMessages {
     public static func `settleMergingAfterTurn`() -> String { PhoneWords.format("settleMergingAfterTurn", []) }
     public static func `settleMergingChange`(`change`: String) -> String { PhoneWords.format("settleMergingChange", [`change`]) }
     public static func `settleMergingChangeAfterTurn`(`change`: String) -> String { PhoneWords.format("settleMergingChangeAfterTurn", [`change`]) }
+    public static func `settleProblemConflict`() -> String { PhoneWords.format("settleProblemConflict", []) }
+    public static func `settleProblemDetachedHead`() -> String { PhoneWords.format("settleProblemDetachedHead", []) }
+    public static func `settleProblemHostRefused`() -> String { PhoneWords.format("settleProblemHostRefused", []) }
+    public static func `settleProblemHostUnreached`() -> String { PhoneWords.format("settleProblemHostUnreached", []) }
+    public static func `settleProblemLocalConflict`() -> String { PhoneWords.format("settleProblemLocalConflict", []) }
+    public static func `settleProblemMissingHere`() -> String { PhoneWords.format("settleProblemMissingHere", []) }
+    public static func `settleProblemNotSignedIn`() -> String { PhoneWords.format("settleProblemNotSignedIn", []) }
+    public static func `settleProblemProjectNotFound`() -> String { PhoneWords.format("settleProblemProjectNotFound", []) }
+    public static func `settleProblemSignInAgain`() -> String { PhoneWords.format("settleProblemSignInAgain", []) }
+    public static func `settleProblemSignInRefused`() -> String { PhoneWords.format("settleProblemSignInRefused", []) }
+    public static func `settleProblemStopped`() -> String { PhoneWords.format("settleProblemStopped", []) }
+    public static func `settleProblemUncommittedEdits`() -> String { PhoneWords.format("settleProblemUncommittedEdits", []) }
+    public static func `settleProblemUnknown`() -> String { PhoneWords.format("settleProblemUnknown", []) }
     public static func `settleProjectAddressChanged`() -> String { PhoneWords.format("settleProjectAddressChanged", []) }
     public static func `settleVerdictBaselineBlocked`() -> String { PhoneWords.format("settleVerdictBaselineBlocked", []) }
     public static func `settleVerdictFailsOnMain`() -> String { PhoneWords.format("settleVerdictFailsOnMain", []) }
@@ -14587,7 +14640,19 @@ extension PhoneWords {
         "recordNoteMergeTookNotIn": ["words"],
         "recordNoteMergeTookNotInPeriod": ["words"],
         "recordNoteMergeTookUnread": [],
+        "recordNoteMergeWhyCaptainInterrupted": [],
+        "recordNoteMergeWhyCaptainWithdrew": [],
+        "recordNoteMergeWhyFirstMateInterrupted": [],
         "recordNoteMergeWhyGuidanceChangedWork": [],
+        "recordNoteMergeWhyMergedOther": [],
+        "recordNoteMergeWhyNoPullDelivery": [],
+        "recordNoteMergeWhyNotApprovedPull": [],
+        "recordNoteMergeWhyNotOwnMerge": [],
+        "recordNoteMergeWhyOtherProject": [],
+        "recordNoteMergeWhyPlaceChanged": [],
+        "recordNoteMergeWhyPolicyChanged": [],
+        "recordNoteMergeWhyPullNotTasks": [],
+        "recordNoteMergeWhySentBack": ["reason"],
         "recordNoteMergeWriteAllowed": ["call", "place"],
         "recordNoteMergeWriteAllowedFor": ["call", "place", "words"],
         "recordNoteMergeWriteAllowedRest": ["action", "place", "words"],
@@ -18007,28 +18072,56 @@ extension PhoneWords {
         "settleFollowupDeferredSentence": [],
         "settleFollowupFilingVerdict": ["verdict"],
         "settleHoldAllowance": [],
+        "settleHoldAlreadyMerged": [],
+        "settleHoldAnswerTask": [],
+        "settleHoldApprovalEnded": [],
         "settleHoldAsksFirst": [],
+        "settleHoldBatchBehind": ["task"],
+        "settleHoldBatchChecksFailed": [],
+        "settleHoldBatchLeftOut": [],
+        "settleHoldBatchLoop": ["task"],
+        "settleHoldBatchNeedsCard": [],
+        "settleHoldBatchSentBack": [],
+        "settleHoldBatchWaiting": [],
         "settleHoldChecksFailed": [],
         "settleHoldChecksUnfinished": [],
         "settleHoldChecksUnread": ["problem"],
         "settleHoldClosed": [],
         "settleHoldCommitAfterCard": [],
+        "settleHoldContribution": [],
         "settleHoldCrewmateWaiting": [],
         "settleHoldCrewmateWorking": [],
         "settleHoldDecision": [],
+        "settleHoldEarlierMerge": [],
+        "settleHoldFromCard": [],
+        "settleHoldGuidance": [],
         "settleHoldHostBehind": [],
         "settleHoldHostComputing": ["place"],
         "settleHoldHostConflict": [],
         "settleHoldHostDraft": [],
         "settleHoldHostRules": ["place"],
+        "settleHoldMergeQueue": [],
+        "settleHoldMergeQueueRemoved": [],
+        "settleHoldMergeWayChanged": [],
+        "settleHoldMoved": [],
         "settleHoldNoPull": [],
+        "settleHoldNotPull": [],
+        "settleHoldNothingPushed": [],
         "settleHoldNothingToMerge": [],
         "settleHoldOfferChecking": [],
         "settleHoldOpenQuestion": [],
+        "settleHoldOperationTask": [],
+        "settleHoldOtherChange": [],
+        "settleHoldOtherPull": [],
+        "settleHoldPersonalDiscard": [],
+        "settleHoldPersonalMerge": [],
+        "settleHoldPullClosed": [],
+        "settleHoldPullNotOpen": [],
         "settleHoldReviewQuestions": [],
         "settleHoldScheduled": [],
         "settleHoldSettingsChanged": [],
         "settleHoldStoryNotReady": [],
+        "settleHoldUnpushed": [],
         "settleIntoBranch": ["branch"],
         "settleLinesGenerated": ["lines"],
         "settleLinesGeneratedRest": ["lines"],
@@ -18036,6 +18129,19 @@ extension PhoneWords {
         "settleMergingAfterTurn": [],
         "settleMergingChange": ["change"],
         "settleMergingChangeAfterTurn": ["change"],
+        "settleProblemConflict": [],
+        "settleProblemDetachedHead": [],
+        "settleProblemHostRefused": [],
+        "settleProblemHostUnreached": [],
+        "settleProblemLocalConflict": [],
+        "settleProblemMissingHere": [],
+        "settleProblemNotSignedIn": [],
+        "settleProblemProjectNotFound": [],
+        "settleProblemSignInAgain": [],
+        "settleProblemSignInRefused": [],
+        "settleProblemStopped": [],
+        "settleProblemUncommittedEdits": [],
+        "settleProblemUnknown": [],
         "settleProjectAddressChanged": [],
         "settleVerdictBaselineBlocked": [],
         "settleVerdictFailsOnMain": [],
