@@ -944,6 +944,7 @@
         "!tests/replay-claude-session.test.ts",
         "!tests/next-call-resume.integration.test.ts",
         "!tests/intake-shadow-newest.integration.test.ts",
+        "!tests/intake-shadow-rerun.integration.test.ts",
         "!tests/replay-gate-catches-lint.test.ts",
         "!tests/replay-gate-catches-lock-refusal.test.ts",
         "!tests/run-temp-root.test.ts",
