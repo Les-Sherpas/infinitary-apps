@@ -185,9 +185,14 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       expect(workflowValue(pullRequestCheckout?.if ?? "", contexts), event).toBe(pulled);
       expect(workflowValue(branchCheckout?.if ?? "", contexts), event).toBe(!pulled);
     }
-    for (const other of bases) {
+    // INF-17455: only the code checks, whose size headroom reads it, also ask
+    // for the size's base. That input leaves the batch and the base alone.
+    const { "size-headroom": sized, ...shared }: Record<string, unknown> = { ...base?.with };
+    expect(sized).toBe(true);
+    expect(ci.jobs["code-checks"]?.steps).toContain(base);
+    for (const other of bases.slice(1)) {
       expect(other.uses).toBe(base?.uses);
-      expect(other.with).toEqual(base?.with);
+      expect(other.with).toEqual(shared);
     }
     // INF-2441 (captain's choice: "Run the tests that read each changed file
     // inside the pull request's build check"): the pull request's round of
