@@ -540,6 +540,7 @@
   "phoneReportWhy": "理由",
   "phoneReviewBlocked": "ブロック",
   "phoneReviewFindings": "指摘あり",
+  "phoneReviewPassed": "合格",
   "phoneReviewWithRisk": "{words} · リスク {risk}",
   "phoneRowMoveAlreadyHere": "すでにここにあります。並び順は優先度と経過時間で決まるため、このドロップでは何も変わりません。",
   "phoneRowMoveAlreadyQueued": "すでに自動で開始するよう待機しています。ドラッグで強制的に開始することはできません。",

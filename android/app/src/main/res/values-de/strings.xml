@@ -4373,6 +4373,7 @@
     <string name="phoneReportWhy">Warum</string>
     <string name="phoneReviewBlocked">blockiert</string>
     <string name="phoneReviewFindings">Anmerkungen</string>
+    <string name="phoneReviewPassed">erfolgreich</string>
     <string name="phoneReviewWithRisk">%2$s · Risiko %1$s</string>
     <string name="phoneRowMoveAlreadyHere">Schon hier. Die Reihenfolge richtet sich nach Priorität und Alter, deshalb ändert dieses Ablegen nichts.</string>
     <string name="phoneRowMoveAlreadyQueued">Sie ist schon eingereiht und startet von selbst. Ziehen kann keinen Start erzwingen.</string>

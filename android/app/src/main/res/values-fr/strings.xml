@@ -4105,18 +4105,18 @@
     <string name="phoneCardsTaskKeyHint">Ouvre sa fiche</string>
     <string name="phoneCharacterFirstMate">Votre second</string>
     <string name="phoneChecksAfterDuration">%2$s après %1$s</string>
-    <string name="phoneChecksCancelled">annulé</string>
+    <string name="phoneChecksCancelled">annulées</string>
     <plurals name="phoneChecksCounted">
         <item quantity="one">%2$s : %1$s</item>
         <item quantity="many">%2$s : %1$s</item>
         <item quantity="other">%2$s : %1$s</item>
     </plurals>
-    <string name="phoneChecksFailed">échoué</string>
+    <string name="phoneChecksFailed">échouées</string>
     <string name="phoneChecksForDuration">%2$s depuis %1$s</string>
     <string name="phoneChecksInDuration">%2$s en %1$s</string>
-    <string name="phoneChecksPassed">réussi</string>
+    <string name="phoneChecksPassed">réussies</string>
     <string name="phoneChecksRunning">en cours</string>
-    <string name="phoneChecksSkipped">ignoré</string>
+    <string name="phoneChecksSkipped">ignorées</string>
     <string name="phoneChecksWaitingToStart">en attente de lancement</string>
     <string name="phoneCommonCancel">Annuler</string>
     <string name="phoneCommonClose">Fermer</string>
@@ -4519,8 +4519,9 @@
     <string name="phoneReportViolent">Violent ou dangereux</string>
     <string name="phoneReportWhatGoes">Ce qui est envoyé</string>
     <string name="phoneReportWhy">Motif</string>
-    <string name="phoneReviewBlocked">bloqué</string>
+    <string name="phoneReviewBlocked">bloquée</string>
     <string name="phoneReviewFindings">constats</string>
+    <string name="phoneReviewPassed">réussie</string>
     <string name="phoneReviewWithRisk">%2$s · risque %1$s</string>
     <string name="phoneRowMoveAlreadyHere">Déjà ici. L’ordre suit la priorité et l’ancienneté, donc ce dépôt ne change rien.</string>
     <string name="phoneRowMoveAlreadyQueued">Elle est déjà en file pour démarrer d’elle-même. Un glissement ne peut pas forcer un démarrage.</string>

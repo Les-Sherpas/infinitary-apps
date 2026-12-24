@@ -4669,6 +4669,7 @@
     <string name="phoneReportWhy">Причина</string>
     <string name="phoneReviewBlocked">заблокировано</string>
     <string name="phoneReviewFindings">замечания</string>
+    <string name="phoneReviewPassed">пройдено</string>
     <string name="phoneReviewWithRisk">%2$s · риск: %1$s</string>
     <string name="phoneRowMoveAlreadyHere">Уже здесь. Порядок зависит от приоритета и возраста, поэтому это перемещение ничего не меняет.</string>
     <string name="phoneRowMoveAlreadyQueued">Она уже в очереди и запустится сама. Перетаскиванием нельзя принудительно запустить задачу.</string>

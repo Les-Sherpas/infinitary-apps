@@ -9,6 +9,12 @@ import androidx.test.core.app.ApplicationProvider
 import com.getinfinitary.kit.PhoneTask
 import com.getinfinitary.kit.PhoneTaskFacts
 import com.getinfinitary.kit.PhoneWords
+import com.getinfinitary.kit.StandInComputer
+import com.getinfinitary.kit.get
+import com.getinfinitary.kit.list
+import com.getinfinitary.kit.text
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -128,6 +134,43 @@ class PhoneMessagesTest {
             }
             assertEquals(tag, expected, PhoneTaskFacts.checkSummary(reading).words)
             assertEquals(tag, messages.getValue("taskChecksPassed"), PhoneTaskFacts.checkSummary(alone).words)
+        }
+    }
+
+    /**
+     * INF-16578's goal: on the phones the one-word state of a task's checks, of a run of them started by hand, which
+     * shows under the same Checks label, and of a review's verdict agrees with what it describes in French and
+     * Portuguese (Brazil): the checks in the feminine plural (les vérifications, as verificações) and a review in the
+     * feminine singular (la revue, a revisão), as each language's glossary words them. The tasks are the desktop's own
+     * recorded readings.
+     */
+    @Test
+    fun wordsTheChecksAndAReviewsStateAgreeingWithEachInFrenchAndPortuguese() {
+        val cases = StandInComputer.recorded("PhoneTaskFacts.generated.json")["cases"].list
+        // A risk rides after the verdict's word (`phoneReviewWithRisk`), so the rows leave it out to read the word alone.
+        fun delivery(name: String): PhoneTaskFacts.Delivery {
+            val row = cases.single { it["name"].text == name }["row"]!!.jsonObject
+            val facts = JsonObject(row.getValue("delivery").jsonObject - "reviewRisk")
+            return PhoneTaskFacts.delivery(PhoneTask.read(JsonObject(row + ("delivery" to facts))))!!
+        }
+        data class Said(val case: String, val of: String, val french: String, val portuguese: String)
+        val said = listOf(
+            Said("waiting for your merge", "checks", "réussies", "aprovadas"),
+            Said("green with no reading", "checks", "réussies", "aprovadas"),
+            Said("waiting for its checks", "checks", "échouées", "com falha"),
+            Said("working with its record, plan and checks", "checks", "en cours", "em execução"),
+            Said("only skipped checks, declared", "checks", "ignorées", "puladas"),
+            Said("a run started by hand", "checks", "en cours", "em execução"),
+            Said("a run cancelled by hand", "checks", "annulées", "canceladas"),
+            Said("done and answered", "review", "réussie", "aprovada"),
+            Said("a review blocked", "review", "bloquée", "bloqueada"),
+        )
+        for ((tag, words) in listOf("fr" to Said::french, "pt-BR" to Said::portuguese)) {
+            speak(tag)
+            for (case in said) {
+                val shown = delivery(case.case).let { if (case.of == "review") it.review!!.words else it.checks!!.state }
+                assertEquals("$tag ${case.case}", words(case), shown)
+            }
         }
     }
 
