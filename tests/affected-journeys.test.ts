@@ -53,6 +53,17 @@ const currentSpecs = readdirSync(new URL("./e2e/", import.meta.url))
   .filter((file) => file.endsWith(".spec.ts"))
   .map((file) => `tests/e2e/${file}`);
 const catalog = (recorded: string[]) => [...new Set([...recorded, ...currentSpecs])];
+// Each selection asks for tens of thousands of files, the same few thousand
+// over and over, so a reader that went to disk every time took this file past
+// half an hour on a hosted runner. No test here writes to the repository.
+const repositoryFiles = new Map<string, string | undefined>();
+const readRepository = (file: string) => {
+  if (!repositoryFiles.has(file)) {
+    const path = new URL(`../${file}`, import.meta.url);
+    repositoryFiles.set(file, existsSync(path) ? readFileSync(path, "utf8") : undefined);
+  }
+  return repositoryFiles.get(file);
+};
 const run = (change: { changed?: string[]; sourceDiff?: string }) =>
   [...select({ changed: [], sourceDiff: "", specs, read, ...change }).entries()].sort(([a], [b]) =>
     a.localeCompare(b),
@@ -68,22 +79,15 @@ describe("which journeys a change affects", () => {
       "tests/e2e/installed-update-work.spec.ts",
       "tests/e2e/app-close.spec.ts",
     ];
-    const read = (file: string) => {
-      try {
-        return readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
-      } catch {
-        return undefined;
-      }
-    };
     for (const path of [
       "src/core/update/macUpdates.ts",
       "src/core/update/macInstallation.ts",
       "src/core/update/updateChecker.ts",
       "src/renderer/src/app/updateState.ts",
     ]) {
-      expect([...select({ changed: [path], sourceDiff: "", specs, read }).keys()]).toEqual([
-        "tests/e2e/mac-updates.spec.ts",
-      ]);
+      expect([
+        ...select({ changed: [path], sourceDiff: "", specs, read: readRepository }).keys(),
+      ]).toEqual(["tests/e2e/mac-updates.spec.ts"]);
     }
     // INF-643: the native proof's active-work fixture has its own real-app journey.
     expect([
@@ -91,7 +95,7 @@ describe("which journeys a change affects", () => {
         changed: ["tests/fixtures/installed-updates/runningWork.ts"],
         sourceDiff: "",
         specs,
-        read,
+        read: readRepository,
       }).keys(),
     ]).toEqual(["tests/e2e/installed-update-work.spec.ts"]);
   });
@@ -101,23 +105,21 @@ describe("which journeys a change affects", () => {
     // journeys over tests/e2e/deviceFixtures.ts, and the fallback for
     // src/core/devices/ has to name each of them, since a core edit there
     // changes no hook or word a journey reads.
-    const readReal = (file: string) => {
-      try {
-        return readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
-      } catch {
-        return undefined;
-      }
-    };
-    const exists = (file: string) => readReal(file) !== undefined;
+    const exists = (file: string) => readRepository(file) !== undefined;
     const deviceJourneys = currentSpecs.filter((spec) =>
-      importsOf(spec, readReal(spec) ?? "", exists).includes("tests/e2e/deviceFixtures.ts"),
+      importsOf(spec, readRepository(spec) ?? "", exists).includes("tests/e2e/deviceFixtures.ts"),
     );
     expect(deviceJourneys).not.toEqual([]);
     // The core module whose cases the devices piece also splits; the
     // fallback covers the folder, so one edit in it stands for any.
     const changed = "src/core/devices/remoteLogin.ts";
     const chosen = [
-      ...select({ changed: [changed], sourceDiff: "", specs: currentSpecs, read: readReal }).keys(),
+      ...select({
+        changed: [changed],
+        sourceDiff: "",
+        specs: currentSpecs,
+        read: readRepository,
+      }).keys(),
     ];
     expect(chosen).toEqual(expect.arrayContaining(deviceJourneys));
   });
@@ -716,10 +718,6 @@ describe("journeys a change declares (INF-631)", () => {
   const realSpecs = readdirSync(new URL("tests/e2e/", root))
     .filter((file) => file.endsWith(".spec.ts"))
     .map((file) => `tests/e2e/${file}`);
-  const readReal = (file: string) => {
-    const path = new URL(file, root);
-    return existsSync(path) ? readFileSync(path, "utf8") : undefined;
-  };
   const fixture = JSON.parse(
     readFileSync(new URL("./fixtures/affected-journeys/39337683472.json", import.meta.url), "utf8"),
   ) as { module: string; sourceDiff: string };
@@ -727,7 +725,7 @@ describe("journeys a change declares (INF-631)", () => {
     changed: [fixture.module],
     sourceDiff: fixture.sourceDiff,
     specs: realSpecs,
-    read: readReal,
+    read: readRepository,
   };
 
   it("adds a declared journey no rule chose, with the declaration as its reason", () => {
@@ -1032,21 +1030,20 @@ describe("complete journey selection", () => {
   const actualSpecs = readdirSync("tests/e2e")
     .filter((file) => file.endsWith(".spec.ts"))
     .map((file) => `tests/e2e/${file}`);
-  const actualRead = (file: string) => (existsSync(file) ? readFileSync(file, "utf8") : undefined);
 
   it("selects every Claude stand-in caller even when no name or hook changes", () => {
     const callers = actualSpecs.filter((spec) =>
-      importsOf(spec, actualRead(spec) ?? "").includes("tests/e2e/mockClaudeClient.ts"),
+      importsOf(spec, readRepository(spec) ?? "").includes("tests/e2e/mockClaudeClient.ts"),
     );
     expect(callers.length).toBeGreaterThan(0);
     const product = "src/core/claude/claudeAuth.ts";
     // INF-2394 measure 4 adds more owners; the exact selection follows their declarations,
     // not a pin to the one fixture that happened to exist when measure 2 landed.
     const declaredCallers = actualSpecs.filter((spec) =>
-      importsOf(spec, actualRead(spec) ?? "").some(
+      importsOf(spec, readRepository(spec) ?? "").some(
         (helper) =>
           !helper.startsWith("src/") &&
-          standInAreas(actualRead(helper) ?? "").some((area) =>
+          standInAreas(readRepository(helper) ?? "").some((area) =>
             area.endsWith("/") ? product.startsWith(area) : product === area,
           ),
       ),
@@ -1055,10 +1052,10 @@ describe("complete journey selection", () => {
       changed: [product],
       sourceDiff: "",
       specs: actualSpecs,
-      read: actualRead,
+      read: readRepository,
     });
     const directReaders = actualSpecs.filter((spec) =>
-      importsOf(spec, actualRead(spec) ?? "").includes(product),
+      importsOf(spec, readRepository(spec) ?? "").includes(product),
     );
     const named = new Set([...declaredCallers, ...directReaders]);
     expect([...selected.keys()].filter((spec) => named.has(spec)).sort()).toEqual(
@@ -1079,28 +1076,28 @@ describe("complete journey selection", () => {
   });
 
   const directReaders = (file: string) =>
-    actualSpecs.filter((spec) => importsOf(spec, actualRead(spec) ?? "").includes(file)).length;
+    actualSpecs.filter((spec) => importsOf(spec, readRepository(spec) ?? "").includes(file)).length;
 
   it("selects direct product readers without changed symbols, but not transitive product dependencies", () => {
     const isNarrow = (file: string) =>
       file.startsWith("src/") && directReaders(file) <= JOURNEY_SELECTION_CAP;
     const reader = actualSpecs.find((spec) =>
-      importsOf(spec, actualRead(spec) ?? "").some(isNarrow),
+      importsOf(spec, readRepository(spec) ?? "").some(isNarrow),
     );
     expect(reader).toBeDefined();
-    const product = importsOf(reader ?? "", actualRead(reader ?? "") ?? "").find(isNarrow);
+    const product = importsOf(reader ?? "", readRepository(reader ?? "") ?? "").find(isNarrow);
     expect(product).toBeDefined();
     const selected = select({
       changed: [product ?? ""],
       sourceDiff: "",
       specs: actualSpecs,
-      read: actualRead,
+      read: readRepository,
     });
     expect(selected.get(reader ?? "")).toContain(
       `directly imports ${product}, which the change edits`,
     );
     // Product files stay leaves; their dependencies may still be reached independently by other helpers.
-    expect(closureOf(product ?? "", actualRead)).toEqual([product]);
+    expect(closureOf(product ?? "", readRepository)).toEqual([product]);
   });
 
   it("selects the journeys reading a runbook's text through the product module importing it", () => {
@@ -1110,14 +1107,14 @@ describe("complete journey selection", () => {
     const runbook = "resources/runbooks/care/default.json";
     const builder = "src/core/pi/piResources.ts";
     const readers = actualSpecs.filter((spec) =>
-      importsOf(spec, actualRead(spec) ?? "").includes(builder),
+      importsOf(spec, readRepository(spec) ?? "").includes(builder),
     );
     expect(readers).toContain("tests/e2e/rigor-standard.spec.ts");
     const selected = select({
       changed: [runbook],
       sourceDiff: "",
       specs: actualSpecs,
-      read: actualRead,
+      read: readRepository,
     });
     expect([...selected.keys()].sort()).toEqual(readers.sort());
     expect(selected.get("tests/e2e/rigor-standard.spec.ts")).toEqual([
@@ -1135,7 +1132,7 @@ describe("complete journey selection", () => {
       changed: [hubModule],
       sourceDiff: "",
       specs: actualSpecs,
-      read: actualRead,
+      read: readRepository,
     });
     for (const why of [...byModule.values()].flat())
       expect(why).not.toContain(`directly imports ${hubModule}`);
@@ -1144,7 +1141,7 @@ describe("complete journey selection", () => {
     // narrow helpers, so moving a few journeys off the window leaves it a hub.
     const screen = "src/renderer/src/settings/SettingsScreen.tsx";
     const hook = "data-screen-label";
-    expect(actualRead(screen)).toContain(hook);
+    expect(readRepository(screen)).toContain(hook);
     const readsHook = (reasons: Map<string, string[]>) =>
       [...reasons.values()].filter((why) => why.some((one) => one.startsWith(`reads ${hook},`)))
         .length;
@@ -1152,21 +1149,21 @@ describe("complete journey selection", () => {
       changed: [screen],
       sourceDiff: "",
       specs: actualSpecs,
-      read: actualRead,
+      read: readRepository,
     });
     expect(readsHook(byHook)).toBe(0);
     // Among no more journeys than the cap, the same edit still selects its readers.
     const imports = new Map<string, string[]>();
     const some = actualSpecs
       .filter((spec) =>
-        closureOf(spec, actualRead, imports).some((file) =>
-          holdsHook(actualRead(file) ?? "", hook),
+        closureOf(spec, readRepository, imports).some((file) =>
+          holdsHook(readRepository(file) ?? "", hook),
         ),
       )
       .slice(0, JOURNEY_SELECTION_CAP);
     expect(some).toHaveLength(JOURNEY_SELECTION_CAP);
     expect(
-      readsHook(select({ changed: [screen], sourceDiff: "", specs: some, read: actualRead })),
+      readsHook(select({ changed: [screen], sourceDiff: "", specs: some, read: readRepository })),
     ).toBeGreaterThan(0);
   });
 
@@ -1177,7 +1174,7 @@ describe("complete journey selection", () => {
     const test = "src/core/claude/claudeSession.test.ts";
     expect(existsSync(test)).toBe(true);
     expect(
-      select({ changed: [test], sourceDiff: "", specs: actualSpecs, read: actualRead }).size,
+      select({ changed: [test], sourceDiff: "", specs: actualSpecs, read: readRepository }).size,
     ).toBe(0);
   });
 
@@ -1204,15 +1201,10 @@ describe("complete journey selection", () => {
   // src/shared/vocabulary.ts, which request-merge imports, and INF-4343 changed
   // the agents-reach scenario.
   it("requests the edited journeys and those that import a changed module or scenario", () => {
-    const readReal = (file: string) => {
-      try {
-        return readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
-      } catch {
-        return undefined;
-      }
-    };
     const pick = (changed: string[]) => [
-      ...requested(select({ changed, sourceDiff: "", specs: currentSpecs, read: readReal })).keys(),
+      ...requested(
+        select({ changed, sourceDiff: "", specs: currentSpecs, read: readRepository }),
+      ).keys(),
     ];
     expect(pick(["src/shared/vocabulary.ts"])).toContain("tests/e2e/request-merge.spec.ts");
     expect(pick(["tests/e2e/scenarios/agentsReach.ts"])).toContain(
@@ -1243,7 +1235,7 @@ describe("complete journey selection", () => {
   // follow-along-owner, which no rule reached.
   it("requests the journeys one import further, an edited helper's importers and the first-run row's", () => {
     const pick = (changed: string[]) =>
-      requested(select({ changed, sourceDiff: "", specs: actualSpecs, read: actualRead }));
+      requested(select({ changed, sourceDiff: "", specs: actualSpecs, read: readRepository }));
     expect(pick(["tests/e2e/usage.ts"]).get("tests/e2e/custom-usage.spec.ts")).toEqual([
       "imports tests/e2e/usage.ts, which the change edits",
     ]);
@@ -1275,14 +1267,14 @@ describe("complete journey selection", () => {
   // through tests/e2e/deviceFixtures.ts, which declares src/core/devices/.
   it("requests keyboard journeys reading a hook an edited region draws, and a changed area's stand-in journeys", () => {
     const pick = (changed: string[]) =>
-      requested(select({ changed, sourceDiff: "", specs: actualSpecs, read: actualRead }));
+      requested(select({ changed, sourceDiff: "", specs: actualSpecs, read: readRepository }));
     const page = "src/renderer/src/settings/ProjectPage.tsx";
     expect(pick([page]).get("tests/e2e/project-page-keys.spec.ts")).toEqual([
       `reads data-project-back, which ${page} draws`,
     ]);
     // INF-9437: hook rule 6 (drawn data-* hook) is kept in requests for every journey, not only *-keys.spec.ts.
     expect(
-      select({ changed: [page], sourceDiff: "", specs: actualSpecs, read: actualRead }).get(
+      select({ changed: [page], sourceDiff: "", specs: actualSpecs, read: readRepository }).get(
         "tests/e2e/remove-project.spec.ts",
       ),
     ).toEqual([`reads data-project, which ${page} draws`]);
@@ -1299,7 +1291,7 @@ describe("complete journey selection", () => {
   // late failures in the swept batch were these journeys, which no request ran.
   it("requests the journeys that reach host cards, the thread view or a continued merge only through the app", () => {
     const pick = (changed: string[]) =>
-      requested(select({ changed, sourceDiff: "", specs: actualSpecs, read: actualRead }));
+      requested(select({ changed, sourceDiff: "", specs: actualSpecs, read: readRepository }));
     const hostCards = pick(["src/core/orchestrator/hostCards.ts"]);
     for (const spec of [
       "tests/e2e/secret-ask.spec.ts",
@@ -1331,7 +1323,7 @@ describe("complete journey selection", () => {
   // The supervisor split keeps its host-card journey coverage, including the batch-only case.
   it("keeps the supervisor's host-card journeys for edits to the placed session owner alone", () => {
     const changed = ["src/core/orchestrator/crewSessionPlacement.ts"];
-    const reached = select({ changed, sourceDiff: "", specs: actualSpecs, read: actualRead });
+    const reached = select({ changed, sourceDiff: "", specs: actualSpecs, read: readRepository });
     const branch = requested(reached);
     expect([...branch.keys()]).toEqual(
       expect.arrayContaining([
@@ -1349,7 +1341,7 @@ describe("complete journey selection", () => {
   // the swept batch on the file named here, and no request had run it.
   it("requests the journeys the week's late failures broke through flows no import reaches", () => {
     const pick = (changed: string[]) =>
-      requested(select({ changed, sourceDiff: "", specs: actualSpecs, read: actualRead }));
+      requested(select({ changed, sourceDiff: "", specs: actualSpecs, read: readRepository }));
     const cases: [string, string[]][] = [
       // INF-7731 added this revision, batch #194.
       [
@@ -1408,7 +1400,7 @@ describe("complete journey selection", () => {
     ["INF-10092", "src/shared/i18n/load.ts", "knowledge-directions.spec.ts"],
   ])("requests the Dec 14 audit's late journey for %s when %s changes", (_fault, file, spec) => {
     const chosen = requested(
-      select({ changed: [file], sourceDiff: "", specs: actualSpecs, read: actualRead }),
+      select({ changed: [file], sourceDiff: "", specs: actualSpecs, read: readRepository }),
     );
     expect(chosen.get(`tests/e2e/${spec}`)).toContain(
       `targeted fallback a request runs for ${file}`,
@@ -1424,7 +1416,7 @@ describe("complete journey selection", () => {
     ["INF-15543", "src/shared/plugins/framePressScript.ts", "terminal-step.spec.ts"],
   ])("requests the Dec 21 audit's late journey for %s when %s changes", (_fault, file, spec) => {
     const chosen = requested(
-      select({ changed: [file], sourceDiff: "", specs: actualSpecs, read: actualRead }),
+      select({ changed: [file], sourceDiff: "", specs: actualSpecs, read: readRepository }),
     );
     expect(chosen.get(`tests/e2e/${spec}`)).toContain(
       `targeted fallback a request runs for ${file}`,
@@ -1436,15 +1428,20 @@ describe("complete journey selection", () => {
     const further = (why: string) =>
       why.endsWith(`, which imports ${module}, which the change edits`);
     const reach = actualSpecs.filter((spec) =>
-      importsOf(spec, actualRead(spec) ?? "").some(
+      importsOf(spec, readRepository(spec) ?? "").some(
         (file) =>
           file.startsWith("src/") &&
           file !== module &&
-          importsOf(file, actualRead(file) ?? "").includes(module),
+          importsOf(file, readRepository(file) ?? "").includes(module),
       ),
     );
     expect(reach.length).toBeGreaterThan(JOURNEY_SELECTION_CAP);
-    const all = select({ changed: [module], sourceDiff: "", specs: actualSpecs, read: actualRead });
+    const all = select({
+      changed: [module],
+      sourceDiff: "",
+      specs: actualSpecs,
+      read: readRepository,
+    });
     expect([...all.values()].flat().filter(further)).toEqual([]);
     // The catalog keeps every journey a fallback row names, or the chooser
     // refuses the row as stale; those that read the module count toward the cap.
@@ -1454,7 +1451,7 @@ describe("complete journey selection", () => {
       changed: [module],
       sourceDiff: "",
       specs: [...new Set([...readers.slice(0, JOURNEY_SELECTION_CAP), ...rowJourneys])],
-      read: actualRead,
+      read: readRepository,
     });
     expect([...some.values()].flat().filter(further).length).toBeGreaterThan(0);
   });
