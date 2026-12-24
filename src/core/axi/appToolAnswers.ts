@@ -465,6 +465,7 @@ function shapeTasksAnswer(
 
 // A review window's page (`renderWindowTasks`, `renderConversationWindow`).
 const WINDOW_TASKS_HEADING = new RegExp(
+  // i18n-exempt: matches the heading served to the crew in English
   `^(\\d+) tasks? updated from (\\S+) to (\\S+)(?:, rows (\\d+) to (\\d+))?, (?:newest first|${WINDOW_SEARCH_ORDER}):\\n`,
 );
 const WINDOW_ROUNDS_HEADING =
