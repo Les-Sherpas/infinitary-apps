@@ -10577,6 +10577,7 @@
     <string name="shellAmbientStyleNamed">النمط: %1$s</string>
     <string name="shellCallAgain">الاتصال مرة أخرى</string>
     <string name="shellCallBusy">هناك مكالمة جارية بالفعل في نافذة أخرى.</string>
+    <string name="shellCallDismiss">تجاهل</string>
     <string name="shellCallDropped">انقطعت المكالمة.</string>
     <string name="shellCallNotStarted">تعذّر بدء المكالمة.</string>
     <string name="shellCallOpenSettings">فتح الإعدادات</string>

@@ -7789,6 +7789,7 @@
   {"said":{"m":"shellAmbientStyleNamed","a":{"name":"‹name›"}},"words":"Style: ‹name›"},
   {"said":{"m":"shellCallAgain"},"words":"Call again"},
   {"said":{"m":"shellCallBusy"},"words":"A call is already on in another window."},
+  {"said":{"m":"shellCallDismiss"},"words":"Dismiss"},
   {"said":{"m":"shellCallDropped"},"words":"The call dropped."},
   {"said":{"m":"shellCallNotStarted"},"words":"The call could not start."},
   {"said":{"m":"shellCallOpenSettings"},"words":"Open settings"},

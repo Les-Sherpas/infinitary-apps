@@ -8246,6 +8246,7 @@
 "shellAmbientStyleNamed" = "Style : %1$@";
 "shellCallAgain" = "Rappeler";
 "shellCallBusy" = "Un appel est déjà en cours dans une autre fenêtre.";
+"shellCallDismiss" = "Ignorer";
 "shellCallDropped" = "L’appel a été coupé.";
 "shellCallNotStarted" = "L’appel n’a pas pu démarrer.";
 "shellCallOpenSettings" = "Ouvrir les réglages";

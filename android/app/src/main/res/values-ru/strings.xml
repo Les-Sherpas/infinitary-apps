@@ -9995,6 +9995,7 @@
     <string name="shellAmbientStyleNamed">Стиль: %1$s</string>
     <string name="shellCallAgain">Позвонить снова</string>
     <string name="shellCallBusy">Звонок уже идёт в другом окне.</string>
+    <string name="shellCallDismiss">Закрыть</string>
     <string name="shellCallDropped">Звонок прервался.</string>
     <string name="shellCallNotStarted">Не удалось начать звонок.</string>
     <string name="shellCallOpenSettings">Открыть настройки</string>

@@ -9122,6 +9122,7 @@
     <string name="shellAmbientStyleNamed">Phong cách: %1$s</string>
     <string name="shellCallAgain">Gọi lại</string>
     <string name="shellCallBusy">Đã có một cuộc gọi đang diễn ra ở cửa sổ khác.</string>
+    <string name="shellCallDismiss">Bỏ qua</string>
     <string name="shellCallDropped">Cuộc gọi bị ngắt.</string>
     <string name="shellCallNotStarted">Không thể bắt đầu cuộc gọi.</string>
     <string name="shellCallOpenSettings">Mở cài đặt</string>

@@ -394,7 +394,7 @@ export const HomePrompt = memo(function HomePrompt() {
         }}
       >
         <ComposerNotice width={PROMPT_WIDTH} />
-        <CallNotice width={PROMPT_WIDTH} />
+        <CallNotice width={PROMPT_WIDTH} leavesFocusTo={() => inputRef.current} />
         <VoiceNotice width={PROMPT_WIDTH} />
         <DiagnosticsNotice width={PROMPT_WIDTH} />
         <WorkSetupNotice width={PROMPT_WIDTH} />

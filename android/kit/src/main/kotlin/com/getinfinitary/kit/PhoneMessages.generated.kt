@@ -8542,6 +8542,7 @@ object PhoneMessages {
     fun `shellAmbientStyleNamed`(`name`: String): String = PhoneWords.format("shellAmbientStyleNamed", listOf(`name`))
     fun `shellCallAgain`(): String = PhoneWords.format("shellCallAgain", listOf())
     fun `shellCallBusy`(): String = PhoneWords.format("shellCallBusy", listOf())
+    fun `shellCallDismiss`(): String = PhoneWords.format("shellCallDismiss", listOf())
     fun `shellCallDropped`(): String = PhoneWords.format("shellCallDropped", listOf())
     fun `shellCallNotStarted`(): String = PhoneWords.format("shellCallNotStarted", listOf())
     fun `shellCallOpenSettings`(): String = PhoneWords.format("shellCallOpenSettings", listOf())

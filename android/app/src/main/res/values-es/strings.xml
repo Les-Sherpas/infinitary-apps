@@ -9704,6 +9704,7 @@
     <string name="shellAmbientStyleNamed">Estilo: %1$s</string>
     <string name="shellCallAgain">Volver a llamar</string>
     <string name="shellCallBusy">Ya hay una llamada en curso en otra ventana.</string>
+    <string name="shellCallDismiss">Descartar</string>
     <string name="shellCallDropped">La llamada se cortó.</string>
     <string name="shellCallNotStarted">La llamada no pudo empezar.</string>
     <string name="shellCallOpenSettings">Abrir configuración</string>

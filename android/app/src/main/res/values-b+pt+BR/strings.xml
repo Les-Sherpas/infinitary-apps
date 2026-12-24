@@ -9704,6 +9704,7 @@
     <string name="shellAmbientStyleNamed">Estilo: %1$s</string>
     <string name="shellCallAgain">Ligar de novo</string>
     <string name="shellCallBusy">Já há uma ligação em andamento em outra janela.</string>
+    <string name="shellCallDismiss">Dispensar</string>
     <string name="shellCallDropped">A ligação caiu.</string>
     <string name="shellCallNotStarted">A ligação não pôde começar.</string>
     <string name="shellCallOpenSettings">Abrir ajustes</string>

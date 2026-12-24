@@ -9995,6 +9995,7 @@
     <string name="shellAmbientStyleNamed">Styl: %1$s</string>
     <string name="shellCallAgain">Zadzwoń ponownie</string>
     <string name="shellCallBusy">W innym oknie trwa już połączenie.</string>
+    <string name="shellCallDismiss">Zamknij</string>
     <string name="shellCallDropped">Połączenie zostało przerwane.</string>
     <string name="shellCallNotStarted">Nie udało się rozpocząć połączenia.</string>
     <string name="shellCallOpenSettings">Otwórz ustawienia</string>

@@ -9413,6 +9413,7 @@
     <string name="shellAmbientStyleNamed">Style: %1$s</string>
     <string name="shellCallAgain">Call again</string>
     <string name="shellCallBusy">A call is already on in another window.</string>
+    <string name="shellCallDismiss">Dismiss</string>
     <string name="shellCallDropped">The call dropped.</string>
     <string name="shellCallNotStarted">The call could not start.</string>
     <string name="shellCallOpenSettings">Open settings</string>

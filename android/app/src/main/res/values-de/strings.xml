@@ -9413,6 +9413,7 @@
     <string name="shellAmbientStyleNamed">Stil: %1$s</string>
     <string name="shellCallAgain">Erneut anrufen</string>
     <string name="shellCallBusy">In einem anderen Fenster läuft schon ein Anruf.</string>
+    <string name="shellCallDismiss">Ausblenden</string>
     <string name="shellCallDropped">Der Anruf wurde unterbrochen.</string>
     <string name="shellCallNotStarted">Der Anruf konnte nicht starten.</string>
     <string name="shellCallOpenSettings">Einstellungen öffnen</string>

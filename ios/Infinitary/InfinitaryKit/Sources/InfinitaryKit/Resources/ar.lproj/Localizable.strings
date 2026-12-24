@@ -8246,6 +8246,7 @@
 "shellAmbientStyleNamed" = "النمط: %1$@";
 "shellCallAgain" = "الاتصال مرة أخرى";
 "shellCallBusy" = "هناك مكالمة جارية بالفعل في نافذة أخرى.";
+"shellCallDismiss" = "تجاهل";
 "shellCallDropped" = "انقطعت المكالمة.";
 "shellCallNotStarted" = "تعذّر بدء المكالمة.";
 "shellCallOpenSettings" = "فتح الإعدادات";

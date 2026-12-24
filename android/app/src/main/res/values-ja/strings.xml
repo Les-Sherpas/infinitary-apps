@@ -9122,6 +9122,7 @@
     <string name="shellAmbientStyleNamed">スタイル: %1$s</string>
     <string name="shellCallAgain">もう一度かける</string>
     <string name="shellCallBusy">別のウインドウですでに通話中です。</string>
+    <string name="shellCallDismiss">閉じる</string>
     <string name="shellCallDropped">通話が切れました。</string>
     <string name="shellCallNotStarted">通話を開始できませんでした。</string>
     <string name="shellCallOpenSettings">設定を開く</string>

@@ -9122,6 +9122,7 @@
     <string name="shellAmbientStyleNamed">风格：%1$s</string>
     <string name="shellCallAgain">再次呼叫</string>
     <string name="shellCallBusy">另一个窗口中已有通话在进行。</string>
+    <string name="shellCallDismiss">关闭</string>
     <string name="shellCallDropped">通话已断开。</string>
     <string name="shellCallNotStarted">通话无法开始。</string>
     <string name="shellCallOpenSettings">打开设置</string>

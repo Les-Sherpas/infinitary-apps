@@ -9995,6 +9995,7 @@
     <string name="shellAmbientStyleNamed">Styl: %1$s</string>
     <string name="shellCallAgain">Zavolat znovu</string>
     <string name="shellCallBusy">V jiném okně už probíhá hovor.</string>
+    <string name="shellCallDismiss">Skrýt</string>
     <string name="shellCallDropped">Hovor se přerušil.</string>
     <string name="shellCallNotStarted">Hovor se nepodařilo zahájit.</string>
     <string name="shellCallOpenSettings">Otevřít Nastavení</string>

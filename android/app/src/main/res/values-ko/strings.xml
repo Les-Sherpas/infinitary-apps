@@ -9122,6 +9122,7 @@
     <string name="shellAmbientStyleNamed">스타일: %1$s</string>
     <string name="shellCallAgain">다시 전화하기</string>
     <string name="shellCallBusy">다른 창에서 이미 통화 중이에요.</string>
+    <string name="shellCallDismiss">닫기</string>
     <string name="shellCallDropped">통화가 끊겼어요.</string>
     <string name="shellCallNotStarted">통화를 시작할 수 없었어요.</string>
     <string name="shellCallOpenSettings">설정 열기</string>

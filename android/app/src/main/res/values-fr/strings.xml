@@ -9704,6 +9704,7 @@
     <string name="shellAmbientStyleNamed">Style : %1$s</string>
     <string name="shellCallAgain">Rappeler</string>
     <string name="shellCallBusy">Un appel est déjà en cours dans une autre fenêtre.</string>
+    <string name="shellCallDismiss">Ignorer</string>
     <string name="shellCallDropped">L’appel a été coupé.</string>
     <string name="shellCallNotStarted">L’appel n’a pas pu démarrer.</string>
     <string name="shellCallOpenSettings">Ouvrir les réglages</string>

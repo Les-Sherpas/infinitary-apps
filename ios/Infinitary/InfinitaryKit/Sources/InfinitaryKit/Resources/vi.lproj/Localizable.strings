@@ -8246,6 +8246,7 @@
 "shellAmbientStyleNamed" = "Phong cách: %1$@";
 "shellCallAgain" = "Gọi lại";
 "shellCallBusy" = "Đã có một cuộc gọi đang diễn ra ở cửa sổ khác.";
+"shellCallDismiss" = "Bỏ qua";
 "shellCallDropped" = "Cuộc gọi bị ngắt.";
 "shellCallNotStarted" = "Không thể bắt đầu cuộc gọi.";
 "shellCallOpenSettings" = "Mở cài đặt";

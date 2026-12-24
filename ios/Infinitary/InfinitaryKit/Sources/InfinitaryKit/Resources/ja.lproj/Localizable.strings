@@ -8246,6 +8246,7 @@
 "shellAmbientStyleNamed" = "スタイル: %1$@";
 "shellCallAgain" = "もう一度かける";
 "shellCallBusy" = "別のウインドウですでに通話中です。";
+"shellCallDismiss" = "閉じる";
 "shellCallDropped" = "通話が切れました。";
 "shellCallNotStarted" = "通話を開始できませんでした。";
 "shellCallOpenSettings" = "設定を開く";

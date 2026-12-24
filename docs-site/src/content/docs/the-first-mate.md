@@ -120,6 +120,7 @@ While the call is on:
 
 Press **End call**, or ⌥⌘C again, to hang up; Esc never ends a call.
 If a call drops or cannot start, a line under the message box says why, with a button for what to do next.
+Press **Dismiss** to take the line away.
 The iPhone, iPad and Android apps call your first mate the same way, through your computer ([iPhone and iPad](/iphone-and-ipad/#talk-to-your-first-mate)).
 What a call sends, and to whom, is in [What leaves your computer](/what-leaves-your-computer/#calls-with-your-first-mate).
 
