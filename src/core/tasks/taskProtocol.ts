@@ -313,7 +313,7 @@ export class TaskProtocol {
       if (record && (record.status === "open" || record.status === "active")) live.set(id, record);
       else live.delete(id);
     };
-    for (const id of cache.shown) keep(id, cache.records.get(id));
+    for (const id of cache.shown) keep(id, cache.index.records.get(id));
     for (const [id, record] of this.touched) keep(id, record);
     return oldestFirst([...live.values()]);
   }
@@ -476,6 +476,9 @@ export class TaskProtocol {
       : this.rebuildAll
         ? undefined
         : this.cache;
+    // An update changes the kept rows as it goes, so after one that throws
+    // the next read builds from nothing.
+    this.rebuildAll = true;
     const cache = base
       ? refresh(this.reads, base, cutoff, minimized, cards)
       : rebuild(this.reads, cutoff, minimized, cards);
@@ -484,26 +487,12 @@ export class TaskProtocol {
     this.recheckFacts = false;
     this.recheckMoves = false;
     this.touched.clear();
-    const rows: TaskRecord[] = [];
-    for (const id of cache.shown) {
-      const record = cache.records.get(id);
-      if (record) rows.push(record);
-    }
     // Canonical order (the shared rule), so a client's applied delta and
     // this snapshot are equal as arrays.
     return {
       seq: this.options.tasks.boardSeq(),
       at: now,
-      // The shown rows hold every row a count reads: live work and work
-      // done within the window.
-      projects: projectViews(
-        this.options,
-        rows,
-        now,
-        (record) =>
-          cache.views.get(record.id)?.view ??
-          viewOf(this.options, record, cache.graph, new Map(), this.liveFacts(record)),
-      ),
+      projects: projectViews(this.options, cache.counts),
       tasks: cache.tasks,
       links: cache.linkViews,
     };
@@ -544,7 +533,7 @@ export class TaskProtocol {
   private boardGoalMatches(text: string): TaskView[] {
     const needle = foldForSearch(text.trim());
     const { tasks } = this.board();
-    const records = this.cache?.records;
+    const records = this.cache?.index.records;
     return tasks.filter((row) => foldForSearch(records?.get(row.id)?.goal ?? "").includes(needle));
   }
 
