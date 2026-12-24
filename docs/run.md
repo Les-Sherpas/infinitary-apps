@@ -512,12 +512,13 @@ Every installed app starts one beside `<app> run` and beside `<app> work run`, o
   A reading that was never seen to move while the server ran is not trusted, and then nothing is done.
   Every reading, wake and end first checks the process by its birth, so a later program under its number is never touched.
 - **A wake** (`nextSilence` in `rule.ts`): after 60 seconds without a beat, the last 10 with no processor time, and again each minute.
-  Only the last 10 count because a wait that falls due inside a paused program on a Mac still moves its processor time once, up to about a minute into the pause.
+  Only the last 10 count because a wait that falls due inside a paused program on a Mac still moves its processor time once, however late in the pause that is.
   It is a continue signal on a Mac and Linux, and a resume on Windows.
   On Linux it lifts no pause: Linux pauses no single program by itself, so the guard there only restarts a server in which nothing runs.
   It does nothing to a server that runs, and a server stopped by a signal or held by a debugger is left as the person put it.
 - **A restart** needs every one of these at every look for 5 minutes: no processor time used, not stopped by a signal, the guard's own looks on time, the data folder taking a file and giving it back, the second thread ticking before the silence, and three wakes that changed nothing.
   A look that comes late, as after the computer slept, starts the 5 minutes again.
+  So does a wait that falls due inside a paused program, so on a Mac a restart can take about 10 minutes.
   The guard writes the restart down first, makes sure something will start the server again, notes the end in its own log, looks once more, and then ends the process itself.
   It neither wakes the server again nor asks it to stop first: another wake could bring it back just as it is ended, and only a server that runs again could answer a request to stop. launchd and systemd start the server again by themselves; on Windows, which ends every program of a Task Scheduler entry with its run, a program outside the entry waits for the server to be gone and then runs the entry (`src/core/silence/taskStart.ts`).
   After one restart, the next within the hour is left to the person, under the notice's Restart it.
