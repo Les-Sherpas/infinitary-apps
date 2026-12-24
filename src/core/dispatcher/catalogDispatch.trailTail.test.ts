@@ -67,13 +67,17 @@ function genericTail(): ActionName[] {
   });
 }
 
+/** Keys a value leaves out on purpose: only a theme of the captain's own has a name. */
+const LEFT_OUT: Partial<Record<ActionName, readonly string[]>> = { theme: ["name"] };
+
 /** The keys `done` reads that the value it was given does not hold. */
 function missingReads(name: ActionName, current: unknown): string[] {
   const value = actionValue(name, current);
   const missing = new Set<string>();
   const watched = new Proxy(value, {
     get: (target, key, receiver) => {
-      if (typeof key === "string" && !(key in target)) missing.add(key);
+      if (typeof key === "string" && !(key in target) && !LEFT_OUT[name]?.includes(key))
+        missing.add(key);
       return Reflect.get(target, key, receiver);
     },
   });

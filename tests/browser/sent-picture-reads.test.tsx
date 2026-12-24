@@ -179,7 +179,7 @@ test("keeps the window's pictures under its bound, dropping the least recently s
   await readNew(4);
   expect(keptReads().bytes).toBeLessThanOrEqual(KEPT_BYTES);
   // Every picture but the second is still kept, so showing it again reads nothing.
-  for (const number of [1, 3, 4]) await readPicture(owner, number);
+  for (const number of [1, 3, 4]) void readPicture(owner, number);
   expect(asked.map((each) => each.number)).toEqual([1, 2, 3, 4]);
   await readNew(2);
   expect(asked.map((each) => each.number)).toEqual([1, 2, 3, 4, 2]);

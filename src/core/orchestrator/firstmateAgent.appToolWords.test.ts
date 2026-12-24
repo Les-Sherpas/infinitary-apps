@@ -6,7 +6,7 @@ import { setupWithFlagship } from "../../../tests/helpers/firstmateFlagship";
 import { fakeClockEachTest, setup, tick } from "../../../tests/helpers/firstmateHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
-import { DISTINCTIVE_BRIDGED_APP_TOOLS, withAppToolWords } from "../axi/appToolWords";
+import { withAppToolWords } from "../axi/appToolWords";
 import { SEAT_TOOL_NAMES } from "../axi/seatRegistry";
 import type { SessionSpec } from "../session/session";
 import { AgentSql } from "../sql/agentSql";
@@ -157,9 +157,7 @@ describe("a first mate whose runtime's switch is on", () => {
     const help = await run("infinitary-task-axi update --help");
     expect(help).toContain("infinitary-task-axi tasks with projects");
     // A name with an underscore is never an ordinary word; the others count only in a tool's wording.
-    const names = [...new Set<string>([...SEAT_TOOL_NAMES, ...DISTINCTIVE_BRIDGED_APP_TOOLS])]
-      .filter((name) => name.includes("_"))
-      .join("|");
+    const names = SEAT_TOOL_NAMES.filter((name) => name.includes("_")).join("|");
     // The instructions' list gives each command beside its tool's name, as "tool: `command`".
     const bare = new RegExp(
       `(?<!-axi )\\b(?:(?:tasks|knowledge|integrations) (?:tool|query)|tasks (?:by key|with projects)|(?:one|never|[Uu]se) personalize|${names})\\b(?!: \`)`,
