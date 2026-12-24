@@ -13,6 +13,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 
 | English | Polish | Note |
 | --- | --- | --- |
+| a count of checks (a reading's tally) | "1 zaliczona", "3 zaliczone", "5 zaliczonych" | The state agrees with "kontrola" and its count's form: "1 trwa", "3 trwają", "5 trwa", "5 nie uruchomiło się"; a reading of one check names its state alone ("zaliczona"). |
 | a crewmate's notes | notatki członka załogi | |
 | a panel by <name> | panel od <nazwa> | |
 | A phone (the item under Devices) | „Telefon” | Quoted mid-sentence. |

@@ -834,9 +834,9 @@ describe("the record's own event lines in the window's language", () => {
     ]);
     expect(french(rows)).toEqual([
       "Demande de tirage #612 ouverte.",
-      `Vérifications de la demande de tirage #612${NBSP}: réussi${NBSP}: 3 · échoué${NBSP}: 1 · ignoré${NBSP}: 2.`,
+      `Vérifications de la demande de tirage #612${NBSP}: 3 réussies · 1 échouée · 2 ignorées.`,
       "Les vérifications de la demande de tirage #612 ont échoué, tour 1 enregistré.",
-      `Vérifications de la demande de tirage #612${NBSP}: en attente de son lot · réussi${NBSP}: 4 · ignoré${NBSP}: 2.`,
+      `Vérifications de la demande de tirage #612${NBSP}: en attente de son lot · 4 réussies · 2 ignorées.`,
       "Les vérifications de la demande de tirage #612 ont réussi.",
       "La demande de tirage #612 a été fusionnée en dehors de l’app.",
     ]);
@@ -901,7 +901,7 @@ describe("the record's own event lines in the window's language", () => {
     );
     expect(alone.map((row) => row.text)).toEqual(["Checks: failed.", "Checks: no checks."]);
     expect(french(alone)).toEqual([
-      `Vérifications${NBSP}: échoué.`,
+      `Vérifications${NBSP}: échouée.`,
       `Vérifications${NBSP}: aucune vérification.`,
     ]);
   });
@@ -947,6 +947,103 @@ describe("the record's own event lines in the window's language", () => {
       "Branch fm/task-ab12 gepusht.",
       "Überprüfungen bei Branch fm/task-ab12: 1 erfolgreich · 2 warten in der Warteschlange seiner CI · 1 laufend.",
       "Überprüfungen bei Branch fm/task-ab12: wartet in der Warteschlange seiner CI.",
+    ]);
+  });
+
+  // INF-16315's goal: a reading's counts read grammatically for every count in
+  // Polish and Russian, and agree with the feminine word for a check in French,
+  // Spanish and Portuguese (Brazil). The counts pick each language's forms:
+  // Polish 1, 2-4 and 22 apart from 5, 12 and 21; Russian 1 and 21 apart from
+  // 2-4 and 22 apart from 5 and 12; the others 1 apart from the rest.
+  it("agrees each count of a reading with its word, and a reading of one check with the word for a check", () => {
+    const checks = (
+      count: number,
+      name: string,
+      state: string,
+      more: Record<string, boolean> = {},
+    ) =>
+      Array.from({ length: count }, (_, at) =>
+        check(count === 1 ? name : `${name} ${at + 1}`, state, more),
+      );
+    const rows = condenseActivity(
+      [
+        event("ci", "CI red", {
+          ci: "red",
+          checks: {
+            headSha: "3e8b1f0",
+            absenceDeclared: false,
+            items: [
+              ...checks(1, "lint", "success"),
+              ...checks(1, "build", "pending"),
+              ...checks(5, "windows", "startup_failure"),
+              ...checks(5, "deploy approval", "action_required"),
+              ...checks(2, "journeys", "failure"),
+              ...checks(22, "unit shard", "skipped"),
+            ],
+          },
+        }),
+        event("ci", "CI red", {
+          ci: "red",
+          checks: {
+            headSha: "b41c7d9",
+            absenceDeclared: false,
+            items: [
+              ...checks(21, "unit shard", "success"),
+              ...checks(3, "journeys shard", "pending"),
+              ...checks(5, "android shard", "pending", { queued: true }),
+              ...checks(12, "phone shard", "skipped"),
+              ...checks(2, "docs", "error"),
+              ...checks(5, "bench", "cancelled"),
+              ...checks(1, "soak", "timed_out"),
+              ...checks(3, "coverage", "stale"),
+              ...checks(5, "report bot", "neutral"),
+              ...checks(2, "deploy preview", "pending", { manual: true }),
+              ...checks(1, "nightly", "neutral", { failureAllowed: true }),
+              ...checks(5, "build (windows)", "pending", { manual: true, expected: true }),
+            ],
+          },
+        }),
+        event("ci", "CI green", {
+          ci: "green",
+          checks: { headSha: "0d6a2e5", absenceDeclared: false, items: [check("unit", "success")] },
+        }),
+      ],
+      named,
+    );
+    expect(rows.map((row) => row.text)).toEqual([
+      "Checks: 1 passed · 1 running · 5 did not start · 5 needs a decision · 2 failed · 22 skipped.",
+      "Checks: 21 passed · 3 running · 5 waiting in its CI's queue · 12 skipped · 2 error · 5 cancelled · 1 timed out · 3 out of date · 5 neutral · 2 waiting to be started · 1 allowed to fail · 5 required, not reported.",
+      "Checks: passed.",
+    ]);
+    const worded = (tag: string) =>
+      rows.map((row) => {
+        expect(row.said && englishOf(row.said)).toBe(row.text);
+        return inLanguage(tag, () => wordedLine(row));
+      });
+    expect(worded("pl")).toEqual([
+      "Kontrole: 1 zaliczona · 1 trwa · 5 nie uruchomiło się · 5 wymaga decyzji · 2 niezaliczone · 22 pominięte.",
+      "Kontrole: 21 zaliczonych · 3 trwają · 5 czeka w kolejce swojego CI · 12 pominiętych · 2 z błędem · 5 anulowanych · 1 przekroczyła limit czasu · 3 nieaktualne · 5 neutralnych · 2 czekają na uruchomienie · 1 może się nie powieść · 5 wymaganych, niezgłoszonych.",
+      "Kontrole: zaliczona.",
+    ]);
+    expect(worded("ru")).toEqual([
+      "Проверки: 1 пройдена · 1 выполняется · 5 не запустились · 5 ждут решения · 2 не пройдены · 22 пропущены.",
+      "Проверки: 21 пройдена · 3 выполняются · 5 ждут в очереди своей CI · 12 пропущено · 2 с ошибкой · 5 отменено · 1 прервана по времени · 3 устарели · 5 нейтральных · 2 ждут запуска · 1 необязательная · 5 обязательны, не сообщили.",
+      "Проверки: пройдена.",
+    ]);
+    expect(worded("fr")).toEqual([
+      `Vérifications${NBSP}: 1 réussie · 1 en cours · 5 non démarrées · 5 en attente de décision · 2 échouées · 22 ignorées.`,
+      `Vérifications${NBSP}: 21 réussies · 3 en cours · 5 en attente dans la file de sa CI · 12 ignorées · 2 en anomalie · 5 annulées · 1 expirée · 3 obsolètes · 5 neutres · 2 en attente de lancement · 1 autorisée à échouer · 5 obligatoires, non signalées.`,
+      `Vérifications${NBSP}: réussie.`,
+    ]);
+    expect(worded("es")).toEqual([
+      "Comprobaciones: 1 superada · 1 en curso · 5 no se iniciaron · 5 necesitan una decisión · 2 fallidas · 22 omitidas.",
+      "Comprobaciones: 21 superadas · 3 en curso · 5 esperando en la cola de su CI · 12 omitidas · 2 con error · 5 canceladas · 1 con tiempo agotado · 3 desactualizadas · 5 neutras · 2 esperando inicio · 1 puede fallar · 5 obligatorias, sin informar.",
+      "Comprobaciones: superada.",
+    ]);
+    expect(worded("pt-BR")).toEqual([
+      "Verificações: 1 aprovada · 1 em execução · 5 não iniciaram · 5 precisam de uma decisão · 2 com falha · 22 puladas.",
+      "Verificações: 21 aprovadas · 3 em execução · 5 aguardando na fila do seu CI · 12 puladas · 2 com erro · 5 canceladas · 1 com tempo esgotado · 3 desatualizadas · 5 neutras · 2 aguardando início · 1 pode falhar · 5 obrigatórias, não relatadas.",
+      "Verificações: aprovada.",
     ]);
   });
 });

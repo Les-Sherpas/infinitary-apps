@@ -11,6 +11,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 
 | English | French | Note |
 | --- | --- | --- |
+| a count of checks (a reading's tally) | "3 réussies", "1 échouée" | The count leads and the state agrees with "vérification", feminine, singular for 0 and 1: "2 ignorées", "1 non démarrée", "5 en cours"; a reading of one check names its state alone ("réussie"). |
 | a panel by <name> | un panneau de <nom> | |
 | A phone (the item under Devices) | « Un téléphone » |  |
 | a stronger model | un modèle plus puissant | "Passée à un modèle plus puissant". |

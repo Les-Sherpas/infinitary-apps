@@ -290,13 +290,31 @@ public struct PhoneTaskFacts: Sendable {
         return Change(noun: number != nil || label?.hasPrefix("#") == true ? PhoneMessages.phoneTaskFactsChangePull() : PhoneMessages.phoneTaskFactsChangeBranch(), label: label, url: facts.prUrl)
     }
 
-    static var checkStateWords: [String: String] {
-        ["success": PhoneMessages.phoneChecksPassed(), "failure": PhoneMessages.phoneChecksFailed(),
-         "error": PhoneMessages.phoneChecksError(), "cancelled": PhoneMessages.phoneChecksCancelled(),
-         "timed_out": PhoneMessages.phoneTaskFactsCheckTimedOut(), "action_required": PhoneMessages.phoneTaskFactsCheckNeedsDecision(),
-         "startup_failure": PhoneMessages.phoneTaskFactsCheckDidNotStart(), "stale": PhoneMessages.phoneTaskFactsCheckOutOfDate(),
-         "skipped": PhoneMessages.phoneChecksSkipped(), "neutral": PhoneMessages.phoneChecksNeutral(),
-         "pending": PhoneMessages.phoneChecksRunning()]
+    /// A kind of check's words for a reading of one check and for a count of them: the task record's own
+    /// messages (`STATE_SAID`), so a language agrees each count with its word as Activity does.
+    struct CheckWords { let one: () -> String; let counted: (Int) -> String }
+    static var checkStateWords: [String: CheckWords] {
+        ["success": CheckWords(one: PhoneMessages.taskChecksPassed, counted: PhoneMessages.taskChecksPassedCount(count:)),
+         "failure": CheckWords(one: PhoneMessages.taskChecksFailed, counted: PhoneMessages.taskChecksFailedCount(count:)),
+         "error": CheckWords(one: PhoneMessages.taskChecksError, counted: PhoneMessages.taskChecksErrorCount(count:)),
+         "cancelled": CheckWords(one: PhoneMessages.taskChecksCancelled, counted: PhoneMessages.taskChecksCancelledCount(count:)),
+         "timed_out": CheckWords(one: PhoneMessages.taskChecksTimedOut, counted: PhoneMessages.taskChecksTimedOutCount(count:)),
+         "action_required": CheckWords(one: PhoneMessages.taskChecksNeedsDecision, counted: PhoneMessages.taskChecksNeedsDecisionCount(count:)),
+         "startup_failure": CheckWords(one: PhoneMessages.taskChecksDidNotStart, counted: PhoneMessages.taskChecksDidNotStartCount(count:)),
+         "stale": CheckWords(one: PhoneMessages.taskChecksOutOfDate, counted: PhoneMessages.taskChecksOutOfDateCount(count:)),
+         "skipped": CheckWords(one: PhoneMessages.taskChecksSkipped, counted: PhoneMessages.taskChecksSkippedCount(count:)),
+         "neutral": CheckWords(one: PhoneMessages.taskChecksNeutral, counted: PhoneMessages.taskChecksNeutralCount(count:)),
+         "pending": CheckWords(one: PhoneMessages.taskChecksRunning, counted: PhoneMessages.taskChecksRunningCount(count:))]
+    }
+    static var waitingToStartWords: CheckWords {
+        CheckWords(one: PhoneMessages.taskChecksWaitingToStart, counted: PhoneMessages.taskChecksWaitingToStartCount(count:))
+    }
+    static var allowedToFailWords: CheckWords {
+        CheckWords(one: PhoneMessages.taskChecksAllowedToFail, counted: PhoneMessages.taskChecksAllowedToFailCount(count:))
+    }
+    /// A state a newer Mac reads that this phone has no words for keeps the state's own name.
+    static func unknownStateWords(_ state: String) -> CheckWords {
+        CheckWords(one: { state }, counted: { PhoneMessages.phoneChecksCounted(count: $0, word: state) })
     }
     static let redStates: Set<String> = ["failure", "error", "cancelled", "timed_out", "action_required", "startup_failure", "stale"]
 
@@ -305,11 +323,11 @@ public struct PhoneTaskFacts: Sendable {
     /// One reading of a version's checks in the merge card's words: each state's count, in the order first seen.
     public static func checkSummary(_ reading: PhoneTask.Delivery.CheckSnapshot) -> CheckSummary {
         let incomplete = reading.complete == false || reading.problem != nil
-        let unknownWords = reading.problem.map { PhoneMessages.phoneTaskFactsChecksUnreadableWhy(problem: $0) } ?? PhoneMessages.phoneTaskFactsChecksIncomplete()
+        let unknownWords = reading.problem.map { PhoneMessages.taskChecksUnreadable(problem: $0) } ?? PhoneMessages.taskChecksIncomplete()
         if reading.items.isEmpty {
             let absent = reading.absenceDeclared == true && !incomplete
             return CheckSummary(overall: absent ? "none" : "pending",
-                                words: absent ? PhoneMessages.phoneTaskFactsChecksNone() : incomplete ? unknownWords : PhoneMessages.phoneTaskFactsChecksNoneReported(),
+                                words: absent ? PhoneMessages.taskChecksNone() : incomplete ? unknownWords : PhoneMessages.taskChecksNoneReported(),
                                 dot: absent ? "idle" : reading.problem != nil ? "warn" : "running", problem: reading.problem)
         }
         // A check a person must start says so, and so does one its project allows to fail;
@@ -317,16 +335,17 @@ public struct PhoneTaskFacts: Sendable {
         // The batch check waiting in line is counted apart, ahead of the change's own checks,
         // so its marker never reads as a check running (`checkSnapshotSummary`, INF-11418).
         let waiting = reading.items.contains { $0.name == batchCheck && $0.state == "pending" }
-        var order: [String] = [], counts: [String: Int] = [:]
+        var order: [String] = [], counts: [String: Int] = [:], kinds: [String: CheckWords] = [:]
         for check in reading.items where !(waiting && check.name == batchCheck) {
-            let word = check.manual == true ? PhoneMessages.phoneChecksWaitingToStart()
-                : check.failureAllowed == true ? PhoneMessages.phoneChecksAllowedToFail()
-                : checkStateWords[check.state] ?? check.state
-            if counts[word] == nil { order.append(word) }
-            counts[word, default: 0] += 1
+            let (kind, said) = check.manual == true ? ("manual", waitingToStartWords)
+                : check.failureAllowed == true ? ("allowedToFail", allowedToFailWords)
+                : (check.state, checkStateWords[check.state] ?? unknownStateWords(check.state))
+            if counts[kind] == nil { order.append(kind); kinds[kind] = said }
+            counts[kind, default: 0] += 1
         }
-        let words = ((waiting ? [PhoneMessages.taskChecksWaitingForBatch()] : []) + order.map { word in
-            reading.items.count == 1 ? word : PhoneMessages.phoneChecksCounted(count: counts[word]!, word: word)
+        // A reading of one check names its state alone.
+        let words = ((waiting ? [PhoneMessages.taskChecksWaitingForBatch()] : []) + order.map { kind in
+            reading.items.count == 1 ? kinds[kind]!.one() : kinds[kind]!.counted(counts[kind]!)
         }).joined(separator: " · ") + (incomplete ? " · \(unknownWords)" : "")
         if reading.items.contains(where: { redStates.contains($0.state) }) {
             return CheckSummary(overall: "red", words: words, dot: "failed", problem: reading.problem)

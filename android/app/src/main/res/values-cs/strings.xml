@@ -4231,7 +4231,6 @@
     <string name="phoneCardsTaskKeyHint">Otevře záznam úkolu</string>
     <string name="phoneCharacterFirstMate">Váš první důstojník</string>
     <string name="phoneChecksAfterDuration">%2$s po %1$s</string>
-    <string name="phoneChecksAllowedToFail">smí selhat</string>
     <string name="phoneChecksCancelled">zrušeno</string>
     <plurals name="phoneChecksCounted">
         <item quantity="one">%2$s: %1$s</item>
@@ -4239,11 +4238,9 @@
         <item quantity="many">%2$s: %1$s</item>
         <item quantity="other">%2$s: %1$s</item>
     </plurals>
-    <string name="phoneChecksError">chyba</string>
     <string name="phoneChecksFailed">selhalo</string>
     <string name="phoneChecksForDuration">%2$s už %1$s</string>
     <string name="phoneChecksInDuration">%2$s za %1$s</string>
-    <string name="phoneChecksNeutral">neutrální</string>
     <string name="phoneChecksPassed">prošlo</string>
     <string name="phoneChecksRunning">běží</string>
     <string name="phoneChecksSkipped">přeskočeno</string>
@@ -4969,21 +4966,14 @@
     <string name="phoneTaskFactsBlockedByAnother">Blokuje ho jiný úkol</string>
     <string name="phoneTaskFactsChangeBranch">Větev</string>
     <string name="phoneTaskFactsChangePull">Pull request</string>
-    <string name="phoneTaskFactsCheckDidNotStart">nespustila se</string>
-    <string name="phoneTaskFactsCheckNeedsDecision">vyžaduje rozhodnutí</string>
-    <string name="phoneTaskFactsCheckOutOfDate">zastaralá</string>
-    <string name="phoneTaskFactsCheckTimedOut">vypršel čas</string>
     <string name="phoneTaskFactsChecksAgo">před %1$s</string>
     <string name="phoneTaskFactsChecksIncomplete">načtení neúplné</string>
     <string name="phoneTaskFactsChecksJustNow">právě teď</string>
     <string name="phoneTaskFactsChecksMergedOutside">sloučeno mimo aplikaci</string>
     <string name="phoneTaskFactsChecksNoPull">zatím bez pull requestu</string>
-    <string name="phoneTaskFactsChecksNone">žádné kontroly</string>
-    <string name="phoneTaskFactsChecksNoneReported">žádné nehlášeny</string>
     <string name="phoneTaskFactsChecksNotRead">zatím nenačteny</string>
     <string name="phoneTaskFactsChecksOtherVersion">pro tuto verzi nenačteny</string>
     <string name="phoneTaskFactsChecksUnreadable">nelze načíst všechny kontroly</string>
-    <string name="phoneTaskFactsChecksUnreadableWhy">nelze načíst všechny kontroly: %1$s</string>
     <string name="phoneTaskFactsClosedAnswered">Zodpovězeno</string>
     <string name="phoneTaskFactsClosedFailed">Selhalo</string>
     <string name="phoneTaskFactsCouldNotStart">Nepodařilo se spustit</string>

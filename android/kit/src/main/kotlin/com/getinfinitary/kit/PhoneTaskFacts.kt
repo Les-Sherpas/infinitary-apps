@@ -313,26 +313,44 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
             return Change(noun, label, facts.prUrl)
         }
 
-        internal val checkStateWords: Map<String, String>
+        /**
+         * A kind of check's words for a reading of one check and for a count of them: the task record's own
+         * messages (`STATE_SAID`), so a language agrees each count with its word as Activity does.
+         */
+        internal class CheckWords(val one: () -> String, val counted: (Int) -> String)
+        internal val checkStateWords: Map<String, CheckWords>
             get() = mapOf(
-                "success" to PhoneMessages.phoneChecksPassed(), "failure" to PhoneMessages.phoneChecksFailed(),
-                "error" to PhoneMessages.phoneChecksError(), "cancelled" to PhoneMessages.phoneChecksCancelled(),
-                "timed_out" to PhoneMessages.phoneTaskFactsCheckTimedOut(), "action_required" to PhoneMessages.phoneTaskFactsCheckNeedsDecision(),
-                "startup_failure" to PhoneMessages.phoneTaskFactsCheckDidNotStart(), "stale" to PhoneMessages.phoneTaskFactsCheckOutOfDate(),
-                "skipped" to PhoneMessages.phoneChecksSkipped(), "neutral" to PhoneMessages.phoneChecksNeutral(),
-                "pending" to PhoneMessages.phoneChecksRunning(),
+                "success" to CheckWords(PhoneMessages::taskChecksPassed, PhoneMessages::taskChecksPassedCount),
+                "failure" to CheckWords(PhoneMessages::taskChecksFailed, PhoneMessages::taskChecksFailedCount),
+                "error" to CheckWords(PhoneMessages::taskChecksError, PhoneMessages::taskChecksErrorCount),
+                "cancelled" to CheckWords(PhoneMessages::taskChecksCancelled, PhoneMessages::taskChecksCancelledCount),
+                "timed_out" to CheckWords(PhoneMessages::taskChecksTimedOut, PhoneMessages::taskChecksTimedOutCount),
+                "action_required" to CheckWords(PhoneMessages::taskChecksNeedsDecision, PhoneMessages::taskChecksNeedsDecisionCount),
+                "startup_failure" to CheckWords(PhoneMessages::taskChecksDidNotStart, PhoneMessages::taskChecksDidNotStartCount),
+                "stale" to CheckWords(PhoneMessages::taskChecksOutOfDate, PhoneMessages::taskChecksOutOfDateCount),
+                "skipped" to CheckWords(PhoneMessages::taskChecksSkipped, PhoneMessages::taskChecksSkippedCount),
+                "neutral" to CheckWords(PhoneMessages::taskChecksNeutral, PhoneMessages::taskChecksNeutralCount),
+                "pending" to CheckWords(PhoneMessages::taskChecksRunning, PhoneMessages::taskChecksRunningCount),
             )
+        internal val waitingToStartWords: CheckWords
+            get() = CheckWords(PhoneMessages::taskChecksWaitingToStart, PhoneMessages::taskChecksWaitingToStartCount)
+        internal val allowedToFailWords: CheckWords
+            get() = CheckWords(PhoneMessages::taskChecksAllowedToFail, PhoneMessages::taskChecksAllowedToFailCount)
+
+        /** A state a newer Mac reads that this phone has no words for keeps the state's own name. */
+        internal fun unknownStateWords(state: String) =
+            CheckWords({ state }, { count -> PhoneMessages.phoneChecksCounted(count = count, word = state) })
         internal val redStates = setOf("failure", "error", "cancelled", "timed_out", "action_required", "startup_failure", "stale")
 
         /** One reading of a version's checks in the merge card's words: each state's count, in the order first seen. */
         fun checkSummary(reading: PhoneTask.Delivery.CheckSnapshot): CheckSummary {
             val incomplete = reading.complete == false || reading.problem != null
-            val unknownWords = reading.problem?.let { PhoneMessages.phoneTaskFactsChecksUnreadableWhy(problem = it) } ?: PhoneMessages.phoneTaskFactsChecksIncomplete()
+            val unknownWords = reading.problem?.let { PhoneMessages.taskChecksUnreadable(problem = it) } ?: PhoneMessages.taskChecksIncomplete()
             if (reading.items.isEmpty()) {
                 val absent = reading.absenceDeclared == true && !incomplete
                 return CheckSummary(
                     if (absent) "none" else "pending",
-                    if (absent) PhoneMessages.phoneTaskFactsChecksNone() else if (incomplete) unknownWords else PhoneMessages.phoneTaskFactsChecksNoneReported(),
+                    if (absent) PhoneMessages.taskChecksNone() else if (incomplete) unknownWords else PhoneMessages.taskChecksNoneReported(),
                     if (absent) "idle" else if (reading.problem != null) "warn" else "running", reading.problem,
                 )
             }
@@ -341,19 +359,20 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
             // The batch check waiting in line is counted apart, ahead of the change's own checks,
             // so its marker never reads as a check running (`checkSnapshotSummary`, INF-11418).
             val waiting = reading.items.any { it.name == BATCH_CHECK && it.state == "pending" }
-            val counts = LinkedHashMap<String, Int>()
+            val counts = LinkedHashMap<String, Pair<CheckWords, Int>>()
             for (check in reading.items) {
                 if (waiting && check.name == BATCH_CHECK) continue
-                val word = when {
-                    check.manual == true -> PhoneMessages.phoneChecksWaitingToStart()
-                    check.failureAllowed == true -> PhoneMessages.phoneChecksAllowedToFail()
-                    else -> checkStateWords[check.state] ?: check.state
+                val (kind, said) = when {
+                    check.manual == true -> "manual" to waitingToStartWords
+                    check.failureAllowed == true -> "allowedToFail" to allowedToFailWords
+                    else -> check.state to (checkStateWords[check.state] ?: unknownStateWords(check.state))
                 }
-                counts[word] = (counts[word] ?: 0) + 1
+                counts[kind] = said to (counts[kind]?.second ?: 0) + 1
             }
+            // A reading of one check names its state alone.
             val words = ((if (waiting) listOf(PhoneMessages.taskChecksWaitingForBatch()) else emptyList()) +
-                counts.entries.map { (word, count) ->
-                    if (reading.items.size == 1) word else PhoneMessages.phoneChecksCounted(count = count, word = word)
+                counts.values.map { (said, count) ->
+                    if (reading.items.size == 1) said.one() else said.counted(count)
                 }).joinToString(" · ") + if (incomplete) " · $unknownWords" else ""
             if (reading.items.any { it.state in redStates }) return CheckSummary("red", words, "failed", reading.problem)
             if (incomplete || reading.items.any { it.state == "pending" }) {

@@ -4098,18 +4098,15 @@
     <string name="phoneCardsTaskKeyHint">Ouvre sa fiche</string>
     <string name="phoneCharacterFirstMate">Votre second</string>
     <string name="phoneChecksAfterDuration">%2$s après %1$s</string>
-    <string name="phoneChecksAllowedToFail">échec autorisé</string>
     <string name="phoneChecksCancelled">annulé</string>
     <plurals name="phoneChecksCounted">
         <item quantity="one">%2$s : %1$s</item>
         <item quantity="many">%2$s : %1$s</item>
         <item quantity="other">%2$s : %1$s</item>
     </plurals>
-    <string name="phoneChecksError">anomalie</string>
     <string name="phoneChecksFailed">échoué</string>
     <string name="phoneChecksForDuration">%2$s depuis %1$s</string>
     <string name="phoneChecksInDuration">%2$s en %1$s</string>
-    <string name="phoneChecksNeutral">neutre</string>
     <string name="phoneChecksPassed">réussi</string>
     <string name="phoneChecksRunning">en cours</string>
     <string name="phoneChecksSkipped">ignoré</string>
@@ -4813,21 +4810,14 @@
     <string name="phoneTaskFactsBlockedByAnother">Bloquée par une autre tâche</string>
     <string name="phoneTaskFactsChangeBranch">Branche</string>
     <string name="phoneTaskFactsChangePull">Demande de tirage</string>
-    <string name="phoneTaskFactsCheckDidNotStart">non démarrée</string>
-    <string name="phoneTaskFactsCheckNeedsDecision">décision requise</string>
-    <string name="phoneTaskFactsCheckOutOfDate">obsolète</string>
-    <string name="phoneTaskFactsCheckTimedOut">délai dépassé</string>
     <string name="phoneTaskFactsChecksAgo">il y a %1$s</string>
     <string name="phoneTaskFactsChecksIncomplete">lecture incomplète</string>
     <string name="phoneTaskFactsChecksJustNow">à l’instant</string>
     <string name="phoneTaskFactsChecksMergedOutside">fusionnée en dehors de l’app</string>
     <string name="phoneTaskFactsChecksNoPull">pas encore de demande de tirage</string>
-    <string name="phoneTaskFactsChecksNone">aucune vérification</string>
-    <string name="phoneTaskFactsChecksNoneReported">aucune signalée</string>
     <string name="phoneTaskFactsChecksNotRead">pas encore lues</string>
     <string name="phoneTaskFactsChecksOtherVersion">pas lues pour cette version</string>
     <string name="phoneTaskFactsChecksUnreadable">impossible de lire toutes les vérifications</string>
-    <string name="phoneTaskFactsChecksUnreadableWhy">impossible de lire toutes les vérifications : %1$s</string>
     <string name="phoneTaskFactsClosedAnswered">Réponse donnée</string>
     <string name="phoneTaskFactsClosedFailed">Échouée</string>
     <string name="phoneTaskFactsCouldNotStart">Démarrage impossible</string>
@@ -9427,100 +9417,100 @@
     <string name="taskBrowserStoppedQuit">arrêté quand Infinitary a quitté</string>
     <string name="taskBrowserStoppedTaskClosed">arrêté à la clôture de la tâche</string>
     <string name="taskCaptainPartActivity">Votre second vous a posé la question de cette tâche sur une carte : vous seul pouvez y répondre.</string>
-    <string name="taskChecksAllowedToFail">échec autorisé</string>
+    <string name="taskChecksAllowedToFail">autorisée à échouer</string>
     <plurals name="taskChecksAllowedToFailCount">
-        <item quantity="one">échec autorisé : %1$s</item>
-        <item quantity="many">échec autorisé : %1$s</item>
-        <item quantity="other">échec autorisé : %1$s</item>
+        <item quantity="one">%1$s autorisée à échouer</item>
+        <item quantity="many">%1$s autorisées à échouer</item>
+        <item quantity="other">%1$s autorisées à échouer</item>
     </plurals>
-    <string name="taskChecksCancelled">annulé</string>
+    <string name="taskChecksCancelled">annulée</string>
     <plurals name="taskChecksCancelledCount">
-        <item quantity="one">annulé : %1$s</item>
-        <item quantity="many">annulé : %1$s</item>
-        <item quantity="other">annulé : %1$s</item>
+        <item quantity="one">%1$s annulée</item>
+        <item quantity="many">%1$s annulées</item>
+        <item quantity="other">%1$s annulées</item>
     </plurals>
     <string name="taskChecksDidNotStart">non démarrée</string>
     <plurals name="taskChecksDidNotStartCount">
-        <item quantity="one">non démarrée : %1$s</item>
-        <item quantity="many">non démarrée : %1$s</item>
-        <item quantity="other">non démarrée : %1$s</item>
+        <item quantity="one">%1$s non démarrée</item>
+        <item quantity="many">%1$s non démarrées</item>
+        <item quantity="other">%1$s non démarrées</item>
     </plurals>
-    <string name="taskChecksError">anomalie</string>
+    <string name="taskChecksError">en anomalie</string>
     <plurals name="taskChecksErrorCount">
-        <item quantity="one">anomalie : %1$s</item>
-        <item quantity="many">anomalie : %1$s</item>
-        <item quantity="other">anomalie : %1$s</item>
+        <item quantity="one">%1$s en anomalie</item>
+        <item quantity="many">%1$s en anomalie</item>
+        <item quantity="other">%1$s en anomalie</item>
     </plurals>
-    <string name="taskChecksFailed">échoué</string>
+    <string name="taskChecksFailed">échouée</string>
     <plurals name="taskChecksFailedCount">
-        <item quantity="one">échoué : %1$s</item>
-        <item quantity="many">échoué : %1$s</item>
-        <item quantity="other">échoué : %1$s</item>
+        <item quantity="one">%1$s échouée</item>
+        <item quantity="many">%1$s échouées</item>
+        <item quantity="other">%1$s échouées</item>
     </plurals>
     <string name="taskChecksIncomplete">lecture incomplète</string>
-    <string name="taskChecksNeedsDecision">décision requise</string>
+    <string name="taskChecksNeedsDecision">en attente de décision</string>
     <plurals name="taskChecksNeedsDecisionCount">
-        <item quantity="one">décision requise : %1$s</item>
-        <item quantity="many">décision requise : %1$s</item>
-        <item quantity="other">décision requise : %1$s</item>
+        <item quantity="one">%1$s en attente de décision</item>
+        <item quantity="many">%1$s en attente de décision</item>
+        <item quantity="other">%1$s en attente de décision</item>
     </plurals>
     <string name="taskChecksNeutral">neutre</string>
     <plurals name="taskChecksNeutralCount">
-        <item quantity="one">neutre : %1$s</item>
-        <item quantity="many">neutre : %1$s</item>
-        <item quantity="other">neutre : %1$s</item>
+        <item quantity="one">%1$s neutre</item>
+        <item quantity="many">%1$s neutres</item>
+        <item quantity="other">%1$s neutres</item>
     </plurals>
     <string name="taskChecksNone">aucune vérification</string>
     <string name="taskChecksNoneReported">aucune signalée</string>
     <string name="taskChecksOutOfDate">obsolète</string>
     <plurals name="taskChecksOutOfDateCount">
-        <item quantity="one">obsolète : %1$s</item>
-        <item quantity="many">obsolète : %1$s</item>
-        <item quantity="other">obsolète : %1$s</item>
+        <item quantity="one">%1$s obsolète</item>
+        <item quantity="many">%1$s obsolètes</item>
+        <item quantity="other">%1$s obsolètes</item>
     </plurals>
-    <string name="taskChecksPassed">réussi</string>
+    <string name="taskChecksPassed">réussie</string>
     <plurals name="taskChecksPassedCount">
-        <item quantity="one">réussi : %1$s</item>
-        <item quantity="many">réussi : %1$s</item>
-        <item quantity="other">réussi : %1$s</item>
+        <item quantity="one">%1$s réussie</item>
+        <item quantity="many">%1$s réussies</item>
+        <item quantity="other">%1$s réussies</item>
     </plurals>
     <string name="taskChecksRequiredNotReported">obligatoire, non signalée</string>
     <plurals name="taskChecksRequiredNotReportedCount">
-        <item quantity="one">obligatoire, non signalée : %1$s</item>
-        <item quantity="many">obligatoire, non signalée : %1$s</item>
-        <item quantity="other">obligatoire, non signalée : %1$s</item>
+        <item quantity="one">%1$s obligatoire, non signalée</item>
+        <item quantity="many">%1$s obligatoires, non signalées</item>
+        <item quantity="other">%1$s obligatoires, non signalées</item>
     </plurals>
     <string name="taskChecksRunning">en cours</string>
     <plurals name="taskChecksRunningCount">
-        <item quantity="one">en cours : %1$s</item>
-        <item quantity="many">en cours : %1$s</item>
-        <item quantity="other">en cours : %1$s</item>
+        <item quantity="one">%1$s en cours</item>
+        <item quantity="many">%1$s en cours</item>
+        <item quantity="other">%1$s en cours</item>
     </plurals>
-    <string name="taskChecksSkipped">ignoré</string>
+    <string name="taskChecksSkipped">ignorée</string>
     <plurals name="taskChecksSkippedCount">
-        <item quantity="one">ignoré : %1$s</item>
-        <item quantity="many">ignoré : %1$s</item>
-        <item quantity="other">ignoré : %1$s</item>
+        <item quantity="one">%1$s ignorée</item>
+        <item quantity="many">%1$s ignorées</item>
+        <item quantity="other">%1$s ignorées</item>
     </plurals>
-    <string name="taskChecksTimedOut">délai dépassé</string>
+    <string name="taskChecksTimedOut">expirée</string>
     <plurals name="taskChecksTimedOutCount">
-        <item quantity="one">délai dépassé : %1$s</item>
-        <item quantity="many">délai dépassé : %1$s</item>
-        <item quantity="other">délai dépassé : %1$s</item>
+        <item quantity="one">%1$s expirée</item>
+        <item quantity="many">%1$s expirées</item>
+        <item quantity="other">%1$s expirées</item>
     </plurals>
     <string name="taskChecksUnreadable">impossible de lire toutes les vérifications : %1$s</string>
     <string name="taskChecksWaitingForBatch">en attente de son lot</string>
     <string name="taskChecksWaitingInQueue">en attente dans la file de sa CI</string>
     <plurals name="taskChecksWaitingInQueueCount">
-        <item quantity="one">en attente dans la file de sa CI : %1$s</item>
-        <item quantity="many">en attente dans la file de sa CI : %1$s</item>
-        <item quantity="other">en attente dans la file de sa CI : %1$s</item>
+        <item quantity="one">%1$s en attente dans la file de sa CI</item>
+        <item quantity="many">%1$s en attente dans la file de sa CI</item>
+        <item quantity="other">%1$s en attente dans la file de sa CI</item>
     </plurals>
     <string name="taskChecksWaitingToStart">en attente de lancement</string>
     <plurals name="taskChecksWaitingToStartCount">
-        <item quantity="one">en attente de lancement : %1$s</item>
-        <item quantity="many">en attente de lancement : %1$s</item>
-        <item quantity="other">en attente de lancement : %1$s</item>
+        <item quantity="one">%1$s en attente de lancement</item>
+        <item quantity="many">%1$s en attente de lancement</item>
+        <item quantity="other">%1$s en attente de lancement</item>
     </plurals>
     <string name="taskFilesListen">Écouter</string>
     <string name="taskFilesNone">Aucune carte de cette tâche ne contient encore de fichier, d\'image, d\'enregistrement ou d\'extrait sonore.</string>
