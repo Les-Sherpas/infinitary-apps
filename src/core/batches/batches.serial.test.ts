@@ -15,7 +15,8 @@ import { CREW_WRITE_TURN_MS } from "./turns";
 // write names what it waits behind; one that has not started 2 minutes after it was asked, or
 // whose request the home gave up on, leaves unrun and says nothing was recorded; a write no
 // crewmate asked for, such as the captain's approval, is never dropped; and a pass of 60 s or
-// more logs its phases' times. The project and its host are `batchesHarness.ts`; the request
+// more logs its phases' times. "a confirmed story while a pass runs" is INF-17141's proposal A: a
+// story confirmed for a change the batch record names nowhere waits for no turn. The project and its host are `batchesHarness.ts`; the request
 // limit is the home's own.
 
 const PARSER: BatchChange = {
@@ -55,17 +56,31 @@ const settle = () => new Promise<void>((resolve) => setImmediate(resolve));
  * waiting each time until the test lets it go, as GitHub answering slowly does, and the
  * request limit a crewmate's tool asks through.
  */
-async function heldWithSlowHost() {
+async function heldWithSlowHost(
+  arrange: {
+    /** Before the batch forms, such as another change approved or one that clashes. */
+    first?: (home: ReturnType<typeof setup>) => void;
+    /** Once the batch is held, before the host slows. */
+    held?: (home: ReturnType<typeof setup>) => Promise<unknown>;
+    rebuilding?: true;
+  } = {},
+) {
   const turnTimers = firedTimers();
   const limitTimers = firedTimers();
-  const home = setup(undefined, { request: currentRequest, schedule: turnTimers.schedule });
+  const home = setup(undefined, {
+    request: currentRequest,
+    schedule: turnTimers.schedule,
+    ...(arrange.rebuilding ? { rebuilding: true } : {}),
+  });
   home.approve(PARSER);
   home.approve(EXPORT);
+  arrange.first?.(home);
   await home.pass();
   home.host.report([failed("build")]);
   await home.pass();
   expect(home.open()).toMatchObject({ number: 31, hold: { reason: "checks" } });
   const held = home.open().head;
+  await arrange.held?.(home);
 
   /** What the record held as each pass read the pull request: the repair's fix, LEGEND in line. */
   const reads: { fix: boolean; legend: boolean }[] = [];
@@ -96,9 +111,16 @@ async function heldWithSlowHost() {
     requests.run(REPAIR, "check_change", "inf:work:check-change", () =>
       home.batches.declareFix(REPO, REPAIR, undefined, held),
     );
+  /** A change's story confirmed on its pushed branch, as `open_change` sends it. */
+  const offer = (change: BatchChange, words: Partial<BatchChange> = {}) =>
+    requests.run(change.taskId, "open_change", "inf:work:open-change", () => {
+      const { taskId, branch, head, title, body } = { ...change, ...words };
+      return home.batches.revise(REPO, { taskId, branch, head, title, body });
+    });
   return {
     home,
     held,
+    offer,
     reads,
     signals,
     requests,
@@ -254,6 +276,115 @@ describe("a write to a project's batches while passes run and wait", () => {
     expect(at.reads.at(-1)).toEqual({ fix: false, legend: true });
     await at.letAllGo();
     await asked;
+  });
+});
+
+describe("a confirmed story while a pass runs", () => {
+  const retitled = { title: "fix(chart): keep a long legend inside the chart" };
+
+  it("answers at once for a change no approval put in the record, and changes nothing there", async () => {
+    const at = await heldWithSlowHost();
+    const running = at.home.pass();
+    await settle();
+    const before = at.home.record();
+    const offered = heard(at.offer(LEGEND));
+    await settle();
+    expect(offered).toEqual({ value: {}, done: true });
+    expect(at.home.record()).toEqual(before);
+    await at.letAllGo();
+    await running;
+  });
+
+  it("waits its turn behind an approval of the same change asked just before, whose place then says the story's words", async () => {
+    const at = await heldWithSlowHost();
+    const running = at.home.pass();
+    await settle();
+    const approved = at.home.approve(LEGEND);
+    const offered = heard(at.offer(LEGEND, retitled));
+    await settle();
+    expect(offered.done).toBe(false);
+    await at.letGo();
+    await Promise.all([running, approved]);
+    await settle();
+    expect(offered).toEqual({ value: {}, done: true });
+    expect(at.home.record().line).toMatchObject([{ taskId: LEGEND.taskId, ...retitled }]);
+    await at.letAllGo();
+  });
+
+  it("waits its turn behind the same task's declaration of a held batch's fix", async () => {
+    const at = await heldWithSlowHost();
+    const running = at.home.pass();
+    await settle();
+    const declared = at.home.batches.declareFix(REPO, LEGEND.taskId, undefined, at.held);
+    const offered = heard(at.offer(LEGEND));
+    await settle();
+    expect(offered.done).toBe(false);
+    await at.letAllGo();
+    await Promise.all([running, declared]);
+    await settle();
+    expect(offered.done).toBe(true);
+  });
+
+  it.each<[string, BatchChange, Parameters<typeof heldWithSlowHost>[0]]>([
+    ["in line", LEGEND, { held: (home) => home.approve(LEGEND) }],
+    ["in the open batch", EXPORT, {}],
+    [
+      "left out",
+      LEGEND,
+      {
+        first: (home) => {
+          home.conflicting.add(LEGEND.taskId);
+          home.approve(LEGEND);
+        },
+      },
+    ],
+    [
+      "sent back",
+      LEGEND,
+      {
+        first: (home) => void home.approve(LEGEND),
+        held: (home) =>
+          home.batches.answer(REPO, {
+            action: "send-back",
+            head: home.open().head,
+            changes: [{ taskId: LEGEND.taskId, reason: "The legend covers the bars." }],
+          }),
+      },
+    ],
+    [
+      "told to rebuild",
+      LEGEND,
+      {
+        rebuilding: true,
+        first: (home) => {
+          home.clashing.set(LEGEND.taskId, PARSER.taskId);
+          home.approve(LEGEND);
+        },
+        // Approved again and withdrawn, it keeps no place but the rebuild it was told.
+        held: async (home) => {
+          await home.approve(LEGEND);
+          await home.batches.withdraw(REPO, LEGEND.taskId);
+        },
+      },
+    ],
+    ["a declared fix", LEGEND, { held: (home) => home.batches.declareFix(REPO, LEGEND.taskId) }],
+    [
+      "at the commit another task declared as its fix",
+      LEGEND,
+      { held: (home) => home.batches.declareFix(REPO, REPAIR, LEGEND.head) },
+    ],
+  ])("waits its turn for a change the record names %s", async (_place, change, arrange) => {
+    const at = await heldWithSlowHost(arrange);
+    const running = at.home.pass();
+    await settle();
+    expect(at.reads.length).toBeGreaterThan(0);
+    const offered = heard(at.offer(change));
+    await settle();
+    expect(offered.done).toBe(false);
+    await at.letAllGo();
+    await running;
+    await settle();
+    expect(offered.done).toBe(true);
   });
 });
 
