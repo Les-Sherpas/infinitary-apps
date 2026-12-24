@@ -34,6 +34,7 @@ import { liveVoiceTriedFor } from "./liveVoiceTriedCompatibility";
 import type { FrameAbout } from "./outbox";
 import { phoneNamed } from "./phoneNamed";
 import { reposFor } from "./projectFileCompatibility";
+import { draftsFor } from "./reviewModelDraftCompatibility";
 import { secretConsumersFor } from "./secretConsumersCompatibility";
 import { readRequest } from "./stagedText";
 import { withoutUnreadActions } from "./taskAllow";
@@ -191,7 +192,7 @@ export async function answerRequest(
     const looked = lookFor(
       channel,
       channel.startsWith("inf:cards")
-        ? withoutUnreadActions(answered, client.actionReads)
+        ? withoutUnreadActions(draftsFor(channel, answered, client.changes), client.actionReads)
         : automationFor(
             channel,
             reposFor(

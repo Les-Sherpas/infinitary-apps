@@ -9,6 +9,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { cardBody } from "./frames";
 import { type GitHubStub, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
+import { joinAsView } from "./joinView";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
@@ -24,7 +25,7 @@ import {
 } from "./scenarios/planCritique";
 import { MOCK_CAREFUL_CARD_TITLE, reviewCarefully } from "./scenarios/reviewCarefully";
 import { MOCK_REVIEWED_CHANGE, reviewedTier } from "./scenarios/reviewedTier";
-import { expectNoCard, putAwayAndRestore, shownCard } from "./stack";
+import { expectNoCard, putAwayAndRestore, showCard, shownCard } from "./stack";
 import { starterFor } from "./starters";
 import { pressKey, pressWindowKey, untilWindowCommands } from "./windowKeys";
 
@@ -38,9 +39,11 @@ import { pressKey, pressWindowKey, untilWindowCommands } from "./windowKeys";
  * Auto, then each Difficulty level's Auto and models; a pick only sets the
  * model on the button, Auto and Delete clear it, ⌥⌘2 and ↓ open the menu,
  * the pick stays while the card is put aside, and the press runs on it.
+ * A pick shows in every window that shows the card, another Mac's included.
  *
  * Real: the app, the card footer, the menu, the keys, the press, routing,
- * the critique's and the review's start and record. Stand-ins: the models
+ * the critique's and the review's start and record, a second app joined
+ * over 127.0.0.1 and the card's shared draft. Stand-ins: the models
  * (the mock provider, serving a stand-in xAI catalog of three models, the
  * Mini's allowance read as used up) and GitHub (`./githubStub.ts`).
  *
@@ -62,11 +65,14 @@ const PICK = RUNNING;
 const SPENT = "Grok 5 Mini";
 
 let launched: LaunchedApp | undefined;
+let joined: LaunchedApp | undefined;
 let github: GitHubStub | undefined;
 test.afterEach(async () => {
+  await joined?.close();
   await launched?.close();
   await github?.close();
   launched = undefined;
+  joined = undefined;
   github = undefined;
 });
 
@@ -359,4 +365,65 @@ test("Review carefully's model menu: the press reviews on the picked model and t
       ),
     )
     .toBe(true);
+});
+
+// The captain's choice on the review of this change: "Share the pick with every window in this change".
+test("a pick on one Mac's card shows on another Mac controlling the same first mate, and Auto there clears it on both", async () => {
+  // Two launches: the first mate's computer and the Mac that joins it.
+  test.setTimeout(240_000);
+  const userDataDir = scratchDir("infinitary-review-model-menu-windows-");
+  const repo = seedRepo(userDataDir);
+  const db = openDatabase(userDataDir);
+  seedProject(db, {
+    id: "repo-meterlab",
+    path: repo.repoDir,
+    name: "meterlab",
+    setupKind: "clone",
+    origin: null,
+    runsOn: null,
+    delivery: "local-only",
+    rigor: "standard",
+  });
+  db.close();
+  const world = xaiWorld(userDataDir);
+  launched = await launchApp({
+    withMockProvider: true,
+    scenarios: [planCritique],
+    userDataDir,
+    modelsJson: world.modelsJson,
+    env: { INFINITARY_QUOTA_FIXTURE_DIR: world.quotaDir, INFINITARY_DEVICE_NAME: "MacBook Pro" },
+  });
+  const { page } = launched;
+  const input = promptInput(page);
+  await input.click();
+  await input.fill(`${PLAN_CRITIQUE_MARKER} meterlab first paint`);
+  await input.press("Enter");
+  const card = shownCard(page, PLAN_CRITIQUE_CARD_TITLE);
+  await expect(card).toBeVisible({ timeout: 60_000 });
+  await placeModels(page);
+  joined = await joinAsView(launched, { INFINITARY_DEVICE_NAME: "MacBook Air" });
+  const view = joined.page;
+  await showCard(view, PLAN_CRITIQUE_CARD_TITLE);
+  const there = shownCard(view, PLAN_CRITIQUE_CARD_TITLE);
+  const picked = m.cardReviewModelWith({ button: m.cardPlanCritique(), model: PICK });
+
+  await test.step("a pick on the first mate's computer shows on the joined Mac's button", async () => {
+    await pickRunning(page, card.locator("[data-review-model-menu]"));
+    await expect(card.getByRole("button", { name: picked, exact: true })).toBeVisible();
+    await expect(there.getByRole("button", { name: picked, exact: true })).toBeVisible();
+    await expect(there.locator("[data-review-model-name]")).toHaveText(PICK);
+  });
+
+  await test.step("Auto on the joined Mac clears the pick on both", async () => {
+    await there.locator("[data-review-model-menu]").click();
+    await expect(item(view, "auto")).toHaveAttribute("aria-checked", "false");
+    await item(view, "auto").click();
+    await expect(
+      there.getByRole("button", { name: m.cardPlanCritique(), exact: true }),
+    ).toBeVisible();
+    await expect(
+      card.getByRole("button", { name: m.cardPlanCritique(), exact: true }),
+    ).toBeVisible();
+    await expect(card.locator("[data-review-model-name]")).toHaveCount(0);
+  });
 });

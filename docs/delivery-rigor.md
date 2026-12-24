@@ -359,7 +359,8 @@ The answer a direction gives is kept two minutes per card, so reopening the menu
 
 A pick starts nothing: the button reads "Critique with" or "Review carefully with" and the model's name in the accent color, or "at" a level for a level's Auto, and the menu checks it.
 Choosing Auto, or Delete or Backspace on the chevron, clears it.
-The pick is kept with the card's unsent answers in the window's own storage, so putting the card aside and a restart keep it, and it goes when the card leaves (`reviewModelPicks.ts`); it holds on that card only and is not shared with another window.
+The pick is part of the card's unsent draft, so it shows in every window that shows the card a moment later, and putting the card aside and a restart keep it (`docs/card-authoring.md`, "Unsent picks follow you"); a copy in the window's own storage keeps it where the home keeps no drafts, and it goes when the card leaves (`reviewModelPicks.ts`).
+It holds on that card only.
 The press sends it as `reviewModel` on the action's value (`review-model-menu` contract change).
 A named model runs as named, with no reviewer question; a level routes at that level, where a standing direction may still prefer a model.
 A picked model the menu no longer lists as able to take the run starts nothing: the Critique line says it did not run on that model and why, and Review carefully undoes the press as any start it cannot carry out.

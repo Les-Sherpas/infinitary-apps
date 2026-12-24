@@ -1,26 +1,17 @@
 import type { ThisMac } from "@shared/devices";
-import { slotSchema } from "@shared/modelSlots";
-import { reviewModelPickSchema } from "@shared/reviewModelPick";
-import { z } from "zod";
+import { type StoredReviewModelPick, storedReviewModelPickSchema } from "@shared/reviewModelPick";
 import { isView } from "../devices/viewWords";
 
 /**
  * The model picked on a card's review button menu (docs/delivery-rigor.md,
  * "Choosing the model that reviews"), by card: the pick the press sends and
- * the name the button shows. It is kept with the card's unsent answers, in
- * this window's own storage, so putting the card aside or a restart keeps
- * it until the card closes; the stack's retirement of a card that left
- * takes it with it. A pick holds on its card only: no other card reads it.
+ * the name the button shows. It is part of the card's unsent draft, which
+ * every window shares (./cardDrafts.ts), and a copy stays in this window's
+ * own storage for a home that keeps no drafts, so putting the card aside or
+ * a restart keeps it until the card closes; the stack's retirement of a card
+ * that left takes it with it. A pick holds on its card only.
  */
-export const storedReviewModelPickSchema = z.object({
-  actionId: z.string().min(1),
-  pick: reviewModelPickSchema,
-  /** The model's Settings name for a named pick; a level pick names its level by itself. */
-  name: z.string().optional(),
-  /** The level a named pick was chosen under, so the menu checks it there. */
-  level: slotSchema.optional(),
-});
-export type StoredReviewModelPick = z.infer<typeof storedReviewModelPickSchema>;
+export { type StoredReviewModelPick, storedReviewModelPickSchema };
 
 /**
  * Whether the first mate's computer offers the menu and reads a press's

@@ -3,3 +3,5 @@ Adds the model menu on a card's review buttons, Critique on a ready plan card an
 A footer click's value on `inf:cards:act` may carry an optional `reviewModel` beside `answers` (`cardChromeValueSchema`): the named model or the level picked on that button's menu, which the home reads only on Critique or Review carefully.
 An older home reads the value strictly and refuses a press that carries it, so a window reads its home's welcome (a view's `thisMac.reviewModelMenu`) and, against a home that does not list this change, draws no menu and presses as Auto.
 A window or a phone that does not have this change sends no pick, and the home starts the run on the model it chooses, as before.
+A card's draft (`cardDraftSchema`) gains the optional `reviewModel`, the button's pick with the name and level it showed, which every window shares like the card's answers; a change sets it or, with null, takes the button back to Auto, and its answer may name it in `passed`.
+The home sends drafts without it, in reads, answers and live frames, to a client whose hello does not list this change, since an older window reads a draft strictly.
