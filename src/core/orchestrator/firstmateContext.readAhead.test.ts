@@ -286,6 +286,16 @@ function heldTurns() {
   };
 }
 
+/** Counts whole readings of the crew: its rows are read a few at a time, and one group holds the first. */
+function readingsOf(f: ReturnType<typeof setup>) {
+  const rows = vi.spyOn(f.supervisor.facts, "startedCrew");
+  return {
+    count: () =>
+      rows.mock.calls.filter(([records]) => records.some(({ id }) => id === "active-0")).length,
+    forget: () => rows.mockClear(),
+  };
+}
+
 describe("the crew rows, read before the turn that serves them (INF-17270)", () => {
   it.each([
     ["a message", (f: ReturnType<typeof setup>) => f.agent.converse("What is running?")],
@@ -327,66 +337,67 @@ describe("the crew rows, read before the turn that serves them (INF-17270)", () 
     expect(served).toHaveLength(1);
     expect(served[0]?.text).toContain("Running work 4");
     expect(served[0]?.text).toBe(served[0]?.readWhole);
-    expect(readOn).toEqual([Number(served[0]?.on) - 1]);
+    expect(new Set(readOn)).toEqual(new Set([Number(served[0]?.on) - 1]));
   });
 
   it("reads them again when something is written before they are served", async () => {
     const turns = heldTurns();
     const f = realShaped(turns);
     const context = contextOf(f);
-    const rows = vi.spyOn(f.supervisor.facts, "startedCrew");
+    const readings = readingsOf(f);
     let reported = 0;
     const report = () => {
       f.tasks.turns.recordReport(`active-${reported * 2 + 1}`, { text: "Halfway." });
       reported += 1;
     };
-    const serve = async (writes: number) => {
-      rows.mockClear();
+    /** Readings made before the turn, with a write after each of the first `writes`. */
+    const ahead = async (writes: number) => {
+      readings.forget();
       let written = 0;
       await turns.until(
         context.ahead.read(() => false),
         () => {
-          if (rows.mock.calls.length <= written || written >= writes) return;
+          if (readings.count() <= written || written >= writes) return;
           written += 1;
           report();
         },
       );
-      const ahead = rows.mock.calls.length;
-      return { ahead, inTurn: () => rows.mock.calls.length - ahead };
+      return readings.count();
     };
-    const servesTheRecord = () => {
+    /** Readings made in the turn that builds the context, which says what the record says now. */
+    const inTurn = () => {
+      readings.forget();
       const text = context.forTurn();
-      const reads = rows.mock.calls.length;
+      const read = readings.count();
       expect(text).toBe(context.buildContextBlock());
-      rows.mock.calls.length = reads;
+      return read;
     };
 
-    const once = await serve(1);
-    servesTheRecord();
-    expect([once.ahead, once.inTurn()]).toEqual([2, 0]);
-
+    expect([await ahead(1), inTurn()]).toEqual([2, 0]);
     // Work that never stops writing: the turn reads its own rows in the end.
-    const always = await serve(Number.POSITIVE_INFINITY);
-    servesTheRecord();
-    expect([always.ahead, always.inTurn()]).toEqual([3, 1]);
-
-    const after = await serve(0);
+    expect([await ahead(Number.POSITIVE_INFINITY), inTurn()]).toEqual([3, 1]);
+    const undisturbed = await ahead(0);
     report();
-    servesTheRecord();
-    expect([after.ahead, after.inTurn()]).toEqual([1, 1]);
+    expect([undisturbed, inTurn()]).toEqual([1, 1]);
   });
 
   it("reads them again once they are over a second old", async () => {
     const turns = heldTurns();
     const f = realShaped(turns);
     const context = contextOf(f);
-    await turns.until(context.ahead.read(() => false));
-    const rows = vi.spyOn(f.supervisor.facts, "startedCrew");
-    const later = performance.now() + 1_001;
-    const clock = vi.spyOn(performance, "now").mockReturnValue(later);
+    const readings = readingsOf(f);
+    let at = performance.now();
+    const clock = vi.spyOn(performance, "now").mockImplementation(() => at);
     try {
-      context.forTurn();
-      expect(rows).toHaveBeenCalledTimes(1);
+      const inTurnAfter = async (ms: number) => {
+        await turns.until(context.ahead.read(() => false));
+        at += ms;
+        readings.forget();
+        context.forTurn();
+        return readings.count();
+      };
+      expect(await inTurnAfter(1_000)).toBe(0);
+      expect(await inTurnAfter(1_001)).toBe(1);
     } finally {
       clock.mockRestore();
     }

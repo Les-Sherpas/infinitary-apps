@@ -751,6 +751,8 @@ export class FirstmateContext {
     turn: Record<string, unknown>;
     told: TurnOrigin[];
   } {
+    // Taken before anything below reads: a home's first reading of a setting can save its default, which voids them.
+    const crewAhead = this.ahead.take();
     const repos = this.options.repos.list();
     const projects = this.options.tasks.projects.forRepos(repos.map((repo) => repo.id));
     const schedules = this.options.scheduler?.list() ?? [];
@@ -949,7 +951,7 @@ export class FirstmateContext {
           },
         })),
       ),
-      crew: rows(this.ahead.take() ?? this.rosterRows()),
+      crew: rows(crewAhead ?? this.rosterRows()),
       // Served only while another computer runs work, so one computer pays nothing (INF-992).
       computers: whole(
         this.options.supervisor.placement.computersListed()
