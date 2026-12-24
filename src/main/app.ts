@@ -94,6 +94,7 @@ import {
 import { createElectronKeychainFile } from "./host/electronKeychain";
 import {
   approverCustodyForMoves,
+  type NativeApprover,
   nativeApproverForView,
   nativeSecrets,
   nativeStandbyLock,
@@ -261,7 +262,10 @@ const RUN_START_STOPPED = "stop asked before start";
 export async function startApp(
   mainDir: string,
   run: RunStart | null = null,
-  capabilities: Pick<ElectronHostOptions, "secrets"> & { started?: (core: Core) => void } = {},
+  capabilities: Pick<ElectronHostOptions, "secrets"> & {
+    started?: (core: Core) => void;
+    viewApprover?: NativeApprover;
+  } = {},
 ): Promise<void> {
   const windowless = run !== null;
   const options = run ? runOptions(run.args) : {};
@@ -1272,11 +1276,12 @@ export async function startApp(
           if (isAllowedOpenExternalUrl(url)) await host.openExternal(url);
         },
         ...(standInReturnHost ? { returnHost: standInReturnHost } : {}),
-        approver: () => nativeApproverForView(capabilities.secrets, userDataChoice),
+        approver: () =>
+          capabilities.viewApprover ?? nativeApproverForView(capabilities.secrets, userDataChoice),
         ...(host.secrets?.clipboard ? { secretClipboard: host.secrets.clipboard } : {}),
+        ...(host.secrets?.recovery ? { secretRecovery: host.secrets.recovery } : {}),
         // This computer's own system confirmation, as its Secrets confirm a use:
-        // it confirms setting up an approver on a home that cannot confirm the
-        // person, and on a Windows PC also Take over (docs/devices.md, "Taking over").
+        // it confirms the first approving device, and on a Windows PC also Take over (docs/devices.md, "Taking over").
         ownAuthentication: () => secrets?.authentication,
         // The view's dial hands the look its own signal, which ends with the
         // policy's remote access and with the view's connection, so a look

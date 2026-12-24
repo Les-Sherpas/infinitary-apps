@@ -136861,6 +136861,35 @@
                 "pass": {
                   "type": "string"
                 },
+                "challenge": {
+                  "type": "object",
+                  "properties": {
+                    "request": {
+                      "type": "string",
+                      "format": "starts_with",
+                      "pattern": "^enroll:.*"
+                    },
+                    "home": {
+                      "type": "string"
+                    },
+                    "digest": {
+                      "type": "string"
+                    },
+                    "nonce": {
+                      "type": "string"
+                    },
+                    "expires": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "request",
+                    "home",
+                    "digest",
+                    "nonce",
+                    "expires"
+                  ]
+                },
                 "label": {
                   "type": "string"
                 }
@@ -137169,6 +137198,35 @@
                 "pass": {
                   "type": "string"
                 },
+                "challenge": {
+                  "type": "object",
+                  "properties": {
+                    "request": {
+                      "type": "string",
+                      "format": "starts_with",
+                      "pattern": "^enroll:.*"
+                    },
+                    "home": {
+                      "type": "string"
+                    },
+                    "digest": {
+                      "type": "string"
+                    },
+                    "nonce": {
+                      "type": "string"
+                    },
+                    "expires": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "request",
+                    "home",
+                    "digest",
+                    "nonce",
+                    "expires"
+                  ]
+                },
                 "label": {
                   "type": "string"
                 }
@@ -137203,6 +137261,43 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 128
+              },
+              "proof": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "remote"
+                  },
+                  "device": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "generation": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "nonce": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "signature": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  }
+                },
+                "required": [
+                  "kind",
+                  "device",
+                  "generation",
+                  "nonce",
+                  "signature"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -137820,7 +137915,17 @@
           "signedSettingsHere": {
             "type": "boolean"
           },
+          "setupConfirmation": {
+            "type": "string",
+            "enum": [
+              "local",
+              "signed"
+            ]
+          },
           "setUpHere": {
+            "type": "boolean"
+          },
+          "signedRecoveryHere": {
             "type": "boolean"
           },
           "pairedCopyHere": {
@@ -138848,7 +138953,17 @@
           "signedSettingsHere": {
             "type": "boolean"
           },
+          "setupConfirmation": {
+            "type": "string",
+            "enum": [
+              "local",
+              "signed"
+            ]
+          },
           "setUpHere": {
+            "type": "boolean"
+          },
+          "signedRecoveryHere": {
             "type": "boolean"
           },
           "pairedCopyHere": {
@@ -140391,7 +140506,17 @@
           "signedSettingsHere": {
             "type": "boolean"
           },
+          "setupConfirmation": {
+            "type": "string",
+            "enum": [
+              "local",
+              "signed"
+            ]
+          },
           "setUpHere": {
+            "type": "boolean"
+          },
+          "signedRecoveryHere": {
             "type": "boolean"
           },
           "pairedCopyHere": {
