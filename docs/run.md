@@ -517,8 +517,7 @@ Every installed app starts one beside `<app> run` and beside `<app> work run`, o
 - **A restart** needs every one of these at every look for 5 minutes: no processor time used, not stopped by a signal, the guard's own looks on time, the data folder taking a file and giving it back, the second thread ticking before the silence, and three wakes that changed nothing.
   A look that comes late, as after the computer slept, starts the 5 minutes again.
   The guard writes the restart down first, makes sure something will start the server again, looks once more, and then ends the process itself.
-  It neither wakes the server again nor asks it to stop first: a paused server hears neither, so either could only end one that had just come back.
-  launchd and systemd start the server again by themselves; on Windows, which ends every program of a Task Scheduler entry with its run, a program outside the entry waits for the server to be gone and then runs the entry (`src/core/silence/taskStart.ts`).
+  It neither wakes the server again nor asks it to stop first: a paused server hears neither, so either could only end one that had just come back. launchd and systemd start the server again by themselves; on Windows, which ends every program of a Task Scheduler entry with its run, a program outside the entry waits for the server to be gone and then runs the entry (`src/core/silence/taskStart.ts`).
   After one restart, the next within the hour is left to the person, under the notice's Restart it.
 - **Never restarted**: a server whose main thread is stuck or busy, since it uses processor time, and one started by hand, which nothing would start again.
 - **What Activity says.**
