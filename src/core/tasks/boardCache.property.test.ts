@@ -236,6 +236,48 @@ function world(seed: number) {
 }
 
 describe("the board kept between changes (INF-15077)", () => {
+  // Found by the random orders: a part closed before the board's week stayed
+  // in hand only as the other end of a shown task's link, and its parent
+  // kept dating its wait from it once that task had left the board too.
+  it("dates a parent's wait from the parts in hand once a link no longer holds an old one", () => {
+    const f = taskProtocolFixture();
+    try {
+      const create = (id: string, extra: { parentId?: string } = {}) =>
+        f.tasks.create({
+          id,
+          title: `Export ${id}`,
+          prompt: "p",
+          repoId: "r1",
+          startPolicy: "on-request",
+          ...extra,
+        });
+      const close = (id: string) =>
+        f.tasks.close(id, { status: "done", reason: "merged", actor: "host" });
+      const since = () => {
+        const board = f.protocol.board();
+        expect(board).toEqual(f.fresh());
+        return board.tasks.find((task) => task.id === "parent")?.queueWait?.since;
+      };
+      const made = f.clock();
+      create("parent");
+      create("part", { parentId: "parent" });
+      create("linked");
+      f.tasks.graph.link("part", "linked", "related", "firstmate");
+      const partClosed = f.tick();
+      close("part");
+      f.tick(BOARD_RECENT_MS / 2);
+      close("linked");
+      expect(since()).toBe(partClosed);
+      f.tick(BOARD_RECENT_MS / 2 + 1);
+      expect(since()).toBe(partClosed);
+      f.tick(BOARD_RECENT_MS / 2);
+      expect(since()).toBe(made);
+    } finally {
+      f.protocol.dispose();
+      f.db.close();
+    }
+  });
+
   it.each(GROUPS)(
     "equals a board built from nothing after each change, and so does a window's (random orders, group %i)",
     async (group) => {
