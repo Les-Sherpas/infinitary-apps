@@ -80,6 +80,9 @@ export function beginTurn(turn: FirstmateTurn): void {
   turn.read.clear();
 }
 
+/** What a command that outlives its turn keeps of it: the turn, and the captain's messages it held. */
+export type LateTurn = { turn: FirstmateTurn; messages: readonly string[] };
+
 /** The turn as it stands, for a command that outlives it: nothing written here reaches a later turn. */
 export function keptTurn(turn: FirstmateTurn): FirstmateTurn {
   return {

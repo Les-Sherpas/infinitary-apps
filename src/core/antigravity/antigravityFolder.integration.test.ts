@@ -183,6 +183,7 @@ describe("Antigravity per-account folder isolation", () => {
       {
         running: () => false,
         tools: () => [] as never,
+        waitingOn: () => undefined,
         sequences: () => ({ skills: [], summary: "" }) as never,
         contextChanged: () => {},
         onSessionEvent: () => {},

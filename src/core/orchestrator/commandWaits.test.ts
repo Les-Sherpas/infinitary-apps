@@ -4,8 +4,7 @@ import { COMMAND_WAIT_MS, isStillRunning } from "../session/stillRunning";
 import type { BoundTool, ToolOutput } from "../session/tools";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { SettingsStore } from "../storage/settingsStore";
-import { CommandWaits } from "./commandWaits";
-import { COMMAND_ANSWERED_REF } from "./commandWakes";
+import { CommandWaits, commandStore } from "./commandWaits";
 
 // Fix C of the investigation of the captain's report that the first mate
 // "never finished its turn", and the rule it was built under: "a command that
@@ -58,16 +57,7 @@ async function play(events: readonly Event[]): Promise<string[]> {
       disposed: () => closed,
       heldTurn: () => null,
       asksOf: () => [],
-      saved: () => settings.getFirstmateLeftCommands(),
-      save: (commands) => settings.setFirstmateLeftCommands(commands),
-      queue: (facts, alongside) =>
-        inbox.transaction(() => {
-          alongside();
-          inbox.enqueue(FIRSTMATE_RECIPIENT, { facts }, COMMAND_ANSWERED_REF, "agent");
-        }),
-      takeBack: (row) => inbox.withdraw([row]).length > 0,
-      unread: () =>
-        inbox.allOfKind("command-answered").map(({ id, facts }) => ({ row: id, facts })),
+      store: () => commandStore(settings, inbox),
       drain: () => {},
     });
     waits.recover();
@@ -133,6 +123,8 @@ async function play(events: readonly Event[]): Promise<string[]> {
     // An answer already on the lane is saved there; the rest go with the app.
     for (const run of runs) if (!run.settled) run.closed = true;
     app.close();
+    // The closed app's timers end with its process.
+    vi.clearAllTimers();
     turn = new AbortController();
     app = start();
   };

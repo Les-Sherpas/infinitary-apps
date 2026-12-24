@@ -61,6 +61,7 @@ export function requestTimeoutErrorMessage(timeoutMs: number): string {
 export function turnTimeoutErrorMessage(timeoutMs: number, waitedOn?: string): string {
   const minutes = timeoutMs / 60_000;
   const limit = minutes >= 1 && Number.isInteger(minutes) ? `${minutes} minutes` : `${timeoutMs}ms`;
+  // i18n-exempt: a failure code `plainProblem` puts in the person's words
   return `Turn timed out after ${limit}${waitedOn ? ` waiting on the app command ${waitedOn}` : ""}`;
 }
 

@@ -136,6 +136,8 @@ describe("a command that does not answer", () => {
     await tick();
     const lost = () => next.session.prompts.filter((each) => each.includes("its answer is lost"));
     expect(lost()).toHaveLength(1);
+    // The captain's message is not taken for missed before the loss is told.
+    expect(next.session.prompts).toHaveLength(1);
     expect(next.settings.getFirstmateLeftCommands()).toEqual([]);
     next.agent.dispose();
   });

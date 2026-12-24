@@ -1,11 +1,18 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { createHash, randomUUID } from "node:crypto";
 import { cutText } from "@shared/textCut";
-import { type SeatToolName, seatTool } from "../axi/appToolWords";
+import { seatTool } from "../axi/appToolWords";
 import { capWithOverflow } from "../overflow";
 import { COMMAND_WAIT_MS, STILL_RUNNING_DETAILS } from "../session/stillRunning";
 import type { BoundTool, ToolOutput } from "../session/tools";
-import { type CommandAnsweredFacts, type LeftCommand, picturesLine } from "./commandWakes";
+import { FIRSTMATE_RECIPIENT, type InboxStore } from "../storage/inboxStore";
+import type { SettingsStore } from "../storage/settingsStore";
+import {
+  COMMAND_ANSWERED_REF,
+  type CommandAnsweredFacts,
+  type LeftCommand,
+  picturesLine,
+} from "./commandWakes";
 
 /**
  * No single command holds the first mate's turn
@@ -23,14 +30,8 @@ type Call<Turn> = LeftCommand & {
   turn?: Turn;
 };
 
-export type CommandWaitsHost<Turn> = {
-  now(): number;
-  /** The app is quitting: nothing is delivered, and the next start says so. */
-  disposed(): boolean;
-  /** What the running turn holds, kept for a command that outlives it. */
-  heldTurn(): Turn;
-  /** The captain's messages a call is for. */
-  asksOf(params: unknown): readonly string[];
+/** Where a late command and its answer are saved. */
+export type CommandStore = {
   saved(): readonly LeftCommand[];
   save(commands: readonly LeftCommand[]): void;
   /** Queue the wake with `alongside` in one write. */
@@ -39,6 +40,31 @@ export type CommandWaitsHost<Turn> = {
   unread(): readonly { row: number; facts: CommandAnsweredFacts }[];
   /** Take a wake back unless a turn was already handed it; whether it was taken. */
   takeBack(row: number): boolean;
+};
+
+export function commandStore(settings: SettingsStore, inbox: InboxStore): CommandStore {
+  return {
+    saved: () => settings.getFirstmateLeftCommands(),
+    save: (commands) => settings.setFirstmateLeftCommands(commands),
+    queue: (facts, alongside) =>
+      inbox.transaction(() => {
+        alongside();
+        inbox.enqueue(FIRSTMATE_RECIPIENT, { facts }, COMMAND_ANSWERED_REF, "agent");
+      }),
+    takeBack: (row) => inbox.withdraw([row]).length > 0,
+    unread: () => inbox.allOfKind("command-answered").map(({ id, facts }) => ({ row: id, facts })),
+  };
+}
+
+export type CommandWaitsHost<Turn> = {
+  now(): number;
+  /** The app is quitting: nothing is delivered, and the next start says so. */
+  disposed(): boolean;
+  /** What the running turn holds, kept for a command that outlives it. */
+  heldTurn(): Turn;
+  /** The captain's messages a call is for. */
+  asksOf(params: unknown): readonly string[];
+  store(): CommandStore;
   drain(): void;
 };
 
@@ -77,7 +103,7 @@ const GIVEN_CHARS = 300;
 
 function commandName(tool: string, params: unknown): string {
   const action = (params as { action?: unknown } | null)?.action;
-  const name = seatTool(tool as SeatToolName);
+  const name = seatTool(tool as Parameters<typeof seatTool>[0]);
   return tool === "app_change" && typeof action === "string" ? `${name} ${action}` : name;
 }
 
@@ -108,6 +134,10 @@ export class CommandWaits<Turn> {
 
   constructor(private readonly host: CommandWaitsHost<Turn>) {}
 
+  private get store(): CommandStore {
+    return this.host.store();
+  }
+
   /** The turn a late command belongs to; undefined while its own turn still waits on it. */
   lateTurn(): Turn | undefined {
     return this.scope.getStore()?.turn;
@@ -127,16 +157,16 @@ export class CommandWaits<Turn> {
   /** Whether a command run for this message still runs outside its turn, or its answer waits unread. */
   openFor(askId: string): boolean {
     return (
-      this.host.saved().some(({ asks }) => asks.includes(askId)) ||
-      this.host.unread().some(({ facts }) => facts.asks.includes(askId))
+      this.store.saved().some(({ asks }) => asks.includes(askId)) ||
+      this.store.unread().some(({ facts }) => facts.asks.includes(askId))
     );
   }
 
   /** The commands an earlier run of the app left unanswered, each told once. */
   recover(): void {
-    for (const lost of this.host.saved()) {
+    for (const lost of this.store.saved()) {
       if ([...this.left.values()].some((call) => call.id === lost.id)) continue;
-      this.host.queue(
+      this.store.queue(
         {
           kind: "command-answered",
           key: lost.key,
@@ -158,7 +188,7 @@ export class CommandWaits<Turn> {
   }
 
   private forget(id: string): void {
-    this.host.save(this.host.saved().filter((saved) => saved.id !== id));
+    this.store.save(this.store.saved().filter((saved) => saved.id !== id));
   }
 
   private async run(tool: BoundTool, params: unknown, signal?: AbortSignal): Promise<ToolOutput> {
@@ -169,8 +199,8 @@ export class CommandWaits<Turn> {
       .digest("hex");
     const running = this.left.get(key);
     if (running) return this.stillRunning(running, true);
-    const answered = this.host.unread().find(({ facts }) => facts.key === key);
-    if (answered && this.host.takeBack(answered.row)) return keptAnswer(answered.facts);
+    const answered = this.store.unread().find(({ facts }) => facts.key === key);
+    if (answered && this.store.takeBack(answered.row)) return keptAnswer(answered.facts);
     const call: Call<Turn> = {
       id: randomUUID(),
       key,
@@ -229,7 +259,7 @@ export class CommandWaits<Turn> {
     call.turn = this.host.heldTurn();
     this.left.set(call.key, call);
     const { id, key, command, given, asks, startedAt } = call;
-    this.host.save([...this.host.saved(), { id, key, command, given, asks, startedAt }]);
+    this.store.save([...this.store.saved(), { id, key, command, given, asks, startedAt }]);
   }
 
   private answer(call: Call<Turn>, outcome: Outcome): void {
@@ -242,7 +272,7 @@ export class CommandWaits<Turn> {
         : String(outcome.error)
       : outcome.output.text;
     const pictures = failed ? 0 : (outcome.output.images?.length ?? 0);
-    this.host.queue(
+    this.store.queue(
       {
         kind: "command-answered",
         key: call.key,

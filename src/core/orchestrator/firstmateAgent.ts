@@ -30,8 +30,7 @@ import type { DeliveryNote } from "./answerDelivery";
 import { AnswerDeliveryCheck, cardLookups } from "./answerDeliveryCheck";
 import { callSource } from "./askAttribution";
 import { AskCapture } from "./askCapture";
-import { CommandWaits } from "./commandWaits";
-import { COMMAND_ANSWERED_REF } from "./commandWakes";
+import { CommandWaits, commandStore } from "./commandWaits";
 import { DecisionCapture, type ServedInput } from "./decisionCapture";
 import {
   FEEDBACK_RUNBOOK_ID,
@@ -53,6 +52,7 @@ import {
   endedTurn,
   type FirstmateTurn,
   keptTurn,
+  type LateTurn,
   type TurnEnd,
   turnFailureReason,
 } from "./firstmateTurn";
@@ -152,9 +152,6 @@ type TurnPayload =
       /** Hears the message's id once it is saved, before anything else runs. */
       onAsk?: (askId: string) => void;
     };
-
-/** What a command that outlives its turn keeps of it: the turn, and the captain's messages it held. */
-type LateTurn = { turn: FirstmateTurn; messages: readonly string[] };
 
 export class FirstmateAgent {
   private running = false;
@@ -292,16 +289,7 @@ export class FirstmateAgent {
     disposed: () => this.disposed,
     heldTurn: () => ({ turn: keptTurn(this.turn), messages: this.heldMessages() }),
     asksOf: (params) => this.asks.credited(this.turn.read, callSource(params)),
-    saved: () => this.options.settings.getFirstmateLeftCommands(),
-    save: (commands) => this.options.settings.setFirstmateLeftCommands(commands),
-    queue: (facts, alongside) =>
-      this.options.inbox.transaction(() => {
-        alongside();
-        this.options.inbox.enqueue(FIRSTMATE_RECIPIENT, { facts }, COMMAND_ANSWERED_REF, "agent");
-      }),
-    takeBack: (row) => this.options.inbox.withdraw([row]).length > 0,
-    unread: () =>
-      this.options.inbox.allOfKind("command-answered").map(({ id, facts }) => ({ row: id, facts })),
+    store: () => commandStore(this.options.settings, this.options.inbox),
     drain: () => void this.drainInbox(),
   });
 
@@ -377,7 +365,6 @@ export class FirstmateAgent {
     // words still wait on the lane stays open for the turn that reads them.
     const stranded = options.tasks.capture.listOpenAsks().map((ask) => ask.id);
     this.asks.reconcileStranded(this.delivery.waitingOnLane());
-    this.delivery.reconcile(stranded);
     this.takeBacks = new TakeBacks({
       ...options,
       asks: this.asks,
@@ -423,7 +410,6 @@ export class FirstmateAgent {
         this.options.broadcastEvent({ type: "firstmate_emote", emote });
       },
     });
-    this.takeBacks.ended(stranded);
     options.supervisor.setFirstmateHooks({
       commandOpen: (askId) => this.commandWaits.openFor(askId),
       notifyOp: (wake, origin, ref) => this.notifyOp(wake, origin, ref),
@@ -481,6 +467,9 @@ export class FirstmateAgent {
       checkQuiet: (now) => this.checkQuiet(now),
       pokeInbox: () => this.pokeInbox(),
     });
+    // After the hooks: `commandOpen` says which messages a lost command's wake still answers.
+    this.delivery.reconcile(stranded);
+    this.takeBacks.ended(stranded);
   }
 
   private witnessAcceptance(): void {
@@ -1327,12 +1316,7 @@ export class FirstmateAgent {
         return actingTurn();
       },
       asks: this.asks,
-      decisions: {
-        noteCard: (cardId) => {
-          if (!this.commandWaits.lateTurn()) this.decisions.noteCard(cardId);
-        },
-        current: () => (this.commandWaits.lateTurn() ? undefined : this.decisions.current()),
-      },
+      decisions: this.decisions.unless(() => this.commandWaits.lateTurn() !== undefined),
       delivery: this.delivery,
       appDispatch: () => this.appDispatch,
       noteDelivery: (entry, under, answers, scope) =>
