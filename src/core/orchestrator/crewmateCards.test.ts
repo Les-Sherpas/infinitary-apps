@@ -20,9 +20,11 @@ import { join } from "node:path";
 import { DECLINE_ACTION_ID } from "@shared/cardLeave";
 import { LIVE_ATTACHMENT_LABEL_MAX, MERGE_NOT_NOW_ID } from "@shared/cards";
 import type { ChangePresentation } from "@shared/changePresentation";
+import { setCurrentLanguage } from "@shared/i18n/current";
+import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import type { LiveValidation } from "@shared/liveValidation";
 import { liveValidationSummary } from "@shared/liveValidationSummary";
-import type { MergeSkips } from "@shared/mergeReview";
+import type { MergeReview, MergeSkips } from "@shared/mergeReview";
 import { presentationValidation } from "@shared/presentationValidation";
 import { PROJECT_PAGE_RULE } from "@shared/projectPage";
 import { MERGE_NOT_NOW_WORDS, sendWriteWords, submitFeedbackWords } from "@shared/vocabulary";
@@ -630,30 +632,49 @@ describe("a crewmate's merge cards and refusals", () => {
     ];
     for (const [skips, label] of cases) {
       const h = await crewmateOn();
-      seedDelivery(h.tasks, h.taskId, {
-        mergeReviews: [
-          {
-            id: "mr-1",
-            kind: "github",
-            host: "github.com",
-            owner: "o",
-            name: "r",
-            number: 23,
-            headSha: "4f2a9c1d7e3b8a6f5c0d2e9b1a7c4f3e8d6b2a10",
-            headRepo: "o/r",
-            base: "main",
-            branch: "release",
-            method: "squash",
-            title: "chore(main): release 0.4.0",
-            skips,
-            at: 1,
-          },
-        ],
-      });
+      seedDelivery(h.tasks, h.taskId, { mergeReviews: [pastRulesReview(skips)] });
       await h.emitCard.run(MERGE_REQUEST);
       expect(h.own()[0]?.actions.find((action) => action.id === "merge")?.label).toBe(label);
     }
   });
+
+  // Intent (INF-14031): the button of a merge that skips the rules is worded
+  // in the reader's language, as the strip above it is.
+  it("labels a merge past the rules in the reader's language", async () => {
+    const h = await crewmateOn();
+    const rules = [{ ruleset: "main", rule: "required checks", type: "required_status_checks" }];
+    seedDelivery(h.tasks, h.taskId, {
+      mergeReviews: [pastRulesReview({ rules, failedChecks: ["critical-path"] })],
+    });
+    setCurrentLanguage("de");
+    try {
+      await h.emitCard.run(MERGE_REQUEST);
+    } finally {
+      setCurrentLanguage(SOURCE_LANGUAGE);
+    }
+    expect(h.own()[0]?.actions.find((action) => action.id === "merge")?.label).toBe(
+      "Zusammenführen, Regeln überspringen",
+    );
+  });
+
+  function pastRulesReview(skips: MergeSkips): MergeReview {
+    return {
+      id: "mr-1",
+      kind: "github",
+      host: "github.com",
+      owner: "o",
+      name: "r",
+      number: 23,
+      headSha: "4f2a9c1d7e3b8a6f5c0d2e9b1a7c4f3e8d6b2a10",
+      headRepo: "o/r",
+      base: "main",
+      branch: "release",
+      method: "squash",
+      title: "chore(main): release 0.4.0",
+      skips,
+      at: 1,
+    };
+  }
 
   it("keeps a refused completion card on a task that owes one, and nothing on a task that ships no change", async () => {
     const h = await crewmateOn();

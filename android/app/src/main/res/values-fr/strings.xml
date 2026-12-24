@@ -1509,6 +1509,7 @@
     <string name="cardSinceSeenApproved">Vous avez approuvé une version précédente · %1$s</string>
     <string name="cardSinceSeenChose">Vous avez choisi « %1$s » · %2$s</string>
     <string name="cardSinceSeenSaw">Depuis la carte que vous avez vue · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s sur %2$s · squash · en ignorant</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">%3$s indique que votre connexion est exemptée de l’ensemble de règles %2$s : il n’applique donc aucune de ses règles à cette fusion.</item>
         <item quantity="many">%3$s indique que votre connexion est exemptée des ensembles de règles %2$s : il n’applique donc aucune de leurs règles à cette fusion.</item>
@@ -3480,6 +3481,7 @@
     <string name="mergeButtonPullRequest">Fusionner la demande de tirage</string>
     <string name="mergeButtonReviewCarefully">Revoir minutieusement</string>
     <string name="mergeButtonSendForReview">Envoyer en revue</string>
+    <string name="mergeButtonSkippingRules">Fusionner en ignorant les règles</string>
     <string name="mergeButtonWhenChecksPass">Fusionner une fois les vérifications réussies</string>
     <string name="mergeContinues">La tâche se poursuit après cette fusion.</string>
     <string name="mergeDirectionAsk">Votre directive %1$s vous réserve cette fusion.</string>
@@ -3528,6 +3530,20 @@
     <string name="mergeRepairValidationLine">Le membre d’équipage a vérifié %2$s ; la revue indépendante a examiné %3$s et le relevé de validation précédent concerne %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s a demandé des modifications sur la demande de tirage. Votre équipage attend votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, Procédures.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Un relecteur a demandé des modifications sur la demande de tirage. Votre équipage attend votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, Procédures.</string>
+    <string name="mergeRuleCodeQuality">résultats de la qualité du code</string>
+    <string name="mergeRuleCodeReview">une revue de code automatique</string>
+    <string name="mergeRuleCodeScanning">résultats de l’analyse du code</string>
+    <string name="mergeRuleCommitEmail">le format de l’e-mail du commit</string>
+    <string name="mergeRuleCommitMessage">le format du message de commit</string>
+    <string name="mergeRuleDeployments">déploiements requis</string>
+    <string name="mergeRuleFiles">restrictions de fichiers</string>
+    <string name="mergeRuleLinearHistory">un historique linéaire</string>
+    <string name="mergeRuleMergeQueue">la file de fusion</string>
+    <string name="mergeRuleReview">une revue avant la fusion</string>
+    <string name="mergeRuleSignatures">commits signés</string>
+    <string name="mergeRuleStatusChecks">vérifications requises</string>
+    <string name="mergeRuleUpdate">qui peut mettre à jour la branche</string>
+    <string name="mergeRuleWorkflows">workflows requis</string>
     <string name="mergeSentForReview">%1$s envoyée en revue ; %2$s a demandé une revue à %3$s.</string>
     <string name="mergeSentForReviewUnnamed">%1$s envoyée en revue sur %2$s.</string>
     <string name="mergeSetByFirstMate">Défini par votre second pour cette tâche.</string>

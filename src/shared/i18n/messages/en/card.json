@@ -740,6 +740,7 @@
   "cardSinceSeenApproved": "You approved an earlier version · {when}",
   "cardSinceSeenChose": "You chose “{button}” · {when}",
   "cardSinceSeenSaw": "Since the card you saw · {when}",
+  "cardSkipStripCallLine": "{change} at {version} · squash · skipping",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "{place} says your sign-in is exempt from the rule set {names}, so it applies none of its rules to this merge.",

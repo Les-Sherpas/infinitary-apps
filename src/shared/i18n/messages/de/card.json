@@ -740,6 +740,7 @@
   "cardSinceSeenApproved": "Du hast eine frühere Version genehmigt · {when}",
   "cardSinceSeenChose": "Du hast „{button}“ gewählt · {when}",
   "cardSinceSeenSaw": "Seit der Karte, die du gesehen hast · {when}",
+  "cardSkipStripCallLine": "{change} bei {version} · Squash · überspringt",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "{place} sagt, dass deine Anmeldung vom Regelsatz {names} ausgenommen ist, daher wendet es keine seiner Regeln auf dieses Zusammenführen an.",

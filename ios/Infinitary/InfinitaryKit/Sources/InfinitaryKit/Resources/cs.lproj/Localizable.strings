@@ -1141,6 +1141,7 @@
 "cardSinceSeenApproved" = "Vaše schválení dřívější verze · %1$@";
 "cardSinceSeenChose" = "Vaše volba: „%1$@“ · %2$@";
 "cardSinceSeenSaw" = "Od karty, kterou už znáte · %1$@";
+"cardSkipStripCallLine" = "%1$@ ve verzi %2$@ · squash · s obejitím";
 "cardSkipStripFailedCheck" = "neúspěšná kontrola";
 "cardSkipStripHeading" = "Kliknutím to jednou sloučíte ve službě %1$@";
 "cardSkipStripMaySkip" = "Podle služby %1$@ smí vaše přihlášení každé pravidlo přeskočit.";
@@ -2892,6 +2893,7 @@
 "mergeButtonPullRequest" = "Sloučit pull request";
 "mergeButtonReviewCarefully" = "Pečlivě posoudit";
 "mergeButtonSendForReview" = "Odeslat k posouzení";
+"mergeButtonSkippingRules" = "Sloučit s obejitím pravidel";
 "mergeButtonWhenChecksPass" = "Sloučit, až kontroly projdou";
 "mergeContinues" = "Úkol po tomto sloučení pokračuje.";
 "mergeDirectionAsk" = "Vaše zásada %1$@ nechává toto sloučení na vás.";
@@ -2940,6 +2942,20 @@
 "mergeRepairValidationLine" = "Autor změny zkontroloval verzi %2$@; nezávislé posouzení četlo verzi %3$@ a dřívější záznam ověření se týká verze %1$@.";
 "mergeReviewChangesRunbook" = "%1$@ požaduje změny v pull requestu. Vaše posádka čeká na vaše slovo. Pokud má na komentáře z posouzení odpovídat sama, zapněte „Komentáře k pull requestům“ v Nastavení v části Postupy.";
 "mergeReviewChangesRunbookUnnamed" = "Posuzovatel požaduje změny v pull requestu. Vaše posádka čeká na vaše slovo. Pokud má na komentáře z posouzení odpovídat sama, zapněte „Komentáře k pull requestům“ v Nastavení v části Postupy.";
+"mergeRuleCodeQuality" = "výsledky kvality kódu";
+"mergeRuleCodeReview" = "automatické posouzení kódu";
+"mergeRuleCodeScanning" = "výsledky skenování kódu";
+"mergeRuleCommitEmail" = "formát e-mailu commitu";
+"mergeRuleCommitMessage" = "formát zprávy commitu";
+"mergeRuleDeployments" = "povinná nasazení";
+"mergeRuleFiles" = "omezení souborů";
+"mergeRuleLinearHistory" = "lineární historie";
+"mergeRuleMergeQueue" = "fronta sloučení";
+"mergeRuleReview" = "posouzení před sloučením";
+"mergeRuleSignatures" = "podepsané commity";
+"mergeRuleStatusChecks" = "povinné kontroly";
+"mergeRuleUpdate" = "kdo smí aktualizovat větev";
+"mergeRuleWorkflows" = "povinné workflow";
 "mergeSentForReview" = "Změna %1$@ odeslána k posouzení. Služba %2$@ o posouzení požádala: %3$@.";
 "mergeSentForReviewUnnamed" = "Změna %1$@ odeslána k posouzení ve službě %2$@.";
 "mergeSetByFirstMate" = "Nastavil váš první důstojník pro tento úkol.";

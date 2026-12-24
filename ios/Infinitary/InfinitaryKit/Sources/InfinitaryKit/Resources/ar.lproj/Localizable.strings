@@ -1141,6 +1141,7 @@
 "cardSinceSeenApproved" = "وافقت على نسخة سابقة · %1$@";
 "cardSinceSeenChose" = "اخترت «%1$@» · %2$@";
 "cardSinceSeenSaw" = "منذ البطاقة التي رأيتها · %1$@";
+"cardSkipStripCallLine" = "%1$@ على النسخة %2$@ · squash · مع التخطي";
 "cardSkipStripFailedCheck" = "فحص فاشل";
 "cardSkipStripHeading" = "نقرتك تدمج هذا على %1$@ مرة واحدة";
 "cardSkipStripMaySkip" = "يقول %1$@ إن تسجيل دخولك يمكنه تخطي كل قاعدة.";
@@ -2892,6 +2893,7 @@
 "mergeButtonPullRequest" = "دمج طلب السحب";
 "mergeButtonReviewCarefully" = "مراجعة متأنية";
 "mergeButtonSendForReview" = "الإرسال للمراجعة";
+"mergeButtonSkippingRules" = "دمج مع تخطي القواعد";
 "mergeButtonWhenChecksPass" = "الدمج عند نجاح الفحوصات";
 "mergeContinues" = "تستمر المهمة بعد هذا الدمج.";
 "mergeDirectionAsk" = "يترك توجيهك %1$@ قرار هذا الدمج لك.";
@@ -2940,6 +2942,20 @@
 "mergeRepairValidationLine" = "تحقّق عضو الطاقم من %2$@؛ وراجعت جهة مستقلة %3$@، وسجل التحقق السابق يخص %1$@.";
 "mergeReviewChangesRunbook" = "طلب %1$@ تغييرات على طلب السحب. ينتظر طاقمك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، أدلة التشغيل.";
 "mergeReviewChangesRunbookUnnamed" = "طلب أحد المراجعين تغييرات على طلب السحب. ينتظر طاقمك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، أدلة التشغيل.";
+"mergeRuleCodeQuality" = "نتائج جودة الشيفرة";
+"mergeRuleCodeReview" = "مراجعة تلقائية للشيفرة";
+"mergeRuleCodeScanning" = "نتائج مسح الشيفرة";
+"mergeRuleCommitEmail" = "صيغة البريد الإلكتروني في الإيداع";
+"mergeRuleCommitMessage" = "صيغة رسالة الإيداع";
+"mergeRuleDeployments" = "عمليات النشر المطلوبة";
+"mergeRuleFiles" = "قيود الملفات";
+"mergeRuleLinearHistory" = "سجل خطي";
+"mergeRuleMergeQueue" = "قائمة انتظار الدمج";
+"mergeRuleReview" = "مراجعة قبل الدمج";
+"mergeRuleSignatures" = "إيداعات موقّعة";
+"mergeRuleStatusChecks" = "الفحوصات المطلوبة";
+"mergeRuleUpdate" = "من يمكنه تحديث الفرع";
+"mergeRuleWorkflows" = "مسارات سير العمل المطلوبة";
 "mergeSentForReview" = "أُرسل %1$@ للمراجعة؛ وطلب %2$@ المراجعة من %3$@.";
 "mergeSentForReviewUnnamed" = "أُرسل %1$@ للمراجعة على %2$@.";
 "mergeSetByFirstMate" = "ضبطه نائب القبطان لهذه المهمة.";

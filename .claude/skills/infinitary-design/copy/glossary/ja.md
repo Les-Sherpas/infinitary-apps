@@ -249,6 +249,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Settings | 設定 | macOS Japanese. |
 | sign-in / sign in | サインイン / サインインする | Apple and GitHub Japanese use サインイン; never トークン or 認証情報. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | 支出予算 | 「予算」 alone on the button, the row and the task's facts; the crew paces its work to it (作業ペースを配分). |
+| squash (the host's merge method) | スカッシュ | GitHub Japanese docs' スカッシュマージ. |
 | standing reply (your words kept on a task, which pass its holds) | 有効な返信 | |
 | start | 開始 | Standard. |
 | starter | 書き出し | The welcome's sentence starters. |

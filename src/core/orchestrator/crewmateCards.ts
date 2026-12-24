@@ -32,8 +32,8 @@ import {
   MERGE_WORDS,
   mergeWordsFor,
   REVIEW_CAREFULLY_WORDS,
-  SKIP_RULES_MERGE_WORDS,
   sendWriteWords,
+  skipRulesMergeWords,
   submitFeedbackWords,
 } from "@shared/vocabulary";
 import { NEVER_SENT_AGAIN, type WriteAsk } from "@shared/writeAsk";
@@ -1584,7 +1584,7 @@ export class CrewmateCards {
       id: "merge",
       label: review?.skips
         ? review.skips.rules.length
-          ? SKIP_RULES_MERGE_WORDS
+          ? skipRulesMergeWords()
           : failedChecksMergeWords()
         : reviewed?.batch
           ? MERGE_WORDS.batch

@@ -698,6 +698,7 @@
   "cardSinceSeenApproved": "以前のバージョンを承認しました · {when}",
   "cardSinceSeenChose": "「{button}」を選択しました · {when}",
   "cardSinceSeenSaw": "前に見たカードから · {when}",
+  "cardSkipStripCallLine": "{version} の {change} · スカッシュ · スキップ",
   "cardSkipStripExempt": {
     "plural": "count",
     "other": "{place} によると、あなたのサインインはルールセット {names} の適用を免除されているため、そのルールはこのマージに一切適用されません。"

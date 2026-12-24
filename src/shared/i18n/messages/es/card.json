@@ -782,6 +782,7 @@
   "cardSinceSeenApproved": "Aprobaste una versión anterior · {when}",
   "cardSinceSeenChose": "Elegiste «{button}» · {when}",
   "cardSinceSeenSaw": "Desde la tarjeta que viste · {when}",
+  "cardSkipStripCallLine": "{change} en {version} · squash · omitiendo",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "{place} indica que tu inicio de sesión está exento del conjunto de reglas {names}, así que no aplica ninguna de sus reglas a esta fusión.",

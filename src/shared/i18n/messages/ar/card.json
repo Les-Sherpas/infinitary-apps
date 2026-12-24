@@ -908,6 +908,7 @@
   "cardSinceSeenApproved": "وافقت على نسخة سابقة · {when}",
   "cardSinceSeenChose": "اخترت «{button}» · {when}",
   "cardSinceSeenSaw": "منذ البطاقة التي رأيتها · {when}",
+  "cardSkipStripCallLine": "{change} على النسخة {version} · squash · مع التخطي",
   "cardSkipStripExempt": {
     "plural": "count",
     "zero": "يقول {place} إن تسجيل دخولك معفى من مجموعات القواعد {names}، لذا لا يطبق أيًا من قواعدها على هذا الدمج.",

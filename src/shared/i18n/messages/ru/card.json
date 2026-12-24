@@ -824,6 +824,7 @@
   "cardSinceSeenApproved": "Вы одобрили более раннюю версию · {when}",
   "cardSinceSeenChose": "Вы выбрали «{button}» · {when}",
   "cardSinceSeenSaw": "После карточки, которую вы видели · {when}",
+  "cardSkipStripCallLine": "{change} на версии {version} · squash · в обход",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "{place} сообщает, что ваш вход освобождён от набора правил {names}, поэтому ни одно из его правил к этому слиянию не применяется.",

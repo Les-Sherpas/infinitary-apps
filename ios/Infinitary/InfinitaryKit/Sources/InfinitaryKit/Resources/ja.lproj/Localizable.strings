@@ -1141,6 +1141,7 @@
 "cardSinceSeenApproved" = "以前のバージョンを承認しました · %1$@";
 "cardSinceSeenChose" = "「%1$@」を選択しました · %2$@";
 "cardSinceSeenSaw" = "前に見たカードから · %1$@";
+"cardSkipStripCallLine" = "%2$@ の %1$@ · スカッシュ · スキップ";
 "cardSkipStripFailedCheck" = "失敗したチェック";
 "cardSkipStripHeading" = "クリックすると、これを %1$@ で一度だけマージします";
 "cardSkipStripMaySkip" = "%1$@ によると、あなたのサインインは各ルールをスキップできます。";
@@ -2892,6 +2893,7 @@
 "mergeButtonPullRequest" = "プルリクエストをマージ";
 "mergeButtonReviewCarefully" = "慎重にレビュー";
 "mergeButtonSendForReview" = "レビューに送る";
+"mergeButtonSkippingRules" = "ルールをスキップしてマージ";
 "mergeButtonWhenChecksPass" = "チェックに合格したらマージ";
 "mergeContinues" = "このマージの後もタスクは続きます。";
 "mergeDirectionAsk" = "指示 %1$@ により、このマージはあなたが判断します。";
@@ -2940,6 +2942,20 @@
 "mergeRepairValidationLine" = "クルーは %2$@ を確認しました。独立レビューの対象は %3$@、以前の検証記録の対象は %1$@ です。";
 "mergeReviewChangesRunbook" = "%1$@ がプルリクエストに変更を求めました。クルーはあなたの指示を待ちます。レビューのコメントにクルーが自分で対応するようにするには、設定のランブックで「プルリクエストのコメント」をオンにしてください。";
 "mergeReviewChangesRunbookUnnamed" = "レビュアーがプルリクエストに変更を求めました。クルーはあなたの指示を待ちます。レビューのコメントにクルーが自分で対応するようにするには、設定のランブックで「プルリクエストのコメント」をオンにしてください。";
+"mergeRuleCodeQuality" = "コード品質の結果";
+"mergeRuleCodeReview" = "自動コードレビュー";
+"mergeRuleCodeScanning" = "コードスキャンの結果";
+"mergeRuleCommitEmail" = "コミットのメールアドレスの形式";
+"mergeRuleCommitMessage" = "コミットメッセージの形式";
+"mergeRuleDeployments" = "必須のデプロイ";
+"mergeRuleFiles" = "ファイルの制限";
+"mergeRuleLinearHistory" = "直線的な履歴";
+"mergeRuleMergeQueue" = "マージキュー";
+"mergeRuleReview" = "マージ前のレビュー";
+"mergeRuleSignatures" = "署名済みのコミット";
+"mergeRuleStatusChecks" = "必須のチェック";
+"mergeRuleUpdate" = "ブランチを更新できる人";
+"mergeRuleWorkflows" = "必須のワークフロー";
 "mergeSentForReview" = "%1$@ をレビューに送りました。%2$@ が %3$@ にレビューを依頼しました。";
 "mergeSentForReviewUnnamed" = "%2$@ で %1$@ をレビューに送りました。";
 "mergeSetByFirstMate" = "このタスクのために一等航海士が設定しました。";

@@ -1141,6 +1141,7 @@
 "cardSinceSeenApproved" = "You approved an earlier version · %1$@";
 "cardSinceSeenChose" = "You chose “%1$@” · %2$@";
 "cardSinceSeenSaw" = "Since the card you saw · %1$@";
+"cardSkipStripCallLine" = "%1$@ at %2$@ · squash · skipping";
 "cardSkipStripFailedCheck" = "failed check";
 "cardSkipStripHeading" = "Your click merges this on %1$@, once";
 "cardSkipStripMaySkip" = "%1$@ says your sign-in may skip each rule.";
@@ -2892,6 +2893,7 @@
 "mergeButtonPullRequest" = "Merge the pull request";
 "mergeButtonReviewCarefully" = "Review carefully";
 "mergeButtonSendForReview" = "Send for review";
+"mergeButtonSkippingRules" = "Merge, skipping the rules";
 "mergeButtonWhenChecksPass" = "Merge when checks pass";
 "mergeContinues" = "The task continues after this merge.";
 "mergeDirectionAsk" = "Your direction %1$@ leaves this merge to you.";
@@ -2940,6 +2942,20 @@
 "mergeRepairValidationLine" = "The builder checked %2$@; independent review read %3$@, and the earlier validation record is for %1$@.";
 "mergeReviewChangesRunbook" = "%1$@ asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.";
 "mergeReviewChangesRunbookUnnamed" = "A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.";
+"mergeRuleCodeQuality" = "code quality results";
+"mergeRuleCodeReview" = "an automatic code review";
+"mergeRuleCodeScanning" = "code scanning results";
+"mergeRuleCommitEmail" = "the commit email format";
+"mergeRuleCommitMessage" = "the commit message format";
+"mergeRuleDeployments" = "required deployments";
+"mergeRuleFiles" = "file restrictions";
+"mergeRuleLinearHistory" = "a straight history";
+"mergeRuleMergeQueue" = "the merge queue";
+"mergeRuleReview" = "a review before merging";
+"mergeRuleSignatures" = "signed commits";
+"mergeRuleStatusChecks" = "required checks";
+"mergeRuleUpdate" = "who may update the branch";
+"mergeRuleWorkflows" = "required workflows";
 "mergeSentForReview" = "Sent %1$@ for review; %2$@ asked %3$@.";
 "mergeSentForReviewUnnamed" = "Sent %1$@ for review on %2$@.";
 "mergeSetByFirstMate" = "Set by your first mate for this task.";

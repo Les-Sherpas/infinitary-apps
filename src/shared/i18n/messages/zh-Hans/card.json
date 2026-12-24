@@ -698,6 +698,7 @@
   "cardSinceSeenApproved": "你批准了较早的版本 · {when}",
   "cardSinceSeenChose": "你选择了“{button}” · {when}",
   "cardSinceSeenSaw": "自你看过的卡片以来 · {when}",
+  "cardSkipStripCallLine": "{change}（{version}）· 压缩合并 · 跳过",
   "cardSkipStripExempt": {
     "plural": "count",
     "other": "{place} 表示你的登录不受规则集 {names} 约束，因此其中的规则都不会用于这次合并。"

@@ -824,6 +824,7 @@
   "cardSinceSeenApproved": "Zatwierdzono wcześniejszą wersję · {when}",
   "cardSinceSeenChose": "Wybrano „{button}” · {when}",
   "cardSinceSeenSaw": "Od ostatnio widzianej karty · {when}",
+  "cardSkipStripCallLine": "{change} w wersji {version} · squash · z pominięciem",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "Serwis {place} podaje, że twoje logowanie jest zwolnione z zestawu reguł {names}, więc żadna z jego reguł nie obowiązuje przy tym scaleniu.",

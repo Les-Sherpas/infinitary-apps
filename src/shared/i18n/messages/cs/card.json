@@ -824,6 +824,7 @@
   "cardSinceSeenApproved": "Vaše schválení dřívější verze · {when}",
   "cardSinceSeenChose": "Vaše volba: „{button}“ · {when}",
   "cardSinceSeenSaw": "Od karty, kterou už znáte · {when}",
+  "cardSkipStripCallLine": "{change} ve verzi {version} · squash · s obejitím",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "Podle služby {place} je vaše přihlášení vyjmuto ze sady pravidel {names}, takže na toto sloučení neuplatní žádné ze svých pravidel.",

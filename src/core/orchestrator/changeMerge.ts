@@ -1461,7 +1461,7 @@ export class ChangeMerge {
     const rules = applying.flatMap((set) =>
       set.rules.flatMap((rule) => {
         const words = mergeRuleWords(rule);
-        return words ? [{ ruleset: set.name, rule: words }] : [];
+        return words ? [{ ruleset: set.name, rule: words, type: rule }] : [];
       }),
     );
     return { ok: true, rules, failedChecks, exempt };

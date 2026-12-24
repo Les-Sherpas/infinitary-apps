@@ -782,6 +782,7 @@
   "cardSinceSeenApproved": "Vous avez approuvé une version précédente · {when}",
   "cardSinceSeenChose": "Vous avez choisi « {button} » · {when}",
   "cardSinceSeenSaw": "Depuis la carte que vous avez vue · {when}",
+  "cardSkipStripCallLine": "{change} sur {version} · squash · en ignorant",
   "cardSkipStripExempt": {
     "plural": "count",
     "one": "{place} indique que votre connexion est exemptée de l’ensemble de règles {names} : il n’applique donc aucune de ses règles à cette fusion.",

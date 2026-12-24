@@ -1582,6 +1582,7 @@
     <string name="cardSinceSeenApproved">Zatwierdzono wcześniejszą wersję · %1$s</string>
     <string name="cardSinceSeenChose">Wybrano „%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">Od ostatnio widzianej karty · %1$s</string>
+    <string name="cardSkipStripCallLine">%1$s w wersji %2$s · squash · z pominięciem</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">Serwis %3$s podaje, że twoje logowanie jest zwolnione z zestawu reguł %2$s, więc żadna z jego reguł nie obowiązuje przy tym scaleniu.</item>
         <item quantity="few">Serwis %3$s podaje, że twoje logowanie jest zwolnione z zestawów reguł %2$s, więc żadna z ich reguł nie obowiązuje przy tym scaleniu.</item>
@@ -3597,6 +3598,7 @@
     <string name="mergeButtonPullRequest">Scal pull request</string>
     <string name="mergeButtonReviewCarefully">Zrecenzuj starannie</string>
     <string name="mergeButtonSendForReview">Wyślij do recenzji</string>
+    <string name="mergeButtonSkippingRules">Scal z pominięciem reguł</string>
     <string name="mergeButtonWhenChecksPass">Scal, gdy kontrole będą zaliczone</string>
     <string name="mergeContinues">Po tym scaleniu zadanie trwa dalej.</string>
     <string name="mergeDirectionAsk">Twoja wytyczna %1$s zostawia decyzję o tym scaleniu tobie.</string>
@@ -3645,6 +3647,20 @@
     <string name="mergeRepairValidationLine">Członek załogi sprawdził %2$s; niezależna recenzja dotyczy %3$s, a wcześniejszy zapis sprawdzenia – %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Recenzent prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.</string>
+    <string name="mergeRuleCodeQuality">wyniki jakości kodu</string>
+    <string name="mergeRuleCodeReview">automatyczna recenzja kodu</string>
+    <string name="mergeRuleCodeScanning">wyniki skanowania kodu</string>
+    <string name="mergeRuleCommitEmail">format adresu e-mail commita</string>
+    <string name="mergeRuleCommitMessage">format komunikatu commita</string>
+    <string name="mergeRuleDeployments">wymagane wdrożenia</string>
+    <string name="mergeRuleFiles">ograniczenia plików</string>
+    <string name="mergeRuleLinearHistory">liniowa historia</string>
+    <string name="mergeRuleMergeQueue">kolejka scalania</string>
+    <string name="mergeRuleReview">recenzja przed scaleniem</string>
+    <string name="mergeRuleSignatures">podpisane commity</string>
+    <string name="mergeRuleStatusChecks">wymagane kontrole</string>
+    <string name="mergeRuleUpdate">kto może aktualizować gałąź</string>
+    <string name="mergeRuleWorkflows">wymagane workflow</string>
     <string name="mergeSentForReview">Wysłano %1$s do recenzji; %2$s poprosił o nią: %3$s.</string>
     <string name="mergeSentForReviewUnnamed">Wysłano %1$s do recenzji – %2$s.</string>
     <string name="mergeSetByFirstMate">Ustawione przez twojego pierwszego oficera dla tego zadania.</string>
