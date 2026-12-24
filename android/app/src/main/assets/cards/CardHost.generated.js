@@ -130047,6 +130047,255 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `chose "${label}"`;
   }
+  function recordClosedCrewAnswerCarriesOn(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت الإجابة - تستمر إجابتها في ${key} «${title}»`;
+      case "cs":
+        return `zodpovězen – jeho odpověď pokračuje v úkolu ${key} „${title}“`;
+      case "de":
+        return `beantwortet – ihre Antwort wird in ${key} „${title}“ fortgeführt`;
+      case "es":
+        return `respondida - su respuesta continúa en ${key} «${title}»`;
+      case "fr":
+        return `réponse donnée – sa réponse se poursuit dans ${key} « ${title} »`;
+      case "ja":
+        return `回答済み - その回答は ${key}「${title}」に引き継がれます`;
+      case "ko":
+        return `답변함 - 답변이 ${key} "${title}"에서 이어짐`;
+      case "pl":
+        return `odpowiedziano – odpowiedź ma ciąg dalszy w zadaniu ${key} „${title}”`;
+      case "pt-BR":
+        return `respondida - a resposta dela continua em ${key} “${title}”`;
+      case "ru":
+        return `ответ дан — её ответ продолжается в задаче ${key} «${title}»`;
+      case "vi":
+        return `đã được trả lời - câu trả lời của nó được tiếp nối trong ${key} “${title}”`;
+      case "zh-Hans":
+        return `已回答——它的回答由 ${key}“${title}”接续`;
+      case "zh-Hant":
+        return `已回答，它的答案由 ${key}「${title}」接續`;
+      case "en-XA":
+        return `[áñšŵéŕéð - îţš áñšŵéŕ çáŕŕîéš öñ îñ ${key} "${title}" ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮answered - its answer carries on in ‬${key}‮ "‬${title}‮"‬`;
+    }
+    return `answered - its answer carries on in ${key} "${title}"`;
+  }
+  function recordClosedCrewAnswerReported() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت الإجابة - قدّم فرد طاقمها الإجابة`;
+      case "cs":
+        return `zodpovězen – jeho člen posádky odpověď ohlásil`;
+      case "de":
+        return `beantwortet – ihr Crewmitglied hat die Antwort berichtet`;
+      case "es":
+        return `respondida - su tripulante informó la respuesta`;
+      case "fr":
+        return `réponse donnée – son équipier a rapporté la réponse`;
+      case "ja":
+        return `回答済み - 乗組員が回答を報告しました`;
+      case "ko":
+        return `답변함 - 선원이 답변을 보고함`;
+      case "pl":
+        return `odpowiedziano – członek załogi podał odpowiedź`;
+      case "pt-BR":
+        return `respondida - o tripulante dela relatou a resposta`;
+      case "ru":
+        return `ответ дан — её член экипажа сообщил ответ`;
+      case "vi":
+        return `đã được trả lời - thủy thủ của nó đã báo cáo câu trả lời`;
+      case "zh-Hans":
+        return `已回答——它的船员汇报了回答`;
+      case "zh-Hant":
+        return `已回答，它的船員已回報答案`;
+      case "en-XA":
+        return `[áñšŵéŕéð - îţš çŕéŵɱáţé ŕéþöŕţéð ţĥé áñšŵéŕ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮answered - its crewmate reported the answer‬`;
+    }
+    return `answered - its crewmate reported the answer`;
+  }
+  function recordClosedCrewFinishedOnWord() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت بناءً على كلمة القبطان`;
+      case "cs":
+        return `dokončen na pokyn kapitána`;
+      case "de":
+        return `auf das Wort des Kapitäns hin abgeschlossen`;
+      case "es":
+        return `terminada por indicación del capitán`;
+      case "fr":
+        return `terminée sur décision du capitaine`;
+      case "ja":
+        return `あなたの言葉を受けて完了`;
+      case "ko":
+        return `선장님의 말에 따라 끝남`;
+      case "pl":
+        return `ukończone na twoje polecenie`;
+      case "pt-BR":
+        return `concluída por decisão do capitão`;
+      case "ru":
+        return `завершена по слову капитана`;
+      case "vi":
+        return `đã hoàn tất theo lời thuyền trưởng`;
+      case "zh-Hans":
+        return `已按船长的话完成`;
+      case "zh-Hant":
+        return `已依船長的話完成`;
+      case "en-XA":
+        return `[ƒîñîšĥéð öñ ţĥé çáþţáîñ'š ŵöŕð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮finished on the captain's word‬`;
+    }
+    return `finished on the captain's word`;
+  }
+  function recordClosedCrewMergedIn(input2) {
+    const line2 = input2.line;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${line2}.`;
+      case "cs":
+        return `${line2}.`;
+      case "de":
+        return `${line2}.`;
+      case "es":
+        return `${line2}.`;
+      case "fr":
+        return `${line2}.`;
+      case "ja":
+        return `${line2}。`;
+      case "ko":
+        return `${line2}.`;
+      case "pl":
+        return `${line2}.`;
+      case "pt-BR":
+        return `${line2}.`;
+      case "ru":
+        return `${line2}.`;
+      case "vi":
+        return `${line2}.`;
+      case "zh-Hans":
+        return `${line2}。`;
+      case "zh-Hant":
+        return `${line2}。`;
+      case "en-XA":
+        return `[${line2}. ~]`;
+      case "ar-XB":
+        return `${line2}‮.‬`;
+    }
+    return `${line2}.`;
+  }
+  function recordClosedCrewNoAnswerReported() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت الإجابة - لم يقدّم فرد طاقمها أي إجابة`;
+      case "cs":
+        return `zodpovězen – jeho člen posádky neohlásil žádnou odpověď`;
+      case "de":
+        return `beantwortet – ihr Crewmitglied hat keine Antwort berichtet`;
+      case "es":
+        return `respondida - su tripulante no informó ninguna respuesta`;
+      case "fr":
+        return `réponse donnée – son équipier n’a rapporté aucune réponse`;
+      case "ja":
+        return `回答済み - 乗組員は回答を報告しませんでした`;
+      case "ko":
+        return `답변함 - 선원이 보고한 답변 없음`;
+      case "pl":
+        return `odpowiedziano – członek załogi nie podał odpowiedzi`;
+      case "pt-BR":
+        return `respondida - o tripulante dela não relatou nenhuma resposta`;
+      case "ru":
+        return `ответ дан — её член экипажа не сообщил ответа`;
+      case "vi":
+        return `đã được trả lời - thủy thủ của nó báo cáo không có câu trả lời`;
+      case "zh-Hans":
+        return `已回答——它的船员没有汇报回答`;
+      case "zh-Hant":
+        return `已回答，它的船員回報沒有答案`;
+      case "en-XA":
+        return `[áñšŵéŕéð - îţš çŕéŵɱáţé ŕéþöŕţéð ñö áñšŵéŕ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮answered - its crewmate reported no answer‬`;
+    }
+    return `answered - its crewmate reported no answer`;
+  }
+  function recordClosedCrewReleasedOutside(input2) {
+    const evidence = input2.evidence;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُصدرت خارج هذه المهمة: ${evidence}`;
+      case "cs":
+        return `vydán mimo tento úkol: ${evidence}`;
+      case "de":
+        return `außerhalb dieser Aufgabe veröffentlicht: ${evidence}`;
+      case "es":
+        return `publicada fuera de esta tarea: ${evidence}`;
+      case "fr":
+        return `publiée en dehors de cette tâche : ${evidence}`;
+      case "ja":
+        return `このタスクの外でリリース済み：${evidence}`;
+      case "ko":
+        return `이 작업 밖에서 릴리스됨: ${evidence}`;
+      case "pl":
+        return `wydane poza tym zadaniem: ${evidence}`;
+      case "pt-BR":
+        return `publicada fora desta tarefa: ${evidence}`;
+      case "ru":
+        return `выпущена вне этой задачи: ${evidence}`;
+      case "vi":
+        return `đã phát hành bên ngoài tác vụ này: ${evidence}`;
+      case "zh-Hans":
+        return `已在此任务之外发布：${evidence}`;
+      case "zh-Hant":
+        return `已在這項任務之外發布：${evidence}`;
+      case "en-XA":
+        return `[ŕéļéášéð öûţšîðé ţĥîš ţášķ: ${evidence} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮released outside this task: ‬${evidence}`;
+    }
+    return `released outside this task: ${evidence}`;
+  }
+  function recordClosedCrewResultHandedOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت الإجابة - مُرّرت النتيجة التي قدّمتها`;
+      case "cs":
+        return `zodpovězen – jeho ohlášený výsledek byl předán dál`;
+      case "de":
+        return `beantwortet – ihr berichtetes Ergebnis wurde weitergegeben`;
+      case "es":
+        return `respondida - el resultado que informó se transmitió`;
+      case "fr":
+        return `réponse donnée – le résultat rapporté a été transmis`;
+      case "ja":
+        return `回答済み - 報告された結果は引き継がれました`;
+      case "ko":
+        return `답변함 - 보고된 결과가 전달됨`;
+      case "pl":
+        return `odpowiedziano – podany wynik przekazano dalej`;
+      case "pt-BR":
+        return `respondida - o resultado relatado foi repassado`;
+      case "ru":
+        return `ответ дан — результат из её отчёта передан дальше`;
+      case "vi":
+        return `đã được trả lời - kết quả mà nó báo cáo đã được chuyển tiếp`;
+      case "zh-Hans":
+        return `已回答——它汇报的结果已转交`;
+      case "zh-Hant":
+        return `已回答，它回報的結果已轉交`;
+      case "en-XA":
+        return `[áñšŵéŕéð - îţš ŕéþöŕţéð ŕéšûļţ ŵáš ĥáñðéð öñ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮answered - its reported result was handed on‬`;
+    }
+    return `answered - its reported result was handed on`;
+  }
   function recordClosedDiscarded() {
     switch (currentLanguage()) {
       case "ar":
@@ -130260,6 +130509,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `finished: ${words2}`;
   }
+  function recordClosedHostDirectionSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُفظ التوجيه وأُعيدت قراءته`;
+      case "cs":
+        return `zásada byla uložena a ověřena zpětným načtením`;
+      case "de":
+        return `die Vorgabe wurde gespeichert und zurückgelesen`;
+      case "es":
+        return `la directriz se guardó y se verificó`;
+      case "fr":
+        return `la consigne a été enregistrée puis relue`;
+      case "ja":
+        return `方針を保存し、読み戻して確認しました`;
+      case "ko":
+        return `지침을 저장하고 다시 읽어 확인함`;
+      case "pl":
+        return `wytyczną zapisano i ponownie odczytano`;
+      case "pt-BR":
+        return `a diretriz foi salva e verificada`;
+      case "ru":
+        return `указание сохранено и проверено повторным чтением`;
+      case "vi":
+        return `chỉ dẫn đã được lưu và đọc lại`;
+      case "zh-Hans":
+        return `指引已保存并已读回核对`;
+      case "zh-Hant":
+        return `指引已儲存並驗證`;
+      case "en-XA":
+        return `[ţĥé ðîŕéçţîöñ ŵáš šáṽéð áñð ŕéáð ƀáçķ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the direction was saved and read back‬`;
+    }
+    return `the direction was saved and read back`;
+  }
   function recordClosedLanded() {
     switch (currentLanguage()) {
       case "ar":
@@ -130399,6 +130683,518 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮landed (pr)‬`;
     }
     return `landed (pr)`;
+  }
+  function recordClosedMergeAlreadyOn(input2) {
+    const change = input2.change;
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${change} مدموج بالفعل على ${place}.`;
+      case "cs":
+        return `Změna ${change} je už sloučena ve službě ${place}.`;
+      case "de":
+        return `${change} ist auf ${place} bereits zusammengeführt.`;
+      case "es":
+        return `${change} ya se fusionó en ${place}.`;
+      case "fr":
+        return `${change} est déjà fusionnée sur ${place}.`;
+      case "ja":
+        return `${change} は ${place} ですでにマージされています。`;
+      case "ko":
+        return `${place}에서 ${change} 이미 병합됨.`;
+      case "pl":
+        return `Zmiana ${change} jest już scalona w serwisie ${place}.`;
+      case "pt-BR":
+        return `${change} já está mesclada no ${place}.`;
+      case "ru":
+        return `${change} уже слит на ${place}.`;
+      case "vi":
+        return `${change} đã được gộp trên ${place}.`;
+      case "zh-Hans":
+        return `${change} 已在 ${place} 上合并。`;
+      case "zh-Hant":
+        return `${change} 已在 ${place} 合併。`;
+      case "en-XA":
+        return `[${change} îš áļŕéáðý ɱéŕĝéð öñ ${place}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `${change}‮ is already merged on ‬${place}‮.‬`;
+    }
+    return `${change} is already merged on ${place}.`;
+  }
+  function recordClosedMergeAlreadyOnHost(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${change} مدموج بالفعل على مستضيف المشروع.`;
+      case "cs":
+        return `Změna ${change} je už sloučena u hostitele projektu.`;
+      case "de":
+        return `${change} ist beim Host des Projekts bereits zusammengeführt.`;
+      case "es":
+        return `${change} ya se fusionó en el sitio que aloja el proyecto.`;
+      case "fr":
+        return `${change} est déjà fusionnée chez l’hébergeur du projet.`;
+      case "ja":
+        return `${change} はプロジェクトのホストですでにマージされています。`;
+      case "ko":
+        return `프로젝트 호스트에서 ${change} 이미 병합됨.`;
+      case "pl":
+        return `Zmiana ${change} jest już scalona na hostingu projektu.`;
+      case "pt-BR":
+        return `${change} já está mesclada no host do projeto.`;
+      case "ru":
+        return `${change} уже слит на хостинге проекта.`;
+      case "vi":
+        return `${change} đã được gộp trên máy chủ dự án.`;
+      case "zh-Hans":
+        return `${change} 已在项目的托管平台上合并。`;
+      case "zh-Hant":
+        return `${change} 已在專案的主機上合併。`;
+      case "en-XA":
+        return `[${change} îš áļŕéáðý ɱéŕĝéð öñ ţĥé þŕöĵéçţ'š ĥöšţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${change}‮ is already merged on the project's host.‬`;
+    }
+    return `${change} is already merged on the project's host.`;
+  }
+  function recordClosedMergeFolderUpToDate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المجلد محدَّث بآخر التغييرات`;
+      case "cs":
+        return `složka je aktuální`;
+      case "de":
+        return `der Ordner ist auf dem neuesten Stand`;
+      case "es":
+        return `la carpeta está al día`;
+      case "fr":
+        return `le dossier est à jour`;
+      case "ja":
+        return `フォルダは最新の状態です`;
+      case "ko":
+        return `폴더가 최신 상태가 됨`;
+      case "pl":
+        return `folder jest aktualny`;
+      case "pt-BR":
+        return `a pasta está atualizada`;
+      case "ru":
+        return `папка обновлена`;
+      case "vi":
+        return `thư mục đã được cập nhật`;
+      case "zh-Hans":
+        return `文件夹已是最新`;
+      case "zh-Hant":
+        return `資料夾已更新到最新`;
+      case "en-XA":
+        return `[ţĥé ƒöļðéŕ îš ûþ ţö ðáţé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the folder is up to date‬`;
+    }
+    return `the folder is up to date`;
+  }
+  function recordClosedMergeLine(input2) {
+    const line2 = input2.line;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${line2}.`;
+      case "cs":
+        return `${line2}.`;
+      case "de":
+        return `${line2}.`;
+      case "es":
+        return `${line2}.`;
+      case "fr":
+        return `${line2}.`;
+      case "ja":
+        return `${line2}。`;
+      case "ko":
+        return `${line2}.`;
+      case "pl":
+        return `${line2}.`;
+      case "pt-BR":
+        return `${line2}.`;
+      case "ru":
+        return `${line2}.`;
+      case "vi":
+        return `${line2}.`;
+      case "zh-Hans":
+        return `${line2}。`;
+      case "zh-Hant":
+        return `${line2}。`;
+      case "en-XA":
+        return `[${line2}. ~]`;
+      case "ar-XB":
+        return `${line2}‮.‬`;
+    }
+    return `${line2}.`;
+  }
+  function recordClosedMergeLineAt(input2) {
+    const line2 = input2.line;
+    const url = input2.url;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${line2}. ${url}`;
+      case "cs":
+        return `${line2}. ${url}`;
+      case "de":
+        return `${line2}. ${url}`;
+      case "es":
+        return `${line2}. ${url}`;
+      case "fr":
+        return `${line2}. ${url}`;
+      case "ja":
+        return `${line2}。${url}`;
+      case "ko":
+        return `${line2}. ${url}`;
+      case "pl":
+        return `${line2}. ${url}`;
+      case "pt-BR":
+        return `${line2}. ${url}`;
+      case "ru":
+        return `${line2}. ${url}`;
+      case "vi":
+        return `${line2}. ${url}`;
+      case "zh-Hans":
+        return `${line2}。${url}`;
+      case "zh-Hant":
+        return `${line2}。${url}`;
+      case "en-XA":
+        return `[${line2}. ${url} ~]`;
+      case "ar-XB":
+        return `${line2}‮. ‬${url}`;
+    }
+    return `${line2}. ${url}`;
+  }
+  function recordClosedMergeLineAtTold(input2) {
+    const line2 = input2.line;
+    const told = input2.told;
+    const url = input2.url;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${line2}. ${url} ${told}`;
+      case "cs":
+        return `${line2}. ${url} ${told}`;
+      case "de":
+        return `${line2}. ${url} ${told}`;
+      case "es":
+        return `${line2}. ${url} ${told}`;
+      case "fr":
+        return `${line2}. ${url} ${told}`;
+      case "ja":
+        return `${line2}。${url} ${told}`;
+      case "ko":
+        return `${line2}. ${url} ${told}`;
+      case "pl":
+        return `${line2}. ${url} ${told}`;
+      case "pt-BR":
+        return `${line2}. ${url} ${told}`;
+      case "ru":
+        return `${line2}. ${url} ${told}`;
+      case "vi":
+        return `${line2}. ${url} ${told}`;
+      case "zh-Hans":
+        return `${line2}。${url} ${told}`;
+      case "zh-Hant":
+        return `${line2}。${url} ${told}`;
+      case "en-XA":
+        return `[${line2}. ${url} ${told} ~]`;
+      case "ar-XB":
+        return `${line2}‮. ‬${url}‮ ‬${told}`;
+    }
+    return `${line2}. ${url} ${told}`;
+  }
+  function recordClosedMergeLineTold(input2) {
+    const line2 = input2.line;
+    const told = input2.told;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${line2}. ${told}`;
+      case "cs":
+        return `${line2}. ${told}`;
+      case "de":
+        return `${line2}. ${told}`;
+      case "es":
+        return `${line2}. ${told}`;
+      case "fr":
+        return `${line2}. ${told}`;
+      case "ja":
+        return `${line2}。${told}`;
+      case "ko":
+        return `${line2}. ${told}`;
+      case "pl":
+        return `${line2}. ${told}`;
+      case "pt-BR":
+        return `${line2}. ${told}`;
+      case "ru":
+        return `${line2}. ${told}`;
+      case "vi":
+        return `${line2}. ${told}`;
+      case "zh-Hans":
+        return `${line2}。${told}`;
+      case "zh-Hant":
+        return `${line2}。${told}`;
+      case "en-XA":
+        return `[${line2}. ${told} ~]`;
+      case "ar-XB":
+        return `${line2}‮. ‬${told}`;
+    }
+    return `${line2}. ${told}`;
+  }
+  function recordClosedMergeMergedOn(input2) {
+    const change = input2.change;
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج ${change} على ${place}.`;
+      case "cs":
+        return `Změna ${change} sloučena ve službě ${place}.`;
+      case "de":
+        return `${change} auf ${place} zusammengeführt.`;
+      case "es":
+        return `Se fusionó ${change} en ${place}.`;
+      case "fr":
+        return `${change} fusionnée sur ${place}.`;
+      case "ja":
+        return `${place} で ${change} をマージしました。`;
+      case "ko":
+        return `${place}에서 ${change} 병합됨.`;
+      case "pl":
+        return `Scalono ${change} w serwisie ${place}.`;
+      case "pt-BR":
+        return `${change} mesclada no ${place}.`;
+      case "ru":
+        return `Слит ${change} на ${place}.`;
+      case "vi":
+        return `Đã gộp ${change} trên ${place}.`;
+      case "zh-Hans":
+        return `已在 ${place} 上合并 ${change}。`;
+      case "zh-Hant":
+        return `已在 ${place} 合併 ${change}。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð ${change} öñ ${place}. ~~~~]`;
+      case "ar-XB":
+        return `‮Merged ‬${change}‮ on ‬${place}‮.‬`;
+    }
+    return `Merged ${change} on ${place}.`;
+  }
+  function recordClosedMergeMergedOnHost(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج ${change} على مستضيف المشروع.`;
+      case "cs":
+        return `Změna ${change} sloučena u hostitele projektu.`;
+      case "de":
+        return `${change} beim Host des Projekts zusammengeführt.`;
+      case "es":
+        return `Se fusionó ${change} en el sitio que aloja el proyecto.`;
+      case "fr":
+        return `${change} fusionnée chez l’hébergeur du projet.`;
+      case "ja":
+        return `プロジェクトのホストで ${change} をマージしました。`;
+      case "ko":
+        return `프로젝트 호스트에서 ${change} 병합됨.`;
+      case "pl":
+        return `Scalono ${change} na hostingu projektu.`;
+      case "pt-BR":
+        return `${change} mesclada no host do projeto.`;
+      case "ru":
+        return `Слит ${change} на хостинге проекта.`;
+      case "vi":
+        return `Đã gộp ${change} trên máy chủ dự án.`;
+      case "zh-Hans":
+        return `已在项目的托管平台上合并 ${change}。`;
+      case "zh-Hant":
+        return `已在專案的主機上合併 ${change}。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð ${change} öñ ţĥé þŕöĵéçţ'š ĥöšţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged ‬${change}‮ on the project's host.‬`;
+    }
+    return `Merged ${change} on the project's host.`;
+  }
+  function recordClosedMergeMergedOnHostTold(input2) {
+    const change = input2.change;
+    const told = input2.told;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج ${change} على مستضيف المشروع. ${told}`;
+      case "cs":
+        return `Změna ${change} sloučena u hostitele projektu. ${told}`;
+      case "de":
+        return `${change} beim Host des Projekts zusammengeführt. ${told}`;
+      case "es":
+        return `Se fusionó ${change} en el sitio que aloja el proyecto. ${told}`;
+      case "fr":
+        return `${change} fusionnée chez l’hébergeur du projet. ${told}`;
+      case "ja":
+        return `プロジェクトのホストで ${change} をマージしました。${told}`;
+      case "ko":
+        return `프로젝트 호스트에서 ${change} 병합됨. ${told}`;
+      case "pl":
+        return `Scalono ${change} na hostingu projektu. ${told}`;
+      case "pt-BR":
+        return `${change} mesclada no host do projeto. ${told}`;
+      case "ru":
+        return `Слит ${change} на хостинге проекта. ${told}`;
+      case "vi":
+        return `Đã gộp ${change} trên máy chủ dự án. ${told}`;
+      case "zh-Hans":
+        return `已在项目的托管平台上合并 ${change}。${told}`;
+      case "zh-Hant":
+        return `已在專案的主機上合併 ${change}。${told}`;
+      case "en-XA":
+        return `[Ṁéŕĝéð ${change} öñ ţĥé þŕöĵéçţ'š ĥöšţ. ${told} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged ‬${change}‮ on the project's host. ‬${told}`;
+    }
+    return `Merged ${change} on the project's host. ${told}`;
+  }
+  function recordClosedMergeMergedOnTold(input2) {
+    const change = input2.change;
+    const place = input2.place;
+    const told = input2.told;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج ${change} على ${place}. ${told}`;
+      case "cs":
+        return `Změna ${change} sloučena ve službě ${place}. ${told}`;
+      case "de":
+        return `${change} auf ${place} zusammengeführt. ${told}`;
+      case "es":
+        return `Se fusionó ${change} en ${place}. ${told}`;
+      case "fr":
+        return `${change} fusionnée sur ${place}. ${told}`;
+      case "ja":
+        return `${place} で ${change} をマージしました。${told}`;
+      case "ko":
+        return `${place}에서 ${change} 병합됨. ${told}`;
+      case "pl":
+        return `Scalono ${change} w serwisie ${place}. ${told}`;
+      case "pt-BR":
+        return `${change} mesclada no ${place}. ${told}`;
+      case "ru":
+        return `Слит ${change} на ${place}. ${told}`;
+      case "vi":
+        return `Đã gộp ${change} trên ${place}. ${told}`;
+      case "zh-Hans":
+        return `已在 ${place} 上合并 ${change}。${told}`;
+      case "zh-Hant":
+        return `已在 ${place} 合併 ${change}。${told}`;
+      case "en-XA":
+        return `[Ṁéŕĝéð ${change} öñ ${place}. ${told} ~~~~~]`;
+      case "ar-XB":
+        return `‮Merged ‬${change}‮ on ‬${place}‮. ‬${told}`;
+    }
+    return `Merged ${change} on ${place}. ${told}`;
+  }
+  function recordClosedMergePullRequestClosed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب السحب مغلق`;
+      case "cs":
+        return `pull request je uzavřen`;
+      case "de":
+        return `der Pull Request ist geschlossen`;
+      case "es":
+        return `la solicitud de incorporación de cambios está cerrada`;
+      case "fr":
+        return `la demande de tirage est fermée`;
+      case "ja":
+        return `プルリクエストは閉じられています`;
+      case "ko":
+        return `끌어오기 요청이 닫힘`;
+      case "pl":
+        return `pull request jest zamknięty`;
+      case "pt-BR":
+        return `a solicitação de pull está fechada`;
+      case "ru":
+        return `пул-реквест закрыт`;
+      case "vi":
+        return `pull request đã đóng`;
+      case "zh-Hans":
+        return `拉取请求已关闭`;
+      case "zh-Hant":
+        return `pull request 已關閉`;
+      case "en-XA":
+        return `[ţĥé þûļļ ŕéǫûéšţ îš çļöšéð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the pull request is closed‬`;
+    }
+    return `the pull request is closed`;
+  }
+  function recordClosedMergeTitleOn(input2) {
+    const place = input2.place;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمجت «${title}» على ${place}.`;
+      case "cs":
+        return `Sloučeno „${title}“ ve službě ${place}.`;
+      case "de":
+        return `„${title}“ auf ${place} zusammengeführt.`;
+      case "es":
+        return `Se fusionó «${title}» en ${place}.`;
+      case "fr":
+        return `« ${title} » fusionnée sur ${place}.`;
+      case "ja":
+        return `${place} で「${title}」をマージしました。`;
+      case "ko":
+        return `${place}에서 "${title}" 병합됨.`;
+      case "pl":
+        return `Scalono „${title}” w serwisie ${place}.`;
+      case "pt-BR":
+        return `Mesclou “${title}” no ${place}.`;
+      case "ru":
+        return `Слито «${title}» на ${place}.`;
+      case "vi":
+        return `Đã gộp “${title}” trên ${place}.`;
+      case "zh-Hans":
+        return `已在 ${place} 上合并“${title}”。`;
+      case "zh-Hant":
+        return `已在 ${place} 合併「${title}」。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð "${title}" öñ ${place}. ~~~~~]`;
+      case "ar-XB":
+        return `‮Merged "‬${title}‮" on ‬${place}‮.‬`;
+    }
+    return `Merged "${title}" on ${place}.`;
+  }
+  function recordClosedMergeTitleWhereItLives(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمجت «${title}» حيث يُستضاف المشروع.`;
+      case "cs":
+        return `Sloučeno „${title}“ tam, kde projekt sídlí.`;
+      case "de":
+        return `„${title}“ dort zusammengeführt, wo das Projekt liegt.`;
+      case "es":
+        return `Se fusionó «${title}» donde se aloja el proyecto.`;
+      case "fr":
+        return `« ${title} » fusionnée là où le projet est hébergé.`;
+      case "ja":
+        return `プロジェクトの保管先で「${title}」をマージしました。`;
+      case "ko":
+        return `프로젝트가 있는 곳에서 "${title}" 병합됨.`;
+      case "pl":
+        return `Scalono „${title}” tam, gdzie znajduje się projekt.`;
+      case "pt-BR":
+        return `Mesclou “${title}” onde o projeto fica.`;
+      case "ru":
+        return `Слито «${title}» там, где размещён проект.`;
+      case "vi":
+        return `Đã gộp “${title}” tại nơi lưu trữ dự án.`;
+      case "zh-Hans":
+        return `已在项目托管处合并“${title}”。`;
+      case "zh-Hant":
+        return `已在專案所在處合併「${title}」。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð "${title}" ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged "‬${title}‮" where the project lives.‬`;
+    }
+    return `Merged "${title}" where the project lives.`;
   }
   function recordClosedMerged() {
     switch (currentLanguage()) {
@@ -130718,6 +131514,464 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `released through an external process`;
   }
+  function recordClosedReviewPassed(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المراجعة ناجحة - ${title}`;
+      case "cs":
+        return `posouzení prošlo – ${title}`;
+      case "de":
+        return `Review bestanden – ${title}`;
+      case "es":
+        return `revisión superada - ${title}`;
+      case "fr":
+        return `revue réussie – ${title}`;
+      case "ja":
+        return `レビューに合格 - 「${title}」`;
+      case "ko":
+        return `검토를 통과함 - ${title}`;
+      case "pl":
+        return `recenzja zaliczona – ${title}`;
+      case "pt-BR":
+        return `revisão aprovada - ${title}`;
+      case "ru":
+        return `ревью пройдено — задача «${title}»`;
+      case "vi":
+        return `đã qua rà soát - ${title}`;
+      case "zh-Hans":
+        return `审查已通过——${title}`;
+      case "zh-Hant":
+        return `審查已通過：${title}`;
+      case "en-XA":
+        return `[ŕéṽîéŵ þáššéð - ${title} ~~~~~~]`;
+      case "ar-XB":
+        return `‮review passed - ‬${title}`;
+    }
+    return `review passed - ${title}`;
+  }
+  function recordClosedReviewPlanBlocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متعذّر`;
+      case "cs":
+        return `blokováno`;
+      case "de":
+        return `blockiert`;
+      case "es":
+        return `bloqueada`;
+      case "fr":
+        return `bloqué`;
+      case "ja":
+        return `続行できず`;
+      case "ko":
+        return `막힘`;
+      case "pl":
+        return `zablokowana`;
+      case "pt-BR":
+        return `bloqueada`;
+      case "ru":
+        return `заблокирована`;
+      case "vi":
+        return `bị chặn`;
+      case "zh-Hans":
+        return `受阻`;
+      case "zh-Hant":
+        return `受阻`;
+      case "en-XA":
+        return `[ƀļöçķéð ~~~]`;
+      case "ar-XB":
+        return `‮blocked‬`;
+    }
+    return `blocked`;
+  }
+  function recordClosedReviewPlanClear() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سليمة`;
+      case "cs":
+        return `bez výhrad`;
+      case "de":
+        return `ohne Befund`;
+      case "es":
+        return `sin hallazgos`;
+      case "fr":
+        return `rien à signaler`;
+      case "ja":
+        return `問題なし`;
+      case "ko":
+        return `문제 없음`;
+      case "pl":
+        return `bez zastrzeżeń`;
+      case "pt-BR":
+        return `sem ressalvas`;
+      case "ru":
+        return `замечаний нет`;
+      case "vi":
+        return `không có vấn đề`;
+      case "zh-Hans":
+        return `没有问题`;
+      case "zh-Hant":
+        return `沒有問題`;
+      case "en-XA":
+        return `[çļéáŕ ~~]`;
+      case "ar-XB":
+        return `‮clear‬`;
+    }
+    return `clear`;
+  }
+  function recordClosedReviewPlanCritiqued(input2) {
+    const verdict = input2.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقدت الخطة: ${verdict}`;
+      case "cs":
+        return `kritika plánu: ${verdict}`;
+      case "de":
+        return `Plan kritisiert: ${verdict}`;
+      case "es":
+        return `criticó el plan: ${verdict}`;
+      case "fr":
+        return `plan critiqué : ${verdict}`;
+      case "ja":
+        return `プランを批評しました：${verdict}`;
+      case "ko":
+        return `계획을 비평함: ${verdict}`;
+      case "pl":
+        return `krytyka planu: ${verdict}`;
+      case "pt-BR":
+        return `crítica do plano: ${verdict}`;
+      case "ru":
+        return `критика плана: ${verdict}`;
+      case "vi":
+        return `đã phản biện kế hoạch: ${verdict}`;
+      case "zh-Hans":
+        return `已评审计划：${verdict}`;
+      case "zh-Hant":
+        return `已評審計畫：${verdict}`;
+      case "en-XA":
+        return `[çŕîţîǫûéð ţĥé þļáñ: ${verdict} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮critiqued the plan: ‬${verdict}`;
+    }
+    return `critiqued the plan: ${verdict}`;
+  }
+  function recordClosedReviewPlanFindings() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توجد ملاحظات`;
+      case "cs":
+        return `zjištění`;
+      case "de":
+        return `mit Befunden`;
+      case "es":
+        return `con hallazgos`;
+      case "fr":
+        return `des constats`;
+      case "ja":
+        return `指摘あり`;
+      case "ko":
+        return `지적 사항 있음`;
+      case "pl":
+        return `są zastrzeżenia`;
+      case "pt-BR":
+        return `com apontamentos`;
+      case "ru":
+        return `есть замечания`;
+      case "vi":
+        return `có phát hiện`;
+      case "zh-Hans":
+        return `有发现`;
+      case "zh-Hant":
+        return `有發現`;
+      case "en-XA":
+        return `[ƒîñðîñĝš ~~~]`;
+      case "ar-XB":
+        return `‮findings‬`;
+    }
+    return `findings`;
+  }
+  function recordClosedReviewPlanNoVerdict() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا حكم`;
+      case "cs":
+        return `bez verdiktu`;
+      case "de":
+        return `kein Urteil`;
+      case "es":
+        return `sin veredicto`;
+      case "fr":
+        return `aucun verdict`;
+      case "ja":
+        return `判定なし`;
+      case "ko":
+        return `판정 없음`;
+      case "pl":
+        return `bez werdyktu`;
+      case "pt-BR":
+        return `sem veredito`;
+      case "ru":
+        return `без вердикта`;
+      case "vi":
+        return `không có kết luận`;
+      case "zh-Hans":
+        return `没有结论`;
+      case "zh-Hant":
+        return `沒有結論`;
+      case "en-XA":
+        return `[ñö ṽéŕðîçţ ~~~~]`;
+      case "ar-XB":
+        return `‮no verdict‬`;
+    }
+    return `no verdict`;
+  }
+  function recordClosedReviewRepairAssessed(input2) {
+    const verdict = input2.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيّمت الإصلاح: ${verdict}`;
+      case "cs":
+        return `posouzení opravy: ${verdict}`;
+      case "de":
+        return `Reparatur bewertet: ${verdict}`;
+      case "es":
+        return `evaluó la reparación: ${verdict}`;
+      case "fr":
+        return `réparation évaluée : ${verdict}`;
+      case "ja":
+        return `修復を評価しました：${verdict}`;
+      case "ko":
+        return `수정을 평가함: ${verdict}`;
+      case "pl":
+        return `oceniono naprawę: ${verdict}`;
+      case "pt-BR":
+        return `avaliou o reparo: ${verdict}`;
+      case "ru":
+        return `оценка исправления: ${verdict}`;
+      case "vi":
+        return `đã đánh giá bản sửa: ${verdict}`;
+      case "zh-Hans":
+        return `已评估修复：${verdict}`;
+      case "zh-Hant":
+        return `已評估修復：${verdict}`;
+      case "en-XA":
+        return `[áššéššéð ţĥé ŕéþáîŕ: ${verdict} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮assessed the repair: ‬${verdict}`;
+    }
+    return `assessed the repair: ${verdict}`;
+  }
+  function recordClosedReviewRepairChangedWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّر العمل`;
+      case "cs":
+        return `změněná práce`;
+      case "de":
+        return `Arbeit geändert`;
+      case "es":
+        return `trabajo modificado`;
+      case "fr":
+        return `travail approuvé modifié`;
+      case "ja":
+        return `承認済みの作業を変更`;
+      case "ko":
+        return `작업이 바뀜`;
+      case "pl":
+        return `zmienia pracę`;
+      case "pt-BR":
+        return `o trabalho aprovado mudou`;
+      case "ru":
+        return `работа изменена`;
+      case "vi":
+        return `đã thay đổi công việc`;
+      case "zh-Hans":
+        return `改动了已批准的工作`;
+      case "zh-Hant":
+        return `改動了工作`;
+      case "en-XA":
+        return `[çĥáñĝéð-ŵöŕķ ~~~~]`;
+      case "ar-XB":
+        return `‮changed-work‬`;
+    }
+    return `changed-work`;
+  }
+  function recordClosedReviewRepairNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أثر`;
+      case "cs":
+        return `žádné`;
+      case "de":
+        return `keine Auswirkung`;
+      case "es":
+        return `sin impacto`;
+      case "fr":
+        return `travail approuvé inchangé`;
+      case "ja":
+        return `影響なし`;
+      case "ko":
+        return `작업 변경 없음`;
+      case "pl":
+        return `bez wpływu na pracę`;
+      case "pt-BR":
+        return `sem impacto`;
+      case "ru":
+        return `работа не изменена`;
+      case "vi":
+        return `không ảnh hưởng`;
+      case "zh-Hans":
+        return `没有影响`;
+      case "zh-Hant":
+        return `沒有影響`;
+      case "en-XA":
+        return `[ñöñé ~~]`;
+      case "ar-XB":
+        return `‮none‬`;
+    }
+    return `none`;
+  }
+  function recordClosedReviewRepairUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير معروف`;
+      case "cs":
+        return `neznámé`;
+      case "de":
+        return `unklar`;
+      case "es":
+        return `impacto desconocido`;
+      case "fr":
+        return `indéterminé`;
+      case "ja":
+        return `不明`;
+      case "ko":
+        return `알 수 없음`;
+      case "pl":
+        return `wpływ nieznany`;
+      case "pt-BR":
+        return `impacto desconhecido`;
+      case "ru":
+        return `неизвестно`;
+      case "vi":
+        return `không rõ`;
+      case "zh-Hans":
+        return `无法确定`;
+      case "zh-Hant":
+        return `無法判斷`;
+      case "en-XA":
+        return `[ûñķñöŵñ ~~~]`;
+      case "ar-XB":
+        return `‮unknown‬`;
+    }
+    return `unknown`;
+  }
+  function recordClosedReviewRepairUnstated() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير مذكور`;
+      case "cs":
+        return `neuvedeno`;
+      case "de":
+        return `nicht angegeben`;
+      case "es":
+        return `sin indicar`;
+      case "fr":
+        return `non indiqué`;
+      case "ja":
+        return `記載なし`;
+      case "ko":
+        return `판정을 밝히지 않음`;
+      case "pl":
+        return `nie określono`;
+      case "pt-BR":
+        return `sem veredito`;
+      case "ru":
+        return `не указано`;
+      case "vi":
+        return `không nêu kết luận`;
+      case "zh-Hans":
+        return `未说明结论`;
+      case "zh-Hant":
+        return `未說明`;
+      case "en-XA":
+        return `[ûñšţáţéð ~~~]`;
+      case "ar-XB":
+        return `‮unstated‬`;
+    }
+    return `unstated`;
+  }
+  function recordClosedReviewSupersededNewerRepair() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد لازمة - حلّ إصلاح أحدث محل الإصلاح الذي قرأته`;
+      case "cs":
+        return `nahrazen – novější oprava nahradila tu, kterou četl`;
+      case "de":
+        return `ersetzt – eine neuere Reparatur hat die gelesene abgelöst`;
+      case "es":
+        return `reemplazada - una reparación más reciente sustituyó a la que leía`;
+      case "fr":
+        return `remplacée – une réparation plus récente a remplacé celle qu’elle lisait`;
+      case "ja":
+        return `置き換え済み - 読んでいた修復が新しい修復に置き換えられました`;
+      case "ko":
+        return `대체됨 - 읽던 수정을 더 새로운 수정이 대신함`;
+      case "pl":
+        return `zastąpione – odczytaną naprawę zastąpiła nowsza`;
+      case "pt-BR":
+        return `substituída - um reparo mais recente substituiu o que ela lia`;
+      case "ru":
+        return `заменена — более новое исправление заменило то, которое она читала`;
+      case "vi":
+        return `đã bị thay thế - một bản sửa mới hơn đã thay cho bản mà nó đã đọc`;
+      case "zh-Hans":
+        return `已无需继续——更新的修复取代了它读取的那次修复`;
+      case "zh-Hant":
+        return `已無需繼續，較新的修復取代了它讀取的那一個`;
+      case "en-XA":
+        return `[šûþéŕšéðéð - á ñéŵéŕ ŕéþáîŕ ŕéþļáçéð ţĥé öñé îţ ŕéáð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮superseded - a newer repair replaced the one it read‬`;
+    }
+    return `superseded - a newer repair replaced the one it read`;
+  }
+  function recordClosedReviewSupersededPastTime() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد لازمة - تجاوزت وقتها المحدد`;
+      case "cs":
+        return `nahrazen – překročil svůj čas`;
+      case "de":
+        return `ersetzt – sie hat ihre Zeit überschritten`;
+      case "es":
+        return `reemplazada - excedió su tiempo`;
+      case "fr":
+        return `remplacée – elle a dépassé son temps imparti`;
+      case "ja":
+        return `置き換え済み - 制限時間を過ぎました`;
+      case "ko":
+        return `대체됨 - 제한 시간을 넘김`;
+      case "pl":
+        return `zastąpione – przekroczyło swój czas`;
+      case "pt-BR":
+        return `substituída - passou do tempo limite`;
+      case "ru":
+        return `заменена — она не уложилась в отведённое время`;
+      case "vi":
+        return `đã bị thay thế - nó đã chạy quá thời gian cho phép`;
+      case "zh-Hans":
+        return `已无需继续——它运行超时了`;
+      case "zh-Hant":
+        return `已無需繼續，它超過了時限`;
+      case "en-XA":
+        return `[šûþéŕšéðéð - îţ ŕáñ þášţ îţš ţîɱé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮superseded - it ran past its time‬`;
+    }
+    return `superseded - it ran past its time`;
+  }
   function recordClosedScriptFinished() {
     switch (currentLanguage()) {
       case "ar":
@@ -130859,6 +132113,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `superseded`;
   }
+  function recordClosedTaskCheckedByFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحقّق منها نائب القبطان`;
+      case "cs":
+        return `Zkontroloval váš první důstojník`;
+      case "de":
+        return `Von deinem ersten Offizier geprüft`;
+      case "es":
+        return `Comprobada por tu primer oficial`;
+      case "fr":
+        return `Vérifiée par votre second`;
+      case "ja":
+        return `一等航海士が確認済み`;
+      case "ko":
+        return `일등항해사가 확인함`;
+      case "pl":
+        return `Sprawdzone przez twojego pierwszego oficera`;
+      case "pt-BR":
+        return `Conferida pelo seu imediato`;
+      case "ru":
+        return `Проверено вашим старпомом`;
+      case "vi":
+        return `Thuyền phó của bạn đã kiểm tra`;
+      case "zh-Hans":
+        return `已由你的大副核实`;
+      case "zh-Hant":
+        return `已由你的大副查證`;
+      case "en-XA":
+        return `[Çĥéçķéð ƀý ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checked by your first mate‬`;
+    }
+    return `Checked by your first mate`;
+  }
+  function recordClosedTaskConfirmedByYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أكّدتَها بنفسك`;
+      case "cs":
+        return `Potvrzeno vámi`;
+      case "de":
+        return `Von dir bestätigt`;
+      case "es":
+        return `Confirmada por ti`;
+      case "fr":
+        return `Confirmée par vous`;
+      case "ja":
+        return `あなたが確認済み`;
+      case "ko":
+        return `선장님이 확인함`;
+      case "pl":
+        return `Potwierdzone przez ciebie`;
+      case "pt-BR":
+        return `Confirmada por você`;
+      case "ru":
+        return `Подтверждено вами`;
+      case "vi":
+        return `Bạn đã xác nhận`;
+      case "zh-Hans":
+        return `已由你确认`;
+      case "zh-Hant":
+        return `已由你確認`;
+      case "en-XA":
+        return `[Çöñƒîŕɱéð ƀý ýöû ~~~~~~]`;
+      case "ar-XB":
+        return `‮Confirmed by you‬`;
+    }
+    return `Confirmed by you`;
+  }
+  function recordClosedTaskRanInTerminal() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُفّذت في الطرفية لديك`;
+      case "cs":
+        return `Spuštěno ve vašem terminálu`;
+      case "de":
+        return `In deinem Terminal ausgeführt`;
+      case "es":
+        return `Ejecutada en tu terminal`;
+      case "fr":
+        return `Exécutée dans votre terminal`;
+      case "ja":
+        return `あなたのターミナルで実行済み`;
+      case "ko":
+        return `터미널에서 실행함`;
+      case "pl":
+        return `Uruchomione w twoim terminalu`;
+      case "pt-BR":
+        return `Executada no seu terminal`;
+      case "ru":
+        return `Выполнено в вашем терминале`;
+      case "vi":
+        return `Đã chạy trong cửa sổ dòng lệnh của bạn`;
+      case "zh-Hans":
+        return `已在你的终端中运行`;
+      case "zh-Hant":
+        return `已在你的終端機中執行`;
+      case "en-XA":
+        return `[Ŕáñ îñ ýöûŕ ţéŕɱîñáļ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ran in your terminal‬`;
+    }
+    return `Ran in your terminal`;
+  }
   function recordClosedWithdrawn() {
     switch (currentLanguage()) {
       case "ar":
@@ -130893,6 +132252,138 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮withdrawn as obsolete‬`;
     }
     return `withdrawn as obsolete`;
+  }
+  function recordCompacted(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `طُوي ${count} حدث سابق`;
+          case "one":
+            return `طُوي ${count} حدث سابق`;
+          case "two":
+            return `طُوي ${count} حدثان سابقان`;
+          case "few":
+            return `طُوي ${count} أحداث سابقة`;
+          case "many":
+            return `طُوي ${count} حدثًا سابقًا`;
+          default:
+            return `طُوي ${count} حدث سابق`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} dřívější událost sbalena`;
+          case "few":
+            return `${count} dřívější události sbaleny`;
+          case "many":
+            return `${count} dřívější události sbaleno`;
+          default:
+            return `${count} dřívějších událostí sbaleno`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} früheres Ereignis zusammengefasst`;
+          default:
+            return `${count} frühere Ereignisse zusammengefasst`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} evento anterior plegado`;
+          case "many":
+            return `${count} de eventos anteriores plegados`;
+          default:
+            return `${count} eventos anteriores plegados`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} événement antérieur replié`;
+          case "many":
+            return `${count} événements antérieurs repliés`;
+          default:
+            return `${count} événements antérieurs repliés`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `以前の項目${count}件を折りたたみました`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `이전 항목 ${count}개를 접음`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `zwinięto ${count} wcześniejsze zdarzenie`;
+          case "few":
+            return `zwinięto ${count} wcześniejsze zdarzenia`;
+          case "many":
+            return `zwinięto ${count} wcześniejszych zdarzeń`;
+          default:
+            return `zwinięto ${count} wcześniejszego zdarzenia`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} evento anterior recolhido`;
+          case "many":
+            return `${count} eventos anteriores recolhidos`;
+          default:
+            return `${count} eventos anteriores recolhidos`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} более раннее событие свёрнуто`;
+          case "few":
+            return `${count} более ранних события свёрнуты`;
+          case "many":
+            return `${count} более ранних событий свёрнуто`;
+          default:
+            return `${count} более ранних события свёрнуты`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} sự kiện trước đó đã được thu gọn`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已折叠 ${count} 条较早的事件`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已收合 ${count} 項較早的事件`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} éáŕļîéŕ éṽéñţ ƒöļðéð ~~~~~~~]`;
+          default:
+            return `[${count} éáŕļîéŕ éṽéñţš ƒöļðéð ~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ earlier event folded‬`;
+          default:
+            return `${count}‮ earlier events folded‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} earlier event folded`;
+      default:
+        return `${count} earlier events folded`;
+    }
   }
   function recordComparedComputers() {
     switch (currentLanguage()) {
@@ -131534,6 +133025,221 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Changing reasoning to ‬${to}‮ when this turn ends.‬`;
     }
     return `Changing reasoning to ${to} when this turn ends.`;
+  }
+  function recordEscalatedFrom(input2) {
+    const attempt = input2.attempt;
+    const key = input2.key;
+    const tier = input2.tier;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحاولة ${attempt} بنموذج أقوى (${tier})، بعد ${key}`;
+      case "cs":
+        return `pokus ${attempt} se silnějším modelem (${tier}), po úkolu ${key}`;
+      case "de":
+        return `Versuch ${attempt} mit einem stärkeren Modell (Stufe ${tier}), nach ${key}`;
+      case "es":
+        return `intento ${attempt} con un modelo más potente (${tier}), tras ${key}`;
+      case "fr":
+        return `tentative ${attempt} avec un modèle plus puissant (${tier}), après ${key}`;
+      case "ja":
+        return `${key} に続き、より強力なモデル（${tier}）で${attempt}回目の試行`;
+      case "ko":
+        return `${key}에 이은 ${attempt}번째 시도, 더 강력한 모델(${tier}) 사용`;
+      case "pl":
+        return `próba ${attempt} z mocniejszym modelem (${tier}), po zadaniu ${key}`;
+      case "pt-BR":
+        return `tentativa ${attempt} com um modelo mais forte (${tier}), depois de ${key}`;
+      case "ru":
+        return `попытка ${attempt} с более сильной моделью (уровень «${tier}») после задачи ${key}`;
+      case "vi":
+        return `lần thử ${attempt} với mô hình mạnh hơn (mức ${tier}), sau ${key}`;
+      case "zh-Hans":
+        return `第 ${attempt} 次尝试，改用更强的模型（${tier}级别），接续 ${key}`;
+      case "zh-Hant":
+        return `接續 ${key}，以更強的模型（${tier}）進行第 ${attempt} 次嘗試`;
+      case "en-XA":
+        return `[áţţéɱþţ ${attempt} ŵîţĥ á šţŕöñĝéŕ ɱöðéļ (${tier}), áƒţéŕ ${key} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮attempt ‬${attempt}‮ with a stronger model (‬${tier}‮), after ‬${key}`;
+    }
+    return `attempt ${attempt} with a stronger model (${tier}), after ${key}`;
+  }
+  function recordEscalatedTierHigh() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صعبة`;
+      case "cs":
+        return `těžká`;
+      case "de":
+        return `Schwer`;
+      case "es":
+        return `difícil`;
+      case "fr":
+        return `difficile`;
+      case "ja":
+        return `難しい`;
+      case "ko":
+        return `어려움`;
+      case "pl":
+        return `trudne`;
+      case "pt-BR":
+        return `difícil`;
+      case "ru":
+        return `Сложная`;
+      case "vi":
+        return `Khó`;
+      case "zh-Hans":
+        return `困难`;
+      case "zh-Hant":
+        return `困難`;
+      case "en-XA":
+        return `[ĥîĝĥ ~~]`;
+      case "ar-XB":
+        return `‮high‬`;
+    }
+    return `high`;
+  }
+  function recordEscalatedTierLow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بسيطة`;
+      case "cs":
+        return `jednoduchá`;
+      case "de":
+        return `Einfach`;
+      case "es":
+        return `simple`;
+      case "fr":
+        return `simple`;
+      case "ja":
+        return `簡単`;
+      case "ko":
+        return `간단`;
+      case "pl":
+        return `proste`;
+      case "pt-BR":
+        return `simples`;
+      case "ru":
+        return `Простая`;
+      case "vi":
+        return `Đơn giản`;
+      case "zh-Hans":
+        return `简单`;
+      case "zh-Hant":
+        return `簡單`;
+      case "en-XA":
+        return `[ļöŵ ~]`;
+      case "ar-XB":
+        return `‮low‬`;
+    }
+    return `low`;
+  }
+  function recordEscalatedTierMedium() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عادية`;
+      case "cs":
+        return `běžná`;
+      case "de":
+        return `Normal`;
+      case "es":
+        return `normal`;
+      case "fr":
+        return `normale`;
+      case "ja":
+        return `普通`;
+      case "ko":
+        return `보통`;
+      case "pl":
+        return `zwykłe`;
+      case "pt-BR":
+        return `normal`;
+      case "ru":
+        return `Обычная`;
+      case "vi":
+        return `Thường`;
+      case "zh-Hans":
+        return `普通`;
+      case "zh-Hant":
+        return `普通`;
+      case "en-XA":
+        return `[ɱéðîûɱ ~~]`;
+      case "ar-XB":
+        return `‮medium‬`;
+    }
+    return `medium`;
+  }
+  function recordEscalatedTierPremium() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عند الطلب`;
+      case "cs":
+        return `na vyžádání`;
+      case "de":
+        return `Auf Abruf`;
+      case "es":
+        return `bajo demanda`;
+      case "fr":
+        return `à la demande`;
+      case "ja":
+        return `オンデマンド`;
+      case "ko":
+        return `온디맨드`;
+      case "pl":
+        return `na żądanie`;
+      case "pt-BR":
+        return `sob demanda`;
+      case "ru":
+        return `По запросу`;
+      case "vi":
+        return `Theo yêu cầu`;
+      case "zh-Hans":
+        return `按需`;
+      case "zh-Hant":
+        return `隨需`;
+      case "en-XA":
+        return `[þŕéɱîûɱ ~~~]`;
+      case "ar-XB":
+        return `‮premium‬`;
+    }
+    return `premium`;
+  }
+  function recordEscalatedTo(input2) {
+    const key = input2.key;
+    const tier = input2.tier;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُقلت إلى نموذج أقوى (${tier}) بعد مراجعة القبطان - تستمر باسم ${key}`;
+      case "cs":
+        return `přesunut na silnější model (${tier}) po posouzení kapitánem – pokračuje jako ${key}`;
+      case "de":
+        return `nach dem Review des Kapitäns zu einem stärkeren Modell (Stufe ${tier}) gewechselt – geht weiter als ${key}`;
+      case "es":
+        return `pasó a un modelo más potente (${tier}) tras la revisión del capitán - continúa como ${key}`;
+      case "fr":
+        return `passée à un modèle plus puissant (${tier}) après la revue du capitaine – se poursuit sous ${key}`;
+      case "ja":
+        return `あなたのレビューを受けて、より強力なモデル（${tier}）に移行しました - ${key} として続行します`;
+      case "ko":
+        return `선장님의 검토 후 더 강력한 모델(${tier})로 옮김 - ${key}에서 이어서 진행`;
+      case "pl":
+        return `przeniesione na mocniejszy model (${tier}) po twojej recenzji – kontynuowane jako zadanie ${key}`;
+      case "pt-BR":
+        return `passou para um modelo mais forte (${tier}) depois da revisão do capitão - continua como ${key}`;
+      case "ru":
+        return `переведена на более сильную модель (уровень «${tier}») после ревью капитана — продолжается как задача ${key}`;
+      case "vi":
+        return `đã chuyển sang mô hình mạnh hơn (mức ${tier}) sau lượt rà soát của thuyền trưởng - tiếp tục ở ${key}`;
+      case "zh-Hans":
+        return `船长审查后改用更强的模型（${tier}级别）——以 ${key} 继续`;
+      case "zh-Hant":
+        return `船長審查後已改用更強的模型（${tier}），由 ${key} 接續`;
+      case "en-XA":
+        return `[ɱöṽéð ţö á šţŕöñĝéŕ ɱöðéļ (${tier}) áƒţéŕ ţĥé çáþţáîñ'š ŕéṽîéŵ - çöñţîñûéš áš ${key} ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮moved to a stronger model (‬${tier}‮) after the captain's review - continues as ‬${key}`;
+    }
+    return `moved to a stronger model (${tier}) after the captain's review - continues as ${key}`;
   }
   function recordFactBranch() {
     switch (currentLanguage()) {
@@ -135027,6 +136733,116 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Moved from ${from} to ${to}.`;
   }
+  function recordMovedJoined(input2) {
+    const key = input2.key;
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انضمت إلى ${project}، واحتفظت بـ ${key}`;
+      case "cs":
+        return `přidán do projektu ${project}, zůstává úkolem ${key}`;
+      case "de":
+        return `in ${project} übernommen, behält ${key}`;
+      case "es":
+        return `se unió a ${project} y conserva ${key}`;
+      case "fr":
+        return `a rejoint ${project} et garde ${key}`;
+      case "ja":
+        return `${key} のまま ${project} に加わりました`;
+      case "ko":
+        return `${project} 프로젝트에 합류함, ${key} 유지`;
+      case "pl":
+        return `dołączyło do projektu ${project} z zachowaniem numeru ${key}`;
+      case "pt-BR":
+        return `entrou em ${project}, mantendo ${key}`;
+      case "ru":
+        return `вошла в проект ${project} и осталась задачей ${key}`;
+      case "vi":
+        return `đã chuyển vào dự án ${project}, vẫn giữ ${key}`;
+      case "zh-Hans":
+        return `已加入 ${project}，保留 ${key}`;
+      case "zh-Hant":
+        return `已加入 ${project}，保留 ${key}`;
+      case "en-XA":
+        return `[ĵöîñéð ${project}, ķééþîñĝ ${key} ~~~~~~]`;
+      case "ar-XB":
+        return `‮joined ‬${project}‮, keeping ‬${key}`;
+    }
+    return `joined ${project}, keeping ${key}`;
+  }
+  function recordMovedJoinedWith(input2) {
+    const key = input2.key;
+    const project = input2.project;
+    const repository = input2.repository;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انضمت إلى ${project} ومعها ${repository}، واحتفظت بـ ${key}`;
+      case "cs":
+        return `přidán do projektu ${project} s repozitářem ${repository}, zůstává úkolem ${key}`;
+      case "de":
+        return `mit ${repository} in ${project} übernommen, behält ${key}`;
+      case "es":
+        return `se unió a ${project} con ${repository} y conserva ${key}`;
+      case "fr":
+        return `a rejoint ${project} avec ${repository} et garde ${key}`;
+      case "ja":
+        return `${key} のまま、${repository} とともに ${project} に加わりました`;
+      case "ko":
+        return `${repository} 저장소와 함께 ${project} 프로젝트에 합류함, ${key} 유지`;
+      case "pl":
+        return `dołączyło do projektu ${project} wraz z repozytorium ${repository}, z zachowaniem numeru ${key}`;
+      case "pt-BR":
+        return `entrou em ${project} com ${repository}, mantendo ${key}`;
+      case "ru":
+        return `вошла в проект ${project} вместе с репозиторием ${repository} и осталась задачей ${key}`;
+      case "vi":
+        return `đã chuyển vào dự án ${project} cùng kho lưu trữ ${repository}, vẫn giữ ${key}`;
+      case "zh-Hans":
+        return `已连同 ${repository} 加入 ${project}，保留 ${key}`;
+      case "zh-Hant":
+        return `已隨 ${repository} 加入 ${project}，保留 ${key}`;
+      case "en-XA":
+        return `[ĵöîñéð ${project} ŵîţĥ ${repository}, ķééþîñĝ ${key} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮joined ‬${project}‮ with ‬${repository}‮, keeping ‬${key}`;
+    }
+    return `joined ${project} with ${repository}, keeping ${key}`;
+  }
+  function recordMovedNoParent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد تحت مهمة أم`;
+      case "cs":
+        return `už není pod nadřazeným úkolem`;
+      case "de":
+        return `nicht mehr unter einer übergeordneten Aufgabe`;
+      case "es":
+        return `ya no está bajo una tarea principal`;
+      case "fr":
+        return `n’a plus de tâche parente`;
+      case "ja":
+        return `親タスクの配下ではなくなりました`;
+      case "ko":
+        return `더 이상 상위 작업 아래에 있지 않음`;
+      case "pl":
+        return `nie ma już zadania nadrzędnego`;
+      case "pt-BR":
+        return `não está mais sob uma tarefa principal`;
+      case "ru":
+        return `больше не входит в родительскую задачу`;
+      case "vi":
+        return `không còn nằm dưới tác vụ cha nào`;
+      case "zh-Hans":
+        return `已不再位于上级任务之下`;
+      case "zh-Hant":
+        return `不再位於上層任務之下`;
+      case "en-XA":
+        return `[ñö ļöñĝéŕ ûñðéŕ á þáŕéñţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮no longer under a parent‬`;
+    }
+    return `no longer under a parent`;
+  }
   function recordMovedTo(input2) {
     const to = input2.to;
     switch (currentLanguage()) {
@@ -135062,6 +136878,12784 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Moved to ‬${to}‮.‬`;
     }
     return `Moved to ${to}.`;
+  }
+  function recordMovedToProject(input2) {
+    const key = input2.key;
+    const project = input2.project;
+    const was = input2.was;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُقلت إلى ${project} باسم ${key} (كانت ${was})`;
+      case "cs":
+        return `přesunut do projektu ${project} jako ${key} (dříve ${was})`;
+      case "de":
+        return `als ${key} in ${project} verschoben (vorher ${was})`;
+      case "es":
+        return `se movió a ${project} como ${key} (antes ${was})`;
+      case "fr":
+        return `déplacée vers ${project} sous ${key} (auparavant ${was})`;
+      case "ja":
+        return `${key} として ${project} に移動しました（以前は ${was}）`;
+      case "ko":
+        return `${project} 프로젝트로 옮김, 이제 ${key} (이전 ${was})`;
+      case "pl":
+        return `przeniesione do projektu ${project} jako zadanie ${key} (wcześniej ${was})`;
+      case "pt-BR":
+        return `mudou para ${project} como ${key} (era ${was})`;
+      case "ru":
+        return `перенесена в проект ${project} как задача ${key} (была ${was})`;
+      case "vi":
+        return `đã chuyển sang dự án ${project} thành ${key} (trước đây là ${was})`;
+      case "zh-Hans":
+        return `已移到 ${project}，编号为 ${key}（原为 ${was}）`;
+      case "zh-Hant":
+        return `已移到 ${project}，編號為 ${key}（原為 ${was}）`;
+      case "en-XA":
+        return `[ɱöṽéð ţö ${project} áš ${key} (ŵáš ${was}) ~~~~~~~]`;
+      case "ar-XB":
+        return `‮moved to ‬${project}‮ as ‬${key}‮ (was ‬${was}‮)‬`;
+    }
+    return `moved to ${project} as ${key} (was ${was})`;
+  }
+  function recordMovedUnder(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أصبحت تحت «${title}» (${key})`;
+      case "cs":
+        return `nyní pod úkolem „${title}“ (${key})`;
+      case "de":
+        return `jetzt unter „${title}“ (${key})`;
+      case "es":
+        return `ahora está bajo «${title}» (${key})`;
+      case "fr":
+        return `fait désormais partie de « ${title} » (${key})`;
+      case "ja":
+        return `「${title}」（${key}）の配下になりました`;
+      case "ko":
+        return `이제 "${title}" (${key}) 아래에 있음`;
+      case "pl":
+        return `teraz jest częścią zadania „${title}” (${key})`;
+      case "pt-BR":
+        return `agora sob “${title}” (${key})`;
+      case "ru":
+        return `теперь входит в задачу «${title}» (${key})`;
+      case "vi":
+        return `giờ nằm dưới “${title}” (${key})`;
+      case "zh-Hans":
+        return `现在位于“${title}”（${key}）之下`;
+      case "zh-Hant":
+        return `現在位於「${title}」（${key}）之下`;
+      case "en-XA":
+        return `[ñöŵ ûñðéŕ "${title}" (${key}) ~~~~~]`;
+      case "ar-XB":
+        return `‮now under "‬${title}‮" (‬${key}‮)‬`;
+    }
+    return `now under "${title}" (${key})`;
+  }
+  function recordNoteCrewAnotherComputer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاسوب آخر`;
+      case "cs":
+        return `jiný počítač`;
+      case "de":
+        return `einem anderen Computer`;
+      case "es":
+        return `otra computadora`;
+      case "fr":
+        return `un autre ordinateur`;
+      case "ja":
+        return `別のコンピューター`;
+      case "ko":
+        return `다른 컴퓨터`;
+      case "pl":
+        return `inny komputer`;
+      case "pt-BR":
+        return `outro computador`;
+      case "ru":
+        return `другой компьютер`;
+      case "vi":
+        return `một máy tính khác`;
+      case "zh-Hans":
+        return `另一台电脑`;
+      case "zh-Hant":
+        return `另一台電腦`;
+      case "en-XA":
+        return `[áñöţĥéŕ çöɱþûţéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮another computer‬`;
+    }
+    return `another computer`;
+  }
+  function recordNoteCrewAnsweredAskAgain(input2) {
+    const tool = input2.tool;
+    const waited = input2.waited;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردّ التطبيق على ${tool} بـ «اسأل مجددًا» نيابةً عن فرد الطاقم: بقي بلا إجابة طوال ${waited}`;
+      case "cs":
+        return `za člena posádky odpověděl na ${tool} „zeptat se znovu“: po dobu ${waited} neměl žádnou odpověď`;
+      case "de":
+        return `${tool} für das Crewmitglied mit „erneut fragen“ beantwortet: seit ${waited} ohne Antwort`;
+      case "es":
+        return `respondió «volver a preguntar» a ${tool} en nombre del tripulante: llevaba ${waited} sin respuesta`;
+      case "fr":
+        return `a répondu « redemander » à ${tool} pour l’équipier : l’appel restait sans réponse depuis ${waited}`;
+      case "ja":
+        return `乗組員に代わって ${tool} に「もう一度尋ねてください」と応答しました：${waited} の間、応答がありませんでした`;
+      case "ko":
+        return `${waited} 동안 답이 없어 선원 대신 ${tool}에 "다시 요청"으로 답했어요`;
+      case "pl":
+        return `na wywołanie ${tool} odpowiedziano członkowi załogi „zapytaj ponownie”: przez ${waited} nie było odpowiedzi`;
+      case "pt-BR":
+        return `respondeu a ${tool} com “pergunte de novo” pelo tripulante: estava sem resposta havia ${waited}`;
+      case "ru":
+        return `приложение ответило на вызов ${tool} члена экипажа: «спросите ещё раз», потому что ответа не было ${waited}`;
+      case "vi":
+        return `đã trả lời ${tool} bằng “hỏi lại” thay cho thủy thủ: sau ${waited} vẫn chưa có câu trả lời`;
+      case "zh-Hans":
+        return `已代船员以“再问一次”答复 ${tool}：它在 ${waited} 内都没有答案`;
+      case "zh-Hant":
+        return `已替船員以「再問一次」回應 ${tool}：它已 ${waited} 沒有答覆`;
+      case "en-XA":
+        return `[áñšŵéŕéð ${tool} "ášķ áĝáîñ" ƒöŕ ţĥé çŕéŵɱáţé: îţ ĥáð ñö áñšŵéŕ ƒöŕ ${waited} ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮answered ‬${tool}‮ "ask again" for the crewmate: it had no answer for ‬${waited}`;
+    }
+    return `answered ${tool} "ask again" for the crewmate: it had no answer for ${waited}`;
+  }
+  function recordNoteCrewAnsweringAgain(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `جارٍ الرد من جديد بعد ${count} محاولة فاشلة لدى مزوّده`;
+          case "one":
+            return `جارٍ الرد من جديد بعد ${count} محاولة فاشلة لدى مزوّده`;
+          case "two":
+            return `جارٍ الرد من جديد بعد ${count} محاولتين فاشلتين لدى مزوّده`;
+          case "few":
+            return `جارٍ الرد من جديد بعد ${count} محاولات فاشلة لدى مزوّده`;
+          case "many":
+            return `جارٍ الرد من جديد بعد ${count} محاولةً فاشلةً لدى مزوّده`;
+          default:
+            return `جارٍ الرد من جديد بعد ${count} محاولة فاشلة لدى مزوّده`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Odpovídá znovu po ${count} neúspěšném pokusu u svého poskytovatele`;
+          case "few":
+            return `Odpovídá znovu po ${count} neúspěšných pokusech u svého poskytovatele`;
+          case "many":
+            return `Odpovídá znovu po ${count} neúspěšného pokusu u svého poskytovatele`;
+          default:
+            return `Odpovídá znovu po ${count} neúspěšných pokusech u svého poskytovatele`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Antwortet erneut nach ${count} fehlgeschlagenem Versuch bei seinem Anbieter`;
+          default:
+            return `Antwortet erneut nach ${count} fehlgeschlagenen Versuchen bei seinem Anbieter`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Respondiendo de nuevo tras ${count} intento fallido en su proveedor`;
+          case "many":
+            return `Respondiendo de nuevo tras ${count} de intentos fallidos en su proveedor`;
+          default:
+            return `Respondiendo de nuevo tras ${count} intentos fallidos en su proveedor`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Nouvelle tentative de réponse après ${count} échec auprès de son fournisseur`;
+          case "many":
+            return `Nouvelle tentative de réponse après ${count} échecs auprès de son fournisseur`;
+          default:
+            return `Nouvelle tentative de réponse après ${count} échecs auprès de son fournisseur`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `プロバイダーでの試行に${count}回失敗したため、もう一度回答しています`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `제공자에서 ${count}번 실패한 뒤 다시 답하는 중이에요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Odpowiada ponownie po ${count} nieudanej próbie u dostawcy`;
+          case "few":
+            return `Odpowiada ponownie po ${count} nieudanych próbach u dostawcy`;
+          case "many":
+            return `Odpowiada ponownie po ${count} nieudanych próbach u dostawcy`;
+          default:
+            return `Odpowiada ponownie po ${count} nieudanej próby u dostawcy`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Respondendo de novo depois de ${count} tentativa malsucedida no provedor`;
+          case "many":
+            return `Respondendo de novo depois de ${count} tentativas malsucedidas no provedor`;
+          default:
+            return `Respondendo de novo depois de ${count} tentativas malsucedidas no provedor`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Снова отвечает после ${count} неудачной попытки у провайдера`;
+          case "few":
+            return `Снова отвечает после ${count} неудачных попыток у провайдера`;
+          case "many":
+            return `Снова отвечает после ${count} неудачных попыток у провайдера`;
+          default:
+            return `Снова отвечает после ${count} неудачных попыток у провайдера`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đang trả lời lại sau ${count} lần thử không thành công ở nhà cung cấp của nó`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `在其服务商处失败 ${count} 次后，正在重新作答`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `向它的供應商嘗試失敗 ${count} 次後，重新回答`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Åñšŵéŕîñĝ áĝáîñ áƒţéŕ ${count} ƒáîļéð ţŕý áţ îţš þŕöṽîðéŕ ~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Åñšŵéŕîñĝ áĝáîñ áƒţéŕ ${count} ƒáîļéð ţŕîéš áţ îţš þŕöṽîðéŕ ~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Answering again after ‬${count}‮ failed try at its provider‬`;
+          default:
+            return `‮Answering again after ‬${count}‮ failed tries at its provider‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Answering again after ${count} failed try at its provider`;
+      default:
+        return `Answering again after ${count} failed tries at its provider`;
+    }
+  }
+  function recordNoteCrewCommittedPersonal(input2) {
+    const sha = input2.sha;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئ الإيداع ${sha} في مساحة العمل الشخصية`;
+      case "cs":
+        return `vytvořen commit ${sha} v osobním pracovním prostoru`;
+      case "de":
+        return `${sha} im persönlichen Arbeitsbereich committet`;
+      case "es":
+        return `confirmó ${sha} en el espacio de trabajo personal`;
+      case "fr":
+        return `commit ${sha} créé dans l’espace de travail personnel`;
+      case "ja":
+        return `個人ワークスペースで ${sha} をコミットしました`;
+      case "ko":
+        return `개인 작업 공간에 커밋했어요: ${sha}`;
+      case "pl":
+        return `utworzono commit ${sha} w osobistej przestrzeni roboczej`;
+      case "pt-BR":
+        return `fez o commit ${sha} no espaço de trabalho pessoal`;
+      case "ru":
+        return `создан коммит ${sha} в личном рабочем пространстве`;
+      case "vi":
+        return `đã commit ${sha} trong không gian làm việc cá nhân`;
+      case "zh-Hans":
+        return `已在个人工作区中提交 ${sha}`;
+      case "zh-Hant":
+        return `已在個人工作區提交 ${sha}`;
+      case "en-XA":
+        return `[çöɱɱîţţéð ${sha} îñ ţĥé þéŕšöñáļ ŵöŕķšþáçé ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮committed ‬${sha}‮ in the personal workspace‬`;
+    }
+    return `committed ${sha} in the personal workspace`;
+  }
+  function recordNoteCrewCommittedPersonalTouched(input2) {
+    const files = input2.files;
+    const sha = input2.sha;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئ الإيداع ${sha} في مساحة العمل الشخصية (${files})`;
+      case "cs":
+        return `vytvořen commit ${sha} v osobním pracovním prostoru (${files})`;
+      case "de":
+        return `${sha} im persönlichen Arbeitsbereich committet (${files})`;
+      case "es":
+        return `confirmó ${sha} en el espacio de trabajo personal (${files})`;
+      case "fr":
+        return `commit ${sha} créé dans l’espace de travail personnel (${files})`;
+      case "ja":
+        return `個人ワークスペースで ${sha} をコミットしました（${files}）`;
+      case "ko":
+        return `개인 작업 공간에 커밋했어요: ${sha} (${files})`;
+      case "pl":
+        return `utworzono commit ${sha} w osobistej przestrzeni roboczej (${files})`;
+      case "pt-BR":
+        return `fez o commit ${sha} no espaço de trabalho pessoal (${files})`;
+      case "ru":
+        return `создан коммит ${sha} в личном рабочем пространстве (${files})`;
+      case "vi":
+        return `đã commit ${sha} trong không gian làm việc cá nhân (${files})`;
+      case "zh-Hans":
+        return `已在个人工作区中提交 ${sha}（${files}）`;
+      case "zh-Hant":
+        return `已在個人工作區提交 ${sha}（${files}）`;
+      case "en-XA":
+        return `[çöɱɱîţţéð ${sha} îñ ţĥé þéŕšöñáļ ŵöŕķšþáçé (${files}) ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮committed ‬${sha}‮ in the personal workspace (‬${files}‮)‬`;
+    }
+    return `committed ${sha} in the personal workspace (${files})`;
+  }
+  function recordNoteCrewContextRenewed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلغت محادثتها حد سياق النموذج، لذا تستمر في محادثة جديدة؛ المحادثة السابقة محفوظة`;
+      case "cs":
+        return `jeho konverzace dosáhla limitu kontextu modelu, takže pokračuje v nové; ta dřívější zůstává uložena`;
+      case "de":
+        return `ihre Unterhaltung hat das Kontextfenster des Modells gefüllt, deshalb geht es in einer neuen weiter; die frühere bleibt erhalten`;
+      case "es":
+        return `su conversación llegó al límite de contexto del modelo, así que continúa en una nueva; la anterior se conserva`;
+      case "fr":
+        return `sa conversation a atteint la limite de contexte du modèle, elle se poursuit donc dans une nouvelle ; la précédente est conservée`;
+      case "ja":
+        return `会話がモデルのコンテキストの上限に達したため、新しい会話で続けます。以前の会話は残っています`;
+      case "ko":
+        return `대화가 모델의 컨텍스트 한도에 이르러 새 대화에서 이어가요. 이전 대화는 보관돼요`;
+      case "pl":
+        return `rozmowa osiągnęła limit kontekstu modelu, więc praca toczy się dalej w nowej; wcześniejsza zostaje zachowana`;
+      case "pt-BR":
+        return `a conversa atingiu o limite de contexto do modelo, então continua em uma nova; a anterior fica guardada`;
+      case "ru":
+        return `его разговор достиг предела контекстного окна модели, поэтому работа продолжается в новом разговоре; прежний сохранён`;
+      case "vi":
+        return `cuộc trò chuyện của nó đã chạm giới hạn ngữ cảnh của mô hình, nên nó tiếp tục trong một cuộc trò chuyện mới; cuộc trò chuyện trước được giữ lại`;
+      case "zh-Hans":
+        return `它的对话达到了模型的上下文上限，因此在新对话中继续；之前的对话已保留`;
+      case "zh-Hant":
+        return `它的對話已達到模型的上下文上限，所以改在新的對話中繼續；先前的對話會保留`;
+      case "en-XA":
+        return `[îţš çöñṽéŕšáţîöñ ŕéáçĥéð ţĥé ɱöðéļ'š çöñţéẋţ ļîɱîţ, šö îţ çöñţîñûéš îñ á ñéŵ öñé; ţĥé éáŕļîéŕ öñé îš ķéþţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its conversation reached the model's context limit, so it continues in a new one; the earlier one is kept‬`;
+    }
+    return `its conversation reached the model's context limit, so it continues in a new one; the earlier one is kept`;
+  }
+  function recordNoteCrewCopyFrom(input2) {
+    const copy = input2.copy;
+    const ref = input2.ref;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${copy}، بدءًا من ${ref}`;
+      case "cs":
+        return `${copy}, výchozí bod: ${ref}`;
+      case "de":
+        return `${copy}, ausgehend von ${ref}`;
+      case "es":
+        return `${copy}, a partir de ${ref}`;
+      case "fr":
+        return `${copy}, à partir de ${ref}`;
+      case "ja":
+        return `${copy}。${ref} から開始します`;
+      case "ko":
+        return `${copy}. ${ref}에서 시작해요`;
+      case "pl":
+        return `${copy}; punkt wyjścia: ${ref}`;
+      case "pt-BR":
+        return `${copy}, a partir de ${ref}`;
+      case "ru":
+        return `${copy}, основа — ${ref}`;
+      case "vi":
+        return `${copy}, bắt đầu từ ${ref}`;
+      case "zh-Hans":
+        return `${copy}，从 ${ref} 开始`;
+      case "zh-Hant":
+        return `${copy}，從 ${ref} 開始`;
+      case "en-XA":
+        return `[${copy}, šţáŕţîñĝ ƒŕöɱ ${ref} ~~~~~~]`;
+      case "ar-XB":
+        return `${copy}‮, starting from ‬${ref}`;
+    }
+    return `${copy}, starting from ${ref}`;
+  }
+  function recordNoteCrewCopyFromCurrentCommit(input2) {
+    const copy = input2.copy;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${copy}، بدءًا من الإيداع الحالي للمشروع`;
+      case "cs":
+        return `${copy}, výchozí bod: aktuální commit projektu`;
+      case "de":
+        return `${copy}, ausgehend vom aktuellen Commit des Projekts`;
+      case "es":
+        return `${copy}, a partir de la confirmación actual del proyecto`;
+      case "fr":
+        return `${copy}, à partir du commit actuel du projet`;
+      case "ja":
+        return `${copy}。プロジェクトの現在のコミットから開始します`;
+      case "ko":
+        return `${copy}. 프로젝트의 현재 커밋에서 시작해요`;
+      case "pl":
+        return `${copy}; punkt wyjścia: bieżący commit projektu`;
+      case "pt-BR":
+        return `${copy}, a partir do commit atual do projeto`;
+      case "ru":
+        return `${copy}, основа — текущий коммит проекта`;
+      case "vi":
+        return `${copy}, bắt đầu từ commit hiện tại của dự án`;
+      case "zh-Hans":
+        return `${copy}，从项目当前的提交开始`;
+      case "zh-Hant":
+        return `${copy}，從專案目前的提交開始`;
+      case "en-XA":
+        return `[${copy}, šţáŕţîñĝ ƒŕöɱ ţĥé þŕöĵéçţ'š çûŕŕéñţ çöɱɱîţ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${copy}‮, starting from the project's current commit‬`;
+    }
+    return `${copy}, starting from the project's current commit`;
+  }
+  function recordNoteCrewCopyFromLatest(input2) {
+    const copy = input2.copy;
+    const ref = input2.ref;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${copy}، بدءًا من أحدث نسخة من ${ref}`;
+      case "cs":
+        return `${copy}, výchozí bod: nejnovější ${ref}`;
+      case "de":
+        return `${copy}, ausgehend vom neuesten Stand von ${ref}`;
+      case "es":
+        return `${copy}, a partir de la versión más reciente de ${ref}`;
+      case "fr":
+        return `${copy}, à partir de la version la plus récente de ${ref}`;
+      case "ja":
+        return `${copy}。最新の ${ref} から開始します`;
+      case "ko":
+        return `${copy}. 최신 ${ref}에서 시작해요`;
+      case "pl":
+        return `${copy}; punkt wyjścia: najnowsza wersja gałęzi ${ref}`;
+      case "pt-BR":
+        return `${copy}, a partir da versão mais recente de ${ref}`;
+      case "ru":
+        return `${copy}, основа — последняя версия ${ref}`;
+      case "vi":
+        return `${copy}, bắt đầu từ bản mới nhất của ${ref}`;
+      case "zh-Hans":
+        return `${copy}，从最新的 ${ref} 开始`;
+      case "zh-Hant":
+        return `${copy}，從最新的 ${ref} 開始`;
+      case "en-XA":
+        return `[${copy}, šţáŕţîñĝ ƒŕöɱ ţĥé ļáţéšţ ${ref} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${copy}‮, starting from the latest ‬${ref}`;
+    }
+    return `${copy}, starting from the latest ${ref}`;
+  }
+  function recordNoteCrewCopyRefreshFailed(input2) {
+    const copy = input2.copy;
+    const error2 = input2.error;
+    const ref = input2.ref;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${copy}؛ تعذّر تحديث ${ref} (${error2})، لذا تبدأ من آخر نسخة منه رآها هذا الحاسوب`;
+      case "cs":
+        return `${copy}; ${ref} se nepodařilo obnovit (${error2}), takže začíná od posledního stavu, který tento počítač viděl`;
+      case "de":
+        return `${copy}; ${ref} ließ sich nicht aktualisieren (${error2}), deshalb beginnt sie beim Stand, den der Computer zuletzt gesehen hat`;
+      case "es":
+        return `${copy}; no se pudo actualizar ${ref} (${error2}), así que parte de la última versión que vio esta computadora`;
+      case "fr":
+        return `${copy} ; impossible d’actualiser ${ref} (${error2}), la copie part donc de la dernière version vue par son ordinateur`;
+      case "ja":
+        return `${copy}。${ref} を更新できなかったため（${error2}）、最後に確認した時点のものから開始します`;
+      case "ko":
+        return `${copy}. ${ref}을(를) 새로 받아오지 못해(${error2}) 마지막으로 받아 둔 상태에서 시작해요`;
+      case "pl":
+        return `${copy}; nie udało się odświeżyć gałęzi ${ref} (${error2}), więc punktem wyjścia jest ostatnia wersja widziana przez ten komputer`;
+      case "pt-BR":
+        return `${copy}; não foi possível atualizar ${ref} (${error2}), então ela parte da última versão que este computador viu`;
+      case "ru":
+        return `${copy}; не удалось обновить ${ref} (${error2}), поэтому основа — последняя ранее полученная версия`;
+      case "vi":
+        return `${copy}; không thể làm mới ${ref} (${error2}), nên nó bắt đầu từ bản gần nhất mà máy tính này đã thấy`;
+      case "zh-Hans":
+        return `${copy}；无法刷新 ${ref}（${error2}），因此从这台电脑上次见到的版本开始`;
+      case "zh-Hant":
+        return `${copy}；無法更新 ${ref}（${error2}），所以從本機最後看到的版本開始`;
+      case "en-XA":
+        return `[${copy}; ${ref} çöûļð ñöţ ƀé ŕéƒŕéšĥéð (${error2}), šö îţ šţáŕţš ƒŕöɱ ţĥé ļášţ öñé ţĥîš ɱáçĥîñé šáŵ ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${copy}‮; ‬${ref}‮ could not be refreshed (‬${error2}‮), so it starts from the last one this machine saw‬`;
+    }
+    return `${copy}; ${ref} could not be refreshed (${error2}), so it starts from the last one this machine saw`;
+  }
+  function recordNoteCrewCopyRefreshFailedUnknown(input2) {
+    const copy = input2.copy;
+    const ref = input2.ref;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${copy}؛ تعذّر تحديث ${ref} (خطأ غير معروف)، لذا تبدأ من آخر نسخة منه رآها هذا الحاسوب`;
+      case "cs":
+        return `${copy}; ${ref} se nepodařilo obnovit (neznámá chyba), takže začíná od posledního stavu, který tento počítač viděl`;
+      case "de":
+        return `${copy}; ${ref} ließ sich nicht aktualisieren (unbekannter Fehler), deshalb beginnt sie beim Stand, den der Computer zuletzt gesehen hat`;
+      case "es":
+        return `${copy}; no se pudo actualizar ${ref} (error desconocido), así que parte de la última versión que vio esta computadora`;
+      case "fr":
+        return `${copy} ; impossible d’actualiser ${ref} (cause inconnue), la copie part donc de la dernière version vue par son ordinateur`;
+      case "ja":
+        return `${copy}。${ref} を更新できなかったため（不明なエラー）、最後に確認した時点のものから開始します`;
+      case "ko":
+        return `${copy}. ${ref}을(를) 새로 받아오지 못해(알 수 없는 오류) 마지막으로 받아 둔 상태에서 시작해요`;
+      case "pl":
+        return `${copy}; nie udało się odświeżyć gałęzi ${ref} (nieznany błąd), więc punktem wyjścia jest ostatnia wersja widziana przez ten komputer`;
+      case "pt-BR":
+        return `${copy}; não foi possível atualizar ${ref} (erro desconhecido), então ela parte da última versão que este computador viu`;
+      case "ru":
+        return `${copy}; не удалось обновить ${ref} (неизвестная ошибка), поэтому основа — последняя ранее полученная версия`;
+      case "vi":
+        return `${copy}; không thể làm mới ${ref} (không rõ nguyên nhân), nên nó bắt đầu từ bản gần nhất mà máy tính này đã thấy`;
+      case "zh-Hans":
+        return `${copy}；无法刷新 ${ref}（未知错误），因此从这台电脑上次见到的版本开始`;
+      case "zh-Hant":
+        return `${copy}；無法更新 ${ref}（未知錯誤），所以從本機最後看到的版本開始`;
+      case "en-XA":
+        return `[${copy}; ${ref} çöûļð ñöţ ƀé ŕéƒŕéšĥéð (ûñķñöŵñ éŕŕöŕ), šö îţ šţáŕţš ƒŕöɱ ţĥé ļášţ öñé ţĥîš ɱáçĥîñé šáŵ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${copy}‮; ‬${ref}‮ could not be refreshed (unknown error), so it starts from the last one this machine saw‬`;
+    }
+    return `${copy}; ${ref} could not be refreshed (unknown error), so it starts from the last one this machine saw`;
+  }
+  function recordNoteCrewCostLimitBacklogged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت عند حد التكلفة: نُقلت إلى المهام المؤجلة`;
+      case "cs":
+        return `zastaven na limitu nákladů: přesunut do backlogu`;
+      case "de":
+        return `an ihrer Kostengrenze gestoppt: in den Backlog verschoben`;
+      case "es":
+        return `se detuvo en su límite de costo: se movió a Pendientes`;
+      case "fr":
+        return `arrêtée à son plafond de coût : classée dans la réserve`;
+      case "ja":
+        return `コスト上限で停止しました：バックログに移動しました`;
+      case "ko":
+        return `비용 한도에 도달해 멈췄어요: 백로그로 옮겼어요`;
+      case "pl":
+        return `zatrzymane na limicie kosztów: przeniesione do backlogu`;
+      case "pt-BR":
+        return `parou no limite de custo: foi para o backlog`;
+      case "ru":
+        return `остановлена по лимиту затрат: отложена в бэклог`;
+      case "vi":
+        return `đã dừng ở giới hạn chi phí: đã được đưa vào kho chờ`;
+      case "zh-Hans":
+        return `已在费用上限处停止：已移到待办列表`;
+      case "zh-Hant":
+        return `已達費用上限而停止：已移到待辦清單`;
+      case "en-XA":
+        return `[šţöþþéð áţ îţš çöšţ ļîɱîţ: ɱöṽéð ţö ţĥé ƀáçķļöĝ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮stopped at its cost limit: moved to the backlog‬`;
+    }
+    return `stopped at its cost limit: moved to the backlog`;
+  }
+  function recordNoteCrewCostLimitFollows() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتبع حد تكلفتها من جديد العمل الذي فوقها أو مشروعها أو التطبيق`;
+      case "cs":
+        return `jeho limit nákladů se opět řídí prací nad ním, jeho projektem nebo aplikací`;
+      case "de":
+        return `ihre Kostengrenze folgt wieder der Arbeit darüber, ihrem Projekt oder der App`;
+      case "es":
+        return `su límite de costo vuelve a ser el del trabajo superior, el de su proyecto o el de la app`;
+      case "fr":
+        return `son plafond de coût suit de nouveau celui du travail au-dessus d’elle, de son projet ou de l’app`;
+      case "ja":
+        return `コスト上限は、再び上位の作業、プロジェクト、またはアプリの設定に従います`;
+      case "ko":
+        return `비용 한도가 다시 상위 작업, 프로젝트 또는 앱 설정을 따라요`;
+      case "pl":
+        return `jego limit kosztów znów dziedziczy ustawienie pracy nadrzędnej, projektu lub aplikacji`;
+      case "pt-BR":
+        return `o limite de custo dela volta a seguir o do trabalho acima dela, do projeto ou do app`;
+      case "ru":
+        return `её лимит затрат снова определяется вышестоящей работой, её проектом или приложением`;
+      case "vi":
+        return `giới hạn chi phí của nó lại theo công việc phía trên nó, dự án của nó hoặc ứng dụng`;
+      case "zh-Hans":
+        return `它的费用上限重新沿用上级工作、项目或应用的设置`;
+      case "zh-Hant":
+        return `它的費用上限再次依照上層工作、所屬專案或應用程式的設定`;
+      case "en-XA":
+        return `[îţš çöšţ ļîɱîţ ƒöļļöŵš ţĥé ŵöŕķ áƀöṽé îţ, îţš þŕöĵéçţ öŕ ţĥé áþþ áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its cost limit follows the work above it, its project or the app again‬`;
+    }
+    return `its cost limit follows the work above it, its project or the app again`;
+  }
+  function recordNoteCrewCostLimitNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا حد تكلفة لهذه المهمة`;
+      case "cs":
+        return `tento úkol nemá limit nákladů`;
+      case "de":
+        return `keine Kostengrenze für diese Aufgabe`;
+      case "es":
+        return `sin límite de costo para esta tarea`;
+      case "fr":
+        return `aucun plafond de coût pour cette tâche`;
+      case "ja":
+        return `このタスクにコスト上限はありません`;
+      case "ko":
+        return `이 작업에는 비용 한도가 없어요`;
+      case "pl":
+        return `brak limitu kosztów dla tego zadania`;
+      case "pt-BR":
+        return `sem limite de custo para esta tarefa`;
+      case "ru":
+        return `для этой задачи нет лимита затрат`;
+      case "vi":
+        return `không có giới hạn chi phí cho tác vụ này`;
+      case "zh-Hans":
+        return `此任务没有费用上限`;
+      case "zh-Hant":
+        return `這項任務沒有費用上限`;
+      case "en-XA":
+        return `[ñö çöšţ ļîɱîţ ƒöŕ ţĥîš ţášķ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮no cost limit for this task‬`;
+    }
+    return `no cost limit for this task`;
+  }
+  function recordNoteCrewCostLimitNow(input2) {
+    const limit = input2.limit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حد تكلفتها الآن ${limit}`;
+      case "cs":
+        return `jeho limit nákladů je nyní ${limit}`;
+      case "de":
+        return `ihre Kostengrenze liegt jetzt bei ${limit}`;
+      case "es":
+        return `su límite de costo ahora es ${limit}`;
+      case "fr":
+        return `son plafond de coût est désormais de ${limit}`;
+      case "ja":
+        return `コスト上限は ${limit} になりました`;
+      case "ko":
+        return `이제 비용 한도: ${limit}`;
+      case "pl":
+        return `jego limit kosztów wynosi teraz ${limit}`;
+      case "pt-BR":
+        return `o limite de custo dela agora é ${limit}`;
+      case "ru":
+        return `её лимит затрат теперь ${limit}`;
+      case "vi":
+        return `giới hạn chi phí của nó giờ là ${limit}`;
+      case "zh-Hans":
+        return `它的费用上限现在为 ${limit}`;
+      case "zh-Hant":
+        return `它的費用上限現在是 ${limit}`;
+      case "en-XA":
+        return `[îţš çöšţ ļîɱîţ îš ñöŵ ${limit} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its cost limit is now ‬${limit}`;
+    }
+    return `its cost limit is now ${limit}`;
+  }
+  function recordNoteCrewCostLimitPassed(input2) {
+    const limit = input2.limit;
+    const spent = input2.spent;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجاوزت حد التكلفة ${limit} عند نحو ${spent}: توقف طاقمها عند نقطة آمنة وينتظر إجابتك`;
+      case "cs":
+        return `překročil svůj limit nákladů ${limit} zhruba při ${spent}: jeho posádka se zastavila v bezpečném bodě a čeká na vaši odpověď`;
+      case "de":
+        return `hat ihre Kostengrenze von ${limit} bei etwa ${spent} überschritten: ihre Crew hat an einer sicheren Stelle angehalten und wartet auf deine Antwort`;
+      case "es":
+        return `superó su límite de costo de ${limit} con unos ${spent}: su tripulación se detuvo en un punto seguro y espera tu respuesta`;
+      case "fr":
+        return `a dépassé son plafond de coût de ${limit} à environ ${spent} : son équipage s’est arrêté à un point sûr et attend votre réponse`;
+      case "ja":
+        return `約 ${spent} でコスト上限 ${limit} を超えました：乗組員は安全な時点で停止し、あなたの回答を待っています`;
+      case "ko":
+        return `약 ${spent}에서 비용 한도 ${limit}을(를) 넘었어요: 선원들이 안전한 지점에서 멈추고 선장님의 답을 기다려요`;
+      case "pl":
+        return `przekroczono limit kosztów ${limit} przy wydatkach około ${spent}: załoga zatrzymała się w bezpiecznym miejscu i czeka na twoją odpowiedź`;
+      case "pt-BR":
+        return `passou do limite de custo de ${limit} com cerca de ${spent}: a tripulação dela parou em um ponto seguro e aguarda sua resposta`;
+      case "ru":
+        return `превысила лимит затрат ${limit}, потратив около ${spent}: её экипаж остановился в безопасной точке и ждёт вашего ответа`;
+      case "vi":
+        return `đã vượt giới hạn chi phí ${limit} khi chi khoảng ${spent}: thủy thủ đoàn của nó đã dừng ở một điểm an toàn và đang chờ câu trả lời của bạn`;
+      case "zh-Hans":
+        return `花费约 ${spent} 时超过了 ${limit} 的费用上限：它的船员已在安全的位置停下，等待你的答复`;
+      case "zh-Hant":
+        return `花費約 ${spent}，超過了 ${limit} 的費用上限：它的船員已在安全的停止點停下，等待你的回答`;
+      case "en-XA":
+        return `[þáššéð îţš ${limit} çöšţ ļîɱîţ áţ áƀöûţ ${spent}: îţš çŕéŵ šţöþþéð áţ á šáƒé þöîñţ áñð ŵáîţš ƒöŕ ýöûŕ áñšŵéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮passed its ‬${limit}‮ cost limit at about ‬${spent}‮: its crew stopped at a safe point and waits for your answer‬`;
+    }
+    return `passed its ${limit} cost limit at about ${spent}: its crew stopped at a safe point and waits for your answer`;
+  }
+  function recordNoteCrewDependenciesFailed(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تثبيت تبعيات المشروع - ${error2}؛ يستطيع فرد الطاقم القيام بذلك بنفسه`;
+      case "cs":
+        return `závislosti projektu se nepodařilo nainstalovat – ${error2}; člen posádky to může udělat sám`;
+      case "de":
+        return `konnte die Abhängigkeiten des Projekts nicht installieren – ${error2}; das Crewmitglied kann das selbst tun`;
+      case "es":
+        return `no se pudieron instalar las dependencias del proyecto - ${error2}; el tripulante puede hacerlo por su cuenta`;
+      case "fr":
+        return `impossible d’installer les dépendances du projet – ${error2} ; l’équipier peut s’en charger lui-même`;
+      case "ja":
+        return `プロジェクトの依存関係をインストールできませんでした - ${error2}。乗組員が自分でインストールできます`;
+      case "ko":
+        return `프로젝트의 의존성을 설치하지 못했어요 - ${error2}. 선원이 직접 설치할 수 있어요`;
+      case "pl":
+        return `nie udało się zainstalować zależności projektu – ${error2}; członek załogi może zrobić to sam`;
+      case "pt-BR":
+        return `não foi possível instalar as dependências do projeto - ${error2}; o tripulante pode fazer isso por conta própria`;
+      case "ru":
+        return `не удалось установить зависимости проекта — ${error2}; член экипажа может сделать это сам`;
+      case "vi":
+        return `không thể cài đặt các gói phụ thuộc của dự án - ${error2}; thủy thủ có thể tự làm việc này`;
+      case "zh-Hans":
+        return `无法安装项目的依赖——${error2}；船员可以自己安装`;
+      case "zh-Hant":
+        return `無法安裝專案的相依套件：${error2}；船員可以自行安裝`;
+      case "en-XA":
+        return `[çöûļð ñöţ îñšţáļļ ţĥé þŕöĵéçţ'š ðéþéñðéñçîéš - ${error2}; ţĥé çŕéŵɱáţé çáñ ðö îţ îţšéļƒ ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮could not install the project's dependencies - ‬${error2}‮; the crewmate can do it itself‬`;
+    }
+    return `could not install the project's dependencies - ${error2}; the crewmate can do it itself`;
+  }
+  function recordNoteCrewDependenciesFetched(input2) {
+    const seconds = input2.seconds;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ثُبّتت التبعيات؛ كانت حزم ناقصة في مخزن pnpm المشترك، لذا جُلبت (${seconds})`;
+      case "cs":
+        return `závislosti nainstalovány; ve sdíleném úložišti pnpm chyběly balíčky, takže byly staženy (${seconds})`;
+      case "de":
+        return `Abhängigkeiten installiert; im gemeinsamen pnpm-Store fehlten Pakete, deshalb wurden sie heruntergeladen (${seconds})`;
+      case "es":
+        return `dependencias instaladas; al almacén compartido de pnpm le faltaban paquetes, así que se descargaron (${seconds})`;
+      case "fr":
+        return `dépendances installées ; il manquait des paquets dans le store pnpm partagé, ils ont donc été récupérés (${seconds})`;
+      case "ja":
+        return `依存関係をインストールしました。共有の pnpm ストアにないパッケージがあったため、取得しました（${seconds}）`;
+      case "ko":
+        return `의존성을 설치했어요. 공유 pnpm 스토어에 없는 패키지가 있어 내려받았어요 (${seconds})`;
+      case "pl":
+        return `zainstalowano zależności; we wspólnym magazynie pnpm brakowało części z nich, więc je pobrano (${seconds})`;
+      case "pt-BR":
+        return `dependências instaladas; faltavam pacotes no store compartilhado do pnpm, então eles foram baixados (${seconds})`;
+      case "ru":
+        return `зависимости установлены; в общем хранилище pnpm не хватало части зависимостей, поэтому их загрузили (${seconds})`;
+      case "vi":
+        return `đã cài đặt các gói phụ thuộc; kho pnpm dùng chung thiếu một số gói, nên chúng đã được tải về (${seconds})`;
+      case "zh-Hans":
+        return `依赖已安装；共享的 pnpm 存储缺少一些包，因此已下载它们（${seconds}）`;
+      case "zh-Hant":
+        return `相依套件已安裝；共用的 pnpm store 缺少一些套件，所以已另外下載（${seconds}）`;
+      case "en-XA":
+        return `[ðéþéñðéñçîéš îñšţáļļéð; ţĥé šĥáŕéð þñþɱ šţöŕé ŵáš ɱîššîñĝ þáçķáĝéš, šö ţĥéý ŵéŕé ƒéţçĥéð (${seconds}) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮dependencies installed; the shared pnpm store was missing packages, so they were fetched (‬${seconds}‮)‬`;
+    }
+    return `dependencies installed; the shared pnpm store was missing packages, so they were fetched (${seconds})`;
+  }
+  function recordNoteCrewDependenciesInstalled(input2) {
+    const seconds = input2.seconds;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبعيات المشروع مثبّتة (${seconds})`;
+      case "cs":
+        return `závislosti projektu jsou nainstalovány (${seconds})`;
+      case "de":
+        return `die Abhängigkeiten des Projekts sind installiert (${seconds})`;
+      case "es":
+        return `las dependencias del proyecto están instaladas (${seconds})`;
+      case "fr":
+        return `les dépendances du projet sont installées (${seconds})`;
+      case "ja":
+        return `プロジェクトの依存関係をインストールしました（${seconds}）`;
+      case "ko":
+        return `프로젝트의 의존성을 설치했어요 (${seconds})`;
+      case "pl":
+        return `zależności projektu są zainstalowane (${seconds})`;
+      case "pt-BR":
+        return `as dependências do projeto estão instaladas (${seconds})`;
+      case "ru":
+        return `зависимости проекта установлены (${seconds})`;
+      case "vi":
+        return `các gói phụ thuộc của dự án đã được cài đặt (${seconds})`;
+      case "zh-Hans":
+        return `项目的依赖已安装（${seconds}）`;
+      case "zh-Hant":
+        return `專案的相依套件已安裝（${seconds}）`;
+      case "en-XA":
+        return `[ţĥé þŕöĵéçţ'š ðéþéñðéñçîéš áŕé îñšţáļļéð (${seconds}) ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the project's dependencies are installed (‬${seconds}‮)‬`;
+    }
+    return `the project's dependencies are installed (${seconds})`;
+  }
+  function recordNoteCrewEarlierConversationUnopenable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت إعادة فتح محادثتها السابقة، لذا تبدأ محادثة جديدة`;
+      case "cs":
+        return `jeho dřívější konverzaci se nepodařilo znovu otevřít, takže začíná novou`;
+      case "de":
+        return `ihre frühere Unterhaltung ließ sich nicht wieder öffnen, deshalb beginnt sie eine neue`;
+      case "es":
+        return `no se pudo reabrir su conversación anterior, así que empieza una nueva`;
+      case "fr":
+        return `sa conversation précédente n’a pas pu être rouverte, une nouvelle démarre donc`;
+      case "ja":
+        return `以前の会話をもう一度開けなかったため、新しい会話を始めます`;
+      case "ko":
+        return `이전 대화를 다시 열 수 없어서 새 대화를 시작해요`;
+      case "pl":
+        return `nie udało się ponownie otworzyć wcześniejszej rozmowy, więc zaczyna się nowa`;
+      case "pt-BR":
+        return `não foi possível reabrir a conversa anterior, então começa uma nova`;
+      case "ru":
+        return `не удалось снова открыть его прежний разговор, поэтому он начинает новый`;
+      case "vi":
+        return `không thể mở lại cuộc trò chuyện trước đó của nó, nên nó bắt đầu một cuộc trò chuyện mới`;
+      case "zh-Hans":
+        return `无法重新打开它之前的对话，因此开始一个新对话`;
+      case "zh-Hant":
+        return `無法重新開啟它先前的對話，所以改用一個新的對話`;
+      case "en-XA":
+        return `[îţš éáŕļîéŕ çöñṽéŕšáţîöñ çöûļð ñöţ ƀé ŕéöþéñéð, šö îţ šţáŕţš á ƒŕéšĥ öñé ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its earlier conversation could not be reopened, so it starts a fresh one‬`;
+    }
+    return `its earlier conversation could not be reopened, so it starts a fresh one`;
+  }
+  function recordNoteCrewGuidanceDropped(input2) {
+    const messages = input2.messages;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أسقط نائب القبطان إرشادات كانت تنتظر فرد طاقمها: ${messages}`;
+      case "cs":
+        return `První důstojník zahodil usměrnění čekající na člena posádky: ${messages}`;
+      case "de":
+        return `Der erste Offizier hat wartende Hinweise für ihr Crewmitglied verworfen: ${messages}`;
+      case "es":
+        return `El primer oficial descartó orientaciones que esperaban a su tripulante: ${messages}`;
+      case "fr":
+        return `Le second a écarté des instructions qui attendaient son équipier : ${messages}`;
+      case "ja":
+        return `一等航海士が、乗組員に届く前のメッセージを破棄しました：${messages}`;
+      case "ko":
+        return `일등항해사가 선원에게 전달되기를 기다리던 안내를 버렸어요: ${messages}`;
+      case "pl":
+        return `Pierwszy oficer usunął wskazówki czekające na członka załogi: ${messages}`;
+      case "pt-BR":
+        return `O imediato descartou orientações que aguardavam o tripulante: ${messages}`;
+      case "ru":
+        return `Старпом отозвал сообщения, ждавшие члена экипажа: ${messages}`;
+      case "vi":
+        return `Thuyền phó đã bỏ các hướng dẫn đang chờ gửi cho thủy thủ của nó: ${messages}`;
+      case "zh-Hans":
+        return `大副撤回了等待交给其船员的引导：${messages}`;
+      case "zh-Hant":
+        return `大副捨棄了排隊等著送給船員的引導訊息：${messages}`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕšţ ɱáţé ðŕöþþéð ĝûîðáñçé ŵáîţîñĝ ƒöŕ îţš çŕéŵɱáţé: ${messages} ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The first mate dropped guidance waiting for its crewmate: ‬${messages}`;
+    }
+    return `The first mate dropped guidance waiting for its crewmate: ${messages}`;
+  }
+  function recordNoteCrewGuidanceNeverDelivered(input2) {
+    const guidance = input2.guidance;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إرشادات لم تُسلَّم قط - ${why}: ${guidance}`;
+      case "cs":
+        return `usměrnění nebylo doručeno – ${why}: ${guidance}`;
+      case "de":
+        return `Hinweise nie zugestellt – ${why}: ${guidance}`;
+      case "es":
+        return `orientación nunca entregada - ${why}: ${guidance}`;
+      case "fr":
+        return `instructions jamais remises – ${why} : ${guidance}`;
+      case "ja":
+        return `メッセージは届きませんでした（${why}）：${guidance}`;
+      case "ko":
+        return `안내가 전달되지 못함 - ${why}: ${guidance}`;
+      case "pl":
+        return `wskazówki nie dotarły – ${why}: ${guidance}`;
+      case "pt-BR":
+        return `orientação nunca entregue - ${why}: ${guidance}`;
+      case "ru":
+        return `сообщения так и не доставлены — ${why}: ${guidance}`;
+      case "vi":
+        return `hướng dẫn đã không được gửi tới - ${why}: ${guidance}`;
+      case "zh-Hans":
+        return `引导始终未能送达——${why}：${guidance}`;
+      case "zh-Hant":
+        return `引導訊息始終沒有送達（${why}）：${guidance}`;
+      case "en-XA":
+        return `[ĝûîðáñçé ñéṽéŕ ðéļîṽéŕéð - ${why}: ${guidance} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮guidance never delivered - ‬${why}‮: ‬${guidance}`;
+    }
+    return `guidance never delivered - ${why}: ${guidance}`;
+  }
+  function recordNoteCrewLintAtCommit(input2) {
+    const count = formatNumber(input2.count);
+    const summary = input2.summary;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `تدقيق الشيفرة عند الإيداع: ${count} مخالفة - ${summary}`;
+          case "one":
+            return `تدقيق الشيفرة عند الإيداع: ${count} مخالفة - ${summary}`;
+          case "two":
+            return `تدقيق الشيفرة عند الإيداع: ${count} مخالفتان - ${summary}`;
+          case "few":
+            return `تدقيق الشيفرة عند الإيداع: ${count} مخالفات - ${summary}`;
+          case "many":
+            return `تدقيق الشيفرة عند الإيداع: ${count} مخالفةً - ${summary}`;
+          default:
+            return `تدقيق الشيفرة عند الإيداع: ${count} مخالفة - ${summary}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `lint při commitu: ${count} nález – ${summary}`;
+          case "few":
+            return `lint při commitu: ${count} nálezy – ${summary}`;
+          case "many":
+            return `lint při commitu: ${count} nálezu – ${summary}`;
+          default:
+            return `lint při commitu: ${count} nálezů – ${summary}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Lint beim Commit: ${count} Befund – ${summary}`;
+          default:
+            return `Lint beim Commit: ${count} Befunde – ${summary}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `lint en la confirmación: ${count} hallazgo - ${summary}`;
+          case "many":
+            return `lint en la confirmación: ${count} de hallazgos - ${summary}`;
+          default:
+            return `lint en la confirmación: ${count} hallazgos - ${summary}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `lint au commit : ${count} constat – ${summary}`;
+          case "many":
+            return `lint au commit : ${count} constats – ${summary}`;
+          default:
+            return `lint au commit : ${count} constats – ${summary}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `コミット時の lint：指摘${count}件 - ${summary}`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `커밋 시 린트: 문제 ${count}개 - ${summary}`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `lint przy commicie: ${count} problem – ${summary}`;
+          case "few":
+            return `lint przy commicie: ${count} problemy – ${summary}`;
+          case "many":
+            return `lint przy commicie: ${count} problemów – ${summary}`;
+          default:
+            return `lint przy commicie: ${count} problemu – ${summary}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `lint no commit: ${count} apontamento - ${summary}`;
+          case "many":
+            return `lint no commit: ${count} apontamentos - ${summary}`;
+          default:
+            return `lint no commit: ${count} apontamentos - ${summary}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `линтер при коммите: ${count} замечание — ${summary}`;
+          case "few":
+            return `линтер при коммите: ${count} замечания — ${summary}`;
+          case "many":
+            return `линтер при коммите: ${count} замечаний — ${summary}`;
+          default:
+            return `линтер при коммите: ${count} замечания — ${summary}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `lint khi commit: ${count} phát hiện - ${summary}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `提交时的 lint 检查：${count} 条发现——${summary}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `提交時的 lint 檢查有 ${count} 項發現：${summary}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[ļîñţ áţ çöɱɱîţ: ${count} ƒîñðîñĝ - ${summary} ~~~~~~~~~]`;
+          default:
+            return `[ļîñţ áţ çöɱɱîţ: ${count} ƒîñðîñĝš - ${summary} ~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮lint at commit: ‬${count}‮ finding - ‬${summary}`;
+          default:
+            return `‮lint at commit: ‬${count}‮ findings - ‬${summary}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `lint at commit: ${count} finding - ${summary}`;
+      default:
+        return `lint at commit: ${count} findings - ${summary}`;
+    }
+  }
+  function recordNoteCrewMoveNotReopened(input2) {
+    const message = input2.message;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت إعادة فتحها بعد نقلها: ${message}`;
+      case "cs":
+        return `přesun ho nedokázal znovu otevřít: ${message}`;
+      case "de":
+        return `der Umzug konnte sie nicht wieder öffnen: ${message}`;
+      case "es":
+        return `su mudanza no pudo reabrirla: ${message}`;
+      case "fr":
+        return `après son déplacement, la réouverture a échoué : ${message}`;
+      case "ja":
+        return `移動しましたが、もう一度開けませんでした：${message}`;
+      case "ko":
+        return `옮기면서 다시 열지 못했어요: ${message}`;
+      case "pl":
+        return `po przeniesieniu nie udało się ponownie otworzyć zadania: ${message}`;
+      case "pt-BR":
+        return `a mudança não conseguiu reabri-la: ${message}`;
+      case "ru":
+        return `после переноса её не удалось снова открыть: ${message}`;
+      case "vi":
+        return `việc di chuyển không mở lại được tác vụ: ${message}`;
+      case "zh-Hans":
+        return `移动后无法重新打开它：${message}`;
+      case "zh-Hant":
+        return `移動後無法重新開啟它：${message}`;
+      case "en-XA":
+        return `[îţš ɱöṽé çöûļð ñöţ ŕéöþéñ îţ: ${message} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its move could not reopen it: ‬${message}`;
+    }
+    return `its move could not reopen it: ${message}`;
+  }
+  function recordNoteCrewMovedConversation(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقلت إلى محادثة جديدة على ${computer}، الذي لا يستطيع إعادة فتح محادثتها السابقة؛ المحادثة السابقة محفوظة`;
+      case "cs":
+        return `přesunul se do nové konverzace na počítači ${computer}, která tu dřívější nemůže znovu otevřít; ta dřívější zůstává uložena`;
+      case "de":
+        return `sie ist auf ${computer} in eine neue Unterhaltung umgezogen, weil sich ihre frühere dort nicht wieder öffnen lässt; die frühere bleibt erhalten`;
+      case "es":
+        return `pasó a una conversación nueva en ${computer}, que no puede reabrir la anterior; la anterior se conserva`;
+      case "fr":
+        return `passage à une nouvelle conversation sur ${computer}, qui ne peut pas rouvrir la précédente ; celle-ci est conservée`;
+      case "ja":
+        return `以前の会話をもう一度開けない ${computer} で、新しい会話に移りました。以前の会話は残っています`;
+      case "ko":
+        return `${computer}에서 새 대화로 옮겼어요. 그곳에서는 이전 대화를 다시 열 수 없지만 이전 대화는 보관돼요`;
+      case "pl":
+        return `przeniesione do nowej rozmowy na komputerze ${computer}, który nie może ponownie otworzyć wcześniejszej; wcześniejsza zostaje zachowana`;
+      case "pt-BR":
+        return `ela passou para uma nova conversa em ${computer}, que não consegue reabrir a anterior; a anterior fica guardada`;
+      case "ru":
+        return `он перешёл в новый разговор на компьютере ${computer}, где прежний разговор открыть нельзя; прежний сохранён`;
+      case "vi":
+        return `nó đã chuyển sang một cuộc trò chuyện mới trên ${computer}, nơi không thể mở lại cuộc trò chuyện trước đó của nó; cuộc trò chuyện trước được giữ lại`;
+      case "zh-Hans":
+        return `它已移到 ${computer} 上的一个新对话，那里无法重新打开它之前的对话；之前的对话已保留`;
+      case "zh-Hant":
+        return `它已換到 ${computer} 上的新對話，那台電腦無法重新開啟它先前的對話；先前的對話會保留`;
+      case "en-XA":
+        return `[îţ ɱöṽéð ţö á ñéŵ çöñṽéŕšáţîöñ öñ ${computer}, ŵĥîçĥ çáññöţ ŕéöþéñ îţš éáŕļîéŕ öñé; ţĥé éáŕļîéŕ öñé îš ķéþţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it moved to a new conversation on ‬${computer}‮, which cannot reopen its earlier one; the earlier one is kept‬`;
+    }
+    return `it moved to a new conversation on ${computer}, which cannot reopen its earlier one; the earlier one is kept`;
+  }
+  function recordNoteCrewMovedNotReopened(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقلت، لكن تعذّرت إعادة فتحها حتى الآن: ${error2}`;
+      case "cs":
+        return `přesunul se, ale zatím se nemohl znovu otevřít: ${error2}`;
+      case "de":
+        return `sie ist umgezogen, ließ sich aber noch nicht wieder öffnen: ${error2}`;
+      case "es":
+        return `se mudó, pero aún no pudo reabrirse: ${error2}`;
+      case "fr":
+        return `déplacement effectué, mais la réouverture n’est pas encore possible : ${error2}`;
+      case "ja":
+        return `移動しましたが、まだもう一度開けていません：${error2}`;
+      case "ko":
+        return `옮겼지만 아직 다시 열지 못했어요: ${error2}`;
+      case "pl":
+        return `przeniesione, ale jeszcze nie otwarte ponownie: ${error2}`;
+      case "pt-BR":
+        return `ela mudou, mas ainda não conseguiu reabrir: ${error2}`;
+      case "ru":
+        return `перенесена, но пока не открылась снова: ${error2}`;
+      case "vi":
+        return `nó đã di chuyển, nhưng chưa thể mở lại: ${error2}`;
+      case "zh-Hans":
+        return `它已移动，但暂时无法重新打开：${error2}`;
+      case "zh-Hant":
+        return `它已移動，但還無法重新開啟：${error2}`;
+      case "en-XA":
+        return `[îţ ɱöṽéð, ƀûţ çöûļð ñöţ ŕéöþéñ ýéţ: ${error2} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it moved, but could not reopen yet: ‬${error2}`;
+    }
+    return `it moved, but could not reopen yet: ${error2}`;
+  }
+  function recordNoteCrewNewConversationFailed(input2) {
+    const message = input2.message;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر فتح محادثتها الجديدة: ${message}`;
+      case "cs":
+        return `jeho novou konverzaci se nepodařilo otevřít: ${message}`;
+      case "de":
+        return `ihre neue Unterhaltung ließ sich nicht öffnen: ${message}`;
+      case "es":
+        return `no se pudo abrir su conversación nueva: ${message}`;
+      case "fr":
+        return `sa nouvelle conversation n’a pas pu s’ouvrir : ${message}`;
+      case "ja":
+        return `新しい会話を開けませんでした：${message}`;
+      case "ko":
+        return `새 대화를 열지 못했어요: ${message}`;
+      case "pl":
+        return `nie udało się otworzyć nowej rozmowy: ${message}`;
+      case "pt-BR":
+        return `não foi possível abrir a nova conversa: ${message}`;
+      case "ru":
+        return `не удалось открыть его новый разговор: ${message}`;
+      case "vi":
+        return `không thể mở cuộc trò chuyện mới của nó: ${message}`;
+      case "zh-Hans":
+        return `无法打开它的新对话：${message}`;
+      case "zh-Hant":
+        return `無法開啟它的新對話：${message}`;
+      case "en-XA":
+        return `[îţš ñéŵ çöñṽéŕšáţîöñ çöûļð ñöţ öþéñ: ${message} ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its new conversation could not open: ‬${message}`;
+    }
+    return `its new conversation could not open: ${message}`;
+  }
+  function recordNoteCrewNewCopyMade() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت نسخة عمل جديدة`;
+      case "cs":
+        return `byla vytvořena nová pracovní kopie`;
+      case "de":
+        return `eine neue Arbeitskopie wurde angelegt`;
+      case "es":
+        return `se creó una copia de trabajo nueva`;
+      case "fr":
+        return `une nouvelle copie de travail a été créée`;
+      case "ja":
+        return `新しい作業コピーを作成しました`;
+      case "ko":
+        return `새 작업 사본을 만들었어요`;
+      case "pl":
+        return `utworzono nową kopię roboczą`;
+      case "pt-BR":
+        return `uma nova cópia de trabalho foi criada`;
+      case "ru":
+        return `создана новая рабочая копия`;
+      case "vi":
+        return `đã tạo một bản sao làm việc mới`;
+      case "zh-Hans":
+        return `已新建一个工作副本`;
+      case "zh-Hant":
+        return `已建立新的工作副本`;
+      case "en-XA":
+        return `[á ñéŵ ŵöŕķîñĝ çöþý ŵáš ɱáðé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a new working copy was made‬`;
+    }
+    return `a new working copy was made`;
+  }
+  function recordNoteCrewNewCopyMadeOn(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت نسخة عمل جديدة على ${computer}`;
+      case "cs":
+        return `na počítači ${computer} byla vytvořena nová pracovní kopie`;
+      case "de":
+        return `eine neue Arbeitskopie wurde auf ${computer} angelegt`;
+      case "es":
+        return `se creó una copia de trabajo nueva en ${computer}`;
+      case "fr":
+        return `une nouvelle copie de travail a été créée sur ${computer}`;
+      case "ja":
+        return `${computer} で新しい作業コピーを作成しました`;
+      case "ko":
+        return `${computer}에 새 작업 사본을 만들었어요`;
+      case "pl":
+        return `utworzono nową kopię roboczą na komputerze ${computer}`;
+      case "pt-BR":
+        return `uma nova cópia de trabalho foi criada em ${computer}`;
+      case "ru":
+        return `создана новая рабочая копия на компьютере ${computer}`;
+      case "vi":
+        return `đã tạo một bản sao làm việc mới trên ${computer}`;
+      case "zh-Hans":
+        return `已在 ${computer} 上新建一个工作副本`;
+      case "zh-Hant":
+        return `已在 ${computer} 上建立新的工作副本`;
+      case "en-XA":
+        return `[á ñéŵ ŵöŕķîñĝ çöþý ŵáš ɱáðé öñ ${computer} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a new working copy was made on ‬${computer}`;
+    }
+    return `a new working copy was made on ${computer}`;
+  }
+  function recordNoteCrewPausedForRestartOn(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت مؤقتًا ريثما يُعاد تشغيل Infinitary على ${computer}`;
+      case "cs":
+        return `pozastaven, zatímco se Infinitary na počítači ${computer} restartuje`;
+      case "de":
+        return `pausiert, während Infinitary auf ${computer} neu gestartet wird`;
+      case "es":
+        return `en pausa mientras se reinicia Infinitary en ${computer}`;
+      case "fr":
+        return `en pause pendant le redémarrage d’Infinitary sur ${computer}`;
+      case "ja":
+        return `${computer} の Infinitary の再起動のため一時停止中`;
+      case "ko":
+        return `${computer}의 Infinitary가 다시 시작되는 동안 잠시 멈췄어요`;
+      case "pl":
+        return `zapauzowane na czas ponownego uruchamiania Infinitary na komputerze ${computer}`;
+      case "pt-BR":
+        return `em pausa enquanto o Infinitary em ${computer} é reiniciado`;
+      case "ru":
+        return `на паузе, пока Infinitary на компьютере ${computer} перезапускается`;
+      case "vi":
+        return `đã tạm dừng trong khi Infinitary trên ${computer} được khởi động lại`;
+      case "zh-Hans":
+        return `${computer} 上的 Infinitary 重启期间已暂停`;
+      case "zh-Hant":
+        return `已暫停，等待 ${computer} 上的 Infinitary 重新啟動`;
+      case "en-XA":
+        return `[þáûšéð ŵĥîļé Îñƒîñîţáŕý öñ ${computer} îš ŕéšţáŕţéð ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮paused while Infinitary on ‬${computer}‮ is restarted‬`;
+    }
+    return `paused while Infinitary on ${computer} is restarted`;
+  }
+  function recordNoteCrewPausedForUpdate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت مؤقتًا ريثما يُحدَّث Infinitary`;
+      case "cs":
+        return `pozastaven, zatímco se Infinitary aktualizuje`;
+      case "de":
+        return `pausiert, während Infinitary aktualisiert wird`;
+      case "es":
+        return `en pausa mientras se actualiza Infinitary`;
+      case "fr":
+        return `en pause pendant la mise à jour d’Infinitary`;
+      case "ja":
+        return `Infinitary のアップデートのため一時停止中`;
+      case "ko":
+        return `Infinitary가 업데이트되는 동안 잠시 멈췄어요`;
+      case "pl":
+        return `zapauzowane na czas aktualizacji Infinitary`;
+      case "pt-BR":
+        return `em pausa enquanto o Infinitary é atualizado`;
+      case "ru":
+        return `на паузе, пока Infinitary обновляется`;
+      case "vi":
+        return `đã tạm dừng trong khi Infinitary được cập nhật`;
+      case "zh-Hans":
+        return `Infinitary 更新期间已暂停`;
+      case "zh-Hant":
+        return `已暫停，等待 Infinitary 更新`;
+      case "en-XA":
+        return `[þáûšéð ŵĥîļé Îñƒîñîţáŕý îš ûþðáţéð ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮paused while Infinitary is updated‬`;
+    }
+    return `paused while Infinitary is updated`;
+  }
+  function recordNoteCrewPausedForUpdateOn(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت مؤقتًا ريثما يُحدَّث Infinitary على ${computer}`;
+      case "cs":
+        return `pozastaven, zatímco se Infinitary na počítači ${computer} aktualizuje`;
+      case "de":
+        return `pausiert, während Infinitary auf ${computer} aktualisiert wird`;
+      case "es":
+        return `en pausa mientras se actualiza Infinitary en ${computer}`;
+      case "fr":
+        return `en pause pendant la mise à jour d’Infinitary sur ${computer}`;
+      case "ja":
+        return `${computer} の Infinitary のアップデートのため一時停止中`;
+      case "ko":
+        return `${computer}의 Infinitary가 업데이트되는 동안 잠시 멈췄어요`;
+      case "pl":
+        return `zapauzowane na czas aktualizacji Infinitary na komputerze ${computer}`;
+      case "pt-BR":
+        return `em pausa enquanto o Infinitary em ${computer} é atualizado`;
+      case "ru":
+        return `на паузе, пока Infinitary на компьютере ${computer} обновляется`;
+      case "vi":
+        return `đã tạm dừng trong khi Infinitary trên ${computer} được cập nhật`;
+      case "zh-Hans":
+        return `${computer} 上的 Infinitary 更新期间已暂停`;
+      case "zh-Hant":
+        return `已暫停，等待 ${computer} 上的 Infinitary 更新`;
+      case "en-XA":
+        return `[þáûšéð ŵĥîļé Îñƒîñîţáŕý öñ ${computer} îš ûþðáţéð ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮paused while Infinitary on ‬${computer}‮ is updated‬`;
+    }
+    return `paused while Infinitary on ${computer} is updated`;
+  }
+  function recordNoteCrewPersonalCommitFailed(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إيداع مساحة العمل الشخصية، لذا حُفظت تغييراتها هناك غير مودَعة: ${reason}`;
+      case "cs":
+        return `osobní pracovní prostor se nepodařilo commitnout, takže jeho změny jsou v něm uloženy bez commitu: ${reason}`;
+      case "de":
+        return `konnte den persönlichen Arbeitsbereich nicht committen, deshalb bleiben seine Änderungen dort ohne Commit gespeichert: ${reason}`;
+      case "es":
+        return `no se pudo confirmar el espacio de trabajo personal, así que sus cambios quedan guardados allí sin confirmar: ${reason}`;
+      case "fr":
+        return `impossible de faire un commit dans l’espace de travail personnel, ses modifications y sont donc enregistrées sans commit : ${reason}`;
+      case "ja":
+        return `個人ワークスペースをコミットできなかったため、変更は未コミットのままそこに保存されています：${reason}`;
+      case "ko":
+        return `개인 작업 공간을 커밋하지 못해서 변경 사항은 커밋되지 않은 채 그곳에 저장돼 있어요: ${reason}`;
+      case "pl":
+        return `nie udało się utworzyć commita w osobistej przestrzeni roboczej, więc jej zmiany są tam zapisane bez commita: ${reason}`;
+      case "pt-BR":
+        return `não foi possível fazer o commit do espaço de trabalho pessoal, então as mudanças dele ficam salvas lá sem commit: ${reason}`;
+      case "ru":
+        return `не удалось сделать коммит в личном рабочем пространстве, поэтому его изменения сохранены там без коммита: ${reason}`;
+      case "vi":
+        return `không thể commit không gian làm việc cá nhân, nên các thay đổi của nó được lưu ở đó mà chưa commit: ${reason}`;
+      case "zh-Hans":
+        return `无法提交个人工作区，因此它的改动以未提交的状态保存在那里：${reason}`;
+      case "zh-Hant":
+        return `無法提交個人工作區，所以它的變更以未提交的狀態保存在那裡：${reason}`;
+      case "en-XA":
+        return `[çöûļð ñöţ çöɱɱîţ ţĥé þéŕšöñáļ ŵöŕķšþáçé, šö îţš çĥáñĝéš áŕé šáṽéð ţĥéŕé ûñçöɱɱîţţéð: ${reason} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮could not commit the personal workspace, so its changes are saved there uncommitted: ‬${reason}`;
+    }
+    return `could not commit the personal workspace, so its changes are saved there uncommitted: ${reason}`;
+  }
+  function recordNoteCrewPersonalRead(input2) {
+    const computer = input2.computer;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قُرئت التعليمات والمهارات العامة، النسخة ${version2}، على ${computer}.`;
+      case "cs":
+        return `Načteny osobní pokyny a dovednosti, verze ${version2}, počítač: ${computer}.`;
+      case "de":
+        return `Globale Anweisungen und Skills in Version ${version2} auf ${computer} gelesen.`;
+      case "es":
+        return `Leyó las instrucciones y habilidades personales, versión ${version2}, en ${computer}.`;
+      case "fr":
+        return `Instructions et compétences personnelles lues, version ${version2}, sur ${computer}.`;
+      case "ja":
+        return `${computer} で全体の指示とスキルのバージョン ${version2} を読み込みました。`;
+      case "ko":
+        return `${computer}에서 개인 지침과 스킬을 읽었어요 (버전 ${version2}).`;
+      case "pl":
+        return `Odczytano osobiste instrukcje i umiejętności w wersji ${version2} (${computer}).`;
+      case "pt-BR":
+        return `Leu as instruções e habilidades pessoais, versão ${version2}, em ${computer}.`;
+      case "ru":
+        return `Прочитаны личные инструкции и навыки версии ${version2} (${computer}).`;
+      case "vi":
+        return `Đã đọc chỉ dẫn và kỹ năng cá nhân, phiên bản ${version2}, trên ${computer}.`;
+      case "zh-Hans":
+        return `已在 ${computer} 上读取个人说明和技能，版本 ${version2}。`;
+      case "zh-Hant":
+        return `已在 ${computer} 讀取個人指示和技能，版本 ${version2}。`;
+      case "en-XA":
+        return `[Ŕéáð ţĥé þéŕšöñáļ îñšţŕûçţîöñš áñð šķîļļš, ṽéŕšîöñ ${version2}, öñ ${computer}. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read the personal instructions and skills, version ‬${version2}‮, on ‬${computer}‮.‬`;
+    }
+    return `Read the personal instructions and skills, version ${version2}, on ${computer}.`;
+  }
+  function recordNoteCrewPlacedOnRail(input2) {
+    const placed = input2.placed;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوضع على الشريط: ${placed}`;
+      case "cs":
+        return `umístěn na lištu: ${placed}`;
+      case "de":
+        return `auf der Leiste platziert: ${placed}`;
+      case "es":
+        return `se colocó en la barra: ${placed}`;
+      case "fr":
+        return `placé dans la colonne : ${placed}`;
+      case "ja":
+        return `パネル列に配置しました：${placed}`;
+      case "ko":
+        return `레일에 놓았어요: ${placed}`;
+      case "pl":
+        return `umieszczono na pasku bocznym: ${placed}`;
+      case "pt-BR":
+        return `colocado na barra lateral: ${placed}`;
+      case "ru":
+        return `размещено в колонке: ${placed}`;
+      case "vi":
+        return `đã đặt lên thanh bên: ${placed}`;
+      case "zh-Hans":
+        return `已放到侧栏：${placed}`;
+      case "zh-Hant":
+        return `已放到側欄：${placed}`;
+      case "en-XA":
+        return `[þļáçéð öñ ţĥé ŕáîļ: ${placed} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮placed on the rail: ‬${placed}`;
+    }
+    return `placed on the rail: ${placed}`;
+  }
+  function recordNoteCrewProgramStartedWhileWorking(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت أثناء العمل على «${title}» (${key})`;
+      case "cs":
+        return `spuštěn při práci na úkolu „${title}“ (${key})`;
+      case "de":
+        return `bei der Arbeit an „${title}“ (${key}) gestartet`;
+      case "es":
+        return `se inició mientras trabajaba en «${title}» (${key})`;
+      case "fr":
+        return `démarrée pendant le travail sur « ${title} » (${key})`;
+      case "ja":
+        return `「${title}」（${key}）の作業中に開始しました`;
+      case "ko":
+        return `"${title}" (${key}) 작업 중에 시작했어요`;
+      case "pl":
+        return `uruchomione podczas pracy nad zadaniem „${title}” (${key})`;
+      case "pt-BR":
+        return `iniciado durante o trabalho em “${title}” (${key})`;
+      case "ru":
+        return `запущена во время работы над задачей «${title}» (${key})`;
+      case "vi":
+        return `đã khởi chạy trong lúc làm “${title}” (${key})`;
+      case "zh-Hans":
+        return `在处理“${title}”（${key}）时开始`;
+      case "zh-Hant":
+        return `在處理「${title}」（${key}）時開始`;
+      case "en-XA":
+        return `[šţáŕţéð ŵĥîļé ŵöŕķîñĝ öñ "${title}" (${key}) ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮started while working on "‬${title}‮" (‬${key}‮)‬`;
+    }
+    return `started while working on "${title}" (${key})`;
+  }
+  function recordNoteCrewQueuedGuidanceDelivered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُلّمت إرشادات انتظرت انتهاء دورها`;
+      case "cs":
+        return `Doručeno usměrnění, které čekalo na konec jeho kola`;
+      case "de":
+        return `Hinweise zugestellt, die auf das Ende ihres Durchgangs gewartet haben`;
+      case "es":
+        return `Se entregó la orientación que esperaba a que terminara su turno`;
+      case "fr":
+        return `Instructions remises : elles attendaient la fin de son tour`;
+      case "ja":
+        return `ターンの終了を待っていたメッセージを届けました`;
+      case "ko":
+        return `차례가 끝나기를 기다리던 안내를 전달했어요`;
+      case "pl":
+        return `Dostarczono wskazówki, które czekały na koniec jego tury`;
+      case "pt-BR":
+        return `Entregou as orientações que aguardavam o fim do turno`;
+      case "ru":
+        return `Доставлены сообщения, ждавшие окончания его хода`;
+      case "vi":
+        return `Đã gửi hướng dẫn vốn chờ đến khi lượt của nó kết thúc`;
+      case "zh-Hans":
+        return `已送达等待这一轮结束的引导`;
+      case "zh-Hant":
+        return `已送出原本等待這一輪結束的引導訊息`;
+      case "en-XA":
+        return `[Ðéļîṽéŕéð ĝûîðáñçé ţĥáţ ŵáîţéð ƒöŕ îţš ţûŕñ ţö éñð ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Delivered guidance that waited for its turn to end‬`;
+    }
+    return `Delivered guidance that waited for its turn to end`;
+  }
+  function recordNoteCrewQuietFor(input2) {
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا نشاط منذ ${minutes} دقيقة`;
+      case "cs":
+        return `bez aktivity ${minutes} min`;
+      case "de":
+        return `seit ${minutes} Minuten still`;
+      case "es":
+        return `sin actividad durante ${minutes} min`;
+      case "fr":
+        return `aucune activité depuis ${minutes} minutes`;
+      case "ja":
+        return `${minutes}分間動きがありません`;
+      case "ko":
+        return `${minutes}분 동안 조용해요`;
+      case "pl":
+        return `bez aktywności od ${minutes} min`;
+      case "pt-BR":
+        return `em silêncio há ${minutes} minutos`;
+      case "ru":
+        return `нет активности ${minutes} мин`;
+      case "vi":
+        return `im lặng ${minutes} phút`;
+      case "zh-Hans":
+        return `已 ${minutes} 分钟没有动静`;
+      case "zh-Hant":
+        return `${minutes} 分鐘沒有動靜`;
+      case "en-XA":
+        return `[ǫûîéţ ƒöŕ ${minutes} ɱîñûţéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮quiet for ‬${minutes}‮ minutes‬`;
+    }
+    return `quiet for ${minutes} minutes`;
+  }
+  function recordNoteCrewQuietInsideCall(input2) {
+    const tool = input2.tool;
+    const waited = input2.waited;
+    switch (currentLanguage()) {
+      case "ar":
+        return `داخل ${tool} منذ ${waited}`;
+      case "cs":
+        return `v nástroji ${tool} po dobu ${waited}`;
+      case "de":
+        return `seit ${waited} in ${tool}`;
+      case "es":
+        return `en ${tool} desde hace ${waited}`;
+      case "fr":
+        return `dans ${tool} depuis ${waited}`;
+      case "ja":
+        return `${tool} を ${waited} 実行中`;
+      case "ko":
+        return `${tool} 실행 중 (${waited})`;
+      case "pl":
+        return `w wywołaniu ${tool} od ${waited}`;
+      case "pt-BR":
+        return `dentro de ${tool} há ${waited}`;
+      case "ru":
+        return `в вызове ${tool} уже ${waited}`;
+      case "vi":
+        return `đang ở trong ${tool} suốt ${waited}`;
+      case "zh-Hans":
+        return `已在 ${tool} 中停留 ${waited}`;
+      case "zh-Hant":
+        return `已在 ${tool} 中停留 ${waited}`;
+      case "en-XA":
+        return `[îñšîðé ${tool} ƒöŕ ${waited} ~~~~]`;
+      case "ar-XB":
+        return `‮inside ‬${tool}‮ for ‬${waited}`;
+    }
+    return `inside ${tool} for ${waited}`;
+  }
+  function recordNoteCrewQuietMayBeStuck(input2) {
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا نشاط منذ ${minutes} دقيقة؛ قد تكون عالقة`;
+      case "cs":
+        return `bez aktivity ${minutes} min; možná se zasekl`;
+      case "de":
+        return `seit ${minutes} Minuten still; steckt vielleicht fest`;
+      case "es":
+        return `sin actividad durante ${minutes} min; puede haberse atascado`;
+      case "fr":
+        return `aucune activité depuis ${minutes} minutes ; blocage possible`;
+      case "ja":
+        return `${minutes}分間動きがありません。止まっている可能性があります`;
+      case "ko":
+        return `${minutes}분 동안 조용해요. 멈췄을 수 있어요`;
+      case "pl":
+        return `bez aktywności od ${minutes} min; możliwe, że praca utknęła`;
+      case "pt-BR":
+        return `em silêncio há ${minutes} minutos; pode ter travado`;
+      case "ru":
+        return `нет активности ${minutes} мин; возможно, ход завис`;
+      case "vi":
+        return `im lặng ${minutes} phút; có thể đang bị kẹt`;
+      case "zh-Hans":
+        return `已 ${minutes} 分钟没有动静；可能卡住了`;
+      case "zh-Hant":
+        return `${minutes} 分鐘沒有動靜；可能卡住了`;
+      case "en-XA":
+        return `[ǫûîéţ ƒöŕ ${minutes} ɱîñûţéš; ɱáý ƀé šţûçķ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮quiet for ‬${minutes}‮ minutes; may be stuck‬`;
+    }
+    return `quiet for ${minutes} minutes; may be stuck`;
+  }
+  function recordNoteCrewQuietMayBeStuckOn(input2) {
+    const minutes = input2.minutes;
+    const waits = input2.waits;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا نشاط منذ ${minutes} دقيقة؛ قد تكون عالقة؛ ${waits}`;
+      case "cs":
+        return `bez aktivity ${minutes} min; možná se zasekl; ${waits}`;
+      case "de":
+        return `seit ${minutes} Minuten still; steckt vielleicht fest; ${waits}`;
+      case "es":
+        return `sin actividad durante ${minutes} min; puede haberse atascado; ${waits}`;
+      case "fr":
+        return `aucune activité depuis ${minutes} minutes ; blocage possible ; ${waits}`;
+      case "ja":
+        return `${minutes}分間動きがありません。止まっている可能性があります。${waits}`;
+      case "ko":
+        return `${minutes}분 동안 조용해요. 멈췄을 수 있어요: ${waits}`;
+      case "pl":
+        return `bez aktywności od ${minutes} min; możliwe, że praca utknęła; ${waits}`;
+      case "pt-BR":
+        return `em silêncio há ${minutes} minutos; pode ter travado; ${waits}`;
+      case "ru":
+        return `нет активности ${minutes} мин; возможно, ход завис; ${waits}`;
+      case "vi":
+        return `im lặng ${minutes} phút; có thể đang bị kẹt; ${waits}`;
+      case "zh-Hans":
+        return `已 ${minutes} 分钟没有动静；可能卡住了；${waits}`;
+      case "zh-Hant":
+        return `${minutes} 分鐘沒有動靜；可能卡住了；${waits}`;
+      case "en-XA":
+        return `[ǫûîéţ ƒöŕ ${minutes} ɱîñûţéš; ɱáý ƀé šţûçķ; ${waits} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮quiet for ‬${minutes}‮ minutes; may be stuck; ‬${waits}`;
+    }
+    return `quiet for ${minutes} minutes; may be stuck; ${waits}`;
+  }
+  function recordNoteCrewQuietSteersUnread(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} إرشاد غير مقروء`;
+          case "one":
+            return `${count} إرشاد غير مقروء`;
+          case "two":
+            return `${count} إرشادان غير مقروءين`;
+          case "few":
+            return `${count} إرشادات غير مقروءة`;
+          case "many":
+            return `${count} إرشادًا غير مقروء`;
+          default:
+            return `${count} إرشاد غير مقروء`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} nepřečtené nasměrování`;
+          case "few":
+            return `${count} nepřečtená nasměrování`;
+          case "many":
+            return `${count} nepřečteného nasměrování`;
+          default:
+            return `${count} nepřečtených nasměrování`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Lenkhinweis ungelesen`;
+          default:
+            return `${count} Lenkhinweise ungelesen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} orientación sin leer`;
+          case "many":
+            return `${count} de orientaciones sin leer`;
+          default:
+            return `${count} orientaciones sin leer`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} orientation non lue`;
+          case "many":
+            return `${count} orientations non lues`;
+          default:
+            return `${count} orientations non lues`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `未読のメッセージ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `읽지 않은 지시 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} nieprzeczytana wskazówka`;
+          case "few":
+            return `${count} nieprzeczytane wskazówki`;
+          case "many":
+            return `${count} nieprzeczytanych wskazówek`;
+          default:
+            return `${count} nieprzeczytanej wskazówki`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} orientação não lida`;
+          case "many":
+            return `${count} orientações não lidas`;
+          default:
+            return `${count} orientações não lidas`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} непрочитанное сообщение`;
+          case "few":
+            return `${count} непрочитанных сообщения`;
+          case "many":
+            return `${count} непрочитанных сообщений`;
+          default:
+            return `${count} непрочитанных сообщения`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} lượt điều hướng chưa đọc`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 条引导未读`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 則引導未讀`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} šţééŕ ûñŕéáð ~~~~~]`;
+          default:
+            return `[${count} šţééŕš ûñŕéáð ~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ steer unread‬`;
+          default:
+            return `${count}‮ steers unread‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} steer unread`;
+      default:
+        return `${count} steers unread`;
+    }
+  }
+  function recordNoteCrewRequestLimited(input2) {
+    const step = input2.step;
+    const tool = input2.tool;
+    const waited = input2.waited;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردّ التطبيق على ${tool} نيابةً عن فرد الطاقم بعد ${waited} دون تقدم؛ آخر خطواته: ${step}`;
+      case "cs":
+        return `za člena posádky odpověděl na ${tool} po ${waited} bez postupu; jeho poslední krok: ${step}`;
+      case "de":
+        return `${tool} für das Crewmitglied nach ${waited} ohne Fortschritt beantwortet; letzter Schritt: ${step}`;
+      case "es":
+        return `respondió a ${tool} en nombre del tripulante tras ${waited} sin avances; su último paso: ${step}`;
+      case "fr":
+        return `a répondu à ${tool} pour l’équipier après ${waited} sans avancée ; sa dernière étape : ${step}`;
+      case "ja":
+        return `${waited} の間進展がなかったため、乗組員に代わって ${tool} に応答しました。最後のステップ：${step}`;
+      case "ko":
+        return `${waited} 동안 진행이 없어 선원 대신 ${tool}에 답했어요. 마지막 단계: ${step}`;
+      case "pl":
+        return `na wywołanie ${tool} odpowiedziano członkowi załogi po ${waited} bez postępu; ostatni krok: ${step}`;
+      case "pt-BR":
+        return `respondeu a ${tool} pelo tripulante depois de ${waited} sem progresso; a última etapa: ${step}`;
+      case "ru":
+        return `приложение ответило на вызов ${tool} члена экипажа через ${waited} без продвижения; последний шаг: ${step}`;
+      case "vi":
+        return `đã trả lời ${tool} thay cho thủy thủ sau ${waited} không có tiến triển; bước cuối cùng của nó: ${step}`;
+      case "zh-Hans":
+        return `已代船员答复 ${tool}：${waited} 内没有进展；它的最后一步：${step}`;
+      case "zh-Hant":
+        return `${tool} 過了 ${waited} 仍沒有進展，已替船員回應；它的最後一步：${step}`;
+      case "en-XA":
+        return `[áñšŵéŕéð ${tool} ƒöŕ ţĥé çŕéŵɱáţé áƒţéŕ ${waited} ŵîţĥ ñö þŕöĝŕéšš; îţš ļášţ šţéþ: ${step} ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮answered ‬${tool}‮ for the crewmate after ‬${waited}‮ with no progress; its last step: ‬${step}`;
+    }
+    return `answered ${tool} for the crewmate after ${waited} with no progress; its last step: ${step}`;
+  }
+  function recordNoteCrewRestartedAfterCrashes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعاد نائب القبطان تشغيلها في محادثة جديدة، لأن التطبيق توقّف فجأة مرتين متتاليتين أثناء دورها؛ المحادثة السابقة محفوظة`;
+      case "cs":
+        return `první důstojník ho restartoval v nové konverzaci, protože se aplikace během jeho kola dvakrát po sobě neočekávaně ukončila; ta dřívější zůstává uložena`;
+      case "de":
+        return `der erste Offizier hat sie in einer neuen Unterhaltung neu gestartet, weil die App zweimal hintereinander unerwartet beendet wurde, während ihr Durchgang lief; die frühere bleibt erhalten`;
+      case "es":
+        return `el primer oficial la reinició en una conversación nueva, porque la app se cerró de forma inesperada dos veces seguidas mientras se ejecutaba su turno; la anterior se conserva`;
+      case "fr":
+        return `le second a relancé l’équipier dans une nouvelle conversation, car l’app s’est arrêtée de façon inattendue deux fois de suite pendant son tour ; la précédente est conservée`;
+      case "ja":
+        return `ターンの実行中にアプリが2回続けて予期せず停止したため、一等航海士が新しい会話で再開しました。以前の会話は残っています`;
+      case "ko":
+        return `차례가 실행되는 동안 앱이 두 번 연속 예기치 않게 멈춰서 일등항해사가 새 대화에서 다시 시작했어요. 이전 대화는 보관돼요`;
+      case "pl":
+        return `pierwszy oficer uruchomił je ponownie w nowej rozmowie, bo aplikacja dwukrotnie z rzędu nieoczekiwanie zatrzymała się w trakcie jego tury; wcześniejsza rozmowa zostaje zachowana`;
+      case "pt-BR":
+        return `o imediato reiniciou o tripulante em uma nova conversa, porque o app parou inesperadamente duas vezes seguidas durante o turno dele; a anterior fica guardada`;
+      case "ru":
+        return `старпом перезапустил его в новом разговоре, потому что приложение дважды подряд неожиданно остановилось во время его хода; прежний разговор сохранён`;
+      case "vi":
+        return `thuyền phó đã khởi động lại nó trong một cuộc trò chuyện mới, vì ứng dụng đã dừng bất ngờ hai lần liên tiếp khi lượt của nó đang chạy; cuộc trò chuyện trước được giữ lại`;
+      case "zh-Hans":
+        return `大副在新对话中重新开始了它，因为在它的这一轮运行时应用连续两次意外停止；之前的对话已保留`;
+      case "zh-Hant":
+        return `大副已在新的對話中重新開始它，因為它這一輪執行時應用程式連續兩次意外停止；先前的對話會保留`;
+      case "en-XA":
+        return `[ţĥé ƒîŕšţ ɱáţé ŕéšţáŕţéð îţ îñ á ñéŵ çöñṽéŕšáţîöñ, ƀéçáûšé ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé îñ á ŕöŵ ŵĥîļé îţš ţûŕñ ŕáñ; ţĥé éáŕļîéŕ öñé îš ķéþţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the first mate restarted it in a new conversation, because the app stopped unexpectedly twice in a row while its turn ran; the earlier one is kept‬`;
+    }
+    return `the first mate restarted it in a new conversation, because the app stopped unexpectedly twice in a row while its turn ran; the earlier one is kept`;
+  }
+  function recordNoteCrewRestartedAfterRefusals() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعاد نائب القبطان تشغيلها في محادثة جديدة، لأن المزوّد ظل يرفض طلباتها بالطريقة نفسها؛ المحادثة السابقة محفوظة`;
+      case "cs":
+        return `první důstojník ho restartoval v nové konverzaci, protože poskytovatel opakovaně stejným způsobem odmítal jeho požadavky; ta dřívější zůstává uložena`;
+      case "de":
+        return `der erste Offizier hat sie in einer neuen Unterhaltung neu gestartet, weil der Anbieter ihre Anfragen immer wieder auf dieselbe Weise abgelehnt hat; die frühere bleibt erhalten`;
+      case "es":
+        return `el primer oficial la reinició en una conversación nueva, porque el proveedor seguía rechazando sus solicitudes de la misma manera; la anterior se conserva`;
+      case "fr":
+        return `le second a relancé l’équipier dans une nouvelle conversation, car le fournisseur refusait sans cesse ses requêtes de la même façon ; la précédente est conservée`;
+      case "ja":
+        return `プロバイダーが同じようにリクエストを拒否し続けたため、一等航海士が新しい会話で再開しました。以前の会話は残っています`;
+      case "ko":
+        return `제공자가 같은 방식으로 요청을 계속 거부해서 일등항해사가 새 대화에서 다시 시작했어요. 이전 대화는 보관돼요`;
+      case "pl":
+        return `pierwszy oficer uruchomił je ponownie w nowej rozmowie, bo dostawca wciąż w ten sam sposób odrzucał jego żądania; wcześniejsza rozmowa zostaje zachowana`;
+      case "pt-BR":
+        return `o imediato reiniciou o tripulante em uma nova conversa, porque o provedor continuou recusando os pedidos dele da mesma forma; a anterior fica guardada`;
+      case "ru":
+        return `старпом перезапустил его в новом разговоре, потому что провайдер раз за разом одинаково отклонял его запросы; прежний разговор сохранён`;
+      case "vi":
+        return `thuyền phó đã khởi động lại nó trong một cuộc trò chuyện mới, vì nhà cung cấp liên tục từ chối các yêu cầu của nó theo cùng một cách; cuộc trò chuyện trước được giữ lại`;
+      case "zh-Hans":
+        return `大副在新对话中重新开始了它，因为服务商一直以同样的方式拒绝它的请求；之前的对话已保留`;
+      case "zh-Hant":
+        return `大副已在新的對話中重新開始它，因為供應商一直以同樣的方式拒絕它的請求；先前的對話會保留`;
+      case "en-XA":
+        return `[ţĥé ƒîŕšţ ɱáţé ŕéšţáŕţéð îţ îñ á ñéŵ çöñṽéŕšáţîöñ, ƀéçáûšé ţĥé þŕöṽîðéŕ ķéþţ ŕéƒûšîñĝ îţš ŕéǫûéšţš ţĥé šáɱé ŵáý; ţĥé éáŕļîéŕ öñé îš ķéþţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the first mate restarted it in a new conversation, because the provider kept refusing its requests the same way; the earlier one is kept‬`;
+    }
+    return `the first mate restarted it in a new conversation, because the provider kept refusing its requests the same way; the earlier one is kept`;
+  }
+  function recordNoteCrewRuleNotesDropped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُذفت الأتمتة التي خدمتها هذه المهمة، لذا لم تُحفظ الملاحظات التي قدّمتها`;
+      case "cs":
+        return `Automatizace, které tento úkol sloužil, byla smazána, takže poznámky, které úkol ohlásil, nebyly zachovány`;
+      case "de":
+        return `Die Automatisierung, für die diese Aufgabe lief, wurde gelöscht, deshalb wurden die berichteten Notizen nicht aufbewahrt`;
+      case "es":
+        return `Se eliminó la automatización a la que servía esta tarea, así que no se conservaron las notas que informó`;
+      case "fr":
+        return `L’automatisation que servait cette tâche a été supprimée : les notes qu’elle a rapportées n’ont donc pas été conservées`;
+      case "ja":
+        return `このタスクが担っていた自動化が削除されたため、報告されたメモは保存されませんでした`;
+      case "ko":
+        return `이 작업이 맡았던 자동화가 삭제되어 보고한 메모를 보관하지 않았어요`;
+      case "pl":
+        return `Automatyzację, której służyło to zadanie, usunięto, więc zgłoszonych przez nie notatek nie zachowano`;
+      case "pt-BR":
+        return `A automação que esta tarefa atendia foi excluída, então as notas relatadas não foram guardadas`;
+      case "ru":
+        return `Автоматизация, для которой работала эта задача, удалена, поэтому заметки из её отчёта не сохранены`;
+      case "vi":
+        return `Tự động hóa mà tác vụ này phục vụ đã bị xóa, nên các ghi chú nó báo cáo không được giữ lại`;
+      case "zh-Hans":
+        return `此任务所服务的自动化已被删除，因此它汇报的笔记没有保留`;
+      case "zh-Hant":
+        return `這項任務所服務的自動化已被刪除，所以沒有保留它回報的筆記`;
+      case "en-XA":
+        return `[Ţĥé áûţöɱáţîöñ ţĥîš ţášķ šéŕṽéð ŵáš ðéļéţéð, šö ţĥé ñöţéš îţ ŕéþöŕţéð ŵéŕé ñöţ ķéþţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The automation this task served was deleted, so the notes it reported were not kept‬`;
+    }
+    return `The automation this task served was deleted, so the notes it reported were not kept`;
+  }
+  function recordNoteCrewRuleNotesSaved(input2) {
+    const rule = input2.rule;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُفظت ملاحظات الأتمتة «${rule}» (النسخة ${version2})`;
+      case "cs":
+        return `Uloženy poznámky automatizace „${rule}“ (verze ${version2})`;
+      case "de":
+        return `Notizen der Automatisierung „${rule}“ gespeichert (Version ${version2})`;
+      case "es":
+        return `Se guardaron las notas de la automatización «${rule}» (versión ${version2})`;
+      case "fr":
+        return `Notes de l’automatisation « ${rule} » enregistrées (version ${version2})`;
+      case "ja":
+        return `自動化「${rule}」のメモを保存しました（バージョン ${version2}）`;
+      case "ko":
+        return `자동화 "${rule}"(버전 ${version2})의 메모를 저장했어요`;
+      case "pl":
+        return `Zapisano notatki automatyzacji „${rule}” (wersja ${version2})`;
+      case "pt-BR":
+        return `Salvou as notas da automação “${rule}” (versão ${version2})`;
+      case "ru":
+        return `Сохранены заметки автоматизации «${rule}» (версия ${version2})`;
+      case "vi":
+        return `Đã lưu các ghi chú của tự động hóa “${rule}” (phiên bản ${version2})`;
+      case "zh-Hans":
+        return `已保存自动化“${rule}”的笔记（版本 ${version2}）`;
+      case "zh-Hant":
+        return `已儲存自動化「${rule}」的筆記（版本 ${version2}）`;
+      case "en-XA":
+        return `[Šáṽéð ţĥé ñöţéš öƒ ţĥé áûţöɱáţîöñ "${rule}" (ṽéŕšîöñ ${version2}) ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved the notes of the automation "‬${rule}‮" (version ‬${version2}‮)‬`;
+    }
+    return `Saved the notes of the automation "${rule}" (version ${version2})`;
+  }
+  function recordNoteCrewRunWatchStarted(input2) {
+    const name = input2.name;
+    const run = input2.run;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت مراقبة ${name} (التشغيل ${run}).`;
+      case "cs":
+        return `Zahájeno sledování: ${name} (běh ${run}).`;
+      case "de":
+        return `Beobachtung von ${name} gestartet (Lauf ${run}).`;
+      case "es":
+        return `Empezó a vigilar ${name} (ejecución ${run}).`;
+      case "fr":
+        return `Surveillance de ${name} démarrée (exécution ${run}).`;
+      case "ja":
+        return `${name}（実行 ${run}）の監視を開始しました。`;
+      case "ko":
+        return `${name}(실행 ${run}) 지켜보기를 시작했어요.`;
+      case "pl":
+        return `Rozpoczęto obserwowanie workflow ${name} (przebieg ${run}).`;
+      case "pt-BR":
+        return `Começou a acompanhar ${name} (execução ${run}).`;
+      case "ru":
+        return `Начато наблюдение за рабочим процессом ${name} (выполнение ${run}).`;
+      case "vi":
+        return `Đã bắt đầu theo dõi ${name} (lần chạy ${run}).`;
+      case "zh-Hans":
+        return `已开始关注 ${name}（运行 ${run}）。`;
+      case "zh-Hant":
+        return `已開始關注 ${name}（執行 ${run}）。`;
+      case "en-XA":
+        return `[Šţáŕţéð ŵáţçĥîñĝ ${name} (ŕûñ ${run}). ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Started watching ‬${name}‮ (run ‬${run}‮).‬`;
+    }
+    return `Started watching ${name} (run ${run}).`;
+  }
+  function recordNoteCrewRunWatchStartedUnnamed(input2) {
+    const run = input2.run;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت مراقبة التشغيل ${run} (التشغيل ${run}).`;
+      case "cs":
+        return `Zahájeno sledování: Běh ${run} (běh ${run}).`;
+      case "de":
+        return `Beobachtung von Lauf ${run} gestartet (Lauf ${run}).`;
+      case "es":
+        return `Empezó a vigilar la ejecución ${run} (ejecución ${run}).`;
+      case "fr":
+        return `Surveillance de l’exécution ${run} démarrée (exécution ${run}).`;
+      case "ja":
+        return `実行 ${run}（実行 ${run}）の監視を開始しました。`;
+      case "ko":
+        return `실행 ${run}(실행 ${run}) 지켜보기를 시작했어요.`;
+      case "pl":
+        return `Rozpoczęto obserwowanie przebiegu ${run} (przebieg ${run}).`;
+      case "pt-BR":
+        return `Começou a acompanhar a Execução ${run} (execução ${run}).`;
+      case "ru":
+        return `Начато наблюдение за рабочим процессом «Выполнение ${run}» (выполнение ${run}).`;
+      case "vi":
+        return `Đã bắt đầu theo dõi Lần chạy ${run} (lần chạy ${run}).`;
+      case "zh-Hans":
+        return `已开始关注运行 ${run}（运行 ${run}）。`;
+      case "zh-Hant":
+        return `已開始關注執行 ${run}（執行 ${run}）。`;
+      case "en-XA":
+        return `[Šţáŕţéð ŵáţçĥîñĝ Ŕûñ ${run} (ŕûñ ${run}). ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Started watching Run ‬${run}‮ (run ‬${run}‮).‬`;
+    }
+    return `Started watching Run ${run} (run ${run}).`;
+  }
+  function recordNoteCrewRunWatchStopped(input2) {
+    const name = input2.name;
+    const run = input2.run;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت مراقبة ${name} (التشغيل ${run}).`;
+      case "cs":
+        return `Ukončeno sledování: ${name} (běh ${run}).`;
+      case "de":
+        return `Beobachtung von ${name} beendet (Lauf ${run}).`;
+      case "es":
+        return `Dejó de vigilar ${name} (ejecución ${run}).`;
+      case "fr":
+        return `Surveillance de ${name} arrêtée (exécution ${run}).`;
+      case "ja":
+        return `${name}（実行 ${run}）の監視を終了しました。`;
+      case "ko":
+        return `${name}(실행 ${run}) 지켜보기를 멈췄어요.`;
+      case "pl":
+        return `Zakończono obserwowanie workflow ${name} (przebieg ${run}).`;
+      case "pt-BR":
+        return `Parou de acompanhar ${name} (execução ${run}).`;
+      case "ru":
+        return `Остановлено наблюдение за рабочим процессом ${name} (выполнение ${run}).`;
+      case "vi":
+        return `Đã dừng theo dõi ${name} (lần chạy ${run}).`;
+      case "zh-Hans":
+        return `已停止关注 ${name}（运行 ${run}）。`;
+      case "zh-Hant":
+        return `已停止關注 ${name}（執行 ${run}）。`;
+      case "en-XA":
+        return `[Šţöþþéð ŵáţçĥîñĝ ${name} (ŕûñ ${run}). ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stopped watching ‬${name}‮ (run ‬${run}‮).‬`;
+    }
+    return `Stopped watching ${name} (run ${run}).`;
+  }
+  function recordNoteCrewRunWatchStoppedRead(input2) {
+    const name = input2.name;
+    const run = input2.run;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت مراقبة ${name} (التشغيل ${run}): قرأ فرد الطاقم نتيجته.`;
+      case "cs":
+        return `Ukončeno sledování: ${name} (běh ${run}): člen posádky si přečetl jeho výsledek.`;
+      case "de":
+        return `Beobachtung von ${name} beendet (Lauf ${run}): Das Crewmitglied hat sein Ergebnis gelesen.`;
+      case "es":
+        return `Dejó de vigilar ${name} (ejecución ${run}): el tripulante leyó su resultado.`;
+      case "fr":
+        return `Surveillance de ${name} arrêtée (exécution ${run}) : l’équipier a lu son résultat.`;
+      case "ja":
+        return `${name}（実行 ${run}）の監視を終了しました：乗組員が結果を読み取りました。`;
+      case "ko":
+        return `${name}(실행 ${run}) 지켜보기를 멈췄어요: 선원이 결과를 읽었어요.`;
+      case "pl":
+        return `Zakończono obserwowanie workflow ${name} (przebieg ${run}): członek załogi odczytał jego wynik.`;
+      case "pt-BR":
+        return `Parou de acompanhar ${name} (execução ${run}): o tripulante leu o resultado.`;
+      case "ru":
+        return `Остановлено наблюдение за рабочим процессом ${name} (выполнение ${run}): член экипажа прочитал его результат.`;
+      case "vi":
+        return `Đã dừng theo dõi ${name} (lần chạy ${run}): thủy thủ đã đọc kết quả của nó.`;
+      case "zh-Hans":
+        return `已停止关注 ${name}（运行 ${run}）：船员已读取它的结果。`;
+      case "zh-Hant":
+        return `已停止關注 ${name}（執行 ${run}）：船員已讀取它的結果。`;
+      case "en-XA":
+        return `[Šţöþþéð ŵáţçĥîñĝ ${name} (ŕûñ ${run}): ţĥé çŕéŵɱáţé ŕéáð îţš öûţçöɱé. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stopped watching ‬${name}‮ (run ‬${run}‮): the crewmate read its outcome.‬`;
+    }
+    return `Stopped watching ${name} (run ${run}): the crewmate read its outcome.`;
+  }
+  function recordNoteCrewSpeedConfirmed(input2) {
+    const confirmed = input2.confirmed;
+    const lead = input2.lead;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${lead}. أكّد المزوّد ${confirmed}.`;
+      case "cs":
+        return `${lead}. Poskytovatel potvrdil: ${confirmed}.`;
+      case "de":
+        return `${lead}. Der Anbieter hat ${confirmed} bestätigt.`;
+      case "es":
+        return `${lead}. El proveedor confirmó ${confirmed}.`;
+      case "fr":
+        return `${lead}. Le fournisseur a confirmé ${confirmed}.`;
+      case "ja":
+        return `${lead}。プロバイダーが ${confirmed} を確認しました。`;
+      case "ko":
+        return `${lead}. 제공자가 ${confirmed} 속도를 확인했어요.`;
+      case "pl":
+        return `${lead}. Dostawca potwierdził: ${confirmed}.`;
+      case "pt-BR":
+        return `${lead}. O provedor confirmou ${confirmed}.`;
+      case "ru":
+        return `${lead}. Провайдер подтвердил скорость ${confirmed}.`;
+      case "vi":
+        return `${lead}. Nhà cung cấp đã xác nhận ${confirmed}.`;
+      case "zh-Hans":
+        return `${lead}。服务商确认为 ${confirmed}。`;
+      case "zh-Hant":
+        return `${lead}。供應商確認為 ${confirmed}。`;
+      case "en-XA":
+        return `[${lead}. Þŕöṽîðéŕ çöñƒîŕɱéð ${confirmed}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `${lead}‮. Provider confirmed ‬${confirmed}‮.‬`;
+    }
+    return `${lead}. Provider confirmed ${confirmed}.`;
+  }
+  function recordNoteCrewSpeedRequested(input2) {
+    const speed = input2.speed;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سرعة الطاقم: طُلبت ${speed}`;
+      case "cs":
+        return `Rychlost posádky: požadováno ${speed}`;
+      case "de":
+        return `Crew-Tempo: ${speed} angefordert`;
+      case "es":
+        return `Velocidad de la tripulación: se solicitó ${speed}`;
+      case "fr":
+        return `Vitesse de l’équipage demandée : ${speed}`;
+      case "ja":
+        return `乗組員の速度：${speed} を依頼`;
+      case "ko":
+        return `선원 속도: ${speed} 요청함`;
+      case "pl":
+        return `Szybkość załogi: poproszono o ${speed}`;
+      case "pt-BR":
+        return `Velocidade da tripulação: ${speed} solicitada`;
+      case "ru":
+        return `Запрошена скорость экипажа ${speed}`;
+      case "vi":
+        return `Tốc độ thủy thủ đoàn: đã yêu cầu ${speed}`;
+      case "zh-Hans":
+        return `船员速度：已请求 ${speed}`;
+      case "zh-Hant":
+        return `船員速度：已要求 ${speed}`;
+      case "en-XA":
+        return `[Çŕéŵ šþééð: ${speed} ŕéǫûéšţéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crew speed: ‬${speed}‮ requested‬`;
+    }
+    return `Crew speed: ${speed} requested`;
+  }
+  function recordNoteCrewSpeedRequestedOn(input2) {
+    const model = input2.model;
+    const speed = input2.speed;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${model}: طُلبت ${speed}`;
+      case "cs":
+        return `${model}: požadováno ${speed}`;
+      case "de":
+        return `${model}: ${speed} angefordert`;
+      case "es":
+        return `${model}: se solicitó ${speed}`;
+      case "fr":
+        return `${model} : vitesse ${speed} demandée`;
+      case "ja":
+        return `${model}：${speed} を依頼`;
+      case "ko":
+        return `${model}: ${speed} 요청함`;
+      case "pl":
+        return `${model}: poproszono o ${speed}`;
+      case "pt-BR":
+        return `${model}: velocidade ${speed} solicitada`;
+      case "ru":
+        return `${model}: запрошена скорость ${speed}`;
+      case "vi":
+        return `${model}: đã yêu cầu ${speed}`;
+      case "zh-Hans":
+        return `${model}：已请求 ${speed}`;
+      case "zh-Hant":
+        return `${model}：已要求 ${speed}`;
+      case "en-XA":
+        return `[${model}: ${speed} ŕéǫûéšţéð ~~~~]`;
+      case "ar-XB":
+        return `${model}‮: ‬${speed}‮ requested‬`;
+    }
+    return `${model}: ${speed} requested`;
+  }
+  function recordNoteCrewSpeedSent(input2) {
+    const lead = input2.lead;
+    const sent = input2.sent;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${lead}؛ أُرسلت ${sent}، ولم يؤكدها المزوّد بعد.`;
+      case "cs":
+        return `${lead}; odesláno ${sent}, poskytovatel zatím nepotvrdil.`;
+      case "de":
+        return `${lead}; ${sent} gesendet, vom Anbieter noch nicht bestätigt.`;
+      case "es":
+        return `${lead}; se envió ${sent}, aún sin confirmar por el proveedor.`;
+      case "fr":
+        return `${lead} ; ${sent} envoyé, pas encore confirmé par le fournisseur.`;
+      case "ja":
+        return `${lead}。${sent} で送信しましたが、プロバイダーはまだ確認していません。`;
+      case "ko":
+        return `${lead}. ${sent} 속도로 보냈지만 아직 제공자가 확인하지 않았어요.`;
+      case "pl":
+        return `${lead}; wysłano ${sent}, dostawca jeszcze tego nie potwierdził.`;
+      case "pt-BR":
+        return `${lead}; ${sent} enviada, ainda sem confirmação do provedor.`;
+      case "ru":
+        return `${lead}; отправлен запрос скорости ${sent}, провайдер её ещё не подтвердил.`;
+      case "vi":
+        return `${lead}; đã gửi ${sent}, nhà cung cấp chưa xác nhận.`;
+      case "zh-Hans":
+        return `${lead}；已发送 ${sent}，服务商尚未确认。`;
+      case "zh-Hant":
+        return `${lead}；已送出 ${sent}，供應商尚未確認。`;
+      case "en-XA":
+        return `[${lead}; ${sent} šéñţ, ñöţ ýéţ çöñƒîŕɱéð ƀý ţĥé þŕöṽîðéŕ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${lead}‮; ‬${sent}‮ sent, not yet confirmed by the provider.‬`;
+    }
+    return `${lead}; ${sent} sent, not yet confirmed by the provider.`;
+  }
+  function recordNoteCrewSpeedStandard(input2) {
+    const lead = input2.lead;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${lead}. تُستخدم السرعة القياسية على النموذج والحساب نفسيهما لأن ${reason}.`;
+      case "cs":
+        return `${lead}. Používá se Standard na stejném modelu a účtu, protože ${reason}.`;
+      case "de":
+        return `${lead}. Die Arbeit nutzt Standard mit demselben Modell und Konto, denn ${reason}.`;
+      case "es":
+        return `${lead}. Se usa Estándar en el mismo modelo y la misma cuenta porque ${reason}.`;
+      case "fr":
+        return `${lead}. Passage à Standard sur le même modèle et le même compte : ${reason}.`;
+      case "ja":
+        return `${lead}。同じモデルとアカウントで標準の速度を使います。理由：${reason}。`;
+      case "ko":
+        return `${lead}. 같은 모델과 계정에서 Standard로 작업해요. 이유: ${reason}.`;
+      case "pl":
+        return `${lead}. Na tym samym modelu i koncie używana jest szybkość Standard. Powód: ${reason}.`;
+      case "pt-BR":
+        return `${lead}. Usando Padrão no mesmo modelo e na mesma conta porque ${reason}.`;
+      case "ru":
+        return `${lead}. Используется стандартная скорость с той же моделью и в том же аккаунте. Причина: ${reason}.`;
+      case "vi":
+        return `${lead}. Đang dùng mức Chuẩn trên cùng mô hình và tài khoản vì ${reason}.`;
+      case "zh-Hans":
+        return `${lead}。由于 ${reason}，在同一模型和账户上使用标准速度。`;
+      case "zh-Hant":
+        return `${lead}。在同一個模型和帳號上使用標準速度，原因：${reason}。`;
+      case "en-XA":
+        return `[${lead}. Ûšîñĝ Šţáñðáŕð öñ ţĥé šáɱé ɱöðéļ áñð áççöûñţ ƀéçáûšé ${reason}. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${lead}‮. Using Standard on the same model and account because ‬${reason}‮.‬`;
+    }
+    return `${lead}. Using Standard on the same model and account because ${reason}.`;
+  }
+  function recordNoteCrewSpeedStandardConfirmed(input2) {
+    const confirmed = input2.confirmed;
+    const lead = input2.lead;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${lead}. تُستخدم السرعة القياسية على النموذج والحساب نفسيهما لأن ${reason}. أكّد المزوّد ${confirmed}.`;
+      case "cs":
+        return `${lead}. Používá se Standard na stejném modelu a účtu, protože ${reason}. Poskytovatel potvrdil: ${confirmed}.`;
+      case "de":
+        return `${lead}. Die Arbeit nutzt Standard mit demselben Modell und Konto, denn ${reason}. Der Anbieter hat ${confirmed} bestätigt.`;
+      case "es":
+        return `${lead}. Se usa Estándar en el mismo modelo y la misma cuenta porque ${reason}. El proveedor confirmó ${confirmed}.`;
+      case "fr":
+        return `${lead}. Passage à Standard sur le même modèle et le même compte : ${reason}. Le fournisseur a confirmé ${confirmed}.`;
+      case "ja":
+        return `${lead}。同じモデルとアカウントで標準の速度を使います。理由：${reason}。プロバイダーが ${confirmed} を確認しました。`;
+      case "ko":
+        return `${lead}. 같은 모델과 계정에서 Standard로 작업해요. 이유: ${reason}. 제공자가 ${confirmed} 속도를 확인했어요.`;
+      case "pl":
+        return `${lead}. Na tym samym modelu i koncie używana jest szybkość Standard. Powód: ${reason}. Dostawca potwierdził: ${confirmed}.`;
+      case "pt-BR":
+        return `${lead}. Usando Padrão no mesmo modelo e na mesma conta porque ${reason}. O provedor confirmou ${confirmed}.`;
+      case "ru":
+        return `${lead}. Используется стандартная скорость с той же моделью и в том же аккаунте. Причина: ${reason}. Провайдер подтвердил скорость ${confirmed}.`;
+      case "vi":
+        return `${lead}. Đang dùng mức Chuẩn trên cùng mô hình và tài khoản vì ${reason}. Nhà cung cấp đã xác nhận ${confirmed}.`;
+      case "zh-Hans":
+        return `${lead}。由于 ${reason}，在同一模型和账户上使用标准速度。服务商确认为 ${confirmed}。`;
+      case "zh-Hant":
+        return `${lead}。在同一個模型和帳號上使用標準速度，原因：${reason}。供應商確認為 ${confirmed}。`;
+      case "en-XA":
+        return `[${lead}. Ûšîñĝ Šţáñðáŕð öñ ţĥé šáɱé ɱöðéļ áñð áççöûñţ ƀéçáûšé ${reason}. Þŕöṽîðéŕ çöñƒîŕɱéð ${confirmed}. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${lead}‮. Using Standard on the same model and account because ‬${reason}‮. Provider confirmed ‬${confirmed}‮.‬`;
+    }
+    return `${lead}. Using Standard on the same model and account because ${reason}. Provider confirmed ${confirmed}.`;
+  }
+  function recordNoteCrewStartedAsIs(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت دون تطبيق توجيهاتك الدائمة: ${why}`;
+      case "cs":
+        return `spuštěn bez uplatnění vašich trvalých zásad: ${why}`;
+      case "de":
+        return `gestartet, ohne deine dauerhaften Vorgaben anzuwenden: ${why}`;
+      case "es":
+        return `se inició sin aplicar tus directrices permanentes: ${why}`;
+      case "fr":
+        return `démarrée sans appliquer vos consignes : ${why}`;
+      case "ja":
+        return `方針を適用せずに開始しました：${why}`;
+      case "ko":
+        return `지침을 적용하지 않고 시작했어요: ${why}`;
+      case "pl":
+        return `uruchomione bez zastosowania twoich stałych wytycznych: ${why}`;
+      case "pt-BR":
+        return `iniciada sem aplicar suas diretrizes permanentes: ${why}`;
+      case "ru":
+        return `запущена без применения ваших постоянных указаний: ${why}`;
+      case "vi":
+        return `đã khởi chạy mà không áp dụng các chỉ dẫn cố định của bạn: ${why}`;
+      case "zh-Hans":
+        return `未应用你的长期指引就开始了：${why}`;
+      case "zh-Hant":
+        return `已開始，但沒有套用你的長期指引：${why}`;
+      case "en-XA":
+        return `[šţáŕţéð ŵîţĥöûţ áþþļýîñĝ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš: ${why} ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮started without applying your standing directions: ‬${why}`;
+    }
+    return `started without applying your standing directions: ${why}`;
+  }
+  function recordNoteCrewTurnEndUnheard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كان دورها قد انتهى حيث جرى، لكن خبر انتهائه لم يصل قط؛ أُنهي هنا على أنه منقطع`;
+      case "cs":
+        return `jeho kolo už tam, kde běželo, skončilo, ale zpráva o konci nikdy nedorazila; zde ukončeno jako přerušené`;
+      case "de":
+        return `ihr Durchgang war dort, wo er lief, schon zu Ende, aber dieses Ende kam nie an; hier als unterbrochen beendet`;
+      case "es":
+        return `su turno ya había terminado donde se ejecutaba, pero ese final nunca llegó; aquí se dio por terminado como interrumpido`;
+      case "fr":
+        return `son tour s’était déjà terminé là où il s’exécutait, mais cette fin n’est jamais parvenue ; il a été clos ici comme interrompu`;
+      case "ja":
+        return `実行先ではターンがすでに終わっていましたが、その終了が届かなかったため、ここで中断として終了しました`;
+      case "ko":
+        return `실행되던 곳에서는 차례가 이미 끝났지만 그 끝을 알리는 소식이 도착하지 않았어요. 여기에서 중단된 것으로 끝냈어요`;
+      case "pl":
+        return `jego tura zakończyła się już tam, gdzie działała, ale informacja o tym nie dotarła; tutaj zakończono ją jako przerwaną`;
+      case "pt-BR":
+        return `o turno já tinha terminado onde rodava, mas o aviso desse fim nunca chegou; foi encerrado aqui como interrompido`;
+      case "ru":
+        return `его ход уже закончился там, где выполнялся, но сообщение об этом так и не пришло; здесь ход завершён как прерванный`;
+      case "vi":
+        return `lượt của nó đã kết thúc ở nơi nó chạy, nhưng tín hiệu kết thúc đó không bao giờ tới; đã kết thúc ở đây với trạng thái bị gián đoạn`;
+      case "zh-Hans":
+        return `它的这一轮在运行的地方已经结束，但结束的消息一直没有传来；已在这里按中断结束`;
+      case "zh-Hant":
+        return `它這一輪在執行的地方早已結束，但結束的消息始終沒有傳來；在這裡以中斷結束`;
+      case "en-XA":
+        return `[îţš ţûŕñ ĥáð áļŕéáðý éñðéð ŵĥéŕé îţ ŕáñ, ƀûţ ţĥáţ éñð ñéṽéŕ áŕŕîṽéð; éñðéð ĥéŕé áš îñţéŕŕûþţéð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its turn had already ended where it ran, but that end never arrived; ended here as interrupted‬`;
+    }
+    return `its turn had already ended where it ran, but that end never arrived; ended here as interrupted`;
+  }
+  function recordNoteCrewWaitsForUpdateOn(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتظر تحديث Infinitary على ${computer}`;
+      case "cs":
+        return `čeká, až se Infinitary na počítači ${computer} aktualizuje`;
+      case "de":
+        return `wartet darauf, dass Infinitary auf ${computer} aktualisiert wird`;
+      case "es":
+        return `espera a que se actualice Infinitary en ${computer}`;
+      case "fr":
+        return `attend la mise à jour d’Infinitary sur ${computer}`;
+      case "ja":
+        return `${computer} の Infinitary のアップデートを待っています`;
+      case "ko":
+        return `${computer}의 Infinitary가 업데이트되기를 기다려요`;
+      case "pl":
+        return `czeka na aktualizację Infinitary na komputerze ${computer}`;
+      case "pt-BR":
+        return `aguarda a atualização do Infinitary em ${computer}`;
+      case "ru":
+        return `ждёт, пока Infinitary на компьютере ${computer} обновится`;
+      case "vi":
+        return `đang chờ Infinitary trên ${computer} được cập nhật`;
+      case "zh-Hans":
+        return `等待 ${computer} 上的 Infinitary 更新`;
+      case "zh-Hant":
+        return `等待 ${computer} 上的 Infinitary 更新`;
+      case "en-XA":
+        return `[ŵáîţš ƒöŕ Îñƒîñîţáŕý öñ ${computer} ţö ƀé ûþðáţéð ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮waits for Infinitary on ‬${computer}‮ to be updated‬`;
+    }
+    return `waits for Infinitary on ${computer} to be updated`;
+  }
+  function recordNoteCrewWarmCopyReused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُعيد استخدام نسخة عمل جاهزة`;
+      case "cs":
+        return `byla znovu použita připravená pracovní kopie`;
+      case "de":
+        return `eine bereitgehaltene Arbeitskopie wurde wiederverwendet`;
+      case "es":
+        return `se reutilizó una copia de trabajo ya preparada`;
+      case "fr":
+        return `une copie de travail déjà prête a été réutilisée`;
+      case "ja":
+        return `用意しておいた作業コピーを再利用しました`;
+      case "ko":
+        return `미리 준비된 작업 사본을 다시 사용했어요`;
+      case "pl":
+        return `ponownie użyto gotowej kopii roboczej`;
+      case "pt-BR":
+        return `uma cópia de trabalho já preparada foi reaproveitada`;
+      case "ru":
+        return `использована заранее подготовленная рабочая копия`;
+      case "vi":
+        return `đã dùng lại một bản sao làm việc đã chuẩn bị sẵn`;
+      case "zh-Hans":
+        return `复用了一个预先准备好的工作副本`;
+      case "zh-Hant":
+        return `已沿用一個預先準備好的工作副本`;
+      case "en-XA":
+        return `[á ŵáŕɱ ŵöŕķîñĝ çöþý ŵáš ŕéûšéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a warm working copy was reused‬`;
+    }
+    return `a warm working copy was reused`;
+  }
+  function recordNoteCrewWarmCopyReusedOn(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُعيد استخدام نسخة عمل جاهزة على ${computer}`;
+      case "cs":
+        return `na počítači ${computer} byla znovu použita připravená pracovní kopie`;
+      case "de":
+        return `eine bereitgehaltene Arbeitskopie wurde auf ${computer} wiederverwendet`;
+      case "es":
+        return `se reutilizó una copia de trabajo ya preparada en ${computer}`;
+      case "fr":
+        return `une copie de travail déjà prête a été réutilisée sur ${computer}`;
+      case "ja":
+        return `${computer} で用意しておいた作業コピーを再利用しました`;
+      case "ko":
+        return `${computer}에서 미리 준비된 작업 사본을 다시 사용했어요`;
+      case "pl":
+        return `ponownie użyto gotowej kopii roboczej na komputerze ${computer}`;
+      case "pt-BR":
+        return `uma cópia de trabalho já preparada foi reaproveitada em ${computer}`;
+      case "ru":
+        return `использована заранее подготовленная рабочая копия на компьютере ${computer}`;
+      case "vi":
+        return `đã dùng lại một bản sao làm việc đã chuẩn bị sẵn trên ${computer}`;
+      case "zh-Hans":
+        return `在 ${computer} 上复用了一个预先准备好的工作副本`;
+      case "zh-Hant":
+        return `已在 ${computer} 上沿用一個預先準備好的工作副本`;
+      case "en-XA":
+        return `[á ŵáŕɱ ŵöŕķîñĝ çöþý ŵáš ŕéûšéð öñ ${computer} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a warm working copy was reused on ‬${computer}`;
+    }
+    return `a warm working copy was reused on ${computer}`;
+  }
+  function recordNoteCrewWhyFirstmateFinishedTurn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنهى نائب القبطان دوره دون أن يبدأها`;
+      case "cs":
+        return `váš první důstojník dokončil své kolo, aniž ho spustil`;
+      case "de":
+        return `dein erster Offizier hat seinen Durchgang beendet, ohne sie zu starten`;
+      case "es":
+        return `tu primer oficial terminó su turno sin iniciarla`;
+      case "fr":
+        return `votre second a terminé son tour sans la démarrer`;
+      case "ja":
+        return `一等航海士がこのタスクを開始せずにターンを終えたため`;
+      case "ko":
+        return `일등항해사가 이 작업을 시작하지 않고 차례를 끝냄`;
+      case "pl":
+        return `twój pierwszy oficer zakończył swoją turę bez uruchomienia zadania`;
+      case "pt-BR":
+        return `seu imediato terminou o turno sem iniciá-la`;
+      case "ru":
+        return `ваш старпом завершил свой ход, не запустив её`;
+      case "vi":
+        return `thuyền phó của bạn đã kết thúc lượt mà không khởi chạy tác vụ`;
+      case "zh-Hans":
+        return `你的大副结束了这一轮，但没有开始此任务`;
+      case "zh-Hant":
+        return `你的大副結束了這一輪，卻沒有開始它`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé ƒîñîšĥéð îţš ţûŕñ ŵîţĥöûţ šţáŕţîñĝ îţ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate finished its turn without starting it‬`;
+    }
+    return `your first mate finished its turn without starting it`;
+  }
+  function recordNoteCrewWhyFirstmateRequestLost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضاع طلب نائب القبطان لها`;
+      case "cs":
+        return `požadavek vašeho prvního důstojníka na jeho spuštění se ztratil`;
+      case "de":
+        return `die Anfrage deines ersten Offiziers dafür ging verloren`;
+      case "es":
+        return `se perdió la solicitud de inicio dirigida a tu primer oficial`;
+      case "fr":
+        return `la demande de votre second à son sujet s’est perdue`;
+      case "ja":
+        return `一等航海士への依頼が失われたため`;
+      case "ko":
+        return `이 작업에 대한 일등항해사의 요청이 사라짐`;
+      case "pl":
+        return `żądanie twojego pierwszego oficera w tej sprawie zaginęło`;
+      case "pt-BR":
+        return `o pedido do seu imediato para ela se perdeu`;
+      case "ru":
+        return `запрос вашему старпому о её запуске потерян`;
+      case "vi":
+        return `yêu cầu khởi chạy của thuyền phó của bạn đã bị mất`;
+      case "zh-Hans":
+        return `请你的大副开始此任务的请求丢失了`;
+      case "zh-Hant":
+        return `你的大副為它送出的請求遺失了`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé'š ŕéǫûéšţ ƒöŕ îţ ŵáš ļöšţ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate's request for it was lost‬`;
+    }
+    return `your first mate's request for it was lost`;
+  }
+  function recordNoteCrewWhyFirstmateTurnBroke() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انقطع دور نائب القبطان`;
+      case "cs":
+        return `kolo vašeho prvního důstojníka se přerušilo`;
+      case "de":
+        return `der Durchgang deines ersten Offiziers ist abgebrochen`;
+      case "es":
+        return `el turno de tu primer oficial se cortó`;
+      case "fr":
+        return `le tour de votre second s’est interrompu`;
+      case "ja":
+        return `一等航海士のターンが途切れたため`;
+      case "ko":
+        return `일등항해사의 차례가 중간에 끊김`;
+      case "pl":
+        return `tura twojego pierwszego oficera została przerwana`;
+      case "pt-BR":
+        return `o turno do seu imediato quebrou`;
+      case "ru":
+        return `ход вашего старпома оборвался`;
+      case "vi":
+        return `lượt của thuyền phó của bạn đã bị gián đoạn`;
+      case "zh-Hans":
+        return `你的大副这一轮出错中断了`;
+      case "zh-Hant":
+        return `你的大副這一輪中斷了`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé'š ţûŕñ ƀŕöķé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate's turn broke‬`;
+    }
+    return `your first mate's turn broke`;
+  }
+  function recordNoteCrewWhyFirstmateTurnFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل دور نائب القبطان`;
+      case "cs":
+        return `kolo vašeho prvního důstojníka selhalo`;
+      case "de":
+        return `der Durchgang deines ersten Offiziers ist fehlgeschlagen`;
+      case "es":
+        return `el turno de tu primer oficial falló`;
+      case "fr":
+        return `le tour de votre second a échoué`;
+      case "ja":
+        return `一等航海士のターンが失敗したため`;
+      case "ko":
+        return `일등항해사의 차례가 실패함`;
+      case "pl":
+        return `tura twojego pierwszego oficera zakończyła się niepowodzeniem`;
+      case "pt-BR":
+        return `o turno do seu imediato falhou`;
+      case "ru":
+        return `ход вашего старпома завершился сбоем`;
+      case "vi":
+        return `lượt của thuyền phó của bạn đã không thành công`;
+      case "zh-Hans":
+        return `你的大副这一轮失败了`;
+      case "zh-Hant":
+        return `你的大副這一輪失敗了`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé'š ţûŕñ ƒáîļéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate's turn failed‬`;
+    }
+    return `your first mate's turn failed`;
+  }
+  function recordNoteCrewWhySubscriptionGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كانت تعمل باشتراك لم يعد Infinitary يقدّمه`;
+      case "cs":
+        return `běžel na předplatném, které Infinitary teď nenabízí`;
+      case "de":
+        return `sie lief über ein Abo, das Infinitary jetzt nicht mehr anbietet`;
+      case "es":
+        return `se ejecutaba con una suscripción que Infinitary ya no ofrece`;
+      case "fr":
+        return `elle tournait sur un abonnement qu’Infinitary ne propose plus`;
+      case "ja":
+        return `Infinitary が現在提供していないサブスクリプションで実行されていたため`;
+      case "ko":
+        return `Infinitary가 지금은 제공하지 않는 구독에서 실행됨`;
+      case "pl":
+        return `działało w ramach subskrypcji, której Infinitary obecnie nie oferuje`;
+      case "pt-BR":
+        return `ela rodava em uma assinatura que o Infinitary não oferece agora`;
+      case "ru":
+        return `работа шла по подписке, которую Infinitary сейчас не предлагает`;
+      case "vi":
+        return `nó chạy trên một gói đăng ký mà Infinitary hiện không còn cung cấp`;
+      case "zh-Hans":
+        return `它运行所用的订阅 Infinitary 现已不再提供`;
+      case "zh-Hant":
+        return `它使用的訂閱方案 Infinitary 現在已不提供`;
+      case "en-XA":
+        return `[îţ ŕáñ öñ á šûƀšçŕîþţîöñ Îñƒîñîţáŕý ðöéš ñöţ öƒƒéŕ ñöŵ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it ran on a subscription Infinitary does not offer now‬`;
+    }
+    return `it ran on a subscription Infinitary does not offer now`;
+  }
+  function recordNoteCrewWhyTaskCancelled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُلغيت المهمة أولًا`;
+      case "cs":
+        return `úkol byl nejdřív zrušen`;
+      case "de":
+        return `die Aufgabe wurde vorher abgebrochen`;
+      case "es":
+        return `la tarea se canceló antes`;
+      case "fr":
+        return `la tâche a été annulée entre-temps`;
+      case "ja":
+        return `先にタスクがキャンセルされたため`;
+      case "ko":
+        return `작업이 먼저 취소됨`;
+      case "pl":
+        return `zadanie zostało wcześniej anulowane`;
+      case "pt-BR":
+        return `a tarefa foi cancelada antes`;
+      case "ru":
+        return `задача была отменена раньше`;
+      case "vi":
+        return `tác vụ đã bị hủy trước đó`;
+      case "zh-Hans":
+        return `任务先被取消了`;
+      case "zh-Hant":
+        return `任務先被取消了`;
+      case "en-XA":
+        return `[ţĥé ţášķ çáñçéļļéð ƒîŕšţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the task cancelled first‬`;
+    }
+    return `the task cancelled first`;
+  }
+  function recordNoteCrewWhyTaskFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت المهمة أولًا`;
+      case "cs":
+        return `úkol nejdřív selhal`;
+      case "de":
+        return `die Aufgabe ist vorher fehlgeschlagen`;
+      case "es":
+        return `la tarea falló antes`;
+      case "fr":
+        return `la tâche a échoué entre-temps`;
+      case "ja":
+        return `先にタスクが失敗したため`;
+      case "ko":
+        return `작업이 먼저 실패함`;
+      case "pl":
+        return `zadanie wcześniej zakończyło się niepowodzeniem`;
+      case "pt-BR":
+        return `a tarefa falhou antes`;
+      case "ru":
+        return `задача раньше завершилась сбоем`;
+      case "vi":
+        return `tác vụ đã không thành công trước đó`;
+      case "zh-Hans":
+        return `任务先失败了`;
+      case "zh-Hant":
+        return `任務先失敗了`;
+      case "en-XA":
+        return `[ţĥé ţášķ ƒáîļéð ƒîŕšţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮the task failed first‬`;
+    }
+    return `the task failed first`;
+  }
+  function recordNoteCrewWhyTaskGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد المهمة موجودة`;
+      case "cs":
+        return `úkol už neexistuje`;
+      case "de":
+        return `die Aufgabe gibt es nicht mehr`;
+      case "es":
+        return `la tarea ya no existe`;
+      case "fr":
+        return `la tâche n’existe plus`;
+      case "ja":
+        return `タスクがなくなったため`;
+      case "ko":
+        return `작업이 없어짐`;
+      case "pl":
+        return `zadania już nie ma`;
+      case "pt-BR":
+        return `a tarefa não existe mais`;
+      case "ru":
+        return `задачи больше нет`;
+      case "vi":
+        return `tác vụ không còn nữa`;
+      case "zh-Hans":
+        return `任务已不存在`;
+      case "zh-Hant":
+        return `任務已不存在`;
+      case "en-XA":
+        return `[ţĥé ţášķ îš ĝöñé ~~~~~~]`;
+      case "ar-XB":
+        return `‮the task is gone‬`;
+    }
+    return `the task is gone`;
+  }
+  function recordNoteHostBrowserControlReturned() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعدتَ التحكم في متصفحها`;
+      case "cs":
+        return `ovládání jeho prohlížeče bylo vámi vráceno`;
+      case "de":
+        return `du hast die Kontrolle über ihren Browser zurückgegeben`;
+      case "es":
+        return `devolviste el control de su navegador`;
+      case "fr":
+        return `vous avez rendu le contrôle de son navigateur`;
+      case "ja":
+        return `あなたがタスクのブラウザーの操作を返しました`;
+      case "ko":
+        return `선장님이 브라우저 제어를 돌려줬어요`;
+      case "pl":
+        return `sterowanie przeglądarką zadania oddane przez ciebie`;
+      case "pt-BR":
+        return `você devolveu o controle do navegador dela`;
+      case "ru":
+        return `вы вернули управление его браузером`;
+      case "vi":
+        return `bạn đã trả lại quyền điều khiển trình duyệt của nó`;
+      case "zh-Hans":
+        return `你交还了它浏览器的控制`;
+      case "zh-Hant":
+        return `你交還了它瀏覽器的控制權`;
+      case "en-XA":
+        return `[ýöû ŕéţûŕñéð çöñţŕöļ öƒ îţš ƀŕöŵšéŕ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you returned control of its browser‬`;
+    }
+    return `you returned control of its browser`;
+  }
+  function recordNoteHostBrowserControlTaken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تولّيتَ التحكم في متصفحها`;
+      case "cs":
+        return `ovládání jeho prohlížeče bylo vámi převzato`;
+      case "de":
+        return `du hast die Kontrolle über ihren Browser übernommen`;
+      case "es":
+        return `tomaste el control de su navegador`;
+      case "fr":
+        return `vous avez pris le contrôle de son navigateur`;
+      case "ja":
+        return `あなたがタスクのブラウザーの操作を引き継ぎました`;
+      case "ko":
+        return `선장님이 브라우저 제어를 넘겨받았어요`;
+      case "pl":
+        return `sterowanie przeglądarką zadania przejęte przez ciebie`;
+      case "pt-BR":
+        return `você assumiu o controle do navegador dela`;
+      case "ru":
+        return `вы взяли на себя управление его браузером`;
+      case "vi":
+        return `bạn đã tiếp quản trình duyệt của nó`;
+      case "zh-Hans":
+        return `你接管了它浏览器的控制`;
+      case "zh-Hant":
+        return `你取得了它瀏覽器的控制權`;
+      case "en-XA":
+        return `[ýöû ţööķ çöñţŕöļ öƒ îţš ƀŕöŵšéŕ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you took control of its browser‬`;
+    }
+    return `you took control of its browser`;
+  }
+  function recordNoteHostBrowserDownloaded(input2) {
+    const file = input2.file;
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نزّل متصفحها ${file} من ${site}`;
+      case "cs":
+        return `jeho prohlížeč stáhl ${file} z webu ${site}`;
+      case "de":
+        return `ihr Browser hat ${file} von ${site} heruntergeladen`;
+      case "es":
+        return `su navegador descargó ${file} de ${site}`;
+      case "fr":
+        return `son navigateur a téléchargé ${file} depuis ${site}`;
+      case "ja":
+        return `タスクのブラウザーが ${site} から ${file} をダウンロードしました`;
+      case "ko":
+        return `브라우저가 ${site}에서 ${file}을(를) 내려받았어요`;
+      case "pl":
+        return `przeglądarka zadania pobrała plik ${file} ze strony ${site}`;
+      case "pt-BR":
+        return `o navegador dela baixou ${file} de ${site}`;
+      case "ru":
+        return `его браузер скачал ${file} с сайта ${site}`;
+      case "vi":
+        return `trình duyệt của nó đã tải ${file} xuống từ ${site}`;
+      case "zh-Hans":
+        return `它的浏览器从 ${site} 下载了 ${file}`;
+      case "zh-Hant":
+        return `它的瀏覽器從 ${site} 下載了 ${file}`;
+      case "en-XA":
+        return `[îţš ƀŕöŵšéŕ ðöŵñļöáðéð ${file} ƒŕöɱ ${site} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its browser downloaded ‬${file}‮ from ‬${site}`;
+    }
+    return `its browser downloaded ${file} from ${site}`;
+  }
+  function recordNoteHostBrowserFileAskedElsewhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلبت صفحتها ملفًا، ولا يمكنك إرفاق ملف بمتصفح على حاسوب آخر؛ أعِد التحكم ليتمكن فرد طاقمها من إرفاق ملف من نسخة العمل الخاصة بها`;
+      case "cs":
+        return `jeho stránka požádala o soubor, který k prohlížeči na jiném počítači připojit nemůžete; vraťte ovládání a jeho člen posádky může připojit soubor ze své pracovní kopie`;
+      case "de":
+        return `ihre Seite hat nach einer Datei gefragt, die du einem Browser auf einem anderen Computer nicht anhängen kannst; gib die Kontrolle zurück, dann kann ihr Crewmitglied eine aus ihrer Arbeitskopie anhängen`;
+      case "es":
+        return `su página pidió un archivo, que no puedes adjuntar en un navegador de otra computadora; devuelve el control y su tripulante podrá adjuntar uno desde su copia de trabajo`;
+      case "fr":
+        return `sa page a demandé un fichier, que vous ne pouvez pas joindre à un navigateur sur un autre ordinateur ; rendez le contrôle, et son équipier pourra en joindre un depuis sa copie de travail`;
+      case "ja":
+        return `ページがファイルを求めましたが、別のコンピューターにあるブラウザーにはファイルを添付できません。操作を返すと、担当の乗組員が作業コピーからファイルを添付できます`;
+      case "ko":
+        return `페이지가 파일을 요청했지만, 다른 컴퓨터의 브라우저에는 선장님이 파일을 첨부할 수 없어요. 제어를 돌려주면 선원이 작업 사본에서 파일을 첨부할 수 있어요`;
+      case "pl":
+        return `strona w przeglądarce zadania poprosiła o plik, którego nie możesz dołączyć w przeglądarce na innym komputerze; oddaj sterowanie, a członek załogi będzie mógł dołączyć plik ze swojej kopii roboczej`;
+      case "pt-BR":
+        return `a página dela pediu um arquivo, mas você não pode anexar arquivos a um navegador em outro computador; devolva o controle e o tripulante pode anexar um da cópia de trabalho dele`;
+      case "ru":
+        return `его страница запросила файл, но к браузеру на другом компьютере вы не можете прикрепить файл; верните управление, и член экипажа сможет прикрепить файл из своей рабочей копии`;
+      case "vi":
+        return `trang của nó đã yêu cầu một tệp, nhưng bạn không thể đính kèm tệp vào trình duyệt trên một máy tính khác; hãy trả lại quyền điều khiển để thủy thủ của nó đính kèm tệp từ bản sao làm việc của nó`;
+      case "zh-Hans":
+        return `它的页面要求一个文件，但你无法给另一台电脑上的浏览器附加文件；交还控制后，它的船员可以从它的工作副本中附加一个`;
+      case "zh-Hant":
+        return `它的頁面要求提供檔案，但你無法把檔案附加到另一台電腦上的瀏覽器；交還控制權後，它的船員可以從它的工作副本附加檔案`;
+      case "en-XA":
+        return `[îţš þáĝé ášķéð ƒöŕ á ƒîļé, ŵĥîçĥ ýöû çáññöţ áţţáçĥ ţö á ƀŕöŵšéŕ öñ áñöţĥéŕ çöɱþûţéŕ; ŕéţûŕñ çöñţŕöļ áñð îţš çŕéŵɱáţé çáñ áţţáçĥ öñé ƒŕöɱ îţš ŵöŕķîñĝ çöþý ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its page asked for a file, which you cannot attach to a browser on another computer; return control and its crewmate can attach one from its working copy‬`;
+    }
+    return `its page asked for a file, which you cannot attach to a browser on another computer; return control and its crewmate can attach one from its working copy`;
+  }
+  function recordNoteHostBrowserGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف متصفحها عن العمل وأُغلق`;
+      case "cs":
+        return `jeho prohlížeč přestal fungovat a byl zavřen`;
+      case "de":
+        return `ihr Browser funktionierte nicht mehr und wurde geschlossen`;
+      case "es":
+        return `su navegador dejó de funcionar y se cerró`;
+      case "fr":
+        return `son navigateur a cessé de fonctionner et a été fermé`;
+      case "ja":
+        return `タスクのブラウザーが動作しなくなったため、閉じました`;
+      case "ko":
+        return `브라우저가 작동을 멈춰서 닫았어요`;
+      case "pl":
+        return `przeglądarka zadania przestała działać i została zamknięta`;
+      case "pt-BR":
+        return `o navegador dela parou de funcionar e foi fechado`;
+      case "ru":
+        return `его браузер перестал работать и был закрыт`;
+      case "vi":
+        return `trình duyệt của nó đã ngừng hoạt động và đã được đóng`;
+      case "zh-Hans":
+        return `它的浏览器停止工作，已被关闭`;
+      case "zh-Hant":
+        return `它的瀏覽器停止運作，已關閉`;
+      case "en-XA":
+        return `[îţš ƀŕöŵšéŕ šţöþþéð ŵöŕķîñĝ áñð ŵáš çļöšéð ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its browser stopped working and was closed‬`;
+    }
+    return `its browser stopped working and was closed`;
+  }
+  function recordNoteHostBrowserKeptProfileFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على متصفحها فتح ملف التعريف المحفوظ، لذا لن يبقى تسجيل الدخول هذا للمهام اللاحقة`;
+      case "cs":
+        return `jeho prohlížeč nemohl otevřít uložený profil, takže toto přihlášení pro pozdější úkoly nezůstane`;
+      case "de":
+        return `ihr Browser konnte das aufbewahrte Profil nicht öffnen, deshalb bleibt diese Anmeldung für spätere Aufgaben nicht erhalten`;
+      case "es":
+        return `su navegador no pudo abrir el perfil guardado, así que este inicio de sesión no se conservará para tareas posteriores`;
+      case "fr":
+        return `son navigateur n’a pas pu ouvrir le profil conservé : cette connexion ne restera donc pas pour les tâches suivantes`;
+      case "ja":
+        return `タスクのブラウザーが保存済みのプロファイルを開けなかったため、このサインインは今後のタスクには残りません`;
+      case "ko":
+        return `브라우저가 보관된 프로필을 열지 못해서 이 로그인은 이후 작업에 남지 않아요`;
+      case "pl":
+        return `przeglądarka zadania nie mogła otworzyć zachowanego profilu, więc to logowanie nie zostanie zachowane dla kolejnych zadań`;
+      case "pt-BR":
+        return `o navegador dela não conseguiu abrir o perfil guardado, então este login não vai ficar para as próximas tarefas`;
+      case "ru":
+        return `его браузеру не удалось открыть сохранённый профиль, поэтому этот вход не сохранится для следующих задач`;
+      case "vi":
+        return `trình duyệt của nó không mở được hồ sơ trình duyệt đã lưu, nên lần đăng nhập này sẽ không được giữ cho các tác vụ sau`;
+      case "zh-Hans":
+        return `它的浏览器无法打开保留的配置文件，因此这次登录不会为之后的任务保留`;
+      case "zh-Hant":
+        return `它的瀏覽器無法開啟保留的設定檔，所以這次登入不會留給之後的任務`;
+      case "en-XA":
+        return `[îţš ƀŕöŵšéŕ çöûļð ñöţ öþéñ ţĥé ķéþţ þŕöƒîļé, šö ţĥîš šîĝñ-îñ ŵîļļ ñöţ šţáý ƒöŕ ļáţéŕ ţášķš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its browser could not open the kept profile, so this sign-in will not stay for later tasks‬`;
+    }
+    return `its browser could not open the kept profile, so this sign-in will not stay for later tasks`;
+  }
+  function recordNoteHostBrowserOpened(input2) {
+    const origin = input2.origin;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتحت متصفحها على ${origin}`;
+      case "cs":
+        return `otevřel svůj prohlížeč na adrese ${origin}`;
+      case "de":
+        return `hat ihren Browser auf ${origin} geöffnet`;
+      case "es":
+        return `abrió su navegador en ${origin}`;
+      case "fr":
+        return `a ouvert son navigateur sur ${origin}`;
+      case "ja":
+        return `タスクのブラウザーを ${origin} で開きました`;
+      case "ko":
+        return `${origin}에서 브라우저를 열었어요`;
+      case "pl":
+        return `otwarto przeglądarkę zadania pod adresem ${origin}`;
+      case "pt-BR":
+        return `abriu o navegador dela em ${origin}`;
+      case "ru":
+        return `открыл свой браузер на ${origin}`;
+      case "vi":
+        return `đã mở trình duyệt của nó tại ${origin}`;
+      case "zh-Hans":
+        return `已在 ${origin} 打开它的浏览器`;
+      case "zh-Hant":
+        return `已在 ${origin} 開啟它的瀏覽器`;
+      case "en-XA":
+        return `[öþéñéð îţš ƀŕöŵšéŕ áţ ${origin} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮opened its browser at ‬${origin}`;
+    }
+    return `opened its browser at ${origin}`;
+  }
+  function recordNoteHostBrowserOpenedAgain(input2) {
+    const origin = input2.origin;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعدتَ فتح متصفحها على ${origin}`;
+      case "cs":
+        return `jeho prohlížeč byl vámi znovu otevřen na adrese ${origin}`;
+      case "de":
+        return `du hast ihren Browser erneut auf ${origin} geöffnet`;
+      case "es":
+        return `volviste a abrir su navegador en ${origin}`;
+      case "fr":
+        return `vous avez rouvert son navigateur sur ${origin}`;
+      case "ja":
+        return `あなたがタスクのブラウザーを ${origin} でもう一度開きました`;
+      case "ko":
+        return `선장님이 ${origin}에서 브라우저를 다시 열었어요`;
+      case "pl":
+        return `przeglądarka zadania otwarta ponownie przez ciebie pod adresem ${origin}`;
+      case "pt-BR":
+        return `você abriu de novo o navegador dela em ${origin}`;
+      case "ru":
+        return `вы снова открыли его браузер на ${origin}`;
+      case "vi":
+        return `bạn đã mở lại trình duyệt của nó tại ${origin}`;
+      case "zh-Hans":
+        return `你在 ${origin} 再次打开了它的浏览器`;
+      case "zh-Hant":
+        return `你已在 ${origin} 再次開啟它的瀏覽器`;
+      case "en-XA":
+        return `[ýöû öþéñéð îţš ƀŕöŵšéŕ áĝáîñ áţ ${origin} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you opened its browser again at ‬${origin}`;
+    }
+    return `you opened its browser again at ${origin}`;
+  }
+  function recordNoteHostBrowserOwnPageClosed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أغلقتَ الصفحة التي فتحتَها في متصفحها`;
+      case "cs":
+        return `vámi otevřená stránka v jeho prohlížeči byla zavřena`;
+      case "de":
+        return `du hast die Seite geschlossen, die du in ihrem Browser geöffnet hattest`;
+      case "es":
+        return `cerraste la página que abriste en su navegador`;
+      case "fr":
+        return `vous avez fermé la page que vous aviez ouverte dans son navigateur`;
+      case "ja":
+        return `あなたがタスクのブラウザーで開いたページを閉じました`;
+      case "ko":
+        return `선장님이 브라우저에서 직접 연 페이지를 닫았어요`;
+      case "pl":
+        return `zamknięto stronę otwartą przez ciebie w przeglądarce zadania`;
+      case "pt-BR":
+        return `você fechou a página que tinha aberto no navegador dela`;
+      case "ru":
+        return `вы закрыли страницу, которую открыли в его браузере`;
+      case "vi":
+        return `bạn đã đóng trang mà bạn mở trong trình duyệt của nó`;
+      case "zh-Hans":
+        return `你关闭了你在它浏览器中打开的页面`;
+      case "zh-Hant":
+        return `你關閉了你在它瀏覽器中開啟的頁面`;
+      case "en-XA":
+        return `[ýöû çļöšéð ţĥé þáĝé ýöû öþéñéð îñ îţš ƀŕöŵšéŕ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you closed the page you opened in its browser‬`;
+    }
+    return `you closed the page you opened in its browser`;
+  }
+  function recordNoteHostBrowserPhotographedAfterReturn(input2) {
+    const reason = input2.reason;
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صوّرت صفحة متصفحها على ${site} بعد أن أعدتَ التحكم: ${reason}`;
+      case "cs":
+        return `pořídil snímek stránky svého prohlížeče na webu ${site} poté, co bylo ovládání vráceno: ${reason}`;
+      case "de":
+        return `hat ein Bildschirmfoto der Seite ihres Browsers auf ${site} aufgenommen, nachdem du die Kontrolle zurückgegeben hattest: ${reason}`;
+      case "es":
+        return `capturó la página de su navegador en ${site} después de que devolvieras el control: ${reason}`;
+      case "fr":
+        return `a pris une capture de la page de son navigateur sur ${site} après que vous avez rendu le contrôle : ${reason}`;
+      case "ja":
+        return `あなたが操作を返した後、タスクのブラウザーで ${site} のページのスクリーンショットを撮りました：${reason}`;
+      case "ko":
+        return `선장님이 제어를 돌려준 뒤 ${site}의 브라우저 페이지를 캡처했어요: ${reason}`;
+      case "pl":
+        return `zrobiono zdjęcie strony ${site} w przeglądarce zadania po oddaniu przez ciebie sterowania: ${reason}`;
+      case "pt-BR":
+        return `fez uma captura de tela da página em ${site} no navegador dela depois que você devolveu o controle: ${reason}`;
+      case "ru":
+        return `сделал снимок страницы сайта ${site} в своём браузере после того, как вы вернули управление. Причина: ${reason}`;
+      case "vi":
+        return `đã chụp trang trong trình duyệt của nó tại ${site} sau khi bạn trả lại quyền điều khiển: ${reason}`;
+      case "zh-Hans":
+        return `在你交还控制后，截取了它浏览器在 ${site} 的页面：${reason}`;
+      case "zh-Hant":
+        return `你交還控制權後，擷取了它瀏覽器在 ${site} 的頁面畫面：${reason}`;
+      case "en-XA":
+        return `[þĥöţöĝŕáþĥéð îţš ƀŕöŵšéŕ'š þáĝé áţ ${site} áƒţéŕ ýöû ŕéţûŕñéð çöñţŕöļ: ${reason} ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮photographed its browser's page at ‬${site}‮ after you returned control: ‬${reason}`;
+    }
+    return `photographed its browser's page at ${site} after you returned control: ${reason}`;
+  }
+  function recordNoteHostBrowserPhotographedSignedIn(input2) {
+    const reason = input2.reason;
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صوّرت صفحة متصفحها على ${site} أثناء استخدامها تسجيل دخولك المحفوظ: ${reason}`;
+      case "cs":
+        return `pořídil snímek stránky svého prohlížeče na webu ${site}, zatímco používal vaše uložené přihlášení: ${reason}`;
+      case "de":
+        return `hat ein Bildschirmfoto der Seite ihres Browsers auf ${site} aufgenommen, während der Browser deine gespeicherte Anmeldung nutzte: ${reason}`;
+      case "es":
+        return `capturó la página de su navegador en ${site} mientras usaba tu inicio de sesión guardado: ${reason}`;
+      case "fr":
+        return `a pris une capture de la page de son navigateur sur ${site} pendant qu’il utilisait votre connexion enregistrée : ${reason}`;
+      case "ja":
+        return `保存したあなたのサインインを使っている間に、タスクのブラウザーで ${site} のページのスクリーンショットを撮りました：${reason}`;
+      case "ko":
+        return `선장님의 저장된 로그인을 쓰는 동안 ${site}의 브라우저 페이지를 캡처했어요: ${reason}`;
+      case "pl":
+        return `zrobiono zdjęcie strony ${site} w przeglądarce zadania, gdy używała twojego zapisanego logowania: ${reason}`;
+      case "pt-BR":
+        return `fez uma captura de tela da página em ${site} no navegador dela enquanto ela usava seu login salvo: ${reason}`;
+      case "ru":
+        return `сделал снимок страницы сайта ${site} в своём браузере, пока использовал ваш сохранённый вход. Причина: ${reason}`;
+      case "vi":
+        return `đã chụp trang trong trình duyệt của nó tại ${site} trong lúc trang dùng đăng nhập đã lưu của bạn: ${reason}`;
+      case "zh-Hans":
+        return `在它使用你保存的登录时，截取了它浏览器在 ${site} 的页面：${reason}`;
+      case "zh-Hant":
+        return `使用你儲存的登入時，擷取了它瀏覽器在 ${site} 的頁面畫面：${reason}`;
+      case "en-XA":
+        return `[þĥöţöĝŕáþĥéð îţš ƀŕöŵšéŕ'š þáĝé áţ ${site} ŵĥîļé îţ ûšéð ýöûŕ šáṽéð šîĝñ-îñ: ${reason} ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮photographed its browser's page at ‬${site}‮ while it used your saved sign-in: ‬${reason}`;
+    }
+    return `photographed its browser's page at ${site} while it used your saved sign-in: ${reason}`;
+  }
+  function recordNoteHostBrowserProjectPageOpened(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتحتَ ${path} من مشروعها في متصفحها`;
+      case "cs":
+        return `v jeho prohlížeči byl vámi otevřen soubor ${path} z jeho projektu`;
+      case "de":
+        return `du hast ${path} aus ihrem Projekt in ihrem Browser geöffnet`;
+      case "es":
+        return `abriste ${path} de su proyecto en su navegador`;
+      case "fr":
+        return `vous avez ouvert ${path} de son projet dans son navigateur`;
+      case "ja":
+        return `あなたがタスクのブラウザーでプロジェクトの ${path} を開きました`;
+      case "ko":
+        return `선장님이 브라우저에서 프로젝트의 ${path}을(를) 열었어요`;
+      case "pl":
+        return `strona ${path} z projektu zadania otwarta przez ciebie w jego przeglądarce`;
+      case "pt-BR":
+        return `você abriu ${path}, do projeto dela, no navegador dela`;
+      case "ru":
+        return `вы открыли ${path} из проекта задачи в его браузере`;
+      case "vi":
+        return `bạn đã mở ${path} từ dự án của nó trong trình duyệt của nó`;
+      case "zh-Hans":
+        return `你在它的浏览器中打开了它项目中的 ${path}`;
+      case "zh-Hant":
+        return `你在它的瀏覽器中開啟了它專案裡的 ${path}`;
+      case "en-XA":
+        return `[ýöû öþéñéð ${path} ƒŕöɱ îţš þŕöĵéçţ îñ îţš ƀŕöŵšéŕ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you opened ‬${path}‮ from its project in its browser‬`;
+    }
+    return `you opened ${path} from its project in its browser`;
+  }
+  function recordNoteHostBrowserSignInFailed(input2) {
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ذكرت أن تسجيل دخولك في ${site} لم يُدخل صفحتها`;
+      case "cs":
+        return `ohlásil, že vaše přihlášení na webu ${site} jeho stránku nepřihlásilo`;
+      case "de":
+        return `hat gemeldet, dass deine Anmeldung bei ${site} ihre Seite nicht angemeldet hat`;
+      case "es":
+        return `indicó que tu inicio de sesión en ${site} no inició sesión en su página`;
+      case "fr":
+        return `a indiqué que votre connexion à ${site} n’a pas connecté sa page`;
+      case "ja":
+        return `${site} のあなたのサインインではページにサインインできなかったと報告しました`;
+      case "ko":
+        return `${site}의 선장님 로그인으로 페이지에 로그인되지 않았다고 알렸어요`;
+      case "pl":
+        return `zgłoszono, że mimo twojego logowania na stronie ${site} strona w przeglądarce zadania nie jest zalogowana`;
+      case "pt-BR":
+        return `disse que seu login em ${site} não conectou a página dela`;
+      case "ru":
+        return `сообщил, что с вашим входом на сайт ${site} его страница так и не вошла в аккаунт`;
+      case "vi":
+        return `đã báo rằng đăng nhập của bạn tại ${site} không đăng nhập được cho trang của nó`;
+      case "zh-Hans":
+        return `报告你在 ${site} 的登录没能让它的页面登录`;
+      case "zh-Hant":
+        return `表示你在 ${site} 的登入沒能讓它的頁面登入`;
+      case "en-XA":
+        return `[šáîð ýöûŕ šîĝñ-îñ áţ ${site} ðîð ñöţ šîĝñ îţš þáĝé îñ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮said your sign-in at ‬${site}‮ did not sign its page in‬`;
+    }
+    return `said your sign-in at ${site} did not sign its page in`;
+  }
+  function recordNoteHostBrowserSignInFailedAt(input2) {
+    const page = input2.page;
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ذكرت أن تسجيل دخولك في ${site} لم يُدخل صفحتها على ${page}`;
+      case "cs":
+        return `ohlásil, že vaše přihlášení na webu ${site} nepřihlásilo jeho stránku ${page}`;
+      case "de":
+        return `hat gemeldet, dass deine Anmeldung bei ${site} ihre Seite unter ${page} nicht angemeldet hat`;
+      case "es":
+        return `indicó que tu inicio de sesión en ${site} no inició sesión en su página de ${page}`;
+      case "fr":
+        return `a indiqué que votre connexion à ${site} n’a pas connecté sa page ${page}`;
+      case "ja":
+        return `${site} のあなたのサインインでは ${page} のページにサインインできなかったと報告しました`;
+      case "ko":
+        return `${site}의 선장님 로그인으로 ${page}의 페이지에 로그인되지 않았다고 알렸어요`;
+      case "pl":
+        return `zgłoszono, że mimo twojego logowania na stronie ${site} strona ${page} w przeglądarce zadania nie jest zalogowana`;
+      case "pt-BR":
+        return `disse que seu login em ${site} não conectou a página dela em ${page}`;
+      case "ru":
+        return `сообщил, что с вашим входом на сайт ${site} его страница ${page} так и не вошла в аккаунт`;
+      case "vi":
+        return `đã báo rằng đăng nhập của bạn tại ${site} không đăng nhập được cho trang của nó tại ${page}`;
+      case "zh-Hans":
+        return `报告你在 ${site} 的登录没能让它在 ${page} 的页面登录`;
+      case "zh-Hant":
+        return `表示你在 ${site} 的登入沒能讓它在 ${page} 的頁面登入`;
+      case "en-XA":
+        return `[šáîð ýöûŕ šîĝñ-îñ áţ ${site} ðîð ñöţ šîĝñ îţš þáĝé áţ ${page} îñ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮said your sign-in at ‬${site}‮ did not sign its page at ‬${page}‮ in‬`;
+    }
+    return `said your sign-in at ${site} did not sign its page at ${page} in`;
+  }
+  function recordNoteHostBrowserSignInLent(input2) {
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سمحتَ لها باستخدام تسجيل دخولك في ${site}`;
+      case "cs":
+        return `dostal od vás povolení použít vaše přihlášení na webu ${site}`;
+      case "de":
+        return `du hast sie deine Anmeldung bei ${site} nutzen lassen`;
+      case "es":
+        return `le permitiste usar tu inicio de sesión en ${site}`;
+      case "fr":
+        return `vous lui avez permis d’utiliser votre connexion à ${site}`;
+      case "ja":
+        return `あなたが ${site} のサインインの使用を許可しました`;
+      case "ko":
+        return `선장님이 ${site}의 로그인을 쓰도록 허락했어요`;
+      case "pl":
+        return `udostępniono zadaniu twoje logowanie na stronie ${site}`;
+      case "pt-BR":
+        return `você deixou que ela usasse seu login em ${site}`;
+      case "ru":
+        return `вы разрешили ему использовать ваш вход на сайт ${site}`;
+      case "vi":
+        return `bạn đã cho nó dùng đăng nhập của bạn tại ${site}`;
+      case "zh-Hans":
+        return `你允许它使用你在 ${site} 的登录`;
+      case "zh-Hant":
+        return `你讓它使用你在 ${site} 的登入`;
+      case "en-XA":
+        return `[ýöû ļéţ îţ ûšé ýöûŕ šîĝñ-îñ áţ ${site} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you let it use your sign-in at ‬${site}`;
+    }
+    return `you let it use your sign-in at ${site}`;
+  }
+  function recordNoteHostBrowserSignInLentOnPage(input2) {
+    const page = input2.page;
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سمحتَ لها باستخدام تسجيل دخولك في ${site} على صفحتها في ${page}`;
+      case "cs":
+        return `dostal od vás povolení použít vaše přihlášení na webu ${site} na své stránce ${page}`;
+      case "de":
+        return `du hast sie deine Anmeldung bei ${site} auf ihrer Seite unter ${page} nutzen lassen`;
+      case "es":
+        return `le permitiste usar tu inicio de sesión en ${site} en su página de ${page}`;
+      case "fr":
+        return `vous lui avez permis d’utiliser votre connexion à ${site} sur sa page ${page}`;
+      case "ja":
+        return `あなたが ${page} のページで ${site} のサインインの使用を許可しました`;
+      case "ko":
+        return `선장님이 ${page}의 페이지에서 ${site}의 로그인을 쓰도록 허락했어요`;
+      case "pl":
+        return `udostępniono zadaniu twoje logowanie na stronie ${site} na potrzeby jego strony ${page}`;
+      case "pt-BR":
+        return `você deixou que ela usasse seu login em ${site} na página dela em ${page}`;
+      case "ru":
+        return `вы разрешили ему использовать ваш вход на сайт ${site} на его странице ${page}`;
+      case "vi":
+        return `bạn đã cho nó dùng đăng nhập của bạn tại ${site} trên trang của nó tại ${page}`;
+      case "zh-Hans":
+        return `你允许它在 ${page} 的页面上使用你在 ${site} 的登录`;
+      case "zh-Hant":
+        return `你讓它在 ${page} 的頁面上使用你在 ${site} 的登入`;
+      case "en-XA":
+        return `[ýöû ļéţ îţ ûšé ýöûŕ šîĝñ-îñ áţ ${site} öñ îţš þáĝé áţ ${page} ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you let it use your sign-in at ‬${site}‮ on its page at ‬${page}`;
+    }
+    return `you let it use your sign-in at ${site} on its page at ${page}`;
+  }
+  function recordNoteHostBrowserSignInRemoved(input2) {
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُزيل تسجيل دخولك في ${site}، وسجّل متصفحها الخروج منه`;
+      case "cs":
+        return `vaše přihlášení na webu ${site} bylo odebráno a jeho prohlížeč se z něj odhlásil`;
+      case "de":
+        return `deine Anmeldung bei ${site} wurde entfernt, und ihr Browser hat sich dort abgemeldet`;
+      case "es":
+        return `se eliminó tu inicio de sesión en ${site} y su navegador cerró esa sesión`;
+      case "fr":
+        return `votre connexion à ${site} a été retirée, et son navigateur s’en est déconnecté`;
+      case "ja":
+        return `${site} のあなたのサインインが削除され、タスクのブラウザーはそこからサインアウトしました`;
+      case "ko":
+        return `${site}의 선장님 로그인이 제거되어 브라우저가 로그아웃했어요`;
+      case "pl":
+        return `twoje logowanie na stronie ${site} usunięto, a przeglądarka zadania się z niej wylogowała`;
+      case "pt-BR":
+        return `seu login em ${site} foi removido, e o navegador dela saiu dessa conta`;
+      case "ru":
+        return `ваш вход на сайт ${site} удалён, и его браузер вышел из этого аккаунта`;
+      case "vi":
+        return `đăng nhập của bạn tại ${site} đã bị gỡ bỏ, và trình duyệt của nó đã đăng xuất khỏi đó`;
+      case "zh-Hans":
+        return `你在 ${site} 的登录已被移除，它的浏览器已退出该登录`;
+      case "zh-Hant":
+        return `你在 ${site} 的登入已移除，它的瀏覽器也已登出`;
+      case "en-XA":
+        return `[ýöûŕ šîĝñ-îñ áţ ${site} ŵáš ŕéɱöṽéð, áñð îţš ƀŕöŵšéŕ šîĝñéð öûţ öƒ îţ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your sign-in at ‬${site}‮ was removed, and its browser signed out of it‬`;
+    }
+    return `your sign-in at ${site} was removed, and its browser signed out of it`;
+  }
+  function recordNoteHostBrowserSignInUsedByRule(input2) {
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدمت تسجيل دخولك في ${site}، كما تسمح قاعدتك الخاصة به`;
+      case "cs":
+        return `použil vaše přihlášení na webu ${site}, jak to povoluje vaše pravidlo`;
+      case "de":
+        return `hat deine Anmeldung bei ${site} genutzt, wie deine Regel dafür es erlaubt`;
+      case "es":
+        return `usó tu inicio de sesión en ${site}, como lo permite tu regla para ese sitio`;
+      case "fr":
+        return `a utilisé votre connexion à ${site}, comme votre règle pour ce site l’autorise`;
+      case "ja":
+        return `あなたのルールで許可されているとおり、${site} のあなたのサインインを使いました`;
+      case "ko":
+        return `선장님이 정한 규칙에 따라 ${site}의 선장님 로그인을 사용했어요`;
+      case "pl":
+        return `użyto twojego logowania na stronie ${site}, na co pozwala twoja reguła dla tej strony`;
+      case "pt-BR":
+        return `usou seu login em ${site}, como sua regra para ele permite`;
+      case "ru":
+        return `использовал ваш вход на сайт ${site}, как разрешает ваше правило для этого сайта`;
+      case "vi":
+        return `đã dùng đăng nhập của bạn tại ${site}, theo quy tắc bạn đặt cho trang đó`;
+      case "zh-Hans":
+        return `按你为它设置的规则，使用了你在 ${site} 的登录`;
+      case "zh-Hant":
+        return `依照你為它設定的規則，使用了你在 ${site} 的登入`;
+      case "en-XA":
+        return `[ûšéð ýöûŕ šîĝñ-îñ áţ ${site}, áš ýöûŕ ŕûļé ƒöŕ îţ áļļöŵš ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮used your sign-in at ‬${site}‮, as your rule for it allows‬`;
+    }
+    return `used your sign-in at ${site}, as your rule for it allows`;
+  }
+  function recordNoteHostBrowserSignInsRemoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُزيلت تسجيلات دخولك، وسجّل متصفحها الخروج منها`;
+      case "cs":
+        return `vaše přihlášení byla odebrána a jeho prohlížeč se z nich odhlásil`;
+      case "de":
+        return `deine Anmeldungen wurden entfernt, und ihr Browser hat sich überall dort abgemeldet`;
+      case "es":
+        return `se eliminaron tus inicios de sesión y su navegador cerró esas sesiones`;
+      case "fr":
+        return `vos connexions ont été retirées, et son navigateur s’en est déconnecté`;
+      case "ja":
+        return `あなたのサインインが削除され、タスクのブラウザーはそれらからサインアウトしました`;
+      case "ko":
+        return `선장님의 로그인이 제거되어 브라우저가 모두 로그아웃했어요`;
+      case "pl":
+        return `twoje logowania usunięto, a przeglądarka zadania się z nich wylogowała`;
+      case "pt-BR":
+        return `seus logins foram removidos, e o navegador dela saiu dessas contas`;
+      case "ru":
+        return `ваши входы удалены, и его браузер вышел из этих аккаунтов`;
+      case "vi":
+        return `các đăng nhập của bạn đã bị gỡ bỏ, và trình duyệt của nó đã đăng xuất khỏi chúng`;
+      case "zh-Hans":
+        return `你的登录已被移除，它的浏览器已退出这些登录`;
+      case "zh-Hant":
+        return `你的登入已移除，它的瀏覽器也已全部登出`;
+      case "en-XA":
+        return `[ýöûŕ šîĝñ-îñš ŵéŕé ŕéɱöṽéð, áñð îţš ƀŕöŵšéŕ šîĝñéð öûţ öƒ ţĥéɱ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your sign-ins were removed, and its browser signed out of them‬`;
+    }
+    return `your sign-ins were removed, and its browser signed out of them`;
+  }
+  function recordNoteHostBrowserStopped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقفتَ متصفحها`;
+      case "cs":
+        return `jeho prohlížeč byl vámi zastaven`;
+      case "de":
+        return `du hast ihren Browser gestoppt`;
+      case "es":
+        return `detuviste su navegador`;
+      case "fr":
+        return `vous avez arrêté son navigateur`;
+      case "ja":
+        return `あなたがタスクのブラウザーを停止しました`;
+      case "ko":
+        return `선장님이 브라우저를 중지했어요`;
+      case "pl":
+        return `przeglądarka zadania zatrzymana przez ciebie`;
+      case "pt-BR":
+        return `você parou o navegador dela`;
+      case "ru":
+        return `вы остановили его браузер`;
+      case "vi":
+        return `bạn đã dừng trình duyệt của nó`;
+      case "zh-Hans":
+        return `你停止了它的浏览器`;
+      case "zh-Hant":
+        return `你停止了它的瀏覽器`;
+      case "en-XA":
+        return `[ýöû šţöþþéð îţš ƀŕöŵšéŕ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you stopped its browser‬`;
+    }
+    return `you stopped its browser`;
+  }
+  function recordNoteHostBrowserStoppedUnused(input2) {
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف متصفحها بعد ${minutes} دقيقة دون استخدام`;
+      case "cs":
+        return `jeho prohlížeč se zastavil po ${minutes} min nečinnosti`;
+      case "de":
+        return `ihr Browser wurde nach ${minutes} Minuten ohne Nutzung gestoppt`;
+      case "es":
+        return `su navegador se detuvo tras ${minutes} min sin usarse`;
+      case "fr":
+        return `son navigateur s’est arrêté après ${minutes} minutes sans utilisation`;
+      case "ja":
+        return `${minutes}分間使われなかったため、タスクのブラウザーが停止しました`;
+      case "ko":
+        return `${minutes}분 동안 쓰이지 않아 브라우저가 중지됐어요`;
+      case "pl":
+        return `przeglądarka zadania zatrzymała się po ${minutes} min nieużywania`;
+      case "pt-BR":
+        return `o navegador dela parou depois de ${minutes} minutos sem uso`;
+      case "ru":
+        return `его браузер остановлен: он не использовался ${minutes} мин`;
+      case "vi":
+        return `trình duyệt của nó đã dừng sau ${minutes} phút không được dùng`;
+      case "zh-Hans":
+        return `它的浏览器闲置 ${minutes} 分钟后已停止`;
+      case "zh-Hant":
+        return `它的瀏覽器閒置 ${minutes} 分鐘後已停止`;
+      case "en-XA":
+        return `[îţš ƀŕöŵšéŕ šţöþþéð áƒţéŕ ${minutes} ɱîñûţéš ûñûšéð ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its browser stopped after ‬${minutes}‮ minutes unused‬`;
+    }
+    return `its browser stopped after ${minutes} minutes unused`;
+  }
+  function recordNoteHostBrowserTakeOverAsked(input2) {
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلبت منك تولّي متصفحها على ${site}`;
+      case "cs":
+        return `požádal vás o převzetí svého prohlížeče na webu ${site}`;
+      case "de":
+        return `hat dich gebeten, ihren Browser auf ${site} zu übernehmen`;
+      case "es":
+        return `te pidió que tomaras el control de su navegador en ${site}`;
+      case "fr":
+        return `vous a demandé de prendre la main sur son navigateur, sur ${site}`;
+      case "ja":
+        return `${site} でタスクのブラウザーの操作を引き継ぐよう、あなたに頼みました`;
+      case "ko":
+        return `${site}에서 브라우저를 넘겨받아 달라고 선장님께 요청했어요`;
+      case "pl":
+        return `poproszono cię o przejęcie przeglądarki zadania na stronie ${site}`;
+      case "pt-BR":
+        return `pediu para você assumir o navegador dela em ${site}`;
+      case "ru":
+        return `попросил вас взять на себя управление его браузером на сайте ${site}`;
+      case "vi":
+        return `đã nhờ bạn tiếp quản trình duyệt của nó tại ${site}`;
+      case "zh-Hans":
+        return `请你接管它在 ${site} 的浏览器`;
+      case "zh-Hant":
+        return `已請你接手它在 ${site} 的瀏覽器`;
+      case "en-XA":
+        return `[ášķéð ýöû ţö ţáķé öṽéŕ îţš ƀŕöŵšéŕ áţ ${site} ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮asked you to take over its browser at ‬${site}`;
+    }
+    return `asked you to take over its browser at ${site}`;
+  }
+  function recordNoteHostBrowserTakeOverWithdrawn(input2) {
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سحبت طلبها أن تتولى متصفحها على ${site}`;
+      case "cs":
+        return `stáhl svou žádost o převzetí svého prohlížeče na webu ${site}`;
+      case "de":
+        return `hat die Bitte zurückgezogen, dass du ihren Browser auf ${site} übernimmst`;
+      case "es":
+        return `retiró su solicitud de que tomaras el control de su navegador en ${site}`;
+      case "fr":
+        return `a retiré sa demande de prise en main de son navigateur, sur ${site}`;
+      case "ja":
+        return `${site} でタスクのブラウザーの操作を引き継ぐ依頼を取り下げました`;
+      case "ko":
+        return `${site}에서 브라우저를 넘겨받아 달라는 요청을 철회했어요`;
+      case "pl":
+        return `wycofano prośbę o przejęcie przez ciebie przeglądarki zadania na stronie ${site}`;
+      case "pt-BR":
+        return `retirou o pedido para você assumir o navegador dela em ${site}`;
+      case "ru":
+        return `отозвал просьбу взять на себя управление его браузером на сайте ${site}`;
+      case "vi":
+        return `đã rút lại yêu cầu nhờ bạn tiếp quản trình duyệt của nó tại ${site}`;
+      case "zh-Hans":
+        return `撤回了请你接管它在 ${site} 的浏览器的请求`;
+      case "zh-Hant":
+        return `已撤回請你接手它在 ${site} 的瀏覽器的請求`;
+      case "en-XA":
+        return `[ŵîţĥðŕéŵ îţš ŕéǫûéšţ ƒöŕ ýöû ţö ţáķé öṽéŕ îţš ƀŕöŵšéŕ áţ ${site} ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮withdrew its request for you to take over its browser at ‬${site}`;
+    }
+    return `withdrew its request for you to take over its browser at ${site}`;
+  }
+  function recordNoteHostCopyKept() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُبقيت نسخة العمل - تعذّر حفظ عملها أولًا؛ اختر «تجاهل» لإزالتها`;
+      case "cs":
+        return `pracovní kopie zachována – jeho práci se nepodařilo nejdřív uložit; zahozením ji odstraníte`;
+      case "de":
+        return `Arbeitskopie behalten – ihre Arbeit ließ sich vorher nicht sichern; Verwerfen entfernt sie`;
+      case "es":
+        return `copia de trabajo conservada - su trabajo no se pudo guardar antes; descarta la tarea para eliminarla`;
+      case "fr":
+        return `copie de travail conservée – son travail n’a pas pu être enregistré d’abord ; abandonnez la tâche pour la supprimer`;
+      case "ja":
+        return `作業コピーを残しました - 先に作業を保存できなかったためです。削除するには破棄してください`;
+      case "ko":
+        return `작업 사본을 남겨 뒀어요 - 작업 내용을 먼저 저장하지 못했어요. 제거하려면 폐기하세요`;
+      case "pl":
+        return `zachowano kopię roboczą – nie udało się najpierw zapisać jej pracy; odrzuć, aby ją usunąć`;
+      case "pt-BR":
+        return `cópia de trabalho mantida - não foi possível salvar o trabalho dela antes; descarte a tarefa para removê-la`;
+      case "ru":
+        return `рабочая копия оставлена — её работу не удалось сначала сохранить; чтобы удалить копию, отбросьте задачу`;
+      case "vi":
+        return `bản sao làm việc được giữ lại - không thể lưu công việc của nó trước; hãy hủy bỏ để gỡ bản sao này`;
+      case "zh-Hans":
+        return `工作副本已保留——它的工作未能先保存；丢弃即可移除它`;
+      case "zh-Hant":
+        return `工作副本已保留：它的工作無法先儲存；捨棄即可移除`;
+      case "en-XA":
+        return `[ŵöŕķîñĝ çöþý ķéþţ - îţš ŵöŕķ çöûļð ñöţ ƀé šáṽéð ƒîŕšţ; ðîšçáŕð ţö ŕéɱöṽé îţ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮working copy kept - its work could not be saved first; discard to remove it‬`;
+    }
+    return `working copy kept - its work could not be saved first; discard to remove it`;
+  }
+  function recordNoteHostCopyLeftOn(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بقيت نسخة العمل على ${computer} - أُزيل الحاسوب وهو خارج المتناول، لذا يبقى هناك أي عمل لم يُدمج`;
+      case "cs":
+        return `pracovní kopie ponechána na počítači ${computer} – byla odstraněna, když byl mimo dosah, takže nesloučená práce tam zůstává`;
+      case "de":
+        return `Arbeitskopie auf ${computer} zurückgelassen – der Computer wurde entfernt, während er außer Reichweite war, deshalb bleibt nicht zusammengeführte Arbeit dort`;
+      case "es":
+        return `copia de trabajo que quedó en ${computer} - esa computadora se quitó mientras estaba fuera de alcance, así que todo trabajo sin fusionar se queda allí`;
+      case "fr":
+        return `copie de travail laissée sur ${computer} – l’ordinateur a été retiré alors qu’il était hors de portée, tout travail non fusionné y reste donc`;
+      case "ja":
+        return `作業コピーは ${computer} に残っています - 連絡がつかない間にそのコンピューターが削除されたため、マージされていない作業はそこに残ります`;
+      case "ko":
+        return `${computer}에 작업 사본이 남아 있어요 - 연락이 닿지 않는 동안 컴퓨터가 제거되어 병합되지 않은 작업은 그곳에 남아요`;
+      case "pl":
+        return `kopia robocza została na komputerze (${computer}) – komputer usunięto, gdy był poza zasięgiem, więc cała niescalona praca zostaje tam`;
+      case "pt-BR":
+        return `cópia de trabalho deixada em ${computer} - o computador foi removido enquanto estava fora de alcance, então todo trabalho não mesclado fica lá`;
+      case "ru":
+        return `рабочая копия осталась на компьютере (${computer}) — его удалили, пока он был вне досягаемости, поэтому вся неслитая работа остаётся там`;
+      case "vi":
+        return `bản sao làm việc được để lại trên ${computer} - máy tính này đã bị gỡ bỏ khi đang ngoài tầm với, nên mọi công việc chưa gộp vẫn ở đó`;
+      case "zh-Hans":
+        return `工作副本留在 ${computer} 上——它是在无法联系时移除的，所以任何未合并的工作都留在那里`;
+      case "zh-Hant":
+        return `工作副本留在 ${computer} 上：它是在連絡不上時被移除的，所以尚未合併的工作仍留在那裡`;
+      case "en-XA":
+        return `[ŵöŕķîñĝ çöþý ļéƒţ öñ ${computer} - îţ ŵáš ŕéɱöṽéð ŵĥîļé öûţ öƒ ŕéáçĥ, šö áñý ûñɱéŕĝéð ŵöŕķ šţáýš ţĥéŕé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮working copy left on ‬${computer}‮ - it was removed while out of reach, so any unmerged work stays there‬`;
+    }
+    return `working copy left on ${computer} - it was removed while out of reach, so any unmerged work stays there`;
+  }
+  function recordNoteHostCopyRemoved(input2) {
+    const saved = input2.saved;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُزيلت نسخة العمل - بعد حفظ ${saved} أولًا`;
+      case "cs":
+        return `pracovní kopie odstraněna – nejdřív uloženo: ${saved}`;
+      case "de":
+        return `Arbeitskopie entfernt – ${saved} vorher gesichert`;
+      case "es":
+        return `copia de trabajo eliminada - tras guardar primero ${saved}`;
+      case "fr":
+        return `copie de travail supprimée, après enregistrement de ${saved}`;
+      case "ja":
+        return `作業コピーを削除しました - 先に${saved}を保存しました`;
+      case "ko":
+        return `작업 사본을 제거했어요 - 먼저 ${saved}을(를) 저장했어요`;
+      case "pl":
+        return `usunięto kopię roboczą – najpierw zapisano ${saved}`;
+      case "pt-BR":
+        return `cópia de trabalho removida, depois de salvar ${saved}`;
+      case "ru":
+        return `рабочая копия удалена — сначала сохранено: ${saved}`;
+      case "vi":
+        return `bản sao làm việc đã được gỡ bỏ - trước đó đã lưu ${saved}`;
+      case "zh-Hans":
+        return `工作副本已移除——已先保存${saved}`;
+      case "zh-Hant":
+        return `工作副本已移除：先儲存了${saved}`;
+      case "en-XA":
+        return `[ŵöŕķîñĝ çöþý ŕéɱöṽéð - ${saved} šáṽéð ƒîŕšţ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮working copy removed - ‬${saved}‮ saved first‬`;
+    }
+    return `working copy removed - ${saved} saved first`;
+  }
+  function recordNoteHostCopyRemovedThere(input2) {
+    const computer = input2.computer;
+    const saved = input2.saved;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُزيلت نسخة العمل على ${computer} - بعد حفظ ${saved} هنا أولًا`;
+      case "cs":
+        return `pracovní kopie na počítači ${computer} odstraněna – nejdřív uloženo sem: ${saved}`;
+      case "de":
+        return `Arbeitskopie auf ${computer} entfernt – ${saved} vorher hier gesichert`;
+      case "es":
+        return `copia de trabajo en ${computer} eliminada - tras guardar primero aquí ${saved}`;
+      case "fr":
+        return `copie de travail supprimée sur ${computer}, après enregistrement ici de ${saved}`;
+      case "ja":
+        return `${computer} の作業コピーを削除しました - 先に${saved}をこちらに保存しました`;
+      case "ko":
+        return `${computer}의 작업 사본을 제거했어요 - 먼저 ${saved}을(를) 여기에 저장했어요`;
+      case "pl":
+        return `usunięto kopię roboczą na komputerze ${computer} – najpierw zapisano tutaj ${saved}`;
+      case "pt-BR":
+        return `cópia de trabalho em ${computer} removida, depois de salvar aqui ${saved}`;
+      case "ru":
+        return `рабочая копия на компьютере ${computer} удалена — сначала здесь сохранено: ${saved}`;
+      case "vi":
+        return `bản sao làm việc trên ${computer} đã được gỡ bỏ - trước đó đã lưu ${saved} tại đây`;
+      case "zh-Hans":
+        return `${computer} 上的工作副本已移除——已先在这里保存${saved}`;
+      case "zh-Hant":
+        return `${computer} 上的工作副本已移除：先在本機儲存了${saved}`;
+      case "en-XA":
+        return `[ŵöŕķîñĝ çöþý öñ ${computer} ŕéɱöṽéð - ${saved} šáṽéð ĥéŕé ƒîŕšţ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮working copy on ‬${computer}‮ removed - ‬${saved}‮ saved here first‬`;
+    }
+    return `working copy on ${computer} removed - ${saved} saved here first`;
+  }
+  function recordNoteHostDraftReadinessHeld(input2) {
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب جعل المسودة جاهزة معلّق: ${problem}`;
+      case "cs":
+        return `Označení konceptu jako připraveného je zadrženo: ${problem}`;
+      case "de":
+        return `Der Entwurf wird noch nicht als bereit markiert: ${problem}`;
+      case "es":
+        return `Se retiene marcar el borrador como listo: ${problem}`;
+      case "fr":
+        return `Le passage du brouillon en prêt pour la revue est retenu : ${problem}`;
+      case "ja":
+        return `ドラフトの準備完了への切り替えを保留しています：${problem}`;
+      case "ko":
+        return `초안을 검토 요청으로 보내는 일이 보류됐어요: ${problem}`;
+      case "pl":
+        return `Oznaczenie wersji roboczej jako gotowej do recenzji jest wstrzymane: ${problem}`;
+      case "pt-BR":
+        return `A marcação do rascunho como pronto para revisão está retida: ${problem}`;
+      case "ru":
+        return `Перевод черновика в готовность задержан: ${problem}`;
+      case "vi":
+        return `Việc đánh dấu bản nháp là sẵn sàng đang bị tạm giữ: ${problem}`;
+      case "zh-Hans":
+        return `把草稿标记为可供审查的操作已暂缓：${problem}`;
+      case "zh-Hant":
+        return `草稿轉為可審查已暫緩：${problem}`;
+      case "en-XA":
+        return `[Ðŕáƒţ ŕéáðîñéšš îš ĥéļð: ${problem} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Draft readiness is held: ‬${problem}`;
+    }
+    return `Draft readiness is held: ${problem}`;
+  }
+  function recordNoteHostDraftStillReported() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما زال مستضيف المشروع يُظهر طلب السحب مسودة؛ لم يسرِ طلب الجاهزية السابق.`;
+      case "cs":
+        return `Hostitel stále hlásí koncept; dřívější žádost o označení jako připravený se neuplatnila.`;
+      case "de":
+        return `Der Host meldet weiterhin einen Entwurf; die frühere Anfrage, ihn als bereit zu markieren, wurde nicht angewendet.`;
+      case "es":
+        return `El sitio que aloja el proyecto aún indica que es un borrador; la solicitud anterior para marcarlo como listo no se aplicó.`;
+      case "fr":
+        return `L’hébergeur signale toujours un brouillon ; la demande précédente de passage en prêt pour la revue n’a pas pris effet.`;
+      case "ja":
+        return `プロジェクトのホストはまだドラフトと報告しています。以前の準備完了の依頼は適用されませんでした。`;
+      case "ko":
+        return `호스트가 아직 초안으로 표시해요. 앞서 보낸 검토 준비 요청이 적용되지 않았어요.`;
+      case "pl":
+        return `Hosting projektu nadal zgłasza wersję roboczą; wcześniejsze żądanie oznaczenia jej jako gotowej nie zostało zastosowane.`;
+      case "pt-BR":
+        return `O host ainda informa um rascunho; o pedido anterior para marcá-lo como pronto para revisão não teve efeito.`;
+      case "ru":
+        return `Хостинг проекта по-прежнему показывает черновик: прежний запрос на перевод в готовность не применился.`;
+      case "vi":
+        return `Máy chủ dự án vẫn báo đây là bản nháp; yêu cầu đánh dấu sẵn sàng trước đó không có hiệu lực.`;
+      case "zh-Hans":
+        return `托管平台仍显示它是草稿；之前把它标记为可供审查的请求没有生效。`;
+      case "zh-Hant":
+        return `專案的主機仍回報它是草稿；先前轉為可審查的請求沒有生效。`;
+      case "en-XA":
+        return `[Ţĥé ĥöšţ šţîļļ ŕéþöŕţš á ðŕáƒţ; ţĥé éáŕļîéŕ ŕéáðîñéšš ŕéǫûéšţ ðîð ñöţ áþþļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The host still reports a draft; the earlier readiness request did not apply.‬`;
+    }
+    return `The host still reports a draft; the earlier readiness request did not apply.`;
+  }
+  function recordNoteHostFileCopied(input2) {
+    const computer = input2.computer;
+    const path = input2.path;
+    const size = input2.size;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُسخ ${path} من ${computer} إلى مجلد التسليم الخاص بها (${size})`;
+      case "cs":
+        return `soubor ${path} zkopírován z počítače ${computer} do jeho složky pro předání (${size})`;
+      case "de":
+        return `${path} von ${computer} in ihren Übergabeordner kopiert (${size})`;
+      case "es":
+        return `copió ${path} de ${computer} a su carpeta de entrega (${size})`;
+      case "fr":
+        return `a copié ${path} depuis ${computer} dans son dossier de transmission (${size})`;
+      case "ja":
+        return `${computer} から ${path} をタスクの受け渡し用フォルダにコピーしました（${size}）`;
+      case "ko":
+        return `${computer}의 ${path}을(를) 전달 폴더에 복사했어요 (${size})`;
+      case "pl":
+        return `skopiowano ${path} z komputera ${computer} do folderu przekazywania zadania (${size})`;
+      case "pt-BR":
+        return `copiou ${path} de ${computer} para a pasta de repasse dela (${size})`;
+      case "ru":
+        return `скопирован ${path} с компьютера ${computer} в папку передачи этой задачи (${size})`;
+      case "vi":
+        return `đã sao chép ${path} từ ${computer} vào thư mục chuyển giao của nó (${size})`;
+      case "zh-Hans":
+        return `已将 ${computer} 上的 ${path} 复制到它的交接文件夹（${size}）`;
+      case "zh-Hant":
+        return `已把 ${path} 從 ${computer} 複製到它的交接資料夾（${size}）`;
+      case "en-XA":
+        return `[çöþîéð ${path} ƒŕöɱ ${computer} îñţö îţš ĥáñð-öṽéŕ ƒöļðéŕ (${size}) ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮copied ‬${path}‮ from ‬${computer}‮ into its hand-over folder (‬${size}‮)‬`;
+    }
+    return `copied ${path} from ${computer} into its hand-over folder (${size})`;
+  }
+  function recordNoteHostJobCallAsks(input2) {
+    const connection = input2.connection;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف ${connection} ليسأل أولًا، لذا ينتظر بطاقة القبطان.`;
+      case "cs":
+        return `Připojení ${connection} se zastavilo, aby se nejdřív zeptalo, takže čeká na kartu kapitána.`;
+      case "de":
+        return `${connection} hat angehalten, um vorher zu fragen, deshalb wartet der Aufruf auf die Karte des Kapitäns.`;
+      case "es":
+        return `${connection} se detuvo para preguntar antes, así que espera la tarjeta del capitán.`;
+      case "fr":
+        return `${connection} a voulu demander d’abord : l’appel attend donc la carte du capitaine.`;
+      case "ja":
+        return `${connection} が先に確認するために止まったため、あなたのカードを待っています。`;
+      case "ko":
+        return `${connection}이(가) 먼저 묻기 위해 멈춰서 선장님의 카드를 기다려요.`;
+      case "pl":
+        return `integracja ${connection} najpierw pyta, więc działanie czeka na twoją odpowiedź na karcie.`;
+      case "pt-BR":
+        return `o ${connection} parou para perguntar antes, então a chamada aguarda o cartão do capitão.`;
+      case "ru":
+        return `${connection} остановил вызов, чтобы сначала спросить, и он ждёт карточки капитана.`;
+      case "vi":
+        return `${connection} đã dừng để hỏi trước, nên lệnh gọi chờ thẻ của thuyền trưởng.`;
+      case "zh-Hans":
+        return `${connection} 停下来先询问，因此它在等待船长的卡片。`;
+      case "zh-Hant":
+        return `${connection} 停下來先問過你，所以它在等船長的卡片。`;
+      case "en-XA":
+        return `[${connection} šţöþþéð ţö ášķ ƒîŕšţ, šö îţ ŵáîţš ƒöŕ ţĥé çáþţáîñ'š çáŕð. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${connection}‮ stopped to ask first, so it waits for the captain's card.‬`;
+    }
+    return `${connection} stopped to ask first, so it waits for the captain's card.`;
+  }
+  function recordNoteHostJobCallPlaced(input2) {
+    const action = input2.action;
+    const card = input2.card;
+    const connection = input2.connection;
+    const ended = input2.ended;
+    const method = input2.method;
+    const path = input2.path;
+    const project = input2.project;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجرى نموذج قرارات الاستدعاء ${action} على ${connection} (${method} ${project} ${path}) ضمن العمل الذي سمح به القبطان في البطاقة ${card} من أجل ${words2}؛ ${ended}`;
+      case "cs":
+        return `Model pro rozhodování umístil akci ${action} na připojení ${connection} (${method} ${project} ${path}) v rámci úlohy, kterou kapitán povolil na kartě ${card} pro ${words2}; ${ended}`;
+      case "de":
+        return `Ein Entscheidungsmodell hat ${action} bei ${connection} (${method} ${project} ${path}) aufgerufen, im Rahmen des Auftrags, den der Kapitän auf Karte ${card} für ${words2} erlaubt hat; ${ended}`;
+      case "es":
+        return `Un modelo de decisiones situó ${action} en ${connection} (${method} ${project} ${path}) dentro del trabajo que el capitán permitió en la tarjeta ${card} para ${words2}; ${ended}`;
+      case "fr":
+        return `Un modèle de décision a passé l’appel ${action} sur ${connection} (${method} ${project} ${path}) dans le cadre du travail que le capitaine a autorisé sur la carte ${card} pour ${words2} ; ${ended}`;
+      case "ja":
+        return `判断用モデルが、カード ${card} であなたが許可した作業（${words2}）の範囲内で、${connection} に ${action} を送りました（${method} ${project} ${path}）。${ended}`;
+      case "ko":
+        return `결정 모델이 ${connection}의 ${action}(${method} ${project} ${path})을(를) 선장님이 카드 ${card}에서 이 작업에 허용한 일(${words2})에 속한다고 판단했어요. ${ended}`;
+      case "pl":
+        return `Model decyzji zlecił działanie ${action} w integracji ${connection} (${method} ${project} ${path}) w ramach procesu dozwolonego przez ciebie na karcie ${card} na potrzeby: ${words2}; ${ended}`;
+      case "pt-BR":
+        return `Um modelo de decisão fez a chamada ${action} no ${connection} (${method} ${project} ${path}) dentro do trabalho que o capitão permitiu no cartão ${card} para ${words2}; ${ended}`;
+      case "ru":
+        return `Модель решений сделала вызов ${action} в ${connection} (${method} ${project} ${path}) в рамках задания «${words2}», которое капитан разрешил на карточке ${card}; ${ended}`;
+      case "vi":
+        return `Một mô hình quyết định đã xếp ${action} trên ${connection} (${method} ${project} ${path}) vào công việc mà thuyền trưởng đã cho phép trên thẻ ${card} cho ${words2}; ${ended}`;
+      case "zh-Hans":
+        return `决定模型把 ${connection} 上的 ${action}（${method} ${project} ${path}）归入船长在卡片 ${card} 上允许的工作（${words2}）；${ended}`;
+      case "zh-Hant":
+        return `決策模型把 ${connection} 上的 ${action}（${method} ${project} ${path}）歸入船長在卡片 ${card} 上允許的工作（${words2}）；${ended}`;
+      case "en-XA":
+        return `[Å ðéçîšîöñ ɱöðéļ þļáçéð ${action} öñ ${connection} (${method} ${project} ${path}) îñšîðé ţĥé ĵöƀ ţĥé çáþţáîñ áļļöŵéð öñ çáŕð ${card} ƒöŕ ${words2}; ${ended} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A decision model placed ‬${action}‮ on ‬${connection}‮ (‬${method}‮ ‬${project}‮ ‬${path}‮) inside the job the captain allowed on card ‬${card}‮ for ‬${words2}‮; ‬${ended}`;
+    }
+    return `A decision model placed ${action} on ${connection} (${method} ${project} ${path}) inside the job the captain allowed on card ${card} for ${words2}; ${ended}`;
+  }
+  function recordNoteHostJobCallRan() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُفّذ مرة واحدة دون بطاقة.`;
+      case "cs":
+        return `jednou proběhla bez karty.`;
+      case "de":
+        return `der Aufruf lief einmal ohne Karte.`;
+      case "es":
+        return `se ejecutó una vez sin tarjeta.`;
+      case "fr":
+        return `il s’est exécuté une fois sans carte.`;
+      case "ja":
+        return `カードなしで1回実行されました。`;
+      case "ko":
+        return `카드 없이 한 번 실행됐어요.`;
+      case "pl":
+        return `wykonano je raz, bez karty.`;
+      case "pt-BR":
+        return `ela rodou uma vez, sem cartão.`;
+      case "ru":
+        return `он выполнен один раз без карточки.`;
+      case "vi":
+        return `lệnh gọi đã chạy một lần mà không cần thẻ.`;
+      case "zh-Hans":
+        return `它未经卡片询问运行了一次。`;
+      case "zh-Hant":
+        return `它在沒有卡片的情況下執行了一次。`;
+      case "en-XA":
+        return `[îţ ŕáñ öñçé ŵîţĥöûţ á çáŕð. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it ran once without a card.‬`;
+    }
+    return `it ran once without a card.`;
+  }
+  function recordNoteHostJobCallRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رُفض ولم يُنفَّذ شيء.`;
+      case "cs":
+        return `byla odmítnuta a nic neproběhlo.`;
+      case "de":
+        return `der Aufruf wurde abgelehnt, und nichts lief.`;
+      case "es":
+        return `se rechazó y no se ejecutó nada.`;
+      case "fr":
+        return `il a été refusé et rien ne s’est exécuté.`;
+      case "ja":
+        return `拒否され、何も実行されませんでした。`;
+      case "ko":
+        return `거부되어 아무것도 실행되지 않았어요.`;
+      case "pl":
+        return `zostało odrzucone i nic nie uruchomiono.`;
+      case "pt-BR":
+        return `ela foi recusada e nada rodou.`;
+      case "ru":
+        return `он отклонён, ничего не выполнено.`;
+      case "vi":
+        return `lệnh gọi đã bị từ chối và không có gì chạy.`;
+      case "zh-Hans":
+        return `它被拒绝了，没有运行任何内容。`;
+      case "zh-Hant":
+        return `它被拒絕了，沒有執行任何操作。`;
+      case "en-XA":
+        return `[îţ ŵáš ŕéƒûšéð áñð ñöţĥîñĝ ŕáñ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it was refused and nothing ran.‬`;
+    }
+    return `it was refused and nothing ran.`;
+  }
+  function recordNoteHostJobCallUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرسل مرة واحدة دون بطاقة ونتيجته غير معروفة؛ ولن يُرسل مرة أخرى.`;
+      case "cs":
+        return `jednou byla odeslána bez karty a její výsledek není znám; znovu se neodešle.`;
+      case "de":
+        return `der Aufruf wurde einmal ohne Karte gesendet, und sein Ergebnis ist unbekannt; er wird nicht erneut gesendet.`;
+      case "es":
+        return `se envió una vez sin tarjeta y se desconoce su resultado; no se vuelve a enviar.`;
+      case "fr":
+        return `il a été envoyé une fois sans carte et son résultat est inconnu ; il n’est pas renvoyé.`;
+      case "ja":
+        return `カードなしで1回送信されましたが、結果は不明です。再送はしません。`;
+      case "ko":
+        return `카드 없이 한 번 보냈지만 결과를 알 수 없어요. 다시 보내지 않아요.`;
+      case "pl":
+        return `wysłano je raz, bez karty, a jego wynik jest nieznany; nie zostanie wysłane ponownie.`;
+      case "pt-BR":
+        return `ela foi enviada uma vez, sem cartão, e o resultado é desconhecido; não é enviada de novo.`;
+      case "ru":
+        return `он отправлен один раз без карточки, и его результат неизвестен; повторно он не отправляется.`;
+      case "vi":
+        return `lệnh gọi đã được gửi một lần mà không cần thẻ và chưa rõ kết quả; lệnh này sẽ không được gửi lại.`;
+      case "zh-Hans":
+        return `它未经卡片询问发送了一次，结果未知；不会再次发送。`;
+      case "zh-Hant":
+        return `它在沒有卡片的情況下送出了一次，結果不明；不會再次送出。`;
+      case "en-XA":
+        return `[îţ ŵáš šéñţ öñçé ŵîţĥöûţ á çáŕð áñð îţš öûţçöɱé îš ûñķñöŵñ; îţ îš ñöţ šéñţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it was sent once without a card and its outcome is unknown; it is not sent again.‬`;
+    }
+    return `it was sent once without a card and its outcome is unknown; it is not sent again.`;
+  }
+  function recordNoteHostKeptCommits(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} إيداع لها لم يُدمج بعد`;
+          case "one":
+            return `${count} إيداع لها لم يُدمج بعد`;
+          case "two":
+            return `${count} إيداعين لها لم يُدمجا بعد`;
+          case "few":
+            return `${count} إيداعات لها لم تُدمج بعد`;
+          case "many":
+            return `${count} إيداعًا لها لم تُدمج بعد`;
+          default:
+            return `${count} إيداع لها لم يُدمج بعد`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `jeho ${count} commit, který ještě není sloučený`;
+          case "few":
+            return `jeho ${count} commity, které ještě nejsou sloučené`;
+          case "many":
+            return `jeho ${count} commitu, které ještě nejsou sloučené`;
+          default:
+            return `jeho ${count} commitů, které ještě nejsou sloučené`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `ihr ${count} noch nicht zusammengeführter Commit`;
+          default:
+            return `ihre ${count} noch nicht zusammengeführten Commits`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `su ${count} confirmación aún sin fusionar`;
+          case "many":
+            return `sus ${count} de confirmaciones aún sin fusionar`;
+          default:
+            return `sus ${count} confirmaciones aún sin fusionar`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `son ${count} commit pas encore intégré`;
+          case "many":
+            return `ses ${count} commits pas encore intégrés`;
+          default:
+            return `ses ${count} commits pas encore intégrés`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `まだマージされていないコミット${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `아직 병합되지 않은 커밋 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `jej ${count} jeszcze niescalony commit`;
+          case "few":
+            return `jej ${count} jeszcze niescalone commity`;
+          case "many":
+            return `jej ${count} jeszcze niescalonych commitów`;
+          default:
+            return `jej ${count} jeszcze niescalonego commita`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `o ${count} commit dela que ainda não entrou`;
+          case "many":
+            return `os ${count} commits dela que ainda não entraram`;
+          default:
+            return `os ${count} commits dela que ainda não entraram`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ещё не слитый коммит`;
+          case "few":
+            return `${count} ещё не слитых коммита`;
+          case "many":
+            return `${count} ещё не слитых коммитов`;
+          default:
+            return `${count} ещё не слитых коммита`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} commit chưa được gộp của nó`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它尚未合并的 ${count} 个提交`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它尚未併入的 ${count} 個提交`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[îţš ${count} çöɱɱîţ ñöţ îñ ýéţ ~~~~~~~~]`;
+          default:
+            return `[îţš ${count} çöɱɱîţš ñöţ îñ ýéţ ~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮its ‬${count}‮ commit not in yet‬`;
+          default:
+            return `‮its ‬${count}‮ commits not in yet‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `its ${count} commit not in yet`;
+      default:
+        return `its ${count} commits not in yet`;
+    }
+  }
+  function recordNoteHostKeptCommitsAndEdits(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} إيداع لها لم يُدمج بعد وتعديلاتها غير المودَعة`;
+          case "one":
+            return `${count} إيداع لها لم يُدمج بعد وتعديلاتها غير المودَعة`;
+          case "two":
+            return `${count} إيداعين لها لم يُدمجا بعد وتعديلاتها غير المودَعة`;
+          case "few":
+            return `${count} إيداعات لها لم تُدمج بعد وتعديلاتها غير المودَعة`;
+          case "many":
+            return `${count} إيداعًا لها لم تُدمج بعد وتعديلاتها غير المودَعة`;
+          default:
+            return `${count} إيداع لها لم يُدمج بعد وتعديلاتها غير المودَعة`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `jeho ${count} commit, který ještě není sloučený, a necommitnuté úpravy`;
+          case "few":
+            return `jeho ${count} commity, které ještě nejsou sloučené, a necommitnuté úpravy`;
+          case "many":
+            return `jeho ${count} commitu, které ještě nejsou sloučené, a necommitnuté úpravy`;
+          default:
+            return `jeho ${count} commitů, které ještě nejsou sloučené, a necommitnuté úpravy`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `ihr ${count} noch nicht zusammengeführter Commit und nicht übernommene Änderungen`;
+          default:
+            return `ihre ${count} noch nicht zusammengeführten Commits und nicht übernommenen Änderungen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `su ${count} confirmación aún sin fusionar y sus cambios sin confirmar`;
+          case "many":
+            return `sus ${count} de confirmaciones aún sin fusionar y sus cambios sin confirmar`;
+          default:
+            return `sus ${count} confirmaciones aún sin fusionar y sus cambios sin confirmar`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `son ${count} commit pas encore intégré et ses modifications sans commit`;
+          case "many":
+            return `ses ${count} commits pas encore intégrés et ses modifications sans commit`;
+          default:
+            return `ses ${count} commits pas encore intégrés et ses modifications sans commit`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `まだマージされていないコミット${count}件と未コミットの変更`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `아직 병합되지 않은 커밋 ${count}개와 커밋하지 않은 수정 사항`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `jej ${count} jeszcze niescalony commit i zmiany bez commita`;
+          case "few":
+            return `jej ${count} jeszcze niescalone commity i zmiany bez commita`;
+          case "many":
+            return `jej ${count} jeszcze niescalonych commitów i zmiany bez commita`;
+          default:
+            return `jej ${count} jeszcze niescalonego commita i zmiany bez commita`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `o ${count} commit dela que ainda não entrou e as edições sem commit`;
+          case "many":
+            return `os ${count} commits dela que ainda não entraram e as edições sem commit`;
+          default:
+            return `os ${count} commits dela que ainda não entraram e as edições sem commit`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ещё не слитый коммит и незакоммиченные правки`;
+          case "few":
+            return `${count} ещё не слитых коммита и незакоммиченные правки`;
+          case "many":
+            return `${count} ещё не слитых коммитов и незакоммиченные правки`;
+          default:
+            return `${count} ещё не слитых коммита и незакоммиченные правки`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} commit chưa được gộp và các chỉnh sửa chưa commit của nó`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它尚未合并的 ${count} 个提交和未提交的改动`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它尚未併入的 ${count} 個提交和未提交的編輯`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[îţš ${count} çöɱɱîţ ñöţ îñ ýéţ áñð ûñçöɱɱîţţéð éðîţš ~~~~~~~~~~~~~~~]`;
+          default:
+            return `[îţš ${count} çöɱɱîţš ñöţ îñ ýéţ áñð ûñçöɱɱîţţéð éðîţš ~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮its ‬${count}‮ commit not in yet and uncommitted edits‬`;
+          default:
+            return `‮its ‬${count}‮ commits not in yet and uncommitted edits‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `its ${count} commit not in yet and uncommitted edits`;
+      default:
+        return `its ${count} commits not in yet and uncommitted edits`;
+    }
+  }
+  function recordNoteHostKeptEdits() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعديلاتها غير المودَعة`;
+      case "cs":
+        return `jeho necommitnuté úpravy`;
+      case "de":
+        return `ihre nicht übernommenen Änderungen`;
+      case "es":
+        return `sus cambios sin confirmar`;
+      case "fr":
+        return `ses modifications sans commit`;
+      case "ja":
+        return `未コミットの変更`;
+      case "ko":
+        return `커밋하지 않은 수정 사항`;
+      case "pl":
+        return `jej zmiany bez commita`;
+      case "pt-BR":
+        return `as edições dela sem commit`;
+      case "ru":
+        return `незакоммиченные правки`;
+      case "vi":
+        return `các chỉnh sửa chưa commit của nó`;
+      case "zh-Hans":
+        return `它未提交的改动`;
+      case "zh-Hant":
+        return `它未提交的編輯`;
+      case "en-XA":
+        return `[îţš ûñçöɱɱîţţéð éðîţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮its uncommitted edits‬`;
+    }
+    return `its uncommitted edits`;
+  }
+  function recordNoteHostKeptWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عملها`;
+      case "cs":
+        return `jeho práce`;
+      case "de":
+        return `ihre Arbeit`;
+      case "es":
+        return `su trabajo`;
+      case "fr":
+        return `son travail`;
+      case "ja":
+        return `作業内容`;
+      case "ko":
+        return `작업 내용`;
+      case "pl":
+        return `jej pracę`;
+      case "pt-BR":
+        return `o trabalho dela`;
+      case "ru":
+        return `её работа`;
+      case "vi":
+        return `công việc của nó`;
+      case "zh-Hans":
+        return `它的工作`;
+      case "zh-Hant":
+        return `它的工作`;
+      case "en-XA":
+        return `[îţš ŵöŕķ ~~~]`;
+      case "ar-XB":
+        return `‮its work‬`;
+    }
+    return `its work`;
+  }
+  function recordNoteHostOverrideForTask(input2) {
+    const holds = input2.holds;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتجاوز كلماتك ${holds} طوال ما تبقّى من هذه المهمة: «${words2}»`;
+      case "cs":
+        return `Vaše slova po zbytek tohoto úkolu propouštějí: ${holds} – „${words2}“`;
+      case "de":
+        return `Wegen deiner Worte halten diese Punkte die Aufgabe für den Rest ihrer Laufzeit nicht mehr zurück: ${holds}. Sie lauten: „${words2}“`;
+      case "es":
+        return `Tus palabras superan ${holds} durante el resto de esta tarea: «${words2}»`;
+      case "fr":
+        return `Vos mots lèvent ${holds} pour le reste de cette tâche : « ${words2} »`;
+      case "ja":
+        return `あなたの言葉により、このタスクは残りの期間、${holds}の保留を越えて進めます：「${words2}」`;
+      case "ko":
+        return `선장님의 말 덕분에 이 작업은 남은 기간 동안 다음 보류를 넘어가요: ${holds}. 남긴 말: "${words2}"`;
+      case "pl":
+        return `Twoje słowa do końca tego zadania pomijają blokady: ${holds} – „${words2}”`;
+      case "pt-BR":
+        return `Suas palavras liberam ${holds} pelo resto desta tarefa: “${words2}”`;
+      case "ru":
+        return `Ваши слова снимают задержки (${holds}) до конца этой задачи: «${words2}»`;
+      case "vi":
+        return `Lời của bạn vượt qua ${holds} trong phần còn lại của tác vụ này: “${words2}”`;
+      case "zh-Hans":
+        return `你的话让这个任务在余下的时间里越过${holds}的暂缓：“${words2}”`;
+      case "zh-Hant":
+        return `你的話讓這項任務接下來都略過${holds}：「${words2}」`;
+      case "en-XA":
+        return `[Ýöûŕ ŵöŕðš þášš ${holds} ƒöŕ ţĥé ŕéšţ öƒ ţĥîš ţášķ: "${words2}" ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your words pass ‬${holds}‮ for the rest of this task: "‬${words2}‮"‬`;
+    }
+    return `Your words pass ${holds} for the rest of this task: "${words2}"`;
+  }
+  function recordNoteHostOverrideForVersion(input2) {
+    const holds = input2.holds;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتجاوز كلماتك ${holds} في هذه النسخة: «${words2}»`;
+      case "cs":
+        return `Vaše slova pro tuto verzi propouštějí: ${holds} – „${words2}“`;
+      case "de":
+        return `Wegen deiner Worte halten diese Punkte diese Version nicht mehr zurück: ${holds}. Sie lauten: „${words2}“`;
+      case "es":
+        return `Tus palabras superan ${holds} para esta versión: «${words2}»`;
+      case "fr":
+        return `Vos mots lèvent ${holds} pour cette version : « ${words2} »`;
+      case "ja":
+        return `あなたの言葉により、このバージョンは${holds}の保留を越えて進めます：「${words2}」`;
+      case "ko":
+        return `선장님의 말 덕분에 이 버전은 다음 보류를 넘어가요: ${holds}. 남긴 말: "${words2}"`;
+      case "pl":
+        return `Twoje słowa dla tej wersji pomijają blokady: ${holds} – „${words2}”`;
+      case "pt-BR":
+        return `Suas palavras liberam ${holds} nesta versão: “${words2}”`;
+      case "ru":
+        return `Ваши слова снимают задержки (${holds}) для этой версии: «${words2}»`;
+      case "vi":
+        return `Lời của bạn vượt qua ${holds} cho phiên bản này: “${words2}”`;
+      case "zh-Hans":
+        return `你的话让这个版本越过${holds}的暂缓：“${words2}”`;
+      case "zh-Hant":
+        return `你的話讓這個版本略過${holds}：「${words2}」`;
+      case "en-XA":
+        return `[Ýöûŕ ŵöŕðš þášš ${holds} ƒöŕ ţĥîš ṽéŕšîöñ: "${words2}" ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your words pass ‬${holds}‮ for this version: "‬${words2}‮"‬`;
+    }
+    return `Your words pass ${holds} for this version: "${words2}"`;
+  }
+  function recordNoteHostOverrideTakenBack(input2) {
+    const holds = input2.holds;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سحبتَ كلماتك بشأن ${holds}: صارت تُعلّق المهمة من جديد.`;
+      case "cs":
+        return `Vaše slova byla vzata zpět: ${holds} – znovu platí.`;
+      case "de":
+        return `Du hast deine Worte zurückgenommen, daher halten diese Punkte die Aufgabe wieder zurück: ${holds}.`;
+      case "es":
+        return `Retiraste tus palabras sobre ${holds}: vuelven a aplicarse.`;
+      case "fr":
+        return `Vous avez retiré vos mots sur ${holds} : la tâche y est de nouveau soumise.`;
+      case "ja":
+        return `${holds}についてのあなたの言葉を取り消しました。これらの保留は再び有効です。`;
+      case "ko":
+        return `선장님이 말을 거둬들여서 다음 보류가 다시 적용돼요: ${holds}.`;
+      case "pl":
+        return `Wycofano twoje słowa dotyczące blokad: ${holds} – znów obowiązują.`;
+      case "pt-BR":
+        return `Você retirou suas palavras sobre ${holds}: isso volta a reter a tarefa.`;
+      case "ru":
+        return `Вы отозвали свои слова о задержках (${holds}): они снова действуют.`;
+      case "vi":
+        return `Bạn đã rút lại lời của mình về ${holds}: các mục đó lại tạm giữ như trước.`;
+      case "zh-Hans":
+        return `你收回了越过${holds}的话：这些暂缓重新生效。`;
+      case "zh-Hant":
+        return `你收回了略過${holds}的話：它們重新生效。`;
+      case "en-XA":
+        return `[Ýöû ţööķ ƀáçķ ýöûŕ ŵöŕðš öñ ${holds}: ţĥéý ĥöļð áĝáîñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You took back your words on ‬${holds}‮: they hold again.‬`;
+    }
+    return `You took back your words on ${holds}: they hold again.`;
+  }
+  function recordNoteHostProgramAsked(input2) {
+    const prompt = input2.prompt;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سأل البرنامج: ${prompt}`;
+      case "cs":
+        return `dotaz: ${prompt}`;
+      case "de":
+        return `gefragt: ${prompt}`;
+      case "es":
+        return `preguntó: ${prompt}`;
+      case "fr":
+        return `a demandé : ${prompt}`;
+      case "ja":
+        return `問い合わせ：${prompt}`;
+      case "ko":
+        return `질문했어요: ${prompt}`;
+      case "pl":
+        return `zapytano: ${prompt}`;
+      case "pt-BR":
+        return `perguntou: ${prompt}`;
+      case "ru":
+        return `задан вопрос: ${prompt}`;
+      case "vi":
+        return `đã hỏi: ${prompt}`;
+      case "zh-Hans":
+        return `已提问：${prompt}`;
+      case "zh-Hant":
+        return `已提問：${prompt}`;
+      case "en-XA":
+        return `[ášķéð: ${prompt} ~~~]`;
+      case "ar-XB":
+        return `‮asked: ‬${prompt}`;
+    }
+    return `asked: ${prompt}`;
+  }
+  function recordNoteHostProgramBound(input2) {
+    const bound = input2.bound;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عُلّق البرنامج عند حدّه البالغ ${bound} من الأجزاء`;
+      case "cs":
+        return `zadržen na své mezi – části: ${bound}`;
+      case "de":
+        return `an ihrer Obergrenze von ${bound} Teilen zurückgehalten`;
+      case "es":
+        return `en espera al alcanzar su límite de ${bound} partes`;
+      case "fr":
+        return `retenu à sa limite de ${bound} parties`;
+      case "ja":
+        return `パートの上限${bound}件で保留中`;
+      case "ko":
+        return `부분 ${bound}개 한도에 이르러 보류됐어요`;
+      case "pl":
+        return `zatrzymano na limicie ${bound} części`;
+      case "pt-BR":
+        return `retido no limite de ${bound} partes`;
+      case "ru":
+        return `задержана: достигнут предел частей (${bound})`;
+      case "vi":
+        return `đã tạm giữ ở giới hạn ${bound} phần của nó`;
+      case "zh-Hans":
+        return `已在 ${bound} 个部分的上限处暂缓`;
+      case "zh-Hant":
+        return `已停在 ${bound} 個部分的上限`;
+      case "en-XA":
+        return `[ĥéļð áţ îţš ƀöûñð öƒ ${bound} þáŕţš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮held at its bound of ‬${bound}‮ parts‬`;
+    }
+    return `held at its bound of ${bound} parts`;
+  }
+  function recordNoteMergeApprovedApp(input2) {
+    const change = input2.change;
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `وافق التطبيق على دمج ${change} عند ${head2}، لأن هذه المهمة تدمج تلقائيًا.`;
+      case "cs":
+        return `Aplikace schválila sloučení změny ${change} ve verzi ${head2}, protože se tento úkol slučuje sám.`;
+      case "de":
+        return `Die App hat das Zusammenführen von ${change} bei ${head2} bestätigt, weil diese Aufgabe selbst zusammenführt.`;
+      case "es":
+        return `La app aprobó fusionar ${change} en ${head2}, porque esta tarea fusiona por su cuenta.`;
+      case "fr":
+        return `L’app a approuvé la fusion de ${change} à ${head2}, car cette tâche fusionne seule.`;
+      case "ja":
+        return `このタスクは自動でマージするため、アプリが ${change} のバージョン ${head2} のマージを承認しました。`;
+      case "ko":
+        return `이 작업은 알아서 병합하므로 앱이 버전 ${head2}의 ${change} 병합을 승인했어요.`;
+      case "pl":
+        return `Aplikacja zatwierdziła scalenie ${change} w wersji ${head2}, bo to zadanie scala samodzielnie.`;
+      case "pt-BR":
+        return `O app aprovou mesclar ${change} em ${head2}, porque esta tarefa mescla por conta própria.`;
+      case "ru":
+        return `Приложение одобрило слияние ${change} на версии ${head2}, потому что эта задача сливается сама.`;
+      case "vi":
+        return `Ứng dụng đã phê duyệt gộp ${change} ở ${head2}, vì tác vụ này tự động gộp.`;
+      case "zh-Hans":
+        return `应用已批准合并 ${change}（版本 ${head2}），因为此任务会自动合并。`;
+      case "zh-Hant":
+        return `應用程式已核准合併 ${change} 的版本 ${head2}，因為這項任務會自行合併。`;
+      case "en-XA":
+        return `[Ţĥé áþþ áþþŕöṽéð ɱéŕĝîñĝ ${change} áţ ${head2}, ƀéçáûšé ţĥîš ţášķ ɱéŕĝéš öñ îţš öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app approved merging ‬${change}‮ at ‬${head2}‮, because this task merges on its own.‬`;
+    }
+    return `The app approved merging ${change} at ${head2}, because this task merges on its own.`;
+  }
+  function recordNoteMergeApprovedAppBeside(input2) {
+    const change = input2.change;
+    const head2 = input2.head;
+    const other = input2.other;
+    switch (currentLanguage()) {
+      case "ar":
+        return `وافق التطبيق على دمج ${change} عند ${head2}، لأن هذه المهمة تدمج تلقائيًا. ويمضي مستقلًا إلى جانب الموافقة على دمج ${other}.`;
+      case "cs":
+        return `Aplikace schválila sloučení změny ${change} ve verzi ${head2}, protože se tento úkol slučuje sám. Pokračuje sám vedle schválení změny ${other}.`;
+      case "de":
+        return `Die App hat das Zusammenführen von ${change} bei ${head2} bestätigt, weil diese Aufgabe selbst zusammenführt. Das Zusammenführen geht eigenständig voran, neben der Bestätigung von ${other}.`;
+      case "es":
+        return `La app aprobó fusionar ${change} en ${head2}, porque esta tarea fusiona por su cuenta. Sigue adelante por su cuenta junto a la aprobación de ${other}.`;
+      case "fr":
+        return `L’app a approuvé la fusion de ${change} à ${head2}, car cette tâche fusionne seule. Cette approbation avance seule, à côté de celle de ${other}.`;
+      case "ja":
+        return `このタスクは自動でマージするため、アプリが ${change} のバージョン ${head2} のマージを承認しました。${other} の承認とは別に、単独で進みます。`;
+      case "ko":
+        return `이 작업은 알아서 병합하므로 앱이 버전 ${head2}의 ${change} 병합을 승인했어요. ${other}의 승인과 별개로 따로 진행돼요.`;
+      case "pl":
+        return `Aplikacja zatwierdziła scalenie ${change} w wersji ${head2}, bo to zadanie scala samodzielnie. Przebiega ono niezależnie, obok zatwierdzenia ${other}.`;
+      case "pt-BR":
+        return `O app aprovou mesclar ${change} em ${head2}, porque esta tarefa mescla por conta própria. Ela segue por conta própria, ao lado da aprovação para ${other}.`;
+      case "ru":
+        return `Приложение одобрило слияние ${change} на версии ${head2}, потому что эта задача сливается сама. Это одобрение действует само по себе, наряду с одобрением слияния ${other}.`;
+      case "vi":
+        return `Ứng dụng đã phê duyệt gộp ${change} ở ${head2}, vì tác vụ này tự động gộp. Nó tự tiến hành song song với phê duyệt của ${other}.`;
+      case "zh-Hans":
+        return `应用已批准合并 ${change}（版本 ${head2}），因为此任务会自动合并。它与 ${other} 的批准并行，各自进行。`;
+      case "zh-Hant":
+        return `應用程式已核准合併 ${change} 的版本 ${head2}，因為這項任務會自行合併。它會與 ${other} 的核准並行，自行進行。`;
+      case "en-XA":
+        return `[Ţĥé áþþ áþþŕöṽéð ɱéŕĝîñĝ ${change} áţ ${head2}, ƀéçáûšé ţĥîš ţášķ ɱéŕĝéš öñ îţš öŵñ. Îţ ĝöéš áĥéáð öñ îţš öŵñ ƀéšîðé ţĥé áþþŕöṽáļ öƒ ${other}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app approved merging ‬${change}‮ at ‬${head2}‮, because this task merges on its own. It goes ahead on its own beside the approval of ‬${other}‮.‬`;
+    }
+    return `The app approved merging ${change} at ${head2}, because this task merges on its own. It goes ahead on its own beside the approval of ${other}.`;
+  }
+  function recordNoteMergeApprovedCaptain(input2) {
+    const change = input2.change;
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `وافق القبطان على دمج ${change} عند ${head2}.`;
+      case "cs":
+        return `Kapitán schválil sloučení změny ${change} ve verzi ${head2}.`;
+      case "de":
+        return `Der Kapitän hat das Zusammenführen von ${change} bei ${head2} bestätigt.`;
+      case "es":
+        return `El capitán aprobó fusionar ${change} en ${head2}.`;
+      case "fr":
+        return `Le capitaine a approuvé la fusion de ${change} à ${head2}.`;
+      case "ja":
+        return `あなたが ${change} のバージョン ${head2} のマージを承認しました。`;
+      case "ko":
+        return `선장님이 버전 ${head2}의 ${change} 병합을 승인했어요.`;
+      case "pl":
+        return `Twoje zatwierdzenie scalenia ${change} w wersji ${head2}.`;
+      case "pt-BR":
+        return `O capitão aprovou mesclar ${change} em ${head2}.`;
+      case "ru":
+        return `Капитан одобрил слияние ${change} на версии ${head2}.`;
+      case "vi":
+        return `Thuyền trưởng đã phê duyệt gộp ${change} ở ${head2}.`;
+      case "zh-Hans":
+        return `船长已批准合并 ${change}（版本 ${head2}）。`;
+      case "zh-Hant":
+        return `船長已核准合併 ${change} 的版本 ${head2}。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ áþþŕöṽéð ɱéŕĝîñĝ ${change} áţ ${head2}. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain approved merging ‬${change}‮ at ‬${head2}‮.‬`;
+    }
+    return `The captain approved merging ${change} at ${head2}.`;
+  }
+  function recordNoteMergeApprovedCaptainBeside(input2) {
+    const change = input2.change;
+    const head2 = input2.head;
+    const other = input2.other;
+    switch (currentLanguage()) {
+      case "ar":
+        return `وافق القبطان على دمج ${change} عند ${head2}. ويمضي مستقلًا إلى جانب الموافقة على دمج ${other}.`;
+      case "cs":
+        return `Kapitán schválil sloučení změny ${change} ve verzi ${head2}. Pokračuje sám vedle schválení změny ${other}.`;
+      case "de":
+        return `Der Kapitän hat das Zusammenführen von ${change} bei ${head2} bestätigt. Das Zusammenführen geht eigenständig voran, neben der Bestätigung von ${other}.`;
+      case "es":
+        return `El capitán aprobó fusionar ${change} en ${head2}. Sigue adelante por su cuenta junto a la aprobación de ${other}.`;
+      case "fr":
+        return `Le capitaine a approuvé la fusion de ${change} à ${head2}. Cette approbation avance seule, à côté de celle de ${other}.`;
+      case "ja":
+        return `あなたが ${change} のバージョン ${head2} のマージを承認しました。${other} の承認とは別に、単独で進みます。`;
+      case "ko":
+        return `선장님이 버전 ${head2}의 ${change} 병합을 승인했어요. ${other}의 승인과 별개로 따로 진행돼요.`;
+      case "pl":
+        return `Twoje zatwierdzenie scalenia ${change} w wersji ${head2}. Przebiega ono niezależnie, obok zatwierdzenia ${other}.`;
+      case "pt-BR":
+        return `O capitão aprovou mesclar ${change} em ${head2}. Ela segue por conta própria, ao lado da aprovação para ${other}.`;
+      case "ru":
+        return `Капитан одобрил слияние ${change} на версии ${head2}. Это одобрение действует само по себе, наряду с одобрением слияния ${other}.`;
+      case "vi":
+        return `Thuyền trưởng đã phê duyệt gộp ${change} ở ${head2}. Nó tự tiến hành song song với phê duyệt của ${other}.`;
+      case "zh-Hans":
+        return `船长已批准合并 ${change}（版本 ${head2}）。它与 ${other} 的批准并行，各自进行。`;
+      case "zh-Hant":
+        return `船長已核准合併 ${change} 的版本 ${head2}。它會與 ${other} 的核准並行，自行進行。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ áþþŕöṽéð ɱéŕĝîñĝ ${change} áţ ${head2}. Îţ ĝöéš áĥéáð öñ îţš öŵñ ƀéšîðé ţĥé áþþŕöṽáļ öƒ ${other}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain approved merging ‬${change}‮ at ‬${head2}‮. It goes ahead on its own beside the approval of ‬${other}‮.‬`;
+    }
+    return `The captain approved merging ${change} at ${head2}. It goes ahead on its own beside the approval of ${other}.`;
+  }
+  function recordNoteMergeApprovedDirection(input2) {
+    const head2 = input2.head;
+    const source = input2.source;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${source} (${head2})`;
+      case "cs":
+        return `${source} (${head2})`;
+      case "de":
+        return `${source} (${head2})`;
+      case "es":
+        return `${source} (${head2})`;
+      case "fr":
+        return `${source} (${head2})`;
+      case "ja":
+        return `${source}（${head2}）`;
+      case "ko":
+        return `${source} (${head2})`;
+      case "pl":
+        return `${source} (${head2})`;
+      case "pt-BR":
+        return `${source} (${head2})`;
+      case "ru":
+        return `${source} (${head2})`;
+      case "vi":
+        return `${source} (${head2})`;
+      case "zh-Hans":
+        return `${source}（${head2}）`;
+      case "zh-Hant":
+        return `${source}（${head2}）`;
+      case "en-XA":
+        return `[${source} (${head2}) ~]`;
+      case "ar-XB":
+        return `${source}‮ (‬${head2}‮)‬`;
+    }
+    return `${source} (${head2})`;
+  }
+  function recordNoteMergeApprovedDirectionBeside(input2) {
+    const head2 = input2.head;
+    const other = input2.other;
+    const source = input2.source;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${source} (${head2}). ويمضي مستقلًا إلى جانب الموافقة على دمج ${other}.`;
+      case "cs":
+        return `${source} (${head2}) Pokračuje sám vedle schválení změny ${other}.`;
+      case "de":
+        return `${source} (${head2}). Das Zusammenführen geht eigenständig voran, neben der Bestätigung von ${other}.`;
+      case "es":
+        return `${source} (${head2}) Sigue adelante por su cuenta junto a la aprobación de ${other}.`;
+      case "fr":
+        return `${source} (${head2}). Cette approbation avance seule, à côté de celle de ${other}.`;
+      case "ja":
+        return `${source}（${head2}）。${other} の承認とは別に、単独で進みます。`;
+      case "ko":
+        return `${source} (${head2}) ${other}의 승인과 별개로 따로 진행돼요.`;
+      case "pl":
+        return `${source} (${head2}) Przebiega ono niezależnie, obok zatwierdzenia ${other}.`;
+      case "pt-BR":
+        return `${source} (${head2}) Ela segue por conta própria, ao lado da aprovação para ${other}.`;
+      case "ru":
+        return `${source} (${head2}). Это одобрение действует само по себе, наряду с одобрением слияния ${other}.`;
+      case "vi":
+        return `${source} (${head2}) Nó tự tiến hành song song với phê duyệt của ${other}.`;
+      case "zh-Hans":
+        return `${source}（${head2}）它与 ${other} 的批准并行，各自进行。`;
+      case "zh-Hant":
+        return `${source}（${head2}）。它會與 ${other} 的核准並行，自行進行。`;
+      case "en-XA":
+        return `[${source} (${head2}) Îţ ĝöéš áĥéáð öñ îţš öŵñ ƀéšîðé ţĥé áþþŕöṽáļ öƒ ${other}. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${source}‮ (‬${head2}‮) It goes ahead on its own beside the approval of ‬${other}‮.‬`;
+    }
+    return `${source} (${head2}) It goes ahead on its own beside the approval of ${other}.`;
+  }
+  function recordNoteMergeBatchClashLeft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التغيير الذي تعارض معه هذا التغيير غادر دفعته، لذا يعود هذا التغيير إلى الصف بالنسخة الموافَق عليها.`;
+      case "cs":
+        return `Změna, se kterou se tato střetla, opustila svou dávku, takže se tato změna vrací do fronty ve schválené verzi.`;
+      case "de":
+        return `Die Änderung, mit der diese kollidiert hat, hat ihr Bündel verlassen, deshalb reiht sich diese Änderung mit der bestätigten Version wieder ein.`;
+      case "es":
+        return `El cambio con el que chocaba este salió de su lote, así que este cambio vuelve a la fila con la versión aprobada.`;
+      case "fr":
+        return `La modification avec laquelle celle-ci ne s’accordait pas a quitté son lot : celle-ci reprend donc sa place dans la file, à la version approuvée.`;
+      case "ja":
+        return `この変更と食い違っていた変更が一括プルリクエストから外れたため、この変更は承認されたバージョンで順番待ちに戻ります。`;
+      case "ko":
+        return `이 변경과 충돌한 변경이 일괄 끌어오기 요청에서 빠졌어요. 그래서 이 변경은 승인된 버전으로 다시 줄을 서요.`;
+      case "pl":
+        return `Zmiana, z którą kolidowała ta zmiana, opuściła swój pakiet, więc ta zmiana wraca do kolejki w zatwierdzonej wersji.`;
+      case "pt-BR":
+        return `A mudança com a qual esta entrou em conflito saiu do lote dela, então esta mudança volta à fila na versão aprovada.`;
+      case "ru":
+        return `Изменение, с которым конфликтовало это изменение, вышло из своего пакета, поэтому это изменение возвращается в очередь в одобренной версии.`;
+      case "vi":
+        return `Thay đổi mà thay đổi này xung đột đã rời khỏi lô của nó, nên thay đổi này quay lại hàng chờ ở phiên bản đã được duyệt.`;
+      case "zh-Hans":
+        return `与此改动冲突的那个改动已离开它所在的那批，因此此改动以批准时的版本重新排队。`;
+      case "zh-Hant":
+        return `與這項變更衝突的那項變更已離開它的批次，所以這項變更以核准的版本重新排隊。`;
+      case "en-XA":
+        return `[Ţĥé çĥáñĝé ţĥîš öñé çļášĥéð ŵîţĥ ļéƒţ îţš ƀáţçĥ, šö ţĥîš çĥáñĝé ĝöéš ƀáçķ îñ ļîñé áţ ţĥé ṽéŕšîöñ áþþŕöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The change this one clashed with left its batch, so this change goes back in line at the version approved.‬`;
+    }
+    return `The change this one clashed with left its batch, so this change goes back in line at the version approved.`;
+  }
+  function recordNoteMergeBatchClashMerged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج التغيير الذي تعارض معه هذا التغيير مع دفعته، لذا يمكن الآن تحديث هذا التغيير بآخر التغييرات في الفرع الهدف.`;
+      case "cs":
+        return `Změna, se kterou se tato střetla, byla sloučena se svou dávkou, takže tuto změnu teď lze aktualizovat podle větve, do které míří práce.`;
+      case "de":
+        return `Die Änderung, mit der diese kollidiert hat, wurde mit ihrem Bündel zusammengeführt, deshalb kann diese Änderung jetzt mit dem Ziel-Branch auf den neuesten Stand gebracht werden.`;
+      case "es":
+        return `El cambio con el que chocaba este se fusionó con su lote, así que este cambio ya se puede poner al día con la rama de destino.`;
+      case "fr":
+        return `La modification avec laquelle celle-ci ne s’accordait pas a fusionné avec son lot : celle-ci peut donc être mise à jour avec la branche cible telle qu’elle est maintenant.`;
+      case "ja":
+        return `この変更と食い違っていた変更が一括プルリクエストとともにマージされたため、この変更を現在の取り込み先ブランチに合わせて最新の状態に更新できます。`;
+      case "ko":
+        return `이 변경과 충돌한 변경이 일괄 끌어오기 요청과 함께 병합됐어요. 이제 이 변경을 지금의 대상 분기에 맞춰 최신 상태로 맞출 수 있어요.`;
+      case "pl":
+        return `Zmiana, z którą kolidowała ta zmiana, została scalona ze swoim pakietem, więc tę zmianę można teraz zaktualizować względem gałęzi, do której trafia praca.`;
+      case "pt-BR":
+        return `A mudança com a qual esta entrou em conflito foi mesclada com o lote dela, então esta mudança já pode ser atualizada com o branch de destino.`;
+      case "ru":
+        return `Изменение, с которым конфликтовало это изменение, слито вместе со своим пакетом, поэтому теперь это изменение можно обновить по ветке, в которую идёт работа.`;
+      case "vi":
+        return `Thay đổi mà thay đổi này xung đột đã được gộp cùng lô của nó, nên giờ có thể cập nhật thay đổi này theo nhánh đích.`;
+      case "zh-Hans":
+        return `与此改动冲突的那个改动已随它所在的那批合并，因此现在可以把此改动更新到目标分支的最新状态。`;
+      case "zh-Hant":
+        return `與這項變更衝突的那項變更已隨它的批次合併，所以現在可以依目標分支把這項變更更新到最新。`;
+      case "en-XA":
+        return `[Ţĥé çĥáñĝé ţĥîš öñé çļášĥéð ŵîţĥ ɱéŕĝéð ŵîţĥ îţš ƀáţçĥ, šö ţĥîš çĥáñĝé çáñ ƀé ƀŕöûĝĥţ ûþ ţö ðáţé ŵîţĥ ţĥé ƀŕáñçĥ ŵöŕķ ĝöéš îñţö ñöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The change this one clashed with merged with its batch, so this change can be brought up to date with the branch work goes into now.‬`;
+    }
+    return `The change this one clashed with merged with its batch, so this change can be brought up to date with the branch work goes into now.`;
+  }
+  function recordNoteMergeBatchFixDeclared(input2) {
+    const evidence = input2.evidence;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعلنت تغيير هذه المهمة تصحيحًا للدفعة المعلّقة: ${evidence}`;
+      case "cs":
+        return `Změna tohoto úkolu byla prohlášena za opravu zadržené dávky: ${evidence}`;
+      case "de":
+        return `Die Änderung dieser Aufgabe als Korrektur des angehaltenen Bündels erklärt: ${evidence}`;
+      case "es":
+        return `Se declaró el cambio de esta tarea como la corrección del lote retenido: ${evidence}`;
+      case "fr":
+        return `Modification de cette tâche déclarée correctif du lot retenu : ${evidence}`;
+      case "ja":
+        return `このタスクの変更を、保留中の一括プルリクエストの修正として宣言しました：${evidence}`;
+      case "ko":
+        return `이 작업의 변경을 보류된 일괄 끌어오기 요청의 수정으로 선언했어요: ${evidence}`;
+      case "pl":
+        return `Zgłoszono zmianę tego zadania jako poprawkę wstrzymanego pakietu: ${evidence}`;
+      case "pt-BR":
+        return `Declarou a mudança desta tarefa como a correção do lote retido: ${evidence}`;
+      case "ru":
+        return `Изменение этой задачи объявлено исправлением приостановленного пакета: ${evidence}`;
+      case "vi":
+        return `Đã khai báo thay đổi của tác vụ này là bản sửa cho lô đang tạm giữ: ${evidence}`;
+      case "zh-Hans":
+        return `已声明此任务的改动是暂缓的这批改动的修正：${evidence}`;
+      case "zh-Hant":
+        return `已宣告這項任務的變更是暫緩批次的修正：${evidence}`;
+      case "en-XA":
+        return `[Ðéçļáŕéð ţĥîš ţášķ'š çĥáñĝé ţĥé ƒîẋ öƒ ţĥé ĥéļð ƀáţçĥ: ${evidence} ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Declared this task's change the fix of the held batch: ‬${evidence}`;
+    }
+    return `Declared this task's change the fix of the held batch: ${evidence}`;
+  }
+  function recordNoteMergeBatchFixWithdrawn(input2) {
+    const evidence = input2.evidence;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سحبت من الدفعة المعلّقة إعلان تغيير هذه المهمة تصحيحًا لها: ${evidence}`;
+      case "cs":
+        return `Prohlášení změny tohoto úkolu za opravu zadržené dávky bylo staženo: ${evidence}`;
+      case "de":
+        return `Die Erklärung der Änderung dieser Aufgabe als Korrektur des angehaltenen Bündels zurückgezogen: ${evidence}`;
+      case "es":
+        return `Se retiró del lote retenido la declaración de corrección de esta tarea: ${evidence}`;
+      case "fr":
+        return `Déclaration de correctif de cette tâche retirée du lot retenu : ${evidence}`;
+      case "ja":
+        return `保留中の一括プルリクエストから、このタスクの修正の宣言を取り下げました：${evidence}`;
+      case "ko":
+        return `보류된 일괄 끌어오기 요청에서 이 작업의 수정 선언을 철회했어요: ${evidence}`;
+      case "pl":
+        return `Wycofano zgłoszenie zmiany tego zadania jako poprawki wstrzymanego pakietu: ${evidence}`;
+      case "pt-BR":
+        return `Retirou do lote retido a declaração de que a mudança desta tarefa é a correção: ${evidence}`;
+      case "ru":
+        return `Изменение этой задачи больше не объявлено исправлением приостановленного пакета: ${evidence}`;
+      case "vi":
+        return `Đã rút lại khai báo bản sửa của tác vụ này khỏi lô đang tạm giữ: ${evidence}`;
+      case "zh-Hans":
+        return `已从暂缓的这批改动中撤回此任务的修正声明：${evidence}`;
+      case "zh-Hant":
+        return `已從暫緩的批次撤回這項任務的修正宣告：${evidence}`;
+      case "en-XA":
+        return `[Ŵîţĥðŕéŵ ţĥîš ţášķ'š ƒîẋ ðéçļáŕáţîöñ ƒŕöɱ ţĥé ĥéļð ƀáţçĥ: ${evidence} ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Withdrew this task's fix declaration from the held batch: ‬${evidence}`;
+    }
+    return `Withdrew this task's fix declaration from the held batch: ${evidence}`;
+  }
+  function recordNoteMergeBatchFormedWithout(input2) {
+    const note = input2.note;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تكوّنت دفعة جديدة من دون هذا التغيير. ${note}. لا تحمل أي دفعة هذا التغيير حتى يعود تغيير تلك المهمة إلى الصف أو تُغلق تلك المهمة.`;
+      case "cs":
+        return `Bez této změny vznikla nová dávka. ${note}. Žádná dávka tuto změnu neponese, dokud se změna onoho úkolu nevrátí do fronty nebo se onen úkol neuzavře.`;
+      case "de":
+        return `Ein neues Bündel wurde ohne diese Änderung gebildet. ${note}. Kein Bündel nimmt diese Änderung mit, bis die Änderung jener Aufgabe wieder eingereiht ist oder jene Aufgabe geschlossen wird.`;
+      case "es":
+        return `Se formó un lote nuevo sin este cambio. ${note}. Ningún lote lleva este cambio hasta que el cambio de esa tarea vuelva a la fila o esa tarea se cierre.`;
+      case "fr":
+        return `Un nouveau lot s’est formé sans cette modification. ${note}. Aucun lot ne prend cette modification tant que celle de cette autre tâche n’a pas repris sa place dans la file ou que cette autre tâche n’est pas fermée.`;
+      case "ja":
+        return `この変更を含めずに新しい一括プルリクエストができました。${note}。そのタスクの変更が順番待ちに戻るか、そのタスクが終了するまで、この変更はどの一括プルリクエストにも入りません。`;
+      case "ko":
+        return `이 변경 없이 새 일괄 끌어오기 요청이 만들어졌어요. ${note}. 그 작업의 변경이 다시 줄을 서거나 그 작업이 닫힐 때까지 어떤 일괄 끌어오기 요청에도 이 변경이 담기지 않아요.`;
+      case "pl":
+        return `Nowy pakiet powstał bez tej zmiany. ${note}. Żaden pakiet nie obejmie tej zmiany, dopóki zmiana tamtego zadania nie wróci do kolejki albo tamto zadanie się nie zamknie.`;
+      case "pt-BR":
+        return `Um novo lote se formou sem esta mudança. ${note}. Nenhum lote leva esta mudança até que a mudança daquela tarefa volte à fila ou aquela tarefa se encerre.`;
+      case "ru":
+        return `Новый пакет собран без этого изменения. ${note}. Ни один пакет не возьмёт это изменение, пока изменение той задачи не вернётся в очередь или та задача не закроется.`;
+      case "vi":
+        return `Một lô mới đã được tạo mà không có thay đổi này. ${note}. Không lô nào mang thay đổi này cho đến khi thay đổi của tác vụ đó quay lại hàng chờ hoặc tác vụ đó đóng.`;
+      case "zh-Hans":
+        return `新的一批已在不含此改动的情况下组成。${note}。在那个任务的改动重新排队或那个任务关闭之前，没有哪一批会带上此改动。`;
+      case "zh-Hant":
+        return `新的批次已組成，但不含這項變更。${note}。在那項任務的變更重新排隊或那項任務關閉之前，不會有批次帶上這項變更。`;
+      case "en-XA":
+        return `[Å ñéŵ ƀáţçĥ ƒöŕɱéð ŵîţĥöûţ ţĥîš çĥáñĝé. ${note}. Ñö ƀáţçĥ çáŕŕîéš ţĥîš çĥáñĝé ûñţîļ ţĥáţ ţášķ'š çĥáñĝé îš ƀáçķ îñ ļîñé öŕ ţĥáţ ţášķ çļöšéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A new batch formed without this change. ‬${note}‮. No batch carries this change until that task's change is back in line or that task closes.‬`;
+    }
+    return `A new batch formed without this change. ${note}. No batch carries this change until that task's change is back in line or that task closes.`;
+  }
+  function recordNoteMergeBatchLeftOut(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استُبعد هذا التغيير من دفعته لأن ${reason}. المطلوب تحديث الفرع بآخر التغييرات وعرض نسخة جديدة؛ أما التغييرات الأخرى فمضت.`;
+      case "cs":
+        return `Tato změna byla vynechána ze své dávky, protože ${reason}. Aktualizujte větev a ukažte novou verzi; ostatní změny pokračovaly.`;
+      case "de":
+        return `Diese Änderung wurde aus ihrem Bündel herausgenommen: ${reason}. Bring den Branch auf den neuesten Stand und zeig eine neue Version; die anderen Änderungen sind weitergegangen.`;
+      case "es":
+        return `Este cambio quedó fuera de su lote porque ${reason}. Hay que poner la rama al día y mostrar una versión nueva; los demás cambios siguieron adelante.`;
+      case "fr":
+        return `Cette modification a été écartée de son lot, car ${reason}. Mettez la branche à jour et présentez une nouvelle version ; les autres modifications ont continué.`;
+      case "ja":
+        return `この変更は一括プルリクエストから外されました。理由：${reason}。ブランチを最新の状態に更新して、新しいバージョンを示してください。ほかの変更はそのまま進みました。`;
+      case "ko":
+        return `이 변경은 일괄 끌어오기 요청에서 빠졌어요. 이유: ${reason}. 분기를 최신 상태로 맞추고 새 버전을 보여 주세요. 다른 변경은 그대로 진행됐어요.`;
+      case "pl":
+        return `Tę zmianę wyłączono z jej pakietu. Powód: ${reason}. Zaktualizuj gałąź i pokaż nową wersję; pozostałe zmiany poszły dalej.`;
+      case "pt-BR":
+        return `Esta mudança ficou fora do lote dela porque ${reason}. Atualize o branch e mostre uma nova versão; as outras mudanças seguiram.`;
+      case "ru":
+        return `Это изменение исключено из своего пакета. Причина: ${reason}. Нужно обновить ветку и показать новую версию; остальные изменения пошли дальше.`;
+      case "vi":
+        return `Thay đổi này đã bị loại khỏi lô của nó vì ${reason}. Hãy cập nhật nhánh và đưa ra một phiên bản mới; các thay đổi khác đã tiếp tục.`;
+      case "zh-Hans":
+        return `此改动被排除在它所在的那批之外，因为 ${reason}。请把分支更新到最新并给出新版本；其他改动已继续。`;
+      case "zh-Hant":
+        return `這項變更被排除在批次之外，原因：${reason}。請把分支更新到最新並提出新版本；其他變更已繼續進行。`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé ŵáš ļéƒţ öûţ öƒ îţš ƀáţçĥ ƀéçáûšé ${reason}. Ɓŕîñĝ ţĥé ƀŕáñçĥ ûþ ţö ðáţé áñð šĥöŵ á ñéŵ ṽéŕšîöñ; ţĥé öţĥéŕ çĥáñĝéš ŵéñţ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change was left out of its batch because ‬${reason}‮. Bring the branch up to date and show a new version; the other changes went on.‬`;
+    }
+    return `This change was left out of its batch because ${reason}. Bring the branch up to date and show a new version; the other changes went on.`;
+  }
+  function recordNoteMergeBatchLeftOutAhead(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استُبعد هذا التغيير من دفعته لأن ${reason}. لا يمكن فعل شيء بعد، لأن الفرع الهدف لا يحوي ذلك التغيير: يمضي دمجه حالما تُدمج تلك الدفعة أو يغادرها ذلك التغيير.`;
+      case "cs":
+        return `Tato změna byla vynechána ze své dávky, protože ${reason}. Zatím nelze nic udělat, protože větev, do které míří práce, tuto změnu neobsahuje: její sloučení pokračuje, jakmile se ta dávka sloučí nebo ji ta změna opustí.`;
+      case "de":
+        return `Diese Änderung wurde aus ihrem Bündel herausgenommen: ${reason}. Noch lässt sich nichts tun, da der Ziel-Branch jene Änderung noch nicht enthält: Ihr Zusammenführen geht weiter, sobald jenes Bündel zusammengeführt ist oder jene Änderung es verlässt.`;
+      case "es":
+        return `Este cambio quedó fuera de su lote porque ${reason}. Aún no se puede hacer nada, ya que la rama de destino no contiene ese cambio: su fusión sigue adelante cuando ese lote se fusione o ese cambio salga de él.`;
+      case "fr":
+        return `Cette modification a été écartée de son lot, car ${reason}. Rien n’est encore possible, puisque la branche cible ne contient pas cette modification : sa fusion reprend dès que ce lot fusionne ou que cette modification le quitte.`;
+      case "ja":
+        return `この変更は一括プルリクエストから外されました。理由：${reason}。取り込み先ブランチにはまだその変更が含まれていないため、今はまだ何もできません。その一括プルリクエストがマージされるか、その変更が外れると、この変更のマージが進みます。`;
+      case "ko":
+        return `이 변경은 일괄 끌어오기 요청에서 빠졌어요. 이유: ${reason}. 대상 분기에 그 변경이 아직 없어서 지금은 할 수 있는 일이 없어요. 그 일괄 끌어오기 요청이 병합되거나 그 변경이 빠지면 병합이 진행돼요.`;
+      case "pl":
+        return `Tę zmianę wyłączono z jej pakietu. Powód: ${reason}. Na razie nic nie da się zrobić, bo gałąź, do której trafia praca, nie zawiera tamtej zmiany: scalenie tej zmiany pójdzie dalej, gdy tamten pakiet zostanie scalony albo tamta zmiana go opuści.`;
+      case "pt-BR":
+        return `Esta mudança ficou fora do lote dela porque ${reason}. Ainda não há nada a fazer, já que o branch de destino não contém aquela mudança: a mesclagem desta segue assim que aquele lote for mesclado ou aquela mudança sair dele.`;
+      case "ru":
+        return `Это изменение исключено из своего пакета. Причина: ${reason}. Пока ничего сделать нельзя, так как в ветке, в которую идёт работа, нет того изменения: слияние этого изменения продолжится, когда тот пакет будет слит или то изменение выйдет из него.`;
+      case "vi":
+        return `Thay đổi này đã bị loại khỏi lô của nó vì ${reason}. Chưa thể làm gì, vì nhánh đích chưa chứa thay đổi đó: việc gộp của nó sẽ tiếp tục khi lô đó được gộp hoặc thay đổi đó rời khỏi lô.`;
+      case "zh-Hans":
+        return `此改动被排除在它所在的那批之外，因为 ${reason}。目前还无法处理，因为目标分支还没有那个改动：等那批合并或那个改动离开它后，此改动的合并就会继续。`;
+      case "zh-Hant":
+        return `這項變更被排除在批次之外，原因：${reason}。目前還無法處理，因為目標分支尚未包含那項變更：等那個批次合併或那項變更離開後，它的合併就會繼續。`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé ŵáš ļéƒţ öûţ öƒ îţš ƀáţçĥ ƀéçáûšé ${reason}. Ñöţĥîñĝ çáñ ƀé ðöñé ýéţ, šîñçé ţĥé ƀŕáñçĥ ŵöŕķ ĝöéš îñţö ðöéš ñöţ ĥöļð ţĥáţ çĥáñĝé: îţš ɱéŕĝé ĝöéš öñ öñçé ţĥáţ ƀáţçĥ ɱéŕĝéš öŕ ţĥáţ çĥáñĝé ļéáṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change was left out of its batch because ‬${reason}‮. Nothing can be done yet, since the branch work goes into does not hold that change: its merge goes on once that batch merges or that change leaves it.‬`;
+    }
+    return `This change was left out of its batch because ${reason}. Nothing can be done yet, since the branch work goes into does not hold that change: its merge goes on once that batch merges or that change leaves it.`;
+  }
+  function recordNoteMergeBatchRebuild(input2) {
+    const head2 = input2.head;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتعارض هذا التغيير مع الدفعة المفتوحة: ${reason}. طُلب من فرد طاقمه إعادة بنائه الآن على نسخة الدفعة ${head2}، ليدخل الصف مباشرة خلف تغييرات تلك الدفعة.`;
+      case "cs":
+        return `Tato změna se střetává s otevřenou dávkou: ${reason}. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na verzi dávky ${head2}, takže se zařadí do fronty hned za změny té dávky.`;
+      case "de":
+        return `Diese Änderung kollidiert mit dem offenen Bündel: ${reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt auf der Version ${head2} des Bündels neu zu bauen, damit sie sich direkt hinter den Änderungen dieses Bündels einreiht.`;
+      case "es":
+        return `Este cambio choca con el lote abierto: ${reason}. Se le pidió a su tripulante que lo reconstruya ahora sobre la versión ${head2} del lote, para que entre en la fila justo detrás de los cambios de ese lote.`;
+      case "fr":
+        return `Cette modification ne s’accorde pas avec le lot ouvert : ${reason}. Son équipier a reçu l’instruction de la reconstruire maintenant sur la version ${head2} du lot, pour qu’elle se place dans la file juste derrière les modifications de ce lot.`;
+      case "ja":
+        return `この変更は開いている一括プルリクエストと食い違っています：${reason}。担当の乗組員に、一括プルリクエストのバージョン ${head2} の上で今すぐ作り直すよう伝えたため、この変更はその一括プルリクエストの変更のすぐ後ろで順番待ちに入ります。`;
+      case "ko":
+        return `이 변경이 열린 일괄 끌어오기 요청과 충돌해요: ${reason}. 선원에게 지금 일괄 버전 ${head2} 위에서 재구성하라고 했어요. 그러면 그 일괄 끌어오기 요청의 변경 바로 뒤에 줄을 서요.`;
+      case "pl":
+        return `Ta zmiana koliduje z otwartym pakietem: ${reason}. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji pakietu ${head2}, więc trafi do kolejki tuż za zmianami tego pakietu.`;
+      case "pt-BR":
+        return `Esta mudança entra em conflito com o lote aberto: ${reason}. O tripulante dela foi orientado a reconstruí-la agora sobre a versão ${head2} do lote, para que ela entre na fila logo atrás das mudanças desse lote.`;
+      case "ru":
+        return `Это изменение конфликтует с открытым пакетом. Причина: ${reason}. Члену экипажа сказано сейчас пересобрать его на версии пакета ${head2}, чтобы оно встало в очередь сразу за изменениями этого пакета.`;
+      case "vi":
+        return `Thay đổi này xung đột với lô đang mở: ${reason}. Thủy thủ của nó đã được yêu cầu xây dựng lại nó trên phiên bản ${head2} của lô ngay bây giờ, để nó xếp hàng ngay sau các thay đổi của lô đó.`;
+      case "zh-Hans":
+        return `此改动与开着的那批冲突：${reason}。已告诉它的船员现在在那批的版本 ${head2} 上重建它，这样它会紧排在那批的改动之后。`;
+      case "zh-Hant":
+        return `這項變更與開啟中的批次衝突：${reason}。已告訴它的船員現在就在批次的版本 ${head2} 上重建它，讓它排在那個批次的變更正後方。`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé çļášĥéš ŵîţĥ ţĥé öþéñ ƀáţçĥ: ${reason}. Îţš çŕéŵɱáţé ŵáš ţöļð ţö ŕéƀûîļð îţ öñ ţĥé ƀáţçĥ'š ṽéŕšîöñ ${head2} ñöŵ, šö îţ ĝöéš îñ ļîñé ŕîĝĥţ ƀéĥîñð ţĥáţ ƀáţçĥ'š çĥáñĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change clashes with the open batch: ‬${reason}‮. Its crewmate was told to rebuild it on the batch's version ‬${head2}‮ now, so it goes in line right behind that batch's changes.‬`;
+    }
+    return `This change clashes with the open batch: ${reason}. Its crewmate was told to rebuild it on the batch's version ${head2} now, so it goes in line right behind that batch's changes.`;
+  }
+  function recordNoteMergeBatchRebuildMain(input2) {
+    const head2 = input2.head;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينتظر هذا التغيير في الصف الدفعة التالية، لكن ${reason}. طُلب من فرد طاقمه تحديثه الآن بآخر التغييرات في الفرع الهدف عند ${head2}.`;
+      case "cs":
+        return `Tato změna čeká ve frontě na další dávku, ale ${reason}. Její člen posádky dostal pokyn, aby ji teď aktualizoval podle větve, do které míří práce, ve verzi ${head2}.`;
+      case "de":
+        return `Diese Änderung wartet in der Reihe auf das nächste Bündel, aber ${reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt mit dem Ziel-Branch bei ${head2} auf den neuesten Stand zu bringen.`;
+      case "es":
+        return `Este cambio espera en la fila para el próximo lote, pero ${reason}. Se le pidió a su tripulante que lo ponga al día ahora con la rama de destino en ${head2}.`;
+      case "fr":
+        return `Cette modification attend dans la file le prochain lot, mais ${reason}. Son équipier a reçu l’instruction de la mettre à jour maintenant avec la branche cible, à ${head2}.`;
+      case "ja":
+        return `この変更は次の一括プルリクエストを順番待ちしていますが、問題があります：${reason}。担当の乗組員に、今すぐ ${head2} の取り込み先ブランチに合わせて最新の状態に更新するよう伝えました。`;
+      case "ko":
+        return `이 변경은 다음 일괄 끌어오기 요청을 위해 줄 서서 기다리지만 다음 문제가 있어요: ${reason}. 선원에게 지금 ${head2} 시점의 대상 분기에 맞춰 최신 상태로 맞추라고 했어요.`;
+      case "pl":
+        return `Ta zmiana czeka w kolejce na następny pakiet. Przeszkoda: ${reason}. Jej członek załogi dostał polecenie, aby teraz zaktualizować ją względem gałęzi, do której trafia praca, w wersji ${head2}.`;
+      case "pt-BR":
+        return `Esta mudança aguarda na fila pelo próximo lote, mas ${reason}. O tripulante dela foi orientado a atualizá-la agora com o branch de destino em ${head2}.`;
+      case "ru":
+        return `Это изменение ждёт в очереди следующего пакета, но его нужно обновить. Причина: ${reason}. Члену экипажа сказано сейчас обновить его по ветке, в которую идёт работа, на версии ${head2}.`;
+      case "vi":
+        return `Thay đổi này đang xếp hàng chờ lô tiếp theo, nhưng ${reason}. Thủy thủ của nó đã được yêu cầu cập nhật nó theo nhánh đích ở ${head2} ngay bây giờ.`;
+      case "zh-Hans":
+        return `此改动在排队等下一批，但 ${reason}。已告诉它的船员现在把它更新到目标分支的 ${head2}。`;
+      case "zh-Hant":
+        return `這項變更正在排隊等下一個批次，但出現問題：${reason}。已告訴它的船員現在就依目標分支在 ${head2} 的版本把它更新到最新。`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé ŵáîţš îñ ļîñé ƒöŕ ţĥé ñéẋţ ƀáţçĥ, ƀûţ ${reason}. Îţš çŕéŵɱáţé ŵáš ţöļð ţö ƀŕîñĝ îţ ûþ ţö ðáţé ŵîţĥ ţĥé ƀŕáñçĥ ŵöŕķ ĝöéš îñţö áţ ${head2} ñöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change waits in line for the next batch, but ‬${reason}‮. Its crewmate was told to bring it up to date with the branch work goes into at ‬${head2}‮ now.‬`;
+    }
+    return `This change waits in line for the next batch, but ${reason}. Its crewmate was told to bring it up to date with the branch work goes into at ${head2} now.`;
+  }
+  function recordNoteMergeBatchRebuildWaiting(input2) {
+    const head2 = input2.head;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتعارض هذا التغيير مع التغييرات المنتظرة قبله للدفعة التالية: ${reason}. طُلب من فرد طاقمه إعادة بنائه الآن على ${head2}، وهي نسخة تجريبية من الدفعة التالية، ليدخل الصف مباشرة خلفها.`;
+      case "cs":
+        return `Tato změna se střetává se změnami, které na další dávku čekají před ní: ${reason}. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na ${head2}, zkušební verzi další dávky, takže se zařadí do fronty hned za ně.`;
+      case "de":
+        return `Diese Änderung kollidiert mit den Änderungen, die vor ihr auf das nächste Bündel warten: ${reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt auf ${head2} neu zu bauen, einer Probeversion des nächsten Bündels, damit sie sich direkt hinter ihnen einreiht.`;
+      case "es":
+        return `Este cambio choca con los cambios que esperan delante de él para el próximo lote: ${reason}. Se le pidió a su tripulante que lo reconstruya ahora sobre ${head2}, una versión de prueba del próximo lote, para que entre en la fila justo detrás de ellos.`;
+      case "fr":
+        return `Cette modification ne s’accorde pas avec les modifications qui attendent devant elle le prochain lot : ${reason}. Son équipier a reçu l’instruction de la reconstruire maintenant sur ${head2}, une version d’essai du prochain lot, pour qu’elle se place dans la file juste derrière elles.`;
+      case "ja":
+        return `この変更は、次の一括プルリクエストに向けて先に待っている変更と食い違っています：${reason}。担当の乗組員に、次の一括プルリクエストを試しに組んだバージョン ${head2} の上で今すぐ作り直すよう伝えたため、この変更はそれらのすぐ後ろで順番待ちに入ります。`;
+      case "ko":
+        return `이 변경이 다음 일괄 끌어오기 요청을 위해 앞에서 기다리는 변경과 충돌해요: ${reason}. 선원에게 지금 다음 일괄 끌어오기 요청의 연습 버전인 ${head2} 위에서 재구성하라고 했어요. 그러면 그 변경 바로 뒤에 줄을 서요.`;
+      case "pl":
+        return `Ta zmiana koliduje ze zmianami czekającymi przed nią na następny pakiet: ${reason}. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji ${head2}, próbnej wersji następnego pakietu, więc trafi do kolejki tuż za nimi.`;
+      case "pt-BR":
+        return `Esta mudança entra em conflito com as mudanças que aguardam à frente dela pelo próximo lote: ${reason}. O tripulante dela foi orientado a reconstruí-la agora sobre ${head2}, uma versão de ensaio do próximo lote, para que ela entre na fila logo atrás delas.`;
+      case "ru":
+        return `Это изменение конфликтует с изменениями, которые ждут следующего пакета в очереди перед ним. Причина: ${reason}. Члену экипажа сказано сейчас пересобрать его на ${head2}, пробной версии следующего пакета, чтобы оно встало в очередь сразу за ними.`;
+      case "vi":
+        return `Thay đổi này xung đột với các thay đổi đang chờ phía trước nó cho lô tiếp theo: ${reason}. Thủy thủ của nó đã được yêu cầu xây dựng lại nó ngay bây giờ trên ${head2}, một phiên bản thử của lô tiếp theo, để nó xếp hàng ngay sau các thay đổi đó.`;
+      case "zh-Hans":
+        return `此改动与排在它前面等下一批的改动冲突：${reason}。已告诉它的船员现在在下一批的预演版本 ${head2} 上重建它，这样它会紧排在它们之后。`;
+      case "zh-Hant":
+        return `這項變更與排在它前面、等待下一個批次的變更衝突：${reason}。已告訴它的船員現在就在 ${head2}（下一個批次的演練版本）上重建它，讓它排在那些變更正後方。`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé çļášĥéš ŵîţĥ ţĥé çĥáñĝéš ŵáîţîñĝ áĥéáð öƒ îţ ƒöŕ ţĥé ñéẋţ ƀáţçĥ: ${reason}. Îţš çŕéŵɱáţé ŵáš ţöļð ţö ŕéƀûîļð îţ ñöŵ öñ ${head2}, á þŕáçţîçé ṽéŕšîöñ öƒ ţĥé ñéẋţ ƀáţçĥ, šö îţ ĝöéš îñ ļîñé ŕîĝĥţ ƀéĥîñð ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change clashes with the changes waiting ahead of it for the next batch: ‬${reason}‮. Its crewmate was told to rebuild it now on ‬${head2}‮, a practice version of the next batch, so it goes in line right behind them.‬`;
+    }
+    return `This change clashes with the changes waiting ahead of it for the next batch: ${reason}. Its crewmate was told to rebuild it now on ${head2}, a practice version of the next batch, so it goes in line right behind them.`;
+  }
+  function recordNoteMergeBatchSentBack(input2) {
+    const count = formatNumber(input2.count);
+    const evidence = input2.evidence;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `أرجعت ${count} تغيير من الدفعة المعلّقة: ${evidence}`;
+          case "one":
+            return `أرجعت تغييرًا واحدًا من الدفعة المعلّقة: ${evidence}`;
+          case "two":
+            return `أرجعت ${count} تغييرين من الدفعة المعلّقة: ${evidence}`;
+          case "few":
+            return `أرجعت ${count} تغييرات من الدفعة المعلّقة: ${evidence}`;
+          case "many":
+            return `أرجعت ${count} تغييرًا من الدفعة المعلّقة: ${evidence}`;
+          default:
+            return `أرجعت ${count} تغيير من الدفعة المعلّقة: ${evidence}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ze zadržené dávky byla vrácena jedna změna: ${evidence}`;
+          case "few":
+            return `Ze zadržené dávky byly vráceny ${count} změny: ${evidence}`;
+          case "many":
+            return `Ze zadržené dávky bylo vráceno ${count} změny: ${evidence}`;
+          default:
+            return `Ze zadržené dávky bylo vráceno ${count} změn: ${evidence}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Eine Änderung aus dem angehaltenen Bündel zurückgeschickt: ${evidence}`;
+          default:
+            return `${count} Änderungen aus dem angehaltenen Bündel zurückgeschickt: ${evidence}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Se devolvió un cambio del lote retenido: ${evidence}`;
+          case "many":
+            return `Se devolvieron ${count} de cambios del lote retenido: ${evidence}`;
+          default:
+            return `Se devolvieron ${count} cambios del lote retenido: ${evidence}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Une modification renvoyée du lot retenu : ${evidence}`;
+          case "many":
+            return `${count} modifications renvoyées du lot retenu : ${evidence}`;
+          default:
+            return `${count} modifications renvoyées du lot retenu : ${evidence}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `保留中の一括プルリクエストから変更${count}件を差し戻しました：${evidence}`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `보류된 일괄 끌어오기 요청에서 변경 ${count}개를 돌려보냈어요: ${evidence}`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Odesłano jedną zmianę ze wstrzymanego pakietu: ${evidence}`;
+          case "few":
+            return `Odesłano ${count} zmiany ze wstrzymanego pakietu: ${evidence}`;
+          case "many":
+            return `Odesłano ${count} zmian ze wstrzymanego pakietu: ${evidence}`;
+          default:
+            return `Odesłano ${count} zmiany ze wstrzymanego pakietu: ${evidence}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Devolveu uma mudança do lote retido: ${evidence}`;
+          case "many":
+            return `Devolveu ${count} mudanças do lote retido: ${evidence}`;
+          default:
+            return `Devolveu ${count} mudanças do lote retido: ${evidence}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Из приостановленного пакета возвращено ${count} изменение: ${evidence}`;
+          case "few":
+            return `Из приостановленного пакета возвращено ${count} изменения: ${evidence}`;
+          case "many":
+            return `Из приостановленного пакета возвращено ${count} изменений: ${evidence}`;
+          default:
+            return `Из приостановленного пакета возвращено ${count} изменения: ${evidence}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đã gửi trả lại ${count} thay đổi từ lô đang tạm giữ: ${evidence}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已从暂缓的这批改动中退回 ${count} 个改动：${evidence}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已從暫緩的批次退回 ${count} 項變更：${evidence}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Šéñţ öñé çĥáñĝé ƀáçķ ƒŕöɱ ţĥé ĥéļð ƀáţçĥ: ${evidence} ~~~~~~~~~~~~~~]`;
+          default:
+            return `[Šéñţ ${count} çĥáñĝéš ƀáçķ ƒŕöɱ ţĥé ĥéļð ƀáţçĥ: ${evidence} ~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Sent one change back from the held batch: ‬${evidence}`;
+          default:
+            return `‮Sent ‬${count}‮ changes back from the held batch: ‬${evidence}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Sent one change back from the held batch: ${evidence}`;
+      default:
+        return `Sent ${count} changes back from the held batch: ${evidence}`;
+    }
+  }
+  function recordNoteMergeBatchSentBackFix(input2) {
+    const count = formatNumber(input2.count);
+    const evidence = input2.evidence;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `أرجعت ${count} تغيير من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: ${evidence}`;
+          case "one":
+            return `أرجعت تغييرًا واحدًا من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: ${evidence}`;
+          case "two":
+            return `أرجعت ${count} تغييرين من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: ${evidence}`;
+          case "few":
+            return `أرجعت ${count} تغييرات من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: ${evidence}`;
+          case "many":
+            return `أرجعت ${count} تغييرًا من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: ${evidence}`;
+          default:
+            return `أرجعت ${count} تغيير من الدفعة المعلّقة وأعلنت تغيير هذه المهمة تصحيحًا لها: ${evidence}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ze zadržené dávky byla vrácena jedna změna a změna tohoto úkolu byla prohlášena za opravu dávky: ${evidence}`;
+          case "few":
+            return `Ze zadržené dávky byly vráceny ${count} změny a změna tohoto úkolu byla prohlášena za opravu dávky: ${evidence}`;
+          case "many":
+            return `Ze zadržené dávky bylo vráceno ${count} změny a změna tohoto úkolu byla prohlášena za opravu dávky: ${evidence}`;
+          default:
+            return `Ze zadržené dávky bylo vráceno ${count} změn a změna tohoto úkolu byla prohlášena za opravu dávky: ${evidence}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Eine Änderung aus dem angehaltenen Bündel zurückgeschickt und die Änderung dieser Aufgabe als seine Korrektur erklärt: ${evidence}`;
+          default:
+            return `${count} Änderungen aus dem angehaltenen Bündel zurückgeschickt und die Änderung dieser Aufgabe als seine Korrektur erklärt: ${evidence}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Se devolvió un cambio del lote retenido y se declaró el cambio de esta tarea como su corrección: ${evidence}`;
+          case "many":
+            return `Se devolvieron ${count} de cambios del lote retenido y se declaró el cambio de esta tarea como su corrección: ${evidence}`;
+          default:
+            return `Se devolvieron ${count} cambios del lote retenido y se declaró el cambio de esta tarea como su corrección: ${evidence}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Une modification renvoyée du lot retenu, et modification de cette tâche déclarée comme son correctif : ${evidence}`;
+          case "many":
+            return `${count} modifications renvoyées du lot retenu, et modification de cette tâche déclarée comme son correctif : ${evidence}`;
+          default:
+            return `${count} modifications renvoyées du lot retenu, et modification de cette tâche déclarée comme son correctif : ${evidence}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `保留中の一括プルリクエストから変更${count}件を差し戻し、このタスクの変更をその修正として宣言しました：${evidence}`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `보류된 일괄 끌어오기 요청에서 변경 ${count}개를 돌려보내고 이 작업의 변경을 그 수정으로 선언했어요: ${evidence}`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Odesłano jedną zmianę ze wstrzymanego pakietu i zgłoszono zmianę tego zadania jako jego poprawkę: ${evidence}`;
+          case "few":
+            return `Odesłano ${count} zmiany ze wstrzymanego pakietu i zgłoszono zmianę tego zadania jako jego poprawkę: ${evidence}`;
+          case "many":
+            return `Odesłano ${count} zmian ze wstrzymanego pakietu i zgłoszono zmianę tego zadania jako jego poprawkę: ${evidence}`;
+          default:
+            return `Odesłano ${count} zmiany ze wstrzymanego pakietu i zgłoszono zmianę tego zadania jako jego poprawkę: ${evidence}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Devolveu uma mudança do lote retido e declarou a mudança desta tarefa como a correção dele: ${evidence}`;
+          case "many":
+            return `Devolveu ${count} mudanças do lote retido e declarou a mudança desta tarefa como a correção dele: ${evidence}`;
+          default:
+            return `Devolveu ${count} mudanças do lote retido e declarou a mudança desta tarefa como a correção dele: ${evidence}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Из приостановленного пакета возвращено ${count} изменение, а изменение этой задачи объявлено его исправлением: ${evidence}`;
+          case "few":
+            return `Из приостановленного пакета возвращено ${count} изменения, а изменение этой задачи объявлено его исправлением: ${evidence}`;
+          case "many":
+            return `Из приостановленного пакета возвращено ${count} изменений, а изменение этой задачи объявлено его исправлением: ${evidence}`;
+          default:
+            return `Из приостановленного пакета возвращено ${count} изменения, а изменение этой задачи объявлено его исправлением: ${evidence}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đã gửi trả lại ${count} thay đổi từ lô đang tạm giữ và khai báo thay đổi của tác vụ này là bản sửa cho lô: ${evidence}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已从暂缓的这批改动中退回 ${count} 个改动，并声明此任务的改动是它的修正：${evidence}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已從暫緩的批次退回 ${count} 項變更，並宣告這項任務的變更是它的修正：${evidence}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Šéñţ öñé çĥáñĝé ƀáçķ ƒŕöɱ ţĥé ĥéļð ƀáţçĥ áñð ðéçļáŕéð ţĥîš ţášķ'š çĥáñĝé îţš ƒîẋ: ${evidence} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Šéñţ ${count} çĥáñĝéš ƀáçķ ƒŕöɱ ţĥé ĥéļð ƀáţçĥ áñð ðéçļáŕéð ţĥîš ţášķ'š çĥáñĝé îţš ƒîẋ: ${evidence} ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Sent one change back from the held batch and declared this task's change its fix: ‬${evidence}`;
+          default:
+            return `‮Sent ‬${count}‮ changes back from the held batch and declared this task's change its fix: ‬${evidence}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Sent one change back from the held batch and declared this task's change its fix: ${evidence}`;
+      default:
+        return `Sent ${count} changes back from the held batch and declared this task's change its fix: ${evidence}`;
+    }
+  }
+  function recordNoteMergeBatchSentBackTask(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرجع هذا التغيير من دفعته: ${reason}`;
+      case "cs":
+        return `Tato změna byla vrácena ze své dávky: ${reason}`;
+      case "de":
+        return `Diese Änderung wurde aus ihrem Bündel zurückgeschickt: ${reason}`;
+      case "es":
+        return `Este cambio se devolvió de su lote: ${reason}`;
+      case "fr":
+        return `Cette modification a été renvoyée de son lot : ${reason}`;
+      case "ja":
+        return `この変更は一括プルリクエストから差し戻されました：${reason}`;
+      case "ko":
+        return `이 변경이 일괄 끌어오기 요청에서 돌려보내졌어요: ${reason}`;
+      case "pl":
+        return `Tę zmianę odesłano z jej pakietu: ${reason}`;
+      case "pt-BR":
+        return `Esta mudança foi devolvida do lote dela: ${reason}`;
+      case "ru":
+        return `Это изменение возвращено из своего пакета. Причина: ${reason}`;
+      case "vi":
+        return `Thay đổi này đã bị gửi trả lại từ lô của nó: ${reason}`;
+      case "zh-Hans":
+        return `此改动已从它所在的那批中退回：${reason}`;
+      case "zh-Hant":
+        return `這項變更已從它的批次退回：${reason}`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé ŵáš šéñţ ƀáçķ ƒŕöɱ îţš ƀáţçĥ: ${reason} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change was sent back from its batch: ‬${reason}`;
+    }
+    return `This change was sent back from its batch: ${reason}`;
+  }
+  function recordNoteMergeBatchTrialNotStarted(input2) {
+    const label = input2.label;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تبدأ فحوصات ${label} مع هذا التصحيح: ${reason}. لم يُدفع شيء، وتبقى الدفعة معلّقة عند نسختها.`;
+      case "cs":
+        return `Kontroly pro ${label} se s touto opravou nespustily: ${reason}. Nic nebylo pushnuto a dávka zůstává zadržena ve své verzi.`;
+      case "de":
+        return `Die Überprüfungen von ${label} sind mit dieser Korrektur nicht gestartet: ${reason}. Nichts wurde gepusht, und das Bündel bleibt bei seiner Version angehalten.`;
+      case "es":
+        return `Las comprobaciones de ${label} no se iniciaron con esta corrección: ${reason}. No se insertó nada y el lote sigue retenido en su versión.`;
+      case "fr":
+        return `Les vérifications de ${label} n’ont pas démarré avec ce correctif : ${reason}. Rien n’a été poussé, et le lot reste retenu à sa version.`;
+      case "ja":
+        return `この修正を含めた ${label} のチェックは開始されませんでした：${reason}。何もプッシュされておらず、一括プルリクエストは今のバージョンで保留中のままです。`;
+      case "ko":
+        return `이 수정을 포함한 ${label}의 검사가 시작되지 않았어요: ${reason}. 아무것도 푸시하지 않았고, 일괄 끌어오기 요청은 그 버전에서 계속 보류돼요.`;
+      case "pl":
+        return `Kontrole pakietu ${label} nie uruchomiły się z tą poprawką: ${reason}. Niczego nie wypchnięto, a pakiet pozostaje wstrzymany w swojej wersji.`;
+      case "pt-BR":
+        return `As verificações de ${label} não começaram com esta correção: ${reason}. Nenhum push foi feito, e o lote continua retido na versão dele.`;
+      case "ru":
+        return `Проверки пакета ${label} не запустились с этим исправлением. Причина: ${reason}. Ничего не отправлено, и пакет остаётся приостановленным на своей версии.`;
+      case "vi":
+        return `Các kiểm tra của ${label} đã không bắt đầu với bản sửa này: ${reason}. Chưa có gì được đẩy lên, và lô vẫn tạm giữ ở phiên bản của nó.`;
+      case "zh-Hans":
+        return `${label} 的检查没有带着这个修正开始：${reason}。没有推送任何内容，这批改动仍暂缓在它的版本上。`;
+      case "zh-Hant":
+        return `${label} 的檢查沒有帶著這個修正開始：${reason}。沒有推送任何內容，批次仍暫緩在它的版本。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš öƒ ${label} ðîð ñöţ šţáŕţ ŵîţĥ ţĥîš ƒîẋ: ${reason}. Ñöţĥîñĝ ŵáš þûšĥéð, áñð ţĥé ƀáţçĥ šţáýš ĥéļð áţ îţš ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks of ‬${label}‮ did not start with this fix: ‬${reason}‮. Nothing was pushed, and the batch stays held at its version.‬`;
+    }
+    return `The checks of ${label} did not start with this fix: ${reason}. Nothing was pushed, and the batch stays held at its version.`;
+  }
+  function recordNoteMergeBatchTrialTask(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعمل فحوصات ${label} الآن مع هذا التصحيح، قبل الموافقة عليه. إذا وُوفق عليه بهذه النسخة بعد نجاحها، تُدمج الدفعة كما هي، دون إعادة تجميع أي شيء.`;
+      case "cs":
+        return `Kontroly pro ${label} teď běží s touto opravou, ještě před jejím schválením. Pokud bude v této verzi schválena, jakmile projdou, dávka se sloučí tak, jak je, a nic se znovu nekombinuje.`;
+      case "de":
+        return `Die Überprüfungen von ${label} laufen jetzt mit dieser Korrektur, bevor sie bestätigt ist. Sind sie erfolgreich und wird die Korrektur in dieser Version bestätigt, wird das Bündel so zusammengeführt, wie es ist, ohne dass etwas neu kombiniert wird.`;
+      case "es":
+        return `Las comprobaciones de ${label} ya se ejecutan con esta corrección, antes de que se apruebe. Si se aprueba en esta versión cuando se superen, el lote se fusiona tal como está, sin volver a combinar nada.`;
+      case "fr":
+        return `Les vérifications de ${label} tournent maintenant avec ce correctif, avant son approbation. S’il est approuvé à cette version une fois qu’elles ont réussi, le lot fusionne tel quel, sans rien regrouper à nouveau.`;
+      case "ja":
+        return `承認の前に、この修正を含めて ${label} のチェックを実行しています。チェックに合格した後このバージョンで承認されると、一括プルリクエストは組み直さずにそのままマージされます。`;
+      case "ko":
+        return `이제 ${label}의 검사가 승인 전에 이 수정을 포함해 실행돼요. 검사를 통과하고 이 버전으로 승인되면, 일괄 끌어오기 요청은 다시 묶지 않고 그대로 병합돼요.`;
+      case "pl":
+        return `Kontrole pakietu ${label} działają teraz z tą poprawką, zanim zostanie zatwierdzona. Jeśli poprawka zostanie zatwierdzona w tej wersji, a kontrole zostaną zaliczone, pakiet zostanie scalony w obecnej postaci, bez ponownego łączenia zmian.`;
+      case "pt-BR":
+        return `As verificações de ${label} agora rodam com esta correção, antes de ela ser aprovada. Se ela for aprovada nesta versão depois que as verificações passarem, o lote é mesclado como está, sem combinar nada de novo.`;
+      case "ru":
+        return `Проверки пакета ${label} теперь выполняются с этим исправлением, ещё до его одобрения. Если после их прохождения исправление одобрят на этой версии, пакет будет слит как есть, без повторного объединения.`;
+      case "vi":
+        return `Các kiểm tra của ${label} giờ chạy cùng bản sửa này, trước khi bản sửa được duyệt. Nếu được duyệt ở phiên bản này sau khi các kiểm tra đạt, lô sẽ được gộp đúng như hiện tại, không cần kết hợp lại.`;
+      case "zh-Hans":
+        return `${label} 的检查现在在这个修正获批前就带着它运行。检查通过后，只要修正在这个版本获批，这批改动就会原样合并，不再重新合成。`;
+      case "zh-Hant":
+        return `${label} 的檢查現在會在這個修正核准前，就帶著它執行。檢查通過後，若修正在這個版本獲得核准，批次就會原樣合併，不再重新合成。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš öƒ ${label} ñöŵ ŕûñ ŵîţĥ ţĥîš ƒîẋ, ƀéƒöŕé îţ îš áþþŕöṽéð. Åþþŕöṽéð áţ ţĥîš ṽéŕšîöñ öñçé ţĥéý þášš, ţĥé ƀáţçĥ ɱéŕĝéš áš îţ îš, ŵîţĥ ñöţĥîñĝ çöɱƀîñéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks of ‬${label}‮ now run with this fix, before it is approved. Approved at this version once they pass, the batch merges as it is, with nothing combined again.‬`;
+    }
+    return `The checks of ${label} now run with this fix, before it is approved. Approved at this version once they pass, the batch merges as it is, with nothing combined again.`;
+  }
+  function recordNoteMergeClickBeforeVersion(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقرة الدمج المحفوظة لـ «${title}» سبقت هذه النسخة ولا تذكر أي نسخة موافَق عليها، لذا تعذّر نقلها إلى هذه النسخة. يعرض فرد طاقمها بطاقة الدمج من جديد بعد نجاح الفحوصات.`;
+      case "cs":
+        return `Zachované kliknutí na sloučení pro „${title}“ proběhlo před touto verzí a neuvádí žádnou schválenou verzi, takže ho nešlo přenést dál. Jeho člen posádky znovu zobrazí svou kartu sloučení, jakmile kontroly projdou.`;
+      case "de":
+        return `Der vorgemerkte Klick zum Zusammenführen für „${title}“ wurde vor dieser Version gemacht und nennt keine bestätigte Version, deshalb konnte er nicht übernommen werden. Ihr Crewmitglied zeigt ihre Karte zum Zusammenführen erneut, sobald die Überprüfungen erfolgreich sind.`;
+      case "es":
+        return `El clic en fusionar guardado para «${title}» se hizo antes de esta versión y no nombra ninguna versión aprobada, así que no se pudo trasladar. Su tripulante vuelve a mostrar su tarjeta de fusión cuando se superen las comprobaciones.`;
+      case "fr":
+        return `Le clic de fusion conservé pour « ${title} » a été fait avant cette version et ne nomme aucune version approuvée : il n’a donc pas pu être repris. Son équipier présente de nouveau sa carte de fusion dès que les vérifications ont réussi.`;
+      case "ja":
+        return `「${title}」の保留中のマージのクリックはこのバージョンより前に行われ、承認済みのバージョンを示していないため、引き継げませんでした。チェックに合格すると、担当の乗組員がマージカードをもう一度出します。`;
+      case "ko":
+        return `"${title}"에 대해 보관된 병합 클릭은 이 버전 전에 이루어졌고 승인된 버전을 가리키지 않아 이어 갈 수 없었어요. 검사를 통과하면 선원이 병합 카드를 다시 올려요.`;
+      case "pl":
+        return `Zachowane kliknięcie scalenia dla „${title}” nastąpiło przed tą wersją i nie wskazuje zatwierdzonej wersji, więc nie dało się go przenieść dalej. Członek załogi ponownie wystawi kartę scalenia, gdy kontrole zostaną zaliczone.`;
+      case "pt-BR":
+        return `O clique de mesclagem guardado para “${title}” foi feito antes desta versão e não indica nenhuma versão aprovada, então não pôde ser levado adiante. O tripulante dela mostra o cartão de mesclagem de novo assim que as verificações passarem.`;
+      case "ru":
+        return `Сохранённое нажатие кнопки слияния для «${title}» было сделано до этой версии и не называет одобренную версию, поэтому его нельзя перенести дальше. Член экипажа снова покажет карточку слияния, когда проверки будут пройдены.`;
+      case "vi":
+        return `Lần nhấn gộp được giữ lại cho “${title}” được thực hiện trước phiên bản này và không nêu phiên bản đã duyệt nào, nên không thể chuyển tiếp. Thủy thủ của nó sẽ đưa lại thẻ gộp khi các kiểm tra đạt.`;
+      case "zh-Hans":
+        return `“${title}”保留的合并点击发生在这个版本之前，且没有指明批准的版本，因此无法沿用。检查通过后，它的船员会重新发出合并卡片。`;
+      case "zh-Hant":
+        return `「${title}」保留的合併點選早於這個版本，也沒有指定核准的版本，所以無法延續。檢查通過後，它的船員會再次提出合併卡片。`;
+      case "en-XA":
+        return `[Ţĥé ķéþţ ɱéŕĝé çļîçķ ƒöŕ "${title}" ŵáš ɱáðé ƀéƒöŕé ţĥîš ṽéŕšîöñ áñð ñáɱéš ñö áþþŕöṽéð ṽéŕšîöñ, šö îţ çöûļð ñöţ ƀé çáŕŕîéð ƒöŕŵáŕð. Îţš çŕéŵɱáţé þûţš ûþ îţš ɱéŕĝé çáŕð áĝáîñ öñçé ţĥé çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The kept merge click for "‬${title}‮" was made before this version and names no approved version, so it could not be carried forward. Its crewmate puts up its merge card again once the checks pass.‬`;
+    }
+    return `The kept merge click for "${title}" was made before this version and names no approved version, so it could not be carried forward. Its crewmate puts up its merge card again once the checks pass.`;
+  }
+  function recordNoteMergeCloseFailed(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إغلاق طلب السحب: ${error2}`;
+      case "cs":
+        return `Nepodařilo se uzavřít PR: ${error2}`;
+      case "de":
+        return `PR konnte nicht geschlossen werden: ${error2}`;
+      case "es":
+        return `No se pudo cerrar la solicitud de incorporación de cambios: ${error2}`;
+      case "fr":
+        return `Impossible de fermer la demande de tirage : ${error2}`;
+      case "ja":
+        return `PR を閉じられませんでした：${error2}`;
+      case "ko":
+        return `PR을 닫지 못했어요: ${error2}`;
+      case "pl":
+        return `Nie udało się zamknąć PR: ${error2}`;
+      case "pt-BR":
+        return `Não foi possível fechar a PR: ${error2}`;
+      case "ru":
+        return `Не удалось закрыть PR: ${error2}`;
+      case "vi":
+        return `Không thể đóng PR: ${error2}`;
+      case "zh-Hans":
+        return `无法关闭 PR：${error2}`;
+      case "zh-Hant":
+        return `無法關閉 PR：${error2}`;
+      case "en-XA":
+        return `[Çöûļð ñöţ çļöšé ÞŔ: ${error2} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not close PR: ‬${error2}`;
+    }
+    return `Could not close PR: ${error2}`;
+  }
+  function recordNoteMergeCloseItsPrFailed(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إغلاق طلب السحب الخاص بها: ${error2}`;
+      case "cs":
+        return `Nepodařilo se uzavřít jeho PR: ${error2}`;
+      case "de":
+        return `Ihr PR konnte nicht geschlossen werden: ${error2}`;
+      case "es":
+        return `No se pudo cerrar su solicitud de incorporación de cambios: ${error2}`;
+      case "fr":
+        return `Impossible de fermer sa demande de tirage : ${error2}`;
+      case "ja":
+        return `このタスクの PR を閉じられませんでした：${error2}`;
+      case "ko":
+        return `이 작업의 PR을 닫지 못했어요: ${error2}`;
+      case "pl":
+        return `Nie udało się zamknąć jego PR: ${error2}`;
+      case "pt-BR":
+        return `Não foi possível fechar a PR dela: ${error2}`;
+      case "ru":
+        return `Не удалось закрыть PR этой задачи: ${error2}`;
+      case "vi":
+        return `Không thể đóng PR của nó: ${error2}`;
+      case "zh-Hans":
+        return `无法关闭它的 PR：${error2}`;
+      case "zh-Hant":
+        return `無法關閉它的 PR：${error2}`;
+      case "en-XA":
+        return `[Çöûļð ñöţ çļöšé îţš ÞŔ: ${error2} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not close its PR: ‬${error2}`;
+    }
+    return `Could not close its PR: ${error2}`;
+  }
+  function recordNoteMergeClosedPr(input2) {
+    const changes = input2.changes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلق طلب السحب ${changes}.`;
+      case "cs":
+        return `Uzavřen PR ${changes}.`;
+      case "de":
+        return `PR ${changes} geschlossen.`;
+      case "es":
+        return `Se cerró la solicitud de incorporación de cambios ${changes}.`;
+      case "fr":
+        return `Demande de tirage ${changes} fermée.`;
+      case "ja":
+        return `PR ${changes} を閉じました。`;
+      case "ko":
+        return `PR ${changes}을(를) 닫았어요.`;
+      case "pl":
+        return `Zamknięto PR ${changes}.`;
+      case "pt-BR":
+        return `Fechou a PR ${changes}.`;
+      case "ru":
+        return `Закрыт PR ${changes}.`;
+      case "vi":
+        return `Đã đóng PR ${changes}.`;
+      case "zh-Hans":
+        return `已关闭 PR ${changes}。`;
+      case "zh-Hant":
+        return `已關閉 PR ${changes}。`;
+      case "en-XA":
+        return `[Çļöšéð ÞŔ ${changes}. ~~~~]`;
+      case "ar-XB":
+        return `‮Closed PR ‬${changes}‮.‬`;
+    }
+    return `Closed PR ${changes}.`;
+  }
+  function recordNoteMergeClosedPrAt(input2) {
+    const changes = input2.changes;
+    const url = input2.url;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلق طلب السحب ${changes}. ${url}`;
+      case "cs":
+        return `Uzavřen PR ${changes}. ${url}`;
+      case "de":
+        return `PR ${changes} geschlossen. ${url}`;
+      case "es":
+        return `Se cerró la solicitud de incorporación de cambios ${changes}. ${url}`;
+      case "fr":
+        return `Demande de tirage ${changes} fermée. ${url}`;
+      case "ja":
+        return `PR ${changes} を閉じました。${url}`;
+      case "ko":
+        return `PR ${changes}을(를) 닫았어요. ${url}`;
+      case "pl":
+        return `Zamknięto PR ${changes}. ${url}`;
+      case "pt-BR":
+        return `Fechou a PR ${changes}. ${url}`;
+      case "ru":
+        return `Закрыт PR ${changes}. ${url}`;
+      case "vi":
+        return `Đã đóng PR ${changes}. ${url}`;
+      case "zh-Hans":
+        return `已关闭 PR ${changes}。${url}`;
+      case "zh-Hant":
+        return `已關閉 PR ${changes}。${url}`;
+      case "en-XA":
+        return `[Çļöšéð ÞŔ ${changes}. ${url} ~~~~]`;
+      case "ar-XB":
+        return `‮Closed PR ‬${changes}‮. ‬${url}`;
+    }
+    return `Closed PR ${changes}. ${url}`;
+  }
+  function recordNoteMergeClosedPrOn(input2) {
+    const changes = input2.changes;
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلق طلب السحب ${changes} على ${place}.`;
+      case "cs":
+        return `Uzavřen PR ${changes} ve službě ${place}.`;
+      case "de":
+        return `PR ${changes} auf ${place} geschlossen.`;
+      case "es":
+        return `Se cerró la solicitud de incorporación de cambios ${changes} en ${place}.`;
+      case "fr":
+        return `Demande de tirage ${changes} fermée sur ${place}.`;
+      case "ja":
+        return `${place} で PR ${changes} を閉じました。`;
+      case "ko":
+        return `${place}에서 PR ${changes}을(를) 닫았어요.`;
+      case "pl":
+        return `Zamknięto PR ${changes} w serwisie ${place}.`;
+      case "pt-BR":
+        return `Fechou a PR ${changes} no ${place}.`;
+      case "ru":
+        return `Закрыт PR ${changes} на ${place}.`;
+      case "vi":
+        return `Đã đóng PR ${changes} trên ${place}.`;
+      case "zh-Hans":
+        return `已在 ${place} 上关闭 PR ${changes}。`;
+      case "zh-Hant":
+        return `已在 ${place} 關閉 PR ${changes}。`;
+      case "en-XA":
+        return `[Çļöšéð ÞŔ ${changes} öñ ${place}. ~~~~~]`;
+      case "ar-XB":
+        return `‮Closed PR ‬${changes}‮ on ‬${place}‮.‬`;
+    }
+    return `Closed PR ${changes} on ${place}.`;
+  }
+  function recordNoteMergeClosedPrOnAt(input2) {
+    const changes = input2.changes;
+    const place = input2.place;
+    const url = input2.url;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلق طلب السحب ${changes} على ${place}. ${url}`;
+      case "cs":
+        return `Uzavřen PR ${changes} ve službě ${place}. ${url}`;
+      case "de":
+        return `PR ${changes} auf ${place} geschlossen. ${url}`;
+      case "es":
+        return `Se cerró la solicitud de incorporación de cambios ${changes} en ${place}. ${url}`;
+      case "fr":
+        return `Demande de tirage ${changes} fermée sur ${place}. ${url}`;
+      case "ja":
+        return `${place} で PR ${changes} を閉じました。${url}`;
+      case "ko":
+        return `${place}에서 PR ${changes}을(를) 닫았어요. ${url}`;
+      case "pl":
+        return `Zamknięto PR ${changes} w serwisie ${place}. ${url}`;
+      case "pt-BR":
+        return `Fechou a PR ${changes} no ${place}. ${url}`;
+      case "ru":
+        return `Закрыт PR ${changes} на ${place}. ${url}`;
+      case "vi":
+        return `Đã đóng PR ${changes} trên ${place}. ${url}`;
+      case "zh-Hans":
+        return `已在 ${place} 上关闭 PR ${changes}。${url}`;
+      case "zh-Hant":
+        return `已在 ${place} 關閉 PR ${changes}。${url}`;
+      case "en-XA":
+        return `[Çļöšéð ÞŔ ${changes} öñ ${place}. ${url} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Closed PR ‬${changes}‮ on ‬${place}‮. ‬${url}`;
+    }
+    return `Closed PR ${changes} on ${place}. ${url}`;
+  }
+  function recordNoteMergeDeletedPushedBranch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُذف الفرع المدفوع.`;
+      case "cs":
+        return `Pushnutá větev byla smazána.`;
+      case "de":
+        return `Den gepushten Branch gelöscht.`;
+      case "es":
+        return `Se eliminó la rama insertada.`;
+      case "fr":
+        return `Branche poussée supprimée.`;
+      case "ja":
+        return `プッシュしたブランチを削除しました。`;
+      case "ko":
+        return `푸시한 분기를 삭제했어요.`;
+      case "pl":
+        return `Usunięto wypchniętą gałąź.`;
+      case "pt-BR":
+        return `Excluiu o branch enviado.`;
+      case "ru":
+        return `Удалена отправленная ветка.`;
+      case "vi":
+        return `Đã xóa nhánh đã đẩy lên.`;
+      case "zh-Hans":
+        return `已删除推送的分支。`;
+      case "zh-Hant":
+        return `已刪除推送的分支。`;
+      case "en-XA":
+        return `[Ðéļéţéð ţĥé þûšĥéð ƀŕáñçĥ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Deleted the pushed branch.‬`;
+    }
+    return `Deleted the pushed branch.`;
+  }
+  function recordNoteMergeDeletedPushedBranchOn(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُذف الفرع المدفوع على ${place}.`;
+      case "cs":
+        return `Pushnutá větev ve službě ${place} byla smazána.`;
+      case "de":
+        return `Den gepushten Branch auf ${place} gelöscht.`;
+      case "es":
+        return `Se eliminó la rama insertada en ${place}.`;
+      case "fr":
+        return `Branche poussée supprimée sur ${place}.`;
+      case "ja":
+        return `${place} でプッシュしたブランチを削除しました。`;
+      case "ko":
+        return `${place}에서 푸시한 분기를 삭제했어요.`;
+      case "pl":
+        return `Usunięto wypchniętą gałąź w serwisie ${place}.`;
+      case "pt-BR":
+        return `Excluiu o branch enviado no ${place}.`;
+      case "ru":
+        return `Удалена отправленная ветка на ${place}.`;
+      case "vi":
+        return `Đã xóa nhánh đã đẩy lên trên ${place}.`;
+      case "zh-Hans":
+        return `已在 ${place} 上删除推送的分支。`;
+      case "zh-Hant":
+        return `已在 ${place} 刪除推送的分支。`;
+      case "en-XA":
+        return `[Ðéļéţéð ţĥé þûšĥéð ƀŕáñçĥ öñ ${place}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Deleted the pushed branch on ‬${place}‮.‬`;
+    }
+    return `Deleted the pushed branch on ${place}.`;
+  }
+  function recordNoteMergeFolderAnotherMerge(input2) {
+    const key = input2.key;
+    const reach = input2.reach;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يستطع دمج آخر، ${key}، تحديث المجلد بآخر التغييرات هو أيضًا: ${why}. يجب أن يبلغ المجلد الآن ${reach}.`;
+      case "cs":
+        return `Ani jiné sloučení, ${key}, nedokázalo složku aktualizovat: ${why}. Složka teď musí dosáhnout: ${reach}.`;
+      case "de":
+        return `Ein anderes Zusammenführen, ${key}, konnte den Ordner ebenfalls nicht auf den neuesten Stand bringen: ${why}. Der Ordner muss jetzt ${reach} erreichen.`;
+      case "es":
+        return `Otra fusión, ${key}, tampoco pudo poner la carpeta al día: ${why}. Ahora la carpeta debe llegar a ${reach}.`;
+      case "fr":
+        return `Une autre fusion, ${key}, n’a pas pu non plus mettre à jour le dossier : ${why}. Le dossier doit maintenant atteindre ${reach}.`;
+      case "ja":
+        return `別のマージ ${key} でもフォルダを最新の状態に更新できませんでした：${why}。今後、フォルダは次の地点まで更新する必要があります：${reach}。`;
+      case "ko":
+        return `다른 병합인 ${key}도 폴더를 최신 상태로 맞추지 못했어요: ${why}. 이제 폴더를 ${reach}에 맞춰야 해요.`;
+      case "pl":
+        return `Inne scalenie, ${key}, również nie zdołało zaktualizować folderu: ${why}. Folder musi teraz dojść do ${reach}.`;
+      case "pt-BR":
+        return `Outra mesclagem, ${key}, também não conseguiu atualizar a pasta: ${why}. A pasta agora precisa alcançar ${reach}.`;
+      case "ru":
+        return `Другое слияние, ${key}, тоже не смогло обновить папку: ${why}. Теперь папка должна дойти до ${reach}.`;
+      case "vi":
+        return `Một lần gộp khác, ${key}, cũng không thể cập nhật thư mục: ${why}. Giờ thư mục phải đạt tới ${reach}.`;
+      case "zh-Hans":
+        return `另一次合并 ${key} 也无法把文件夹更新到最新：${why}。文件夹现在需要更新到 ${reach}。`;
+      case "zh-Hant":
+        return `另一次合併 ${key} 也無法把資料夾更新到最新：${why}。資料夾現在必須更新到 ${reach}。`;
+      case "en-XA":
+        return `[Åñöţĥéŕ ɱéŕĝé, ${key}, çöûļð ñöţ ƀŕîñĝ ţĥé ƒöļðéŕ ûþ ţö ðáţé éîţĥéŕ: ${why}. Ţĥé ƒöļðéŕ ɱûšţ ñöŵ ŕéáçĥ ${reach}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Another merge, ‬${key}‮, could not bring the folder up to date either: ‬${why}‮. The folder must now reach ‬${reach}‮.‬`;
+    }
+    return `Another merge, ${key}, could not bring the folder up to date either: ${why}. The folder must now reach ${reach}.`;
+  }
+  function recordNoteMergeFolderAnotherMergeFetch(input2) {
+    const fetch = input2.fetch;
+    const key = input2.key;
+    const reach = input2.reach;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يستطع دمج آخر، ${key}، تحديث المجلد بآخر التغييرات هو أيضًا: ${why} (${fetch}). يجب أن يبلغ المجلد الآن ${reach}.`;
+      case "cs":
+        return `Ani jiné sloučení, ${key}, nedokázalo složku aktualizovat: ${why} (${fetch}). Složka teď musí dosáhnout: ${reach}.`;
+      case "de":
+        return `Ein anderes Zusammenführen, ${key}, konnte den Ordner ebenfalls nicht auf den neuesten Stand bringen: ${why} (${fetch}). Der Ordner muss jetzt ${reach} erreichen.`;
+      case "es":
+        return `Otra fusión, ${key}, tampoco pudo poner la carpeta al día: ${why} (${fetch}). Ahora la carpeta debe llegar a ${reach}.`;
+      case "fr":
+        return `Une autre fusion, ${key}, n’a pas pu non plus mettre à jour le dossier : ${why} (${fetch}). Le dossier doit maintenant atteindre ${reach}.`;
+      case "ja":
+        return `別のマージ ${key} でもフォルダを最新の状態に更新できませんでした：${why}（${fetch}）。今後、フォルダは次の地点まで更新する必要があります：${reach}。`;
+      case "ko":
+        return `다른 병합인 ${key}도 폴더를 최신 상태로 맞추지 못했어요: ${why} (${fetch}). 이제 폴더를 ${reach}에 맞춰야 해요.`;
+      case "pl":
+        return `Inne scalenie, ${key}, również nie zdołało zaktualizować folderu: ${why} (${fetch}). Folder musi teraz dojść do ${reach}.`;
+      case "pt-BR":
+        return `Outra mesclagem, ${key}, também não conseguiu atualizar a pasta: ${why} (${fetch}). A pasta agora precisa alcançar ${reach}.`;
+      case "ru":
+        return `Другое слияние, ${key}, тоже не смогло обновить папку: ${why} (${fetch}). Теперь папка должна дойти до ${reach}.`;
+      case "vi":
+        return `Một lần gộp khác, ${key}, cũng không thể cập nhật thư mục: ${why} (${fetch}). Giờ thư mục phải đạt tới ${reach}.`;
+      case "zh-Hans":
+        return `另一次合并 ${key} 也无法把文件夹更新到最新：${why}（${fetch}）。文件夹现在需要更新到 ${reach}。`;
+      case "zh-Hant":
+        return `另一次合併 ${key} 也無法把資料夾更新到最新：${why}（${fetch}）。資料夾現在必須更新到 ${reach}。`;
+      case "en-XA":
+        return `[Åñöţĥéŕ ɱéŕĝé, ${key}, çöûļð ñöţ ƀŕîñĝ ţĥé ƒöļðéŕ ûþ ţö ðáţé éîţĥéŕ: ${why} (${fetch}). Ţĥé ƒöļðéŕ ɱûšţ ñöŵ ŕéáçĥ ${reach}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Another merge, ‬${key}‮, could not bring the folder up to date either: ‬${why}‮ (‬${fetch}‮). The folder must now reach ‬${reach}‮.‬`;
+    }
+    return `Another merge, ${key}, could not bring the folder up to date either: ${why} (${fetch}). The folder must now reach ${reach}.`;
+  }
+  function recordNoteMergeFolderAnotherMergeFetchStatus(input2) {
+    const fetch = input2.fetch;
+    const key = input2.key;
+    const reach = input2.reach;
+    const status = input2.status;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يستطع دمج آخر، ${key}، تحديث المجلد بآخر التغييرات هو أيضًا: ${why} (${fetch}) (${status}). يجب أن يبلغ المجلد الآن ${reach}.`;
+      case "cs":
+        return `Ani jiné sloučení, ${key}, nedokázalo složku aktualizovat: ${why} (${fetch}) (${status}). Složka teď musí dosáhnout: ${reach}.`;
+      case "de":
+        return `Ein anderes Zusammenführen, ${key}, konnte den Ordner ebenfalls nicht auf den neuesten Stand bringen: ${why} (${fetch}) (${status}). Der Ordner muss jetzt ${reach} erreichen.`;
+      case "es":
+        return `Otra fusión, ${key}, tampoco pudo poner la carpeta al día: ${why} (${fetch}) (${status}). Ahora la carpeta debe llegar a ${reach}.`;
+      case "fr":
+        return `Une autre fusion, ${key}, n’a pas pu non plus mettre à jour le dossier : ${why} (${fetch}) (${status}). Le dossier doit maintenant atteindre ${reach}.`;
+      case "ja":
+        return `別のマージ ${key} でもフォルダを最新の状態に更新できませんでした：${why}（${fetch}）（${status}）。今後、フォルダは次の地点まで更新する必要があります：${reach}。`;
+      case "ko":
+        return `다른 병합인 ${key}도 폴더를 최신 상태로 맞추지 못했어요: ${why} (${fetch}) (${status}). 이제 폴더를 ${reach}에 맞춰야 해요.`;
+      case "pl":
+        return `Inne scalenie, ${key}, również nie zdołało zaktualizować folderu: ${why} (${fetch}) (${status}). Folder musi teraz dojść do ${reach}.`;
+      case "pt-BR":
+        return `Outra mesclagem, ${key}, também não conseguiu atualizar a pasta: ${why} (${fetch}) (${status}). A pasta agora precisa alcançar ${reach}.`;
+      case "ru":
+        return `Другое слияние, ${key}, тоже не смогло обновить папку: ${why} (${fetch}) (${status}). Теперь папка должна дойти до ${reach}.`;
+      case "vi":
+        return `Một lần gộp khác, ${key}, cũng không thể cập nhật thư mục: ${why} (${fetch}) (${status}). Giờ thư mục phải đạt tới ${reach}.`;
+      case "zh-Hans":
+        return `另一次合并 ${key} 也无法把文件夹更新到最新：${why}（${fetch}）（${status}）。文件夹现在需要更新到 ${reach}。`;
+      case "zh-Hant":
+        return `另一次合併 ${key} 也無法把資料夾更新到最新：${why}（${fetch}）（${status}）。資料夾現在必須更新到 ${reach}。`;
+      case "en-XA":
+        return `[Åñöţĥéŕ ɱéŕĝé, ${key}, çöûļð ñöţ ƀŕîñĝ ţĥé ƒöļðéŕ ûþ ţö ðáţé éîţĥéŕ: ${why} (${fetch}) (${status}). Ţĥé ƒöļðéŕ ɱûšţ ñöŵ ŕéáçĥ ${reach}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Another merge, ‬${key}‮, could not bring the folder up to date either: ‬${why}‮ (‬${fetch}‮) (‬${status}‮). The folder must now reach ‬${reach}‮.‬`;
+    }
+    return `Another merge, ${key}, could not bring the folder up to date either: ${why} (${fetch}) (${status}). The folder must now reach ${reach}.`;
+  }
+  function recordNoteMergeFolderAnotherMergeStatus(input2) {
+    const key = input2.key;
+    const reach = input2.reach;
+    const status = input2.status;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يستطع دمج آخر، ${key}، تحديث المجلد بآخر التغييرات هو أيضًا: ${why} (${status}). يجب أن يبلغ المجلد الآن ${reach}.`;
+      case "cs":
+        return `Ani jiné sloučení, ${key}, nedokázalo složku aktualizovat: ${why} (${status}). Složka teď musí dosáhnout: ${reach}.`;
+      case "de":
+        return `Ein anderes Zusammenführen, ${key}, konnte den Ordner ebenfalls nicht auf den neuesten Stand bringen: ${why} (${status}). Der Ordner muss jetzt ${reach} erreichen.`;
+      case "es":
+        return `Otra fusión, ${key}, tampoco pudo poner la carpeta al día: ${why} (${status}). Ahora la carpeta debe llegar a ${reach}.`;
+      case "fr":
+        return `Une autre fusion, ${key}, n’a pas pu non plus mettre à jour le dossier : ${why} (${status}). Le dossier doit maintenant atteindre ${reach}.`;
+      case "ja":
+        return `別のマージ ${key} でもフォルダを最新の状態に更新できませんでした：${why}（${status}）。今後、フォルダは次の地点まで更新する必要があります：${reach}。`;
+      case "ko":
+        return `다른 병합인 ${key}도 폴더를 최신 상태로 맞추지 못했어요: ${why} (${status}). 이제 폴더를 ${reach}에 맞춰야 해요.`;
+      case "pl":
+        return `Inne scalenie, ${key}, również nie zdołało zaktualizować folderu: ${why} (${status}). Folder musi teraz dojść do ${reach}.`;
+      case "pt-BR":
+        return `Outra mesclagem, ${key}, também não conseguiu atualizar a pasta: ${why} (${status}). A pasta agora precisa alcançar ${reach}.`;
+      case "ru":
+        return `Другое слияние, ${key}, тоже не смогло обновить папку: ${why} (${status}). Теперь папка должна дойти до ${reach}.`;
+      case "vi":
+        return `Một lần gộp khác, ${key}, cũng không thể cập nhật thư mục: ${why} (${status}). Giờ thư mục phải đạt tới ${reach}.`;
+      case "zh-Hans":
+        return `另一次合并 ${key} 也无法把文件夹更新到最新：${why}（${status}）。文件夹现在需要更新到 ${reach}。`;
+      case "zh-Hant":
+        return `另一次合併 ${key} 也無法把資料夾更新到最新：${why}（${status}）。資料夾現在必須更新到 ${reach}。`;
+      case "en-XA":
+        return `[Åñöţĥéŕ ɱéŕĝé, ${key}, çöûļð ñöţ ƀŕîñĝ ţĥé ƒöļðéŕ ûþ ţö ðáţé éîţĥéŕ: ${why} (${status}). Ţĥé ƒöļðéŕ ɱûšţ ñöŵ ŕéáçĥ ${reach}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Another merge, ‬${key}‮, could not bring the folder up to date either: ‬${why}‮ (‬${status}‮). The folder must now reach ‬${reach}‮.‬`;
+    }
+    return `Another merge, ${key}, could not bring the folder up to date either: ${why} (${status}). The folder must now reach ${reach}.`;
+  }
+  function recordNoteMergeFolderBackLevel(input2) {
+    const branch = input2.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عاد مجلد المشروع: نظيف، وعلى ${branch}، ومطابق لـ ${branch} على origin.`;
+      case "cs":
+        return `Složka projektu je zpět v pořádku: čistá, na větvi ${branch} a na stejné úrovni jako ${branch} na originu.`;
+      case "de":
+        return `Der Ordner des Projekts ist zurück: sauber, auf ${branch} und gleichauf mit ${branch} von origin.`;
+      case "es":
+        return `La carpeta del proyecto está de vuelta: limpia, en ${branch} y al mismo nivel que ${branch} de origin.`;
+      case "fr":
+        return `Le dossier du projet est rétabli : propre, sur ${branch} et au niveau de la branche ${branch} là où le projet est hébergé.`;
+      case "ja":
+        return `プロジェクトのフォルダが戻りました。${branch} にあり、未コミットの変更はなく、プロジェクトの保管先の ${branch} と一致しています。`;
+      case "ko":
+        return `프로젝트 폴더가 돌아왔어요: 깨끗하고, ${branch}에 있으며, 프로젝트가 있는 곳의 ${branch}에 맞춰져 있어요.`;
+      case "pl":
+        return `Folder projektu wrócił: jest czysty, na gałęzi ${branch} i zrównany z gałęzią ${branch} w origin.`;
+      case "pt-BR":
+        return `A pasta do projeto voltou ao normal: limpa, no branch ${branch} e em dia com o ${branch} onde o projeto fica.`;
+      case "ru":
+        return `Папка проекта снова на месте: чистая, на ветке ${branch} и вровень с веткой ${branch} в origin.`;
+      case "vi":
+        return `Thư mục của dự án đã trở lại: sạch, trên nhánh ${branch} và ngang bằng với nhánh ${branch} tại nơi lưu trữ dự án.`;
+      case "zh-Hans":
+        return `项目的文件夹已恢复：位于 ${branch} 分支，没有未提交的改动，并与 origin 的 ${branch} 一致。`;
+      case "zh-Hant":
+        return `專案的資料夾已恢復：沒有未提交的變更，位於 ${branch}，並與 origin 的 ${branch} 一致。`;
+      case "en-XA":
+        return `[Ţĥé þŕöĵéçţ'š ƒöļðéŕ îš ƀáçķ: çļéáñ, öñ ${branch} áñð ļéṽéļ ŵîţĥ öŕîĝîñ'š ${branch}. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The project's folder is back: clean, on ‬${branch}‮ and level with origin's ‬${branch}‮.‬`;
+    }
+    return `The project's folder is back: clean, on ${branch} and level with origin's ${branch}.`;
+  }
+  function recordNoteMergeFolderBehindAtStart(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عند بدء التطبيق، كان المجلد لا يزال متأخرًا عن مستضيف المشروع: ${why}.`;
+      case "cs":
+        return `Při spuštění aplikace byla složka stále pozadu za tím, kde projekt sídlí: ${why}.`;
+      case "de":
+        return `Beim Start der App lag der Ordner noch hinter dem Stand dort, wo das Projekt liegt: ${why}.`;
+      case "es":
+        return `Al iniciarse la app, la carpeta seguía por detrás de donde se aloja el proyecto: ${why}.`;
+      case "fr":
+        return `Au démarrage de l’app, le dossier était encore en retard sur le projet là où il est hébergé : ${why}.`;
+      case "ja":
+        return `アプリの起動時、フォルダはまだプロジェクトの保管先より遅れていました：${why}。`;
+      case "ko":
+        return `앱이 시작될 때 폴더가 아직 프로젝트가 있는 곳보다 뒤처져 있었어요: ${why}.`;
+      case "pl":
+        return `Przy uruchomieniu aplikacji folder nadal był w tyle za tym, co jest tam, gdzie znajduje się projekt: ${why}.`;
+      case "pt-BR":
+        return `Quando o app iniciou, a pasta ainda estava atrás de onde o projeto fica: ${why}.`;
+      case "ru":
+        return `При запуске приложения папка всё ещё отставала от версии там, где размещён проект: ${why}.`;
+      case "vi":
+        return `Khi ứng dụng khởi động, thư mục vẫn còn đi sau nơi lưu trữ dự án: ${why}.`;
+      case "zh-Hans":
+        return `应用启动时，文件夹仍落后于项目托管处：${why}。`;
+      case "zh-Hant":
+        return `應用程式啟動時，資料夾仍落後於專案所在處：${why}。`;
+      case "en-XA":
+        return `[Åţ ţĥé áþþ'š šţáŕţ ţĥé ƒöļðéŕ ŵáš šţîļļ ƀéĥîñð ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš: ${why}. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮At the app's start the folder was still behind where the project lives: ‬${why}‮.‬`;
+    }
+    return `At the app's start the folder was still behind where the project lives: ${why}.`;
+  }
+  function recordNoteMergeFolderCauseChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر أثناء تحديثه بآخر التغييرات`;
+      case "cs":
+        return `během aktualizace se změnila`;
+      case "de":
+        return `Er hat sich geändert, während er auf den neuesten Stand gebracht wurde`;
+      case "es":
+        return `cambió mientras se ponía al día`;
+      case "fr":
+        return `il a changé pendant sa mise à jour`;
+      case "ja":
+        return `更新している間にフォルダが変更されました`;
+      case "ko":
+        return `최신 상태로 맞추는 동안 폴더가 바뀜`;
+      case "pl":
+        return `zmienił się w trakcie aktualizacji`;
+      case "pt-BR":
+        return `ela mudou enquanto era atualizada`;
+      case "ru":
+        return `она изменилась, пока её обновляли`;
+      case "vi":
+        return `thư mục đã thay đổi trong lúc đang được cập nhật`;
+      case "zh-Hans":
+        return `它在更新到最新的过程中发生了变化`;
+      case "zh-Hant":
+        return `資料夾在更新到最新的過程中有了變動`;
+      case "en-XA":
+        return `[îţ çĥáñĝéð ŵĥîļé îţ ŵáš ƀéîñĝ ƀŕöûĝĥţ ûþ ţö ðáţé ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it changed while it was being brought up to date‬`;
+    }
+    return `it changed while it was being brought up to date`;
+  }
+  function recordNoteMergeFolderCauseDetached() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس على أي فرع`;
+      case "cs":
+        return `není na žádné větvi`;
+      case "de":
+        return `Er ist auf keinem Branch`;
+      case "es":
+        return `no está en una rama`;
+      case "fr":
+        return `il n’est sur aucune branche`;
+      case "ja":
+        return `フォルダがどのブランチにもありません`;
+      case "ko":
+        return `폴더가 분기에 있지 않음`;
+      case "pl":
+        return `nie jest na żadnej gałęzi`;
+      case "pt-BR":
+        return `ela não está em nenhum branch`;
+      case "ru":
+        return `она не на ветке`;
+      case "vi":
+        return `thư mục không nằm trên nhánh nào`;
+      case "zh-Hans":
+        return `它不在任何分支上`;
+      case "zh-Hant":
+        return `資料夾不在任何分支上`;
+      case "en-XA":
+        return `[îţ îš ñöţ öñ á ƀŕáñçĥ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮it is not on a branch‬`;
+    }
+    return `it is not on a branch`;
+  }
+  function recordNoteMergeFolderCauseDirty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فيه تعديلات غير مودَعة`;
+      case "cs":
+        return `obsahuje úpravy, které nejsou commitnuté`;
+      case "de":
+        return `Er hat nicht übernommene Änderungen`;
+      case "es":
+        return `tiene cambios sin confirmar`;
+      case "fr":
+        return `il contient des modifications sans commit`;
+      case "ja":
+        return `フォルダに未コミットの変更があります`;
+      case "ko":
+        return `폴더에 커밋하지 않은 수정 사항이 있음`;
+      case "pl":
+        return `ma zmiany bez commita`;
+      case "pt-BR":
+        return `ela tem edições sem commit`;
+      case "ru":
+        return `в ней есть незакоммиченные правки`;
+      case "vi":
+        return `thư mục có chỉnh sửa chưa được commit`;
+      case "zh-Hans":
+        return `它有未提交的改动`;
+      case "zh-Hant":
+        return `資料夾有尚未提交的編輯`;
+      case "en-XA":
+        return `[îţ ĥáš éðîţš ţĥáţ áŕé ñöţ çöɱɱîţţéð ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it has edits that are not committed‬`;
+    }
+    return `it has edits that are not committed`;
+  }
+  function recordNoteMergeFolderCauseDiverged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الفرع الهدف إيداعات غير موجودة حيث يُستضاف المشروع`;
+      case "cs":
+        return `větev, do které míří práce, má commity, které nejsou tam, kde projekt sídlí`;
+      case "de":
+        return `Der Ziel-Branch hat Commits, die dort fehlen, wo das Projekt liegt`;
+      case "es":
+        return `la rama de destino tiene confirmaciones que no están donde se aloja el proyecto`;
+      case "fr":
+        return `la branche cible contient des commits qui ne sont pas là où le projet est hébergé`;
+      case "ja":
+        return `取り込み先ブランチに、プロジェクトの保管先にないコミットがあります`;
+      case "ko":
+        return `대상 분기에 프로젝트가 있는 곳에 없는 커밋이 있음`;
+      case "pl":
+        return `gałąź, do której trafia praca, ma commity, których nie ma tam, gdzie znajduje się projekt`;
+      case "pt-BR":
+        return `o branch de destino tem commits que não estão onde o projeto fica`;
+      case "ru":
+        return `в ветке, в которую идёт работа, есть коммиты, которых нет там, где размещён проект`;
+      case "vi":
+        return `nhánh đích có commit không có ở nơi lưu trữ dự án`;
+      case "zh-Hans":
+        return `目标分支上有项目托管处没有的提交`;
+      case "zh-Hant":
+        return `目標分支有專案所在處沒有的提交`;
+      case "en-XA":
+        return `[ţĥé ƀŕáñçĥ ŵöŕķ ĝöéš îñţö ĥáš çöɱɱîţš ţĥáţ áŕé ñöţ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the branch work goes into has commits that are not where the project lives‬`;
+    }
+    return `the branch work goes into has commits that are not where the project lives`;
+  }
+  function recordNoteMergeFolderCauseFastForwardRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفض git تقديم الفرع الهدف إلى الأمام`;
+      case "cs":
+        return `git odmítl posunout větev, do které míří práce, dopředu`;
+      case "de":
+        return `git hat sich geweigert, den Ziel-Branch vorzurücken`;
+      case "es":
+        return `git se negó a hacer avanzar la rama de destino`;
+      case "fr":
+        return `git a refusé de faire avancer la branche cible`;
+      case "ja":
+        return `git が取り込み先ブランチを先に進めるのを拒否しました`;
+      case "ko":
+        return `git이 대상 분기를 앞으로 옮기기를 거부함`;
+      case "pl":
+        return `git odmówił przesunięcia do przodu gałęzi, do której trafia praca`;
+      case "pt-BR":
+        return `o git se recusou a avançar o branch de destino`;
+      case "ru":
+        return `git отказался продвинуть вперёд ветку, в которую идёт работа`;
+      case "vi":
+        return `git đã từ chối đưa nhánh đích tiến lên`;
+      case "zh-Hans":
+        return `git 拒绝把目标分支向前移动`;
+      case "zh-Hant":
+        return `git 拒絕把目標分支往前移`;
+      case "en-XA":
+        return `[ĝîţ ŕéƒûšéð ţö ɱöṽé ţĥé ƀŕáñçĥ ŵöŕķ ĝöéš îñţö ƒöŕŵáŕð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮git refused to move the branch work goes into forward‬`;
+    }
+    return `git refused to move the branch work goes into forward`;
+  }
+  function recordNoteMergeFolderCauseFetchFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل الجلب من مستضيف المشروع أو انتهت مهلته`;
+      case "cs":
+        return `stažení z místa, kde projekt sídlí, selhalo nebo vypršel jeho časový limit`;
+      case "de":
+        return `Das Abrufen von dort, wo das Projekt liegt, ist fehlgeschlagen oder hat zu lange gedauert`;
+      case "es":
+        return `falló o se agotó el tiempo al obtener los datos de donde se aloja el proyecto`;
+      case "fr":
+        return `la récupération depuis là où le projet est hébergé a échoué ou a expiré`;
+      case "ja":
+        return `プロジェクトの保管先からの取得が失敗したか、時間切れになりました`;
+      case "ko":
+        return `프로젝트가 있는 곳에서 가져오기가 실패했거나 시간이 초과됨`;
+      case "pl":
+        return `pobieranie z miejsca, gdzie znajduje się projekt, nie powiodło się lub przekroczyło limit czasu`;
+      case "pt-BR":
+        return `a busca onde o projeto fica falhou ou demorou demais`;
+      case "ru":
+        return `не удалось получить данные оттуда, где размещён проект, или время ожидания истекло`;
+      case "vi":
+        return `việc tải về từ nơi lưu trữ dự án không thành công hoặc đã quá thời gian`;
+      case "zh-Hans":
+        return `从项目托管处获取失败或超时`;
+      case "zh-Hant":
+        return `從專案所在處擷取失敗或逾時`;
+      case "en-XA":
+        return `[ƒéţçĥîñĝ ƒŕöɱ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš ƒáîļéð öŕ ţîɱéð öûţ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮fetching from where the project lives failed or timed out‬`;
+    }
+    return `fetching from where the project lives failed or timed out`;
+  }
+  function recordNoteMergeFolderCauseMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير موجود`;
+      case "cs":
+        return `chybí`;
+      case "de":
+        return `Er fehlt`;
+      case "es":
+        return `no se encuentra`;
+      case "fr":
+        return `il est introuvable`;
+      case "ja":
+        return `フォルダが見つかりません`;
+      case "ko":
+        return `폴더가 없음`;
+      case "pl":
+        return `folderu nie ma`;
+      case "pt-BR":
+        return `ela não foi encontrada`;
+      case "ru":
+        return `её нет`;
+      case "vi":
+        return `thư mục không còn ở đó`;
+      case "zh-Hans":
+        return `它已不存在`;
+      case "zh-Hant":
+        return `找不到資料夾`;
+      case "en-XA":
+        return `[îţ îš ɱîššîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮it is missing‬`;
+    }
+    return `it is missing`;
+  }
+  function recordNoteMergeFolderCauseNoDefaultBranch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يحدد مستضيف المشروع فرعه الافتراضي`;
+      case "cs":
+        return `místo, kde projekt sídlí, neuvádí svou výchozí větev`;
+      case "de":
+        return `Dort, wo das Projekt liegt, ist kein Standardbranch genannt`;
+      case "es":
+        return `donde se aloja el proyecto no indica su rama predeterminada`;
+      case "fr":
+        return `là où le projet est hébergé, aucune branche par défaut n’est indiquée`;
+      case "ja":
+        return `プロジェクトの保管先がデフォルトブランチを示していません`;
+      case "ko":
+        return `프로젝트가 있는 곳에서 기본 분기를 알려 주지 않음`;
+      case "pl":
+        return `miejsce, gdzie znajduje się projekt, nie wskazuje swojej gałęzi domyślnej`;
+      case "pt-BR":
+        return `o lugar onde o projeto fica não indica o branch padrão dele`;
+      case "ru":
+        return `там, где размещён проект, не указана основная ветка`;
+      case "vi":
+        return `nơi lưu trữ dự án không nêu nhánh mặc định của nó`;
+      case "zh-Hans":
+        return `项目托管处没有指明它的默认分支`;
+      case "zh-Hant":
+        return `專案所在處沒有指定預設分支`;
+      case "en-XA":
+        return `[ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš ðöéš ñöţ ñáɱé îţš ðéƒáûļţ ƀŕáñçĥ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮where the project lives does not name its default branch‬`;
+    }
+    return `where the project lives does not name its default branch`;
+  }
+  function recordNoteMergeFolderCauseNoOrigin() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعرف أين يُستضاف المشروع`;
+      case "cs":
+        return `neví, kde projekt sídlí`;
+      case "de":
+        return `Er weiß nicht, wo das Projekt liegt`;
+      case "es":
+        return `no sabe dónde se aloja el proyecto`;
+      case "fr":
+        return `il ne sait pas où le projet est hébergé`;
+      case "ja":
+        return `フォルダにプロジェクトの保管先が設定されていません`;
+      case "ko":
+        return `폴더가 프로젝트가 있는 곳을 알지 못함`;
+      case "pl":
+        return `folder nie wie, gdzie znajduje się projekt`;
+      case "pt-BR":
+        return `ela não sabe onde o projeto fica`;
+      case "ru":
+        return `в ней не указано, где размещён проект`;
+      case "vi":
+        return `thư mục không biết nơi lưu trữ dự án`;
+      case "zh-Hans":
+        return `它不知道项目托管在哪里`;
+      case "zh-Hant":
+        return `資料夾不知道專案所在處`;
+      case "en-XA":
+        return `[îţ ðöéš ñöţ ķñöŵ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it does not know where the project lives‬`;
+    }
+    return `it does not know where the project lives`;
+  }
+  function recordNoteMergeFolderCauseNoRemoteBranch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة الفرع الهدف من مستضيف المشروع`;
+      case "cs":
+        return `větev, do které míří práce, se nepodařilo načíst z místa, kde projekt sídlí`;
+      case "de":
+        return `Der Ziel-Branch ließ sich nicht von dort lesen, wo das Projekt liegt`;
+      case "es":
+        return `no se pudo leer la rama de destino desde donde se aloja el proyecto`;
+      case "fr":
+        return `la branche cible n’a pas pu être lue là où le projet est hébergé`;
+      case "ja":
+        return `プロジェクトの保管先から取り込み先ブランチを読み取れませんでした`;
+      case "ko":
+        return `프로젝트가 있는 곳에서 대상 분기를 읽을 수 없음`;
+      case "pl":
+        return `nie udało się odczytać gałęzi, do której trafia praca, z miejsca, gdzie znajduje się projekt`;
+      case "pt-BR":
+        return `não foi possível ler o branch de destino onde o projeto fica`;
+      case "ru":
+        return `не удалось прочитать ветку, в которую идёт работа, там, где размещён проект`;
+      case "vi":
+        return `không thể đọc nhánh đích từ nơi lưu trữ dự án`;
+      case "zh-Hans":
+        return `无法从项目托管处读取目标分支`;
+      case "zh-Hant":
+        return `無法從專案所在處讀取目標分支`;
+      case "en-XA":
+        return `[ţĥé ƀŕáñçĥ ŵöŕķ ĝöéš îñţö çöûļð ñöţ ƀé ŕéáð ƒŕöɱ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the branch work goes into could not be read from where the project lives‬`;
+    }
+    return `the branch work goes into could not be read from where the project lives`;
+  }
+  function recordNoteMergeFolderCauseOtherBranch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `على فرع غير الفرع الهدف`;
+      case "cs":
+        return `je na jiné větvi než na té, do které míří práce`;
+      case "de":
+        return `Er ist auf einem anderen Branch als dem Ziel-Branch`;
+      case "es":
+        return `está en una rama distinta de la rama de destino`;
+      case "fr":
+        return `il est sur une autre branche que la branche cible`;
+      case "ja":
+        return `フォルダが取り込み先ブランチではなく別のブランチにあります`;
+      case "ko":
+        return `폴더가 대상 분기가 아닌 다른 분기에 있음`;
+      case "pl":
+        return `folder jest na innej gałęzi niż ta, do której trafia praca`;
+      case "pt-BR":
+        return `ela está em outro branch, não no branch de destino`;
+      case "ru":
+        return `она на другой ветке, а не на ветке, в которую идёт работа`;
+      case "vi":
+        return `thư mục đang ở một nhánh khác với nhánh đích`;
+      case "zh-Hans":
+        return `它位于目标分支以外的另一个分支上`;
+      case "zh-Hant":
+        return `資料夾位於其他分支，而不是目標分支`;
+      case "en-XA":
+        return `[îţ îš öñ áñöţĥéŕ ƀŕáñçĥ ţĥáñ ţĥé ƀŕáñçĥ ŵöŕķ ĝöéš îñţö ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it is on another branch than the branch work goes into‬`;
+    }
+    return `it is on another branch than the branch work goes into`;
+  }
+  function recordNoteMergeFolderCauseUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على git قراءته`;
+      case "cs":
+        return `git ji nedokázal přečíst`;
+      case "de":
+        return `git konnte ihn nicht lesen`;
+      case "es":
+        return `git no pudo leerla`;
+      case "fr":
+        return `git n’a pas pu le lire`;
+      case "ja":
+        return `git がフォルダを読み取れませんでした`;
+      case "ko":
+        return `git이 폴더를 읽을 수 없음`;
+      case "pl":
+        return `git nie mógł odczytać folderu`;
+      case "pt-BR":
+        return `o git não conseguiu lê-la`;
+      case "ru":
+        return `git не смог её прочитать`;
+      case "vi":
+        return `git không thể đọc thư mục`;
+      case "zh-Hans":
+        return `git 无法读取它`;
+      case "zh-Hant":
+        return `git 無法讀取資料夾`;
+      case "en-XA":
+        return `[ĝîţ çöûļð ñöţ ŕéáð îţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮git could not read it‬`;
+    }
+    return `git could not read it`;
+  }
+  function recordNoteMergeFolderNotUpdated(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج، لكن مجلد مشروعك لم يُحدَّث بآخر التغييرات: ${why}.`;
+      case "cs":
+        return `Sloučeno, ale složka vašeho projektu nebyla aktualizována: ${why}.`;
+      case "de":
+        return `Zusammengeführt, aber der Ordner deines Projekts wurde nicht auf den neuesten Stand gebracht: ${why}.`;
+      case "es":
+        return `Se fusionó, pero la carpeta de tu proyecto no se puso al día: ${why}.`;
+      case "fr":
+        return `Fusionnée, mais le dossier de votre projet n’a pas été mis à jour : ${why}.`;
+      case "ja":
+        return `マージしましたが、プロジェクトのフォルダは最新の状態に更新されませんでした：${why}。`;
+      case "ko":
+        return `병합했지만 프로젝트 폴더를 최신 상태로 맞추지 못했어요: ${why}.`;
+      case "pl":
+        return `Scalono, ale folderu twojego projektu nie zaktualizowano: ${why}.`;
+      case "pt-BR":
+        return `Mesclada, mas a pasta do seu projeto não foi atualizada: ${why}.`;
+      case "ru":
+        return `Слито, но папка вашего проекта не обновлена: ${why}.`;
+      case "vi":
+        return `Đã gộp, nhưng thư mục dự án của bạn chưa được cập nhật: ${why}.`;
+      case "zh-Hans":
+        return `已合并，但你的项目文件夹没有更新到最新：${why}。`;
+      case "zh-Hant":
+        return `已合併，但你專案的資料夾沒有更新到最新：${why}。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð, ƀûţ ýöûŕ þŕöĵéçţ'š ƒöļðéŕ ŵáš ñöţ ƀŕöûĝĥţ ûþ ţö ðáţé: ${why}. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged, but your project's folder was not brought up to date: ‬${why}‮.‬`;
+    }
+    return `Merged, but your project's folder was not brought up to date: ${why}.`;
+  }
+  function recordNoteMergeFolderNotUpdatedFiled(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج، لكن مجلد مشروعك لم يُحدَّث بآخر التغييرات: ${why}. بدأ Infinitary المهمة ${key} «${title}» للقيام بذلك.`;
+      case "cs":
+        return `Sloučeno, ale složka vašeho projektu nebyla aktualizována: ${why}. Infinitary to spustilo jako úkol ${key} „${title}“.`;
+      case "de":
+        return `Zusammengeführt, aber der Ordner deines Projekts wurde nicht auf den neuesten Stand gebracht: ${why}. Infinitary hat ${key} „${title}“ gestartet, um das zu erledigen.`;
+      case "es":
+        return `Se fusionó, pero la carpeta de tu proyecto no se puso al día: ${why}. Infinitary inició ${key} «${title}» para hacerlo.`;
+      case "fr":
+        return `Fusionnée, mais le dossier de votre projet n’a pas été mis à jour : ${why}. Infinitary a démarré ${key} « ${title} » pour le faire.`;
+      case "ja":
+        return `マージしましたが、プロジェクトのフォルダは最新の状態に更新されませんでした：${why}。そのために Infinitary が ${key}「${title}」を開始しました。`;
+      case "ko":
+        return `병합했지만 프로젝트 폴더를 최신 상태로 맞추지 못했어요: ${why}. Infinitary가 이를 위해 ${key} "${title}"을(를) 시작했어요.`;
+      case "pl":
+        return `Scalono, ale folderu twojego projektu nie zaktualizowano: ${why}. Infinitary uruchomiło zadanie ${key} „${title}”, aby to zrobić.`;
+      case "pt-BR":
+        return `Mesclada, mas a pasta do seu projeto não foi atualizada: ${why}. O Infinitary iniciou ${key} “${title}” para fazer isso.`;
+      case "ru":
+        return `Слито, но папка вашего проекта не обновлена: ${why}. Infinitary запустил задачу ${key} «${title}», чтобы это сделать.`;
+      case "vi":
+        return `Đã gộp, nhưng thư mục dự án của bạn chưa được cập nhật: ${why}. Infinitary đã khởi chạy ${key} “${title}” để làm việc này.`;
+      case "zh-Hans":
+        return `已合并，但你的项目文件夹没有更新到最新：${why}。Infinitary 已开始 ${key}“${title}”来处理。`;
+      case "zh-Hant":
+        return `已合併，但你專案的資料夾沒有更新到最新：${why}。Infinitary 已開始 ${key}「${title}」來處理。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð, ƀûţ ýöûŕ þŕöĵéçţ'š ƒöļðéŕ ŵáš ñöţ ƀŕöûĝĥţ ûþ ţö ðáţé: ${why}. Îñƒîñîţáŕý šţáŕţéð ${key} "${title}" ţö ðö îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged, but your project's folder was not brought up to date: ‬${why}‮. Infinitary started ‬${key}‮ "‬${title}‮" to do it.‬`;
+    }
+    return `Merged, but your project's folder was not brought up to date: ${why}. Infinitary started ${key} "${title}" to do it.`;
+  }
+  function recordNoteMergeFolderNotUpdatedStanding(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج، لكن مجلد مشروعك لم يُحدَّث بآخر التغييرات: ${why}. تقوم ${key} «${title}» بذلك بالفعل.`;
+      case "cs":
+        return `Sloučeno, ale složka vašeho projektu nebyla aktualizována: ${why}. Úkol ${key} „${title}“ na tom už pracuje.`;
+      case "de":
+        return `Zusammengeführt, aber der Ordner deines Projekts wurde nicht auf den neuesten Stand gebracht: ${why}. ${key} „${title}“ kümmert sich bereits darum.`;
+      case "es":
+        return `Se fusionó, pero la carpeta de tu proyecto no se puso al día: ${why}. ${key} «${title}» ya se está encargando.`;
+      case "fr":
+        return `Fusionnée, mais le dossier de votre projet n’a pas été mis à jour : ${why}. ${key} « ${title} » s’en charge déjà.`;
+      case "ja":
+        return `マージしましたが、プロジェクトのフォルダは最新の状態に更新されませんでした：${why}。${key}「${title}」がすでに対応しています。`;
+      case "ko":
+        return `병합했지만 프로젝트 폴더를 최신 상태로 맞추지 못했어요: ${why}. ${key} "${title}"이(가) 이미 이 일을 하고 있어요.`;
+      case "pl":
+        return `Scalono, ale folderu twojego projektu nie zaktualizowano: ${why}. Zadanie ${key} „${title}” już się tym zajmuje.`;
+      case "pt-BR":
+        return `Mesclada, mas a pasta do seu projeto não foi atualizada: ${why}. ${key} “${title}” já está fazendo isso.`;
+      case "ru":
+        return `Слито, но папка вашего проекта не обновлена: ${why}. Задача ${key} «${title}» уже этим занимается.`;
+      case "vi":
+        return `Đã gộp, nhưng thư mục dự án của bạn chưa được cập nhật: ${why}. ${key} “${title}” đang làm việc này.`;
+      case "zh-Hans":
+        return `已合并，但你的项目文件夹没有更新到最新：${why}。${key}“${title}”已经在处理。`;
+      case "zh-Hant":
+        return `已合併，但你專案的資料夾沒有更新到最新：${why}。${key}「${title}」已在處理。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð, ƀûţ ýöûŕ þŕöĵéçţ'š ƒöļðéŕ ŵáš ñöţ ƀŕöûĝĥţ ûþ ţö ðáţé: ${why}. ${key} "${title}" îš áļŕéáðý ðöîñĝ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged, but your project's folder was not brought up to date: ‬${why}‮. ‬${key}‮ "‬${title}‮" is already doing it.‬`;
+    }
+    return `Merged, but your project's folder was not brought up to date: ${why}. ${key} "${title}" is already doing it.`;
+  }
+  function recordNoteMergeFolderNowMissing(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المجلد ${path} مفقود الآن: أعِده بدلًا من ذلك. اعرف سبب فقده، ولا تستنسخه من جديد في المسار نفسه إلا إذا كان قد حُذف وكان للمشروع عنوان حيث يُستضاف؛ وإلا فاسأل القبطان في بطاقة.`;
+      case "cs":
+        return `Složka ${path} teď chybí: místo toho ji obnovte. Zjistěte, proč chybí, a znovu ji naklonujte do stejné cesty, jen pokud byla smazána a projekt má adresu, kde sídlí; jinak se zeptejte kapitána na kartě.`;
+      case "de":
+        return `Der Ordner ${path} fehlt jetzt: Bring ihn stattdessen zurück. Finde heraus, warum er fehlt. Nur wenn er gelöscht wurde und das Projekt eine Adresse hat, unter der es liegt, klonst du ihn erneut in denselben Pfad; sonst frag den Kapitän auf einer Karte.`;
+      case "es":
+        return `Ahora falta la carpeta ${path}: en su lugar, recupérala. Averigua por qué falta y vuelve a clonarla en la misma ruta solo si se eliminó y el proyecto tiene una dirección donde se aloja; si no, pregúntale al capitán en una tarjeta.`;
+      case "fr":
+        return `Le dossier ${path} est maintenant introuvable : rétablissez-le plutôt. Cherchez pourquoi il manque, et clonez-le de nouveau au même chemin seulement s’il a été supprimé et que le projet a une adresse là où il est hébergé ; sinon, posez la question au capitaine sur une carte.`;
+      case "ja":
+        return `フォルダ ${path} が見つからなくなりました。代わりにフォルダを元に戻してください。なくなった理由を調べ、削除されていて、かつプロジェクトの保管先にアドレスがある場合に限り、同じパスにもう一度クローンしてください。それ以外の場合は、カードで船長に確認してください。`;
+      case "ko":
+        return `이제 폴더 ${path}이(가) 없어요: 대신 폴더를 되살리세요. 없어진 이유를 알아보고, 폴더가 삭제됐고 프로젝트가 있는 곳의 주소가 있을 때만 같은 경로에 다시 복제하세요. 그렇지 않으면 카드로 선장님께 물어보세요.`;
+      case "pl":
+        return `Folderu ${path} teraz nie ma: zamiast tego przywróć go. Ustal, dlaczego go brakuje, i sklonuj go ponownie w tę samą ścieżkę tylko wtedy, gdy został usunięty, a projekt ma adres miejsca, w którym się znajduje; w przeciwnym razie zapytaj kapitana na karcie.`;
+      case "pt-BR":
+        return `A pasta ${path} não existe mais: traga-a de volta. Descubra por que ela sumiu e clone-a de novo no mesmo caminho só se ela tiver sido excluída e o projeto tiver um endereço onde fica; caso contrário, pergunte ao capitão em um cartão.`;
+      case "ru":
+        return `Папки ${path} теперь нет: вместо этого верните её. Выясните, почему её нет, и клонируйте её снова по тому же пути, только если её удалили и у проекта есть адрес, где он размещён; иначе спросите капитана на карточке.`;
+      case "vi":
+        return `Thư mục ${path} giờ không còn ở đó: hãy đưa nó trở lại trước. Tìm hiểu vì sao nó không còn, và chỉ clone lại vào cùng đường dẫn nếu nó đã bị xóa và dự án có địa chỉ nơi lưu trữ; nếu không, hãy hỏi thuyền trưởng trên một thẻ.`;
+      case "zh-Hans":
+        return `文件夹 ${path} 现在不存在了：请改为把它恢复。先查明它为什么不存在；只有在它已被删除、且项目在托管处有地址时，才把它重新克隆到同一路径；否则在卡片上询问船长。`;
+      case "zh-Hant":
+        return `資料夾 ${path} 現在不見了：請改為把它找回來。先查明它不見的原因；只有在它已被刪除、且專案有所在處的位址時，才把它重新複製到同一個路徑；否則請在卡片上詢問船長。`;
+      case "en-XA":
+        return `[Ţĥé ƒöļðéŕ ${path} îš ñöŵ ɱîššîñĝ: ƀŕîñĝ îţ ƀáçķ îñšţéáð. Ƒîñð öûţ ŵĥý îţ îš ɱîššîñĝ, áñð çļöñé îţ áĝáîñ îñţö ţĥé šáɱé þáţĥ öñļý îƒ îţ ŵáš ðéļéţéð áñð ţĥé þŕöĵéçţ ĥáš áñ áððŕéšš ŵĥéŕé îţ ļîṽéš; öţĥéŕŵîšé ášķ ţĥé çáþţáîñ öñ á çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The folder ‬${path}‮ is now missing: bring it back instead. Find out why it is missing, and clone it again into the same path only if it was deleted and the project has an address where it lives; otherwise ask the captain on a card.‬`;
+    }
+    return `The folder ${path} is now missing: bring it back instead. Find out why it is missing, and clone it again into the same path only if it was deleted and the project has an address where it lives; otherwise ask the captain on a card.`;
+  }
+  function recordNoteMergeFolderReachOrigin(input2) {
+    const branch = input2.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${branch} على origin`;
+      case "cs":
+        return `větev ${branch} na originu`;
+      case "de":
+        return `${branch} von origin`;
+      case "es":
+        return `${branch} de origin`;
+      case "fr":
+        return `la branche ${branch} là où le projet est hébergé`;
+      case "ja":
+        return `プロジェクトの保管先の ${branch}`;
+      case "ko":
+        return `프로젝트가 있는 곳의 ${branch}`;
+      case "pl":
+        return `gałęzi ${branch} w origin`;
+      case "pt-BR":
+        return `o ${branch} onde o projeto fica`;
+      case "ru":
+        return `ветки ${branch} в origin`;
+      case "vi":
+        return `nhánh ${branch} tại nơi lưu trữ dự án`;
+      case "zh-Hans":
+        return `origin 的 ${branch}`;
+      case "zh-Hant":
+        return `origin 的 ${branch}`;
+      case "en-XA":
+        return `[öŕîĝîñ'š ${branch} ~~~]`;
+      case "ar-XB":
+        return `‮origin's ‬${branch}`;
+    }
+    return `origin's ${branch}`;
+  }
+  function recordNoteMergeFolderReachOriginMain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفرع الهدف على origin`;
+      case "cs":
+        return `větev, do které míří práce, na originu`;
+      case "de":
+        return `den Ziel-Branch von origin`;
+      case "es":
+        return `la rama de destino de origin`;
+      case "fr":
+        return `la branche cible là où le projet est hébergé`;
+      case "ja":
+        return `プロジェクトの保管先の取り込み先ブランチ`;
+      case "ko":
+        return `프로젝트가 있는 곳의 대상 분기`;
+      case "pl":
+        return `gałęzi w origin, do której trafia praca`;
+      case "pt-BR":
+        return `o branch de destino onde o projeto fica`;
+      case "ru":
+        return `ветки в origin, в которую идёт работа`;
+      case "vi":
+        return `nhánh đích tại nơi lưu trữ dự án`;
+      case "zh-Hans":
+        return `origin 的目标分支`;
+      case "zh-Hant":
+        return `origin 的目標分支`;
+      case "en-XA":
+        return `[öŕîĝîñ'š ţĥé ƀŕáñçĥ ŵöŕķ ĝöéš îñţö ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮origin's the branch work goes into‬`;
+    }
+    return `origin's the branch work goes into`;
+  }
+  function recordNoteMergeFolderUpToDateAt(input2) {
+    const branch = input2.branch;
+    const commit = input2.commit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجلد المشروع محدَّث بآخر التغييرات: نظيف، وعلى ${branch}، وعند ${commit} أو بعده.`;
+      case "cs":
+        return `Složka projektu je aktuální: čistá, na větvi ${branch} a na commitu ${commit} nebo za ním.`;
+      case "de":
+        return `Der Ordner des Projekts ist auf dem neuesten Stand: sauber, auf ${branch} und bei oder nach ${commit}.`;
+      case "es":
+        return `La carpeta del proyecto está al día: limpia, en ${branch} y en ${commit} o más allá.`;
+      case "fr":
+        return `Le dossier du projet est à jour : propre, sur ${branch} et à ${commit} ou au-delà.`;
+      case "ja":
+        return `プロジェクトのフォルダは最新です。${branch} にあり、未コミットの変更はなく、${commit} と同じかそれより新しい状態です。`;
+      case "ko":
+        return `프로젝트 폴더가 최신 상태예요: 깨끗하고, ${branch}에 있으며, ${commit}에 있거나 그보다 앞서 있어요.`;
+      case "pl":
+        return `Folder projektu jest aktualny: czysty, na gałęzi ${branch}, w commicie ${commit} lub nowszym.`;
+      case "pt-BR":
+        return `A pasta do projeto está atualizada: limpa, no branch ${branch} e no commit ${commit} ou depois dele.`;
+      case "ru":
+        return `Папка проекта обновлена: чистая, на ветке ${branch}, на коммите ${commit} или новее.`;
+      case "vi":
+        return `Thư mục của dự án đã được cập nhật: sạch, trên nhánh ${branch} và ở ${commit} hoặc mới hơn.`;
+      case "zh-Hans":
+        return `项目的文件夹已是最新：位于 ${branch} 分支，没有未提交的改动，并已到达或超过 ${commit}。`;
+      case "zh-Hant":
+        return `專案的資料夾已更新到最新：沒有未提交的變更，位於 ${branch}，且已在 ${commit} 或之後。`;
+      case "en-XA":
+        return `[Ţĥé þŕöĵéçţ'š ƒöļðéŕ îš ûþ ţö ðáţé: çļéáñ, öñ ${branch} áñð áţ öŕ þášţ ${commit}. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The project's folder is up to date: clean, on ‬${branch}‮ and at or past ‬${commit}‮.‬`;
+    }
+    return `The project's folder is up to date: clean, on ${branch} and at or past ${commit}.`;
+  }
+  function recordNoteMergeFolderUpToDateOrigin(input2) {
+    const branch = input2.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجلد المشروع محدَّث بآخر التغييرات: نظيف، وعلى ${branch}، وعند ${branch} على origin أو بعده.`;
+      case "cs":
+        return `Složka projektu je aktuální: čistá, na větvi ${branch} a na úrovni větve ${branch} na originu nebo za ní.`;
+      case "de":
+        return `Der Ordner des Projekts ist auf dem neuesten Stand: sauber, auf ${branch} und bei oder nach ${branch} von origin.`;
+      case "es":
+        return `La carpeta del proyecto está al día: limpia, en ${branch} y en ${branch} de origin o más allá.`;
+      case "fr":
+        return `Le dossier du projet est à jour : propre, sur ${branch} et au niveau de la branche ${branch} là où le projet est hébergé, ou au-delà.`;
+      case "ja":
+        return `プロジェクトのフォルダは最新です。${branch} にあり、未コミットの変更はなく、プロジェクトの保管先の ${branch} と同じかそれより新しい状態です。`;
+      case "ko":
+        return `프로젝트 폴더가 최신 상태예요: 깨끗하고, ${branch}에 있으며, 프로젝트가 있는 곳의 ${branch}에 있거나 그보다 앞서 있어요.`;
+      case "pl":
+        return `Folder projektu jest aktualny: czysty, na gałęzi ${branch}, w wersji gałęzi ${branch} z origin lub nowszej.`;
+      case "pt-BR":
+        return `A pasta do projeto está atualizada: limpa, no branch ${branch} e em dia com o ${branch} onde o projeto fica, ou à frente dele.`;
+      case "ru":
+        return `Папка проекта обновлена: чистая, на ветке ${branch}, вровень с веткой ${branch} в origin или новее.`;
+      case "vi":
+        return `Thư mục của dự án đã được cập nhật: sạch, trên nhánh ${branch} và ngang bằng hoặc mới hơn nhánh ${branch} tại nơi lưu trữ dự án.`;
+      case "zh-Hans":
+        return `项目的文件夹已是最新：位于 ${branch} 分支，没有未提交的改动，并已到达或超过 origin 的 ${branch}。`;
+      case "zh-Hant":
+        return `專案的資料夾已更新到最新：沒有未提交的變更，位於 ${branch}，且已在 origin 的 ${branch} 或之後。`;
+      case "en-XA":
+        return `[Ţĥé þŕöĵéçţ'š ƒöļðéŕ îš ûþ ţö ðáţé: çļéáñ, öñ ${branch} áñð áţ öŕ þášţ öŕîĝîñ'š ${branch}. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The project's folder is up to date: clean, on ‬${branch}‮ and at or past origin's ‬${branch}‮.‬`;
+    }
+    return `The project's folder is up to date: clean, on ${branch} and at or past origin's ${branch}.`;
+  }
+  function recordNoteMergeGuidanceHolds(input2) {
+    const mark = input2.mark;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُبقي إرشادات القبطان (العلامة ${mark}) قرار الدمج المحفوظ معلّقًا حتى يعلن فرد طاقمها أثرها.`;
+      case "cs":
+        return `Usměrnění od kapitána (značka ${mark}) zadržuje zachované sloučení, dokud jeho člen posádky neuvede jeho dopad.`;
+      case "de":
+        return `Die Hinweise des Kapitäns (Markierung ${mark}) halten das vorgemerkte Zusammenführen zurück, bis ihr Crewmitglied ihre Auswirkung erklärt.`;
+      case "es":
+        return `La orientación del capitán (marca ${mark}) retiene la fusión pendiente hasta que su tripulante declare su impacto.`;
+      case "fr":
+        return `Les instructions du capitaine (repère ${mark}) retiennent la fusion conservée jusqu’à ce que son équipier déclare leur effet.`;
+      case "ja":
+        return `あなたのメッセージ（マーク ${mark}）により、担当の乗組員がその影響を宣言するまで、保留中のマージは止まっています。`;
+      case "ko":
+        return `선원이 영향을 선언할 때까지 선장님의 안내(표시 ${mark})가 보관된 병합을 보류해요.`;
+      case "pl":
+        return `Twoja wskazówka (nr ${mark}) blokuje zachowane scalenie, dopóki członek załogi nie zgłosi jej wpływu na pracę.`;
+      case "pt-BR":
+        return `A orientação do capitão (marca ${mark}) retém a mesclagem guardada até que o tripulante dela declare o impacto.`;
+      case "ru":
+        return `Сообщение капитана (отметка ${mark}) задерживает сохранённое слияние, пока член экипажа не заявит, как оно влияет на работу.`;
+      case "vi":
+        return `Hướng dẫn của thuyền trưởng (dấu ${mark}) khiến lệnh gộp được giữ lại phải chờ cho đến khi thủy thủ của nó khai báo tác động của hướng dẫn.`;
+      case "zh-Hans":
+        return `船长的引导（标记 ${mark}）让保留的合并暂缓，直到它的船员声明其影响。`;
+      case "zh-Hant":
+        return `船長的引導訊息（標記 ${mark}）讓保留的合併暫緩，直到它的船員宣告其影響。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ'š ĝûîðáñçé (ɱáŕķ ${mark}) ĥöļðš ţĥé ķéþţ ɱéŕĝé ûñţîļ îţš çŕéŵɱáţé ðéçļáŕéš îţš îɱþáçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain's guidance (mark ‬${mark}‮) holds the kept merge until its crewmate declares its impact.‬`;
+    }
+    return `The captain's guidance (mark ${mark}) holds the kept merge until its crewmate declares its impact.`;
+  }
+  function recordNoteMergeGuidanceLeavesWork(input2) {
+    const mark = input2.mark;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعلن فرد طاقمها أن إرشادات القبطان حتى العلامة ${mark} تُبقي العمل الموافَق عليه كما كان.`;
+      case "cs":
+        return `Jeho člen posádky uvedl, že usměrnění od kapitána až po značku ${mark} ponechává schválenou práci tak, jak byla.`;
+      case "de":
+        return `Ihr Crewmitglied hat erklärt, dass die Hinweise des Kapitäns bis Markierung ${mark} die bestätigte Arbeit unverändert lassen.`;
+      case "es":
+        return `Su tripulante declaró que la orientación del capitán hasta la marca ${mark} deja el trabajo aprobado tal como estaba.`;
+      case "fr":
+        return `Son équipier a déclaré que les instructions du capitaine jusqu’au repère ${mark} laissent le travail approuvé tel quel.`;
+      case "ja":
+        return `担当の乗組員が、マーク ${mark} までのあなたのメッセージでは承認済みの作業は変わらないと宣言しました。`;
+      case "ko":
+        return `선원이 표시 ${mark}까지의 선장님 안내가 승인된 작업을 바꾸지 않는다고 선언했어요.`;
+      case "pl":
+        return `Członek załogi zgłosił, że twoje wskazówki do nr ${mark} włącznie pozostawiają zatwierdzoną pracę bez zmian.`;
+      case "pt-BR":
+        return `O tripulante dela declarou que a orientação do capitão até a marca ${mark} deixa o trabalho aprovado como estava.`;
+      case "ru":
+        return `Член экипажа заявил, что сообщения капитана вплоть до отметки ${mark} оставляют одобренную работу без изменений.`;
+      case "vi":
+        return `Thủy thủ của nó đã khai báo rằng hướng dẫn của thuyền trưởng cho đến dấu ${mark} giữ nguyên công việc đã duyệt.`;
+      case "zh-Hans":
+        return `它的船员声明，船长到标记 ${mark} 为止的引导没有改变已批准的工作。`;
+      case "zh-Hant":
+        return `它的船員已宣告，船長到標記 ${mark} 為止的引導訊息不會改變已核准的工作。`;
+      case "en-XA":
+        return `[Îţš çŕéŵɱáţé ðéçļáŕéð ţĥáţ ţĥé çáþţáîñ'š ĝûîðáñçé ţĥŕöûĝĥ ɱáŕķ ${mark} ļéáṽéš ţĥé áþþŕöṽéð ŵöŕķ áš îţ ŵáš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its crewmate declared that the captain's guidance through mark ‬${mark}‮ leaves the approved work as it was.‬`;
+    }
+    return `Its crewmate declared that the captain's guidance through mark ${mark} leaves the approved work as it was.`;
+  }
+  function recordNoteMergeGuidanceResent(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عادت إرشادات القبطان التي وُضعت جانبًا إلى مسار المهمة (العلامات ${from}-${to}): ينتظر قرار الدمج المحفوظ حتى يعلن فرد طاقمها أثرها.`;
+      case "cs":
+        return `Odložené usměrnění od kapitána se vrátilo do fronty úkolu (značky ${from}–${to}): zachované sloučení čeká, dokud je jeho člen posádky neuvede.`;
+      case "de":
+        return `Die zurückgestellten Hinweise des Kapitäns sind wieder in der Warteschlange der Aufgabe (Markierungen ${from}–${to}): Das vorgemerkte Zusammenführen wartet, bis ihr Crewmitglied deren Auswirkung erklärt.`;
+      case "es":
+        return `Las orientaciones del capitán que habían quedado apartadas volvieron al carril de la tarea (marcas ${from}-${to}): la fusión pendiente espera hasta que su tripulante declare su impacto.`;
+      case "fr":
+        return `Les instructions du capitaine mises de côté sont revenues dans la file de messages de la tâche (repères ${from} à ${to}) : la fusion conservée attend que son équipier en déclare l’effet.`;
+      case "ja":
+        return `脇に置かれていたあなたのメッセージが、タスクの送信待ちの列に戻りました（マーク ${from}-${to}）。担当の乗組員がそれらの影響を宣言するまで、保留中のマージは待機します。`;
+      case "ko":
+        return `따로 두었던 선장님의 안내가 작업의 전달 대기열에 다시 들어갔어요 (표시 ${from}-${to}): 선원이 그 영향을 선언할 때까지 보관된 병합은 기다려요.`;
+      case "pl":
+        return `Twoje odłożone wskazówki wróciły do kolejki wiadomości zadania (nr ${from}–${to}): zachowane scalenie czeka, aż członek załogi zgłosi ich wpływ na pracę.`;
+      case "pt-BR":
+        return `A orientação do capitão que tinha ficado de lado voltou para a fila de mensagens da tarefa (marcas ${from}-${to}): a mesclagem guardada aguarda até que o tripulante dela declare o impacto delas.`;
+      case "ru":
+        return `Отложенные сообщения капитана вернулись на дорожку задачи (отметки ${from}–${to}): сохранённое слияние ждёт, пока член экипажа не заявит, как они влияют на работу.`;
+      case "vi":
+        return `Hướng dẫn bị gác lại của thuyền trưởng đã quay lại luồng của tác vụ (dấu ${from}-${to}): lệnh gộp được giữ lại chờ cho đến khi thủy thủ của nó khai báo về các hướng dẫn đó.`;
+      case "zh-Hans":
+        return `船长被搁置的引导已重新放回任务的队列（标记 ${from} 至 ${to}）：保留的合并会等它的船员对它们作出声明。`;
+      case "zh-Hant":
+        return `船長先前擱置的引導訊息已重新排回任務的佇列（標記 ${from}-${to}）：保留的合併會等它的船員對它們作出宣告。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ'š šéţ-ášîðé ĝûîðáñçé ŵéñţ ƀáçķ öñ ţĥé ţášķ'š ļáñé (ɱáŕķš ${from}-${to}): ţĥé ķéþţ ɱéŕĝé ŵáîţš ûñţîļ îţš çŕéŵɱáţé ðéçļáŕéš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain's set-aside guidance went back on the task's lane (marks ‬${from}‮-‬${to}‮): the kept merge waits until its crewmate declares them.‬`;
+    }
+    return `The captain's set-aside guidance went back on the task's lane (marks ${from}-${to}): the kept merge waits until its crewmate declares them.`;
+  }
+  function recordNoteMergeGuidanceStranded(input2) {
+    const mark = input2.mark;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تصل إرشادات القبطان (العلامة ${mark}) إلى فرد طاقمها قط: ينتظر قرار الدمج المحفوظ حتى يعيدها نائب القبطان إلى مسار المهمة.`;
+      case "cs":
+        return `Usměrnění od kapitána (značka ${mark}) se k jeho členovi posádky nikdy nedostalo: zachované sloučení čeká, dokud ho první důstojník nevrátí do fronty úkolu.`;
+      case "de":
+        return `Die Hinweise des Kapitäns (Markierung ${mark}) haben ihr Crewmitglied nie erreicht: Das vorgemerkte Zusammenführen wartet, bis der erste Offizier sie wieder in die Warteschlange der Aufgabe stellt.`;
+      case "es":
+        return `La orientación del capitán (marca ${mark}) nunca llegó a su tripulante: la fusión pendiente espera hasta que el primer oficial la devuelva al carril de la tarea.`;
+      case "fr":
+        return `Les instructions du capitaine (repère ${mark}) ne sont jamais parvenues à son équipier : la fusion conservée attend que le second les remette dans la file de messages de la tâche.`;
+      case "ja":
+        return `あなたのメッセージ（マーク ${mark}）は担当の乗組員に届きませんでした。一等航海士がタスクの送信待ちの列に戻すまで、保留中のマージは待機します。`;
+      case "ko":
+        return `선장님의 안내(표시 ${mark})가 선원에게 전달되지 못했어요: 일등항해사가 작업의 전달 대기열에 다시 넣을 때까지 보관된 병합은 기다려요.`;
+      case "pl":
+        return `Twoja wskazówka (nr ${mark}) nie dotarła do członka załogi: zachowane scalenie czeka, aż pierwszy oficer przywróci ją do kolejki wiadomości zadania.`;
+      case "pt-BR":
+        return `A orientação do capitão (marca ${mark}) nunca chegou ao tripulante dela: a mesclagem guardada aguarda até que o imediato a coloque de volta na fila de mensagens da tarefa.`;
+      case "ru":
+        return `Сообщение капитана (отметка ${mark}) так и не дошло до члена экипажа: сохранённое слияние ждёт, пока старпом не вернёт его на дорожку задачи.`;
+      case "vi":
+        return `Hướng dẫn của thuyền trưởng (dấu ${mark}) chưa bao giờ tới được thủy thủ của nó: lệnh gộp được giữ lại chờ cho đến khi thuyền phó đưa hướng dẫn trở lại luồng của tác vụ.`;
+      case "zh-Hans":
+        return `船长的引导（标记 ${mark}）始终没有送达它的船员：保留的合并会等待，直到大副把它放回任务的队列。`;
+      case "zh-Hant":
+        return `船長的引導訊息（標記 ${mark}）始終沒有送達它的船員：保留的合併會等到大副把它重新排回任務的佇列。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ'š ĝûîðáñçé (ɱáŕķ ${mark}) ñéṽéŕ ŕéáçĥéð îţš çŕéŵɱáţé: ţĥé ķéþţ ɱéŕĝé ŵáîţš ûñţîļ ţĥé ƒîŕšţ ɱáţé þûţš îţ ƀáçķ öñ ţĥé ţášķ'š ļáñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain's guidance (mark ‬${mark}‮) never reached its crewmate: the kept merge waits until the first mate puts it back on the task's lane.‬`;
+    }
+    return `The captain's guidance (mark ${mark}) never reached its crewmate: the kept merge waits until the first mate puts it back on the task's lane.`;
+  }
+  function recordNoteMergeItsPushedBranch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرعها المدفوع`;
+      case "cs":
+        return `jeho pushnutá větev`;
+      case "de":
+        return `ihrem gepushten Branch`;
+      case "es":
+        return `su rama insertada`;
+      case "fr":
+        return `sa branche poussée`;
+      case "ja":
+        return `プッシュしたブランチ`;
+      case "ko":
+        return `푸시한 분기`;
+      case "pl":
+        return `jego wypchniętej gałęzi`;
+      case "pt-BR":
+        return `o branch que ela enviou`;
+      case "ru":
+        return `отправленной ветки этой задачи`;
+      case "vi":
+        return `nhánh đã đẩy lên của nó`;
+      case "zh-Hans":
+        return `它推送的分支`;
+      case "zh-Hant":
+        return `它推送的分支`;
+      case "en-XA":
+        return `[îţš þûšĥéð ƀŕáñçĥ ~~~~~~]`;
+      case "ar-XB":
+        return `‮its pushed branch‬`;
+    }
+    return `its pushed branch`;
+  }
+  function recordNoteMergeKeptCoversAssessedApp(input2) {
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صارت موافقة التطبيق المحفوظة على الدمج تشمل ${head2}: وجد تقييم مستقل أن الإصلاح أبقى العمل الموافَق عليه كما كان.`;
+      case "cs":
+        return `Zachované schválení sloučení od aplikace teď pokrývá verzi ${head2}: nezávislé posouzení zjistilo, že oprava ponechala schválenou práci tak, jak byla.`;
+      case "de":
+        return `Die vorgemerkte Bestätigung der App zum Zusammenführen gilt jetzt auch für ${head2}: Eine unabhängige Bewertung hat ergeben, dass die Reparatur die bestätigte Arbeit unverändert gelassen hat.`;
+      case "es":
+        return `La aprobación de fusión pendiente de la app ahora cubre ${head2}: una evaluación independiente concluyó que la reparación dejó el trabajo aprobado tal como estaba.`;
+      case "fr":
+        return `L’approbation de fusion conservée de l’app couvre maintenant ${head2} : une évaluation indépendante a constaté que la réparation laissait le travail approuvé tel quel.`;
+      case "ja":
+        return `アプリの保留中のマージ承認が ${head2} にも適用されるようになりました。独立した評価で、修復によって承認済みの作業は変わっていないことがわかりました。`;
+      case "ko":
+        return `보관된 앱의 병합 승인이 이제 ${head2}에도 적용돼요: 독립 평가에서 수정이 승인된 작업을 바꾸지 않았다고 확인했어요.`;
+      case "pl":
+        return `Zachowane zatwierdzenie scalenia przez aplikację obejmuje teraz wersję ${head2}: niezależna ocena wykazała, że naprawa pozostawiła zatwierdzoną pracę bez zmian.`;
+      case "pt-BR":
+        return `A aprovação de mesclagem guardada do app agora cobre ${head2}: uma avaliação independente concluiu que o reparo deixou o trabalho aprovado como estava.`;
+      case "ru":
+        return `Сохранённое одобрение слияния от приложения теперь распространяется на версию ${head2}: независимая оценка показала, что исправление оставило одобренную работу без изменений.`;
+      case "vi":
+        return `Phê duyệt gộp được giữ lại của ứng dụng giờ áp dụng cho ${head2}: một lượt đánh giá độc lập cho thấy bản sửa giữ nguyên công việc đã duyệt.`;
+      case "zh-Hans":
+        return `应用保留的合并批准现在涵盖 ${head2}：一次独立评估发现修复没有改变已批准的工作。`;
+      case "zh-Hant":
+        return `應用程式保留的合併核准現在涵蓋 ${head2}：一項獨立評估發現，這次修復沒有改變已核准的工作。`;
+      case "en-XA":
+        return `[Ţĥé áþþ'š ķéþţ ɱéŕĝé áþþŕöṽáļ ñöŵ çöṽéŕš ${head2}: áñ îñðéþéñðéñţ áššéššɱéñţ ƒöûñð ţĥáţ ţĥé ŕéþáîŕ ļéƒţ ţĥé áþþŕöṽéð ŵöŕķ áš îţ ŵáš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app's kept merge approval now covers ‬${head2}‮: an independent assessment found that the repair left the approved work as it was.‬`;
+    }
+    return `The app's kept merge approval now covers ${head2}: an independent assessment found that the repair left the approved work as it was.`;
+  }
+  function recordNoteMergeKeptCoversAssessedCaptain(input2) {
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صارت موافقة القبطان المحفوظة على الدمج تشمل ${head2}: وجد تقييم مستقل أن الإصلاح أبقى العمل الموافَق عليه كما كان.`;
+      case "cs":
+        return `Zachované schválení sloučení od kapitána teď pokrývá verzi ${head2}: nezávislé posouzení zjistilo, že oprava ponechala schválenou práci tak, jak byla.`;
+      case "de":
+        return `Die vorgemerkte Bestätigung des Kapitäns zum Zusammenführen gilt jetzt auch für ${head2}: Eine unabhängige Bewertung hat ergeben, dass die Reparatur die bestätigte Arbeit unverändert gelassen hat.`;
+      case "es":
+        return `La aprobación de fusión pendiente del capitán ahora cubre ${head2}: una evaluación independiente concluyó que la reparación dejó el trabajo aprobado tal como estaba.`;
+      case "fr":
+        return `L’approbation de fusion conservée du capitaine couvre maintenant ${head2} : une évaluation indépendante a constaté que la réparation laissait le travail approuvé tel quel.`;
+      case "ja":
+        return `あなたの保留中のマージ承認が ${head2} にも適用されるようになりました。独立した評価で、修復によって承認済みの作業は変わっていないことがわかりました。`;
+      case "ko":
+        return `보관된 선장님의 병합 승인이 이제 ${head2}에도 적용돼요: 독립 평가에서 수정이 승인된 작업을 바꾸지 않았다고 확인했어요.`;
+      case "pl":
+        return `Twoje zachowane zatwierdzenie scalenia obejmuje teraz wersję ${head2}: niezależna ocena wykazała, że naprawa pozostawiła zatwierdzoną pracę bez zmian.`;
+      case "pt-BR":
+        return `A aprovação de mesclagem guardada do capitão agora cobre ${head2}: uma avaliação independente concluiu que o reparo deixou o trabalho aprovado como estava.`;
+      case "ru":
+        return `Сохранённое одобрение слияния от капитана теперь распространяется на версию ${head2}: независимая оценка показала, что исправление оставило одобренную работу без изменений.`;
+      case "vi":
+        return `Phê duyệt gộp được giữ lại của thuyền trưởng giờ áp dụng cho ${head2}: một lượt đánh giá độc lập cho thấy bản sửa giữ nguyên công việc đã duyệt.`;
+      case "zh-Hans":
+        return `船长保留的合并批准现在涵盖 ${head2}：一次独立评估发现修复没有改变已批准的工作。`;
+      case "zh-Hant":
+        return `船長保留的合併核准現在涵蓋 ${head2}：一項獨立評估發現，這次修復沒有改變已核准的工作。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ'š ķéþţ ɱéŕĝé áþþŕöṽáļ ñöŵ çöṽéŕš ${head2}: áñ îñðéþéñðéñţ áššéššɱéñţ ƒöûñð ţĥáţ ţĥé ŕéþáîŕ ļéƒţ ţĥé áþþŕöṽéð ŵöŕķ áš îţ ŵáš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain's kept merge approval now covers ‬${head2}‮: an independent assessment found that the repair left the approved work as it was.‬`;
+    }
+    return `The captain's kept merge approval now covers ${head2}: an independent assessment found that the repair left the approved work as it was.`;
+  }
+  function recordNoteMergeKeptCoversAssessedDirection(input2) {
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صارت موافقة التطبيق المحفوظة على الدمج وفق توجيه دائم تشمل ${head2}: وجد تقييم مستقل أن الإصلاح أبقى العمل الموافَق عليه كما كان.`;
+      case "cs":
+        return `Zachované schválení sloučení od aplikace podle trvalé zásady teď pokrývá verzi ${head2}: nezávislé posouzení zjistilo, že oprava ponechala schválenou práci tak, jak byla.`;
+      case "de":
+        return `Die vorgemerkte Bestätigung zum Zusammenführen, die die App gemäß einer dauerhaften Vorgabe erteilt hat, gilt jetzt auch für ${head2}: Eine unabhängige Bewertung hat ergeben, dass die Reparatur die bestätigte Arbeit unverändert gelassen hat.`;
+      case "es":
+        return `La aprobación de fusión pendiente que dio la app según una directriz permanente ahora cubre ${head2}: una evaluación independiente concluyó que la reparación dejó el trabajo aprobado tal como estaba.`;
+      case "fr":
+        return `L’approbation de fusion conservée de l’app, en vertu d’une consigne, couvre maintenant ${head2} : une évaluation indépendante a constaté que la réparation laissait le travail approuvé tel quel.`;
+      case "ja":
+        return `方針に基づくアプリの保留中のマージ承認が ${head2} にも適用されるようになりました。独立した評価で、修復によって承認済みの作業は変わっていないことがわかりました。`;
+      case "ko":
+        return `지침에 따른 보관된 앱의 병합 승인이 이제 ${head2}에도 적용돼요: 독립 평가에서 수정이 승인된 작업을 바꾸지 않았다고 확인했어요.`;
+      case "pl":
+        return `Zachowane zatwierdzenie scalenia przez aplikację zgodnie ze stałą wytyczną obejmuje teraz wersję ${head2}: niezależna ocena wykazała, że naprawa pozostawiła zatwierdzoną pracę bez zmian.`;
+      case "pt-BR":
+        return `A aprovação de mesclagem guardada do app, sob uma diretriz permanente, agora cobre ${head2}: uma avaliação independente concluiu que o reparo deixou o trabalho aprovado como estava.`;
+      case "ru":
+        return `Сохранённое одобрение слияния от приложения по постоянному указанию теперь распространяется на версию ${head2}: независимая оценка показала, что исправление оставило одобренную работу без изменений.`;
+      case "vi":
+        return `Phê duyệt gộp được giữ lại mà ứng dụng cấp theo một chỉ dẫn cố định giờ áp dụng cho ${head2}: một lượt đánh giá độc lập cho thấy bản sửa giữ nguyên công việc đã duyệt.`;
+      case "zh-Hans":
+        return `应用依据长期指引保留的合并批准现在涵盖 ${head2}：一次独立评估发现修复没有改变已批准的工作。`;
+      case "zh-Hant":
+        return `應用程式依長期指引保留的合併核准現在涵蓋 ${head2}：一項獨立評估發現，這次修復沒有改變已核准的工作。`;
+      case "en-XA":
+        return `[Ţĥé áþþ ûñðéŕ á šţáñðîñĝ ðîŕéçţîöñ'š ķéþţ ɱéŕĝé áþþŕöṽáļ ñöŵ çöṽéŕš ${head2}: áñ îñðéþéñðéñţ áššéššɱéñţ ƒöûñð ţĥáţ ţĥé ŕéþáîŕ ļéƒţ ţĥé áþþŕöṽéð ŵöŕķ áš îţ ŵáš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app under a standing direction's kept merge approval now covers ‬${head2}‮: an independent assessment found that the repair left the approved work as it was.‬`;
+    }
+    return `The app under a standing direction's kept merge approval now covers ${head2}: an independent assessment found that the repair left the approved work as it was.`;
+  }
+  function recordNoteMergeKeptCoversDeclaredApp(input2) {
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صارت موافقة التطبيق المحفوظة على الدمج تشمل ${head2}: أعلن فرد طاقمها أن الإصلاح يُبقي العمل الموافَق عليه كما كان، وتحقق مستضيف المشروع من تسلسل نسخه.`;
+      case "cs":
+        return `Zachované schválení sloučení od aplikace teď pokrývá verzi ${head2}: jeho člen posádky uvedl, že oprava ponechává schválenou práci tak, jak byla, a hostitel ověřil její původ.`;
+      case "de":
+        return `Die vorgemerkte Bestätigung der App zum Zusammenführen gilt jetzt auch für ${head2}: Ihr Crewmitglied hat erklärt, dass die Reparatur die bestätigte Arbeit unverändert lässt, und der Host hat ihre Abstammung geprüft.`;
+      case "es":
+        return `La aprobación de fusión pendiente de la app ahora cubre ${head2}: su tripulante declaró que la reparación deja el trabajo aprobado tal como estaba, y la app comprobó su procedencia.`;
+      case "fr":
+        return `L’approbation de fusion conservée de l’app couvre maintenant ${head2} : son équipier a déclaré que la réparation laisse le travail approuvé tel quel, et l’hébergeur a vérifié sa filiation.`;
+      case "ja":
+        return `アプリの保留中のマージ承認が ${head2} にも適用されるようになりました。担当の乗組員が修復で承認済みの作業は変わらないと宣言し、プロジェクトのホストがコミットのつながりを確認しました。`;
+      case "ko":
+        return `보관된 앱의 병합 승인이 이제 ${head2}에도 적용돼요: 선원이 수정이 승인된 작업을 바꾸지 않는다고 선언했고, 호스트가 커밋 계보를 확인했어요.`;
+      case "pl":
+        return `Zachowane zatwierdzenie scalenia przez aplikację obejmuje teraz wersję ${head2}: członek załogi zgłosił, że naprawa pozostawia zatwierdzoną pracę bez zmian, a aplikacja sprawdziła, że wywodzi się ona z zatwierdzonej wersji.`;
+      case "pt-BR":
+        return `A aprovação de mesclagem guardada do app agora cobre ${head2}: o tripulante dela declarou que o reparo deixa o trabalho aprovado como estava, e o host conferiu o histórico de commits dela.`;
+      case "ru":
+        return `Сохранённое одобрение слияния от приложения теперь распространяется на версию ${head2}: член экипажа заявил, что исправление оставляет одобренную работу без изменений, а хостинг проекта проверил его происхождение.`;
+      case "vi":
+        return `Phê duyệt gộp được giữ lại của ứng dụng giờ áp dụng cho ${head2}: thủy thủ của nó đã khai báo rằng bản sửa giữ nguyên công việc đã duyệt, và ứng dụng đã kiểm tra nguồn gốc của bản sửa.`;
+      case "zh-Hans":
+        return `应用保留的合并批准现在涵盖 ${head2}：它的船员声明修复没有改变已批准的工作，托管平台也核实了它与已批准版本的继承关系。`;
+      case "zh-Hant":
+        return `應用程式保留的合併核准現在涵蓋 ${head2}：它的船員宣告這次修復不會改變已核准的工作，且已核對它的提交沿革。`;
+      case "en-XA":
+        return `[Ţĥé áþþ'š ķéþţ ɱéŕĝé áþþŕöṽáļ ñöŵ çöṽéŕš ${head2}: îţš çŕéŵɱáţé ðéçļáŕéð ţĥáţ ţĥé ŕéþáîŕ ļéáṽéš ţĥé áþþŕöṽéð ŵöŕķ áš îţ ŵáš, áñð ţĥé ĥöšţ çĥéçķéð îţš ļîñéáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app's kept merge approval now covers ‬${head2}‮: its crewmate declared that the repair leaves the approved work as it was, and the host checked its lineage.‬`;
+    }
+    return `The app's kept merge approval now covers ${head2}: its crewmate declared that the repair leaves the approved work as it was, and the host checked its lineage.`;
+  }
+  function recordNoteMergeKeptCoversDeclaredCaptain(input2) {
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صارت موافقة القبطان المحفوظة على الدمج تشمل ${head2}: أعلن فرد طاقمها أن الإصلاح يُبقي العمل الموافَق عليه كما كان، وتحقق مستضيف المشروع من تسلسل نسخه.`;
+      case "cs":
+        return `Zachované schválení sloučení od kapitána teď pokrývá verzi ${head2}: jeho člen posádky uvedl, že oprava ponechává schválenou práci tak, jak byla, a hostitel ověřil její původ.`;
+      case "de":
+        return `Die vorgemerkte Bestätigung des Kapitäns zum Zusammenführen gilt jetzt auch für ${head2}: Ihr Crewmitglied hat erklärt, dass die Reparatur die bestätigte Arbeit unverändert lässt, und der Host hat ihre Abstammung geprüft.`;
+      case "es":
+        return `La aprobación de fusión pendiente del capitán ahora cubre ${head2}: su tripulante declaró que la reparación deja el trabajo aprobado tal como estaba, y la app comprobó su procedencia.`;
+      case "fr":
+        return `L’approbation de fusion conservée du capitaine couvre maintenant ${head2} : son équipier a déclaré que la réparation laisse le travail approuvé tel quel, et l’hébergeur a vérifié sa filiation.`;
+      case "ja":
+        return `あなたの保留中のマージ承認が ${head2} にも適用されるようになりました。担当の乗組員が修復で承認済みの作業は変わらないと宣言し、プロジェクトのホストがコミットのつながりを確認しました。`;
+      case "ko":
+        return `보관된 선장님의 병합 승인이 이제 ${head2}에도 적용돼요: 선원이 수정이 승인된 작업을 바꾸지 않는다고 선언했고, 호스트가 커밋 계보를 확인했어요.`;
+      case "pl":
+        return `Twoje zachowane zatwierdzenie scalenia obejmuje teraz wersję ${head2}: członek załogi zgłosił, że naprawa pozostawia zatwierdzoną pracę bez zmian, a aplikacja sprawdziła, że wywodzi się ona z zatwierdzonej wersji.`;
+      case "pt-BR":
+        return `A aprovação de mesclagem guardada do capitão agora cobre ${head2}: o tripulante dela declarou que o reparo deixa o trabalho aprovado como estava, e o host conferiu o histórico de commits dela.`;
+      case "ru":
+        return `Сохранённое одобрение слияния от капитана теперь распространяется на версию ${head2}: член экипажа заявил, что исправление оставляет одобренную работу без изменений, а хостинг проекта проверил его происхождение.`;
+      case "vi":
+        return `Phê duyệt gộp được giữ lại của thuyền trưởng giờ áp dụng cho ${head2}: thủy thủ của nó đã khai báo rằng bản sửa giữ nguyên công việc đã duyệt, và ứng dụng đã kiểm tra nguồn gốc của bản sửa.`;
+      case "zh-Hans":
+        return `船长保留的合并批准现在涵盖 ${head2}：它的船员声明修复没有改变已批准的工作，托管平台也核实了它与已批准版本的继承关系。`;
+      case "zh-Hant":
+        return `船長保留的合併核准現在涵蓋 ${head2}：它的船員宣告這次修復不會改變已核准的工作，且已核對它的提交沿革。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ'š ķéþţ ɱéŕĝé áþþŕöṽáļ ñöŵ çöṽéŕš ${head2}: îţš çŕéŵɱáţé ðéçļáŕéð ţĥáţ ţĥé ŕéþáîŕ ļéáṽéš ţĥé áþþŕöṽéð ŵöŕķ áš îţ ŵáš, áñð ţĥé ĥöšţ çĥéçķéð îţš ļîñéáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain's kept merge approval now covers ‬${head2}‮: its crewmate declared that the repair leaves the approved work as it was, and the host checked its lineage.‬`;
+    }
+    return `The captain's kept merge approval now covers ${head2}: its crewmate declared that the repair leaves the approved work as it was, and the host checked its lineage.`;
+  }
+  function recordNoteMergeKeptCoversDeclaredDirection(input2) {
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صارت موافقة التطبيق المحفوظة على الدمج وفق توجيه دائم تشمل ${head2}: أعلن فرد طاقمها أن الإصلاح يُبقي العمل الموافَق عليه كما كان، وتحقق مستضيف المشروع من تسلسل نسخه.`;
+      case "cs":
+        return `Zachované schválení sloučení od aplikace podle trvalé zásady teď pokrývá verzi ${head2}: jeho člen posádky uvedl, že oprava ponechává schválenou práci tak, jak byla, a hostitel ověřil její původ.`;
+      case "de":
+        return `Die vorgemerkte Bestätigung zum Zusammenführen, die die App gemäß einer dauerhaften Vorgabe erteilt hat, gilt jetzt auch für ${head2}: Ihr Crewmitglied hat erklärt, dass die Reparatur die bestätigte Arbeit unverändert lässt, und der Host hat ihre Abstammung geprüft.`;
+      case "es":
+        return `La aprobación de fusión pendiente que dio la app según una directriz permanente ahora cubre ${head2}: su tripulante declaró que la reparación deja el trabajo aprobado tal como estaba, y la app comprobó su procedencia.`;
+      case "fr":
+        return `L’approbation de fusion conservée de l’app, en vertu d’une consigne, couvre maintenant ${head2} : son équipier a déclaré que la réparation laisse le travail approuvé tel quel, et l’hébergeur a vérifié sa filiation.`;
+      case "ja":
+        return `方針に基づくアプリの保留中のマージ承認が ${head2} にも適用されるようになりました。担当の乗組員が修復で承認済みの作業は変わらないと宣言し、プロジェクトのホストがコミットのつながりを確認しました。`;
+      case "ko":
+        return `지침에 따른 보관된 앱의 병합 승인이 이제 ${head2}에도 적용돼요: 선원이 수정이 승인된 작업을 바꾸지 않는다고 선언했고, 호스트가 커밋 계보를 확인했어요.`;
+      case "pl":
+        return `Zachowane zatwierdzenie scalenia przez aplikację zgodnie ze stałą wytyczną obejmuje teraz wersję ${head2}: członek załogi zgłosił, że naprawa pozostawia zatwierdzoną pracę bez zmian, a aplikacja sprawdziła, że wywodzi się ona z zatwierdzonej wersji.`;
+      case "pt-BR":
+        return `A aprovação de mesclagem guardada do app, sob uma diretriz permanente, agora cobre ${head2}: o tripulante dela declarou que o reparo deixa o trabalho aprovado como estava, e o host conferiu o histórico de commits dela.`;
+      case "ru":
+        return `Сохранённое одобрение слияния от приложения по постоянному указанию теперь распространяется на версию ${head2}: член экипажа заявил, что исправление оставляет одобренную работу без изменений, а хостинг проекта проверил его происхождение.`;
+      case "vi":
+        return `Phê duyệt gộp được giữ lại mà ứng dụng cấp theo một chỉ dẫn cố định giờ áp dụng cho ${head2}: thủy thủ của nó đã khai báo rằng bản sửa giữ nguyên công việc đã duyệt, và ứng dụng đã kiểm tra nguồn gốc của bản sửa.`;
+      case "zh-Hans":
+        return `应用依据长期指引保留的合并批准现在涵盖 ${head2}：它的船员声明修复没有改变已批准的工作，托管平台也核实了它与已批准版本的继承关系。`;
+      case "zh-Hant":
+        return `應用程式依長期指引保留的合併核准現在涵蓋 ${head2}：它的船員宣告這次修復不會改變已核准的工作，且已核對它的提交沿革。`;
+      case "en-XA":
+        return `[Ţĥé áþþ ûñðéŕ á šţáñðîñĝ ðîŕéçţîöñ'š ķéþţ ɱéŕĝé áþþŕöṽáļ ñöŵ çöṽéŕš ${head2}: îţš çŕéŵɱáţé ðéçļáŕéð ţĥáţ ţĥé ŕéþáîŕ ļéáṽéš ţĥé áþþŕöṽéð ŵöŕķ áš îţ ŵáš, áñð ţĥé ĥöšţ çĥéçķéð îţš ļîñéáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app under a standing direction's kept merge approval now covers ‬${head2}‮: its crewmate declared that the repair leaves the approved work as it was, and the host checked its lineage.‬`;
+    }
+    return `The app under a standing direction's kept merge approval now covers ${head2}: its crewmate declared that the repair leaves the approved work as it was, and the host checked its lineage.`;
+  }
+  function recordNoteMergeKeptEndedApp(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت موافقة التطبيق المحفوظة على الدمج: ${why}.`;
+      case "cs":
+        return `Zachované schválení sloučení od aplikace skončilo: ${why}.`;
+      case "de":
+        return `Die vorgemerkte Bestätigung der App zum Zusammenführen ist beendet: ${why}.`;
+      case "es":
+        return `La aprobación de fusión pendiente de la app terminó: ${why}.`;
+      case "fr":
+        return `L’approbation de fusion conservée de l’app a pris fin : ${why}.`;
+      case "ja":
+        return `アプリの保留中のマージ承認は終了しました：${why}。`;
+      case "ko":
+        return `보관된 앱의 병합 승인이 끝났어요: ${why}.`;
+      case "pl":
+        return `Zachowane zatwierdzenie scalenia przez aplikację przestało obowiązywać: ${why}.`;
+      case "pt-BR":
+        return `A aprovação de mesclagem guardada do app terminou: ${why}.`;
+      case "ru":
+        return `Сохранённое одобрение слияния от приложения больше не действует: ${why}.`;
+      case "vi":
+        return `Phê duyệt gộp được giữ lại của ứng dụng đã kết thúc: ${why}.`;
+      case "zh-Hans":
+        return `应用保留的合并批准已结束：${why}。`;
+      case "zh-Hant":
+        return `應用程式保留的合併核准已結束：${why}。`;
+      case "en-XA":
+        return `[Ţĥé áþþ'š ķéþţ ɱéŕĝé áþþŕöṽáļ éñðéð: ${why}. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app's kept merge approval ended: ‬${why}‮.‬`;
+    }
+    return `The app's kept merge approval ended: ${why}.`;
+  }
+  function recordNoteMergeKeptEndedCaptain(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت موافقة القبطان المحفوظة على الدمج: ${why}.`;
+      case "cs":
+        return `Zachované schválení sloučení od kapitána skončilo: ${why}.`;
+      case "de":
+        return `Die vorgemerkte Bestätigung des Kapitäns zum Zusammenführen ist beendet: ${why}.`;
+      case "es":
+        return `La aprobación de fusión pendiente del capitán terminó: ${why}.`;
+      case "fr":
+        return `L’approbation de fusion conservée du capitaine a pris fin : ${why}.`;
+      case "ja":
+        return `あなたの保留中のマージ承認は終了しました：${why}。`;
+      case "ko":
+        return `보관된 선장님의 병합 승인이 끝났어요: ${why}.`;
+      case "pl":
+        return `Twoje zachowane zatwierdzenie scalenia przestało obowiązywać: ${why}.`;
+      case "pt-BR":
+        return `A aprovação de mesclagem guardada do capitão terminou: ${why}.`;
+      case "ru":
+        return `Сохранённое одобрение слияния от капитана больше не действует: ${why}.`;
+      case "vi":
+        return `Phê duyệt gộp được giữ lại của thuyền trưởng đã kết thúc: ${why}.`;
+      case "zh-Hans":
+        return `船长保留的合并批准已结束：${why}。`;
+      case "zh-Hant":
+        return `船長保留的合併核准已結束：${why}。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ'š ķéþţ ɱéŕĝé áþþŕöṽáļ éñðéð: ${why}. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain's kept merge approval ended: ‬${why}‮.‬`;
+    }
+    return `The captain's kept merge approval ended: ${why}.`;
+  }
+  function recordNoteMergeKeptEndedDirection(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت موافقة التطبيق المحفوظة على الدمج وفق توجيه دائم: ${why}.`;
+      case "cs":
+        return `Zachované schválení sloučení od aplikace podle trvalé zásady skončilo: ${why}.`;
+      case "de":
+        return `Die vorgemerkte Bestätigung zum Zusammenführen, die die App gemäß einer dauerhaften Vorgabe erteilt hat, ist beendet: ${why}.`;
+      case "es":
+        return `La aprobación de fusión pendiente que dio la app según una directriz permanente terminó: ${why}.`;
+      case "fr":
+        return `L’approbation de fusion conservée de l’app, en vertu d’une consigne, a pris fin : ${why}.`;
+      case "ja":
+        return `方針に基づくアプリの保留中のマージ承認は終了しました：${why}。`;
+      case "ko":
+        return `지침에 따른 보관된 앱의 병합 승인이 끝났어요: ${why}.`;
+      case "pl":
+        return `Zachowane zatwierdzenie scalenia przez aplikację zgodnie ze stałą wytyczną przestało obowiązywać: ${why}.`;
+      case "pt-BR":
+        return `A aprovação de mesclagem guardada do app, sob uma diretriz permanente, terminou: ${why}.`;
+      case "ru":
+        return `Сохранённое одобрение слияния от приложения по постоянному указанию больше не действует: ${why}.`;
+      case "vi":
+        return `Phê duyệt gộp được giữ lại mà ứng dụng cấp theo một chỉ dẫn cố định đã kết thúc: ${why}.`;
+      case "zh-Hans":
+        return `应用依据长期指引保留的合并批准已结束：${why}。`;
+      case "zh-Hant":
+        return `應用程式依長期指引保留的合併核准已結束：${why}。`;
+      case "en-XA":
+        return `[Ţĥé áþþ ûñðéŕ á šţáñðîñĝ ðîŕéçţîöñ'š ķéþţ ɱéŕĝé áþþŕöṽáļ éñðéð: ${why}. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app under a standing direction's kept merge approval ended: ‬${why}‮.‬`;
+    }
+    return `The app under a standing direction's kept merge approval ended: ${why}.`;
+  }
+  function recordNoteMergeKeptNotRunYet(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُنفَّذ قرار الدمج المحفوظ بعد: ${words2}`;
+      case "cs":
+        return `Zachované sloučení zatím neproběhlo: ${words2}`;
+      case "de":
+        return `Das vorgemerkte Zusammenführen ist noch nicht gelaufen: ${words2}`;
+      case "es":
+        return `La fusión pendiente aún no se ejecutó: ${words2}`;
+      case "fr":
+        return `La fusion conservée ne s’est pas encore exécutée : ${words2}`;
+      case "ja":
+        return `保留中のマージはまだ実行されていません：${words2}`;
+      case "ko":
+        return `보관된 병합이 아직 실행되지 않았어요: ${words2}`;
+      case "pl":
+        return `Zachowanego scalenia jeszcze nie wykonano: ${words2}`;
+      case "pt-BR":
+        return `A mesclagem guardada ainda não rodou: ${words2}`;
+      case "ru":
+        return `Сохранённое слияние ещё не выполнено: ${words2}`;
+      case "vi":
+        return `Lệnh gộp được giữ lại chưa chạy: ${words2}`;
+      case "zh-Hans":
+        return `保留的合并尚未执行：${words2}`;
+      case "zh-Hant":
+        return `保留的合併還沒有執行：${words2}`;
+      case "en-XA":
+        return `[Ţĥé ķéþţ ɱéŕĝé ðîð ñöţ ŕûñ ýéţ: ${words2} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The kept merge did not run yet: ‬${words2}`;
+    }
+    return `The kept merge did not run yet: ${words2}`;
+  }
+  function recordNoteMergeLandedInto(input2) {
+    const into = input2.into;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمجت «${title}» في ${into}.`;
+      case "cs":
+        return `„${title}“ sloučeno do větve ${into}.`;
+      case "de":
+        return `„${title}“ in ${into} zusammengeführt.`;
+      case "es":
+        return `Se fusionó «${title}» en ${into}.`;
+      case "fr":
+        return `« ${title} » fusionnée dans ${into}.`;
+      case "ja":
+        return `「${title}」を ${into} にマージしました。`;
+      case "ko":
+        return `"${title}"을(를) ${into}에 병합했어요.`;
+      case "pl":
+        return `Scalono „${title}” z gałęzią ${into}.`;
+      case "pt-BR":
+        return `Mesclou “${title}” em ${into}.`;
+      case "ru":
+        return `Слито «${title}» в ${into}.`;
+      case "vi":
+        return `Đã gộp “${title}” vào ${into}.`;
+      case "zh-Hans":
+        return `已将“${title}”合并到 ${into}。`;
+      case "zh-Hant":
+        return `已把「${title}」合併到 ${into}。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð "${title}" îñţö ${into}. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged "‬${title}‮" into ‬${into}‮.‬`;
+    }
+    return `Merged "${title}" into ${into}.`;
+  }
+  function recordNoteMergeMainChecksUnread(input2) {
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتعذّر قراءة فحوصات الفرع الهدف: ${problem}`;
+      case "cs":
+        return `Kontroly větve, do které míří práce, nelze přečíst: ${problem}`;
+      case "de":
+        return `Die Überprüfungen des Ziel-Branchs lassen sich nicht lesen: ${problem}`;
+      case "es":
+        return `No se pueden leer las comprobaciones de la rama de destino: ${problem}`;
+      case "fr":
+        return `Les vérifications de la branche cible ne peuvent pas être lues : ${problem}`;
+      case "ja":
+        return `取り込み先ブランチのチェックを読み取れません：${problem}`;
+      case "ko":
+        return `대상 분기의 검사를 읽을 수 없어요: ${problem}`;
+      case "pl":
+        return `Nie można odczytać kontroli gałęzi, do której trafia praca: ${problem}`;
+      case "pt-BR":
+        return `Não é possível ler as verificações do branch de destino: ${problem}`;
+      case "ru":
+        return `Не удаётся прочитать проверки ветки, в которую идёт работа: ${problem}`;
+      case "vi":
+        return `Không thể đọc các kiểm tra của nhánh đích: ${problem}`;
+      case "zh-Hans":
+        return `无法读取目标分支的检查：${problem}`;
+      case "zh-Hant":
+        return `無法讀取目標分支的檢查：${problem}`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķš öƒ ţĥé ƀŕáñçĥ ŵöŕķ ĝöéš îñţö çáññöţ ƀé ŕéáð: ${problem} ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The checks of the branch work goes into cannot be read: ‬${problem}`;
+    }
+    return `The checks of the branch work goes into cannot be read: ${problem}`;
+  }
+  function recordNoteMergeMergedOnHostOpen(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج ${change} على مستضيف المشروع. تبقى المهمة مفتوحة.`;
+      case "cs":
+        return `Změna ${change} sloučena u hostitele projektu. Úkol zůstává otevřený.`;
+      case "de":
+        return `${change} beim Host des Projekts zusammengeführt. Die Aufgabe bleibt offen.`;
+      case "es":
+        return `Se fusionó ${change} en el sitio que aloja el proyecto. La tarea sigue abierta.`;
+      case "fr":
+        return `${change} fusionnée chez l’hébergeur du projet. La tâche reste ouverte.`;
+      case "ja":
+        return `プロジェクトのホストで ${change} をマージしました。タスクは開いたままです。`;
+      case "ko":
+        return `프로젝트 호스트에서 ${change}을(를) 병합했어요. 작업은 열린 채로 남아요.`;
+      case "pl":
+        return `Scalono ${change} na hostingu projektu. Zadanie pozostaje otwarte.`;
+      case "pt-BR":
+        return `${change} mesclada no host do projeto. A tarefa continua aberta.`;
+      case "ru":
+        return `Слит ${change} на хостинге проекта. Задача остаётся открытой.`;
+      case "vi":
+        return `Đã gộp ${change} trên máy chủ dự án. Tác vụ vẫn mở.`;
+      case "zh-Hans":
+        return `已在项目的托管平台上合并 ${change}。任务保持打开。`;
+      case "zh-Hant":
+        return `已在專案的主機上合併 ${change}。任務保持開啟。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð ${change} öñ ţĥé þŕöĵéçţ'š ĥöšţ. Ţĥé ţášķ šţáýš öþéñ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged ‬${change}‮ on the project's host. The task stays open.‬`;
+    }
+    return `Merged ${change} on the project's host. The task stays open.`;
+  }
+  function recordNoteMergeMergedOnHostToldOpen(input2) {
+    const change = input2.change;
+    const told = input2.told;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج ${change} على مستضيف المشروع. ${told} تبقى المهمة مفتوحة.`;
+      case "cs":
+        return `Změna ${change} sloučena u hostitele projektu. ${told} Úkol zůstává otevřený.`;
+      case "de":
+        return `${change} beim Host des Projekts zusammengeführt. ${told} Die Aufgabe bleibt offen.`;
+      case "es":
+        return `Se fusionó ${change} en el sitio que aloja el proyecto. ${told} La tarea sigue abierta.`;
+      case "fr":
+        return `${change} fusionnée chez l’hébergeur du projet. ${told} La tâche reste ouverte.`;
+      case "ja":
+        return `プロジェクトのホストで ${change} をマージしました。${told}タスクは開いたままです。`;
+      case "ko":
+        return `프로젝트 호스트에서 ${change}을(를) 병합했어요. ${told} 작업은 열린 채로 남아요.`;
+      case "pl":
+        return `Scalono ${change} na hostingu projektu. ${told} Zadanie pozostaje otwarte.`;
+      case "pt-BR":
+        return `${change} mesclada no host do projeto. ${told} A tarefa continua aberta.`;
+      case "ru":
+        return `Слит ${change} на хостинге проекта. ${told} Задача остаётся открытой.`;
+      case "vi":
+        return `Đã gộp ${change} trên máy chủ dự án. ${told} Tác vụ vẫn mở.`;
+      case "zh-Hans":
+        return `已在项目的托管平台上合并 ${change}。${told} 任务保持打开。`;
+      case "zh-Hant":
+        return `已在專案的主機上合併 ${change}。${told}任務保持開啟。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð ${change} öñ ţĥé þŕöĵéçţ'š ĥöšţ. ${told} Ţĥé ţášķ šţáýš öþéñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged ‬${change}‮ on the project's host. ‬${told}‮ The task stays open.‬`;
+    }
+    return `Merged ${change} on the project's host. ${told} The task stays open.`;
+  }
+  function recordNoteMergeMergedOnOpen(input2) {
+    const change = input2.change;
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج ${change} على ${place}. تبقى المهمة مفتوحة.`;
+      case "cs":
+        return `Změna ${change} sloučena ve službě ${place}. Úkol zůstává otevřený.`;
+      case "de":
+        return `${change} auf ${place} zusammengeführt. Die Aufgabe bleibt offen.`;
+      case "es":
+        return `Se fusionó ${change} en ${place}. La tarea sigue abierta.`;
+      case "fr":
+        return `${change} fusionnée sur ${place}. La tâche reste ouverte.`;
+      case "ja":
+        return `${place} で ${change} をマージしました。タスクは開いたままです。`;
+      case "ko":
+        return `${place}에서 ${change}을(를) 병합했어요. 작업은 열린 채로 남아요.`;
+      case "pl":
+        return `Scalono ${change} w serwisie ${place}. Zadanie pozostaje otwarte.`;
+      case "pt-BR":
+        return `${change} mesclada no ${place}. A tarefa continua aberta.`;
+      case "ru":
+        return `Слит ${change} на ${place}. Задача остаётся открытой.`;
+      case "vi":
+        return `Đã gộp ${change} trên ${place}. Tác vụ vẫn mở.`;
+      case "zh-Hans":
+        return `已在 ${place} 上合并 ${change}。任务保持打开。`;
+      case "zh-Hant":
+        return `已在 ${place} 合併 ${change}。任務保持開啟。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð ${change} öñ ${place}. Ţĥé ţášķ šţáýš öþéñ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged ‬${change}‮ on ‬${place}‮. The task stays open.‬`;
+    }
+    return `Merged ${change} on ${place}. The task stays open.`;
+  }
+  function recordNoteMergeMergedOnToldOpen(input2) {
+    const change = input2.change;
+    const place = input2.place;
+    const told = input2.told;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج ${change} على ${place}. ${told} تبقى المهمة مفتوحة.`;
+      case "cs":
+        return `Změna ${change} sloučena ve službě ${place}. ${told} Úkol zůstává otevřený.`;
+      case "de":
+        return `${change} auf ${place} zusammengeführt. ${told} Die Aufgabe bleibt offen.`;
+      case "es":
+        return `Se fusionó ${change} en ${place}. ${told} La tarea sigue abierta.`;
+      case "fr":
+        return `${change} fusionnée sur ${place}. ${told} La tâche reste ouverte.`;
+      case "ja":
+        return `${place} で ${change} をマージしました。${told}タスクは開いたままです。`;
+      case "ko":
+        return `${place}에서 ${change}을(를) 병합했어요. ${told} 작업은 열린 채로 남아요.`;
+      case "pl":
+        return `Scalono ${change} w serwisie ${place}. ${told} Zadanie pozostaje otwarte.`;
+      case "pt-BR":
+        return `${change} mesclada no ${place}. ${told} A tarefa continua aberta.`;
+      case "ru":
+        return `Слит ${change} на ${place}. ${told} Задача остаётся открытой.`;
+      case "vi":
+        return `Đã gộp ${change} trên ${place}. ${told} Tác vụ vẫn mở.`;
+      case "zh-Hans":
+        return `已在 ${place} 上合并 ${change}。${told} 任务保持打开。`;
+      case "zh-Hant":
+        return `已在 ${place} 合併 ${change}。${told}任務保持開啟。`;
+      case "en-XA":
+        return `[Ṁéŕĝéð ${change} öñ ${place}. ${told} Ţĥé ţášķ šţáýš öþéñ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged ‬${change}‮ on ‬${place}‮. ‬${told}‮ The task stays open.‬`;
+    }
+    return `Merged ${change} on ${place}. ${told} The task stays open.`;
+  }
+  function recordNoteMergePullLeftOpenFiled(input2) {
+    const key = input2.key;
+    const problem = input2.problem;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما زال طلب السحب الخاص بها مفتوحًا حيث يُستضاف المشروع: ${problem}. بدأ Infinitary المهمة ${key} «${title}» لإغلاقه.`;
+      case "cs":
+        return `Jeho pull request je tam, kde projekt sídlí, stále otevřený: ${problem}. Infinitary spustilo úkol ${key} „${title}“, aby ho uzavřel.`;
+      case "de":
+        return `Ihr Pull Request ist dort, wo das Projekt liegt, noch offen: ${problem}. Infinitary hat ${key} „${title}“ gestartet, um ihn zu schließen.`;
+      case "es":
+        return `Su solicitud de incorporación de cambios sigue abierta donde se aloja el proyecto: ${problem}. Infinitary inició ${key} «${title}» para cerrarla.`;
+      case "fr":
+        return `Sa demande de tirage est toujours ouverte là où le projet est hébergé : ${problem}. Infinitary a démarré ${key} « ${title} » pour la fermer.`;
+      case "ja":
+        return `このタスクのプルリクエストは、プロジェクトの保管先でまだ開いています：${problem}。それを閉じるために Infinitary が ${key}「${title}」を開始しました。`;
+      case "ko":
+        return `끌어오기 요청이 프로젝트가 있는 곳에서 아직 열려 있어요: ${problem}. Infinitary가 이를 닫으려고 ${key} "${title}"을(를) 시작했어요.`;
+      case "pl":
+        return `Jego pull request jest nadal otwarty tam, gdzie znajduje się projekt: ${problem}. Infinitary uruchomiło zadanie ${key} „${title}”, aby go zamknąć.`;
+      case "pt-BR":
+        return `A solicitação de pull dela continua aberta onde o projeto fica: ${problem}. O Infinitary iniciou ${key} “${title}” para fechá-la.`;
+      case "ru":
+        return `Её пул-реквест всё ещё открыт там, где размещён проект: ${problem}. Infinitary запустил задачу ${key} «${title}», чтобы закрыть его.`;
+      case "vi":
+        return `Pull request của nó vẫn đang mở tại nơi lưu trữ dự án: ${problem}. Infinitary đã khởi chạy ${key} “${title}” để đóng nó.`;
+      case "zh-Hans":
+        return `它的拉取请求在项目托管处仍然开着：${problem}。Infinitary 已开始 ${key}“${title}”来关闭它。`;
+      case "zh-Hant":
+        return `它的 pull request 在專案所在處仍是開啟的：${problem}。Infinitary 已開始 ${key}「${title}」來關閉它。`;
+      case "en-XA":
+        return `[Îţš þûļļ ŕéǫûéšţ îš šţîļļ öþéñ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš: ${problem}. Îñƒîñîţáŕý šţáŕţéð ${key} "${title}" ţö çļöšé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its pull request is still open where the project lives: ‬${problem}‮. Infinitary started ‬${key}‮ "‬${title}‮" to close it.‬`;
+    }
+    return `Its pull request is still open where the project lives: ${problem}. Infinitary started ${key} "${title}" to close it.`;
+  }
+  function recordNoteMergePullLeftOpenStanding(input2) {
+    const key = input2.key;
+    const problem = input2.problem;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما زال طلب السحب الخاص بها مفتوحًا حيث يُستضاف المشروع: ${problem}. تعمل ${key} «${title}» على إغلاقه بالفعل.`;
+      case "cs":
+        return `Jeho pull request je tam, kde projekt sídlí, stále otevřený: ${problem}. Úkol ${key} „${title}“ ho už uzavírá.`;
+      case "de":
+        return `Ihr Pull Request ist dort, wo das Projekt liegt, noch offen: ${problem}. ${key} „${title}“ schließt ihn bereits.`;
+      case "es":
+        return `Su solicitud de incorporación de cambios sigue abierta donde se aloja el proyecto: ${problem}. ${key} «${title}» ya se está encargando de cerrarla.`;
+      case "fr":
+        return `Sa demande de tirage est toujours ouverte là où le projet est hébergé : ${problem}. ${key} « ${title} » est déjà en train de la fermer.`;
+      case "ja":
+        return `このタスクのプルリクエストは、プロジェクトの保管先でまだ開いています：${problem}。${key}「${title}」がすでに閉じようとしています。`;
+      case "ko":
+        return `끌어오기 요청이 프로젝트가 있는 곳에서 아직 열려 있어요: ${problem}. ${key} "${title}"이(가) 이미 닫고 있어요.`;
+      case "pl":
+        return `Jego pull request jest nadal otwarty tam, gdzie znajduje się projekt: ${problem}. Zadanie ${key} „${title}” już go zamyka.`;
+      case "pt-BR":
+        return `A solicitação de pull dela continua aberta onde o projeto fica: ${problem}. ${key} “${title}” já está fechando a solicitação.`;
+      case "ru":
+        return `Её пул-реквест всё ещё открыт там, где размещён проект: ${problem}. Задача ${key} «${title}» уже закрывает его.`;
+      case "vi":
+        return `Pull request của nó vẫn đang mở tại nơi lưu trữ dự án: ${problem}. ${key} “${title}” đang đóng nó.`;
+      case "zh-Hans":
+        return `它的拉取请求在项目托管处仍然开着：${problem}。${key}“${title}”已经在关闭它。`;
+      case "zh-Hant":
+        return `它的 pull request 在專案所在處仍是開啟的：${problem}。${key}「${title}」已在關閉它。`;
+      case "en-XA":
+        return `[Îţš þûļļ ŕéǫûéšţ îš šţîļļ öþéñ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš: ${problem}. ${key} "${title}" îš áļŕéáðý çļöšîñĝ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its pull request is still open where the project lives: ‬${problem}‮. ‬${key}‮ "‬${title}‮" is already closing it.‬`;
+    }
+    return `Its pull request is still open where the project lives: ${problem}. ${key} "${title}" is already closing it.`;
+  }
+  function recordNoteMergePullRepairClosed(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب السحب ${label} مغلق حيث يُستضاف المشروع.`;
+      case "cs":
+        return `Pull request ${label} je tam, kde projekt sídlí, uzavřený.`;
+      case "de":
+        return `Der Pull Request ${label} ist dort, wo das Projekt liegt, geschlossen.`;
+      case "es":
+        return `La solicitud de incorporación de cambios ${label} está cerrada donde se aloja el proyecto.`;
+      case "fr":
+        return `La demande de tirage ${label} est fermée là où le projet est hébergé.`;
+      case "ja":
+        return `プルリクエスト ${label} はプロジェクトの保管先で閉じられています。`;
+      case "ko":
+        return `프로젝트가 있는 곳에서 끌어오기 요청 ${label}이(가) 닫혔어요.`;
+      case "pl":
+        return `Pull request ${label} jest zamknięty tam, gdzie znajduje się projekt.`;
+      case "pt-BR":
+        return `A solicitação de pull ${label} está fechada onde o projeto fica.`;
+      case "ru":
+        return `Пул-реквест ${label} закрыт там, где размещён проект.`;
+      case "vi":
+        return `Pull request ${label} đã đóng tại nơi lưu trữ dự án.`;
+      case "zh-Hans":
+        return `拉取请求 ${label} 已在项目托管处关闭。`;
+      case "zh-Hant":
+        return `pull request ${label} 已在專案所在處關閉。`;
+      case "en-XA":
+        return `[Ţĥé þûļļ ŕéǫûéšţ ${label} îš çļöšéð ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The pull request ‬${label}‮ is closed where the project lives.‬`;
+    }
+    return `The pull request ${label} is closed where the project lives.`;
+  }
+  function recordNoteMergePullRepairMerged(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب السحب ${label} مدموج حيث يُستضاف المشروع.`;
+      case "cs":
+        return `Pull request ${label} je tam, kde projekt sídlí, sloučený.`;
+      case "de":
+        return `Der Pull Request ${label} ist dort, wo das Projekt liegt, zusammengeführt.`;
+      case "es":
+        return `La solicitud de incorporación de cambios ${label} está fusionada donde se aloja el proyecto.`;
+      case "fr":
+        return `La demande de tirage ${label} est fusionnée là où le projet est hébergé.`;
+      case "ja":
+        return `プルリクエスト ${label} はプロジェクトの保管先でマージされています。`;
+      case "ko":
+        return `프로젝트가 있는 곳에서 끌어오기 요청 ${label}이(가) 병합됐어요.`;
+      case "pl":
+        return `Pull request ${label} jest scalony tam, gdzie znajduje się projekt.`;
+      case "pt-BR":
+        return `A solicitação de pull ${label} está mesclada onde o projeto fica.`;
+      case "ru":
+        return `Пул-реквест ${label} слит там, где размещён проект.`;
+      case "vi":
+        return `Pull request ${label} đã được gộp tại nơi lưu trữ dự án.`;
+      case "zh-Hans":
+        return `拉取请求 ${label} 已在项目托管处合并。`;
+      case "zh-Hant":
+        return `pull request ${label} 已在專案所在處合併。`;
+      case "en-XA":
+        return `[Ţĥé þûļļ ŕéǫûéšţ ${label} îš ɱéŕĝéð ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The pull request ‬${label}‮ is merged where the project lives.‬`;
+    }
+    return `The pull request ${label} is merged where the project lives.`;
+  }
+  function recordNoteMergeQueuedEndedToo(input2) {
+    const names = input2.names;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت أيضًا موافقات الدمج المحفوظة لـ ${names}: ${why}.`;
+      case "cs":
+        return `Skončila i zachovaná schválení sloučení pro ${names}: ${why}.`;
+      case "de":
+        return `Die vorgemerkten Bestätigungen zum Zusammenführen von ${names} sind ebenfalls beendet: ${why}.`;
+      case "es":
+        return `Las aprobaciones de fusión pendientes de ${names} también terminaron: ${why}.`;
+      case "fr":
+        return `Les approbations de fusion conservées de ${names} ont aussi pris fin : ${why}.`;
+      case "ja":
+        return `${names} の保留中のマージ承認も終了しました：${why}。`;
+      case "ko":
+        return `${names}의 보관된 병합 승인도 끝났어요: ${why}.`;
+      case "pl":
+        return `Zachowane zatwierdzenia scalenia ${names} również przestały obowiązywać: ${why}.`;
+      case "pt-BR":
+        return `As aprovações de mesclagem guardadas para ${names} também terminaram: ${why}.`;
+      case "ru":
+        return `Сохранённые одобрения слияния ${names} тоже больше не действуют: ${why}.`;
+      case "vi":
+        return `Các phê duyệt gộp được giữ lại của ${names} cũng đã kết thúc: ${why}.`;
+      case "zh-Hans":
+        return `${names} 保留的合并批准也已结束：${why}。`;
+      case "zh-Hant":
+        return `${names} 保留的合併核准也已結束：${why}。`;
+      case "en-XA":
+        return `[Ţĥé ķéþţ ɱéŕĝé áþþŕöṽáļš öƒ ${names} éñðéð ţöö: ${why}. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The kept merge approvals of ‬${names}‮ ended too: ‬${why}‮.‬`;
+    }
+    return `The kept merge approvals of ${names} ended too: ${why}.`;
+  }
+  function recordNoteMergeQueuedGoesOn(input2) {
+    const change = input2.change;
+    const ended = input2.ended;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمضي الآن الموافقة المحفوظة على دمج ${change} بعد أن انتهت الموافقة على ${ended}.`;
+      case "cs":
+        return `Zachované schválení sloučení změny ${change} teď pokračuje, protože schválení pro ${ended} skončilo.`;
+      case "de":
+        return `Die vorgemerkte Bestätigung zum Zusammenführen von ${change} geht jetzt weiter, nachdem die Bestätigung von ${ended} beendet ist.`;
+      case "es":
+        return `La aprobación pendiente para fusionar ${change} sigue adelante ahora que terminó la aprobación de ${ended}.`;
+      case "fr":
+        return `L’approbation conservée pour fusionner ${change} reprend, maintenant que celle de ${ended} a pris fin.`;
+      case "ja":
+        return `${ended} の承認が終了したため、${change} をマージする保留中の承認が次に進みます。`;
+      case "ko":
+        return `${ended}의 승인이 끝나서 이제 ${change} 병합에 대한 보관된 승인이 이어서 진행돼요.`;
+      case "pl":
+        return `Zachowane zatwierdzenie scalenia ${change} idzie teraz dalej, bo zatwierdzenie ${ended} przestało obowiązywać.`;
+      case "pt-BR":
+        return `A aprovação guardada para mesclar ${change} segue agora que a aprovação para ${ended} terminou.`;
+      case "ru":
+        return `Теперь, когда одобрение слияния ${ended} больше не действует, в силу вступает сохранённое одобрение слияния ${change}.`;
+      case "vi":
+        return `Phê duyệt được giữ lại để gộp ${change} giờ tiếp tục, vì phê duyệt của ${ended} đã kết thúc.`;
+      case "zh-Hans":
+        return `${ended} 的批准已结束，合并 ${change} 的保留批准现在继续进行。`;
+      case "zh-Hant":
+        return `${ended} 的核准已結束，所以合併 ${change} 的保留核准現在繼續進行。`;
+      case "en-XA":
+        return `[Ţĥé ķéþţ áþþŕöṽáļ ţö ɱéŕĝé ${change} ĝöéš öñ ñöŵ ţĥáţ ţĥé áþþŕöṽáļ öƒ ${ended} éñðéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The kept approval to merge ‬${change}‮ goes on now that the approval of ‬${ended}‮ ended.‬`;
+    }
+    return `The kept approval to merge ${change} goes on now that the approval of ${ended} ended.`;
+  }
+  function recordNoteMergeQueuedRemovalFailed(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت إزالة موافقة الدمج المنتظرة: ${error2}`;
+      case "cs":
+        return `Schválení sloučení ve frontě se nepodařilo odebrat: ${error2}`;
+      case "de":
+        return `Die eingereihte Bestätigung zum Zusammenführen konnte nicht entfernt werden: ${error2}`;
+      case "es":
+        return `No se pudo quitar la aprobación de fusión en cola: ${error2}`;
+      case "fr":
+        return `Impossible de retirer l’approbation de fusion en attente : ${error2}`;
+      case "ja":
+        return `順番待ちのマージ承認を削除できませんでした：${error2}`;
+      case "ko":
+        return `대기열에 있던 병합 승인을 제거하지 못했어요: ${error2}`;
+      case "pl":
+        return `Nie udało się usunąć zatwierdzenia scalenia z kolejki: ${error2}`;
+      case "pt-BR":
+        return `Não foi possível remover a aprovação de mesclagem na fila: ${error2}`;
+      case "ru":
+        return `Не удалось удалить одобрение слияния, ждавшее в очереди: ${error2}`;
+      case "vi":
+        return `Không thể gỡ bỏ phê duyệt gộp đang xếp hàng: ${error2}`;
+      case "zh-Hans":
+        return `无法移除排队中的合并批准：${error2}`;
+      case "zh-Hant":
+        return `無法移除排入佇列的合併核准：${error2}`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ŕéɱöṽé ţĥé ǫûéûéð ɱéŕĝé áþþŕöṽáļ: ${error2} ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not remove the queued merge approval: ‬${error2}`;
+    }
+    return `Could not remove the queued merge approval: ${error2}`;
+  }
+  function recordNoteMergeRepairUnknownWaits(input2) {
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قرار الدمج المحفوظ ينتظر: أُعلن الإصلاح إلى ${head2} بأثر غير معروف، لذا يحسمه تقييم مستقل.`;
+      case "cs":
+        return `Zachované sloučení čeká: oprava na verzi ${head2} byla uvedena s neznámým dopadem, takže o ní rozhodne nezávislé posouzení.`;
+      case "de":
+        return `Das vorgemerkte Zusammenführen wartet: Die Reparatur bei ${head2} wurde mit unbekannter Auswirkung erklärt, deshalb entscheidet eine unabhängige Bewertung darüber.`;
+      case "es":
+        return `La fusión pendiente espera: la reparación que llevó a ${head2} se declaró con un impacto desconocido, así que la decide una evaluación independiente.`;
+      case "fr":
+        return `La fusion conservée attend : la réparation vers ${head2} a été déclarée avec un effet inconnu, une évaluation indépendante tranche donc.`;
+      case "ja":
+        return `保留中のマージは待機しています：${head2} への修復の影響が不明と宣言されたため、独立した評価で判断します。`;
+      case "ko":
+        return `보관된 병합이 기다려요: 버전 ${head2}의 수정이 영향을 알 수 없다고 선언되어 독립 평가가 결정해요.`;
+      case "pl":
+        return `Zachowane scalenie czeka: naprawę w wersji ${head2} zgłoszono z nieznanym wpływem na pracę, więc rozstrzygnie o niej niezależna ocena.`;
+      case "pt-BR":
+        return `A mesclagem guardada aguarda: o reparo em ${head2} foi declarado com impacto desconhecido, então uma avaliação independente decide.`;
+      case "ru":
+        return `Сохранённое слияние ждёт: исправление до версии ${head2} заявлено с неизвестным влиянием, поэтому решение примет независимая оценка.`;
+      case "vi":
+        return `Lệnh gộp được giữ lại đang chờ: bản sửa ở ${head2} được khai báo với tác động chưa rõ, nên một lượt đánh giá độc lập sẽ quyết định.`;
+      case "zh-Hans":
+        return `保留的合并在等待：对 ${head2} 的修复在声明时影响未知，因此由一次独立评估来决定。`;
+      case "zh-Hant":
+        return `保留的合併正在等待：對 ${head2} 的修復宣告為影響不明，所以由一項獨立評估來決定。`;
+      case "en-XA":
+        return `[Ţĥé ķéþţ ɱéŕĝé ŵáîţš: ţĥé ŕéþáîŕ ţö ${head2} ŵáš ðéçļáŕéð ŵîţĥ áñ ûñķñöŵñ îɱþáçţ, šö áñ îñðéþéñðéñţ áššéššɱéñţ ðéçîðéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The kept merge waits: the repair to ‬${head2}‮ was declared with an unknown impact, so an independent assessment decides it.‬`;
+    }
+    return `The kept merge waits: the repair to ${head2} was declared with an unknown impact, so an independent assessment decides it.`;
+  }
+  function recordNoteMergeReviewStarted(input2) {
+    const at = input2.at;
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ التطبيق المراجعة ${key} للنسخة ${at}`;
+      case "cs":
+        return `aplikace spustila posouzení ${key} verze ${at}`;
+      case "de":
+        return `die App hat Review ${key} von Version ${at} gestartet`;
+      case "es":
+        return `la app inició la revisión ${key} de la versión ${at}`;
+      case "fr":
+        return `l’app a lancé la revue ${key} de la version ${at}`;
+      case "ja":
+        return `アプリがバージョン ${at} のレビュー ${key} を開始しました`;
+      case "ko":
+        return `앱이 버전 ${at}의 검토 ${key}을(를) 시작했어요`;
+      case "pl":
+        return `aplikacja rozpoczęła recenzję ${key} wersji ${at}`;
+      case "pt-BR":
+        return `o app iniciou a revisão ${key} da versão ${at}`;
+      case "ru":
+        return `приложение запустило ревью ${key} версии ${at}`;
+      case "vi":
+        return `ứng dụng đã bắt đầu lượt rà soát ${key} cho phiên bản ${at}`;
+      case "zh-Hans":
+        return `应用已开始对版本 ${at} 进行审查 ${key}`;
+      case "zh-Hant":
+        return `應用程式已針對版本 ${at} 開始審查 ${key}`;
+      case "en-XA":
+        return `[ţĥé áþþ šţáŕţéð ŕéṽîéŵ ${key} öƒ ṽéŕšîöñ ${at} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the app started review ‬${key}‮ of version ‬${at}`;
+    }
+    return `the app started review ${key} of version ${at}`;
+  }
+  function recordNoteMergeReviewStartedNewer(input2) {
+    const at = input2.at;
+    const key = input2.key;
+    const newer = input2.newer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ التطبيق المراجعة ${key} للنسخة ${at}، وهي أحدث من ${newer} في بطاقة الدمج`;
+      case "cs":
+        return `aplikace spustila posouzení ${key} verze ${at}, novější než ${newer} na kartě sloučení`;
+      case "de":
+        return `die App hat Review ${key} von Version ${at} gestartet, neuer als ${newer} auf der Karte zum Zusammenführen`;
+      case "es":
+        return `la app inició la revisión ${key} de la versión ${at}, más reciente que ${newer} de la tarjeta de fusión`;
+      case "fr":
+        return `l’app a lancé la revue ${key} de la version ${at}, plus récente que ${newer} sur la carte de fusion`;
+      case "ja":
+        return `アプリがバージョン ${at} のレビュー ${key} を開始しました。マージカードの ${newer} より新しいバージョンです`;
+      case "ko":
+        return `앱이 병합 카드의 ${newer}보다 새로운 버전 ${at}의 검토 ${key}을(를) 시작했어요`;
+      case "pl":
+        return `aplikacja rozpoczęła recenzję ${key} wersji ${at}, nowszej niż ${newer} na karcie scalenia`;
+      case "pt-BR":
+        return `o app iniciou a revisão ${key} da versão ${at}, mais recente que ${newer} no cartão de mesclagem`;
+      case "ru":
+        return `приложение запустило ревью ${key} версии ${at}, более новой, чем ${newer} на карточке слияния`;
+      case "vi":
+        return `ứng dụng đã bắt đầu lượt rà soát ${key} cho phiên bản ${at}, mới hơn ${newer} trên thẻ gộp`;
+      case "zh-Hans":
+        return `应用已开始对版本 ${at} 进行审查 ${key}，它比合并卡片上的 ${newer} 更新`;
+      case "zh-Hant":
+        return `應用程式已針對版本 ${at} 開始審查 ${key}，比合併卡片上的 ${newer} 更新`;
+      case "en-XA":
+        return `[ţĥé áþþ šţáŕţéð ŕéṽîéŵ ${key} öƒ ṽéŕšîöñ ${at}, ñéŵéŕ ţĥáñ ${newer} öñ ţĥé ɱéŕĝé çáŕð ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the app started review ‬${key}‮ of version ‬${at}‮, newer than ‬${newer}‮ on the merge card‬`;
+    }
+    return `the app started review ${key} of version ${at}, newer than ${newer} on the merge card`;
+  }
+  function recordNoteMergeReviewStartedNewerUncommitted(input2) {
+    const at = input2.at;
+    const key = input2.key;
+    const newer = input2.newer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ التطبيق المراجعة ${key} للنسخة ${at}، وهي أحدث من ${newer} في بطاقة الدمج؛ ولا تتضمن التعديلات غير المودَعة بعد`;
+      case "cs":
+        return `aplikace spustila posouzení ${key} verze ${at}, novější než ${newer} na kartě sloučení; úpravy, které ještě nejsou commitnuté, v něm nejsou`;
+      case "de":
+        return `die App hat Review ${key} von Version ${at} gestartet, neuer als ${newer} auf der Karte zum Zusammenführen; noch nicht übernommene Änderungen sind nicht enthalten`;
+      case "es":
+        return `la app inició la revisión ${key} de la versión ${at}, más reciente que ${newer} de la tarjeta de fusión; los cambios aún sin confirmar no están incluidos`;
+      case "fr":
+        return `l’app a lancé la revue ${key} de la version ${at}, plus récente que ${newer} sur la carte de fusion ; les modifications pas encore commitées n’y figurent pas`;
+      case "ja":
+        return `アプリがバージョン ${at} のレビュー ${key} を開始しました。マージカードの ${newer} より新しいバージョンです。まだコミットされていない変更は含まれていません`;
+      case "ko":
+        return `앱이 병합 카드의 ${newer}보다 새로운 버전 ${at}의 검토 ${key}을(를) 시작했어요. 아직 커밋하지 않은 수정 사항은 포함되지 않아요`;
+      case "pl":
+        return `aplikacja rozpoczęła recenzję ${key} wersji ${at}, nowszej niż ${newer} na karcie scalenia; zmiany bez commita nie są w niej uwzględnione`;
+      case "pt-BR":
+        return `o app iniciou a revisão ${key} da versão ${at}, mais recente que ${newer} no cartão de mesclagem; as edições ainda sem commit não estão nela`;
+      case "ru":
+        return `приложение запустило ревью ${key} версии ${at}, более новой, чем ${newer} на карточке слияния; незакоммиченные правки в него не входят`;
+      case "vi":
+        return `ứng dụng đã bắt đầu lượt rà soát ${key} cho phiên bản ${at}, mới hơn ${newer} trên thẻ gộp; các chỉnh sửa chưa commit không nằm trong đó`;
+      case "zh-Hans":
+        return `应用已开始对版本 ${at} 进行审查 ${key}，它比合并卡片上的 ${newer} 更新；尚未提交的改动不在其中`;
+      case "zh-Hant":
+        return `應用程式已針對版本 ${at} 開始審查 ${key}，比合併卡片上的 ${newer} 更新；尚未提交的編輯不包含在內`;
+      case "en-XA":
+        return `[ţĥé áþþ šţáŕţéð ŕéṽîéŵ ${key} öƒ ṽéŕšîöñ ${at}, ñéŵéŕ ţĥáñ ${newer} öñ ţĥé ɱéŕĝé çáŕð; éðîţš ñöţ ýéţ çöɱɱîţţéð áŕé ñöţ îñ îţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the app started review ‬${key}‮ of version ‬${at}‮, newer than ‬${newer}‮ on the merge card; edits not yet committed are not in it‬`;
+    }
+    return `the app started review ${key} of version ${at}, newer than ${newer} on the merge card; edits not yet committed are not in it`;
+  }
+  function recordNoteMergeReviewStartedUncommitted(input2) {
+    const at = input2.at;
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ التطبيق المراجعة ${key} للنسخة ${at}؛ ولا تتضمن التعديلات غير المودَعة بعد`;
+      case "cs":
+        return `aplikace spustila posouzení ${key} verze ${at}; úpravy, které ještě nejsou commitnuté, v něm nejsou`;
+      case "de":
+        return `die App hat Review ${key} von Version ${at} gestartet; noch nicht übernommene Änderungen sind nicht enthalten`;
+      case "es":
+        return `la app inició la revisión ${key} de la versión ${at}; los cambios aún sin confirmar no están incluidos`;
+      case "fr":
+        return `l’app a lancé la revue ${key} de la version ${at} ; les modifications pas encore commitées n’y figurent pas`;
+      case "ja":
+        return `アプリがバージョン ${at} のレビュー ${key} を開始しました。まだコミットされていない変更は含まれていません`;
+      case "ko":
+        return `앱이 버전 ${at}의 검토 ${key}을(를) 시작했어요. 아직 커밋하지 않은 수정 사항은 포함되지 않아요`;
+      case "pl":
+        return `aplikacja rozpoczęła recenzję ${key} wersji ${at}; zmiany bez commita nie są w niej uwzględnione`;
+      case "pt-BR":
+        return `o app iniciou a revisão ${key} da versão ${at}; as edições ainda sem commit não estão nela`;
+      case "ru":
+        return `приложение запустило ревью ${key} версии ${at}; незакоммиченные правки в него не входят`;
+      case "vi":
+        return `ứng dụng đã bắt đầu lượt rà soát ${key} cho phiên bản ${at}; các chỉnh sửa chưa commit không nằm trong đó`;
+      case "zh-Hans":
+        return `应用已开始对版本 ${at} 进行审查 ${key}；尚未提交的改动不在其中`;
+      case "zh-Hant":
+        return `應用程式已針對版本 ${at} 開始審查 ${key}；尚未提交的編輯不包含在內`;
+      case "en-XA":
+        return `[ţĥé áþþ šţáŕţéð ŕéṽîéŵ ${key} öƒ ṽéŕšîöñ ${at}; éðîţš ñöţ ýéţ çöɱɱîţţéð áŕé ñöţ îñ îţ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the app started review ‬${key}‮ of version ‬${at}‮; edits not yet committed are not in it‬`;
+    }
+    return `the app started review ${key} of version ${at}; edits not yet committed are not in it`;
+  }
+  function recordNoteMergeSentEarlierIn(input2) {
+    const change = input2.change;
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجح الدمج الذي أُرسل سابقًا لـ ${change} على ${place}.`;
+      case "cs":
+        return `Dříve odeslané sloučení změny ${change} proběhlo ve službě ${place}.`;
+      case "de":
+        return `Das zuvor angeforderte Zusammenführen von ${change} ist auf ${place} erfolgt.`;
+      case "es":
+        return `La fusión de ${change} enviada antes se completó en ${place}.`;
+      case "fr":
+        return `La fusion de ${change} envoyée plus tôt est passée sur ${place}.`;
+      case "ja":
+        return `先に送った ${change} のマージが ${place} で完了しました。`;
+      case "ko":
+        return `앞서 보낸 ${change}의 병합이 ${place}에서 반영됐어요.`;
+      case "pl":
+        return `Wysłane wcześniej scalenie ${change} zostało wykonane w serwisie ${place}.`;
+      case "pt-BR":
+        return `A mesclagem de ${change} enviada antes entrou no ${place}.`;
+      case "ru":
+        return `Отправленное ранее слияние ${change} прошло на ${place}.`;
+      case "vi":
+        return `Lệnh gộp ${change} đã gửi trước đó đã được thực hiện trên ${place}.`;
+      case "zh-Hans":
+        return `之前发出的 ${change} 合并已在 ${place} 上完成。`;
+      case "zh-Hant":
+        return `先前送出的 ${change} 合併已在 ${place} 完成。`;
+      case "en-XA":
+        return `[Ţĥé ɱéŕĝé šéñţ éáŕļîéŕ öƒ ${change} ŵéñţ îñ öñ ${place}. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The merge sent earlier of ‬${change}‮ went in on ‬${place}‮.‬`;
+    }
+    return `The merge sent earlier of ${change} went in on ${place}.`;
+  }
+  function recordNoteMergeSentEarlierInHost(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجح الدمج الذي أُرسل سابقًا لـ ${change} على مستضيف المشروع.`;
+      case "cs":
+        return `Dříve odeslané sloučení změny ${change} proběhlo u hostitele projektu.`;
+      case "de":
+        return `Das zuvor angeforderte Zusammenführen von ${change} ist beim Host des Projekts erfolgt.`;
+      case "es":
+        return `La fusión de ${change} enviada antes se completó en el sitio que aloja el proyecto.`;
+      case "fr":
+        return `La fusion de ${change} envoyée plus tôt est passée chez l’hébergeur du projet.`;
+      case "ja":
+        return `先に送った ${change} のマージがプロジェクトのホストで完了しました。`;
+      case "ko":
+        return `앞서 보낸 ${change}의 병합이 프로젝트 호스트에서 반영됐어요.`;
+      case "pl":
+        return `Wysłane wcześniej scalenie ${change} zostało wykonane na hostingu projektu.`;
+      case "pt-BR":
+        return `A mesclagem de ${change} enviada antes entrou no host do projeto.`;
+      case "ru":
+        return `Отправленное ранее слияние ${change} прошло на хостинге проекта.`;
+      case "vi":
+        return `Lệnh gộp ${change} đã gửi trước đó đã được thực hiện trên máy chủ dự án.`;
+      case "zh-Hans":
+        return `之前发出的 ${change} 合并已在项目的托管平台上完成。`;
+      case "zh-Hant":
+        return `先前送出的 ${change} 合併已在專案的主機上完成。`;
+      case "en-XA":
+        return `[Ţĥé ɱéŕĝé šéñţ éáŕļîéŕ öƒ ${change} ŵéñţ îñ öñ ţĥé þŕöĵéçţ'š ĥöšţ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The merge sent earlier of ‬${change}‮ went in on the project's host.‬`;
+    }
+    return `The merge sent earlier of ${change} went in on the project's host.`;
+  }
+  function recordNoteMergeSentEarlierInHostTold(input2) {
+    const change = input2.change;
+    const told = input2.told;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجح الدمج الذي أُرسل سابقًا لـ ${change} على مستضيف المشروع. ${told}`;
+      case "cs":
+        return `Dříve odeslané sloučení změny ${change} proběhlo u hostitele projektu. ${told}`;
+      case "de":
+        return `Das zuvor angeforderte Zusammenführen von ${change} ist beim Host des Projekts erfolgt. ${told}`;
+      case "es":
+        return `La fusión de ${change} enviada antes se completó en el sitio que aloja el proyecto. ${told}`;
+      case "fr":
+        return `La fusion de ${change} envoyée plus tôt est passée chez l’hébergeur du projet. ${told}`;
+      case "ja":
+        return `先に送った ${change} のマージがプロジェクトのホストで完了しました。${told}`;
+      case "ko":
+        return `앞서 보낸 ${change}의 병합이 프로젝트 호스트에서 반영됐어요. ${told}`;
+      case "pl":
+        return `Wysłane wcześniej scalenie ${change} zostało wykonane na hostingu projektu. ${told}`;
+      case "pt-BR":
+        return `A mesclagem de ${change} enviada antes entrou no host do projeto. ${told}`;
+      case "ru":
+        return `Отправленное ранее слияние ${change} прошло на хостинге проекта. ${told}`;
+      case "vi":
+        return `Lệnh gộp ${change} đã gửi trước đó đã được thực hiện trên máy chủ dự án. ${told}`;
+      case "zh-Hans":
+        return `之前发出的 ${change} 合并已在项目的托管平台上完成。${told}`;
+      case "zh-Hant":
+        return `先前送出的 ${change} 合併已在專案的主機上完成。${told}`;
+      case "en-XA":
+        return `[Ţĥé ɱéŕĝé šéñţ éáŕļîéŕ öƒ ${change} ŵéñţ îñ öñ ţĥé þŕöĵéçţ'š ĥöšţ. ${told} ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The merge sent earlier of ‬${change}‮ went in on the project's host. ‬${told}`;
+    }
+    return `The merge sent earlier of ${change} went in on the project's host. ${told}`;
+  }
+  function recordNoteMergeSentEarlierInTold(input2) {
+    const change = input2.change;
+    const place = input2.place;
+    const told = input2.told;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجح الدمج الذي أُرسل سابقًا لـ ${change} على ${place}. ${told}`;
+      case "cs":
+        return `Dříve odeslané sloučení změny ${change} proběhlo ve službě ${place}. ${told}`;
+      case "de":
+        return `Das zuvor angeforderte Zusammenführen von ${change} ist auf ${place} erfolgt. ${told}`;
+      case "es":
+        return `La fusión de ${change} enviada antes se completó en ${place}. ${told}`;
+      case "fr":
+        return `La fusion de ${change} envoyée plus tôt est passée sur ${place}. ${told}`;
+      case "ja":
+        return `先に送った ${change} のマージが ${place} で完了しました。${told}`;
+      case "ko":
+        return `앞서 보낸 ${change}의 병합이 ${place}에서 반영됐어요. ${told}`;
+      case "pl":
+        return `Wysłane wcześniej scalenie ${change} zostało wykonane w serwisie ${place}. ${told}`;
+      case "pt-BR":
+        return `A mesclagem de ${change} enviada antes entrou no ${place}. ${told}`;
+      case "ru":
+        return `Отправленное ранее слияние ${change} прошло на ${place}. ${told}`;
+      case "vi":
+        return `Lệnh gộp ${change} đã gửi trước đó đã được thực hiện trên ${place}. ${told}`;
+      case "zh-Hans":
+        return `之前发出的 ${change} 合并已在 ${place} 上完成。${told}`;
+      case "zh-Hant":
+        return `先前送出的 ${change} 合併已在 ${place} 完成。${told}`;
+      case "en-XA":
+        return `[Ţĥé ɱéŕĝé šéñţ éáŕļîéŕ öƒ ${change} ŵéñţ îñ öñ ${place}. ${told} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The merge sent earlier of ‬${change}‮ went in on ‬${place}‮. ‬${told}`;
+    }
+    return `The merge sent earlier of ${change} went in on ${place}. ${told}`;
+  }
+  function recordNoteMergeStoryChangedAfterClick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت القصة بعد نقرة الدمج؛ يحمل الدمج أحدث قصة.`;
+      case "cs":
+        return `Příběh se po kliknutí na sloučení změnil; sloučení nese nejnovější příběh.`;
+      case "de":
+        return `Die Geschichte hat sich nach dem Klick zum Zusammenführen geändert; das Zusammenführen übernimmt die neueste Geschichte.`;
+      case "es":
+        return `La historia cambió después del clic en fusionar; la fusión lleva la historia más reciente.`;
+      case "fr":
+        return `Le récit a changé après le clic de fusion ; la fusion emporte le récit le plus récent.`;
+      case "ja":
+        return `マージのクリックの後にストーリーが変わりました。マージには最新のストーリーが使われます。`;
+      case "ko":
+        return `병합을 클릭한 뒤 스토리가 바뀌었어요. 병합에는 최신 스토리가 담겨요.`;
+      case "pl":
+        return `Opis zmiany zmienił się po kliknięciu scalenia; scalenie zawiera najnowszy opis zmiany.`;
+      case "pt-BR":
+        return `A história mudou depois do clique de mesclagem; a mesclagem leva a história mais recente.`;
+      case "ru":
+        return `История изменилась после нажатия кнопки слияния; слияние идёт с самой новой историей.`;
+      case "vi":
+        return `Bản mô tả đã thay đổi sau lần nhấn gộp; lệnh gộp mang theo bản mô tả mới nhất.`;
+      case "zh-Hans":
+        return `点击合并后，改动说明有了变化；合并会带上最新的改动说明。`;
+      case "zh-Hant":
+        return `點選合併後變更說明有了更動；合併會帶上最新的變更說明。`;
+      case "en-XA":
+        return `[Ţĥé šţöŕý çĥáñĝéð áƒţéŕ ţĥé ɱéŕĝé çļîçķ; ţĥé ɱéŕĝé çáŕŕîéš ţĥé ñéŵéšţ šţöŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The story changed after the merge click; the merge carries the newest story.‬`;
+    }
+    return `The story changed after the merge click; the merge carries the newest story.`;
+  }
+  function recordNoteMergeToldNewerHost(input2) {
+    const approved = input2.approved;
+    const newer = input2.newer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دمج مستضيف المشروع النسخة ${newer}، لا النسخة الموافَق عليها ${approved}: وصل دفع بعد الموافقة على الدمج، فدُمج عمله دون موافقة. ويُبلغ سطر الدمج في المهمة القبطان بذلك.`;
+      case "cs":
+        return `Hostitel sloučil verzi ${newer}, ne schválenou verzi ${approved}: po schválení sloučení přišel push a jeho práce je sloučena bez schválení. Řádek sloučení úkolu to kapitánovi oznamuje.`;
+      case "de":
+        return `Der Host hat Version ${newer} zusammengeführt, nicht die bestätigte Version ${approved}: Nach der Bestätigung des Zusammenführens kam ein Push an, und dessen Arbeit ist ohne Bestätigung zusammengeführt. Die Aufgabe weist den Kapitän in ihrer Zeile zum Zusammenführen darauf hin.`;
+      case "es":
+        return `El sitio que aloja el proyecto fusionó la versión ${newer}, no la versión aprobada ${approved}: llegó un envío después de que se aprobara la fusión, y su trabajo se fusionó sin aprobación. La línea de fusión de la tarea se lo indica al capitán.`;
+      case "fr":
+        return `L’hébergeur a fusionné la version ${newer}, et non la version approuvée ${approved} : une version a été poussée après l’approbation de la fusion, et son travail est fusionné sans approbation. La ligne de fusion de la tâche l’indique au capitaine.`;
+      case "ja":
+        return `プロジェクトのホストは承認済みのバージョン ${approved} ではなく、バージョン ${newer} をマージしました：マージの承認後にプッシュがあり、その作業は承認なしでマージされています。タスクのマージの行であなたにお知らせします。`;
+      case "ko":
+        return `호스트가 승인된 버전 ${approved}이(가) 아닌 버전 ${newer}을(를) 병합했어요: 병합이 승인된 뒤 푸시가 들어와 그 작업이 승인 없이 병합됐어요. 작업의 병합 줄에서 선장님께 알려요.`;
+      case "pl":
+        return `Hosting projektu scalił wersję ${newer}, a nie zatwierdzoną wersję ${approved}: po zatwierdzeniu scalenia nastąpiło wypchnięcie, a jego praca została scalona bez zatwierdzenia. Informuje cię o tym wiersz scalenia w zadaniu.`;
+      case "pt-BR":
+        return `O host mesclou a versão ${newer}, não a versão aprovada ${approved}: um push chegou depois que a mesclagem foi aprovada, e o trabalho dele foi mesclado sem aprovação. A linha de mesclagem da tarefa avisa o capitão.`;
+      case "ru":
+        return `Хостинг проекта слил версию ${newer}, а не одобренную версию ${approved}: отправка пришла после одобрения слияния, и её работа слита без одобрения. Строка слияния задачи сообщает об этом капитану.`;
+      case "vi":
+        return `Máy chủ dự án đã gộp phiên bản ${newer}, không phải phiên bản đã duyệt ${approved}: một lần đẩy lên đã đến sau khi lệnh gộp được duyệt, và công việc của lần đẩy đó đã được gộp mà không có phê duyệt. Dòng gộp của tác vụ sẽ báo cho thuyền trưởng.`;
+      case "zh-Hans":
+        return `托管平台合并的是版本 ${newer}，而不是批准的版本 ${approved}：合并获批后又有一次推送，它的工作未经批准就被合并了。任务的合并那一行会告诉船长。`;
+      case "zh-Hant":
+        return `專案的主機合併的是版本 ${newer}，而不是核准的版本 ${approved}：合併核准後又有一次推送，它的工作未經核准就被合併了。任務的合併紀錄會告知船長。`;
+      case "en-XA":
+        return `[Ţĥé ĥöšţ ɱéŕĝéð ṽéŕšîöñ ${newer}, ñöţ ţĥé áþþŕöṽéð ṽéŕšîöñ ${approved}: á þûšĥ ļáñðéð áƒţéŕ ţĥé ɱéŕĝé ŵáš áþþŕöṽéð, áñð îţš ŵöŕķ îš ɱéŕĝéð ŵîţĥöûţ áþþŕöṽáļ. Ţĥé ţášķ'š ɱéŕĝé ļîñé ţéļļš ţĥé çáþţáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The host merged version ‬${newer}‮, not the approved version ‬${approved}‮: a push landed after the merge was approved, and its work is merged without approval. The task's merge line tells the captain.‬`;
+    }
+    return `The host merged version ${newer}, not the approved version ${approved}: a push landed after the merge was approved, and its work is merged without approval. The task's merge line tells the captain.`;
+  }
+  function recordNoteMergeToldNewerOn(input2) {
+    const approved = input2.approved;
+    const newer = input2.newer;
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دمج ${place} النسخة ${newer}، لا النسخة الموافَق عليها ${approved}: وصل دفع بعد الموافقة على الدمج، فدُمج عمله دون موافقة. ويُبلغ سطر الدمج في المهمة القبطان بذلك.`;
+      case "cs":
+        return `Služba ${place} sloučila verzi ${newer}, ne schválenou verzi ${approved}: po schválení sloučení přišel push a jeho práce je sloučena bez schválení. Řádek sloučení úkolu to kapitánovi oznamuje.`;
+      case "de":
+        return `${place} hat Version ${newer} zusammengeführt, nicht die bestätigte Version ${approved}: Nach der Bestätigung des Zusammenführens kam ein Push an, und dessen Arbeit ist ohne Bestätigung zusammengeführt. Die Aufgabe weist den Kapitän in ihrer Zeile zum Zusammenführen darauf hin.`;
+      case "es":
+        return `${place} fusionó la versión ${newer}, no la versión aprobada ${approved}: llegó un envío después de que se aprobara la fusión, y su trabajo se fusionó sin aprobación. La línea de fusión de la tarea se lo indica al capitán.`;
+      case "fr":
+        return `${place} a fusionné la version ${newer}, et non la version approuvée ${approved} : une version a été poussée après l’approbation de la fusion, et son travail est fusionné sans approbation. La ligne de fusion de la tâche l’indique au capitaine.`;
+      case "ja":
+        return `${place} は承認済みのバージョン ${approved} ではなく、バージョン ${newer} をマージしました：マージの承認後にプッシュがあり、その作業は承認なしでマージされています。タスクのマージの行であなたにお知らせします。`;
+      case "ko":
+        return `${place}에서 승인된 버전 ${approved}이(가) 아닌 버전 ${newer}을(를) 병합했어요: 병합이 승인된 뒤 푸시가 들어와 그 작업이 승인 없이 병합됐어요. 작업의 병합 줄에서 선장님께 알려요.`;
+      case "pl":
+        return `Serwis ${place} scalił wersję ${newer}, a nie zatwierdzoną wersję ${approved}: po zatwierdzeniu scalenia nastąpiło wypchnięcie, a jego praca została scalona bez zatwierdzenia. Informuje cię o tym wiersz scalenia w zadaniu.`;
+      case "pt-BR":
+        return `O ${place} mesclou a versão ${newer}, não a versão aprovada ${approved}: um push chegou depois que a mesclagem foi aprovada, e o trabalho dele foi mesclado sem aprovação. A linha de mesclagem da tarefa avisa o capitão.`;
+      case "ru":
+        return `${place} слил версию ${newer}, а не одобренную версию ${approved}: отправка пришла после одобрения слияния, и её работа слита без одобрения. Строка слияния задачи сообщает об этом капитану.`;
+      case "vi":
+        return `${place} đã gộp phiên bản ${newer}, không phải phiên bản đã duyệt ${approved}: một lần đẩy lên đã đến sau khi lệnh gộp được duyệt, và công việc của lần đẩy đó đã được gộp mà không có phê duyệt. Dòng gộp của tác vụ sẽ báo cho thuyền trưởng.`;
+      case "zh-Hans":
+        return `${place} 合并的是版本 ${newer}，而不是批准的版本 ${approved}：合并获批后又有一次推送，它的工作未经批准就被合并了。任务的合并那一行会告诉船长。`;
+      case "zh-Hant":
+        return `${place} 合併的是版本 ${newer}，而不是核准的版本 ${approved}：合併核准後又有一次推送，它的工作未經核准就被合併了。任務的合併紀錄會告知船長。`;
+      case "en-XA":
+        return `[${place} ɱéŕĝéð ṽéŕšîöñ ${newer}, ñöţ ţĥé áþþŕöṽéð ṽéŕšîöñ ${approved}: á þûšĥ ļáñðéð áƒţéŕ ţĥé ɱéŕĝé ŵáš áþþŕöṽéð, áñð îţš ŵöŕķ îš ɱéŕĝéð ŵîţĥöûţ áþþŕöṽáļ. Ţĥé ţášķ'š ɱéŕĝé ļîñé ţéļļš ţĥé çáþţáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${place}‮ merged version ‬${newer}‮, not the approved version ‬${approved}‮: a push landed after the merge was approved, and its work is merged without approval. The task's merge line tells the captain.‬`;
+    }
+    return `${place} merged version ${newer}, not the approved version ${approved}: a push landed after the merge was approved, and its work is merged without approval. The task's merge line tells the captain.`;
+  }
+  function recordNoteMergeTookNotIn(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${words2} لم ينجح الدمج الذي أجراه، لذا يعيد قرار الدمج المحفوظ تشغيل كل الفحوصات، ولا يرسله مجددًا إلا حيث تنجح.`;
+      case "cs":
+        return `${words2} Sloučení, které přijal, neproběhlo, takže zachované sloučení znovu spustí všechny kontroly a znovu ho odešle jen tam, kde projdou.`;
+      case "de":
+        return `${words2} Das vom Host angenommene Zusammenführen ist nicht durchgegangen, deshalb führt das vorgemerkte Zusammenführen alle Überprüfungen erneut aus und sendet es erst erneut, wenn sie erfolgreich sind.`;
+      case "es":
+        return `${words2} La fusión que intentó no se completó, así que la fusión pendiente vuelve a ejecutar todas las comprobaciones y solo la vuelve a enviar si se superan.`;
+      case "fr":
+        return `${words2} La fusion tentée n’est pas passée : la fusion conservée relance donc toutes les vérifications et ne la renvoie que là où elles réussissent.`;
+      case "ja":
+        return `${words2}行ったマージは完了しなかったため、保留中のマージはすべてのチェックをもう一度実行し、合格したものだけを再送します。`;
+      case "ko":
+        return `${words2} 호스트가 받은 병합이 반영되지 않아서, 보관된 병합은 모든 검사를 다시 실행하고 통과한 경우에만 다시 보내요.`;
+      case "pl":
+        return `${words2} Podjęte scalenie nie zostało wykonane, więc zachowane scalenie ponownie uruchamia wszystkie kontrole i wyśle je ponownie tylko wtedy, gdy zostaną zaliczone.`;
+      case "pt-BR":
+        return `${words2} A mesclagem que ela fez não entrou, então a mesclagem guardada roda todas as verificações de novo e só a envia de novo onde elas passarem.`;
+      case "ru":
+        return `${words2} Начатое слияние не прошло, поэтому сохранённое слияние снова выполняет все проверки и отправляет слияние повторно, только если они пройдены.`;
+      case "vi":
+        return `${words2} Lần gộp đã thực hiện không vào được, nên lệnh gộp được giữ lại chạy lại mọi kiểm tra và chỉ gửi lại khi các kiểm tra đạt.`;
+      case "zh-Hans":
+        return `${words2} 托管平台接受的合并没有完成，因此保留的合并会重新运行每项检查，只在检查通过时才再次发送。`;
+      case "zh-Hant":
+        return `${words2} 它接受的合併沒有完成，所以保留的合併會重新執行每項檢查，只在檢查通過時再次送出。`;
+      case "en-XA":
+        return `[${words2} Ţĥé ɱéŕĝé îţ ţööķ ðîð ñöţ ĝö îñ, šö ţĥé ķéþţ ɱéŕĝé ŕûñš éṽéŕý çĥéçķ áĝáîñ áñð šéñðš îţ áĝáîñ öñļý ŵĥéŕé ţĥéý þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${words2}‮ The merge it took did not go in, so the kept merge runs every check again and sends it again only where they pass.‬`;
+    }
+    return `${words2} The merge it took did not go in, so the kept merge runs every check again and sends it again only where they pass.`;
+  }
+  function recordNoteMergeTookNotInPeriod(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${words2}. لم ينجح الدمج الذي أجراه، لذا يعيد قرار الدمج المحفوظ تشغيل كل الفحوصات، ولا يرسله مجددًا إلا حيث تنجح.`;
+      case "cs":
+        return `${words2}. Sloučení, které přijal, neproběhlo, takže zachované sloučení znovu spustí všechny kontroly a znovu ho odešle jen tam, kde projdou.`;
+      case "de":
+        return `${words2}. Das vom Host angenommene Zusammenführen ist nicht durchgegangen, deshalb führt das vorgemerkte Zusammenführen alle Überprüfungen erneut aus und sendet es erst erneut, wenn sie erfolgreich sind.`;
+      case "es":
+        return `${words2}. La fusión que intentó no se completó, así que la fusión pendiente vuelve a ejecutar todas las comprobaciones y solo la vuelve a enviar si se superan.`;
+      case "fr":
+        return `${words2}. La fusion tentée n’est pas passée : la fusion conservée relance donc toutes les vérifications et ne la renvoie que là où elles réussissent.`;
+      case "ja":
+        return `${words2}。行ったマージは完了しなかったため、保留中のマージはすべてのチェックをもう一度実行し、合格したものだけを再送します。`;
+      case "ko":
+        return `${words2}. 호스트가 받은 병합이 반영되지 않아서, 보관된 병합은 모든 검사를 다시 실행하고 통과한 경우에만 다시 보내요.`;
+      case "pl":
+        return `${words2}. Podjęte scalenie nie zostało wykonane, więc zachowane scalenie ponownie uruchamia wszystkie kontrole i wyśle je ponownie tylko wtedy, gdy zostaną zaliczone.`;
+      case "pt-BR":
+        return `${words2}. A mesclagem que ela fez não entrou, então a mesclagem guardada roda todas as verificações de novo e só a envia de novo onde elas passarem.`;
+      case "ru":
+        return `${words2}. Начатое слияние не прошло, поэтому сохранённое слияние снова выполняет все проверки и отправляет слияние повторно, только если они пройдены.`;
+      case "vi":
+        return `${words2}. Lần gộp đã thực hiện không vào được, nên lệnh gộp được giữ lại chạy lại mọi kiểm tra và chỉ gửi lại khi các kiểm tra đạt.`;
+      case "zh-Hans":
+        return `${words2}。托管平台接受的合并没有完成，因此保留的合并会重新运行每项检查，只在检查通过时才再次发送。`;
+      case "zh-Hant":
+        return `${words2}。它接受的合併沒有完成，所以保留的合併會重新執行每項檢查，只在檢查通過時再次送出。`;
+      case "en-XA":
+        return `[${words2}. Ţĥé ɱéŕĝé îţ ţööķ ðîð ñöţ ĝö îñ, šö ţĥé ķéþţ ɱéŕĝé ŕûñš éṽéŕý çĥéçķ áĝáîñ áñð šéñðš îţ áĝáîñ öñļý ŵĥéŕé ţĥéý þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${words2}‮. The merge it took did not go in, so the kept merge runs every check again and sends it again only where they pass.‬`;
+    }
+    return `${words2}. The merge it took did not go in, so the kept merge runs every check again and sends it again only where they pass.`;
+  }
+  function recordNoteMergeTookUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يذكر مستضيف المشروع كيف انتهى الدمج الذي أجراه، لذا يبقى الدمج غير مرسَل حتى يظهر طلب السحب الخاص به مدموجًا أو مغلقًا على المستضيف؛ ولا يُرسل شيء مجددًا.`;
+      case "cs":
+        return `Hostitel neřekl, jak přijaté sloučení skončilo, takže sloučení zůstává neodeslané, dokud jeho pull request u hostitele nebude sloučený nebo uzavřený; nic se znovu neodesílá.`;
+      case "de":
+        return `Der Host wollte nicht sagen, wie das angenommene Zusammenführen ausgegangen ist, deshalb bleibt das Zusammenführen ungesendet, bis ihr Pull Request beim Host als zusammengeführt oder geschlossen erscheint; nichts wird erneut gesendet.`;
+      case "es":
+        return `El sitio que aloja el proyecto no indicó cómo terminó la fusión que intentó, así que la fusión queda sin enviar hasta que su solicitud de incorporación de cambios figure allí como fusionada o cerrada; no se vuelve a enviar nada.`;
+      case "fr":
+        return `L’hébergeur n’a pas dit comment la fusion tentée s’est terminée : la fusion reste donc non envoyée jusqu’à ce que sa demande de tirage apparaisse fusionnée ou fermée chez l’hébergeur ; rien n’est renvoyé.`;
+      case "ja":
+        return `行ったマージがどう終わったかをプロジェクトのホストが示さないため、ホストでプルリクエストがマージ済みか閉じた状態になるまで、マージは未送信のままです。何も再送しません。`;
+      case "ko":
+        return `호스트가 받은 병합이 어떻게 끝났는지 알려 주지 않아서, 호스트에서 끌어오기 요청이 병합됨이나 닫힘으로 읽힐 때까지 병합을 보내지 않은 상태로 둬요. 아무것도 다시 보내지 않아요.`;
+      case "pl":
+        return `Hosting projektu nie podał, jak zakończyło się podjęte scalenie, więc scalenie pozostaje niewysłane, dopóki jego pull request nie będzie widoczny na hostingu jako scalony lub zamknięty; nic nie jest wysyłane ponownie.`;
+      case "pt-BR":
+        return `O host não disse como terminou a mesclagem que ela fez, então a mesclagem fica sem envio até que a solicitação de pull dela apareça como mesclada ou fechada no host; nada é enviado de novo.`;
+      case "ru":
+        return `Хостинг проекта не сообщил, чем закончилось начатое слияние, поэтому слияние остаётся неотправленным, пока хостинг проекта не покажет его пул-реквест слитым или закрытым; повторно ничего не отправляется.`;
+      case "vi":
+        return `Máy chủ dự án không cho biết lần gộp đã thực hiện kết thúc ra sao, nên lệnh gộp vẫn chưa được gửi cho đến khi pull request của nó hiện là đã gộp hoặc đã đóng trên máy chủ dự án; không có gì được gửi lại.`;
+      case "zh-Hans":
+        return `托管平台不肯说明它接受的合并结果如何，因此在托管平台上它的拉取请求显示为已合并或已关闭之前，这次合并都保持未发送；不会再次发送任何内容。`;
+      case "zh-Hant":
+        return `專案的主機沒有說明它接受的合併結果如何，所以在主機上的 pull request 顯示為已合併或已關閉之前，這次合併維持未送出；不會再次送出任何內容。`;
+      case "en-XA":
+        return `[Ţĥé ĥöšţ ŵöûļð ñöţ šáý ĥöŵ ţĥé ɱéŕĝé îţ ţööķ éñðéð, šö ţĥé ɱéŕĝé šţáýš ûñšéñţ ûñţîļ îţš þûļļ ŕéǫûéšţ ŕéáðš ɱéŕĝéð öŕ çļöšéð öñ ţĥé ĥöšţ; ñöţĥîñĝ îš šéñţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The host would not say how the merge it took ended, so the merge stays unsent until its pull request reads merged or closed on the host; nothing is sent again.‬`;
+    }
+    return `The host would not say how the merge it took ended, so the merge stays unsent until its pull request reads merged or closed on the host; nothing is sent again.`;
+  }
+  function recordNoteMergeWhyGuidanceChangedWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعلن فرد طاقمها أن إرشادات القبطان الأحدث تغيّر العمل الموافَق عليه`;
+      case "cs":
+        return `jeho člen posádky uvedl, že novější usměrnění od kapitána mění schválenou práci`;
+      case "de":
+        return `Ihr Crewmitglied hat erklärt, dass die neueren Hinweise des Kapitäns die bestätigte Arbeit ändern`;
+      case "es":
+        return `su tripulante declaró que la orientación más reciente del capitán cambia el trabajo aprobado`;
+      case "fr":
+        return `son équipier a déclaré que les instructions plus récentes du capitaine changent le travail approuvé`;
+      case "ja":
+        return `担当の乗組員が、あなたの新しいメッセージで承認済みの作業が変わると宣言しました`;
+      case "ko":
+        return `선원이 선장님의 새 안내가 승인된 작업을 바꾼다고 선언했어요`;
+      case "pl":
+        return `członek załogi tej zmiany zgłosił, że twoje nowsze wskazówki zmieniają zatwierdzoną pracę`;
+      case "pt-BR":
+        return `o tripulante dela declarou que a orientação mais recente do capitão muda o trabalho aprovado`;
+      case "ru":
+        return `член экипажа заявил, что более новое сообщение капитана меняет одобренную работу`;
+      case "vi":
+        return `thủy thủ của nó đã khai báo rằng hướng dẫn mới hơn của thuyền trưởng làm thay đổi công việc đã duyệt`;
+      case "zh-Hans":
+        return `它的船员声明船长较新的引导改变了已批准的工作`;
+      case "zh-Hant":
+        return `它的船員宣告船長較新的引導訊息改變了已核准的工作`;
+      case "en-XA":
+        return `[îţš çŕéŵɱáţé ðéçļáŕéð ţĥáţ ţĥé çáþţáîñ'š ñéŵéŕ ĝûîðáñçé çĥáñĝéš ţĥé áþþŕöṽéð ŵöŕķ ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its crewmate declared that the captain's newer guidance changes the approved work‬`;
+    }
+    return `its crewmate declared that the captain's newer guidance changes the approved work`;
+  }
+  function recordNoteMergeWriteAllowed(input2) {
+    const call = input2.call;
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سمح القبطان، ردًّا على سؤال مسبق، بـ ${call} على ${place} طوال ما تبقّى من هذه المهمة. لم يُنفَّذ شيء.`;
+      case "cs":
+        return `Kapitán po zbytek tohoto úkolu povolil ${call} ve službě ${place}, na dotaz předem. Nic neproběhlo.`;
+      case "de":
+        return `Der Kapitän hat ${call} auf ${place} auf eine Vorab-Anfrage hin für den Rest dieser Aufgabe erlaubt. Nichts lief.`;
+      case "es":
+        return `El capitán permitió ${call} en ${place} durante el resto de esta tarea, cuando se le preguntó por adelantado. No se ejecutó nada.`;
+      case "fr":
+        return `Le capitaine a autorisé ${call} sur ${place} pour le reste de cette tâche, sur demande préalable. Rien ne s’est exécuté.`;
+      case "ja":
+        return `あなたは事前の確認で、このタスクの残りの期間、${place} での ${call} を許可しました。何も実行していません。`;
+      case "ko":
+        return `선장님이 미리 요청받아 이 작업이 끝날 때까지 ${place}에서 ${call}을(를) 허용했어요. 아무것도 실행되지 않았어요.`;
+      case "pl":
+        return `Twoje zezwolenie na wywołanie ${call} w ${place} do końca tego zadania, o które poproszono z wyprzedzeniem. Nic nie uruchomiono.`;
+      case "pt-BR":
+        return `O capitão permitiu ${call} no ${place} pelo resto desta tarefa, perguntado com antecedência. Nada rodou.`;
+      case "ru":
+        return `Капитан заранее разрешил вызов ${call} в ${place} до конца этой задачи. Ничего не выполнено.`;
+      case "vi":
+        return `Thuyền trưởng đã cho phép ${call} trên ${place} trong phần còn lại của tác vụ này, khi được hỏi trước. Chưa có gì chạy.`;
+      case "zh-Hans":
+        return `船长应预先询问，允许此任务在余下的时间里在 ${place} 上执行 ${call}。尚未运行任何内容。`;
+      case "zh-Hant":
+        return `船長已事先應詢問，允許這項任務接下來在 ${place} 上執行 ${call}。沒有執行任何操作。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ áļļöŵéð ${call} öñ ${place} ƒöŕ ţĥé ŕéšţ öƒ ţĥîš ţášķ, ášķéð áĥéáð. Ñöţĥîñĝ ŕáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain allowed ‬${call}‮ on ‬${place}‮ for the rest of this task, asked ahead. Nothing ran.‬`;
+    }
+    return `The captain allowed ${call} on ${place} for the rest of this task, asked ahead. Nothing ran.`;
+  }
+  function recordNoteMergeWriteAllowedFor(input2) {
+    const call = input2.call;
+    const place = input2.place;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سمح القبطان، ردًّا على سؤال مسبق، بـ ${call} على ${place} طوال ما تبقّى من هذه المهمة، من أجل ${words2}. لم يُنفَّذ شيء.`;
+      case "cs":
+        return `Kapitán po zbytek tohoto úkolu povolil ${call} ve službě ${place}, na dotaz předem, pro ${words2}. Nic neproběhlo.`;
+      case "de":
+        return `Der Kapitän hat ${call} auf ${place} auf eine Vorab-Anfrage hin für den Rest dieser Aufgabe erlaubt, für ${words2}. Nichts lief.`;
+      case "es":
+        return `El capitán permitió ${call} en ${place} durante el resto de esta tarea, cuando se le preguntó por adelantado, para ${words2}. No se ejecutó nada.`;
+      case "fr":
+        return `Le capitaine a autorisé ${call} sur ${place} pour le reste de cette tâche, sur demande préalable, pour ${words2}. Rien ne s’est exécuté.`;
+      case "ja":
+        return `あなたは事前の確認で、このタスクの残りの期間、${place} での ${call} を許可しました（対象：${words2}）。何も実行していません。`;
+      case "ko":
+        return `선장님이 미리 요청받아 이 작업이 끝날 때까지 ${place}에서 ${call}을(를) 허용했어요. 이유: ${words2}. 아무것도 실행되지 않았어요.`;
+      case "pl":
+        return `Twoje zezwolenie na wywołanie ${call} w ${place} do końca tego zadania, o które poproszono z wyprzedzeniem, na potrzeby: ${words2}. Nic nie uruchomiono.`;
+      case "pt-BR":
+        return `O capitão permitiu ${call} no ${place} pelo resto desta tarefa, perguntado com antecedência, para ${words2}. Nada rodou.`;
+      case "ru":
+        return `Капитан заранее разрешил вызов ${call} в ${place} до конца этой задачи в пределах «${words2}». Ничего не выполнено.`;
+      case "vi":
+        return `Thuyền trưởng đã cho phép ${call} trên ${place} trong phần còn lại của tác vụ này, khi được hỏi trước, cho ${words2}. Chưa có gì chạy.`;
+      case "zh-Hans":
+        return `船长应预先询问，允许此任务在余下的时间里为 ${words2} 在 ${place} 上执行 ${call}。尚未运行任何内容。`;
+      case "zh-Hant":
+        return `船長已事先應詢問，允許這項任務接下來在 ${place} 上執行 ${call}（用途：${words2}）。沒有執行任何操作。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ áļļöŵéð ${call} öñ ${place} ƒöŕ ţĥé ŕéšţ öƒ ţĥîš ţášķ, ášķéð áĥéáð, ƒöŕ ${words2}. Ñöţĥîñĝ ŕáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain allowed ‬${call}‮ on ‬${place}‮ for the rest of this task, asked ahead, for ‬${words2}‮. Nothing ran.‬`;
+    }
+    return `The captain allowed ${call} on ${place} for the rest of this task, asked ahead, for ${words2}. Nothing ran.`;
+  }
+  function recordNoteMergeWriteAllowedRest(input2) {
+    const action = input2.action;
+    const place = input2.place;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سمح القبطان بـ ${action} على ${place} طوال ما تبقّى من هذه المهمة، من أجل ${words2}.`;
+      case "cs":
+        return `Kapitán po zbytek tohoto úkolu povolil ${action} ve službě ${place}, pro ${words2}.`;
+      case "de":
+        return `Der Kapitän hat ${action} auf ${place} für den Rest dieser Aufgabe erlaubt, für ${words2}.`;
+      case "es":
+        return `El capitán permitió ${action} en ${place} durante el resto de esta tarea, para ${words2}.`;
+      case "fr":
+        return `Le capitaine a autorisé ${action} sur ${place} pour le reste de cette tâche, pour ${words2}.`;
+      case "ja":
+        return `あなたは、このタスクの残りの期間、${place} での ${action} を許可しました（対象：${words2}）。`;
+      case "ko":
+        return `선장님이 이 작업이 끝날 때까지 ${place}에서 ${action}을(를) 허용했어요. 이유: ${words2}.`;
+      case "pl":
+        return `Twoje zezwolenie na działanie ${action} w ${place} do końca tego zadania, na potrzeby: ${words2}.`;
+      case "pt-BR":
+        return `O capitão permitiu ${action} no ${place} pelo resto desta tarefa, para ${words2}.`;
+      case "ru":
+        return `Капитан разрешил действие ${action} в ${place} до конца этой задачи в пределах «${words2}».`;
+      case "vi":
+        return `Thuyền trưởng đã cho phép ${action} trên ${place} trong phần còn lại của tác vụ này, cho ${words2}.`;
+      case "zh-Hans":
+        return `船长允许此任务在余下的时间里为 ${words2} 在 ${place} 上执行 ${action}。`;
+      case "zh-Hant":
+        return `船長已允許這項任務接下來在 ${place} 上執行 ${action}（用途：${words2}）。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ áļļöŵéð ${action} öñ ${place} ƒöŕ ţĥé ŕéšţ öƒ ţĥîš ţášķ, ƒöŕ ${words2}. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain allowed ‬${action}‮ on ‬${place}‮ for the rest of this task, for ‬${words2}‮.‬`;
+    }
+    return `The captain allowed ${action} on ${place} for the rest of this task, for ${words2}.`;
+  }
+  function recordNoteMergeWriteAnswered(input2) {
+    const call = input2.call;
+    const place = input2.place;
+    const status = input2.status;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرسل ${call} إلى ${place} مرة واحدة بنقرة من القبطان: فأجاب بـ ${status}.`;
+      case "cs":
+        return `${call} odesláno do služby ${place} jednou, na kliknutí kapitána: odpověď ${status}.`;
+      case "de":
+        return `${call} auf den Klick des Kapitäns hin einmal an ${place} gesendet: Antwort ${status}.`;
+      case "es":
+        return `Se envió ${call} a ${place} una vez, con el clic del capitán: respondió ${status}.`;
+      case "fr":
+        return `Appel ${call} envoyé une fois à ${place}, sur le clic du capitaine : réponse ${status}.`;
+      case "ja":
+        return `あなたのクリックで ${call} を ${place} に1回送信しました：応答は ${status} でした。`;
+      case "ko":
+        return `선장님의 클릭에 따라 ${place}에 ${call}을(를) 한 번 보냈어요. 응답: ${status}.`;
+      case "pl":
+        return `Wysłano wywołanie ${call} do ${place} raz, po twoim kliknięciu: odpowiedź to ${status}.`;
+      case "pt-BR":
+        return `Enviou ${call} ao ${place} uma vez, com o clique do capitão: a resposta foi ${status}.`;
+      case "ru":
+        return `Вызов ${call} отправлен в ${place} один раз по нажатию капитана: ответ — ${status}.`;
+      case "vi":
+        return `Đã gửi ${call} tới ${place} một lần, theo lần nhấn của thuyền trưởng: phản hồi là ${status}.`;
+      case "zh-Hans":
+        return `已按船长的点击向 ${place} 发送一次 ${call}：它的答复是 ${status}。`;
+      case "zh-Hant":
+        return `依船長的點選，已向 ${place} 送出一次 ${call}：它回應了 ${status}。`;
+      case "en-XA":
+        return `[Šéñţ ${call} ţö ${place} öñçé, öñ ţĥé çáþţáîñ'š çļîçķ: îţ áñšŵéŕéð ${status}. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sent ‬${call}‮ to ‬${place}‮ once, on the captain's click: it answered ‬${status}‮.‬`;
+    }
+    return `Sent ${call} to ${place} once, on the captain's click: it answered ${status}.`;
+  }
+  function recordNoteMergeWriteRan(input2) {
+    const call = input2.call;
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُفّذ ${call} على ${place} مرة واحدة بنقرة من القبطان.`;
+      case "cs":
+        return `${call} proběhlo ve službě ${place} jednou, na kliknutí kapitána.`;
+      case "de":
+        return `${call} auf den Klick des Kapitäns hin einmal auf ${place} ausgeführt.`;
+      case "es":
+        return `Se ejecutó ${call} en ${place} una vez, con el clic del capitán.`;
+      case "fr":
+        return `Appel ${call} exécuté une fois sur ${place}, sur le clic du capitaine.`;
+      case "ja":
+        return `あなたのクリックで ${place} の ${call} を1回実行しました。`;
+      case "ko":
+        return `선장님의 클릭에 따라 ${place}에서 ${call}을(를) 한 번 실행했어요.`;
+      case "pl":
+        return `Wykonano wywołanie ${call} w ${place} raz, po twoim kliknięciu.`;
+      case "pt-BR":
+        return `Executou ${call} no ${place} uma vez, com o clique do capitão.`;
+      case "ru":
+        return `Вызов ${call} выполнен в ${place} один раз по нажатию капитана.`;
+      case "vi":
+        return `Đã chạy ${call} trên ${place} một lần, theo lần nhấn của thuyền trưởng.`;
+      case "zh-Hans":
+        return `已按船长的点击在 ${place} 上运行一次 ${call}。`;
+      case "zh-Hant":
+        return `依船長的點選，已在 ${place} 上執行一次 ${call}。`;
+      case "en-XA":
+        return `[Ŕáñ ${call} öñ ${place} öñçé, öñ ţĥé çáþţáîñ'š çļîçķ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ran ‬${call}‮ on ‬${place}‮ once, on the captain's click.‬`;
+    }
+    return `Ran ${call} on ${place} once, on the captain's click.`;
+  }
+  function recordNoteMergeWriteRefused(input2) {
+    const call = input2.call;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم ترسل نقرة القبطان على ${call} شيئًا: ${why}`;
+      case "cs":
+        return `Kliknutí kapitána na ${call} nic neodeslalo: ${why}`;
+      case "de":
+        return `Der Klick des Kapitäns auf ${call} hat nichts gesendet: ${why}`;
+      case "es":
+        return `El clic del capitán en ${call} no envió nada: ${why}`;
+      case "fr":
+        return `Le clic du capitaine sur ${call} n’a rien envoyé : ${why}`;
+      case "ja":
+        return `${call} に対するあなたのクリックでは何も送信されませんでした：${why}`;
+      case "ko":
+        return `선장님이 ${call}을(를) 클릭했지만 아무것도 보내지 않았어요: ${why}`;
+      case "pl":
+        return `Twoje kliknięcie przy wywołaniu ${call} niczego nie wysłało: ${why}`;
+      case "pt-BR":
+        return `O clique do capitão em ${call} não enviou nada: ${why}`;
+      case "ru":
+        return `По нажатию капитана вызов ${call} не отправлен: ${why}`;
+      case "vi":
+        return `Lần nhấn của thuyền trưởng cho ${call} không gửi gì: ${why}`;
+      case "zh-Hans":
+        return `船长对 ${call} 的点击没有发送任何内容：${why}`;
+      case "zh-Hant":
+        return `船長對 ${call} 的點選沒有送出任何內容：${why}`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ'š çļîçķ öñ ${call} šéñţ ñöţĥîñĝ: ${why} ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain's click on ‬${call}‮ sent nothing: ‬${why}`;
+    }
+    return `The captain's click on ${call} sent nothing: ${why}`;
+  }
+  function recordNoteMergeWriteUnknown(input2) {
+    const call = input2.call;
+    const place = input2.place;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرسل ${call} إلى ${place} مرة واحدة بنقرة من القبطان؛ ونتيجته غير معروفة (${why}). ولن يُرسل مرة أخرى أبدًا.`;
+      case "cs":
+        return `${call} odesláno do služby ${place} jednou, na kliknutí kapitána; co z toho vzešlo, není známo (${why}). Už se nikdy znovu neodešle.`;
+      case "de":
+        return `${call} auf den Klick des Kapitäns hin einmal an ${place} gesendet; was daraus wurde, ist unbekannt (${why}). Der Aufruf wird nie erneut gesendet.`;
+      case "es":
+        return `Se envió ${call} a ${place} una vez, con el clic del capitán; se desconoce el resultado (${why}). No se vuelve a enviar nunca.`;
+      case "fr":
+        return `Appel ${call} envoyé une fois à ${place}, sur le clic du capitaine ; son résultat est inconnu (${why}). Il n’est jamais renvoyé.`;
+      case "ja":
+        return `あなたのクリックで ${call} を ${place} に1回送信しましたが、結果は不明です（${why}）。再送はしません。`;
+      case "ko":
+        return `선장님의 클릭에 따라 ${place}에 ${call}을(를) 한 번 보냈지만 결과를 알 수 없어요 (${why}). 다시 보내지 않아요.`;
+      case "pl":
+        return `Wysłano wywołanie ${call} do ${place} raz, po twoim kliknięciu; jego wynik jest nieznany (${why}). Nigdy nie zostanie wysłane ponownie.`;
+      case "pt-BR":
+        return `Enviou ${call} ao ${place} uma vez, com o clique do capitão; não se sabe o resultado (${why}). Isso nunca é enviado de novo.`;
+      case "ru":
+        return `Вызов ${call} отправлен в ${place} один раз по нажатию капитана; его результат неизвестен (${why}). Повторно он не отправляется никогда.`;
+      case "vi":
+        return `Đã gửi ${call} tới ${place} một lần, theo lần nhấn của thuyền trưởng; không rõ kết quả ra sao (${why}). Lệnh này sẽ không bao giờ được gửi lại.`;
+      case "zh-Hans":
+        return `已按船长的点击向 ${place} 发送一次 ${call}；结果未知（${why}）。它不会再次发送。`;
+      case "zh-Hant":
+        return `依船長的點選，已向 ${place} 送出一次 ${call}；結果不明（${why}）。它不會再次送出。`;
+      case "en-XA":
+        return `[Šéñţ ${call} ţö ${place} öñçé, öñ ţĥé çáþţáîñ'š çļîçķ; ŵĥáţ çáɱé öƒ îţ îš ûñķñöŵñ (${why}). Îţ îš ñéṽéŕ šéñţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sent ‬${call}‮ to ‬${place}‮ once, on the captain's click; what came of it is unknown (‬${why}‮). It is never sent again.‬`;
+    }
+    return `Sent ${call} to ${place} once, on the captain's click; what came of it is unknown (${why}). It is never sent again.`;
+  }
+  function recordNoteReviewAssessmentCloseFailed(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إغلاق التقييم: ${error2}`;
+      case "cs":
+        return `posouzení se nepodařilo uzavřít: ${error2}`;
+      case "de":
+        return `konnte die Bewertung nicht schließen: ${error2}`;
+      case "es":
+        return `no se pudo cerrar la evaluación: ${error2}`;
+      case "fr":
+        return `impossible de fermer l’évaluation : ${error2}`;
+      case "ja":
+        return `評価を終了できませんでした：${error2}`;
+      case "ko":
+        return `평가를 닫지 못했어요: ${error2}`;
+      case "pl":
+        return `nie udało się zamknąć oceny: ${error2}`;
+      case "pt-BR":
+        return `não foi possível encerrar a avaliação: ${error2}`;
+      case "ru":
+        return `не удалось закрыть оценку: ${error2}`;
+      case "vi":
+        return `không thể đóng lượt đánh giá: ${error2}`;
+      case "zh-Hans":
+        return `无法关闭评估：${error2}`;
+      case "zh-Hant":
+        return `無法關閉評估：${error2}`;
+      case "en-XA":
+        return `[çöûļð ñöţ çļöšé ţĥé áššéššɱéñţ: ${error2} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮could not close the assessment: ‬${error2}`;
+    }
+    return `could not close the assessment: ${error2}`;
+  }
+  function recordNoteReviewBuildersComputer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاسوب من بنى التغيير`;
+      case "cs":
+        return `počítač autora změny`;
+      case "de":
+        return `der Computer des Erstellers`;
+      case "es":
+        return `la computadora de quien construyó el cambio`;
+      case "fr":
+        return `l’ordinateur du constructeur`;
+      case "ja":
+        return `ビルダーのコンピューター`;
+      case "ko":
+        return `빌더의 컴퓨터`;
+      case "pl":
+        return `komputer autora zmiany`;
+      case "pt-BR":
+        return `o computador de quem construiu a mudança`;
+      case "ru":
+        return `компьютер автора изменения`;
+      case "vi":
+        return `máy tính của người xây dựng`;
+      case "zh-Hans":
+        return `构建者的电脑`;
+      case "zh-Hant":
+        return `建置者的電腦`;
+      case "en-XA":
+        return `[ţĥé ƀûîļðéŕ'š çöɱþûţéŕ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the builder's computer‬`;
+    }
+    return `the builder's computer`;
+  }
+  function recordNoteReviewCloseFailed(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إغلاق المراجعة: ${error2}`;
+      case "cs":
+        return `posouzení se nepodařilo uzavřít: ${error2}`;
+      case "de":
+        return `konnte das Review nicht schließen: ${error2}`;
+      case "es":
+        return `no se pudo cerrar la revisión: ${error2}`;
+      case "fr":
+        return `impossible de fermer la revue : ${error2}`;
+      case "ja":
+        return `レビューを終了できませんでした：${error2}`;
+      case "ko":
+        return `검토를 닫지 못했어요: ${error2}`;
+      case "pl":
+        return `nie udało się zamknąć recenzji: ${error2}`;
+      case "pt-BR":
+        return `não foi possível encerrar a revisão: ${error2}`;
+      case "ru":
+        return `не удалось закрыть ревью: ${error2}`;
+      case "vi":
+        return `không thể đóng lượt rà soát: ${error2}`;
+      case "zh-Hans":
+        return `无法关闭审查：${error2}`;
+      case "zh-Hant":
+        return `無法關閉審查：${error2}`;
+      case "en-XA":
+        return `[çöûļð ñöţ çļöšé ţĥé ŕéṽîéŵ: ${error2} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮could not close the review: ‬${error2}`;
+    }
+    return `could not close the review: ${error2}`;
+  }
+  function recordNoteReviewPickBy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار نموذج القرارات`;
+      case "cs":
+        return `volba modelu pro rozhodování`;
+      case "de":
+        return `die Wahl des Entscheidungsmodells`;
+      case "es":
+        return `la elección del modelo de decisiones`;
+      case "fr":
+        return `le choix du modèle de décision`;
+      case "ja":
+        return `判断用モデルの選択`;
+      case "ko":
+        return `결정 모델의 선택`;
+      case "pl":
+        return `wybór modelu decyzji`;
+      case "pt-BR":
+        return `a escolha do modelo de decisão`;
+      case "ru":
+        return `выбор модели решений`;
+      case "vi":
+        return `lựa chọn của mô hình quyết định`;
+      case "zh-Hans":
+        return `决定模型的选择`;
+      case "zh-Hant":
+        return `決策模型的選擇`;
+      case "en-XA":
+        return `[ţĥé ðéçîšîöñ ɱöðéļ'š þîçķ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the decision model's pick‬`;
+    }
+    return `the decision model's pick`;
+  }
+  function recordNoteReviewPickByAnswered(input2) {
+    const source = input2.source;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار نموذج القرارات، أجاب عنه ${source}`;
+      case "cs":
+        return `volba modelu pro rozhodování, zodpovězená zdrojem ${source}`;
+      case "de":
+        return `die Wahl des Entscheidungsmodells, beantwortet von ${source}`;
+      case "es":
+        return `la elección del modelo de decisiones, respondida por ${source}`;
+      case "fr":
+        return `le choix du modèle de décision, fourni par ${source}`;
+      case "ja":
+        return `判断用モデルの選択、回答元は ${source}`;
+      case "ko":
+        return `결정 모델의 선택, ${source}이(가) 답함`;
+      case "pl":
+        return `wybór modelu decyzji, źródło odpowiedzi: ${source}`;
+      case "pt-BR":
+        return `a escolha do modelo de decisão, respondida por ${source}`;
+      case "ru":
+        return `выбор модели решений, ответ: ${source}`;
+      case "vi":
+        return `lựa chọn của mô hình quyết định, do ${source} trả lời`;
+      case "zh-Hans":
+        return `决定模型的选择，由 ${source} 回答`;
+      case "zh-Hant":
+        return `決策模型的選擇，由 ${source} 作答`;
+      case "en-XA":
+        return `[ţĥé ðéçîšîöñ ɱöðéļ'š þîçķ, áñšŵéŕéð ƀý ${source} ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the decision model's pick, answered by ‬${source}`;
+    }
+    return `the decision model's pick, answered by ${source}`;
+  }
+  function recordNoteReviewPickCouldNotTake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يستطع تولي المراجعة عند بدئها`;
+      case "cs":
+        return `při spuštění nemohl posouzení převzít`;
+      case "de":
+        return `es konnte das Review beim Start nicht übernehmen`;
+      case "es":
+        return `no pudo encargarse de la revisión cuando empezó`;
+      case "fr":
+        return `il n’a pas pu prendre la revue à son démarrage`;
+      case "ja":
+        return `開始時にレビューを引き受けられませんでした`;
+      case "ko":
+        return `검토가 시작될 때 맡을 수 없었음`;
+      case "pl":
+        return `nie mógł przyjąć recenzji w chwili jej rozpoczęcia`;
+      case "pt-BR":
+        return `ele não pôde assumir a revisão quando ela começou`;
+      case "ru":
+        return `она не могла взять ревью в момент его начала`;
+      case "vi":
+        return `nó không thể nhận lượt rà soát khi lượt đó bắt đầu`;
+      case "zh-Hans":
+        return `审查开始时它无法接手`;
+      case "zh-Hant":
+        return `審查開始時它無法接手`;
+      case "en-XA":
+        return `[îţ çöûļð ñöţ ţáķé ţĥé ŕéṽîéŵ ŵĥéñ îţ šţáŕţéð ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it could not take the review when it started‬`;
+    }
+    return `it could not take the review when it started`;
+  }
+  function recordNoteReviewPickPassed(input2) {
+    const by = input2.by;
+    const instead = input2.instead;
+    const model = input2.model;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يراجع ${model}، النموذج الذي يطلبه توجيه دائم (${by}): ${why}؛ ويراجع ${instead} بدلًا منه`;
+      case "cs":
+        return `${model}, model, který vyžaduje trvalá zásada (${by}), neposuzoval: ${why}; místo něj posuzuje ${instead}`;
+      case "de":
+        return `${model}, das Modell, das eine dauerhafte Vorgabe verlangt (${by}), hat das Review nicht übernommen: ${why}; stattdessen übernimmt ${instead} das Review`;
+      case "es":
+        return `${model}, el modelo que pide una directriz permanente (${by}), no revisó: ${why}; en su lugar revisa ${instead}`;
+      case "fr":
+        return `${model}, le modèle que demande une consigne (${by}), n’a pas fait la revue : ${why} ; ${instead} s’en charge à sa place`;
+      case "ja":
+        return `方針が求めるモデル ${model}（${by}）はレビューしませんでした：${why}。代わりに ${instead} がレビューします`;
+      case "ko":
+        return `지침이 요구하는 모델 ${model}(${by})에서는 검토하지 않았어요: ${why}. 대신 ${instead}에서 검토해요`;
+      case "pl":
+        return `${model}, model wskazany przez stałą wytyczną (${by}), nie przeprowadził recenzji: ${why}; zamiast niego recenzuje ${instead}`;
+      case "pt-BR":
+        return `${model}, o modelo que uma diretriz permanente pede (${by}), não revisou: ${why}; ${instead} revisa no lugar dele`;
+      case "ru":
+        return `Модель ${model}, которую требует постоянное указание (${by}), не провела ревью: ${why}; вместо неё ревью проводит ${instead}`;
+      case "vi":
+        return `${model}, mô hình mà một chỉ dẫn cố định yêu cầu (${by}), đã không rà soát: ${why}; thay vào đó, ${instead} rà soát`;
+      case "zh-Hans":
+        return `长期指引要求使用的模型 ${model}（${by}）没有进行审查：${why}；改由 ${instead} 审查`;
+      case "zh-Hant":
+        return `長期指引指定的模型 ${model}（${by}）沒有進行審查：${why}；改由 ${instead} 審查`;
+      case "en-XA":
+        return `[${model}, ţĥé ɱöðéļ á šţáñðîñĝ ðîŕéçţîöñ çáļļš ƒöŕ (${by}), ðîð ñöţ ŕéṽîéŵ: ${why}; ${instead} ŕéṽîéŵš îñšţéáð ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮, the model a standing direction calls for (‬${by}‮), did not review: ‬${why}‮; ‬${instead}‮ reviews instead‬`;
+    }
+    return `${model}, the model a standing direction calls for (${by}), did not review: ${why}; ${instead} reviews instead`;
+  }
+  function recordNoteReviewPickTook(input2) {
+    const by = input2.by;
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يراجع ${model}: يطلبه توجيه دائم (${by})`;
+      case "cs":
+        return `posuzuje ${model}: vyžaduje ho trvalá zásada (${by})`;
+      case "de":
+        return `${model} übernimmt das Review: eine dauerhafte Vorgabe verlangt es (${by})`;
+      case "es":
+        return `${model} revisa: lo pide una directriz permanente (${by})`;
+      case "fr":
+        return `${model} fait la revue : une consigne le demande (${by})`;
+      case "ja":
+        return `${model} がレビューします：方針がこのモデルを求めています（${by}）`;
+      case "ko":
+        return `${model}에서 검토해요: 지침이 이 모델을 요구해요 (${by})`;
+      case "pl":
+        return `recenzuje ${model}: wskazuje go stała wytyczna (${by})`;
+      case "pt-BR":
+        return `${model} revisa: uma diretriz permanente pede esse modelo (${by})`;
+      case "ru":
+        return `Ревью проводит модель ${model}: этого требует постоянное указание (${by})`;
+      case "vi":
+        return `${model} rà soát: một chỉ dẫn cố định yêu cầu mô hình này (${by})`;
+      case "zh-Hans":
+        return `由 ${model} 审查：一条长期指引要求使用它（${by}）`;
+      case "zh-Hant":
+        return `由 ${model} 審查：長期指引指定了它（${by}）`;
+      case "en-XA":
+        return `[${model} ŕéṽîéŵš: á šţáñðîñĝ ðîŕéçţîöñ çáļļš ƒöŕ îţ (${by}) ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ reviews: a standing direction calls for it (‬${by}‮)‬`;
+    }
+    return `${model} reviews: a standing direction calls for it (${by})`;
+  }
+  function recordNoteReviewPickUsual() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاختيار المعتاد`;
+      case "cs":
+        return `obvyklá volba`;
+      case "de":
+        return `die übliche Wahl`;
+      case "es":
+        return `la elección habitual`;
+      case "fr":
+        return `le choix habituel`;
+      case "ja":
+        return `通常どおり選ばれたモデル`;
+      case "ko":
+        return `평소 고르는 모델`;
+      case "pl":
+        return `zwykle wybierany model`;
+      case "pt-BR":
+        return `a escolha habitual`;
+      case "ru":
+        return `модель, выбранная как обычно`;
+      case "vi":
+        return `lựa chọn thông thường`;
+      case "zh-Hans":
+        return `通常选用的模型`;
+      case "zh-Hant":
+        return `平時選的模型`;
+      case "en-XA":
+        return `[ţĥé ûšûáļ þîçķ ~~~~~]`;
+      case "ar-XB":
+        return `‮the usual pick‬`;
+    }
+    return `the usual pick`;
+  }
+  function recordNoteReviewPlanCritiqueCloseFailed(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إغلاق الانتقاد: ${error2}`;
+      case "cs":
+        return `kritiku se nepodařilo uzavřít: ${error2}`;
+      case "de":
+        return `konnte die Kritik nicht schließen: ${error2}`;
+      case "es":
+        return `no se pudo cerrar la crítica: ${error2}`;
+      case "fr":
+        return `impossible de fermer la critique : ${error2}`;
+      case "ja":
+        return `批評を終了できませんでした：${error2}`;
+      case "ko":
+        return `비평을 닫지 못했어요: ${error2}`;
+      case "pl":
+        return `nie udało się zamknąć krytyki: ${error2}`;
+      case "pt-BR":
+        return `não foi possível encerrar a crítica: ${error2}`;
+      case "ru":
+        return `не удалось закрыть критику: ${error2}`;
+      case "vi":
+        return `không thể đóng lượt phản biện: ${error2}`;
+      case "zh-Hans":
+        return `无法关闭评审：${error2}`;
+      case "zh-Hant":
+        return `無法關閉評審：${error2}`;
+      case "en-XA":
+        return `[çöûļð ñöţ çļöšé ţĥé çŕîţîǫûé: ${error2} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮could not close the critique: ‬${error2}`;
+    }
+    return `could not close the critique: ${error2}`;
+  }
+  function recordNoteReviewPlanCritiqueDidNotStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يبدأ الانتقاد`;
+      case "cs":
+        return `kritika se nespustila`;
+      case "de":
+        return `die Kritik ist nicht gestartet`;
+      case "es":
+        return `la crítica no se inició`;
+      case "fr":
+        return `la critique n’a pas démarré`;
+      case "ja":
+        return `批評が開始されませんでした`;
+      case "ko":
+        return `비평이 시작되지 않음`;
+      case "pl":
+        return `nie udało się jej rozpocząć`;
+      case "pt-BR":
+        return `a crítica não começou`;
+      case "ru":
+        return `критика не запустилась`;
+      case "vi":
+        return `lượt phản biện đã không bắt đầu`;
+      case "zh-Hans":
+        return `评审没有开始`;
+      case "zh-Hant":
+        return `評審沒有開始`;
+      case "en-XA":
+        return `[ţĥé çŕîţîǫûé ðîð ñöţ šţáŕţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the critique did not start‬`;
+    }
+    return `the critique did not start`;
+  }
+  function recordNoteReviewPlanCritiqueFinished(input2) {
+    const serious = input2.serious;
+    const worthRaising = input2.worthRaising;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى انتقاد الخطة: جدية ${serious}، تستحق الطرح ${worthRaising}`;
+      case "cs":
+        return `kritika plánu skončila: vážné: ${serious}, stojí za zmínku: ${worthRaising}`;
+      case "de":
+        return `die Kritik des Plans ist fertig: ${serious} ernst, ${worthRaising} erwähnenswert`;
+      case "es":
+        return `la crítica del plan terminó (graves: ${serious}; para considerar: ${worthRaising})`;
+      case "fr":
+        return `la critique du plan est terminée : ${serious} sérieux, ${worthRaising} à signaler`;
+      case "ja":
+        return `プランの批評が完了しました：重大${serious}件、検討の価値あり${worthRaising}件`;
+      case "ko":
+        return `계획 비평이 끝났어요: 심각 ${serious}개, 검토할 만함 ${worthRaising}개`;
+      case "pl":
+        return `krytyka planu zakończona – poważne: ${serious}, warte poruszenia: ${worthRaising}`;
+      case "pt-BR":
+        return `a crítica do plano terminou (graves: ${serious}, a considerar: ${worthRaising})`;
+      case "ru":
+        return `критика плана завершена: серьёзных замечаний — ${serious}, стоит обсудить — ${worthRaising}`;
+      case "vi":
+        return `lượt phản biện kế hoạch đã xong: ${serious} nghiêm trọng, ${worthRaising} nên cân nhắc`;
+      case "zh-Hans":
+        return `计划评审已完成：严重 ${serious} 条，值得提出 ${worthRaising} 条`;
+      case "zh-Hant":
+        return `計畫的評審已完成：嚴重 ${serious} 項，值得提出 ${worthRaising} 項`;
+      case "en-XA":
+        return `[ţĥé þļáñ'š çŕîţîǫûé ƒîñîšĥéð: ${serious} šéŕîöûš, ${worthRaising} ŵöŕţĥ ŕáîšîñĝ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the plan's critique finished: ‬${serious}‮ serious, ‬${worthRaising}‮ worth raising‬`;
+    }
+    return `the plan's critique finished: ${serious} serious, ${worthRaising} worth raising`;
+  }
+  function recordNoteReviewPlanCritiqueNotRun(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يجرِ انتقاد الخطة: ${why}`;
+      case "cs":
+        return `kritika plánu neproběhla: ${why}`;
+      case "de":
+        return `die Kritik des Plans lief nicht: ${why}`;
+      case "es":
+        return `la crítica del plan no se ejecutó: ${why}`;
+      case "fr":
+        return `la critique du plan n’a pas eu lieu : ${why}`;
+      case "ja":
+        return `プランの批評は実行されませんでした：${why}`;
+      case "ko":
+        return `계획 비평이 실행되지 않았어요: ${why}`;
+      case "pl":
+        return `krytyka planu się nie odbyła: ${why}`;
+      case "pt-BR":
+        return `a crítica do plano não foi feita: ${why}`;
+      case "ru":
+        return `критика плана не выполнена: ${why}`;
+      case "vi":
+        return `lượt phản biện kế hoạch đã không chạy: ${why}`;
+      case "zh-Hans":
+        return `计划评审没有运行：${why}`;
+      case "zh-Hant":
+        return `計畫的評審沒有進行：${why}`;
+      case "en-XA":
+        return `[ţĥé þļáñ'š çŕîţîǫûé ðîð ñöţ ŕûñ: ${why} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the plan's critique did not run: ‬${why}`;
+    }
+    return `the plan's critique did not run: ${why}`;
+  }
+  function recordNoteReviewPlanCritiqueStarted(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ انتقاد الخطة: ${title}`;
+      case "cs":
+        return `kritika plánu začala: ${title}`;
+      case "de":
+        return `die Kritik des Plans hat begonnen: ${title}`;
+      case "es":
+        return `se inició la crítica del plan: ${title}`;
+      case "fr":
+        return `la critique du plan a démarré : ${title}`;
+      case "ja":
+        return `プランの批評を開始しました：「${title}」`;
+      case "ko":
+        return `계획 비평이 시작됐어요: ${title}`;
+      case "pl":
+        return `rozpoczęła się krytyka planu: ${title}`;
+      case "pt-BR":
+        return `a crítica do plano começou: ${title}`;
+      case "ru":
+        return `критика плана запущена: «${title}»`;
+      case "vi":
+        return `lượt phản biện kế hoạch đã bắt đầu: ${title}`;
+      case "zh-Hans":
+        return `计划评审已开始：${title}`;
+      case "zh-Hant":
+        return `計畫的評審已開始：${title}`;
+      case "en-XA":
+        return `[ţĥé þļáñ'š çŕîţîǫûé šţáŕţéð: ${title} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the plan's critique started: ‬${title}`;
+    }
+    return `the plan's critique started: ${title}`;
+  }
+  function recordNoteReviewRepairAssessmentStarted(input2) {
+    const head2 = input2.head;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ تقييم مستقل للإصلاح على النسخة ${head2}: ${title}.`;
+      case "cs":
+        return `Začalo nezávislé posouzení opravy na verzi ${head2}: ${title}.`;
+      case "de":
+        return `Eine unabhängige Bewertung der Reparatur bei ${head2} hat begonnen: ${title}.`;
+      case "es":
+        return `Se inició una evaluación independiente de la reparación en ${head2}: ${title}.`;
+      case "fr":
+        return `Une évaluation indépendante de la réparation à ${head2} a démarré : ${title}.`;
+      case "ja":
+        return `バージョン ${head2} への修復について、独立した評価を開始しました：「${title}」。`;
+      case "ko":
+        return `버전 ${head2}의 수정을 독립적으로 평가하기 시작했어요: ${title}.`;
+      case "pl":
+        return `Rozpoczęła się niezależna ocena naprawy w wersji ${head2}: ${title}.`;
+      case "pt-BR":
+        return `Uma avaliação independente do reparo em ${head2} começou: ${title}.`;
+      case "ru":
+        return `Запущена независимая оценка исправления на версии ${head2}: «${title}».`;
+      case "vi":
+        return `Một lượt đánh giá độc lập cho bản sửa ở ${head2} đã bắt đầu: ${title}.`;
+      case "zh-Hans":
+        return `对修复后的版本 ${head2} 进行的独立评估已开始：${title}。`;
+      case "zh-Hant":
+        return `針對 ${head2} 修復的獨立評估已開始：${title}。`;
+      case "en-XA":
+        return `[Åñ îñðéþéñðéñţ áššéššɱéñţ öƒ ţĥé ŕéþáîŕ ţö ${head2} šţáŕţéð: ${title}. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮An independent assessment of the repair to ‬${head2}‮ started: ‬${title}‮.‬`;
+    }
+    return `An independent assessment of the repair to ${head2} started: ${title}.`;
+  }
+  function recordNoteReviewReturnWaitsForComputer(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صار ${computer} خارج المتناول أثناء قراءة التصحيح من أجل مراجِعه؛ ويذهب إلى المراجِع حين يعود ${computer}`;
+      case "cs":
+        return `Počítač ${computer} se dostal mimo dosah, zatímco se oprava četla pro posuzovatele; k posuzovateli se dostane, jakmile bude ${computer} zpět`;
+      case "de":
+        return `Während die Korrektur für den Reviewer gelesen wurde, geriet ${computer} außer Reichweite; sie geht an den Reviewer, sobald ${computer} wieder in Reichweite ist`;
+      case "es":
+        return `${computer} quedó fuera de alcance mientras se leía la corrección para su revisor; llega al revisor cuando ${computer} vuelva`;
+      case "fr":
+        return `${computer} est passé hors de portée pendant la lecture du correctif destiné à son relecteur ; il parviendra au relecteur dès que ${computer} sera de retour`;
+      case "ja":
+        return `修正をレビュー担当向けに読み取っている間に ${computer} と連絡がつかなくなりました。${computer} が戻りしだい、レビュー担当に送ります`;
+      case "ko":
+        return `검토 담당에게 보낼 수정을 읽는 동안 ${computer}에 연락이 닿지 않게 됐어요. ${computer}에 다시 연락이 닿으면 검토 담당에게 보내요`;
+      case "pl":
+        return `${computer} – poza zasięgiem podczas odczytywania poprawki dla recenzenta; poprawka trafi do recenzenta, gdy ${computer} wróci`;
+      case "pt-BR":
+        return `${computer} ficou fora de alcance enquanto a correção era lida para o revisor; ela vai para o revisor assim que ${computer} voltar`;
+      case "ru":
+        return `${computer} оказался вне досягаемости, пока для ревьюера считывалось исправление; оно попадёт к ревьюеру, как только ${computer} снова станет доступен`;
+      case "vi":
+        return `${computer} đã ra ngoài tầm với trong lúc bản sửa đang được đọc cho người rà soát; bản sửa sẽ đến người rà soát khi ${computer} quay lại`;
+      case "zh-Hans":
+        return `为审查者读取修正时，${computer} 无法联系；${computer} 恢复联系后，修正会交给审查者`;
+      case "zh-Hant":
+        return `為審查者讀取修正時連絡不上 ${computer}；${computer} 恢復連線後就會交給審查者`;
+      case "en-XA":
+        return `[${computer} ŵéñţ öûţ öƒ ŕéáçĥ ŵĥîļé ţĥé ƒîẋ ŵáš ŕéáð ƒöŕ îţš ŕéṽîéŵéŕ; îţ ĝöéš ţö ţĥé ŕéṽîéŵéŕ öñçé ${computer} îš ƀáçķ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ went out of reach while the fix was read for its reviewer; it goes to the reviewer once ‬${computer}‮ is back‬`;
+    }
+    return `${computer} went out of reach while the fix was read for its reviewer; it goes to the reviewer once ${computer} is back`;
+  }
+  function recordNoteReviewSameChange(input2) {
+    const head2 = input2.head;
+    const reviewed = input2.reviewed;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المراجعة عند ${reviewed} تشمل ${head2}: التغيير نفسه`;
+      case "cs":
+        return `posouzení verze ${reviewed} pokrývá verzi ${head2}: stejná změna`;
+      case "de":
+        return `das Review bei ${reviewed} gilt auch für ${head2}: dieselbe Änderung`;
+      case "es":
+        return `la revisión en ${reviewed} cubre ${head2}: el mismo cambio`;
+      case "fr":
+        return `la revue à ${reviewed} couvre ${head2} : la même modification`;
+      case "ja":
+        return `バージョン ${reviewed} でのレビューはバージョン ${head2} にも適用されます：同じ変更です`;
+      case "ko":
+        return `버전 ${reviewed}의 검토가 버전 ${head2}에도 적용돼요: 같은 변경이에요`;
+      case "pl":
+        return `recenzja wersji ${reviewed} obejmuje wersję ${head2}: to ta sama zmiana`;
+      case "pt-BR":
+        return `a revisão em ${reviewed} cobre ${head2}: a mesma mudança`;
+      case "ru":
+        return `ревью на версии ${reviewed} распространяется на версию ${head2}: это то же изменение`;
+      case "vi":
+        return `lượt rà soát ở ${reviewed} áp dụng cho cả ${head2}: cùng một thay đổi`;
+      case "zh-Hans":
+        return `在 ${reviewed} 进行的审查涵盖 ${head2}：同一项改动`;
+      case "zh-Hant":
+        return `在 ${reviewed} 的審查涵蓋 ${head2}：同一項變更`;
+      case "en-XA":
+        return `[ŕéṽîéŵ áţ ${reviewed} çöṽéŕš ${head2}: ţĥé šáɱé çĥáñĝé ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮review at ‬${reviewed}‮ covers ‬${head2}‮: the same change‬`;
+    }
+    return `review at ${reviewed} covers ${head2}: the same change`;
+  }
+  function recordNoteTaskBacklogFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعاد نائب القبطان هذه المهمة التي بدأت إلى المهام المؤجلة. عملها محفوظ، وهي تنتظر كلمتك.`;
+      case "cs":
+        return `Váš první důstojník přesunul tento spuštěný úkol zpět do backlogu. Jeho práce zůstává zachována a úkol čeká na vaše slovo.`;
+      case "de":
+        return `Dein erster Offizier hat diese gestartete Aufgabe zurück in den Backlog verschoben. Ihre Arbeit bleibt erhalten, und sie wartet auf dein Wort.`;
+      case "es":
+        return `Tu primer oficial devolvió esta tarea iniciada a Pendientes. Su trabajo se conserva y espera tu respuesta.`;
+      case "fr":
+        return `Votre second a remis cette tâche démarrée dans la réserve. Son travail est conservé, et elle attend votre feu vert.`;
+      case "ja":
+        return `一等航海士が、開始済みのこのタスクをバックログに戻しました。作業は保存されており、あなたの指示を待ちます。`;
+      case "ko":
+        return `일등항해사가 시작된 이 작업을 백로그로 되돌렸어요. 작업 내용은 유지되고, 선장님의 말을 기다려요.`;
+      case "pl":
+        return `Twój pierwszy oficer przeniósł to uruchomione zadanie z powrotem do backlogu. Jego praca jest zachowana, a zadanie czeka na twoje polecenie.`;
+      case "pt-BR":
+        return `Seu imediato moveu esta tarefa iniciada de volta para o Backlog. O trabalho dela fica guardado, e ela aguarda sua palavra.`;
+      case "ru":
+        return `Ваш старпом вернул эту запущенную задачу в бэклог. Её работа сохранена, и она ждёт вашего слова.`;
+      case "vi":
+        return `Thuyền phó của bạn đã chuyển tác vụ đã bắt đầu này về Kho chờ. Công việc của nó được giữ lại, và tác vụ chờ lệnh của bạn.`;
+      case "zh-Hans":
+        return `你的大副把这个已开始的任务移回了待办列表。它的工作已保留，正在等你发话。`;
+      case "zh-Hant":
+        return `你的大副把這項已開始的任務移回待辦清單。它的工作會保留，等你決定。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ţĥîš šţáŕţéð ţášķ ƀáçķ ţö ţĥé ƀáçķļöĝ. Îţš ŵöŕķ îš ķéþţ, áñð îţ ŵáîţš ƒöŕ ýöûŕ ŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate moved this started task back to the backlog. Its work is kept, and it waits for your word.‬`;
+    }
+    return `Your first mate moved this started task back to the backlog. Its work is kept, and it waits for your word.`;
+  }
+  function recordNoteTaskBacklogFirstmateWhy(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعاد نائب القبطان هذه المهمة التي بدأت إلى المهام المؤجلة. عملها محفوظ، وهي تنتظر كلمتك. ${why}`;
+      case "cs":
+        return `Váš první důstojník přesunul tento spuštěný úkol zpět do backlogu. Jeho práce zůstává zachována a úkol čeká na vaše slovo. ${why}`;
+      case "de":
+        return `Dein erster Offizier hat diese gestartete Aufgabe zurück in den Backlog verschoben. Ihre Arbeit bleibt erhalten, und sie wartet auf dein Wort. ${why}`;
+      case "es":
+        return `Tu primer oficial devolvió esta tarea iniciada a Pendientes. Su trabajo se conserva y espera tu respuesta. ${why}`;
+      case "fr":
+        return `Votre second a remis cette tâche démarrée dans la réserve. Son travail est conservé, et elle attend votre feu vert. ${why}`;
+      case "ja":
+        return `一等航海士が、開始済みのこのタスクをバックログに戻しました。作業は保存されており、あなたの指示を待ちます。${why}`;
+      case "ko":
+        return `일등항해사가 시작된 이 작업을 백로그로 되돌렸어요. 작업 내용은 유지되고, 선장님의 말을 기다려요. ${why}`;
+      case "pl":
+        return `Twój pierwszy oficer przeniósł to uruchomione zadanie z powrotem do backlogu. Jego praca jest zachowana, a zadanie czeka na twoje polecenie. ${why}`;
+      case "pt-BR":
+        return `Seu imediato moveu esta tarefa iniciada de volta para o Backlog. O trabalho dela fica guardado, e ela aguarda sua palavra. ${why}`;
+      case "ru":
+        return `Ваш старпом вернул эту запущенную задачу в бэклог. Её работа сохранена, и она ждёт вашего слова. ${why}`;
+      case "vi":
+        return `Thuyền phó của bạn đã chuyển tác vụ đã bắt đầu này về Kho chờ. Công việc của nó được giữ lại, và tác vụ chờ lệnh của bạn. ${why}`;
+      case "zh-Hans":
+        return `你的大副把这个已开始的任务移回了待办列表。它的工作已保留，正在等你发话。${why}`;
+      case "zh-Hant":
+        return `你的大副把這項已開始的任務移回待辦清單。它的工作會保留，等你決定。${why}`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ţĥîš šţáŕţéð ţášķ ƀáçķ ţö ţĥé ƀáçķļöĝ. Îţš ŵöŕķ îš ķéþţ, áñð îţ ŵáîţš ƒöŕ ýöûŕ ŵöŕð. ${why} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate moved this started task back to the backlog. Its work is kept, and it waits for your word. ‬${why}`;
+    }
+    return `Your first mate moved this started task back to the backlog. Its work is kept, and it waits for your word. ${why}`;
+  }
+  function recordNoteTaskBacklogYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعدتَ هذه المهمة التي بدأت إلى المهام المؤجلة. عملها محفوظ، وهي تنتظر كلمتك.`;
+      case "cs":
+        return `Tento spuštěný úkol byl vámi přesunut zpět do backlogu. Jeho práce zůstává zachována a úkol čeká na vaše slovo.`;
+      case "de":
+        return `Du hast diese gestartete Aufgabe zurück in den Backlog verschoben. Ihre Arbeit bleibt erhalten, und sie wartet auf dein Wort.`;
+      case "es":
+        return `Devolviste esta tarea iniciada a Pendientes. Su trabajo se conserva y espera tu respuesta.`;
+      case "fr":
+        return `Vous avez remis cette tâche démarrée dans la réserve. Son travail est conservé, et elle attend votre feu vert.`;
+      case "ja":
+        return `あなたが、開始済みのこのタスクをバックログに戻しました。作業は保存されており、あなたの指示を待ちます。`;
+      case "ko":
+        return `선장님이 시작된 이 작업을 백로그로 되돌렸어요. 작업 내용은 유지되고, 선장님의 말을 기다려요.`;
+      case "pl":
+        return `Uruchomione zadanie przeniesione przez ciebie z powrotem do backlogu. Jego praca jest zachowana, a zadanie czeka na twoje polecenie.`;
+      case "pt-BR":
+        return `Você moveu esta tarefa iniciada de volta para o Backlog. O trabalho dela fica guardado, e ela aguarda sua palavra.`;
+      case "ru":
+        return `Вы вернули эту запущенную задачу в бэклог. Её работа сохранена, и она ждёт вашего слова.`;
+      case "vi":
+        return `Bạn đã chuyển tác vụ đã bắt đầu này về Kho chờ. Công việc của nó được giữ lại, và tác vụ chờ lệnh của bạn.`;
+      case "zh-Hans":
+        return `你把这个已开始的任务移回了待办列表。它的工作已保留，正在等你发话。`;
+      case "zh-Hant":
+        return `你把這項已開始的任務移回待辦清單。它的工作會保留，等你決定。`;
+      case "en-XA":
+        return `[Ýöû ɱöṽéð ţĥîš šţáŕţéð ţášķ ƀáçķ ţö ţĥé ƀáçķļöĝ. Îţš ŵöŕķ îš ķéþţ, áñð îţ ŵáîţš ƒöŕ ýöûŕ ŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You moved this started task back to the backlog. Its work is kept, and it waits for your word.‬`;
+    }
+    return `You moved this started task back to the backlog. Its work is kept, and it waits for your word.`;
+  }
+  function recordNoteTaskBacklogYouWhy(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعدتَ هذه المهمة التي بدأت إلى المهام المؤجلة. عملها محفوظ، وهي تنتظر كلمتك. ${why}`;
+      case "cs":
+        return `Tento spuštěný úkol byl vámi přesunut zpět do backlogu. Jeho práce zůstává zachována a úkol čeká na vaše slovo. ${why}`;
+      case "de":
+        return `Du hast diese gestartete Aufgabe zurück in den Backlog verschoben. Ihre Arbeit bleibt erhalten, und sie wartet auf dein Wort. ${why}`;
+      case "es":
+        return `Devolviste esta tarea iniciada a Pendientes. Su trabajo se conserva y espera tu respuesta. ${why}`;
+      case "fr":
+        return `Vous avez remis cette tâche démarrée dans la réserve. Son travail est conservé, et elle attend votre feu vert. ${why}`;
+      case "ja":
+        return `あなたが、開始済みのこのタスクをバックログに戻しました。作業は保存されており、あなたの指示を待ちます。${why}`;
+      case "ko":
+        return `선장님이 시작된 이 작업을 백로그로 되돌렸어요. 작업 내용은 유지되고, 선장님의 말을 기다려요. ${why}`;
+      case "pl":
+        return `Uruchomione zadanie przeniesione przez ciebie z powrotem do backlogu. Jego praca jest zachowana, a zadanie czeka na twoje polecenie. ${why}`;
+      case "pt-BR":
+        return `Você moveu esta tarefa iniciada de volta para o Backlog. O trabalho dela fica guardado, e ela aguarda sua palavra. ${why}`;
+      case "ru":
+        return `Вы вернули эту запущенную задачу в бэклог. Её работа сохранена, и она ждёт вашего слова. ${why}`;
+      case "vi":
+        return `Bạn đã chuyển tác vụ đã bắt đầu này về Kho chờ. Công việc của nó được giữ lại, và tác vụ chờ lệnh của bạn. ${why}`;
+      case "zh-Hans":
+        return `你把这个已开始的任务移回了待办列表。它的工作已保留，正在等你发话。${why}`;
+      case "zh-Hant":
+        return `你把這項已開始的任務移回待辦清單。它的工作會保留，等你決定。${why}`;
+      case "en-XA":
+        return `[Ýöû ɱöṽéð ţĥîš šţáŕţéð ţášķ ƀáçķ ţö ţĥé ƀáçķļöĝ. Îţš ŵöŕķ îš ķéþţ, áñð îţ ŵáîţš ƒöŕ ýöûŕ ŵöŕð. ${why} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You moved this started task back to the backlog. Its work is kept, and it waits for your word. ‬${why}`;
+    }
+    return `You moved this started task back to the backlog. Its work is kept, and it waits for your word. ${why}`;
+  }
+  function recordNoteTaskCaptainStop() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجّل نائب القبطان أنك طلبت أن تنتظر هذه المهمة. تبقى متوقفة حتى تبدأ من جديد.`;
+      case "cs":
+        return `Váš první důstojník zaznamenal vaši žádost, aby tento úkol počkal. Zůstane zastavený, dokud se znovu nespustí.`;
+      case "de":
+        return `Dein erster Offizier hat festgehalten, dass du darum gebeten hast, diese Aufgabe warten zu lassen. Sie bleibt gestoppt, bis sie wieder startet.`;
+      case "es":
+        return `Tu primer oficial registró que pediste que esta tarea espere. Sigue detenida hasta que vuelva a iniciarse.`;
+      case "fr":
+        return `Votre second a noté que vous avez demandé que cette tâche attende. Elle reste arrêtée jusqu’à ce qu’elle redémarre.`;
+      case "ja":
+        return `このタスクを待たせるようあなたが頼んだことを、一等航海士が記録しました。再び開始するまで停止したままです。`;
+      case "ko":
+        return `선장님이 이 작업을 기다리게 해 달라고 요청한 것을 일등항해사가 기록했어요. 다시 시작할 때까지 멈춘 상태로 있어요.`;
+      case "pl":
+        return `Twój pierwszy oficer zapisał twoją prośbę, aby to zadanie poczekało. Pozostaje zatrzymane, dopóki nie zostanie ponownie uruchomione.`;
+      case "pt-BR":
+        return `Seu imediato registrou que você pediu para esta tarefa esperar. Ela continua parada até iniciar de novo.`;
+      case "ru":
+        return `Ваш старпом записал, что вы попросили эту задачу подождать. Она остаётся остановленной, пока её снова не запустят.`;
+      case "vi":
+        return `Thuyền phó của bạn đã ghi nhận rằng bạn yêu cầu tác vụ này chờ. Tác vụ vẫn dừng cho đến khi được bắt đầu lại.`;
+      case "zh-Hans":
+        return `你的大副记录了你要求这个任务等待。在它重新开始之前，它会保持停止。`;
+      case "zh-Hant":
+        return `你的大副記下你要求這項任務先等一等。在它重新開始之前，會一直保持停止。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕéçöŕðéð ţĥáţ ýöû ášķéð ƒöŕ ţĥîš ţášķ ţö ŵáîţ. Îţ šţáýš šţöþþéð ûñţîļ îţ šţáŕţš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate recorded that you asked for this task to wait. It stays stopped until it starts again.‬`;
+    }
+    return `Your first mate recorded that you asked for this task to wait. It stays stopped until it starts again.`;
+  }
+  function recordNoteTaskConfirmationCorrected() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صحّح القبطان التأكيد السابق. لا يُلغي ذلك العمل الذي استمر بالفعل.`;
+      case "cs":
+        return `Kapitán opravil dřívější potvrzení. Práci, která už pokračovala, to nevrací.`;
+      case "de":
+        return `Der Kapitän hat die frühere Bestätigung korrigiert. Das macht Arbeit, die schon weitergegangen ist, nicht rückgängig.`;
+      case "es":
+        return `El capitán corrigió la confirmación anterior. Esto no revierte el trabajo que ya continuó.`;
+      case "fr":
+        return `Le capitaine a corrigé la confirmation précédente. Cela n’annule pas le travail qui s’est déjà poursuivi.`;
+      case "ja":
+        return `あなたが以前の確認を訂正しました。すでに進んだ作業は元に戻りません。`;
+      case "ko":
+        return `선장님이 이전 확인을 바로잡았어요. 이미 이어서 진행된 작업은 되돌리지 않아요.`;
+      case "pl":
+        return `Twoja poprawka wcześniejszego potwierdzenia. Nie cofa ona pracy, która już poszła dalej.`;
+      case "pt-BR":
+        return `O capitão corrigiu a confirmação anterior. Isso não desfaz o trabalho que já seguiu adiante.`;
+      case "ru":
+        return `Капитан исправил прежнее подтверждение. Это не отменяет работу, которая уже продолжилась.`;
+      case "vi":
+        return `Thuyền trưởng đã sửa lại xác nhận trước đó. Việc này không đảo ngược công việc đã tiếp tục.`;
+      case "zh-Hans":
+        return `船长更正了之前的确认。这不会撤销已经继续进行的工作。`;
+      case "zh-Hant":
+        return `船長更正了先前的確認。這不會撤銷已經繼續進行的工作。`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ çöŕŕéçţéð ţĥé éáŕļîéŕ çöñƒîŕɱáţîöñ. Ţĥîš ðöéš ñöţ ŕéṽéŕšé ŵöŕķ ţĥáţ áļŕéáðý çöñţîñûéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain corrected the earlier confirmation. This does not reverse work that already continued.‬`;
+    }
+    return `The captain corrected the earlier confirmation. This does not reverse work that already continued.`;
+  }
+  function recordNoteTaskConversationFolded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طُويت محادثتها في ملخص`;
+      case "cs":
+        return `jeho konverzace byla sbalena do shrnutí`;
+      case "de":
+        return `ihre Unterhaltung wurde zu einer Zusammenfassung verdichtet`;
+      case "es":
+        return `su conversación se condensó en un resumen`;
+      case "fr":
+        return `sa conversation a été repliée en un résumé`;
+      case "ja":
+        return `会話を要約にまとめました`;
+      case "ko":
+        return `대화를 요약으로 접었어요`;
+      case "pl":
+        return `rozmowę zwinięto do podsumowania`;
+      case "pt-BR":
+        return `a conversa dela foi recolhida em um resumo`;
+      case "ru":
+        return `его разговор свёрнут в краткое содержание`;
+      case "vi":
+        return `cuộc trò chuyện của nó đã được thu gọn thành một bản tóm tắt`;
+      case "zh-Hans":
+        return `它的对话已折叠成一份摘要`;
+      case "zh-Hant":
+        return `它的對話已收合成一份摘要`;
+      case "en-XA":
+        return `[îţš çöñṽéŕšáţîöñ ŵáš ƒöļðéð îñţö á šûɱɱáŕý ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its conversation was folded into a summary‬`;
+    }
+    return `its conversation was folded into a summary`;
+  }
+  function recordNoteTaskFiledAfterCrewmateReport() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت بعد تقرير من فرد في الطاقم`;
+      case "cs":
+        return `Zařazeno po hlášení člena posádky`;
+      case "de":
+        return `Nach dem Bericht eines Crewmitglieds abgelegt`;
+      case "es":
+        return `Anotada tras el informe de un tripulante`;
+      case "fr":
+        return `Classée après le rapport d’un équipier`;
+      case "ja":
+        return `乗組員の報告を受けて登録`;
+      case "ko":
+        return `선원의 보고에 따라 등록됐어요`;
+      case "pl":
+        return `Dodano po raporcie członka załogi`;
+      case "pt-BR":
+        return `Registrada depois do relatório de um tripulante`;
+      case "ru":
+        return `Создана по отчёту члена экипажа`;
+      case "vi":
+        return `Được đưa vào kho chờ sau báo cáo của một thủy thủ`;
+      case "zh-Hans":
+        return `根据一位船员的汇报创建`;
+      case "zh-Hant":
+        return `在一位船員回報後建立`;
+      case "en-XA":
+        return `[Ƒîļéð áƒţéŕ á çŕéŵɱáţé'š ŕéþöŕţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filed after a crewmate's report‬`;
+    }
+    return `Filed after a crewmate's report`;
+  }
+  function recordNoteTaskFiledAfterCrewmateReportWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت بعد تقرير من فرد في الطاقم نقل كلماتك`;
+      case "cs":
+        return `Zařazeno po hlášení člena posádky, které předalo vaše slova`;
+      case "de":
+        return `Nach dem Bericht eines Crewmitglieds abgelegt, der deine Worte weitergegeben hat`;
+      case "es":
+        return `Anotada tras el informe de un tripulante, que transmitió tus palabras`;
+      case "fr":
+        return `Classée après le rapport d’un équipier, qui a transmis vos mots`;
+      case "ja":
+        return `あなたの言葉を伝えた乗組員の報告を受けて登録`;
+      case "ko":
+        return `선장님의 말을 전한 선원의 보고에 따라 등록됐어요`;
+      case "pl":
+        return `Dodano po raporcie członka załogi, który przekazał twoje słowa`;
+      case "pt-BR":
+        return `Registrada depois do relatório de um tripulante, que repassou suas palavras`;
+      case "ru":
+        return `Создана по отчёту члена экипажа, в котором переданы ваши слова`;
+      case "vi":
+        return `Được đưa vào kho chờ sau báo cáo của một thủy thủ, có chuyển tiếp lời của bạn`;
+      case "zh-Hans":
+        return `根据一位船员的汇报创建，汇报转达了你的话`;
+      case "zh-Hant":
+        return `在一位船員回報後建立，回報中轉達了你的話`;
+      case "en-XA":
+        return `[Ƒîļéð áƒţéŕ á çŕéŵɱáţé'š ŕéþöŕţ, ŵĥîçĥ þáššéð öñ ýöûŕ ŵöŕðš ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filed after a crewmate's report, which passed on your words‬`;
+    }
+    return `Filed after a crewmate's report, which passed on your words`;
+  }
+  function recordNoteTaskFiledAfterReport(input2) {
+    const reporter = input2.reporter;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت بعد تقرير ${reporter}`;
+      case "cs":
+        return `Zařazeno po hlášení: ${reporter}`;
+      case "de":
+        return `Nach dem Bericht von ${reporter} abgelegt`;
+      case "es":
+        return `Anotada tras el informe de ${reporter}`;
+      case "fr":
+        return `Classée après le rapport de ${reporter}`;
+      case "ja":
+        return `${reporter} の報告を受けて登録`;
+      case "ko":
+        return `${reporter}의 보고에 따라 등록됐어요`;
+      case "pl":
+        return `Dodano po raporcie z zadania ${reporter}`;
+      case "pt-BR":
+        return `Registrada depois do relatório de ${reporter}`;
+      case "ru":
+        return `Создана по отчёту от ${reporter}`;
+      case "vi":
+        return `Được đưa vào kho chờ sau báo cáo của ${reporter}`;
+      case "zh-Hans":
+        return `根据 ${reporter} 的汇报创建`;
+      case "zh-Hant":
+        return `在 ${reporter} 回報後建立`;
+      case "en-XA":
+        return `[Ƒîļéð áƒţéŕ ${reporter}'š ŕéþöŕţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filed after ‬${reporter}‮'s report‬`;
+    }
+    return `Filed after ${reporter}'s report`;
+  }
+  function recordNoteTaskFiledAfterReportWords(input2) {
+    const reporter = input2.reporter;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت بعد تقرير ${reporter}، الذي نقل كلماتك`;
+      case "cs":
+        return `Zařazeno po hlášení, které předalo vaše slova: ${reporter}`;
+      case "de":
+        return `Nach dem Bericht von ${reporter} abgelegt, der deine Worte weitergegeben hat`;
+      case "es":
+        return `Anotada tras el informe de ${reporter}, que transmitió tus palabras`;
+      case "fr":
+        return `Classée après le rapport de ${reporter}, qui a transmis vos mots`;
+      case "ja":
+        return `あなたの言葉を伝えた ${reporter} の報告を受けて登録`;
+      case "ko":
+        return `선장님의 말을 전한 ${reporter}의 보고에 따라 등록됐어요`;
+      case "pl":
+        return `Dodano po raporcie z zadania ${reporter}, który przekazał twoje słowa`;
+      case "pt-BR":
+        return `Registrada depois do relatório de ${reporter}, que repassou suas palavras`;
+      case "ru":
+        return `Создана по отчёту от ${reporter}, в котором переданы ваши слова`;
+      case "vi":
+        return `Được đưa vào kho chờ sau báo cáo của ${reporter}, có chuyển tiếp lời của bạn`;
+      case "zh-Hans":
+        return `根据 ${reporter} 的汇报创建，汇报转达了你的话`;
+      case "zh-Hant":
+        return `在 ${reporter} 回報後建立，回報中轉達了你的話`;
+      case "en-XA":
+        return `[Ƒîļéð áƒţéŕ ${reporter}'š ŕéþöŕţ, ŵĥîçĥ þáššéð öñ ýöûŕ ŵöŕðš ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filed after ‬${reporter}‮'s report, which passed on your words‬`;
+    }
+    return `Filed after ${reporter}'s report, which passed on your words`;
+  }
+  function recordNoteTaskFiledForAnAutomation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت أثناء الاستجابة لأتمتة`;
+      case "cs":
+        return `Zařazeno při odpovídání automatizaci`;
+      case "de":
+        return `Beim Beantworten einer Automatisierung abgelegt`;
+      case "es":
+        return `Anotada al responder a una automatización`;
+      case "fr":
+        return `Classée en répondant à une automatisation`;
+      case "ja":
+        return `自動化に応えて登録`;
+      case "ko":
+        return `자동화에 답하는 중에 등록됐어요`;
+      case "pl":
+        return `Dodano w odpowiedzi na automatyzację`;
+      case "pt-BR":
+        return `Registrada ao atender uma automação`;
+      case "ru":
+        return `Создана в ответ на автоматизацию`;
+      case "vi":
+        return `Được đưa vào kho chờ trong lúc trả lời một tự động hóa`;
+      case "zh-Hans":
+        return `在响应一项自动化时创建`;
+      case "zh-Hant":
+        return `在回應自動化時建立`;
+      case "en-XA":
+        return `[Ƒîļéð ŵĥîļé áñšŵéŕîñĝ áñ áûţöɱáţîöñ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filed while answering an automation‬`;
+    }
+    return `Filed while answering an automation`;
+  }
+  function recordNoteTaskFiledForAutomation(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت أثناء الاستجابة للأتمتة «${name}»`;
+      case "cs":
+        return `Zařazeno při odpovídání automatizaci „${name}“`;
+      case "de":
+        return `Beim Beantworten der Automatisierung „${name}“ abgelegt`;
+      case "es":
+        return `Anotada al responder a la automatización «${name}»`;
+      case "fr":
+        return `Classée en répondant à l’automatisation « ${name} »`;
+      case "ja":
+        return `自動化「${name}」に応えて登録`;
+      case "ko":
+        return `자동화 "${name}"에 답하는 중에 등록됐어요`;
+      case "pl":
+        return `Dodano w odpowiedzi na automatyzację „${name}”`;
+      case "pt-BR":
+        return `Registrada ao atender a automação “${name}”`;
+      case "ru":
+        return `Создана в ответ на автоматизацию «${name}»`;
+      case "vi":
+        return `Được đưa vào kho chờ trong lúc trả lời tự động hóa “${name}”`;
+      case "zh-Hans":
+        return `在响应自动化“${name}”时创建`;
+      case "zh-Hant":
+        return `在回應自動化「${name}」時建立`;
+      case "en-XA":
+        return `[Ƒîļéð ŵĥîļé áñšŵéŕîñĝ ţĥé áûţöɱáţîöñ "${name}" ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filed while answering the automation "‬${name}‮"‬`;
+    }
+    return `Filed while answering the automation "${name}"`;
+  }
+  function recordNoteTaskFiledFromChoice(input2) {
+    const card = input2.card;
+    const choice = input2.choice;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت من اختيارك «${choice}» في «${card}»`;
+      case "cs":
+        return `Zařazeno na základě vaší volby „${choice}“ na kartě „${card}“`;
+      case "de":
+        return `Aus deiner Wahl „${choice}“ auf „${card}“ abgelegt`;
+      case "es":
+        return `Anotada a partir de tu elección «${choice}» en «${card}»`;
+      case "fr":
+        return `Classée d’après votre choix « ${choice} » sur « ${card} »`;
+      case "ja":
+        return `「${card}」であなたが選んだ「${choice}」から登録`;
+      case "ko":
+        return `"${card}"에서 선장님이 고른 "${choice}"에 따라 등록됐어요`;
+      case "pl":
+        return `Dodano na podstawie twojego wyboru „${choice}” na karcie „${card}”`;
+      case "pt-BR":
+        return `Registrada a partir da sua escolha “${choice}” em “${card}”`;
+      case "ru":
+        return `Создана по вашему выбору «${choice}» в карточке «${card}»`;
+      case "vi":
+        return `Được đưa vào kho chờ từ lựa chọn “${choice}” của bạn trên “${card}”`;
+      case "zh-Hans":
+        return `根据你在“${card}”上的选择“${choice}”创建`;
+      case "zh-Hant":
+        return `依你在「${card}」上的選擇「${choice}」建立`;
+      case "en-XA":
+        return `[Ƒîļéð ƒŕöɱ ýöûŕ çĥöîçé "${choice}" öñ "${card}" ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filed from your choice "‬${choice}‮" on "‬${card}‮"‬`;
+    }
+    return `Filed from your choice "${choice}" on "${card}"`;
+  }
+  function recordNoteTaskFiledWhileWorking(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت أثناء العمل على «${title}» (${key}): ${why}`;
+      case "cs":
+        return `zařazeno při práci na úkolu „${title}“ (${key}): ${why}`;
+      case "de":
+        return `bei der Arbeit an „${title}“ (${key}) abgelegt: ${why}`;
+      case "es":
+        return `anotada mientras se trabajaba en «${title}» (${key}): ${why}`;
+      case "fr":
+        return `classée pendant le travail sur « ${title} » (${key}) : ${why}`;
+      case "ja":
+        return `「${title}」（${key}）の作業中に登録：${why}`;
+      case "ko":
+        return `"${title}" (${key}) 작업 중에 등록됐어요: ${why}`;
+      case "pl":
+        return `dodano podczas pracy nad zadaniem „${title}” (${key}): ${why}`;
+      case "pt-BR":
+        return `registrada durante o trabalho em “${title}” (${key}): ${why}`;
+      case "ru":
+        return `создана во время работы над задачей «${title}» (${key}): ${why}`;
+      case "vi":
+        return `được đưa vào kho chờ trong lúc làm “${title}” (${key}): ${why}`;
+      case "zh-Hans":
+        return `在处理“${title}”（${key}）时创建：${why}`;
+      case "zh-Hant":
+        return `在處理「${title}」（${key}）時建立：${why}`;
+      case "en-XA":
+        return `[ƒîļéð ŵĥîļé ŵöŕķîñĝ öñ "${title}" (${key}): ${why} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮filed while working on "‬${title}‮" (‬${key}‮): ‬${why}`;
+    }
+    return `filed while working on "${title}" (${key}): ${why}`;
+  }
+  function recordNoteTaskFoldTold() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قرأت خبر طيّ محادثتها، مع إعادة قراءة سجلها`;
+      case "cs":
+        return `s novým načtením svého záznamu se dozvěděl, že jeho konverzace byla sbalena`;
+      case "de":
+        return `sie hat beim erneuten Lesen ihres Protokolls erfahren, dass ihre Unterhaltung zusammengefasst wurde`;
+      case "es":
+        return `leyó que su conversación se condensó, junto con la relectura de su registro`;
+      case "fr":
+        return `l’équipier a appris que sa conversation avait été repliée, en relisant la fiche de sa tâche`;
+      case "ja":
+        return `会話が要約にまとめられたことを、記録の読み直しとともに読み取りました`;
+      case "ko":
+        return `기록을 다시 읽으면서 대화가 접혔다는 것을 전달받았어요`;
+      case "pl":
+        return `odczytano informację o zwinięciu rozmowy wraz z ponownym odczytem dziennika zadania`;
+      case "pt-BR":
+        return `o tripulante leu que a conversa dele foi recolhida, junto com a releitura do registro`;
+      case "ru":
+        return `он узнал, что его разговор свёрнут, вместе с повторным чтением журнала задачи`;
+      case "vi":
+        return `nó đã được báo rằng cuộc trò chuyện của nó đã được thu gọn, cùng với lần đọc lại hồ sơ của nó`;
+      case "zh-Hans":
+        return `它在重读自己的记录时得知它的对话已被折叠`;
+      case "zh-Hant":
+        return `它在重讀紀錄時得知它的對話已收合`;
+      case "en-XA":
+        return `[îţ ŕéáð ţĥáţ îţš çöñṽéŕšáţîöñ ŵáš ƒöļðéð, ŵîţĥ ţĥé ŕéŕéáð öƒ îţš ŕéçöŕð ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it read that its conversation was folded, with the reread of its record‬`;
+    }
+    return `it read that its conversation was folded, with the reread of its record`;
+  }
+  function recordNoteTaskHeavyRunCancelled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُلغي`;
+      case "cs":
+        return `zrušen`;
+      case "de":
+        return `abgebrochen`;
+      case "es":
+        return `cancelada`;
+      case "fr":
+        return `annulée`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소됨`;
+      case "pl":
+        return `anulowane`;
+      case "pt-BR":
+        return `cancelada`;
+      case "ru":
+        return `отменён`;
+      case "vi":
+        return `đã hủy`;
+      case "zh-Hans":
+        return `已取消`;
+      case "zh-Hant":
+        return `已取消`;
+      case "en-XA":
+        return `[çáñçéļļéð ~~~]`;
+      case "ar-XB":
+        return `‮cancelled‬`;
+    }
+    return `cancelled`;
+  }
+  function recordNoteTaskHeavyRunLapsed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انقضت مهلته`;
+      case "cs":
+        return `propadl`;
+      case "de":
+        return `verfallen`;
+      case "es":
+        return `caducada`;
+      case "fr":
+        return `expirée`;
+      case "ja":
+        return `期限切れ`;
+      case "ko":
+        return `만료됨`;
+      case "pl":
+        return `wygasłe`;
+      case "pt-BR":
+        return `expirada`;
+      case "ru":
+        return `истёк`;
+      case "vi":
+        return `đã hết hạn`;
+      case "zh-Hans":
+        return `已失效`;
+      case "zh-Hant":
+        return `已過期`;
+      case "en-XA":
+        return `[ļáþšéð ~~]`;
+      case "ar-XB":
+        return `‮lapsed‬`;
+    }
+    return `lapsed`;
+  }
+  function recordNoteTaskHeavyRunLeft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غادر`;
+      case "cs":
+        return `odešel`;
+      case "de":
+        return `verlassen`;
+      case "es":
+        return `retirada`;
+      case "fr":
+        return `sortie avant son lancement`;
+      case "ja":
+        return `開始前に離脱`;
+      case "ko":
+        return `스스로 나감`;
+      case "pl":
+        return `wyszło samo`;
+      case "pt-BR":
+        return `retirada`;
+      case "ru":
+        return `вышел сам`;
+      case "vi":
+        return `đã rời đi`;
+      case "zh-Hans":
+        return `已离开`;
+      case "zh-Hant":
+        return `自行離開`;
+      case "en-XA":
+        return `[ļéƒţ ~~]`;
+      case "ar-XB":
+        return `‮left‬`;
+    }
+    return `left`;
+  }
+  function recordNoteTaskHeavyRunLeftLine(input2) {
+    const how = input2.how;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غادر تشغيل ثقيل طابوره (${how}).`;
+      case "cs":
+        return `Náročný běh opustil svou frontu (${how}).`;
+      case "de":
+        return `Ein aufwendiger Lauf hat seine Warteschlange verlassen (${how}).`;
+      case "es":
+        return `Una ejecución pesada salió de su cola (${how}).`;
+      case "fr":
+        return `Une exécution lourde a quitté sa file (${how}).`;
+      case "ja":
+        return `重い実行が順番待ちから外れました（${how}）。`;
+      case "ko":
+        return `무거운 실행 하나가 대기열에서 나갔어요 (${how}).`;
+      case "pl":
+        return `Ciężkie uruchomienie opuściło swoją kolejkę (${how}).`;
+      case "pt-BR":
+        return `Uma execução pesada saiu da fila (${how}).`;
+      case "ru":
+        return `Тяжёлый запуск покинул очередь (${how}).`;
+      case "vi":
+        return `Một lượt chạy nặng đã rời hàng chờ (${how}).`;
+      case "zh-Hans":
+        return `一次繁重运行离开了它的排队（${how}）。`;
+      case "zh-Hant":
+        return `一次繁重執行已離開排隊（${how}）。`;
+      case "en-XA":
+        return `[Å ĥéáṽý ŕûñ ļéƒţ îţš ļîñé (${how}). ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A heavy run left its line (‬${how}‮).‬`;
+    }
+    return `A heavy run left its line (${how}).`;
+  }
+  function recordNoteTaskHeavyRunRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رُفض`;
+      case "cs":
+        return `odmítnut`;
+      case "de":
+        return `abgelehnt`;
+      case "es":
+        return `rechazada`;
+      case "fr":
+        return `refusée`;
+      case "ja":
+        return `受け付けられず`;
+      case "ko":
+        return `거부됨`;
+      case "pl":
+        return `odrzucone`;
+      case "pt-BR":
+        return `recusada`;
+      case "ru":
+        return `отклонён`;
+      case "vi":
+        return `bị từ chối`;
+      case "zh-Hans":
+        return `被拒绝`;
+      case "zh-Hant":
+        return `遭到拒絕`;
+      case "en-XA":
+        return `[ŕéƒûšéð ~~~]`;
+      case "ar-XB":
+        return `‮refused‬`;
+    }
+    return `refused`;
+  }
+  function recordNoteTaskHeavyRunReleased() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُرّر`;
+      case "cs":
+        return `uvolněn`;
+      case "de":
+        return `freigegeben`;
+      case "es":
+        return `liberada`;
+      case "fr":
+        return `libérée`;
+      case "ja":
+        return `実行済み`;
+      case "ko":
+        return `해제됨`;
+      case "pl":
+        return `zwolnione`;
+      case "pt-BR":
+        return `liberada`;
+      case "ru":
+        return `выпущен`;
+      case "vi":
+        return `đã được giải phóng`;
+      case "zh-Hans":
+        return `已放行`;
+      case "zh-Hant":
+        return `已放行`;
+      case "en-XA":
+        return `[ŕéļéášéð ~~~]`;
+      case "ar-XB":
+        return `‮released‬`;
+    }
+    return `released`;
+  }
+  function recordNoteTaskLeftBacklogFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعاد نائب القبطان بدء هذه المهمة من المهام المؤجلة. يواصل فرد طاقمها في المحادثة نفسها.`;
+      case "cs":
+        return `Váš první důstojník znovu spustil tento úkol z backlogu. Jeho člen posádky pokračuje ve stejné konverzaci.`;
+      case "de":
+        return `Dein erster Offizier hat diese Aufgabe wieder aus dem Backlog gestartet. Ihr Crewmitglied macht in derselben Unterhaltung weiter.`;
+      case "es":
+        return `Tu primer oficial volvió a iniciar esta tarea desde Pendientes. Su tripulante continúa en la misma conversación.`;
+      case "fr":
+        return `Votre second a redémarré cette tâche depuis la réserve. Son équipier poursuit dans la même conversation.`;
+      case "ja":
+        return `一等航海士がこのタスクをバックログから再開しました。担当の乗組員が同じ会話で続けます。`;
+      case "ko":
+        return `일등항해사가 이 작업을 백로그에서 다시 시작했어요. 선원이 같은 대화에서 이어서 진행해요.`;
+      case "pl":
+        return `Twój pierwszy oficer ponownie uruchomił to zadanie z backlogu. Jego członek załogi kontynuuje w tej samej rozmowie.`;
+      case "pt-BR":
+        return `Seu imediato iniciou esta tarefa de novo a partir do Backlog. O tripulante dela continua na mesma conversa.`;
+      case "ru":
+        return `Ваш старпом снова запустил эту задачу из бэклога. Член экипажа продолжает в том же разговоре.`;
+      case "vi":
+        return `Thuyền phó của bạn đã bắt đầu lại tác vụ này từ Kho chờ. Thủy thủ của nó tiếp tục trong cùng cuộc trò chuyện.`;
+      case "zh-Hans":
+        return `你的大副从待办列表中重新开始了这个任务。它的船员在同一个对话中继续。`;
+      case "zh-Hant":
+        return `你的大副從待辦清單重新開始了這項任務。它的船員會在同一段對話中繼續。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ. Îţš çŕéŵɱáţé çáŕŕîéš öñ îñ ţĥé šáɱé çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate started this task again from the backlog. Its crewmate carries on in the same conversation.‬`;
+    }
+    return `Your first mate started this task again from the backlog. Its crewmate carries on in the same conversation.`;
+  }
+  function recordNoteTaskLeftBacklogYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعدتَ بدء هذه المهمة من المهام المؤجلة. يواصل فرد طاقمها في المحادثة نفسها.`;
+      case "cs":
+        return `Tento úkol byl vámi znovu spuštěn z backlogu. Jeho člen posádky pokračuje ve stejné konverzaci.`;
+      case "de":
+        return `Du hast diese Aufgabe wieder aus dem Backlog gestartet. Ihr Crewmitglied macht in derselben Unterhaltung weiter.`;
+      case "es":
+        return `Volviste a iniciar esta tarea desde Pendientes. Su tripulante continúa en la misma conversación.`;
+      case "fr":
+        return `Vous avez redémarré cette tâche depuis la réserve. Son équipier poursuit dans la même conversation.`;
+      case "ja":
+        return `あなたがこのタスクをバックログから再開しました。担当の乗組員が同じ会話で続けます。`;
+      case "ko":
+        return `선장님이 이 작업을 백로그에서 다시 시작했어요. 선원이 같은 대화에서 이어서 진행해요.`;
+      case "pl":
+        return `Zadanie ponownie uruchomione przez ciebie z backlogu. Jego członek załogi kontynuuje w tej samej rozmowie.`;
+      case "pt-BR":
+        return `Você iniciou esta tarefa de novo a partir do Backlog. O tripulante dela continua na mesma conversa.`;
+      case "ru":
+        return `Вы снова запустили эту задачу из бэклога. Член экипажа продолжает в том же разговоре.`;
+      case "vi":
+        return `Bạn đã bắt đầu lại tác vụ này từ Kho chờ. Thủy thủ của nó tiếp tục trong cùng cuộc trò chuyện.`;
+      case "zh-Hans":
+        return `你从待办列表中重新开始了这个任务。它的船员在同一个对话中继续。`;
+      case "zh-Hant":
+        return `你從待辦清單重新開始了這項任務。它的船員會在同一段對話中繼續。`;
+      case "en-XA":
+        return `[Ýöû šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ. Îţš çŕéŵɱáţé çáŕŕîéš öñ îñ ţĥé šáɱé çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You started this task again from the backlog. Its crewmate carries on in the same conversation.‬`;
+    }
+    return `You started this task again from the backlog. Its crewmate carries on in the same conversation.`;
+  }
+  function recordNoteTaskLeftoverFoldersUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر فحص مجلداتها بحثًا عن برامج`;
+      case "cs":
+        return `jeho složky nebylo možné zkontrolovat, zda v nich neběží programy`;
+      case "de":
+        return `ihre Ordner ließen sich nicht auf Programme prüfen`;
+      case "es":
+        return `no se pudo comprobar si sus carpetas tenían programas`;
+      case "fr":
+        return `ses dossiers n’ont pas pu être examinés pour y chercher des programmes`;
+      case "ja":
+        return `タスクのフォルダを使っているプログラムを確認できませんでした`;
+      case "ko":
+        return `폴더를 쓰는 프로그램을 확인하지 못함`;
+      case "pl":
+        return `nie udało się sprawdzić, czy w jego folderach działają programy`;
+      case "pt-BR":
+        return `não foi possível verificar se havia programas nas pastas dela`;
+      case "ru":
+        return `не удалось проверить её папки на наличие программ`;
+      case "vi":
+        return `không thể kiểm tra các thư mục của nó để tìm chương trình`;
+      case "zh-Hans":
+        return `无法检查是否有程序占用它的文件夹`;
+      case "zh-Hant":
+        return `無法檢查是否有程式在使用它的資料夾`;
+      case "en-XA":
+        return `[îţš ƒöļðéŕš çöûļð ñöţ ƀé çĥéçķéð ƒöŕ þŕöĝŕáɱš ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its folders could not be checked for programs‬`;
+    }
+    return `its folders could not be checked for programs`;
+  }
+  function recordNoteTaskLeftoverJobKept(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تستمر العملية «${label}» في العمل`;
+      case "cs":
+        return `úloha „${label}“ dál běží`;
+      case "de":
+        return `Job „${label}“ läuft weiter`;
+      case "es":
+        return `el trabajo «${label}» sigue en marcha`;
+      case "fr":
+        return `le travail en arrière-plan « ${label} » continue de tourner`;
+      case "ja":
+        return `ジョブ「${label}」は実行を続けます`;
+      case "ko":
+        return `백그라운드 작업 "${label}" 계속 실행 중`;
+      case "pl":
+        return `proces „${label}” nadal działa`;
+      case "pt-BR":
+        return `a rotina “${label}” continua rodando`;
+      case "ru":
+        return `задание «${label}» продолжает работать`;
+      case "vi":
+        return `công việc nền “${label}” vẫn tiếp tục chạy`;
+      case "zh-Hans":
+        return `作业“${label}”继续运行`;
+      case "zh-Hant":
+        return `背景工作「${label}」持續執行`;
+      case "en-XA":
+        return `[ĵöƀ "${label}" ķééþš ŕûññîñĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮job "‬${label}‮" keeps running‬`;
+    }
+    return `job "${label}" keeps running`;
+  }
+  function recordNoteTaskLeftoverJobNotRemoved(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت إزالة العملية «${label}»`;
+      case "cs":
+        return `úlohu „${label}“ se nepodařilo odebrat`;
+      case "de":
+        return `Job „${label}“ ließ sich nicht entfernen`;
+      case "es":
+        return `no se pudo eliminar el trabajo «${label}»`;
+      case "fr":
+        return `le travail en arrière-plan « ${label} » n’a pas pu être retiré`;
+      case "ja":
+        return `ジョブ「${label}」を削除できませんでした`;
+      case "ko":
+        return `백그라운드 작업 "${label}" 제거하지 못함`;
+      case "pl":
+        return `nie udało się usunąć procesu „${label}”`;
+      case "pt-BR":
+        return `não foi possível remover a rotina “${label}”`;
+      case "ru":
+        return `задание «${label}» не удалось удалить`;
+      case "vi":
+        return `không thể gỡ bỏ công việc nền “${label}”`;
+      case "zh-Hans":
+        return `无法移除作业“${label}”`;
+      case "zh-Hant":
+        return `無法移除背景工作「${label}」`;
+      case "en-XA":
+        return `[ĵöƀ "${label}" çöûļð ñöţ ƀé ŕéɱöṽéð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮job "‬${label}‮" could not be removed‬`;
+    }
+    return `job "${label}" could not be removed`;
+  }
+  function recordNoteTaskLeftoverJobNotRemovedExit(input2) {
+    const code = input2.code;
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت إزالة العملية «${label}» (رمز الخروج ${code})`;
+      case "cs":
+        return `úlohu „${label}“ se nepodařilo odebrat (návratový kód ${code})`;
+      case "de":
+        return `Job „${label}“ ließ sich nicht entfernen (Exit-Code ${code})`;
+      case "es":
+        return `no se pudo eliminar el trabajo «${label}» (código de salida ${code})`;
+      case "fr":
+        return `le travail en arrière-plan « ${label} » n’a pas pu être retiré (code de sortie ${code})`;
+      case "ja":
+        return `ジョブ「${label}」を削除できませんでした（終了コード ${code}）`;
+      case "ko":
+        return `백그라운드 작업 "${label}" 제거하지 못함 (종료 코드 ${code})`;
+      case "pl":
+        return `nie udało się usunąć procesu „${label}” (kod wyjścia ${code})`;
+      case "pt-BR":
+        return `não foi possível remover a rotina “${label}” (código de saída ${code})`;
+      case "ru":
+        return `задание «${label}» не удалось удалить (код выхода ${code})`;
+      case "vi":
+        return `không thể gỡ bỏ công việc nền “${label}” (mã thoát ${code})`;
+      case "zh-Hans":
+        return `无法移除作业“${label}”（退出码 ${code}）`;
+      case "zh-Hant":
+        return `無法移除背景工作「${label}」（結束代碼 ${code}）`;
+      case "en-XA":
+        return `[ĵöƀ "${label}" çöûļð ñöţ ƀé ŕéɱöṽéð (éẋîţ ${code}) ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮job "‬${label}‮" could not be removed (exit ‬${code}‮)‬`;
+    }
+    return `job "${label}" could not be removed (exit ${code})`;
+  }
+  function recordNoteTaskLeftoverJobRemoveTimedOut(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُزَل العملية «${label}» في الوقت المحدد`;
+      case "cs":
+        return `úloha „${label}“ nebyla odebrána včas`;
+      case "de":
+        return `Job „${label}“ wurde nicht rechtzeitig entfernt`;
+      case "es":
+        return `el trabajo «${label}» no se eliminó a tiempo`;
+      case "fr":
+        return `le travail en arrière-plan « ${label} » n’a pas été retiré à temps`;
+      case "ja":
+        return `ジョブ「${label}」は時間内に削除されませんでした`;
+      case "ko":
+        return `백그라운드 작업 "${label}" 제때 제거되지 않음`;
+      case "pl":
+        return `procesu „${label}” nie usunięto na czas`;
+      case "pt-BR":
+        return `a rotina “${label}” não foi removida a tempo`;
+      case "ru":
+        return `задание «${label}» не удалось удалить вовремя`;
+      case "vi":
+        return `công việc nền “${label}” không được gỡ bỏ kịp thời`;
+      case "zh-Hans":
+        return `作业“${label}”未能及时移除`;
+      case "zh-Hant":
+        return `背景工作「${label}」未能及時移除`;
+      case "en-XA":
+        return `[ĵöƀ "${label}" ŵáš ñöţ ŕéɱöṽéð îñ ţîɱé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮job "‬${label}‮" was not removed in time‬`;
+    }
+    return `job "${label}" was not removed in time`;
+  }
+  function recordNoteTaskLeftoverJobRemoved(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُزيلت العملية «${label}»`;
+      case "cs":
+        return `úloha „${label}“ byla odebrána`;
+      case "de":
+        return `Job „${label}“ wurde entfernt`;
+      case "es":
+        return `se eliminó el trabajo «${label}»`;
+      case "fr":
+        return `le travail en arrière-plan « ${label} » a été retiré`;
+      case "ja":
+        return `ジョブ「${label}」を削除しました`;
+      case "ko":
+        return `백그라운드 작업 "${label}" 제거됨`;
+      case "pl":
+        return `usunięto proces „${label}”`;
+      case "pt-BR":
+        return `a rotina “${label}” foi removida`;
+      case "ru":
+        return `задание «${label}» удалено`;
+      case "vi":
+        return `đã gỡ bỏ công việc nền “${label}”`;
+      case "zh-Hans":
+        return `作业“${label}”已移除`;
+      case "zh-Hant":
+        return `已移除背景工作「${label}」`;
+      case "en-XA":
+        return `[ĵöƀ "${label}" ŵáš ŕéɱöṽéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮job "‬${label}‮" was removed‬`;
+    }
+    return `job "${label}" was removed`;
+  }
+  function recordNoteTaskLeftoverKeepsHanded(input2) {
+    const count = formatNumber(input2.count);
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `انتقلت عملياتها المُبقاة الـ ${count} إلى ${key}`;
+          case "one":
+            return `انتقلت عمليتها المُبقاة إلى ${key}`;
+          case "two":
+            return `انتقلت عمليتاها المُبقاتان إلى ${key}`;
+          case "few":
+            return `انتقلت عملياتها المُبقاة الـ ${count} إلى ${key}`;
+          case "many":
+            return `انتقلت عملياتها المُبقاة الـ ${count} إلى ${key}`;
+          default:
+            return `انتقلت عملياتها المُبقاة الـ ${count} إلى ${key}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `jeho zachovaná úloha přešla na úkol ${key}`;
+          case "few":
+            return `jeho ${count} zachované úlohy přešly na úkol ${key}`;
+          case "many":
+            return `jeho ${count} zachované úlohy přešlo na úkol ${key}`;
+          default:
+            return `jeho ${count} zachovaných úloh přešlo na úkol ${key}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `ihr weiterlaufender Job ging an ${key}`;
+          default:
+            return `ihre ${count} weiterlaufenden Jobs gingen an ${key}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `su trabajo conservado pasó a ${key}`;
+          case "many":
+            return `sus ${count} de trabajos conservados pasaron a ${key}`;
+          default:
+            return `sus ${count} trabajos conservados pasaron a ${key}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `son travail en arrière-plan conservé est passé à ${key}`;
+          case "many":
+            return `ses ${count} travaux en arrière-plan conservés sont passés à ${key}`;
+          default:
+            return `ses ${count} travaux en arrière-plan conservés sont passés à ${key}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `残しているジョブ${count}件を ${key} に引き継ぎました`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `유지하던 백그라운드 작업 ${count}개를 ${key}에 넘김`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `jego zachowany proces przekazano do zadania ${key}`;
+          case "few":
+            return `jego ${count} zachowane procesy przekazano do zadania ${key}`;
+          case "many":
+            return `jego ${count} zachowanych procesów przekazano do zadania ${key}`;
+          default:
+            return `jego ${count} zachowanego procesu przekazano do zadania ${key}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `a rotina mantida dela foi para ${key}`;
+          case "many":
+            return `as ${count} rotinas mantidas dela foram para ${key}`;
+          default:
+            return `as ${count} rotinas mantidas dela foram para ${key}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} сохранённое задание передано задаче ${key}`;
+          case "few":
+            return `${count} сохранённых задания переданы задаче ${key}`;
+          case "many":
+            return `${count} сохранённых заданий передано задаче ${key}`;
+          default:
+            return `${count} сохранённых задания переданы задаче ${key}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} công việc nền được giữ của nó đã được chuyển cho ${key}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它保留的 ${count} 个作业已交给 ${key}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它保留的 ${count} 個背景工作已交給 ${key}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[îţš ķéþţ ĵöƀ ŵéñţ ţö ${key} ~~~~~~~]`;
+          default:
+            return `[îţš ${count} ķéþţ ĵöƀš ŵéñţ ţö ${key} ~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮its kept job went to ‬${key}`;
+          default:
+            return `‮its ‬${count}‮ kept jobs went to ‬${key}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `its kept job went to ${key}`;
+      default:
+        return `its ${count} kept jobs went to ${key}`;
+    }
+  }
+  function recordNoteTaskLeftoverProgramEnded(input2) {
+    const name = input2.name;
+    const pid = input2.pid;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى ${name} (${pid})`;
+      case "cs":
+        return `${name} (${pid}) skončil`;
+      case "de":
+        return `${name} (${pid}) hat sich beendet`;
+      case "es":
+        return `${name} (${pid}) terminó`;
+      case "fr":
+        return `${name} (${pid}) s’est terminé`;
+      case "ja":
+        return `${name}（${pid}）が終了しました`;
+      case "ko":
+        return `${name} (${pid}) 종료됨`;
+      case "pl":
+        return `program ${name} (${pid}) zakończył działanie`;
+      case "pt-BR":
+        return `${name} (${pid}) terminou`;
+      case "ru":
+        return `программа ${name} (${pid}) завершилась`;
+      case "vi":
+        return `${name} (${pid}) đã kết thúc`;
+      case "zh-Hans":
+        return `${name}（${pid}）已结束`;
+      case "zh-Hant":
+        return `${name}（${pid}）已結束`;
+      case "en-XA":
+        return `[${name} (${pid}) éñðéð ~~~]`;
+      case "ar-XB":
+        return `${name}‮ (‬${pid}‮) ended‬`;
+    }
+    return `${name} (${pid}) ended`;
+  }
+  function recordNoteTaskLeftoverProgramGone(input2) {
+    const name = input2.name;
+    const pid = input2.pid;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كان ${name} (${pid}) قد انتهى بالفعل`;
+      case "cs":
+        return `${name} (${pid}) už předtím skončil`;
+      case "de":
+        return `${name} (${pid}) war bereits beendet`;
+      case "es":
+        return `${name} (${pid}) ya había terminado`;
+      case "fr":
+        return `${name} (${pid}) s’était déjà terminé`;
+      case "ja":
+        return `${name}（${pid}）はすでに終了していました`;
+      case "ko":
+        return `${name} (${pid}) 이미 종료돼 있었음`;
+      case "pl":
+        return `program ${name} (${pid}) zakończył się już wcześniej`;
+      case "pt-BR":
+        return `${name} (${pid}) já tinha terminado`;
+      case "ru":
+        return `программа ${name} (${pid}) уже завершилась`;
+      case "vi":
+        return `${name} (${pid}) đã kết thúc từ trước`;
+      case "zh-Hans":
+        return `${name}（${pid}）早已结束`;
+      case "zh-Hant":
+        return `${name}（${pid}）早已結束`;
+      case "en-XA":
+        return `[${name} (${pid}) ĥáð áļŕéáðý éñðéð ~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ (‬${pid}‮) had already ended‬`;
+    }
+    return `${name} (${pid}) had already ended`;
+  }
+  function recordNoteTaskLeftoverProgramKilled(input2) {
+    const name = input2.name;
+    const pid = input2.pid;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى ${name} (${pid}) بعد إنهائه قسرًا`;
+      case "cs":
+        return `${name} (${pid}) skončil po vynuceném ukončení`;
+      case "de":
+        return `${name} (${pid}) wurde zwangsweise beendet`;
+      case "es":
+        return `${name} (${pid}) terminó tras forzar su cierre`;
+      case "fr":
+        return `${name} (${pid}) s’est terminé après un arrêt forcé`;
+      case "ja":
+        return `${name}（${pid}）を強制終了しました`;
+      case "ko":
+        return `${name} (${pid}) 강제 종료 후 끝남`;
+      case "pl":
+        return `program ${name} (${pid}) zakończył się po wymuszonym zamknięciu`;
+      case "pt-BR":
+        return `${name} (${pid}) terminou depois de ser forçado a parar`;
+      case "ru":
+        return `программа ${name} (${pid}) завершилась после принудительной остановки`;
+      case "vi":
+        return `${name} (${pid}) đã kết thúc sau khi bị buộc dừng`;
+      case "zh-Hans":
+        return `${name}（${pid}）被强制终止后结束`;
+      case "zh-Hant":
+        return `${name}（${pid}）在強制終止後結束`;
+      case "en-XA":
+        return `[${name} (${pid}) éñðéð áƒţéŕ á ķîļļ ~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ (‬${pid}‮) ended after a kill‬`;
+    }
+    return `${name} (${pid}) ended after a kill`;
+  }
+  function recordNoteTaskLeftoverProgramSurvived(input2) {
+    const name = input2.name;
+    const pid = input2.pid;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يزال ${name} (${pid}) يعمل`;
+      case "cs":
+        return `${name} (${pid}) stále běží`;
+      case "de":
+        return `${name} (${pid}) läuft noch`;
+      case "es":
+        return `${name} (${pid}) sigue en ejecución`;
+      case "fr":
+        return `${name} (${pid}) tourne toujours`;
+      case "ja":
+        return `${name}（${pid}）はまだ実行中です`;
+      case "ko":
+        return `${name} (${pid}) 아직 실행 중`;
+      case "pl":
+        return `program ${name} (${pid}) nadal działa`;
+      case "pt-BR":
+        return `${name} (${pid}) continua rodando`;
+      case "ru":
+        return `программа ${name} (${pid}) ещё работает`;
+      case "vi":
+        return `${name} (${pid}) vẫn đang chạy`;
+      case "zh-Hans":
+        return `${name}（${pid}）仍在运行`;
+      case "zh-Hant":
+        return `${name}（${pid}）仍在執行`;
+      case "en-XA":
+        return `[${name} (${pid}) îš šţîļļ ŕûññîñĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ (‬${pid}‮) is still running‬`;
+    }
+    return `${name} (${pid}) is still running`;
+  }
+  function recordNoteTaskLeftoverStopFailed(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل أمر الإيقاف «${label}»`;
+      case "cs":
+        return `příkaz k zastavení „${label}“ selhal`;
+      case "de":
+        return `Stoppbefehl „${label}“ ist fehlgeschlagen`;
+      case "es":
+        return `falló la detención «${label}»`;
+      case "fr":
+        return `la commande d’arrêt « ${label} » a échoué`;
+      case "ja":
+        return `停止処理「${label}」が失敗しました`;
+      case "ko":
+        return `중지 명령 "${label}" 실패`;
+      case "pl":
+        return `polecenie zatrzymania „${label}” zakończyło się niepowodzeniem`;
+      case "pt-BR":
+        return `o comando de parada “${label}” falhou`;
+      case "ru":
+        return `остановка «${label}» не удалась`;
+      case "vi":
+        return `lệnh dừng “${label}” không thành công`;
+      case "zh-Hans":
+        return `停止步骤“${label}”失败`;
+      case "zh-Hant":
+        return `停止指令「${label}」失敗`;
+      case "en-XA":
+        return `[šţöþ "${label}" ƒáîļéð ~~~~~]`;
+      case "ar-XB":
+        return `‮stop "‬${label}‮" failed‬`;
+    }
+    return `stop "${label}" failed`;
+  }
+  function recordNoteTaskLeftoverStopFailedExit(input2) {
+    const code = input2.code;
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل أمر الإيقاف «${label}» (رمز الخروج ${code})`;
+      case "cs":
+        return `příkaz k zastavení „${label}“ selhal (návratový kód ${code})`;
+      case "de":
+        return `Stoppbefehl „${label}“ ist fehlgeschlagen (Exit-Code ${code})`;
+      case "es":
+        return `falló la detención «${label}» (código de salida ${code})`;
+      case "fr":
+        return `la commande d’arrêt « ${label} » a échoué (code de sortie ${code})`;
+      case "ja":
+        return `停止処理「${label}」が失敗しました（終了コード ${code}）`;
+      case "ko":
+        return `중지 명령 "${label}" 실패 (종료 코드 ${code})`;
+      case "pl":
+        return `polecenie zatrzymania „${label}” zakończyło się niepowodzeniem (kod wyjścia ${code})`;
+      case "pt-BR":
+        return `o comando de parada “${label}” falhou (código de saída ${code})`;
+      case "ru":
+        return `остановка «${label}» не удалась (код выхода ${code})`;
+      case "vi":
+        return `lệnh dừng “${label}” không thành công (mã thoát ${code})`;
+      case "zh-Hans":
+        return `停止步骤“${label}”失败（退出码 ${code}）`;
+      case "zh-Hant":
+        return `停止指令「${label}」失敗（結束代碼 ${code}）`;
+      case "en-XA":
+        return `[šţöþ "${label}" ƒáîļéð (éẋîţ ${code}) ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮stop "‬${label}‮" failed (exit ‬${code}‮)‬`;
+    }
+    return `stop "${label}" failed (exit ${code})`;
+  }
+  function recordNoteTaskLeftoverStopRan(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُفّذ أمر الإيقاف «${label}»`;
+      case "cs":
+        return `příkaz k zastavení „${label}“ proběhl`;
+      case "de":
+        return `Stoppbefehl „${label}“ ist gelaufen`;
+      case "es":
+        return `se ejecutó la detención «${label}»`;
+      case "fr":
+        return `la commande d’arrêt « ${label} » s’est exécutée`;
+      case "ja":
+        return `停止処理「${label}」を実行しました`;
+      case "ko":
+        return `중지 명령 "${label}" 실행됨`;
+      case "pl":
+        return `wykonano polecenie zatrzymania „${label}”`;
+      case "pt-BR":
+        return `o comando de parada “${label}” rodou`;
+      case "ru":
+        return `остановка «${label}» выполнена`;
+      case "vi":
+        return `lệnh dừng “${label}” đã chạy`;
+      case "zh-Hans":
+        return `停止步骤“${label}”已运行`;
+      case "zh-Hant":
+        return `停止指令「${label}」已執行`;
+      case "en-XA":
+        return `[šţöþ "${label}" ŕáñ ~~~~]`;
+      case "ar-XB":
+        return `‮stop "‬${label}‮" ran‬`;
+    }
+    return `stop "${label}" ran`;
+  }
+  function recordNoteTaskLeftoverStopTimedOut(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يكتمل أمر الإيقاف «${label}» في الوقت المحدد`;
+      case "cs":
+        return `příkaz k zastavení „${label}“ nedoběhl včas`;
+      case "de":
+        return `Stoppbefehl „${label}“ wurde nicht rechtzeitig fertig`;
+      case "es":
+        return `la detención «${label}» no terminó a tiempo`;
+      case "fr":
+        return `la commande d’arrêt « ${label} » ne s’est pas terminée à temps`;
+      case "ja":
+        return `停止処理「${label}」は時間内に終わりませんでした`;
+      case "ko":
+        return `중지 명령 "${label}" 제때 끝나지 않음`;
+      case "pl":
+        return `polecenie zatrzymania „${label}” nie zakończyło się na czas`;
+      case "pt-BR":
+        return `o comando de parada “${label}” não terminou a tempo`;
+      case "ru":
+        return `остановка «${label}» не завершилась вовремя`;
+      case "vi":
+        return `lệnh dừng “${label}” không hoàn tất kịp thời`;
+      case "zh-Hans":
+        return `停止步骤“${label}”未能及时完成`;
+      case "zh-Hant":
+        return `停止指令「${label}」未能及時完成`;
+      case "en-XA":
+        return `[šţöþ "${label}" ðîð ñöţ ƒîñîšĥ îñ ţîɱé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮stop "‬${label}‮" did not finish in time‬`;
+    }
+    return `stop "${label}" did not finish in time`;
+  }
+  function recordNoteTaskLeftoverStopsHanded(input2) {
+    const count = formatNumber(input2.count);
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `انتقلت أوامر إيقافها الـ ${count} إلى ${key}`;
+          case "one":
+            return `انتقل أمر إيقافها إلى ${key}`;
+          case "two":
+            return `انتقل أمرا إيقافها إلى ${key}`;
+          case "few":
+            return `انتقلت أوامر إيقافها الـ ${count} إلى ${key}`;
+          case "many":
+            return `انتقلت أوامر إيقافها الـ ${count} إلى ${key}`;
+          default:
+            return `انتقلت أوامر إيقافها الـ ${count} إلى ${key}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `jeho příkaz k zastavení přešel na úkol ${key}`;
+          case "few":
+            return `jeho ${count} příkazy k zastavení přešly na úkol ${key}`;
+          case "many":
+            return `jeho ${count} příkazu k zastavení přešlo na úkol ${key}`;
+          default:
+            return `jeho ${count} příkazů k zastavení přešlo na úkol ${key}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `ihr Stoppbefehl ging an ${key}`;
+          default:
+            return `ihre ${count} Stoppbefehle gingen an ${key}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `su detención pasó a ${key}`;
+          case "many":
+            return `sus ${count} de detenciones pasaron a ${key}`;
+          default:
+            return `sus ${count} detenciones pasaron a ${key}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `sa commande d’arrêt est passée à ${key}`;
+          case "many":
+            return `ses ${count} commandes d’arrêt sont passées à ${key}`;
+          default:
+            return `ses ${count} commandes d’arrêt sont passées à ${key}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `停止処理${count}件を ${key} に引き継ぎました`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `중지 명령 ${count}개를 ${key}에 넘김`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `jego polecenie zatrzymania przekazano do zadania ${key}`;
+          case "few":
+            return `jego ${count} polecenia zatrzymania przekazano do zadania ${key}`;
+          case "many":
+            return `jego ${count} poleceń zatrzymania przekazano do zadania ${key}`;
+          default:
+            return `jego ${count} polecenia zatrzymania przekazano do zadania ${key}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `o comando de parada dela foi para ${key}`;
+          case "many":
+            return `os ${count} comandos de parada dela foram para ${key}`;
+          default:
+            return `os ${count} comandos de parada dela foram para ${key}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} остановка передана задаче ${key}`;
+          case "few":
+            return `${count} остановки переданы задаче ${key}`;
+          case "many":
+            return `${count} остановок передано задаче ${key}`;
+          default:
+            return `${count} остановки переданы задаче ${key}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} lệnh dừng của nó đã được chuyển cho ${key}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它的 ${count} 个停止步骤已交给 ${key}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它的 ${count} 個停止指令已交給 ${key}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[îţš šţöþ ŵéñţ ţö ${key} ~~~~~~]`;
+          default:
+            return `[îţš ${count} šţöþš ŵéñţ ţö ${key} ~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮its stop went to ‬${key}`;
+          default:
+            return `‮its ‬${count}‮ stops went to ‬${key}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `its stop went to ${key}`;
+      default:
+        return `its ${count} stops went to ${key}`;
+    }
+  }
+  function recordNoteTaskLeftoverUnnamedProgramEnded(input2) {
+    const pid = input2.pid;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى برنامج (${pid})`;
+      case "cs":
+        return `program (${pid}) skončil`;
+      case "de":
+        return `ein Programm (${pid}) hat sich beendet`;
+      case "es":
+        return `un programa (${pid}) terminó`;
+      case "fr":
+        return `un programme (${pid}) s’est terminé`;
+      case "ja":
+        return `プログラム（${pid}）が終了しました`;
+      case "ko":
+        return `프로그램(${pid}) 종료됨`;
+      case "pl":
+        return `program (${pid}) zakończył działanie`;
+      case "pt-BR":
+        return `um programa (${pid}) terminou`;
+      case "ru":
+        return `программа (${pid}) завершилась`;
+      case "vi":
+        return `một chương trình (${pid}) đã kết thúc`;
+      case "zh-Hans":
+        return `一个程序（${pid}）已结束`;
+      case "zh-Hant":
+        return `一個程式（${pid}）已結束`;
+      case "en-XA":
+        return `[á þŕöĝŕáɱ (${pid}) éñðéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮a program (‬${pid}‮) ended‬`;
+    }
+    return `a program (${pid}) ended`;
+  }
+  function recordNoteTaskLeftoverUnnamedProgramGone(input2) {
+    const pid = input2.pid;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كان برنامج (${pid}) قد انتهى بالفعل`;
+      case "cs":
+        return `program (${pid}) už předtím skončil`;
+      case "de":
+        return `ein Programm (${pid}) war bereits beendet`;
+      case "es":
+        return `un programa (${pid}) ya había terminado`;
+      case "fr":
+        return `un programme (${pid}) s’était déjà terminé`;
+      case "ja":
+        return `プログラム（${pid}）はすでに終了していました`;
+      case "ko":
+        return `프로그램(${pid}) 이미 종료돼 있었음`;
+      case "pl":
+        return `program (${pid}) zakończył się już wcześniej`;
+      case "pt-BR":
+        return `um programa (${pid}) já tinha terminado`;
+      case "ru":
+        return `программа (${pid}) уже завершилась`;
+      case "vi":
+        return `một chương trình (${pid}) đã kết thúc từ trước`;
+      case "zh-Hans":
+        return `一个程序（${pid}）早已结束`;
+      case "zh-Hant":
+        return `一個程式（${pid}）早已結束`;
+      case "en-XA":
+        return `[á þŕöĝŕáɱ (${pid}) ĥáð áļŕéáðý éñðéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a program (‬${pid}‮) had already ended‬`;
+    }
+    return `a program (${pid}) had already ended`;
+  }
+  function recordNoteTaskLeftoverUnnamedProgramKilled(input2) {
+    const pid = input2.pid;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى برنامج (${pid}) بعد إنهائه قسرًا`;
+      case "cs":
+        return `program (${pid}) skončil po vynuceném ukončení`;
+      case "de":
+        return `ein Programm (${pid}) wurde zwangsweise beendet`;
+      case "es":
+        return `un programa (${pid}) terminó tras forzar su cierre`;
+      case "fr":
+        return `un programme (${pid}) s’est terminé après un arrêt forcé`;
+      case "ja":
+        return `プログラム（${pid}）を強制終了しました`;
+      case "ko":
+        return `프로그램(${pid}) 강제 종료 후 끝남`;
+      case "pl":
+        return `program (${pid}) zakończył się po wymuszonym zamknięciu`;
+      case "pt-BR":
+        return `um programa (${pid}) terminou depois de ser forçado a parar`;
+      case "ru":
+        return `программа (${pid}) завершилась после принудительной остановки`;
+      case "vi":
+        return `một chương trình (${pid}) đã kết thúc sau khi bị buộc dừng`;
+      case "zh-Hans":
+        return `一个程序（${pid}）被强制终止后结束`;
+      case "zh-Hant":
+        return `一個程式（${pid}）在強制終止後結束`;
+      case "en-XA":
+        return `[á þŕöĝŕáɱ (${pid}) éñðéð áƒţéŕ á ķîļļ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a program (‬${pid}‮) ended after a kill‬`;
+    }
+    return `a program (${pid}) ended after a kill`;
+  }
+  function recordNoteTaskLeftoverUnnamedProgramSurvived(input2) {
+    const pid = input2.pid;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يزال برنامج (${pid}) يعمل`;
+      case "cs":
+        return `program (${pid}) stále běží`;
+      case "de":
+        return `ein Programm (${pid}) läuft noch`;
+      case "es":
+        return `un programa (${pid}) sigue en ejecución`;
+      case "fr":
+        return `un programme (${pid}) tourne toujours`;
+      case "ja":
+        return `プログラム（${pid}）はまだ実行中です`;
+      case "ko":
+        return `프로그램(${pid}) 아직 실행 중`;
+      case "pl":
+        return `program (${pid}) nadal działa`;
+      case "pt-BR":
+        return `um programa (${pid}) continua rodando`;
+      case "ru":
+        return `программа (${pid}) ещё работает`;
+      case "vi":
+        return `một chương trình (${pid}) vẫn đang chạy`;
+      case "zh-Hans":
+        return `一个程序（${pid}）仍在运行`;
+      case "zh-Hant":
+        return `一個程式（${pid}）仍在執行`;
+      case "en-XA":
+        return `[á þŕöĝŕáɱ (${pid}) îš šţîļļ ŕûññîñĝ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a program (‬${pid}‮) is still running‬`;
+    }
+    return `a program (${pid}) is still running`;
+  }
+  function recordNoteTaskLeftoversAtClose(input2) {
+    const part = input2.part;
+    switch (currentLanguage()) {
+      case "ar":
+        return `البقايا عند الإغلاق: ${part}.`;
+      case "cs":
+        return `Zbytky při uzavření: ${part}.`;
+      case "de":
+        return `Überreste beim Schließen: ${part}.`;
+      case "es":
+        return `Restos al cerrar: ${part}.`;
+      case "fr":
+        return `Restes à la fermeture : ${part}.`;
+      case "ja":
+        return `終了時の残りもの：${part}。`;
+      case "ko":
+        return `닫을 때 남은 것: ${part}.`;
+      case "pl":
+        return `Pozostałości przy zamknięciu: ${part}.`;
+      case "pt-BR":
+        return `Sobras no encerramento: ${part}.`;
+      case "ru":
+        return `Остатки при закрытии: ${part}.`;
+      case "vi":
+        return `Phần còn sót lại khi đóng: ${part}.`;
+      case "zh-Hans":
+        return `关闭时的残留：${part}。`;
+      case "zh-Hant":
+        return `關閉時的殘留：${part}。`;
+      case "en-XA":
+        return `[Ļéƒţöṽéŕš áţ çļöšé: ${part}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Leftovers at close: ‬${part}‮.‬`;
+    }
+    return `Leftovers at close: ${part}.`;
+  }
+  function recordNoteTaskLeftoversAtCloseKept(input2) {
+    const part = input2.part;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عند الإغلاق: ${part}.`;
+      case "cs":
+        return `Při uzavření: ${part}.`;
+      case "de":
+        return `Beim Schließen: ${part}.`;
+      case "es":
+        return `Al cerrar: ${part}.`;
+      case "fr":
+        return `À la fermeture : ${part}.`;
+      case "ja":
+        return `終了時：${part}。`;
+      case "ko":
+        return `닫을 때: ${part}.`;
+      case "pl":
+        return `Przy zamknięciu: ${part}.`;
+      case "pt-BR":
+        return `No encerramento: ${part}.`;
+      case "ru":
+        return `При закрытии: ${part}.`;
+      case "vi":
+        return `Khi đóng: ${part}.`;
+      case "zh-Hans":
+        return `关闭时：${part}。`;
+      case "zh-Hant":
+        return `關閉時：${part}。`;
+      case "en-XA":
+        return `[Åţ çļöšé: ${part}. ~~~~]`;
+      case "ar-XB":
+        return `‮At close: ‬${part}‮.‬`;
+    }
+    return `At close: ${part}.`;
+  }
+  function recordNoteTaskLeftoversRemoved(input2) {
+    const count = formatNumber(input2.count);
+    const size = input2.size;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `أُزيلت الملفات المتبقية: ${count} شيء تركه فرد طاقمها، ${size}`;
+          case "one":
+            return `أُزيلت الملفات المتبقية: ${count} شيء تركه فرد طاقمها، ${size}`;
+          case "two":
+            return `أُزيلت الملفات المتبقية: ${count} شيئان تركهما فرد طاقمها، ${size}`;
+          case "few":
+            return `أُزيلت الملفات المتبقية: ${count} أشياء تركها فرد طاقمها، ${size}`;
+          case "many":
+            return `أُزيلت الملفات المتبقية: ${count} شيئًا تركه فرد طاقمها، ${size}`;
+          default:
+            return `أُزيلت الملفات المتبقية: ${count} شيء تركه فرد طاقمها، ${size}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `zbylé soubory odstraněny: ${count} věc, kterou zanechal jeho člen posádky, ${size}`;
+          case "few":
+            return `zbylé soubory odstraněny: ${count} věci, které zanechal jeho člen posádky, ${size}`;
+          case "many":
+            return `zbylé soubory odstraněny: ${count} věci, které zanechal jeho člen posádky, ${size}`;
+          default:
+            return `zbylé soubory odstraněny: ${count} věcí, které zanechal jeho člen posádky, ${size}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `übrig gebliebene Dateien entfernt: ${count} Element, das ihr Crewmitglied hinterlassen hat, ${size}`;
+          default:
+            return `übrig gebliebene Dateien entfernt: ${count} Elemente, die ihr Crewmitglied hinterlassen hat, ${size}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `archivos sobrantes eliminados: ${count} cosa que dejó su tripulante, ${size}`;
+          case "many":
+            return `archivos sobrantes eliminados: ${count} de cosas que dejó su tripulante, ${size}`;
+          default:
+            return `archivos sobrantes eliminados: ${count} cosas que dejó su tripulante, ${size}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `fichiers restants supprimés : ${count} chose laissée par son équipier, ${size}`;
+          case "many":
+            return `fichiers restants supprimés : ${count} choses laissées par son équipier, ${size}`;
+          default:
+            return `fichiers restants supprimés : ${count} choses laissées par son équipier, ${size}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `残りのファイルを削除しました：乗組員が残した${count}件、${size}`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `남은 파일을 삭제했어요: 선원이 남긴 항목 ${count}개, ${size}`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `usunięto pozostałe pliki: ${count} rzecz pozostawiona przez członka załogi, ${size}`;
+          case "few":
+            return `usunięto pozostałe pliki: ${count} rzeczy pozostawione przez członka załogi, ${size}`;
+          case "many":
+            return `usunięto pozostałe pliki: ${count} rzeczy pozostawionych przez członka załogi, ${size}`;
+          default:
+            return `usunięto pozostałe pliki: ${count} rzeczy pozostawionej przez członka załogi, ${size}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `arquivos restantes removidos: ${count} coisa que o tripulante deixou, ${size}`;
+          case "many":
+            return `arquivos restantes removidos: ${count} coisas que o tripulante deixou, ${size}`;
+          default:
+            return `arquivos restantes removidos: ${count} coisas que o tripulante deixou, ${size}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `оставшиеся файлы удалены: ${count} объект, оставленный членом экипажа, ${size}`;
+          case "few":
+            return `оставшиеся файлы удалены: ${count} объекта, оставленных членом экипажа, ${size}`;
+          case "many":
+            return `оставшиеся файлы удалены: ${count} объектов, оставленных членом экипажа, ${size}`;
+          default:
+            return `оставшиеся файлы удалены: ${count} объекта, оставленных членом экипажа, ${size}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `đã xóa tệp còn lại: ${count} mục mà thủy thủ của nó để lại, ${size}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已移除剩余文件：船员留下的 ${count} 项，${size}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已移除剩餘檔案：船員留下的 ${count} 項，${size}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[ļéƒţöṽéŕ ƒîļéš ŕéɱöṽéð: ${count} ţĥîñĝ îţš çŕéŵɱáţé ļéƒţ, ${size} ~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[ļéƒţöṽéŕ ƒîļéš ŕéɱöṽéð: ${count} ţĥîñĝš îţš çŕéŵɱáţé ļéƒţ, ${size} ~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮leftover files removed: ‬${count}‮ thing its crewmate left, ‬${size}`;
+          default:
+            return `‮leftover files removed: ‬${count}‮ things its crewmate left, ‬${size}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `leftover files removed: ${count} thing its crewmate left, ${size}`;
+      default:
+        return `leftover files removed: ${count} things its crewmate left, ${size}`;
+    }
+  }
+  function recordNoteTaskLeftoversRemovedEvidence(input2) {
+    const size = input2.size;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُزيلت الملفات المتبقية: مجلد الأدلة، ${size}`;
+      case "cs":
+        return `zbylé soubory odstraněny: složka s důkazy, ${size}`;
+      case "de":
+        return `übrig gebliebene Dateien entfernt: der Belegordner, ${size}`;
+      case "es":
+        return `archivos sobrantes eliminados: la carpeta de pruebas, ${size}`;
+      case "fr":
+        return `fichiers restants supprimés : le dossier des éléments, ${size}`;
+      case "ja":
+        return `残りのファイルを削除しました：証拠フォルダ、${size}`;
+      case "ko":
+        return `남은 파일을 삭제했어요: 증거 폴더, ${size}`;
+      case "pl":
+        return `usunięto pozostałe pliki: folder dowodów, ${size}`;
+      case "pt-BR":
+        return `arquivos restantes removidos: a pasta de evidências, ${size}`;
+      case "ru":
+        return `оставшиеся файлы удалены: папка свидетельств, ${size}`;
+      case "vi":
+        return `đã xóa tệp còn lại: thư mục bằng chứng, ${size}`;
+      case "zh-Hans":
+        return `已移除剩余文件：证据文件夹，${size}`;
+      case "zh-Hant":
+        return `已移除剩餘檔案：證據資料夾，${size}`;
+      case "en-XA":
+        return `[ļéƒţöṽéŕ ƒîļéš ŕéɱöṽéð: ţĥé éṽîðéñçé ƒöļðéŕ, ${size} ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮leftover files removed: the evidence folder, ‬${size}`;
+    }
+    return `leftover files removed: the evidence folder, ${size}`;
+  }
+  function recordNoteTaskLeftoversRemovedEvidenceAnd(input2) {
+    const count = formatNumber(input2.count);
+    const size = input2.size;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `أُزيلت الملفات المتبقية: مجلد الأدلة و${count} شيء آخر تركه فرد طاقمها، ${size}`;
+          case "one":
+            return `أُزيلت الملفات المتبقية: مجلد الأدلة و${count} شيء آخر تركه فرد طاقمها، ${size}`;
+          case "two":
+            return `أُزيلت الملفات المتبقية: مجلد الأدلة و${count} شيئان آخران تركهما فرد طاقمها، ${size}`;
+          case "few":
+            return `أُزيلت الملفات المتبقية: مجلد الأدلة و${count} أشياء أخرى تركها فرد طاقمها، ${size}`;
+          case "many":
+            return `أُزيلت الملفات المتبقية: مجلد الأدلة و${count} شيئًا آخر تركه فرد طاقمها، ${size}`;
+          default:
+            return `أُزيلت الملفات المتبقية: مجلد الأدلة و${count} شيء آخر تركه فرد طاقمها، ${size}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `zbylé soubory odstraněny: složka s důkazy a ${count} další věc, kterou zanechal jeho člen posádky, ${size}`;
+          case "few":
+            return `zbylé soubory odstraněny: složka s důkazy a ${count} další věci, které zanechal jeho člen posádky, ${size}`;
+          case "many":
+            return `zbylé soubory odstraněny: složka s důkazy a ${count} další věci, které zanechal jeho člen posádky, ${size}`;
+          default:
+            return `zbylé soubory odstraněny: složka s důkazy a ${count} dalších věcí, které zanechal jeho člen posádky, ${size}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `übrig gebliebene Dateien entfernt: der Belegordner und ${count} weiteres Element, das ihr Crewmitglied hinterlassen hat, ${size}`;
+          default:
+            return `übrig gebliebene Dateien entfernt: der Belegordner und ${count} weitere Elemente, die ihr Crewmitglied hinterlassen hat, ${size}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `archivos sobrantes eliminados: la carpeta de pruebas y ${count} cosa más que dejó su tripulante, ${size}`;
+          case "many":
+            return `archivos sobrantes eliminados: la carpeta de pruebas y otras ${count} de cosas que dejó su tripulante, ${size}`;
+          default:
+            return `archivos sobrantes eliminados: la carpeta de pruebas y otras ${count} cosas que dejó su tripulante, ${size}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `fichiers restants supprimés : le dossier des éléments et ${count} autre chose laissée par son équipier, ${size}`;
+          case "many":
+            return `fichiers restants supprimés : le dossier des éléments et ${count} autres choses laissées par son équipier, ${size}`;
+          default:
+            return `fichiers restants supprimés : le dossier des éléments et ${count} autres choses laissées par son équipier, ${size}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `残りのファイルを削除しました：証拠フォルダと、乗組員が残したほかの${count}件、${size}`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `남은 파일을 삭제했어요: 증거 폴더와 선원이 남긴 다른 항목 ${count}개, ${size}`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `usunięto pozostałe pliki: folder dowodów i ${count} inna rzecz pozostawiona przez członka załogi, ${size}`;
+          case "few":
+            return `usunięto pozostałe pliki: folder dowodów i ${count} inne rzeczy pozostawione przez członka załogi, ${size}`;
+          case "many":
+            return `usunięto pozostałe pliki: folder dowodów i ${count} innych rzeczy pozostawionych przez członka załogi, ${size}`;
+          default:
+            return `usunięto pozostałe pliki: folder dowodów i ${count} innej rzeczy pozostawionej przez członka załogi, ${size}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `arquivos restantes removidos: a pasta de evidências e ${count} outra coisa que o tripulante deixou, ${size}`;
+          case "many":
+            return `arquivos restantes removidos: a pasta de evidências e ${count} outras coisas que o tripulante deixou, ${size}`;
+          default:
+            return `arquivos restantes removidos: a pasta de evidências e ${count} outras coisas que o tripulante deixou, ${size}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `оставшиеся файлы удалены: папка свидетельств и ещё ${count} объект, оставленный членом экипажа, ${size}`;
+          case "few":
+            return `оставшиеся файлы удалены: папка свидетельств и ещё ${count} объекта, оставленных членом экипажа, ${size}`;
+          case "many":
+            return `оставшиеся файлы удалены: папка свидетельств и ещё ${count} объектов, оставленных членом экипажа, ${size}`;
+          default:
+            return `оставшиеся файлы удалены: папка свидетельств и ещё ${count} объекта, оставленных членом экипажа, ${size}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `đã xóa tệp còn lại: thư mục bằng chứng và ${count} mục khác mà thủy thủ của nó để lại, ${size}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已移除剩余文件：证据文件夹和船员留下的其他 ${count} 项，${size}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已移除剩餘檔案：證據資料夾和船員留下的其他 ${count} 項，${size}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[ļéƒţöṽéŕ ƒîļéš ŕéɱöṽéð: ţĥé éṽîðéñçé ƒöļðéŕ áñð ${count} öţĥéŕ ţĥîñĝ îţš çŕéŵɱáţé ļéƒţ, ${size} ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[ļéƒţöṽéŕ ƒîļéš ŕéɱöṽéð: ţĥé éṽîðéñçé ƒöļðéŕ áñð ${count} öţĥéŕ ţĥîñĝš îţš çŕéŵɱáţé ļéƒţ, ${size} ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮leftover files removed: the evidence folder and ‬${count}‮ other thing its crewmate left, ‬${size}`;
+          default:
+            return `‮leftover files removed: the evidence folder and ‬${count}‮ other things its crewmate left, ‬${size}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `leftover files removed: the evidence folder and ${count} other thing its crewmate left, ${size}`;
+      default:
+        return `leftover files removed: the evidence folder and ${count} other things its crewmate left, ${size}`;
+    }
+  }
+  function recordNoteTaskMergeCardRefused(input2) {
+    const title = input2.title;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رُفضت بطاقة الدمج «${title}»: ${why}`;
+      case "cs":
+        return `karta sloučení „${title}“ odmítnuta: ${why}`;
+      case "de":
+        return `Karte zum Zusammenführen „${title}“ abgelehnt: ${why}`;
+      case "es":
+        return `tarjeta de fusión «${title}» rechazada: ${why}`;
+      case "fr":
+        return `carte de fusion « ${title} » refusée : ${why}`;
+      case "ja":
+        return `マージカード「${title}」は受け付けられませんでした：${why}`;
+      case "ko":
+        return `병합 카드 "${title}"이(가) 거부됐어요: ${why}`;
+      case "pl":
+        return `odrzucono kartę scalenia „${title}”: ${why}`;
+      case "pt-BR":
+        return `cartão de mesclagem “${title}” recusado: ${why}`;
+      case "ru":
+        return `карточка слияния «${title}» отклонена: ${why}`;
+      case "vi":
+        return `thẻ gộp “${title}” đã bị từ chối: ${why}`;
+      case "zh-Hans":
+        return `合并卡片“${title}”被拒绝：${why}`;
+      case "zh-Hant":
+        return `合併卡片「${title}」遭到拒絕：${why}`;
+      case "en-XA":
+        return `[ɱéŕĝé çáŕð "${title}" ŕéƒûšéð: ${why} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮merge card "‬${title}‮" refused: ‬${why}`;
+    }
+    return `merge card "${title}" refused: ${why}`;
+  }
+  function recordNoteTaskMergeCouldNotKeepWaiting(input2) {
+    const carrierKey = input2.carrierKey;
+    const carrierTitle = input2.carrierTitle;
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الاستمرار في انتظار بقية «${title}» (${key}) في «${carrierTitle}» (${carrierKey})، كما ذكرت بطاقة دمجها: كان الانتظار سيُغلق حلقة`;
+      case "cs":
+        return `nemohl dál čekat na zbytek úkolu „${title}“ (${key}) v úkolu „${carrierTitle}“ (${carrierKey}), jak uváděla jeho karta sloučení: čekání by uzavřelo kruh`;
+      case "de":
+        return `konnte nicht weiter auf den Rest von „${title}“ (${key}) in „${carrierTitle}“ (${carrierKey}) warten, wie die Karte zum Zusammenführen es vorsah: Das Warten würde einen Kreis schließen`;
+      case "es":
+        return `no pudo seguir esperando el resto de «${title}» (${key}) en «${carrierTitle}» (${carrierKey}), como indicaba su tarjeta de fusión: la espera cerraría un ciclo`;
+      case "fr":
+        return `impossible de continuer à attendre le reste de « ${title} » (${key}) dans « ${carrierTitle} » (${carrierKey}), comme le prévoyait sa carte de fusion : cette attente fermerait une boucle`;
+      case "ja":
+        return `マージカードにあったとおり「${carrierTitle}」（${carrierKey}）で「${title}」（${key}）の残りを待ち続けることはできませんでした：待つと循環になります`;
+      case "ko":
+        return `병합 카드에 적힌 대로 "${carrierTitle}" (${carrierKey})에서 "${title}" (${key})의 나머지를 계속 기다릴 수 없었어요: 기다리면 순환이 생겨요`;
+      case "pl":
+        return `nie można dalej czekać na resztę zadania „${title}” (${key}) w zadaniu „${carrierTitle}” (${carrierKey}), jak wymieniała jego karta scalenia: to oczekiwanie zamknęłoby cykl`;
+      case "pt-BR":
+        return `não foi possível continuar aguardando o restante de “${title}” (${key}) em “${carrierTitle}” (${carrierKey}), como o cartão de mesclagem dela listava: a espera fecharia um ciclo`;
+      case "ru":
+        return `не удалось продолжить ждать остальную часть задачи «${title}» (${key}) в задаче «${carrierTitle}» (${carrierKey}), как было указано в карточке слияния: ожидание замкнуло бы цикл`;
+      case "vi":
+        return `không thể tiếp tục chờ phần còn lại của “${title}” (${key}) trong “${carrierTitle}” (${carrierKey}) như thẻ gộp của nó đã liệt kê: việc chờ sẽ tạo thành một vòng lặp`;
+      case "zh-Hans":
+        return `无法按它的合并卡片所列，继续在“${carrierTitle}”（${carrierKey}）中等待“${title}”（${key}）的其余部分：这样的等待会形成循环`;
+      case "zh-Hant":
+        return `無法依合併卡片所列，在「${carrierTitle}」（${carrierKey}）中繼續等待「${title}」（${key}）的其餘部分：這個等待會形成循環`;
+      case "en-XA":
+        return `[çöûļð ñöţ ķééþ ŵáîţîñĝ ƒöŕ ţĥé ŕéšţ öƒ "${title}" (${key}) îñ "${carrierTitle}" (${carrierKey}), áš îţš ɱéŕĝé çáŕð ļîšţéð: ţĥé ŵáîţ ŵöûļð çļöšé á çýçļé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮could not keep waiting for the rest of "‬${title}‮" (‬${key}‮) in "‬${carrierTitle}‮" (‬${carrierKey}‮), as its merge card listed: the wait would close a cycle‬`;
+    }
+    return `could not keep waiting for the rest of "${title}" (${key}) in "${carrierTitle}" (${carrierKey}), as its merge card listed: the wait would close a cycle`;
+  }
+  function recordNoteTaskMergeCouldNotWait(input2) {
+    const error2 = input2.error;
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر انتظار «${title}» (${key}) كما ذكرت بطاقة دمجها: ${error2}`;
+      case "cs":
+        return `nemohl čekat na úkol „${title}“ (${key}), jak uváděla jeho karta sloučení: ${error2}`;
+      case "de":
+        return `konnte nicht auf „${title}“ (${key}) warten, wie die Karte zum Zusammenführen es vorsah: ${error2}`;
+      case "es":
+        return `no pudo esperar a «${title}» (${key}) como indicaba su tarjeta de fusión: ${error2}`;
+      case "fr":
+        return `impossible d’attendre « ${title} » (${key}) comme le prévoyait sa carte de fusion : ${error2}`;
+      case "ja":
+        return `マージカードにあったとおり「${title}」（${key}）を待つことはできませんでした：${error2}`;
+      case "ko":
+        return `병합 카드에 적힌 대로 "${title}" (${key})을(를) 기다릴 수 없었어요: ${error2}`;
+      case "pl":
+        return `nie można było czekać na zadanie „${title}” (${key}), jak wymieniała jego karta scalenia: ${error2}`;
+      case "pt-BR":
+        return `não foi possível aguardar “${title}” (${key}), como o cartão de mesclagem dela listava: ${error2}`;
+      case "ru":
+        return `не удалось ждать задачу «${title}» (${key}), как было указано в карточке слияния: ${error2}`;
+      case "vi":
+        return `không thể chờ “${title}” (${key}) như thẻ gộp của nó đã liệt kê: ${error2}`;
+      case "zh-Hans":
+        return `无法按它的合并卡片所列等待“${title}”（${key}）：${error2}`;
+      case "zh-Hant":
+        return `無法依合併卡片所列等待「${title}」（${key}）：${error2}`;
+      case "en-XA":
+        return `[çöûļð ñöţ ŵáîţ ƒöŕ "${title}" (${key}) áš îţš ɱéŕĝé çáŕð ļîšţéð: ${error2} ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮could not wait for "‬${title}‮" (‬${key}‮) as its merge card listed: ‬${error2}`;
+    }
+    return `could not wait for "${title}" (${key}) as its merge card listed: ${error2}`;
+  }
+  function recordNoteTaskMergeFiled(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئت حين دُمجت «${title}» (${key})، كما ذكرت بطاقة دمجها: ${why}`;
+      case "cs":
+        return `zařazeno po sloučení úkolu „${title}“ (${key}), jak uváděla jeho karta sloučení: ${why}`;
+      case "de":
+        return `abgelegt, als „${title}“ (${key}) zusammengeführt wurde, wie die Karte zum Zusammenführen es vorsah: ${why}`;
+      case "es":
+        return `anotada cuando se fusionó «${title}» (${key}), como indicaba su tarjeta de fusión: ${why}`;
+      case "fr":
+        return `classée à la fusion de « ${title} » (${key}), comme le prévoyait sa carte de fusion : ${why}`;
+      case "ja":
+        return `マージカードにあったとおり、「${title}」（${key}）がマージされたときに登録：${why}`;
+      case "ko":
+        return `병합 카드에 적힌 대로 "${title}" (${key})이(가) 병합될 때 등록됐어요: ${why}`;
+      case "pl":
+        return `dodano po scaleniu zadania „${title}” (${key}), jak wymieniała jego karta scalenia: ${why}`;
+      case "pt-BR":
+        return `registrada quando “${title}” (${key}) foi mesclada, como o cartão de mesclagem dela listava: ${why}`;
+      case "ru":
+        return `создана, когда задача «${title}» (${key}) была слита, как было указано в карточке слияния: ${why}`;
+      case "vi":
+        return `được đưa vào kho chờ khi “${title}” (${key}) được gộp, như thẻ gộp của nó đã liệt kê: ${why}`;
+      case "zh-Hans":
+        return `按它的合并卡片所列，在“${title}”（${key}）合并时创建：${why}`;
+      case "zh-Hant":
+        return `依合併卡片所列，在「${title}」（${key}）合併時建立：${why}`;
+      case "en-XA":
+        return `[ƒîļéð ŵĥéñ "${title}" (${key}) ɱéŕĝéð, áš îţš ɱéŕĝé çáŕð ļîšţéð: ${why} ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮filed when "‬${title}‮" (‬${key}‮) merged, as its merge card listed: ‬${why}`;
+    }
+    return `filed when "${title}" (${key}) merged, as its merge card listed: ${why}`;
+  }
+  function recordNoteTaskMergeSetToStart(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضُبطت لتبدأ تلقائيًا حين دُمجت «${title}» (${key})، كما ذكرت بطاقة دمجها`;
+      case "cs":
+        return `nastaveno, aby se samo spustilo po sloučení úkolu „${title}“ (${key}), jak uváděla jeho karta sloučení`;
+      case "de":
+        return `so eingestellt, dass sie von selbst startet, als „${title}“ (${key}) zusammengeführt wurde, wie die Karte zum Zusammenführen es vorsah`;
+      case "es":
+        return `dispuesta para iniciarse sola cuando se fusionó «${title}» (${key}), como indicaba su tarjeta de fusión`;
+      case "fr":
+        return `prévue pour démarrer seule à la fusion de « ${title} » (${key}), comme le prévoyait sa carte de fusion`;
+      case "ja":
+        return `マージカードにあったとおり、「${title}」（${key}）がマージされたら自動で開始するよう設定しました`;
+      case "ko":
+        return `병합 카드에 적힌 대로 "${title}" (${key})이(가) 병합되면 알아서 시작하도록 설정됐어요`;
+      case "pl":
+        return `ustawiono samodzielne uruchomienie po scaleniu zadania „${title}” (${key}), jak wymieniała jego karta scalenia`;
+      case "pt-BR":
+        return `programada para iniciar sozinha quando “${title}” (${key}) foi mesclada, como o cartão de mesclagem dela listava`;
+      case "ru":
+        return `настроена на самостоятельный запуск после слияния задачи «${title}» (${key}), как было указано в карточке слияния`;
+      case "vi":
+        return `được đặt để tự khởi chạy khi “${title}” (${key}) được gộp, như thẻ gộp của nó đã liệt kê`;
+      case "zh-Hans":
+        return `按它的合并卡片所列，设为在“${title}”（${key}）合并时自动开始`;
+      case "zh-Hant":
+        return `依合併卡片所列，已設定為在「${title}」（${key}）合併時自行開始`;
+      case "en-XA":
+        return `[šéţ ţö šţáŕţ öñ îţš öŵñ ŵĥéñ "${title}" (${key}) ɱéŕĝéð, áš îţš ɱéŕĝé çáŕð ļîšţéð ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮set to start on its own when "‬${title}‮" (‬${key}‮) merged, as its merge card listed‬`;
+    }
+    return `set to start on its own when "${title}" (${key}) merged, as its merge card listed`;
+  }
+  function recordNoteTaskMergeSetToStartWhy(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضُبطت لتبدأ تلقائيًا حين دُمجت «${title}» (${key})، كما ذكرت بطاقة دمجها: ${why}`;
+      case "cs":
+        return `nastaveno, aby se samo spustilo po sloučení úkolu „${title}“ (${key}), jak uváděla jeho karta sloučení: ${why}`;
+      case "de":
+        return `so eingestellt, dass sie von selbst startet, als „${title}“ (${key}) zusammengeführt wurde, wie die Karte zum Zusammenführen es vorsah: ${why}`;
+      case "es":
+        return `dispuesta para iniciarse sola cuando se fusionó «${title}» (${key}), como indicaba su tarjeta de fusión: ${why}`;
+      case "fr":
+        return `prévue pour démarrer seule à la fusion de « ${title} » (${key}), comme le prévoyait sa carte de fusion : ${why}`;
+      case "ja":
+        return `マージカードにあったとおり、「${title}」（${key}）がマージされたら自動で開始するよう設定しました：${why}`;
+      case "ko":
+        return `병합 카드에 적힌 대로 "${title}" (${key})이(가) 병합되면 알아서 시작하도록 설정됐어요: ${why}`;
+      case "pl":
+        return `ustawiono samodzielne uruchomienie po scaleniu zadania „${title}” (${key}), jak wymieniała jego karta scalenia: ${why}`;
+      case "pt-BR":
+        return `programada para iniciar sozinha quando “${title}” (${key}) foi mesclada, como o cartão de mesclagem dela listava: ${why}`;
+      case "ru":
+        return `настроена на самостоятельный запуск после слияния задачи «${title}» (${key}), как было указано в карточке слияния: ${why}`;
+      case "vi":
+        return `được đặt để tự khởi chạy khi “${title}” (${key}) được gộp, như thẻ gộp của nó đã liệt kê: ${why}`;
+      case "zh-Hans":
+        return `按它的合并卡片所列，设为在“${title}”（${key}）合并时自动开始：${why}`;
+      case "zh-Hant":
+        return `依合併卡片所列，已設定為在「${title}」（${key}）合併時自行開始：${why}`;
+      case "en-XA":
+        return `[šéţ ţö šţáŕţ öñ îţš öŵñ ŵĥéñ "${title}" (${key}) ɱéŕĝéð, áš îţš ɱéŕĝé çáŕð ļîšţéð: ${why} ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮set to start on its own when "‬${title}‮" (‬${key}‮) merged, as its merge card listed: ‬${why}`;
+    }
+    return `set to start on its own when "${title}" (${key}) merged, as its merge card listed: ${why}`;
+  }
+  function recordNoteTaskPinnedFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ثبّت نائب القبطان هذه المهمة في أعلى المهام.`;
+      case "cs":
+        return `Váš první důstojník připnul tento úkol nahoru v Úkolech.`;
+      case "de":
+        return `Dein erster Offizier hat diese Aufgabe oben in Aufgaben angeheftet.`;
+      case "es":
+        return `Tu primer oficial fijó esta tarea arriba en Tareas.`;
+      case "fr":
+        return `Votre second a épinglé cette tâche en haut de Tâches.`;
+      case "ja":
+        return `一等航海士がこのタスクをタスクの先頭に固定しました。`;
+      case "ko":
+        return `일등항해사가 이 작업을 작업 맨 위에 고정했어요.`;
+      case "pl":
+        return `Twój pierwszy oficer przypiął to zadanie na górze listy „Zadania”.`;
+      case "pt-BR":
+        return `Seu imediato fixou esta tarefa no topo de Tarefas.`;
+      case "ru":
+        return `Ваш старпом закрепил эту задачу вверху списка задач.`;
+      case "vi":
+        return `Thuyền phó của bạn đã ghim tác vụ này lên đầu mục Tác vụ.`;
+      case "zh-Hans":
+        return `你的大副把这个任务固定在了任务顶部。`;
+      case "zh-Hant":
+        return `你的大副把這項任務釘選在任務頂端。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé þîññéð ţĥîš ţášķ ţö ţĥé ţöþ öƒ Ţášķš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate pinned this task to the top of Tasks.‬`;
+    }
+    return `Your first mate pinned this task to the top of Tasks.`;
+  }
+  function recordNoteTaskPinnedYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قمتَ بتثبيت هذه المهمة في أعلى المهام.`;
+      case "cs":
+        return `Tento úkol byl vámi připnut nahoru v Úkolech.`;
+      case "de":
+        return `Du hast diese Aufgabe oben in Aufgaben angeheftet.`;
+      case "es":
+        return `Fijaste esta tarea arriba en Tareas.`;
+      case "fr":
+        return `Vous avez épinglé cette tâche en haut de Tâches.`;
+      case "ja":
+        return `あなたがこのタスクをタスクの先頭に固定しました。`;
+      case "ko":
+        return `선장님이 이 작업을 작업 맨 위에 고정했어요.`;
+      case "pl":
+        return `Zadanie przypięte przez ciebie na górze listy „Zadania”.`;
+      case "pt-BR":
+        return `Você fixou esta tarefa no topo de Tarefas.`;
+      case "ru":
+        return `Вы закрепили эту задачу вверху списка задач.`;
+      case "vi":
+        return `Bạn đã ghim tác vụ này lên đầu mục Tác vụ.`;
+      case "zh-Hans":
+        return `你把这个任务固定在了任务顶部。`;
+      case "zh-Hant":
+        return `你把這項任務釘選在任務頂端。`;
+      case "en-XA":
+        return `[Ýöû þîññéð ţĥîš ţášķ ţö ţĥé ţöþ öƒ Ţášķš. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You pinned this task to the top of Tasks.‬`;
+    }
+    return `You pinned this task to the top of Tasks.`;
+  }
+  function recordNoteTaskQueued() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وضعتَ هذه المهمة في قائمة الانتظار. تبدأ من تلقاء نفسها عندما لا يعيقها شيء.`;
+      case "cs":
+        return `Tento úkol byl vámi zařazen do fronty. Spustí se sám, jakmile ho nic nezadržuje.`;
+      case "de":
+        return `Du hast diese Aufgabe eingereiht. Sie startet von selbst, sobald nichts sie zurückhält.`;
+      case "es":
+        return `Pusiste esta tarea en cola. Se inicia sola cuando nada la retiene.`;
+      case "fr":
+        return `Vous avez mis cette tâche en attente. Elle démarre d’elle-même quand plus rien ne la retient.`;
+      case "ja":
+        return `あなたがこのタスクを待機に入れました。妨げるものがなくなると自動で開始します。`;
+      case "ko":
+        return `선장님이 이 작업을 대기열에 넣었어요. 막는 것이 없으면 저절로 시작해요.`;
+      case "pl":
+        return `Zadanie dodane przez ciebie do kolejki. Uruchomi się samo, gdy tylko nic nie będzie go blokować.`;
+      case "pt-BR":
+        return `Você colocou esta tarefa na fila. Ela inicia sozinha quando nada a retiver.`;
+      case "ru":
+        return `Вы поставили эту задачу в очередь. Она запустится сама, когда её ничего не будет задерживать.`;
+      case "vi":
+        return `Bạn đã đưa tác vụ này vào hàng chờ. Tác vụ sẽ tự khởi chạy khi không còn gì tạm giữ nó.`;
+      case "zh-Hans":
+        return `你把这个任务放入了队列。没有任何暂缓时，它会自动开始。`;
+      case "zh-Hant":
+        return `你把這項任務排入佇列。沒有任何事項擋住它時，它會自行開始。`;
+      case "en-XA":
+        return `[Ýöû ǫûéûéð ţĥîš ţášķ. Îţ šţáŕţš ƀý îţšéļƒ ŵĥéñ ñöţĥîñĝ ĥöļðš îţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You queued this task. It starts by itself when nothing holds it.‬`;
+    }
+    return `You queued this task. It starts by itself when nothing holds it.`;
+  }
+  function recordNoteTaskReportHeld(input2) {
+    const summary = input2.summary;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُفظ التقرير كما قُدّم، ويُحتسب عند انتهاء الدور: ${summary}`;
+      case "cs":
+        return `hlášení uloženo tak, jak bylo podáno, započítá se po skončení kola: ${summary}`;
+      case "de":
+        return `Bericht beim Erstellen gespeichert, zählt, wenn der Durchgang endet: ${summary}`;
+      case "es":
+        return `informe guardado al hacerse; cuenta cuando termine el turno: ${summary}`;
+      case "fr":
+        return `rapport enregistré tel quel, pris en compte à la fin du tour : ${summary}`;
+      case "ja":
+        return `報告を作成した時点で保存しました。ターンの終了時に結果として数えます：${summary}`;
+      case "ko":
+        return `보고를 작성된 그대로 저장했고, 차례가 끝나면 반영해요: ${summary}`;
+      case "pl":
+        return `raport zapisany w chwili złożenia, zostanie uwzględniony po zakończeniu tury: ${summary}`;
+      case "pt-BR":
+        return `relatório salvo como foi feito, contado quando o turno terminar: ${summary}`;
+      case "ru":
+        return `отчёт сохранён в момент создания и будет учтён, когда закончится ход: ${summary}`;
+      case "vi":
+        return `báo cáo được lưu đúng như lúc tạo, sẽ được tính khi lượt kết thúc: ${summary}`;
+      case "zh-Hans":
+        return `汇报已在提交时原样保存，这一轮结束时才计入：${summary}`;
+      case "zh-Hant":
+        return `回報已按原樣儲存，會在這一輪結束時計入：${summary}`;
+      case "en-XA":
+        return `[ŕéþöŕţ šáṽéð áš îţ ŵáš ɱáðé, çöûñţéð ŵĥéñ ţĥé ţûŕñ éñðš: ${summary} ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮report saved as it was made, counted when the turn ends: ‬${summary}`;
+    }
+    return `report saved as it was made, counted when the turn ends: ${summary}`;
+  }
+  function recordNoteTaskRequiredActionCorrected(input2) {
+    const fields = input2.fields;
+    const reason = input2.reason;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صحّح ${who} حقول الإجراء المطلوب (${fields}): ${reason}`;
+      case "cs":
+        return `${who} opravil u požadovaného kroku pole ${fields}: ${reason}`;
+      case "de":
+        return `${who} hat ${fields} des erforderlichen Schritts korrigiert: ${reason}`;
+      case "es":
+        return `${who} corrigió ${fields} de la acción requerida: ${reason}`;
+      case "fr":
+        return `${who} a corrigé les champs ${fields} de l’étape requise : ${reason}`;
+      case "ja":
+        return `${who} が必要な操作の ${fields} を訂正しました：${reason}`;
+      case "ko":
+        return `${who}이(가) 필수 조치의 ${fields}을(를) 바로잡았어요: ${reason}`;
+      case "pl":
+        return `Poprawiono krok (${fields}) – autor: ${who}. Powód: ${reason}`;
+      case "pt-BR":
+        return `${who} corrigiu na ação necessária os campos ${fields}: ${reason}`;
+      case "ru":
+        return `${who}: исправлено в обязательном действии — ${fields}. Причина: ${reason}`;
+      case "vi":
+        return `${who} đã sửa ${fields} của bước bắt buộc: ${reason}`;
+      case "zh-Hans":
+        return `${who} 更正了所需操作的 ${fields}：${reason}`;
+      case "zh-Hant":
+        return `${who} 更正了必要操作的 ${fields}：${reason}`;
+      case "en-XA":
+        return `[${who} çöŕŕéçţéð ţĥé ŕéǫûîŕéð áçţîöñ'š ${fields}: ${reason} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${who}‮ corrected the required action's ‬${fields}‮: ‬${reason}`;
+    }
+    return `${who} corrected the required action's ${fields}: ${reason}`;
+  }
+  function recordNoteTaskRequiredActionFrom(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجراء مطلوب من ${key}: ${title}`;
+      case "cs":
+        return `Požadovaný krok z úkolu ${key}: ${title}`;
+      case "de":
+        return `Erforderlicher Schritt aus ${key}: ${title}`;
+      case "es":
+        return `Acción requerida de ${key}: ${title}`;
+      case "fr":
+        return `Étape requise venant de ${key} : ${title}`;
+      case "ja":
+        return `${key} からの必要な操作：${title}`;
+      case "ko":
+        return `${key}의 필수 조치: ${title}`;
+      case "pl":
+        return `Krok z zadania ${key}: ${title}`;
+      case "pt-BR":
+        return `Ação necessária de ${key}: ${title}`;
+      case "ru":
+        return `Обязательное действие из задачи ${key}: ${title}`;
+      case "vi":
+        return `Bước bắt buộc từ ${key}: ${title}`;
+      case "zh-Hans":
+        return `来自 ${key} 的所需操作：${title}`;
+      case "zh-Hant":
+        return `來自 ${key} 的必要操作：${title}`;
+      case "en-XA":
+        return `[Ŕéǫûîŕéð áçţîöñ ƒŕöɱ ${key}: ${title} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Required action from ‬${key}‮: ‬${title}`;
+    }
+    return `Required action from ${key}: ${title}`;
+  }
+  function recordNoteTaskResultHandedOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مُرّرت نتيجتها.`;
+      case "cs":
+        return `Jeho výsledek byl předán dál.`;
+      case "de":
+        return `Ihr Ergebnis wurde weitergegeben.`;
+      case "es":
+        return `Su resultado se transmitió.`;
+      case "fr":
+        return `Son résultat a été transmis.`;
+      case "ja":
+        return `結果は引き継がれました。`;
+      case "ko":
+        return `결과를 전달했어요.`;
+      case "pl":
+        return `Jego wynik przekazano dalej.`;
+      case "pt-BR":
+        return `O resultado dela foi repassado.`;
+      case "ru":
+        return `Её результат передан дальше.`;
+      case "vi":
+        return `Kết quả của nó đã được chuyển tiếp.`;
+      case "zh-Hans":
+        return `它的结果已转交。`;
+      case "zh-Hant":
+        return `它的結果已轉交。`;
+      case "en-XA":
+        return `[Îţš ŕéšûļţ ŵáš ĥáñðéð öñ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its result was handed on.‬`;
+    }
+    return `Its result was handed on.`;
+  }
+  function recordNoteTaskRunsOnOneRow(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعمل على: ${computer}، الصف الوحيد الذي يحتفظ به حاسوبها الآن`;
+      case "cs":
+        return `Běží na: ${computer}, jediný řádek, který jeho počítač teď uchovává`;
+      case "de":
+        return `Läuft auf: ${computer}, jetzt der einzige Eintrag ihres Computers`;
+      case "es":
+        return `Se ejecuta en: ${computer}, la única fila que su computadora conserva ahora`;
+      case "fr":
+        return `S’exécute sur : ${computer}, la seule entrée que son ordinateur garde désormais`;
+      case "ja":
+        return `実行先：${computer}（このコンピューターに今残っている唯一の項目）`;
+      case "ko":
+        return `실행 위치: ${computer}, 이제 그 컴퓨터에 남은 하나뿐인 항목`;
+      case "pl":
+        return `Działa na: ${computer} – to teraz jedyny wiersz tego komputera`;
+      case "pt-BR":
+        return `Roda em: ${computer}, a única entrada que o computador dela tem agora`;
+      case "ru":
+        return `Работает на: ${computer} — теперь это единственная запись этого компьютера`;
+      case "vi":
+        return `Chạy trên: ${computer}, mục duy nhất còn lại của máy tính đó`;
+      case "zh-Hans":
+        return `运行于：${computer}，它的电脑现在只保留这一个条目`;
+      case "zh-Hant":
+        return `執行於：${computer}，即它的電腦現在保留的那一列`;
+      case "en-XA":
+        return `[Ŕûñš öñ: ${computer}, ţĥé öñé ŕöŵ îţš çöɱþûţéŕ ķééþš ñöŵ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runs on: ‬${computer}‮, the one row its computer keeps now‬`;
+    }
+    return `Runs on: ${computer}, the one row its computer keeps now`;
+  }
+  function recordNoteTaskRunsOnRemoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعمل على: أُزيل الحاسوب الذي حددته، لذا تعمل حيث تقول مهمتها الأم أو مشروعها`;
+      case "cs":
+        return `Běží na: počítač, který uváděl, byl odebrán, takže běží tam, kde určí jeho nadřazený úkol nebo projekt`;
+      case "de":
+        return `Läuft auf: Der genannte Computer wurde entfernt, deshalb läuft sie dort, wo ihre übergeordnete Aufgabe oder ihr Projekt es vorgibt`;
+      case "es":
+        return `Se ejecuta en: la computadora que indicaba se quitó, así que se ejecuta donde indiquen su tarea principal o su proyecto`;
+      case "fr":
+        return `S’exécute sur : l’ordinateur qu’elle nommait a été retiré, elle tourne donc là où l’indiquent sa tâche parente ou son projet`;
+      case "ja":
+        return `実行先：指定していたコンピューターが削除されたため、親タスクまたはプロジェクトの指定どおりの場所で実行します`;
+      case "ko":
+        return `실행 위치: 지정한 컴퓨터가 제거되어 상위 작업이나 프로젝트가 정한 곳에서 실행돼요`;
+      case "pl":
+        return `Działa na: wskazany komputer usunięto, więc zadanie działa tam, gdzie wskazuje zadanie nadrzędne lub projekt`;
+      case "pt-BR":
+        return `Roda em: o computador que ela indicava foi removido, então ela roda onde a tarefa principal ou o projeto dela indicar`;
+      case "ru":
+        return `Работает на: указанный компьютер удалён, поэтому задача работает там, где укажут её родительская задача или проект`;
+      case "vi":
+        return `Chạy trên: máy tính được chỉ định đã bị gỡ bỏ, nên tác vụ chạy ở nơi tác vụ cha hoặc dự án của nó chỉ định`;
+      case "zh-Hans":
+        return `运行于：它指定的电脑已被移除，因此它在上级任务或项目指定的地方运行`;
+      case "zh-Hant":
+        return `執行於：它指定的電腦已被移除，所以改在上層任務或專案指定的地方執行`;
+      case "en-XA":
+        return `[Ŕûñš öñ: ţĥé çöɱþûţéŕ îţ ñáɱéð ŵáš ŕéɱöṽéð, šö îţ ŕûñš ŵĥéŕé îţš þáŕéñţ öŕ þŕöĵéçţ šáýš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runs on: the computer it named was removed, so it runs where its parent or project says‬`;
+    }
+    return `Runs on: the computer it named was removed, so it runs where its parent or project says`;
+  }
+  function recordNoteTaskStartedAgainAs(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت من جديد باسم ${key}.`;
+      case "cs":
+        return `Znovu spuštěn jako ${key}.`;
+      case "de":
+        return `Als ${key} erneut gestartet.`;
+      case "es":
+        return `Se volvió a iniciar como ${key}.`;
+      case "fr":
+        return `Redémarrée sous ${key}.`;
+      case "ja":
+        return `${key} として再開しました。`;
+      case "ko":
+        return `${key}(으)로 다시 시작했어요.`;
+      case "pl":
+        return `Uruchomione ponownie jako zadanie ${key}.`;
+      case "pt-BR":
+        return `Iniciada de novo como ${key}.`;
+      case "ru":
+        return `Запущена снова как задача ${key}.`;
+      case "vi":
+        return `Đã bắt đầu lại thành ${key}.`;
+      case "zh-Hans":
+        return `已作为 ${key} 重新开始。`;
+      case "zh-Hant":
+        return `已以 ${key} 重新開始。`;
+      case "en-XA":
+        return `[Šţáŕţéð áĝáîñ áš ${key}. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Started again as ‬${key}‮.‬`;
+    }
+    return `Started again as ${key}.`;
+  }
+  function recordNoteTaskStartedFromReply() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت من ردّك تحت بطاقة.`;
+      case "cs":
+        return `Spuštěn na základě vaší odpovědi pod kartou.`;
+      case "de":
+        return `Aus deiner Antwort unter einer Karte gestartet.`;
+      case "es":
+        return `Iniciada a partir de tu respuesta bajo una tarjeta.`;
+      case "fr":
+        return `Démarrée à partir de votre réponse sous une carte.`;
+      case "ja":
+        return `カードへのあなたの返信から開始しました。`;
+      case "ko":
+        return `카드에 남긴 선장님의 답장에서 시작했어요.`;
+      case "pl":
+        return `Uruchomione na podstawie twojej odpowiedzi pod kartą.`;
+      case "pt-BR":
+        return `Iniciada a partir da sua resposta abaixo de um cartão.`;
+      case "ru":
+        return `Запущена по вашему ответу под карточкой.`;
+      case "vi":
+        return `Được bắt đầu từ câu trả lời của bạn dưới một thẻ.`;
+      case "zh-Hans":
+        return `根据你在一张卡片下的回复开始。`;
+      case "zh-Hant":
+        return `從你在卡片下的回覆開始。`;
+      case "en-XA":
+        return `[Šţáŕţéð ƒŕöɱ ýöûŕ ŕéþļý ûñðéŕ á çáŕð. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Started from your reply under a card.‬`;
+    }
+    return `Started from your reply under a card.`;
+  }
+  function recordNoteTaskTempPending(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `احتُفظ بالملفات المؤقتة: ${reason}`;
+      case "cs":
+        return `dočasné soubory zachovány: ${reason}`;
+      case "de":
+        return `temporäre Dateien behalten: ${reason}`;
+      case "es":
+        return `archivos temporales conservados: ${reason}`;
+      case "fr":
+        return `fichiers temporaires conservés : ${reason}`;
+      case "ja":
+        return `一時ファイルを残しました：${reason}`;
+      case "ko":
+        return `임시 파일을 남겨 뒀어요: ${reason}`;
+      case "pl":
+        return `zachowano pliki tymczasowe: ${reason}`;
+      case "pt-BR":
+        return `arquivos temporários mantidos: ${reason}`;
+      case "ru":
+        return `временные файлы оставлены. Причина: ${reason}`;
+      case "vi":
+        return `đã giữ lại tệp tạm: ${reason}`;
+      case "zh-Hans":
+        return `临时文件已保留：${reason}`;
+      case "zh-Hant":
+        return `已保留暫存檔案：${reason}`;
+      case "en-XA":
+        return `[ţéɱþöŕáŕý ƒîļéš ķéþţ: ${reason} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮temporary files kept: ‬${reason}`;
+    }
+    return `temporary files kept: ${reason}`;
+  }
+  function recordNoteTaskTempRemoved(input2) {
+    const size = input2.size;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُزيلت الملفات المؤقتة، ${size}`;
+      case "cs":
+        return `dočasné soubory odstraněny, ${size}`;
+      case "de":
+        return `temporäre Dateien entfernt, ${size}`;
+      case "es":
+        return `archivos temporales eliminados, ${size}`;
+      case "fr":
+        return `fichiers temporaires supprimés, ${size}`;
+      case "ja":
+        return `一時ファイルを削除しました、${size}`;
+      case "ko":
+        return `임시 파일을 삭제했어요 (${size})`;
+      case "pl":
+        return `usunięto pliki tymczasowe, ${size}`;
+      case "pt-BR":
+        return `arquivos temporários removidos, ${size}`;
+      case "ru":
+        return `временные файлы удалены, ${size}`;
+      case "vi":
+        return `đã xóa tệp tạm, ${size}`;
+      case "zh-Hans":
+        return `已移除临时文件，${size}`;
+      case "zh-Hant":
+        return `已移除暫存檔案，${size}`;
+      case "en-XA":
+        return `[ţéɱþöŕáŕý ƒîļéš ŕéɱöṽéð, ${size} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮temporary files removed, ‬${size}`;
+    }
+    return `temporary files removed, ${size}`;
+  }
+  function recordNoteTaskUnpinnedFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألغى نائب القبطان تثبيت هذه المهمة في أعلى المهام.`;
+      case "cs":
+        return `Váš první důstojník odepnul tento úkol z horní části Úkolů.`;
+      case "de":
+        return `Dein erster Offizier hat das Anheften dieser Aufgabe oben in Aufgaben aufgehoben.`;
+      case "es":
+        return `Tu primer oficial dejó de fijar esta tarea arriba en Tareas.`;
+      case "fr":
+        return `Votre second a désépinglé cette tâche du haut de Tâches.`;
+      case "ja":
+        return `一等航海士がこのタスクの固定を解除しました。`;
+      case "ko":
+        return `일등항해사가 작업 맨 위에서 이 작업의 고정을 해제했어요.`;
+      case "pl":
+        return `Twój pierwszy oficer odpiął to zadanie z góry listy „Zadania”.`;
+      case "pt-BR":
+        return `Seu imediato desafixou esta tarefa do topo de Tarefas.`;
+      case "ru":
+        return `Ваш старпом открепил эту задачу, и она больше не вверху списка задач.`;
+      case "vi":
+        return `Thuyền phó của bạn đã bỏ ghim tác vụ này khỏi đầu mục Tác vụ.`;
+      case "zh-Hans":
+        return `你的大副取消了这个任务在任务顶部的固定。`;
+      case "zh-Hant":
+        return `你的大副取消了這項任務在任務頂端的釘選。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ûñþîññéð ţĥîš ţášķ ƒŕöɱ ţĥé ţöþ öƒ Ţášķš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate unpinned this task from the top of Tasks.‬`;
+    }
+    return `Your first mate unpinned this task from the top of Tasks.`;
+  }
+  function recordNoteTaskUnpinnedYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألغيتَ تثبيت هذه المهمة في أعلى المهام.`;
+      case "cs":
+        return `Tento úkol byl vámi odepnut z horní části Úkolů.`;
+      case "de":
+        return `Du hast das Anheften dieser Aufgabe oben in Aufgaben aufgehoben.`;
+      case "es":
+        return `Dejaste de fijar esta tarea arriba en Tareas.`;
+      case "fr":
+        return `Vous avez désépinglé cette tâche du haut de Tâches.`;
+      case "ja":
+        return `あなたがこのタスクの固定を解除しました。`;
+      case "ko":
+        return `선장님이 작업 맨 위에서 이 작업의 고정을 해제했어요.`;
+      case "pl":
+        return `Zadanie odpięte przez ciebie z góry listy „Zadania”.`;
+      case "pt-BR":
+        return `Você desafixou esta tarefa do topo de Tarefas.`;
+      case "ru":
+        return `Вы открепили эту задачу, и она больше не вверху списка задач.`;
+      case "vi":
+        return `Bạn đã bỏ ghim tác vụ này khỏi đầu mục Tác vụ.`;
+      case "zh-Hans":
+        return `你取消了这个任务在任务顶部的固定。`;
+      case "zh-Hant":
+        return `你取消了這項任務在任務頂端的釘選。`;
+      case "en-XA":
+        return `[Ýöû ûñþîññéð ţĥîš ţášķ ƒŕöɱ ţĥé ţöþ öƒ Ţášķš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You unpinned this task from the top of Tasks.‬`;
+    }
+    return `You unpinned this task from the top of Tasks.`;
+  }
+  function recordNoteTaskUnqueued() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعدتَ هذه المهمة إلى المهام المؤجلة. تنتظر كلمتك.`;
+      case "cs":
+        return `Tento úkol byl vámi přesunut zpět do backlogu. Čeká na vaše slovo.`;
+      case "de":
+        return `Du hast diese Aufgabe zurück in den Backlog verschoben. Sie wartet auf dein Wort.`;
+      case "es":
+        return `Devolviste esta tarea a Pendientes. Espera tu respuesta.`;
+      case "fr":
+        return `Vous avez remis cette tâche dans la réserve. Elle attend votre feu vert.`;
+      case "ja":
+        return `あなたがこのタスクをバックログに戻しました。あなたの指示を待ちます。`;
+      case "ko":
+        return `선장님이 이 작업을 백로그로 되돌렸어요. 선장님의 말을 기다려요.`;
+      case "pl":
+        return `Zadanie przeniesione przez ciebie z powrotem do backlogu. Czeka na twoje polecenie.`;
+      case "pt-BR":
+        return `Você moveu esta tarefa de volta para o Backlog. Ela aguarda sua palavra.`;
+      case "ru":
+        return `Вы вернули эту задачу в бэклог. Она ждёт вашего слова.`;
+      case "vi":
+        return `Bạn đã chuyển tác vụ này về Kho chờ. Tác vụ chờ lệnh của bạn.`;
+      case "zh-Hans":
+        return `你把这个任务移回了待办列表。它正在等你发话。`;
+      case "zh-Hant":
+        return `你把這項任務移回待辦清單。它會等你決定。`;
+      case "en-XA":
+        return `[Ýöû ɱöṽéð ţĥîš ţášķ ƀáçķ ţö ţĥé ƀáçķļöĝ. Îţ ŵáîţš ƒöŕ ýöûŕ ŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You moved this task back to the backlog. It waits for your word.‬`;
+    }
+    return `You moved this task back to the backlog. It waits for your word.`;
+  }
+  function recordNoteTaskUpdated(input2) {
+    const changes = input2.changes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُدّثت: ${changes}`;
+      case "cs":
+        return `aktualizováno: ${changes}`;
+      case "de":
+        return `aktualisiert: ${changes}`;
+      case "es":
+        return `actualizada: ${changes}`;
+      case "fr":
+        return `mise à jour : ${changes}`;
+      case "ja":
+        return `更新：${changes}`;
+      case "ko":
+        return `변경했어요: ${changes}`;
+      case "pl":
+        return `zaktualizowano: ${changes}`;
+      case "pt-BR":
+        return `atualizada: ${changes}`;
+      case "ru":
+        return `обновлено: ${changes}`;
+      case "vi":
+        return `đã cập nhật: ${changes}`;
+      case "zh-Hans":
+        return `已更新：${changes}`;
+      case "zh-Hant":
+        return `已更新：${changes}`;
+      case "en-XA":
+        return `[ûþðáţéð: ${changes} ~~~]`;
+      case "ar-XB":
+        return `‮updated: ‬${changes}`;
+    }
+    return `updated: ${changes}`;
+  }
+  function recordNoteTaskValidation(input2) {
+    const kind = input2.kind;
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحقق المباشر: ${kind}`;
+      case "cs":
+        return `Ověření naživo: ${kind}`;
+      case "de":
+        return `Live-Prüfung: ${kind}`;
+      case "es":
+        return `Validación en vivo: ${kind}`;
+      case "fr":
+        return `Validation en direct : ${kind}`;
+      case "ja":
+        return `実地検証：${kind}`;
+      case "ko":
+        return `실제 검증: ${kind}`;
+      case "pl":
+        return `Sprawdzenie na żywo: ${kind}`;
+      case "pt-BR":
+        return `Validação ao vivo: ${kind}`;
+      case "ru":
+        return `Проверка вживую: ${kind}`;
+      case "vi":
+        return `Kiểm chứng trực tiếp: ${kind}`;
+      case "zh-Hans":
+        return `实测验证：${kind}`;
+      case "zh-Hant":
+        return `實際驗證：${kind}`;
+      case "en-XA":
+        return `[Ļîṽé ṽáļîðáţîöñ: ${kind} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Live validation: ‬${kind}`;
+    }
+    return `Live validation: ${kind}`;
+  }
+  function recordNoteTaskValidationAnswered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجاب القبطان عن طلب تحقق مباشر`;
+      case "cs":
+        return `Kapitán odpověděl na žádost o ověření naživo`;
+      case "de":
+        return `Der Kapitän hat eine Anfrage zur Live-Prüfung beantwortet`;
+      case "es":
+        return `El capitán respondió una solicitud de validación en vivo`;
+      case "fr":
+        return `Le capitaine a répondu à une demande de validation en direct`;
+      case "ja":
+        return `あなたが実地検証の依頼に回答しました`;
+      case "ko":
+        return `선장님이 실제 검증 요청에 답했어요`;
+      case "pl":
+        return `Twoja odpowiedź na prośbę o sprawdzenie na żywo`;
+      case "pt-BR":
+        return `O capitão respondeu a um pedido de validação ao vivo`;
+      case "ru":
+        return `Капитан ответил на запрос проверки вживую`;
+      case "vi":
+        return `Thuyền trưởng đã trả lời một yêu cầu kiểm chứng trực tiếp`;
+      case "zh-Hans":
+        return `船长回答了一个实测验证请求`;
+      case "zh-Hant":
+        return `船長回答了一項實際驗證請求`;
+      case "en-XA":
+        return `[Ţĥé çáþţáîñ áñšŵéŕéð á ļîṽé-ṽáļîðáţîöñ ŕéǫûéšţ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The captain answered a live-validation request‬`;
+    }
+    return `The captain answered a live-validation request`;
+  }
+  function recordNoteTaskValidationConsent(input2) {
+    const consent = input2.consent;
+    const kind = input2.kind;
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحقق المباشر: ${kind} · ${consent}`;
+      case "cs":
+        return `Ověření naživo: ${kind} · ${consent}`;
+      case "de":
+        return `Live-Prüfung: ${kind} · ${consent}`;
+      case "es":
+        return `Validación en vivo: ${kind} · ${consent}`;
+      case "fr":
+        return `Validation en direct : ${kind} · ${consent}`;
+      case "ja":
+        return `実地検証：${kind} · ${consent}`;
+      case "ko":
+        return `실제 검증: ${kind} · ${consent}`;
+      case "pl":
+        return `Sprawdzenie na żywo: ${kind} · ${consent}`;
+      case "pt-BR":
+        return `Validação ao vivo: ${kind} · ${consent}`;
+      case "ru":
+        return `Проверка вживую: ${kind} · ${consent}`;
+      case "vi":
+        return `Kiểm chứng trực tiếp: ${kind} · ${consent}`;
+      case "zh-Hans":
+        return `实测验证：${kind} · ${consent}`;
+      case "zh-Hant":
+        return `實際驗證：${kind} · ${consent}`;
+      case "en-XA":
+        return `[Ļîṽé ṽáļîðáţîöñ: ${kind} · ${consent} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Live validation: ‬${kind}‮ · ‬${consent}`;
+    }
+    return `Live validation: ${kind} · ${consent}`;
+  }
+  function recordNoteTaskValidationDecision() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قرار`;
+      case "cs":
+        return `rozhodnutí`;
+      case "de":
+        return `Entscheidung`;
+      case "es":
+        return `decisión`;
+      case "fr":
+        return `décision`;
+      case "ja":
+        return `判断`;
+      case "ko":
+        return `결정`;
+      case "pl":
+        return `decyzja`;
+      case "pt-BR":
+        return `decisão`;
+      case "ru":
+        return `решение`;
+      case "vi":
+        return `quyết định`;
+      case "zh-Hans":
+        return `决定`;
+      case "zh-Hant":
+        return `決定`;
+      case "en-XA":
+        return `[ðéçîšîöñ ~~~]`;
+      case "ar-XB":
+        return `‮decision‬`;
+    }
+    return `decision`;
+  }
+  function recordNoteTaskValidationEffectState() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حالة الأثر`;
+      case "cs":
+        return `stav efektu`;
+      case "de":
+        return `Wirkungsstatus`;
+      case "es":
+        return `estado de efecto`;
+      case "fr":
+        return `état des effets`;
+      case "ja":
+        return `効果の状態`;
+      case "ko":
+        return `효과 상태`;
+      case "pl":
+        return `stan efektów`;
+      case "pt-BR":
+        return `estado do efeito`;
+      case "ru":
+        return `состояние эффектов`;
+      case "vi":
+        return `trạng thái tác động`;
+      case "zh-Hans":
+        return `效果状态`;
+      case "zh-Hant":
+        return `效果狀態`;
+      case "en-XA":
+        return `[éƒƒéçţ-šţáţé ~~~~]`;
+      case "ar-XB":
+        return `‮effect-state‬`;
+    }
+    return `effect-state`;
+  }
+  function recordNoteTaskValidationPlan() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطة`;
+      case "cs":
+        return `plán`;
+      case "de":
+        return `Plan`;
+      case "es":
+        return `plan`;
+      case "fr":
+        return `plan`;
+      case "ja":
+        return `計画`;
+      case "ko":
+        return `계획`;
+      case "pl":
+        return `plan`;
+      case "pt-BR":
+        return `plano`;
+      case "ru":
+        return `план`;
+      case "vi":
+        return `kế hoạch`;
+      case "zh-Hans":
+        return `计划`;
+      case "zh-Hant":
+        return `計畫`;
+      case "en-XA":
+        return `[þļáñ ~~]`;
+      case "ar-XB":
+        return `‮plan‬`;
+    }
+    return `plan`;
+  }
+  function recordNoteTaskValidationRequest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب`;
+      case "cs":
+        return `žádost`;
+      case "de":
+        return `Anfrage`;
+      case "es":
+        return `solicitud`;
+      case "fr":
+        return `demande`;
+      case "ja":
+        return `依頼`;
+      case "ko":
+        return `요청`;
+      case "pl":
+        return `prośba`;
+      case "pt-BR":
+        return `pedido`;
+      case "ru":
+        return `запрос`;
+      case "vi":
+        return `yêu cầu`;
+      case "zh-Hans":
+        return `请求`;
+      case "zh-Hant":
+        return `請求`;
+      case "en-XA":
+        return `[ŕéǫûéšţ ~~~]`;
+      case "ar-XB":
+        return `‮request‬`;
+    }
+    return `request`;
+  }
+  function recordNoteTaskValidationReview() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مراجعة`;
+      case "cs":
+        return `posouzení`;
+      case "de":
+        return `Review`;
+      case "es":
+        return `revisión`;
+      case "fr":
+        return `revue`;
+      case "ja":
+        return `レビュー`;
+      case "ko":
+        return `검토`;
+      case "pl":
+        return `recenzja`;
+      case "pt-BR":
+        return `revisão`;
+      case "ru":
+        return `ревью`;
+      case "vi":
+        return `rà soát`;
+      case "zh-Hans":
+        return `审查`;
+      case "zh-Hant":
+        return `審查`;
+      case "en-XA":
+        return `[ŕéṽîéŵ ~~]`;
+      case "ar-XB":
+        return `‮review‬`;
+    }
+    return `review`;
+  }
+  function recordNoteTaskValidationRun() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل`;
+      case "cs":
+        return `běh`;
+      case "de":
+        return `Lauf`;
+      case "es":
+        return `ejecución`;
+      case "fr":
+        return `exécution`;
+      case "ja":
+        return `実行`;
+      case "ko":
+        return `실행`;
+      case "pl":
+        return `uruchomienie`;
+      case "pt-BR":
+        return `execução`;
+      case "ru":
+        return `запуск`;
+      case "vi":
+        return `lần chạy`;
+      case "zh-Hans":
+        return `运行`;
+      case "zh-Hant":
+        return `執行`;
+      case "en-XA":
+        return `[ŕûñ ~]`;
+      case "ar-XB":
+        return `‮run‬`;
+    }
+    return `run`;
+  }
+  function recordNoteTaskWorkingCopyRemoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُزيلت نسخة العمل`;
+      case "cs":
+        return `pracovní kopie odstraněna`;
+      case "de":
+        return `Arbeitskopie entfernt`;
+      case "es":
+        return `copia de trabajo eliminada`;
+      case "fr":
+        return `copie de travail supprimée`;
+      case "ja":
+        return `作業コピーを削除しました`;
+      case "ko":
+        return `작업 사본을 제거했어요`;
+      case "pl":
+        return `usunięto kopię roboczą`;
+      case "pt-BR":
+        return `cópia de trabalho removida`;
+      case "ru":
+        return `рабочая копия удалена`;
+      case "vi":
+        return `đã gỡ bỏ bản sao làm việc`;
+      case "zh-Hans":
+        return `工作副本已移除`;
+      case "zh-Hant":
+        return `已移除工作副本`;
+      case "en-XA":
+        return `[ŵöŕķîñĝ çöþý ŕéɱöṽéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮working copy removed‬`;
+    }
+    return `working copy removed`;
+  }
+  function recordNoteTaskYesGiven(input2) {
+    const covers = input2.covers;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `منحتَ موافقتك: «${words2}». وهي تشمل: «${covers}»`;
+      case "cs":
+        return `Váš souhlas: „${words2}“. Pokrývá: „${covers}“`;
+      case "de":
+        return `Du hast zugestimmt: „${words2}“. Das gilt für: „${covers}“`;
+      case "es":
+        return `Diste tu permiso: «${words2}». Cubre: «${covers}»`;
+      case "fr":
+        return `Vous avez donné votre accord : « ${words2} ». Il couvre : « ${covers} »`;
+      case "ja":
+        return `あなたが許可しました：「${words2}」。対象：「${covers}」`;
+      case "ko":
+        return `선장님이 허용했어요: "${words2}". 적용 범위: "${covers}"`;
+      case "pl":
+        return `Twoja zgoda: „${words2}”. Obejmuje: „${covers}”`;
+      case "pt-BR":
+        return `Você disse sim: “${words2}”. Isso cobre: “${covers}”`;
+      case "ru":
+        return `Вы дали согласие: «${words2}». Оно распространяется на: «${covers}»`;
+      case "vi":
+        return `Bạn đã đồng ý: “${words2}”. Sự đồng ý này áp dụng cho: “${covers}”`;
+      case "zh-Hans":
+        return `你给出了许可：“${words2}”。它涵盖：“${covers}”`;
+      case "zh-Hant":
+        return `你已同意：「${words2}」。它涵蓋：「${covers}」`;
+      case "en-XA":
+        return `[Ýöû šáîð ýéš: "${words2}". Îţ çöṽéŕš: "${covers}" ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You said yes: "‬${words2}‮". It covers: "‬${covers}‮"‬`;
+    }
+    return `You said yes: "${words2}". It covers: "${covers}"`;
+  }
+  function recordNoteTaskYesTakenBack(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سحبتَ موافقتك: «${words2}»`;
+      case "cs":
+        return `Váš souhlas byl vzat zpět: „${words2}“`;
+      case "de":
+        return `Du hast deine Zustimmung zurückgenommen: „${words2}“`;
+      case "es":
+        return `Retiraste tu permiso: «${words2}»`;
+      case "fr":
+        return `Vous avez retiré votre accord : « ${words2} »`;
+      case "ja":
+        return `あなたが許可を取り消しました：「${words2}」`;
+      case "ko":
+        return `선장님이 허용을 거둬들였어요: "${words2}"`;
+      case "pl":
+        return `Wycofano twoją zgodę: „${words2}”`;
+      case "pt-BR":
+        return `Você retirou seu sim: “${words2}”`;
+      case "ru":
+        return `Вы отозвали согласие: «${words2}»`;
+      case "vi":
+        return `Bạn đã rút lại sự đồng ý: “${words2}”`;
+      case "zh-Hans":
+        return `你收回了许可：“${words2}”`;
+      case "zh-Hant":
+        return `你收回了你的同意：「${words2}」`;
+      case "en-XA":
+        return `[Ýöû ţööķ ƀáçķ ýöûŕ ýéš: "${words2}" ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You took back your yes: "‬${words2}‮"‬`;
+    }
+    return `You took back your yes: "${words2}"`;
   }
   function recordOpenKeptEvidence() {
     switch (currentLanguage()) {
@@ -297663,16 +312257,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordClosedCancelled,
     recordClosedCardGone,
     recordClosedChose,
+    recordClosedCrewAnswerCarriesOn,
+    recordClosedCrewAnswerReported,
+    recordClosedCrewFinishedOnWord,
+    recordClosedCrewMergedIn,
+    recordClosedCrewNoAnswerReported,
+    recordClosedCrewReleasedOutside,
+    recordClosedCrewResultHandedOn,
     recordClosedDiscarded,
     recordClosedDroppedWhy,
     recordClosedFailed,
     recordClosedFailedUnknown,
     recordClosedFinished,
     recordClosedFinishedWith,
+    recordClosedHostDirectionSaved,
     recordClosedLanded,
     recordClosedLandedFastForward,
     recordClosedLandedMerge,
     recordClosedLandedPr,
+    recordClosedMergeAlreadyOn,
+    recordClosedMergeAlreadyOnHost,
+    recordClosedMergeFolderUpToDate,
+    recordClosedMergeLine,
+    recordClosedMergeLineAt,
+    recordClosedMergeLineAtTold,
+    recordClosedMergeLineTold,
+    recordClosedMergeMergedOn,
+    recordClosedMergeMergedOnHost,
+    recordClosedMergeMergedOnHostTold,
+    recordClosedMergeMergedOnTold,
+    recordClosedMergePullRequestClosed,
+    recordClosedMergeTitleOn,
+    recordClosedMergeTitleWhereItLives,
     recordClosedMerged,
     recordClosedNoLongerWanted,
     recordClosedNoneWentAhead,
@@ -297682,11 +312298,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordClosedProgramEnded,
     recordClosedProgramRead,
     recordClosedReleased,
+    recordClosedReviewPassed,
+    recordClosedReviewPlanBlocked,
+    recordClosedReviewPlanClear,
+    recordClosedReviewPlanCritiqued,
+    recordClosedReviewPlanFindings,
+    recordClosedReviewPlanNoVerdict,
+    recordClosedReviewRepairAssessed,
+    recordClosedReviewRepairChangedWork,
+    recordClosedReviewRepairNone,
+    recordClosedReviewRepairUnknown,
+    recordClosedReviewRepairUnstated,
+    recordClosedReviewSupersededNewerRepair,
+    recordClosedReviewSupersededPastTime,
     recordClosedScriptFinished,
     recordClosedScriptStopped,
     recordClosedSettled,
     recordClosedSuperseded,
+    recordClosedTaskCheckedByFirstmate,
+    recordClosedTaskConfirmedByYou,
+    recordClosedTaskRanInTerminal,
     recordClosedWithdrawn,
+    recordCompacted,
     recordComparedComputers,
     recordContinue,
     recordCreated,
@@ -297705,6 +312338,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordEffortRunning,
     recordEffortWaiting,
     recordEffortWaitingUnknown,
+    recordEscalatedFrom,
+    recordEscalatedTierHigh,
+    recordEscalatedTierLow,
+    recordEscalatedTierMedium,
+    recordEscalatedTierPremium,
+    recordEscalatedTo,
     recordFactBranch,
     recordFactCare,
     recordFactComputerChoice,
@@ -297792,7 +312431,334 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordMoveMessagesWait,
     recordMovedAfterSafeguards,
     recordMovedFromTo,
+    recordMovedJoined,
+    recordMovedJoinedWith,
+    recordMovedNoParent,
     recordMovedTo,
+    recordMovedToProject,
+    recordMovedUnder,
+    recordNoteCrewAnotherComputer,
+    recordNoteCrewAnsweredAskAgain,
+    recordNoteCrewAnsweringAgain,
+    recordNoteCrewCommittedPersonal,
+    recordNoteCrewCommittedPersonalTouched,
+    recordNoteCrewContextRenewed,
+    recordNoteCrewCopyFrom,
+    recordNoteCrewCopyFromCurrentCommit,
+    recordNoteCrewCopyFromLatest,
+    recordNoteCrewCopyRefreshFailed,
+    recordNoteCrewCopyRefreshFailedUnknown,
+    recordNoteCrewCostLimitBacklogged,
+    recordNoteCrewCostLimitFollows,
+    recordNoteCrewCostLimitNone,
+    recordNoteCrewCostLimitNow,
+    recordNoteCrewCostLimitPassed,
+    recordNoteCrewDependenciesFailed,
+    recordNoteCrewDependenciesFetched,
+    recordNoteCrewDependenciesInstalled,
+    recordNoteCrewEarlierConversationUnopenable,
+    recordNoteCrewGuidanceDropped,
+    recordNoteCrewGuidanceNeverDelivered,
+    recordNoteCrewLintAtCommit,
+    recordNoteCrewMoveNotReopened,
+    recordNoteCrewMovedConversation,
+    recordNoteCrewMovedNotReopened,
+    recordNoteCrewNewConversationFailed,
+    recordNoteCrewNewCopyMade,
+    recordNoteCrewNewCopyMadeOn,
+    recordNoteCrewPausedForRestartOn,
+    recordNoteCrewPausedForUpdate,
+    recordNoteCrewPausedForUpdateOn,
+    recordNoteCrewPersonalCommitFailed,
+    recordNoteCrewPersonalRead,
+    recordNoteCrewPlacedOnRail,
+    recordNoteCrewProgramStartedWhileWorking,
+    recordNoteCrewQueuedGuidanceDelivered,
+    recordNoteCrewQuietFor,
+    recordNoteCrewQuietInsideCall,
+    recordNoteCrewQuietMayBeStuck,
+    recordNoteCrewQuietMayBeStuckOn,
+    recordNoteCrewQuietSteersUnread,
+    recordNoteCrewRequestLimited,
+    recordNoteCrewRestartedAfterCrashes,
+    recordNoteCrewRestartedAfterRefusals,
+    recordNoteCrewRuleNotesDropped,
+    recordNoteCrewRuleNotesSaved,
+    recordNoteCrewRunWatchStarted,
+    recordNoteCrewRunWatchStartedUnnamed,
+    recordNoteCrewRunWatchStopped,
+    recordNoteCrewRunWatchStoppedRead,
+    recordNoteCrewSpeedConfirmed,
+    recordNoteCrewSpeedRequested,
+    recordNoteCrewSpeedRequestedOn,
+    recordNoteCrewSpeedSent,
+    recordNoteCrewSpeedStandard,
+    recordNoteCrewSpeedStandardConfirmed,
+    recordNoteCrewStartedAsIs,
+    recordNoteCrewTurnEndUnheard,
+    recordNoteCrewWaitsForUpdateOn,
+    recordNoteCrewWarmCopyReused,
+    recordNoteCrewWarmCopyReusedOn,
+    recordNoteCrewWhyFirstmateFinishedTurn,
+    recordNoteCrewWhyFirstmateRequestLost,
+    recordNoteCrewWhyFirstmateTurnBroke,
+    recordNoteCrewWhyFirstmateTurnFailed,
+    recordNoteCrewWhySubscriptionGone,
+    recordNoteCrewWhyTaskCancelled,
+    recordNoteCrewWhyTaskFailed,
+    recordNoteCrewWhyTaskGone,
+    recordNoteHostBrowserControlReturned,
+    recordNoteHostBrowserControlTaken,
+    recordNoteHostBrowserDownloaded,
+    recordNoteHostBrowserFileAskedElsewhere,
+    recordNoteHostBrowserGone,
+    recordNoteHostBrowserKeptProfileFailed,
+    recordNoteHostBrowserOpened,
+    recordNoteHostBrowserOpenedAgain,
+    recordNoteHostBrowserOwnPageClosed,
+    recordNoteHostBrowserPhotographedAfterReturn,
+    recordNoteHostBrowserPhotographedSignedIn,
+    recordNoteHostBrowserProjectPageOpened,
+    recordNoteHostBrowserSignInFailed,
+    recordNoteHostBrowserSignInFailedAt,
+    recordNoteHostBrowserSignInLent,
+    recordNoteHostBrowserSignInLentOnPage,
+    recordNoteHostBrowserSignInRemoved,
+    recordNoteHostBrowserSignInUsedByRule,
+    recordNoteHostBrowserSignInsRemoved,
+    recordNoteHostBrowserStopped,
+    recordNoteHostBrowserStoppedUnused,
+    recordNoteHostBrowserTakeOverAsked,
+    recordNoteHostBrowserTakeOverWithdrawn,
+    recordNoteHostCopyKept,
+    recordNoteHostCopyLeftOn,
+    recordNoteHostCopyRemoved,
+    recordNoteHostCopyRemovedThere,
+    recordNoteHostDraftReadinessHeld,
+    recordNoteHostDraftStillReported,
+    recordNoteHostFileCopied,
+    recordNoteHostJobCallAsks,
+    recordNoteHostJobCallPlaced,
+    recordNoteHostJobCallRan,
+    recordNoteHostJobCallRefused,
+    recordNoteHostJobCallUnknown,
+    recordNoteHostKeptCommits,
+    recordNoteHostKeptCommitsAndEdits,
+    recordNoteHostKeptEdits,
+    recordNoteHostKeptWork,
+    recordNoteHostOverrideForTask,
+    recordNoteHostOverrideForVersion,
+    recordNoteHostOverrideTakenBack,
+    recordNoteHostProgramAsked,
+    recordNoteHostProgramBound,
+    recordNoteMergeApprovedApp,
+    recordNoteMergeApprovedAppBeside,
+    recordNoteMergeApprovedCaptain,
+    recordNoteMergeApprovedCaptainBeside,
+    recordNoteMergeApprovedDirection,
+    recordNoteMergeApprovedDirectionBeside,
+    recordNoteMergeBatchClashLeft,
+    recordNoteMergeBatchClashMerged,
+    recordNoteMergeBatchFixDeclared,
+    recordNoteMergeBatchFixWithdrawn,
+    recordNoteMergeBatchFormedWithout,
+    recordNoteMergeBatchLeftOut,
+    recordNoteMergeBatchLeftOutAhead,
+    recordNoteMergeBatchRebuild,
+    recordNoteMergeBatchRebuildMain,
+    recordNoteMergeBatchRebuildWaiting,
+    recordNoteMergeBatchSentBack,
+    recordNoteMergeBatchSentBackFix,
+    recordNoteMergeBatchSentBackTask,
+    recordNoteMergeBatchTrialNotStarted,
+    recordNoteMergeBatchTrialTask,
+    recordNoteMergeClickBeforeVersion,
+    recordNoteMergeCloseFailed,
+    recordNoteMergeCloseItsPrFailed,
+    recordNoteMergeClosedPr,
+    recordNoteMergeClosedPrAt,
+    recordNoteMergeClosedPrOn,
+    recordNoteMergeClosedPrOnAt,
+    recordNoteMergeDeletedPushedBranch,
+    recordNoteMergeDeletedPushedBranchOn,
+    recordNoteMergeFolderAnotherMerge,
+    recordNoteMergeFolderAnotherMergeFetch,
+    recordNoteMergeFolderAnotherMergeFetchStatus,
+    recordNoteMergeFolderAnotherMergeStatus,
+    recordNoteMergeFolderBackLevel,
+    recordNoteMergeFolderBehindAtStart,
+    recordNoteMergeFolderCauseChanged,
+    recordNoteMergeFolderCauseDetached,
+    recordNoteMergeFolderCauseDirty,
+    recordNoteMergeFolderCauseDiverged,
+    recordNoteMergeFolderCauseFastForwardRefused,
+    recordNoteMergeFolderCauseFetchFailed,
+    recordNoteMergeFolderCauseMissing,
+    recordNoteMergeFolderCauseNoDefaultBranch,
+    recordNoteMergeFolderCauseNoOrigin,
+    recordNoteMergeFolderCauseNoRemoteBranch,
+    recordNoteMergeFolderCauseOtherBranch,
+    recordNoteMergeFolderCauseUnreadable,
+    recordNoteMergeFolderNotUpdated,
+    recordNoteMergeFolderNotUpdatedFiled,
+    recordNoteMergeFolderNotUpdatedStanding,
+    recordNoteMergeFolderNowMissing,
+    recordNoteMergeFolderReachOrigin,
+    recordNoteMergeFolderReachOriginMain,
+    recordNoteMergeFolderUpToDateAt,
+    recordNoteMergeFolderUpToDateOrigin,
+    recordNoteMergeGuidanceHolds,
+    recordNoteMergeGuidanceLeavesWork,
+    recordNoteMergeGuidanceResent,
+    recordNoteMergeGuidanceStranded,
+    recordNoteMergeItsPushedBranch,
+    recordNoteMergeKeptCoversAssessedApp,
+    recordNoteMergeKeptCoversAssessedCaptain,
+    recordNoteMergeKeptCoversAssessedDirection,
+    recordNoteMergeKeptCoversDeclaredApp,
+    recordNoteMergeKeptCoversDeclaredCaptain,
+    recordNoteMergeKeptCoversDeclaredDirection,
+    recordNoteMergeKeptEndedApp,
+    recordNoteMergeKeptEndedCaptain,
+    recordNoteMergeKeptEndedDirection,
+    recordNoteMergeKeptNotRunYet,
+    recordNoteMergeLandedInto,
+    recordNoteMergeMainChecksUnread,
+    recordNoteMergeMergedOnHostOpen,
+    recordNoteMergeMergedOnHostToldOpen,
+    recordNoteMergeMergedOnOpen,
+    recordNoteMergeMergedOnToldOpen,
+    recordNoteMergePullLeftOpenFiled,
+    recordNoteMergePullLeftOpenStanding,
+    recordNoteMergePullRepairClosed,
+    recordNoteMergePullRepairMerged,
+    recordNoteMergeQueuedEndedToo,
+    recordNoteMergeQueuedGoesOn,
+    recordNoteMergeQueuedRemovalFailed,
+    recordNoteMergeRepairUnknownWaits,
+    recordNoteMergeReviewStarted,
+    recordNoteMergeReviewStartedNewer,
+    recordNoteMergeReviewStartedNewerUncommitted,
+    recordNoteMergeReviewStartedUncommitted,
+    recordNoteMergeSentEarlierIn,
+    recordNoteMergeSentEarlierInHost,
+    recordNoteMergeSentEarlierInHostTold,
+    recordNoteMergeSentEarlierInTold,
+    recordNoteMergeStoryChangedAfterClick,
+    recordNoteMergeToldNewerHost,
+    recordNoteMergeToldNewerOn,
+    recordNoteMergeTookNotIn,
+    recordNoteMergeTookNotInPeriod,
+    recordNoteMergeTookUnread,
+    recordNoteMergeWhyGuidanceChangedWork,
+    recordNoteMergeWriteAllowed,
+    recordNoteMergeWriteAllowedFor,
+    recordNoteMergeWriteAllowedRest,
+    recordNoteMergeWriteAnswered,
+    recordNoteMergeWriteRan,
+    recordNoteMergeWriteRefused,
+    recordNoteMergeWriteUnknown,
+    recordNoteReviewAssessmentCloseFailed,
+    recordNoteReviewBuildersComputer,
+    recordNoteReviewCloseFailed,
+    recordNoteReviewPickBy,
+    recordNoteReviewPickByAnswered,
+    recordNoteReviewPickCouldNotTake,
+    recordNoteReviewPickPassed,
+    recordNoteReviewPickTook,
+    recordNoteReviewPickUsual,
+    recordNoteReviewPlanCritiqueCloseFailed,
+    recordNoteReviewPlanCritiqueDidNotStart,
+    recordNoteReviewPlanCritiqueFinished,
+    recordNoteReviewPlanCritiqueNotRun,
+    recordNoteReviewPlanCritiqueStarted,
+    recordNoteReviewRepairAssessmentStarted,
+    recordNoteReviewReturnWaitsForComputer,
+    recordNoteReviewSameChange,
+    recordNoteTaskBacklogFirstmate,
+    recordNoteTaskBacklogFirstmateWhy,
+    recordNoteTaskBacklogYou,
+    recordNoteTaskBacklogYouWhy,
+    recordNoteTaskCaptainStop,
+    recordNoteTaskConfirmationCorrected,
+    recordNoteTaskConversationFolded,
+    recordNoteTaskFiledAfterCrewmateReport,
+    recordNoteTaskFiledAfterCrewmateReportWords,
+    recordNoteTaskFiledAfterReport,
+    recordNoteTaskFiledAfterReportWords,
+    recordNoteTaskFiledForAnAutomation,
+    recordNoteTaskFiledForAutomation,
+    recordNoteTaskFiledFromChoice,
+    recordNoteTaskFiledWhileWorking,
+    recordNoteTaskFoldTold,
+    recordNoteTaskHeavyRunCancelled,
+    recordNoteTaskHeavyRunLapsed,
+    recordNoteTaskHeavyRunLeft,
+    recordNoteTaskHeavyRunLeftLine,
+    recordNoteTaskHeavyRunRefused,
+    recordNoteTaskHeavyRunReleased,
+    recordNoteTaskLeftBacklogFirstmate,
+    recordNoteTaskLeftBacklogYou,
+    recordNoteTaskLeftoverFoldersUnread,
+    recordNoteTaskLeftoverJobKept,
+    recordNoteTaskLeftoverJobNotRemoved,
+    recordNoteTaskLeftoverJobNotRemovedExit,
+    recordNoteTaskLeftoverJobRemoveTimedOut,
+    recordNoteTaskLeftoverJobRemoved,
+    recordNoteTaskLeftoverKeepsHanded,
+    recordNoteTaskLeftoverProgramEnded,
+    recordNoteTaskLeftoverProgramGone,
+    recordNoteTaskLeftoverProgramKilled,
+    recordNoteTaskLeftoverProgramSurvived,
+    recordNoteTaskLeftoverStopFailed,
+    recordNoteTaskLeftoverStopFailedExit,
+    recordNoteTaskLeftoverStopRan,
+    recordNoteTaskLeftoverStopTimedOut,
+    recordNoteTaskLeftoverStopsHanded,
+    recordNoteTaskLeftoverUnnamedProgramEnded,
+    recordNoteTaskLeftoverUnnamedProgramGone,
+    recordNoteTaskLeftoverUnnamedProgramKilled,
+    recordNoteTaskLeftoverUnnamedProgramSurvived,
+    recordNoteTaskLeftoversAtClose,
+    recordNoteTaskLeftoversAtCloseKept,
+    recordNoteTaskLeftoversRemoved,
+    recordNoteTaskLeftoversRemovedEvidence,
+    recordNoteTaskLeftoversRemovedEvidenceAnd,
+    recordNoteTaskMergeCardRefused,
+    recordNoteTaskMergeCouldNotKeepWaiting,
+    recordNoteTaskMergeCouldNotWait,
+    recordNoteTaskMergeFiled,
+    recordNoteTaskMergeSetToStart,
+    recordNoteTaskMergeSetToStartWhy,
+    recordNoteTaskPinnedFirstmate,
+    recordNoteTaskPinnedYou,
+    recordNoteTaskQueued,
+    recordNoteTaskReportHeld,
+    recordNoteTaskRequiredActionCorrected,
+    recordNoteTaskRequiredActionFrom,
+    recordNoteTaskResultHandedOn,
+    recordNoteTaskRunsOnOneRow,
+    recordNoteTaskRunsOnRemoved,
+    recordNoteTaskStartedAgainAs,
+    recordNoteTaskStartedFromReply,
+    recordNoteTaskTempPending,
+    recordNoteTaskTempRemoved,
+    recordNoteTaskUnpinnedFirstmate,
+    recordNoteTaskUnpinnedYou,
+    recordNoteTaskUnqueued,
+    recordNoteTaskUpdated,
+    recordNoteTaskValidation,
+    recordNoteTaskValidationAnswered,
+    recordNoteTaskValidationConsent,
+    recordNoteTaskValidationDecision,
+    recordNoteTaskValidationEffectState,
+    recordNoteTaskValidationPlan,
+    recordNoteTaskValidationRequest,
+    recordNoteTaskValidationReview,
+    recordNoteTaskValidationRun,
+    recordNoteTaskWorkingCopyRemoved,
+    recordNoteTaskYesGiven,
+    recordNoteTaskYesTakenBack,
     recordOpenKeptEvidence,
     recordOpenedPullRequest,
     recordPartsClosedFold,
@@ -305155,16 +320121,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordClosedCancelled": [],
     "recordClosedCardGone": [],
     "recordClosedChose": ["label"],
+    "recordClosedCrewAnswerCarriesOn": ["key", "title"],
+    "recordClosedCrewAnswerReported": [],
+    "recordClosedCrewFinishedOnWord": [],
+    "recordClosedCrewMergedIn": ["line"],
+    "recordClosedCrewNoAnswerReported": [],
+    "recordClosedCrewReleasedOutside": ["evidence"],
+    "recordClosedCrewResultHandedOn": [],
     "recordClosedDiscarded": [],
     "recordClosedDroppedWhy": ["why"],
     "recordClosedFailed": ["error"],
     "recordClosedFailedUnknown": [],
     "recordClosedFinished": [],
     "recordClosedFinishedWith": ["words"],
+    "recordClosedHostDirectionSaved": [],
     "recordClosedLanded": [],
     "recordClosedLandedFastForward": [],
     "recordClosedLandedMerge": [],
     "recordClosedLandedPr": [],
+    "recordClosedMergeAlreadyOn": ["change", "place"],
+    "recordClosedMergeAlreadyOnHost": ["change"],
+    "recordClosedMergeFolderUpToDate": [],
+    "recordClosedMergeLine": ["line"],
+    "recordClosedMergeLineAt": ["line", "url"],
+    "recordClosedMergeLineAtTold": ["line", "told", "url"],
+    "recordClosedMergeLineTold": ["line", "told"],
+    "recordClosedMergeMergedOn": ["change", "place"],
+    "recordClosedMergeMergedOnHost": ["change"],
+    "recordClosedMergeMergedOnHostTold": ["change", "told"],
+    "recordClosedMergeMergedOnTold": ["change", "place", "told"],
+    "recordClosedMergePullRequestClosed": [],
+    "recordClosedMergeTitleOn": ["place", "title"],
+    "recordClosedMergeTitleWhereItLives": ["title"],
     "recordClosedMerged": [],
     "recordClosedNoLongerWanted": [],
     "recordClosedNoneWentAhead": [],
@@ -305174,11 +320162,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordClosedProgramEnded": [],
     "recordClosedProgramRead": [],
     "recordClosedReleased": [],
+    "recordClosedReviewPassed": ["title"],
+    "recordClosedReviewPlanBlocked": [],
+    "recordClosedReviewPlanClear": [],
+    "recordClosedReviewPlanCritiqued": ["verdict"],
+    "recordClosedReviewPlanFindings": [],
+    "recordClosedReviewPlanNoVerdict": [],
+    "recordClosedReviewRepairAssessed": ["verdict"],
+    "recordClosedReviewRepairChangedWork": [],
+    "recordClosedReviewRepairNone": [],
+    "recordClosedReviewRepairUnknown": [],
+    "recordClosedReviewRepairUnstated": [],
+    "recordClosedReviewSupersededNewerRepair": [],
+    "recordClosedReviewSupersededPastTime": [],
     "recordClosedScriptFinished": [],
     "recordClosedScriptStopped": ["error"],
     "recordClosedSettled": [],
     "recordClosedSuperseded": [],
+    "recordClosedTaskCheckedByFirstmate": [],
+    "recordClosedTaskConfirmedByYou": [],
+    "recordClosedTaskRanInTerminal": [],
     "recordClosedWithdrawn": [],
+    "recordCompacted": ["count"],
     "recordComparedComputers": [],
     "recordContinue": [],
     "recordCreated": ["title"],
@@ -305197,6 +320202,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordEffortRunning": ["to"],
     "recordEffortWaiting": ["running", "to"],
     "recordEffortWaitingUnknown": ["to"],
+    "recordEscalatedFrom": ["attempt", "key", "tier"],
+    "recordEscalatedTierHigh": [],
+    "recordEscalatedTierLow": [],
+    "recordEscalatedTierMedium": [],
+    "recordEscalatedTierPremium": [],
+    "recordEscalatedTo": ["key", "tier"],
     "recordFactBranch": [],
     "recordFactCare": [],
     "recordFactComputerChoice": [],
@@ -305284,7 +320295,334 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordMoveMessagesWait": [],
     "recordMovedAfterSafeguards": ["from", "to"],
     "recordMovedFromTo": ["from", "to"],
+    "recordMovedJoined": ["key", "project"],
+    "recordMovedJoinedWith": ["key", "project", "repository"],
+    "recordMovedNoParent": [],
     "recordMovedTo": ["to"],
+    "recordMovedToProject": ["key", "project", "was"],
+    "recordMovedUnder": ["key", "title"],
+    "recordNoteCrewAnotherComputer": [],
+    "recordNoteCrewAnsweredAskAgain": ["tool", "waited"],
+    "recordNoteCrewAnsweringAgain": ["count"],
+    "recordNoteCrewCommittedPersonal": ["sha"],
+    "recordNoteCrewCommittedPersonalTouched": ["files", "sha"],
+    "recordNoteCrewContextRenewed": [],
+    "recordNoteCrewCopyFrom": ["copy", "ref"],
+    "recordNoteCrewCopyFromCurrentCommit": ["copy"],
+    "recordNoteCrewCopyFromLatest": ["copy", "ref"],
+    "recordNoteCrewCopyRefreshFailed": ["copy", "error", "ref"],
+    "recordNoteCrewCopyRefreshFailedUnknown": ["copy", "ref"],
+    "recordNoteCrewCostLimitBacklogged": [],
+    "recordNoteCrewCostLimitFollows": [],
+    "recordNoteCrewCostLimitNone": [],
+    "recordNoteCrewCostLimitNow": ["limit"],
+    "recordNoteCrewCostLimitPassed": ["limit", "spent"],
+    "recordNoteCrewDependenciesFailed": ["error"],
+    "recordNoteCrewDependenciesFetched": ["seconds"],
+    "recordNoteCrewDependenciesInstalled": ["seconds"],
+    "recordNoteCrewEarlierConversationUnopenable": [],
+    "recordNoteCrewGuidanceDropped": ["messages"],
+    "recordNoteCrewGuidanceNeverDelivered": ["guidance", "why"],
+    "recordNoteCrewLintAtCommit": ["count", "summary"],
+    "recordNoteCrewMoveNotReopened": ["message"],
+    "recordNoteCrewMovedConversation": ["computer"],
+    "recordNoteCrewMovedNotReopened": ["error"],
+    "recordNoteCrewNewConversationFailed": ["message"],
+    "recordNoteCrewNewCopyMade": [],
+    "recordNoteCrewNewCopyMadeOn": ["computer"],
+    "recordNoteCrewPausedForRestartOn": ["computer"],
+    "recordNoteCrewPausedForUpdate": [],
+    "recordNoteCrewPausedForUpdateOn": ["computer"],
+    "recordNoteCrewPersonalCommitFailed": ["reason"],
+    "recordNoteCrewPersonalRead": ["computer", "version"],
+    "recordNoteCrewPlacedOnRail": ["placed"],
+    "recordNoteCrewProgramStartedWhileWorking": ["key", "title"],
+    "recordNoteCrewQueuedGuidanceDelivered": [],
+    "recordNoteCrewQuietFor": ["minutes"],
+    "recordNoteCrewQuietInsideCall": ["tool", "waited"],
+    "recordNoteCrewQuietMayBeStuck": ["minutes"],
+    "recordNoteCrewQuietMayBeStuckOn": ["minutes", "waits"],
+    "recordNoteCrewQuietSteersUnread": ["count"],
+    "recordNoteCrewRequestLimited": ["step", "tool", "waited"],
+    "recordNoteCrewRestartedAfterCrashes": [],
+    "recordNoteCrewRestartedAfterRefusals": [],
+    "recordNoteCrewRuleNotesDropped": [],
+    "recordNoteCrewRuleNotesSaved": ["rule", "version"],
+    "recordNoteCrewRunWatchStarted": ["name", "run"],
+    "recordNoteCrewRunWatchStartedUnnamed": ["run"],
+    "recordNoteCrewRunWatchStopped": ["name", "run"],
+    "recordNoteCrewRunWatchStoppedRead": ["name", "run"],
+    "recordNoteCrewSpeedConfirmed": ["confirmed", "lead"],
+    "recordNoteCrewSpeedRequested": ["speed"],
+    "recordNoteCrewSpeedRequestedOn": ["model", "speed"],
+    "recordNoteCrewSpeedSent": ["lead", "sent"],
+    "recordNoteCrewSpeedStandard": ["lead", "reason"],
+    "recordNoteCrewSpeedStandardConfirmed": ["confirmed", "lead", "reason"],
+    "recordNoteCrewStartedAsIs": ["why"],
+    "recordNoteCrewTurnEndUnheard": [],
+    "recordNoteCrewWaitsForUpdateOn": ["computer"],
+    "recordNoteCrewWarmCopyReused": [],
+    "recordNoteCrewWarmCopyReusedOn": ["computer"],
+    "recordNoteCrewWhyFirstmateFinishedTurn": [],
+    "recordNoteCrewWhyFirstmateRequestLost": [],
+    "recordNoteCrewWhyFirstmateTurnBroke": [],
+    "recordNoteCrewWhyFirstmateTurnFailed": [],
+    "recordNoteCrewWhySubscriptionGone": [],
+    "recordNoteCrewWhyTaskCancelled": [],
+    "recordNoteCrewWhyTaskFailed": [],
+    "recordNoteCrewWhyTaskGone": [],
+    "recordNoteHostBrowserControlReturned": [],
+    "recordNoteHostBrowserControlTaken": [],
+    "recordNoteHostBrowserDownloaded": ["file", "site"],
+    "recordNoteHostBrowserFileAskedElsewhere": [],
+    "recordNoteHostBrowserGone": [],
+    "recordNoteHostBrowserKeptProfileFailed": [],
+    "recordNoteHostBrowserOpened": ["origin"],
+    "recordNoteHostBrowserOpenedAgain": ["origin"],
+    "recordNoteHostBrowserOwnPageClosed": [],
+    "recordNoteHostBrowserPhotographedAfterReturn": ["reason", "site"],
+    "recordNoteHostBrowserPhotographedSignedIn": ["reason", "site"],
+    "recordNoteHostBrowserProjectPageOpened": ["path"],
+    "recordNoteHostBrowserSignInFailed": ["site"],
+    "recordNoteHostBrowserSignInFailedAt": ["page", "site"],
+    "recordNoteHostBrowserSignInLent": ["site"],
+    "recordNoteHostBrowserSignInLentOnPage": ["page", "site"],
+    "recordNoteHostBrowserSignInRemoved": ["site"],
+    "recordNoteHostBrowserSignInUsedByRule": ["site"],
+    "recordNoteHostBrowserSignInsRemoved": [],
+    "recordNoteHostBrowserStopped": [],
+    "recordNoteHostBrowserStoppedUnused": ["minutes"],
+    "recordNoteHostBrowserTakeOverAsked": ["site"],
+    "recordNoteHostBrowserTakeOverWithdrawn": ["site"],
+    "recordNoteHostCopyKept": [],
+    "recordNoteHostCopyLeftOn": ["computer"],
+    "recordNoteHostCopyRemoved": ["saved"],
+    "recordNoteHostCopyRemovedThere": ["computer", "saved"],
+    "recordNoteHostDraftReadinessHeld": ["problem"],
+    "recordNoteHostDraftStillReported": [],
+    "recordNoteHostFileCopied": ["computer", "path", "size"],
+    "recordNoteHostJobCallAsks": ["connection"],
+    "recordNoteHostJobCallPlaced": ["action", "card", "connection", "ended", "method", "path", "project", "words"],
+    "recordNoteHostJobCallRan": [],
+    "recordNoteHostJobCallRefused": [],
+    "recordNoteHostJobCallUnknown": [],
+    "recordNoteHostKeptCommits": ["count"],
+    "recordNoteHostKeptCommitsAndEdits": ["count"],
+    "recordNoteHostKeptEdits": [],
+    "recordNoteHostKeptWork": [],
+    "recordNoteHostOverrideForTask": ["holds", "words"],
+    "recordNoteHostOverrideForVersion": ["holds", "words"],
+    "recordNoteHostOverrideTakenBack": ["holds"],
+    "recordNoteHostProgramAsked": ["prompt"],
+    "recordNoteHostProgramBound": ["bound"],
+    "recordNoteMergeApprovedApp": ["change", "head"],
+    "recordNoteMergeApprovedAppBeside": ["change", "head", "other"],
+    "recordNoteMergeApprovedCaptain": ["change", "head"],
+    "recordNoteMergeApprovedCaptainBeside": ["change", "head", "other"],
+    "recordNoteMergeApprovedDirection": ["head", "source"],
+    "recordNoteMergeApprovedDirectionBeside": ["head", "other", "source"],
+    "recordNoteMergeBatchClashLeft": [],
+    "recordNoteMergeBatchClashMerged": [],
+    "recordNoteMergeBatchFixDeclared": ["evidence"],
+    "recordNoteMergeBatchFixWithdrawn": ["evidence"],
+    "recordNoteMergeBatchFormedWithout": ["note"],
+    "recordNoteMergeBatchLeftOut": ["reason"],
+    "recordNoteMergeBatchLeftOutAhead": ["reason"],
+    "recordNoteMergeBatchRebuild": ["head", "reason"],
+    "recordNoteMergeBatchRebuildMain": ["head", "reason"],
+    "recordNoteMergeBatchRebuildWaiting": ["head", "reason"],
+    "recordNoteMergeBatchSentBack": ["count", "evidence"],
+    "recordNoteMergeBatchSentBackFix": ["count", "evidence"],
+    "recordNoteMergeBatchSentBackTask": ["reason"],
+    "recordNoteMergeBatchTrialNotStarted": ["label", "reason"],
+    "recordNoteMergeBatchTrialTask": ["label"],
+    "recordNoteMergeClickBeforeVersion": ["title"],
+    "recordNoteMergeCloseFailed": ["error"],
+    "recordNoteMergeCloseItsPrFailed": ["error"],
+    "recordNoteMergeClosedPr": ["changes"],
+    "recordNoteMergeClosedPrAt": ["changes", "url"],
+    "recordNoteMergeClosedPrOn": ["changes", "place"],
+    "recordNoteMergeClosedPrOnAt": ["changes", "place", "url"],
+    "recordNoteMergeDeletedPushedBranch": [],
+    "recordNoteMergeDeletedPushedBranchOn": ["place"],
+    "recordNoteMergeFolderAnotherMerge": ["key", "reach", "why"],
+    "recordNoteMergeFolderAnotherMergeFetch": ["fetch", "key", "reach", "why"],
+    "recordNoteMergeFolderAnotherMergeFetchStatus": ["fetch", "key", "reach", "status", "why"],
+    "recordNoteMergeFolderAnotherMergeStatus": ["key", "reach", "status", "why"],
+    "recordNoteMergeFolderBackLevel": ["branch"],
+    "recordNoteMergeFolderBehindAtStart": ["why"],
+    "recordNoteMergeFolderCauseChanged": [],
+    "recordNoteMergeFolderCauseDetached": [],
+    "recordNoteMergeFolderCauseDirty": [],
+    "recordNoteMergeFolderCauseDiverged": [],
+    "recordNoteMergeFolderCauseFastForwardRefused": [],
+    "recordNoteMergeFolderCauseFetchFailed": [],
+    "recordNoteMergeFolderCauseMissing": [],
+    "recordNoteMergeFolderCauseNoDefaultBranch": [],
+    "recordNoteMergeFolderCauseNoOrigin": [],
+    "recordNoteMergeFolderCauseNoRemoteBranch": [],
+    "recordNoteMergeFolderCauseOtherBranch": [],
+    "recordNoteMergeFolderCauseUnreadable": [],
+    "recordNoteMergeFolderNotUpdated": ["why"],
+    "recordNoteMergeFolderNotUpdatedFiled": ["key", "title", "why"],
+    "recordNoteMergeFolderNotUpdatedStanding": ["key", "title", "why"],
+    "recordNoteMergeFolderNowMissing": ["path"],
+    "recordNoteMergeFolderReachOrigin": ["branch"],
+    "recordNoteMergeFolderReachOriginMain": [],
+    "recordNoteMergeFolderUpToDateAt": ["branch", "commit"],
+    "recordNoteMergeFolderUpToDateOrigin": ["branch"],
+    "recordNoteMergeGuidanceHolds": ["mark"],
+    "recordNoteMergeGuidanceLeavesWork": ["mark"],
+    "recordNoteMergeGuidanceResent": ["from", "to"],
+    "recordNoteMergeGuidanceStranded": ["mark"],
+    "recordNoteMergeItsPushedBranch": [],
+    "recordNoteMergeKeptCoversAssessedApp": ["head"],
+    "recordNoteMergeKeptCoversAssessedCaptain": ["head"],
+    "recordNoteMergeKeptCoversAssessedDirection": ["head"],
+    "recordNoteMergeKeptCoversDeclaredApp": ["head"],
+    "recordNoteMergeKeptCoversDeclaredCaptain": ["head"],
+    "recordNoteMergeKeptCoversDeclaredDirection": ["head"],
+    "recordNoteMergeKeptEndedApp": ["why"],
+    "recordNoteMergeKeptEndedCaptain": ["why"],
+    "recordNoteMergeKeptEndedDirection": ["why"],
+    "recordNoteMergeKeptNotRunYet": ["words"],
+    "recordNoteMergeLandedInto": ["into", "title"],
+    "recordNoteMergeMainChecksUnread": ["problem"],
+    "recordNoteMergeMergedOnHostOpen": ["change"],
+    "recordNoteMergeMergedOnHostToldOpen": ["change", "told"],
+    "recordNoteMergeMergedOnOpen": ["change", "place"],
+    "recordNoteMergeMergedOnToldOpen": ["change", "place", "told"],
+    "recordNoteMergePullLeftOpenFiled": ["key", "problem", "title"],
+    "recordNoteMergePullLeftOpenStanding": ["key", "problem", "title"],
+    "recordNoteMergePullRepairClosed": ["label"],
+    "recordNoteMergePullRepairMerged": ["label"],
+    "recordNoteMergeQueuedEndedToo": ["names", "why"],
+    "recordNoteMergeQueuedGoesOn": ["change", "ended"],
+    "recordNoteMergeQueuedRemovalFailed": ["error"],
+    "recordNoteMergeRepairUnknownWaits": ["head"],
+    "recordNoteMergeReviewStarted": ["at", "key"],
+    "recordNoteMergeReviewStartedNewer": ["at", "key", "newer"],
+    "recordNoteMergeReviewStartedNewerUncommitted": ["at", "key", "newer"],
+    "recordNoteMergeReviewStartedUncommitted": ["at", "key"],
+    "recordNoteMergeSentEarlierIn": ["change", "place"],
+    "recordNoteMergeSentEarlierInHost": ["change"],
+    "recordNoteMergeSentEarlierInHostTold": ["change", "told"],
+    "recordNoteMergeSentEarlierInTold": ["change", "place", "told"],
+    "recordNoteMergeStoryChangedAfterClick": [],
+    "recordNoteMergeToldNewerHost": ["approved", "newer"],
+    "recordNoteMergeToldNewerOn": ["approved", "newer", "place"],
+    "recordNoteMergeTookNotIn": ["words"],
+    "recordNoteMergeTookNotInPeriod": ["words"],
+    "recordNoteMergeTookUnread": [],
+    "recordNoteMergeWhyGuidanceChangedWork": [],
+    "recordNoteMergeWriteAllowed": ["call", "place"],
+    "recordNoteMergeWriteAllowedFor": ["call", "place", "words"],
+    "recordNoteMergeWriteAllowedRest": ["action", "place", "words"],
+    "recordNoteMergeWriteAnswered": ["call", "place", "status"],
+    "recordNoteMergeWriteRan": ["call", "place"],
+    "recordNoteMergeWriteRefused": ["call", "why"],
+    "recordNoteMergeWriteUnknown": ["call", "place", "why"],
+    "recordNoteReviewAssessmentCloseFailed": ["error"],
+    "recordNoteReviewBuildersComputer": [],
+    "recordNoteReviewCloseFailed": ["error"],
+    "recordNoteReviewPickBy": [],
+    "recordNoteReviewPickByAnswered": ["source"],
+    "recordNoteReviewPickCouldNotTake": [],
+    "recordNoteReviewPickPassed": ["by", "instead", "model", "why"],
+    "recordNoteReviewPickTook": ["by", "model"],
+    "recordNoteReviewPickUsual": [],
+    "recordNoteReviewPlanCritiqueCloseFailed": ["error"],
+    "recordNoteReviewPlanCritiqueDidNotStart": [],
+    "recordNoteReviewPlanCritiqueFinished": ["serious", "worthRaising"],
+    "recordNoteReviewPlanCritiqueNotRun": ["why"],
+    "recordNoteReviewPlanCritiqueStarted": ["title"],
+    "recordNoteReviewRepairAssessmentStarted": ["head", "title"],
+    "recordNoteReviewReturnWaitsForComputer": ["computer"],
+    "recordNoteReviewSameChange": ["head", "reviewed"],
+    "recordNoteTaskBacklogFirstmate": [],
+    "recordNoteTaskBacklogFirstmateWhy": ["why"],
+    "recordNoteTaskBacklogYou": [],
+    "recordNoteTaskBacklogYouWhy": ["why"],
+    "recordNoteTaskCaptainStop": [],
+    "recordNoteTaskConfirmationCorrected": [],
+    "recordNoteTaskConversationFolded": [],
+    "recordNoteTaskFiledAfterCrewmateReport": [],
+    "recordNoteTaskFiledAfterCrewmateReportWords": [],
+    "recordNoteTaskFiledAfterReport": ["reporter"],
+    "recordNoteTaskFiledAfterReportWords": ["reporter"],
+    "recordNoteTaskFiledForAnAutomation": [],
+    "recordNoteTaskFiledForAutomation": ["name"],
+    "recordNoteTaskFiledFromChoice": ["card", "choice"],
+    "recordNoteTaskFiledWhileWorking": ["key", "title", "why"],
+    "recordNoteTaskFoldTold": [],
+    "recordNoteTaskHeavyRunCancelled": [],
+    "recordNoteTaskHeavyRunLapsed": [],
+    "recordNoteTaskHeavyRunLeft": [],
+    "recordNoteTaskHeavyRunLeftLine": ["how"],
+    "recordNoteTaskHeavyRunRefused": [],
+    "recordNoteTaskHeavyRunReleased": [],
+    "recordNoteTaskLeftBacklogFirstmate": [],
+    "recordNoteTaskLeftBacklogYou": [],
+    "recordNoteTaskLeftoverFoldersUnread": [],
+    "recordNoteTaskLeftoverJobKept": ["label"],
+    "recordNoteTaskLeftoverJobNotRemoved": ["label"],
+    "recordNoteTaskLeftoverJobNotRemovedExit": ["code", "label"],
+    "recordNoteTaskLeftoverJobRemoveTimedOut": ["label"],
+    "recordNoteTaskLeftoverJobRemoved": ["label"],
+    "recordNoteTaskLeftoverKeepsHanded": ["count", "key"],
+    "recordNoteTaskLeftoverProgramEnded": ["name", "pid"],
+    "recordNoteTaskLeftoverProgramGone": ["name", "pid"],
+    "recordNoteTaskLeftoverProgramKilled": ["name", "pid"],
+    "recordNoteTaskLeftoverProgramSurvived": ["name", "pid"],
+    "recordNoteTaskLeftoverStopFailed": ["label"],
+    "recordNoteTaskLeftoverStopFailedExit": ["code", "label"],
+    "recordNoteTaskLeftoverStopRan": ["label"],
+    "recordNoteTaskLeftoverStopTimedOut": ["label"],
+    "recordNoteTaskLeftoverStopsHanded": ["count", "key"],
+    "recordNoteTaskLeftoverUnnamedProgramEnded": ["pid"],
+    "recordNoteTaskLeftoverUnnamedProgramGone": ["pid"],
+    "recordNoteTaskLeftoverUnnamedProgramKilled": ["pid"],
+    "recordNoteTaskLeftoverUnnamedProgramSurvived": ["pid"],
+    "recordNoteTaskLeftoversAtClose": ["part"],
+    "recordNoteTaskLeftoversAtCloseKept": ["part"],
+    "recordNoteTaskLeftoversRemoved": ["count", "size"],
+    "recordNoteTaskLeftoversRemovedEvidence": ["size"],
+    "recordNoteTaskLeftoversRemovedEvidenceAnd": ["count", "size"],
+    "recordNoteTaskMergeCardRefused": ["title", "why"],
+    "recordNoteTaskMergeCouldNotKeepWaiting": ["carrierKey", "carrierTitle", "key", "title"],
+    "recordNoteTaskMergeCouldNotWait": ["error", "key", "title"],
+    "recordNoteTaskMergeFiled": ["key", "title", "why"],
+    "recordNoteTaskMergeSetToStart": ["key", "title"],
+    "recordNoteTaskMergeSetToStartWhy": ["key", "title", "why"],
+    "recordNoteTaskPinnedFirstmate": [],
+    "recordNoteTaskPinnedYou": [],
+    "recordNoteTaskQueued": [],
+    "recordNoteTaskReportHeld": ["summary"],
+    "recordNoteTaskRequiredActionCorrected": ["fields", "reason", "who"],
+    "recordNoteTaskRequiredActionFrom": ["key", "title"],
+    "recordNoteTaskResultHandedOn": [],
+    "recordNoteTaskRunsOnOneRow": ["computer"],
+    "recordNoteTaskRunsOnRemoved": [],
+    "recordNoteTaskStartedAgainAs": ["key"],
+    "recordNoteTaskStartedFromReply": [],
+    "recordNoteTaskTempPending": ["reason"],
+    "recordNoteTaskTempRemoved": ["size"],
+    "recordNoteTaskUnpinnedFirstmate": [],
+    "recordNoteTaskUnpinnedYou": [],
+    "recordNoteTaskUnqueued": [],
+    "recordNoteTaskUpdated": ["changes"],
+    "recordNoteTaskValidation": ["kind"],
+    "recordNoteTaskValidationAnswered": [],
+    "recordNoteTaskValidationConsent": ["consent", "kind"],
+    "recordNoteTaskValidationDecision": [],
+    "recordNoteTaskValidationEffectState": [],
+    "recordNoteTaskValidationPlan": [],
+    "recordNoteTaskValidationRequest": [],
+    "recordNoteTaskValidationReview": [],
+    "recordNoteTaskValidationRun": [],
+    "recordNoteTaskWorkingCopyRemoved": [],
+    "recordNoteTaskYesGiven": ["covers", "words"],
+    "recordNoteTaskYesTakenBack": ["words"],
     "recordOpenKeptEvidence": [],
     "recordOpenedPullRequest": ["change"],
     "recordPartsClosedFold": ["count"],
@@ -310580,13 +325918,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     object({ kind: literal("none") })
   ]);
   function stepWayBackWords(wayBack) {
+    const back = stepWayBackSaid(wayBack);
+    return back && wordSaid(back);
+  }
+  function stepWayBackSaid(wayBack) {
     switch (wayBack.kind) {
       case "event":
-        return taskStatusStepBackOnEvent({ event: wayBack.event });
+        return /* @__PURE__ */ saidPart("taskStatusStepBackOnEvent", { event: wayBack.event });
       case "work":
-        return taskStatusStepBackOnWork({ tasks: wayBack.work.join(", ") });
+        return /* @__PURE__ */ saidPart("taskStatusStepBackOnWork", { tasks: wayBack.work.join(", ") });
       case "tag":
-        return wayBack.tag ? taskStatusStepBackOnTag({ tag: wayBack.tag }) : taskStatusStepBackOnAnyTag();
+        return wayBack.tag ? /* @__PURE__ */ saidPart("taskStatusStepBackOnTag", { tag: wayBack.tag }) : /* @__PURE__ */ saidPart("taskStatusStepBackOnAnyTag");
       case "none":
         return void 0;
     }

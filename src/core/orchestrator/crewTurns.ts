@@ -26,7 +26,7 @@ import { verifyHandoverFiles } from "../tasks/handoverFiles";
 import { TaskService } from "../tasks/taskService";
 import type { ReportDeclaration } from "../tasks/taskTurns";
 import { gitFailure } from "../workspace/git";
-import { installText } from "../workspace/installText";
+import { installSaid } from "../workspace/installText";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import { AccountRefusals } from "./accountRefusals";
 import type { CrewCore } from "./crewCore";
@@ -70,8 +70,8 @@ import {
  * The task timeline's line for a turn whose end never arrived, ended once
  * the live session that ran it said it no longer works (INF-2332).
  */
-export const UNHEARD_END_NOTE =
-  "its turn had already ended where it ran, but that end never arrived; ended here as interrupted";
+const UNHEARD_END_SAID = said("recordNoteCrewTurnEndUnheard");
+export const UNHEARD_END_NOTE = englishOf(UNHEARD_END_SAID);
 
 /** Lane rows that are the crewmate's own work, sent by nobody: they draw no spark (INF-759). */
 const OWN_LANE_KINDS: ReadonlySet<string> = new Set([
@@ -86,7 +86,8 @@ const OWN_LANE_KINDS: ReadonlySet<string> = new Set([
  * the next one (WI-5), and the fold that keeps one such line per task in
  * the feed (`feedOnce`, `recentFeed`; INF-1137).
  */
-export const QUEUED_GUIDANCE_LINE = "Delivered guidance that waited for its turn to end";
+const QUEUED_GUIDANCE_SAID = said("recordNoteCrewQueuedGuidanceDelivered");
+export const QUEUED_GUIDANCE_LINE = englishOf(QUEUED_GUIDANCE_SAID);
 
 export { BACKLOG_STEER_LINE } from "./promptContext";
 
@@ -163,7 +164,7 @@ export class CrewTurns {
       );
       if (install.outcome !== "skipped" && this.core.options.tasks.get(task.id)) {
         // A failed install is news: the crewmate's first turn runs without it.
-        this.core.options.tasks.note(task.id, installText(install), {
+        this.core.options.tasks.note(task.id, installSaid(install), {
           news: install.outcome === "failed",
           data: {
             install: install.outcome,
@@ -778,7 +779,7 @@ export class CrewTurns {
       task.lastTurnError = error;
       task.lastTurnCutOff = cutOff;
     }
-    if (unheard) this.core.options.tasks.note(task.id, UNHEARD_END_NOTE, { news: true });
+    if (unheard) this.core.options.tasks.note(task.id, UNHEARD_END_SAID, { news: true });
     const interrupted = task.turn.takeStop() || unheard === true;
     this.turnComplete(task, { interrupted, promptUnread });
   }
@@ -1500,9 +1501,12 @@ export class CrewTurns {
       if (commit.committed && commit.sha) {
         this.core.options.tasks.note(
           task.id,
-          `committed ${commit.sha.slice(0, 7)} in the personal workspace${
-            commit.touched.length > 0 ? ` (${commit.touched.join(", ")})` : ""
-          }`,
+          commit.touched.length > 0
+            ? said("recordNoteCrewCommittedPersonalTouched", {
+                sha: commit.sha.slice(0, 7),
+                files: commit.touched.join(", "),
+              })
+            : said("recordNoteCrewCommittedPersonal", { sha: commit.sha.slice(0, 7) }),
           { news: true, data: { commit: commit.sha, touched: commit.touched } },
         );
       }
@@ -1513,7 +1517,7 @@ export class CrewTurns {
           .join("; ");
         this.core.options.tasks.note(
           task.id,
-          `lint at commit: ${commit.findings.length} finding${commit.findings.length === 1 ? "" : "s"} - ${summary}`,
+          said("recordNoteCrewLintAtCommit", { count: commit.findings.length, summary }),
           { news: false, data: { findings: commit.findings } },
         );
       }
@@ -1536,14 +1540,10 @@ export class CrewTurns {
     const record = this.core.options.tasks.get(task.id);
     if (!record) return;
     const reason = gitFailure(caught);
-    this.core.options.tasks.note(
-      task.id,
-      `could not commit the personal workspace, so its changes are saved there uncommitted: ${reason}`,
-      {
-        news: true,
-        data: { commitFailed: caught instanceof Error ? caught.message : String(caught) },
-      },
-    );
+    this.core.options.tasks.note(task.id, said("recordNoteCrewPersonalCommitFailed", { reason }), {
+      news: true,
+      data: { commitFailed: caught instanceof Error ? caught.message : String(caught) },
+    });
     if (TaskService.isClosed(record)) return;
     this.core.routeCrewEvent(
       task.id,
@@ -1640,7 +1640,7 @@ export class CrewTurns {
     delivered: readonly number[],
   ): void {
     if (!announce && delivered.length === 0) return;
-    this.core.options.tasks.note(taskId, QUEUED_GUIDANCE_LINE, {
+    this.core.options.tasks.note(taskId, QUEUED_GUIDANCE_SAID, {
       news: false,
       ...(announce ? { feed: true } : {}),
       data: {

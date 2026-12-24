@@ -34,6 +34,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Approves secret uses (switch) | Aprueba usos de secretos | The computer's Settings → Devices should show the same words. |
 | Ask first | Preguntar antes | a Crew actions mode |
 | Asks you (the other choice of that setting) | «Te pregunta» | |
+| assessment (a repair's) | evaluación |  |
 | audit event | evento de auditoría | Plural "eventos de auditoría". |
 | audit log (sent to an organization's collector) | registro de auditoría | |
 | Automatic review | Revisión automática | a Crew actions mode |
@@ -76,6 +77,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | crew section (a runbook's guidance for crewmates) | sección de la tripulación | Feminine. |
 | Crew use (a secret's label for Always allowed or Asks you) | Uso por la tripulación | |
 | crewmate | tripulante | Masculine by default ("el tripulante", "los tripulantes"). |
+| critique (a plan's) | crítica |  |
 | custom API | API personalizada | Feminine: "una API personalizada"; a connection the person adds to a server of their own. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Tarjetas de decisión / Preguntarme / Recomendar por defecto / Decidir automáticamente | |
 | decision record | registro de decisiones | What Contribution sends; "anonimizados" for redacted. |
@@ -116,6 +118,8 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | gate | control | The checks work passes before it merges: "Aquí nada pasa por un control." |
 | Group Policy (Windows) | directiva de grupo | Windows' own Spanish word. |
 | guest (an anonymous viewer of a shared card) | invitado | "Invitado 3"; masculine default. |
+| guidance (words held for a crewmate) | orientación |  |
+| hand-over folder | carpeta de entrega |  |
 | harness (the program the crew runs in, which enforces its rules) | entorno de ejecución | "Infinitary es su propio entorno de ejecución". |
 | header (a request's) | encabezado | |
 | heartbeat (the metric a computer sends its collector) | latido | |
@@ -135,6 +139,8 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | iOS Settings (the phone's own app) | Ajustes | Apple's name; the app's own Settings stays "Configuración". |
 | issue (where the project lives) | incidencia | |
 | join (the phone joins a computer) | unirse a | "Unirse a tu computadora", "Volver a unirse". |
+| kept job (a task left running) | trabajo conservado |  |
+| kept merge approval | aprobación de fusión pendiente | As `kept.json` says it. |
 | key (an integration's key) | clave | "clave de API" where the provider calls it that. |
 | key (on the keyboard) | tecla | |
 | keyring (a Linux secret store's) | llavero | The store's own container for secrets, as GNOME Keyring names it. |
@@ -186,6 +192,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | polkit authentication agent (Linux, the desktop program that asks for the password) | agente de autenticación de polkit | The technical name Linux guides use; never an AI agent. |
 | port (a computer's SSH port) | puerto | "su puerto si no es el 22". |
 | PR #N | PR #N | Stays as it is, in mono. |
+| practice version (of the next batch) | versión de prueba |  |
 | preset (keyboard) | preajuste | |
 | press (a button or key) | presionar | Chosen over "pulsar" as the more widely shared word; "pulsa Z" kept in one tight hint. |
 | priority: urgent / high / normal / low (a task's) | Urgente / Alta / Normal / Baja | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
@@ -245,6 +252,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Startup disk | Disco de arranque | The system volume, not a user-chosen disk name. |
 | Steer (button) | Orientar |  |
 | stop | detener | "Detenida". |
+| stop command (one a task registered) | detención | "falló la detención «{label}»". |
 | story (a change's) | historia | |
 | subscription | suscripción | |
 | System resource scheduler (a computer's switch; heavy runs wait their turn) | Programador de recursos del sistema | The per-computer switch under "Mientras trabaja"; a name, so it keeps its capital mid-sentence. |
@@ -276,6 +284,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | version (replaces SHA, hash) | versión | Feminine: "la versión {version}", "una versión más nueva". |
 | vote (on a shared card's options) | voto, votar | Voting is "la votación". |
 | waiting on others (sub-line under Working) | esperando a otros | |
+| warm working copy | copia de trabajo ya preparada |  |
 | watch (on a crewmate's change while its checks run) | vigilancia, vigilar | "El cambio se vigila", "la vigilancia termina". |
 | web search (Settings > Intelligence list) | búsqueda web | Exa Free keeps its own name. |
 | where the project lives | donde se aloja el proyecto | |

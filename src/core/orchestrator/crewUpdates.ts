@@ -1,3 +1,4 @@
+import { said } from "@shared/i18n/said";
 import { UPDATE_SAVE_LIMIT_MS } from "@shared/workUpdate";
 import type { ComputerBehindError } from "../connection/contractChanges";
 import { LOCAL_MACHINE_ID } from "../session/session";
@@ -93,7 +94,7 @@ type LocalUpdate = {
 export const HELD_ASK_AGAIN_MS = 10_000;
 
 /** A paused task's timeline line while this computer is updated. */
-const UPDATE_PAUSE_NOTE = "paused while Infinitary is updated";
+const UPDATE_PAUSE_NOTE = said("recordNoteCrewPausedForUpdate");
 
 /** Why a task this computer's own update stopped has not carried on (`stopForUpdate`). */
 const LOCAL_UPDATE_WAIT = "Infinitary is being updated";
@@ -369,7 +370,7 @@ export class CrewUpdates {
       `Infinitary on ${computer} must be updated first`,
     );
     if (waiting) return;
-    this.options.tasks.note(taskId, `waits for Infinitary on ${computer} to be updated`, {
+    this.options.tasks.note(taskId, said("recordNoteCrewWaitsForUpdateOn", { computer }), {
       news: true,
     });
     const title = this.options.tasks.get(taskId)?.title;
@@ -710,12 +711,16 @@ export class CrewUpdates {
 
   /** A task paused for its computer's update: its restart record waits, and its timeline says why. */
   private notePaused(task: TaskRuntime, update: RemoteUpdate): void {
-    const done = update.restart ? "restarted" : "updated";
     this.host.restarts.observe(task.id);
     this.host.restarts.recordRestartOutcome(task.id, "waiting", remoteUpdateWait(update));
-    this.options.tasks.note(task.id, `paused while Infinitary on ${update.computer} is ${done}`, {
-      news: true,
-    });
+    const computer = update.computer;
+    this.options.tasks.note(
+      task.id,
+      update.restart
+        ? said("recordNoteCrewPausedForRestartOn", { computer })
+        : said("recordNoteCrewPausedForUpdateOn", { computer }),
+      { news: true },
+    );
   }
 
   /**

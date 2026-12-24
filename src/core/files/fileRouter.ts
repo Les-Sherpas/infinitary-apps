@@ -12,6 +12,7 @@ import {
   fileOrders,
   fileSnapshotSchema,
 } from "@shared/files";
+import { type Said, said } from "@shared/i18n/said";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { FileReach } from "./fileReach";
 import type { TaskFiles } from "./taskFiles";
@@ -66,8 +67,8 @@ export type FileRouterOptions = {
     name: string,
     sha256: string,
   ) => Promise<{ file: string; path: string }>;
-  /** One line on the task's record. */
-  note: (taskId: string, text: string) => void;
+  /** One line on the task's record: words, or a fact the record words in the reader's language. */
+  note: (taskId: string, line: string | Said) => void;
   /** The home's own folder for a file it read from another computer, before delivery. */
   stagingDir: string;
 };
@@ -256,7 +257,11 @@ export class FileRouter {
       const delivered = await this.options.deliver(taskId, staged, name, snapshot.sha256);
       this.options.note(
         taskId,
-        `copied ${snapshot.path} from ${source.name} into its hand-over folder (${sizeWords(snapshot.size)})`,
+        said("recordNoteHostFileCopied", {
+          path: snapshot.path,
+          computer: source.name,
+          size: sizeWords(snapshot.size),
+        }),
       );
       return {
         data: {

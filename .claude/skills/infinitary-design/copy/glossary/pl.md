@@ -89,6 +89,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | crew labels (the words under each crewmate in the crew animation) | podpisy załogi | Kept apart from "etykieta", a tag; "Co pokazuje podpis każdego członka załogi". |
 | Crew use (a secret's label for Always allowed or Asks you) | Użycie przez załogę | |
 | crewmate | członek załogi | Masculine, plural "członkowie załogi"; "załogant" is sailing slang. |
+| critique (a plan's) | krytyka |  |
 | custom API | własne API | A connection to a model server the person adds; "Dodaj własne API". |
 | decision / note (card kinds) | decyzja / notatka | |
 | Decision cards (a project setting) | „Karty decyzji” | Its values: „Pytaj mnie”, „Polecaj opcje”, „Decyduj automatycznie”. |
@@ -132,6 +133,8 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | General (Settings section) | Ogólne | As macOS Polish names its General settings. |
 | Group Policy (Windows) | zasady grupy | Windows' own Polish word. |
 | guest (an anonymous viewer of a shared card) | gość | "Gość 3". |
+| guidance (words held for a crewmate) | wskazówka |  |
+| hand-over folder | folder przekazywania |  |
 | harness (the program the crew runs in, which enforces its rules) | środowisko uruchomieniowe | "Infinitary to własne środowisko uruchomieniowe". |
 | header (a request header) | nagłówek | In the custom API form, the usage reporting form and Settings → General's organization rows for the crew's browser. |
 | heartbeat (a computer's regular report to the collector) | puls | As Azure Monitor's Polish names it. |
@@ -151,6 +154,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | issue (where the project lives) | zgłoszenie | Neuter, as GitHub's Polish pages name an issue: "nowe zgłoszenie". |
 | job (what a task is allowed to run, or a kept job) | proces | Kept apart from "zadanie"; "Nadal działają" for kept running jobs. |
 | join (the phone joins a computer) | połączyć się z | "Połączyć się z komputerem {computer}?", "Połącz ponownie". |
+| kept merge approval | zachowane zatwierdzenie scalenia | As the `kept*` strings say. |
 | Kept working files | Zachowane pliki robocze | The folder a closed task's working files move into. |
 | key (an integration's key) | klucz | "Klucz Linear", "klucz API". |
 | Keyboard (Settings section) | Klawiatura | |
@@ -210,6 +214,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | polkit authentication agent (Linux, the desktop program that asks for the password) | agent uwierzytelniania polkit | The technical name Linux guides use; never an AI agent ("agent AI"). |
 | port (a computer's SSH port) | port | "jego port, jeśli to nie 22". |
 | PR #N | PR #N | Stays as is, in mono. |
+| practice version (of the next batch) | próbna wersja |  |
 | preset (keyboard) | zestaw | "Zestaw skrótów klawiszowych" where the sentence needs it. |
 | priority: urgent / high / normal / low (a task's) | Pilny / Wysoki / Zwykły / Niski | Agrees with "priorytet"; the record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | projekt | |
@@ -238,6 +243,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | report | raport, zgłosić | |
 | report (flag a model's words, the phone's Report) | zgłosić, zgłoszenie | „Zgłoś tę kartę”, „Wyślij zgłoszenie”. Not a crewmate's report (raport). |
 | repository (one of a project's) | repozytorium | Neuter, plural "repozytoria"; "Dodaj repozytorium", "2 repozytoria". Names one of a project's repositories; what work belongs to stays "projekt". |
+| required action (a step only you can take) | krok | As the `cardRequiredAction*` strings say. |
 | reset (Infinitary on this computer) | zresetować | Settings → General's row that deletes everything the app keeps on this computer; apart from "usunąć trwale", which clears tasks only. |
 | retire / Retired (a knowledge entry) | wycofać / Wycofane | |
 | Retry / Try again | Ponów / Spróbuj ponownie | |
@@ -284,6 +290,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | task key (a project's task numbering, "INF") | prefiks zadań | Kept apart from "klucz", which unlocks something. |
 | task key (a task's own, such as INF-12, on a crew label) | numer zadania | The project's numbering stays "prefiks zadań". |
 | Text size; Text Size, Control Center (iOS's own names) | Rozmiar tekstu; Wielkość tekstu, Centrum sterowania | iOS's own Polish names for the control. |
+| the branch work goes into | gałąź, do której trafia praca |  |
 | the checks | kontrole | Plural of "kontrola", as GitHub's Polish pages name checks. |
 | the checks are running | kontrole trwają | |
 | the checks failed | kontrole niezaliczone | |
