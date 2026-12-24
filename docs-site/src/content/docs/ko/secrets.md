@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "34b1b1e1e37d4603"
   "#when-secrets-cannot-open":
-    "025f8851bf317a6a"
+    "6462e26baa188b8e"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -273,6 +273,12 @@ Infinitary를 시작할 때마다, Windows 보안에서 비밀번호를 입력�
 그러면 **활동**에 확인한 컴퓨터 이름이 표시돼요.
 
 ## 비밀 정보를 열 수 없을 때 {#when-secrets-cannot-open}
+
+Linux에서 일등항해사가 시작할 때 비밀 정보가 여전히 잠겨 있으면 모든 창에 카드가 나타나요.
+잠금을 해제할 때까지 선원들은 저장한 비밀 정보, 연동에서 로그인한 계정, Google 및 MCP 키를 사용할 수 없어요.
+GNOME Keyring을 사용한다면 다른 컴퓨터에서도 카드에 키링 비밀번호를 입력할 수 있어요.
+KWallet이나 KeePassXC를 사용한다면 Linux 컴퓨터에서 직접 저장소의 잠금을 해제하세요.
+비밀 정보가 열리면 모든 창에서 카드가 사라져요.
 
 컴퓨터의 비밀 저장소가 잠겨 있으면 비밀 정보에 **저장소 잠김**과 **잠금 해제 또는 다시 확인**이 보여요.
 요청은 저장소가 열릴 때까지 계속 기다려요.

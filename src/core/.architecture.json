@@ -2930,7 +2930,7 @@
     {
       "from": "orchestrator",
       "to": "secrets",
-      "why": "names secret ask cards and answers older computers"
+      "why": "names secret ask cards, reports a locked Linux start and answers older computers"
     },
     {
       "from": "releaseNotes",
@@ -3444,6 +3444,32 @@
           "to": "not run",
           "why": "no model takes it, its start fails, or it closes without a verdict",
           "by": "orchestrator"
+        }
+      ]
+    },
+    {
+      "name": "the Linux restart card",
+      "in": "secrets",
+      "about": "One startup lock shared by all controlling windows",
+      "states": ["checking", "locked", "finished"],
+      "moves": [
+        {
+          "from": "checking",
+          "to": "locked",
+          "why": "the first silent open finds the Linux store locked",
+          "by": "secrets"
+        },
+        {
+          "from": "checking",
+          "to": "finished",
+          "why": "there is no startup lock",
+          "by": "secrets"
+        },
+        {
+          "from": "locked",
+          "to": "finished",
+          "why": "Secrets opens successfully",
+          "by": "secrets"
         }
       ]
     },

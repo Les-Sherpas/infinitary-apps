@@ -148850,6 +148850,113 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary's window is from an older version and cannot open these file pickers. Quit Infinitary and open it again, then try again. Nothing changed.`;
   }
+  function secretsRestartThere(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح قفل مخزن الأسرار على ${computer}. وحده GNOME Keyring يقبل كلمة مرور هنا، أما KWallet وKeePassXC فلا يقبلانها.`;
+      case "cs":
+        return `Odemkněte úložiště tajných údajů na počítači ${computer}. Heslo tu přijímá jen GNOME Keyring, nikoli KWallet ani KeePassXC.`;
+      case "de":
+        return `Entsperre deinen Geheimnisspeicher auf ${computer}. Nur GNOME Keyring nimmt hier ein Passwort an, KWallet und KeePassXC nicht.`;
+      case "es":
+        return `Desbloquea el almacén de secretos en ${computer}. Solo GNOME Keyring acepta una contraseña aquí, no KWallet ni KeePassXC.`;
+      case "fr":
+        return `Déverrouillez le stockage des secrets sur ${computer}. Seul GNOME Keyring accepte un mot de passe ici, contrairement à KWallet et KeePassXC.`;
+      case "ja":
+        return `${computer} でシークレットの保管場所のロックを解除してください。ここでパスワードを入力できるのは GNOME Keyring だけです。KWallet と KeePassXC では入力できません。`;
+      case "ko":
+        return `${computer}에서 비밀 정보 저장소의 잠금을 해제하세요. 여기에서 비밀번호를 받는 건 GNOME Keyring뿐이에요. KWallet과 KeePassXC는 받지 않아요.`;
+      case "pl":
+        return `Odblokuj magazyn sekretów na komputerze ${computer}. Tylko GNOME Keyring przyjmuje tutaj hasło. KWallet i KeePassXC go nie przyjmują.`;
+      case "pt-BR":
+        return `Desbloqueie o armazenamento de segredos em ${computer}. Só o GNOME Keyring aceita uma senha aqui. O KWallet e o KeePassXC não aceitam.`;
+      case "ru":
+        return `Разблокируйте хранилище секретов на компьютере ${computer}. Здесь пароль принимает только GNOME Keyring, а KWallet и KeePassXC — нет.`;
+      case "vi":
+        return `Hãy mở khóa kho bí mật trên ${computer}. Chỉ GNOME Keyring nhận mật khẩu ở đây, còn KWallet và KeePassXC thì không.`;
+      case "zh-Hans":
+        return `请在 ${computer} 上解锁机密存储。只有 GNOME Keyring 接受在这里输入的密码，KWallet 和 KeePassXC 不接受。`;
+      case "zh-Hant":
+        return `請在 ${computer} 上解鎖機密儲存區。只有 GNOME Keyring 接受在這裡輸入的密碼，KWallet 和 KeePassXC 不接受。`;
+      case "en-XA":
+        return `[Ûñļöçķ ýöûŕ šéçŕéţ šţöŕé öñ ${computer}. Öñļý ĜÑÖṀÉ Ķéýŕîñĝ áççéþţš á þáššŵöŕð ĥéŕé, ñöţ ĶŴáļļéţ öŕ ĶééÞáššẊÇ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Unlock your secret store on ‬${computer}‮. Only GNOME Keyring accepts a password here, not KWallet or KeePassXC.‬`;
+    }
+    return `Unlock your secret store on ${computer}. Only GNOME Keyring accepts a password here, not KWallet or KeePassXC.`;
+  }
+  function secretsRestartTitle(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأسرار مقفلة على ${computer}`;
+      case "cs":
+        return `Tajné údaje na počítači ${computer} jsou zamčené`;
+      case "de":
+        return `Geheimnisse sind auf ${computer} gesperrt`;
+      case "es":
+        return `Secretos está bloqueado en ${computer}`;
+      case "fr":
+        return `Les secrets sont verrouillés sur ${computer}`;
+      case "ja":
+        return `${computer} でシークレットがロックされています`;
+      case "ko":
+        return `${computer}에서 비밀 정보가 잠겼어요`;
+      case "pl":
+        return `Sekrety są zablokowane na komputerze ${computer}`;
+      case "pt-BR":
+        return `Segredos está bloqueado em ${computer}`;
+      case "ru":
+        return `Секреты заблокированы на компьютере ${computer}`;
+      case "vi":
+        return `Bí mật đang bị khóa trên ${computer}`;
+      case "zh-Hans":
+        return `${computer} 上的机密已锁定`;
+      case "zh-Hant":
+        return `${computer} 上的機密已鎖定`;
+      case "en-XA":
+        return `[Šéçŕéţš îš ļöçķéð öñ ${computer} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets is locked on ‬${computer}`;
+    }
+    return `Secrets is locked on ${computer}`;
+  }
+  function secretsRestartWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حتى تفتح القفل، لا يستطيع الطاقم استخدام الأسرار المحفوظة أو تسجيلات الدخول في التكاملات أو مفاتيح Google وMCP.`;
+      case "cs":
+        return `Dokud je neodemknete, posádka nemůže používat uložené tajné údaje, přihlášení z Integrací ani klíče pro Google a MCP.`;
+      case "de":
+        return `Bis du sie entsperrst, kann die Crew gespeicherte Geheimnisse, Anmeldungen aus Integrationen sowie Google- und MCP-Schlüssel nicht nutzen.`;
+      case "es":
+        return `Hasta que lo desbloquees, la tripulación no puede usar los secretos guardados, los inicios de sesión de Integraciones ni las claves de Google y MCP.`;
+      case "fr":
+        return `Tant que vous ne les déverrouillez pas, l’équipage ne peut pas utiliser les secrets enregistrés, les connexions des Intégrations ni les clés Google et MCP.`;
+      case "ja":
+        return `ロックを解除するまで、乗組員は保存済みのシークレット、「連携」でのサインイン、Google と MCP のキーを使えません。`;
+      case "ko":
+        return `잠금을 해제할 때까지 선원들은 저장한 비밀 정보, 연동에서 로그인한 계정, Google 및 MCP 키를 사용할 수 없어요.`;
+      case "pl":
+        return `Do czasu odblokowania załoga nie może używać zapisanych sekretów, kont połączonych w sekcji Integracje ani kluczy Google i MCP.`;
+      case "pt-BR":
+        return `Até você desbloquear, a tripulação não pode usar os segredos salvos, os acessos de Integrações nem as chaves do Google e do MCP.`;
+      case "ru":
+        return `До разблокировки экипаж не может использовать сохранённые секреты, учётные записи из раздела «Интеграции» и ключи Google и MCP.`;
+      case "vi":
+        return `Cho đến khi bạn mở khóa, thủy thủ đoàn không thể dùng các bí mật đã lưu, các tài khoản đã đăng nhập trong Tích hợp hay khóa Google và MCP.`;
+      case "zh-Hans":
+        return `解锁前，船员无法使用已保存的机密、在“集成”中登录的账号以及 Google 和 MCP 密钥。`;
+      case "zh-Hant":
+        return `解鎖前，船員無法使用已儲存的機密、在「整合」中登入的帳號，以及 Google 和 MCP 金鑰。`;
+      case "en-XA":
+        return `[Ûñţîļ ýöû ûñļöçķ îţ, ţĥé çŕéŵ çáñ’ţ ûšé šáṽéð šéçŕéţš, šîĝñ-îñš ƒŕöɱ Îñţéĝŕáţîöñš, öŕ Ĝööĝļé áñð ṀÇÞ ķéýš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Until you unlock it, the crew can’t use saved secrets, sign-ins from Integrations, or Google and MCP keys.‬`;
+    }
+    return `Until you unlock it, the crew can’t use saved secrets, sign-ins from Integrations, or Google and MCP keys.`;
+  }
   function secretsRowsAllow() {
     switch (currentLanguage()) {
       case "ar":
@@ -296075,6 +296182,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsPcSaveOnHomeTask,
     secretsRecoveryNoWindow,
     secretsRecoveryOldWindow,
+    secretsRestartThere,
+    secretsRestartTitle,
+    secretsRestartWaiting,
     secretsRowsAllow,
     secretsRowsAlways,
     secretsRowsAskedBy,
@@ -303510,6 +303620,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsPcSaveOnHomeTask": ["home"],
     "secretsRecoveryNoWindow": [],
     "secretsRecoveryOldWindow": [],
+    "secretsRestartThere": ["computer"],
+    "secretsRestartTitle": ["computer"],
+    "secretsRestartWaiting": [],
     "secretsRowsAllow": [],
     "secretsRowsAlways": [],
     "secretsRowsAskedBy": ["task"],

@@ -342,6 +342,15 @@ Unlock and Set up keyring from another window never run the store's prompt, whic
 Where the first mate's store is GNOME Keyring, the view says so (`keyringPassword`), and the window takes the keyring password instead (`KeyringPasswordForm`), twice when it sets up a new keyring; Unlock carries it once inside the request (`password`, the contract change `secrets-keyring-password`), and the controller opens the keyring with it ("Opening GNOME Keyring with its password"), zero-fills its copy and records nothing of it.
 A password that leaves the keyring locked answers that it was wrong, and one sent for a keyring that no longer needs it answers that the keyring changed.
 For any other store the window shows Unlock off, with a line saying only that computer's own screen opens it.
+
+If the first silent open on Linux finds Secrets locked, `inf:secrets:shown` carries `restartLock`: one id for that start, the computer's name and whether GNOME Keyring can take the password.
+Every controlling window and the first mate's own window show one card explaining that the crew's secrets, sign-ins made in Integrations, Google and MCP keys are unavailable.
+The card uses the same `KeyringPasswordForm` and Unlock request, or directs the person to unlock the store on the Linux computer for KWallet and KeePassXC.
+The first mate's context names that card instead of suggesting an unlock script; the password never becomes a card reply or draft.
+While the lock lasts, each connected window repeats the silent status read every five seconds so even an unlock outside Infinitary reaches the windows.
+An unavailable reading, such as a timeout on the session bus, keeps the same startup lock and guidance.
+When the store opens, the controller clears the id and tells all windows to read again; a later lock in the same run is not a restart.
+
 Add secret from another window never sets storage up: setting it up asks that computer's own system, so it answers with the same line until Secrets is set up there.
 Typed values cross only inside the request, as on the first mate's computer, and nothing logs them.
 The question open on a row and the status line under the list are kept for each window, so a Forget asked in one window never shows, or answers, in another.
@@ -1058,9 +1067,9 @@ The optional 600-second/20-use permission applies only to supported brokered rea
 Settings → Secrets exposes searchable metadata with each secret's last use, saved decisions, phone approvals, history and recovery, trusted Add/Replace, End access and export/storage display through the host seam, which the app fills on macOS, Linux and Windows.
 Without that capability, Settings offers a Secrets tab only where the first mate's computer keeps task browsers, holding Signed-in sites alone under one line naming that computer and saying it keeps no protected secrets, and command search offers Open Secrets only then (`secretsTabOf`, `readSecretsOffer`; INF-15602's plan, the captain's pick "A Secrets tab holding only Signed-in sites"); Move from another tool and every other act on secrets stay off: nothing a person can open and not use.
 The window reads `inf:browser:sign-ins` for that only where `inf:secrets:shown` answers no protected storage.
-The window asks `inf:secrets:shown` at start and again on each Secrets change.
+The window asks `inf:secrets:shown` at start, on reconnect, on each Secrets change and while a locked Linux start waits ("From a window on another computer").
 `shown` answers from the host seam without opening storage.
-Where Secrets is offered, `crewOff` opens it as Infinitary's start does, with no dialog (`SecretsSettings.crewOff`), and its next read opens a store that read locked or unavailable again ("Native custody").
+Where Secrets is offered, `crewOff` opens it as Infinitary's start does, with no dialog (`SecretsSettings.windowStatus`), and its next read opens a store that read locked or unavailable again ("Native custody").
 Asked to show a page of Manage, the first mate's `secrets-page` offers a card whose Open Secrets opens Settings → Secrets on that page (`item` `decisions`, `phone`, `history` or `copy`); every act there stays the captain's, and no value reaches the first mate.
 Asked to read a saved value back, it names the secret instead: the card opens that secret's row (`item` `secret:` and its name or reference), where Copy value stays the captain's press.
 Copy value is the only way a value comes back out ("Copying a value"): there is no reveal or partial-value display, and an agent never draws a field for a secret: it asks, and Infinitary draws the field ("Asking to keep a secret").

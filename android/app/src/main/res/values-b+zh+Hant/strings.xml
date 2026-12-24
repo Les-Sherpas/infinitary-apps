@@ -5465,6 +5465,9 @@
     <string name="secretsPcSaveOnHomeTask">請在 %1$s 上儲存決定。這台電腦只能允許僅此一次或在此任務中允許。</string>
     <string name="secretsRecoveryNoWindow">Infinitary 的視窗已關閉，因此沒有開啟檔案選擇器。請開啟視窗後再試一次。沒有任何變更。</string>
     <string name="secretsRecoveryOldWindow">Infinitary 的視窗來自較舊的版本，無法開啟這些檔案選擇器。請結束 Infinitary 並重新開啟，然後再試一次。沒有任何變更。</string>
+    <string name="secretsRestartThere">請在 %1$s 上解鎖機密儲存區。只有 GNOME Keyring 接受在這裡輸入的密碼，KWallet 和 KeePassXC 不接受。</string>
+    <string name="secretsRestartTitle">%1$s 上的機密已鎖定</string>
+    <string name="secretsRestartWaiting">解鎖前，船員無法使用已儲存的機密、在「整合」中登入的帳號，以及 Google 和 MCP 金鑰。</string>
     <string name="secretsRowsAllow">允許</string>
     <string name="secretsRowsAlways">將已勾選執行所列的每項機密設為「一律允許」：任何程式、任何任務、你的任何電腦，直到在設定中關閉</string>
     <string name="secretsRowsAskedBy">任務：%1$s</string>

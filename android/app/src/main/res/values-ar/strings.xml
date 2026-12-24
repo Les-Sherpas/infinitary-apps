@@ -6485,6 +6485,9 @@
     <string name="secretsPcSaveOnHomeTask">احفظ قرارًا على %1$s. يستطيع هذا الحاسوب السماح لهذه المرة فقط أو لهذه المهمة.</string>
     <string name="secretsRecoveryNoWindow">لم يُفتح منتقي الملفات لأن نافذة Infinitary مغلقة. افتحها ثم حاول مرة أخرى. لم يتغيّر شيء.</string>
     <string name="secretsRecoveryOldWindow">نافذة Infinitary من إصدار أقدم ولا يمكنها فتح منتقيات الملفات هذه. أنهِ Infinitary وافتحه من جديد، ثم حاول مرة أخرى. لم يتغيّر شيء.</string>
+    <string name="secretsRestartThere">افتح قفل مخزن الأسرار على %1$s. وحده GNOME Keyring يقبل كلمة مرور هنا، أما KWallet وKeePassXC فلا يقبلانها.</string>
+    <string name="secretsRestartTitle">الأسرار مقفلة على %1$s</string>
+    <string name="secretsRestartWaiting">حتى تفتح القفل، لا يستطيع الطاقم استخدام الأسرار المحفوظة أو تسجيلات الدخول في التكاملات أو مفاتيح Google وMCP.</string>
     <string name="secretsRowsAllow">السماح</string>
     <string name="secretsRowsAlways">يضبط كل سر تذكره التشغيلات المحددة على «مسموح دائمًا»: أي برنامج، وأي مهمة، وأي حاسوب من حواسيبك، حتى توقفه من الإعدادات</string>
     <string name="secretsRowsAskedBy">المهمة: %1$s</string>

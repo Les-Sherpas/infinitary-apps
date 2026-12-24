@@ -297,6 +297,10 @@ Tasks pushes all open ids as selected-row view state; record row anchors and pan
 A turn carries only the shown entry’s task id or card id, never both.
 No wire, storage or bridge change.
 
+The Linux restart card (`docs/secrets.md`, "From a window on another computer") is a shell-held entry too, not a saved card.
+Hide or Esc puts it away in just that window for this start; a repeat reading updates the same card in place without changing the shown entry or reopening a hidden card.
+The password field belongs to the window, not a card document, and sends only through Unlock.
+
 Past cards (FI3-579 piece 2) are the same kind of shell-held entry: `records` also holds `{ pastCardId }`, one per saved card, projected into `visibleStack` (`past:<id>`) beside task records and closed by the same Hide/Esc (`closeRecord`, `closePastCard`).
 `openPastCard` is the one opener.
 The shared show-card door reaches it: `inf:cards:show` (catalog action `show-card`) returns an open card to the stack, or for a closed card broadcasts `past_card_shown` (`window.infinitary.cards.showPast`, `inf:cards:show-past`, takes the closed-card half alone), and `applyEvent` calls `openPastCard`, so the first mate and the shell's own gestures (the record's Cards row, `RecordCard`'s `open-card` frame action, takes the same door; the filter's caller arrives with a later piece) open the same entry and live-card focus is untouched.

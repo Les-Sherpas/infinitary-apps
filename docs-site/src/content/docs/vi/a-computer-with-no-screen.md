@@ -23,7 +23,7 @@ source:
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: Máy tính không có màn hình
 description: Khởi động Infinitary bằng một lệnh trên máy chủ Linux hoặc một máy tính khác không có ai ngồi trước, để thuyền phó của bạn sống ở đó, và điều khiển thuyền phó từ máy Mac, máy tính Linux hoặc PC Windows của bạn.
 ---
@@ -179,6 +179,12 @@ Lệnh này dừng Infinitary ở đó và ngăn nó khởi động lại.
 Công việc đã lưu của thuyền phó vẫn ở trên máy tính đó.
 
 ## Khi có trục trặc {#when-something-goes-wrong}
+
+Nếu Bí mật vẫn bị khóa khi thuyền phó khởi động trên Linux, một thẻ sẽ xuất hiện trong mỗi cửa sổ.
+Cho đến khi bạn mở khóa, thủy thủ đoàn không thể dùng các bí mật đã lưu, các tài khoản đã đăng nhập trong Tích hợp hay khóa Google và MCP.
+Với GNOME Keyring, hãy nhập mật khẩu chuỗi khóa trên thẻ, kể cả từ máy tính khác.
+Với KWallet hoặc KeePassXC, hãy mở khóa kho ngay trên máy tính Linux.
+Thẻ biến mất khỏi mọi cửa sổ ngay khi Bí mật mở được.
 
 - **`infinitary link` báo “Infinitary is not running here, as this user.”**
   Khởi động nó như ở bước 2, dưới cùng tài khoản, rồi tạo lại liên kết.

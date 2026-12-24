@@ -6077,6 +6077,9 @@
     <string name="secretsPcSaveOnHomeTask">Rozhodnutí uložte na počítači %1$s. Tento počítač může povolit jen tentokrát nebo pro tento úkol.</string>
     <string name="secretsRecoveryNoWindow">Výběr souboru se neotevřel, protože okno aplikace Infinitary je zavřené. Otevřete ho a zkuste to znovu. Nic se nezměnilo.</string>
     <string name="secretsRecoveryOldWindow">Okno aplikace Infinitary pochází ze starší verze a tyto výběry souborů otevřít nedokáže. Ukončete aplikaci Infinitary, znovu ji otevřete a zkuste to znovu. Nic se nezměnilo.</string>
+    <string name="secretsRestartThere">Odemkněte úložiště tajných údajů na počítači %1$s. Heslo tu přijímá jen GNOME Keyring, nikoli KWallet ani KeePassXC.</string>
+    <string name="secretsRestartTitle">Tajné údaje na počítači %1$s jsou zamčené</string>
+    <string name="secretsRestartWaiting">Dokud je neodemknete, posádka nemůže používat uložené tajné údaje, přihlášení z Integrací ani klíče pro Google a MCP.</string>
     <string name="secretsRowsAllow">Povolit</string>
     <string name="secretsRowsAlways">Nastaví každému tajnému údaji, který zaškrtnuté běhy uvádějí, „Vždy povoleno“: jakýkoli program, jakýkoli úkol, kterýkoli z vašich počítačů, dokud to nevypnete v Nastavení</string>
     <string name="secretsRowsAskedBy">Úkol: %1$s</string>

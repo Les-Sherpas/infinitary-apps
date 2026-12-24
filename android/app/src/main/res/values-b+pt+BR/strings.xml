@@ -5873,6 +5873,9 @@
     <string name="secretsPcSaveOnHomeTask">Salve uma decisão em %1$s. Este PC só pode permitir desta vez ou nesta tarefa.</string>
     <string name="secretsRecoveryNoWindow">Nenhum seletor de arquivos abriu porque a janela do Infinitary está fechada. Abra-a e tente novamente. Nada mudou.</string>
     <string name="secretsRecoveryOldWindow">A janela do Infinitary é de uma versão mais antiga e não consegue abrir esses seletores de arquivos. Feche o Infinitary, abra-o de novo e tente novamente. Nada mudou.</string>
+    <string name="secretsRestartThere">Desbloqueie o armazenamento de segredos em %1$s. Só o GNOME Keyring aceita uma senha aqui. O KWallet e o KeePassXC não aceitam.</string>
+    <string name="secretsRestartTitle">Segredos está bloqueado em %1$s</string>
+    <string name="secretsRestartWaiting">Até você desbloquear, a tripulação não pode usar os segredos salvos, os acessos de Integrações nem as chaves do Google e do MCP.</string>
     <string name="secretsRowsAllow">Permitir</string>
     <string name="secretsRowsAlways">Coloca em “Sempre permitida” cada segredo que as execuções marcadas citam: qualquer programa, qualquer tarefa, qualquer um dos seus computadores, até você desativar nos Ajustes</string>
     <string name="secretsRowsAskedBy">Tarefa: %1$s</string>

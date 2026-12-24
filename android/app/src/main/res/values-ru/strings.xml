@@ -6077,6 +6077,9 @@
     <string name="secretsPcSaveOnHomeTask">Сохраните решение на %1$s. Этот ПК может разрешить только в этот раз или для этой задачи.</string>
     <string name="secretsRecoveryNoWindow">Окно выбора файлов не открылось, потому что окно Infinitary закрыто. Откройте его и попробуйте снова. Ничего не изменилось.</string>
     <string name="secretsRecoveryOldWindow">Окно Infinitary от более старой версии и не может открыть эти окна выбора файлов. Закройте Infinitary, откройте его снова и попробуйте ещё раз. Ничего не изменилось.</string>
+    <string name="secretsRestartThere">Разблокируйте хранилище секретов на компьютере %1$s. Здесь пароль принимает только GNOME Keyring, а KWallet и KeePassXC — нет.</string>
+    <string name="secretsRestartTitle">Секреты заблокированы на компьютере %1$s</string>
+    <string name="secretsRestartWaiting">До разблокировки экипаж не может использовать сохранённые секреты, учётные записи из раздела «Интеграции» и ключи Google и MCP.</string>
     <string name="secretsRowsAllow">Разрешить</string>
     <string name="secretsRowsAlways">Задаёт «Всегда разрешено» каждому секрету, который называют отмеченные запуски: любая программа, любая задача, любой из ваших компьютеров, пока вы не отключите это в Настройках</string>
     <string name="secretsRowsAskedBy">Задача: %1$s</string>

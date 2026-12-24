@@ -4850,6 +4850,9 @@
 "secretsPcSaveOnHomeTask" = "%1$@で決定を保存してください。この PC で許可できるのは今回のみか、このタスクでの許可です。";
 "secretsRecoveryNoWindow" = "Infinitary のウインドウが閉じているため、ファイル選択画面が開きませんでした。ウインドウを開いてから、もう一度お試しください。何も変更されていません。";
 "secretsRecoveryOldWindow" = "Infinitary のウインドウが古いバージョンのため、これらのファイル選択画面を開けません。Infinitary を終了して開き直してから、もう一度お試しください。何も変更されていません。";
+"secretsRestartThere" = "%1$@ でシークレットの保管場所のロックを解除してください。ここでパスワードを入力できるのは GNOME Keyring だけです。KWallet と KeePassXC では入力できません。";
+"secretsRestartTitle" = "%1$@ でシークレットがロックされています";
+"secretsRestartWaiting" = "ロックを解除するまで、乗組員は保存済みのシークレット、「連携」でのサインイン、Google と MCP のキーを使えません。";
 "secretsRowsAllow" = "許可";
 "secretsRowsAlways" = "チェックした実行が挙げるすべてのシークレットを「常に許可」にします。どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで";
 "secretsRowsAskedBy" = "タスク: %1$@";

@@ -4850,6 +4850,9 @@
 "secretsPcSaveOnHomeTask" = "Save a decision on %1$@. This PC can allow only this time or for this task.";
 "secretsRecoveryNoWindow" = "No file picker opened because Infinitary's window is closed. Open it, then try again. Nothing changed.";
 "secretsRecoveryOldWindow" = "Infinitary's window is from an older version and cannot open these file pickers. Quit Infinitary and open it again, then try again. Nothing changed.";
+"secretsRestartThere" = "Unlock your secret store on %1$@. Only GNOME Keyring accepts a password here, not KWallet or KeePassXC.";
+"secretsRestartTitle" = "Secrets is locked on %1$@";
+"secretsRestartWaiting" = "Until you unlock it, the crew can’t use saved secrets, sign-ins from Integrations, or Google and MCP keys.";
 "secretsRowsAllow" = "Allow";
 "secretsRowsAlways" = "Sets every secret the ticked runs name to Always allowed: any program, any task, any of your computers, until you switch it off in Settings";
 "secretsRowsAskedBy" = "Task: %1$@";

@@ -20,6 +20,14 @@ import {
 } from "../secrets";
 import type { ChannelDeclaration } from "./common";
 
+/** A Linux start that found the store locked. The id lasts for that start, not for each read. */
+const restartLockSchema = z.object({
+  id: z.string(),
+  computer: z.string(),
+  takesPassword: z.boolean(),
+});
+export type RestartLock = z.infer<typeof restartLockSchema>;
+
 /**
  * Secrets requests. Settings -> Secrets reaches every window that controls the
  * first mate (`secrets-from-a-view.md`); `SecretsSettings` checks which window
@@ -94,7 +102,11 @@ export const secretsChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([]),
-    response: z.object({ shown: z.boolean(), crewOff: z.boolean().optional() }),
+    response: z.object({
+      shown: z.boolean(),
+      crewOff: z.boolean().optional(),
+      restartLock: restartLockSchema.optional(),
+    }),
   },
   "inf:secrets:view": {
     effect: "read",

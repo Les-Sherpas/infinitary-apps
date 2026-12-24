@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "34b1b1e1e37d4603"
   "#when-secrets-cannot-open":
-    "025f8851bf317a6a"
+    "6462e26baa188b8e"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -273,6 +273,12 @@ Sau khi trả lời câu hỏi ở đó, hãy mở **Bí mật** trên máy tín
 Sau đó **Hoạt động** ghi tên máy tính đã xác nhận.
 
 ## Khi Bí mật không thể mở {#when-secrets-cannot-open}
+
+Nếu Bí mật vẫn bị khóa khi thuyền phó khởi động trên Linux, một thẻ sẽ xuất hiện trong mỗi cửa sổ.
+Cho đến khi bạn mở khóa, thủy thủ đoàn không thể dùng các bí mật đã lưu, các tài khoản đã đăng nhập trong Tích hợp hay khóa Google và MCP.
+Với GNOME Keyring, hãy nhập mật khẩu chuỗi khóa trên thẻ, kể cả từ máy tính khác.
+Với KWallet hoặc KeePassXC, hãy mở khóa kho ngay trên máy tính Linux.
+Thẻ biến mất khỏi mọi cửa sổ ngay khi Bí mật mở được.
 
 Nếu kho bí mật của máy tính đang bị khóa, Bí mật hiển thị **Kho lưu trữ đang khóa**, với **Mở khóa hoặc kiểm tra lại**.
 Các yêu cầu tiếp tục chờ cho đến khi kho mở.

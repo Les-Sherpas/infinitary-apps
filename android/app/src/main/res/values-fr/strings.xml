@@ -5873,6 +5873,9 @@
     <string name="secretsPcSaveOnHomeTask">Enregistrez une décision sur %1$s. Ce PC ne peut autoriser que cette fois ou pour cette tâche.</string>
     <string name="secretsRecoveryNoWindow">Aucun sélecteur de fichiers ne s’est ouvert, car la fenêtre d’Infinitary est fermée. Ouvrez-la, puis réessayez. Rien n’a changé.</string>
     <string name="secretsRecoveryOldWindow">La fenêtre d’Infinitary provient d’une version plus ancienne et ne peut pas ouvrir ces sélecteurs de fichiers. Quittez Infinitary, rouvrez-le, puis réessayez. Rien n’a changé.</string>
+    <string name="secretsRestartThere">Déverrouillez le stockage des secrets sur %1$s. Seul GNOME Keyring accepte un mot de passe ici, contrairement à KWallet et KeePassXC.</string>
+    <string name="secretsRestartTitle">Les secrets sont verrouillés sur %1$s</string>
+    <string name="secretsRestartWaiting">Tant que vous ne les déverrouillez pas, l’équipage ne peut pas utiliser les secrets enregistrés, les connexions des Intégrations ni les clés Google et MCP.</string>
     <string name="secretsRowsAllow">Autoriser</string>
     <string name="secretsRowsAlways">Règle sur « Toujours autorisée » chaque secret nommé par les exécutions cochées : n’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages</string>
     <string name="secretsRowsAskedBy">Tâche : %1$s</string>

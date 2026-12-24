@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import type { RestartLock } from "@shared/channels/secrets";
 import { HOME } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { secretName as nameOf } from "@shared/secretNames";
@@ -232,6 +233,8 @@ export { newReference } from "./references";
 export class SecretsSettings {
   private opening: Promise<Owner> | undefined;
   private owner: Owner | undefined;
+  /** Undefined until the startup read; a lock id survives failed reads until Secrets opens. Null rules out later locks. */
+  private lockedStart: string | null | undefined;
   private readonly offers = new Map<string, Offer>();
   private readonly requesters = new UseRequesters();
   /** Each card choice still running, by its card's group. */
@@ -458,6 +461,17 @@ export class SecretsSettings {
       for (const broker of this.appServices.brokers.values())
         opened.protected.registerBroker(broker);
       this.owner = opened;
+      // Only Linux supplies the password probe, even when its store answers no.
+      if (this.lockedStart === undefined) {
+        this.lockedStart =
+          this.options.keyringPassword && opened.protected.availability === "locked"
+            ? randomUUID()
+            : null;
+      } else if (this.lockedStart && opened.protected.availability === "available") {
+        this.lockedStart = null;
+        // An unlock outside Infinitary sends no Settings change of its own.
+        this.options.changed();
+      }
       const open = (task: string) => this.options.taskOpen?.(task) !== false;
       for (const { task, receipt } of cutOffTasks(opened.protected.cutOff(), open))
         this.options.settled?.(task, receipt, true);
@@ -551,14 +565,25 @@ export class SecretsSettings {
   }
 
   /**
-   * `secretsCrewOff` of the view, from only the two facts it reads. It opens
-   * Secrets as `resumeUses` does, showing no dialog.
+   * A window's startup and reconnect read needs neither the list nor history.
+   * Like `resumeUses`, it opens silently through `ready`, which rereads a locked store.
    */
-  async crewOff(): Promise<boolean> {
+  async windowStatus(): Promise<{ crewOff: boolean; restartLock?: RestartLock }> {
     const owner = await this.ready().catch(() => undefined);
-    if (!owner) return false;
-    const availability = await owner.protected.status().catch(() => "unavailable" as const);
-    return secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) });
+    const availability = (await owner?.protected.status().catch(() => null)) ?? "unavailable";
+    const crewOff = owner
+      ? secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) })
+      : false;
+    if (this.lockedStart && (availability === "locked" || availability === "unavailable")) {
+      const { keyringPassword, homeName } = this.options;
+      const takesPassword = await keyringPasswordHere(keyringPassword, availability, undefined);
+      // Another window may have opened Secrets during the bus read.
+      if (this.lockedStart) {
+        const computer = homeName?.() ?? HOME.the;
+        return { crewOff, restartLock: { id: this.lockedStart, computer, takesPassword } };
+      }
+    }
+    return { crewOff };
   }
 
   async view(): Promise<SecretsView> {
@@ -1719,6 +1744,7 @@ export class SecretsSettings {
 
   firstMateAsks() {
     return {
+      restartLocked: () => !!this.lockedStart,
       ask: (input: SecretAskInput) => this.askToKeep(null, input),
       cancel: (id: string) => this.cancelAsk(null, id),
     };

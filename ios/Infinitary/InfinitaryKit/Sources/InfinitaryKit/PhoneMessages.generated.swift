@@ -5059,6 +5059,9 @@ public enum PhoneMessages {
     public static func `secretsPcSaveOnHomeTask`(`home`: String) -> String { PhoneWords.format("secretsPcSaveOnHomeTask", [`home`]) }
     public static func `secretsRecoveryNoWindow`() -> String { PhoneWords.format("secretsRecoveryNoWindow", []) }
     public static func `secretsRecoveryOldWindow`() -> String { PhoneWords.format("secretsRecoveryOldWindow", []) }
+    public static func `secretsRestartThere`(`computer`: String) -> String { PhoneWords.format("secretsRestartThere", [`computer`]) }
+    public static func `secretsRestartTitle`(`computer`: String) -> String { PhoneWords.format("secretsRestartTitle", [`computer`]) }
+    public static func `secretsRestartWaiting`() -> String { PhoneWords.format("secretsRestartWaiting", []) }
     public static func `secretsRowsAllow`() -> String { PhoneWords.format("secretsRowsAllow", []) }
     public static func `secretsRowsAlways`() -> String { PhoneWords.format("secretsRowsAlways", []) }
     public static func `secretsRowsAskedBy`(`task`: String) -> String { PhoneWords.format("secretsRowsAskedBy", [`task`]) }
@@ -13896,6 +13899,9 @@ extension PhoneWords {
         "secretsPcSaveOnHomeTask": ["home"],
         "secretsRecoveryNoWindow": [],
         "secretsRecoveryOldWindow": [],
+        "secretsRestartThere": ["computer"],
+        "secretsRestartTitle": ["computer"],
+        "secretsRestartWaiting": [],
         "secretsRowsAllow": [],
         "secretsRowsAlways": [],
         "secretsRowsAskedBy": ["task"],

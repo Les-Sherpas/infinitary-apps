@@ -5669,6 +5669,9 @@
     <string name="secretsPcSaveOnHomeTask">Speichere eine Entscheidung auf %1$s. Dieser PC kann nur für dieses Mal oder für diese Aufgabe erlauben.</string>
     <string name="secretsRecoveryNoWindow">Es hat sich keine Dateiauswahl geöffnet, weil das Fenster von Infinitary geschlossen ist. Öffne es und versuche es dann erneut. Nichts wurde geändert.</string>
     <string name="secretsRecoveryOldWindow">Das Fenster von Infinitary stammt aus einer älteren Version und kann diese Dateiauswahl nicht öffnen. Beende Infinitary, öffne es erneut und versuche es dann noch einmal. Nichts wurde geändert.</string>
+    <string name="secretsRestartThere">Entsperre deinen Geheimnisspeicher auf %1$s. Nur GNOME Keyring nimmt hier ein Passwort an, KWallet und KeePassXC nicht.</string>
+    <string name="secretsRestartTitle">Geheimnisse sind auf %1$s gesperrt</string>
+    <string name="secretsRestartWaiting">Bis du sie entsperrst, kann die Crew gespeicherte Geheimnisse, Anmeldungen aus Integrationen sowie Google- und MCP-Schlüssel nicht nutzen.</string>
     <string name="secretsRowsAllow">Erlauben</string>
     <string name="secretsRowsAlways">Setzt jedes Geheimnis, das die angehakten Läufe nennen, auf „Immer erlaubt“: jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest</string>
     <string name="secretsRowsAskedBy">Aufgabe: %1$s</string>

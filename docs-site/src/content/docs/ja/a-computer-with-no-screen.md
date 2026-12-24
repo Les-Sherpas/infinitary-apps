@@ -23,7 +23,7 @@ source:
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: 画面のないコンピューター
 description: 誰も前に座らない Linux サーバーなどのコンピューターでコマンドから Infinitary を起動して一等航海士をそこに置き、Mac、Linux コンピューター、Windows PC から操作します。
 ---
@@ -179,6 +179,12 @@ infinitary start-at-boot --off
 一等航海士の保存済みの作業は、そのコンピューターに残ります。
 
 ## うまくいかないとき {#when-something-goes-wrong}
+
+Linux で一等航海士が起動したときにシークレットがまだロックされていると、すべてのウィンドウにカードが表示されます。
+ロックを解除するまで、乗組員は保存済みのシークレット、「連携」でのサインイン、Google と MCP のキーを使えません。
+GNOME Keyring なら、別のコンピューターからでもカードにキーリングのパスワードを入力できます。
+KWallet または KeePassXC の場合は、Linux コンピューター本体で保管場所のロックを解除してください。
+シークレットが開くと、すべてのウィンドウからカードが消えます。
 
 - **`infinitary link` で「Infinitary is not running here, as this user.」と表示される。**
   手順 2 のとおりに同じアカウントで起動してから、もう一度リンクを作ります。

@@ -14,7 +14,7 @@ export function secretsHandlers(
   return {
     "inf:secrets:shown": async () =>
       services.secrets.shown()
-        ? { shown: true, crewOff: await services.secrets.crewOff() }
+        ? { shown: true, ...(await services.secrets.windowStatus()) }
         : { shown: false },
     "inf:secrets:view": () => services.secrets.view(),
     "inf:secrets:entry": (input) => services.secrets.put(input),

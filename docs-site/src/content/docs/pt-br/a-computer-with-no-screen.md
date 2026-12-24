@@ -23,7 +23,7 @@ source:
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: Um computador sem tela
 description: Inicie o Infinitary por um comando em um servidor Linux ou outro computador em que ninguém se senta, para que seu imediato more lá, e controle-o do seu Mac, computador Linux ou PC com Windows.
 ---
@@ -179,6 +179,12 @@ Isso para o Infinitary lá e impede que ele inicie de novo.
 O trabalho salvo do seu imediato fica naquele computador.
 
 ## Quando algo dá errado {#when-something-goes-wrong}
+
+Se Segredos continuar bloqueado quando seu imediato iniciar no Linux, um cartão aparecerá em cada janela.
+Até você desbloquear, a tripulação não pode usar os segredos salvos, os acessos de Integrações nem as chaves do Google e do MCP.
+Com o GNOME Keyring, digite a senha do chaveiro no cartão, mesmo em outro computador.
+Com o KWallet ou o KeePassXC, desbloqueie o armazenamento no próprio computador Linux.
+O cartão desaparece de todas as janelas assim que Segredos abre.
 
 - **`infinitary link` diz “Infinitary is not running here, as this user.”**
   Inicie-o como no passo 2, com a mesma conta, e depois crie o link de novo.

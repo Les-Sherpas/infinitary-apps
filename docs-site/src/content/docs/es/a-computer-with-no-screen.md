@@ -23,7 +23,7 @@ source:
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: Una computadora sin pantalla
 description: Inicia Infinitary con un comando en un servidor Linux u otra computadora frente a la que no se sienta nadie, para que tu primer oficial viva ahí, y contrólalo desde tu Mac, tu computadora Linux o tu PC con Windows.
 ---
@@ -179,6 +179,12 @@ Esto detiene Infinitary ahí y evita que vuelva a iniciarse.
 El trabajo guardado de tu primer oficial se queda en esa computadora.
 
 ## Cuando algo sale mal {#when-something-goes-wrong}
+
+Si Secretos sigue bloqueado cuando tu primer oficial se inicia en Linux, aparece una tarjeta en cada ventana.
+Hasta que lo desbloquees, la tripulación no puede usar los secretos guardados, los inicios de sesión de Integraciones ni las claves de Google y MCP.
+Con GNOME Keyring, escribe la contraseña del llavero en la tarjeta, incluso desde otra computadora.
+Con KWallet o KeePassXC, desbloquea el almacén en la propia computadora con Linux.
+La tarjeta desaparece de todas las ventanas en cuanto se abre Secretos.
 
 - **`infinitary link` dice «Infinitary is not running here, as this user.»**
   Inícialo como en el paso 2, con la misma cuenta, y luego vuelve a crear el enlace.
