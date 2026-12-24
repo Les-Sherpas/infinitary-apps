@@ -150,66 +150,6 @@ class PhoneCallTest {
         }
     }
 
-    private enum class Spoken { Speak, Written, Answer, Part }
-
-    // Formal verification, bounded: speech counts as arrived only once it is answered, or once it left the phone's queue
-    // by the time part of a longer answer came. Every order of up to six events on the real session, for INF-17322's
-    // "words said ... are not lost for a second or more": the traced words were lost while answers to speech were late.
-    @Test fun speechCountsAsArrivedOnlyByItsAnswerOrALongerAnswersPartAfterItLeft() {
-        var orders = listOf(emptyList<Spoken>()); var checked = 0
-        repeat(6) {
-            orders = orders.flatMap { order -> Spoken.entries.map { order + it } }
-            for (order in orders) if (order.first() == Spoken.Speak) { check(order); checked += 1 }
-        }
-        assertEquals(1 + 4 + 16 + 64 + 256 + 1_024, checked)
-    }
-
-    private fun check(order: List<Spoken>) = runTest {
-        val computer = StandInComputer()
-        val session = PhoneSession(
-            mac = JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio"),
-            dialer = { computer },
-            scope = backgroundScope, appVersion = "1.0.0",
-            now = { testScheduler.currentTime }, wall = { testScheduler.currentTime }, random = { 1.0 },
-            decoding = StandardTestDispatcher(testScheduler),
-        )
-        session.start(); runCurrent()
-        while (computer.sent.isEmpty()) { advanceTimeBy(1_000); runCurrent() }
-        computer.welcome(seq = 0, catchUp = "reload"); runCurrent()
-        repeat(3) { computer.answer(); runCurrent() }
-        // A longer answer has begun, so each part of it comes with nothing between; the stand-in's answers to speech go
-        // before it, since a computer never answers inside another answer.
-        val counted = mutableListOf<Boolean>()
-        val arrived = mutableListOf<Boolean>()
-        val left = mutableListOf<Boolean>()
-        var inLonger = false
-        for (event in order) {
-            when (event) {
-                Spoken.Speak -> {
-                    val at = counted.size; counted += false
-                    // The stop below ends what still waits as an unknown outcome.
-                    backgroundScope.launch {
-                        try { session.callLink.sendSpeech("call-1", ByteArray(3_200)); counted[at] = true } catch (_: PhoneError.Unconfirmed) {}
-                    }
-                    arrived += false; left += false; computer.unsent = 4_300
-                }
-                Spoken.Written -> { computer.unsent = 0; left.indices.forEach { left[it] = true } }
-                Spoken.Answer -> {
-                    if (inLonger) return@runTest
-                    computer.answer(only = PhoneRequest.`callAudio`.raw); arrived.indices.forEach { arrived[it] = true }
-                }
-                Spoken.Part -> {
-                    if (!inLonger) { computer.inbox.trySend("""{"t":"parts","bytes":1000000}"""); inLonger = true }
-                    else computer.inbox.trySend("x".repeat(1_000))
-                    if (left.all { it }) arrived.indices.forEach { arrived[it] = true }
-                }
-            }
-            runCurrent()
-            assertEquals("$order", arrived.toList(), counted.toList())
-        }
-        session.stop(); runCurrent()
-    }
-
     private enum class Event { Press, Yes, No, Named, HangUp, Left, Drop, Mute, Speak }
 
     /** What a first mate's computer says of calls when the phone reaches it. */

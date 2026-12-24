@@ -245,7 +245,7 @@ class PhoneWeakLinkTest {
 
     /**
      * INF-17322: two traced phone calls lost 3.2 s and 1.3 s of the captain's words, each after exactly the 20 pieces of
-     * speech a phone sends unanswered. The computer ends a frame it began before anything else, so its answers to speech
+     * speech a phone then sent unanswered. The computer ends a frame it began before anything else, so its answers to speech
      * wait behind a long card list, while the speech itself arrives. The list of a megabyte takes about 8 s here.
      */
     @Test fun wordsSaidOnACallWhileALongCardListArrivesAreSent() = check {

@@ -31,9 +31,6 @@ interface PhoneSocket {
     /** How many pongs the computer answered so far: hearing one counts as hearing the computer. */
     val pongs: Int
 
-    /** How many bytes of messages still wait on this phone to be written; none once each was handed to the system. */
-    val unsent: Long
-
     /** The computer's close code, once it closed the socket with one. */
     val closeCode: Int?
 
@@ -126,8 +123,6 @@ internal class OkHttpPhoneSocket(private val maxBytes: Int) : PhoneSocket {
 
     override val pings: Int get() = (socket as? RealWebSocket)?.sentPingCount() ?: 0
     override val pongs: Int get() = answered()
-
-    override val unsent: Long get() = socket.queueSize()
 
     override val closeCode: Int? get() = code
 

@@ -455,8 +455,6 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "tests/helpers/liveVoiceHome.ts",
     "src/core/call/voiceStandIn.ts",
   ] },
-  // Which of a call's speech the home received, which the weak-link part's call over a busy link reads too.
-  { parts: ["call", "weak-link"], files: ["ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSpeechArrivals.swift"] },
   { parts: family("settings"), files: ["scripts/generate-phone-settings.ts"] },
   // The test home's appearance commands sit with its settings seeds: the panels part turns the music on, and the
   // join-read part saves and removes an own theme (INF-7024).

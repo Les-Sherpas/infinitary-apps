@@ -19,7 +19,6 @@ class StandInComputer(private val served: Map<String, JsonElement> = emptyMap())
     var cancelled: Int? = null
     override var pings = 0
     override var pongs = 0
-    override var unsent = 0L
     override var closeCode: Int? = null
     private val answered = mutableSetOf<Int?>()
 

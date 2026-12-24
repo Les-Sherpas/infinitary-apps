@@ -394,7 +394,6 @@ import Observation
     @ObservationIgnored private var leaveStarted: Date?
     @ObservationIgnored private(set) var generation = 0
     @ObservationIgnored private var calls: [Int: (Bool, CheckedContinuation<Data, Error>)] = [:]
-    @ObservationIgnored private var speech = PhoneSpeechArrivals()
     @ObservationIgnored var notified: [String: Bool] = [:]
     @ObservationIgnored var awaited = Set<String>()
     @ObservationIgnored var primed = false
@@ -487,8 +486,7 @@ import Observation
                 calls[id] = (changes, continuation); if waits { waitingSince[id] = Date() }
                 Task {
                     do { try await socket.send(.string(text)) }
-                    catch { self.failCall(id); return }
-                    if channel == PhoneRequest.callAudio.rawValue, self.calls[id] != nil, self.speech.left(id) { self.askSpeechArrived(socket) }
+                    catch { self.failCall(id) }
                 }
             }
         } onCancel: {
@@ -695,27 +693,13 @@ import Observation
         if conversationFocus != stripFocus { readStrip() }
     }
 
-    /// Asks the computer whether the speech sent so far arrived. Its answer to speech waits behind a longer one it began,
-    /// such as the card list, while its pong passes between that one's parts (docs/live-voice.md, "From a phone").
-    private func askSpeechArrived(_ socket: any PhoneSocket) {
-        socket.sendPing { [weak self, weak socket] error in
-            Task { @MainActor in
-                guard let self, let socket, self.socket === socket else { return }
-                if error == nil { self.hear() }
-                let pong = self.speech.ponged(arrived: error == nil)
-                for id in pong.arrived { self.calls.removeValue(forKey: id)?.1.resume(returning: Data("null".utf8)) }
-                if pong.asksAgain { self.askSpeechArrived(socket) }
-            }
-        }
-    }
-
     private func failCall(_ id: Int) {
         waitingSince.removeValue(forKey: id)
         guard let (changes, continuation) = calls.removeValue(forKey: id) else { return }
         continuation.resume(throwing: changes ? PhoneError.unconfirmed : PhoneError.unavailable)
     }
     /// The connection ended: no answer still owed arrives, and the home ended the phone's call with it.
-    private func failCalls() { call.dropped(); speech = PhoneSpeechArrivals(); for id in Array(calls.keys) { failCall(id) } }
+    private func failCalls() { call.dropped(); for id in Array(calls.keys) { failCall(id) } }
     private func abandonRead(_ id: Int) {
         waitingSince.removeValue(forKey: id)
         calls.removeValue(forKey: id)?.1.resume(throwing: CancellationError())
@@ -1539,7 +1523,7 @@ import Observation
         case "result":
             guard let id = frame["id"] as? Int else { throw PhoneError.invalidReply }
             if let (_, continuation) = calls.removeValue(forKey: id) {
-                waitingSince.removeValue(forKey: id); speech.answered(id)
+                waitingSince.removeValue(forKey: id)
                 if frame["ok"] as? Bool == true, frame["value"] != nil {
                     if let answer = decoded.answer { continuation.resume(returning: answer) }
                     else { continuation.resume(throwing: PhoneError.invalidReply) }
