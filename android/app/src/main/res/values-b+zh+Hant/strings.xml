@@ -5436,9 +5436,9 @@
     <string name="recordNoteMergeBatchFormedWithout">新的批次已組成，但不含這項變更。%1$s。在那項任務的變更重新排隊或那項任務關閉之前，不會有批次帶上這項變更。</string>
     <string name="recordNoteMergeBatchLeftOut">這項變更被排除在批次之外，原因：%1$s。請把分支更新到最新並提出新版本；其他變更已繼續進行。</string>
     <string name="recordNoteMergeBatchLeftOutAhead">這項變更被排除在批次之外，原因：%1$s。目前還無法處理，因為目標分支尚未包含那項變更：等那個批次合併或那項變更離開後，它的合併就會繼續。</string>
-    <string name="recordNoteMergeBatchRebuild">這項變更與開啟中的批次衝突：%2$s。已告訴它的船員現在就在批次的版本 %1$s 上重建它，讓它排在那個批次的變更正後方。</string>
+    <string name="recordNoteMergeBatchRebuild">這項變更與開啟中的批次衝突：%2$s。已告訴它的船員現在就在批次的版本 %1$s 上重建它，讓它排在那個批次的變更和已在等待的變更後方。</string>
     <string name="recordNoteMergeBatchRebuildMain">這項變更正在排隊等下一個批次，但出現問題：%2$s。已告訴它的船員現在就依目標分支在 %1$s 的版本把它更新到最新。</string>
-    <string name="recordNoteMergeBatchRebuildWaiting">這項變更與排在它前面、等待下一個批次的變更衝突：%2$s。已告訴它的船員現在就在 %1$s（下一個批次的演練版本）上重建它，讓它排在那些變更正後方。</string>
+    <string name="recordNoteMergeBatchRebuildWaiting">這項變更正在排隊等下一個批次，但出現問題：%2$s。已告訴它的船員現在就在 %1$s（下一個批次的演練版本）上重建它，讓它排在屆時等待的所有變更後方。</string>
     <plurals name="recordNoteMergeBatchSentBack">
         <item quantity="other">已從暫緩的批次退回 %1$s 項變更：%2$s</item>
     </plurals>

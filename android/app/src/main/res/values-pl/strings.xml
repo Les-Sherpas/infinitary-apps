@@ -6021,9 +6021,9 @@
     <string name="recordNoteMergeBatchFormedWithout">Nowy pakiet powstał bez tej zmiany. %1$s. Żaden pakiet nie obejmie tej zmiany, dopóki zmiana tamtego zadania nie wróci do kolejki albo tamto zadanie się nie zamknie.</string>
     <string name="recordNoteMergeBatchLeftOut">Tę zmianę wyłączono z jej pakietu. Powód: %1$s. Zaktualizuj gałąź i pokaż nową wersję; pozostałe zmiany poszły dalej.</string>
     <string name="recordNoteMergeBatchLeftOutAhead">Tę zmianę wyłączono z jej pakietu. Powód: %1$s. Na razie nic nie da się zrobić, bo gałąź, do której trafia praca, nie zawiera tamtej zmiany: scalenie tej zmiany pójdzie dalej, gdy tamten pakiet zostanie scalony albo tamta zmiana go opuści.</string>
-    <string name="recordNoteMergeBatchRebuild">Ta zmiana koliduje z otwartym pakietem: %2$s. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji pakietu %1$s, więc trafi do kolejki tuż za zmianami tego pakietu.</string>
+    <string name="recordNoteMergeBatchRebuild">Ta zmiana koliduje z otwartym pakietem: %2$s. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji pakietu %1$s, więc trafi do kolejki za zmianami tego pakietu i tymi, które już czekają.</string>
     <string name="recordNoteMergeBatchRebuildMain">Ta zmiana czeka w kolejce na następny pakiet. Przeszkoda: %2$s. Jej członek załogi dostał polecenie, aby teraz zaktualizować ją względem gałęzi, do której trafia praca, w wersji %1$s.</string>
-    <string name="recordNoteMergeBatchRebuildWaiting">Ta zmiana koliduje ze zmianami czekającymi przed nią na następny pakiet: %2$s. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji %1$s, próbnej wersji następnego pakietu, więc trafi do kolejki tuż za nimi.</string>
+    <string name="recordNoteMergeBatchRebuildWaiting">Ta zmiana czeka w kolejce na następny pakiet. Przeszkoda: %2$s. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji %1$s, próbnej wersji następnego pakietu, więc trafi do kolejki za wszystkimi zmianami, które będą wtedy czekać.</string>
     <plurals name="recordNoteMergeBatchSentBack">
         <item quantity="one">Odesłano jedną zmianę ze wstrzymanego pakietu: %2$s</item>
         <item quantity="few">Odesłano %1$s zmiany ze wstrzymanego pakietu: %2$s</item>

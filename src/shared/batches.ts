@@ -34,6 +34,12 @@ export const batchChangeSchema = z.object({
    * before it was kept, whose time is unknown.
    */
   admitted: z.number().optional(),
+  /**
+   * This version came back after the task's crewmate was told to rebuild an earlier one, so it
+   * goes behind the changes already waiting (docs/forge.md, "A change rebuilt while it waits").
+   * An older app ignores it and orders it by `at`.
+   */
+  rebuilt: z.literal(true).optional(),
   /** Its own pull request, where it has one; closed with a link once the batch merges. */
   number: z.number().int().positive().optional(),
   /**
@@ -87,7 +93,7 @@ export const batchChangeSchema = z.object({
    * The open batch's version this change was rebuilt on while that batch
    * ran (docs/forge.md, "A change rebuilt on an open batch"), and the
    * changes, by task and approved version, that version carries. It goes
-   * right behind those changes, carried as its own difference from `head`,
+   * behind those changes, carried as its own difference from `head`,
    * never whole; once any of them is neither ahead of it at that version nor
    * merged at it, that difference still goes while it combines, and the
    * change is left out for its crewmate to rebuild only when it clashes.
@@ -544,12 +550,20 @@ export const batchRebuildSchema = z.object({
   /**
    * Told while the change waited in line, on a practice version of the next
    * batch (docs/forge.md, "A change rebuilt while it waits"): `on` is the
-   * practice version just ahead of it, published at the ref `branch`, which
-   * is no branch of the project (`BatchRecord.practiced`), and `members`
-   * the changes it carries, the open batch's first. With no members, it was
-   * told to bring the change up to date with the default branch at `on`.
+   * practice version carrying every waiting change that fits, published at
+   * the ref `branch`, which is no branch of the project
+   * (`BatchRecord.practiced`), and `members` the changes it carries, the
+   * open batch's first. With no members, it was told to bring the change up
+   * to date with the default branch at `on`.
    */
   practice: z.literal(true).optional(),
+  /**
+   * The tasks among a practice tell's `members` whose own edits clash with the change's: the
+   * instruction ends only when one of these leaves or changes, since the rebuilt version goes as
+   * its own difference whatever becomes of the rest. Absent when no
+   * such clash was read, or on a tell saved before it was kept: every member holds it then. An older app ignores it and may tell the change once more.
+   */
+  settles: z.array(z.string()).optional(),
   /** Only a historical base for a repair already in flight; no outstanding instruction. */
   retired: z.literal(true).optional(),
   /** Only this kept approval, not a later click at the same version, declined its old rebuild. */

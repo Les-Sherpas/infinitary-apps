@@ -5436,9 +5436,9 @@
     <string name="recordNoteMergeBatchFormedWithout">Một lô mới đã được tạo mà không có thay đổi này. %1$s. Không lô nào mang thay đổi này cho đến khi thay đổi của tác vụ đó quay lại hàng chờ hoặc tác vụ đó đóng.</string>
     <string name="recordNoteMergeBatchLeftOut">Thay đổi này đã bị loại khỏi lô của nó vì %1$s. Hãy cập nhật nhánh và đưa ra một phiên bản mới; các thay đổi khác đã tiếp tục.</string>
     <string name="recordNoteMergeBatchLeftOutAhead">Thay đổi này đã bị loại khỏi lô của nó vì %1$s. Chưa thể làm gì, vì nhánh đích chưa chứa thay đổi đó: việc gộp của nó sẽ tiếp tục khi lô đó được gộp hoặc thay đổi đó rời khỏi lô.</string>
-    <string name="recordNoteMergeBatchRebuild">Thay đổi này xung đột với lô đang mở: %2$s. Thủy thủ của nó đã được yêu cầu xây dựng lại nó trên phiên bản %1$s của lô ngay bây giờ, để nó xếp hàng ngay sau các thay đổi của lô đó.</string>
+    <string name="recordNoteMergeBatchRebuild">Thay đổi này xung đột với lô đang mở: %2$s. Thủy thủ của nó đã được yêu cầu xây dựng lại nó trên phiên bản %1$s của lô ngay bây giờ, để nó xếp hàng sau các thay đổi của lô đó và những thay đổi đang chờ sẵn.</string>
     <string name="recordNoteMergeBatchRebuildMain">Thay đổi này đang xếp hàng chờ lô tiếp theo, nhưng %2$s. Thủy thủ của nó đã được yêu cầu cập nhật nó theo nhánh đích ở %1$s ngay bây giờ.</string>
-    <string name="recordNoteMergeBatchRebuildWaiting">Thay đổi này xung đột với các thay đổi đang chờ phía trước nó cho lô tiếp theo: %2$s. Thủy thủ của nó đã được yêu cầu xây dựng lại nó ngay bây giờ trên %1$s, một phiên bản thử của lô tiếp theo, để nó xếp hàng ngay sau các thay đổi đó.</string>
+    <string name="recordNoteMergeBatchRebuildWaiting">Thay đổi này đang xếp hàng chờ lô tiếp theo, nhưng %2$s. Thủy thủ của nó đã được yêu cầu xây dựng lại nó ngay bây giờ trên %1$s, một phiên bản thử của lô tiếp theo, để nó xếp hàng sau mọi thay đổi đang chờ lúc đó.</string>
     <plurals name="recordNoteMergeBatchSentBack">
         <item quantity="other">Đã gửi trả lại %1$s thay đổi từ lô đang tạm giữ: %2$s</item>
     </plurals>

@@ -5436,9 +5436,9 @@
     <string name="recordNoteMergeBatchFormedWithout">이 변경 없이 새 일괄 끌어오기 요청이 만들어졌어요. %1$s. 그 작업의 변경이 다시 줄을 서거나 그 작업이 닫힐 때까지 어떤 일괄 끌어오기 요청에도 이 변경이 담기지 않아요.</string>
     <string name="recordNoteMergeBatchLeftOut">이 변경은 일괄 끌어오기 요청에서 빠졌어요. 이유: %1$s. 분기를 최신 상태로 맞추고 새 버전을 보여 주세요. 다른 변경은 그대로 진행됐어요.</string>
     <string name="recordNoteMergeBatchLeftOutAhead">이 변경은 일괄 끌어오기 요청에서 빠졌어요. 이유: %1$s. 대상 분기에 그 변경이 아직 없어서 지금은 할 수 있는 일이 없어요. 그 일괄 끌어오기 요청이 병합되거나 그 변경이 빠지면 병합이 진행돼요.</string>
-    <string name="recordNoteMergeBatchRebuild">이 변경이 열린 일괄 끌어오기 요청과 충돌해요: %2$s. 선원에게 지금 일괄 버전 %1$s 위에서 재구성하라고 했어요. 그러면 그 일괄 끌어오기 요청의 변경 바로 뒤에 줄을 서요.</string>
+    <string name="recordNoteMergeBatchRebuild">이 변경이 열린 일괄 끌어오기 요청과 충돌해요: %2$s. 선원에게 지금 일괄 버전 %1$s 위에서 재구성하라고 했어요. 그러면 그 일괄 끌어오기 요청의 변경과 이미 기다리는 변경 뒤에 줄을 서요.</string>
     <string name="recordNoteMergeBatchRebuildMain">이 변경은 다음 일괄 끌어오기 요청을 위해 줄 서서 기다리지만 다음 문제가 있어요: %2$s. 선원에게 지금 %1$s 시점의 대상 분기에 맞춰 최신 상태로 맞추라고 했어요.</string>
-    <string name="recordNoteMergeBatchRebuildWaiting">이 변경이 다음 일괄 끌어오기 요청을 위해 앞에서 기다리는 변경과 충돌해요: %2$s. 선원에게 지금 다음 일괄 끌어오기 요청의 연습 버전인 %1$s 위에서 재구성하라고 했어요. 그러면 그 변경 바로 뒤에 줄을 서요.</string>
+    <string name="recordNoteMergeBatchRebuildWaiting">이 변경은 다음 일괄 끌어오기 요청을 위해 줄 서서 기다리지만 다음 문제가 있어요: %2$s. 선원에게 지금 다음 일괄 끌어오기 요청의 연습 버전인 %1$s 위에서 재구성하라고 했어요. 그러면 그때 기다리는 모든 변경 뒤에 줄을 서요.</string>
     <plurals name="recordNoteMergeBatchSentBack">
         <item quantity="other">보류된 일괄 끌어오기 요청에서 변경 %1$s개를 돌려보냈어요: %2$s</item>
     </plurals>

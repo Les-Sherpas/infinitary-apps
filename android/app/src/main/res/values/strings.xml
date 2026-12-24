@@ -5631,9 +5631,9 @@
     <string name="recordNoteMergeBatchFormedWithout">A new batch formed without this change. %1$s. No batch carries this change until that task\'s change is back in line or that task closes.</string>
     <string name="recordNoteMergeBatchLeftOut">This change was left out of its batch because %1$s. Bring the branch up to date and show a new version; the other changes went on.</string>
     <string name="recordNoteMergeBatchLeftOutAhead">This change was left out of its batch because %1$s. Nothing can be done yet, since the branch work goes into does not hold that change: its merge goes on once that batch merges or that change leaves it.</string>
-    <string name="recordNoteMergeBatchRebuild">This change clashes with the open batch: %2$s. Its crewmate was told to rebuild it on the batch\'s version %1$s now, so it goes in line right behind that batch\'s changes.</string>
+    <string name="recordNoteMergeBatchRebuild">This change clashes with the open batch: %2$s. Its crewmate was told to rebuild it on the batch\'s version %1$s now, so it goes in line behind that batch\'s changes and those already waiting.</string>
     <string name="recordNoteMergeBatchRebuildMain">This change waits in line for the next batch, but %2$s. Its crewmate was told to bring it up to date with the branch work goes into at %1$s now.</string>
-    <string name="recordNoteMergeBatchRebuildWaiting">This change clashes with the changes waiting ahead of it for the next batch: %2$s. Its crewmate was told to rebuild it now on %1$s, a practice version of the next batch, so it goes in line right behind them.</string>
+    <string name="recordNoteMergeBatchRebuildWaiting">This change waits in line for the next batch, but %2$s. Its crewmate was told to rebuild it now on %1$s, a practice version of the next batch, so it goes in line behind every change then waiting.</string>
     <plurals name="recordNoteMergeBatchSentBack">
         <item quantity="one">Sent one change back from the held batch: %2$s</item>
         <item quantity="other">Sent %1$s changes back from the held batch: %2$s</item>

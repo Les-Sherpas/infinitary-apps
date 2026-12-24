@@ -148045,37 +148045,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const reason = input2.reason;
     switch (currentLanguage()) {
       case "ar":
-        return `يتعارض هذا التغيير مع الدفعة المفتوحة: ${reason}. طُلب من فرد طاقمه إعادة بنائه الآن على نسخة الدفعة ${head2}، ليدخل الصف مباشرة خلف تغييرات تلك الدفعة.`;
+        return `يتعارض هذا التغيير مع الدفعة المفتوحة: ${reason}. طُلب من فرد طاقمه إعادة بنائه الآن على نسخة الدفعة ${head2}، ليدخل الصف خلف تغييرات تلك الدفعة والتغييرات المنتظرة بالفعل.`;
       case "cs":
-        return `Tato změna se střetává s otevřenou dávkou: ${reason}. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na verzi dávky ${head2}, takže se zařadí do fronty hned za změny té dávky.`;
+        return `Tato změna se střetává s otevřenou dávkou: ${reason}. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na verzi dávky ${head2}, takže se zařadí do fronty za změny té dávky a za ty, které už čekají.`;
       case "de":
-        return `Diese Änderung kollidiert mit dem offenen Bündel: ${reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt auf der Version ${head2} des Bündels neu zu bauen, damit sie sich direkt hinter den Änderungen dieses Bündels einreiht.`;
+        return `Diese Änderung kollidiert mit dem offenen Bündel: ${reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt auf der Version ${head2} des Bündels neu zu bauen, damit sie sich hinter den Änderungen dieses Bündels und den bereits wartenden einreiht.`;
       case "es":
-        return `Este cambio choca con el lote abierto: ${reason}. Se le pidió a su tripulante que lo reconstruya ahora sobre la versión ${head2} del lote, para que entre en la fila justo detrás de los cambios de ese lote.`;
+        return `Este cambio choca con el lote abierto: ${reason}. Se le pidió a su tripulante que lo reconstruya ahora sobre la versión ${head2} del lote, para que entre en la fila detrás de los cambios de ese lote y de los que ya esperan.`;
       case "fr":
-        return `Cette modification ne s’accorde pas avec le lot ouvert : ${reason}. Son équipier a reçu l’instruction de la reconstruire maintenant sur la version ${head2} du lot, pour qu’elle se place dans la file juste derrière les modifications de ce lot.`;
+        return `Cette modification ne s’accorde pas avec le lot ouvert : ${reason}. Son équipier a reçu l’instruction de la reconstruire maintenant sur la version ${head2} du lot, pour qu’elle se place dans la file derrière les modifications de ce lot et celles qui attendent déjà.`;
       case "ja":
-        return `この変更は開いている一括プルリクエストと食い違っています：${reason}。担当の乗組員に、一括プルリクエストのバージョン ${head2} の上で今すぐ作り直すよう伝えたため、この変更はその一括プルリクエストの変更のすぐ後ろで順番待ちに入ります。`;
+        return `この変更は開いている一括プルリクエストと食い違っています：${reason}。担当の乗組員に、一括プルリクエストのバージョン ${head2} の上で今すぐ作り直すよう伝えたため、この変更はその一括プルリクエストの変更と、すでに待っている変更の後ろで順番待ちに入ります。`;
       case "ko":
-        return `이 변경이 열린 일괄 끌어오기 요청과 충돌해요: ${reason}. 선원에게 지금 일괄 버전 ${head2} 위에서 재구성하라고 했어요. 그러면 그 일괄 끌어오기 요청의 변경 바로 뒤에 줄을 서요.`;
+        return `이 변경이 열린 일괄 끌어오기 요청과 충돌해요: ${reason}. 선원에게 지금 일괄 버전 ${head2} 위에서 재구성하라고 했어요. 그러면 그 일괄 끌어오기 요청의 변경과 이미 기다리는 변경 뒤에 줄을 서요.`;
       case "pl":
-        return `Ta zmiana koliduje z otwartym pakietem: ${reason}. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji pakietu ${head2}, więc trafi do kolejki tuż za zmianami tego pakietu.`;
+        return `Ta zmiana koliduje z otwartym pakietem: ${reason}. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji pakietu ${head2}, więc trafi do kolejki za zmianami tego pakietu i tymi, które już czekają.`;
       case "pt-BR":
-        return `Esta mudança entra em conflito com o lote aberto: ${reason}. O tripulante dela foi orientado a reconstruí-la agora sobre a versão ${head2} do lote, para que ela entre na fila logo atrás das mudanças desse lote.`;
+        return `Esta mudança entra em conflito com o lote aberto: ${reason}. O tripulante dela foi orientado a reconstruí-la agora sobre a versão ${head2} do lote, para que ela entre na fila atrás das mudanças desse lote e das que já aguardam.`;
       case "ru":
-        return `Это изменение конфликтует с открытым пакетом. Причина: ${reason}. Члену экипажа сказано сейчас пересобрать его на версии пакета ${head2}, чтобы оно встало в очередь сразу за изменениями этого пакета.`;
+        return `Это изменение конфликтует с открытым пакетом. Причина: ${reason}. Члену экипажа сказано сейчас пересобрать его на версии пакета ${head2}, чтобы оно встало в очередь за изменениями этого пакета и теми, что уже ждут.`;
       case "vi":
-        return `Thay đổi này xung đột với lô đang mở: ${reason}. Thủy thủ của nó đã được yêu cầu xây dựng lại nó trên phiên bản ${head2} của lô ngay bây giờ, để nó xếp hàng ngay sau các thay đổi của lô đó.`;
+        return `Thay đổi này xung đột với lô đang mở: ${reason}. Thủy thủ của nó đã được yêu cầu xây dựng lại nó trên phiên bản ${head2} của lô ngay bây giờ, để nó xếp hàng sau các thay đổi của lô đó và những thay đổi đang chờ sẵn.`;
       case "zh-Hans":
-        return `此改动与开着的那批冲突：${reason}。已告诉它的船员现在在那批的版本 ${head2} 上重建它，这样它会紧排在那批的改动之后。`;
+        return `此改动与开着的那批冲突：${reason}。已告诉它的船员现在在那批的版本 ${head2} 上重建它，这样它会排在那批的改动和已在等待的改动之后。`;
       case "zh-Hant":
-        return `這項變更與開啟中的批次衝突：${reason}。已告訴它的船員現在就在批次的版本 ${head2} 上重建它，讓它排在那個批次的變更正後方。`;
+        return `這項變更與開啟中的批次衝突：${reason}。已告訴它的船員現在就在批次的版本 ${head2} 上重建它，讓它排在那個批次的變更和已在等待的變更後方。`;
       case "en-XA":
-        return `[Ţĥîš çĥáñĝé çļášĥéš ŵîţĥ ţĥé öþéñ ƀáţçĥ: ${reason}. Îţš çŕéŵɱáţé ŵáš ţöļð ţö ŕéƀûîļð îţ öñ ţĥé ƀáţçĥ'š ṽéŕšîöñ ${head2} ñöŵ, šö îţ ĝöéš îñ ļîñé ŕîĝĥţ ƀéĥîñð ţĥáţ ƀáţçĥ'š çĥáñĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çĥáñĝé çļášĥéš ŵîţĥ ţĥé öþéñ ƀáţçĥ: ${reason}. Îţš çŕéŵɱáţé ŵáš ţöļð ţö ŕéƀûîļð îţ öñ ţĥé ƀáţçĥ'š ṽéŕšîöñ ${head2} ñöŵ, šö îţ ĝöéš îñ ļîñé ƀéĥîñð ţĥáţ ƀáţçĥ'š çĥáñĝéš áñð ţĥöšé áļŕéáðý ŵáîţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This change clashes with the open batch: ‬${reason}‮. Its crewmate was told to rebuild it on the batch's version ‬${head2}‮ now, so it goes in line right behind that batch's changes.‬`;
+        return `‮This change clashes with the open batch: ‬${reason}‮. Its crewmate was told to rebuild it on the batch's version ‬${head2}‮ now, so it goes in line behind that batch's changes and those already waiting.‬`;
     }
-    return `This change clashes with the open batch: ${reason}. Its crewmate was told to rebuild it on the batch's version ${head2} now, so it goes in line right behind that batch's changes.`;
+    return `This change clashes with the open batch: ${reason}. Its crewmate was told to rebuild it on the batch's version ${head2} now, so it goes in line behind that batch's changes and those already waiting.`;
   }
   function recordNoteMergeBatchRebuildMain(input2) {
     const head2 = input2.head;
@@ -148119,37 +148119,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const reason = input2.reason;
     switch (currentLanguage()) {
       case "ar":
-        return `يتعارض هذا التغيير مع التغييرات المنتظرة قبله للدفعة التالية: ${reason}. طُلب من فرد طاقمه إعادة بنائه الآن على ${head2}، وهي نسخة تجريبية من الدفعة التالية، ليدخل الصف مباشرة خلفها.`;
+        return `ينتظر هذا التغيير في الصف الدفعة التالية، لكن ${reason}. طُلب من فرد طاقمه إعادة بنائه الآن على ${head2}، وهي نسخة تجريبية من الدفعة التالية، ليدخل الصف خلف كل التغييرات المنتظرة حينها.`;
       case "cs":
-        return `Tato změna se střetává se změnami, které na další dávku čekají před ní: ${reason}. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na ${head2}, zkušební verzi další dávky, takže se zařadí do fronty hned za ně.`;
+        return `Tato změna čeká ve frontě na další dávku, ale ${reason}. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na ${head2}, zkušební verzi další dávky, takže se zařadí do fronty za všechny změny, které v tu chvíli čekají.`;
       case "de":
-        return `Diese Änderung kollidiert mit den Änderungen, die vor ihr auf das nächste Bündel warten: ${reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt auf ${head2} neu zu bauen, einer Probeversion des nächsten Bündels, damit sie sich direkt hinter ihnen einreiht.`;
+        return `Diese Änderung wartet in der Reihe auf das nächste Bündel, aber ${reason}. Ihr Crewmitglied wurde angewiesen, sie jetzt auf ${head2} neu zu bauen, einer Probeversion des nächsten Bündels, damit sie sich hinter allen dann wartenden Änderungen einreiht.`;
       case "es":
-        return `Este cambio choca con los cambios que esperan delante de él para el próximo lote: ${reason}. Se le pidió a su tripulante que lo reconstruya ahora sobre ${head2}, una versión de prueba del próximo lote, para que entre en la fila justo detrás de ellos.`;
+        return `Este cambio espera en la fila para el próximo lote, pero ${reason}. Se le pidió a su tripulante que lo reconstruya ahora sobre ${head2}, una versión de prueba del próximo lote, para que entre en la fila detrás de todos los cambios que esperen en ese momento.`;
       case "fr":
-        return `Cette modification ne s’accorde pas avec les modifications qui attendent devant elle le prochain lot : ${reason}. Son équipier a reçu l’instruction de la reconstruire maintenant sur ${head2}, une version d’essai du prochain lot, pour qu’elle se place dans la file juste derrière elles.`;
+        return `Cette modification attend dans la file le prochain lot, mais ${reason}. Son équipier a reçu l’instruction de la reconstruire maintenant sur ${head2}, une version d’essai du prochain lot, pour qu’elle se place dans la file derrière toutes les modifications qui attendront alors.`;
       case "ja":
-        return `この変更は、次の一括プルリクエストに向けて先に待っている変更と食い違っています：${reason}。担当の乗組員に、次の一括プルリクエストを試しに組んだバージョン ${head2} の上で今すぐ作り直すよう伝えたため、この変更はそれらのすぐ後ろで順番待ちに入ります。`;
+        return `この変更は次の一括プルリクエストを順番待ちしていますが、問題があります：${reason}。担当の乗組員に、次の一括プルリクエストを試しに組んだバージョン ${head2} の上で今すぐ作り直すよう伝えたため、この変更はその時点で待っているすべての変更の後ろで順番待ちに入ります。`;
       case "ko":
-        return `이 변경이 다음 일괄 끌어오기 요청을 위해 앞에서 기다리는 변경과 충돌해요: ${reason}. 선원에게 지금 다음 일괄 끌어오기 요청의 연습 버전인 ${head2} 위에서 재구성하라고 했어요. 그러면 그 변경 바로 뒤에 줄을 서요.`;
+        return `이 변경은 다음 일괄 끌어오기 요청을 위해 줄 서서 기다리지만 다음 문제가 있어요: ${reason}. 선원에게 지금 다음 일괄 끌어오기 요청의 연습 버전인 ${head2} 위에서 재구성하라고 했어요. 그러면 그때 기다리는 모든 변경 뒤에 줄을 서요.`;
       case "pl":
-        return `Ta zmiana koliduje ze zmianami czekającymi przed nią na następny pakiet: ${reason}. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji ${head2}, próbnej wersji następnego pakietu, więc trafi do kolejki tuż za nimi.`;
+        return `Ta zmiana czeka w kolejce na następny pakiet. Przeszkoda: ${reason}. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji ${head2}, próbnej wersji następnego pakietu, więc trafi do kolejki za wszystkimi zmianami, które będą wtedy czekać.`;
       case "pt-BR":
-        return `Esta mudança entra em conflito com as mudanças que aguardam à frente dela pelo próximo lote: ${reason}. O tripulante dela foi orientado a reconstruí-la agora sobre ${head2}, uma versão de ensaio do próximo lote, para que ela entre na fila logo atrás delas.`;
+        return `Esta mudança aguarda na fila pelo próximo lote, mas ${reason}. O tripulante dela foi orientado a reconstruí-la agora sobre ${head2}, uma versão de ensaio do próximo lote, para que ela entre na fila atrás de todas as mudanças que estiverem aguardando nesse momento.`;
       case "ru":
-        return `Это изменение конфликтует с изменениями, которые ждут следующего пакета в очереди перед ним. Причина: ${reason}. Члену экипажа сказано сейчас пересобрать его на ${head2}, пробной версии следующего пакета, чтобы оно встало в очередь сразу за ними.`;
+        return `Это изменение ждёт в очереди следующего пакета, но его нужно пересобрать. Причина: ${reason}. Члену экипажа сказано сейчас пересобрать его на ${head2}, пробной версии следующего пакета, чтобы оно встало в очередь за всеми изменениями, которые будут ждать к тому моменту.`;
       case "vi":
-        return `Thay đổi này xung đột với các thay đổi đang chờ phía trước nó cho lô tiếp theo: ${reason}. Thủy thủ của nó đã được yêu cầu xây dựng lại nó ngay bây giờ trên ${head2}, một phiên bản thử của lô tiếp theo, để nó xếp hàng ngay sau các thay đổi đó.`;
+        return `Thay đổi này đang xếp hàng chờ lô tiếp theo, nhưng ${reason}. Thủy thủ của nó đã được yêu cầu xây dựng lại nó ngay bây giờ trên ${head2}, một phiên bản thử của lô tiếp theo, để nó xếp hàng sau mọi thay đổi đang chờ lúc đó.`;
       case "zh-Hans":
-        return `此改动与排在它前面等下一批的改动冲突：${reason}。已告诉它的船员现在在下一批的预演版本 ${head2} 上重建它，这样它会紧排在它们之后。`;
+        return `此改动在排队等下一批，但 ${reason}。已告诉它的船员现在在下一批的预演版本 ${head2} 上重建它，这样它会排在届时等待的所有改动之后。`;
       case "zh-Hant":
-        return `這項變更與排在它前面、等待下一個批次的變更衝突：${reason}。已告訴它的船員現在就在 ${head2}（下一個批次的演練版本）上重建它，讓它排在那些變更正後方。`;
+        return `這項變更正在排隊等下一個批次，但出現問題：${reason}。已告訴它的船員現在就在 ${head2}（下一個批次的演練版本）上重建它，讓它排在屆時等待的所有變更後方。`;
       case "en-XA":
-        return `[Ţĥîš çĥáñĝé çļášĥéš ŵîţĥ ţĥé çĥáñĝéš ŵáîţîñĝ áĥéáð öƒ îţ ƒöŕ ţĥé ñéẋţ ƀáţçĥ: ${reason}. Îţš çŕéŵɱáţé ŵáš ţöļð ţö ŕéƀûîļð îţ ñöŵ öñ ${head2}, á þŕáçţîçé ṽéŕšîöñ öƒ ţĥé ñéẋţ ƀáţçĥ, šö îţ ĝöéš îñ ļîñé ŕîĝĥţ ƀéĥîñð ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çĥáñĝé ŵáîţš îñ ļîñé ƒöŕ ţĥé ñéẋţ ƀáţçĥ, ƀûţ ${reason}. Îţš çŕéŵɱáţé ŵáš ţöļð ţö ŕéƀûîļð îţ ñöŵ öñ ${head2}, á þŕáçţîçé ṽéŕšîöñ öƒ ţĥé ñéẋţ ƀáţçĥ, šö îţ ĝöéš îñ ļîñé ƀéĥîñð éṽéŕý çĥáñĝé ţĥéñ ŵáîţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This change clashes with the changes waiting ahead of it for the next batch: ‬${reason}‮. Its crewmate was told to rebuild it now on ‬${head2}‮, a practice version of the next batch, so it goes in line right behind them.‬`;
+        return `‮This change waits in line for the next batch, but ‬${reason}‮. Its crewmate was told to rebuild it now on ‬${head2}‮, a practice version of the next batch, so it goes in line behind every change then waiting.‬`;
     }
-    return `This change clashes with the changes waiting ahead of it for the next batch: ${reason}. Its crewmate was told to rebuild it now on ${head2}, a practice version of the next batch, so it goes in line right behind them.`;
+    return `This change waits in line for the next batch, but ${reason}. Its crewmate was told to rebuild it now on ${head2}, a practice version of the next batch, so it goes in line behind every change then waiting.`;
   }
   function recordNoteMergeBatchSentBack(input2) {
     const count = formatNumber(input2.count);
@@ -344098,6 +344098,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      * before it was kept, whose time is unknown.
      */
     admitted: number().optional(),
+    /**
+     * This version came back after the task's crewmate was told to rebuild an earlier one, so it
+     * goes behind the changes already waiting (docs/forge.md, "A change rebuilt while it waits").
+     * An older app ignores it and orders it by `at`.
+     */
+    rebuilt: literal(true).optional(),
     /** Its own pull request, where it has one; closed with a link once the batch merges. */
     number: number().int().positive().optional(),
     /**
@@ -344147,7 +344153,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * The open batch's version this change was rebuilt on while that batch
      * ran (docs/forge.md, "A change rebuilt on an open batch"), and the
      * changes, by task and approved version, that version carries. It goes
-     * right behind those changes, carried as its own difference from `head`,
+     * behind those changes, carried as its own difference from `head`,
      * never whole; once any of them is neither ahead of it at that version nor
      * merged at it, that difference still goes while it combines, and the
      * change is left out for its crewmate to rebuild only when it clashes.
@@ -344463,12 +344469,20 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * Told while the change waited in line, on a practice version of the next
      * batch (docs/forge.md, "A change rebuilt while it waits"): `on` is the
-     * practice version just ahead of it, published at the ref `branch`, which
-     * is no branch of the project (`BatchRecord.practiced`), and `members`
-     * the changes it carries, the open batch's first. With no members, it was
-     * told to bring the change up to date with the default branch at `on`.
+     * practice version carrying every waiting change that fits, published at
+     * the ref `branch`, which is no branch of the project
+     * (`BatchRecord.practiced`), and `members` the changes it carries, the
+     * open batch's first. With no members, it was told to bring the change up
+     * to date with the default branch at `on`.
      */
     practice: literal(true).optional(),
+    /**
+     * The tasks among a practice tell's `members` whose own edits clash with the change's: the
+     * instruction ends only when one of these leaves or changes, since the rebuilt version goes as
+     * its own difference whatever becomes of the rest. Absent when no
+     * such clash was read, or on a tell saved before it was kept: every member holds it then. An older app ignores it and may tell the change once more.
+     */
+    settles: array(string()).optional(),
     /** Only a historical base for a repair already in flight; no outstanding instruction. */
     retired: literal(true).optional(),
     /** Only this kept approval, not a later click at the same version, declined its old rebuild. */

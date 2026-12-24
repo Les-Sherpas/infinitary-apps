@@ -33,7 +33,7 @@ import {
   standing,
   toldPractice,
 } from "./line";
-import { goesBehind, without } from "./lineBehind";
+import { freeOf, goesBehind, without } from "./lineBehind";
 import { OwnEdits, type OwnVersion, ownVersion } from "./ownEdits";
 import { tellStackMain } from "./rebuild";
 import { trialStands } from "./repairSet";
@@ -55,9 +55,9 @@ const PRACTICE_HEAD_REF = "refs/infinitary/practice/head";
 
 /**
  * How many clash answers `BatchPractice` keeps: about twice the reads one practice of a
- * 60-change line asks (each clashing change against the default branch, every earlier clashing
- * change, whole and by their own edits, and every change ahead), so a pass that size still finds
- * the last pass's answers, while keys of about 300 bytes keep it near three megabytes.
+ * 60-change line asks (each clashing change against the default branch, and against every earlier
+ * clashing change and every change that fits, whole and by their own edits), so a pass that size
+ * still finds the last pass's answers, while keys of about 300 bytes keep it near three megabytes.
  */
 const CLASH_ANSWERS_KEPT = 10_752;
 
@@ -126,10 +126,12 @@ export type PracticeOwner = {
  * less each change whose approval does not stand and each that waits for one -
  * and the combine itself pushes or checks nothing. Each change it leaves out
  * for a clash has its crewmate told once to rebuild it now: on the default
- * branch for a clash with it while no batch is open, on the open batch's
- * version for a clash with that batch, and otherwise on the practice version
- * just ahead of it, which the app publishes only then, under a ref that is no
- * branch (`PRACTICE_REF_PREFIX`), and deletes once no told rebuild names it.
+ * branch for a clash with it alone while no batch is open, on the open
+ * batch's version while no waiting change fits, and otherwise on the practice
+ * version carrying every waiting change that fits, ahead of it or behind,
+ * since it goes behind them all once rebuilt (`carried`). The app publishes
+ * that version only then, under a ref that is no branch
+ * (`PRACTICE_REF_PREFIX`), and deletes it once no told rebuild names it.
  */
 export class BatchPractice {
   /**
@@ -485,6 +487,12 @@ export class BatchPractice {
       const key = JSON.stringify(["own-edits", repo.path, first, second, regenerates]);
       return this.kept(key, () => ownEdits.clash(first, second));
     };
+    // Whether two changes edit the same lines themselves. Their whole versions clashing says less:
+    // one that clashes with newer work on the default branch does so with every change built on
+    // that newer work.
+    const editsClash = async (one: Clashing, other: Clashing, from: string | undefined) =>
+      (await this.clash(repo.path, one.change.head, other.change.head, from, regenerates)) &&
+      (await ownEditsClash(one, other));
     const snapshotEntries: BatchPracticeSnapshot["entries"] = [...heldBack];
     const waitsBase = (change: BatchChange, ahead: string) =>
       snapshotEntries.push({
@@ -493,7 +501,7 @@ export class BatchPractice {
         state: "waiting-base",
         ahead,
       });
-    for (const [index, change] of line.entries()) {
+    for (const change of line) {
       if (!batchStands()) return;
       if (result.members.some((m) => m.taskId === change.taskId && m.head === change.head)) {
         snapshotEntries.push({ taskId: change.taskId, head: change.head, state: "fits" });
@@ -547,31 +555,18 @@ export class BatchPractice {
         });
         continue;
       }
-      // A change that no longer combines with the default branch alone, with no batch to build
-      // on, is brought up to date with it: no version carrying the changes ahead is needed.
       const mainClash =
         !left.stackFrom &&
         !open &&
         !change.onBatch &&
         (await this.clash(repo.path, main, change.head, from, regenerates));
-      const ahead = mainClash
-        ? []
-        : result.members.filter((member) =>
-            line.slice(0, index).some((entry) => entry.taskId === member.taskId),
-          );
-      const carries = [
-        ...openMembers,
-        ...ahead.map(({ taskId, head, title }) => ({ taskId, head, title })),
-      ];
-      const members = carries.map(({ taskId, head }) => ({ taskId, head }));
-      // A kept instruction stands while each change it carries is merged, in the open batch or
-      // still ahead in line: the batch ahead merging is no reason to tell the crewmate again, nor
-      // is one of them waiting there for its approval to be read.
-      const aheadInLine = coming.slice(0, coming.indexOf(change));
-      const standsAhead = mainClash
-        ? aheadInLine
-        : [...members, ...aheadInLine.filter((entry) => !line.includes(entry))];
-      if (practiceTold(current, change, standsAhead)) {
+      // A kept instruction stands while each change it settles a clash with is merged, in the open
+      // batch or still fits in line: the batch ahead merging is no reason to tell the crewmate
+      // again, nor is one of them waiting there for its approval to be read.
+      const stillWaiting = mainClash
+        ? coming
+        : [...result.members, ...coming.filter((entry) => !line.includes(entry))];
+      if (practiceTold(current, change, stillWaiting)) {
         if (left.stackFrom) outcomes.set(change.taskId, "rebuild");
         snapshotEntries.push({
           taskId: change.taskId,
@@ -581,16 +576,29 @@ export class BatchPractice {
         });
         continue;
       }
+      // The version told is a commit of the practice, so it carries the changes up to the first
+      // that would wait for this one.
+      const free = freeOf(line, change, closed);
+      const bound = result.members.findIndex((m) => !free.some((one) => one.taskId === m.taskId));
+      const fitting = bound < 0 ? result.members : result.members.slice(0, bound);
+      const settles: string[] = [];
+      for (const member of trial ? [] : [...(open?.members ?? []), ...fitting])
+        if (await editsClash({ change: member, carried: member.onBatch?.head }, entry, from))
+          settles.push(member.taskId);
+      // A change that clashes with the default branch and with no change that fits, with no batch
+      // to build on, is brought up to date with that branch: it needs no version carrying others.
+      const mainOnly = mainClash && settles.length === 0;
+      const ahead = mainOnly ? [] : fitting;
+      const carries = [
+        ...openMembers,
+        ...ahead.map(({ taskId, head, title }) => ({ taskId, head, title })),
+      ];
+      const members = carries.map(({ taskId, head }) => ({ taskId, head }));
       // A change whose own edits also clash with those of an earlier one still to be rebuilt waits
-      // for that rebuild, so its crewmate rebuilds once, on a version that carries both. Their
-      // whole versions clashing says less: an earlier one that clashes with newer work on the
-      // default branch does so with every change built on that newer work.
+      // for that rebuild, so its crewmate rebuilds once, on a version that carries both.
       let waitsOnEarlier: BatchChange | undefined;
-      for (const before of mainClash ? [] : earlier)
-        if (
-          (await this.clash(repo.path, before.change.head, change.head, from, regenerates)) &&
-          (await ownEditsClash(before, entry))
-        ) {
+      for (const before of mainOnly ? [] : earlier)
+        if (await editsClash(before, entry, from)) {
           waitsOnEarlier = before.change;
           break;
         }
@@ -638,10 +646,10 @@ export class BatchPractice {
         });
         continue;
       }
-      let reason = mainClash ? LEFT_OUT_WORDS.conflict : left.reason;
-      if (!mainClash && left.ahead)
+      let reason = mainOnly ? LEFT_OUT_WORDS.conflict : left.reason;
+      if (!mainOnly && left.ahead)
         reason = LEFT_OUT_WORDS.aheadInLine(
-          ahead.find((m) => m.taskId === left.ahead)?.title ?? "",
+          result.members.find((m) => m.taskId === left.ahead)?.title ?? "",
         );
       // A rebuilt version's batch reason names no change ahead, and asks for a rebuild on the
       // batch's version as it is now: told onto any other version, a crewmate that follows it
@@ -650,17 +658,14 @@ export class BatchPractice {
       // version, whose copy is already in it, so git would read the two as clashing over lines
       // the crewmate already resolved; with none, what it no longer combines with beneath them:
       // the open batch's changes, or the branch work goes into.
-      else if (!mainClash) {
+      else if (!mainOnly) {
         if (change.onBatch && on !== open?.head)
           reason = open ? LEFT_OUT_WORDS.clashesBatch : LEFT_OUT_WORDS.conflict;
         for (const member of ahead) {
           const inVersion = change.onBatch?.members.some(
             (built) => built.taskId === member.taskId && built.head === member.head,
           );
-          if (
-            !inVersion &&
-            (await this.clash(repo.path, member.head, change.head, from, regenerates))
-          ) {
+          if (!inVersion && settles.includes(member.taskId)) {
             reason = LEFT_OUT_WORDS.aheadInLine(member.title);
             break;
           }
@@ -687,7 +692,7 @@ export class BatchPractice {
       const told = toldPractice(
         this.host.record(repo.id),
         change,
-        { on, branch, members },
+        { on, branch, members, ...(settles.length ? { settles } : {}) },
         this.host.options.now(),
       );
       this.host.save(repo.id, told.record);

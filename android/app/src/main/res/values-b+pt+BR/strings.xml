@@ -5826,9 +5826,9 @@
     <string name="recordNoteMergeBatchFormedWithout">Um novo lote se formou sem esta mudança. %1$s. Nenhum lote leva esta mudança até que a mudança daquela tarefa volte à fila ou aquela tarefa se encerre.</string>
     <string name="recordNoteMergeBatchLeftOut">Esta mudança ficou fora do lote dela porque %1$s. Atualize o branch e mostre uma nova versão; as outras mudanças seguiram.</string>
     <string name="recordNoteMergeBatchLeftOutAhead">Esta mudança ficou fora do lote dela porque %1$s. Ainda não há nada a fazer, já que o branch de destino não contém aquela mudança: a mesclagem desta segue assim que aquele lote for mesclado ou aquela mudança sair dele.</string>
-    <string name="recordNoteMergeBatchRebuild">Esta mudança entra em conflito com o lote aberto: %2$s. O tripulante dela foi orientado a reconstruí-la agora sobre a versão %1$s do lote, para que ela entre na fila logo atrás das mudanças desse lote.</string>
+    <string name="recordNoteMergeBatchRebuild">Esta mudança entra em conflito com o lote aberto: %2$s. O tripulante dela foi orientado a reconstruí-la agora sobre a versão %1$s do lote, para que ela entre na fila atrás das mudanças desse lote e das que já aguardam.</string>
     <string name="recordNoteMergeBatchRebuildMain">Esta mudança aguarda na fila pelo próximo lote, mas %2$s. O tripulante dela foi orientado a atualizá-la agora com o branch de destino em %1$s.</string>
-    <string name="recordNoteMergeBatchRebuildWaiting">Esta mudança entra em conflito com as mudanças que aguardam à frente dela pelo próximo lote: %2$s. O tripulante dela foi orientado a reconstruí-la agora sobre %1$s, uma versão de ensaio do próximo lote, para que ela entre na fila logo atrás delas.</string>
+    <string name="recordNoteMergeBatchRebuildWaiting">Esta mudança aguarda na fila pelo próximo lote, mas %2$s. O tripulante dela foi orientado a reconstruí-la agora sobre %1$s, uma versão de ensaio do próximo lote, para que ela entre na fila atrás de todas as mudanças que estiverem aguardando nesse momento.</string>
     <plurals name="recordNoteMergeBatchSentBack">
         <item quantity="one">Devolveu uma mudança do lote retido: %2$s</item>
         <item quantity="many">Devolveu %1$s mudanças do lote retido: %2$s</item>

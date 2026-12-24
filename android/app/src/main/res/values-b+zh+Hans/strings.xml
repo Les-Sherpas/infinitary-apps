@@ -5436,9 +5436,9 @@
     <string name="recordNoteMergeBatchFormedWithout">新的一批已在不含此改动的情况下组成。%1$s。在那个任务的改动重新排队或那个任务关闭之前，没有哪一批会带上此改动。</string>
     <string name="recordNoteMergeBatchLeftOut">此改动被排除在它所在的那批之外，因为 %1$s。请把分支更新到最新并给出新版本；其他改动已继续。</string>
     <string name="recordNoteMergeBatchLeftOutAhead">此改动被排除在它所在的那批之外，因为 %1$s。目前还无法处理，因为目标分支还没有那个改动：等那批合并或那个改动离开它后，此改动的合并就会继续。</string>
-    <string name="recordNoteMergeBatchRebuild">此改动与开着的那批冲突：%2$s。已告诉它的船员现在在那批的版本 %1$s 上重建它，这样它会紧排在那批的改动之后。</string>
+    <string name="recordNoteMergeBatchRebuild">此改动与开着的那批冲突：%2$s。已告诉它的船员现在在那批的版本 %1$s 上重建它，这样它会排在那批的改动和已在等待的改动之后。</string>
     <string name="recordNoteMergeBatchRebuildMain">此改动在排队等下一批，但 %2$s。已告诉它的船员现在把它更新到目标分支的 %1$s。</string>
-    <string name="recordNoteMergeBatchRebuildWaiting">此改动与排在它前面等下一批的改动冲突：%2$s。已告诉它的船员现在在下一批的预演版本 %1$s 上重建它，这样它会紧排在它们之后。</string>
+    <string name="recordNoteMergeBatchRebuildWaiting">此改动在排队等下一批，但 %2$s。已告诉它的船员现在在下一批的预演版本 %1$s 上重建它，这样它会排在届时等待的所有改动之后。</string>
     <plurals name="recordNoteMergeBatchSentBack">
         <item quantity="other">已从暂缓的这批改动中退回 %1$s 个改动：%2$s</item>
     </plurals>

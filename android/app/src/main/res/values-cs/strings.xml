@@ -6021,9 +6021,9 @@
     <string name="recordNoteMergeBatchFormedWithout">Bez této změny vznikla nová dávka. %1$s. Žádná dávka tuto změnu neponese, dokud se změna onoho úkolu nevrátí do fronty nebo se onen úkol neuzavře.</string>
     <string name="recordNoteMergeBatchLeftOut">Tato změna byla vynechána ze své dávky, protože %1$s. Aktualizujte větev a ukažte novou verzi; ostatní změny pokračovaly.</string>
     <string name="recordNoteMergeBatchLeftOutAhead">Tato změna byla vynechána ze své dávky, protože %1$s. Zatím nelze nic udělat, protože větev, do které míří práce, tuto změnu neobsahuje: její sloučení pokračuje, jakmile se ta dávka sloučí nebo ji ta změna opustí.</string>
-    <string name="recordNoteMergeBatchRebuild">Tato změna se střetává s otevřenou dávkou: %2$s. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na verzi dávky %1$s, takže se zařadí do fronty hned za změny té dávky.</string>
+    <string name="recordNoteMergeBatchRebuild">Tato změna se střetává s otevřenou dávkou: %2$s. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na verzi dávky %1$s, takže se zařadí do fronty za změny té dávky a za ty, které už čekají.</string>
     <string name="recordNoteMergeBatchRebuildMain">Tato změna čeká ve frontě na další dávku, ale %2$s. Její člen posádky dostal pokyn, aby ji teď aktualizoval podle větve, do které míří práce, ve verzi %1$s.</string>
-    <string name="recordNoteMergeBatchRebuildWaiting">Tato změna se střetává se změnami, které na další dávku čekají před ní: %2$s. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na %1$s, zkušební verzi další dávky, takže se zařadí do fronty hned za ně.</string>
+    <string name="recordNoteMergeBatchRebuildWaiting">Tato změna čeká ve frontě na další dávku, ale %2$s. Její člen posádky dostal pokyn, aby ji teď znovu sestavil na %1$s, zkušební verzi další dávky, takže se zařadí do fronty za všechny změny, které v tu chvíli čekají.</string>
     <plurals name="recordNoteMergeBatchSentBack">
         <item quantity="one">Ze zadržené dávky byla vrácena jedna změna: %2$s</item>
         <item quantity="few">Ze zadržené dávky byly vráceny %1$s změny: %2$s</item>

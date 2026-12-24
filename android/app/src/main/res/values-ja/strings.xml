@@ -5436,9 +5436,9 @@
     <string name="recordNoteMergeBatchFormedWithout">この変更を含めずに新しい一括プルリクエストができました。%1$s。そのタスクの変更が順番待ちに戻るか、そのタスクが終了するまで、この変更はどの一括プルリクエストにも入りません。</string>
     <string name="recordNoteMergeBatchLeftOut">この変更は一括プルリクエストから外されました。理由：%1$s。ブランチを最新の状態に更新して、新しいバージョンを示してください。ほかの変更はそのまま進みました。</string>
     <string name="recordNoteMergeBatchLeftOutAhead">この変更は一括プルリクエストから外されました。理由：%1$s。取り込み先ブランチにはまだその変更が含まれていないため、今はまだ何もできません。その一括プルリクエストがマージされるか、その変更が外れると、この変更のマージが進みます。</string>
-    <string name="recordNoteMergeBatchRebuild">この変更は開いている一括プルリクエストと食い違っています：%2$s。担当の乗組員に、一括プルリクエストのバージョン %1$s の上で今すぐ作り直すよう伝えたため、この変更はその一括プルリクエストの変更のすぐ後ろで順番待ちに入ります。</string>
+    <string name="recordNoteMergeBatchRebuild">この変更は開いている一括プルリクエストと食い違っています：%2$s。担当の乗組員に、一括プルリクエストのバージョン %1$s の上で今すぐ作り直すよう伝えたため、この変更はその一括プルリクエストの変更と、すでに待っている変更の後ろで順番待ちに入ります。</string>
     <string name="recordNoteMergeBatchRebuildMain">この変更は次の一括プルリクエストを順番待ちしていますが、問題があります：%2$s。担当の乗組員に、今すぐ %1$s の取り込み先ブランチに合わせて最新の状態に更新するよう伝えました。</string>
-    <string name="recordNoteMergeBatchRebuildWaiting">この変更は、次の一括プルリクエストに向けて先に待っている変更と食い違っています：%2$s。担当の乗組員に、次の一括プルリクエストを試しに組んだバージョン %1$s の上で今すぐ作り直すよう伝えたため、この変更はそれらのすぐ後ろで順番待ちに入ります。</string>
+    <string name="recordNoteMergeBatchRebuildWaiting">この変更は次の一括プルリクエストを順番待ちしていますが、問題があります：%2$s。担当の乗組員に、次の一括プルリクエストを試しに組んだバージョン %1$s の上で今すぐ作り直すよう伝えたため、この変更はその時点で待っているすべての変更の後ろで順番待ちに入ります。</string>
     <plurals name="recordNoteMergeBatchSentBack">
         <item quantity="other">保留中の一括プルリクエストから変更%1$s件を差し戻しました：%2$s</item>
     </plurals>
