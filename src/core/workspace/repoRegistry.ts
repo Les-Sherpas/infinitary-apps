@@ -213,6 +213,8 @@ export class RepoRegistry {
   private readonly arrivals = new FolderArrivals();
   /** Who hears a project's Runs on change (`onRunsOn`). */
   private readonly runsOnListeners = new Set<(repo: RepoView) => void>();
+  /** Who hears a project renamed or removed (`onNames`). */
+  private readonly nameListeners = new Set<() => void>();
   private readonly addressListeners = new Set<(former: RepoView, origin: string | null) => void>();
   /** Who hears a project's line of approved changes or its open batch change (`onBatch`). */
   private readonly batchListeners = new Set<(repo: RepoView) => void>();
@@ -972,6 +974,7 @@ export class RepoRegistry {
     const next = this.get(id) as RepoView;
     if (next.runsOn !== repo.runsOn)
       for (const listener of [...this.runsOnListeners]) listener(next);
+    if (next.name !== repo.name) this.namesMoved();
     return next;
   }
 
@@ -1257,6 +1260,18 @@ export class RepoRegistry {
     };
   }
 
+  /** Hears a project renamed or removed, after it is written; answers its own unsubscribe. */
+  onNames(listener: () => void): () => void {
+    this.nameListeners.add(listener);
+    return () => {
+      this.nameListeners.delete(listener);
+    };
+  }
+
+  private namesMoved(): void {
+    for (const listener of [...this.nameListeners]) listener();
+  }
+
   /**
    * Drop the registration. Never deletes repo data: a repo outside the
    * fleet root - adopted, or cloned or created in a chosen projects folder -
@@ -1294,6 +1309,7 @@ export class RepoRegistry {
       if (left.length === 1 && left[0]) this.projects.renameForRepo(left[0].id, left[0].name);
     });
     drop();
+    this.namesMoved();
   }
 
   /**

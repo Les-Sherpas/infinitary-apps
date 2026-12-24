@@ -1058,7 +1058,13 @@ describe("the home's connection", () => {
     await first.close();
     await second.close();
     await expect.poll(() => heard.at(-1)?.contact).toBe("gone");
-    expect(heard.map((contact) => contact.contact)).toEqual(["in-reach", "in-reach", "gone"]);
+    // The first one's going is told as still in reach: its version no longer counts (INF-17219).
+    expect(heard.map((contact) => contact.contact)).toEqual([
+      "in-reach",
+      "in-reach",
+      "in-reach",
+      "gone",
+    ]);
 
     // Removed while connected: cut, and gone.
     const again = await connectClient(air);
