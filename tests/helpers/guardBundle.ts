@@ -11,7 +11,7 @@ import { scratchDir } from "./scratchDirs";
  * beside it a server it guards (tests/helpers/guardedServer.ts).
  */
 export async function bundleGuard(): Promise<{ guard: string; server: string }> {
-  const root = resolve(__dirname, "../..");
+  const root = resolve(import.meta.dirname, "../..");
   const outDir = scratchDir("infinitary-guard-");
   const koffi = pathToFileURL(createRequire(join(root, "package.json")).resolve("koffi")).href;
   await build({

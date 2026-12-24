@@ -18,7 +18,7 @@ export type Pauses = {
   letGo: () => void;
 };
 
-const ROOT = resolve(__dirname, "../..");
+const ROOT = resolve(import.meta.dirname, "../..");
 const CGROUPS = "/sys/fs/cgroup";
 
 /**
