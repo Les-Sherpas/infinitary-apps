@@ -14,6 +14,8 @@ export function requestMark(check, ref, selection, leaveOut = "") {
   const set = Object.keys(selection)
     .sort()
     .filter((name) => !leftOut.has(name) && selection[name] !== "" && selection[name] !== null);
-  const key = JSON.stringify([ref, set.map((name) => [name, selection[name]])]);
+  // Every check reads a base of main from origin/main, so both spellings compare with one commit.
+  const read = (name) => (name === "base" && selection[name] === "main" ? "origin/main" : selection[name]);
+  const key = JSON.stringify([ref, set.map((name) => [name, read(name)])]);
   return `${check}-request-${createHash("sha256").update(key).digest("hex")}`;
 }
