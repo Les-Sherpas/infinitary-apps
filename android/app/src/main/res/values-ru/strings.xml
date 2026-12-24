@@ -5321,6 +5321,12 @@
     <string name="projectFilesFaultEmptyPrompt">Файл %1$s пуст.</string>
     <string name="projectFilesFaultGrant">Файл %2$s указывает %1$s, а это может предоставить только приложение.</string>
     <string name="projectFilesFaultInvalid">В файле %2$s недопустимое значение в поле %1$s.</string>
+    <plurals name="projectFilesFaultLongKey">
+        <item quantity="one">Имя %2$s длиннее %1$s символа; более короткое имя подойдёт.</item>
+        <item quantity="few">Имя %2$s длиннее %1$s символов; более короткое имя подойдёт.</item>
+        <item quantity="many">Имя %2$s длиннее %1$s символов; более короткое имя подойдёт.</item>
+        <item quantity="other">Имя %2$s длиннее %1$s символа; более короткое имя подойдёт.</item>
+    </plurals>
     <string name="projectFilesFaultNotJson">Файл %1$s не является допустимым JSON.</string>
     <string name="projectFilesFaultNotText">Файл %1$s не является текстовым.</string>
     <string name="projectFilesFaultPassed">Файл %1$s указывает момент, который уже прошёл.</string>

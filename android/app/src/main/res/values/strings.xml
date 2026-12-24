@@ -4999,6 +4999,10 @@
     <string name="projectFilesFaultEmptyPrompt">%1$s is empty.</string>
     <string name="projectFilesFaultGrant">%2$s names %1$s, which only the app grants.</string>
     <string name="projectFilesFaultInvalid">%2$s has an invalid value at %1$s.</string>
+    <plurals name="projectFilesFaultLongKey">
+        <item quantity="one">%2$s has a name longer than %1$s character; a shorter name works.</item>
+        <item quantity="other">%2$s has a name longer than %1$s characters; a shorter name works.</item>
+    </plurals>
     <string name="projectFilesFaultNotJson">%1$s is not valid JSON.</string>
     <string name="projectFilesFaultNotText">%1$s is not a text file.</string>
     <string name="projectFilesFaultPassed">%1$s names a moment that has passed.</string>

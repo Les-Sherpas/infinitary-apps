@@ -3223,6 +3223,26 @@
       <string>%1$ld v práci</string>
     </dict>
   </dict>
+  <key>projectFilesFaultLongKey</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@limit@</string>
+    <key>limit</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Název %2$@ je delší než %1$ld znak; kratší název funguje.</string>
+      <key>few</key>
+      <string>Název %2$@ je delší než %1$ld znaky; kratší název funguje.</string>
+      <key>many</key>
+      <string>Název %2$@ je delší než %1$ld znaku; kratší název funguje.</string>
+      <key>other</key>
+      <string>Název %2$@ je delší než %1$ld znaků; kratší název funguje.</string>
+    </dict>
+  </dict>
   <key>projectSummaryIdle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

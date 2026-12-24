@@ -125776,6 +125776,139 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${path} has an invalid value at ${field}.`;
   }
+  function projectFilesFaultLongKey(input2) {
+    const limit = formatNumber(input2.limit);
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.limit)) {
+          case "zero":
+            return `${path} اسمه أطول من ${limit} حرف؛ الاسم الأقصر يعمل.`;
+          case "one":
+            return `${path} اسمه أطول من ${limit} حرف؛ الاسم الأقصر يعمل.`;
+          case "two":
+            return `${path} اسمه أطول من ${limit} حرفين؛ الاسم الأقصر يعمل.`;
+          case "few":
+            return `${path} اسمه أطول من ${limit} أحرف؛ الاسم الأقصر يعمل.`;
+          case "many":
+            return `${path} اسمه أطول من ${limit} حرفًا؛ الاسم الأقصر يعمل.`;
+          default:
+            return `${path} اسمه أطول من ${limit} حرف؛ الاسم الأقصر يعمل.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.limit)) {
+          case "one":
+            return `Název ${path} je delší než ${limit} znak; kratší název funguje.`;
+          case "few":
+            return `Název ${path} je delší než ${limit} znaky; kratší název funguje.`;
+          case "many":
+            return `Název ${path} je delší než ${limit} znaku; kratší název funguje.`;
+          default:
+            return `Název ${path} je delší než ${limit} znaků; kratší název funguje.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.limit)) {
+          case "one":
+            return `Der Name von ${path} ist länger als ${limit} Zeichen; ein kürzerer Name funktioniert.`;
+          default:
+            return `Der Name von ${path} ist länger als ${limit} Zeichen; ein kürzerer Name funktioniert.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.limit)) {
+          case "one":
+            return `${path} tiene un nombre de más de ${limit} carácter; un nombre más corto funciona.`;
+          case "many":
+            return `${path} tiene un nombre de más de ${limit} de caracteres; un nombre más corto funciona.`;
+          default:
+            return `${path} tiene un nombre de más de ${limit} caracteres; un nombre más corto funciona.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.limit)) {
+          case "one":
+            return `${path} a un nom de plus de ${limit} caractère ; un nom plus court fonctionne.`;
+          case "many":
+            return `${path} a un nom de plus de ${limit} de caractères ; un nom plus court fonctionne.`;
+          default:
+            return `${path} a un nom de plus de ${limit} caractères ; un nom plus court fonctionne.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.limit)) {
+          default:
+            return `${path} の名前が ${limit} 文字を超えています。短い名前なら読み込まれます。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.limit)) {
+          default:
+            return `${path}의 이름이 ${limit}자를 넘어요. 더 짧은 이름이면 읽혀요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.limit)) {
+          case "one":
+            return `Nazwa pliku ${path} ma więcej niż ${limit} znak; krótsza nazwa zadziała.`;
+          case "few":
+            return `Nazwa pliku ${path} ma więcej niż ${limit} znaki; krótsza nazwa zadziała.`;
+          case "many":
+            return `Nazwa pliku ${path} ma więcej niż ${limit} znaków; krótsza nazwa zadziała.`;
+          default:
+            return `Nazwa pliku ${path} ma więcej niż ${limit} znaku; krótsza nazwa zadziała.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.limit)) {
+          case "one":
+            return `${path} tem um nome com mais de ${limit} caractere; um nome mais curto funciona.`;
+          case "many":
+            return `${path} tem um nome com mais de ${limit} de caracteres; um nome mais curto funciona.`;
+          default:
+            return `${path} tem um nome com mais de ${limit} caracteres; um nome mais curto funciona.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.limit)) {
+          case "one":
+            return `Имя ${path} длиннее ${limit} символа; более короткое имя подойдёт.`;
+          case "few":
+            return `Имя ${path} длиннее ${limit} символов; более короткое имя подойдёт.`;
+          case "many":
+            return `Имя ${path} длиннее ${limit} символов; более короткое имя подойдёт.`;
+          default:
+            return `Имя ${path} длиннее ${limit} символа; более короткое имя подойдёт.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.limit)) {
+          default:
+            return `${path} có tên dài hơn ${limit} ký tự; tên ngắn hơn sẽ dùng được.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.limit)) {
+          default:
+            return `${path} 的名称超过 ${limit} 个字符；更短的名称即可。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.limit)) {
+          default:
+            return `${path} 的名稱超過 ${limit} 個字元；較短的名稱即可。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.limit, "en")) {
+          case "one":
+            return `[${path} ĥáš á ñáɱé ļöñĝéŕ ţĥáñ ${limit} çĥáŕáçţéŕ; á šĥöŕţéŕ ñáɱé ŵöŕķš. ~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[${path} ĥáš á ñáɱé ļöñĝéŕ ţĥáñ ${limit} çĥáŕáçţéŕš; á šĥöŕţéŕ ñáɱé ŵöŕķš. ~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.limit, "en")) {
+          case "one":
+            return `${path}‮ has a name longer than ‬${limit}‮ character; a shorter name works.‬`;
+          default:
+            return `${path}‮ has a name longer than ‬${limit}‮ characters; a shorter name works.‬`;
+        }
+    }
+    switch (pluralCategory(input2.limit)) {
+      case "one":
+        return `${path} has a name longer than ${limit} character; a shorter name works.`;
+      default:
+        return `${path} has a name longer than ${limit} characters; a shorter name works.`;
+    }
+  }
   function projectFilesFaultNotJson(input2) {
     const path = input2.path;
     switch (currentLanguage()) {
@@ -318672,6 +318805,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectFilesFaultEmptyPrompt,
     projectFilesFaultGrant,
     projectFilesFaultInvalid,
+    projectFilesFaultLongKey,
     projectFilesFaultNotJson,
     projectFilesFaultNotText,
     projectFilesFaultPassed,
@@ -326707,6 +326841,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectFilesFaultEmptyPrompt": ["path"],
     "projectFilesFaultGrant": ["key", "path"],
     "projectFilesFaultInvalid": ["field", "path"],
+    "projectFilesFaultLongKey": ["limit", "path"],
     "projectFilesFaultNotJson": ["path"],
     "projectFilesFaultNotText": ["path"],
     "projectFilesFaultPassed": ["path"],

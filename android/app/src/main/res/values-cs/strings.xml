@@ -5321,6 +5321,12 @@
     <string name="projectFilesFaultEmptyPrompt">Soubor %1$s je prázdný.</string>
     <string name="projectFilesFaultGrant">Soubor %2$s uvádí %1$s, což uděluje jen aplikace.</string>
     <string name="projectFilesFaultInvalid">Soubor %2$s má neplatnou hodnotu v poli %1$s.</string>
+    <plurals name="projectFilesFaultLongKey">
+        <item quantity="one">Název %2$s je delší než %1$s znak; kratší název funguje.</item>
+        <item quantity="few">Název %2$s je delší než %1$s znaky; kratší název funguje.</item>
+        <item quantity="many">Název %2$s je delší než %1$s znaku; kratší název funguje.</item>
+        <item quantity="other">Název %2$s je delší než %1$s znaků; kratší název funguje.</item>
+    </plurals>
     <string name="projectFilesFaultNotJson">Soubor %1$s není platný JSON.</string>
     <string name="projectFilesFaultNotText">Soubor %1$s není textový soubor.</string>
     <string name="projectFilesFaultPassed">Soubor %1$s uvádí okamžik, který už minul.</string>

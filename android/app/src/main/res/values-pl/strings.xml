@@ -5321,6 +5321,12 @@
     <string name="projectFilesFaultEmptyPrompt">Plik %1$s jest pusty.</string>
     <string name="projectFilesFaultGrant">Plik %2$s wskazuje %1$s, a to może przyznać tylko aplikacja.</string>
     <string name="projectFilesFaultInvalid">Plik %2$s ma nieprawidłową wartość w polu %1$s.</string>
+    <plurals name="projectFilesFaultLongKey">
+        <item quantity="one">Nazwa pliku %2$s ma więcej niż %1$s znak; krótsza nazwa zadziała.</item>
+        <item quantity="few">Nazwa pliku %2$s ma więcej niż %1$s znaki; krótsza nazwa zadziała.</item>
+        <item quantity="many">Nazwa pliku %2$s ma więcej niż %1$s znaków; krótsza nazwa zadziała.</item>
+        <item quantity="other">Nazwa pliku %2$s ma więcej niż %1$s znaku; krótsza nazwa zadziała.</item>
+    </plurals>
     <string name="projectFilesFaultNotJson">Plik %1$s nie jest prawidłowym plikiem JSON.</string>
     <string name="projectFilesFaultNotText">Plik %1$s nie jest plikiem tekstowym.</string>
     <string name="projectFilesFaultPassed">Plik %1$s wskazuje moment, który już minął.</string>

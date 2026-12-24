@@ -5643,6 +5643,14 @@
     <string name="projectFilesFaultEmptyPrompt">%1$s فارغ.</string>
     <string name="projectFilesFaultGrant">%2$s يذكر %1$s، ولا يمنحه إلا التطبيق.</string>
     <string name="projectFilesFaultInvalid">%2$s فيه قيمة غير صالحة عند %1$s.</string>
+    <plurals name="projectFilesFaultLongKey">
+        <item quantity="zero">%2$s اسمه أطول من %1$s حرف؛ الاسم الأقصر يعمل.</item>
+        <item quantity="one">%2$s اسمه أطول من %1$s حرف؛ الاسم الأقصر يعمل.</item>
+        <item quantity="two">%2$s اسمه أطول من %1$s حرفين؛ الاسم الأقصر يعمل.</item>
+        <item quantity="few">%2$s اسمه أطول من %1$s أحرف؛ الاسم الأقصر يعمل.</item>
+        <item quantity="many">%2$s اسمه أطول من %1$s حرفًا؛ الاسم الأقصر يعمل.</item>
+        <item quantity="other">%2$s اسمه أطول من %1$s حرف؛ الاسم الأقصر يعمل.</item>
+    </plurals>
     <string name="projectFilesFaultNotJson">%1$s ليس JSON صالحًا.</string>
     <string name="projectFilesFaultNotText">%1$s ليس ملفًا نصيًا.</string>
     <string name="projectFilesFaultPassed">%1$s يذكر وقتًا قد مضى.</string>

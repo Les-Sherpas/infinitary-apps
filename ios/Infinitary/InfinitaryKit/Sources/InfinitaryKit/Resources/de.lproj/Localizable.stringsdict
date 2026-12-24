@@ -2579,6 +2579,22 @@
       <string>%1$ld arbeiten</string>
     </dict>
   </dict>
+  <key>projectFilesFaultLongKey</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@limit@</string>
+    <key>limit</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Der Name von %2$@ ist länger als %1$ld Zeichen; ein kürzerer Name funktioniert.</string>
+      <key>other</key>
+      <string>Der Name von %2$@ ist länger als %1$ld Zeichen; ein kürzerer Name funktioniert.</string>
+    </dict>
+  </dict>
   <key>projectSummaryIdle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

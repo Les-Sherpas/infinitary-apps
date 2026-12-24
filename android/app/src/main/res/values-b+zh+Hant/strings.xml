@@ -4838,6 +4838,9 @@
     <string name="projectFilesFaultEmptyPrompt">%1$s 是空的。</string>
     <string name="projectFilesFaultGrant">%2$s 寫了 %1$s，只有 App 才能授予它。</string>
     <string name="projectFilesFaultInvalid">%2$s 在 %1$s 的值無效。</string>
+    <plurals name="projectFilesFaultLongKey">
+        <item quantity="other">%2$s 的名稱超過 %1$s 個字元；較短的名稱即可。</item>
+    </plurals>
     <string name="projectFilesFaultNotJson">%1$s 不是有效的 JSON。</string>
     <string name="projectFilesFaultNotText">%1$s 不是文字檔。</string>
     <string name="projectFilesFaultPassed">%1$s 寫了一個已經過去的時間。</string>

@@ -4838,6 +4838,9 @@
     <string name="projectFilesFaultEmptyPrompt">%1$s bị trống.</string>
     <string name="projectFilesFaultGrant">%2$s nêu %1$s, vốn chỉ ứng dụng mới cấp.</string>
     <string name="projectFilesFaultInvalid">%2$s có giá trị không hợp lệ tại %1$s.</string>
+    <plurals name="projectFilesFaultLongKey">
+        <item quantity="other">%2$s có tên dài hơn %1$s ký tự; tên ngắn hơn sẽ dùng được.</item>
+    </plurals>
     <string name="projectFilesFaultNotJson">%1$s không phải là JSON hợp lệ.</string>
     <string name="projectFilesFaultNotText">%1$s không phải là tệp văn bản.</string>
     <string name="projectFilesFaultPassed">%1$s nêu một thời điểm đã qua.</string>

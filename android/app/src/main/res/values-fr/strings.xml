@@ -5160,6 +5160,11 @@
     <string name="projectFilesFaultEmptyPrompt">%1$s est vide.</string>
     <string name="projectFilesFaultGrant">%2$s indique %1$s, que seule l\'app accorde.</string>
     <string name="projectFilesFaultInvalid">%2$s a une valeur non valide à %1$s.</string>
+    <plurals name="projectFilesFaultLongKey">
+        <item quantity="one">%2$s a un nom de plus de %1$s caractère ; un nom plus court fonctionne.</item>
+        <item quantity="many">%2$s a un nom de plus de %1$s de caractères ; un nom plus court fonctionne.</item>
+        <item quantity="other">%2$s a un nom de plus de %1$s caractères ; un nom plus court fonctionne.</item>
+    </plurals>
     <string name="projectFilesFaultNotJson">%1$s n\'est pas un JSON valide.</string>
     <string name="projectFilesFaultNotText">%1$s n\'est pas un fichier texte.</string>
     <string name="projectFilesFaultPassed">%1$s indique un moment déjà passé.</string>

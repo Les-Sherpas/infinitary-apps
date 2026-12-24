@@ -4838,6 +4838,9 @@
     <string name="projectFilesFaultEmptyPrompt">%1$s は空です。</string>
     <string name="projectFilesFaultGrant">%2$s に %1$s がありますが、これはアプリだけが与えられます。</string>
     <string name="projectFilesFaultInvalid">%2$s の %1$s の値が無効です。</string>
+    <plurals name="projectFilesFaultLongKey">
+        <item quantity="other">%2$s の名前が %1$s 文字を超えています。短い名前なら読み込まれます。</item>
+    </plurals>
     <string name="projectFilesFaultNotJson">%1$s は有効な JSON ではありません。</string>
     <string name="projectFilesFaultNotText">%1$s はテキストファイルではありません。</string>
     <string name="projectFilesFaultPassed">%1$s の日時はすでに過ぎています。</string>

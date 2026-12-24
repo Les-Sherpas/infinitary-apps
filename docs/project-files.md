@@ -144,6 +144,7 @@ The app reads the repository again and refuses when the waiting change is no lon
 
 A file that cannot be read, is not text, is not valid JSON, names a grant, holds a key its schema does not take, or holds an invalid value is a fault named by its path.
 A rule file with no partner, an empty prompt, a key that is not lowercase words, a schedule under the floor, a time zone that does not exist, or a changed `once` time that has passed is a fault too.
+A key of lowercase words longer than 64 characters is the same fault, whose words name the limit and say a shorter name passes (`badRuleKeyOf`).
 Any other file in the folder is named as one the app does not read.
 
 A fault holds back only what it declares: a rule file holds back its own rule, `settings.json` holds back the settings, and the rest stays applied.
