@@ -5,7 +5,12 @@ import { useMinute } from "./useMinute";
 export { useMinute } from "./useMinute";
 
 import { budgetSpentWords } from "@shared/budgetWords";
-import { checksFinishedAgo, checksRestWords, checksSpanWords } from "@shared/checksSpan";
+import {
+  checksFinishedAgo,
+  checksRestWords,
+  checksSpanTime,
+  checksSpanWords,
+} from "@shared/checksSpan";
 import { FACT_DOT, type FactDotState } from "@shared/factDot";
 import { feedRelativeAge } from "@shared/feed";
 import { bandWords, MODEL_WHY_WORDS } from "@shared/modelChoice";
@@ -136,16 +141,18 @@ function Cell({
   label,
   fact,
   title,
+  className = "cell",
   children,
   ...data
 }: {
   label: string;
   fact: string;
   title?: string;
+  className?: string;
   children: ReactNode;
 } & Record<`data-${string}`, string>) {
   return (
-    <div className="cell">
+    <div className={className}>
       <div className="label" data-task-fact-label="">
         {label}
       </div>
@@ -563,10 +570,11 @@ export function RecordCell({
 /**
  * The hover preview's footer (INF-2528, the captain's direction B): one row
  * that never wraps - the model, then its Difficulty badge, then the change
- * with its checks as one state and its time (`#813 running for 11m`); a
- * long model name gives way first, down to its label's width, then a long
- * branch name, each ending in an ellipsis. A priority other than normal and
- * a review's verdict take a second row, the record's Priority word first. Reasoning, the footnote, the check counts, a
+ * with its checks as one state and its time (`#813 running for 11m`). A
+ * pull request's number and the checks' time are never cut (INF-17251); what
+ * gives way, and in which order, is taskFacts.css's `.cells.summary`. A
+ * priority other than normal and a review's verdict take a second row, the
+ * record's Priority word first. Reasoning, the footnote, the check counts, a
  * refusal's reason and each watched run's next read are the task card's.
  */
 function SummaryStrip({ facts }: { facts: TaskFacts }) {
@@ -591,12 +599,17 @@ function SummaryStrip({ facts }: { facts: TaskFacts }) {
             </div>
           )}
           {facts.tier && (
-            <Cell label={m.uiTaskFactsDifficulty()} fact="intelligence" data-slot={facts.tier}>
+            <Cell
+              label={m.uiTaskFactsDifficulty()}
+              fact="intelligence"
+              className="cell level"
+              data-slot={facts.tier}
+            >
               <SlotBadge slot={facts.tier} />
             </Cell>
           )}
           {(change || checks) && (
-            <div className="cell change">
+            <div className={change?.noun === "Branch" ? "cell change branch" : "cell change"}>
               <div className="label" data-task-fact-label="">
                 {change ? change.noun : m.uiTaskFactsChecks()}
               </div>
@@ -609,8 +622,11 @@ function SummaryStrip({ facts }: { facts: TaskFacts }) {
                 {checks && (
                   <span className="state" data-task-fact="checks" data-dot={checks.dot}>
                     <FactDot state={checks.dot} />
-                    <span data-task-fact-checks="">
-                      {checks.span ? checksSpanWords(checks.state, checks.span, now) : checks.state}
+                    <span className="reading" data-task-fact-checks="">
+                      <span className="word">{checks.state}</span>
+                      {checks.span && (
+                        <span className="time"> {checksSpanTime(checks.span, now)}</span>
+                      )}
                     </span>
                   </span>
                 )}
