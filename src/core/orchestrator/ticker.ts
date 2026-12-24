@@ -25,7 +25,7 @@
 
 import { settingFrom } from "@shared/envSettings";
 import { FREEZE_THRESHOLD_MS } from "../freeze/freezeRecorder";
-import type { PassSteps } from "../freeze/passSteps";
+import { PassSteps, type StepRunner } from "../freeze/passSteps";
 
 /** Reads the current time in epoch milliseconds. */
 export type Clock = () => number;
@@ -245,4 +245,19 @@ function raiseFailures(failures: PassFailure[]): void {
       `${failures.length} ticker passes failed: ${failures.map((failure) => failure.name).join(", ")}`,
     );
   }
+}
+
+/** The home's own clock: each pass, and the work it sets off, is a step the freeze recorder can name. */
+export function createHomeTicker(packaged: boolean, holdUpdates: () => () => void) {
+  // docs/freeze-recorder.md, "The minute pass's steps".
+  const passSteps = new PassSteps();
+  const step: StepRunner = (name, run, options) => passSteps.run(name, run, options);
+  const ticker = new Ticker({
+    periodMs: tickPeriodFor(packaged, process.env),
+    betweenPasses: () => new Promise((resolve) => setImmediate(resolve)),
+    sweep: holdUpdates,
+    measured: printSlowPass,
+    steps: passSteps,
+  });
+  return { ticker, passSteps, step };
 }

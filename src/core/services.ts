@@ -39,7 +39,6 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
-import { PassSteps, type StepRunner } from "./freeze/passSteps";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -66,7 +65,7 @@ import { startHomeCrew } from "./orchestrator/homeCrew";
 import { startHomeFirstmate } from "./orchestrator/homeFirstmate";
 import { LocalOrchestratorService } from "./orchestrator/localOrchestrator";
 import { OfferAnswers } from "./orchestrator/offerAnswers";
-import { printSlowPass, Ticker, tickPeriodFor } from "./orchestrator/ticker";
+import { createHomeTicker, printSlowPass } from "./orchestrator/ticker";
 import type { TypedWake } from "./orchestrator/wakes";
 import { initOverflowDir } from "./overflow";
 import { appPathsFor } from "./paths";
@@ -317,23 +316,8 @@ export async function createServices(
   const gitRoute = await openHomeProjectGit(host.app, paths, forgeSignIns);
   const forgeFor = forges.forgeFor;
   knownForgeHosts = () => forgeSignIns.knownHosts();
-  // The host's one clock and one interval (P5, docs/architecture.md §17):
-  // the watchdog, the idle ladder, the sweeps and the schedules register
-  // on it, and the stores they compare against read its clock. Dev/e2e may
-  // shorten its period, so a journey waiting on a pass need not wait out
-  // the minute; a packaged build always ticks at the design's.
   let holdUpdates = (): (() => void) => () => {};
-  // The freeze recorder times each pass and the work it sets off as steps
-  // (docs/freeze-recorder.md, "The minute pass's steps").
-  const passSteps = new PassSteps();
-  const step: StepRunner = (name, run, options) => passSteps.run(name, run, options);
-  const ticker = new Ticker({
-    periodMs: tickPeriodFor(host.app.packaged, process.env),
-    betweenPasses: () => new Promise((resolve) => setImmediate(resolve)),
-    sweep: () => holdUpdates(),
-    measured: printSlowPass,
-    steps: passSteps,
-  });
+  const { ticker, passSteps, step } = createHomeTicker(host.app.packaged, () => holdUpdates());
   // The one task writer (task-system P0): records, keys, timeline. The
   // dev boot assertion is strict off a packaged build.
   let readTaskFacts = <T>(read: () => T): T =>
