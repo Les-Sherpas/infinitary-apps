@@ -634,7 +634,7 @@ The next merge's check runs at main's head, so it covers every merge made during
 
 An alpha ships the signed desktop app only (INF-2353, the captain's pick "Drop phone from alpha gate", asked as "alpha is the desktop app, right?"), and main runs no phone check at all (INF-2492, the captain: "remove phone check from main altogether. we run all phone check parts at release").
 `scripts/main-alpha-proof.mjs` therefore reads every job of the main run, and `release.yml`'s resolve job starts only on a successful one.
-The phone's own gates run where the phone ships: `ios-release.yml` runs every part on the iPhone and the parts about the iPad and the iPhone Duo on each before a TestFlight upload, dealt into jobs of about 20 minutes that run side by side (`docs/ios.md`, "TestFlight releases"), and the release's phone job still waits for a TestFlight build ("The phone goes first", below).
+The phone's own gates run where the phone ships: `ios-release.yml` runs every part on the iPhone and the parts about the iPad and the iPhone Duo on each before a TestFlight upload, once for each commit, dealt into jobs of about 20 minutes that run side by side (`docs/ios.md`, "TestFlight releases"), and the release's phone job still waits for a TestFlight build ("The phone goes first", below).
 
 For a failed release's recovery, a manual alpha request can name `candidate=<exact source>` and `verified_main_run=<successful main run id>`; the resolver reads and validates that proof again.
 A manual candidate without reusable proof follows the existing full-verification route, including its notes-only candidate and release-specific gates.
