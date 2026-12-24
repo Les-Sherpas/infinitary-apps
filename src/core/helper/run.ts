@@ -25,6 +25,7 @@ import {
   RESOURCE_ORDER,
   resourceOrders,
 } from "@shared/resources";
+import { SET_ASIDE_WORDS_ORDER } from "@shared/setAsideWords";
 import { isSignInOrderChannel } from "@shared/signIns";
 import {
   HOME_GOODBYE_LIVE,
@@ -78,6 +79,7 @@ import {
   REACH_DIAL_MS,
   ReachListener,
 } from "../homeMove/reach";
+import { setAsideWordsOnWork } from "../homeMove/setAsideWords";
 import { hostEnv } from "../hostEnv";
 import { startCrewWatch } from "../placed/crewWatch";
 import { diskPausesAt } from "../placed/diskPauses";
@@ -341,6 +343,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   // The one PlacedTasks of this run, which the conversations write through,
   // so the open tasks it keeps in memory see every close (docs/helper.md).
   const placedTasks = new PlacedTasks(dataDir, worktreesDirOf(dataDir));
+  const setAsideWords = setAsideWordsOnWork(dataDir, log);
   // What this computer's finished tasks left (docs/leftover-programs.md,
   // "What a close leaves"), which the home lists and a cleanup look acts on.
   const leftBehind = leftBehindHere({
@@ -1005,6 +1008,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       if (channel === KEPT_JOB_ORDER) return runKeptJobHere(keptRoot(placedTasks.tasksDir), args);
       // The home's pass over the working files kept apart here (docs/helper.md, "Kept working files").
       if (channel === KEPT_FILES_ORDER) return placedTasks.kept.pass(args);
+      if (channel === SET_ASIDE_WORDS_ORDER) return setAsideWords(args);
       if (channel === STANDBY_LOCK_ORDER) return standbyLock.answer(args);
       if (channel === AWAKE_ORDER) return answerAwakeOrder(awake, args);
       if (isStandbyOrderChannel(channel)) return standby.answer(channel, args);

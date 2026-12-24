@@ -2335,6 +2335,15 @@ The waiting task's `temp/handover/` goes when that task closes; the handing task
 The captain’s message attachments use this same destination automatically when their task starts (`docs/task-capture.md`), without a file-finding task or `files_from` steer.
 An empty text attachment uses a zero-byte source-file order, supported by every computer taking work on the current contract major.
 
+### Words from outside in what a move set aside
+
+A computer that runs work replaces the words from outside in the task folders a move or a join set aside in its app's data folder, beside its work folder, on the home's `inf:computer:set-aside-words` order (`setAsideWordsOnWork`, `src/core/homeMove/setAsideWords.ts`; `docs/task-retention.md`, "Words from outside").
+The order carries the same kinds, moments, notes and older calls as `inf:session:delete-outside` and names no task, since the home's record does not say what went aside there.
+The answer names the tasks whose set-aside copies changed, so a delete counts a conversation once.
+It touches nothing and answers none where a first mate lives in that data folder, whose own app cleans them, while one is arriving there, and where its work folder is not the app's own `work`.
+It removes the Antigravity sign-ins left in those folders as its run starts, under the same rule, and needs no home for that.
+No turn runs on a set-aside copy, so the order never waits for one.
+
 ### Kept validation proof
 
 A work computer sends selected validation files through the existing bounded media transport before its typed report reaches the home.

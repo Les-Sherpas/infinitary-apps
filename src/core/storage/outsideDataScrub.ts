@@ -15,8 +15,8 @@ import { fencedSpans, fenceReminder } from "@shared/outsideData";
  * such a call goes whole (`LegacyCalls`), dated by its own line.
  */
 
-/** Whether a label's words read at `at` are due to go. */
-export type DueSpan = (label: string, at: number) => boolean;
+/** Whether a label's words read at `at` are due to go; `words` are a whole fenced span's own. */
+export type DueSpan = (label: string, at: number, words?: string) => boolean;
 
 export type ScrubRule = {
   due: DueSpan;
@@ -83,7 +83,7 @@ export function scrubText(text: string, rule: ScrubRule, cutAt: number): Scrubbe
     replaced += 1;
   }
   for (const span of spans) {
-    if (span.start < from || !rule.due(span.label, span.at)) continue;
+    if (span.start < from || !rule.due(span.label, span.at, span.words)) continue;
     const start = beforeReminder(text, from, span.start, span.label, span.value);
     out += text.slice(from, start) + rule.note(span.label);
     from = span.closed ? afterReminder(text, span.end, span.label, span.value) : span.end;

@@ -22,6 +22,7 @@ export function startHomeSavedOutsideData({
   firstmate,
   supervisor,
   placed,
+  setAside,
   scheduleStore,
   inbox,
   ticker,
@@ -36,6 +37,7 @@ export function startHomeSavedOutsideData({
   firstmate: Pick<FirstmateAgent, "conversationBusy" | "releaseConversation" | "conversationHeld">;
   supervisor: Pick<CrewSupervisor, "sessions">;
   placed: Pick<PlacedSessions, "deleteOutside">;
+  setAside: SavedOutsideDataOptions["setAside"];
   scheduleStore: Pick<ScheduleStore, "rewriteRuns">;
   inbox: Pick<InboxStore, "rewritePending">;
   ticker: Pick<Ticker, "now" | "register">;
@@ -73,6 +75,7 @@ export function startHomeSavedOutsideData({
     placed: (record, due, files) => placed.deleteOutside(record, due, files),
     runs: { rewrite: (scrub) => scheduleStore.rewriteRuns(scrub) },
     inbox: { rewrite: (scrub) => inbox.rewritePending(scrub) },
+    setAside,
     now: ticker.now,
     log: (line) => console.warn(`[infinitary] ${line}`),
   });

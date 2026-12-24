@@ -2786,7 +2786,12 @@
     {
       "from": "homeMove",
       "to": "integrations",
-      "why": "finds the programs of MCP servers and the integrations a host's sign-in serves"
+      "why": "finds the programs of MCP servers and the integrations a host's sign-in serves, and replaces words from outside in set-aside task folders"
+    },
+    {
+      "from": "homeMove",
+      "to": "antigravity",
+      "why": "removes the sign-ins left in set-aside task folders"
     },
     {
       "from": "homeMove",

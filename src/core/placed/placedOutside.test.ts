@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import {
   chmodSync,
+  cpSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -1199,6 +1200,41 @@ describe("Google content on a computer that runs work", () => {
     expect(filesHolding(there, LENA.subject)).toEqual([]);
     expect(filesHolding(there, NOTE)).not.toEqual([]);
     expect(filesHolding(dirname(here), LENA.subject)).toEqual([]);
+  });
+
+  // INF-17476: Google content also goes "from the task folders a move or join
+  // set aside under moved-away", on the computer the first mate left too. The
+  // folder set aside there is a copy of what a real read and save left.
+  it("goes from a task folder set aside there on the captain's delete, a saved attachment with it", async () => {
+    const { google, at, outsideData } = await withGoogle();
+    const id = google.deliver({
+      ...LENA,
+      attachment: {
+        name: "invoice-2214.pdf",
+        type: "application/pdf",
+        size: 9,
+        bytes: Buffer.from("made-up 1"),
+      },
+    });
+    await runThere(
+      at,
+      "t-lena",
+      `${INTEGRATIONS_COMMAND} call Google read_message '${JSON.stringify({ id })}' --reason '${REASON}' && ${INTEGRATIONS_COMMAND} call Google save_attachment '${JSON.stringify({ id, part: "1" })}' --reason '${REASON}'`,
+    );
+    const aside = join(dirname(at.dataDir), "moved-away", "move-1", "crewmates", "t-closed");
+    const live = at.folders("t-lena");
+    cpSync(live.sessions, join(aside, "sessions"), { recursive: true });
+    cpSync(join(live.temp, "handover"), join(aside, "temp", "handover"), { recursive: true });
+    const handedOver = join(aside, "temp", "handover", "00112233445566aa-brief.pdf");
+    writeFileSync(handedOver, "from the captain");
+    expect(filesHolding(aside, LENA.subject)).not.toEqual([]);
+
+    // The live conversation, and the closed task's whose set-aside copy that computer cleaned.
+    expect(await outsideData.deleteNow()).toEqual({ conversations: 2, waiting: 0 });
+    expect(filesHolding(aside, LENA.subject)).toEqual([]);
+    expect(filesHolding(aside, NOTE)).not.toEqual([]);
+    expect(filesHolding(aside, "Lena's message is answered.")).not.toEqual([]);
+    expect(readdirSync(dirname(handedOver))).toEqual(["00112233445566aa-brief.pdf"]);
   });
 
   it("counts a computer on an older major as unreachable until updated, then replaces its content", async () => {

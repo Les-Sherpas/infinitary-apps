@@ -1265,6 +1265,7 @@ So once after each hand-over, at the first mate's next start and in the backgrou
 It writes nothing in a copy or its index, and notes the look in `moved-away/<move>/copies-checked.json`; one that could not read a copy or a clone it needed is taken again at the next start.
 Nothing in the app clears `moved-away/`; where a person deleted the clone first, what only it held is gone, and git's cleanup in the project finishes again once that task's copy is removed.
 The files command refuses the entire set-aside folder (`docs/files.md`, "What is refused").
+In the task folders set aside there, words from outside still go once they are past their days or the captain deletes them, and Antigravity sign-ins go at the next start (`docs/task-retention.md`, "Words from outside" and "A closed task's leftover files").
 
 ### The computer it leaves
 

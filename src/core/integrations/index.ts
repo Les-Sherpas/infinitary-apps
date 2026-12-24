@@ -42,7 +42,7 @@ export {
   textFilesUnder,
   writeDue as writeDueOutsideData,
 } from "./outsideDataFiles";
-export { FIRSTMATE_READER, OutsideReads } from "./outsideReads";
+export { FIRSTMATE_READER, OutsideReads, READ_HOUR_MS } from "./outsideReads";
 export { type PanelAskLine, PanelAsks } from "./panelAsks";
 export {
   DISCORD_BROKER,
@@ -85,6 +85,7 @@ export {
   type PlacedOutsideVisit,
   SavedOutsideData,
   type SavedOutsideDataOptions,
+  type SetAsideOutside,
 } from "./savedOutsideData";
 export { type IntegrationKeys, REDACTED } from "./secrets";
 export {

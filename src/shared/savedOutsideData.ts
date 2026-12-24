@@ -44,6 +44,28 @@ export const outsideDataDeletedSchema = z.strictObject({
 });
 export type OutsideDataDeleted = z.infer<typeof outsideDataDeletedSchema>;
 
+/** What is due in one pass, as a computer that runs work is sent it: each kind's words read by `until`, and the names calls reached a kind by before the fence. */
+export const outsideDueSchema = z.object({
+  kinds: z
+    .array(
+      z.object({
+        label: z.string().min(1).max(48),
+        until: z.number(),
+        note: z.string().min(1).max(200),
+      }),
+    )
+    .min(1)
+    .max(64),
+  legacy: z
+    .array(
+      z.object({
+        label: z.string().min(1).max(48),
+        names: z.array(z.string().min(1).max(200)).max(1024),
+      }),
+    )
+    .max(64),
+});
+
 /** What stands in a saved conversation where the words were. */
 export function outsideDataDeletedNote(what: string): string {
   return `[${what} deleted]`;

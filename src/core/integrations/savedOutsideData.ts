@@ -71,6 +71,20 @@ export type PlacedOutsideVisit =
 /** What is due in one pass, as data a computer that runs work can be sent. */
 export type OutsideDue = { kinds: readonly DueKind[]; legacy: readonly LegacyCalls[] };
 
+/**
+ * The copies of task folders that moves and joins set aside, here and on the
+ * computers that run work, which no conversation opens and no ledger names
+ * (`SetAsideEverywhere`).
+ */
+export type SetAsideOutside = {
+  /** Replaces what is due wherever it was not looked for within the hour. */
+  sweep: (due: OutsideDue) => Promise<void>;
+  /** Replaces what is due everywhere now, and answers the tasks whose copies changed. */
+  delete: (due: OutsideDue) => Promise<ReadonlySet<string>>;
+  /** Removes files from outside, by kept name, from a task's hand-over folders set aside here. */
+  deleteFiles: (taskId: string, files: readonly string[]) => Promise<void>;
+};
+
 export type SavedOutsideDataOptions = {
   paths: AppPaths;
   reads: OutsideReads;
@@ -118,6 +132,8 @@ export type SavedOutsideDataOptions = {
     sweep: (cutoffs: ReadonlyMap<string, number>) => number;
     deleteAll: () => number;
   };
+  /** Absent, nothing was ever set aside. */
+  setAside?: SetAsideOutside;
   now: () => number;
   log: (line: string) => void;
 };
@@ -136,43 +152,55 @@ export class SavedOutsideData {
    * The captain's delete: everything read so far goes from every
    * conversation, now, or once a working one pauses or its computer is
    * back in reach or updated. With a kind's label, only that kind's words
-   * go, as when a row of that kind is removed.
+   * go, as when a row of that kind is removed. A conversation whose
+   * set-aside copy changed counts as one deleted from, once.
    */
-  deleteNow(label?: string): Promise<OutsideDataDeleted> {
-    return this.queue(async () => {
+  async deleteNow(label?: string): Promise<OutsideDataDeleted> {
+    const { readers, visits, aside } = await this.queue(async () => {
       this.options.reads.setDeleteBefore(this.options.now(), label);
       this.panelsDo(() =>
         label === undefined
           ? this.options.panels?.deleteAll()
           : this.options.panels?.sweep(this.cutoffs()),
       );
+      const due = this.due();
+      // Beside the live conversations' queue, which a first read of every set-aside folder would hold up.
+      const aside = due && this.options.setAside?.delete(due);
       const readers = [FIRSTMATE_READER, ...this.options.tasks().map((task) => task.id)];
-      const visits = await this.visitAll(readers, { full: true });
-      const later = new Map<string, Later & { conversations: number }>();
-      for (const visit of visits) {
-        if (typeof visit !== "object") continue;
-        const key = `${visit.until}:${visit.computer}`;
-        const counted = later.get(key) ?? { ...visit, conversations: 0 };
-        counted.conversations += 1;
-        later.set(key, counted);
-      }
-      return {
-        conversations: visits.filter((visit) => visit === "changed").length,
-        waiting: visits.filter((visit) => visit === "waiting").length,
-        ...(later.size > 0 ? { elsewhere: [...later.values()] } : {}),
-      };
+      return { readers, visits: await this.visitAll(readers, { full: true }), aside };
     });
+    const changed = new Set(await aside);
+    const later = new Map<string, Later & { conversations: number }>();
+    for (const [index, visit] of visits.entries()) {
+      const reader = readers[index] ?? "";
+      if (visit === "changed") changed.add(reader);
+      // It follows, so it is not counted as deleted from yet.
+      else if (visit === "waiting" || typeof visit === "object") changed.delete(reader);
+      if (typeof visit !== "object") continue;
+      const key = `${visit.until}:${visit.computer}`;
+      const counted = later.get(key) ?? { ...visit, conversations: 0 };
+      counted.conversations += 1;
+      later.set(key, counted);
+    }
+    return {
+      conversations: changed.size,
+      waiting: visits.filter((visit) => visit === "waiting").length,
+      ...(later.size > 0 ? { elsewhere: [...later.values()] } : {}),
+    };
   }
 
-  /** The conversations whose words are now past their days, or before the captain's delete. */
-  sweep(): Promise<void> {
-    return this.queue(async () => {
+  /** The conversations whose words are now past their days, or before the captain's delete, and the set-aside copies. */
+  async sweep(): Promise<void> {
+    const due = this.due();
+    const aside = due && this.options.setAside?.sweep(due);
+    await this.queue(async () => {
       const cutoff = this.cutoff();
       if (cutoff === undefined) return;
       this.panelsDo(() => this.options.panels?.sweep(this.cutoffs()));
       const readers = this.options.reads.due(cutoff);
       if (readers.length) await this.visitAll(readers, { full: false });
     });
+    await aside;
   }
 
   /** A panel's store that could not be cleaned is said, and the conversations still go. */
@@ -214,11 +242,11 @@ export class SavedOutsideData {
     );
   }
 
-  private async visitAll(readers: readonly string[], mode: { full: boolean }): Promise<Visit[]> {
+  /** What is due now; undefined when no kind of words is kept for a while. */
+  private due(): OutsideDue | undefined {
     const cutoffs = this.cutoffs();
-    const cutoff = this.cutoff();
-    if (cutoff === undefined) return [];
-    const due: OutsideDue = {
+    if (cutoffs.size === 0) return undefined;
+    return {
       kinds: this.options.kept().map((kind) => ({
         label: kind.label,
         until: cutoffs.get(kind.label) ?? Number.NEGATIVE_INFINITY,
@@ -226,6 +254,12 @@ export class SavedOutsideData {
       })),
       legacy: this.options.legacy(),
     };
+  }
+
+  private async visitAll(readers: readonly string[], mode: { full: boolean }): Promise<Visit[]> {
+    const cutoff = this.cutoff();
+    const due = this.due();
+    if (cutoff === undefined || !due) return [];
     // Listed once a visit first needs it: a pass that reaches only computers that run work lists nothing.
     let listed: Promise<ClaudeFiles> | undefined;
     const claude = () => {
@@ -279,6 +313,8 @@ export class SavedOutsideData {
         .filesOf(reader)
         .filter((entry) => entry.at <= (cutoffs.get(entry.label) ?? cutoff))
         .map((entry) => entry.file);
+      // Its set-aside copies' too, before the ledger lets go of their names.
+      if (dueSaved.length > 0) await this.options.setAside?.deleteFiles(reader, dueSaved);
       if (record.deviceId) {
         // Its conversation is on the computer that runs it: that computer replaces it there.
         const there = await this.options.placed(record, due, dueSaved);
