@@ -3,7 +3,7 @@ source:
   start:
     "989446edf4bba757"
   "#what-you-need":
-    "d78ccea7d31cbdb1"
+    "f67ebb61aff5f5ea"
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
@@ -54,7 +54,7 @@ description: 誰も前に座らない Linux サーバーなどのコンピュー
   そこですでに一等航海士を設定している場合は、[もう一方のコンピューターにすでに一等航海士がいる場合](#if-your-other-computer-already-has-a-first-mate)を参照してください。
 - **AI のサブスクリプション。**
   最後に、もう一方のコンピューターからサインインします。
-  Claude を使う場合は、先に画面のないコンピューターに Claude Code をインストールしてください。
+  別のコンピューターの「設定」→「インテリジェンス」から Claude Code をインストールできます。
 
 ## 1. Infinitary をインストールする {#1-install-infinitary}
 
