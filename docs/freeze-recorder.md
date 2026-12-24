@@ -159,7 +159,7 @@ Then `close-ahead` runs the whole time read once, on a turn of its own, so `clos
 
 The parts of a close that take a turn of their own (`close-ahead`, `close-gates`, `answer-check` and `presentation-refresh`) share one line (`src/core/ownTurns.ts`).
 A timer and then an immediate each would not keep them apart: timers a busy computer made late fire in one turn, and so do the immediates they set.
-Between two of the line's parts the loop runs the timers due by then, the heartbeat among them.
+Between two of the line's parts the loop runs the timers due by then, the heartbeat among them, and a part whose turn has already run other work, such as a board push that came due, takes the next one.
 
 ## Work outside the pass
 
