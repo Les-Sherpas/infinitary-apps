@@ -608,6 +608,7 @@
         "!src/core/placed/placedPolicy.test.ts",
         "!src/core/placed/olderComputerWaits.test.ts",
         "!src/core/placed/placedRunsOn.test.ts",
+        "!src/core/placed/placedLocalProject.test.ts",
         "!src/core/placed/placedComputers.test.ts",
         "!src/core/placed/placedMoveLeftoverBranch.test.ts",
         "!src/core/placed/placedMoveRehearsal.test.ts",

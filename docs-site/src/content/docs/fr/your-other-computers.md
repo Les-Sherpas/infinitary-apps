@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "2c18959d14c9e39d"
+    "5d320561078ec620"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#let-heavy-runs-wait-their-turn":
@@ -185,6 +185,9 @@ Confiez-lui ensuite un projet.
 
 Dans Réglages → **Projets**, ouvrez un projet et réglez **S’exécute sur** : **Automatiquement**, **Cet ordinateur**, c’est-à-dire l’ordinateur où vit votre second, ou l’un de **Vos ordinateurs**.
 Tant que cet ordinateur est hors de portée, les tâches du projet attendent, et ne s’exécutent jamais sur l’ordinateur où vit votre second à la place.
+
+Un projet qui n’existe que sur l’ordinateur où vit votre second peut aussi s’exécuter sur vos autres ordinateurs.
+Infinitary envoie à cet ordinateur l’historique du projet, et le travail de chaque tâche revient pour être fusionné dans le dossier du projet.
 
 Avec **Automatiquement**, vos consignes permanentes peuvent dire quel ordinateur prend le travail, et quand, comme « utilise le MacBook seulement de 2 h à 8 h du matin » ou « pas pendant que je l’utilise ».
 Ce réglage les confronte à votre heure locale et au fait que quelqu’un utilise ou non chaque ordinateur, et une tâche attend les heures d’un ordinateur quand une consigne en écarte le nouveau travail pour l’instant.

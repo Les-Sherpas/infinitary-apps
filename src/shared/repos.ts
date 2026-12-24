@@ -599,13 +599,12 @@ export function ownsBatches(delivery: RepoDelivery, repo: Pick<RepoView, "host">
 
 /**
  * Why a project's tasks can run only on this Mac, or null when its Runs on
- * may name another computer: the personal workspace builds in place here,
- * and a project with no origin has nowhere another computer could clone it
- * from (docs/helper.md, "Its working copies").
+ * may name another computer: the personal workspace builds in place here.
+ * A project with no origin runs elsewhere too, its history sent there from
+ * this Mac (docs/helper.md, "Its working copies").
  */
-export function runsHereOnly(repo: Pick<RepoView, "kind" | "origin">): string | null {
+export function runsHereOnly(repo: Pick<RepoView, "kind">): string | null {
   if (repo.kind === "personal") return `The personal workspace stays on ${HERE.this}.`;
-  if (!repo.origin) return `Kept on ${HERE.this} only, so its tasks run there.`;
   return null;
 }
 

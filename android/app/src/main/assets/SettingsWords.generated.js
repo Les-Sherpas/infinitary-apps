@@ -32392,7 +32392,7 @@ ${events}` : prompt;
     const projects = ordered.map((repo) => {
       const group = groupOf.get(repo.id);
       const personal = repo.kind === "personal";
-      const computers = devices?.length || repo.kind === "project" && repo.origin ? devices ?? [] : null;
+      const computers = devices?.length || repo.kind === "project" ? devices ?? [] : null;
       const words = projectRowWords(repo, folder, computers ? runsOnWhere(repo, computers) : null);
       const cost = personal ? void 0 : costOf(repo.costLimit);
       const projectId = projectOf.get(repo.id);
