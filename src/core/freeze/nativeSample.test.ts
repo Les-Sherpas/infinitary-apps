@@ -94,7 +94,8 @@ type Sampler = {
 };
 
 /** Who the watchdog hears first once a write that held it ends. */
-type Heard = "main" | "sampler" | "clock";
+const HEARD = ["main", "sampler", "clock"] as const;
+type Heard = (typeof HEARD)[number];
 
 /**
  * The watchdog's and its sampler's real sources, each a thread, beside a main
@@ -235,9 +236,9 @@ class Bench {
     const held = this.held;
     this.held = undefined;
     if (!held) return;
-    const { [first]: next, ...rest } = held;
+    const order = [first, ...HEARD.filter((from) => from !== first)];
     setTimeout(() => {
-      for (const hear of [next, ...Object.values(rest)].flat()) hear();
+      for (const hear of order.flatMap((from) => held[from])) hear();
     }, 0);
   }
 
