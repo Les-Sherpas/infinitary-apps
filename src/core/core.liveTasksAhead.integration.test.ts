@@ -36,7 +36,7 @@ it("a start has read its live tasks ahead before it first lists them", async () 
   });
   saved.close();
   vi.stubEnv("PI_OFFLINE", "1");
-  vi.stubEnv("INFINITARY_QUOTA_FIXTURE_DIR", quotaFixture("infinitary-live-tasks-quota-"));
+  quotaFixture("infinitary-live-tasks-quota-");
   try {
     const core = await startCore(fakeHost(home, true).host);
     try {
@@ -51,5 +51,6 @@ it("a start has read its live tasks ahead before it first lists them", async () 
     restore();
     vi.restoreAllMocks();
     vi.unstubAllEnvs();
+    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
   }
 }, 60_000);

@@ -510,6 +510,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/dispatcher.panelReads.test.ts` | the whole core on a Claude allowance fixture, the feed and a task's record read through dispatch | 60 s, including boot (Mac 6.5 s under load) |
 | `src/core/core.taskDetailEvidence.test.ts` | the whole core over a home seeded with a task's revised, answered and closed cards, its record read through dispatch | 60 s, including boot (Mac 4.3 s under load) |
 | `src/core/core.repeatReads.test.ts` | the whole core over a record written first, its task-detail reads and ready sweep read twice | 60 s on its boot |
+| `src/core/core.liveTasksAhead.integration.test.ts` | the whole core over a record written first, its open tasks' read on the database thread and its first list of them put in order | 60 s, including boot |
 | `src/core/dispatcher.placement.test.ts` | the whole core, real git and a project placement change | 30 s (Mac slowest 3.683 s) |
 | `src/core/dispatcher.purge.test.ts` | the whole core and a purge through dispatch past a task folder the file system refuses to remove | 30 s, including boot |
 | `src/core/core.contract.test.ts` | the whole core, its connection on loopback, the scripted client as its own process | 60 s on its boot |
