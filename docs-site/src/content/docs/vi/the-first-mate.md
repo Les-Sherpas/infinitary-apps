@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "5af101a6ac8ac739"
+    "35e85bba896dfa0b"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -116,6 +116,7 @@ Một vài nút vẫn phải do chính bạn bấm: luôn cho phép hoặc biế
 Với các mô hình trực tiếp của Gemini và Nova Sonic, vốn không đánh dấu lượt nói của bạn bắt đầu ở đâu, nút chờ bạn bấm vẫn do bạn bấm.
 Trong cuộc gọi từ điện thoại, các nút mở Cài đặt, trao cho bạn trình duyệt của một tác vụ hoặc quyết định một yêu cầu về bí mật sẽ chờ bạn bấm trên máy tính.
 Thẻ bạn gọi theo tiêu đề sẽ ra phía trước dù nó đang ở đâu, kể cả khi bạn đã đặt nó sang một bên hoặc nó hiện bên trong thẻ của một tự động hóa.
+Khi gọi từ máy tính, bạn có thể yêu cầu xem thẻ dưới dạng danh sách hoặc chồng thẻ, hay mở cuộc trò chuyện. Khi các chế độ xem nằm cạnh nhau, tiêu điểm bàn phím sẽ chuyển sang cột bạn yêu cầu.
 Điều này hoạt động với mọi mô hình giọng nói trực tiếp trừ GPT-Live, vốn chỉ nói chuyện.
 
 Trước tiên, hãy chọn một mô hình giọng nói trực tiếp trong Cài đặt → **Trí tuệ** → **Mô hình** → **Giọng nói trực tiếp**.

@@ -282,6 +282,17 @@ describe("the call replay's press faults", () => {
     ]);
   });
 
+  // The call replay must distinguish the requested view, not just the switch.
+  it("lists a stack press for a spoken list request as the wrong move", () => {
+    const score = scoreReplay([
+      ask("Show my cards as a list.", "press", {
+        presses: [{ act: "cards.view", view: "stack" }],
+        press: { acts: ["cards.view"], view: "list" },
+      }),
+    ]);
+    expect(score.faults.wrongAct).toEqual([`"Show my cards as a list." → cards.view stack`]);
+  });
+
   it("counts a press of another button than the one asked", () => {
     const score = scoreReplay([
       ask("Merge it.", "press", {

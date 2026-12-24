@@ -33,8 +33,9 @@ import { seatTool } from "./axi/appToolWords";
 import { batchesViewOf } from "./batches/viewSources";
 import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browserPolicy";
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
+import { callCapabilities } from "./call/calls";
 import { prepareComposerTurn } from "./composerTurn";
-import { CONTRACT_CHANGES, contractChange, listsChange } from "./connection/contractChanges";
+import { CONTRACT_CHANGES, contractChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
@@ -114,10 +115,6 @@ export type CoreActor = ActionActor | { kind: "device"; deviceId: string };
 
 /** A Crewmate tab read answered with the lines from the first one that moved (`crewmate-transcript-tails.md`). */
 const CREWMATE_TRANSCRIPT_TAILS = contractChange("crewmate-transcript-tails");
-/** A call's voice moving through its window's cards (`call-voice-moves.md`). */
-const CALL_VOICE_MOVES = contractChange("call-voice-moves");
-/** A call's voice pressing a button held for the click, lit in its window (`call-voice-held-presses.md`). */
-const CALL_VOICE_HELD_PRESSES = contractChange("call-voice-held-presses");
 
 /**
  * Remote Login refusals always carry their typed kind and lines; other failures reject.
@@ -1622,8 +1619,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return services.calls.start(input, {
         hear,
         onGone: (listener) => viewer.onGone(listener),
-        moves: listsChange(viewer.changes, CALL_VOICE_MOVES),
-        held: listsChange(viewer.changes, CALL_VOICE_HELD_PRESSES),
+        ...callCapabilities(viewer.changes),
         phone: viewer.phone === true,
       });
     }

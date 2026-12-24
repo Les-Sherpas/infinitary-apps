@@ -647,17 +647,20 @@ class Desk {
    * Runs one of the voice's moves, answering as the window's `inf:call:moved`
    * does, with the card a move that brings one forward found.
    */
-  async move(move: string, words: string | undefined): Promise<{ moved: CallMoved; found?: string }> {
+  async move(move: string, words: string | undefined, view?: "list" | "stack" | "conversation"): Promise<{ moved: CallMoved; found?: string }> {
     if (move === "cards.go-to") {
       const run = goTos.then(() => this.goTo(words ?? ""));
       goTos = run.catch(() => undefined);
       return run;
     }
-    const moved = this.step(move);
+    const moved = this.step(move, view);
     return { moved, ...(moved.ran && moved.cardId ? { found: moved.cardId } : {}) };
   }
 
-  private step(move: string): CallMoved {
+  private step(move: string, view?: "list" | "stack" | "conversation"): CallMoved {
+    if (move === "cards.view") {
+      return { ran: true, view, cardId: view === "conversation" ? null : this.front ?? null };
+    }
     const ran = (from?: "aside"): CallMoved => ({
       ran: true,
       cardId: this.front ?? null,
@@ -811,6 +814,7 @@ async function holdCall(
     const button = /^card\.(press|confirm)$/.test(press.move) ? buttonOf(desk, press.button) : undefined;
     const pressed: PressRecord & { at: number } = {
       act: press.move,
+      ...(press.move === "cards.view" && press.value ? { view: press.value } : {}),
       ...(desk.front ? { front: desk.front } : {}),
       ...(button ? { button: button.id } : {}),
       at: Date.now(),
@@ -903,11 +907,12 @@ async function holdCall(
     {
       onGone: () => {},
       moves: true,
+      viewSwitch: true,
       held: true,
       hear: (live) => {
         if (live.kind === "move") {
           const press = presses.get(live.moveId);
-          void desk.move(live.move, live.card).then(({ moved, found }) => {
+          void desk.move(live.move, live.card, live.value).then(({ moved, found }) => {
             if (press) {
               press.landed = desk.front;
               if (live.card !== undefined) press.words = live.card;
