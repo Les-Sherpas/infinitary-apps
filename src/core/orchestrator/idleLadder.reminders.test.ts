@@ -525,6 +525,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     expect(tasks.get(quiet.id)?.idleSince).toBe(boot);
     clock.now = boot + STALL_WAKE_MS;
     supervisor.watch.reconcileIdle(clock.now);
+    // Two conversations open again at once, each on turns of its own (`onConversationTurn`).
+    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(2));
     await settle();
     expect(crewmate.promptCalls).toEqual([IDLE_NUDGE_TEXT, IDLE_NUDGE_TEXT]);
     expect(sorts.map((sort) => [sort.taskId, sort.rule])).toEqual([
