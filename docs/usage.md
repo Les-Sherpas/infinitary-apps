@@ -188,6 +188,7 @@ It reads the ledger itself, not the daily totals, since its 30 days are a rollin
 A host with no record process runs these reads on the main thread.
 A crewmate's review window read of token use (`windowUsage`, `src/core/storage/windowUsage.ts`; `docs/axi-commands.md`, "Reading a review window") runs there too: it reads the ledger rows dated inside the window, grouped by task and model, not the daily totals, since a window starts and ends at any moment of a day.
 It also sums the window by project, rule and model there, reading each task's project and first run note in one statement each (`firstRunsOf`, `src/core/storage/runTasks.ts`), so only a page's own rows and the totals reach the main thread.
+The project and the program's parent of each task come from the `tasks_lineage` index, so a window's totals read the ledger's rows and no task's own.
 
 ## The summary
 

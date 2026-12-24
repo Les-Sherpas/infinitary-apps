@@ -3,6 +3,7 @@ import { taskStatusSchema } from "@shared/tasks";
 import type { TaskQueryInput } from "../tasks/taskQuery";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
+import { everyTask } from "./taskInvariants";
 
 /** The compact selection for `tasks`; bodies are loaded only for its page. */
 export type TaskSelection = { ids: string[]; total: number; order?: string[] };
@@ -53,10 +54,12 @@ export function selectTasks(db: AppDatabase, input: TaskSelectionInput): TaskSel
         : input.status
           ? [input.status]
           : taskStatusSchema.options;
-  const where = ["status IN (SELECT value FROM json_each(?))"];
+  const where = ["status IN (SELECT value FROM json_each(?))", everyTask()];
   const params: (string | number)[] = [JSON.stringify(statuses)];
   if (input.projectId) {
-    where.push("project_id = ?");
+    // `+` keeps a window on the selection index's time range: left to choose,
+    // SQLite takes the project's own index and reads each of its task rows.
+    where.push(input.since === undefined ? "project_id = ?" : "+project_id = ?");
     params.push(input.projectId);
   }
   if (input.parentId) {
