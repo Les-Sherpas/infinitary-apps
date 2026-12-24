@@ -83,6 +83,8 @@ export type DiscordStandIn = {
   forbidNext: () => void;
   /** The person turned off direct messages from the server's members: the bot's direct message answers 403, as Discord did. */
   closeDirect: () => void;
+  /** Discord fails every read of one channel (500), while its messages still post. */
+  failChannelReads: () => void;
   /** Discord no longer takes the token, as after Reset Token: every request answers 401. */
   resetToken: (next: string) => void;
   /** Turn Message Content Intent on or off, as the Bot page does. */
@@ -107,6 +109,7 @@ export async function serveDiscord(
   let team = false;
   let joined = options.inServer ?? true;
   let directClosed = false;
+  let channelReadsFail = false;
   const next: NextAnswer[] = [];
   const requests: DiscordStandInRequest[] = [];
   let counter = 0;
@@ -331,7 +334,10 @@ export async function serveDiscord(
       if (!found) return notFound;
       if (id === S.staff) return { status: 403, body: { message: "Missing Access", code: 50001 } };
       const rest = parts.slice(2);
-      if (method === "GET" && rest.length === 0) return { status: 200, body: found };
+      if (method === "GET" && rest.length === 0)
+        return channelReadsFail
+          ? { status: 500, body: { message: "500: Internal Server Error", code: 0 } }
+          : { status: 200, body: found };
       if (rest[0] === "messages" && rest.length === 1) {
         if (method === "GET") {
           const limit = Number(query.get("limit") ?? 50);
@@ -525,6 +531,9 @@ export async function serveDiscord(
       next.push({ status: 403, body: { message: "Missing Permissions", code: 50013 } }),
     closeDirect: () => {
       directClosed = true;
+    },
+    failChannelReads: () => {
+      channelReadsFail = true;
     },
     resetToken: (value) => {
       token = value;

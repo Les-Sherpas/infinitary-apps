@@ -319,11 +319,13 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       const key = JSON.stringify([bot.id, channel]);
       const known = serverOfChannel.get(key);
       if (known) return known;
+      // The lookup runs after a send or an edit already went, so any failure here
+      // answers no link: throwing would report a posted message as not sent.
       const found = await discordRequest(reach, bot.id, {
         method: "GET",
         path: `channels/${channel}`,
-      });
-      if (!found.ok) return undefined;
+      }).catch(() => undefined);
+      if (!found?.ok) return undefined;
       const raw = (found.data && typeof found.data === "object" ? found.data : {}) as {
         guild_id?: unknown;
         type?: unknown;

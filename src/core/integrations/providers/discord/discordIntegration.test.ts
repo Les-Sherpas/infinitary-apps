@@ -664,6 +664,25 @@ describe("a Discord row", () => {
     expect(direct.link).toBe(`https://discord.com/channels/@me/${S.direct}/${direct.id}`);
   });
 
+  // The channel's server is read after the send already went, so a failed read must not
+  // report a posted message as not sent (INF-17107's review of the link repair).
+  it("answers a sent message without its link when Discord fails the channel's read", async () => {
+    const world = await discordWorld();
+    await world.binding.add({ token: world.discord.token });
+    world.discord.failChannelReads();
+    const answer = await world.call("send_message", {
+      channel: S.general,
+      content: "Build 1.4 is out.",
+    });
+    expect(answer.refused, answer.text).toBeUndefined();
+    const sent = JSON.parse(answer.text).sent as { id: string; link?: string; content: string };
+    expect(sent.content).toBe("Build 1.4 is out.");
+    expect(sent.link).toBeUndefined();
+    expect(
+      world.discord.messages.filter((each) => each.content === "Build 1.4 is out."),
+    ).toHaveLength(1);
+  });
+
   // Real Discord refused the bot's direct message to its owner (403, 50278) while the
   // owner had direct messages from the shared server's members turned off.
   it("says why Discord refuses a direct message, without naming channel permissions", async () => {
