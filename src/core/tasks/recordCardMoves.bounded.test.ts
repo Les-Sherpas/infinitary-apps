@@ -110,10 +110,8 @@ const CARDS: Record<string, (w: World) => { cardId: string; taskId: string }> = 
   "a decision that names no task": (w) => {
     const cardId = w.cards.addFirstmateCard(decision);
     // The card names no task; the tool that shows it files one, whose record lists it.
-    return {
-      cardId,
-      taskId: w.tasks.capture.fileDecision({ id: "decide", ...decision, cardId }).id,
-    };
+    const row = w.tasks.capture.fileDecision({ id: "decide", title: decision.title, cardId });
+    return { cardId, taskId: row.id };
   },
 };
 
