@@ -673,6 +673,7 @@ export class SessionHost {
       case "inf:session:clean-temp": {
         if (held.session || held.opening || held.state.running || !held.state.closed)
           throw new Error("This task's conversation is not closed here yet.");
+        this.options.shellGroups?.forget(held.task);
         // With a keep, the files move into this computer's kept-files folder instead (`kept-files-there.md`).
         const [{ keep }] = request as WorkOrderRequest<"inf:session:clean-files">;
         answer = await (channel === "inf:session:clean-files"
