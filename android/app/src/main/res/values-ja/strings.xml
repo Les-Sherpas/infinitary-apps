@@ -5936,9 +5936,9 @@
     <string name="settingsDecisionUseAwakeName">作業中はコンピューターをスリープさせない</string>
     <string name="settingsDecisionUseAwakeReads">乗組員がコンピューターで作業している間、電源につながっていればスリープさせません。方針で別の指示があればそれに従います。あなたの方針、現地の時刻、そのコンピューターが電源につながっているかバッテリーで動いているかを読み取ります。</string>
     <string name="settingsDecisionUseCardReaderChoice">乗組員はどの確認が通らなかったかを見て、カードを書き直すかどうかを決めます。カードが止められることはありません。いつでもオフにできます。</string>
-    <string name="settingsDecisionUseCardReaderCost">カードごとに短い質問を2つ行います。あなた自身のモデルが答える場合、毎回数秒とプランの利用枠を少し使います。</string>
+    <string name="settingsDecisionUseCardReaderCost">カードごとに短い質問を3つ行います。あなた自身のモデルが答える場合、毎回数秒とプランの利用枠を少し使います。</string>
     <string name="settingsDecisionUseCardReaderName">カードの読みやすさの確認</string>
-    <string name="settingsDecisionUseCardReaderReads">乗組員がカードを見せるとき、カードの文が短いか、冒頭であなたにとっての意味を伝えているかを確かめるので、あなたが頼む前に書き直せます。カードのタイトルと表示されている本文を読み取ります。</string>
+    <string name="settingsDecisionUseCardReaderReads">乗組員がカードを見せるとき、カードの文が短いか、冒頭で何についてのカードかとその作業の現状を伝えているか、次に何が起きるかを伝えているかを確かめるので、あなたが頼む前に書き直せます。カードのタイトルと表示されている本文を読み取ります。</string>
     <string name="settingsDecisionUseCardReaderShared">乗組員が見せる各カードのタイトルと表示されている本文が、判断に答えるモデルに送られます。</string>
     <string name="settingsDecisionUseComputerName">新しい作業のコンピューターを選ぶ</string>
     <string name="settingsDecisionUseComputerReads">新しいタスクを実行できるコンピューターが複数あるとき、方針が示す場所で開始するか、方針が許すコンピューターを待ちます。タスクのタイトル、ゴール、優先度、あなたの方針、各コンピューターの余裕とモデルを読み取ります。</string>
@@ -5985,9 +5985,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">明らかに無関係</string>
     <string name="settingsDecisionsAnswerJobInside">許可した作業に含まれる</string>
     <string name="settingsDecisionsAnswerJobOutside">許可した作業に含まれない</string>
+    <string name="settingsDecisionsAnswerNextStepSays">次に何が起きるかを伝えている</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">次の一手を伝えていない</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">次の一手：判断できず</string>
     <string name="settingsDecisionsAnswerOpeningSays">冒頭で意味を伝えている</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">冒頭で意味を伝えていない</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">冒頭：判断できず</string>
+    <string name="settingsDecisionsAnswerOrientedSays">冒頭で何の話かを伝えている</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">冒頭で何の話かを伝えていない</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">何の話か：判断できず</string>
     <string name="settingsDecisionsAnswerProposeNothing">提案するものなし</string>
     <string name="settingsDecisionsAnswerProposeWorth">提案する価値あり</string>
     <string name="settingsDecisionsAnswerResetUse">保存済みのリセットを使う</string>

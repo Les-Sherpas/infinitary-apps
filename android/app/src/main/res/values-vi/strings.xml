@@ -5936,9 +5936,9 @@
     <string name="settingsDecisionUseAwakeName">Giữ máy tính thức khi đang làm việc</string>
     <string name="settingsDecisionUseAwakeReads">Khi thủy thủ đoàn làm việc trên một máy tính, máy sẽ được giữ thức nếu đang cắm sạc, trừ khi các chỉ dẫn của bạn nói khác. Nó đọc các chỉ dẫn của bạn, giờ địa phương và việc máy tính đó đang cắm sạc hay chạy pin.</string>
     <string name="settingsDecisionUseCardReaderChoice">Thủy thủ sẽ thấy những mục đọc nào chưa đạt và quyết định có viết lại thẻ hay không; thẻ không bao giờ bị giữ lại. Bạn có thể tắt bất cứ lúc nào.</string>
-    <string name="settingsDecisionUseCardReaderCost">Hai câu hỏi ngắn cho mỗi thẻ. Khi dùng chính mô hình của bạn để trả lời, mỗi lần tốn vài giây và một ít hạn mức gói của bạn.</string>
+    <string name="settingsDecisionUseCardReaderCost">Ba câu hỏi ngắn cho mỗi thẻ. Khi dùng chính mô hình của bạn để trả lời, mỗi lần tốn vài giây và một ít hạn mức gói của bạn.</string>
     <string name="settingsDecisionUseCardReaderName">Kiểm tra độ rõ ràng trên thẻ</string>
-    <string name="settingsDecisionUseCardReaderReads">Khi thủy thủ đưa ra một thẻ, tính năng này kiểm tra xem câu chữ có ngắn gọn và phần mở đầu có nói rõ ý nghĩa đối với bạn không, để thủy thủ có thể viết lại trước khi bạn phải hỏi. Nó đọc tiêu đề và nội dung mở của thẻ.</string>
+    <string name="settingsDecisionUseCardReaderReads">Khi thủy thủ đưa ra một thẻ, tính năng này kiểm tra xem câu chữ có ngắn gọn không, phần mở đầu có nói thẻ nói về việc gì và việc đó đang ở đâu không, và thẻ có nói điều gì xảy ra tiếp theo không, để thủy thủ có thể viết lại trước khi bạn phải hỏi. Nó đọc tiêu đề và nội dung mở của thẻ.</string>
     <string name="settingsDecisionUseCardReaderShared">Tiêu đề và nội dung mở của mỗi thẻ mà thủy thủ đưa cho bạn sẽ được gửi tới mô hình trả lời quyết định.</string>
     <string name="settingsDecisionUseComputerName">Chọn máy tính cho công việc mới</string>
     <string name="settingsDecisionUseComputerReads">Khi nhiều máy tính cùng có thể chạy một tác vụ mới, tác vụ sẽ bắt đầu ở máy phù hợp với các chỉ dẫn của bạn, hoặc chờ một máy mà chỉ dẫn cho phép. Nó đọc tiêu đề, mục tiêu và độ ưu tiên của tác vụ, các chỉ dẫn của bạn, cùng sức chứa và mô hình của từng máy tính.</string>
@@ -5985,9 +5985,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">rõ ràng không liên quan</string>
     <string name="settingsDecisionsAnswerJobInside">thuộc công việc đã cho phép</string>
     <string name="settingsDecisionsAnswerJobOutside">ngoài công việc đã cho phép</string>
+    <string name="settingsDecisionsAnswerNextStepSays">nói rõ điều gì xảy ra tiếp theo</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">chưa nói bước tiếp theo</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">bước tiếp theo: không xác định được</string>
     <string name="settingsDecisionsAnswerOpeningSays">phần mở đầu nói rõ ý nghĩa</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">phần mở đầu chưa nói rõ ý nghĩa</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">phần mở đầu: không xác định được</string>
+    <string name="settingsDecisionsAnswerOrientedSays">phần mở đầu nói rõ việc gì</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">phần mở đầu chưa nói rõ việc gì</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">việc gì: không xác định được</string>
     <string name="settingsDecisionsAnswerProposeNothing">không có gì để đề xuất</string>
     <string name="settingsDecisionsAnswerProposeWorth">nên đề xuất</string>
     <string name="settingsDecisionsAnswerResetUse">dùng lượt đặt lại đã lưu</string>

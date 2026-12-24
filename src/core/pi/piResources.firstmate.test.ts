@@ -297,12 +297,12 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1)", () => {
 describe("FIRSTMATE_PROMPT_CORE (contract v1.1, interaction P1 WI-9 and WI-12)", () => {
   const core = FIRSTMATE_PROMPT_CORE;
 
-  it("answers with a default: a next step is a decision, a pure fact is a note", () => {
+  it("answers with a default: a captain step is a decision, otherwise a note naming the crew's step", () => {
     expect(core).toContain(
       "Emit the answer by CARD_AUTHORING's decision/note rule and emit_card's default-action rule",
     );
     expect(FIRSTMATE_CARD_AUTHORING).toContain(
-      "An answer implying any captain next step, even optional, is a decision; only a pure fact is a note.",
+      "End with what happens next, who acts and when: anything waiting on the captain - a choice, consent, sign-in, work the crew proposes, or whether work stopped short of their ask goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner.",
     );
     expect(FIRSTMATE_EMIT_CARD_DESCRIPTION).toContain(
       "marks exactly one default, the step you would take",

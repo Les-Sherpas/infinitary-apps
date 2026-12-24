@@ -6584,9 +6584,9 @@
     <string name="settingsDecisionUseAwakeName">Bránit uspání počítače, dokud pracuje</string>
     <string name="settingsDecisionUseAwakeReads">Když na počítači pracuje vaše posádka, počítač připojený k napájení neusne, pokud vaše trvalé zásady neříkají jinak. Čte vaše trvalé zásady, místní čas a to, zda je daný počítač připojený k napájení, nebo běží na baterii.</string>
     <string name="settingsDecisionUseCardReaderChoice">Člen posádky uvidí, která hodnocení karta nesplnila, a rozhodne, zda ji přepíše; karta se nikdy nezadržuje. Můžete to kdykoli vypnout.</string>
-    <string name="settingsDecisionUseCardReaderCost">Dvě krátké otázky na kartu. Když odpovídají vaše vlastní modely, trvá to pokaždé pár sekund a stojí to trochu z limitu vašeho tarifu.</string>
+    <string name="settingsDecisionUseCardReaderCost">Tři krátké otázky na kartu. Když odpovídají vaše vlastní modely, trvá to pokaždé pár sekund a stojí to trochu z limitu vašeho tarifu.</string>
     <string name="settingsDecisionUseCardReaderName">Kontrola čitelnosti karet</string>
-    <string name="settingsDecisionUseCardReaderReads">Když vám člen posádky ukáže kartu, dozví se, zda jsou její věty krátké a zda její úvod říká, co pro vás znamená, takže ji může přepsat dřív, než se budete muset ptát. Čte nadpis karty a její otevřený text.</string>
+    <string name="settingsDecisionUseCardReaderReads">Když vám člen posádky ukáže kartu, dozví se, zda jsou její věty krátké, zda její úvod říká, čeho se týká a v jakém stavu ta práce je, a zda říká, co bude dál, takže kartu může přepsat dřív, než se budete muset ptát. Čte nadpis karty a její otevřený text.</string>
     <string name="settingsDecisionUseCardReaderShared">Nadpis a otevřený text každé karty, kterou vám člen posádky ukáže, jdou modelu, který odpovídá na rozhodnutí.</string>
     <string name="settingsDecisionUseComputerName">Vybírat počítač pro novou práci</string>
     <string name="settingsDecisionUseComputerReads">Když může nový úkol spustit víc počítačů, spustí se tam, kam ukazují vaše trvalé zásady, nebo počká na počítač, který povolují. Čte název, cíl a prioritu úkolu, vaše trvalé zásady a volnou kapacitu a modely každého počítače.</string>
@@ -6633,9 +6633,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">zjevně nesouvisí</string>
     <string name="settingsDecisionsAnswerJobInside">v rámci povolené úlohy</string>
     <string name="settingsDecisionsAnswerJobOutside">mimo povolenou úlohu</string>
+    <string name="settingsDecisionsAnswerNextStepSays">říká, co bude dál</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">další krok neuveden</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">další krok: nelze určit</string>
     <string name="settingsDecisionsAnswerOpeningSays">úvod říká, oč jde</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">úvod neříká, oč jde</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">úvod: nelze určit</string>
+    <string name="settingsDecisionsAnswerOrientedSays">úvod říká, čeho se týká</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">úvod neříká, čeho se týká</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">čeho se týká: nelze určit</string>
     <string name="settingsDecisionsAnswerProposeNothing">není co navrhnout</string>
     <string name="settingsDecisionsAnswerProposeWorth">stojí za návrh</string>
     <string name="settingsDecisionsAnswerResetUse">uplatnit uložený reset</string>
