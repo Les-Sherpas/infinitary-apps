@@ -264,7 +264,7 @@ export class TaskMoves {
       const refusal: MoveRefusal = source;
       return refusal;
     }
-    const prepared = await this.prepareMoveRoute(taskId, source.record, model === undefined);
+    const prepared = await this.prepareMoveRoute(taskId, source.record);
     return this.preparedMove(
       taskId,
       { model, level, ...(mode ? { carryOn: true as const } : {}) },
@@ -276,18 +276,16 @@ export class TaskMoves {
    * The route options every move of a started task prepares: the sign-ins
    * where it runs, pictures its brief carries, and for a review the rule R9
    * placement away from its builder's provider, as a reopen and an account
-   * switch prepare it (docs/routing.md, "Which model reviews"). A move to a
-   * named model is placed by R0 alone (`reviewerRule` false): the router labels any
-   * route given `avoidProvider` R9, which would drop its "You asked for this
-   * model" line.
+   * switch prepare it (docs/routing.md, "Which model reviews"). The router keeps
+   * a named model on R0 whatever this placement says.
    */
-  private async prepareMoveRoute(taskId: string, record: TaskRecord, reviewerRule = true) {
+  private async prepareMoveRoute(taskId: string, record: TaskRecord) {
     const router = this.options.router;
     if (!router) return undefined;
     const pool = await this.poolWhere(taskId);
     const images = briefCarriesPictures(this.options.tasks, taskId, record.shape ?? undefined);
     const shape = this.host.queuedShape(record);
-    const builder = reviewerRule && shape.kind === "review" ? shape.basis : undefined;
+    const builder = shape.kind === "review" ? shape.basis : undefined;
     const avoidProvider = builder ? router.servedProvider(builder) : undefined;
     return router.prepare({
       ...(pool ? { pool } : {}),
