@@ -119,11 +119,21 @@ function isFeedEvent(event: FmEvent): event is FeedEvent {
 }
 
 /**
+ * The panel a captain's change came from, as a line's fill: the saved fact of
+ * one of the app's own panels' title, worded where the line is shown, or the
+ * title as written, for a panel added from elsewhere or a line saved before
+ * the fact was.
+ */
+function panelFill(panel: string, panelSaid: SaidPart | undefined): string | SaidPart {
+  return panelSaid ?? panel;
+}
+
+/**
  * A whole line the captain's change in a panel made, led by who and the panel
  * (docs/ui-plugins.md, "Changing settings"): its fact worded where it is shown
  * when it is one level deep, else its English.
  */
-function inPanel(panel: string, text: string, fact?: Said): Omit<FeedLine, "at"> {
+function inPanel(panel: string | SaidPart, text: string, fact?: Said): Omit<FeedLine, "at"> {
   const part = fact ? saidPartSchema.safeParse(fact) : null;
   return line(
     "info",
@@ -134,7 +144,11 @@ function inPanel(panel: string, text: string, fact?: Said): Omit<FeedLine, "at">
   );
 }
 
-/** Who set a fact, as a line's lead ("Captain · "); none when the app did. */
+/**
+ * Who set a fact, as a line's lead ("Captain · "); none when the app did. The
+ * lead fills a blank of the line's own fact, and a fill holds one level, so
+ * the panel it names is the title as written, never the title's fact.
+ */
 export function byWho(actor: string | undefined, panel?: string): string | SaidPart {
   return actor === "captain"
     ? panel
@@ -233,7 +247,10 @@ export function feedLineFrom(event: FmEvent): Omit<FeedLine, "at"> | null {
         "info",
         event.actor === "captain"
           ? event.panel
-            ? said("feedCaptainSetInPanel", { text: event.text, panel: event.panel })
+            ? said("feedCaptainSetInPanel", {
+                text: event.text,
+                panel: panelFill(event.panel, event.panelSaid),
+              })
             : said("feedCaptainSet", { text: event.text })
           : event.actor
             ? said("feedFirstMateSet", { text: event.text })
@@ -264,7 +281,11 @@ export function feedLineFrom(event: FmEvent): Omit<FeedLine, "at"> | null {
       // (delivery rigor phase 3); a derived rigor is the default and says
       // nothing here.
       if (event.panel && (event.said || event.description))
-        return inPanel(event.panel, event.description ?? "", event.said);
+        return inPanel(
+          panelFill(event.panel, event.panelSaid),
+          event.description ?? "",
+          event.said,
+        );
       if (event.said)
         return { kind: "info", text: event.description ?? englishOf(event.said), said: event.said };
       if (event.description) return { kind: "info", text: event.description };
@@ -285,7 +306,8 @@ export function feedLineFrom(event: FmEvent): Omit<FeedLine, "at"> | null {
       );
     }
     case "repo_runs_on":
-      if (event.panel) return inPanel(event.panel, event.text, event.said);
+      if (event.panel)
+        return inPanel(panelFill(event.panel, event.panelSaid), event.text, event.said);
       return { kind: "info", text: event.text, ...(event.said ? { said: event.said } : {}) };
     case "repo_unregistered":
       return line(

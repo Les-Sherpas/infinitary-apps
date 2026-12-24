@@ -1,4 +1,5 @@
 import * as m from "./i18n/messages.generated.ts";
+import { type SaidPart, saidPart } from "./i18n/said.ts";
 import type { PanelCommandId } from "./keyboard.ts";
 import type { BuiltinFramePanel } from "./plugins/frameLib.ts";
 
@@ -22,6 +23,29 @@ export const APP_PANEL_TITLE_WORDS: Readonly<Record<BuiltinFramePanel, () => str
 export function appPanelTitleWords(id: string): (() => string) | undefined {
   return Object.hasOwn(APP_PANEL_TITLE_WORDS, id)
     ? APP_PANEL_TITLE_WORDS[id as BuiltinFramePanel]
+    : undefined;
+}
+
+/**
+ * The same titles as saved facts (docs/i18n.md, "Saved facts"), for a line
+ * saved now and read later, such as Activity's line for a change the captain
+ * made in one of these panels, which its reader words in its own language.
+ * Written out by name rather than read from the table above, so a bundle
+ * that words a title keeps only that title's message; `appPanelWords.test.ts`
+ * holds each fact to the table's words.
+ */
+export const APP_PANEL_TITLE_SAID: Readonly<Record<BuiltinFramePanel, SaidPart>> = {
+  activity: saidPart("panelTitleActivity"),
+  automation: saidPart("panelTitleAutomation"),
+  knowledge: saidPart("panelTitleKnowledge"),
+  now: saidPart("panelTitleTasks"),
+  "batches-panel": saidPart("panelTitleBatches"),
+};
+
+/** One of the app's own panels' title as a saved fact, by the panel's id; none for any other panel. */
+export function appPanelTitleSaid(id: string): SaidPart | undefined {
+  return Object.hasOwn(APP_PANEL_TITLE_SAID, id)
+    ? APP_PANEL_TITLE_SAID[id as BuiltinFramePanel]
     : undefined;
 }
 
