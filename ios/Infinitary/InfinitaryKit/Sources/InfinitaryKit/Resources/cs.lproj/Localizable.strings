@@ -5285,9 +5285,9 @@
 "settingsDecisionUseAwakeName" = "Bránit uspání počítače, dokud pracuje";
 "settingsDecisionUseAwakeReads" = "Když na počítači pracuje vaše posádka, počítač připojený k napájení neusne, pokud vaše trvalé zásady neříkají jinak. Čte vaše trvalé zásady, místní čas a to, zda je daný počítač připojený k napájení, nebo běží na baterii.";
 "settingsDecisionUseCardReaderChoice" = "Člen posádky uvidí, která hodnocení karta nesplnila, a rozhodne, zda ji přepíše; karta se nikdy nezadržuje. Můžete to kdykoli vypnout.";
-"settingsDecisionUseCardReaderCost" = "Dvě krátké otázky na kartu. Když odpovídají vaše vlastní modely, trvá to pokaždé pár sekund a stojí to trochu z limitu vašeho tarifu.";
+"settingsDecisionUseCardReaderCost" = "Tři krátké otázky na kartu. Když odpovídají vaše vlastní modely, trvá to pokaždé pár sekund a stojí to trochu z limitu vašeho tarifu.";
 "settingsDecisionUseCardReaderName" = "Kontrola čitelnosti karet";
-"settingsDecisionUseCardReaderReads" = "Když vám člen posádky ukáže kartu, dozví se, zda jsou její věty krátké a zda její úvod říká, co pro vás znamená, takže ji může přepsat dřív, než se budete muset ptát. Čte nadpis karty a její otevřený text.";
+"settingsDecisionUseCardReaderReads" = "Když vám člen posádky ukáže kartu, dozví se, zda jsou její věty krátké, zda její úvod říká, čeho se týká a v jakém stavu ta práce je, a zda říká, co bude dál, takže kartu může přepsat dřív, než se budete muset ptát. Čte nadpis karty a její otevřený text.";
 "settingsDecisionUseCardReaderShared" = "Nadpis a otevřený text každé karty, kterou vám člen posádky ukáže, jdou modelu, který odpovídá na rozhodnutí.";
 "settingsDecisionUseComputerName" = "Vybírat počítač pro novou práci";
 "settingsDecisionUseComputerReads" = "Když může nový úkol spustit víc počítačů, spustí se tam, kam ukazují vaše trvalé zásady, nebo počká na počítač, který povolují. Čte název, cíl a prioritu úkolu, vaše trvalé zásady a volnou kapacitu a modely každého počítače.";
@@ -5334,9 +5334,15 @@
 "settingsDecisionsAnswerEventUnrelated" = "zjevně nesouvisí";
 "settingsDecisionsAnswerJobInside" = "v rámci povolené úlohy";
 "settingsDecisionsAnswerJobOutside" = "mimo povolenou úlohu";
+"settingsDecisionsAnswerNextStepSays" = "říká, co bude dál";
+"settingsDecisionsAnswerNextStepUnsaid" = "další krok neuveden";
+"settingsDecisionsAnswerNextStepUnsure" = "další krok: nelze určit";
 "settingsDecisionsAnswerOpeningSays" = "úvod říká, oč jde";
 "settingsDecisionsAnswerOpeningUnsaid" = "úvod neříká, oč jde";
 "settingsDecisionsAnswerOpeningUnsure" = "úvod: nelze určit";
+"settingsDecisionsAnswerOrientedSays" = "úvod říká, čeho se týká";
+"settingsDecisionsAnswerOrientedUnsaid" = "úvod neříká, čeho se týká";
+"settingsDecisionsAnswerOrientedUnsure" = "čeho se týká: nelze určit";
 "settingsDecisionsAnswerProposeNothing" = "není co navrhnout";
 "settingsDecisionsAnswerProposeWorth" = "stojí za návrh";
 "settingsDecisionsAnswerResetUse" = "uplatnit uložený reset";

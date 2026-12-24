@@ -36,7 +36,7 @@ export function gateYesWords(allowance: string): string {
  */
 export function noReasonWords(why: string): string {
   // i18n-exempt: served to the crewmate as a tool answer
-  return `Not sent: ${why}. It asks on the app's approval card, which shows your reason, so call ${appTool("github_write")} again with reason saying why it is needed. Nothing was kept or sent.`;
+  return `Not sent: ${why}. It asks on the app's approval card, which shows your reason, so call ${appTool("github_write")} again with reason saying what it does and why, for a captain who has forgotten the task, naming any choice of theirs it changes. Nothing was kept or sent.`;
 }
 
 /** What a kept write's answer adds when the call offered standing words the card cannot carry. */

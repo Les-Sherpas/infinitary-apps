@@ -165880,37 +165880,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsDecisionUseCardReaderCost() {
     switch (currentLanguage()) {
       case "ar":
-        return `سؤالان قصيران لكل بطاقة. وحين تجيب نماذجك أنت، يستغرق ذلك بضع ثوانٍ وقدرًا قليلًا من رصيد باقتك في كل مرة.`;
+        return `ثلاثة أسئلة قصيرة لكل بطاقة. وحين تجيب نماذجك أنت، يستغرق ذلك بضع ثوانٍ وقدرًا قليلًا من رصيد باقتك في كل مرة.`;
       case "cs":
-        return `Dvě krátké otázky na kartu. Když odpovídají vaše vlastní modely, trvá to pokaždé pár sekund a stojí to trochu z limitu vašeho tarifu.`;
+        return `Tři krátké otázky na kartu. Když odpovídají vaše vlastní modely, trvá to pokaždé pár sekund a stojí to trochu z limitu vašeho tarifu.`;
       case "de":
-        return `Zwei kurze Fragen pro Karte. Wenn deine eigenen Modelle antworten, dauert das jedes Mal ein paar Sekunden und kostet etwas vom Kontingent deines Tarifs.`;
+        return `Drei kurze Fragen pro Karte. Wenn deine eigenen Modelle antworten, dauert das jedes Mal ein paar Sekunden und kostet etwas vom Kontingent deines Tarifs.`;
       case "es":
-        return `Dos preguntas breves por tarjeta. Si responden tus propios modelos, cada vez tarda unos segundos y gasta un poco de la asignación de tu plan.`;
+        return `Tres preguntas breves por tarjeta. Si responden tus propios modelos, cada vez tarda unos segundos y gasta un poco de la asignación de tu plan.`;
       case "fr":
-        return `Deux courtes questions par carte. Si vos propres modèles répondent, cela prend chaque fois quelques secondes et un peu de l’allocation de votre forfait.`;
+        return `Trois courtes questions par carte. Si vos propres modèles répondent, cela prend chaque fois quelques secondes et un peu de l’allocation de votre forfait.`;
       case "ja":
-        return `カードごとに短い質問を2つ行います。あなた自身のモデルが答える場合、毎回数秒とプランの利用枠を少し使います。`;
+        return `カードごとに短い質問を3つ行います。あなた自身のモデルが答える場合、毎回数秒とプランの利用枠を少し使います。`;
       case "ko":
-        return `카드마다 짧은 질문 두 개를 해요. 내 모델이 답하면 매번 몇 초와 사용 한도를 조금 써요.`;
+        return `카드마다 짧은 질문 세 개를 해요. 내 모델이 답하면 매번 몇 초와 사용 한도를 조금 써요.`;
       case "pl":
-        return `Dwa krótkie pytania na kartę. Gdy odpowiadają twoje własne modele, zajmuje to za każdym razem kilka sekund i zużywa odrobinę limitu twojego planu.`;
+        return `Trzy krótkie pytania na kartę. Gdy odpowiadają twoje własne modele, zajmuje to za każdym razem kilka sekund i zużywa odrobinę limitu twojego planu.`;
       case "pt-BR":
-        return `Duas perguntas curtas por cartão. Com seus próprios modelos respondendo, isso leva alguns segundos e um pouco da franquia do seu plano a cada vez.`;
+        return `Três perguntas curtas por cartão. Com seus próprios modelos respondendo, isso leva alguns segundos e um pouco da franquia do seu plano a cada vez.`;
       case "ru":
-        return `Два коротких вопроса на карточку. Когда отвечают ваши модели, каждый раз это занимает несколько секунд и немного лимита вашего тарифа.`;
+        return `Три коротких вопроса на карточку. Когда отвечают ваши модели, каждый раз это занимает несколько секунд и немного лимита вашего тарифа.`;
       case "vi":
-        return `Hai câu hỏi ngắn cho mỗi thẻ. Khi dùng chính mô hình của bạn để trả lời, mỗi lần tốn vài giây và một ít hạn mức gói của bạn.`;
+        return `Ba câu hỏi ngắn cho mỗi thẻ. Khi dùng chính mô hình của bạn để trả lời, mỗi lần tốn vài giây và một ít hạn mức gói của bạn.`;
       case "zh-Hans":
-        return `每张卡片两个简短问题。由你自己的模型回答时，每次需要几秒钟和少量套餐额度。`;
+        return `每张卡片三个简短问题。由你自己的模型回答时，每次需要几秒钟和少量套餐额度。`;
       case "zh-Hant":
-        return `每張卡片兩個簡短問題。由你自己的模型回答時，每次需要幾秒鐘和少量方案額度。`;
+        return `每張卡片三個簡短問題。由你自己的模型回答時，每次需要幾秒鐘和少量方案額度。`;
       case "en-XA":
-        return `[Ţŵö šĥöŕţ ǫûéšţîöñš þéŕ çáŕð. Ŵîţĥ ýöûŕ öŵñ ɱöðéļš áñšŵéŕîñĝ, ţĥáţ ţáķéš á ƒéŵ šéçöñðš áñð á ļîţţļé öƒ ýöûŕ þļáñ'š áļļöŵáñçé éáçĥ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥŕéé šĥöŕţ ǫûéšţîöñš þéŕ çáŕð. Ŵîţĥ ýöûŕ öŵñ ɱöðéļš áñšŵéŕîñĝ, ţĥáţ ţáķéš á ƒéŵ šéçöñðš áñð á ļîţţļé öƒ ýöûŕ þļáñ'š áļļöŵáñçé éáçĥ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Two short questions per card. With your own models answering, that takes a few seconds and a little of your plan's allowance each time.‬`;
+        return `‮Three short questions per card. With your own models answering, that takes a few seconds and a little of your plan's allowance each time.‬`;
     }
-    return `Two short questions per card. With your own models answering, that takes a few seconds and a little of your plan's allowance each time.`;
+    return `Three short questions per card. With your own models answering, that takes a few seconds and a little of your plan's allowance each time.`;
   }
   function settingsDecisionUseCardReaderName() {
     switch (currentLanguage()) {
@@ -165950,37 +165950,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsDecisionUseCardReaderReads() {
     switch (currentLanguage()) {
       case "ar":
-        return `حين يعرض عليك فرد من الطاقم بطاقة، يعرف هل جملها قصيرة وهل تقول بدايتها ما تعنيه لك، فيعيد كتابتها قبل أن تضطر إلى الطلب. ويقرأ لذلك عنوان البطاقة ونصها الظاهر.`;
+        return `حين يعرض عليك فرد من الطاقم بطاقة، يعرف هل جملها قصيرة، وهل تقول بدايتها موضوعها وأين وصل ذلك العمل، وهل تقول ما الذي سيحدث بعد ذلك، فيعيد كتابتها قبل أن تضطر إلى الطلب. ويقرأ لذلك عنوان البطاقة ونصها الظاهر.`;
       case "cs":
-        return `Když vám člen posádky ukáže kartu, dozví se, zda jsou její věty krátké a zda její úvod říká, co pro vás znamená, takže ji může přepsat dřív, než se budete muset ptát. Čte nadpis karty a její otevřený text.`;
+        return `Když vám člen posádky ukáže kartu, dozví se, zda jsou její věty krátké, zda její úvod říká, čeho se týká a v jakém stavu ta práce je, a zda říká, co bude dál, takže kartu může přepsat dřív, než se budete muset ptát. Čte nadpis karty a její otevřený text.`;
       case "de":
-        return `Wenn ein Crewmitglied dir eine Karte zeigt, erfährt es, ob die Sätze der Karte kurz sind und ihr Anfang sagt, was sie für dich bedeutet, damit es sie umschreiben kann, bevor du fragen musst. Gelesen werden Titel und offener Text der Karte.`;
+        return `Wenn ein Crewmitglied dir eine Karte zeigt, erfährt es, ob die Sätze der Karte kurz sind, ob ihr Anfang sagt, worum es geht und wo diese Arbeit steht, und ob sie sagt, was als Nächstes passiert, damit es die Karte umschreiben kann, bevor du fragen musst. Gelesen werden Titel und offener Text der Karte.`;
       case "es":
-        return `Cuando un tripulante te muestra una tarjeta, averigua si sus frases son cortas y si su comienzo dice lo que significa para ti, para que pueda reescribirla antes de que tengas que pedirlo. Para ello, lee el título y el texto abierto de la tarjeta.`;
+        return `Cuando un tripulante te muestra una tarjeta, averigua si sus frases son cortas, si su comienzo dice de qué trata y en qué punto está ese trabajo, y si dice qué pasa después, para que pueda reescribirla antes de que tengas que pedirlo. Para ello, lee el título y el texto abierto de la tarjeta.`;
       case "fr":
-        return `Quand un équipier vous montre une carte, il apprend si ses phrases sont courtes et si son début dit ce qu’elle signifie pour vous, pour qu’il puisse la réécrire avant que vous ayez à le demander. Pour cela, il lit le titre et le texte ouvert de la carte.`;
+        return `Quand un équipier vous montre une carte, il apprend si ses phrases sont courtes, si son début dit de quoi elle parle et où en est ce travail, et si elle dit ce qui se passe ensuite, pour qu’il puisse la réécrire avant que vous ayez à le demander. Pour cela, il lit le titre et le texte ouvert de la carte.`;
       case "ja":
-        return `乗組員がカードを見せるとき、カードの文が短いか、冒頭であなたにとっての意味を伝えているかを確かめるので、あなたが頼む前に書き直せます。カードのタイトルと表示されている本文を読み取ります。`;
+        return `乗組員がカードを見せるとき、カードの文が短いか、冒頭で何についてのカードかとその作業の現状を伝えているか、次に何が起きるかを伝えているかを確かめるので、あなたが頼む前に書き直せます。カードのタイトルと表示されている本文を読み取ります。`;
       case "ko":
-        return `선원이 카드를 보여 줄 때, 카드의 문장이 짧은지, 첫머리가 나에게 어떤 의미인지 말하는지 알아봐서, 내가 요청하기 전에 고쳐 쓸 수 있어요. 카드의 제목과 펼쳐진 본문을 읽어요.`;
+        return `선원이 카드를 보여 줄 때, 카드의 문장이 짧은지, 첫머리가 무엇에 관한 카드인지와 그 작업이 어디까지 왔는지 말하는지, 다음에 무슨 일이 일어나는지 말하는지 알아봐서, 내가 요청하기 전에 고쳐 쓸 수 있어요. 카드의 제목과 펼쳐진 본문을 읽어요.`;
       case "pl":
-        return `Gdy członek załogi pokazuje ci kartę, dowiaduje się, czy jej zdania są krótkie, a początek mówi, co ona dla ciebie oznacza, więc może ją poprawić, zanim będziesz musieć o to prosić. Odczytuje tytuł karty i jej widoczny tekst.`;
+        return `Gdy członek załogi pokazuje ci kartę, dowiaduje się, czy jej zdania są krótkie, czy początek mówi, czego dotyczy i na jakim etapie jest ta praca, oraz czy mówi, co stanie się dalej, więc może ją poprawić, zanim będziesz musieć o to prosić. Odczytuje tytuł karty i jej widoczny tekst.`;
       case "pt-BR":
-        return `Quando um tripulante mostra um cartão, ele descobre se as frases do cartão são curtas e se o começo diz o que ele significa para você, para poder reescrevê-lo antes que você precise pedir. Para isso, lê o título e o texto aberto do cartão.`;
+        return `Quando um tripulante mostra um cartão, ele descobre se as frases do cartão são curtas, se o começo diz do que ele trata e em que ponto está esse trabalho, e se diz o que acontece depois, para poder reescrevê-lo antes que você precise pedir. Para isso, lê o título e o texto aberto do cartão.`;
       case "ru":
-        return `Когда член экипажа показывает вам карточку, он узнаёт, короткие ли в ней предложения и говорит ли её начало, что она значит для вас, — так он может переписать её раньше, чем вам придётся просить. Читает заголовок карточки и текст, который виден сразу.`;
+        return `Когда член экипажа показывает вам карточку, он узнаёт, короткие ли в ней предложения, говорит ли её начало, о чём она и на каком этапе эта работа, и говорит ли она, что будет дальше, — так он может переписать её раньше, чем вам придётся просить. Читает заголовок карточки и текст, который виден сразу.`;
       case "vi":
-        return `Khi thủy thủ đưa ra một thẻ, tính năng này kiểm tra xem câu chữ có ngắn gọn và phần mở đầu có nói rõ ý nghĩa đối với bạn không, để thủy thủ có thể viết lại trước khi bạn phải hỏi. Nó đọc tiêu đề và nội dung mở của thẻ.`;
+        return `Khi thủy thủ đưa ra một thẻ, tính năng này kiểm tra xem câu chữ có ngắn gọn không, phần mở đầu có nói thẻ nói về việc gì và việc đó đang ở đâu không, và thẻ có nói điều gì xảy ra tiếp theo không, để thủy thủ có thể viết lại trước khi bạn phải hỏi. Nó đọc tiêu đề và nội dung mở của thẻ.`;
       case "zh-Hans":
-        return `船员给你看卡片时，它会了解卡片的句子是否简短、开头是否说明了这对你意味着什么，这样船员可以在你开口之前改写。它会读取卡片的标题和展开的文字。`;
+        return `船员给你看卡片时，它会了解卡片的句子是否简短、开头是否说明卡片讲的是什么以及这项工作进展到哪里、是否说明接下来会发生什么，这样船员可以在你开口之前改写。它会读取卡片的标题和展开的文字。`;
       case "zh-Hant":
-        return `船員給你看卡片時，它會了解卡片的句子是否簡短、開頭是否說明了這對你意味著什麼，這樣船員可以在你開口之前改寫。它會讀取卡片的標題和展開的文字。`;
+        return `船員給你看卡片時，它會了解卡片的句子是否簡短、開頭是否說明卡片講的是什麼以及這項工作進展到哪裡、是否說明接下來會發生什麼，這樣船員可以在你開口之前改寫。它會讀取卡片的標題和展開的文字。`;
       case "en-XA":
-        return `[Ŵĥéñ á çŕéŵɱáţé šĥöŵš ýöû á çáŕð, îţ ļéáŕñš ŵĥéţĥéŕ ţĥé çáŕð'š šéñţéñçéš áŕé šĥöŕţ áñð îţš öþéñîñĝ šáýš ŵĥáţ îţ ɱéáñš ƒöŕ ýöû, šö îţ çáñ ŕéŵŕîţé öñé ƀéƒöŕé ýöû ĥáṽé ţö ášķ. Îţ ŕéáðš ţĥé çáŕð'š ţîţļé áñð öþéñ ţéẋţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ á çŕéŵɱáţé šĥöŵš ýöû á çáŕð, îţ ļéáŕñš ŵĥéţĥéŕ ţĥé çáŕð'š šéñţéñçéš áŕé šĥöŕţ, ŵĥéţĥéŕ îţš öþéñîñĝ šáýš ŵĥáţ îţ îš áƀöûţ áñð ŵĥéŕé ţĥáţ ŵöŕķ šţáñðš, áñð ŵĥéţĥéŕ îţ šáýš ŵĥáţ ĥáþþéñš ñéẋţ, šö îţ çáñ ŕéŵŕîţé ţĥé çáŕð ƀéƒöŕé ýöû ĥáṽé ţö ášķ. Îţ ŕéáðš ţĥé çáŕð'š ţîţļé áñð öþéñ ţéẋţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When a crewmate shows you a card, it learns whether the card's sentences are short and its opening says what it means for you, so it can rewrite one before you have to ask. It reads the card's title and open text.‬`;
+        return `‮When a crewmate shows you a card, it learns whether the card's sentences are short, whether its opening says what it is about and where that work stands, and whether it says what happens next, so it can rewrite the card before you have to ask. It reads the card's title and open text.‬`;
     }
-    return `When a crewmate shows you a card, it learns whether the card's sentences are short and its opening says what it means for you, so it can rewrite one before you have to ask. It reads the card's title and open text.`;
+    return `When a crewmate shows you a card, it learns whether the card's sentences are short, whether its opening says what it is about and where that work stands, and whether it says what happens next, so it can rewrite the card before you have to ask. It reads the card's title and open text.`;
   }
   function settingsDecisionUseCardReaderShared() {
     switch (currentLanguage()) {
@@ -167593,6 +167593,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `outside the allowed job`;
   }
+  function settingsDecisionsAnswerNextStepSays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقول ما سيحدث بعد ذلك`;
+      case "cs":
+        return `říká, co bude dál`;
+      case "de":
+        return `sagt, was als Nächstes passiert`;
+      case "es":
+        return `dice qué pasa después`;
+      case "fr":
+        return `dit ce qui se passe ensuite`;
+      case "ja":
+        return `次に何が起きるかを伝えている`;
+      case "ko":
+        return `다음에 일어날 일을 말함`;
+      case "pl":
+        return `mówi, co będzie dalej`;
+      case "pt-BR":
+        return `diz o que acontece depois`;
+      case "ru":
+        return `говорит, что будет дальше`;
+      case "vi":
+        return `nói rõ điều gì xảy ra tiếp theo`;
+      case "zh-Hans":
+        return `说明了接下来会怎样`;
+      case "zh-Hant":
+        return `說明了接下來會怎樣`;
+      case "en-XA":
+        return `[šáýš ŵĥáţ ĥáþþéñš ñéẋţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮says what happens next‬`;
+    }
+    return `says what happens next`;
+  }
+  function settingsDecisionsAnswerNextStepUnsaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة التالية غير مذكورة`;
+      case "cs":
+        return `další krok neuveden`;
+      case "de":
+        return `nächster Schritt fehlt`;
+      case "es":
+        return `no dice el siguiente paso`;
+      case "fr":
+        return `étape suivante non dite`;
+      case "ja":
+        return `次の一手を伝えていない`;
+      case "ko":
+        return `다음 단계를 말하지 않음`;
+      case "pl":
+        return `brak następnego kroku`;
+      case "pt-BR":
+        return `próximo passo não dito`;
+      case "ru":
+        return `следующий шаг не назван`;
+      case "vi":
+        return `chưa nói bước tiếp theo`;
+      case "zh-Hans":
+        return `没说下一步`;
+      case "zh-Hant":
+        return `沒說下一步`;
+      case "en-XA":
+        return `[ñéẋţ šţéþ ûñšáîð ~~~~~~]`;
+      case "ar-XB":
+        return `‮next step unsaid‬`;
+    }
+    return `next step unsaid`;
+  }
+  function settingsDecisionsAnswerNextStepUnsure() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة التالية: تعذّر الحكم`;
+      case "cs":
+        return `další krok: nelze určit`;
+      case "de":
+        return `nächster Schritt: keine klare Antwort`;
+      case "es":
+        return `siguiente paso: no se puede saber`;
+      case "fr":
+        return `étape suivante : impossible à dire`;
+      case "ja":
+        return `次の一手：判断できず`;
+      case "ko":
+        return `다음 단계: 판단할 수 없음`;
+      case "pl":
+        return `następny krok: nie da się ocenić`;
+      case "pt-BR":
+        return `próximo passo: não dá para saber`;
+      case "ru":
+        return `следующий шаг: не удалось определить`;
+      case "vi":
+        return `bước tiếp theo: không xác định được`;
+      case "zh-Hans":
+        return `下一步：无法判断`;
+      case "zh-Hant":
+        return `下一步：無法判斷`;
+      case "en-XA":
+        return `[ñéẋţ šţéþ: çáñ'ţ ţéļļ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮next step: can't tell‬`;
+    }
+    return `next step: can't tell`;
+  }
   function settingsDecisionsAnswerOpeningSays() {
     switch (currentLanguage()) {
       case "ar":
@@ -167697,6 +167802,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮opening: can't tell‬`;
     }
     return `opening: can't tell`;
+  }
+  function settingsDecisionsAnswerOrientedSays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البداية تقول موضوعها`;
+      case "cs":
+        return `úvod říká, čeho se týká`;
+      case "de":
+        return `Anfang sagt, worum es geht`;
+      case "es":
+        return `el comienzo dice de qué trata`;
+      case "fr":
+        return `le début dit de quoi il s’agit`;
+      case "ja":
+        return `冒頭で何の話かを伝えている`;
+      case "ko":
+        return `첫머리가 무엇에 관한 것인지 말함`;
+      case "pl":
+        return `początek mówi, czego dotyczy`;
+      case "pt-BR":
+        return `o começo diz do que se trata`;
+      case "ru":
+        return `начало говорит, о чём речь`;
+      case "vi":
+        return `phần mở đầu nói rõ việc gì`;
+      case "zh-Hans":
+        return `开头说明了是什么事`;
+      case "zh-Hant":
+        return `開頭說明了是什麼事`;
+      case "en-XA":
+        return `[öþéñîñĝ šáýš ŵĥáţ îţ'š áƀöûţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮opening says what it's about‬`;
+    }
+    return `opening says what it's about`;
+  }
+  function settingsDecisionsAnswerOrientedUnsaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البداية لا تقول موضوعها`;
+      case "cs":
+        return `úvod neříká, čeho se týká`;
+      case "de":
+        return `Anfang sagt nicht, worum es geht`;
+      case "es":
+        return `el comienzo no dice de qué trata`;
+      case "fr":
+        return `le début ne dit pas de quoi il s’agit`;
+      case "ja":
+        return `冒頭で何の話かを伝えていない`;
+      case "ko":
+        return `첫머리가 무엇에 관한 것인지 말하지 않음`;
+      case "pl":
+        return `początek nie mówi, czego dotyczy`;
+      case "pt-BR":
+        return `o começo não diz do que se trata`;
+      case "ru":
+        return `начало не говорит, о чём речь`;
+      case "vi":
+        return `phần mở đầu chưa nói rõ việc gì`;
+      case "zh-Hans":
+        return `开头没说明是什么事`;
+      case "zh-Hant":
+        return `開頭沒說明是什麼事`;
+      case "en-XA":
+        return `[öþéñîñĝ ðöéšñ'ţ šáý ŵĥáţ îţ'š áƀöûţ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮opening doesn't say what it's about‬`;
+    }
+    return `opening doesn't say what it's about`;
+  }
+  function settingsDecisionsAnswerOrientedUnsure() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الموضوع: تعذّر الحكم`;
+      case "cs":
+        return `čeho se týká: nelze určit`;
+      case "de":
+        return `Worum es geht: keine klare Antwort`;
+      case "es":
+        return `de qué trata: no se puede saber`;
+      case "fr":
+        return `de quoi il s’agit : impossible à dire`;
+      case "ja":
+        return `何の話か：判断できず`;
+      case "ko":
+        return `무엇에 관한 것인지: 판단할 수 없음`;
+      case "pl":
+        return `czego dotyczy: nie da się ocenić`;
+      case "pt-BR":
+        return `do que se trata: não dá para saber`;
+      case "ru":
+        return `о чём речь: не удалось определить`;
+      case "vi":
+        return `việc gì: không xác định được`;
+      case "zh-Hans":
+        return `是什么事：无法判断`;
+      case "zh-Hant":
+        return `是什麼事：無法判斷`;
+      case "en-XA":
+        return `[ŵĥáţ îţ'š áƀöûţ: çáñ'ţ ţéļļ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮what it's about: can't tell‬`;
+    }
+    return `what it's about: can't tell`;
   }
   function settingsDecisionsAnswerProposeNothing() {
     switch (currentLanguage()) {
@@ -298419,9 +298629,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsAnswerEventUnrelated,
     settingsDecisionsAnswerJobInside,
     settingsDecisionsAnswerJobOutside,
+    settingsDecisionsAnswerNextStepSays,
+    settingsDecisionsAnswerNextStepUnsaid,
+    settingsDecisionsAnswerNextStepUnsure,
     settingsDecisionsAnswerOpeningSays,
     settingsDecisionsAnswerOpeningUnsaid,
     settingsDecisionsAnswerOpeningUnsure,
+    settingsDecisionsAnswerOrientedSays,
+    settingsDecisionsAnswerOrientedUnsaid,
+    settingsDecisionsAnswerOrientedUnsure,
     settingsDecisionsAnswerProposeNothing,
     settingsDecisionsAnswerProposeWorth,
     settingsDecisionsAnswerResetUse,
@@ -305905,9 +306121,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsAnswerEventUnrelated": [],
     "settingsDecisionsAnswerJobInside": [],
     "settingsDecisionsAnswerJobOutside": [],
+    "settingsDecisionsAnswerNextStepSays": [],
+    "settingsDecisionsAnswerNextStepUnsaid": [],
+    "settingsDecisionsAnswerNextStepUnsure": [],
     "settingsDecisionsAnswerOpeningSays": [],
     "settingsDecisionsAnswerOpeningUnsaid": [],
     "settingsDecisionsAnswerOpeningUnsure": [],
+    "settingsDecisionsAnswerOrientedSays": [],
+    "settingsDecisionsAnswerOrientedUnsaid": [],
+    "settingsDecisionsAnswerOrientedUnsure": [],
     "settingsDecisionsAnswerProposeNothing": [],
     "settingsDecisionsAnswerProposeWorth": [],
     "settingsDecisionsAnswerResetUse": [],

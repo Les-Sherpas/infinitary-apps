@@ -6368,9 +6368,9 @@
     <string name="settingsDecisionUseAwakeName">Mantener una computadora despierta mientras trabaja</string>
     <string name="settingsDecisionUseAwakeReads">Mientras tu tripulación trabaja en una computadora, esta se mantiene despierta si está enchufada, salvo que tus directrices permanentes digan otra cosa. Para ello, lee tus directrices permanentes, la hora local y si esa computadora está enchufada o usa la batería.</string>
     <string name="settingsDecisionUseCardReaderChoice">El tripulante ve qué lecturas no pasaron y decide si reescribe la tarjeta; nunca se retiene una tarjeta. Desactívalo cuando quieras.</string>
-    <string name="settingsDecisionUseCardReaderCost">Dos preguntas breves por tarjeta. Si responden tus propios modelos, cada vez tarda unos segundos y gasta un poco de la asignación de tu plan.</string>
+    <string name="settingsDecisionUseCardReaderCost">Tres preguntas breves por tarjeta. Si responden tus propios modelos, cada vez tarda unos segundos y gasta un poco de la asignación de tu plan.</string>
     <string name="settingsDecisionUseCardReaderName">Revisión de lectura en las tarjetas</string>
-    <string name="settingsDecisionUseCardReaderReads">Cuando un tripulante te muestra una tarjeta, averigua si sus frases son cortas y si su comienzo dice lo que significa para ti, para que pueda reescribirla antes de que tengas que pedirlo. Para ello, lee el título y el texto abierto de la tarjeta.</string>
+    <string name="settingsDecisionUseCardReaderReads">Cuando un tripulante te muestra una tarjeta, averigua si sus frases son cortas, si su comienzo dice de qué trata y en qué punto está ese trabajo, y si dice qué pasa después, para que pueda reescribirla antes de que tengas que pedirlo. Para ello, lee el título y el texto abierto de la tarjeta.</string>
     <string name="settingsDecisionUseCardReaderShared">El título y el texto abierto de cada tarjeta que te muestra un tripulante van al modelo que responde las decisiones.</string>
     <string name="settingsDecisionUseComputerName">Elegir una computadora para el trabajo nuevo</string>
     <string name="settingsDecisionUseComputerReads">Cuando más de una computadora puede ejecutar una tarea nueva, empieza donde indican tus directrices permanentes o espera a una computadora que permitan. Para ello, lee el título, el objetivo y la prioridad de la tarea, tus directrices permanentes y la capacidad libre y los modelos de cada computadora.</string>
@@ -6417,9 +6417,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">claramente sin relación</string>
     <string name="settingsDecisionsAnswerJobInside">dentro del trabajo permitido</string>
     <string name="settingsDecisionsAnswerJobOutside">fuera del trabajo permitido</string>
+    <string name="settingsDecisionsAnswerNextStepSays">dice qué pasa después</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">no dice el siguiente paso</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">siguiente paso: no se puede saber</string>
     <string name="settingsDecisionsAnswerOpeningSays">el comienzo dice lo que significa</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">el comienzo no dice lo que significa</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">comienzo: no se puede saber</string>
+    <string name="settingsDecisionsAnswerOrientedSays">el comienzo dice de qué trata</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">el comienzo no dice de qué trata</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">de qué trata: no se puede saber</string>
     <string name="settingsDecisionsAnswerProposeNothing">nada que proponer</string>
     <string name="settingsDecisionsAnswerProposeWorth">vale la pena proponer</string>
     <string name="settingsDecisionsAnswerResetUse">usar un restablecimiento guardado</string>
