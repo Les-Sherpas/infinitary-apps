@@ -43,7 +43,8 @@ import { GENERATE_IMAGE_TOOL } from "./generateImageTool";
 import { READER_USE_INTEGRATION_TOOL, readerIntegrationsToolFor } from "./integrationTools";
 import { capturePanelToolFor, LINT_PANEL_TOOL, placePanelToolFor } from "./panelTools";
 import { SQL_TOOL } from "./sqlTool";
-import { SHORT_TITLE_DESCRIPTION, TASK_MARKERS_DESCRIPTION, TASKS_QUERY_TOOL } from "./taskTools";
+import { MARKERS_PARAM } from "./taskMarkerTools";
+import { SHORT_TITLE_DESCRIPTION, TASKS_QUERY_TOOL } from "./taskTools";
 import { keepValidationEvidence } from "./validationEvidence";
 import { WEB_READ_TOOL } from "./webReadTool";
 import { WEB_SEARCH_TOOL } from "./webSearchTool";
@@ -220,7 +221,7 @@ export function fileFollowupToolFor(mode?: AppToolWordsMode) {
           description: "Older word for offer: reproduce or plan.",
         }),
       ),
-      markers: Type.Optional(Type.Array(Type.String(), { description: TASK_MARKERS_DESCRIPTION })),
+      markers: Type.Optional(MARKERS_PARAM),
     }),
     bind: ({ onFollowup }) =>
       onFollowup &&

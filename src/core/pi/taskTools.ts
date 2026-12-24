@@ -30,7 +30,7 @@ import {
 import type { TaskLinkType } from "../storage/taskLinkStore";
 import type { TaskStartPolicy, TaskStatus } from "../storage/taskRecords";
 import { parsePlanChanges } from "../tasks/planChain";
-import { MARKER_MAX_CHARS, MARKERS_MAX, markerRefusal, markersRefusal } from "../tasks/taskMarkers";
+import { markersRefusal } from "../tasks/taskMarkers";
 import {
   TASK_QUERY_DEFAULT_LIMIT,
   TASK_QUERY_MAX_LIMIT,
@@ -57,6 +57,7 @@ import {
   parseTaskEntries,
   taskEntryReads,
 } from "./taskEntryPages";
+import { MARKER_QUERY_PARAMETERS, MARKERS_PARAM, markerQueryRefusal } from "./taskMarkerTools";
 import { packWindowPage, renderWindowTasks, windowRowThatFits } from "./windowPages";
 
 /**
@@ -267,9 +268,6 @@ const TAGS_PARAM = Type.Array(Type.String(), {
 /** A task's short title as every tool that writes a title asks for it (docs/task-record.md). */
 export const SHORT_TITLE_DESCRIPTION = `Its name in at most ${SHORT_TITLE_WORDS} words and ${SHORT_TITLE_MAX} chars, in the title's language, where a label holds only a few words, such as "Bridge alpha". Write one with every title.`;
 
-/** A task's markers as every tool that sets them asks for them (docs/task-record.md, "A task's markers"). */
-export const TASK_MARKERS_DESCRIPTION = `Short strings later work finds this task by, as your instructions name them, such as item:2065: 1 to ${MARKER_MAX_CHARS} printable ASCII characters each, no spaces, at most ${MARKERS_MAX}.`;
-
 export function createTaskTools(delegate: TaskToolsDelegate) {
   const tagsOf = (task: string, names: string[]): string =>
     delegate.tags ? delegate.tags({ task, names }) : "Tags are not available here.";
@@ -376,7 +374,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       branch: Type.Optional(Type.String({ description: "As spawn_crewmate's branch." })),
       into: Type.Optional(Type.String({ description: "As spawn_crewmate's into." })),
       tags: Type.Optional(TAGS_PARAM),
-      markers: Type.Optional(Type.Array(Type.String(), { description: TASK_MARKERS_DESCRIPTION })),
+      markers: Type.Optional(MARKERS_PARAM),
     }),
     run: async (params) => {
       // Automatic creation must not turn an undeclared graph into independent work (INF-143).
@@ -1437,15 +1435,7 @@ const TASKS_QUERY_PARAMETERS = {
         "true lists only side-effect tasks, which wait to act when work ends; false none",
     }),
   ),
-  marker: Type.Optional(
-    Type.String({
-      description:
-        "List tasks carrying this whole marker, or carrying on a closed task's that does; rows name the markers that found them",
-    }),
-  ),
-  marker_prefix: Type.Optional(
-    Type.String({ description: "As marker, for every marker starting with this prefix" }),
-  ),
+  ...MARKER_QUERY_PARAMETERS,
   // A commands session reads this description as --limit's placeholder (64 characters at most):
   // shown only <limit>, sessions sent 1,200 and 200,000 and were refused.
   limit: Type.Optional(
@@ -1615,17 +1605,8 @@ function tasksQueryRun(
       return { text: LIST_PAGING_RESTART };
     const window = params.next === undefined ? windowParams(params) : undefined;
     if (window && "refused" in window) return { text: window.refused };
-    if (params.marker !== undefined || params.marker_prefix !== undefined) {
-      if (params.key || params.field || params.projects)
-        return { text: "marker and marker_prefix apply only to task lists." };
-      if (params.marker !== undefined && params.marker_prefix !== undefined)
-        return { text: "Give marker or marker_prefix, not both." };
-      const refused =
-        params.marker !== undefined
-          ? markerRefusal(params.marker)
-          : markerRefusal(params.marker_prefix ?? "", "marker prefix");
-      if (refused) return { text: refused };
-    }
+    const markerRefused = markerQueryRefusal(params);
+    if (markerRefused) return { text: markerRefused };
     if (params.next !== undefined && params.skip !== undefined)
       return { text: "next continues a list; give it without skip." };
     const listing = !params.key && !params.field && !params.projects;
