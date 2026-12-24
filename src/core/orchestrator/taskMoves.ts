@@ -123,6 +123,8 @@ export class TaskMoves {
   private readonly switches = new Map<string, { run: Promise<void>; view: ModelSwitchView }>();
   /** Switches the record's Switch now asked, whose work carries on once reopened (`switchNowAsked`). */
   private readonly carrying = new Set<string>();
+  /** A waiting carry-on move whose account way runs now (`carryOnWaiting`). */
+  private readonly carriedOn = new Map<string, Promise<void>>();
   private readonly computers: ComputerMoves;
   readonly eligibility: ComputerMoveEligibility;
   private readonly reroutes: ModelReroutes;
@@ -248,7 +250,7 @@ export class TaskMoves {
   async planMove(taskId: string, model?: string, level?: Slot, mode?: "carry-on") {
     const source = this.modelMoveSource(taskId);
     if ("refused" in source) return source;
-    const prepared = await this.prepareMoveRoute(taskId, source.record);
+    const prepared = await this.prepareMoveRoute(taskId, source.record, model === undefined);
     return this.preparedMove(
       taskId,
       { model, level, ...(mode ? { carryOn: true as const } : {}) },
@@ -260,15 +262,18 @@ export class TaskMoves {
    * The route options every move of a started task prepares: the sign-ins
    * where it runs, pictures its brief carries, and for a review the rule R9
    * placement away from its builder's provider, as a reopen and an account
-   * switch prepare it (docs/routing.md, "Which model reviews").
+   * switch prepare it (docs/routing.md, "Which model reviews"). A move to a
+   * named model is placed by R0 alone (`placed` false): the router labels any
+   * route given `avoidProvider` R9, which would drop its "You asked for this
+   * model" line.
    */
-  private async prepareMoveRoute(taskId: string, record: TaskRecord) {
+  private async prepareMoveRoute(taskId: string, record: TaskRecord, placed = true) {
     const router = this.options.router;
     if (!router) return undefined;
     const pool = await this.poolWhere(taskId);
     const images = briefCarriesPictures(this.options.tasks, taskId, record.shape ?? undefined);
     const shape = this.host.queuedShape(record);
-    const builder = shape.kind === "review" ? shape.basis : undefined;
+    const builder = placed && shape.kind === "review" ? shape.basis : undefined;
     const avoidProvider = builder ? router.servedProvider(builder) : undefined;
     return router.prepare({
       ...(pool ? { pool } : {}),
@@ -378,7 +383,7 @@ export class TaskMoves {
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
     const handle = `${record.key || record.id} "${record.title}"`;
     const ok = { ok: true as const, text: `${handle} switches once its turn ends.` };
-    if (this.switches.has(taskId)) return ok;
+    if (this.switches.has(taskId) || this.carriedOn.has(taskId)) return ok;
     if (!record.shape?.model_switch) return { ok: false, text: noSwitchWaiting(handle) };
     this.carrying.add(taskId);
     if (this.host.runtime(taskId)?.turn.busy) {
@@ -392,11 +397,28 @@ export class TaskMoves {
   }
 
   async requestMove(taskId: string, ask: MoveAsk): Promise<Answer> {
-    if (ask.carryOn) {
-      const switched = await this.carryOnAccount(taskId);
-      if (switched) return switched;
+    const to = ask.carryOn ? this.carryOnTarget(taskId) : undefined;
+    if (to && this.host.runtime(taskId)?.turn.busy) return this.carryOnAfterTurn(taskId, ask);
+    if (to) {
+      const switched = await this.carryOnAccount(taskId, ask, to);
+      if (switched.ok) return switched;
     }
     return this.requestPreparedMove(taskId, ask, await this.planAsked(taskId, ask));
+  }
+
+  /**
+   * A carry-on move asked mid-turn whose account way has an account now:
+   * it waits on the record as any switch does, so a quit keeps it, and its
+   * run then tries both ways again (`runWaitingSwitch`).
+   */
+  private carryOnAfterTurn(taskId: string, ask: MoveAsk): Answer {
+    const record = this.options.tasks.get(taskId);
+    if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
+    const handle = `${record.key || record.id} "${record.title}"`;
+    if (this.alreadyMoving(taskId, record))
+      return { ok: false, text: `${handle} is already moving.` };
+    this.waitForTurn(taskId, ask, undefined);
+    return { ok: true, text: `${handle} carries on at its level once its crewmate's turn ends.` };
   }
 
   private planAsked(taskId: string, ask: MoveAsk) {
@@ -406,24 +428,66 @@ export class TaskMoves {
   /**
    * A carry-on move's first way (docs/task-record.md, "Carrying on at the
    * same level"): another account of the provider the task's newest routing
-   * row chose, serving that model now with room, takes it on the same model
-   * and conversation (`switchAccount`). Undefined when no such account
-   * exists, so the move routes the task's own shape instead.
+   * row chose, serving that model now with room. Undefined when none does,
+   * so the move routes the task's own shape instead.
    */
-  private async carryOnAccount(taskId: string): Promise<Answer | undefined> {
+  private carryOnTarget(taskId: string): string | undefined {
     const routed = this.options.router?.servedChoice(taskId);
     const from = this.host.boundAccount(taskId);
     if (!routed || !from) return undefined;
-    const to = this.options.accounts?.runOutTarget?.(
+    return this.options.accounts?.runOutTarget?.(
       taskId,
       routed.model.provider,
       from,
       routed.model.id,
     );
-    if (!to) return undefined;
-    const switched = await this.switchAccount(taskId, to, { queueIfBusy: true });
-    const text = englishOf(switched.said);
-    return switched.ok ? { ok: true, text } : { ok: false, text };
+  }
+
+  /** The account way itself, on the same model and conversation (`switchAccount`), as the asker's move. */
+  private async carryOnAccount(
+    taskId: string,
+    ask: MoveAsk,
+    to: string,
+    deliver = true,
+  ): Promise<Answer> {
+    const asked = { by: ask.by, ...(ask.keepCrashHold ? { keepCrashHold: true as const } : {}) };
+    const switched = await this.switchAccount(taskId, to, {
+      asked,
+      ...(deliver ? {} : { deliver: false as const }),
+    });
+    return { ok: switched.ok, text: englishOf(switched.said) };
+  }
+
+  /**
+   * A carry-on move waiting on the record runs: the account way first, and
+   * routing when it finds no account or its switch is refused. Joined while
+   * its account way runs, so a second boundary never starts another.
+   */
+  private carryOnWaiting(taskId: string, ask: MoveAsk, waitingAt: number, deliver: boolean) {
+    const run = (async () => {
+      const to = this.carryOnTarget(taskId);
+      if (to) {
+        // Switch now's work carries on once reopened, as `switchNow` carries it.
+        const carries = this.carrying.has(taskId);
+        const switched = await this.carryOnAccount(taskId, ask, to, deliver && !carries);
+        if (switched.ok) {
+          this.carrying.delete(taskId);
+          const now = this.options.tasks.get(taskId)?.shape?.model_switch;
+          if (now?.at === waitingAt) this.options.tasks.placement.setModelSwitch(taskId, null);
+          const resumed = this.host.runtime(taskId);
+          if (carries && resumed && !this.host.laneHeld(taskId)) this.host.carryOn(resumed);
+          else if (carries && resumed && deliver) this.host.deliverPendingToTask(resumed);
+          return;
+        }
+      }
+      await this.runMove(taskId, ask, deliver);
+    })();
+    this.carriedOn.set(taskId, run);
+    const ended = () => {
+      if (this.carriedOn.get(taskId) === run) this.carriedOn.delete(taskId);
+    };
+    run.then(ended, ended);
+    return run;
   }
 
   private modelMoveSource(taskId: string): { record: TaskRecord } | { refused: string } {
@@ -541,10 +605,7 @@ export class TaskMoves {
       return { ok: false, text: `${handle} already moved off ${this.providerName(ask.from)}.` };
     const gone = this.offerGone(plan, ask);
     if (gone) return { ok: false, text: gone };
-    // A crossing to another computer carries the conversation between
-    // computers, so a switch waits for no turn there and is refused.
-    const crossing = record.shape?.computer_move && record.shape.computer_move.phase !== "waiting";
-    if (this.isMoving(taskId) || this.switches.has(taskId) || crossing)
+    if (this.alreadyMoving(taskId, record))
       return { ok: false, text: `${handle} is already moving.` };
     const to = `${this.host.modelName(choice)} on ${this.providerName(choice.provider)}`;
     const runtime = this.host.runtime(taskId);
@@ -557,6 +618,21 @@ export class TaskMoves {
       ok: true,
       text: `Moving ${handle} to ${to}; it keeps its key, branch and working copy.`,
     };
+  }
+
+  /**
+   * A move or switch under way, or a crossing to another computer, which
+   * carries the conversation between computers, so a switch waits for no
+   * turn there and is refused.
+   */
+  private alreadyMoving(taskId: string, record: TaskRecord): boolean {
+    const crossing = record.shape?.computer_move && record.shape.computer_move.phase !== "waiting";
+    return (
+      this.isMoving(taskId) ||
+      this.switches.has(taskId) ||
+      this.carriedOn.has(taskId) ||
+      crossing === true
+    );
   }
 
   /**
@@ -682,6 +758,7 @@ export class TaskMoves {
    */
   switchBeforeOpen(taskId: string): Promise<void> | undefined {
     if (this.switches.has(taskId)) return this.switches.get(taskId)?.run;
+    if (this.carriedOn.has(taskId)) return this.carriedOn.get(taskId);
     if (this.isMoving(taskId) || this.host.disposed()) return undefined;
     return this.options.tasks.get(taskId)?.shape?.model_switch
       ? this.runWaitingSwitch(taskId, false)
@@ -695,11 +772,13 @@ export class TaskMoves {
    * delivers its own rows passes false. A run already under way is joined.
    */
   runWaitingSwitch(taskId: string, deliver = true): Promise<void> {
-    const joined = this.switches.get(taskId);
-    if (joined) return joined.run;
+    const joined = this.switches.get(taskId)?.run ?? this.carriedOn.get(taskId);
+    if (joined) return joined;
     const waiting = this.options.tasks.get(taskId)?.shape?.model_switch;
     if (!waiting) return Promise.resolve();
-    return this.runMove(taskId, askOf(waiting), deliver);
+    const ask = askOf(waiting);
+    if (ask.carryOn) return this.carryOnWaiting(taskId, ask, waiting.at, deliver);
+    return this.runMove(taskId, ask, deliver);
   }
 
   /**

@@ -62,7 +62,11 @@ function startedOn(
   return id;
 }
 
-type Plan = { refused?: string; choice?: { provider: string; id: string } };
+type Plan = {
+  refused?: string;
+  choice?: { provider: string; id: string };
+  preview?: { reasons: string[] };
+};
 
 describe("a carry-on move never serves below the task's level", () => {
   // Every band of each Hard model and the Normal model spent or with room:
@@ -95,14 +99,16 @@ describe("a carry-on move never serves below the task's level", () => {
 });
 
 describe("a moved review never lands on its builder's provider while another provider's model at its level is above the near-floor", () => {
-  // Every band of the three Hard models, for each of the three moves: 81
-  // cases. The review runs on Copilot, its builder was served Grok. A move
-  // off its provider leaves Copilot, so only Codex counts as another
-  // provider it may land on there; the other moves may keep Copilot.
+  // Every band of the three Hard models, for each of the three moves and the
+  // record menu's Auto pick at Hard: 108 cases. The review runs on Copilot,
+  // its builder was served Grok. A move off its provider leaves Copilot, so
+  // only Codex counts as another provider it may land on there; the other
+  // moves and the menu may keep Copilot.
   it("goes to another provider's model above the near-floor whenever one is there", async () => {
     const { h, left } = world();
     const builder = startedOn(h, grok, { intelligence: "high", kind: "implement" });
     let cases = 0;
+    let placed = 0;
     for (const hard of bandsOf(3))
       for (const move of MOVES) {
         spend(left, hard);
@@ -116,9 +122,47 @@ describe("a moved review never lands on its builder's provider while another pro
         const elsewhere =
           (hard[1] as number) > CREW_NEAR_FLOOR_PERCENT ||
           (!leaves && (hard[2] as number) > CREW_NEAR_FLOOR_PERCENT);
-        if (elsewhere && plan.choice) expect(plan.choice.provider, at).not.toBe(grok.provider);
+        if (elsewhere && plan.choice) {
+          expect(plan.choice.provider, at).not.toBe(grok.provider);
+          if (!plan.refused) {
+            expect(plan.preview?.reasons, at).toContainEqual(
+              expect.stringMatching(/^rule R9: reviewer placement away from xai/),
+            );
+            placed++;
+          }
+        }
         cases++;
       }
-    expect(cases).toBe(81);
+    for (const hard of bandsOf(3)) {
+      spend(left, hard);
+      left.set(offeringKey(mini), 90);
+      const id = startedOn(h, sonnet, { intelligence: "high", kind: "review", basis: builder });
+      const menu = await h.supervisor.moves.switchOptions(id);
+      const at = `menu: grok ${hard[0]}, sol ${hard[1]}, sonnet ${hard[2]}`;
+      const auto = menu.ok ? menu.levels.find((row) => row.level === "high")?.auto : undefined;
+      const elsewhere =
+        (hard[1] as number) > CREW_NEAR_FLOOR_PERCENT ||
+        (hard[2] as number) > CREW_NEAR_FLOOR_PERCENT;
+      if (elsewhere && auto) expect(auto.key.split("/")[0], at).not.toBe(grok.provider);
+      cases++;
+    }
+    expect(cases).toBe(108);
+    expect(placed).toBeGreaterThan(0);
+  });
+});
+
+// Review INF-17099 (named-move-label): a review switched to a named model is
+// placed by rule R0 alone, so Why this model keeps "You asked for this model".
+describe("a review moved to a named model", () => {
+  it("is routed by rule R0, not reviewer placement", async () => {
+    const { h, left } = world();
+    spend(left, [5, 60, 0]);
+    left.set(offeringKey(mini), 90);
+    const builder = startedOn(h, grok, { intelligence: "high", kind: "implement" });
+    const id = startedOn(h, sonnet, { intelligence: "high", kind: "review", basis: builder });
+    const plan = (await h.supervisor.moves.planMove(id, offeringKey(grok))) as Plan;
+    expect(plan.choice).toEqual({ provider: grok.provider, id: grok.id });
+    expect(plan.preview?.reasons).toContainEqual(expect.stringMatching(/^rule R0/));
+    expect(plan.preview?.reasons).not.toContainEqual(expect.stringMatching(/^rule R9/));
   });
 });

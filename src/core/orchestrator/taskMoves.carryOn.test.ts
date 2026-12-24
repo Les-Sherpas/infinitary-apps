@@ -53,6 +53,7 @@ async function startedOnGrok(
       from: string,
       model: string,
     ) => string | undefined;
+    allowsTask?: (accountId: string, taskId: string) => boolean;
   } = {},
 ) {
   const left = new Map([
@@ -85,6 +86,7 @@ async function startedOnGrok(
       }),
       labelOf: (accountId) => accountId,
       ...(extras.runOutTarget ? { runOutTarget: extras.runOutTarget } : {}),
+      ...(extras.allowsTask ? { allowsTask: extras.allowsTask } : {}),
     },
     ...(extras.serveability ? { serveability: extras.serveability } : {}),
   });
@@ -188,6 +190,80 @@ describe("a carry-on move", () => {
     expect(h.opens[1]).toMatchObject({ model: grok, binding: { accountId: "acct-grok-2" } });
     expect(h.specs.at(-1)).toMatchObject({ model: grok, resumeToken: conversation });
     expect(newestRouting(h, h.taskId)).toEqual(rows);
+    // The switch is the asker's, named without a provider (review INF-17099).
+    const key = h.tasks.get(h.taskId)?.key;
+    expect(h.tasks.timeline(h.taskId).map((event) => [event.actor, event.text])).toContainEqual([
+      "firstmate",
+      `${key} "Build the meter" moved to acct-grok-2; it keeps its conversation.`,
+    ]);
+  });
+
+  // docs/inbox.md: a move asked for this task answers a crash hold; an account switch the host made keeps it.
+  it("answers a crash hold when its account way switches, as any move asked for the task does", async () => {
+    const h = await startedOnGrok({ runOutTarget: () => "acct-grok-2" });
+    await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+    const held = h.inbox.enqueue(h.taskId, "Run the release checklist.");
+    for (let end = 0; end < 2; end += 1) {
+      h.inbox.markDelivered([held]);
+      h.inbox.releaseCut([held], { unexpected: true });
+    }
+    expect(h.inbox.stuck(h.taskId)).toMatchObject({ crashes: 2 });
+
+    const answer = await h.supervisor.moves.requestMove(h.taskId, {
+      by: "firstmate",
+      carryOn: true,
+    });
+
+    expect(answer.ok).toBe(true);
+    await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.accountId).toBe("acct-grok-2"));
+    expect(h.inbox.stuck(h.taskId)).toBeUndefined();
+  });
+
+  // Plan: the account way comes first at the turn's end too, and the switch waits on the record, so a quit keeps it.
+  it("asked while the turn runs with another account there, waits on the record and switches the account once the turn ends", async () => {
+    const h = await startedOnGrok({ runOutTarget: () => "acct-grok-2" });
+    h.left.set(offeringKey(grok), 0);
+    const rows = newestRouting(h, h.taskId);
+
+    const answer = await h.supervisor.moves.requestMove(h.taskId, {
+      by: "firstmate",
+      carryOn: true,
+    });
+
+    expect(answer.ok).toBe(true);
+    expect(h.tasks.get(h.taskId)?.shape?.model_switch).toMatchObject({
+      by: "firstmate",
+      carryOn: true,
+    });
+    expect(h.tasks.get(h.taskId)?.accountId).toBe("acct-grok");
+    h.opened[0]?.finishPrompt();
+    await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.accountId).toBe("acct-grok-2"));
+    await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.shape?.model_switch).toBeUndefined());
+    expect(h.tasks.get(h.taskId)?.model).toBe(offeringKey(grok));
+    expect(h.opens[1]).toMatchObject({ model: grok, binding: { accountId: "acct-grok-2" } });
+    expect(newestRouting(h, h.taskId)).toEqual(rows);
+  });
+
+  // Review INF-17099: a switch refused at the turn's end routes the task's own shape instead of waiting.
+  it("routes at its level once the turn ends when the account switch there is refused", async () => {
+    const h = await startedOnGrok({
+      runOutTarget: () => "acct-grok-2",
+      allowsTask: (accountId) => accountId !== "acct-grok-2",
+    });
+    h.left.set(offeringKey(grok), 0);
+
+    const answer = await h.supervisor.moves.requestMove(h.taskId, {
+      by: "firstmate",
+      carryOn: true,
+    });
+
+    expect(answer.ok).toBe(true);
+    h.opened[0]?.finishPrompt();
+    await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(offeringKey(sol)));
+    expect(h.tasks.get(h.taskId)?.accountId).not.toBe("acct-grok-2");
+    expect(newestRouting(h, h.taskId).reasons).toContain(
+      "moved by the first mate to carry on at its level",
+    );
   });
 
   // A carry-on asked mid-turn waits on the record and runs by the same rule at the turn's end.
@@ -210,7 +286,9 @@ describe("a carry-on move", () => {
     h.left.set(offeringKey(sonnet), 30);
     h.opened[0]?.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(offeringKey(sonnet)));
-    expect(newestRouting(h, h.taskId)).toMatchObject({ served: "high" });
+    const routed = newestRouting(h, h.taskId);
+    expect(routed).toMatchObject({ served: "high" });
+    expect(routed.reasons).toContain("moved by the first mate to carry on at its level");
     expect(h.tasks.get(h.taskId)?.shape?.model_switch).toBeUndefined();
   });
 });
