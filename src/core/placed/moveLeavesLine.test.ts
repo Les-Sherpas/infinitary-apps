@@ -107,6 +107,7 @@ async function world() {
       machines: { ready: () => true },
     } as unknown as CrewSupervisorOptions,
     {
+      computerSaid: () => "MacBook Air",
       now: () => 0,
       runtime: () => undefined,
       isPersonalTask: () => false,
