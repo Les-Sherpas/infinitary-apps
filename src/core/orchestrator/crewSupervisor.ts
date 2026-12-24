@@ -422,6 +422,7 @@ export class CrewSupervisor {
       ...(options.step ? { step: options.step } : {}),
       tasks: options.tasks,
       cardStore: options.cardStore,
+      cardSlices: options.cardSlices,
       syncCaptainGate: (taskId, at) => {
         this.ladder.syncCaptainGate(taskId, at);
         // A card about the task moved: a merge kept for the review's answers

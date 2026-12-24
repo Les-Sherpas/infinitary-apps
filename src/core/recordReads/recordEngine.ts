@@ -1,4 +1,5 @@
 import { PlacedWorkScores } from "../routing/placedWork";
+import { selectCardSlice } from "../storage/cardSearch";
 import { CostLimitStore } from "../storage/costLimitStore";
 import type { AppDatabase } from "../storage/db";
 import { WARM_TABLE_COLUMNS, type WarmableTable } from "../storage/queryIndexes";
@@ -77,6 +78,8 @@ export class RecordReadEngine {
         return selectTasks(this.db, request.input);
       case "closed":
         return selectClosedTasks(this.db, request.input);
+      case "cards":
+        return selectCardSlice(this.db, request.input);
       case "placed":
         return {
           data: data
