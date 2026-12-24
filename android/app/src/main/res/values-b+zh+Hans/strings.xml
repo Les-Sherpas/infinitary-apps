@@ -1853,6 +1853,7 @@
     <string name="crewmateApp">来自应用</string>
     <string name="crewmateBrief">任务说明</string>
     <string name="crewmateCard">卡片</string>
+    <string name="crewmateCarryOnAsked">你的大副要求在它这一轮结束后继续进行</string>
     <string name="crewmateCarryOnNoLevel">%1$s 的记录里没有可以继续的级别，所以它留在原来运行的地方。</string>
     <string name="crewmateCarryOnWaitsReset">现在没有 %1$s 级别的模型能接手 %2$s，所以它留在原来运行的地方，直到额度在 %3$s 重置。</string>
     <string name="crewmateCarryOnWaitsResetUnknown">现在没有 %1$s 级别的模型能接手 %2$s，所以它留在原来运行的地方。额度何时重置还不知道。</string>
@@ -1943,6 +1944,12 @@
     <string name="crewmateRunning">运行中…</string>
     <string name="crewmateSendsTo">发给船员</string>
     <string name="crewmateShowCard">显示卡片</string>
+    <string name="crewmateSpentCredits">%1$s 的额外用量已用完，%2$s 重置</string>
+    <string name="crewmateSpentLimit">%2$s 为 %1$s 单设的限额已用完，%3$s 重置</string>
+    <string name="crewmateSpentMove">%1$s：%2$s</string>
+    <string name="crewmateSpentMoveSentence">%1$s%2$s。</string>
+    <string name="crewmateSpentUnknown">%1$s 的额度已用完</string>
+    <string name="crewmateSpentUntil">%1$s 的额度已用完，%2$s 重置</string>
     <string name="crewmateStop">停止</string>
     <string name="crewmateStoppedApp">它的这一轮已被停止。</string>
     <string name="crewmateStoppedCaptain">你停止了它的这一轮。</string>

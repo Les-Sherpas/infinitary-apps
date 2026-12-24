@@ -66385,6 +66385,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Card`;
   }
+  function crewmateCarryOnAsked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب نائب القبطان مواصلته عند انتهاء دوره`;
+      case "cs":
+        return `váš první důstojník požádal, aby úkol po skončení kola pokračoval`;
+      case "de":
+        return `dein erster Offizier hat gebeten, es fortzusetzen, sobald sein Durchgang endet`;
+      case "es":
+        return `tu primer oficial pidió continuarlo cuando termine su turno`;
+      case "fr":
+        return `votre second a demandé de le poursuivre à la fin de son tour`;
+      case "ja":
+        return `一等航海士がターン終了後の続行を頼みました`;
+      case "ko":
+        return `일등항해사가 차례가 끝나면 이어서 진행하도록 요청했어요`;
+      case "pl":
+        return `na prośbę twojego pierwszego oficera będzie kontynuowane, gdy skończy się jego tura`;
+      case "pt-BR":
+        return `seu imediato pediu para continuá-lo quando o turno dele terminar`;
+      case "ru":
+        return `ваш старпом попросил продолжить его, когда закончится его ход`;
+      case "vi":
+        return `thuyền phó của bạn đã yêu cầu tiếp tục nó khi lượt của nó kết thúc`;
+      case "zh-Hans":
+        return `你的大副要求在它这一轮结束后继续进行`;
+      case "zh-Hant":
+        return `你的大副要求在它這一輪結束後繼續進行`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé ášķéð ţö çáŕŕý îţ öñ ŵĥéñ îţš ţûŕñ éñðš ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate asked to carry it on when its turn ends‬`;
+    }
+    return `your first mate asked to carry it on when its turn ends`;
+  }
   function crewmateCarryOnNoLevel(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
@@ -69721,6 +69756,228 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show the card‬`;
     }
     return `Show the card`;
+  }
+  function crewmateSpentCredits(input2) {
+    const provider = input2.provider;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نفد الاستخدام الإضافي لدى ${provider} حتى ${time2}`;
+      case "cs":
+        return `využití navíc u poskytovatele ${provider} je vyčerpané do ${time2}`;
+      case "de":
+        return `die zusätzliche Nutzung bei ${provider} ist bis ${time2} aufgebraucht`;
+      case "es":
+        return `el uso adicional de ${provider} está agotado hasta ${time2}`;
+      case "fr":
+        return `l’utilisation supplémentaire de ${provider} est épuisée jusqu’à ${time2}`;
+      case "ja":
+        return `${provider} の追加使用量は ${time2} まで使い切られています`;
+      case "ko":
+        return `${provider}의 추가 사용량을 다 썼고 ${time2}에 재설정돼요`;
+      case "pl":
+        return `dodatkowe użycie u dostawcy ${provider} jest wyczerpane do ${time2}`;
+      case "pt-BR":
+        return `o uso extra de ${provider} está esgotado até ${time2}`;
+      case "ru":
+        return `дополнительное использование у провайдера ${provider} исчерпано до ${time2}`;
+      case "vi":
+        return `mức dùng thêm của ${provider} đã hết cho đến ${time2}`;
+      case "zh-Hans":
+        return `${provider} 的额外用量已用完，${time2} 重置`;
+      case "zh-Hant":
+        return `${provider} 的額外用量已用完，${time2} 重設`;
+      case "en-XA":
+        return `[${provider}'š éẋţŕá ûšáĝé îš ûšéð ûþ ûñţîļ ${time2} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${provider}‮'s extra usage is used up until ‬${time2}`;
+    }
+    return `${provider}'s extra usage is used up until ${time2}`;
+  }
+  function crewmateSpentLimit(input2) {
+    const limit = input2.limit;
+    const provider = input2.provider;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نفد حد ${provider} الخاص بـ ${limit} حتى ${time2}`;
+      case "cs":
+        return `vlastní limit poskytovatele ${provider} pro ${limit} je vyčerpaný do ${time2}`;
+      case "de":
+        return `das eigene Limit von ${provider} für ${limit} ist bis ${time2} aufgebraucht`;
+      case "es":
+        return `el límite propio de ${provider} para ${limit} está agotado hasta ${time2}`;
+      case "fr":
+        return `la limite propre de ${provider} pour ${limit} est épuisée jusqu’à ${time2}`;
+      case "ja":
+        return `${provider} の ${limit} 専用の上限は ${time2} まで使い切られています`;
+      case "ko":
+        return `${provider}의 ${limit} 전용 한도를 다 썼고 ${time2}에 재설정돼요`;
+      case "pl":
+        return `osobny limit dostawcy ${provider} dla ${limit} jest wyczerpany do ${time2}`;
+      case "pt-BR":
+        return `o limite próprio de ${provider} para ${limit} está esgotado até ${time2}`;
+      case "ru":
+        return `отдельный лимит провайдера ${provider} для ${limit} исчерпан до ${time2}`;
+      case "vi":
+        return `giới hạn riêng của ${provider} cho ${limit} đã hết cho đến ${time2}`;
+      case "zh-Hans":
+        return `${provider} 为 ${limit} 单设的限额已用完，${time2} 重置`;
+      case "zh-Hant":
+        return `${provider} 為 ${limit} 單設的限額已用完，${time2} 重設`;
+      case "en-XA":
+        return `[${provider}'š öŵñ ļîɱîţ ƒöŕ ${limit} îš ûšéð ûþ ûñţîļ ${time2} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${provider}‮'s own limit for ‬${limit}‮ is used up until ‬${time2}`;
+    }
+    return `${provider}'s own limit for ${limit} is used up until ${time2}`;
+  }
+  function crewmateSpentMove(input2) {
+    const move = input2.move;
+    const spent = input2.spent;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${move}: ${spent}`;
+      case "cs":
+        return `${move}: ${spent}`;
+      case "de":
+        return `${move}: ${spent}`;
+      case "es":
+        return `${move}: ${spent}`;
+      case "fr":
+        return `${move} : ${spent}`;
+      case "ja":
+        return `${move}：${spent}`;
+      case "ko":
+        return `${move}: ${spent}`;
+      case "pl":
+        return `${move}: ${spent}`;
+      case "pt-BR":
+        return `${move}: ${spent}`;
+      case "ru":
+        return `${move}: ${spent}`;
+      case "vi":
+        return `${move}: ${spent}`;
+      case "zh-Hans":
+        return `${move}：${spent}`;
+      case "zh-Hant":
+        return `${move}：${spent}`;
+      case "en-XA":
+        return `[${move}: ${spent} ~]`;
+      case "ar-XB":
+        return `${move}‮: ‬${spent}`;
+    }
+    return `${move}: ${spent}`;
+  }
+  function crewmateSpentMoveSentence(input2) {
+    const move = input2.move;
+    const spent = input2.spent;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${move} ${spent}.`;
+      case "cs":
+        return `${move} Důvod: ${spent}.`;
+      case "de":
+        return `${move} Grund: ${spent}.`;
+      case "es":
+        return `${move} Motivo: ${spent}.`;
+      case "fr":
+        return `${move} Raison : ${spent}.`;
+      case "ja":
+        return `${move}${spent}。`;
+      case "ko":
+        return `${move} ${spent}.`;
+      case "pl":
+        return `${move} Powód: ${spent}.`;
+      case "pt-BR":
+        return `${move} Motivo: ${spent}.`;
+      case "ru":
+        return `${move} Причина: ${spent}.`;
+      case "vi":
+        return `${move} Lý do: ${spent}.`;
+      case "zh-Hans":
+        return `${move}${spent}。`;
+      case "zh-Hant":
+        return `${move}${spent}。`;
+      case "en-XA":
+        return `[${move} ${spent}. ~]`;
+      case "ar-XB":
+        return `${move}‮ ‬${spent}‮.‬`;
+    }
+    return `${move} ${spent}.`;
+  }
+  function crewmateSpentUnknown(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نفدت حصة ${provider}`;
+      case "cs":
+        return `limit poskytovatele ${provider} je vyčerpaný`;
+      case "de":
+        return `das Kontingent bei ${provider} ist aufgebraucht`;
+      case "es":
+        return `la asignación de ${provider} está agotada`;
+      case "fr":
+        return `l’allocation de ${provider} est épuisée`;
+      case "ja":
+        return `${provider} の利用枠は使い切られています`;
+      case "ko":
+        return `${provider}의 사용 한도를 다 썼어요`;
+      case "pl":
+        return `limit u dostawcy ${provider} jest wyczerpany`;
+      case "pt-BR":
+        return `a franquia de ${provider} está esgotada`;
+      case "ru":
+        return `лимит у провайдера ${provider} исчерпан`;
+      case "vi":
+        return `hạn mức của ${provider} đã hết`;
+      case "zh-Hans":
+        return `${provider} 的额度已用完`;
+      case "zh-Hant":
+        return `${provider} 的額度已用完`;
+      case "en-XA":
+        return `[${provider}'š áļļöŵáñçé îš ûšéð ûþ ~~~~~~~~]`;
+      case "ar-XB":
+        return `${provider}‮'s allowance is used up‬`;
+    }
+    return `${provider}'s allowance is used up`;
+  }
+  function crewmateSpentUntil(input2) {
+    const provider = input2.provider;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نفدت حصة ${provider} حتى ${time2}`;
+      case "cs":
+        return `limit poskytovatele ${provider} je vyčerpaný do ${time2}`;
+      case "de":
+        return `das Kontingent bei ${provider} ist bis ${time2} aufgebraucht`;
+      case "es":
+        return `la asignación de ${provider} está agotada hasta ${time2}`;
+      case "fr":
+        return `l’allocation de ${provider} est épuisée jusqu’à ${time2}`;
+      case "ja":
+        return `${provider} の利用枠は ${time2} まで使い切られています`;
+      case "ko":
+        return `${provider}의 사용 한도를 다 썼고 ${time2}에 재설정돼요`;
+      case "pl":
+        return `limit u dostawcy ${provider} jest wyczerpany do ${time2}`;
+      case "pt-BR":
+        return `a franquia de ${provider} está esgotada até ${time2}`;
+      case "ru":
+        return `лимит у провайдера ${provider} исчерпан до ${time2}`;
+      case "vi":
+        return `hạn mức của ${provider} đã hết cho đến ${time2}`;
+      case "zh-Hans":
+        return `${provider} 的额度已用完，${time2} 重置`;
+      case "zh-Hant":
+        return `${provider} 的額度已用完，${time2} 重設`;
+      case "en-XA":
+        return `[${provider}'š áļļöŵáñçé îš ûšéð ûþ ûñţîļ ${time2} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${provider}‮'s allowance is used up until ‬${time2}`;
+    }
+    return `${provider}'s allowance is used up until ${time2}`;
   }
   function crewmateStop() {
     switch (currentLanguage()) {
@@ -318542,6 +318799,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateApp,
     crewmateBrief,
     crewmateCard,
+    crewmateCarryOnAsked,
     crewmateCarryOnNoLevel,
     crewmateCarryOnWaitsReset,
     crewmateCarryOnWaitsResetUnknown,
@@ -318624,6 +318882,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateRunning,
     crewmateSendsTo,
     crewmateShowCard,
+    crewmateSpentCredits,
+    crewmateSpentLimit,
+    crewmateSpentMove,
+    crewmateSpentMoveSentence,
+    crewmateSpentUnknown,
+    crewmateSpentUntil,
     crewmateStop,
     crewmateStoppedApp,
     crewmateStoppedCaptain,
@@ -326602,6 +326866,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateApp": [],
     "crewmateBrief": [],
     "crewmateCard": [],
+    "crewmateCarryOnAsked": [],
     "crewmateCarryOnNoLevel": ["task"],
     "crewmateCarryOnWaitsReset": ["level", "task", "time"],
     "crewmateCarryOnWaitsResetUnknown": ["level", "task"],
@@ -326684,6 +326949,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateRunning": [],
     "crewmateSendsTo": [],
     "crewmateShowCard": [],
+    "crewmateSpentCredits": ["provider", "time"],
+    "crewmateSpentLimit": ["limit", "provider", "time"],
+    "crewmateSpentMove": ["move", "spent"],
+    "crewmateSpentMoveSentence": ["move", "spent"],
+    "crewmateSpentUnknown": ["provider"],
+    "crewmateSpentUntil": ["provider", "time"],
     "crewmateStop": [],
     "crewmateStoppedApp": [],
     "crewmateStoppedCaptain": [],
@@ -350592,6 +350863,12 @@ ${FRAME_KEYBOARD_SCRIPT}
   const statusFailureSchema = object({
     said: string().optional()
   });
+  const spentHoldSchema = object({
+    provider: string().min(1),
+    resetsAt: number().optional(),
+    model: string().min(1).optional(),
+    limit: string().min(1).optional()
+  });
   const modelSwitchSchema = object({
     at: number(),
     by: _enum(["captain", "firstmate"]),
@@ -350603,7 +350880,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     offered: string().min(1).optional(),
     keepCrashHold: literal(true).optional(),
     /** A carry-on move (`MoveAsk.carryOn`), which runs at its turn's end by the same rule. */
-    carryOn: literal(true).optional()
+    carryOn: literal(true).optional(),
+    /** With `carryOn`: the spent allowance it moves off, for its lines. */
+    ranOut: spentHoldSchema.optional()
   });
   const modelSwitchViewSchema = object({
     to: string().optional(),

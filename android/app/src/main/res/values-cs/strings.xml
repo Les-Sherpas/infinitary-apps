@@ -2096,6 +2096,7 @@
     <string name="crewmateApp">Od aplikace</string>
     <string name="crewmateBrief">Zadání</string>
     <string name="crewmateCard">Karta</string>
+    <string name="crewmateCarryOnAsked">váš první důstojník požádal, aby úkol po skončení kola pokračoval</string>
     <string name="crewmateCarryOnNoLevel">Úkol %1$s nemá v záznamu žádnou úroveň, na které by mohl pokračovat, takže zůstává tam, kde běží.</string>
     <string name="crewmateCarryOnWaitsReset">Žádný model úrovně %1$s teď úkol %2$s nepřevezme, takže zůstává tam, kde běží, dokud se jeho limit neobnoví v %3$s.</string>
     <string name="crewmateCarryOnWaitsResetUnknown">Žádný model úrovně %1$s teď úkol %2$s nepřevezme, takže zůstává tam, kde běží. Kdy se jeho limit obnoví, není známo.</string>
@@ -2198,6 +2199,12 @@
     <string name="crewmateRunning">běží…</string>
     <string name="crewmateSendsTo">členovi posádky</string>
     <string name="crewmateShowCard">Zobrazit kartu</string>
+    <string name="crewmateSpentCredits">využití navíc u poskytovatele %1$s je vyčerpané do %2$s</string>
+    <string name="crewmateSpentLimit">vlastní limit poskytovatele %2$s pro %1$s je vyčerpaný do %3$s</string>
+    <string name="crewmateSpentMove">%1$s: %2$s</string>
+    <string name="crewmateSpentMoveSentence">%1$s Důvod: %2$s.</string>
+    <string name="crewmateSpentUnknown">limit poskytovatele %1$s je vyčerpaný</string>
+    <string name="crewmateSpentUntil">limit poskytovatele %1$s je vyčerpaný do %2$s</string>
     <string name="crewmateStop">Zastavit</string>
     <string name="crewmateStoppedApp">Jeho kolo bylo zastaveno.</string>
     <string name="crewmateStoppedCaptain">Jeho kolo bylo zastaveno na váš pokyn.</string>

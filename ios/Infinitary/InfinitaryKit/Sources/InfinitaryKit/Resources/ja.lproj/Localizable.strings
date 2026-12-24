@@ -1607,6 +1607,7 @@
 "crewmateApp" = "アプリから";
 "crewmateBrief" = "依頼内容";
 "crewmateCard" = "カード";
+"crewmateCarryOnAsked" = "一等航海士がターン終了後の続行を頼みました";
 "crewmateCarryOnNoLevel" = "%1$@ の記録には続行できるレベルがないため、今の場所にとどまります。";
 "crewmateCarryOnWaitsReset" = "%1$@ のモデルで今 %2$@ を引き継げるものがないため、%3$@ に利用枠がリセットされるまで今の場所にとどまります。";
 "crewmateCarryOnWaitsResetUnknown" = "%1$@ のモデルで今 %2$@ を引き継げるものがないため、今の場所にとどまります。利用枠がいつリセットされるかはわかりません。";
@@ -1685,6 +1686,12 @@
 "crewmateRunning" = "実行中…";
 "crewmateSendsTo" = "乗組員へ";
 "crewmateShowCard" = "カードを表示";
+"crewmateSpentCredits" = "%1$@ の追加使用量は %2$@ まで使い切られています";
+"crewmateSpentLimit" = "%2$@ の %1$@ 専用の上限は %3$@ まで使い切られています";
+"crewmateSpentMove" = "%1$@：%2$@";
+"crewmateSpentMoveSentence" = "%1$@%2$@。";
+"crewmateSpentUnknown" = "%1$@ の利用枠は使い切られています";
+"crewmateSpentUntil" = "%1$@ の利用枠は %2$@ まで使い切られています";
 "crewmateStop" = "停止";
 "crewmateStoppedApp" = "ターンが停止されました。";
 "crewmateStoppedCaptain" = "あなたがターンを停止しました。";

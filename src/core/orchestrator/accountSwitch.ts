@@ -9,6 +9,7 @@ import { briefCarriesPictures } from "./crewBrief";
 import type { MoveAsk, TaskRuntime } from "./crewRuntime";
 import type { CrewmateSpec } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { spentMoveLine } from "./switchLines";
 import type { TaskMovesHost } from "./taskMoves";
 
 export type AccountSwitchDeps = {
@@ -18,6 +19,7 @@ export type AccountSwitchDeps = {
   >;
   host: Pick<
     TaskMovesHost,
+    | "now"
     | "machineOf"
     | "queuedShape"
     | "runtime"
@@ -52,7 +54,8 @@ export type AccountSwitchDeps = {
  * the spent account when the host moves it by itself (`ClaudeRunoutMoves`);
  * `queueIfBusy` queues the switch for after the current turn if mid-turn.
  * `asked` is a move asked for this task (a carry-on move, `MoveAsk.carryOn`):
- * the asker is the actor, its line names no provider, and the crash hold
+ * the asker is the actor, its line names no provider but the spent
+ * allowance it moved off (`ranOut`), and the crash hold
  * goes unless the ask keeps it, as `TaskMoves.runMove` answers it;
  * `deliver: false` leaves what waits on the lane to an open that delivers
  * its own rows (`TaskMoves.switchBeforeOpen`).
@@ -64,7 +67,7 @@ export type SwitchMove = [
     fromLabel?: string;
     queueIfBusy?: boolean;
     disconnect?: true;
-    asked?: Pick<MoveAsk, "by" | "keepCrashHold">;
+    asked?: Pick<MoveAsk, "by" | "keepCrashHold" | "ranOut">;
     deliver?: false;
   },
 ];
@@ -181,6 +184,7 @@ export async function switchTaskAccount(
           by: ranOut?.asked?.by ?? "captain",
           model: rerouted.model,
           keepCrashHold: true,
+          ...(ranOut?.asked?.ranOut ? { ranOut: ranOut.asked.ranOut } : {}),
         };
         return { ok: true, said: said("crewmateSwitchDone", { task, account: label }) };
       }
@@ -192,7 +196,7 @@ export async function switchTaskAccount(
       host.forgetRuntime(taskId);
     }
     const oneActive = isOneActiveProvider(targetModel.provider);
-    const line = saidLine(
+    const switched = saidLine(
       ranOut?.disconnect || ranOut?.asked
         ? said("crewmateSwitchDone", { task, account: label })
         : ranOut?.fromLabel
@@ -201,6 +205,7 @@ export async function switchTaskAccount(
             ? said("crewmateAccountSwitchedNewConversation", { account: label })
             : said("crewmateClaudeSwitched", { account: label }),
     );
+    const line = spentMoveLine(switched, ranOut?.asked?.ranOut, host.now(), true);
     options.tasks.placement.recordMove(taskId, {
       model: targetModel,
       accountId: there ? null : accountId,

@@ -280,7 +280,7 @@ const CASES: WordsCases<FirstmateOutageWakeKind> = {
         },
       },
       words:
-        '[fm-op] Claude has used up this plan\'s allowance, so the crewmates on it are paused: task 479823ee "Restructure the wakes file". Their guidance is kept, and nothing is sent to Claude before it resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own: to go on sooner, spawn a follow-up on another model.',
+        "[fm-op] Claude has used up this plan's allowance, so the crewmates on it are paused: task 479823ee \"Restructure the wakes file\". Their guidance is kept, and nothing is sent to Claude before it resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own; that is yours to weigh, task by task, and the goal is that its work goes on. When the wait is long for that work and a model is named for it, update_task its key unstick move carries it on in place, at its level, with its branch, working copy and record. When the reset is near, waiting can cost less than a change of model, which may start its conversation over. The captain's own choices come first: a standing direction, their Wait on the card for this allowance, or a model they named for the task; ask them when one says to ask or stands in the way of a long wait. A task with no model named here waits for the reset.",
     },
     {
       name: "no headroom with no reset",
@@ -294,7 +294,7 @@ const CASES: WordsCases<FirstmateOutageWakeKind> = {
         },
       },
       words:
-        '[fm-op] Grok has used up this plan\'s allowance, so the crewmates on it are paused: task 479823ee "Restructure the wakes file". Their guidance is kept, and nothing is sent to Grok before it resets; you will hear when it answers again. Nothing moves a crewmate to another model on its own: to go on sooner, spawn a follow-up on another model.',
+        "[fm-op] Grok has used up this plan's allowance, so the crewmates on it are paused: task 479823ee \"Restructure the wakes file\". Their guidance is kept, and nothing is sent to Grok before it resets; you will hear when it answers again. Nothing moves a crewmate to another model on its own; that is yours to weigh, task by task, and the goal is that its work goes on. When the wait is long for that work and a model is named for it, update_task its key unstick move carries it on in place, at its level, with its branch, working copy and record. When the reset is near, waiting can cost less than a change of model, which may start its conversation over. The captain's own choices come first: a standing direction, their Wait on the card for this allowance, or a model they named for the task; ask them when one says to ask or stands in the way of a long wait. A task with no model named here waits for the reset.",
     },
     {
       name: "one model held for usage credits",
@@ -310,7 +310,7 @@ const CASES: WordsCases<FirstmateOutageWakeKind> = {
         },
       },
       words:
-        '[fm-op] Claude needs usage credits for claude-fable-5-2, and they are used up, so the crewmates on that model are paused while its other models serve: task 479823ee "Restructure the wakes file". Their guidance is kept, and nothing is sent to claude-fable-5-2 until a reading shows usage credits again or it resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own: to go on sooner, spawn a follow-up on another model.',
+        '[fm-op] Claude needs usage credits for claude-fable-5-2, and they are used up, so the crewmates on that model are paused while its other models serve: task 479823ee "Restructure the wakes file". Their guidance is kept, and nothing is sent to claude-fable-5-2 until a reading shows usage credits again or it resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own; that is yours to weigh, task by task, and the goal is that its work goes on. When the wait is long for that work and a model is named for it, update_task its key unstick move carries it on in place, at its level, with its branch, working copy and record. When the reset is near, waiting can cost less than a change of model, which may start its conversation over. The captain\'s own choices come first: a standing direction, their Wait on the card for this allowance, or a model they named for the task; ask them when one says to ask or stands in the way of a long wait. A task with no model named here waits for the reset.',
     },
     {
       // #982: an Antigravity model group's own weekly limit, spent.
@@ -328,7 +328,36 @@ const CASES: WordsCases<FirstmateOutageWakeKind> = {
         },
       },
       words:
-        "[fm-op] Antigravity's own limit for its Claude and GPT models group, which claude-opus-5-5 is in, is used up, so the crewmates on that group's models are paused while its other models serve: task 479823ee \"Restructure the wakes file\". Their guidance is kept, and nothing is sent to claude-opus-5-5 until a reading shows room in that limit again or it resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own: to go on sooner, spawn a follow-up on another model.",
+        "[fm-op] Antigravity's own limit for its Claude and GPT models group, which claude-opus-5-5 is in, is used up, so the crewmates on that group's models are paused while its other models serve: task 479823ee \"Restructure the wakes file\". Their guidance is kept, and nothing is sent to claude-opus-5-5 until a reading shows room in that limit again or it resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own; that is yours to weigh, task by task, and the goal is that its work goes on. When the wait is long for that work and a model is named for it, update_task its key unstick move carries it on in place, at its level, with its branch, working copy and record. When the reset is near, waiting can cost less than a change of model, which may start its conversation over. The captain's own choices come first: a standing direction, their Wait on the card for this allowance, or a model they named for the task; ask them when one says to ask or stands in the way of a long wait. A task with no model named here waits for the reset.",
+    },
+    {
+      // #657: a week away, with room at the level elsewhere (INF-17071's approved plan).
+      name: "a spent allowance names each task's move, its level and the captain's own choices",
+      wake: {
+        facts: {
+          kind: "provider-cut-off",
+          provider: "Grok",
+          class: "no_headroom",
+          since: AT,
+          resetsAt: AT + 604_800_000,
+          waitMs: 604_800_000,
+          tasks: [
+            { ...TASK, key: "INF-9997", level: "high", moveTo: "GPT-6.1 Sol" },
+            { ...REVIEW, key: "INF-9998", level: "medium" },
+            {
+              id: "c0ffee12",
+              title: "Port the settings screen",
+              key: "INF-9999",
+              level: "high",
+              moveTo: "GPT-6.1 Sol",
+              captainWaits: true,
+              captainModel: "xai/grok-4.7",
+            },
+          ],
+        },
+      },
+      words:
+        '[fm-op] Grok has used up this plan\'s allowance, so the crewmates on it are paused: task 479823ee "Restructure the wakes file" (INF-9997, high work; unstick move carries it on with GPT-6.1 Sol), task b9299a73 "Review: Restructure the wakes file" (INF-9998, medium work; no model found that can take it now), task c0ffee12 "Port the settings screen" (INF-9999, high work; unstick move carries it on with GPT-6.1 Sol; the captain chose Wait on this allowance\'s card; the captain named its model, xai/grok-4.7). Their guidance is kept, and nothing is sent to Grok before it resets at Thu, Nov 12, 10:32 AM PST, 7d after this notice; you will hear when it answers again. Nothing moves a crewmate to another model on its own; that is yours to weigh, task by task, and the goal is that its work goes on. When the wait is long for that work and a model is named for it, update_task its key unstick move carries it on in place, at its level, with its branch, working copy and record. When the reset is near, waiting can cost less than a change of model, which may start its conversation over. The captain\'s own choices come first: a standing direction, their Wait on the card for this allowance, or a model they named for the task; ask them when one says to ask or stands in the way of a long wait. A task with no model named here waits for the reset.',
     },
   ],
   "provider-back": [

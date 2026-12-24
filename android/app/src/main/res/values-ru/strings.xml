@@ -2096,6 +2096,7 @@
     <string name="crewmateApp">От приложения</string>
     <string name="crewmateBrief">Постановка задачи</string>
     <string name="crewmateCard">Карточка</string>
+    <string name="crewmateCarryOnAsked">ваш старпом попросил продолжить его, когда закончится его ход</string>
     <string name="crewmateCarryOnNoLevel">В записи задачи %1$s нет уровня, на котором её можно продолжить, поэтому она остаётся там, где работает.</string>
     <string name="crewmateCarryOnWaitsReset">Сейчас ни одна модель уровня %1$s не может взять задачу %2$s, поэтому она остаётся там, где работает, пока её лимит не обновится в %3$s.</string>
     <string name="crewmateCarryOnWaitsResetUnknown">Сейчас ни одна модель уровня %1$s не может взять задачу %2$s, поэтому она остаётся там, где работает. Когда обновится её лимит, неизвестно.</string>
@@ -2198,6 +2199,12 @@
     <string name="crewmateRunning">выполняется…</string>
     <string name="crewmateSendsTo">члену экипажа</string>
     <string name="crewmateShowCard">Показать карточку</string>
+    <string name="crewmateSpentCredits">дополнительное использование у провайдера %1$s исчерпано до %2$s</string>
+    <string name="crewmateSpentLimit">отдельный лимит провайдера %2$s для %1$s исчерпан до %3$s</string>
+    <string name="crewmateSpentMove">%1$s: %2$s</string>
+    <string name="crewmateSpentMoveSentence">%1$s Причина: %2$s.</string>
+    <string name="crewmateSpentUnknown">лимит у провайдера %1$s исчерпан</string>
+    <string name="crewmateSpentUntil">лимит у провайдера %1$s исчерпан до %2$s</string>
     <string name="crewmateStop">Остановить</string>
     <string name="crewmateStoppedApp">Его ход остановлен.</string>
     <string name="crewmateStoppedCaptain">Вы остановили его ход.</string>

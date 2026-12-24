@@ -1607,6 +1607,7 @@
 "crewmateApp" = "Z aplikacji";
 "crewmateBrief" = "Opis zadania";
 "crewmateCard" = "Karta";
+"crewmateCarryOnAsked" = "na prośbę twojego pierwszego oficera będzie kontynuowane, gdy skończy się jego tura";
 "crewmateCarryOnNoLevel" = "Zadanie %1$@ nie ma w zapisie poziomu, na którym mogłoby kontynuować, więc zostaje tam, gdzie działa.";
 "crewmateCarryOnWaitsReset" = "Żaden model poziomu %1$@ nie może teraz przejąć zadania %2$@, więc zostaje ono tam, gdzie działa, aż jego limit odnowi się o %3$@.";
 "crewmateCarryOnWaitsResetUnknown" = "Żaden model poziomu %1$@ nie może teraz przejąć zadania %2$@, więc zostaje ono tam, gdzie działa. Nie wiadomo, kiedy jego limit się odnowi.";
@@ -1685,6 +1686,12 @@
 "crewmateRunning" = "działa…";
 "crewmateSendsTo" = "do członka załogi";
 "crewmateShowCard" = "Pokaż kartę";
+"crewmateSpentCredits" = "dodatkowe użycie u dostawcy %1$@ jest wyczerpane do %2$@";
+"crewmateSpentLimit" = "osobny limit dostawcy %2$@ dla %1$@ jest wyczerpany do %3$@";
+"crewmateSpentMove" = "%1$@: %2$@";
+"crewmateSpentMoveSentence" = "%1$@ Powód: %2$@.";
+"crewmateSpentUnknown" = "limit u dostawcy %1$@ jest wyczerpany";
+"crewmateSpentUntil" = "limit u dostawcy %1$@ jest wyczerpany do %2$@";
 "crewmateStop" = "Zatrzymaj";
 "crewmateStoppedApp" = "Jego tura została zatrzymana.";
 "crewmateStoppedCaptain" = "Jego tura została zatrzymana przez ciebie.";

@@ -1607,6 +1607,7 @@
 "crewmateApp" = "De la part de l’app";
 "crewmateBrief" = "La consigne";
 "crewmateCard" = "Carte";
+"crewmateCarryOnAsked" = "votre second a demandé de le poursuivre à la fin de son tour";
 "crewmateCarryOnNoLevel" = "%1$@ n’a aucun niveau dans son dossier auquel continuer, donc la tâche reste là où elle tourne.";
 "crewmateCarryOnWaitsReset" = "Aucun modèle de niveau %1$@ ne peut prendre %2$@ maintenant, donc la tâche reste là où elle tourne jusqu’au renouvellement de son allocation à %3$@.";
 "crewmateCarryOnWaitsResetUnknown" = "Aucun modèle de niveau %1$@ ne peut prendre %2$@ maintenant, donc la tâche reste là où elle tourne. On ne sait pas quand son allocation se renouvelle.";
@@ -1685,6 +1686,12 @@
 "crewmateRunning" = "en cours…";
 "crewmateSendsTo" = "à l’équipier";
 "crewmateShowCard" = "Afficher la carte";
+"crewmateSpentCredits" = "l’utilisation supplémentaire de %1$@ est épuisée jusqu’à %2$@";
+"crewmateSpentLimit" = "la limite propre de %2$@ pour %1$@ est épuisée jusqu’à %3$@";
+"crewmateSpentMove" = "%1$@ : %2$@";
+"crewmateSpentMoveSentence" = "%1$@ Raison : %2$@.";
+"crewmateSpentUnknown" = "l’allocation de %1$@ est épuisée";
+"crewmateSpentUntil" = "l’allocation de %1$@ est épuisée jusqu’à %2$@";
 "crewmateStop" = "Arrêter";
 "crewmateStoppedApp" = "Son tour a été arrêté.";
 "crewmateStoppedCaptain" = "Vous avez arrêté son tour.";

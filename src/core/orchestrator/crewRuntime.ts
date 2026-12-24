@@ -2,6 +2,7 @@ import type { AttachmentRef, SentFile } from "@shared/attachments";
 import type { CutOff } from "@shared/authFailure";
 import type { KeptValidationInput } from "@shared/liveValidation";
 import type { Slot } from "@shared/modelSlots";
+import type { SpentHold } from "@shared/modelSwitch";
 import type { InterruptEventData, SteerEventData } from "@shared/provenance";
 import { type AppToolWordsMode, withAppToolWords } from "../axi/appToolWords";
 import type { OrderTooLongError } from "../connection/orderFrame";
@@ -192,6 +193,8 @@ export type MoveAsk = {
    * level of its own.
    */
   carryOn?: true;
+  /** The spent allowance that held the task as a carry-on was asked, which the move's lines name. */
+  ranOut?: SpentHold;
 };
 
 export type MoveTarget = {

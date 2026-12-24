@@ -1607,6 +1607,7 @@
 "crewmateApp" = "De la app";
 "crewmateBrief" = "El encargo";
 "crewmateCard" = "Tarjeta";
+"crewmateCarryOnAsked" = "tu primer oficial pidió continuarlo cuando termine su turno";
 "crewmateCarryOnNoLevel" = "%1$@ no tiene ningún nivel en su registro en el que continuar, así que se queda donde se ejecuta.";
 "crewmateCarryOnWaitsReset" = "Ningún modelo de nivel %1$@ puede encargarse de %2$@ ahora, así que se queda donde se ejecuta hasta que su asignación se renueve a las %3$@.";
 "crewmateCarryOnWaitsResetUnknown" = "Ningún modelo de nivel %1$@ puede encargarse de %2$@ ahora, así que se queda donde se ejecuta. No se sabe cuándo se renueva su asignación.";
@@ -1685,6 +1686,12 @@
 "crewmateRunning" = "en curso…";
 "crewmateSendsTo" = "para el tripulante";
 "crewmateShowCard" = "Mostrar la tarjeta";
+"crewmateSpentCredits" = "el uso adicional de %1$@ está agotado hasta %2$@";
+"crewmateSpentLimit" = "el límite propio de %2$@ para %1$@ está agotado hasta %3$@";
+"crewmateSpentMove" = "%1$@: %2$@";
+"crewmateSpentMoveSentence" = "%1$@ Motivo: %2$@.";
+"crewmateSpentUnknown" = "la asignación de %1$@ está agotada";
+"crewmateSpentUntil" = "la asignación de %1$@ está agotada hasta %2$@";
 "crewmateStop" = "Detener";
 "crewmateStoppedApp" = "Su turno se detuvo.";
 "crewmateStoppedCaptain" = "Detuviste su turno.";

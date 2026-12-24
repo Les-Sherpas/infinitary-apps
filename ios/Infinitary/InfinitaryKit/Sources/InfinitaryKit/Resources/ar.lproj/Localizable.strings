@@ -1607,6 +1607,7 @@
 "crewmateApp" = "من التطبيق";
 "crewmateBrief" = "التكليف";
 "crewmateCard" = "البطاقة";
+"crewmateCarryOnAsked" = "طلب نائب القبطان مواصلته عند انتهاء دوره";
 "crewmateCarryOnNoLevel" = "لا يحمل سجل %1$@ أي مستوى يمكن مواصلة العمل عليه، لذا يبقى حيث يعمل.";
 "crewmateCarryOnWaitsReset" = "لا يستطيع أي نموذج من مستوى %1$@ تولّي %2$@ الآن، لذا يبقى حيث يعمل حتى تتجدد حصته عند %3$@.";
 "crewmateCarryOnWaitsResetUnknown" = "لا يستطيع أي نموذج من مستوى %1$@ تولّي %2$@ الآن، لذا يبقى حيث يعمل. موعد تجدد حصته غير معروف.";
@@ -1685,6 +1686,12 @@
 "crewmateRunning" = "قيد التشغيل…";
 "crewmateSendsTo" = "إلى فرد الطاقم";
 "crewmateShowCard" = "عرض البطاقة";
+"crewmateSpentCredits" = "نفد الاستخدام الإضافي لدى %1$@ حتى %2$@";
+"crewmateSpentLimit" = "نفد حد %2$@ الخاص بـ %1$@ حتى %3$@";
+"crewmateSpentMove" = "%1$@: %2$@";
+"crewmateSpentMoveSentence" = "%1$@ %2$@.";
+"crewmateSpentUnknown" = "نفدت حصة %1$@";
+"crewmateSpentUntil" = "نفدت حصة %1$@ حتى %2$@";
 "crewmateStop" = "إيقاف";
 "crewmateStoppedApp" = "أُوقف دوره.";
 "crewmateStoppedCaptain" = "أوقفت دوره.";

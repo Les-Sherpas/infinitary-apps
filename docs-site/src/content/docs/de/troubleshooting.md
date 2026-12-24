@@ -29,6 +29,8 @@ Eine Aufgabe, die auf einem anderen Computer läuft, nutzt die eigene Anmeldung 
 Dein erster Offizier zeigt eine Karte mit dem Titel „Dein erster Offizier hat sein Kontingent aufgebraucht“.
 Eine Antwort an ein Crewmitglied mit diesem Abo steht als „Gespeichert, noch nicht gesendet“ da, mit der Angabe, wann das Kontingent zurückgesetzt wird.
 Die Arbeit geht von selbst weiter, sobald es zurückgesetzt ist.
+Liegt das Zurücksetzen noch weit entfernt, kann dein erster Offizier begonnene Arbeit früher fortführen, mit einem anderen Konto oder einem anderen Modell auf derselben Stufe.
+Sag ihm, dass er warten oder dich zuerst fragen soll, wenn dir das lieber ist.
 
 Um früher weiterzumachen:
 

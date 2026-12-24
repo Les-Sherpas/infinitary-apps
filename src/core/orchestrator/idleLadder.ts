@@ -48,7 +48,7 @@ import {
 import { stoppedKeptMerge } from "./keptMergeStop";
 import { keptMergeRestsNow } from "./mergeAuthorization";
 import { NextMove } from "./nextMove";
-import { recoveredWake, stillDownOnce, stillDownWake } from "./outageWakes";
+import { recoveredWake, type SpentMove, stillDownOnce, stillDownWake } from "./outageWakes";
 import { crewRefusedKeyOfCard } from "./refusedAccounts";
 import { type IdleRule, type IdleTurn, idleTurn, reworking, type Witnesses } from "./reportSort";
 import { wakeBuiltOn } from "./reportWakes";
@@ -203,6 +203,14 @@ export type IdleLadderHost = Pick<
    * `serveability` keys it (`CrewMachines.accountOf`); absent = none is.
    */
   placedAccount?: (deviceId: string, taskId: string) => string | undefined;
+  /**
+   * What the first mate's `unstick` move would do now with a started task a
+   * spent allowance holds, for the cut-off's wake; absent = the wake names
+   * no move.
+   */
+  spentMove?: (taskId: string) => Promise<SpentMove>;
+  /** The crew is shut down, so a wake still being planned is not sent; absent = never. */
+  disposed?: () => boolean;
   /**
    * The task runs on a computer that runs work, out of reach or back and not
    * yet caught up: its turn goes on there, unseen here. Absent = every task

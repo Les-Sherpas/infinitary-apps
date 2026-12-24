@@ -544,7 +544,7 @@ export class CrewSupervisor {
       modelName: (model) => this.turns.modelName(model),
       beingUpdated: (deviceId) => this.updates.isUpdating(deviceId),
       laneHeld: (taskId) => this.facts.laneHeld(taskId),
-      allowanceReset: (taskId) => this.facts.allowanceReset(taskId),
+      spentHold: (taskId) => this.facts.spentHold(taskId),
       boundAccount: (taskId) => this.boundAccount(taskId),
       clearSignInCard: (taskId) =>
         this.cards.hostCards.clearAuthDecisionCard(crewSignInCardId(taskId)),
@@ -904,6 +904,8 @@ export class CrewSupervisor {
       dispatchQueuedTask: (taskId) => this.starts.dispatchQueuedTask(taskId),
       ...(serveability ? { serveability } : {}),
       placedAccount: (deviceId, taskId) => options.machines?.accountOf(deviceId, taskId),
+      ...(options.router ? { spentMove: (taskId: string) => this.turns.spentMove(taskId) } : {}),
+      disposed: () => this.disposed,
       outOfReach: (taskId) => this.facts.outOfReach(taskId),
       waitsForUpdate: (taskId) => this.updates.waitsForUpdateThere(taskId),
       deliverLane: (taskId) => this.watch.deliverLane(taskId),

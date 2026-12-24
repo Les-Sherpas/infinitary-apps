@@ -1934,6 +1934,7 @@
     <string name="crewmateApp">Von der App</string>
     <string name="crewmateBrief">Der Auftrag</string>
     <string name="crewmateCard">Karte</string>
+    <string name="crewmateCarryOnAsked">dein erster Offizier hat gebeten, es fortzusetzen, sobald sein Durchgang endet</string>
     <string name="crewmateCarryOnNoLevel">%1$s hat keine Stufe in seinem Eintrag, auf der es weitergehen könnte, und bleibt daher, wo es läuft.</string>
     <string name="crewmateCarryOnWaitsReset">Kein Modell der Stufe %1$s kann %2$s jetzt übernehmen, daher bleibt es, wo es läuft, bis sich sein Kontingent um %3$s erneuert.</string>
     <string name="crewmateCarryOnWaitsResetUnknown">Kein Modell der Stufe %1$s kann %2$s jetzt übernehmen, daher bleibt es, wo es läuft. Wann sich sein Kontingent erneuert, ist nicht bekannt.</string>
@@ -2028,6 +2029,12 @@
     <string name="crewmateRunning">läuft …</string>
     <string name="crewmateSendsTo">an das Crewmitglied</string>
     <string name="crewmateShowCard">Karte anzeigen</string>
+    <string name="crewmateSpentCredits">die zusätzliche Nutzung bei %1$s ist bis %2$s aufgebraucht</string>
+    <string name="crewmateSpentLimit">das eigene Limit von %2$s für %1$s ist bis %3$s aufgebraucht</string>
+    <string name="crewmateSpentMove">%1$s: %2$s</string>
+    <string name="crewmateSpentMoveSentence">%1$s Grund: %2$s.</string>
+    <string name="crewmateSpentUnknown">das Kontingent bei %1$s ist aufgebraucht</string>
+    <string name="crewmateSpentUntil">das Kontingent bei %1$s ist bis %2$s aufgebraucht</string>
     <string name="crewmateStop">Stoppen</string>
     <string name="crewmateStoppedApp">Sein Durchgang wurde gestoppt.</string>
     <string name="crewmateStoppedCaptain">Du hast seinen Durchgang gestoppt.</string>

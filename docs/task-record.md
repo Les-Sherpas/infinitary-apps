@@ -974,6 +974,7 @@ Its `move-task` effect names the task, the provider it moves off and the model o
 The captain's words may name the model or describe it, such as a stronger one, a cheaper one or another provider's; for a described one the first mate picks from its context's models by level.
 A rejected result is not such a switch: it gets a fresh try on a stronger model (`escalate_from`, `docs/delivery-rigor.md`).
 `update_task unstick move` is the first mate's own answer to a task stuck at its provider, or held after the app stopped under its turn twice (`docs/inbox.md`, "Stuck at its provider" and "A turn the app stops under twice"): the app's pick with the refusing provider left out, as the sign-in card's Move, never a model the first mate names.
+On a task whose lane a spent allowance holds, it is a carry-on move instead ("Carrying on at the same level" below).
 With `refusal`, the provider's words the first mate read in the task's report, `unstick move` takes any started task, stuck or not, and first holds the refusing account, so no new crew work starts there and crew work already on it waits, except the account the first mate runs on (`docs/inbox.md`, "A refusal in a crewmate's report").
 A crewmate mid-turn moves once that turn ends; a turn is never cut short ("Switching a started task to another model" below).
 The move prepares a routing preview and selects the account (`selectForSpawn`) before committing the routing decision.
@@ -992,10 +993,12 @@ It tries two ways in order.
 First, another account of the provider its newest routing row chose, serving that model now with room and allowed the task's project by its Use on, takes it on the same model and conversation (`AccountSelector.runOutTarget` on the selector of the computer the account lives on, then `TaskMoves.switchAccount`, as "Moving work between Claude accounts" in `docs/claude-client.md` moves Claude work).
 That switch is the asker's, so its Activity line names whoever asked and no provider, and it answers a crash hold as any move asked for the task does.
 Otherwise it routes the task's own shape among the sign-ins where it runs, passing over a spent allowance as any start does, and moves as above to the model that routing picks.
-It never serves below the level the task's newest routing row served: when the pick sits at a lower level, or nothing serves, it is refused in words naming that level and when the task's spent allowance resets (`CrewFacts.allowanceReset`), or that the reset is not known, and nothing changes.
+It never serves below the level the task's newest routing row served: when the pick sits at a lower level, or nothing serves, it is refused in words naming that level and when the task's spent allowance resets (`CrewFacts.spentHold`), or that the reset is not known, and nothing changes.
 Its routing row's reasons say it was moved to carry on at its level.
 Asked while the crewmate's turn runs, it waits on the record with `carryOn` on its `model_switch`, so a quit keeps it, and at the turn's end, or before the task opens again after a quit, it tries both ways in the same order: an account switch that is refused or finds no account then routes.
-Nothing asks for one yet.
+The first mate asks for one with `update_task unstick move` on a started task whose lane a spent allowance holds, on its whole account or on its one model there (`docs/inbox.md`, "A lane on a withheld account").
+`TaskMoves.planCarryOn` reads the same two ways in the same order and changes nothing: it names the model the spent allowance's wake offers.
+The allowance it moves off, its provider, reset, and the model or model group it covers (`SpentHold`), is read when the move is asked, waits with it as `ranOut`, and is saved as a fact in the lines of the ask and the move, so the record says why the task moved after the allowance is back (`spentMoveLine`).
 
 ### Switching a started task to another model
 

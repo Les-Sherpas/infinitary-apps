@@ -12,8 +12,12 @@ import { resetStoreLeasesForTest, runExclusiveStoreTask } from "../claude/claude
 import type { Computer } from "../computers/computers";
 import { absentKeychain } from "../host";
 import { servedStartersFile } from "../models/servedStarters";
+import { startHomeRouting } from "../routing/homeRouting";
+import { PlacedWorkScores } from "../routing/placedWork";
 import { ActivityStore } from "../storage/activityStore";
 import { openInMemoryDatabase } from "../storage/db";
+import { DecisionStore } from "../storage/decisionStore";
+import { SettingsStore } from "../storage/settingsStore";
 import { limitingResetOf } from "./catalog";
 import { CLAUDE_ASK_INTERVAL_MS } from "./fetchQuota";
 import { allowanceLine, allowanceState, quotaContextLine, startHomeQuota } from "./homeQuota";
@@ -142,9 +146,10 @@ async function heldHome(
     options.held === false
       ? []
       : [holdBySignIn(join(dir, first.id)), holdBySignIn(join(dir, second.id))];
+  const db = openInMemoryDatabase();
   const home = startHomeQuota({
     standIns: {},
-    db: openInMemoryDatabase(),
+    db,
     own: store,
     auth: { catalogModels: () => [] } as never,
     broadcast: () => {
@@ -156,7 +161,7 @@ async function heldHome(
   onSettled = () => {
     if (pushes < 100) home.quota.recatalog();
   };
-  return { store, home, reads, pushes: () => pushes, releases, ids, login, dir };
+  return { store, home, db, reads, pushes: () => pushes, releases, ids, login, dir };
 }
 
 /** Lets every promise the reads chained settle; a loop on microtasks alone never stops. */
@@ -220,6 +225,49 @@ describe("a Claude account's plan", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+// Outside request #657: a crewmate is refused before the next allowance reading shows it, and
+// the wake that names where its work can go is routed in that gap.
+describe("a spent allowance this Mac's own reading does not show yet", () => {
+  it("leaves the held accounts' models out of the next route at once", async () => {
+    const { store, home, ids, db } = await heldHome({ held: false, plan: "pro" });
+    for (const id of ids) await store.served.refresh(id);
+    await home.quota.refresh("startup");
+    await settle();
+    const settings = new SettingsStore(db);
+    const routing = startHomeRouting({
+      servedStarters: store.servedStarters,
+      settings,
+      vault: store.vault,
+      served: store.served,
+      auth: {
+        customProviderModels: () => [],
+        modelRuntime: { getModel: () => undefined },
+      } as never,
+      quota: home.quota,
+      placedWork: new PlacedWorkScores(db, settings),
+      ledger: new DecisionStore(db),
+      tasks: { get: () => undefined, onChange: () => () => {} } as never,
+      ticker: { now: Date.now, register: () => () => {} } as never,
+    });
+    routing.slots.reconcile();
+    const route = async () =>
+      routing.router.preview(
+        "Tidy the header",
+        { kind: "implement", kind_source: "ask", intelligence: "high" },
+        await routing.router.prepare(),
+      ).result;
+    expect((await route()).choice?.provider).toBe(CLAUDE_PROVIDER_ID);
+
+    const reset = Date.now() + 7 * 24 * 3_600_000;
+    for (const id of ids) home.noteCutOff(id, { class: "no_headroom", resetsAt: reset });
+
+    expect(home.quota.latest()?.providers.map((row) => row.windows[0]?.percentRemaining)).toEqual([
+      73, 73,
+    ]);
+    expect((await route()).choice).toBeUndefined();
   });
 });
 

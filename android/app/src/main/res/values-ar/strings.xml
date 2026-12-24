@@ -2258,6 +2258,7 @@
     <string name="crewmateApp">من التطبيق</string>
     <string name="crewmateBrief">التكليف</string>
     <string name="crewmateCard">البطاقة</string>
+    <string name="crewmateCarryOnAsked">طلب نائب القبطان مواصلته عند انتهاء دوره</string>
     <string name="crewmateCarryOnNoLevel">لا يحمل سجل %1$s أي مستوى يمكن مواصلة العمل عليه، لذا يبقى حيث يعمل.</string>
     <string name="crewmateCarryOnWaitsReset">لا يستطيع أي نموذج من مستوى %1$s تولّي %2$s الآن، لذا يبقى حيث يعمل حتى تتجدد حصته عند %3$s.</string>
     <string name="crewmateCarryOnWaitsResetUnknown">لا يستطيع أي نموذج من مستوى %1$s تولّي %2$s الآن، لذا يبقى حيث يعمل. موعد تجدد حصته غير معروف.</string>
@@ -2368,6 +2369,12 @@
     <string name="crewmateRunning">قيد التشغيل…</string>
     <string name="crewmateSendsTo">إلى فرد الطاقم</string>
     <string name="crewmateShowCard">عرض البطاقة</string>
+    <string name="crewmateSpentCredits">نفد الاستخدام الإضافي لدى %1$s حتى %2$s</string>
+    <string name="crewmateSpentLimit">نفد حد %2$s الخاص بـ %1$s حتى %3$s</string>
+    <string name="crewmateSpentMove">%1$s: %2$s</string>
+    <string name="crewmateSpentMoveSentence">%1$s %2$s.</string>
+    <string name="crewmateSpentUnknown">نفدت حصة %1$s</string>
+    <string name="crewmateSpentUntil">نفدت حصة %1$s حتى %2$s</string>
     <string name="crewmateStop">إيقاف</string>
     <string name="crewmateStoppedApp">أُوقف دوره.</string>
     <string name="crewmateStoppedCaptain">أوقفت دوره.</string>

@@ -1527,6 +1527,11 @@ export class CrewTurns {
     this.renewals.tellCrashHolds();
   }
 
+  /** What a spent allowance's wake says of one task it pauses (`CrewRenewals.spentMove`). */
+  spentMove(taskId: string): ReturnType<CrewRenewals["spentMove"]> {
+    return this.renewals.spentMove(taskId);
+  }
+
   unstick(
     taskId: string,
     how: "restart" | "move",

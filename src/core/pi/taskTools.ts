@@ -559,7 +559,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       unstick: Type.Optional(
         stringEnum(["restart", "move"], {
           description:
-            "Provider-stuck or crash-held tasks, or restart for one whose conversation is full: the way its wake names.",
+            "Provider-stuck or crash-held tasks, move for one a spent allowance holds, or restart for one whose conversation is full: the way its wake names.",
         }),
       ),
       refusal: Type.Optional(

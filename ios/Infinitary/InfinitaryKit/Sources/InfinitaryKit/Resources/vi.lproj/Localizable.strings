@@ -1607,6 +1607,7 @@
 "crewmateApp" = "Từ ứng dụng";
 "crewmateBrief" = "Tóm tắt yêu cầu";
 "crewmateCard" = "Thẻ";
+"crewmateCarryOnAsked" = "thuyền phó của bạn đã yêu cầu tiếp tục nó khi lượt của nó kết thúc";
 "crewmateCarryOnNoLevel" = "Bản ghi của %1$@ không có mức nào để tiếp tục, nên tác vụ ở lại nơi đang chạy.";
 "crewmateCarryOnWaitsReset" = "Hiện không có mô hình mức %1$@ nào nhận được %2$@, nên tác vụ ở lại nơi đang chạy cho đến khi hạn mức được đặt lại lúc %3$@.";
 "crewmateCarryOnWaitsResetUnknown" = "Hiện không có mô hình mức %1$@ nào nhận được %2$@, nên tác vụ ở lại nơi đang chạy. Chưa biết khi nào hạn mức được đặt lại.";
@@ -1685,6 +1686,12 @@
 "crewmateRunning" = "đang chạy…";
 "crewmateSendsTo" = "tới thủy thủ";
 "crewmateShowCard" = "Hiện thẻ";
+"crewmateSpentCredits" = "mức dùng thêm của %1$@ đã hết cho đến %2$@";
+"crewmateSpentLimit" = "giới hạn riêng của %2$@ cho %1$@ đã hết cho đến %3$@";
+"crewmateSpentMove" = "%1$@: %2$@";
+"crewmateSpentMoveSentence" = "%1$@ Lý do: %2$@.";
+"crewmateSpentUnknown" = "hạn mức của %1$@ đã hết";
+"crewmateSpentUntil" = "hạn mức của %1$@ đã hết cho đến %2$@";
 "crewmateStop" = "Dừng";
 "crewmateStoppedApp" = "Lượt của nó đã được dừng.";
 "crewmateStoppedCaptain" = "Bạn đã dừng lượt của nó.";

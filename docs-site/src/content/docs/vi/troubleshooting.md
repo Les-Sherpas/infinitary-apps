@@ -29,6 +29,8 @@ Một tác vụ chạy trên máy tính khác dùng thông tin đăng nhập ri�
 Thuyền phó của bạn hiển thị một thẻ có tiêu đề “Thuyền phó của bạn đã dùng hết hạn mức”.
 Một phản hồi gửi tới thủy thủ trên gói đăng ký đó hiển thị “Đã lưu, chưa gửi”, kèm thời điểm hạn mức được đặt lại.
 Công việc sẽ tự tiếp tục khi hạn mức được đặt lại.
+Khi còn lâu mới đặt lại, thuyền phó có thể cho công việc đã bắt đầu tiếp tục sớm hơn, bằng tài khoản khác hoặc mô hình khác cùng mức.
+Hãy bảo thuyền phó chờ, hoặc hỏi bạn trước, nếu bạn muốn vậy.
 
 Để tiếp tục sớm hơn:
 

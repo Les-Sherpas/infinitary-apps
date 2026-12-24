@@ -1607,6 +1607,7 @@
 "crewmateApp" = "Do app";
 "crewmateBrief" = "O briefing";
 "crewmateCard" = "Cartão";
+"crewmateCarryOnAsked" = "seu imediato pediu para continuá-lo quando o turno dele terminar";
 "crewmateCarryOnNoLevel" = "%1$@ não tem nenhum nível no registro em que continuar, então fica onde está rodando.";
 "crewmateCarryOnWaitsReset" = "Nenhum modelo de nível %1$@ pode assumir %2$@ agora, então ela fica onde está rodando até sua franquia ser renovada às %3$@.";
 "crewmateCarryOnWaitsResetUnknown" = "Nenhum modelo de nível %1$@ pode assumir %2$@ agora, então ela fica onde está rodando. Não se sabe quando sua franquia é renovada.";
@@ -1685,6 +1686,12 @@
 "crewmateRunning" = "executando…";
 "crewmateSendsTo" = "ao tripulante";
 "crewmateShowCard" = "Mostrar o cartão";
+"crewmateSpentCredits" = "o uso extra de %1$@ está esgotado até %2$@";
+"crewmateSpentLimit" = "o limite próprio de %2$@ para %1$@ está esgotado até %3$@";
+"crewmateSpentMove" = "%1$@: %2$@";
+"crewmateSpentMoveSentence" = "%1$@ Motivo: %2$@.";
+"crewmateSpentUnknown" = "a franquia de %1$@ está esgotada";
+"crewmateSpentUntil" = "a franquia de %1$@ está esgotada até %2$@";
 "crewmateStop" = "Parar";
 "crewmateStoppedApp" = "O turno dele foi parado.";
 "crewmateStoppedCaptain" = "Você parou o turno dele.";

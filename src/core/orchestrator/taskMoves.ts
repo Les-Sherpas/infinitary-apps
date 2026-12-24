@@ -1,7 +1,7 @@
 import { englishOf, type Said, type SaidPart, said, saidPart } from "@shared/i18n/said";
 import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { namesOffering, offeringKey, parseOfferingKey, type Slot } from "@shared/modelSlots";
-import type { ModelSwitch, ModelSwitchView, SwitchOptions } from "@shared/modelSwitch";
+import type { ModelSwitch, ModelSwitchView, SpentHold, SwitchOptions } from "@shared/modelSwitch";
 import { resetWhen } from "@shared/modelWhy";
 import { PROVIDER_CATALOG } from "@shared/providers";
 import { moveOutOfReach } from "@shared/recordBar";
@@ -28,8 +28,10 @@ import { repairShape } from "./repairLane";
 import { describeStatus } from "./settleService";
 import {
   askOf,
+  carryOnAskedLine,
   modelSwitchedLine,
   noSwitchWaiting,
+  spentMoveLine,
   switchAskedLine,
   switchChoice,
   switchedShape,
@@ -70,6 +72,16 @@ type MoveRefusal = {
   choice?: { provider: string; id: string };
 };
 
+/** What a carry-on move would do with a started task now (`TaskMoves.planCarryOn`). */
+export type CarryOnPlan = {
+  /** The level the task's newest routing row served, which the move keeps; absent when no row names one. */
+  level?: Slot;
+  /** The model it would carry on with, by its Settings name; absent when none can take it at its level. */
+  moveTo?: string;
+  /** It keeps its own model and conversation, on another account with room. */
+  otherAccount?: true;
+};
+
 export type TaskMovesHost = {
   now(): number;
   /** Where each task runs: the computer a move names, read as Runs on reads it. */
@@ -98,8 +110,8 @@ export type TaskMovesHost = {
   beingUpdated(deviceId: string): boolean;
   /** Something holds the task's lane now (`CrewFacts.laneHeld`), so it takes no new turn. */
   laneHeld(taskId: string): boolean;
-  /** When the spent allowance holding the task's account resets (`CrewFacts.allowanceReset`). */
-  allowanceReset(taskId: string): number | undefined;
+  /** The spent allowance holding the task's lane now (`CrewFacts.spentHold`). */
+  spentHold(taskId: string): SpentHold | undefined;
   /** The account the started task is bound to on its computer, by `accountKeyOn`. */
   boundAccount(taskId: string): string | undefined;
   clearSignInCard(taskId: string): void;
@@ -408,7 +420,9 @@ export class TaskMoves {
     return ok;
   }
 
-  async requestMove(taskId: string, ask: MoveAsk): Promise<Answer> {
+  async requestMove(taskId: string, asked: MoveAsk): Promise<Answer> {
+    const ranOut = asked.carryOn ? this.host.spentHold(taskId) : undefined;
+    const ask: MoveAsk = ranOut ? { ...asked, ranOut } : asked;
     const to = ask.carryOn ? this.carryOnTarget(taskId) : undefined;
     if (to && this.host.runtime(taskId)?.turn.busy) return this.carryOnAfterTurn(taskId, ask);
     if (to) {
@@ -434,6 +448,21 @@ export class TaskMoves {
     this.waitForTurn(taskId, ask, undefined);
     // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
     return { ok: true, text: `${handle} carries on at its level once its crewmate's turn ends.` };
+  }
+
+  /**
+   * What a carry-on move would do now, by its own two ways in its own order
+   * (`requestMove`), changing nothing: what a wake offers and what the move
+   * then does are one rule.
+   */
+  async planCarryOn(taskId: string): Promise<CarryOnPlan> {
+    const routed = this.options.router?.servedChoice(taskId);
+    const level = routed ? { level: routed.slot } : {};
+    if ("refused" in this.modelMoveSource(taskId)) return level;
+    if (routed && this.carryOnTarget(taskId))
+      return { ...level, moveTo: this.host.modelName(routed.model), otherAccount: true };
+    const plan = await this.planMove(taskId, undefined, undefined, "carry-on");
+    return "refused" in plan ? level : { ...level, moveTo: this.host.modelName(plan.choice) };
   }
 
   private planAsked(taskId: string, ask: MoveAsk) {
@@ -465,7 +494,11 @@ export class TaskMoves {
     to: string,
     deliver = true,
   ): Promise<Answer> {
-    const asked = { by: ask.by, ...(ask.keepCrashHold ? { keepCrashHold: true as const } : {}) };
+    const asked = {
+      by: ask.by,
+      ...(ask.keepCrashHold ? { keepCrashHold: true as const } : {}),
+      ...(ask.ranOut ? { ranOut: ask.ranOut } : {}),
+    };
     const switched = await this.switchAccount(taskId, to, {
       asked,
       ...(deliver ? {} : { deliver: false as const }),
@@ -544,7 +577,11 @@ export class TaskMoves {
     // A carry-on move routes the task's own shape where it runs, so a spent
     // allowance is passed over as any start passes over it, and keeps the
     // level its newest routing row served.
-    const kept = carryOn ? router?.servedChoice(taskId)?.slot : undefined;
+    const routed = carryOn ? router?.servedChoice(taskId) : undefined;
+    const kept = routed?.slot;
+    // The hold is the fact: the model it holds never takes the task again,
+    // whatever its account's reading still shows or its one model's limit is.
+    const held = routed && this.host.spentHold(taskId) ? offeringKey(routed.model) : undefined;
     if (carryOn && router && !kept)
       return {
         // i18n-exempt: the first mate's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
@@ -560,6 +597,7 @@ export class TaskMoves {
         ? router.preview(record.prompt, switchedShape(shape, asked), {
             ...prepared,
             ...(routes || !from ? {} : { withoutProvider: from }),
+            ...(held ? { only: (model) => offeringKey(model) !== held } : {}),
           })
         : undefined;
     if (!preview) return { refused: AUTO_OFF };
@@ -592,7 +630,7 @@ export class TaskMoves {
     handle: string,
     level: Slot,
   ): { refused: string; said: Said } {
-    const reset = this.host.allowanceReset(taskId);
+    const reset = this.host.spentHold(taskId)?.resetsAt;
     // i18n-exempt: the first mate's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
     const when =
       reset !== undefined
@@ -689,10 +727,17 @@ export class TaskMoves {
       ...(ask.offered ? { offered: ask.offered } : {}),
       ...(ask.keepCrashHold ? { keepCrashHold: true as const } : {}),
       ...(ask.carryOn ? { carryOn: true as const } : {}),
+      ...(ask.ranOut ? { ranOut: ask.ranOut } : {}),
     };
     this.options.tasks.placement.setModelSwitch(taskId, next, {
       actor: ask.by,
-      ...switchAskedLine(ask.by, this.switchTarget(to)),
+      ...spentMoveLine(
+        ask.carryOn && !to && ask.by === "firstmate"
+          ? carryOnAskedLine()
+          : switchAskedLine(ask.by, this.switchTarget(to)),
+        ask.ranOut,
+        this.host.now(),
+      ),
     });
   }
 
@@ -927,9 +972,13 @@ export class TaskMoves {
               model: choice,
               accountId: accountId ?? null,
               actor: ask.by,
-              ...modelSwitchedLine(ask.by, fromModel, this.host.modelName(choice), {
-                provider: from === choice.provider ? undefined : toName,
-              }),
+              ...spentMoveLine(
+                modelSwitchedLine(ask.by, fromModel, this.host.modelName(choice), {
+                  provider: from === choice.provider ? undefined : toName,
+                }),
+                ask.ranOut,
+                this.host.now(),
+              ),
               data: {
                 moved: {
                   from: record.model,

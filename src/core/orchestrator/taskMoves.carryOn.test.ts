@@ -6,100 +6,30 @@
  * resets, when only a lower level has room. Each case drives the
  * supervisor's own door (`TaskMoves.requestMove`) over the real router.
  */
-import type { ModelSession, SessionSpec } from "@core/session/session";
 import { offeringKey } from "@shared/modelSlots";
 import { resetWhen } from "@shared/modelWhy";
 import { describe, expect, it, vi } from "vitest";
 import {
   endTurn,
   type FakeCrewmate,
-  fakeCrewmate,
   fakeCrewTimersEachTest,
-  intentOf,
-  setup,
 } from "../../../tests/helpers/crewHarness";
-import { grok, levelPoolRouter, mini, sol, sonnet } from "../../../tests/helpers/levelPool";
+import { grok, mini, sol, sonnet } from "../../../tests/helpers/levelPool";
+import { newestRouting, startedOnGrok } from "../../../tests/helpers/startedOnGrok";
 import { formatServedLocalTime } from "../prompts/timeZone";
-import type { AccountServeability } from "./idleAccountHolds";
 
 fakeCrewTimersEachTest();
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/** The newest routing row's model and reasons for the task. */
-function newestRouting(h: ReturnType<typeof setup>, taskId: string) {
-  const row = h.db
-    .prepare(
-      "SELECT provider, model, served, reasons_json FROM decisions WHERE kind = 'routing' AND task_id = ? ORDER BY id DESC LIMIT 1",
-    )
-    .get(taskId) as { provider: string; model: string; served: string; reasons_json: string };
-  return {
-    model: `${row.provider}/${row.model}`,
-    served: row.served,
-    reasons: JSON.parse(row.reasons_json) as string[],
-  };
-}
-
-/**
- * A Hard task started on Grok, the pool's roomiest Hard model, on the Grok
- * account `acct-grok`; every crewmate the host opens answers on the model
- * its spec asked for and is kept in `opened`.
- */
-async function startedOnGrok(
-  extras: {
-    serveability?: AccountServeability;
-    runOutTarget?: (
-      taskId: string,
-      provider: string,
-      from: string,
-      model: string,
-    ) => string | undefined;
-    allowsTask?: (accountId: string, taskId: string) => boolean;
-  } = {},
-) {
-  const left = new Map([
-    [offeringKey(grok), 90],
-    [offeringKey(sol), 60],
-    [offeringKey(sonnet), 40],
-    [offeringKey(mini), 90],
-  ]);
-  const opened: FakeCrewmate[] = [];
-  const opens: SessionSpec[] = [];
-  const open = vi.fn(async (spec: SessionSpec) => {
-    opens.push(spec);
-    const crewmate = fakeCrewmate({
-      model: spec.model ?? grok,
-      sessionId: `s-${opened.length + 1}`,
-      resume: { backend: "pi", sessionFile: `/tmp/s-${opened.length + 1}.jsonl` },
-    });
-    opened.push(crewmate);
-    return crewmate as ModelSession;
-  });
-  const h = setup(fakeCrewmate(), {
-    realRouter: (db) => levelPoolRouter(db, left),
-    open,
-    accounts: {
-      selectForSpawn: (_taskId, provider) =>
-        provider === grok.provider ? "acct-grok" : `acct-${provider}`,
-      reselectForResume: (_taskId, accountId) => ({
-        ...(accountId ? { accountId } : {}),
-        changed: false,
-      }),
-      labelOf: (accountId) => accountId,
-      ...(extras.runOutTarget ? { runOutTarget: extras.runOutTarget } : {}),
-      ...(extras.allowsTask ? { allowsTask: extras.allowsTask } : {}),
-    },
-    ...(extras.serveability ? { serveability: extras.serveability } : {}),
-  });
-  const { taskId } = await h.supervisor.intake.commission({
-    title: "Build the meter",
-    intent: intentOf("build the meter"),
-    shape: { intelligence: "high" },
-  });
-  await vi.waitFor(() => expect(opened[0]?.promptCalls).toHaveLength(1));
-  expect(h.tasks.get(taskId)?.model).toBe(offeringKey(grok));
-  return { ...h, taskId, left, opened, opens };
-}
+/** The Grok account the task runs on, spent until `resetsAt`. */
+const spentGrok = (resetsAt: number) => ({
+  cutOff: (accountId: string) =>
+    accountId === "acct-grok"
+      ? { class: "no_headroom" as const, since: Date.now(), resetsAt }
+      : undefined,
+  providerName: () => "xAI",
+});
 
 describe("a carry-on move", () => {
   // Plan: "otherwise route the task's own shape where it runs, shape unchanged".
@@ -136,13 +66,7 @@ describe("a carry-on move", () => {
   it("waits when only a lower level has room, naming when the allowance resets, and changes nothing", async () => {
     const resetsAt = Date.now() + 7 * DAY;
     const h = await startedOnGrok({
-      serveability: {
-        cutOff: (accountId) =>
-          accountId === "acct-grok"
-            ? { class: "no_headroom", since: Date.now(), resetsAt }
-            : undefined,
-        providerName: () => "xAI",
-      },
+      serveability: spentGrok(resetsAt),
     });
     await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
     for (const model of [grok, sol, sonnet]) h.left.set(offeringKey(model), 0);
@@ -168,13 +92,7 @@ describe("a carry-on move", () => {
   it("refused at the turn's end, names the level and the reset in a line worded where it is shown", async () => {
     const resetsAt = Date.now() + 7 * DAY;
     const h = await startedOnGrok({
-      serveability: {
-        cutOff: (accountId) =>
-          accountId === "acct-grok"
-            ? { class: "no_headroom", since: Date.now(), resetsAt }
-            : undefined,
-        providerName: () => "xAI",
-      },
+      serveability: spentGrok(resetsAt),
     });
     h.left.set(offeringKey(grok), 0);
     const answer = await h.supervisor.moves.requestMove(h.taskId, {
@@ -337,5 +255,95 @@ describe("a carry-on move", () => {
     expect(routed).toMatchObject({ served: "high" });
     expect(routed.reasons).toContain("moved by the first mate to carry on at its level");
     expect(h.tasks.get(h.taskId)?.shape?.model_switch).toBeUndefined();
+  });
+
+  // Goal (4): the move's line names the spent allowance and its reset, as a fact worded where it is shown.
+  it("names the allowance it moved off and its reset, as a saved fact", async () => {
+    const resetsAt = Date.now() + 7 * DAY;
+    const h = await startedOnGrok({ serveability: spentGrok(resetsAt) });
+    await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+    h.left.set(offeringKey(grok), 0);
+
+    const answer = await h.supervisor.turns.unstick(h.taskId, "move");
+
+    expect(answer.ok).toBe(true);
+    await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(offeringKey(sol)));
+    const moved = h.tasks.timeline(h.taskId).find((event) => event.data?.moved !== undefined);
+    expect(moved).toMatchObject({
+      actor: "firstmate",
+      text: expect.stringMatching(/: xAI's allowance is used up until .+$/),
+      data: {
+        said: {
+          m: "crewmateSpentMove",
+          a: {
+            move: { m: "crewmateModelSwitchedProviderFirstmate" },
+            spent: {
+              m: "crewmateSpentUntil",
+              a: { provider: "xAI", time: resetWhen(resetsAt, Date.now()) },
+            },
+          },
+        },
+      },
+    });
+  });
+
+  // Goal (1): the hold a carry-on answers is kept with one asked mid-turn, so its line still names it at the turn's end.
+  it("asked mid-turn, keeps the allowance it moves off for the line at the turn's end", async () => {
+    const resetsAt = Date.now() + 7 * DAY;
+    let spent = true;
+    const standing = spentGrok(resetsAt);
+    const h = await startedOnGrok({
+      serveability: {
+        ...standing,
+        cutOff: (accountId) => (spent ? standing.cutOff(accountId) : undefined),
+      },
+    });
+    h.left.set(offeringKey(grok), 0);
+
+    const answer = await h.supervisor.turns.unstick(h.taskId, "move");
+
+    expect(answer.ok).toBe(true);
+    expect(h.tasks.get(h.taskId)?.shape?.model_switch).toMatchObject({
+      carryOn: true,
+      ranOut: { provider: "xAI", resetsAt },
+    });
+    spent = false;
+    h.opened[0]?.finishPrompt();
+    await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(offeringKey(sol)));
+    expect(h.tasks.timeline(h.taskId).map((event) => event.text)).toContainEqual(
+      expect.stringMatching(/ to .+: xAI's allowance is used up until .+$/),
+    );
+  });
+
+  it("names the allowance on the line of a switch to another account too", async () => {
+    const h = await startedOnGrok({
+      serveability: spentGrok(Date.now() + 7 * DAY),
+      runOutTarget: () => "acct-grok-2",
+    });
+    await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+
+    await h.supervisor.turns.unstick(h.taskId, "move");
+
+    await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.accountId).toBe("acct-grok-2"));
+    const key = h.tasks.get(h.taskId)?.key;
+    expect(h.tasks.timeline(h.taskId).map((event) => event.text)).toContainEqual(
+      expect.stringMatching(
+        new RegExp(
+          `^${key} "Build the meter" moved to acct-grok-2; it keeps its conversation. xAI's allowance is used up until .+\\.$`,
+        ),
+      ),
+    );
+  });
+
+  // Goal (1): "refusals name what passes".
+  it("refuses a restart on a spent allowance, naming the move that passes, and opens nothing", async () => {
+    const h = await startedOnGrok({ serveability: spentGrok(Date.now() + 7 * DAY) });
+    await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
+
+    const answer = await h.supervisor.turns.unstick(h.taskId, "restart");
+
+    expect(answer.ok).toBe(false);
+    expect(answer.text).toContain("unstick move carries it on at its level");
+    expect(h.opens).toHaveLength(1);
   });
 });

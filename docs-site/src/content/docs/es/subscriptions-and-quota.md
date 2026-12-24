@@ -230,6 +230,12 @@ Tu tripulación sigue adelante por sí misma.
 El trabajo nuevo va a un modelo al que le queda asignación.
 Si no queda ninguno en ese nivel, el trabajo de la tripulación baja a un modelo menos potente o espera hasta que la asignación se renueve.
 
+El trabajo que ya empezó espera a que se renueve su asignación, salvo que tu primer oficial lo continúe.
+Sopesa cuánto falta para la renovación frente al trabajo: una tarea a la que le esperan días puede seguir con otra cuenta u otro modelo del mismo nivel, nunca de uno inferior, mientras que una renovación en unos minutos suele merecer la espera.
+Una revisión sigue evitando el proveedor que hizo el trabajo.
+La tarea conserva su rama, sus archivos y su registro, y su actividad indica la asignación que se agotó y cuándo se renueva.
+Para decidirlo tú, dile a tu primer oficial que espere a que se renueven las asignaciones o que te pregunte antes.
+
 Cuando se agota la propia cuenta de tu primer oficial, primero pasa a otra cuenta del mismo proveedor a la que todavía le quede algo.
 Si no hay ninguna, una tarjeta dice **Tu primer oficial agotó su asignación**.
 Tus palabras esperan, y no se pierde nada.

@@ -1607,6 +1607,7 @@
 "crewmateApp" = "来自应用";
 "crewmateBrief" = "任务说明";
 "crewmateCard" = "卡片";
+"crewmateCarryOnAsked" = "你的大副要求在它这一轮结束后继续进行";
 "crewmateCarryOnNoLevel" = "%1$@ 的记录里没有可以继续的级别，所以它留在原来运行的地方。";
 "crewmateCarryOnWaitsReset" = "现在没有 %1$@ 级别的模型能接手 %2$@，所以它留在原来运行的地方，直到额度在 %3$@ 重置。";
 "crewmateCarryOnWaitsResetUnknown" = "现在没有 %1$@ 级别的模型能接手 %2$@，所以它留在原来运行的地方。额度何时重置还不知道。";
@@ -1685,6 +1686,12 @@
 "crewmateRunning" = "运行中…";
 "crewmateSendsTo" = "发给船员";
 "crewmateShowCard" = "显示卡片";
+"crewmateSpentCredits" = "%1$@ 的额外用量已用完，%2$@ 重置";
+"crewmateSpentLimit" = "%2$@ 为 %1$@ 单设的限额已用完，%3$@ 重置";
+"crewmateSpentMove" = "%1$@：%2$@";
+"crewmateSpentMoveSentence" = "%1$@%2$@。";
+"crewmateSpentUnknown" = "%1$@ 的额度已用完";
+"crewmateSpentUntil" = "%1$@ 的额度已用完，%2$@ 重置";
 "crewmateStop" = "停止";
 "crewmateStoppedApp" = "它的这一轮已被停止。";
 "crewmateStoppedCaptain" = "你停止了它的这一轮。";

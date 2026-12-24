@@ -29,6 +29,8 @@ A task that runs on another computer uses that computer's own sign-in, so sign i
 Your first mate shows a card titled "Your first mate has used up its allowance".
 A reply to a crewmate on that subscription reads "Saved, not sent yet", with when the allowance resets.
 The work goes on by itself once it resets.
+When the reset is far off, your first mate can carry started work on sooner, with another account or another model at the same level.
+Tell it to wait, or to ask you first, if you prefer.
 
 To go on sooner:
 

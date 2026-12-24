@@ -2096,6 +2096,7 @@
     <string name="crewmateApp">Z aplikacji</string>
     <string name="crewmateBrief">Opis zadania</string>
     <string name="crewmateCard">Karta</string>
+    <string name="crewmateCarryOnAsked">na prośbę twojego pierwszego oficera będzie kontynuowane, gdy skończy się jego tura</string>
     <string name="crewmateCarryOnNoLevel">Zadanie %1$s nie ma w zapisie poziomu, na którym mogłoby kontynuować, więc zostaje tam, gdzie działa.</string>
     <string name="crewmateCarryOnWaitsReset">Żaden model poziomu %1$s nie może teraz przejąć zadania %2$s, więc zostaje ono tam, gdzie działa, aż jego limit odnowi się o %3$s.</string>
     <string name="crewmateCarryOnWaitsResetUnknown">Żaden model poziomu %1$s nie może teraz przejąć zadania %2$s, więc zostaje ono tam, gdzie działa. Nie wiadomo, kiedy jego limit się odnowi.</string>
@@ -2198,6 +2199,12 @@
     <string name="crewmateRunning">działa…</string>
     <string name="crewmateSendsTo">do członka załogi</string>
     <string name="crewmateShowCard">Pokaż kartę</string>
+    <string name="crewmateSpentCredits">dodatkowe użycie u dostawcy %1$s jest wyczerpane do %2$s</string>
+    <string name="crewmateSpentLimit">osobny limit dostawcy %2$s dla %1$s jest wyczerpany do %3$s</string>
+    <string name="crewmateSpentMove">%1$s: %2$s</string>
+    <string name="crewmateSpentMoveSentence">%1$s Powód: %2$s.</string>
+    <string name="crewmateSpentUnknown">limit u dostawcy %1$s jest wyczerpany</string>
+    <string name="crewmateSpentUntil">limit u dostawcy %1$s jest wyczerpany do %2$s</string>
     <string name="crewmateStop">Zatrzymaj</string>
     <string name="crewmateStoppedApp">Jego tura została zatrzymana.</string>
     <string name="crewmateStoppedCaptain">Jego tura została zatrzymana przez ciebie.</string>

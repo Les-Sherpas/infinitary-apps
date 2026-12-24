@@ -1853,6 +1853,7 @@
     <string name="crewmateApp">アプリから</string>
     <string name="crewmateBrief">依頼内容</string>
     <string name="crewmateCard">カード</string>
+    <string name="crewmateCarryOnAsked">一等航海士がターン終了後の続行を頼みました</string>
     <string name="crewmateCarryOnNoLevel">%1$s の記録には続行できるレベルがないため、今の場所にとどまります。</string>
     <string name="crewmateCarryOnWaitsReset">%1$s のモデルで今 %2$s を引き継げるものがないため、%3$s に利用枠がリセットされるまで今の場所にとどまります。</string>
     <string name="crewmateCarryOnWaitsResetUnknown">%1$s のモデルで今 %2$s を引き継げるものがないため、今の場所にとどまります。利用枠がいつリセットされるかはわかりません。</string>
@@ -1943,6 +1944,12 @@
     <string name="crewmateRunning">実行中…</string>
     <string name="crewmateSendsTo">乗組員へ</string>
     <string name="crewmateShowCard">カードを表示</string>
+    <string name="crewmateSpentCredits">%1$s の追加使用量は %2$s まで使い切られています</string>
+    <string name="crewmateSpentLimit">%2$s の %1$s 専用の上限は %3$s まで使い切られています</string>
+    <string name="crewmateSpentMove">%1$s：%2$s</string>
+    <string name="crewmateSpentMoveSentence">%1$s%2$s。</string>
+    <string name="crewmateSpentUnknown">%1$s の利用枠は使い切られています</string>
+    <string name="crewmateSpentUntil">%1$s の利用枠は %2$s まで使い切られています</string>
     <string name="crewmateStop">停止</string>
     <string name="crewmateStoppedApp">ターンが停止されました。</string>
     <string name="crewmateStoppedCaptain">あなたがターンを停止しました。</string>

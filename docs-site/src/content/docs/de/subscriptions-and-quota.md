@@ -230,6 +230,12 @@ Deine Crew weicht von selbst aus.
 Neue Arbeit geht an ein Modell mit übrigem Kontingent.
 Ist auf dieser Stufe keins mehr übrig, fällt die Crew-Arbeit auf ein schwächeres Modell zurück oder wartet, bis das Kontingent zurückgesetzt wird.
 
+Bereits begonnene Arbeit wartet, bis ihr Kontingent zurückgesetzt wird, es sei denn, dein erster Offizier führt sie fort.
+Er wägt ab, wie weit das Zurücksetzen entfernt ist und was die Arbeit braucht: Eine Aufgabe, die tagelang warten müsste, kann mit einem anderen Konto oder einem anderen Modell auf derselben Stufe weitergehen, nie auf einer niedrigeren; auf ein Zurücksetzen in wenigen Minuten zu warten lohnt sich meist.
+Ein Review meidet weiterhin den Anbieter, der die Arbeit gebaut hat.
+Die Aufgabe behält ihren Branch, ihre Dateien und ihr Protokoll, und ihre Aktivität nennt das aufgebrauchte Kontingent und wann es zurückgesetzt wird.
+Um das selbst zu entscheiden, sag deinem ersten Offizier, dass er auf das Zurücksetzen warten oder dich zuerst fragen soll.
+
 Wenn das eigene Konto deines ersten Offiziers aufgebraucht ist, wechselt er zuerst zu einem anderen Konto desselben Anbieters, das noch etwas hat.
 Gibt es keins, sagt eine Karte **Dein erster Offizier hat sein Kontingent aufgebraucht**.
 Deine Worte warten, und nichts geht verloren.

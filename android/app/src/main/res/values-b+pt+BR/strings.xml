@@ -2015,6 +2015,7 @@
     <string name="crewmateApp">Do app</string>
     <string name="crewmateBrief">O briefing</string>
     <string name="crewmateCard">Cartão</string>
+    <string name="crewmateCarryOnAsked">seu imediato pediu para continuá-lo quando o turno dele terminar</string>
     <string name="crewmateCarryOnNoLevel">%1$s não tem nenhum nível no registro em que continuar, então fica onde está rodando.</string>
     <string name="crewmateCarryOnWaitsReset">Nenhum modelo de nível %1$s pode assumir %2$s agora, então ela fica onde está rodando até sua franquia ser renovada às %3$s.</string>
     <string name="crewmateCarryOnWaitsResetUnknown">Nenhum modelo de nível %1$s pode assumir %2$s agora, então ela fica onde está rodando. Não se sabe quando sua franquia é renovada.</string>
@@ -2113,6 +2114,12 @@
     <string name="crewmateRunning">executando…</string>
     <string name="crewmateSendsTo">ao tripulante</string>
     <string name="crewmateShowCard">Mostrar o cartão</string>
+    <string name="crewmateSpentCredits">o uso extra de %1$s está esgotado até %2$s</string>
+    <string name="crewmateSpentLimit">o limite próprio de %2$s para %1$s está esgotado até %3$s</string>
+    <string name="crewmateSpentMove">%1$s: %2$s</string>
+    <string name="crewmateSpentMoveSentence">%1$s Motivo: %2$s.</string>
+    <string name="crewmateSpentUnknown">a franquia de %1$s está esgotada</string>
+    <string name="crewmateSpentUntil">a franquia de %1$s está esgotada até %2$s</string>
     <string name="crewmateStop">Parar</string>
     <string name="crewmateStoppedApp">O turno dele foi parado.</string>
     <string name="crewmateStoppedCaptain">Você parou o turno dele.</string>

@@ -1607,6 +1607,7 @@
 "crewmateApp" = "Od aplikace";
 "crewmateBrief" = "Zadání";
 "crewmateCard" = "Karta";
+"crewmateCarryOnAsked" = "váš první důstojník požádal, aby úkol po skončení kola pokračoval";
 "crewmateCarryOnNoLevel" = "Úkol %1$@ nemá v záznamu žádnou úroveň, na které by mohl pokračovat, takže zůstává tam, kde běží.";
 "crewmateCarryOnWaitsReset" = "Žádný model úrovně %1$@ teď úkol %2$@ nepřevezme, takže zůstává tam, kde běží, dokud se jeho limit neobnoví v %3$@.";
 "crewmateCarryOnWaitsResetUnknown" = "Žádný model úrovně %1$@ teď úkol %2$@ nepřevezme, takže zůstává tam, kde běží. Kdy se jeho limit obnoví, není známo.";
@@ -1685,6 +1686,12 @@
 "crewmateRunning" = "běží…";
 "crewmateSendsTo" = "členovi posádky";
 "crewmateShowCard" = "Zobrazit kartu";
+"crewmateSpentCredits" = "využití navíc u poskytovatele %1$@ je vyčerpané do %2$@";
+"crewmateSpentLimit" = "vlastní limit poskytovatele %2$@ pro %1$@ je vyčerpaný do %3$@";
+"crewmateSpentMove" = "%1$@: %2$@";
+"crewmateSpentMoveSentence" = "%1$@ Důvod: %2$@.";
+"crewmateSpentUnknown" = "limit poskytovatele %1$@ je vyčerpaný";
+"crewmateSpentUntil" = "limit poskytovatele %1$@ je vyčerpaný do %2$@";
 "crewmateStop" = "Zastavit";
 "crewmateStoppedApp" = "Jeho kolo bylo zastaveno.";
 "crewmateStoppedCaptain" = "Jeho kolo bylo zastaveno na váš pokyn.";

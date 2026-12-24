@@ -230,6 +230,12 @@ Your crew moves on by itself.
 New work goes to a model with allowance left.
 If none is left at that level, crew work drops to a weaker model or waits until the allowance resets.
 
+Work that has already started waits for its allowance to reset, unless your first mate carries it on.
+It weighs how far off the reset is against the work: a task facing days of waiting can go on with another account or another model at the same level, never a lower one, while a reset minutes away is usually worth the wait.
+A review still avoids the provider that built the work.
+The task keeps its branch, files and record, and its Activity names the allowance that ran out and when it resets.
+To decide this yourself, tell your first mate to wait for resets, or to ask you first.
+
 When your first mate's own account runs out, it first moves to another account of the same provider that still has some.
 If there is none, a card says **Your first mate has used up its allowance**.
 Your words wait, and nothing is lost.

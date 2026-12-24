@@ -1607,6 +1607,7 @@
 "crewmateApp" = "Von der App";
 "crewmateBrief" = "Der Auftrag";
 "crewmateCard" = "Karte";
+"crewmateCarryOnAsked" = "dein erster Offizier hat gebeten, es fortzusetzen, sobald sein Durchgang endet";
 "crewmateCarryOnNoLevel" = "%1$@ hat keine Stufe in seinem Eintrag, auf der es weitergehen könnte, und bleibt daher, wo es läuft.";
 "crewmateCarryOnWaitsReset" = "Kein Modell der Stufe %1$@ kann %2$@ jetzt übernehmen, daher bleibt es, wo es läuft, bis sich sein Kontingent um %3$@ erneuert.";
 "crewmateCarryOnWaitsResetUnknown" = "Kein Modell der Stufe %1$@ kann %2$@ jetzt übernehmen, daher bleibt es, wo es läuft. Wann sich sein Kontingent erneuert, ist nicht bekannt.";
@@ -1685,6 +1686,12 @@
 "crewmateRunning" = "läuft …";
 "crewmateSendsTo" = "an das Crewmitglied";
 "crewmateShowCard" = "Karte anzeigen";
+"crewmateSpentCredits" = "die zusätzliche Nutzung bei %1$@ ist bis %2$@ aufgebraucht";
+"crewmateSpentLimit" = "das eigene Limit von %2$@ für %1$@ ist bis %3$@ aufgebraucht";
+"crewmateSpentMove" = "%1$@: %2$@";
+"crewmateSpentMoveSentence" = "%1$@ Grund: %2$@.";
+"crewmateSpentUnknown" = "das Kontingent bei %1$@ ist aufgebraucht";
+"crewmateSpentUntil" = "das Kontingent bei %1$@ ist bis %2$@ aufgebraucht";
 "crewmateStop" = "Stoppen";
 "crewmateStoppedApp" = "Sein Durchgang wurde gestoppt.";
 "crewmateStoppedCaptain" = "Du hast seinen Durchgang gestoppt.";

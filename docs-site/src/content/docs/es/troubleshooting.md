@@ -29,6 +29,8 @@ Una tarea que se ejecuta en otra computadora usa el propio inicio de sesión de 
 Tu primer oficial muestra una tarjeta titulada «Tu primer oficial agotó su asignación».
 Una respuesta a un tripulante en esa suscripción dice «Guardada, todavía sin enviar», con cuándo se renueva la asignación.
 El trabajo sigue solo cuando se renueva.
+Cuando falta mucho para la renovación, tu primer oficial puede continuar antes el trabajo empezado, con otra cuenta u otro modelo del mismo nivel.
+Dile que espere, o que te pregunte antes, si lo prefieres.
 
 Para seguir antes:
 

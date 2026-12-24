@@ -230,6 +230,12 @@ Votre équipage continue de lui-même.
 Le nouveau travail va à un modèle qui a encore de l’allocation.
 S’il n’en reste plus à ce niveau, le travail de l’équipage passe à un modèle moins puissant ou attend que l’allocation se réinitialise.
 
+Le travail déjà commencé attend que son allocation se réinitialise, sauf si votre second le poursuit.
+Il met en balance le délai avant la réinitialisation et le travail : une tâche qui attendrait des jours peut continuer avec un autre compte ou un autre modèle du même niveau, jamais d’un niveau inférieur, tandis qu’une réinitialisation dans quelques minutes vaut généralement l’attente.
+Une revue évite toujours le fournisseur qui a réalisé le travail.
+La tâche garde sa branche, ses fichiers et son historique, et son activité indique l’allocation épuisée et quand elle se réinitialise.
+Pour en décider vous-même, dites à votre second d’attendre les réinitialisations, ou de vous demander d’abord.
+
 Quand le compte de votre second est lui-même épuisé, il passe d’abord à un autre compte du même fournisseur qui en a encore.
 S’il n’y en a aucun, une carte indique **Votre second a épuisé son allocation**.
 Vos mots attendent, et rien n’est perdu.

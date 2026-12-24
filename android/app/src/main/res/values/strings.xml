@@ -1934,6 +1934,7 @@
     <string name="crewmateApp">From the app</string>
     <string name="crewmateBrief">The brief</string>
     <string name="crewmateCard">Card</string>
+    <string name="crewmateCarryOnAsked">your first mate asked to carry it on when its turn ends</string>
     <string name="crewmateCarryOnNoLevel">%1$s has no level on its record to carry on at, so it stays where it runs.</string>
     <string name="crewmateCarryOnWaitsReset">No %1$s model can take %2$s now, so it stays where it runs until its allowance resets at %3$s.</string>
     <string name="crewmateCarryOnWaitsResetUnknown">No %1$s model can take %2$s now, so it stays where it runs. When its allowance resets is not known.</string>
@@ -2028,6 +2029,12 @@
     <string name="crewmateRunning">running…</string>
     <string name="crewmateSendsTo">to the crewmate</string>
     <string name="crewmateShowCard">Show the card</string>
+    <string name="crewmateSpentCredits">%1$s\'s extra usage is used up until %2$s</string>
+    <string name="crewmateSpentLimit">%2$s\'s own limit for %1$s is used up until %3$s</string>
+    <string name="crewmateSpentMove">%1$s: %2$s</string>
+    <string name="crewmateSpentMoveSentence">%1$s %2$s.</string>
+    <string name="crewmateSpentUnknown">%1$s\'s allowance is used up</string>
+    <string name="crewmateSpentUntil">%1$s\'s allowance is used up until %2$s</string>
     <string name="crewmateStop">Stop</string>
     <string name="crewmateStoppedApp">Its turn was stopped.</string>
     <string name="crewmateStoppedCaptain">You stopped its turn.</string>

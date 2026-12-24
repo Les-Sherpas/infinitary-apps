@@ -1687,6 +1687,7 @@ crewmateAccountSwitchedNewConversation	account
 crewmateApp		
 crewmateBrief		
 crewmateCard		
+crewmateCarryOnAsked		
 crewmateCarryOnNoLevel	task	
 crewmateCarryOnWaitsReset	level,task,time	
 crewmateCarryOnWaitsResetUnknown	level,task	
@@ -1769,6 +1770,12 @@ crewmateRoutedAgain	left,model
 crewmateRunning		
 crewmateSendsTo		
 crewmateShowCard		
+crewmateSpentCredits	provider,time	
+crewmateSpentLimit	limit,provider,time	
+crewmateSpentMove	move,spent	
+crewmateSpentMoveSentence	move,spent	
+crewmateSpentUnknown	provider	
+crewmateSpentUntil	provider,time	
 crewmateStop		
 crewmateStoppedApp		
 crewmateStoppedCaptain		

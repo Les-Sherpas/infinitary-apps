@@ -1853,6 +1853,7 @@
     <string name="crewmateApp">Từ ứng dụng</string>
     <string name="crewmateBrief">Tóm tắt yêu cầu</string>
     <string name="crewmateCard">Thẻ</string>
+    <string name="crewmateCarryOnAsked">thuyền phó của bạn đã yêu cầu tiếp tục nó khi lượt của nó kết thúc</string>
     <string name="crewmateCarryOnNoLevel">Bản ghi của %1$s không có mức nào để tiếp tục, nên tác vụ ở lại nơi đang chạy.</string>
     <string name="crewmateCarryOnWaitsReset">Hiện không có mô hình mức %1$s nào nhận được %2$s, nên tác vụ ở lại nơi đang chạy cho đến khi hạn mức được đặt lại lúc %3$s.</string>
     <string name="crewmateCarryOnWaitsResetUnknown">Hiện không có mô hình mức %1$s nào nhận được %2$s, nên tác vụ ở lại nơi đang chạy. Chưa biết khi nào hạn mức được đặt lại.</string>
@@ -1943,6 +1944,12 @@
     <string name="crewmateRunning">đang chạy…</string>
     <string name="crewmateSendsTo">tới thủy thủ</string>
     <string name="crewmateShowCard">Hiện thẻ</string>
+    <string name="crewmateSpentCredits">mức dùng thêm của %1$s đã hết cho đến %2$s</string>
+    <string name="crewmateSpentLimit">giới hạn riêng của %2$s cho %1$s đã hết cho đến %3$s</string>
+    <string name="crewmateSpentMove">%1$s: %2$s</string>
+    <string name="crewmateSpentMoveSentence">%1$s Lý do: %2$s.</string>
+    <string name="crewmateSpentUnknown">hạn mức của %1$s đã hết</string>
+    <string name="crewmateSpentUntil">hạn mức của %1$s đã hết cho đến %2$s</string>
     <string name="crewmateStop">Dừng</string>
     <string name="crewmateStoppedApp">Lượt của nó đã được dừng.</string>
     <string name="crewmateStoppedCaptain">Bạn đã dừng lượt của nó.</string>

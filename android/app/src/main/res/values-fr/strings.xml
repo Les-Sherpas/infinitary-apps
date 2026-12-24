@@ -2015,6 +2015,7 @@
     <string name="crewmateApp">De la part de l’app</string>
     <string name="crewmateBrief">La consigne</string>
     <string name="crewmateCard">Carte</string>
+    <string name="crewmateCarryOnAsked">votre second a demandé de le poursuivre à la fin de son tour</string>
     <string name="crewmateCarryOnNoLevel">%1$s n’a aucun niveau dans son dossier auquel continuer, donc la tâche reste là où elle tourne.</string>
     <string name="crewmateCarryOnWaitsReset">Aucun modèle de niveau %1$s ne peut prendre %2$s maintenant, donc la tâche reste là où elle tourne jusqu’au renouvellement de son allocation à %3$s.</string>
     <string name="crewmateCarryOnWaitsResetUnknown">Aucun modèle de niveau %1$s ne peut prendre %2$s maintenant, donc la tâche reste là où elle tourne. On ne sait pas quand son allocation se renouvelle.</string>
@@ -2113,6 +2114,12 @@
     <string name="crewmateRunning">en cours…</string>
     <string name="crewmateSendsTo">à l’équipier</string>
     <string name="crewmateShowCard">Afficher la carte</string>
+    <string name="crewmateSpentCredits">l’utilisation supplémentaire de %1$s est épuisée jusqu’à %2$s</string>
+    <string name="crewmateSpentLimit">la limite propre de %2$s pour %1$s est épuisée jusqu’à %3$s</string>
+    <string name="crewmateSpentMove">%1$s : %2$s</string>
+    <string name="crewmateSpentMoveSentence">%1$s Raison : %2$s.</string>
+    <string name="crewmateSpentUnknown">l’allocation de %1$s est épuisée</string>
+    <string name="crewmateSpentUntil">l’allocation de %1$s est épuisée jusqu’à %2$s</string>
     <string name="crewmateStop">Arrêter</string>
     <string name="crewmateStoppedApp">Son tour a été arrêté.</string>
     <string name="crewmateStoppedCaptain">Vous avez arrêté son tour.</string>

@@ -9,6 +9,7 @@ import { holdNames, overrideSpan, standingOverride } from "@shared/holds";
 import { inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import type { LocalYesRefusalShape } from "@shared/localYes";
+import type { SpentHold } from "@shared/modelSwitch";
 import { isHostAssessment, isPlanCritique } from "@shared/planCritique";
 import type { RoundLines } from "@shared/provenance";
 import { formatDurationShort } from "@shared/quotaSignals";
@@ -703,13 +704,19 @@ export class CrewFacts {
   }
 
   /**
-   * When the spent allowance on the task's account resets, as its cut-off
-   * reads it; undefined while no spent allowance holds it or its reset is
-   * not known.
+   * The spent allowance holding the task's lane, on its whole account or on
+   * its one model there, as its cut-off reads it; undefined while none does.
    */
-  allowanceReset(taskId: string): number | undefined {
+  spentHold(taskId: string): SpentHold | undefined {
     const held = this.accountHeld(taskId);
-    return held?.cutOff.class === "no_headroom" ? held.cutOff.resetsAt : undefined;
+    if (held?.cutOff.class !== "no_headroom") return undefined;
+    const { resetsAt, model, limit } = held.cutOff;
+    return {
+      provider: this.serveability()?.providerName(held.account) ?? held.account,
+      ...(resetsAt !== undefined ? { resetsAt } : {}),
+      ...(model !== undefined ? { model } : {}),
+      ...(limit !== undefined ? { limit } : {}),
+    };
   }
 
   /**

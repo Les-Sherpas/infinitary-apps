@@ -29,6 +29,8 @@ Une tâche qui s’exécute sur un autre ordinateur utilise la connexion propre 
 Votre second affiche une carte intitulée « Votre second a épuisé son allocation ».
 Une réponse à un équipier sur cet abonnement indique « Enregistrée, pas encore envoyée », avec le moment où l’allocation se renouvelle.
 Le travail reprend de lui-même une fois l’allocation renouvelée.
+Quand le renouvellement est lointain, votre second peut poursuivre plus tôt le travail commencé, avec un autre compte ou un autre modèle du même niveau.
+Dites-lui d’attendre, ou de vous demander d’abord, si vous préférez.
 
 Pour reprendre plus tôt :
 

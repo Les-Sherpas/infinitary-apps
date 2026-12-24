@@ -29,6 +29,8 @@ Uma tarefa que roda em outro computador usa o login próprio daquele computador,
 Seu imediato mostra um cartão chamado “Seu imediato usou toda a franquia”.
 Uma resposta a um tripulante nessa assinatura diz “Salva, ainda não enviada”, com o momento em que a franquia renova.
 O trabalho continua sozinho assim que ela renova.
+Quando a renovação está longe, seu imediato pode continuar antes o trabalho já começado, com outra conta ou outro modelo do mesmo nível.
+Diga a ele para esperar, ou para perguntar a você antes, se preferir.
 
 Para continuar antes:
 
