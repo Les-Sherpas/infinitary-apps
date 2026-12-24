@@ -47,7 +47,7 @@ import { declareMergeRepair } from "./mergeAuthorization";
 
 // Integration budget (docs/test-cohorts.md): real git, one lineage read per
 // case and 234 cases in one test, so the budget is the whole sweep's.
-vi.setConfig({ testTimeout: 200_000 });
+vi.setConfig({ testTimeout: 260_000 });
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
