@@ -145,7 +145,7 @@ export const ANDROID_PARTS = [
   // check, as Android System WebView's accessibility tree is the boundary it proves.
   { name: "card-body-read", test: "com.getinfinitary.app.journeys.CardBodyReadJourney", owns: [TALK_JOURNEY] },
   // A panel's card on Home read whole through accessibility each time its page is made: Android-only for the same reason.
-  { name: "panel-card-read", test: "com.getinfinitary.app.journeys.PanelCardReadJourney", owns: [TALK_JOURNEY], devices: ["tablet"], why: "the tablet's emulator loses a panel card's words in over a third of such reads without the rebuild docs/android.md's Panels names, and the compact one in one of twenty, too few for a few rounds to show", onlyOn: true },
+  { name: "panel-card-read", test: "com.getinfinitary.app.journeys.PanelCardReadJourney", owns: [TALK_JOURNEY], devices: ["tablet"], why: "the tablet's emulator loses a panel card's words in nearly half of such reads without the rebuild docs/android.md's Panels names, and the compact one in one of twenty-four, too few for a few rounds to show", onlyOn: true },
   // A choice carrying a note and a photo, and the message box's compose, send and take back, share `TalkJourney` too.
   { name: "cards-carried", test: "com.getinfinitary.app.journeys.CardsCarriedJourney", iphone: "cards-carried", owns: [TALK_JOURNEY] },
   { name: "talk-compose", test: "com.getinfinitary.app.journeys.TalkComposeJourney", iphone: "talk-compose", owns: [TALK_JOURNEY], devices: ["tablet"], why: "the composer sits beside the wide layout's sidebar, and the tablet has its own photo picker" },

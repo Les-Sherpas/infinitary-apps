@@ -11,8 +11,8 @@ import org.junit.runner.RunWith
  * A panel's card on Home reaches accessibility whole each time its page is made (docs/android.md, "Panels"), so the Show
  * button drawn on it is there for TalkBack (INF-17590, after `PanelFilesJourney` lost it twice). Android System WebView
  * 133 at times kept an element of the panel as it was first read, still empty, and the card then read as its title
- * alone. An Android-only part, on the tablet, whose emulator lost the button in 26 of 60 such reads where the compact
- * one lost it in 3 of 60: the iPhone's web view keeps no such copies.
+ * alone. An Android-only part, since the iPhone's web view keeps no such copies, and on the tablet, whose emulator lost
+ * the button in 44 of 96 such reads where the compact one lost it in 4 of 96.
  */
 @RunWith(AndroidJUnit4::class)
 class PanelCardReadJourney : TalkJourney() {
@@ -69,7 +69,7 @@ class PanelCardReadJourney : TalkJourney() {
     private companion object {
         const val CARD = "panel-card-phone-reports-shelf"
 
-        /** Without the rebuild a read missed the button about half of the time, so 12 reads miss at least once. */
+        /** Without the rebuild the tablet missed the button in 8 of these 12 reads. */
         const val ROUNDS = 4
 
         /** A card read whole did so within 5 s of its page being made; a missed one never came back in 60 s. */
