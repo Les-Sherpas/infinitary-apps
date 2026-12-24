@@ -200,6 +200,15 @@ export type UnplayedCrewReason =
   /** None of the above: an input the replay never served, with no named cause. */
   | "unserved";
 
+/** An escalation the replay saw; `kind` and `task` are null on a prose wake, which carries no typed facts. */
+export type ObservedEscalation = {
+  handled: boolean;
+  scored: boolean;
+  wake: string;
+  kind: WakeFacts["kind"] | null;
+  task: string | null;
+};
+
 export type SessionReport = {
   session: string;
   /** The window the recording was trimmed to, as ISO times; null for the whole recording. */
@@ -247,7 +256,7 @@ export type SessionReport = {
     lock_refusals: { tool: string; task: string | null }[];
     duplicate_pairs: { task: string | null; first: string; second: string; similarity: number }[];
     /** `scored` is false when the recording carries no answer for this wake. */
-    escalations: { handled: boolean; scored: boolean; wake: string }[];
+    escalations: ObservedEscalation[];
     unrecorded_wakes: string[];
     unanswered_questions: string[];
     closed_with_worktree: string[];
@@ -472,7 +481,7 @@ class Replay {
     guidanceQueuedWakes: 0,
     wakesAfterCancel: 0,
     spawnStartFailures: 0,
-    escalations: [] as { handled: boolean; scored: boolean; wake: string }[],
+    escalations: [] as ObservedEscalation[],
     lockRefusals: [] as { tool: string; task: string | null }[],
     unrecordedWakes: [] as string[],
     approvals: [] as (ObservedApproval & { card: string; choice: string; plan: string | null })[],
@@ -812,13 +821,22 @@ class Replay {
       this.countWakeFacts(wake);
       if (this.isEscalation(wake)) {
         // Carried by a captain turn: that turn's own play IS the answer.
-        this.observed.escalations.push({
-          handled,
-          scored: true,
-          wake: excerpt(this.ids.normalize(wake.payload)),
-        });
+        this.observed.escalations.push(this.escalation(wake, handled, true));
       }
     }
+  }
+
+  /** One escalation as the report lists it, with its typed kind and recorded task when a typed wake carries them (P6). */
+  private escalation(wake: LiveWake, handled: boolean, scored: boolean): ObservedEscalation {
+    const { facts } = wake;
+    const task = facts && "task" in facts && "id" in facts.task ? facts.task.id : null;
+    return {
+      handled,
+      scored,
+      wake: excerpt(this.ids.normalize(wake.payload)),
+      kind: facts?.kind ?? null,
+      task: task === null ? null : (this.ids.toRecorded.get(task) ?? task),
+    };
   }
 
   /**
@@ -945,7 +963,7 @@ class Replay {
     const wakes = this.liveWakes(parts.payloads);
     const matched: RecordedFirstmateTurn[] = [];
     const answered: (WakeFacts | null)[] = [];
-    const escalations: { payload: string; scored: boolean }[] = [];
+    const escalations: { wake: LiveWake; scored: boolean }[] = [];
     // The wake diet (WI-13) is measured in interruptions, not facts: an
     // operational drain that hears several wakes together is ONE wake of the
     // Firstmate, matching the report's "turns on operations" framing. The
@@ -969,13 +987,13 @@ class Replay {
       if (found) {
         matched.push(found);
         answered.push(wake.facts);
-        if (escalated) escalations.push({ payload, scored: true });
+        if (escalated) escalations.push({ wake, scored: true });
       } else {
         // No recorded answer: the recording cannot say what the Firstmate
         // would have done, so this counts under fidelity and is NOT scored
         // for precision. An unanswerable escalation is unknown, never a
         // failure - the same denominator rule the rigor metrics keep.
-        if (escalated) escalations.push({ payload, scored: false });
+        if (escalated) escalations.push({ wake, scored: false });
         this.fidelity.unrecorded_firstmate_wakes += 1;
         this.observed.unrecordedWakes.push(excerpt(normalized));
       }
@@ -1001,11 +1019,9 @@ class Replay {
     this.settleApprovals(approvals);
     const handled = played.cardsShown.length > 0 || played.actions > 0;
     for (const escalation of escalations) {
-      this.observed.escalations.push({
-        handled: escalation.scored && handled,
-        scored: escalation.scored,
-        wake: excerpt(this.ids.normalize(escalation.payload)),
-      });
+      this.observed.escalations.push(
+        this.escalation(escalation.wake, escalation.scored && handled, escalation.scored),
+      );
     }
     return closing;
   }
