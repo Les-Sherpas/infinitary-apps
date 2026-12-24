@@ -76577,6 +76577,540 @@
         ]
       }
     },
+    "inf:admin-step:home": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "read"
+                  },
+                  "source": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "terminal"
+                          },
+                          "task": {
+                            "type": "string"
+                          },
+                          "card": {
+                            "type": "string"
+                          },
+                          "generation": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "task",
+                          "card",
+                          "generation"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "restart"
+                          },
+                          "card": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "card"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "linger"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "updates"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "start"
+                  },
+                  "step": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "terminal"
+                              },
+                              "task": {
+                                "type": "string"
+                              },
+                              "card": {
+                                "type": "string"
+                              },
+                              "generation": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "task",
+                              "card",
+                              "generation"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "restart"
+                              },
+                              "card": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "card"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "linger"
+                              }
+                            },
+                            "required": [
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "const": "updates"
+                              }
+                            },
+                            "required": [
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "terminal": {
+                        "type": "object",
+                        "properties": {
+                          "command": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "on": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            }
+                          },
+                          "folder": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1024
+                          },
+                          "version": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "command",
+                          "on"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "platform": {
+                        "type": "string",
+                        "enum": [
+                          "linux",
+                          "darwin",
+                          "win32"
+                        ]
+                      },
+                      "user": {
+                        "type": "string",
+                        "maxLength": 64
+                      },
+                      "key": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "ssh-ed25519",
+                                  "ecdsa-sha2-nistp256",
+                                  "ecdsa-sha2-nistp384",
+                                  "ssh-rsa"
+                                ]
+                              },
+                              "publicKey": {
+                                "type": "string",
+                                "maxLength": 4096,
+                                "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+                              },
+                              "line": {
+                                "type": "string",
+                                "maxLength": 160
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "publicKey",
+                              "line"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "terminal",
+                      "platform",
+                      "user",
+                      "key"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "kind",
+                  "step"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "finish"
+                  },
+                  "runId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "exit": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 255
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "runId",
+                  "exit"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "changed"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "read"
+              },
+              "step": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "terminal"
+                          },
+                          "task": {
+                            "type": "string"
+                          },
+                          "card": {
+                            "type": "string"
+                          },
+                          "generation": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "task",
+                          "card",
+                          "generation"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "restart"
+                          },
+                          "card": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "card"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "linger"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "updates"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      }
+                    ]
+                  },
+                  "terminal": {
+                    "type": "object",
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "on": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        }
+                      },
+                      "folder": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024
+                      },
+                      "version": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "command",
+                      "on"
+                    ]
+                  },
+                  "platform": {
+                    "type": "string",
+                    "enum": [
+                      "linux",
+                      "darwin",
+                      "win32"
+                    ]
+                  },
+                  "user": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "key": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "ssh-ed25519",
+                              "ecdsa-sha2-nistp256",
+                              "ecdsa-sha2-nistp384",
+                              "ssh-rsa"
+                            ]
+                          },
+                          "publicKey": {
+                            "type": "string",
+                            "maxLength": 4096,
+                            "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+                          },
+                          "line": {
+                            "type": "string",
+                            "maxLength": 160
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "publicKey",
+                          "line"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "source",
+                  "terminal",
+                  "platform",
+                  "user",
+                  "key"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "step"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "started"
+              },
+              "runId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "required": [
+              "kind",
+              "runId"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "finished"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          }
+        ]
+      }
+    },
     "inf:settings:decisions": {
       "effect": "read",
       "reach": "views",
@@ -88872,6 +89406,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -88887,6 +89425,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -91357,6 +91899,10 @@
                           },
                           "computer": {
                             "type": "string"
+                          },
+                          "ssh": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -91372,6 +91918,10 @@
                           },
                           "computer": {
                             "type": "string"
+                          },
+                          "ssh": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -93746,6 +94296,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -93761,6 +94315,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -96111,6 +96669,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -96126,6 +96688,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -104271,6 +104837,10 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "ssh": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -104286,6 +104856,10 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "ssh": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -106658,6 +107232,10 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "ssh": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -106673,6 +107251,10 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "ssh": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -182835,6 +183417,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -182850,6 +183436,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -185271,6 +185861,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -185286,6 +185880,10 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "ssh": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [

@@ -111,7 +111,7 @@
     {
       "from": "view",
       "to": "core",
-      "why": "carries the window's requests over the connection"
+      "why": "carries requests over the paired connection and runs the reviewed command through SSH"
     },
     {
       "from": "view",
@@ -192,6 +192,11 @@
       "from": "reset",
       "to": "the system",
       "why": "removes start entries, preferences, caches, phone keys, the command link and Chromium's key"
+    },
+    {
+      "from": "ipc",
+      "to": "view",
+      "why": "keeps administrator input local to the controlling window and its SSH session"
     }
   ]
 }

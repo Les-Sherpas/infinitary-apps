@@ -18,6 +18,7 @@ import { relaunchInstalledCopy } from "../appImageRestart";
 import { electronAwakePort } from "../awakeHold";
 import { noteNoticedCard, noteNotifiedCard } from "../notifiedCard";
 import { followProcessesGone } from "../processesGone";
+import { needsLinger } from "../startAtBootContext";
 import { packagedFlavor, readPackageJsonAt } from "../userDataDir";
 import { appWindows, frontWindows } from "../windows";
 import { askNotification } from "./askNotification";
@@ -267,6 +268,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     })(),
     ...(options.openOwnWindow ? { openOwnWindow: options.openOwnWindow } : {}),
     ...(options.resetForController ? { resetForController: options.resetForController } : {}),
+    needsLinger: () => needsLinger(app.getPath("userData")),
     ...(options.installedKeys ? { installedKeys: options.installedKeys } : {}),
     // An isolated run is started from outside, which starts it again; only a
     // person's app starts itself again.

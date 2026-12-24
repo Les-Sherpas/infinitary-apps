@@ -16,6 +16,7 @@ import "../accounts/connectChips.css";
 import { useShellStore } from "../app/store";
 import { RowMenu } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { AdminStep } from "../devices/AdminStep";
 import { useHereAs } from "../devices/useFirstMatePlace";
 import { changesOff, isView } from "../devices/viewWords";
 import { DeviceAbilities, type FirstMateSwitches, HOME_ABILITIES } from "./DeviceAbilities";
@@ -393,6 +394,7 @@ export function DevicesTabView(
                 />
               )}
               {renaming !== THIS_ROW && ownWhile}
+              <AdminStep source={{ kind: "linger" }} />
               <WaysSection {...props} />
               {firewall && !panelForAnotherComputer(props.panel) && (
                 <FirewallLine firewall={firewall} under="address" />

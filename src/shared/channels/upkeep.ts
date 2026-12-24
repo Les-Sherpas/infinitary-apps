@@ -1,4 +1,11 @@
 import { z } from "zod";
+import {
+  adminAnswerSchema,
+  adminOfferSchema,
+  adminRequestSchema,
+  adminResultSchema,
+  adminSourceSchema,
+} from "../adminStep";
 import { decisionModelIdSchema, decisionsSettingsSchema, decisionsViewSchema } from "../decisions";
 import { decisionUseRequestSchema } from "../decisionUses";
 import { homeUpdateSchema } from "../homeUpdate";
@@ -19,6 +26,25 @@ const homeLoginSchema = z.strictObject({ startAtLogin: z.boolean(), platform: z.
 
 /** Decisions and their keys, the app's own updates, release notes, presence and retention. */
 export const upkeepChannels = {
+  "inf:admin-step:home": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([adminRequestSchema]),
+    response: adminAnswerSchema,
+  },
+  "inf:admin-step:read": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([adminSourceSchema]),
+    response: adminOfferSchema.nullable(),
+  },
+  "inf:admin-step:run": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([adminOfferSchema, z.instanceof(Uint8Array)]),
+    response: adminResultSchema,
+  },
   // Decision models (S7b, design section 5.3). Four channels, and the
   // split between them is the point: the ROW travels on the first pair and
   // carries no secret, so it can be read, logged and pushed; the KEY has

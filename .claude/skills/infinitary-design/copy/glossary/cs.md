@@ -25,6 +25,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | action (an integration action) | akce | |
 | address (where a computer or host answers) | adresa | "k adrese {host}". |
 | administrative template (Windows) | šablona pro správu | Windows' own Czech word; the Group Policy editor's folder is „Šablony pro správu“. |
+| administrator password | Heslo správce | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | pluginy agenta | Only the plugins turned on in the person's coding agent; a panel stays "panel". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | agent s umělou inteligencí | "agenti AI" for AI agents in general. |
 | Allow (secrets approval button) | „Povolit“ |  |
@@ -262,6 +263,8 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | rule (an automation's or an integration's) | pravidlo | |
 | rule set (the host's own) | sada pravidel | Feminine, plural "sady pravidel". |
 | run (of an automation) | běh, spustit | "Další běh", "Naposledy spuštěno", "Běží". |
+| Run command | Spustit příkaz | The final press in an administrator step names what will run. |
+| Run over SSH | Spustit přes SSH | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | runbook (one of them) | postup | |
 | Runbooks | Postupy | Plain word for a settings section a non-developer reads. |
 | runner (a CI's machine that runs checks) | runner | Masculine, plural "runnery", as Czech developers say it. |

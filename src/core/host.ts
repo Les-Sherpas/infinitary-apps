@@ -783,6 +783,8 @@ export type HostCapabilities = {
    * Resolves once the reset is set to start. Absent where no program can.
    */
   resetForController?: () => Promise<void>;
+  /** A Linux start entry for this account still needs linger, as loginctl reports now. */
+  needsLinger?: () => Promise<boolean>;
   /** Signed Mac update effects; absent outside an installed release. */
   macUpdates?: MacUpdateDriver;
   readonly notifications: HostNotifications;

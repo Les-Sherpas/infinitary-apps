@@ -17,6 +17,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | About (the phone's Settings row) | Sobre | Under This phone; holds the app's version and the privacy policy. |
 | account | conta | |
 | administrative template (Windows) | modelo administrativo | Windows' own Brazilian word; the Group Policy editor's folder is “Modelos Administrativos”. |
+| administrator password | Senha de administrador | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | plugins de agente | Only the plugins turned on in the person's coding agent; a panel stays "painel". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | agente com IA | "agentes de IA" for AI agents in general. |
 | Allow for this task (secrets approval button) | Permitir nesta tarefa | Lets any program in one task use the secret until the task closes. |
@@ -218,6 +219,8 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | rigor levels | Rápido, Padrão, Cuidadoso | "{care} rigor" is "Cuidado {care}"; the feed says "cuidado: Rápido". |
 | rule set (the host's own) | conjunto de regras | GitHub's Portuguese docs. |
 | run (an automation's) | execução, executar | "Próxima execução", "Última execução"; an automation that is on is "em execução". |
+| Run command | Executar comando | The final press in an administrator step names what will run. |
+| Run over SSH | Executar via SSH | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | Runbooks | Manuais | |
 | runner (a CI's machine that runs checks) | executor | GitHub's Portuguese docs say "executor". |
 | Runs on | Roda em | |

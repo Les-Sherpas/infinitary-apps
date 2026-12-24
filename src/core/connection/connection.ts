@@ -135,6 +135,7 @@ const REMOVAL_NOTICE_CHANGE = contractChange(REMOVAL_NOTICE);
 // Older views cannot read Secrets; phones approve uses without opening its Settings page.
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
+const ADMIN_STEPS = contractChange("admin-steps");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
   "inf:secrets:shown",
@@ -227,11 +228,11 @@ function askerOf(
   phone: boolean,
 ): CoreActor | null {
   if (
-    channel === "inf:secrets:paired-copy" &&
+    (channel === "inf:secrets:paired-copy" || channel === "inf:admin-step:home") &&
     (role !== "view" ||
       device === LOCAL_DEVICE ||
       phone ||
-      !listsChange(changes, PAIRED_SECRET_COPY))
+      !listsChange(changes, channel === "inf:admin-step:home" ? ADMIN_STEPS : PAIRED_SECRET_COPY))
   )
     return null;
   // A client of the local door asks as the window on this computer always

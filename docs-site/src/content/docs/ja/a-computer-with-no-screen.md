@@ -7,7 +7,7 @@ source:
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
-    "06c78753821318b5"
+    "d6ffbe816713fc8e"
   "#3-let-your-other-computer-in":
     "c72bf6daf023e320"
   "#4-make-a-link":
@@ -19,7 +19,7 @@ source:
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "41575f59aa644820"
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
@@ -91,7 +91,9 @@ Infinitary が書き出す内容をどこで読めるかは、コマンドが表
 sudo loginctl enable-linger <your account>
 ```
 
-その行が表示されたら実行してください。
+接続後もログイン前の起動に許可が必要な場合は、**設定 → デバイス** にもこのコマンドが表示されます。
+**SSH で実行** を選ぶと、自分の SSH 鍵を使ってウインドウから実行できます。
+
 Infinitary が動いているかどうかは、`infinitary status` で確認できます。
 
 Infinitary が Xvfb が必要だと表示した場合は、システムのソフトウェアで Xvfb をインストールしてから、もう一度コマンドを実行します。
@@ -160,7 +162,9 @@ Windows PC はパスワードを尋ねないため、Windows PC から参加す�
 手順 1 と同じ方法で新しいパッケージをインストールします。
 そこで動いている Infinitary が新しいバージョンに気づき、停止してから、新しいバージョンで自動的に起動し直します。
 
-別のコンピューターから Ubuntu または Fedora のパッケージをパスワードなしでアップデートするには、そのコンピューターで次を一度実行します：
+Ubuntu または Fedora のパッケージのパスワードなしでのアップデートを許可するには、一等航海士のコンピュータのアップデート行でコマンドの横の **SSH で実行** を選びます。
+アカウント、アドレス、コマンドを確認し、管理者パスワードを入力して **コマンドを実行** を選びます。
+そのコンピュータで次のコマンドを一度実行する方法もあります：
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

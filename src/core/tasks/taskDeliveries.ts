@@ -32,6 +32,7 @@ import {
   type RequiredActionOffer,
   type RequiredActionText,
   requiredActionSchema,
+  type StepReceipt,
   stepWayBackWords,
 } from "@shared/requiredActions";
 import { shortTaskTitle } from "@shared/taskTitle";
@@ -1070,7 +1071,7 @@ export class TaskDeliveries {
         cardId: `card-fm-required-action-${id}`,
         presentedGeneration: prior?.presentedGeneration ?? 0,
         activatedAt: prior?.activatedAt ?? this.writer.now(),
-        // A re-filing leaves a Run in Terminal still out on the step (`dropTerminalRun`).
+        // A re-filing leaves an outstanding local or SSH run on the step (`dropTerminalRun`).
         ...(prior?.opened ? { opened: prior.opened } : {}),
       };
       this.writer.writeDeliveryRecords(id, { captainAction: state });
@@ -1402,7 +1403,7 @@ export class TaskDeliveries {
   }
 
   /**
-   * "blocked" waits for work it needs; `opened` marks a Run in Terminal still out, and a
+   * "blocked" waits for work it needs; `opened` marks a local or SSH run still out, and a
    * deferral keeps it, since only the run's own result or loss ends it (`dropTerminalRun`).
    */
   deferCaptainAction(id: string, to?: Pick<CaptainAction, "state" | "opened">): void {
@@ -1425,7 +1426,7 @@ export class TaskDeliveries {
   }
 
   /**
-   * A Run in Terminal was heard or lost: `opened` goes. Its start put the card away as
+   * A terminal or SSH run was heard or lost: `opened` goes. Its start put the card away as
    * deferred; an open step a wait holds now waits as blocked instead, so the sweep shows it
    * once its waits clear, whichever wait came during the run: work linked meanwhile marks
    * nothing blocked while the card is away (`holdRequiredAction`), unlike a tag or event wait.
@@ -1439,12 +1440,12 @@ export class TaskDeliveries {
     this.writer.writeDeliveryRecords(id, { captainAction: kept });
   }
 
-  /** Only the captain's button, a fresh typed observation or their terminal's exit 0 finish this. */
+  /** Only the captain's button, a fresh typed observation or their command's exit 0 finish this. */
   completeCaptainAction(
     id: string,
     generation: number,
     mode: "confirmed" | "checked" | "ran",
-    ran?: { runId: string; computer: string },
+    ran?: StepReceipt,
   ): boolean {
     return this.writer.write(() => {
       const action = this.tasks.get(id)?.delivery?.captainAction;
