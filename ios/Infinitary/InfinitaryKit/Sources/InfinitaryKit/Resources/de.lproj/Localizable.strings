@@ -753,6 +753,8 @@
 "cardBrowserUnansweredWorking" = "Unter %1$@ antwortet nichts, und das Crewmitglied arbeitet gerade. Die Seite erscheint hier, sobald es antwortet.";
 "cardBrowserWord" = "Browser";
 "cardCaptainStepsLead" = "Schritte, die nur du erledigen kannst";
+"cardCarefulConfirm" = "Laut dem eigenen Infinitary-Nachweis von @%1$@ hat diese Version schon ein sorgfältiges Review bestanden. Trotzdem noch einmal sorgfältig prüfen?";
+"cardCarefulConfirmYes" = "Erneut prüfen";
 "cardChat" = "Chat";
 "cardCheckChangedBody" = "Das Crewmitglied hat geändert, was diese Prüfung tut, nutzt oder kostet, deshalb habe ich die Schaltflächen dieser Frage entfernt. Es fragt erneut nach der Prüfung, wie sie jetzt ist.";
 "cardCheckChangedTitle" = "Diese Prüfung hat sich vor deiner Antwort geändert";
@@ -1192,6 +1194,9 @@
 "cardStandingStripNote" = "Spätere Schreibvorgänge, die es abdeckt, gehen ohne Rückfrage raus. Bitte deinen ersten Offizier, es zurückzunehmen.";
 "cardStandingYes" = "Ja, und dauerhaft erlauben";
 "cardTabStripLabel" = "Aufgabenkarte";
+"cardTheirMergeRequest" = "Merge Request von @%1$@";
+"cardTheirPullRequest" = "Pull Request von @%1$@";
+"cardTheirRest" = "@%1$@ hat es auf %2$@ geöffnet, keine deiner Anmeldungen dort.";
 "cardThreadAddFiles" = "Dateien zu dieser Antwort hinzufügen";
 "cardThreadCard" = "Karte";
 "cardThreadCardUpdated" = "aktualisiert";
@@ -8243,6 +8248,7 @@
 "settleBranchOpenElsewhere" = "der Branch, in den es zusammengeführt wird, ist in einem anderen Ordner geöffnet – wechsle dort zuerst zu einem anderen Branch";
 "settleCannotMerge" = "Zusammenführen nicht möglich: %1$@";
 "settleCare" = "Sorgfalt: %1$@";
+"settleCareAuthorRecordRest" = "Aus dem Infinitary-Nachweis von @%1$@; deine Crew hat diese Sorgfalt nicht gesetzt.";
 "settleChangeDraft" = "Entwurf · dein Klick markiert ihn als bereit";
 "settleChangeDraftAgain" = "sein Pull Request ist wieder ein Entwurf";
 "settleChangeDraftUnanswered" = "die Anfrage, ihn als bereit zu markieren, blieb ohne Antwort, und er ist weiter ein Entwurf";
@@ -8268,6 +8274,9 @@
 "settleMergingChange" = "%1$@ wird zusammengeführt";
 "settleMergingChangeAfterTurn" = "%1$@ wird zusammengeführt, sobald sein Crewmitglied mit seiner aktuellen Arbeit fertig ist";
 "settleProjectAddressChanged" = "Die Projektadresse hat sich geändert. Zeige eine neue Merge-Karte an.";
+"settleReviewAuthorEarlierRest" = "Der Infinitary-Nachweis von @%1$@ nennt %3$@, nicht %2$@, die angebotene Version. Die App zeigt Worte aus der Beschreibung des Pull Requests; bestätigen kann sie sie nicht.";
+"settleReviewAuthorRecordRest" = "Der Infinitary-Nachweis von @%1$@ bei %5$@ sagt: Review bestanden, Live-Prüfung %4$@, %2$@ von %3$@ live. Die App zeigt Worte aus der Beschreibung des Pull Requests; bestätigen kann sie sie nicht.";
+"settleReviewNoneRecorded" = "keines erfasst";
 "settleVerdictBaselineBlocked" = "Auch auf dem Hauptbranch kaputt";
 "settleVerdictFailsOnMain" = "Schlägt auch auf dem Hauptbranch fehl";
 "settleVerdictMissing" = "Noch nicht diagnostiziert";

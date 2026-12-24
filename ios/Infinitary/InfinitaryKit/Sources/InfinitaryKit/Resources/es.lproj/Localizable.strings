@@ -753,6 +753,8 @@
 "cardBrowserUnansweredWorking" = "Nada responde en %1$@ y el tripulante está trabajando ahora. La página aparecerá aquí en cuanto responda.";
 "cardBrowserWord" = "Navegador";
 "cardCaptainStepsLead" = "Pasos que solo tú puedes hacer";
+"cardCarefulConfirm" = "El propio registro de Infinitary de @%1$@ dice que esta versión ya superó una revisión cuidadosa. ¿Revisarla con cuidado otra vez de todos modos?";
+"cardCarefulConfirmYes" = "Revisar de nuevo";
 "cardChat" = "Conversar";
 "cardCheckChangedBody" = "El tripulante cambió lo que hace, usa o cuesta esta comprobación, así que quité los botones de esta pregunta. Volverá a preguntar por la comprobación tal como es ahora.";
 "cardCheckChangedTitle" = "Esta comprobación cambió antes de que respondieras";
@@ -1192,6 +1194,9 @@
 "cardStandingStripNote" = "Las escrituras posteriores que cubra se envían sin preguntarte. Pide a tu primer oficial que lo retire.";
 "cardStandingYes" = "Sí, y que sea permanente";
 "cardTabStripLabel" = "Tarjeta de la tarea";
+"cardTheirMergeRequest" = "Solicitud de fusión de @%1$@";
+"cardTheirPullRequest" = "Solicitud de incorporación de cambios de @%1$@";
+"cardTheirRest" = "La abrió @%1$@ en %2$@; ninguna de tus sesiones allí lo hizo.";
 "cardThreadAddFiles" = "Agregar archivos a esta respuesta";
 "cardThreadCard" = "tarjeta";
 "cardThreadCardUpdated" = "actualizada";
@@ -8243,6 +8248,7 @@
 "settleBranchOpenElsewhere" = "la rama en la que se fusiona está abierta en otra carpeta: cambia esa carpeta a otra rama primero";
 "settleCannotMerge" = "No se puede fusionar: %1$@";
 "settleCare" = "Cuidado: %1$@";
+"settleCareAuthorRecordRest" = "Del registro de Infinitary de @%1$@; tu tripulación no fijó este cuidado.";
 "settleChangeDraft" = "borrador · tu clic lo marca como listo";
 "settleChangeDraftAgain" = "su solicitud de incorporación de cambios vuelve a ser un borrador";
 "settleChangeDraftUnanswered" = "la solicitud para marcarlo como listo no recibió respuesta y sigue siendo un borrador";
@@ -8268,6 +8274,9 @@
 "settleMergingChange" = "Fusionando %1$@";
 "settleMergingChangeAfterTurn" = "Fusionando %1$@ cuando su tripulante termine lo que está haciendo";
 "settleProjectAddressChanged" = "La dirección del proyecto cambió. Muestra una nueva tarjeta de fusión.";
+"settleReviewAuthorEarlierRest" = "El registro de Infinitary de @%1$@ nombra %3$@, no %2$@, la versión ofrecida. La aplicación muestra palabras de la descripción de la solicitud; no puede confirmarlas.";
+"settleReviewAuthorRecordRest" = "El registro de Infinitary de @%1$@ en %5$@ dice que la revisión se superó y la validación en vivo dio %4$@, %2$@ de %3$@ en vivo. La aplicación muestra palabras de la descripción de la solicitud; no puede confirmarlas.";
+"settleReviewNoneRecorded" = "ninguna registrada";
 "settleVerdictBaselineBlocked" = "También roto en la rama principal";
 "settleVerdictFailsOnMain" = "También falla en la rama principal";
 "settleVerdictMissing" = "Aún sin diagnosticar";

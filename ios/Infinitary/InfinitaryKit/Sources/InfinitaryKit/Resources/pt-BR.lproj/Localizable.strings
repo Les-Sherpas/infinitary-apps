@@ -753,6 +753,8 @@
 "cardBrowserUnansweredWorking" = "Nada responde em %1$@, e o tripulante está trabalhando agora. A página aparece aqui assim que responder.";
 "cardBrowserWord" = "Navegador";
 "cardCaptainStepsLead" = "Etapas que só você pode fazer";
+"cardCarefulConfirm" = "O próprio registro do Infinitary de @%1$@ diz que esta versão já passou por uma revisão cuidadosa. Revisar com cuidado de novo mesmo assim?";
+"cardCarefulConfirmYes" = "Revisar de novo";
 "cardChat" = "Chat";
 "cardCheckChangedBody" = "O tripulante mudou o que esta verificação faz, usa ou custa, então removi os botões desta pergunta. Ele vai perguntar de novo sobre a verificação como ela está agora.";
 "cardCheckChangedTitle" = "Esta verificação mudou antes da sua resposta";
@@ -1192,6 +1194,9 @@
 "cardStandingStripNote" = "Escritas futuras que ela cobre seguem sem perguntar a você. Peça ao seu imediato para desfazer.";
 "cardStandingYes" = "Sim, e tornar permanente";
 "cardTabStripLabel" = "Cartão da tarefa";
+"cardTheirMergeRequest" = "Solicitação de mesclagem de @%1$@";
+"cardTheirPullRequest" = "Solicitação de pull de @%1$@";
+"cardTheirRest" = "@%1$@ abriu em %2$@; nenhuma das suas contas conectadas lá abriu.";
 "cardThreadAddFiles" = "Adicionar arquivos a esta resposta";
 "cardThreadCard" = "cartão";
 "cardThreadCardUpdated" = "atualizado";
@@ -8243,6 +8248,7 @@
 "settleBranchOpenElsewhere" = "o branch em que ele é mesclado está aberto em outra pasta - mude essa pasta para outro branch primeiro";
 "settleCannotMerge" = "Não é possível mesclar: %1$@";
 "settleCare" = "Cuidado %1$@";
+"settleCareAuthorRecordRest" = "Do registro do Infinitary de @%1$@; sua tripulação não definiu este cuidado.";
 "settleChangeDraft" = "rascunho · seu clique o marca como pronto";
 "settleChangeDraftAgain" = "a solicitação de pull dela voltou a ser um rascunho";
 "settleChangeDraftUnanswered" = "o pedido para marcá-lo como pronto ficou sem resposta, e ele ainda aparece como rascunho";
@@ -8268,6 +8274,9 @@
 "settleMergingChange" = "Mesclando %1$@";
 "settleMergingChangeAfterTurn" = "Mesclando %1$@ assim que o tripulante terminar o que está fazendo";
 "settleProjectAddressChanged" = "O endereço do projeto mudou. Mostre um novo cartão de mesclagem.";
+"settleReviewAuthorEarlierRest" = "O registro do Infinitary de @%1$@ cita %3$@, não %2$@, a versão oferecida. O app mostra palavras da descrição da solicitação; ele não pode confirmá-las.";
+"settleReviewAuthorRecordRest" = "O registro do Infinitary de @%1$@ em %5$@ diz que a revisão foi aprovada e a validação ao vivo deu %4$@, %2$@ de %3$@ ao vivo. O app mostra palavras da descrição da solicitação; ele não pode confirmá-las.";
+"settleReviewNoneRecorded" = "nenhuma registrada";
 "settleVerdictBaselineBlocked" = "Quebrado também no branch principal";
 "settleVerdictFailsOnMain" = "Falha também no branch principal";
 "settleVerdictMissing" = "Ainda sem diagnóstico";

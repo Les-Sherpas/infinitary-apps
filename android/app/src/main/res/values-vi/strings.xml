@@ -870,6 +870,8 @@
     <string name="cardBrowserUnansweredWorking">Không có phản hồi tại %1$s, và thủy thủ của nó đang làm việc. Trang sẽ hiện tại đây khi có phản hồi.</string>
     <string name="cardBrowserWord">Trình duyệt</string>
     <string name="cardCaptainStepsLead">Các bước chỉ bạn mới làm được</string>
+    <string name="cardCarefulConfirm">Bản ghi Infinitary của chính @%1$s cho biết phiên bản này đã qua một đánh giá cẩn thận. Vẫn đánh giá cẩn thận lại chứ?</string>
+    <string name="cardCarefulConfirmYes">Đánh giá lại</string>
     <plurals name="cardCarriedNotes">
         <item quantity="other">%1$s ghi chú</item>
     </plurals>
@@ -1417,6 +1419,9 @@
     <string name="cardStandingStripNote">Những thao tác ghi sau này thuộc phạm vi đó sẽ chạy mà không cần hỏi bạn. Hãy bảo thuyền phó nếu bạn muốn rút lại.</string>
     <string name="cardStandingYes">Có, và đặt làm chỉ dẫn cố định</string>
     <string name="cardTabStripLabel">Thẻ tác vụ</string>
+    <string name="cardTheirMergeRequest">Merge request của @%1$s</string>
+    <string name="cardTheirPullRequest">Pull request của @%1$s</string>
+    <string name="cardTheirRest">\@%1$s đã mở trên %2$s, không phải tài khoản đăng nhập nào của bạn ở đó.</string>
     <string name="cardThreadAddFiles">Thêm tệp vào phản hồi này</string>
     <string name="cardThreadCard">thẻ</string>
     <string name="cardThreadCardUpdated">đã cập nhật</string>
@@ -9116,6 +9121,7 @@
     <string name="settleBranchOpenElsewhere">nhánh đích đang mở ở một thư mục khác - hãy chuyển thư mục đó sang nhánh khác trước</string>
     <string name="settleCannotMerge">Không thể gộp: %1$s</string>
     <string name="settleCare">Độ kỹ lưỡng %1$s</string>
+    <string name="settleCareAuthorRecordRest">Lấy từ bản ghi Infinitary của @%1$s; đội của bạn không đặt mức cẩn thận này.</string>
     <string name="settleChangeDraft">nháp · nhấn sẽ đánh dấu sẵn sàng</string>
     <string name="settleChangeDraftAgain">pull request lại đang ở trạng thái nháp</string>
     <string name="settleChangeDraftUnanswered">yêu cầu đánh dấu sẵn sàng không nhận được phản hồi và pull request vẫn đang ở trạng thái nháp</string>
@@ -9141,6 +9147,9 @@
     <string name="settleMergingChange">Đang gộp %1$s</string>
     <string name="settleMergingChangeAfterTurn">Sẽ gộp %1$s ngay khi thủy thủ hoàn tất việc đang làm</string>
     <string name="settleProjectAddressChanged">Địa chỉ dự án đã thay đổi. Hãy hiển thị một thẻ gộp mới.</string>
+    <string name="settleReviewAuthorEarlierRest">Bản ghi Infinitary của @%1$s ghi %3$s, không phải %2$s, phiên bản đang đề xuất. Ứng dụng hiển thị chữ từ phần mô tả của pull request; nó không thể xác nhận chúng.</string>
+    <string name="settleReviewAuthorRecordRest">Bản ghi Infinitary của @%1$s tại %5$s cho biết đánh giá đã qua và kiểm chứng trực tiếp %4$s, %2$s trên %3$s trực tiếp. Ứng dụng hiển thị chữ từ phần mô tả của pull request; nó không thể xác nhận chúng.</string>
+    <string name="settleReviewNoneRecorded">chưa có ghi nhận</string>
     <string name="settleVerdictBaselineBlocked">Cũng hỏng trên nhánh chính</string>
     <string name="settleVerdictFailsOnMain">Cũng thất bại trên nhánh chính</string>
     <string name="settleVerdictMissing">Chưa chẩn đoán</string>

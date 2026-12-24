@@ -984,6 +984,8 @@
     <string name="cardBrowserUnansweredWorking">По адресу %1$s никто не отвечает, а член экипажа сейчас работает. Страница появится здесь, как только сайт ответит.</string>
     <string name="cardBrowserWord">Браузер</string>
     <string name="cardCaptainStepsLead">Шаги, которые можете сделать только вы</string>
+    <string name="cardCarefulConfirm">Собственная запись Infinitary от @%1$s говорит, что эта версия уже прошла тщательное ревью. Всё равно проверить её тщательно ещё раз?</string>
+    <string name="cardCarefulConfirmYes">Проверить снова</string>
     <plurals name="cardCarriedNotes">
         <item quantity="one">%1$s пометка</item>
         <item quantity="few">%1$s пометки</item>
@@ -1639,6 +1641,9 @@
     <string name="cardStandingStripNote">Последующие записи, на которые оно распространяется, будут выполняться без вопросов. Чтобы отменить его, попросите об этом старпома.</string>
     <string name="cardStandingYes">Да, и сделать постоянным</string>
     <string name="cardTabStripLabel">Карточка задачи</string>
+    <string name="cardTheirMergeRequest">Мерж-реквест @%1$s</string>
+    <string name="cardTheirPullRequest">Пул-реквест @%1$s</string>
+    <string name="cardTheirRest">Открыт @%1$s на %2$s, а не одним из ваших входов там.</string>
     <string name="cardThreadAddFiles">Добавить файлы к этому ответу</string>
     <string name="cardThreadCard">карточка</string>
     <string name="cardThreadCardUpdated">обновлена</string>
@@ -9986,6 +9991,7 @@
     <string name="settleBranchOpenElsewhere">ветка, в которую выполняется слияние, открыта в другой папке — сначала переключите ту папку на другую ветку</string>
     <string name="settleCannotMerge">Невозможно слить: %1$s</string>
     <string name="settleCare">Тщательность: %1$s</string>
+    <string name="settleCareAuthorRecordRest">Из записи Infinitary от @%1$s; ваша команда не задавала эту тщательность.</string>
     <string name="settleChangeDraft">черновик · ваше нажатие отметит его как готовый</string>
     <string name="settleChangeDraftAgain">его пул-реквест снова стал черновиком</string>
     <string name="settleChangeDraftUnanswered">запрос об отметке готовности остался без ответа, и пул-реквест всё ещё значится черновиком</string>
@@ -10011,6 +10017,9 @@
     <string name="settleMergingChange">Идёт слияние %1$s</string>
     <string name="settleMergingChangeAfterTurn">Слияние %1$s выполнится, когда член экипажа закончит текущую работу</string>
     <string name="settleProjectAddressChanged">Адрес проекта изменился. Покажите новую карточку слияния.</string>
+    <string name="settleReviewAuthorEarlierRest">Запись Infinitary от @%1$s называет %3$s, а не %2$s, предложенную версию. Приложение показывает слова из описания пул-реквеста и не может их подтвердить.</string>
+    <string name="settleReviewAuthorRecordRest">Запись Infinitary от @%1$s на %5$s: ревью пройдено, проверка вживую %4$s, %2$s из %3$s вживую. Приложение показывает слова из описания пул-реквеста и не может их подтвердить.</string>
+    <string name="settleReviewNoneRecorded">не записано</string>
     <string name="settleVerdictBaselineBlocked">Сломано и на основной ветке</string>
     <string name="settleVerdictFailsOnMain">Не проходит и на основной ветке</string>
     <string name="settleVerdictMissing">Ещё не диагностировано</string>

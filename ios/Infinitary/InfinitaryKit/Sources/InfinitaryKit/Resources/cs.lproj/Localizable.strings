@@ -753,6 +753,8 @@
 "cardBrowserUnansweredWorking" = "Na adrese %1$@ nic neodpovídá a člen posádky teď pracuje. Stránka se tu zobrazí, jakmile začne odpovídat.";
 "cardBrowserWord" = "Prohlížeč";
 "cardCaptainStepsLead" = "Kroky, které můžete udělat jen vy";
+"cardCarefulConfirm" = "Podle vlastního záznamu Infinitary uživatele @%1$@ už tato verze prošla pečlivým posouzením. Přesto ji znovu pečlivě posoudit?";
+"cardCarefulConfirmYes" = "Posoudit znovu";
 "cardChat" = "Chat";
 "cardCheckChangedBody" = "Člen posádky změnil, co tato kontrola dělá, co používá nebo kolik stojí, a tak jsem z této otázky odebral tlačítka. Na kontrolu v její současné podobě se zeptá znovu.";
 "cardCheckChangedTitle" = "Tato kontrola se změnila ještě před vaší odpovědí";
@@ -1192,6 +1194,9 @@
 "cardStandingStripNote" = "Pozdější zápisy, na které se vztahuje, proběhnou bez dotazu. Chcete-li ji zrušit, požádejte o to svého prvního důstojníka.";
 "cardStandingYes" = "Ano, a nastavit natrvalo";
 "cardTabStripLabel" = "Karta úkolu";
+"cardTheirMergeRequest" = "Merge request uživatele @%1$@";
+"cardTheirPullRequest" = "Pull request uživatele @%1$@";
+"cardTheirRest" = "Otevřeno uživatelem @%1$@ na serveru %2$@, žádným z vašich přihlášení tam.";
 "cardThreadAddFiles" = "Přidat soubory k této odpovědi";
 "cardThreadCard" = "karta";
 "cardThreadCardUpdated" = "aktualizováno";
@@ -8243,6 +8248,7 @@
 "settleBranchOpenElsewhere" = "větev, do které se slučuje, je otevřená v jiné složce – nejdřív v té složce přepněte na jinou větev";
 "settleCannotMerge" = "Nelze sloučit: %1$@";
 "settleCare" = "Důkladnost: %1$@";
+"settleCareAuthorRecordRest" = "Ze záznamu Infinitary uživatele @%1$@; tuto důkladnost nenastavila vaše posádka.";
 "settleChangeDraft" = "koncept · vaše kliknutí ho označí jako připravený";
 "settleChangeDraftAgain" = "jeho pull request je znovu koncept";
 "settleChangeDraftUnanswered" = "žádost o označení jako připravený zůstala bez odpovědi a pull request je stále veden jako koncept";
@@ -8268,6 +8274,9 @@
 "settleMergingChange" = "Slučuje se %1$@";
 "settleMergingChangeAfterTurn" = "%1$@ se sloučí, až jeho člen posádky dokončí, co právě dělá";
 "settleProjectAddressChanged" = "Adresa projektu se změnila. Zobrazte novou kartu sloučení.";
+"settleReviewAuthorEarlierRest" = "Záznam Infinitary uživatele @%1$@ uvádí verzi %3$@, ne nabízenou verzi %2$@. Aplikace zobrazuje slova z popisu pull requestu; ověřit je nemůže.";
+"settleReviewAuthorRecordRest" = "Záznam Infinitary uživatele @%1$@ u verze %5$@ uvádí: posouzení prošlo, ověření naživo %4$@, %2$@ z %3$@ naživo. Aplikace zobrazuje slova z popisu pull requestu; ověřit je nemůže.";
+"settleReviewNoneRecorded" = "nic nezaznamenáno";
 "settleVerdictBaselineBlocked" = "Rozbité i na hlavní větvi";
 "settleVerdictFailsOnMain" = "Selhává i na hlavní větvi";
 "settleVerdictMissing" = "Zatím nediagnostikováno";

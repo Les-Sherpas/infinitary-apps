@@ -753,6 +753,8 @@
 "cardBrowserUnansweredWorking" = "Rien ne répond sur %1$@, et l’équipier travaille en ce moment. La page s’affiche ici dès qu’il répond.";
 "cardBrowserWord" = "Navigateur";
 "cardCaptainStepsLead" = "Étapes que vous seul pouvez faire";
+"cardCarefulConfirm" = "Le propre relevé Infinitary de @%1$@ indique que cette version a déjà réussi une revue minutieuse. La revoir minutieusement quand même ?";
+"cardCarefulConfirmYes" = "Revoir";
 "cardChat" = "Discuter";
 "cardCheckChangedBody" = "L’équipier a changé ce que fait, utilise ou coûte cette vérification, j’ai donc retiré les boutons de cette question. Il redemandera pour la vérification telle qu’elle est maintenant.";
 "cardCheckChangedTitle" = "Cette vérification a changé avant votre réponse";
@@ -1192,6 +1194,9 @@
 "cardStandingStripNote" = "Les écritures suivantes qu’elle couvre partent sans vous demander. Demandez à votre second de la retirer.";
 "cardStandingYes" = "Oui, et de façon permanente";
 "cardTabStripLabel" = "Carte de la tâche";
+"cardTheirMergeRequest" = "Demande de fusion de @%1$@";
+"cardTheirPullRequest" = "Demande de tirage de @%1$@";
+"cardTheirRest" = "@%1$@ l'a ouverte sur %2$@ ; aucune de vos connexions là-bas.";
 "cardThreadAddFiles" = "Ajouter des fichiers à cette réponse";
 "cardThreadCard" = "carte";
 "cardThreadCardUpdated" = "mise à jour";
@@ -8243,6 +8248,7 @@
 "settleBranchOpenElsewhere" = "la branche dans laquelle il fusionne est ouverte dans un autre dossier – passez d'abord ce dossier sur une autre branche";
 "settleCannotMerge" = "Fusion impossible : %1$@";
 "settleCare" = "Soin : %1$@";
+"settleCareAuthorRecordRest" = "D'après le relevé Infinitary de @%1$@ ; votre équipage n'a pas fixé ce soin.";
 "settleChangeDraft" = "brouillon · votre clic la marque comme prête";
 "settleChangeDraftAgain" = "sa demande de tirage est de nouveau un brouillon";
 "settleChangeDraftUnanswered" = "la demande pour la marquer comme prête est restée sans réponse, et elle est toujours en brouillon";
@@ -8268,6 +8274,9 @@
 "settleMergingChange" = "Fusion de %1$@";
 "settleMergingChangeAfterTurn" = "Fusion de %1$@ dès que son équipier aura fini ce qu’il fait";
 "settleProjectAddressChanged" = "L’adresse du projet a changé. Affichez une nouvelle carte de fusion.";
+"settleReviewAuthorEarlierRest" = "Le relevé Infinitary de @%1$@ nomme %3$@, pas %2$@, la version proposée. L'application montre des mots de la description de la demande ; elle ne peut pas les confirmer.";
+"settleReviewAuthorRecordRest" = "Le relevé Infinitary de @%1$@ à %5$@ indique revue réussie et validation en direct %4$@, %2$@ sur %3$@ en direct. L'application montre des mots de la description de la demande ; elle ne peut pas les confirmer.";
+"settleReviewNoneRecorded" = "aucune enregistrée";
 "settleVerdictBaselineBlocked" = "Cassé aussi sur la branche principale";
 "settleVerdictFailsOnMain" = "Échoue aussi sur la branche principale";
 "settleVerdictMissing" = "Pas encore diagnostiqué";

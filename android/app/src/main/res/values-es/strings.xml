@@ -946,6 +946,8 @@
     <string name="cardBrowserUnansweredWorking">Nada responde en %1$s y el tripulante está trabajando ahora. La página aparecerá aquí en cuanto responda.</string>
     <string name="cardBrowserWord">Navegador</string>
     <string name="cardCaptainStepsLead">Pasos que solo tú puedes hacer</string>
+    <string name="cardCarefulConfirm">El propio registro de Infinitary de @%1$s dice que esta versión ya superó una revisión cuidadosa. ¿Revisarla con cuidado otra vez de todos modos?</string>
+    <string name="cardCarefulConfirmYes">Revisar de nuevo</string>
     <plurals name="cardCarriedNotes">
         <item quantity="one">%1$s nota</item>
         <item quantity="many">%1$s de notas</item>
@@ -1565,6 +1567,9 @@
     <string name="cardStandingStripNote">Las escrituras posteriores que cubra se envían sin preguntarte. Pide a tu primer oficial que lo retire.</string>
     <string name="cardStandingYes">Sí, y que sea permanente</string>
     <string name="cardTabStripLabel">Tarjeta de la tarea</string>
+    <string name="cardTheirMergeRequest">Solicitud de fusión de @%1$s</string>
+    <string name="cardTheirPullRequest">Solicitud de incorporación de cambios de @%1$s</string>
+    <string name="cardTheirRest">La abrió @%1$s en %2$s; ninguna de tus sesiones allí lo hizo.</string>
     <string name="cardThreadAddFiles">Agregar archivos a esta respuesta</string>
     <string name="cardThreadCard">tarjeta</string>
     <string name="cardThreadCardUpdated">actualizada</string>
@@ -9696,6 +9701,7 @@
     <string name="settleBranchOpenElsewhere">la rama en la que se fusiona está abierta en otra carpeta: cambia esa carpeta a otra rama primero</string>
     <string name="settleCannotMerge">No se puede fusionar: %1$s</string>
     <string name="settleCare">Cuidado: %1$s</string>
+    <string name="settleCareAuthorRecordRest">Del registro de Infinitary de @%1$s; tu tripulación no fijó este cuidado.</string>
     <string name="settleChangeDraft">borrador · tu clic lo marca como listo</string>
     <string name="settleChangeDraftAgain">su solicitud de incorporación de cambios vuelve a ser un borrador</string>
     <string name="settleChangeDraftUnanswered">la solicitud para marcarlo como listo no recibió respuesta y sigue siendo un borrador</string>
@@ -9721,6 +9727,9 @@
     <string name="settleMergingChange">Fusionando %1$s</string>
     <string name="settleMergingChangeAfterTurn">Fusionando %1$s cuando su tripulante termine lo que está haciendo</string>
     <string name="settleProjectAddressChanged">La dirección del proyecto cambió. Muestra una nueva tarjeta de fusión.</string>
+    <string name="settleReviewAuthorEarlierRest">El registro de Infinitary de @%1$s nombra %3$s, no %2$s, la versión ofrecida. La aplicación muestra palabras de la descripción de la solicitud; no puede confirmarlas.</string>
+    <string name="settleReviewAuthorRecordRest">El registro de Infinitary de @%1$s en %5$s dice que la revisión se superó y la validación en vivo dio %4$s, %2$s de %3$s en vivo. La aplicación muestra palabras de la descripción de la solicitud; no puede confirmarlas.</string>
+    <string name="settleReviewNoneRecorded">ninguna registrada</string>
     <string name="settleVerdictBaselineBlocked">También roto en la rama principal</string>
     <string name="settleVerdictFailsOnMain">También falla en la rama principal</string>
     <string name="settleVerdictMissing">Aún sin diagnosticar</string>

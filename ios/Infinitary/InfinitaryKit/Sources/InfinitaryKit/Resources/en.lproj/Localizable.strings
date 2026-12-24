@@ -753,6 +753,8 @@
 "cardBrowserUnansweredWorking" = "Nothing answers at %1$@, and its crewmate is working now. The page shows here once it answers.";
 "cardBrowserWord" = "Browser";
 "cardCaptainStepsLead" = "Steps only you can do";
+"cardCarefulConfirm" = "@%1$@'s own Infinitary record says this version already passed a careful review. Review it carefully again anyway?";
+"cardCarefulConfirmYes" = "Review again";
 "cardChat" = "Chat";
 "cardCheckChangedBody" = "The crewmate changed what this check does, uses or costs, so I removed this question's buttons. It will ask again about the check as it is now.";
 "cardCheckChangedTitle" = "This check changed before you answered";
@@ -1192,6 +1194,9 @@
 "cardStandingStripNote" = "Later writes it covers go without asking you. Ask your first mate to take it back.";
 "cardStandingYes" = "Yes, and make it standing";
 "cardTabStripLabel" = "Task card";
+"cardTheirMergeRequest" = "@%1$@'s merge request";
+"cardTheirPullRequest" = "@%1$@'s pull request";
+"cardTheirRest" = "@%1$@ opened it on %2$@; none of your sign-ins there did.";
 "cardThreadAddFiles" = "Add files to this reply";
 "cardThreadCard" = "card";
 "cardThreadCardUpdated" = "updated";
@@ -8243,6 +8248,7 @@
 "settleBranchOpenElsewhere" = "the branch it merges into is open in another folder - switch that folder to another branch first";
 "settleCannotMerge" = "Cannot merge: %1$@";
 "settleCare" = "%1$@ rigor";
+"settleCareAuthorRecordRest" = "From @%1$@'s Infinitary record; your crew did not set this care.";
 "settleChangeDraft" = "draft · your click marks it ready";
 "settleChangeDraftAgain" = "its pull request is a draft again";
 "settleChangeDraftUnanswered" = "the ready request got no answer, and it still reads as a draft";
@@ -8268,6 +8274,9 @@
 "settleMergingChange" = "Merging %1$@";
 "settleMergingChangeAfterTurn" = "Merging %1$@ once its crewmate finishes what it is doing";
 "settleProjectAddressChanged" = "The project address changed. Show a new merge card.";
+"settleReviewAuthorEarlierRest" = "@%1$@'s Infinitary record names %3$@, not %2$@, the version on offer. The app shows words from the pull request's description; it cannot confirm them.";
+"settleReviewAuthorRecordRest" = "@%1$@'s Infinitary record at %5$@ says review passed and live validation %4$@, %2$@ of %3$@ live. The app shows words from the pull request's description; it cannot confirm them.";
+"settleReviewNoneRecorded" = "none recorded";
 "settleVerdictBaselineBlocked" = "Broken on main too";
 "settleVerdictFailsOnMain" = "Fails on main too";
 "settleVerdictMissing" = "Not diagnosed yet";

@@ -984,6 +984,8 @@
     <string name="cardBrowserUnansweredWorking">Na adrese %1$s nic neodpovídá a člen posádky teď pracuje. Stránka se tu zobrazí, jakmile začne odpovídat.</string>
     <string name="cardBrowserWord">Prohlížeč</string>
     <string name="cardCaptainStepsLead">Kroky, které můžete udělat jen vy</string>
+    <string name="cardCarefulConfirm">Podle vlastního záznamu Infinitary uživatele @%1$s už tato verze prošla pečlivým posouzením. Přesto ji znovu pečlivě posoudit?</string>
+    <string name="cardCarefulConfirmYes">Posoudit znovu</string>
     <plurals name="cardCarriedNotes">
         <item quantity="one">%1$s připomínka</item>
         <item quantity="few">%1$s připomínky</item>
@@ -1639,6 +1641,9 @@
     <string name="cardStandingStripNote">Pozdější zápisy, na které se vztahuje, proběhnou bez dotazu. Chcete-li ji zrušit, požádejte o to svého prvního důstojníka.</string>
     <string name="cardStandingYes">Ano, a nastavit natrvalo</string>
     <string name="cardTabStripLabel">Karta úkolu</string>
+    <string name="cardTheirMergeRequest">Merge request uživatele @%1$s</string>
+    <string name="cardTheirPullRequest">Pull request uživatele @%1$s</string>
+    <string name="cardTheirRest">Otevřeno uživatelem @%1$s na serveru %2$s, žádným z vašich přihlášení tam.</string>
     <string name="cardThreadAddFiles">Přidat soubory k této odpovědi</string>
     <string name="cardThreadCard">karta</string>
     <string name="cardThreadCardUpdated">aktualizováno</string>
@@ -9986,6 +9991,7 @@
     <string name="settleBranchOpenElsewhere">větev, do které se slučuje, je otevřená v jiné složce – nejdřív v té složce přepněte na jinou větev</string>
     <string name="settleCannotMerge">Nelze sloučit: %1$s</string>
     <string name="settleCare">Důkladnost: %1$s</string>
+    <string name="settleCareAuthorRecordRest">Ze záznamu Infinitary uživatele @%1$s; tuto důkladnost nenastavila vaše posádka.</string>
     <string name="settleChangeDraft">koncept · vaše kliknutí ho označí jako připravený</string>
     <string name="settleChangeDraftAgain">jeho pull request je znovu koncept</string>
     <string name="settleChangeDraftUnanswered">žádost o označení jako připravený zůstala bez odpovědi a pull request je stále veden jako koncept</string>
@@ -10011,6 +10017,9 @@
     <string name="settleMergingChange">Slučuje se %1$s</string>
     <string name="settleMergingChangeAfterTurn">%1$s se sloučí, až jeho člen posádky dokončí, co právě dělá</string>
     <string name="settleProjectAddressChanged">Adresa projektu se změnila. Zobrazte novou kartu sloučení.</string>
+    <string name="settleReviewAuthorEarlierRest">Záznam Infinitary uživatele @%1$s uvádí verzi %3$s, ne nabízenou verzi %2$s. Aplikace zobrazuje slova z popisu pull requestu; ověřit je nemůže.</string>
+    <string name="settleReviewAuthorRecordRest">Záznam Infinitary uživatele @%1$s u verze %5$s uvádí: posouzení prošlo, ověření naživo %4$s, %2$s z %3$s naživo. Aplikace zobrazuje slova z popisu pull requestu; ověřit je nemůže.</string>
+    <string name="settleReviewNoneRecorded">nic nezaznamenáno</string>
     <string name="settleVerdictBaselineBlocked">Rozbité i na hlavní větvi</string>
     <string name="settleVerdictFailsOnMain">Selhává i na hlavní větvi</string>
     <string name="settleVerdictMissing">Zatím nediagnostikováno</string>

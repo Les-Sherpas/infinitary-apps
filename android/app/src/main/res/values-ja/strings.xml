@@ -870,6 +870,8 @@
     <string name="cardBrowserUnansweredWorking">%1$s が応答しません。乗組員は現在作業中です。応答するとページがここに表示されます。</string>
     <string name="cardBrowserWord">ブラウザ</string>
     <string name="cardCaptainStepsLead">あなたにしかできないステップ</string>
+    <string name="cardCarefulConfirm">\@%1$s 自身の Infinitary の記録では、このバージョンは慎重なレビューにすでに合格しています。それでももう一度慎重にレビューしますか？</string>
+    <string name="cardCarefulConfirmYes">もう一度レビュー</string>
     <plurals name="cardCarriedNotes">
         <item quantity="other">メモ%1$s件</item>
     </plurals>
@@ -1417,6 +1419,9 @@
     <string name="cardStandingStripNote">これに該当する今後の書き込みは確認なしで送信されます。取り消すには一等航海士に伝えてください。</string>
     <string name="cardStandingYes">はい、今後も許可する</string>
     <string name="cardTabStripLabel">タスクカード</string>
+    <string name="cardTheirMergeRequest">\@%1$s のマージリクエスト</string>
+    <string name="cardTheirPullRequest">\@%1$s のプルリクエスト</string>
+    <string name="cardTheirRest">\@%1$s が %2$s で作成しました。そこにあるあなたのサインインではありません。</string>
     <string name="cardThreadAddFiles">この返信にファイルを追加</string>
     <string name="cardThreadCard">カード</string>
     <string name="cardThreadCardUpdated">更新</string>
@@ -9116,6 +9121,7 @@
     <string name="settleBranchOpenElsewhere">マージ先のブランチが別のフォルダで開かれています - 先にそのフォルダを別のブランチに切り替えてください</string>
     <string name="settleCannotMerge">マージできません：%1$s</string>
     <string name="settleCare">慎重さ：%1$s</string>
+    <string name="settleCareAuthorRecordRest">\@%1$s の Infinitary の記録によるもので、あなたのクルーが設定した慎重さではありません。</string>
     <string name="settleChangeDraft">ドラフト · クリックで準備完了にします</string>
     <string name="settleChangeDraftAgain">プルリクエストが再びドラフトになっています</string>
     <string name="settleChangeDraftUnanswered">準備完了にする要求に応答がなく、まだドラフトのままです</string>
@@ -9141,6 +9147,9 @@
     <string name="settleMergingChange">%1$s をマージ中</string>
     <string name="settleMergingChangeAfterTurn">担当の乗組員が今の作業を終えたら %1$s をマージします</string>
     <string name="settleProjectAddressChanged">プロジェクトのアドレスが変更されました。新しいマージカードを表示してください。</string>
+    <string name="settleReviewAuthorEarlierRest">\@%1$s の Infinitary の記録が示すのは %3$s で、提示中のバージョン %2$s ではありません。アプリはプルリクエストの説明にある言葉を表示しているだけで、確かめることはできません。</string>
+    <string name="settleReviewAuthorRecordRest">%5$s 時点の @%1$s の Infinitary の記録では、レビューは合格、実地検証は %4$s、%3$s 件中 %2$s 件が実地です。アプリはプルリクエストの説明にある言葉を表示しているだけで、確かめることはできません。</string>
+    <string name="settleReviewNoneRecorded">記録なし</string>
     <string name="settleVerdictBaselineBlocked">メインブランチでも壊れている</string>
     <string name="settleVerdictFailsOnMain">メインブランチでも失敗</string>
     <string name="settleVerdictMissing">未診断</string>

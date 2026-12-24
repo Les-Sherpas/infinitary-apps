@@ -1060,6 +1060,8 @@
     <string name="cardBrowserUnansweredWorking">لا شيء يستجيب على %1$s، وفرد الطاقم يعمل الآن. ستظهر الصفحة هنا حين يستجيب.</string>
     <string name="cardBrowserWord">المتصفح</string>
     <string name="cardCaptainStepsLead">خطوات لا يقوم بها غيرك</string>
+    <string name="cardCarefulConfirm">يقول سجل Infinitary الخاص بـ @%1$s إن هذه النسخة اجتازت مراجعة متأنية بالفعل. هل تراجعها بتأنٍّ مرة أخرى على أي حال؟</string>
+    <string name="cardCarefulConfirmYes">راجع مرة أخرى</string>
     <plurals name="cardCarriedNotes">
         <item quantity="zero">%1$s ملاحظة</item>
         <item quantity="one">ملاحظة واحدة</item>
@@ -1787,6 +1789,9 @@
     <string name="cardStandingStripNote">تُرسَل الكتابات اللاحقة التي يشملها دون سؤالك. اطلب من نائب القبطان التراجع عنه.</string>
     <string name="cardStandingYes">نعم، واجعلها دائمة</string>
     <string name="cardTabStripLabel">بطاقة المهمة</string>
+    <string name="cardTheirMergeRequest">طلب الدمج من @%1$s</string>
+    <string name="cardTheirPullRequest">طلب السحب من @%1$s</string>
+    <string name="cardTheirRest">فتحه @%1$s على %2$s، ولم يفتحه أي من تسجيلات دخولك هناك.</string>
     <string name="cardThreadAddFiles">إضافة ملفات إلى هذا الرد</string>
     <string name="cardThreadCard">بطاقة</string>
     <string name="cardThreadCardUpdated">حُدّثت</string>
@@ -10566,6 +10571,7 @@
     <string name="settleBranchOpenElsewhere">الفرع الذي يُدمج فيه مفتوح في مجلد آخر - بدّل ذلك المجلد إلى فرع آخر أولًا</string>
     <string name="settleCannotMerge">تعذّر الدمج: %1$s</string>
     <string name="settleCare">العناية: %1$s</string>
+    <string name="settleCareAuthorRecordRest">من سجل Infinitary الخاص بـ @%1$s؛ لم يضبط طاقمك هذه العناية.</string>
     <string name="settleChangeDraft">مسودة · نقرتك تجعلها جاهزة</string>
     <string name="settleChangeDraftAgain">عاد طلب السحب الخاص بها مسودة</string>
     <string name="settleChangeDraftUnanswered">لم يصل رد على طلب جعلها جاهزة، وما زالت تظهر كمسودة</string>
@@ -10591,6 +10597,9 @@
     <string name="settleMergingChange">جارٍ دمج %1$s</string>
     <string name="settleMergingChangeAfterTurn">سيُدمج %1$s بعد أن ينهي فرد الطاقم ما يفعله</string>
     <string name="settleProjectAddressChanged">تغيّر عنوان المشروع. اعرض بطاقة دمج جديدة.</string>
+    <string name="settleReviewAuthorEarlierRest">يذكر سجل Infinitary الخاص بـ @%1$s النسخة %3$s، لا %2$s، النسخة المعروضة. يعرض التطبيق كلمات من وصف طلب السحب؛ ولا يستطيع تأكيدها.</string>
+    <string name="settleReviewAuthorRecordRest">يقول سجل Infinitary الخاص بـ @%1$s عند %5$s إن المراجعة اجتازت والتحقق المباشر %4$s، %2$s من %3$s مباشرة. يعرض التطبيق كلمات من وصف طلب السحب؛ ولا يستطيع تأكيدها.</string>
+    <string name="settleReviewNoneRecorded">لا شيء مسجّل</string>
     <string name="settleVerdictBaselineBlocked">معطّل على الفرع الرئيسي أيضًا</string>
     <string name="settleVerdictFailsOnMain">يفشل على الفرع الرئيسي أيضًا</string>
     <string name="settleVerdictMissing">لم يُشخَّص بعد</string>

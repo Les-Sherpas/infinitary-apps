@@ -908,6 +908,8 @@
     <string name="cardBrowserUnansweredWorking">Nothing answers at %1$s, and its crewmate is working now. The page shows here once it answers.</string>
     <string name="cardBrowserWord">Browser</string>
     <string name="cardCaptainStepsLead">Steps only you can do</string>
+    <string name="cardCarefulConfirm">\@%1$s\'s own Infinitary record says this version already passed a careful review. Review it carefully again anyway?</string>
+    <string name="cardCarefulConfirmYes">Review again</string>
     <plurals name="cardCarriedNotes">
         <item quantity="one">%1$s note</item>
         <item quantity="other">%1$s notes</item>
@@ -1491,6 +1493,9 @@
     <string name="cardStandingStripNote">Later writes it covers go without asking you. Ask your first mate to take it back.</string>
     <string name="cardStandingYes">Yes, and make it standing</string>
     <string name="cardTabStripLabel">Task card</string>
+    <string name="cardTheirMergeRequest">\@%1$s\'s merge request</string>
+    <string name="cardTheirPullRequest">\@%1$s\'s pull request</string>
+    <string name="cardTheirRest">\@%1$s opened it on %2$s; none of your sign-ins there did.</string>
     <string name="cardThreadAddFiles">Add files to this reply</string>
     <string name="cardThreadCard">card</string>
     <string name="cardThreadCardUpdated">updated</string>
@@ -9406,6 +9411,7 @@
     <string name="settleBranchOpenElsewhere">the branch it merges into is open in another folder - switch that folder to another branch first</string>
     <string name="settleCannotMerge">Cannot merge: %1$s</string>
     <string name="settleCare">%1$s rigor</string>
+    <string name="settleCareAuthorRecordRest">From @%1$s\'s Infinitary record; your crew did not set this care.</string>
     <string name="settleChangeDraft">draft · your click marks it ready</string>
     <string name="settleChangeDraftAgain">its pull request is a draft again</string>
     <string name="settleChangeDraftUnanswered">the ready request got no answer, and it still reads as a draft</string>
@@ -9431,6 +9437,9 @@
     <string name="settleMergingChange">Merging %1$s</string>
     <string name="settleMergingChangeAfterTurn">Merging %1$s once its crewmate finishes what it is doing</string>
     <string name="settleProjectAddressChanged">The project address changed. Show a new merge card.</string>
+    <string name="settleReviewAuthorEarlierRest">\@%1$s\'s Infinitary record names %3$s, not %2$s, the version on offer. The app shows words from the pull request\'s description; it cannot confirm them.</string>
+    <string name="settleReviewAuthorRecordRest">\@%1$s\'s Infinitary record at %5$s says review passed and live validation %4$s, %2$s of %3$s live. The app shows words from the pull request\'s description; it cannot confirm them.</string>
+    <string name="settleReviewNoneRecorded">none recorded</string>
     <string name="settleVerdictBaselineBlocked">Broken on main too</string>
     <string name="settleVerdictFailsOnMain">Fails on main too</string>
     <string name="settleVerdictMissing">Not diagnosed yet</string>

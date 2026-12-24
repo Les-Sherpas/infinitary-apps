@@ -946,6 +946,8 @@
     <string name="cardBrowserUnansweredWorking">Rien ne répond sur %1$s, et l’équipier travaille en ce moment. La page s’affiche ici dès qu’il répond.</string>
     <string name="cardBrowserWord">Navigateur</string>
     <string name="cardCaptainStepsLead">Étapes que vous seul pouvez faire</string>
+    <string name="cardCarefulConfirm">Le propre relevé Infinitary de @%1$s indique que cette version a déjà réussi une revue minutieuse. La revoir minutieusement quand même ?</string>
+    <string name="cardCarefulConfirmYes">Revoir</string>
     <plurals name="cardCarriedNotes">
         <item quantity="one">%1$s note</item>
         <item quantity="many">%1$s notes</item>
@@ -1565,6 +1567,9 @@
     <string name="cardStandingStripNote">Les écritures suivantes qu’elle couvre partent sans vous demander. Demandez à votre second de la retirer.</string>
     <string name="cardStandingYes">Oui, et de façon permanente</string>
     <string name="cardTabStripLabel">Carte de la tâche</string>
+    <string name="cardTheirMergeRequest">Demande de fusion de @%1$s</string>
+    <string name="cardTheirPullRequest">Demande de tirage de @%1$s</string>
+    <string name="cardTheirRest">\@%1$s l\'a ouverte sur %2$s ; aucune de vos connexions là-bas.</string>
     <string name="cardThreadAddFiles">Ajouter des fichiers à cette réponse</string>
     <string name="cardThreadCard">carte</string>
     <string name="cardThreadCardUpdated">mise à jour</string>
@@ -9696,6 +9701,7 @@
     <string name="settleBranchOpenElsewhere">la branche dans laquelle il fusionne est ouverte dans un autre dossier – passez d\'abord ce dossier sur une autre branche</string>
     <string name="settleCannotMerge">Fusion impossible : %1$s</string>
     <string name="settleCare">Soin : %1$s</string>
+    <string name="settleCareAuthorRecordRest">D\'après le relevé Infinitary de @%1$s ; votre équipage n\'a pas fixé ce soin.</string>
     <string name="settleChangeDraft">brouillon · votre clic la marque comme prête</string>
     <string name="settleChangeDraftAgain">sa demande de tirage est de nouveau un brouillon</string>
     <string name="settleChangeDraftUnanswered">la demande pour la marquer comme prête est restée sans réponse, et elle est toujours en brouillon</string>
@@ -9721,6 +9727,9 @@
     <string name="settleMergingChange">Fusion de %1$s</string>
     <string name="settleMergingChangeAfterTurn">Fusion de %1$s dès que son équipier aura fini ce qu’il fait</string>
     <string name="settleProjectAddressChanged">L’adresse du projet a changé. Affichez une nouvelle carte de fusion.</string>
+    <string name="settleReviewAuthorEarlierRest">Le relevé Infinitary de @%1$s nomme %3$s, pas %2$s, la version proposée. L\'application montre des mots de la description de la demande ; elle ne peut pas les confirmer.</string>
+    <string name="settleReviewAuthorRecordRest">Le relevé Infinitary de @%1$s à %5$s indique revue réussie et validation en direct %4$s, %2$s sur %3$s en direct. L\'application montre des mots de la description de la demande ; elle ne peut pas les confirmer.</string>
+    <string name="settleReviewNoneRecorded">aucune enregistrée</string>
     <string name="settleVerdictBaselineBlocked">Cassé aussi sur la branche principale</string>
     <string name="settleVerdictFailsOnMain">Échoue aussi sur la branche principale</string>
     <string name="settleVerdictMissing">Pas encore diagnostiqué</string>

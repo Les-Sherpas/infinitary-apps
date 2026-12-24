@@ -753,6 +753,8 @@
 "cardBrowserUnansweredWorking" = "لا شيء يستجيب على %1$@، وفرد الطاقم يعمل الآن. ستظهر الصفحة هنا حين يستجيب.";
 "cardBrowserWord" = "المتصفح";
 "cardCaptainStepsLead" = "خطوات لا يقوم بها غيرك";
+"cardCarefulConfirm" = "يقول سجل Infinitary الخاص بـ @%1$@ إن هذه النسخة اجتازت مراجعة متأنية بالفعل. هل تراجعها بتأنٍّ مرة أخرى على أي حال؟";
+"cardCarefulConfirmYes" = "راجع مرة أخرى";
 "cardChat" = "محادثة";
 "cardCheckChangedBody" = "غيّر فرد الطاقم ما يفعله هذا الفحص أو ما يستخدمه أو تكلفته، لذا أزلت أزرار هذا السؤال. سيسأل مجددًا عن الفحص كما هو الآن.";
 "cardCheckChangedTitle" = "تغيّر هذا الفحص قبل أن تجيب";
@@ -1192,6 +1194,9 @@
 "cardStandingStripNote" = "تُرسَل الكتابات اللاحقة التي يشملها دون سؤالك. اطلب من نائب القبطان التراجع عنه.";
 "cardStandingYes" = "نعم، واجعلها دائمة";
 "cardTabStripLabel" = "بطاقة المهمة";
+"cardTheirMergeRequest" = "طلب الدمج من @%1$@";
+"cardTheirPullRequest" = "طلب السحب من @%1$@";
+"cardTheirRest" = "فتحه @%1$@ على %2$@، ولم يفتحه أي من تسجيلات دخولك هناك.";
 "cardThreadAddFiles" = "إضافة ملفات إلى هذا الرد";
 "cardThreadCard" = "بطاقة";
 "cardThreadCardUpdated" = "حُدّثت";
@@ -8243,6 +8248,7 @@
 "settleBranchOpenElsewhere" = "الفرع الذي يُدمج فيه مفتوح في مجلد آخر - بدّل ذلك المجلد إلى فرع آخر أولًا";
 "settleCannotMerge" = "تعذّر الدمج: %1$@";
 "settleCare" = "العناية: %1$@";
+"settleCareAuthorRecordRest" = "من سجل Infinitary الخاص بـ @%1$@؛ لم يضبط طاقمك هذه العناية.";
 "settleChangeDraft" = "مسودة · نقرتك تجعلها جاهزة";
 "settleChangeDraftAgain" = "عاد طلب السحب الخاص بها مسودة";
 "settleChangeDraftUnanswered" = "لم يصل رد على طلب جعلها جاهزة، وما زالت تظهر كمسودة";
@@ -8268,6 +8274,9 @@
 "settleMergingChange" = "جارٍ دمج %1$@";
 "settleMergingChangeAfterTurn" = "سيُدمج %1$@ بعد أن ينهي فرد الطاقم ما يفعله";
 "settleProjectAddressChanged" = "تغيّر عنوان المشروع. اعرض بطاقة دمج جديدة.";
+"settleReviewAuthorEarlierRest" = "يذكر سجل Infinitary الخاص بـ @%1$@ النسخة %3$@، لا %2$@، النسخة المعروضة. يعرض التطبيق كلمات من وصف طلب السحب؛ ولا يستطيع تأكيدها.";
+"settleReviewAuthorRecordRest" = "يقول سجل Infinitary الخاص بـ @%1$@ عند %5$@ إن المراجعة اجتازت والتحقق المباشر %4$@، %2$@ من %3$@ مباشرة. يعرض التطبيق كلمات من وصف طلب السحب؛ ولا يستطيع تأكيدها.";
+"settleReviewNoneRecorded" = "لا شيء مسجّل";
 "settleVerdictBaselineBlocked" = "معطّل على الفرع الرئيسي أيضًا";
 "settleVerdictFailsOnMain" = "يفشل على الفرع الرئيسي أيضًا";
 "settleVerdictMissing" = "لم يُشخَّص بعد";

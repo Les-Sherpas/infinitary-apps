@@ -753,6 +753,8 @@
 "cardBrowserUnansweredWorking" = "Pod adresem %1$@ nic nie odpowiada, a członek załogi właśnie pracuje. Strona pojawi się tutaj, gdy zacznie odpowiadać.";
 "cardBrowserWord" = "Przeglądarka";
 "cardCaptainStepsLead" = "Kroki, które możesz wykonać tylko ty";
+"cardCarefulConfirm" = "Według własnego zapisu Infinitary od @%1$@ ta wersja już przeszła staranną recenzję. Mimo to sprawdzić ją starannie jeszcze raz?";
+"cardCarefulConfirmYes" = "Sprawdź ponownie";
 "cardChat" = "Czat";
 "cardCheckChangedBody" = "Członek załogi zmienił to, co ta kontrola robi, czego używa lub ile kosztuje, więc przyciski tego pytania zostały przeze mnie usunięte. Zapyta ponownie o kontrolę w jej obecnym kształcie.";
 "cardCheckChangedTitle" = "Ta kontrola zmieniła się, zanim padła twoja odpowiedź";
@@ -1192,6 +1194,9 @@
 "cardStandingStripNote" = "Późniejsze zapisy, które obejmuje, będą wysyłane bez pytania cię o zgodę. Aby ją cofnąć, poproś pierwszego oficera.";
 "cardStandingYes" = "Tak, i ustaw jako stałą";
 "cardTabStripLabel" = "Karta zadania";
+"cardTheirMergeRequest" = "Merge request od @%1$@";
+"cardTheirPullRequest" = "Pull request od @%1$@";
+"cardTheirRest" = "Otwarte przez @%1$@ na %2$@, nie przez żadne z twoich logowań tam.";
 "cardThreadAddFiles" = "Dodaj pliki do tej odpowiedzi";
 "cardThreadCard" = "karta";
 "cardThreadCardUpdated" = "zaktualizowana";
@@ -8243,6 +8248,7 @@
 "settleBranchOpenElsewhere" = "gałąź, z którą zmiana ma zostać scalona, jest otwarta w innym folderze – najpierw przełącz ten folder na inną gałąź";
 "settleCannotMerge" = "Nie można scalić: %1$@";
 "settleCare" = "Staranność: %1$@";
+"settleCareAuthorRecordRest" = "Z zapisu Infinitary od @%1$@; twoja załoga nie ustawiła tej staranności.";
 "settleChangeDraft" = "wersja robocza · twoje kliknięcie oznaczy ją jako gotową";
 "settleChangeDraftAgain" = "jej pull request jest znów wersją roboczą";
 "settleChangeDraftUnanswered" = "prośba o oznaczenie jako gotowy pozostała bez odpowiedzi i pull request nadal jest wersją roboczą";
@@ -8268,6 +8274,9 @@
 "settleMergingChange" = "Scalanie: %1$@";
 "settleMergingChangeAfterTurn" = "Scalenie (%1$@) nastąpi, gdy członek załogi skończy to, co teraz robi";
 "settleProjectAddressChanged" = "Adres projektu się zmienił. Pokaż nową kartę scalenia.";
+"settleReviewAuthorEarlierRest" = "Zapis Infinitary od @%1$@ wskazuje %3$@, a nie %2$@, oferowaną wersję. Aplikacja pokazuje słowa z opisu pull requesta; nie może ich potwierdzić.";
+"settleReviewAuthorRecordRest" = "Zapis Infinitary od @%1$@ przy %5$@ mówi: recenzja zaliczona, sprawdzenie na żywo %4$@, %2$@ z %3$@ na żywo. Aplikacja pokazuje słowa z opisu pull requesta; nie może ich potwierdzić.";
+"settleReviewNoneRecorded" = "brak zapisu";
 "settleVerdictBaselineBlocked" = "Zepsute także na gałęzi głównej";
 "settleVerdictFailsOnMain" = "Nie przechodzi także na gałęzi głównej";
 "settleVerdictMissing" = "Jeszcze nie zdiagnozowano";

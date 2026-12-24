@@ -908,6 +908,8 @@
     <string name="cardBrowserUnansweredWorking">Unter %1$s antwortet nichts, und das Crewmitglied arbeitet gerade. Die Seite erscheint hier, sobald es antwortet.</string>
     <string name="cardBrowserWord">Browser</string>
     <string name="cardCaptainStepsLead">Schritte, die nur du erledigen kannst</string>
+    <string name="cardCarefulConfirm">Laut dem eigenen Infinitary-Nachweis von @%1$s hat diese Version schon ein sorgfältiges Review bestanden. Trotzdem noch einmal sorgfältig prüfen?</string>
+    <string name="cardCarefulConfirmYes">Erneut prüfen</string>
     <plurals name="cardCarriedNotes">
         <item quantity="one">%1$s Notiz</item>
         <item quantity="other">%1$s Notizen</item>
@@ -1491,6 +1493,9 @@
     <string name="cardStandingStripNote">Spätere Schreibvorgänge, die es abdeckt, gehen ohne Rückfrage raus. Bitte deinen ersten Offizier, es zurückzunehmen.</string>
     <string name="cardStandingYes">Ja, und dauerhaft erlauben</string>
     <string name="cardTabStripLabel">Aufgabenkarte</string>
+    <string name="cardTheirMergeRequest">Merge Request von @%1$s</string>
+    <string name="cardTheirPullRequest">Pull Request von @%1$s</string>
+    <string name="cardTheirRest">\@%1$s hat es auf %2$s geöffnet, keine deiner Anmeldungen dort.</string>
     <string name="cardThreadAddFiles">Dateien zu dieser Antwort hinzufügen</string>
     <string name="cardThreadCard">Karte</string>
     <string name="cardThreadCardUpdated">aktualisiert</string>
@@ -9406,6 +9411,7 @@
     <string name="settleBranchOpenElsewhere">der Branch, in den es zusammengeführt wird, ist in einem anderen Ordner geöffnet – wechsle dort zuerst zu einem anderen Branch</string>
     <string name="settleCannotMerge">Zusammenführen nicht möglich: %1$s</string>
     <string name="settleCare">Sorgfalt: %1$s</string>
+    <string name="settleCareAuthorRecordRest">Aus dem Infinitary-Nachweis von @%1$s; deine Crew hat diese Sorgfalt nicht gesetzt.</string>
     <string name="settleChangeDraft">Entwurf · dein Klick markiert ihn als bereit</string>
     <string name="settleChangeDraftAgain">sein Pull Request ist wieder ein Entwurf</string>
     <string name="settleChangeDraftUnanswered">die Anfrage, ihn als bereit zu markieren, blieb ohne Antwort, und er ist weiter ein Entwurf</string>
@@ -9431,6 +9437,9 @@
     <string name="settleMergingChange">%1$s wird zusammengeführt</string>
     <string name="settleMergingChangeAfterTurn">%1$s wird zusammengeführt, sobald sein Crewmitglied mit seiner aktuellen Arbeit fertig ist</string>
     <string name="settleProjectAddressChanged">Die Projektadresse hat sich geändert. Zeige eine neue Merge-Karte an.</string>
+    <string name="settleReviewAuthorEarlierRest">Der Infinitary-Nachweis von @%1$s nennt %3$s, nicht %2$s, die angebotene Version. Die App zeigt Worte aus der Beschreibung des Pull Requests; bestätigen kann sie sie nicht.</string>
+    <string name="settleReviewAuthorRecordRest">Der Infinitary-Nachweis von @%1$s bei %5$s sagt: Review bestanden, Live-Prüfung %4$s, %2$s von %3$s live. Die App zeigt Worte aus der Beschreibung des Pull Requests; bestätigen kann sie sie nicht.</string>
+    <string name="settleReviewNoneRecorded">keines erfasst</string>
     <string name="settleVerdictBaselineBlocked">Auch auf dem Hauptbranch kaputt</string>
     <string name="settleVerdictFailsOnMain">Schlägt auch auf dem Hauptbranch fehl</string>
     <string name="settleVerdictMissing">Noch nicht diagnostiziert</string>

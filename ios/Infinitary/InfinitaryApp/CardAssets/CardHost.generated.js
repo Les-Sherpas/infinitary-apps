@@ -30280,6 +30280,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Steps only you can do`;
   }
+  function cardCarefulConfirm(input2) {
+    const handle = input2.handle;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقول سجل Infinitary الخاص بـ @${handle} إن هذه النسخة اجتازت مراجعة متأنية بالفعل. هل تراجعها بتأنٍّ مرة أخرى على أي حال؟`;
+      case "cs":
+        return `Podle vlastního záznamu Infinitary uživatele @${handle} už tato verze prošla pečlivým posouzením. Přesto ji znovu pečlivě posoudit?`;
+      case "de":
+        return `Laut dem eigenen Infinitary-Nachweis von @${handle} hat diese Version schon ein sorgfältiges Review bestanden. Trotzdem noch einmal sorgfältig prüfen?`;
+      case "es":
+        return `El propio registro de Infinitary de @${handle} dice que esta versión ya superó una revisión cuidadosa. ¿Revisarla con cuidado otra vez de todos modos?`;
+      case "fr":
+        return `Le propre relevé Infinitary de @${handle} indique que cette version a déjà réussi une revue minutieuse. La revoir minutieusement quand même ?`;
+      case "ja":
+        return `@${handle} 自身の Infinitary の記録では、このバージョンは慎重なレビューにすでに合格しています。それでももう一度慎重にレビューしますか？`;
+      case "ko":
+        return `@${handle}님의 Infinitary 기록에 따르면 이 버전은 이미 신중한 검토를 통과했어요. 그래도 다시 신중하게 검토할까요?`;
+      case "pl":
+        return `Według własnego zapisu Infinitary od @${handle} ta wersja już przeszła staranną recenzję. Mimo to sprawdzić ją starannie jeszcze raz?`;
+      case "pt-BR":
+        return `O próprio registro do Infinitary de @${handle} diz que esta versão já passou por uma revisão cuidadosa. Revisar com cuidado de novo mesmo assim?`;
+      case "ru":
+        return `Собственная запись Infinitary от @${handle} говорит, что эта версия уже прошла тщательное ревью. Всё равно проверить её тщательно ещё раз?`;
+      case "vi":
+        return `Bản ghi Infinitary của chính @${handle} cho biết phiên bản này đã qua một đánh giá cẩn thận. Vẫn đánh giá cẩn thận lại chứ?`;
+      case "zh-Hans":
+        return `@${handle} 自己的 Infinitary 记录说这个版本已经通过了谨慎审查。仍要再谨慎审查一次吗？`;
+      case "zh-Hant":
+        return `@${handle} 自己的 Infinitary 紀錄說這個版本已經通過了謹慎審查。仍要再謹慎審查一次嗎？`;
+      case "en-XA":
+        return `[@${handle}'š öŵñ Îñƒîñîţáŕý ŕéçöŕð šáýš ţĥîš ṽéŕšîöñ áļŕéáðý þáššéð á çáŕéƒûļ ŕéṽîéŵ. Ŕéṽîéŵ îţ çáŕéƒûļļý áĝáîñ áñýŵáý? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮@‬${handle}‮'s own Infinitary record says this version already passed a careful review. Review it carefully again anyway?‬`;
+    }
+    return `@${handle}'s own Infinitary record says this version already passed a careful review. Review it carefully again anyway?`;
+  }
+  function cardCarefulConfirmYes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `راجع مرة أخرى`;
+      case "cs":
+        return `Posoudit znovu`;
+      case "de":
+        return `Erneut prüfen`;
+      case "es":
+        return `Revisar de nuevo`;
+      case "fr":
+        return `Revoir`;
+      case "ja":
+        return `もう一度レビュー`;
+      case "ko":
+        return `다시 검토`;
+      case "pl":
+        return `Sprawdź ponownie`;
+      case "pt-BR":
+        return `Revisar de novo`;
+      case "ru":
+        return `Проверить снова`;
+      case "vi":
+        return `Đánh giá lại`;
+      case "zh-Hans":
+        return `再次审查`;
+      case "zh-Hant":
+        return `再次審查`;
+      case "en-XA":
+        return `[Ŕéṽîéŵ áĝáîñ ~~~~]`;
+      case "ar-XB":
+        return `‮Review again‬`;
+    }
+    return `Review again`;
+  }
   function cardCarriedNotes(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -50611,6 +50682,115 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Task card‬`;
     }
     return `Task card`;
+  }
+  function cardTheirMergeRequest(input2) {
+    const handle = input2.handle;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب الدمج من @${handle}`;
+      case "cs":
+        return `Merge request uživatele @${handle}`;
+      case "de":
+        return `Merge Request von @${handle}`;
+      case "es":
+        return `Solicitud de fusión de @${handle}`;
+      case "fr":
+        return `Demande de fusion de @${handle}`;
+      case "ja":
+        return `@${handle} のマージリクエスト`;
+      case "ko":
+        return `@${handle}의 병합 요청`;
+      case "pl":
+        return `Merge request od @${handle}`;
+      case "pt-BR":
+        return `Solicitação de mesclagem de @${handle}`;
+      case "ru":
+        return `Мерж-реквест @${handle}`;
+      case "vi":
+        return `Merge request của @${handle}`;
+      case "zh-Hans":
+        return `@${handle} 的合并请求`;
+      case "zh-Hant":
+        return `@${handle} 的 merge request`;
+      case "en-XA":
+        return `[@${handle}'š ɱéŕĝé ŕéǫûéšţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮@‬${handle}‮'s merge request‬`;
+    }
+    return `@${handle}'s merge request`;
+  }
+  function cardTheirPullRequest(input2) {
+    const handle = input2.handle;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب السحب من @${handle}`;
+      case "cs":
+        return `Pull request uživatele @${handle}`;
+      case "de":
+        return `Pull Request von @${handle}`;
+      case "es":
+        return `Solicitud de incorporación de cambios de @${handle}`;
+      case "fr":
+        return `Demande de tirage de @${handle}`;
+      case "ja":
+        return `@${handle} のプルリクエスト`;
+      case "ko":
+        return `@${handle}의 끌어오기 요청`;
+      case "pl":
+        return `Pull request od @${handle}`;
+      case "pt-BR":
+        return `Solicitação de pull de @${handle}`;
+      case "ru":
+        return `Пул-реквест @${handle}`;
+      case "vi":
+        return `Pull request của @${handle}`;
+      case "zh-Hans":
+        return `@${handle} 的拉取请求`;
+      case "zh-Hant":
+        return `@${handle} 的 pull request`;
+      case "en-XA":
+        return `[@${handle}'š þûļļ ŕéǫûéšţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮@‬${handle}‮'s pull request‬`;
+    }
+    return `@${handle}'s pull request`;
+  }
+  function cardTheirRest(input2) {
+    const handle = input2.handle;
+    const host = input2.host;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتحه @${handle} على ${host}، ولم يفتحه أي من تسجيلات دخولك هناك.`;
+      case "cs":
+        return `Otevřeno uživatelem @${handle} na serveru ${host}, žádným z vašich přihlášení tam.`;
+      case "de":
+        return `@${handle} hat es auf ${host} geöffnet, keine deiner Anmeldungen dort.`;
+      case "es":
+        return `La abrió @${handle} en ${host}; ninguna de tus sesiones allí lo hizo.`;
+      case "fr":
+        return `@${handle} l'a ouverte sur ${host} ; aucune de vos connexions là-bas.`;
+      case "ja":
+        return `@${handle} が ${host} で作成しました。そこにあるあなたのサインインではありません。`;
+      case "ko":
+        return `@${handle}님이 ${host}에서 열었어요. 그곳의 내 로그인으로 연 것이 아니에요.`;
+      case "pl":
+        return `Otwarte przez @${handle} na ${host}, nie przez żadne z twoich logowań tam.`;
+      case "pt-BR":
+        return `@${handle} abriu em ${host}; nenhuma das suas contas conectadas lá abriu.`;
+      case "ru":
+        return `Открыт @${handle} на ${host}, а не одним из ваших входов там.`;
+      case "vi":
+        return `@${handle} đã mở trên ${host}, không phải tài khoản đăng nhập nào của bạn ở đó.`;
+      case "zh-Hans":
+        return `由 @${handle} 在 ${host} 上创建，不是你在那里的任何登录账号。`;
+      case "zh-Hant":
+        return `由 @${handle} 在 ${host} 上建立，不是你在那裡的任何登入帳號。`;
+      case "en-XA":
+        return `[@${handle} öþéñéð îţ öñ ${host}; ñöñé öƒ ýöûŕ šîĝñ-îñš ţĥéŕé ðîð. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮@‬${handle}‮ opened it on ‬${host}‮; none of your sign-ins there did.‬`;
+    }
+    return `@${handle} opened it on ${host}; none of your sign-ins there did.`;
   }
   function cardThreadAddFiles() {
     switch (currentLanguage()) {
@@ -280561,6 +280741,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${care} rigor`;
   }
+  function settleCareAuthorRecordRest(input2) {
+    const handle = input2.handle;
+    switch (currentLanguage()) {
+      case "ar":
+        return `من سجل Infinitary الخاص بـ @${handle}؛ لم يضبط طاقمك هذه العناية.`;
+      case "cs":
+        return `Ze záznamu Infinitary uživatele @${handle}; tuto důkladnost nenastavila vaše posádka.`;
+      case "de":
+        return `Aus dem Infinitary-Nachweis von @${handle}; deine Crew hat diese Sorgfalt nicht gesetzt.`;
+      case "es":
+        return `Del registro de Infinitary de @${handle}; tu tripulación no fijó este cuidado.`;
+      case "fr":
+        return `D'après le relevé Infinitary de @${handle} ; votre équipage n'a pas fixé ce soin.`;
+      case "ja":
+        return `@${handle} の Infinitary の記録によるもので、あなたのクルーが設定した慎重さではありません。`;
+      case "ko":
+        return `@${handle}님의 Infinitary 기록에서 온 것으로, 내 크루가 정한 신중함이 아니에요.`;
+      case "pl":
+        return `Z zapisu Infinitary od @${handle}; twoja załoga nie ustawiła tej staranności.`;
+      case "pt-BR":
+        return `Do registro do Infinitary de @${handle}; sua tripulação não definiu este cuidado.`;
+      case "ru":
+        return `Из записи Infinitary от @${handle}; ваша команда не задавала эту тщательность.`;
+      case "vi":
+        return `Lấy từ bản ghi Infinitary của @${handle}; đội của bạn không đặt mức cẩn thận này.`;
+      case "zh-Hans":
+        return `来自 @${handle} 的 Infinitary 记录；不是你的船员设定的谨慎程度。`;
+      case "zh-Hant":
+        return `來自 @${handle} 的 Infinitary 紀錄；不是你的船員設定的謹慎程度。`;
+      case "en-XA":
+        return `[Ƒŕöɱ @${handle}'š Îñƒîñîţáŕý ŕéçöŕð; ýöûŕ çŕéŵ ðîð ñöţ šéţ ţĥîš çáŕé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮From @‬${handle}‮'s Infinitary record; your crew did not set this care.‬`;
+    }
+    return `From @${handle}'s Infinitary record; your crew did not set this care.`;
+  }
   function settleChangeDraft() {
     switch (currentLanguage()) {
       case "ar":
@@ -281445,6 +281661,119 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The project address changed. Show a new merge card.‬`;
     }
     return `The project address changed. Show a new merge card.`;
+  }
+  function settleReviewAuthorEarlierRest(input2) {
+    const handle = input2.handle;
+    const offered = input2.offered;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يذكر سجل Infinitary الخاص بـ @${handle} النسخة ${version2}، لا ${offered}، النسخة المعروضة. يعرض التطبيق كلمات من وصف طلب السحب؛ ولا يستطيع تأكيدها.`;
+      case "cs":
+        return `Záznam Infinitary uživatele @${handle} uvádí verzi ${version2}, ne nabízenou verzi ${offered}. Aplikace zobrazuje slova z popisu pull requestu; ověřit je nemůže.`;
+      case "de":
+        return `Der Infinitary-Nachweis von @${handle} nennt ${version2}, nicht ${offered}, die angebotene Version. Die App zeigt Worte aus der Beschreibung des Pull Requests; bestätigen kann sie sie nicht.`;
+      case "es":
+        return `El registro de Infinitary de @${handle} nombra ${version2}, no ${offered}, la versión ofrecida. La aplicación muestra palabras de la descripción de la solicitud; no puede confirmarlas.`;
+      case "fr":
+        return `Le relevé Infinitary de @${handle} nomme ${version2}, pas ${offered}, la version proposée. L'application montre des mots de la description de la demande ; elle ne peut pas les confirmer.`;
+      case "ja":
+        return `@${handle} の Infinitary の記録が示すのは ${version2} で、提示中のバージョン ${offered} ではありません。アプリはプルリクエストの説明にある言葉を表示しているだけで、確かめることはできません。`;
+      case "ko":
+        return `@${handle}님 Infinitary 기록은 제시된 버전 ${offered}이 아니라 ${version2}을 가리켜요. 앱은 끌어오기 요청 설명의 글을 보여 줄 뿐 확인할 수는 없어요.`;
+      case "pl":
+        return `Zapis Infinitary od @${handle} wskazuje ${version2}, a nie ${offered}, oferowaną wersję. Aplikacja pokazuje słowa z opisu pull requesta; nie może ich potwierdzić.`;
+      case "pt-BR":
+        return `O registro do Infinitary de @${handle} cita ${version2}, não ${offered}, a versão oferecida. O app mostra palavras da descrição da solicitação; ele não pode confirmá-las.`;
+      case "ru":
+        return `Запись Infinitary от @${handle} называет ${version2}, а не ${offered}, предложенную версию. Приложение показывает слова из описания пул-реквеста и не может их подтвердить.`;
+      case "vi":
+        return `Bản ghi Infinitary của @${handle} ghi ${version2}, không phải ${offered}, phiên bản đang đề xuất. Ứng dụng hiển thị chữ từ phần mô tả của pull request; nó không thể xác nhận chúng.`;
+      case "zh-Hans":
+        return `@${handle} 的 Infinitary 记录指的是 ${version2}，不是待合并的版本 ${offered}。应用显示的是拉取请求描述里的文字，无法确认。`;
+      case "zh-Hant":
+        return `@${handle} 的 Infinitary 紀錄指的是 ${version2}，不是待合併的版本 ${offered}。應用程式顯示的是 pull request 描述裡的文字，無法確認。`;
+      case "en-XA":
+        return `[@${handle}'š Îñƒîñîţáŕý ŕéçöŕð ñáɱéš ${version2}, ñöţ ${offered}, ţĥé ṽéŕšîöñ öñ öƒƒéŕ. Ţĥé áþþ šĥöŵš ŵöŕðš ƒŕöɱ ţĥé þûļļ ŕéǫûéšţ'š ðéšçŕîþţîöñ; îţ çáññöţ çöñƒîŕɱ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮@‬${handle}‮'s Infinitary record names ‬${version2}‮, not ‬${offered}‮, the version on offer. The app shows words from the pull request's description; it cannot confirm them.‬`;
+    }
+    return `@${handle}'s Infinitary record names ${version2}, not ${offered}, the version on offer. The app shows words from the pull request's description; it cannot confirm them.`;
+  }
+  function settleReviewAuthorRecordRest(input2) {
+    const handle = input2.handle;
+    const live = input2.live;
+    const total = input2.total;
+    const verdict = input2.verdict;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقول سجل Infinitary الخاص بـ @${handle} عند ${version2} إن المراجعة اجتازت والتحقق المباشر ${verdict}، ${live} من ${total} مباشرة. يعرض التطبيق كلمات من وصف طلب السحب؛ ولا يستطيع تأكيدها.`;
+      case "cs":
+        return `Záznam Infinitary uživatele @${handle} u verze ${version2} uvádí: posouzení prošlo, ověření naživo ${verdict}, ${live} z ${total} naživo. Aplikace zobrazuje slova z popisu pull requestu; ověřit je nemůže.`;
+      case "de":
+        return `Der Infinitary-Nachweis von @${handle} bei ${version2} sagt: Review bestanden, Live-Prüfung ${verdict}, ${live} von ${total} live. Die App zeigt Worte aus der Beschreibung des Pull Requests; bestätigen kann sie sie nicht.`;
+      case "es":
+        return `El registro de Infinitary de @${handle} en ${version2} dice que la revisión se superó y la validación en vivo dio ${verdict}, ${live} de ${total} en vivo. La aplicación muestra palabras de la descripción de la solicitud; no puede confirmarlas.`;
+      case "fr":
+        return `Le relevé Infinitary de @${handle} à ${version2} indique revue réussie et validation en direct ${verdict}, ${live} sur ${total} en direct. L'application montre des mots de la description de la demande ; elle ne peut pas les confirmer.`;
+      case "ja":
+        return `${version2} 時点の @${handle} の Infinitary の記録では、レビューは合格、実地検証は ${verdict}、${total} 件中 ${live} 件が実地です。アプリはプルリクエストの説明にある言葉を表示しているだけで、確かめることはできません。`;
+      case "ko":
+        return `${version2}에서의 @${handle}님 Infinitary 기록에 따르면 검토 통과, 실제 검증 ${verdict}, ${total}개 중 ${live}개 실제 확인이에요. 앱은 끌어오기 요청 설명의 글을 보여 줄 뿐 확인할 수는 없어요.`;
+      case "pl":
+        return `Zapis Infinitary od @${handle} przy ${version2} mówi: recenzja zaliczona, sprawdzenie na żywo ${verdict}, ${live} z ${total} na żywo. Aplikacja pokazuje słowa z opisu pull requesta; nie może ich potwierdzić.`;
+      case "pt-BR":
+        return `O registro do Infinitary de @${handle} em ${version2} diz que a revisão foi aprovada e a validação ao vivo deu ${verdict}, ${live} de ${total} ao vivo. O app mostra palavras da descrição da solicitação; ele não pode confirmá-las.`;
+      case "ru":
+        return `Запись Infinitary от @${handle} на ${version2}: ревью пройдено, проверка вживую ${verdict}, ${live} из ${total} вживую. Приложение показывает слова из описания пул-реквеста и не может их подтвердить.`;
+      case "vi":
+        return `Bản ghi Infinitary của @${handle} tại ${version2} cho biết đánh giá đã qua và kiểm chứng trực tiếp ${verdict}, ${live} trên ${total} trực tiếp. Ứng dụng hiển thị chữ từ phần mô tả của pull request; nó không thể xác nhận chúng.`;
+      case "zh-Hans":
+        return `@${handle} 在 ${version2} 的 Infinitary 记录说：审查通过，实测验证 ${verdict}，${total} 项中 ${live} 项实测。应用显示的是拉取请求描述里的文字，无法确认。`;
+      case "zh-Hant":
+        return `@${handle} 在 ${version2} 的 Infinitary 紀錄說：審查通過，實際驗證 ${verdict}，${total} 項中 ${live} 項實測。應用程式顯示的是 pull request 描述裡的文字，無法確認。`;
+      case "en-XA":
+        return `[@${handle}'š Îñƒîñîţáŕý ŕéçöŕð áţ ${version2} šáýš ŕéṽîéŵ þáššéð áñð ļîṽé ṽáļîðáţîöñ ${verdict}, ${live} öƒ ${total} ļîṽé. Ţĥé áþþ šĥöŵš ŵöŕðš ƒŕöɱ ţĥé þûļļ ŕéǫûéšţ'š ðéšçŕîþţîöñ; îţ çáññöţ çöñƒîŕɱ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮@‬${handle}‮'s Infinitary record at ‬${version2}‮ says review passed and live validation ‬${verdict}‮, ‬${live}‮ of ‬${total}‮ live. The app shows words from the pull request's description; it cannot confirm them.‬`;
+    }
+    return `@${handle}'s Infinitary record at ${version2} says review passed and live validation ${verdict}, ${live} of ${total} live. The app shows words from the pull request's description; it cannot confirm them.`;
+  }
+  function settleReviewNoneRecorded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء مسجّل`;
+      case "cs":
+        return `nic nezaznamenáno`;
+      case "de":
+        return `keines erfasst`;
+      case "es":
+        return `ninguna registrada`;
+      case "fr":
+        return `aucune enregistrée`;
+      case "ja":
+        return `記録なし`;
+      case "ko":
+        return `기록 없음`;
+      case "pl":
+        return `brak zapisu`;
+      case "pt-BR":
+        return `nenhuma registrada`;
+      case "ru":
+        return `не записано`;
+      case "vi":
+        return `chưa có ghi nhận`;
+      case "zh-Hans":
+        return `无记录`;
+      case "zh-Hant":
+        return `無紀錄`;
+      case "en-XA":
+        return `[ñöñé ŕéçöŕðéð ~~~~~]`;
+      case "ar-XB":
+        return `‮none recorded‬`;
+    }
+    return `none recorded`;
   }
   function settleVerdictBaselineBlocked() {
     switch (currentLanguage()) {
@@ -316384,6 +316713,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardBrowserUnansweredWorking,
     cardBrowserWord,
     cardCaptainStepsLead,
+    cardCarefulConfirm,
+    cardCarefulConfirmYes,
     cardCarriedNotes,
     cardCarriedPictures,
     cardCarriedWithChoice,
@@ -316859,6 +317190,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardStandingStripNote,
     cardStandingYes,
     cardTabStripLabel,
+    cardTheirMergeRequest,
+    cardTheirPullRequest,
+    cardTheirRest,
     cardThreadAddFiles,
     cardThreadCard,
     cardThreadCardUpdated,
@@ -322906,6 +323240,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleBranchOpenElsewhere,
     settleCannotMerge,
     settleCare,
+    settleCareAuthorRecordRest,
     settleChangeDraft,
     settleChangeDraftAgain,
     settleChangeDraftUnanswered,
@@ -322931,6 +323266,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleMergingChange,
     settleMergingChangeAfterTurn,
     settleProjectAddressChanged,
+    settleReviewAuthorEarlierRest,
+    settleReviewAuthorRecordRest,
+    settleReviewNoneRecorded,
     settleVerdictBaselineBlocked,
     settleVerdictFailsOnMain,
     settleVerdictMissing,
@@ -324427,6 +324765,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardBrowserUnansweredWorking": ["site"],
     "cardBrowserWord": [],
     "cardCaptainStepsLead": [],
+    "cardCarefulConfirm": ["handle"],
+    "cardCarefulConfirmYes": [],
     "cardCarriedNotes": ["count"],
     "cardCarriedPictures": ["count"],
     "cardCarriedWithChoice": ["count", "items"],
@@ -324902,6 +325242,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardStandingStripNote": [],
     "cardStandingYes": [],
     "cardTabStripLabel": [],
+    "cardTheirMergeRequest": ["handle"],
+    "cardTheirPullRequest": ["handle"],
+    "cardTheirRest": ["handle", "host"],
     "cardThreadAddFiles": [],
     "cardThreadCard": [],
     "cardThreadCardUpdated": [],
@@ -330949,6 +331292,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleBranchOpenElsewhere": [],
     "settleCannotMerge": ["problem"],
     "settleCare": ["care"],
+    "settleCareAuthorRecordRest": ["handle"],
     "settleChangeDraft": [],
     "settleChangeDraftAgain": [],
     "settleChangeDraftUnanswered": [],
@@ -330974,6 +331318,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleMergingChange": ["change"],
     "settleMergingChangeAfterTurn": ["change"],
     "settleProjectAddressChanged": [],
+    "settleReviewAuthorEarlierRest": ["handle", "offered", "version"],
+    "settleReviewAuthorRecordRest": ["handle", "live", "total", "verdict", "version"],
+    "settleReviewNoneRecorded": [],
     "settleVerdictBaselineBlocked": [],
     "settleVerdictFailsOnMain": [],
     "settleVerdictMissing": [],
@@ -333403,6 +333750,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * kind, never stored on the row and never an author's.
      */
     quick: literal(true).optional(),
+    /**
+     * Someone else's pull request the card is about (docs/delivery-rigor.md,
+     * "Someone else's pull request"): its author's handle, the host it lives
+     * on and whether the host calls it a merge request (GitLab), which the
+     * chrome draws as one quiet chip after the Quick mark's place. `careful`
+     * says the author's Infinitary Careful record covers the version on offer,
+     * so the chrome asks the captain to confirm a press of Review carefully
+     * before it runs (the button's `care`). Host-computed
+     * on the stage's snapshot from the task's merge review and the app's
+     * sign-ins (`pullIsTheirs`), never stored on the row and never an author's.
+     */
+    theirs: object({
+      handle: string().max(256),
+      host: string().max(256),
+      request: _enum(["pull", "merge"]),
+      careful: literal(true).optional()
+    }).optional(),
     /**
      * A crewmate's card from an unsafe data reader (docs/agents-reach.md, "An
      * unsafe data reader"), which the chrome draws as one line saying it read

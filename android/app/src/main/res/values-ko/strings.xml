@@ -870,6 +870,8 @@
     <string name="cardBrowserUnansweredWorking">%1$s에서 응답이 없고, 선원은 지금 작업 중이에요. 응답하면 페이지가 여기에 표시돼요.</string>
     <string name="cardBrowserWord">브라우저</string>
     <string name="cardCaptainStepsLead">직접 해야 할 단계</string>
+    <string name="cardCarefulConfirm">\@%1$s님의 Infinitary 기록에 따르면 이 버전은 이미 신중한 검토를 통과했어요. 그래도 다시 신중하게 검토할까요?</string>
+    <string name="cardCarefulConfirmYes">다시 검토</string>
     <plurals name="cardCarriedNotes">
         <item quantity="other">메모 %1$s개</item>
     </plurals>
@@ -1417,6 +1419,9 @@
     <string name="cardStandingStripNote">이후 여기에 해당하는 쓰기는 묻지 않고 보내요. 되돌리려면 일등항해사에게 말하세요.</string>
     <string name="cardStandingYes">예, 앞으로도 허용</string>
     <string name="cardTabStripLabel">작업 카드</string>
+    <string name="cardTheirMergeRequest">\@%1$s의 병합 요청</string>
+    <string name="cardTheirPullRequest">\@%1$s의 끌어오기 요청</string>
+    <string name="cardTheirRest">\@%1$s님이 %2$s에서 열었어요. 그곳의 내 로그인으로 연 것이 아니에요.</string>
     <string name="cardThreadAddFiles">이 답장에 파일 추가</string>
     <string name="cardThreadCard">카드</string>
     <string name="cardThreadCardUpdated">업데이트됨</string>
@@ -9116,6 +9121,7 @@
     <string name="settleBranchOpenElsewhere">병합할 분기가 다른 폴더에서 열려 있어요. 먼저 그 폴더를 다른 분기로 바꾸세요</string>
     <string name="settleCannotMerge">병합할 수 없어요: %1$s</string>
     <string name="settleCare">주의 수준: %1$s</string>
+    <string name="settleCareAuthorRecordRest">\@%1$s님의 Infinitary 기록에서 온 것으로, 내 크루가 정한 신중함이 아니에요.</string>
     <string name="settleChangeDraft">초안 · 클릭하면 준비 완료로 표시돼요</string>
     <string name="settleChangeDraftAgain">끌어오기 요청이 다시 초안이 되었어요</string>
     <string name="settleChangeDraftUnanswered">준비 완료 요청에 응답이 없었고, 아직 초안으로 보여요</string>
@@ -9141,6 +9147,9 @@
     <string name="settleMergingChange">%1$s 병합 중</string>
     <string name="settleMergingChangeAfterTurn">선원이 하던 일을 마치면 %1$s을(를) 병합해요</string>
     <string name="settleProjectAddressChanged">프로젝트 주소가 변경되었습니다. 새 병합 카드를 표시하세요.</string>
+    <string name="settleReviewAuthorEarlierRest">\@%1$s님 Infinitary 기록은 제시된 버전 %2$s이 아니라 %3$s을 가리켜요. 앱은 끌어오기 요청 설명의 글을 보여 줄 뿐 확인할 수는 없어요.</string>
+    <string name="settleReviewAuthorRecordRest">%5$s에서의 @%1$s님 Infinitary 기록에 따르면 검토 통과, 실제 검증 %4$s, %3$s개 중 %2$s개 실제 확인이에요. 앱은 끌어오기 요청 설명의 글을 보여 줄 뿐 확인할 수는 없어요.</string>
+    <string name="settleReviewNoneRecorded">기록 없음</string>
     <string name="settleVerdictBaselineBlocked">기본 분기에서도 깨져 있음</string>
     <string name="settleVerdictFailsOnMain">기본 분기에서도 실패</string>
     <string name="settleVerdictMissing">아직 진단하지 않음</string>
