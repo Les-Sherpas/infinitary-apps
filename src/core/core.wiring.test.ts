@@ -407,9 +407,11 @@ describe("the app wiring's own answers, through the booted core", () => {
       env: hostEnv(),
     });
     try {
-      await core.services.loadLine
-        .forTask("sounding-task")
-        .claim({ pid: run.pid ?? 0, demand: { cpu: 1, memoryBytes: 512 * 1024 ** 2 } });
+      const line = core.services.loadLine.forTask("sounding-task");
+      const claim = { pid: run.pid ?? 0, demand: { cpu: 1, memoryBytes: 512 * 1024 ** 2 } };
+      // The line starts nothing while it cannot read the process table, as on a busy computer,
+      // so a run asks until it is told to start.
+      await vi.waitFor(async () => expect((await line.claim(claim)).state).toBe("running"));
       await vi.waitFor(async () => expect(await checksMs()).toBeGreaterThan(0), 5_000);
     } finally {
       run.kill();
