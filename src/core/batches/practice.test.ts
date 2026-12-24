@@ -90,7 +90,7 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(reads).toHaveLength(1);
   });
 
-  it("tells the later of two waiting changes that clash to rebuild on the practice version just ahead, once, and carries its rebuilt version right behind", async () => {
+  it("tells the later of two waiting changes that clash to rebuild on the practice version, once, and carries its rebuilt version behind", async () => {
     const at = host();
     const first = report(at, "task-first", "'date', 'total', 'tax'", 1_000);
     const second = report(at, "task-second", "'date', 'total', 'fee'", 2_000);
@@ -125,7 +125,7 @@ describe("a practice combine of the changes waiting in line", () => {
     await home.run();
     expect(home.told).toHaveLength(1);
 
-    // The rebuilt version, carried right behind the first change, combines as its own
+    // The rebuilt version, carried behind the first change, combines as its own
     // difference from the practice version in the batch that forms next.
     const rebuilt = rebuild(at, second, told.branch, told.on, "'date', 'total', 'tax', 'fee'");
     const result = await combine({
@@ -1061,7 +1061,7 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(told.taskId).toBe("task-json");
     expect(told.practice).toBe(true);
     expect(told.branch.startsWith(PRACTICE_REF_PREFIX)).toBe(true);
-    expect(carries).toEqual([button.title, csv.title]);
+    expect(carries).toEqual([button.title, csv.title, title.title]);
     expect(run(at.bare, "rev-parse", "refs/heads/infinitary-batch/521")).toBe(heldBatch.head);
     expect(home.snapshot()).toEqual({
       onto: heldBatch.head,

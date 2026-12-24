@@ -17,6 +17,7 @@ import {
   loopNoteWords,
   nextBatchAt,
   practiceStands,
+  settled,
   standing,
   standingRebuild,
 } from "./line";
@@ -101,7 +102,7 @@ function repoView(
     );
     if (!told) return undefined;
     const stands = told.practice
-      ? practiceStands(record, told.members, lineHeads)
+      ? practiceStands(record, settled(told), lineHeads)
       : Boolean(open && told.branch === open.branch);
     return stands ? told : undefined;
   };

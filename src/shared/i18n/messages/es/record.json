@@ -451,9 +451,9 @@
   "recordNoteMergeBatchFormedWithout": "Se formó un lote nuevo sin este cambio. {note}. Ningún lote lleva este cambio hasta que el cambio de esa tarea vuelva a la fila o esa tarea se cierre.",
   "recordNoteMergeBatchLeftOut": "Este cambio quedó fuera de su lote porque {reason}. Hay que poner la rama al día y mostrar una versión nueva; los demás cambios siguieron adelante.",
   "recordNoteMergeBatchLeftOutAhead": "Este cambio quedó fuera de su lote porque {reason}. Aún no se puede hacer nada, ya que la rama de destino no contiene ese cambio: su fusión sigue adelante cuando ese lote se fusione o ese cambio salga de él.",
-  "recordNoteMergeBatchRebuild": "Este cambio choca con el lote abierto: {reason}. Se le pidió a su tripulante que lo reconstruya ahora sobre la versión {head} del lote, para que entre en la fila justo detrás de los cambios de ese lote.",
+  "recordNoteMergeBatchRebuild": "Este cambio choca con el lote abierto: {reason}. Se le pidió a su tripulante que lo reconstruya ahora sobre la versión {head} del lote, para que entre en la fila detrás de los cambios de ese lote y de los que ya esperan.",
   "recordNoteMergeBatchRebuildMain": "Este cambio espera en la fila para el próximo lote, pero {reason}. Se le pidió a su tripulante que lo ponga al día ahora con la rama de destino en {head}.",
-  "recordNoteMergeBatchRebuildWaiting": "Este cambio choca con los cambios que esperan delante de él para el próximo lote: {reason}. Se le pidió a su tripulante que lo reconstruya ahora sobre {head}, una versión de prueba del próximo lote, para que entre en la fila justo detrás de ellos.",
+  "recordNoteMergeBatchRebuildWaiting": "Este cambio espera en la fila para el próximo lote, pero {reason}. Se le pidió a su tripulante que lo reconstruya ahora sobre {head}, una versión de prueba del próximo lote, para que entre en la fila detrás de todos los cambios que esperen en ese momento.",
   "recordNoteMergeBatchSentBack": {
     "plural": "count",
     "one": "Se devolvió un cambio del lote retenido: {evidence}",

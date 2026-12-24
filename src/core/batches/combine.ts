@@ -228,10 +228,10 @@ export const LEFT_OUT_WORDS = {
     "the open batch changed and the earlier rebuild instruction no longer applies; read the current batch and verify the published branch and its base before requesting a new version",
   // i18n-exempt: a left-out reason is English the crewmate reads, carried in the batch check's English words beside its siblings
   aheadInLine: (title: string) =>
-    `it clashes with "${title}", an approved change ahead of it in line for the next batch`,
+    `it clashes with "${title}", an approved change that goes ahead of it in the next batch`,
   // i18n-exempt: a left-out reason is English the crewmate reads, carried in the batch check's English words beside its siblings
   batchMerged: (head: string) =>
-    `it clashed with a batch that has since merged, and waits for its version rebuilt on that batch's version ${head}, which goes first in the next batch`,
+    `it clashed with a batch that has since merged, and waits for its version rebuilt on that batch's version ${head}, which goes in the next batch`,
   // i18n-exempt: a left-out reason is English the crewmate reads, carried in the batch check's English words beside its siblings
   rebuildOverdue: (head: string) =>
     `it clashed with a batch that has since merged, before a version of it rebuilt on that batch's version ${head} arrived`,

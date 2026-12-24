@@ -55,6 +55,26 @@ export function without(
 }
 
 /**
+ * The changes of `line`, in the order a batch takes it, that would not wait for `change` once it
+ * came back at a new version. A version `change` is told to rebuild on carries only these: one
+ * that waits for it, such as a change rebuilt over a part built on it, would leave each of the
+ * two waiting for the other.
+ */
+export function freeOf(
+  line: readonly BatchChange[],
+  change: BatchChange,
+  closed: (taskId: string) => boolean,
+): BatchChange[] {
+  // No version it comes back at is one a rebuilt change carries, so only `goesBehind` waits for it.
+  const back = { ...change, head: "" };
+  return without(
+    line.map((entry) => (entry.taskId === change.taskId ? back : entry)),
+    (entry) => entry === back,
+    closed,
+  );
+}
+
+/**
  * The task a change in line waits behind when no batch can carry that task's work: the
  * change, or a change in line it goes behind (`goesBehind`), is built on that task's approved
  * version (`after`), and that task has no change in the line or the open batch, no batch merged
