@@ -296,7 +296,9 @@ sed -i "/^bad,name:/d" /etc/passwd
 env PKEXEC_UID="$uid" "$allow" on
 echo "rule: $(stat -c "%U:%G %a" /etc/sudoers.d/infinitary-tester)"
 if grep -q "requiretty" /etc/sudoers.d/infinitary-tester; then echo "requiretty line: kept"; else echo "requiretty line: none"; fi
-visudo -c -q || { echo "visudo refuses the rule" >&2; exit 1; }
+# Named with -f, as the yes reads it: visudo-rs otherwise also refuses the
+# 0644 /etc/sudoers that sudo-common installs on Ubuntu 26.04, which sudo-rs reads.
+visudo -c -q -f /etc/sudoers || { echo "visudo refuses the rule" >&2; exit 1; }
 allowed || { echo "the rule does not let tester run the updater with its check word" >&2; exit 1; }
 listed "$updater $channel 0.0.1" || { echo "the rule does not let tester run the updater with a version" >&2; exit 1; }
 ! listed "$updater beta 0.0.1" || { echo "the rule lets tester run the updater with another word" >&2; exit 1; }
@@ -380,7 +382,7 @@ password_free() {
   grep -qx 'rule: root:root 440' "$out" || fail "the rule is not root's with mode 440"
   grep -qx "requiretty line: $requiretty" "$out" || fail "the rule's requiretty line is not $requiretty for this sudo: $(in_box 'sudo -V | head -n 1')"
   package_in_box "$upgrade" >/dev/null || fail "the package did not install over itself"
-  in_box '[ -e /etc/sudoers.d/infinitary-tester ] && visudo -c -q' || fail "installing the package over itself took the rule"
+  in_box '[ -e /etc/sudoers.d/infinitary-tester ] && visudo -c -q -f /etc/sudoers' || fail "installing the package over itself took the rule"
   echo "upgrade kept the rule: passed" | tee -a "$out"
   package_in_box "$remove" >/dev/null || fail "the package did not remove"
   in_box '[ ! -e /etc/sudoers.d/infinitary-tester ]' || fail "removing the package left the rule"
