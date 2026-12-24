@@ -573,6 +573,24 @@ export function placeOf(record: BatchRecord, taskId: string): LinePlace | undefi
 }
 
 /**
+ * Whether the record names a change's task in line, in the open batch, left out, sent back, in
+ * a rebuild or in a declared fix, or its commit in another task's declared fix. One it names
+ * nowhere has no place, words or early run there for a confirmed story to change.
+ */
+export function namesChange(
+  record: BatchRecord,
+  change: Pick<BatchChange, "taskId" | "head">,
+): boolean {
+  const mine = (entry: { taskId: string }) => entry.taskId === change.taskId;
+  return (
+    placeOf(record, change.taskId) !== undefined ||
+    (record.sentBack ?? []).some(mine) ||
+    (record.rebuilds ?? []).some(mine) ||
+    declarationsOf(record, change).length > 0
+  );
+}
+
+/**
  * A change's story was confirmed on its pushed branch at `head`. The version
  * already in line or in the open batch keeps its place and takes the story's
  * title and words; an open batch whose member's words changed combines again
