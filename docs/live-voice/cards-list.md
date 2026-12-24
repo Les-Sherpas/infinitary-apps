@@ -19,8 +19,6 @@ When none fits, it moves nothing, says so and names the closest; a card not on t
 A window or phone whose connection lists `call-voice-card-ids` gets the card's id with its title; an older one gets the exact title alone and still finds the card by it.
 `voiceGoTo.bounded.test.ts` runs every stack of three cards, each absent, on the stack, put aside, waiting three ways, ended or a row, after an opening list that gave the handles in another order, and checks that a go-to pushes only the card the handle named, or its row's automation card, or pushes nothing and tells the voice why.
 
-## Bringing the named card forward
-
 Go to a card names the card by its handle; `Calls` takes the handle to the card's id, or for a row to the automation card that draws it, and pushes the move with that id (`cardId`) and the card's exact title (`goToCard`, `src/core/call/callCards.ts`).
 A handle the call never gave, or one whose card has closed, moves nothing: the voice hears that no card on the list has it, to pick one from the list, and that a card not on the list is closed, so it calls `work` for it (`GO_TO_REFUSALS`, `liveVoiceCall.ts`).
 The window finds the card by its id, or by its whole title from a home that sends no id, reads its place (`inf:cards:places`) and brings it forward wherever it stands instead of refusing: a card put aside comes back through the minus's own request and one the project focus holds back is let through.
