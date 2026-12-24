@@ -299,8 +299,26 @@ export function fixJoinsNext(record: BatchRecord): boolean {
   );
 }
 
+/**
+ * Whether the held version passed its checks and can still merge as it is: a rule of the
+ * default branch or the merges the project allows hold it, and each can end without a new
+ * version. When one cannot, such as a required review that asks for the fix, Try again
+ * brings the approved fix in. A merge the host refused (`detail`) is never sent again at
+ * that version, and a version that waits for its repair's fix (`awaits`) still carries what
+ * was sent back.
+ */
+export function keepsHeldVersion(record: BatchRecord): boolean {
+  const hold = record.open?.hold;
+  if (!hold || record.repairSet?.awaits !== undefined) return false;
+  return hold.reason === "rules" || (hold.reason === "merge-way" && !hold.detail);
+}
+
+/**
+ * Whether an approved declared fix joins the held batch at its next combine. While its
+ * version keeps (`keepsHeldVersion`) the fix waits in line for the next batch instead.
+ */
 export function fixWaits(record: BatchRecord): boolean {
-  if (!record.open?.hold) return false;
+  if (!record.open?.hold || keepsHeldVersion(record)) return false;
   return record.line.some(
     (entry) => declarationsOf(record, entry).length > 0 && !isRefusedFix(record, entry),
   );

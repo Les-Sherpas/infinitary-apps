@@ -6,6 +6,7 @@ import { deliveryForRecord, opensPullRequest } from "@shared/repos";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { appTool } from "../axi/appToolWords";
 import { type BatchPassedRefusal, NO_DECLARED_FIX_REFUSAL } from "../batches/batches";
+import { keepsHeldVersion } from "../batches/line";
 import { type Forge, type ForgeChange, isSignInForgeFailure } from "../forge";
 import type { TaskRecord } from "../storage/taskRecords";
 import { readChangeReading } from "../workspace/changeReading";
@@ -99,6 +100,9 @@ export const BATCH_DECLARATION_WORDS = {
   },
   fixApproved:
     "Recorded: this task's change is the held batch's fix, and its approved version already waits in line, so it joins the held batch now behind the changes already there, and changes approved meanwhile wait for the next batch. The batch is combined again and its checks run again; show no new merge card for this version.",
+  // i18n-exempt: a tool answer served to the agent, not shown to a person
+  fixNext: (approved: boolean) =>
+    `Recorded: this task's change is the held batch's fix. The held version passed its checks and waits only for a rule of the default branch or for the merges its project allows, so it merges as it is once they let it, and this task's change goes to the next batch. ${approved ? "Its approved version already waits in line: show no new merge card for this version." : `Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual.`} If a check fails at the held version first, the approved fix joins the held batch instead. If the rule itself needs this change, such as a required review that asks for it, ask the first mate with ${appTool("report")} needs_firstmate to try the held batch again once this change is approved: that combines the batch again with its approved fix.`,
   fixAndSentBack: (count: number) =>
     `Sent back ${count === 1 ? "one change" : `${count} changes`}: each lost its approval and its crewmate was told the reason. Recorded: this task's change is the held batch's fix, and the batch stays held at its version, combining nothing, until it is approved. Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual, unless its approved version already waits in line: then it joins at once. Once its story is confirmed, the batch runs its checks at its held version plus the fix, without the changes sent back; approved at that version once they passed, the batch merges as it is. Otherwise the batch is combined again with the fix and the remaining changes alone, and its checks run again; changes waiting in line go up in the next batch.`,
   sentBack: (count: number) =>
@@ -736,10 +740,10 @@ export class CheckChangeTool {
         { news: true },
       );
       const waits = batches.record(repoId);
-      const approved =
-        waits.line.some((entry) => entry.taskId === record.id) ||
-        Boolean(waits.open?.members.some((member) => member.taskId === record.id));
-      return approved ? BATCH_DECLARATION_WORDS.fixApproved : BATCH_DECLARATION_WORDS.fix;
+      const inLine = waits.line.some((entry) => entry.taskId === record.id);
+      const carried = Boolean(waits.open?.members.some((member) => member.taskId === record.id));
+      if (!carried && keepsHeldVersion(waits)) return BATCH_DECLARATION_WORDS.fixNext(inLine);
+      return inLine || carried ? BATCH_DECLARATION_WORDS.fixApproved : BATCH_DECLARATION_WORDS.fix;
     }
     const changes: { taskId: string; reason: string }[] = [];
     for (const item of back) {

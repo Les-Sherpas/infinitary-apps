@@ -2188,6 +2188,20 @@ When the fix's task closes, the run is left as it is and the batch stays held.
 A pull request merged by hand at the run's commit settles the fix with the members.
 A batch held for its checks reads them before an approved fix joins: a version whose checks pass on a rerun merges as it is, and the fix waits in line for the next batch, still declared, with the version it was built on.
 Its checks failing again take the approved fix at once, without waking a repair again.
+A version that passed keeps while only a rule of the default branch (`rules`),
+or a project that allows no merge that keeps its commits (`merge-way` without the host's words),
+holds it:
+it merges as it is once the host or that setting lets it,
+and a fix approved meanwhile waits in line for the next batch,
+unless a check fails there first (`keepsHeldVersion`,
+`src/core/batches/repairSet.ts`).
+`check_change` answers a fix declared there that it goes to the next batch,
+and that the first mate can try the held batch again when the rule itself needs that fix (`BATCH_DECLARATION_WORDS.fixNext`);
+the Batches panel's details card shows that fix as joining after the held batch (`waitCells`,
+the panel's `words.ts`).
+A merge the host refused at that version is never sent again,
+so there the approved fix joins at the next pass,
+and Try again or a moved default branch still combines the batch with its approved fixes.
 A repair may also judge that a rerun already passed the held version or the early run's version, such as a step of the batch's own run that runs the failed tests again while the host still reads the first attempt's jobs failed, and declare it with `check_change`'s `batch.passed`, naming that version (`Batches.declarePassed`, `repairSet.passed`).
 At that version only the failed checks named there read as passed (a second declaration at the same version adds its failed checks to those already answered), and any other check still counts, one that fails later included: at the held version the batch merges once the rest passed, and at the early run's version the held version stays held with its own failed checks while the credited early run stands as passed and merges at the fix's approval (`followTrial`, `promoted`).
 A fix declared beside a pass on the held version, or approved meanwhile, goes to the next batch, so the flaky test stays on the default branch until then (the captain's pick in the daily velocity review: "Merge a held batch once its version passes, even on a rerun, and send a test-only fix declared meanwhile to the next batch").
