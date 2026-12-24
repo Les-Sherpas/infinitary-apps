@@ -518,6 +518,8 @@ export type CrewmateToolDelegate = {
       signsOff?: boolean;
       /** What the crewmate judged the captain's message decided, settling the card (#454). */
       settles?: string;
+      /** When the captain's message asked to see the card again, putting it off until then (INF-13176). */
+      putsOff?: PutOffUntil;
       operationId?: string;
       /** The correlated response this line carries (INF-2222's one writer). */
       response?: CrewResponse;

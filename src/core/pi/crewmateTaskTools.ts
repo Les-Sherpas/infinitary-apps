@@ -21,7 +21,13 @@ import {
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { DELIVERED_ASK_LIMIT } from "../tasks/reportEntry";
 import { cardPictureRoot } from "./cardImages";
-import { closeCardToolFor, emitCardToolFor } from "./cardTool";
+import {
+  closeCardToolFor,
+  emitCardToolFor,
+  putOffUntil,
+  type UntilParam,
+  untilParamSchema,
+} from "./cardTool";
 import { CONVERSATION_TOOL } from "./conversationTool";
 import {
   CHECK_CHANGE_TOOL,
@@ -96,6 +102,15 @@ export const REPLY_TOOL_DESCRIPTION = [
  * this; the host checks only the typed conditions (`signOffRefusal`).
  */
 export const SIGNS_OFF_DESCRIPTION = "Closes your answer as Done does.";
+
+/**
+ * What a crewmate's putting-off line does (INF-13176 part put-off-by-reply).
+ * When the captain's words ask for it is the thread steer's to say
+ * (`threadSteerPreamble`); the host checks only typed conditions
+ * (`putOffRefusal`, `checkPutOffUntil`).
+ */
+export const PUTS_OFF_DESCRIPTION =
+  "On your card whose captain's message asks to see it later: the moment, as an action's until. It leaves Waiting on you and comes back then.";
 
 /**
  * What a crewmate's settling line does (#454, the captain's pick on
@@ -599,6 +614,9 @@ export const REPLY_TOOL = crewmateTool({
       }),
     ),
     settles: Type.Optional(Type.String({ description: SETTLES_DESCRIPTION })),
+    puts_off: Type.Optional(
+      Type.Unsafe<UntilParam>({ ...untilParamSchema, description: PUTS_OFF_DESCRIPTION }),
+    ),
     // A resent operation_id answers with its first result, which says so.
     operation_id: Type.Optional(Type.String()),
     response: Type.Optional(
@@ -627,6 +645,7 @@ export const REPLY_TOOL = crewmateTool({
               : {}),
             ...(params.signs_off === true ? { signsOff: true } : {}),
             ...(params.settles !== undefined ? { settles: params.settles } : {}),
+            ...(params.puts_off !== undefined ? { putsOff: putOffUntil(params.puts_off) } : {}),
             ...(params.operation_id?.trim() ? { operationId: params.operation_id.trim() } : {}),
             ...(params.response
               ? {

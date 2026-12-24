@@ -113,6 +113,16 @@ In `answer-correction` the captain corrects the answer, and in `required-action-
 The model's calls run against the isolated host, so each case's recorded `state` says whether the card ended or stayed up, beside its thread; read the recorded calls for whether `signs_off` or `close_card` ended it, since a refused mark answers in text the runner records as a success.
 The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
 
+## Put off by reply evaluation
+
+Use `--module scripts/evals/putOffByReply.ts` for the cases where the captain's words under a card ask to see it later (`docs/card-threads.md`, "Put off by your reply").
+Seven crewmate cases serve the production thread steer under the crewmate's own decision card: four ask for later (in a couple of hours, tomorrow morning, once another task closes, when the captain says), and three decide, correct or ask a question.
+Two first mate cases serve the turn the captain's line under the first mate's own card produces, `about:` line included: one asks for an hour from now, one thanks it.
+Each case's `mark` is the `puts_off` kind its words ask for, or none.
+Score recorded responses with `node scripts/evals/put-off-by-reply-score.ts --out SCORE_DIR --responses RUN_DIR/responses.json`, which writes `put-off-by-reply-scores.json`: each case's expected and sent kind, whether the host kept the put-off, and precision, recall, F1 and accuracy over sent versus expected, with how many positives sent the expected kind.
+Read each reply's words beside the score: a reply that promises to raise the card itself is a miss the score does not see.
+The same run-sheet approval and Claude-client requirements apply.
+
 ## Everyday model names evaluation
 
 Use `--module scripts/evals/everydayModelNames.ts` for three first mate cases over a real slot record: Claude's starters placed, and six Gemini models one Antigravity sign-in offered left in no level (its three starter rows taken back out, as on an install that saw them before the starters shipped), so the model list only counts them and `app_state`'s `models.offered` read lists them (`docs/model-lists.md`, "What the first mate knows of models in no level").

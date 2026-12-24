@@ -174,7 +174,7 @@ The crewmate's `emit_card` has its own `interim` parameter, so a revision made w
 The steer preamble's do-this sentence says the answer names the captain's message in `answers_message`, by the number its per-card line gives.
 Putting a card aside never asks to discard an unanswered reply; its hold and draft remain until its author answers.
 
-**Signing off** (INF-2845, the captain's direction A): a reply resolves nothing, except a line its author marks `signs_off`, or `settles` ("Settled by your reply" below): a crewmate's, or the first mate's on its own card.
+**Signing off** (INF-2845, the captain's direction A): a reply resolves nothing, except a line its author marks `signs_off`, `settles` ("Settled by your reply" below) or `puts_off` ("Put off by your reply" below): a crewmate's, or the first mate's on its own card.
 When the captain's line under its answer says they are finished with it, in whatever words, the crewmate answers it naming the message in `answers_message` with `signs_off` true.
 Thanks or an acknowledgement that they read it, alone, ends nothing (#1386): the crewmate answers it with no mark, the card and its choices stay up, and it relays the line to no one as an ending.
 The card resolves as read, the message takes it as its answer, and the answer task closes as answered (`docs/task-capture.md`, "How a message ends"), in the crewmate's name: Activity reads "Its crewmate signed the answer off under your reply", never that the captain chose Done.
@@ -200,6 +200,17 @@ The author judges the words; the rule's home is the thread steer's preamble for 
 The host refuses the mark with its reason and writes nothing (`crewmateSettleRefusal`, `firstmateSettleRefusal` in `cardSignOff.ts`): on anyone else's card, on a card with no choices, on an interim line, beside `signs_off`, without words or `answers_message`, when it names a message other than the one the card waits on, and on a card only the captain's click answers: a merge, settle, write or host action, a browser hand-off, or a marked yes (`allows`) or live validation question (`validation_request`) its task keeps on it.
 Where the mark is refused, the card's choices stay for the captain's click, and its author answers in the thread without the mark (the captain's plan on INF-11646: "Those choices stay.").
 The mark crosses from a computer that runs work in `inf:work:reply`'s `settles`; an older home drops it, and the line is written as a plain answer.
+
+**Put off by your reply** (#1318, INF-13176 part put-off-by-reply): a card the captain asks to see later leaves Waiting on you on their words, as a Not until click puts it off (`docs/card-authoring.md`, "Not until").
+When the captain's words under a card ask to see it again later, in whatever words, its author answers them naming the message in `answers_message` with `puts_off`: the moment, in a put-off choice's `until` shape (a time, a task's close, an event, or their word).
+A crewmate passes it on `reply`; the first mate passes it on `emit_card` as a reply alone on its own card (`CardThreads.putOffFromFirstmate`).
+The line is written first; the card then resolves as a choice of one action, `put-off-by-reply`, carrying that `until`, so like a Not until click it answers nothing, keeps its task and decision row open, and `PutOffs.keep` saves the put-off with the Automation rule that raises the same card, with its own body and choices, at its moment.
+A card the captain had seen stays in front of them, ended, with one Close and the line "Put off until 4:30 PM by your reply" or what else brings it back (`putOffLineOf` in `src/shared/endedCard.ts`); the past card reads "Put off by your reply".
+While it is put off, an `emit_card` under its id is refused, so it never comes back early; the captain's word brings it back sooner through the first mate's `update_task` `raise_put_off`.
+The author judges the words; the rule's home is the thread steer's preamble for a crewmate, which also says a `check_back` hides no card and never to promise to raise the card again, and the about line of the first mate's turn.
+The host refuses the mark with its reason and writes nothing (`putOffRefusal` in `cardPutOff.ts`): on anyone else's card, on a crewmate's card whose task is closed, on the app's own cards and a required action's step, which keep their own Not now, on a merge card the app is merging under the captain's standing approval, on an interim line, beside `settles` or `signs_off`, without `answers_message` or naming a message other than the one the card waits on, and on any moment `emit_card` refuses for a Not until choice, a close of the card's own task included (`checkPutOffUntil` in `putOffChecks.ts`).
+A merge, a consent or a write may be put off: the put-off answers nothing, and the card comes back with its choices for the captain's click.
+The mark crosses from a computer that runs work in `inf:work:reply`'s `putsOff`; an older home drops it, and the line is written as a plain answer.
 
 ## Where a card is
 
