@@ -6,6 +6,7 @@ import { WINDOW_SEARCH_ORDER } from "@shared/reviewWindow";
 import Database from "better-sqlite3";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
+import { logOf } from "../../../tests/helpers/heldLogThread";
 import { bundleRecordProcess } from "../../../tests/helpers/recordProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SHELL_WHOLE_MAX_CHARACTERS, shapeAppToolAnswer } from "../axi/appToolAnswers";
@@ -21,8 +22,10 @@ import {
 import { createTasksQueryTool } from "../pi/taskTools";
 import { RecordReader } from "../recordReads/recordReader";
 import { forkChildProcess } from "../sql/forkChildProcess";
+import { StandbyLogs } from "../standby/logs";
 import { CardStore } from "../storage/cardStore";
 import { openDatabase } from "../storage/db";
+import { LOG_FOLD_FRAMES } from "../storage/logFold";
 import { scheduleTaskSearchIndex } from "../storage/taskSearchIndex";
 import { seedTask } from "./seedTask";
 import { queryTasks, queryTasksAsync, type TaskQueryReach } from "./taskQuery";
@@ -52,7 +55,10 @@ function world() {
   const dir = scratchDir("infinitary-task-search-");
   const path = join(dir, "firstmate.db");
   const db = openDatabase(dir);
-  let at = Date.parse("2026-12-01T16:00:00.000Z");
+  // CardStore stamps a choice with the real clock and a closing offer is the
+  // one chosen at or after it (closingAction), so this clock starts at the
+  // real time and runs ahead of it.
+  let at = Date.now();
   const now = () => (at += 1_000);
   const tasks = new TaskService({ db, strict: true, now });
   const cardStore = new CardStore(db);
@@ -560,6 +566,46 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
       expect(reportParts()).toBe(4);
       expect(mainWrites()).toBe(queued);
     } finally {
+      w.db.close();
+    }
+  });
+
+  it("steps the word index while copies are kept without folding a page their stream has not read", async () => {
+    // The review of INF-16648: the record process's writer kept SQLite's own
+    // fold, which the copies' stream turns off only on the main connection,
+    // so an index step could fold pages the stream had yet to read, and the
+    // step after it began the log again (docs/devices.md, "One numbered stream").
+    const w = world();
+    const from = { path: "firstmate.db", connection: () => w.db };
+    const logs = new StandbyLogs({ abs: () => w.path, readSoon: () => {}, log: () => {} });
+    try {
+      expect(logs.read(from, null)).toBe(true);
+      let copy = w.db.serialize();
+      for (let at = 0; logOf(w.db).frames < LOG_FOLD_FRAMES; at++) {
+        seedTask(w.tasks, { id: `kept-${at}`, title: `Archive step ${at}`, status: "running" });
+        w.tasks.turns.recordReport(`kept-${at}`, {
+          text: `Step ${at} wrote the archive as quokka files`,
+          summary: "Step done",
+        });
+      }
+      const written = logOf(w.db).frames;
+      let steps = 1;
+      while (await w.reader.indexStep()) steps++;
+      expect(steps).toBeGreaterThan(1);
+      expect(logOf(w.db)).toMatchObject({ folded: 0 });
+      expect(logOf(w.db).frames).toBeGreaterThan(written);
+
+      const whole = logs.read(from, ({ pageSize, dbPages, pages }) => {
+        const next = Buffer.alloc(dbPages * pageSize);
+        copy.copy(next);
+        for (const [page, data] of pages) data.copy(next, (page - 1) * pageSize);
+        copy = next;
+        return true;
+      });
+      expect(whole).toBe(true);
+      expect(copy.equals(w.db.serialize())).toBe(true);
+    } finally {
+      logs.giveBack();
       w.db.close();
     }
   });
