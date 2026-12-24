@@ -1257,7 +1257,7 @@ describe("a home on this Mac while this Mac's network address changes", () => {
       .mockImplementation((grant, options) =>
         realDial(
           { ...grant, at: grant.at === forward ? at.at : grant.at },
-          { ...options, reached: (where) => options.reached?.(where === at.at ? forward : where) },
+          { ...options, reached: (where) => options?.reached?.(where === at.at ? forward : where) },
         ),
       );
     onTestFinished(() => throughForward.mockRestore());
@@ -1272,9 +1272,7 @@ describe("a home on this Mac while this Mac's network address changes", () => {
     const elsewhere = { thisMac: false, host: tailnet };
     for (const run of [1, 2]) {
       const { said, run: started } = start(dataDir, interfaces);
-      await expect
-        .poll(() => said, `run ${run}`)
-        .toEqual(helperWords.inReach(elsewhere, "MacBook Pro"));
+      await expect.poll(() => said).toEqual(helperWords.inReach(elsewhere, "MacBook Pro"));
       expect(new JoinedHome(dataDir).read()?.grant.at, `run ${run}`).toBe(forward);
       await started.stop();
     }
