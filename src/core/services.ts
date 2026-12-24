@@ -117,7 +117,7 @@ import { startHomeSessionFactories } from "./session/homeSessionFactories";
 import { LOCAL_MACHINE_ID, type SessionFactories } from "./session/session";
 import { startHomeSharing } from "./sharing/homeSharing";
 import { newestProvider, OutputReports } from "./sharing/outputReport";
-import { SqlService } from "./sql/sqlService";
+import { startHomeSql } from "./sql/homeSql";
 import { SettledBeforeAct } from "./standby/settled";
 import { readStandIns } from "./standIns";
 import { StartTimings } from "./startTimings";
@@ -255,15 +255,7 @@ export async function createServices(
   // The one decision ledger (P6): routing, account and whose-turn sort rows,
   // one writer.
   const ledger = new DecisionStore(db);
-  // The `sql` read (plugin data surface, Phase B): a process of its own with
-  // its own read-only connection, started on the first query. The database
-  // path goes to it and to no plugin.
   const recordReader = new RecordReader(host.recordProcess, join(paths.userData, "firstmate.db"));
-  const sql = new SqlService({
-    spawner: host.sqlProcess,
-    databasePath: join(paths.userData, "firstmate.db"),
-    log: (message) => console.warn(`[infinitary] sql: ${message}`),
-  });
   // The person's own-server hosts the app knows (GitHub Enterprise), read from the sign-ins below.
   let knownForgeHosts: () => KnownForgeHost[] = () => [];
   const knownHosts = () => knownForgeHosts();
@@ -346,6 +338,12 @@ export async function createServices(
     readFacts: (read) => readTaskFacts(read),
   });
   attachHomeProjectGit(gitRoute, tasks, repos);
+  const { sql, agentSql, agentSqlService } = startHomeSql({
+    sqlProcess: host.sqlProcess,
+    databasePath: join(paths.userData, "firstmate.db"),
+    db,
+    tasks,
+  });
   const cardStore = new CardStore(db);
   const preferences = new ShellPreferencesService(settings, emit);
   // Boot recovery and the inbox below word their turns in the captain's choice.
@@ -990,6 +988,7 @@ export async function createServices(
     selectors: homeRouting.selectors,
     recordReader,
     noteCutOff,
+    agentSql,
     costLimitStore,
     recordUsage,
     usageStore,
@@ -1334,6 +1333,7 @@ export async function createServices(
     source,
     sourceLocation,
     noteCutOff,
+    agentSql,
     recordUsage,
     ledger,
     preferences,
@@ -1694,6 +1694,7 @@ export async function createServices(
     },
     pluginFetch: createMediatedFetch(),
     sql,
+    agentSqlService,
     recordReader,
     personal,
     removePanel,

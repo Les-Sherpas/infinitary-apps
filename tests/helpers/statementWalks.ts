@@ -62,6 +62,17 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
       reason:
         "the first mate's card search (CardStore.searchByWords) matches words anywhere in a title, which no index serves; it runs only when the first mate asks for a card, and read 16,042 cards in about 70 ms on a real record",
     },
+  "SELECT COALESCE((SELECT group_concat(task_id) FROM (SELECT task_id FROM task_contracts WHERE json_extract(value_json, '$.unsafe_data_reader') = 1 ORDER BY task_id)), '') || ':' || COALESCE((SELECT MAX(rowid) FROM task_links), 0) || ':' || COALESCE((SELECT MAX(id) FROM task_events), 0) AS mark":
+    {
+      walks: ["SCAN task_contracts USING INDEX task_contracts_reader"],
+      reason:
+        "The mark of the record an agent's query holds words by (agentHeldMark, read by the core and again by the agents' query process, once per query): it reads the partial index task_contracts_reader, one entry per task commissioned as an unsafe data reader, and seeks the newest link and timeline line",
+    },
+  "SELECT task_id FROM task_contracts WHERE json_extract(value_json, '$.unsafe_data_reader') = 1": {
+    walks: ["SCAN task_contracts USING INDEX task_contracts_reader"],
+    reason:
+      "The unsafe data readers an agent's record query hides the words of (TaskOwnedShapeStore.readerTasks, once per query): it reads the partial index task_contracts_reader, which holds one entry per task commissioned as an unsafe data reader and none for any other task",
+  },
   "SELECT card_id AS cardId, (SELECT COUNT(*) FROM card_link_votes v WHERE v.card_id = s.card_id) AS votes, (SELECT COUNT(*) FROM card_link_notes n WHERE n.card_id = s.card_id) AS notes FROM card_link_shared s GROUP BY card_id":
     {
       walks: ["SCAN s USING COVERING INDEX card_link_shared_card"],

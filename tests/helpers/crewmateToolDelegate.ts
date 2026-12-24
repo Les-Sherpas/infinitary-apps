@@ -54,6 +54,7 @@ export function crewmateToolDelegate(): Required<
     },
     taskId: "task-1",
     cwd: "/nowhere",
+    tempDir: "/nowhere-temp",
     onCard: (card) => {
       calls.push({ callback: "onCard", input: card });
       return "card-task-1-1";
@@ -76,6 +77,10 @@ export function crewmateToolDelegate(): Required<
     onQueryTasks: (input) => {
       calls.push({ callback: "onQueryTasks", input });
       return { rows: [], total: 0 };
+    },
+    onSql: (input) => {
+      calls.push({ callback: "onSql", input });
+      return { columns: ["n"], rows: [{ n: 1 }], truncated: false, elapsedMs: 1 };
     },
     onLintPanel: async (input) => answer("onLintPanel", "lint clean")(input),
     onPlacePanel: async (input) => {

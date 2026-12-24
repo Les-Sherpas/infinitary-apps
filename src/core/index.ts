@@ -409,6 +409,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.personal.dispose();
       // The query process holds a read snapshot while it runs: stop it.
       services.sql.dispose();
+      services.agentSqlService.dispose();
       const records = services.recordReader.dispose();
       stopSendingCustom();
       services.deviceSignIns.dispose();

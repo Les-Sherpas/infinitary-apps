@@ -274,12 +274,14 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
     // Only to a computer that builds the fence, refused above for any other.
     ...(spec.fenced ? { fenced: true } : {}),
     // Served commands, it binds the bridged tools there too, for its shell alone
-    // or for the command tool that computer builds over them in place of the home's.
+    // or for the command tool that computer builds over them in place of the home's;
+    // served tools, it binds the command-only ones there for its shell alone.
     tools: [
       ...(spec.appCommandTool
         ? spec.tools.filter((tool) => tool.name !== APP_COMMAND_TOOL_NAME)
         : spec.tools),
       ...(spec.appCommands ?? []),
+      ...(spec.shellCommands ?? []),
     ].map((tool) => tool.name),
     ...(spec.appCommands
       ? spec.appCommandTool

@@ -54,6 +54,19 @@ describe("a conversation on a computer that runs work", () => {
     expect(granted.map((names) => names.toSorted())).toEqual([bridged.toSorted()]);
   });
 
+  // Intent: INF-16650's plan, part 1 (`agent-sql`): every crewmate but an unsafe data reader holds
+  // `infinitary-task-axi sql`, and only as a command, so a crewmate there on tools holds it in its
+  // shell and never as a typed tool.
+  it("holds the record query in its shell alone when the home asks for tools", async () => {
+    const { commands, granted } = channel();
+    const at = await placed({ commands, homeChanges: CONTRACT_CHANGES.names });
+    at.spec.tools = [...at.spec.tools, "sql"];
+    await at.open();
+    const served = at.opened[0]?.tools?.map((tool) => tool.name) ?? [];
+    expect(served).not.toContain("sql");
+    expect(granted[0]).toContain("sql");
+  });
+
   // Intent: INF-15680's goal: under a Claude Code policy whose sandbox lets no command out, a
   // crewmate's command tool there, with no task channel, is refused infinitary-task-axi program
   // as the channel's command tool refuses it, and never asks the home to start one.

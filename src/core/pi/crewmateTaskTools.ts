@@ -42,6 +42,7 @@ import {
 import { GENERATE_IMAGE_TOOL } from "./generateImageTool";
 import { READER_USE_INTEGRATION_TOOL, readerIntegrationsToolFor } from "./integrationTools";
 import { capturePanelToolFor, LINT_PANEL_TOOL, placePanelToolFor } from "./panelTools";
+import { SQL_TOOL } from "./sqlTool";
 import { SHORT_TITLE_DESCRIPTION, TASKS_QUERY_TOOL } from "./taskTools";
 import { keepValidationEvidence } from "./validationEvidence";
 import { WEB_READ_TOOL } from "./webReadTool";
@@ -739,6 +740,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     reviseRequiredActionToolFor(mode),
     TASKS_QUERY_TOOL,
     CONVERSATION_TOOL,
+    SQL_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,
     LINT_PANEL_TOOL,
