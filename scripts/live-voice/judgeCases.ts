@@ -16,7 +16,7 @@ type Did = {
   pressed?: boolean;
   recalls?: true;
   saidAgain?: true;
-  card?: { title: string; buttons: string[] };
+  card?: { title: string; buttons: readonly string[] };
 };
 
 const none: WordsVerdict = {

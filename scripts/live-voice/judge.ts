@@ -25,7 +25,7 @@ export type WordsItem = {
     /** The request says an earlier one again while that one's work runs. */
     saidAgain?: boolean;
     /** The card in front when it was said: its title and its buttons' words. */
-    card?: { title: string; buttons: string[] };
+    card?: { title: string; buttons: readonly string[] };
     workStarted: boolean;
     pressed: boolean;
     /** `before` is what the voice said before the request's result came; `whole` all it said for it. */
