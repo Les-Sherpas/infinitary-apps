@@ -196,6 +196,9 @@ importers:
       eslint-plugin-react:
         specifier: 7.37.5
         version: 7.37.5(eslint@10.8.1(jiti@2.7.0))
+      marked:
+        specifier: 18.0.11
+        version: 18.0.11
       pdfjs-dist:
         specifier: 4.10.38
         version: 4.10.38
