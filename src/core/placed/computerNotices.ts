@@ -3,8 +3,8 @@ import type { FmEvent } from "@shared/events";
 import { said, saidLine } from "@shared/i18n/said";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { type ComputerResourcesView, FSEVENTSD_NOTICE_BYTES } from "@shared/resources";
-import type { WorkHours } from "@shared/workHours";
 import type { WorkPosture } from "@shared/workPosture";
+import type { PairingHours } from "../devices/pairingHours";
 import type { CardService } from "../orchestrator/cardService";
 import type { ComputerMoveEligibility } from "../orchestrator/computerMoveEligibility";
 import { keptOn } from "../orchestrator/lineKeep";
@@ -36,6 +36,8 @@ export function attachComputerNotices(
     ) => void;
     computerResourceFeed: { snapshot: () => ComputerResourcesView };
     computerResources: Pick<ComputerResources, "acknowledgeDisk">;
+    /** Each computer's own work hours; a feed without them reads as any time. */
+    pairing?: { hours: Pick<PairingHours, "of"> };
   },
   options: {
     tasks: Pick<
@@ -49,8 +51,6 @@ export function attachComputerNotices(
       eligibility: Pick<ComputerMoveEligibility, "moveWouldWaitFor">;
     };
     work: Pick<WorkDevices, "ask" | "inReach" | "takesCurrentWork">;
-    /** A computer's own work hours, or undefined for any time (`PairingHours.of`). */
-    hoursOf?: (computerId: string | null) => WorkHours | undefined;
     /** Queues a first mate wake; answers null when nothing new was queued. */
     notify: (wake: TypedWake) => unknown;
     /** Sends a task's crewmate a wake through the task's own lane. */
@@ -155,7 +155,7 @@ export function attachComputerNotices(
       : {}),
     snapshot: () => feed.computerResourceFeed.snapshot(),
     takesWork: (id) => options.work.inReach(id) && options.work.takesCurrentWork(id),
-    inHours: (id) => hoursOpen(options.hoursOf?.(id), Date.now()),
+    inHours: (id) => hoursOpen(feed.pairing?.hours.of(id), Date.now()),
     moveDestinations: async (taskId, computers) => {
       const idOf = (computerId: string | null) => computerId ?? RUNS_ON_THIS_MAC;
       const move = await options.moves.readMoveOptions(
