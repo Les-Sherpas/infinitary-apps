@@ -111,11 +111,15 @@ it.each(Object.entries(ENDS))(
 /** The goal's own numbers: woken "after 60 seconds", ended after "no processor time for 5 minutes despite three wakes". */
 it("wakes a silent server after 60 seconds and ends it only past 5 minutes, and counts no time the computer slept", () => {
   const still = { used: "7", held: false, folder: true, mayEnd: true };
-  const actsAt = (sleepAt?: number) => {
+  const actsAt = ({ sleepAt, waitEndsAt = 0 }: { sleepAt?: number; waitEndsAt?: number } = {}) => {
     let step = nextSilence(silenceBegins(10_000), { ...still, gapMs: 0 });
     const acts: [string, number][] = [];
     for (let at = 15; at <= 900 && step.act !== "end"; at += 5) {
-      step = nextSilence(step.state, { ...still, gapMs: at === sleepAt ? 8 * 3_600_000 : 5_000 });
+      step = nextSilence(step.state, {
+        ...still,
+        used: waitEndsAt && at >= waitEndsAt ? "8" : "7",
+        gapMs: at === sleepAt ? 8 * 3_600_000 : 5_000,
+      });
       if (step.act !== "nothing") acts.push([step.act, at]);
     }
     return acts;
@@ -129,12 +133,22 @@ it("wakes a silent server after 60 seconds and ends it only past 5 minutes, and 
     ["end", 310],
   ]);
   // Asleep for eight hours in the look at 40 s: the five minutes start again after it.
-  expect(actsAt(40)).toEqual([
+  expect(actsAt({ sleepAt: 40 })).toEqual([
     ["wake", 55],
     ["wake", 115],
     ["wake", 175],
     ["wake", 235],
     ["wake", 295],
     ["end", 340],
+  ]);
+  // One of a paused Mac server's own waits falls due at 55 s, as on a real one: the wake is
+  // hardly later, and the five minutes start again.
+  expect(actsAt({ waitEndsAt: 55 })).toEqual([
+    ["wake", 65],
+    ["wake", 125],
+    ["wake", 185],
+    ["wake", 245],
+    ["wake", 305],
+    ["end", 355],
   ]);
 });

@@ -19,7 +19,11 @@ export type SilenceTimes = {
   every: number;
   /** How long a silence lasts before a wake. */
   wakeAfter: number;
-  /** How long a server must have used no processor time before a wake. */
+  /**
+   * How long a server must have used no processor time before a wake. Short,
+   * since macOS ends a paused program's own waits as they fall due, each
+   * moving its processor time once, and a server that runs ticks in every look.
+   */
   stillBeforeWake: number;
   /** How long after one wake the next is sent. */
   wakeEvery: number;
@@ -32,7 +36,7 @@ export const SILENCE_TIMES: SilenceTimes = {
   look: 10_000,
   every: 5_000,
   wakeAfter: 60_000,
-  stillBeforeWake: 45_000,
+  stillBeforeWake: 10_000,
   wakeEvery: 60_000,
   endAfter: 300_000,
 };

@@ -511,7 +511,8 @@ Every installed app starts one beside `<app> run` and beside `<app> work run`, o
   Processor time at the system's full precision: nanoseconds on a Mac (`proc_pid_rusage`) and per thread on Linux (`schedstat`), and processor cycles on Windows (`QueryProcessCycleTime`), compared only for equality.
   A reading that was never seen to move while the server ran is not trusted, and then nothing is done.
   Every reading, wake and end first checks the process by its birth, so a later program under its number is never touched.
-- **A wake** (`nextSilence` in `rule.ts`): after 60 seconds without a beat, the last 45 with no processor time, and again each minute.
+- **A wake** (`nextSilence` in `rule.ts`): after 60 seconds without a beat, the last 10 with no processor time, and again each minute.
+  Only the last 10 count because a wait that falls due inside a paused program on a Mac still moves its processor time once, up to about a minute into the pause.
   It is a continue signal on a Mac and Linux, and a resume on Windows.
   On Linux it lifts no pause: Linux pauses no single program by itself, so the guard there only restarts a server in which nothing runs.
   It does nothing to a server that runs, and a server stopped by a signal or held by a debugger is left as the person put it.

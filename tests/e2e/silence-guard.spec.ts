@@ -236,17 +236,16 @@ test("a first mate the system pauses once goes on in the same process with the t
       expect(provider.heldRequests()).toBe(1);
 
       provider.releaseHeldCrew();
-      await expect
-        .poll(
-          () =>
-            page.evaluate(async (wanted) => {
-              const { tasks } = await window.infinitary.tasks.board();
-              const id = tasks.find((task) => task.title === wanted)?.id;
-              return id ? (await window.infinitary.tasks.detail(id))?.outcome : null;
-            }, title),
-          { timeout: 60_000 },
-        )
-        .toContain(HELD_MOVE_TURN_REPORT);
+      // The window drops a first mate it heard nothing from for 10 seconds, and its reads are
+      // refused until it has reached it again.
+      await expect(async () => {
+        const outcome = await page.evaluate(async (wanted) => {
+          const { tasks } = await window.infinitary.tasks.board();
+          const id = tasks.find((task) => task.title === wanted)?.id;
+          return id ? (await window.infinitary.tasks.detail(id))?.outcome : null;
+        }, title);
+        expect(outcome).toContain(HELD_MOVE_TURN_REPORT);
+      }).toPass({ timeout: 60_000 });
       expect(ran.child.exitCode).toBeNull();
       expect(await silentLines(page)).toEqual([lineOf("woken")]);
       await picture(page, "woken-in-activity");
