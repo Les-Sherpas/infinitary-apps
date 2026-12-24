@@ -73,7 +73,7 @@ describe("one owner for every run", () => {
     const launched = hermeticEnv({ userDataDir: dir, homeDir: dir, loopbackPort: "40123" });
 
     expect(existsSync(dir)).toBe(false);
-    expect(existsSync(launched.INFINITARY_DNS_SD)).toBe(true);
+    expect(existsSync(launched.INFINITARY_DNS_SD ?? "")).toBe(true);
   });
 
   describe("a journey worker", () => {
