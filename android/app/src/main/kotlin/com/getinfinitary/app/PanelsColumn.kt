@@ -170,6 +170,7 @@ internal fun PanelView(page: PanelPage, tag: String, modifier: Modifier, measure
     val dark = LocalDark.current
     val colorTheme = LocalColorTheme.current
     val scale = PhoneTextSize.scale(LocalConfiguration.current.fontScale)
+    if (page.waiting) { Spacer(modifier); return }
     PanelPageView(
         page, page.generation, modifier.testTag(tag), measuresAgain,
         make = { context -> page.makeView(context, dark, colorTheme, scale).also { (it.parent as? ViewGroup)?.removeView(it) } },
