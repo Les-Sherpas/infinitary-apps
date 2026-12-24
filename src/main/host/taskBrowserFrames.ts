@@ -175,6 +175,22 @@ export class PageFrames {
     return [...this.bySession.keys()];
   }
 
+  /** The sessions of the frames from other sites whose place on the page, as it is now, holds a point. */
+  async sessionsAt({ x, y }: { x: number; y: number }): Promise<string[]> {
+    const held = await Promise.all(
+      [...this.bySession.values()].map(async (frame) => {
+        // A frame that went away mid-read is under nothing.
+        const at = await this.offset([...this.chainOf(frame), frame], false).catch(() => null);
+        if (!at) return [];
+        const { clip } = at;
+        const inside =
+          x >= clip.x && x <= clip.x + clip.width && y >= clip.y && y <= clip.y + clip.height;
+        return inside ? [frame.sessionId] : [];
+      }),
+    );
+    return held.flat();
+  }
+
   /** The number the core holds for an element of a session, from the browser's own. */
   targetOf(node: number, sessionId: string | undefined): number {
     const frame = sessionId ? this.bySession.get(sessionId) : undefined;
