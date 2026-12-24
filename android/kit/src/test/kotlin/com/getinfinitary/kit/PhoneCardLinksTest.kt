@@ -52,6 +52,12 @@ class PhoneCardLinksTest {
         assertEquals("Monthly works.\n\n$quote", PhoneCardLinks.putInReply("Monthly works.\n\n\n", quote))
     }
 
+    // INF-17452: the quote goes into the person's own reply, so the marks that set a name apart on an Arabic screen stay out of it.
+    @Test fun aQuoteFromAnArabicPhoneCarriesNoMarksAroundTheName() {
+        PhoneWords.source = object : PhoneWords.Source by EnglishWords { override val rightToLeft = true }
+        assertEquals("A viewer of the link, Ana (name not checked), wrote:\n> Every week", PhoneCardLinks.noteQuote(note("Every week")))
+    }
+
     @Test fun aNoteIsPlacedOnItsWordsItsPictureOrTheWholeCard() {
         assertEquals("On “Every week”", PhoneCardLinks.placeWords(note("x", excerpt = "Every week")))
         assertEquals("On a picture", PhoneCardLinks.placeWords(note("x", picture = true)))

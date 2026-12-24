@@ -4,8 +4,10 @@ import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.icu.text.NumberFormat
 import android.icu.text.PluralRules
+import android.text.TextDirectionHeuristics
 import android.util.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
+import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneTask
 import com.getinfinitary.kit.PhoneTaskFacts
 import com.getinfinitary.kit.PhoneWords
@@ -68,7 +70,9 @@ class PhoneMessagesTest {
 
     /**
      * Every message in every catalog language, each blank filled apart and each plural at counts that pick each of the
-     * language's forms, worded from that language's resources exactly as its catalog file writes it.
+     * language's forms, worded from that language's resources exactly as its catalog file writes it. A right-to-left
+     * language sets the words in a blank between U+2068 and U+2069, as the iPhone does (INF-17452), and a count bare, and
+     * leads its own sentence that opens with a Latin name with U+200F.
      */
     @Test
     fun wordsEveryMessageInEveryLanguageAsTheCatalogWritesIt() {
@@ -79,13 +83,15 @@ class PhoneMessagesTest {
             val rules = PluralRules.forLocale(locale)
             val digits = NumberFormat.getIntegerInstance(locale)
             val messages = catalogMessages(tag)
+            val (open, close) = if (tag == "ar") "\u2068" to "\u2069" else "" to ""
             for ((name, source) in english) {
                 val message = messages[name] ?: source
                 val fills = PhoneWords.fills(name)!!
                 val count = PhoneWords.count(name)
                 for (n in if (count == null) listOf(0) else listOf(0, 1, 2, 3, 11, 100)) {
                     val template = if (message is JSONObject) message.optString(rules.select(n.toDouble()), message.getString("other")) else message as String
-                    val expected = filled(template) { blank -> if (blank == count) digits.format(n) else "‹$blank›" }
+                    val turns = tag == "ar" && Regex("^\\P{L}*\\p{IsLatin}.*\\p{IsArabic}", RegexOption.DOT_MATCHES_ALL).containsMatchIn(filled(template) { "" })
+                    val expected = (if (turns) "\u200F" else "") + filled(template) { blank -> if (blank == count) digits.format(n) else "$open‹$blank›$close" }
                     val values = fills.map { blank -> if (blank == count) n else "‹$blank›" }
                     assertEquals("$tag $name $n", expected, PhoneWords.format(name, values, count?.let { n }))
                 }
@@ -242,6 +248,21 @@ class PhoneMessagesTest {
                 assertTrue("en-XA $name $n reads \"$words\"", words.startsWith("[") && words.endsWith("]"))
             }
         }
+    }
+
+    /**
+     * INF-17452: an Arabic line that takes its direction from its own letters, as a refusal does beside words the crew
+     * wrote, still reads right to left when it opens with a computer's English name or Infinitary's own, and when its
+     * message only joins other Arabic words, as a discarded task's record does.
+     */
+    @Test
+    fun anArabicLineReadsRightToLeftWhateverItOpensWith() {
+        speak("ar")
+        for (line in listOf(
+            PhoneMessages.`phoneSessionOutOfReach`(`computer` = "MacBook Pro (2)"),
+            PhoneMessages.`phoneSshJoinNotOpen`(`host` = "studio.local"),
+            PhoneMessages.`phoneRecordClosedAt`(`age` = PhoneTaskFacts.checksFinishedAgo(0.0, 120_000.0), `status` = PhoneMessages.`phoneRecordClosedDiscarded`()),
+        )) assertTrue("\"$line\" reads left to right", TextDirectionHeuristics.FIRSTSTRONG_LTR.isRtl(line, 0, line.length))
     }
 
     /** The languages the app offers Android's own language setting, its `locales_config`, are the catalog's, and Arabic lays the app out right to left. */

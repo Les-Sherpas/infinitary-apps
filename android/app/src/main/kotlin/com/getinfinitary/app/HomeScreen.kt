@@ -452,7 +452,7 @@ private fun CardRow(
                         DropdownMenu(pagerMenu, onDismissRequest = { pagerMenu = false }, containerColor = palette.panel, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
                             stage.forEachIndexed { index, card ->
                                 DropdownMenuItem(
-                                    text = { Text(card.title, style = PhoneFonts.callout, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                    text = { Text(card.title, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                                     onClick = { pagerMenu = false; scope.launch { pager.animateScrollToPage(index) } },
                                     modifier = Modifier.testTag("card-pager-pick-${card.id}"),
                                 )
@@ -1297,7 +1297,7 @@ internal fun CardPage(
                             if (risk != null && !risk.isNull) CardRiskDots(risk)
                         }
                     }
-                    Text(card.title, style = PhoneFonts.headline, color = palette.text, modifier = Modifier.testTag("card-title"))
+                    Text(card.title, style = PhoneFonts.headline.ownDirectionFromLeading(), color = palette.text, modifier = Modifier.testTag("card-title"))
                     revisedLine(card)?.let {
                         Text(it, style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.padding(top = PhoneTheme.space2).testTag("card-revised"))
                     }
@@ -1420,7 +1420,7 @@ internal fun CardPage(
                     if (card.isPast) PastCarried(session, card)
                     Choices(back = false)
                     problem?.let {
-                        Text(it, style = PhoneFonts.callout, color = palette.warning,
+                        Text(it, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.warning,
                             modifier = Modifier.padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space2).testTag("card-error"))
                     }
                 }
@@ -1440,7 +1440,7 @@ internal fun CardPage(
             card = card,
         ) {
             problem?.let {
-                Text(it, style = PhoneFonts.callout, color = palette.warning,
+                Text(it, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.warning,
                     modifier = Modifier.padding(horizontal = PhoneTheme.space4).testTag("card-error"))
             }
             if (!card.isPast) {
