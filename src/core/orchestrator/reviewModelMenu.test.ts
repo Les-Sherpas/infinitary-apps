@@ -174,4 +174,21 @@ describe("Critique's model menu", () => {
     // The card keeps its Critique, so another pick or Auto can try again.
     expect(h.shown()?.actions.filter((action) => action.critique)).toHaveLength(1);
   });
+
+  // A model taken off every level after the pick is one the menu no longer
+  // lists; the line still names it as the button did, not by its key.
+  it("names a picked model the menu no longer lists by its name on the line", async () => {
+    const h = await planned();
+    await h.press({ model: "fm-mock/gone-1" });
+    expect(h.critiques()).toEqual([]);
+    expect(h.tasks.get(h.taskId)?.delivery?.planCritique?.run).toMatchObject({
+      state: "not-run",
+      notRun: "picked",
+      model: "gone-1",
+      miss: "unserved",
+    });
+    expect(h.shown()?.body).toContain(
+      m.cardPlanCritiquePickedMiss({ model: "gone-1", reason: m.recordModelMenuMissUnserved() }),
+    );
+  });
 });
