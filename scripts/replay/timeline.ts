@@ -28,6 +28,8 @@ import {
 
 export type TimelineEvent =
   | { at: number; order: number; type: "captain"; turn: RecordedFirstmateTurn }
+  /** The first mate's older turns were folded into a summary. */
+  | { at: number; order: number; type: "fold" }
   | { at: number; order: number; type: "crew-start"; alias: string }
   | {
       at: number;
@@ -234,10 +236,11 @@ export type RecordedTimeline = {
 export function recordedTimeline(recording: {
   captainTurns: readonly RecordedFirstmateTurn[];
   opTurns: readonly RecordedFirstmateTurn[];
+  folds: readonly number[];
   crew: ReadonlyMap<string, CrewRecording>;
   tables: RecordedTables;
 }): RecordedTimeline {
-  const { captainTurns, opTurns, crew, tables } = recording;
+  const { captainTurns, opTurns, folds, crew, tables } = recording;
   const timeline: RecordedTimeline = {
     events: [],
     begins: Number.POSITIVE_INFINITY,
@@ -354,6 +357,7 @@ export function recordedTimeline(recording: {
     if (!timeline.cardChoiceTurns.has(turn) && !timeline.threadReplyTurns.has(turn))
       events.push({ at: turn.at, order: order++, type: "captain", turn });
   }
+  for (const at of folds) events.push({ at, order: order++, type: "fold" });
   // A row is seeded only when it existed before the recording's first
   // moment (`seedBefore`). One created inside it by a crewmate the replay
   // holds no recording of is never seeded, so its own recorded crewmate

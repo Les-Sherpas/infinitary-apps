@@ -1597,7 +1597,8 @@ export function newestOpenAsk(served: string): string | undefined {
  * rows in the in-turn state, after playing every served context in order. A
  * complete context lists every open message; a context of changes lists
  * only the rows that changed, replacing earlier rows by ask_id, and the ids
- * it removed. Each row is a table line (`<ask_id>,"<sent>",<state>`) or,
+ * it removed. A complete context after a fold lists them as open_ask_lines,
+ * which a later changed or removed row replaces. Each row is a table line (`<ask_id>,"<sent>",<state>`) or,
  * when a row carries a nested field such as `running`, a list item
  * (`- ask_id: ...` then `sent:` and `state:`). The encoder quotes an id that
  * reads as a number (all digits, or digits around one e), wherever it
@@ -1610,12 +1611,15 @@ export function inTurnOpenAsks(served: string): string[] {
     // A complete context lists every open message, or none by leaving the section out.
     if (/^delivery: "?complete/m.test(text) || /^removed_sections.*\bopen_asks\b/m.test(text))
       rows.clear();
-    const at = text.search(/^open_asks[[:]/m);
-    if (at < 0) continue;
-    const rest = text.slice(at).split("\n").slice(1);
+    const rest = ["open_ask_lines", "open_asks"].flatMap((section) => {
+      const at = text.search(new RegExp(`^${section}[[:]`, "m"));
+      if (at < 0) return [];
+      const lines = text.slice(at).split("\n").slice(1);
+      const end = lines.findIndex((line) => !/^\s/.test(line));
+      return end < 0 ? lines : lines.slice(0, end);
+    });
     let item: { sent: string; inTurn: boolean } | undefined;
     for (const line of rest) {
-      if (!/^\s/.test(line)) break;
       const removed = line.match(/^\s*removed\[\d+\]: (.*)$/);
       if (removed)
         for (const id of removed[1]?.split(",") ?? []) rows.delete(id.trim().replaceAll('"', ""));

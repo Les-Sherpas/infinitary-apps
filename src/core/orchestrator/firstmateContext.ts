@@ -52,6 +52,7 @@ import type { ScheduleRecord } from "../storage/scheduleStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { standingDependencyWaits } from "../tasks/dependencyWaits";
 import { FIRSTMATE_TASK_CLOSE_WORDS, liveFirstmateTasks } from "../tasks/firstmateTasks";
+import { RESTART_RESUMED_WORDS } from "../tasks/recordActivity";
 import { blockerCleared, liveGate, liveGates } from "../tasks/taskHolds";
 import { type TaskCardClick, TaskService } from "../tasks/taskService";
 import { waitedTaskWords } from "../tasks/taskWaits";
@@ -1605,14 +1606,15 @@ export class FirstmateContext {
 
 /**
  * A task whose whole row a fold's context can leave to a read: idle or back
- * in the backlog, with nothing running, stalled, stopped by a restart or out
+ * in the backlog, with nothing running, stalled, held up by a restart or out
  * of reach. Any of those is what the first mate acts on next, so it goes whole.
  */
 function nothingUnderWay(entry: CrewStatusEntry): boolean {
   const times = entry.times;
   return (
     (entry.status === "idle" || entry.status === "backlog") &&
-    !entry.restart &&
+    // A restart it carried on from stays on its row as history (`RESTART_RESUMED_WORDS`).
+    (!entry.restart || entry.restart.text === RESTART_RESUMED_WORDS) &&
     !entry.away &&
     times?.stalledSince === undefined &&
     times?.jobSince === undefined &&

@@ -28,6 +28,7 @@ import {
   SEQUENCES_SKILL_RELATIVE_PATH,
   sequencesSha,
 } from "../personal/sequencesSkill";
+import { RESTART_RESUMED_WORDS } from "../tasks/recordActivity";
 import type { TaskSeed } from "../tasks/seedTask";
 import { DELIVERY_CHANGES, DELIVERY_COMPACT, DELIVERY_COMPLETE } from "./contextDelivery";
 import type { FirstmateAgent } from "./firstmateAgent";
@@ -732,6 +733,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
         { id: "t1", title: "Steady the meter", status: "running" },
         { id: "t2", title: "Fix the gauge", status: "idle" },
         { id: "t3", title: "Oil the hinge", status: "idle" },
+        { id: "t4", title: "Paint the case", status: "idle" },
       ] satisfies TaskSeed[],
       seedCards: [
         {
@@ -750,11 +752,16 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
       tasks.capture.attachAsk(`ask-${n}`, "t1", "tool:steer_crewmate");
       tasks.capture.closeAsk(`ask-${n}`, "closed");
     }
+    // A restart t2 carried on from is history; the one t4 has not carried on from is under way.
+    tasks.note("t2", RESTART_RESUMED_WORDS, { data: { restartOutcome: { outcome: "resumed" } } });
+    tasks.note("t4", "Has not carried on after the app reopened: out of reach.", {
+      data: { restartOutcome: { outcome: "waiting", reason: "out of reach" } },
+    });
     const first = await turn(fixture, "what is going on?");
-    expect(first.crew.map((row) => row.task_id).sort()).toEqual(["t1", "t2", "t3"]);
+    expect(first.crew.map((row) => row.task_id).sort()).toEqual(["t1", "t2", "t3", "t4"]);
     fixture.session.emit({ type: "context_compacted" });
     const folded = (await turn(fixture, "after the fold")) as Record<string, unknown>;
-    expect((folded.crew as { task_id: string }[]).map((row) => row.task_id)).toEqual(["t1"]);
+    expect((folded.crew as { task_id: string }[]).map((row) => row.task_id)).toEqual(["t1", "t4"]);
     const line = (id: string, title: string, waits_on: string) =>
       expect.objectContaining({ task_id: id, status: "idle", title, waits_on });
     expect(folded.crew_lines).toHaveLength(2);
@@ -771,7 +778,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
         kind: "decision",
         task: tasks.get("t3")?.key || "t3",
         title: "Which oil?",
-        place: "on the captain's stack",
+        place: "on_stack",
         waits_on: "the captain",
       },
     ]);
@@ -792,7 +799,9 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     const whole = first.crew.find((row) => row.task_id === "t2") as Record<string, unknown>;
     expect(moved.crew).toEqual({ changed: [{ ...whole, title: "Fix the pressure gauge" }] });
     tasks.updateFields("t2", { title: "Fix the oil gauge" }, "firstmate");
-    const again = (await turn(fixture, "and again?")) as { crew: { changed: object[] } };
+    const again = (await turn(fixture, "and again?")) as Record<string, unknown> as {
+      crew: { changed: object[] };
+    };
     expect(Object.keys(again.crew.changed[0] ?? {}).sort()).toEqual(["task_id", "title"]);
   });
 

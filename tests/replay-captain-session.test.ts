@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { decode } from "@toon-format/toon";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { parseTurnText } from "../scripts/dispatch-corpus/dispatchTurns.ts";
 import {
@@ -63,6 +64,7 @@ let answerFinding: SessionReport;
 let planNeeds: SessionReport;
 let radarCare: SessionReport;
 let askedForm: SessionReport;
+let afterFold: SessionReport;
 
 function fixture(name: string) {
   const found = discoverFixtures(FIXTURES).find((sources) => sources.name === name);
@@ -94,6 +96,7 @@ beforeAll(async () => {
   planNeeds = await replaySession(fixture("plan-needs"));
   radarCare = await replaySession(fixture("radar-care"));
   askedForm = await replaySession(fixture("asked-form"));
+  afterFold = await replaySession(fixture("after-fold"));
 }, 240_000);
 
 describe("the fixtures replay against the current code", () => {
@@ -228,6 +231,7 @@ describe("the fixtures replay against the current code", () => {
         "plan-needs": planNeeds.metrics,
         "radar-care": radarCare.metrics,
         "asked-form": askedForm.metrics,
+        "after-fold": afterFold.metrics,
       },
       readBaseline(BASELINE).sessions,
     );
@@ -379,6 +383,59 @@ describe("a plan's part needs", () => {
       ]);
     } finally {
       declared.mockRestore();
+    }
+  }, 60_000);
+});
+
+/**
+ * INF-16820, from INF-16813's plan ("this is compacting way too fast"): a
+ * fold is followed by one compact context, with no list read first. The
+ * authored recording (`tests/fixtures/replay/README.md`, `after-fold`) folds
+ * the first mate between a crewmate's open question and the captain's next words.
+ */
+describe("a fold in the first mate's conversation", () => {
+  it("serves the waiting task and its card as lines, the task whole once it changes, and lands what the first mate does from them", async () => {
+    const served = vi.spyOn(FirstmateContext.prototype, "forTurn");
+    try {
+      const report = await replaySession(fixture("after-fold"));
+      expect(report.fidelity).toMatchObject({
+        recorded_folds: 1,
+        replayed_folds: 1,
+        recorded_captain_turns: 3,
+        replayed_captain_turns: 3,
+        recorded_crewmate_turns: 3,
+        played_crewmate_turns: 3,
+        missing_tools: [],
+        settle_timeouts: 0,
+      });
+      const contexts = served.mock.results.map(({ value }) => {
+        const text = String(value);
+        return decode(text.slice(text.indexOf("\n") + 1)) as Record<string, unknown>;
+      });
+      const at = contexts.findIndex((context) => context.recovery !== undefined);
+      expect(contexts[at]).not.toHaveProperty("crew");
+      expect(contexts[at]).toMatchObject({
+        crew_lines: [
+          {
+            task_id: "b1682001",
+            status: "idle",
+            title: "Draw the December tide chart",
+            waits_on: "the captain, on its card",
+          },
+        ],
+        open_card_lines: [{ title: "Which colors for the tide chart?", waits_on: "the captain" }],
+      });
+      const later = contexts.slice(at + 1).flatMap((context) => {
+        const crew = context.crew as { changed?: Record<string, unknown>[] } | undefined;
+        return crew?.changed ?? [];
+      });
+      expect(later.find((row) => row.task_id === "b1682001")).toMatchObject({
+        title: "Draw the winter tide chart",
+        repo: "harbour-tides",
+        reported_at: expect.any(String),
+      });
+    } finally {
+      served.mockRestore();
     }
   }, 60_000);
 });
@@ -904,6 +961,7 @@ describe("the CLI", () => {
       planNeeds,
       radarCare,
       askedForm,
+      afterFold,
     ];
     const unchanged = structuredClone(replayed);
     const replay = vi.fn<Engine["replaySession"]>(async (sources) => {
@@ -919,6 +977,7 @@ describe("the CLI", () => {
     // beside the reconstructions and are discovered in sorted order; every
     // one has a baseline row.
     expect(report.sessions.map((session) => session.session)).toEqual([
+      "after-fold",
       "answer-finding",
       "asked-form",
       "fleet-captain-only",

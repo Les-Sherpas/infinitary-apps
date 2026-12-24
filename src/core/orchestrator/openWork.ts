@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { replyWithSettings } from "@shared/cardAnswerLines";
-import { type CardPlace, cardPlaceWords } from "@shared/cardPlace";
+import { type CardPlace, cardPlaceLabel, cardPlaceWords } from "@shared/cardPlace";
 import {
   type Card,
   type CardMessage,
@@ -270,7 +270,7 @@ function openPlace(host: OpenWorkHost, cardId: string): string {
 }
 
 // i18n-exempt: served to the first mate in English
-export const ON_STACK_PLACE = "on the captain's stack";
+const ON_STACK_PLACE = "on the captain's stack";
 
 /** Every message not yet ended, oldest first: open threads, then those in a turn, then unanswered notices. */
 function openMessages(host: OpenWorkHost) {
@@ -312,21 +312,27 @@ function overview(host: OpenWorkHost): string {
   );
 }
 
-/** Every message not yet ended, as the index says it. */
-function indexAsks(host: OpenWorkHost) {
+/** Every message not yet ended with its state in words, and how many tasks an open thread lists. */
+function openAskStates(host: OpenWorkHost): { ask: AskRecord; state: string; tasks?: number }[] {
   const { threads, inTurn, notices } = openMessages(host);
   return [
-    ...threads.map((thread) => {
-      const work = host.ending.listedWork(thread).length;
-      return {
-        ...messageOf(thread.ask, INDEX_WORDS),
-        state: stateWords(host.ending.state(thread)),
-        ...(work > 0 ? { tasks: work } : {}),
-      };
-    }),
-    ...inTurn.map((ask) => ({ ...messageOf(ask, INDEX_WORDS), state: IN_TURN })),
-    ...notices.map(({ ask, state }) => ({ ...messageOf(ask, INDEX_WORDS), state })),
+    ...threads.map((thread) => ({
+      ask: thread.ask,
+      state: stateWords(host.ending.state(thread)),
+      tasks: host.ending.listedWork(thread).length,
+    })),
+    ...inTurn.map((ask) => ({ ask, state: IN_TURN })),
+    ...notices,
   ];
+}
+
+/** Every message not yet ended, as the index says it. */
+function indexAsks(host: OpenWorkHost) {
+  return openAskStates(host).map(({ ask, state, tasks }) => ({
+    ...messageOf(ask, INDEX_WORDS),
+    state,
+    ...(tasks ? { tasks } : {}),
+  }));
 }
 
 /** An open card as the index says it. */
@@ -341,29 +347,34 @@ function indexCard(host: OpenWorkHost, card: Card) {
   };
 }
 
+/** The words a fold's line gives of a message: enough to know it by. */
+const LINE_ASK_WORDS = 48;
+
 /**
- * The index's messages as the lines a fold's context carries, by ask id.
- * Every line has every field, so the encoder writes them as one table and
- * names the fields once.
+ * The open messages as the lines a fold's context carries, by ask id. Every
+ * line has every field, so the encoder writes them as one table and names
+ * the fields once, and its time stops at the minute: a captain with a
+ * hundred open messages gets a hundred of these after every fold.
  */
 export function askLines(host: OpenWorkHost): Map<string, Record<string, unknown>> {
   return new Map(
-    indexAsks(host).map((ask) => [
-      ask.ask_id,
-      { ask_id: ask.ask_id, sent: ask.sent, words: ask.words ?? "", state: ask.state },
-    ]),
+    openAskStates(host).map(({ ask, state }) => {
+      const { ask_id, sent, words } = messageOf(ask, LINE_ASK_WORDS);
+      return [ask_id, { ask_id, sent: `${sent.slice(0, 16)}Z`, words: words ?? "", state }];
+    }),
   );
 }
 
 /** An open card as its line in a fold's context, with every field as `askLines` has. */
 export function cardLine(host: OpenWorkHost, card: Card): Record<string, unknown> {
-  const { kind, task, title, place, waits_on } = indexCard(host, card);
+  const { kind, task, title, waits_on } = indexCard(host, card);
+  const place = host.place(card.id);
   return {
     card_id: card.id,
     kind,
     task: task ?? "",
     title,
-    place: place ?? ON_STACK_PLACE,
+    place: place ? cardPlaceLabel(place) : "",
     waits_on,
   };
 }

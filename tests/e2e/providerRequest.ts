@@ -29,6 +29,9 @@ export type ProviderContext = {
   repos: Array<{ name: string; repo_id: string; lives?: string }>;
   /** Started work: running, idle, paused or held. */
   crew: Array<{ task_id: string; title: string; status: string; model?: string }>;
+  /** After a fold, the quiet rows of repos and crew, one line each. */
+  repo_lines?: Array<{ name: string; repo_id: string }>;
+  crew_lines?: Array<{ task_id: string; title: string; status: string; waits_on: string }>;
   /** Unstarted work is a count per project; the tasks query reads it. */
   backlog?: Array<{ project: string; unstarted: number; on_request?: number }>;
   project_filter?: string;
@@ -649,12 +652,18 @@ export function toolCallCount(body: string, name: string): number {
   );
 }
 
-function contextCrew(body: string) {
-  return latestContext(body)?.crew ?? [];
+/** The crew a context holds: whole rows, and after a fold the quiet ones' lines. */
+function contextCrew(body: string): { task_id: string; title: string }[] {
+  const context = latestContext(body);
+  return [...(context?.crew ?? []), ...(context?.crew_lines ?? [])];
 }
 
 export function contextRepos(body: string): Array<[name: string, id: string]> {
-  return (latestContext(body)?.repos ?? []).map((repo) => [repo.name, repo.repo_id]);
+  const context = latestContext(body);
+  return [...(context?.repos ?? []), ...(context?.repo_lines ?? [])].map((repo) => [
+    repo.name,
+    repo.repo_id,
+  ]);
 }
 
 /** A started task's id off the context's crew, by a phrase its title holds. */
