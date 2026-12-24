@@ -163,7 +163,7 @@ describe("a shipping task starts its own project's check", () => {
       expect(answer.text).toContain(
         "Call github_write with method POST, path /repos/octo/meter/actions/workflows/verify.yml/dispatches and the same body.",
       );
-      const ahead = await crewmate.ahead([
+      const ahead = await crewmate.ahead?.([
         { name: "GitHub", action: "write", input, reason: REASON },
       ]);
       expect(JSON.stringify(ahead)).toContain("Call github_write with method POST");
