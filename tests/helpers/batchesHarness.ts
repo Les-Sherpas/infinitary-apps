@@ -15,6 +15,7 @@ import type {
   ForgeReadiness,
 } from "../../src/core/forge";
 import {
+  ForgeBranchMissing,
   ForgeError,
   ForgeWriteError,
   presentationBodyLimit,
@@ -318,7 +319,7 @@ function standInHost(ways: MergeWays) {
       host.duringBranchRead = undefined;
       during?.();
       const head = host.branches.get(branch);
-      if (!head) throw new ForgeError("refused", `GitHub has no branch ${branch}.`);
+      if (!head) throw new ForgeBranchMissing("GitHub");
       return head;
     },
     updateChangeBody: async (change: ForgeChange, body: string, title?: string) => {

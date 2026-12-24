@@ -34,6 +34,7 @@ import type { RepoView } from "@shared/repos";
 import { resolvedWorkBranch } from "@shared/workingBranch";
 import {
   type Forge,
+  ForgeBranchMissing,
   type ForgeChange,
   type ForgeCheck,
   type ForgeChecks,
@@ -1686,8 +1687,7 @@ export class Batches {
     try {
       return await forge.branchHead(branch);
     } catch (caught) {
-      // The host's refusal is its answer for a branch that is gone.
-      if (caught instanceof ForgeError && caught.failure === "refused") return undefined;
+      if (caught instanceof ForgeBranchMissing) return undefined;
       throw caught;
     }
   }

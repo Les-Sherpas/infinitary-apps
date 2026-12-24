@@ -110,6 +110,16 @@ export type WatchedCheck = {
   queuedAt?: number;
 };
 
+/** Set where the change never had a pull request: its words, and that it is a pushed branch. */
+type BranchOnly = { change?: string; branch?: true };
+
+function branchOnlyOf(read: BranchOnly): BranchOnly {
+  return {
+    ...(read.change ? { change: read.change } : {}),
+    ...(read.branch ? { branch: true } : {}),
+  };
+}
+
 /**
  * What one read of a watched change found (`ChangeChecks.readWatched`).
  * Every reading but a failed read is already recorded on the task; a
@@ -152,8 +162,8 @@ export type WatchedReading =
        */
       readiness?: ForgeReadiness;
     }
-  | { kind: "gone" }
-  | {
+  | ({ kind: "gone" } & BranchOnly)
+  | ({
       kind: "failed";
       transient: boolean;
       problem: string;
@@ -166,7 +176,7 @@ export type WatchedReading =
       observationId?: string;
       /** The reading was recorded on the task before its checks proved unreadable. */
       recorded?: boolean;
-    };
+    } & BranchOnly);
 
 export type CheckWatcherHost = {
   tasks: TaskService;
@@ -487,7 +497,12 @@ export class CheckWatcher {
         {
           facts:
             read.kind === "failed"
-              ? { kind: "checks-settled", outcome: "unreadable", problem: read.problem }
+              ? {
+                  kind: "checks-settled",
+                  outcome: "unreadable",
+                  problem: read.problem,
+                  ...branchOnlyOf(read),
+                }
               : {
                   kind: "checks-settled",
                   outcome: "observed",
@@ -700,7 +715,7 @@ export class CheckWatcher {
           read.observationId,
         );
       case "gone":
-        return this.end(taskId, current, { outcome: "gone" });
+        return this.end(taskId, current, { outcome: "gone", ...branchOnlyOf(read) });
       case "failed":
         // A host hiccup is not a verdict: read again, inside the bound.
         if (read.transient && inBound)
@@ -712,6 +727,7 @@ export class CheckWatcher {
             outcome: "unreadable",
             problem: read.problem,
             ...(read.signIn ? { signIn: true } : {}),
+            ...branchOnlyOf(read),
           },
           read.observationId,
         );
