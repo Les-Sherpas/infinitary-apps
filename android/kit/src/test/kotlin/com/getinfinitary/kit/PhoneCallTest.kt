@@ -179,14 +179,18 @@ class PhoneCallTest {
         repeat(3) { computer.answer(); runCurrent() }
         // A longer answer has begun, so each part of it comes with nothing between; the stand-in's answers to speech go
         // before it, since a computer never answers inside another answer.
-        val pieces = mutableListOf<kotlinx.coroutines.Job>()
+        val counted = mutableListOf<Boolean>()
         val arrived = mutableListOf<Boolean>()
         val left = mutableListOf<Boolean>()
         var inLonger = false
         for (event in order) {
             when (event) {
                 Spoken.Speak -> {
-                    pieces += backgroundScope.launch { session.callLink.sendSpeech("call-1", ByteArray(3_200)) }
+                    val at = counted.size; counted += false
+                    // The stop below ends what still waits as an unknown outcome.
+                    backgroundScope.launch {
+                        try { session.callLink.sendSpeech("call-1", ByteArray(3_200)); counted[at] = true } catch (_: PhoneError.Unconfirmed) {}
+                    }
                     arrived += false; left += false; computer.unsent = 4_300
                 }
                 Spoken.Written -> { computer.unsent = 0; left.indices.forEach { left[it] = true } }
@@ -201,7 +205,7 @@ class PhoneCallTest {
                 }
             }
             runCurrent()
-            assertEquals("$order", arrived.toList(), pieces.map { it.isCompleted })
+            assertEquals("$order", arrived.toList(), counted.toList())
         }
         session.stop(); runCurrent()
     }
