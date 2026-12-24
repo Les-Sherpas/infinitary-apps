@@ -301,11 +301,8 @@ describe("one task's facts on the crew summary and the task record", () => {
           modelName,
         );
       setCurrentLanguage("de");
-      // The record draws its strip apart from its rows.
-      expect(agesOf(renderToStaticMarkup(<TaskFactRows facts={finished(0)} omitStrip />))).toEqual([
-        "2 Min.",
-        "5 Min.",
-      ]);
+      const summary = <TaskFactRows facts={finished(0)} planView="dots" strip="summary" />;
+      expect(agesOf(renderToStaticMarkup(summary))).toEqual(["2 Min.", "5 Min."]);
       expect(agesOf(renderToStaticMarkup(<TaskFactStrip facts={finished(6 * 60_000)} />))).toEqual([
         "vor 6 Min.",
       ]);
