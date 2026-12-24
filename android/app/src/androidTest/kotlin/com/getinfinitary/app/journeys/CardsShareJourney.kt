@@ -8,6 +8,7 @@ import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
+import com.getinfinitary.app.keyboardLooksToCome
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -159,6 +160,14 @@ class CardsShareJourney : CardBodyJourney() {
         if (!CardNodes.waitUntil(WAIT_MS) { hideField()?.isFocused == true }) {
             fail("The tap on Hide words left it without the focus, where Enter would not reach it\n${dump()}")
         }
+        // The field can hold the focus while its keyboard is still on its way: a sheet made again gets its keyboard
+        // slowly, and the app hides and shows one still down 0.7 s after the field asked for it (`KeyboardComesUp`).
+        // An Enter pressed while that keyboard comes back can be lost, and a keyboard that came only after the word was
+        // hidden has stayed up once the focus left the field, so the word goes in as a person types it: once the
+        // keyboard is up and no look at it is still to come, which is also when the keyboard journeys close one.
+        if (!CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) != null && keyboardLooksToCome() == 0 }) {
+            fail("No keyboard came for Hide words once it held the focus, even after the app's look at it\n${dump()}")
+        }
         field.text = word
         device.pressEnter()
         inSheet("share-sheet", By.res("share-hidden-word").hasDescendant(By.text(word)), "$word among the hidden words")
@@ -166,9 +175,9 @@ class CardsShareJourney : CardBodyJourney() {
         // the keyboard only once the keyboard's back handler is in the sheet's window, which can come seconds after the
         // keyboard shows on a sheet made again, and until then the sheet's own Back closes the sheet. Taking the focus off
         // the field puts the keyboard down without Back, as a keyboard-down button's clearing of the focus does.
-        hideField()?.performAction(AccessibilityNodeInfo.ACTION_CLEAR_FOCUS)
+        val cleared = hideField()?.performAction(AccessibilityNodeInfo.ACTION_CLEAR_FOCUS)
         if (!CardNodes.waitUntil(WAIT_MS) { hideField()?.isFocused != true && CardNodes.keyboard(instrumentation) == null }) {
-            fail("The keyboard stayed up once Hide words gave up the focus\n${dump()}")
+            fail("The keyboard stayed up once Hide words was asked to give up the focus, which it answered $cleared\n${dump()}")
         }
         requireVisible(By.res("share-sheet"), "the Share sheet once the keyboard closed")
     }
