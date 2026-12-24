@@ -8625,6 +8625,7 @@
     <string name="settingsSharingDiagnosticsSent">%2$s Wysyłane do: %1$s. Nigdy rozmowa, kod ani karta.</string>
     <string name="settingsSharingDiagnosticsSentTitle">Wysłane dane diagnostyczne</string>
     <string name="settingsSharingDiagnosticsWaiting">Dane diagnostyczne czekające na wysłanie</string>
+    <string name="settingsSharingEventCardLinkCreated">Karta została udostępniona jako link przyciskiem „Utwórz link”, z tego komputera lub z telefonu.</string>
     <string name="settingsSharingEventIosSceneLevel">Telefon z Androidem: poziom jakości, na którym ustaliła się scena załogi.</string>
     <string name="settingsSharingEventOutputReported">Telefon: zgłoszenie słów modelu wysłane przyciskiem „Zgłoś”, wysyłane raz niezależnie od ustawienia Diagnostyki, z nowym losowym identyfikatorem zamiast identyfikatora instalacji.</string>
     <string name="settingsSharingHeading">Udostępnianie</string>

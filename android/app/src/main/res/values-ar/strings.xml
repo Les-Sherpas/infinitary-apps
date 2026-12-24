@@ -9141,6 +9141,7 @@
     <string name="settingsSharingDiagnosticsSent">%2$s تُرسل إلى %1$s. لا تُرسل أبدًا محادثة أو شيفرة أو بطاقة.</string>
     <string name="settingsSharingDiagnosticsSentTitle">التشخيصات المُرسلة</string>
     <string name="settingsSharingDiagnosticsWaiting">تشخيصات بانتظار الإرسال</string>
+    <string name="settingsSharingEventCardLinkCreated">تمت مشاركة بطاقة كرابط عبر «إنشاء الرابط»، من هذا الكمبيوتر أو من هاتف.</string>
     <string name="settingsSharingEventIosSceneLevel">هاتف Android: مستوى الجودة الذي استقر عليه مشهد الطاقم.</string>
     <string name="settingsSharingEventOutputReported">الهاتف: بلاغ عن كلمات نموذج أُرسل بزر الإبلاغ، مرة واحدة أيًّا كان إعداد التشخيص، بمعرّف عشوائي جديد بدل معرّف التثبيت.</string>
     <string name="settingsSharingHeading">المشاركة</string>

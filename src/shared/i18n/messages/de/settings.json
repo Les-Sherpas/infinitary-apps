@@ -2450,6 +2450,7 @@
   "settingsSharingDiagnosticsSent": "{summary} Gesendet an {destination}. Nie eine Unterhaltung, Code oder eine Karte.",
   "settingsSharingDiagnosticsSentTitle": "Gesendete Diagnosedaten",
   "settingsSharingDiagnosticsWaiting": "Diagnosedaten, die auf das Senden warten",
+  "settingsSharingEventCardLinkCreated": "Eine Karte wurde mit „Link erstellen“ als Link geteilt, von diesem Computer oder einem Telefon aus.",
   "settingsSharingEventIosSceneLevel": "Android-Telefon: die Qualitätsstufe, auf der sich die Crew-Szene eingependelt hat.",
   "settingsSharingEventOutputReported": "Telefon: eine Meldung zu den Worten eines Modells, gesendet mit Melden, einmal und unabhängig von Diagnose, mit einer neuen zufälligen ID statt der Installations-ID.",
   "settingsSharingHeading": "Teilen",

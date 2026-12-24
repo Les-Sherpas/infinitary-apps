@@ -7337,6 +7337,7 @@ public enum PhoneMessages {
     public static func `settingsSharingDiagnosticsSent`(`destination`: String, `summary`: String) -> String { PhoneWords.format("settingsSharingDiagnosticsSent", [`destination`, `summary`]) }
     public static func `settingsSharingDiagnosticsSentTitle`() -> String { PhoneWords.format("settingsSharingDiagnosticsSentTitle", []) }
     public static func `settingsSharingDiagnosticsWaiting`() -> String { PhoneWords.format("settingsSharingDiagnosticsWaiting", []) }
+    public static func `settingsSharingEventCardLinkCreated`() -> String { PhoneWords.format("settingsSharingEventCardLinkCreated", []) }
     public static func `settingsSharingEventIosSceneLevel`() -> String { PhoneWords.format("settingsSharingEventIosSceneLevel", []) }
     public static func `settingsSharingEventOutputReported`() -> String { PhoneWords.format("settingsSharingEventOutputReported", []) }
     public static func `settingsSharingHeading`() -> String { PhoneWords.format("settingsSharingHeading", []) }
@@ -16144,6 +16145,7 @@ extension PhoneWords {
         "settingsSharingDiagnosticsSent": ["destination", "summary"],
         "settingsSharingDiagnosticsSentTitle": [],
         "settingsSharingDiagnosticsWaiting": [],
+        "settingsSharingEventCardLinkCreated": [],
         "settingsSharingEventIosSceneLevel": [],
         "settingsSharingEventOutputReported": [],
         "settingsSharingHeading": [],

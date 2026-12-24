@@ -7074,6 +7074,7 @@
 "settingsSharingDiagnosticsSent" = "%2$@ Đã gửi đến %1$@. Không bao giờ gửi cuộc trò chuyện, mã nguồn hay thẻ.";
 "settingsSharingDiagnosticsSentTitle" = "Chẩn đoán đã gửi";
 "settingsSharingDiagnosticsWaiting" = "Chẩn đoán đang chờ gửi";
+"settingsSharingEventCardLinkCreated" = "Một thẻ được chia sẻ dưới dạng liên kết bằng Tạo liên kết, từ máy tính này hoặc từ điện thoại.";
 "settingsSharingEventIosSceneLevel" = "Điện thoại Android: mức chất lượng mà cảnh thủy thủ đoàn đã ổn định.";
 "settingsSharingEventOutputReported" = "Điện thoại: một báo cáo về lời của một mô hình được gửi bằng Báo cáo, gửi một lần dù Chẩn đoán đang bật hay tắt, kèm một mã ngẫu nhiên mới thay cho mã cài đặt.";
 "settingsSharingHeading" = "Chia sẻ";

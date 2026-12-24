@@ -8109,6 +8109,7 @@
     <string name="settingsSharingDiagnosticsSent">%2$s Sent to %1$s. Never a conversation, code or a card.</string>
     <string name="settingsSharingDiagnosticsSentTitle">Diagnostics sent</string>
     <string name="settingsSharingDiagnosticsWaiting">Diagnostics waiting to send</string>
+    <string name="settingsSharingEventCardLinkCreated">A card was shared as a link with Create link, from this computer or a phone.</string>
     <string name="settingsSharingEventIosSceneLevel">Android phone: the quality level the crew scene settled at.</string>
     <string name="settingsSharingEventOutputReported">Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID.</string>
     <string name="settingsSharingHeading">Sharing</string>

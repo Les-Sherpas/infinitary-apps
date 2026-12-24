@@ -7074,6 +7074,7 @@
 "settingsSharingDiagnosticsSent" = "%2$@ Wysyłane do: %1$@. Nigdy rozmowa, kod ani karta.";
 "settingsSharingDiagnosticsSentTitle" = "Wysłane dane diagnostyczne";
 "settingsSharingDiagnosticsWaiting" = "Dane diagnostyczne czekające na wysłanie";
+"settingsSharingEventCardLinkCreated" = "Karta została udostępniona jako link przyciskiem „Utwórz link”, z tego komputera lub z telefonu.";
 "settingsSharingEventIosSceneLevel" = "Telefon z Androidem: poziom jakości, na którym ustaliła się scena załogi.";
 "settingsSharingEventOutputReported" = "Telefon: zgłoszenie słów modelu wysłane przyciskiem „Zgłoś”, wysyłane raz niezależnie od ustawienia Diagnostyki, z nowym losowym identyfikatorem zamiast identyfikatora instalacji.";
 "settingsSharingHeading" = "Udostępnianie";

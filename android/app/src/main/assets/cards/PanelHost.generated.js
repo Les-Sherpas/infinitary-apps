@@ -234678,6 +234678,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Diagnostics waiting to send`;
   }
+  function settingsSharingEventCardLinkCreated() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت مشاركة بطاقة كرابط عبر «إنشاء الرابط»، من هذا الكمبيوتر أو من هاتف.`;
+      case "cs":
+        return `Karta byla sdílena jako odkaz přes „Vytvořit odkaz“, z tohoto počítače nebo z telefonu.`;
+      case "de":
+        return `Eine Karte wurde mit „Link erstellen“ als Link geteilt, von diesem Computer oder einem Telefon aus.`;
+      case "es":
+        return `Se compartió una tarjeta como enlace con Crear enlace, desde esta computadora o un teléfono.`;
+      case "fr":
+        return `Une carte a été partagée en lien avec Créer le lien, depuis cet ordinateur ou un téléphone.`;
+      case "ja":
+        return `「リンクを作成」でカードがリンクとして共有されました（このコンピュータまたはスマートフォンから）。`;
+      case "ko":
+        return `링크 만들기로 카드가 링크로 공유됨(이 컴퓨터 또는 휴대폰에서).`;
+      case "pl":
+        return `Karta została udostępniona jako link przyciskiem „Utwórz link”, z tego komputera lub z telefonu.`;
+      case "pt-BR":
+        return `Um cartão foi compartilhado como link com Criar link, deste computador ou de um celular.`;
+      case "ru":
+        return `Карточкой поделились ссылкой через «Создать ссылку» — с этого компьютера или с телефона.`;
+      case "vi":
+        return `Một thẻ được chia sẻ dưới dạng liên kết bằng Tạo liên kết, từ máy tính này hoặc từ điện thoại.`;
+      case "zh-Hans":
+        return `通过“创建链接”将一张卡片作为链接分享，来自这台电脑或手机。`;
+      case "zh-Hant":
+        return `透過「建立連結」將一張卡片以連結分享，來自這台電腦或手機。`;
+      case "en-XA":
+        return `[Å çáŕð ŵáš šĥáŕéð áš á ļîñķ ŵîţĥ Çŕéáţé ļîñķ, ƒŕöɱ ţĥîš çöɱþûţéŕ öŕ á þĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A card was shared as a link with Create link, from this computer or a phone.‬`;
+    }
+    return `A card was shared as a link with Create link, from this computer or a phone.`;
+  }
   function settingsSharingEventIosSceneLevel() {
     switch (currentLanguage()) {
       case "ar":
@@ -297186,6 +297221,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSharingDiagnosticsSent,
     settingsSharingDiagnosticsSentTitle,
     settingsSharingDiagnosticsWaiting,
+    settingsSharingEventCardLinkCreated,
     settingsSharingEventIosSceneLevel,
     settingsSharingEventOutputReported,
     settingsSharingHeading,
@@ -304591,6 +304627,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSharingDiagnosticsSent": ["destination", "summary"],
     "settingsSharingDiagnosticsSentTitle": [],
     "settingsSharingDiagnosticsWaiting": [],
+    "settingsSharingEventCardLinkCreated": [],
     "settingsSharingEventIosSceneLevel": [],
     "settingsSharingEventOutputReported": [],
     "settingsSharingHeading": [],

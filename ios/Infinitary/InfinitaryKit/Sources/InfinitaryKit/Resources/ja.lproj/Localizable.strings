@@ -7074,6 +7074,7 @@
 "settingsSharingDiagnosticsSent" = "%2$@ 送信先は %1$@ です。会話、コード、カードは決して送信されません。";
 "settingsSharingDiagnosticsSentTitle" = "送信済みの診断";
 "settingsSharingDiagnosticsWaiting" = "送信待ちの診断";
+"settingsSharingEventCardLinkCreated" = "「リンクを作成」でカードがリンクとして共有されました（このコンピュータまたはスマートフォンから）。";
 "settingsSharingEventIosSceneLevel" = "Android スマートフォン：乗組員のシーンが落ち着いた画質レベル。";
 "settingsSharingEventOutputReported" = "スマートフォン：報告ボタンで送られた、モデルの言葉についての報告。診断の設定にかかわらず一度だけ送られ、インストール ID の代わりに新しいランダムな ID が付きます。";
 "settingsSharingHeading" = "共有";

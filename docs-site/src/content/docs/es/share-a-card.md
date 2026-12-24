@@ -13,7 +13,7 @@ source:
   "#free-links":
     "f0e2ca74a5aec849"
   "#sealed-so-we-cannot-read-it":
-    "2d608dd67a1b25da"
+    "e02914792330f886"
 title: Compartir una tarjeta como enlace
 description: Envía una tarjeta a quien quieras como una página web que puede leer, en la que puede votar y dejar notas, ve en Infinitary lo que dijeron y termina el enlace cuando acabes.
 ---
@@ -86,6 +86,7 @@ En tu primera semana compartiendo, el límite es de 3 enlaces de hasta 7 días; 
 
 La tarjeta se sella en tu computadora con una clave que forma parte del enlace, después del `#`.
 Los navegadores nunca envían esa parte, así que el servicio para compartir solo guarda lo que no puede abrir.
+La primera vez que un navegador abre un enlace, su página lo indica, y el servicio para compartir cuenta un espectador, sin dirección y sin nada que identifique el enlace ni el navegador.
 Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#a-card-you-share-as-a-link).
 
 Una organización puede desactivar la función de compartir con `disableCardSharing`; consulta [Administrar Infinitary en tu organización](/es/manage-in-your-organization/).

@@ -7074,6 +7074,7 @@
 "settingsSharingDiagnosticsSent" = "%2$@ Sent to %1$@. Never a conversation, code or a card.";
 "settingsSharingDiagnosticsSentTitle" = "Diagnostics sent";
 "settingsSharingDiagnosticsWaiting" = "Diagnostics waiting to send";
+"settingsSharingEventCardLinkCreated" = "A card was shared as a link with Create link, from this computer or a phone.";
 "settingsSharingEventIosSceneLevel" = "Android phone: the quality level the crew scene settled at.";
 "settingsSharingEventOutputReported" = "Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID.";
 "settingsSharingHeading" = "Sharing";

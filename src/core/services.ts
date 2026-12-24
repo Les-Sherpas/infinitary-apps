@@ -1369,6 +1369,7 @@ export async function createServices(
       ...devices.list().map((device) => device.name),
     ],
     version: host.app.version,
+    created: () => sharing.record({ name: "card_link_created", data: {} }),
     ...(standIns.shareServiceUrl ? { serviceAddress: standIns.shareServiceUrl } : {}),
   });
   supervisor.cards.setAnsweredListener((card, said) => void cardLinks.answered(card.id, said));

@@ -8625,6 +8625,7 @@
     <string name="settingsSharingDiagnosticsSent">%2$s Odesílají se na %1$s. Nikdy ne konverzace, kód ani karta.</string>
     <string name="settingsSharingDiagnosticsSentTitle">Odeslaná diagnostická data</string>
     <string name="settingsSharingDiagnosticsWaiting">Diagnostická data čekající na odeslání</string>
+    <string name="settingsSharingEventCardLinkCreated">Karta byla sdílena jako odkaz přes „Vytvořit odkaz“, z tohoto počítače nebo z telefonu.</string>
     <string name="settingsSharingEventIosSceneLevel">Telefon s Androidem: úroveň kvality, na které se ustálila scéna posádky.</string>
     <string name="settingsSharingEventOutputReported">Telefon: nahlášení slov modelu, které někdo odeslal přes „Nahlásit“; odešle se jednou bez ohledu na Diagnostiku, s novým náhodným ID místo ID instalace.</string>
     <string name="settingsSharingHeading">Sdílení</string>

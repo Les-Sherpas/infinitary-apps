@@ -8367,6 +8367,7 @@
     <string name="settingsSharingDiagnosticsSent">%2$s Envoyés à %1$s. Jamais une conversation, du code ou une carte.</string>
     <string name="settingsSharingDiagnosticsSentTitle">Diagnostics envoyés</string>
     <string name="settingsSharingDiagnosticsWaiting">Diagnostics en attente d’envoi</string>
+    <string name="settingsSharingEventCardLinkCreated">Une carte a été partagée en lien avec Créer le lien, depuis cet ordinateur ou un téléphone.</string>
     <string name="settingsSharingEventIosSceneLevel">Téléphone Android : le niveau de qualité auquel la scène de l’équipage s’est stabilisée.</string>
     <string name="settingsSharingEventOutputReported">Téléphone : un signalement des mots d’un modèle envoyé avec Signaler, une seule fois, quel que soit le réglage de Diagnostics, avec un nouvel identifiant aléatoire à la place de l’identifiant d’installation.</string>
     <string name="settingsSharingHeading">Partage</string>

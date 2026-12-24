@@ -7074,6 +7074,7 @@
 "settingsSharingDiagnosticsSent" = "%2$@ 會傳送到 %1$@。絕不包含對話、程式碼或卡片。";
 "settingsSharingDiagnosticsSentTitle" = "已傳送的診斷";
 "settingsSharingDiagnosticsWaiting" = "等待傳送的診斷";
+"settingsSharingEventCardLinkCreated" = "透過「建立連結」將一張卡片以連結分享，來自這台電腦或手機。";
 "settingsSharingEventIosSceneLevel" = "Android 手機：船員場景穩定下來的畫質等級。";
 "settingsSharingEventOutputReported" = "手機：用檢舉按鈕傳送的對模型文字的檢舉，無論診斷是否開啟，只傳送一次，附上一個新的隨機 ID，而不是安裝 ID。";
 "settingsSharingHeading" = "分享";

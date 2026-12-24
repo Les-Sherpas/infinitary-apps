@@ -8367,6 +8367,7 @@
     <string name="settingsSharingDiagnosticsSent">%2$s Se envían a %1$s. Nunca una conversación, código ni una tarjeta.</string>
     <string name="settingsSharingDiagnosticsSentTitle">Diagnósticos enviados</string>
     <string name="settingsSharingDiagnosticsWaiting">Diagnósticos pendientes de envío</string>
+    <string name="settingsSharingEventCardLinkCreated">Se compartió una tarjeta como enlace con Crear enlace, desde esta computadora o un teléfono.</string>
     <string name="settingsSharingEventIosSceneLevel">Teléfono Android: el nivel de calidad en el que se asentó la escena de la tripulación.</string>
     <string name="settingsSharingEventOutputReported">Teléfono: una denuncia sobre las palabras de un modelo enviada con Denunciar, una vez, diga lo que diga Diagnósticos, con un ID aleatorio nuevo en lugar del ID de instalación.</string>
     <string name="settingsSharingHeading">Compartir</string>

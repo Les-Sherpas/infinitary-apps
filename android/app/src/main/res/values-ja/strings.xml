@@ -7851,6 +7851,7 @@
     <string name="settingsSharingDiagnosticsSent">%2$s 送信先は %1$s です。会話、コード、カードは決して送信されません。</string>
     <string name="settingsSharingDiagnosticsSentTitle">送信済みの診断</string>
     <string name="settingsSharingDiagnosticsWaiting">送信待ちの診断</string>
+    <string name="settingsSharingEventCardLinkCreated">「リンクを作成」でカードがリンクとして共有されました（このコンピュータまたはスマートフォンから）。</string>
     <string name="settingsSharingEventIosSceneLevel">Android スマートフォン：乗組員のシーンが落ち着いた画質レベル。</string>
     <string name="settingsSharingEventOutputReported">スマートフォン：報告ボタンで送られた、モデルの言葉についての報告。診断の設定にかかわらず一度だけ送られ、インストール ID の代わりに新しいランダムな ID が付きます。</string>
     <string name="settingsSharingHeading">共有</string>

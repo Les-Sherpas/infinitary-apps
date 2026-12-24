@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "d43c69e1be589710"
+    "9862e3f1b1330650"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -209,6 +209,7 @@ Gemini キーはコンピューターの[シークレット](/ja/secrets/)に残
 - アプリが開いたこと
 - 一等航海士がターンを終えたこと、または失敗したこと（失敗の種類だけ）
 - 初回設定がどこまで進んだか
+- **リンクを作成** でカードを共有したこと（カードやリンクの中身は含みません）
 - 追加した iPhone、iPad、Android スマートフォンからの、アプリが開いたこと、設定されたこと、メッセージが送られたこと、カードに回答したこと
 
 Android スマートフォンは、乗組員のシーンが落ち着いた画質レベル（フル、ライト、リーン）も送ります。

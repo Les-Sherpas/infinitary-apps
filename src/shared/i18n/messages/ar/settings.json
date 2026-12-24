@@ -2650,6 +2650,7 @@
   "settingsSharingDiagnosticsSent": "{summary} تُرسل إلى {destination}. لا تُرسل أبدًا محادثة أو شيفرة أو بطاقة.",
   "settingsSharingDiagnosticsSentTitle": "التشخيصات المُرسلة",
   "settingsSharingDiagnosticsWaiting": "تشخيصات بانتظار الإرسال",
+  "settingsSharingEventCardLinkCreated": "تمت مشاركة بطاقة كرابط عبر «إنشاء الرابط»، من هذا الكمبيوتر أو من هاتف.",
   "settingsSharingEventIosSceneLevel": "هاتف Android: مستوى الجودة الذي استقر عليه مشهد الطاقم.",
   "settingsSharingEventOutputReported": "الهاتف: بلاغ عن كلمات نموذج أُرسل بزر الإبلاغ، مرة واحدة أيًّا كان إعداد التشخيص، بمعرّف عشوائي جديد بدل معرّف التثبيت.",
   "settingsSharingHeading": "المشاركة",

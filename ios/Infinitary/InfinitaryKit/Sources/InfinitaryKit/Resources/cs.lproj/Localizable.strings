@@ -7074,6 +7074,7 @@
 "settingsSharingDiagnosticsSent" = "%2$@ Odesílají se na %1$@. Nikdy ne konverzace, kód ani karta.";
 "settingsSharingDiagnosticsSentTitle" = "Odeslaná diagnostická data";
 "settingsSharingDiagnosticsWaiting" = "Diagnostická data čekající na odeslání";
+"settingsSharingEventCardLinkCreated" = "Karta byla sdílena jako odkaz přes „Vytvořit odkaz“, z tohoto počítače nebo z telefonu.";
 "settingsSharingEventIosSceneLevel" = "Telefon s Androidem: úroveň kvality, na které se ustálila scéna posádky.";
 "settingsSharingEventOutputReported" = "Telefon: nahlášení slov modelu, které někdo odeslal přes „Nahlásit“; odešle se jednou bez ohledu na Diagnostiku, s novým náhodným ID místo ID instalace.";
 "settingsSharingHeading" = "Sdílení";

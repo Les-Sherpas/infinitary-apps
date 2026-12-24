@@ -7851,6 +7851,7 @@
     <string name="settingsSharingDiagnosticsSent">%2$s %1$s(으)로 보내요. 대화, 코드, 카드는 절대 보내지 않아요.</string>
     <string name="settingsSharingDiagnosticsSentTitle">보낸 진단</string>
     <string name="settingsSharingDiagnosticsWaiting">보내기를 기다리는 진단</string>
+    <string name="settingsSharingEventCardLinkCreated">링크 만들기로 카드가 링크로 공유됨(이 컴퓨터 또는 휴대폰에서).</string>
     <string name="settingsSharingEventIosSceneLevel">Android 휴대폰: 선원들 장면이 자리 잡은 품질 수준.</string>
     <string name="settingsSharingEventOutputReported">휴대폰: 신고로 보낸 모델이 쓴 말에 대한 신고. 진단 설정과 관계없이 한 번 보내며, 설치 ID 대신 새 무작위 ID가 담겨요.</string>
     <string name="settingsSharingHeading">공유</string>

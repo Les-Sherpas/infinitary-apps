@@ -8109,6 +8109,7 @@
     <string name="settingsSharingDiagnosticsSent">%2$s Gesendet an %1$s. Nie eine Unterhaltung, Code oder eine Karte.</string>
     <string name="settingsSharingDiagnosticsSentTitle">Gesendete Diagnosedaten</string>
     <string name="settingsSharingDiagnosticsWaiting">Diagnosedaten, die auf das Senden warten</string>
+    <string name="settingsSharingEventCardLinkCreated">Eine Karte wurde mit „Link erstellen“ als Link geteilt, von diesem Computer oder einem Telefon aus.</string>
     <string name="settingsSharingEventIosSceneLevel">Android-Telefon: die Qualitätsstufe, auf der sich die Crew-Szene eingependelt hat.</string>
     <string name="settingsSharingEventOutputReported">Telefon: eine Meldung zu den Worten eines Modells, gesendet mit Melden, einmal und unabhängig von Diagnose, mit einer neuen zufälligen ID statt der Installations-ID.</string>
     <string name="settingsSharingHeading">Teilen</string>

@@ -6476,6 +6476,7 @@
   {"said":{"m":"settingsSharingDiagnosticsSent","a":{"destination":"‹destination›","summary":"‹summary›"}},"words":"‹summary› Sent to ‹destination›. Never a conversation, code or a card."},
   {"said":{"m":"settingsSharingDiagnosticsSentTitle"},"words":"Diagnostics sent"},
   {"said":{"m":"settingsSharingDiagnosticsWaiting"},"words":"Diagnostics waiting to send"},
+  {"said":{"m":"settingsSharingEventCardLinkCreated"},"words":"A card was shared as a link with Create link, from this computer or a phone."},
   {"said":{"m":"settingsSharingEventIosSceneLevel"},"words":"Android phone: the quality level the crew scene settled at."},
   {"said":{"m":"settingsSharingEventOutputReported"},"words":"Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID."},
   {"said":{"m":"settingsSharingHeading"},"words":"Sharing"},

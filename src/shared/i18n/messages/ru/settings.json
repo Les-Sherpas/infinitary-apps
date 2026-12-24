@@ -2550,6 +2550,7 @@
   "settingsSharingDiagnosticsSent": "{summary} Отправляются на {destination}. Разговоры, код и карточки — никогда.",
   "settingsSharingDiagnosticsSentTitle": "Отправленные диагностические данные",
   "settingsSharingDiagnosticsWaiting": "Диагностические данные, ожидающие отправки",
+  "settingsSharingEventCardLinkCreated": "Карточкой поделились ссылкой через «Создать ссылку» — с этого компьютера или с телефона.",
   "settingsSharingEventIosSceneLevel": "Телефон Android: уровень качества, на котором остановилась сцена экипажа.",
   "settingsSharingEventOutputReported": "Телефон: жалоба на слова модели, отправленная кнопкой «Пожаловаться», один раз, независимо от «Диагностики», с новым случайным идентификатором вместо идентификатора установки.",
   "settingsSharingHeading": "Общий доступ",

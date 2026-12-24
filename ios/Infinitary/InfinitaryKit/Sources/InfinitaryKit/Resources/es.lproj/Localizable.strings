@@ -7074,6 +7074,7 @@
 "settingsSharingDiagnosticsSent" = "%2$@ Se envían a %1$@. Nunca una conversación, código ni una tarjeta.";
 "settingsSharingDiagnosticsSentTitle" = "Diagnósticos enviados";
 "settingsSharingDiagnosticsWaiting" = "Diagnósticos pendientes de envío";
+"settingsSharingEventCardLinkCreated" = "Se compartió una tarjeta como enlace con Crear enlace, desde esta computadora o un teléfono.";
 "settingsSharingEventIosSceneLevel" = "Teléfono Android: el nivel de calidad en el que se asentó la escena de la tripulación.";
 "settingsSharingEventOutputReported" = "Teléfono: una denuncia sobre las palabras de un modelo enviada con Denunciar, una vez, diga lo que diga Diagnósticos, con un ID aleatorio nuevo en lugar del ID de instalación.";
 "settingsSharingHeading" = "Compartir";
