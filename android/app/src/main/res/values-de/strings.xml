@@ -9653,6 +9653,10 @@
     <string name="shellProjectMoreMenu">Weitere Projekte</string>
     <string name="shellProjectPillWords">%2$s · %3$s warten auf dich · %4$s in Arbeit · %1$s im Leerlauf</string>
     <string name="shellProjectShowAll">Alle Projekte anzeigen</string>
+    <plurals name="shellProjectWaitingElsewhere">
+        <item quantity="one">%1$s wartet anderswo</item>
+        <item quantity="other">%1$s warten anderswo</item>
+    </plurals>
     <string name="shellPromptCheckConnection">prüf zuerst deine Verbindung</string>
     <string name="shellPromptConnectFirst">verbinde zuerst ein Abo</string>
     <string name="shellPromptFirstTask">gib deinem ersten Offizier eine Aufgabe</string>

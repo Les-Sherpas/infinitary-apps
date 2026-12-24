@@ -748,7 +748,9 @@
       {
         "on": [
           "ar-XB home/project-focus-still-click",
-          "pl home/project-focus-still-click"
+          "ar-XB home/project-focus-tail-language",
+          "pl home/project-focus-still-click",
+          "pl home/project-focus-tail-language"
         ],
         "issues": [
           "data-character-frame horizontal overflow",
@@ -1515,7 +1517,8 @@
       },
       {
         "on": [
-          "en-XA home/project-focus-still-click"
+          "en-XA home/project-focus-still-click",
+          "en-XA home/project-focus-tail-language"
         ],
         "issues": [
           "data-character-frame horizontal overflow",
@@ -1800,6 +1803,7 @@
           "en-XA home/load-clock",
           "en-XA home/past-card-draft-starter",
           "en-XA home/project-focus-still-click",
+          "en-XA home/project-focus-tail-language",
           "en-XA home/projects-tab-added-focus",
           "en-XA home/quiet-messages-dark",
           "en-XA home/quiet-messages-light",

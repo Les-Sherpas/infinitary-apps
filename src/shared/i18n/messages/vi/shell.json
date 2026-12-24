@@ -123,6 +123,10 @@
   "shellProjectMoreMenu": "Thêm dự án",
   "shellProjectPillWords": "{name} · {waiting} đang chờ bạn · {working} đang làm · {idle} đang nghỉ",
   "shellProjectShowAll": "Hiện tất cả dự án",
+  "shellProjectWaitingElsewhere": {
+    "plural": "count",
+    "other": "{count} đang chờ nơi khác"
+  },
   "shellPromptCheckConnection": "hãy kiểm tra kết nối trước",
   "shellPromptConnectFirst": "hãy kết nối gói đăng ký trước",
   "shellPromptFirstTask": "giao tác vụ cho thuyền phó của bạn",

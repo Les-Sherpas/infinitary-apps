@@ -9359,6 +9359,9 @@
     <string name="shellProjectMoreMenu">Thêm dự án</string>
     <string name="shellProjectPillWords">%2$s · %3$s đang chờ bạn · %4$s đang làm · %1$s đang nghỉ</string>
     <string name="shellProjectShowAll">Hiện tất cả dự án</string>
+    <plurals name="shellProjectWaitingElsewhere">
+        <item quantity="other">%1$s đang chờ nơi khác</item>
+    </plurals>
     <string name="shellPromptCheckConnection">hãy kiểm tra kết nối trước</string>
     <string name="shellPromptConnectFirst">hãy kết nối gói đăng ký trước</string>
     <string name="shellPromptFirstTask">giao tác vụ cho thuyền phó của bạn</string>

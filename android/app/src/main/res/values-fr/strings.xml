@@ -9947,6 +9947,11 @@
     <string name="shellProjectMoreMenu">Plus de projets</string>
     <string name="shellProjectPillWords">%2$s · %3$s en attente de vous · %4$s en cours · %1$s au repos</string>
     <string name="shellProjectShowAll">Afficher tous les projets</string>
+    <plurals name="shellProjectWaitingElsewhere">
+        <item quantity="one">%1$s en attente ailleurs</item>
+        <item quantity="many">%1$s en attente ailleurs</item>
+        <item quantity="other">%1$s en attente ailleurs</item>
+    </plurals>
     <string name="shellPromptCheckConnection">vérifiez d’abord votre connexion</string>
     <string name="shellPromptConnectFirst">connectez d’abord un abonnement</string>
     <string name="shellPromptFirstTask">confiez une tâche à votre second</string>

@@ -289210,6 +289210,138 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show all projects`;
   }
+  function shellProjectWaitingElsewhere(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} بانتظارك في مشاريع أخرى`;
+          case "one":
+            return `${count} بانتظارك في مشاريع أخرى`;
+          case "two":
+            return `${count} بانتظارك في مشاريع أخرى`;
+          case "few":
+            return `${count} بانتظارك في مشاريع أخرى`;
+          case "many":
+            return `${count} بانتظارك في مشاريع أخرى`;
+          default:
+            return `${count} بانتظارك في مشاريع أخرى`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} čeká jinde`;
+          case "few":
+            return `${count} čekají jinde`;
+          case "many":
+            return `${count} čeká jinde`;
+          default:
+            return `${count} čeká jinde`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} wartet anderswo`;
+          default:
+            return `${count} warten anderswo`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} esperando en otro proyecto`;
+          case "many":
+            return `${count} esperando en otros proyectos`;
+          default:
+            return `${count} esperando en otros proyectos`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} en attente ailleurs`;
+          case "many":
+            return `${count} en attente ailleurs`;
+          default:
+            return `${count} en attente ailleurs`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `ほかに${count}件があなた待ち`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `다른 곳에서 내 응답 대기 ${count}`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} czeka gdzie indziej`;
+          case "few":
+            return `${count} czekają gdzie indziej`;
+          case "many":
+            return `${count} czeka gdzie indziej`;
+          default:
+            return `${count} czeka gdzie indziej`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} esperando em outro projeto`;
+          case "many":
+            return `${count} esperando em outros projetos`;
+          default:
+            return `${count} esperando em outros projetos`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ждёт в других проектах`;
+          case "few":
+            return `${count} ждут в других проектах`;
+          case "many":
+            return `${count} ждут в других проектах`;
+          default:
+            return `${count} ждут в других проектах`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đang chờ nơi khác`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `其他项目有 ${count} 个等你处理`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `其他專案有 ${count} 項等你處理`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ŵáîţîñĝ éļšéŵĥéŕé ~~~~~~]`;
+          default:
+            return `[${count} ŵáîţîñĝ éļšéŵĥéŕé ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ waiting elsewhere‬`;
+          default:
+            return `${count}‮ waiting elsewhere‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} waiting elsewhere`;
+      default:
+        return `${count} waiting elsewhere`;
+    }
+  }
   function shellPromptCheckConnection() {
     switch (currentLanguage()) {
       case "ar":
@@ -322528,6 +322660,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellProjectMoreMenu,
     shellProjectPillWords,
     shellProjectShowAll,
+    shellProjectWaitingElsewhere,
     shellPromptCheckConnection,
     shellPromptConnectFirst,
     shellPromptFirstTask,
@@ -330562,6 +330695,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellProjectMoreMenu": [],
     "shellProjectPillWords": ["idle", "name", "waiting", "working"],
     "shellProjectShowAll": [],
+    "shellProjectWaitingElsewhere": ["count"],
     "shellPromptCheckConnection": [],
     "shellPromptConnectFirst": [],
     "shellPromptFirstTask": [],

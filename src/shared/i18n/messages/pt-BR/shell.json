@@ -127,6 +127,12 @@
   "shellProjectMoreMenu": "Mais projetos",
   "shellProjectPillWords": "{name} · {waiting} esperando por você · {working} trabalhando · {idle} ociosas",
   "shellProjectShowAll": "Mostrar todos os projetos",
+  "shellProjectWaitingElsewhere": {
+    "plural": "count",
+    "one": "{count} esperando em outro projeto",
+    "many": "{count} esperando em outros projetos",
+    "other": "{count} esperando em outros projetos"
+  },
   "shellPromptCheckConnection": "verifique sua conexão primeiro",
   "shellPromptConnectFirst": "conecte uma assinatura primeiro",
   "shellPromptFirstTask": "dê uma tarefa ao seu imediato",

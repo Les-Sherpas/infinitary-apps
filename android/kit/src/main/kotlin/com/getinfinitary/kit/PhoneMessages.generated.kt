@@ -8773,6 +8773,7 @@ object PhoneMessages {
     fun `shellProjectMoreMenu`(): String = PhoneWords.format("shellProjectMoreMenu", listOf())
     fun `shellProjectPillWords`(`idle`: String, `name`: String, `waiting`: String, `working`: String): String = PhoneWords.format("shellProjectPillWords", listOf(`idle`, `name`, `waiting`, `working`))
     fun `shellProjectShowAll`(): String = PhoneWords.format("shellProjectShowAll", listOf())
+    fun `shellProjectWaitingElsewhere`(`count`: Int): String = PhoneWords.format("shellProjectWaitingElsewhere", listOf(`count`), count = `count`)
     fun `shellPromptCheckConnection`(): String = PhoneWords.format("shellPromptCheckConnection", listOf())
     fun `shellPromptConnectFirst`(): String = PhoneWords.format("shellPromptConnectFirst", listOf())
     fun `shellPromptFirstTask`(): String = PhoneWords.format("shellPromptFirstTask", listOf())

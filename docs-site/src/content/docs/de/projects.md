@@ -183,7 +183,7 @@ Solange ein Projekt im Fokus ist:
 - Karten zu anderen Projekten warten, bis der Fokus wechselt.
   Nichts wird geschlossen, und jedes Projekt sendet weiterhin Mitteilungen.
 - Die Zeilen über dem Nachrichtenfeld und [die ganze Unterhaltung](/de/the-first-mate/#the-whole-conversation) zeigen nur die Nachrichten und Karten dieses Projekts und die, die zu keinem Projekt gehören.
-- Eine kurze Zeile neben der Auswahl sagt, wie viele Aufgaben anderswo auf dich warten, etwa „2 warten woanders“.
+- Eine kurze Zeile neben der Auswahl sagt, wie viele Aufgaben anderswo auf dich warten, etwa „2 warten anderswo“.
 - Dein erster Offizier erfährt die Auswahl mit jeder Nachricht, die du sendest.
   Solange du kein anderes Projekt nennst, legt er neue Arbeit in diesem Projekt an, und seine Antworten und Aktionen über viele Aufgaben betreffen nur dieses Projekt und sagen, was sie ausgelassen haben.
 

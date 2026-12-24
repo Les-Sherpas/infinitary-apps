@@ -10829,6 +10829,14 @@
     <string name="shellProjectMoreMenu">مشاريع أخرى</string>
     <string name="shellProjectPillWords">%2$s · %3$s بانتظارك · %4$s قيد العمل · %1$s خامل</string>
     <string name="shellProjectShowAll">عرض كل المشاريع</string>
+    <plurals name="shellProjectWaitingElsewhere">
+        <item quantity="zero">%1$s بانتظارك في مشاريع أخرى</item>
+        <item quantity="one">%1$s بانتظارك في مشاريع أخرى</item>
+        <item quantity="two">%1$s بانتظارك في مشاريع أخرى</item>
+        <item quantity="few">%1$s بانتظارك في مشاريع أخرى</item>
+        <item quantity="many">%1$s بانتظارك في مشاريع أخرى</item>
+        <item quantity="other">%1$s بانتظارك في مشاريع أخرى</item>
+    </plurals>
     <string name="shellPromptCheckConnection">افحص اتصالك أولًا</string>
     <string name="shellPromptConnectFirst">اربط اشتراكًا أولًا</string>
     <string name="shellPromptFirstTask">كلّف نائب القبطان بمهمة</string>

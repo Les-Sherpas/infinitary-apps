@@ -8773,6 +8773,7 @@ public enum PhoneMessages {
     public static func `shellProjectMoreMenu`() -> String { PhoneWords.format("shellProjectMoreMenu", []) }
     public static func `shellProjectPillWords`(`idle`: String, `name`: String, `waiting`: String, `working`: String) -> String { PhoneWords.format("shellProjectPillWords", [`idle`, `name`, `waiting`, `working`]) }
     public static func `shellProjectShowAll`() -> String { PhoneWords.format("shellProjectShowAll", []) }
+    public static func `shellProjectWaitingElsewhere`(`count`: Int) -> String { PhoneWords.format("shellProjectWaitingElsewhere", [`count`]) }
     public static func `shellPromptCheckConnection`() -> String { PhoneWords.format("shellPromptCheckConnection", []) }
     public static func `shellPromptConnectFirst`() -> String { PhoneWords.format("shellPromptConnectFirst", []) }
     public static func `shellPromptFirstTask`() -> String { PhoneWords.format("shellPromptFirstTask", []) }
@@ -18200,6 +18201,7 @@ extension PhoneWords {
         "shellProjectMoreMenu": [],
         "shellProjectPillWords": ["idle", "name", "waiting", "working"],
         "shellProjectShowAll": [],
+        "shellProjectWaitingElsewhere": ["count"],
         "shellPromptCheckConnection": [],
         "shellPromptConnectFirst": [],
         "shellPromptFirstTask": [],
@@ -19151,6 +19153,7 @@ extension PhoneWords {
         "shareVotesSoFar": "count",
         "shellGateFreshCheckLine": "count",
         "shellProjectMoreCount": "count",
+        "shellProjectWaitingElsewhere": "count",
         "taskChecksAllowedToFailCount": "count",
         "taskChecksCancelledCount": "count",
         "taskChecksDidNotStartCount": "count",

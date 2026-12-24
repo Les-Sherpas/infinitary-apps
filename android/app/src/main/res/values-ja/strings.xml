@@ -9359,6 +9359,9 @@
     <string name="shellProjectMoreMenu">その他のプロジェクト</string>
     <string name="shellProjectPillWords">%2$s · %3$s件があなた待ち · %4$s件が作業中 · %1$s件がアイドル</string>
     <string name="shellProjectShowAll">すべてのプロジェクトを表示</string>
+    <plurals name="shellProjectWaitingElsewhere">
+        <item quantity="other">ほかに%1$s件があなた待ち</item>
+    </plurals>
     <string name="shellPromptCheckConnection">先に接続を確認</string>
     <string name="shellPromptConnectFirst">先にサブスクリプションを接続</string>
     <string name="shellPromptFirstTask">一等航海士にタスクを依頼</string>

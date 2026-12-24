@@ -10241,6 +10241,12 @@
     <string name="shellProjectMoreMenu">Другие проекты</string>
     <string name="shellProjectPillWords">%2$s · ждут вас: %3$s · в работе: %4$s · простаивают: %1$s</string>
     <string name="shellProjectShowAll">Показать все проекты</string>
+    <plurals name="shellProjectWaitingElsewhere">
+        <item quantity="one">%1$s ждёт в других проектах</item>
+        <item quantity="few">%1$s ждут в других проектах</item>
+        <item quantity="many">%1$s ждут в других проектах</item>
+        <item quantity="other">%1$s ждут в других проектах</item>
+    </plurals>
     <string name="shellPromptCheckConnection">сначала проверьте подключение</string>
     <string name="shellPromptConnectFirst">сначала подключите подписку</string>
     <string name="shellPromptFirstTask">дайте старпому задачу</string>

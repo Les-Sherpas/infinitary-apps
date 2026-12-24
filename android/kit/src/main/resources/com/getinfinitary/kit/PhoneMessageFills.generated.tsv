@@ -8767,6 +8767,7 @@ shellProjectMoreCount	count	count
 shellProjectMoreMenu		
 shellProjectPillWords	idle,name,waiting,working	
 shellProjectShowAll		
+shellProjectWaitingElsewhere	count	count
 shellPromptCheckConnection		
 shellPromptConnectFirst		
 shellPromptFirstTask		

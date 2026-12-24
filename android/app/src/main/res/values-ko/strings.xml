@@ -9359,6 +9359,9 @@
     <string name="shellProjectMoreMenu">프로젝트 더 보기</string>
     <string name="shellProjectPillWords">%2$s · 내 응답 대기 %3$s · 작업 중 %4$s · 유휴 %1$s</string>
     <string name="shellProjectShowAll">모든 프로젝트 보기</string>
+    <plurals name="shellProjectWaitingElsewhere">
+        <item quantity="other">다른 곳에서 내 응답 대기 %1$s</item>
+    </plurals>
     <string name="shellPromptCheckConnection">먼저 연결을 확인하세요</string>
     <string name="shellPromptConnectFirst">먼저 구독을 연결하세요</string>
     <string name="shellPromptFirstTask">일등항해사에게 작업 맡기기</string>

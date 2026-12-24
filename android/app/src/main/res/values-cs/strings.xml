@@ -10241,6 +10241,12 @@
     <string name="shellProjectMoreMenu">Další projekty</string>
     <string name="shellProjectPillWords">%2$s · čeká na vás: %3$s · probíhá: %4$s · nečinné: %1$s</string>
     <string name="shellProjectShowAll">Zobrazit všechny projekty</string>
+    <plurals name="shellProjectWaitingElsewhere">
+        <item quantity="one">%1$s čeká jinde</item>
+        <item quantity="few">%1$s čekají jinde</item>
+        <item quantity="many">%1$s čeká jinde</item>
+        <item quantity="other">%1$s čeká jinde</item>
+    </plurals>
     <string name="shellPromptCheckConnection">nejdřív zkontrolujte připojení</string>
     <string name="shellPromptConnectFirst">nejdřív připojte předplatné</string>
     <string name="shellPromptFirstTask">zadejte svému prvnímu důstojníkovi úkol</string>

@@ -5883,6 +5883,26 @@
       <string>Ещё %1$ld проекта</string>
     </dict>
   </dict>
+  <key>shellProjectWaitingElsewhere</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ждёт в других проектах</string>
+      <key>few</key>
+      <string>%1$ld ждут в других проектах</string>
+      <key>many</key>
+      <string>%1$ld ждут в других проектах</string>
+      <key>other</key>
+      <string>%1$ld ждут в других проектах</string>
+    </dict>
+  </dict>
   <key>taskChecksAllowedToFailCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

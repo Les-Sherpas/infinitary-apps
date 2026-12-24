@@ -1,3 +1,4 @@
+import * as m from "./i18n/messages.generated";
 import { countedAs, type NowGroupInput, nowGroupOf } from "./nowPanel";
 import { closedLeftOutDone, type ProjectView, type TaskBoard, type TaskView } from "./tasks";
 
@@ -152,7 +153,7 @@ export function waitingElsewhere(pills: ProjectPills, focus: string | null): num
 
 /** The pill's tail while focused: the captain's mono tail on INF-1091 (question 7). */
 export function elsewhereWords(waiting: number): string {
-  return `${waiting} waiting elsewhere`;
+  return m.shellProjectWaitingElsewhere({ count: waiting });
 }
 
 /**
