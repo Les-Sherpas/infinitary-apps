@@ -47,7 +47,8 @@ An answer given while the first mate handles a crewmate's report saves that repo
      Putting it away retains the open card and its Tasks row; Show the card brings it back (cards/tasks/agents P0; migration 28 closed every park row and logged it in `park_row_backfill`).
    - `emit_card` note without `task_id` files a `question` task born `done/answered` with the body as outcome; the captain's message attaches to it.
      Revising the card in place revises the same row.
-   - `related` on either card names the tasks it mentions, by id or key; the host links the card's record to each with a `related` edge (`linkRelated` in `firstmateTools.ts`), so each task's record shows the answer, and refuses an unknown one.
+   - `related` on either card names the tasks it mentions, by id or key; the host links the card's record to each with a `related` edge (`linkRelated` in `firstmateLine.ts`), so each task's record shows the answer, and refuses an unknown one.
+     A line written under a card with no body links the same way (`docs/card-threads.md`, "First mate card threads (phase 2)").
    - The operate tools that still file through `filingOperations` in `firstmateTools.ts` are `schedule_prompt`, `record_knowledge` (`docs/knowledge.md`), `flag_missed_escalation`, `flag_duplicate`, `personalize` and `install_plugin` (`setup_repo` and `unregister_repo` are retired); each files an `operation` task `done/settled` with the tool result as outcome, in the repo's project or Scratch.
 3. At turn end (`AskCapture.endTurn`) every open ask the backend read closes, apart from one whose words wait on the lane for a retry.
    One nothing attached goes to the hinted task, else becomes a standalone `question` task in Scratch titled by the ask's first sentence with the turn's closing text as outcome; either way `attached_via = host:fallback`.
