@@ -56,6 +56,7 @@ import { type TaskCardClick, TaskService } from "../tasks/taskService";
 import { waitedTaskWords } from "../tasks/taskWaits";
 import type { TurnOrigin } from "./askCapture";
 import { cardEmitter } from "./cardEmit";
+import { putOffRefusal } from "./cardPutOff";
 import { firstmateSettleRefusal, firstmateSignOffRefusal } from "./cardSignOff";
 import type { ThreadOwed } from "./cardThreads";
 import {
@@ -796,13 +797,32 @@ export class FirstmateContext {
         ? // i18n-exempt: the about line, served only to the first mate's model
           "; when their words decide what this decision asks, however put, pass settles with that reply, naming what they decided: its choices go and their message is its answer"
         : "";
+    // The puts_off mark is said only where the host would take it, as the
+    // settles mark is (INF-13176): whether the words ask to see the card
+    // later, and when, is the first mate's judgment.
+    const putOffGuide =
+      asked !== undefined &&
+      !aboutCard?.ended &&
+      putOffRefusal({
+        caller: { actor: "firstmate" },
+        card: aboutCard,
+        record: aboutCard?.taskId ? this.options.tasks.get(aboutCard.taskId) : undefined,
+        answersMessage: asked,
+        waitingOn: asked,
+        interim: false,
+        settles: false,
+        signsOff: false,
+      }) === undefined
+        ? // i18n-exempt: the about line, served only to the first mate's model
+          "; when their words ask to see this card later, however put, pass puts_off with that reply naming the moment: the same card comes back then, so never promise to raise it yourself"
+        : "";
     // i18n-exempt: the about line, served only to the first mate's model
     const endedGuide = aboutCard?.ended
       ? "; its author ended it, and it stays on the captain's screen marked ended"
       : "";
     const answerGuide =
       asked !== undefined
-        ? ` as message ${asked}; answer it with an ${seatTool("emit_card")} reply on this id naming answers_message ${asked}, since your closing words alone leave it open${signOffGuide}${settleGuide}`
+        ? ` as message ${asked}; answer it with an ${seatTool("emit_card")} reply on this id naming answers_message ${asked}, since your closing words alone leave it open${signOffGuide}${settleGuide}${putOffGuide}`
         : "";
     const aboutCardLine = aboutCard
       ? `about: card ${aboutCard.id} (${cardPresentation(aboutCard)}) "${this.readerMark(aboutCard)(aboutCard.title)}" - the captain replied in its thread${answerGuide}${endedGuide}${requiredActionGuide}${hostAlertGuide}`

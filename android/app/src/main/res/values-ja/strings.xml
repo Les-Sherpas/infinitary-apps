@@ -976,6 +976,10 @@
     <string name="cardEndedLineCrewmateReason">担当の乗組員がこのカードを終了しました: %1$s。このカードであなたを待っているものはありません。</string>
     <string name="cardEndedLineFirstmate">一等航海士がこのカードを終了しました。このカードであなたを待っているものはありません。</string>
     <string name="cardEndedLineFirstmateReason">一等航海士がこのカードを終了しました: %1$s。このカードであなたを待っているものはありません。</string>
+    <string name="cardEndedPutOffCloseLine">あなたの返信で %1$s が閉じるまで後回しにしました。そのときに戻ってきます。</string>
+    <string name="cardEndedPutOffEventLine">あなたの返信で %1$s からのイベントまで後回しにしました。そのときに戻ってきます。</string>
+    <string name="cardEndedPutOffTimeLine">あなたの返信で %1$s まで後回しにしました。そのときに戻ってきます。</string>
+    <string name="cardEndedPutOffWordLine">あなたの返信で、あなたの指示まで後回しにしました。頼めば一等航海士が戻します。</string>
     <string name="cardEndedSettledLine">あなたの返信で決まりました: %1$s。このカードであなたを待っているものはありません。</string>
     <string name="cardFileInChange">変更に含まれる</string>
     <string name="cardFileInFolder">フォルダ %1$s に保存しました</string>
@@ -3689,6 +3693,7 @@
     <string name="pastEndingDuplicate">重複として閉じました</string>
     <string name="pastEndingFirstmateChose">一等航海士が「%1$s」を選びました</string>
     <string name="pastEndingHostWithdrawal">アプリが取り下げました</string>
+    <string name="pastEndingPutOffByReply">あなたの返信で後回し</string>
     <string name="pastEndingSettledByReply">あなたの返信で決まりました</string>
     <string name="pastEndingTaskRetired">タスクの終了とともに取り下げられました</string>
     <string name="pastEndingUnknown">閉じました</string>

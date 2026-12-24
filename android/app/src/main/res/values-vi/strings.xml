@@ -976,6 +976,10 @@
     <string name="cardEndedLineCrewmateReason">Thủy thủ đã kết thúc thẻ này: %1$s. Không có gì trên thẻ này đang chờ bạn.</string>
     <string name="cardEndedLineFirstmate">Thuyền phó của bạn đã kết thúc thẻ này. Không có gì trên thẻ này đang chờ bạn.</string>
     <string name="cardEndedLineFirstmateReason">Thuyền phó của bạn đã kết thúc thẻ này: %1$s. Không có gì trên thẻ này đang chờ bạn.</string>
+    <string name="cardEndedPutOffCloseLine">Đã hoãn theo trả lời của bạn cho đến khi %1$s đóng. Thẻ sẽ quay lại lúc đó.</string>
+    <string name="cardEndedPutOffEventLine">Đã hoãn theo trả lời của bạn cho đến khi có sự kiện từ %1$s. Thẻ sẽ quay lại lúc đó.</string>
+    <string name="cardEndedPutOffTimeLine">Đã hoãn theo trả lời của bạn đến %1$s. Thẻ sẽ quay lại lúc đó.</string>
+    <string name="cardEndedPutOffWordLine">Đã hoãn theo trả lời của bạn cho đến khi có lời bạn. Thuyền phó đưa thẻ trở lại khi bạn yêu cầu.</string>
     <string name="cardEndedSettledLine">Đã chốt theo trả lời của bạn: %1$s. Không có gì trên thẻ này đang chờ bạn.</string>
     <string name="cardFileInChange">trong thay đổi</string>
     <string name="cardFileInFolder">đã lưu trong thư mục %1$s</string>
@@ -3689,6 +3693,7 @@
     <string name="pastEndingDuplicate">Đã đóng do trùng lặp</string>
     <string name="pastEndingFirstmateChose">Thuyền phó của bạn đã chọn %1$s</string>
     <string name="pastEndingHostWithdrawal">Ứng dụng đã gỡ xuống</string>
+    <string name="pastEndingPutOffByReply">Đã hoãn theo trả lời của bạn</string>
     <string name="pastEndingSettledByReply">Đã chốt theo trả lời của bạn</string>
     <string name="pastEndingTaskRetired">Đã gỡ xuống khi tác vụ kết thúc</string>
     <string name="pastEndingUnknown">Đã đóng</string>

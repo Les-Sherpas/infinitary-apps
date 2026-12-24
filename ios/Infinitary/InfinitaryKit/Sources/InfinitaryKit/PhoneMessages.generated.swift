@@ -880,6 +880,10 @@ public enum PhoneMessages {
     public static func `cardEndedLineCrewmateReason`(`reason`: String) -> String { PhoneWords.format("cardEndedLineCrewmateReason", [`reason`]) }
     public static func `cardEndedLineFirstmate`() -> String { PhoneWords.format("cardEndedLineFirstmate", []) }
     public static func `cardEndedLineFirstmateReason`(`reason`: String) -> String { PhoneWords.format("cardEndedLineFirstmateReason", [`reason`]) }
+    public static func `cardEndedPutOffCloseLine`(`task`: String) -> String { PhoneWords.format("cardEndedPutOffCloseLine", [`task`]) }
+    public static func `cardEndedPutOffEventLine`(`source`: String) -> String { PhoneWords.format("cardEndedPutOffEventLine", [`source`]) }
+    public static func `cardEndedPutOffTimeLine`(`time`: String) -> String { PhoneWords.format("cardEndedPutOffTimeLine", [`time`]) }
+    public static func `cardEndedPutOffWordLine`() -> String { PhoneWords.format("cardEndedPutOffWordLine", []) }
     public static func `cardEndedSettledLine`(`reason`: String) -> String { PhoneWords.format("cardEndedSettledLine", [`reason`]) }
     public static func `cardFileInChange`() -> String { PhoneWords.format("cardFileInChange", []) }
     public static func `cardFileInFolder`(`folder`: String) -> String { PhoneWords.format("cardFileInFolder", [`folder`]) }
@@ -3431,6 +3435,7 @@ public enum PhoneMessages {
     public static func `pastEndingDuplicate`() -> String { PhoneWords.format("pastEndingDuplicate", []) }
     public static func `pastEndingFirstmateChose`(`label`: String) -> String { PhoneWords.format("pastEndingFirstmateChose", [`label`]) }
     public static func `pastEndingHostWithdrawal`() -> String { PhoneWords.format("pastEndingHostWithdrawal", []) }
+    public static func `pastEndingPutOffByReply`() -> String { PhoneWords.format("pastEndingPutOffByReply", []) }
     public static func `pastEndingSettledByReply`() -> String { PhoneWords.format("pastEndingSettledByReply", []) }
     public static func `pastEndingTaskRetired`() -> String { PhoneWords.format("pastEndingTaskRetired", []) }
     public static func `pastEndingUnknown`() -> String { PhoneWords.format("pastEndingUnknown", []) }
@@ -10137,6 +10142,10 @@ extension PhoneWords {
         "cardEndedLineCrewmateReason": ["reason"],
         "cardEndedLineFirstmate": [],
         "cardEndedLineFirstmateReason": ["reason"],
+        "cardEndedPutOffCloseLine": ["task"],
+        "cardEndedPutOffEventLine": ["source"],
+        "cardEndedPutOffTimeLine": ["time"],
+        "cardEndedPutOffWordLine": [],
         "cardEndedSettledLine": ["reason"],
         "cardFileInChange": [],
         "cardFileInFolder": ["folder"],
@@ -12688,6 +12697,7 @@ extension PhoneWords {
         "pastEndingDuplicate": [],
         "pastEndingFirstmateChose": ["label"],
         "pastEndingHostWithdrawal": [],
+        "pastEndingPutOffByReply": [],
         "pastEndingSettledByReply": [],
         "pastEndingTaskRetired": [],
         "pastEndingUnknown": [],

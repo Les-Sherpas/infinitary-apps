@@ -1221,6 +1221,10 @@
     <string name="cardEndedLineCrewmateReason">أنهى فرد الطاقم هذه البطاقة: %1$s. لا شيء فيها بانتظارك.</string>
     <string name="cardEndedLineFirstmate">أنهى نائب القبطان هذه البطاقة. لا شيء فيها بانتظارك.</string>
     <string name="cardEndedLineFirstmateReason">أنهى نائب القبطان هذه البطاقة: %1$s. لا شيء فيها بانتظارك.</string>
+    <string name="cardEndedPutOffCloseLine">أجّلها ردّك حتى تُغلق %1$s. وستعود حينها.</string>
+    <string name="cardEndedPutOffEventLine">أجّلها ردّك حتى حدث من %1$s. وستعود حينها.</string>
+    <string name="cardEndedPutOffTimeLine">أجّلها ردّك حتى %1$s. وستعود حينها.</string>
+    <string name="cardEndedPutOffWordLine">أجّلها ردّك حتى تقول كلمتك. يعيدها نائب القبطان حين تطلب.</string>
     <string name="cardEndedSettledLine">حسمه ردّك: %1$s. لا شيء فيها بانتظارك.</string>
     <string name="cardFileInChange">ضمن التغيير</string>
     <string name="cardFileInFolder">حُفظ في المجلد %1$s</string>
@@ -4339,6 +4343,7 @@
     <string name="pastEndingDuplicate">أُغلقت بوصفها مكررة</string>
     <string name="pastEndingFirstmateChose">اختار نائب القبطان %1$s</string>
     <string name="pastEndingHostWithdrawal">أزالها التطبيق</string>
+    <string name="pastEndingPutOffByReply">أجّلها ردّك</string>
     <string name="pastEndingSettledByReply">حسمه ردّك</string>
     <string name="pastEndingTaskRetired">أُزيلت عند انتهاء المهمة</string>
     <string name="pastEndingUnknown">أُغلقت</string>

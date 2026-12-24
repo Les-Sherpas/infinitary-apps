@@ -124,6 +124,10 @@ When your words in a thread decide what a decision card asks, its author can mar
 The card's choices go, and it stays in front of you marked "Settled by your reply" with what was decided and one **Close**.
 Your words are kept as the card's answer, so the same question is not asked again.
 
+When your words in a thread ask to see a card again later, such as in two hours, tomorrow morning or once other work is done, its author can put the card off until then.
+The card leaves Waiting on you, and the same card comes back by itself at that moment with its choices.
+If you had seen it, it stays in front of you marked "Put off until 4:30 PM by your reply", or whatever brings it back, with one **Close**.
+
 ## Pointing at part of a card
 
 To say which part of a card your words are about, point at it.
@@ -196,6 +200,7 @@ Each reason you want a card gone has one way:
 - **Settled elsewhere**: type where it was settled and press **Decline**. The card closes, and its author reads that work and goes on from it without redoing or undoing it.
 - **No longer applies**: type why and press **Decline**. The card closes, and its author drops the question.
 - **Not yet**: press **Put aside**. The card hides, and its work still waits on you.
+- **Later**: in the thread, say when you want to see it again. Its author puts it off, and it comes back by itself then.
 - **Talk it over**: type your words and press **Chat**. The card stays open while its author answers, revises or withdraws it.
 - **Seen and done with**: press **Close** on an ended card, or **Got it** on a note. The card leaves your screen and the record stays unchanged.
 
