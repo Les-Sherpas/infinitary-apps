@@ -56,10 +56,15 @@ export interface HeldAnswersOwner {
   /**
    * A crewmate's write and turn at the record (`BatchTurns`, kind `crew`): asked inside a
    * crewmate's request, each rejects unrun, with words saying nothing was recorded, once it
-   * waited too long for its turn or the home gave up on the request.
+   * waited too long for its turn or the home gave up on the request. `taskId` is the task it
+   * may put in the record, if any (`BatchTurns.take`).
    */
-  write: (repoId: string, change: (record: BatchRecord) => BatchRecord) => Promise<boolean>;
-  serial: <T>(repoId: string, run: () => Promise<T>) => Promise<T>;
+  write: (
+    repoId: string,
+    taskId: string | undefined,
+    change: (record: BatchRecord) => BatchRecord,
+  ) => Promise<boolean>;
+  serial: <T>(repoId: string, taskId: string | undefined, run: () => Promise<T>) => Promise<T>;
   pass: (repoId: string) => Promise<void>;
   forgeFor: (repo: RepoView) => Forge;
   now: () => number;
@@ -102,7 +107,7 @@ export async function declareFixAnswer(
   held?: string,
 ): Promise<string | undefined> {
   let refused: string | undefined;
-  await owner.write(repoId, (record) => {
+  await owner.write(repoId, taskId, (record) => {
     const hold = record.open?.hold;
     // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
     if (!hold) refused = "No batch of this project is held, so there is nothing to fix.";
@@ -170,7 +175,7 @@ export async function withdrawFixAnswer(
   taskId: string,
 ): Promise<string | undefined> {
   let refused: string | undefined;
-  await owner.serial(repoId, async () => {
+  await owner.serial(repoId, taskId, async () => {
     const repo = owner.repo(repoId);
     const record = owner.record(repoId);
     const done = await applyFixWithdrawal(owner, repo, record, taskId, true);
@@ -191,7 +196,7 @@ export async function markRepairAnswer(
   taskId: string,
 ): Promise<string | undefined> {
   let refused: string | undefined;
-  await owner.write(repoId, (record) => {
+  await owner.write(repoId, taskId, (record) => {
     if (!record.open?.hold) {
       refused = BATCH_WORDS.noRepairHeld;
       return record;
@@ -247,7 +252,7 @@ export async function declarePassedAnswer(
   };
   // The withdrawal goes in the same turn, so no pass starts between the two and a slow pass
   // cannot leave it waiting until it is dropped.
-  await owner.serial(repoId, async () => {
+  await owner.serial(repoId, declareFix ?? withdrawFix, async () => {
     const next = passedOn(owner.record(repoId));
     if (refused) return;
     if (!withdrawFix) {
@@ -277,7 +282,8 @@ export async function answerHeldBatch(
 ): Promise<string | Said | undefined> {
   const declareFix = typeof fix === "string" ? fix : undefined;
   const withdrawFix = typeof fix === "object" ? fix.withdraw : undefined;
-  const refused = await owner.serial(repoId, async (): Promise<string | Said | undefined> => {
+  const task = declareFix ?? withdrawFix;
+  const refused = await owner.serial(repoId, task, async (): Promise<string | Said | undefined> => {
     const repo = owner.repo(repoId);
     let record = owner.record(repoId);
     const open = record.open;
