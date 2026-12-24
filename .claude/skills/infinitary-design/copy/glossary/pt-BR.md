@@ -61,6 +61,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | collector (an organization's OpenTelemetry collector) | coletor | "coletor OpenTelemetry"; the product keeps its name, OpenTelemetry Collector. |
 | command search | busca de comandos | |
 | commit | commit | GitHub's Portuguese docs keep "commit"; masculine. |
+| Community (the Settings section) | Comunidade | |
 | computer | computador | For every computer, Mac, Linux or Windows. |
 | concept / finding | conceito / constatação | "constatação" keeps the card's "Constatação {id}". |
 | configuration profile (Mac) | perfil de configuração | As macOS and the app's policy row name it; its settings payload is the “payload de ajustes”. |

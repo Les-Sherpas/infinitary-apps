@@ -1476,6 +1476,8 @@
 "commandSecretsMoveWords" = "importar, trazer, migrar, Automic Vault, .env, Chaves";
 "commandSettingsAutomation" = "Abrir Automação";
 "commandSettingsAutomationWords" = "agendar, agendado, recorrente, lembrete, pausar";
+"commandSettingsCommunity" = "Abrir Comunidade";
+"commandSettingsCommunityWords" = "estrela, discord, twitter, chat";
 "commandSettingsFind" = "Encontrar um ajuste";
 "commandSettingsFindWords" = "buscar, ajustes, preferências, opções";
 "commandSettingsIntegrations" = "Abrir Integrações";
@@ -3383,6 +3385,7 @@
 "panelSaidLineOpen" = "Abrir %1$@";
 "panelSettingsAppearance" = "Aparência";
 "panelSettingsAutomation" = "Automação";
+"panelSettingsCommunity" = "Comunidade";
 "panelSettingsDevices" = "Dispositivos";
 "panelSettingsGeneral" = "Geral";
 "panelSettingsIntegrations" = "Integrações";
@@ -5739,6 +5742,17 @@
 "settingsCommandStopFailed" = "Seu imediato já tinha parado.";
 "settingsCommandStopTitle" = "Seu imediato continua trabalhando sem esta janela";
 "settingsCommandStopping" = "Parando...";
+"settingsCommunityDiscord" = "Discord";
+"settingsCommunityDiscordLine" = "Perguntas, e o que as pessoas criam.";
+"settingsCommunityDiscordOpen" = "Abrir Discord";
+"settingsCommunityGitHub" = "Infinitary no GitHub";
+"settingsCommunityGitHubAsk" = "Uma estrela ajuda outras pessoas a encontrar o Infinitary.";
+"settingsCommunityGitHubOpen" = "Abrir GitHub";
+"settingsCommunityGitHubStarred" = "Você já deu uma estrela. Agradecemos.";
+"settingsCommunityGroup" = "GitHub, Discord e X";
+"settingsCommunityX" = "X";
+"settingsCommunityXLine" = "Novidades e novas versões.";
+"settingsCommunityXOpen" = "Abrir X";
 "settingsControllingAway" = "%1$@ está fora de alcance, então ele continua listando este computador até você removê-lo lá.";
 "settingsControllingCarriedOn" = "%1$@ agora mantém uma só linha para este computador, a que faz o trabalho dele. Esta janela continua com essa linha, então nada mudou aqui.";
 "settingsControllingJoined" = "entrou %2$@ · %1$@";
@@ -7012,6 +7026,9 @@
 "settingsPlaceMissing" = "Este computador não tem o ajuste “%1$@”.";
 "settingsPlacePath" = "Ajustes › %1$@ › %2$@";
 "settingsPlaceSection" = "Ajustes › %1$@";
+"settingsPlaceWordsCommunityDiscord" = "chat, perguntas, ajuda";
+"settingsPlaceWordsCommunityGitHub" = "estrela, código aberto, repositório";
+"settingsPlaceWordsCommunityX" = "twitter, novidades, seguir";
 "settingsPlaceWordsCostLimit" = "gastos, orçamento, dinheiro, custo, dólares";
 "settingsPlaceWordsCrewLabels" = "nomes de modelo, chaves de tarefa, títulos curtos, animação da tripulação";
 "settingsPlaceWordsDiagnostics" = "relatórios de falhas, registros, privacidade, compartilhar";

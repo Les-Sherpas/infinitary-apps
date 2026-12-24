@@ -13,7 +13,6 @@ import {
 import type { HostCapabilities } from "@core/index";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
 import { hostPlatform, hostSystemVersion } from "@core/platform";
-import { recordStarPageOpened } from "@core/releaseNotes/starAsk";
 import { writePrivateFile } from "@core/secrets/custody";
 import { readStandIns } from "@core/standIns";
 import { CHOSEN_FILES_MAX } from "@shared/attachments";
@@ -361,14 +360,14 @@ export function registerIpc(options: IpcOptions): void {
       console.warn(`[infinitary] link ${url}: not opened, the system could not open it:`, caught);
       throw caught;
     }
-    // The What's new note's star ask links here: once the person opened the
-    // page, later notes leave the ask out (docs/release-notes.md "The star
-    // ask"). Only this computer's own core keeps it; a window controlling
-    // another computer records nothing there.
-    if (url === STAR_PAGE_URL) {
-      const settings = shell.core()?.services.settings;
-      if (settings) recordStarPageOpened(settings, Date.now());
-    }
+    // The What's new note's star ask and Settings' Community tab link here:
+    // once the person opened the page, later notes leave the ask out
+    // (docs/release-notes.md "The star ask"). The first mate's computer keeps
+    // it; one too old to take it from here, or out of reach, records nothing.
+    if (url === STAR_PAGE_URL)
+      shell.dispatch("inf:star:opened", []).catch((caught: unknown) => {
+        console.warn("[infinitary] the star page's visit was not recorded:", caught);
+      });
     return { ok: true as const };
   });
 

@@ -252,6 +252,8 @@
   "commandSecretsMoveWords": "importieren, übernehmen, umziehen, Automic Vault, .env, Schlüsselbund",
   "commandSettingsAutomation": "Automatisierung öffnen",
   "commandSettingsAutomationWords": "Zeitplan, geplant, wiederkehrend, Erinnerung, pausieren",
+  "commandSettingsCommunity": "Community öffnen",
+  "commandSettingsCommunityWords": "Stern, Discord, Twitter, Chat",
   "commandSettingsFind": "Eine Einstellung finden",
   "commandSettingsFindWords": "suchen, Einstellungen, Optionen",
   "commandSettingsIntegrations": "Integrationen öffnen",

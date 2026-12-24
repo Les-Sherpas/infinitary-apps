@@ -1476,6 +1476,8 @@
 "commandSecretsMoveWords" = "导入, 迁移, 迁入, Automic Vault, .env, 钥匙串";
 "commandSettingsAutomation" = "打开自动化";
 "commandSettingsAutomationWords" = "计划, 定时, 重复, 提醒, 暂停";
+"commandSettingsCommunity" = "打开社区";
+"commandSettingsCommunityWords" = "点星, discord, twitter, 推特, 聊天";
 "commandSettingsFind" = "查找设置项";
 "commandSettingsFindWords" = "搜索, 设置, 偏好设置, 选项";
 "commandSettingsIntegrations" = "打开集成";
@@ -3383,6 +3385,7 @@
 "panelSaidLineOpen" = "打开 %1$@";
 "panelSettingsAppearance" = "外观";
 "panelSettingsAutomation" = "自动化";
+"panelSettingsCommunity" = "社区";
 "panelSettingsDevices" = "设备";
 "panelSettingsGeneral" = "通用";
 "panelSettingsIntegrations" = "集成";
@@ -5739,6 +5742,17 @@
 "settingsCommandStopFailed" = "你的大副已经停止了。";
 "settingsCommandStopTitle" = "没有这个窗口，你的大副也会继续工作";
 "settingsCommandStopping" = "正在停止...";
+"settingsCommunityDiscord" = "Discord";
+"settingsCommunityDiscordLine" = "提问，以及大家在做的东西。";
+"settingsCommunityDiscordOpen" = "打开 Discord";
+"settingsCommunityGitHub" = "GitHub 上的 Infinitary";
+"settingsCommunityGitHubAsk" = "点一颗星能帮助其他人发现 Infinitary。";
+"settingsCommunityGitHubOpen" = "打开 GitHub";
+"settingsCommunityGitHubStarred" = "你已经点了星。谢谢你。";
+"settingsCommunityGroup" = "GitHub、Discord 和 X";
+"settingsCommunityX" = "X";
+"settingsCommunityXLine" = "最新消息和新版本。";
+"settingsCommunityXOpen" = "打开 X";
 "settingsControllingAway" = "%1$@ 无法联系，所以在你在那里移除之前，它仍会列出这台电脑。";
 "settingsControllingCarriedOn" = "%1$@ 现在只为这台电脑保留一行，即运行其工作的那一行。此窗口继续使用那一行，所以这里没有任何变化。";
 "settingsControllingJoined" = "加入于 %2$@ · %1$@";
@@ -7012,6 +7026,9 @@
 "settingsPlaceMissing" = "这台电脑没有“%1$@”设置。";
 "settingsPlacePath" = "设置 › %1$@ › %2$@";
 "settingsPlaceSection" = "设置 › %1$@";
+"settingsPlaceWordsCommunityDiscord" = "聊天, 提问, 帮助";
+"settingsPlaceWordsCommunityGitHub" = "点星, 开源, 仓库";
+"settingsPlaceWordsCommunityX" = "twitter, 推特, 消息, 关注";
 "settingsPlaceWordsCostLimit" = "花费, 预算, 钱, 费用, 美元";
 "settingsPlaceWordsCrewLabels" = "模型名称, 任务编号, 简短标题, 船员动画";
 "settingsPlaceWordsDiagnostics" = "崩溃报告, 日志, 隐私, 共享";

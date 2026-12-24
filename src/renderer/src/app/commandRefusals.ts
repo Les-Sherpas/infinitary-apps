@@ -571,6 +571,7 @@ const REFUSALS: Readonly<
         ? null
         : m.refuseNoMessageToRevert(),
   "settings.runbooks": () => null,
+  "settings.community": () => null,
   "runbooks.open-folder": (s) =>
     isView(s.thisMac) && !s.thisMac.homeSettings
       ? m.refuseRunbooksFolderOn({ computer: s.thisMac.name })

@@ -1476,6 +1476,8 @@
 "commandSecretsMoveWords" = "インポート, 移行, 取り込み, Automic Vault, .env, キーチェーン";
 "commandSettingsAutomation" = "自動化を開く";
 "commandSettingsAutomationWords" = "スケジュール, 予定, 定期, リマインダー, 一時停止";
+"commandSettingsCommunity" = "コミュニティを開く";
+"commandSettingsCommunityWords" = "スター, discord, twitter, チャット";
 "commandSettingsFind" = "設定項目を探す";
 "commandSettingsFindWords" = "検索, 設定, 環境設定, オプション";
 "commandSettingsIntegrations" = "連携を開く";
@@ -3383,6 +3385,7 @@
 "panelSaidLineOpen" = "%1$@ を開く";
 "panelSettingsAppearance" = "外観";
 "panelSettingsAutomation" = "自動化";
+"panelSettingsCommunity" = "コミュニティ";
 "panelSettingsDevices" = "デバイス";
 "panelSettingsGeneral" = "一般";
 "panelSettingsIntegrations" = "連携";
@@ -5739,6 +5742,17 @@
 "settingsCommandStopFailed" = "一等航海士はすでに停止していました。";
 "settingsCommandStopTitle" = "一等航海士はこのウインドウがなくても作業を続けます";
 "settingsCommandStopping" = "停止中...";
+"settingsCommunityDiscord" = "Discord";
+"settingsCommunityDiscordLine" = "質問や、みんなが作っているもの。";
+"settingsCommunityDiscordOpen" = "Discord を開く";
+"settingsCommunityGitHub" = "GitHub の Infinitary";
+"settingsCommunityGitHubAsk" = "スターを付けると、ほかの人が Infinitary を見つけやすくなります。";
+"settingsCommunityGitHubOpen" = "GitHub を開く";
+"settingsCommunityGitHubStarred" = "スターを付けていただきました。ありがとうございます。";
+"settingsCommunityGroup" = "GitHub、Discord、X";
+"settingsCommunityX" = "X";
+"settingsCommunityXLine" = "ニュースと新しいリリース。";
+"settingsCommunityXOpen" = "X を開く";
 "settingsControllingAway" = "%1$@ と連絡がつかないため、そちらで削除するまで、このコンピューターはそちらの一覧に残ります。";
 "settingsControllingCarriedOn" = "%1$@ はこのコンピューターを 1 行にまとめました。作業を実行している行です。このウインドウはその行で続けるので、ここでは何も変わりません。";
 "settingsControllingJoined" = "%2$@ に参加 · %1$@";
@@ -7012,6 +7026,9 @@
 "settingsPlaceMissing" = "このコンピューターには「%1$@」の設定はありません。";
 "settingsPlacePath" = "設定 › %1$@ › %2$@";
 "settingsPlaceSection" = "設定 › %1$@";
+"settingsPlaceWordsCommunityDiscord" = "チャット, 質問, ヘルプ";
+"settingsPlaceWordsCommunityGitHub" = "スター, オープンソース, リポジトリ";
+"settingsPlaceWordsCommunityX" = "twitter, ニュース, フォロー";
 "settingsPlaceWordsCostLimit" = "支出, 予算, お金, コスト, ドル";
 "settingsPlaceWordsCrewLabels" = "モデル名, タスクキー, 短いタイトル, 乗組員のアニメーション";
 "settingsPlaceWordsDiagnostics" = "クラッシュレポート, ログ, プライバシー, 共有";

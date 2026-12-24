@@ -84,6 +84,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | collector (an organization's OpenTelemetry collector) | kolektor | Masculine, "kolektor OpenTelemetry"; the product keeps its name, OpenTelemetry Collector. |
 | command search | hledání příkazů | |
 | commit | commit | Masculine, plural "commity", as Czech developers say it. |
+| Community (the Settings section) | Komunita | |
 | computer | počítač | Every computer, never "Mac" in a sentence. |
 | concept / finding | pojem / zjištění | |
 | configuration profile (Mac) | konfigurační profil | As macOS Czech names it; its settings payload is the „datová část nastavení“. |

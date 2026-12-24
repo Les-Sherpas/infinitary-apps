@@ -78,6 +78,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | collector (an organization's OpenTelemetry collector) | коллектор | "коллектор OpenTelemetry"; the product keeps its name, OpenTelemetry Collector. |
 | command search | поиск команд | |
 | commit | коммит | Masculine, as Russian developers and GitHub's Russian docs say it. |
+| Community (the Settings section) | Сообщество | |
 | computer | компьютер | Every computer, never "Mac" or "машина" in a sentence. |
 | concept / finding | понятие / вывод | |
 | configuration profile (Mac) | профиль конфигурации | As macOS and the app's policy row name it; its settings payload is the «полезная нагрузка настроек». |

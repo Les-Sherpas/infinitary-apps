@@ -252,6 +252,8 @@
   "commandSecretsMoveWords": "导入, 迁移, 迁入, Automic Vault, .env, 钥匙串",
   "commandSettingsAutomation": "打开自动化",
   "commandSettingsAutomationWords": "计划, 定时, 重复, 提醒, 暂停",
+  "commandSettingsCommunity": "打开社区",
+  "commandSettingsCommunityWords": "点星, discord, twitter, 推特, 聊天",
   "commandSettingsFind": "查找设置项",
   "commandSettingsFindWords": "搜索, 设置, 偏好设置, 选项",
   "commandSettingsIntegrations": "打开集成",

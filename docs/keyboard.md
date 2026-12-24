@@ -142,6 +142,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `call.mute`, Mute or unmute yourself on a call | window, run by the shell page | none: chosen by name (microphone, mic, silence, quiet and voice find it too), or the Mute button, or a tap of the dictation key, during a call (`docs/live-voice.md`, "Mute") |
 | `message.take-back`, Revert your last message | window, run by the shell page | none: chosen by name (revert, undo, take back, unsend, retract and message find it too), or the revert icon beside the newest message |
 | `settings.runbooks`, Open Runbooks; `runbooks.open-folder`, Open your runbooks folder | window, run by the shell page | none: chosen by name |
+| `settings.community`, Open Community | window, run by the shell page | none: chosen by name (star, discord, twitter and chat find it too) |
 | `settings.usage`, Open Usage | window, run by the shell page | none: chosen by name (tokens, models, cost and dollars find it too) |
 | `settings.panels`, Arrange panels | window, run by the shell page | none: chosen by name (rails, layout, order, move, hide and show find it too) |
 | `settings.automation`, Open Automation | window, run by the shell page | none: chosen by name (schedule, recurring, reminder and pause find it too) |
@@ -406,6 +407,7 @@ The main process's own commands, the size keys, are never refused by the page.
   It works from Settings too, and before anything has been said it opens the conversation empty.
 - `message.take-back`, Revert your last message, takes back the newest message while it may be, as the revert icon beside it does (`docs/composer.md` "Taking back").
   It refuses past one minute after the message was sent, once it is taken back, and on a view of another Mac whose changes are off.
+- `settings.community`, Open Community, opens Settings at its Community tab with focus on its first button; it works from Settings too, and from a window controlling another computer (`docs/release-notes.md`, "The star ask").
 - `settings.usage`, Open Usage, opens Settings at its Usage tab with focus on the unit switch; it works from Settings too (`docs/usage.md`).
 - `settings.panels`, Arrange panels, opens Settings at its Panels tab with focus on its rows' stop ("Lists and Settings"); it works from Settings too, and on a Mac that controls another it arranges that Mac's own layout (`docs/view.md`, "Settings on a view").
 - `settings.automation`, Open Automation, opens Settings at its Automation tab with focus on New automation; it works from Settings too (`docs/automation.md`).

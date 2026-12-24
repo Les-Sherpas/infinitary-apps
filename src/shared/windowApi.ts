@@ -172,7 +172,7 @@ import type {
   RoutingSettings,
 } from "./quota";
 import type { ReadArgs, ReadGrant, ReadName, ReadResult } from "./reads";
-import type { ReleaseNotesView, ShownReleaseNote } from "./releaseTracking";
+import type { ReleaseNotesView, ShownReleaseNote, StarView } from "./releaseTracking";
 import type {
   PackageUpdateAddressQuestion,
   RemoteLoginAddAnswer,
@@ -1266,6 +1266,10 @@ export type FirstmateApi = {
     /** Brings a shown note forward: the one for `version`, or else the newest that listed changes. */
     show: (version: string | null) => Promise<ShownReleaseNote & { open: boolean }>;
     onChange: (listener: (view: ReleaseNotesView) => void) => () => void;
+  };
+  /** The star on the project, for Settings → Community (docs/release-notes.md "The star ask"). */
+  star: {
+    get: () => Promise<StarView>;
   };
   /** Cards shared as links (docs/card-links.md): the first mate's computer builds, seals and sends each copy. */
   cardLinks: {

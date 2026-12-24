@@ -1710,6 +1710,8 @@
     <string name="commandSecretsMoveWords">가져오기, 이전, 옮기기, Automic Vault, .env, 키체인</string>
     <string name="commandSettingsAutomation">자동화 열기</string>
     <string name="commandSettingsAutomationWords">예약, 예약됨, 반복, 알림, 일시 정지</string>
+    <string name="commandSettingsCommunity">커뮤니티 열기</string>
+    <string name="commandSettingsCommunityWords">별, discord, 디스코드, 트위터, 채팅</string>
     <string name="commandSettingsFind">설정 항목 찾기</string>
     <string name="commandSettingsFindWords">검색, 설정, 환경설정, 옵션</string>
     <string name="commandSettingsIntegrations">연동 열기</string>
@@ -3779,6 +3781,7 @@
     <string name="panelSaidLineOpen">%1$s 열기</string>
     <string name="panelSettingsAppearance">모양</string>
     <string name="panelSettingsAutomation">자동화</string>
+    <string name="panelSettingsCommunity">커뮤니티</string>
     <string name="panelSettingsDevices">기기</string>
     <string name="panelSettingsGeneral">일반</string>
     <string name="panelSettingsIntegrations">연동</string>
@@ -6429,6 +6432,17 @@
     <string name="settingsCommandStopFailed">일등항해사는 이미 멈춰 있었어요.</string>
     <string name="settingsCommandStopTitle">일등항해사는 이 창 없이도 계속 일해요</string>
     <string name="settingsCommandStopping">중지하는 중...</string>
+    <string name="settingsCommunityDiscord">Discord</string>
+    <string name="settingsCommunityDiscordLine">질문, 그리고 사람들이 만드는 것.</string>
+    <string name="settingsCommunityDiscordOpen">Discord 열기</string>
+    <string name="settingsCommunityGitHub">GitHub의 Infinitary</string>
+    <string name="settingsCommunityGitHubAsk">별을 누르면 다른 사람이 Infinitary를 찾는 데 도움이 돼요.</string>
+    <string name="settingsCommunityGitHubOpen">GitHub 열기</string>
+    <string name="settingsCommunityGitHubStarred">별을 눌러 주셨어요. 고마워요.</string>
+    <string name="settingsCommunityGroup">GitHub, Discord, X</string>
+    <string name="settingsCommunityX">X</string>
+    <string name="settingsCommunityXLine">소식과 새 릴리스.</string>
+    <string name="settingsCommunityXOpen">X 열기</string>
     <string name="settingsControllingAway">%1$s에 연락이 닿지 않아서, 그곳에서 제거할 때까지 이 컴퓨터가 목록에 남아 있어요.</string>
     <string name="settingsControllingCarriedOn">이제 %1$s에는 이 컴퓨터의 행이 하나만 있어요. 작업을 실행하는 행이에요. 이 창은 그 행으로 계속하니, 여기서는 바뀐 게 없어요.</string>
     <string name="settingsControllingJoined">%2$s 참여 · %1$s</string>
@@ -7798,6 +7812,9 @@
     <string name="settingsPlaceMissing">이 컴퓨터에는 ‘%1$s’ 설정이 없습니다.</string>
     <string name="settingsPlacePath">설정 › %1$s › %2$s</string>
     <string name="settingsPlaceSection">설정 › %1$s</string>
+    <string name="settingsPlaceWordsCommunityDiscord">채팅, 질문, 도움말</string>
+    <string name="settingsPlaceWordsCommunityGitHub">별, 오픈 소스, 저장소</string>
+    <string name="settingsPlaceWordsCommunityX">트위터, 소식, 팔로우</string>
     <string name="settingsPlaceWordsCostLimit">지출, 예산, 돈, 비용, 달러</string>
     <string name="settingsPlaceWordsCrewLabels">모델 이름, 작업 키, 짧은 제목, 선원 애니메이션</string>
     <string name="settingsPlaceWordsDiagnostics">충돌 보고서, 로그, 개인정보, 공유</string>

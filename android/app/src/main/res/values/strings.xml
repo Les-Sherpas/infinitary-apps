@@ -1787,6 +1787,8 @@
     <string name="commandSecretsMoveWords">import, bring, migrate, Automic Vault, .env, Keychain</string>
     <string name="commandSettingsAutomation">Open Automation</string>
     <string name="commandSettingsAutomationWords">schedule, scheduled, recurring, reminder, pause</string>
+    <string name="commandSettingsCommunity">Open Community</string>
+    <string name="commandSettingsCommunityWords">star, discord, twitter, chat</string>
     <string name="commandSettingsFind">Find a setting</string>
     <string name="commandSettingsFindWords">search, settings, preferences, options</string>
     <string name="commandSettingsIntegrations">Open Integrations</string>
@@ -3910,6 +3912,7 @@
     <string name="panelSaidLineOpen">Open %1$s</string>
     <string name="panelSettingsAppearance">Appearance</string>
     <string name="panelSettingsAutomation">Automation</string>
+    <string name="panelSettingsCommunity">Community</string>
     <string name="panelSettingsDevices">Devices</string>
     <string name="panelSettingsGeneral">General</string>
     <string name="panelSettingsIntegrations">Integrations</string>
@@ -6658,6 +6661,17 @@
     <string name="settingsCommandStopFailed">Your first mate had already stopped.</string>
     <string name="settingsCommandStopTitle">Your first mate keeps working without this window</string>
     <string name="settingsCommandStopping">Stopping...</string>
+    <string name="settingsCommunityDiscord">Discord</string>
+    <string name="settingsCommunityDiscordLine">Questions, and what people build.</string>
+    <string name="settingsCommunityDiscordOpen">Open Discord</string>
+    <string name="settingsCommunityGitHub">Infinitary on GitHub</string>
+    <string name="settingsCommunityGitHubAsk">A star helps other people find Infinitary.</string>
+    <string name="settingsCommunityGitHubOpen">Open GitHub</string>
+    <string name="settingsCommunityGitHubStarred">You starred it. Thank you.</string>
+    <string name="settingsCommunityGroup">GitHub, Discord and X</string>
+    <string name="settingsCommunityX">X</string>
+    <string name="settingsCommunityXLine">News and new releases.</string>
+    <string name="settingsCommunityXOpen">Open X</string>
     <string name="settingsControllingAway">%1$s is out of reach, so it lists this computer until you remove it there.</string>
     <string name="settingsControllingCarriedOn">%1$s keeps one row for this computer now, the one that runs its work. This window carries on with that row, so nothing changed here.</string>
     <string name="settingsControllingJoined">joined %2$s · %1$s</string>
@@ -8059,6 +8073,9 @@
     <string name="settingsPlaceMissing">This computer has no “%1$s” setting.</string>
     <string name="settingsPlacePath">Settings › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Settings › %1$s</string>
+    <string name="settingsPlaceWordsCommunityDiscord">chat, questions, help</string>
+    <string name="settingsPlaceWordsCommunityGitHub">star, open source, repository</string>
+    <string name="settingsPlaceWordsCommunityX">twitter, news, follow</string>
     <string name="settingsPlaceWordsCostLimit">spending, budget, money, cost, dollars</string>
     <string name="settingsPlaceWordsCrewLabels">model names, task keys, short titles, crew animation</string>
     <string name="settingsPlaceWordsDiagnostics">crash reports, logs, privacy, sharing</string>

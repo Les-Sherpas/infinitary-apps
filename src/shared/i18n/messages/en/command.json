@@ -252,6 +252,8 @@
   "commandSecretsMoveWords": "import, bring, migrate, Automic Vault, .env, Keychain",
   "commandSettingsAutomation": "Open Automation",
   "commandSettingsAutomationWords": "schedule, scheduled, recurring, reminder, pause",
+  "commandSettingsCommunity": "Open Community",
+  "commandSettingsCommunityWords": "star, discord, twitter, chat",
   "commandSettingsFind": "Find a setting",
   "commandSettingsFindWords": "search, settings, preferences, options",
   "commandSettingsIntegrations": "Open Integrations",

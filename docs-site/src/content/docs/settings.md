@@ -37,6 +37,7 @@ Words such as inbox, theme or spending find the setting even where its name lack
 | **Integrations** | Your GitHub, GitLab and Bitbucket sign-ins, services you connect such as Google, and what each may do without asking you | [Integrations](/integrations/) |
 | **Secrets** | Values your crew uses but never sees, and the sites you signed in to in a task's browser | [Secrets](/secrets/) |
 | **Devices** | Your other computers and phones, and how they find the computer where your first mate lives | [Your other computers](/your-other-computers/), [iPhone and iPad](/iphone-and-ipad/) |
+| **Community** | The project on GitHub, Discord and X | [Below](#community) |
 
 On a computer that controls your first mate from elsewhere, Appearance, Keyboard and Panels belong to that computer, and the other sections to the computer where your first mate lives.
 See [Your other computers](/your-other-computers/).
@@ -163,3 +164,14 @@ A runbook is written guidance your first mate and crew follow for a kind of work
 
 [What you can ask for](/what-you-can-ask-for/) shows some of the work built-in runbooks guide, such as lessons and small projects for fun.
 See [Runbooks](/runbooks/).
+
+## Community
+
+Community has the places where people who use Infinitary meet.
+Each button opens a page in your browser.
+
+- **Star on GitHub** opens the project's page, where you can star it yourself.
+  Infinitary never stars anything for you.
+  If you signed in to GitHub in Infinitary, it asks GitHub, at most once a day, whether you starred the project, and says so here once you have.
+- **Open Discord** opens an invite to the project's Discord, for questions and what people build.
+- **Open X** opens the project's account on X, for news and new releases.

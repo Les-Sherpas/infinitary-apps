@@ -1941,6 +1941,8 @@
     <string name="commandSecretsMoveWords">import, přenést, migrovat, Automic Vault, .env, Klíčenka</string>
     <string name="commandSettingsAutomation">Otevřít Automatizaci</string>
     <string name="commandSettingsAutomationWords">rozvrh, naplánované, opakované, připomenutí, pozastavit</string>
+    <string name="commandSettingsCommunity">Otevřít Komunitu</string>
+    <string name="commandSettingsCommunityWords">hvězdička, discord, twitter, chat</string>
     <string name="commandSettingsFind">Najít nastavení</string>
     <string name="commandSettingsFindWords">hledat, nastavení, předvolby, možnosti</string>
     <string name="commandSettingsIntegrations">Otevřít Integrace</string>
@@ -4172,6 +4174,7 @@
     <string name="panelSaidLineOpen">Otevřít %1$s</string>
     <string name="panelSettingsAppearance">Vzhled</string>
     <string name="panelSettingsAutomation">Automatizace</string>
+    <string name="panelSettingsCommunity">Komunita</string>
     <string name="panelSettingsDevices">Zařízení</string>
     <string name="panelSettingsGeneral">Obecné</string>
     <string name="panelSettingsIntegrations">Integrace</string>
@@ -7116,6 +7119,17 @@
     <string name="settingsCommandStopFailed">Váš první důstojník už byl zastavený.</string>
     <string name="settingsCommandStopTitle">Váš první důstojník pracuje dál i bez tohoto okna</string>
     <string name="settingsCommandStopping">Zastavuje se...</string>
+    <string name="settingsCommunityDiscord">Discord</string>
+    <string name="settingsCommunityDiscordLine">Otázky a to, co lidé tvoří.</string>
+    <string name="settingsCommunityDiscordOpen">Otevřít Discord</string>
+    <string name="settingsCommunityGitHub">Infinitary na GitHubu</string>
+    <string name="settingsCommunityGitHubAsk">Hvězdička pomáhá ostatním najít Infinitary.</string>
+    <string name="settingsCommunityGitHubOpen">Otevřít GitHub</string>
+    <string name="settingsCommunityGitHubStarred">Hvězdička od vás už tam je. Děkujeme.</string>
+    <string name="settingsCommunityGroup">GitHub, Discord a X</string>
+    <string name="settingsCommunityX">X</string>
+    <string name="settingsCommunityXLine">Novinky a nová vydání.</string>
+    <string name="settingsCommunityXOpen">Otevřít X</string>
     <string name="settingsControllingAway">Počítač %1$s je mimo dosah, takže tento počítač ponechá ve svém seznamu, dokud ho tam neodeberete.</string>
     <string name="settingsControllingCarriedOn">Počítač %1$s teď pro tento počítač vede jeden řádek – ten, který spouští jeho práci. Toto okno pokračuje s tímto řádkem, takže se tu nic nezměnilo.</string>
     <string name="settingsControllingJoined">připojen %2$s · %1$s</string>
@@ -8581,6 +8595,9 @@
     <string name="settingsPlaceMissing">Tento počítač nemá nastavení „%1$s“.</string>
     <string name="settingsPlacePath">Nastavení › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Nastavení › %1$s</string>
+    <string name="settingsPlaceWordsCommunityDiscord">chat, otázky, pomoc</string>
+    <string name="settingsPlaceWordsCommunityGitHub">hvězdička, open source, repozitář</string>
+    <string name="settingsPlaceWordsCommunityX">twitter, novinky, sledovat</string>
     <string name="settingsPlaceWordsCostLimit">výdaje, rozpočet, peníze, náklady, dolary</string>
     <string name="settingsPlaceWordsCrewLabels">názvy modelů, zkratky úkolů, krátké názvy, animace posádky</string>
     <string name="settingsPlaceWordsDiagnostics">hlášení o pádech, logy, soukromí, sdílení</string>

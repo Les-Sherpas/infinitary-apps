@@ -1941,6 +1941,8 @@
     <string name="commandSecretsMoveWords">import, przenieś, migracja, Automic Vault, .env, Keychain, pęk kluczy</string>
     <string name="commandSettingsAutomation">Otwórz Automatyzację</string>
     <string name="commandSettingsAutomationWords">harmonogram, zaplanowane, cykliczne, przypomnienie, pauza</string>
+    <string name="commandSettingsCommunity">Otwórz Społeczność</string>
+    <string name="commandSettingsCommunityWords">gwiazdka, discord, twitter, czat</string>
     <string name="commandSettingsFind">Znajdź ustawienie</string>
     <string name="commandSettingsFindWords">szukaj, ustawienia, preferencje, opcje</string>
     <string name="commandSettingsIntegrations">Otwórz Integracje</string>
@@ -4172,6 +4174,7 @@
     <string name="panelSaidLineOpen">Otwórz panel %1$s</string>
     <string name="panelSettingsAppearance">Wygląd</string>
     <string name="panelSettingsAutomation">Automatyzacja</string>
+    <string name="panelSettingsCommunity">Społeczność</string>
     <string name="panelSettingsDevices">Urządzenia</string>
     <string name="panelSettingsGeneral">Ogólne</string>
     <string name="panelSettingsIntegrations">Integracje</string>
@@ -7116,6 +7119,17 @@
     <string name="settingsCommandStopFailed">Twój pierwszy oficer był już zatrzymany.</string>
     <string name="settingsCommandStopTitle">Twój pierwszy oficer pracuje dalej bez tego okna</string>
     <string name="settingsCommandStopping">Zatrzymywanie...</string>
+    <string name="settingsCommunityDiscord">Discord</string>
+    <string name="settingsCommunityDiscordLine">Pytania i to, co ludzie tworzą.</string>
+    <string name="settingsCommunityDiscordOpen">Otwórz Discord</string>
+    <string name="settingsCommunityGitHub">Infinitary na GitHubie</string>
+    <string name="settingsCommunityGitHubAsk">Gwiazdka pomaga innym znaleźć Infinitary.</string>
+    <string name="settingsCommunityGitHubOpen">Otwórz GitHub</string>
+    <string name="settingsCommunityGitHubStarred">Gwiazdka od ciebie już tam jest. Dziękujemy.</string>
+    <string name="settingsCommunityGroup">GitHub, Discord i X</string>
+    <string name="settingsCommunityX">X</string>
+    <string name="settingsCommunityXLine">Nowości i nowe wydania.</string>
+    <string name="settingsCommunityXOpen">Otwórz X</string>
     <string name="settingsControllingAway">Komputer %1$s jest poza zasięgiem, więc ten komputer pozostanie na jego liście, dopóki go tam nie usuniesz.</string>
     <string name="settingsControllingCarriedOn">Komputer %1$s ma teraz jeden wiersz dla tego komputera – ten, który wykonuje jego pracę. To okno działa dalej z tym wierszem, więc nic się tu nie zmieniło.</string>
     <string name="settingsControllingJoined">połączono %2$s · %1$s</string>
@@ -8581,6 +8595,9 @@
     <string name="settingsPlaceMissing">Ten komputer nie ma ustawienia „%1$s”.</string>
     <string name="settingsPlacePath">Ustawienia › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Ustawienia › %1$s</string>
+    <string name="settingsPlaceWordsCommunityDiscord">czat, pytania, pomoc</string>
+    <string name="settingsPlaceWordsCommunityGitHub">gwiazdka, otwarte oprogramowanie, repozytorium</string>
+    <string name="settingsPlaceWordsCommunityX">twitter, nowości, obserwuj</string>
     <string name="settingsPlaceWordsCostLimit">wydatki, budżet, pieniądze, koszt, dolary</string>
     <string name="settingsPlaceWordsCrewLabels">nazwy modeli, numery zadań, krótkie tytuły, animacja załogi</string>
     <string name="settingsPlaceWordsDiagnostics">raporty o awariach, logi, prywatność, udostępnianie</string>

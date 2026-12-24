@@ -1752,4 +1752,27 @@ describe("the core, driven with no Electron in the process", () => {
       await core.dispatch("inf:settings:notifications:set", [previous]);
     }
   });
+
+  // INF-17153: Settings' Community tab. Opening the page is no star; only GitHub's answer is.
+  it("keeps the first visit to the project's page, and says starred only once GitHub showed a star", async () => {
+    const { settings } = core.services;
+    const before = settings.getReleaseTracking();
+    try {
+      settings.setReleaseTracking({ ...before, starAsk: undefined });
+      await core.dispatch("inf:star:opened", []);
+      const openedAt = settings.getReleaseTracking().starAsk?.openedAt;
+      expect(openedAt).toEqual(expect.any(Number));
+      await core.dispatch("inf:star:opened", []);
+      expect(settings.getReleaseTracking().starAsk?.openedAt).toBe(openedAt);
+      expect(await core.dispatch("inf:star:get", [])).toEqual({ starred: false });
+
+      settings.setReleaseTracking({
+        ...before,
+        starAsk: { shownAt: [], openedAt: null, star: { starred: true, readAt: 1 } },
+      });
+      expect(await core.dispatch("inf:star:get", [])).toEqual({ starred: true });
+    } finally {
+      settings.setReleaseTracking(before);
+    }
+  });
 });

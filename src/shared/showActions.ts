@@ -21,6 +21,7 @@ export const SETTINGS_SECTION_NAMES = {
   integrations: "Integrations",
   secrets: "Secrets",
   devices: "Devices",
+  community: "Community",
   observe: "Observe",
 } as const;
 

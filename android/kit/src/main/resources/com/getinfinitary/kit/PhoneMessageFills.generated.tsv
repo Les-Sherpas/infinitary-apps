@@ -1552,6 +1552,8 @@ commandSecretsMove
 commandSecretsMoveWords		
 commandSettingsAutomation		
 commandSettingsAutomationWords		
+commandSettingsCommunity		
+commandSettingsCommunityWords		
 commandSettingsFind		
 commandSettingsFindWords		
 commandSettingsIntegrations		
@@ -3513,6 +3515,7 @@ panelRetry
 panelSaidLineOpen	panelTitle	
 panelSettingsAppearance		
 panelSettingsAutomation		
+panelSettingsCommunity		
 panelSettingsDevices		
 panelSettingsGeneral		
 panelSettingsIntegrations		
@@ -5967,6 +5970,17 @@ settingsCommandStopDescription
 settingsCommandStopFailed		
 settingsCommandStopTitle		
 settingsCommandStopping		
+settingsCommunityDiscord		
+settingsCommunityDiscordLine		
+settingsCommunityDiscordOpen		
+settingsCommunityGitHub		
+settingsCommunityGitHubAsk		
+settingsCommunityGitHubOpen		
+settingsCommunityGitHubStarred		
+settingsCommunityGroup		
+settingsCommunityX		
+settingsCommunityXLine		
+settingsCommunityXOpen		
 settingsControllingAway	name	
 settingsControllingCarriedOn	name	
 settingsControllingJoined	address,when	
@@ -7272,6 +7286,9 @@ settingsPhoneUseOnThere	home
 settingsPlaceMissing	setting	
 settingsPlacePath	section,setting	
 settingsPlaceSection	section	
+settingsPlaceWordsCommunityDiscord		
+settingsPlaceWordsCommunityGitHub		
+settingsPlaceWordsCommunityX		
 settingsPlaceWordsCostLimit		
 settingsPlaceWordsCrewLabels		
 settingsPlaceWordsDiagnostics		

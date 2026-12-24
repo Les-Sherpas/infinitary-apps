@@ -1476,6 +1476,8 @@
 "commandSecretsMoveWords" = "importieren, übernehmen, umziehen, Automic Vault, .env, Schlüsselbund";
 "commandSettingsAutomation" = "Automatisierung öffnen";
 "commandSettingsAutomationWords" = "Zeitplan, geplant, wiederkehrend, Erinnerung, pausieren";
+"commandSettingsCommunity" = "Community öffnen";
+"commandSettingsCommunityWords" = "Stern, Discord, Twitter, Chat";
 "commandSettingsFind" = "Eine Einstellung finden";
 "commandSettingsFindWords" = "suchen, Einstellungen, Optionen";
 "commandSettingsIntegrations" = "Integrationen öffnen";
@@ -3383,6 +3385,7 @@
 "panelSaidLineOpen" = "%1$@ öffnen";
 "panelSettingsAppearance" = "Erscheinungsbild";
 "panelSettingsAutomation" = "Automatisierung";
+"panelSettingsCommunity" = "Community";
 "panelSettingsDevices" = "Geräte";
 "panelSettingsGeneral" = "Allgemein";
 "panelSettingsIntegrations" = "Integrationen";
@@ -5739,6 +5742,17 @@
 "settingsCommandStopFailed" = "Dein erster Offizier war bereits gestoppt.";
 "settingsCommandStopTitle" = "Dein erster Offizier arbeitet ohne dieses Fenster weiter";
 "settingsCommandStopping" = "Wird gestoppt ...";
+"settingsCommunityDiscord" = "Discord";
+"settingsCommunityDiscordLine" = "Fragen, und was andere bauen.";
+"settingsCommunityDiscordOpen" = "Discord öffnen";
+"settingsCommunityGitHub" = "Infinitary auf GitHub";
+"settingsCommunityGitHubAsk" = "Ein Stern hilft anderen, Infinitary zu finden.";
+"settingsCommunityGitHubOpen" = "GitHub öffnen";
+"settingsCommunityGitHubStarred" = "Du hast es mit einem Stern markiert. Danke.";
+"settingsCommunityGroup" = "GitHub, Discord und X";
+"settingsCommunityX" = "X";
+"settingsCommunityXLine" = "Neuigkeiten und neue Releases.";
+"settingsCommunityXOpen" = "X öffnen";
 "settingsControllingAway" = "%1$@ ist außer Reichweite, daher führt er diesen Computer weiter auf, bis du ihn dort entfernst.";
 "settingsControllingCarriedOn" = "%1$@ führt diesen Computer jetzt in einer Zeile, der, die seine Arbeit ausführt. Dieses Fenster macht mit dieser Zeile weiter, also hat sich hier nichts geändert.";
 "settingsControllingJoined" = "beigetreten %2$@ · %1$@";
@@ -7012,6 +7026,9 @@
 "settingsPlaceMissing" = "Auf diesem Computer gibt es die Einstellung „%1$@“ nicht.";
 "settingsPlacePath" = "Einstellungen › %1$@ › %2$@";
 "settingsPlaceSection" = "Einstellungen › %1$@";
+"settingsPlaceWordsCommunityDiscord" = "Chat, Fragen, Hilfe";
+"settingsPlaceWordsCommunityGitHub" = "Stern, Open Source, Repository";
+"settingsPlaceWordsCommunityX" = "Twitter, Neuigkeiten, folgen";
 "settingsPlaceWordsCostLimit" = "Ausgaben, Budget, Geld, Kosten, Dollar";
 "settingsPlaceWordsCrewLabels" = "Modellnamen, Aufgabenkürzel, Kurztitel, Crew-Animation";
 "settingsPlaceWordsDiagnostics" = "Absturzberichte, Protokolle, Datenschutz, Teilen";

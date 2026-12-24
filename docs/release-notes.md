@@ -247,17 +247,24 @@ A run from source on the person's own data records nothing, since its package.js
 ## The star ask
 
 The captain's INF-6429 choices: a note that lists changes may carry one panel after the highlights, before the full list, asking the person to star the project on GitHub (`src/core/releaseNotes/starAsk.ts`).
-It is never a card, toast or setting of its own, and it offers no reward.
+Settings' Community tab holds the same ask as a standing row, by the captain's INF-17153 reply.
+Nothing else asks: it is never a card, toast or reminder, and it offers no reward.
 
-- **When it shows** (`starAskDue`).
+- **The Community tab** (`src/renderer/src/settings/CommunityTab.tsx`).
+  One group of three rows, GitHub, Discord and X, each with a button that opens its address in the browser; the three addresses are fixed in `src/shared/releaseTracking.ts`.
+  The GitHub row asks for a star until the person's github.com sign-in shows one, then says so quietly and its button reads Open GitHub.
+  It reads the star when it opens (`inf:star:get`), and a window controlling another computer reads that computer's; one that cannot answer leaves the ask.
+  The tab has no limits of its own, and showing it counts as no show of the note's ask.
+- **When the note's ask shows** (`starAskDue`).
   Only on a note that lists changes, once the person's crew has finished three tasks (`firstRun.thirdCrewmateDoneAt`), at most three times and 30 or more days after the last.
   It stops for good once the person's github.com sign-in shows a star, or once they opened the project's page.
   With a github.com sign-in on file and no answer read yet, the note goes without it.
 - **What the button does.**
   It is a plain link to `https://github.com/infinitary-labs/infinitary-apps`, where the person stars it themselves; the app never stars anything, since GitHub forbids automated starring.
-  Opening that address from a window of the computer that keeps the record stamps `starAsk.openedAt` (`src/main/ipc/index.ts`); a window controlling another computer, and the phone, record nothing.
+  Opening that address from any window, from a note or from the Community tab, stamps `starAsk.openedAt` on the first mate's computer (`src/main/ipc/index.ts`, `inf:star:opened`); the phone, and a window whose first mate's computer is out of reach or too old to take it, record nothing.
 - **The star read** (`StarRead`, `src/core/forge/starRead.ts`).
-  Each time the github.com sign-in's health turns ok, as it does at each start, the app asks GitHub `GET /user/starred/infinitary-labs/infinitary-apps` through that sign-in, at most once a day and only while the ask could still show.
+  Each time the github.com sign-in's health turns ok, as it does at each start, and each time the Community tab opens, the app asks GitHub `GET /user/starred/infinitary-labs/infinitary-apps` through that sign-in, for at most one answer a day and never again once it showed a star.
+  A visit to the page stops the note's ask but not the read, so the tab can say the star is there.
   204 is starred and 404 is not; any other answer or a failure keeps the last one.
   The answer waits on the record for the next note, which is built offline; nothing reaches Infinitary's makers.
 - **The record.**

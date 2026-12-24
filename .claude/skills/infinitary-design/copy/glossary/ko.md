@@ -64,6 +64,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | collector (an organization's OpenTelemetry collector) | 컬렉터 | "OpenTelemetry Collector" stays as written when it names the product. |
 | command search | 명령 검색 | |
 | commit | 커밋 | GitHub's Korean docs |
+| Community (the Settings section) | 커뮤니티 | |
 | computer | 컴퓨터 | For every computer, Mac, Linux or Windows |
 | concept / finding | 개념 / 발견 | As the card references already say |
 | configuration profile (Mac) | 구성 프로파일 | As the app's Set by your organization rows name it. |

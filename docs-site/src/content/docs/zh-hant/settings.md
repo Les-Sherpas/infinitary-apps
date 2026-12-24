@@ -3,7 +3,7 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "08a7ecd211af637e"
+    "fa7766497e357b7a"
   "#general":
     "abc9ece81fe48be8"
   "#appearance":
@@ -16,6 +16,8 @@ source:
     "ce8c318fad843683"
   "#runbooks":
     "c087bb55ce4698c1"
+  "#community":
+    "b030fdf21243bce5"
 title: 設定
 description: 設定的每個部分裡有什麼；這裡說明「一般」和「外觀」，其他部分附上連結。
 ---
@@ -54,6 +56,7 @@ description: 設定的每個部分裡有什麼；這裡說明「一般」和「�
 | **整合** | 你的 GitHub、GitLab 和 Bitbucket 登入、你連接的服務（例如 Google），以及每一項不必問你就能做什麼 | [整合](/zh-hant/integrations/) |
 | **機密** | 船員會使用但永遠看不到的值，以及你在任務的瀏覽器裡登入過的網站 | [機密](/zh-hant/secrets/) |
 | **裝置** | 你的其他電腦和手機，以及它們怎麼找到大副所在的電腦 | [你的其他電腦](/zh-hant/your-other-computers/)、[iPhone 和 iPad](/zh-hant/iphone-and-ipad/) |
+| **社群** | 專案在 GitHub、Discord 和 X 上的頁面 | [見下方](#community) |
 
 在從別處控制大副的電腦上，外觀、鍵盤和面板屬於那台電腦，其他部分則屬於大副所在的電腦。
 請看 [你的其他電腦](/zh-hant/your-other-computers/)。
@@ -182,3 +185,14 @@ Infinitary 的某些部分仍然會顯示英文。
 
 [你可以請它做什麼](/zh-hant/what-you-can-ask-for/) 列出了一些由內建作業手冊引導的工作，例如課程和好玩的小專案。
 請看 [作業手冊](/zh-hant/runbooks/)。
+
+## 社群 {#community}
+
+「社群」列出使用 Infinitary 的人相聚的地方。
+每個按鈕都會在瀏覽器中開啟一個頁面。
+
+- **在 GitHub 上點星** 會開啟專案頁面，由你自己在那裡點星。
+  Infinitary 絕不會替你點星。
+  如果你在 Infinitary 中登入了 GitHub，它每天最多向 GitHub 詢問一次你是否給專案點了星，點了之後會在這裡顯示。
+- **開啟 Discord** 會開啟專案 Discord 的邀請，供提問和分享大家的作品。
+- **開啟 X** 會開啟專案在 X 上的帳號，查看消息和新版本。

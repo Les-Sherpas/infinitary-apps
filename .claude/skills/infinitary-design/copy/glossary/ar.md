@@ -71,6 +71,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | collector (an organization's OpenTelemetry collector) | مُجمِّع | "مُجمِّع OpenTelemetry"; the product's own name "OpenTelemetry Collector" stays as written. |
 | command search | البحث في الأوامر | |
 | commit | إيداع | The usual Arabic Git term; "مودَعة" for committed and "غير مودَعة" for changes not committed, never a form of "التزام". |
+| Community (the Settings section) | المجتمع | |
 | computer | حاسوب | Plural "حواسيب"; used for every computer, a Mac included ("حاسوب Mac"), never "كمبيوتر", "جهاز Mac" or "خادم". A quote of the system's own words keeps them, such as Windows' "حماية Windows لجهاز الكمبيوتر الخاص بك". |
 | concept / finding | مفهوم / نتيجة | As the card references already say; "نتيجة" is feminine. |
 | configuration profile (Mac) | ملف تعريف التهيئة | As Settings names its source; its settings payload is "حمولة الإعدادات". |

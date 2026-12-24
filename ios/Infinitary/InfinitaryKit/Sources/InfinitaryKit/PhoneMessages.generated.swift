@@ -1558,6 +1558,8 @@ public enum PhoneMessages {
     public static func `commandSecretsMoveWords`() -> String { PhoneWords.format("commandSecretsMoveWords", []) }
     public static func `commandSettingsAutomation`() -> String { PhoneWords.format("commandSettingsAutomation", []) }
     public static func `commandSettingsAutomationWords`() -> String { PhoneWords.format("commandSettingsAutomationWords", []) }
+    public static func `commandSettingsCommunity`() -> String { PhoneWords.format("commandSettingsCommunity", []) }
+    public static func `commandSettingsCommunityWords`() -> String { PhoneWords.format("commandSettingsCommunityWords", []) }
     public static func `commandSettingsFind`() -> String { PhoneWords.format("commandSettingsFind", []) }
     public static func `commandSettingsFindWords`() -> String { PhoneWords.format("commandSettingsFindWords", []) }
     public static func `commandSettingsIntegrations`() -> String { PhoneWords.format("commandSettingsIntegrations", []) }
@@ -3519,6 +3521,7 @@ public enum PhoneMessages {
     public static func `panelSaidLineOpen`(`panelTitle`: String) -> String { PhoneWords.format("panelSaidLineOpen", [`panelTitle`]) }
     public static func `panelSettingsAppearance`() -> String { PhoneWords.format("panelSettingsAppearance", []) }
     public static func `panelSettingsAutomation`() -> String { PhoneWords.format("panelSettingsAutomation", []) }
+    public static func `panelSettingsCommunity`() -> String { PhoneWords.format("panelSettingsCommunity", []) }
     public static func `panelSettingsDevices`() -> String { PhoneWords.format("panelSettingsDevices", []) }
     public static func `panelSettingsGeneral`() -> String { PhoneWords.format("panelSettingsGeneral", []) }
     public static func `panelSettingsIntegrations`() -> String { PhoneWords.format("panelSettingsIntegrations", []) }
@@ -5973,6 +5976,17 @@ public enum PhoneMessages {
     public static func `settingsCommandStopFailed`() -> String { PhoneWords.format("settingsCommandStopFailed", []) }
     public static func `settingsCommandStopTitle`() -> String { PhoneWords.format("settingsCommandStopTitle", []) }
     public static func `settingsCommandStopping`() -> String { PhoneWords.format("settingsCommandStopping", []) }
+    public static func `settingsCommunityDiscord`() -> String { PhoneWords.format("settingsCommunityDiscord", []) }
+    public static func `settingsCommunityDiscordLine`() -> String { PhoneWords.format("settingsCommunityDiscordLine", []) }
+    public static func `settingsCommunityDiscordOpen`() -> String { PhoneWords.format("settingsCommunityDiscordOpen", []) }
+    public static func `settingsCommunityGitHub`() -> String { PhoneWords.format("settingsCommunityGitHub", []) }
+    public static func `settingsCommunityGitHubAsk`() -> String { PhoneWords.format("settingsCommunityGitHubAsk", []) }
+    public static func `settingsCommunityGitHubOpen`() -> String { PhoneWords.format("settingsCommunityGitHubOpen", []) }
+    public static func `settingsCommunityGitHubStarred`() -> String { PhoneWords.format("settingsCommunityGitHubStarred", []) }
+    public static func `settingsCommunityGroup`() -> String { PhoneWords.format("settingsCommunityGroup", []) }
+    public static func `settingsCommunityX`() -> String { PhoneWords.format("settingsCommunityX", []) }
+    public static func `settingsCommunityXLine`() -> String { PhoneWords.format("settingsCommunityXLine", []) }
+    public static func `settingsCommunityXOpen`() -> String { PhoneWords.format("settingsCommunityXOpen", []) }
     public static func `settingsControllingAway`(`name`: String) -> String { PhoneWords.format("settingsControllingAway", [`name`]) }
     public static func `settingsControllingCarriedOn`(`name`: String) -> String { PhoneWords.format("settingsControllingCarriedOn", [`name`]) }
     public static func `settingsControllingJoined`(`address`: String, `when`: String) -> String { PhoneWords.format("settingsControllingJoined", [`address`, `when`]) }
@@ -7278,6 +7292,9 @@ public enum PhoneMessages {
     public static func `settingsPlaceMissing`(`setting`: String) -> String { PhoneWords.format("settingsPlaceMissing", [`setting`]) }
     public static func `settingsPlacePath`(`section`: String, `setting`: String) -> String { PhoneWords.format("settingsPlacePath", [`section`, `setting`]) }
     public static func `settingsPlaceSection`(`section`: String) -> String { PhoneWords.format("settingsPlaceSection", [`section`]) }
+    public static func `settingsPlaceWordsCommunityDiscord`() -> String { PhoneWords.format("settingsPlaceWordsCommunityDiscord", []) }
+    public static func `settingsPlaceWordsCommunityGitHub`() -> String { PhoneWords.format("settingsPlaceWordsCommunityGitHub", []) }
+    public static func `settingsPlaceWordsCommunityX`() -> String { PhoneWords.format("settingsPlaceWordsCommunityX", []) }
     public static func `settingsPlaceWordsCostLimit`() -> String { PhoneWords.format("settingsPlaceWordsCostLimit", []) }
     public static func `settingsPlaceWordsCrewLabels`() -> String { PhoneWords.format("settingsPlaceWordsCrewLabels", []) }
     public static func `settingsPlaceWordsDiagnostics`() -> String { PhoneWords.format("settingsPlaceWordsDiagnostics", []) }
@@ -10964,6 +10981,8 @@ extension PhoneWords {
         "commandSecretsMoveWords": [],
         "commandSettingsAutomation": [],
         "commandSettingsAutomationWords": [],
+        "commandSettingsCommunity": [],
+        "commandSettingsCommunityWords": [],
         "commandSettingsFind": [],
         "commandSettingsFindWords": [],
         "commandSettingsIntegrations": [],
@@ -12925,6 +12944,7 @@ extension PhoneWords {
         "panelSaidLineOpen": ["panelTitle"],
         "panelSettingsAppearance": [],
         "panelSettingsAutomation": [],
+        "panelSettingsCommunity": [],
         "panelSettingsDevices": [],
         "panelSettingsGeneral": [],
         "panelSettingsIntegrations": [],
@@ -15379,6 +15399,17 @@ extension PhoneWords {
         "settingsCommandStopFailed": [],
         "settingsCommandStopTitle": [],
         "settingsCommandStopping": [],
+        "settingsCommunityDiscord": [],
+        "settingsCommunityDiscordLine": [],
+        "settingsCommunityDiscordOpen": [],
+        "settingsCommunityGitHub": [],
+        "settingsCommunityGitHubAsk": [],
+        "settingsCommunityGitHubOpen": [],
+        "settingsCommunityGitHubStarred": [],
+        "settingsCommunityGroup": [],
+        "settingsCommunityX": [],
+        "settingsCommunityXLine": [],
+        "settingsCommunityXOpen": [],
         "settingsControllingAway": ["name"],
         "settingsControllingCarriedOn": ["name"],
         "settingsControllingJoined": ["address", "when"],
@@ -16684,6 +16715,9 @@ extension PhoneWords {
         "settingsPlaceMissing": ["setting"],
         "settingsPlacePath": ["section", "setting"],
         "settingsPlaceSection": ["section"],
+        "settingsPlaceWordsCommunityDiscord": [],
+        "settingsPlaceWordsCommunityGitHub": [],
+        "settingsPlaceWordsCommunityX": [],
         "settingsPlaceWordsCostLimit": [],
         "settingsPlaceWordsCrewLabels": [],
         "settingsPlaceWordsDiagnostics": [],

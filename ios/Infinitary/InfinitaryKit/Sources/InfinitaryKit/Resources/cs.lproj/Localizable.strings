@@ -1476,6 +1476,8 @@
 "commandSecretsMoveWords" = "import, přenést, migrovat, Automic Vault, .env, Klíčenka";
 "commandSettingsAutomation" = "Otevřít Automatizaci";
 "commandSettingsAutomationWords" = "rozvrh, naplánované, opakované, připomenutí, pozastavit";
+"commandSettingsCommunity" = "Otevřít Komunitu";
+"commandSettingsCommunityWords" = "hvězdička, discord, twitter, chat";
 "commandSettingsFind" = "Najít nastavení";
 "commandSettingsFindWords" = "hledat, nastavení, předvolby, možnosti";
 "commandSettingsIntegrations" = "Otevřít Integrace";
@@ -3383,6 +3385,7 @@
 "panelSaidLineOpen" = "Otevřít %1$@";
 "panelSettingsAppearance" = "Vzhled";
 "panelSettingsAutomation" = "Automatizace";
+"panelSettingsCommunity" = "Komunita";
 "panelSettingsDevices" = "Zařízení";
 "panelSettingsGeneral" = "Obecné";
 "panelSettingsIntegrations" = "Integrace";
@@ -5739,6 +5742,17 @@
 "settingsCommandStopFailed" = "Váš první důstojník už byl zastavený.";
 "settingsCommandStopTitle" = "Váš první důstojník pracuje dál i bez tohoto okna";
 "settingsCommandStopping" = "Zastavuje se...";
+"settingsCommunityDiscord" = "Discord";
+"settingsCommunityDiscordLine" = "Otázky a to, co lidé tvoří.";
+"settingsCommunityDiscordOpen" = "Otevřít Discord";
+"settingsCommunityGitHub" = "Infinitary na GitHubu";
+"settingsCommunityGitHubAsk" = "Hvězdička pomáhá ostatním najít Infinitary.";
+"settingsCommunityGitHubOpen" = "Otevřít GitHub";
+"settingsCommunityGitHubStarred" = "Hvězdička od vás už tam je. Děkujeme.";
+"settingsCommunityGroup" = "GitHub, Discord a X";
+"settingsCommunityX" = "X";
+"settingsCommunityXLine" = "Novinky a nová vydání.";
+"settingsCommunityXOpen" = "Otevřít X";
 "settingsControllingAway" = "Počítač %1$@ je mimo dosah, takže tento počítač ponechá ve svém seznamu, dokud ho tam neodeberete.";
 "settingsControllingCarriedOn" = "Počítač %1$@ teď pro tento počítač vede jeden řádek – ten, který spouští jeho práci. Toto okno pokračuje s tímto řádkem, takže se tu nic nezměnilo.";
 "settingsControllingJoined" = "připojen %2$@ · %1$@";
@@ -7012,6 +7026,9 @@
 "settingsPlaceMissing" = "Tento počítač nemá nastavení „%1$@“.";
 "settingsPlacePath" = "Nastavení › %1$@ › %2$@";
 "settingsPlaceSection" = "Nastavení › %1$@";
+"settingsPlaceWordsCommunityDiscord" = "chat, otázky, pomoc";
+"settingsPlaceWordsCommunityGitHub" = "hvězdička, open source, repozitář";
+"settingsPlaceWordsCommunityX" = "twitter, novinky, sledovat";
 "settingsPlaceWordsCostLimit" = "výdaje, rozpočet, peníze, náklady, dolary";
 "settingsPlaceWordsCrewLabels" = "názvy modelů, zkratky úkolů, krátké názvy, animace posádky";
 "settingsPlaceWordsDiagnostics" = "hlášení o pádech, logy, soukromí, sdílení";

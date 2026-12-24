@@ -252,6 +252,8 @@
   "commandSecretsMoveWords": "import, przenieś, migracja, Automic Vault, .env, Keychain, pęk kluczy",
   "commandSettingsAutomation": "Otwórz Automatyzację",
   "commandSettingsAutomationWords": "harmonogram, zaplanowane, cykliczne, przypomnienie, pauza",
+  "commandSettingsCommunity": "Otwórz Społeczność",
+  "commandSettingsCommunityWords": "gwiazdka, discord, twitter, czat",
   "commandSettingsFind": "Znajdź ustawienie",
   "commandSettingsFindWords": "szukaj, ustawienia, preferencje, opcje",
   "commandSettingsIntegrations": "Otwórz Integracje",

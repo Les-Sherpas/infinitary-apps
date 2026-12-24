@@ -440,6 +440,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "other-computer",
     "A paired phone sending the report the person read and pressed Send on; not an app setting",
   ],
+  "inf:star:opened": [
+    "not-a-setting",
+    "The stamp main keeps when the person opens the project's page; nothing is set",
+  ],
   "inf:app:first-run:crew-word": ["not-a-setting", "First-run view stamp"],
   "inf:plugins:fetch": ["crew-only", "Panel internal operation"],
   "inf:plugins:invoke": ["crew-only", "Panel internal operation"],

@@ -2095,6 +2095,8 @@
     <string name="commandSecretsMoveWords">استيراد, نقل, ترحيل, Automic Vault, .env, Keychain</string>
     <string name="commandSettingsAutomation">فتح الأتمتة</string>
     <string name="commandSettingsAutomationWords">جدولة, مجدولة, متكررة, تذكير, إيقاف مؤقت</string>
+    <string name="commandSettingsCommunity">فتح المجتمع</string>
+    <string name="commandSettingsCommunityWords">نجمة, discord, تويتر, دردشة</string>
     <string name="commandSettingsFind">العثور على إعداد</string>
     <string name="commandSettingsFindWords">بحث, الإعدادات, التفضيلات, خيارات</string>
     <string name="commandSettingsIntegrations">فتح التكاملات</string>
@@ -4434,6 +4436,7 @@
     <string name="panelSaidLineOpen">فتح %1$s</string>
     <string name="panelSettingsAppearance">المظهر</string>
     <string name="panelSettingsAutomation">الأتمتة</string>
+    <string name="panelSettingsCommunity">المجتمع</string>
     <string name="panelSettingsDevices">الأجهزة</string>
     <string name="panelSettingsGeneral">عام</string>
     <string name="panelSettingsIntegrations">التكاملات</string>
@@ -7574,6 +7577,17 @@
     <string name="settingsCommandStopFailed">كان نائب القبطان متوقفًا بالفعل.</string>
     <string name="settingsCommandStopTitle">يواصل نائب القبطان العمل من دون هذه النافذة</string>
     <string name="settingsCommandStopping">جارٍ الإيقاف...</string>
+    <string name="settingsCommunityDiscord">Discord</string>
+    <string name="settingsCommunityDiscordLine">أسئلة، وما يبنيه الناس.</string>
+    <string name="settingsCommunityDiscordOpen">فتح Discord</string>
+    <string name="settingsCommunityGitHub">Infinitary على GitHub</string>
+    <string name="settingsCommunityGitHubAsk">النجمة تساعد الآخرين على العثور على Infinitary.</string>
+    <string name="settingsCommunityGitHubOpen">فتح GitHub</string>
+    <string name="settingsCommunityGitHubStarred">لقد وضعت له نجمة. شكرًا لك.</string>
+    <string name="settingsCommunityGroup">GitHub وDiscord وX</string>
+    <string name="settingsCommunityX">X</string>
+    <string name="settingsCommunityXLine">الأخبار والإصدارات الجديدة.</string>
+    <string name="settingsCommunityXOpen">فتح X</string>
     <string name="settingsControllingAway">%1$s خارج المتناول، لذا يبقى هذا الحاسوب في قائمته حتى تزيله هناك.</string>
     <string name="settingsControllingCarriedOn">يحتفظ %1$s الآن بصف واحد لهذا الحاسوب، وهو الصف الذي يشغّل عمله. تواصل هذه النافذة بذلك الصف، لذا لم يتغير شيء هنا.</string>
     <string name="settingsControllingJoined">انضم %2$s · %1$s</string>
@@ -9103,6 +9117,9 @@
     <string name="settingsPlaceMissing">لا يوجد في هذا الحاسوب إعداد «%1$s».</string>
     <string name="settingsPlacePath">الإعدادات ‹ %1$s ‹ %2$s</string>
     <string name="settingsPlaceSection">الإعدادات ‹ %1$s</string>
+    <string name="settingsPlaceWordsCommunityDiscord">دردشة, أسئلة, مساعدة</string>
+    <string name="settingsPlaceWordsCommunityGitHub">نجمة, مفتوح المصدر, مستودع</string>
+    <string name="settingsPlaceWordsCommunityX">تويتر, أخبار, متابعة</string>
     <string name="settingsPlaceWordsCostLimit">الإنفاق, ميزانية, مال, تكلفة, دولارات</string>
     <string name="settingsPlaceWordsCrewLabels">أسماء النماذج, رموز المهام, عناوين قصيرة, رسوم الطاقم المتحركة</string>
     <string name="settingsPlaceWordsDiagnostics">تقارير الأعطال, سجلات, الخصوصية, مشاركة</string>

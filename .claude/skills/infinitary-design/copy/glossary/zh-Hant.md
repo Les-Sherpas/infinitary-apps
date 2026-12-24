@@ -66,6 +66,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | command (run in Terminal) | 指令 | The one-time command run in「終端機」, macOS's own Taiwan name for Terminal. |
 | command search | 指令搜尋 | Taiwan writes 指令 and 搜尋. |
 | commit | 提交 | Taiwan developers say 提交; Microsoft's older 認可 is avoided. |
+| Community (the Settings section) | 社群 | |
 | computer | 電腦 | Every computer, Mac, Linux or Windows alike. |
 | concept | 概念 | A Knowledge entry, as on cards. |
 | configuration profile (Mac) | 設定描述檔 | Apple's own Taiwan name, as Settings → General names a policy's place. |

@@ -66,6 +66,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | command (run in Terminal) | 命令 | The one-time command run in “终端”, macOS's own name for Terminal. |
 | command search | 命令搜索 | |
 | commit | 提交 | GitHub's own Simplified Chinese wording. |
+| Community (the Settings section) | 社区 | |
 | computer | 电脑 | Every computer, Macs, Linux and Windows alike, instead of machine or device type. |
 | concept | 概念 | A Knowledge entry, as on cards. |
 | configuration profile (Mac) | 配置描述文件 | Apple's own Simplified Chinese name, as Settings → General names a policy's place. |

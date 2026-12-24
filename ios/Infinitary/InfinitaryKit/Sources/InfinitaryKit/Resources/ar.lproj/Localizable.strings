@@ -1476,6 +1476,8 @@
 "commandSecretsMoveWords" = "استيراد, نقل, ترحيل, Automic Vault, .env, Keychain";
 "commandSettingsAutomation" = "فتح الأتمتة";
 "commandSettingsAutomationWords" = "جدولة, مجدولة, متكررة, تذكير, إيقاف مؤقت";
+"commandSettingsCommunity" = "فتح المجتمع";
+"commandSettingsCommunityWords" = "نجمة, discord, تويتر, دردشة";
 "commandSettingsFind" = "العثور على إعداد";
 "commandSettingsFindWords" = "بحث, الإعدادات, التفضيلات, خيارات";
 "commandSettingsIntegrations" = "فتح التكاملات";
@@ -3383,6 +3385,7 @@
 "panelSaidLineOpen" = "فتح %1$@";
 "panelSettingsAppearance" = "المظهر";
 "panelSettingsAutomation" = "الأتمتة";
+"panelSettingsCommunity" = "المجتمع";
 "panelSettingsDevices" = "الأجهزة";
 "panelSettingsGeneral" = "عام";
 "panelSettingsIntegrations" = "التكاملات";
@@ -5739,6 +5742,17 @@
 "settingsCommandStopFailed" = "كان نائب القبطان متوقفًا بالفعل.";
 "settingsCommandStopTitle" = "يواصل نائب القبطان العمل من دون هذه النافذة";
 "settingsCommandStopping" = "جارٍ الإيقاف...";
+"settingsCommunityDiscord" = "Discord";
+"settingsCommunityDiscordLine" = "أسئلة، وما يبنيه الناس.";
+"settingsCommunityDiscordOpen" = "فتح Discord";
+"settingsCommunityGitHub" = "Infinitary على GitHub";
+"settingsCommunityGitHubAsk" = "النجمة تساعد الآخرين على العثور على Infinitary.";
+"settingsCommunityGitHubOpen" = "فتح GitHub";
+"settingsCommunityGitHubStarred" = "لقد وضعت له نجمة. شكرًا لك.";
+"settingsCommunityGroup" = "GitHub وDiscord وX";
+"settingsCommunityX" = "X";
+"settingsCommunityXLine" = "الأخبار والإصدارات الجديدة.";
+"settingsCommunityXOpen" = "فتح X";
 "settingsControllingAway" = "%1$@ خارج المتناول، لذا يبقى هذا الحاسوب في قائمته حتى تزيله هناك.";
 "settingsControllingCarriedOn" = "يحتفظ %1$@ الآن بصف واحد لهذا الحاسوب، وهو الصف الذي يشغّل عمله. تواصل هذه النافذة بذلك الصف، لذا لم يتغير شيء هنا.";
 "settingsControllingJoined" = "انضم %2$@ · %1$@";
@@ -7012,6 +7026,9 @@
 "settingsPlaceMissing" = "لا يوجد في هذا الحاسوب إعداد «%1$@».";
 "settingsPlacePath" = "الإعدادات ‹ %1$@ ‹ %2$@";
 "settingsPlaceSection" = "الإعدادات ‹ %1$@";
+"settingsPlaceWordsCommunityDiscord" = "دردشة, أسئلة, مساعدة";
+"settingsPlaceWordsCommunityGitHub" = "نجمة, مفتوح المصدر, مستودع";
+"settingsPlaceWordsCommunityX" = "تويتر, أخبار, متابعة";
 "settingsPlaceWordsCostLimit" = "الإنفاق, ميزانية, مال, تكلفة, دولارات";
 "settingsPlaceWordsCrewLabels" = "أسماء النماذج, رموز المهام, عناوين قصيرة, رسوم الطاقم المتحركة";
 "settingsPlaceWordsDiagnostics" = "تقارير الأعطال, سجلات, الخصوصية, مشاركة";

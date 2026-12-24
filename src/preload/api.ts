@@ -804,6 +804,9 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       show: (version) => invoke("inf:release-notes:show", version),
       onChange: (listener) => subscribe("inf:release-notes", listener),
     },
+    star: {
+      get: () => invoke("inf:star:get"),
+    },
     cardLinks: {
       get: () => invoke("inf:card-links:get"),
       card: (cardId) => invoke("inf:card-links:card", cardId),

@@ -1476,6 +1476,8 @@
 "commandSecretsMoveWords" = "import, bring, migrate, Automic Vault, .env, Keychain";
 "commandSettingsAutomation" = "Open Automation";
 "commandSettingsAutomationWords" = "schedule, scheduled, recurring, reminder, pause";
+"commandSettingsCommunity" = "Open Community";
+"commandSettingsCommunityWords" = "star, discord, twitter, chat";
 "commandSettingsFind" = "Find a setting";
 "commandSettingsFindWords" = "search, settings, preferences, options";
 "commandSettingsIntegrations" = "Open Integrations";
@@ -3383,6 +3385,7 @@
 "panelSaidLineOpen" = "Open %1$@";
 "panelSettingsAppearance" = "Appearance";
 "panelSettingsAutomation" = "Automation";
+"panelSettingsCommunity" = "Community";
 "panelSettingsDevices" = "Devices";
 "panelSettingsGeneral" = "General";
 "panelSettingsIntegrations" = "Integrations";
@@ -5739,6 +5742,17 @@
 "settingsCommandStopFailed" = "Your first mate had already stopped.";
 "settingsCommandStopTitle" = "Your first mate keeps working without this window";
 "settingsCommandStopping" = "Stopping...";
+"settingsCommunityDiscord" = "Discord";
+"settingsCommunityDiscordLine" = "Questions, and what people build.";
+"settingsCommunityDiscordOpen" = "Open Discord";
+"settingsCommunityGitHub" = "Infinitary on GitHub";
+"settingsCommunityGitHubAsk" = "A star helps other people find Infinitary.";
+"settingsCommunityGitHubOpen" = "Open GitHub";
+"settingsCommunityGitHubStarred" = "You starred it. Thank you.";
+"settingsCommunityGroup" = "GitHub, Discord and X";
+"settingsCommunityX" = "X";
+"settingsCommunityXLine" = "News and new releases.";
+"settingsCommunityXOpen" = "Open X";
 "settingsControllingAway" = "%1$@ is out of reach, so it lists this computer until you remove it there.";
 "settingsControllingCarriedOn" = "%1$@ keeps one row for this computer now, the one that runs its work. This window carries on with that row, so nothing changed here.";
 "settingsControllingJoined" = "joined %2$@ · %1$@";
@@ -7012,6 +7026,9 @@
 "settingsPlaceMissing" = "This computer has no “%1$@” setting.";
 "settingsPlacePath" = "Settings › %1$@ › %2$@";
 "settingsPlaceSection" = "Settings › %1$@";
+"settingsPlaceWordsCommunityDiscord" = "chat, questions, help";
+"settingsPlaceWordsCommunityGitHub" = "star, open source, repository";
+"settingsPlaceWordsCommunityX" = "twitter, news, follow";
 "settingsPlaceWordsCostLimit" = "spending, budget, money, cost, dollars";
 "settingsPlaceWordsCrewLabels" = "model names, task keys, short titles, crew animation";
 "settingsPlaceWordsDiagnostics" = "crash reports, logs, privacy, sharing";

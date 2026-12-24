@@ -1476,6 +1476,8 @@
 "commandSecretsMoveWords" = "import, przenieś, migracja, Automic Vault, .env, Keychain, pęk kluczy";
 "commandSettingsAutomation" = "Otwórz Automatyzację";
 "commandSettingsAutomationWords" = "harmonogram, zaplanowane, cykliczne, przypomnienie, pauza";
+"commandSettingsCommunity" = "Otwórz Społeczność";
+"commandSettingsCommunityWords" = "gwiazdka, discord, twitter, czat";
 "commandSettingsFind" = "Znajdź ustawienie";
 "commandSettingsFindWords" = "szukaj, ustawienia, preferencje, opcje";
 "commandSettingsIntegrations" = "Otwórz Integracje";
@@ -3383,6 +3385,7 @@
 "panelSaidLineOpen" = "Otwórz panel %1$@";
 "panelSettingsAppearance" = "Wygląd";
 "panelSettingsAutomation" = "Automatyzacja";
+"panelSettingsCommunity" = "Społeczność";
 "panelSettingsDevices" = "Urządzenia";
 "panelSettingsGeneral" = "Ogólne";
 "panelSettingsIntegrations" = "Integracje";
@@ -5739,6 +5742,17 @@
 "settingsCommandStopFailed" = "Twój pierwszy oficer był już zatrzymany.";
 "settingsCommandStopTitle" = "Twój pierwszy oficer pracuje dalej bez tego okna";
 "settingsCommandStopping" = "Zatrzymywanie...";
+"settingsCommunityDiscord" = "Discord";
+"settingsCommunityDiscordLine" = "Pytania i to, co ludzie tworzą.";
+"settingsCommunityDiscordOpen" = "Otwórz Discord";
+"settingsCommunityGitHub" = "Infinitary na GitHubie";
+"settingsCommunityGitHubAsk" = "Gwiazdka pomaga innym znaleźć Infinitary.";
+"settingsCommunityGitHubOpen" = "Otwórz GitHub";
+"settingsCommunityGitHubStarred" = "Gwiazdka od ciebie już tam jest. Dziękujemy.";
+"settingsCommunityGroup" = "GitHub, Discord i X";
+"settingsCommunityX" = "X";
+"settingsCommunityXLine" = "Nowości i nowe wydania.";
+"settingsCommunityXOpen" = "Otwórz X";
 "settingsControllingAway" = "Komputer %1$@ jest poza zasięgiem, więc ten komputer pozostanie na jego liście, dopóki go tam nie usuniesz.";
 "settingsControllingCarriedOn" = "Komputer %1$@ ma teraz jeden wiersz dla tego komputera – ten, który wykonuje jego pracę. To okno działa dalej z tym wierszem, więc nic się tu nie zmieniło.";
 "settingsControllingJoined" = "połączono %2$@ · %1$@";
@@ -7012,6 +7026,9 @@
 "settingsPlaceMissing" = "Ten komputer nie ma ustawienia „%1$@”.";
 "settingsPlacePath" = "Ustawienia › %1$@ › %2$@";
 "settingsPlaceSection" = "Ustawienia › %1$@";
+"settingsPlaceWordsCommunityDiscord" = "czat, pytania, pomoc";
+"settingsPlaceWordsCommunityGitHub" = "gwiazdka, otwarte oprogramowanie, repozytorium";
+"settingsPlaceWordsCommunityX" = "twitter, nowości, obserwuj";
 "settingsPlaceWordsCostLimit" = "wydatki, budżet, pieniądze, koszt, dolary";
 "settingsPlaceWordsCrewLabels" = "nazwy modeli, numery zadań, krótkie tytuły, animacja załogi";
 "settingsPlaceWordsDiagnostics" = "raporty o awariach, logi, prywatność, udostępnianie";

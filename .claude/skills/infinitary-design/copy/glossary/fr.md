@@ -65,6 +65,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | collector (an organization's OpenTelemetry collector) | collecteur | Masculine; "OpenTelemetry Collector" stays as written when it names the product. |
 | command search | recherche de commandes | |
 | commit | commit | GitHub's French docs keep "commit"; masculine ("le commit"). |
+| Community (the Settings section) | Communauté | |
 | computer | ordinateur | For every computer, Mac, Linux or Windows alike. |
 | concept / finding | concept / constat | "constat" keeps the card's "Constat {id}". |
 | configuration profile (Mac) | profil de configuration | As the app's Set by your organization rows name it. |

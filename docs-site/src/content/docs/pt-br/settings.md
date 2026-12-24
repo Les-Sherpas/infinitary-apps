@@ -3,7 +3,7 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "08a7ecd211af637e"
+    "fa7766497e357b7a"
   "#general":
     "abc9ece81fe48be8"
   "#appearance":
@@ -16,6 +16,8 @@ source:
     "ce8c318fad843683"
   "#runbooks":
     "c087bb55ce4698c1"
+  "#community":
+    "b030fdf21243bce5"
 title: Ajustes
 description: O que cada seção dos Ajustes contém, com Geral e Aparência explicadas aqui e um link para as demais.
 ---
@@ -54,6 +56,7 @@ Palavras como caixa de entrada, tema ou gastos encontram o ajuste mesmo quando o
 | **Integrações** | Seus logins do GitHub, do GitLab e do Bitbucket, serviços que você conecta, como o Google, e o que cada um pode fazer sem perguntar a você | [Integrações](/pt-br/integrations/) |
 | **Segredos** | Valores que sua tripulação usa mas nunca vê, e os sites em que você fez login no navegador de uma tarefa | [Segredos](/pt-br/secrets/) |
 | **Dispositivos** | Seus outros computadores e celulares, e como eles encontram o computador onde seu imediato mora | [Seus outros computadores](/pt-br/your-other-computers/), [iPhone e iPad](/pt-br/iphone-and-ipad/) |
+| **Comunidade** | O projeto no GitHub, no Discord e no X | [Abaixo](#community) |
 
 Em um computador que controla seu imediato de outro lugar, Aparência, Teclado e Painéis pertencem a esse computador, e as outras seções ao computador em que seu imediato vive.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
@@ -182,3 +185,14 @@ Um manual é uma orientação escrita que seu imediato e sua tripulação seguem
 
 [O que você pode pedir](/pt-br/what-you-can-ask-for/) mostra alguns dos trabalhos que os manuais incluídos orientam, como aulas e projetos pequenos por diversão.
 Veja [Manuais](/pt-br/runbooks/).
+
+## Comunidade {#community}
+
+Comunidade reúne os lugares onde se encontra quem usa o Infinitary.
+Cada botão abre uma página no seu navegador.
+
+- **Dar uma estrela no GitHub** abre a página do projeto, onde você mesmo pode dar a estrela.
+  O Infinitary nunca dá estrelas por você.
+  Se você entrou no GitHub pelo Infinitary, ele pergunta ao GitHub, no máximo uma vez por dia, se você deu uma estrela ao projeto, e avisa aqui quando for o caso.
+- **Abrir Discord** abre um convite para o Discord do projeto, para perguntas e o que as pessoas criam.
+- **Abrir X** abre a conta do projeto no X, para novidades e novas versões.

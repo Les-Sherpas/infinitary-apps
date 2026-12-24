@@ -1787,6 +1787,8 @@
     <string name="commandSecretsMoveWords">importieren, übernehmen, umziehen, Automic Vault, .env, Schlüsselbund</string>
     <string name="commandSettingsAutomation">Automatisierung öffnen</string>
     <string name="commandSettingsAutomationWords">Zeitplan, geplant, wiederkehrend, Erinnerung, pausieren</string>
+    <string name="commandSettingsCommunity">Community öffnen</string>
+    <string name="commandSettingsCommunityWords">Stern, Discord, Twitter, Chat</string>
     <string name="commandSettingsFind">Eine Einstellung finden</string>
     <string name="commandSettingsFindWords">suchen, Einstellungen, Optionen</string>
     <string name="commandSettingsIntegrations">Integrationen öffnen</string>
@@ -3910,6 +3912,7 @@
     <string name="panelSaidLineOpen">%1$s öffnen</string>
     <string name="panelSettingsAppearance">Erscheinungsbild</string>
     <string name="panelSettingsAutomation">Automatisierung</string>
+    <string name="panelSettingsCommunity">Community</string>
     <string name="panelSettingsDevices">Geräte</string>
     <string name="panelSettingsGeneral">Allgemein</string>
     <string name="panelSettingsIntegrations">Integrationen</string>
@@ -6658,6 +6661,17 @@
     <string name="settingsCommandStopFailed">Dein erster Offizier war bereits gestoppt.</string>
     <string name="settingsCommandStopTitle">Dein erster Offizier arbeitet ohne dieses Fenster weiter</string>
     <string name="settingsCommandStopping">Wird gestoppt ...</string>
+    <string name="settingsCommunityDiscord">Discord</string>
+    <string name="settingsCommunityDiscordLine">Fragen, und was andere bauen.</string>
+    <string name="settingsCommunityDiscordOpen">Discord öffnen</string>
+    <string name="settingsCommunityGitHub">Infinitary auf GitHub</string>
+    <string name="settingsCommunityGitHubAsk">Ein Stern hilft anderen, Infinitary zu finden.</string>
+    <string name="settingsCommunityGitHubOpen">GitHub öffnen</string>
+    <string name="settingsCommunityGitHubStarred">Du hast es mit einem Stern markiert. Danke.</string>
+    <string name="settingsCommunityGroup">GitHub, Discord und X</string>
+    <string name="settingsCommunityX">X</string>
+    <string name="settingsCommunityXLine">Neuigkeiten und neue Releases.</string>
+    <string name="settingsCommunityXOpen">X öffnen</string>
     <string name="settingsControllingAway">%1$s ist außer Reichweite, daher führt er diesen Computer weiter auf, bis du ihn dort entfernst.</string>
     <string name="settingsControllingCarriedOn">%1$s führt diesen Computer jetzt in einer Zeile, der, die seine Arbeit ausführt. Dieses Fenster macht mit dieser Zeile weiter, also hat sich hier nichts geändert.</string>
     <string name="settingsControllingJoined">beigetreten %2$s · %1$s</string>
@@ -8059,6 +8073,9 @@
     <string name="settingsPlaceMissing">Auf diesem Computer gibt es die Einstellung „%1$s“ nicht.</string>
     <string name="settingsPlacePath">Einstellungen › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Einstellungen › %1$s</string>
+    <string name="settingsPlaceWordsCommunityDiscord">Chat, Fragen, Hilfe</string>
+    <string name="settingsPlaceWordsCommunityGitHub">Stern, Open Source, Repository</string>
+    <string name="settingsPlaceWordsCommunityX">Twitter, Neuigkeiten, folgen</string>
     <string name="settingsPlaceWordsCostLimit">Ausgaben, Budget, Geld, Kosten, Dollar</string>
     <string name="settingsPlaceWordsCrewLabels">Modellnamen, Aufgabenkürzel, Kurztitel, Crew-Animation</string>
     <string name="settingsPlaceWordsDiagnostics">Absturzberichte, Protokolle, Datenschutz, Teilen</string>

@@ -3,7 +3,7 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "08a7ecd211af637e"
+    "fa7766497e357b7a"
   "#general":
     "abc9ece81fe48be8"
   "#appearance":
@@ -16,6 +16,8 @@ source:
     "ce8c318fad843683"
   "#runbooks":
     "c087bb55ce4698c1"
+  "#community":
+    "b030fdf21243bce5"
 title: Cài đặt
 description: Mỗi mục của Cài đặt chứa gì, với Chung và Giao diện được giải thích tại đây và một liên kết cho các mục còn lại.
 ---
@@ -54,6 +56,7 @@ Các từ như hộp thư, chế độ tối hay chi tiêu tìm được cài đ
 | **Tích hợp** | Đăng nhập GitHub, GitLab và Bitbucket của bạn, các dịch vụ bạn kết nối như Google, và những gì mỗi thứ được làm mà không cần hỏi bạn | [Tích hợp](/vi/integrations/) |
 | **Bí mật** | Các giá trị thủy thủ đoàn dùng nhưng không bao giờ nhìn thấy, và các trang bạn đã đăng nhập trong trình duyệt của một tác vụ | [Bí mật](/vi/secrets/) |
 | **Thiết bị** | Các máy tính và điện thoại khác của bạn, và cách chúng tìm thấy máy tính nơi thuyền phó của bạn sống | [Các máy tính khác của bạn](/vi/your-other-computers/), [iPhone và iPad](/vi/iphone-and-ipad/) |
+| **Cộng đồng** | Dự án trên GitHub, Discord và X | [Bên dưới](#community) |
 
 Trên một máy tính điều khiển thuyền phó từ nơi khác, Giao diện, Bàn phím và Bảng thuộc về máy tính đó, còn các mục khác thuộc về máy tính nơi thuyền phó của bạn sống.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
@@ -180,3 +183,14 @@ Quy trình là hướng dẫn bằng văn bản mà thuyền phó và thủy th�
 
 [Những gì bạn có thể yêu cầu](/vi/what-you-can-ask-for/) cho thấy một số công việc mà các quy trình tích hợp sẵn hướng dẫn, chẳng hạn bài học và các dự án nhỏ để giải trí.
 Xem [Quy trình](/vi/runbooks/).
+
+## Cộng đồng {#community}
+
+Cộng đồng có những nơi mà người dùng Infinitary gặp nhau.
+Mỗi nút mở một trang trong trình duyệt của bạn.
+
+- **Tặng sao trên GitHub** mở trang của dự án, nơi bạn có thể tự tặng sao.
+  Infinitary không bao giờ tặng sao thay bạn.
+  Nếu bạn đã đăng nhập GitHub trong Infinitary, ứng dụng hỏi GitHub, nhiều nhất một lần mỗi ngày, xem bạn đã tặng sao cho dự án chưa, và cho biết ở đây khi bạn đã tặng.
+- **Mở Discord** mở lời mời vào Discord của dự án, dành cho câu hỏi và những gì mọi người xây dựng.
+- **Mở X** mở tài khoản của dự án trên X, dành cho tin tức và bản phát hành mới.

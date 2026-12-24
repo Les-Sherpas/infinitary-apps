@@ -313,6 +313,24 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: () => INBOX_WORDS.deleteTitle,
     drawnOn: "state",
   },
+  {
+    section: "community",
+    item: "community-github",
+    title: m.settingsCommunityGitHub,
+    words: m.settingsPlaceWordsCommunityGitHub,
+  },
+  {
+    section: "community",
+    item: "community-discord",
+    title: m.settingsCommunityDiscord,
+    words: m.settingsPlaceWordsCommunityDiscord,
+  },
+  {
+    section: "community",
+    item: "community-x",
+    title: m.settingsCommunityX,
+    words: m.settingsPlaceWordsCommunityX,
+  },
 ];
 
 /** The place a section and row name, if the list holds it. */

@@ -3,7 +3,7 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "08a7ecd211af637e"
+    "fa7766497e357b7a"
   "#general":
     "abc9ece81fe48be8"
   "#appearance":
@@ -16,6 +16,8 @@ source:
     "ce8c318fad843683"
   "#runbooks":
     "c087bb55ce4698c1"
+  "#community":
+    "b030fdf21243bce5"
 title: Einstellungen
 description: Was jeder Bereich der Einstellungen enthält – Allgemein und Erscheinungsbild hier erklärt, für den Rest ein Link.
 ---
@@ -54,6 +56,7 @@ Wörter wie Posteingang, Design oder Ausgaben finden die Einstellung, auch wenn 
 | **Integrationen** | Deine Anmeldungen bei GitHub, GitLab und Bitbucket, Dienste, die du verbindest, etwa Google, und was jeder ohne Rückfrage darf | [Integrationen](/de/integrations/) |
 | **Geheimnisse** | Werte, die deine Crew nutzt, aber nie sieht, und die Websites, bei denen du dich im Browser einer Aufgabe angemeldet hast | [Geheimnisse](/de/secrets/) |
 | **Geräte** | Deine anderen Computer und Telefone und wie sie den Computer finden, auf dem dein erster Offizier lebt | [Deine anderen Computer](/de/your-other-computers/), [iPhone und iPad](/de/iphone-and-ipad/) |
+| **Community** | Das Projekt auf GitHub, Discord und X | [Unten](#community) |
 
 Auf einem Computer, der deinen ersten Offizier von anderswo steuert, gehören Erscheinungsbild, Tastatur und Panels zu diesem Computer, die anderen Bereiche zu dem Computer, auf dem dein erster Offizier lebt.
 Siehe [Deine anderen Computer](/de/your-other-computers/).
@@ -182,3 +185,14 @@ Ein Leitfaden ist eine geschriebene Anleitung, der dein erster Offizier und dein
 
 [Worum du bitten kannst](/de/what-you-can-ask-for/) zeigt einige Arbeiten, die mitgelieferte Leitfäden anleiten, etwa Lektionen und kleine Projekte zum Spaß.
 Siehe [Leitfäden](/de/runbooks/).
+
+## Community {#community}
+
+Community enthält die Orte, an denen sich Menschen treffen, die Infinitary nutzen.
+Jede Schaltfläche öffnet eine Seite in deinem Browser.
+
+- **Auf GitHub mit einem Stern markieren** öffnet die Seite des Projekts, wo du den Stern selbst vergibst.
+  Infinitary vergibt nie einen Stern für dich.
+  Wenn du in Infinitary bei GitHub angemeldet bist, fragt es GitHub höchstens einmal am Tag, ob du das Projekt mit einem Stern markiert hast, und sagt es hier, sobald das so ist.
+- **Discord öffnen** öffnet eine Einladung zum Discord des Projekts, für Fragen und das, was andere bauen.
+- **X öffnen** öffnet das Konto des Projekts auf X, für Neuigkeiten und neue Versionen.

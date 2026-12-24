@@ -1710,6 +1710,8 @@
     <string name="commandSecretsMoveWords">インポート, 移行, 取り込み, Automic Vault, .env, キーチェーン</string>
     <string name="commandSettingsAutomation">自動化を開く</string>
     <string name="commandSettingsAutomationWords">スケジュール, 予定, 定期, リマインダー, 一時停止</string>
+    <string name="commandSettingsCommunity">コミュニティを開く</string>
+    <string name="commandSettingsCommunityWords">スター, discord, twitter, チャット</string>
     <string name="commandSettingsFind">設定項目を探す</string>
     <string name="commandSettingsFindWords">検索, 設定, 環境設定, オプション</string>
     <string name="commandSettingsIntegrations">連携を開く</string>
@@ -3779,6 +3781,7 @@
     <string name="panelSaidLineOpen">%1$s を開く</string>
     <string name="panelSettingsAppearance">外観</string>
     <string name="panelSettingsAutomation">自動化</string>
+    <string name="panelSettingsCommunity">コミュニティ</string>
     <string name="panelSettingsDevices">デバイス</string>
     <string name="panelSettingsGeneral">一般</string>
     <string name="panelSettingsIntegrations">連携</string>
@@ -6429,6 +6432,17 @@
     <string name="settingsCommandStopFailed">一等航海士はすでに停止していました。</string>
     <string name="settingsCommandStopTitle">一等航海士はこのウインドウがなくても作業を続けます</string>
     <string name="settingsCommandStopping">停止中...</string>
+    <string name="settingsCommunityDiscord">Discord</string>
+    <string name="settingsCommunityDiscordLine">質問や、みんなが作っているもの。</string>
+    <string name="settingsCommunityDiscordOpen">Discord を開く</string>
+    <string name="settingsCommunityGitHub">GitHub の Infinitary</string>
+    <string name="settingsCommunityGitHubAsk">スターを付けると、ほかの人が Infinitary を見つけやすくなります。</string>
+    <string name="settingsCommunityGitHubOpen">GitHub を開く</string>
+    <string name="settingsCommunityGitHubStarred">スターを付けていただきました。ありがとうございます。</string>
+    <string name="settingsCommunityGroup">GitHub、Discord、X</string>
+    <string name="settingsCommunityX">X</string>
+    <string name="settingsCommunityXLine">ニュースと新しいリリース。</string>
+    <string name="settingsCommunityXOpen">X を開く</string>
     <string name="settingsControllingAway">%1$s と連絡がつかないため、そちらで削除するまで、このコンピューターはそちらの一覧に残ります。</string>
     <string name="settingsControllingCarriedOn">%1$s はこのコンピューターを 1 行にまとめました。作業を実行している行です。このウインドウはその行で続けるので、ここでは何も変わりません。</string>
     <string name="settingsControllingJoined">%2$s に参加 · %1$s</string>
@@ -7798,6 +7812,9 @@
     <string name="settingsPlaceMissing">このコンピューターには「%1$s」の設定はありません。</string>
     <string name="settingsPlacePath">設定 › %1$s › %2$s</string>
     <string name="settingsPlaceSection">設定 › %1$s</string>
+    <string name="settingsPlaceWordsCommunityDiscord">チャット, 質問, ヘルプ</string>
+    <string name="settingsPlaceWordsCommunityGitHub">スター, オープンソース, リポジトリ</string>
+    <string name="settingsPlaceWordsCommunityX">twitter, ニュース, フォロー</string>
     <string name="settingsPlaceWordsCostLimit">支出, 予算, お金, コスト, ドル</string>
     <string name="settingsPlaceWordsCrewLabels">モデル名, タスクキー, 短いタイトル, 乗組員のアニメーション</string>
     <string name="settingsPlaceWordsDiagnostics">クラッシュレポート, ログ, プライバシー, 共有</string>

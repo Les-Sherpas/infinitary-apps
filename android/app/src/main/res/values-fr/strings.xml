@@ -1864,6 +1864,8 @@
     <string name="commandSecretsMoveWords">importer, apporter, migrer, Automic Vault, .env, Trousseau</string>
     <string name="commandSettingsAutomation">Ouvrir Automatisation</string>
     <string name="commandSettingsAutomationWords">planifier, planifié, récurrent, rappel, pause</string>
+    <string name="commandSettingsCommunity">Ouvrir Communauté</string>
+    <string name="commandSettingsCommunityWords">étoile, discord, twitter, discussion</string>
     <string name="commandSettingsFind">Trouver un réglage</string>
     <string name="commandSettingsFindWords">rechercher, réglages, préférences, options</string>
     <string name="commandSettingsIntegrations">Ouvrir Intégrations</string>
@@ -4041,6 +4043,7 @@
     <string name="panelSaidLineOpen">Ouvrir %1$s</string>
     <string name="panelSettingsAppearance">Apparence</string>
     <string name="panelSettingsAutomation">Automatisation</string>
+    <string name="panelSettingsCommunity">Communauté</string>
     <string name="panelSettingsDevices">Appareils</string>
     <string name="panelSettingsGeneral">Général</string>
     <string name="panelSettingsIntegrations">Intégrations</string>
@@ -6887,6 +6890,17 @@
     <string name="settingsCommandStopFailed">Votre second était déjà arrêté.</string>
     <string name="settingsCommandStopTitle">Votre second continue de travailler sans cette fenêtre</string>
     <string name="settingsCommandStopping">Arrêt en cours...</string>
+    <string name="settingsCommunityDiscord">Discord</string>
+    <string name="settingsCommunityDiscordLine">Des questions, et ce que les gens construisent.</string>
+    <string name="settingsCommunityDiscordOpen">Ouvrir Discord</string>
+    <string name="settingsCommunityGitHub">Infinitary sur GitHub</string>
+    <string name="settingsCommunityGitHubAsk">Une étoile aide d’autres personnes à trouver Infinitary.</string>
+    <string name="settingsCommunityGitHubOpen">Ouvrir GitHub</string>
+    <string name="settingsCommunityGitHubStarred">Vous lui avez donné une étoile. Merci.</string>
+    <string name="settingsCommunityGroup">GitHub, Discord et X</string>
+    <string name="settingsCommunityX">X</string>
+    <string name="settingsCommunityXLine">L’actualité et les nouvelles versions.</string>
+    <string name="settingsCommunityXOpen">Ouvrir X</string>
     <string name="settingsControllingAway">%1$s est hors de portée, il liste donc cet ordinateur jusqu’à ce que vous le retiriez là-bas.</string>
     <string name="settingsControllingCarriedOn">%1$s garde désormais une seule ligne pour cet ordinateur, celle qui fait son travail. Cette fenêtre continue avec cette ligne, donc rien n\'a changé ici.</string>
     <string name="settingsControllingJoined">a rejoint %2$s · %1$s</string>
@@ -8320,6 +8334,9 @@
     <string name="settingsPlaceMissing">Cet ordinateur n’a pas le réglage « %1$s ».</string>
     <string name="settingsPlacePath">Réglages › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Réglages › %1$s</string>
+    <string name="settingsPlaceWordsCommunityDiscord">discussion, questions, aide</string>
+    <string name="settingsPlaceWordsCommunityGitHub">étoile, open source, dépôt</string>
+    <string name="settingsPlaceWordsCommunityX">twitter, actualité, suivre</string>
     <string name="settingsPlaceWordsCostLimit">dépenses, budget, argent, coût, dollars</string>
     <string name="settingsPlaceWordsCrewLabels">noms de modèle, clés de tâche, titres courts, animation de l’équipage</string>
     <string name="settingsPlaceWordsDiagnostics">rapports de plantage, journaux, confidentialité, partage</string>

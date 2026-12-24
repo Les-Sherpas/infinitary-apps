@@ -64,6 +64,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | command (run in Terminal) | コマンド | Run in 「ターミナル」, macOS's own Japanese name for Terminal. |
 | command search | コマンド検索 | Plain compound. |
 | commit | コミット | GitHub Japanese docs. |
+| Community (the Settings section) | コミュニティ | |
 | computer | コンピューター | Every computer alike, with the long-vowel mark. |
 | concept | 概念 | A Knowledge entry, as on cards. |
 | configuration profile (Mac) | 構成プロファイル | As Apple's Japanese and the app's Set by your organization rows name it. |

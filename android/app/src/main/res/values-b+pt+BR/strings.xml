@@ -1864,6 +1864,8 @@
     <string name="commandSecretsMoveWords">importar, trazer, migrar, Automic Vault, .env, Chaves</string>
     <string name="commandSettingsAutomation">Abrir Automação</string>
     <string name="commandSettingsAutomationWords">agendar, agendado, recorrente, lembrete, pausar</string>
+    <string name="commandSettingsCommunity">Abrir Comunidade</string>
+    <string name="commandSettingsCommunityWords">estrela, discord, twitter, chat</string>
     <string name="commandSettingsFind">Encontrar um ajuste</string>
     <string name="commandSettingsFindWords">buscar, ajustes, preferências, opções</string>
     <string name="commandSettingsIntegrations">Abrir Integrações</string>
@@ -4041,6 +4043,7 @@
     <string name="panelSaidLineOpen">Abrir %1$s</string>
     <string name="panelSettingsAppearance">Aparência</string>
     <string name="panelSettingsAutomation">Automação</string>
+    <string name="panelSettingsCommunity">Comunidade</string>
     <string name="panelSettingsDevices">Dispositivos</string>
     <string name="panelSettingsGeneral">Geral</string>
     <string name="panelSettingsIntegrations">Integrações</string>
@@ -6887,6 +6890,17 @@
     <string name="settingsCommandStopFailed">Seu imediato já tinha parado.</string>
     <string name="settingsCommandStopTitle">Seu imediato continua trabalhando sem esta janela</string>
     <string name="settingsCommandStopping">Parando...</string>
+    <string name="settingsCommunityDiscord">Discord</string>
+    <string name="settingsCommunityDiscordLine">Perguntas, e o que as pessoas criam.</string>
+    <string name="settingsCommunityDiscordOpen">Abrir Discord</string>
+    <string name="settingsCommunityGitHub">Infinitary no GitHub</string>
+    <string name="settingsCommunityGitHubAsk">Uma estrela ajuda outras pessoas a encontrar o Infinitary.</string>
+    <string name="settingsCommunityGitHubOpen">Abrir GitHub</string>
+    <string name="settingsCommunityGitHubStarred">Você já deu uma estrela. Agradecemos.</string>
+    <string name="settingsCommunityGroup">GitHub, Discord e X</string>
+    <string name="settingsCommunityX">X</string>
+    <string name="settingsCommunityXLine">Novidades e novas versões.</string>
+    <string name="settingsCommunityXOpen">Abrir X</string>
     <string name="settingsControllingAway">%1$s está fora de alcance, então ele continua listando este computador até você removê-lo lá.</string>
     <string name="settingsControllingCarriedOn">%1$s agora mantém uma só linha para este computador, a que faz o trabalho dele. Esta janela continua com essa linha, então nada mudou aqui.</string>
     <string name="settingsControllingJoined">entrou %2$s · %1$s</string>
@@ -8320,6 +8334,9 @@
     <string name="settingsPlaceMissing">Este computador não tem o ajuste “%1$s”.</string>
     <string name="settingsPlacePath">Ajustes › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Ajustes › %1$s</string>
+    <string name="settingsPlaceWordsCommunityDiscord">chat, perguntas, ajuda</string>
+    <string name="settingsPlaceWordsCommunityGitHub">estrela, código aberto, repositório</string>
+    <string name="settingsPlaceWordsCommunityX">twitter, novidades, seguir</string>
     <string name="settingsPlaceWordsCostLimit">gastos, orçamento, dinheiro, custo, dólares</string>
     <string name="settingsPlaceWordsCrewLabels">nomes de modelo, chaves de tarefa, títulos curtos, animação da tripulação</string>
     <string name="settingsPlaceWordsDiagnostics">relatórios de falhas, registros, privacidade, compartilhar</string>

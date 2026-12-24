@@ -1710,6 +1710,8 @@
     <string name="commandSecretsMoveWords">匯入, 遷移, 移入, Automic Vault, .env, 鑰匙圈</string>
     <string name="commandSettingsAutomation">開啟自動化</string>
     <string name="commandSettingsAutomationWords">排程, 已排程, 定期, 提醒, 暫停</string>
+    <string name="commandSettingsCommunity">開啟社群</string>
+    <string name="commandSettingsCommunityWords">點星, discord, twitter, 推特, 聊天</string>
     <string name="commandSettingsFind">尋找設定項</string>
     <string name="commandSettingsFindWords">搜尋, 設定, 偏好設定, 選項</string>
     <string name="commandSettingsIntegrations">開啟整合</string>
@@ -3779,6 +3781,7 @@
     <string name="panelSaidLineOpen">開啟 %1$s</string>
     <string name="panelSettingsAppearance">外觀</string>
     <string name="panelSettingsAutomation">自動化</string>
+    <string name="panelSettingsCommunity">社群</string>
     <string name="panelSettingsDevices">裝置</string>
     <string name="panelSettingsGeneral">一般</string>
     <string name="panelSettingsIntegrations">整合</string>
@@ -6429,6 +6432,17 @@
     <string name="settingsCommandStopFailed">你的大副已經停止了。</string>
     <string name="settingsCommandStopTitle">沒有這個視窗，你的大副也會繼續工作</string>
     <string name="settingsCommandStopping">正在停止…</string>
+    <string name="settingsCommunityDiscord">Discord</string>
+    <string name="settingsCommunityDiscordLine">提問，以及大家在做的東西。</string>
+    <string name="settingsCommunityDiscordOpen">開啟 Discord</string>
+    <string name="settingsCommunityGitHub">GitHub 上的 Infinitary</string>
+    <string name="settingsCommunityGitHubAsk">點一顆星能幫助其他人發現 Infinitary。</string>
+    <string name="settingsCommunityGitHubOpen">開啟 GitHub</string>
+    <string name="settingsCommunityGitHubStarred">你已經點了星。謝謝你。</string>
+    <string name="settingsCommunityGroup">GitHub、Discord 和 X</string>
+    <string name="settingsCommunityX">X</string>
+    <string name="settingsCommunityXLine">最新消息和新版本。</string>
+    <string name="settingsCommunityXOpen">開啟 X</string>
     <string name="settingsControllingAway">%1$s 連絡不上，所以在你從那裡移除之前，它仍會列出這台電腦。</string>
     <string name="settingsControllingCarriedOn">%1$s 現在只為這台電腦保留一列，即執行其工作的那一列。此視窗繼續使用那一列，所以這裡沒有任何變化。</string>
     <string name="settingsControllingJoined">%2$s 加入 · %1$s</string>
@@ -7798,6 +7812,9 @@
     <string name="settingsPlaceMissing">這台電腦沒有「%1$s」設定。</string>
     <string name="settingsPlacePath">設定 › %1$s › %2$s</string>
     <string name="settingsPlaceSection">設定 › %1$s</string>
+    <string name="settingsPlaceWordsCommunityDiscord">聊天, 提問, 說明</string>
+    <string name="settingsPlaceWordsCommunityGitHub">點星, 開源, 儲存庫</string>
+    <string name="settingsPlaceWordsCommunityX">twitter, 推特, 消息, 追蹤</string>
     <string name="settingsPlaceWordsCostLimit">花費, 預算, 錢, 費用, 美元</string>
     <string name="settingsPlaceWordsCrewLabels">模型名稱, 任務編號, 簡短標題, 船員動畫</string>
     <string name="settingsPlaceWordsDiagnostics">當機報告, 記錄, 隱私, 分享</string>

@@ -3,7 +3,7 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "08a7ecd211af637e"
+    "fa7766497e357b7a"
   "#general":
     "abc9ece81fe48be8"
   "#appearance":
@@ -16,6 +16,8 @@ source:
     "ce8c318fad843683"
   "#runbooks":
     "c087bb55ce4698c1"
+  "#community":
+    "b030fdf21243bce5"
 title: 설정
 description: 설정의 각 항목에 무엇이 있는지 알려 주고, 일반과 모양은 여기서 설명하며 나머지는 링크로 안내해요.
 ---
@@ -54,6 +56,7 @@ description: 설정의 각 항목에 무엇이 있는지 알려 주고, 일반�
 | **연동** | GitHub, GitLab, Bitbucket 로그인, Google 같은 연결한 서비스, 각각이 묻지 않고 할 수 있는 일 | [연동](/ko/integrations/) |
 | **비밀 정보** | 선원들이 쓰지만 절대 보지 않는 값과, 작업의 브라우저에서 로그인한 사이트 | [비밀 정보](/ko/secrets/) |
 | **기기** | 다른 컴퓨터와 휴대폰, 그리고 그 기기들이 일등항해사가 있는 컴퓨터를 찾는 방법 | [다른 컴퓨터](/ko/your-other-computers/), [iPhone과 iPad](/ko/iphone-and-ipad/) |
+| **커뮤니티** | GitHub, Discord, X에 있는 프로젝트 | [아래](#community) |
 
 다른 곳에서 일등항해사를 다루는 컴퓨터에서는 모양, 키보드, 패널은 그 컴퓨터의 것이고, 나머지 항목은 일등항해사가 있는 컴퓨터의 것이에요.
 [다른 컴퓨터](/ko/your-other-computers/)를 보세요.
@@ -189,3 +192,15 @@ Infinitary의 일부는 아직 영어로 보여요.
 
 [요청할 수 있는 일](/ko/what-you-can-ask-for/)에서 수업이나 재미로 하는 작은 프로젝트처럼 기본 제공 런북이 안내하는 일을 볼 수 있어요.
 [런북](/ko/runbooks/)을 보세요.
+
+## 커뮤니티 {#community}
+
+커뮤니티에는 Infinitary를 쓰는 사람들이 모이는 곳이 있어요.
+각 버튼은 브라우저에서 페이지를 열어요.
+
+- **GitHub에서 별 누르기**는 프로젝트 페이지를 열어요.
+  별은 그곳에서 직접 눌러요.
+  Infinitary가 대신 별을 누르는 일은 없어요.
+  Infinitary에서 GitHub에 로그인했다면 프로젝트에 별을 눌렀는지 하루에 한 번까지만 GitHub에 물어보고, 눌렀다면 여기에 알려 줘요.
+- **Discord 열기**는 질문하고 사람들이 만든 것을 보는 프로젝트 Discord의 초대를 열어요.
+- **X 열기**는 소식과 새 릴리스를 전하는 프로젝트의 X 계정을 열어요.

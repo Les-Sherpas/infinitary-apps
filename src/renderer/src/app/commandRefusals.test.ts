@@ -187,6 +187,7 @@ describe("why a window command cannot run now", () => {
       "settings.usage",
       "usage.unit",
       "settings.integrations",
+      "settings.community",
       "settings.panels",
       "settings.automation",
       "automation.pause-all",

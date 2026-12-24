@@ -77,6 +77,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | collector (an organization's OpenTelemetry collector) | kolektor | "kolektor OpenTelemetry"; the product keeps its name, OpenTelemetry Collector. |
 | command search | wyszukiwanie poleceń | |
 | commit | commit | Masculine, declined ("commita", "commity"), as Polish developers and Git's Polish guides say it. |
+| Community (the Settings section) | Społeczność | |
 | computer | komputer | Every computer, never "Mac" or "maszyna" in a sentence. |
 | concept / finding | pojęcie / ustalenie | |
 | configuration profile (Mac) | profil konfiguracji | As macOS Polish names it; its settings payload is the "pakiet danych ustawień". |

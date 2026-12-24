@@ -252,6 +252,8 @@
   "commandSecretsMoveWords": "import, přenést, migrovat, Automic Vault, .env, Klíčenka",
   "commandSettingsAutomation": "Otevřít Automatizaci",
   "commandSettingsAutomationWords": "rozvrh, naplánované, opakované, připomenutí, pozastavit",
+  "commandSettingsCommunity": "Otevřít Komunitu",
+  "commandSettingsCommunityWords": "hvězdička, discord, twitter, chat",
   "commandSettingsFind": "Najít nastavení",
   "commandSettingsFindWords": "hledat, nastavení, předvolby, možnosti",
   "commandSettingsIntegrations": "Otevřít Integrace",

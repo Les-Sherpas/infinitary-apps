@@ -70,6 +70,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | collector (an organization's OpenTelemetry collector) | Collector | Masculine ("dein Collector"), as OpenTelemetry's own German docs keep it; "OpenTelemetry-Collector" in full. |
 | command search | Befehlssuche | |
 | commit | Commit | Masculine, as GitHub's German docs say it. |
+| Community (the Settings section) | Community | |
 | computer | Computer | Every computer, never "Rechner" or "Mac" in a sentence. |
 | concept / finding | Begriff / Erkenntnis | As the card references already say |
 | configuration profile (Mac) | Konfigurationsprofil | As macOS German names it; its settings payload is the „Einstellungs-Payload“. |

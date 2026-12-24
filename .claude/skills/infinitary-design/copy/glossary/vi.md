@@ -68,6 +68,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | collector (an organization's OpenTelemetry collector) | bộ thu thập | "bộ thu thập OpenTelemetry"; the product keeps its name, OpenTelemetry Collector. |
 | command search | tìm kiếm lệnh | |
 | commit | commit | Standard in Vietnamese Git and GitHub usage. |
+| Community (the Settings section) | Cộng đồng | |
 | computer | máy tính | For every computer, Mac, Linux or Windows alike. |
 | concept / finding | khái niệm / phát hiện | "phát hiện" keeps the card's "Phát hiện {id}". |
 | configuration profile (Mac) | hồ sơ cấu hình | As macOS and the app's policy row name it; its settings payload is the "phần cài đặt". |

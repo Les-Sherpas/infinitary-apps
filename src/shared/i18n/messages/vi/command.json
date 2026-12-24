@@ -252,6 +252,8 @@
   "commandSecretsMoveWords": "nhập, mang sang, chuyển, Automic Vault, .env, Keychain",
   "commandSettingsAutomation": "Mở Tự động hóa",
   "commandSettingsAutomationWords": "lịch trình, định kỳ, nhắc nhở, tạm dừng",
+  "commandSettingsCommunity": "Mở Cộng đồng",
+  "commandSettingsCommunityWords": "sao, discord, twitter, trò chuyện",
   "commandSettingsFind": "Tìm một cài đặt",
   "commandSettingsFindWords": "tìm, cài đặt, tùy chọn",
   "commandSettingsIntegrations": "Mở Tích hợp",

@@ -122,6 +122,7 @@ describe("the command catalog", () => {
       // INF-1988: the approved Runbooks tab and folder are chosen by name.
       "settings.runbooks",
       "runbooks.open-folder",
+      "settings.community", // The approved Community tab, chosen by name.
       "settings.usage",
       "settings.automation",
       "settings.integrations",
@@ -267,6 +268,7 @@ describe("the command catalog", () => {
       // INF-1988: the shell opens the approved Runbooks tab and folder.
       "settings.runbooks",
       "runbooks.open-folder",
+      "settings.community",
       "settings.usage",
       "settings.automation",
       "settings.integrations",

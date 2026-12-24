@@ -1710,6 +1710,8 @@
     <string name="commandSecretsMoveWords">nhập, mang sang, chuyển, Automic Vault, .env, Keychain</string>
     <string name="commandSettingsAutomation">Mở Tự động hóa</string>
     <string name="commandSettingsAutomationWords">lịch trình, định kỳ, nhắc nhở, tạm dừng</string>
+    <string name="commandSettingsCommunity">Mở Cộng đồng</string>
+    <string name="commandSettingsCommunityWords">sao, discord, twitter, trò chuyện</string>
     <string name="commandSettingsFind">Tìm một cài đặt</string>
     <string name="commandSettingsFindWords">tìm, cài đặt, tùy chọn</string>
     <string name="commandSettingsIntegrations">Mở Tích hợp</string>
@@ -3779,6 +3781,7 @@
     <string name="panelSaidLineOpen">Mở %1$s</string>
     <string name="panelSettingsAppearance">Giao diện</string>
     <string name="panelSettingsAutomation">Tự động hóa</string>
+    <string name="panelSettingsCommunity">Cộng đồng</string>
     <string name="panelSettingsDevices">Thiết bị</string>
     <string name="panelSettingsGeneral">Chung</string>
     <string name="panelSettingsIntegrations">Tích hợp</string>
@@ -6429,6 +6432,17 @@
     <string name="settingsCommandStopFailed">Thuyền phó của bạn đã dừng trước đó.</string>
     <string name="settingsCommandStopTitle">Thuyền phó của bạn vẫn tiếp tục làm việc khi đóng cửa sổ này</string>
     <string name="settingsCommandStopping">Đang dừng…</string>
+    <string name="settingsCommunityDiscord">Discord</string>
+    <string name="settingsCommunityDiscordLine">Câu hỏi, và những gì mọi người tạo ra.</string>
+    <string name="settingsCommunityDiscordOpen">Mở Discord</string>
+    <string name="settingsCommunityGitHub">Infinitary trên GitHub</string>
+    <string name="settingsCommunityGitHubAsk">Một ngôi sao giúp người khác tìm thấy Infinitary.</string>
+    <string name="settingsCommunityGitHubOpen">Mở GitHub</string>
+    <string name="settingsCommunityGitHubStarred">Bạn đã tặng sao. Cảm ơn bạn.</string>
+    <string name="settingsCommunityGroup">GitHub, Discord và X</string>
+    <string name="settingsCommunityX">X</string>
+    <string name="settingsCommunityXLine">Tin tức và các bản phát hành mới.</string>
+    <string name="settingsCommunityXOpen">Mở X</string>
     <string name="settingsControllingAway">%1$s đang ngoài tầm với, nên máy đó vẫn liệt kê máy tính này cho đến khi bạn gỡ bỏ ở đó.</string>
     <string name="settingsControllingCarriedOn">%1$s hiện giữ một hàng cho máy tính này, là hàng đang chạy công việc của nó. Cửa sổ này tiếp tục dùng hàng đó, nên không có gì thay đổi ở đây.</string>
     <string name="settingsControllingJoined">đã tham gia %2$s · %1$s</string>
@@ -7798,6 +7812,9 @@
     <string name="settingsPlaceMissing">Máy tính này không có cài đặt “%1$s”.</string>
     <string name="settingsPlacePath">Cài đặt › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Cài đặt › %1$s</string>
+    <string name="settingsPlaceWordsCommunityDiscord">trò chuyện, câu hỏi, trợ giúp</string>
+    <string name="settingsPlaceWordsCommunityGitHub">sao, mã nguồn mở, kho mã</string>
+    <string name="settingsPlaceWordsCommunityX">twitter, tin tức, theo dõi</string>
     <string name="settingsPlaceWordsCostLimit">chi tiêu, ngân sách, tiền, chi phí, đô la</string>
     <string name="settingsPlaceWordsCrewLabels">tên mô hình, mã tác vụ, tiêu đề ngắn, hình động thủy thủ đoàn</string>
     <string name="settingsPlaceWordsDiagnostics">báo cáo sự cố, nhật ký, quyền riêng tư, chia sẻ</string>

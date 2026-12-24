@@ -252,6 +252,8 @@
   "commandSecretsMoveWords": "importer, apporter, migrer, Automic Vault, .env, Trousseau",
   "commandSettingsAutomation": "Ouvrir Automatisation",
   "commandSettingsAutomationWords": "planifier, planifié, récurrent, rappel, pause",
+  "commandSettingsCommunity": "Ouvrir Communauté",
+  "commandSettingsCommunityWords": "étoile, discord, twitter, discussion",
   "commandSettingsFind": "Trouver un réglage",
   "commandSettingsFindWords": "rechercher, réglages, préférences, options",
   "commandSettingsIntegrations": "Ouvrir Intégrations",
