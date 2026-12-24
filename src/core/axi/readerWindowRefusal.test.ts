@@ -8,7 +8,7 @@ import { heldCommandTool, READER_RECORD_REFUSAL, READER_RECORD_REFUSALS } from "
 // INF-16678's approved plan, part review-window-reads: "An unsafe data
 // reader is refused both reads, and the refusal says what passes." A
 // reader's command tool is built with `READER_RECORD_REFUSALS` wherever its
-// spec is fenced (`crewSession.ts`, `sessionHost.ts`).
+// spec is fenced (`crewSession.ts`, `sessionHostOpen.ts`).
 
 type Call = { tool: string; params: unknown };
 
