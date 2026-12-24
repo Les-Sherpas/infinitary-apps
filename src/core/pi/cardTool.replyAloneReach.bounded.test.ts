@@ -9,22 +9,27 @@ import { piToolOf } from "./toolSpec";
 
 /**
  * The rule, from INF-16935 (filed from INF-16754's report) for reads, sql and files, from
- * INF-16945 for actions, and from INF-17076 for required_actions and validation_request: a first
- * mate emit_card with no body that names reads, sql, files, actions, required_actions or
- * validation_request is refused in words naming them and writes nothing, instead of writing only
- * the thread line and dropping them with no word. One that names none still writes its line as
- * before.
+ * INF-16945 for actions, from INF-17076 for required_actions and validation_request, and from
+ * INF-17102 for holds_place, width and asks_again: a first mate emit_card with no body that names
+ * reads, sql, files, actions, required_actions, validation_request, holds_place, width or
+ * asks_again is refused in words naming them and writes nothing, instead of writing only the
+ * thread line and dropping them with no word. One that names none still writes its line as before.
  *
  * A bounded check: each of reads, sql, files, actions and required_actions left out, given as an
- * empty list or naming entries, and validation_request left out or given (486 combinations), on
- * every reply alone shape - answers_message or not, and no mark, signs_off or settles - sent
- * through each door a first mate calls emit_card by: the shared argument check Claude,
- * Antigravity and commands run, Pi's own, and a command line. A command line's repeated list flag
+ * empty list or naming entries, and validation_request left out or given (486 combinations), with
+ * holds_place, width and asks_again left out; then holds_place left out, false or true, width left
+ * out, wide or full, and asks_again left out or given (17 combinations past all three left out),
+ * with each of the six earlier fields left out or naming entries (64 combinations). Each is sent
+ * on every reply alone shape - answers_message or not, and no mark, signs_off or settles - through
+ * each door a first mate calls emit_card by: the shared argument check Claude, Antigravity and
+ * commands run, Pi's own, and a command line. A command line's repeated list flag
  * cannot give an empty list, so there an empty reads, sql or files is left out; actions and
  * required_actions are one JSON flag each, which gives an empty list as `[]`.
  */
 
 type Reach = "absent" | "empty" | "named";
+type HoldsPlace = "absent" | "false" | "true";
+type Width = "absent" | "wide" | "full";
 type Mark = "none" | "signs_off" | "settles";
 type Case = {
   reads: Reach;
@@ -33,6 +38,9 @@ type Case = {
   actions: Reach;
   requiredActions: Reach;
   validationRequest: boolean;
+  holdsPlace: HoldsPlace;
+  width: Width;
+  asksAgain: boolean;
   answersMessage: boolean;
   mark: Mark;
 };
@@ -71,29 +79,62 @@ const VALIDATION_REQUEST = {
   action: "accept-gaps",
   gaps: ["gap-live-suspension", "gap-local-only-start"],
 };
+/** A deliberate re-ask of the first mate's decision, as INF-6523 part 4's refusal asks for one. */
+const ASKS_AGAIN = { card: "card-fm-crew-proof-1", why: "The builder changed the words since." };
 
-function cases(): Case[] {
-  const reach = ["absent", "empty", "named"] as const;
-  const out: Case[] = [];
+type Earlier = Pick<
+  Case,
+  "reads" | "sql" | "files" | "actions" | "requiredActions" | "validationRequest"
+>;
+type Later = Pick<Case, "holdsPlace" | "width" | "asksAgain">;
+
+const LEFT_OUT: Later = { holdsPlace: "absent", width: "absent", asksAgain: false };
+
+/** Each state of the six earlier fields whose lists take `reach`. */
+function earlierStates(reach: readonly Reach[]): Earlier[] {
+  const out: Earlier[] = [];
   for (const reads of reach)
     for (const sql of reach)
       for (const files of reach)
         for (const actions of reach)
           for (const requiredActions of reach)
             for (const validationRequest of [true, false])
-              for (const answersMessage of [true, false])
-                for (const mark of ["none", "signs_off", "settles"] as const)
-                  out.push({
-                    reads,
-                    sql,
-                    files,
-                    actions,
-                    requiredActions,
-                    validationRequest,
-                    answersMessage,
-                    mark,
-                  });
+              out.push({ reads, sql, files, actions, requiredActions, validationRequest });
   return out;
+}
+
+/** Each state of holds_place, width and asks_again but the one that leaves all three out. */
+function laterStates(): Later[] {
+  const out: Later[] = [];
+  for (const holdsPlace of ["absent", "false", "true"] as const)
+    for (const width of ["absent", "wide", "full"] as const)
+      for (const asksAgain of [true, false])
+        if (holdsPlace !== "absent" || width !== "absent" || asksAgain)
+          out.push({ holdsPlace, width, asksAgain });
+  return out;
+}
+
+/**
+ * Every state of the six earlier fields with the later three left out (486), then every state of
+ * the later three (17 besides all left out) with each earlier field left out or naming entries
+ * (64), each on all six reply alone shapes.
+ */
+function cases(): Case[] {
+  const fields = [
+    ...earlierStates(["absent", "empty", "named"]).map((earlier) => ({ ...earlier, ...LEFT_OUT })),
+    ...earlierStates(["absent", "named"]).flatMap((earlier) =>
+      laterStates().map((later) => ({ ...earlier, ...later })),
+    ),
+  ];
+  return fields.flatMap((state) =>
+    [true, false].flatMap((answersMessage) =>
+      (["none", "signs_off", "settles"] as const).map((mark) => ({
+        ...state,
+        answersMessage,
+        mark,
+      })),
+    ),
+  );
 }
 
 function listOf<Item>(reach: Reach, items: Item[]): Item[] | undefined {
@@ -116,6 +157,9 @@ function argsOf(c: Case): Record<string, unknown> {
     ...(actions ? { actions } : {}),
     ...(requiredActions ? { required_actions: requiredActions } : {}),
     ...(c.validationRequest ? { validation_request: VALIDATION_REQUEST } : {}),
+    ...(c.holdsPlace === "absent" ? {} : { holds_place: c.holdsPlace === "true" }),
+    ...(c.width === "absent" ? {} : { width: c.width }),
+    ...(c.asksAgain ? { asks_again: ASKS_AGAIN } : {}),
     ...(c.answersMessage ? { answers_message: ASKED } : {}),
     ...(c.mark === "signs_off" ? { signs_off: true } : {}),
     ...(c.mark === "settles" ? { settles: SETTLED } : {}),
@@ -141,6 +185,10 @@ function lineOf(c: Case): string {
     ...(c.validationRequest
       ? ["--validation-request", bashQuote(JSON.stringify(VALIDATION_REQUEST))]
       : []),
+    ...(c.holdsPlace === "true" ? ["--holds-place"] : []),
+    ...(c.holdsPlace === "false" ? ["--no-holds-place"] : []),
+    ...(c.width === "absent" ? [] : ["--width", c.width]),
+    ...(c.asksAgain ? ["--asks-again", bashQuote(JSON.stringify(ASKS_AGAIN))] : []),
     ...(c.answersMessage ? ["--answers-message", String(ASKED)] : []),
     ...(c.mark === "signs_off" ? ["--signs-off"] : []),
     ...(c.mark === "settles" ? ["--settles", bashQuote(SETTLED)] : []),
@@ -156,6 +204,9 @@ function namedOf(c: Case): string[] {
     ...(c.actions === "named" ? ["actions"] : []),
     ...(c.requiredActions === "named" ? ["required_actions"] : []),
     ...(c.validationRequest ? ["validation_request"] : []),
+    ...(c.holdsPlace === "true" ? ["holds_place"] : []),
+    ...(c.width === "absent" ? [] : ["width"]),
+    ...(c.asksAgain ? ["asks_again"] : []),
   ];
 }
 
@@ -170,7 +221,8 @@ function firstmateEmitCard() {
   return { tool, onCard, onReplyAlone };
 }
 
-type Door = (c: Case, tool: BoundTool) => Promise<string>;
+/** A door opened once on one tool, so its schema is compiled once rather than for every case. */
+type Door = (tool: BoundTool) => (c: Case) => Promise<string>;
 
 type PiTool = {
   prepareArguments: (args: unknown) => Record<string, unknown>;
@@ -181,40 +233,51 @@ type PiTool = {
 };
 
 const DOORS: Record<string, Door> = {
-  "typed tools": async (c, tool) => {
+  "typed tools": (tool) => async (c) => {
     const checked = validateToolArgs(tool, argsOf(c));
     if (!checked.ok) throw new Error(checked.message);
     return (await tool.run(checked.data)).text ?? "";
   },
-  "Pi's typed tools": async (c, tool) => {
+  "Pi's typed tools": (tool) => {
     const pi = piToolOf(tool) as unknown as PiTool;
-    const output = await pi.execute("call", pi.prepareArguments(argsOf(c)));
-    return output.content.map((part) => part.text).join("");
+    return async (c) => {
+      const output = await pi.execute("call", pi.prepareArguments(argsOf(c)));
+      return output.content.map((part) => part.text).join("");
+    };
   },
-  commands: async (c, tool) =>
-    (await seatCommandTool([tool]).run({ command: lineOf(c) })).text ?? "",
+  commands: (tool) => {
+    const seat = seatCommandTool([tool]);
+    return async (c) => (await seat.run({ command: lineOf(c) })).text ?? "";
+  },
 };
 
-async function outcome(door: Door, c: Case) {
-  const { tool, onCard, onReplyAlone } = firstmateEmitCard();
+async function outcome(
+  call: (c: Case) => Promise<string>,
+  host: ReturnType<typeof firstmateEmitCard>,
+  c: Case,
+) {
+  host.onCard.mockClear();
+  host.onReplyAlone.mockClear();
   let answer = "";
   let refused = "";
   try {
-    answer = await door(c, tool);
+    answer = await call(c);
   } catch (error) {
     refused = error instanceof Error ? error.message : String(error);
   }
-  return { answer, refused, shown: onCard.mock.calls, written: onReplyAlone.mock.calls };
+  return { answer, refused, shown: host.onCard.mock.calls, written: host.onReplyAlone.mock.calls };
 }
 
 describe("the first mate's emit_card without a body", () => {
   for (const [name, door] of Object.entries(DOORS)) {
-    it(`refuses reads, sql, files, actions, required_actions or validation_request in words and writes its line when it names none, through ${name}`, async () => {
+    it(`refuses reads, sql, files, actions, required_actions, validation_request, holds_place, width or asks_again in words and writes its line when it names none, through ${name}`, async () => {
       const all = cases();
-      expect(all).toHaveLength(2916);
+      expect(all).toHaveLength(9444);
+      const host = firstmateEmitCard();
+      const call = door(host.tool);
       for (const c of all) {
         const label = `${name}: ${lineOf(c)} (${JSON.stringify(argsOf(c))})`;
-        const { answer, refused, shown, written } = await outcome(door, c);
+        const { answer, refused, shown, written } = await outcome(call, host, c);
         const named = namedOf(c);
         expect(shown, label).toEqual([]);
         if (named.length) {
