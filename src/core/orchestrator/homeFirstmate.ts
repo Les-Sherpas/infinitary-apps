@@ -11,6 +11,7 @@ import type { StepRunner } from "../freeze/passSteps";
 import type { HostCapabilities } from "../host";
 import type { IntegrationsService } from "../integrations/service";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
+import { runOnOwnTurn } from "../ownTurns";
 import type { AppPaths } from "../paths";
 import { appPanelGates } from "../personal/appPanelsServed";
 import type { HomePersonal } from "../personal/homePersonal";
@@ -37,7 +38,6 @@ import type { HomeUsage } from "../storage/homeUsage";
 import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { KeptJobs } from "../tasks/keptJobs";
-import { onTurnAfterTimers } from "../tasks/taskProtocol";
 import type { TaskService } from "../tasks/taskService";
 import type { ProjectChanges } from "../workspace/projectChanges";
 import type { ProjectSetups } from "../workspace/projectSetups";
@@ -186,7 +186,7 @@ export function startHomeFirstmate({
 }): FirstmateAgent {
   const firstmate = new FirstmateAgent({
     step,
-    ownTurn: onTurnAfterTimers,
+    ownTurn: runOnOwnTurn,
     captainThinking: readFirstmateEffort(paths.userData),
     correctionCase: (request) => corrections.cases.handle(request),
     computerVersions: () =>

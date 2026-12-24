@@ -39,9 +39,8 @@ export type FirstmateAgentOptions = {
    */
   step?: StepRunner;
   /**
-   * Run the answer check on a turn past the timers due with its wait
-   * (`onTurnAfterTimers`), which a busy computer makes late together, the
-   * board update among them; absent, it runs from the wait's own timer.
+   * Run the answer check on an event-loop turn of its own (`runOnOwnTurn`) once
+   * its wait ends; absent, it runs from the wait's own timer.
    */
   ownTurn?: (run: () => void) => () => void;
   /** Live running app versions; null means not known, never the available update. */

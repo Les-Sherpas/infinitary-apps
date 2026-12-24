@@ -10,7 +10,6 @@ import { claudeRunOutTarget } from "../accounts/claudeAccountCardsHost";
 import type { CredentialHealthService } from "../accounts/credentialHealthService";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
-import { afterDueTimers } from "../bootRecovery";
 import { withoutBrowserAttachment } from "../browser/browserPolicy";
 import type { openTaskChannel, startTaskBrowsers } from "../browser/homeTaskBrowsers";
 import { selectorsAttachment } from "../computers/accountChoice";
@@ -29,6 +28,7 @@ import type { HomeIntegrations } from "../integrations/homeIntegrations";
 import type { IntegrationsService } from "../integrations/service";
 import { type JobManager, withJobStop } from "../jobs/jobManager";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
+import { takeOwnTurn } from "../ownTurns";
 import type { AppPaths } from "../paths";
 import type { HomePersonal } from "../personal/homePersonal";
 import type { cardNotifiers } from "../phonePush";
@@ -577,7 +577,7 @@ export function startHomeCrew({
     purgedFolders,
     leftovers: leftoverPrograms,
     step,
-    ownTurn: afterDueTimers,
+    ownTurn: takeOwnTurn,
     personal: homePersonal.live,
     ...(host.mediaProbe ? { mediaProbe: host.mediaProbe } : {}),
     ...(host.typefaceProbe ? { typefaceProbe: host.typefaceProbe } : {}),

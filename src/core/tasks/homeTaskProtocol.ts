@@ -1,8 +1,8 @@
 import type { CardObservation } from "@shared/cards";
 import type { LoadRun } from "@shared/load";
 import type { TaskTime } from "@shared/taskTime";
-import { afterDueTimers } from "../bootRecovery";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import { takeOwnTurn } from "../ownTurns";
 import { type AppPaths, crewmateCardPicturesDir } from "../paths";
 import { readKeptValidationEvidence } from "../pi/validationEvidence";
 import type { RecordReader } from "../recordReads/recordReader";
@@ -64,7 +64,7 @@ export function startHomeTaskProtocol({
   modelLabel,
   step,
   currentStep,
-  ownTurn = afterDueTimers,
+  ownTurn = takeOwnTurn,
   broadcastEvent,
   emit,
 }: {
@@ -80,7 +80,7 @@ export function startHomeTaskProtocol({
   modelLabel: (model: string) => string | undefined;
   step: NonNullable<TaskProtocolOptions["step"]>;
   currentStep?: TaskProtocolOptions["currentStep"];
-  /** An event-loop turn past the timers now due. */
+  /** Settles on an event-loop turn of its own. */
   ownTurn?: () => Promise<void>;
   broadcastEvent: TaskProtocolOptions["broadcastEvent"];
   emit: TaskProtocolOptions["emit"];

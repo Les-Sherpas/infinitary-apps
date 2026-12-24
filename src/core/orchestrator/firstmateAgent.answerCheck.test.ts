@@ -7,7 +7,7 @@ import {
   tick,
   toolsOf,
 } from "../../../tests/helpers/firstmateHarness";
-import { onTurnAfterTimers } from "../tasks/taskProtocol";
+import { runOnOwnTurn } from "../ownTurns";
 import { ANSWER_MISSING_ENDED_OPENING } from "./captainWakes";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -29,7 +29,7 @@ describe("the answer check after a task's close", () => {
 
   /** A message whose work runs on, its first mate's turn over. */
   async function atWork() {
-    const f = setup({ silent: true, ownTurn: onTurnAfterTimers });
+    const f = setup({ silent: true, ownTurn: runOnOwnTurn });
     await f.agent.converse(WORDS);
     await toolsOf(f.specs).get("spawn_crewmate")?.execute("spawn", {
       title: TITLE,

@@ -60,9 +60,8 @@ export class WorkPresentation {
       /** The step synchronously running right now, to name what set off a refresh (`PassSteps.current`). */
       currentStep?: () => string | null;
       /**
-       * Run the pass on a turn past the timers due with its wait
-       * (`onTurnAfterTimers`), which a busy computer makes late together, the
-       * board update among them; absent, it runs from the wait's own timer.
+       * Run the pass on an event-loop turn of its own (`runOnOwnTurn`) once its
+       * wait ends; absent, it runs from the wait's own timer.
        */
       ownTurn?: (run: () => void) => () => void;
     },

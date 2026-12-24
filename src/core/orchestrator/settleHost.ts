@@ -209,8 +209,8 @@ export type SettleServiceHost = {
    */
   step?: <T>(name: string, run: () => T) => T;
   /**
-   * Settles on an event-loop turn past the timers now due (`afterDueTimers`),
-   * for a close's sweep; absent, the sweep runs on the close's own turn.
+   * Settles on an event-loop turn of its own (`src/core/ownTurns.ts`), for a
+   * close's sweep; absent, the sweep runs on the close's own turn.
    */
   ownTurn?: () => Promise<void>;
   localRepair?: (
