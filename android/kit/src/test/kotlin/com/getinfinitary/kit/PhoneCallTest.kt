@@ -149,8 +149,8 @@ class PhoneCallTest {
         }
     }
 
-    // "A phone call's first seconds reach the first mate with no missing speech": two traced calls lost
-    // up to three seconds right after the 20th piece, while the home heard each piece at once and its answers were late.
+    // Two traced calls lost up to three seconds of speech right after the 20th piece: the home heard each piece at once,
+    // but its answers came late, behind a long board.
     @Test fun everyPieceOfSpeechLeavesWhileTheHomesAnswersAreLate() = runTest {
         val computer = StandInComputer(mapOf(
             PhoneRequest.`callShown`.raw to StandInComputer.json(mapOf("shown" to true)),
