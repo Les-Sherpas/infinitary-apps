@@ -18,7 +18,7 @@ import {
 } from "@shared/batches";
 import { BATCH_WAITING_WORDS } from "../forge";
 import { type Combined, LEFT_OUT_WORDS } from "./combine";
-import { behindNoteWords, goesBehind, type LineBehind, lineBehind } from "./lineBehind";
+import { behindNoteWords, goesBehind, type LineBehind, lineBehind, waitingOn } from "./lineBehind";
 import { type LineLoop, lineLoops } from "./lineLoops";
 import {
   awaitedJoins,
@@ -149,24 +149,6 @@ export function mergedWith(
   merged?: (id: string) => string | undefined,
 ) {
   return record.receipts.find((entry) => entry.taskId === taskId)?.head ?? merged?.(taskId);
-}
-
-/** A moved member orders the line but cannot hold up its rebuilt change. */
-function waitingOn(
-  change: BatchChange,
-  changes: readonly BatchChange[],
-  carried: ReadonlySet<string>,
-  closed: (id: string) => boolean,
-  heads: ReadonlyMap<string, string>,
-) {
-  const base = goesBehind(change, changes);
-  if (base !== undefined && !carried.has(base) && !closed(base)) return base;
-  return change.onBatch?.members.find(
-    (member) =>
-      member.taskId !== change.taskId &&
-      !carried.has(member.taskId) &&
-      heads.get(member.taskId) === member.head,
-  )?.taskId;
 }
 
 /** A single snapshot for readers of the whole line. Practice counts the open
