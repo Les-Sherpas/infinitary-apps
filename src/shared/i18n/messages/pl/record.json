@@ -464,9 +464,9 @@
   "recordNoteMergeBatchFormedWithout": "Nowy pakiet powstał bez tej zmiany. {note}. Żaden pakiet nie obejmie tej zmiany, dopóki zmiana tamtego zadania nie wróci do kolejki albo tamto zadanie się nie zamknie.",
   "recordNoteMergeBatchLeftOut": "Tę zmianę wyłączono z jej pakietu. Powód: {reason}. Zaktualizuj gałąź i pokaż nową wersję; pozostałe zmiany poszły dalej.",
   "recordNoteMergeBatchLeftOutAhead": "Tę zmianę wyłączono z jej pakietu. Powód: {reason}. Na razie nic nie da się zrobić, bo gałąź, do której trafia praca, nie zawiera tamtej zmiany: scalenie tej zmiany pójdzie dalej, gdy tamten pakiet zostanie scalony albo tamta zmiana go opuści.",
-  "recordNoteMergeBatchRebuild": "Ta zmiana koliduje z otwartym pakietem: {reason}. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji pakietu {head}, więc trafi do kolejki tuż za zmianami tego pakietu.",
+  "recordNoteMergeBatchRebuild": "Ta zmiana koliduje z otwartym pakietem: {reason}. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji pakietu {head}, więc trafi do kolejki za zmianami tego pakietu i tymi, które już czekają.",
   "recordNoteMergeBatchRebuildMain": "Ta zmiana czeka w kolejce na następny pakiet. Przeszkoda: {reason}. Jej członek załogi dostał polecenie, aby teraz zaktualizować ją względem gałęzi, do której trafia praca, w wersji {head}.",
-  "recordNoteMergeBatchRebuildWaiting": "Ta zmiana koliduje ze zmianami czekającymi przed nią na następny pakiet: {reason}. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji {head}, próbnej wersji następnego pakietu, więc trafi do kolejki tuż za nimi.",
+  "recordNoteMergeBatchRebuildWaiting": "Ta zmiana czeka w kolejce na następny pakiet. Przeszkoda: {reason}. Jej członek załogi dostał polecenie, aby teraz przebudować ją na wersji {head}, próbnej wersji następnego pakietu, więc trafi do kolejki za wszystkimi zmianami, które będą wtedy czekać.",
   "recordNoteMergeBatchSentBack": {
     "plural": "count",
     "one": "Odesłano jedną zmianę ze wstrzymanego pakietu: {evidence}",

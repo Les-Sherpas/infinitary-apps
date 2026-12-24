@@ -425,9 +425,9 @@
   "recordNoteMergeBatchFormedWithout": "이 변경 없이 새 일괄 끌어오기 요청이 만들어졌어요. {note}. 그 작업의 변경이 다시 줄을 서거나 그 작업이 닫힐 때까지 어떤 일괄 끌어오기 요청에도 이 변경이 담기지 않아요.",
   "recordNoteMergeBatchLeftOut": "이 변경은 일괄 끌어오기 요청에서 빠졌어요. 이유: {reason}. 분기를 최신 상태로 맞추고 새 버전을 보여 주세요. 다른 변경은 그대로 진행됐어요.",
   "recordNoteMergeBatchLeftOutAhead": "이 변경은 일괄 끌어오기 요청에서 빠졌어요. 이유: {reason}. 대상 분기에 그 변경이 아직 없어서 지금은 할 수 있는 일이 없어요. 그 일괄 끌어오기 요청이 병합되거나 그 변경이 빠지면 병합이 진행돼요.",
-  "recordNoteMergeBatchRebuild": "이 변경이 열린 일괄 끌어오기 요청과 충돌해요: {reason}. 선원에게 지금 일괄 버전 {head} 위에서 재구성하라고 했어요. 그러면 그 일괄 끌어오기 요청의 변경 바로 뒤에 줄을 서요.",
+  "recordNoteMergeBatchRebuild": "이 변경이 열린 일괄 끌어오기 요청과 충돌해요: {reason}. 선원에게 지금 일괄 버전 {head} 위에서 재구성하라고 했어요. 그러면 그 일괄 끌어오기 요청의 변경과 이미 기다리는 변경 뒤에 줄을 서요.",
   "recordNoteMergeBatchRebuildMain": "이 변경은 다음 일괄 끌어오기 요청을 위해 줄 서서 기다리지만 다음 문제가 있어요: {reason}. 선원에게 지금 {head} 시점의 대상 분기에 맞춰 최신 상태로 맞추라고 했어요.",
-  "recordNoteMergeBatchRebuildWaiting": "이 변경이 다음 일괄 끌어오기 요청을 위해 앞에서 기다리는 변경과 충돌해요: {reason}. 선원에게 지금 다음 일괄 끌어오기 요청의 연습 버전인 {head} 위에서 재구성하라고 했어요. 그러면 그 변경 바로 뒤에 줄을 서요.",
+  "recordNoteMergeBatchRebuildWaiting": "이 변경은 다음 일괄 끌어오기 요청을 위해 줄 서서 기다리지만 다음 문제가 있어요: {reason}. 선원에게 지금 다음 일괄 끌어오기 요청의 연습 버전인 {head} 위에서 재구성하라고 했어요. 그러면 그때 기다리는 모든 변경 뒤에 줄을 서요.",
   "recordNoteMergeBatchSentBack": {
     "plural": "count",
     "other": "보류된 일괄 끌어오기 요청에서 변경 {count}개를 돌려보냈어요: {evidence}"
