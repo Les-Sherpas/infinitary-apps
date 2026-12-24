@@ -16,8 +16,8 @@ import { openSize, openWindow } from "./window";
  * record's row labels show whole and never run into the value beside them."
  * A column sized for the English PROGRESS draws the German FORTSCHRITT and
  * the French AVANCEMENT over the value's first letters. A column wide enough
- * for them leaves the values less room, where a value that stays on one line,
- * such as the Portuguese parts counts, runs past the panel's edge.
+ * for them leaves the values less room, where a summary's value that stays on
+ * one line, such as the Portuguese parts counts, runs past the panel's edge.
  *
  * Data: one program and its finished part, seeded through the core's own task
  * writers, whose records and summary draw nearly every labelled row between them.
@@ -50,7 +50,7 @@ const SUMMARY_LABELS = [
   m.uiTaskFactsProgress,
 ];
 
-/** What is wrong with `root`'s labelled rows: nothing, when each label is whole beside a value the panel holds. */
+/** What is wrong with `root`'s labelled rows: nothing, when each label is whole in its column beside its value. */
 function labelFaults(root: Element): string[] {
   const starts = new Set<number>();
   const faults = [...root.querySelectorAll(".row > [data-task-fact-label]")].flatMap((label) => {
@@ -80,10 +80,6 @@ function labelFaults(root: Element): string[] {
     ].map((fault) => `${words.data} ${fault}`);
   });
   if (starts.size > 1) faults.push(`values start at ${[...starts].join(", ")}`);
-  const panel = root.matches("[data-task-facts]") ? root : root.querySelector("[data-task-facts]");
-  if (!panel) throw new Error("The rows are in no facts panel");
-  if (panel.scrollWidth > panel.clientWidth)
-    faults.push(`a value runs ${panel.scrollWidth - panel.clientWidth}px past the panel's edge`);
   return faults;
 }
 
@@ -138,6 +134,11 @@ test("every row label shows whole beside its value, in the record and the summar
     const summary = plan.closest("[data-crew-summary]");
     expect(summary && labelsOf(summary)).toEqual(SUMMARY_LABELS.map((label) => label()));
     read(`${tag} summary`, summary);
+    // The summary alone: the record's values wrap, and its part rows reach past its edge for their hover tint.
+    const panel = plan.closest("[data-task-facts]");
+    if (!panel) throw new Error("The summary's rows are in no panel");
+    const past = panel.scrollWidth - panel.clientWidth;
+    if (past > 0) faults.push(`${tag} summary: a value runs ${past}px past the panel's edge`);
     await userEvent.unhover(key);
   }
 
