@@ -312,6 +312,8 @@ export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<P
   } finally {
     protocol.dispose();
     presentation.dispose();
+    // A wake arms a 3 s timer that reads the record; left armed, it fires on the closed copy.
+    await agent.dispose();
     await supervisor.disposeAll();
     db.close();
     rmSync(copyDir, { recursive: true, force: true });

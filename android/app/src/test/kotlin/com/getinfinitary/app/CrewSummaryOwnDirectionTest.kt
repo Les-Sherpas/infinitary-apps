@@ -3,6 +3,7 @@ package com.getinfinitary.app
 import android.app.Application
 import androidx.compose.ui.graphics.PixelMap
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -11,6 +12,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.LayoutDirection
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneRequest
@@ -74,9 +76,11 @@ class CrewSummaryOwnDirectionTest(language: String, private val direction: Layou
         // The unmerged tree keeps the labels, whose semantics the dots clear, in the plan's own order.
         val labels = compose.onAllNodes(hasAnyAncestor(hasTestTag("crew-summary-plan-dots")) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true)
         labels.assertCountEquals(12)
-        val (left, right) = listOf(labels[0], labels[11]).map(::drawn).let { if (direction == LayoutDirection.Rtl) it.reversed() else it }
-        assertBeside(left.roomAtLeft(left.lines.single()))
-        assertBeside(right.roomAtRight(right.lines.single()))
+        val ends = listOf(labels[0], labels[11])
+        assertEquals("the lines each end label takes", listOf(1, 1), ends.map(::linesLaid))
+        val (left, right) = ends.map(::drawn).let { if (direction == LayoutDirection.Rtl) it.reversed() else it }
+        assertBeside(left.roomAtLeft(left.whole))
+        assertBeside(right.roomAtRight(right.whole))
     }
 
     private fun row(name: String, vararg changes: Pair<String, JsonElement>) =
@@ -96,6 +100,12 @@ class CrewSummaryOwnDirectionTest(language: String, private val direction: Layou
         repeat(5) { computer.answer(); compose.waitForIdle() }
     }
 
+    private fun linesLaid(words: SemanticsNodeInteraction): Int {
+        val laid = mutableListOf<TextLayoutResult>()
+        words.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(laid)
+        return laid.single().lineCount
+    }
+
     private fun drawn(words: SemanticsNodeInteraction): DrawnWords {
         assertEquals("the summary's reading direction", direction, words.fetchSemanticsNode().layoutInfo.layoutDirection)
         return DrawnWords(words.captureToImage().toPixelMap(), dot = 4 * context.resources.displayMetrics.density)
@@ -109,8 +119,11 @@ class CrewSummaryOwnDirectionTest(language: String, private val direction: Layou
     private class DrawnWords(private val pixels: PixelMap, private val dot: Float) {
         private val all = (0 until pixels.width).flatMap { x -> (0 until pixels.height).map { y -> far(x, y) } }.max()
 
-        /** The rows of pixels each line of words takes, from the top. */
+        /** The rows of pixels each line of English words takes, from the top. In Arabic a letter's dots and hamza stand in rows of their own, so one line is several of these. */
         val lines = runs(0 until pixels.height) { y -> (0 until pixels.width).any { x -> ink(x, y) } }
+
+        /** The rows of pixels the whole text takes, in any script. */
+        val whole = lines.first().first..lines.last().last
 
         fun roomAtLeft(line: IntRange) = letters(line).first().first
 

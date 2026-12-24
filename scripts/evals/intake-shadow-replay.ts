@@ -63,7 +63,8 @@ function agent(role: string, args: { input: string; cwd: string; home: string; o
   const run = spawnSync(
     process.execPath,
     [AGENT, "--role", role, "--batch", args.batch.join(","), "--input", args.input, "--cwd", args.cwd, "--home", args.home, "--claude", args.claude, "--out", args.out, "--usage", args.usage],
-    { env: process.env, encoding: "utf8", timeout: 25 * 60_000 },
+    // agent.mjs starts no agent in a GitHub job whose attempt the intake's list did not count; a replay there is no counted batch.
+    { env: { ...process.env, GITHUB_RUN_ATTEMPT: "" }, encoding: "utf8", timeout: 25 * 60_000 },
   );
   const said = `${run.stdout}${run.stderr}`.trim();
   if (run.status !== 0) return { code: run.status, said };

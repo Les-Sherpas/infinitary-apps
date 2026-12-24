@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "batch-2744-test-repairs",
+      "reason": "Test-only: the carry-on move tests' stand-in model list answers whether Persistent reasoning is chosen, the GitHub agents' replay starts its agents inside a GitHub job, the freeze journey's timed places stop their first mate before closing its record, and the Android crew summary test measures Arabic end labels over every row of their letters; no app behavior changes."
+    }
+  ]
+}

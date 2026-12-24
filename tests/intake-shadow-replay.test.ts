@@ -190,21 +190,27 @@ it("ends with an error naming the case whose agent was refused its files, and gi
     ],
     {
       encoding: "utf8",
-      env: { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: "stand-in", TMPDIR: join(root, "tmp") },
+      env: {
+        ...process.env,
+        CLAUDE_CODE_OAUTH_TOKEN: "stand-in",
+        TMPDIR: join(root, "tmp"),
+        // Every GitHub job sets this one, and agent.mjs refuses to start an agent on it alone.
+        GITHUB_RUN_ATTEMPT: "1",
+      },
     },
   );
 
   const said = `${run.stdout}${run.stderr}`;
   expect(run.status, said).toBe(1);
-  expect(run.stderr).toContain("1 of 2 cases stopped before the gate");
-  expect(run.stderr).toContain(REFUSED_CASE);
-  expect(run.stderr).not.toContain(ANSWERED_CASE);
-  expect(run.stdout).toContain(
+  expect(run.stderr, said).toContain("1 of 2 cases stopped before the gate");
+  expect(run.stderr, said).toContain(REFUSED_CASE);
+  expect(run.stderr, said).not.toContain(ANSWERED_CASE);
+  expect(run.stdout, said).toContain(
     `${REFUSED_CASE}: stopped at the drafter. Claude Code refused 1 of the drafter's file calls (Read)`,
   );
-  expect(run.stdout).toContain(`${ANSWERED_CASE}: #210 would-send`);
-  expect(readdirSync(join(out, REFUSED_CASE))).not.toContain("drafts.json");
-  expect(existsSync(join(out, ANSWERED_CASE, "gate.json"))).toBe(true);
+  expect(run.stdout, said).toContain(`${ANSWERED_CASE}: #210 would-send`);
+  expect(readdirSync(join(out, REFUSED_CASE)), said).not.toContain("drafts.json");
+  expect(existsSync(join(out, ANSWERED_CASE, "gate.json")), said).toBe(true);
 
   const seen = readFileSync(join(root, "seen.jsonl"), "utf8")
     .trim()
