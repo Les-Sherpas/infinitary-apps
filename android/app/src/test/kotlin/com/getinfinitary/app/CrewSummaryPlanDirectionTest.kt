@@ -5,6 +5,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.PixelMap
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -84,8 +85,9 @@ class CrewSummaryPlanDirectionTest(language: String, private val direction: Layo
         val dp = context.resources.displayMetrics.density
         val drawn = dots.captureToImage().toPixelMap()
         val ahead = if (direction == LayoutDirection.Rtl) -1 else 1
-        // The unmerged tree keeps the labels, whose semantics the dots clear.
-        val labels = compose.onAllNodes(hasAnyAncestor(hasTestTag("crew-summary-plan-dots")), useUnmergedTree = true).fetchSemanticsNodes()
+        // The unmerged tree keeps the labels, whose semantics the dots clear, and the dots' canvas, which has no words.
+        val label = hasAnyAncestor(hasTestTag("crew-summary-plan-dots")) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)
+        val labels = compose.onAllNodes(label, useUnmergedTree = true).fetchSemanticsNodes()
             .map { it.config[SemanticsProperties.Text].single().text to it.boundsInRoot.translate(-box.positionInRoot) }
             .sortedBy { (_, at) -> at.center.x * ahead }
         // The dots stand on the row of labels under them.
