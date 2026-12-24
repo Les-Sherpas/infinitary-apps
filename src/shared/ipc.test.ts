@@ -892,6 +892,8 @@ describe("ipc contract", () => {
       "inf:task:switch-model",
       "inf:task:switch-options",
       "inf:task:tags",
+      // Your asks (docs/task-board.md): another computer's board draws the view as the home's does.
+      "inf:tasks:asks",
       "inf:tasks:board",
       "inf:tasks:crewmate",
       "inf:tasks:crewmate:live",
