@@ -82,9 +82,7 @@ export class CrewActions {
   constructor(private readonly options: CrewActionsOptions) {}
 
   of(task: TaskRecord): TaskActionLine[] {
-    const actions = this.files(task).flatMap(
-      (file) => this.read(file, task.worktreeDir)?.actions ?? [],
-    );
+    const actions = this.files(task).flatMap((file) => this.read(file, task)?.actions ?? []);
     return actions.sort((a, b) => a.at - b.at);
   }
 
@@ -96,7 +94,7 @@ export class CrewActions {
    */
   sourced(task: TaskRecord): SourcedAction[] {
     return this.files(task).flatMap((file) =>
-      (this.read(file, task.worktreeDir)?.actions ?? []).map((action, index) => ({
+      (this.read(file, task)?.actions ?? []).map((action, index) => ({
         ...action,
         file: basename(file),
         index,
@@ -111,7 +109,7 @@ export class CrewActions {
   said(task: TaskRecord): TaskActionLine | null {
     let newest: TaskActionLine | null = null;
     for (const file of this.files(task)) {
-      const said = this.read(file, task.worktreeDir)?.said ?? null;
+      const said = this.read(file, task)?.said ?? null;
       if (said && (!newest || said.at >= newest.at)) newest = said;
     }
     return newest;
@@ -128,17 +126,18 @@ export class CrewActions {
   /** Reads each of the task's sessions as far as it goes, a piece per part, so the reads after it find little left. */
   *ahead(task: TaskRecord): Parts<void> {
     for (const file of this.files(task)) {
-      yield* this.follow(file, task.worktreeDir);
+      yield* this.follow(file, task);
       yield;
     }
   }
 
-  private read(path: string, worktree: string): Followed | null {
-    return atOnce(this.follow(path, worktree));
+  private read(path: string, task: TaskRecord): Followed | null {
+    return atOnce(this.follow(path, task));
   }
 
   /** A session read as far as it goes, resting between pieces; null when it cannot be read. */
-  private *follow(path: string, worktree: string): Parts<Followed | null> {
+  private *follow(path: string, task: TaskRecord): Parts<Followed | null> {
+    const worktree = task.worktreeDir;
     // Held here too: another task's reads may let the file go between two pieces.
     let held = this.followed.get(path);
     for (;;) {

@@ -932,6 +932,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/storage/scheduleStore.ts": {
     RUN_RETENTION_CAP: physical("the oldest settled runs are deleted for good"),
   },
+  "src/core/storage/sessionReader.ts": {
+    SIDECARS_KEPT_MAX: physical("the first asked file's answer is let go and its first line is read again at its next listing"),
+  },
   // A project file's schedule takes the app's own repeating floor (`MIN_INTERVAL_MINUTES`, docs/project-files.md).
   "src/shared/projectFiles.ts": {
     FLOOR_MINUTES: record("the rule file is a fault naming the floor; its rule keeps its last applied version"),

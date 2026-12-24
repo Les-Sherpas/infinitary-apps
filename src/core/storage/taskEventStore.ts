@@ -1159,6 +1159,7 @@ export class TaskEventStore {
   *listForParts(taskId: string): Parts<TaskEvent[]> {
     const page = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       `SELECT * FROM task_events WHERE task_id = ? AND (at, id) > (?, ?) ORDER BY at, id LIMIT ${EVENTS_PAGE}`,
     );
     const events: TaskEvent[] = [];
