@@ -53,6 +53,7 @@ export function startHomeChangeDelivery({
   beforeAct,
   later,
   step,
+  holdUpdates,
   boardRows,
 }: {
   tasks: TaskService;
@@ -73,6 +74,8 @@ export function startHomeChangeDelivery({
   inbox: InboxStore;
   /** The freeze recorder's step runner (docs/freeze-recorder.md, "Work outside the pass"). */
   step: StepRunner;
+  /** One board push and presentation refresh for writes spread over turns (`ChangeDeliveryOptions.holdUpdates`). */
+  holdUpdates: () => () => void;
   broadcastEvent: (event: FmEvent) => void;
   beforeAct: () => Promise<void>;
   /** The board's rows, which the stuck rule reads of a held batch's repair (`batchHoldFactsOf`). */
@@ -140,6 +143,7 @@ export function startHomeChangeDelivery({
   });
   const changeDelivery: ChangeDelivery = createChangeDelivery({
     step,
+    holdUpdates,
     tasks,
     repos,
     workspace,
