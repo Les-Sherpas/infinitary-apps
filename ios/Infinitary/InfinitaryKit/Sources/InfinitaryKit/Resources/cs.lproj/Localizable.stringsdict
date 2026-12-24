@@ -3663,6 +3663,66 @@
       <string>%1$ld dřívějších událostí sbaleno</string>
     </dict>
   </dict>
+  <key>recordDeliveredCopyCommits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld commit mimo hlavní větev, uložený</string>
+      <key>few</key>
+      <string>%1$ld commity mimo hlavní větev, uložené</string>
+      <key>many</key>
+      <string>%1$ld commitu mimo hlavní větev, uloženo</string>
+      <key>other</key>
+      <string>%1$ld commitů mimo hlavní větev, uloženo</string>
+    </dict>
+  </dict>
+  <key>recordDeliveredCopyCommitsEdits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld commit mimo hlavní větev a necommitnuté úpravy, uloženo</string>
+      <key>few</key>
+      <string>%1$ld commity mimo hlavní větev a necommitnuté úpravy, uloženo</string>
+      <key>many</key>
+      <string>%1$ld commitu mimo hlavní větev a necommitnuté úpravy, uloženo</string>
+      <key>other</key>
+      <string>%1$ld commitů mimo hlavní větev a necommitnuté úpravy, uloženo</string>
+    </dict>
+  </dict>
+  <key>recordDeliveredPartsPlanned</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Otevřená část %2$@ zůstává naplánovaná</string>
+      <key>few</key>
+      <string>Otevřené části %2$@ zůstávají naplánované</string>
+      <key>many</key>
+      <string>Otevřené části %2$@ zůstávají naplánované</string>
+      <key>other</key>
+      <string>Otevřené části %2$@ zůstávají naplánované</string>
+    </dict>
+  </dict>
   <key>recordFoldedMore</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

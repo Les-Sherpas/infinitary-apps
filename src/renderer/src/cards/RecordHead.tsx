@@ -1,6 +1,7 @@
 import { DELIVERY_BASIS_WORDS, DELIVERY_FACTS_LABEL } from "@shared/deliveryFacts";
 import { formatList, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { wordedLine } from "@shared/i18n/said";
 import { nowGroupOf } from "@shared/nowPanel";
 import { partWordOf, recordAttentionOf, recordClosedLineOf } from "@shared/recordAttention";
 import { taskStatusOf } from "@shared/taskPresentation";
@@ -120,7 +121,7 @@ export function RecordDelivered({ detail }: { detail: TaskDetail }) {
         {facts.map((fact) => (
           <li key={`${fact.basis}:${fact.text}`} data-record-delivery-fact={fact.basis}>
             <span className="fact">
-              <KeyedText text={fact.text} own={detail.id} />
+              <KeyedText text={wordedLine(fact)} own={detail.id} />
             </span>
             <span className="basis">{DELIVERY_BASIS_WORDS[fact.basis]}</span>
           </li>

@@ -5160,6 +5160,34 @@
     <string name="recordCrewmateOnModel">%1$s，使用 %2$s</string>
     <string name="recordCrewmateReplied">船員在「%1$s」下回覆：%2$s</string>
     <string name="recordCrewmateRepliedUntitled">船員在一張卡片下回覆：%1$s</string>
+    <string name="recordDeliveredAnswerCarriesOn">它的回答由 %1$s「%2$s」接續</string>
+    <string name="recordDeliveredAnswerNone">它的船員沒有回報回答</string>
+    <string name="recordDeliveredAnswerReported">它的船員回報了回答</string>
+    <string name="recordDeliveredCommitNotFound">找不到提交 %1$s</string>
+    <string name="recordDeliveredCommitNotOnMain">提交 %1$s 不在主分支上</string>
+    <string name="recordDeliveredCommitOnMain">提交 %1$s 已在主分支上</string>
+    <string name="recordDeliveredCopyClean">它的工作副本沒有任何變更</string>
+    <plurals name="recordDeliveredCopyCommits">
+        <item quantity="other">%1$s 個不在主分支上的提交，已儲存</item>
+    </plurals>
+    <plurals name="recordDeliveredCopyCommitsEdits">
+        <item quantity="other">%1$s 個不在主分支上的提交和未提交的變更，已儲存</item>
+    </plurals>
+    <string name="recordDeliveredCopyEdits">未提交的變更，已儲存</string>
+    <string name="recordDeliveredCopyUnread">無法讀取它的工作副本</string>
+    <string name="recordDeliveredOwnPullMerged">它自己的 pull request %1$s 已合併</string>
+    <string name="recordDeliveredOwnPullOpen">它自己的 pull request %1$s 仍是開啟的</string>
+    <string name="recordDeliveredOwnPullUnread">無法讀取它自己的 pull request %1$s</string>
+    <string name="recordDeliveredOwnPullWasOpen">它自己的 pull request %1$s 當時是開啟的</string>
+    <plurals name="recordDeliveredPartsPlanned">
+        <item quantity="other">未完成的部分 %2$s 仍維持計畫中</item>
+    </plurals>
+    <string name="recordDeliveredPullClosed">Pull request %1$s 已關閉，未合併</string>
+    <string name="recordDeliveredPullMerged">Pull request %1$s 已合併</string>
+    <string name="recordDeliveredPullOpen">Pull request %1$s 是開啟的，未合併</string>
+    <string name="recordDeliveredPullUnread">無法讀取 pull request %1$s</string>
+    <string name="recordDeliveredRelease">大副指明的發布：%1$s</string>
+    <string name="recordDeliveredResult">大副指明的結果：%1$s</string>
     <string name="recordDeliveryBatched">批次 pull request</string>
     <string name="recordDeliveryLocalMerge">本機合併</string>
     <string name="recordDeliveryPullRequest">Pull request</string>

@@ -678,6 +678,7 @@ The first mate closes finished work with one close, `settle_task` mode `done`, a
 `finished` and `released` need `evidence`, `carried_on` needs `carried_by`, and `merged` names `delivered_in`, any pull request in the task's project or a commit on the main branch, or reads the task's own pull request.
 Before it closes, the close reads every delivery fact it can: the pull request or commit it names, each of the task's own pull requests, its working copy, the task carrying it, where its answer went, the evidence and the open parts that stay planned.
 It records each fact on the close event (`deliveryFacts`, `src/shared/deliveryFacts.ts`) as checked by the app, stated by the first mate, or unread when the app could not read it, and its answer lists them.
+Each fact keeps its sentence as a saved fact (`said`) beside its English `text` (`docs/i18n.md`, "Saved facts"); the close's answer lists the English.
 A fact the app cannot read never stops the close.
 The task's own pull request stays open where the project lives when the close is not `carried_on`, and the record says it is still open; a `carried_on` close closes it unless the carrier shares it.
 When the first mate closes on its own, four soft holds stop the close: `decisions` (a card or a wait the captain owns, or an answer the captain asked for and has not read), `parts` (open children), `waits` (a task it waits on, or a gate the captain does not own) and `proof`, the delivery proof.
@@ -704,6 +705,7 @@ A merge click is never such words; merging stays on the merge card.
 The close only refuses outright what no words change: a task that is not crew work, one already closed, one another settle holds, and missing evidence or a missing carrier.
 
 The record shows the facts as its first row, labelled Delivered beside Goal and Now, each with how it is known at the line's right edge: Checked, As stated, or Not read (`closing.facts` on the task's detail, `RecordDelivered` in `src/renderer/src/cards/RecordHead.tsx`).
+The window words each fact's sentence in its own language, with the first mate's evidence, a task's title and each key as written; a close saved before its facts were stays in the English it saved.
 A close the captain's word asked reads `Finished on your word` (`closing.onWord`), and the line keeps only the words the close adds beyond its reason.
 
 A started task's record offers Close as done (`recordOffersCloseDone`, `src/shared/recordCloseDone.ts`): the captain's own word, from the record, that the work is done.

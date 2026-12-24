@@ -4,6 +4,8 @@
 // tests with the parts they read.
 import { taskCostWords } from "@shared/costLimit";
 import { DELIVERY_BASIS_WORDS, DELIVERY_FACTS_LABEL } from "@shared/deliveryFacts";
+import { inLanguage } from "@shared/i18n/current";
+import { said, saidLine } from "@shared/i18n/said";
 import type { TaskDetail } from "@shared/tasks";
 import { ElementType, parseDocument } from "htmlparser2";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -237,6 +239,48 @@ describe("the head above the goal", () => {
         ),
       ),
     ).toMatch(/^Finished .*: The shoal is sounded\.$/);
+  });
+
+  // Intent (INF-17293): "the sentences a task record's Delivered row lists
+  // read in the window's language, for closes saved from then on".
+  it("words a delivery fact in the window's language, the first mate's own words and an older close's line as saved", () => {
+    const facts = [
+      {
+        basis: "checked" as const,
+        ...saidLine(said("recordDeliveredOwnPullOpen", { change: "#55" })),
+      },
+      {
+        basis: "stated" as const,
+        ...saidLine(said("recordDeliveredResult", { evidence: "The meter reads on time." })),
+      },
+      { basis: "unread" as const, text: "Its working copy could not be read" },
+    ];
+    const closed = task({
+      status: "done",
+      activity: null,
+      closedReason: "finished",
+      closedAt: now,
+      closing: { at: now, note: null, facts },
+    });
+    const lines = (language: string) =>
+      inLanguage(language, () => {
+        const list = find(
+          renderToStaticMarkup(<RecordDelivered detail={closed} />),
+          "data-record-delivery-facts",
+        );
+        return (list?.children ?? [])
+          .filter((node) => node.type === ElementType.Tag)
+          .map((row) => textOf(row));
+      });
+    const starts = (words: string[]) => words.map((word) => expect.stringMatching(`^${word}`));
+    expect(lines("en")).toEqual(starts(facts.map((fact) => fact.text)));
+    expect(lines("de")).toEqual(
+      starts([
+        "Ihr eigener Pull Request #55 ist noch offen",
+        "Vom ersten Offizier genanntes Ergebnis: The meter reads on time.",
+        "Its working copy could not be read",
+      ]),
+    );
   });
 
   // The approved cost-limit plan promises "$12 of $50" in the record.

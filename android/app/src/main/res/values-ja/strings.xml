@@ -5160,6 +5160,34 @@
     <string name="recordCrewmateOnModel">%1$s（%2$s）</string>
     <string name="recordCrewmateReplied">乗組員が「%1$s」で返信しました：%2$s</string>
     <string name="recordCrewmateRepliedUntitled">乗組員がカードで返信しました：%1$s</string>
+    <string name="recordDeliveredAnswerCarriesOn">回答は %1$s「%2$s」が引き継ぎます</string>
+    <string name="recordDeliveredAnswerNone">担当の乗組員は回答を報告しませんでした</string>
+    <string name="recordDeliveredAnswerReported">担当の乗組員が回答を報告しました</string>
+    <string name="recordDeliveredCommitNotFound">コミット %1$s が見つかりませんでした</string>
+    <string name="recordDeliveredCommitNotOnMain">コミット %1$s はメインブランチにありません</string>
+    <string name="recordDeliveredCommitOnMain">コミット %1$s はメインブランチにあります</string>
+    <string name="recordDeliveredCopyClean">作業コピーに変更はありません</string>
+    <plurals name="recordDeliveredCopyCommits">
+        <item quantity="other">メインブランチにないコミット%1$s件を保存しました</item>
+    </plurals>
+    <plurals name="recordDeliveredCopyCommitsEdits">
+        <item quantity="other">メインブランチにないコミット%1$s件と未コミットの変更を保存しました</item>
+    </plurals>
+    <string name="recordDeliveredCopyEdits">未コミットの変更を保存しました</string>
+    <string name="recordDeliveredCopyUnread">作業コピーを読み取れませんでした</string>
+    <string name="recordDeliveredOwnPullMerged">このタスク自身のプルリクエスト %1$s はマージ済みです</string>
+    <string name="recordDeliveredOwnPullOpen">このタスク自身のプルリクエスト %1$s はまだ開いています</string>
+    <string name="recordDeliveredOwnPullUnread">このタスク自身のプルリクエスト %1$s を読み取れませんでした</string>
+    <string name="recordDeliveredOwnPullWasOpen">このタスク自身のプルリクエスト %1$s は開いていました</string>
+    <plurals name="recordDeliveredPartsPlanned">
+        <item quantity="other">未完了のパート %2$s は計画されたまま残ります</item>
+    </plurals>
+    <string name="recordDeliveredPullClosed">プルリクエスト %1$s は閉じられ、マージされていません</string>
+    <string name="recordDeliveredPullMerged">プルリクエスト %1$s はマージ済みです</string>
+    <string name="recordDeliveredPullOpen">プルリクエスト %1$s は開いていて、マージされていません</string>
+    <string name="recordDeliveredPullUnread">プルリクエスト %1$s を読み取れませんでした</string>
+    <string name="recordDeliveredRelease">一等航海士が挙げたリリース：%1$s</string>
+    <string name="recordDeliveredResult">一等航海士が挙げた結果：%1$s</string>
     <string name="recordDeliveryBatched">一括プルリクエスト</string>
     <string name="recordDeliveryLocalMerge">ローカルマージ</string>
     <string name="recordDeliveryPullRequest">プルリクエスト</string>

@@ -5526,6 +5526,40 @@
     <string name="recordCrewmateOnModel">%1$s avec %2$s</string>
     <string name="recordCrewmateReplied">L’équipier a répondu sous « %1$s » : %2$s</string>
     <string name="recordCrewmateRepliedUntitled">L’équipier a répondu sous une carte : %1$s</string>
+    <string name="recordDeliveredAnswerCarriesOn">Sa réponse se poursuit dans %1$s « %2$s »</string>
+    <string name="recordDeliveredAnswerNone">Son équipier n’a rapporté aucune réponse</string>
+    <string name="recordDeliveredAnswerReported">Son équipier a rapporté la réponse</string>
+    <string name="recordDeliveredCommitNotFound">Le commit %1$s est introuvable</string>
+    <string name="recordDeliveredCommitNotOnMain">Le commit %1$s n’est pas sur la branche principale</string>
+    <string name="recordDeliveredCommitOnMain">Le commit %1$s est sur la branche principale</string>
+    <string name="recordDeliveredCopyClean">Sa copie de travail ne contient aucune modification</string>
+    <plurals name="recordDeliveredCopyCommits">
+        <item quantity="one">%1$s commit absent de la branche principale, enregistré</item>
+        <item quantity="many">%1$s commits absents de la branche principale, enregistrés</item>
+        <item quantity="other">%1$s commits absents de la branche principale, enregistrés</item>
+    </plurals>
+    <plurals name="recordDeliveredCopyCommitsEdits">
+        <item quantity="one">%1$s commit absent de la branche principale et modifications non validées, enregistrés</item>
+        <item quantity="many">%1$s commits absents de la branche principale et modifications non validées, enregistrés</item>
+        <item quantity="other">%1$s commits absents de la branche principale et modifications non validées, enregistrés</item>
+    </plurals>
+    <string name="recordDeliveredCopyEdits">Modifications non validées, enregistrées</string>
+    <string name="recordDeliveredCopyUnread">Sa copie de travail n’a pas pu être lue</string>
+    <string name="recordDeliveredOwnPullMerged">Sa propre demande de tirage %1$s est fusionnée</string>
+    <string name="recordDeliveredOwnPullOpen">Sa propre demande de tirage %1$s est toujours ouverte</string>
+    <string name="recordDeliveredOwnPullUnread">Sa propre demande de tirage %1$s n’a pas pu être lue</string>
+    <string name="recordDeliveredOwnPullWasOpen">Sa propre demande de tirage %1$s était ouverte</string>
+    <plurals name="recordDeliveredPartsPlanned">
+        <item quantity="one">La partie ouverte %2$s reste planifiée</item>
+        <item quantity="many">Les parties ouvertes %2$s restent planifiées</item>
+        <item quantity="other">Les parties ouvertes %2$s restent planifiées</item>
+    </plurals>
+    <string name="recordDeliveredPullClosed">La demande de tirage %1$s est fermée, non fusionnée</string>
+    <string name="recordDeliveredPullMerged">La demande de tirage %1$s est fusionnée</string>
+    <string name="recordDeliveredPullOpen">La demande de tirage %1$s est ouverte, non fusionnée</string>
+    <string name="recordDeliveredPullUnread">La demande de tirage %1$s n’a pas pu être lue</string>
+    <string name="recordDeliveredRelease">Publication indiquée par le second : %1$s</string>
+    <string name="recordDeliveredResult">Résultat indiqué par le second : %1$s</string>
     <string name="recordDeliveryBatched">Demande de tirage groupée</string>
     <string name="recordDeliveryLocalMerge">Fusion locale</string>
     <string name="recordDeliveryPullRequest">Demande de tirage</string>

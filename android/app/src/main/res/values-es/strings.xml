@@ -5526,6 +5526,40 @@
     <string name="recordCrewmateOnModel">%1$s con %2$s</string>
     <string name="recordCrewmateReplied">El tripulante respondió en «%1$s»: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">El tripulante respondió en una tarjeta: %1$s</string>
+    <string name="recordDeliveredAnswerCarriesOn">Su respuesta continúa en %1$s «%2$s»</string>
+    <string name="recordDeliveredAnswerNone">Su tripulante no informó ninguna respuesta</string>
+    <string name="recordDeliveredAnswerReported">Su tripulante informó la respuesta</string>
+    <string name="recordDeliveredCommitNotFound">No se encontró la confirmación %1$s</string>
+    <string name="recordDeliveredCommitNotOnMain">La confirmación %1$s no está en la rama principal</string>
+    <string name="recordDeliveredCommitOnMain">La confirmación %1$s está en la rama principal</string>
+    <string name="recordDeliveredCopyClean">Su copia de trabajo no contiene cambios</string>
+    <plurals name="recordDeliveredCopyCommits">
+        <item quantity="one">%1$s confirmación que no está en la rama principal, guardada</item>
+        <item quantity="many">%1$s de confirmaciones que no están en la rama principal, guardadas</item>
+        <item quantity="other">%1$s confirmaciones que no están en la rama principal, guardadas</item>
+    </plurals>
+    <plurals name="recordDeliveredCopyCommitsEdits">
+        <item quantity="one">%1$s confirmación que no está en la rama principal y cambios sin confirmar, guardados</item>
+        <item quantity="many">%1$s de confirmaciones que no están en la rama principal y cambios sin confirmar, guardados</item>
+        <item quantity="other">%1$s confirmaciones que no están en la rama principal y cambios sin confirmar, guardados</item>
+    </plurals>
+    <string name="recordDeliveredCopyEdits">Cambios sin confirmar, guardados</string>
+    <string name="recordDeliveredCopyUnread">No se pudo leer su copia de trabajo</string>
+    <string name="recordDeliveredOwnPullMerged">Su propia solicitud de incorporación de cambios %1$s se fusionó</string>
+    <string name="recordDeliveredOwnPullOpen">Su propia solicitud de incorporación de cambios %1$s sigue abierta</string>
+    <string name="recordDeliveredOwnPullUnread">No se pudo leer su propia solicitud de incorporación de cambios %1$s</string>
+    <string name="recordDeliveredOwnPullWasOpen">Su propia solicitud de incorporación de cambios %1$s estaba abierta</string>
+    <plurals name="recordDeliveredPartsPlanned">
+        <item quantity="one">La parte abierta %2$s sigue planificada</item>
+        <item quantity="many">Las partes abiertas %2$s siguen planificadas</item>
+        <item quantity="other">Las partes abiertas %2$s siguen planificadas</item>
+    </plurals>
+    <string name="recordDeliveredPullClosed">La solicitud de incorporación de cambios %1$s está cerrada, sin fusionar</string>
+    <string name="recordDeliveredPullMerged">La solicitud de incorporación de cambios %1$s se fusionó</string>
+    <string name="recordDeliveredPullOpen">La solicitud de incorporación de cambios %1$s está abierta, sin fusionar</string>
+    <string name="recordDeliveredPullUnread">No se pudo leer la solicitud de incorporación de cambios %1$s</string>
+    <string name="recordDeliveredRelease">Publicación indicada por el primer oficial: %1$s</string>
+    <string name="recordDeliveredResult">Resultado indicado por el primer oficial: %1$s</string>
     <string name="recordDeliveryBatched">Solicitud de incorporación de cambios por lotes</string>
     <string name="recordDeliveryLocalMerge">Fusión local</string>
     <string name="recordDeliveryPullRequest">Solicitud de incorporación de cambios</string>

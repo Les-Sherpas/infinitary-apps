@@ -160,6 +160,37 @@
   "recordCrewmateOnModel": "{crewmate}, {model} 사용",
   "recordCrewmateReplied": "선원이 \"{title}\"에서 답장했어요: {words}",
   "recordCrewmateRepliedUntitled": "선원이 카드에서 답장했어요: {words}",
+  "recordDeliveredAnswerCarriesOn": "답변은 {key} \"{title}\"에서 이어서 진행돼요",
+  "recordDeliveredAnswerNone": "선원이 답변을 보고하지 않았어요",
+  "recordDeliveredAnswerReported": "선원이 답변을 보고했어요",
+  "recordDeliveredCommitNotFound": "커밋 {commit}을(를) 찾을 수 없었어요",
+  "recordDeliveredCommitNotOnMain": "커밋 {commit}은(는) 기본 분기에 없어요",
+  "recordDeliveredCommitOnMain": "커밋 {commit}은(는) 기본 분기에 있어요",
+  "recordDeliveredCopyClean": "작업 사본에 변경이 없어요",
+  "recordDeliveredCopyCommits": {
+    "plural": "count",
+    "other": "기본 분기에 없는 커밋 {count}개를 저장했어요"
+  },
+  "recordDeliveredCopyCommitsEdits": {
+    "plural": "count",
+    "other": "기본 분기에 없는 커밋 {count}개와 커밋하지 않은 변경을 저장했어요"
+  },
+  "recordDeliveredCopyEdits": "커밋하지 않은 변경을 저장했어요",
+  "recordDeliveredCopyUnread": "작업 사본을 읽을 수 없었어요",
+  "recordDeliveredOwnPullMerged": "이 작업 자체의 끌어오기 요청 {change}이(가) 병합됐어요",
+  "recordDeliveredOwnPullOpen": "이 작업 자체의 끌어오기 요청 {change}은(는) 아직 열려 있어요",
+  "recordDeliveredOwnPullUnread": "이 작업 자체의 끌어오기 요청 {change}을(를) 읽을 수 없었어요",
+  "recordDeliveredOwnPullWasOpen": "이 작업 자체의 끌어오기 요청 {change}은(는) 열려 있었어요",
+  "recordDeliveredPartsPlanned": {
+    "plural": "count",
+    "other": "열린 부분 {keys}은(는) 계획된 상태로 남아요"
+  },
+  "recordDeliveredPullClosed": "끌어오기 요청 {change}은(는) 닫혔고 병합되지 않았어요",
+  "recordDeliveredPullMerged": "끌어오기 요청 {change}이(가) 병합됐어요",
+  "recordDeliveredPullOpen": "끌어오기 요청 {change}은(는) 열려 있고 병합되지 않았어요",
+  "recordDeliveredPullUnread": "끌어오기 요청 {change}을(를) 읽을 수 없었어요",
+  "recordDeliveredRelease": "일등항해사가 밝힌 릴리스: {evidence}",
+  "recordDeliveredResult": "일등항해사가 밝힌 결과: {evidence}",
   "recordDeliveryBatched": "일괄 끌어오기 요청",
   "recordDeliveryLocalMerge": "로컬 병합",
   "recordDeliveryPullRequest": "끌어오기 요청",

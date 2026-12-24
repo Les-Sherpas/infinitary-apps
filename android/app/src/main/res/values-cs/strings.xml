@@ -5709,6 +5709,43 @@
     <string name="recordCrewmateOnModel">%1$s na modelu %2$s</string>
     <string name="recordCrewmateReplied">Člen posádky odpověděl pod kartou „%1$s“: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">Člen posádky odpověděl pod kartou: %1$s</string>
+    <string name="recordDeliveredAnswerCarriesOn">Jeho odpověď pokračuje v úkolu %1$s „%2$s“</string>
+    <string name="recordDeliveredAnswerNone">Jeho člen posádky neohlásil žádnou odpověď</string>
+    <string name="recordDeliveredAnswerReported">Jeho člen posádky odpověď ohlásil</string>
+    <string name="recordDeliveredCommitNotFound">Commit %1$s se nepodařilo najít</string>
+    <string name="recordDeliveredCommitNotOnMain">Commit %1$s není na hlavní větvi</string>
+    <string name="recordDeliveredCommitOnMain">Commit %1$s je na hlavní větvi</string>
+    <string name="recordDeliveredCopyClean">Jeho pracovní kopie neobsahuje žádné změny</string>
+    <plurals name="recordDeliveredCopyCommits">
+        <item quantity="one">%1$s commit mimo hlavní větev, uložený</item>
+        <item quantity="few">%1$s commity mimo hlavní větev, uložené</item>
+        <item quantity="many">%1$s commitu mimo hlavní větev, uloženo</item>
+        <item quantity="other">%1$s commitů mimo hlavní větev, uloženo</item>
+    </plurals>
+    <plurals name="recordDeliveredCopyCommitsEdits">
+        <item quantity="one">%1$s commit mimo hlavní větev a necommitnuté úpravy, uloženo</item>
+        <item quantity="few">%1$s commity mimo hlavní větev a necommitnuté úpravy, uloženo</item>
+        <item quantity="many">%1$s commitu mimo hlavní větev a necommitnuté úpravy, uloženo</item>
+        <item quantity="other">%1$s commitů mimo hlavní větev a necommitnuté úpravy, uloženo</item>
+    </plurals>
+    <string name="recordDeliveredCopyEdits">Necommitnuté úpravy, uložené</string>
+    <string name="recordDeliveredCopyUnread">Jeho pracovní kopii se nepodařilo přečíst</string>
+    <string name="recordDeliveredOwnPullMerged">Jeho vlastní pull request %1$s je sloučený</string>
+    <string name="recordDeliveredOwnPullOpen">Jeho vlastní pull request %1$s je stále otevřený</string>
+    <string name="recordDeliveredOwnPullUnread">Jeho vlastní pull request %1$s se nepodařilo přečíst</string>
+    <string name="recordDeliveredOwnPullWasOpen">Jeho vlastní pull request %1$s byl otevřený</string>
+    <plurals name="recordDeliveredPartsPlanned">
+        <item quantity="one">Otevřená část %2$s zůstává naplánovaná</item>
+        <item quantity="few">Otevřené části %2$s zůstávají naplánované</item>
+        <item quantity="many">Otevřené části %2$s zůstávají naplánované</item>
+        <item quantity="other">Otevřené části %2$s zůstávají naplánované</item>
+    </plurals>
+    <string name="recordDeliveredPullClosed">Pull request %1$s je zavřený, nesloučený</string>
+    <string name="recordDeliveredPullMerged">Pull request %1$s je sloučený</string>
+    <string name="recordDeliveredPullOpen">Pull request %1$s je otevřený, nesloučený</string>
+    <string name="recordDeliveredPullUnread">Pull request %1$s se nepodařilo přečíst</string>
+    <string name="recordDeliveredRelease">Vydání, které uvedl první důstojník: %1$s</string>
+    <string name="recordDeliveredResult">Výsledek, který uvedl první důstojník: %1$s</string>
     <string name="recordDeliveryBatched">Hromadný pull request</string>
     <string name="recordDeliveryLocalMerge">Lokálně sloučeno</string>
     <string name="recordDeliveryPullRequest">Pull request</string>

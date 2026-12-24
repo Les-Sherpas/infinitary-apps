@@ -5526,6 +5526,40 @@
     <string name="recordCrewmateOnModel">%1$s com %2$s</string>
     <string name="recordCrewmateReplied">O tripulante respondeu em “%1$s”: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">O tripulante respondeu em um cartão: %1$s</string>
+    <string name="recordDeliveredAnswerCarriesOn">A resposta dela continua em %1$s “%2$s”</string>
+    <string name="recordDeliveredAnswerNone">O tripulante dela não relatou nenhuma resposta</string>
+    <string name="recordDeliveredAnswerReported">O tripulante dela relatou a resposta</string>
+    <string name="recordDeliveredCommitNotFound">Não foi possível encontrar o commit %1$s</string>
+    <string name="recordDeliveredCommitNotOnMain">O commit %1$s não está no branch principal</string>
+    <string name="recordDeliveredCommitOnMain">O commit %1$s está no branch principal</string>
+    <string name="recordDeliveredCopyClean">A cópia de trabalho dela não tem alterações</string>
+    <plurals name="recordDeliveredCopyCommits">
+        <item quantity="one">%1$s commit fora do branch principal, salvo</item>
+        <item quantity="many">%1$s commits fora do branch principal, salvos</item>
+        <item quantity="other">%1$s commits fora do branch principal, salvos</item>
+    </plurals>
+    <plurals name="recordDeliveredCopyCommitsEdits">
+        <item quantity="one">%1$s commit fora do branch principal e edições sem commit, salvos</item>
+        <item quantity="many">%1$s commits fora do branch principal e edições sem commit, salvos</item>
+        <item quantity="other">%1$s commits fora do branch principal e edições sem commit, salvos</item>
+    </plurals>
+    <string name="recordDeliveredCopyEdits">Edições sem commit, salvas</string>
+    <string name="recordDeliveredCopyUnread">Não foi possível ler a cópia de trabalho dela</string>
+    <string name="recordDeliveredOwnPullMerged">A solicitação de pull %1$s da própria tarefa foi mesclada</string>
+    <string name="recordDeliveredOwnPullOpen">A solicitação de pull %1$s da própria tarefa continua aberta</string>
+    <string name="recordDeliveredOwnPullUnread">Não foi possível ler a solicitação de pull %1$s da própria tarefa</string>
+    <string name="recordDeliveredOwnPullWasOpen">A solicitação de pull %1$s da própria tarefa estava aberta</string>
+    <plurals name="recordDeliveredPartsPlanned">
+        <item quantity="one">A parte aberta %2$s continua planejada</item>
+        <item quantity="many">As partes abertas %2$s continuam planejadas</item>
+        <item quantity="other">As partes abertas %2$s continuam planejadas</item>
+    </plurals>
+    <string name="recordDeliveredPullClosed">A solicitação de pull %1$s está fechada, não mesclada</string>
+    <string name="recordDeliveredPullMerged">A solicitação de pull %1$s foi mesclada</string>
+    <string name="recordDeliveredPullOpen">A solicitação de pull %1$s está aberta, não mesclada</string>
+    <string name="recordDeliveredPullUnread">Não foi possível ler a solicitação de pull %1$s</string>
+    <string name="recordDeliveredRelease">Publicação indicada pelo imediato: %1$s</string>
+    <string name="recordDeliveredResult">Resultado indicado pelo imediato: %1$s</string>
     <string name="recordDeliveryBatched">Solicitação de pull em lote</string>
     <string name="recordDeliveryLocalMerge">Mesclagem local</string>
     <string name="recordDeliveryPullRequest">Solicitação de pull</string>

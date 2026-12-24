@@ -4395,6 +4395,78 @@
       <string>طُوي %1$ld حدث سابق</string>
     </dict>
   </dict>
+  <key>recordDeliveredCopyCommits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld إيداع ليس على الفرع الرئيسي، حُفظ</string>
+      <key>one</key>
+      <string>%1$ld إيداع ليس على الفرع الرئيسي، حُفظ</string>
+      <key>two</key>
+      <string>%1$ld إيداعان ليسا على الفرع الرئيسي، حُفظا</string>
+      <key>few</key>
+      <string>%1$ld إيداعات ليست على الفرع الرئيسي، حُفظت</string>
+      <key>many</key>
+      <string>%1$ld إيداعًا ليست على الفرع الرئيسي، حُفظت</string>
+      <key>other</key>
+      <string>%1$ld إيداع ليست على الفرع الرئيسي، حُفظت</string>
+    </dict>
+  </dict>
+  <key>recordDeliveredCopyCommitsEdits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld إيداع ليس على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت</string>
+      <key>one</key>
+      <string>%1$ld إيداع ليس على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت</string>
+      <key>two</key>
+      <string>%1$ld إيداعان ليسا على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت</string>
+      <key>few</key>
+      <string>%1$ld إيداعات ليست على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت</string>
+      <key>many</key>
+      <string>%1$ld إيداعًا ليست على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت</string>
+      <key>other</key>
+      <string>%1$ld إيداع ليست على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت</string>
+    </dict>
+  </dict>
+  <key>recordDeliveredPartsPlanned</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>تبقى الأجزاء المفتوحة %2$@ مخططًا لها</string>
+      <key>one</key>
+      <string>يبقى الجزء المفتوح %2$@ مخططًا له</string>
+      <key>two</key>
+      <string>يبقى الجزآن المفتوحان %2$@ مخططًا لهما</string>
+      <key>few</key>
+      <string>تبقى الأجزاء المفتوحة %2$@ مخططًا لها</string>
+      <key>many</key>
+      <string>تبقى الأجزاء المفتوحة %2$@ مخططًا لها</string>
+      <key>other</key>
+      <string>تبقى الأجزاء المفتوحة %2$@ مخططًا لها</string>
+    </dict>
+  </dict>
   <key>recordFoldedMore</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

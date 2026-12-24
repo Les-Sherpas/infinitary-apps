@@ -5343,6 +5343,37 @@
     <string name="recordCrewmateOnModel">%1$s mit %2$s</string>
     <string name="recordCrewmateReplied">Das Crewmitglied hat unter „%1$s“ geantwortet: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">Das Crewmitglied hat unter einer Karte geantwortet: %1$s</string>
+    <string name="recordDeliveredAnswerCarriesOn">Ihre Antwort geht weiter in %1$s „%2$s“</string>
+    <string name="recordDeliveredAnswerNone">Ihr Crewmitglied hat keine Antwort berichtet</string>
+    <string name="recordDeliveredAnswerReported">Ihr Crewmitglied hat die Antwort berichtet</string>
+    <string name="recordDeliveredCommitNotFound">Commit %1$s wurde nicht gefunden</string>
+    <string name="recordDeliveredCommitNotOnMain">Commit %1$s ist nicht auf dem Hauptbranch</string>
+    <string name="recordDeliveredCommitOnMain">Commit %1$s ist auf dem Hauptbranch</string>
+    <string name="recordDeliveredCopyClean">Ihre Arbeitskopie enthält keine Änderung</string>
+    <plurals name="recordDeliveredCopyCommits">
+        <item quantity="one">%1$s Commit nicht auf dem Hauptbranch, gespeichert</item>
+        <item quantity="other">%1$s Commits nicht auf dem Hauptbranch, gespeichert</item>
+    </plurals>
+    <plurals name="recordDeliveredCopyCommitsEdits">
+        <item quantity="one">%1$s Commit nicht auf dem Hauptbranch und Änderungen ohne Commit, gespeichert</item>
+        <item quantity="other">%1$s Commits nicht auf dem Hauptbranch und Änderungen ohne Commit, gespeichert</item>
+    </plurals>
+    <string name="recordDeliveredCopyEdits">Änderungen ohne Commit, gespeichert</string>
+    <string name="recordDeliveredCopyUnread">Ihre Arbeitskopie konnte nicht gelesen werden</string>
+    <string name="recordDeliveredOwnPullMerged">Ihr eigener Pull Request %1$s ist zusammengeführt</string>
+    <string name="recordDeliveredOwnPullOpen">Ihr eigener Pull Request %1$s ist noch offen</string>
+    <string name="recordDeliveredOwnPullUnread">Ihr eigener Pull Request %1$s konnte nicht gelesen werden</string>
+    <string name="recordDeliveredOwnPullWasOpen">Ihr eigener Pull Request %1$s war offen</string>
+    <plurals name="recordDeliveredPartsPlanned">
+        <item quantity="one">Offener Teil %2$s bleibt geplant</item>
+        <item quantity="other">Offene Teile %2$s bleiben geplant</item>
+    </plurals>
+    <string name="recordDeliveredPullClosed">Pull Request %1$s ist geschlossen, nicht zusammengeführt</string>
+    <string name="recordDeliveredPullMerged">Pull Request %1$s ist zusammengeführt</string>
+    <string name="recordDeliveredPullOpen">Pull Request %1$s ist offen, nicht zusammengeführt</string>
+    <string name="recordDeliveredPullUnread">Pull Request %1$s konnte nicht gelesen werden</string>
+    <string name="recordDeliveredRelease">Vom ersten Offizier genannte Veröffentlichung: %1$s</string>
+    <string name="recordDeliveredResult">Vom ersten Offizier genanntes Ergebnis: %1$s</string>
     <string name="recordDeliveryBatched">Gebündelter Pull Request</string>
     <string name="recordDeliveryLocalMerge">Lokal zusammengeführt</string>
     <string name="recordDeliveryPullRequest">Pull Request</string>

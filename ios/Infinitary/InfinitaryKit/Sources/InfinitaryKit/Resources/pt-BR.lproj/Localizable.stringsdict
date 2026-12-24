@@ -3297,6 +3297,60 @@
       <string>%1$ld eventos anteriores recolhidos</string>
     </dict>
   </dict>
+  <key>recordDeliveredCopyCommits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld commit fora do branch principal, salvo</string>
+      <key>many</key>
+      <string>%1$ld commits fora do branch principal, salvos</string>
+      <key>other</key>
+      <string>%1$ld commits fora do branch principal, salvos</string>
+    </dict>
+  </dict>
+  <key>recordDeliveredCopyCommitsEdits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld commit fora do branch principal e edições sem commit, salvos</string>
+      <key>many</key>
+      <string>%1$ld commits fora do branch principal e edições sem commit, salvos</string>
+      <key>other</key>
+      <string>%1$ld commits fora do branch principal e edições sem commit, salvos</string>
+    </dict>
+  </dict>
+  <key>recordDeliveredPartsPlanned</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>A parte aberta %2$@ continua planejada</string>
+      <key>many</key>
+      <string>As partes abertas %2$@ continuam planejadas</string>
+      <key>other</key>
+      <string>As partes abertas %2$@ continuam planejadas</string>
+    </dict>
+  </dict>
   <key>recordFoldedMore</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

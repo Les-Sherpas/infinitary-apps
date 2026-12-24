@@ -5709,6 +5709,43 @@
     <string name="recordCrewmateOnModel">%1$s на модели %2$s</string>
     <string name="recordCrewmateReplied">Член экипажа ответил в карточке «%1$s»: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">Член экипажа ответил в карточке: %1$s</string>
+    <string name="recordDeliveredAnswerCarriesOn">Её ответ продолжается в задаче %1$s «%2$s»</string>
+    <string name="recordDeliveredAnswerNone">Её член экипажа не сообщил ответа</string>
+    <string name="recordDeliveredAnswerReported">Её член экипажа сообщил ответ</string>
+    <string name="recordDeliveredCommitNotFound">Не удалось найти коммит %1$s</string>
+    <string name="recordDeliveredCommitNotOnMain">Коммита %1$s нет в основной ветке</string>
+    <string name="recordDeliveredCommitOnMain">Коммит %1$s есть в основной ветке</string>
+    <string name="recordDeliveredCopyClean">В её рабочей копии нет изменений</string>
+    <plurals name="recordDeliveredCopyCommits">
+        <item quantity="one">%1$s коммит не в основной ветке, сохранён</item>
+        <item quantity="few">%1$s коммита не в основной ветке, сохранены</item>
+        <item quantity="many">%1$s коммитов не в основной ветке, сохранены</item>
+        <item quantity="other">%1$s коммита не в основной ветке, сохранены</item>
+    </plurals>
+    <plurals name="recordDeliveredCopyCommitsEdits">
+        <item quantity="one">%1$s коммит не в основной ветке и незакоммиченные правки, сохранены</item>
+        <item quantity="few">%1$s коммита не в основной ветке и незакоммиченные правки, сохранены</item>
+        <item quantity="many">%1$s коммитов не в основной ветке и незакоммиченные правки, сохранены</item>
+        <item quantity="other">%1$s коммита не в основной ветке и незакоммиченные правки, сохранены</item>
+    </plurals>
+    <string name="recordDeliveredCopyEdits">Незакоммиченные правки, сохранены</string>
+    <string name="recordDeliveredCopyUnread">Не удалось прочитать её рабочую копию</string>
+    <string name="recordDeliveredOwnPullMerged">Её собственный пул-реквест %1$s слит</string>
+    <string name="recordDeliveredOwnPullOpen">Её собственный пул-реквест %1$s всё ещё открыт</string>
+    <string name="recordDeliveredOwnPullUnread">Не удалось прочитать её собственный пул-реквест %1$s</string>
+    <string name="recordDeliveredOwnPullWasOpen">Её собственный пул-реквест %1$s был открыт</string>
+    <plurals name="recordDeliveredPartsPlanned">
+        <item quantity="one">Открытая часть %2$s остаётся запланированной</item>
+        <item quantity="few">Открытые части %2$s остаются запланированными</item>
+        <item quantity="many">Открытые части %2$s остаются запланированными</item>
+        <item quantity="other">Открытые части %2$s остаются запланированными</item>
+    </plurals>
+    <string name="recordDeliveredPullClosed">Пул-реквест %1$s закрыт, не слит</string>
+    <string name="recordDeliveredPullMerged">Пул-реквест %1$s слит</string>
+    <string name="recordDeliveredPullOpen">Пул-реквест %1$s открыт, не слит</string>
+    <string name="recordDeliveredPullUnread">Не удалось прочитать пул-реквест %1$s</string>
+    <string name="recordDeliveredRelease">Релиз, названный старпомом: %1$s</string>
+    <string name="recordDeliveredResult">Результат, названный старпомом: %1$s</string>
     <string name="recordDeliveryBatched">Пакетный пул-реквест</string>
     <string name="recordDeliveryLocalMerge">Слито локально</string>
     <string name="recordDeliveryPullRequest">Пул-реквест</string>

@@ -3297,6 +3297,60 @@
       <string>%1$ld eventos anteriores plegados</string>
     </dict>
   </dict>
+  <key>recordDeliveredCopyCommits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld confirmación que no está en la rama principal, guardada</string>
+      <key>many</key>
+      <string>%1$ld de confirmaciones que no están en la rama principal, guardadas</string>
+      <key>other</key>
+      <string>%1$ld confirmaciones que no están en la rama principal, guardadas</string>
+    </dict>
+  </dict>
+  <key>recordDeliveredCopyCommitsEdits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld confirmación que no está en la rama principal y cambios sin confirmar, guardados</string>
+      <key>many</key>
+      <string>%1$ld de confirmaciones que no están en la rama principal y cambios sin confirmar, guardados</string>
+      <key>other</key>
+      <string>%1$ld confirmaciones que no están en la rama principal y cambios sin confirmar, guardados</string>
+    </dict>
+  </dict>
+  <key>recordDeliveredPartsPlanned</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>La parte abierta %2$@ sigue planificada</string>
+      <key>many</key>
+      <string>Las partes abiertas %2$@ siguen planificadas</string>
+      <key>other</key>
+      <string>Las partes abiertas %2$@ siguen planificadas</string>
+    </dict>
+  </dict>
   <key>recordFoldedMore</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -160,6 +160,37 @@
   "recordCrewmateOnModel": "{crewmate}（{model}）",
   "recordCrewmateReplied": "乗組員が「{title}」で返信しました：{words}",
   "recordCrewmateRepliedUntitled": "乗組員がカードで返信しました：{words}",
+  "recordDeliveredAnswerCarriesOn": "回答は {key}「{title}」が引き継ぎます",
+  "recordDeliveredAnswerNone": "担当の乗組員は回答を報告しませんでした",
+  "recordDeliveredAnswerReported": "担当の乗組員が回答を報告しました",
+  "recordDeliveredCommitNotFound": "コミット {commit} が見つかりませんでした",
+  "recordDeliveredCommitNotOnMain": "コミット {commit} はメインブランチにありません",
+  "recordDeliveredCommitOnMain": "コミット {commit} はメインブランチにあります",
+  "recordDeliveredCopyClean": "作業コピーに変更はありません",
+  "recordDeliveredCopyCommits": {
+    "plural": "count",
+    "other": "メインブランチにないコミット{count}件を保存しました"
+  },
+  "recordDeliveredCopyCommitsEdits": {
+    "plural": "count",
+    "other": "メインブランチにないコミット{count}件と未コミットの変更を保存しました"
+  },
+  "recordDeliveredCopyEdits": "未コミットの変更を保存しました",
+  "recordDeliveredCopyUnread": "作業コピーを読み取れませんでした",
+  "recordDeliveredOwnPullMerged": "このタスク自身のプルリクエスト {change} はマージ済みです",
+  "recordDeliveredOwnPullOpen": "このタスク自身のプルリクエスト {change} はまだ開いています",
+  "recordDeliveredOwnPullUnread": "このタスク自身のプルリクエスト {change} を読み取れませんでした",
+  "recordDeliveredOwnPullWasOpen": "このタスク自身のプルリクエスト {change} は開いていました",
+  "recordDeliveredPartsPlanned": {
+    "plural": "count",
+    "other": "未完了のパート {keys} は計画されたまま残ります"
+  },
+  "recordDeliveredPullClosed": "プルリクエスト {change} は閉じられ、マージされていません",
+  "recordDeliveredPullMerged": "プルリクエスト {change} はマージ済みです",
+  "recordDeliveredPullOpen": "プルリクエスト {change} は開いていて、マージされていません",
+  "recordDeliveredPullUnread": "プルリクエスト {change} を読み取れませんでした",
+  "recordDeliveredRelease": "一等航海士が挙げたリリース：{evidence}",
+  "recordDeliveredResult": "一等航海士が挙げた結果：{evidence}",
   "recordDeliveryBatched": "一括プルリクエスト",
   "recordDeliveryLocalMerge": "ローカルマージ",
   "recordDeliveryPullRequest": "プルリクエスト",

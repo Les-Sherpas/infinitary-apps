@@ -5709,6 +5709,43 @@
     <string name="recordCrewmateOnModel">%1$s na modelu %2$s</string>
     <string name="recordCrewmateReplied">Odpowiedź członka załogi na karcie „%1$s”: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">Odpowiedź członka załogi na karcie: %1$s</string>
+    <string name="recordDeliveredAnswerCarriesOn">Jego odpowiedź jest kontynuowana w zadaniu %1$s „%2$s”</string>
+    <string name="recordDeliveredAnswerNone">Jego członek załogi nie zgłosił odpowiedzi</string>
+    <string name="recordDeliveredAnswerReported">Jego członek załogi zgłosił odpowiedź</string>
+    <string name="recordDeliveredCommitNotFound">Nie udało się znaleźć commita %1$s</string>
+    <string name="recordDeliveredCommitNotOnMain">Commita %1$s nie ma na gałęzi głównej</string>
+    <string name="recordDeliveredCommitOnMain">Commit %1$s jest na gałęzi głównej</string>
+    <string name="recordDeliveredCopyClean">Jego kopia robocza nie ma zmian</string>
+    <plurals name="recordDeliveredCopyCommits">
+        <item quantity="one">%1$s commit spoza gałęzi głównej, zapisany</item>
+        <item quantity="few">%1$s commity spoza gałęzi głównej, zapisane</item>
+        <item quantity="many">%1$s commitów spoza gałęzi głównej, zapisane</item>
+        <item quantity="other">%1$s commita spoza gałęzi głównej, zapisane</item>
+    </plurals>
+    <plurals name="recordDeliveredCopyCommitsEdits">
+        <item quantity="one">%1$s commit spoza gałęzi głównej i zmiany bez commita, zapisane</item>
+        <item quantity="few">%1$s commity spoza gałęzi głównej i zmiany bez commita, zapisane</item>
+        <item quantity="many">%1$s commitów spoza gałęzi głównej i zmiany bez commita, zapisane</item>
+        <item quantity="other">%1$s commita spoza gałęzi głównej i zmiany bez commita, zapisane</item>
+    </plurals>
+    <string name="recordDeliveredCopyEdits">Zmiany bez commita, zapisane</string>
+    <string name="recordDeliveredCopyUnread">Nie udało się odczytać jego kopii roboczej</string>
+    <string name="recordDeliveredOwnPullMerged">Jego własny pull request %1$s jest scalony</string>
+    <string name="recordDeliveredOwnPullOpen">Jego własny pull request %1$s jest nadal otwarty</string>
+    <string name="recordDeliveredOwnPullUnread">Nie udało się odczytać jego własnego pull requesta %1$s</string>
+    <string name="recordDeliveredOwnPullWasOpen">Jego własny pull request %1$s był otwarty</string>
+    <plurals name="recordDeliveredPartsPlanned">
+        <item quantity="one">Otwarta część %2$s pozostaje zaplanowana</item>
+        <item quantity="few">Otwarte części %2$s pozostają zaplanowane</item>
+        <item quantity="many">Otwarte części %2$s pozostają zaplanowane</item>
+        <item quantity="other">Otwarte części %2$s pozostają zaplanowane</item>
+    </plurals>
+    <string name="recordDeliveredPullClosed">Pull request %1$s jest zamknięty, niescalony</string>
+    <string name="recordDeliveredPullMerged">Pull request %1$s jest scalony</string>
+    <string name="recordDeliveredPullOpen">Pull request %1$s jest otwarty, niescalony</string>
+    <string name="recordDeliveredPullUnread">Nie udało się odczytać pull requesta %1$s</string>
+    <string name="recordDeliveredRelease">Wydanie wskazane przez pierwszego oficera: %1$s</string>
+    <string name="recordDeliveredResult">Wynik wskazany przez pierwszego oficera: %1$s</string>
     <string name="recordDeliveryBatched">Zbiorczy pull request</string>
     <string name="recordDeliveryLocalMerge">Scalenie lokalne</string>
     <string name="recordDeliveryPullRequest">Pull request</string>

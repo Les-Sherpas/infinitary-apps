@@ -5160,6 +5160,34 @@
     <string name="recordCrewmateOnModel">%1$s trên %2$s</string>
     <string name="recordCrewmateReplied">Thủy thủ đã trả lời trên “%1$s”: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">Thủy thủ đã trả lời trên một thẻ: %1$s</string>
+    <string name="recordDeliveredAnswerCarriesOn">Câu trả lời của nó được tiếp nối trong %1$s “%2$s”</string>
+    <string name="recordDeliveredAnswerNone">Thủy thủ của nó không báo cáo câu trả lời nào</string>
+    <string name="recordDeliveredAnswerReported">Thủy thủ của nó đã báo cáo câu trả lời</string>
+    <string name="recordDeliveredCommitNotFound">Không tìm thấy commit %1$s</string>
+    <string name="recordDeliveredCommitNotOnMain">Commit %1$s không nằm trên nhánh chính</string>
+    <string name="recordDeliveredCommitOnMain">Commit %1$s nằm trên nhánh chính</string>
+    <string name="recordDeliveredCopyClean">Bản sao làm việc của nó không có thay đổi nào</string>
+    <plurals name="recordDeliveredCopyCommits">
+        <item quantity="other">%1$s commit không nằm trên nhánh chính, đã lưu</item>
+    </plurals>
+    <plurals name="recordDeliveredCopyCommitsEdits">
+        <item quantity="other">%1$s commit không nằm trên nhánh chính và thay đổi chưa commit, đã lưu</item>
+    </plurals>
+    <string name="recordDeliveredCopyEdits">Thay đổi chưa commit, đã lưu</string>
+    <string name="recordDeliveredCopyUnread">Không thể đọc bản sao làm việc của nó</string>
+    <string name="recordDeliveredOwnPullMerged">Pull request %1$s của chính tác vụ đã được gộp</string>
+    <string name="recordDeliveredOwnPullOpen">Pull request %1$s của chính tác vụ vẫn đang mở</string>
+    <string name="recordDeliveredOwnPullUnread">Không thể đọc pull request %1$s của chính tác vụ</string>
+    <string name="recordDeliveredOwnPullWasOpen">Pull request %1$s của chính tác vụ khi đó đang mở</string>
+    <plurals name="recordDeliveredPartsPlanned">
+        <item quantity="other">Phần đang mở %2$s vẫn được giữ trong kế hoạch</item>
+    </plurals>
+    <string name="recordDeliveredPullClosed">Pull request %1$s đã đóng, chưa gộp</string>
+    <string name="recordDeliveredPullMerged">Pull request %1$s đã được gộp</string>
+    <string name="recordDeliveredPullOpen">Pull request %1$s đang mở, chưa gộp</string>
+    <string name="recordDeliveredPullUnread">Không thể đọc pull request %1$s</string>
+    <string name="recordDeliveredRelease">Bản phát hành do thuyền phó nêu: %1$s</string>
+    <string name="recordDeliveredResult">Kết quả do thuyền phó nêu: %1$s</string>
     <string name="recordDeliveryBatched">Pull request theo lô</string>
     <string name="recordDeliveryLocalMerge">Gộp cục bộ</string>
     <string name="recordDeliveryPullRequest">Pull request</string>

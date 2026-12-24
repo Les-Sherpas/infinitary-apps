@@ -3663,6 +3663,66 @@
       <string>%1$ld более ранних события свёрнуты</string>
     </dict>
   </dict>
+  <key>recordDeliveredCopyCommits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld коммит не в основной ветке, сохранён</string>
+      <key>few</key>
+      <string>%1$ld коммита не в основной ветке, сохранены</string>
+      <key>many</key>
+      <string>%1$ld коммитов не в основной ветке, сохранены</string>
+      <key>other</key>
+      <string>%1$ld коммита не в основной ветке, сохранены</string>
+    </dict>
+  </dict>
+  <key>recordDeliveredCopyCommitsEdits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld коммит не в основной ветке и незакоммиченные правки, сохранены</string>
+      <key>few</key>
+      <string>%1$ld коммита не в основной ветке и незакоммиченные правки, сохранены</string>
+      <key>many</key>
+      <string>%1$ld коммитов не в основной ветке и незакоммиченные правки, сохранены</string>
+      <key>other</key>
+      <string>%1$ld коммита не в основной ветке и незакоммиченные правки, сохранены</string>
+    </dict>
+  </dict>
+  <key>recordDeliveredPartsPlanned</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Открытая часть %2$@ остаётся запланированной</string>
+      <key>few</key>
+      <string>Открытые части %2$@ остаются запланированными</string>
+      <key>many</key>
+      <string>Открытые части %2$@ остаются запланированными</string>
+      <key>other</key>
+      <string>Открытые части %2$@ остаются запланированными</string>
+    </dict>
+  </dict>
   <key>recordFoldedMore</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

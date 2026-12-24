@@ -160,6 +160,37 @@
   "recordCrewmateOnModel": "{crewmate} trên {model}",
   "recordCrewmateReplied": "Thủy thủ đã trả lời trên “{title}”: {words}",
   "recordCrewmateRepliedUntitled": "Thủy thủ đã trả lời trên một thẻ: {words}",
+  "recordDeliveredAnswerCarriesOn": "Câu trả lời của nó được tiếp nối trong {key} “{title}”",
+  "recordDeliveredAnswerNone": "Thủy thủ của nó không báo cáo câu trả lời nào",
+  "recordDeliveredAnswerReported": "Thủy thủ của nó đã báo cáo câu trả lời",
+  "recordDeliveredCommitNotFound": "Không tìm thấy commit {commit}",
+  "recordDeliveredCommitNotOnMain": "Commit {commit} không nằm trên nhánh chính",
+  "recordDeliveredCommitOnMain": "Commit {commit} nằm trên nhánh chính",
+  "recordDeliveredCopyClean": "Bản sao làm việc của nó không có thay đổi nào",
+  "recordDeliveredCopyCommits": {
+    "plural": "count",
+    "other": "{count} commit không nằm trên nhánh chính, đã lưu"
+  },
+  "recordDeliveredCopyCommitsEdits": {
+    "plural": "count",
+    "other": "{count} commit không nằm trên nhánh chính và thay đổi chưa commit, đã lưu"
+  },
+  "recordDeliveredCopyEdits": "Thay đổi chưa commit, đã lưu",
+  "recordDeliveredCopyUnread": "Không thể đọc bản sao làm việc của nó",
+  "recordDeliveredOwnPullMerged": "Pull request {change} của chính tác vụ đã được gộp",
+  "recordDeliveredOwnPullOpen": "Pull request {change} của chính tác vụ vẫn đang mở",
+  "recordDeliveredOwnPullUnread": "Không thể đọc pull request {change} của chính tác vụ",
+  "recordDeliveredOwnPullWasOpen": "Pull request {change} của chính tác vụ khi đó đang mở",
+  "recordDeliveredPartsPlanned": {
+    "plural": "count",
+    "other": "Phần đang mở {keys} vẫn được giữ trong kế hoạch"
+  },
+  "recordDeliveredPullClosed": "Pull request {change} đã đóng, chưa gộp",
+  "recordDeliveredPullMerged": "Pull request {change} đã được gộp",
+  "recordDeliveredPullOpen": "Pull request {change} đang mở, chưa gộp",
+  "recordDeliveredPullUnread": "Không thể đọc pull request {change}",
+  "recordDeliveredRelease": "Bản phát hành do thuyền phó nêu: {evidence}",
+  "recordDeliveredResult": "Kết quả do thuyền phó nêu: {evidence}",
   "recordDeliveryBatched": "Pull request theo lô",
   "recordDeliveryLocalMerge": "Gộp cục bộ",
   "recordDeliveryPullRequest": "Pull request",

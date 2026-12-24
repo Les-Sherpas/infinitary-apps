@@ -4796,6 +4796,28 @@ public enum PhoneMessages {
     public static func `recordCrewmateOnModel`(`crewmate`: String, `model`: String) -> String { PhoneWords.format("recordCrewmateOnModel", [`crewmate`, `model`]) }
     public static func `recordCrewmateReplied`(`title`: String, `words`: String) -> String { PhoneWords.format("recordCrewmateReplied", [`title`, `words`]) }
     public static func `recordCrewmateRepliedUntitled`(`words`: String) -> String { PhoneWords.format("recordCrewmateRepliedUntitled", [`words`]) }
+    public static func `recordDeliveredAnswerCarriesOn`(`key`: String, `title`: String) -> String { PhoneWords.format("recordDeliveredAnswerCarriesOn", [`key`, `title`]) }
+    public static func `recordDeliveredAnswerNone`() -> String { PhoneWords.format("recordDeliveredAnswerNone", []) }
+    public static func `recordDeliveredAnswerReported`() -> String { PhoneWords.format("recordDeliveredAnswerReported", []) }
+    public static func `recordDeliveredCommitNotFound`(`commit`: String) -> String { PhoneWords.format("recordDeliveredCommitNotFound", [`commit`]) }
+    public static func `recordDeliveredCommitNotOnMain`(`commit`: String) -> String { PhoneWords.format("recordDeliveredCommitNotOnMain", [`commit`]) }
+    public static func `recordDeliveredCommitOnMain`(`commit`: String) -> String { PhoneWords.format("recordDeliveredCommitOnMain", [`commit`]) }
+    public static func `recordDeliveredCopyClean`() -> String { PhoneWords.format("recordDeliveredCopyClean", []) }
+    public static func `recordDeliveredCopyCommits`(`count`: Int) -> String { PhoneWords.format("recordDeliveredCopyCommits", [`count`]) }
+    public static func `recordDeliveredCopyCommitsEdits`(`count`: Int) -> String { PhoneWords.format("recordDeliveredCopyCommitsEdits", [`count`]) }
+    public static func `recordDeliveredCopyEdits`() -> String { PhoneWords.format("recordDeliveredCopyEdits", []) }
+    public static func `recordDeliveredCopyUnread`() -> String { PhoneWords.format("recordDeliveredCopyUnread", []) }
+    public static func `recordDeliveredOwnPullMerged`(`change`: String) -> String { PhoneWords.format("recordDeliveredOwnPullMerged", [`change`]) }
+    public static func `recordDeliveredOwnPullOpen`(`change`: String) -> String { PhoneWords.format("recordDeliveredOwnPullOpen", [`change`]) }
+    public static func `recordDeliveredOwnPullUnread`(`change`: String) -> String { PhoneWords.format("recordDeliveredOwnPullUnread", [`change`]) }
+    public static func `recordDeliveredOwnPullWasOpen`(`change`: String) -> String { PhoneWords.format("recordDeliveredOwnPullWasOpen", [`change`]) }
+    public static func `recordDeliveredPartsPlanned`(`count`: Int, `keys`: String) -> String { PhoneWords.format("recordDeliveredPartsPlanned", [`count`, `keys`]) }
+    public static func `recordDeliveredPullClosed`(`change`: String) -> String { PhoneWords.format("recordDeliveredPullClosed", [`change`]) }
+    public static func `recordDeliveredPullMerged`(`change`: String) -> String { PhoneWords.format("recordDeliveredPullMerged", [`change`]) }
+    public static func `recordDeliveredPullOpen`(`change`: String) -> String { PhoneWords.format("recordDeliveredPullOpen", [`change`]) }
+    public static func `recordDeliveredPullUnread`(`change`: String) -> String { PhoneWords.format("recordDeliveredPullUnread", [`change`]) }
+    public static func `recordDeliveredRelease`(`evidence`: String) -> String { PhoneWords.format("recordDeliveredRelease", [`evidence`]) }
+    public static func `recordDeliveredResult`(`evidence`: String) -> String { PhoneWords.format("recordDeliveredResult", [`evidence`]) }
     public static func `recordDeliveryBatched`() -> String { PhoneWords.format("recordDeliveryBatched", []) }
     public static func `recordDeliveryLocalMerge`() -> String { PhoneWords.format("recordDeliveryLocalMerge", []) }
     public static func `recordDeliveryPullRequest`() -> String { PhoneWords.format("recordDeliveryPullRequest", []) }
@@ -14215,6 +14237,28 @@ extension PhoneWords {
         "recordCrewmateOnModel": ["crewmate", "model"],
         "recordCrewmateReplied": ["title", "words"],
         "recordCrewmateRepliedUntitled": ["words"],
+        "recordDeliveredAnswerCarriesOn": ["key", "title"],
+        "recordDeliveredAnswerNone": [],
+        "recordDeliveredAnswerReported": [],
+        "recordDeliveredCommitNotFound": ["commit"],
+        "recordDeliveredCommitNotOnMain": ["commit"],
+        "recordDeliveredCommitOnMain": ["commit"],
+        "recordDeliveredCopyClean": [],
+        "recordDeliveredCopyCommits": ["count"],
+        "recordDeliveredCopyCommitsEdits": ["count"],
+        "recordDeliveredCopyEdits": [],
+        "recordDeliveredCopyUnread": [],
+        "recordDeliveredOwnPullMerged": ["change"],
+        "recordDeliveredOwnPullOpen": ["change"],
+        "recordDeliveredOwnPullUnread": ["change"],
+        "recordDeliveredOwnPullWasOpen": ["change"],
+        "recordDeliveredPartsPlanned": ["count", "keys"],
+        "recordDeliveredPullClosed": ["change"],
+        "recordDeliveredPullMerged": ["change"],
+        "recordDeliveredPullOpen": ["change"],
+        "recordDeliveredPullUnread": ["change"],
+        "recordDeliveredRelease": ["evidence"],
+        "recordDeliveredResult": ["evidence"],
         "recordDeliveryBatched": [],
         "recordDeliveryLocalMerge": [],
         "recordDeliveryPullRequest": [],
@@ -19024,6 +19068,9 @@ extension PhoneWords {
         "recordAgeHours": "count",
         "recordAgeMinutes": "count",
         "recordCompacted": "count",
+        "recordDeliveredCopyCommits": "count",
+        "recordDeliveredCopyCommitsEdits": "count",
+        "recordDeliveredPartsPlanned": "count",
         "recordFoldedMore": "count",
         "recordHandoffCard": "count",
         "recordHandoffFix": "count",

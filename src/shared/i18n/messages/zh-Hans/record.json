@@ -160,6 +160,37 @@
   "recordCrewmateOnModel": "{crewmate}，使用 {model}",
   "recordCrewmateReplied": "船员在“{title}”下回复：{words}",
   "recordCrewmateRepliedUntitled": "船员在一张卡片下回复：{words}",
+  "recordDeliveredAnswerCarriesOn": "它的回答由 {key}“{title}”接续",
+  "recordDeliveredAnswerNone": "它的船员没有汇报回答",
+  "recordDeliveredAnswerReported": "它的船员汇报了回答",
+  "recordDeliveredCommitNotFound": "找不到提交 {commit}",
+  "recordDeliveredCommitNotOnMain": "提交 {commit} 不在主分支上",
+  "recordDeliveredCommitOnMain": "提交 {commit} 已在主分支上",
+  "recordDeliveredCopyClean": "它的工作副本没有任何改动",
+  "recordDeliveredCopyCommits": {
+    "plural": "count",
+    "other": "{count} 个不在主分支上的提交，已保存"
+  },
+  "recordDeliveredCopyCommitsEdits": {
+    "plural": "count",
+    "other": "{count} 个不在主分支上的提交和未提交的改动，已保存"
+  },
+  "recordDeliveredCopyEdits": "未提交的改动，已保存",
+  "recordDeliveredCopyUnread": "无法读取它的工作副本",
+  "recordDeliveredOwnPullMerged": "它自己的拉取请求 {change} 已合并",
+  "recordDeliveredOwnPullOpen": "它自己的拉取请求 {change} 仍处于打开状态",
+  "recordDeliveredOwnPullUnread": "无法读取它自己的拉取请求 {change}",
+  "recordDeliveredOwnPullWasOpen": "它自己的拉取请求 {change} 当时处于打开状态",
+  "recordDeliveredPartsPlanned": {
+    "plural": "count",
+    "other": "未完成的部分 {keys} 保持已计划状态"
+  },
+  "recordDeliveredPullClosed": "拉取请求 {change} 已关闭，未合并",
+  "recordDeliveredPullMerged": "拉取请求 {change} 已合并",
+  "recordDeliveredPullOpen": "拉取请求 {change} 处于打开状态，未合并",
+  "recordDeliveredPullUnread": "无法读取拉取请求 {change}",
+  "recordDeliveredRelease": "大副指明的发布：{evidence}",
+  "recordDeliveredResult": "大副指明的结果：{evidence}",
   "recordDeliveryBatched": "批量拉取请求",
   "recordDeliveryLocalMerge": "本地合并",
   "recordDeliveryPullRequest": "拉取请求",

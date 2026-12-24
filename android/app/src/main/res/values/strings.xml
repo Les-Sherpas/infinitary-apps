@@ -5343,6 +5343,37 @@
     <string name="recordCrewmateOnModel">%1$s on %2$s</string>
     <string name="recordCrewmateReplied">The crewmate replied under \"%1$s\": %2$s</string>
     <string name="recordCrewmateRepliedUntitled">The crewmate replied under a card: %1$s</string>
+    <string name="recordDeliveredAnswerCarriesOn">Its answer carries on in %1$s \"%2$s\"</string>
+    <string name="recordDeliveredAnswerNone">Its crewmate reported no answer</string>
+    <string name="recordDeliveredAnswerReported">Its crewmate reported the answer</string>
+    <string name="recordDeliveredCommitNotFound">Commit %1$s could not be found</string>
+    <string name="recordDeliveredCommitNotOnMain">Commit %1$s is not on the main branch</string>
+    <string name="recordDeliveredCommitOnMain">Commit %1$s is on the main branch</string>
+    <string name="recordDeliveredCopyClean">Its working copy holds no change</string>
+    <plurals name="recordDeliveredCopyCommits">
+        <item quantity="one">%1$s commit not on the main branch, saved</item>
+        <item quantity="other">%1$s commits not on the main branch, saved</item>
+    </plurals>
+    <plurals name="recordDeliveredCopyCommitsEdits">
+        <item quantity="one">%1$s commit not on the main branch and uncommitted edits, saved</item>
+        <item quantity="other">%1$s commits not on the main branch and uncommitted edits, saved</item>
+    </plurals>
+    <string name="recordDeliveredCopyEdits">uncommitted edits, saved</string>
+    <string name="recordDeliveredCopyUnread">Its working copy could not be read</string>
+    <string name="recordDeliveredOwnPullMerged">Its own pull request %1$s merged</string>
+    <string name="recordDeliveredOwnPullOpen">Its own pull request %1$s is still open</string>
+    <string name="recordDeliveredOwnPullUnread">Its own pull request %1$s could not be read</string>
+    <string name="recordDeliveredOwnPullWasOpen">Its own pull request %1$s was open</string>
+    <plurals name="recordDeliveredPartsPlanned">
+        <item quantity="one">Open part %2$s stays planned</item>
+        <item quantity="other">Open parts %2$s stay planned</item>
+    </plurals>
+    <string name="recordDeliveredPullClosed">Pull request %1$s is closed, not merged</string>
+    <string name="recordDeliveredPullMerged">Pull request %1$s merged</string>
+    <string name="recordDeliveredPullOpen">Pull request %1$s is open, not merged</string>
+    <string name="recordDeliveredPullUnread">Pull request %1$s could not be read</string>
+    <string name="recordDeliveredRelease">Release named by the first mate: %1$s</string>
+    <string name="recordDeliveredResult">Result named by the first mate: %1$s</string>
     <string name="recordDeliveryBatched">Batched pull request</string>
     <string name="recordDeliveryLocalMerge">Local merge</string>
     <string name="recordDeliveryPullRequest">Pull request</string>
