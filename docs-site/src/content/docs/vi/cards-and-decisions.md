@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "ab8ed6d2e6a972bb"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -263,7 +263,7 @@ Tìm kiếm hoạt động giống vậy trong một thẻ đã qua, trong [toà
 
 ## Liên kết trong thẻ {#links-in-a-card}
 
-Một địa chỉ web trong thẻ sẽ mở trong trình duyệt mặc định của bạn khi bạn nhấp, chạm hoặc nhấn Enter vào nó.
+Một địa chỉ web trong thẻ sẽ mở trong trình duyệt mặc định của bạn khi bạn nhấp, nhấp chuột giữa, chạm hoặc nhấn Enter vào nó.
 Điều đó bao gồm cả địa chỉ mà một thủy thủ viết dưới dạng chữ thường, chẳng hạn một bước bảo mở trang đăng nhập, trên máy tính của bạn và trên iPhone hoặc iPad của bạn.
 Nó nhận các địa chỉ bắt đầu bằng https://, và các địa chỉ http:// trên chính máy tính của bạn.
 Một địa chỉ dài sẽ xuống dòng bên trong thẻ.

@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "ab8ed6d2e6a972bb"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -263,7 +263,7 @@ Sie funktioniert genauso in einer früheren Karte, in [der ganzen Unterhaltung](
 
 ## Links in einer Karte {#links-in-a-card}
 
-Eine Webadresse in einer Karte öffnet sich in deinem Standardbrowser, wenn du sie anklickst, antippst oder auf ihr Enter drückst.
+Eine Webadresse in einer Karte öffnet sich in deinem Standardbrowser, wenn du sie anklickst, mit der mittleren Maustaste anklickst, antippst oder auf ihr Enter drückst.
 Das gilt auch für eine Adresse, die ein Crewmitglied als einfachen Text geschrieben hat, etwa in einem Schritt, der eine Anmeldeseite nennt, auf deinem Computer und auf deinem iPhone oder iPad.
 Das betrifft Adressen, die mit https:// beginnen, und http://-Adressen auf deinem eigenen Computer.
 Eine lange Adresse bricht innerhalb der Karte um.

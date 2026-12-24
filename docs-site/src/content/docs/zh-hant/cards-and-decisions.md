@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "ab8ed6d2e6a972bb"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -264,7 +264,7 @@ Esc 會回到你來自的那一欄；只有兩欄時，在對話中按 Esc 會�
 
 ## 卡片中的連結 {#links-in-a-card}
 
-卡片中的網址在你點按、輕點或在其上按 Enter 時，會在你的預設瀏覽器中開啟。
+卡片中的網址在你點按、用滑鼠中鍵點按、輕點或在其上按 Enter 時，會在你的預設瀏覽器中開啟。
 船員以一般文字寫出的網址也一樣，例如某個步驟裡要你開啟登入頁面的網址，在電腦上和 iPhone 或 iPad 上都能開啟。
 這適用於以 https:// 開頭的網址，以及指向你自己電腦的 http:// 網址。
 較長的網址會在卡片內換行。

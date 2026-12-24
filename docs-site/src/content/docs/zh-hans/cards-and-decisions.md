@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "ab8ed6d2e6a972bb"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -264,7 +264,7 @@ Esc 会回到你来自的那一列；只有两列时，在对话中按 Esc 会�
 
 ## 卡片中的链接 {#links-in-a-card}
 
-卡片中的网址在你点按、轻点或在其上按 Enter 时，会在你的默认浏览器中打开。
+卡片中的网址在你点按、用鼠标中键点按、轻点或在其上按 Enter 时，会在你的默认浏览器中打开。
 船员以普通文字写出的网址也一样，例如某个步骤里让你打开登录页面的网址，在电脑上和 iPhone 或 iPad 上都能打开。
 这适用于以 https:// 开头的网址，以及指向你自己电脑的 http:// 网址。
 较长的网址会在卡片内换行。

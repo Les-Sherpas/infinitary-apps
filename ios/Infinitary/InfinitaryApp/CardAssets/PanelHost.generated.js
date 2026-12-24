@@ -318789,6 +318789,21 @@ ${FRAME_COPY_SCRIPT}  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: 
       if (more >= 0) openPicture(groupPictures(target)[more]);
     }
   });
+  // A middle press fires auxclick, never click, and the sandbox (no allow-popups) blocks the browser's
+  // own new tab, so without this a middle click on a web link does nothing (#1623). Only a web link
+  // opens this way; the controls the click handler takes first keep their own press.
+  document.addEventListener("auxclick", function (event) {
+    if (event.button !== 1) return;
+    var target = event.target;
+    if (!target || !target.closest || target.closest("[data-inf-action], [data-inf-draft], [data-inf-log]")
+      || keyLink(target) || entryLink(target)) return;
+    var link = target.closest("a[href]");
+    if (!link) return;
+    event.preventDefault();
+    var href = link.getAttribute("href") || "";
+    if (href.length > ADDRESS_MAX) return;
+    post({ type: "link", href: href });
+  });
 ${FRAME_FORM_SCRIPT}
   var lastReported = "";
   var resizeQueued = false;
@@ -318902,7 +318917,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-V536o/KpSml1Ax1hg1Eh3UsV+Y06WM+Jdbh1pGNQtp8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-eVRaTy5g7GbY+XbkVMnNx7eNTFxfRGW1oxzs3J7mymc=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

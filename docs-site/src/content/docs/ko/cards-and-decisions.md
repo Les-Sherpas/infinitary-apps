@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "ab8ed6d2e6a972bb"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -265,7 +265,7 @@ Vim 또는 Tmux 키에서는 /로 화면의 카드에서 찾기를 열고, Enter
 
 ## 카드 속 링크 {#links-in-a-card}
 
-카드에 있는 웹 주소는 클릭하거나 탭하거나 Enter 키를 누르면 기본 브라우저에서 열립니다.
+카드에 있는 웹 주소는 클릭하거나 가운데 버튼으로 클릭하거나 탭하거나 Enter 키를 누르면 기본 브라우저에서 열립니다.
 크루원이 평범한 글로 쓴 주소도 마찬가지입니다. 예를 들어 로그인 페이지를 열라는 단계 속 주소도 컴퓨터와 iPhone, iPad에서 열립니다.
 https://로 시작하는 주소와, 선장님 컴퓨터를 가리키는 http:// 주소가 해당됩니다.
 긴 주소는 카드 안에서 줄바꿈됩니다.
