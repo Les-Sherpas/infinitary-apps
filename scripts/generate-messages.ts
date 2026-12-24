@@ -58,7 +58,7 @@ import {
   SOURCE_LANGUAGE,
   textDirection,
 } from "../src/shared/i18n/languages.ts";
-import { opensRightToLeft } from "../src/shared/i18n/lineDirection.ts";
+import { opensRightToLeft } from "../src/shared/i18n/direction.ts";
 import { printErrors } from "./github-errors.ts";
 import { ANDROID_APP_FIXTURES, ANDROID_KIT, ANDROID_KIT_RESOURCES, ANDROID_RES, ktName } from "./phone-android.ts";
 
@@ -827,7 +827,7 @@ export function compileCatalogs(sources: Record<string, string>, infoPlist?: str
       "// Run `node scripts/generate-messages.ts` after changing a catalog (docs/i18n.md).",
       'import { currentLanguage } from "./current.ts";',
       'import { formatNumber, pluralCategory } from "./format.ts";',
-      ...(led ? ['import { ledRightToLeft } from "./lineDirection.ts";'] : []),
+      ...(led ? ['import { ledRightToLeft } from "./direction.ts";'] : []),
       "",
       "/** The languages the catalog has: English, each translation, then the pseudo-languages. */",
       `export const CATALOG_LANGUAGES = ${JSON.stringify([SOURCE_LANGUAGE, ...languages.map(([tag]) => tag)])} as const;`,
