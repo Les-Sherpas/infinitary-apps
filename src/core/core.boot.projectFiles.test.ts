@@ -198,18 +198,19 @@ describe("a folder whose own files bring a rule, a runbook and a panel", () => {
       "-m",
       "Start the tide tables",
     ]);
-    const cardBody = (id: string | undefined) =>
-      (supervisor.cards.snapshot().find((card) => card.id === id)?.body ?? "").replaceAll(
-        "&#39;",
-        "'",
-      );
+    const missing = (cardId: string | undefined, lines: string[]) => {
+      const card = supervisor.cards.snapshot().find((each) => each.id === cardId);
+      const body = (card?.body ?? "").replaceAll("&#39;", "'");
+      return lines.filter((line) => !body.includes(`>${line}<`));
+    };
 
     const setup = await projectSetups.propose({ kind: "adopt", path: folder, name: "tide-tables" });
-    for (const line of [
-      ">Its files bring 1 runbook, which arrives off; Settings, Runbooks turns it on.<",
-      ">Its files bring 1 panel, which arrives off; Settings, Panels turns it on.<",
-    ])
-      expect(cardBody(setup.cardId)).toContain(line);
+    expect(
+      missing(setup.cardId, [
+        "Its files bring 1 runbook, which arrives off; Settings, Runbooks turns it on.",
+        "Its files bring 1 panel, which arrives off; Settings, Panels turns it on.",
+      ]),
+    ).toEqual([]);
 
     const { repo } = await repos.setup({ kind: "adopt", path: folder, name: "tide-tables" });
     const { repo: sea } = await repos.setup({ kind: "init", name: "sea" });
@@ -221,11 +222,12 @@ describe("a folder whose own files bring a rule, a runbook and a panel", () => {
       { repoIds: [repo.id], project: project.id },
       { kind: "firstmate", wake: "other" },
     );
-    for (const line of [
-      ">1 automation from the moving repositories' files moves to sea turned off; turn it on again there.<",
-      ">1 runbook from the moving repositories' files arrives in sea off; add it again there to use it.<",
-      ">1 panel from the moving repositories' files arrives in sea off; add it again there to show it.<",
-    ])
-      expect(cardBody(`card-project-change-project-move-${project.id}`)).toContain(line);
+    expect(
+      missing(`card-project-change-project-move-${project.id}`, [
+        "1 automation from the moving repositories' files moves to sea turned off; turn it on again there.",
+        "1 runbook from the moving repositories' files arrives in sea off; add it again there to use it.",
+        "1 panel from the moving repositories' files arrives in sea off; add it again there to show it.",
+      ]),
+    ).toEqual([]);
   }, 60_000);
 });

@@ -162,8 +162,9 @@ describe("a start after a run that ended without its quit", () => {
 
   // INF-5578 finding 4: a hold that waited for this app's update ends once it is installed.
   it("ends a hold this version's install answers, and one whose time passed while the app was closed", async () => {
-    await waitFor(() => core.services.tasks.get("update-task")?.gate === null, 10_000);
-    await waitFor(() => core.services.tasks.get("timed-task")?.gate === null, 10_000);
+    const held = () =>
+      ["update-task", "timed-task"].filter((id) => core.services.tasks.get(id)?.gate !== null);
+    await vi.waitFor(() => expect(held()).toEqual([]), 10_000);
   });
 
   // docs/leftover-programs.md, "A job the captain asked to keep": a merged close keeps it.
@@ -175,9 +176,7 @@ describe("a start after a run that ended without its quit", () => {
   });
 
   it("clears the working copies no task explains, the half-deleted ones and a stray one in the pool", async () => {
-    await waitFor(
-      () => [trashed, unexplained, strayInPool].every((dir) => !existsSync(dir)),
-      10_000,
-    );
+    const left = () => [trashed, unexplained, strayInPool].filter((dir) => existsSync(dir));
+    await vi.waitFor(() => expect(left()).toEqual([]), 10_000);
   });
 });
