@@ -65,6 +65,33 @@ extension PhoneJourney {
         XCTAssertEqual(app.buttons.matching(identifier: "put-aside-card").count, 1)
     }
 
+    /// Diagnostic: puts the choice's line a few points inside the card's top edge, then holds a finger on it for 1.5 s.
+    private func holdAtTheCardsTopEdge(_ choice: XCUIElement) async throws {
+        let scroll = app.scrollViews["card-scroll"].firstMatch
+        func inside() -> CGFloat { choice.frame.minY - phoneCardReadingBounds(scroll, app: app).minY }
+        var slop: CGFloat = 10
+        for _ in 0..<12 {
+            let now = inside()
+            if now > 0.3, now < 6 { break }
+            let need = 3 - now, asked = max(-160, min(160, need + (need < 0 ? -slop : slop)))
+            let start = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+            start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: asked)), withVelocity: .slow, thenHoldForDuration: 0.3)
+            waitForSteadyTarget(choice)
+            let moved = inside() - now
+            print("HELD EDGE drag asked \(asked) moved \(moved) inside \(inside())")
+            if abs(moved) > 1, abs(asked) < 160 { slop = max(0, min(30, abs(asked) - abs(moved))) }
+        }
+        let before = choice.frame, room = phoneCardReadingBounds(scroll, app: app)
+        picture("held-edge-before-press")
+        _ = try await home("capture-reply-start")
+        choice.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: before.width / 2, dy: 4)).press(forDuration: 1.5)
+        try await Task.sleep(for: .seconds(1))
+        print("HELD EDGE before \(before) after \(choice.frame) room \(room) finger y \(before.minY + 4) answered \(answeredPhoneForm(in: app).exists) menu \(app.menuItems.count)")
+        picture("held-edge-after-press")
+        _ = try await home("capture-stop")
+        XCTAssertEqual(choice.frame.minY, before.minY, accuracy: 0.5, "The card moved under the held finger")
+    }
+
     private func verifyCardForm() async throws {
         let fixture = try await home("cards-fixture")
         let choice = try XCTUnwrap(fixture["choice"] as? String)
@@ -188,7 +215,7 @@ extension PhoneJourney {
         XCTAssertFalse(formAnswered.exists, "The form read answered before any pick\n\(app.debugDescription)")
         let south = app.webViews.staticTexts["South Basin"].firstMatch
         reveal(south); waitForSteadyTarget(south)
-        south.press(forDuration: 1.5)
+        try await holdAtTheCardsTopEdge(south)
         waitForAnsweredPhoneForm(in: app)
         picture("card-form-held-pick")
         reveal(north); tapOnPhone(north)
