@@ -28,7 +28,13 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
     }
 
     data class Now(val text: String, val at: Double)
-    data class Change(val noun: String, val label: String?, val url: String?)
+    data class Change(
+        val noun: String,
+        val label: String?,
+        val url: String?,
+        /** A pull request, whose label is its number; otherwise a branch, whose label is its name. */
+        val pullRequest: Boolean,
+    )
     data class Span(val startedAt: Double, val finishedAt: Double?, val joint: String)
 
     /** A fact cell's state dot (src/shared/factDot.ts): ok, warn, failed, running or idle. */
@@ -313,8 +319,9 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
             val number = facts.prNumber?.takeIf { it != 0 }
             val label = facts.changeLabel ?: number?.let { "#$it" }
             if (facts.prUrl == null && label == null) return null
-            val noun = if (number != null || label?.startsWith("#") == true) PhoneMessages.phoneTaskFactsChangePull() else PhoneMessages.phoneTaskFactsChangeBranch()
-            return Change(noun, label, facts.prUrl)
+            val pullRequest = number != null || label?.startsWith("#") == true
+            val noun = if (pullRequest) PhoneMessages.phoneTaskFactsChangePull() else PhoneMessages.phoneTaskFactsChangeBranch()
+            return Change(noun, label, facts.prUrl, pullRequest)
         }
 
         /**

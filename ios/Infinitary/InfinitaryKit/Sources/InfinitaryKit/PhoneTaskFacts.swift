@@ -20,7 +20,13 @@ public struct PhoneTaskFacts: Sendable {
         public var label: String { reason.isEmpty ? word : "\(word) · \(reason)" }
     }
     public struct Now: Equatable, Sendable { public let text: String; public let at: Double }
-    public struct Change: Equatable, Sendable { public let noun: String; public let label: String?; public let url: String? }
+    public struct Change: Equatable, Sendable {
+        public let noun: String
+        public let label: String?
+        public let url: String?
+        /// A pull request, whose label is its number; otherwise a branch, whose label is its name.
+        public let pullRequest: Bool
+    }
     public struct Span: Equatable, Sendable { public let startedAt: Double; public let finishedAt: Double?; public let joint: String }
     /// A fact cell's state dot (src/shared/factDot.ts): ok, warn, failed, running or idle.
     public struct Checks: Equatable, Sendable {
@@ -289,7 +295,9 @@ public struct PhoneTaskFacts: Sendable {
         let number = facts.prNumber.flatMap { $0 == 0 ? nil : $0 }
         let label = facts.changeLabel ?? number.map { "#\($0)" }
         if facts.prUrl == nil && label == nil { return nil }
-        return Change(noun: number != nil || label?.hasPrefix("#") == true ? PhoneMessages.phoneTaskFactsChangePull() : PhoneMessages.phoneTaskFactsChangeBranch(), label: label, url: facts.prUrl)
+        let pullRequest = number != nil || label?.hasPrefix("#") == true
+        return Change(noun: pullRequest ? PhoneMessages.phoneTaskFactsChangePull() : PhoneMessages.phoneTaskFactsChangeBranch(),
+                      label: label, url: facts.prUrl, pullRequest: pullRequest)
     }
 
     /// A kind of check's words for a reading of one check and for a count of them: the task record's own
