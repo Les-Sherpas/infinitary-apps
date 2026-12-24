@@ -286,13 +286,12 @@ export class CrewReportFiles {
     if (done.refused === 0) settings.setCrewReportsJudgedAt(startedAt);
     return done;
   }
+}
 
-  /** Remove every crew status report file: a purge takes each conversation that could name one. */
-  async removeAll(): Promise<void> {
-    const { overflowDir } = this.options.paths;
-    for (const name of await namesIn(overflowDir))
-      if (name.startsWith(PREFIX)) await rm(join(overflowDir, name), { force: true });
-  }
+/** Remove every crew status report file: a purge takes each conversation that could name one. */
+export async function removeCrewReportFiles(overflowDir: string): Promise<void> {
+  for (const name of await namesIn(overflowDir))
+    if (name.startsWith(PREFIX)) await rm(join(overflowDir, name), { force: true });
 }
 
 async function namesIn(dir: string): Promise<string[]> {
@@ -313,7 +312,7 @@ export function startHomeCrewReportFiles({
 }: Pick<CrewReportFilesOptions, "paths" | "settings"> & {
   claudeLoginFolders: CrewReportFilesOptions["claudeConfigDirs"];
   ticker: Pick<Ticker, "now" | "register">;
-}): CrewReportFiles {
+}): void {
   const files = new CrewReportFiles({
     paths,
     settings,
@@ -333,5 +332,4 @@ export function startHomeCrewReportFiles({
       (error) => console.warn("[infinitary] crew status report files were left alone:", error),
     );
   });
-  return files;
 }

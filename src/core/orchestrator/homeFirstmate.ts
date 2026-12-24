@@ -4,6 +4,7 @@ import { appToolCommandsOn } from "../axi/appToolSwitch";
 import type { Batches } from "../batches/batches";
 import { afterDueTimers } from "../bootRecovery";
 import type { CoreServices } from "../coreServices";
+import { startHomeCrewReportFiles } from "../crewReportFiles";
 import type { DecisionModels } from "../decisions/decisionModel";
 import type { startCorrections } from "../decisions/startCorrections";
 import type { Computers } from "../devices/computers";
@@ -23,7 +24,7 @@ import { parseAccountKey } from "../placed/placedAccounts";
 import type { WorkDevices } from "../placed/workDevices";
 import type { PluginInstaller } from "../plugins/pluginInstaller";
 import type { ShellPreferencesService } from "../preferences/shellPreferences";
-import type { HomeQuota } from "../quota/homeQuota";
+import { claudeLoginFoldersOf, type HomeQuota } from "../quota/homeQuota";
 import type { QuotaService } from "../quota/quotaService";
 import type { HomeRouting } from "../routing/homeRouting";
 import type { ModelSlots } from "../routing/modelSlots";
@@ -129,7 +130,7 @@ export function startHomeFirstmate({
   runbooks: Runbooks;
   paths: AppPaths;
   inbox: InboxStore;
-  ticker: Pick<Ticker, "now">;
+  ticker: Pick<Ticker, "now" | "register">;
   settings: SettingsStore;
   /** Late-bound: the first launch is built after the first mate. */
   onCaptainTurnAccepted: () => void;
@@ -144,7 +145,7 @@ export function startHomeFirstmate({
   quota: Pick<QuotaService, "refresh" | "latestModels">;
   /** Its allowance, read only on the person's press (docs/quota.md). */
   antigravity: Pick<AntigravityHome, "press">;
-  vault: Pick<AccountVault, "get" | "codexSignedIn">;
+  vault: AccountVault;
   /** Late-bound: the credits cards are built after the first mate. */
   setKeepGoingOnCredits: CoreServices["setKeepGoingOnCredits"];
   /** Late-bound like it: using a saved Codex reset (docs/codex-client.md). */
@@ -335,5 +336,11 @@ export function startHomeFirstmate({
   });
   holdsBehind.watch(tasks);
   holdsBehind.settle();
+  startHomeCrewReportFiles({
+    paths,
+    settings,
+    claudeLoginFolders: () => claudeLoginFoldersOf(vault),
+    ticker,
+  });
   return firstmate;
 }

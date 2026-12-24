@@ -43,6 +43,7 @@ import { callCapabilities } from "./call/calls";
 import { prepareComposerTurn } from "./composerTurn";
 import { CONTRACT_CHANGES, contractChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
+import { removeCrewReportFiles } from "./crewReportFiles";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
 import { accountHandlers } from "./dispatcher/accountHandlers";
@@ -1019,7 +1020,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       await services.personal.purge();
       // The captain's purge answer on INF-8658: kept working files go with the tasks.
       await services.keptFiles.removeAll();
-      await services.crewReportFiles.removeAll();
+      await removeCrewReportFiles(services.paths.overflowDir);
       // The links of the cards the purge removed end; the fingerprint stays (docs/card-links.md).
       await services.cardLinks.endWhereCardGone();
       if (refusal !== undefined) throw refusal;

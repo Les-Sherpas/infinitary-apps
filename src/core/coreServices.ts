@@ -34,7 +34,6 @@ import type { CardLinkInput } from "./cardLinks/cardLinkInput";
 import type { CardLinks } from "./cardLinks/cardLinks";
 import type { ComputerPort } from "./computers/computers";
 import type { HomeSource } from "./connection/connection";
-import type { CrewReportFiles } from "./crewReportFiles";
 import type { DecisionModels } from "./decisions/decisionModel";
 import type { EventScreenOffer } from "./decisions/eventScreenOffer";
 import type { startCorrections } from "./decisions/startCorrections";
@@ -303,8 +302,6 @@ export type CoreServices = {
   savedOutsideData: SavedOutsideData;
   /** Keep a closed task's working files: its length, the kept folder and Remove (docs/task-retention.md). */
   keptFiles: KeptFilesControl;
-  /** The files crew status readings write for long reports (docs/task-retention.md). */
-  crewReportFiles: CrewReportFiles;
   /**
    * Pairing (docs/devices.md): the one writer over userData/devices, and the
    * connection's pairing seam. Nothing is on disk until the first link.

@@ -23,7 +23,6 @@ import type { Computer, SignInsNow } from "./computers/computers";
 import { FOLDER_BUNDLE_CHANGE, folderComputersOf } from "./computers/folders";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
 import type { CoreServiceOptions, CoreServices } from "./coreServices";
-import { startHomeCrewReportFiles } from "./crewReportFiles";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";
@@ -1224,12 +1223,6 @@ export async function createServices(
     settings,
     outsideReads,
   });
-  const crewReportFiles = startHomeCrewReportFiles({
-    paths,
-    settings,
-    claudeLoginFolders,
-    ticker,
-  });
   const flagship = new Flagship({
     vault,
     settings,
@@ -1747,7 +1740,6 @@ export async function createServices(
     secretBrings,
     savedOutsideData,
     keptFiles,
-    crewReportFiles,
     devices,
     ownComputerName: sourceComputer,
     ownAwakeLine: () => awake.line(null),
