@@ -1825,7 +1825,22 @@ Outside that verification wait, a request closed without a merge puts its change
 Another person's pull request is untouched: one the captain reviews merges as its own pull request through the merge review ("A requested merge"), at the captain's click, unless it comes from outside the project and joins the next batch ("An outside pull request in a batch").
 The person's own contribution through a fork joins no batch (`ChangeContext.ownBatch`).
 
-Evidence: `src/core/batches/line.test.ts`, `combine.test.ts` and `combine.held.test.ts` (real git against a bare repository) and `batches.test.ts`, `batches.held.test.ts` and `batches.trial.test.ts` (a held batch's early run with its fix, and its version and the held one kept once the batch is combined again); `src/shared/batches.test.ts`; `batches.unconfirmed.test.ts`; `src/core/forge/providers/github/batches.test.ts`, `gitlab/batches.test.ts`, `bitbucket/bitbucketForge.test.ts` and `mergeWays.test.ts`; `src/core/orchestrator/ownBatchChange.test.ts`, `ownBatchChange.held.test.ts`, `ownBatches.test.ts` and `mergeReviews.test.ts` (a pull request named by number); and the journeys `tests/e2e/own-batches.spec.ts` on GitHub, `tests/e2e/gitlab-own-batches.spec.ts` on GitLab and `tests/e2e/bitbucket-own-batches.spec.ts` on Bitbucket, whose last batch goes through Bitbucket's merge queue.
+Evidence:
+`src/core/batches/line.test.ts`,
+`combine.test.ts` and `combine.held.test.ts` (real git against a bare repository) and `batches.test.ts`,
+`batches.held.test.ts` and `batches.trial.test.ts` (a held batch's early run with its fix,
+and its version and the held one kept once the batch is combined again);
+`src/shared/batches.test.ts`;
+`batches.unconfirmed.test.ts`;
+`src/core/forge/providers/github/batches.test.ts`,
+`gitlab/batches.test.ts`,
+`bitbucket/bitbucketForge.test.ts` and `mergeWays.test.ts`;
+`src/core/orchestrator/ownBatchChange.test.ts`,
+`ownBatchChange.held.test.ts`,
+`ownBatches.test.ts` and `mergeReviews.test.ts` (a pull request named by number);
+and the journeys `tests/e2e/own-batches.spec.ts` on GitHub,
+`tests/e2e/gitlab-own-batches.spec.ts` on GitLab and `tests/e2e/bitbucket-own-batches.spec.ts` on Bitbucket,
+whose last batch goes through Bitbucket's merge queue.
 
 ### Line counts on merge cards
 
@@ -2167,8 +2182,21 @@ For a flake, the repair runs the failed checks again where the project lives, an
 A declared fix's checks run with the batch before it is approved (the captain's plan for a held batch's fix).
 Once the fix's story is confirmed on its own branch at a version that builds on the newest held version, the app combines the held members, less any sent back, with the fix's own difference from that version and pushes it to the batch's branch and pull request, which run the batch's checks there (`startTrial`, `src/core/batches/trial.ts`).
 It is kept as the batch's early run (`repairSet.fixes[].trial`): the batch's version, its members and its hold stay as they were, the fix is no member, and nothing waiting in line joins.
-A crewmate may build a change on the run's version, as on any version the branch shows, so once the run is dropped or promoted, or the batch is combined again, the open batch keeps that version and each of its own earlier ones, with the changes each was first saved with, until it ends (`OpenBatch.earlier`, `keptBatchVersions` in the record's one writer, `Batches.save`), and a repair of a change approved on one of them reads the approved change from it ([delivery rigor](delivery-rigor.md), "Repairs").
-A change that leaves the batch stays among the changes its version carried, so while that batch is open the version is not read as that change's own base (`builtOnVersions`); once the batch closes unmerged its kept versions are gone, and a change marked as built on that version (`onBatch`) is read from it again.
+A crewmate may build a change on the run's version,
+as on any version the branch shows,
+so once the run is dropped or promoted,
+or the batch is combined again,
+the open batch keeps that version and each of its own earlier ones,
+with the changes each was first saved with,
+until it ends (`OpenBatch.earlier`,
+`keptBatchVersions` in the record's one writer,
+`Batches.save`),
+and a repair of a change approved on one of them reads the approved change from it ([delivery rigor](delivery-rigor.md),
+"Repairs").
+A change that leaves the batch stays among the changes its version carried,
+so while that batch is open the version is not read as that change's own base (`builtOnVersions`);
+once the batch closes unmerged its kept versions are gone,
+and a change marked as built on that version (`onBatch`) is read from it again.
 It starts only while the batch is held for its checks at its version, with no rerun declared passed and nothing queued or unconfirmed, the fix declared and its task open, the awaited fix after a send-back, and that version not approved yet; otherwise nothing is pushed.
 When its combine leaves nothing out yet cannot be the run, because the fix does not build on the newest held version or a held member would wait for the change it was built on, nothing is pushed and no refusal is recorded, so the fix's approval still combines it with the held changes; its task gets one line saying why (`BATCH_WORDS.trialNotStartedTask`), and the fix's crewmate and the batch's repair, where another task, each hear it in the `batch-trial-not-started` wake, once for each version and reason (`Batches.trialsNotStarted`, kept in memory, so after the app restarts a confirmation tells it once more).
 A new version, a different request title or a different squash message starts a new early run; changes to the description alone do not.
