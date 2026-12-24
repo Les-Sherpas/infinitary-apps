@@ -12,7 +12,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { englishOf, said } from "@shared/i18n/said";
 import type { ProjectFileChange, ProjectSettingChange } from "@shared/projectFiles";
 import { cutText } from "@shared/textCut";
-import type { SinceRead } from "@shared/work";
+import { COMMITS_UNDER_READ, type SinceRead } from "@shared/work";
 import { retireCopy } from "../computers/copies";
 import { homeCopies } from "../computers/homeCopies";
 import { hostEnv } from "../hostEnv";
@@ -468,14 +468,48 @@ export class WorkspaceService {
   }
 
   /**
+   * The commits under a head that the default branch does not hold, each
+   * before the ones it builds on, so the first approved version among them
+   * is the nearest. The nearest `COMMITS_UNDER_READ` only; none when they
+   * cannot be read.
+   */
+  async commitsUnder(
+    repoDir: string,
+    headSha: string,
+    /** As `reviewChangedFiles`'s. */
+    defaultBranch?: string,
+  ): Promise<string[]> {
+    try {
+      const base = await reviewDiffBase(
+        repoDir,
+        defaultBranch,
+        this.options.workingBranch?.(repoDir),
+      );
+      const listed = await git(repoDir, [
+        "rev-list",
+        "--topo-order",
+        `--max-count=${COMMITS_UNDER_READ}`,
+        `${headSha}^@`,
+        `^${base}`,
+      ]);
+      return listed.split("\n").filter(Boolean);
+    } catch {
+      return [];
+    }
+  }
+
+  /**
    * The offered change's net text edits. A batch it was rebuilt on is not
    * part of the change, so prefer that verified ancestor to the fork point.
    */
   async changeLines(
     repoDir: string,
     headSha: string,
-    /** As `reviewChangedFiles`'s: a part's own lines are counted from the approved version it started on. */
-    builtOn?: string,
+    /**
+     * The approved versions the change may be built on, nearest first: its own
+     * lines are counted from the first that `builtOnAt` accepts.
+     */
+    builtOn?: string | readonly string[],
     /** As `reviewChangedFiles`'s. */
     defaultBranch?: string,
     batchBases: readonly string[] = [],
@@ -487,8 +521,13 @@ export class WorkspaceService {
         await reviewDiffBase(repoDir, defaultBranch, this.options.workingBranch?.(repoDir)),
         headSha,
       ]);
-      const startingPoint =
-        (await this.builtOnAt(repoDir, builtOn, headSha, defaultBranch)) ?? fork;
+      let startingPoint = fork;
+      for (const version of [builtOn ?? []].flat()) {
+        const held = await this.builtOnAt(repoDir, version, headSha, defaultBranch);
+        if (!held) continue;
+        startingPoint = held;
+        break;
+      }
       const batch = await nearestAncestor(repoDir, headSha, batchBases);
       const base =
         batch && !(await isAncestor(repoDir, batch, startingPoint)) ? batch : startingPoint;

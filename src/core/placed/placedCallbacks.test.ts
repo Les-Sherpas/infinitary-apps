@@ -18,6 +18,7 @@ import { describe, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import { projectFontBytes } from "../../../tests/helpers/fontFixture";
 import { pngImage } from "../../../tests/helpers/images";
+import { mergeApproval } from "../../../tests/helpers/mergeApproval";
 import { piStubRuntime } from "../../../tests/helpers/piStubRuntime";
 import {
   adoptHere,
@@ -1086,6 +1087,31 @@ describe("a task that runs on a computer that runs work", () => {
       JSON.stringify(home.tasks.get("t-lines")?.delivery?.changeLines),
     );
     console.info("Completion strip:", home.cards().find((card) => card.taskId === "t-lines")?.body);
+
+    // INF-17151 ("so many lines??"): the change goes on past that version, which another task's
+    // approval covers. Only the home knows so, and that computer counts again from it.
+    writeFileSync(join(dir, "TOTALS.md"), "# totals\nNovember 47\n");
+    const second = await commit(dir, "feat: add the totals");
+    seedTask(home.tasks, {
+      id: "t-footer",
+      title: "Describe the footer",
+      status: "completed",
+      repoId: repo.id,
+      branch: "inf/footer",
+      worktreeDir: scratchDir("infinitary-placed-footer-"),
+    });
+    seedDelivery(home.tasks, "t-footer", {
+      headSha: first,
+      mergeAuthorization: mergeApproval(repo.id, [first]),
+    });
+    seedDelivery(home.tasks, "t-lines", { headSha: second, ci: "green", ciAt: Date.now() });
+    await expect
+      .poll(() => home.cards().find((card) => card.taskId === "t-lines")?.body)
+      .toContain("+2 added · −0 deleted");
+    expect(home.tasks.get("t-lines")?.delivery?.changeLines).toMatchObject({
+      head: second,
+      base: first,
+    });
   });
 
   // INF-4576: a crewmate there marked its own way to say no, the mark was lost

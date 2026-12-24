@@ -409,6 +409,8 @@ export class PlacedCopies {
     /** The version a reviewer conversation last read; a computer without the change is not asked. */
     since?: string,
     fileStats?: true | { base: string },
+    /** Approved versions among this computer's last `commitsUnder`; one that answered none is never sent them. */
+    countFrom?: readonly string[],
   ): Promise<WorkOrderResponse<"inf:working-copy:revision">> {
     const repoId = this.options.tasks.get(taskId)?.repoId;
     const working =
@@ -433,6 +435,7 @@ export class PlacedCopies {
         ...(headSha ? { headSha } : {}),
         ...(builtOn ? { builtOn } : {}),
         ...(batchBases?.length ? { batchBases: [...batchBases] } : {}),
+        ...(countFrom?.length ? { countFrom: [...countFrom] } : {}),
         ...(freshReading ? { freshReading } : {}),
         ...(working ? { workingBranch: working } : {}),
         ...(fileStats ? { fileStats: true as const } : {}),

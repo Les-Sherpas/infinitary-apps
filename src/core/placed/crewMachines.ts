@@ -390,6 +390,8 @@ export type CrewMachines = {
     freshReading?: boolean,
     /** The version a reviewer conversation last read: the answer names the commits and paths since. */
     since?: string,
+    /** Approved versions among a last answer's `commitsUnder`, for the line count alone. */
+    countFrom?: readonly string[],
   ): Promise<WorkOrderResponse<"inf:working-copy:revision">>;
   /**
    * Whether the computer takes a task with no project (`speaksSeed`); absent

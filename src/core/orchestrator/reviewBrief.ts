@@ -102,8 +102,9 @@ export type ReviewBriefFacts = {
   /** The change reading at the assigned commit, when it could be read. */
   changeReading?: string;
   /**
-   * The change's lines at the assigned commit, read as the merge card reads
-   * them (#411's plan, part size-each-round); absent when unread.
+   * The change's lines at the assigned commit, counted from where
+   * `changedFiles` starts (#411's plan, part size-each-round); absent when
+   * unread.
    */
   changeLines?: RoundLines;
   /**

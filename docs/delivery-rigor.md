@@ -584,7 +584,15 @@ A steer recorded before handoffs kept their facts reads its words as before.
 
 Each round also names the change's size, so growth across rounds is in plain view (#411).
 The host reads the change's net lines at every version a review is assigned, beside the change reading (`Reviews.reviewFacts`, recorded as `reviewLines` on the review and carried with the verdict to the builder), and again for each builder report it returns to an open review with a new commit.
-It counts them as the merge card does (`WorkspaceService.changeLines`, or the computer's own revision read for a placed task): from the approved version a part started on, the task's own review base, or the batch it was rebuilt on, with files the project's `.gitattributes` marks `linguist-generated` counted apart.
+It counts them from where the review's own diff and checklist start (`WorkspaceService.changeLines`,
+or the computer's own revision read for a placed task):
+from the approved version a part started on,
+the task's own review base,
+or the batch it was rebuilt on,
+with files the project's `.gitattributes` marks `linguist-generated` counted apart.
+A merge card can name fewer lines for a change built by hand on another task's approved version,
+since it leaves that work out (`docs/card-authoring.md`,
+"The host's settle facts") and the review still reads it.
 The reading rides the handoff's typed facts (`lines`, the written `added` and `deleted` and any `generated`), the words the crewmate is sent ("The host counted the whole change at <sha>: +4,621 −0 lines."), a second sentence on the Activity line (`recordHandoffSized`, such as "The change at 4f2a9c1 counts +4,621 −0 lines, and +12,040 −9 in generated files."), each round of the review history, the reviewer's brief under its changed-file checklist, and the crew lines (`reviews <key> at <sha>, a change of …`, `review open (<key>) at <sha>, a change of …`, `review: findings at <sha>, a change of …`).
 A version that could not be read names no count, never a zero, and nothing holds, caps, wakes or routes by the reading: judging whether a change outgrew its plan stays with the crew.
 

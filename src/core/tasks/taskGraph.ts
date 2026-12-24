@@ -5,6 +5,7 @@ import { READER_HOLD } from "@shared/sql";
 import { taskStatusSchema } from "@shared/tasks";
 import { seatTool } from "../axi/appToolWords";
 import { readerWroteTitle } from "../orchestrator/readerData";
+import { approvalCovers } from "../storage/changeProjection";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { ClosedBlocker, TaskLink, TaskLinkType } from "../storage/taskLinkStore";
 import type { MergeAuthorization, TaskRecord, TaskStatus } from "../storage/taskRecords";
@@ -865,6 +866,34 @@ export class TaskGraph {
     if (!builtOn) return undefined;
     const base = this.tasks.resolve(builtOn.task);
     return base ? { task: base, branch: builtOn.branch, head: builtOn.head } : undefined;
+  }
+
+  /**
+   * Those of `commits`, in their order, that a merge approval of another
+   * task covers in this task's project: the versions this task's change may
+   * be built on, whether or not its record names one (`startedOn`). An
+   * approval its merge spent counts too, since a squash merge never puts
+   * the approved version on the default branch.
+   */
+  approvedAmong(record: Pick<TaskRecord, "id" | "repoId">, commits: readonly string[]): string[] {
+    const { repoId } = record;
+    if (!repoId) return [];
+    const approved = new Set<string>();
+    for (const { taskId, head } of this.writer.store.changes.recordedAt(repoId, commits)) {
+      if (taskId === record.id || approved.has(head)) continue;
+      const top = this.tasks.get(taskId)?.delivery?.mergeAuthorization;
+      if (
+        [top, ...(top?.queued ?? [])].some(
+          (approval) =>
+            approval !== undefined &&
+            APPROVED_TO_MERGE.has(approval.status) &&
+            approval.target.repoId === repoId &&
+            approvalCovers(approval, head),
+        )
+      )
+        approved.add(head);
+    }
+    return commits.filter((commit) => approved.has(commit));
   }
 
   /**
