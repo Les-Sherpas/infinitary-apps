@@ -129,6 +129,7 @@ import { DecisionStore } from "./storage/decisionStore";
 import { usageReads } from "./storage/homeUsage";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "./storage/inboxStore";
 import { JobStore } from "./storage/jobStore";
+import { readLiveTasksAhead } from "./storage/liveTasksAhead";
 import { startHomeTailscale } from "./tailscale/homeTailscale";
 import { CrewLiveText } from "./tasks/crewTranscript";
 import { startHomeCrewRecords } from "./tasks/homeCrewRecords";
@@ -307,6 +308,12 @@ export async function createServices(
   });
   startTimings.mark("forges");
   const forgeSignIns = forges.signIns;
+  // Before the project git endpoint opens: until TaskService is built and attached to it, it answers
+  // as if no task had a branch, so nothing slow may wait between the two. A failed read costs only its
+  // head start: the lists read the same rows themselves.
+  await readLiveTasksAhead(db).catch((error: unknown) =>
+    console.warn(`[start] could not read the open tasks ahead: ${String(error)}`),
+  );
   const gitRoute = await openHomeProjectGit(host.app, paths, forgeSignIns);
   const forgeFor = forges.forgeFor;
   knownForgeHosts = () => forgeSignIns.knownHosts();

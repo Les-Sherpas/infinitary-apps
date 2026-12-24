@@ -7,9 +7,10 @@ import type { SessionFileLook, SessionFileRead } from "./sessionReader";
  * SQLite databases, and the transcripts they index, on a thread of their
  * own, for a store whose disk work the main thread must never wait on: the
  * completion journal (`SessionCompletionStore`), which reads a crewmate's
- * transcript as it grows and commits what it found. Each read and each
- * commit waits for the disk, and on a busy disk those waits held the whole
- * app (the alpha.205 freeze record).
+ * transcript as it grows and commits what it found, and the start's read of
+ * the live tasks (`readLiveTasksAhead`). Each read and each commit waits for
+ * the disk, and on a busy disk those waits held the whole app (the alpha.205
+ * freeze record).
  *
  * - One thread runs every database's work and every read, one ask at a
  *   time, in the order asked, so a write asked before another is kept
@@ -36,6 +37,12 @@ export type SqliteThread = {
   open(path: string, setup: string): Promise<number>;
   /** Every row one statement answers. */
   all(handle: number, sql: string, params?: readonly SqliteValue[]): Promise<SqliteRow[]>;
+  /**
+   * Reads every row one statement answers, one at a time, and answers only
+   * how many: for a caller that wants the rows' pages in the system's file
+   * cache (`readLiveTasksAhead`), not the rows.
+   */
+  through(handle: number, sql: string, params?: readonly SqliteValue[]): Promise<number>;
   /** The statements, in order, in one transaction. */
   write(handle: number, statements: readonly SqliteStatement[]): Promise<void>;
   close(handle: number): Promise<void>;
@@ -46,6 +53,7 @@ export type SqliteThread = {
 type Ask =
   | { kind: "open"; path: string; setup: string }
   | { kind: "all"; handle: number; sql: string; params: readonly SqliteValue[] }
+  | { kind: "through"; handle: number; sql: string; params: readonly SqliteValue[] }
   | { kind: "write"; handle: number; statements: readonly SqliteStatement[] }
   | { kind: "close"; handle: number }
   | { kind: "read"; path: string; from: number; max: number };
@@ -87,6 +95,11 @@ function answer(ask) {
     }
     case "all":
       return prepared(opened(ask.handle), ask.sql).all(...ask.params);
+    case "through": {
+      let rows = 0;
+      for (const _row of prepared(opened(ask.handle), ask.sql).iterate(...ask.params)) rows += 1;
+      return rows;
+    }
     case "write": {
       const database = opened(ask.handle);
       database.db.transaction(() => {
@@ -162,6 +175,10 @@ class SqliteWorker implements SqliteThread {
 
   all(handle: number, sql: string, params: readonly SqliteValue[] = []): Promise<SqliteRow[]> {
     return this.ask({ kind: "all", handle, sql, params }) as Promise<SqliteRow[]>;
+  }
+
+  through(handle: number, sql: string, params: readonly SqliteValue[] = []): Promise<number> {
+    return this.ask({ kind: "through", handle, sql, params }) as Promise<number>;
   }
 
   async write(handle: number, statements: readonly SqliteStatement[]): Promise<void> {

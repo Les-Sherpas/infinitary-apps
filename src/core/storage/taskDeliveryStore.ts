@@ -83,6 +83,11 @@ export const UNFILED_CHAIN = `CASE WHEN json_valid(required_action_offer_json)
     AND json_type(required_action_offer_json, '$.chain.filed') IS NULL
     AND json_type(required_action_offer_json, '$.chain.remindedAt') IS NULL END`;
 
+export const EVIDENCE_OF_TASKS =
+  "SELECT * FROM task_delivery_evidence WHERE task_id IN (SELECT value FROM json_each(?))";
+export const PERMISSIONS_OF_TASKS =
+  "SELECT * FROM task_permissions WHERE task_id IN (SELECT value FROM json_each(?))";
+
 export class TaskDeliveryStore {
   private present = false;
 
@@ -138,15 +143,9 @@ export class TaskDeliveryStore {
     const permissions = new Map<string, PermissionRow>();
     if (taskIds.length === 0 || !this.exists()) return { evidence, permissions };
     const ids = JSON.stringify(taskIds);
-    for (const row of prepared(
-      this.db,
-      "SELECT * FROM task_delivery_evidence WHERE task_id IN (SELECT value FROM json_each(?))",
-    ).all(ids) as EvidenceRow[])
+    for (const row of prepared(this.db, EVIDENCE_OF_TASKS).all(ids) as EvidenceRow[])
       evidence.set(row.task_id, row);
-    for (const row of prepared(
-      this.db,
-      "SELECT * FROM task_permissions WHERE task_id IN (SELECT value FROM json_each(?))",
-    ).all(ids) as PermissionRow[])
+    for (const row of prepared(this.db, PERMISSIONS_OF_TASKS).all(ids) as PermissionRow[])
       permissions.set(row.task_id, row);
     return { evidence, permissions };
   }

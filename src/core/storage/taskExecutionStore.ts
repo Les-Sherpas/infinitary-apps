@@ -166,6 +166,9 @@ export function withTurn<T extends object>(
   return { ...delivery, ...turn };
 }
 
+export const EXECUTION_OF_TASKS =
+  "SELECT * FROM task_execution WHERE task_id IN (SELECT value FROM json_each(?))";
+
 export class TaskExecutionStore {
   private present = false;
   private hasStays = false;
@@ -241,10 +244,7 @@ export class TaskExecutionStore {
   listFor(taskIds: readonly string[]): Map<string, TaskExecution> {
     const byTask = new Map<string, TaskExecution>();
     if (taskIds.length === 0 || !this.exists()) return byTask;
-    const rows = prepared(
-      this.db,
-      "SELECT * FROM task_execution WHERE task_id IN (SELECT value FROM json_each(?))",
-    ).all(JSON.stringify(taskIds)) as Row[];
+    const rows = prepared(this.db, EXECUTION_OF_TASKS).all(JSON.stringify(taskIds)) as Row[];
     for (const row of rows) byTask.set(row.task_id, fromRow(row));
     return byTask;
   }

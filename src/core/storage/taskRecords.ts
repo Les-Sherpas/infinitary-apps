@@ -198,6 +198,11 @@ function childOrder(rows: Pick<Row, "id" | "created_at" | "seq">[]): string[] {
     .map((row) => row.id);
 }
 
+/** These tasks' rows, from the `task_records` view or, on an older schema, `tasks`. */
+export const recordsOfTasks = (table: "task_records" | "tasks") =>
+  // i18n-exempt: SQL, never shown to a person
+  `SELECT * FROM ${table} WHERE id IN (SELECT value FROM json_each(?))`;
+
 export class TaskStore {
   private taskColumns: Set<string> | undefined;
   /**
@@ -338,7 +343,7 @@ export class TaskStore {
   }
 
   /** Older migration fixtures still read the schema they were written against. */
-  private readTable(): string {
+  private readTable(): "task_records" | "tasks" {
     return this.specifications.exists() ? "task_records" : "tasks";
   }
 
@@ -405,11 +410,9 @@ export class TaskStore {
       else missing.push(id);
     }
     if (missing.length > 0) {
-      const rows = prepared(
-        this.db,
-        // i18n-exempt: SQL, never shown to a person
-        `SELECT * FROM ${this.readTable()} WHERE id IN (SELECT value FROM json_each(?))`,
-      ).all(JSON.stringify(missing)) as Row[];
+      const rows = prepared(this.db, recordsOfTasks(this.readTable())).all(
+        JSON.stringify(missing),
+      ) as Row[];
       for (const record of this.build(rows, kept)) held.set(record.id, record);
     }
     return ids.flatMap((id) => held.get(id) ?? []);
@@ -1396,10 +1399,9 @@ export class TaskStore {
     if (ids.length === 0) return [];
     const kept = this.keeping();
     if (kept) return oldestFirst(this.readIds([...new Set(ids)], kept));
-    const rows = prepared(
-      this.db,
-      `SELECT * FROM ${this.readTable()} WHERE id IN (SELECT value FROM json_each(?))`,
-    ).all(JSON.stringify(ids)) as Row[];
+    const rows = prepared(this.db, recordsOfTasks(this.readTable())).all(
+      JSON.stringify(ids),
+    ) as Row[];
     return oldestFirst(this.read(rows));
   }
 

@@ -70,6 +70,13 @@ In strict mode (`TaskServiceOptions.strict`, every unpackaged build) a kept reco
 A test that writes task rows with raw SQL or a `TaskStore` of its own on the same connection models a write past the app, so it drops the copy (`KeptTaskRecords.of(db).forgetAll()`) or reads through a newly built `TaskService`, as a start would.
 `src/core/tasks/keptTaskRecords.test.ts` checks the rule over fixed-seed sequences of real `TaskService` writes, another connection's write, refused writes and resets, each followed by every read kind compared with a store that keeps nothing.
 
+A start lists its active tasks as it builds `TaskService` and its open ones in the first ready sweep, both from an empty copy.
+So before it builds `TaskService`, it reads every live task's rows on the database thread (`readLiveTasksAhead`, `src/core/storage/liveTasksAhead.ts`), with the statements those lists run, and waits for that read without holding the main thread.
+The lists then find the rows' pages in the system's file cache, also after the computer restarts, when it holds none of them: on a record of 1,600 live tasks that was 0.4 to 0.6 s of waiting for the disk in each (INF-17504).
+The read runs before the project git endpoint opens, since until `TaskService` attaches the endpoint answers as if no task had a branch.
+A read that fails is logged and costs only its head start.
+A table a record starts to read joins `READS` there; `src/core/storage/liveTasksAhead.test.ts` fails for one left out.
+
 ## A task's title
 
 A task's title is the one line the board, the feed, a card's strip and the record show for it, and it holds at most 64 characters (`TASK_TITLE_MAX`, `src/shared/taskTitle.ts`).
