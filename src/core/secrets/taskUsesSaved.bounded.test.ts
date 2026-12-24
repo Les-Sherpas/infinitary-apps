@@ -30,7 +30,7 @@ type Task = (typeof TASKS)[number];
 const ALLOWED: UseComputer = { id: "work-mac", label: "Build Mac", inPlace: true };
 const ANOTHER: UseComputer = { id: "work-linux", label: "Linux box", inPlace: true };
 const FACTS: RecipientFacts = {
-  executable: { path: "/usr/bin/deploy", digest: "a".repeat(64), copied: false },
+  executable: { path: "/usr/bin/deploy", sha256: "a".repeat(64), copied: false },
   argv: ["deploy", "--beta"],
   inputs: [],
   cwd: "/work/site",
@@ -129,7 +129,7 @@ async function world() {
       const proof = await secrets.confirmTaskUse(request, prepared.digest, 2000, "Allow");
       expect(await secrets.authenticate(request, prepared.digest, 2000, proof)).toBe(true);
     }
-    await prepared.dispose?.();
+    await prepared.dispose("cancelled");
   };
   const endAccess = async (task: Task) => {
     const kept = (await owner()).taskAllowances().find((one) => one.task === task);
