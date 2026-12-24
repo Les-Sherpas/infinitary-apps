@@ -303,7 +303,7 @@ test("Check for updates reads the targets file again within four hours, and says
   const button = version.getByRole("button", { name: UPDATE_WORDS.check, exact: true });
   const line = version.locator("[data-update-line]");
   await expect(line).toHaveText(
-    `${UPDATE_NOTICES.latest("stable")} ${UPDATE_STEP_WORDS.checked("now")}`,
+    `${UPDATE_NOTICES.latest("stable")} ${m.updateCheckedNow()}`,
   );
   await expect(button).toBeFocused();
   // INF-2917, the captain: the button "being vertically centered looks really odd", so it sits

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, type Locator, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { PROTOCOL_VERSION } from "../../src/shared/ipc";
-import { UPDATE_NOTICES, UPDATE_STEP_WORDS } from "../../src/shared/updateWords";
+import { UPDATE_NOTICES } from "../../src/shared/updateWords";
 import { UPDATE_SAVE_LIMIT_MS } from "../../src/shared/workUpdate";
 import { scratchDir } from "../helpers/scratchDirs";
 import { endCommands, run, runEnv } from "./commandRun";
@@ -75,7 +75,7 @@ async function armFromView(view: LaunchedApp, shots: string): Promise<Locator> {
   );
   await runFromSearch(view.app, view.page, "updates.check");
   await expect(row.locator("[data-home-update-line]")).toContainText(
-    UPDATE_STEP_WORDS.checked("now"),
+    m.updateCheckedNow(),
   );
   await expect(row.locator(`[data-home-follower-here]`)).toContainText(VIEW);
   // The captain's pick on INF-14651 (others_shown=rows): each computer that
