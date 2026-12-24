@@ -78,10 +78,10 @@ export function rankTasks(
   // FTS5's bm25 is lower for a better match and answers only in the query that
   // matches the table, so a materialized step scores each part first.
   // i18n-exempt: SQL, never shown to a person
-  const sql = `WITH m AS MATERIALIZED (SELECT rowid AS id, bm25(task_search) AS b FROM task_search WHERE task_search MATCH ?)
-    SELECT p.task_id AS id, p.source AS source, p.ref AS ref, MAX(-m.b * ${weight}) AS score,
+  const sql = `WITH matched AS MATERIALIZED (SELECT rowid AS id, bm25(task_search) AS b FROM task_search WHERE task_search MATCH ?)
+    SELECT p.task_id AS id, p.source AS source, p.ref AS ref, MAX(-matched.b * ${weight}) AS score,
       t.key AS key, t.created_at AS createdAt
-    FROM m JOIN task_search_parts p ON p.id = m.id JOIN tasks t ON t.id = p.task_id
+    FROM matched JOIN task_search_parts p ON p.id = matched.id JOIN tasks t ON t.id = p.task_id
     ${filter.where.length ? `WHERE ${filter.where.join(" AND ")}` : ""}
     GROUP BY p.task_id`;
   const found = new Map<string, RankedTask>();
