@@ -263,6 +263,41 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     }
   });
 
+  it("finds the offer a card closed on when its author named the choice with the app's own mark", async () => {
+    // The index holds the body a card's by-key read serves as its closing
+    // one, by the ending the row saved, never by its choice's spelling
+    // (docs/saved-data/card-row-endings.md).
+    const w = world();
+    try {
+      const task = seedTask(w.tasks, { id: "backup", title: "Plan backups", status: "running" });
+      const offer = (body: string) =>
+        w.cards.emitCrewmateCard(
+          task.id,
+          {
+            id: "backup-host",
+            title: "Where backups run",
+            body,
+            actions: [
+              { id: "host:nas", label: "On the storage box", default: true },
+              { id: "wait", label: "Wait" },
+            ],
+          },
+          "Card",
+          "GPT-6 Sol",
+        );
+      const id = offer("<p>Nightly copies go to the marmalade shelf.</p>");
+      const chosenFrom = w.cards.snapshot().find((card) => card.id === id) as Card;
+      offer("<p>Nightly copies go to the cellar.</p>");
+      w.cards.resolve(chosenFrom, "host:nas", "On the storage box");
+
+      const rows = rowsOf((await w.tool.run({ text: "marmalade" })).text);
+      expect(rows.map((row) => row.key)).toEqual([w.tasks.get(task.id)?.key]);
+      expect(rows[0]?.match?.snippet).toContain("marmalade shelf");
+    } finally {
+      w.db.close();
+    }
+  });
+
   it("keeps a review window's bounds on its word finds, and its heading names the search's order", async () => {
     // A text search inside a review window carries the window to the ranked
     // word tier, whose failure only falls back to title and goal finds, so a

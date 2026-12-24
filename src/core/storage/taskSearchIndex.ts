@@ -63,7 +63,8 @@ const TRIGGERS: Record<string, string> = {
   task_search_cards_insert: `AFTER INSERT ON cards BEGIN
     ${queue("card", "NEW.id")} END`,
   // i18n-exempt: SQL, never shown to a person
-  task_search_cards_update: `AFTER UPDATE OF body, task_id, answers_json, chosen_action, resolved_at ON cards BEGIN
+  task_search_cards_update: `AFTER UPDATE OF body, task_id, actions_json, answers_json, chosen_action,
+    resolved_how, resolved_by, resolved_at ON cards BEGIN
     ${queue("card", "NEW.id")} END`,
   // i18n-exempt: SQL, never shown to a person
   task_search_cards_delete: `AFTER DELETE ON cards BEGIN

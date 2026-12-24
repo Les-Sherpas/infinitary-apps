@@ -1,4 +1,4 @@
-import { cardAnswersSchema } from "@shared/cards";
+import { cardActionSchema, cardAnswersSchema } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { withoutFences } from "@shared/outsideData";
 import { READER_DATA_LABEL, RUN_READER_ROW } from "../orchestrator/readerData";
@@ -9,6 +9,7 @@ import {
   OFFER_OBSERVATION,
   observationOf,
 } from "./cardEvidenceStore";
+import { closingActionId, rowEnding } from "./cardRowEnding";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
 
@@ -103,8 +104,11 @@ type CardRow = {
   id: string;
   task_id: string | null;
   body: string;
+  actions_json: string;
   answers_json: string | null;
   chosen_action: string | null;
+  resolved_how: string | null;
+  resolved_by: string | null;
   resolved_at: number | null;
 };
 
@@ -117,8 +121,8 @@ const TASK = `SELECT t.id, t.title, s.goal FROM tasks t
 const REPORT = `SELECT e.id, e.task_id, e.text FROM task_events e JOIN tasks t ON t.id = e.task_id
   WHERE e.id = ? AND e.kind = 'report'`;
 // i18n-exempt: SQL, never shown to a person
-const CARD = `SELECT c.id, c.task_id, c.body, c.answers_json, c.chosen_action, c.resolved_at
-  FROM cards c JOIN tasks t ON t.id = c.task_id WHERE c.id = ?`;
+const CARD = `SELECT c.id, c.task_id, c.body, c.actions_json, c.answers_json, c.chosen_action,
+  c.resolved_how, c.resolved_by, c.resolved_at FROM cards c JOIN tasks t ON t.id = c.task_id WHERE c.id = ?`;
 // i18n-exempt: SQL, never shown to a person
 const ASK = `SELECT a.id, a.task_id, a.text FROM captain_asks a JOIN tasks t ON t.id = a.task_id
   WHERE a.id = ?`;
@@ -173,10 +177,25 @@ export function answerWords(answersJson: string | null): string {
   return words.filter((word) => word.trim()).join("\n");
 }
 
+function declaredActions(actionsJson: string): { id: string }[] {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(actionsJson);
+  } catch {
+    return [];
+  }
+  const parsed = cardActionSchema.pick({ id: true }).array().safeParse(raw);
+  return parsed.success ? parsed.data : [];
+}
+
 /** The closing offer a resolved card was chosen from, as `CardStore.resolutionOf` finds it. */
 function closingOffer(db: AppDatabase, card: CardRow): { body: string } | undefined {
   if (card.resolved_at === null || card.chosen_action === null) return undefined;
-  const action = card.chosen_action.replace(/^host:/, "");
+  const ending = rowEnding(
+    { ...card, chosen_action: card.chosen_action },
+    declaredActions(card.actions_json),
+  );
+  const action = closingActionId(ending, card.chosen_action);
   const actions = prepared(db, ACTION_OBSERVATIONS).all(card.id) as ObservationRow[];
   const offerId = closingAction(actions, action, card.resolved_at)?.offerId;
   if (!offerId) return undefined;
