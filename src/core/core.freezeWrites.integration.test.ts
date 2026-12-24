@@ -27,7 +27,15 @@ it("notes on a stall's line the task writes committed in it, and no republished 
   // As the app's entry does: a watchdog not armed first can miss the call path
   // of a stall that comes while it still connects.
   armWatchdog();
-  const core = await startCore(fakeHost(dir).host);
+  // The recorder reads the windows inside a heartbeat. A hold run as that beat
+  // ends starts its own stall, with none of the start's late work before it.
+  let afterBeat: (() => void) | undefined;
+  const windowState = () => {
+    if (afterBeat) queueMicrotask(afterBeat);
+    afterBeat = undefined;
+    return "none" as const;
+  };
+  const core = await startCore({ ...fakeHost(dir).host, windowState });
   try {
     core.services.ticker.stop();
     const { tasks } = core.services;
@@ -46,7 +54,7 @@ it("notes on a stall's line the task writes committed in it, and no republished 
       const until = performance.now() + FREEZE_THRESHOLD_MS * 8;
       while (performance.now() < until) JSON.stringify(tasks.get("fz-chart"));
     };
-    holdWhileSavingThreeTasks();
+    afterBeat = holdWhileSavingThreeTasks;
     const record = () => readFreezes(appPathsFor(dir).freezeRecordPath);
     await vi.waitFor(
       () =>

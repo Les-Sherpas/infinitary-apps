@@ -80,21 +80,20 @@ describe("a start after a run that ended without its quit", () => {
     };
     seedTask(tasks, { ...started("away-task"), title: "Run the checks", deviceId: buildBox });
     seedTask(tasks, { ...started("here-task"), title: "Tidy the docs" });
-    // The fake host runs version 9.9.9.
-    seedTask(tasks, {
-      ...started("update-task"),
-      title: "Use the new card",
-      gate: {
-        kind: "at-time",
-        until: Date.now() + 24 * HOUR,
-        reason: "the app build that draws the new card",
-        update: { device: null, from: "9.9.8" },
-      },
+    // Their crewmates held them once started, as a start clears a hold.
+    seedTask(tasks, { ...started("update-task"), title: "Use the new card" });
+    tasks.placement.setGate("update-task", {
+      kind: "at-time",
+      until: Date.now() + 24 * HOUR,
+      reason: "the app build that draws the new card",
+      // The fake host runs version 9.9.9.
+      update: { device: null, from: "9.9.8" },
     });
-    seedTask(tasks, {
-      ...started("timed-task"),
-      title: "Read the night's results",
-      gate: { kind: "at-time", until: Date.now() - HOUR, reason: "the night's results" },
+    seedTask(tasks, { ...started("timed-task"), title: "Read the night's results" });
+    tasks.placement.setGate("timed-task", {
+      kind: "at-time",
+      until: Date.now() - HOUR,
+      reason: "the night's results",
     });
     seedTask(tasks, { id: "backup-task", title: "Back up the notes folder", status: "idle" });
     tasks.close("backup-task", { status: "done", reason: "merged", actor: "host" });
