@@ -154,22 +154,14 @@ function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+/** A journal line about the whole line, naming no run: it stopped, and why, or it saved again. */
+export type LineJournalEntry = { at: string; event: "stopped" | "resumed"; why: string };
+
 /** One journal line: what the line did, to which run, and what it compared against. */
 export type LoadJournalEntry = {
   at: string;
-  /** stopped and resumed are the whole line's, naming no task. */
-  event:
-    | "wait"
-    | "admit"
-    | "blocked"
-    | "exited"
-    | "lapse"
-    | "release"
-    | "refuse"
-    | "unread"
-    | "stopped"
-    | "resumed";
-  taskId?: string;
+  event: "wait" | "admit" | "blocked" | "exited" | "lapse" | "release" | "refuse" | "unread";
+  taskId: string;
   hold?: string;
   demand?: LoadDemand;
   /** What the line had left to give when it compared, or null without a fresh normal reading. */
@@ -1604,7 +1596,7 @@ export class LoadLine {
     this.unkept.kept(ids);
   }
 
-  private journal(entry: Omit<LoadJournalEntry, "at">): void {
+  private journal(entry: Omit<LoadJournalEntry, "at"> | Omit<LineJournalEntry, "at">): void {
     const file = this.options.journalFile ?? join(dirname(this.options.stateFile), JOURNAL_FILE);
     appendJournal(file, { at: new Date(this.wallNow()).toISOString(), ...entry });
   }

@@ -5,7 +5,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ComputerLoads } from "./computerLoads";
 import { LineStoppedNotice } from "./lineStoppedNotice";
-import { JOURNAL_FILE, type LoadJournalEntry, LoadLine, workLoadLine } from "./loadLine";
+import {
+  JOURNAL_FILE,
+  type LineJournalEntry,
+  type LoadJournalEntry,
+  LoadLine,
+  workLoadLine,
+} from "./loadLine";
 import { processesFromPs } from "./processResources";
 
 // #1536, as INF-13593 reproduced it: one background pass whose save of the holds
@@ -47,11 +53,11 @@ function pid(index: number): number {
   return row.pid;
 }
 
-function journal(stateFile: string): LoadJournalEntry[] {
+function journal(stateFile: string): (LoadJournalEntry | LineJournalEntry)[] {
   return readFileSync(join(dirname(stateFile), JOURNAL_FILE), "utf8")
     .trim()
     .split("\n")
-    .map((text) => JSON.parse(text) as LoadJournalEntry);
+    .map((text) => JSON.parse(text) as LoadJournalEntry | LineJournalEntry);
 }
 
 function line(stateFile: string, changed?: () => void) {
