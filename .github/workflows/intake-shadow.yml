@@ -72,29 +72,19 @@ jobs:
       # owed-items.mjs reads saved answers with this one package; the sparse
       # checkout has no package.json, so nothing else installs.
       - run: npm install --no-save --no-package-lock --ignore-scripts @toon-format/toon@4.1.1
-      - name: Find the day's ledger
-        id: ledger
+      # Fetched by id: download-artifact takes a name's highest id in a run,
+      # which is not always the newest once the run was started again.
+      - name: Fetch the newest ledger and cursor
         env:
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          run_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=intake-shadow-ledger&per_page=1" --jq '[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty')"
-          echo "run=$run_id" >> "$GITHUB_OUTPUT"
-          cursor_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=intake-shadow-cursor&per_page=1" --jq '[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty')"
-          echo "cursor=$cursor_id" >> "$GITHUB_OUTPUT"
-      - if: ${{ steps.ledger.outputs.run != '' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: intake-shadow-ledger
-          path: ${{ runner.temp }}/ledger-in
-          run-id: ${{ steps.ledger.outputs.run }}
-          github-token: ${{ github.token }}
-      - if: ${{ steps.ledger.outputs.cursor != '' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: intake-shadow-cursor
-          path: ${{ runner.temp }}/cursor-in
-          run-id: ${{ steps.ledger.outputs.cursor }}
-          github-token: ${{ github.token }}
+          for kind in ledger cursor; do
+            id="$(node scripts/intake/shadow/newest-artifact.mjs --name "intake-shadow-$kind")"
+            if [ -n "$id" ]; then
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$kind.zip"
+              unzip -q "$RUNNER_TEMP/$kind.zip" -d "$RUNNER_TEMP/$kind-in"
+            fi
+          done
       - name: List, with no model
         id: list
         env:
