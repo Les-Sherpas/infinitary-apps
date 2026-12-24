@@ -767,8 +767,9 @@ export class Batches {
    * A repair declares its own change the held batch's fix: approved, it joins that batch's held
    * changes alone and ends the hold; the changes waiting in line form the next batch. One already
    * waiting in line is marked now and joins on this pass; one approved later, as it goes in line
-   * (`at`: its commit as declared). Refused in words when no batch is held, or not at the version
-   * its task read.
+   * (`at`: its commit as declared). While the held version keeps (`keepsHeldVersion`), the fix
+   * waits for the next batch instead. Refused in words when no batch is held, or not at the
+   * version its task read.
    */
   async declareFix(
     repoId: string,
@@ -1296,7 +1297,8 @@ export class Batches {
     }
     // A held batch's approved fix joins it alone; the changes waiting in line form the next
     // batch. A batch held for its checks reads them first: a version that passes on a rerun
-    // merges as it is, and the fix goes to the next batch.
+    // merges as it is, and the fix goes to the next batch. So does the fix of a passed version
+    // that a branch rule or the project's allowed merges hold (`keepsHeldVersion`).
     if (fixWaits(record) && open.hold?.reason !== "checks")
       return this.recombine(repo, record, "fixes");
     if (this.stories.described.get(repo.id) !== open.head)

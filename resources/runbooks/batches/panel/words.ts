@@ -454,8 +454,8 @@ export function waitShort(repo: PanelBatchRepo): string | undefined {
  * The waiting row's counts: how many fit, are rebuilding, wait on an earlier
  * repair, wait for another change named by its key, or are not checked yet,
  * with a held batch's declared fix named by its key, so every change in line
- * is counted once and the parts add up to the row's total. A declared fix
- * joins the held batch and is never practiced, so it is not counted as
+ * is counted once and the parts add up to the row's total. A declared fix is
+ * never practiced, whichever batch takes it, so it is not counted as
  * unchecked. Empty when nothing waits. The details card says which snapshot
  * practice read in a note of its own, so it asks for no `snapshot` marker.
  */
@@ -510,6 +510,24 @@ function waitedBatch(repo: PanelBatchRepo): { number: string; held: boolean } | 
 }
 
 /**
+ * Whether a declared fix in line waits for the next batch: the held batch's version passed its
+ * checks and a rule or the project's allowed merges hold it, so the home answers that no fix
+ * joins it (`fixJoins`). A merge the host refused (`detail`) is never sent again at that
+ * version, and a batch that waits for another repair's fix (`awaitsFix`) takes every approved
+ * fix with that one, so the home can answer the same for either while the held batch still
+ * takes the fix.
+ */
+function fixGoesNext(open: PanelBatchRepo["open"]): boolean {
+  const hold = open?.hold;
+  return (
+    open?.number != null &&
+    (hold?.reason === "rules" || (hold?.reason === "merge-way" && !hold.detail)) &&
+    !open.awaitsFix &&
+    open.fixJoins === false
+  );
+}
+
+/**
  * One change in line as the details card's columns say it: how it stands for the next batch, with
  * its dot (`kind` names it for the row's hook), and when it joins a batch. A stacked change joins
  * right behind the change it is built on, which is all its column says, as the open batch's
@@ -532,8 +550,22 @@ export type WaitCells = {
 };
 
 export function waitCells(repo: PanelBatchRepo, change: PanelBatchRepo["line"][number]): WaitCells {
+  const joins = change.afterKey
+    ? m.batchesPanelJoinsBehind({ key: change.afterKey })
+    : repo.paused != null
+      ? m.batchesPanelJoinsPaused()
+      : repo.open?.number
+        ? m.batchesPanelJoinsAfterBatch({ number: String(repo.open.number) })
+        : repo.nextBatchAt !== null
+          ? clock(repo.nextBatchAt)
+          : m.batchesPanelJoinsNext();
   if (change.fix)
-    return { kind: "fix", state: m.batchesPanelChangeFix(), tone: "ok", joins: m.batchesPanelJoinsHeld() };
+    return {
+      kind: "fix",
+      state: m.batchesPanelChangeFix(),
+      tone: "ok",
+      joins: fixGoesNext(repo.open) ? joins : m.batchesPanelJoinsHeld(),
+    };
   if (!change.practice && change.practiceWaitsKey)
     return {
       kind: "waits-for",
@@ -558,15 +590,6 @@ export function waitCells(repo: PanelBatchRepo, change: PanelBatchRepo["line"][n
       tone: "idle",
       joins: m.batchesPanelJoinsChecked(),
     };
-  const joins = change.afterKey
-    ? m.batchesPanelJoinsBehind({ key: change.afterKey })
-    : repo.paused != null
-      ? m.batchesPanelJoinsPaused()
-      : repo.open?.number
-        ? m.batchesPanelJoinsAfterBatch({ number: String(repo.open.number) })
-        : repo.nextBatchAt !== null
-          ? clock(repo.nextBatchAt)
-          : m.batchesPanelJoinsNext();
   const ahead = change.practiceAheadKey;
   switch (change.practice) {
     case "fits":

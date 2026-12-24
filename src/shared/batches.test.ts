@@ -978,6 +978,26 @@ describe("the line behind a stale batch", () => {
       joins: "Once rebuilt",
     });
   });
+
+  // Intent: a bug being fixed (docs/forge.md, "A held batch"): an approved fix waits for the next
+  // batch while a rule holds the passed version, so its row never says it joins the held one.
+  it("says a fix goes after the batch a rule holds, and into one held for its checks, a refused merge or awaiting a fix", () => {
+    const fix = { ...waiting, fix: true };
+    const joins = (next: Partial<typeof open>, paused?: number) =>
+      waitCells(repo({ open: { ...open, ...next }, ...(paused ? { paused } : {}) }), fix).joins;
+    const rules = { ...open.hold, reason: "rules" as const, at: 600, checks: [], detail: null };
+    expect(joins({ hold: rules })).toBe("After #1142");
+    expect(joins({ hold: rules }, 700)).toBe("Once you start or resume");
+    expect(joins({ hold: rules, fixJoins: true })).toBe("The held batch");
+    expect(joins({ hold: rules, awaitsFix: true })).toBe("The held batch");
+    expect(joins({ fixJoins: true })).toBe("The held batch");
+    const noWay = { ...rules, reason: "merge-way" as const };
+    expect(joins({ hold: noWay })).toBe("After #1142");
+    const refused = { ...noWay, detail: "Commits must have verified signatures." };
+    expect(joins({ hold: refused })).toBe("The held batch");
+    // An older home never sends whether a fix joins.
+    expect(joins({ hold: rules, fixJoins: undefined })).toBe("The held batch");
+  });
 });
 
 // Intent: the captain's ask "why is that one not checked?" (INF-11415's answer): the details card
