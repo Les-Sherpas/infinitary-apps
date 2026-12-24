@@ -2,6 +2,7 @@
 
 A code merge finishes the code task, not a captain-only contribution.
 Declare only a part the captain alone can give, following the fleet-work principle in `docs/principles.md`.
+A mechanical step is not such a part: the same principle makes a missing way for the crew a gap in the app to fix, and until then the step asks for the smallest one left.
 Work the fleet can carry out after the merge is an after-merge step on the change's story instead, not a required captain action ("After-merge steps", `docs/task-graph.md`).
 Website work a task's browser can do is such a step too: that task's browser asks the captain for the sign-in, so the sign-in is not declared.
 Crew work an open task already does is not declared either: the author names that task's key in its report, so the same work does not reach the captain on a second card; a captain step another change also needs is still declared, with an explicit `sharedId`.
