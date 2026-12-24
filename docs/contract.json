@@ -70172,6 +70172,10 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "firstSignIn": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "held": {
                       "type": "string",
                       "enum": [
