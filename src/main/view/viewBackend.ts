@@ -350,10 +350,8 @@ export type ViewBackendOptions = {
    */
   privateNetwork?: () => boolean;
   /**
-   * What the look at `privateNetwork` repeats on (`followPrivateNetwork`):
-   * the process's rest clock where this computer's own core runs beside the
-   * window (`ShellTailscale.viewOptions`); its own interval when absent, as
-   * in a process that only controls other computers.
+   * What the look at `privateNetwork` repeats on: the rest clock where this
+   * computer's own core runs (`ShellTailscale.viewOptions`), else its own interval.
    */
   privateNetworkLook?: Repeat;
   /**
