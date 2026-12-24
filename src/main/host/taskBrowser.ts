@@ -22,7 +22,7 @@ import {
 } from "@core/host";
 import { hostEnv } from "@core/hostEnv";
 import { keptBrowserFolder } from "@core/keptProfiles";
-import { hostPlatform } from "@core/platform";
+import { hostPlatform, hostPlatformProfile } from "@core/platform";
 import { systemPolicyIo } from "@core/policy/readPolicy";
 import { settingFrom } from "@shared/envSettings";
 import { KEPT_PARTITION } from "@shared/taskBrowser";
@@ -61,6 +61,8 @@ import {
   protocolState,
   restream,
   screencast,
+  streamCapture,
+  withinCapture,
 } from "./pageProtocol";
 
 /**
@@ -275,6 +277,18 @@ function windowOptions(width: number, height: number): BrowserWindowConstructorO
     paintWhenInitiallyHidden: true,
   };
 }
+
+/**
+ * Linux and Windows take a task page's picture from its picture stream, as
+ * the Chrome engine does there. A window there that is never shown never
+ * presents the frame the browser's screenshot waits for, so it answered
+ * every other screenshot only when the next one made it draw again, with
+ * an older frame, half drawn after a scroll (outside issues #540, #828 and
+ * #1606). Drawing the page offscreen answers every screenshot too, but an
+ * offscreen page never passes a click on to a frame from another site. A
+ * Mac's hidden window answers every screenshot.
+ */
+const PICTURES_FROM_STREAM = ["linux", "windows"].includes(hostPlatformProfile().system ?? "");
 
 const PAGE_PREFERENCES = {
   contextIsolation: true,
@@ -775,6 +789,7 @@ async function drivePage(
     leaveSession();
   });
 
+  const commands = protocolCommands(shared, state);
   return {
     cookies: cookieJar(contents.session),
     storage: pageStorage(send, true, (origin) =>
@@ -813,7 +828,13 @@ async function drivePage(
       if (contents.isDestroyed() || !contents.isLoading()) return;
       await nextLoad(contents, SETTLE_MS);
     },
-    ...protocolCommands(shared, state),
+    ...commands,
+    capture: (options) =>
+      withinCapture((signal) =>
+        PICTURES_FROM_STREAM
+          ? streamCapture(send, state, commands.box, options, signal)
+          : commands.capture(options),
+      ),
     watch: (onFrame) => {
       state.watcher = onFrame;
       screencast(send, state);
