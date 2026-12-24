@@ -50,7 +50,9 @@ export type VoiceEvents = {
   /**
    * The provider ended the session, or it failed; `provider-refused` when the
    * provider ended it refusing what the session sent, as Gemini's
-   * `GEMINI_REFUSED` close says.
+   * `GEMINI_REFUSED` close says, and `provider-limited` when it ended it
+   * because the account reached a limit, as Gemini's close words say
+   * (`geminiLimited`).
    */
   closed(how: VoiceClosed, detail?: VoiceClosedDetail): void;
   /** The provider's handle on the conversation so far, which a new session can resume from. */
@@ -72,7 +74,7 @@ export type VoiceEvents = {
 };
 
 /** How a session ended (`VoiceEvents.closed`). */
-export type VoiceClosed = "provider-closed" | "provider-refused" | "failed";
+export type VoiceClosed = "provider-closed" | "provider-refused" | "provider-limited" | "failed";
 
 /**
  * What a session's end said, as far as the session heard it, for the call's
@@ -350,7 +352,8 @@ export function untilReady(
       if (verdict instanceof Error) done(verdict);
       else if (verdict) done();
     };
-    const onClose = (code: number) => done(new VoiceRefused(code));
+    const onClose = (code: number, reason: Buffer) =>
+      done(new VoiceRefused(code, socketClosed(code, reason).reason));
     const onError = (error: Error & { message: string }) =>
       done(new VoiceUnreachable(error.message));
     const timer = setTimeout(() => done(new VoiceUnreachable("timeout")), VOICE_SETUP_MS);
@@ -361,13 +364,20 @@ export function untilReady(
   });
 }
 
-/** The provider closed the socket during setup: its code says why. */
+/** The provider closed the socket during setup: its code, and the words it closed with, say why. */
 export class VoiceRefused extends Error {
-  constructor(readonly code: number) {
-    // i18n-exempt: never shown; the call reads the code alone
-    super(`closed during setup: ${code}`);
+  constructor(
+    readonly code: number,
+    /** The provider's words in its close frame. */
+    readonly reason?: string,
+  ) {
+    // i18n-exempt: never shown; the call's trace keeps it (`failureOf`)
+    super(`closed during setup: ${code}${reason ? ` ${reason}` : ""}`);
   }
 }
+
+/** The provider ended the setup because the account reached a limit, such as its credit or quota. */
+export class VoiceLimited extends Error {}
 
 /** The provider answered the setup with an error. */
 export const REFUSED_SETUP = "refused-setup";
@@ -730,6 +740,23 @@ export function holdsSpeech(model: string): boolean {
 }
 
 /**
+ * Google's words in a Live close for a key whose project reached a limit:
+ * its prepaid credit ran out, or its quota did. The close carries no typed
+ * field for either, and its code, 1011, is also Google's close for an
+ * internal error, so only the words tell them apart. The credit close was
+ * read on Google's own address at a test call's setup; the quota closes are
+ * as developers reported them from Google's address, at the setup and
+ * partway through a call.
+ */
+const GEMINI_CREDIT_OR_QUOTA_WORDS =
+  /prepayment credits are depleted|exceeded your current quota|resource has been exhausted/i;
+
+/** Whether Google's close words say the key's project reached a limit. */
+export function geminiLimited(reason: string | undefined): boolean {
+  return reason !== undefined && GEMINI_CREDIT_OR_QUOTA_WORDS.test(reason);
+}
+
+/**
  * Gemini Live, over Google's bidirectional protocol, opened with a
  * one-session token minted from the person's key inside Secrets, so the key
  * never reaches the session or its address.
@@ -795,9 +822,9 @@ export async function openGeminiVoice(input: {
         }),
       ),
   ).catch((error: unknown) => {
-    throw error instanceof VoiceRefused && error.code === GEMINI_REFUSED
-      ? new VoiceUnreachable(REFUSED_SETUP)
-      : error;
+    if (!(error instanceof VoiceRefused)) throw error;
+    if (error.code === GEMINI_REFUSED) throw new VoiceUnreachable(REFUSED_SETUP);
+    throw geminiLimited(error.reason) ? new VoiceLimited(error.message) : error;
   });
   let closed = false;
   const send = (message: unknown) => {
@@ -859,9 +886,14 @@ export async function openGeminiVoice(input: {
   socket.on("close", (code: number, reason: Buffer) => {
     if (closed) return;
     closed = true;
+    const detail = socketClosed(code, reason);
     input.events.closed(
-      code === GEMINI_REFUSED ? "provider-refused" : "provider-closed",
-      socketClosed(code, reason),
+      code === GEMINI_REFUSED
+        ? "provider-refused"
+        : geminiLimited(detail.reason)
+          ? "provider-limited"
+          : "provider-closed",
+      detail,
     );
   });
   socket.on("error", (error: Error) => {
