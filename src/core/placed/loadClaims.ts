@@ -310,6 +310,7 @@ export class LoadClaims {
         state: "waiting",
         ...(caller ? { caller } : {}),
         joined: place?.joined ?? this.host.wallNow(),
+        ...(place?.recorded === undefined ? {} : { recorded: place.recorded }),
       };
       const others = this.host.held().filter((held) => held.pid !== row.pid);
       // A kept place rejoins ahead of every run that joined after it.

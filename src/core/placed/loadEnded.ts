@@ -30,6 +30,8 @@ const endedSchema = z.object({
   /** The app restarted while it ran (`LoadEndedRun.countedSinceRestart`). */
   countedSinceRestart: z.literal(true).optional(),
   joined: z.number().int().nonnegative().optional(),
+  /** Until when records of its earlier stays state its wait (`Held.recorded`). */
+  recorded: z.number().int().nonnegative().optional(),
   admitted: z.number().int().nonnegative().optional(),
   /** When it left the line, on this computer's wall clock, as `joined` and `admitted` are. */
   ended: z.number().int().nonnegative(),
@@ -52,6 +54,7 @@ export function lineEndedOf(
     taskId: string;
     demand: LoadDemand;
     joined?: number;
+    recorded?: number;
     admitted?: number;
   },
   how: LoadEnding,
@@ -68,6 +71,7 @@ export function lineEndedOf(
     readings: peak.readings ?? 0,
     ...(peak.countedSinceRestart ? { countedSinceRestart: true } : {}),
     ...(held.joined === undefined ? {} : { joined: held.joined }),
+    ...(held.recorded === undefined ? {} : { recorded: held.recorded }),
     ...(ran && held.admitted !== undefined ? { admitted: held.admitted } : {}),
     ended,
   };
@@ -84,6 +88,7 @@ export function endedRunOf(ended: LineEnded, now: number): LoadEndedRun {
   const span = (from: number | undefined, to: number) =>
     from === undefined ? undefined : Math.max(0, to - from);
   const waitedMs = span(ended.joined, ended.admitted ?? ended.ended);
+  const recordedMs = ended.recorded === undefined ? undefined : span(ended.joined, ended.recorded);
   const ranMs = span(ended.admitted, ended.ended);
   return {
     id: ended.id,
@@ -95,6 +100,7 @@ export function endedRunOf(ended: LineEnded, now: number): LoadEndedRun {
     ...(ended.countedSinceRestart ? { countedSinceRestart: true } : {}),
     endedAgoMs: Math.max(0, now - ended.ended),
     ...(waitedMs === undefined ? {} : { waitedMs }),
+    ...(recordedMs === undefined ? {} : { recordedMs }),
     ...(ranMs === undefined ? {} : { ranMs }),
     ...(ended.place ? { place: ended.place } : {}),
   };

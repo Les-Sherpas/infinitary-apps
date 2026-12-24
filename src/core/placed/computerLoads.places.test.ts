@@ -16,6 +16,8 @@ import { placesDueOn, placesHeld } from "./movedPlaces";
 // line answering a home without it names nothing placed.
 // Fixture: a task on the Mac mini whose run left that computer's line for a
 // move that already ended, as the home keeps it, and the Mac mini's real line.
+// An app stop had cut the run's minute in line after 20 seconds, so its record
+// counts from there (INF-17465) while its place still counts from its first join.
 
 const gib = 1024 ** 3;
 const WALL = Date.parse("2026-11-04T05:41:00Z");
@@ -48,6 +50,7 @@ function home(takes: boolean) {
           readings: 0,
           endedAgoMs: 0,
           waitedMs: 60_000,
+          recordedMs: 20_000,
           place: {},
         },
         MINI,

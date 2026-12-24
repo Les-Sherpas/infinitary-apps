@@ -3,6 +3,7 @@ import type { LoadDemand } from "@shared/load";
 import type { ResourceObservation } from "@shared/resources";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { keptLoadRunOf } from "../tasks/keptLoadRuns";
 import { KEPT_PLACE_MS, LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
@@ -19,6 +20,12 @@ import { type ProcessReading, processesFromPs } from "./processResources";
 // out by the plain rule below, and after the sequence a reading with room for one more run must
 // start the first of them, so no place away holds room. The spent passing window is the example
 // test's claim (loadRestartPlaces.test.ts), not this one's.
+//
+// INF-17465: each stay in line ends in a record of its own, and one place left up to 21 of them
+// in a day, every one counted from the first join, so summed records overstated the waiting about
+// twice. Its rule, checked after the same sequences: the records of one wait, however often it
+// left and took its place back, lie end to end from its first join to its start or last leave, so
+// their sum states it once. A place carried by a task's move is not among the events.
 
 const reading: Extract<ResourceObservation, { status: "sampled" }> = {
   epoch: "4f0c2a8e-6b1d-4c3e-9a57-2d8f1e0b7c64",
@@ -69,6 +76,23 @@ class Expected {
   live: (Place & { pid: number })[] = [];
   away: Place[] = [];
   brief: (Place & { until: number })[] = [];
+  /** Each record as its task, its processors, and from when to when it says the run waited. */
+  records: [string, number, number, number][] = [];
+  /** Stays that ended and that no pass of the line has seen yet. */
+  private leaving: Place[] = [];
+  /** Until when each wait is recorded, by its first join, which no two waits share. */
+  private readonly recorded = new Map<number, number>();
+
+  /** The wait's next record: from where its last one ended, or its first join. */
+  record({ task, demand, joined }: Place, to: number): void {
+    this.records.push([task, demand.cpu, this.recorded.get(joined) ?? joined, to]);
+    this.recorded.set(joined, to);
+  }
+
+  /** The line's pass, which sees every ended group. */
+  pass(wall: number): void {
+    for (const stay of this.leaving.splice(0)) this.record(stay, wall);
+  }
 
   claim(task: string, demand: LoadDemand, pid: number, wall: number, now: number): void {
     this.brief = this.brief.filter((place) => place.until > now);
@@ -86,6 +110,7 @@ class Expected {
 
   /** Every waiting wrapper ends at a quit, and the 2-minute places live in memory only. */
   restart(): void {
+    this.leaving.push(...this.live);
     this.away.push(...this.live.map(({ task, demand, joined }) => ({ task, demand, joined })));
     this.live = [];
     this.brief = [];
@@ -94,6 +119,7 @@ class Expected {
   end(task: string, now: number): number | undefined {
     const run = this.waiting().find((each) => each.task === task);
     if (!run) return undefined;
+    this.leaving.push(run);
     this.live = this.live.filter((each) => each !== run);
     this.brief.push({ task, demand: run.demand, joined: run.joined, until: now + KEPT_PLACE_MS });
     return run.pid;
@@ -165,7 +191,10 @@ async function play(events: readonly Event[]): Promise<void> {
       if (ended !== undefined) groups.delete(ended);
     } else step(3 * minute);
     // A restart's line sees its ended groups only at its first pass, after the next event.
-    if (event !== "restart") line.observe(reading, rows(), clock.now);
+    if (event !== "restart") {
+      line.observe(reading, rows(), clock.now);
+      expected.pass(clock.wall);
+    }
 
     const runs = line.snapshot().runs;
     expect(
@@ -185,6 +214,7 @@ async function play(events: readonly Event[]): Promise<void> {
 
   // A place away reserves nothing: with room for one more run, the first waiting run starts.
   line.observe(reading, rows(), clock.now);
+  expected.pass(clock.wall);
   step(2_000);
   line.observe(roomForOne, rows(), clock.now);
   const front = expected.waiting()[0];
@@ -195,10 +225,26 @@ async function play(events: readonly Event[]): Promise<void> {
   if (front)
     expect(started, `${seen}, then room for one`).toContain(`${front.task} ${front.demand.cpu}`);
   else expect(started, `${seen}, then room for one`).toEqual([]);
+
+  // Its wrapper hears the start and its program ends: the wait's last record ends at the start.
+  if (front) {
+    await line.forTask(front.task).claim({ pid: front.pid, demand: front.demand });
+    expected.record(front, clock.wall);
+    step(1_000);
+    groups.delete(front.pid);
+    line.observe(reading, rows(), clock.now);
+  }
+  const records = line.endedRuns().map((run) => {
+    const kept = keptLoadRunOf(run, null, clock.wall);
+    return [run.taskId, kept.demand.cpu, kept.joined, kept.admitted ?? kept.ended];
+  });
+  expect(records.map(String).sort(), `${seen}, then its records`).toEqual(
+    expected.records.map(String).sort(),
+  );
 }
 
 describe("a waiting run an app restart ended", () => {
-  it("rejoins in first-join order after every sequence of 4 restarts, claims, ends and waits", async () => {
+  it("rejoins in first-join order, its wait recorded once, after every sequence of 4 restarts, claims, ends and waits", async () => {
     const all = sequences(4);
     expect(all).toHaveLength(6 ** 4);
     for (const events of all) {

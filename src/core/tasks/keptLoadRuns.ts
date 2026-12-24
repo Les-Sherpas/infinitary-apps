@@ -21,11 +21,21 @@ export const keptLoadRunSchema = z.object({
   readings: z.number().int().nonnegative(),
   /** The app restarted while it ran (`LoadEndedRun.countedSinceRestart`). */
   countedSinceRestart: z.literal(true).optional(),
+  /**
+   * When it joined, or, for a run that took a kept place back, when the record of its wait's
+   * last stay ended, so the waits of a task's records sum without counting one twice.
+   */
   joined: wholeMs.optional(),
   admitted: wholeMs.optional(),
   ended: wholeMs,
   /** It left waiting for its task's move and keeps its place (`LoadEndedRun.place`). */
-  place: z.object({ windowUsedMs: wholeMs.optional() }).optional(),
+  place: z
+    .object({
+      windowUsedMs: wholeMs.optional(),
+      /** When its wait first joined a line, which ranks the place. */
+      firstJoined: wholeMs.optional(),
+    })
+    .optional(),
 });
 export type KeptLoadRun = z.infer<typeof keptLoadRunSchema>;
 
@@ -38,7 +48,10 @@ export function keptLoadRunOf(run: LoadEndedRun, computer: string | null, at: nu
   const ended = Math.max(0, at - run.endedAgoMs);
   const admitted = run.ranMs === undefined ? undefined : ended - run.ranMs;
   const waitEnd = admitted ?? ended;
-  const joined = run.waitedMs === undefined ? undefined : waitEnd - run.waitedMs;
+  const firstJoined = run.waitedMs === undefined ? undefined : waitEnd - run.waitedMs;
+  // Never past the wait's end, which a clock set back between two stays could otherwise give.
+  const joined =
+    firstJoined === undefined ? undefined : Math.min(waitEnd, firstJoined + (run.recordedMs ?? 0));
   return {
     id: run.id,
     computer,
@@ -50,7 +63,14 @@ export function keptLoadRunOf(run: LoadEndedRun, computer: string | null, at: nu
     ...(joined !== undefined && joined >= 0 ? { joined } : {}),
     ...(admitted !== undefined && admitted >= 0 ? { admitted } : {}),
     ended,
-    ...(run.place ? { place: run.place } : {}),
+    ...(run.place
+      ? {
+          place: {
+            ...run.place,
+            ...(firstJoined !== undefined && firstJoined >= 0 ? { firstJoined } : {}),
+          },
+        }
+      : {}),
   };
 }
 
@@ -118,7 +138,7 @@ function keepPlace(writer: TaskWriter, taskId: string, run: KeptLoadRun): void {
   const place: LinePlace = {
     id: run.id,
     demand: run.demand,
-    ...(run.joined === undefined ? {} : { joined: run.joined }),
+    ...(run.place?.firstJoined === undefined ? {} : { joined: run.place.firstJoined }),
     ...(run.place?.windowUsedMs === undefined ? {} : { windowUsedMs: run.place.windowUsedMs }),
     left: run.ended,
     // Heard after its move ended: it goes back where the task runs now.

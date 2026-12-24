@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "rejoined-heavy-run-recorded-once",
+      "reason": "The Timeline already joined the overlapping records of one wait, so its lanes and totals read as before; only a sum of a task's saved heavy-run records changes, which no view shows."
+    }
+  ]
+}

@@ -22,6 +22,8 @@ const restartPlaceSchema = z.object({
   demand: loadDemandSchema,
   /** When the run first joined the line, on this computer's wall clock. */
   joined: z.number().int().nonnegative(),
+  /** When the hold's own record ended (`Held.recorded`); absent on a place an older version saved. */
+  recorded: z.number().int().nonnegative().optional(),
   /** Passing-window time the run had used, at most `PASSING_WINDOW_MS`, which reads as used up. */
   windowUsedMs: z.number().nonnegative().optional(),
   /** When the place goes, on this computer's wall clock. */
@@ -120,7 +122,7 @@ export class RestartPlaces {
  */
 export function rejoinBehind(
   next: Held[],
-  place: { taskId: string; demand: LoadDemand; joined: number },
+  place: { taskId: string; demand: LoadDemand; joined: number; recorded?: number },
   free: (held: Held) => boolean,
 ): { next: Held[]; taken?: Held } {
   const taken = next.find(
@@ -138,6 +140,10 @@ export function rejoinBehind(
     (other) =>
       other.state === "waiting" && other.joined !== undefined && other.joined > place.joined,
   );
-  const moved = { ...taken, joined: place.joined };
+  const moved = {
+    ...taken,
+    joined: place.joined,
+    ...(place.recorded === undefined ? {} : { recorded: place.recorded }),
+  };
   return { next: at < 0 ? [...others, moved] : others.toSpliced(at, 0, moved), taken };
 }

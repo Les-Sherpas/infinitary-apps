@@ -241,6 +241,7 @@ export class LoadLine {
     taskId: string;
     demand: LoadDemand;
     joined?: number;
+    recorded?: number;
     since?: number;
     until: number;
     /** The task's stay the home named on a place it gave back (`stay-numbers.md`). */
@@ -939,7 +940,7 @@ export class LoadLine {
   private keptPlace(
     taskId: string,
     demand: LoadDemand,
-  ): { joined?: number; since?: number } | undefined {
+  ): { joined?: number; recorded?: number; since?: number } | undefined {
     const now = this.now();
     this.kept = this.kept.filter((place) => place.until > now);
     const matching = this.kept.filter(
@@ -954,6 +955,7 @@ export class LoadLine {
       this.away.take(away);
       return {
         joined: away.joined,
+        ...(away.recorded === undefined ? {} : { recorded: away.recorded }),
         ...(away.windowUsedMs === undefined ? {} : { since: now - away.windowUsedMs }),
       };
     }
@@ -965,14 +967,14 @@ export class LoadLine {
    * Saves the place of each hold in `leaving` an app restart ended, unless a run
    * that asked before the line saw its group end takes it at once (`rejoinBehind`).
    */
-  private keepRestartPlaces(next: Held[], leaving: readonly Held[]): Held[] {
-    const wall = this.wallNow();
+  private keepRestartPlaces(next: Held[], leaving: readonly Held[], wall: number): Held[] {
     for (const held of leaving) {
       const place = {
         hold: held.id,
         taskId: held.taskId,
         demand: held.demand,
         joined: held.joined ?? wall,
+        recorded: wall,
       };
       const windowUsedMs = this.windowUsed(held);
       const free = (other: Held) => !this.granted.has(other.id) && !this.unclaimed.has(other.id);
@@ -1421,8 +1423,10 @@ export class LoadLine {
         !moving?.has(held.id) &&
         !next.some((row) => row.id === held.id),
     );
+    // One reading ends each leaving run's record and starts what its kept place still has to record.
+    const wall = this.wallNow();
     // Saved before the holds, so a quit between the writes loses no place (`RestartPlaces.add`).
-    if (restarted.length) next = this.keepRestartPlaces(next, restarted);
+    if (restarted.length) next = this.keepRestartPlaces(next, restarted, wall);
     // Persist before a caller can receive a grant. A failed write grants nothing.
     mkdirSync(dirname(this.options.stateFile), { recursive: true, mode: 0o700 });
     const temporary = `${this.options.stateFile}.new`;
@@ -1462,6 +1466,7 @@ export class LoadLine {
           taskId: held.taskId,
           demand: held.demand,
           ...(held.joined === undefined ? {} : { joined: held.joined }),
+          recorded: wall,
           ...(since === undefined ? {} : { since }),
           until: this.now() + KEPT_PLACE_MS,
         });
@@ -1493,7 +1498,7 @@ export class LoadLine {
         ...peak,
         why: held.state === "waiting" ? `it left the line: ${reason}` : reason,
       });
-      const record = lineEndedOf(held, how, ran, peak, this.wallNow());
+      const record = lineEndedOf(held, how, ran, peak, wall);
       if (moving?.has(held.id)) {
         const used = this.windowUsed(held);
         record.place = used === undefined ? {} : { windowUsedMs: Math.round(used) };

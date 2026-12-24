@@ -384,4 +384,23 @@ describe("the home's clock", () => {
       joined: Date.parse("2026-11-04T05:55:00Z"),
     });
   });
+
+  // INF-17465: a clock set back between two stays can put the last record's end past this wait's.
+  it("gives a wait its earlier records already state in full no time, never less", () => {
+    const { joined, ended } = keptLoadRunOf(
+      {
+        id: "3f6c1d2e-8a4b-4c5d-9e7f-1a2b3c4d5e6f",
+        taskId: "INF-2225",
+        how: "left",
+        demand: large,
+        readings: 0,
+        endedAgoMs: 30_000,
+        waitedMs: 150_000,
+        recordedMs: 170_000,
+      },
+      null,
+      WALL,
+    );
+    expect({ joined, ended }).toEqual({ joined: WALL - 30_000, ended: WALL - 30_000 });
+  });
 });

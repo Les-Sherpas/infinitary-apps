@@ -20,6 +20,11 @@ export const heldSchema = z.object({
    * Additive: a hold saved without it takes the time this code first reads it.
    */
   joined: z.number().int().nonnegative().optional(),
+  /**
+   * Until when the records of this wait's earlier stays in line already state it, on the
+   * same clock (docs/heavy-runs.md, "A run that ended"); absent on a first stay.
+   */
+  recorded: z.number().int().nonnegative().optional(),
   admitted: z.number().int().nonnegative().optional(),
 });
 export type Held = z.infer<typeof heldSchema>;
