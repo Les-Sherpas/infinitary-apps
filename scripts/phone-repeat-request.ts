@@ -1,7 +1,7 @@
 import { appendFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { AFFECTED_REQUEST_TITLE } from "./phone-last-pass.ts";
+import { NO_PARTS_REQUEST_TITLES } from "./phone-last-pass.ts";
 
 /**
  * Fix 4 of the Dec 22 daily velocity review (the captain's pick "Repo rule: phone requests refuse a repeat whole
@@ -14,7 +14,7 @@ import { AFFECTED_REQUEST_TITLE } from "./phone-last-pass.ts";
  * finds them; a request of named parts, wait clocks, tools or the build alone keeps the workflow's own name.
  */
 export const WHOLE_REQUEST_TITLES = {
-  phone: [AFFECTED_REQUEST_TITLE, "phone · whole request"],
+  phone: NO_PARTS_REQUEST_TITLES,
   android: ["android · affected request", "android · whole request"],
 } as const;
 
