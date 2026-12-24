@@ -43,6 +43,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | batch (your approved changes, combined) | 这批改动 | 批量 stays the adjective in 批量检查 and 批量拉取请求. |
 | batched pull request | 批量拉取请求 | |
 | borderless (a game's display mode) | 无边框 | As games name it in their display settings. |
+| bot (a Discord bot) | 机器人 | Discord's own Simplified Chinese word. |
 | branch | 分支 | |
 | bring up to date | 更新到最新 | Used instead of rebase and conflict where the app speaks. |
 | budget (an account's spending budget) | 预算 / 支出预算 | An amount in US dollars per day, week or month; kept apart from 额度 (a plan's allowance). |
@@ -248,6 +249,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Secrets approvals (the phone's Settings row) | 机密批准 | Under This phone. |
 | send back (a change out of a batch) | 退回 | |
 | server (a custom API's) | 服务器 | Only for the custom API's server, never for a computer of the person's. |
+| server (a Discord server) | 服务器 | Discord's own word for a community, never a computer of the person's. |
 | Set by your organization (Settings → General) | 由你的组织设置 | The section a managed computer shows. |
 | Settings | 设置 | |
 | sign-in / sign in | 登录 | Used instead of token, OAuth or credential. |
@@ -286,6 +288,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | thread (on a card) | 讨论 | Short and plain, used for a card's replies. |
 | token (a collector's) | 令牌 | What a headers command prints for the collector. |
 | token (a custom API's token command) | 令牌 | Only on that form, where the person chose a command that prints one; model sizes stay "token" as on the usage line. |
+| token (a Discord bot's) | 令牌 | 机器人令牌, as Discord's Chinese pages name it; its Reset Token button stays English. |
 | token (on the Usage page) | token | Billable tokens stay as token, as in the first-run check line. |
 | top bar | 顶部栏 | The bar across the top of the window. |
 | turn (one answer a model serves) | 一轮 | “处理这一轮”. |

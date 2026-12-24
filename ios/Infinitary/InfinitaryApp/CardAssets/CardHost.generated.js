@@ -96707,6 +96707,2080 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Connect ${name}`;
   }
+  function integrationsDiscordActionDelete() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حذف رسالة البوت نفسه`;
+      case "cs":
+        return `Smazat vlastní zprávu bota`;
+      case "de":
+        return `Eine eigene Nachricht des Bots löschen`;
+      case "es":
+        return `Eliminar un mensaje del propio bot`;
+      case "fr":
+        return `Supprimer un message du bot lui-même`;
+      case "ja":
+        return `ボット自身のメッセージを削除`;
+      case "ko":
+        return `봇이 보낸 메시지 삭제하기`;
+      case "pl":
+        return `Usuń własną wiadomość bota`;
+      case "pt-BR":
+        return `Excluir uma mensagem do próprio bot`;
+      case "ru":
+        return `Удалить собственное сообщение бота`;
+      case "vi":
+        return `Xóa tin nhắn của chính bot`;
+      case "zh-Hans":
+        return `删除机器人自己的消息`;
+      case "zh-Hant":
+        return `刪除機器人自己的訊息`;
+      case "en-XA":
+        return `[Ðéļéţé ţĥé ƀöţ'š öŵñ ɱéššáĝé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Delete the bot's own message‬`;
+    }
+    return `Delete the bot's own message`;
+  }
+  function integrationsDiscordActionEdit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعديل رسالة البوت نفسه`;
+      case "cs":
+        return `Upravit vlastní zprávu bota`;
+      case "de":
+        return `Eine eigene Nachricht des Bots bearbeiten`;
+      case "es":
+        return `Editar un mensaje del propio bot`;
+      case "fr":
+        return `Modifier un message du bot lui-même`;
+      case "ja":
+        return `ボット自身のメッセージを編集`;
+      case "ko":
+        return `봇이 보낸 메시지 수정하기`;
+      case "pl":
+        return `Edytuj własną wiadomość bota`;
+      case "pt-BR":
+        return `Editar uma mensagem do próprio bot`;
+      case "ru":
+        return `Изменить собственное сообщение бота`;
+      case "vi":
+        return `Sửa tin nhắn của chính bot`;
+      case "zh-Hans":
+        return `编辑机器人自己的消息`;
+      case "zh-Hant":
+        return `編輯機器人自己的訊息`;
+      case "en-XA":
+        return `[Éðîţ ţĥé ƀöţ'š öŵñ ɱéššáĝé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Edit the bot's own message‬`;
+    }
+    return `Edit the bot's own message`;
+  }
+  function integrationsDiscordActionListChannels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض قنوات خادم`;
+      case "cs":
+        return `Vypsat kanály serveru`;
+      case "de":
+        return `Kanäle eines Servers auflisten`;
+      case "es":
+        return `Listar los canales de un servidor`;
+      case "fr":
+        return `Lister les salons d'un serveur`;
+      case "ja":
+        return `サーバーのチャンネルを一覧表示`;
+      case "ko":
+        return `서버의 채널 목록 보기`;
+      case "pl":
+        return `Wyświetl kanały serwera`;
+      case "pt-BR":
+        return `Listar os canais de um servidor`;
+      case "ru":
+        return `Показать каналы сервера`;
+      case "vi":
+        return `Liệt kê các kênh của một máy chủ`;
+      case "zh-Hans":
+        return `列出服务器的频道`;
+      case "zh-Hant":
+        return `列出伺服器的頻道`;
+      case "en-XA":
+        return `[Ļîšţ á šéŕṽéŕ'š çĥáññéļš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮List a server's channels‬`;
+    }
+    return `List a server's channels`;
+  }
+  function integrationsDiscordActionListPins() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض الرسائل المثبتة في قناة`;
+      case "cs":
+        return `Vypsat připnuté zprávy kanálu`;
+      case "de":
+        return `Angepinnte Nachrichten eines Kanals auflisten`;
+      case "es":
+        return `Listar los mensajes fijados de un canal`;
+      case "fr":
+        return `Lister les messages épinglés d'un salon`;
+      case "ja":
+        return `チャンネルのピン留めを一覧表示`;
+      case "ko":
+        return `채널의 고정된 메시지 목록 보기`;
+      case "pl":
+        return `Wyświetl przypięte wiadomości kanału`;
+      case "pt-BR":
+        return `Listar as mensagens fixadas de um canal`;
+      case "ru":
+        return `Показать закреплённые сообщения канала`;
+      case "vi":
+        return `Liệt kê tin nhắn đã ghim của một kênh`;
+      case "zh-Hans":
+        return `列出频道的标注消息`;
+      case "zh-Hant":
+        return `列出頻道的釘選訊息`;
+      case "en-XA":
+        return `[Ļîšţ á çĥáññéļ'š þîñš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮List a channel's pins‬`;
+    }
+    return `List a channel's pins`;
+  }
+  function integrationsDiscordActionListServers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض خوادم البوت`;
+      case "cs":
+        return `Vypsat servery bota`;
+      case "de":
+        return `Server des Bots auflisten`;
+      case "es":
+        return `Listar los servidores del bot`;
+      case "fr":
+        return `Lister les serveurs du bot`;
+      case "ja":
+        return `ボットのサーバーを一覧表示`;
+      case "ko":
+        return `봇의 서버 목록 보기`;
+      case "pl":
+        return `Wyświetl serwery bota`;
+      case "pt-BR":
+        return `Listar os servidores do bot`;
+      case "ru":
+        return `Показать серверы бота`;
+      case "vi":
+        return `Liệt kê các máy chủ của bot`;
+      case "zh-Hans":
+        return `列出机器人的服务器`;
+      case "zh-Hant":
+        return `列出機器人的伺服器`;
+      case "en-XA":
+        return `[Ļîšţ ţĥé ƀöţ'š šéŕṽéŕš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮List the bot's servers‬`;
+    }
+    return `List the bot's servers`;
+  }
+  function integrationsDiscordActionListThreads() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض السلاسل`;
+      case "cs":
+        return `Vypsat vlákna`;
+      case "de":
+        return `Threads auflisten`;
+      case "es":
+        return `Listar hilos`;
+      case "fr":
+        return `Lister les fils`;
+      case "ja":
+        return `スレッドを一覧表示`;
+      case "ko":
+        return `스레드 목록 보기`;
+      case "pl":
+        return `Wyświetl wątki`;
+      case "pt-BR":
+        return `Listar tópicos`;
+      case "ru":
+        return `Показать ветки`;
+      case "vi":
+        return `Liệt kê các chủ đề`;
+      case "zh-Hans":
+        return `列出子区`;
+      case "zh-Hant":
+        return `列出討論串`;
+      case "en-XA":
+        return `[Ļîšţ ţĥŕéáðš ~~~~]`;
+      case "ar-XB":
+        return `‮List threads‬`;
+    }
+    return `List threads`;
+  }
+  function integrationsDiscordActionReact() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة تفاعل`;
+      case "cs":
+        return `Přidat reakci`;
+      case "de":
+        return `Eine Reaktion hinzufügen`;
+      case "es":
+        return `Añadir una reacción`;
+      case "fr":
+        return `Ajouter une réaction`;
+      case "ja":
+        return `リアクションを追加`;
+      case "ko":
+        return `반응 추가하기`;
+      case "pl":
+        return `Dodaj reakcję`;
+      case "pt-BR":
+        return `Adicionar uma reação`;
+      case "ru":
+        return `Добавить реакцию`;
+      case "vi":
+        return `Thêm biểu cảm`;
+      case "zh-Hans":
+        return `添加反应`;
+      case "zh-Hant":
+        return `新增反應`;
+      case "en-XA":
+        return `[Åðð á ŕéáçţîöñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Add a reaction‬`;
+    }
+    return `Add a reaction`;
+  }
+  function integrationsDiscordActionReadMember() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة بيانات عضو`;
+      case "cs":
+        return `Číst údaje člena`;
+      case "de":
+        return `Ein Mitglied lesen`;
+      case "es":
+        return `Leer un miembro`;
+      case "fr":
+        return `Lire un membre`;
+      case "ja":
+        return `メンバーの情報を読む`;
+      case "ko":
+        return `멤버 정보 읽기`;
+      case "pl":
+        return `Czytaj dane członka`;
+      case "pt-BR":
+        return `Ler um membro`;
+      case "ru":
+        return `Читать данные участника`;
+      case "vi":
+        return `Đọc thông tin một thành viên`;
+      case "zh-Hans":
+        return `读取成员信息`;
+      case "zh-Hant":
+        return `讀取成員資訊`;
+      case "en-XA":
+        return `[Ŕéáð á ɱéɱƀéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Read a member‬`;
+    }
+    return `Read a member`;
+  }
+  function integrationsDiscordActionReadMessage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة رسالة واحدة من رابطها`;
+      case "cs":
+        return `Číst jednu zprávu podle jejího odkazu`;
+      case "de":
+        return `Eine Nachricht über ihren Link lesen`;
+      case "es":
+        return `Leer un mensaje por su enlace`;
+      case "fr":
+        return `Lire un message par son lien`;
+      case "ja":
+        return `リンクからメッセージを 1 件読む`;
+      case "ko":
+        return `링크로 메시지 하나 읽기`;
+      case "pl":
+        return `Czytaj jedną wiadomość z jej linku`;
+      case "pt-BR":
+        return `Ler uma mensagem pelo link`;
+      case "ru":
+        return `Читать одно сообщение по ссылке`;
+      case "vi":
+        return `Đọc một tin nhắn theo liên kết của nó`;
+      case "zh-Hans":
+        return `按链接读取一条消息`;
+      case "zh-Hant":
+        return `依連結讀取一則訊息`;
+      case "en-XA":
+        return `[Ŕéáð öñé ɱéššáĝé ƀý îţš ļîñķ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read one message by its link‬`;
+    }
+    return `Read one message by its link`;
+  }
+  function integrationsDiscordActionReadMessages() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة رسائل قناة`;
+      case "cs":
+        return `Číst zprávy kanálu`;
+      case "de":
+        return `Nachrichten eines Kanals lesen`;
+      case "es":
+        return `Leer los mensajes de un canal`;
+      case "fr":
+        return `Lire les messages d'un salon`;
+      case "ja":
+        return `チャンネルのメッセージを読む`;
+      case "ko":
+        return `채널의 메시지 읽기`;
+      case "pl":
+        return `Czytaj wiadomości kanału`;
+      case "pt-BR":
+        return `Ler as mensagens de um canal`;
+      case "ru":
+        return `Читать сообщения канала`;
+      case "vi":
+        return `Đọc tin nhắn của một kênh`;
+      case "zh-Hans":
+        return `读取频道的消息`;
+      case "zh-Hant":
+        return `讀取頻道的訊息`;
+      case "en-XA":
+        return `[Ŕéáð á çĥáññéļ'š ɱéššáĝéš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read a channel's messages‬`;
+    }
+    return `Read a channel's messages`;
+  }
+  function integrationsDiscordActionSaveAttachment() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ مرفق كملف`;
+      case "cs":
+        return `Uložit přílohu jako soubor`;
+      case "de":
+        return `Einen Anhang als Datei speichern`;
+      case "es":
+        return `Guardar un archivo adjunto como archivo`;
+      case "fr":
+        return `Enregistrer une pièce jointe comme fichier`;
+      case "ja":
+        return `添付ファイルを保存`;
+      case "ko":
+        return `첨부 파일을 파일로 저장`;
+      case "pl":
+        return `Zapisz załącznik jako plik`;
+      case "pt-BR":
+        return `Salvar um anexo como arquivo`;
+      case "ru":
+        return `Сохранить вложение как файл`;
+      case "vi":
+        return `Lưu tệp đính kèm thành tệp`;
+      case "zh-Hans":
+        return `将附件保存为文件`;
+      case "zh-Hant":
+        return `將附件儲存為檔案`;
+      case "en-XA":
+        return `[Šáṽé áñ áţţáçĥɱéñţ áš á ƒîļé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Save an attachment as a file‬`;
+    }
+    return `Save an attachment as a file`;
+  }
+  function integrationsDiscordActionSearch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث في رسائل خادم`;
+      case "cs":
+        return `Hledat ve zprávách serveru`;
+      case "de":
+        return `Nachrichten eines Servers durchsuchen`;
+      case "es":
+        return `Buscar en los mensajes de un servidor`;
+      case "fr":
+        return `Rechercher dans les messages d'un serveur`;
+      case "ja":
+        return `サーバーのメッセージを検索`;
+      case "ko":
+        return `서버의 메시지 검색`;
+      case "pl":
+        return `Szukaj w wiadomościach serwera`;
+      case "pt-BR":
+        return `Pesquisar as mensagens de um servidor`;
+      case "ru":
+        return `Искать в сообщениях сервера`;
+      case "vi":
+        return `Tìm trong tin nhắn của một máy chủ`;
+      case "zh-Hans":
+        return `搜索服务器的消息`;
+      case "zh-Hant":
+        return `搜尋伺服器的訊息`;
+      case "en-XA":
+        return `[Šéáŕçĥ á šéŕṽéŕ'š ɱéššáĝéš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Search a server's messages‬`;
+    }
+    return `Search a server's messages`;
+  }
+  function integrationsDiscordActionSend() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إرسال رسالة`;
+      case "cs":
+        return `Poslat zprávu`;
+      case "de":
+        return `Eine Nachricht senden`;
+      case "es":
+        return `Enviar un mensaje`;
+      case "fr":
+        return `Envoyer un message`;
+      case "ja":
+        return `メッセージを送信`;
+      case "ko":
+        return `메시지 보내기`;
+      case "pl":
+        return `Wyślij wiadomość`;
+      case "pt-BR":
+        return `Enviar uma mensagem`;
+      case "ru":
+        return `Отправить сообщение`;
+      case "vi":
+        return `Gửi tin nhắn`;
+      case "zh-Hans":
+        return `发送消息`;
+      case "zh-Hant":
+        return `傳送訊息`;
+      case "en-XA":
+        return `[Šéñð á ɱéššáĝé ~~~~~]`;
+      case "ar-XB":
+        return `‮Send a message‬`;
+    }
+    return `Send a message`;
+  }
+  function integrationsDiscordActionStartThread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء سلسلة أو منشور في منتدى`;
+      case "cs":
+        return `Založit vlákno nebo příspěvek ve fóru`;
+      case "de":
+        return `Einen Thread oder Forumbeitrag beginnen`;
+      case "es":
+        return `Iniciar un hilo o una publicación del foro`;
+      case "fr":
+        return `Ouvrir un fil ou une publication de forum`;
+      case "ja":
+        return `スレッドかフォーラム投稿を始める`;
+      case "ko":
+        return `스레드나 포럼 게시물 시작하기`;
+      case "pl":
+        return `Rozpocznij wątek lub post na forum`;
+      case "pt-BR":
+        return `Iniciar um tópico ou uma publicação no fórum`;
+      case "ru":
+        return `Начать ветку или публикацию на форуме`;
+      case "vi":
+        return `Bắt đầu một chủ đề hoặc bài đăng diễn đàn`;
+      case "zh-Hans":
+        return `开启子区或论坛帖子`;
+      case "zh-Hant":
+        return `開啟討論串或論壇貼文`;
+      case "en-XA":
+        return `[Šţáŕţ á ţĥŕéáð öŕ ƒöŕûɱ þöšţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start a thread or forum post‬`;
+    }
+    return `Start a thread or forum post`;
+  }
+  function integrationsDiscordAddToAnother() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة إلى خادم آخر`;
+      case "cs":
+        return `Přidat na další server`;
+      case "de":
+        return `Zu einem weiteren Server hinzufügen`;
+      case "es":
+        return `Añadir a otro servidor`;
+      case "fr":
+        return `Ajouter à un autre serveur`;
+      case "ja":
+        return `別のサーバーに追加`;
+      case "ko":
+        return `다른 서버에 추가`;
+      case "pl":
+        return `Dodaj do innego serwera`;
+      case "pt-BR":
+        return `Adicionar a outro servidor`;
+      case "ru":
+        return `Добавить на другой сервер`;
+      case "vi":
+        return `Thêm vào máy chủ khác`;
+      case "zh-Hans":
+        return `添加到另一个服务器`;
+      case "zh-Hant":
+        return `新增到另一個伺服器`;
+      case "en-XA":
+        return `[Åðð ţö áñöţĥéŕ šéŕṽéŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add to another server‬`;
+    }
+    return `Add to another server`;
+  }
+  function integrationsDiscordAddToServer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة إلى خادم`;
+      case "cs":
+        return `Přidat na server`;
+      case "de":
+        return `Zu einem Server hinzufügen`;
+      case "es":
+        return `Añadir a un servidor`;
+      case "fr":
+        return `Ajouter à un serveur`;
+      case "ja":
+        return `サーバーに追加`;
+      case "ko":
+        return `서버에 추가`;
+      case "pl":
+        return `Dodaj do serwera`;
+      case "pt-BR":
+        return `Adicionar a um servidor`;
+      case "ru":
+        return `Добавить на сервер`;
+      case "vi":
+        return `Thêm vào một máy chủ`;
+      case "zh-Hans":
+        return `添加到服务器`;
+      case "zh-Hant":
+        return `新增到伺服器`;
+      case "en-XA":
+        return `[Åðð ţö á šéŕṽéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Add to a server‬`;
+    }
+    return `Add to a server`;
+  }
+  function integrationsDiscordAlreadyConnected(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} متصل هنا بالفعل.`;
+      case "cs":
+        return `Bot ${name} už je tu připojený.`;
+      case "de":
+        return `${name} ist hier schon verbunden.`;
+      case "es":
+        return `${name} ya está conectado aquí.`;
+      case "fr":
+        return `${name} est déjà connecté ici.`;
+      case "ja":
+        return `${name} はすでにここで接続されています。`;
+      case "ko":
+        return `${name}은(는) 이미 여기에 연결되어 있어요.`;
+      case "pl":
+        return `Bot ${name} jest tu już połączony.`;
+      case "pt-BR":
+        return `${name} já está conectado aqui.`;
+      case "ru":
+        return `Бот ${name} уже подключён здесь.`;
+      case "vi":
+        return `${name} đã được kết nối ở đây.`;
+      case "zh-Hans":
+        return `${name} 已在这里连接。`;
+      case "zh-Hant":
+        return `${name} 已在這裡連線。`;
+      case "en-XA":
+        return `[${name} îš áļŕéáðý çöññéçţéð ĥéŕé. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ is already connected here.‬`;
+    }
+    return `${name} is already connected here.`;
+  }
+  function integrationsDiscordAnswered(input2) {
+    const status = input2.status;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجاب Discord بـ ${status} على فحص رمز الوصول. حاول مرة أخرى بعد دقيقة.`;
+      case "cs":
+        return `Discord na kontrolu tokenu odpověděl ${status}. Zkuste to znovu za minutu.`;
+      case "de":
+        return `Discord hat die Token-Prüfung mit ${status} beantwortet. Versuch es in einer Minute noch einmal.`;
+      case "es":
+        return `Discord respondió ${status} a la comprobación del token. Vuelve a intentarlo en un minuto.`;
+      case "fr":
+        return `Discord a répondu ${status} à la vérification du jeton. Réessayez dans une minute.`;
+      case "ja":
+        return `トークンの確認に Discord が ${status} と応答しました。1 分ほどしてからもう一度お試しください。`;
+      case "ko":
+        return `토큰 확인에 Discord가 ${status} 응답을 보냈어요. 1분 뒤에 다시 시도하세요.`;
+      case "pl":
+        return `Discord odpowiedział ${status} na sprawdzenie tokena. Spróbuj ponownie za minutę.`;
+      case "pt-BR":
+        return `O Discord respondeu ${status} à verificação do token. Tente de novo em um minuto.`;
+      case "ru":
+        return `Discord ответил ${status} на проверку токена. Попробуйте ещё раз через минуту.`;
+      case "vi":
+        return `Discord trả lời ${status} cho lần kiểm tra token. Hãy thử lại sau một phút.`;
+      case "zh-Hans":
+        return `Discord 对令牌检查的回应是 ${status}。请一分钟后再试。`;
+      case "zh-Hant":
+        return `Discord 對權杖檢查的回應是 ${status}。請一分鐘後再試。`;
+      case "en-XA":
+        return `[Ðîšçöŕð áñšŵéŕéð ${status} ţö ţĥé ţöķéñ çĥéçķ. Ţŕý áĝáîñ îñ á ɱîñûţé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Discord answered ‬${status}‮ to the token check. Try again in a minute.‬`;
+    }
+    return `Discord answered ${status} to the token check. Try again in a minute.`;
+  }
+  function integrationsDiscordBeforeChannels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يقرأ البوت إلا القنوات التي يسمح له الخادم بدخولها.`;
+      case "cs":
+        return `Bot čte jen kanály, do kterých ho server pustí.`;
+      case "de":
+        return `Der Bot liest nur die Kanäle, in die ein Server ihn lässt.`;
+      case "es":
+        return `El bot solo lee los canales a los que un servidor lo deja entrar.`;
+      case "fr":
+        return `Le bot ne lit que les salons dans lesquels un serveur le laisse entrer.`;
+      case "ja":
+        return `ボットが読むのは、サーバーが入ることを許可したチャンネルだけです。`;
+      case "ko":
+        return `봇은 서버가 들어오도록 허용한 채널만 읽어요.`;
+      case "pl":
+        return `Bot czyta tylko kanały, do których wpuści go serwer.`;
+      case "pt-BR":
+        return `O bot lê só os canais em que um servidor o deixa entrar.`;
+      case "ru":
+        return `Бот читает только те каналы, в которые его пускает сервер.`;
+      case "vi":
+        return `Bot chỉ đọc những kênh mà máy chủ cho nó vào.`;
+      case "zh-Hans":
+        return `机器人只读取服务器允许它进入的频道。`;
+      case "zh-Hant":
+        return `機器人只讀取伺服器允許它進入的頻道。`;
+      case "en-XA":
+        return `[Ţĥé ƀöţ ŕéáðš öñļý ţĥé çĥáññéļš á šéŕṽéŕ ļéţš îţ îñţö. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The bot reads only the channels a server lets it into.‬`;
+    }
+    return `The bot reads only the channels a server lets it into.`;
+  }
+  function integrationsDiscordBeforeName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينشر البوت باسمه الخاص، لا باسمك أبدًا.`;
+      case "cs":
+        return `Bot píše pod svým vlastním jménem, nikdy pod vaším.`;
+      case "de":
+        return `Der Bot postet unter seinem eigenen Namen, nie unter deinem.`;
+      case "es":
+        return `El bot publica con su propio nombre, nunca con el tuyo.`;
+      case "fr":
+        return `Le bot publie sous son propre nom, jamais sous le vôtre.`;
+      case "ja":
+        return `ボットは自分の名前で投稿し、あなたの名前で投稿することはありません。`;
+      case "ko":
+        return `봇은 내 이름이 아니라 봇 자신의 이름으로 게시해요.`;
+      case "pl":
+        return `Bot publikuje pod własną nazwą, nigdy pod twoją.`;
+      case "pt-BR":
+        return `O bot publica com o próprio nome, nunca com o seu.`;
+      case "ru":
+        return `Бот пишет под своим именем, никогда не под вашим.`;
+      case "vi":
+        return `Bot đăng bằng tên riêng của nó, không bao giờ bằng tên của bạn.`;
+      case "zh-Hans":
+        return `机器人以自己的名义发消息，从不以你的名义。`;
+      case "zh-Hant":
+        return `機器人以自己的名義發訊息，從不以你的名義。`;
+      case "en-XA":
+        return `[Ţĥé ƀöţ þöšţš ûñðéŕ îţš öŵñ ñáɱé, ñéṽéŕ ýöûŕš. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The bot posts under its own name, never yours.‬`;
+    }
+    return `The bot posts under its own name, never yours.`;
+  }
+  function integrationsDiscordBeforeReview() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يراجع Discord أي بوت يمكن أن يراه أكثر من 10,000 شخص قبل أن يُسمح له بمواصلة قراءة نصوص الرسائل.`;
+      case "cs":
+        return `Discord kontroluje bota, kterého může vidět víc než 10 000 lidí, než mu dovolí dál číst text zpráv.`;
+      case "de":
+        return `Discord prüft einen Bot, den mehr als 10.000 Menschen sehen können, bevor er weiter den Text von Nachrichten lesen darf.`;
+      case "es":
+        return `Discord revisa un bot que más de 10.000 personas pueden ver antes de que pueda seguir leyendo el texto de los mensajes.`;
+      case "fr":
+        return `Discord examine un bot que plus de 10 000 personnes peuvent voir avant qu’il puisse continuer à lire le texte des messages.`;
+      case "ja":
+        return `10,000 人を超える人が見られるボットは、メッセージの本文を読み続ける前に Discord の審査を受けます。`;
+      case "ko":
+        return `10,000명이 넘는 사람이 볼 수 있는 봇은 메시지 내용을 계속 읽기 전에 Discord의 검토를 받아요.`;
+      case "pl":
+        return `Discord sprawdza bota, którego może zobaczyć ponad 10 000 osób, zanim pozwoli mu dalej czytać treść wiadomości.`;
+      case "pt-BR":
+        return `O Discord analisa um bot que mais de 10.000 pessoas podem ver antes que ele possa continuar lendo o texto das mensagens.`;
+      case "ru":
+        return `Discord проверяет бота, которого могут видеть больше 10 000 человек, прежде чем тот сможет и дальше читать текст сообщений.`;
+      case "vi":
+        return `Discord xét duyệt một bot mà hơn 10.000 người có thể thấy trước khi bot được tiếp tục đọc nội dung chữ của tin nhắn.`;
+      case "zh-Hans":
+        return `超过 10,000 人能看到的机器人，要先通过 Discord 的审核，才能继续读取消息的文字内容。`;
+      case "zh-Hant":
+        return `超過 10,000 人能看到的機器人，要先通過 Discord 的審核，才能繼續讀取訊息的文字內容。`;
+      case "en-XA":
+        return `[Ðîšçöŕð ŕéṽîéŵš á ƀöţ ţĥáţ ɱöŕé ţĥáñ 10,000 þéöþļé çáñ šéé ƀéƒöŕé îţ ɱáý ķééþ ŕéáðîñĝ ţĥé ŵöŕðš öƒ ɱéššáĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Discord reviews a bot that more than 10,000 people can see before it may keep reading the words of messages.‬`;
+    }
+    return `Discord reviews a bot that more than 10,000 people can see before it may keep reading the words of messages.`;
+  }
+  function integrationsDiscordChip() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Discord`;
+      case "cs":
+        return `Discord`;
+      case "de":
+        return `Discord`;
+      case "es":
+        return `Discord`;
+      case "fr":
+        return `Discord`;
+      case "ja":
+        return `Discord`;
+      case "ko":
+        return `Discord`;
+      case "pl":
+        return `Discord`;
+      case "pt-BR":
+        return `Discord`;
+      case "ru":
+        return `Discord`;
+      case "vi":
+        return `Discord`;
+      case "zh-Hans":
+        return `Discord`;
+      case "zh-Hant":
+        return `Discord`;
+      case "en-XA":
+        return `[Ðîšçöŕð ~~~]`;
+      case "ar-XB":
+        return `‮Discord‬`;
+    }
+    return `Discord`;
+  }
+  function integrationsDiscordConnectedTitle(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} متصل`;
+      case "cs":
+        return `Bot ${name} je připojený`;
+      case "de":
+        return `${name} ist verbunden`;
+      case "es":
+        return `${name} está conectado`;
+      case "fr":
+        return `${name} est connecté`;
+      case "ja":
+        return `${name} は接続済みです`;
+      case "ko":
+        return `${name} 연결됨`;
+      case "pl":
+        return `Bot ${name} jest połączony`;
+      case "pt-BR":
+        return `${name} está conectado`;
+      case "ru":
+        return `Бот ${name} подключён`;
+      case "vi":
+        return `${name} đã kết nối`;
+      case "zh-Hans":
+        return `${name} 已连接`;
+      case "zh-Hant":
+        return `${name} 已連線`;
+      case "en-XA":
+        return `[${name} îš çöññéçţéð ~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ is connected‬`;
+    }
+    return `${name} is connected`;
+  }
+  function integrationsDiscordDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم`;
+      case "cs":
+        return `Hotovo`;
+      case "de":
+        return `Fertig`;
+      case "es":
+        return `Hecho`;
+      case "fr":
+        return `Terminé`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pl":
+        return `Gotowe`;
+      case "pt-BR":
+        return `Concluído`;
+      case "ru":
+        return `Готово`;
+      case "vi":
+        return `Xong`;
+      case "zh-Hans":
+        return `完成`;
+      case "zh-Hant":
+        return `完成`;
+      case "en-XA":
+        return `[Ðöñé ~~]`;
+      case "ar-XB":
+        return `‮Done‬`;
+    }
+    return `Done`;
+  }
+  function integrationsDiscordFileUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary قراءة روبوتات Discord المحفوظة، لذا لم يغيّر شيئًا. ربما حفظها إصدار أحدث من Infinitary.`;
+      case "cs":
+        return `Aplikace Infinitary nemohla přečíst uložené boty Discordu, takže nic nezměnila. Možná je uložila novější verze Infinitary.`;
+      case "de":
+        return `Infinitary konnte seine gespeicherten Discord-Bots nicht lesen und hat daher nichts geändert. Vielleicht hat eine neuere Version von Infinitary sie gespeichert.`;
+      case "es":
+        return `Infinitary no pudo leer sus bots de Discord guardados, así que no cambió nada. Quizá los guardó una versión más nueva de Infinitary.`;
+      case "fr":
+        return `Infinitary n’a pas pu lire ses bots Discord enregistrés, donc il n’a rien changé. Une version plus récente d’Infinitary les a peut-être enregistrés.`;
+      case "ja":
+        return `Infinitary は保存済みの Discord ボットを読み込めなかったため、何も変更しませんでした。新しいバージョンの Infinitary が保存した可能性があります。`;
+      case "ko":
+        return `Infinitary가 저장된 Discord 봇을 읽지 못해서 아무것도 바꾸지 않았어요. 더 새로운 버전의 Infinitary가 저장했을 수 있어요.`;
+      case "pl":
+        return `Infinitary nie mógł odczytać zapisanych botów Discorda, więc niczego nie zmienił. Mogła je zapisać nowsza wersja Infinitary.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu ler os bots do Discord salvos, então não mudou nada. Talvez uma versão mais nova do Infinitary os tenha salvado.`;
+      case "ru":
+        return `Infinitary не смог прочитать сохранённых ботов Discord, поэтому ничего не изменил. Возможно, их сохранила более новая версия Infinitary.`;
+      case "vi":
+        return `Infinitary không đọc được các bot Discord đã lưu, nên không thay đổi gì. Có thể một phiên bản Infinitary mới hơn đã lưu chúng.`;
+      case "zh-Hans":
+        return `Infinitary 无法读取已保存的 Discord 机器人，所以没有做任何更改。可能是更新版本的 Infinitary 保存了它们。`;
+      case "zh-Hant":
+        return `Infinitary 無法讀取已儲存的 Discord 機器人，所以沒有做任何變更。可能是較新版本的 Infinitary 儲存了它們。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð îţš šáṽéð Ðîšçöŕð ƀöţš, šö îţ çĥáñĝéð ñöţĥîñĝ. Å ñéŵéŕ ṽéŕšîöñ öƒ Îñƒîñîţáŕý ɱáý ĥáṽé šáṽéð ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not read its saved Discord bots, so it changed nothing. A newer version of Infinitary may have saved them.‬`;
+    }
+    return `Infinitary could not read its saved Discord bots, so it changed nothing. A newer version of Infinitary may have saved them.`;
+  }
+  function integrationsDiscordKeepToken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ رمز الوصول الجديد`;
+      case "cs":
+        return `Ponechat nový token`;
+      case "de":
+        return `Neues Token behalten`;
+      case "es":
+        return `Guardar el token nuevo`;
+      case "fr":
+        return `Garder le nouveau jeton`;
+      case "ja":
+        return `新しいトークンを保存`;
+      case "ko":
+        return `새 토큰 저장`;
+      case "pl":
+        return `Zachowaj nowy token`;
+      case "pt-BR":
+        return `Manter o token novo`;
+      case "ru":
+        return `Сохранить новый токен`;
+      case "vi":
+        return `Giữ token mới`;
+      case "zh-Hans":
+        return `保存新令牌`;
+      case "zh-Hant":
+        return `保存新權杖`;
+      case "en-XA":
+        return `[Ķééþ ţĥé ñéŵ ţöķéñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep the new token‬`;
+    }
+    return `Keep the new token`;
+  }
+  function integrationsDiscordMessageContentOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خيار Message Content Intent متوقف، لذا يقرأ البوت الرسائل دون نصوصها. شغّله في صفحة البوت.`;
+      case "cs":
+        return `„Message Content Intent“ je vypnutý, takže bot čte zprávy bez jejich textu. Zapněte ho na stránce bota.`;
+      case "de":
+        return `Message Content Intent ist aus, daher liest der Bot Nachrichten ohne ihren Text. Schalt es auf der Seite des Bots ein.`;
+      case "es":
+        return `Message Content Intent está desactivado, así que el bot lee los mensajes sin su texto. Actívalo en la página del bot.`;
+      case "fr":
+        return `Message Content Intent est désactivé, donc le bot lit les messages sans leur texte. Activez-le sur la page du bot.`;
+      case "ja":
+        return `Message Content Intent がオフのため、ボットはメッセージを本文なしで読みます。ボットのページでオンにしてください。`;
+      case "ko":
+        return `Message Content Intent가 꺼져 있어서 봇이 메시지를 내용 없이 읽어요. 봇 페이지에서 켜세요.`;
+      case "pl":
+        return `„Message Content Intent” jest wyłączony, więc bot czyta wiadomości bez ich treści. Włącz go na stronie bota.`;
+      case "pt-BR":
+        return `Message Content Intent está desativado, então o bot lê as mensagens sem o texto delas. Ative na página do bot.`;
+      case "ru":
+        return `Message Content Intent выключен, поэтому бот читает сообщения без их текста. Включите его на странице бота.`;
+      case "vi":
+        return `Message Content Intent đang tắt, nên bot đọc tin nhắn mà không có nội dung chữ. Hãy bật nó trên trang của bot.`;
+      case "zh-Hans":
+        return `Message Content Intent 已关闭，所以机器人读取的消息不含文字内容。请在机器人的页面上打开它。`;
+      case "zh-Hant":
+        return `Message Content Intent 已關閉，所以機器人讀取的訊息不含文字內容。請在機器人的頁面上開啟它。`;
+      case "en-XA":
+        return `[Ṁéššáĝé Çöñţéñţ Îñţéñţ îš öƒƒ, šö ţĥé ƀöţ ŕéáðš ɱéššáĝéš ŵîţĥöûţ ţĥéîŕ ŵöŕðš. Ţûŕñ îţ öñ öñ ţĥé ƀöţ'š þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Message Content Intent is off, so the bot reads messages without their words. Turn it on on the bot's page.‬`;
+    }
+    return `Message Content Intent is off, so the bot reads messages without their words. Turn it on on the bot's page.`;
+  }
+  function integrationsDiscordNewToken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز وصول جديد للبوت`;
+      case "cs":
+        return `Nový token bota`;
+      case "de":
+        return `Neues Bot-Token`;
+      case "es":
+        return `Token nuevo del bot`;
+      case "fr":
+        return `Nouveau jeton du bot`;
+      case "ja":
+        return `新しいボットトークン`;
+      case "ko":
+        return `새 봇 토큰`;
+      case "pl":
+        return `Nowy token bota`;
+      case "pt-BR":
+        return `Novo token do bot`;
+      case "ru":
+        return `Новый токен бота`;
+      case "vi":
+        return `Token bot mới`;
+      case "zh-Hans":
+        return `新的机器人令牌`;
+      case "zh-Hant":
+        return `新的機器人權杖`;
+      case "en-XA":
+        return `[Ñéŵ ƀöţ ţöķéñ ~~~~~]`;
+      case "ar-XB":
+        return `‮New bot token‬`;
+    }
+    return `New bot token`;
+  }
+  function integrationsDiscordNoSecrets() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تستطيع الأسرار حفظ رمز الوصول الآن، لذا لم يُربط Discord.`;
+      case "cs":
+        return `Tajné údaje teď nemohou uchovat token, takže Discord nebyl připojen.`;
+      case "de":
+        return `Geheimnisse kann das Token gerade nicht aufbewahren, daher wurde Discord nicht verbunden.`;
+      case "es":
+        return `Secretos no puede guardar el token ahora, así que Discord no se conectó.`;
+      case "fr":
+        return `Secrets ne peut pas garder le jeton pour le moment, donc Discord n’a pas été connecté.`;
+      case "ja":
+        return `シークレットが今トークンを保管できないため、Discord は接続されませんでした。`;
+      case "ko":
+        return `지금은 비밀 정보가 토큰을 보관할 수 없어서 Discord를 연결하지 않았어요.`;
+      case "pl":
+        return `Sekrety nie mogą teraz przechować tokena, więc Discord nie został połączony.`;
+      case "pt-BR":
+        return `Segredos não consegue guardar o token agora, então o Discord não foi conectado.`;
+      case "ru":
+        return `Секреты сейчас не могут хранить токен, поэтому Discord не подключён.`;
+      case "vi":
+        return `Hiện mục Bí mật không thể giữ token, nên Discord chưa được kết nối.`;
+      case "zh-Hans":
+        return `机密目前无法保存令牌，所以 Discord 未连接。`;
+      case "zh-Hant":
+        return `機密目前無法保存權杖，所以 Discord 未連線。`;
+      case "en-XA":
+        return `[Šéçŕéţš çáññöţ ķééþ ţĥé ţöķéñ ñöŵ, šö Ðîšçöŕð ŵáš ñöţ çöññéçţéð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets cannot keep the token now, so Discord was not connected.‬`;
+    }
+    return `Secrets cannot keep the token now, so Discord was not connected.`;
+  }
+  function integrationsDiscordNoServers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البوت ليس في أي خادم بعد.`;
+      case "cs":
+        return `Bot zatím není na žádném serveru.`;
+      case "de":
+        return `Der Bot ist noch auf keinem Server.`;
+      case "es":
+        return `El bot aún no está en ningún servidor.`;
+      case "fr":
+        return `Le bot n’est encore dans aucun serveur.`;
+      case "ja":
+        return `ボットはまだどのサーバーにも入っていません。`;
+      case "ko":
+        return `봇이 아직 어떤 서버에도 없어요.`;
+      case "pl":
+        return `Bot nie jest jeszcze na żadnym serwerze.`;
+      case "pt-BR":
+        return `O bot ainda não está em nenhum servidor.`;
+      case "ru":
+        return `Бот пока не добавлен ни на один сервер.`;
+      case "vi":
+        return `Bot chưa ở trong máy chủ nào.`;
+      case "zh-Hans":
+        return `机器人还没有加入任何服务器。`;
+      case "zh-Hant":
+        return `機器人還沒有加入任何伺服器。`;
+      case "en-XA":
+        return `[Ţĥé ƀöţ îš îñ ñö šéŕṽéŕ ýéţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The bot is in no server yet.‬`;
+    }
+    return `The bot is in no server yet.`;
+  }
+  function integrationsDiscordNoSuchMember() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الشخص ليس عضوًا في فريق Discord الذي يملك البوت.`;
+      case "cs":
+        return `Tato osoba není členem týmu Discord, kterému bot patří.`;
+      case "de":
+        return `Diese Person ist kein Mitglied des Discord-Teams des Bots.`;
+      case "es":
+        return `Esa persona no es miembro del equipo de Discord del bot.`;
+      case "fr":
+        return `Cette personne n’est pas membre de l’équipe Discord du bot.`;
+      case "ja":
+        return `その人はボットの Discord チームのメンバーではありません。`;
+      case "ko":
+        return `그 사람은 봇의 Discord 팀 멤버가 아니에요.`;
+      case "pl":
+        return `Ta osoba nie jest członkiem zespołu Discord, do którego należy bot.`;
+      case "pt-BR":
+        return `Essa pessoa não é membro da equipe do Discord do bot.`;
+      case "ru":
+        return `Этот человек не состоит в команде Discord, которой принадлежит бот.`;
+      case "vi":
+        return `Người đó không phải thành viên của nhóm Discord sở hữu bot.`;
+      case "zh-Hans":
+        return `这个人不是该机器人所属 Discord 团队的成员。`;
+      case "zh-Hant":
+        return `這個人不是該機器人所屬 Discord 團隊的成員。`;
+      case "en-XA":
+        return `[Ţĥáţ þéŕšöñ îš ñöţ á ɱéɱƀéŕ öƒ ţĥé ƀöţ'š Ðîšçöŕð ţéáɱ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That person is not a member of the bot's Discord team.‬`;
+    }
+    return `That person is not a member of the bot's Discord team.`;
+  }
+  function integrationsDiscordOfferBody(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتصل ${name} عبر بوت Discord تنشئه في Developer Portal الخاص بـ Discord. ثم تسألك أدواته على بطاقة حتى تختار السماح دائمًا.`;
+      case "cs":
+        return `Služba ${name} se připojuje přes bota Discord, kterého si vytvoříte v Developer Portalu Discordu. Její nástroje se vás pak budou ptát na kartě, dokud nezvolíte „Vždy povolit“.`;
+      case "de":
+        return `${name} verbindet sich über einen Discord-Bot, den du im Developer Portal von Discord erstellst. Seine Werkzeuge fragen dich dann auf einer Karte, bis du Immer erlauben wählst.`;
+      case "es":
+        return `${name} se conecta a través de un bot de Discord que creas en el Developer Portal de Discord. Sus herramientas te preguntan en una tarjeta hasta que elijas Permitir siempre.`;
+      case "fr":
+        return `${name} se connecte par un bot Discord que vous créez dans le Developer Portal de Discord. Ses outils vous demandent ensuite sur une carte jusqu’à ce que vous choisissiez Toujours autoriser.`;
+      case "ja":
+        return `${name} は、Discord の Developer Portal で自分で作る Discord ボットを通して接続します。そのツールは、「常に許可」を選ぶまでカードであなたに確認します。`;
+      case "ko":
+        return `${name}은(는) Discord Developer Portal에서 직접 만든 Discord 봇을 통해 연결돼요. 그 도구는 항상 허용을 고를 때까지 카드로 물어봐요.`;
+      case "pl":
+        return `Integracja ${name} łączy się przez bota Discord, którego tworzysz w Developer Portal Discorda. Potem narzędzia tej integracji pytają cię na karcie, dopóki nie wybierzesz „Zawsze zezwalaj”.`;
+      case "pt-BR":
+        return `${name} se conecta por um bot do Discord que você cria no Developer Portal do Discord. As ferramentas dele perguntam a você em um cartão até você escolher Sempre permitir.`;
+      case "ru":
+        return `${name} подключается через бота Discord, которого вы создаёте в Developer Portal Discord. Его инструменты спрашивают вас на карточке, пока вы не выберете «Разрешать всегда».`;
+      case "vi":
+        return `${name} kết nối qua một bot Discord bạn tạo trong Developer Portal của Discord. Sau đó các công cụ của nó hỏi bạn trên một thẻ cho đến khi bạn chọn Luôn cho phép.`;
+      case "zh-Hans":
+        return `${name} 通过你在 Discord 的 Developer Portal 中创建的 Discord 机器人连接。之后它的工具会在卡片上询问你，直到你选择始终允许。`;
+      case "zh-Hant":
+        return `${name} 透過你在 Discord 的 Developer Portal 中建立的 Discord 機器人連線。之後它的工具會在卡片上詢問你，直到你選擇一律允許。`;
+      case "en-XA":
+        return `[${name} çöññéçţš ţĥŕöûĝĥ á Ðîšçöŕð ƀöţ ýöû ɱáķé îñ Ðîšçöŕð'š Ðéṽéļöþéŕ Þöŕţáļ. Îţš ţööļš ţĥéñ ášķ ýöû öñ á çáŕð ûñţîļ ýöû çĥööšé Åļŵáýš áļļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ connects through a Discord bot you make in Discord's Developer Portal. Its tools then ask you on a card until you choose Always allow.‬`;
+    }
+    return `${name} connects through a Discord bot you make in Discord's Developer Portal. Its tools then ask you on a card until you choose Always allow.`;
+  }
+  function integrationsDiscordOfferOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح التكاملات: يُفتح إعداد Discord، ولا يبدأ شيء حتى تضغط اتصال.`;
+      case "cs":
+        return `Otevřete Integrace: otevře se nastavení Discordu a nic se nespustí, dokud nestisknete „Připojit“.`;
+      case "de":
+        return `Integrationen öffnen: Die Einrichtung für Discord öffnet sich, und nichts beginnt, bevor du Verbinden drückst.`;
+      case "es":
+        return `Abrir Integraciones: se abre la configuración de Discord, y nada empieza hasta que pulses Conectar.`;
+      case "fr":
+        return `Ouvrir Intégrations : la configuration de Discord s’ouvre, et rien ne démarre avant que vous appuyiez sur Connecter.`;
+      case "ja":
+        return `連携を開くと Discord の設定が開きます。「接続」を押すまで何も始まりません。`;
+      case "ko":
+        return `연동 열기: Discord 설정이 열리고, 연결을 누를 때까지 아무것도 시작되지 않아요.`;
+      case "pl":
+        return `Otwórz Integracje: otworzy się konfiguracja Discorda i nic się nie zacznie, dopóki nie naciśniesz „Połącz”.`;
+      case "pt-BR":
+        return `Abrir Integrações: a configuração do Discord abre, e nada começa até você pressionar Conectar.`;
+      case "ru":
+        return `Открыть Интеграции: откроется настройка Discord, и ничего не начнётся, пока вы не нажмёте «Подключить».`;
+      case "vi":
+        return `Mở Tích hợp: phần thiết lập Discord mở ra, và không gì bắt đầu cho đến khi bạn nhấn Kết nối.`;
+      case "zh-Hans":
+        return `打开集成：Discord 的设置会打开，你按下连接之前什么都不会开始。`;
+      case "zh-Hant":
+        return `開啟整合：Discord 的設定會開啟，你按下連線之前什麼都不會開始。`;
+      case "en-XA":
+        return `[Öþéñ Îñţéĝŕáţîöñš: Ðîšçöŕð'š šéţûþ öþéñš, áñð ñöţĥîñĝ šţáŕţš ûñţîļ ýöû þŕéšš Çöññéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Integrations: Discord's setup opens, and nothing starts until you press Connect.‬`;
+    }
+    return `Open Integrations: Discord's setup opens, and nothing starts until you press Connect.`;
+  }
+  function integrationsDiscordOpenBotPage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح صفحة البوت`;
+      case "cs":
+        return `Otevřít stránku bota`;
+      case "de":
+        return `Seite des Bots öffnen`;
+      case "es":
+        return `Abrir la página del bot`;
+      case "fr":
+        return `Ouvrir la page du bot`;
+      case "ja":
+        return `ボットのページを開く`;
+      case "ko":
+        return `봇 페이지 열기`;
+      case "pl":
+        return `Otwórz stronę bota`;
+      case "pt-BR":
+        return `Abrir a página do bot`;
+      case "ru":
+        return `Открыть страницу бота`;
+      case "vi":
+        return `Mở trang của bot`;
+      case "zh-Hans":
+        return `打开机器人的页面`;
+      case "zh-Hant":
+        return `開啟機器人的頁面`;
+      case "en-XA":
+        return `[Öþéñ ţĥé ƀöţ'š þáĝé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the bot's page‬`;
+    }
+    return `Open the bot's page`;
+  }
+  function integrationsDiscordOpenPortal() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح Developer Portal`;
+      case "cs":
+        return `Otevřít Developer Portal`;
+      case "de":
+        return `Developer Portal öffnen`;
+      case "es":
+        return `Abrir el Developer Portal`;
+      case "fr":
+        return `Ouvrir le Developer Portal`;
+      case "ja":
+        return `Developer Portal を開く`;
+      case "ko":
+        return `Developer Portal 열기`;
+      case "pl":
+        return `Otwórz Developer Portal`;
+      case "pt-BR":
+        return `Abrir o Developer Portal`;
+      case "ru":
+        return `Открыть Developer Portal`;
+      case "vi":
+        return `Mở Developer Portal`;
+      case "zh-Hans":
+        return `打开 Developer Portal`;
+      case "zh-Hant":
+        return `開啟 Developer Portal`;
+      case "en-XA":
+        return `[Öþéñ ţĥé Ðéṽéļöþéŕ Þöŕţáļ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the Developer Portal‬`;
+    }
+    return `Open the Developer Portal`;
+  }
+  function integrationsDiscordOtherBot(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز الوصول هذا يخص بوتًا آخر. الصق رمز وصول ${name}.`;
+      case "cs":
+        return `Tento token patří jinému botovi. Vložte token bota ${name}.`;
+      case "de":
+        return `Dieses Token gehört zu einem anderen Bot. Füg das Token von ${name} ein.`;
+      case "es":
+        return `Ese token pertenece a otro bot. Pega el token de ${name}.`;
+      case "fr":
+        return `Ce jeton appartient à un autre bot. Collez le jeton de ${name}.`;
+      case "ja":
+        return `そのトークンは別のボットのものです。${name} のトークンを貼り付けてください。`;
+      case "ko":
+        return `그 토큰은 다른 봇의 토큰이에요. ${name}의 토큰을 붙여 넣으세요.`;
+      case "pl":
+        return `Ten token należy do innego bota. Wklej token bota ${name}.`;
+      case "pt-BR":
+        return `Esse token pertence a outro bot. Cole o token de ${name}.`;
+      case "ru":
+        return `Этот токен принадлежит другому боту. Вставьте токен бота ${name}.`;
+      case "vi":
+        return `Token đó thuộc về một bot khác. Hãy dán token của ${name}.`;
+      case "zh-Hans":
+        return `这个令牌属于另一个机器人。请粘贴 ${name} 的令牌。`;
+      case "zh-Hant":
+        return `這個權杖屬於另一個機器人。請貼上 ${name} 的權杖。`;
+      case "en-XA":
+        return `[Ţĥáţ ţöķéñ ƀéļöñĝš ţö áñöţĥéŕ ƀöţ. Þášţé ţĥé ţöķéñ öƒ ${name}. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That token belongs to another bot. Paste the token of ‬${name}‮.‬`;
+    }
+    return `That token belongs to another bot. Paste the token of ${name}.`;
+  }
+  function integrationsDiscordRemoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسي Infinitary رمز وصول البوت. يظل الرمز يعمل حتى تعيد تعيينه أو تحذف التطبيق في Developer Portal.`;
+      case "cs":
+        return `Aplikace Infinitary zapomněla token bota. Token funguje dál, dokud ho neresetujete nebo nesmažete aplikaci v Developer Portalu.`;
+      case "de":
+        return `Infinitary hat das Token des Bots vergessen. Das Token funktioniert weiter, bis du es zurücksetzt oder die Anwendung im Developer Portal löschst.`;
+      case "es":
+        return `Infinitary olvidó el token del bot. El token sigue funcionando hasta que lo restablezcas o elimines la aplicación en el Developer Portal.`;
+      case "fr":
+        return `Infinitary a oublié le jeton du bot. Le jeton fonctionne encore jusqu’à ce que vous le réinitialisiez ou supprimiez l’application dans le Developer Portal.`;
+      case "ja":
+        return `Infinitary はボットのトークンを破棄しました。トークン自体は、Developer Portal でリセットするかアプリケーションを削除するまで有効です。`;
+      case "ko":
+        return `Infinitary가 봇의 토큰을 지웠어요. 토큰은 Developer Portal에서 재설정하거나 애플리케이션을 삭제할 때까지 계속 작동해요.`;
+      case "pl":
+        return `Infinitary zapomniało token bota. Token działa, dopóki go nie zresetujesz albo nie usuniesz aplikacji w Developer Portal.`;
+      case "pt-BR":
+        return `O Infinitary esqueceu o token do bot. O token continua funcionando até você redefini-lo ou excluir o aplicativo no Developer Portal.`;
+      case "ru":
+        return `Infinitary забыл токен бота. Токен работает, пока вы не сбросите его или не удалите приложение в Developer Portal.`;
+      case "vi":
+        return `Infinitary đã quên token của bot. Token vẫn dùng được cho đến khi bạn đặt lại nó hoặc xóa ứng dụng trong Developer Portal.`;
+      case "zh-Hans":
+        return `Infinitary 不再保存这个机器人的令牌。在你于 Developer Portal 中重置令牌或删除该应用之前，令牌仍然有效。`;
+      case "zh-Hant":
+        return `Infinitary 不再保存這個機器人的權杖。在你於 Developer Portal 中重設權杖或刪除該應用程式之前，權杖仍然有效。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ƒöŕĝöţ ţĥé ƀöţ'š ţöķéñ. Ţĥé ţöķéñ šţîļļ ŵöŕķš ûñţîļ ýöû ŕéšéţ îţ öŕ ðéļéţé ţĥé áþþļîçáţîöñ îñ ţĥé Ðéṽéļöþéŕ Þöŕţáļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary forgot the bot's token. The token still works until you reset it or delete the application in the Developer Portal.‬`;
+    }
+    return `Infinitary forgot the bot's token. The token still works until you reset it or delete the application in the Developer Portal.`;
+  }
+  function integrationsDiscordServers(input2) {
+    const servers = input2.servers;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخوادم: ${servers}`;
+      case "cs":
+        return `Servery: ${servers}`;
+      case "de":
+        return `Server: ${servers}`;
+      case "es":
+        return `Servidores: ${servers}`;
+      case "fr":
+        return `Serveurs : ${servers}`;
+      case "ja":
+        return `サーバー：${servers}`;
+      case "ko":
+        return `서버: ${servers}`;
+      case "pl":
+        return `Serwery: ${servers}`;
+      case "pt-BR":
+        return `Servidores: ${servers}`;
+      case "ru":
+        return `Серверы: ${servers}`;
+      case "vi":
+        return `Máy chủ: ${servers}`;
+      case "zh-Hans":
+        return `服务器：${servers}`;
+      case "zh-Hant":
+        return `伺服器：${servers}`;
+      case "en-XA":
+        return `[Šéŕṽéŕš: ${servers} ~~~]`;
+      case "ar-XB":
+        return `‮Servers: ‬${servers}`;
+    }
+    return `Servers: ${servers}`;
+  }
+  function integrationsDiscordSetupLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسمح Discord لتطبيق مثل Infinitary بالدخول عبر بوت تنشئه في Developer Portal الخاص بـ Discord. يستغرق الأمر نحو ثلاث دقائق.`;
+      case "cs":
+        return `Discord pustí aplikaci, jako je Infinitary, přes bota, kterého si vytvoříte v Developer Portalu Discordu. Zabere to asi tři minuty.`;
+      case "de":
+        return `Discord lässt eine App wie Infinitary über einen Bot herein, den du im Developer Portal von Discord erstellst. Es dauert etwa drei Minuten.`;
+      case "es":
+        return `Discord deja entrar a una app como Infinitary a través de un bot que creas en el Developer Portal de Discord. Tarda unos tres minutos.`;
+      case "fr":
+        return `Discord laisse entrer une app comme Infinitary par un bot que vous créez dans le Developer Portal de Discord. Cela prend environ trois minutes.`;
+      case "ja":
+        return `Discord は、Discord の Developer Portal で自分で作るボットを通して Infinitary のようなアプリを受け入れます。3 分ほどで終わります。`;
+      case "ko":
+        return `Discord는 Discord Developer Portal에서 직접 만든 봇을 통해 Infinitary 같은 앱을 받아들여요. 3분 정도 걸려요.`;
+      case "pl":
+        return `Discord wpuszcza aplikację taką jak Infinitary przez bota, którego tworzysz w Developer Portal Discorda. Zajmuje to około trzech minut.`;
+      case "pt-BR":
+        return `O Discord deixa entrar um app como o Infinitary por meio de um bot que você cria no Developer Portal do Discord. Leva uns três minutos.`;
+      case "ru":
+        return `Discord пускает приложение вроде Infinitary через бота, которого вы создаёте в Developer Portal Discord. Это займёт около трёх минут.`;
+      case "vi":
+        return `Discord cho một ứng dụng như Infinitary vào qua một bot bạn tạo trong Developer Portal của Discord. Mất khoảng ba phút.`;
+      case "zh-Hans":
+        return `Discord 通过你在 Discord 的 Developer Portal 中创建的机器人接入 Infinitary 这样的应用。大约需要三分钟。`;
+      case "zh-Hant":
+        return `Discord 透過你在 Discord 的 Developer Portal 中建立的機器人接入 Infinitary 這樣的應用程式。大約需要三分鐘。`;
+      case "en-XA":
+        return `[Ðîšçöŕð ļéţš áñ áþþ ļîķé Îñƒîñîţáŕý îñ ţĥŕöûĝĥ á ƀöţ ýöû ɱáķé îñ Ðîšçöŕð'š Ðéṽéļöþéŕ Þöŕţáļ. Îţ ţáķéš áƀöûţ ţĥŕéé ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Discord lets an app like Infinitary in through a bot you make in Discord's Developer Portal. It takes about three minutes.‬`;
+    }
+    return `Discord lets an app like Infinitary in through a bot you make in Discord's Developer Portal. It takes about three minutes.`;
+  }
+  function integrationsDiscordSetupStays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحفظ Infinitary رمز الوصول في الأسرار ولا يرسله إلا إلى Discord. لا يراه نائب القبطان ولا الطاقم أبدًا.`;
+      case "cs":
+        return `Aplikace Infinitary uchovává token v Tajných údajích a posílá ho jen do Discordu. Váš první důstojník ani vaše posádka ho nikdy neuvidí.`;
+      case "de":
+        return `Infinitary bewahrt das Token in Geheimnisse auf und sendet es nur an Discord. Dein erster Offizier und deine Crew sehen es nie.`;
+      case "es":
+        return `Infinitary guarda el token en Secretos y solo lo envía a Discord. Tu primer oficial y tu tripulación nunca lo ven.`;
+      case "fr":
+        return `Infinitary garde le jeton dans Secrets et ne l’envoie qu’à Discord. Votre second et votre équipage ne le voient jamais.`;
+      case "ja":
+        return `Infinitary はトークンをシークレットに保管し、Discord にだけ送ります。一等航海士と乗組員がそれを見ることはありません。`;
+      case "ko":
+        return `Infinitary는 토큰을 비밀 정보에 보관하고 Discord에만 보내요. 일등항해사와 선원들은 그것을 볼 수 없어요.`;
+      case "pl":
+        return `Infinitary przechowuje token w Sekretach i wysyła go tylko do Discorda. Twój pierwszy oficer i twoja załoga nigdy go nie widzą.`;
+      case "pt-BR":
+        return `O Infinitary guarda o token em Segredos e o envia só para o Discord. Seu imediato e sua tripulação nunca o veem.`;
+      case "ru":
+        return `Infinitary хранит токен в Секретах и отправляет его только в Discord. Ваш старпом и экипаж никогда его не видят.`;
+      case "vi":
+        return `Infinitary giữ token trong mục Bí mật và chỉ gửi nó tới Discord. Thuyền phó và thủy thủ đoàn của bạn không bao giờ thấy được.`;
+      case "zh-Hans":
+        return `Infinitary 把令牌保存在机密中，并且只发送给 Discord。你的大副和船员永远看不到它。`;
+      case "zh-Hant":
+        return `Infinitary 把權杖保存在機密中，並且只傳送給 Discord。你的大副和船員永遠看不到它。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ķééþš ţĥé ţöķéñ îñ Šéçŕéţš áñð šéñðš îţ öñļý ţö Ðîšçöŕð. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary keeps the token in Secrets and sends it only to Discord. Your first mate and your crew never see it.‬`;
+    }
+    return `Infinitary keeps the token in Secrets and sends it only to Discord. Your first mate and your crew never see it.`;
+  }
+  function integrationsDiscordSetupStepBot() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في صفحة Bot للتطبيق، شغّل Message Content Intent، وأوقف Public Bot، ثم احفظ التغييرات.`;
+      case "cs":
+        return `Na stránce aplikace „Bot“ zapněte „Message Content Intent“, vypněte „Public Bot“ a uložte změny.`;
+      case "de":
+        return `Schalt auf der Seite Bot der Anwendung Message Content Intent ein, schalt Public Bot aus und speicher die Änderungen.`;
+      case "es":
+        return `En la página Bot de la aplicación, activa Message Content Intent, desactiva Public Bot y guarda los cambios.`;
+      case "fr":
+        return `Sur la page Bot de l’application, activez Message Content Intent, désactivez Public Bot et enregistrez les modifications.`;
+      case "ja":
+        return `アプリケーションの Bot ページで Message Content Intent をオンにし、Public Bot をオフにして、変更を保存します。`;
+      case "ko":
+        return `애플리케이션의 Bot 페이지에서 Message Content Intent를 켜고 Public Bot을 끈 뒤 변경 사항을 저장하세요.`;
+      case "pl":
+        return `Na stronie „Bot” aplikacji włącz „Message Content Intent”, wyłącz „Public Bot” i zapisz zmiany.`;
+      case "pt-BR":
+        return `Na página Bot do aplicativo, ative Message Content Intent, desative Public Bot e salve as alterações.`;
+      case "ru":
+        return `На странице приложения Bot включите Message Content Intent, выключите Public Bot и сохраните изменения.`;
+      case "vi":
+        return `Trên trang Bot của ứng dụng, bật Message Content Intent, tắt Public Bot và lưu thay đổi.`;
+      case "zh-Hans":
+        return `在应用的 Bot 页面，打开 Message Content Intent，关闭 Public Bot，然后保存更改。`;
+      case "zh-Hant":
+        return `在應用程式的 Bot 頁面，開啟 Message Content Intent，關閉 Public Bot，然後儲存變更。`;
+      case "en-XA":
+        return `[Öñ ţĥé áþþļîçáţîöñ'š Ɓöţ þáĝé, ţûŕñ öñ Ṁéššáĝé Çöñţéñţ Îñţéñţ, ţûŕñ Þûƀļîç Ɓöţ öƒƒ, áñð šáṽé ţĥé çĥáñĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮On the application's Bot page, turn on Message Content Intent, turn Public Bot off, and save the changes.‬`;
+    }
+    return `On the application's Bot page, turn on Message Content Intent, turn Public Bot off, and save the changes.`;
+  }
+  function integrationsDiscordSetupStepCheck() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد أن يصبح البوت في خادم، اضغط التحقق الآن لعرض خوادمه هنا.`;
+      case "cs":
+        return `Jakmile bude bot na serveru, stiskněte „Zkontrolovat teď“, aby se tu vypsaly jeho servery.`;
+      case "de":
+        return `Sobald der Bot auf einem Server ist, drück Jetzt prüfen, um seine Server hier aufzulisten.`;
+      case "es":
+        return `Cuando el bot esté en un servidor, pulsa Comprobar ahora para ver aquí sus servidores.`;
+      case "fr":
+        return `Une fois le bot dans un serveur, appuyez sur Vérifier maintenant pour lister ses serveurs ici.`;
+      case "ja":
+        return `ボットがサーバーに入ったら「今すぐ確認」を押して、そのサーバーをここに一覧表示します。`;
+      case "ko":
+        return `봇이 서버에 들어가면 지금 확인을 눌러 봇의 서버를 여기에 표시하세요.`;
+      case "pl":
+        return `Gdy bot będzie już na serwerze, naciśnij „Sprawdź teraz”, aby wyświetlić tu jego serwery.`;
+      case "pt-BR":
+        return `Quando o bot estiver em um servidor, pressione Verificar agora para listar os servidores dele aqui.`;
+      case "ru":
+        return `Когда бот появится на сервере, нажмите «Проверить сейчас», чтобы увидеть здесь его серверы.`;
+      case "vi":
+        return `Khi bot đã ở trong một máy chủ, nhấn Kiểm tra ngay để liệt kê các máy chủ của nó ở đây.`;
+      case "zh-Hans":
+        return `机器人加入服务器后，按立即检查，在这里列出它所在的服务器。`;
+      case "zh-Hant":
+        return `機器人加入伺服器後，按立即檢查，在這裡列出它所在的伺服器。`;
+      case "en-XA":
+        return `[Öñçé ţĥé ƀöţ îš îñ á šéŕṽéŕ, þŕéšš Çĥéçķ ñöŵ ţö ļîšţ îţš šéŕṽéŕš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Once the bot is in a server, press Check now to list its servers here.‬`;
+    }
+    return `Once the bot is in a server, press Check now to list its servers here.`;
+  }
+  function integrationsDiscordSetupStepConnect() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط اتصال. يتحقق Infinitary من رمز الوصول لدى Discord، ثم تضيف البوت إلى خادم.`;
+      case "cs":
+        return `Stiskněte „Připojit“. Aplikace Infinitary ověří token u Discordu a pak přidáte bota na server.`;
+      case "de":
+        return `Drück Verbinden. Infinitary prüft das Token bei Discord, dann fügst du den Bot zu einem Server hinzu.`;
+      case "es":
+        return `Pulsa Conectar. Infinitary comprueba el token con Discord y luego añades el bot a un servidor.`;
+      case "fr":
+        return `Appuyez sur Connecter. Infinitary vérifie le jeton auprès de Discord, puis vous ajoutez le bot à un serveur.`;
+      case "ja":
+        return `「接続」を押します。Infinitary が Discord でトークンを確認したあと、ボットをサーバーに追加します。`;
+      case "ko":
+        return `연결을 누르세요. Infinitary가 Discord에서 토큰을 확인하면 봇을 서버에 추가하면 돼요.`;
+      case "pl":
+        return `Naciśnij „Połącz”. Infinitary sprawdzi token w Discordzie, a potem dodasz bota do serwera.`;
+      case "pt-BR":
+        return `Pressione Conectar. O Infinitary verifica o token com o Discord, e depois você adiciona o bot a um servidor.`;
+      case "ru":
+        return `Нажмите «Подключить». Infinitary проверит токен в Discord, затем вы добавите бота на сервер.`;
+      case "vi":
+        return `Nhấn Kết nối. Infinitary kiểm tra token với Discord, rồi bạn thêm bot vào một máy chủ.`;
+      case "zh-Hans":
+        return `按下连接。Infinitary 会向 Discord 检查令牌，然后你把机器人添加到服务器。`;
+      case "zh-Hant":
+        return `按下連線。Infinitary 會向 Discord 檢查權杖，然後你把機器人新增到伺服器。`;
+      case "en-XA":
+        return `[Þŕéšš Çöññéçţ. Îñƒîñîţáŕý çĥéçķš ţĥé ţöķéñ ŵîţĥ Ðîšçöŕð, ţĥéñ ýöû áðð ţĥé ƀöţ ţö á šéŕṽéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press Connect. Infinitary checks the token with Discord, then you add the bot to a server.‬`;
+    }
+    return `Press Connect. Infinitary checks the token with Discord, then you add the bot to a server.`;
+  }
+  function integrationsDiscordSetupStepInvite() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط إضافة إلى خادم واختر واحدًا. تحتاج إضافة بوت إلى صلاحية Manage Server في ذلك الخادم.`;
+      case "cs":
+        return `Stiskněte „Přidat na server“ a jeden vyberte. K přidání bota potřebujete na tom serveru oprávnění „Manage Server“.`;
+      case "de":
+        return `Drück Zu einem Server hinzufügen und wähl einen aus. Um einen Bot hinzuzufügen, brauchst du auf diesem Server die Berechtigung Manage Server.`;
+      case "es":
+        return `Pulsa Añadir a un servidor y elige uno. Para añadir un bot necesitas el permiso Manage Server en ese servidor.`;
+      case "fr":
+        return `Appuyez sur Ajouter à un serveur et choisissez-en un. Ajouter un bot demande l’autorisation Manage Server dans ce serveur.`;
+      case "ja":
+        return `「サーバーに追加」を押してサーバーを選びます。ボットを追加するには、そのサーバーでの Manage Server 権限が必要です。`;
+      case "ko":
+        return `서버에 추가를 누르고 서버를 하나 고르세요. 봇을 추가하려면 그 서버에서 Manage Server 권한이 필요해요.`;
+      case "pl":
+        return `Naciśnij „Dodaj do serwera” i wybierz jeden. Do dodania bota potrzebne jest uprawnienie „Manage Server” na tym serwerze.`;
+      case "pt-BR":
+        return `Pressione Adicionar a um servidor e escolha um. Para adicionar um bot, é preciso a permissão Manage Server nesse servidor.`;
+      case "ru":
+        return `Нажмите «Добавить на сервер» и выберите сервер. Чтобы добавить бота, нужно право Manage Server на этом сервере.`;
+      case "vi":
+        return `Nhấn Thêm vào một máy chủ và chọn một máy chủ. Muốn thêm bot, bạn cần quyền Manage Server trong máy chủ đó.`;
+      case "zh-Hans":
+        return `按添加到服务器并选择一个服务器。添加机器人需要你在该服务器拥有 Manage Server 权限。`;
+      case "zh-Hant":
+        return `按新增到伺服器並選擇一個伺服器。新增機器人需要你在該伺服器擁有 Manage Server 權限。`;
+      case "en-XA":
+        return `[Þŕéšš Åðð ţö á šéŕṽéŕ áñð þîçķ öñé. Åððîñĝ á ƀöţ ñééðš ţĥé Ṁáñáĝé Šéŕṽéŕ þéŕɱîššîöñ îñ ţĥáţ šéŕṽéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press Add to a server and pick one. Adding a bot needs the Manage Server permission in that server.‬`;
+    }
+    return `Press Add to a server and pick one. Adding a bot needs the Manage Server permission in that server.`;
+  }
+  function integrationsDiscordSetupStepPortal() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط فتح Developer Portal، وسجّل الدخول إلى Discord، ثم اضغط New Application وأعطه اسمًا.`;
+      case "cs":
+        return `Stiskněte „Otevřít Developer Portal“, přihlaste se do Discordu, stiskněte „New Application“ a pojmenujte ji.`;
+      case "de":
+        return `Drück Developer Portal öffnen, meld dich bei Discord an, drück New Application und gib ihr einen Namen.`;
+      case "es":
+        return `Pulsa Abrir el Developer Portal, inicia sesión en Discord, pulsa New Application y ponle un nombre.`;
+      case "fr":
+        return `Appuyez sur Ouvrir le Developer Portal, connectez-vous à Discord, appuyez sur New Application et donnez-lui un nom.`;
+      case "ja":
+        return `「Developer Portal を開く」を押して Discord にサインインし、New Application を押して名前を付けます。`;
+      case "ko":
+        return `Developer Portal 열기를 누르고 Discord에 로그인한 뒤 New Application을 눌러 이름을 지으세요.`;
+      case "pl":
+        return `Naciśnij „Otwórz Developer Portal”, zaloguj się do Discorda, naciśnij „New Application” i nadaj jej nazwę.`;
+      case "pt-BR":
+        return `Pressione Abrir o Developer Portal, entre no Discord, pressione New Application e dê um nome a ele.`;
+      case "ru":
+        return `Нажмите «Открыть Developer Portal», войдите в Discord, нажмите New Application и дайте приложению имя.`;
+      case "vi":
+        return `Nhấn Mở Developer Portal, đăng nhập Discord, nhấn New Application và đặt tên cho nó.`;
+      case "zh-Hans":
+        return `按打开 Developer Portal，登录 Discord，按 New Application 并为它命名。`;
+      case "zh-Hant":
+        return `按開啟 Developer Portal，登入 Discord，按 New Application 並為它命名。`;
+      case "en-XA":
+        return `[Þŕéšš Öþéñ ţĥé Ðéṽéļöþéŕ Þöŕţáļ, šîĝñ îñ ţö Ðîšçöŕð, þŕéšš Ñéŵ Åþþļîçáţîöñ áñð ĝîṽé îţ á ñáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press Open the Developer Portal, sign in to Discord, press New Application and give it a name.‬`;
+    }
+    return `Press Open the Developer Portal, sign in to Discord, press New Application and give it a name.`;
+  }
+  function integrationsDiscordSetupStepToken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الصفحة نفسها، اضغط Reset Token، ثم انسخ رمز الوصول والصقه هنا.`;
+      case "cs":
+        return `Na stejné stránce stiskněte „Reset Token“, pak token zkopírujte a vložte sem.`;
+      case "de":
+        return `Drück auf derselben Seite Reset Token, kopier dann das Token und füg es hier ein.`;
+      case "es":
+        return `En la misma página, pulsa Reset Token, luego copia el token y pégalo aquí.`;
+      case "fr":
+        return `Sur la même page, appuyez sur Reset Token, puis copiez le jeton et collez-le ici.`;
+      case "ja":
+        return `同じページで Reset Token を押し、トークンをコピーしてここに貼り付けます。`;
+      case "ko":
+        return `같은 페이지에서 Reset Token을 누른 뒤 토큰을 복사해 여기에 붙여 넣으세요.`;
+      case "pl":
+        return `Na tej samej stronie naciśnij „Reset Token”, a potem skopiuj token i wklej go tutaj.`;
+      case "pt-BR":
+        return `Na mesma página, pressione Reset Token, depois copie o token e cole aqui.`;
+      case "ru":
+        return `На той же странице нажмите Reset Token, затем скопируйте токен и вставьте его сюда.`;
+      case "vi":
+        return `Trên cùng trang đó, nhấn Reset Token, rồi sao chép token và dán vào đây.`;
+      case "zh-Hans":
+        return `在同一页面按 Reset Token，然后复制令牌并粘贴到这里。`;
+      case "zh-Hant":
+        return `在同一頁面按 Reset Token，然後複製權杖並貼到這裡。`;
+      case "en-XA":
+        return `[Öñ ţĥé šáɱé þáĝé, þŕéšš Ŕéšéţ Ţöķéñ, ţĥéñ çöþý ţĥé ţöķéñ áñð þášţé îţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮On the same page, press Reset Token, then copy the token and paste it here.‬`;
+    }
+    return `On the same page, press Reset Token, then copy the token and paste it here.`;
+  }
+  function integrationsDiscordSetupTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ربط Discord عبر بوت خاص بك`;
+      case "cs":
+        return `Připojit Discord přes vlastního bota`;
+      case "de":
+        return `Discord über einen eigenen Bot verbinden`;
+      case "es":
+        return `Conectar Discord con un bot propio`;
+      case "fr":
+        return `Connecter Discord par votre propre bot`;
+      case "ja":
+        return `自分のボットで Discord を接続`;
+      case "ko":
+        return `내 봇으로 Discord 연결`;
+      case "pl":
+        return `Połącz Discorda przez własnego bota`;
+      case "pt-BR":
+        return `Conectar o Discord por um bot seu`;
+      case "ru":
+        return `Подключить Discord через своего бота`;
+      case "vi":
+        return `Kết nối Discord qua bot của riêng bạn`;
+      case "zh-Hans":
+        return `通过你自己的机器人连接 Discord`;
+      case "zh-Hant":
+        return `透過你自己的機器人連線 Discord`;
+      case "en-XA":
+        return `[Çöññéçţ Ðîšçöŕð ţĥŕöûĝĥ á ƀöţ öƒ ýöûŕ öŵñ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Connect Discord through a bot of your own‬`;
+    }
+    return `Connect Discord through a bot of your own`;
+  }
+  function integrationsDiscordSetupTraining() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمنع Discord استخدام نصوص الرسائل لتدريب نموذج ذكاء اصطناعي دون إذنه. أما ما يتدرب عليه مزوّد الذكاء الاصطناعي لديك فتحدده شروط ذلك المزوّد.`;
+      case "cs":
+        return `Discord zakazuje bez svého svolení používat text zpráv k trénování modelu AI. Na čem trénuje váš poskytovatel AI, určují jeho vlastní podmínky.`;
+      case "de":
+        return `Discord verbietet, ohne seine Erlaubnis ein KI-Modell mit dem Text von Nachrichten zu trainieren. Womit dein KI-Anbieter trainiert, bestimmen dessen eigene Bedingungen.`;
+      case "es":
+        return `Discord prohíbe usar el texto de los mensajes para entrenar un modelo de IA sin su permiso. Con qué entrena tu proveedor de IA lo deciden las condiciones de ese proveedor.`;
+      case "fr":
+        return `Discord interdit d’utiliser le texte des messages pour entraîner un modèle d’IA sans son autorisation. Ce sur quoi votre fournisseur d’IA s’entraîne dépend de ses propres conditions.`;
+      case "ja":
+        return `Discord は、許可なくメッセージの本文を AI モデルの学習に使うことを禁じています。AI プロバイダーが何を学習に使うかは、そのプロバイダー自身の規約で決まります。`;
+      case "ko":
+        return `Discord는 허락 없이 메시지 내용으로 AI 모델을 학습시키는 것을 금지해요. AI 제공업체가 무엇으로 학습하는지는 그 제공업체의 약관이 정해요.`;
+      case "pl":
+        return `Discord zabrania używania treści wiadomości do trenowania modelu AI bez jego zgody. Na czym trenuje twój dostawca AI, decydują jego własne warunki.`;
+      case "pt-BR":
+        return `O Discord proíbe usar o texto das mensagens para treinar um modelo de IA sem a permissão dele. Com o que o seu provedor de IA treina é decidido pelos termos desse provedor.`;
+      case "ru":
+        return `Discord запрещает без своего разрешения обучать модель ИИ на тексте сообщений. На чём обучается ваш поставщик ИИ, решают его собственные условия.`;
+      case "vi":
+        return `Discord cấm dùng nội dung tin nhắn để huấn luyện mô hình AI khi chưa được Discord cho phép. Nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.`;
+      case "zh-Hans":
+        return `Discord 禁止未经其许可用消息的文字内容训练 AI 模型。你的 AI 提供商用什么训练，由该提供商自己的条款决定。`;
+      case "zh-Hant":
+        return `Discord 禁止未經其許可用訊息的文字內容訓練 AI 模型。你的 AI 供應商用什麼訓練，由該供應商自己的條款決定。`;
+      case "en-XA":
+        return `[Ðîšçöŕð ƒöŕƀîðš ûšîñĝ ţĥé ŵöŕðš öƒ ɱéššáĝéš ţö ţŕáîñ áñ ÅÎ ɱöðéļ ŵîţĥöûţ îţš þéŕɱîššîöñ. Ŵĥáţ ýöûŕ ÅÎ þŕöṽîðéŕ ţŕáîñš öñ îš ðéçîðéð ƀý ţĥáţ þŕöṽîðéŕ'š öŵñ ţéŕɱš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Discord forbids using the words of messages to train an AI model without its permission. What your AI provider trains on is decided by that provider's own terms.‬`;
+    }
+    return `Discord forbids using the words of messages to train an AI model without its permission. What your AI provider trains on is decided by that provider's own terms.`;
+  }
+  function integrationsDiscordSignedOut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفض Discord رمز وصول هذا البوت، لذا لا يُرسل شيء حتى تلصق رمزًا جديدًا. انسخه بزر Reset Token في صفحة البوت.`;
+      case "cs":
+        return `Discord token tohoto bota odmítl, takže se nic neodešle, dokud nevložíte nový. Zkopírujte ho pomocí „Reset Token“ na stránce bota.`;
+      case "de":
+        return `Discord hat das Token dieses Bots abgelehnt, daher wird nichts gesendet, bis du ein neues einfügst. Kopier es mit Reset Token auf der Seite des Bots.`;
+      case "es":
+        return `Discord rechazó el token de este bot, así que no se envía nada hasta que pegues uno nuevo. Cópialo con Reset Token en la página del bot.`;
+      case "fr":
+        return `Discord a refusé le jeton de ce bot, donc rien n’est envoyé avant que vous en colliez un nouveau. Copiez-le avec Reset Token sur la page du bot.`;
+      case "ja":
+        return `Discord がこのボットのトークンを拒否したため、新しいトークンを貼り付けるまで何も送信されません。ボットのページの Reset Token でコピーしてください。`;
+      case "ko":
+        return `Discord가 이 봇의 토큰을 거부해서 새 토큰을 붙여 넣을 때까지 아무것도 보내지 않아요. 봇 페이지의 Reset Token으로 복사하세요.`;
+      case "pl":
+        return `Discord odrzucił token tego bota, więc nic nie zostanie wysłane, dopóki nie wkleisz nowego. Skopiuj go przyciskiem „Reset Token” na stronie bota.`;
+      case "pt-BR":
+        return `O Discord recusou o token deste bot, então nada é enviado até você colar um novo. Copie-o com Reset Token na página do bot.`;
+      case "ru":
+        return `Discord отклонил токен этого бота, поэтому ничего не отправляется, пока вы не вставите новый. Скопируйте его кнопкой Reset Token на странице бота.`;
+      case "vi":
+        return `Discord đã từ chối token của bot này, nên không gì được gửi cho đến khi bạn dán token mới. Hãy sao chép nó bằng Reset Token trên trang của bot.`;
+      case "zh-Hans":
+        return `Discord 拒绝了这个机器人的令牌，在你粘贴新令牌之前不会发送任何内容。请在机器人的页面上用 Reset Token 复制一个。`;
+      case "zh-Hant":
+        return `Discord 拒絕了這個機器人的權杖，在你貼上新權杖之前不會傳送任何內容。請在機器人的頁面上用 Reset Token 複製一個。`;
+      case "en-XA":
+        return `[Ðîšçöŕð ŕéƒûšéð ţĥîš ƀöţ'š ţöķéñ, šö ñöţĥîñĝ îš šéñţ ûñţîļ ýöû þášţé á ñéŵ öñé. Çöþý îţ ŵîţĥ Ŕéšéţ Ţöķéñ öñ ţĥé ƀöţ'š þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Discord refused this bot's token, so nothing is sent until you paste a new one. Copy it with Reset Token on the bot's page.‬`;
+    }
+    return `Discord refused this bot's token, so nothing is sent until you paste a new one. Copy it with Reset Token on the bot's page.`;
+  }
+  function integrationsDiscordTeamWho() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يملك هذا البوت فريق في Discord. أيّ الأعضاء أنت؟`;
+      case "cs":
+        return `Tento bot patří týmu Discord. Který člen jste vy?`;
+      case "de":
+        return `Diesen Bot besitzt ein Discord-Team. Welches Mitglied bist du?`;
+      case "es":
+        return `Un equipo de Discord es dueño de este bot. ¿Qué miembro eres tú?`;
+      case "fr":
+        return `Une équipe Discord possède ce bot. Quel membre êtes-vous ?`;
+      case "ja":
+        return `このボットは Discord のチームが所有しています。あなたはどのメンバーですか？`;
+      case "ko":
+        return `이 봇은 Discord 팀이 소유하고 있어요. 어느 멤버가 본인인가요?`;
+      case "pl":
+        return `Ten bot należy do zespołu Discord. Którym członkiem jesteś ty?`;
+      case "pt-BR":
+        return `Uma equipe do Discord é dona deste bot. Qual membro é você?`;
+      case "ru":
+        return `Этот бот принадлежит команде Discord. Кто из её участников вы?`;
+      case "vi":
+        return `Một nhóm Discord sở hữu bot này. Bạn là thành viên nào?`;
+      case "zh-Hans":
+        return `这个机器人属于一个 Discord 团队。哪位成员是你？`;
+      case "zh-Hant":
+        return `這個機器人屬於一個 Discord 團隊。哪位成員是你？`;
+      case "en-XA":
+        return `[Å Ðîšçöŕð ţéáɱ öŵñš ţĥîš ƀöţ. Ŵĥîçĥ ɱéɱƀéŕ îš ýöû? ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A Discord team owns this bot. Which member is you?‬`;
+    }
+    return `A Discord team owns this bot. Which member is you?`;
+  }
+  function integrationsDiscordTeamWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصل الرسائل التي يرسلها الطاقم إليك إلى الرسائل المباشرة لذلك العضو.`;
+      case "cs":
+        return `Zprávy, které vám posádka pošle, přijdou do přímých zpráv tohoto člena.`;
+      case "de":
+        return `Nachrichten, die die Crew dir schickt, gehen an die Direktnachrichten dieses Mitglieds.`;
+      case "es":
+        return `Los mensajes que te envía la tripulación llegan a los mensajes directos de ese miembro.`;
+      case "fr":
+        return `Les messages que l’équipage vous envoie arrivent dans les messages privés de ce membre.`;
+      case "ja":
+        return `乗組員からあなたへのメッセージは、そのメンバーのダイレクトメッセージに届きます。`;
+      case "ko":
+        return `선원들이 보내는 메시지는 그 멤버의 다이렉트 메시지로 가요.`;
+      case "pl":
+        return `Wiadomości, które wysyła ci załoga, trafiają do wiadomości prywatnych tego członka.`;
+      case "pt-BR":
+        return `As mensagens que a tripulação envia a você vão para as mensagens diretas desse membro.`;
+      case "ru":
+        return `Сообщения, которые экипаж отправляет вам, приходят в личные сообщения этого участника.`;
+      case "vi":
+        return `Tin nhắn thủy thủ đoàn gửi cho bạn sẽ đến tin nhắn trực tiếp của thành viên đó.`;
+      case "zh-Hans":
+        return `船员发给你的消息会发到该成员的私信中。`;
+      case "zh-Hant":
+        return `船員傳給你的訊息會送到該成員的私人訊息中。`;
+      case "en-XA":
+        return `[Ṁéššáĝéš ţĥé çŕéŵ šéñðš ţö ýöû ĝö ţö ţĥáţ ɱéɱƀéŕ'š ðîŕéçţ ɱéššáĝéš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Messages the crew sends to you go to that member's direct messages.‬`;
+    }
+    return `Messages the crew sends to you go to that member's direct messages.`;
+  }
+  function integrationsDiscordTokenField() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز وصول البوت`;
+      case "cs":
+        return `Token bota`;
+      case "de":
+        return `Bot-Token`;
+      case "es":
+        return `Token del bot`;
+      case "fr":
+        return `Jeton du bot`;
+      case "ja":
+        return `ボットトークン`;
+      case "ko":
+        return `봇 토큰`;
+      case "pl":
+        return `Token bota`;
+      case "pt-BR":
+        return `Token do bot`;
+      case "ru":
+        return `Токен бота`;
+      case "vi":
+        return `Token bot`;
+      case "zh-Hans":
+        return `机器人令牌`;
+      case "zh-Hant":
+        return `機器人權杖`;
+      case "en-XA":
+        return `[Ɓöţ ţöķéñ ~~~]`;
+      case "ar-XB":
+        return `‮Bot token‬`;
+    }
+    return `Bot token`;
+  }
+  function integrationsDiscordTokenLabel(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز وصول البوت ${name}`;
+      case "cs":
+        return `Token bota ${name}`;
+      case "de":
+        return `Bot-Token von ${name}`;
+      case "es":
+        return `Token del bot ${name}`;
+      case "fr":
+        return `Jeton du bot ${name}`;
+      case "ja":
+        return `${name} のボットトークン`;
+      case "ko":
+        return `${name} 봇 토큰`;
+      case "pl":
+        return `Token bota ${name}`;
+      case "pt-BR":
+        return `Token do bot ${name}`;
+      case "ru":
+        return `Токен бота ${name}`;
+      case "vi":
+        return `Token bot ${name}`;
+      case "zh-Hans":
+        return `${name} 的机器人令牌`;
+      case "zh-Hant":
+        return `${name} 的機器人權杖`;
+      case "en-XA":
+        return `[${name} ƀöţ ţöķéñ ~~~~]`;
+      case "ar-XB":
+        return `${name}‮ bot token‬`;
+    }
+    return `${name} bot token`;
+  }
+  function integrationsDiscordTokenRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفض Discord رمز الوصول هذا. انسخ رمزًا جديدًا بزر Reset Token في صفحة البوت.`;
+      case "cs":
+        return `Discord ten token odmítl. Zkopírujte nový pomocí „Reset Token“ na stránce bota.`;
+      case "de":
+        return `Discord hat dieses Token abgelehnt. Kopier mit Reset Token auf der Seite des Bots ein neues.`;
+      case "es":
+        return `Discord rechazó ese token. Copia uno nuevo con Reset Token en la página del bot.`;
+      case "fr":
+        return `Discord a refusé ce jeton. Copiez-en un nouveau avec Reset Token sur la page du bot.`;
+      case "ja":
+        return `Discord がそのトークンを拒否しました。ボットのページの Reset Token で新しいトークンをコピーしてください。`;
+      case "ko":
+        return `Discord가 그 토큰을 거부했어요. 봇 페이지의 Reset Token으로 새 토큰을 복사하세요.`;
+      case "pl":
+        return `Discord odrzucił ten token. Skopiuj nowy przyciskiem „Reset Token” na stronie bota.`;
+      case "pt-BR":
+        return `O Discord recusou esse token. Copie um novo com Reset Token na página do bot.`;
+      case "ru":
+        return `Discord отклонил этот токен. Скопируйте новый кнопкой Reset Token на странице бота.`;
+      case "vi":
+        return `Discord đã từ chối token đó. Hãy sao chép token mới bằng Reset Token trên trang của bot.`;
+      case "zh-Hans":
+        return `Discord 拒绝了这个令牌。请在机器人的页面上用 Reset Token 复制一个新的。`;
+      case "zh-Hant":
+        return `Discord 拒絕了這個權杖。請在機器人的頁面上用 Reset Token 複製一個新的。`;
+      case "en-XA":
+        return `[Ðîšçöŕð ŕéƒûšéð ţĥáţ ţöķéñ. Çöþý á ñéŵ öñé ŵîţĥ Ŕéšéţ Ţöķéñ öñ ţĥé ƀöţ'š þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Discord refused that token. Copy a new one with Reset Token on the bot's page.‬`;
+    }
+    return `Discord refused that token. Copy a new one with Reset Token on the bot's page.`;
+  }
+  function integrationsDiscordUnreachable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary الوصول إلى Discord. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.`;
+      case "cs":
+        return `Aplikace Infinitary se nemohla spojit s Discordem. Zkontrolujte připojení k internetu a zkuste to znovu.`;
+      case "de":
+        return `Infinitary konnte Discord nicht erreichen. Prüf die Internetverbindung und versuch es noch einmal.`;
+      case "es":
+        return `Infinitary no pudo conectar con Discord. Revisa la conexión a internet y vuelve a intentarlo.`;
+      case "fr":
+        return `Infinitary n’a pas pu joindre Discord. Vérifiez la connexion Internet et réessayez.`;
+      case "ja":
+        return `Infinitary は Discord に接続できませんでした。インターネット接続を確認して、もう一度お試しください。`;
+      case "ko":
+        return `Infinitary가 Discord에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요.`;
+      case "pl":
+        return `Infinitary nie mogło połączyć się z Discordem. Sprawdź połączenie z internetem i spróbuj ponownie.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu acessar o Discord. Verifique a conexão com a internet e tente de novo.`;
+      case "ru":
+        return `Infinitary не удалось связаться с Discord. Проверьте подключение к интернету и попробуйте ещё раз.`;
+      case "vi":
+        return `Infinitary không kết nối được với Discord. Hãy kiểm tra kết nối internet và thử lại.`;
+      case "zh-Hans":
+        return `Infinitary 无法连接 Discord。请检查网络连接后重试。`;
+      case "zh-Hant":
+        return `Infinitary 無法連線到 Discord。請檢查網路連線後再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáçĥ Ðîšçöŕð. Çĥéçķ ţĥé îñţéŕñéţ çöññéçţîöñ áñð ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not reach Discord. Check the internet connection and try again.‬`;
+    }
+    return `Infinitary could not reach Discord. Check the internet connection and try again.`;
+  }
+  function integrationsDiscordUseLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بوت Discord`;
+      case "cs":
+        return `Bot Discord`;
+      case "de":
+        return `Discord-Bot`;
+      case "es":
+        return `Bot de Discord`;
+      case "fr":
+        return `Bot Discord`;
+      case "ja":
+        return `Discord ボット`;
+      case "ko":
+        return `Discord 봇`;
+      case "pl":
+        return `Bot Discord`;
+      case "pt-BR":
+        return `Bot do Discord`;
+      case "ru":
+        return `Бот Discord`;
+      case "vi":
+        return `Bot Discord`;
+      case "zh-Hans":
+        return `Discord 机器人`;
+      case "zh-Hant":
+        return `Discord 機器人`;
+      case "en-XA":
+        return `[Ðîšçöŕð ƀöţ ~~~~]`;
+      case "ar-XB":
+        return `‮Discord bot‬`;
+    }
+    return `Discord bot`;
+  }
+  function integrationsDiscordUseOperation(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إرسال طلب واحد إلى Discord باسم ${name}`;
+      case "cs":
+        return `Odeslat jeden požadavek do Discordu jako ${name}`;
+      case "de":
+        return `Eine Anfrage als ${name} an Discord senden`;
+      case "es":
+        return `Enviar una solicitud a Discord como ${name}`;
+      case "fr":
+        return `Envoyer une requête à Discord en tant que ${name}`;
+      case "ja":
+        return `${name} として Discord にリクエストを 1 件送信`;
+      case "ko":
+        return `${name} 이름으로 Discord에 요청 1건 보내기`;
+      case "pl":
+        return `Wyślij jedno żądanie do Discorda jako ${name}`;
+      case "pt-BR":
+        return `Enviar uma solicitação ao Discord como ${name}`;
+      case "ru":
+        return `Отправить один запрос в Discord от имени ${name}`;
+      case "vi":
+        return `Gửi một yêu cầu tới Discord với tư cách ${name}`;
+      case "zh-Hans":
+        return `以 ${name} 的身份向 Discord 发送一个请求`;
+      case "zh-Hant":
+        return `以 ${name} 的身分向 Discord 傳送一個請求`;
+      case "en-XA":
+        return `[Šéñð öñé ŕéǫûéšţ ţö Ðîšçöŕð áš ${name} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Send one request to Discord as ‬${name}`;
+    }
+    return `Send one request to Discord as ${name}`;
+  }
+  function integrationsDiscordUseReason(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجيب ${name} عن إجراء في Discord`;
+      case "cs":
+        return `${name} odpovídá na akci Discordu`;
+      case "de":
+        return `${name} beantwortet eine Discord-Aktion`;
+      case "es":
+        return `${name} responde a una acción de Discord`;
+      case "fr":
+        return `${name} répond à une action Discord`;
+      case "ja":
+        return `${name} が Discord の操作に応答`;
+      case "ko":
+        return `${name}이(가) Discord 동작에 응답`;
+      case "pl":
+        return `${name} odpowiada na działanie Discorda`;
+      case "pt-BR":
+        return `${name} responde a uma ação do Discord`;
+      case "ru":
+        return `${name} отвечает на действие Discord`;
+      case "vi":
+        return `${name} trả lời một thao tác Discord`;
+      case "zh-Hans":
+        return `${name} 回应一个 Discord 操作`;
+      case "zh-Hant":
+        return `${name} 回應一個 Discord 操作`;
+      case "en-XA":
+        return `[${name} áñšŵéŕš á Ðîšçöŕð áçţîöñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ answers a Discord action‬`;
+    }
+    return `${name} answers a Discord action`;
+  }
+  function integrationsDiscordUseResult() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجابة Discord`;
+      case "cs":
+        return `Odpověď Discordu`;
+      case "de":
+        return `Antwort von Discord`;
+      case "es":
+        return `La respuesta de Discord`;
+      case "fr":
+        return `La réponse de Discord`;
+      case "ja":
+        return `Discord の応答`;
+      case "ko":
+        return `Discord의 응답`;
+      case "pl":
+        return `Odpowiedź Discorda`;
+      case "pt-BR":
+        return `A resposta do Discord`;
+      case "ru":
+        return `Ответ Discord`;
+      case "vi":
+        return `Câu trả lời của Discord`;
+      case "zh-Hans":
+        return `Discord 的回应`;
+      case "zh-Hant":
+        return `Discord 的回應`;
+      case "en-XA":
+        return `[Ðîšçöŕð'š áñšŵéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Discord's answer‬`;
+    }
+    return `Discord's answer`;
+  }
   function integrationsForgeSignInKeyLabel(input2) {
     const account = input2.account;
     const name = input2.name;
@@ -314668,6 +316742,65 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsConnectOfferNotNow,
     integrationsConnectOfferOpen,
     integrationsConnectOfferTitle,
+    integrationsDiscordActionDelete,
+    integrationsDiscordActionEdit,
+    integrationsDiscordActionListChannels,
+    integrationsDiscordActionListPins,
+    integrationsDiscordActionListServers,
+    integrationsDiscordActionListThreads,
+    integrationsDiscordActionReact,
+    integrationsDiscordActionReadMember,
+    integrationsDiscordActionReadMessage,
+    integrationsDiscordActionReadMessages,
+    integrationsDiscordActionSaveAttachment,
+    integrationsDiscordActionSearch,
+    integrationsDiscordActionSend,
+    integrationsDiscordActionStartThread,
+    integrationsDiscordAddToAnother,
+    integrationsDiscordAddToServer,
+    integrationsDiscordAlreadyConnected,
+    integrationsDiscordAnswered,
+    integrationsDiscordBeforeChannels,
+    integrationsDiscordBeforeName,
+    integrationsDiscordBeforeReview,
+    integrationsDiscordChip,
+    integrationsDiscordConnectedTitle,
+    integrationsDiscordDone,
+    integrationsDiscordFileUnreadable,
+    integrationsDiscordKeepToken,
+    integrationsDiscordMessageContentOff,
+    integrationsDiscordNewToken,
+    integrationsDiscordNoSecrets,
+    integrationsDiscordNoServers,
+    integrationsDiscordNoSuchMember,
+    integrationsDiscordOfferBody,
+    integrationsDiscordOfferOpen,
+    integrationsDiscordOpenBotPage,
+    integrationsDiscordOpenPortal,
+    integrationsDiscordOtherBot,
+    integrationsDiscordRemoved,
+    integrationsDiscordServers,
+    integrationsDiscordSetupLead,
+    integrationsDiscordSetupStays,
+    integrationsDiscordSetupStepBot,
+    integrationsDiscordSetupStepCheck,
+    integrationsDiscordSetupStepConnect,
+    integrationsDiscordSetupStepInvite,
+    integrationsDiscordSetupStepPortal,
+    integrationsDiscordSetupStepToken,
+    integrationsDiscordSetupTitle,
+    integrationsDiscordSetupTraining,
+    integrationsDiscordSignedOut,
+    integrationsDiscordTeamWho,
+    integrationsDiscordTeamWhy,
+    integrationsDiscordTokenField,
+    integrationsDiscordTokenLabel,
+    integrationsDiscordTokenRefused,
+    integrationsDiscordUnreachable,
+    integrationsDiscordUseLabel,
+    integrationsDiscordUseOperation,
+    integrationsDiscordUseReason,
+    integrationsDiscordUseResult,
     integrationsForgeSignInKeyLabel,
     integrationsForgeSignInReadOperation,
     integrationsForgeSignInRenewOperation,
@@ -322622,6 +324755,65 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsConnectOfferNotNow": [],
     "integrationsConnectOfferOpen": ["name"],
     "integrationsConnectOfferTitle": ["name"],
+    "integrationsDiscordActionDelete": [],
+    "integrationsDiscordActionEdit": [],
+    "integrationsDiscordActionListChannels": [],
+    "integrationsDiscordActionListPins": [],
+    "integrationsDiscordActionListServers": [],
+    "integrationsDiscordActionListThreads": [],
+    "integrationsDiscordActionReact": [],
+    "integrationsDiscordActionReadMember": [],
+    "integrationsDiscordActionReadMessage": [],
+    "integrationsDiscordActionReadMessages": [],
+    "integrationsDiscordActionSaveAttachment": [],
+    "integrationsDiscordActionSearch": [],
+    "integrationsDiscordActionSend": [],
+    "integrationsDiscordActionStartThread": [],
+    "integrationsDiscordAddToAnother": [],
+    "integrationsDiscordAddToServer": [],
+    "integrationsDiscordAlreadyConnected": ["name"],
+    "integrationsDiscordAnswered": ["status"],
+    "integrationsDiscordBeforeChannels": [],
+    "integrationsDiscordBeforeName": [],
+    "integrationsDiscordBeforeReview": [],
+    "integrationsDiscordChip": [],
+    "integrationsDiscordConnectedTitle": ["name"],
+    "integrationsDiscordDone": [],
+    "integrationsDiscordFileUnreadable": [],
+    "integrationsDiscordKeepToken": [],
+    "integrationsDiscordMessageContentOff": [],
+    "integrationsDiscordNewToken": [],
+    "integrationsDiscordNoSecrets": [],
+    "integrationsDiscordNoServers": [],
+    "integrationsDiscordNoSuchMember": [],
+    "integrationsDiscordOfferBody": ["name"],
+    "integrationsDiscordOfferOpen": [],
+    "integrationsDiscordOpenBotPage": [],
+    "integrationsDiscordOpenPortal": [],
+    "integrationsDiscordOtherBot": ["name"],
+    "integrationsDiscordRemoved": [],
+    "integrationsDiscordServers": ["servers"],
+    "integrationsDiscordSetupLead": [],
+    "integrationsDiscordSetupStays": [],
+    "integrationsDiscordSetupStepBot": [],
+    "integrationsDiscordSetupStepCheck": [],
+    "integrationsDiscordSetupStepConnect": [],
+    "integrationsDiscordSetupStepInvite": [],
+    "integrationsDiscordSetupStepPortal": [],
+    "integrationsDiscordSetupStepToken": [],
+    "integrationsDiscordSetupTitle": [],
+    "integrationsDiscordSetupTraining": [],
+    "integrationsDiscordSignedOut": [],
+    "integrationsDiscordTeamWho": [],
+    "integrationsDiscordTeamWhy": [],
+    "integrationsDiscordTokenField": [],
+    "integrationsDiscordTokenLabel": ["name"],
+    "integrationsDiscordTokenRefused": [],
+    "integrationsDiscordUnreachable": [],
+    "integrationsDiscordUseLabel": [],
+    "integrationsDiscordUseOperation": ["name"],
+    "integrationsDiscordUseReason": ["name"],
+    "integrationsDiscordUseResult": [],
     "integrationsForgeSignInKeyLabel": ["account", "name"],
     "integrationsForgeSignInReadOperation": ["name"],
     "integrationsForgeSignInRenewOperation": ["name"],

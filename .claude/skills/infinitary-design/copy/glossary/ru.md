@@ -53,6 +53,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Blast radius (a change's risk) | Охват | |
 | board column | столбец | "Колонка" already names the rail. |
 | borderless (a game's display mode) | без рамки | As games name it in their display settings. |
+| bot (a Discord bot) | бот | Masculine animate, «бота», «боту». |
 | branch | ветка | Feminine; "main branch" is "основная ветка". |
 | brief (a crewmate's) | постановка задачи | Kept apart from "задание", a job. |
 | bring up to date | обновить, привести в актуальное состояние | Replaces rebase and conflict; "расходится с более новой работой" says what happened. |
@@ -272,6 +273,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Secrets | Секреты | As GitHub's Russian docs name secrets. |
 | Secrets approvals (the phone's Settings row) | Одобрение секретов | Under This phone. |
 | send back (a change out of a batch) | вернуть | "Вернуть с объяснением"; the change "возвращается" to its crewmate. |
+| server (a Discord server) | сервер | Discord's own Russian word, «на сервер». |
 | session (a provider's allowance window, such as Claude's five hours) | сеанс | "лимит на сеанс"; never сессия, and never for a conversation. |
 | Settings | Настройки | Plural, so "Настройки открыты". |
 | Sharing (Settings section) | Общий доступ | As macOS Russian names Sharing. |
@@ -309,6 +311,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | this computer | этот компьютер | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Этот телефон; Этот iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | переписка | Kept apart from "ветка", a branch. |
+| token (a Discord bot's) | токен | «токен бота»; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | токен | Only in the custom API form; "токены" also for counted model tokens. |
 | top bar | верхняя панель | "на верхней панели". |
 | turn (a first mate's or crewmate's) | ход | "Шаг" stays for a step. |

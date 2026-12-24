@@ -2503,6 +2503,65 @@ integrationsConnectOfferButton
 integrationsConnectOfferNotNow		
 integrationsConnectOfferOpen	name	
 integrationsConnectOfferTitle	name	
+integrationsDiscordActionDelete		
+integrationsDiscordActionEdit		
+integrationsDiscordActionListChannels		
+integrationsDiscordActionListPins		
+integrationsDiscordActionListServers		
+integrationsDiscordActionListThreads		
+integrationsDiscordActionReact		
+integrationsDiscordActionReadMember		
+integrationsDiscordActionReadMessage		
+integrationsDiscordActionReadMessages		
+integrationsDiscordActionSaveAttachment		
+integrationsDiscordActionSearch		
+integrationsDiscordActionSend		
+integrationsDiscordActionStartThread		
+integrationsDiscordAddToAnother		
+integrationsDiscordAddToServer		
+integrationsDiscordAlreadyConnected	name	
+integrationsDiscordAnswered	status	
+integrationsDiscordBeforeChannels		
+integrationsDiscordBeforeName		
+integrationsDiscordBeforeReview		
+integrationsDiscordChip		
+integrationsDiscordConnectedTitle	name	
+integrationsDiscordDone		
+integrationsDiscordFileUnreadable		
+integrationsDiscordKeepToken		
+integrationsDiscordMessageContentOff		
+integrationsDiscordNewToken		
+integrationsDiscordNoSecrets		
+integrationsDiscordNoServers		
+integrationsDiscordNoSuchMember		
+integrationsDiscordOfferBody	name	
+integrationsDiscordOfferOpen		
+integrationsDiscordOpenBotPage		
+integrationsDiscordOpenPortal		
+integrationsDiscordOtherBot	name	
+integrationsDiscordRemoved		
+integrationsDiscordServers	servers	
+integrationsDiscordSetupLead		
+integrationsDiscordSetupStays		
+integrationsDiscordSetupStepBot		
+integrationsDiscordSetupStepCheck		
+integrationsDiscordSetupStepConnect		
+integrationsDiscordSetupStepInvite		
+integrationsDiscordSetupStepPortal		
+integrationsDiscordSetupStepToken		
+integrationsDiscordSetupTitle		
+integrationsDiscordSetupTraining		
+integrationsDiscordSignedOut		
+integrationsDiscordTeamWho		
+integrationsDiscordTeamWhy		
+integrationsDiscordTokenField		
+integrationsDiscordTokenLabel	name	
+integrationsDiscordTokenRefused		
+integrationsDiscordUnreachable		
+integrationsDiscordUseLabel		
+integrationsDiscordUseOperation	name	
+integrationsDiscordUseReason	name	
+integrationsDiscordUseResult		
 integrationsForgeSignInKeyLabel	account,name	
 integrationsForgeSignInReadOperation	name	
 integrationsForgeSignInRenewOperation	name	

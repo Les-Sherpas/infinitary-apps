@@ -39,6 +39,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | backlog | backlog | Common in Brazilian software teams. |
 | batch | lote | "solicitação de pull em lote", "verificação em lote". |
 | borderless (a game's display mode) | sem bordas | As games name it in their display settings. |
+| bot (a Discord bot) | bot | Masculine, “o bot”; Discord's own word. |
 | branch | branch | GitHub's Portuguese docs keep "branch"; masculine ("o branch principal"). |
 | bring up to date | atualizar | Replaces rebase and conflict; "não foi possível atualizá-la". |
 | browser | navegador | |
@@ -239,6 +240,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Secrets | Segredos | The Settings section's name. |
 | Secrets approvals (the phone's Settings row) | Aprovações de Segredos | Under This phone. |
 | send back (a change out of a batch) | devolver | "Devolver com um motivo"; the change "volta" to its crewmate. |
+| server (a Discord server) | servidor | Discord's own Brazilian word. |
 | server, address (a custom API's) | servidor, endereço | Said only where English names the person's own server and its address. |
 | session (avoided in sentences) | conversa | "sessão" survives only as the crewmate's log name and a search word. |
 | Settings | Ajustes | Follows Apple's Brazilian Portuguese; macOS's own is "Ajustes do Sistema". |
@@ -271,6 +273,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | this computer | este computador | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Este celular; Este iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | conversa | "conversa do cartão". |
+| token (a Discord bot's) | token | “o token do bot”; kept because the person copies it with Discord's Reset Token button. |
 | token, credential (avoided) | login, chave | "tokens" stays only where it means billed model text. |
 | top bar | barra superior | |
 | turn (one answer a model serves) | turno | “atender este turno”. |

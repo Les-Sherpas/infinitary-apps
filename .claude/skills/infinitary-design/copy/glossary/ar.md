@@ -49,6 +49,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | batch / batch run | دفعة / تشغيل الدفعة | Matches "طلب سحب مجمّع" and "فحص الدفعة". |
 | board (task board) | لوح المهام | "لوح" kept apart from "لوحة" (panel). |
 | borderless (a game's display mode) | بلا حدود | As games name it in their display settings. |
+| bot (a Discord bot) | بوت | Masculine, «البوت»; the word Arabic Discord communities use. |
 | branch | فرع | "الفرع الرئيسي" for the main branch. |
 | bring up to date | تحديثه بآخر التغييرات | Said in place of rebase; neither rebase nor conflict is named as a term. |
 | builder (the crewmate whose change a review reads) | من بنى التغيير | The crewmate whose change a review reads; "مزوّد من بنى التغيير". |
@@ -257,6 +258,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Secrets | الأسرار | |
 | Secrets approvals (the phone's Settings row) | موافقات الأسرار | Under This phone. |
 | send back (a change out of a batch) | إرجاع | A verbal noun on the button ("إرجاع مع ذكر السبب"). |
+| server (a Discord server) | خادم | Plural «الخوادم»; a Discord community, never a computer of the person's. |
 | server (a model API server) | الخادم | Only for the custom API form, where the person types a server address; a computer is still never "خادم". |
 | session, transcript (never said) | المحادثة | |
 | Set by your organization (Settings → General) | مضبوط من مؤسستك |  |
@@ -292,6 +294,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | this computer | هذا الحاسوب | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | هذا الهاتف; جهاز iPad هذا | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | السلسلة | |
+| token (a Discord bot's) | رمز الوصول | «رمز وصول البوت», matching the custom API's word; Discord's Reset Token button stays English. |
 | token (a sign-in token a command prints) | رمز الوصول | Only in the custom API form ("أمر رمز الوصول"), kept apart from "رموز" for counted model tokens. |
 | token, credential (never said) | تسجيل الدخول | "رموز" appears only for counted model tokens in Usage. |
 | top bar | الشريط العلوي | |

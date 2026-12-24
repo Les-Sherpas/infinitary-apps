@@ -43,6 +43,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | batch (your approved changes, combined) | 批次 | As in 批次檢查 and 批次 pull request. |
 | batched pull request | 批次 pull request | Taiwan writes 批次, not 批量. |
 | borderless (a game's display mode) | 無邊框 | As games name it in their display settings. |
+| bot (a Discord bot) | 機器人 | Discord's own Traditional Chinese word. |
 | branch | 分支 | Standard. |
 | bring up to date | 更新到最新 | Avoids 重定基底 (rebase) and does not lean on 衝突 alone; 衝突 appears only where English says "conflicts". |
 | budget (an account's spending budget) | 預算 / 支出預算 | An amount in US dollars per day, week or month; kept apart from 額度 (a plan's allowance). |
@@ -252,6 +253,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Secrets approvals (the phone's Settings row) | 機密核准 | Under This phone. |
 | send back (a change out of a batch) | 退回 | |
 | server (a custom API's) | 伺服器 | Taiwan's word; 服務器 is mainland. |
+| server (a Discord server) | 伺服器 | Discord's own word for a community, never a computer of the person's. |
 | session, transcript (never said) | 對話 | Never 工作階段 or 逐字稿. |
 | Set by your organization (Settings → General) | 由你的組織設定 | The section a managed computer shows. |
 | Settings | 設定 | Taiwan's word; 設置 is mainland. |
@@ -294,6 +296,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | thread (a card's) | 討論串 | Taiwan's forum word for a thread. |
 | token (a collector's) | 權杖 | What a headers command prints for the collector. |
 | token (a custom API's token command) | 權杖 | Microsoft Taiwan's word, only on that form; model sizes stay "token" as on the usage line. |
+| token (a Discord bot's) | 權杖 | 機器人權杖, matching the custom API's 權杖; Discord's Reset Token button stays English. |
 | token, credential (never said for a sign-in) | 登入 | Billable tokens on the usage line stay as token, as in English. |
 | top bar | 頂端列 | The bar across the top of the window. |
 | turn (one answer a model serves) | 一輪 | 「處理這一輪」. |

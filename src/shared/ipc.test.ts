@@ -719,6 +719,7 @@ describe("ipc contract", () => {
       "inf:integrations:check",
       "inf:integrations:client",
       "inf:integrations:configure",
+      "inf:integrations:discord",
       "inf:integrations:forget-place",
       "inf:integrations:group-rule",
       "inf:integrations:inbox-link",

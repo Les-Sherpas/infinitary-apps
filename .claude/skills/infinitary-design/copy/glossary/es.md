@@ -43,6 +43,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | backlog | pendientes | |
 | batch (your approved changes, combined) | lote | As in "la comprobación del lote"; masculine. |
 | borderless (a game's display mode) | sin bordes | As games name it in their display settings. |
+| bot (a Discord bot) | bot | Masculine, «el bot»; Discord's own word. |
 | branch | rama | GitHub's Spanish docs say "rama"; "la rama principal". |
 | bring up to date | poner al día | "lo haya puesto al día"; used where English says rebase or resolve a conflict. |
 | builder (the crewmate whose change a review reads) | quien construyó el cambio | The crewmate whose change a review reads; "el proveedor de quien construyó el cambio". |
@@ -241,6 +242,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Secrets | Secretos | |
 | Secrets approvals (the phone's Settings row) | Aprobaciones de Secretos | Under This phone. |
 | send back (a change out of a batch) | devolver | "Devolver con un motivo". |
+| server (a Discord server) | servidor | Discord's own Spanish word. |
 | server, address (a custom API's) | servidor, dirección | Said only where English names the person's own server and its address. |
 | session, transcript (never said) | conversación, notas | |
 | Set by your organization (Settings → General) | Establecido por tu organización |  |
@@ -274,6 +276,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | this computer | esta computadora | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Este teléfono; Este iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | hilo | |
+| token (a Discord bot's) | token | «el token del bot»; kept because the person copies it with Discord's Reset Token button. |
 | token, credential (never said) | inicio de sesión, clave | "tokens facturables" stays only where English names billable tokens. |
 | top bar | barra superior | |
 | turn (one answer a model serves) | turno | «atender este turno». |

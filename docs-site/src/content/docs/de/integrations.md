@@ -22,6 +22,8 @@ source:
     "ac4e0d07820e5b76"
   "#x":
     "54d206328fd43375"
+  "#discord":
+    "8c3f46c347df98f4"
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
@@ -310,6 +312,37 @@ Was dein erster Offizier und deine Crew von X lesen, bleibt 30 Tage in ihren ges
 Für ein weiteres X-Konto drück **X** noch einmal, lass **Die App, die X verwendet** ausgewählt und gib seiner Zeile einen anderen Namen.
 Das Entfernen einer Zeile für X vergisst ihre Anmeldung; X behält den Zugriff deiner App, bis du ihn bei den verbundenen Apps von X entfernst, die der Tab dir zu öffnen anbietet.
 Dein erster Offizier kann dir X auch auf einer Karte anbieten: ihr **Integrationen öffnen** öffnet diese Einrichtung, und nichts beginnt, bevor du **Verbinden** drückst.
+
+#### Discord {#discord}
+
+**Discord** neben **X** verbindet Discord über einen Bot, den du im Developer Portal von Discord erstellst, denn anders lässt Discord eine App wie Infinitary nicht herein.
+Eine Zeile für Discord deckt jeden Server ab, auf dem der Bot ist.
+
+1. Drück **Discord**; es öffnet sich **Discord über einen eigenen Bot verbinden**.
+2. Drück **Developer Portal öffnen**, melde dich bei Discord an, drück **New Application** und gib ihr einen Namen.
+3. Schalt auf der Seite **Bot** der Anwendung **Message Content Intent** ein, schalt **Public Bot** aus und speicher die Änderungen.
+4. Drück auf derselben Seite **Reset Token** und kopier dann das Token in die Einrichtung.
+5. Drück **Verbinden**. Infinitary prüft das Token bei Discord.
+6. Drück **Zu einem Server hinzufügen**, wähl einen Server und drück **Authorize**. Um einen Bot hinzuzufügen, brauchst du auf diesem Server die Berechtigung **Manage Server**.
+7. Drück **Jetzt prüfen**, um die Server des Bots aufzulisten, dann **Fertig**.
+
+Infinitary bewahrt das Token in [Geheimnisse](/de/secrets/) auf und sendet es nur an Discord; dein erster Offizier und deine Crew sehen es nie.
+Solange **Message Content Intent** aus ist, liest der Bot Nachrichten ohne ihren Text, und die Einrichtung und die Zeile sagen das mit **Seite des Bots öffnen**.
+Der Bot postet unter seinem eigenen Namen, nie unter deinem, und liest nur die Kanäle, in die ein Server ihn lässt.
+Seine Einladung verlangt keine Einstellungen für Moderation, Rollen, Kanäle oder Server, deshalb können dein erster Offizier und deine Crew nichts davon tun.
+
+Dein erster Offizier und deine Crew erreichen diese Aktionen von Discord: zum Lesen die Server und die Kanäle auflisten, die der Bot sehen kann, Nachrichten lesen, eine Nachricht über ihren Link, Threads, angeheftete Nachrichten und ein Mitglied, die Nachrichten eines Servers durchsuchen und einen Anhang als Datei speichern; zum Senden eine Nachricht, eine Antwort oder eine Nachricht in deinen eigenen Direktnachrichten posten und einen Thread starten; und zum Ändern eine Reaktion hinzufügen, die eigene Nachricht des Bots bearbeiten und sie löschen.
+**Für diese Aufgabe erlauben** und **Hier immer erlauben** für einen Post gelten für diesen einen Kanal, Posten in einem anderen Kanal fragt dich also wieder.
+Das Löschen einer Nachricht fragt dich jedes Mal.
+Ein Post pingt nur die Mitglieder, die er nennt, und nie @everyone, @here oder eine Rolle.
+Deine Direktnachrichten sind die des Besitzers der Anwendung; wenn ein Discord-Team die Anwendung besitzt, fragt die Zeile, welches Mitglied du bist.
+Der Bot kann dir nur direkt schreiben, solange ihr einen Server teilt und du Direktnachrichten von Mitgliedern dieses Servers erlaubst, in den **Privatsphäreeinstellungen** des Servers in Discord.
+Discord verbietet, ohne seine Erlaubnis ein KI-Modell mit dem Text von Nachrichten zu trainieren; womit dein KI-Anbieter trainiert, bestimmen dessen eigene Bedingungen.
+Wenn Discord Infinitary bittet, langsamer zu machen, wartet diese Aktion so lange, wie Discord sagt, bevor sie wieder läuft.
+Wenn Discord das Token nicht mehr annimmt, sagt die Zeile **muss neu angemeldet werden**; füg in der Zeile ein neues Token von **Reset Token** ein.
+Für einen weiteren Bot drück **Discord** noch einmal.
+Das Entfernen einer Zeile für Discord vergisst ihr Token; das Token funktioniert weiter, bis du es zurücksetzt oder die Anwendung im Developer Portal löschst, das der Tab dir zu öffnen anbietet.
+Dein erster Offizier kann dir Discord auch auf einer Karte anbieten: ihr **Integrationen öffnen** öffnet diese Einrichtung, und nichts beginnt, bevor du **Verbinden** drückst.
 
 #### Ein Server, der eine eigene App braucht {#a-server-that-needs-an-app-of-your-own}
 

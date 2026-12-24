@@ -312,6 +312,15 @@ Removing the first account in a newer build while another stays leaves the root 
 Rules, approvals and message cursors name the account's connection id, `google` or `google-<slot>`; an older build runs the ones naming `google`, and a rule naming another account waits there as for a removed integration (`docs/automation.md`).
 No database migration or saved-data format revision is needed.
 
+## Discord bots
+
+Each Discord bot is an entry in a file of its own, `integrations/discord.json`, which an older build never reads, so it shows no Discord row (`docs/integrations.md`, "Discord").
+The home reads the file once when it starts, off the main thread, and is its only writer, so later reads come from memory and each write lands in the order it was made.
+The file holds the bot's ids and name, its owner or team, its servers and whether Discord refused its token; the token itself is a hidden Secrets entry the file names by reference, and an older build leaves that entry alone.
+Its settings and approvals use the files every connection uses, under its connection id, `discord` or `discord-<n>`, in their existing shapes; an older build treats the bot as a removed connection and drops its approvals, so a newer build asks for those again.
+A file that is there but cannot be read whole, damaged or written by a newer build with a field this one does not know, shows no Discord row and is never written over: Connect fails while it cannot be read, so no other bot's row is lost and no token is left behind in Secrets.
+No database migration or saved-data format revision is needed.
+
 ## The reporting connection
 
 The reporting connection saves `<userData>/usage-connection.json` (`docs/usage-report.md`, "The person's reporting connection"): the address, its network class, the format, `protocol: "grpc"` only over gRPC, each header's name and Secrets reference, never a value, and `words: true` only while prompts and replies are on.

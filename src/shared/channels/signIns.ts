@@ -37,6 +37,7 @@ import {
   integrationAddHowSchema,
   integrationClientFileSchema,
   integrationConfigureSchema,
+  integrationDiscordRequestSchema,
   integrationEffectSchema,
   integrationIdSchema,
   integrationKindSchema,
@@ -600,6 +601,18 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([integrationKindSchema, z.strictObject({ add: z.boolean() })]),
+    response: z
+      .object({ id: integrationIdSchema.optional(), view: integrationsViewSchema })
+      .strict(),
+  },
+  // A Discord bot from its token, a new token for its row, or which team
+  // member is the person (docs/integrations.md, "Discord"). The token goes
+  // into Secrets, and the answer never carries it.
+  "inf:integrations:discord": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([integrationDiscordRequestSchema]),
     response: z
       .object({ id: integrationIdSchema.optional(), view: integrationsViewSchema })
       .strict(),

@@ -41,6 +41,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | batch (your approved changes, combined) | 일괄 끌어오기 요청 | The batch is named by its pull request; 배치 is avoided as jargon |
 | batch / batch run | 일괄 실행 | Matches 일괄 끌어오기 요청 and 일괄 검사 |
 | borderless (a game's display mode) | 테두리 없음 | As games name it in their display settings. |
+| bot (a Discord bot) | 봇 | Discord's own Korean word; 봇 토큰 for its token. |
 | branch | 분기 | GitHub's Korean docs say 분기; the main branch is 기본 분기 |
 | bring up to date | 최신 상태로 맞추다 | Replaces rebase and conflict; "conflicts with newer work" is 더 새로운 작업과 겹쳐요 |
 | budget (an account's spending budget) | 예산, 지출 예산 | An amount in US dollars per day, week or month; the menu item and command say 지출 예산. Kept apart from 사용 한도 (a plan's allowance). |
@@ -246,6 +247,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Secrets | 비밀 정보 | |
 | Secrets approvals (the phone's Settings row) | 비밀 정보 승인 | Under This phone. |
 | send back (a change out of a batch) | 돌려보내다 | 이유와 함께 돌려보내기 |
+| server (a Discord server) | 서버 | Discord's own Korean word. |
 | session, transcript | (not used) | 대화 instead |
 | Set by your organization | 조직에서 설정함 | Settings → General's heading on a managed computer. |
 | Settings | 설정 | |
@@ -276,6 +278,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | this computer | 이 컴퓨터 | Also replaces "this machine". Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | 이 휴대폰; 이 iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread | 스레드 | |
+| token (a Discord bot's) | 토큰 | 봇 토큰, the value Discord's Reset Token button gives. |
 | token (a sign-in token a command prints) | 토큰 | Only in the custom API form, where the person enters a "token command"; elsewhere 로그인 or 키 |
 | token, OAuth, credential | (not used) | 로그인 or 키 instead; "billable tokens" stays 토큰 where English names them |
 | top bar | 상단 막대 | The bar across the top of the window. |

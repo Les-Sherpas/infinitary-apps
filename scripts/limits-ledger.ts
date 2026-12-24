@@ -645,6 +645,17 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     },
     MCP_LOOPBACK_PORT_MAX: physical("no port is higher; the refusal names 1024 to 65535"),
   },
+  // A Discord attachment is held whole in the core's memory between Discord and the hand-over folder.
+  "src/core/integrations/providers/discord/discordActions.ts": {
+    ATTACHMENT_MAX: physical(
+      "save_attachment refuses a larger file before fetching it, in words that ask the captain to download it from Discord",
+    ),
+  },
+  // Discord's own API: a bot's message holds at most 2,000 characters, and one read of a channel lists at most 100.
+  "src/shared/discord.ts": {
+    DISCORD_MESSAGE_MAX: outside("the crew splits longer words into several messages"),
+    DISCORD_READ_MAX: outside("the crew reads further with before, after or around"),
+  },
   "src/core/integrations/providers/mcp/store.ts": {
     SCOPE_MAX: outside(
       "an older build rejects a sign-ins file holding a longer scope; a longer granted scope is left out of the saved record, and the sign-in is kept and works",
