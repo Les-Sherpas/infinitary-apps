@@ -383,10 +383,17 @@ jobs:
         if: inputs.source_commit && !inputs.device
         with:
           node-version: 24
+      # A commit whose phone checks an earlier release run passed deals no job: the upload job takes no rerun, so a
+      # release that failed after its checks is requested again (docs/ios.md, "TestFlight releases").
       - id: release-select
         name: Deal the phone release's every part into jobs
         if: inputs.source_commit && !inputs.device
+        env:
+          SOURCE_COMMIT: ${{ inputs.source_commit }}
+          RUNS_TOKEN: ${{ github.token }}
         run: |
+          passed="$(node scripts/phone-release-passed.ts)"
+          if [ -n "$passed" ]; then echo 'jobs=[]' >> "$GITHUB_OUTPUT"; exit 0; fi
           node scripts/affected-phone.ts --request --base HEAD --coverage "" > "$RUNNER_TEMP/phone-release-jobs.txt"
           grep '^jobs=' "$RUNNER_TEMP/phone-release-jobs.txt" >> "$GITHUB_OUTPUT"
   # Each job's name leads with the caller's trigger (scripts/ci-job-names.mjs).
