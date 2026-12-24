@@ -326909,6 +326909,84 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "wrappedTitleAll": [],
     "wrappedTitleYear": ["year"]
   };
+  const saidTimeSchema = strictObject({ time: number() });
+  const leafFillSchema = union([string(), number(), saidTimeSchema]);
+  const saidPartSchema = strictObject({
+    m: string(),
+    a: record(string(), leafFillSchema).optional()
+  });
+  const saidSchema = strictObject({
+    m: string(),
+    a: record(string(), union([leafFillSchema, saidPartSchema])).optional()
+  });
+  const SAID_LIST = "[list]";
+  function wordList(fills) {
+    const given = fills ?? {};
+    const items = [];
+    for (let at = 0; at < Object.keys(given).length; at++) {
+      const name = given[String(at)];
+      const item = typeof name === "string" ? wordSaid({ m: name }) : void 0;
+      if (item === void 0) return void 0;
+      items.push(item);
+    }
+    return items.length ? formatList(items) : void 0;
+  }
+  const SAID_TALLY = "[tally]";
+  function wordTally(fills) {
+    const given = fills ?? {};
+    const items = [];
+    for (let at = 0; given[String(at)] !== void 0; at++) {
+      const name = given[String(at)];
+      if (typeof name !== "string") return void 0;
+      const lead = `${at}.`;
+      const own2 = Object.entries(given).flatMap(
+        ([key, value]) => key.startsWith(lead) ? [[key.slice(lead.length), value]] : []
+      );
+      const item = wordSaid(own2.length ? { m: name, a: Object.fromEntries(own2) } : { m: name });
+      if (item === void 0) return void 0;
+      items.push(item);
+    }
+    return items.length ? items.join(" · ") : void 0;
+  }
+  const SAID_WORDS = "[words]";
+  // @__NO_SIDE_EFFECTS__
+  function saidPart(m, ...args) {
+    const [a] = args;
+    return a && Object.keys(a).length ? { m, a } : { m };
+  }
+  function isMessage(name) {
+    return Object.hasOwn(MESSAGES, name);
+  }
+  function fillOf(value) {
+    if (typeof value === "string" || typeof value === "number") return value;
+    if ("time" in value) return formatTime(value.time, { hour: "numeric", minute: "2-digit" });
+    if (value.m === SAID_LIST) return wordList(value.a);
+    if (value.m === SAID_TALLY) return wordTally(value.a);
+    return wordSaid(value);
+  }
+  function wordSaid(fact) {
+    if (fact.m === SAID_WORDS) {
+      const words2 = fact.a?.[currentLanguage()] ?? fact.a?.[SOURCE_LANGUAGE];
+      return typeof words2 === "string" ? words2 : void 0;
+    }
+    if (!isMessage(fact.m)) return void 0;
+    const given = fact.a ?? {};
+    const input2 = {};
+    for (const blank of MESSAGE_FILLS[fact.m]) {
+      const value = given[blank];
+      if (value === void 0) return void 0;
+      const filled = fillOf(value);
+      if (filled === void 0) return void 0;
+      input2[blank] = filled;
+    }
+    const word = MESSAGES[fact.m];
+    return word(input2);
+  }
+  function wordedLine(line2) {
+    if (!line2.said) return line2.text;
+    return wordSaid(line2.said) ?? line2.text;
+  }
+  array(strictObject({ text: string(), said: saidSchema }));
   function searchWords(words2) {
     return words2.split(/[,、，]/).map((word) => word.trim()).filter(Boolean);
   }
@@ -329966,84 +330044,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     fileId: string().min(1).max(128)
   });
   _enum(["opened", "revealed", "missing", "failed"]);
-  const saidTimeSchema = strictObject({ time: number() });
-  const leafFillSchema = union([string(), number(), saidTimeSchema]);
-  const saidPartSchema = strictObject({
-    m: string(),
-    a: record(string(), leafFillSchema).optional()
-  });
-  const saidSchema = strictObject({
-    m: string(),
-    a: record(string(), union([leafFillSchema, saidPartSchema])).optional()
-  });
-  const SAID_LIST = "[list]";
-  function wordList(fills) {
-    const given = fills ?? {};
-    const items = [];
-    for (let at = 0; at < Object.keys(given).length; at++) {
-      const name = given[String(at)];
-      const item = typeof name === "string" ? wordSaid({ m: name }) : void 0;
-      if (item === void 0) return void 0;
-      items.push(item);
-    }
-    return items.length ? formatList(items) : void 0;
-  }
-  const SAID_TALLY = "[tally]";
-  function wordTally(fills) {
-    const given = fills ?? {};
-    const items = [];
-    for (let at = 0; given[String(at)] !== void 0; at++) {
-      const name = given[String(at)];
-      if (typeof name !== "string") return void 0;
-      const lead = `${at}.`;
-      const own2 = Object.entries(given).flatMap(
-        ([key, value]) => key.startsWith(lead) ? [[key.slice(lead.length), value]] : []
-      );
-      const item = wordSaid(own2.length ? { m: name, a: Object.fromEntries(own2) } : { m: name });
-      if (item === void 0) return void 0;
-      items.push(item);
-    }
-    return items.length ? items.join(" · ") : void 0;
-  }
-  const SAID_WORDS = "[words]";
-  // @__NO_SIDE_EFFECTS__
-  function saidPart(m, ...args) {
-    const [a] = args;
-    return a && Object.keys(a).length ? { m, a } : { m };
-  }
-  function isMessage(name) {
-    return Object.hasOwn(MESSAGES, name);
-  }
-  function fillOf(value) {
-    if (typeof value === "string" || typeof value === "number") return value;
-    if ("time" in value) return formatTime(value.time, { hour: "numeric", minute: "2-digit" });
-    if (value.m === SAID_LIST) return wordList(value.a);
-    if (value.m === SAID_TALLY) return wordTally(value.a);
-    return wordSaid(value);
-  }
-  function wordSaid(fact) {
-    if (fact.m === SAID_WORDS) {
-      const words2 = fact.a?.[currentLanguage()] ?? fact.a?.[SOURCE_LANGUAGE];
-      return typeof words2 === "string" ? words2 : void 0;
-    }
-    if (!isMessage(fact.m)) return void 0;
-    const given = fact.a ?? {};
-    const input2 = {};
-    for (const blank of MESSAGE_FILLS[fact.m]) {
-      const value = given[blank];
-      if (value === void 0) return void 0;
-      const filled = fillOf(value);
-      if (filled === void 0) return void 0;
-      input2[blank] = filled;
-    }
-    const word = MESSAGES[fact.m];
-    return word(input2);
-  }
-  function wordedLine(line2) {
-    if (!line2.said) return line2.text;
-    return wordSaid(line2.said) ?? line2.text;
-  }
-  array(strictObject({ text: string(), said: saidSchema }));
   function formatDurationShort(ms) {
     const totalMinutes = Math.max(0, Math.round(ms / 6e4));
     const days = Math.floor(totalMinutes / (60 * 24));
@@ -342803,6 +342803,11 @@ ${FRAME_KEYBOARD_SCRIPT}
       actor: _enum(["captain", "firstmate"]).optional(),
       /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
+      /**
+       * That title as a saved fact, for one of the app's own panels, so the line names
+       * the panel in its reader's language (docs/i18n.md, "Saved facts"); `panel` is its English.
+       */
+      panelSaid: saidPartSchema.optional(),
       repoId: string(),
       name: string(),
       delivery: repoDeliverySchema,
@@ -342856,6 +342861,11 @@ ${FRAME_KEYBOARD_SCRIPT}
       actor: _enum(["captain", "firstmate"]).optional(),
       /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
+      /**
+       * That title as a saved fact, for one of the app's own panels, so the line names
+       * the panel in its reader's language (docs/i18n.md, "Saved facts"); `panel` is its English.
+       */
+      panelSaid: saidPartSchema.optional(),
       repoId: string(),
       name: string(),
       runsOn: string().nullable(),
@@ -343081,6 +343091,11 @@ ${FRAME_KEYBOARD_SCRIPT}
       actor: _enum(["captain", "firstmate"]).optional(),
       /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
       panel: string().optional(),
+      /**
+       * That title as a saved fact, for one of the app's own panels, so the line names
+       * the panel in its reader's language (docs/i18n.md, "Saved facts"); `panel` is its English.
+       */
+      panelSaid: saidPartSchema.optional(),
       /**
        * The whole line as a fact, its lead included (`doneSaid` on the
        * action), worded where it is shown (docs/i18n.md, "Saved facts");
