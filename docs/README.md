@@ -120,6 +120,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `usage.md`: Settings → Usage and the usage ledger's models and estimates.
 - `usage-report.md`: Infinitary's own usage report to a company's or a person's collector, one format per destination.
 - `audit-stream.md`: the crew's pages, downloads, integration calls and shell commands, sent to an organization's managed collector.
+- `crash-file.md`: the crash file kept on the computer when the app crashes, what it holds and how many stay.
 - `freeze-recorder.md`: the freeze recorder, its watchdog thread and the freeze journey.
 
 ## Accounts, models and quota

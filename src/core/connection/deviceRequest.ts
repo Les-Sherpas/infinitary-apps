@@ -14,6 +14,7 @@ import {
 import type { BrowserViewer } from "../browser/browserViews";
 import type { CoreActor, CoreDispatch } from "../dispatcher";
 import type { LoopbackEnds } from "../placed/loopbackCaller";
+import { whileAnswering } from "./answerNote";
 import { automationFor } from "./automationCompatibility";
 import { boardText } from "./boardText";
 import {
@@ -100,7 +101,10 @@ export async function answerRequest(
   } = seams;
   // Read in this home's own spelling, whichever the device wrote, with each string sent ahead in place.
   const { frame, refused } = readRequest(client, asked, ownChannel, CORE_CHANNELS);
-  const reply = (outcome: { ok: true; value: unknown } | { ok: false; error: string }) => {
+  type Outcome = { ok: true; value: unknown } | { ok: false; error: string };
+  const reply = (outcome: Outcome) =>
+    refused ? answer(outcome) : whileAnswering(frame.channel, () => answer(outcome));
+  const answer = (outcome: Outcome) => {
     let text: string;
     let wholeBytes: number;
     try {
