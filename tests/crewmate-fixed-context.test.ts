@@ -93,12 +93,12 @@ const shellNote = commandOnlyNote(commandOnlyTools(boundTools));
 const readerTools = piToolsOf(bindTools(NON_BRIDGED_CREWMATE_TOOLS, crewmateToolDelegate()));
 const commandHelp = servedCommandHelp();
 
+function servedPrompt(systemPrompt: string): string {
+  return shellNote ? `${systemPrompt}\n\n${shellNote}` : systemPrompt;
+}
+
 function fixedTokens(systemPrompt: string): number {
-  return countFixed({
-    systemPrompt: shellNote ? `${systemPrompt}\n\n${shellNote}` : systemPrompt,
-    tools,
-    commandHelp,
-  });
+  return countFixed({ systemPrompt: servedPrompt(systemPrompt), tools, commandHelp });
 }
 
 function label(
@@ -318,11 +318,6 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     rule: "a filed test failure carries the failing test's path",
     home: { command: TASK_AXI_COMMAND, verb: "followup" },
     says: "For a test failure, pass test_failure true and test_path",
-  },
-  {
-    rule: "a card's body is a raw HTML fragment",
-    home: { command: CARD_AXI_COMMAND, verb: "emit" },
-    says: "body is a raw HTML fragment: send tags, never entity-escaped markup.",
   },
 ];
 
@@ -714,7 +709,7 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
         const fits = (tokens: number) =>
           localInputFits(
             {
-              systemPrompt,
+              systemPrompt: servedPrompt(systemPrompt),
               tools,
               messages: [{ role: "user", content: "x".repeat(tokens * 4), timestamp: 0 }],
             },

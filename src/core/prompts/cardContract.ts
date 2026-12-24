@@ -573,6 +573,7 @@ export function crewCardActionsDescription(mode?: AppToolWordsMode): string {
 
 export const CARD_PARAMS = {
   title: "Short sentence-case title",
+  body: "Raw HTML fragment",
   /**
    * The first mate's body, which `CARD_MECHANICS` already says is a raw
    * HTML fragment, so its row says only what leaving it out does: a reply
