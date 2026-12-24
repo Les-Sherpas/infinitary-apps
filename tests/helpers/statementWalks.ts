@@ -361,4 +361,9 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
       reason:
         "automatic tagging's next task (tagWork.ts): the scan reads only the partial index of the decision model's rows waiting to be asked again, which each answer empties, and the sorts order only the rows the two halves sought",
     },
+  "DELETE FROM panel_stops WHERE reason = 'exited'": {
+    walks: ["SCAN panel_stops"],
+    reason:
+      "PanelStops drops an earlier launch's exited stops once as the home's core starts (#1519): one row per stopped panel runtime and version, which Retry and a panel's removal delete",
+  },
 };
