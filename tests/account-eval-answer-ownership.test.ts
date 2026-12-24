@@ -100,7 +100,6 @@ describe("answer ownership evaluation", () => {
         id: "move-footer",
         title: "Footer task did not move",
         reply: "It did not move: its branch name is already in use on the MacBook Pro.",
-        task_id: "FOOTER",
       };
       expect(host.effect("emit_card", reply, await card.run(reply))).toBe("success");
     } finally {
