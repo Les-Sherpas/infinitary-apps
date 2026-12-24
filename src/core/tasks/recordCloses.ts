@@ -268,6 +268,9 @@ export class RecordCloses {
       // (INF-3366).
       if (record.placement)
         this.tasks.placement.releasePlacement(id, record.placement.snapshot.orderId, "ended");
+      // Its start attempt ends too: a Start still waiting for the first mate
+      // when the task closed would otherwise read Starting beside the close.
+      this.tasks.starts.clearStartAttempt(id);
       this.writer.patch(id, {
         status: input.status,
         activity: null,
