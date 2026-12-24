@@ -459,7 +459,7 @@ export class KeptMerge {
         /[.!?]$/.test(words)
           ? said("recordNoteMergeTookNotIn", { words })
           : said("recordNoteMergeTookNotInPeriod", { words }),
-        { news: true, feed: true },
+        { news: true, feed: true, data: { feedLine: true } },
       );
       this.approvals.patchStanding(taskId, { attempt: undefined, retryAt: now });
       await this.runMergeAuthorization(taskId);

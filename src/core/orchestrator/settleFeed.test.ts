@@ -294,7 +294,13 @@ describe("a refused merge's remaining reasons", () => {
 
   it("say it in the reader's language when the approval ends while its request is out", async () => {
     const world = settleWorld();
-    seedDelivery(world.tasks, TASK, { mergeAuthorization: standingApproval() });
+    const standing = standingApproval();
+    const waiting = standingApproval({
+      id: "approval-2",
+      generation: 2,
+      target: { ...standing.target, prNumber: PR + 1, branch: "fm/task-meter-docs" },
+    });
+    seedDelivery(world.tasks, TASK, { mergeAuthorization: { ...standing, queued: [waiting] } });
     world.merge = async (guard) => {
       world.approvals.revokeMergeAuthorization(
         TASK,
@@ -313,6 +319,9 @@ describe("a refused merge's remaining reasons", () => {
     );
     expect(german).toContain(
       "Die vorgemerkte Bestätigung des Kapitäns zum Zusammenführen ist beendet: der Kapitän hat das Crewmitglied unterbrochen.",
+    );
+    expect(german).toContain(
+      `Die vorgemerkten Bestätigungen zum Zusammenführen von #${PR + 1} sind ebenfalls beendet: der Kapitän hat das Crewmitglied unterbrochen.`,
     );
   });
 });

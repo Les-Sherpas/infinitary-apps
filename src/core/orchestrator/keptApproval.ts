@@ -536,6 +536,7 @@ export class KeptApproval {
     this.host.tasks.note(taskId, said("recordNoteMergeQueuedEndedToo", { names, why }), {
       news: true,
       feed: true,
+      data: { feedLine: true },
     });
     this.host.mergeContinued?.(
       taskId,
@@ -777,6 +778,7 @@ export class KeptApproval {
       this.host.tasks.note(taskId, keptApprovalEndedSaid(authorization.issuer, why), {
         news: true,
         feed: options.feed ?? false,
+        ...(options.feed ? { data: { feedLine: true } } : {}),
       });
     }
     return true;
