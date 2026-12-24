@@ -24,7 +24,7 @@ import { HOME_MOVING, MOVED_AWAY_DIR } from "./record";
 const execFileAsync = promisify(execFile);
 
 /** How long a read waits for sizes still being measured: most folders take under a second, one of 800,000 files about a minute. */
-export const SET_ASIDE_MEASURE_WAIT_MS = 5_000;
+const MEASURE_WAIT_MS = 5_000;
 
 /** In a set-aside folder: a returned home's way to the home that took over, read as long as that home lives (`StepDownWatch`). */
 const JOINED_DIR = "joined";
@@ -138,7 +138,6 @@ export class SetAsideFolders {
       homeData: string;
       trashDir: string;
       deleteInBackground: (dir: string) => void;
-      measureWaitMs?: number;
     },
   ) {}
 
@@ -155,7 +154,7 @@ export class SetAsideFolders {
     await Promise.race([
       Promise.all(found.map(({ size }) => size.measured)),
       new Promise((resolve) => {
-        timer = setTimeout(resolve, this.options.measureWaitMs ?? SET_ASIDE_MEASURE_WAIT_MS);
+        timer = setTimeout(resolve, MEASURE_WAIT_MS);
       }),
     ]);
     clearTimeout(timer);

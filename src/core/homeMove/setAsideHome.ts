@@ -42,7 +42,6 @@ export function homeSetAside({
   homeName,
   workDevices,
   workspace,
-  answerWaitMs = ANSWER_WAIT_MS,
 }: {
   paths: Pick<AppPaths, "userData" | "worktreeTrashDir">;
   devices: {
@@ -52,7 +51,6 @@ export function homeSetAside({
   homeName: () => string;
   workDevices: Pick<WorkDevices, "ask" | "inReach" | "version">;
   workspace: Pick<WorkspaceService, "deleteInBackground">;
-  answerWaitMs?: number;
 }): SetAsideControl {
   const folders = new SetAsideFolders({
     homeData: paths.userData,
@@ -68,7 +66,7 @@ export function homeSetAside({
   const askInTime = async (deviceId: string): Promise<SetAsideThere[]> => {
     let timer: NodeJS.Timeout | undefined;
     const late = new Promise<SetAsideThere[]>((resolve) => {
-      timer = setTimeout(() => resolve([]), answerWaitMs);
+      timer = setTimeout(() => resolve([]), ANSWER_WAIT_MS);
     });
     const asked = ask(deviceId).catch((caught: unknown) => {
       console.warn("[devices] a computer did not say what moves set aside there:", caught);

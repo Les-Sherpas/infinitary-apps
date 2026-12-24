@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import type { DeviceView } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
 import { SET_ASIDE_ORDER } from "@shared/setAside";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { JOINING_FILE } from "./joinHere";
 import { MOVED_AWAY_DIR } from "./record";
@@ -70,7 +70,6 @@ function home(homeData: string, devices: Device[]) {
       },
     },
     workspace: { deleteInBackground: () => {} },
-    answerWaitMs: 50,
   });
   return { control, asked };
 }
@@ -78,18 +77,28 @@ function home(homeData: string, devices: Device[]) {
 const places = (view: Awaited<ReturnType<ReturnType<typeof home>["control"]["view"]>>) =>
   view.map(({ computer: name, deviceId, move }) => [name, deviceId ?? null, move]);
 
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe("what moves set aside, over every computer in reach", () => {
   it("lists the first mate's own and each computer that answers, and leaves out the rest", async () => {
     const own = computer("home");
     const mini = computer("mini");
     const never = () => new Promise<never>(() => {});
+    const answer = answering(mini.homeData);
+    let settled = () => {};
+    const answered = new Promise<void>((resolve) => {
+      settled = resolve;
+    });
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const { control, asked } = home(own.homeData, [
       {
         id: "mini",
         name: "Mac mini",
         changes: [CHANGE],
         reached: true,
-        answer: answering(mini.homeData),
+        answer: (args) => answer(args).finally(() => settled()),
       },
       { id: "away", name: "Laptop", changes: [CHANGE], reached: false, answer: never },
       { id: "older", name: "Old Mac", changes: [], reached: true, answer: never },
@@ -103,7 +112,12 @@ describe("what moves set aside, over every computer in reach", () => {
       },
     ]);
 
-    expect(places(await control.view())).toEqual([
+    const viewing = control.view();
+    // The wait for the silent computer ends only once the other has answered, so
+    // how long its real file reads take on a busy runner never decides the answer.
+    await answered;
+    await vi.runOnlyPendingTimersAsync();
+    expect(places(await viewing)).toEqual([
       ["Studio", null, MOVE],
       ["Mac mini", "mini", MOVE],
     ]);
