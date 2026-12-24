@@ -671,12 +671,7 @@ export class CrewFacts {
     // Its model left every level and no other can take it yet (docs/routing.md).
     const cause = this.core.moves.modelWaitCause(taskId);
     if (cause) return { kind: "model", cause };
-    const accountId = this.core.tasks.get(taskId)?.accountId ?? record?.accountId;
-    const held = this.core.ladder.heldBy({
-      id: taskId,
-      accountId: accountId ?? null,
-      deviceId: record?.deviceId ?? null,
-    });
+    const held = this.accountHeld(taskId);
     if (held)
       return held.cutOff.model
         ? {
@@ -694,6 +689,27 @@ export class CrewFacts {
         ? { kind: "update" }
         : { kind: "out-of-reach" };
     return undefined;
+  }
+
+  /** The cut-off standing on the account the task's lane runs on (`IdleLadder.heldBy`). */
+  private accountHeld(taskId: string) {
+    const record = this.core.options.tasks.get(taskId);
+    const accountId = this.core.tasks.get(taskId)?.accountId ?? record?.accountId;
+    return this.core.ladder.heldBy({
+      id: taskId,
+      accountId: accountId ?? null,
+      deviceId: record?.deviceId ?? null,
+    });
+  }
+
+  /**
+   * When the spent allowance on the task's account resets, as its cut-off
+   * reads it; undefined while no spent allowance holds it or its reset is
+   * not known.
+   */
+  allowanceReset(taskId: string): number | undefined {
+    const held = this.accountHeld(taskId);
+    return held?.cutOff.class === "no_headroom" ? held.cutOff.resetsAt : undefined;
   }
 
   /**

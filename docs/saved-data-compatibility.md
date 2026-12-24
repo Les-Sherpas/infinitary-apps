@@ -1296,6 +1296,7 @@ No database migration or saved-data format boundary changes.
 A started task's switch to another model that waits for its crewmate's turn is the shape's optional `model_switch`, kept in `task_placement_requests` beside `computer_move`, and the level a switch chose is the optional `level_ask`, kept in `task_routing_requests` (`docs/task-record.md`, "Switching a started task to another model").
 Both are optional fields in JSON the tables already hold, so no migration adds them, and a task saved before them has no switch waiting and routes as it did.
 An older build's shape schema strips both on read, so it neither shows nor runs a waiting switch and routes the task by its other fields; its next write of that table drops them.
+A waiting carry-on move adds the optional `carryOn` mark to `model_switch` (`docs/task-record.md`, "Carrying on at the same level"); a build before it strips only the mark, so it runs that switch as a move off the task's provider, which may serve a lower level.
 The format revision therefore stays at 1.
 
 ## A change of effort that waits
