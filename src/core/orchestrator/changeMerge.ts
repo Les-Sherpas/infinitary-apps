@@ -201,6 +201,7 @@ export const BATCH_MERGE_WORDS = {
 /** The merge's answer when the host reads its pull request as conflicting. */
 function conflictStop(forge: Forge, checksText: string): PrOutcome {
   const { stop, plain } = readinessStops(forge.place ?? "GitHub").conflict;
+  // i18n-exempt: tool text the first mate reads, never shown to a person
   return { ok: false, text: `Cannot merge yet - ${plain}. ${checksText}`, plain, stop };
 }
 
