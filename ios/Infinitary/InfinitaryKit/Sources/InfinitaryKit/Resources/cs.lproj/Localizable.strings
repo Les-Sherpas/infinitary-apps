@@ -4205,6 +4205,9 @@
 "privateDetailsFocusAddress" = "Skrytá síťová adresa. Stisknutím %1$@ ji zobrazíte.";
 "privateDetailsFocusEmail" = "Skrytá e-mailová adresa. Stisknutím %1$@ ji zobrazíte.";
 "privateDetailsFocusKey" = "Skrytý klíč. Stisknutím %1$@ ho zobrazíte.";
+"privateDetailsOutsideAddress" = "[skrytá síťová adresa]";
+"privateDetailsOutsideEmail" = "[skrytá e-mailová adresa]";
+"privateDetailsOutsideKey" = "[skrytý klíč]";
 "privateDetailsPointAddress" = "Skrytá síťová adresa. Kliknutím ji zobrazíte.";
 "privateDetailsPointEmail" = "Skrytá e-mailová adresa. Kliknutím ji zobrazíte.";
 "privateDetailsPointKey" = "Skrytý klíč. Kliknutím ho zobrazíte.";

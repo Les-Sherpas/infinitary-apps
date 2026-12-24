@@ -4370,6 +4370,9 @@ public enum PhoneMessages {
     public static func `privateDetailsFocusAddress`(`key`: String) -> String { PhoneWords.format("privateDetailsFocusAddress", [`key`]) }
     public static func `privateDetailsFocusEmail`(`key`: String) -> String { PhoneWords.format("privateDetailsFocusEmail", [`key`]) }
     public static func `privateDetailsFocusKey`(`key`: String) -> String { PhoneWords.format("privateDetailsFocusKey", [`key`]) }
+    public static func `privateDetailsOutsideAddress`() -> String { PhoneWords.format("privateDetailsOutsideAddress", []) }
+    public static func `privateDetailsOutsideEmail`() -> String { PhoneWords.format("privateDetailsOutsideEmail", []) }
+    public static func `privateDetailsOutsideKey`() -> String { PhoneWords.format("privateDetailsOutsideKey", []) }
     public static func `privateDetailsPointAddress`() -> String { PhoneWords.format("privateDetailsPointAddress", []) }
     public static func `privateDetailsPointEmail`() -> String { PhoneWords.format("privateDetailsPointEmail", []) }
     public static func `privateDetailsPointKey`() -> String { PhoneWords.format("privateDetailsPointKey", []) }
@@ -13238,6 +13241,9 @@ extension PhoneWords {
         "privateDetailsFocusAddress": ["key"],
         "privateDetailsFocusEmail": ["key"],
         "privateDetailsFocusKey": ["key"],
+        "privateDetailsOutsideAddress": [],
+        "privateDetailsOutsideEmail": [],
+        "privateDetailsOutsideKey": [],
         "privateDetailsPointAddress": [],
         "privateDetailsPointEmail": [],
         "privateDetailsPointKey": [],

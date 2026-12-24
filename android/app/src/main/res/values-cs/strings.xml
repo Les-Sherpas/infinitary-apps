@@ -5168,6 +5168,9 @@
     <string name="privateDetailsFocusAddress">Skrytá síťová adresa. Stisknutím %1$s ji zobrazíte.</string>
     <string name="privateDetailsFocusEmail">Skrytá e-mailová adresa. Stisknutím %1$s ji zobrazíte.</string>
     <string name="privateDetailsFocusKey">Skrytý klíč. Stisknutím %1$s ho zobrazíte.</string>
+    <string name="privateDetailsOutsideAddress">[skrytá síťová adresa]</string>
+    <string name="privateDetailsOutsideEmail">[skrytá e-mailová adresa]</string>
+    <string name="privateDetailsOutsideKey">[skrytý klíč]</string>
     <string name="privateDetailsPointAddress">Skrytá síťová adresa. Kliknutím ji zobrazíte.</string>
     <string name="privateDetailsPointEmail">Skrytá e-mailová adresa. Kliknutím ji zobrazíte.</string>
     <string name="privateDetailsPointKey">Skrytý klíč. Kliknutím ho zobrazíte.</string>

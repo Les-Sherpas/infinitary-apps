@@ -4848,6 +4848,9 @@
     <string name="privateDetailsFocusAddress">Hidden network address. Press %1$s to show it.</string>
     <string name="privateDetailsFocusEmail">Hidden email address. Press %1$s to show it.</string>
     <string name="privateDetailsFocusKey">Hidden key. Press %1$s to show it.</string>
+    <string name="privateDetailsOutsideAddress">[hidden network address]</string>
+    <string name="privateDetailsOutsideEmail">[hidden email address]</string>
+    <string name="privateDetailsOutsideKey">[hidden key]</string>
     <string name="privateDetailsPointAddress">Hidden network address. Click to show it.</string>
     <string name="privateDetailsPointEmail">Hidden email address. Click to show it.</string>
     <string name="privateDetailsPointKey">Hidden key. Click to show it.</string>

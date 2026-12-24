@@ -4688,6 +4688,9 @@
     <string name="privateDetailsFocusAddress">Địa chỉ mạng đã ẩn. Nhấn %1$s để hiện.</string>
     <string name="privateDetailsFocusEmail">Email đã ẩn. Nhấn %1$s để hiện.</string>
     <string name="privateDetailsFocusKey">Khóa đã ẩn. Nhấn %1$s để hiện.</string>
+    <string name="privateDetailsOutsideAddress">[địa chỉ mạng đã ẩn]</string>
+    <string name="privateDetailsOutsideEmail">[email đã ẩn]</string>
+    <string name="privateDetailsOutsideKey">[khóa đã ẩn]</string>
     <string name="privateDetailsPointAddress">Địa chỉ mạng đã ẩn. Bấm để hiện.</string>
     <string name="privateDetailsPointEmail">Email đã ẩn. Bấm để hiện.</string>
     <string name="privateDetailsPointKey">Khóa đã ẩn. Bấm để hiện.</string>

@@ -5008,6 +5008,9 @@
     <string name="privateDetailsFocusAddress">Endereço de rede oculto. Pressione %1$s para mostrá-lo.</string>
     <string name="privateDetailsFocusEmail">E-mail oculto. Pressione %1$s para mostrá-lo.</string>
     <string name="privateDetailsFocusKey">Chave oculta. Pressione %1$s para mostrá-la.</string>
+    <string name="privateDetailsOutsideAddress">[endereço de rede oculto]</string>
+    <string name="privateDetailsOutsideEmail">[e-mail oculto]</string>
+    <string name="privateDetailsOutsideKey">[chave oculta]</string>
     <string name="privateDetailsPointAddress">Endereço de rede oculto. Clique para mostrá-lo.</string>
     <string name="privateDetailsPointEmail">E-mail oculto. Clique para mostrá-lo.</string>
     <string name="privateDetailsPointKey">Chave oculta. Clique para mostrá-la.</string>

@@ -5168,6 +5168,9 @@
     <string name="privateDetailsFocusAddress">Ukryty adres sieciowy. Naciśnij %1$s, aby go pokazać.</string>
     <string name="privateDetailsFocusEmail">Ukryty adres e-mail. Naciśnij %1$s, aby go pokazać.</string>
     <string name="privateDetailsFocusKey">Ukryty klucz. Naciśnij %1$s, aby go pokazać.</string>
+    <string name="privateDetailsOutsideAddress">[ukryty adres sieciowy]</string>
+    <string name="privateDetailsOutsideEmail">[ukryty adres e-mail]</string>
+    <string name="privateDetailsOutsideKey">[ukryty klucz]</string>
     <string name="privateDetailsPointAddress">Ukryty adres sieciowy. Kliknij, aby go pokazać.</string>
     <string name="privateDetailsPointEmail">Ukryty adres e-mail. Kliknij, aby go pokazać.</string>
     <string name="privateDetailsPointKey">Ukryty klucz. Kliknij, aby go pokazać.</string>

@@ -5008,6 +5008,9 @@
     <string name="privateDetailsFocusAddress">Adresse réseau masquée. Appuie sur %1$s pour l’afficher.</string>
     <string name="privateDetailsFocusEmail">Adresse e-mail masquée. Appuie sur %1$s pour l’afficher.</string>
     <string name="privateDetailsFocusKey">Clé masquée. Appuie sur %1$s pour l’afficher.</string>
+    <string name="privateDetailsOutsideAddress">[adresse réseau masquée]</string>
+    <string name="privateDetailsOutsideEmail">[adresse e-mail masquée]</string>
+    <string name="privateDetailsOutsideKey">[clé masquée]</string>
     <string name="privateDetailsPointAddress">Adresse réseau masquée. Clique pour l’afficher.</string>
     <string name="privateDetailsPointEmail">Adresse e-mail masquée. Clique pour l’afficher.</string>
     <string name="privateDetailsPointKey">Clé masquée. Clique pour l’afficher.</string>

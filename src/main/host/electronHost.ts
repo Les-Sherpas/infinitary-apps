@@ -37,6 +37,7 @@ import {
   notificationCenterStandIn,
   type PostedNotification,
 } from "./notificationCenterStandIn";
+import { outsideNotifications } from "./outsideWords";
 import { captureDockedPanel } from "./panelCapture";
 import { createPanelProcessSpawner } from "./panelProcess";
 import { createProgramProcessSpawner } from "./programProcess";
@@ -297,7 +298,8 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
       if (options.relaunch) options.relaunch();
       else app.quit();
     },
-    notifications: {
+    // Every notification this computer posts passes here, so its words hide what the window hides (docs/private-details.md).
+    notifications: outsideNotifications({
       supported: () =>
         notificationCenter !== undefined || (!isolatedUserDataDir && Notification.isSupported()),
       focused: () => appWindows().some((win) => win.isFocused()),
@@ -353,7 +355,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
         });
         return ask ? { ask } : {};
       })(),
-    },
+    }),
     presence: {
       // A native login item where Electron has one; the desktop's autostart
       // entry on Linux (docs/architecture.md, "Desktop platform facts").

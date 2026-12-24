@@ -4205,6 +4205,9 @@
 "privateDetailsFocusAddress" = "Dirección de red oculta. Pulsa %1$@ para mostrarla.";
 "privateDetailsFocusEmail" = "Correo oculto. Pulsa %1$@ para mostrarlo.";
 "privateDetailsFocusKey" = "Clave oculta. Pulsa %1$@ para mostrarla.";
+"privateDetailsOutsideAddress" = "[dirección de red oculta]";
+"privateDetailsOutsideEmail" = "[correo oculto]";
+"privateDetailsOutsideKey" = "[clave oculta]";
 "privateDetailsPointAddress" = "Dirección de red oculta. Haz clic para mostrarla.";
 "privateDetailsPointEmail" = "Correo oculto. Haz clic para mostrarlo.";
 "privateDetailsPointKey" = "Clave oculta. Haz clic para mostrarla.";

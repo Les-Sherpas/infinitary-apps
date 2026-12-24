@@ -4205,6 +4205,9 @@
 "privateDetailsFocusAddress" = "Скрытый сетевой адрес. Нажмите %1$@, чтобы показать его.";
 "privateDetailsFocusEmail" = "Скрытый адрес почты. Нажмите %1$@, чтобы показать его.";
 "privateDetailsFocusKey" = "Скрытый ключ. Нажмите %1$@, чтобы показать его.";
+"privateDetailsOutsideAddress" = "[скрытый сетевой адрес]";
+"privateDetailsOutsideEmail" = "[скрытый адрес почты]";
+"privateDetailsOutsideKey" = "[скрытый ключ]";
 "privateDetailsPointAddress" = "Скрытый сетевой адрес. Нажмите, чтобы показать его.";
 "privateDetailsPointEmail" = "Скрытый адрес почты. Нажмите, чтобы показать его.";
 "privateDetailsPointKey" = "Скрытый ключ. Нажмите, чтобы показать его.";
