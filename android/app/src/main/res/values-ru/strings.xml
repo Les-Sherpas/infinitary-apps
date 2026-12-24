@@ -1567,7 +1567,7 @@
     <string name="cardSinceSeenApproved">Вы одобрили более раннюю версию · %1$s</string>
     <string name="cardSinceSeenChose">Вы выбрали «%1$s» · %2$s</string>
     <string name="cardSinceSeenSaw">После карточки, которую вы видели · %1$s</string>
-    <string name="cardSkipStripCallLine">#%1$s на версии %2$s · squash · в обход</string>
+    <string name="cardSkipStripCallLine">%1$s на версии %2$s · squash · в обход</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">%3$s сообщает, что ваш вход освобождён от набора правил %2$s, поэтому ни одно из его правил к этому слиянию не применяется.</item>
         <item quantity="few">%3$s сообщает, что ваш вход освобождён от наборов правил %2$s, поэтому ни одно из их правил к этому слиянию не применяется.</item>

@@ -1132,7 +1132,7 @@
 "cardSinceSeenApproved" = "Bạn đã duyệt một phiên bản trước · %1$@";
 "cardSinceSeenChose" = "Bạn đã chọn “%1$@” · %2$@";
 "cardSinceSeenSaw" = "Kể từ thẻ bạn đã xem · %1$@";
-"cardSkipStripCallLine" = "#%1$@ ở %2$@ · squash · bỏ qua";
+"cardSkipStripCallLine" = "%1$@ ở %2$@ · squash · bỏ qua";
 "cardSkipStripFailedCheck" = "kiểm tra bị thất bại";
 "cardSkipStripHeading" = "Cú nhấp của bạn gộp mục này trên %1$@, một lần";
 "cardSkipStripMaySkip" = "%1$@ cho biết tài khoản đăng nhập của bạn có thể bỏ qua từng quy tắc.";

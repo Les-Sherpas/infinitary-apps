@@ -1351,7 +1351,7 @@
     <string name="cardSinceSeenApproved">以前のバージョンを承認しました · %1$s</string>
     <string name="cardSinceSeenChose">「%1$s」を選択しました · %2$s</string>
     <string name="cardSinceSeenSaw">前に見たカードから · %1$s</string>
-    <string name="cardSkipStripCallLine">%2$s の #%1$s · スカッシュ · スキップ</string>
+    <string name="cardSkipStripCallLine">%2$s の %1$s · スカッシュ · スキップ</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="other">%3$s によると、あなたのサインインはルールセット %2$s の適用を免除されているため、そのルールはこのマージに一切適用されません。</item>
     </plurals>

@@ -1132,7 +1132,7 @@
 "cardSinceSeenApproved" = "Вы одобрили более раннюю версию · %1$@";
 "cardSinceSeenChose" = "Вы выбрали «%1$@» · %2$@";
 "cardSinceSeenSaw" = "После карточки, которую вы видели · %1$@";
-"cardSkipStripCallLine" = "#%1$@ на версии %2$@ · squash · в обход";
+"cardSkipStripCallLine" = "%1$@ на версии %2$@ · squash · в обход";
 "cardSkipStripFailedCheck" = "непройденная проверка";
 "cardSkipStripHeading" = "Ваше нажатие один раз сливает это на %1$@";
 "cardSkipStripMaySkip" = "%1$@ сообщает, что ваш вход может обходить каждое правило.";

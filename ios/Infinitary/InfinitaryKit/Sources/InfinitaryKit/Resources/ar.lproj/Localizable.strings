@@ -1132,7 +1132,7 @@
 "cardSinceSeenApproved" = "وافقت على نسخة سابقة · %1$@";
 "cardSinceSeenChose" = "اخترت «%1$@» · %2$@";
 "cardSinceSeenSaw" = "منذ البطاقة التي رأيتها · %1$@";
-"cardSkipStripCallLine" = "#%1$@ على النسخة %2$@ · squash · مع التخطي";
+"cardSkipStripCallLine" = "%1$@ على النسخة %2$@ · squash · مع التخطي";
 "cardSkipStripFailedCheck" = "فحص فاشل";
 "cardSkipStripHeading" = "نقرتك تدمج هذا على %1$@ مرة واحدة";
 "cardSkipStripMaySkip" = "يقول %1$@ إن تسجيل دخولك يمكنه تخطي كل قاعدة.";

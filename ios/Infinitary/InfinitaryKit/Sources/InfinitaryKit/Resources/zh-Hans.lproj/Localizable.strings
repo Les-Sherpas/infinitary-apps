@@ -1132,7 +1132,7 @@
 "cardSinceSeenApproved" = "你批准了较早的版本 · %1$@";
 "cardSinceSeenChose" = "你选择了“%1$@” · %2$@";
 "cardSinceSeenSaw" = "自你看过的卡片以来 · %1$@";
-"cardSkipStripCallLine" = "#%1$@（%2$@）· 压缩合并 · 跳过";
+"cardSkipStripCallLine" = "%1$@（%2$@）· 压缩合并 · 跳过";
 "cardSkipStripFailedCheck" = "未通过的检查";
 "cardSkipStripHeading" = "点击后会在 %1$@ 上合并一次";
 "cardSkipStripMaySkip" = "%1$@ 表示你的登录可以跳过每条规则。";

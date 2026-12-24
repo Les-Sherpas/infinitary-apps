@@ -48461,41 +48461,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Since the card you saw · ${when}`;
   }
   function cardSkipStripCallLine(input2) {
-    const number2 = input2.number;
+    const change = input2.change;
     const version2 = input2.version;
     switch (currentLanguage()) {
       case "ar":
-        return `#${number2} على النسخة ${version2} · squash · مع التخطي`;
+        return `${change} على النسخة ${version2} · squash · مع التخطي`;
       case "cs":
-        return `#${number2} ve verzi ${version2} · squash · s obejitím`;
+        return `${change} ve verzi ${version2} · squash · s obejitím`;
       case "de":
-        return `#${number2} bei ${version2} · Squash · überspringt`;
+        return `${change} bei ${version2} · Squash · überspringt`;
       case "es":
-        return `#${number2} en ${version2} · squash · omitiendo`;
+        return `${change} en ${version2} · squash · omitiendo`;
       case "fr":
-        return `#${number2} sur ${version2} · squash · en ignorant`;
+        return `${change} sur ${version2} · squash · en ignorant`;
       case "ja":
-        return `${version2} の #${number2} · スカッシュ · スキップ`;
+        return `${version2} の ${change} · スカッシュ · スキップ`;
       case "ko":
-        return `#${number2}(${version2}) · 스쿼시 · 건너뜀`;
+        return `${change}(${version2}) · 스쿼시 · 건너뜀`;
       case "pl":
-        return `#${number2} w wersji ${version2} · squash · z pominięciem`;
+        return `${change} w wersji ${version2} · squash · z pominięciem`;
       case "pt-BR":
-        return `#${number2} em ${version2} · squash · ignorando`;
+        return `${change} em ${version2} · squash · ignorando`;
       case "ru":
-        return `#${number2} на версии ${version2} · squash · в обход`;
+        return `${change} на версии ${version2} · squash · в обход`;
       case "vi":
-        return `#${number2} ở ${version2} · squash · bỏ qua`;
+        return `${change} ở ${version2} · squash · bỏ qua`;
       case "zh-Hans":
-        return `#${number2}（${version2}）· 压缩合并 · 跳过`;
+        return `${change}（${version2}）· 压缩合并 · 跳过`;
       case "zh-Hant":
-        return `#${number2}（${version2}）· 壓縮合併 · 略過`;
+        return `${change}（${version2}）· 壓縮合併 · 略過`;
       case "en-XA":
-        return `[#${number2} áţ ${version2} · šǫûášĥ · šķîþþîñĝ ~~~~~~~~~]`;
+        return `[${change} áţ ${version2} · šǫûášĥ · šķîþþîñĝ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮#‬${number2}‮ at ‬${version2}‮ · squash · skipping‬`;
+        return `${change}‮ at ‬${version2}‮ · squash · skipping‬`;
     }
-    return `#${number2} at ${version2} · squash · skipping`;
+    return `${change} at ${version2} · squash · skipping`;
   }
   function cardSkipStripExempt(input2) {
     formatNumber(input2.count);
@@ -300046,7 +300046,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardSinceSeenApproved": ["when"],
     "cardSinceSeenChose": ["button", "when"],
     "cardSinceSeenSaw": ["when"],
-    "cardSkipStripCallLine": ["number", "version"],
+    "cardSkipStripCallLine": ["change", "version"],
     "cardSkipStripExempt": ["count", "names", "place"],
     "cardSkipStripFailedCheck": [],
     "cardSkipStripHeading": ["place"],

@@ -1132,7 +1132,7 @@
 "cardSinceSeenApproved" = "Zatwierdzono wcześniejszą wersję · %1$@";
 "cardSinceSeenChose" = "Wybrano „%1$@” · %2$@";
 "cardSinceSeenSaw" = "Od ostatnio widzianej karty · %1$@";
-"cardSkipStripCallLine" = "#%1$@ w wersji %2$@ · squash · z pominięciem";
+"cardSkipStripCallLine" = "%1$@ w wersji %2$@ · squash · z pominięciem";
 "cardSkipStripFailedCheck" = "niezaliczona kontrola";
 "cardSkipStripHeading" = "Twoje kliknięcie scali to w serwisie %1$@, jeden raz";
 "cardSkipStripMaySkip" = "Serwis %1$@ podaje, że twoje logowanie może pominąć każdą regułę.";

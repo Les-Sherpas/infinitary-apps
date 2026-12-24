@@ -1567,7 +1567,7 @@
     <string name="cardSinceSeenApproved">Vaše schválení dřívější verze · %1$s</string>
     <string name="cardSinceSeenChose">Vaše volba: „%1$s“ · %2$s</string>
     <string name="cardSinceSeenSaw">Od karty, kterou už znáte · %1$s</string>
-    <string name="cardSkipStripCallLine">#%1$s ve verzi %2$s · squash · s obejitím</string>
+    <string name="cardSkipStripCallLine">%1$s ve verzi %2$s · squash · s obejitím</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">Podle služby %3$s je vaše přihlášení vyjmuto ze sady pravidel %2$s, takže na toto sloučení neuplatní žádné ze svých pravidel.</item>
         <item quantity="few">Podle služby %3$s je vaše přihlášení vyjmuto ze sad pravidel %2$s, takže na toto sloučení neuplatní žádné ze svých pravidel.</item>

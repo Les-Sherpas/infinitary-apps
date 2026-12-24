@@ -1190,7 +1190,7 @@
   {"said":{"m":"cardSinceSeenApproved","a":{"when":"‹when›"}},"words":"You approved an earlier version · ‹when›"},
   {"said":{"m":"cardSinceSeenChose","a":{"button":"‹button›","when":"‹when›"}},"words":"You chose “‹button›” · ‹when›"},
   {"said":{"m":"cardSinceSeenSaw","a":{"when":"‹when›"}},"words":"Since the card you saw · ‹when›"},
-  {"said":{"m":"cardSkipStripCallLine","a":{"number":"‹number›","version":"‹version›"}},"words":"#‹number› at ‹version› · squash · skipping"},
+  {"said":{"m":"cardSkipStripCallLine","a":{"change":"‹change›","version":"‹version›"}},"words":"‹change› at ‹version› · squash · skipping"},
   {"said":{"m":"cardSkipStripExempt","a":{"count":0,"names":"‹names›","place":"‹place›"}},"words":"‹place› says your sign-in is exempt from the rule sets ‹names›, so it applies none of their rules to this merge."},
   {"said":{"m":"cardSkipStripExempt","a":{"count":1,"names":"‹names›","place":"‹place›"}},"words":"‹place› says your sign-in is exempt from the rule set ‹names›, so it applies none of its rules to this merge."},
   {"said":{"m":"cardSkipStripExempt","a":{"count":2,"names":"‹names›","place":"‹place›"}},"words":"‹place› says your sign-in is exempt from the rule sets ‹names›, so it applies none of their rules to this merge."},

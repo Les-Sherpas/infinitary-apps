@@ -1423,7 +1423,7 @@
     <string name="cardSinceSeenApproved">Du hast eine frühere Version genehmigt · %1$s</string>
     <string name="cardSinceSeenChose">Du hast „%1$s“ gewählt · %2$s</string>
     <string name="cardSinceSeenSaw">Seit der Karte, die du gesehen hast · %1$s</string>
-    <string name="cardSkipStripCallLine">#%1$s bei %2$s · Squash · überspringt</string>
+    <string name="cardSkipStripCallLine">%1$s bei %2$s · Squash · überspringt</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">%3$s sagt, dass deine Anmeldung vom Regelsatz %2$s ausgenommen ist, daher wendet es keine seiner Regeln auf dieses Zusammenführen an.</item>
         <item quantity="other">%3$s sagt, dass deine Anmeldung von den Regelsätzen %2$s ausgenommen ist, daher wendet es keine ihrer Regeln auf dieses Zusammenführen an.</item>

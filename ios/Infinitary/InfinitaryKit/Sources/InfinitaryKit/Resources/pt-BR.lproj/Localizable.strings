@@ -1132,7 +1132,7 @@
 "cardSinceSeenApproved" = "Você aprovou uma versão anterior · %1$@";
 "cardSinceSeenChose" = "Você escolheu “%1$@” · %2$@";
 "cardSinceSeenSaw" = "Desde o cartão que você viu · %1$@";
-"cardSkipStripCallLine" = "#%1$@ em %2$@ · squash · ignorando";
+"cardSkipStripCallLine" = "%1$@ em %2$@ · squash · ignorando";
 "cardSkipStripFailedCheck" = "verificação que falhou";
 "cardSkipStripHeading" = "Seu clique mescla isto em %1$@, uma única vez";
 "cardSkipStripMaySkip" = "%1$@ informa que seu login pode ignorar cada regra.";

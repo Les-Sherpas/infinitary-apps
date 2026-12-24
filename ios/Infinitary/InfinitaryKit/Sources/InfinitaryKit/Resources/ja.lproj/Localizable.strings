@@ -1132,7 +1132,7 @@
 "cardSinceSeenApproved" = "以前のバージョンを承認しました · %1$@";
 "cardSinceSeenChose" = "「%1$@」を選択しました · %2$@";
 "cardSinceSeenSaw" = "前に見たカードから · %1$@";
-"cardSkipStripCallLine" = "%2$@ の #%1$@ · スカッシュ · スキップ";
+"cardSkipStripCallLine" = "%2$@ の %1$@ · スカッシュ · スキップ";
 "cardSkipStripFailedCheck" = "失敗したチェック";
 "cardSkipStripHeading" = "クリックすると、これを %1$@ で一度だけマージします";
 "cardSkipStripMaySkip" = "%1$@ によると、あなたのサインインは各ルールをスキップできます。";

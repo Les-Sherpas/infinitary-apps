@@ -92,7 +92,7 @@ export function skipRulesStrip(review: MergeReview, place: string): string {
   return [
     '<div class="inf-call" data-inf-call="merge">',
     `<div class="inf-call-k">${escapeCardText(m.cardSkipStripHeading({ place }))}</div>`,
-    `<div class="inf-call-line" data-inf-call-line>${escapeCardText(m.cardSkipStripCallLine({ number: String(review.number), version: review.headSha.slice(0, 7) }))}</div>`,
+    `<div class="inf-call-line" data-inf-call-line>${escapeCardText(m.cardSkipStripCallLine({ change: `#${review.number}`, version: review.headSha.slice(0, 7) }))}</div>`,
     rows.length ? `<ul>${rows.join("")}</ul>` : "",
     `<p class="inf-muted">${escapeCardText(notes.join(" "))}</p>`,
     "</div>",

@@ -1203,7 +1203,7 @@ cardSignInAgainNotNow
 cardSinceSeenApproved	when	
 cardSinceSeenChose	button,when	
 cardSinceSeenSaw	when	
-cardSkipStripCallLine	number,version	
+cardSkipStripCallLine	change,version	
 cardSkipStripExempt	count,names,place	count
 cardSkipStripFailedCheck		
 cardSkipStripHeading	place	

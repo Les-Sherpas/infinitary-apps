@@ -1132,7 +1132,7 @@
 "cardSinceSeenApproved" = "Du hast eine frühere Version genehmigt · %1$@";
 "cardSinceSeenChose" = "Du hast „%1$@“ gewählt · %2$@";
 "cardSinceSeenSaw" = "Seit der Karte, die du gesehen hast · %1$@";
-"cardSkipStripCallLine" = "#%1$@ bei %2$@ · Squash · überspringt";
+"cardSkipStripCallLine" = "%1$@ bei %2$@ · Squash · überspringt";
 "cardSkipStripFailedCheck" = "fehlgeschlagene Überprüfung";
 "cardSkipStripHeading" = "Dein Klick führt dies einmal auf %1$@ zusammen";
 "cardSkipStripMaySkip" = "%1$@ sagt, dass deine Anmeldung jede Regel überspringen darf.";

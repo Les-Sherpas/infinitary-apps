@@ -1132,7 +1132,7 @@
 "cardSinceSeenApproved" = "Vaše schválení dřívější verze · %1$@";
 "cardSinceSeenChose" = "Vaše volba: „%1$@“ · %2$@";
 "cardSinceSeenSaw" = "Od karty, kterou už znáte · %1$@";
-"cardSkipStripCallLine" = "#%1$@ ve verzi %2$@ · squash · s obejitím";
+"cardSkipStripCallLine" = "%1$@ ve verzi %2$@ · squash · s obejitím";
 "cardSkipStripFailedCheck" = "neúspěšná kontrola";
 "cardSkipStripHeading" = "Kliknutím to jednou sloučíte ve službě %1$@";
 "cardSkipStripMaySkip" = "Podle služby %1$@ smí vaše přihlášení každé pravidlo přeskočit.";

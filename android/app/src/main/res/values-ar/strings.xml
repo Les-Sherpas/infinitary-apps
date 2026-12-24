@@ -1711,7 +1711,7 @@
     <string name="cardSinceSeenApproved">وافقت على نسخة سابقة · %1$s</string>
     <string name="cardSinceSeenChose">اخترت «%1$s» · %2$s</string>
     <string name="cardSinceSeenSaw">منذ البطاقة التي رأيتها · %1$s</string>
-    <string name="cardSkipStripCallLine">#%1$s على النسخة %2$s · squash · مع التخطي</string>
+    <string name="cardSkipStripCallLine">%1$s على النسخة %2$s · squash · مع التخطي</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="zero">يقول %3$s إن تسجيل دخولك معفى من مجموعات القواعد %2$s، لذا لا يطبق أيًا من قواعدها على هذا الدمج.</item>
         <item quantity="one">يقول %3$s إن تسجيل دخولك معفى من مجموعة القواعد %2$s، لذا لا يطبق أيًا من قواعدها على هذا الدمج.</item>

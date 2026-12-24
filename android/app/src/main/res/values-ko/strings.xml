@@ -1351,7 +1351,7 @@
     <string name="cardSinceSeenApproved">이전 버전을 승인함 · %1$s</string>
     <string name="cardSinceSeenChose">“%1$s”을(를) 고름 · %2$s</string>
     <string name="cardSinceSeenSaw">확인한 카드 이후 · %1$s</string>
-    <string name="cardSkipStripCallLine">#%1$s(%2$s) · 스쿼시 · 건너뜀</string>
+    <string name="cardSkipStripCallLine">%1$s(%2$s) · 스쿼시 · 건너뜀</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="other">%3$s에 따르면 이 로그인은 규칙 세트 %2$s에서 면제되어 있어서, 이 병합에는 그 규칙이 하나도 적용되지 않아요.</item>
     </plurals>

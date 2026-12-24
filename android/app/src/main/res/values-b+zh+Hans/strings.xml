@@ -1351,7 +1351,7 @@
     <string name="cardSinceSeenApproved">你批准了较早的版本 · %1$s</string>
     <string name="cardSinceSeenChose">你选择了“%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">自你看过的卡片以来 · %1$s</string>
-    <string name="cardSkipStripCallLine">#%1$s（%2$s）· 压缩合并 · 跳过</string>
+    <string name="cardSkipStripCallLine">%1$s（%2$s）· 压缩合并 · 跳过</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="other">%3$s 表示你的登录不受规则集 %2$s 约束，因此其中的规则都不会用于这次合并。</item>
     </plurals>

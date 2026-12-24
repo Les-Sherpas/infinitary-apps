@@ -1351,7 +1351,7 @@
     <string name="cardSinceSeenApproved">Bạn đã duyệt một phiên bản trước · %1$s</string>
     <string name="cardSinceSeenChose">Bạn đã chọn “%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">Kể từ thẻ bạn đã xem · %1$s</string>
-    <string name="cardSkipStripCallLine">#%1$s ở %2$s · squash · bỏ qua</string>
+    <string name="cardSkipStripCallLine">%1$s ở %2$s · squash · bỏ qua</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="other">%3$s cho biết tài khoản đăng nhập của bạn được miễn khỏi bộ quy tắc %2$s, nên không quy tắc nào của chúng được áp dụng cho lần gộp này.</item>
     </plurals>

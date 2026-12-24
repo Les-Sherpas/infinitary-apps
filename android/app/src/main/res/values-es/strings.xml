@@ -1495,7 +1495,7 @@
     <string name="cardSinceSeenApproved">Aprobaste una versión anterior · %1$s</string>
     <string name="cardSinceSeenChose">Elegiste «%1$s» · %2$s</string>
     <string name="cardSinceSeenSaw">Desde la tarjeta que viste · %1$s</string>
-    <string name="cardSkipStripCallLine">#%1$s en %2$s · squash · omitiendo</string>
+    <string name="cardSkipStripCallLine">%1$s en %2$s · squash · omitiendo</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">%3$s indica que tu inicio de sesión está exento del conjunto de reglas %2$s, así que no aplica ninguna de sus reglas a esta fusión.</item>
         <item quantity="many">%3$s indica que tu inicio de sesión está exento de los conjuntos de reglas %2$s, así que no aplica ninguna de sus reglas a esta fusión.</item>

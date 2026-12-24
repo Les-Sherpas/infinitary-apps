@@ -1209,7 +1209,7 @@ public enum PhoneMessages {
     public static func `cardSinceSeenApproved`(`when`: String) -> String { PhoneWords.format("cardSinceSeenApproved", [`when`]) }
     public static func `cardSinceSeenChose`(`button`: String, `when`: String) -> String { PhoneWords.format("cardSinceSeenChose", [`button`, `when`]) }
     public static func `cardSinceSeenSaw`(`when`: String) -> String { PhoneWords.format("cardSinceSeenSaw", [`when`]) }
-    public static func `cardSkipStripCallLine`(`number`: String, `version`: String) -> String { PhoneWords.format("cardSkipStripCallLine", [`number`, `version`]) }
+    public static func `cardSkipStripCallLine`(`change`: String, `version`: String) -> String { PhoneWords.format("cardSkipStripCallLine", [`change`, `version`]) }
     public static func `cardSkipStripExempt`(`count`: Int, `names`: String, `place`: String) -> String { PhoneWords.format("cardSkipStripExempt", [`count`, `names`, `place`]) }
     public static func `cardSkipStripFailedCheck`() -> String { PhoneWords.format("cardSkipStripFailedCheck", []) }
     public static func `cardSkipStripHeading`(`place`: String) -> String { PhoneWords.format("cardSkipStripHeading", [`place`]) }
@@ -10026,7 +10026,7 @@ extension PhoneWords {
         "cardSinceSeenApproved": ["when"],
         "cardSinceSeenChose": ["button", "when"],
         "cardSinceSeenSaw": ["when"],
-        "cardSkipStripCallLine": ["number", "version"],
+        "cardSkipStripCallLine": ["change", "version"],
         "cardSkipStripExempt": ["count", "names", "place"],
         "cardSkipStripFailedCheck": [],
         "cardSkipStripHeading": ["place"],

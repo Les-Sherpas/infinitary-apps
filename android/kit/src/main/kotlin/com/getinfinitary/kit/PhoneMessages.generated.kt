@@ -1209,7 +1209,7 @@ object PhoneMessages {
     fun `cardSinceSeenApproved`(`when`: String): String = PhoneWords.format("cardSinceSeenApproved", listOf(`when`))
     fun `cardSinceSeenChose`(`button`: String, `when`: String): String = PhoneWords.format("cardSinceSeenChose", listOf(`button`, `when`))
     fun `cardSinceSeenSaw`(`when`: String): String = PhoneWords.format("cardSinceSeenSaw", listOf(`when`))
-    fun `cardSkipStripCallLine`(`number`: String, `version`: String): String = PhoneWords.format("cardSkipStripCallLine", listOf(`number`, `version`))
+    fun `cardSkipStripCallLine`(`change`: String, `version`: String): String = PhoneWords.format("cardSkipStripCallLine", listOf(`change`, `version`))
     fun `cardSkipStripExempt`(`count`: Int, `names`: String, `place`: String): String = PhoneWords.format("cardSkipStripExempt", listOf(`count`, `names`, `place`), count = `count`)
     fun `cardSkipStripFailedCheck`(): String = PhoneWords.format("cardSkipStripFailedCheck", listOf())
     fun `cardSkipStripHeading`(`place`: String): String = PhoneWords.format("cardSkipStripHeading", listOf(`place`))

@@ -1495,7 +1495,7 @@
     <string name="cardSinceSeenApproved">Você aprovou uma versão anterior · %1$s</string>
     <string name="cardSinceSeenChose">Você escolheu “%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">Desde o cartão que você viu · %1$s</string>
-    <string name="cardSkipStripCallLine">#%1$s em %2$s · squash · ignorando</string>
+    <string name="cardSkipStripCallLine">%1$s em %2$s · squash · ignorando</string>
     <plurals name="cardSkipStripExempt">
         <item quantity="one">%3$s informa que seu login está isento do conjunto de regras %2$s, então nenhuma das regras dele se aplica a esta mesclagem.</item>
         <item quantity="many">%3$s informa que seu login está isento dos conjuntos de regras %2$s, então nenhuma das regras deles se aplica a esta mesclagem.</item>
