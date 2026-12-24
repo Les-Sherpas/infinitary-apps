@@ -5198,13 +5198,14 @@ settingsAppearanceWashDescription
 settingsAppearanceWashValue	percent	
 settingsAutomationAddTime		
 settingsAutomationBack		
-settingsAutomationBroughtNote		
+settingsAutomationBroughtNote	runbook	
 settingsAutomationCancelCleared		
 settingsAutomationCancelEdited		
 settingsAutomationCancelPaused		
 settingsAutomationCard	title	
 settingsAutomationClockHere		
 settingsAutomationClockThere	where	
+settingsAutomationComesWith	runbook	
 settingsAutomationDateAndTime		
 settingsAutomationDelete		
 settingsAutomationDeleteForGood		
@@ -5361,6 +5362,7 @@ settingsAutomationSun
 settingsAutomationSunday		
 settingsAutomationThu		
 settingsAutomationThursday		
+settingsAutomationTiedNote	runbook	
 settingsAutomationTimeOfDay		
 settingsAutomationTimeTwice		
 settingsAutomationTimeZone		
