@@ -269,6 +269,17 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     home: "prompt",
     says: "derive the pin from its source instead of typing it.",
   },
+  // INF-16327's trim, the captain's choice to keep the card rules rewrite inside the budget.
+  {
+    rule: "a note is never an unasked FYI",
+    home: "prompt",
+    says: "2. the captain cannot move forward without seeing that fact.",
+  },
+  {
+    rule: "an option that gets nothing the recommended one does not is left out",
+    home: "prompt",
+    says: "it gets something the others do not and gives something up",
+  },
 ];
 
 async function textOf(

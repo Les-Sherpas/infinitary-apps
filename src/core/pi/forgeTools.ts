@@ -14,6 +14,7 @@ import {
 } from "@shared/checkRepair";
 import { Type } from "typebox";
 import { type AppToolWordsMode, appTool, appToolWordsMode } from "../axi/appToolWords";
+import { APPROVAL_REASON_WORDS } from "../prompts/approvalReason";
 import { githubRead } from "../session/githubRead";
 import {
   callWithSignal,
@@ -677,8 +678,7 @@ export function githubWriteToolFor(mode?: AppToolWordsMode) {
       ),
       reason: Type.Optional(
         Type.String({
-          description:
-            "Why this write is needed, which the captain reads on the app's approval card. Required for a write that asks; one without it is refused unsent.",
+          description: `What this write does and why, ${APPROVAL_REASON_WORDS}. Required for a write that asks; one without it is refused unsent.`,
         }),
       ),
       standing: Type.Optional(

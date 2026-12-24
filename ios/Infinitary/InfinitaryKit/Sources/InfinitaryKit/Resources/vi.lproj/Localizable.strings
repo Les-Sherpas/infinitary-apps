@@ -5285,9 +5285,9 @@
 "settingsDecisionUseAwakeName" = "Giữ máy tính thức khi đang làm việc";
 "settingsDecisionUseAwakeReads" = "Khi thủy thủ đoàn làm việc trên một máy tính, máy sẽ được giữ thức nếu đang cắm sạc, trừ khi các chỉ dẫn của bạn nói khác. Nó đọc các chỉ dẫn của bạn, giờ địa phương và việc máy tính đó đang cắm sạc hay chạy pin.";
 "settingsDecisionUseCardReaderChoice" = "Thủy thủ sẽ thấy những mục đọc nào chưa đạt và quyết định có viết lại thẻ hay không; thẻ không bao giờ bị giữ lại. Bạn có thể tắt bất cứ lúc nào.";
-"settingsDecisionUseCardReaderCost" = "Hai câu hỏi ngắn cho mỗi thẻ. Khi dùng chính mô hình của bạn để trả lời, mỗi lần tốn vài giây và một ít hạn mức gói của bạn.";
+"settingsDecisionUseCardReaderCost" = "Ba câu hỏi ngắn cho mỗi thẻ. Khi dùng chính mô hình của bạn để trả lời, mỗi lần tốn vài giây và một ít hạn mức gói của bạn.";
 "settingsDecisionUseCardReaderName" = "Kiểm tra độ rõ ràng trên thẻ";
-"settingsDecisionUseCardReaderReads" = "Khi thủy thủ đưa ra một thẻ, tính năng này kiểm tra xem câu chữ có ngắn gọn và phần mở đầu có nói rõ ý nghĩa đối với bạn không, để thủy thủ có thể viết lại trước khi bạn phải hỏi. Nó đọc tiêu đề và nội dung mở của thẻ.";
+"settingsDecisionUseCardReaderReads" = "Khi thủy thủ đưa ra một thẻ, tính năng này kiểm tra xem câu chữ có ngắn gọn không, phần mở đầu có nói thẻ nói về việc gì và việc đó đang ở đâu không, và thẻ có nói điều gì xảy ra tiếp theo không, để thủy thủ có thể viết lại trước khi bạn phải hỏi. Nó đọc tiêu đề và nội dung mở của thẻ.";
 "settingsDecisionUseCardReaderShared" = "Tiêu đề và nội dung mở của mỗi thẻ mà thủy thủ đưa cho bạn sẽ được gửi tới mô hình trả lời quyết định.";
 "settingsDecisionUseComputerName" = "Chọn máy tính cho công việc mới";
 "settingsDecisionUseComputerReads" = "Khi nhiều máy tính cùng có thể chạy một tác vụ mới, tác vụ sẽ bắt đầu ở máy phù hợp với các chỉ dẫn của bạn, hoặc chờ một máy mà chỉ dẫn cho phép. Nó đọc tiêu đề, mục tiêu và độ ưu tiên của tác vụ, các chỉ dẫn của bạn, cùng sức chứa và mô hình của từng máy tính.";
@@ -5334,9 +5334,15 @@
 "settingsDecisionsAnswerEventUnrelated" = "rõ ràng không liên quan";
 "settingsDecisionsAnswerJobInside" = "thuộc công việc đã cho phép";
 "settingsDecisionsAnswerJobOutside" = "ngoài công việc đã cho phép";
+"settingsDecisionsAnswerNextStepSays" = "nói rõ điều gì xảy ra tiếp theo";
+"settingsDecisionsAnswerNextStepUnsaid" = "chưa nói bước tiếp theo";
+"settingsDecisionsAnswerNextStepUnsure" = "bước tiếp theo: không xác định được";
 "settingsDecisionsAnswerOpeningSays" = "phần mở đầu nói rõ ý nghĩa";
 "settingsDecisionsAnswerOpeningUnsaid" = "phần mở đầu chưa nói rõ ý nghĩa";
 "settingsDecisionsAnswerOpeningUnsure" = "phần mở đầu: không xác định được";
+"settingsDecisionsAnswerOrientedSays" = "phần mở đầu nói rõ việc gì";
+"settingsDecisionsAnswerOrientedUnsaid" = "phần mở đầu chưa nói rõ việc gì";
+"settingsDecisionsAnswerOrientedUnsure" = "việc gì: không xác định được";
 "settingsDecisionsAnswerProposeNothing" = "không có gì để đề xuất";
 "settingsDecisionsAnswerProposeWorth" = "nên đề xuất";
 "settingsDecisionsAnswerResetUse" = "dùng lượt đặt lại đã lưu";

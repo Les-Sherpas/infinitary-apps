@@ -5555,9 +5555,15 @@ public enum PhoneMessages {
     public static func `settingsDecisionsAnswerEventUnrelated`() -> String { PhoneWords.format("settingsDecisionsAnswerEventUnrelated", []) }
     public static func `settingsDecisionsAnswerJobInside`() -> String { PhoneWords.format("settingsDecisionsAnswerJobInside", []) }
     public static func `settingsDecisionsAnswerJobOutside`() -> String { PhoneWords.format("settingsDecisionsAnswerJobOutside", []) }
+    public static func `settingsDecisionsAnswerNextStepSays`() -> String { PhoneWords.format("settingsDecisionsAnswerNextStepSays", []) }
+    public static func `settingsDecisionsAnswerNextStepUnsaid`() -> String { PhoneWords.format("settingsDecisionsAnswerNextStepUnsaid", []) }
+    public static func `settingsDecisionsAnswerNextStepUnsure`() -> String { PhoneWords.format("settingsDecisionsAnswerNextStepUnsure", []) }
     public static func `settingsDecisionsAnswerOpeningSays`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningSays", []) }
     public static func `settingsDecisionsAnswerOpeningUnsaid`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningUnsaid", []) }
     public static func `settingsDecisionsAnswerOpeningUnsure`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningUnsure", []) }
+    public static func `settingsDecisionsAnswerOrientedSays`() -> String { PhoneWords.format("settingsDecisionsAnswerOrientedSays", []) }
+    public static func `settingsDecisionsAnswerOrientedUnsaid`() -> String { PhoneWords.format("settingsDecisionsAnswerOrientedUnsaid", []) }
+    public static func `settingsDecisionsAnswerOrientedUnsure`() -> String { PhoneWords.format("settingsDecisionsAnswerOrientedUnsure", []) }
     public static func `settingsDecisionsAnswerProposeNothing`() -> String { PhoneWords.format("settingsDecisionsAnswerProposeNothing", []) }
     public static func `settingsDecisionsAnswerProposeWorth`() -> String { PhoneWords.format("settingsDecisionsAnswerProposeWorth", []) }
     public static func `settingsDecisionsAnswerResetUse`() -> String { PhoneWords.format("settingsDecisionsAnswerResetUse", []) }
@@ -14434,9 +14440,15 @@ extension PhoneWords {
         "settingsDecisionsAnswerEventUnrelated": [],
         "settingsDecisionsAnswerJobInside": [],
         "settingsDecisionsAnswerJobOutside": [],
+        "settingsDecisionsAnswerNextStepSays": [],
+        "settingsDecisionsAnswerNextStepUnsaid": [],
+        "settingsDecisionsAnswerNextStepUnsure": [],
         "settingsDecisionsAnswerOpeningSays": [],
         "settingsDecisionsAnswerOpeningUnsaid": [],
         "settingsDecisionsAnswerOpeningUnsure": [],
+        "settingsDecisionsAnswerOrientedSays": [],
+        "settingsDecisionsAnswerOrientedUnsaid": [],
+        "settingsDecisionsAnswerOrientedUnsure": [],
         "settingsDecisionsAnswerProposeNothing": [],
         "settingsDecisionsAnswerProposeWorth": [],
         "settingsDecisionsAnswerResetUse": [],
