@@ -3854,6 +3854,10 @@
     <string name="panelTitleKnowledge">Knowledge</string>
     <string name="panelTitleTasks">Tasks</string>
     <string name="panelUnresponsiveLine">This panel stopped responding.</string>
+    <string name="panelViewCaptainMessages">your messages to the first mate</string>
+    <string name="panelViewCardAnswers">your answers on cards</string>
+    <string name="panelViewCardThreads">the threads under your cards</string>
+    <string name="panelViewCards">your cards and what you chose on them</string>
     <string name="pastEndingAnOption">an option</string>
     <string name="pastEndingAuthorWithdrawal">Withdrawn by its author</string>
     <string name="pastEndingChosenAutomatically">Decided automatically: %1$s</string>

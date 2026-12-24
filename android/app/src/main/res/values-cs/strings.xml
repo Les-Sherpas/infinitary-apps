@@ -4116,6 +4116,10 @@
     <string name="panelTitleKnowledge">Znalosti</string>
     <string name="panelTitleTasks">Úkoly</string>
     <string name="panelUnresponsiveLine">Tento panel přestal reagovat.</string>
+    <string name="panelViewCaptainMessages">vaše zprávy prvnímu důstojníkovi</string>
+    <string name="panelViewCardAnswers">vaše odpovědi na kartách</string>
+    <string name="panelViewCardThreads">vlákna pod vašimi kartami</string>
+    <string name="panelViewCards">vaše karty a co jste na nich zvolili</string>
     <string name="pastEndingAnOption">jedna z možností</string>
     <string name="pastEndingAuthorWithdrawal">Staženo autorem</string>
     <string name="pastEndingChosenAutomatically">Rozhodnuto automaticky: %1$s</string>

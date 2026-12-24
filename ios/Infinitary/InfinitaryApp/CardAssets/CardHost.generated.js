@@ -117670,6 +117670,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This panel stopped responding.`;
   }
+  function panelViewCaptainMessages() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسائلك إلى نائب القبطان`;
+      case "cs":
+        return `vaše zprávy prvnímu důstojníkovi`;
+      case "de":
+        return `deine Nachrichten an deinen ersten Offizier`;
+      case "es":
+        return `tus mensajes a tu primer oficial`;
+      case "fr":
+        return `vos messages à votre second`;
+      case "ja":
+        return `一等航海士へのメッセージ`;
+      case "ko":
+        return `일등항해사에게 보낸 메시지`;
+      case "pl":
+        return `twoje wiadomości do pierwszego oficera`;
+      case "pt-BR":
+        return `suas mensagens ao seu imediato`;
+      case "ru":
+        return `ваши сообщения старпому`;
+      case "vi":
+        return `tin nhắn của bạn gửi thuyền phó`;
+      case "zh-Hans":
+        return `你发给大副的消息`;
+      case "zh-Hant":
+        return `你傳給大副的訊息`;
+      case "en-XA":
+        return `[ýöûŕ ɱéššáĝéš ţö ţĥé ƒîŕšţ ɱáţé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your messages to the first mate‬`;
+    }
+    return `your messages to the first mate`;
+  }
+  function panelViewCardAnswers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجاباتك على البطاقات`;
+      case "cs":
+        return `vaše odpovědi na kartách`;
+      case "de":
+        return `deine Antworten auf Karten`;
+      case "es":
+        return `tus respuestas en las tarjetas`;
+      case "fr":
+        return `vos réponses sur les cartes`;
+      case "ja":
+        return `カードでの回答`;
+      case "ko":
+        return `카드에서 한 답`;
+      case "pl":
+        return `twoje odpowiedzi na kartach`;
+      case "pt-BR":
+        return `suas respostas nos cartões`;
+      case "ru":
+        return `ваши ответы на карточках`;
+      case "vi":
+        return `câu trả lời của bạn trên thẻ`;
+      case "zh-Hans":
+        return `你在卡片上的回答`;
+      case "zh-Hant":
+        return `你在卡片上的回答`;
+      case "en-XA":
+        return `[ýöûŕ áñšŵéŕš öñ çáŕðš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮your answers on cards‬`;
+    }
+    return `your answers on cards`;
+  }
+  function panelViewCardThreads() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السلاسل تحت بطاقاتك`;
+      case "cs":
+        return `vlákna pod vašimi kartami`;
+      case "de":
+        return `den Verlauf unter deinen Karten`;
+      case "es":
+        return `los hilos de tus tarjetas`;
+      case "fr":
+        return `les fils de vos cartes`;
+      case "ja":
+        return `カードのスレッド`;
+      case "ko":
+        return `카드의 스레드`;
+      case "pl":
+        return `wątki pod twoimi kartami`;
+      case "pt-BR":
+        return `as conversas dos seus cartões`;
+      case "ru":
+        return `переписку под вашими карточками`;
+      case "vi":
+        return `chuỗi trao đổi dưới các thẻ của bạn`;
+      case "zh-Hans":
+        return `你卡片下的讨论`;
+      case "zh-Hant":
+        return `你卡片下的討論串`;
+      case "en-XA":
+        return `[ţĥé ţĥŕéáðš ûñðéŕ ýöûŕ çáŕðš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the threads under your cards‬`;
+    }
+    return `the threads under your cards`;
+  }
+  function panelViewCards() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقاتك وما اخترته فيها`;
+      case "cs":
+        return `vaše karty a co jste na nich zvolili`;
+      case "de":
+        return `deine Karten und was du darauf gewählt hast`;
+      case "es":
+        return `tus tarjetas y lo que elegiste en ellas`;
+      case "fr":
+        return `vos cartes et ce que vous y avez choisi`;
+      case "ja":
+        return `カードと、そこで選んだ内容`;
+      case "ko":
+        return `카드와 카드에서 고른 내용`;
+      case "pl":
+        return `twoje karty i wybory na nich`;
+      case "pt-BR":
+        return `seus cartões e o que você escolheu neles`;
+      case "ru":
+        return `ваши карточки и то, что вы на них выбрали`;
+      case "vi":
+        return `các thẻ của bạn và lựa chọn của bạn trên đó`;
+      case "zh-Hans":
+        return `你的卡片和你在上面的选择`;
+      case "zh-Hant":
+        return `你的卡片和你在上面的選擇`;
+      case "en-XA":
+        return `[ýöûŕ çáŕðš áñð ŵĥáţ ýöû çĥöšé öñ ţĥéɱ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your cards and what you chose on them‬`;
+    }
+    return `your cards and what you chose on them`;
+  }
   function pastEndingAnOption() {
     switch (currentLanguage()) {
       case "ar":
@@ -313892,6 +314032,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelTitleKnowledge,
     panelTitleTasks,
     panelUnresponsiveLine,
+    panelViewCaptainMessages,
+    panelViewCardAnswers,
+    panelViewCardThreads,
+    panelViewCards,
     pastEndingAnOption,
     pastEndingAuthorWithdrawal,
     pastEndingChosenAutomatically,
@@ -321808,6 +321952,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelTitleKnowledge": [],
     "panelTitleTasks": [],
     "panelUnresponsiveLine": [],
+    "panelViewCaptainMessages": [],
+    "panelViewCardAnswers": [],
+    "panelViewCardThreads": [],
+    "panelViewCards": [],
     "pastEndingAnOption": [],
     "pastEndingAuthorWithdrawal": [],
     "pastEndingChosenAutomatically": ["label"],
@@ -336606,7 +336754,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     "v_repos_v1",
     "v_task_time_v1",
     "v_task_links_v1",
-    "v_task_tags_v1"
+    "v_task_tags_v1",
+    "v_cards_v1",
+    "v_card_answers_v1",
+    "v_card_threads_v1",
+    "v_captain_messages_v1"
   ];
   const SQL_VIEW_NAME_PATTERN = /^v_[a-z][a-z0-9_]*_v[1-9][0-9]*$/;
   const sqlViewNameSchema = string().regex(SQL_VIEW_NAME_PATTERN, {

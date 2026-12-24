@@ -3723,6 +3723,10 @@
     <string name="panelTitleKnowledge">지식</string>
     <string name="panelTitleTasks">작업</string>
     <string name="panelUnresponsiveLine">이 패널이 응답을 멈췄어요.</string>
+    <string name="panelViewCaptainMessages">일등항해사에게 보낸 메시지</string>
+    <string name="panelViewCardAnswers">카드에서 한 답</string>
+    <string name="panelViewCardThreads">카드의 스레드</string>
+    <string name="panelViewCards">카드와 카드에서 고른 내용</string>
     <string name="pastEndingAnOption">선택지 하나</string>
     <string name="pastEndingAuthorWithdrawal">작성자가 거둬들임</string>
     <string name="pastEndingChosenAutomatically">자동으로 “%1$s”(으)로 결정함</string>

@@ -3327,6 +3327,10 @@
 "panelTitleKnowledge" = "知识";
 "panelTitleTasks" = "任务";
 "panelUnresponsiveLine" = "这个面板停止响应了。";
+"panelViewCaptainMessages" = "你发给大副的消息";
+"panelViewCardAnswers" = "你在卡片上的回答";
+"panelViewCardThreads" = "你卡片下的讨论";
+"panelViewCards" = "你的卡片和你在上面的选择";
 "pastEndingAnOption" = "一个选项";
 "pastEndingAuthorWithdrawal" = "已由发起者撤回";
 "pastEndingChosenAutomatically" = "已自动决定“%1$@”";

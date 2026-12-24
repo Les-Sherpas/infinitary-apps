@@ -3723,6 +3723,10 @@
     <string name="panelTitleKnowledge">Kiến thức</string>
     <string name="panelTitleTasks">Tác vụ</string>
     <string name="panelUnresponsiveLine">Bảng này đã ngừng phản hồi.</string>
+    <string name="panelViewCaptainMessages">tin nhắn của bạn gửi thuyền phó</string>
+    <string name="panelViewCardAnswers">câu trả lời của bạn trên thẻ</string>
+    <string name="panelViewCardThreads">chuỗi trao đổi dưới các thẻ của bạn</string>
+    <string name="panelViewCards">các thẻ của bạn và lựa chọn của bạn trên đó</string>
     <string name="pastEndingAnOption">một lựa chọn</string>
     <string name="pastEndingAuthorWithdrawal">Người tạo đã rút lại</string>
     <string name="pastEndingChosenAutomatically">Đã tự động quyết định: %1$s</string>

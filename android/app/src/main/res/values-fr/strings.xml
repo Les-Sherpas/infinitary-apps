@@ -3985,6 +3985,10 @@
     <string name="panelTitleKnowledge">Connaissances</string>
     <string name="panelTitleTasks">Tâches</string>
     <string name="panelUnresponsiveLine">Ce panneau ne répond plus.</string>
+    <string name="panelViewCaptainMessages">vos messages à votre second</string>
+    <string name="panelViewCardAnswers">vos réponses sur les cartes</string>
+    <string name="panelViewCardThreads">les fils de vos cartes</string>
+    <string name="panelViewCards">vos cartes et ce que vous y avez choisi</string>
     <string name="pastEndingAnOption">une option</string>
     <string name="pastEndingAuthorWithdrawal">Retirée par son auteur</string>
     <string name="pastEndingChosenAutomatically">Décidé automatiquement : %1$s</string>

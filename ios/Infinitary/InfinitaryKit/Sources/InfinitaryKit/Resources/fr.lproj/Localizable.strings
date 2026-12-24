@@ -3327,6 +3327,10 @@
 "panelTitleKnowledge" = "Connaissances";
 "panelTitleTasks" = "Tâches";
 "panelUnresponsiveLine" = "Ce panneau ne répond plus.";
+"panelViewCaptainMessages" = "vos messages à votre second";
+"panelViewCardAnswers" = "vos réponses sur les cartes";
+"panelViewCardThreads" = "les fils de vos cartes";
+"panelViewCards" = "vos cartes et ce que vous y avez choisi";
 "pastEndingAnOption" = "une option";
 "pastEndingAuthorWithdrawal" = "Retirée par son auteur";
 "pastEndingChosenAutomatically" = "Décidé automatiquement : %1$@";

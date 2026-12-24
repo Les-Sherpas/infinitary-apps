@@ -170,5 +170,9 @@
   "panelTitleBatches": "Pakiety",
   "panelTitleKnowledge": "Wiedza",
   "panelTitleTasks": "Zadania",
-  "panelUnresponsiveLine": "Ten panel przestał odpowiadać."
+  "panelUnresponsiveLine": "Ten panel przestał odpowiadać.",
+  "panelViewCaptainMessages": "twoje wiadomości do pierwszego oficera",
+  "panelViewCardAnswers": "twoje odpowiedzi na kartach",
+  "panelViewCardThreads": "wątki pod twoimi kartami",
+  "panelViewCards": "twoje karty i wybory na nich"
 }

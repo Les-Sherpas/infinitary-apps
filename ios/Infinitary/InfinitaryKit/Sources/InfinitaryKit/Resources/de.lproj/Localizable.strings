@@ -3327,6 +3327,10 @@
 "panelTitleKnowledge" = "Wissen";
 "panelTitleTasks" = "Aufgaben";
 "panelUnresponsiveLine" = "Dieses Panel reagiert nicht mehr.";
+"panelViewCaptainMessages" = "deine Nachrichten an deinen ersten Offizier";
+"panelViewCardAnswers" = "deine Antworten auf Karten";
+"panelViewCardThreads" = "den Verlauf unter deinen Karten";
+"panelViewCards" = "deine Karten und was du darauf gewählt hast";
 "pastEndingAnOption" = "eine Option";
 "pastEndingAuthorWithdrawal" = "Vom Verfasser zurückgezogen";
 "pastEndingChosenAutomatically" = "Automatisch entschieden: %1$@";

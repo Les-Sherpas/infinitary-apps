@@ -3327,6 +3327,10 @@
 "panelTitleKnowledge" = "المعرفة";
 "panelTitleTasks" = "المهام";
 "panelUnresponsiveLine" = "توقفت هذه اللوحة عن الاستجابة.";
+"panelViewCaptainMessages" = "رسائلك إلى نائب القبطان";
+"panelViewCardAnswers" = "إجاباتك على البطاقات";
+"panelViewCardThreads" = "السلاسل تحت بطاقاتك";
+"panelViewCards" = "بطاقاتك وما اخترته فيها";
 "pastEndingAnOption" = "خيار";
 "pastEndingAuthorWithdrawal" = "سحبها كاتبها";
 "pastEndingChosenAutomatically" = "تقرر تلقائيًا: %1$@";

@@ -3723,6 +3723,10 @@
     <string name="panelTitleKnowledge">ナレッジ</string>
     <string name="panelTitleTasks">タスク</string>
     <string name="panelUnresponsiveLine">このパネルは応答しなくなりました。</string>
+    <string name="panelViewCaptainMessages">一等航海士へのメッセージ</string>
+    <string name="panelViewCardAnswers">カードでの回答</string>
+    <string name="panelViewCardThreads">カードのスレッド</string>
+    <string name="panelViewCards">カードと、そこで選んだ内容</string>
     <string name="pastEndingAnOption">選択肢</string>
     <string name="pastEndingAuthorWithdrawal">作成者が取り下げました</string>
     <string name="pastEndingChosenAutomatically">自動で「%1$s」に決定</string>

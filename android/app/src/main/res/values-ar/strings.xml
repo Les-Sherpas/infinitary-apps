@@ -4378,6 +4378,10 @@
     <string name="panelTitleKnowledge">المعرفة</string>
     <string name="panelTitleTasks">المهام</string>
     <string name="panelUnresponsiveLine">توقفت هذه اللوحة عن الاستجابة.</string>
+    <string name="panelViewCaptainMessages">رسائلك إلى نائب القبطان</string>
+    <string name="panelViewCardAnswers">إجاباتك على البطاقات</string>
+    <string name="panelViewCardThreads">السلاسل تحت بطاقاتك</string>
+    <string name="panelViewCards">بطاقاتك وما اخترته فيها</string>
     <string name="pastEndingAnOption">خيار</string>
     <string name="pastEndingAuthorWithdrawal">سحبها كاتبها</string>
     <string name="pastEndingChosenAutomatically">تقرر تلقائيًا: %1$s</string>

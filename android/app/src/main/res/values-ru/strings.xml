@@ -4116,6 +4116,10 @@
     <string name="panelTitleKnowledge">Знания</string>
     <string name="panelTitleTasks">Задачи</string>
     <string name="panelUnresponsiveLine">Эта панель перестала отвечать.</string>
+    <string name="panelViewCaptainMessages">ваши сообщения старпому</string>
+    <string name="panelViewCardAnswers">ваши ответы на карточках</string>
+    <string name="panelViewCardThreads">переписку под вашими карточками</string>
+    <string name="panelViewCards">ваши карточки и то, что вы на них выбрали</string>
     <string name="pastEndingAnOption">один из вариантов</string>
     <string name="pastEndingAuthorWithdrawal">Отозвана автором</string>
     <string name="pastEndingChosenAutomatically">Выбрано автоматически: %1$s</string>

@@ -3327,6 +3327,10 @@
 "panelTitleKnowledge" = "Conocimiento";
 "panelTitleTasks" = "Tareas";
 "panelUnresponsiveLine" = "Este panel dejó de responder.";
+"panelViewCaptainMessages" = "tus mensajes a tu primer oficial";
+"panelViewCardAnswers" = "tus respuestas en las tarjetas";
+"panelViewCardThreads" = "los hilos de tus tarjetas";
+"panelViewCards" = "tus tarjetas y lo que elegiste en ellas";
 "pastEndingAnOption" = "una opción";
 "pastEndingAuthorWithdrawal" = "Retirada por su autor";
 "pastEndingChosenAutomatically" = "Decidido automáticamente: %1$@";

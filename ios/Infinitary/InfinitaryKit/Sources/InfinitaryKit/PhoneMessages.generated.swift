@@ -3463,6 +3463,10 @@ public enum PhoneMessages {
     public static func `panelTitleKnowledge`() -> String { PhoneWords.format("panelTitleKnowledge", []) }
     public static func `panelTitleTasks`() -> String { PhoneWords.format("panelTitleTasks", []) }
     public static func `panelUnresponsiveLine`() -> String { PhoneWords.format("panelUnresponsiveLine", []) }
+    public static func `panelViewCaptainMessages`() -> String { PhoneWords.format("panelViewCaptainMessages", []) }
+    public static func `panelViewCardAnswers`() -> String { PhoneWords.format("panelViewCardAnswers", []) }
+    public static func `panelViewCardThreads`() -> String { PhoneWords.format("panelViewCardThreads", []) }
+    public static func `panelViewCards`() -> String { PhoneWords.format("panelViewCards", []) }
     public static func `pastEndingAnOption`() -> String { PhoneWords.format("pastEndingAnOption", []) }
     public static func `pastEndingAuthorWithdrawal`() -> String { PhoneWords.format("pastEndingAuthorWithdrawal", []) }
     public static func `pastEndingChosenAutomatically`(`label`: String) -> String { PhoneWords.format("pastEndingChosenAutomatically", [`label`]) }
@@ -12772,6 +12776,10 @@ extension PhoneWords {
         "panelTitleKnowledge": [],
         "panelTitleTasks": [],
         "panelUnresponsiveLine": [],
+        "panelViewCaptainMessages": [],
+        "panelViewCardAnswers": [],
+        "panelViewCardThreads": [],
+        "panelViewCards": [],
         "pastEndingAnOption": [],
         "pastEndingAuthorWithdrawal": [],
         "pastEndingChosenAutomatically": ["label"],

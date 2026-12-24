@@ -3327,6 +3327,10 @@
 "panelTitleKnowledge" = "Kiến thức";
 "panelTitleTasks" = "Tác vụ";
 "panelUnresponsiveLine" = "Bảng này đã ngừng phản hồi.";
+"panelViewCaptainMessages" = "tin nhắn của bạn gửi thuyền phó";
+"panelViewCardAnswers" = "câu trả lời của bạn trên thẻ";
+"panelViewCardThreads" = "chuỗi trao đổi dưới các thẻ của bạn";
+"panelViewCards" = "các thẻ của bạn và lựa chọn của bạn trên đó";
 "pastEndingAnOption" = "một lựa chọn";
 "pastEndingAuthorWithdrawal" = "Người tạo đã rút lại";
 "pastEndingChosenAutomatically" = "Đã tự động quyết định: %1$@";
