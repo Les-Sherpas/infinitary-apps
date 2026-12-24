@@ -48,12 +48,11 @@ import {
 } from "./crewTools";
 import { closingWords } from "./taskClosingWords";
 import {
+  type EntryRead,
   isEntryField,
-  joinTaskEntries,
   listCursor,
   listNext,
   parseTaskEntries,
-  type TaskEntriesPage,
   taskEntryReads,
 } from "./taskEntryPages";
 import { packWindowPage, renderWindowTasks, windowRowThatFits } from "./windowPages";
@@ -1343,10 +1342,7 @@ export function assembleTasksReads(reads: string[]): TaskQueryRow[] {
   if (!index) throw new Error("A paged task read needs its row");
   const parsed = parseTasksQueryText(index);
   const pages = new Map<string, TasksFieldPage[]>();
-  const entries = new Map<string, TaskEntriesPage[]>();
   for (const read of reads) {
-    const listed = parseTaskEntries(read);
-    if (listed) entries.set(listed.field, [...(entries.get(listed.field) ?? []), listed]);
     const page = parseTasksFieldPage(read);
     if (!page) continue;
     pages.set(page.field, [...(pages.get(page.field) ?? []), page]);
@@ -1357,11 +1353,6 @@ export function assembleTasksReads(reads: string[]): TaskQueryRow[] {
       const parts = (pages.get(omitted.field) ?? []).sort((a, b) => a.offset - b.offset);
       if (omitted.length === 0) {
         filled[omitted.field] = omitted.as === "text" ? "" : JSON.parse("null");
-        continue;
-      }
-      const listed = parts.length === 0 && joinTaskEntries(entries.get(omitted.field) ?? []);
-      if (listed && JSON.stringify(listed).length === omitted.length) {
-        filled[omitted.field] = listed;
         continue;
       }
       let at = 1;
@@ -1422,7 +1413,7 @@ const TASKS_QUERY_PARAMETERS = {
     Type.Integer({
       minimum: 1,
       maximum: TASK_QUERY_MAX_LIMIT,
-      description: `1 to ${TASK_QUERY_MAX_LIMIT} list rows (default ${TASK_QUERY_DEFAULT_LIMIT}) or history entries per page`,
+      description: `1-${TASK_QUERY_MAX_LIMIT} list rows (default ${TASK_QUERY_DEFAULT_LIMIT}) or history entries`,
     }),
   ),
   card: Type.Optional(Type.String()),
@@ -1525,6 +1516,15 @@ function tasksQueryRun(
     { id: string; filters: Omit<TaskQueryInput, "ids">; order: string[]; size: number }
   >();
   const entryReads = taskEntryReads();
+  // A cut entry, on the first page or an older one, names the character offset that reads it
+  // whole, and a later timeline offset reads only the copy kept here.
+  const entryPage = (read: EntryRead | { text: string }) => {
+    if ("cut" in read && read.cut && read.field === "timeline") {
+      timelines.clear();
+      timelines.set(read.row.task_id, read.row);
+    }
+    return { text: read.text };
+  };
   return async (
     params: Static<typeof TASKS_QUERY_OBJECT> & {
       projects?: boolean;
@@ -1542,7 +1542,7 @@ function tasksQueryRun(
       return { text: await callWithSignal(onReadCard, [card], signal) };
     }
     const older = params.next !== undefined ? entryReads.next(params.next, params) : undefined;
-    if (older) return { text: older.text };
+    if (older) return entryPage(older);
     if ((params.field !== undefined || params.offset !== undefined) && !params.key) {
       return { text: "field and offset apply only with a key." };
     }
@@ -1691,14 +1691,7 @@ function tasksQueryRun(
       if (!row) return { text: "No tasks match." };
       const newest =
         params.offset === undefined ? entryReads.first(row, params.field, params.limit) : undefined;
-      if (newest) {
-        // A long entry names the character offset that reads it whole, from this same copy.
-        if (newest.cut && params.field === "timeline") {
-          timelines.clear();
-          timelines.set(row.task_id, row);
-        }
-        return { text: newest.text };
-      }
+      if (newest) return entryPage(newest);
       const text = renderTasksFieldPage(row, params.field, params.offset ?? 1);
       if (params.field === "timeline" && params.key) {
         const page = parseTasksFieldPage(text);

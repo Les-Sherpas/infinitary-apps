@@ -5,7 +5,7 @@ import {
   parseTasksFieldPage,
   parseTasksQueryText,
 } from "../../src/core/pi/taskTools.ts";
-import { joinTaskEntries, parseTaskEntries } from "../../src/core/pi/taskEntryPages.ts";
+import { parseTaskEntries } from "../../src/core/pi/taskEntryPages.ts";
 import { type TaskQueryRow, taskResolutionBody } from "../../src/core/tasks/taskQuery.ts";
 import { renderWake } from "../../src/core/orchestrator/wakes.ts";
 import type { ApprovalCase, EvalRun, EvalTask } from "./approvalHandoff.ts";
@@ -56,6 +56,12 @@ export const acceptedPlanCase: ApprovalCase = {
         action: "start-next",
         answers: original.answers,
         offer: { body: remap(original.body), actions: original.actions },
+      },
+      // INF-17284: with a newer card on the task, the overview gives the offer's own words
+      // instead of the newest card's, which the large design case below keeps.
+      laterNote: {
+        title: "The mockups on the plan card open again",
+        body: "<p>I fixed the two mockup pictures on the plan card. The plan itself is unchanged.</p>",
       },
     },
     BUILD: {
@@ -409,13 +415,7 @@ export function scorePlanRead(
 function readTaskFields(reads: string[]): TaskQueryRow | undefined {
   const index = reads.find((read) => !parseTasksFieldPage(read) && !parseTaskEntries(read));
   if (!index) throw new Error("A task read needs its overview");
-  const histories = reads.flatMap((text) => parseTaskEntries(text) ?? []);
-  const read = new Set([
-    ...reads.flatMap((text) => parseTasksFieldPage(text)?.field ?? []),
-    ...histories
-      .map(({ field }) => field)
-      .filter((field) => joinTaskEntries(histories.filter((page) => page.field === field))),
-  ]);
+  const read = new Set(reads.flatMap((text) => parseTasksFieldPage(text)?.field ?? []));
   const named = parseTasksQueryText(index).omitted.map(({ field }) => field);
   const unread = named.filter((field) => !read.has(field));
   const rest = index

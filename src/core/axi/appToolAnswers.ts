@@ -85,9 +85,12 @@ function serializedLength(value: unknown): { as: "text" | "json"; chars: number 
 }
 
 /** Measured as `renderAppToolReply` prints a shaped answer: one TOON object with its help, and a newline. */
+function printedLength(shaped: ShapedAppAnswer): number {
+  return encode({ ...shaped.data, help: shaped.help }).length + 1;
+}
+
 function fitsShellWhole(shaped: ShapedAppAnswer): boolean {
-  const printed = encode({ ...shaped.data, help: shaped.help }).length + 1;
-  return printed <= SHELL_WHOLE_MAX_CHARACTERS - EARLIER_LEAD_ROOM;
+  return printedLength(shaped) <= SHELL_WHOLE_MAX_CHARACTERS - EARLIER_LEAD_ROOM;
 }
 
 /**
@@ -101,10 +104,17 @@ export function windowPagePrintsWhole(commandName: string, rawText: string): boo
   return shaped !== undefined && fitsShellWhole(shaped);
 }
 
-/** Whether a page of a task's history entries prints whole through the shell once shaped (src/core/pi/taskEntryPages.ts). */
-export function taskEntriesPagePrintsWhole(commandName: string, rawText: string): boolean {
+/**
+ * Whether a page of a task's history entries prints whole through the shell once shaped, and
+ * within `most` characters where the page has a size of its own (src/core/pi/taskEntryPages.ts).
+ */
+export function taskEntriesPagePrintsWhole(
+  commandName: string,
+  rawText: string,
+  most = Number.POSITIVE_INFINITY,
+): boolean {
   const shaped = shapeTaskEntries(commandName, rawText);
-  return shaped !== undefined && fitsShellWhole(shaped);
+  return shaped !== undefined && fitsShellWhole(shaped) && printedLength(shaped) <= most;
 }
 
 function countBy(values: Iterable<string>): Record<string, number> {

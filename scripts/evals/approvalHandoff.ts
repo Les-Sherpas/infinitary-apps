@@ -51,6 +51,8 @@ export type EvalTask = {
   internalStep?: boolean;
   autonomy: false;
   blocked_by: string[];
+  /** A note its crewmate showed after the closing card, so the task's newest card is not its offer. */
+  laterNote?: { title: string; body: string };
   resolution?: {
     action: string;
     answers: { name: string; values: string[]; changed: boolean; written?: string }[];

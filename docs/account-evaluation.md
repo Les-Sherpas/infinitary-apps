@@ -818,7 +818,7 @@ It also runs a live case through the production Antigravity session over the pro
 INF-87's `scripts/evals/acceptedPlan.ts` module uses INF-86's original six-piece report, offer and non-default answer, with only the parent/successor identifiers mapped to disposable records (`tests/fixtures/accepted-plan/README.md`).
 Select it with `--module scripts/evals/acceptedPlan.ts`.
 Both first mate cases start with production-rendered answer-close receipts and compact indexes, requiring a native keyed task read before writing.
-The six-piece case fits one by-key read, with the submitted non-default answer and closing metadata inline.
+The six-piece case fits one by-key read, with the submitted non-default answer and closing metadata inline; its task has a note newer than the plan card (`laterNote`), so that read gives the offer's body as its words and names `resolution` for the markup.
 The larger case uses INF-91’s full report, brief, offer and actual `look=story` / `storage=native` answers; its remaining `card` page holds the unique design text.
 Its actual Continue design choice authorizes only reusing and starting the existing read-only design continuation, while the implementation and parent remain open and on request.
 It opens no builder model session; the explicit builder selection is still required by the shared run-sheet format.

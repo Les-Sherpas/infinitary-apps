@@ -302,6 +302,23 @@ export async function approvalHost(
               : {}),
           },
         );
+      if (task.laterNote) {
+        const noteId = `card-${ids[alias]}-${randomUUID()}`;
+        cards.upsert({
+          id: noteId,
+          taskId: ids[alias],
+          author: "crewmate",
+          priority: 0,
+          title: task.laterNote.title,
+          meta: "evaluation",
+          body: task.laterNote.body,
+          actions: [{ id: "got-it", label: "Got it", variant: "primary", default: true }],
+          status: "ready",
+          // The newest card is the one of the latest time, and both cards are written in one instant.
+          createdAt: cards.get(cardId)!.createdAt + 1,
+        });
+        cards.resolve(noteId, "got-it");
+      }
       if (closeThroughHost) pendingChoices.push({ cardId, resolution: task.resolution });
       else cards.resolve(cardId, task.resolution.action, task.resolution.answers);
     }

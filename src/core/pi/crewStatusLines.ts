@@ -10,8 +10,11 @@ const RUNNING = new Set(["running", "starting"]);
 /** It stopped short of a turn somebody expected. */
 // i18n-exempt: matches a served English status
 const STOPPED_SHORT = new Set(["could not start", "interrupted"]);
-/** Its turn has not come: the backlog query lists these. */
-const NOT_STARTED = new Set(["queued", "backlog"]);
+/**
+ * Its turn has not come: the tasks query lists these. Started work put back in the backlog is
+ * not one, since its review, its crew's own stop and a refused card still wait on somebody.
+ */
+const NOT_STARTED = new Set(["queued"]);
 
 function cut(text: string, max: number): string {
   const line = text.replace(/\s+/g, " ").trim();
@@ -23,9 +26,12 @@ function cut(text: string, max: number): string {
  * names it, so a line's fact is found under its own field by task id.
  */
 function facts(entry: CrewStatusEntry): string[] {
-  const { cardRefused, away, stalled, waiting, line, job, checkBack, hold, thread, review } = entry;
+  const { cardRefused, gate, away, stalled, waiting, line, job, checkBack, hold } = entry;
+  const { thread, review } = entry;
   const named: [string, string | undefined][] = [
     ["cardRefused", cardRefused && `${cardRefused.reason}, ${cardRefused.title}`],
+    // i18n-exempt: matches the served English words of a stop its crew declared
+    ["gate", gate?.startsWith("stopped by ") ? gate : undefined],
     ["away", away],
     ["stalled", stalled],
     ["waiting", waiting],

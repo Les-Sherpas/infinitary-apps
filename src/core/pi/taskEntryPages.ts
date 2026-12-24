@@ -12,7 +12,11 @@ import type { TaskQueryRow } from "../tasks/taskQuery";
  */
 const ENTRY_FIELDS = new Set(["timeline", "reports"]);
 
-/** What a history read with no limit answers, its heading and next line included. */
+/**
+ * What a history read with no limit answers, its heading and next line included, both as the
+ * typed tool gives it and as a shell prints it: the printed form is the longer one where a
+ * page's entries carry different fields.
+ */
 export const TASK_ENTRIES_DEFAULT_CHARACTERS = 8_000;
 
 export function isEntryField(field: string | undefined): boolean {
@@ -35,11 +39,11 @@ const HEADING =
 const MORE = /\nMore: read with next "([^"]*)" for the older entries\.$/;
 
 /** Both bands an answer is read whole through: the typed tool's, and the smaller one of a crewmate's shell. */
-function fitsBands(text: string): boolean {
+function fitsBands(text: string, most = ANSWER_WHOLE_MAX_CHARACTERS): boolean {
   return (
-    text.length <= ANSWER_WHOLE_MAX_CHARACTERS &&
+    text.length <= most &&
     Buffer.byteLength(text) <= ANSWER_WHOLE_MAX_CHARACTERS &&
-    taskEntriesPagePrintsWhole(TASK_AXI_COMMAND, text)
+    taskEntriesPagePrintsWhole(TASK_AXI_COMMAND, text, most)
   );
 }
 
@@ -107,12 +111,8 @@ export function renderTaskEntries(input: {
   const where = `this field with offset ${entryOffset(entries, left - 1)}`;
   const newest = entryThatFits(page[0], where, (entry) => draw([entry]));
   page[0] = newest.entry;
-  const fits = (count: number) => {
-    const text = draw(page.slice(0, count));
-    return (
-      (limit !== undefined || text.length <= TASK_ENTRIES_DEFAULT_CHARACTERS) && fitsBands(text)
-    );
-  };
+  const most = limit === undefined ? TASK_ENTRIES_DEFAULT_CHARACTERS : undefined;
+  const fits = (count: number) => fitsBands(draw(page.slice(0, count)), most);
   let count = 1;
   while (count < page.length && fits(count + 1)) count++;
   return { text: draw(page.slice(0, count)), shown: count, cut: newest.cut };
@@ -132,18 +132,6 @@ export function parseTaskEntries(text: string): TaskEntriesPage | undefined {
     entries: JSON.parse(body) as unknown[],
     ...(more?.[1] ? { next: more[1] } : {}),
   };
-}
-
-/** A field's whole list, oldest first as saved, from pages that cover it; undefined when they do not. */
-export function joinTaskEntries(pages: readonly TaskEntriesPage[]): unknown[] | undefined {
-  const total = pages[0]?.total;
-  if (total === undefined) return undefined;
-  const newestFirst: unknown[] = [];
-  for (const page of [...pages].sort((a, b) => a.from - b.from)) {
-    if (page.total !== total || page.from !== newestFirst.length + 1) return undefined;
-    newestFirst.push(...page.entries);
-  }
-  return newestFirst.length === total ? newestFirst.reverse() : undefined;
 }
 
 /**
@@ -173,8 +161,11 @@ export function listCursor(next: string): { cut: string; skip: number } | undefi
 /** Cuts of histories kept to continue, the newest: a first mate reads several tasks in one line. */
 const KEPT_CUTS = 4;
 
+/** A page and the copy it was drawn from, whose offsets a cut entry names. */
+export type EntryRead = { text: string; cut: boolean; field: string; row: TaskQueryRow };
+
 type EntryCut = {
-  row: { task_id: string; key: string };
+  row: TaskQueryRow;
   field: string;
   entries: readonly unknown[];
   limit?: number;
@@ -187,22 +178,25 @@ type EntryCut = {
  */
 export function taskEntryReads() {
   const cuts = new Map<string, EntryCut>();
-  const page = (id: string, cut: EntryCut, skip: number, limit = cut.limit) =>
-    renderTaskEntries({
+  const page = (id: string, cut: EntryCut, skip: number, limit = cut.limit) => ({
+    row: cut.row,
+    ...renderTaskEntries({
       field: cut.field,
       entries: cut.entries,
       skip,
       ...(limit !== undefined ? { limit } : {}),
       next: (after) => listNext(id, after),
-    });
+    }),
+    field: cut.field,
+  });
   return {
     /** The newest entries of a history field; undefined for any other field. */
-    first(row: TaskQueryRow, field: string, limit?: number) {
+    first(row: TaskQueryRow, field: string, limit?: number): EntryRead | undefined {
       const entries = isEntryField(field) ? row[field as keyof TaskQueryRow] : undefined;
       if (!Array.isArray(entries)) return undefined;
       const id = randomUUID();
       const cut: EntryCut = {
-        row: { task_id: row.task_id, key: row.key },
+        row,
         field,
         entries,
         ...(limit !== undefined ? { limit } : {}),
@@ -218,7 +212,7 @@ export function taskEntryReads() {
     next(
       next: string,
       asked: { key?: string; field?: string; offset?: number; limit?: number },
-    ): { text: string } | undefined {
+    ): EntryRead | { text: string } | undefined {
       const at = listCursor(next);
       const cut = at && cuts.get(at.cut);
       if (!at || !cut || at.skip >= cut.entries.length) return undefined;

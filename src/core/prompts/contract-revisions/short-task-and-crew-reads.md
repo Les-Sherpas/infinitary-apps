@@ -12,7 +12,7 @@ What the first mate is now told, each in its one home:
 
 A page of entries names how many there are and the `next` that continues from the same copy, and an entry too long for a page names the part it left out and the offset that reads it, so the answers carry their own way on.
 The 200,000-character rule for a whole answer and the fold point do not change.
-The prompt is unchanged; the fixed context grows by 83 tokens, all in these two tools' texts.
+The prompt is unchanged; the fixed context grows by 80 tokens, all in these two tools' texts.
 
 Served sentences removed or altered (`node scripts/served-sentences.ts`):
 
@@ -38,7 +38,7 @@ Served sentences removed or altered (`node scripts/served-sentences.ts`):
    - Mark: kept.
 6. tool tasks · limit
    - Before: Task-list rows per page: 1 to 100, default 30
-   - After: 1 to 100 list rows (default 30) or history entries per page
+   - After: 1-100 list rows (default 30) or history entries
    - Mark: kept, with history entries added.
 7. call templates of `crew_status` and `tasks`
    - Mark: kept; each repeats the sentences above.
