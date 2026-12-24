@@ -1,5 +1,7 @@
 # Live voice: a call with the first mate
 
+What is new goes in a file of its own in `docs/live-voice/`, never in a new line here (`docs/README.md`, "Pages that grow by files").
+
 A call is a spoken conversation with the first mate, like a phone call.
 A hosted live voice model the person picked hears them and speaks, and the first mate's own turn does anything the app or the crew must do.
 To the person the voice is the first mate, and there is one of it: it speaks in the first person and never names a hand-off, not even to itself.
