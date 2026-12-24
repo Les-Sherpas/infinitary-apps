@@ -9,7 +9,7 @@ import type { WorkDeviceVersion } from "../placed/workDevices";
 import { JOINING_FILE } from "./joinHere";
 import { MOVED_AWAY_DIR } from "./record";
 import { setAsideOnWork } from "./setAside";
-import { startHomeSetAside } from "./setAsideHome";
+import { homeSetAside } from "./setAsideHome";
 
 /**
  * INF-17241's goal on every computer the first mate reaches, as AGENTS.md's
@@ -49,7 +49,7 @@ const answering = (homeData: string): Answer =>
 function home(homeData: string, devices: Device[]) {
   const asked: string[] = [];
   const named = (id: string) => devices.find((device) => device.id === id);
-  const control = startHomeSetAside({
+  const control = homeSetAside({
     paths: { userData: homeData, worktreeTrashDir: join(homeData, "worktree-trash") },
     devices: {
       list: () =>

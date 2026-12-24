@@ -3,8 +3,8 @@ import { z } from "zod";
 /**
  * What a move of the first mate, or a join of the work beside it, set aside
  * on a computer instead of deleting (docs/devices.md, "What a move set
- * aside"): one folder per move under `moved-away/`, which nothing removed
- * until the person could. A move's own id or a join's (`joined-<time>`).
+ * aside"): one folder per move under `moved-away/`, which only the person
+ * removes. A move's own id or a join's (`joined-<time>`).
  */
 export const setAsideMoveSchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,127}$/);
 

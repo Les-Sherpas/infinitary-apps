@@ -1,4 +1,5 @@
 import { type DeviceView, deviceRunsWork } from "@shared/devices";
+import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
 import {
   SET_ASIDE_ORDER,
   type SetAsideRemove,
@@ -8,6 +9,7 @@ import {
 } from "@shared/setAside";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { contractChange, listsChange } from "../connection/contractChanges";
+import type { CoreServices } from "../coreServices";
 import type { AppPaths } from "../paths";
 import type { WorkDevices } from "../placed/workDevices";
 import type { WorkspaceService } from "../workspace/workspaceService";
@@ -33,8 +35,8 @@ export type SetAsideControl = {
   remove(folder: SetAsideRemove): Promise<SetAsideView>;
 };
 
-/** Home wiring for what moves and joins set aside (docs/devices.md, "What a move set aside"). */
-export function startHomeSetAside({
+/** The folders on the first mate's own computer and on each computer in reach, under one control (docs/devices.md, "What a move set aside"). */
+export function homeSetAside({
   paths,
   devices,
   homeName,
@@ -116,5 +118,37 @@ export function startHomeSetAside({
       await place.remove(move);
       return view();
     },
+  };
+}
+
+type SetAsideHandlers = {
+  [C in Extract<CoreInvokeChannel, `inf:retention:set-aside:${string}`>]: (
+    ...args: InvokeRequest<C>
+  ) => Promise<InvokeResponse<C>>;
+};
+
+/** Settings → General's requests about what moves set aside. */
+export function setAsideHandlers(
+  services: Pick<
+    CoreServices,
+    "devices" | "ownComputerName" | "paths" | "workDevices" | "workspace"
+  >,
+): SetAsideHandlers {
+  // One control for the app's run keeps each folder's measured size. It is made at the first
+  // request, since the dispatcher reads its services only as requests need them.
+  let made: SetAsideControl | undefined;
+  const control = () => {
+    made ??= homeSetAside({
+      paths: services.paths,
+      devices: services.devices,
+      homeName: () => services.devices.names.own() ?? services.ownComputerName,
+      workDevices: services.workDevices,
+      workspace: services.workspace,
+    });
+    return made;
+  };
+  return {
+    "inf:retention:set-aside:get": () => control().view(),
+    "inf:retention:set-aside:remove": (folder) => control().remove(folder),
   };
 }
