@@ -328,8 +328,12 @@ func phoneTargetCrop(frame: CGRect, screen: CGRect, scale: CGFloat, orientation:
     // known interruption before observing focus; send no tap beyond tapOnPhone's proven second one, and no priming text.
     // INF-1525: the guide rises with the keyboard, after the tap returns, so look for it only once
     // the keyboard or the guide is up; reading it at once missed it and typing found no focus.
+    // INF-17139: the guide takes the keys' place only as the keyboard finishes rising. In phone run 51471799742 the keys
+    // read first and the guide came up to 0.45 s later, so one look then missed it, and the panel card's keyboard check
+    // found no keys to measure from. Without the guide, the keys must hold still before the last look for it.
     let guide = app.staticTexts["Speed up your typing by sliding your finger across the letters to compose a word."]
-    XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in app.keyboards.firstMatch.exists || guide.exists },
+    var keys = PhoneSteadyTarget()
+    XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in guide.exists || keys.read(readPhoneTarget(app.keyboards.firstMatch)) != nil },
         object: input, timeout: 10), .completed, app.debugDescription)
     if guide.exists {
         tapOnPhone(app.buttons["Continue"])
