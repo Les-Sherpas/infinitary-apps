@@ -29,6 +29,7 @@ import {
   nextCursor,
   sinceFrom,
 } from "../scripts/intake/shadow/list.mjs";
+import { newestArtifact } from "../scripts/intake/shadow/newest-artifact.mjs";
 import { TOKEN_SHAPES, tokenShapes } from "../scripts/intake/shadow/token-shape.mjs";
 import { DISPOSITIONS } from "../scripts/triage-mark.mjs";
 
@@ -141,6 +142,76 @@ describe("the list's caps", () => {
     const items = Array.from({ length: 23 }, (_, i) => `#${i + 100}`).join(", ");
     expect(manualBatches(items, 20).map((b) => b.length)).toEqual([20, 3]);
     expect(() => manualBatches("12, now", 20)).toThrow(/Not item numbers/);
+  });
+});
+
+/**
+ * Intent: INF-17291. GitHub lists artifacts by id, which does not follow creation, and on
+ * 2026-12-24 four runs that read an older ledger started 100 batches. The expected count comes from
+ * the rule alone: each run starts what it wants up to 25, and the day stops at 60.
+ */
+describe("Rule: however GitHub orders its artifacts, one Pacific day starts at most 60 batches", () => {
+  type Row = { id: number; created_at: string; expired: boolean };
+  const OWNER_REPO = "infinitary-labs/infinitary-apps";
+  /** GitHub's artifact list in the order given, 2 rows a page, so a day's ledgers span pages. */
+  const listing = (rows: Row[]) =>
+    gitHubReader({
+      repository: OWNER_REPO,
+      token: "",
+      fetchImpl: (async (url: string) => {
+        const page = Number(/&page=(\d+)/.exec(url)?.[1] ?? 1);
+        const next = `<${url.replace(/&page=\d+/, "")}&page=${page + 1}>; rel="next"`;
+        return {
+          ok: true,
+          json: async () => ({ artifacts: rows.slice(page * 2 - 2, page * 2) }),
+          headers: { get: () => (rows.length > page * 2 ? next : "") },
+        };
+      }) as unknown as typeof fetch,
+    });
+
+  it("holds for every order of up to 5 runs' ledgers, each run wanting 0, 10 or 40 batches, with none or two of them before midnight", async () => {
+    const RUNS = 5;
+    // Midnight in Los Angeles is 08:00 UTC; runs are 10 minutes apart.
+    const MIDNIGHT = Date.parse("2026-12-24T08:00:00Z");
+    const batches = Array.from({ length: 40 }, (_, i) => [i + 1]);
+    const broken: string[] = [];
+    let cases = 0;
+    type Kept = { row: Row; ledger: { day: string; batches: number } };
+
+    /** Runs `run`, then every later one, once for each place its ledger can take in the list. */
+    const step = async (
+      run: number,
+      before: number,
+      kept: Kept[],
+      days: number[],
+      path: string,
+    ) => {
+      if (run === RUNS) return;
+      const now = MIDNIGHT + (run - before) * 600_000 + 60_000;
+      const today = run < before ? 0 : 1;
+      const newest = await newestArtifact(listing(kept.map((k) => k.row)), "intake-shadow-ledger");
+      const ledger = kept.find((k) => k.row.id === newest?.id)?.ledger ?? null;
+      for (const want of [0, 10, 40]) {
+        const capped = capBatches(batches.slice(0, want), { ledger, now });
+        const due = Math.min(want, 25, 60 - days[today]!);
+        const at = `${path} ${want}`;
+        cases++;
+        if (capped.start.length !== due) broken.push(`${at}: started ${capped.start.length}`);
+        const after = days.map((n, i) => (i === today ? n + capped.start.length : n));
+        const row = { id: run + 1, created_at: new Date(now).toISOString(), expired: false };
+        for (let place = 0; place <= kept.length; place++)
+          await step(
+            run + 1,
+            before,
+            kept.toSpliced(place, 0, { row, ledger: capped.ledger }),
+            after,
+            `${at}@${place}`,
+          );
+      }
+    };
+    for (const before of [0, 2]) await step(0, before, [], [0, 0], `${before} before midnight:`);
+    expect(broken.slice(0, 5)).toEqual([]);
+    expect(cases).toBe(2 * (3 + 9 + 27 * 2 + 81 * 6 + 243 * 24));
   });
 });
 

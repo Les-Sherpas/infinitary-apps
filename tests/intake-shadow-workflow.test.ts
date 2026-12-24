@@ -18,7 +18,9 @@ import {
   ROLES,
   settingsFor,
 } from "../scripts/intake/shadow/agent.mjs";
+import { gitHubReader } from "../scripts/intake/shadow/github.mjs";
 import { BATCHES_PER_RUN } from "../scripts/intake/shadow/list.mjs";
+import { newestArtifact } from "../scripts/intake/shadow/newest-artifact.mjs";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 type Step = {
@@ -157,19 +159,22 @@ describe("the intake shadow's workflow", () => {
 
   // A cursor is renewed only by a whole successful run and kept 2 days, so after 2 days of failed
   // runs the newest one has expired, and downloading it would fail every later list.
-  it("takes the ledger and cursor only from artifacts that have not expired", () => {
-    const find = workflow.jobs.list!.steps.find((step) =>
-      step.run?.includes("intake-shadow-ledger"),
+  it("takes the ledger and cursor only from artifacts that have not expired", async () => {
+    const row = (id: number, created_at: string, expired: boolean) => ({ id, created_at, expired });
+    const newest = (artifacts: object[]) =>
+      newestArtifact(
+        gitHubReader({
+          repository: "infinitary-labs/infinitary-apps",
+          token: "",
+          fetchImpl: async () => Response.json({ artifacts }),
+        }),
+        "intake-shadow-cursor",
+      );
+    const expired = row(17748559947, "2026-12-24T07:55:40Z", true);
+    expect(await newest([expired])).toBeNull();
+    expect((await newest([expired, row(17747039678, "2026-12-24T07:26:10Z", false)]))?.id).toBe(
+      17747039678,
     );
-    const lookups = find!
-      .run!.split("\n")
-      .filter((line) => line.includes("actions/artifacts?name="));
-    expect(lookups.map((line) => /name=([\w-]+)/.exec(line)![1])).toEqual([
-      "intake-shadow-ledger",
-      "intake-shadow-cursor",
-    ]);
-    for (const line of lookups)
-      expect(line).toContain("[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty");
   });
 
   // Intent: run 51522606652 counted 25 batches and failed each, since Claude Code could not start.
