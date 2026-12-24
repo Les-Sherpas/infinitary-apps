@@ -16,7 +16,7 @@ import { REACT_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { reportLine, startedLine, taskKey, taskKeys } from "./rails";
-import { timeRecordPlaces } from "./recordPlaces";
+import { PLACE_LIMIT_CPU_MS, timeRecordPlaces } from "./recordPlaces";
 import { readSavedData } from "./savedData";
 import {
   FREEZE_BURST_TITLES,
@@ -51,7 +51,8 @@ import { typeInto } from "./windowKeys";
  * processor time, so the wait check in `pnpm check` covers it instead
  * (scripts/main-thread-waits.ts).
  *
- * Promised result: no recorded stall reaches the line. Data: the captain's
+ * Promised result: no recorded stall reaches the line, and no place the app
+ * repeats at rest reaches its own limit. Data: the captain's
  * readings (captainSizedRecord.ts), plus the reported nine-start burst and
  * one local-only project whose change merges with a required action.
  * Completion signals: every start and first report, retained window input,
@@ -149,7 +150,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
   );
   // The places the app repeats at rest, timed on the record before the app
   // opens it (recordPlaces.ts), printed on every run so a place that grows
-  // shows before it reaches the line.
+  // shows before it reaches its limit.
   const places = await timeRecordPlaces(userDataDir);
   for (const reading of places)
     console.log(
@@ -444,8 +445,11 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     expect({
       stalls: frozen.map((line) => described(line, steps)),
       atRest: places
-        .filter((reading) => reading.cpuMs >= FREEZE_LINE_CPU_MS)
-        .map((reading) => `${reading.place}: ${reading.cpuMs} ms; ${reading.did}`),
+        .filter((reading) => reading.cpuMs >= PLACE_LIMIT_CPU_MS[reading.place])
+        .map(
+          (reading) =>
+            `${reading.place}: ${reading.cpuMs} ms, its limit ${PLACE_LIMIT_CPU_MS[reading.place]} ms; ${reading.did}`,
+        ),
     }).toEqual({ stalls: [], atRest: [] });
   } finally {
     await app.close();
