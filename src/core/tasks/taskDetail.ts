@@ -249,8 +249,10 @@ export function* taskDetailParts(
   yield;
   const said = options.said?.(record) ?? null;
   yield;
+  const parentKey = record.parentId ? rowOf(record.parentId)?.key : undefined;
   const detail: TaskDetail = {
     ...view,
+    ...(parentKey ? { parentKey } : {}),
     goal: record.goal,
     delivery: delivery && pullRequests.length > 0 ? { ...delivery, pullRequests } : delivery,
     ...(origin

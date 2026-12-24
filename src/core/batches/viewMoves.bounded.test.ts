@@ -172,7 +172,7 @@ const approve =
   (more: Partial<MergeAuthorization>, head = sha("e")): Step =>
   (f, id) => {
     seedDelivery(f.tasks, id, { mergeAuthorization: approval(head, more) });
-    f.tasks.note(id, "The merge approval changed.");
+    f.tasks.note(id, "The merge approval changed.", { news: false });
   };
 const child =
   (name: string, kind_source: string): Step =>
@@ -189,7 +189,7 @@ const child =
     });
     // Its builder is told of an assessment as it starts (src/core/orchestrator/reviews.ts).
     if (kind_source === REPAIR_ASSESSMENT_SOURCE)
-      f.tasks.note(id, "An independent assessment of the repair started.");
+      f.tasks.note(id, "An independent assessment of the repair started.", { news: true });
   };
 const review = child("review", "host:review");
 const assessment = child("assessment", REPAIR_ASSESSMENT_SOURCE);
@@ -213,12 +213,8 @@ const STANDS: Record<string, Step[]> = {
 const CHANGES: Record<string, Step> = {
   "a line on its timeline": note,
   "a new title": retitle,
-  "another project": (f, id) => {
-    const other = f.db
-      .prepare("SELECT id FROM projects WHERE id != ?")
-      .get(f.tasks.get(id)?.projectId) as { id: string };
-    f.tasks.moveToProject(id, other.id, "firstmate");
-  },
+  "another project": (f, id) =>
+    void f.tasks.moveToProject(id, f.tasks.projects.scratch().id, "firstmate"),
   "an approval": approve({}, sha("f")),
   "an approval waiting on checks": approve({
     waiting: { on: "checks", head: sha("e"), at: 1 } as unknown as MergeAuthorization["waiting"],
@@ -242,7 +238,6 @@ describe("a task change and the Batches panel's answer", () => {
   it("asks for the answer again whenever the change moved it, wherever the record names the task", () => {
     const missed: string[] = [];
     let moved = 0;
-    let ran = 0;
     for (const place of PLACES)
       for (const [stand, before] of Object.entries(STANDS))
         for (const [name, step] of Object.entries(CHANGES)) {
@@ -258,14 +253,14 @@ describe("a task change and the Batches panel's answer", () => {
           } finally {
             f.protocol.dispose();
           }
-          ran += 1;
           if (JSON.stringify(view()) === JSON.stringify(held)) continue;
           moved += 1;
           if (!f.events.some((event) => asksAgain(event, held)))
             missed.push(`${place}, ${stand}: ${name}`);
         }
     expect(missed).toEqual([]);
-    console.log({ ran, moved });
+    // The panel names a left-out change and a repair by their tasks, so their titles at least moved it.
+    expect(moved).toBeGreaterThanOrEqual(2 * Object.keys(STANDS).length);
   });
 
   it("asks for nothing at a line on the timeline of a change in line, in the open batch or merged", () => {
