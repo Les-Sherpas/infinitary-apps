@@ -5,6 +5,17 @@ var PhoneSettingsWords = (function(exports) {
   function isPseudoLanguage(tag) {
     return PSEUDO_LANGUAGES.includes(tag);
   }
+  const RIGHT_TO_LEFT_LETTER = /[\u200F\p{sc=Arab}\p{sc=Hebr}\p{sc=Thaa}\p{sc=Syrc}\p{sc=Nkoo}\p{sc=Adlm}\p{sc=Rohg}\p{sc=Mand}\p{sc=Samr}]/u;
+  function lettersOf(line) {
+    return line.match(/[\p{L}\u200F]/gu) ?? [];
+  }
+  function opensRightToLeft(line) {
+    return RIGHT_TO_LEFT_LETTER.test(lettersOf(line)[0] ?? "");
+  }
+  function ledRightToLeft(line) {
+    const turned = !opensRightToLeft(line) && lettersOf(line).some((letter) => RIGHT_TO_LEFT_LETTER.test(letter));
+    return turned ? `‏${line}` : line;
+  }
   function languageFormatTag(tag) {
     if (tag === SOURCE_LANGUAGE) return "en-US";
     if (isPseudoLanguage(tag)) return tag.slice(0, 2);
@@ -8267,7 +8278,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const times = input.times;
     switch (currentLanguage()) {
       case "ar":
-        return `${days} الساعة ${times}`;
+        return ledRightToLeft(`${days} الساعة ${times}`);
       case "cs":
         return `${days} v ${times}`;
       case "de":
@@ -9114,17 +9125,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input.count)) {
           case "zero":
-            return `${accounts} · ${count} تحتاج إلى تسجيل الدخول`;
+            return ledRightToLeft(`${accounts} · ${count} تحتاج إلى تسجيل الدخول`);
           case "one":
-            return `${accounts} · ${count} يحتاج إلى تسجيل الدخول`;
+            return ledRightToLeft(`${accounts} · ${count} يحتاج إلى تسجيل الدخول`);
           case "two":
-            return `${accounts} · ${count} يحتاجان إلى تسجيل الدخول`;
+            return ledRightToLeft(`${accounts} · ${count} يحتاجان إلى تسجيل الدخول`);
           case "few":
-            return `${accounts} · ${count} تحتاج إلى تسجيل الدخول`;
+            return ledRightToLeft(`${accounts} · ${count} تحتاج إلى تسجيل الدخول`);
           case "many":
-            return `${accounts} · ${count} تحتاج إلى تسجيل الدخول`;
+            return ledRightToLeft(`${accounts} · ${count} تحتاج إلى تسجيل الدخول`);
           default:
-            return `${accounts} · ${count} تحتاج إلى تسجيل الدخول`;
+            return ledRightToLeft(`${accounts} · ${count} تحتاج إلى تسجيل الدخول`);
         }
       case "cs":
         switch (pluralCategory(input.count)) {
@@ -13137,17 +13148,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input.count)) {
           case "zero":
-            return `${active} · موقوفة مؤقتًا: ${count}`;
+            return ledRightToLeft(`${active} · موقوفة مؤقتًا: ${count}`);
           case "one":
-            return `${active} · موقوفة مؤقتًا: ${count}`;
+            return ledRightToLeft(`${active} · موقوفة مؤقتًا: ${count}`);
           case "two":
-            return `${active} · موقوفة مؤقتًا: ${count}`;
+            return ledRightToLeft(`${active} · موقوفة مؤقتًا: ${count}`);
           case "few":
-            return `${active} · موقوفة مؤقتًا: ${count}`;
+            return ledRightToLeft(`${active} · موقوفة مؤقتًا: ${count}`);
           case "many":
-            return `${active} · موقوفة مؤقتًا: ${count}`;
+            return ledRightToLeft(`${active} · موقوفة مؤقتًا: ${count}`);
           default:
-            return `${active} · موقوفة مؤقتًا: ${count}`;
+            return ledRightToLeft(`${active} · موقوفة مؤقتًا: ${count}`);
         }
       case "cs":
         switch (pluralCategory(input.count)) {
@@ -13267,7 +13278,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const summary = input.summary;
     switch (currentLanguage()) {
       case "ar":
-        return `${summary} · تتعذّر قراءتها`;
+        return ledRightToLeft(`${summary} · تتعذّر قراءتها`);
       case "cs":
         return `${summary} · nelze načíst`;
       case "de":
@@ -13757,17 +13768,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input.count)) {
           case "zero":
-            return `${on} · معطّلة: ${count}`;
+            return ledRightToLeft(`${on} · معطّلة: ${count}`);
           case "one":
-            return `${on} · معطّلة: ${count}`;
+            return ledRightToLeft(`${on} · معطّلة: ${count}`);
           case "two":
-            return `${on} · معطّلة: ${count}`;
+            return ledRightToLeft(`${on} · معطّلة: ${count}`);
           case "few":
-            return `${on} · معطّلة: ${count}`;
+            return ledRightToLeft(`${on} · معطّلة: ${count}`);
           case "many":
-            return `${on} · معطّلة: ${count}`;
+            return ledRightToLeft(`${on} · معطّلة: ${count}`);
           default:
-            return `${on} · معطّلة: ${count}`;
+            return ledRightToLeft(`${on} · معطّلة: ${count}`);
         }
       case "cs":
         switch (pluralCategory(input.count)) {
@@ -14055,7 +14066,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `${action} ${where}.`;
+        return ledRightToLeft(`${action} ${where}.`);
       case "cs":
         return `${action} ${where}.`;
       case "de":
@@ -14127,7 +14138,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const reason = input.reason;
     switch (currentLanguage()) {
       case "ar":
-        return `${reason} اختر تكاملها مجددًا في الإعدادات ← الأتمتة على ${home}.`;
+        return ledRightToLeft(`${reason} اختر تكاملها مجددًا في الإعدادات ← الأتمتة على ${home}.`);
       case "cs":
         return `${reason} Integraci této automatizace znovu vyberte na počítači ${home} v Nastavení → Automatizace.`;
       case "de":
@@ -14379,7 +14390,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const provider = input.provider;
     switch (currentLanguage()) {
       case "ar":
-        return `${provider} ${account}`;
+        return ledRightToLeft(`${provider} ${account}`);
       case "cs":
         return `${provider} ${account}`;
       case "de":
@@ -14451,7 +14462,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `${account} ${where}`;
+        return ledRightToLeft(`${account} ${where}`);
       case "cs":
         return `${account} ${where}`;
       case "de":
@@ -18447,7 +18458,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const model = input.model;
     switch (currentLanguage()) {
       case "ar":
-        return `${model} بلا سعر`;
+        return ledRightToLeft(`${model} بلا سعر`);
       case "cs":
         return `Model ${model} nemá cenu`;
       case "de":
@@ -19020,7 +19031,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const apiKey = input.apiKey;
     switch (currentLanguage()) {
       case "ar":
-        return `${apiKey} مضبوط`;
+        return ledRightToLeft(`${apiKey} مضبوط`);
       case "cs":
         return `Nastaveno: ${apiKey}`;
       case "de":
@@ -19342,7 +19353,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const why = input.why;
     switch (currentLanguage()) {
       case "ar":
-        return `${computer}: ${why}`;
+        return ledRightToLeft(`${computer}: ${why}`);
       case "cs":
         return `${computer}: ${why}`;
       case "de":
@@ -20047,7 +20058,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const signedIn = input.signedIn;
     switch (currentLanguage()) {
       case "ar":
-        return `${signedIn} · لا قراءة للرصيد`;
+        return ledRightToLeft(`${signedIn} · لا قراءة للرصيد`);
       case "cs":
         return `${signedIn} · limit nenačten`;
       case "de":
@@ -20118,7 +20129,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const signedIn = input.signedIn;
     switch (currentLanguage()) {
       case "ar":
-        return `${signedIn} · جارٍ القراءة…`;
+        return ledRightToLeft(`${signedIn} · جارٍ القراءة…`);
       case "cs":
         return `${signedIn} · načítání…`;
       case "de":
@@ -20189,7 +20200,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const signedIn = input.signedIn;
     switch (currentLanguage()) {
       case "ar":
-        return `${signedIn} · آخر قراءة قديمة`;
+        return ledRightToLeft(`${signedIn} · آخر قراءة قديمة`);
       case "cs":
         return `${signedIn} · poslední stav je zastaralý`;
       case "de":
@@ -20576,7 +20587,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const apiKey = input.apiKey;
     switch (currentLanguage()) {
       case "ar":
-        return `${apiKey} مضبوط · لا يقرأ Infinitary الرصيد لدى هذا المزوّد.`;
+        return ledRightToLeft(`${apiKey} مضبوط · لا يقرأ Infinitary الرصيد لدى هذا المزوّد.`);
       case "cs":
         return `Nastaveno: ${apiKey} · Aplikace Infinitary limit tohoto poskytovatele nenačítá.`;
       case "de":
@@ -21342,7 +21353,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const provider = input.provider;
     switch (currentLanguage()) {
       case "ar":
-        return `${account}، حساب ${provider} النشط`;
+        return ledRightToLeft(`${account}، حساب ${provider} النشط`);
       case "cs":
         return `${account}, aktivní účet ${provider}`;
       case "de":
@@ -21378,7 +21389,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const account = input.account;
     switch (currentLanguage()) {
       case "ar":
-        return `${account}، غير نشط`;
+        return ledRightToLeft(`${account}، غير نشط`);
       case "cs":
         return `${account}, neaktivní`;
       case "de":
@@ -22250,7 +22261,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const where = input.where;
     switch (currentLanguage()) {
       case "ar":
-        return `${finished} · ${where}`;
+        return ledRightToLeft(`${finished} · ${where}`);
       case "cs":
         return `${finished} · ${where}`;
       case "de":
@@ -22286,7 +22297,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const provider = input.provider;
     switch (currentLanguage()) {
       case "ar":
-        return `${provider} · نموذج مسجّل`;
+        return ledRightToLeft(`${provider} · نموذج مسجّل`);
       case "cs":
         return `${provider} · Zaznamenaný model`;
       case "de":
@@ -22638,7 +22649,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const last = input.last;
     switch (currentLanguage()) {
       case "ar":
-        return `${first}–${last} · بالتواريخ المحلية`;
+        return ledRightToLeft(`${first}–${last} · بالتواريخ المحلية`);
       case "cs":
         return `${first}–${last} · Místní data`;
       case "de":
@@ -22711,7 +22722,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const records = input.records;
     switch (currentLanguage()) {
       case "ar":
-        return `${priced} من أصل ${records} سجل لها سعر`;
+        return ledRightToLeft(`${priced} من أصل ${records} سجل لها سعر`);
       case "cs":
         return `Položky s cenou: ${priced} z ${records}`;
       case "de":
@@ -23238,7 +23249,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const tokens = input.tokens;
     switch (currentLanguage()) {
       case "ar":
-        return `${tokens} رمز · ${period}`;
+        return ledRightToLeft(`${tokens} رمز · ${period}`);
       case "cs":
         return `Tokeny: ${tokens} · ${period}`;
       case "de":

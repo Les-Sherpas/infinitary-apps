@@ -54,8 +54,10 @@ import { fileURLToPath } from "node:url";
 import {
   isPseudoLanguage,
   languageFormatTag,
+  opensRightToLeft,
   PSEUDO_LANGUAGES,
   SOURCE_LANGUAGE,
+  textDirection,
 } from "../src/shared/i18n/languages.ts";
 import { printErrors } from "./github-errors.ts";
 import { ANDROID_APP_FIXTURES, ANDROID_KIT, ANDROID_KIT_RESOURCES, ANDROID_RES, ktName } from "./phone-android.ts";
@@ -364,18 +366,31 @@ function templateOf(parts: Part[]): string {
   return `\`${body}\``;
 }
 
-/** The return statement of one language's form of a message. */
-function answerOf(message: Message, pluralLocale: string | undefined, count = "number"): string {
-  if (message.kind === "text") return `return ${templateOf(message.parts)};`;
+/**
+ * A right-to-left language's line for a text that takes its direction from
+ * its first letter: worded through `ledRightToLeft` where a blank or a Latin
+ * word can open it. A count opens none, since its digits have no direction.
+ */
+function ledTemplateOf(parts: Part[], count: string | undefined): string {
+  const opening = parts.find((part) => "text" in part ? /\p{L}/u.test(part.text) : part.placeholder !== count);
+  const words = templateOf(parts);
+  return opening && "text" in opening && opensRightToLeft(opening.text) ? words : `ledRightToLeft(${words})`;
+}
+
+/** The return statement of one language's form of a message, `led` for a right-to-left line iOS draws. */
+function answerOf(message: Message, pluralLocale: string | undefined, count = "number", led = false): string {
+  const words = (parts: Part[]) =>
+    led ? ledTemplateOf(parts, message.kind === "plural" ? message.selector : undefined) : templateOf(parts);
+  if (message.kind === "text") return `return ${words(message.parts)};`;
   const locale = pluralLocale ? `, ${JSON.stringify(pluralLocale)}` : "";
   const cases = [...message.forms]
     .filter(([category]) => category !== "other")
-    .map(([category, parts]) => `case ${JSON.stringify(category)}: return ${templateOf(parts)};`);
+    .map(([category, parts]) => `case ${JSON.stringify(category)}: return ${words(parts)};`);
   const other = message.forms.get("other") ?? [];
   return [
     `switch (pluralCategory(input.${message.selector}${count === "number" ? "" : ` as number`}${locale})) {`,
     ...cases.map((line) => `      ${line}`),
-    `      default: return ${templateOf(other)};`,
+    `      default: return ${words(other)};`,
     "    }",
   ].join("\n");
 }
@@ -390,7 +405,7 @@ function fillsOf(english: Message): { names: string[]; fills: string[] } {
   return { names, fills };
 }
 
-function compiledFunction(id: string, english: Message, languages: [string, Catalog][]): string {
+function compiledFunction(id: string, english: Message, languages: [string, Catalog][], led = false): string {
   const names = placeholdersOf(english);
   const selector = english.kind === "plural" ? english.selector : undefined;
   const params = names.map((name) => `${name}: ${name === selector ? "number" : "string"}`).join("; ");
@@ -402,7 +417,8 @@ function compiledFunction(id: string, english: Message, languages: [string, Cata
     const message = catalog.get(id);
     if (!message) return [];
     const pluralLocale = isPseudoLanguage(tag) ? SOURCE_LANGUAGE : undefined;
-    return [`    case ${JSON.stringify(tag)}:`, `      ${answerOf(message, pluralLocale).replace(/\n/g, "\n  ")}`];
+    const turns = led && textDirection(tag) === "rtl" && !isPseudoLanguage(tag);
+    return [`    case ${JSON.stringify(tag)}:`, `      ${answerOf(message, pluralLocale, "number", turns).replace(/\n/g, "\n  ")}`];
   });
   return [
     `export function ${id}(${signature}): string {`,
@@ -717,7 +733,8 @@ function androidMessageFiles(english: Catalog, catalogs: Map<string, Catalog>): 
 /** Every catalog checked and compiled: the compiled file's text, the panels' and the phone's files by path, and each problem found. */
 export function compileCatalogs(sources: Record<string, string>, infoPlist?: string, shortcutsSwift?: string): {
   output: string;
-  inline: string;
+  /** The catalog as one module; `led`, with each right-to-left line led for iOS (`ledRightToLeft`). */
+  inlined: (led: boolean) => string;
   translations: Record<string, string>;
   problems: string[];
   panels: Record<string, string>;
@@ -729,7 +746,7 @@ export function compileCatalogs(sources: Record<string, string>, infoPlist?: str
   if (englishSource === undefined)
     return {
       output: "",
-      inline: "",
+      inlined: () => "",
       translations: {},
       problems: [`${CATALOG_DIR}/${SOURCE_LANGUAGE} is missing`],
       panels: {},
@@ -804,21 +821,23 @@ export function compileCatalogs(sources: Record<string, string>, infoPlist?: str
   const tables = output.slice(output.indexOf("/** Every message by its name"));
   // The catalog as one module, every language in each message: what the frame realm's lib and the phone's hosts
   // bundle (`inlineCatalogPlugin`), since a build of their own keeps only the messages they call.
-  const inline = [
-    "// Generated by scripts/generate-messages.ts from src/shared/i18n/messages/; never edit by hand.",
-    "// Run `node scripts/generate-messages.ts` after changing a catalog (docs/i18n.md).",
-    'import { currentLanguage } from "./current.ts";',
-    'import { formatNumber, pluralCategory } from "./format.ts";',
-    "",
-    "/** The languages the catalog has: English, each translation, then the pseudo-languages. */",
-    `export const CATALOG_LANGUAGES = ${JSON.stringify([SOURCE_LANGUAGE, ...languages.map(([tag]) => tag)])} as const;`,
-    "",
-    "/** Every language is in this module already, so none loads. */",
-    "export const TRANSLATIONS = {};",
-    "",
-    ...shared.map(([id, message]) => `${compiledFunction(id, message, languages)}\n`),
-    tables,
-  ].join("\n");
+  const inlined = (led: boolean) =>
+    [
+      "// Generated by scripts/generate-messages.ts from src/shared/i18n/messages/; never edit by hand.",
+      "// Run `node scripts/generate-messages.ts` after changing a catalog (docs/i18n.md).",
+      'import { currentLanguage } from "./current.ts";',
+      'import { formatNumber, pluralCategory } from "./format.ts";',
+      ...(led ? ['import { ledRightToLeft } from "./languages.ts";'] : []),
+      "",
+      "/** The languages the catalog has: English, each translation, then the pseudo-languages. */",
+      `export const CATALOG_LANGUAGES = ${JSON.stringify([SOURCE_LANGUAGE, ...languages.map(([tag]) => tag)])} as const;`,
+      "",
+      "/** Every language is in this module already, so none loads. */",
+      "export const TRANSLATIONS = {};",
+      "",
+      ...shared.map(([id, message]) => `${compiledFunction(id, message, languages, led)}\n`),
+      tables,
+    ].join("\n");
   const translatedModules = Object.fromEntries(
     languages.map(([tag, catalog]) => [tag, translationModule(tag, catalog, shared)]),
   );
@@ -851,7 +870,7 @@ export function compileCatalogs(sources: Record<string, string>, infoPlist?: str
   Object.assign(phone, androidMessageFiles(english, catalogs));
   return {
     output,
-    inline,
+    inlined,
     translations: translatedModules,
     problems,
     panels,
@@ -1189,8 +1208,9 @@ export function writeCompiledMessages(root = "."): void {
  * frame realm's lib (scripts/frame-lib.ts) and the phone's hosts
  * (scripts/generate-phone-cards.ts) keep only the messages they call, and
  * word them in their document's language at once, with nothing to load.
+ * `led` is for a build whose words are drawn outside a document, by iOS.
  */
-export function inlineCatalogPlugin(root: string): { name: string; enforce: "pre"; load(id: string): string | undefined } {
+export function inlineCatalogPlugin(root: string, led = false): { name: string; enforce: "pre"; load(id: string): string | undefined } {
   const compiled = join(root, COMPILED_PATH);
   let inline: string | undefined;
   return {
@@ -1198,7 +1218,7 @@ export function inlineCatalogPlugin(root: string): { name: string; enforce: "pre
     enforce: "pre",
     load(id) {
       if (id.split("?")[0] !== compiled) return undefined;
-      inline ??= compileCatalogs(readCatalogs(root)).inline;
+      inline ??= compileCatalogs(readCatalogs(root)).inlined(led);
       return inline;
     },
   };
