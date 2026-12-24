@@ -125,15 +125,16 @@ let englishPhone = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     tapOnPhone("\(toggle)", steady: toggle) { toggle.press(forDuration: 0.4) }
 }
 
-/// The touch outside a popover that closes it, sent as a 20-point drag down that rests before the lift. On the iPad
-/// SpringBoard hands a still touch to the app only as it handles the lift, however long the touch is held, and XCTest takes
-/// its touch screen away a tenth of a second after the lift: in phone run 51446109313 SpringBoard handled a tap's lift 156 ms
-/// late, and the popover stayed open. SpringBoard lets a touch go as it moves, so a late lift cannot cancel a drag. The point
-/// must have nothing under it that follows a finger, which gets the drag as well: a drag on the iPhone's tab strip closed the
-/// popover and opened Tasks (phone run 51527168643).
-@MainActor func dragOutsidePopoverOnPhone(_ point: XCUICoordinate) {
+/// The touch outside a popover that closes it, sent as a 20-point drag, down unless `drag` says another way, that rests
+/// before the lift. On the iPad SpringBoard hands a still touch to the app only as it handles the lift, however long the
+/// touch is held, and XCTest takes its touch screen away a tenth of a second after the lift: in phone run 51446109313
+/// SpringBoard handled a tap's lift 156 ms late, and the popover stayed open. SpringBoard lets a touch go as it moves, so a
+/// late lift cannot cancel a drag. The point must have nothing under it that follows a finger that way, which gets the drag
+/// as well: a drag on the iPhone's tab strip closed the popover and opened Tasks (phone run 51527168643), and a drag down
+/// the card's Share sheet closed the popover and scrolled Share (phone run 51578505489).
+@MainActor func dragOutsidePopoverOnPhone(_ point: XCUICoordinate, by drag: CGVector = CGVector(dx: 0, dy: 20)) {
     tapOnPhone("\(point)", steady: point.referencedElement) {
-        point.press(forDuration: 0.05, thenDragTo: point.withOffset(CGVector(dx: 0, dy: 20)),
+        point.press(forDuration: 0.05, thenDragTo: point.withOffset(drag),
                     withVelocity: XCUIGestureVelocity(rawValue: 150), thenHoldForDuration: 0.3)
     }
 }

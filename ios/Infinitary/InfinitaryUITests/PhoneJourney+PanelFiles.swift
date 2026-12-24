@@ -142,12 +142,12 @@ extension PhoneJourney {
         XCTAssertTrue(sheet.waitForPresence(timeout: 20), "Share brought up no share sheet\n\(app.debugDescription)")
         picture("panel-file-share")
         // As in `testCardFiles`: the iPhone's sheet has its own close just above its list; the iPad's popover goes at a
-        // tap on the left of the page, where the popover under Share never reaches.
+        // drag on the left of the page, where the popover under Share never reaches and the page, at its top, stays put.
         let header = sheet.frame.minY - 120...sheet.frame.minY
         let sheetClose = app.buttons.matching(NSPredicate(format: "label ==[c] 'close'")).allElementsBoundByIndex
             .first { header.contains($0.frame.minY) && $0.frame.maxX > sheet.frame.minX }
         if let sheetClose { tapOnPhone(sheetClose) } else {
-            tapOnPhone(app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)))
+            dragOutsidePopoverOnPhone(app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)))
         }
         XCTAssertTrue(sheet.waitForAbsence(timeout: 10), app.debugDescription)
         tapOnPhone(viewerClose)
