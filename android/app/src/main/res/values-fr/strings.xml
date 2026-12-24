@@ -6368,9 +6368,9 @@
     <string name="settingsDecisionUseAwakeName">Garder un ordinateur éveillé pendant qu’il travaille</string>
     <string name="settingsDecisionUseAwakeReads">Pendant que votre équipage travaille sur un ordinateur, celui-ci reste éveillé tant qu’il est branché, sauf si vos consignes permanentes disent autre chose. Pour cela, il lit vos consignes permanentes, l’heure locale et si cet ordinateur est branché ou sur batterie.</string>
     <string name="settingsDecisionUseCardReaderChoice">L’équipier voit quelles lectures n’ont pas réussi et décide s’il réécrit la carte ; une carte n’est jamais retenue. Désactivez-le à tout moment.</string>
-    <string name="settingsDecisionUseCardReaderCost">Deux courtes questions par carte. Si vos propres modèles répondent, cela prend chaque fois quelques secondes et un peu de l’allocation de votre forfait.</string>
+    <string name="settingsDecisionUseCardReaderCost">Trois courtes questions par carte. Si vos propres modèles répondent, cela prend chaque fois quelques secondes et un peu de l’allocation de votre forfait.</string>
     <string name="settingsDecisionUseCardReaderName">Vérification de lecture des cartes</string>
-    <string name="settingsDecisionUseCardReaderReads">Quand un équipier vous montre une carte, il apprend si ses phrases sont courtes et si son début dit ce qu’elle signifie pour vous, pour qu’il puisse la réécrire avant que vous ayez à le demander. Pour cela, il lit le titre et le texte ouvert de la carte.</string>
+    <string name="settingsDecisionUseCardReaderReads">Quand un équipier vous montre une carte, il apprend si ses phrases sont courtes, si son début dit de quoi elle parle et où en est ce travail, et si elle dit ce qui se passe ensuite, pour qu’il puisse la réécrire avant que vous ayez à le demander. Pour cela, il lit le titre et le texte ouvert de la carte.</string>
     <string name="settingsDecisionUseCardReaderShared">Le titre et le texte ouvert de chaque carte qu’un équipier vous montre vont au modèle qui répond aux décisions.</string>
     <string name="settingsDecisionUseComputerName">Choisir un ordinateur pour le nouveau travail</string>
     <string name="settingsDecisionUseComputerReads">Quand plusieurs ordinateurs peuvent exécuter une nouvelle tâche, elle démarre là où vos consignes permanentes l’indiquent, ou attend un ordinateur qu’elles autorisent. Pour cela, il lit le titre, l’objectif et la priorité de la tâche, vos consignes permanentes, ainsi que la place libre et les modèles de chaque ordinateur.</string>
@@ -6417,9 +6417,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">clairement sans rapport</string>
     <string name="settingsDecisionsAnswerJobInside">dans le travail autorisé</string>
     <string name="settingsDecisionsAnswerJobOutside">hors du travail autorisé</string>
+    <string name="settingsDecisionsAnswerNextStepSays">dit ce qui se passe ensuite</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">étape suivante non dite</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">étape suivante : impossible à dire</string>
     <string name="settingsDecisionsAnswerOpeningSays">le début dit ce qu’elle signifie</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">le début ne dit pas ce qu’elle signifie</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">début : impossible à dire</string>
+    <string name="settingsDecisionsAnswerOrientedSays">le début dit de quoi il s’agit</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">le début ne dit pas de quoi il s’agit</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">de quoi il s’agit : impossible à dire</string>
     <string name="settingsDecisionsAnswerProposeNothing">rien à proposer</string>
     <string name="settingsDecisionsAnswerProposeWorth">à proposer</string>
     <string name="settingsDecisionsAnswerResetUse">utiliser une réinitialisation enregistrée</string>

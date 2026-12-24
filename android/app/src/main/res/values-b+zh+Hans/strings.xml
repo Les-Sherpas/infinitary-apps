@@ -5936,9 +5936,9 @@
     <string name="settingsDecisionUseAwakeName">工作时让电脑保持唤醒</string>
     <string name="settingsDecisionUseAwakeReads">船员们在某台电脑上工作时，只要接通电源，它就会保持唤醒，除非你的长期指引另有说明。它会读取你的长期指引、当地时间，以及那台电脑是接通电源还是使用电池。</string>
     <string name="settingsDecisionUseCardReaderChoice">船员会看到哪些检查没有通过，并决定是否改写卡片；卡片从不会被扣下。你随时可以关闭它。</string>
-    <string name="settingsDecisionUseCardReaderCost">每张卡片两个简短问题。由你自己的模型回答时，每次需要几秒钟和少量套餐额度。</string>
+    <string name="settingsDecisionUseCardReaderCost">每张卡片三个简短问题。由你自己的模型回答时，每次需要几秒钟和少量套餐额度。</string>
     <string name="settingsDecisionUseCardReaderName">卡片读者检查</string>
-    <string name="settingsDecisionUseCardReaderReads">船员给你看卡片时，它会了解卡片的句子是否简短、开头是否说明了这对你意味着什么，这样船员可以在你开口之前改写。它会读取卡片的标题和展开的文字。</string>
+    <string name="settingsDecisionUseCardReaderReads">船员给你看卡片时，它会了解卡片的句子是否简短、开头是否说明卡片讲的是什么以及这项工作进展到哪里、是否说明接下来会发生什么，这样船员可以在你开口之前改写。它会读取卡片的标题和展开的文字。</string>
     <string name="settingsDecisionUseCardReaderShared">船员给你看的每张卡片的标题和展开的文字，会发送给回答判断的模型。</string>
     <string name="settingsDecisionUseComputerName">为新工作选择电脑</string>
     <string name="settingsDecisionUseComputerReads">当不止一台电脑能运行新任务时，它会在你的长期指引所指的地方开始，或等待指引允许的电脑。它会读取任务的标题、目标和优先级、你的长期指引，以及每台电脑的空余容量和模型。</string>
@@ -5985,9 +5985,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">明显无关</string>
     <string name="settingsDecisionsAnswerJobInside">属于已允许的工作</string>
     <string name="settingsDecisionsAnswerJobOutside">不属于已允许的工作</string>
+    <string name="settingsDecisionsAnswerNextStepSays">说明了接下来会怎样</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">没说下一步</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">下一步：无法判断</string>
     <string name="settingsDecisionsAnswerOpeningSays">开头说明了对你的意义</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">开头没说明对你的意义</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">开头：无法判断</string>
+    <string name="settingsDecisionsAnswerOrientedSays">开头说明了是什么事</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">开头没说明是什么事</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">是什么事：无法判断</string>
     <string name="settingsDecisionsAnswerProposeNothing">无需提议</string>
     <string name="settingsDecisionsAnswerProposeWorth">值得提议</string>
     <string name="settingsDecisionsAnswerResetUse">使用已保存的重置</string>

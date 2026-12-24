@@ -6152,9 +6152,9 @@
     <string name="settingsDecisionUseAwakeName">Keep a computer awake while it works</string>
     <string name="settingsDecisionUseAwakeReads">While your crew works on a computer, it stays awake while plugged in, unless your standing directions say otherwise. It reads your standing directions, the local time, and whether that computer is plugged in or on battery.</string>
     <string name="settingsDecisionUseCardReaderChoice">The crewmate sees which readings did not pass and decides whether to rewrite the card; a card is never held back. Turn this off at any time.</string>
-    <string name="settingsDecisionUseCardReaderCost">Two short questions per card. With your own models answering, that takes a few seconds and a little of your plan\'s allowance each time.</string>
+    <string name="settingsDecisionUseCardReaderCost">Three short questions per card. With your own models answering, that takes a few seconds and a little of your plan\'s allowance each time.</string>
     <string name="settingsDecisionUseCardReaderName">Reader check on cards</string>
-    <string name="settingsDecisionUseCardReaderReads">When a crewmate shows you a card, it learns whether the card\'s sentences are short and its opening says what it means for you, so it can rewrite one before you have to ask. It reads the card\'s title and open text.</string>
+    <string name="settingsDecisionUseCardReaderReads">When a crewmate shows you a card, it learns whether the card\'s sentences are short, whether its opening says what it is about and where that work stands, and whether it says what happens next, so it can rewrite the card before you have to ask. It reads the card\'s title and open text.</string>
     <string name="settingsDecisionUseCardReaderShared">The title and open text of each card a crewmate shows you go to the model answering decisions.</string>
     <string name="settingsDecisionUseComputerName">Choose a computer for new work</string>
     <string name="settingsDecisionUseComputerReads">When more than one computer can run a new task, it starts where your standing directions point, or waits for a computer they allow. It reads the task\'s title, goal and priority, your standing directions, and each computer\'s room and models.</string>
@@ -6201,9 +6201,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">plainly unrelated</string>
     <string name="settingsDecisionsAnswerJobInside">inside the allowed job</string>
     <string name="settingsDecisionsAnswerJobOutside">outside the allowed job</string>
+    <string name="settingsDecisionsAnswerNextStepSays">says what happens next</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">next step unsaid</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">next step: can\'t tell</string>
     <string name="settingsDecisionsAnswerOpeningSays">opening says what it means</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">opening doesn\'t say what it means</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">opening: can\'t tell</string>
+    <string name="settingsDecisionsAnswerOrientedSays">opening says what it\'s about</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">opening doesn\'t say what it\'s about</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">what it\'s about: can\'t tell</string>
     <string name="settingsDecisionsAnswerProposeNothing">nothing to propose</string>
     <string name="settingsDecisionsAnswerProposeWorth">worth proposing</string>
     <string name="settingsDecisionsAnswerResetUse">use a saved reset</string>

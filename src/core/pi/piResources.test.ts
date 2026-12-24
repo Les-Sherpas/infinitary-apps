@@ -463,7 +463,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
 
   it("gives every persona the authoring text exactly once", () => {
     const decisionFirst =
-      "An answer implying any captain next step, even optional, is a decision; only a pure fact is a note.";
+      "End with what happens next, who acts and when: anything waiting on the captain - a choice, consent, sign-in, work the crew proposes, or whether work stopped short of their ask goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner.";
     expect(CARD_AUTHORING.split(decisionFirst).length - 1).toBe(1);
     for (const [name, prompt] of personas) {
       const text = name === "firstmate" ? FIRSTMATE_CARD_AUTHORING : CREWMATE_CARD_AUTHORING;
@@ -851,9 +851,12 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-16337 finding 1 (the captain's start: an instruction tweak only) also puts words to copy from a step or a reply in such a block.
   // INF-16652's approved plan (part cards-take-asked-form, the captain's free-always) lets any body bring style, canvas and script, frees motion
   // and lets the captain's asked form override core authoring guidance.
+  // INF-16227's approved plan (part card-rules-rewrite) merges the lead, later-turn and decision-or-note rules into one:
+  // orient a captain who has forgotten the work, answer, and end with what happens next; the crew's next step is a fact on the card.
+  // Its budget trim says the body and time rules in fewer words; it keeps INF-16337's copy block for a step or a reply.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "211d1901ca7f971e008190752e19d9f50c8a3d9a35abc044258ce55675d68d9f",
+    "3c0615f144264b798b54adc31b39614c69cc652e052bd6931e83465dff4ac04f",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.
@@ -902,5 +905,6 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-14081's approved plan, part step-moment, has a plan step waiting on a part's merge alone say at_merge true,
   // and a side-effect task name waits_for for an outside event, following a standing direction that says which.
   // The approved conditional handoff adds the owner, merge prerequisite and verdict rules to the plans guide.
-  expect(hash(HANDOFF)).toBe("a3aab7b8bb18aeb10348546c7c300b35b3ee4d14f2801b1c182354d99ad4653e");
+  // INF-16227's approved plan (part card-rules-rewrite) has a plan's part or step that can stop at a check say what follows a miss and who decides.
+  expect(hash(HANDOFF)).toBe("b132616edfc8c61b09d09576480b88e6841535a71c90b2ca2eef80e095b28cbc");
 });
