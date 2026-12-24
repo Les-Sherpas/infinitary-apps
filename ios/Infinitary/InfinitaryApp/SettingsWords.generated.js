@@ -5,17 +5,6 @@ var PhoneSettingsWords = (function(exports) {
   function isPseudoLanguage(tag) {
     return PSEUDO_LANGUAGES.includes(tag);
   }
-  const RIGHT_TO_LEFT_LETTER = /[\u200F\p{sc=Arab}\p{sc=Hebr}\p{sc=Thaa}\p{sc=Syrc}\p{sc=Nkoo}\p{sc=Adlm}\p{sc=Rohg}\p{sc=Mand}\p{sc=Samr}]/u;
-  function lettersOf(line) {
-    return line.match(/[\p{L}\u200F]/gu) ?? [];
-  }
-  function opensRightToLeft(line) {
-    return RIGHT_TO_LEFT_LETTER.test(lettersOf(line)[0] ?? "");
-  }
-  function ledRightToLeft(line) {
-    const turned = !opensRightToLeft(line) && lettersOf(line).some((letter) => RIGHT_TO_LEFT_LETTER.test(letter));
-    return turned ? `‏${line}` : line;
-  }
   function languageFormatTag(tag) {
     if (tag === SOURCE_LANGUAGE) return "en-US";
     if (isPseudoLanguage(tag)) return tag.slice(0, 2);
@@ -6469,6 +6458,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     if (items.length <= 1) return items.join("");
     return `${items.slice(0, -1).join(", ")} ${join} ${items.at(-1)}`;
+  }
+  const RIGHT_TO_LEFT_LETTER = /[\u200F\p{sc=Arab}\p{sc=Hebr}\p{sc=Thaa}\p{sc=Syrc}\p{sc=Nkoo}\p{sc=Adlm}\p{sc=Rohg}\p{sc=Mand}\p{sc=Samr}]/u;
+  function lettersOf(line) {
+    return line.match(/[\p{L}\u200F]/gu) ?? [];
+  }
+  function opensRightToLeft(line) {
+    return RIGHT_TO_LEFT_LETTER.test(lettersOf(line)[0] ?? "");
+  }
+  function ledRightToLeft(line) {
+    const turned = !opensRightToLeft(line) && lettersOf(line).some((letter) => RIGHT_TO_LEFT_LETTER.test(letter));
+    return turned ? `‏${line}` : line;
   }
   function accountsAntigravityLinkFaq() {
     switch (currentLanguage()) {
