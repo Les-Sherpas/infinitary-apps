@@ -66,6 +66,7 @@ export function WorkHoursLine({
 }: {
   /** The device id, or null for the first mate's own computer. */
   computerId: string | null;
+  /** The computer's own name, never "This computer": each language's sentences take a name in place. */
   device: string;
   hours: WorkHours | undefined;
   onSaved?: () => void;

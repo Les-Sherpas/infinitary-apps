@@ -216,10 +216,12 @@ export function DevicesTabView(
       onReady: () => ask(setStandbyAsking)(device.id),
     };
   };
+  // Its own name, never "This computer": each language's sentences take a name in place.
+  const ownLabel = ownNames ? (ownNames.chosen ?? ownNames.name) : home;
   const ownWhile = (
     <WhileItWorks
       computerId={null}
-      label={ownNames ? (ownNames.chosen ?? ownNames.name) : home}
+      label={ownLabel}
       awake={ownNames?.awake}
       scheduler={ownNames?.scheduler}
       onChanged={readOwnNames}
@@ -399,7 +401,7 @@ export function DevicesTabView(
               {renaming !== THIS_ROW && (
                 <WorkHoursLine
                   computerId={null}
-                  device={here(HERE.this)}
+                  device={ownLabel}
                   hours={ownNames?.workHours}
                   onSaved={readOwnNames}
                 />

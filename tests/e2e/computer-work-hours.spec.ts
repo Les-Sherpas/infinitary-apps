@@ -1,7 +1,6 @@
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
-import { HERE } from "../../src/shared/deviceNames";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { AUTOMATIC_COMPUTER, placementHoursWait } from "../../src/shared/placement";
 import type { TaskDetail } from "../../src/shared/tasks";
@@ -82,11 +81,12 @@ test("this computer's hours, set on its Devices row, hold new work the app place
   if (evidence)
     await regionShot(page.locator("[data-device-inspector]"), join(evidence, "row-any-time.png"));
 
+  const own = await page.evaluate(() => window.infinitary.devices.ownName());
   // Every day, one hour starting two hours from now, opened from the keyboard.
   const hours = closedHour(new Date());
   await pressKey(
     line.getByRole("button", {
-      name: m.settingsDevicesWorkHoursChangeNamed({ device: HERE.this }),
+      name: m.settingsDevicesWorkHoursChangeNamed({ device: own.chosen ?? own.name }),
     }),
     "Enter",
   );
