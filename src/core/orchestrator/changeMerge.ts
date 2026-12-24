@@ -2,7 +2,7 @@ import { CONTRIBUTION_MERGE_REFUSAL } from "@shared/contributions";
 import { contributorDisclosureLine } from "@shared/contributorDisclosure";
 import { forgeOf, hasChangeRequests } from "@shared/forge";
 import { overridePasses, softHoldWords } from "@shared/holds";
-import { englishOf, type Said, said } from "@shared/i18n/said";
+import { englishOf, type Said, said, saidPartSchema } from "@shared/i18n/said";
 import {
   isForkReview,
   type MergeReview,
@@ -1067,11 +1067,10 @@ export class ChangeMerge {
       const seen = `${taskId}:${offered?.offerId}:${now}`;
       if (offered && now && offered.presentationContentHash !== now && !this.storyNoted.has(seen)) {
         this.storyNoted.add(seen);
-        this.options.tasks.note(
-          taskId,
-          "The story changed after the merge click; the merge carries the newest story.",
-          { news: false, data: { storyChangedAfterClick: now } },
-        );
+        this.options.tasks.note(taskId, said("recordNoteMergeStoryChangedAfterClick"), {
+          news: false,
+          data: { storyChangedAfterClick: now },
+        });
       }
     }
     const held = guard?.held?.();
@@ -1584,9 +1583,8 @@ export class ChangeMerge {
     newer?: string,
     /** The review the host let this sign-in merge past, as read right before the merge. */
     skippedReview?: PullReview,
-  ): { text: string; line: string; lineSaid: Said } {
+  ): { text: string; textSaid?: Said; line: string; lineSaid: Said } {
     const url = forge.url(change);
-    const where = forge.place ? `on ${forge.place}` : "where the project lives";
     const place = forge.place;
     if (change.number !== undefined) {
       const label = forge.label(change);
@@ -1603,12 +1601,27 @@ export class ChangeMerge {
               ? said("mergedChangeOn", { change: label, place })
               : said("mergedChangeWhereItLives", { change: label });
       const line = englishOf(lineSaid);
-      const { told } = otherMergedFacts(place, label, newer, change.headSha);
-      return { text: `${line}.${url ? ` ${url}` : ""}${told}`, line, lineSaid };
+      const { told, toldSaid } = otherMergedFacts(place, label, newer, change.headSha);
+      const text = `${line}.${url ? ` ${url}` : ""}${told}`;
+      // The close's line as a fact: the merge's own line, its address and what the host merged.
+      const linePart = saidPartSchema.safeParse(lineSaid);
+      const textSaid = !linePart.success
+        ? undefined
+        : url && toldSaid
+          ? said("recordClosedMergeLineAtTold", { line: linePart.data, url, told: toldSaid })
+          : url
+            ? said("recordClosedMergeLineAt", { line: linePart.data, url })
+            : toldSaid
+              ? said("recordClosedMergeLineTold", { line: linePart.data, told: toldSaid })
+              : said("recordClosedMergeLine", { line: linePart.data });
+      return { text, ...(textSaid ? { textSaid } : {}), line, lineSaid };
     }
     const title = this.options.tasks.get(taskId)?.title ?? forge.label(change);
     const lineSaid = place ? said("mergedOn", { place }) : said("mergedWhereItLives");
-    return { text: `Merged "${title}" ${where}.`, line: englishOf(lineSaid), lineSaid };
+    const textSaid = place
+      ? said("recordClosedMergeTitleOn", { title, place })
+      : said("recordClosedMergeTitleWhereItLives", { title });
+    return { text: englishOf(textSaid), textSaid, line: englishOf(lineSaid), lineSaid };
   }
 
   /**
@@ -1648,16 +1661,25 @@ export class ChangeMerge {
         await forge.close(other);
         closed.push(forge.label(other));
       }
-      return {
-        ok: true,
-        text:
-          change.number !== undefined
-            ? `Closed PR ${closed.join(", ")}${forge.place ? ` on ${forge.place}` : ""}.${url ? ` ${url}` : ""}`
-            : `Deleted the pushed branch${forge.place ? ` on ${forge.place}` : ""}.`,
-      };
+      const changes = closed.join(", ");
+      const place = forge.place;
+      const textSaid =
+        change.number === undefined
+          ? place
+            ? said("recordNoteMergeDeletedPushedBranchOn", { place })
+            : said("recordNoteMergeDeletedPushedBranch")
+          : place
+            ? url
+              ? said("recordNoteMergeClosedPrOnAt", { changes, place, url })
+              : said("recordNoteMergeClosedPrOn", { changes, place })
+            : url
+              ? said("recordNoteMergeClosedPrAt", { changes, url })
+              : said("recordNoteMergeClosedPr", { changes });
+      return { ok: true, text: englishOf(textSaid), textSaid };
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : String(caught);
-      return { ok: false, text: `Could not close PR: ${message}`, problem: message };
+      const textSaid = said("recordNoteMergeCloseFailed", { error: message });
+      return { ok: false, text: englishOf(textSaid), textSaid, problem: message };
     }
   }
 }

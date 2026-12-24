@@ -35,6 +35,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Ask first | Hỏi trước | a Crew actions mode |
 | Asks first | Hỏi trước | |
 | Asks you (the other choice of that setting) | “Hỏi bạn” | |
+| assessment (a repair's) | lượt đánh giá |  |
 | audit log, audit event (sent to an organization's collector) | nhật ký kiểm tra, sự kiện kiểm tra | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Rà soát tự động | a Crew actions mode |
 | automation | tự động hóa | The Settings section and each scheduled prompt in it. |
@@ -82,7 +83,9 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Crew use (a secret's label for Always allowed or Asks you) | Quyền dùng của thủy thủ đoàn | |
 | crew's browser (a task's own browser) | trình duyệt của thủy thủ đoàn | |
 | crewmate | thủy thủ | Pairs directly with thuyền trưởng, thuyền phó and thủy thủ đoàn. |
+| critique (a plan's) | phản biện |  |
 | custom API | API tùy chỉnh | |
+| decision model | mô hình quyết định |  |
 | decision record | bản ghi quyết định | What Contribution sends; "đã ẩn thông tin riêng" for redacted. |
 | decisions / decision model | quyết định / mô hình quyết định | |
 | default (a card question's option a skip sends) | mặc định | The option a skipped card question sends: "{count} mặc định". |
@@ -125,6 +128,8 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | gate (the checks work passes before it merges) | cổng kiểm duyệt | Kept apart from "các kiểm tra" (the checks). |
 | Group Policy (Windows) | Chính sách Nhóm | |
 | guest (an anonymous viewer of a shared card) | khách | "Khách 3". |
+| guidance (words held for a crewmate) | hướng dẫn |  |
+| hand-over folder | thư mục chuyển giao |  |
 | harness (the program the crew runs in, which enforces its rules) | môi trường chạy | "Infinitary là môi trường chạy của riêng nó". |
 | header (a request's) | tiêu đề (header) | |
 | heartbeat (a computer's regular report to the collector) | nhịp tim | |
@@ -198,6 +203,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | polkit authentication agent (Linux, the desktop program that asks for the password) | tác nhân xác thực polkit | The technical name Linux guides use; never an AI agent. |
 | port (a computer's SSH port) | cổng | "cổng, nếu khác 22". |
 | PR #N | PR #N | Kept as is, in mono. |
+| practice version (of the next batch) | phiên bản thử |  |
 | preset (keyboard) | bộ phím mẫu | |
 | priority: urgent / high / normal / low (a task's) | Khẩn cấp / Cao / Bình thường / Thấp | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | private sites; signed-in sites | trang riêng tư; trang đã đăng nhập | Settings → Secrets and the browser page use the same words. |
@@ -232,6 +238,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | report | báo cáo | "báo cáo lại", "Báo cáo: …". |
 | report (flag a model's words, the phone's Report) | báo cáo | "Báo cáo thẻ này", "Gửi báo cáo". |
 | repository (one of a project's) | kho lưu trữ | "Thêm kho lưu trữ", "{count} kho lưu trữ". |
+| required action (a step only you can take) | bước bắt buộc |  |
 | reset (Infinitary on this computer) | đặt lại | Settings → General's row that deletes everything the app keeps on this computer; apart from "xóa sạch" (purge tasks). |
 | resets | đặt lại | "đặt lại vào Th 6" for an allowance. |
 | retire (a direction) | ngừng dùng | "Đã ngừng dùng"; kept apart from "gỡ bỏ" (Remove). |
@@ -283,6 +290,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | the checks | các kiểm tra | "Các kiểm tra đã đạt", "Các kiểm tra thất bại", "Các kiểm tra đang chạy". |
 | the project's host | máy chủ dự án | |
 | the record (a task's record) | hồ sơ (tác vụ) | "Hồ sơ tác vụ" as a label. |
+| the task's lane (where its guidance waits) | luồng của tác vụ |  |
 | the version (instead of SHA, hash or head) | phiên bản | Used for a commit or branch version (never "SHA", "hash" or "head"); shares the word with "revision (of a knowledge record)", so keep both senses clear from context. |
 | Theme: Device / Dark / Light | Chủ đề: Theo thiết bị / Tối / Sáng | Kept apart from Appearance ("Giao diện"). |
 | this computer | máy tính này | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
@@ -303,6 +311,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | user (another user account on this computer) | người dùng | "as {user}" is "dưới tên người dùng {user}". |
 | vote (on a shared card's options) | phiếu, bình chọn | A vote is "phiếu"; voting is "bình chọn". |
 | waiting on others (sub-line under Working) | đang chờ người khác | |
+| warm working copy | bản sao làm việc đã chuẩn bị sẵn |  |
 | watch (on a crewmate's change while its checks run) | theo dõi | "Việc theo dõi kết thúc". |
 | web search (Settings > Intelligence list) | tìm kiếm trên web | Exa Free keeps its own name. |
 | where the project lives | nơi lưu trữ dự án | |

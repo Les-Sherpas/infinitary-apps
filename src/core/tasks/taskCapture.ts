@@ -13,7 +13,7 @@ import {
 } from "@shared/cards";
 import type { ConversationPage, ConversationPageRequest } from "@shared/conversation";
 import { reportSummary } from "@shared/feed";
-import { englishOf, said } from "@shared/i18n/said";
+import { englishOf, said, saidLine } from "@shared/i18n/said";
 import type { LastTurn, LastTurnReply } from "@shared/lastTurn";
 import type { ConversationWindowInput } from "@shared/reviewWindow";
 import { savedTaskTitle } from "@shared/taskTitle";
@@ -47,7 +47,7 @@ import {
   HOST_MARK_KEY,
   ORIGIN_NOTE_KEY,
   originAbout,
-  originNoteText,
+  originNoteSaid,
   RUN_NOTE_KEY,
   type SavedOrigin,
   STARTED_RUN_KEY,
@@ -384,15 +384,17 @@ export class TaskCapture {
       const origin = this.savedOrigin(fromId) ?? run;
       if (!origin || (!run && !marked)) return;
       const reporter = origin.kind === "report" ? this.writer.store.get(origin.taskId) : undefined;
+      const line = saidLine(originNoteSaid(origin, reporter?.key || reporter?.title));
       this.writer.addEvent({
         taskId: toId,
         at: this.writer.now(),
         actor: "host",
         kind: "note",
-        text: originNoteText(origin, reporter?.key || reporter?.title),
+        text: line.text,
         data: {
           ...(run ? { [RUN_NOTE_KEY]: run } : {}),
           ...(marked ? { [HOST_MARK_KEY]: true } : {}),
+          said: line.said,
         },
         feed: false,
       });
@@ -478,16 +480,18 @@ export class TaskCapture {
       const reporter = origin.kind === "report" ? this.writer.store.get(origin.taskId) : undefined;
       // A report's work keeps the run its reporter came from beside it.
       const run = origin.kind === "report" ? this.automationRun(origin.taskId) : undefined;
+      const line = saidLine(originNoteSaid(origin, reporter?.key || reporter?.title));
       this.writer.addEvent({
         taskId,
         at: this.writer.now(),
         actor: "host",
         kind: "note",
-        text: originNoteText(origin, reporter?.key || reporter?.title),
+        text: line.text,
         data: {
           [ORIGIN_NOTE_KEY]: origin,
           ...(run ? { [RUN_NOTE_KEY]: run } : {}),
           ...(hostMarked ? { [HOST_MARK_KEY]: true } : {}),
+          said: line.said,
         },
         feed: false,
       });
@@ -1318,7 +1322,7 @@ export class TaskCapture {
     id: string,
     handoff: { taskId: string } | { cardId: string; action: string },
   ): void {
-    this.tasks.note(id, "Its result was handed on.", {
+    this.tasks.note(id, said("recordNoteTaskResultHandedOn"), {
       news: false,
       feed: false,
       data: { resultHandoff: handoff, journal: true },
@@ -1340,7 +1344,7 @@ export class TaskCapture {
    * from (INF-4526).
    */
   recordStartedFromCard(id: string, start: { cardId: string; reply: number }): void {
-    this.tasks.note(id, "Started from your reply under a card.", {
+    this.tasks.note(id, said("recordNoteTaskStartedFromReply"), {
       news: false,
       feed: false,
       data: { startedFromCard: start, journal: true },

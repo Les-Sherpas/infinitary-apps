@@ -1,5 +1,6 @@
 import { DECISION_CARDS_ENGLISH, decisionCardsFor } from "@shared/decisionCards";
 import { fixedHoldWords } from "@shared/holds";
+import { said, saidLine } from "@shared/i18n/said";
 import { placementRequirementsSchema } from "@shared/placement";
 import { reasoningWordInEnglish } from "@shared/reasoning";
 import { tagExpressionRefusal } from "@shared/tagExpression";
@@ -150,13 +151,14 @@ export function updateTaskFields(
         }),
         updatedAt: at,
       });
+      const line = saidLine(said("recordNoteTaskConfirmationCorrected"));
       writer.addEvent({
         taskId: id,
         at,
         actor,
         kind: "note",
-        text: "The captain corrected the earlier confirmation. This does not reverse work that already continued.",
-        data: { previous: action },
+        text: line.text,
+        data: { previous: action, said: line.said },
         feed: true,
       });
       changes.push("required action reopened; previous confirmation kept in history");
@@ -709,12 +711,16 @@ export function updateTaskFields(
       if (ref) recordReference(writer, writer.mustGet(id), kind, ref, target, actor, at);
       else writer.references.delete(id, kind);
     }
+    // A verdict is the first mate's own words; any other edit names its changes.
+    const line = update.verdict
+      ? { text: update.verdict }
+      : saidLine(said("recordNoteTaskUpdated", { changes: changes.join(", ") }));
     writer.addEvent({
       taskId: id,
       at,
       actor,
       kind: "note",
-      text: update.verdict ? update.verdict : `updated: ${changes.join(", ")}`,
+      text: line.text,
       data: {
         changes: patch,
         // `changes` is the whole patch, which can carry the start policy the
@@ -730,6 +736,7 @@ export function updateTaskFields(
           : {}),
         ...(update.verdict ? { ledger: "verdict" } : {}),
         news: true,
+        ...("said" in line ? { said: line.said } : {}),
       },
       feed: Boolean(update.verdict || patch.policies || patch.runsOn),
     });

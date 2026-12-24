@@ -31,6 +31,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Approves secret uses (switch) | 비밀 정보 사용 승인 | The computer's Settings → Devices should show the same words. |
 | Ask first | 먼저 묻기 | a Crew actions mode |
 | Asks you (the other choice of that setting) | “매번 물어봄” | |
+| assessment (a repair's) | 평가 |  |
 | audit log / audit event | 감사 로그 / 감사 이벤트 | What Infinitary sends an organization's collector about what the crew did. |
 | Automatic review | 자동 검토 | a Crew actions mode |
 | Automation | 자동화 | |
@@ -73,6 +74,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Crew actions | 선원들의 동작 | Settings → General's setting |
 | Crew use (a secret's label for Always allowed or Asks you) | 선원들의 사용 | |
 | crewmate | 선원 | One helper; "Crewmate" as a tab label is 선원 |
+| critique (a plan's) | 비평 |  |
 | custom API | 사용자 지정 API | A connection to a model server the person adds themselves; macOS Korean says 사용자 지정 |
 | Decision / Note / Attention | 결정 / 알림 / 주의 | Card kinds |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 결정 카드 / 나에게 묻기 / 기본값 추천 / 자동으로 결정 | |
@@ -114,6 +116,8 @@ Particles after a filled value are avoided by word order, or written in the pair
 | gate | 관문 | What work passes before it merges; kept apart from 검사 |
 | Group Policy (Windows) | 그룹 정책 | Windows's own Korean name. |
 | guest (an anonymous viewer of a shared card) | 게스트 | "게스트 3". |
+| guidance (words held for a crewmate) | 안내 |  |
+| hand-over folder | 전달 폴더 |  |
 | harness (what the first mate and crew run in) | 하네스 | The administrator guide's word, as Claude Code and Codex docs say it in Korean. |
 | header (a request header) | 헤더 | In the custom API form and the usage reporting form, where the person types header names, and in Settings → General's organization rows for the crew's browser and the administrator guide. |
 | heartbeat (a computer's periodic report) | 하트비트 | Plain loanword, as monitoring tools say. |
@@ -133,6 +137,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Intelligence | 지능 | |
 | issue (where the project lives) | 이슈 | |
 | join (the phone joins a computer) | 연결하다 | Pairs with 나가기 for Leave. |
+| kept job (a task left running) | 백그라운드 작업 |  |
 | key (an integration's key) | 키 | Named by its place, e.g. "Linear 키" |
 | keyring (a Linux secret store's) | 키링 | The store's own container for secrets, as GNOME Keyring names it. |
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | 계획, 조사, 찾아보기, 재현, 구현, 수정, 유지 관리, 검토, 운영, 불분명 | Usage's kinds; step label "1 종류". |
@@ -220,6 +225,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | report (flag a model's words, the phone's Report) | 신고, 신고하다 | "이 카드 신고", "신고 보내기". Not a crewmate's report (보고). |
 | report (of a shared page, to Infinitary) | 신고 | "이 페이지 신고"; kept apart from 보고, a crewmate's report. |
 | repository (one of a project's) | 저장소 | GitHub's own Korean word; "저장소 추가", "저장소 2개". Names one of a project's repositories; what work belongs to stays 프로젝트. |
+| required action (a step only you can take) | 필수 조치 |  |
 | reset (Infinitary on this computer) | 재설정 | Settings → General's row that deletes everything the app keeps on this computer; distinct from 완전 삭제, which clears tasks only. |
 | review | 검토 | |
 | reviewer (the automatic review's) | 검토자 | The model that checks each action under 자동 검토, as Settings calls it. |
@@ -248,6 +254,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Startup disk | 시동 디스크 | The system volume, not a user-chosen disk name. |
 | Steer (button) | 지시 보내기 |  |
 | stop | 중지 | Media playback "Stop" is 정지 |
+| stop command (one a task registered) | 중지 명령 |  |
 | story (a change's) | 스토리 | |
 | subscription | 구독 | |
 | System resource scheduler (a computer's switch; heavy runs wait their turn) | 시스템 리소스 스케줄러 | The per-computer switch under 작업 중. |
@@ -279,6 +286,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | vote (on a shared card's options) | 투표, 표 | A count takes 표 with no space: "{count}표". |
 | waiting on others (sub-line under Working) | 다른 사람을 기다림 | |
 | Waiting on you (board lane) | 선장님을 기다림 | |
+| warm working copy | 미리 준비된 작업 사본 |  |
 | watch (on a crewmate's change while its checks run) | 지켜보기 | "지켜보기가 끝나요". |
 | web search (Settings > Intelligence list) | 웹 검색 | Exa Free keeps its own name. |
 | where the project lives | 프로젝트가 있는 곳 | "the project's host" is 프로젝트 호스트 |

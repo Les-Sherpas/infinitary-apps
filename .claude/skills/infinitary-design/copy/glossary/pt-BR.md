@@ -31,6 +31,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Approves secret uses (switch) | Aprova usos de segredos | The computer's Settings → Devices should show the same words. |
 | Ask first | Perguntar antes | a Crew actions mode |
 | Asks you (the other choice of that setting) | “Pergunta a você” | |
+| assessment (a repair's) | avaliação |  |
 | audit log, audit event (sent to an organization's collector) | registro de auditoria, evento de auditoria | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Revisão automática | a Crew actions mode |
 | automation | automação | The Settings section and each scheduled prompt in it; feminine ("criada pelo seu imediato"). |
@@ -75,6 +76,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Crew use (a secret's label for Always allowed or Asks you) | Uso pela tripulação | |
 | crew's browser (a task's own browser) | navegador da tripulação | |
 | crewmate | tripulante | Masculine by default ("o tripulante"). |
+| critique (a plan's) | crítica |  |
 | custom API | API personalizada | Feminine: "uma API personalizada". |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente | |
 | decision record | registro de decisões | What Contribution sends; "anonimizados" for redacted. |
@@ -114,6 +116,8 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Got it / Done | Entendi / Concluído | |
 | Group Policy (Windows) | Política de Grupo | Windows' own Brazilian word. |
 | guest (an anonymous viewer of a shared card) | convidado | "Convidado 3"; masculine default. |
+| guidance (words held for a crewmate) | orientação |  |
+| hand-over folder | pasta de repasse |  |
 | harness (what the first mate and crew run in) | harness | Kept in English, as Brazilian developer writing about agents keeps it; masculine ("o harness"). |
 | header (a request's) | cabeçalho | |
 | heartbeat (a computer's regular report to the collector) | sinal de vida | |
@@ -132,6 +136,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Intelligence | Inteligência | |
 | issue (where the project lives) | issue | As GitHub's Portuguese docs keep it; feminine: "Abrir a issue". |
 | join (the phone joins a computer) | conectar-se a |  |
+| kept job (a task left running) | rotina mantida |  |
 | key (an integration's key) | chave | "chave do Linear", "chave de API". |
 | keyring (a Linux secret store's) | chaveiro | The store's own container for secrets, as GNOME Keyring names it. |
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | Plano, Pesquisa, Consulta, Reprodução, Implementação, Correção, Manutenção, Revisão, Operação, Indefinido | The singular of Usage's kinds; step label “1 Tipo”. |
@@ -213,6 +218,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | report (flag a model's words, the phone's Report) | denunciar, denúncia | "Denunciar este cartão", "Enviar denúncia". Not a crewmate's report (relatório). |
 | report (of a shared page, to Infinitary) | denunciar, denúncia | "Denunciar esta página"; kept apart from "relatório", a crewmate's report. |
 | repository (one of a project's) | repositório | "Adicionar um repositório", "2 repositórios". Names one of a project's repositories; what work belongs to stays projeto. |
+| required action (a step only you can take) | ação necessária |  |
 | reset (Infinitary on this computer) | redefinir | Settings → General's row that deletes everything the app keeps on this computer; apart from "excluir", which clears tasks only. |
 | resets | renova | "renova sex." for an allowance. |
 | review | revisão | Feminine, so its verdict agrees: "aprovada", "bloqueada". |
@@ -241,6 +247,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Startup disk | Disco de inicialização | The system volume, not a user-chosen disk name. |
 | Steer (button) | Orientar |  |
 | stop | parar | |
+| stop command (one a task registered) | comando de parada |  |
 | story (a change's) | história | |
 | subscription | assinatura | |
 | switch (a setting's on/off control) | botão | Never "chave", which already means a key. |
@@ -274,6 +281,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | version (replaces SHA, hash) | versão | Feminine, and a bare {version} takes the article: "a {version}", "uma versão mais nova". |
 | vote (on a shared card's options) | voto, votar | Voting is "a votação". |
 | waiting on others (sub-line under Working) | aguardando outras pessoas | |
+| warm working copy | cópia de trabalho já preparada |  |
 | watch (on a crewmate's change while its checks run) | acompanhamento, acompanhar | "A mudança é acompanhada", "o acompanhamento termina". |
 | web search (Settings > Intelligence list) | pesquisa na web | Exa Free keeps its own name. |
 | where the project lives | onde o projeto fica | "o host do projeto" where the English says the project's host. |

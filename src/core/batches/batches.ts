@@ -346,7 +346,8 @@ export type BatchesOptions = {
   note: (fact: Said) => void;
   /** Open batch checks or waiting-line practice snapshot changed: the Batches panel reads again. */
   checksRead?: (repoId: string) => void;
-  taskNote: (taskId: string, text: string) => void;
+  /** A line on a task's record: a fact, worded where it is read, or words as written. */
+  taskNote: (taskId: string, line: string | Said) => void;
   combine?: (input: CombineInput) => Promise<Combined>;
   /** Whether a change in line clashes with the open batch's version; injectable for a test. */
   clashes?: typeof clashesWithBatch;
@@ -735,7 +736,7 @@ export class Batches {
       recombine: (repo, record, join) => this.recombine(repo, record, join),
       clashesEnded: (repoId) => this.clashesEnded(repoId),
       note: (fact) => this.options.note(fact),
-      taskNote: (taskId, text) => this.options.taskNote(taskId, text),
+      taskNote: (taskId, line) => this.options.taskNote(taskId, line),
       sentBack: (change, sent, earlier) => this.options.sentBack(change, sent, earlier),
       settle: (taskIds) => this.options.settle(taskIds),
       ...(this.options.repairRefused ? { repairRefused: this.options.repairRefused } : {}),
