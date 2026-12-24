@@ -4283,6 +4283,26 @@
       <string>A %1$ld dalších.</string>
     </dict>
   </dict>
+  <key>refuseNoCardInThisProjectIsPutAside</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>V tomto projektu není žádná karta dána stranou; %1$ld karta je dána stranou v jiném projektu</string>
+      <key>few</key>
+      <string>V tomto projektu není žádná karta dána stranou; %1$ld karty jsou dány stranou v jiných projektech</string>
+      <key>many</key>
+      <string>V tomto projektu není žádná karta dána stranou; %1$ld karty je dáno stranou v jiných projektech</string>
+      <key>other</key>
+      <string>V tomto projektu není žádná karta dána stranou; %1$ld karet je dáno stranou v jiných projektech</string>
+    </dict>
+  </dict>
   <key>secretsAllowShort</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

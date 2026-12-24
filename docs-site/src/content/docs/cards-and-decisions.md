@@ -181,6 +181,8 @@ On a decision, the work waiting on that decision stays held until you answer or 
 - **Put card aside**: ⇧⌘M (Ctrl+Shift+M on Linux and Windows).
 - **Put every card aside or bring them back**: ⌥⇧⌘M (Ctrl+Alt+Shift+M on Linux and Windows).
 
+While a project is in focus, **Put every card aside or bring them back** brings back only that project's cards and your first mate's own; choose **All projects** to bring back every card put aside.
+
 To bring a card back, click its task in Tasks.
 Your first mate puts a card aside only when you ask it to, and can bring one card or every card back.
 You can name the card in your own words, even a closed one, which comes back read-only; when your words fit more than one card, it asks which you mean.

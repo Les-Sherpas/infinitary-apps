@@ -4283,6 +4283,26 @@
       <string>И ещё %1$ld.</string>
     </dict>
   </dict>
+  <key>refuseNoCardInThisProjectIsPutAside</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>В этом проекте нет убранных в сторону карточек; %1$ld карточка убрана в сторону в другом проекте</string>
+      <key>few</key>
+      <string>В этом проекте нет убранных в сторону карточек; %1$ld карточки убраны в сторону в других проектах</string>
+      <key>many</key>
+      <string>В этом проекте нет убранных в сторону карточек; %1$ld карточек убрано в сторону в других проектах</string>
+      <key>other</key>
+      <string>В этом проекте нет убранных в сторону карточек; %1$ld карточки убрано в сторону в других проектах</string>
+    </dict>
+  </dict>
   <key>secretsAllowShort</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

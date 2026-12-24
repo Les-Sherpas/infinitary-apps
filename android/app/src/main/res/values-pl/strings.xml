@@ -6427,6 +6427,12 @@
     <string name="refuseFirstMateShownNow">Jest teraz pokazany</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary nie może potwierdzić, jak zainstalowano tę kopię</string>
     <string name="refuseNoCallIsOn">Nie trwa żadne połączenie</string>
+    <plurals name="refuseNoCardInThisProjectIsPutAside">
+        <item quantity="one">W tym projekcie żadna karta nie jest odłożona na bok; %1$s jest odłożona na bok w innym projekcie</item>
+        <item quantity="few">W tym projekcie żadna karta nie jest odłożona na bok; %1$s są odłożone na bok w innych projektach</item>
+        <item quantity="many">W tym projekcie żadna karta nie jest odłożona na bok; %1$s jest odłożonych na bok w innych projektach</item>
+        <item quantity="other">W tym projekcie żadna karta nie jest odłożona na bok; %1$s karty jest odłożone na bok w innych projektach</item>
+    </plurals>
     <string name="refuseNoCardIsShown">Żadna karta nie jest pokazana</string>
     <string name="refuseNoCardIsShownOrPutAside">Żadna karta nie jest pokazana ani odłożona na bok</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Żaden wątek karty nie jest czytany powyżej najnowszej wiadomości</string>

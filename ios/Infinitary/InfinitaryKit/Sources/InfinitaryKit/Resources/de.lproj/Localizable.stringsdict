@@ -3427,6 +3427,22 @@
       <string>Und %1$ld weitere.</string>
     </dict>
   </dict>
+  <key>refuseNoCardInThisProjectIsPutAside</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>In diesem Projekt liegt keine Karte beiseite; %1$ld liegt in einem anderen Projekt beiseite</string>
+      <key>other</key>
+      <string>In diesem Projekt liegt keine Karte beiseite; %1$ld liegen in anderen Projekten beiseite</string>
+    </dict>
+  </dict>
   <key>secretsAllowShort</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

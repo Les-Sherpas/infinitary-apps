@@ -5999,6 +5999,10 @@
     <string name="refuseFirstMateShownNow">Er wird gerade gezeigt</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde</string>
     <string name="refuseNoCallIsOn">Es läuft kein Anruf</string>
+    <plurals name="refuseNoCardInThisProjectIsPutAside">
+        <item quantity="one">In diesem Projekt liegt keine Karte beiseite; %1$s liegt in einem anderen Projekt beiseite</item>
+        <item quantity="other">In diesem Projekt liegt keine Karte beiseite; %1$s liegen in anderen Projekten beiseite</item>
+    </plurals>
     <string name="refuseNoCardIsShown">Es wird keine Karte angezeigt</string>
     <string name="refuseNoCardIsShownOrPutAside">Keine Karte wird angezeigt oder liegt beiseite</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Kein Kartenverlauf ist oberhalb seiner neuesten Nachricht gelesen</string>

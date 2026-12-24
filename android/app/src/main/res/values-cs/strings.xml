@@ -6427,6 +6427,12 @@
     <string name="refuseFirstMateShownNow">Už je zobrazený</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Nepodařilo se ověřit, jak byla tato kopie aplikace Infinitary nainstalována</string>
     <string name="refuseNoCallIsOn">Neprobíhá žádný hovor</string>
+    <plurals name="refuseNoCardInThisProjectIsPutAside">
+        <item quantity="one">V tomto projektu není žádná karta dána stranou; %1$s karta je dána stranou v jiném projektu</item>
+        <item quantity="few">V tomto projektu není žádná karta dána stranou; %1$s karty jsou dány stranou v jiných projektech</item>
+        <item quantity="many">V tomto projektu není žádná karta dána stranou; %1$s karty je dáno stranou v jiných projektech</item>
+        <item quantity="other">V tomto projektu není žádná karta dána stranou; %1$s karet je dáno stranou v jiných projektech</item>
+    </plurals>
     <string name="refuseNoCardIsShown">Není zobrazena žádná karta</string>
     <string name="refuseNoCardIsShownOrPutAside">Žádná karta není zobrazena ani dána stranou</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Žádné vlákno karty není posunuté nad svou nejnovější zprávu</string>

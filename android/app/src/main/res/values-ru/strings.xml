@@ -6427,6 +6427,12 @@
     <string name="refuseFirstMateShownNow">Он показан сейчас</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary не удалось определить, как была установлена эта копия</string>
     <string name="refuseNoCallIsOn">Сейчас нет звонка</string>
+    <plurals name="refuseNoCardInThisProjectIsPutAside">
+        <item quantity="one">В этом проекте нет убранных в сторону карточек; %1$s карточка убрана в сторону в другом проекте</item>
+        <item quantity="few">В этом проекте нет убранных в сторону карточек; %1$s карточки убраны в сторону в других проектах</item>
+        <item quantity="many">В этом проекте нет убранных в сторону карточек; %1$s карточек убрано в сторону в других проектах</item>
+        <item quantity="other">В этом проекте нет убранных в сторону карточек; %1$s карточки убрано в сторону в других проектах</item>
+    </plurals>
     <string name="refuseNoCardIsShown">Ни одна карточка не показана</string>
     <string name="refuseNoCardIsShownOrPutAside">Нет показанных или убранных в сторону карточек</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Ни одна переписка карточки не прокручена выше последнего сообщения</string>

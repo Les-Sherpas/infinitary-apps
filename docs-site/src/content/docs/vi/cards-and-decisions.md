@@ -181,6 +181,8 @@ Với một quyết định, công việc đang chờ quyết định đó vẫn
 - **Đặt thẻ sang một bên**: ⇧⌘M (Ctrl+Shift+M trên Linux và Windows).
 - **Đặt mọi thẻ sang một bên hoặc đưa chúng trở lại**: ⌥⇧⌘M (Ctrl+Alt+Shift+M trên Linux và Windows).
 
+Khi đang tập trung vào một dự án, **Đặt mọi thẻ sang một bên hoặc đưa chúng trở lại** chỉ đưa trở lại các thẻ của dự án đó và thẻ của chính thuyền phó; chọn **Tất cả dự án** để đưa mọi thẻ đã đặt sang một bên trở lại.
+
 Để đưa một thẻ trở lại, hãy nhấp vào tác vụ của nó trong Tác vụ.
 Thuyền phó của bạn chỉ đặt một thẻ sang một bên khi bạn yêu cầu, và có thể đưa một thẻ hoặc mọi thẻ trở lại.
 Bạn có thể gọi thẻ bằng lời của mình, kể cả thẻ đã đóng, thẻ đó trở lại ở chế độ chỉ đọc; khi lời bạn khớp với nhiều thẻ, thuyền phó sẽ hỏi bạn muốn nói thẻ nào.

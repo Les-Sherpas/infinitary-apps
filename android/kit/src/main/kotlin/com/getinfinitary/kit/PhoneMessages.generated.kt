@@ -5359,6 +5359,7 @@ object PhoneMessages {
     fun `refuseFirstMateShownNow`(): String = PhoneWords.format("refuseFirstMateShownNow", listOf())
     fun `refuseInfinitaryCouldNotConfirmHowThisCopy`(): String = PhoneWords.format("refuseInfinitaryCouldNotConfirmHowThisCopy", listOf())
     fun `refuseNoCallIsOn`(): String = PhoneWords.format("refuseNoCallIsOn", listOf())
+    fun `refuseNoCardInThisProjectIsPutAside`(`count`: Int): String = PhoneWords.format("refuseNoCardInThisProjectIsPutAside", listOf(`count`), count = `count`)
     fun `refuseNoCardIsShown`(): String = PhoneWords.format("refuseNoCardIsShown", listOf())
     fun `refuseNoCardIsShownOrPutAside`(): String = PhoneWords.format("refuseNoCardIsShownOrPutAside", listOf())
     fun `refuseNoCardThreadIsReadAboveIts`(): String = PhoneWords.format("refuseNoCardThreadIsReadAboveIts", listOf())

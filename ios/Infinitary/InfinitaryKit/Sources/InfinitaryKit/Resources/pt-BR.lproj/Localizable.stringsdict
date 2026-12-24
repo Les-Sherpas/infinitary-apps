@@ -3855,6 +3855,24 @@
       <string>E mais %1$ld.</string>
     </dict>
   </dict>
+  <key>refuseNoCardInThisProjectIsPutAside</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Nenhum cartão deste projeto foi deixado de lado; %1$ld foi deixado de lado em outro projeto</string>
+      <key>many</key>
+      <string>Nenhum cartão deste projeto foi deixado de lado; %1$ld de cartões foram deixados de lado em outros projetos</string>
+      <key>other</key>
+      <string>Nenhum cartão deste projeto foi deixado de lado; %1$ld foram deixados de lado em outros projetos</string>
+    </dict>
+  </dict>
   <key>secretsAllowShort</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
