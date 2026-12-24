@@ -1175,6 +1175,10 @@
     <string name="cardRecordChecking">Đang kiểm tra xem đã khởi chạy chưa</string>
     <string name="cardRecordChildrenClosed">Đã đóng %1$s trên %2$s</string>
     <string name="cardRecordCouldNotStart">Không thể khởi chạy. %1$s</string>
+    <string name="cardRecordDelivered">Đã bàn giao</string>
+    <string name="cardRecordDeliveredChecked">Đã kiểm tra</string>
+    <string name="cardRecordDeliveredStated">Như đã nêu</string>
+    <string name="cardRecordDeliveredUnread">Chưa đọc được</string>
     <string name="cardRecordDelivery">Bàn giao</string>
     <string name="cardRecordDeliveryDirectPr">Pull request</string>
     <string name="cardRecordDeliveryInPlace">Xây dựng tại chỗ</string>
@@ -9266,6 +9270,13 @@
     <string name="uiTaskFactsPriority">Mức ưu tiên</string>
     <string name="uiTaskFactsProgress">Tiến độ</string>
     <string name="uiTaskFactsProject">Dự án</string>
+    <string name="uiTaskFactsPullChecksFailed">các kiểm tra thất bại</string>
+    <string name="uiTaskFactsPullChecksPassed">các kiểm tra đã đạt</string>
+    <string name="uiTaskFactsPullChecksRunning">các kiểm tra đang chạy</string>
+    <string name="uiTaskFactsPullChecksUnread">chưa đọc các kiểm tra</string>
+    <string name="uiTaskFactsPullCloses">gộp nó sẽ đóng tác vụ</string>
+    <string name="uiTaskFactsPullMerged">đã gộp</string>
+    <string name="uiTaskFactsPullRequests">Pull request</string>
     <string name="uiTaskFactsReadDaysBefore">đọc trước đó %1$s ng</string>
     <string name="uiTaskFactsReadHoursBefore">đọc trước đó %1$s g</string>
     <string name="uiTaskFactsReadJustBefore">vừa đọc ngay trước đó</string>

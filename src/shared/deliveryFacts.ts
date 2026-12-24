@@ -1,4 +1,5 @@
 import { z } from "zod";
+import * as m from "./i18n/messages.generated.ts";
 
 /**
  * The delivery facts a done close records (INF-3169's plan, piece 2;
@@ -60,11 +61,19 @@ export const recordDeliveryFactSchema = z.object({
 export type RecordDeliveryFact = z.infer<typeof recordDeliveryFactSchema>;
 
 /** The micro label over the facts on the record. */
-export const DELIVERY_FACTS_LABEL = "Delivered";
+export function deliveryFactsLabel(): string {
+  return m.cardRecordDelivered();
+}
 
 /** How the record says each fact is known. */
-export const DELIVERY_BASIS_WORDS: Record<DeliveryFactBasis, string> = {
-  checked: "Checked",
-  stated: "As stated",
-  unread: "Not read",
+export const DELIVERY_BASIS_WORDS: Readonly<Record<DeliveryFactBasis, string>> = {
+  get checked() {
+    return m.cardRecordDeliveredChecked();
+  },
+  get stated() {
+    return m.cardRecordDeliveredStated();
+  },
+  get unread() {
+    return m.cardRecordDeliveredUnread();
+  },
 };

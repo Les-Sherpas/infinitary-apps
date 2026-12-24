@@ -1355,6 +1355,10 @@
     <string name="cardRecordChecking">Проверка, запустилась ли задача</string>
     <string name="cardRecordChildrenClosed">Закрыто %1$s из %2$s</string>
     <string name="cardRecordCouldNotStart">Не удалось запустить. %1$s</string>
+    <string name="cardRecordDelivered">Доставлено</string>
+    <string name="cardRecordDeliveredChecked">Проверено</string>
+    <string name="cardRecordDeliveredStated">Как заявлено</string>
+    <string name="cardRecordDeliveredUnread">Не прочитано</string>
     <string name="cardRecordDelivery">Доставка</string>
     <string name="cardRecordDeliveryDirectPr">Пул-реквест</string>
     <string name="cardRecordDeliveryInPlace">Собрано прямо в папке</string>
@@ -10178,6 +10182,13 @@
     <string name="uiTaskFactsPriority">Приоритет</string>
     <string name="uiTaskFactsProgress">Прогресс</string>
     <string name="uiTaskFactsProject">Проект</string>
+    <string name="uiTaskFactsPullChecksFailed">проверки не пройдены</string>
+    <string name="uiTaskFactsPullChecksPassed">проверки пройдены</string>
+    <string name="uiTaskFactsPullChecksRunning">проверки выполняются</string>
+    <string name="uiTaskFactsPullChecksUnread">проверки ещё не прочитаны</string>
+    <string name="uiTaskFactsPullCloses">его слияние закроет задачу</string>
+    <string name="uiTaskFactsPullMerged">слит</string>
+    <string name="uiTaskFactsPullRequests">Пул-реквесты</string>
     <string name="uiTaskFactsReadDaysBefore">данные за %1$s д до выбора</string>
     <string name="uiTaskFactsReadHoursBefore">данные за %1$s ч до выбора</string>
     <string name="uiTaskFactsReadJustBefore">данные прямо перед выбором</string>

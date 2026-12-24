@@ -992,6 +992,10 @@
 "cardRecordChecking" = "正在确认它是否已开始";
 "cardRecordChildrenClosed" = "已关闭 %1$@ / %2$@";
 "cardRecordCouldNotStart" = "无法开始。%1$@";
+"cardRecordDelivered" = "已交付";
+"cardRecordDeliveredChecked" = "已核实";
+"cardRecordDeliveredStated" = "据陈述";
+"cardRecordDeliveredUnread" = "未读取";
 "cardRecordDelivery" = "交付方式";
 "cardRecordDeliveryDirectPr" = "拉取请求";
 "cardRecordDeliveryInPlace" = "就地构建";
@@ -8351,6 +8355,13 @@
 "uiTaskFactsPriority" = "优先级";
 "uiTaskFactsProgress" = "进度";
 "uiTaskFactsProject" = "项目";
+"uiTaskFactsPullChecksFailed" = "检查未通过";
+"uiTaskFactsPullChecksPassed" = "检查已通过";
+"uiTaskFactsPullChecksRunning" = "检查运行中";
+"uiTaskFactsPullChecksUnread" = "尚未读取检查";
+"uiTaskFactsPullCloses" = "合并它会关闭任务";
+"uiTaskFactsPullMerged" = "已合并";
+"uiTaskFactsPullRequests" = "拉取请求";
 "uiTaskFactsReadDaysBefore" = "提前 %1$@ 天读取";
 "uiTaskFactsReadHoursBefore" = "提前 %1$@ 小时读取";
 "uiTaskFactsReadJustBefore" = "就在之前读取";

@@ -1475,6 +1475,10 @@
     <string name="cardRecordChecking">جارٍ التحقق مما إذا كانت قد بدأت</string>
     <string name="cardRecordChildrenClosed">أُغلق %1$s من %2$s</string>
     <string name="cardRecordCouldNotStart">تعذّر البدء. %1$s</string>
+    <string name="cardRecordDelivered">ما سُلّم</string>
+    <string name="cardRecordDeliveredChecked">تم التحقق</string>
+    <string name="cardRecordDeliveredStated">كما ذُكر</string>
+    <string name="cardRecordDeliveredUnread">لم يُقرأ</string>
     <string name="cardRecordDelivery">التسليم</string>
     <string name="cardRecordDeliveryDirectPr">طلب سحب</string>
     <string name="cardRecordDeliveryInPlace">بناء في المكان</string>
@@ -10786,6 +10790,13 @@
     <string name="uiTaskFactsPriority">الأولوية</string>
     <string name="uiTaskFactsProgress">التقدّم</string>
     <string name="uiTaskFactsProject">المشروع</string>
+    <string name="uiTaskFactsPullChecksFailed">فشلت الفحوصات</string>
+    <string name="uiTaskFactsPullChecksPassed">نجحت الفحوصات</string>
+    <string name="uiTaskFactsPullChecksRunning">الفحوصات قيد التشغيل</string>
+    <string name="uiTaskFactsPullChecksUnread">لم تُقرأ الفحوصات بعد</string>
+    <string name="uiTaskFactsPullCloses">دمجه يُغلق المهمة</string>
+    <string name="uiTaskFactsPullMerged">دُمج</string>
+    <string name="uiTaskFactsPullRequests">طلبات السحب</string>
     <string name="uiTaskFactsReadDaysBefore">قُرئ قبل %1$s ي</string>
     <string name="uiTaskFactsReadHoursBefore">قُرئ قبل %1$s س</string>
     <string name="uiTaskFactsReadJustBefore">قُرئ قبل قليل</string>

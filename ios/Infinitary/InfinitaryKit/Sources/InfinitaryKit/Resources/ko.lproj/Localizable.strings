@@ -992,6 +992,10 @@
 "cardRecordChecking" = "시작됐는지 확인하는 중";
 "cardRecordChildrenClosed" = "%2$@개 중 %1$@개 닫힘";
 "cardRecordCouldNotStart" = "시작하지 못했어요. %1$@";
+"cardRecordDelivered" = "전달됨";
+"cardRecordDeliveredChecked" = "확인됨";
+"cardRecordDeliveredStated" = "밝힌 대로";
+"cardRecordDeliveredUnread" = "읽지 못함";
 "cardRecordDelivery" = "전달 방식";
 "cardRecordDeliveryDirectPr" = "끌어오기 요청";
 "cardRecordDeliveryInPlace" = "그 자리에서 만듦";
@@ -8353,6 +8357,13 @@
 "uiTaskFactsPriority" = "우선순위";
 "uiTaskFactsProgress" = "진행";
 "uiTaskFactsProject" = "프로젝트";
+"uiTaskFactsPullChecksFailed" = "검사 실패";
+"uiTaskFactsPullChecksPassed" = "검사 통과";
+"uiTaskFactsPullChecksRunning" = "검사 실행 중";
+"uiTaskFactsPullChecksUnread" = "검사를 아직 읽지 않음";
+"uiTaskFactsPullCloses" = "병합하면 작업이 닫힘";
+"uiTaskFactsPullMerged" = "병합됨";
+"uiTaskFactsPullRequests" = "끌어오기 요청";
 "uiTaskFactsReadDaysBefore" = "%1$@일 전에 읽음";
 "uiTaskFactsReadHoursBefore" = "%1$@시간 전에 읽음";
 "uiTaskFactsReadJustBefore" = "직전에 읽음";

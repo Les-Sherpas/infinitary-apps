@@ -1355,6 +1355,10 @@
     <string name="cardRecordChecking">Ověřuje se, zda se spustil</string>
     <string name="cardRecordChildrenClosed">Uzavřeno %1$s z %2$s</string>
     <string name="cardRecordCouldNotStart">Nepodařilo se spustit. %1$s</string>
+    <string name="cardRecordDelivered">Doručeno</string>
+    <string name="cardRecordDeliveredChecked">Ověřeno</string>
+    <string name="cardRecordDeliveredStated">Podle sdělení</string>
+    <string name="cardRecordDeliveredUnread">Nenačteno</string>
     <string name="cardRecordDelivery">Doručení</string>
     <string name="cardRecordDeliveryDirectPr">Pull request</string>
     <string name="cardRecordDeliveryInPlace">Sestaveno přímo ve složce</string>
@@ -10178,6 +10182,13 @@
     <string name="uiTaskFactsPriority">Priorita</string>
     <string name="uiTaskFactsProgress">Průběh</string>
     <string name="uiTaskFactsProject">Projekt</string>
+    <string name="uiTaskFactsPullChecksFailed">kontroly selhaly</string>
+    <string name="uiTaskFactsPullChecksPassed">kontroly prošly</string>
+    <string name="uiTaskFactsPullChecksRunning">kontroly běží</string>
+    <string name="uiTaskFactsPullChecksUnread">kontroly zatím nenačteny</string>
+    <string name="uiTaskFactsPullCloses">jeho sloučení uzavře úkol</string>
+    <string name="uiTaskFactsPullMerged">sloučen</string>
+    <string name="uiTaskFactsPullRequests">Pull requesty</string>
     <string name="uiTaskFactsReadDaysBefore">načteno %1$s d předem</string>
     <string name="uiTaskFactsReadHoursBefore">načteno %1$s h předem</string>
     <string name="uiTaskFactsReadJustBefore">načteno těsně předem</string>

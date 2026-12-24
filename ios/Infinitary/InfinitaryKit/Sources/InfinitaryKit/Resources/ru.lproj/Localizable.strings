@@ -992,6 +992,10 @@
 "cardRecordChecking" = "Проверка, запустилась ли задача";
 "cardRecordChildrenClosed" = "Закрыто %1$@ из %2$@";
 "cardRecordCouldNotStart" = "Не удалось запустить. %1$@";
+"cardRecordDelivered" = "Доставлено";
+"cardRecordDeliveredChecked" = "Проверено";
+"cardRecordDeliveredStated" = "Как заявлено";
+"cardRecordDeliveredUnread" = "Не прочитано";
 "cardRecordDelivery" = "Доставка";
 "cardRecordDeliveryDirectPr" = "Пул-реквест";
 "cardRecordDeliveryInPlace" = "Собрано прямо в папке";
@@ -8351,6 +8355,13 @@
 "uiTaskFactsPriority" = "Приоритет";
 "uiTaskFactsProgress" = "Прогресс";
 "uiTaskFactsProject" = "Проект";
+"uiTaskFactsPullChecksFailed" = "проверки не пройдены";
+"uiTaskFactsPullChecksPassed" = "проверки пройдены";
+"uiTaskFactsPullChecksRunning" = "проверки выполняются";
+"uiTaskFactsPullChecksUnread" = "проверки ещё не прочитаны";
+"uiTaskFactsPullCloses" = "его слияние закроет задачу";
+"uiTaskFactsPullMerged" = "слит";
+"uiTaskFactsPullRequests" = "Пул-реквесты";
 "uiTaskFactsReadDaysBefore" = "данные за %1$@ д до выбора";
 "uiTaskFactsReadHoursBefore" = "данные за %1$@ ч до выбора";
 "uiTaskFactsReadJustBefore" = "данные прямо перед выбором";

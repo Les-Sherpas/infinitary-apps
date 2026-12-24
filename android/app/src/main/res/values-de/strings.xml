@@ -1235,6 +1235,10 @@
     <string name="cardRecordChecking">Wird geprüft, ob sie gestartet ist</string>
     <string name="cardRecordChildrenClosed">%1$s von %2$s geschlossen</string>
     <string name="cardRecordCouldNotStart">Konnte nicht starten. %1$s</string>
+    <string name="cardRecordDelivered">Geliefert</string>
+    <string name="cardRecordDeliveredChecked">Geprüft</string>
+    <string name="cardRecordDeliveredStated">Wie angegeben</string>
+    <string name="cardRecordDeliveredUnread">Nicht gelesen</string>
     <string name="cardRecordDelivery">Lieferung</string>
     <string name="cardRecordDeliveryDirectPr">Pull Request</string>
     <string name="cardRecordDeliveryInPlace">Direkt im Ordner gebaut</string>
@@ -9570,6 +9574,13 @@
     <string name="uiTaskFactsPriority">Priorität</string>
     <string name="uiTaskFactsProgress">Fortschritt</string>
     <string name="uiTaskFactsProject">Projekt</string>
+    <string name="uiTaskFactsPullChecksFailed">Überprüfungen fehlgeschlagen</string>
+    <string name="uiTaskFactsPullChecksPassed">Überprüfungen erfolgreich</string>
+    <string name="uiTaskFactsPullChecksRunning">Überprüfungen laufen</string>
+    <string name="uiTaskFactsPullChecksUnread">Überprüfungen noch nicht gelesen</string>
+    <string name="uiTaskFactsPullCloses">Zusammenführen schließt die Aufgabe</string>
+    <string name="uiTaskFactsPullMerged">zusammengeführt</string>
+    <string name="uiTaskFactsPullRequests">Pull Requests</string>
     <string name="uiTaskFactsReadDaysBefore">%1$s Tg. vorher gelesen</string>
     <string name="uiTaskFactsReadHoursBefore">%1$s Std. vorher gelesen</string>
     <string name="uiTaskFactsReadJustBefore">kurz vorher gelesen</string>

@@ -1295,6 +1295,10 @@
     <string name="cardRecordChecking">Vérification du démarrage</string>
     <string name="cardRecordChildrenClosed">%1$s sur %2$s closes</string>
     <string name="cardRecordCouldNotStart">Démarrage impossible. %1$s</string>
+    <string name="cardRecordDelivered">Livré</string>
+    <string name="cardRecordDeliveredChecked">Vérifié</string>
+    <string name="cardRecordDeliveredStated">Comme indiqué</string>
+    <string name="cardRecordDeliveredUnread">Non lu</string>
     <string name="cardRecordDelivery">Livraison</string>
     <string name="cardRecordDeliveryDirectPr">Demande de tirage</string>
     <string name="cardRecordDeliveryInPlace">Construit sur place</string>
@@ -9874,6 +9878,13 @@
     <string name="uiTaskFactsPriority">Priorité</string>
     <string name="uiTaskFactsProgress">Avancement</string>
     <string name="uiTaskFactsProject">Projet</string>
+    <string name="uiTaskFactsPullChecksFailed">vérifications échouées</string>
+    <string name="uiTaskFactsPullChecksPassed">vérifications réussies</string>
+    <string name="uiTaskFactsPullChecksRunning">vérifications en cours</string>
+    <string name="uiTaskFactsPullChecksUnread">vérifications pas encore lues</string>
+    <string name="uiTaskFactsPullCloses">la fusionner ferme la tâche</string>
+    <string name="uiTaskFactsPullMerged">fusionnée</string>
+    <string name="uiTaskFactsPullRequests">Demandes de tirage</string>
     <string name="uiTaskFactsReadDaysBefore">lu %1$s j avant</string>
     <string name="uiTaskFactsReadHoursBefore">lu %1$s h avant</string>
     <string name="uiTaskFactsReadJustBefore">lu juste avant</string>

@@ -1235,6 +1235,10 @@
     <string name="cardRecordChecking">Checking whether it started</string>
     <string name="cardRecordChildrenClosed">%1$s of %2$s closed</string>
     <string name="cardRecordCouldNotStart">Could not start. %1$s</string>
+    <string name="cardRecordDelivered">Delivered</string>
+    <string name="cardRecordDeliveredChecked">Checked</string>
+    <string name="cardRecordDeliveredStated">As stated</string>
+    <string name="cardRecordDeliveredUnread">Not read</string>
     <string name="cardRecordDelivery">Delivery</string>
     <string name="cardRecordDeliveryDirectPr">Pull request</string>
     <string name="cardRecordDeliveryInPlace">Built in place</string>
@@ -9570,6 +9574,13 @@
     <string name="uiTaskFactsPriority">Priority</string>
     <string name="uiTaskFactsProgress">Progress</string>
     <string name="uiTaskFactsProject">Project</string>
+    <string name="uiTaskFactsPullChecksFailed">checks failed</string>
+    <string name="uiTaskFactsPullChecksPassed">checks passed</string>
+    <string name="uiTaskFactsPullChecksRunning">checks running</string>
+    <string name="uiTaskFactsPullChecksUnread">checks not read yet</string>
+    <string name="uiTaskFactsPullCloses">merging it closes the task</string>
+    <string name="uiTaskFactsPullMerged">merged</string>
+    <string name="uiTaskFactsPullRequests">Pull requests</string>
     <string name="uiTaskFactsReadDaysBefore">read %1$sd before</string>
     <string name="uiTaskFactsReadHoursBefore">read %1$sh before</string>
     <string name="uiTaskFactsReadJustBefore">read just before</string>

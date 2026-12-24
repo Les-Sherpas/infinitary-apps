@@ -992,6 +992,10 @@
 "cardRecordChecking" = "جارٍ التحقق مما إذا كانت قد بدأت";
 "cardRecordChildrenClosed" = "أُغلق %1$@ من %2$@";
 "cardRecordCouldNotStart" = "تعذّر البدء. %1$@";
+"cardRecordDelivered" = "ما سُلّم";
+"cardRecordDeliveredChecked" = "تم التحقق";
+"cardRecordDeliveredStated" = "كما ذُكر";
+"cardRecordDeliveredUnread" = "لم يُقرأ";
 "cardRecordDelivery" = "التسليم";
 "cardRecordDeliveryDirectPr" = "طلب سحب";
 "cardRecordDeliveryInPlace" = "بناء في المكان";
@@ -8351,6 +8355,13 @@
 "uiTaskFactsPriority" = "الأولوية";
 "uiTaskFactsProgress" = "التقدّم";
 "uiTaskFactsProject" = "المشروع";
+"uiTaskFactsPullChecksFailed" = "فشلت الفحوصات";
+"uiTaskFactsPullChecksPassed" = "نجحت الفحوصات";
+"uiTaskFactsPullChecksRunning" = "الفحوصات قيد التشغيل";
+"uiTaskFactsPullChecksUnread" = "لم تُقرأ الفحوصات بعد";
+"uiTaskFactsPullCloses" = "دمجه يُغلق المهمة";
+"uiTaskFactsPullMerged" = "دُمج";
+"uiTaskFactsPullRequests" = "طلبات السحب";
 "uiTaskFactsReadDaysBefore" = "قُرئ قبل %1$@ ي";
 "uiTaskFactsReadHoursBefore" = "قُرئ قبل %1$@ س";
 "uiTaskFactsReadJustBefore" = "قُرئ قبل قليل";

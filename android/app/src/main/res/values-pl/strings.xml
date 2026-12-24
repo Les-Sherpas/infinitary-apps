@@ -1355,6 +1355,10 @@
     <string name="cardRecordChecking">Sprawdzanie, czy się uruchomiło</string>
     <string name="cardRecordChildrenClosed">Zamknięto %1$s z %2$s</string>
     <string name="cardRecordCouldNotStart">Nie udało się uruchomić. %1$s</string>
+    <string name="cardRecordDelivered">Dostarczono</string>
+    <string name="cardRecordDeliveredChecked">Sprawdzono</string>
+    <string name="cardRecordDeliveredStated">Jak podano</string>
+    <string name="cardRecordDeliveredUnread">Nie odczytano</string>
     <string name="cardRecordDelivery">Dostarczanie</string>
     <string name="cardRecordDeliveryDirectPr">Pull request</string>
     <string name="cardRecordDeliveryInPlace">Zbudowane bezpośrednio w folderze</string>
@@ -10178,6 +10182,13 @@
     <string name="uiTaskFactsPriority">Priorytet</string>
     <string name="uiTaskFactsProgress">Postęp</string>
     <string name="uiTaskFactsProject">Projekt</string>
+    <string name="uiTaskFactsPullChecksFailed">kontrole niezaliczone</string>
+    <string name="uiTaskFactsPullChecksPassed">kontrole zaliczone</string>
+    <string name="uiTaskFactsPullChecksRunning">kontrole trwają</string>
+    <string name="uiTaskFactsPullChecksUnread">kontroli jeszcze nie odczytano</string>
+    <string name="uiTaskFactsPullCloses">jego scalenie zamyka zadanie</string>
+    <string name="uiTaskFactsPullMerged">scalony</string>
+    <string name="uiTaskFactsPullRequests">Pull requesty</string>
     <string name="uiTaskFactsReadDaysBefore">odczyt %1$s d wcześniej</string>
     <string name="uiTaskFactsReadHoursBefore">odczyt %1$s godz. wcześniej</string>
     <string name="uiTaskFactsReadJustBefore">odczyt tuż przedtem</string>

@@ -228,11 +228,31 @@ export const BATCH_CHECK_WORDS = {
  * on a task with more than one, its state and the one whose merge closes it.
  */
 export const PULL_REQUEST_WORDS = {
-  label: "Pull requests",
-  merged: "merged",
-  checks: "checks",
-  closes: "merging it closes the task",
-} as const;
+  get label() {
+    return m.uiTaskFactsPullRequests();
+  },
+  get merged() {
+    return m.uiTaskFactsPullMerged();
+  },
+  /** An unmerged pull request's own checks, whole, since languages order and inflect the two words differently. */
+  checks: {
+    get green() {
+      return m.uiTaskFactsPullChecksPassed();
+    },
+    get red() {
+      return m.uiTaskFactsPullChecksFailed();
+    },
+    get pending() {
+      return m.uiTaskFactsPullChecksRunning();
+    },
+    get unread() {
+      return m.uiTaskFactsPullChecksUnread();
+    },
+  },
+  get closes() {
+    return m.uiTaskFactsPullCloses();
+  },
+};
 
 /**
  * What a change adds and deletes, as the fact strip's Lines cell says it

@@ -992,6 +992,10 @@
 "cardRecordChecking" = "Ověřuje se, zda se spustil";
 "cardRecordChildrenClosed" = "Uzavřeno %1$@ z %2$@";
 "cardRecordCouldNotStart" = "Nepodařilo se spustit. %1$@";
+"cardRecordDelivered" = "Doručeno";
+"cardRecordDeliveredChecked" = "Ověřeno";
+"cardRecordDeliveredStated" = "Podle sdělení";
+"cardRecordDeliveredUnread" = "Nenačteno";
 "cardRecordDelivery" = "Doručení";
 "cardRecordDeliveryDirectPr" = "Pull request";
 "cardRecordDeliveryInPlace" = "Sestaveno přímo ve složce";
@@ -8351,6 +8355,13 @@
 "uiTaskFactsPriority" = "Priorita";
 "uiTaskFactsProgress" = "Průběh";
 "uiTaskFactsProject" = "Projekt";
+"uiTaskFactsPullChecksFailed" = "kontroly selhaly";
+"uiTaskFactsPullChecksPassed" = "kontroly prošly";
+"uiTaskFactsPullChecksRunning" = "kontroly běží";
+"uiTaskFactsPullChecksUnread" = "kontroly zatím nenačteny";
+"uiTaskFactsPullCloses" = "jeho sloučení uzavře úkol";
+"uiTaskFactsPullMerged" = "sloučen";
+"uiTaskFactsPullRequests" = "Pull requesty";
 "uiTaskFactsReadDaysBefore" = "načteno %1$@ d předem";
 "uiTaskFactsReadHoursBefore" = "načteno %1$@ h předem";
 "uiTaskFactsReadJustBefore" = "načteno těsně předem";

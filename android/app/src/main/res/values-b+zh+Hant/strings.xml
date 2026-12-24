@@ -1175,6 +1175,10 @@
     <string name="cardRecordChecking">正在確認是否已開始</string>
     <string name="cardRecordChildrenClosed">已關閉 %1$s/%2$s</string>
     <string name="cardRecordCouldNotStart">無法開始。%1$s</string>
+    <string name="cardRecordDelivered">已交付</string>
+    <string name="cardRecordDeliveredChecked">已查證</string>
+    <string name="cardRecordDeliveredStated">依陳述</string>
+    <string name="cardRecordDeliveredUnread">未讀取</string>
     <string name="cardRecordDelivery">交付方式</string>
     <string name="cardRecordDeliveryDirectPr">Pull request</string>
     <string name="cardRecordDeliveryInPlace">就地建置</string>
@@ -9266,6 +9270,13 @@
     <string name="uiTaskFactsPriority">優先順序</string>
     <string name="uiTaskFactsProgress">進度</string>
     <string name="uiTaskFactsProject">專案</string>
+    <string name="uiTaskFactsPullChecksFailed">檢查未通過</string>
+    <string name="uiTaskFactsPullChecksPassed">檢查已通過</string>
+    <string name="uiTaskFactsPullChecksRunning">檢查執行中</string>
+    <string name="uiTaskFactsPullChecksUnread">尚未讀取檢查</string>
+    <string name="uiTaskFactsPullCloses">合併它會關閉任務</string>
+    <string name="uiTaskFactsPullMerged">已合併</string>
+    <string name="uiTaskFactsPullRequests">Pull request</string>
     <string name="uiTaskFactsReadDaysBefore">選擇前 %1$s 天讀取</string>
     <string name="uiTaskFactsReadHoursBefore">選擇前 %1$s 小時讀取</string>
     <string name="uiTaskFactsReadJustBefore">選擇前剛讀取</string>

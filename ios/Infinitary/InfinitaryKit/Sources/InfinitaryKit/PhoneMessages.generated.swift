@@ -1057,6 +1057,10 @@ public enum PhoneMessages {
     public static func `cardRecordChecking`() -> String { PhoneWords.format("cardRecordChecking", []) }
     public static func `cardRecordChildrenClosed`(`closed`: String, `total`: String) -> String { PhoneWords.format("cardRecordChildrenClosed", [`closed`, `total`]) }
     public static func `cardRecordCouldNotStart`(`reason`: String) -> String { PhoneWords.format("cardRecordCouldNotStart", [`reason`]) }
+    public static func `cardRecordDelivered`() -> String { PhoneWords.format("cardRecordDelivered", []) }
+    public static func `cardRecordDeliveredChecked`() -> String { PhoneWords.format("cardRecordDeliveredChecked", []) }
+    public static func `cardRecordDeliveredStated`() -> String { PhoneWords.format("cardRecordDeliveredStated", []) }
+    public static func `cardRecordDeliveredUnread`() -> String { PhoneWords.format("cardRecordDeliveredUnread", []) }
     public static func `cardRecordDelivery`() -> String { PhoneWords.format("cardRecordDelivery", []) }
     public static func `cardRecordDeliveryDirectPr`() -> String { PhoneWords.format("cardRecordDeliveryDirectPr", []) }
     public static func `cardRecordDeliveryInPlace`() -> String { PhoneWords.format("cardRecordDeliveryInPlace", []) }
@@ -8660,6 +8664,13 @@ public enum PhoneMessages {
     public static func `uiTaskFactsPriority`() -> String { PhoneWords.format("uiTaskFactsPriority", []) }
     public static func `uiTaskFactsProgress`() -> String { PhoneWords.format("uiTaskFactsProgress", []) }
     public static func `uiTaskFactsProject`() -> String { PhoneWords.format("uiTaskFactsProject", []) }
+    public static func `uiTaskFactsPullChecksFailed`() -> String { PhoneWords.format("uiTaskFactsPullChecksFailed", []) }
+    public static func `uiTaskFactsPullChecksPassed`() -> String { PhoneWords.format("uiTaskFactsPullChecksPassed", []) }
+    public static func `uiTaskFactsPullChecksRunning`() -> String { PhoneWords.format("uiTaskFactsPullChecksRunning", []) }
+    public static func `uiTaskFactsPullChecksUnread`() -> String { PhoneWords.format("uiTaskFactsPullChecksUnread", []) }
+    public static func `uiTaskFactsPullCloses`() -> String { PhoneWords.format("uiTaskFactsPullCloses", []) }
+    public static func `uiTaskFactsPullMerged`() -> String { PhoneWords.format("uiTaskFactsPullMerged", []) }
+    public static func `uiTaskFactsPullRequests`() -> String { PhoneWords.format("uiTaskFactsPullRequests", []) }
     public static func `uiTaskFactsReadDaysBefore`(`days`: String) -> String { PhoneWords.format("uiTaskFactsReadDaysBefore", [`days`]) }
     public static func `uiTaskFactsReadHoursBefore`(`hours`: String) -> String { PhoneWords.format("uiTaskFactsReadHoursBefore", [`hours`]) }
     public static func `uiTaskFactsReadJustBefore`() -> String { PhoneWords.format("uiTaskFactsReadJustBefore", []) }
@@ -9936,6 +9947,10 @@ extension PhoneWords {
         "cardRecordChecking": [],
         "cardRecordChildrenClosed": ["closed", "total"],
         "cardRecordCouldNotStart": ["reason"],
+        "cardRecordDelivered": [],
+        "cardRecordDeliveredChecked": [],
+        "cardRecordDeliveredStated": [],
+        "cardRecordDeliveredUnread": [],
         "cardRecordDelivery": [],
         "cardRecordDeliveryDirectPr": [],
         "cardRecordDeliveryInPlace": [],
@@ -17539,6 +17554,13 @@ extension PhoneWords {
         "uiTaskFactsPriority": [],
         "uiTaskFactsProgress": [],
         "uiTaskFactsProject": [],
+        "uiTaskFactsPullChecksFailed": [],
+        "uiTaskFactsPullChecksPassed": [],
+        "uiTaskFactsPullChecksRunning": [],
+        "uiTaskFactsPullChecksUnread": [],
+        "uiTaskFactsPullCloses": [],
+        "uiTaskFactsPullMerged": [],
+        "uiTaskFactsPullRequests": [],
         "uiTaskFactsReadDaysBefore": ["days"],
         "uiTaskFactsReadHoursBefore": ["hours"],
         "uiTaskFactsReadJustBefore": [],

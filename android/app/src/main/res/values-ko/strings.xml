@@ -1175,6 +1175,10 @@
     <string name="cardRecordChecking">시작됐는지 확인하는 중</string>
     <string name="cardRecordChildrenClosed">%2$s개 중 %1$s개 닫힘</string>
     <string name="cardRecordCouldNotStart">시작하지 못했어요. %1$s</string>
+    <string name="cardRecordDelivered">전달됨</string>
+    <string name="cardRecordDeliveredChecked">확인됨</string>
+    <string name="cardRecordDeliveredStated">밝힌 대로</string>
+    <string name="cardRecordDeliveredUnread">읽지 못함</string>
     <string name="cardRecordDelivery">전달 방식</string>
     <string name="cardRecordDeliveryDirectPr">끌어오기 요청</string>
     <string name="cardRecordDeliveryInPlace">그 자리에서 만듦</string>
@@ -9266,6 +9270,13 @@
     <string name="uiTaskFactsPriority">우선순위</string>
     <string name="uiTaskFactsProgress">진행</string>
     <string name="uiTaskFactsProject">프로젝트</string>
+    <string name="uiTaskFactsPullChecksFailed">검사 실패</string>
+    <string name="uiTaskFactsPullChecksPassed">검사 통과</string>
+    <string name="uiTaskFactsPullChecksRunning">검사 실행 중</string>
+    <string name="uiTaskFactsPullChecksUnread">검사를 아직 읽지 않음</string>
+    <string name="uiTaskFactsPullCloses">병합하면 작업이 닫힘</string>
+    <string name="uiTaskFactsPullMerged">병합됨</string>
+    <string name="uiTaskFactsPullRequests">끌어오기 요청</string>
     <string name="uiTaskFactsReadDaysBefore">%1$s일 전에 읽음</string>
     <string name="uiTaskFactsReadHoursBefore">%1$s시간 전에 읽음</string>
     <string name="uiTaskFactsReadJustBefore">직전에 읽음</string>

@@ -992,6 +992,10 @@
 "cardRecordChecking" = "Sprawdzanie, czy się uruchomiło";
 "cardRecordChildrenClosed" = "Zamknięto %1$@ z %2$@";
 "cardRecordCouldNotStart" = "Nie udało się uruchomić. %1$@";
+"cardRecordDelivered" = "Dostarczono";
+"cardRecordDeliveredChecked" = "Sprawdzono";
+"cardRecordDeliveredStated" = "Jak podano";
+"cardRecordDeliveredUnread" = "Nie odczytano";
 "cardRecordDelivery" = "Dostarczanie";
 "cardRecordDeliveryDirectPr" = "Pull request";
 "cardRecordDeliveryInPlace" = "Zbudowane bezpośrednio w folderze";
@@ -8351,6 +8355,13 @@
 "uiTaskFactsPriority" = "Priorytet";
 "uiTaskFactsProgress" = "Postęp";
 "uiTaskFactsProject" = "Projekt";
+"uiTaskFactsPullChecksFailed" = "kontrole niezaliczone";
+"uiTaskFactsPullChecksPassed" = "kontrole zaliczone";
+"uiTaskFactsPullChecksRunning" = "kontrole trwają";
+"uiTaskFactsPullChecksUnread" = "kontroli jeszcze nie odczytano";
+"uiTaskFactsPullCloses" = "jego scalenie zamyka zadanie";
+"uiTaskFactsPullMerged" = "scalony";
+"uiTaskFactsPullRequests" = "Pull requesty";
 "uiTaskFactsReadDaysBefore" = "odczyt %1$@ d wcześniej";
 "uiTaskFactsReadHoursBefore" = "odczyt %1$@ godz. wcześniej";
 "uiTaskFactsReadJustBefore" = "odczyt tuż przedtem";

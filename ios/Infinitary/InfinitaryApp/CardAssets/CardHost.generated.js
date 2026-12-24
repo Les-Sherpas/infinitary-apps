@@ -41669,6 +41669,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Could not start. ${reason}`;
   }
+  function cardRecordDelivered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما سُلّم`;
+      case "cs":
+        return `Doručeno`;
+      case "de":
+        return `Geliefert`;
+      case "es":
+        return `Entregado`;
+      case "fr":
+        return `Livré`;
+      case "ja":
+        return `届けた内容`;
+      case "ko":
+        return `전달됨`;
+      case "pl":
+        return `Dostarczono`;
+      case "pt-BR":
+        return `Entregue`;
+      case "ru":
+        return `Доставлено`;
+      case "vi":
+        return `Đã bàn giao`;
+      case "zh-Hans":
+        return `已交付`;
+      case "zh-Hant":
+        return `已交付`;
+      case "en-XA":
+        return `[Ðéļîṽéŕéð ~~~]`;
+      case "ar-XB":
+        return `‮Delivered‬`;
+    }
+    return `Delivered`;
+  }
+  function cardRecordDeliveredChecked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم التحقق`;
+      case "cs":
+        return `Ověřeno`;
+      case "de":
+        return `Geprüft`;
+      case "es":
+        return `Comprobado`;
+      case "fr":
+        return `Vérifié`;
+      case "ja":
+        return `確認済み`;
+      case "ko":
+        return `확인됨`;
+      case "pl":
+        return `Sprawdzono`;
+      case "pt-BR":
+        return `Verificado`;
+      case "ru":
+        return `Проверено`;
+      case "vi":
+        return `Đã kiểm tra`;
+      case "zh-Hans":
+        return `已核实`;
+      case "zh-Hant":
+        return `已查證`;
+      case "en-XA":
+        return `[Çĥéçķéð ~~~]`;
+      case "ar-XB":
+        return `‮Checked‬`;
+    }
+    return `Checked`;
+  }
+  function cardRecordDeliveredStated() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كما ذُكر`;
+      case "cs":
+        return `Podle sdělení`;
+      case "de":
+        return `Wie angegeben`;
+      case "es":
+        return `Según lo indicado`;
+      case "fr":
+        return `Comme indiqué`;
+      case "ja":
+        return `申告による`;
+      case "ko":
+        return `밝힌 대로`;
+      case "pl":
+        return `Jak podano`;
+      case "pt-BR":
+        return `Conforme informado`;
+      case "ru":
+        return `Как заявлено`;
+      case "vi":
+        return `Như đã nêu`;
+      case "zh-Hans":
+        return `据陈述`;
+      case "zh-Hant":
+        return `依陳述`;
+      case "en-XA":
+        return `[Åš šţáţéð ~~~]`;
+      case "ar-XB":
+        return `‮As stated‬`;
+    }
+    return `As stated`;
+  }
+  function cardRecordDeliveredUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُقرأ`;
+      case "cs":
+        return `Nenačteno`;
+      case "de":
+        return `Nicht gelesen`;
+      case "es":
+        return `Sin leer`;
+      case "fr":
+        return `Non lu`;
+      case "ja":
+        return `未取得`;
+      case "ko":
+        return `읽지 못함`;
+      case "pl":
+        return `Nie odczytano`;
+      case "pt-BR":
+        return `Não lido`;
+      case "ru":
+        return `Не прочитано`;
+      case "vi":
+        return `Chưa đọc được`;
+      case "zh-Hans":
+        return `未读取`;
+      case "zh-Hant":
+        return `未讀取`;
+      case "en-XA":
+        return `[Ñöţ ŕéáð ~~~]`;
+      case "ar-XB":
+        return `‮Not read‬`;
+    }
+    return `Not read`;
+  }
   function cardRecordDelivery() {
     switch (currentLanguage()) {
       case "ar":
@@ -285943,6 +286083,251 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Project`;
   }
+  function uiTaskFactsPullChecksFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت الفحوصات`;
+      case "cs":
+        return `kontroly selhaly`;
+      case "de":
+        return `Überprüfungen fehlgeschlagen`;
+      case "es":
+        return `comprobaciones fallidas`;
+      case "fr":
+        return `vérifications échouées`;
+      case "ja":
+        return `チェック失敗`;
+      case "ko":
+        return `검사 실패`;
+      case "pl":
+        return `kontrole niezaliczone`;
+      case "pt-BR":
+        return `verificações com falha`;
+      case "ru":
+        return `проверки не пройдены`;
+      case "vi":
+        return `các kiểm tra thất bại`;
+      case "zh-Hans":
+        return `检查未通过`;
+      case "zh-Hant":
+        return `檢查未通過`;
+      case "en-XA":
+        return `[çĥéçķš ƒáîļéð ~~~~~]`;
+      case "ar-XB":
+        return `‮checks failed‬`;
+    }
+    return `checks failed`;
+  }
+  function uiTaskFactsPullChecksPassed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجحت الفحوصات`;
+      case "cs":
+        return `kontroly prošly`;
+      case "de":
+        return `Überprüfungen erfolgreich`;
+      case "es":
+        return `comprobaciones superadas`;
+      case "fr":
+        return `vérifications réussies`;
+      case "ja":
+        return `チェック合格`;
+      case "ko":
+        return `검사 통과`;
+      case "pl":
+        return `kontrole zaliczone`;
+      case "pt-BR":
+        return `verificações aprovadas`;
+      case "ru":
+        return `проверки пройдены`;
+      case "vi":
+        return `các kiểm tra đã đạt`;
+      case "zh-Hans":
+        return `检查已通过`;
+      case "zh-Hant":
+        return `檢查已通過`;
+      case "en-XA":
+        return `[çĥéçķš þáššéð ~~~~~]`;
+      case "ar-XB":
+        return `‮checks passed‬`;
+    }
+    return `checks passed`;
+  }
+  function uiTaskFactsPullChecksRunning() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفحوصات قيد التشغيل`;
+      case "cs":
+        return `kontroly běží`;
+      case "de":
+        return `Überprüfungen laufen`;
+      case "es":
+        return `comprobaciones en curso`;
+      case "fr":
+        return `vérifications en cours`;
+      case "ja":
+        return `チェック実行中`;
+      case "ko":
+        return `검사 실행 중`;
+      case "pl":
+        return `kontrole trwają`;
+      case "pt-BR":
+        return `verificações em execução`;
+      case "ru":
+        return `проверки выполняются`;
+      case "vi":
+        return `các kiểm tra đang chạy`;
+      case "zh-Hans":
+        return `检查运行中`;
+      case "zh-Hant":
+        return `檢查執行中`;
+      case "en-XA":
+        return `[çĥéçķš ŕûññîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮checks running‬`;
+    }
+    return `checks running`;
+  }
+  function uiTaskFactsPullChecksUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُقرأ الفحوصات بعد`;
+      case "cs":
+        return `kontroly zatím nenačteny`;
+      case "de":
+        return `Überprüfungen noch nicht gelesen`;
+      case "es":
+        return `comprobaciones aún sin leer`;
+      case "fr":
+        return `vérifications pas encore lues`;
+      case "ja":
+        return `チェックをまだ読み取っていません`;
+      case "ko":
+        return `검사를 아직 읽지 않음`;
+      case "pl":
+        return `kontroli jeszcze nie odczytano`;
+      case "pt-BR":
+        return `verificações ainda não lidas`;
+      case "ru":
+        return `проверки ещё не прочитаны`;
+      case "vi":
+        return `chưa đọc các kiểm tra`;
+      case "zh-Hans":
+        return `尚未读取检查`;
+      case "zh-Hant":
+        return `尚未讀取檢查`;
+      case "en-XA":
+        return `[çĥéçķš ñöţ ŕéáð ýéţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮checks not read yet‬`;
+    }
+    return `checks not read yet`;
+  }
+  function uiTaskFactsPullCloses() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دمجه يُغلق المهمة`;
+      case "cs":
+        return `jeho sloučení uzavře úkol`;
+      case "de":
+        return `Zusammenführen schließt die Aufgabe`;
+      case "es":
+        return `fusionarla cierra la tarea`;
+      case "fr":
+        return `la fusionner ferme la tâche`;
+      case "ja":
+        return `マージするとタスクが終了します`;
+      case "ko":
+        return `병합하면 작업이 닫힘`;
+      case "pl":
+        return `jego scalenie zamyka zadanie`;
+      case "pt-BR":
+        return `mesclá-la encerra a tarefa`;
+      case "ru":
+        return `его слияние закроет задачу`;
+      case "vi":
+        return `gộp nó sẽ đóng tác vụ`;
+      case "zh-Hans":
+        return `合并它会关闭任务`;
+      case "zh-Hant":
+        return `合併它會關閉任務`;
+      case "en-XA":
+        return `[ɱéŕĝîñĝ îţ çļöšéš ţĥé ţášķ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮merging it closes the task‬`;
+    }
+    return `merging it closes the task`;
+  }
+  function uiTaskFactsPullMerged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج`;
+      case "cs":
+        return `sloučen`;
+      case "de":
+        return `zusammengeführt`;
+      case "es":
+        return `fusionada`;
+      case "fr":
+        return `fusionnée`;
+      case "ja":
+        return `マージ済み`;
+      case "ko":
+        return `병합됨`;
+      case "pl":
+        return `scalony`;
+      case "pt-BR":
+        return `mesclada`;
+      case "ru":
+        return `слит`;
+      case "vi":
+        return `đã gộp`;
+      case "zh-Hans":
+        return `已合并`;
+      case "zh-Hant":
+        return `已合併`;
+      case "en-XA":
+        return `[ɱéŕĝéð ~~]`;
+      case "ar-XB":
+        return `‮merged‬`;
+    }
+    return `merged`;
+  }
+  function uiTaskFactsPullRequests() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلبات السحب`;
+      case "cs":
+        return `Pull requesty`;
+      case "de":
+        return `Pull Requests`;
+      case "es":
+        return `Solicitudes de incorporación de cambios`;
+      case "fr":
+        return `Demandes de tirage`;
+      case "ja":
+        return `プルリクエスト`;
+      case "ko":
+        return `끌어오기 요청`;
+      case "pl":
+        return `Pull requesty`;
+      case "pt-BR":
+        return `Solicitações de pull`;
+      case "ru":
+        return `Пул-реквесты`;
+      case "vi":
+        return `Pull request`;
+      case "zh-Hans":
+        return `拉取请求`;
+      case "zh-Hant":
+        return `Pull request`;
+      case "en-XA":
+        return `[Þûļļ ŕéǫûéšţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Pull requests‬`;
+    }
+    return `Pull requests`;
+  }
   function uiTaskFactsReadDaysBefore(input2) {
     const days = input2.days;
     switch (currentLanguage()) {
@@ -295141,6 +295526,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRecordChecking,
     cardRecordChildrenClosed,
     cardRecordCouldNotStart,
+    cardRecordDelivered,
+    cardRecordDeliveredChecked,
+    cardRecordDeliveredStated,
+    cardRecordDeliveredUnread,
     cardRecordDelivery,
     cardRecordDeliveryDirectPr,
     cardRecordDeliveryInPlace,
@@ -301524,6 +301913,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiTaskFactsPriority,
     uiTaskFactsProgress,
     uiTaskFactsProject,
+    uiTaskFactsPullChecksFailed,
+    uiTaskFactsPullChecksPassed,
+    uiTaskFactsPullChecksRunning,
+    uiTaskFactsPullChecksUnread,
+    uiTaskFactsPullCloses,
+    uiTaskFactsPullMerged,
+    uiTaskFactsPullRequests,
     uiTaskFactsReadDaysBefore,
     uiTaskFactsReadHoursBefore,
     uiTaskFactsReadJustBefore,
@@ -302627,6 +303023,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRecordChecking": [],
     "cardRecordChildrenClosed": ["closed", "total"],
     "cardRecordCouldNotStart": ["reason"],
+    "cardRecordDelivered": [],
+    "cardRecordDeliveredChecked": [],
+    "cardRecordDeliveredStated": [],
+    "cardRecordDeliveredUnread": [],
     "cardRecordDelivery": [],
     "cardRecordDeliveryDirectPr": [],
     "cardRecordDeliveryInPlace": [],
@@ -309010,6 +309410,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiTaskFactsPriority": [],
     "uiTaskFactsProgress": [],
     "uiTaskFactsProject": [],
+    "uiTaskFactsPullChecksFailed": [],
+    "uiTaskFactsPullChecksPassed": [],
+    "uiTaskFactsPullChecksRunning": [],
+    "uiTaskFactsPullChecksUnread": [],
+    "uiTaskFactsPullCloses": [],
+    "uiTaskFactsPullMerged": [],
+    "uiTaskFactsPullRequests": [],
     "uiTaskFactsReadDaysBefore": ["days"],
     "uiTaskFactsReadHoursBefore": ["hours"],
     "uiTaskFactsReadJustBefore": [],

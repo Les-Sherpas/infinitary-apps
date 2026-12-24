@@ -1,3 +1,4 @@
+import { inLanguage } from "@shared/i18n/current";
 import { modelNames } from "@shared/modelDisplayName";
 import { TASK_FACTS, taskFactsOf } from "@shared/taskFacts";
 import type { TaskDetail } from "@shared/tasks";
@@ -111,6 +112,44 @@ const task = {
 const modelName = modelNames([
   { provider: "openrouter", id: "google/gemini-3-pro-image", label: "Google: Nano Banana Pro" },
 ]);
+
+// INF-17283: "In every language, the desktop task record's Delivered row and
+// Pull requests row show their labels and their fixed words in that language."
+it("words the Pull requests row's label and each line in the window's language", () => {
+  const url = "https://github.com/demo/repo/pull";
+  const several = {
+    ...task,
+    delivery: {
+      ...task.delivery,
+      pullRequests: [
+        { number: 51, url: `${url}/51`, ci: "green", merged: true },
+        { number: 52, url: `${url}/52`, ci: "green" },
+        { number: 53, url: `${url}/53`, ci: "red" },
+        { number: 54, url: `${url}/54` },
+        { number: 57, url: `${url}/57`, ci: "pending", closes: true },
+      ],
+    },
+  } as TaskDetail;
+  const html = inLanguage("de", () =>
+    renderToStaticMarkup(
+      <TaskFactRows facts={taskFactsOf(several, modelName)} omitStrip pullRequests />,
+    ),
+  );
+  const labels: string[] = [];
+  const lines: string[][] = [];
+  walk(parseDocument(html) as unknown as Node, (node) => {
+    if (node.attribs?.["data-task-fact-label"] !== undefined) labels.push(textOf(node));
+    if (node.attribs?.["data-task-pull-request"]) lines.push((node.children ?? []).map(textOf));
+  });
+  expect(labels).toContain("Pull Requests");
+  expect(lines).toEqual([
+    ["#51", "zusammengeführt"],
+    ["#52", "Überprüfungen erfolgreich"],
+    ["#53", "Überprüfungen fehlgeschlagen"],
+    ["#54", "Überprüfungen noch nicht gelesen"],
+    ["#57", "Überprüfungen laufen", "Zusammenführen schließt die Aufgabe"],
+  ]);
+});
 
 describe("one task's facts on the crew summary and the task record", () => {
   it("are the same values, the record adding the details the summary leaves out, its fact strip after its rows", () => {

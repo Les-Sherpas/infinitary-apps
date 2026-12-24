@@ -1175,6 +1175,10 @@
     <string name="cardRecordChecking">開始したか確認中</string>
     <string name="cardRecordChildrenClosed">%2$s件中%1$s件終了</string>
     <string name="cardRecordCouldNotStart">開始できませんでした。%1$s</string>
+    <string name="cardRecordDelivered">届けた内容</string>
+    <string name="cardRecordDeliveredChecked">確認済み</string>
+    <string name="cardRecordDeliveredStated">申告による</string>
+    <string name="cardRecordDeliveredUnread">未取得</string>
     <string name="cardRecordDelivery">届け方</string>
     <string name="cardRecordDeliveryDirectPr">プルリクエスト</string>
     <string name="cardRecordDeliveryInPlace">その場で作成</string>
@@ -9266,6 +9270,13 @@
     <string name="uiTaskFactsPriority">優先度</string>
     <string name="uiTaskFactsProgress">進捗</string>
     <string name="uiTaskFactsProject">プロジェクト</string>
+    <string name="uiTaskFactsPullChecksFailed">チェック失敗</string>
+    <string name="uiTaskFactsPullChecksPassed">チェック合格</string>
+    <string name="uiTaskFactsPullChecksRunning">チェック実行中</string>
+    <string name="uiTaskFactsPullChecksUnread">チェックをまだ読み取っていません</string>
+    <string name="uiTaskFactsPullCloses">マージするとタスクが終了します</string>
+    <string name="uiTaskFactsPullMerged">マージ済み</string>
+    <string name="uiTaskFactsPullRequests">プルリクエスト</string>
     <string name="uiTaskFactsReadDaysBefore">%1$s日前に取得</string>
     <string name="uiTaskFactsReadHoursBefore">%1$s時間前に取得</string>
     <string name="uiTaskFactsReadJustBefore">直前に取得</string>
