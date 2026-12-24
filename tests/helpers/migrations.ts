@@ -18,6 +18,8 @@ export const ALL_VERSIONS = Array.from({ length: DATABASE_VERSION }, (_, index) 
  * optional query indexes over its columns (INF-2061's statement check).
  */
 export const REVERSE_MIGRATION_102 =
+  // Your asks' index (docs/task-board.md) reads followed and taken_back_at, so it goes before either column.
+  "DROP INDEX IF EXISTS captain_asks_followed_newest; " +
   // Taking back a message (docs/task-capture.md) is newer than both historical schemas.
   "DROP INDEX IF EXISTS captain_asks_correction_of; ALTER TABLE captain_asks DROP COLUMN correction_of; ALTER TABLE captain_asks DROP COLUMN taken_back_at; " +
   // Neither historical schema has the later reply attribution columns.
