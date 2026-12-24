@@ -344,7 +344,7 @@ export type CrewSupervisorOptions = {
     input: import("../storage/taskSelection").TaskSelectionInput,
   ) => Promise<import("../storage/taskSelection").TaskSelection>;
   /**
-   * The usage ledger's rows inside a review window (`UsageStore.windowUsage`),
+   * A review window's token use from the usage ledger (`UsageStore.windowUsage`),
    * read off the main thread where the record process runs.
    */
   windowUsage?: import("../tasks/taskQuery").TaskQueryReach["windowUsage"];

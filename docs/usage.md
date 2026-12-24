@@ -186,7 +186,8 @@ The process answers the summary's and Wrapped's models by their recorded ids, an
 Settings → Intelligence's cost limit row counts its recent task families there too (`appCostLimitView`, `src/core/storage/homeUsage.ts`; "The cost limit"): the count reads every ledger record of the last 30 days, so on the main thread a long record held the window with each read (issue #1144).
 It reads the ledger itself, not the daily totals, since its 30 days are a rolling window rather than whole local days, so it needs no fold first; the core passes the limit and the window's first moment, and a read the process fails counts on the main thread, so a saved limit still answers with its count.
 A host with no record process runs these reads on the main thread.
-A crewmate's review window read of token use (`UsageStore.windowUsage`, `docs/axi-commands.md`, "Reading a review window") runs there too: it reads the ledger rows dated inside the window, grouped by task and model, not the daily totals, since a window starts and ends at any moment of a day.
+A crewmate's review window read of token use (`windowUsage`, `src/core/storage/windowUsage.ts`; `docs/axi-commands.md`, "Reading a review window") runs there too: it reads the ledger rows dated inside the window, grouped by task and model, not the daily totals, since a window starts and ends at any moment of a day.
+It also sums the window by project, rule and model there, reading each task's project and first run note in one statement each (`firstRunsOf`, `src/core/storage/runTasks.ts`), so only a page's own rows and the totals reach the main thread.
 
 ## The summary
 

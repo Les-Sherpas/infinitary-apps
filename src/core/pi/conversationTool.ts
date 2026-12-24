@@ -144,6 +144,6 @@ export const CONVERSATION_TOOL = crewmateTool({
         );
       };
       const fitted = page.rounds.map((round) => roundThatFits(round, (alone) => draw(1, [alone])));
-      return { text: packWindowPage(fitted.length, (count) => draw(count, fitted)).text };
+      return { text: (await packWindowPage(fitted.length, (count) => draw(count, fitted))).text };
     }),
 });
