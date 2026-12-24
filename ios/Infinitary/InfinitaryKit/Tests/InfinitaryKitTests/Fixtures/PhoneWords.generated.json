@@ -1291,6 +1291,7 @@
   {"said":{"m":"cardWhyOnlyYou","a":{"reason":"‹reason›"}},"words":"Why only you: ‹reason›"},
   {"said":{"m":"cardWordingAfter"},"words":"Proposed wording"},
   {"said":{"m":"cardWordingBefore"},"words":"Current wording"},
+  {"said":{"m":"cardWorkingCueLabel"},"words":"Crewmate working, show its conversation"},
   {"said":{"m":"closeYourFirstMate","a":{"sentence":"‹sentence›"}},"words":"Your first mate: “‹sentence›”"},
   {"said":{"m":"closedDropped","a":{"key":"‹key›"}},"words":"‹key› dropped"},
   {"said":{"m":"closedFinished","a":{"key":"‹key›"}},"words":"‹key› finished"},

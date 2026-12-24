@@ -875,5 +875,6 @@
   "cardUseSavedResets": "Utiliser les réinitialisations enregistrées d’office",
   "cardWhyOnlyYou": "Pourquoi vous seul : {reason}",
   "cardWordingAfter": "Formulation proposée",
-  "cardWordingBefore": "Formulation actuelle"
+  "cardWordingBefore": "Formulation actuelle",
+  "cardWorkingCueLabel": "Équipier au travail, afficher sa conversation"
 }

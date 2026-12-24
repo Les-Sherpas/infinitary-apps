@@ -1448,6 +1448,7 @@
     <string name="cardWhyOnlyYou">为什么只能由你完成：%1$s</string>
     <string name="cardWordingAfter">建议措辞</string>
     <string name="cardWordingBefore">当前措辞</string>
+    <string name="cardWorkingCueLabel">船员正在处理，显示其对话</string>
     <string name="closeYourFirstMate">你的大副：“%1$s”</string>
     <string name="closedDropped">%1$s 已放弃</string>
     <string name="closedFinished">%1$s 已完成</string>

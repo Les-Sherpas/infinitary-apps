@@ -1217,6 +1217,7 @@
 "cardWhyOnlyYou" = "あなたにしかできない理由：%1$@";
 "cardWordingAfter" = "提案する文言";
 "cardWordingBefore" = "現在の文言";
+"cardWorkingCueLabel" = "乗組員が作業中、会話を表示";
 "closeYourFirstMate" = "一等航海士：「%1$@」";
 "closedDropped" = "%1$@ 取りやめ";
 "closedFinished" = "%1$@ 完了";

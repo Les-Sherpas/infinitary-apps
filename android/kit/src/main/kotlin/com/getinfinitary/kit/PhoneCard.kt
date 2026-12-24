@@ -197,6 +197,19 @@ class PhoneCard private constructor(val value: JsonObject) {
         return taskActivity == "running" || taskActivity == "starting"
     }
 
+    /**
+     * INF-16612: the working row at the foot of a card its task's crewmate answers, while that crewmate's turn runs and
+     * nobody has written under the card yet, so no latest line says it works, as the iPhone's
+     * `workingBeforeThread(taskActivity:messages:)` and the Mac's `cardWorkingSign` read it. A first mate card shows none:
+     * the message box's mark says the first mate works.
+     */
+    fun workingBeforeThread(taskActivity: String?, messages: Int): Boolean {
+        if (isPast || messages != 0 || value["replies"] == JsonPrimitive(false) || taskId == null) return false
+        if (author == "firstmate" || value["answeredBy"].text == "firstmate") return false
+        val crewmateAnswers = author == "crewmate" || value["answeredBy"].text == "crewmate"
+        return crewmateAnswers && working(firstmateBusy = false, taskActivity = taskActivity)
+    }
+
     /** The task whose activity says whether its author works: none for the first mate's own card (INF-2714). */
     val workTaskId: String? get() = if (isFirstmateOwn) null else taskId ?: reviewTaskId
 
