@@ -1,0 +1,8 @@
+{
+  "exclusions": [
+    {
+      "id": "conversations-open-own-turn",
+      "reason": "Shortens a pause of one to three seconds when the app starts with many finished jobs, or when a computer with many running tasks comes back: the crew's conversations open again one per turn of the main thread. The same conversations open, with the same words in the same order, so nothing new reaches a person."
+    }
+  ]
+}

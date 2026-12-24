@@ -110,6 +110,8 @@ export type Placed = {
   replays: CallLine[];
   /** The existing event lane waits for adopting report callbacks to commit. */
   replaying?: Promise<void>;
+  /** The newest reopen's answer being taken, on a turn of its own: events that computer sends after it wait. */
+  taking?: Promise<void>;
   /** It was caught up the last time the lane was let go. */
   released: boolean;
   /** Close was asked of the computer, and answered. */

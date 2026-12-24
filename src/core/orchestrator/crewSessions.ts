@@ -29,6 +29,7 @@ import {
   conversationWorking,
   keepsClient,
 } from "../session/conversationRules";
+import { onConversationTurn } from "../session/conversationTurns";
 import { OpenReads } from "../session/openReads";
 import {
   LOCAL_MACHINE_ID,
@@ -776,7 +777,15 @@ export class CrewSessions {
     if (ran) return ran.then(() => this.core.tasks.get(taskId) ?? this.resumeTask(taskId));
     const open = () =>
       openOnLane(this.core, taskId, { move, restart }, (m, r) => this.openResumed(taskId, m, r));
-    const resuming = opening ? opening.then(open, open) : open();
+    // A start or a computer coming back asks for many plain resumes at once;
+    // a move or a restart registers its crewmate before this returns.
+    const resuming = opening
+      ? opening.then(open, open)
+      : replaces
+        ? open()
+        : onConversationTurn(() =>
+            this.core.disposed() ? Promise.reject(new Error("This computer is stopping.")) : open(),
+          );
     this.resuming.set(taskId, resuming);
     const opened = () => {
       if (this.resuming.get(taskId) === resuming) this.resuming.delete(taskId);
@@ -1093,6 +1102,9 @@ export class CrewSessions {
         cause: caught,
       });
     }
+    // Conversations asked for together open together: each is checked, taken
+    // and given its lane's words on a turn of its own.
+    await onConversationTurn(async () => {});
     // The conversation takes no words until it is accepted: no steer, lane
     // sweep or turn reaches it before (`task.session` is unset). One that is
     // not accepted, or whose check failed, is let go with its runtime.

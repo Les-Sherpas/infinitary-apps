@@ -1141,6 +1141,7 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
 - **Back in reach.**
   The home reads the computer's roster first: a closed record's conversation is closed there, a conversation that computer lost to a restart is opened there again from its record, a turn this Mac does not follow is followed, and the orders it could not ask go now under their own ids.
   A task is caught up once the home has every event its roster counted; its lane then goes on, with any row a restart here left in flight that no turn there took.
+  Tasks caught up together go on one lane per turn of the main thread, and conversations that open or reopen together are taken one per turn (`onConversationTurn`), so a computer with many running tasks coming back never holds the window for all of them; that computer's events for a conversation it reopened wait until the reopen's answer is taken.
   A task the home was adopting (`adoptPlaced`) or opening again (a reopen after a restart, an outside-data deletion or a turn's end) is not caught up until that open settles.
   When an adoption opens it, or its reopen at a turn's end settles, its lane goes on, so a message sent meanwhile never waits for a later sweep; that sweep puts back no row in flight, because the sweep that asked for the open may still be delivering it.
 - **Whether a turn works there.**
