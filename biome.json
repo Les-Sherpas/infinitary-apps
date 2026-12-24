@@ -637,6 +637,7 @@
         "!src/core/folderMove/takeOver.integration.test.ts",
         "!src/core/homeMove/arrivedRefs.test.ts",
         "!src/core/homeMove/arriveSteps.test.ts",
+        "!src/core/homeMove/copyingGit.test.ts",
         "!src/core/homeMove/devicesReach.test.ts",
         "!src/core/homeMove/homeMove.test.ts",
         "!src/core/homeMove/moveReach.test.ts",
