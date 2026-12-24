@@ -928,10 +928,10 @@ export class Shell {
     if (shown) {
       const { view } = shown;
       return {
-        fetch: (fileName: string) => view.picture(fileName),
+        fetch: (fileName: string) => view.pictures.picture(fileName),
         fetchMedia: (fileName: string, offset: number, length: number) =>
-          view.recordingPiece(fileName, offset, length),
-        fetchTypeface: (fileName: string) => view.typeface(fileName),
+          view.pictures.recordingPiece(fileName, offset, length),
+        fetchTypeface: (fileName: string) => view.pictures.typeface(fileName),
       };
     }
     if (mode?.kind === "beside") return { root: mode.beside.crewmatesDir() };
