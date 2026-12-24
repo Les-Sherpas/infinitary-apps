@@ -45,6 +45,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | batch (your approved changes, combined) | lot | Masculine; "groupée" stays the adjective of the pull request and its check. |
 | batched pull request | demande de tirage groupée | |
 | borderless (a game's display mode) | sans bordure | As games name it in their display settings. |
+| bot (a Discord bot) | bot | Masculine, « le bot »; Discord's own French word. |
 | branch | branche | |
 | bring up to date | mettre à jour | "l’aura mise à jour"; never "rebaser" and never "conflit". |
 | builder (the crewmate whose change a review reads) | constructeur | The crewmate whose change a review reads; "le fournisseur du constructeur". |
@@ -243,6 +244,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | saved reset (a provider's, refills the allowance) | réinitialisation enregistrée | ChatGPT's saved resets for Codex; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | Secrets approvals (the phone's Settings row) | Approbations des secrets | Under This phone. |
 | send back (a change out of a batch) | renvoyer | "Renvoyer avec un motif". |
+| server (a Discord server) | serveur | Discord's own French word; its channels are « salons ». |
 | server, address (a custom API's) | serveur, adresse | Said only where English names the person's own server and its address. |
 | session, transcript (never said) | conversation | |
 | Set by your organization | Défini par votre organisation | Settings → General's heading on a managed computer. |
@@ -279,6 +281,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | This phone, This iPad (the phone's Settings side) | Ce téléphone; Cet iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | fil | |
 | token (a custom API's sign-in token) | jeton | "Commande de jeton"; the same word as billable model tokens. |
+| token (a Discord bot's) | jeton | « le jeton du bot », the person copies it with Discord's Reset Token button, which stays English. |
 | token, OAuth, credential (never said) | connexion, clé | "jetons" appears only for billable model tokens, as English "tokens" does. |
 | top bar | barre du haut | |
 | turn (one answer a model serves) | tour | « servir ce tour ». |

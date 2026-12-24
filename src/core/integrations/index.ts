@@ -44,6 +44,11 @@ export {
 } from "./outsideDataFiles";
 export { FIRSTMATE_READER, OutsideReads } from "./outsideReads";
 export { type PanelAskLine, PanelAsks } from "./panelAsks";
+export {
+  DISCORD_BROKER,
+  type DiscordBinding,
+  discordIntegration,
+} from "./providers/discord/discordIntegration";
 export { forgeHostIntegration, forgeIntegrationId } from "./providers/forgeHosts";
 export {
   type GithubIntegrationGateway,

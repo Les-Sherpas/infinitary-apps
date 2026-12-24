@@ -276,7 +276,7 @@ The integration's actions keep their own approvals ("The rules").
 A run without Secrets, such as a computer with no system secret store, keeps no key, so a kind that needs one cannot sign in there.
 A key the binding holds in memory, such as an access key, is replaced by "[a kept key]" in every answer and refusal that leaves the service (`IntegrationBinding.redact`), so a place that echoes it back cannot pass it to a caller.
 Removing an integration forgets its key in Secrets.
-No kind takes a key typed into its row: the row has no key fields, and the older request that set one, `inf:integrations:secret`, refuses every slot.
+No kind takes a key typed into its row except a signed-out Discord row, which takes its bot's new token in a field under it through `inf:integrations:discord` ("Discord"); the older request that set a key, `inf:integrations:secret`, refuses every slot.
 An MCP server's keys move into Secrets too, and its Runs line keeps only references to them ("MCP servers").
 
 ## GitHub
@@ -525,6 +525,46 @@ A row already signed out asks X for nothing, not even a renewal, until the perso
 A 429 holds the row's look for X's `Retry-After`, or until its `x-rate-limit-reset`, or a minute when it gives neither, and a look before then fails without reaching X, so its rule keeps its place.
 A 402 fails the look with the words an X call says when the credits ran out and marks the row (`outOfCredits`), so the rule keeps its place; the next look that goes through clears the mark.
 X refusing the key renews it once, and a refusal after that turns the row signed out; any other refusal fails the look with X's own title for it.
+
+## Discord
+
+Discord connects through a bot the person makes in Discord's Developer Portal, `https://discord.com/developers/applications`: one row of kind `discord` per bot, covering every server the bot is in (`src/shared/discord.ts`, `src/core/integrations/providers/discord/`).
+A second bot is another row; the rows take the kind's name, and the bot's name beside it while two rows share it ("Several accounts"), since the row's account is the bot's name.
+Settings offers the Discord chip beside Slack's and X's while the home lists Discord as addable, which a home lists only to a view that lists the `discord-integration` change; it opens Discord's setup in the MCP form's place (`DiscordSetup.tsx`):
+
+1. Open the Developer Portal, sign in to Discord, press New Application and name it.
+2. On the application's Bot page, turn on Message Content Intent and turn Public Bot off.
+3. Press Reset Token and paste the token; it goes only to the home, which keeps it in Secrets as "<bot name> bot token", leaving out a final "bot" the name already has, and never answers it back (`inf:integrations:discord`).
+4. Connect checks the token with `GET /users/@me` and `GET /applications/@me`, which answer the bot's name, the application's id and its owner, and `GET /users/@me/guilds` for its servers; Discord refusing the token adds nothing and says so.
+5. The setup then offers Add to a server, the invite link `https://discord.com/oauth2/authorize?client_id=<application>&scope=bot&permissions=309237763136`, saying that adding a bot needs the Manage Server permission there, and Check now, which lists the servers it is in.
+
+The invite asks for eight permissions alone (`DISCORD_PERMISSION_BITS`): View Channels, Read Message History, Send Messages, Send Messages in Threads, Create Public Threads, Add Reactions, Embed Links and Attach Files.
+Moderation, roles, channel and server settings, invites, webhooks and voice are off the invite and off the action table.
+Message Content Intent is read from the application's flags (`1 << 18` or `1 << 19`); while it is off the setup and the row say messages arrive without their words, with a button to the Bot page.
+Before Connect the setup says the bot posts under its own name, reads only the channels a server lets it into, that Discord reviews a bot more than 10,000 people can see before it may keep reading the words of messages, and that Discord forbids using those words to train an AI model without its permission while the AI provider's own terms decide what it trains on.
+
+"You" is the application's owner, as `GET /applications/@me` names them; an application a Discord team owns lists its members on the row, which asks which member is the person, and a send to the person's direct messages is refused until they choose.
+Every request with the token goes through the `discord-bot` broker (`DISCORD_BROKER`), which adds `Authorization: Bot <token>` to one checked request to `https://discord.com/api/v10/` at a time, with Discord's `DiscordBot (…)` User-Agent; the binding never reads the token back.
+The guarded fetch reaches only `https://discord.com/api/v10/` and, for an attachment, `https://cdn.discordapp.com/`, which is fetched without the token.
+
+The row's actions are a fixed table (`DISCORD_ACTIONS`):
+
+- Reads: list the servers; list the channels the bot can see in a server, worked out from the server's roles and each channel's overwrites; read a channel's or thread's messages before, after or around one, up to 100; read one message by its link; search a server's messages by words, author, mention, channel, what they have, and before or after; list a server's active threads or a channel's archived ones; read a member; list a channel's pins; and save an attachment as a file (`delivers: "file"`).
+- Sends: a message to a channel, a thread or the person's direct messages, up to 2,000 characters, optionally as a reply; and start a thread, or a post in a forum.
+- Changes: add a reaction; edit the bot's own message; and delete the bot's own message, which is destructive.
+
+A send's yes covers the one channel it names (`discordChannelScope`), the person's direct messages being one place; a delete's yes covers only that exact call, so nothing lasts beyond it.
+Every post sends `allowed_mentions` with `parse: []`, so it pings only the members its `ping` names, and never @everyone, @here or a role, and a reply never pings its author.
+Answers are fenced as `discord-data`; Discord's Developer Policy sets no number of days, so they are kept for no days as Slack's are, with no sweep.
+A 429 holds that route on that row for Discord's `retry_after`, or a minute, and a global 429 the whole row; a call in the hold fails without reaching Discord.
+A 401 signs the row out at once: nothing is sent until a new token for the same application is pasted on the row.
+A 403 answers Discord's code and words and names the permissions the action needs there; a direct message's says instead that the person shares no server with the bot or turned off direct messages from that server's members, which no permission changes.
+Discord's messages do not name their server, so a message's link takes it from the link the call gave, or from its channel, read once per channel (`GET /channels/<channel>`); a message whose server Discord did not say has no link.
+The row's `about` says a link's shape, `https://discord.com/channels/<server>/<channel>/<message>` with `@me` for direct messages, that a thread's link is its own channel, and that posts show under the bot's name.
+Removing the row forgets the token in Secrets, and Settings says the token works until the person resets it or deletes the application in the Developer Portal.
+The first mate's `integration-add` with kind `discord` puts up a card whose click opens the setup (`settingsItem` `discord`); it never takes a token.
+A development or end-to-end run may set `INFINITARY_DISCORD_URL`, which the binding reaches in Discord's place, its `/api/v10/` and `/attachments/`; a packaged app ignores it.
+The phone gets nothing new: both phone apps read a row's kind as a string and list only Google's rows of their own, so a Discord row is not shown there.
 
 ## An MCP server's events
 

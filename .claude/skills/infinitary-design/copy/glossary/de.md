@@ -48,6 +48,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | batch check | Sammelprüfung | The checks of a batch of approved changes, run together. |
 | batched pull request | gebündelter Pull Request | |
 | borderless (a game's display mode) | randlos | As games name it in their display settings. |
+| bot (a Discord bot) | Bot | Masculine, „der Bot“, „Discord-Bot“; Discord's own word. |
 | branch | Branch | Masculine; "main branch" is "Hauptbranch". |
 | bring up to date | auf den neuesten Stand bringen | Replaces rebase and conflict; "kollidiert mit neuerer Arbeit" says what happened. |
 | builder (the crewmate whose change a review reads) | Ersteller | The crewmate whose change a review reads; "der Anbieter des Erstellers". |
@@ -245,6 +246,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Secrets | Geheimnisse | As GitHub's German docs name secrets. |
 | Secrets approvals (the phone's Settings row) | Geheimnisfreigaben | Under This phone. |
 | send back (a change out of a batch) | zurückschicken | "Mit Begründung zurückschicken"; the change "geht zurück" to its crewmate. |
+| server (a Discord server) | Server | Masculine, plural „Server“; Discord's own German word. |
 | Set by your organization (Settings → General) | Von deiner Organisation festgelegt |  |
 | Settings | Einstellungen | Plural, so "Die Einstellungen sind offen". |
 | sign-in / sign in | Anmeldung / anmelden | "sich erneut anmelden". |
@@ -281,6 +283,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | this computer | dieser Computer | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Dieses Telefon; Dieses iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | Verlauf | |
+| token (a Discord bot's) | Token | Neuter, „das Bot-Token“; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | Token | Neuter ("das Token"); only in the custom API form, plural "Tokens" for counted model tokens. |
 | top bar | obere Leiste | |
 | turn (one answer a model serves) | Durchgang | „diesen Durchgang übernehmen“; kept apart from a run (Lauf). |

@@ -139,6 +139,10 @@ export const MCP_OWN_APPS = contractChange("mcp-own-app");
 export const MCP_OWN_APP_TOKEN_HOST = contractChange("mcp-own-app-token-host");
 /** X's row: its credits line and a second row's kept app (`x-integration.md`). */
 export const X_INTEGRATION = contractChange("x-integration");
+/** Discord's kind, its rows and its setup's request (`discord-integration.md`). */
+export const DISCORD_INTEGRATION = contractChange("discord-integration");
+/** What `unreadLook` names for a view without `discord-integration`. */
+export const DISCORD_UNREAD = "discord";
 
 /** A computer that runs work saves its own crew's work before its update (`work-update-saving.md`). */
 export const WORK_UPDATE_SAVING = contractChange("work-update-saving");
@@ -490,7 +494,8 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     };
     const view = value as Partial<Listed> & { view?: Listed };
     const strip = (whole: Listed): object => {
-      const listed = unread.includes(GOOGLE_ACCOUNTS_UNREAD) ? firstGoogleOnly(whole) : whole;
+      const read = unread.includes(DISCORD_UNREAD) ? withoutDiscord(whole) : whole;
+      const listed = unread.includes(GOOGLE_ACCOUNTS_UNREAD) ? firstGoogleOnly(read) : read;
       const rowFields = [
         "runsRevision",
         "runsAt",
@@ -606,10 +611,25 @@ function firstGoogleOnly<
   } as T;
 }
 
+/**
+ * The integrations view as a view without `discord-integration` reads it:
+ * no Discord row and no Discord chip, since its strict view knows no such
+ * kind and could not set one up.
+ */
+function withoutDiscord<T extends { integrations: object[]; addable?: object[] }>(listed: T): T {
+  const other = (entry: object) => (entry as { kind?: unknown }).kind !== "discord";
+  return {
+    ...listed,
+    integrations: listed.integrations.filter(other),
+    ...(listed.addable ? { addable: listed.addable.filter(other) } : {}),
+  };
+}
+
 function integrationRowsRead(channel: string, unread: readonly string[]): boolean {
   return (
     (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
     (unread.includes(GOOGLE_ACCOUNTS_UNREAD) ||
+      unread.includes(DISCORD_UNREAD) ||
       unread.includes("runsRevision") ||
       unread.includes("runsAt") ||
       unread.includes("outOfCredits") ||

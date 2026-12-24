@@ -52,6 +52,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Blast radius (a change's risk) | Zasięg | |
 | board column | kolumna | The rail is "pasek boczny", so "kolumna" is free for the board. |
 | borderless (a game's display mode) | bez ramki | As games name it in their display settings. |
+| bot (a Discord bot) | bot | Masculine, „bota”, „botowi”. |
 | branch | gałąź | Feminine; "main branch" is "gałąź główna". |
 | brief (a crewmate's) | opis zadania | What the crewmate was asked; kept apart from "plan". |
 | bring up to date | zaktualizować | Replaces rebase and conflict; "rozmija się z nowszą pracą" says what happened. |
@@ -266,6 +267,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Secrets | Sekrety | As GitHub's Polish pages name secrets. |
 | Secrets approvals (the phone's Settings row) | Zatwierdzanie sekretów | Under This phone. |
 | send back (a change out of a batch) | odesłać | "Odeślij z wyjaśnieniem"; the change "wraca" to its crewmate. |
+| server (a Discord server) | serwer | „na serwerze”, „do serwera”. |
 | session (a provider's allowance window, such as Claude's five hours) | sesja | "limit sesji"; never for a conversation, which is "rozmowa". |
 | Settings | Ustawienia | Plural, so "Ustawienia są otwarte". |
 | Sharing (Settings section) | Udostępnianie | As macOS Polish names Sharing. |
@@ -304,6 +306,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | this computer | ten komputer | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | This phone, This iPad (the phone's Settings side) | Ten telefon; Ten iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | wątek | Kept apart from "gałąź", a branch. |
+| token (a Discord bot's) | token | „token bota”; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | token | Only in the custom API form; "tokeny" also for counted model tokens. |
 | turn (a first mate's or crewmate's) | tura | "Krok" stays for a step. |
 | unsafe data reader | czytnik niebezpiecznych danych | A crewmate that reads words anyone can write. |

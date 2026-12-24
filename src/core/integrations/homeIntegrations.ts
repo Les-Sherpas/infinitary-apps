@@ -29,6 +29,7 @@ import type { InsideJobModels } from "./insideJob";
 import { keptWriteHand } from "./keptWriteHand";
 import { OutsideReads } from "./outsideReads";
 import { PanelAsks } from "./panelAsks";
+import { type DiscordBinding, discordIntegration } from "./providers/discord/discordIntegration";
 import { forgeHostIntegration } from "./providers/forgeHosts";
 import { githubIntegration } from "./providers/github";
 import { googleSetup } from "./providers/google/client";
@@ -54,6 +55,8 @@ export type HomeIntegrations = {
   integrations: IntegrationsService;
   /** The inbox (docs/integrations.md, "The inbox"): the door the person's own programs drop events through. */
   inbox: Inbox;
+  /** Discord's own asks beside the service's: a row's new token, and which team member is the person. */
+  discord: DiscordBinding;
   /** One ask per panel and action at a time (docs/integrations.md, "Panels"). */
   panelAsks: PanelAsks;
   /** Move a key an earlier version kept outside Secrets - a sign-in's file, an MCP server's line - into Secrets, once Secrets exists. */
@@ -128,6 +131,9 @@ export function startHomeIntegrations(options: {
   const google = googleSetup({ packaged: host.app.packaged });
   const slackReach = host.app.packaged ? undefined : settingFrom(process.env, "SLACK_URL")?.trim();
   const xReach = host.app.packaged ? undefined : settingFrom(process.env, "X_URL")?.trim();
+  const discordReach = host.app.packaged
+    ? undefined
+    : settingFrom(process.env, "DISCORD_URL")?.trim();
   // A binding's own change reaches the service once it exists.
   let integrationsChanged: () => void = () => {};
   const outsideReads = new OutsideReads(paths.integrationsDir);
@@ -185,6 +191,15 @@ export function startHomeIntegrations(options: {
     ...(slackReach ? { slackReach } : {}),
     ...(xReach ? { xReach } : {}),
   });
+  const discordBinding = discordIntegration({
+    root: paths.integrationsDir,
+    keys: options.keys,
+    now,
+    changed: () => integrationsChanged(),
+    version: host.app.version,
+    // An unpackaged run may name a stand-in Discord, reached in Discord's place.
+    ...(discordReach ? { reach: discordReach } : {}),
+  });
   options.policy.home.subscribe(() => {
     void mcpBinding.policyChanged();
     integrationsChanged();
@@ -224,6 +239,7 @@ export function startHomeIntegrations(options: {
       ),
       ...(googleBinding ? [googleBinding] : []),
       mcpBinding,
+      discordBinding,
       integrationInbox.binding(),
       ...(standIns.integrationDir ? [standInIntegration({ dir: standIns.integrationDir })] : []),
     ],
@@ -321,6 +337,7 @@ export function startHomeIntegrations(options: {
   return {
     integrations,
     inbox: integrationInbox,
+    discord: discordBinding,
     panelAsks,
     outsideReads,
     moveKeys: async () => {

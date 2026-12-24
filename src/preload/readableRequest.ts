@@ -295,6 +295,7 @@ export const REQUEST_COPY = {
   "inf:integrations:sign-in": INTEGRATION_SIGN_IN,
   "inf:integrations:other-account": INTEGRATION_SIGN_IN,
   "inf:integrations:sign-in-again": INTEGRATION_SIGN_IN,
+  "inf:integrations:discord": INTEGRATION_SIGN_IN,
 } as const;
 
 type ReadableRequestChannel = keyof typeof REQUEST_COPY;

@@ -58,6 +58,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | batch check | kontrola dávky | The checks of a batch of approved changes, run together. |
 | batched pull request | hromadný pull request | |
 | borderless (a game's display mode) | bez okrajů | As games name it in their display settings. |
+| bot (a Discord bot) | bot | Masculine animate, „bota“, „botovi“. |
 | branch | větev | Feminine; "main branch" is "hlavní větev". |
 | brief (a crewmate's) | zadání | |
 | bring up to date | aktualizovat | Replaces rebase and conflict; "koliduje s novější prací" says what happened. |
@@ -284,6 +285,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Secrets | Tajné údaje | One of them is "tajný údaj", masculine. |
 | Secrets approvals (the phone's Settings row) | Schvalování tajných údajů | Under This phone. |
 | send back (a change out of a batch) | vrátit | "Vrátit s odůvodněním"; the change "se vrací" to its crewmate. |
+| server (a Discord server) | server | Masculine, „na serveru“. |
 | Set by your organization (Settings → General) | Nastaveno vaší organizací | |
 | Settings | Nastavení | Neuter. |
 | sign-in / sign in | přihlášení / přihlásit se | "znovu se přihlásit". |
@@ -323,6 +325,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | this computer | tento počítač | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). A blank it fills stands where the nominative or accusative reads ("Programy, které spouští {computer}", "nic neposílá mimo {here}", "přesunul na {computer}"), since a computer's name fills the same blank. |
 | This phone, This iPad (the phone's Settings side) | Tento telefon; Tento iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | vlákno | |
+| token (a Discord bot's) | token | Masculine, „token bota“; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | token | Masculine; only in the custom API form, plural "tokeny" for counted model tokens. |
 | top bar | horní lišta | Feminine, as the rail's "lišta". |
 | turn (an agent's) | kolo | |

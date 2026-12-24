@@ -41,6 +41,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | batch (your approved changes, combined) | 一括プルリクエスト | The batch is named by its pull request; バッチ is avoided as jargon. |
 | batched pull request | 一括プルリクエスト | Delivery where approved changes merge together in a batch. |
 | borderless (a game's display mode) | ボーダーレス | As games name it in their display settings. |
+| bot (a Discord bot) | ボット | Discord's own Japanese word; ボットトークン for its token. |
 | branch | ブランチ | GitHub Japanese docs. |
 | bring up to date | 最新の状態に更新 | Replaces rebase; 競合 (conflict) is avoided and the clash is said as 食い違い. |
 | builder (the crewmate whose change a review reads) | ビルダー | The crewmate whose change a review reads; ビルダーのプロバイダー. |
@@ -245,6 +246,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Secrets approvals (the phone's Settings row) | シークレットの承認 | Under This phone. |
 | send back (a change out of a batch) | 差し戻す | The usual word for returning work with a reason. |
 | server (a custom API's) | サーバー | Long-vowel mark, as for コンピューター. |
+| server (a Discord server) | サーバー | Discord's own Japanese word. |
 | Set by your organization | 組織による設定 | Settings → General's heading on a managed computer. |
 | Settings | 設定 | macOS Japanese. |
 | sign-in / sign in | サインイン / サインインする | Apple and GitHub Japanese use サインイン; never トークン or 認証情報. |
@@ -283,6 +285,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | This phone, This iPad (the phone's Settings side) | このスマートフォン; この iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | time zone | タイムゾーン | The common software word; Apple's 時間帯 also means a time of day and would blur beside a schedule. |
 | token (a custom API's token command and model sizes) | トークン | Only where the person chose a command that prints one, and for context and output sizes. |
+| token (a Discord bot's) | トークン | ボットトークン, the value Discord's Reset Token button gives. |
 | token (what Usage counts) | トークン | The same unit as the model sizes in the custom API row above; a sign-in or a key is never a トークン. |
 | top bar | 上部のバー | The bar across the top of the window. |
 | turn (one answer a model serves) | ターン | 「このターンを担当」. |

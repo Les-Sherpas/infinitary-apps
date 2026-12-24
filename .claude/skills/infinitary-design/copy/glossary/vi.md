@@ -44,6 +44,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | batch (your approved changes, combined) | lô | "lô gộp", "pull request theo lô". |
 | batched pull request | pull request theo lô | |
 | borderless (a game's display mode) | không viền | As games name it in their display settings. |
+| bot (a Discord bot) | bot | Discord's own word. |
 | branch | nhánh | |
 | brief (a crewmate's) | bản giao việc | |
 | bring up to date | cập nhật | Replaces rebase and conflict; "không thể cập nhật". |
@@ -260,6 +261,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Secrets | Bí mật | The Settings section's name. |
 | Secrets approvals (the phone's Settings row) | Quyền duyệt Bí mật | Under This phone. |
 | send back (a change out of a batch) | gửi trả lại | "Gửi trả lại kèm lý do". |
+| server (a Discord server) | máy chủ | Discord's own Vietnamese word. |
 | server, address (a custom API's) | máy chủ, địa chỉ | Said only where English names the person's own server and its address. |
 | session, transcript (never said) | cuộc trò chuyện | |
 | Settings | Cài đặt | Follows Apple's Vietnamese; macOS's own is "Cài đặt hệ thống". |
@@ -301,6 +303,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | thread (a card's) | chuỗi trao đổi | "chuỗi trao đổi của thẻ". |
 | ticket (an outside work item) | phiếu | |
 | token (a custom API's sign-in token) | mã thông báo | "Lệnh lấy mã thông báo"; billable model tokens stay "token". |
+| token (a Discord bot's) | token | Kept as token, since the person copies it with Discord's Reset Token button. |
 | token, OAuth, credential (never said) | đăng nhập, khóa | "token" appears only for billable model tokens, as English "tokens" does. |
 | top bar | thanh trên cùng | |
 | turn (one answer a model serves) | lượt | “phục vụ được lượt này”. |
