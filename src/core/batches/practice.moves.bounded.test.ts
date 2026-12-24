@@ -75,6 +75,8 @@ vi.setConfig({ testTimeout: 60_000 });
 // change is told, it and every change its new version carries stand at the versions told and
 // approved, on the open batch practiced; and what moves elsewhere never keeps a change from being
 // told in the same practice.
+// And INF-17282's approved plan: a change that moves during a check drops only its own reading from
+// the counts the panel keeps, so every change no move touches keeps the one it had.
 // Bounded check: every move below, alone and with any other, at every step a practice waits on.
 
 const REPORT = "src/report.ts";
@@ -174,6 +176,8 @@ const untouched = (moves: readonly Move[]): TaskId[] =>
 
 type Told = { taskId: string; members: string[] };
 
+const FITTING: Waiting[] = ["task-title", "task-rows"];
+
 /** One practice of the project, with each move made as the step it names is waited on. */
 async function practiced(
   { at, record: start, joins }: Project,
@@ -238,13 +242,26 @@ async function practiced(
     step += 1;
   };
   await practice.run({ id: "repo-meter", path: at.home, origin: null } as unknown as RepoView);
-  return { told, wrong, steps: step };
+  const kept = record.checked?.entries.map(({ taskId, state }) => `${taskId} ${state}`) ?? [];
+  const stale = (record.checked?.entries ?? [])
+    .filter(({ taskId, head }) => !record.line.some((c) => c.taskId === taskId && c.head === head))
+    .map(({ taskId }) => taskId);
+  return { told, wrong, steps: step, kept, stale };
 }
 
-it("tells every change nothing touched and only versions that stand, whatever moves at any step of a practice", async () => {
+it("tells and keeps the reading of every change nothing touched, and only versions that stand, whatever moves at any step of a practice", async () => {
   const world = await project();
   const still = await practiced(world);
-  expect(still).toMatchObject({ told: CARRIES, wrong: [] });
+  expect(still).toMatchObject({
+    told: CARRIES,
+    wrong: [],
+    kept: [
+      "task-title fits",
+      "task-legend rebuilding",
+      "task-rows fits",
+      "task-heading rebuilding",
+    ],
+  });
   const again = world.again();
   const wrong: string[] = [];
   let cases = 0;
@@ -253,8 +270,21 @@ it("tells every change nothing touched and only versions that stand, whatever mo
     const { told, ...one } = await practiced(world, moves, again);
     const ids = told.map(({ taskId }) => taskId);
     const missed = untouched(moves.map(({ move }) => move)).filter((id) => !ids.includes(id));
-    if (missed.length || one.wrong.length || new Set(ids).size !== ids.length)
-      wrong.push(JSON.stringify({ moves, told: ids, missed, wrong: one.wrong }));
+    const batchMoved = moves.some(({ move }) => move.kind.startsWith("batch"));
+    const lost = [
+      ...FITTING.filter(
+        (id) => !batchMoved && !moves.some(({ move }) => "taskId" in move && move.taskId === id),
+      ).map((id) => `${id} fits`),
+      ...untouched(moves.map(({ move }) => move)).map((id) => `${id} rebuilding`),
+    ].filter((reading) => !one.kept.includes(reading));
+    if (
+      lost.length ||
+      one.stale.length ||
+      missed.length ||
+      one.wrong.length ||
+      new Set(ids).size !== ids.length
+    )
+      wrong.push(JSON.stringify({ moves, told: ids, missed, lost, ...one }));
   };
   for (const [i, move] of MOVES.entries())
     for (let step = 0; step < still.steps; step += 1) {

@@ -588,6 +588,8 @@ export type PanelBatchRepo = {
   practiceOnHeld?: boolean;
   /** Waiting-line practice ran against the early run's commit of the stale held batch ahead. */
   practiceOnTrial?: boolean;
+  /** When the check the line reads from finished, while no newer check has replaced that saved result. */
+  practiceAt?: number;
   /** The approved changes waiting, in approval order. */
   line: (PanelBatchTask & {
     at: number;
@@ -601,6 +603,10 @@ export type PanelBatchRepo = {
     practiceClashes?: boolean;
     /** No reading: the open batch ahead is stale with no early run to count on. */
     practiceWaitsBatch?: boolean;
+    /** The branch work goes into, which this outside pull request clashes with. */
+    practiceClashesWith?: string;
+    /** Its pushed branch is no longer at the approved version. */
+    practiceMoved?: boolean;
   })[];
   open: {
     number: number | null;

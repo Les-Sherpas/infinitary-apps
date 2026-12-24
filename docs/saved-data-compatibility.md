@@ -861,6 +861,14 @@ An entry an earlier build saved has neither: a change rebuilt then is placed by 
 An older build's schema strips both fields on read, so a line it saves orders a change brought up to date with the default branch by its approval time, and may tell a change to rebuild once more.
 No database migration or saved-data format revision is needed.
 
+## The last check of a batch line
+
+A project's `repos.batch_json` keeps the result of the last finished check of the changes in its batch line (`BatchRecord.checked`, `docs/forge.md`, "The Batches panel"), which each finished check replaces.
+A record an earlier build saved has none, so its changes read as not checked yet until the next check, as before.
+An older build's schema strips the field on read, so a record it saves loses the result.
+Each entry's state is any text, so a state a later build adds never makes the record unreadable: this build shows that change as not checked yet.
+No database migration or saved-data format revision is needed.
+
 ## A task's pin
 
 Migration 122 adds the `pinned_at` column to `tasks`, empty on every row, and a partial index over the pinned rows, so the board reads the few pinned tasks without walking the record (INF-3127).

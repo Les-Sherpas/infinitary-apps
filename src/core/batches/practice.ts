@@ -67,13 +67,17 @@ const CLASH_ANSWERS_KEPT = 10_752;
  * open task whose branch that is.
  * `clashes`: it clashes on a held batch's early run, where practice tells no rebuild until
  * that run's commit becomes the batch's version.
+ * `clashes-branch`: an outside pull request that clashes with the branch work goes into, which
+ * no rebuild is told for. `moved`: its pushed branch is no longer at the approved version.
  */
 export type PracticeLineState =
   | "fits"
   | "rebuilding"
   | "waiting-repair"
   | "waiting-base"
-  | "clashes";
+  | "clashes"
+  | "clashes-branch"
+  | "moved";
 
 export type BatchPracticeSnapshot = {
   /** The open batch head practiced against, or null when practiced against the default branch alone. */
@@ -82,6 +86,8 @@ export type BatchPracticeSnapshot = {
   held: boolean;
   /** Present when practice ran onto a stale held batch's early run, whose commit `onto` names. */
   trial?: true;
+  /** The branch work goes into, present only while an entry clashes with it. */
+  branch?: string;
   entries: {
     taskId: string;
     head: string;
@@ -174,14 +180,7 @@ export class BatchPractice {
 
   snapshot(repoId: string, record: BatchRecord): BatchPracticeSnapshot | undefined {
     const kept = this.snapshots.get(repoId);
-    if (!kept) return undefined;
-    const open = record.open?.members.length ? record.open : undefined;
-    const trial = earlyRunOf(record);
-    if (open?.stale && !trial) return undefined;
-    if ((trial?.head ?? open?.head ?? null) !== kept.onto) return undefined;
-    if (Boolean(trial) !== Boolean(kept.trial)) return undefined;
-    if (!trial && Boolean(open?.hold) !== kept.held) return undefined;
-    return kept;
+    return kept && practicedOn(record, kept) ? kept : undefined;
   }
 
   private key(repo: RepoView, record: BatchRecord): string {
@@ -477,6 +476,24 @@ export class BatchPractice {
       if (left?.stackMain && !trial && changesStand([change]))
         this.tellStackMain(repo, change, left.reason, left.stackMain);
       if (!left?.clash) {
+        if (left?.reason === LEFT_OUT_WORDS.moved) {
+          snapshotEntries.push({ taskId: change.taskId, head: change.head, state: "moved" });
+          continue;
+        }
+        // The combine leaves an outside pull request out with the same reason when it clashes
+        // with the open batch it was tried on, so the branch itself is asked.
+        if (
+          change.fork !== undefined &&
+          left?.reason === LEFT_OUT_WORDS.conflict &&
+          (await this.clash(repo.path, main, change.head, undefined, false))
+        ) {
+          snapshotEntries.push({
+            taskId: change.taskId,
+            head: change.head,
+            state: "clashes-branch",
+          });
+          continue;
+        }
         const behind = left?.stacked
           ? stackedBehind(change)
           : left?.behind
@@ -674,19 +691,38 @@ export class BatchPractice {
         carries: carries.map(({ taskId, title }) => ({ taskId, title })),
       });
     }
-    // A change practiced here that moved meanwhile leaves this reading to the next pass.
-    if (!batchStands() || !changesStand(line)) return;
-    if (!stacksStand([...onMembers, ...result.members])) return;
-    // One approved only since this practice began has no reading yet: the others' stands, and the
-    // next pass practices them all.
+    if (!batchStands() || !stacksStand(onMembers)) return;
+    // A change that moved meanwhile, and one carried from a stacked parent that did, has no
+    // reading; the others' stands.
+    const moved = new Set(onMembers.filter((c) => !changesStand([c])).map((c) => c.taskId));
+    for (const c of line) {
+      const stacked = result.members.some((m) => m.taskId === c.taskId && m.appliedParent);
+      if (!changesStand([c]) || (stacked && c.after && moved.has(c.after))) moved.add(c.taskId);
+    }
+    // One that moved, or was approved only since this practice began, is read by the next pass,
+    // which practices them all.
     const now = this.host.record(repo.id);
-    if (practiceInputsKey(now, reads) === inputsRead) {
+    if (
+      practiceInputsKey(now, reads) === inputsRead &&
+      stacksStand([...onMembers, ...result.members])
+    ) {
       const stackKey = this.key(repo, now);
       this.practiced.set(repo.id, practicedKey(stackKey));
       // A stack's disposition waits while the batch is stale; a reading on the early run decides nothing.
       if (!trial) this.stacks.set(repo.id, { key: stackKey, outcomes });
     }
-    this.keep(repo.id, snapshotOf(open, trial, snapshotEntries));
+    const entries = snapshotEntries.filter((entry) => !moved.has(entry.taskId));
+    const checked = {
+      ...snapshotOf(open, trial, entries),
+      ...(entries.some((entry) => entry.state === "clashes-branch")
+        ? { branch: defaultBranch }
+        : {}),
+    };
+    this.keep(repo.id, checked);
+    this.host.save(repo.id, {
+      ...this.host.record(repo.id),
+      checked: { at: this.host.options.now(), ...checked },
+    });
   }
 
   private keep(repoId: string, next: BatchPracticeSnapshot): void {
@@ -723,6 +759,21 @@ export class BatchPractice {
  */
 function earlyRunOf(record: BatchRecord) {
   return record.open?.stale && trialStands(record) ? repairTrialOf(record) : undefined;
+}
+
+/** Whether a practice's reading was made on what the line would be combined onto now. */
+export function practicedOn(
+  record: BatchRecord,
+  kept: Pick<BatchPracticeSnapshot, "onto" | "held" | "trial">,
+): boolean {
+  const open = record.open?.members.length ? record.open : undefined;
+  const trial = earlyRunOf(record);
+  if (open?.stale && !trial) return false;
+  return (
+    (trial?.head ?? open?.head ?? null) === kept.onto &&
+    Boolean(trial) === Boolean(kept.trial) &&
+    (trial !== undefined || Boolean(open?.hold) === kept.held)
+  );
 }
 
 function snapshotOf(

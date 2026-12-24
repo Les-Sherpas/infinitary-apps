@@ -6151,6 +6151,65 @@
                   "items": {
                     "type": "string"
                   }
+                },
+                "checked": {
+                  "type": "object",
+                  "properties": {
+                    "at": {
+                      "type": "number"
+                    },
+                    "onto": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "held": {
+                      "type": "boolean"
+                    },
+                    "trial": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "branch": {
+                      "type": "string"
+                    },
+                    "entries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "taskId": {
+                            "type": "string"
+                          },
+                          "head": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "ahead": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "taskId",
+                          "head",
+                          "state"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "onto",
+                    "held",
+                    "entries"
+                  ]
                 }
               },
               "required": [
@@ -8787,6 +8846,65 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "checked": {
+                    "type": "object",
+                    "properties": {
+                      "at": {
+                        "type": "number"
+                      },
+                      "onto": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "held": {
+                        "type": "boolean"
+                      },
+                      "trial": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "branch": {
+                        "type": "string"
+                      },
+                      "entries": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "taskId": {
+                              "type": "string"
+                            },
+                            "head": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "type": "string"
+                            },
+                            "ahead": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "taskId",
+                            "head",
+                            "state"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "at",
+                      "onto",
+                      "held",
+                      "entries"
+                    ]
                   }
                 },
                 "required": [
@@ -11800,6 +11918,65 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "checked": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number"
+                  },
+                  "onto": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "held": {
+                    "type": "boolean"
+                  },
+                  "trial": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "branch": {
+                    "type": "string"
+                  },
+                  "entries": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "taskId": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "ahead": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "taskId",
+                        "head",
+                        "state"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "at",
+                  "onto",
+                  "held",
+                  "entries"
+                ]
               }
             },
             "required": [
@@ -14304,6 +14481,65 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "checked": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number"
+                  },
+                  "onto": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "held": {
+                    "type": "boolean"
+                  },
+                  "trial": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "branch": {
+                    "type": "string"
+                  },
+                  "entries": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "taskId": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "ahead": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "taskId",
+                        "head",
+                        "state"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "at",
+                  "onto",
+                  "held",
+                  "entries"
+                ]
               }
             },
             "required": [
@@ -14768,6 +15004,9 @@
                 "practiceOnTrial": {
                   "type": "boolean"
                 },
+                "practiceAt": {
+                  "type": "number"
+                },
                 "line": {
                   "type": "array",
                   "items": {
@@ -14830,6 +15069,12 @@
                         "type": "boolean"
                       },
                       "practiceWaitsBatch": {
+                        "type": "boolean"
+                      },
+                      "practiceClashesWith": {
+                        "type": "string"
+                      },
+                      "practiceMoved": {
                         "type": "boolean"
                       }
                     },
@@ -28181,6 +28426,65 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "checked": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number"
+                  },
+                  "onto": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "held": {
+                    "type": "boolean"
+                  },
+                  "trial": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "branch": {
+                    "type": "string"
+                  },
+                  "entries": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "taskId": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "ahead": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "taskId",
+                        "head",
+                        "state"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "at",
+                  "onto",
+                  "held",
+                  "entries"
+                ]
               }
             },
             "required": [

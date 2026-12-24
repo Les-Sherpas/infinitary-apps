@@ -55,7 +55,7 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
     kept.marked?.startsWith("done:") ? kept.marked : null,
   );
   const rootRef = useRef<HTMLDivElement>(null);
-  useMinute();
+  const now = useMinute();
   const answered = useRef(kept.answered);
   const [marked, setMarked] = useState<string | null>(kept.marked);
   const [reveal, setReveal] = useState<{ mark: string; stop: string | null } | null>(null);
@@ -321,7 +321,7 @@ export default function BatchesDetails({ reads, point, view, card }: PanelProps)
                 {m.batchesPanelWaiting({ count: repo.line.length })}
               </h3>
               <p className="fm-batches-details-said" data-batches-details-line-practice="">
-                {practiceSummary(repo, false).join(" · ")}
+                {practiceSummary(repo, false, now).join(" · ")}
               </p>
               {repo.practiceOnTrial && repo.open?.number != null && (
                 <p className="fm-batches-details-said" data-batches-details-trial-practice="">

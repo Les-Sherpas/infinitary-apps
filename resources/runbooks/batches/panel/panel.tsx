@@ -592,7 +592,7 @@ export default function BatchesPanel({
                 )}
                 {repo.line.length > 0 && (
                   <div className="fm-batches-panel-detail" data-batches-line-practice="">
-                    <span>{practiceSummary(repo).join(" · ")}</span>
+                    <span>{practiceSummary(repo, true, now).join(" · ")}</span>
                   </div>
                 )}
                 {can.some((which) => which === "start-now" || which === "pause" || which === "resume") && (

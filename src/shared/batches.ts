@@ -587,6 +587,37 @@ export const batchRebuildSchema = z.object({
 });
 export type BatchRebuild = z.infer<typeof batchRebuildSchema>;
 
+/**
+ * The result of the last finished check of the changes in line (docs/forge.md, "The Batches
+ * panel"), saved so the Batches panel's counts outlive an app restart and the batch it was made
+ * on. Only the panel reads it: no rebuild is told from it.
+ */
+export const batchCheckedSchema = z.object({
+  /** When the check finished (epoch ms). */
+  at: z.number(),
+  /** The open batch's or early run's version it was made on; null on the branch work goes into. */
+  onto: z.string().nullable(),
+  /** `onto` was held then. */
+  held: z.boolean(),
+  /** `onto` was a stale held batch's early run. */
+  trial: z.literal(true).optional(),
+  /** The branch work goes into, kept only while an entry clashes with it. */
+  branch: z.string().optional(),
+  entries: z.array(
+    z.object({
+      taskId: z.string(),
+      head: z.string(),
+      /**
+       * A `PracticeLineState`. Open here, since a record that fails to parse reads as no batch
+       * at all: a state a newer build saved is only an entry this one does not show.
+       */
+      state: z.string(),
+      ahead: z.string().optional(),
+    }),
+  ),
+});
+export type BatchChecked = z.infer<typeof batchCheckedSchema>;
+
 const batchRecordShape = z.object({
   line: z.array(batchChangeSchema),
   open: openBatchSchema.optional(),
@@ -654,6 +685,8 @@ const batchRecordShape = z.object({
    * once no told rebuild names it.
    */
   practiced: z.array(z.string()).optional(),
+  /** The last finished check of the line, replaced by the next. An older app ignores it. */
+  checked: batchCheckedSchema.optional(),
 });
 /**
  * An interface, not an alias, with the schema typed by it, so the IPC contract that embeds a
@@ -1221,6 +1254,11 @@ export const batchesViewSchema = z.object({
        * which tells no rebuild until that commit is the batch's version.
        */
       practiceOnTrial: z.boolean().optional(),
+      /**
+       * When the check `line` reads from finished (epoch ms), while that is a saved result: no
+       * check of this app run has finished on the batch as it is now.
+       */
+      practiceAt: z.number().optional(),
       line: z.array(
         batchTaskSchema.extend({
           at: z.number(),
@@ -1244,6 +1282,10 @@ export const batchesViewSchema = z.object({
            * to count on: it waits for that batch's repair, or for it to combine again.
            */
           practiceWaitsBatch: z.boolean().optional(),
+          /** The branch work goes into, which this outside pull request clashes with. */
+          practiceClashesWith: z.string().optional(),
+          /** Its pushed branch is no longer at the approved version. */
+          practiceMoved: z.boolean().optional(),
         }),
       ),
       open: z

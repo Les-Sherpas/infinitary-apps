@@ -529,6 +529,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/batches/combine.credit.test.ts` | real git against a bare host, at the run's own priority | 10 s (Mac slowest 1.77 s) |
 | `src/core/batches/practice.test.ts` | real git against a bare host, at the run's own priority | 10 s (Mac slowest 1.55 s) |
 | `src/core/batches/practice.waits.test.ts` | real git against a bare host: which changes one practice of the waiting line holds back, at the run's own priority | 10 s (Mac slowest 1.88 s) |
+| `src/core/batches/practice.kept.test.ts` | real git against a bare host: the last finished check of the waiting line, read again after a restart, a merged batch and a change that moved, at the run's own priority | 10 s, as `practice.waits.test.ts` |
 | `src/core/batches/practice.behind.test.ts` | real git against a bare host: the version a clashing change is told and its place once it comes back, at the run's own priority | 10 s (Mac slowest 2 s) |
 | `src/core/batches/practice.moves.bounded.test.ts` | real git against a bare host once per question, then every move of the line at every step a practice waits on, in memory, at the run's own priority | 60 s (Mac 3.2 s) |
 | `src/core/batches/ownEdits.bounded.test.ts` | real git in a scratch repository: whether two changes' own edits clash, for every pair of edits and starts, at the run's own priority | 90 s per case (Mac slowest 6.91 s) |

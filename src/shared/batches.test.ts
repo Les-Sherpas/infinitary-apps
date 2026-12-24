@@ -756,10 +756,12 @@ describe("the controls the Batches panel offers", () => {
 // checked yet (the captain's ask "why is that one not checked?", INF-11415's answer). While the
 // held batch ahead is stale, a change clashing on its early run, or waiting for that batch with no
 // early run to count on, is counted apart (the captain's ask "usually the waiting batch should
-// show how many fits", INF-11973). A bounded check runs every line of up to five changes over the
+// show how many fits", INF-11973). A change a finished check left out is counted under its reason,
+// and a saved result ends with its age, which counts nothing (the captain's ask why "30+ changes
+// already fit" read "52 not checked yet", INF-17282's approved plan). A bounded check runs every line of up to five changes over the
 // states a waiting change can be in on the default branch or a held snapshot, waiting for one of
 // two changes among them, and every line of up to four over those and the stale batch's states,
-// practiced on the default branch, a held snapshot or an early run.
+// practiced on the default branch, a held snapshot or an early run, read live or as a saved result.
 describe("the Batches panel's waiting counts", () => {
   type State =
     | "fits"
@@ -770,7 +772,9 @@ describe("the Batches panel's waiting counts", () => {
     | "waits-INF-1"
     | "waits-INF-2"
     | "clashes"
-    | "waits-batch";
+    | "waits-batch"
+    | "clashes-main"
+    | "moved";
   const SETTLED: readonly State[] = [
     "fits",
     "rebuilding",
@@ -780,7 +784,7 @@ describe("the Batches panel's waiting counts", () => {
     "waits-INF-1",
     "waits-INF-2",
   ];
-  const STATES: readonly State[] = [...SETTLED, "clashes", "waits-batch"];
+  const STATES: readonly State[] = [...SETTLED, "clashes", "waits-batch", "clashes-main", "moved"];
   type On = "line" | "held" | "trial";
   // Each part's English words, by the state it counts; a fix is named by key, not counted.
   const PART: ReadonlyArray<[RegExp, State]> = [
@@ -792,6 +796,8 @@ describe("the Batches panel's waiting counts", () => {
     [/^(\d+) waits? for INF-2$/, "waits-INF-2"],
     [/^(\d+) clash(es)?$/, "clashes"],
     [/^(\d+) waits? for #1142’s repair$/, "waits-batch"],
+    [/^(\d+) clash(?:es)? with main$/, "clashes-main"],
+    [/^(\d+) changed since approval$/, "moved"],
   ];
   const lines = function* (max: number, from: readonly State[]): Generator<State[]> {
     yield [];
@@ -819,7 +825,8 @@ describe("the Batches panel's waiting counts", () => {
     fixJoins: false,
     checkingFix: null,
   };
-  const repoOf = (states: State[], on: On): PanelBatchRepo => ({
+  const CHECKED_AT = 700;
+  const repoOf = (states: State[], on: On, saved: boolean): PanelBatchRepo => ({
     repoId: "repo-meter",
     name: "meter",
     projectId: null,
@@ -829,6 +836,7 @@ describe("the Batches panel's waiting counts", () => {
     paused: null,
     ...(on === "held" ? { practiceOnHeld: true } : {}),
     ...(on === "trial" ? { practiceOnTrial: true } : {}),
+    ...(saved ? { practiceAt: CHECKED_AT } : {}),
     line: states.map((state, at) => ({
       taskId: `t-${at}`,
       key: `INF-${100 + at}`,
@@ -842,14 +850,18 @@ describe("the Batches panel's waiting counts", () => {
       ...(state.startsWith("waits-INF") ? { practiceWaitsKey: state.slice("waits-".length) } : {}),
       ...(state === "clashes" ? { practiceClashes: true } : {}),
       ...(state === "waits-batch" ? { practiceWaitsBatch: true } : {}),
+      ...(state === "clashes-main" ? { practiceClashesWith: "main" } : {}),
+      ...(state === "moved" ? { practiceMoved: true } : {}),
     })),
     open,
     leftOut: [],
     finished: [],
   });
 
-  const countsOnce = (states: State[], on: On) => {
-    const parts = practiceSummary(repoOf(states, on));
+  const countsOnce = (states: State[], on: On, saved: boolean) => {
+    const parts = practiceSummary(repoOf(states, on, saved), true, CHECKED_AT + 8 * 60_000);
+    const age = parts.at(-1) === "checked 8m ago" ? parts.pop() : undefined;
+    expect(age !== undefined).toBe(saved && states.length > 0);
     const counted = new Map<State, number>();
     const fixKeys: string[] = [];
     let snapshot: On = "line";
@@ -880,21 +892,41 @@ describe("the Batches panel's waiting counts", () => {
     for (const states of lines(5, SETTLED))
       for (const on of ["line", "held"] as const) {
         cases++;
-        countsOnce(states, on);
+        countsOnce(states, on, false);
       }
     // 1 + 7 + 49 + 343 + 2401 + 16807 lines, each with and without a held snapshot.
     expect(cases).toBe(39216);
   });
 
-  it("counts each change behind a stale batch once, on its early run or with none", () => {
+  it("counts each change once in every state, live or as a saved result with its age", () => {
     let cases = 0;
     for (const states of lines(4, STATES))
-      for (const on of ["line", "held", "trial"] as const) {
-        cases++;
-        countsOnce(states, on);
-      }
-    // 1 + 9 + 81 + 729 + 6561 lines, each on the default branch, a held snapshot or an early run.
-    expect(cases).toBe(22143);
+      for (const on of ["line", "held", "trial"] as const)
+        for (const saved of [false, true]) {
+          cases++;
+          countsOnce(states, on, saved);
+        }
+    // 1 + 11 + 121 + 1331 + 14641 lines, each on the default branch, a held snapshot or an early
+    // run, live and saved.
+    expect(cases).toBe(96630);
+  });
+
+  it("writes a saved result's reasons in the approved words and order", () => {
+    const states: State[] = ["moved", "clashes-main", "fits", "unchecked", "clashes-main", "fits"];
+    const now = CHECKED_AT + 8 * 60_000;
+    expect(practiceSummary(repoOf(states, "held", true), true, now)).toEqual([
+      "2 fit",
+      "2 clash with main",
+      "1 changed since approval",
+      "1 not checked yet",
+      "on held snapshot",
+      "checked 8m ago",
+    ]);
+    const repo = repoOf(states, "line", true);
+    expect(repo.line.slice(0, 2).map((each) => waitCells(repo, each))).toMatchObject([
+      { state: "Changed since approval", joins: "Once approved again" },
+      { state: "Clashes with main", joins: "Once rebuilt" },
+    ]);
   });
 });
 
