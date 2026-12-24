@@ -341,6 +341,7 @@ describe("waiting on you holds only what the captain can act on now", () => {
     body: "<p>The review stays beside Friday's launch.</p>",
     actions: [],
   };
+  const putAside = (card: Card): Card => ({ ...card, minimized: true });
   const CARDS = { none: undefined, ready: readyMerge, held: heldMerge, replied: repliedTo, note };
   const STEPS = ["none", "blocked", "ready", "deferred"] as const;
   const tag = { kind: "tag", tag: "^v[0-9]" } as const;
@@ -369,7 +370,7 @@ describe("waiting on you holds only what the captain can act on now", () => {
                     for (const handed of [false, true])
                       for (const backlog of [false, true]) {
                         if (!card && aside) continue;
-                        const shown = card && { ...card, ...(aside ? { minimized: true } : {}) };
+                        const shown = card && aside ? putAside(card) : card;
                         // The wire names the card a decision waits on, as an
                         // older home still names a held merge card.
                         const named = card && card.actions.length > 0 ? card.id : null;
@@ -443,7 +444,7 @@ describe("waiting on you holds only what the captain can act on now", () => {
     });
     const project = { id: "infinitary", name: "infinitary", counts: { waitingOnYou: 1 } };
     const board = { seq: 1, at: 1, projects: [project], tasks: [idle], links: [] } as never;
-    for (const card of [heldMerge, { ...heldMerge, minimized: true }]) {
+    for (const card of [heldMerge, putAside(heldMerge)]) {
       const presented = presentBoard(board, [card]);
       expect(presented.tasks[0]).toMatchObject({ waitingCardId: null });
       expect(presented.tasks[0]?.minimizedCardId).toBeUndefined();
