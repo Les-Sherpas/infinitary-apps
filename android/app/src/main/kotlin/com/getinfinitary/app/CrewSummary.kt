@@ -148,7 +148,7 @@ fun CrewSummary(
                 val counts = PhoneTaskFacts.planCounts(shownPlan.items)
                 FactRow(PhoneMessages.`uiTaskFactsProgress`()) {
                     Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
-                        Text(PhoneMessages.`uiTaskFactsPlanCount`(`done` = counts.done.toString(), `total` = counts.total.toString()), style = PhoneFonts.micro, color = palette.muted, maxLines = 1)
+                        Text(counts.countWords, style = PhoneFonts.micro, color = palette.muted, maxLines = 1)
                         if (counts.skipped > 0) Text(PhoneMessages.`uiTaskFactsPlanSkipped`(`count` = counts.skipped), style = PhoneFonts.micro, color = palette.muted, maxLines = 1)
                         Text("·", style = PhoneFonts.subheadline, color = palette.muted)
                         Text(
