@@ -777,6 +777,11 @@ export class TaskService {
     return this.writer.events.firstWithObject(id, kind, key, textKey);
   }
 
+  /** The task's newest event of `kind` holding an object under `key`, decoding no other. */
+  latestWithObject(id: string, kind: TaskEvent["kind"], key: string): TaskEvent | undefined {
+    return this.writer.events.latestWithObject(id, kind, key);
+  }
+
   /** Whether one of the task's notes holds `value` under `key` in its data, decoding none of its history. */
   hasNoteWith(id: string, key: string, value: string | number): boolean {
     return this.writer.events.hasNoteWith(id, key, value);
