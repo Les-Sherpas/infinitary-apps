@@ -2,6 +2,8 @@
 source:
   start:
     "d3d868fc33767f98"
+  "#infinitary-is-not-answering":
+    "369385412e336e9c"
   "#a-subscription-needs-you-to-sign-in-again":
     "f42f9260cfecf48f"
   "#your-plans-allowance-ran-out":
@@ -33,6 +35,14 @@ description: Häufige Probleme in Infinitary, die Worte, die die App für jedes 
 ---
 
 Jedes Problem unten beginnt mit den Worten, die Infinitary dir zeigt.
+
+## Infinitary antwortet nicht {#infinitary-is-not-answering}
+
+Warte, solange der Schritt wechselt. Nach 30 Sekunden beim selben Schritt oder insgesamt 3 Minuten kannst du einen Neustart versuchen. Hilft das nicht, wähle „Hier starten“.
+Wenn das Fenster nach dem Start eine abgelehnte lokale Verbindung meldet, prüfe, ob deine Sicherheitssoftware lokale Verbindungen für Infinitary zulässt.
+
+„Details kopieren“ enthält bis zu 50 Zeilen aus run.log. „Problem melden“ öffnet einen Entwurf, den du mit einem GitHub-Konto prüfen und absenden kannst.
+Prüfe kopierte Protokolle vor dem Teilen auf private Angaben. Der öffentliche GitHub-Entwurf enthält kein Protokoll.
 
 ## Ein Abo braucht deine erneute Anmeldung {#a-subscription-needs-you-to-sign-in-again}
 
