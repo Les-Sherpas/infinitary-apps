@@ -186,6 +186,25 @@ export class ResourceSampler {
   }
 
   /**
+   * The open task each program belongs to now, by its key, machines included
+   * as the memory reading counts them (`withMachines`).
+   */
+  async programTasks(): Promise<Map<number, string>> {
+    const tasks = this.diskTasks();
+    const pass = await this.options.processes?.();
+    if (!pass?.rows) return new Map();
+    const owners = this.attribution.owners(
+      pass.rows,
+      processRoots.read(),
+      processRoots.readGroups(),
+      await this.folderOwners(pass.rows, tasks, pass.folders),
+    );
+    const held = await this.withMachines(pass.rows, owners, tasks, pass.names);
+    const keys = new Map(tasks.map(({ taskId, key }) => [taskId, key ?? taskId]));
+    return new Map([...held.owners].map(([pid, taskId]) => [pid, keys.get(taskId) ?? taskId]));
+  }
+
+  /**
    * No open task here, or an unreadable listing, attributes nothing by folder.
    * A pass that read the folders itself (`folders`, Linux) needs no second read.
    */

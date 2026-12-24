@@ -491,6 +491,17 @@ While the first mate is out of reach the window reads the command's own records 
 - A launch with an isolated data folder quits where the app would start itself again, for whatever started it; a development one notes the words it would start with in the file `INFINITARY_RELAUNCH_NOTE` names.
 - A development run may stand in the start entry with a file named by `INFINITARY_RUN_START_ENTRY` and its wait with `INFINITARY_RUN_RESTART_WAIT_MS`, and the wait for a running command to answer with `INFINITARY_RUN_ANSWER_WAIT_MS`, and a development run's command holds its note back while the file `INFINITARY_RUN_NOTE_HOLD` names is there, and its core's start while the file `INFINITARY_RUN_START_HOLD` names is there, and its started core's return to the startup while the file `INFINITARY_RUN_STARTED_HOLD` names is there, each writing that name with `.reached` after it once held and with `.stopping` after it once a stop was taken while it holds; a development window answers no launch, as one from before windows answered, with `INFINITARY_ANSWERS_NO_LAUNCH` set to 1; an installed app reads none of them.
 
+## Never paused by macOS
+
+When a Mac runs out of memory and swap, macOS may pause or end programs that allow it, and nothing resumes a paused one but the person.
+An Electron app allows a pause from its start, before any of Infinitary's code runs, so a first mate short of memory and disk could stop answering every window, phone and crewmate at once.
+Once Electron is ready, `<app> run` and `<app> work run` withdraw that permission on a Mac (`keepServerUnpaused`, `src/main/host/macPauseMark.ts`): one call, `proc_setpcontrol(PROC_SETPC_NONE)`, for their own process.
+They read the mark back from the kernel and say it in one `[pause]` line, in the run's output and in a work run's `work.log`; a call that fails or changes nothing is said there too, and the server runs on as before.
+
+- **The window keeps the permission**, as other Mac apps do, also while it runs the first mate itself.
+- **macOS then picks another program that allows a pause**, such as a browser, since the memory still has to come from somewhere.
+- Linux and Windows have no such mark, so nothing is asked there.
+
 ## Starting at boot
 
 `<app> start-at-boot` sets the usual start at boot up for this account: on Linux it writes what the account may and prints the one line an administrator runs (INF-1228's approved plan, piece 7, the captain's answer boot=both; piece 5 of INF-1352's plan), and on a Mac it needs no administrator (INF-1659).
@@ -584,6 +595,7 @@ Its last test starts a crewmate whose step stays open, quits the window and open
 `tests/e2e/panels-every-window.spec.ts` holds the panels in that window and in one on another computer: a panel drawn from the first mate's built files, an action answered there, and a panel built again while the window is open.
 `tests/mac-app-launcher.test.ts` builds a stand-in app from Electron's own, named as a packaged app is, and puts both executables in it with the packaging step itself: each holds both Mac chips, Node.js runs where the fuse allows it, the background file arrives signed under the app's bundle id so the main executable signs beside it, a click while a frozen run is up starts a window from the main executable listed at the app, and each start with no window runs from the background file, listed there, while a window's runs from the main executable, whichever file started it.
 `src/main/appExecutable.test.ts` holds the background file read as the main executable beside it, and every other program left as it is.
+On a Mac, `run-command.spec.ts` and `run-work.spec.ts` read the started server's pause mark from the kernel, outside the server, and its log line; `src/main/host/macPauseMark.test.ts` holds what the line says when the mark stays or the call cannot be made.
 `src/main/runCommand.test.ts` holds the words after `run`, the window's reading of `run.json` and the lock, Windows' lock file among them, Stop's signal, and the program's identity.
 `src/main/besideRun.test.ts` holds how a command ended, which start entry starts it again, the notice for each ending and wait, and the note Start it here leaves.
 `src/main/shell.beside.test.ts` holds the window beside a command against a stand-in door and presence: it asks over the door with no core, follows the first mate's look and keys from its own copy, applies its Dock choice, answers Start at login and a file picker from its own program, posts its cards' notifications, reads everything once a late door opens, shows the notice and never starts a first mate by itself; and, beside a command it started, waits for it with no notice, answers Start at login from the command's starter, stops it on Stop, starts it again on Start it here, and joins another computer by stopping it, by its address too, asking the command's first mate for the link, and on Leave from there starts the app again rather than a first mate of its own.

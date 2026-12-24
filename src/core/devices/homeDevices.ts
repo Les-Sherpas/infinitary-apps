@@ -60,6 +60,7 @@ import {
   withAutomatic,
 } from "../placed/fseventsdAutoRestart";
 import { fseventsdFixture, fseventsdSampler, readFseventsd } from "../placed/fseventsdReading";
+import { type ProgramMemory, readLargestPrograms } from "../placed/largestPrograms";
 import { LoadLine } from "../placed/loadLine";
 import { placesDueOn, placesHeld, takesPlaces } from "../placed/movedPlaces";
 import type { PlacedSessions } from "../placed/placedSessions";
@@ -153,6 +154,8 @@ export type HomeDevices = {
   /** Stops the crew memory watch the line reads on Linux and Windows (`startCrewWatch`); the home calls it as it quits. */
   stopCrewWatch: () => void;
   computerResources: ComputerResources;
+  /** The programs holding the most memory on this computer, for the freeze recorder's memory record. */
+  largestPrograms: () => Promise<ProgramMemory[] | null>;
   computerLoads: ComputerLoads;
   /** Pairing: the one writer over userData/devices, and the connection's pairing seam. */
   pairing: DevicePairing;
@@ -306,53 +309,54 @@ export async function startHomeDevices(options: {
     changed: () => tasks.invalidatePresentation("load-line"),
     ...(options.step ? { step: options.step } : {}),
   });
+  const localResources = new ResourceSampler({
+    ...(host.someoneUsing ? { someoneUsing: host.someoneUsing } : {}),
+    ...(host.resourceMemory
+      ? { memory: () => host.resourceMemory?.({ lineHoldsRun: () => loadLine.active }) ?? null }
+      : {}),
+    fseventsd: standIns.fseventsdFixture
+      ? fseventsdFixture(standIns.fseventsdFixture)
+      : standIns.isolatedResources
+        ? undefined
+        : fseventsdSampler(
+            withAutomatic(readFseventsd, () => readAutoRestart(fseventsdHelperPath(host.app))),
+          ),
+    processes: readProcessPass,
+    disk: {
+      pauses: diskPausesAt(paths.userData),
+      discovery: host.diskDiscovery,
+      freeBytes: standIns.diskFreeBytes,
+      roots: [
+        { path: paths.userData, location: { kind: "app-data" } },
+        { path: paths.crewmatesDir, location: { kind: "task-area" } },
+        { path: paths.worktreesDir, location: { kind: "work-area" } },
+      ],
+      tasks: () =>
+        tasks
+          .listActive()
+          .filter((record) => !record.deviceId)
+          .map((record) => {
+            const root = join(paths.crewmatesDir, record.id);
+            return {
+              taskId: record.id,
+              key: record.key,
+              root,
+              temp: join(root, TEMP_DIR_NAME),
+              evidence: join(root, "evidence"),
+              ...(record.worktreeDir && record.workspaceState === "present"
+                ? { work: record.worktreeDir }
+                : {}),
+            };
+          }),
+    },
+    repeat: restClock.every,
+    observed: (observation, processes, started, window, cpuWindow) =>
+      loadLine.observe(observation, processes, started, window, cpuWindow),
+    diskObserved: (disk) => loadLine.observeDisk(disk),
+  });
   const computerResources = new ComputerResources({
     work: workDevices,
-    local: new ResourceSampler({
-      ...(host.someoneUsing ? { someoneUsing: host.someoneUsing } : {}),
-      ...(host.resourceMemory
-        ? { memory: () => host.resourceMemory?.({ lineHoldsRun: () => loadLine.active }) ?? null }
-        : {}),
-      fseventsd: standIns.fseventsdFixture
-        ? fseventsdFixture(standIns.fseventsdFixture)
-        : standIns.isolatedResources
-          ? undefined
-          : fseventsdSampler(
-              withAutomatic(readFseventsd, () => readAutoRestart(fseventsdHelperPath(host.app))),
-            ),
-      processes: readProcessPass,
-      disk: {
-        pauses: diskPausesAt(paths.userData),
-        discovery: host.diskDiscovery,
-        freeBytes: standIns.diskFreeBytes,
-        roots: [
-          { path: paths.userData, location: { kind: "app-data" } },
-          { path: paths.crewmatesDir, location: { kind: "task-area" } },
-          { path: paths.worktreesDir, location: { kind: "work-area" } },
-        ],
-        tasks: () =>
-          tasks
-            .listActive()
-            .filter((record) => !record.deviceId)
-            .map((record) => {
-              const root = join(paths.crewmatesDir, record.id);
-              return {
-                taskId: record.id,
-                key: record.key,
-                root,
-                temp: join(root, TEMP_DIR_NAME),
-                evidence: join(root, "evidence"),
-                ...(record.worktreeDir && record.workspaceState === "present"
-                  ? { work: record.worktreeDir }
-                  : {}),
-              };
-            }),
-      },
-      repeat: restClock.every,
-      observed: (observation, processes, started, window, cpuWindow) =>
-        loadLine.observe(observation, processes, started, window, cpuWindow),
-      diskObserved: (disk) => loadLine.observeDisk(disk),
-    }),
+    local: localResources,
     fseventsd: options.fseventsdWatched,
   });
   const computerLoads = new ComputerLoads({
@@ -905,6 +909,7 @@ export async function startHomeDevices(options: {
     },
     stopCrewWatch: crewWatch.stop,
     computerResources,
+    largestPrograms: () => readLargestPrograms(() => localResources.programTasks()),
     computerLoads,
     pairing: devices,
     computerResourceFeed,

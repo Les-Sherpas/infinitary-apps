@@ -314,7 +314,7 @@ describe("a memory reading counts a task's machine as that task's", () => {
     dir = undefined;
   });
 
-  async function read(stops: string[]) {
+  async function sampling(stops: string[]) {
     vi.spyOn(platform, "hostPlatform").mockReturnValue("linux");
     dir = mkdtempSync(join(tmpdir(), "inf-machine-ties-"));
     const root = join(dir, "018aeb98");
@@ -378,6 +378,11 @@ describe("a memory reading counts a task's machine as that task's", () => {
         clock += ms;
       },
     });
+    return sampler;
+  }
+
+  async function read(stops: string[]) {
+    const sampler = await sampling(stops);
     const observation = await sampler.read();
     sampler.dispose();
     if (observation.status !== "sampled" || observation.processes?.status !== "sampled")
@@ -397,6 +402,16 @@ describe("a memory reading counts a task's machine as that task's", () => {
       }),
     ]);
     expect(processes.other).toMatchObject({ processCount: 1, residentBytes: 2.2 * 1024 ** 3 });
+  });
+
+  // INF-17278's approved plan, piece 1: the memory record names each of the
+  // largest programs' task, and a virtual Mac is often the largest.
+  it("gives the proof machine INF-1361's key, and the builder none", async () => {
+    const sampler = await sampling([
+      "container stop infinitary-systemd-proof; container rm infinitary-systemd-proof; container system stop",
+    ]);
+    expect(await sampler.programTasks()).toEqual(new Map([[70624, "INF-1361"]]));
+    sampler.dispose();
   });
 
   it("leaves both unclaimed when the task's stop names neither", async () => {

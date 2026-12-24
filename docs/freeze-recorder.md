@@ -199,9 +199,12 @@ Each line holds, in bytes:
 - `mallocedBytes`: memory V8 itself allocated outside its heap.
 
 It also holds when it was read, the process id, the process's uptime in seconds, the recording build's source identity and the system's newest memory reading (`system`, "The system's memory").
+On a Mac, one more line is taken at once when memory pressure turns critical, at the first critical reading after any other, and at most once every five minutes while pressure flaps (`heardSystem`).
+That line alone holds `largestPrograms`: the ten programs holding the most memory, largest first, each with its name as macOS lists it, cut at 16 characters, its footprint in bytes, and the task it belongs to when it is a task's (`src/core/placed/largestPrograms.ts`).
+It holds no command line or path, and is left out when macOS does not answer in time.
 The split (`memorySplit`) reads the JavaScript heap, the native memory JavaScript holds (`externalBytes`), and the native memory nothing in JavaScript holds: the footprint less the other two, unknown when the footprint is.
 A growing third part points at native objects the app's code no longer reaches, and a growing second part at buffers it still does.
-It records no values or text, and nothing sends it anywhere.
+Beyond those program names it records no values or text, and nothing sends it anywhere.
 
 ## The per-version tally
 

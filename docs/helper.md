@@ -387,6 +387,10 @@ Infinitary keeps its work in its own data folder, so its work follows the one-ti
 - **The home's SSH connection** finds the copy and the grant in either folder (`docs/devices.md`, "Adding a computer by its address"), and its controller ends once its folder moved, so the home connects again to where the work runs (below, "Through the home's SSH").
 - A development run moves its own Firstmate 3000 folder the same way, and may stand in Firstmate 3000's folders instead with `INFINITARY_FOLDER_SPELLING=fm`, as the window's does, and carries it into its agent.
 
+## Never paused by macOS
+
+On a Mac, `<app> work run` withdraws macOS's permission to pause it when memory runs out, as the first mate's command does, and says so in `work.log` (`docs/run.md`, "Never paused by macOS").
+
 ## No screen needed
 
 On Linux the work mode needs a display for the hidden windows it draws - a card's demo recording played before the card goes home, a task's own browser - and a computer that runs work in the background has none: its systemd user service starts with no desktop session, and a computer reached over SSH may have no screen at all.

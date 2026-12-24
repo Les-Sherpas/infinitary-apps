@@ -1428,6 +1428,7 @@ export async function createServices(
     projects: () => repos.list(),
     notify: (wake) => notifyFirstmate(wake, "scheduled"),
     taskWrites: () => taskWriteCount,
+    largestPrograms: homeDevices.largestPrograms,
   });
   holdSeat = (accountId) => firstmate.holdSeatFor(accountId);
   if (!options.paused) {
