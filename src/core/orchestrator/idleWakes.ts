@@ -219,6 +219,25 @@ const IDLE_OPENING = "You stopped with nothing running and nothing up for the ca
 
 export const IDLE_NUDGE_TEXT = `${IDLE_OPENING} Either finish - report under the five headings and emit your merge card - or say what blocks you.`;
 
+/** How the nudge naming a note up on the task begins (`idleNoteNudgeText`). */
+// i18n-exempt: served to the crewmate, never shown to a person
+const IDLE_NOTE_OPENING = "You stopped with nothing running, and the note ";
+
+/** How the nudge naming the captain's unanswered words under a card begins (`idleThreadNudgeText`). */
+// i18n-exempt: served to the crewmate, never shown to a person
+const IDLE_THREAD_OPENING = "The captain wrote under your ";
+
+/**
+ * Whether a crewmate's served words are the ladder's nudge, in any of its
+ * forms (`IDLE_WORDS["idle-nudge"]`): the replay plays a nudge its
+ * recording never saw as a silent turn.
+ */
+export function isIdleNudge(text: string): boolean {
+  return [IDLE_OPENING, IDLE_NOTE_OPENING, IDLE_THREAD_OPENING].some((opening) =>
+    text.startsWith(opening),
+  );
+}
+
 /**
  * What a declared internal step is told it is (FI3-801): its brief makes
  * its report the answer the next step builds on and takes no completion
@@ -266,7 +285,7 @@ export function idleNoteNudgeText(
   answer = false,
   stop?: KeptMergeStop,
 ): string {
-  const noted = `You stopped with nothing running, and the note "${note.title}" (${note.id}) is up, asking the captain nothing.${stop ? ` ${keptMergeStopWords(stop)}` : ""}`;
+  const noted = `${IDLE_NOTE_OPENING}"${note.title}" (${note.id}) is up, asking the captain nothing.${stop ? ` ${keptMergeStopWords(stop)}` : ""}`;
   const waits = `If that note is your outcome and only the captain can act next, ${appTool("report")} with waiting_on_captain naming it; do not post it again.`;
   if (step) return `${noted} ${STEP_ANSWER_WORDS} ${waits} Otherwise either ${STEP_FINISH_WORDS}`;
   if (answer) return `${noted} ${ANSWER_WORDS} ${waits} Otherwise, ${answerFinishWords()}`;
@@ -289,7 +308,7 @@ function keptMergeStopWords(stop: KeptMergeStop): string {
 }
 
 function idleThreadNudgeDefault(mode?: AppToolWordsMode): string {
-  return `The captain wrote under your card and you have not answered: answer in the thread with ${appTool("reply", mode)}, or pass your answer as the reply of your ${appTool("emit_card", mode)} revision, naming their message in answers_message.`;
+  return `${IDLE_THREAD_OPENING}card and you have not answered: answer in the thread with ${appTool("reply", mode)}, or pass your answer as the reply of your ${appTool("emit_card", mode)} revision, naming their message in answers_message.`;
 }
 
 export const IDLE_THREAD_NUDGE_TEXT = idleThreadNudgeDefault("tools");
@@ -302,7 +321,7 @@ export const IDLE_THREAD_NUDGE_TEXT = idleThreadNudgeDefault("tools");
 export function idleThreadNudgeText(waiting?: readonly WakeNote[], merge = false): string {
   const asked = !waiting?.length
     ? idleThreadNudgeDefault()
-    : `The captain wrote under your ${waitingCardWords(waiting)} and you have not answered: answer in ${waiting.length === 1 ? "that card's" : "each card's"} thread with ${appTool("reply")}, naming its card_id, or pass your answer as the reply of ${waiting.length === 1 ? "that card's" : "its"} ${appTool("emit_card")} revision under the same id, naming their message in answers_message.`;
+    : `${IDLE_THREAD_OPENING}${waitingCardWords(waiting)} and you have not answered: answer in ${waiting.length === 1 ? "that card's" : "each card's"} thread with ${appTool("reply")}, naming its card_id, or pass your answer as the reply of ${waiting.length === 1 ? "that card's" : "its"} ${appTool("emit_card")} revision under the same id, naming their message in answers_message.`;
   return merge ? `${asked} ${mergeThreadWords()}` : asked;
 }
 
