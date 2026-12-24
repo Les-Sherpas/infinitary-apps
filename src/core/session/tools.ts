@@ -375,7 +375,7 @@ export type KnowledgeBinding = {
  * the task and working copy a card's pictures are verified against. Every
  * field is optional; a tool binds only when the callbacks it needs are
  * there. A callback may answer later - a conversation held on a computer
- * that runs work asks its home for each (src/core/helper/sessionHost.ts) -
+ * that runs work asks its home for each (src/core/helper/sessionHostAsks.ts) -
  * and every tool awaits it. A callback that asks the home takes that
  * tool's own cancellation last, and only when the runtime gave this call
  * one; a refusal record is not that request.
