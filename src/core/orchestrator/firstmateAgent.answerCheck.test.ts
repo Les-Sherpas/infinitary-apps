@@ -17,15 +17,16 @@ fakeClockEachTest();
  */
 describe("the answer check after a task's close", () => {
   const TITLE = "Build personal panels in isolation";
+  const WORDS = "build the personal panels in isolation";
 
   /** A message whose work runs on, its first mate's turn over. */
   async function atWork() {
     const f = setup({ silent: true });
-    await f.agent.converse("build the personal panels in isolation");
+    await f.agent.converse(WORDS);
     await toolsOf(f.specs).get("spawn_crewmate")?.execute("spawn", {
       title: TITLE,
       goal: "Build the panels in isolation",
-      user_words: "build the personal panels in isolation",
+      user_words: WORDS,
     });
     await vi.waitFor(() => expect(f.crewSpecs).toHaveLength(1));
     await finish(f, "Started the panels.");
@@ -33,38 +34,43 @@ describe("the answer check after a task's close", () => {
     const task = f.tasks.list().find((row) => row.title === TITLE);
     if (!task) throw new Error("no task for the message");
     const close = async () => {
-      await f.supervisor.settling.settle.settleTask(task.id, "discard");
-      expect(f.tasks.get(task.id)?.status).toBe("dropped");
+      await f.supervisor.settling.closing.closeTask(task.id, {
+        status: "done",
+        reason: "answered",
+        actor: "host",
+      });
+      expect(f.tasks.get(task.id)?.status).toBe("done");
     };
-    return { f, close };
+    const standing = () => f.tasks.capture.listAsks().find((ask) => ask.text === WORDS)?.delivery;
+    return { f, close, standing };
   }
 
   it("leaves the messages as they stand while the close runs, and reads them soon after", async () => {
-    const { f, close } = await atWork();
+    const { f, close, standing } = await atWork();
     await close();
-    expect(states(f)).toEqual(["covered"]);
-    await vi.waitFor(() => expect(states(f)).toEqual(["retrying"]));
+    expect(standing()).toBe("covered");
+    await vi.waitFor(() => expect(standing()).toBe("retrying"));
     await vi.waitFor(() => expect(retries(f)).toHaveLength(1));
   });
 
   it("leaves them to the running turn's own end", async () => {
-    const { f, close } = await atWork();
+    const { f, close, standing } = await atWork();
     await f.agent.converse("and what is two plus two?");
     await close();
     await tick();
     await tick();
     await tick();
-    expect(states(f)[0]).toBe("covered");
+    expect(standing()).toBe("covered");
     await finish(f);
-    expect(states(f)[0]).toBe("retrying");
+    expect(standing()).toBe("retrying");
   });
 
   it("reads nothing once the app is quitting", async () => {
-    const { f, close } = await atWork();
+    const { f, close, standing } = await atWork();
     await close();
     await f.agent.dispose();
     await tick();
     await tick();
-    expect(states(f)).toEqual(["covered"]);
+    expect(standing()).toBe("covered");
   });
 });
