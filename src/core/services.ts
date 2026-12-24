@@ -41,7 +41,7 @@ import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { PassSteps, type StepRunner } from "./freeze/passSteps";
 import { startHomeAccounts } from "./homeAccountStartup";
-import { homeSetAsideWords } from "./homeMove/setAsideWordsHome";
+import { homeSetAsideWords } from "./homeMove/outsideWordsSetAsideHome";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
 import { startHomeProjects } from "./homeProjects";

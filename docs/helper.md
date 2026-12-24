@@ -2337,7 +2337,7 @@ An empty text attachment uses a zero-byte source-file order, supported by every 
 
 ### Words from outside in what a move set aside
 
-A computer that runs work replaces the words from outside in the task folders a move or a join set aside in its app's data folder, beside its work folder, on the home's `inf:computer:set-aside-words` order (`setAsideWordsOnWork`, `src/core/homeMove/setAsideWords.ts`; `docs/task-retention.md`, "Words from outside").
+A computer that runs work replaces the words from outside in the task folders a move or a join set aside in its app's data folder, beside its work folder, on the home's `inf:computer:set-aside-words` order (`setAsideWordsOnWork`, `src/core/homeMove/outsideWordsSetAside.ts`; `docs/task-retention.md`, "Words from outside").
 The order carries the same kinds, moments, notes and older calls as `inf:session:delete-outside` and names no task, since the home's record does not say what went aside there.
 The answer names the tasks whose set-aside copies changed, so a delete counts a conversation once.
 It touches nothing and answers none where a first mate lives in that data folder, whose own app cleans them, while one is arriving there, and where its work folder is not the app's own `work`.

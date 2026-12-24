@@ -15,6 +15,7 @@ import { LEFT_BEHIND_ORDER, leftBehindOrders } from "@shared/leftoverPrograms";
 import { LOAD_ORDER } from "@shared/load";
 import { UNKNOWN_VERSION } from "@shared/localYes";
 import { type ManagedPolicy, UNMANAGED } from "@shared/managedPolicy";
+import { SET_ASIDE_WORDS_ORDER } from "@shared/outsideWordsSetAside";
 import { PLACEMENT_FACTS_ORDER } from "@shared/placement";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
 import { someRemoteAllowed } from "@shared/remoteAccess";
@@ -25,7 +26,6 @@ import {
   RESOURCE_ORDER,
   resourceOrders,
 } from "@shared/resources";
-import { SET_ASIDE_WORDS_ORDER } from "@shared/setAsideWords";
 import { isSignInOrderChannel } from "@shared/signIns";
 import {
   HOME_GOODBYE_LIVE,
@@ -72,6 +72,7 @@ import { type GitRouteHandle, openGitRoute } from "../forge/gitEndpoint/openGitR
 import { HOME_ARRIVING_DIR, IncomingHomeMove } from "../homeMove/arriving";
 import { JOIN_SAVE_MS, joinNotedBeside } from "../homeMove/joinHere";
 import { takeSignInsLeftHere } from "../homeMove/leavingSignIns";
+import { setAsideWordsOnWork } from "../homeMove/outsideWordsSetAside";
 import {
   answerDial,
   pinnedReach,
@@ -79,7 +80,6 @@ import {
   REACH_DIAL_MS,
   ReachListener,
 } from "../homeMove/reach";
-import { setAsideWordsOnWork } from "../homeMove/setAsideWords";
 import { hostEnv } from "../hostEnv";
 import { startCrewWatch } from "../placed/crewWatch";
 import { diskPausesAt } from "../placed/diskPauses";
@@ -343,7 +343,6 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   // The one PlacedTasks of this run, which the conversations write through,
   // so the open tasks it keeps in memory see every close (docs/helper.md).
   const placedTasks = new PlacedTasks(dataDir, worktreesDirOf(dataDir));
-  const setAsideWords = setAsideWordsOnWork(dataDir, log);
   // What this computer's finished tasks left (docs/leftover-programs.md,
   // "What a close leaves"), which the home lists and a cleanup look acts on.
   const leftBehind = leftBehindHere({
@@ -351,6 +350,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     closed: (task) => placedTasks.has(task) && placedTasks.state(task).closed,
     runs: () => loadLine.snapshot().runs,
   });
+  const setAsideWords = setAsideWordsOnWork(dataDir, log);
   const resources = new ResourceSampler({
     ...(options.someoneUsing ? { someoneUsing: options.someoneUsing } : {}),
     ...(options.resourceMemory
@@ -1004,11 +1004,11 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         return leftBehind.list();
       }
       if (isHomeMoveOrderChannel(channel)) return homeMove.answer(channel, args);
+      if (channel === SET_ASIDE_WORDS_ORDER) return setAsideWords(args);
       // A kept job's own check or remove, the home's Kept running asks (docs/leftover-programs.md).
       if (channel === KEPT_JOB_ORDER) return runKeptJobHere(keptRoot(placedTasks.tasksDir), args);
       // The home's pass over the working files kept apart here (docs/helper.md, "Kept working files").
       if (channel === KEPT_FILES_ORDER) return placedTasks.kept.pass(args);
-      if (channel === SET_ASIDE_WORDS_ORDER) return setAsideWords(args);
       if (channel === STANDBY_LOCK_ORDER) return standbyLock.answer(args);
       if (channel === AWAKE_ORDER) return answerAwakeOrder(awake, args);
       if (isStandbyOrderChannel(channel)) return standby.answer(channel, args);

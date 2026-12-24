@@ -301,9 +301,9 @@ The answers this Mac kept for that conversation's callbacks (`crewmates/<taskId>
 A computer out of reach or on another contract major is asked again on a later sweep: its own record, and this Mac's copy of it, keep the words until then, since this Mac's copy follows that record by where each file ends and can only take it whole once that computer has replaced them; the answers kept for its callbacks go at once.
 A computer no longer on the list has nothing more to copy, so this Mac's copy is replaced here, as a task of its own is.
 
-The task folders a move or a join set aside are read too, on this Mac and on each computer that runs work (`SetAsideEverywhere`, `src/core/homeMove/setAsideWordsHome.ts`).
+The task folders a move or a join set aside are read too, on this Mac and on each computer that runs work (`SetAsideEverywhere`, `src/core/homeMove/outsideWordsSetAsideHome.ts`).
 Under `moved-away/<move>/` those are the folders in `crewmates/`, `made-since/crewmates/`, `handed-over/crewmates/` and `work/tasks/`, and in each the conversations in `sessions/`, the answers kept in `placed/`, and the files from outside in its hand-over folder.
-The ledger names none of what was read in them, and some belong to tasks the record does not hold, so the first pass reads each folder whole and keeps, in `moved-away/outside-words.json`, its files' count, size and newest change and when the earliest words left in it were read (`SetAsideWords`, `src/core/homeMove/setAsideWords.ts`).
+The ledger names none of what was read in them, and some belong to tasks the record does not hold, so the first pass reads each folder whole and keeps, in `moved-away/outside-words.json`, its files' count, size and newest change and when the earliest words left in it were read (`SetAsideWords`, `src/core/homeMove/outsideWordsSetAside.ts`).
 A later pass reads only a folder that changed or holds words now due.
 That file holds none of the words, and it stays beside the moves' folders, never in one, so it neither changes a move's folder nor brings back one that was removed.
 A due answer that names a file saved from outside takes that file with it, since no ledger lists the files in a hand-over folder set aside.
@@ -322,7 +322,7 @@ A conversation in a turn is never rewritten under its writer.
 The pass lets go of it between turns, so its next turn opens it from its files, and one that is working is noted to be read whole on a later sweep.
 A computer that runs work reads every file of a conversation at each visit, since its clock is its own, and a task that no longer exists is dropped from the ledger.
 `src/core/storage/outsideDataScrub.test.ts` holds the replacement over lines as Pi and the Claude client save them, `src/core/integrations/savedOutsideData.test.ts` holds the pass over a scratch userData with the Google stand-in, and `src/core/placed/placedOutside.test.ts` holds it over a crewmate on a computer that runs work, across the real connection.
-`src/core/homeMove/setAsideWords.test.ts` holds it, with the sign-ins, over the task folders set aside at the home and on a computer a first mate left.
+`src/core/homeMove/outsideWordsSetAside.test.ts` holds it, with the sign-ins, over the task folders set aside at the home and on a computer a first mate left.
 
 ## Notes moved from AGENTS.md
 

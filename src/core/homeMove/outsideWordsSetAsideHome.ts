@@ -1,10 +1,10 @@
 import { type DeviceView, deviceRunsWork } from "@shared/devices";
-import { SET_ASIDE_WORDS_ORDER, setAsideWordsOrders } from "@shared/setAsideWords";
+import { SET_ASIDE_WORDS_ORDER, setAsideWordsOrders } from "@shared/outsideWordsSetAside";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { type OutsideDue, READ_HOUR_MS, type SetAsideOutside } from "../integrations";
 import type { WorkDevices } from "../placed/workDevices";
+import { SetAsideWords } from "./outsideWordsSetAside";
 import { removeSetAsideSignIns } from "./setAsideTasks";
-import { SetAsideWords } from "./setAsideWords";
 
 /** Computers that replace words from outside in the task folders set aside there (`set-aside-words.md`). */
 const SET_ASIDE_WORDS = contractChange("set-aside-words");

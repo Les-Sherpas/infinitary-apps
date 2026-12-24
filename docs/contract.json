@@ -221646,6 +221646,67 @@
           ]
         }
       },
+      "inf:computer:awake": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "plugged": {
+                  "type": "string",
+                  "enum": [
+                    "keep",
+                    "sleep",
+                    "usual"
+                  ]
+                },
+                "battery": {
+                  "type": "string",
+                  "enum": [
+                    "keep",
+                    "sleep",
+                    "usual"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "plugged",
+                "battery"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "power": {
+              "type": "string",
+              "enum": [
+                "plugged",
+                "battery"
+              ]
+            },
+            "can": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "power",
+            "can"
+          ],
+          "additionalProperties": false
+        }
+      },
       "inf:computer:set-aside-words": {
         "effect": "change",
         "request": {
@@ -221735,67 +221796,6 @@
           "required": [
             "tasks"
           ]
-        }
-      },
-      "inf:computer:awake": {
-        "effect": "change",
-        "request": {
-          "type": "array",
-          "prefixItems": [
-            {
-              "type": "object",
-              "properties": {
-                "plugged": {
-                  "type": "string",
-                  "enum": [
-                    "keep",
-                    "sleep",
-                    "usual"
-                  ]
-                },
-                "battery": {
-                  "type": "string",
-                  "enum": [
-                    "keep",
-                    "sleep",
-                    "usual"
-                  ]
-                },
-                "direction": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 500
-                }
-              },
-              "required": [
-                "plugged",
-                "battery"
-              ]
-            }
-          ],
-          "items": false,
-          "minItems": 1,
-          "maxItems": 1
-        },
-        "response": {
-          "type": "object",
-          "properties": {
-            "power": {
-              "type": "string",
-              "enum": [
-                "plugged",
-                "battery"
-              ]
-            },
-            "can": {
-              "type": "boolean"
-            }
-          },
-          "required": [
-            "power",
-            "can"
-          ],
-          "additionalProperties": false
         }
       },
       "inf:computer:disk": {

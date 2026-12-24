@@ -23,8 +23,8 @@ import { appPathsFor } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { setAsideWordsOnWork } from "./setAsideWords";
-import { homeSetAsideWords } from "./setAsideWordsHome";
+import { setAsideWordsOnWork } from "./outsideWordsSetAside";
+import { homeSetAsideWords } from "./outsideWordsSetAsideHome";
 
 /**
  * INF-17476: "Google content past its 30 days, content the person deletes
