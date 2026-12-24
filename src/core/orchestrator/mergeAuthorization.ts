@@ -904,6 +904,8 @@ export type LineageQuestion = {
    * (`approvedChangeBase`); absent, it is read from where it leaves `newBase`.
    */
   builtOn?: string[];
+  /** Other tasks' versions under the approved head, which its record need not name (`stackedOnVersions`). */
+  stackedOn?: string[];
   /**
    * Reads both versions' change readings as every carry gate does
    * (`taskChangeReader`); absent, they are read in the folder as last fetched.

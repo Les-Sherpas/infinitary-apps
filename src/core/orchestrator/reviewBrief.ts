@@ -195,9 +195,9 @@ export type RepairAssessmentFacts = {
   newBase: string;
   /**
    * The version the approved head was built on, which the approved change
-   * is read from: the part under it, or a batch or practice version it was
-   * rebuilt on (`approvedChangeBase`). Absent, the approved change is read
-   * from where it meets `newBase`.
+   * is read from: the part under it, another task's version it sat on, or a
+   * batch or practice version it was rebuilt on (`approvedChangeBase`).
+   * Absent, the approved change is read from where it meets `newBase`.
    */
   approvedBase?: string;
   /** Paths the approved change touches against its own base, and the repaired one against the base it sits on. */

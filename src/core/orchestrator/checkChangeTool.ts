@@ -12,7 +12,12 @@ import { readChangeReading } from "../workspace/changeReading";
 import { git } from "../workspace/git";
 import { landingBranch } from "../workspace/localLand";
 import { fileManages } from "../workspace/repoFileSettings";
-import { approvedBaseCandidates, approvedChangeBase, followBase } from "./baseFollow";
+import {
+  approvedBaseCandidates,
+  approvedChangeBase,
+  followBase,
+  stackedOnVersions,
+} from "./baseFollow";
 import {
   carefulRepairFrom,
   currentCarefulApproval,
@@ -343,6 +348,13 @@ export class CheckChangeTool {
           approvedHead: approval.head,
           ...conflictRepair,
           builtOn,
+          stackedOn: await stackedOnVersions(
+            this.options.tasks,
+            record,
+            repo.path,
+            approval.head,
+            conflictRepair.newBase,
+          ),
         }).catch(() => undefined);
         if (
           (!builtOn.includes(conflictRepair.newBase.trim()) &&
@@ -389,6 +401,16 @@ export class CheckChangeTool {
       const careful = currentCarefulApproval(record);
       const approvedHead = keptBefore?.approvedHead ?? careful?.head;
       const builtOn = approvedBaseCandidates(this.options.tasks, record, this.options.repos);
+      const stackedOn =
+        approvedHead && dir
+          ? await stackedOnVersions(
+              this.options.tasks,
+              record,
+              dir,
+              approvedHead,
+              conflictRepair.newBase,
+            )
+          : [];
       const facts: LineageFacts =
         !approvedHead || !dir
           ? { known: false, why: "no approved head or project folder" }
@@ -398,6 +420,7 @@ export class CheckChangeTool {
               toHead: conflictRepair.toHead,
               newBase: conflictRepair.newBase,
               ...(builtOn.length ? { builtOn } : {}),
+              ...(stackedOn.length ? { stackedOn } : {}),
               read: taskChangeReader(this.options, record),
             }).catch(
               (caught: unknown): LineageFacts => ({
@@ -939,8 +962,14 @@ export async function lineageFacts(dir: string, question: LineageQuestion): Prom
       .split("\n")
       .map((line) => line.trim())
       .filter(Boolean);
-  // Read from the version the approved head was built on, so a batch or a part under it is never counted.
-  const approvedBase = await approvedChangeBase(dir, approvedHead, newBase, question.builtOn);
+  // Read from the version the approved head was built on, so no other change's work under it is counted.
+  const approvedBase = await approvedChangeBase(
+    dir,
+    approvedHead,
+    newBase,
+    question.builtOn,
+    question.stackedOn,
+  );
   // The branch is already home. Store both versions' readings with the
   // repair so a kept merge compares stored facts and does not read again.
   const read = question.read ?? readChangeReading;

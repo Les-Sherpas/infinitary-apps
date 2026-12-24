@@ -530,6 +530,11 @@ export class TaskService {
     return this.writer.store.changes.allForTask(taskId);
   }
 
+  /** The tasks whose change in a project recorded any of these commits as a version (`ChangeStore.recordedAt`). */
+  changesAt(repoId: string, commits: readonly string[]): { taskId: string; head: string }[] {
+    return this.writer.store.changes.recordedAt(repoId, commits);
+  }
+
   byKey(key: string): TaskRecord | undefined {
     return this.writer.store.byKey(key);
   }

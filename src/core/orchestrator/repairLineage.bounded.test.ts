@@ -9,7 +9,8 @@ import { openInMemoryDatabase } from "../storage/db";
 import type { MergeAuthorization } from "../storage/taskRecordTypes";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { approvedBaseCandidates } from "./baseFollow";
+import { seedProject } from "../workspace/seedProject";
+import { approvedBaseCandidates, stackedOnVersions } from "./baseFollow";
 import { lineageFacts } from "./checkChangeTool";
 import { declareMergeRepair } from "./mergeAuthorization";
 
@@ -18,21 +19,24 @@ import { declareMergeRepair } from "./mergeAuthorization";
  * is accepted only when every path the repaired change touches, read from
  * the base it sits on, lies inside the approved version's own paths, read
  * from the version the approved head was built on - the default branch, a
- * batch or practice version it was told to rebuild on, or the part it was
- * built on - and every approved path is still there, unless the declaration
- * names the path. A pure rebuild onto a newer base is therefore accepted with
- * no path named, whatever the approved version sat on.
+ * batch or practice version it was told to rebuild on, the part it was
+ * built on, or a version of another task it was moved onto whose work goes in
+ * on an approval of its own (INF-17265's goal) - and every approved path is
+ * still there, unless the declaration names the path. A pure rebuild onto a
+ * newer base is therefore accepted with no path named, whatever the approved
+ * version sat on. Any other work under the approved head goes in with it, so
+ * its paths count as the approved version's own.
  *
  * A bounded check: every approved base below, by every new base, by every
  * repair, by every set of declared paths from the six a case can touch, runs
  * the host's own path from the record to the verdict - `approvedBaseCandidates`
- * over the task and batch records, `lineageFacts` over real git and
- * `declareMergeRepair`. The expected verdict is worked out from the files
- * each case's commits wrote, never from the code's own reading.
+ * and `stackedOnVersions` over the task and batch records, `lineageFacts` over
+ * real git and `declareMergeRepair`. The expected verdict is worked out from
+ * the files each case's commits wrote, never from the code's own reading.
  */
 
 // Integration budget (docs/test-cohorts.md): real git, one lineage read per
-// case and seventy-five cases in one test, so the budget is the whole sweep's.
+// case and 180 cases in one test, so the budget is the whole sweep's.
 vi.setConfig({ testTimeout: 200_000 });
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -68,8 +72,30 @@ const PATHS = ["own.ts", "own2.ts", "extra.md", "other.ts", "batch.ts", "part.ts
  * - part: on another task's approved version it was built on.
  * - fix: a held batch's fix, built on the held version, sitting in the open
  *   batch beside the changes it repairs.
+ *
+ * On a version of another task that no record of the change names:
+ * - moved: approved, on a batch version only that task was told to rebuild
+ *   on, as INF-17102's change was.
+ * - merged: pushed with no approval; a later version was approved and merged.
+ * - unapproved: of a task still at work that never had an approval.
+ * - dropped: approved, of a task that closed without its work merging.
+ * - carrying: approved, itself built on the change's own first version.
  */
-const BASES = ["main", "batch", "stale", "part", "fix"] as const;
+const BASES = [
+  "main",
+  "batch",
+  "stale",
+  "part",
+  "fix",
+  "moved",
+  "merged",
+  "unapproved",
+  "dropped",
+  "carrying",
+] as const;
+type Base = (typeof BASES)[number];
+/** The approved bases whose other task's work, one file, goes in with the approved change. */
+const GOES_IN_WITH_IT: readonly Base[] = ["unapproved", "dropped", "carrying"];
 /**
  * Where the repaired change sits: the newer default branch, a batch formed
  * again on it carrying the same other change and one more, a newer part.
@@ -81,6 +107,7 @@ const REPAIRS = {
   extra: ["own.ts", "own2.ts", "extra.md"],
   drop: ["own2.ts"],
   "touch-other": ["own.ts", "own2.ts", "other.ts"],
+  "touch-part": ["own.ts", "own2.ts", "part.ts"],
   "edit-own": ["own.ts", "own2.ts"],
 } as const;
 type Repair = keyof typeof REPAIRS;
@@ -100,6 +127,8 @@ function project() {
   };
   const batch = at(start, "batch.ts");
   const part = at(start, "part.ts");
+  const partOnBatch = at(batch, "part.ts");
+  const partLater = at(part, "part.ts");
   const stray = at(start, "stray.ts");
   const newMain = at(start, "license.md");
   const newBases = {
@@ -111,14 +140,21 @@ function project() {
     const first = at(base, "own.ts");
     return { first, head: at(first, "own2.ts") };
   };
-  const own = {
+  const first = at(start, "own.ts");
+  const partOnOwn = at(first, "part.ts");
+  const own: Record<Base, { first: string; head: string }> = {
     main: ownOn(start),
     batch: ownOn(batch),
     stale: ownOn(batch),
     part: ownOn(part),
     fix: ownOn(batch),
+    moved: ownOn(partOnBatch),
+    merged: ownOn(part),
+    unapproved: ownOn(part),
+    dropped: ownOn(part),
+    carrying: { first, head: at(partOnOwn, "own2.ts") },
   };
-  return { repo, start, batch, part, stray, newBases, own };
+  return { repo, start, batch, part, partOnBatch, partLater, partOnOwn, stray, newBases, own };
 }
 
 type Project = ReturnType<typeof project>;
@@ -135,13 +171,29 @@ function repaired(
   run(repo, "cherry-pick", approved.head);
   if (repair === "extra") commit(repo, "extra.md", "notes\n");
   if (repair === "touch-other") commit(repo, "other.ts", "export const other = 2;\n");
+  if (repair === "touch-part") commit(repo, "part.ts", "// part.ts by the repair\n");
   if (repair === "edit-own") commit(repo, "own.ts", "export const own = 2;\n");
   return run(repo, "rev-parse", "HEAD");
 }
 
 /** The batch record each approved base leaves for the task `own`. */
-function batchRecord(facts: Project, base: (typeof BASES)[number]): BatchRecord {
+function batchRecord(facts: Project, base: Base): BatchRecord {
   const other = [{ taskId: "other", head: facts.batch }];
+  if (base === "moved") {
+    return {
+      ...EMPTY_BATCH_RECORD,
+      rebuilds: [
+        {
+          taskId: "part",
+          head: "a".repeat(40),
+          on: facts.batch,
+          branch: "infinitary/batch",
+          members: other,
+          at: 1,
+        },
+      ],
+    };
+  }
   if (base === "batch") {
     return {
       ...EMPTY_BATCH_RECORD,
@@ -219,10 +271,35 @@ function batchRecord(facts: Project, base: (typeof BASES)[number]): BatchRecord 
   return EMPTY_BATCH_RECORD;
 }
 
-function authorization(approvedHead: string): MergeAuthorization {
+/** The other task's pushed versions, each with the approval it had, as its deliveries record them. */
+function recordPart(tasks: TaskService, facts: Project, base: Base): void {
+  const pushed = (head: string, approved: boolean) =>
+    seedDelivery(tasks, "part", {
+      mode: "direct-pr",
+      headSha: head,
+      ...(approved ? { mergeAuthorization: authorization(head, "part") } : {}),
+    });
+  if (base === "moved") pushed(facts.partOnBatch, true);
+  if (base === "merged") {
+    pushed(facts.part, false);
+    pushed(facts.partLater, true);
+    tasks.close("part", { status: "done", reason: "merged", actor: "host" });
+  }
+  if (base === "unapproved") pushed(facts.part, false);
+  if (base === "dropped") {
+    pushed(facts.part, true);
+    tasks.close("part", { status: "dropped", reason: "discarded", actor: "captain" });
+  }
+  if (base === "carrying") {
+    seedDelivery(tasks, "own", { mode: "direct-pr", headSha: facts.own.carrying.first });
+    pushed(facts.partOnOwn, true);
+  }
+}
+
+function authorization(approvedHead: string, task = "own"): MergeAuthorization {
   return {
     version: 1,
-    id: "approval-own",
+    id: `approval-${task}`,
     generation: 1,
     issuer: "captain",
     at: 1,
@@ -232,7 +309,7 @@ function authorization(approvedHead: string): MergeAuthorization {
       host: "github.com",
       owner: "example",
       name: "meter",
-      branch: "inf/own",
+      branch: `inf/${task}`,
       delivery: "direct-pr",
       method: "squash",
     },
@@ -257,12 +334,22 @@ describe("a repair declared none, read from the approved version's own base", ()
     let accepted = 0;
     let cases = 0;
     for (const base of BASES) {
-      const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
+      const db = openInMemoryDatabase();
+      const tasks = new TaskService({ db, now: () => 1_000, strict: true });
+      seedProject(db, {
+        id: "r1",
+        name: "meter",
+        path: facts.repo,
+        origin: "https://github.com/example/meter.git",
+        delivery: "direct-pr",
+      });
       const part = seedTask(tasks, {
         id: "part",
         title: "Add the part",
         status: "completed",
         repoDir: facts.repo,
+        repoId: "r1",
+        branch: "inf/part",
       });
       const own = seedTask(tasks, {
         id: "own",
@@ -270,6 +357,7 @@ describe("a repair declared none, read from the approved version's own base", ()
         status: "completed",
         repoDir: facts.repo,
         repoId: "r1",
+        branch: "inf/own",
         ...(base === "part"
           ? {
               shape: {
@@ -279,52 +367,72 @@ describe("a repair declared none, read from the approved version's own base", ()
             }
           : {}),
       });
+      recordPart(tasks, facts, base);
       const record = batchRecord(facts, base);
       const builtOn = approvedBaseCandidates(tasks, own, {
         get: () => ({ batch: record }),
       });
       const approved = facts.own[base];
-      for (const newBase of NEW_BASES) {
-        for (const repair of Object.keys(REPAIRS) as Repair[]) {
-          cases++;
-          const toHead = repaired(facts, approved, facts.newBases[newBase], repair);
-          const read = await lineageFacts(facts.repo, {
+      const approvedPaths = GOES_IN_WITH_IT.includes(base) ? [...OWN, "part.ts"] : OWN;
+      const swept = NEW_BASES.flatMap((newBase) =>
+        (Object.keys(REPAIRS) as Repair[]).map((repair) => ({
+          newBase,
+          repair,
+          // One working tree makes each repaired version, so they are made in turn.
+          toHead: repaired(facts, approved, facts.newBases[newBase], repair),
+        })),
+      );
+      const reads = await Promise.all(
+        swept.map(async ({ newBase, toHead }) =>
+          lineageFacts(facts.repo, {
             approvedHead: approved.head,
             fromHead: approved.head,
             toHead,
             newBase: facts.newBases[newBase],
             ...(builtOn.length ? { builtOn } : {}),
-          });
-          const touched: readonly string[] = REPAIRS[repair];
-          const differ = [
-            ...touched.filter((path) => !OWN.includes(path)),
-            ...OWN.filter((path) => !touched.includes(path)),
-          ];
-          for (const declared of declarations) {
-            seedDelivery(tasks, own.id, { mergeAuthorization: authorization(approved.head) });
-            const answer = declareMergeRepair(
+            stackedOn: await stackedOnVersions(
               tasks,
-              own.id,
-              {
-                fromHead: approved.head,
-                toHead,
-                newBase: facts.newBases[newBase],
-                impact: "none",
-                changedPaths: declared,
-                evidence: "rebuilt the change on the newer base",
-                validation: "the unit tests",
-              },
-              read,
-              2_000,
+              own,
+              facts.repo,
+              approved.head,
+              facts.newBases[newBase],
+            ),
+          }),
+        ),
+      );
+      for (const [index, { newBase, repair, toHead }] of swept.entries()) {
+        const read = reads[index];
+        if (!read) throw new Error("every repaired version was read");
+        cases++;
+        const touched: readonly string[] = REPAIRS[repair];
+        const differ = [
+          ...touched.filter((path) => !approvedPaths.includes(path)),
+          ...approvedPaths.filter((path) => !touched.includes(path)),
+        ];
+        for (const declared of declarations) {
+          seedDelivery(tasks, own.id, { mergeAuthorization: authorization(approved.head) });
+          const answer = declareMergeRepair(
+            tasks,
+            own.id,
+            {
+              fromHead: approved.head,
+              toHead,
+              newBase: facts.newBases[newBase],
+              impact: "none",
+              changedPaths: declared,
+              evidence: "rebuilt the change on the newer base",
+              validation: "the unit tests",
+            },
+            read,
+            2_000,
+          );
+          const expected = differ.every((path) => declared.includes(path));
+          const got = answer.text.startsWith("Repair accepted");
+          if (got) accepted++;
+          if (got !== expected) {
+            wrong.push(
+              `${base} base, ${newBase} new base, ${repair}, declared [${declared.join(", ")}]: expected ${expected ? "accepted" : "refused"}, got ${answer.text}`,
             );
-            const expected = differ.every((path) => declared.includes(path));
-            const got = answer.text.startsWith("Repair accepted");
-            if (got) accepted++;
-            if (got !== expected) {
-              wrong.push(
-                `${base} base, ${newBase} new base, ${repair}, declared [${declared.join(", ")}]: expected ${expected ? "accepted" : "refused"}, got ${answer.text}`,
-              );
-            }
           }
         }
       }

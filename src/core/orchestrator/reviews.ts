@@ -36,7 +36,12 @@ import { storyLedgerOf } from "../storage/changeProjection";
 import type { MergeRepairAssessment, MergeRepairStep, TaskRecord } from "../storage/taskRecords";
 import { alreadyAllowed } from "../tasks/alreadyAllowed";
 import { TaskService } from "../tasks/taskService";
-import { approvedBaseCandidates, approvedChangeBase, followBase } from "./baseFollow";
+import {
+  approvedBaseCandidates,
+  approvedChangeBase,
+  followBase,
+  stackedOnVersions,
+} from "./baseFollow";
 import type { CardService } from "./cardService";
 import {
   currentCarefulApproval,
@@ -600,6 +605,13 @@ export class Reviews {
             approved.head,
             undecided.newBase,
             approvedBaseCandidates(this.options.tasks, builder, this.options.repos),
+            await stackedOnVersions(
+              this.options.tasks,
+              builder,
+              builder.repoDir,
+              approved.head,
+              undecided.newBase,
+            ),
           ).catch(() => undefined)
         : undefined);
     return {
