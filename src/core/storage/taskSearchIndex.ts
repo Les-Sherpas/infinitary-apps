@@ -23,10 +23,13 @@ import { indexWords, TASK_SEARCH_TOKENIZER } from "./taskSearchWords";
  * A trigger's own `OR IGNORE` gives way to the conflict clause of the
  * statement that fired it, so an upsert's `ON CONFLICT ... DO UPDATE` would
  * fail on a change already queued; the queue row is added only when absent.
+ * A change already queued counts up its `seq` instead, so a step that read
+ * the change before it took the lock sees that it moved since (`catchUp`).
  */
 const queue = (kind: string, ref: string) =>
   // i18n-exempt: SQL, never shown to a person
-  `INSERT INTO task_search_queue (kind, ref) SELECT '${kind}', ${ref}
+  `UPDATE task_search_queue SET seq = seq + 1 WHERE kind = '${kind}' AND ref = ${ref};
+    INSERT INTO task_search_queue (kind, ref) SELECT '${kind}', ${ref}
     WHERE NOT EXISTS (SELECT 1 FROM task_search_queue WHERE kind = '${kind}' AND ref = ${ref});`;
 
 const TRIGGERS: Record<string, string> = {
@@ -106,8 +109,9 @@ function createTriggers(db: AppDatabase): void {
  * words"): one FTS5 row per part, index-only, so SQLite keeps no copy of the
  * words; `task_search_parts` names each row's task, source and reference and
  * a digest of its words, the queue holds what changed since the index last
- * caught up, and the fill row holds the fill's place in the record (null once
- * every task is in) and the rows written since the index was last emptied.
+ * caught up and how often it changed, and the fill row holds the fill's place
+ * in the record (null once every task is in) and the rows written since the
+ * index was last emptied.
  * Additive: dropping the four tables and the triggers reverses it.
  */
 export function addTaskSearchIndex(db: AppDatabase): void {
@@ -128,6 +132,7 @@ export function addTaskSearchIndex(db: AppDatabase): void {
     CREATE TABLE task_search_queue (
       kind TEXT NOT NULL,
       ref TEXT NOT NULL,
+      seq INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY (kind, ref)
     ) WITHOUT ROWID;
     CREATE TABLE task_search_fill (
@@ -158,9 +163,8 @@ export const TASK_SEARCH_FILL_TASKS = 25;
 export const TASK_SEARCH_DRAIN_ROWS = 200;
 /**
  * Characters of words one step writes before it stops at the end of a part,
- * so a long task never makes one step long: each step holds the record's
- * write lock, which the main process's writes wait on, and on a real record
- * of 22,000 tasks a step took about 9 ms at the median.
+ * so a long task never makes one step long: each step's write holds the
+ * record's write lock, which the main process's writes wait on.
  */
 export const TASK_SEARCH_STEP_MAX_CHARS = 50_000;
 /**
@@ -172,6 +176,7 @@ export const TASK_SEARCH_STEP_MAX_CHARS = 50_000;
 export const TASK_SEARCH_REFILL_SHARE = 0.5;
 
 type QueueRow = { kind: "task" | "event" | "card" | "ask" | "reply"; ref: string };
+type QueuedRow = QueueRow & { seq: number };
 
 /** The queued change that writes a part again: a part's ref is that change's. */
 const QUEUE_KIND: Record<Exclude<TaskSearchSource, "title" | "goal">, QueueRow["kind"]> = {
@@ -196,6 +201,15 @@ export class TaskSearchIndex {
   private charsWritten = 0;
   /** `charsWritten` when the step under way began. */
   private stepStart = 0;
+  /**
+   * The record's rows and words a step read before it took the lock, by what
+   * read them; set from the read to the end of the step's write.
+   */
+  private gathered: Map<string, unknown> | undefined;
+  /** Words prepared for the index, by the part they were prepared from. */
+  private preparedWords = new WeakMap<TaskSearchPartWords, string>();
+  /** True while a step reads ahead: its writes are left out, its reads kept. */
+  private gathering = false;
 
   constructor(
     private readonly db: AppDatabase,
@@ -274,53 +288,114 @@ export class TaskSearchIndex {
   }
 
   /**
+   * Run `read` once without the lock, keeping the record's rows and prepared
+   * words it reads and leaving out its writes, then `write` under the lock,
+   * served what `read` kept. Reading and preparing words is most of a step's
+   * time, so the main process's writes wait only for the index's own writes.
+   * What `read` kept may be older than the record by the time `write` runs:
+   * every change since then is queued again, or counted up where it was
+   * queued already, so the next catch-up writes it again. A purge in between
+   * empties the queue, so a catch-up's write finds none of the changes it
+   * read unless one is queued again at the same count: an import gives
+   * events and replies ids the record never gave out, and brings a task or
+   * ask back under its own random id, so only with the words it had when it
+   * was queued.
+   */
+  private twoPhase<T, R>(read: () => T, write: (gathered: T) => R): R {
+    const chars = this.charsWritten;
+    this.gathered = new Map();
+    try {
+      this.gathering = true;
+      let gathered: T;
+      try {
+        gathered = this.db.transaction(read).deferred();
+      } finally {
+        this.gathering = false;
+        this.charsWritten = chars;
+      }
+      return this.write(() => write(gathered));
+    } finally {
+      this.gathered = undefined;
+    }
+  }
+
+  /**
    * Catch up with at most `limit` queued changes, in the queue's (kind, ref)
-   * order, in one transaction; answers whether more are queued.
+   * order; answers whether more are queued. A change that moved after the
+   * read stays queued for the next catch-up.
    */
   catchUp(limit = TASK_SEARCH_DRAIN_ROWS): boolean {
-    return this.write(() => {
-      // i18n-exempt: SQL, never shown to a person
-      const rows = prepared(this.db, "SELECT kind, ref FROM task_search_queue LIMIT ?").all(
-        limit + 1,
-      ) as QueueRow[];
-      // i18n-exempt: SQL, never shown to a person
-      const forget = prepared(this.db, "DELETE FROM task_search_queue WHERE kind = ? AND ref = ?");
-      this.stepStart = this.charsWritten;
-      for (const row of rows.slice(0, limit)) {
-        forget.run(row.kind, row.ref);
-        this.apply(row);
-        if (this.stepFull()) break;
-      }
-      return this.queued();
-    });
+    return this.twoPhase(
+      () => {
+        const rows = prepared(
+          this.db,
+          // i18n-exempt: SQL, never shown to a person
+          "SELECT kind, ref, seq FROM task_search_queue LIMIT ?",
+        ).all(limit) as QueuedRow[];
+        this.stepStart = this.charsWritten;
+        const taken: QueuedRow[] = [];
+        for (const row of rows) {
+          taken.push(row);
+          this.apply(row);
+          if (this.stepFull()) break;
+        }
+        return taken;
+      },
+      (taken) => {
+        const forget = prepared(
+          this.db,
+          // i18n-exempt: SQL, never shown to a person
+          "DELETE FROM task_search_queue WHERE kind = ? AND ref = ? AND seq = ?",
+        );
+        this.stepStart = this.charsWritten;
+        for (const row of taken) {
+          if (forget.run(row.kind, row.ref, row.seq).changes === 0) continue;
+          this.apply(row);
+          if (this.stepFull()) break;
+        }
+        return this.queued();
+      },
+    );
   }
 
   /** Fill the next few tasks a first start has not reached; answers whether more are left. */
   fillStep(limit = TASK_SEARCH_FILL_TASKS): boolean {
-    return this.write(() => {
-      const after = this.fillCursor();
-      if (after === null) return false;
-      const tasks = prepared(
-        this.db,
+    return this.twoPhase(
+      () => {
+        const after = this.fillCursor();
+        if (after === null) return { after, tasks: [], more: false };
+        const tasks = prepared(
+          this.db,
+          // i18n-exempt: SQL, never shown to a person
+          "SELECT rowid, id FROM tasks WHERE rowid > ? ORDER BY rowid LIMIT ?",
+        ).all(after, limit) as { rowid: number; id: string }[];
+        this.stepStart = this.charsWritten;
+        const taken: { rowid: number; id: string }[] = [];
+        for (const task of tasks) {
+          if (this.stepFull()) break;
+          this.writeTask(task.id);
+          taken.push(task);
+        }
+        return {
+          after,
+          tasks: taken,
+          more: taken.length < tasks.length || tasks.length === limit,
+        };
+      },
+      ({ after, tasks, more }) => {
+        if (after === null) return false;
+        // A purge empties the index with no task left, so the cursor it
+        // leaves is null and never the one the read saw.
+        if (this.fillCursor() !== after) return true;
+        this.stepStart = this.charsWritten;
+        for (const task of tasks) this.writeTask(task.id);
         // i18n-exempt: SQL, never shown to a person
-        "SELECT rowid, id FROM tasks WHERE rowid > ? ORDER BY rowid LIMIT ?",
-      ).all(after, limit) as { rowid: number; id: string }[];
-      this.stepStart = this.charsWritten;
-      let reached = after;
-      let written = 0;
-      for (const task of tasks) {
-        if (this.stepFull()) break;
-        this.writeTask(task.id);
-        reached = task.rowid;
-        written += 1;
-      }
-      const more = written < tasks.length || tasks.length === limit;
-      // i18n-exempt: SQL, never shown to a person
-      prepared(this.db, "UPDATE task_search_fill SET after_rowid = ? WHERE id = 1").run(
-        more ? reached : null,
-      );
-      return more;
-    });
+        prepared(this.db, "UPDATE task_search_fill SET after_rowid = ? WHERE id = 1").run(
+          more ? (tasks.at(-1)?.rowid ?? after) : null,
+        );
+        return more;
+      },
+    );
   }
 
   /**
@@ -388,7 +463,7 @@ export class TaskSearchIndex {
     switch (row.kind) {
       case "task": {
         // A task that is gone takes every part of its with it.
-        const parts = taskParts(this.db, row.ref);
+        const parts = this.kept(`task:${row.ref}`, () => taskParts(this.db, row.ref));
         if (parts.length === 0) {
           this.removeTask(row.ref);
           return;
@@ -412,22 +487,22 @@ export class TaskSearchIndex {
         return;
       }
       case "event": {
-        const part = reportPart(this.db, Number(row.ref));
+        const part = this.kept(`event:${row.ref}`, () => reportPart(this.db, Number(row.ref)));
         this.replace([{ source: "report", ref: row.ref }], this.reachedParts(part ? [part] : []));
         return;
       }
       case "ask": {
-        const part = messagePart(this.db, row.ref);
+        const part = this.kept(`ask:${row.ref}`, () => messagePart(this.db, row.ref));
         this.replace([{ source: "message", ref: row.ref }], this.reachedParts(part ? [part] : []));
         return;
       }
       case "reply": {
-        const part = replyPart(this.db, Number(row.ref));
+        const part = this.kept(`reply:${row.ref}`, () => replyPart(this.db, Number(row.ref)));
         this.replace([{ source: "reply", ref: row.ref }], this.reachedParts(part ? [part] : []));
         return;
       }
       case "card": {
-        const parts = cardParts(this.db, row.ref);
+        const parts = this.kept(`card:${row.ref}`, () => cardParts(this.db, row.ref));
         const old = prepared(
           this.db,
           // i18n-exempt: SQL, never shown to a person
@@ -435,11 +510,15 @@ export class TaskSearchIndex {
         ).all(row.ref) as { source: string; ref: string }[];
         this.replace(old, this.reachedParts(parts));
         // A card that moved to another task, or went, moves its thread with it.
-        for (const { id } of prepared(
-          this.db,
-          // i18n-exempt: SQL, never shown to a person
-          "SELECT id FROM card_messages WHERE card_id = ?",
-        ).all(row.ref) as { id: number }[])
+        for (const { id } of this.kept(
+          `thread:${row.ref}`,
+          () =>
+            prepared(
+              this.db,
+              // i18n-exempt: SQL, never shown to a person
+              "SELECT id FROM card_messages WHERE card_id = ?",
+            ).all(row.ref) as { id: number }[],
+        ))
           this.apply({ kind: "reply", ref: String(id) });
         return;
       }
@@ -477,10 +556,28 @@ export class TaskSearchIndex {
       this.db,
       "INSERT OR IGNORE INTO task_search_queue (kind, ref) VALUES (?, ?)",
     );
-    for (const part of allTaskParts(this.db, taskId)) {
+    for (const part of this.kept(`all:${taskId}`, () => allTaskParts(this.db, taskId))) {
       if (part.source === "title" || part.source === "goal" || !this.stepFull()) this.insert(part);
-      else later.run(QUEUE_KIND[part.source], part.ref);
+      else if (!this.gathering) later.run(QUEUE_KIND[part.source], part.ref);
     }
+  }
+
+  /** A read of the record's rows, kept by `key` for the step's write once its read made it. */
+  private kept<T>(key: string, fresh: () => T): T {
+    const gathered = this.gathered;
+    if (gathered?.has(key)) return gathered.get(key) as T;
+    const value = fresh();
+    if (this.gathering) gathered?.set(key, value);
+    return value;
+  }
+
+  /** A part's words as the index holds them, prepared once a step. */
+  private words(part: TaskSearchPartWords): string {
+    const kept = this.preparedWords.get(part);
+    if (kept !== undefined) return kept;
+    const words = part.words.trim() ? indexWords(part.words) : "";
+    this.preparedWords.set(part, words);
+    return words;
   }
 
   private stepFull(): boolean {
@@ -515,7 +612,7 @@ export class TaskSearchIndex {
         // i18n-exempt: SQL, never shown to a person
         "SELECT id, digest FROM task_search_parts WHERE source = ? AND ref = ?",
       ).get(part.source, part.ref) as { id: number; digest: string } | undefined;
-      const words = part.words.trim() ? indexWords(part.words) : "";
+      const words = this.words(part);
       if (row && words && row.digest === digest(part.taskId, words)) continue;
       if (row) this.removeRow(row.id);
       this.insert(part, words);
@@ -532,6 +629,7 @@ export class TaskSearchIndex {
   }
 
   private removeRow(id: number): void {
+    if (this.gathering) return;
     // i18n-exempt: SQL, never shown to a person
     prepared(this.db, "DELETE FROM task_search WHERE rowid = ?").run(id);
     // i18n-exempt: SQL, never shown to a person
@@ -540,11 +638,12 @@ export class TaskSearchIndex {
     prepared(this.db, "UPDATE task_search_fill SET live = live - 1 WHERE id = 1").run();
   }
 
-  private insert(
-    part: TaskSearchPartWords,
-    words = part.words.trim() ? indexWords(part.words) : "",
-  ): void {
+  private insert(part: TaskSearchPartWords, words = this.words(part)): void {
     if (!words) return;
+    if (this.gathering) {
+      this.charsWritten += words.length;
+      return;
+    }
     const { lastInsertRowid } = prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
