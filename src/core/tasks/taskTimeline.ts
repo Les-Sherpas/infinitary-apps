@@ -1,7 +1,7 @@
 import { shownLineText } from "@shared/attachments";
 import { DECLINE_ACTION_ID } from "@shared/cardLeave";
 import { noteTexts } from "@shared/cardNotes";
-import type { CardMessage, CardObservation, CardObservationKind } from "@shared/cards";
+import type { Card, CardMessage, CardObservation, CardObservationKind } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { reportSummary } from "@shared/feed";
 import { inLanguage } from "@shared/i18n/current";
@@ -180,7 +180,7 @@ export type TaskTimelineOptions = {
   /** The card evidence and threads; without it the timeline holds the task's events and actions. */
   cards?: Pick<
     CardStore,
-    "observationsForTask" | "observationById" | "messagesForTask" | "messageById"
+    "observationsForTask" | "observationById" | "messagesForTask" | "messageById" | "get"
   >;
   /** What the task's crewmate did, from its kept sessions (`CrewActions.sourced`). */
   actions?: (task: TaskRecord) => readonly SourcedAction[];
@@ -363,6 +363,21 @@ export class TaskTimeline {
   sources(taskId: string): { entry: TimelineEntry; record: TimelineRecord | null }[] {
     const { placed, records } = this.collect(taskId, undefined, true);
     return placed.map(({ entry }) => ({ entry, record: records.get(entry.id) ?? null }));
+  }
+
+  /**
+   * The card a captain's reply was typed under and the reply's line in its
+   * thread (`AskRecord.typedUnder`), each as the record keeps it; either is
+   * absent when this timeline holds no cards or the record no longer does.
+   */
+  replyUnder(typed: { cardId: string; line: number }): { card?: Card; message?: CardMessage } {
+    const cards = this.options.cards;
+    const card = cards?.get(typed.cardId);
+    const message = cards?.messageById(typed.line);
+    return {
+      ...(card ? { card } : {}),
+      ...(message?.cardId === typed.cardId ? { message } : {}),
+    };
   }
 
   /**
