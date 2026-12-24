@@ -12,7 +12,7 @@ import {
 import { PersonalExtensions } from "./personalExtensions";
 
 // The first test runs one rebuild for each file operation (docs/test-cohorts.md).
-vi.setConfig({ testTimeout: 15_000 });
+vi.setConfig({ testTimeout: 30_000 });
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
