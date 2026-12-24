@@ -19,6 +19,7 @@ import { cardLinkInputSchema, type CardLinkInput } from "../../../src/shared/car
 import { FRAME_VOTE_AUTHOR_SCRIPT, FRAME_VOTE_AUTHOR_SHA256, frameVoteMessageSchema } from "../../../src/shared/plugins/frameVoteScript";
 import { authorVoteState } from "../../../src/renderer/src/cards/share/authorVotes";
 import { sharePreviewPage } from "../../../src/renderer/src/cards/share/previewPage";
+import { pageScheme } from "./pageScheme";
 import { phoneReads } from "./phoneReads";
 import { phonePressRule } from "./pressRule";
 import { phoneTextRule, textScale } from "./textSize";
@@ -392,6 +393,7 @@ window.phoneCard = {
     const document = buildFrameDocument({ csp: `${frameCsp(value.votes ? [...hashes, FRAME_VOTE_AUTHOR_SHA256] : hashes)}; base-uri 'none'; form-action 'none'`,
       theme: value.theme, style: `${cardStylesheet()}${phoneTextRule(scale)}${phonePressRule()}${phoneThemeRule(value.theme, value.colorTheme)}`, html: body.html,
       ...(value.votes ? { script: FRAME_VOTE_AUTHOR_SCRIPT } : {}) });
+    pageScheme(value.theme);
     frame = window.document.createElement("iframe");
     frame.title = "Card body";
     frame.setAttribute("sandbox", FRAME_SANDBOX);
@@ -417,7 +419,10 @@ window.phoneCard = {
       send({ type: "collect", seq, focusUnpicked: true });
     });
   },
-  theme(value, colorTheme) { send({ type: "theme", theme: value, colors: phoneThemeRule(value, colorTheme) }); },
+  theme(value, colorTheme) {
+    pageScheme(value);
+    send({ type: "theme", theme: value, colors: phoneThemeRule(value, colorTheme) });
+  },
   // The device's Text Size changed while the card shows: the body redraws at it in place, its answers and place kept.
   textScale(value) { scale = textScale(value); send({ type: "text-scale", scale }); },
   ping(seq) { send({ type: "ping", seq }); },
@@ -495,6 +500,7 @@ window.phoneCard = {
     scale = textScale(value.textScale);
     const document = buildFrameDocument({ csp: `${frameCsp([])}; base-uri 'none'; form-action 'none'`, theme: value.theme,
       style: `${cardStylesheet()}${phoneTextRule(scale)}${phoneThemeRule(value.theme, value.colorTheme)}`, html: sharePreviewPage(value) });
+    pageScheme(value.theme);
     frame = window.document.createElement("iframe");
     frame.title = "Share preview";
     frame.setAttribute("sandbox", FRAME_SANDBOX);
