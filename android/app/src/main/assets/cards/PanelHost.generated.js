@@ -34595,6 +34595,149 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your first mate ended this card: ${reason}. Nothing on it waits on you.`;
   }
+  function cardEndedPutOffCloseLine(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجّلها ردّك حتى تُغلق ${task}. وستعود حينها.`;
+      case "cs":
+        return `Odloženo vaší odpovědí do uzavření úkolu ${task}. Pak se vrátí.`;
+      case "de":
+        return `Durch deine Antwort verschoben, bis ${task} abgeschlossen ist. Dann kommt sie wieder.`;
+      case "es":
+        return `Pospuesta por tu respuesta hasta que se cierre ${task}. Volverá entonces.`;
+      case "fr":
+        return `Reportée par votre réponse jusqu’à la clôture de ${task}. Elle reviendra alors.`;
+      case "ja":
+        return `あなたの返信で ${task} が閉じるまで後回しにしました。そのときに戻ってきます。`;
+      case "ko":
+        return `선장님의 답장으로 ${task}이(가) 닫힐 때까지 미뤘어요. 그때 다시 돌아와요.`;
+      case "pl":
+        return `Odroczona twoją odpowiedzią do zamknięcia ${task}. Wtedy wróci.`;
+      case "pt-BR":
+        return `Adiado pela sua resposta até ${task} ser encerrada. Ele volta nesse momento.`;
+      case "ru":
+        return `Отложено вашим ответом до закрытия ${task}. Тогда карточка вернётся.`;
+      case "vi":
+        return `Đã hoãn theo trả lời của bạn cho đến khi ${task} đóng. Thẻ sẽ quay lại lúc đó.`;
+      case "zh-Hans":
+        return `已按你的回复推迟到 ${task} 关闭。届时会回来。`;
+      case "zh-Hant":
+        return `已按你的回覆延後到 ${task} 關閉。屆時會回來。`;
+      case "en-XA":
+        return `[Þûţ öƒƒ ûñţîļ ${task} çļöšéš ƀý ýöûŕ ŕéþļý. Îţ çöɱéš ƀáçķ ţĥéñ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put off until ‬${task}‮ closes by your reply. It comes back then.‬`;
+    }
+    return `Put off until ${task} closes by your reply. It comes back then.`;
+  }
+  function cardEndedPutOffEventLine(input2) {
+    const source = input2.source;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجّلها ردّك حتى حدث من ${source}. وستعود حينها.`;
+      case "cs":
+        return `Odloženo vaší odpovědí do události ze služby ${source}. Pak se vrátí.`;
+      case "de":
+        return `Durch deine Antwort verschoben bis zu einem Ereignis von ${source}. Dann kommt sie wieder.`;
+      case "es":
+        return `Pospuesta por tu respuesta hasta un evento de ${source}. Volverá entonces.`;
+      case "fr":
+        return `Reportée par votre réponse jusqu’à un événement de ${source}. Elle reviendra alors.`;
+      case "ja":
+        return `あなたの返信で ${source} からのイベントまで後回しにしました。そのときに戻ってきます。`;
+      case "ko":
+        return `선장님의 답장으로 ${source}의 이벤트까지 미뤘어요. 그때 다시 돌아와요.`;
+      case "pl":
+        return `Odroczona twoją odpowiedzią do zdarzenia ze źródła ${source}. Wtedy wróci.`;
+      case "pt-BR":
+        return `Adiado pela sua resposta até um evento de ${source}. Ele volta nesse momento.`;
+      case "ru":
+        return `Отложено вашим ответом до события из ${source}. Тогда карточка вернётся.`;
+      case "vi":
+        return `Đã hoãn theo trả lời của bạn cho đến khi có sự kiện từ ${source}. Thẻ sẽ quay lại lúc đó.`;
+      case "zh-Hans":
+        return `已按你的回复推迟到 ${source} 传来事件。届时会回来。`;
+      case "zh-Hant":
+        return `已按你的回覆延後到 ${source} 傳來事件。屆時會回來。`;
+      case "en-XA":
+        return `[Þûţ öƒƒ ûñţîļ áñ éṽéñţ ƒŕöɱ ${source} ƀý ýöûŕ ŕéþļý. Îţ çöɱéš ƀáçķ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put off until an event from ‬${source}‮ by your reply. It comes back then.‬`;
+    }
+    return `Put off until an event from ${source} by your reply. It comes back then.`;
+  }
+  function cardEndedPutOffTimeLine(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجّلها ردّك حتى ${time2}. وستعود حينها.`;
+      case "cs":
+        return `Odloženo vaší odpovědí do ${time2}. Pak se vrátí.`;
+      case "de":
+        return `Durch deine Antwort verschoben bis ${time2}. Dann kommt sie wieder.`;
+      case "es":
+        return `Pospuesta por tu respuesta hasta las ${time2}. Volverá entonces.`;
+      case "fr":
+        return `Reportée par votre réponse jusqu’à ${time2}. Elle reviendra alors.`;
+      case "ja":
+        return `あなたの返信で ${time2} まで後回しにしました。そのときに戻ってきます。`;
+      case "ko":
+        return `선장님의 답장으로 ${time2}까지 미뤘어요. 그때 다시 돌아와요.`;
+      case "pl":
+        return `Odroczona twoją odpowiedzią do ${time2}. Wtedy wróci.`;
+      case "pt-BR":
+        return `Adiado pela sua resposta até ${time2}. Ele volta nesse momento.`;
+      case "ru":
+        return `Отложено вашим ответом до ${time2}. Тогда карточка вернётся.`;
+      case "vi":
+        return `Đã hoãn theo trả lời của bạn đến ${time2}. Thẻ sẽ quay lại lúc đó.`;
+      case "zh-Hans":
+        return `已按你的回复推迟到 ${time2}。届时会回来。`;
+      case "zh-Hant":
+        return `已按你的回覆延後到 ${time2}。屆時會回來。`;
+      case "en-XA":
+        return `[Þûţ öƒƒ ûñţîļ ${time2} ƀý ýöûŕ ŕéþļý. Îţ çöɱéš ƀáçķ ţĥéñ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put off until ‬${time2}‮ by your reply. It comes back then.‬`;
+    }
+    return `Put off until ${time2} by your reply. It comes back then.`;
+  }
+  function cardEndedPutOffWordLine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجّلها ردّك حتى تقول كلمتك. يعيدها نائب القبطان حين تطلب.`;
+      case "cs":
+        return `Odloženo vaší odpovědí, dokud neřeknete. Váš první důstojník ji vrátí, až o to požádáte.`;
+      case "de":
+        return `Durch deine Antwort verschoben, bis du es sagst. Dein erster Offizier holt sie zurück, wenn du darum bittest.`;
+      case "es":
+        return `Pospuesta por tu respuesta hasta que tú lo digas. Tu primer oficial la trae de vuelta cuando lo pidas.`;
+      case "fr":
+        return `Reportée par votre réponse jusqu’à votre signal. Votre second la ramène quand vous le demandez.`;
+      case "ja":
+        return `あなたの返信で、あなたの指示まで後回しにしました。頼めば一等航海士が戻します。`;
+      case "ko":
+        return `선장님의 답장으로 선장님 말씀이 있을 때까지 미뤘어요. 요청하시면 일등항해사가 다시 올려요.`;
+      case "pl":
+        return `Odroczona twoją odpowiedzią, aż dasz znać. Pierwszy oficer przywróci ją, gdy poprosisz.`;
+      case "pt-BR":
+        return `Adiado pela sua resposta até você dizer. Seu imediato o traz de volta quando você pedir.`;
+      case "ru":
+        return `Отложено вашим ответом до вашего слова. Старпом вернёт карточку, когда попросите.`;
+      case "vi":
+        return `Đã hoãn theo trả lời của bạn cho đến khi có lời bạn. Thuyền phó đưa thẻ trở lại khi bạn yêu cầu.`;
+      case "zh-Hans":
+        return `已按你的回复推迟，等你发话。你开口后，大副会把它放回来。`;
+      case "zh-Hant":
+        return `已按你的回覆延後，等你發話。你開口後，大副會把它放回來。`;
+      case "en-XA":
+        return `[Þûţ öƒƒ ûñţîļ ýöûŕ ŵöŕð, ƀý ýöûŕ ŕéþļý. Ýöûŕ ƒîŕšţ ɱáţé ƀŕîñĝš îţ ƀáçķ ŵĥéñ ýöû ášķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put off until your word, by your reply. Your first mate brings it back when you ask.‬`;
+    }
+    return `Put off until your word, by your reply. Your first mate brings it back when you ask.`;
+  }
   function cardEndedSettledLine(input2) {
     const reason = input2.reason;
     switch (currentLanguage()) {
@@ -116707,6 +116850,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Taken down by the app‬`;
     }
     return `Taken down by the app`;
+  }
+  function pastEndingPutOffByReply() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجّلها ردّك`;
+      case "cs":
+        return `Odloženo vaší odpovědí`;
+      case "de":
+        return `Durch deine Antwort verschoben`;
+      case "es":
+        return `Pospuesta por tu respuesta`;
+      case "fr":
+        return `Reportée par votre réponse`;
+      case "ja":
+        return `あなたの返信で後回し`;
+      case "ko":
+        return `선장님의 답장으로 미룸`;
+      case "pl":
+        return `Odroczona twoją odpowiedzią`;
+      case "pt-BR":
+        return `Adiado pela sua resposta`;
+      case "ru":
+        return `Отложено вашим ответом`;
+      case "vi":
+        return `Đã hoãn theo trả lời của bạn`;
+      case "zh-Hans":
+        return `已按你的回复推迟`;
+      case "zh-Hant":
+        return `已按你的回覆延後`;
+      case "en-XA":
+        return `[Þûţ öƒƒ ƀý ýöûŕ ŕéþļý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put off by your reply‬`;
+    }
+    return `Put off by your reply`;
   }
   function pastEndingSettledByReply() {
     switch (currentLanguage()) {
@@ -310029,6 +310207,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardEndedLineCrewmateReason,
     cardEndedLineFirstmate,
     cardEndedLineFirstmateReason,
+    cardEndedPutOffCloseLine,
+    cardEndedPutOffEventLine,
+    cardEndedPutOffTimeLine,
+    cardEndedPutOffWordLine,
     cardEndedSettledLine,
     cardFileInChange,
     cardFileInFolder,
@@ -312194,6 +312376,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     pastEndingDuplicate,
     pastEndingFirstmateChose,
     pastEndingHostWithdrawal,
+    pastEndingPutOffByReply,
     pastEndingSettledByReply,
     pastEndingTaskRetired,
     pastEndingUnknown,
@@ -317893,6 +318076,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardEndedLineCrewmateReason": ["reason"],
     "cardEndedLineFirstmate": [],
     "cardEndedLineFirstmateReason": ["reason"],
+    "cardEndedPutOffCloseLine": ["task"],
+    "cardEndedPutOffEventLine": ["source"],
+    "cardEndedPutOffTimeLine": ["time"],
+    "cardEndedPutOffWordLine": [],
     "cardEndedSettledLine": ["reason"],
     "cardFileInChange": [],
     "cardFileInFolder": ["folder"],
@@ -320058,6 +320245,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "pastEndingDuplicate": [],
     "pastEndingFirstmateChose": ["label"],
     "pastEndingHostWithdrawal": [],
+    "pastEndingPutOffByReply": [],
     "pastEndingSettledByReply": [],
     "pastEndingTaskRetired": [],
     "pastEndingUnknown": [],

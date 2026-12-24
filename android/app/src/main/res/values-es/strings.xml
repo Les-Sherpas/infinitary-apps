@@ -1074,6 +1074,10 @@
     <string name="cardEndedLineCrewmateReason">Su tripulante terminó esta tarjeta: %1$s. Nada en ella te espera.</string>
     <string name="cardEndedLineFirstmate">Tu primer oficial terminó esta tarjeta. Nada en ella te espera.</string>
     <string name="cardEndedLineFirstmateReason">Tu primer oficial terminó esta tarjeta: %1$s. Nada en ella te espera.</string>
+    <string name="cardEndedPutOffCloseLine">Pospuesta por tu respuesta hasta que se cierre %1$s. Volverá entonces.</string>
+    <string name="cardEndedPutOffEventLine">Pospuesta por tu respuesta hasta un evento de %1$s. Volverá entonces.</string>
+    <string name="cardEndedPutOffTimeLine">Pospuesta por tu respuesta hasta las %1$s. Volverá entonces.</string>
+    <string name="cardEndedPutOffWordLine">Pospuesta por tu respuesta hasta que tú lo digas. Tu primer oficial la trae de vuelta cuando lo pidas.</string>
     <string name="cardEndedSettledLine">Resuelta por tu respuesta: %1$s. Nada en ella te espera.</string>
     <string name="cardFileInChange">en el cambio</string>
     <string name="cardFileInFolder">guardado en la carpeta %1$s</string>
@@ -3949,6 +3953,7 @@
     <string name="pastEndingDuplicate">Cerrada como duplicada</string>
     <string name="pastEndingFirstmateChose">Tu primer oficial eligió %1$s</string>
     <string name="pastEndingHostWithdrawal">Retirada por la app</string>
+    <string name="pastEndingPutOffByReply">Pospuesta por tu respuesta</string>
     <string name="pastEndingSettledByReply">Resuelta por tu respuesta</string>
     <string name="pastEndingTaskRetired">Retirada al terminar la tarea</string>
     <string name="pastEndingUnknown">Cerrada</string>

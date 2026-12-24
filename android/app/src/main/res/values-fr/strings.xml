@@ -1074,6 +1074,10 @@
     <string name="cardEndedLineCrewmateReason">Son équipier a terminé cette carte : %1$s. Rien n’y attend plus de vous.</string>
     <string name="cardEndedLineFirstmate">Votre second a terminé cette carte. Rien n’y attend plus de vous.</string>
     <string name="cardEndedLineFirstmateReason">Votre second a terminé cette carte : %1$s. Rien n’y attend plus de vous.</string>
+    <string name="cardEndedPutOffCloseLine">Reportée par votre réponse jusqu’à la clôture de %1$s. Elle reviendra alors.</string>
+    <string name="cardEndedPutOffEventLine">Reportée par votre réponse jusqu’à un événement de %1$s. Elle reviendra alors.</string>
+    <string name="cardEndedPutOffTimeLine">Reportée par votre réponse jusqu’à %1$s. Elle reviendra alors.</string>
+    <string name="cardEndedPutOffWordLine">Reportée par votre réponse jusqu’à votre signal. Votre second la ramène quand vous le demandez.</string>
     <string name="cardEndedSettledLine">Réglée par votre réponse : %1$s. Rien n’y attend plus de vous.</string>
     <string name="cardFileInChange">dans la modification</string>
     <string name="cardFileInFolder">enregistré dans le dossier %1$s</string>
@@ -3949,6 +3953,7 @@
     <string name="pastEndingDuplicate">Fermée comme doublon</string>
     <string name="pastEndingFirstmateChose">Votre second a choisi %1$s</string>
     <string name="pastEndingHostWithdrawal">Retirée par l’app</string>
+    <string name="pastEndingPutOffByReply">Reportée par votre réponse</string>
     <string name="pastEndingSettledByReply">Réglée par votre réponse</string>
     <string name="pastEndingTaskRetired">Retirée à la fin de la tâche</string>
     <string name="pastEndingUnknown">Fermée</string>

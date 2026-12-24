@@ -826,6 +826,10 @@
 "cardEndedLineCrewmateReason" = "Sein Crewmitglied hat diese Karte beendet: %1$@. Nichts darauf wartet auf dich.";
 "cardEndedLineFirstmate" = "Dein erster Offizier hat diese Karte beendet. Nichts darauf wartet auf dich.";
 "cardEndedLineFirstmateReason" = "Dein erster Offizier hat diese Karte beendet: %1$@. Nichts darauf wartet auf dich.";
+"cardEndedPutOffCloseLine" = "Durch deine Antwort verschoben, bis %1$@ abgeschlossen ist. Dann kommt sie wieder.";
+"cardEndedPutOffEventLine" = "Durch deine Antwort verschoben bis zu einem Ereignis von %1$@. Dann kommt sie wieder.";
+"cardEndedPutOffTimeLine" = "Durch deine Antwort verschoben bis %1$@. Dann kommt sie wieder.";
+"cardEndedPutOffWordLine" = "Durch deine Antwort verschoben, bis du es sagst. Dein erster Offizier holt sie zurück, wenn du darum bittest.";
 "cardEndedSettledLine" = "Durch deine Antwort entschieden: %1$@. Nichts darauf wartet auf dich.";
 "cardFileInChange" = "in der Änderung";
 "cardFileInFolder" = "im Ordner %1$@ gesichert";
@@ -3296,6 +3300,7 @@
 "pastEndingDuplicate" = "Als Duplikat geschlossen";
 "pastEndingFirstmateChose" = "Dein erster Offizier hat „%1$@“ gewählt";
 "pastEndingHostWithdrawal" = "Von der App entfernt";
+"pastEndingPutOffByReply" = "Durch deine Antwort verschoben";
 "pastEndingSettledByReply" = "Durch deine Antwort entschieden";
 "pastEndingTaskRetired" = "Entfernt, als die Aufgabe endete";
 "pastEndingUnknown" = "Geschlossen";

@@ -826,6 +826,10 @@
 "cardEndedLineCrewmateReason" = "Son équipier a terminé cette carte : %1$@. Rien n’y attend plus de vous.";
 "cardEndedLineFirstmate" = "Votre second a terminé cette carte. Rien n’y attend plus de vous.";
 "cardEndedLineFirstmateReason" = "Votre second a terminé cette carte : %1$@. Rien n’y attend plus de vous.";
+"cardEndedPutOffCloseLine" = "Reportée par votre réponse jusqu’à la clôture de %1$@. Elle reviendra alors.";
+"cardEndedPutOffEventLine" = "Reportée par votre réponse jusqu’à un événement de %1$@. Elle reviendra alors.";
+"cardEndedPutOffTimeLine" = "Reportée par votre réponse jusqu’à %1$@. Elle reviendra alors.";
+"cardEndedPutOffWordLine" = "Reportée par votre réponse jusqu’à votre signal. Votre second la ramène quand vous le demandez.";
 "cardEndedSettledLine" = "Réglée par votre réponse : %1$@. Rien n’y attend plus de vous.";
 "cardFileInChange" = "dans la modification";
 "cardFileInFolder" = "enregistré dans le dossier %1$@";
@@ -3296,6 +3300,7 @@
 "pastEndingDuplicate" = "Fermée comme doublon";
 "pastEndingFirstmateChose" = "Votre second a choisi %1$@";
 "pastEndingHostWithdrawal" = "Retirée par l’app";
+"pastEndingPutOffByReply" = "Reportée par votre réponse";
 "pastEndingSettledByReply" = "Réglée par votre réponse";
 "pastEndingTaskRetired" = "Retirée à la fin de la tâche";
 "pastEndingUnknown" = "Fermée";

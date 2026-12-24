@@ -976,6 +976,10 @@
     <string name="cardEndedLineCrewmateReason">它的船員結束了這張卡片：%1$s。這張卡片上沒有等你處理的事。</string>
     <string name="cardEndedLineFirstmate">你的大副結束了這張卡片。這張卡片上沒有等你處理的事。</string>
     <string name="cardEndedLineFirstmateReason">你的大副結束了這張卡片：%1$s。這張卡片上沒有等你處理的事。</string>
+    <string name="cardEndedPutOffCloseLine">已按你的回覆延後到 %1$s 關閉。屆時會回來。</string>
+    <string name="cardEndedPutOffEventLine">已按你的回覆延後到 %1$s 傳來事件。屆時會回來。</string>
+    <string name="cardEndedPutOffTimeLine">已按你的回覆延後到 %1$s。屆時會回來。</string>
+    <string name="cardEndedPutOffWordLine">已按你的回覆延後，等你發話。你開口後，大副會把它放回來。</string>
     <string name="cardEndedSettledLine">已按你的回覆定下：%1$s。這張卡片上沒有等你處理的事。</string>
     <string name="cardFileInChange">在這次變更中</string>
     <string name="cardFileInFolder">已儲存到檔案夾 %1$s</string>
@@ -3689,6 +3693,7 @@
     <string name="pastEndingDuplicate">因重複而關閉</string>
     <string name="pastEndingFirstmateChose">你的大副選了%1$s</string>
     <string name="pastEndingHostWithdrawal">已由程式撤下</string>
+    <string name="pastEndingPutOffByReply">已按你的回覆延後</string>
     <string name="pastEndingSettledByReply">已按你的回覆定下</string>
     <string name="pastEndingTaskRetired">任務結束時已撤下</string>
     <string name="pastEndingUnknown">已關閉</string>

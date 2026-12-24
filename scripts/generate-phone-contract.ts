@@ -341,16 +341,17 @@ try {
   const catalog = await runner.import<typeof import("../src/shared/i18n/messages.generated.ts")>(join(REPO_ROOT, "src/shared/i18n/messages.generated.ts"));
   type Ending = Parameters<typeof pastEndingWords>[0];
   const ending = contract.requests["inf:cards:past"].response.anyOf.find((part: { type: string }) => part.type === "object").properties.ending.properties;
-  // INF-15161: a decision its author marked settled by the captain's reply (#454) is saved as a choice under that action,
-  // credited to its author. pastEndingWords reads the action before who chose, so the phones' first case for each way of
-  // ending whose words it changes reads the action alone.
-  const { SETTLED_BY_REPLY_ACTION_ID } = await runner.import<typeof import("../src/shared/endedCard.ts")>(join(REPO_ROOT, "src/shared/endedCard.ts"));
-  const settledWords = (how: Ending["how"]) => {
-    const words = new Set((ending.by.enum as NonNullable<Ending["by"]>[]).map((by) => pastEndingWords({ how, by, at: 0, actionId: SETTLED_BY_REPLY_ACTION_ID, label: "{label}" })));
-    if (words.size !== 1) throw new Error(`pastEndingWords words a settled ${how} ending by who chose, and the phones' case reads only its action`);
-    const [settled] = words;
-    return settled === pastEndingWords({ how, at: 0, label: "{label}" }) ? undefined : settled;
-  };
+  // INF-15161: a decision its author marked settled by the captain's reply (#454), or put off on their thread words
+  // (INF-13176), is saved as a choice under that action, credited to its author. pastEndingWords reads the action before
+  // who chose, so the phones' first cases for each way of ending whose words it changes read the action alone.
+  const { PUT_OFF_BY_REPLY_ACTION_ID, SETTLED_BY_REPLY_ACTION_ID } = await runner.import<typeof import("../src/shared/endedCard.ts")>(join(REPO_ROOT, "src/shared/endedCard.ts"));
+  const replyEndings = [SETTLED_BY_REPLY_ACTION_ID, PUT_OFF_BY_REPLY_ACTION_ID];
+  const replyWords = (how: Ending["how"]) => replyEndings.flatMap((actionId) => {
+    const words = new Set((ending.by.enum as NonNullable<Ending["by"]>[]).map((by) => pastEndingWords({ how, by, at: 0, actionId, label: "{label}" })));
+    if (words.size !== 1) throw new Error(`pastEndingWords words a ${actionId} ${how} ending by who chose, and the phones' case reads only its action`);
+    const [reply] = [...words] as [string];
+    return reply === pastEndingWords({ how, at: 0, label: "{label}" }) ? [] : [{ actionId, words: reply }];
+  });
   const endingCases = ending.how.enum.map((how: Ending["how"]) => {
     const variants = new Map<string, string[]>();
     for (const by of ending.by.enum as NonNullable<Ending["by"]>[]) {
@@ -358,9 +359,8 @@ try {
       variants.set(words, [...(variants.get(words) ?? []), by]);
     }
     const fallback = pastEndingWords({ how, at: 0, label: "{label}" });
-    const settled = settledWords(how);
     return [
-      ...(settled === undefined ? [] : [`        case (${JSON.stringify(how)}, _) where ending["actionId"].text == ${JSON.stringify(SETTLED_BY_REPLY_ACTION_ID)}: ${swiftWords(settled, settled.includes("{label}") ? { "{label}": "label" } : {})}`]),
+      ...replyWords(how).map(({ actionId, words }) => `        case (${JSON.stringify(how)}, _) where ending["actionId"].text == ${JSON.stringify(actionId)}: ${swiftWords(words, words.includes("{label}") ? { "{label}": "label" } : {})}`),
       ...[...variants].sort(([left], [right]) => Number(left === fallback) - Number(right === fallback)).map(([words, authors]) => {
         const match = words === fallback ? `(${JSON.stringify(how)}, _)` : authors.map((by) => `(${JSON.stringify(how)}, ${JSON.stringify(by)})`).join(", ");
         return `        case ${match}: ${swiftWords(words, words.includes("{label}") ? { "{label}": "label" } : {})}`;
@@ -633,9 +633,8 @@ try {
       variants.set(words, [...(variants.get(words) ?? []), by]);
     }
     const fallback = pastEndingWords({ how, at: 0, label: "{label}" });
-    const settled = settledWords(how);
     return [
-      ...(settled === undefined ? [] : [`            how == ${kt(how)} && actionId == ${kt(SETTLED_BY_REPLY_ACTION_ID)} -> ${ktWords(settled, settled.includes("{label}") ? { "{label}": "shown" } : {})}`]),
+      ...replyWords(how).map(({ actionId, words }) => `            how == ${kt(how)} && actionId == ${kt(actionId)} -> ${ktWords(words, words.includes("{label}") ? { "{label}": "shown" } : {})}`),
       ...[...variants].sort(([left], [right]) => Number(left === fallback) - Number(right === fallback)).map(([words, authors]) => {
         const match = words === fallback ? `how == ${kt(how)}` : `how == ${kt(how)} && (${authors.map((by) => `by == ${kt(by)}`).join(" || ")})`;
         return `            ${match} -> ${ktWords(words, words.includes("{label}") ? { "{label}": "shown" } : {})}`;

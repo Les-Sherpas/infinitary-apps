@@ -826,6 +826,10 @@
 "cardEndedLineCrewmateReason" = "Член экипажа завершил эту карточку: %1$@. Здесь вас ничего не ждёт.";
 "cardEndedLineFirstmate" = "Ваш старпом завершил эту карточку. Здесь вас ничего не ждёт.";
 "cardEndedLineFirstmateReason" = "Ваш старпом завершил эту карточку: %1$@. Здесь вас ничего не ждёт.";
+"cardEndedPutOffCloseLine" = "Отложено вашим ответом до закрытия %1$@. Тогда карточка вернётся.";
+"cardEndedPutOffEventLine" = "Отложено вашим ответом до события из %1$@. Тогда карточка вернётся.";
+"cardEndedPutOffTimeLine" = "Отложено вашим ответом до %1$@. Тогда карточка вернётся.";
+"cardEndedPutOffWordLine" = "Отложено вашим ответом до вашего слова. Старпом вернёт карточку, когда попросите.";
 "cardEndedSettledLine" = "Решено вашим ответом: %1$@. Здесь вас ничего не ждёт.";
 "cardFileInChange" = "в изменении";
 "cardFileInFolder" = "сохранён в папке %1$@";
@@ -3296,6 +3300,7 @@
 "pastEndingDuplicate" = "Закрыта как дубликат";
 "pastEndingFirstmateChose" = "Ваш старпом выбрал: %1$@";
 "pastEndingHostWithdrawal" = "Снята приложением";
+"pastEndingPutOffByReply" = "Отложено вашим ответом";
 "pastEndingSettledByReply" = "Решено вашим ответом";
 "pastEndingTaskRetired" = "Снята, когда задача завершилась";
 "pastEndingUnknown" = "Закрыта";

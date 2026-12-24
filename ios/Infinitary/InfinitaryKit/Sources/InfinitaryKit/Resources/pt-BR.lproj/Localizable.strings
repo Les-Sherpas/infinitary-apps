@@ -826,6 +826,10 @@
 "cardEndedLineCrewmateReason" = "O tripulante encerrou este cartão: %1$@. Nada nele aguarda você.";
 "cardEndedLineFirstmate" = "Seu imediato encerrou este cartão. Nada nele aguarda você.";
 "cardEndedLineFirstmateReason" = "Seu imediato encerrou este cartão: %1$@. Nada nele aguarda você.";
+"cardEndedPutOffCloseLine" = "Adiado pela sua resposta até %1$@ ser encerrada. Ele volta nesse momento.";
+"cardEndedPutOffEventLine" = "Adiado pela sua resposta até um evento de %1$@. Ele volta nesse momento.";
+"cardEndedPutOffTimeLine" = "Adiado pela sua resposta até %1$@. Ele volta nesse momento.";
+"cardEndedPutOffWordLine" = "Adiado pela sua resposta até você dizer. Seu imediato o traz de volta quando você pedir.";
 "cardEndedSettledLine" = "Resolvido pela sua resposta: %1$@. Nada nele aguarda você.";
 "cardFileInChange" = "na mudança";
 "cardFileInFolder" = "salvo na pasta %1$@";
@@ -3296,6 +3300,7 @@
 "pastEndingDuplicate" = "Fechado como duplicado";
 "pastEndingFirstmateChose" = "Seu imediato escolheu %1$@";
 "pastEndingHostWithdrawal" = "Removido pelo app";
+"pastEndingPutOffByReply" = "Adiado pela sua resposta";
 "pastEndingSettledByReply" = "Resolvido pela sua resposta";
 "pastEndingTaskRetired" = "Removido quando a tarefa terminou";
 "pastEndingUnknown" = "Fechado";

@@ -475,6 +475,7 @@ public enum PhonePastEnding {
         let label = ending["label"].text ?? PhoneMessages.`pastEndingAnOption`()
         return switch (ending["how"].text ?? "unknown", ending["by"].text ?? "captain") {
         case ("chose", _) where ending["actionId"].text == "settled-by-reply": PhoneMessages.`pastEndingSettledByReply`()
+        case ("chose", _) where ending["actionId"].text == "put-off-by-reply": PhoneMessages.`pastEndingPutOffByReply`()
         case ("chose", "firstmate"): PhoneMessages.`pastEndingFirstmateChose`(label: label)
         case ("chose", "crewmate"): PhoneMessages.`pastEndingCrewmateChose`(label: label)
         case ("chose", "host"): PhoneMessages.`pastEndingChosenAutomatically`(label: label)

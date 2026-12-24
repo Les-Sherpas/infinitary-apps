@@ -826,6 +826,10 @@
 "cardEndedLineCrewmateReason" = "أنهى فرد الطاقم هذه البطاقة: %1$@. لا شيء فيها بانتظارك.";
 "cardEndedLineFirstmate" = "أنهى نائب القبطان هذه البطاقة. لا شيء فيها بانتظارك.";
 "cardEndedLineFirstmateReason" = "أنهى نائب القبطان هذه البطاقة: %1$@. لا شيء فيها بانتظارك.";
+"cardEndedPutOffCloseLine" = "أجّلها ردّك حتى تُغلق %1$@. وستعود حينها.";
+"cardEndedPutOffEventLine" = "أجّلها ردّك حتى حدث من %1$@. وستعود حينها.";
+"cardEndedPutOffTimeLine" = "أجّلها ردّك حتى %1$@. وستعود حينها.";
+"cardEndedPutOffWordLine" = "أجّلها ردّك حتى تقول كلمتك. يعيدها نائب القبطان حين تطلب.";
 "cardEndedSettledLine" = "حسمه ردّك: %1$@. لا شيء فيها بانتظارك.";
 "cardFileInChange" = "ضمن التغيير";
 "cardFileInFolder" = "حُفظ في المجلد %1$@";
@@ -3296,6 +3300,7 @@
 "pastEndingDuplicate" = "أُغلقت بوصفها مكررة";
 "pastEndingFirstmateChose" = "اختار نائب القبطان %1$@";
 "pastEndingHostWithdrawal" = "أزالها التطبيق";
+"pastEndingPutOffByReply" = "أجّلها ردّك";
 "pastEndingSettledByReply" = "حسمه ردّك";
 "pastEndingTaskRetired" = "أُزيلت عند انتهاء المهمة";
 "pastEndingUnknown" = "أُغلقت";
