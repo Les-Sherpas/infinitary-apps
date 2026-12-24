@@ -981,6 +981,14 @@ The host makes each page (`src/main/host/taskBrowser.ts`, behind `HostTaskBrowse
 - It is a hidden window of its own at 1280 by 800, or the room the captain's maximized view gives it ("The view"), never a view in the app's window: only a window's own page paints and takes input while nobody can see it.
   The core alone resizes it (`HostBrowserPage.resize`), and a second page opens at its opener's size.
   The view the captain watches draws pictures of it (above), so the page stays hidden while it is watched.
+  On Linux and Windows the built-in engine takes the page's picture from its picture stream, as the Chrome engine does there (`streamCapture`, below).
+  A window there that is never shown never presents the frame the browser's screenshot waits for (outside issues #540, #828 and #1606).
+  The browser answered every other screenshot only when the next one made it draw again, with an older frame that was half drawn after a scroll.
+  The page is not drawn offscreen, which answers every screenshot too: on an offscreen page a click inside a frame from another site never reaches that frame.
+  Under a Wayland compositor the stream gives such a window no frame either, so a picture there still fails, now within the screenshot's bound.
+  A Mac's hidden window answers every screenshot, so a Mac takes it as before.
+  A screenshot in either engine fails within its own bound, well inside the command's (`withinCapture`, `src/main/host/pageProtocol.ts`).
+  So a picture the browser never answers never holds the page and is never saved late.
 - Its site data lives in a partition unique to that open, in memory only, cleared when it closes, its sign-ins with it, unless the task may use a signed-in site, when its pages open in the kept profile ("Signed-in sites"); its cookies are read and removed for the core alone (`HostBrowserCookies`), and so is its page's own storage (`HostPageStorage`).
 - It is sandboxed with context isolation and web security on, has no preload and so no app bridge, and refuses every permission and device permission but what the captain allowed once ("A site's asks"), and every new window but a second page the core lets in ("A second page"); a download goes only where the core says ("A download").
 - Navigation, redirects and frame navigation are checked against the same policy as requests; loopback is reached directly, and everything else through the browser's connection guard, its session's one proxy ("Where a page may go").
@@ -1146,6 +1154,10 @@ It walks one order of each pair of the engine's moves that commute, a run and a 
 `tests/e2e/task-browser-frames.spec.ts` drives the real core and Electron host on a page whose form sits in a frame from another site: the frame reads under its site's line, the crewmate types into its field and sends it with Enter, the page believes it is in front, and a passkey request in the frame ends as not allowed before a second passes on the frame's own clock, with its notice.
 `wheelScroll.test.ts` holds that a wheel does not return until that scroller's scroll has ended, and that a page already at that edge does not wait.
 `tests/e2e/task-browser-actions.spec.ts` exercises the real core delegate and Electron host in the hermetic launcher: hover reveals a menu, two fields hold their values, real pointer input drops an item, edge scrolls reach their content, and a crop photographs one element.
+`tests/e2e/task-browser-pictures.spec.ts` drives the real core and Electron host through several pictures in a row and two after a scroll (outside issue #1606).
+Each is whole and within the screenshot's bound.
+`src/main/host/taskBrowserPictures.windows.integration.test.ts` does the same on Windows in a bare Electron (#540).
+Without the stream picture it fails there at the first picture.
 `tests/e2e/task-browser-file-request.spec.ts` does the same for a page that asks for a file: the crewmate's press on a site's own file button opens no picker and leaves every page window hidden, `upload` refuses a file outside the working copy or through a link out of it and attaches one inside it, printing answers without opening anything, and while the captain holds the page their press on the same button takes the app's picker's file and their press on a color field opens no picker.
 `taskBrowsers.reading.test.ts` also holds a same-page action answering only changed lines, a no-change action, and a fresh inspection recovering the full window.
 `window.test.ts` holds the windows: a page that fits whole with no map, a repeated passage folded at its depth, a cut within its bound with its map and next lines, reading on from a line and past the end, a search past the cut within the smaller bound and stepping to the next match, a search reading a whole cut passage, the lines on screen with the skipped lines named, the top when nothing could be placed, the part around a passage, and a small page shown whole around its words.
