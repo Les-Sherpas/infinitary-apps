@@ -1326,6 +1326,7 @@ export class PlacedCopies {
             if (!marked)
               await unmarkTaskBranch(repoDir, own).catch((caught) =>
                 this.options.log(
+                  // i18n-exempt: the developer log
                   `could not take ${taskId}'s mark off ${own}: ${messageOf(caught)}`,
                 ),
               );
