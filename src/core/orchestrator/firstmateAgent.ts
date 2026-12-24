@@ -26,6 +26,7 @@ import { FIRSTMATE_CONTRACT_VERSION, firstmatePromptSha } from "../pi/piResource
 import type { ModelSession } from "../session/session";
 import { type AskRecord, askReceipt, FEEDBACK_FROM_APP_VIA } from "../storage/askStore";
 import { FIRSTMATE_RECIPIENT, INBOX_ATTEMPT_MAX } from "../storage/inboxStore";
+import { onTurnAfterTimers } from "../tasks/taskProtocol";
 import type { DeliveryNote } from "./answerDelivery";
 import { AnswerDeliveryCheck, cardLookups } from "./answerDeliveryCheck";
 import { AskCapture } from "./askCapture";
@@ -164,7 +165,8 @@ export class FirstmateAgent {
    * reconcile, and a drain that resumes now starts no turn.
    */
   private disposed = false;
-  private answerCheckTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Calls off the answer check now waiting (`checkAnswersSoon`). */
+  private cancelAnswerCheck: (() => void) | undefined;
   /** The captain's steers the session accepted since the last turn ended, oldest first. */
   private acceptedSteers: AcceptedSteer[] = [];
   /** The text each accepted steer went to the session as, which it hands back unread. */
@@ -1030,20 +1032,25 @@ export class FirstmateAgent {
    * same change has come and gone by now, and the next one is the tick's.
    */
   private checkAnswersSoon(): void {
-    if (this.running || this.disposed || this.answerCheckTimer) return;
-    this.answerCheckTimer = setTimeout(() => {
-      this.answerCheckTimer = undefined;
+    if (this.running || this.disposed || this.cancelAnswerCheck) return;
+    const check = () => {
+      this.cancelAnswerCheck = undefined;
       if (this.running) return;
       (this.options.step ?? unstepped)("answer-check", () => this.delivery.sweep());
       void this.drainInbox();
+    };
+    // On a busy computer the board update and this wait come due together.
+    const timer = setTimeout(() => {
+      this.cancelAnswerCheck = onTurnAfterTimers(check);
     }, ANSWER_CHECK_WAIT_MS);
-    this.answerCheckTimer.unref?.();
+    timer.unref?.();
+    this.cancelAnswerCheck = () => clearTimeout(timer);
   }
 
   /** The quit: settles once an attach in flight has stopped (`FirstmateSeat.dispose`). */
   dispose(): Promise<void> {
     this.disposed = true;
-    clearTimeout(this.answerCheckTimer);
+    this.cancelAnswerCheck?.();
     this.lane.clearCoalesceTimer();
     return this.seat.dispose();
   }

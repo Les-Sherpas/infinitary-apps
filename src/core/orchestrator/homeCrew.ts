@@ -151,6 +151,7 @@ export function startHomeCrew({
   forgeFor,
   leftoverPrograms,
   step,
+  ownTurn,
   homePersonal,
   readBrowsers,
   browserDisabled,
@@ -232,6 +233,7 @@ export function startHomeCrew({
   forgeFor: HomeForges["forgeFor"];
   leftoverPrograms: LeftoverPrograms;
   step: <T>(name: string, run: () => T) => T;
+  ownTurn: () => Promise<void>;
   homePersonal: Pick<HomePersonal, "live">;
   readBrowsers: () => ReturnType<typeof startTaskBrowsers>;
   browserDisabled: (taskId: string) => boolean;
@@ -576,6 +578,7 @@ export function startHomeCrew({
     purgedFolders,
     leftovers: leftoverPrograms,
     step,
+    ownTurn,
     personal: homePersonal.live,
     ...(host.mediaProbe ? { mediaProbe: host.mediaProbe } : {}),
     ...(host.typefaceProbe ? { typefaceProbe: host.typefaceProbe } : {}),

@@ -555,7 +555,10 @@ export class TaskClosing {
       await children;
     }
     // Any close may release a row waiting on this task, or leave one
-    // waiting forever (the ready query and the dead-blocker card, P2).
+    // waiting forever (the ready query and the dead-blocker card, P2). The
+    // board update this close set off is often due by now, and in one turn
+    // with the sweep it holds the main thread for both.
+    if (this.host.ownTurn) await this.host.ownTurn();
     void step("close-gates", () => this.host.sweepGates(this.host.now()));
   }
 

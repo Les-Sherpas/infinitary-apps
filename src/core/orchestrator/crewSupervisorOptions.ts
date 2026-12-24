@@ -695,6 +695,8 @@ export type CrewSupervisorOptions = {
    * close" and "Work outside the pass"); absent, the work only runs.
    */
   step?: StepRunner;
+  /** An event-loop turn past the timers now due (`afterDueTimers`), for the sweep a task's close ends with. */
+  ownTurn?: () => Promise<void>;
   sendDraftOnly?: import("./changeDelivery").ChangeDelivery["sendDraftOnly"];
   /**
    * Put the change in where the project lives (the forge seam), injected

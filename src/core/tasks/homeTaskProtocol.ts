@@ -63,6 +63,7 @@ export function startHomeTaskProtocol({
   modelLabel,
   step,
   currentStep,
+  ownTurn,
   broadcastEvent,
   emit,
 }: {
@@ -78,6 +79,8 @@ export function startHomeTaskProtocol({
   modelLabel: (model: string) => string | undefined;
   step: NonNullable<TaskProtocolOptions["step"]>;
   currentStep?: TaskProtocolOptions["currentStep"];
+  /** An event-loop turn past the timers now due (`afterDueTimers`). */
+  ownTurn: () => Promise<void>;
   broadcastEvent: TaskProtocolOptions["broadcastEvent"];
   emit: TaskProtocolOptions["emit"];
 }): {
@@ -105,11 +108,19 @@ export function startHomeTaskProtocol({
       runningTurnFrom: late.turnStartedAt?.(record) ?? null,
       now: Date.now(),
     });
-  // Each close keeps the totals of the same read, once, in its own commit;
-  // its crewmate's sessions, the long part of it, can be read ahead.
+  // Each close keeps the totals of the same read, once, in its own commit.
+  // Its crewmate's sessions, the long part of it, can be read ahead, and then
+  // the whole read once: its totals are dropped, but the task's events and
+  // cards are then in memory for the close's own read. Sessions still as they
+  // were last read mean this whole read has already run.
   tasks.keepTimeAtClose(
     (record) => timeOf(record),
-    (record) => crewTurns.readAhead(record),
+    (record) =>
+      crewTurns.readAhead(record)?.then(async () => {
+        await ownTurn();
+        step("close-ahead", () => timeOf(record));
+        await ownTurn();
+      }),
   );
   const taskProtocol = new TaskProtocol({
     tasks,

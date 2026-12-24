@@ -208,6 +208,11 @@ export type SettleServiceHost = {
    * the freeze recorder (`PassSteps.run`); absent, the part only runs.
    */
   step?: <T>(name: string, run: () => T) => T;
+  /**
+   * Settles on an event-loop turn past the timers now due (`afterDueTimers`),
+   * for a close's sweep; absent, the sweep runs on the close's own turn.
+   */
+  ownTurn?: () => Promise<void>;
   localRepair?: (
     taskId: string,
     clash: import("../workspace/localLand").LocalConflict,

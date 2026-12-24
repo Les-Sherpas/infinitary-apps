@@ -242,6 +242,7 @@ When a task closes, the task service keeps that read's totals in the same commit
 The read is the one the Timeline tab draws (`TaskService.keepTimeAtClose`, set by `startHomeTaskProtocol`), so what is kept is what the tab showed at the close.
 It takes only the timeline's events of the kinds the table above reads (`TIME_EVENT_KINDS`), so a task's reports and steers are not decoded for it.
 A crewmate's sessions are the long part of the read, up to tens of megabytes, so a close first takes them in 512 KiB at a time off its commit (`TaskService.readAheadOfClose`, `SessionFollower.readAhead`), and the read inside the commit parses only the lines written since.
+The whole read then runs once before the commit, on a turn of its own (`close-ahead`), so the commit's own read finds the task's events and cards already in the database's cache.
 That wait comes before the close changes anything; a close that must record before anything yields has it before its own last checks (`TaskClosing.readAhead`), and one that fails leaves the whole read to the commit.
 A close of the record alone (`TaskService.close` outside `TaskClosing`) reads whole in its commit.
 A task that closes again after it opened again keeps only its newest close's totals; later writes on a closed task keep nothing more, and a read that fails keeps nothing for that close and never stops it.

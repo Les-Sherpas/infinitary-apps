@@ -371,8 +371,6 @@ export class SettleService {
           ...receipt,
         },
       });
-      // Landing releases any queued row waiting on this task (R1).
-      void this.host.sweepGates(this.host.now());
       return { ok: true, text: `Merged "${record.title}" into ${into}.` };
     } catch (caught) {
       if (caught instanceof LocalMergeConflict && this.host.localRepair) {
@@ -667,7 +665,6 @@ export class SettleService {
         },
         { recordBeforeStop: true },
       );
-      void this.host.sweepGates(this.host.now());
       return true;
     } finally {
       lease.release();
@@ -892,8 +889,9 @@ export class SettleService {
       refreshText = refresh.refreshed
         ? " The managed checkout is up to date."
         : ` ${this.folderNotUpdated(record, actor, refresh, result.receipt?.sha)}`;
+      // The close swept before the folder was up to date, which a start checks.
+      void this.host.sweepGates(this.host.now());
     }
-    void this.host.sweepGates(this.host.now());
     return {
       ok: true,
       text: `${result.text}${refreshText}`,
