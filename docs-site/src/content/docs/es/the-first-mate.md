@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "393e44ef19cb97f8"
+    "5a34e28f2c49d511"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,6 +106,7 @@ Para cambiar la tecla, o desactivar el dictado, usa **Dictado** en [Configuraci�
 
 En una llamada hablas en voz alta con tu primer oficial, y te responde en voz alta.
 Sabe qué tarjeta tienes delante y hace lo que le pides, como lo haría con un mensaje escrito.
+Pregúntale por esa tarjeta y responde con lo que dice la tarjeta; cuando la parte que oye no lo dice, como qué hará un botón de una tarjeta larga, primero consulta la tarjeta y responde en pocos segundos, en lugar de decir que no lo sabe.
 En una llamada, también recorre tus tarjetas en cuanto se lo pides: la tarjeta siguiente, la anterior o la siguiente nueva, una tarjeta por su título, desplazar la tarjeta que tienes delante, maximizarla, su hilo y las pestañas de una tarjeta de tarea, y apartar la tarjeta que tienes delante o recuperar todas las tarjetas.
 También responde por ti la tarjeta que tienes delante: elige opciones, escribe en sus campos y en su cuadro de respuesta, responde en su hilo y pulsa un botón diciendo sus palabras al hacerlo.
 Solo pulsa un botón o elige una opción cuando pides exactamente lo que hace.

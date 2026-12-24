@@ -81,6 +81,7 @@ To change the key, or turn dictation off, use **Dictation** in [Settings → Gen
 
 On a call you talk with your first mate out loud, and it answers out loud.
 It knows which card is in front of you and does what you ask, as it would for a typed message.
+Ask about that card and it answers from what the card says; when the part it hears does not say, such as what a long card's button will do, it looks the card up first and answers in a few seconds, rather than saying it does not know.
 On a call, it also moves through your cards the moment you ask: the next, previous or next new card, a card by its title, scrolling the card in front, maximizing it, its thread and a task card's tabs, and putting the card in front aside or bringing every card back.
 It also answers the card in front for you: it picks options, types into its fields and reply box, replies in its thread, and presses a button, saying the button's words as it does.
 It presses a button or picks an option only when you ask for exactly what it does.

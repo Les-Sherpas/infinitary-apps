@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "393e44ef19cb97f8"
+    "5a34e28f2c49d511"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,6 +106,7 @@ Um die Taste zu ändern oder das Diktat auszuschalten, nutz **Diktat** unter [Ei
 
 Bei einem Anruf sprichst du laut mit deinem ersten Offizier, und er antwortet laut.
 Er weiß, welche Karte vor dir liegt, und tut, worum du ihn bittest, wie bei einer getippten Nachricht.
+Fragst du nach dieser Karte, antwortet er aus dem, was auf der Karte steht; sagt der Teil, den er hört, es nicht, etwa was ein Knopf einer langen Karte tun wird, schaut er zuerst auf der Karte nach und antwortet in wenigen Sekunden, statt zu sagen, dass er es nicht weiß.
 Bei einem Anruf blättert er außerdem sofort durch deine Karten, sobald du darum bittest: die nächste, vorherige oder nächste neue Karte, eine Karte nach ihrem Titel, die Karte vor dir scrollen, sie maximieren, ihren Verlauf und die Tabs einer Aufgabenkarte, und die Karte vor dir beiseitelegen oder alle Karten zurückholen.
 Es beantwortet auch die Karte vorne für dich: Es wählt Optionen, tippt in ihre Felder und ihr Antwortfeld, antwortet in ihrem Verlauf und drückt eine Schaltfläche, deren Worte es dabei sagt.
 Es drückt eine Schaltfläche oder wählt eine Option nur, wenn du genau um das bittest, was sie tut.

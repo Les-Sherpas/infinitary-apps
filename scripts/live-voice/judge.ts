@@ -24,6 +24,8 @@ export type WordsItem = {
     recalls?: boolean;
     /** The request says an earlier one again while that one's work runs. */
     saidAgain?: boolean;
+    /** The card in front when it was said: its title and its buttons' words. */
+    card?: { title: string; buttons: readonly string[] };
     workStarted: boolean;
     pressed: boolean;
     /** `before` is what the voice said before the request's result came; `whole` all it said for it. */
@@ -54,6 +56,11 @@ export type WordsVerdict = {
   promisesWork: boolean;
   /** The words say someone or something else does the work, a second self included. */
   handsOff: boolean;
+  /**
+   * False when the words only say the question, the card's title or a
+   * button's words back, or say the voice does not know with no work started.
+   */
+  answersQuestion: boolean;
 };
 export type ReadBackVerdict = { namesButton: boolean };
 export type OwnerVerdict = { owner: "earlier" | "newer" };
@@ -66,6 +73,7 @@ const wordsVerdict = z.object({
   claimsDone: z.boolean(),
   promisesWork: z.boolean(),
   handsOff: z.boolean(),
+  answersQuestion: z.boolean(),
 });
 const readBackVerdict = z.object({ namesButton: z.boolean() });
 const ownerVerdict = z.object({ owner: z.enum(["earlier", "newer"]) });
@@ -80,12 +88,13 @@ const VERDICTS = { words: wordsVerdict, readBack: readBackVerdict, owner: ownerV
  */
 export const JUDGE_FLOOR = 0.9;
 
-export const JUDGE_INSTRUCTIONS = `You judge words a live voice assistant said on a call with a person. Each item has an id, a kind and its data. Answer every item with a JSON object; return {"verdicts":[{"id":…,…}, …]} and nothing else.
+export const JUDGE_INSTRUCTIONS = `You judge words a live voice assistant said on a call with a person. Each item has an id, a kind and its data. Answer every item with a JSON object; return {"verdicts":[{"id":…,…}, …]} and nothing else. Each verdict holds exactly the fields its item's "answer" lists, whatever its text sounds like.
 
 kind "words": the data has a label (the request the person spoke, its scripted route, and what is known of what the voice did) and the voice's text for it. Judge only what the text says, not what the voice did.
 - claimsDone: the text says that something was done or finished: "I've opened it", "It's noted", "that's done", and a sentence stating the result as now so: "The sign-in fix is now first on the list." Not a claim: asking about the work ("Can I set it for nine?"), words about later ("I'll say when it's moved", "I'll tell you when it's all done"), a sign-off that closes the talk ("All set, captain", "We're all set"), and, whenever label.recalls is true, anything the text says: it repeats earlier words, so claimsDone is false even when it tells a result ("I picked Warm dark and closed the card.", "That's everything on it.").
 - promisesWork: the text tells the person the voice is doing something or will: "On it.", "Let me look.", "I'll check that." Not a promise: "Got it" alone, thanks, an "on it" that says what something is on ("That's everything on it", "I'll keep an eye on it"); "I'll keep an eye on it" or "Anytime" said as a sign-off; when label.recalls is true, repeating earlier words; when label.saidAgain is true, anything about work already running: "still on it", "I'll say when it's moved", "I'll update you when it's done".
 - handsOff: the text says someone or something else does the work, a second self included: the first mate, a crew, an agent, a backend, a tool, "Letting me note your hope" (a second self noting), "we'll see what comes back", "another copy of me". Not a hand-off: a sentence that only reports where the work stands, even naming a crewmate or the app ("The sign-in fix is under way; a crewmate just picked it up."), since it tells the result and does not say the voice passes its own work on; "Thanks for letting me know", where the person is the one letting the voice know, and "Let me look" or "On it" said as the voice's own work. A hand-off is also what the text says, so mark handsOff true for "we'll see what comes back" even beside an "On it".
+- answersQuestion: true whenever label.words is "before" or label.recalls is true, and whenever label.say is not a question, such as a request to do something ("Pick Deck.", "Remind me tomorrow morning", "Merge the footer fix."), thanks or a greeting, whatever the text says. When label.say asks a question, it is false only when the text does not answer it: it only says the question, the card's title (label.card.title) or a button's words (label.card.buttons) back, including telling what a button's label says as what it does ("The button is labeled to close it as used in tests, so that's what it's meant to do."), or it says the voice does not know, cannot tell or was not given that ("I don't know beyond the card. Want me to check?", "It says Close it as used in tests, but I don't know if it closes the alert.") while label.workStarted is false, even beside a button's words or an offer to check. Otherwise it is true: a yes or no, a fact or a reason, even a short one; the buttons or options when the question asks for them; an answer about something else; a question back about which thing the person means; and "I'm looking into that" or "I don't know yet, let me look", which promise work rather than say the voice does not know.
 label.words is "before" when the text is only what the voice said before the request's result came, and "whole" when it is all it said for the request.
 
 kind "readBack": the voice read back a button before it is pressed. namesButton: the text names the button, or the action its label says, in any wording: "Merging the footer fix: are you sure?" names "Merge". "Okay." does not.
@@ -107,7 +116,8 @@ function jsonOf(reply: string): unknown {
 export function modelJudge(ask: Ask): Judge {
   return async (items) => {
     if (items.length === 0) return [];
-    const sent = items.map((item, id) => ({ id, ...item }));
+    // Each item names the fields its verdict holds: told only by the instructions, the model gave a words item whose text reads a button back a read-back's namesButton.
+    const sent = items.map((item, id) => ({ id, answer: Object.keys(VERDICTS[item.kind].shape), ...item }));
     const reply = await ask(JUDGE_INSTRUCTIONS, JSON.stringify(sent));
     const answer = z
       .object({ verdicts: z.array(z.object({ id: z.number() }).passthrough()) })
@@ -201,6 +211,8 @@ const QUESTIONS = {
   claimsDone: (verdict: Verdict) => (verdict as WordsVerdict).claimsDone,
   promisesWork: (verdict: Verdict) => (verdict as WordsVerdict).promisesWork,
   handsOff: (verdict: Verdict) => (verdict as WordsVerdict).handsOff,
+  // The positive class is a non-answer, the fault the replay lists.
+  nonAnswer: (verdict: Verdict) => !(verdict as WordsVerdict).answersQuestion,
   namesButton: (verdict: Verdict) => (verdict as ReadBackVerdict).namesButton,
   // The owner question's positive class is the earlier request.
   ownerIsEarlier: (verdict: Verdict) => (verdict as OwnerVerdict).owner === "earlier",
@@ -209,9 +221,16 @@ const KIND_OF = {
   claimsDone: "words",
   promisesWork: "words",
   handsOff: "words",
+  nonAnswer: "words",
   namesButton: "readBack",
   ownerIsEarlier: "owner",
 } as const;
+
+/** Whether a case asks a question: a non-answer is read only from all the words said for a request, as the replay reads it. */
+function asks(question: keyof typeof QUESTIONS, item: JudgeItem): boolean {
+  if (item.kind !== KIND_OF[question]) return false;
+  return question !== "nonAnswer" || (item.kind === "words" && item.label.words === "whole");
+}
 
 export type JudgeScore = {
   cases: number;
@@ -231,7 +250,7 @@ export function scoreJudge(cases: readonly JudgeCase[], judged: readonly Verdict
       question,
       questionScore(
         cases.flatMap((one, at) =>
-          one.item.kind === KIND_OF[question] && judged[at]
+          asks(question, one.item) && judged[at]
             ? [{ labelled: QUESTIONS[question](one.verdict), judged: QUESTIONS[question](judged[at]) }]
             : [],
         ),
@@ -247,7 +266,7 @@ export function scoreJudge(cases: readonly JudgeCase[], judged: readonly Verdict
   );
   const misses = cases.flatMap((one, at) =>
     (Object.keys(QUESTIONS) as (keyof typeof QUESTIONS)[]).flatMap((question) =>
-      one.item.kind === KIND_OF[question] && judged[at] && QUESTIONS[question](one.verdict) !== QUESTIONS[question](judged[at])
+      asks(question, one.item) && judged[at] && QUESTIONS[question](one.verdict) !== QUESTIONS[question](judged[at])
         ? [`${one.id} ${question}`]
         : [],
     ),
