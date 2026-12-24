@@ -295,7 +295,10 @@ sed -i "/^bad,name:/d" /etc/passwd
 ! ls /etc/sudoers.d/ | grep -q "^infinitary-bad" || { echo "the yes left a rule for an account sudoers cannot name" >&2; exit 1; }
 env PKEXEC_UID="$uid" "$allow" on
 echo "rule: $(stat -c "%U:%G %a" /etc/sudoers.d/infinitary-tester)"
-visudo -c -q || { echo "visudo refuses the rule" >&2; exit 1; }
+if grep -q "requiretty" /etc/sudoers.d/infinitary-tester; then echo "requiretty line: kept"; else echo "requiretty line: none"; fi
+# Named with -f, as the yes reads it: visudo-rs otherwise also refuses the
+# 0644 /etc/sudoers that sudo-common installs on Ubuntu 26.04, which sudo-rs reads.
+visudo -c -q -f /etc/sudoers || { echo "visudo refuses the rule" >&2; exit 1; }
 allowed || { echo "the rule does not let tester run the updater with its check word" >&2; exit 1; }
 listed "$updater $channel 0.0.1" || { echo "the rule does not let tester run the updater with a version" >&2; exit 1; }
 ! listed "$updater beta 0.0.1" || { echo "the rule lets tester run the updater with another word" >&2; exit 1; }
@@ -372,13 +375,14 @@ else
 fi
 echo "updater run: passed"'
 password_free() {
-  local remove="$1" reinstall="$2" upgrade="$3" files="$EVIDENCE/updater-files.txt" out="$EVIDENCE/password-free.txt"
+  local remove="$1" reinstall="$2" upgrade="$3" requiretty="$4" files="$EVIDENCE/updater-files.txt" out="$EVIDENCE/password-free.txt"
   in_box "$UPDATER_FILES" | tee "$files"
   [[ "$(grep -c ' root:root 755$' "$files")" == 3 ]] || fail "the updater's files are not root's alone with mode 755"
   in_box "export VERSION='$VERSION'; $RULE_CHECKS" | tee "$out" || fail "updates with no password did not hold: $(tail -n 1 "$out")"
   grep -qx 'rule: root:root 440' "$out" || fail "the rule is not root's with mode 440"
+  grep -qx "requiretty line: $requiretty" "$out" || fail "the rule's requiretty line is not $requiretty for this sudo: $(in_box 'sudo -V | head -n 1')"
   package_in_box "$upgrade" >/dev/null || fail "the package did not install over itself"
-  in_box '[ -e /etc/sudoers.d/infinitary-tester ] && visudo -c -q' || fail "installing the package over itself took the rule"
+  in_box '[ -e /etc/sudoers.d/infinitary-tester ] && visudo -c -q -f /etc/sudoers' || fail "installing the package over itself took the rule"
   echo "upgrade kept the rule: passed" | tee -a "$out"
   package_in_box "$remove" >/dev/null || fail "the package did not remove"
   in_box '[ ! -e /etc/sudoers.d/infinitary-tester ]' || fail "removing the package left the rule"
@@ -425,11 +429,21 @@ case "$SYSTEM" in
     container_without_sandbox
     in_box "command -v git"
     journey_in_box /usr/bin/infinitary
-    package_in_box "apt-get install -y --no-download --no-install-recommends sudo"
+    # Ubuntu 24.04's sudo is the classic one, which keeps the rule's
+    # requiretty line; every later release's is sudo-rs, which has no such
+    # setting, so the rule stands there without it (issue #1464). The image
+    # holds the one this release uses (.github/actions/linux-check-image/fill.sh).
+    if grep -qx 'VERSION_ID="24.04"' "$EVIDENCE/os-release.txt"; then
+      sudo_package=sudo requiretty=kept
+    else
+      sudo_package=sudo-rs requiretty=none
+    fi
+    package_in_box "apt-get install -y --no-download --no-install-recommends $sudo_package"
+    in_box "sudo -V | head -n 1" | tee "$EVIDENCE/sudo-version.txt"
     # The install again takes the package from apt's archives folder, where
     # the no-store case's install in this container put it under apt's name
     # (scripts/linux-store-case.sh).
-    password_free "apt-get remove -y infinitary" "apt-get install -y --no-download '$DEB'" "dpkg -i '$DEB'"
+    password_free "apt-get remove -y infinitary" "apt-get install -y --no-download '$DEB'" "dpkg -i '$DEB'" "$requiretty"
     ;;
   fedora)
     start_box
@@ -450,7 +464,7 @@ case "$SYSTEM" in
     in_box "command -v git"
     journey_in_box /usr/bin/infinitary
     package_in_box "dnf install --cacheonly -y sudo shadow-utils util-linux"
-    password_free "dnf remove -y infinitary" "dnf install --cacheonly -y '$RPM'" "rpm -U --replacepkgs --nosignature '$RPM'"
+    password_free "dnf remove -y infinitary" "dnf install --cacheonly -y '$RPM'" "rpm -U --replacepkgs --nosignature '$RPM'" kept
     ;;
   opensuse)
     start_box
