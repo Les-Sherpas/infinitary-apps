@@ -261,6 +261,16 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       path === "src/core/orchestrator/changeContext.ts",
     readers: ["src/core/placed/placedWorkingCopies.test.ts"],
   },
+  // Entry folders a test loads by listing them (scripts/entries.ts), which the
+  // import walk does not follow.
+  {
+    owns: (path) => path.startsWith("tests/firstmate-ledger/"),
+    readers: ["tests/firstmate-fixed-context.test.ts"],
+  },
+  {
+    owns: (path) => /^scripts\/live-voice\/(calls|cards)\//.test(path),
+    readers: ["tests/live-voice-score.test.ts", "tests/live-voice-words.test.ts"],
+  },
   // The fixed-context ledgers pin the tool words served to the first mate
   // and a crewmate, through the supervisor and its tool modules (widened to
   // `*Tool.ts` in INF-9437 so single-tool files such as personalizeTool.ts
