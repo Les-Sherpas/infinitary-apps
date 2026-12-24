@@ -116168,6 +116168,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `رسائلك إلى نائب القبطان`;
+      case "cs":
+        return `vaše zprávy prvnímu důstojníkovi`;
       case "de":
         return `deine Nachrichten an deinen ersten Offizier`;
       case "es":
@@ -116201,6 +116203,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إجاباتك على البطاقات`;
+      case "cs":
+        return `vaše odpovědi na kartách`;
       case "de":
         return `deine Antworten auf Karten`;
       case "es":
@@ -116234,6 +116238,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `السلاسل تحت بطاقاتك`;
+      case "cs":
+        return `vlákna pod vašimi kartami`;
       case "de":
         return `den Verlauf unter deinen Karten`;
       case "es":
@@ -116267,6 +116273,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `بطاقاتك وما اخترته فيها`;
+      case "cs":
+        return `vaše karty a co jste na nich zvolili`;
       case "de":
         return `deine Karten und was du darauf gewählt hast`;
       case "es":
