@@ -937,6 +937,14 @@ describe("a first mate started by a command, controlled from another computer", 
     await expect(core.dispatch("inf:update:hold", ["status"])).rejects.toThrow(
       "Only this computer's own window",
     );
+    // Outside issue #873: a Copy value's value goes to the window asked to write it, alone.
+    await expect(core.dispatch("inf:own-window:secret-copy", ["token-1"])).rejects.toThrow(
+      "Only this computer's own window",
+    );
+    const stranger: BrowserViewer = { show: () => {}, onGone: () => {} };
+    await expect(
+      core.dispatch("inf:own-window:secret-copy", ["token-1"], { kind: "captain" }, stranger),
+    ).rejects.toThrow("No copy waits for this window.");
     const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();
     const view = await connectClient(
@@ -951,6 +959,9 @@ describe("a first mate started by a command, controlled from another computer", 
       await expect(view.invoke(channel, [])).rejects.toThrow(
         "answered only on the computer where your first mate lives",
       );
+    await expect(view.invoke("inf:own-window:secret-copy", ["token-1"])).rejects.toThrow(
+      "answered only on the computer where your first mate lives",
+    );
   });
 
   // The captain's answers look_here=follow and extras=same-piece: the first

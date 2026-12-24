@@ -241,7 +241,8 @@ export const PERSON_HERE_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Core
  * process (docs/view.md, "Joining by its address"), and a reset's undoing
  * and a reset asked by a computer that controls this one, which each only
  * follow the system's own confirmation (docs/reset.md), and setting up an
- * approving device confirmed on such a computer (docs/secrets.md), and an
+ * approving device confirmed on such a computer (docs/secrets.md), a Copy
+ * value the window beside a command writes (`window-secret-copy.md`), and an
  * SSH run’s grant and receipt (docs/required-actions.md). The desktop adapter
  * serves the page none of them (`src/main/ipc/index.ts`), and
  * `infinitary-axi` reaches none (`commandReaches`).
@@ -253,6 +254,7 @@ export const PROGRAM_ONLY_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Cor
   "inf:home-reset:start",
   "inf:admin-step:home",
   "inf:secrets:enroll-confirm",
+  "inf:own-window:secret-copy",
 ]);
 
 /**

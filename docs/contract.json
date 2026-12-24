@@ -160109,6 +160109,23 @@
                 "properties": {
                   "kind": {
                     "type": "string",
+                    "const": "secret-copy"
+                  },
+                  "written": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "written"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
                     "const": "failed"
                   },
                   "message": {
@@ -160140,6 +160157,37 @@
         },
         "required": [
           "ok"
+        ]
+      }
+    },
+    "inf:own-window:secret-copy": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "base64",
+            "contentEncoding": "base64",
+            "pattern": "^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$"
+          }
+        },
+        "required": [
+          "value"
         ]
       }
     },
@@ -204909,6 +204957,31 @@
                       "save",
                       "restore"
                     ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "step"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "secret-copy"
+                  },
+                  "step": {
+                    "type": "string",
+                    "enum": [
+                      "write",
+                      "clear"
+                    ]
+                  },
+                  "token": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
                   }
                 },
                 "required": [
