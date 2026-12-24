@@ -238,6 +238,9 @@ export function runClaude({ claude, args, env, cwd, input }) {
       clearTimeout(timer);
       done({ stdout, code, stderr });
     });
+    // A Claude Code that exits before it reads the whole prompt breaks the pipe; unhandled, that
+    // write error would end this process before the reason and the usage record are written.
+    child.stdin.on("error", () => {});
     child.stdin.end(input);
   });
 }

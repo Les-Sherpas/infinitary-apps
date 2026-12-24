@@ -371,10 +371,11 @@ jobs:
 
   keep-cursor:
     # The list's window and the items read today move on only when no job of
-    # this run failed; otherwise the next run lists the same window again. A
+    # this run failed or was stopped, which is how a time cap ends a job;
+    # otherwise the next run lists the same window again. A
     # run a bot's comment starts skips the list and leaves no candidate.
     needs: [list, read, draft, check, gate]
-    if: ${{ !cancelled() && needs.list.result == 'success' && !contains(needs.*.result, 'failure') }}
+    if: ${{ !cancelled() && needs.list.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Keep the list's cursor
     runs-on: ubuntu-24.04
     timeout-minutes: 5

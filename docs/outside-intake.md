@@ -771,7 +771,7 @@ It starts on a new issue, a new comment, every 30 minutes and on a manual start 
    The shadow posts nothing, so an unanswered item stays owed: it is read once a Pacific day for each outside act, and again only after a new one.
    It starts at most 25 batches of 20 in one run and 60 in a day, counted in a run artifact; the rest wait for a later run.
    When it has batches to start, it installs Claude Code and checks that it starts with each role's settings, holding no token (`start-check.mjs`); a failed check fails the run there, before any batch is counted or read.
-   The window and the items read move on in a run artifact only when no job of the run failed; a manual start or a run that left batches waiting keeps the window where it was.
+   The window and the items read move on in a run artifact only when no job of the run failed or was stopped at its time limit; a manual start or a run that left batches waiting keeps the window where it was.
 2. **Read**, one job per batch: a script with no model reads the batch's items as "What a round reads" says, and a reader runs Claude Code with no tools at all, the items in its prompt, and returns the digest of "The read"; `digest.mjs` keeps only the digest's fields, and leaves out an item whose fields hold a link or break the schema, which a later run reads again.
 3. **Draft**: a drafter sees the digest, the project's files on `main` and its published releases, never an item's words, and drafts only replies whose claims rest on the item, a file or a release; a reply resting on the crew's tasks is left to the local round.
    A batch whose read left no digest is skipped here with a notice, as the check skips one with no drafts, so a failed read spends no more of the plan.

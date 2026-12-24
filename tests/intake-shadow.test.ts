@@ -283,8 +283,8 @@ describe("an agent's result", () => {
     expect(read.answer).toBeUndefined();
   });
 
-  // Intent: run 51522606652 said only "printed no JSON result" for a Claude Code that could not
-  // start; the reason is named, and none of Claude Code's own words, which can echo what it read.
+  // Intent: no reader of run 51522606652 said why Claude Code could not start; the reason is named,
+  // and none of Claude Code's own words, which can echo what it read.
   it("names why Claude Code gave no result in fixed words, never its own", () => {
     const missing =
       "Claude Code could not start: bubblewrap is required for subprocess env scrubbing and isolation. Install with: sudo apt-get install -y bubblewrap";

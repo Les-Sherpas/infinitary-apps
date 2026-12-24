@@ -147,11 +147,11 @@ describe("the intake shadow's workflow", () => {
 
   // A bot's comment starts a run whose list is skipped, and a failed cursor job would sit on
   // main's newest commit as a failed check (docs/forge.md, "A main failure's wake").
-  it("keeps the list's cursor only after a list ran and no job failed", () => {
+  it("keeps the list's cursor only after a list ran and no job failed or was stopped", () => {
     const keep = workflow.jobs["keep-cursor"] as Job & { needs: string[]; if: string };
     expect(keep.needs).toEqual(["list", "read", "draft", "check", "gate"]);
     expect(keep.if).toBe(
-      "${{ !cancelled() && needs.list.result == 'success' && !contains(needs.*.result, 'failure') }}",
+      "${{ !cancelled() && needs.list.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}",
     );
   });
 

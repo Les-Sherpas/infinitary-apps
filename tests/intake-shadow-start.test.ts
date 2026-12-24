@@ -1,8 +1,9 @@
 /**
  * The intake shadow's steps that decide whether an agent starts, run for real
- * (docs/outside-intake.md, "On GitHub, in shadow"): start-check.mjs against a stand-in Claude Code,
- * and the workflow's own shell steps that skip a batch. The intent is INF-17236: run 51522606652
- * counted 25 batches though Claude Code could not start, and drafted and checked after failed reads.
+ * (docs/outside-intake.md, "On GitHub, in shadow"): start-check.mjs and agent.mjs against a stand-in
+ * Claude Code, and the workflow's own shell steps that skip a batch. The intent is INF-17236: run
+ * 51522606652 counted 25 batches though Claude Code could not start, 18 of its 25 readers crashed on
+ * the broken pipe with no reason or usage record, and every later job failed on a missing file.
  */
 
 import { spawnSync } from "node:child_process";
@@ -98,5 +99,36 @@ describe("start-check.mjs", () => {
       "reader: Claude Code could not start: bubblewrap is not installed.",
     );
     expect(check(`echo '{"type":"result","is_error":false,"result":"hello"}'`).status).toBe(1);
+  });
+});
+
+describe("agent.mjs", () => {
+  it("names the reason and keeps the usage record when Claude Code exits before reading a large prompt", () => {
+    const dir = mkdtempSync(join(tmpdir(), "intake-agent-"));
+    dirs.push(dir);
+    const file = (name: string) => join(dir, name);
+    writeFileSync(
+      file("claude"),
+      `#!/bin/sh\necho "Claude Code could not start: bubblewrap is required for subprocess env scrubbing and isolation." >&2\nexit 1\n`,
+      { mode: 0o755 },
+    );
+    // Batch 1 of the proof runs was 833 KB, far past what a pipe holds unread.
+    writeFileSync(file("items.json"), JSON.stringify({ items: ["x".repeat(833_000)] }));
+    const args = ["--role", "reader", "--batch", "330,350", "--input", file("items.json")];
+    args.push("--cwd", dir, "--home", file("home"), "--claude", file("claude"));
+    args.push("--out", file("reader.json"), "--usage", file("usage.json"));
+    const ran = spawnSync(process.execPath, ["scripts/intake/shadow/agent.mjs", ...args], {
+      encoding: "utf8",
+      env: { PATH: process.env.PATH, CLAUDE_CODE_OAUTH_TOKEN: "plan-token" },
+    });
+    expect(ran.stderr.trim()).toBe(
+      "The reader gave no answer: Claude Code could not start: bubblewrap is not installed.",
+    );
+    expect(ran.status).toBe(5);
+    expect(JSON.parse(readFileSync(file("usage.json"), "utf8"))).toMatchObject({
+      batch: [330, 350],
+      exitCode: 1,
+      error: "Claude Code could not start: bubblewrap is not installed",
+    });
   });
 });
