@@ -1473,7 +1473,7 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
    * start for it and closed after.
    */
   const clearOrigins = async (state: Running, origins: readonly string[]): Promise<void> => {
-    // Bounded: a page that closes while it clears never answers.
+    // Bounded: a page Chrome is slow to clear never holds up the hand back.
     const clear = async (sessionId: string): Promise<void> => {
       let timer: NodeJS.Timeout | undefined;
       const late = new Promise<never>((_resolve, reject) => {
