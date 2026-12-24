@@ -383,8 +383,7 @@ export async function serveSignIn<Server extends SignedInServer>(
       return true;
     },
     (reply, body, bearer) => {
-      const method =
-        body && typeof body === "object" && "method" in body ? body.method : undefined;
+      const method = body && typeof body === "object" && "method" in body ? body.method : undefined;
       if (!options.gate || method !== options.gate || keyed(bearer)) return false;
       refuse(reply);
       return true;
