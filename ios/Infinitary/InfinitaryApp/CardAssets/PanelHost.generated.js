@@ -117137,6 +117137,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `as ${user}`;
   }
+  function placeChose(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختار التلقائي ${computer}: يمكنه تشغيل هذا المشروع وكانت لديه سعة للبدء.`;
+      case "cs":
+        return `Režim „Automaticky“ vybral ${computer}: může spustit tento projekt a měl volnou kapacitu ke spuštění.`;
+      case "de":
+        return `Automatisch hat die Aufgabe ${computer} zugewiesen: Dort läuft dieses Projekt, und es gab Platz zum Starten.`;
+      case "es":
+        return `Automático eligió ${computer}: puede ejecutar este proyecto y tenía espacio para empezar.`;
+      case "fr":
+        return `Automatique a choisi ${computer} : il peut exécuter ce projet et avait de la place pour démarrer.`;
+      case "ja":
+        return `自動は ${computer} を選びました。このプロジェクトを実行でき、開始する余裕がありました。`;
+      case "ko":
+        return `자동이 ${computer}을(를) 골랐어요. 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요.`;
+      case "pl":
+        return `Automatycznie wybrano ${computer}: można na nim uruchomić ten projekt i było miejsce na start.`;
+      case "pt-BR":
+        return `O Automático escolheu ${computer}: ele pode executar este projeto e tinha espaço para começar.`;
+      case "ru":
+        return `Автоматически выбран ${computer}: на нём можно запустить этот проект, и там было место для старта.`;
+      case "vi":
+        return `Tự động đã chọn ${computer}: máy có thể chạy dự án này và còn chỗ để bắt đầu.`;
+      case "zh-Hans":
+        return `自动选择了 ${computer}：它可以运行这个项目，并且有空间开始。`;
+      case "zh-Hant":
+        return `自動選擇了 ${computer}：它可以執行這個專案，而且有空間開始。`;
+      case "en-XA":
+        return `[Åûţöɱáţîç çĥöšé ${computer}: îţ çáñ ŕûñ ţĥîš þŕöĵéçţ áñð ĥáð ŕööɱ ţö šţáŕţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Automatic chose ‬${computer}‮: it can run this project and had room to start.‬`;
+    }
+    return `Automatic chose ${computer}: it can run this project and had room to start.`;
+  }
+  function placeChoseBeside(input2) {
+    const computer = input2.computer;
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختار التلقائي ${computer}: يمكنه تشغيل هذا المشروع وكانت لديه سعة للبدء. وبهذا بقيت المهمة بجانب أساسها، ${task}، دون تغيير تفضيل النموذج.`;
+      case "cs":
+        return `Režim „Automaticky“ vybral ${computer}: může spustit tento projekt a měl volnou kapacitu ke spuštění. Úkol tak zůstal u svého výchozího úkolu ${task}, aniž by se změnila preference modelu.`;
+      case "de":
+        return `Automatisch hat die Aufgabe ${computer} zugewiesen: Dort läuft dieses Projekt, und es gab Platz zum Starten. So blieb die Aufgabe bei ihrer Grundlage ${task}, ohne die Modellpräferenz zu ändern.`;
+      case "es":
+        return `Automático eligió ${computer}: puede ejecutar este proyecto y tenía espacio para empezar. Así la tarea quedó junto a su base, ${task}, sin cambiar la preferencia de modelo.`;
+      case "fr":
+        return `Automatique a choisi ${computer} : il peut exécuter ce projet et avait de la place pour démarrer. La tâche est ainsi restée à côté de sa base, ${task}, sans changer la préférence de modèle.`;
+      case "ja":
+        return `自動は ${computer} を選びました。このプロジェクトを実行でき、開始する余裕がありました。これにより、モデルの優先順位を変えずに、このタスクを元になったタスク ${task} のそばに置きました。`;
+      case "ko":
+        return `자동이 ${computer}을(를) 골랐어요. 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요. 모델 선호도는 바꾸지 않고 이 작업을 기반 작업 ${task} 곁에 두었어요.`;
+      case "pl":
+        return `Automatycznie wybrano ${computer}: można na nim uruchomić ten projekt i było miejsce na start. Dzięki temu zadanie zostało obok swojej podstawy, ${task}, bez zmiany preferencji modelu.`;
+      case "pt-BR":
+        return `O Automático escolheu ${computer}: ele pode executar este projeto e tinha espaço para começar. Assim a tarefa ficou junto à sua base, ${task}, sem mudar a preferência de modelo.`;
+      case "ru":
+        return `Автоматически выбран ${computer}: на нём можно запустить этот проект, и там было место для старта. Так задача осталась рядом со своей основой, ${task}, без изменения предпочтения модели.`;
+      case "vi":
+        return `Tự động đã chọn ${computer}: máy có thể chạy dự án này và còn chỗ để bắt đầu. Nhờ vậy tác vụ ở cạnh tác vụ gốc ${task} mà không đổi ưu tiên mô hình.`;
+      case "zh-Hans":
+        return `自动选择了 ${computer}：它可以运行这个项目，并且有空间开始。这让任务留在它所基于的任务 ${task} 旁边，没有改变模型偏好。`;
+      case "zh-Hant":
+        return `自動選擇了 ${computer}：它可以執行這個專案，而且有空間開始。這讓任務留在它所依據的任務 ${task} 旁邊，沒有改變模型偏好。`;
+      case "en-XA":
+        return `[Åûţöɱáţîç çĥöšé ${computer}: îţ çáñ ŕûñ ţĥîš þŕöĵéçţ áñð ĥáð ŕööɱ ţö šţáŕţ. Ţĥîš ķéþţ ţĥé ţášķ ƀéšîðé îţš ƀášîš, ${task}, ŵîţĥöûţ çĥáñĝîñĝ ɱöðéļ þŕéƒéŕéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Automatic chose ‬${computer}‮: it can run this project and had room to start. This kept the task beside its basis, ‬${task}‮, without changing model preference.‬`;
+    }
+    return `Automatic chose ${computer}: it can run this project and had room to start. This kept the task beside its basis, ${task}, without changing model preference.`;
+  }
   function placeDirectedAwayWait(input2) {
     const computer = input2.computer;
     const direction = input2.direction;
@@ -117969,6 +118042,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting for ‬${computer}‮ to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.‬`;
     }
     return `Waiting for ${computer} to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.`;
+  }
+  function placePickedChose(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختار التلقائي ${computer}: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة.`;
+      case "cs":
+        return `Režim „Automaticky“ vybral ${computer}: vybral ho model pro rozhodování podle vašich trvalých zásad.`;
+      case "de":
+        return `Automatisch hat die Aufgabe ${computer} zugewiesen: Das Entscheidungsmodell hat sich nach deinen dauerhaften Vorgaben dafür entschieden.`;
+      case "es":
+        return `Automático eligió ${computer}: así lo decidió el modelo de decisiones según tus directrices permanentes.`;
+      case "fr":
+        return `Automatique a choisi ${computer} : le modèle de décision l’a choisi d’après vos consignes permanentes.`;
+      case "ja":
+        return `自動は ${computer} を選びました。判断用モデルがあなたの方針を読んで決めました。`;
+      case "ko":
+        return `자동이 ${computer}을(를) 골랐어요. 결정 모델이 지침을 읽고 골랐어요.`;
+      case "pl":
+        return `Automatycznie wybrano ${computer}: wybrał go model decyzji na podstawie twoich stałych wytycznych.`;
+      case "pt-BR":
+        return `O Automático escolheu ${computer}: o modelo de decisões o escolheu seguindo suas diretrizes permanentes.`;
+      case "ru":
+        return `Автоматически выбран ${computer}: его выбрала модель решений по вашим постоянным указаниям.`;
+      case "vi":
+        return `Tự động đã chọn ${computer}: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn.`;
+      case "zh-Hans":
+        return `自动选择了 ${computer}：决策模型根据你的长期指引选择了它。`;
+      case "zh-Hant":
+        return `自動選擇了 ${computer}：決策模型依照你的長期指引選擇了它。`;
+      case "en-XA":
+        return `[Åûţöɱáţîç çĥöšé ${computer}: ţĥé ðéçîšîöñ ɱöðéļ þîçķéð îţ, ŕéáðîñĝ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Automatic chose ‬${computer}‮: the decision model picked it, reading your standing directions.‬`;
+    }
+    return `Automatic chose ${computer}: the decision model picked it, reading your standing directions.`;
+  }
+  function placePickedChoseBy(input2) {
+    const computer = input2.computer;
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختار التلقائي ${computer}: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة (أجاب ${model}).`;
+      case "cs":
+        return `Režim „Automaticky“ vybral ${computer}: vybral ho model pro rozhodování podle vašich trvalých zásad (odpověděl ${model}).`;
+      case "de":
+        return `Automatisch hat die Aufgabe ${computer} zugewiesen: Das Entscheidungsmodell hat sich nach deinen dauerhaften Vorgaben dafür entschieden (beantwortet von ${model}).`;
+      case "es":
+        return `Automático eligió ${computer}: así lo decidió el modelo de decisiones según tus directrices permanentes (respondió ${model}).`;
+      case "fr":
+        return `Automatique a choisi ${computer} : le modèle de décision l’a choisi d’après vos consignes permanentes (réponse de ${model}).`;
+      case "ja":
+        return `自動は ${computer} を選びました。判断用モデルがあなたの方針を読んで決めました（回答: ${model}）。`;
+      case "ko":
+        return `자동이 ${computer}을(를) 골랐어요. 결정 모델이 지침을 읽고 골랐어요(${model} 답변).`;
+      case "pl":
+        return `Automatycznie wybrano ${computer}: wybrał go model decyzji na podstawie twoich stałych wytycznych (odpowiedź: ${model}).`;
+      case "pt-BR":
+        return `O Automático escolheu ${computer}: o modelo de decisões o escolheu seguindo suas diretrizes permanentes (respondido por ${model}).`;
+      case "ru":
+        return `Автоматически выбран ${computer}: его выбрала модель решений по вашим постоянным указаниям (ответ: ${model}).`;
+      case "vi":
+        return `Tự động đã chọn ${computer}: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn (trả lời bởi ${model}).`;
+      case "zh-Hans":
+        return `自动选择了 ${computer}：决策模型根据你的长期指引选择了它（由 ${model} 回答）。`;
+      case "zh-Hant":
+        return `自動選擇了 ${computer}：決策模型依照你的長期指引選擇了它（由 ${model} 回答）。`;
+      case "en-XA":
+        return `[Åûţöɱáţîç çĥöšé ${computer}: ţĥé ðéçîšîöñ ɱöðéļ þîçķéð îţ, ŕéáðîñĝ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš (áñšŵéŕéð ƀý ${model}). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Automatic chose ‬${computer}‮: the decision model picked it, reading your standing directions (answered by ‬${model}‮).‬`;
+    }
+    return `Automatic chose ${computer}: the decision model picked it, reading your standing directions (answered by ${model}).`;
   }
   function placePickedRoomWait(input2) {
     const computer = input2.computer;
@@ -296539,6 +296685,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     pastedFileRemove,
     pastedFileRemoveNamed,
     placeAs,
+    placeChose,
+    placeChoseBeside,
     placeDirectedAwayWait,
     placeDirectedChose,
     placeDirectedHoldWait,
@@ -296562,6 +296710,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeOnOther,
     placeOther,
     placePickedAwayWait,
+    placePickedChose,
+    placePickedChoseBy,
     placePickedRoomWait,
     placePickedRoomWaitHere,
     placePremiumModelWait,
@@ -304009,6 +304159,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "pastedFileRemove": ["lines"],
     "pastedFileRemoveNamed": ["name"],
     "placeAs": ["user"],
+    "placeChose": ["computer"],
+    "placeChoseBeside": ["computer", "task"],
     "placeDirectedAwayWait": ["computer", "direction"],
     "placeDirectedChose": ["computer", "direction"],
     "placeDirectedHoldWait": ["computer", "direction"],
@@ -304032,6 +304184,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeOnOther": [],
     "placeOther": [],
     "placePickedAwayWait": ["computer"],
+    "placePickedChose": ["computer"],
+    "placePickedChoseBy": ["computer", "model"],
     "placePickedRoomWait": ["computer"],
     "placePickedRoomWaitHere": [],
     "placePremiumModelWait": ["model"],

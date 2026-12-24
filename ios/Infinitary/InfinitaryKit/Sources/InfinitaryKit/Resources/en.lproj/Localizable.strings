@@ -4111,6 +4111,8 @@
 "phoneWorkspaceShow" = "Show";
 "phoneWorkspaceTabs" = "Tabs";
 "placeAs" = "as %1$@";
+"placeChose" = "Automatic chose %1$@: it can run this project and had room to start.";
+"placeChoseBeside" = "Automatic chose %1$@: it can run this project and had room to start. This kept the task beside its basis, %2$@, without changing model preference.";
 "placeDirectedAwayWait" = "Waiting for %1$@ to come back, as your standing direction says: “%2$@”. Existing work stays where it started.";
 "placeDirectedChose" = "Automatic chose %1$@, following your standing direction “%2$@”.";
 "placeDirectedHoldWait" = "Waiting until your standing direction lets %1$@ take it: “%2$@”. Existing work stays where it started.";
@@ -4134,6 +4136,8 @@
 "placeOnOther" = "on the other computer";
 "placeOther" = "The other computer";
 "placePickedAwayWait" = "Waiting for %1$@ to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.";
+"placePickedChose" = "Automatic chose %1$@: the decision model picked it, reading your standing directions.";
+"placePickedChoseBy" = "Automatic chose %1$@: the decision model picked it, reading your standing directions (answered by %2$@).";
 "placePickedRoomWait" = "Waiting for room on %1$@: the decision model picked it, reading your standing directions. Existing work stays where it started.";
 "placePickedRoomWaitHere" = "Waiting for room on this computer: the decision model picked it, reading your standing directions. Existing work stays where it started.";
 "placePremiumModelWait" = "Waiting: %1$@, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started.";

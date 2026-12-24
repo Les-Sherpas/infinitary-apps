@@ -17,14 +17,14 @@ import { noNewWorkDayLine, noNewWorkWaitLine } from "@shared/deviceUpdateNudge";
 import { GITHUB_COM } from "@shared/forge";
 import { forgeSignInCardId } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
-import { type Said, said, saidLine, wordSaid } from "@shared/i18n/said";
+import { type Said, said, saidLine, wordedLine, wordSaid } from "@shared/i18n/said";
 import { findNamedOffering, namesOffering, offeringKey, type Slot } from "@shared/modelSlots";
 import {
   AUTOMATIC_COMPUTER,
   AUTOMATIC_WORD,
   type PlacementWait,
   placementCandidateLines,
-  placementReason,
+  placementReasonSaid,
   placementSignInWait,
   UNCOMPARED_WAIT,
 } from "@shared/placement";
@@ -667,7 +667,7 @@ export class TaskPlacement {
       source: this.ownRunsOn(record)?.from ?? "project",
       ...(record.placement
         ? {
-            reason: placementReason(record.placement.snapshot),
+            reason: wordedLine(saidLine(placementReasonSaid(record.placement.snapshot))),
             candidates: placementCandidateLines(record.placement.snapshot),
           }
         : !settled && this.runsOnFor(record) === AUTOMATIC_COMPUTER

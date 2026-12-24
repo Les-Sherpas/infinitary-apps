@@ -4754,6 +4754,8 @@
     <string name="phoneWorkspaceShow">Show</string>
     <string name="phoneWorkspaceTabs">Tabs</string>
     <string name="placeAs">as %1$s</string>
+    <string name="placeChose">Automatic chose %1$s: it can run this project and had room to start.</string>
+    <string name="placeChoseBeside">Automatic chose %1$s: it can run this project and had room to start. This kept the task beside its basis, %2$s, without changing model preference.</string>
     <string name="placeDirectedAwayWait">Waiting for %1$s to come back, as your standing direction says: “%2$s”. Existing work stays where it started.</string>
     <string name="placeDirectedChose">Automatic chose %1$s, following your standing direction “%2$s”.</string>
     <string name="placeDirectedHoldWait">Waiting until your standing direction lets %1$s take it: “%2$s”. Existing work stays where it started.</string>
@@ -4777,6 +4779,8 @@
     <string name="placeOnOther">on the other computer</string>
     <string name="placeOther">The other computer</string>
     <string name="placePickedAwayWait">Waiting for %1$s to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.</string>
+    <string name="placePickedChose">Automatic chose %1$s: the decision model picked it, reading your standing directions.</string>
+    <string name="placePickedChoseBy">Automatic chose %1$s: the decision model picked it, reading your standing directions (answered by %2$s).</string>
     <string name="placePickedRoomWait">Waiting for room on %1$s: the decision model picked it, reading your standing directions. Existing work stays where it started.</string>
     <string name="placePickedRoomWaitHere">Waiting for room on this computer: the decision model picked it, reading your standing directions. Existing work stays where it started.</string>
     <string name="placePremiumModelWait">Waiting: %1$s, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started.</string>

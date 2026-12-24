@@ -4111,6 +4111,8 @@
 "phoneWorkspaceShow" = "Mostrar";
 "phoneWorkspaceTabs" = "Abas";
 "placeAs" = "como %1$@";
+"placeChose" = "O Automático escolheu %1$@: ele pode executar este projeto e tinha espaço para começar.";
+"placeChoseBeside" = "O Automático escolheu %1$@: ele pode executar este projeto e tinha espaço para começar. Assim a tarefa ficou junto à sua base, %2$@, sem mudar a preferência de modelo.";
 "placeDirectedAwayWait" = "Aguardando %1$@ voltar, como diz sua diretriz permanente: “%2$@”. O trabalho existente fica onde começou.";
 "placeDirectedChose" = "O Automático escolheu %1$@, seguindo sua diretriz permanente “%2$@”.";
 "placeDirectedHoldWait" = "Aguardando sua diretriz permanente deixar %1$@ assumir: “%2$@”. O trabalho existente fica onde começou.";
@@ -4134,6 +4136,8 @@
 "placeOnOther" = "no outro computador";
 "placeOther" = "O outro computador";
 "placePickedAwayWait" = "Aguardando %1$@ voltar: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.";
+"placePickedChose" = "O Automático escolheu %1$@: o modelo de decisões o escolheu seguindo suas diretrizes permanentes.";
+"placePickedChoseBy" = "O Automático escolheu %1$@: o modelo de decisões o escolheu seguindo suas diretrizes permanentes (respondido por %2$@).";
 "placePickedRoomWait" = "Aguardando espaço em %1$@: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.";
 "placePickedRoomWaitHere" = "Aguardando espaço neste computador: o modelo de decisões o escolheu seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.";
 "placePremiumModelWait" = "Aguardando: %1$@, o modelo indicado para esta tarefa, agora está em Sob demanda, e nenhum modelo sob demanda foi pedido. O trabalho existente fica onde começou.";

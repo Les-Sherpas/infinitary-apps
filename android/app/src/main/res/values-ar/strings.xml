@@ -5394,6 +5394,8 @@
     <string name="phoneWorkspaceShow">عرض</string>
     <string name="phoneWorkspaceTabs">علامات التبويب</string>
     <string name="placeAs">باسم %1$s</string>
+    <string name="placeChose">اختار التلقائي %1$s: يمكنه تشغيل هذا المشروع وكانت لديه سعة للبدء.</string>
+    <string name="placeChoseBeside">اختار التلقائي %1$s: يمكنه تشغيل هذا المشروع وكانت لديه سعة للبدء. وبهذا بقيت المهمة بجانب أساسها، %2$s، دون تغيير تفضيل النموذج.</string>
     <string name="placeDirectedAwayWait">في انتظار عودة %1$s كما يقول توجيهك الدائم: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeDirectedChose">اختار التلقائي %1$s اتباعًا لتوجيهك الدائم: «%2$s».</string>
     <string name="placeDirectedHoldWait">في الانتظار حتى يسمح توجيهك الدائم لـ %1$s بتولّيها: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
@@ -5417,6 +5419,8 @@
     <string name="placeOnOther">على الحاسوب الآخر</string>
     <string name="placeOther">الحاسوب الآخر</string>
     <string name="placePickedAwayWait">في انتظار عودة %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.</string>
+    <string name="placePickedChose">اختار التلقائي %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة.</string>
+    <string name="placePickedChoseBy">اختار التلقائي %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة (أجاب %2$s).</string>
     <string name="placePickedRoomWait">في انتظار سعة على %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placePickedRoomWaitHere">في انتظار سعة على هذا الحاسوب: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placePremiumModelWait">في الانتظار: %1$s، النموذج المسمّى لهذه المهمة، صار الآن في مستوى «عند الطلب»، ولم يُطلب نموذج «عند الطلب». يبقى العمل الحالي حيث بدأ.</string>

@@ -18,7 +18,7 @@ import {
   placementFactsAnswerSchema,
   placementNamedModelWait,
   placementPickedWait,
-  placementReason,
+  placementReasonNote,
   placementWait,
   publishedSystems,
 } from "@shared/placement";
@@ -713,9 +713,14 @@ export class AutomaticPlacement {
         return snapshot;
       });
       if (onDefault && routed) {
-        this.options.tasks.note(record.id, placementReason({ computerName: onDefault.name }), {
+        const reason = placementReasonNote({
+          computerId: onDefault.computerId,
+          computerName: onDefault.name,
+        });
+        this.options.tasks.note(record.id, reason.text, {
           news: true,
           feed: true,
+          data: reason.data,
         });
         return {
           computerId: onDefault.computerId,

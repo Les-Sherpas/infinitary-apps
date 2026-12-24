@@ -4594,6 +4594,8 @@
     <string name="phoneWorkspaceShow">보기</string>
     <string name="phoneWorkspaceTabs">탭</string>
     <string name="placeAs">%1$s(으)로</string>
+    <string name="placeChose">자동이 %1$s을(를) 골랐어요. 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요.</string>
+    <string name="placeChoseBeside">자동이 %1$s을(를) 골랐어요. 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요. 모델 선호도는 바꾸지 않고 이 작업을 기반 작업 %2$s 곁에 두었어요.</string>
     <string name="placeDirectedAwayWait">지침에 따라 %1$s이(가) 돌아오기를 기다리는 중이에요: “%2$s”. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeDirectedChose">자동이 지침 “%2$s”에 따라 %1$s을(를) 골랐어요.</string>
     <string name="placeDirectedHoldWait">지침이 %1$s에서 작업을 맡도록 허락할 때까지 기다리는 중이에요: “%2$s”. 기존 작업은 시작한 곳에 그대로 있어요.</string>
@@ -4617,6 +4619,8 @@
     <string name="placeOnOther">다른 컴퓨터에서</string>
     <string name="placeOther">다른 컴퓨터</string>
     <string name="placePickedAwayWait">%1$s에 다시 연결되기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
+    <string name="placePickedChose">자동이 %1$s을(를) 골랐어요. 결정 모델이 지침을 읽고 골랐어요.</string>
+    <string name="placePickedChoseBy">자동이 %1$s을(를) 골랐어요. 결정 모델이 지침을 읽고 골랐어요(%2$s 답변).</string>
     <string name="placePickedRoomWait">%1$s에 여유가 생기기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placePickedRoomWaitHere">이 컴퓨터에 여유가 생기기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placePremiumModelWait">대기 중: 이 작업에 지정된 모델 %1$s이(가) 지금 온디맨드에 있지만, 온디맨드 모델은 요청되지 않았어요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
