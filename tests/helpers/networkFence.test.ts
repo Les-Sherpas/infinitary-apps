@@ -1,9 +1,13 @@
 import { execFile, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
+import { createServer as createHttpServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { createServer } from "node:net";
 import { join } from "node:path";
+import { chromium } from "@playwright/test";
 import { describe, expect, it } from "vitest";
-import { fenceEnv, LIVE_LANES, unfenced } from "./closedRun";
+import { chromiumLaunchOptions } from "./browserChromiumTemp";
+import { CHROMIUM_HOST_RULES, fenceEnv, LIVE_LANES, unfenced } from "./closedRun";
 
 /**
  * INF-16544: a test run answers only this computer. The cases are the
@@ -141,6 +145,28 @@ describe("the network fence", () => {
     expect(run.status).not.toBe(0);
     expect(run.stderr).toMatch(/127\.0\.0\.1 port 9|proxy/i);
   });
+
+  // INF-16183: the task browser's fake airline is served at aurora.localhost.
+  it("lets Chromium open this computer's *.localhost pages and no other name", async () => {
+    const server = createHttpServer((_request, response) => response.end("aurora"));
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const { port } = server.address() as AddressInfo;
+    const browser = await chromium.launch(
+      chromiumLaunchOptions({
+        headless: true,
+        args: [`--host-resolver-rules=${CHROMIUM_HOST_RULES}`],
+      }),
+    );
+    try {
+      const page = await browser.newPage();
+      await page.goto(`http://aurora.localhost:${port}/`);
+      expect(await page.textContent("body")).toBe("aurora");
+      await expect(page.goto("http://infinitary.app/")).rejects.toThrow(/ERR_NAME_NOT_RESOLVED/);
+    } finally {
+      await browser.close();
+      server.close();
+    }
+  }, 15_000);
 
   it.each(LIVE_LANES)("leaves a run under %s unfenced", (lane) => {
     expect(fenceEnv({ [lane]: "1" })).toEqual({});

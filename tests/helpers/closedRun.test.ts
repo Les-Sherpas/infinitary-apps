@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { readStandIns } from "../../src/core/standIns";
 import { hermeticEnv } from "../e2e/launch";
@@ -63,6 +65,15 @@ describe("one owner for every run", () => {
       (name) => name !== "INFINITARY_DNS_SD" && launched[name] !== owned[name],
     );
     expect(differing).toEqual([]);
+  });
+
+  // The Tailscale journeys launch with a data folder the app makes itself.
+  it("launches an app whose data folder does not exist yet", () => {
+    const dir = join(scratchDir("infinitary-closed-run-unmade-"), "pro");
+    const launched = hermeticEnv({ userDataDir: dir, homeDir: dir, loopbackPort: "40123" });
+
+    expect(existsSync(dir)).toBe(false);
+    expect(existsSync(launched.INFINITARY_DNS_SD)).toBe(true);
   });
 
   describe("a journey worker", () => {
