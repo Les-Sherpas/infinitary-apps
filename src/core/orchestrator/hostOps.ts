@@ -647,6 +647,7 @@ export class HostOps {
       .drop(taskId, input)
       .then((result) => {
         if (!result.ok) this.reportCardEffectFailure(taskId, new Error(result.text));
+        else this.forgetPendingStart(taskId);
       })
       .catch((caught: unknown) => this.reportCardEffectFailure(taskId, caught));
     return undefined;
@@ -1138,6 +1139,9 @@ export class HostOps {
     if (!pending) return;
     this.pendingStarts.delete(taskId);
     this.core.options.tasks.starts.clearStartAttempt(taskId);
+    // A task dropped before the first mate read its Start is not started.
+    const record = this.core.options.tasks.get(taskId);
+    if (!record || this.core.options.tasks.isClosed(record)) return;
     if (pending.ready) {
       // The Firstmate's hold stands; anything else starts as the sweep would have.
       if (!this.stillReady(taskId, pending.ready)) return;
@@ -1147,9 +1151,8 @@ export class HostOps {
       });
       return;
     }
-    const record = this.core.options.tasks.get(taskId);
-    const plan = record ? this.unfiledPlanOf(record) : undefined;
-    if (record && plan) {
+    const plan = this.unfiledPlanOf(record);
+    if (plan) {
       // Approve and build after a missed start_plan files nothing else either: one reminder, no build.
       const offer = plan.delivery?.requiredActionOffer;
       this.core.hooks().notifyOp(

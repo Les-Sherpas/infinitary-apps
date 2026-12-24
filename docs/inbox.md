@@ -478,6 +478,7 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   Once `start_now` has finished it, the start runs behind the first mate's answer with the task queued (`docs/task-board.md`), so a quit before the crewmate begins leaves it for the next launch's ready sweep after its row is spent.
   The app starts the task as it is, and the record's Activity says why, in each case where the first mate cannot answer: its seat is paused or its lane waits out a provider outage when the press happens (typed facts, `FirstmateAgent.cannotAnswerNow`); the turn that read the wake failed or broke; that turn ended clean without starting the task; or the row is gone.
   A busy first mate is none of these: the Start waits for its turn, no timer decides, and unreadable directions hold it as they hold all new work (`docs/knowledge.md`).
+  A task that closes while its Start waits, such as one dropped from a terminal's `task stop` before the first mate reads the wake, ends its Starting with the close and is never started as it is (`RecordCloses.close`, `HostOps.startPendingAsIs`).
   The ready sweep skips a held Start.
   A drag to Queued that waits sends the same wake with `move: "queue"`: directions apply to the record, nothing is held, and the sweep starts the task later.
   That notification still shares the operational batching window.
