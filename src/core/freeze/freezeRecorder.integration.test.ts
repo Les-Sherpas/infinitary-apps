@@ -129,6 +129,23 @@ function watchHeartbeatStamps(): unknown[] {
   return stamps;
 }
 
+/** Keeps back all the main thread posts until the answer is called, as a watchdog that starts only then hears it. */
+function keepFromWatchdog(): () => void {
+  const kept: (() => void)[] = [];
+  const post = Worker.prototype.postMessage;
+  const keeping = vi.spyOn(Worker.prototype, "postMessage").mockImplementation(function (
+    this: Worker,
+    value: unknown,
+    transferList?: Parameters<Worker["postMessage"]>[1],
+  ) {
+    kept.push(() => post.call(this, value, transferList));
+  });
+  return () => {
+    keeping.mockRestore();
+    for (const send of kept) send();
+  };
+}
+
 /** Each heartbeat posted with the stamp of the one before it: the late ones. */
 function watchLateHeartbeats(): { at: bigint; before: bigint }[] {
   const late: { at: bigint; before: bigint }[] = [];
@@ -229,14 +246,12 @@ function firstHeartbeatGapMs([start, end]: unknown[]): number {
 
 /**
  * Fills a record with 500 lines near the size of an alpha user's, 1.5 MB in
- * all, about 3 KB and 34 frames a line; `started` of the newest are unfinished,
- * which the next recorder start marks interrupted one rewrite at a time.
+ * all, about 3 KB and 34 frames a line.
  */
-function fillRecord(recordPath: string, started = 0): void {
+function fillRecord(recordPath: string): void {
   const lines = Array.from({ length: RECORD_MAX_LINES }, (_, index) => {
     const at = new Date(Date.UTC(2026, 10, 28, 12, 0, index)).toISOString();
     const incidentId = `00000000-0000-4000-8000-${String(index).padStart(12, "0")}`;
-    if (index >= RECORD_MAX_LINES - started) return { incidentId, status: "started", at };
     const frames = Array.from({ length: 34 }, (_, frame) => ({
       name: `renderPart${index}_${frame}Something`,
       file: "index.js",
@@ -739,6 +754,37 @@ describe("the freeze recorder", () => {
     },
   );
 
+  // INF-17299: "The freeze recorder asks for the call path of every stall while
+  // it goes on, even when its own write of the record waits on the disk." The
+  // write of the first stall's start waits on a pipe nobody reads until a
+  // second stall has come and gone.
+  it.runIf(process.platform !== "win32")(
+    "names a stall that comes and goes while the record's write waits on the disk",
+    async () => {
+      const recordPath = join(scratchDir("infinitary-freeze-held-write-"), "freezes.jsonl");
+      execFileSync("mkfifo", [`${recordPath}.next`]);
+      const beats = watchBeats();
+      const lines = startRecording(recordPath);
+      renderOpenMessages(FREEZE_THRESHOLD_MS * 4);
+      await beats.next();
+      holdAfterRest(FREEZE_THRESHOLD_MS * 4);
+      await beats.next();
+      expect(lines).toEqual([]);
+      createReadStream(`${recordPath}.next`).resume();
+
+      // By name: a busy runner can stall the main thread itself between the two.
+      const of = (name: string) =>
+        lines.find((line) => line.frames.some((frame) => frame.name === name));
+      const [first, second] = await vi.waitFor(() => {
+        const both = [of("renderOpenMessages"), of("holdAfterRest")];
+        expect(both).toEqual([expect.anything(), expect.anything()]);
+        return both;
+      });
+      expect(second?.uncertain).not.toBe("late");
+      expect(readFreezes(recordPath)).toEqual(expect.arrayContaining([first, second]));
+    },
+  );
+
   it("marks a wait's names as uncertain by its low processor time", async () => {
     const recordPath = join(scratchDir("infinitary-freeze-wait-"), "freezes.jsonl");
     // A synchronous wait outside JavaScript, as on another program.
@@ -926,16 +972,16 @@ describe("the freeze recorder", () => {
     }
   });
 
-  // INF-7493: a gap that falls while the watchdog cannot look, here because it
-  // is marking a previous run's 250 unfinished stalls interrupted, one record
-  // rewrite each, is recorded once its ending heartbeat arrives, at its real
-  // length and with no names. The marking takes about 260 ms on a Mac mini,
-  // five times the hold.
-  it("records a gap the watchdog was too busy to see while it lasted", async () => {
+  // INF-7493: a gap that falls while the watchdog cannot look, here because its
+  // thread is still starting, is recorded once its ending heartbeat arrives, at
+  // its real length and with no names. The watchdog first looks a line's length
+  // after it has started, and the hold outlasts the line by only 5 ms.
+  it("records a gap the watchdog could not see while it lasted", async () => {
     const stamps = watchHeartbeatStamps();
     const recordPath = join(scratchDir("infinitary-freeze-unseen-"), "freezes.jsonl");
-    fillRecord(recordPath, RECORD_MAX_LINES / 2);
-    const seen = await recordStall(recordPath, () => walkEveryRow(FREEZE_THRESHOLD_MS + 5));
+    const seen = await recordStall(recordPath, () => walkEveryRow(FREEZE_THRESHOLD_MS + 5), {
+      arm: false,
+    });
 
     const gap = firstHeartbeatGapMs(stamps);
     expect(Math.abs(seen.wallMs - gap)).toBeLessThanOrEqual(2);
@@ -1035,18 +1081,20 @@ describe("the freeze recorder", () => {
     expect(seen.step?.ran?.map((each) => each.name)).toEqual(["board-push"]);
   });
 
-  // INF-15537's quiet-heartbeat part: a gap the watchdog was too busy to see
-  // takes its processor time from the heartbeat just before it, which the
-  // ending heartbeat carries, never from an older message: counted from the
+  // INF-15537's quiet-heartbeat part: a gap the watchdog could not see takes
+  // its processor time from the heartbeat just before it, which the ending
+  // heartbeat carries, never from an older message: counted from the
   // recorder's first beat, the shorter hold before it would be in it too.
-  it("counts only the processor time after the heartbeat before a gap the watchdog was too busy to see", async () => {
+  it("counts only the processor time after the heartbeat before a gap the watchdog could not see", async () => {
     const beats = watchBeats();
     const recordPath = join(scratchDir("infinitary-freeze-unseen-cpu-"), "freezes.jsonl");
-    fillRecord(recordPath, RECORD_MAX_LINES / 2);
+    const hear = keepFromWatchdog();
     const lines = startRecording(recordPath);
     walkEveryRow(FREEZE_THRESHOLD_MS - 20);
     await beats.next();
     walkEveryRow(FREEZE_THRESHOLD_MS + 5);
+    await beats.next();
+    hear();
     const seen = await vi.waitFor(() => {
       const [line] = lines;
       assert(line, "Expected the gap's line");

@@ -249,7 +249,7 @@ export const freezeLineSchema = z.object({
   waits: waitsSchema.optional(),
   // Optional for old records and stalls with no collection in them.
   gc: gcSchema.optional(),
-  // Optional for old records, hosts the watchdog cannot read, and stalls before its first reading.
+  // Optional for old records, hosts with no such reading, and stalls before the first one.
   system: systemMemorySchema.optional(),
   // Optional for old records and hosts where scheduling/load readings are unavailable.
   scheduling: schedulingSchema.optional(),
@@ -356,8 +356,8 @@ const WRITERS_END_WAIT_MS = 2_000;
  * record, beats every `HEARTBEAT_MS` with the main thread's own processor
  * time, and hands each recorded line to `onFreeze`. With `tally`, it counts
  * this run and each stall in the per-version tally, has its thread write it every
- * `TALLY_WRITE_MS` and on stop, and once the watchdog has recovered the
- * previous runs' unfinished stalls hands every earlier version's summary
+ * `TALLY_WRITE_MS` and on stop, and once the record's thread has recovered
+ * the previous runs' unfinished stalls hands every earlier version's summary
  * to `onVersionsEnded` (INF-3044). A watchdog that fails
  * stops the recorder and never the app. With `memory`, it also keeps the
  * memory reading (`./memoryRecorder.ts`), which needs no watchdog.
@@ -378,7 +378,7 @@ export class FreezeRecorder {
    * app's build.
    */
   private probeSink = 1;
-  /** The watchdog's newest reading of the whole computer's memory, for the memory record. */
+  /** The newest reading of the whole computer's memory (./systemReader.ts), for the memory record. */
   private system: SystemMemory | undefined;
 
   constructor(
@@ -397,7 +397,7 @@ export class FreezeRecorder {
        */
       steps?: { source: Pick<PassSteps, "listen">; recordPath: string };
       memory?: { recordPath: string; footprint?: () => Promise<number | null> };
-      /** The environment of the watchdog's system memory reading (`hostEnv()`). */
+      /** The environment of the programs the watchdog's threads start (`hostEnv()`). */
       childEnv?: NodeJS.ProcessEnv;
       /** Monotonic counter of committed task writes, read on each heartbeat to count writes per stall. */
       taskWrites?: () => number;
@@ -440,7 +440,7 @@ export class FreezeRecorder {
     }
     this.worker = worker;
     worker.on("message", (message: unknown) => {
-      // The watchdog has handed over every unfinished stall of earlier runs.
+      // Every unfinished stall of earlier runs has been handed over.
       if (message && typeof message === "object" && "recovered" in message) {
         tally?.flush();
         versionsEnded();
@@ -628,7 +628,8 @@ export class FreezeRecorder {
 
   /**
    * Stops every part, and resolves once each of its writers has ended: the
-   * memory reading being written, the tally's thread and the watchdog's.
+   * memory reading being written, the tally's thread, and the watchdog's
+   * with the threads it started.
    * Nothing the recorder started writes its records after that, unless the
    * system still held a thread in a file call at `WRITERS_END_WAIT_MS`.
    */

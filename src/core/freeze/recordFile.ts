@@ -1,8 +1,8 @@
 /**
  * How the freeze recorder writes its records (docs/freeze-recorder.md, "The
  * record" and "The minute pass's steps"), as source its thread runs
- * (./watchdog.ts), which has `fs` in scope. It loads nothing, as the watchdog
- * does.
+ * (./recordWriter.ts), which has `fs` in scope. It loads nothing, as the
+ * watchdog does.
  *
  * A day of minute passes measured 38 MB on one alpha user's computer, and
  * asking for one text that size while memory was short ended the whole app
@@ -15,7 +15,7 @@ const PIECE_BYTES = 256 * 1024;
 
 // Replaces a record atomically: a crash leaves the record as it stood before
 // or whole. The lines go to the disk in one call as bytes of their own, since
-// a call for each held the watch five times as long.
+// a call for each took five times as long.
 function replaceRecord(path, lines) {
   const pieces = lines.map((line) => Buffer.from(line + "\n"));
   const bytes = pieces.reduce((sum, piece) => sum + piece.length, 0);
