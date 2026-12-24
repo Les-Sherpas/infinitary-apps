@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { setImmediate as nextTurn } from "node:timers/promises";
 import type { CostLimit } from "@shared/costLimit";
 import { HOME } from "@shared/deviceNames";
 import { HOLD_KINDS, isOverridable, type OverridableHold, overrideRefusal } from "@shared/holds";
@@ -18,7 +17,6 @@ import { seatTool } from "../axi/appToolWords";
 import { answerKindRefusal, parseSpawnIntent, type SpawnIntent } from "../orchestrator/intentBrief";
 import { CAPTAIN_WAIT_WORDS } from "../prompts/captainWait";
 import { START_DIRECTION_HOLDS } from "../prompts/startDirection";
-import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
 import {
   bindTool,
   boundTool,
@@ -33,13 +31,10 @@ import { parsePlanChanges } from "../tasks/planChain";
 import {
   TASK_QUERY_DEFAULT_LIMIT,
   TASK_QUERY_MAX_LIMIT,
-  type TaskListRow,
   type TaskQueryInput,
   type TaskQueryProject,
   type TaskQueryRow,
-  taskListRow,
 } from "../tasks/taskQuery";
-import type { TaskWindowSummary } from "../tasks/taskWindow";
 import {
   CONSTRAINTS_PARAM,
   checkInto,
@@ -47,6 +42,16 @@ import {
   PLACEMENT_REQUIREMENTS_PARAM,
   RESULT_SCHEMA_PARAM,
 } from "./crewTools";
+import {
+  fitsPage,
+  LIST_NOTE,
+  MORE_PAGES,
+  morePagesLine,
+  resultHeading,
+  searchListPage,
+  tasksListText,
+  windowListPage,
+} from "./listPages";
 import { closingWords } from "./taskClosingWords";
 import {
   type EntryRead,
@@ -56,7 +61,8 @@ import {
   parseTaskEntries,
   taskEntryReads,
 } from "./taskEntryPages";
-import { packWindowPage, renderWindowTasks, windowRowThatFits } from "./windowPages";
+
+export { TASK_QUERY_PAGE_CHARACTERS } from "./listPages";
 
 /**
  * The Firstmate agent's graph tools (task-system P2, design section 7):
@@ -1079,16 +1085,6 @@ export const TASKS_QUERY_TOOL_DESCRIPTION = [
 ].join(" ");
 
 /**
- * A page fits the client's unconditional text band (docs/claude-client.md),
- * in characters and in UTF-8 bytes. INF-416 piece K: a longer by-key read
- * pages by field and offset instead of compressing. INF-133's 100,000-token
- * cap stays the outer limit and is not this band. It is the longest answer
- * a crewmate's tool hands its model whole, so a full page reaches the model
- * itself and never goes to a file (`serveAnswerFiles`).
- */
-export const TASK_QUERY_PAGE_CHARACTERS = ANSWER_WHOLE_MAX_CHARACTERS;
-
-/**
  * INF-8684 fix 3: a by-key read keeps each field up to this many characters
  * and names a longer one. The first mate's whole-record reads were a third
  * of what filled its context between folds, and the long parts - brief,
@@ -1103,28 +1099,11 @@ export const TASK_OVERVIEW_FIELD_CHARACTERS = 1_000;
 const OVERVIEW_KEEPS = new Set(["resolution", "plan_parts"]);
 const OVERVIEW_NOTE =
   "An overview: each field below is one read away with field; nextOffset continues it.";
-/** A list that stops short ends by naming the read that continues its one cut. */
-const morePagesLine = (next: string) => `More: read with next "${next}" for the next page.`;
-const MORE_PAGES = /\nMore: read with next "[^"]*" for the next page\.$/;
-const LIST_NOTE =
-  "This list does not fit one read. Narrow it with status, text, parent or a smaller limit.";
-
 type FieldAs = "text" | "json";
 
 type OmittedField = { field: string; as: FieldAs; length: number };
 /** What a named field holds, said beside its length when its name alone does not. */
 type FieldRoles = Readonly<Record<string, string>>;
-
-function resultHeading(count: number, total: number): string {
-  return `${count} of ${total} matching task${total === 1 ? "" : "s"}:\n`;
-}
-
-function fitsPage(text: string): boolean {
-  return (
-    text.length <= TASK_QUERY_PAGE_CHARACTERS &&
-    Buffer.byteLength(text) <= TASK_QUERY_PAGE_CHARACTERS
-  );
-}
 
 /** A string field is its own text. Any other field is JSON, so an offset is stable. */
 export function taskFieldBody(value: unknown): { as: FieldAs; text: string } {
@@ -1186,12 +1165,6 @@ function renderOversizedRow(
 export function renderProjectsResult(projects: readonly TaskQueryProject[]): string {
   if (projects.length === 0) return "No projects.";
   return `Each project's folder is on ${HOME.the}:\n${JSON.stringify(projects, null, 2)}`;
-}
-
-function tasksListText(result: { rows: readonly TaskQueryRow[]; total: number }): string {
-  if (result.rows.length === 0) return "No tasks match.";
-  const rows: TaskListRow[] = result.rows.map(taskListRow);
-  return resultHeading(rows.length, result.total) + JSON.stringify(rows, null, 2);
 }
 
 /**
@@ -1473,89 +1446,6 @@ function windowParams(params: {
     { since: params.since, ...(params.until !== undefined ? { until: params.until } : {}) },
     Date.now(),
   );
-}
-
-/**
- * Where a page showing the first `count` of its rows leaves its cut: past the
- * ids it consumed, not past as many ids as it shows, since a task gone since
- * the cut was taken shows no row, and counting rows would show the row after
- * it twice.
- */
-function cutAfter(
-  order: readonly string[],
-  skip: number,
-  read: number,
-  rows: readonly TaskQueryRow[],
-  count: number,
-): number {
-  const last = rows[count - 1];
-  return count === rows.length || !last ? skip + read : order.indexOf(last.task_id, skip) + 1;
-}
-
-/**
- * The most bytes a text search's page takes at the default limit or a smaller
- * one. A runtime keeps only the start and end of a longer tool answer, about
- * 9.8 KB of it, so rows in the cut middle would be missed (INF-9156), and each
- * found row's snippet takes a page of 30 past that.
- */
-const SEARCH_PAGE_BYTES = 8_000;
-
-/**
- * A text search's page: as many whole rows as fit, and a More line naming the
- * rest's `next`. A caller that asked for more rows than the default takes a
- * longer answer, up to the band every list fits.
- */
-async function searchListPage(
-  cut: { id: string; order: string[] },
-  skip: number,
-  read: number,
-  rows: readonly TaskQueryRow[],
-  limit: number,
-): Promise<string> {
-  const fits =
-    limit > TASK_QUERY_DEFAULT_LIMIT
-      ? fitsPage
-      : (text: string) => Buffer.byteLength(text) <= SEARCH_PAGE_BYTES;
-  const draw = (count: number) => {
-    const text = tasksListText({ rows: rows.slice(0, count), total: cut.order.length });
-    const after = cutAfter(cut.order, skip, read, rows, count);
-    return cut.order.length > after ? `${text}\n${morePagesLine(listNext(cut.id, after))}` : text;
-  };
-  return (await packWindowPage(rows.length, draw, fits)).text;
-}
-
-/**
- * One page of a review window's kept cut from `skip`: as many whole rows
- * as fit (`packWindowPage`), and a More line naming the rest's `next`.
- */
-async function windowListPage(
-  cut: { id: string; order: string[]; filters: { text?: string } },
-  skip: number,
-  read: number,
-  rows: readonly TaskQueryRow[],
-  window: ReviewWindow,
-  summary?: TaskWindowSummary,
-): Promise<string> {
-  const searched = Boolean(cut.filters.text?.trim());
-  const draw = (count: number, shown: readonly unknown[]) => {
-    const after = cutAfter(cut.order, skip, read, rows, count);
-    return renderWindowTasks({
-      window,
-      ...(searched ? { searched } : {}),
-      total: cut.order.length,
-      from: skip,
-      rows: shown,
-      ...(summary ? { summary } : {}),
-      ...(cut.order.length > after ? { more: morePagesLine(listNext(cut.id, after)) } : {}),
-    });
-  };
-  const fitted: unknown[] = [];
-  for (const row of rows) {
-    await nextTurn();
-    fitted.push(windowRowThatFits(row, (alone) => draw(1, [alone])));
-  }
-  const page = await packWindowPage(fitted.length, (count) => draw(count, fitted.slice(0, count)));
-  return page.text;
 }
 
 function tasksQueryRun(
