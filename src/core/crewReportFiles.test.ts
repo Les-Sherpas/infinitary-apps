@@ -1,4 +1,4 @@
-import { chmodSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import Database from "better-sqlite3";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -16,15 +16,23 @@ import { type AppPaths, appPathsFor } from "./paths";
 
 const SESSION = "5b0c7a52-3d4e-4f60-8a71-92b3c4d5e6f7";
 const REPORT = "The footer keeps its height at every width.\n".repeat(300);
+const HOUR = 60 * 60 * 1000;
 
 let paths: AppPaths;
 let claude: string;
 let judgedAt: number | undefined;
+/**
+ * What the passes and the files' dates go by. A Mac dates a file to a
+ * fraction of a millisecond, so one written as a pass starts looks newer than
+ * the pass's whole millisecond and is judged again.
+ */
+let clock: number;
 
 beforeEach(() => {
   paths = appPathsFor(scratchDir("crew-report-files-"));
   claude = join(paths.userData, "claude-client");
   judgedAt = undefined;
+  clock = Date.UTC(2026, 11, 13, 9, 39);
   mkdirSync(paths.overflowDir, { recursive: true });
   const db = new Database(join(paths.userData, "firstmate.db"));
   db.pragma("journal_mode = WAL");
@@ -43,7 +51,7 @@ function reportFiles(chunkBytes?: number): CrewReportFiles {
       },
     },
     claudeConfigDirs: () => [claude],
-    now: () => Date.now(),
+    now: () => clock,
     chunkBytes,
   });
 }
@@ -53,6 +61,7 @@ function earlierFile(number: number): { name: string; pointer: string } {
   const name = `crew-status-report-${number.toString(16).padStart(8, "0")}.txt`;
   const file = join(paths.overflowDir, name);
   writeFileSync(file, REPORT);
+  utimesSync(file, clock / 1000, clock / 1000);
   return { name, pointer: `[truncated 3200 more characters; full text: ${file}]` };
 }
 
@@ -159,18 +168,24 @@ describe("the files earlier crew status readings wrote", () => {
     expect(readdirSync(paths.overflowDir)).toEqual([]);
   });
 
-  it("reads no conversation again for a file it kept", async () => {
+  it("reads no conversation again for a file it kept, and judges one an older version writes later", async () => {
     const { name, pointer } = earlierFile(1);
     const session = join(paths.firstmateSessionsDir, "s.jsonl");
     append(session, answered(pointer));
+    clock += HOUR;
     expect(await reportFiles().sweep()).toMatchObject({ kept: 1 });
+    clock += HOUR;
     chmodSync(session, 0o000);
     try {
       expect(await reportFiles().sweep()).toMatchObject({ removed: 0, kept: 0 });
     } finally {
       chmodSync(session, 0o600);
     }
-    expect(existsSync(join(paths.overflowDir, name))).toBe(true);
+    clock += HOUR;
+    earlierFile(2);
+    clock += HOUR;
+    expect(await reportFiles().sweep()).toMatchObject({ removed: 1, kept: 0 });
+    expect(readdirSync(paths.overflowDir)).toEqual([name]);
   });
 });
 
