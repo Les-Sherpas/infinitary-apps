@@ -128,17 +128,17 @@ fun CrewSummary(
         if (task.program == true) Parts(task, tasks, show)
         Column(verticalArrangement = Arrangement.spacedBy(ROW_GAP)) {
             FactRow(PhoneMessages.`uiTaskFactsTask`()) {
-                Text(facts.title, style = PhoneFonts.subheadline, fontWeight = FontWeight.Medium, color = palette.text, modifier = Modifier.testTag("crew-summary-task"))
+                Text(facts.title, style = PhoneFonts.subheadline.ownDirectionFromLeading(), fontWeight = FontWeight.Medium, color = palette.text, modifier = Modifier.testTag("crew-summary-task"))
             }
             if (project.isNotEmpty()) FactRow(PhoneMessages.`uiTaskFactsProject`()) {
-                Text(project, style = PhoneFonts.subheadline, fontWeight = FontWeight.Medium, color = palette.text, modifier = Modifier.testTag("crew-summary-project"))
+                Text(project, style = PhoneFonts.subheadline.ownDirectionFromLeading(), fontWeight = FontWeight.Medium, color = palette.text, modifier = Modifier.testTag("crew-summary-project"))
             }
             // Held open while the record is read, so the sheet does not jump.
             if (!facts.read || facts.now != null) FactRow(PhoneMessages.`uiTaskFactsNow`()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
                     val current = facts.now
                     if (current != null) {
-                        Text(current.text, style = PhoneFonts.subheadline, color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        Text(current.text, style = PhoneFonts.subheadline.ownDirectionFromLeading(), color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false).testTag("crew-summary-now"))
                         Text(PhoneTaskFacts.relativeAge(current.at, maxOf(now, current.at)), style = PhoneFonts.micro, color = palette.muted, maxLines = 1)
                     } else Text(" ", style = PhoneFonts.subheadline)
@@ -153,7 +153,7 @@ fun CrewSummary(
                         Text("·", style = PhoneFonts.subheadline, color = palette.muted)
                         Text(
                             counts.current ?: if (counts.done == counts.total) PhoneMessages.`uiTaskFactsAllDone`() else PhoneMessages.`uiTaskFactsBetweenItems`(),
-                            style = PhoneFonts.subheadline, color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            style = PhoneFonts.subheadline.ownDirectionFromLeading(), color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false).testTag("crew-summary-plan"),
                         )
                         shownPlan.at?.let { at -> Text(PhoneTaskFacts.relativeAge(at, maxOf(now, at)), style = PhoneFonts.micro, color = palette.muted, maxLines = 1) }
@@ -280,7 +280,7 @@ private fun Strip(facts: PhoneTaskFacts, now: Double) {
                         }
                         FactCell(PhoneMessages.`uiTaskFactsModel`(), Modifier.layoutId(FooterPart.Model)) {
                             Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
-                                Text(model, style = PhoneFonts.subheadline, color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                Text(model, style = PhoneFonts.subheadline.ownDirectionFromLeading(), color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f, fill = false).testTag("crew-summary-model"))
                                 facts.tier?.let { SlotBadge(it) }
                             }
@@ -290,7 +290,7 @@ private fun Strip(facts: PhoneTaskFacts, now: Double) {
                         FactCell(change?.noun ?: PhoneMessages.`uiTaskFactsChecks`(), Modifier.layoutId(FooterPart.Change)) {
                             Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
                                 change?.let {
-                                    Text(it.label ?: it.noun, style = PhoneFonts.subheadline, color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                    Text(it.label ?: it.noun, style = PhoneFonts.subheadline.ownDirectionFromLeading(), color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f, fill = false).testTag("crew-summary-change"))
                                 }
                                 checks?.let {
@@ -462,8 +462,8 @@ private fun PlanDots(nodes: List<PhoneTaskFacts.PlanNode>) {
                 else -> column * index + column / 2 - room / 2
             }
             Text(
-                node.short, style = PhoneFonts.caption, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                textAlign = if (first) TextAlign.Start else if (last) TextAlign.End else TextAlign.Center,
+                node.short, style = PhoneFonts.caption.ownDirection(), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                textAlign = if (first) leadingSide() else if (last) trailingSide() else TextAlign.Center,
                 fontWeight = if (node.state == "current") FontWeight.Medium else FontWeight.Normal,
                 color = when (node.state) { "current" -> palette.text; "done" -> palette.secondary; else -> palette.muted },
                 modifier = Modifier.offset(x = left, y = if (above) 0.dp else markY + 12.dp).width(room),
