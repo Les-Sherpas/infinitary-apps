@@ -204,6 +204,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | part (of a task) | część | Plural "części", as in "Zwiń wszystkie części". |
 | passcode (iOS) | kod | iOS Polish says "Face ID i kod". |
 | pause / resume (what a person pauses) | zapauzować / wznowić | "Zapauzuj", "Wznów"; a paused thing is "na pauzie", its label "Pauza"; kept apart from "wstrzymany", a held batch. |
+| Persistent (OpenAI's reasoning level, after Max) | Persistent | OpenAI's own name for the level, kept in English as Ultrafast and Fast are. |
 | phone | telefon | |
 | picture | obraz | |
 | pin / unpin (a task) | przypiąć / odpiąć | |

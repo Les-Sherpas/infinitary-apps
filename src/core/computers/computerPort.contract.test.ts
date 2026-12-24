@@ -216,6 +216,7 @@ async function homeWorld(prefix: string) {
             : undefined,
         speeds: () => undefined,
         speedExpiresAt: () => undefined,
+        persistentUntil: () => undefined,
         servedSpeed: () => undefined,
         noteServedSpeed: () => {},
       },

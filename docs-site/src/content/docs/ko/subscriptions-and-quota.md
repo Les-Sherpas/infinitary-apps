@@ -22,6 +22,8 @@ source:
     "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#persistent-reasoning":
+    "8eced0440628bf26"
   "#decision-models":
     "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
@@ -255,6 +257,19 @@ Codex와 Grok 모델은 비용을 더 들여 선원을 더 빠르게 일하게 �
 
 Grok의 각 응답은 처리한 속도를 알려 주고, 모델 패널에는 지난 하루 동안 Grok가 마지막으로 처리한 속도가 표시돼요.
 고른 속도를 쓸 수 없으면 작업은 같은 모델과 계정에서 **Standard**를 쓰고 그 이유를 활동에 남겨요.
+
+## Persistent 추론 {#persistent-reasoning}
+
+ChatGPT로 로그인한 일부 GPT 모델은 오래 걸리는 작업을 위해 **최대**보다 높은 OpenAI의 추론 수준인 **Persistent**를 제공해요. GPT-6.3 Astra가 그 예예요.
+**모델**에서 한 수준에 있는 그 모델의 추론 메뉴를 열고 **최대** 다음에 있는 **Persistent**를 고르거나, 일등항해사에게 한 작업에 Persistent 추론을 쓰게 해 달라고 하세요.
+이것은 당신만 고를 수 있어요. 일등항해사는 스스로 Persistent를 고르지 않아요.
+
+Persistent 작업은 첫 Persistent 턴부터 최대 24시간 동안 일하고, 턴마다 선원에게 마감 시각과 지금 시각을 알려 줘요.
+마감이 지나면 작업은 **최대**로 계속해요.
+빠르게 신중도에서는 **모델**에서 고른 Persistent를 **최대**로 실행하지만, 당신이 Persistent를 지정한 작업은 그대로 유지해요.
+대화 요약, 일등항해사, 결정은 지금 쓰는 수준을 유지해요.
+OpenAI가 Persistent를 거부하거나 계정의 목록에 더 이상 없으면, 작업은 같은 모델과 계정에서 **최대**를 쓰고 그 이유를 활동에 남겨요.
+이전 버전의 Infinitary나 아직 업데이트하지 않은 다른 컴퓨터는 이 선택을 **최대**로 실행해요.
 
 ## 결정 모델 {#decision-models}
 

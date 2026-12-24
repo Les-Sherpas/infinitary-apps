@@ -7383,6 +7383,7 @@
 "settingsReasoningMinimal" = "Минимальный";
 "settingsReasoningModelsOwn" = "Как у модели";
 "settingsReasoningNone" = "Нет";
+"settingsReasoningPersistent" = "Persistent";
 "settingsReasoningSaveFailed" = "Не удалось сохранить настройку рассуждений. Показан ваш прежний выбор. Попробуйте снова.";
 "settingsReasoningSavedUnavailable" = "%1$@ · сохранено, недоступно";
 "settingsReasoningUnavailable" = "Варианты рассуждений недоступны";

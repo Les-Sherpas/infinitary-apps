@@ -1,7 +1,7 @@
 import { formatUsd } from "@shared/costLimit";
 import { DONE_WHYS, type DoneWhy } from "@shared/deliveryFacts";
 import { softHoldWords } from "@shared/holds";
-import { type ReasoningChoice, reasoningChoiceSchema } from "@shared/modelSlots";
+import { type ReasoningPick, reasoningPickSchema, savedPick } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
 import type { RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
@@ -753,7 +753,7 @@ export function createCrewTools(delegate: CrewDelegate) {
             premium_ask: Type.Optional(Type.Boolean()),
             override_model_id: Type.Optional(Type.String()),
             override_speed: Type.Optional(stringEnum(["standard", "fast", "ultrafast"])),
-            override_reasoning: Type.Optional(stringEnum(reasoningChoiceSchema.options)),
+            override_reasoning: Type.Optional(stringEnum(reasoningPickSchema.options)),
             escalate_from: Type.Optional(Type.String()),
             rigor_ask: Type.Optional(stringEnum(["quick", "standard", "reviewed"])),
             autonomy_ask: Type.Optional(Type.Boolean()),
@@ -1217,7 +1217,7 @@ function shapeAskFrom(params: {
   premium_ask?: boolean;
   override_model_id?: string;
   override_speed?: import("@shared/crewSpeed").CrewSpeed;
-  override_reasoning?: ReasoningChoice;
+  override_reasoning?: ReasoningPick;
   escalate_from?: string;
   rigor_ask?: Rigor;
   delivery_ask?: RepoDelivery;
@@ -1249,7 +1249,14 @@ function shapeAskFrom(params: {
     ...(params.premium_ask ? { premium_ask: true as const } : {}),
     ...(override ? { override_model_id: override } : {}),
     ...(params.override_speed ? { override_speed: params.override_speed } : {}),
-    ...(params.override_reasoning ? { override_reasoning: params.override_reasoning } : {}),
+    ...(params.override_reasoning
+      ? {
+          override_reasoning: savedPick(params.override_reasoning).level,
+          ...(params.override_reasoning === "persistent"
+            ? { override_persistent: true as const }
+            : {}),
+        }
+      : {}),
     ...(escalateFrom ? { escalate_from: escalateFrom } : {}),
     ...(params.rigor_ask ? { rigor_ask: params.rigor_ask } : {}),
     ...(params.delivery_ask ? { delivery_ask: params.delivery_ask } : {}),

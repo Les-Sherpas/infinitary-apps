@@ -52,6 +52,7 @@ import {
   throwIfGivenUp,
   untilLimit,
 } from "../session/requestLimit";
+import type { PersistentSelection } from "../session/session";
 import { LOCAL_MACHINE_ID, type ModelSession, type SessionEvent } from "../session/session";
 import { wrapToolSlots } from "../session/toolCrossing";
 import type { SecretUsesElsewhere } from "../session/tools";
@@ -72,6 +73,7 @@ import type { TaskRuntime } from "./crewRuntime";
 import { hearServedFacts } from "./crewServedFacts";
 import type { CrewmateSpec } from "./crewSession";
 import type { PersonalLiveDelegate } from "./crewSupervisorOptions";
+import { persistentAskFor, persistentNote, startPersistentBudget } from "./persistentAsk";
 import { readerReport, readerReportRefusal } from "./readerData";
 import { servedNewestBody, servedNewestWords, servedResolutionForTask } from "./readerResolution";
 import { deliverableOf } from "./workShape";
@@ -261,6 +263,11 @@ export class CrewToolHooks {
       ...(workBranch && goesIntoOwnBranch(record, project) ? { ownBranch: true } : {}),
       ...(reader ? { fenced: true as const } : {}),
       onSpeed: (model, selection) => this.noteSpeed(task.id, model, selection),
+      persistent: (model) => persistentAskFor(this.core, task.id, model),
+      onPersistent: (model, selection) => {
+        task.persistentSent = selection.sent;
+        this.notePersistent(task.id, model, selection);
+      },
       ...(this.core.options.actionGate
         ? {
             actionGate: (action, signal, approval) =>
@@ -971,6 +978,46 @@ export class CrewToolHooks {
       );
     }
     return result;
+  }
+
+  /**
+   * What a crew request went at under Persistent, on the record: the line
+   * also says what the conversation runs at, which the record's reasoning
+   * and crew status read (`TaskDetail.reasoning`).
+   */
+  notePersistent(
+    taskId: string,
+    model: { provider: string; id: string; name?: string },
+    selection: PersistentSelection,
+  ): void {
+    const task = this.core.options.tasks.get(taskId);
+    if (!task) return;
+    startPersistentBudget(this.core, taskId, selection);
+    const text = persistentNote(model, selection);
+    const opened = task.model === `${model.provider}/${model.id}`;
+    this.core.options.tasks.note(taskId, text, {
+      news: true,
+      data: {
+        persistent: { ...selection, model: { provider: model.provider, id: model.id } },
+        ...(opened
+          ? {
+              effortOpened: {
+                model: task.model,
+                reasoning: {
+                  level: "max",
+                  ...(selection.sent === "persistent" ? { persistent: true } : {}),
+                },
+              },
+            }
+          : {}),
+      },
+    });
+    if (selection.reason)
+      this.core.options.broadcastEvent({
+        type: "firstmate_note",
+        taskId,
+        text: `${task.title}: ${text}`,
+      });
   }
 
   noteSpeed(

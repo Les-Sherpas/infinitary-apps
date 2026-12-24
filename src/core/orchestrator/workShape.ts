@@ -243,6 +243,9 @@ export function workShape(
       ...(ask?.override_model_id ? { override_model_id: ask.override_model_id } : {}),
       ...(ask?.override_speed ? { override_speed: ask.override_speed } : {}),
       ...(ask?.override_reasoning ? { override_reasoning: ask.override_reasoning } : {}),
+      ...(ask?.override_persistent && ask.override_reasoning === "max"
+        ? { override_persistent: true as const }
+        : {}),
       ...(basisRef ? { basis: basisRef, basis_verified: tasks.graph.basisHolds(basisRef) } : {}),
       ...(ask?.rigor_ask ? { rigor_ask: ask.rigor_ask } : {}),
       ...(deliveryAsk ? { delivery_ask: deliveryAsk } : {}),
@@ -274,6 +277,9 @@ export function workShape(
     ...(ask?.override_model_id ? { override_model_id: ask.override_model_id } : {}),
     ...(ask?.override_speed ? { override_speed: ask.override_speed } : {}),
     ...(ask?.override_reasoning ? { override_reasoning: ask.override_reasoning } : {}),
+    ...(ask?.override_persistent && ask.override_reasoning === "max"
+      ? { override_persistent: true as const }
+      : {}),
     ...(basis ? { basis, basis_verified: tasks.graph.basisHolds(basis) } : {}),
     ...(ask?.rigor_ask ? { rigor_ask: ask.rigor_ask } : {}),
     ...(ask?.delivery_ask ? { delivery_ask: ask.delivery_ask } : {}),

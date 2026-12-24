@@ -23,7 +23,7 @@ import {
   placementFactsRequestSchema,
 } from "./placement";
 import { privateSiteSchema } from "./privateSites";
-import { reasoningSchema } from "./reasoning";
+import { persistentAskSchema, persistentSelectionSchema, reasoningSchema } from "./reasoning";
 import { runbookSkillFilesSchema, servedRunbookSchema } from "./runbooks";
 import { sourceIdentitySchema } from "./selfSource";
 import { inputReadEventSchema, SESSION_IMAGES_MAX } from "./sessionOrders";
@@ -242,6 +242,11 @@ export const placedSpecSchema = z.object({
   homeSource: sourceIdentitySchema.optional(),
   /** Resolve the home’s saved speed before each request; eligibility stays on this computer. */
   speed: z.boolean().optional(),
+  /**
+   * Read the home's Persistent ask before each request (`inf:work:persistent`);
+   * whether the account's list names Persistent is read on this computer.
+   */
+  persistent: z.boolean().optional(),
   binding: z.object({
     backend: z.enum(["pi", "claude", "antigravity"]),
     accountId: z.string().min(1).max(256).optional(),
@@ -545,6 +550,16 @@ export const workRequests = {
     effect: "read",
     request: asked({ model: modelRefSchema }),
     response: crewSpeedSchema,
+  },
+  "inf:work:persistent-note": {
+    effect: "change",
+    request: asked({ model: modelRefSchema, selection: persistentSelectionSchema }),
+    response: doneSchema,
+  },
+  "inf:work:persistent": {
+    effect: "read",
+    request: asked({ model: modelRefSchema }),
+    response: persistentAskSchema,
   },
   /**
    * What a bare task command shows of its task (`task-command-facts.md`;

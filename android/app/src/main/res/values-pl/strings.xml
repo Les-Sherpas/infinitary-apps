@@ -9030,6 +9030,7 @@
     <string name="settingsReasoningMinimal">Minimalne</string>
     <string name="settingsReasoningModelsOwn">Własne modelu</string>
     <string name="settingsReasoningNone">Brak</string>
+    <string name="settingsReasoningPersistent">Persistent</string>
     <string name="settingsReasoningSaveFailed">Nie udało się zapisać rozumowania. Nadal widać twój poprzedni wybór. Spróbuj ponownie.</string>
     <string name="settingsReasoningSavedUnavailable">%1$s · zapisane, niedostępne</string>
     <string name="settingsReasoningUnavailable">Opcje rozumowania niedostępne</string>

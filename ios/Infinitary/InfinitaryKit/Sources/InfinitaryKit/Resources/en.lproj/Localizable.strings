@@ -7383,6 +7383,7 @@
 "settingsReasoningMinimal" = "Minimal";
 "settingsReasoningModelsOwn" = "Model's own";
 "settingsReasoningNone" = "None";
+"settingsReasoningPersistent" = "Persistent";
 "settingsReasoningSaveFailed" = "Could not save reasoning. Your previous choice is still shown. Try again.";
 "settingsReasoningSavedUnavailable" = "%1$@ · saved, unavailable";
 "settingsReasoningUnavailable" = "Reasoning choices unavailable";

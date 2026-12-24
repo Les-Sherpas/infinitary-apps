@@ -2,7 +2,7 @@ import type { ChangeHandle, ChangeRecord } from "@shared/change";
 import { type DecisionCards, decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
 import type { OverridableHold } from "@shared/holds";
 import { type Said, said, saidLine } from "@shared/i18n/said";
-import type { ReasoningChoice } from "@shared/modelSlots";
+import type { ReasoningPick } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
 import type { RepoView } from "@shared/repos";
 import type { WorkShape } from "@shared/routingPolicy";
@@ -232,7 +232,7 @@ export type UpdateTaskPatch = {
    * yet, stored as the shape's `override_reasoning`, so its crewmate opens
    * at it in place of the Settings → Models choice. Null clears it.
    */
-  reasoning?: ReasoningChoice | null;
+  reasoning?: ReasoningPick | null;
   /**
    * Where the task runs, on the captain's words before it starts
    * (docs/helper.md, "A task's own Runs on"): stored as the shape's

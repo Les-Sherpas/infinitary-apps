@@ -411,6 +411,8 @@ export type TaskRuntime = {
   heldComputers?: HeldDirections;
   /** The captain's time zone line this conversation holds, held the same way (`timeZoneNoteFor`). */
   heldTimeZone?: HeldDirections;
+  /** What its open conversation's newest crew request went at under Persistent (`timeBudgetNoteFor`). */
+  persistentSent?: "persistent" | "max";
   /** Its open conversation's shell has the files command, which that paragraph names (`crewmateCopiesFiles`). */
   copiesFiles?: boolean;
   /**

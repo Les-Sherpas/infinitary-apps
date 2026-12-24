@@ -209,6 +209,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | panel | панель | Feminine. |
 | part (of a task) | часть | Plural "части", as in "Свернуть все части". |
 | passcode (iOS) | код-пароль | iOS Russian says "Face ID и код-пароль". |
+| Persistent (OpenAI's reasoning level, after Max) | Persistent | OpenAI's own name for the level, kept in English as Ultrafast and Fast are. |
 | phone | телефон | |
 | picture | изображение | |
 | pin / unpin (a task) | закрепить / открепить | |

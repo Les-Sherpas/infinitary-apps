@@ -28,6 +28,7 @@ export function crewmateToolDelegate(): Required<
     calls,
     contributionNotes: false,
     requestedSpeed: () => "standard",
+    persistent: () => undefined,
     providerSearch: () => true,
     webSearchChoice: async () => ({ choice: {}, models: {} }),
     onWebSearchUsage: (input) => {
@@ -47,6 +48,9 @@ export function crewmateToolDelegate(): Required<
     },
     onSpeed: (model, selection) => {
       calls.push({ callback: "onSpeed", input: { model, selection } });
+    },
+    onPersistent: (model, selection) => {
+      calls.push({ callback: "onPersistent", input: { model, selection } });
     },
     actionGate: async (action) => {
       calls.push({ callback: "actionGate", input: action });

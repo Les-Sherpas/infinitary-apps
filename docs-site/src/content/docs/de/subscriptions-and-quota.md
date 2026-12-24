@@ -22,6 +22,8 @@ source:
     "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#persistent-reasoning":
+    "8eced0440628bf26"
   "#decision-models":
     "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
@@ -254,6 +256,19 @@ Crew-Arbeit und ihre Gesprächszusammenfassungen nutzen die Wahl; dein erster Of
 
 Jede Antwort von Grok nennt das Tempo, mit dem sie bearbeitet wurde, und das Feld des Modells zeigt, welches Tempo Grok am letzten Tag zuletzt geliefert hat.
 Ist das gewählte Tempo nicht verfügbar, nutzt die Aufgabe **Standard** auf demselben Modell und Konto und erklärt den Grund in ihrer Aktivität.
+
+## Persistent-Denkaufwand {#persistent-reasoning}
+
+Einige GPT-Modelle bieten mit einer ChatGPT-Anmeldung **Persistent** an, OpenAIs Denkaufwand über **Max.** für lang laufende Arbeit, etwa GPT-6.3 Astra.
+Öffne in **Modelle** das Denkaufwand-Menü dieses Modells in einer Stufe und wähle **Persistent** nach **Max.**, oder bitte deinen ersten Offizier, einer Aufgabe Persistent-Denkaufwand zu geben.
+Nur du wählst ihn: Dein erster Offizier wählt Persistent nie von sich aus.
+
+Eine Aufgabe mit Persistent arbeitet bis zu 24 Stunden ab ihrem ersten Persistent-Durchgang, und jeder Durchgang nennt ihrem Crewmitglied die Frist und die aktuelle Uhrzeit.
+Nach der Frist macht die Aufgabe mit **Max.** weiter.
+Die Sorgfalt Schnell führt eine Persistent-Wahl aus **Modelle** mit **Max.** aus, während eine Aufgabe, für die du Persistent genannt hast, ihn behält.
+Gesprächszusammenfassungen, dein erster Offizier und Entscheidungen bleiben bei ihrem bisherigen Denkaufwand.
+Lehnt OpenAI Persistent ab oder bietet die Liste deines Kontos ihn nicht mehr an, nutzt die Aufgabe **Max.** auf demselben Modell und Konto und erklärt den Grund in ihrer Aktivität.
+Eine ältere Version von Infinitary oder ein anderer Computer, der noch nicht aktualisiert wurde, führt die Wahl als **Max.** aus.
 
 ## Entscheidungsmodelle {#decision-models}
 

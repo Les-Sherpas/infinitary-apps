@@ -7383,6 +7383,7 @@
 "settingsReasoningMinimal" = "Minimal";
 "settingsReasoningModelsOwn" = "Modellstandard";
 "settingsReasoningNone" = "Keine";
+"settingsReasoningPersistent" = "Persistent";
 "settingsReasoningSaveFailed" = "Der Denkaufwand konnte nicht gespeichert werden. Deine vorherige Wahl wird weiter angezeigt. Versuch es noch einmal.";
 "settingsReasoningSavedUnavailable" = "%1$@ · gespeichert, nicht verfügbar";
 "settingsReasoningUnavailable" = "Denkaufwand-Optionen nicht verfügbar";

@@ -7383,6 +7383,7 @@
 "settingsReasoningMinimal" = "极低";
 "settingsReasoningModelsOwn" = "模型默认";
 "settingsReasoningNone" = "无";
+"settingsReasoningPersistent" = "Persistent";
 "settingsReasoningSaveFailed" = "无法保存推理设置。仍显示你之前的选择。请重试。";
 "settingsReasoningSavedUnavailable" = "%1$@ · 已保存，不可用";
 "settingsReasoningUnavailable" = "推理选项不可用";
