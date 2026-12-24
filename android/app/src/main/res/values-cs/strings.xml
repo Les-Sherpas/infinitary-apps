@@ -7782,6 +7782,7 @@
     <string name="settingsLiveVoiceCostGrok">Každý hovor po celou dobu svého trvání čerpá limit vašeho předplatného Grok.</string>
     <string name="settingsLiveVoiceCostOpenai">OpenAI účtuje každý hovor na účet vašeho klíče po celou dobu jeho trvání.</string>
     <string name="settingsLiveVoiceCostOpenrouter">Každý hovor po celou dobu svého trvání čerpá váš zůstatek v OpenRouter.</string>
+    <string name="settingsLiveVoiceDecisionsKeyApart">Klíč Gemini pro rozhodnutí je uložený zvlášť; živý hlas používá jen klíč přidaný zde.</string>
     <string name="settingsLiveVoiceGeminiNone">Google pro tento klíč nenabízí žádný živý hlas</string>
     <string name="settingsLiveVoiceGeminiVoices">Živé hlasy Gemini</string>
     <string name="settingsLiveVoiceHeading">Živý hlas</string>

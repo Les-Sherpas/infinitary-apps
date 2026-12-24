@@ -6584,6 +6584,7 @@ object PhoneMessages {
     fun `settingsLiveVoiceCostGrok`(): String = PhoneWords.format("settingsLiveVoiceCostGrok", listOf())
     fun `settingsLiveVoiceCostOpenai`(): String = PhoneWords.format("settingsLiveVoiceCostOpenai", listOf())
     fun `settingsLiveVoiceCostOpenrouter`(): String = PhoneWords.format("settingsLiveVoiceCostOpenrouter", listOf())
+    fun `settingsLiveVoiceDecisionsKeyApart`(): String = PhoneWords.format("settingsLiveVoiceDecisionsKeyApart", listOf())
     fun `settingsLiveVoiceGeminiNone`(): String = PhoneWords.format("settingsLiveVoiceGeminiNone", listOf())
     fun `settingsLiveVoiceGeminiVoices`(): String = PhoneWords.format("settingsLiveVoiceGeminiVoices", listOf())
     fun `settingsLiveVoiceHeading`(): String = PhoneWords.format("settingsLiveVoiceHeading", listOf())

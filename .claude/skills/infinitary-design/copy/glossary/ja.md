@@ -81,6 +81,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | decision (card kind) | 判断 | Short label for a card with choices. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 判断カード / 毎回たずねる / 既定をおすすめ / 自動で決める | 毎回たずねる reads as a standing setting, where 私に聞く would read as a one-off request. |
 | decision model | 判断用モデル | The model that answers decision cards. |
+| decisions | 判断 | The Decisions group in Settings → Intelligence → Models. |
 | Default | 標準 | Rigor level. |
 | default (a card question's option a skip sends) | 既定 | The option a skipped card question sends; 標準 stays the rigor level. |
 | Delivery | 届け方 | Record label; 配信 or デプロイ would mislead. |

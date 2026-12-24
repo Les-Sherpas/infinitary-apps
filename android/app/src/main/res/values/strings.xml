@@ -7302,6 +7302,7 @@
     <string name="settingsLiveVoiceCostGrok">Each call uses your Grok subscription\'s allowance for as long as it is on.</string>
     <string name="settingsLiveVoiceCostOpenai">OpenAI bills each call to your key\'s account for as long as it is on.</string>
     <string name="settingsLiveVoiceCostOpenrouter">Each call uses your OpenRouter balance for as long as it is on.</string>
+    <string name="settingsLiveVoiceDecisionsKeyApart">Your Decisions Gemini key is kept apart; Live voice spends only a key added here.</string>
     <string name="settingsLiveVoiceGeminiNone">Google lists no live voice for this key</string>
     <string name="settingsLiveVoiceGeminiVoices">Gemini live voices</string>
     <string name="settingsLiveVoiceHeading">Live voice</string>

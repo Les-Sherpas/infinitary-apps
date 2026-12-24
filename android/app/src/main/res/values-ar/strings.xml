@@ -8262,6 +8262,7 @@
     <string name="settingsLiveVoiceCostGrok">تستهلك كل مكالمة رصيد اشتراكك في Grok طوال مدة استمرارها.</string>
     <string name="settingsLiveVoiceCostOpenai">تحاسب OpenAI حساب مفتاحك على كل مكالمة طوال مدة استمرارها.</string>
     <string name="settingsLiveVoiceCostOpenrouter">تستهلك كل مكالمة رصيدك في OpenRouter طوال مدة استمرارها.</string>
+    <string name="settingsLiveVoiceDecisionsKeyApart">مفتاح Gemini المحفوظ للقرارات منفصل؛ يستخدم الصوت المباشر المفتاح المضاف هنا فقط.</string>
     <string name="settingsLiveVoiceGeminiNone">لا تعرض Google أي صوت مباشر لهذا المفتاح</string>
     <string name="settingsLiveVoiceGeminiVoices">أصوات Gemini المباشرة</string>
     <string name="settingsLiveVoiceHeading">الصوت المباشر</string>

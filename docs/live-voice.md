@@ -79,6 +79,8 @@ A pick the first mate's computer refuses shows a line beside its row.
 The key is a Secrets entry of its own (consumer `live-voice`, `docs/secrets.md`), added through a write-only dialog; nothing reads it back.
 The dialog stays open until the save answers, and a key Secrets could not keep says so inside it.
 Replace and Remove sit in the menu on Google's row while a key is kept.
+It stays apart from the Gemini key Decisions keeps (`docs/decision-models.md`), each spent only through its own broker in Secrets.
+While Decisions keeps one and Google's row is locked, the row says that key is kept apart and Live voice spends only a key added here; the Models board hands the group what the Decisions view says it keeps (`decisionsGeminiKept`).
 Secrets applies it to two requests to Google alone: the live model list, and a one-session token (`auth_tokens`) for each session of a call or test call, which opens within two minutes and holds for at most thirty; a quiet call takes a fresh one each time it opens a session ("A quiet call").
 The session itself carries only that token, so the key never reaches the call or its address.
 

@@ -206717,6 +206717,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Each call uses your OpenRouter balance for as long as it is on.`;
   }
+  function settingsLiveVoiceDecisionsKeyApart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتاح Gemini المحفوظ للقرارات منفصل؛ يستخدم الصوت المباشر المفتاح المضاف هنا فقط.`;
+      case "cs":
+        return `Klíč Gemini pro rozhodnutí je uložený zvlášť; živý hlas používá jen klíč přidaný zde.`;
+      case "de":
+        return `Der Gemini-Schlüssel für Entscheidungen bleibt getrennt; Live-Sprache nutzt nur einen hier hinzugefügten Schlüssel.`;
+      case "es":
+        return `Tu clave de Gemini de Decisiones se guarda aparte; la voz en vivo solo usa una clave añadida aquí.`;
+      case "fr":
+        return `Votre clé Gemini des Décisions est gardée à part ; la voix en direct n’utilise qu’une clé ajoutée ici.`;
+      case "ja":
+        return `判断の Gemini キーは別に保管されます。ライブ音声ではここで追加したキーだけを使います。`;
+      case "ko":
+        return `결정의 Gemini 키는 따로 보관돼요. 실시간 음성에는 여기서 추가한 키만 써요.`;
+      case "pl":
+        return `Klucz Gemini dla decyzji jest przechowywany osobno; głos na żywo używa tylko klucza dodanego tutaj.`;
+      case "pt-BR":
+        return `Sua chave do Gemini das Decisões fica separada; a voz ao vivo usa só uma chave adicionada aqui.`;
+      case "ru":
+        return `Ключ Gemini для решений хранится отдельно; живой голос использует только ключ, добавленный здесь.`;
+      case "vi":
+        return `Khóa Gemini của Quyết định được giữ riêng; giọng nói trực tiếp chỉ dùng khóa thêm ở đây.`;
+      case "zh-Hans":
+        return `决定的 Gemini 密钥单独保存；实时语音只使用在这里添加的密钥。`;
+      case "zh-Hant":
+        return `決定的 Gemini 金鑰另外保存；即時語音只使用在這裡新增的金鑰。`;
+      case "en-XA":
+        return `[Ýöûŕ Ðéçîšîöñš Ĝéɱîñî ķéý îš ķéþţ áþáŕţ; Ļîṽé ṽöîçé šþéñðš öñļý á ķéý áððéð ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your Decisions Gemini key is kept apart; Live voice spends only a key added here.‬`;
+    }
+    return `Your Decisions Gemini key is kept apart; Live voice spends only a key added here.`;
+  }
   function settingsLiveVoiceGeminiNone() {
     switch (currentLanguage()) {
       case "ar":
@@ -298812,6 +298847,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLiveVoiceCostGrok,
     settingsLiveVoiceCostOpenai,
     settingsLiveVoiceCostOpenrouter,
+    settingsLiveVoiceDecisionsKeyApart,
     settingsLiveVoiceGeminiNone,
     settingsLiveVoiceGeminiVoices,
     settingsLiveVoiceHeading,
@@ -306281,6 +306317,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLiveVoiceCostGrok": [],
     "settingsLiveVoiceCostOpenai": [],
     "settingsLiveVoiceCostOpenrouter": [],
+    "settingsLiveVoiceDecisionsKeyApart": [],
     "settingsLiveVoiceGeminiNone": [],
     "settingsLiveVoiceGeminiVoices": [],
     "settingsLiveVoiceHeading": [],
