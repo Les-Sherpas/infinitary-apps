@@ -27588,6 +27588,12 @@ ${events}` : prompt;
     endedAgoMs: wholeSchema,
     /** From joining the line to its admission or, when its wrapper was never told to start it, to its end; absent when its join time was never saved. */
     waitedMs: wholeSchema.optional(),
+    /**
+     * How much of `waitedMs`, from its start, the ended runs of the same wait's earlier stays in
+     * line already state (`load-ended-recorded.md`): a run that took a kept place back keeps its
+     * first join time. Absent for a first stay, and from an older computer.
+     */
+    recordedMs: wholeSchema.optional(),
     /** From its admission to its end; absent when its wrapper was never told to start it or its admission time was never saved. */
     ranMs: wholeSchema.optional(),
     /**
