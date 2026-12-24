@@ -430,6 +430,7 @@ describe("a merge card's other states in the reader's language", () => {
         holds: ["checks"],
         until: "version",
         head: HEAD,
+        at: now - 60_000,
       },
       ...fields,
     });
