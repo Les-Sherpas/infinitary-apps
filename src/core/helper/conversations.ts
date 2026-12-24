@@ -444,6 +444,11 @@ export async function startConversations(options: {
           const accounts = await options.signedIn?.();
           return accountId ? accounts?.speedCapabilities?.(accountId, id) : undefined;
         },
+        persistentOffered: async (accountId, id) => {
+          const accounts = await options.signedIn?.();
+          const until = accountId ? accounts?.persistentUntil?.(accountId, id) : undefined;
+          return until !== undefined && until > Date.now();
+        },
         onServedSpeed: (accountId, id, speed) =>
           void options
             .signedIn?.()

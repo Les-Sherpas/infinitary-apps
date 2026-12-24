@@ -48,6 +48,8 @@ export function runbooksThere(
 
 /** A computer that opens a session at the Max reasoning level (`reasoning-max.md`). */
 const REASONING_ABOVE_XHIGH = contractChange("reasoning-max");
+/** A computer that sends a crew conversation's requests at Persistent (`persistent-reasoning.md`). */
+export const PERSISTENT_REASONING = contractChange("persistent-reasoning");
 /** A computer that serves the routed `web_search` and takes `providerSearch` (`web-search-list.md`). */
 const WEB_SEARCH_LIST = contractChange("web-search-list");
 
@@ -243,6 +245,9 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
     },
     ...(spec.model ? { model: spec.model } : {}),
     ...(spec.speed && supportsSpeed ? { speed: true } : {}),
+    ...(spec.persistent && takes.listsChange(deviceId, PERSISTENT_REASONING)
+      ? { persistent: true }
+      : {}),
     thinking: {
       // An older computer refuses the whole spec over a level it has no word for.
       level:

@@ -72,6 +72,8 @@ export const effortSwitchSchema = z.object({
   by: z.enum(["captain", "firstmate"]),
   running: reasoningSchema.shape.level.optional(),
   before: reasoningChoiceSchema.optional(),
+  /** `before` was Persistent (Max with its mark), with its time budget's start when one began. */
+  beforePersistent: z.object({ since: z.number().int().nonnegative().optional() }).optional(),
   /** Asked while a reopen opened the conversation, after that open read the record. */
   opening: z.literal(true).optional(),
 });

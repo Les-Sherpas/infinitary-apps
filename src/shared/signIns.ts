@@ -171,6 +171,12 @@ export const computerServedModelSchema = z.object({
    */
   servedSpeed: crewSpeedSchema.optional(),
   servedSpeedAt: z.number().int().nonnegative().optional(),
+  /**
+   * Until when the account's own list, as that computer read it, names
+   * OpenAI's Persistent reasoning level for the model (docs/model-lists.md,
+   * "Persistent"). An older computer sends none, so none is offered there.
+   */
+  persistentUntil: z.number().int().nonnegative().optional(),
   reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
   provider: z.string().min(1).max(256),
   id: z.string().min(1).max(256),

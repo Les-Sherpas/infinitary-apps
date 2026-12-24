@@ -185,6 +185,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | panel | panel | |
 | part (of a task) | parte | Feminine: "todas las partes". |
 | passcode (iOS) | código | As in Apple's "Face ID y código". |
+| Persistent (OpenAI's reasoning level, after Max) | Persistent | OpenAI's own name for the level, kept in English as Ultrafast and Fast are. |
 | phone | teléfono | |
 | plan | plan | |
 | planner / executor (the two models an Antigravity Orchestrator model pairs) | planificador / ejecutor | Masculine. |

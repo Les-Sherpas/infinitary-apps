@@ -145,6 +145,8 @@ export function startHomeRouting(options: {
         return here || there.length ? [...new Set([...(here ?? []), ...there])] : undefined;
       };
     },
+    // A computer that runs work says it on each row (`computerPool`), so only this Mac's lists are read here.
+    persistent: (accountId, ref) => served.persistent(accountId, ref.id),
     servedSpeed: (accountId, ref) => {
       const here = served.servedSpeed(accountId, ref.id);
       const there = computerServedSpeed(computerSignIns.view?.() ?? [], ref);

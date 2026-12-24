@@ -2296,6 +2296,7 @@
   "settingsReasoningMinimal": "Minimal",
   "settingsReasoningModelsOwn": "Celui du modèle",
   "settingsReasoningNone": "Aucun",
+  "settingsReasoningPersistent": "Persistent",
   "settingsReasoningSaveFailed": "Impossible d’enregistrer le raisonnement. Votre choix précédent reste affiché. Réessayez.",
   "settingsReasoningSavedUnavailable": "{reasoning} · enregistré, indisponible",
   "settingsReasoningUnavailable": "Choix de raisonnement indisponibles",
