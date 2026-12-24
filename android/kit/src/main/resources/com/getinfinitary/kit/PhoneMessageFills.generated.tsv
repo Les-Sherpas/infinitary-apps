@@ -2467,6 +2467,49 @@ integrationsConnectOfferButton
 integrationsConnectOfferNotNow		
 integrationsConnectOfferOpen	name	
 integrationsConnectOfferTitle	name	
+integrationsDiscordAddToAnother		
+integrationsDiscordAddToServer		
+integrationsDiscordAlreadyConnected	name	
+integrationsDiscordAnswered	status	
+integrationsDiscordBeforeChannels		
+integrationsDiscordBeforeName		
+integrationsDiscordBeforeReview		
+integrationsDiscordConnectedTitle	name	
+integrationsDiscordDone		
+integrationsDiscordKeepToken		
+integrationsDiscordMessageContentOff		
+integrationsDiscordNewToken		
+integrationsDiscordNoSecrets		
+integrationsDiscordNoServers		
+integrationsDiscordNoSuchMember		
+integrationsDiscordOfferBody	name	
+integrationsDiscordOfferOpen		
+integrationsDiscordOpenBotPage		
+integrationsDiscordOpenPortal		
+integrationsDiscordOtherBot	name	
+integrationsDiscordRemoved		
+integrationsDiscordServers	servers	
+integrationsDiscordSetupLead		
+integrationsDiscordSetupStays		
+integrationsDiscordSetupStepBot		
+integrationsDiscordSetupStepCheck		
+integrationsDiscordSetupStepConnect		
+integrationsDiscordSetupStepInvite		
+integrationsDiscordSetupStepPortal		
+integrationsDiscordSetupStepToken		
+integrationsDiscordSetupTitle		
+integrationsDiscordSetupTraining		
+integrationsDiscordSignedOut		
+integrationsDiscordTeamWho		
+integrationsDiscordTeamWhy		
+integrationsDiscordTokenField		
+integrationsDiscordTokenLabel	name	
+integrationsDiscordTokenRefused		
+integrationsDiscordUnreachable		
+integrationsDiscordUseLabel		
+integrationsDiscordUseOperation	name	
+integrationsDiscordUseReason	name	
+integrationsDiscordUseResult		
 integrationsForgeSignInKeyLabel	account,name	
 integrationsForgeSignInReadOperation	name	
 integrationsForgeSignInRenewOperation	name	

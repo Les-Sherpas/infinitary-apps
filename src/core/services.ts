@@ -736,6 +736,7 @@ export async function createServices(
   const {
     integrations,
     inbox: integrationInbox,
+    discord: integrationDiscord,
     panelAsks,
     outsideReads,
     moveKeys: moveIntegrationKeys,
@@ -1716,6 +1717,7 @@ export async function createServices(
     forges: forgeSignIns,
     integrations,
     integrationInbox,
+    integrationDiscord,
     secrets,
     secretBrings,
     savedOutsideData,

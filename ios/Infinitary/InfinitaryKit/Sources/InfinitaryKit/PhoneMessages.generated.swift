@@ -2473,6 +2473,49 @@ public enum PhoneMessages {
     public static func `integrationsConnectOfferNotNow`() -> String { PhoneWords.format("integrationsConnectOfferNotNow", []) }
     public static func `integrationsConnectOfferOpen`(`name`: String) -> String { PhoneWords.format("integrationsConnectOfferOpen", [`name`]) }
     public static func `integrationsConnectOfferTitle`(`name`: String) -> String { PhoneWords.format("integrationsConnectOfferTitle", [`name`]) }
+    public static func `integrationsDiscordAddToAnother`() -> String { PhoneWords.format("integrationsDiscordAddToAnother", []) }
+    public static func `integrationsDiscordAddToServer`() -> String { PhoneWords.format("integrationsDiscordAddToServer", []) }
+    public static func `integrationsDiscordAlreadyConnected`(`name`: String) -> String { PhoneWords.format("integrationsDiscordAlreadyConnected", [`name`]) }
+    public static func `integrationsDiscordAnswered`(`status`: String) -> String { PhoneWords.format("integrationsDiscordAnswered", [`status`]) }
+    public static func `integrationsDiscordBeforeChannels`() -> String { PhoneWords.format("integrationsDiscordBeforeChannels", []) }
+    public static func `integrationsDiscordBeforeName`() -> String { PhoneWords.format("integrationsDiscordBeforeName", []) }
+    public static func `integrationsDiscordBeforeReview`() -> String { PhoneWords.format("integrationsDiscordBeforeReview", []) }
+    public static func `integrationsDiscordConnectedTitle`(`name`: String) -> String { PhoneWords.format("integrationsDiscordConnectedTitle", [`name`]) }
+    public static func `integrationsDiscordDone`() -> String { PhoneWords.format("integrationsDiscordDone", []) }
+    public static func `integrationsDiscordKeepToken`() -> String { PhoneWords.format("integrationsDiscordKeepToken", []) }
+    public static func `integrationsDiscordMessageContentOff`() -> String { PhoneWords.format("integrationsDiscordMessageContentOff", []) }
+    public static func `integrationsDiscordNewToken`() -> String { PhoneWords.format("integrationsDiscordNewToken", []) }
+    public static func `integrationsDiscordNoSecrets`() -> String { PhoneWords.format("integrationsDiscordNoSecrets", []) }
+    public static func `integrationsDiscordNoServers`() -> String { PhoneWords.format("integrationsDiscordNoServers", []) }
+    public static func `integrationsDiscordNoSuchMember`() -> String { PhoneWords.format("integrationsDiscordNoSuchMember", []) }
+    public static func `integrationsDiscordOfferBody`(`name`: String) -> String { PhoneWords.format("integrationsDiscordOfferBody", [`name`]) }
+    public static func `integrationsDiscordOfferOpen`() -> String { PhoneWords.format("integrationsDiscordOfferOpen", []) }
+    public static func `integrationsDiscordOpenBotPage`() -> String { PhoneWords.format("integrationsDiscordOpenBotPage", []) }
+    public static func `integrationsDiscordOpenPortal`() -> String { PhoneWords.format("integrationsDiscordOpenPortal", []) }
+    public static func `integrationsDiscordOtherBot`(`name`: String) -> String { PhoneWords.format("integrationsDiscordOtherBot", [`name`]) }
+    public static func `integrationsDiscordRemoved`() -> String { PhoneWords.format("integrationsDiscordRemoved", []) }
+    public static func `integrationsDiscordServers`(`servers`: String) -> String { PhoneWords.format("integrationsDiscordServers", [`servers`]) }
+    public static func `integrationsDiscordSetupLead`() -> String { PhoneWords.format("integrationsDiscordSetupLead", []) }
+    public static func `integrationsDiscordSetupStays`() -> String { PhoneWords.format("integrationsDiscordSetupStays", []) }
+    public static func `integrationsDiscordSetupStepBot`() -> String { PhoneWords.format("integrationsDiscordSetupStepBot", []) }
+    public static func `integrationsDiscordSetupStepCheck`() -> String { PhoneWords.format("integrationsDiscordSetupStepCheck", []) }
+    public static func `integrationsDiscordSetupStepConnect`() -> String { PhoneWords.format("integrationsDiscordSetupStepConnect", []) }
+    public static func `integrationsDiscordSetupStepInvite`() -> String { PhoneWords.format("integrationsDiscordSetupStepInvite", []) }
+    public static func `integrationsDiscordSetupStepPortal`() -> String { PhoneWords.format("integrationsDiscordSetupStepPortal", []) }
+    public static func `integrationsDiscordSetupStepToken`() -> String { PhoneWords.format("integrationsDiscordSetupStepToken", []) }
+    public static func `integrationsDiscordSetupTitle`() -> String { PhoneWords.format("integrationsDiscordSetupTitle", []) }
+    public static func `integrationsDiscordSetupTraining`() -> String { PhoneWords.format("integrationsDiscordSetupTraining", []) }
+    public static func `integrationsDiscordSignedOut`() -> String { PhoneWords.format("integrationsDiscordSignedOut", []) }
+    public static func `integrationsDiscordTeamWho`() -> String { PhoneWords.format("integrationsDiscordTeamWho", []) }
+    public static func `integrationsDiscordTeamWhy`() -> String { PhoneWords.format("integrationsDiscordTeamWhy", []) }
+    public static func `integrationsDiscordTokenField`() -> String { PhoneWords.format("integrationsDiscordTokenField", []) }
+    public static func `integrationsDiscordTokenLabel`(`name`: String) -> String { PhoneWords.format("integrationsDiscordTokenLabel", [`name`]) }
+    public static func `integrationsDiscordTokenRefused`() -> String { PhoneWords.format("integrationsDiscordTokenRefused", []) }
+    public static func `integrationsDiscordUnreachable`() -> String { PhoneWords.format("integrationsDiscordUnreachable", []) }
+    public static func `integrationsDiscordUseLabel`() -> String { PhoneWords.format("integrationsDiscordUseLabel", []) }
+    public static func `integrationsDiscordUseOperation`(`name`: String) -> String { PhoneWords.format("integrationsDiscordUseOperation", [`name`]) }
+    public static func `integrationsDiscordUseReason`(`name`: String) -> String { PhoneWords.format("integrationsDiscordUseReason", [`name`]) }
+    public static func `integrationsDiscordUseResult`() -> String { PhoneWords.format("integrationsDiscordUseResult", []) }
     public static func `integrationsForgeSignInKeyLabel`(`account`: String, `name`: String) -> String { PhoneWords.format("integrationsForgeSignInKeyLabel", [`account`, `name`]) }
     public static func `integrationsForgeSignInReadOperation`(`name`: String) -> String { PhoneWords.format("integrationsForgeSignInReadOperation", [`name`]) }
     public static func `integrationsForgeSignInRenewOperation`(`name`: String) -> String { PhoneWords.format("integrationsForgeSignInRenewOperation", [`name`]) }
@@ -11352,6 +11395,49 @@ extension PhoneWords {
         "integrationsConnectOfferNotNow": [],
         "integrationsConnectOfferOpen": ["name"],
         "integrationsConnectOfferTitle": ["name"],
+        "integrationsDiscordAddToAnother": [],
+        "integrationsDiscordAddToServer": [],
+        "integrationsDiscordAlreadyConnected": ["name"],
+        "integrationsDiscordAnswered": ["status"],
+        "integrationsDiscordBeforeChannels": [],
+        "integrationsDiscordBeforeName": [],
+        "integrationsDiscordBeforeReview": [],
+        "integrationsDiscordConnectedTitle": ["name"],
+        "integrationsDiscordDone": [],
+        "integrationsDiscordKeepToken": [],
+        "integrationsDiscordMessageContentOff": [],
+        "integrationsDiscordNewToken": [],
+        "integrationsDiscordNoSecrets": [],
+        "integrationsDiscordNoServers": [],
+        "integrationsDiscordNoSuchMember": [],
+        "integrationsDiscordOfferBody": ["name"],
+        "integrationsDiscordOfferOpen": [],
+        "integrationsDiscordOpenBotPage": [],
+        "integrationsDiscordOpenPortal": [],
+        "integrationsDiscordOtherBot": ["name"],
+        "integrationsDiscordRemoved": [],
+        "integrationsDiscordServers": ["servers"],
+        "integrationsDiscordSetupLead": [],
+        "integrationsDiscordSetupStays": [],
+        "integrationsDiscordSetupStepBot": [],
+        "integrationsDiscordSetupStepCheck": [],
+        "integrationsDiscordSetupStepConnect": [],
+        "integrationsDiscordSetupStepInvite": [],
+        "integrationsDiscordSetupStepPortal": [],
+        "integrationsDiscordSetupStepToken": [],
+        "integrationsDiscordSetupTitle": [],
+        "integrationsDiscordSetupTraining": [],
+        "integrationsDiscordSignedOut": [],
+        "integrationsDiscordTeamWho": [],
+        "integrationsDiscordTeamWhy": [],
+        "integrationsDiscordTokenField": [],
+        "integrationsDiscordTokenLabel": ["name"],
+        "integrationsDiscordTokenRefused": [],
+        "integrationsDiscordUnreachable": [],
+        "integrationsDiscordUseLabel": [],
+        "integrationsDiscordUseOperation": ["name"],
+        "integrationsDiscordUseReason": ["name"],
+        "integrationsDiscordUseResult": [],
         "integrationsForgeSignInKeyLabel": ["account", "name"],
         "integrationsForgeSignInReadOperation": ["name"],
         "integrationsForgeSignInRenewOperation": ["name"],
