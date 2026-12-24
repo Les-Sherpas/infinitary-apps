@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "abc9ece81fe48be8"
+    "1ea31cbe7a70fbea"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -88,6 +88,11 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
   Um computador com uma versão mais antiga continua apagando a pasta temporária de uma tarefa quando ela fecha, e deixa os outros arquivos onde estão até o tempo acabar.
   Alguns arquivos saem pela própria regra, seja qual for a escolha: arquivos do Google depois de 30 dias, a cópia de trabalho de uma tarefa quando ela fecha e os arquivos que o Infinitary cria para si.
   Outros estão fora do alcance do Infinitary: os arquivos dos próprios programas de IA, os rascunhos que eles deixam na pasta temporária do seu computador, o que os provedores de IA guardam, os logs no host do seu projeto e seus backups.
+- **Cópias antigas de uma mudança** aparece quando um computador guarda o que uma mudança do seu imediato pôs de lado.
+  Quando seu imediato se muda para outro computador ou assume o trabalho em um, o que havia lá antes é posto de lado, não excluído, e pode ocupar muito espaço.
+  Cada linha mostra o computador, a data e o máximo de espaço que você recupera; pode ser menos, porque cópias em um Mac podem compartilhar espaço.
+  Pressione **Remover** e depois **Excluir para sempre**: o que só existe nessa cópia, como um branch que você nunca enviou, também se perde.
+  Uma cópia de que a mudança ainda precisa não tem **Remover** ainda, e um computador fora de alcance ou com uma versão mais antiga não aparece.
 - **Excluir dados das tarefas** remove todas as tarefas, com a cópia de trabalho, as notas, os cartões e os arquivos de trabalho mantidos de cada uma, e o conhecimento que sua tripulação registrou.
   Seus projetos, logins e ajustes ficam.
   Pressione **Excluir** e depois **Confirmar exclusão**.

@@ -25,6 +25,7 @@ import {
   RESOURCE_ORDER,
   resourceOrders,
 } from "@shared/resources";
+import { SET_ASIDE_ORDER } from "@shared/setAside";
 import { isSignInOrderChannel } from "@shared/signIns";
 import {
   HOME_GOODBYE_LIVE,
@@ -78,6 +79,7 @@ import {
   REACH_DIAL_MS,
   ReachListener,
 } from "../homeMove/reach";
+import { setAsideOnWork } from "../homeMove/setAside";
 import { hostEnv } from "../hostEnv";
 import { startCrewWatch } from "../placed/crewWatch";
 import { diskPausesAt } from "../placed/diskPauses";
@@ -118,6 +120,7 @@ import { runKeptJobHere } from "../tasks/keptRunning";
 import { leftBehindHere } from "../tasks/leftoverPrograms";
 import { keptRoot } from "../tasks/taskStops";
 import { runInTerminal } from "../terminalStep/opener";
+import { deleteTree } from "../workspace/workspaceService";
 import { readAutomaticStartup, retireStrays, separateMac } from "./background";
 import { type CleanUpResult, LEFT_CLAUDE_ACCOUNTS, signOutLeftClaude } from "./cleanUp";
 import type { Conversations } from "./conversations";
@@ -341,6 +344,12 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   // The one PlacedTasks of this run, which the conversations write through,
   // so the open tasks it keeps in memory see every close (docs/helper.md).
   const placedTasks = new PlacedTasks(dataDir, worktreesDirOf(dataDir));
+  const setAside = setAsideOnWork({
+    dataDir,
+    homeKey: joined.grant.homeKey,
+    // What a stop leaves goes at the next start's sweep of the trash (`WorkingCopies`).
+    deleteInBackground: (dir) => void deleteTree(dir).catch(() => undefined),
+  });
   // What this computer's finished tasks left (docs/leftover-programs.md,
   // "What a close leaves"), which the home lists and a cleanup look acts on.
   const leftBehind = leftBehindHere({
@@ -1005,6 +1014,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       if (channel === KEPT_JOB_ORDER) return runKeptJobHere(keptRoot(placedTasks.tasksDir), args);
       // The home's pass over the working files kept apart here (docs/helper.md, "Kept working files").
       if (channel === KEPT_FILES_ORDER) return placedTasks.kept.pass(args);
+      if (channel === SET_ASIDE_ORDER) return setAside(args);
       if (channel === STANDBY_LOCK_ORDER) return standbyLock.answer(args);
       if (channel === AWAKE_ORDER) return answerAwakeOrder(awake, args);
       if (isStandbyOrderChannel(channel)) return standby.answer(channel, args);

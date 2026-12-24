@@ -137,6 +137,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     drawnOn: "home-settings",
   },
   { section: "general", item: "kept-working-files", title: m.settingsGeneralKeptFiles },
+  { section: "general", item: "set-aside", title: m.settingsGeneralSetAside, drawnOn: "state" },
   {
     section: "general",
     item: "purge-task-data",

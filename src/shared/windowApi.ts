@@ -208,6 +208,7 @@ import type {
   SecretRehearsalInput,
   SecretsView,
 } from "./secrets";
+import type { SetAsideRemove, SetAsideView } from "./setAside";
 import type { SharingAskAnswer, SharingChannel, SharingPreview, SharingView } from "./sharing";
 import type { DeviceSignInEvent, DeviceSignIns } from "./signIns";
 import type { StandbyReady, StandbyViews } from "./standby";
@@ -1335,6 +1336,9 @@ export type FirstmateApi = {
     removeKeptFiles: () => Promise<KeptFilesView>;
     /** What each computer keeps, this one first (`kept-files-there.md`). */
     keptFilesComputers: () => Promise<KeptFilesComputers>;
+    /** What moves of the first mate set aside, by computer, and one folder's Remove (`set-aside-records.md`). */
+    setAside: () => Promise<SetAsideView>;
+    removeSetAside: (folder: SetAsideRemove) => Promise<SetAsideView>;
     /** Shows the Kept working files folder; only a window on the first mate's computer can. */
     openKeptFiles: () => Promise<{ ok: true }>;
   };

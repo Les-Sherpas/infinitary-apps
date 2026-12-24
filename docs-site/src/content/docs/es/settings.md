@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "abc9ece81fe48be8"
+    "1ea31cbe7a70fbea"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -88,6 +88,11 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
   Una computadora con una versión anterior sigue borrando la carpeta temporal de una tarea al cerrarse, y deja sus demás archivos donde están hasta que termina el tiempo.
   Algunos archivos se van por su propia regla elijas lo que elijas: los archivos de Google a los 30 días, la copia de trabajo de una tarea al cerrarse y los archivos que Infinitary crea para sí mismo.
   Otros quedan fuera del alcance de Infinitary: los archivos propios de los programas de IA, los borradores que dejan en la carpeta temporal de tu computadora, lo que guardan los proveedores de IA, los registros en el host de tu proyecto y tus copias de seguridad.
+- **Copias antiguas de una mudanza** aparece cuando una computadora guarda lo que una mudanza de tu primer oficial apartó.
+  Cuando tu primer oficial se muda a otra computadora o toma el relevo del trabajo en una, lo que había allí antes se aparta, no se elimina, y puede ocupar mucho espacio.
+  Cada línea indica la computadora, la fecha y el espacio máximo que recuperas; puede ser menos, porque las copias en una Mac pueden compartir espacio.
+  Presiona **Eliminar** y luego **Eliminar para siempre**: también se pierde lo que solo está en esa copia, como una rama que nunca subiste.
+  Una copia que la mudanza aún necesita no tiene **Eliminar** todavía, y una computadora fuera de alcance o con una versión anterior no aparece.
 - **Eliminar los datos de las tareas** quita todas las tareas, con su copia de trabajo, sus notas, sus tarjetas y sus archivos de trabajo conservados, y el conocimiento que registró tu tripulación.
   Tus proyectos, inicios de sesión y configuración se conservan.
   Presiona **Eliminar** y luego **Confirmar la eliminación**.

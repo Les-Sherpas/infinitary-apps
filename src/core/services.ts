@@ -40,6 +40,7 @@ import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { PassSteps, type StepRunner } from "./freeze/passSteps";
 import { startHomeAccounts } from "./homeAccountStartup";
+import { startHomeSetAside } from "./homeMove/setAsideHome";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
 import { startHomeProjects } from "./homeProjects";
@@ -1221,6 +1222,7 @@ export async function createServices(
     settings,
     outsideReads,
   });
+  const setAside = startHomeSetAside({ paths, devices, homeName, workDevices, workspace });
   const flagship = new Flagship({
     vault,
     settings,
@@ -1720,6 +1722,7 @@ export async function createServices(
     secretBrings,
     savedOutsideData,
     keptFiles,
+    setAside,
     devices,
     ownComputerName: sourceComputer,
     ownAwakeLine: () => awake.line(null),

@@ -72,6 +72,11 @@ See [Your other computers](/your-other-computers/).
   A computer that runs an older version still deletes a task's temporary folder at its close, and keeps its other files in place until the time ends.
   Some files go by their own rule whatever you choose: files from Google after 30 days, a task's working copy at its close, and files Infinitary builds for itself.
   Others are beyond Infinitary's reach: the AI programs' own files, scratch they leave in your computer's temporary folder, what AI providers keep, logs on your project's host, and your backups.
+- **Old copies from a move** appears when a computer holds what a move of your first mate set aside.
+  When your first mate moves to another computer or takes over the work on one, what was there before is set aside, not deleted, and can take a lot of space.
+  Each line names the computer, the date and the most space you get back; the real amount can be lower, since copies on a Mac can share space.
+  Press **Remove**, then **Delete for good**: anything only that copy holds, such as a branch you never pushed, goes too.
+  A copy the move still needs has no **Remove** yet, and a computer that is out of reach or runs an older version is not listed.
 - **Purge task data** removes every task, with its working copy, its notes, its cards and its kept working files, and the knowledge your crew recorded.
   Your projects, sign-ins and settings stay.
   Press **Purge**, then **Confirm purge**.

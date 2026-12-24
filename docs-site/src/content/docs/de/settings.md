@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "abc9ece81fe48be8"
+    "1ea31cbe7a70fbea"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -88,6 +88,11 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
   Ein Computer mit einer älteren Version löscht den temporären Ordner einer Aufgabe weiterhin beim Abschluss und lässt ihre übrigen Dateien an ihrem Platz, bis die Zeit endet.
   Manche Dateien gehen nach ihrer eigenen Regel, egal was du wählst: Dateien von Google nach 30 Tagen, die Arbeitskopie einer Aufgabe beim Abschluss und Dateien, die Infinitary für sich selbst erzeugt.
   Andere liegen außerhalb der Reichweite von Infinitary: die eigenen Dateien der KI-Programme, Entwürfe, die sie im temporären Ordner deines Computers lassen, was KI-Anbieter aufbewahren, Protokolle beim Host deines Projekts und deine Backups.
+- **Alte Kopien von einem Umzug** erscheint, wenn ein Computer etwas aufbewahrt, das ein Umzug deines ersten Offiziers beiseitegelegt hat.
+  Wenn dein erster Offizier auf einen anderen Computer umzieht oder dort die Arbeit übernimmt, wird beiseitegelegt, was vorher dort war, nicht gelöscht, und das kann viel Platz belegen.
+  Jede Zeile nennt den Computer, das Datum und den Platz, den du höchstens zurückbekommst; es kann weniger sein, weil Kopien auf einem Mac sich Platz teilen können.
+  Drück auf **Entfernen** und dann auf **Endgültig löschen**: Was nur diese Kopie enthält, etwa ein nie gepushter Branch, geht mit.
+  Eine Kopie, die der Umzug noch braucht, hat noch kein **Entfernen**, und ein Computer, der außer Reichweite ist oder eine ältere Version ausführt, steht nicht in der Liste.
 - **Aufgabendaten endgültig löschen** entfernt jede Aufgabe mit ihrer Arbeitskopie, ihren Notizen, ihren Karten und ihren behaltenen Arbeitsdateien sowie das Wissen, das deine Crew festgehalten hat.
   Deine Projekte, Anmeldungen und Einstellungen bleiben.
   Drück auf **Endgültig löschen** und dann auf **Löschen bestätigen**.

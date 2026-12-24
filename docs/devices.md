@@ -1215,7 +1215,7 @@ Those are the new home's own; the addresses windows gave the old home name the o
 A device keeps them and dials there, with no new link or code; one from before the change finds the new home by its announcement, since it shows the same key.
 The home number lives in `devices/home-number.json` at a home and beside the grant in `joined/` at a device (`src/core/devices/homeNumber.ts`): 1 until the first move, one more at each, said in every welcome.
 A device that heard a higher number refuses a home with a lower one, so a first mate a move left behind is never reached again; the phone keeps it the same way (`PhoneHomeMove`, `ios/Infinitary/InfinitaryKit`).
-The old home sets its own record aside in `moved-away/<move>/`, deleting nothing, keeps the grant, and starts again as a Mac of the new home: a window of it that also runs its work (`ShellHome.homeMoved`, `src/main/shellHome.ts`).
+The old home sets its own record aside in `moved-away/<move>/`, deleting nothing (below, "What a move set aside"), keeps the grant, and starts again as a Mac of the new home: a window of it that also runs its work (`ShellHome.homeMoved`, `src/main/shellHome.ts`).
 Its work keeps the sign-ins the first mate had there (below, "The computer it leaves").
 Run by a command with no window, the old home's run ends for good and forgets its background (`docs/run.md`).
 On the destination, its window starts again as the home itself, never as a window of the first mate it now keeps (`windowFromWork`, `src/core/helper/fromWindow.ts`).
@@ -1263,7 +1263,7 @@ A takeover asks after no old home, so it takes the last step at once.
 A hand-over by a version before `carryNamed` left those objects in the clone it set aside.
 So once after each hand-over, at the first mate's next start and in the background, the first mate looks at every copy in `work/worktrees/` and brings what its index and history log name and its project lacks from the clones in `moved-away/<move>/work/repos/` and those still in `work/repos/` (`repairHandedOver`, `src/core/homeMove/handOverRepair.ts`).
 It writes nothing in a copy or its index, and notes the look in `moved-away/<move>/copies-checked.json`; one that could not read a copy or a clone it needed is taken again at the next start.
-Nothing in the app clears `moved-away/`; where a person deleted the clone first, what only it held is gone, and git's cleanup in the project finishes again once that task's copy is removed.
+The person's Remove waits for that look (below, "What a move set aside"); where a person deleted the clone by hand first, what only it held is gone, and git's cleanup in the project finishes again once that task's copy is removed.
 The files command refuses the entire set-aside folder (`docs/files.md`, "What is refused").
 
 ### The computer it leaves
@@ -1282,6 +1282,39 @@ A computer an earlier version moved the first mate away from is taken the same w
 No sign-in's contents are read: only the account list's rows, which hold none, and the work log names only counts.
 Every change on disk is noted first in the work folder's `taking-sign-ins.json` (`HandOverJournal`): a failure takes all of it back at once, and a run that ended part way takes it back at its next start before it tries again, so the work half starts with all of them or with its own.
 What that next start finds made again where it puts a sign-in back goes to the work folder's `sign-ins-made-since/`, and the files command refuses it, as it refuses the work half's signed-in sites (`docs/files.md`, "What is refused").
+
+### What a move set aside
+
+A move, a takeover, a step-down and a join of the work beside a first mate delete nothing on the computers they change: what was there goes into a folder of its own, `moved-away/<move>/`, named by the move's id or, for a join, `joined-<time>`.
+Such a folder can hold most of a computer's work: every project clone, working copy and crewmate folder the hand-over did not take.
+The app never deletes one on its own, since it can hold a branch that was never pushed, or a first mate's whole record, that is nowhere else.
+Settings → General lists each folder under Old copies from a move (`SetAsideRow.tsx`): its computer, when it went aside and the most its removal frees, with a Remove that asks once.
+The row shows only while a computer has one.
+
+One rule decides what Remove may take: a folder goes only on the person's Remove, and never while something may still read it or put it back.
+`setAsideNeeded` (`src/core/homeMove/setAside.ts`) asks each part of a move for its own answer, and one yes keeps the folder:
+
+| The folder stays while | Asked of |
+| --- | --- |
+| a join has begun and is not settled, or its journal cannot be read | `joinNeeds`, `joining.json` |
+| an arrive has begun and not arrived, so it can still be undone | `arriveNeeds`, `arriving.json` without `arrived.json` |
+| this home stopped for the move and the destination has not answered | `pendingNeeds`, the move's pending mark |
+| the clones it holds were not looked at yet, or the look is to be taken again | `repairNeeds`, no `copies-checked.json` (above, "The work already there") |
+| the work half here has not taken the sign-ins the first mate left, whose record says whose they are, or a take of them is not settled | `signInsNeed` (above, "The computer it leaves") |
+
+A move that arrived is never undone, so what waits after that, such as the old home's hearing, holds no folder: those steps only move more into it.
+A computer the first mate left before its next start looked at the clones keeps that folder, since no first mate is there to look; one that lives there again looks at its start.
+
+Two things in a folder stay when the rest goes: the `joined` folder of the takeover that made the first mate living there, which it reads to know the home it replaced when that one comes back, and `work/kept-files/`, which holds files a person chose to keep.
+A folder with nothing else in it is not listed.
+
+Remove renames what goes into the trash folder of working copies on the same disk and deletes it in the background, so the click answers at once and a quit part way leaves the rest to the next start's sweep.
+The size is what `du` counts, run below the UI, and is read once per run of the app; a folder of hundreds of thousands of files takes about a minute, and the row says it is measuring until then.
+It says up to, because files cloned on APFS share blocks with the copies they were made from, and only what no other copy shares is freed.
+
+`src/core/homeMove/setAsideHome.ts` asks every computer in reach that runs work with the order `inf:computer:set-aside` (`docs/helper.md`, "What a move set aside there").
+A computer out of reach, or on a version without the order, is not listed.
+The work folder of another user of the first mate's computer answers for that user's own data folder.
 
 ### Work a move left beside the first mate
 
@@ -2490,6 +2523,9 @@ A link that expires with nothing paired stops the listener.
 - `src/core/homeMove/workTakeover.property.test.ts`: across every step a hand-over can be cut at, and once finished then refused, the arrive's own undo from the saved journal leaves every file of the work folder and data folder as before the arrive, for each way a working copy goes; across every step the arrive's undo can be ended at, and right after its last, the undo run again by the service's next start and the old home's next ask leaves them as before too, and so does a copy's own undo after its unpack anew fails, ended at any of its steps; and across 300 seeded pairs of account and host stores, no sign-in is lost or doubled.
 - `src/core/homeMove/workTakeover.test.ts`, "the hand-over inside the arrive": over a whole move, the service stopped before the first step, a first mate that does not start taking all of it back and resuming the service, the service let go once the first mate started and that last step taken again after a restart, a service starting again taking back, or holding, a hand-over a restart cut short before it loads any work, a step the undo could not take back kept with the placed record until it can, and a takeover laid out from a copy handing the service's work over the same way, the service ending only once that takeover started.
 - `src/core/homeMove/leavingSignIns.test.ts`: a computer the first mate left over real files: its accounts, hosts, kept profile and signed-in site taken into its work half keeping ids with the work half's kept where both held one and the rest set aside, taken once, left alone for work run for another home or while a first mate lives or arrives there, and taken back whole when a step fails; `src/core/homeMove/leavingSignIns.property.test.ts`: across generated stores on both sides, no sign-in lost or doubled, and a hand-over cut at any step by a failure leaves both folders as they were, and one cut by the run ending is taken back at the next start, which ends where an uncut one does; `tests/e2e/home-move-existing-work.spec.ts`: after the move, the old home's work run holds its Codex account under the same id and its GitHub sign-in, which the new home reads from it over the link.
+- `src/core/homeMove/setAside.bounded.test.ts`: over every combination of what a join, an arrive, a pending move, the look at the clones and the sign-ins left there can say on disk, a folder goes only when none needs it and is untouched otherwise; and a real join ended at each of its steps, and at each step of its undo, keeps its folder until a later start settles it.
+  `src/core/homeMove/setAside.test.ts`: what Remove takes and what stays, a leftover deletion finished at the next start, and a computer that runs work answering for itself alone.
+  `tests/e2e/set-aside-copies.spec.ts`: the row read and a copy removed by keys.
 - `src/core/homeMove/startAtLogin.test.ts`: Start at login on the new computer, over a Mac's own files: the choice offered and carried, a refused setting told as it really is, and in every case - each choice, each state before, and each way the arrive can end, a restart while setting it or while starting included - set as the captain chose once the move arrives, and as it was when the move is undone.
 - `src/core/homeMove/joinHere.test.ts`: a first mate joining the work service beside it at its start over real files, SQLite and git: the service paused, its sign-ins and task taken over, its start set aside and Activity told once; nothing done where no service of its own runs beside it; a service that does not stop in time left as it was and started again; a failed join tried again only on a later version; and at every step of the journal, by a failure and by the app ending, every file of the data and work folders put back as it was and the service started again.
 - `src/core/homeMove/handOverJournal.test.ts`: the undo putting back a path made again meanwhile, keeping what was made aside, and an undo run again keeping what an earlier one kept aside under the same name; `src/core/helper/handOverEnd.test.ts`: a run that handed its work over ending with its old home out of reach, once the home lets go or after its linger, and in a takeover only after the takeover's answer is written, a restart's included.

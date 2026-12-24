@@ -13,6 +13,7 @@ import { keptFilesComputersSchema, keptFilesLengthSchema, keptFilesViewSchema } 
 import { releaseNotesViewSchema, shownReleaseNoteSchema } from "../releaseTracking";
 import { resetScopeSchema } from "../reset";
 import { keptOutsideDataSchema, outsideDataDeletedSchema } from "../savedOutsideData";
+import { setAsideRemoveSchema, setAsideViewSchema } from "../setAside";
 import {
   presenceSettingsSchema,
   updateChannelSchema,
@@ -375,5 +376,26 @@ export const upkeepChannels = {
     reach: "views",
     request: z.tuple([]),
     response: keptFilesComputersSchema,
+  },
+  /**
+   * What moves of the first mate, and joins of the work beside it, set aside
+   * instead of deleting (docs/devices.md, "What a move set aside"): each
+   * folder on the first mate's computer and on each computer in reach that
+   * lists `set-aside-records.md`.
+   */
+  "inf:retention:set-aside:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: setAsideViewSchema,
+  },
+  /** Removes one of those folders for good; refused while something still needs it. */
+  "inf:retention:set-aside:remove": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([setAsideRemoveSchema]),
+    response: setAsideViewSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

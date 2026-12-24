@@ -2291,17 +2291,17 @@
     {
       "from": "homeMove",
       "to": "workspace",
-      "why": "bundles and clones each project with git"
+      "why": "bundles and clones each project with git, and deletes the set-aside folders the captain removes"
     },
     {
       "from": "dispatcher",
       "to": "homeMove",
-      "why": "serves the Ready list and the captain's click"
+      "why": "serves the Ready list, the captain's click and the folders moves set aside"
     },
     {
       "from": "helper",
       "to": "homeMove",
-      "why": "answers the move's orders, starts the first mate, and takes the sign-ins a first mate that moved away left"
+      "why": "answers the move's orders, starts the first mate, takes the sign-ins a first mate that moved away left, and lists or removes the folders moves set aside there"
     },
     {
       "from": "main",
@@ -2812,6 +2812,11 @@
       "from": "homeMove",
       "to": "tasks",
       "why": "hands over tasks and their placements"
+    },
+    {
+      "from": "homeMove",
+      "to": "placed",
+      "why": "asks each computer that runs work which folders moves set aside there, and to remove one"
     },
     {
       "from": "dispatcher",

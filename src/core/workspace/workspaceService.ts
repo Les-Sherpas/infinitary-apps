@@ -1599,7 +1599,7 @@ export class WorkspaceService {
 }
 
 /** `rm -rf` below the UI (../utilityQos.ts), with the in-process delete as the fallback. */
-async function deleteTree(dir: string): Promise<void> {
+export async function deleteTree(dir: string): Promise<void> {
   const command = atUtilityQos("rm", ["-rf", dir]);
   try {
     await execFileAsync(command.file, command.args);

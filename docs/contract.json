@@ -83050,6 +83050,146 @@
         }
       }
     },
+    "inf:retention:set-aside:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "move": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,127}$"
+            },
+            "at": {
+              "type": "number"
+            },
+            "bytes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "record": {
+              "type": "boolean"
+            },
+            "needed": {
+              "type": "boolean"
+            },
+            "deviceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "computer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "move",
+            "at",
+            "bytes",
+            "record",
+            "needed",
+            "computer"
+          ]
+        }
+      }
+    },
+    "inf:retention:set-aside:remove": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "deviceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "move": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,127}$"
+              }
+            },
+            "required": [
+              "move"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "move": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,127}$"
+            },
+            "at": {
+              "type": "number"
+            },
+            "bytes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "record": {
+              "type": "boolean"
+            },
+            "needed": {
+              "type": "boolean"
+            },
+            "deviceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "computer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "move",
+            "at",
+            "bytes",
+            "record",
+            "needed",
+            "computer"
+          ]
+        }
+      }
+    },
     "inf:settings:live-voice": {
       "effect": "read",
       "reach": "views",
@@ -218016,6 +218156,74 @@
           "required": [
             "tasks",
             "removed"
+          ]
+        }
+      },
+      "inf:computer:set-aside": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "remove": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,127}$"
+                }
+              }
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "folders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "move": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,127}$"
+                  },
+                  "at": {
+                    "type": "number"
+                  },
+                  "bytes": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "record": {
+                    "type": "boolean"
+                  },
+                  "needed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "move",
+                  "at",
+                  "bytes",
+                  "record",
+                  "needed"
+                ]
+              }
+            }
+          },
+          "required": [
+            "folders"
           ]
         }
       },

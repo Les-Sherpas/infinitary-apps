@@ -863,6 +863,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:retention:kept-files:remove", () =>
           invoke("inf:retention:kept-files:remove"),
         ),
+      setAside: () => invoke("inf:retention:set-aside:get"),
+      removeSetAside: (folder) =>
+        readableRequest("inf:retention:set-aside:remove", () =>
+          invoke("inf:retention:set-aside:remove", folder),
+        ),
       openKeptFiles: () =>
         readableRequest("inf:app:open-kept-files", () => invoke("inf:app:open-kept-files")),
     },

@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "abc9ece81fe48be8"
+    "1ea31cbe7a70fbea"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -88,6 +88,11 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
   Un ordinateur qui exécute une version plus ancienne supprime toujours le dossier temporaire d’une tâche à sa clôture, et laisse ses autres fichiers en place jusqu’à la fin de la durée.
   Certains fichiers partent selon leur propre règle, quoi que vous choisissiez : les fichiers venus de Google au bout de 30 jours, la copie de travail d’une tâche à sa clôture, et les fichiers qu’Infinitary construit pour lui-même.
   D’autres sont hors de portée d’Infinitary : les fichiers propres aux programmes d’IA, les brouillons qu’ils laissent dans le dossier temporaire de votre ordinateur, ce que gardent les fournisseurs d’IA, les journaux chez l’hébergeur de votre projet et vos sauvegardes.
+- **Anciennes copies d’un déplacement** apparaît quand un ordinateur garde ce qu’un déplacement de votre second a mis de côté.
+  Quand votre second se déplace vers un autre ordinateur ou y reprend le travail, ce qui s’y trouvait avant est mis de côté, pas supprimé, et peut prendre beaucoup de place.
+  Chaque ligne nomme l’ordinateur, la date et l’espace que vous récupérez au plus ; ce peut être moins, car les copies sur un Mac peuvent partager de l’espace.
+  Appuyez sur **Retirer**, puis sur **Supprimer définitivement** : ce qui n’existe que dans cette copie, comme une branche jamais poussée, disparaît aussi.
+  Une copie dont le déplacement a encore besoin n’a pas encore **Retirer**, et un ordinateur hors de portée ou sur une version plus ancienne n’est pas listé.
 - **Effacer les données des tâches** supprime chaque tâche, avec sa copie de travail, ses notes, ses cartes et ses fichiers de travail gardés, ainsi que les connaissances enregistrées par votre équipage.
   Vos projets, connexions et réglages restent.
   Appuyez sur **Effacer**, puis sur **Confirmer l’effacement**.

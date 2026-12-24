@@ -1050,6 +1050,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:retention:kept-files:remove": () => services.keptFiles.removeAll(),
     "inf:retention:kept-files:computers": () => services.keptFiles.computers(),
 
+    // What moves of the first mate set aside (docs/devices.md, "What a move
+    // set aside"): the row's folders by computer, and one folder's Remove.
+    "inf:retention:set-aside:get": () => services.setAside.view(),
+    "inf:retention:set-aside:remove": (folder) => services.setAside.remove(folder),
+
     ...knowledgeHandlers(services),
 
     // The feed is a view (task-system P3): the record's own feed-worthy

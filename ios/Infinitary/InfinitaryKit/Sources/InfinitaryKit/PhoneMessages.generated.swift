@@ -6176,6 +6176,20 @@ public enum PhoneMessages {
     public static func `settingsGeneralResetQuestionBoth`(`home`: String) -> String { PhoneWords.format("settingsGeneralResetQuestionBoth", [`home`]) }
     public static func `settingsGeneralResetUnreached`(`home`: String) -> String { PhoneWords.format("settingsGeneralResetUnreached", [`home`]) }
     public static func `settingsGeneralResetting`() -> String { PhoneWords.format("settingsGeneralResetting", []) }
+    public static func `settingsGeneralSetAside`() -> String { PhoneWords.format("settingsGeneralSetAside", []) }
+    public static func `settingsGeneralSetAsideConfirm`() -> String { PhoneWords.format("settingsGeneralSetAsideConfirm", []) }
+    public static func `settingsGeneralSetAsideDescription`() -> String { PhoneWords.format("settingsGeneralSetAsideDescription", []) }
+    public static func `settingsGeneralSetAsideFailed`() -> String { PhoneWords.format("settingsGeneralSetAsideFailed", []) }
+    public static func `settingsGeneralSetAsideKeep`() -> String { PhoneWords.format("settingsGeneralSetAsideKeep", []) }
+    public static func `settingsGeneralSetAsideMeasuring`(`computer`: String, `date`: String) -> String { PhoneWords.format("settingsGeneralSetAsideMeasuring", [`computer`, `date`]) }
+    public static func `settingsGeneralSetAsideNeeded`() -> String { PhoneWords.format("settingsGeneralSetAsideNeeded", []) }
+    public static func `settingsGeneralSetAsideNeededError`() -> String { PhoneWords.format("settingsGeneralSetAsideNeededError", []) }
+    public static func `settingsGeneralSetAsideQuestionRecord`(`computer`: String, `date`: String) -> String { PhoneWords.format("settingsGeneralSetAsideQuestionRecord", [`computer`, `date`]) }
+    public static func `settingsGeneralSetAsideQuestionWork`(`computer`: String, `date`: String) -> String { PhoneWords.format("settingsGeneralSetAsideQuestionWork", [`computer`, `date`]) }
+    public static func `settingsGeneralSetAsideRemove`() -> String { PhoneWords.format("settingsGeneralSetAsideRemove", []) }
+    public static func `settingsGeneralSetAsideRemoveNamed`(`computer`: String, `date`: String) -> String { PhoneWords.format("settingsGeneralSetAsideRemoveNamed", [`computer`, `date`]) }
+    public static func `settingsGeneralSetAsideRemoved`() -> String { PhoneWords.format("settingsGeneralSetAsideRemoved", []) }
+    public static func `settingsGeneralSetAsideSize`(`computer`: String, `date`: String, `size`: String) -> String { PhoneWords.format("settingsGeneralSetAsideSize", [`computer`, `date`, `size`]) }
     public static func `settingsGeneralShowInDock`() -> String { PhoneWords.format("settingsGeneralShowInDock", []) }
     public static func `settingsGeneralShowInDockDescription`() -> String { PhoneWords.format("settingsGeneralShowInDockDescription", []) }
     public static func `settingsGeneralStartAtLogin`() -> String { PhoneWords.format("settingsGeneralStartAtLogin", []) }
@@ -15055,6 +15069,20 @@ extension PhoneWords {
         "settingsGeneralResetQuestionBoth": ["home"],
         "settingsGeneralResetUnreached": ["home"],
         "settingsGeneralResetting": [],
+        "settingsGeneralSetAside": [],
+        "settingsGeneralSetAsideConfirm": [],
+        "settingsGeneralSetAsideDescription": [],
+        "settingsGeneralSetAsideFailed": [],
+        "settingsGeneralSetAsideKeep": [],
+        "settingsGeneralSetAsideMeasuring": ["computer", "date"],
+        "settingsGeneralSetAsideNeeded": [],
+        "settingsGeneralSetAsideNeededError": [],
+        "settingsGeneralSetAsideQuestionRecord": ["computer", "date"],
+        "settingsGeneralSetAsideQuestionWork": ["computer", "date"],
+        "settingsGeneralSetAsideRemove": [],
+        "settingsGeneralSetAsideRemoveNamed": ["computer", "date"],
+        "settingsGeneralSetAsideRemoved": [],
+        "settingsGeneralSetAsideSize": ["computer", "date", "size"],
         "settingsGeneralShowInDock": [],
         "settingsGeneralShowInDockDescription": [],
         "settingsGeneralStartAtLogin": [],

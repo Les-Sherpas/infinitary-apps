@@ -6170,6 +6170,20 @@ settingsGeneralResetQuestion
 settingsGeneralResetQuestionBoth	home	
 settingsGeneralResetUnreached	home	
 settingsGeneralResetting		
+settingsGeneralSetAside		
+settingsGeneralSetAsideConfirm		
+settingsGeneralSetAsideDescription		
+settingsGeneralSetAsideFailed		
+settingsGeneralSetAsideKeep		
+settingsGeneralSetAsideMeasuring	computer,date	
+settingsGeneralSetAsideNeeded		
+settingsGeneralSetAsideNeededError		
+settingsGeneralSetAsideQuestionRecord	computer,date	
+settingsGeneralSetAsideQuestionWork	computer,date	
+settingsGeneralSetAsideRemove		
+settingsGeneralSetAsideRemoveNamed	computer,date	
+settingsGeneralSetAsideRemoved		
+settingsGeneralSetAsideSize	computer,date,size	
 settingsGeneralShowInDock		
 settingsGeneralShowInDockDescription		
 settingsGeneralStartAtLogin		

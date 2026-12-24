@@ -48,6 +48,7 @@ import { ADDED_ADDRESSES_FILE } from "../devices/pairingRecords";
 import { rewriteDatabases } from "../folderMove/rewrite";
 import { hostEnv } from "../hostEnv";
 import { findProgram } from "../integrations/providers/mcp/program";
+import { pathExists } from "../plainFs";
 import type { SecretCustody } from "../secrets/custody";
 import { keepHalf, readStandbyLock } from "../standby/lock";
 import { makeLock } from "../standby/sealedSecrets";
@@ -105,6 +106,19 @@ export function arriveUnderWay(workDir: string): boolean {
     return false;
   }
   return moves.some((move) => existsSync(join(dir, move, ARRIVING_FILE)));
+}
+
+/**
+ * Whether `move`'s arrive in the work folder `workDir` may still be undone,
+ * which puts back what it set aside: it began and has not arrived. A stop
+ * between the arrival and the end of its note leaves both, and an arrival is
+ * never undone.
+ */
+export async function arriveNeeds(workDir: string, move: string): Promise<boolean> {
+  const dir = join(workDir, HOME_ARRIVING_DIR, move);
+  return (
+    (await pathExists(join(dir, ARRIVING_FILE))) && !(await pathExists(join(dir, ARRIVED_FILE)))
+  );
 }
 
 /**

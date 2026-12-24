@@ -187,6 +187,8 @@ Choosing a shorter time that ends some kept files says how many tasks' files go 
 The purge deletes the whole kept folder with the record, and Reset's question names kept files and their size.
 Kept files are not part of the record: the export leaves them out, and nothing reads them as a task's evidence.
 
+Removing what a move set aside leaves any kept files that went aside with a work folder (`docs/devices.md`, "What a move set aside").
+
 ### On a computer that runs work
 
 A task on another computer keeps its files apart there, at the same moments, when that computer lists `kept-files-there` (`src/shared/contract-changes/kept-files-there.md`).

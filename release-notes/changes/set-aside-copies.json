@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "set-aside-copies",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Free the space a finished move left behind",
+      "body": "When your first mate moves to another computer or takes over the work on one, what was there before is set aside, not deleted. Settings, General now lists each old copy with its computer, date and size, and Remove deletes it for good once the move no longer needs it.",
+      "noPicture": "The hero pictures follow in this same change.",
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

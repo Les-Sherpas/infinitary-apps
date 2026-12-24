@@ -91,6 +91,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "destructive",
     "Deletes every kept working file for good, on the captain's Remove in Settings → General",
   ],
+  "inf:retention:set-aside:remove": [
+    "destructive",
+    "Deletes for good what a move of the first mate set aside, on the captain's Remove in Settings → General",
+  ],
   "inf:automation:kept-forget": [
     "destructive",
     "Takes a kept job whose remove did not finish off the list on the captain's click in Settings, running nothing",

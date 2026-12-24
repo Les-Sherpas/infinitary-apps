@@ -812,6 +812,8 @@ describe("ipc contract", () => {
       "inf:retention:kept-files:set",
       "inf:retention:purge",
       "inf:retention:scope",
+      "inf:retention:set-aside:get",
+      "inf:retention:set-aside:remove",
       "inf:runbooks:files",
       "inf:runbooks:read",
       ...pairedSecretsChannels,

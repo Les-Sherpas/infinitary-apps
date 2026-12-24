@@ -12,6 +12,7 @@ import { keptJobOrders } from "./keptJobs";
 import { leftBehindOrders } from "./leftoverPrograms";
 import { computerLoadReadingSchema, loadOrders } from "./load";
 import type { PanelComputerResourceReading, PanelComputerResources } from "./personal/contracts";
+import { setAsideOrders } from "./setAside";
 
 /** Resource facts are observations, never a promise or an enforced process limit. */
 export const RESOURCE_SAMPLE_MS = 250;
@@ -251,6 +252,7 @@ export const resourceOrders = {
   ...leftBehindOrders,
   ...keptJobOrders,
   ...keptFilesOrders,
+  ...setAsideOrders,
   ...awakeOrders,
   [DISK_ORDER]: {
     effect: "read",
