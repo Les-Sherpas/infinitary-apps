@@ -704,7 +704,9 @@ describe("a conversation held on a computer that runs work", () => {
     const speed = at.opened[0]?.speed;
     const sol = { provider: "openai-codex", id: "gpt-6.1-sol" };
     expect(await speed?.requested(sol)).toBe("fast");
-    speed?.record({ ...sol, name: "GPT-6.1 Sol" }, { requested: "fast", sent: "fast" });
+    // The request names its model by its catalog entry, whose label stays on that computer.
+    const labelled = { ...sol, name: "GPT-6.1 Sol" };
+    speed?.record(labelled, { requested: "fast", sent: "fast" });
     const heard = [
       { channel: "inf:work:speed", model: sol, selection: undefined },
       {
