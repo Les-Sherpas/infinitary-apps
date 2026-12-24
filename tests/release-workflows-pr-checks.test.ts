@@ -124,12 +124,13 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect(phoneFlag?.["continue-on-error"]).toBeFalsy();
     // INF-6259's weekly audit, the captain's pick "Size headroom: refuse a
     // change that grows a code file past, or further past, 1,800 lines": the
-    // code checks measure the change from its base and fail on a refusal.
+    // code checks measure the change and fail on a refusal. INF-17455: from
+    // the base the base step names for it, a stacked change's own.
     const headroom = gate.filter((step) =>
       step.run?.startsWith("node scripts/file-sizes.ts --headroom"),
     );
     expect(headroom.map((step) => step.run)).toEqual([
-      'node scripts/file-sizes.ts --headroom --base "$CHANGE_BASE"',
+      'node scripts/file-sizes.ts --headroom --base "$SIZE_BASE"',
     ]);
     expect(ci.jobs["code-checks"]?.steps).toContain(headroom[0]);
     expect(headroom[0]?.["continue-on-error"]).toBeFalsy();

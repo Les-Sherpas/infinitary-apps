@@ -30,7 +30,6 @@ const commands = (script: string) =>
 /** The code checks run that does a check:changed step's work on a push, if any. */
 function coveringRun(step: Step, runs: readonly string[]): string | undefined {
   const own = [step.command, ...step.args].join(" ");
-  const onBase = own.replace(BASE, '"$CHANGE_BASE"');
   const found = (run: string, holds: boolean) => (runs.includes(run) && holds ? run : undefined);
   switch (step.label) {
     case "adherence":
@@ -44,9 +43,11 @@ function coveringRun(step: Step, runs: readonly string[]): string | undefined {
       return found("pnpm typecheck", commands("typecheck").includes(own));
     case "release notes":
       return found("bash scripts/release-notes-change.sh origin/main", true);
+    // The branch check's own base for a change started on another change's version.
     case "size headroom":
+      return found(own.replace(BASE, '"$SIZE_BASE"'), true);
     case "phone contract":
-      return found(onBase, true);
+      return found(own.replace(BASE, '"$CHANGE_BASE"'), true);
     default:
       return found("pnpm check", step.command === "node" && commands("check").includes(own));
   }

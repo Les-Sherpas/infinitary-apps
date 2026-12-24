@@ -202,16 +202,18 @@ jobs:
       # notes job; docs/testing.md, "A pushed branch"). A branch that also
       # carries another branch's pushed commits over that version, a new
       # change started on another change's approved version, names no `batch`
-      # and runs every step, measured from the version. The branch checkout
-      # fetches every batch branch; a pull request's fetches none and asks for
-      # no earlier or practice version, so it never skips. Plain git and the
-      # runner's Python, so it runs before anything is set up.
+      # and runs every step, measured from the version, except the size
+      # headroom, which this job alone asks a nearer base for. The branch
+      # checkout fetches every batch branch; a pull request's fetches none and
+      # asks for no earlier or practice version, so it never skips. Plain git
+      # and the runner's Python, so it runs before anything is set up.
       - name: Find the change's base
         id: base
         if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) }}
         uses: ./.github/actions/change-base
         with:
           from: ${{ github.event_name == 'pull_request' && 'HEAD^1' || 'origin/main' }}
+          size-headroom: true
       # On a branch built on a batch's version the setup, the install and
       # pnpm check still run, measured from that version, and every other
       # step after the base step skips: a held batch's fix that broke the
@@ -237,10 +239,12 @@ jobs:
       # A change may not grow a code file past the size check's warning line,
       # or further past it, so two changes cannot together pass the ceiling
       # in a merge batch (docs/testing.md, "The size check's headroom").
-      # Plain Node, no install.
+      # Measured from SIZE_BASE, so a change started on another change's
+      # version answers only for its own lines (INF-17455). Plain Node, no
+      # install.
       - name: Size headroom
         if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) && steps.base.outputs.batch == '' }}
-        run: node scripts/file-sizes.ts --headroom --base "$CHANGE_BASE"
+        run: node scripts/file-sizes.ts --headroom --base "$SIZE_BASE"
       # A change that moves the contract's major or view floor is flagged
       # with the phone build the next alpha waits for (docs/testing.md, "What
       # a task branch requests"; INF-4500). Plain Node, never fails.
