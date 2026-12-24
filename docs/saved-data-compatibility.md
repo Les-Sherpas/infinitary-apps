@@ -1423,3 +1423,13 @@ An older build refuses the profile, because its migration history names a migrat
 An older side reading the automation list still sees the heartbeat rule as brought through `brought`, and the new `runbook` field is optional, so it shows every other runbook rule as an ordinary rule whose edit the home refuses.
 A runbook folder on disk is read in a new way too: a `rules` folder in a personal runbook must now hold valid `<key>.json` and `<key>.md` pairs, or that runbook reads as unreadable until it is repaired, and an added or project runbook holding one reads as unreadable (`docs/runbooks.md`, "Rules a runbook brings"); no file is rewritten, and an older build ignores the folder.
 No published view reads the columns; undoing it drops both columns and removes the migration's history row.
+
+## A task's stay
+
+`task_execution` has `stay`, an integer that is never null and defaults to 0, and `stay_on`, the computer the stay is on, null for the first mate's computer (docs/helper.md, "A task's stay").
+Only `TaskExecutionStore` writes them, through `advanceStay`, and no published view reads them.
+The migration that adds them numbers every task already there as in its first stay, on the computer it runs on now (`addTaskStays`, `src/core/storage/taskStayMigration.ts`); a task a record import brings in has 0, no number, until its next start.
+The home's place in a computer's events keeps its stay in a `stay` file in the task's `placed` folder; one kept before has none and reads as the first stay.
+A computer keeps the stay in the task's `state.json` as an optional `stay`; one written before has none, and the computer takes the first stay its home names as its own.
+An older build ignores both columns and both keys, so it reads every record and folder as before; going back to it drops the numbering, which starts again at the next build that keeps it.
+Dropping both columns reverses the migration.

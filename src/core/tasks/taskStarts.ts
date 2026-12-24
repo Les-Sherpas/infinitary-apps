@@ -990,6 +990,27 @@ export class TaskStarts {
     return run();
   }
 
+  /**
+   * Begins the task's stay on `deviceId` (null for this computer) when it
+   * is not already there: a task's first start on a computer begins its
+   * stay there, and a start again on the same one, such as a reopen, is the
+   * same stay. A start calls it once its computer is fixed, before any
+   * order of the start reaches that computer, so every order and the
+   * home's place in its events carry the stay from the first
+   * (docs/helper.md, "A task's stay"); `dispatch` calls it again, which
+   * changes nothing then.
+   */
+  beginStay(id: string, deviceId: string | null): void {
+    this.writer.write(() => this.stayOn(id, deviceId))();
+  }
+
+  private stayOn(id: string, on: string | null): void {
+    const execution = this.writer.store.execution;
+    if (!execution.exists()) return;
+    const { stay, stayOn } = execution.get(id);
+    if (stay === 0 || stayOn !== on) execution.advanceStay(id, on);
+  }
+
   dispatch(id: string, input: DispatchInput): void {
     const at = this.writer.now();
     const run = this.writer.write(() => {
@@ -1012,6 +1033,7 @@ export class TaskStarts {
         startedAt: record.startedAt ?? at,
         updatedAt: at,
       });
+      this.stayOn(id, record.deviceId ?? null);
       this.writer.addEvent({
         taskId: id,
         at,

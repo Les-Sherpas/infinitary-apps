@@ -159,13 +159,23 @@ export type SessionHostOptions = {
    */
   claudeConfigDirs?: () => string[];
   /**
+   * A task began a later stay here (`SessionHost`, docs/helper.md "A task's
+   * stay"): this computer's heavy-run line lets go of the places it kept for
+   * the task's ended stays (`LoadLine.beganStay`).
+   */
+  stayBegan?: (task: string, stay: number) => void;
+  /**
    * The close's sweep of what the task left running here (docs/leftover-programs.md):
    * its stops run, or go to the task that carries its work on here, and the
    * programs holding its folders end. Absent, a close stops nothing.
    */
   leftovers?: (
     task: string,
-    close: { carriedTo?: { task: string; key: string }; startedAt?: number },
+    close: {
+      carriedTo?: { task: string; key: string };
+      startedAt?: number;
+      keeps?: "keep" | "remove";
+    },
   ) => Promise<import("@shared/leftoverPrograms").LeftoversReport>;
   /**
    * Wraps a close from its start to its sweep's end, so what finished tasks

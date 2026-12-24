@@ -308729,6 +308729,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     strictObject({ ok: literal(false), refused: abilityRefusalSchema })
   ]);
   const deviceMakeSchema = _enum(["link", "command", "user-command"]);
+  const staySchema = number().int().positive();
   const placedTaskIdSchema = string().regex(/^[A-Za-z0-9_-]{1,64}$/);
   string().min(1).max(128);
   const commitSchema = string().regex(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/);
@@ -326108,7 +326109,13 @@ ${startersHtml()}`;
     /** From its first join to now: a claim taking the place keeps this wait. */
     waitedMs: wholeSchema,
     /** How much of its passing window it had used, absent when it was never first in line. */
-    windowUsedMs: wholeSchema.optional()
+    windowUsedMs: wholeSchema.optional(),
+    /**
+     * The task's stay on the computer the place goes to (`stay-numbers.md`),
+     * sent only to a computer that lists the change: a line holding a later
+     * stay of the task drops the place as an ended stay's.
+     */
+    stay: staySchema.optional()
   });
   const LOAD_ORDER = "inf:computer:load";
   ({
