@@ -122,6 +122,10 @@ describe("the freeze recorder's memory reading", () => {
       await recorder.read();
       expect(readMemoryRecord(recordPath).filter((line) => line.largestPrograms)).toHaveLength(1);
       now += 1;
+      // Critical all along is no new stretch, however long it lasts.
+      recorder.heardSystem(at("critical"));
+      await recorder.read();
+      expect(readMemoryRecord(recordPath).filter((line) => line.largestPrograms)).toHaveLength(1);
       recorder.heardSystem(at("warn"));
       recorder.heardSystem(at("critical"));
       await recorder.read();
