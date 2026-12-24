@@ -473,6 +473,62 @@ describe("a crewmate's write on a card", () => {
     expect(cards.shown(id)?.body).toBe("<p>The forest and the cave.</p>");
   });
 
+  // A follow-up from a review of the first mate's card reach: a write on
+  // another author's card dropped its reads, views and the first mate's
+  // files with no word. sharedCards.test.ts owns every case of the refusal;
+  // this one owns that both writers' own doors reach it.
+  it("refuses reads, views and a file on another writer's card from the crewmate's emit_card and the first mate's door, writing nothing", async () => {
+    const h = await crewmateOn();
+    const cards = h.supervisor.cards;
+    seedTask(h.tasks, { id: "author", title: "Count the open tasks", status: "idle" });
+    const id = cards.emitCrewmateCard(
+      "author",
+      {
+        title: "Tasks on the record, live",
+        body: "<p>Tasks: <b data-count>-</b></p>",
+        actions: [],
+        reads: ["tasks.board"],
+      },
+      "m",
+    );
+    cards.closeOut({ kind: "crewmate", taskId: "author" }, "idle");
+    const before = cards.cardRead(id);
+    const spec = h.specs.at(-1) as CrewmateSpec;
+    mkdirSync(spec.cwd, { recursive: true });
+    writeFileSync(join(spec.cwd, "check-run.log"), "run 1: 12 passed, 0 failed\n");
+
+    const crewmate = await h.emitCard.run({
+      id,
+      expected_revision: before?.revision,
+      title: "Tasks on the record, live",
+      body: "<p>Open tasks: <b data-count>-</b></p>",
+      actions: [],
+      reads: ["quota.snapshot"],
+      sql: ["v_tasks_v1"],
+      files: ["check-run.log"],
+    });
+    expect(crewmate.text).toContain(
+      `Nothing changed on card "Tasks on the record, live" (${id}): reads, sql, files belong to the card's own author; leave them out of a contribution. Its body may use the reads and views the card declares: tasks.board.`,
+    );
+    expect(cards.cardRead(id)).toEqual(before);
+
+    const firstmate = h.supervisor.contributeAsFirstmate({
+      id,
+      expectedRevision: before?.revision,
+      title: "Tasks on the record, live",
+      body: "<p>Open tasks: <b data-count>-</b></p>",
+      actions: [],
+      reads: ["quota.snapshot"],
+    });
+    expect(firstmate).toMatchObject({
+      effect: "refused",
+      refusal:
+        "reads belong to the card's own author; leave them out of a contribution. Its body may use the reads and views the card declares: tasks.board.",
+    });
+    expect(cards.cardRead(id)).toEqual(before);
+    expect(cards.get(id)?.reads).toEqual(["tasks.board"]);
+  });
+
   it("reads a card as it stands, and names an unknown id in words", async () => {
     const h = await crewmateOn();
     const id = h.supervisor.cards.addFirstmateCard({
