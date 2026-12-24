@@ -586,18 +586,24 @@ export type NoticeFacts =
     }
   | {
       /**
-       * The Firstmate's seat moved on the captain's click (W1 S9): the first
-       * turn after the move is told where it answers now, and - when the
-       * move changed sessions - what the host saw of the turns it cannot
-       * read back (`seatDigest.ts`, bounded there).
+       * The Firstmate's seat moved, on the captain's choice (W1 S9) or the
+       * app's own: the first turn after the move is told where it answers
+       * now, and - when the move changed sessions - what the host saw of the
+       * turns it cannot read back (`seatDigest.ts`, bounded there).
        */
       kind: "seat-moved";
       from: WakeSeat;
       to: WakeSeat;
       /**
-       * Why it moved, when not only on the captain's word: what paused the
-       * seat it left, or its instructions changing under a session that
-       * cannot serve them on resume.
+       * Who chose where the seat went. Absent on a wake queued before this
+       * was recorded, which then names nobody.
+       */
+      by?: SeatMover;
+      /**
+       * Why it left, when a fact beyond that choice says so: what paused the
+       * seat, its provider no longer serving the first mate, or its
+       * instructions changing under a session that cannot serve them on
+       * resume.
        */
       reason?: SeatMoveReason;
       /** The conversation carried over: the new seat resumed the same session. */
@@ -622,8 +628,11 @@ export const POLICY_GUIDANCE_HEADING =
 /** A seat as a wake names it: the provider's name and the model id. */
 export type WakeSeat = { provider: string; model: string };
 
-/** Why the seat moved, beyond the captain's word. */
-export type SeatMoveReason = SeatPauseClass | "instructions";
+/** Who chose where a moved seat went. */
+export type SeatMover = "captain" | "app";
+
+/** Why the seat left where it was, beyond who chose the move. */
+export type SeatMoveReason = SeatPauseClass | "crew_only" | "instructions";
 
 /** The welcome wake's words for a captain new to cards; a scripted stand-in recognizes them. */
 export const WELCOME_WAKE_WORDS = "has never seen a card";
@@ -904,14 +913,27 @@ function renderBatchUnmerged(facts: Extract<WakeFacts, { kind: "batch-unmerged" 
   return `${BATCH_UNMERGED_OPENING} "${facts.project.name}" (repo_id ${facts.project.id}): ${facts.change}${facts.url ? ` (${facts.url})` : ""} at ${facts.head}, carrying ${facts.members.join(", ")}, passed its checks ${formatDurationShort(facts.waitedMs)} ago and is still open: ${unmergedCause(facts)}. The Batches panel shows it as merging. Its ways out: 1. if the host's words name an outage on its side, wait, since the app sends the merge again at each look and the batch merges once the host takes it; 2. stop the batch with ${seatTool("app_change")}'s project-batch-control stop, which closes this pull request, puts its changes back at the front of the line and pauses new batches, then start-now, which combines them on a new pull request; 3. the captain merges the pull request where the project lives, keeping each commit, and the app's next look records the batch merged. Judge which fits from the host's words and the pull request's page, and tell the captain on one card what keeps it open when the way out needs their choice. You hear this once for this version.`;
 }
 
+/** The opening of a move the captain chose; the browser journeys read it. */
 export const SEAT_MOVED_OPENING = "Your seat moved on the captain's word";
 
-const SEAT_PAUSE_WORDS: Record<SeatPauseClass, string> = {
+// i18n-exempt: a wake served to the first mate, never shown to a person
+const SEAT_MOVED_BY_APP_OPENING = "The app moved your seat by itself, not on the captain's word";
+
+function seatMovedOpening(by: SeatMover | undefined): string {
+  if (by === "captain") return SEAT_MOVED_OPENING;
+  if (by === "app") return SEAT_MOVED_BY_APP_OPENING;
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  return "Your seat moved";
+}
+
+const SEAT_LEFT_WORDS: Record<Exclude<SeatMoveReason, "instructions">, string> = {
   signed_out: "needed a new sign-in",
   no_headroom: "had used up its allowance",
   refused: "had stopped answering",
   client: `could not run on ${HERE.this}`,
   unavailable: "was no longer available",
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  crew_only: "now runs crewmates only",
 };
 
 function renderModelUnasked(facts: Extract<WakeFacts, { kind: "model-unasked" }>): string {
@@ -935,8 +957,8 @@ function renderSeatMovedHead(facts: Extract<WakeFacts, { kind: "seat-moved" }>):
   const renewed = reason === "instructions";
   const head = renewed
     ? `[fm-op] Your instructions changed, so you now answer in a new conversation on ${seat(facts.to)}.`
-    : `[fm-op] ${SEAT_MOVED_OPENING}: you now answer on ${seat(facts.to)}; before, you answered on ${seat(facts.from)}${
-        reason ? `, which ${SEAT_PAUSE_WORDS[reason]}` : ""
+    : `[fm-op] ${seatMovedOpening(facts.by)}: you now answer on ${seat(facts.to)}; before, you answered on ${seat(facts.from)}${
+        reason ? `, which ${SEAT_LEFT_WORDS[reason]}` : ""
       }.`;
   if (facts.carried) return `${head} This conversation carried over.`;
   const there = renewed ? "before the change" : "there";

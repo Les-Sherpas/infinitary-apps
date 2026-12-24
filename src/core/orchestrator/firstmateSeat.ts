@@ -45,7 +45,7 @@ import {
   spentAttemptOf,
 } from "./hostCards";
 import type { LocalOrchestratorSeat } from "./localOrchestrator";
-import type { SeatMoveReason, WakeSeat } from "./noticeWakes";
+import type { SeatMoveReason, SeatMover, WakeSeat } from "./noticeWakes";
 import {
   ALLOWANCE_CHECKING_WORDS,
   allowanceCheckedWords,
@@ -171,11 +171,12 @@ export class FirstmateSeat {
   /** The attached seat: its session's identity on the digest, provider and model. */
   boundSeat: { identity: string; provider: string; model: string } | undefined;
   /**
-   * A move the captain chose, waiting for the attachment that carries it
-   * out: that attachment's first turn gets the `seat-moved` wake.
+   * A move waiting for the attachment that carries it out: that
+   * attachment's first turn gets the `seat-moved` wake, which says who
+   * chose it.
    */
   private pendingMove:
-    | { from: WakeSeat; fromIdentity: string | undefined; reason?: SeatMoveReason }
+    | { from: WakeSeat; fromIdentity: string | undefined; by: SeatMover; reason?: SeatMoveReason }
     | undefined;
 
   constructor(
@@ -479,7 +480,8 @@ export class FirstmateSeat {
     this.pendingMove = {
       from: { provider: this.providerNameOf(left.provider), model: left.id },
       fromIdentity: seatIdentity(backend, fromId),
-      reason: "unavailable",
+      by: "app",
+      reason: "crew_only",
     };
     this.options.supervisor.cards.hostCards.raiseHostCard(
       firstmateCrewOnlyCard({ provider: this.providerNameOf(left.provider), model: name(model) }),
@@ -530,17 +532,18 @@ export class FirstmateSeat {
     this.pendingMove ??= {
       from: { provider: this.providerNameOf(from.provider), model: from.model },
       fromIdentity: seatIdentity(backend, renewal.from),
+      by: "app",
       reason: "instructions",
     };
   }
 
   /**
-   * The attachment that carries out the captain's move (W1 S9): its first
-   * turn gets the typed `seat-moved` wake - and, when the move changed
-   * sessions, the bounded digest of the turns this session has not seen
-   * (the owner's Q4 b, `seatDigest.ts`) - and the feed says where
-   * Firstmate went. The context block every turn carries is the host's
-   * truth either way.
+   * The attachment that carries out a move, the captain's (W1 S9) or the
+   * app's own: its first turn gets the typed `seat-moved` wake - and, when
+   * the move changed sessions, the bounded digest of the turns this session
+   * has not seen (the owner's Q4 b, `seatDigest.ts`) - and the feed says
+   * where Firstmate went. The context block every turn carries is the
+   * host's truth either way.
    */
   private announceMove(seat: { identity: string; provider: string; model: string }): void {
     const move = this.pendingMove;
@@ -555,6 +558,7 @@ export class FirstmateSeat {
           kind: "seat-moved",
           from: move.from,
           to,
+          by: move.by,
           ...(move.reason ? { reason: move.reason } : {}),
           carried,
           recent: carried
@@ -569,6 +573,16 @@ export class FirstmateSeat {
       type: "firstmate_note",
       ...saidLine(seatMovedSaid(to, { reason: move.reason, carried })),
     });
+  }
+
+  /**
+   * The app's own move can still wait here when its account could not
+   * attach. A captain who then picks where the seat goes chose the move, so
+   * the wake must not say the app did; why the seat left stays as it was.
+   * An attach already in flight still opens where the app chose.
+   */
+  private captainChoseWaitingMove(): void {
+    if (this.pendingMove && !this.creating) this.pendingMove.by = "captain";
   }
 
   private providerNameOf(providerId: string): string {
@@ -681,8 +695,10 @@ export class FirstmateSeat {
       this.pendingMove = {
         from: { provider: this.providerNameOf(seat.provider), model: seat.model },
         fromIdentity: seat.identity,
+        by: "captain",
       };
     }
+    this.captainChoseWaitingMove();
     this.options.settings.setFirstmateBinding(model, accountId ?? null);
     // The captain chose the seat outright: a pending way back is moot.
     if (this.options.settings.getFirstmateMovedFrom()) {
@@ -1334,9 +1350,11 @@ export class FirstmateSeat {
           model: this.boundSeat.model,
         },
         fromIdentity: this.boundSeat.identity,
+        by: "captain",
         ...(pause ? { reason: pause.class } : {}),
       };
     }
+    this.captainChoseWaitingMove();
     this.paused = undefined;
     this.options.supervisor.cards.hostCards.withdrawFirstmatePauseCards("moved");
     this.options.supervisor.cards.hostCards.withdrawHostCard(FIRSTMATE_MOVE_BACK_CARD_ID, "moved");

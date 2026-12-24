@@ -1037,6 +1037,7 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
           kind: "seat-moved",
           from: { provider: "Claude", model: "claude-opus-5-5" },
           to: { provider: "Codex", model: "gpt-5.5" },
+          by: "captain",
           reason: "no_headroom",
           carried: true,
           recent: [],
@@ -1046,12 +1047,29 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
         "[fm-op] Your seat moved on the captain's word: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus-5-5), which had used up its allowance. This conversation carried over.",
     },
     {
+      name: "the app's own move off a provider that runs crewmates only (INF-11448)",
+      wake: {
+        facts: {
+          kind: "seat-moved",
+          from: { provider: "Antigravity", model: "gemini-3-pro" },
+          to: { provider: "Codex", model: "gpt-5.5" },
+          by: "app",
+          reason: "crew_only",
+          carried: false,
+          recent: [],
+        },
+      },
+      words:
+        "[fm-op] The app moved your seat by itself, not on the captain's word: you now answer on Codex (gpt-5.5); before, you answered on Antigravity (gemini-3-pro), which now runs crewmates only. Your conversation there does not carry over to this one: the context block is the host's truth about the crew, tasks and cards. The host has no record of turns you took there that this conversation has not seen.",
+    },
+    {
       name: "a new session with nothing unseen",
       wake: {
         facts: {
           kind: "seat-moved",
           from: { provider: "Claude", model: "claude-opus-5-5" },
           to: { provider: "Codex", model: "gpt-5.5" },
+          by: "captain",
           carried: false,
           recent: [],
         },
@@ -1066,6 +1084,7 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
           kind: "seat-moved",
           from: { provider: "Claude", model: "claude-opus-5-5" },
           to: { provider: "Claude", model: "claude-sonnet-5-5" },
+          by: "captain",
           reason: "client",
           carried: false,
           recent: [
@@ -1083,6 +1102,7 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
           kind: "seat-moved",
           from: { provider: "Claude", model: "claude-opus-5-5" },
           to: { provider: "Claude", model: "claude-opus-5-5" },
+          by: "app",
           reason: "instructions",
           carried: false,
           recent: [
