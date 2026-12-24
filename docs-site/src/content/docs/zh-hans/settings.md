@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "b0a1fffc37c8f8a3"
+    "abc9ece81fe48be8"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -68,6 +68,7 @@ description: 设置的每个分区里有什么，其中“通用”和“外观�
   指向灰色条可看到它隐藏的内容，点按它或在它上面按 Return 即可显示；按 Esc 再次隐藏。
   ⌥⌘S（在 Linux 和 Windows 上为 Ctrl+Alt+S）可打开或关闭此开关。
   图片保持原样，大副和船员读到的内容不会改变。
+  通知以及 Touch ID、密码或 Windows Hello 的确认框会改写为 [已隐藏的电子邮件地址] 等字样。
 - “**钩子**”会在每次船员调用前后运行你自己的 Claude Code 钩子，在 Claude、Pi 和 Antigravity 模型上都一样。
   它起初是关闭的；打开后，它会列出你的 Claude Code 用户设置、项目的 `.claude` 设置中的每个钩子，以及你在这里添加的钩子，并附上确切的命令和它运行的文件。
   在你按下某个钩子的“**打开**”之前，它都不会运行；钩子可以停止一次调用，或把它的结果判为失败。

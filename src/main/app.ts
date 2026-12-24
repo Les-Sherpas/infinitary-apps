@@ -100,6 +100,7 @@ import {
   nativeStandbyLock,
 } from "./host/nativeSecrets";
 import { openWindowStandIn } from "./host/openWindowStandIn";
+import { followWindowHiding } from "./host/outsideWords";
 import { chooseSecretRecoveryPaths } from "./host/secretRecoveryDialogs";
 import { sessionScreen } from "./host/sessionScreen";
 import { broadcast, registerIpc } from "./ipc";
@@ -1319,6 +1320,8 @@ export async function startApp(
           policy: channelPolicyOf(policy),
         }),
       });
+      // Notifications and confirmation reasons hide what this window's look hides (docs/private-details.md).
+      followWindowHiding(() => shell.preferences.get().appearance.privateDetailsShown !== true);
       if (besideRun && starter)
         void moveLoginToCommand(starter, host.presence, commandStart ?? Promise.resolve(true));
       configurePermissions(

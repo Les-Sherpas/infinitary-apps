@@ -4688,6 +4688,9 @@
     <string name="privateDetailsFocusAddress">非表示のネットワークアドレス。%1$s で表示します。</string>
     <string name="privateDetailsFocusEmail">非表示のメールアドレス。%1$s で表示します。</string>
     <string name="privateDetailsFocusKey">非表示のキー。%1$s で表示します。</string>
+    <string name="privateDetailsOutsideAddress">［非表示のネットワークアドレス］</string>
+    <string name="privateDetailsOutsideEmail">［非表示のメールアドレス］</string>
+    <string name="privateDetailsOutsideKey">［非表示のキー］</string>
     <string name="privateDetailsPointAddress">非表示のネットワークアドレス。クリックで表示します。</string>
     <string name="privateDetailsPointEmail">非表示のメールアドレス。クリックで表示します。</string>
     <string name="privateDetailsPointKey">非表示のキー。クリックで表示します。</string>

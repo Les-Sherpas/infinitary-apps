@@ -120495,6 +120495,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Hidden key. Press ${key} to show it.`;
   }
+  function privateDetailsOutsideAddress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `[عنوان شبكة مخفي]`;
+      case "cs":
+        return `[skrytá síťová adresa]`;
+      case "de":
+        return `[verborgene Netzwerkadresse]`;
+      case "es":
+        return `[dirección de red oculta]`;
+      case "fr":
+        return `[adresse réseau masquée]`;
+      case "ja":
+        return `［非表示のネットワークアドレス］`;
+      case "ko":
+        return `[숨겨진 네트워크 주소]`;
+      case "pl":
+        return `[ukryty adres sieciowy]`;
+      case "pt-BR":
+        return `[endereço de rede oculto]`;
+      case "ru":
+        return `[скрытый сетевой адрес]`;
+      case "vi":
+        return `[địa chỉ mạng đã ẩn]`;
+      case "zh-Hans":
+        return `[已隐藏的网络地址]`;
+      case "zh-Hant":
+        return `[已隱藏的網路位址]`;
+      case "en-XA":
+        return `[[ĥîððéñ ñéţŵöŕķ áððŕéšš] ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮[hidden network address]‬`;
+    }
+    return `[hidden network address]`;
+  }
+  function privateDetailsOutsideEmail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `[عنوان بريد إلكتروني مخفي]`;
+      case "cs":
+        return `[skrytá e-mailová adresa]`;
+      case "de":
+        return `[verborgene E-Mail-Adresse]`;
+      case "es":
+        return `[correo oculto]`;
+      case "fr":
+        return `[adresse e-mail masquée]`;
+      case "ja":
+        return `［非表示のメールアドレス］`;
+      case "ko":
+        return `[숨겨진 이메일 주소]`;
+      case "pl":
+        return `[ukryty adres e-mail]`;
+      case "pt-BR":
+        return `[e-mail oculto]`;
+      case "ru":
+        return `[скрытый адрес почты]`;
+      case "vi":
+        return `[email đã ẩn]`;
+      case "zh-Hans":
+        return `[已隐藏的电子邮件地址]`;
+      case "zh-Hant":
+        return `[已隱藏的電子郵件地址]`;
+      case "en-XA":
+        return `[[ĥîððéñ éɱáîļ áððŕéšš] ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮[hidden email address]‬`;
+    }
+    return `[hidden email address]`;
+  }
+  function privateDetailsOutsideKey() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `[مفتاح مخفي]`;
+      case "cs":
+        return `[skrytý klíč]`;
+      case "de":
+        return `[verborgener Schlüssel]`;
+      case "es":
+        return `[clave oculta]`;
+      case "fr":
+        return `[clé masquée]`;
+      case "ja":
+        return `［非表示のキー］`;
+      case "ko":
+        return `[숨겨진 키]`;
+      case "pl":
+        return `[ukryty klucz]`;
+      case "pt-BR":
+        return `[chave oculta]`;
+      case "ru":
+        return `[скрытый ключ]`;
+      case "vi":
+        return `[khóa đã ẩn]`;
+      case "zh-Hans":
+        return `[已隐藏的密钥]`;
+      case "zh-Hant":
+        return `[已隱藏的金鑰]`;
+      case "en-XA":
+        return `[[ĥîððéñ ķéý] ~~~~]`;
+      case "ar-XB":
+        return `‮[hidden key]‬`;
+    }
+    return `[hidden key]`;
+  }
   function privateDetailsPointAddress() {
     switch (currentLanguage()) {
       case "ar":
@@ -297137,6 +297242,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     privateDetailsFocusAddress,
     privateDetailsFocusEmail,
     privateDetailsFocusKey,
+    privateDetailsOutsideAddress,
+    privateDetailsOutsideEmail,
+    privateDetailsOutsideKey,
     privateDetailsPointAddress,
     privateDetailsPointEmail,
     privateDetailsPointKey,
@@ -304621,6 +304729,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "privateDetailsFocusAddress": ["key"],
     "privateDetailsFocusEmail": ["key"],
     "privateDetailsFocusKey": ["key"],
+    "privateDetailsOutsideAddress": [],
+    "privateDetailsOutsideEmail": [],
+    "privateDetailsOutsideKey": [],
     "privateDetailsPointAddress": [],
     "privateDetailsPointEmail": [],
     "privateDetailsPointKey": [],
