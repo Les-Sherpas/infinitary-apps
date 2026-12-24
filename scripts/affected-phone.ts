@@ -1340,20 +1340,82 @@ export function sinceDiff(changeDiff: string, passEdit: string, nowEdit: string,
 }
 
 /**
- * Fix 6 of the Dec 5 daily velocity review: the test diff a request after a pass reads, with each of `files` the
- * change's own edits since the pass name but the whole change no longer edits added as `sincePass` reads it, the file's
- * diff from the passed version to now. Such a file is one the change edited at its pass and no longer does, such as an
- * edit that reached main through a batch the branch is now built on; its whole-change diff is empty, and partReach
- * counts every part edited for a changed test file it cannot find in the diff. A file whose version now is the one that
- * passed gets a section with no hunk, so it reaches no part.
+ * Fix 6 of the Dec 5 daily velocity review: `diff` with each of `files` it holds no section for added as `sincePass`
+ * reads it, the file's diff from its passed version to now. partReach counts every part edited for a changed test file
+ * it cannot find in the diff, so a file whose version now is the one that passed gets a section with no hunk and
+ * reaches no part.
  */
-export function withPassDiffs(testDiff: string, files: readonly string[], sincePass: (path: string) => string): string {
-  const read = diffHunks(testDiff);
+export function withPassDiffs(diff: string, files: readonly string[], sincePass: (path: string) => string): string {
+  const read = diffHunks(diff);
   const added = files.filter((path) => !read.has(path)).map((path) => {
-    const diff = sincePass(path);
-    return diffHunks(diff).has(path) ? diff : `diff --git a/${path} b/${path}\n--- a/${path}\n+++ b/${path}\n`;
+    const own = sincePass(path);
+    return diffHunks(own).has(path) ? own : `diff --git a/${path} b/${path}\n--- a/${path}\n+++ b/${path}\n`;
   });
-  return [testDiff, ...added].filter(Boolean).map((each) => each.endsWith("\n") ? each : `${each}\n`).join("");
+  return [diff, ...added].filter(Boolean).map((each) => each.endsWith("\n") ? each : `${each}\n`).join("");
+}
+
+/** A version of the change: its commit, and the commit its edit is read from, its merge point with its base. */
+export type ChangeVersion = { point: string; head: string };
+
+/**
+ * The edits the change made since its last pass: the files they reach, and those files' zero-context diff, which holds
+ * the lines an edit left and the ones it came to. Git merges the passed edit onto the current merge point, as bringing
+ * the branch up to date does, so what differs from the result is the change's own, wherever main moved the lines around
+ * it. Where main changed the same lines, git cannot say where the edit belongs. Such a file is compared by its lines
+ * instead (ownEdits, sinceDiff), unless one of its own lines is gone from the place it passed at: neither comparison
+ * shows a place, so the file is then read from its passed text, and main's lines at that spot count with it.
+ */
+export function editsSince(
+  git: (args: string[]) => string, pass: ChangeVersion, now: ChangeVersion,
+): { files: string[]; diff: (files: readonly string[]) => string } {
+  const merged = (...options: string[]) => {
+    let output: string;
+    try {
+      output = git(["merge-tree", "--write-tree", "--no-messages", "--name-only", "-z", ...options,
+        `--merge-base=${pass.point}`, pass.head, now.point]);
+    } catch (error) {
+      // Status 1 is a merge with conflicts, which still writes its tree and names their files.
+      const { status, stdout } = error as { status?: number; stdout?: string };
+      if (status !== 1 || !stdout) throw error;
+      output = stdout;
+    }
+    const [tree, ...conflicts] = output.split("\0").filter(Boolean);
+    return { tree: tree!, conflicts };
+  };
+  const clean = merged();
+  const conflicts = new Set(clean.conflicts);
+  // The passed text stands wherever it conflicts, so every line that left it shows.
+  const { tree } = conflicts.size ? merged("-X", "ours") : clean;
+  const edits = (from: string, to: string, files: Iterable<string>, ...options: string[]) => {
+    const paths = [...files];
+    return paths.length ? git(["diff", "-U0", "--no-renames", ...options, from, to, "--", ...paths]) : "";
+  };
+  const sections = (diff: string) => new Map(diff.split(/^(?=diff --git )/m)
+    .flatMap((section) => [...fileEdits(section)].map(([path, edit]) => [path, { section, lines: edit.split("\n") }] as const)));
+
+  const passEdit = edits(pass.point, pass.head, conflicts, "--full-index");
+  const nowEdit = edits(now.point, now.head, conflicts, "--full-index");
+  const text = (commit: string, path: string) => { try { return git(["show", `${commit}:${path}`]); } catch { return ""; } };
+  const sides = ({ point, head }: ChangeVersion, path: string) => ({ before: text(point, path), after: text(head, path) });
+  const read: ReadSides = (path) => ({ since: sides(pass, path), now: sides(now, path) });
+  const passed = sections(passEdit);
+  const left = new Set([...sections(edits(tree, now.head, conflicts))].filter(([path, { lines }]) => {
+    const own = new Set(passed.get(path)?.lines.filter((line) => /^[+-]/.test(line)));
+    return lines.some((line) => own.has(line.replace(/^[+-]/, (sign) => sign === "+" ? "-" : "+")));
+  }).map(([path]) => path));
+
+  const byLines = new Set(ownEdits(passEdit, nowEdit, read).filter((path) => !left.has(path)));
+  const byPlace = git(["diff", "--name-only", "-z", "--no-renames", tree, now.head, "--"]).split("\0")
+    .filter((path) => path && (!conflicts.has(path) || left.has(path)));
+  return {
+    files: [...byPlace, ...byLines].sort(),
+    diff: (files) => {
+      const lines = files.filter((path) => byLines.has(path));
+      const placed = sections(edits(tree, now.head, files.filter((path) => !byLines.has(path))));
+      return withPassDiffs(sinceDiff(edits(now.point, now.head, lines), passEdit, nowEdit, read), files,
+        (path) => placed.get(path)?.section ?? "");
+    },
+  };
 }
 
 function main(): void {
@@ -1400,26 +1462,15 @@ function main(): void {
     } catch { /* An unreadable comparison must not silently omit the gate. */ }
     // INF-4071: after a pass, only the files the change's own edits since that version reach count; the others keep
     // the earlier pass as their proof. A last pass that cannot be read leaves the whole change counted.
-    let since: { commit: string; files: string[]; batch?: string; passEdit: string; nowEdit: string; read: ReadSides } | undefined;
+    let since: { commit: string; batch?: string } & ReturnType<typeof editsSince> | undefined;
     if (sinceCommit && paths) {
       try {
-        const edit = (from: string, to: string) => git(["diff", "-U0", "--full-index", "--no-renames", `${from}...${to}`, "--"]);
         const last = batchBase(requestBase(readable.base, sinceCommit, git).base, sinceCommit, git, earlier);
         if (last.batch) console.error(`The earlier version ${sinceCommit} was built on the batch version ${last.batch}; reading its edit from it.`);
-        const passEdit = edit(last.base, sinceCommit);
-        const nowEdit = edit(base.base, values.head);
-        // An edit's merge point is the one `from...to` reads; a side with no such file has no text.
-        const sides = (from: string, to: string) => {
-          const point = git(["merge-base", from, to]).trim();
-          const text = (commit: string, path: string) => { try { return git(["show", `${commit}:${path}`]); } catch { return ""; } };
-          return (path: string) => ({ before: text(point, path), after: text(to, path) });
-        };
-        const atPass = sides(last.base, sinceCommit);
-        const atHead = sides(base.base, values.head);
-        const read: ReadSides = (path) => ({ since: atPass(path), now: atHead(path) });
-        const files = ownEdits(passEdit, nowEdit, read);
-        since = { commit: sinceCommit, files, passEdit, nowEdit, read, ...(last.batch ? { batch: last.batch } : {}) };
-        paths = files;
+        const version = (from: string, head: string) => ({ point: git(["merge-base", from, head]).trim(), head });
+        since = { commit: sinceCommit, ...(last.batch ? { batch: last.batch } : {}),
+          ...editsSince(git, version(last.base, sinceCommit), version(base.base, values.head)) };
+        paths = since.files;
       } catch {
         console.error(`Phone version ${sinceCommit} could not be read; comparing the whole change with ${base.base}.`);
       }
@@ -1428,12 +1479,10 @@ function main(): void {
     const macTests = PHONE_PARTS.flatMap((part) => "mac" in part && part.mac ? [suiteFile(part)!] : []);
     const testSpec = since ? since.files.filter((path) => path.startsWith(UI_TESTS) || hostedTest(path)) : [UI_TESTS, APP_TESTS, ...macTests];
     // Fix 4 of the daily velocity review (the captain's "compare words and test edits only since that pass"): after a
-    // pass, the words, generated-file and test readers read only the change's own edits since it (sinceDiff), so an edit
-    // the pass already proved reaches no part again.
-    const changeDiff = (files: string[]) => {
-      const diff = git(["diff", "-U0", "--no-renames", range, "--", ...files]);
-      return since ? sinceDiff(diff, since.passEdit, since.nowEdit, since.read) : diff;
-    };
+    // pass, the words, generated-file and test readers read only the change's own edits since it (editsSince), so an
+    // edit the pass already proved reaches no part again.
+    const changeDiff = (files: string[]) =>
+      since ? since.diff(files) : git(["diff", "-U0", "--no-renames", range, "--", ...files]);
     let generatedDiff: string | undefined;
     if (paths?.includes(GENERATED_CONTRACT)) {
       try {
@@ -1449,10 +1498,6 @@ function main(): void {
       let testDiff: string | undefined;
       try {
         testDiff = testSpec.length ? changeDiff(testSpec) : "";
-        if (since && testSpec.length) {
-          const pass = since.commit;
-          testDiff = withPassDiffs(testDiff, testSpec, (path) => git(["diff", "-U0", "--no-renames", pass, values.head, "--", path]));
-        }
       } catch { /* Counted as every part edited. */ }
       const generated = new Map<string, string[] | undefined>();
       const changedGenerated = partInputs.filter((path) =>

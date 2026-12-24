@@ -3,7 +3,17 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
-import { before, diffHunks, ownEdits, sinceDiff } from "../scripts/affected-phone";
+import {
+  before,
+  diffHunks,
+  editsSince,
+  GENERATED_CONTRACT,
+  ownEdits,
+  type PartTable,
+  partReach,
+  sinceDiff,
+  UI_TESTS,
+} from "../scripts/affected-phone";
 
 // Five times the fastest of five runs on a Mac, 1.3 s, for sixty cases each diffed three times by git
 // (docs/test-cohorts.md, "Budgets").
@@ -328,5 +338,177 @@ describe("an edit read at its pass and after the branch was brought up to date",
     expect([traded.length, stayed.length]).toEqual([3 ** 4 * 2 * 2, 3 ** 4 * 2 * 2]);
     expect(kept(traded).filter((lines) => !/x.*y|y.*x/.test(lines))).toEqual([]);
     expect(kept(stayed).filter((lines) => lines !== "n")).toEqual([]);
+  });
+});
+
+// INF-17506's goal: "After a pass, a phone request also checks the parts whose test, words or generated lines the change
+// took its own edit away from, or moved it to, since that pass." docs/testing.md, "The phone check on request": main's
+// newer changes count for nothing.
+describe("the edits a change made since its pass, wherever they stand", () => {
+  type Files = Record<string, string>;
+  type Versions = { passPoint: Files; pass: Files; nowPoint: Files; now: Files };
+  /** The chooser's reading of the change's edits since its pass, each version a commit of its own files. */
+  const readSince = (versions: Versions) => {
+    const folder = mkdtempSync(join(tmpdir(), "phone-edits-since-"));
+    onTestFinished(() => rmSync(folder, { recursive: true, force: true }));
+    const git = (args: string[], input = "") =>
+      execFileSync("git", args, {
+        cwd: folder,
+        encoding: "utf8",
+        input,
+        maxBuffer: 64 * 1024 * 1024,
+        stdio: ["pipe", "pipe", "pipe"],
+      });
+    const data = (text: string) => `data ${Buffer.byteLength(text)}\n${text}\n`;
+    git(["init", "--quiet"]);
+    git(
+      ["fast-import", "--quiet"],
+      Object.entries(versions)
+        .map(([name, files]) =>
+          [
+            `commit refs/heads/${name}\ncommitter Test <test@example.invalid> 0 +0000\n${data("")}`,
+            ...Object.entries(files).map(
+              ([path, text]) => `M 100644 inline ${path}\n${data(text)}`,
+            ),
+          ].join(""),
+        )
+        .join(""),
+    );
+    return editsSince(
+      git,
+      { point: "passPoint", head: "pass" },
+      { point: "nowPoint", head: "now" },
+    );
+  };
+
+  // Formal verification, bounded: every file of three tests alike but for their names, where each test's own lines at
+  // the pass and now are each one of three states, and main adds no line since the pass or one of its own to the first
+  // test. Git merges and draws each file, and the chooser's own test reader names the tests, as in a request.
+  describe("in every small test file", () => {
+    const tests = ["testA", "testB", "testC"];
+    const parts: PartTable = [...tests, "testRest"].map((test) => ({ name: test, test }));
+    // The change leaves a test's one line of main's as it is, adds a line of its own above it, or removes it. Its line
+    // in the first two tests is the same, so an edit that left one for the other moved.
+    const states = ["kept", "added", "removed"] as const;
+    type State = (typeof states)[number];
+    /** Where main's new line stands: past a line the change never edits, or right at the change's own edit. */
+    type Main = "nowhere" | "apart" | "above" | "below";
+    type Case = { pass: State[]; now: State[] };
+
+    const file = (own: State[], main: Main) => {
+      const body = (state: State, at: number) => {
+        const mains = (place: Main) => (at === 0 && main === place ? ["log()"] : []);
+        const edited = {
+          kept: ["tap()"],
+          added: [at === 2 ? "newer()" : "own()", "tap()"],
+          removed: [],
+        }[state];
+        return [
+          ...mains("apart"),
+          "open()",
+          ...mains("above"),
+          ...edited,
+          ...mains("below"),
+          "close()",
+        ];
+      };
+      return [
+        "extension PhoneJourney {",
+        ...own.flatMap((state, at) => [
+          `    func ${tests[at]}() {`,
+          ...body(state, at).map((line) => `        ${line}`),
+          "    }",
+          "",
+        ]),
+        "}",
+        "",
+      ].join("\n");
+    };
+    const files = states.flatMap((a) => states.flatMap((b) => states.map((c) => [a, b, c])));
+    const cases: Case[] = files.flatMap((pass) => files.map((now) => ({ pass, now })));
+    /** The tests whose own lines now are not the ones that passed. */
+    const differing = ({ pass, now }: Case) => tests.filter((_, at) => pass[at] !== now[at]);
+
+    /** Each case with the tests the chooser reads as edited since the pass. */
+    const checked = (main: Main) => {
+      const path = (at: number) => `${UI_TESTS}Case${at}.swift`;
+      const version = (text: (each: Case) => string): Files =>
+        Object.fromEntries(cases.map((each, at) => [path(at), text(each)]));
+      const untouched: State[] = ["kept", "kept", "kept"];
+      const versions = {
+        passPoint: version(() => file(untouched, "nowhere")),
+        pass: version(({ pass }) => file(pass, "nowhere")),
+        nowPoint: version(() => file(untouched, main)),
+        now: version(({ now }) => file(now, main)),
+      };
+      const since = readSince(versions);
+      const diffs = new Map(
+        since
+          .diff(since.files)
+          .split(/^(?=diff --git )/m)
+          .map((section) => [/^diff --git a\/(\S+)/.exec(section)?.[1], section]),
+      );
+      const counted = new Set(since.files);
+      return cases.map((each, at) => {
+        const own = path(at);
+        const read = counted.has(own)
+          ? partReach([own], diffs.get(own), [own], () => versions.now[own], parts)
+          : [];
+        const found = read.filter(({ distance }) => distance === 0).map(({ part }) => part);
+        return { ...each, found };
+      });
+    };
+
+    it.each(["nowhere", "apart"] as const)(
+      "checks exactly the tests whose own lines differ, main's new line %s",
+      (main) => {
+        const read = checked(main);
+        expect(read).toHaveLength(27 ** 2);
+        expect(read.filter((each) => `${each.found}` !== `${differing(each)}`)).toEqual([]);
+      },
+    );
+
+    // Git cannot merge such an edit, so a test whose own lines are as they passed may be checked beside one that differs.
+    it.each(["above", "below"] as const)(
+      "checks every test whose own lines differ, and none when none do, main's new line right %s an edit",
+      (main) => {
+        const read = checked(main);
+        expect(read).toHaveLength(27 ** 2);
+        const missed = read.filter((each) =>
+          differing(each).some((test) => !each.found.includes(test)),
+        );
+        expect(missed).toEqual([]);
+        expect(read.filter((each) => !differing(each).length && each.found.length)).toEqual([]);
+      },
+    );
+  });
+
+  it.each([
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings",
+    GENERATED_CONTRACT,
+  ])("reads the line an edit was undone at beside one that stays, in %s", (path) => {
+    const main = readFileSync(path, "utf8").split("\n");
+    // Lines of the real file, far enough apart that git draws each edit alone.
+    const [undone, stays, newer, mains, taken] = [10, 20, 30, 40, 50] as const;
+    const edited = (at: number[]) =>
+      main.map((line, index) => (at.includes(index) ? `${line} // edited` : line)).join("\n");
+    const { files, diff } = readSince({
+      passPoint: { [path]: edited([]) },
+      pass: { [path]: edited([undone, stays, taken]) },
+      // Main made an edit of its own since the pass, and took one of the change's.
+      nowPoint: { [path]: edited([mains, taken]) },
+      now: { [path]: edited([stays, newer, mains, taken]) },
+    });
+    expect(files).toEqual([path]);
+    expect(
+      diff(files)
+        .split("\n")
+        .filter((line) => /^[+-](?![+-]{2} )/.test(line)),
+    ).toEqual([
+      `-${main[undone]} // edited`,
+      `+${main[undone]}`,
+      `-${main[newer]}`,
+      `+${main[newer]} // edited`,
+    ]);
   });
 });
