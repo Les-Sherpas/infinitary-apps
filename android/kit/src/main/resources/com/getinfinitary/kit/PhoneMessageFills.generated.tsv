@@ -1449,11 +1449,41 @@ commandMoveRight
 commandMoveRightWords		
 commandMoveUp		
 commandMoveUpWords		
+commandNoticeCopy		
 commandNoticeMacLogUnreadable		
 commandNoticeMacNeverRan		
 commandNoticeMacReason	reason	
 commandNoticeNotAnsweringRetry		
+commandNoticePrivacy		
+commandNoticeRepeat		
+commandNoticeReport		
+commandNoticeRestart		
+commandNoticeStartHere		
+commandNoticeStarting		
+commandNoticeStep	count,index,step	
+commandNoticeStepAccountWarm		
+commandNoticeStepConnected		
+commandNoticeStepCrewPlugins		
+commandNoticeStepDatabaseOpen		
+commandNoticeStepDevices		
+commandNoticeStepDoor		
+commandNoticeStepFirstmateWiring		
+commandNoticeStepForges		
+commandNoticeStepLaunch		
+commandNoticeStepLocalOrchestrator		
+commandNoticeStepPersonalWorkspace		
+commandNoticeStepPiAccounts		
+commandNoticeStepProjects		
+commandNoticeStepSavedDataCheck		
+commandNoticeStepSettingsRunbooks		
+commandNoticeStepShellPath		
+commandNoticeStepStoresQuota		
+commandNoticeStepTaskChannel		
 commandNoticeStopping		
+commandNoticeTime	seconds,total	
+commandNoticeTitle		
+commandNoticeUnreachable		
+commandNoticeWait		
 commandNoticeWindowCrashed		
 commandNoticeWindowNotAnswering		
 commandNoticeWindowRestarting		

@@ -93,6 +93,7 @@ export type RunHold = {
 export class RunLife {
   /** This run as its record names it, for its local door to name it too; none without a command. */
   ownRun: LocalDoorRun | undefined;
+  progress?: (step: import("@shared/startStep").StartStep) => void;
   /** Asks the run to stop: nothing until it holds the folder (`hold`). */
   stop: () => void = () => {};
   /** Whether the run was asked to stop, which then alone ends it (`stop`). */
@@ -235,6 +236,9 @@ export class RunLife {
             noteRecovers = note;
           }
         : undefined,
+      (record) => {
+        this.progress = record;
+      },
     );
     leaveRun = (end) => {
       try {
