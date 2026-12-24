@@ -2999,6 +2999,20 @@
       <string>還有 %1$ld 項。</string>
     </dict>
   </dict>
+  <key>refuseNoCardInThisProjectIsPutAside</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>此專案中沒有放到一旁的卡片；其他專案中有 %1$ld 張卡片放到一旁</string>
+    </dict>
+  </dict>
   <key>secretsAllowShort</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

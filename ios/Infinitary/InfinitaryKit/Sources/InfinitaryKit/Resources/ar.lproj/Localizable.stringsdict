@@ -5139,6 +5139,30 @@
       <string>و%1$ld أخرى.</string>
     </dict>
   </dict>
+  <key>refuseNoCardInThisProjectIsPutAside</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$ld</string>
+      <key>one</key>
+      <string>لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$ld</string>
+      <key>two</key>
+      <string>لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$ld</string>
+      <key>few</key>
+      <string>لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$ld</string>
+      <key>many</key>
+      <string>لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$ld</string>
+      <key>other</key>
+      <string>لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$ld</string>
+    </dict>
+  </dict>
   <key>secretsAllowShort</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

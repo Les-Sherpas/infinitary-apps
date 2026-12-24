@@ -6855,6 +6855,14 @@
     <string name="refuseFirstMateShownNow">إنه معروض الآن</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة</string>
     <string name="refuseNoCallIsOn">لا توجد مكالمة جارية</string>
+    <plurals name="refuseNoCardInThisProjectIsPutAside">
+        <item quantity="zero">لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$s</item>
+        <item quantity="one">لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$s</item>
+        <item quantity="two">لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$s</item>
+        <item quantity="few">لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$s</item>
+        <item quantity="many">لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$s</item>
+        <item quantity="other">لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: %1$s</item>
+    </plurals>
     <string name="refuseNoCardIsShown">لا توجد بطاقة معروضة</string>
     <string name="refuseNoCardIsShownOrPutAside">لا توجد بطاقة معروضة أو موضوعة جانبًا</string>
     <string name="refuseNoCardThreadIsReadAboveIts">لا توجد سلسلة بطاقة مقروءة حتى ما قبل أحدث رسائلها</string>

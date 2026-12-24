@@ -5999,6 +5999,10 @@
     <string name="refuseFirstMateShownNow">It is shown now</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary could not confirm how this copy was installed</string>
     <string name="refuseNoCallIsOn">No call is on</string>
+    <plurals name="refuseNoCardInThisProjectIsPutAside">
+        <item quantity="one">No card in this project is put aside; %1$s is put aside in another project</item>
+        <item quantity="other">No card in this project is put aside; %1$s are put aside in other projects</item>
+    </plurals>
     <string name="refuseNoCardIsShown">No card is shown</string>
     <string name="refuseNoCardIsShownOrPutAside">No card is shown or put aside</string>
     <string name="refuseNoCardThreadIsReadAboveIts">No card thread is read above its latest message</string>
