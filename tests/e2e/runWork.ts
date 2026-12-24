@@ -22,6 +22,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { forwardSocket, type SocketForward } from "../helpers/socketForward";
 import type { SshServer } from "../helpers/sshServer";
 import { trackChildTree } from "../helpers/stopChildTree";
+import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { builtAppDir, packagedEntry } from "./launch";
 import { appThreads } from "./launchDiagnostics";
 import { signedInClaudeHome, writeMockClaudeClient } from "./mockClaudeClient";
@@ -39,6 +40,14 @@ import { writeWorkServiceManager } from "./workFixtures";
 
 export const ME = { name: userInfo().username, uid: process.getuid?.() ?? 0 };
 export const THIS_MAC = { thisMac: true, host: "127.0.0.1" };
+
+/**
+ * How long a run the test just started has to say whether its home is in
+ * reach. The built app's own start comes before the first contact: on a
+ * GitHub Linux runner whose other journeys were starting theirs it took 4.3 to
+ * 4.6 s, which left `expect`'s 5 s nothing for the contact (INF-16209).
+ */
+export const RUN_START_TIMEOUT_MS = 10_000 + FIRST_CONTACT_TIMEOUT_MS;
 
 export const standIn = (async (channel) => {
   throw new Error(`Rejected ${channel}`);
