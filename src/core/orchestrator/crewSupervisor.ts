@@ -1229,7 +1229,8 @@ export class CrewSupervisor {
   ): string {
     // A decision its crewmate withdraws ends with none of its actions
     // chosen; the turn's report wake names it (INF-2828). close throws on
-    // every refusal, so a returned close withdrew this card.
+    // every refusal, and a card already closed is not among the open cards
+    // read here, so a returned close of an open card withdrew it.
     const author = actor.kind === "crewmate" ? actor.taskId : undefined;
     const id = cardId.trim();
     const card = author ? this.cards.get(id) : undefined;
