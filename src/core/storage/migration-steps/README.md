@@ -12,6 +12,7 @@ This README is not a step.
    export const migration: Migration = (db) => addColumn(db, "schedules", "event_read_yes", "TEXT");
    ```
 
+   SQL typed in the file takes an `i18n-exempt: SQL, never shown` comment on the line above it, since the raw-words check reads it as words a person sees.
 3. Run `node scripts/migration-order.ts --write` and commit `../migrationOrder.generated.ts` with it, never editing that file by hand.
 4. Say how the saved data stays readable in a file of its own in `docs/saved-data/`.
 
