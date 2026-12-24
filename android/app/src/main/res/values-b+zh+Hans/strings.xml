@@ -9359,6 +9359,9 @@
     <string name="shellProjectMoreMenu">更多项目</string>
     <string name="shellProjectPillWords">%2$s · %3$s 个等你处理 · %4$s 个进行中 · %1$s 个空闲</string>
     <string name="shellProjectShowAll">显示所有项目</string>
+    <plurals name="shellProjectWaitingElsewhere">
+        <item quantity="other">其他项目有 %1$s 个等你处理</item>
+    </plurals>
     <string name="shellPromptCheckConnection">请先检查你的连接</string>
     <string name="shellPromptConnectFirst">请先连接一个订阅</string>
     <string name="shellPromptFirstTask">给你的大副一个任务</string>

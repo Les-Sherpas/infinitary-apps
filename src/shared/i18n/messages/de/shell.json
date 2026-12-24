@@ -125,6 +125,11 @@
   "shellProjectMoreMenu": "Weitere Projekte",
   "shellProjectPillWords": "{name} · {waiting} warten auf dich · {working} in Arbeit · {idle} im Leerlauf",
   "shellProjectShowAll": "Alle Projekte anzeigen",
+  "shellProjectWaitingElsewhere": {
+    "plural": "count",
+    "one": "{count} wartet anderswo",
+    "other": "{count} warten anderswo"
+  },
   "shellPromptCheckConnection": "prüf zuerst deine Verbindung",
   "shellPromptConnectFirst": "verbinde zuerst ein Abo",
   "shellPromptFirstTask": "gib deinem ersten Offizier eine Aufgabe",

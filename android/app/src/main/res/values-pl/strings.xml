@@ -10241,6 +10241,12 @@
     <string name="shellProjectMoreMenu">Więcej projektów</string>
     <string name="shellProjectPillWords">%2$s · czeka na ciebie: %3$s · pracuje: %4$s · bezczynne: %1$s</string>
     <string name="shellProjectShowAll">Pokaż wszystkie projekty</string>
+    <plurals name="shellProjectWaitingElsewhere">
+        <item quantity="one">%1$s czeka gdzie indziej</item>
+        <item quantity="few">%1$s czekają gdzie indziej</item>
+        <item quantity="many">%1$s czeka gdzie indziej</item>
+        <item quantity="other">%1$s czeka gdzie indziej</item>
+    </plurals>
     <string name="shellPromptCheckConnection">najpierw sprawdź połączenie</string>
     <string name="shellPromptConnectFirst">najpierw połącz subskrypcję</string>
     <string name="shellPromptFirstTask">daj zadanie swojemu pierwszemu oficerowi</string>
