@@ -71,7 +71,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * instead, so it names nothing, as a watch on a Mac may for a second or
  * more after a write.
  */
-const watching = vi.hoisted(() => ({ silent: null as string | null }));
+const watching = vi.hoisted(() => ({
+  silent: null as string | null,
+  /** Each folder the main thread watched recursively. */
+  recursiveHere: [] as string[],
+}));
 
 /**
  * While `seen` is set, it hears each path the main thread measures. The
@@ -82,8 +86,17 @@ const measuring = vi.hoisted(() => ({ seen: null as ((path: string) => void) | n
 
 vi.mock("node:fs", async (load) => {
   const actual = await load<typeof import("node:fs")>();
-  const watch = ((path: PathLike, ...rest: unknown[]) =>
-    Reflect.apply(actual.watch, actual, [watching.silent ?? path, ...rest])) as typeof actual.watch;
+  const watch = ((path: PathLike, ...rest: unknown[]) => {
+    const options = rest[0];
+    if (
+      typeof options === "object" &&
+      options !== null &&
+      "recursive" in options &&
+      options.recursive
+    )
+      watching.recursiveHere.push(String(path));
+    return Reflect.apply(actual.watch, actual, [watching.silent ?? path, ...rest]);
+  }) as typeof actual.watch;
   const lstatSync = ((path: PathLike, ...rest: unknown[]) => {
     measuring.seen?.(String(path));
     return Reflect.apply(actual.lstatSync, actual, [path, ...rest]);
@@ -107,6 +120,7 @@ const opened: { close: () => void }[] = [];
 afterEach(() => {
   for (const each of opened.splice(0).reverse()) each.close();
   watching.silent = null;
+  watching.recursiveHere = [];
   measuring.seen = null;
 });
 
@@ -175,7 +189,13 @@ function stream(
   computers: Computer[],
   takeOver?: Pick<
     StandbyStreamHost,
-    "speaksTakeOver" | "homeFacts" | "nameOf" | "addressesChanged" | "walkSliceMs" | "step"
+    | "speaksTakeOver"
+    | "homeFacts"
+    | "nameOf"
+    | "addressesChanged"
+    | "walkSliceMs"
+    | "step"
+    | "watchApart"
   >,
 ) {
   const listeners = new Set<(deviceId: string) => void>();
@@ -245,6 +265,8 @@ function stream(
       views = next;
     },
     log: (line) => process.env.STANDBY_DEBUG && console.log(line),
+    // The record's thread of watches loads its own `node:fs`, which `unwatched` never reaches, so it runs only where a test asks for it.
+    watchApart: false,
     ...takeOver,
   });
   opened.push({ close: () => s.dispose() });
@@ -791,6 +813,28 @@ describe("listing the record without holding the home", () => {
 // INF-13481's approved plan: "Keep the 60 s rhythm, starting the next look
 // only after the last one ends". A look over a large record took longer
 // than the minute between looks, so looks ran back to back.
+describe("the record's watch on a thread of its own", () => {
+  // Outside issue #1697: on a Linux home, Node's recursive watch on the main
+  // thread held it for minutes when a large task folder was removed, and
+  // every device's link dropped.
+  it("names a task's new evidence to a copy with no look over, while the main thread watches no folder recursively", async () => {
+    const at = home();
+    const one = computer("one");
+    const { s, state } = stream(at, [one], { watchApart: true });
+    s.start();
+    s.name("one", true);
+    await until(() => state("one")?.state === "in-sync", "in sync");
+
+    mkdirSync(join(at.userData, "crewmates", "t1", "evidence"), { recursive: true });
+    writeFileSync(join(at.userData, "crewmates", "t1", "evidence", "run.log"), "ok\n");
+    await until(
+      () => existsSync(join(copyOf(one), "crewmates", "t1", "evidence", "run.log")),
+      "the evidence on the copy",
+    );
+    expect(watching.recursiveHere).toEqual([]);
+  });
+});
+
 describe("the minute between looks over the record", () => {
   it("starts the next look a minute after the last one ended, never while one runs", async () => {
     const MINUTE = 60_000;
