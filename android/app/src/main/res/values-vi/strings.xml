@@ -2373,9 +2373,18 @@
     <string name="feedAnswered">Đã trả lời</string>
     <string name="feedAnsweredWith">Đã trả lời: %1$s</string>
     <string name="feedAsksFirst">hỏi trước</string>
+    <plurals name="feedBatchAnswerSendBack">
+        <item quantity="other">đã gửi trả lại %1$s thay đổi của lô đang tạm giữ</item>
+    </plurals>
+    <string name="feedBatchAnswerTryAgain">đã yêu cầu thử lại lô đang tạm giữ</string>
     <string name="feedBatchBlocked">%3$s: %1$s đã đạt các kiểm tra, nhưng %2$s đang tạm giữ vì cần rà soát bắt buộc hoặc một quy tắc khác trên nhánh chính. Lô sẽ được gộp khi quy tắc đó cho phép.</string>
     <string name="feedBatchBlockedHost">%2$s: %1$s đã đạt các kiểm tra, nhưng máy chủ dự án đang tạm giữ vì cần rà soát bắt buộc hoặc một quy tắc khác trên nhánh chính. Lô sẽ được gộp khi quy tắc đó cho phép.</string>
     <string name="feedBatchChecksNotCancelled">%3$s: %2$s đã dừng, nhưng các kiểm tra vẫn đang chạy cho lô này không được hủy tại nơi lưu trữ dự án, nên chúng sẽ chạy cho đến khi xong: %1$s</string>
+    <string name="feedBatchControlPause">đã tạm dừng các lô mới của %1$s</string>
+    <string name="feedBatchControlResume">đã tiếp tục các lô mới của %1$s</string>
+    <string name="feedBatchControlStartNow">đã bắt đầu ngay lô tiếp theo của %1$s</string>
+    <string name="feedBatchControlStop">đã dừng lô #%1$s của %2$s; các thay đổi của lô quay lại hàng chờ, tạm dừng</string>
+    <string name="feedBatchControlStopOpen">đã dừng lô đang mở của %1$s; các thay đổi của lô quay lại hàng chờ, tạm dừng</string>
     <string name="feedBatchCreditMissing">%2$s: “%3$s” đã được gộp, nhưng commit của nó không còn ghi nhận %1$s.</string>
     <string name="feedBatchFixClosed">%2$s: %1$s vẫn đang tạm giữ vì tác vụ sửa chữa mà lô chờ đã đóng trước khi bản sửa được duyệt. Một bản sửa chữa khác, hoặc nhấn Thử lại, sẽ kết thúc việc tạm giữ.</string>
     <plurals name="feedBatchFormedMany">

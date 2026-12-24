@@ -1411,6 +1411,22 @@
       <string>%1$ld projects</string>
     </dict>
   </dict>
+  <key>feedBatchAnswerSendBack</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>sent %1$ld of the held batch's changes back</string>
+      <key>other</key>
+      <string>sent %1$ld of the held batch's changes back</string>
+    </dict>
+  </dict>
   <key>feedBatchFormedMany</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

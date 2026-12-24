@@ -2106,9 +2106,15 @@
 "feedAnswered" = "Odpowiedziano";
 "feedAnsweredWith" = "Odpowiedziano: %1$@";
 "feedAsksFirst" = "najpierw pyta";
+"feedBatchAnswerTryAgain" = "poproszono o ponowną próbę wstrzymanego pakietu";
 "feedBatchBlocked" = "%3$@: pakiet %1$@ ma zaliczone kontrole, ale %2$@ blokuje go z powodu wymaganej recenzji lub innej reguły gałęzi głównej. Zostanie scalony, gdy tylko ta reguła go przepuści.";
 "feedBatchBlockedHost" = "%2$@: pakiet %1$@ ma zaliczone kontrole, ale hosting projektu blokuje go z powodu wymaganej recenzji lub innej reguły gałęzi głównej. Zostanie scalony, gdy tylko ta reguła go przepuści.";
 "feedBatchChecksNotCancelled" = "%3$@: pakiet %2$@ przerwano, ale trwających jeszcze kontroli nie anulowano tam, gdzie znajduje się projekt, więc będą działać do końca: %1$@";
+"feedBatchControlPause" = "zapauzowano nowe pakiety w projekcie %1$@";
+"feedBatchControlResume" = "wznowiono nowe pakiety w projekcie %1$@";
+"feedBatchControlStartNow" = "uruchomiono teraz następny pakiet w projekcie %1$@";
+"feedBatchControlStop" = "przerwano pakiet #%1$@ w projekcie %2$@; jego zmiany czekają w kolejce, na pauzie";
+"feedBatchControlStopOpen" = "przerwano otwarty pakiet w projekcie %1$@; jego zmiany czekają w kolejce, na pauzie";
 "feedBatchCreditMissing" = "%2$@: zmianę „%3$@” scalono, ale jej commit nie wymienia już tych osób: %1$@.";
 "feedBatchFixClosed" = "%2$@: pakiet %1$@ pozostaje wstrzymany, bo naprawa, na którą czekał, została zamknięta przed zatwierdzeniem jej poprawki. Blokadę zakończy poprawka z innej naprawy albo „Spróbuj ponownie”.";
 "feedBatchFormedOne" = "%2$@: zatwierdzona zmiana została wysłana jako %1$@.";

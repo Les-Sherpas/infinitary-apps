@@ -2106,9 +2106,15 @@
 "feedAnswered" = "Beantwortet";
 "feedAnsweredWith" = "Beantwortet: %1$@";
 "feedAsksFirst" = "fragt vorher";
+"feedBatchAnswerTryAgain" = "um einen neuen Versuch des angehaltenen Bündels gebeten";
 "feedBatchBlocked" = "%3$@: %1$@ hat seine Überprüfungen bestanden, und %2$@ hält ihn für ein erforderliches Review oder eine andere Regel des Hauptbranchs zurück. Er wird zusammengeführt, sobald diese Regel ihn durchlässt.";
 "feedBatchBlockedHost" = "%2$@: %1$@ hat seine Überprüfungen bestanden, und der Host des Projekts hält ihn für ein erforderliches Review oder eine andere Regel des Hauptbranchs zurück. Er wird zusammengeführt, sobald diese Regel ihn durchlässt.";
 "feedBatchChecksNotCancelled" = "%3$@: %2$@ wurde gestoppt, aber die noch laufenden Überprüfungen wurden dort, wo das Projekt liegt, nicht abgebrochen und laufen bis zu ihrem Ende weiter: %1$@";
+"feedBatchControlPause" = "neue Bündel von %1$@ pausiert";
+"feedBatchControlResume" = "neue Bündel von %1$@ fortgesetzt";
+"feedBatchControlStartNow" = "nächstes Bündel von %1$@ jetzt gestartet";
+"feedBatchControlStop" = "Bündel #%1$@ von %2$@ gestoppt; seine Änderungen warten wieder, pausiert";
+"feedBatchControlStopOpen" = "offenes Bündel von %1$@ gestoppt; seine Änderungen warten wieder, pausiert";
 "feedBatchCreditMissing" = "%2$@: „%3$@“ wurde zusammengeführt, und sein Commit nennt %1$@ nicht mehr.";
 "feedBatchFixClosed" = "%2$@: %1$@ bleibt angehalten, weil die Reparatur, auf die es wartete, geschlossen wurde, bevor ihre Korrektur bestätigt war. Die Korrektur einer anderen Reparatur oder „Erneut versuchen“ beendet das Anhalten.";
 "feedBatchFormedOne" = "%2$@: Eine bestätigte Änderung ist als %1$@ hochgegangen.";

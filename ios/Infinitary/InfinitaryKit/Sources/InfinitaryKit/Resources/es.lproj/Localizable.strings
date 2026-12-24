@@ -2106,9 +2106,15 @@
 "feedAnswered" = "Respondida";
 "feedAnsweredWith" = "Respuesta: %1$@";
 "feedAsksFirst" = "pregunta antes";
+"feedBatchAnswerTryAgain" = "se pidió volver a intentar el lote retenido";
 "feedBatchBlocked" = "%3$@: %1$@ superó sus comprobaciones, y %2$@ lo retiene por una revisión obligatoria u otra regla de la rama principal. Se fusiona en cuanto esa regla lo permita.";
 "feedBatchBlockedHost" = "%2$@: %1$@ superó sus comprobaciones, y el sitio que aloja el proyecto lo retiene por una revisión obligatoria u otra regla de la rama principal. Se fusiona en cuanto esa regla lo permita.";
 "feedBatchChecksNotCancelled" = "%3$@: %2$@ se detuvo, pero las comprobaciones que seguían en marcha no se cancelaron donde vive el proyecto, así que siguen hasta terminar: %1$@";
+"feedBatchControlPause" = "se pausaron los lotes nuevos de %1$@";
+"feedBatchControlResume" = "se reanudaron los lotes nuevos de %1$@";
+"feedBatchControlStartNow" = "se empezó ahora el siguiente lote de %1$@";
+"feedBatchControlStop" = "se detuvo el lote #%1$@ de %2$@; sus cambios vuelven a la espera, en pausa";
+"feedBatchControlStopOpen" = "se detuvo el lote abierto de %1$@; sus cambios vuelven a la espera, en pausa";
 "feedBatchCreditMissing" = "%2$@: «%3$@» se fusionó, y su confirmación ya no acredita a %1$@.";
 "feedBatchFixClosed" = "%2$@: %1$@ sigue retenido porque la reparación que esperaba se cerró antes de que se aprobara su corrección. La corrección de otra reparación, o Volver a intentar, termina la retención.";
 "feedBatchFormedOne" = "%2$@: un cambio aprobado se subió como %1$@.";

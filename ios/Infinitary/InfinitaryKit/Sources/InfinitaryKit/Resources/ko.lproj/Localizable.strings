@@ -2106,9 +2106,15 @@
 "feedAnswered" = "답변함";
 "feedAnsweredWith" = "답변함: %1$@";
 "feedAsksFirst" = "먼저 물어봄";
+"feedBatchAnswerTryAgain" = "보류된 일괄 끌어오기 요청을 다시 시도하도록 요청했어요";
 "feedBatchBlocked" = "%3$@: %1$@은(는) 검사를 통과했지만, %2$@이(가) 필수 검토나 기본 분기의 다른 규칙 때문에 보류하고 있어요. 그 규칙이 허용하면 병합돼요.";
 "feedBatchBlockedHost" = "%2$@: %1$@은(는) 검사를 통과했지만, 프로젝트 호스트가 필수 검토나 기본 분기의 다른 규칙 때문에 보류하고 있어요. 그 규칙이 허용하면 병합돼요.";
 "feedBatchChecksNotCancelled" = "%3$@: %2$@을(를) 중지했지만, 실행 중인 검사를 프로젝트가 있는 곳에서 취소하지 못해 끝날 때까지 실행돼요: %1$@";
+"feedBatchControlPause" = "%1$@의 새 일괄 끌어오기 요청을 일시 정지했어요";
+"feedBatchControlResume" = "%1$@의 새 일괄 끌어오기 요청을 재개했어요";
+"feedBatchControlStartNow" = "%1$@의 다음 일괄 끌어오기 요청을 지금 시작했어요";
+"feedBatchControlStop" = "%2$@의 일괄 끌어오기 요청 #%1$@을(를) 중지했어요. 변경은 대기로 돌아가 일시 정지됐어요";
+"feedBatchControlStopOpen" = "%1$@의 열린 일괄 끌어오기 요청을 중지했어요. 변경은 대기로 돌아가 일시 정지됐어요";
 "feedBatchCreditMissing" = "%2$@: \"%3$@\"이(가) 병합됐지만, 그 커밋에 %1$@의 크레딧이 없어요.";
 "feedBatchFixClosed" = "%2$@: 기다리던 복구가 수정이 승인되기 전에 닫혀서 %1$@은(는) 계속 보류돼요. 다른 복구의 수정이나 다시 시도로 보류가 풀려요.";
 "feedBatchFormedOne" = "%2$@: 승인된 변경이 %1$@(으)로 올라갔어요.";

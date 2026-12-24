@@ -2549,9 +2549,20 @@
     <string name="feedAnswered">Respondida</string>
     <string name="feedAnsweredWith">Respuesta: %1$s</string>
     <string name="feedAsksFirst">pregunta antes</string>
+    <plurals name="feedBatchAnswerSendBack">
+        <item quantity="one">se devolvió %1$s cambio del lote retenido</item>
+        <item quantity="many">se devolvieron %1$s de cambios del lote retenido</item>
+        <item quantity="other">se devolvieron %1$s cambios del lote retenido</item>
+    </plurals>
+    <string name="feedBatchAnswerTryAgain">se pidió volver a intentar el lote retenido</string>
     <string name="feedBatchBlocked">%3$s: %1$s superó sus comprobaciones, y %2$s lo retiene por una revisión obligatoria u otra regla de la rama principal. Se fusiona en cuanto esa regla lo permita.</string>
     <string name="feedBatchBlockedHost">%2$s: %1$s superó sus comprobaciones, y el sitio que aloja el proyecto lo retiene por una revisión obligatoria u otra regla de la rama principal. Se fusiona en cuanto esa regla lo permita.</string>
     <string name="feedBatchChecksNotCancelled">%3$s: %2$s se detuvo, pero las comprobaciones que seguían en marcha no se cancelaron donde vive el proyecto, así que siguen hasta terminar: %1$s</string>
+    <string name="feedBatchControlPause">se pausaron los lotes nuevos de %1$s</string>
+    <string name="feedBatchControlResume">se reanudaron los lotes nuevos de %1$s</string>
+    <string name="feedBatchControlStartNow">se empezó ahora el siguiente lote de %1$s</string>
+    <string name="feedBatchControlStop">se detuvo el lote #%1$s de %2$s; sus cambios vuelven a la espera, en pausa</string>
+    <string name="feedBatchControlStopOpen">se detuvo el lote abierto de %1$s; sus cambios vuelven a la espera, en pausa</string>
     <string name="feedBatchCreditMissing">%2$s: «%3$s» se fusionó, y su confirmación ya no acredita a %1$s.</string>
     <string name="feedBatchFixClosed">%2$s: %1$s sigue retenido porque la reparación que esperaba se cerró antes de que se aprobara su corrección. La corrección de otra reparación, o Volver a intentar, termina la retención.</string>
     <plurals name="feedBatchFormedMany">

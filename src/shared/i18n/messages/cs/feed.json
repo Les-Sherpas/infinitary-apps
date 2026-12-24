@@ -9,9 +9,22 @@
   "feedAnswered": "Zodpovězeno",
   "feedAnsweredWith": "Zodpovězeno: {answer}",
   "feedAsksFirst": "nejdřív se zeptá",
+  "feedBatchAnswerSendBack": {
+    "plural": "count",
+    "one": "vrácena {count} změna ze zadržené dávky",
+    "few": "vráceny {count} změny ze zadržené dávky",
+    "many": "vráceno {count} změny ze zadržené dávky",
+    "other": "vráceno {count} změn ze zadržené dávky"
+  },
+  "feedBatchAnswerTryAgain": "vyžádán nový pokus o zadrženou dávku",
   "feedBatchBlocked": "{project}: dávka {label} prošla kontrolami a služba {place} ji zadržuje kvůli povinnému posouzení nebo jinému pravidlu hlavní větve. Sloučí se, jakmile ji to pravidlo pustí.",
   "feedBatchBlockedHost": "{project}: dávka {label} prošla kontrolami a hostitel projektu ji zadržuje kvůli povinnému posouzení nebo jinému pravidlu hlavní větve. Sloučí se, jakmile ji to pravidlo pustí.",
   "feedBatchChecksNotCancelled": "{project}: dávka {label} se zastavila, ale kontroly, které pro ni ještě běží, se u hostitele projektu nezrušily, takže poběží až do konce: {detail}",
+  "feedBatchControlPause": "nové dávky projektu {project} pozastaveny",
+  "feedBatchControlResume": "nové dávky projektu {project} obnoveny",
+  "feedBatchControlStartNow": "další dávka projektu {project} spuštěna hned",
+  "feedBatchControlStop": "dávka #{number} projektu {project} zastavena; její změny čekají v řadě, pozastavené",
+  "feedBatchControlStopOpen": "otevřená dávka projektu {project} zastavena; její změny čekají v řadě, pozastavené",
   "feedBatchCreditMissing": "{project}: změna „{title}“ je sloučena a její commit už jako autory neuvádí: {people}.",
   "feedBatchFixClosed": "{project}: dávka {label} zůstává zadržena, protože oprava, na kterou čekala, se uzavřela dřív, než byla její úprava schválena. Zadržení ukončí úprava z jiné opravy nebo „Zkusit znovu“.",
   "feedBatchFormedMany": {

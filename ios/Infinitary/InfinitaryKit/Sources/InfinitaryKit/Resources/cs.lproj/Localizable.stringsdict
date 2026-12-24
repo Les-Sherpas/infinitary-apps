@@ -1763,6 +1763,26 @@
       <string>%1$ld projektů</string>
     </dict>
   </dict>
+  <key>feedBatchAnswerSendBack</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>vrácena %1$ld změna ze zadržené dávky</string>
+      <key>few</key>
+      <string>vráceny %1$ld změny ze zadržené dávky</string>
+      <key>many</key>
+      <string>vráceno %1$ld změny ze zadržené dávky</string>
+      <key>other</key>
+      <string>vráceno %1$ld změn ze zadržené dávky</string>
+    </dict>
+  </dict>
   <key>feedBatchFormedMany</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

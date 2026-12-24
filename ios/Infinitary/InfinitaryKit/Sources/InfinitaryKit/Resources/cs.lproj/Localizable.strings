@@ -2106,9 +2106,15 @@
 "feedAnswered" = "Zodpovězeno";
 "feedAnsweredWith" = "Zodpovězeno: %1$@";
 "feedAsksFirst" = "nejdřív se zeptá";
+"feedBatchAnswerTryAgain" = "vyžádán nový pokus o zadrženou dávku";
 "feedBatchBlocked" = "%3$@: dávka %1$@ prošla kontrolami a služba %2$@ ji zadržuje kvůli povinnému posouzení nebo jinému pravidlu hlavní větve. Sloučí se, jakmile ji to pravidlo pustí.";
 "feedBatchBlockedHost" = "%2$@: dávka %1$@ prošla kontrolami a hostitel projektu ji zadržuje kvůli povinnému posouzení nebo jinému pravidlu hlavní větve. Sloučí se, jakmile ji to pravidlo pustí.";
 "feedBatchChecksNotCancelled" = "%3$@: dávka %2$@ se zastavila, ale kontroly, které pro ni ještě běží, se u hostitele projektu nezrušily, takže poběží až do konce: %1$@";
+"feedBatchControlPause" = "nové dávky projektu %1$@ pozastaveny";
+"feedBatchControlResume" = "nové dávky projektu %1$@ obnoveny";
+"feedBatchControlStartNow" = "další dávka projektu %1$@ spuštěna hned";
+"feedBatchControlStop" = "dávka #%1$@ projektu %2$@ zastavena; její změny čekají v řadě, pozastavené";
+"feedBatchControlStopOpen" = "otevřená dávka projektu %1$@ zastavena; její změny čekají v řadě, pozastavené";
 "feedBatchCreditMissing" = "%2$@: změna „%3$@“ je sloučena a její commit už jako autory neuvádí: %1$@.";
 "feedBatchFixClosed" = "%2$@: dávka %1$@ zůstává zadržena, protože oprava, na kterou čekala, se uzavřela dřív, než byla její úprava schválena. Zadržení ukončí úprava z jiné opravy nebo „Zkusit znovu“.";
 "feedBatchFormedOne" = "%2$@: schválená změna odešla jako %1$@.";

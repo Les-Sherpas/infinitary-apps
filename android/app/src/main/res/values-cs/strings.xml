@@ -2637,9 +2637,21 @@
     <string name="feedAnswered">Zodpovězeno</string>
     <string name="feedAnsweredWith">Zodpovězeno: %1$s</string>
     <string name="feedAsksFirst">nejdřív se zeptá</string>
+    <plurals name="feedBatchAnswerSendBack">
+        <item quantity="one">vrácena %1$s změna ze zadržené dávky</item>
+        <item quantity="few">vráceny %1$s změny ze zadržené dávky</item>
+        <item quantity="many">vráceno %1$s změny ze zadržené dávky</item>
+        <item quantity="other">vráceno %1$s změn ze zadržené dávky</item>
+    </plurals>
+    <string name="feedBatchAnswerTryAgain">vyžádán nový pokus o zadrženou dávku</string>
     <string name="feedBatchBlocked">%3$s: dávka %1$s prošla kontrolami a služba %2$s ji zadržuje kvůli povinnému posouzení nebo jinému pravidlu hlavní větve. Sloučí se, jakmile ji to pravidlo pustí.</string>
     <string name="feedBatchBlockedHost">%2$s: dávka %1$s prošla kontrolami a hostitel projektu ji zadržuje kvůli povinnému posouzení nebo jinému pravidlu hlavní větve. Sloučí se, jakmile ji to pravidlo pustí.</string>
     <string name="feedBatchChecksNotCancelled">%3$s: dávka %2$s se zastavila, ale kontroly, které pro ni ještě běží, se u hostitele projektu nezrušily, takže poběží až do konce: %1$s</string>
+    <string name="feedBatchControlPause">nové dávky projektu %1$s pozastaveny</string>
+    <string name="feedBatchControlResume">nové dávky projektu %1$s obnoveny</string>
+    <string name="feedBatchControlStartNow">další dávka projektu %1$s spuštěna hned</string>
+    <string name="feedBatchControlStop">dávka #%1$s projektu %2$s zastavena; její změny čekají v řadě, pozastavené</string>
+    <string name="feedBatchControlStopOpen">otevřená dávka projektu %1$s zastavena; její změny čekají v řadě, pozastavené</string>
     <string name="feedBatchCreditMissing">%2$s: změna „%3$s“ je sloučena a její commit už jako autory neuvádí: %1$s.</string>
     <string name="feedBatchFixClosed">%2$s: dávka %1$s zůstává zadržena, protože oprava, na kterou čekala, se uzavřela dřív, než byla její úprava schválena. Zadržení ukončí úprava z jiné opravy nebo „Zkusit znovu“.</string>
     <plurals name="feedBatchFormedMany">

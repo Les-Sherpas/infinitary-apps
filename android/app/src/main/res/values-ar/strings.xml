@@ -2813,9 +2813,23 @@
     <string name="feedAnswered">تمت الإجابة</string>
     <string name="feedAnsweredWith">الإجابة: %1$s</string>
     <string name="feedAsksFirst">يسأل أولًا</string>
+    <plurals name="feedBatchAnswerSendBack">
+        <item quantity="zero">أُرجع %1$s تغيير من الدفعة المعلّقة</item>
+        <item quantity="one">أُرجع %1$s تغيير من الدفعة المعلّقة</item>
+        <item quantity="two">أُرجع %1$s تغييران من الدفعة المعلّقة</item>
+        <item quantity="few">أُرجعت %1$s تغييرات من الدفعة المعلّقة</item>
+        <item quantity="many">أُرجع %1$s تغييرًا من الدفعة المعلّقة</item>
+        <item quantity="other">أُرجع %1$s تغيير من الدفعة المعلّقة</item>
+    </plurals>
+    <string name="feedBatchAnswerTryAgain">طُلبت إعادة محاولة الدفعة المعلّقة</string>
     <string name="feedBatchBlocked">%3$s: نجحت فحوصات الدفعة %1$s، لكن %2$s يُبقيها معلّقة بسبب مراجعة مطلوبة أو قاعدة أخرى على الفرع الرئيسي. تُدمج حالما تسمح تلك القاعدة.</string>
     <string name="feedBatchBlockedHost">%2$s: نجحت فحوصات الدفعة %1$s، لكن مستضيف المشروع يُبقيها معلّقة بسبب مراجعة مطلوبة أو قاعدة أخرى على الفرع الرئيسي. تُدمج حالما تسمح تلك القاعدة.</string>
     <string name="feedBatchChecksNotCancelled">%3$s: أُوقفت الدفعة %2$s، لكن الفحوصات التي ما زالت تعمل لم تُلغَ حيث يوجد المشروع، فستستمر حتى تنتهي: %1$s</string>
+    <string name="feedBatchControlPause">أُوقفت الدفعات الجديدة من %1$s مؤقتًا</string>
+    <string name="feedBatchControlResume">استُؤنفت الدفعات الجديدة من %1$s</string>
+    <string name="feedBatchControlStartNow">بدأت الدفعة التالية من %1$s الآن</string>
+    <string name="feedBatchControlStop">أُوقفت الدفعة #%1$s من %2$s؛ تنتظر تغييراتها في الطابور، متوقفة مؤقتًا</string>
+    <string name="feedBatchControlStopOpen">أُوقفت الدفعة المفتوحة من %1$s؛ تنتظر تغييراتها في الطابور، متوقفة مؤقتًا</string>
     <string name="feedBatchCreditMissing">%2$s: دُمج «%3$s»، لكن إيداعه لم يعد ينسب الفضل إلى %1$s.</string>
     <string name="feedBatchFixClosed">%2$s: تبقى الدفعة %1$s معلّقة لأن الإصلاح الذي كانت تنتظره أُغلق قبل الموافقة على تصحيحه. ينهي التعليق تصحيحُ إصلاح آخر أو «المحاولة مجددًا».</string>
     <plurals name="feedBatchFormedMany">

@@ -2637,9 +2637,21 @@
     <string name="feedAnswered">Ответ дан</string>
     <string name="feedAnsweredWith">Ответ: %1$s</string>
     <string name="feedAsksFirst">сначала спрашивает</string>
+    <plurals name="feedBatchAnswerSendBack">
+        <item quantity="one">%1$s изменение приостановленного пакета возвращено</item>
+        <item quantity="few">%1$s изменения приостановленного пакета возвращены</item>
+        <item quantity="many">%1$s изменений приостановленного пакета возвращено</item>
+        <item quantity="other">%1$s изменения приостановленного пакета возвращены</item>
+    </plurals>
+    <string name="feedBatchAnswerTryAgain">запрошен повтор приостановленного пакета</string>
     <string name="feedBatchBlocked">%3$s: пакет %1$s прошёл проверки, но %2$s задерживает его из-за обязательного ревью или другого правила основной ветки. Он будет слит, как только это правило его пропустит.</string>
     <string name="feedBatchBlockedHost">%2$s: пакет %1$s прошёл проверки, но хостинг проекта задерживает его из-за обязательного ревью или другого правила основной ветки. Он будет слит, как только это правило его пропустит.</string>
     <string name="feedBatchChecksNotCancelled">%3$s: пакет %2$s остановлен, но проверки, которые ещё шли для него, не отменены там, где размещён проект, поэтому они продолжатся до конца: %1$s</string>
+    <string name="feedBatchControlPause">новые пакеты проекта %1$s поставлены на паузу</string>
+    <string name="feedBatchControlResume">новые пакеты проекта %1$s возобновлены</string>
+    <string name="feedBatchControlStartNow">следующий пакет проекта %1$s запущен сейчас</string>
+    <string name="feedBatchControlStop">пакет #%1$s проекта %2$s остановлен; его изменения ждут в очереди, на паузе</string>
+    <string name="feedBatchControlStopOpen">открытый пакет проекта %1$s остановлен; его изменения ждут в очереди, на паузе</string>
     <string name="feedBatchCreditMissing">%2$s: изменение «%3$s» слито, но в его коммите больше не указаны %1$s.</string>
     <string name="feedBatchFixClosed">%2$s: пакет %1$s остаётся приостановленным: починка, которую он ждал, закрылась до того, как её исправление одобрили. Задержку снимет исправление другой починки или «Повторить».</string>
     <plurals name="feedBatchFormedMany">

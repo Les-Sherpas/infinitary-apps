@@ -2106,9 +2106,15 @@
 "feedAnswered" = "Đã trả lời";
 "feedAnsweredWith" = "Đã trả lời: %1$@";
 "feedAsksFirst" = "hỏi trước";
+"feedBatchAnswerTryAgain" = "đã yêu cầu thử lại lô đang tạm giữ";
 "feedBatchBlocked" = "%3$@: %1$@ đã đạt các kiểm tra, nhưng %2$@ đang tạm giữ vì cần rà soát bắt buộc hoặc một quy tắc khác trên nhánh chính. Lô sẽ được gộp khi quy tắc đó cho phép.";
 "feedBatchBlockedHost" = "%2$@: %1$@ đã đạt các kiểm tra, nhưng máy chủ dự án đang tạm giữ vì cần rà soát bắt buộc hoặc một quy tắc khác trên nhánh chính. Lô sẽ được gộp khi quy tắc đó cho phép.";
 "feedBatchChecksNotCancelled" = "%3$@: %2$@ đã dừng, nhưng các kiểm tra vẫn đang chạy cho lô này không được hủy tại nơi lưu trữ dự án, nên chúng sẽ chạy cho đến khi xong: %1$@";
+"feedBatchControlPause" = "đã tạm dừng các lô mới của %1$@";
+"feedBatchControlResume" = "đã tiếp tục các lô mới của %1$@";
+"feedBatchControlStartNow" = "đã bắt đầu ngay lô tiếp theo của %1$@";
+"feedBatchControlStop" = "đã dừng lô #%1$@ của %2$@; các thay đổi của lô quay lại hàng chờ, tạm dừng";
+"feedBatchControlStopOpen" = "đã dừng lô đang mở của %1$@; các thay đổi của lô quay lại hàng chờ, tạm dừng";
 "feedBatchCreditMissing" = "%2$@: “%3$@” đã được gộp, nhưng commit của nó không còn ghi nhận %1$@.";
 "feedBatchFixClosed" = "%2$@: %1$@ vẫn đang tạm giữ vì tác vụ sửa chữa mà lô chờ đã đóng trước khi bản sửa được duyệt. Một bản sửa chữa khác, hoặc nhấn Thử lại, sẽ kết thúc việc tạm giữ.";
 "feedBatchFormedOne" = "%2$@: một thay đổi đã duyệt được đưa lên thành %1$@.";

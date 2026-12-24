@@ -2637,9 +2637,21 @@
     <string name="feedAnswered">Odpowiedziano</string>
     <string name="feedAnsweredWith">Odpowiedziano: %1$s</string>
     <string name="feedAsksFirst">najpierw pyta</string>
+    <plurals name="feedBatchAnswerSendBack">
+        <item quantity="one">odesłano %1$s zmianę ze wstrzymanego pakietu</item>
+        <item quantity="few">odesłano %1$s zmiany ze wstrzymanego pakietu</item>
+        <item quantity="many">odesłano %1$s zmian ze wstrzymanego pakietu</item>
+        <item quantity="other">odesłano %1$s zmiany ze wstrzymanego pakietu</item>
+    </plurals>
+    <string name="feedBatchAnswerTryAgain">poproszono o ponowną próbę wstrzymanego pakietu</string>
     <string name="feedBatchBlocked">%3$s: pakiet %1$s ma zaliczone kontrole, ale %2$s blokuje go z powodu wymaganej recenzji lub innej reguły gałęzi głównej. Zostanie scalony, gdy tylko ta reguła go przepuści.</string>
     <string name="feedBatchBlockedHost">%2$s: pakiet %1$s ma zaliczone kontrole, ale hosting projektu blokuje go z powodu wymaganej recenzji lub innej reguły gałęzi głównej. Zostanie scalony, gdy tylko ta reguła go przepuści.</string>
     <string name="feedBatchChecksNotCancelled">%3$s: pakiet %2$s przerwano, ale trwających jeszcze kontroli nie anulowano tam, gdzie znajduje się projekt, więc będą działać do końca: %1$s</string>
+    <string name="feedBatchControlPause">zapauzowano nowe pakiety w projekcie %1$s</string>
+    <string name="feedBatchControlResume">wznowiono nowe pakiety w projekcie %1$s</string>
+    <string name="feedBatchControlStartNow">uruchomiono teraz następny pakiet w projekcie %1$s</string>
+    <string name="feedBatchControlStop">przerwano pakiet #%1$s w projekcie %2$s; jego zmiany czekają w kolejce, na pauzie</string>
+    <string name="feedBatchControlStopOpen">przerwano otwarty pakiet w projekcie %1$s; jego zmiany czekają w kolejce, na pauzie</string>
     <string name="feedBatchCreditMissing">%2$s: zmianę „%3$s” scalono, ale jej commit nie wymienia już tych osób: %1$s.</string>
     <string name="feedBatchFixClosed">%2$s: pakiet %1$s pozostaje wstrzymany, bo naprawa, na którą czekał, została zamknięta przed zatwierdzeniem jej poprawki. Blokadę zakończy poprawka z innej naprawy albo „Spróbuj ponownie”.</string>
     <plurals name="feedBatchFormedMany">

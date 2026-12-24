@@ -2106,9 +2106,15 @@
 "feedAnswered" = "Réponse donnée";
 "feedAnsweredWith" = "Réponse : %1$@";
 "feedAsksFirst" = "demande d’abord";
+"feedBatchAnswerTryAgain" = "nouvel essai du lot retenu demandé";
 "feedBatchBlocked" = "%3$@ : %1$@ a réussi ses vérifications, et %2$@ le retient pour une revue requise ou une autre règle de la branche principale. Il sera fusionné dès que cette règle le laissera passer.";
 "feedBatchBlockedHost" = "%2$@ : %1$@ a réussi ses vérifications, et l’hébergeur du projet le retient pour une revue requise ou une autre règle de la branche principale. Il sera fusionné dès que cette règle le laissera passer.";
 "feedBatchChecksNotCancelled" = "%3$@ : %2$@ a été arrêté, mais les vérifications encore en cours n’ont pas été annulées là où se trouve le projet ; elles continuent jusqu’à leur fin : %1$@";
+"feedBatchControlPause" = "nouveaux lots de %1$@ mis en pause";
+"feedBatchControlResume" = "nouveaux lots de %1$@ repris";
+"feedBatchControlStartNow" = "lot suivant de %1$@ démarré maintenant";
+"feedBatchControlStop" = "lot #%1$@ de %2$@ arrêté ; ses modifications retournent en attente, en pause";
+"feedBatchControlStopOpen" = "lot ouvert de %1$@ arrêté ; ses modifications retournent en attente, en pause";
 "feedBatchCreditMissing" = "%2$@ : « %3$@ » a été fusionnée, et son commit ne crédite plus %1$@.";
 "feedBatchFixClosed" = "%2$@ : %1$@ reste retenu, car la réparation qu’il attendait a été fermée avant l’approbation de son correctif. Le correctif d’une autre réparation, ou Réessayer, met fin à la retenue.";
 "feedBatchFormedOne" = "%2$@ : une modification approuvée est partie en tant que %1$@.";

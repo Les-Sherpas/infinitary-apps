@@ -84852,6 +84852,173 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `asks first`;
   }
+  function feedBatchAnswerSendBack(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `أُرجع ${count} تغيير من الدفعة المعلّقة`;
+          case "one":
+            return `أُرجع ${count} تغيير من الدفعة المعلّقة`;
+          case "two":
+            return `أُرجع ${count} تغييران من الدفعة المعلّقة`;
+          case "few":
+            return `أُرجعت ${count} تغييرات من الدفعة المعلّقة`;
+          case "many":
+            return `أُرجع ${count} تغييرًا من الدفعة المعلّقة`;
+          default:
+            return `أُرجع ${count} تغيير من الدفعة المعلّقة`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `vrácena ${count} změna ze zadržené dávky`;
+          case "few":
+            return `vráceny ${count} změny ze zadržené dávky`;
+          case "many":
+            return `vráceno ${count} změny ze zadržené dávky`;
+          default:
+            return `vráceno ${count} změn ze zadržené dávky`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Änderung des angehaltenen Bündels zurückgeschickt`;
+          default:
+            return `${count} Änderungen des angehaltenen Bündels zurückgeschickt`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `se devolvió ${count} cambio del lote retenido`;
+          case "many":
+            return `se devolvieron ${count} de cambios del lote retenido`;
+          default:
+            return `se devolvieron ${count} cambios del lote retenido`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} modification du lot retenu renvoyée`;
+          case "many":
+            return `${count} modifications du lot retenu renvoyées`;
+          default:
+            return `${count} modifications du lot retenu renvoyées`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `保留中の一括プルリクエストから変更を${count}件差し戻しました`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `보류된 일괄 끌어오기 요청에서 변경 ${count}개를 돌려보냈어요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `odesłano ${count} zmianę ze wstrzymanego pakietu`;
+          case "few":
+            return `odesłano ${count} zmiany ze wstrzymanego pakietu`;
+          case "many":
+            return `odesłano ${count} zmian ze wstrzymanego pakietu`;
+          default:
+            return `odesłano ${count} zmiany ze wstrzymanego pakietu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} alteração do lote retido devolvida`;
+          case "many":
+            return `${count} alterações do lote retido devolvidas`;
+          default:
+            return `${count} alterações do lote retido devolvidas`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} изменение приостановленного пакета возвращено`;
+          case "few":
+            return `${count} изменения приостановленного пакета возвращены`;
+          case "many":
+            return `${count} изменений приостановленного пакета возвращено`;
+          default:
+            return `${count} изменения приостановленного пакета возвращены`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `đã gửi trả lại ${count} thay đổi của lô đang tạm giữ`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `从暂缓的这批改动中退回了 ${count} 个改动`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `從暫緩的批次退回了 ${count} 項變更`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[šéñţ ${count} öƒ ţĥé ĥéļð ƀáţçĥ'š çĥáñĝéš ƀáçķ ~~~~~~~~~~~~~]`;
+          default:
+            return `[šéñţ ${count} öƒ ţĥé ĥéļð ƀáţçĥ'š çĥáñĝéš ƀáçķ ~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮sent ‬${count}‮ of the held batch's changes back‬`;
+          default:
+            return `‮sent ‬${count}‮ of the held batch's changes back‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `sent ${count} of the held batch's changes back`;
+      default:
+        return `sent ${count} of the held batch's changes back`;
+    }
+  }
+  function feedBatchAnswerTryAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طُلبت إعادة محاولة الدفعة المعلّقة`;
+      case "cs":
+        return `vyžádán nový pokus o zadrženou dávku`;
+      case "de":
+        return `um einen neuen Versuch des angehaltenen Bündels gebeten`;
+      case "es":
+        return `se pidió volver a intentar el lote retenido`;
+      case "fr":
+        return `nouvel essai du lot retenu demandé`;
+      case "ja":
+        return `保留中の一括プルリクエストの再試行を依頼しました`;
+      case "ko":
+        return `보류된 일괄 끌어오기 요청을 다시 시도하도록 요청했어요`;
+      case "pl":
+        return `poproszono o ponowną próbę wstrzymanego pakietu`;
+      case "pt-BR":
+        return `nova tentativa do lote retido pedida`;
+      case "ru":
+        return `запрошен повтор приостановленного пакета`;
+      case "vi":
+        return `đã yêu cầu thử lại lô đang tạm giữ`;
+      case "zh-Hans":
+        return `要求重试暂缓的这批改动`;
+      case "zh-Hant":
+        return `要求再試一次暫緩的批次`;
+      case "en-XA":
+        return `[ášķéð ƒöŕ ţĥé ĥéļð ƀáţçĥ ţö ƀé ţŕîéð áĝáîñ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮asked for the held batch to be tried again‬`;
+    }
+    return `asked for the held batch to be tried again`;
+  }
   function feedBatchBlocked(input2) {
     const label = input2.label;
     const place = input2.place;
@@ -84964,6 +85131,187 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${project}‮: ‬${label}‮ stopped, but the checks still running for it were not cancelled where the project lives, so they run until they finish: ‬${detail}`;
     }
     return `${project}: ${label} stopped, but the checks still running for it were not cancelled where the project lives, so they run until they finish: ${detail}`;
+  }
+  function feedBatchControlPause(input2) {
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقفت الدفعات الجديدة من ${project} مؤقتًا`;
+      case "cs":
+        return `nové dávky projektu ${project} pozastaveny`;
+      case "de":
+        return `neue Bündel von ${project} pausiert`;
+      case "es":
+        return `se pausaron los lotes nuevos de ${project}`;
+      case "fr":
+        return `nouveaux lots de ${project} mis en pause`;
+      case "ja":
+        return `${project} の新しい一括プルリクエストを一時停止しました`;
+      case "ko":
+        return `${project}의 새 일괄 끌어오기 요청을 일시 정지했어요`;
+      case "pl":
+        return `zapauzowano nowe pakiety w projekcie ${project}`;
+      case "pt-BR":
+        return `novos lotes de ${project} pausados`;
+      case "ru":
+        return `новые пакеты проекта ${project} поставлены на паузу`;
+      case "vi":
+        return `đã tạm dừng các lô mới của ${project}`;
+      case "zh-Hans":
+        return `暂停了 ${project} 新的一批`;
+      case "zh-Hant":
+        return `暫停了 ${project} 的新批次`;
+      case "en-XA":
+        return `[þáûšéð ñéŵ ƀáţçĥéš öƒ ${project} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮paused new batches of ‬${project}`;
+    }
+    return `paused new batches of ${project}`;
+  }
+  function feedBatchControlResume(input2) {
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استُؤنفت الدفعات الجديدة من ${project}`;
+      case "cs":
+        return `nové dávky projektu ${project} obnoveny`;
+      case "de":
+        return `neue Bündel von ${project} fortgesetzt`;
+      case "es":
+        return `se reanudaron los lotes nuevos de ${project}`;
+      case "fr":
+        return `nouveaux lots de ${project} repris`;
+      case "ja":
+        return `${project} の新しい一括プルリクエストを再開しました`;
+      case "ko":
+        return `${project}의 새 일괄 끌어오기 요청을 재개했어요`;
+      case "pl":
+        return `wznowiono nowe pakiety w projekcie ${project}`;
+      case "pt-BR":
+        return `novos lotes de ${project} retomados`;
+      case "ru":
+        return `новые пакеты проекта ${project} возобновлены`;
+      case "vi":
+        return `đã tiếp tục các lô mới của ${project}`;
+      case "zh-Hans":
+        return `恢复了 ${project} 新的一批`;
+      case "zh-Hant":
+        return `繼續了 ${project} 的新批次`;
+      case "en-XA":
+        return `[ŕéšûɱéð ñéŵ ƀáţçĥéš öƒ ${project} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮resumed new batches of ‬${project}`;
+    }
+    return `resumed new batches of ${project}`;
+  }
+  function feedBatchControlStartNow(input2) {
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت الدفعة التالية من ${project} الآن`;
+      case "cs":
+        return `další dávka projektu ${project} spuštěna hned`;
+      case "de":
+        return `nächstes Bündel von ${project} jetzt gestartet`;
+      case "es":
+        return `se empezó ahora el siguiente lote de ${project}`;
+      case "fr":
+        return `lot suivant de ${project} démarré maintenant`;
+      case "ja":
+        return `${project} の次の一括プルリクエストを今すぐ開始しました`;
+      case "ko":
+        return `${project}의 다음 일괄 끌어오기 요청을 지금 시작했어요`;
+      case "pl":
+        return `uruchomiono teraz następny pakiet w projekcie ${project}`;
+      case "pt-BR":
+        return `próximo lote de ${project} começado agora`;
+      case "ru":
+        return `следующий пакет проекта ${project} запущен сейчас`;
+      case "vi":
+        return `đã bắt đầu ngay lô tiếp theo của ${project}`;
+      case "zh-Hans":
+        return `立即开始了 ${project} 的下一批`;
+      case "zh-Hant":
+        return `立即開始了 ${project} 的下一個批次`;
+      case "en-XA":
+        return `[šţáŕţéð ţĥé ñéẋţ ƀáţçĥ öƒ ${project} ñöŵ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮started the next batch of ‬${project}‮ now‬`;
+    }
+    return `started the next batch of ${project} now`;
+  }
+  function feedBatchControlStop(input2) {
+    const number2 = input2.number;
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقفت الدفعة #${number2} من ${project}؛ تنتظر تغييراتها في الطابور، متوقفة مؤقتًا`;
+      case "cs":
+        return `dávka #${number2} projektu ${project} zastavena; její změny čekají v řadě, pozastavené`;
+      case "de":
+        return `Bündel #${number2} von ${project} gestoppt; seine Änderungen warten wieder, pausiert`;
+      case "es":
+        return `se detuvo el lote #${number2} de ${project}; sus cambios vuelven a la espera, en pausa`;
+      case "fr":
+        return `lot #${number2} de ${project} arrêté ; ses modifications retournent en attente, en pause`;
+      case "ja":
+        return `${project} の一括プルリクエスト #${number2} を停止しました。変更は待機に戻り、一時停止中です`;
+      case "ko":
+        return `${project}의 일괄 끌어오기 요청 #${number2}을(를) 중지했어요. 변경은 대기로 돌아가 일시 정지됐어요`;
+      case "pl":
+        return `przerwano pakiet #${number2} w projekcie ${project}; jego zmiany czekają w kolejce, na pauzie`;
+      case "pt-BR":
+        return `lote #${number2} de ${project} parado; as alterações dele voltam a esperar, pausadas`;
+      case "ru":
+        return `пакет #${number2} проекта ${project} остановлен; его изменения ждут в очереди, на паузе`;
+      case "vi":
+        return `đã dừng lô #${number2} của ${project}; các thay đổi của lô quay lại hàng chờ, tạm dừng`;
+      case "zh-Hans":
+        return `停止了 ${project} 的第 #${number2} 批；它的改动回到等待中，已暂停`;
+      case "zh-Hant":
+        return `停止了 ${project} 的批次 #${number2}；它的變更回到等待中，已暫停`;
+      case "en-XA":
+        return `[šţöþþéð ƀáţçĥ #${number2} öƒ ${project}; îţš çĥáñĝéš ŵáîţ îñ ļîñé, þáûšéð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮stopped batch #‬${number2}‮ of ‬${project}‮; its changes wait in line, paused‬`;
+    }
+    return `stopped batch #${number2} of ${project}; its changes wait in line, paused`;
+  }
+  function feedBatchControlStopOpen(input2) {
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقفت الدفعة المفتوحة من ${project}؛ تنتظر تغييراتها في الطابور، متوقفة مؤقتًا`;
+      case "cs":
+        return `otevřená dávka projektu ${project} zastavena; její změny čekají v řadě, pozastavené`;
+      case "de":
+        return `offenes Bündel von ${project} gestoppt; seine Änderungen warten wieder, pausiert`;
+      case "es":
+        return `se detuvo el lote abierto de ${project}; sus cambios vuelven a la espera, en pausa`;
+      case "fr":
+        return `lot ouvert de ${project} arrêté ; ses modifications retournent en attente, en pause`;
+      case "ja":
+        return `${project} の開いている一括プルリクエストを停止しました。変更は待機に戻り、一時停止中です`;
+      case "ko":
+        return `${project}의 열린 일괄 끌어오기 요청을 중지했어요. 변경은 대기로 돌아가 일시 정지됐어요`;
+      case "pl":
+        return `przerwano otwarty pakiet w projekcie ${project}; jego zmiany czekają w kolejce, na pauzie`;
+      case "pt-BR":
+        return `lote aberto de ${project} parado; as alterações dele voltam a esperar, pausadas`;
+      case "ru":
+        return `открытый пакет проекта ${project} остановлен; его изменения ждут в очереди, на паузе`;
+      case "vi":
+        return `đã dừng lô đang mở của ${project}; các thay đổi của lô quay lại hàng chờ, tạm dừng`;
+      case "zh-Hans":
+        return `停止了 ${project} 开着的这批改动；它的改动回到等待中，已暂停`;
+      case "zh-Hant":
+        return `停止了 ${project} 開著的批次；它的變更回到等待中，已暫停`;
+      case "en-XA":
+        return `[šţöþþéð ţĥé öþéñ ƀáţçĥ öƒ ${project}; îţš çĥáñĝéš ŵáîţ îñ ļîñé, þáûšéð ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮stopped the open batch of ‬${project}‮; its changes wait in line, paused‬`;
+    }
+    return `stopped the open batch of ${project}; its changes wait in line, paused`;
   }
   function feedBatchCreditMissing(input2) {
     const people = input2.people;
@@ -317439,9 +317787,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedAnswered,
     feedAnsweredWith,
     feedAsksFirst,
+    feedBatchAnswerSendBack,
+    feedBatchAnswerTryAgain,
     feedBatchBlocked,
     feedBatchBlockedHost,
     feedBatchChecksNotCancelled,
+    feedBatchControlPause,
+    feedBatchControlResume,
+    feedBatchControlStartNow,
+    feedBatchControlStop,
+    feedBatchControlStopOpen,
     feedBatchCreditMissing,
     feedBatchFixClosed,
     feedBatchFormedMany,
@@ -325475,9 +325830,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedAnswered": [],
     "feedAnsweredWith": ["answer"],
     "feedAsksFirst": [],
+    "feedBatchAnswerSendBack": ["count"],
+    "feedBatchAnswerTryAgain": [],
     "feedBatchBlocked": ["label", "place", "project"],
     "feedBatchBlockedHost": ["label", "project"],
     "feedBatchChecksNotCancelled": ["detail", "label", "project"],
+    "feedBatchControlPause": ["project"],
+    "feedBatchControlResume": ["project"],
+    "feedBatchControlStartNow": ["project"],
+    "feedBatchControlStop": ["number", "project"],
+    "feedBatchControlStopOpen": ["project"],
     "feedBatchCreditMissing": ["people", "project", "title"],
     "feedBatchFixClosed": ["label", "project"],
     "feedBatchFormedMany": ["count", "label", "project"],

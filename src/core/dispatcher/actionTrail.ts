@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { ACTIONS, type ActionActor, type ActionName, runsOnDoneSaid } from "@shared/actions";
-import { byWho } from "@shared/feed";
-import type { SaidPart } from "@shared/i18n/said";
+import { byWho, changeLineSaid } from "@shared/feed";
+import type { Said, SaidPart } from "@shared/i18n/said";
 import { type RepoView, repoConfiguredEvent } from "@shared/repos";
 import type { CoreServices } from "../coreServices";
 import { fromAnotherWindow } from "../secrets/fromAWindow";
@@ -72,13 +72,7 @@ export function createActionTrail(
     // A step at another computer's window names that computer, as a change asked of it does.
     const computer = window?.name;
     const text = `${settledText ?? ACTIONS[name].done(value)}${computer ? ` on ${computer}` : ""}`;
-    const said =
-      settledText === undefined
-        ? ACTIONS[name].doneSaid?.(value, {
-            who: byWho("captain", panel),
-            ...(computer ? { computer } : {}),
-          })
-        : undefined;
+    const said = settledText === undefined ? doneLineSaid(name, value, actor, computer) : undefined;
     const lineSaid = said ? { said } : {};
     const at = services.ticker.now();
     if (run && isDeepStrictEqual(run.from, step.to)) {
@@ -149,10 +143,7 @@ export function createActionTrail(
         ? (services.devices.names.own() ?? services.ownComputerName)
         : undefined);
     const text = `${ACTIONS[name].done(value)}${computer ? ` on ${computer}` : ""}`;
-    const said = ACTIONS[name].doneSaid?.(value, {
-      who: byWho(actor.kind, actor.kind === "captain" ? actor.panel : undefined),
-      ...(computer ? { computer } : {}),
-    });
+    const said = doneLineSaid(name, value, actor, computer);
     const row = services.tasks.capture.fileOperation({
       id: randomUUID().slice(0, 8),
       title:
@@ -229,6 +220,27 @@ export function createActionTrail(
   }
 
   return { runOf, trail };
+}
+
+/**
+ * A catalog action's whole Activity line as a fact (docs/i18n.md, "Saved
+ * facts"): its `doneSaid` led by who changed it, or else its `donePart` led as
+ * Activity leads `done` (`changeLineSaid`), which has no blank for another
+ * computer's name; none, so the line is `done` in English, otherwise.
+ */
+function doneLineSaid(
+  name: ActionName,
+  value: Record<string, unknown>,
+  actor: ActionActor,
+  computer: string | undefined,
+): Said | undefined {
+  const { doneSaid, donePart } = ACTIONS[name];
+  const panel = actor.kind === "captain" ? actor.panel : undefined;
+  if (doneSaid)
+    return doneSaid(value, { who: byWho(actor.kind, panel), ...(computer ? { computer } : {}) });
+  if (!donePart || computer) return undefined;
+  const panelSaid = actor.kind === "captain" ? actor.panelSaid : undefined;
+  return changeLineSaid(actor.kind, donePart(value), panel, panelSaid);
 }
 
 /**

@@ -9,9 +9,22 @@
   "feedAnswered": "Odpowiedziano",
   "feedAnsweredWith": "Odpowiedziano: {answer}",
   "feedAsksFirst": "najpierw pyta",
+  "feedBatchAnswerSendBack": {
+    "plural": "count",
+    "one": "odesłano {count} zmianę ze wstrzymanego pakietu",
+    "few": "odesłano {count} zmiany ze wstrzymanego pakietu",
+    "many": "odesłano {count} zmian ze wstrzymanego pakietu",
+    "other": "odesłano {count} zmiany ze wstrzymanego pakietu"
+  },
+  "feedBatchAnswerTryAgain": "poproszono o ponowną próbę wstrzymanego pakietu",
   "feedBatchBlocked": "{project}: pakiet {label} ma zaliczone kontrole, ale {place} blokuje go z powodu wymaganej recenzji lub innej reguły gałęzi głównej. Zostanie scalony, gdy tylko ta reguła go przepuści.",
   "feedBatchBlockedHost": "{project}: pakiet {label} ma zaliczone kontrole, ale hosting projektu blokuje go z powodu wymaganej recenzji lub innej reguły gałęzi głównej. Zostanie scalony, gdy tylko ta reguła go przepuści.",
   "feedBatchChecksNotCancelled": "{project}: pakiet {label} przerwano, ale trwających jeszcze kontroli nie anulowano tam, gdzie znajduje się projekt, więc będą działać do końca: {detail}",
+  "feedBatchControlPause": "zapauzowano nowe pakiety w projekcie {project}",
+  "feedBatchControlResume": "wznowiono nowe pakiety w projekcie {project}",
+  "feedBatchControlStartNow": "uruchomiono teraz następny pakiet w projekcie {project}",
+  "feedBatchControlStop": "przerwano pakiet #{number} w projekcie {project}; jego zmiany czekają w kolejce, na pauzie",
+  "feedBatchControlStopOpen": "przerwano otwarty pakiet w projekcie {project}; jego zmiany czekają w kolejce, na pauzie",
   "feedBatchCreditMissing": "{project}: zmianę „{title}” scalono, ale jej commit nie wymienia już tych osób: {people}.",
   "feedBatchFixClosed": "{project}: pakiet {label} pozostaje wstrzymany, bo naprawa, na którą czekał, została zamknięta przed zatwierdzeniem jej poprawki. Blokadę zakończy poprawka z innej naprawy albo „Spróbuj ponownie”.",
   "feedBatchFormedMany": {

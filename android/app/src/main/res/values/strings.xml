@@ -2461,9 +2461,19 @@
     <string name="feedAnswered">Answered</string>
     <string name="feedAnsweredWith">Answered: %1$s</string>
     <string name="feedAsksFirst">asks first</string>
+    <plurals name="feedBatchAnswerSendBack">
+        <item quantity="one">sent %1$s of the held batch\'s changes back</item>
+        <item quantity="other">sent %1$s of the held batch\'s changes back</item>
+    </plurals>
+    <string name="feedBatchAnswerTryAgain">asked for the held batch to be tried again</string>
     <string name="feedBatchBlocked">%3$s: %1$s passed its checks, and %2$s holds it for a required review or another rule on the main branch. It merges once that rule lets it through.</string>
     <string name="feedBatchBlockedHost">%2$s: %1$s passed its checks, and the project\'s host holds it for a required review or another rule on the main branch. It merges once that rule lets it through.</string>
     <string name="feedBatchChecksNotCancelled">%3$s: %2$s stopped, but the checks still running for it were not cancelled where the project lives, so they run until they finish: %1$s</string>
+    <string name="feedBatchControlPause">paused new batches of %1$s</string>
+    <string name="feedBatchControlResume">resumed new batches of %1$s</string>
+    <string name="feedBatchControlStartNow">started the next batch of %1$s now</string>
+    <string name="feedBatchControlStop">stopped batch #%1$s of %2$s; its changes wait in line, paused</string>
+    <string name="feedBatchControlStopOpen">stopped the open batch of %1$s; its changes wait in line, paused</string>
     <string name="feedBatchCreditMissing">%2$s: \"%3$s\" merged, and its commit no longer credits %1$s.</string>
     <string name="feedBatchFixClosed">%2$s: %1$s stays held because the repair it waited for closed before its fix was approved. Another repair\'s fix, or Try again, ends the hold.</string>
     <plurals name="feedBatchFormedMany">

@@ -2373,9 +2373,18 @@
     <string name="feedAnswered">已回答</string>
     <string name="feedAnsweredWith">已回答：%1$s</string>
     <string name="feedAsksFirst">先問過你</string>
+    <plurals name="feedBatchAnswerSendBack">
+        <item quantity="other">從暫緩的批次退回了 %1$s 項變更</item>
+    </plurals>
+    <string name="feedBatchAnswerTryAgain">要求再試一次暫緩的批次</string>
     <string name="feedBatchBlocked">%3$s：%1$s 已通過檢查，但 %2$s 因必要的審查或主分支的其他規則擋下它。等這條規則放行後，它就會合併。</string>
     <string name="feedBatchBlockedHost">%2$s：%1$s 已通過檢查，但專案的主機因必要的審查或主分支的其他規則擋下它。等這條規則放行後，它就會合併。</string>
     <string name="feedBatchChecksNotCancelled">%3$s：%2$s 已停止，但在專案所在之處仍在執行的檢查未能取消，它們會執行到結束：%1$s</string>
+    <string name="feedBatchControlPause">暫停了 %1$s 的新批次</string>
+    <string name="feedBatchControlResume">繼續了 %1$s 的新批次</string>
+    <string name="feedBatchControlStartNow">立即開始了 %1$s 的下一個批次</string>
+    <string name="feedBatchControlStop">停止了 %2$s 的批次 #%1$s；它的變更回到等待中，已暫停</string>
+    <string name="feedBatchControlStopOpen">停止了 %1$s 開著的批次；它的變更回到等待中，已暫停</string>
     <string name="feedBatchCreditMissing">%2$s：「%3$s」已合併，但它的提交不再署名 %1$s。</string>
     <string name="feedBatchFixClosed">%2$s：它等待的修復在修正核准前就關閉了，所以 %1$s 仍暫緩。另一個修復的修正，或「再試一次」，會解除暫緩。</string>
     <plurals name="feedBatchFormedMany">

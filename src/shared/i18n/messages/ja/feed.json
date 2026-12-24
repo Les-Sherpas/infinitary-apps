@@ -9,9 +9,19 @@
   "feedAnswered": "回答済み",
   "feedAnsweredWith": "回答：{answer}",
   "feedAsksFirst": "先に確認",
+  "feedBatchAnswerSendBack": {
+    "plural": "count",
+    "other": "保留中の一括プルリクエストから変更を{count}件差し戻しました"
+  },
+  "feedBatchAnswerTryAgain": "保留中の一括プルリクエストの再試行を依頼しました",
   "feedBatchBlocked": "{project}：{label} はチェックに合格しましたが、{place} が必須のレビューなどメインブランチのルールにより保留しています。そのルールが許可すると、マージされます。",
   "feedBatchBlockedHost": "{project}：{label} はチェックに合格しましたが、プロジェクトのホストが必須のレビューなどメインブランチのルールにより保留しています。そのルールが許可すると、マージされます。",
   "feedBatchChecksNotCancelled": "{project}：{label} を停止しましたが、実行中のチェックをプロジェクトの置き場所で取り消せなかったため、終わるまで実行されます：{detail}",
+  "feedBatchControlPause": "{project} の新しい一括プルリクエストを一時停止しました",
+  "feedBatchControlResume": "{project} の新しい一括プルリクエストを再開しました",
+  "feedBatchControlStartNow": "{project} の次の一括プルリクエストを今すぐ開始しました",
+  "feedBatchControlStop": "{project} の一括プルリクエスト #{number} を停止しました。変更は待機に戻り、一時停止中です",
+  "feedBatchControlStopOpen": "{project} の開いている一括プルリクエストを停止しました。変更は待機に戻り、一時停止中です",
   "feedBatchCreditMissing": "{project}：「{title}」をマージしましたが、そのコミットに {people} のクレジットがありません。",
   "feedBatchFixClosed": "{project}：待っていた修復が、その修正の承認前に閉じたため、{label} は保留のままです。別の修復の修正か「再試行」で保留が解けます。",
   "feedBatchFormedMany": {

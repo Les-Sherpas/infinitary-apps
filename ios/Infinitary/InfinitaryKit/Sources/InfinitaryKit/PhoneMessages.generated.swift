@@ -2199,9 +2199,16 @@ public enum PhoneMessages {
     public static func `feedAnswered`() -> String { PhoneWords.format("feedAnswered", []) }
     public static func `feedAnsweredWith`(`answer`: String) -> String { PhoneWords.format("feedAnsweredWith", [`answer`]) }
     public static func `feedAsksFirst`() -> String { PhoneWords.format("feedAsksFirst", []) }
+    public static func `feedBatchAnswerSendBack`(`count`: Int) -> String { PhoneWords.format("feedBatchAnswerSendBack", [`count`]) }
+    public static func `feedBatchAnswerTryAgain`() -> String { PhoneWords.format("feedBatchAnswerTryAgain", []) }
     public static func `feedBatchBlocked`(`label`: String, `place`: String, `project`: String) -> String { PhoneWords.format("feedBatchBlocked", [`label`, `place`, `project`]) }
     public static func `feedBatchBlockedHost`(`label`: String, `project`: String) -> String { PhoneWords.format("feedBatchBlockedHost", [`label`, `project`]) }
     public static func `feedBatchChecksNotCancelled`(`detail`: String, `label`: String, `project`: String) -> String { PhoneWords.format("feedBatchChecksNotCancelled", [`detail`, `label`, `project`]) }
+    public static func `feedBatchControlPause`(`project`: String) -> String { PhoneWords.format("feedBatchControlPause", [`project`]) }
+    public static func `feedBatchControlResume`(`project`: String) -> String { PhoneWords.format("feedBatchControlResume", [`project`]) }
+    public static func `feedBatchControlStartNow`(`project`: String) -> String { PhoneWords.format("feedBatchControlStartNow", [`project`]) }
+    public static func `feedBatchControlStop`(`number`: String, `project`: String) -> String { PhoneWords.format("feedBatchControlStop", [`number`, `project`]) }
+    public static func `feedBatchControlStopOpen`(`project`: String) -> String { PhoneWords.format("feedBatchControlStopOpen", [`project`]) }
     public static func `feedBatchCreditMissing`(`people`: String, `project`: String, `title`: String) -> String { PhoneWords.format("feedBatchCreditMissing", [`people`, `project`, `title`]) }
     public static func `feedBatchFixClosed`(`label`: String, `project`: String) -> String { PhoneWords.format("feedBatchFixClosed", [`label`, `project`]) }
     public static func `feedBatchFormedMany`(`count`: Int, `label`: String, `project`: String) -> String { PhoneWords.format("feedBatchFormedMany", [`count`, `label`, `project`]) }
@@ -11628,9 +11635,16 @@ extension PhoneWords {
         "feedAnswered": [],
         "feedAnsweredWith": ["answer"],
         "feedAsksFirst": [],
+        "feedBatchAnswerSendBack": ["count"],
+        "feedBatchAnswerTryAgain": [],
         "feedBatchBlocked": ["label", "place", "project"],
         "feedBatchBlockedHost": ["label", "project"],
         "feedBatchChecksNotCancelled": ["detail", "label", "project"],
+        "feedBatchControlPause": ["project"],
+        "feedBatchControlResume": ["project"],
+        "feedBatchControlStartNow": ["project"],
+        "feedBatchControlStop": ["number", "project"],
+        "feedBatchControlStopOpen": ["project"],
         "feedBatchCreditMissing": ["people", "project", "title"],
         "feedBatchFixClosed": ["label", "project"],
         "feedBatchFormedMany": ["count", "label", "project"],
@@ -18949,6 +18963,7 @@ extension PhoneWords {
         "devicesMoveStepAboutFiles": "count",
         "devicesMoveStepFiles": "count",
         "devicesMoveStepProjectCount": "count",
+        "feedBatchAnswerSendBack": "count",
         "feedBatchFormedMany": "count",
         "feedBatchMergedMany": "count",
         "feedComputerCopiesKept": "count",

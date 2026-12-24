@@ -2106,9 +2106,15 @@
 "feedAnswered" = "回答済み";
 "feedAnsweredWith" = "回答：%1$@";
 "feedAsksFirst" = "先に確認";
+"feedBatchAnswerTryAgain" = "保留中の一括プルリクエストの再試行を依頼しました";
 "feedBatchBlocked" = "%3$@：%1$@ はチェックに合格しましたが、%2$@ が必須のレビューなどメインブランチのルールにより保留しています。そのルールが許可すると、マージされます。";
 "feedBatchBlockedHost" = "%2$@：%1$@ はチェックに合格しましたが、プロジェクトのホストが必須のレビューなどメインブランチのルールにより保留しています。そのルールが許可すると、マージされます。";
 "feedBatchChecksNotCancelled" = "%3$@：%2$@ を停止しましたが、実行中のチェックをプロジェクトの置き場所で取り消せなかったため、終わるまで実行されます：%1$@";
+"feedBatchControlPause" = "%1$@ の新しい一括プルリクエストを一時停止しました";
+"feedBatchControlResume" = "%1$@ の新しい一括プルリクエストを再開しました";
+"feedBatchControlStartNow" = "%1$@ の次の一括プルリクエストを今すぐ開始しました";
+"feedBatchControlStop" = "%2$@ の一括プルリクエスト #%1$@ を停止しました。変更は待機に戻り、一時停止中です";
+"feedBatchControlStopOpen" = "%1$@ の開いている一括プルリクエストを停止しました。変更は待機に戻り、一時停止中です";
 "feedBatchCreditMissing" = "%2$@：「%3$@」をマージしましたが、そのコミットに %1$@ のクレジットがありません。";
 "feedBatchFixClosed" = "%2$@：待っていた修復が、その修正の承認前に閉じたため、%1$@ は保留のままです。別の修復の修正か「再試行」で保留が解けます。";
 "feedBatchFormedOne" = "%2$@：承認済みの変更が %1$@ として出されました。";

@@ -344,11 +344,12 @@ describe("the core, driven with no Electron in the process", () => {
     }
   });
 
-  // Intent: INF-16926, a bug being fixed: Activity's line for the captain's press in the
-  // Batches panel named the panel in English in every language ("Kapitän, im Panel Batches ·").
-  // The line keeps the panel's title as a fact, so the window and the phone that read the saved
-  // line name the panel in their own language, and its English stays as it was.
-  it("saves a Batches panel press as a line naming the panel in its reader's language", async () => {
+  // Intent: INF-16926 and INF-16942, bugs being fixed: Activity's line for the captain's press
+  // in the Batches panel read in English in every language, first the panel's name ("Kapitän,
+  // im Panel Batches ·") and then what the press did ("· paused new batches of"). The line is
+  // saved as a fact, so the window and the phone that read it say it wholly in their own
+  // language, and its English stays as it was.
+  it("saves a Batches panel press as a line wholly in its reader's language", async () => {
     const created = await core.services.repos.setup({ kind: "init", name: "batched-words" });
     const repoId = created.repo.id;
     await core.dispatch("inf:settings:runbooks:set", ["batches", true]);
@@ -370,13 +371,16 @@ describe("the core, driven with no Electron in the process", () => {
         (each) => each.text === english,
       );
       if (!line) throw new Error("Activity has no line for the Batches panel's Pause");
-      // The German the fixture reads in names the panel otherwise than English does.
+      // The German the fixture reads in says the panel and the press otherwise than English does.
       expect(inLanguage("de", m.panelTitleBatches)).not.toBe("Batches");
+      expect(
+        inLanguage("de", () => m.feedBatchControlPause({ project: "batched-words" })),
+      ).not.toBe("paused new batches of batched-words");
       expect(inLanguage("de", () => wordedLine(line))).toBe(
         inLanguage("de", () =>
           m.feedCaptainSetInPanel({
             panel: m.panelTitleBatches(),
-            text: "paused new batches of batched-words",
+            text: m.feedBatchControlPause({ project: "batched-words" }),
           }),
         ),
       );

@@ -2549,9 +2549,20 @@
     <string name="feedAnswered">Réponse donnée</string>
     <string name="feedAnsweredWith">Réponse : %1$s</string>
     <string name="feedAsksFirst">demande d’abord</string>
+    <plurals name="feedBatchAnswerSendBack">
+        <item quantity="one">%1$s modification du lot retenu renvoyée</item>
+        <item quantity="many">%1$s modifications du lot retenu renvoyées</item>
+        <item quantity="other">%1$s modifications du lot retenu renvoyées</item>
+    </plurals>
+    <string name="feedBatchAnswerTryAgain">nouvel essai du lot retenu demandé</string>
     <string name="feedBatchBlocked">%3$s : %1$s a réussi ses vérifications, et %2$s le retient pour une revue requise ou une autre règle de la branche principale. Il sera fusionné dès que cette règle le laissera passer.</string>
     <string name="feedBatchBlockedHost">%2$s : %1$s a réussi ses vérifications, et l’hébergeur du projet le retient pour une revue requise ou une autre règle de la branche principale. Il sera fusionné dès que cette règle le laissera passer.</string>
     <string name="feedBatchChecksNotCancelled">%3$s : %2$s a été arrêté, mais les vérifications encore en cours n’ont pas été annulées là où se trouve le projet ; elles continuent jusqu’à leur fin : %1$s</string>
+    <string name="feedBatchControlPause">nouveaux lots de %1$s mis en pause</string>
+    <string name="feedBatchControlResume">nouveaux lots de %1$s repris</string>
+    <string name="feedBatchControlStartNow">lot suivant de %1$s démarré maintenant</string>
+    <string name="feedBatchControlStop">lot #%1$s de %2$s arrêté ; ses modifications retournent en attente, en pause</string>
+    <string name="feedBatchControlStopOpen">lot ouvert de %1$s arrêté ; ses modifications retournent en attente, en pause</string>
     <string name="feedBatchCreditMissing">%2$s : « %3$s » a été fusionnée, et son commit ne crédite plus %1$s.</string>
     <string name="feedBatchFixClosed">%2$s : %1$s reste retenu, car la réparation qu’il attendait a été fermée avant l’approbation de son correctif. Le correctif d’une autre réparation, ou Réessayer, met fin à la retenue.</string>
     <plurals name="feedBatchFormedMany">

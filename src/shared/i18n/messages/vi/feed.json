@@ -9,9 +9,19 @@
   "feedAnswered": "Đã trả lời",
   "feedAnsweredWith": "Đã trả lời: {answer}",
   "feedAsksFirst": "hỏi trước",
+  "feedBatchAnswerSendBack": {
+    "plural": "count",
+    "other": "đã gửi trả lại {count} thay đổi của lô đang tạm giữ"
+  },
+  "feedBatchAnswerTryAgain": "đã yêu cầu thử lại lô đang tạm giữ",
   "feedBatchBlocked": "{project}: {label} đã đạt các kiểm tra, nhưng {place} đang tạm giữ vì cần rà soát bắt buộc hoặc một quy tắc khác trên nhánh chính. Lô sẽ được gộp khi quy tắc đó cho phép.",
   "feedBatchBlockedHost": "{project}: {label} đã đạt các kiểm tra, nhưng máy chủ dự án đang tạm giữ vì cần rà soát bắt buộc hoặc một quy tắc khác trên nhánh chính. Lô sẽ được gộp khi quy tắc đó cho phép.",
   "feedBatchChecksNotCancelled": "{project}: {label} đã dừng, nhưng các kiểm tra vẫn đang chạy cho lô này không được hủy tại nơi lưu trữ dự án, nên chúng sẽ chạy cho đến khi xong: {detail}",
+  "feedBatchControlPause": "đã tạm dừng các lô mới của {project}",
+  "feedBatchControlResume": "đã tiếp tục các lô mới của {project}",
+  "feedBatchControlStartNow": "đã bắt đầu ngay lô tiếp theo của {project}",
+  "feedBatchControlStop": "đã dừng lô #{number} của {project}; các thay đổi của lô quay lại hàng chờ, tạm dừng",
+  "feedBatchControlStopOpen": "đã dừng lô đang mở của {project}; các thay đổi của lô quay lại hàng chờ, tạm dừng",
   "feedBatchCreditMissing": "{project}: “{title}” đã được gộp, nhưng commit của nó không còn ghi nhận {people}.",
   "feedBatchFixClosed": "{project}: {label} vẫn đang tạm giữ vì tác vụ sửa chữa mà lô chờ đã đóng trước khi bản sửa được duyệt. Một bản sửa chữa khác, hoặc nhấn Thử lại, sẽ kết thúc việc tạm giữ.",
   "feedBatchFormedMany": {

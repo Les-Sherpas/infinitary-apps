@@ -2106,9 +2106,15 @@
 "feedAnswered" = "Answered";
 "feedAnsweredWith" = "Answered: %1$@";
 "feedAsksFirst" = "asks first";
+"feedBatchAnswerTryAgain" = "asked for the held batch to be tried again";
 "feedBatchBlocked" = "%3$@: %1$@ passed its checks, and %2$@ holds it for a required review or another rule on the main branch. It merges once that rule lets it through.";
 "feedBatchBlockedHost" = "%2$@: %1$@ passed its checks, and the project's host holds it for a required review or another rule on the main branch. It merges once that rule lets it through.";
 "feedBatchChecksNotCancelled" = "%3$@: %2$@ stopped, but the checks still running for it were not cancelled where the project lives, so they run until they finish: %1$@";
+"feedBatchControlPause" = "paused new batches of %1$@";
+"feedBatchControlResume" = "resumed new batches of %1$@";
+"feedBatchControlStartNow" = "started the next batch of %1$@ now";
+"feedBatchControlStop" = "stopped batch #%1$@ of %2$@; its changes wait in line, paused";
+"feedBatchControlStopOpen" = "stopped the open batch of %1$@; its changes wait in line, paused";
 "feedBatchCreditMissing" = "%2$@: \"%3$@\" merged, and its commit no longer credits %1$@.";
 "feedBatchFixClosed" = "%2$@: %1$@ stays held because the repair it waited for closed before its fix was approved. Another repair's fix, or Try again, ends the hold.";
 "feedBatchFormedOne" = "%2$@: an approved change went up as %1$@.";

@@ -2461,9 +2461,19 @@
     <string name="feedAnswered">Beantwortet</string>
     <string name="feedAnsweredWith">Beantwortet: %1$s</string>
     <string name="feedAsksFirst">fragt vorher</string>
+    <plurals name="feedBatchAnswerSendBack">
+        <item quantity="one">%1$s Änderung des angehaltenen Bündels zurückgeschickt</item>
+        <item quantity="other">%1$s Änderungen des angehaltenen Bündels zurückgeschickt</item>
+    </plurals>
+    <string name="feedBatchAnswerTryAgain">um einen neuen Versuch des angehaltenen Bündels gebeten</string>
     <string name="feedBatchBlocked">%3$s: %1$s hat seine Überprüfungen bestanden, und %2$s hält ihn für ein erforderliches Review oder eine andere Regel des Hauptbranchs zurück. Er wird zusammengeführt, sobald diese Regel ihn durchlässt.</string>
     <string name="feedBatchBlockedHost">%2$s: %1$s hat seine Überprüfungen bestanden, und der Host des Projekts hält ihn für ein erforderliches Review oder eine andere Regel des Hauptbranchs zurück. Er wird zusammengeführt, sobald diese Regel ihn durchlässt.</string>
     <string name="feedBatchChecksNotCancelled">%3$s: %2$s wurde gestoppt, aber die noch laufenden Überprüfungen wurden dort, wo das Projekt liegt, nicht abgebrochen und laufen bis zu ihrem Ende weiter: %1$s</string>
+    <string name="feedBatchControlPause">neue Bündel von %1$s pausiert</string>
+    <string name="feedBatchControlResume">neue Bündel von %1$s fortgesetzt</string>
+    <string name="feedBatchControlStartNow">nächstes Bündel von %1$s jetzt gestartet</string>
+    <string name="feedBatchControlStop">Bündel #%1$s von %2$s gestoppt; seine Änderungen warten wieder, pausiert</string>
+    <string name="feedBatchControlStopOpen">offenes Bündel von %1$s gestoppt; seine Änderungen warten wieder, pausiert</string>
     <string name="feedBatchCreditMissing">%2$s: „%3$s“ wurde zusammengeführt, und sein Commit nennt %1$s nicht mehr.</string>
     <string name="feedBatchFixClosed">%2$s: %1$s bleibt angehalten, weil die Reparatur, auf die es wartete, geschlossen wurde, bevor ihre Korrektur bestätigt war. Die Korrektur einer anderen Reparatur oder „Erneut versuchen“ beendet das Anhalten.</string>
     <plurals name="feedBatchFormedMany">

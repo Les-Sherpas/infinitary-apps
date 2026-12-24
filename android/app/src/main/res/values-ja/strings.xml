@@ -2373,9 +2373,18 @@
     <string name="feedAnswered">回答済み</string>
     <string name="feedAnsweredWith">回答：%1$s</string>
     <string name="feedAsksFirst">先に確認</string>
+    <plurals name="feedBatchAnswerSendBack">
+        <item quantity="other">保留中の一括プルリクエストから変更を%1$s件差し戻しました</item>
+    </plurals>
+    <string name="feedBatchAnswerTryAgain">保留中の一括プルリクエストの再試行を依頼しました</string>
     <string name="feedBatchBlocked">%3$s：%1$s はチェックに合格しましたが、%2$s が必須のレビューなどメインブランチのルールにより保留しています。そのルールが許可すると、マージされます。</string>
     <string name="feedBatchBlockedHost">%2$s：%1$s はチェックに合格しましたが、プロジェクトのホストが必須のレビューなどメインブランチのルールにより保留しています。そのルールが許可すると、マージされます。</string>
     <string name="feedBatchChecksNotCancelled">%3$s：%2$s を停止しましたが、実行中のチェックをプロジェクトの置き場所で取り消せなかったため、終わるまで実行されます：%1$s</string>
+    <string name="feedBatchControlPause">%1$s の新しい一括プルリクエストを一時停止しました</string>
+    <string name="feedBatchControlResume">%1$s の新しい一括プルリクエストを再開しました</string>
+    <string name="feedBatchControlStartNow">%1$s の次の一括プルリクエストを今すぐ開始しました</string>
+    <string name="feedBatchControlStop">%2$s の一括プルリクエスト #%1$s を停止しました。変更は待機に戻り、一時停止中です</string>
+    <string name="feedBatchControlStopOpen">%1$s の開いている一括プルリクエストを停止しました。変更は待機に戻り、一時停止中です</string>
     <string name="feedBatchCreditMissing">%2$s：「%3$s」をマージしましたが、そのコミットに %1$s のクレジットがありません。</string>
     <string name="feedBatchFixClosed">%2$s：待っていた修復が、その修正の承認前に閉じたため、%1$s は保留のままです。別の修復の修正か「再試行」で保留が解けます。</string>
     <plurals name="feedBatchFormedMany">

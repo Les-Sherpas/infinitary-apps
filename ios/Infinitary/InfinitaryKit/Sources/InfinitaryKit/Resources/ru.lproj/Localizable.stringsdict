@@ -1763,6 +1763,26 @@
       <string>%1$ld проекта</string>
     </dict>
   </dict>
+  <key>feedBatchAnswerSendBack</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld изменение приостановленного пакета возвращено</string>
+      <key>few</key>
+      <string>%1$ld изменения приостановленного пакета возвращены</string>
+      <key>many</key>
+      <string>%1$ld изменений приостановленного пакета возвращено</string>
+      <key>other</key>
+      <string>%1$ld изменения приостановленного пакета возвращены</string>
+    </dict>
+  </dict>
   <key>feedBatchFormedMany</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
