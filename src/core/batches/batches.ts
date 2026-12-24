@@ -916,6 +916,10 @@ export class Batches {
     );
   }
 
+  private asked(repoId: string): boolean {
+    return Boolean(this.options.repos.get(repoId)?.batchAsks?.waiting.length);
+  }
+
   private turnFailed(repoId: string, caught: unknown): void {
     // A sign-in, the network or a busy host: the next pass reads again.
     if (!isSignInForgeFailure(caught) && !isTransientForgeFailure(caught))
@@ -995,8 +999,11 @@ export class Batches {
     record = this.withCurrentApprovals(repo, record);
     this.save(repoId, record);
     lap("read");
-    await this.controls.carry(repoId);
-    record = await resumePush(this.pushes, repo, this.record(repoId));
+    if (this.asked(repoId)) {
+      await this.controls.carry(repoId);
+      record = this.record(repoId);
+    }
+    if (record.pushing) record = await resumePush(this.pushes, repo, record);
     lap("asks");
     // Only a line with an ordinary change and a batch version to build on waits on git here.
     if (
@@ -1016,7 +1023,7 @@ export class Batches {
       record = await this.rebuilds.wakeStanding(repo, this.options.forgeFor(repo));
     lap("standing");
     // One asked while this pass read the host counts now: a pause before a batch forms.
-    if (this.options.repos.get(repoId)?.batchAsks?.waiting.length) {
+    if (this.asked(repoId)) {
       await this.controls.carry(repoId);
       record = this.record(repoId);
     }
