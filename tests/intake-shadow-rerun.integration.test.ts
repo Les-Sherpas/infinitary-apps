@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { loadYamlFile } from "./helpers/releaseWorkflows";
+import { loadYamlFile, workflowString } from "./helpers/releaseWorkflows";
 
 type Job = {
   outputs?: Record<string, string>;
@@ -25,15 +25,6 @@ const dirs: string[] = [];
 afterEach(() => {
   while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true });
 });
-
-/** The value GitHub gives a workflow's `${{ a.b.c }}`; a name it does not know is empty. */
-const filled = (text: string, known: object) =>
-  text.replace(/\$\{\{ ([\w.]+) \}\}/g, (_, path: string) =>
-    String(
-      path.split(".").reduce<unknown>((at, key) => (at as Record<string, unknown>)?.[key], known) ??
-        "",
-    ),
-  );
 
 /** Runs job `id`'s agent step in attempt `now` of a run whose list last ran in attempt `listed`. */
 function agentStep(id: string, { listed, now }: { listed: number; now: number }) {
@@ -53,7 +44,9 @@ function agentStep(id: string, { listed, now }: { listed: number; now: number })
     needs: {
       list: {
         outputs: {
-          attempt: filled(jobs.list!.outputs!.attempt!, { github: { run_attempt: listed } }),
+          attempt: workflowString(jobs.list!.outputs!.attempt!, {
+            github: { run_attempt: listed },
+          }),
         },
       },
     },
@@ -63,7 +56,10 @@ function agentStep(id: string, { listed, now }: { listed: number; now: number })
   };
   const job = jobs[id]!;
   const step = job.steps.find((s) => s.run?.includes("shadow/agent.mjs"))!;
-  const env = Object.entries({ ...job.env, ...step.env }).map(([k, v]) => [k, filled(v, known)]);
+  const env = Object.entries({ ...job.env, ...step.env }).map(([k, v]) => [
+    k,
+    workflowString(v, known),
+  ]);
   // A pipe from Node is a socket, on which bash reads the person's rc file and drops this PATH.
   const ran = spawnSync("bash", ["--norc", "-e", "-c", step.run!], {
     encoding: "utf8",
