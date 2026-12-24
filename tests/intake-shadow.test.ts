@@ -8,7 +8,8 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { inspect } from "node:util";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readMethodTemplates } from "../scripts/intake/draft-check.mjs";
 import { ROLES, readFence, readResult, systemPrompt } from "../scripts/intake/shadow/agent.mjs";
 import {
@@ -283,6 +284,104 @@ describe("GitHub reads", () => {
         method: "GET",
       },
     ]);
+  });
+});
+
+/**
+ * The goal of INF-17496: a brief failure no longer ends a run, and one that lasts names its request
+ * and network code. Run 51594637424 ended on Node's bare "fetch failed".
+ */
+describe("Rule: a read is sent at most three times, again only after a network failure or a 5xx, and its error never holds the token", () => {
+  const PATH = "/repos/infinitary-labs/infinitary-apps/issues/12";
+  const thrown = (cause: Error) => () => {
+    throw new TypeError("fetch failed", { cause });
+  };
+  const ANSWERS: Record<string, { answer: () => Response; again: boolean; error?: string }> = {
+    ok: { answer: () => Response.json({ number: 12 }), again: false },
+    "a dropped connection": {
+      answer: thrown(Object.assign(new Error("read ECONNRESET"), { code: "ECONNRESET" })),
+      again: true,
+      error: `The network failed GET ${PATH}: ECONNRESET`,
+    },
+    "a body cut off": {
+      answer: () =>
+        new Response(
+          new ReadableStream({
+            start: (body) =>
+              body.error(
+                new TypeError("terminated", {
+                  cause: Object.assign(new Error("other side closed"), { code: "UND_ERR_SOCKET" }),
+                }),
+              ),
+          }),
+        ),
+      again: true,
+      error: `The network failed GET ${PATH}: UND_ERR_SOCKET`,
+    },
+    // Node quotes a header it refuses, token and all.
+    "an error quoting the token": {
+      answer: () => {
+        throw new TypeError(
+          `Headers.append: "Bearer ${FAKE_TOKENS.github}" is an invalid header value.`,
+        );
+      },
+      again: true,
+      error: `The network failed GET ${PATH}: TypeError`,
+    },
+    "502": {
+      answer: () => new Response("", { status: 502 }),
+      again: true,
+      error: `GitHub answered 502 to GET ${PATH}`,
+    },
+    "404": {
+      answer: () => new Response("", { status: 404 }),
+      again: false,
+      error: `GitHub answered 404 to GET ${PATH}`,
+    },
+    "403": {
+      answer: () => new Response("", { status: 403 }),
+      again: false,
+      error: `GitHub answered 403 to GET ${PATH}`,
+    },
+  };
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("holds for every order of three answers", async () => {
+    vi.useFakeTimers();
+    const names = Object.keys(ANSWERS);
+    const orders = names.flatMap((a) => names.flatMap((b) => names.map((c) => [a, b, c])));
+    expect(orders).toHaveLength(343);
+    for (const order of orders) {
+      let sent = 0;
+      const gh = gitHubReader({
+        repository: "infinitary-labs/infinitary-apps",
+        token: FAKE_TOKENS.github,
+        // A fourth request finds no answer here, and the count below refuses it.
+        fetchImpl: (async () => ANSWERS[order[sent++]!]!.answer()) as unknown as typeof fetch,
+      });
+      const outcome = gh.read("/{repo}/issues/12").then(
+        (body) => ({ body }),
+        (error: Error) => ({ error }),
+      );
+      await vi.runAllTimersAsync();
+      const settled = order.findIndex((name) => !ANSWERS[name]!.again);
+      const last = settled === -1 ? 2 : settled;
+      const { error } = ANSWERS[order[last]!]!;
+      const result = await outcome;
+      const label = order.join(", then ");
+      expect(sent, label).toBe(last + 1);
+      expect(gh.calls, label).toBe(last + 1);
+      if ("error" in result) {
+        expect(result.error.message, label).toBe(error);
+        expect(inspect(result.error, { depth: null }), label).not.toContain(FAKE_TOKENS.github);
+      } else {
+        expect(error, label).toBeUndefined();
+        expect(result.body, label).toEqual({ number: 12 });
+      }
+    }
   });
 });
 
