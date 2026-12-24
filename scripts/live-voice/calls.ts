@@ -1,6 +1,6 @@
 /**
  * The spoken requests the live voice replay holds (docs/live-voice.md, "The
- * call replay"): thirteen calls, ninety requests, each labelled with the
+ * call replay"): fourteen calls, ninety-three requests, each labelled with the
  * route its answer must take. `press` is the voice's own press on the card
  * stack or the card in front, `work` a first mate turn, `neither` an answer
  * straight away. `reply` is what the first mate's turn answers, since the
