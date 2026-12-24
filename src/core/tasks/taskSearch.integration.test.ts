@@ -208,9 +208,9 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
   });
 
   it("keeps a review window's bounds on its word finds, and its heading names the search's order", async () => {
-    // Review INF-16749 at 57a55f21dc: a text search inside a window carries
-    // the window to the ranked word tier, whose failure only falls back to
-    // title and goal finds, so a dropped bound would list work from outside.
+    // A text search inside a review window carries the window to the ranked
+    // word tier, whose failure only falls back to title and goal finds, so a
+    // dropped bound would list work from outside the window.
     const w = world();
     try {
       const reported = (id: string, title: string) => {
