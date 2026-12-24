@@ -9,6 +9,7 @@
   "accountsAntigravityLoginChecking": "Checking whether Antigravity on this computer is already signed in...",
   "accountsAntigravityLoginCode": "Paste the code the page shows once you have signed in.",
   "accountsAntigravityLoginCodePlaceholder": "paste the code",
+  "accountsAntigravityLoginFailed": "The Antigravity sign-in did not finish. Antigravity CLI said: {reason}",
   "accountsAntigravityLoginFinish": "Finish signing in with your browser, then come back here.",
   "accountsAntigravityLoginKeyRefused": "A Google AI plan signs in through Antigravity, not with a key.",
   "accountsAntigravityLoginNoToken": "Antigravity did not save a sign-in in this account's folder. Try again.",

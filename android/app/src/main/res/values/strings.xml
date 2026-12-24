@@ -12,6 +12,7 @@
     <string name="accountsAntigravityLoginChecking">Checking whether Antigravity on this computer is already signed in...</string>
     <string name="accountsAntigravityLoginCode">Paste the code the page shows once you have signed in.</string>
     <string name="accountsAntigravityLoginCodePlaceholder">paste the code</string>
+    <string name="accountsAntigravityLoginFailed">The Antigravity sign-in did not finish. Antigravity CLI said: %1$s</string>
     <string name="accountsAntigravityLoginFinish">Finish signing in with your browser, then come back here.</string>
     <string name="accountsAntigravityLoginKeyRefused">A Google AI plan signs in through Antigravity, not with a key.</string>
     <string name="accountsAntigravityLoginNoToken">Antigravity did not save a sign-in in this account\'s folder. Try again.</string>

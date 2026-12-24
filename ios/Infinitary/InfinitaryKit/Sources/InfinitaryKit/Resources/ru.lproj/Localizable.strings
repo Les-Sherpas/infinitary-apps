@@ -9,6 +9,7 @@
 "accountsAntigravityLoginChecking" = "Проверяем, выполнен ли уже вход в Antigravity на этом компьютере…";
 "accountsAntigravityLoginCode" = "Вставьте код, который страница покажет после входа.";
 "accountsAntigravityLoginCodePlaceholder" = "вставьте код";
+"accountsAntigravityLoginFailed" = "Вход в Antigravity не завершился. Antigravity CLI сообщает: %1$@";
 "accountsAntigravityLoginFinish" = "Завершите вход в браузере, затем вернитесь сюда.";
 "accountsAntigravityLoginKeyRefused" = "Тариф Google AI подключается через вход в Antigravity, а не по ключу.";
 "accountsAntigravityLoginNoToken" = "Antigravity не сохранил вход в папке этого аккаунта. Попробуйте снова.";

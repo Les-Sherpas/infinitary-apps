@@ -12,6 +12,7 @@
     <string name="accountsAntigravityLoginChecking">Sprawdzanie, czy Antigravity na tym komputerze jest już zalogowane...</string>
     <string name="accountsAntigravityLoginCode">Po zalogowaniu się wklej kod, który pokaże strona.</string>
     <string name="accountsAntigravityLoginCodePlaceholder">wklej kod</string>
+    <string name="accountsAntigravityLoginFailed">Logowanie do Antigravity nie zostało dokończone. Antigravity CLI zgłasza: %1$s</string>
     <string name="accountsAntigravityLoginFinish">Dokończ logowanie w przeglądarce, a potem wróć tutaj.</string>
     <string name="accountsAntigravityLoginKeyRefused">Do planu Google AI logujesz się przez Antigravity, nie kluczem.</string>
     <string name="accountsAntigravityLoginNoToken">Antigravity nie zapisało logowania w folderze tego konta. Spróbuj ponownie.</string>

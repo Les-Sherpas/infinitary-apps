@@ -168,7 +168,7 @@ A setup already on one account with no folder changes nothing, so the move runs 
 
 ## Signing in
 
-The rest of this section and the folder steps in the sections below describe the several-account path, which runs only while `antigravityMultiAccount` is on; what they share with the shipped path, the terms, the version question, the link and the code, holds for both.
+The rest of this section and the folder steps in the sections below describe the several-account path, which runs only while `antigravityMultiAccount` is on; what they share with the shipped path, the terms, the version question, the link, the code and a failed exit's words, holds for both.
 
 
 Antigravity serves crewmates only in the catalog (`google-antigravity`, `src/shared/providers.ts`), backed by `AntigravityAuthBackend` (`antigravityAuth.ts`); its bindings, `antigravity-folder` and `antigravity-login`, seat no first mate (`SEAT_BINDINGS`).
@@ -190,6 +190,7 @@ The background offer check runs the same exchange with no sign-in after it ("The
 The program opens no browser: it prints Google's sign-in link and waits on its stdin for the code Google's page shows after the person signs in.
 The app opens that link in the browser, also shows it in the sign-in's aside, and asks for the code in one prompt, which it writes to the program's stdin; the program's exit and the token file check say whether it signed in.
 Stopping the sign-in stops the program.
+When `agy acp --login` exits non-zero on its own, not stopped, timed out or refused as too old, the sign-in ends with "The Antigravity sign-in did not finish." and the program's own reason, the last line it printed that is neither an address alone nor a line ending in a colon, such as agy 1.5.27's "couldn't log in: token exchange failed: ..." (`loginFailureReason`, #542); the link and the paste prompt are never that reason, and a program that printed nothing else ends with "did not finish. Try again.", as Claude's sign-in does (`docs/claude-client.md`).
 Several Antigravity accounts may connect, each in its own folder, with one sign-in at a time (`MachineLogins`, `src/core/pi/machineLogins.ts`); adding another account shows Google's terms first and leaves the active account unchanged.
 Rows show the plan tier and the name the person gives, never the Google address; two rows signed in to the same Google account cannot be told apart, and the inactive row stays idle.
 Removing a folder account sends ACP `logout` on its folder (best-effort) and deletes its `home` folder; removing a legacy terminal account unbinds only and never signs the Terminal's program out.

@@ -14,6 +14,7 @@ public enum PhoneMessages {
     public static func `accountsAntigravityLoginChecking`() -> String { PhoneWords.format("accountsAntigravityLoginChecking", []) }
     public static func `accountsAntigravityLoginCode`() -> String { PhoneWords.format("accountsAntigravityLoginCode", []) }
     public static func `accountsAntigravityLoginCodePlaceholder`() -> String { PhoneWords.format("accountsAntigravityLoginCodePlaceholder", []) }
+    public static func `accountsAntigravityLoginFailed`(`reason`: String) -> String { PhoneWords.format("accountsAntigravityLoginFailed", [`reason`]) }
     public static func `accountsAntigravityLoginFinish`() -> String { PhoneWords.format("accountsAntigravityLoginFinish", []) }
     public static func `accountsAntigravityLoginKeyRefused`() -> String { PhoneWords.format("accountsAntigravityLoginKeyRefused", []) }
     public static func `accountsAntigravityLoginNoToken`() -> String { PhoneWords.format("accountsAntigravityLoginNoToken", []) }
@@ -9420,6 +9421,7 @@ extension PhoneWords {
         "accountsAntigravityLoginChecking": [],
         "accountsAntigravityLoginCode": [],
         "accountsAntigravityLoginCodePlaceholder": [],
+        "accountsAntigravityLoginFailed": ["reason"],
         "accountsAntigravityLoginFinish": [],
         "accountsAntigravityLoginKeyRefused": [],
         "accountsAntigravityLoginNoToken": [],

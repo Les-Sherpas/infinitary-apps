@@ -9,6 +9,7 @@
 "accountsAntigravityLoginChecking" = "正在檢查這台電腦上的 Antigravity 是否已登入...";
 "accountsAntigravityLoginCode" = "登入後，貼上頁面顯示的代碼。";
 "accountsAntigravityLoginCodePlaceholder" = "貼上代碼";
+"accountsAntigravityLoginFailed" = "Antigravity 登入未完成。Antigravity CLI 表示：%1$@";
 "accountsAntigravityLoginFinish" = "請在瀏覽器中完成登入，然後回到這裡。";
 "accountsAntigravityLoginKeyRefused" = "Google AI 方案透過 Antigravity 登入，而不是用金鑰。";
 "accountsAntigravityLoginNoToken" = "Antigravity 未在此帳號的資料夾中儲存登入。請重試。";

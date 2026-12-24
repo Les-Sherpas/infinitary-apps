@@ -7124,6 +7124,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `paste the code`;
   }
+  function accountsAntigravityLoginFailed(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يكتمل تسجيل الدخول إلى Antigravity. قال Antigravity CLI: ${reason}`;
+      case "cs":
+        return `Přihlášení k Antigravity nebylo dokončeno. Antigravity CLI hlásí: ${reason}`;
+      case "de":
+        return `Die Antigravity-Anmeldung wurde nicht abgeschlossen. Antigravity CLI meldet: ${reason}`;
+      case "es":
+        return `El inicio de sesión en Antigravity no terminó. Antigravity CLI dijo: ${reason}`;
+      case "fr":
+        return `La connexion à Antigravity n’a pas abouti. Antigravity CLI indique : ${reason}`;
+      case "ja":
+        return `Antigravity のサインインが完了しませんでした。Antigravity CLI のメッセージ: ${reason}`;
+      case "ko":
+        return `Antigravity 로그인이 끝나지 않았어요. Antigravity CLI 메시지: ${reason}`;
+      case "pl":
+        return `Logowanie do Antigravity nie zostało dokończone. Antigravity CLI zgłasza: ${reason}`;
+      case "pt-BR":
+        return `O login no Antigravity não terminou. O Antigravity CLI disse: ${reason}`;
+      case "ru":
+        return `Вход в Antigravity не завершился. Antigravity CLI сообщает: ${reason}`;
+      case "vi":
+        return `Quá trình đăng nhập Antigravity chưa hoàn tất. Antigravity CLI báo: ${reason}`;
+      case "zh-Hans":
+        return `Antigravity 登录未完成。Antigravity CLI 提示：${reason}`;
+      case "zh-Hant":
+        return `Antigravity 登入未完成。Antigravity CLI 表示：${reason}`;
+      case "en-XA":
+        return `[Ţĥé Åñţîĝŕáṽîţý šîĝñ-îñ ðîð ñöţ ƒîñîšĥ. Åñţîĝŕáṽîţý ÇĻÎ šáîð: ${reason} ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Antigravity sign-in did not finish. Antigravity CLI said: ‬${reason}`;
+    }
+    return `The Antigravity sign-in did not finish. Antigravity CLI said: ${reason}`;
+  }
   function accountsAntigravityLoginFinish() {
     switch (currentLanguage()) {
       case "ar":
@@ -314684,6 +314720,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsAntigravityLoginChecking,
     accountsAntigravityLoginCode,
     accountsAntigravityLoginCodePlaceholder,
+    accountsAntigravityLoginFailed,
     accountsAntigravityLoginFinish,
     accountsAntigravityLoginKeyRefused,
     accountsAntigravityLoginNoToken,
@@ -322697,6 +322734,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsAntigravityLoginChecking": [],
     "accountsAntigravityLoginCode": [],
     "accountsAntigravityLoginCodePlaceholder": [],
+    "accountsAntigravityLoginFailed": ["reason"],
     "accountsAntigravityLoginFinish": [],
     "accountsAntigravityLoginKeyRefused": [],
     "accountsAntigravityLoginNoToken": [],

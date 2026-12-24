@@ -8,6 +8,7 @@ accountsAntigravityLinkTerms
 accountsAntigravityLoginChecking		
 accountsAntigravityLoginCode		
 accountsAntigravityLoginCodePlaceholder		
+accountsAntigravityLoginFailed	reason	
 accountsAntigravityLoginFinish		
 accountsAntigravityLoginKeyRefused		
 accountsAntigravityLoginNoToken		

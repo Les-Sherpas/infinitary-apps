@@ -14,6 +14,7 @@ object PhoneMessages {
     fun `accountsAntigravityLoginChecking`(): String = PhoneWords.format("accountsAntigravityLoginChecking", listOf())
     fun `accountsAntigravityLoginCode`(): String = PhoneWords.format("accountsAntigravityLoginCode", listOf())
     fun `accountsAntigravityLoginCodePlaceholder`(): String = PhoneWords.format("accountsAntigravityLoginCodePlaceholder", listOf())
+    fun `accountsAntigravityLoginFailed`(`reason`: String): String = PhoneWords.format("accountsAntigravityLoginFailed", listOf(`reason`))
     fun `accountsAntigravityLoginFinish`(): String = PhoneWords.format("accountsAntigravityLoginFinish", listOf())
     fun `accountsAntigravityLoginKeyRefused`(): String = PhoneWords.format("accountsAntigravityLoginKeyRefused", listOf())
     fun `accountsAntigravityLoginNoToken`(): String = PhoneWords.format("accountsAntigravityLoginNoToken", listOf())

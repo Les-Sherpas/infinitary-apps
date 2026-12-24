@@ -9,6 +9,7 @@
 "accountsAntigravityLoginChecking" = "Sprawdzanie, czy Antigravity na tym komputerze jest już zalogowane...";
 "accountsAntigravityLoginCode" = "Po zalogowaniu się wklej kod, który pokaże strona.";
 "accountsAntigravityLoginCodePlaceholder" = "wklej kod";
+"accountsAntigravityLoginFailed" = "Logowanie do Antigravity nie zostało dokończone. Antigravity CLI zgłasza: %1$@";
 "accountsAntigravityLoginFinish" = "Dokończ logowanie w przeglądarce, a potem wróć tutaj.";
 "accountsAntigravityLoginKeyRefused" = "Do planu Google AI logujesz się przez Antigravity, nie kluczem.";
 "accountsAntigravityLoginNoToken" = "Antigravity nie zapisało logowania w folderze tego konta. Spróbuj ponownie.";

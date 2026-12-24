@@ -9,6 +9,7 @@
   "accountsAntigravityLoginChecking": "Đang kiểm tra xem Antigravity trên máy tính này đã đăng nhập chưa...",
   "accountsAntigravityLoginCode": "Dán mã mà trang hiển thị sau khi bạn đăng nhập xong.",
   "accountsAntigravityLoginCodePlaceholder": "dán mã vào đây",
+  "accountsAntigravityLoginFailed": "Quá trình đăng nhập Antigravity chưa hoàn tất. Antigravity CLI báo: {reason}",
   "accountsAntigravityLoginFinish": "Hoàn tất đăng nhập trên trình duyệt của bạn, rồi quay lại đây.",
   "accountsAntigravityLoginKeyRefused": "Gói Google AI đăng nhập thông qua Antigravity, không dùng khóa.",
   "accountsAntigravityLoginNoToken": "Antigravity đã không lưu thông tin đăng nhập trong thư mục của tài khoản này. Hãy thử lại.",

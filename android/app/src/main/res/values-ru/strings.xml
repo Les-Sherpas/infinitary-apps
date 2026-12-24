@@ -12,6 +12,7 @@
     <string name="accountsAntigravityLoginChecking">Проверяем, выполнен ли уже вход в Antigravity на этом компьютере…</string>
     <string name="accountsAntigravityLoginCode">Вставьте код, который страница покажет после входа.</string>
     <string name="accountsAntigravityLoginCodePlaceholder">вставьте код</string>
+    <string name="accountsAntigravityLoginFailed">Вход в Antigravity не завершился. Antigravity CLI сообщает: %1$s</string>
     <string name="accountsAntigravityLoginFinish">Завершите вход в браузере, затем вернитесь сюда.</string>
     <string name="accountsAntigravityLoginKeyRefused">Тариф Google AI подключается через вход в Antigravity, а не по ключу.</string>
     <string name="accountsAntigravityLoginNoToken">Antigravity не сохранил вход в папке этого аккаунта. Попробуйте снова.</string>

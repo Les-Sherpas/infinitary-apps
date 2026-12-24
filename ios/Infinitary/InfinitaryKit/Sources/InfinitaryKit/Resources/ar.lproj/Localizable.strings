@@ -9,6 +9,7 @@
 "accountsAntigravityLoginChecking" = "جارٍ التحقق مما إذا كان Antigravity على هذا الحاسوب قد سجّل الدخول بالفعل...";
 "accountsAntigravityLoginCode" = "الصق الرمز الذي تعرضه الصفحة بعد تسجيل الدخول.";
 "accountsAntigravityLoginCodePlaceholder" = "الصق الرمز";
+"accountsAntigravityLoginFailed" = "لم يكتمل تسجيل الدخول إلى Antigravity. قال Antigravity CLI: %1$@";
 "accountsAntigravityLoginFinish" = "أكمل تسجيل الدخول في متصفحك، ثم عُد إلى هنا.";
 "accountsAntigravityLoginKeyRefused" = "تسجّل خطة Google AI الدخول عبر Antigravity، وليس باستخدام مفتاح.";
 "accountsAntigravityLoginNoToken" = "لم يحفظ Antigravity تسجيل دخول في مجلد هذا الحساب. حاول مرة أخرى.";

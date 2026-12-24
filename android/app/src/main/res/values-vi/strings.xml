@@ -12,6 +12,7 @@
     <string name="accountsAntigravityLoginChecking">Đang kiểm tra xem Antigravity trên máy tính này đã đăng nhập chưa...</string>
     <string name="accountsAntigravityLoginCode">Dán mã mà trang hiển thị sau khi bạn đăng nhập xong.</string>
     <string name="accountsAntigravityLoginCodePlaceholder">dán mã vào đây</string>
+    <string name="accountsAntigravityLoginFailed">Quá trình đăng nhập Antigravity chưa hoàn tất. Antigravity CLI báo: %1$s</string>
     <string name="accountsAntigravityLoginFinish">Hoàn tất đăng nhập trên trình duyệt của bạn, rồi quay lại đây.</string>
     <string name="accountsAntigravityLoginKeyRefused">Gói Google AI đăng nhập thông qua Antigravity, không dùng khóa.</string>
     <string name="accountsAntigravityLoginNoToken">Antigravity đã không lưu thông tin đăng nhập trong thư mục của tài khoản này. Hãy thử lại.</string>

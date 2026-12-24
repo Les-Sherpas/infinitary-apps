@@ -12,6 +12,7 @@
     <string name="accountsAntigravityLoginChecking">Comprobando si Antigravity ya tiene la sesión iniciada en esta computadora...</string>
     <string name="accountsAntigravityLoginCode">Pega el código que muestra la página después de iniciar sesión.</string>
     <string name="accountsAntigravityLoginCodePlaceholder">pega el código</string>
+    <string name="accountsAntigravityLoginFailed">El inicio de sesión en Antigravity no terminó. Antigravity CLI dijo: %1$s</string>
     <string name="accountsAntigravityLoginFinish">Termina de iniciar sesión en tu navegador y vuelve aquí.</string>
     <string name="accountsAntigravityLoginKeyRefused">Un plan de Google AI inicia sesión con Antigravity, no con una clave.</string>
     <string name="accountsAntigravityLoginNoToken">Antigravity no guardó ningún inicio de sesión en la carpeta de esta cuenta. Inténtalo de nuevo.</string>

@@ -12,6 +12,7 @@
     <string name="accountsAntigravityLoginChecking">Es wird geprüft, ob Antigravity auf diesem Computer bereits angemeldet ist...</string>
     <string name="accountsAntigravityLoginCode">Füge den Code ein, den die Seite nach der Anmeldung zeigt.</string>
     <string name="accountsAntigravityLoginCodePlaceholder">Code einfügen</string>
+    <string name="accountsAntigravityLoginFailed">Die Antigravity-Anmeldung wurde nicht abgeschlossen. Antigravity CLI meldet: %1$s</string>
     <string name="accountsAntigravityLoginFinish">Schließe die Anmeldung im Browser ab und komm dann hierher zurück.</string>
     <string name="accountsAntigravityLoginKeyRefused">Ein Google-AI-Tarif meldet sich über Antigravity an, nicht mit einem Schlüssel.</string>
     <string name="accountsAntigravityLoginNoToken">Antigravity hat keine Anmeldung im Ordner dieses Kontos gespeichert. Versuche es erneut.</string>

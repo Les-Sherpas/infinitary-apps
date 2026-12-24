@@ -12,6 +12,7 @@
     <string name="accountsAntigravityLoginChecking">جارٍ التحقق مما إذا كان Antigravity على هذا الحاسوب قد سجّل الدخول بالفعل...</string>
     <string name="accountsAntigravityLoginCode">الصق الرمز الذي تعرضه الصفحة بعد تسجيل الدخول.</string>
     <string name="accountsAntigravityLoginCodePlaceholder">الصق الرمز</string>
+    <string name="accountsAntigravityLoginFailed">لم يكتمل تسجيل الدخول إلى Antigravity. قال Antigravity CLI: %1$s</string>
     <string name="accountsAntigravityLoginFinish">أكمل تسجيل الدخول في متصفحك، ثم عُد إلى هنا.</string>
     <string name="accountsAntigravityLoginKeyRefused">تسجّل خطة Google AI الدخول عبر Antigravity، وليس باستخدام مفتاح.</string>
     <string name="accountsAntigravityLoginNoToken">لم يحفظ Antigravity تسجيل دخول في مجلد هذا الحساب. حاول مرة أخرى.</string>

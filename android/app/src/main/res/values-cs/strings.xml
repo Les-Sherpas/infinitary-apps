@@ -12,6 +12,7 @@
     <string name="accountsAntigravityLoginChecking">Ověřuje se, zda je Antigravity na tomto počítači už přihlášeno...</string>
     <string name="accountsAntigravityLoginCode">Po přihlášení vložte kód, který stránka zobrazí.</string>
     <string name="accountsAntigravityLoginCodePlaceholder">vložte kód</string>
+    <string name="accountsAntigravityLoginFailed">Přihlášení k Antigravity nebylo dokončeno. Antigravity CLI hlásí: %1$s</string>
     <string name="accountsAntigravityLoginFinish">Dokončete přihlášení v prohlížeči a pak se sem vraťte.</string>
     <string name="accountsAntigravityLoginKeyRefused">Tarif Google AI se přihlašuje přes Antigravity, ne klíčem.</string>
     <string name="accountsAntigravityLoginNoToken">Antigravity neuložilo přihlášení do složky tohoto účtu. Zkuste to znovu.</string>

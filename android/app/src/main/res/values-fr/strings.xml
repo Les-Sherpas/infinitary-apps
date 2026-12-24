@@ -12,6 +12,7 @@
     <string name="accountsAntigravityLoginChecking">Vérification de la connexion d\'Antigravity sur cet ordinateur...</string>
     <string name="accountsAntigravityLoginCode">Collez le code que la page affiche une fois connecté.</string>
     <string name="accountsAntigravityLoginCodePlaceholder">collez le code</string>
+    <string name="accountsAntigravityLoginFailed">La connexion à Antigravity n’a pas abouti. Antigravity CLI indique : %1$s</string>
     <string name="accountsAntigravityLoginFinish">Terminez la connexion dans votre navigateur, puis revenez ici.</string>
     <string name="accountsAntigravityLoginKeyRefused">Un forfait Google AI se connecte via Antigravity, pas avec une clé.</string>
     <string name="accountsAntigravityLoginNoToken">Antigravity n\'a enregistré aucune connexion dans le dossier de ce compte. Réessayez.</string>

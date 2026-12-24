@@ -12,6 +12,7 @@
     <string name="accountsAntigravityLoginChecking">このコンピューターの Antigravity がすでにサインインしているか確認しています...</string>
     <string name="accountsAntigravityLoginCode">サインイン後にページに表示されるコードを貼り付けてください。</string>
     <string name="accountsAntigravityLoginCodePlaceholder">コードを貼り付け</string>
+    <string name="accountsAntigravityLoginFailed">Antigravity のサインインが完了しませんでした。Antigravity CLI のメッセージ: %1$s</string>
     <string name="accountsAntigravityLoginFinish">ブラウザでサインインを終えたら、ここに戻ってください。</string>
     <string name="accountsAntigravityLoginKeyRefused">Google AI のプランはキーではなく Antigravity でサインインします。</string>
     <string name="accountsAntigravityLoginNoToken">Antigravity がこのアカウントのフォルダにサインインを保存しませんでした。もう一度お試しください。</string>
