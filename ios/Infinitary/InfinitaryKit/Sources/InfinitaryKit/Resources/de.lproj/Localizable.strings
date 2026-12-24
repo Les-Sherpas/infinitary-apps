@@ -4325,6 +4325,9 @@
 "projectSummaryRepositories" = "Repositorys";
 "projectsAddressDiffers" = "Die App hat im Ordner dieses Projekts eine andere Adresse gefunden als die gespeicherte.";
 "projectsAddressKept" = "Bis du die Änderung übernimmst, behält das Projekt seine gespeicherte Adresse.";
+"projectsFolderHoldsSignIns" = "%1$@ enthält eigene Anmeldungen oder Schlüssel der App, die nie kopiert werden: Nenne einen Ordner, der sie nicht enthält.";
+"projectsFolderIsFile" = "%1$@ ist eine Datei, kein Ordner: Nenne den Ordner des Projekts.";
+"projectsFolderNotBundled" = "%1$@ konnte nicht gebündelt werden: %2$@.";
 "projectsForgeAccountUpdate" = "%1$@ muss aktualisiert werden, bevor er an einem Projekt arbeiten kann, das eines von mehreren Konten auf seinem Code-Host verwendet.";
 "projectsHost" = "der Host des Projekts";
 "projectsMoveAfterNew" = "Ein eigenes Projekt (%1$@)";
@@ -4359,6 +4362,9 @@
 "projectsSetupDeliveryDirectPr" = "Pull Requests";
 "projectsSetupDeliveryLocalOnly" = "Lokal zusammengeführt";
 "projectsSetupDeliveryQueuePr" = "Gebündelte Pull Requests";
+"projectsSetupFolderElsewhere" = "Beim Hinzufügen wird der Ordner von %1$@ in deinen Projektordner kopiert: jeder Branch und jedes Tag sowie die Dateien, die sich seit dem letzten Commit geändert haben. Dateien, die git ignoriert, etwa .env, bleiben dort. Der Ordner auf %1$@ bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.";
+"projectsSetupFolderElsewherePlain" = "Beim Hinzufügen wird der Ordner von %1$@ in deinen Projektordner kopiert, seine Dateien als erster Commit der Kopie. Nur Dateien, die seine .gitignore nennt, bleiben dort. Der Ordner auf %1$@ bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.";
+"projectsSetupFolderOrigin" = "Sein origin, %1$@, ist ein Ordner auf %2$@. Die Kopie behält es deshalb als Remote %3$@ und beginnt mit „Lokal zusammengeführt“.";
 "projectsSetupLeftFolder" = "Sein Ordner liegt noch in deinem Projektordner, daher verknüpft das Hinzufügen diesen Ordner, statt das Projekt ein zweites Mal zu klonen.";
 "projectsSetupWorkLead" = "„Starten“ fügt %1$@ zu deinen Projekten hinzu und ein Crewmitglied beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.";
 "projectsSetupWorkLeadInto" = "„Starten“ fügt das Repository %2$@ zu %3$@ (Kürzel %1$@) hinzu und ein Crewmitglied beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.";
@@ -5329,6 +5335,7 @@
 "settingsAddProjectAdd" = "Hinzufügen";
 "settingsAddProjectAddFolder" = "Ordner hinzufügen";
 "settingsAddProjectAdded" = "%1$@ hinzugefügt.";
+"settingsAddProjectAddedCopy" = "%2$@ hinzugefügt: Sein Ordner auf %1$@ ist in deinen Projektordner kopiert, und der Ordner dort bleibt, wie er ist.";
 "settingsAddProjectAddedGit" = "%1$@ hinzugefügt. Git in diesem Ordner gestartet, mit einem leeren ersten Commit.";
 "settingsAddProjectAddedLeftFolder" = "%1$@ hinzugefügt. Sein Ordner lag noch in deinem Projektordner, also wurde dieser Ordner verknüpft, statt das Projekt neu zu klonen.";
 "settingsAddProjectAddedMark" = "hinzugefügt";
@@ -5338,6 +5345,7 @@
 "settingsAddProjectClose" = "Schließen";
 "settingsAddProjectFind" = "Projekt suchen";
 "settingsAddProjectFirstmate" = "Ein kunchenguid/firstmate-Setup übernehmen";
+"settingsAddProjectFolderCopied" = "Beim Hinzufügen wird der Ordner mit jedem Branch, jedem Tag und jeder noch nicht committeten Änderung in deinen Projektordner kopiert. Dateien, die git ignoriert, bleiben auf %1$@, und der Ordner dort bleibt, wie er ist.";
 "settingsAddProjectFolderHere" = "Ordner auf diesem Computer";
 "settingsAddProjectFolderOn" = "Ordner auf %1$@";
 "settingsAddProjectFolderPathOn" = "Der Pfad des Ordners auf %1$@";

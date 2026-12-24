@@ -4325,6 +4325,9 @@
 "projectSummaryRepositories" = "Repositórios";
 "projectsAddressDiffers" = "O app encontrou na pasta deste projeto um endereço diferente do que tinha salvo.";
 "projectsAddressKept" = "Até você aplicar a mudança, o projeto mantém o endereço salvo.";
+"projectsFolderHoldsSignIns" = "%1$@ contém logins ou chaves do próprio app, que nunca são copiados: indique uma pasta que não os contenha.";
+"projectsFolderIsFile" = "%1$@ é um arquivo, não uma pasta: indique a pasta do projeto.";
+"projectsFolderNotBundled" = "Não foi possível empacotar %1$@: %2$@.";
 "projectsForgeAccountUpdate" = "%1$@ precisa ser atualizado antes de poder trabalhar em um projeto que usa uma de várias contas no host de código dele.";
 "projectsHost" = "o host do projeto";
 "projectsMoveAfterNew" = "Um projeto próprio (%1$@)";
@@ -4359,6 +4362,9 @@
 "projectsSetupDeliveryDirectPr" = "Solicitações de pull";
 "projectsSetupDeliveryLocalOnly" = "Mesclagem local";
 "projectsSetupDeliveryQueuePr" = "Solicitações de pull em lote";
+"projectsSetupFolderElsewhere" = "Adicioná-lo copia a pasta de %1$@ para a sua pasta de projetos: cada branch e cada tag, e os arquivos alterados desde o último commit. Arquivos que o git ignora, como .env, ficam lá. A pasta em %1$@ continua como está e não recebe nada do trabalho da tripulação.";
+"projectsSetupFolderElsewherePlain" = "Adicioná-lo copia a pasta de %1$@ para a sua pasta de projetos, com os arquivos dela como o primeiro commit da cópia. Só os arquivos que o .gitignore dela nomeia ficam lá. A pasta em %1$@ fica como está e não recebe nada do trabalho da tripulação.";
+"projectsSetupFolderOrigin" = "A origin dele, %1$@, é uma pasta em %2$@, então a cópia a mantém como o remoto %3$@ e começa com Mesclagem local.";
 "projectsSetupLeftFolder" = "A pasta dele ainda está na sua pasta de projetos, então adicioná-lo vincula essa pasta em vez de clonar o projeto de novo.";
 "projectsSetupWorkLead" = "“Iniciar” adiciona %1$@ aos seus projetos e um tripulante começa o trabalho. Nada muda até você clicar em “Iniciar”.";
 "projectsSetupWorkLeadInto" = "“Iniciar” adiciona o repositório %2$@ a %3$@ (chave %1$@) e um tripulante começa o trabalho. Nada muda até você clicar em “Iniciar”.";
@@ -5329,6 +5335,7 @@
 "settingsAddProjectAdd" = "Adicionar";
 "settingsAddProjectAddFolder" = "Adicionar pasta";
 "settingsAddProjectAdded" = "%1$@ adicionado.";
+"settingsAddProjectAddedCopy" = "%2$@ adicionado: a pasta dele em %1$@ foi copiada para a sua pasta de projetos, e a pasta de lá continua como está.";
 "settingsAddProjectAddedGit" = "%1$@ adicionado. O git foi iniciado nesta pasta com um primeiro commit vazio.";
 "settingsAddProjectAddedLeftFolder" = "%1$@ adicionado. A pasta dele ainda estava na sua pasta de projetos, então essa pasta foi vinculada em vez de clonar o projeto de novo.";
 "settingsAddProjectAddedMark" = "adicionado";
@@ -5338,6 +5345,7 @@
 "settingsAddProjectClose" = "Fechar";
 "settingsAddProjectFind" = "Buscar um repositório";
 "settingsAddProjectFirstmate" = "Migrar uma configuração do kunchenguid/firstmate";
+"settingsAddProjectFolderCopied" = "Adicioná-lo copia a pasta para a sua pasta de projetos com cada branch, cada tag e cada alteração ainda sem commit. Arquivos que o git ignora ficam em %1$@, e a pasta de lá continua como está.";
 "settingsAddProjectFolderHere" = "Pasta neste computador";
 "settingsAddProjectFolderOn" = "Pasta em %1$@";
 "settingsAddProjectFolderPathOn" = "O caminho da pasta em %1$@";

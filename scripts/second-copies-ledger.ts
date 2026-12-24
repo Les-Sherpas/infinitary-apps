@@ -197,7 +197,7 @@ export const LEDGER: Ledger = {
     "src/core/tasks/taskStarts.ts": [stands("owns", "a task on a computer that runs work has its working copy there, none here", 1)],
     "src/core/tasks/taskTemp.ts": [stands("owns", FILES_THERE, 1)],
     "src/core/workspace/projectChanges.ts": [stands("one record", RUNS_ON_NULL, 1)],
-    "src/core/workspace/projectSetups.ts": [stands("one record", RUNS_ON_NULL, 2)],
+    "src/core/workspace/projectSetups.ts": [stands("one record", RUNS_ON_NULL, 2), stands("one record", "the projects folder and its record live at the home, so a folder named on the home is linked where it is and a folder on another computer is copied home", 2)],
     "src/core/workspace/repoRegistry.ts": [stands("owns", FILES_THERE, 1)],
     "src/panels/now/cards/board.tsx": [stands("link", OUT_OF_REACH, 1)],
     "src/panels/now/row.tsx": [stands("link", OUT_OF_REACH, 3)],
@@ -366,6 +366,7 @@ export const LEDGER: Ledger = {
     "src/shared/devices.ts deviceTakesWork":
       "whether a computer's Can take work switch is on; contractFeatures' takesWork reads whether a version can run work",
     "src/shared/devices.ts deviceNamed": "finds a computer by name; knowledge's named finds an entry",
+    "src/shared/forge.ts isFolderRemote": "whether a remote's address names no host; readPolicy's isFolder asks whether a path on disk is a folder",
   },
 
   flags: {
@@ -417,6 +418,7 @@ export const LEDGER: Ledger = {
       stands("link", "files a closed task kept on another computer are swept when that computer is back in reach", 9),
     ],
     "src/core/tasks/taskStarts.ts": [stands("owns", "a task on a computer that runs work has its working copy there, none here", 1)],
+    "src/core/workspace/projectSetups.ts": [stands("one record", "the missing-folder refusal names the similar folders it found on other computers apart from the home's, so the first mate can bring one", 4)],
     "src/renderer/src/character/crew/computers.ts": [stands("one record", "the crew drawing places each task at the computer its record names, and the home for none", 6)],
     "src/renderer/src/design/core/TaskResourceUse.tsx": [stands("one record", NULL_IS_HOME, 1)],
     "src/shared/placement.ts": [stands("one record", NULL_IS_HOME, 2)],

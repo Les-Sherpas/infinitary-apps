@@ -4325,6 +4325,9 @@
 "projectSummaryRepositories" = "Kho lưu trữ";
 "projectsAddressDiffers" = "Ứng dụng tìm thấy trong thư mục của dự án này một địa chỉ khác với địa chỉ đã lưu.";
 "projectsAddressKept" = "Cho đến khi bạn áp dụng thay đổi, dự án vẫn giữ địa chỉ đã lưu.";
+"projectsFolderHoldsSignIns" = "%1$@ chứa thông tin đăng nhập hoặc khóa riêng của ứng dụng, vốn không bao giờ được sao chép: hãy chỉ ra một thư mục không chứa chúng.";
+"projectsFolderIsFile" = "%1$@ là một tệp, không phải thư mục: hãy chỉ ra thư mục của dự án.";
+"projectsFolderNotBundled" = "Không thể đóng gói %1$@: %2$@.";
 "projectsForgeAccountUpdate" = "Cần cập nhật %1$@ trước khi máy này có thể làm việc trên một dự án dùng một trong nhiều tài khoản trên máy chủ mã nguồn của dự án.";
 "projectsHost" = "máy chủ dự án";
 "projectsMoveAfterNew" = "Dự án riêng (%1$@)";
@@ -4359,6 +4362,9 @@
 "projectsSetupDeliveryDirectPr" = "Pull request";
 "projectsSetupDeliveryLocalOnly" = "Gộp cục bộ";
 "projectsSetupDeliveryQueuePr" = "Pull request theo lô";
+"projectsSetupFolderElsewhere" = "Khi thêm, thư mục trên %1$@ được sao chép vào thư mục dự án của bạn: mọi nhánh và tag, cùng các tệp đã thay đổi kể từ commit gần nhất. Các tệp git bỏ qua, như .env, vẫn ở lại đó. Thư mục trên %1$@ vẫn giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.";
+"projectsSetupFolderElsewherePlain" = "Khi thêm, thư mục trên %1$@ được sao chép vào thư mục dự án của bạn, các tệp của nó thành commit đầu tiên của bản sao. Chỉ các tệp mà .gitignore của nó nêu tên ở lại đó. Thư mục trên %1$@ giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.";
+"projectsSetupFolderOrigin" = "origin của nó, %1$@, là một thư mục trên %2$@, nên bản sao giữ nó làm remote %3$@ và bắt đầu với Gộp cục bộ.";
 "projectsSetupLeftFolder" = "Thư mục của kho vẫn còn trong thư mục dự án của bạn, nên việc thêm sẽ liên kết tới thư mục đó thay vì clone thêm một bản thứ hai.";
 "projectsSetupWorkLead" = "Bắt đầu sẽ thêm %1$@ vào các dự án của bạn và một thủy thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.";
 "projectsSetupWorkLeadInto" = "Bắt đầu sẽ thêm kho lưu trữ %2$@ vào %3$@ (mã %1$@) và một thủy thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.";
@@ -5329,6 +5335,7 @@
 "settingsAddProjectAdd" = "Thêm";
 "settingsAddProjectAddFolder" = "Thêm thư mục";
 "settingsAddProjectAdded" = "Đã thêm %1$@.";
+"settingsAddProjectAddedCopy" = "Đã thêm %2$@: thư mục trên %1$@ đã được sao chép vào thư mục dự án của bạn, còn thư mục ở đó vẫn giữ nguyên.";
 "settingsAddProjectAddedGit" = "Đã thêm %1$@. Đã khởi tạo git trong thư mục này với một commit đầu tiên trống.";
 "settingsAddProjectAddedLeftFolder" = "Đã thêm %1$@. Thư mục của dự án vẫn còn trong thư mục dự án của bạn nên đã được liên kết thay vì clone lại.";
 "settingsAddProjectAddedMark" = "đã thêm";
@@ -5338,6 +5345,7 @@
 "settingsAddProjectClose" = "Đóng";
 "settingsAddProjectFind" = "Tìm dự án";
 "settingsAddProjectFirstmate" = "Chuyển thiết lập kunchenguid/firstmate sang đây";
+"settingsAddProjectFolderCopied" = "Khi thêm, thư mục được sao chép vào thư mục dự án của bạn cùng mọi nhánh, tag và thay đổi chưa commit. Các tệp git bỏ qua vẫn ở trên %1$@, còn thư mục ở đó vẫn giữ nguyên.";
 "settingsAddProjectFolderHere" = "Thư mục trên máy tính này";
 "settingsAddProjectFolderOn" = "Thư mục trên %1$@";
 "settingsAddProjectFolderPathOn" = "Đường dẫn thư mục trên %1$@";

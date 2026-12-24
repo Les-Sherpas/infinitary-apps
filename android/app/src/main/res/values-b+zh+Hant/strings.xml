@@ -4823,6 +4823,9 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s 中的 %1$s 個任務現在改為在本機建置，不建立 pull request。</item>
     </plurals>
+    <string name="projectsFolderHoldsSignIns">%1$s 包含應用程式自己的登入資訊或金鑰，這些永遠不會被複製：請指定不含它們的資料夾。</string>
+    <string name="projectsFolderIsFile">%1$s 是檔案，不是資料夾：請指定專案的資料夾。</string>
+    <string name="projectsFolderNotBundled">無法打包 %1$s：%2$s。</string>
     <string name="projectsForgeAccountUpdate">必須先更新 %1$s，它才能處理在程式碼主機上使用多個帳號之一的專案。</string>
     <string name="projectsHost">專案的主機</string>
     <string name="projectsMoveAfterNew">單獨的專案（%1$s）</string>
@@ -4890,6 +4893,9 @@
     <string name="projectsSetupDeliveryDirectPr">Pull request</string>
     <string name="projectsSetupDeliveryLocalOnly">本機合併</string>
     <string name="projectsSetupDeliveryQueuePr">批次 pull request</string>
+    <string name="projectsSetupFolderElsewhere">加入時會把 %1$s 上的資料夾複製到你的專案資料夾：所有分支和標籤，以及上次提交以來改動過的檔案。git 忽略的檔案（例如 .env）留在那裡。%1$s 上的資料夾保持原樣，船員的工作不會寫入其中。</string>
+    <string name="projectsSetupFolderElsewherePlain">加入時會把 %1$s 上的資料夾複製到你的專案資料夾，其檔案成為副本的第一次提交。只有它的 .gitignore 列出的檔案留在那裡。%1$s 上的資料夾保持原樣，船員的工作不會寫入其中。</string>
+    <string name="projectsSetupFolderOrigin">它的 origin %1$s 是 %2$s 上的資料夾，所以副本把它保留為遠端 %3$s，並以本機合併開始。</string>
     <string name="projectsSetupLeftFolder">它的資料夾還在你的專案資料夾中，所以加入時會連結這個資料夾，而不是再複製一份。</string>
     <plurals name="projectsSetupPanels">
         <item quantity="other">它的檔案帶有 %1$s 個面板，加入時處於關閉狀態；可在「設定」→「面板」中逐一開啟。</item>
@@ -6001,6 +6007,7 @@
     <string name="settingsAddProjectAdd">加入</string>
     <string name="settingsAddProjectAddFolder">加入資料夾</string>
     <string name="settingsAddProjectAdded">已加入 %1$s。</string>
+    <string name="settingsAddProjectAddedCopy">已加入 %2$s：它在 %1$s 上的資料夾已複製到你的專案資料夾，那裡的資料夾保持原樣。</string>
     <string name="settingsAddProjectAddedGit">已加入 %1$s。已在這個資料夾中啟用 git，並建立一個空的第一次提交。</string>
     <string name="settingsAddProjectAddedLeftFolder">已加入 %1$s。它的資料夾還在你的專案資料夾中，所以直接連結了它，沒有重新複製。</string>
     <string name="settingsAddProjectAddedMark">已加入</string>
@@ -6010,6 +6017,7 @@
     <string name="settingsAddProjectClose">關閉</string>
     <string name="settingsAddProjectFind">尋找存放庫</string>
     <string name="settingsAddProjectFirstmate">移轉 kunchenguid/firstmate 設定</string>
+    <string name="settingsAddProjectFolderCopied">加入時會把資料夾連同所有分支、標籤和尚未提交的改動複製到你的專案資料夾。git 忽略的檔案留在 %1$s 上，那裡的資料夾保持原樣。</string>
     <string name="settingsAddProjectFolderHere">這台電腦上的資料夾</string>
     <string name="settingsAddProjectFolderOn">%1$s 上的資料夾</string>
     <string name="settingsAddProjectFolderPathOn">這個資料夾在 %1$s 上的路徑</string>

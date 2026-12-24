@@ -125398,6 +125398,115 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} tasks in ${project} now build locally, without a pull request.`;
     }
   }
+  function projectsFolderHoldsSignIns(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحوي ${path} عمليات تسجيل الدخول أو المفاتيح الخاصة بالتطبيق، وهي لا تُنسخ أبدًا: سمِّ مجلدًا لا يحويها.`;
+      case "cs":
+        return `${path} obsahuje vlastní přihlášení nebo klíče aplikace, které se nikdy nekopírují: zadejte složku, která je neobsahuje.`;
+      case "de":
+        return `${path} enthält eigene Anmeldungen oder Schlüssel der App, die nie kopiert werden: Nenne einen Ordner, der sie nicht enthält.`;
+      case "es":
+        return `${path} contiene inicios de sesión o claves propios de la app, que nunca se copian: indica una carpeta que no los contenga.`;
+      case "fr":
+        return `${path} contient les connexions ou les clés propres à l’app, qui ne sont jamais copiées : indique un dossier qui n’en contient pas.`;
+      case "ja":
+        return `${path} にはアプリ自身のサインインやキーが含まれており、それらはコピーされません。含まないフォルダを指定してください。`;
+      case "ko":
+        return `${path}에는 앱 자체의 로그인이나 키가 있으며, 이는 절대 복사되지 않습니다. 이를 포함하지 않는 폴더를 지정하세요.`;
+      case "pl":
+        return `${path} zawiera własne logowania lub klucze aplikacji, których nigdy się nie kopiuje: podaj folder, który ich nie zawiera.`;
+      case "pt-BR":
+        return `${path} contém logins ou chaves do próprio app, que nunca são copiados: indique uma pasta que não os contenha.`;
+      case "ru":
+        return `${path} содержит собственные входы или ключи приложения, которые никогда не копируются: укажите папку без них.`;
+      case "vi":
+        return `${path} chứa thông tin đăng nhập hoặc khóa riêng của ứng dụng, vốn không bao giờ được sao chép: hãy chỉ ra một thư mục không chứa chúng.`;
+      case "zh-Hans":
+        return `${path} 包含应用自己的登录信息或密钥，这些永远不会被复制：请指定不含它们的文件夹。`;
+      case "zh-Hant":
+        return `${path} 包含應用程式自己的登入資訊或金鑰，這些永遠不會被複製：請指定不含它們的資料夾。`;
+      case "en-XA":
+        return `[${path} ĥöļðš ţĥé áþþ'š öŵñ šîĝñ-îñš öŕ ķéýš, ŵĥîçĥ áŕé ñéṽéŕ çöþîéð: ñáɱé á ƒöļðéŕ ţĥáţ ðöéš ñöţ ĥöļð ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${path}‮ holds the app's own sign-ins or keys, which are never copied: name a folder that does not hold them.‬`;
+    }
+    return `${path} holds the app's own sign-ins or keys, which are never copied: name a folder that does not hold them.`;
+  }
+  function projectsFolderIsFile(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `‏${path} ملف وليس مجلدًا: سمِّ مجلد المشروع.`;
+      case "cs":
+        return `${path} je soubor, ne složka: zadejte složku projektu.`;
+      case "de":
+        return `${path} ist eine Datei, kein Ordner: Nenne den Ordner des Projekts.`;
+      case "es":
+        return `${path} es un archivo, no una carpeta: indica la carpeta del proyecto.`;
+      case "fr":
+        return `${path} est un fichier, pas un dossier : indique le dossier du projet.`;
+      case "ja":
+        return `${path} はフォルダではなくファイルです。プロジェクトのフォルダを指定してください。`;
+      case "ko":
+        return `${path}은(는) 폴더가 아니라 파일입니다. 프로젝트 폴더를 지정하세요.`;
+      case "pl":
+        return `${path} to plik, nie folder: podaj folder projektu.`;
+      case "pt-BR":
+        return `${path} é um arquivo, não uma pasta: indique a pasta do projeto.`;
+      case "ru":
+        return `${path} — это файл, а не папка: укажите папку проекта.`;
+      case "vi":
+        return `${path} là một tệp, không phải thư mục: hãy chỉ ra thư mục của dự án.`;
+      case "zh-Hans":
+        return `${path} 是文件，不是文件夹：请指定项目的文件夹。`;
+      case "zh-Hant":
+        return `${path} 是檔案，不是資料夾：請指定專案的資料夾。`;
+      case "en-XA":
+        return `[${path} îš á ƒîļé, ñöţ á ƒöļðéŕ: ñáɱé ţĥé þŕöĵéçţ'š ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${path}‮ is a file, not a folder: name the project's folder.‬`;
+    }
+    return `${path} is a file, not a folder: name the project's folder.`;
+  }
+  function projectsFolderNotBundled(input2) {
+    const path = input2.path;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تجميع ${path}: ${reason}.`;
+      case "cs":
+        return `${path} se nepodařilo zabalit: ${reason}.`;
+      case "de":
+        return `${path} konnte nicht gebündelt werden: ${reason}.`;
+      case "es":
+        return `No se pudo empaquetar ${path}: ${reason}.`;
+      case "fr":
+        return `${path} n’a pas pu être empaqueté : ${reason}.`;
+      case "ja":
+        return `${path} をバンドルできませんでした: ${reason}。`;
+      case "ko":
+        return `${path}을(를) 번들로 만들 수 없습니다: ${reason}.`;
+      case "pl":
+        return `Nie udało się spakować ${path}: ${reason}.`;
+      case "pt-BR":
+        return `Não foi possível empacotar ${path}: ${reason}.`;
+      case "ru":
+        return `Не удалось упаковать ${path}: ${reason}.`;
+      case "vi":
+        return `Không thể đóng gói ${path}: ${reason}.`;
+      case "zh-Hans":
+        return `无法打包 ${path}：${reason}。`;
+      case "zh-Hant":
+        return `無法打包 ${path}：${reason}。`;
+      case "en-XA":
+        return `[${path} çöûļð ñöţ ƀé ƀûñðļéð: ${reason}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `${path}‮ could not be bundled: ‬${reason}‮.‬`;
+    }
+    return `${path} could not be bundled: ${reason}.`;
+  }
   function projectsForgeAccountUpdate(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -128056,6 +128165,116 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Batched pull requests‬`;
     }
     return `Batched pull requests`;
+  }
+  function projectsSetupFolderElsewhere(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنسخ إضافتُه المجلد من ${computer} إلى مجلد مشاريعك: كل فرع وكل وسم، والملفات التي تغيّرت منذ آخر إيداع. الملفات التي يتجاهلها git، مثل .env، تبقى هناك. يبقى المجلد على ${computer} كما هو ولا يصله شيء من عمل الطاقم.`;
+      case "cs":
+        return `Přidáním se složka z počítače ${computer} zkopíruje do vaší složky projektů: každá větev a každý tag a soubory změněné od posledního commitu. Soubory, které git ignoruje, například .env, zůstanou tam. Složka na počítači ${computer} zůstane tak, jak je, a nedostane nic z práce posádky.`;
+      case "de":
+        return `Beim Hinzufügen wird der Ordner von ${computer} in deinen Projektordner kopiert: jeder Branch und jedes Tag sowie die Dateien, die sich seit dem letzten Commit geändert haben. Dateien, die git ignoriert, etwa .env, bleiben dort. Der Ordner auf ${computer} bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.`;
+      case "es":
+        return `Al agregarlo se copia la carpeta de ${computer} a tu carpeta de proyectos: cada rama y cada tag, y los archivos cambiados desde la última confirmación. Los archivos que git ignora, como .env, se quedan allí. La carpeta en ${computer} se queda como está y no recibe nada del trabajo de la tripulación.`;
+      case "fr":
+        return `L’ajouter copie le dossier de ${computer} dans votre dossier de projets : chaque branche et chaque tag, et les fichiers modifiés depuis le dernier commit. Les fichiers que git ignore, comme .env, restent là-bas. Le dossier sur ${computer} reste tel quel et ne reçoit rien du travail de l’équipage.`;
+      case "ja":
+        return `追加すると、${computer} のフォルダをプロジェクトのフォルダにコピーします。すべてのブランチとタグ、そして最後のコミットから変わったファイルが含まれます。.env のように git が無視するファイルはそちらに残ります。${computer} のフォルダはそのまま残り、乗組員の作業は一切入りません。`;
+      case "ko":
+        return `추가하면 ${computer}의 폴더를 프로젝트 폴더로 복사해요. 모든 분기와 태그, 그리고 마지막 커밋 이후 바뀐 파일이 함께 와요. .env처럼 git이 무시하는 파일은 그곳에 남아요. ${computer}의 폴더는 그대로 남고 선원들의 작업은 전혀 들어가지 않아요.`;
+      case "pl":
+        return `Dodanie go kopiuje folder z ${computer} do twojego folderu projektów: każdą gałąź i każdy tag oraz pliki zmienione od ostatniego commita. Pliki, które git pomija, takie jak .env, zostają tam. Folder na ${computer} zostaje taki, jaki jest, i nie trafia do niego nic z pracy załogi.`;
+      case "pt-BR":
+        return `Adicioná-lo copia a pasta de ${computer} para a sua pasta de projetos: cada branch e cada tag, e os arquivos alterados desde o último commit. Arquivos que o git ignora, como .env, ficam lá. A pasta em ${computer} continua como está e não recebe nada do trabalho da tripulação.`;
+      case "ru":
+        return `При добавлении папка с ${computer} копируется в вашу папку проектов: каждая ветка и каждый тег, а также файлы, изменённые после последнего коммита. Файлы, которые git игнорирует, например .env, остаются там. Папка на ${computer} остаётся как есть, и в неё не попадает ничего из работы экипажа.`;
+      case "vi":
+        return `Khi thêm, thư mục trên ${computer} được sao chép vào thư mục dự án của bạn: mọi nhánh và tag, cùng các tệp đã thay đổi kể từ commit gần nhất. Các tệp git bỏ qua, như .env, vẫn ở lại đó. Thư mục trên ${computer} vẫn giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.`;
+      case "zh-Hans":
+        return `添加时会把 ${computer} 上的文件夹复制到你的项目文件夹：所有分支和标签，以及上次提交以来改动过的文件。git 忽略的文件（如 .env）留在那里。${computer} 上的文件夹保持原样，船员们的工作不会写入其中。`;
+      case "zh-Hant":
+        return `加入時會把 ${computer} 上的資料夾複製到你的專案資料夾：所有分支和標籤，以及上次提交以來改動過的檔案。git 忽略的檔案（例如 .env）留在那裡。${computer} 上的資料夾保持原樣，船員的工作不會寫入其中。`;
+      case "en-XA":
+        return `[Åððîñĝ îţ çöþîéš ţĥé ƒöļðéŕ ƒŕöɱ ${computer} îñţö ýöûŕ þŕöĵéçţš ƒöļðéŕ: éṽéŕý ƀŕáñçĥ áñð ţáĝ, áñð ţĥé ƒîļéš çĥáñĝéð šîñçé ţĥé ļášţ çöɱɱîţ. Ƒîļéš ĝîţ îĝñöŕéš, šûçĥ áš .éñṽ, šţáý ţĥéŕé. Ţĥé ƒöļðéŕ öñ ${computer} šţáýš áš îţ îš áñð ĝéţš ñöñé öƒ ţĥé çŕéŵ'š ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Adding it copies the folder from ‬${computer}‮ into your projects folder: every branch and tag, and the files changed since the last commit. Files git ignores, such as .env, stay there. The folder on ‬${computer}‮ stays as it is and gets none of the crew's work.‬`;
+    }
+    return `Adding it copies the folder from ${computer} into your projects folder: every branch and tag, and the files changed since the last commit. Files git ignores, such as .env, stay there. The folder on ${computer} stays as it is and gets none of the crew's work.`;
+  }
+  function projectsSetupFolderElsewherePlain(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنسخ إضافتُه المجلد من ${computer} إلى مجلد مشاريعك، وتصبح ملفاته أول إيداع في النسخة. لا يبقى هناك إلا الملفات التي يسمّيها ملف ‎.gitignore‎ الخاص به. يبقى المجلد على ${computer} كما هو ولا يصله شيء من عمل الطاقم.`;
+      case "cs":
+        return `Přidáním se složka z počítače ${computer} zkopíruje do vaší složky projektů a její soubory se stanou prvním commitem kopie. Tam zůstanou jen soubory uvedené v jejím .gitignore. Složka na počítači ${computer} zůstane tak, jak je, a nedostane nic z práce posádky.`;
+      case "de":
+        return `Beim Hinzufügen wird der Ordner von ${computer} in deinen Projektordner kopiert, seine Dateien als erster Commit der Kopie. Nur Dateien, die seine .gitignore nennt, bleiben dort. Der Ordner auf ${computer} bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.`;
+      case "es":
+        return `Al agregarlo se copia la carpeta de ${computer} a tu carpeta de proyectos, con sus archivos como primer commit de la copia. Solo los archivos que nombra su .gitignore se quedan allí. La carpeta en ${computer} queda como está y no recibe nada del trabajo de la tripulación.`;
+      case "fr":
+        return `L’ajouter copie le dossier de ${computer} dans votre dossier de projets, ses fichiers formant le premier commit de la copie. Seuls les fichiers que nomme son .gitignore restent là-bas. Le dossier sur ${computer} reste tel quel et ne reçoit rien du travail de l’équipage.`;
+      case "ja":
+        return `追加すると、${computer} のフォルダをプロジェクトのフォルダにコピーし、そのファイルがコピーの最初のコミットになります。そちらに残るのは、そのフォルダの .gitignore が指定するファイルだけです。${computer} のフォルダはそのまま残り、クルーの作業は届きません。`;
+      case "ko":
+        return `추가하면 ${computer}의 폴더를 프로젝트 폴더로 복사하고, 그 파일이 복사본의 첫 커밋이 돼요. 그 폴더의 .gitignore가 지정한 파일만 그곳에 남아요. ${computer}의 폴더는 그대로 있고 크루의 작업은 하나도 가지 않아요.`;
+      case "pl":
+        return `Dodanie go kopiuje folder z ${computer} do twojego folderu projektów, a jego pliki stają się pierwszym commitem kopii. Tam zostają tylko pliki wymienione w jego .gitignore. Folder na ${computer} zostaje taki, jaki jest, i nie dostaje nic z pracy załogi.`;
+      case "pt-BR":
+        return `Adicioná-lo copia a pasta de ${computer} para a sua pasta de projetos, com os arquivos dela como o primeiro commit da cópia. Só os arquivos que o .gitignore dela nomeia ficam lá. A pasta em ${computer} fica como está e não recebe nada do trabalho da tripulação.`;
+      case "ru":
+        return `При добавлении папка с ${computer} копируется в вашу папку проектов, а её файлы становятся первым коммитом копии. Там остаются только файлы, названные в её .gitignore. Папка на ${computer} остаётся как есть и не получает ничего из работы команды.`;
+      case "vi":
+        return `Khi thêm, thư mục trên ${computer} được sao chép vào thư mục dự án của bạn, các tệp của nó thành commit đầu tiên của bản sao. Chỉ các tệp mà .gitignore của nó nêu tên ở lại đó. Thư mục trên ${computer} giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.`;
+      case "zh-Hans":
+        return `添加时会把 ${computer} 上的文件夹复制到你的项目文件夹，其文件成为副本的第一次提交。只有它的 .gitignore 列出的文件留在那里。${computer} 上的文件夹保持原样，船员们的工作不会写入其中。`;
+      case "zh-Hant":
+        return `加入時會把 ${computer} 上的資料夾複製到你的專案資料夾，其檔案成為副本的第一次提交。只有它的 .gitignore 列出的檔案留在那裡。${computer} 上的資料夾保持原樣，船員的工作不會寫入其中。`;
+      case "en-XA":
+        return `[Åððîñĝ îţ çöþîéš ţĥé ƒöļðéŕ ƒŕöɱ ${computer} îñţö ýöûŕ þŕöĵéçţš ƒöļðéŕ, îţš ƒîļéš áš ţĥé çöþý'š ƒîŕšţ çöɱɱîţ. Öñļý ƒîļéš îţš .ĝîţîĝñöŕé ñáɱéš šţáý ţĥéŕé. Ţĥé ƒöļðéŕ öñ ${computer} šţáýš áš îţ îš áñð ĝéţš ñöñé öƒ ţĥé çŕéŵ'š ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Adding it copies the folder from ‬${computer}‮ into your projects folder, its files as the copy's first commit. Only files its .gitignore names stay there. The folder on ‬${computer}‮ stays as it is and gets none of the crew's work.‬`;
+    }
+    return `Adding it copies the folder from ${computer} into your projects folder, its files as the copy's first commit. Only files its .gitignore names stay there. The folder on ${computer} stays as it is and gets none of the crew's work.`;
+  }
+  function projectsSetupFolderOrigin(input2) {
+    const address = input2.address;
+    const computer = input2.computer;
+    const remote = input2.remote;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إن origin الخاص به، ${address}، مجلد على ${computer}، لذا تحتفظ به النسخة باسم المستودع البعيد ${remote} وتبدأ بوضع دمج محلي.`;
+      case "cs":
+        return `Jeho origin, ${address}, je složka na počítači ${computer}, takže si ho kopie ponechá jako vzdálený repozitář ${remote} a začne s Lokálním sloučením.`;
+      case "de":
+        return `Sein origin, ${address}, ist ein Ordner auf ${computer}. Die Kopie behält es deshalb als Remote ${remote} und beginnt mit „Lokal zusammengeführt“.`;
+      case "es":
+        return `Su origin, ${address}, es una carpeta en ${computer}, así que la copia lo conserva como el remoto ${remote} y empieza con Fusión local.`;
+      case "fr":
+        return `Son origin, ${address}, est un dossier sur ${computer} : la copie le garde donc comme dépôt distant ${remote} et commence en Fusion locale.`;
+      case "ja":
+        return `origin の ${address} は ${computer} 上のフォルダなので、コピーはそれをリモート ${remote} として残し、ローカルマージで始めます。`;
+      case "ko":
+        return `origin인 ${address}은(는) ${computer}의 폴더라서, 복사본은 이를 원격 ${remote}(으)로 남기고 로컬 병합으로 시작해요.`;
+      case "pl":
+        return `Jego origin, ${address}, to folder na ${computer}, więc kopia zachowuje go jako zdalne repozytorium ${remote} i zaczyna od trybu Scalenie lokalne.`;
+      case "pt-BR":
+        return `A origin dele, ${address}, é uma pasta em ${computer}, então a cópia a mantém como o remoto ${remote} e começa com Mesclagem local.`;
+      case "ru":
+        return `Его origin, ${address}, — это папка на ${computer}, поэтому копия сохраняет его как удалённый репозиторий ${remote} и начинает с режима «Локальное слияние».`;
+      case "vi":
+        return `origin của nó, ${address}, là một thư mục trên ${computer}, nên bản sao giữ nó làm remote ${remote} và bắt đầu với Gộp cục bộ.`;
+      case "zh-Hans":
+        return `它的 origin ${address} 是 ${computer} 上的文件夹，所以副本把它保留为远程 ${remote}，并以本地合并开始。`;
+      case "zh-Hant":
+        return `它的 origin ${address} 是 ${computer} 上的資料夾，所以副本把它保留為遠端 ${remote}，並以本機合併開始。`;
+      case "en-XA":
+        return `[Îţš öŕîĝîñ, ${address}, îš á ƒöļðéŕ öñ ${computer}, šö ţĥé çöþý ķééþš îţ áš ţĥé ŕéɱöţé ${remote} áñð šţáŕţš ŵîţĥ Ļöçáļ ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its origin, ‬${address}‮, is a folder on ‬${computer}‮, so the copy keeps it as the remote ‬${remote}‮ and starts with Local merge.‬`;
+    }
+    return `Its origin, ${address}, is a folder on ${computer}, so the copy keeps it as the remote ${remote} and starts with Local merge.`;
   }
   function projectsSetupLeftFolder() {
     switch (currentLanguage()) {
@@ -168907,6 +169126,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Added ${name}.`;
   }
+  function settingsAddProjectAddedCopy(input2) {
+    const computer = input2.computer;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت إضافة ${name}: نُسخ مجلده على ${computer} إلى مجلد مشاريعك، ويبقى المجلد هناك كما هو.`;
+      case "cs":
+        return `Přidáno: ${name}. Jeho složka z počítače ${computer} je zkopírovaná do vaší složky projektů a složka tam zůstane tak, jak je.`;
+      case "de":
+        return `${name} hinzugefügt: Sein Ordner auf ${computer} ist in deinen Projektordner kopiert, und der Ordner dort bleibt, wie er ist.`;
+      case "es":
+        return `Se agregó ${name}: su carpeta en ${computer} se copió a tu carpeta de proyectos, y la carpeta de allí se queda como está.`;
+      case "fr":
+        return `${name} ajouté : son dossier sur ${computer} est copié dans votre dossier de projets, et le dossier là-bas reste tel quel.`;
+      case "ja":
+        return `${name} を追加しました。${computer} のフォルダはプロジェクトのフォルダにコピーされ、そちらのフォルダはそのまま残ります。`;
+      case "ko":
+        return `${name}을(를) 추가했어요. ${computer}의 폴더를 프로젝트 폴더로 복사했고, 그곳의 폴더는 그대로 남아요.`;
+      case "pl":
+        return `Dodano ${name}: jego folder z ${computer} jest skopiowany do twojego folderu projektów, a folder tam zostaje taki, jaki jest.`;
+      case "pt-BR":
+        return `${name} adicionado: a pasta dele em ${computer} foi copiada para a sua pasta de projetos, e a pasta de lá continua como está.`;
+      case "ru":
+        return `${name} добавлен: его папка с ${computer} скопирована в вашу папку проектов, а папка там остаётся как есть.`;
+      case "vi":
+        return `Đã thêm ${name}: thư mục trên ${computer} đã được sao chép vào thư mục dự án của bạn, còn thư mục ở đó vẫn giữ nguyên.`;
+      case "zh-Hans":
+        return `已添加 ${name}：它在 ${computer} 上的文件夹已复制到你的项目文件夹，那里的文件夹保持原样。`;
+      case "zh-Hant":
+        return `已加入 ${name}：它在 ${computer} 上的資料夾已複製到你的專案資料夾，那裡的資料夾保持原樣。`;
+      case "en-XA":
+        return `[Åððéð ${name}: îţš ƒöļðéŕ öñ ${computer} îš çöþîéð îñţö ýöûŕ þŕöĵéçţš ƒöļðéŕ, áñð ţĥé ƒöļðéŕ ţĥéŕé šţáýš áš îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Added ‬${name}‮: its folder on ‬${computer}‮ is copied into your projects folder, and the folder there stays as it is.‬`;
+    }
+    return `Added ${name}: its folder on ${computer} is copied into your projects folder, and the folder there stays as it is.`;
+  }
   function settingsAddProjectAddedGit(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -169225,6 +169481,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Migrate a kunchenguid/firstmate setup‬`;
     }
     return `Migrate a kunchenguid/firstmate setup`;
+  }
+  function settingsAddProjectFolderCopied(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنسخ إضافتُه المجلد إلى مجلد مشاريعك مع كل فرع ووسم وكل تغيير لم يُودَع بعد. الملفات التي يتجاهلها git تبقى على ${computer}، ويبقى المجلد هناك كما هو.`;
+      case "cs":
+        return `Přidáním se složka zkopíruje do vaší složky projektů s každou větví, každým tagem a každou změnou, která ještě nemá commit. Soubory, které git ignoruje, zůstanou na počítači ${computer} a složka tam zůstane tak, jak je.`;
+      case "de":
+        return `Beim Hinzufügen wird der Ordner mit jedem Branch, jedem Tag und jeder noch nicht committeten Änderung in deinen Projektordner kopiert. Dateien, die git ignoriert, bleiben auf ${computer}, und der Ordner dort bleibt, wie er ist.`;
+      case "es":
+        return `Al agregarlo se copia la carpeta a tu carpeta de proyectos con cada rama, cada tag y cada cambio aún sin confirmar. Los archivos que git ignora se quedan en ${computer}, y la carpeta de allí se queda como está.`;
+      case "fr":
+        return `L’ajouter copie le dossier dans votre dossier de projets avec chaque branche, chaque tag et chaque modification pas encore commitée. Les fichiers que git ignore restent sur ${computer}, et le dossier là-bas reste tel quel.`;
+      case "ja":
+        return `追加すると、すべてのブランチとタグ、まだコミットしていない変更ごとフォルダをプロジェクトのフォルダにコピーします。git が無視するファイルは ${computer} に残り、そちらのフォルダはそのまま残ります。`;
+      case "ko":
+        return `추가하면 모든 분기와 태그, 아직 커밋하지 않은 변경까지 폴더를 프로젝트 폴더로 복사해요. git이 무시하는 파일은 ${computer}에 남고, 그곳의 폴더는 그대로 남아요.`;
+      case "pl":
+        return `Dodanie go kopiuje folder do twojego folderu projektów z każdą gałęzią, każdym tagiem i każdą zmianą, która nie ma jeszcze commita. Pliki, które git pomija, zostają na ${computer}, a folder tam zostaje taki, jaki jest.`;
+      case "pt-BR":
+        return `Adicioná-lo copia a pasta para a sua pasta de projetos com cada branch, cada tag e cada alteração ainda sem commit. Arquivos que o git ignora ficam em ${computer}, e a pasta de lá continua como está.`;
+      case "ru":
+        return `При добавлении папка копируется в вашу папку проектов со всеми ветками, тегами и изменениями, ещё не попавшими в коммит. Файлы, которые git игнорирует, остаются на ${computer}, а папка там остаётся как есть.`;
+      case "vi":
+        return `Khi thêm, thư mục được sao chép vào thư mục dự án của bạn cùng mọi nhánh, tag và thay đổi chưa commit. Các tệp git bỏ qua vẫn ở trên ${computer}, còn thư mục ở đó vẫn giữ nguyên.`;
+      case "zh-Hans":
+        return `添加时会把文件夹连同所有分支、标签和尚未提交的改动复制到你的项目文件夹。git 忽略的文件留在 ${computer} 上，那里的文件夹保持原样。`;
+      case "zh-Hant":
+        return `加入時會把資料夾連同所有分支、標籤和尚未提交的改動複製到你的專案資料夾。git 忽略的檔案留在 ${computer} 上，那裡的資料夾保持原樣。`;
+      case "en-XA":
+        return `[Åððîñĝ îţ çöþîéš ţĥé ƒöļðéŕ îñţö ýöûŕ þŕöĵéçţš ƒöļðéŕ ŵîţĥ éṽéŕý ƀŕáñçĥ, ţáĝ áñð çĥáñĝé ñöţ ýéţ çöɱɱîţţéð. Ƒîļéš ĝîţ îĝñöŕéš šţáý öñ ${computer}, áñð ţĥé ƒöļðéŕ ţĥéŕé šţáýš áš îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Adding it copies the folder into your projects folder with every branch, tag and change not yet committed. Files git ignores stay on ‬${computer}‮, and the folder there stays as it is.‬`;
+    }
+    return `Adding it copies the folder into your projects folder with every branch, tag and change not yet committed. Files git ignores stay on ${computer}, and the folder there stays as it is.`;
   }
   function settingsAddProjectFolderHere() {
     switch (currentLanguage()) {
@@ -314847,6 +315139,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectsAddressDiffers,
     projectsAddressKept,
     projectsContributionBuildLocally,
+    projectsFolderHoldsSignIns,
+    projectsFolderIsFile,
+    projectsFolderNotBundled,
     projectsForgeAccountUpdate,
     projectsHost,
     projectsMoveAfterNew,
@@ -314892,6 +315187,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectsSetupDeliveryDirectPr,
     projectsSetupDeliveryLocalOnly,
     projectsSetupDeliveryQueuePr,
+    projectsSetupFolderElsewhere,
+    projectsSetupFolderElsewherePlain,
+    projectsSetupFolderOrigin,
     projectsSetupLeftFolder,
     projectsSetupPanels,
     projectsSetupRunbooks,
@@ -315909,6 +316207,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAddProjectAdd,
     settingsAddProjectAddFolder,
     settingsAddProjectAdded,
+    settingsAddProjectAddedCopy,
     settingsAddProjectAddedGit,
     settingsAddProjectAddedLeftFolder,
     settingsAddProjectAddedMark,
@@ -315918,6 +316217,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAddProjectClose,
     settingsAddProjectFind,
     settingsAddProjectFirstmate,
+    settingsAddProjectFolderCopied,
     settingsAddProjectFolderHere,
     settingsAddProjectFolderOn,
     settingsAddProjectFolderPathOn,
@@ -322777,6 +323077,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectsAddressDiffers": [],
     "projectsAddressKept": [],
     "projectsContributionBuildLocally": ["count", "project"],
+    "projectsFolderHoldsSignIns": ["path"],
+    "projectsFolderIsFile": ["path"],
+    "projectsFolderNotBundled": ["path", "reason"],
     "projectsForgeAccountUpdate": ["name"],
     "projectsHost": [],
     "projectsMoveAfterNew": ["key"],
@@ -322822,6 +323125,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectsSetupDeliveryDirectPr": [],
     "projectsSetupDeliveryLocalOnly": [],
     "projectsSetupDeliveryQueuePr": [],
+    "projectsSetupFolderElsewhere": ["computer"],
+    "projectsSetupFolderElsewherePlain": ["computer"],
+    "projectsSetupFolderOrigin": ["address", "computer", "remote"],
     "projectsSetupLeftFolder": [],
     "projectsSetupPanels": ["count"],
     "projectsSetupRunbooks": ["count"],
@@ -323839,6 +324145,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAddProjectAdd": [],
     "settingsAddProjectAddFolder": [],
     "settingsAddProjectAdded": ["name"],
+    "settingsAddProjectAddedCopy": ["computer", "name"],
     "settingsAddProjectAddedGit": ["name"],
     "settingsAddProjectAddedLeftFolder": ["name"],
     "settingsAddProjectAddedMark": [],
@@ -323848,6 +324155,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAddProjectClose": [],
     "settingsAddProjectFind": [],
     "settingsAddProjectFirstmate": [],
+    "settingsAddProjectFolderCopied": ["computer"],
     "settingsAddProjectFolderHere": [],
     "settingsAddProjectFolderOn": ["computer"],
     "settingsAddProjectFolderPathOn": ["computer"],
@@ -342908,6 +343216,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const repoSetupKindSchema = _enum(["clone", "init", "adopt"]);
   const projectKeyChoiceSchema = string().trim().min(1).max(16);
   const projectJoinSchema = string().trim().min(1).max(16);
+  const folderComputerSchema = string().trim().min(1).max(64);
   discriminatedUnion("kind", [
     strictObject({
       kind: literal("clone"),
@@ -342937,7 +343246,14 @@ ${FRAME_KEYBOARD_SCRIPT}
       key: projectKeyChoiceSchema.optional(),
       project: projectJoinSchema.optional(),
       /** The account the person chose under Account, used only when several could serve the project. */
-      accountChoice: string().min(1).max(100).optional()
+      accountChoice: string().min(1).max(100).optional(),
+      /**
+       * The device id of the computer that runs work the folder is on: the
+       * home copies it into the projects folder and the folder there stays as
+       * it is (docs/fleet.md, "A folder on another computer"). Absent, the
+       * folder is on the home and is added where it is.
+       */
+      computer: folderComputerSchema.optional()
     })
   ]);
   const repoKindSchema = _enum(["project", "personal"]);
@@ -343139,7 +343455,9 @@ ${FRAME_KEYBOARD_SCRIPT}
      * is instead of cloning a second copy (docs/fleet.md, "Adding a removed
      * project back").
      */
-    leftFolder: string().optional()
+    leftFolder: string().optional(),
+    /** The computer and folder a folder on another computer was copied from; the copy is `repo.path`. */
+    copiedFrom: object({ computer: string(), folder: string() }).optional()
   });
   discriminatedUnion("kind", [
     object({ kind: literal("card"), cardId: string().min(1) }),

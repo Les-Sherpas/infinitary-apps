@@ -1,3 +1,4 @@
+import { type DeviceView, deviceRunsWork, wordedDeviceLabel } from "@shared/devices";
 import { forgeOf } from "@shared/forge";
 import type { ForgeProject, ForgesView } from "@shared/forges";
 import { formatList } from "@shared/i18n/format";
@@ -27,6 +28,19 @@ import type { GroupProject } from "./projectGroups";
 
 /** The add row's mode that takes a folder's path on the first mate's computer. */
 const FOLDER_MODE = "folder";
+
+/** The add row's mode that takes a folder's path on a computer that runs work, by its device id. */
+const folderModeOn = (deviceId: string) => `folder:${deviceId}`;
+
+/** The contract change a home lists once it adds a folder on a computer that runs work (`folder-bundle`). */
+const FOLDER_BUNDLE = "folder-bundle";
+
+/**
+ * A computer that runs work whose folder Add project offers (docs/fleet.md,
+ * "A folder on another computer"): by its folder picker when this window is
+ * on it, by its path there otherwise.
+ */
+type FolderComputer = { id: string; name: string; here: boolean };
 
 /**
  * Design skill components/projects/AddProject: the foot of the projects list
@@ -83,20 +97,52 @@ export function AddProject({
   const [taskKey, setTaskKey] = useState("");
   const [accountChoices, setAccountChoices] = useState<ProjectAccountChoice[]>([]);
   const [homeTakesChoices, setHomeTakesChoices] = useState(false);
+  // The first mate's own window always adds a folder on another computer; a view only once its home lists the change.
+  const [homeBundles, setHomeBundles] = useState(!there);
+  const [workers, setWorkers] = useState<readonly DeviceView[]>([]);
   useEffect(() => {
-    if (!there || into) return;
+    if (!there) return;
     let live = true;
     void window.infinitary.app
       .healthcheck()
       .then((home) => {
-        if (live)
-          setHomeTakesChoices(home.changes?.includes("project-setup-account-choices") ?? false);
+        if (!live) return;
+        setHomeTakesChoices(home.changes?.includes("project-setup-account-choices") ?? false);
+        setHomeBundles(home.changes?.includes(FOLDER_BUNDLE) ?? false);
       })
       .catch(() => {});
     return () => {
       live = false;
     };
-  }, [there, into]);
+  }, [there]);
+  useEffect(() => {
+    // The push can arrive before the first read answers, and is newer.
+    let heard = false;
+    const read = (devices: readonly DeviceView[]) =>
+      setWorkers(devices.filter((device) => deviceRunsWork(device.kind)));
+    const off = window.infinitary.devices.onDevices((devices) => {
+      heard = true;
+      read(devices);
+    });
+    void window.infinitary.devices.list().then(
+      (devices) => {
+        if (!heard) read(devices);
+      },
+      () => undefined,
+    );
+    return off;
+  }, []);
+  const ownId = isView(thisMac) ? thisMac.deviceId : undefined;
+  const folderComputers: FolderComputer[] = homeBundles
+    ? workers.map((device) => ({
+        id: device.id,
+        name: wordedDeviceLabel(device),
+        here: device.id === ownId,
+      }))
+    : [];
+  // A window on a computer that runs work picks its own folders with its own picker.
+  const ownComputer = folderComputers.find((computer) => computer.here);
+  const typedComputer = folderComputers.find((computer) => folderModeOn(computer.id) === mode);
   const offersChoices = !into && (!there || homeTakesChoices);
   useEffect(() => {
     const refresh = () =>
@@ -193,13 +239,21 @@ export function AddProject({
       const said =
         into && result.created
           ? m.settingsAddRepositoryAdded({ name: result.repo.name, project: into.name })
-          : result.initializedGit
-            ? m.settingsAddProjectAddedGit({ name: result.repo.name })
-            : result.leftFolder
-              ? m.settingsAddProjectAddedLeftFolder({ name: result.repo.name })
-              : result.created
-                ? m.settingsAddProjectAdded({ name: result.repo.name })
-                : m.settingsAddProjectAlreadyAdded({ name: result.repo.name });
+          : result.copiedFrom
+            ? m.settingsAddProjectAddedCopy({
+                name: result.repo.name,
+                // The label the person chose it by, which the core's name for it may not match.
+                computer:
+                  folderComputers.find((one) => spec.kind === "adopt" && one.id === spec.computer)
+                    ?.name ?? result.copiedFrom.computer,
+              })
+            : result.initializedGit
+              ? m.settingsAddProjectAddedGit({ name: result.repo.name })
+              : result.leftFolder
+                ? m.settingsAddProjectAddedLeftFolder({ name: result.repo.name })
+                : result.created
+                  ? m.settingsAddProjectAdded({ name: result.repo.name })
+                  : m.settingsAddProjectAlreadyAdded({ name: result.repo.name });
       const failures = result.accountAccessFailed?.map(
         (account: ProjectAccountRef) =>
           accountChoices.find(
@@ -227,13 +281,17 @@ export function AddProject({
       setBusy(null);
     }
   };
-  const chooseFolder = async () => {
+  const chooseFolder = async (computer?: string) => {
     setError(null);
     setStatus(null);
     setBusy("folder");
     try {
       const path = await window.infinitary.app.chooseFolder();
-      if (path) await add({ kind: "adopt", path, ...folderChoice }, "folder");
+      if (path)
+        await add(
+          { kind: "adopt", path, ...folderChoice, ...(computer ? { computer } : {}) },
+          "folder",
+        );
     } catch {
       setError(m.settingsProjectsFolderPickerFailed());
     } finally {
@@ -320,6 +378,38 @@ export function AddProject({
           </svg>
           {there ? FOLDER_THERE_WORDS.button(there) : ADD_PROJECT_WORDS.folderHere}
         </Button>
+        {ownComputer && (
+          <Button
+            variant="secondary"
+            size="sm"
+            style={{ borderRadius: "var(--radius-pill)" }}
+            disabled={!!busy}
+            data-add-project-folder-on={ownComputer.id}
+            onClick={() => void chooseFolder(ownComputer.id)}
+          >
+            <PlusMark />
+            {ADD_PROJECT_WORDS.folderHere}
+          </Button>
+        )}
+        {folderComputers
+          .filter((computer) => !computer.here)
+          .map((computer) => (
+            <Button
+              key={computer.id}
+              variant="secondary"
+              size="sm"
+              style={{ borderRadius: "var(--radius-pill)" }}
+              disabled={!!busy}
+              data-add-project-folder-on={computer.id}
+              aria-expanded={mode === folderModeOn(computer.id)}
+              onClick={() =>
+                chooseMode(mode === folderModeOn(computer.id) ? null : folderModeOn(computer.id))
+              }
+            >
+              <PlusMark />
+              {FOLDER_THERE_WORDS.button(computer.name)}
+            </Button>
+          ))}
         {forges?.hosts.map((entry) => (
           <Button
             key={entry.host}
@@ -449,14 +539,24 @@ export function AddProject({
             paddingTop: "var(--space-3)",
           }}
         >
-          {mode === FOLDER_MODE && there ? (
+          {(mode === FOLDER_MODE && there) || typedComputer ? (
             <form
               onSubmit={(event) => {
                 event.preventDefault();
-                void add({ kind: "adopt", path: folderPath.trim(), ...folderChoice }, "folder");
+                void add(
+                  {
+                    kind: "adopt",
+                    path: folderPath.trim(),
+                    ...folderChoice,
+                    ...(typedComputer ? { computer: typedComputer.id } : {}),
+                  },
+                  "folder",
+                );
               }}
             >
-              <label htmlFor={`${ids}-folder`}>{FOLDER_THERE_WORDS.label(there)}</label>
+              <label htmlFor={`${ids}-folder`}>
+                {FOLDER_THERE_WORDS.label(typedComputer?.name ?? there ?? "")}
+              </label>
               <div style={{ display: "flex", gap: "var(--space-2)", marginTop: "var(--space-2)" }}>
                 <Input
                   id={`${ids}-folder`}
@@ -471,6 +571,11 @@ export function AddProject({
                 </Button>
               </div>
               {folderAccountChoice}
+              {typedComputer && (
+                <p style={{ color: "var(--fg-3)" }}>
+                  {FOLDER_THERE_WORDS.copied(typedComputer.name)}
+                </p>
+              )}
             </form>
           ) : mode === FOLDER_MODE ? (
             <div>
@@ -664,5 +769,22 @@ export function AddProject({
         {error ?? status ?? (busy === "folder" ? m.settingsAddProjectAdding() : null)}
       </div>
     </section>
+  );
+}
+
+/** The plus each Add project pill leads with. */
+function PlusMark() {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14M12 5v14" />
+    </svg>
   );
 }

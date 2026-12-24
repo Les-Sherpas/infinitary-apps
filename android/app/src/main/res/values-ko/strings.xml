@@ -4823,6 +4823,9 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s의 작업 %1$s개는 이제 끌어오기 요청 없이 로컬에서 진행됩니다.</item>
     </plurals>
+    <string name="projectsFolderHoldsSignIns">%1$s에는 앱 자체의 로그인이나 키가 있으며, 이는 절대 복사되지 않습니다. 이를 포함하지 않는 폴더를 지정하세요.</string>
+    <string name="projectsFolderIsFile">%1$s은(는) 폴더가 아니라 파일입니다. 프로젝트 폴더를 지정하세요.</string>
+    <string name="projectsFolderNotBundled">%1$s을(를) 번들로 만들 수 없습니다: %2$s.</string>
     <string name="projectsForgeAccountUpdate">코드 호스트에서 여러 계정 중 하나를 쓰는 프로젝트에서 작업하려면 먼저 %1$s을(를) 업데이트해야 해요.</string>
     <string name="projectsHost">프로젝트 호스트</string>
     <string name="projectsMoveAfterNew">별도 프로젝트(%1$s)</string>
@@ -4890,6 +4893,9 @@
     <string name="projectsSetupDeliveryDirectPr">끌어오기 요청</string>
     <string name="projectsSetupDeliveryLocalOnly">로컬 병합</string>
     <string name="projectsSetupDeliveryQueuePr">일괄 끌어오기 요청</string>
+    <string name="projectsSetupFolderElsewhere">추가하면 %1$s의 폴더를 프로젝트 폴더로 복사해요. 모든 분기와 태그, 그리고 마지막 커밋 이후 바뀐 파일이 함께 와요. .env처럼 git이 무시하는 파일은 그곳에 남아요. %1$s의 폴더는 그대로 남고 선원들의 작업은 전혀 들어가지 않아요.</string>
+    <string name="projectsSetupFolderElsewherePlain">추가하면 %1$s의 폴더를 프로젝트 폴더로 복사하고, 그 파일이 복사본의 첫 커밋이 돼요. 그 폴더의 .gitignore가 지정한 파일만 그곳에 남아요. %1$s의 폴더는 그대로 있고 크루의 작업은 하나도 가지 않아요.</string>
+    <string name="projectsSetupFolderOrigin">origin인 %1$s은(는) %2$s의 폴더라서, 복사본은 이를 원격 %3$s(으)로 남기고 로컬 병합으로 시작해요.</string>
     <string name="projectsSetupLeftFolder">폴더가 아직 프로젝트 폴더에 남아 있어서, 추가하면 다시 복제하지 않고 그 폴더를 연결해요.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="other">파일에 패널 %1$s개가 들어 있고, 꺼진 채로 들어와요. 설정, 패널에서 각각 켤 수 있어요.</item>
@@ -6001,6 +6007,7 @@
     <string name="settingsAddProjectAdd">추가</string>
     <string name="settingsAddProjectAddFolder">폴더 추가</string>
     <string name="settingsAddProjectAdded">%1$s을(를) 추가했어요.</string>
+    <string name="settingsAddProjectAddedCopy">%2$s을(를) 추가했어요. %1$s의 폴더를 프로젝트 폴더로 복사했고, 그곳의 폴더는 그대로 남아요.</string>
     <string name="settingsAddProjectAddedGit">%1$s을(를) 추가했어요. 이 폴더에서 빈 첫 커밋으로 git을 시작했어요.</string>
     <string name="settingsAddProjectAddedLeftFolder">%1$s을(를) 추가했어요. 폴더가 프로젝트 폴더에 남아 있어서 다시 복제하지 않고 그 폴더를 연결했어요.</string>
     <string name="settingsAddProjectAddedMark">추가됨</string>
@@ -6010,6 +6017,7 @@
     <string name="settingsAddProjectClose">닫기</string>
     <string name="settingsAddProjectFind">프로젝트 찾기</string>
     <string name="settingsAddProjectFirstmate">kunchenguid/firstmate 설정 옮겨 오기</string>
+    <string name="settingsAddProjectFolderCopied">추가하면 모든 분기와 태그, 아직 커밋하지 않은 변경까지 폴더를 프로젝트 폴더로 복사해요. git이 무시하는 파일은 %1$s에 남고, 그곳의 폴더는 그대로 남아요.</string>
     <string name="settingsAddProjectFolderHere">이 컴퓨터의 폴더</string>
     <string name="settingsAddProjectFolderOn">%1$s의 폴더</string>
     <string name="settingsAddProjectFolderPathOn">%1$s에 있는 폴더 경로</string>

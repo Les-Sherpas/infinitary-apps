@@ -4489,6 +4489,9 @@ projectSummaryWorking	count	count
 projectsAddressDiffers		
 projectsAddressKept		
 projectsContributionBuildLocally	count,project	count
+projectsFolderHoldsSignIns	path	
+projectsFolderIsFile	path	
+projectsFolderNotBundled	path,reason	
 projectsForgeAccountUpdate	name	
 projectsHost		
 projectsMoveAfterNew	key	
@@ -4534,6 +4537,9 @@ projectsSetupBatchWork	work
 projectsSetupDeliveryDirectPr		
 projectsSetupDeliveryLocalOnly		
 projectsSetupDeliveryQueuePr		
+projectsSetupFolderElsewhere	computer	
+projectsSetupFolderElsewherePlain	computer	
+projectsSetupFolderOrigin	address,computer,remote	
 projectsSetupLeftFolder		
 projectsSetupPanels	count	count
 projectsSetupRunbooks	count	count
@@ -5551,6 +5557,7 @@ settingsAddProjectAccountCheckFailed	host
 settingsAddProjectAdd		
 settingsAddProjectAddFolder		
 settingsAddProjectAdded	name	
+settingsAddProjectAddedCopy	computer,name	
 settingsAddProjectAddedGit	name	
 settingsAddProjectAddedLeftFolder	name	
 settingsAddProjectAddedMark		
@@ -5560,6 +5567,7 @@ settingsAddProjectChooseAccount	accounts
 settingsAddProjectClose		
 settingsAddProjectFind		
 settingsAddProjectFirstmate		
+settingsAddProjectFolderCopied	computer	
 settingsAddProjectFolderHere		
 settingsAddProjectFolderOn	computer	
 settingsAddProjectFolderPathOn	computer	

@@ -4823,6 +4823,9 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s 中的 %1$s 个任务现在改为在本地构建，不创建拉取请求。</item>
     </plurals>
+    <string name="projectsFolderHoldsSignIns">%1$s 包含应用自己的登录信息或密钥，这些永远不会被复制：请指定不含它们的文件夹。</string>
+    <string name="projectsFolderIsFile">%1$s 是文件，不是文件夹：请指定项目的文件夹。</string>
+    <string name="projectsFolderNotBundled">无法打包 %1$s：%2$s。</string>
     <string name="projectsForgeAccountUpdate">必须先更新 %1$s，它才能处理在代码托管平台上使用多个账户之一的项目。</string>
     <string name="projectsHost">项目的托管平台</string>
     <string name="projectsMoveAfterNew">单独的项目（%1$s）</string>
@@ -4890,6 +4893,9 @@
     <string name="projectsSetupDeliveryDirectPr">拉取请求</string>
     <string name="projectsSetupDeliveryLocalOnly">本地合并</string>
     <string name="projectsSetupDeliveryQueuePr">批量拉取请求</string>
+    <string name="projectsSetupFolderElsewhere">添加时会把 %1$s 上的文件夹复制到你的项目文件夹：所有分支和标签，以及上次提交以来改动过的文件。git 忽略的文件（如 .env）留在那里。%1$s 上的文件夹保持原样，船员们的工作不会写入其中。</string>
+    <string name="projectsSetupFolderElsewherePlain">添加时会把 %1$s 上的文件夹复制到你的项目文件夹，其文件成为副本的第一次提交。只有它的 .gitignore 列出的文件留在那里。%1$s 上的文件夹保持原样，船员们的工作不会写入其中。</string>
+    <string name="projectsSetupFolderOrigin">它的 origin %1$s 是 %2$s 上的文件夹，所以副本把它保留为远程 %3$s，并以本地合并开始。</string>
     <string name="projectsSetupLeftFolder">它的文件夹还在你的项目文件夹中，所以添加时会关联这个文件夹，而不是再克隆一份。</string>
     <plurals name="projectsSetupPanels">
         <item quantity="other">它的文件带有 %1$s 个面板，进入时处于关闭状态；可在“设置”→“面板”中逐一开启。</item>
@@ -6001,6 +6007,7 @@
     <string name="settingsAddProjectAdd">添加</string>
     <string name="settingsAddProjectAddFolder">添加文件夹</string>
     <string name="settingsAddProjectAdded">已添加 %1$s。</string>
+    <string name="settingsAddProjectAddedCopy">已添加 %2$s：它在 %1$s 上的文件夹已复制到你的项目文件夹，那里的文件夹保持原样。</string>
     <string name="settingsAddProjectAddedGit">已添加 %1$s。已在这个文件夹中初始化 git，并创建了一个空的首次提交。</string>
     <string name="settingsAddProjectAddedLeftFolder">已添加 %1$s。它的文件夹还在你的项目文件夹中，所以直接关联了它，没有重新克隆。</string>
     <string name="settingsAddProjectAddedMark">已添加</string>
@@ -6010,6 +6017,7 @@
     <string name="settingsAddProjectClose">关闭</string>
     <string name="settingsAddProjectFind">查找仓库</string>
     <string name="settingsAddProjectFirstmate">迁移 kunchenguid/firstmate 配置</string>
+    <string name="settingsAddProjectFolderCopied">添加时会把文件夹连同所有分支、标签和尚未提交的改动复制到你的项目文件夹。git 忽略的文件留在 %1$s 上，那里的文件夹保持原样。</string>
     <string name="settingsAddProjectFolderHere">这台电脑上的文件夹</string>
     <string name="settingsAddProjectFolderOn">%1$s 上的文件夹</string>
     <string name="settingsAddProjectFolderPathOn">该文件夹在 %1$s 上的路径</string>

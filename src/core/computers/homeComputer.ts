@@ -19,6 +19,7 @@ import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import { customTokenConnectionsWithoutReader } from "../quota/readerless";
 import type { AccountChange, Computer, SignInBridge, SignInsNow } from "./computers";
 import type { ComputerCopiesSide } from "./copies";
+import type { ComputerFoldersSide } from "./folders";
 import { computerForgesOf, type ServedLists, servedLists, signInsReport } from "./signInsReport";
 
 /**
@@ -84,6 +85,8 @@ export type HomeComputerOptions = {
   now: () => number;
   /** Its own working copies (`homeCopies`). */
   copies: ComputerCopiesSide;
+  /** Its own folders, read by its files reach (`homeFolders`). */
+  folders: ComputerFoldersSide;
   /** Its own administrator's policy, read where it lives. */
   policy: Pick<ManagedPolicyOwner, "current">;
   /** What this start's move onto one Antigravity account did (`AntigravityHome.moved`). */
@@ -149,6 +152,7 @@ export function homeComputer(options: HomeComputerOptions): Computer {
     },
     policy: () => options.policy.current(),
     copies: options.copies,
+    folders: options.folders,
   };
 }
 

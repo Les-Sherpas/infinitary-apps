@@ -5318,6 +5318,9 @@
         <item quantity="many">%1$s zadań w projekcie %2$s jest teraz budowanych lokalnie, bez pull requesta.</item>
         <item quantity="other">%1$s zadania w projekcie %2$s jest teraz budowane lokalnie, bez pull requesta.</item>
     </plurals>
+    <string name="projectsFolderHoldsSignIns">%1$s zawiera własne logowania lub klucze aplikacji, których nigdy się nie kopiuje: podaj folder, który ich nie zawiera.</string>
+    <string name="projectsFolderIsFile">%1$s to plik, nie folder: podaj folder projektu.</string>
+    <string name="projectsFolderNotBundled">Nie udało się spakować %1$s: %2$s.</string>
     <string name="projectsForgeAccountUpdate">Komputer %1$s wymaga aktualizacji, zanim będzie mógł pracować nad projektem, który używa jednego z kilku kont na swoim hostingu kodu.</string>
     <string name="projectsHost">hosting projektu</string>
     <string name="projectsMoveAfterNew">Własny projekt (%1$s)</string>
@@ -5418,6 +5421,9 @@
     <string name="projectsSetupDeliveryDirectPr">Pull requesty</string>
     <string name="projectsSetupDeliveryLocalOnly">Scalenie lokalne</string>
     <string name="projectsSetupDeliveryQueuePr">Zbiorcze pull requesty</string>
+    <string name="projectsSetupFolderElsewhere">Dodanie go kopiuje folder z %1$s do twojego folderu projektów: każdą gałąź i każdy tag oraz pliki zmienione od ostatniego commita. Pliki, które git pomija, takie jak .env, zostają tam. Folder na %1$s zostaje taki, jaki jest, i nie trafia do niego nic z pracy załogi.</string>
+    <string name="projectsSetupFolderElsewherePlain">Dodanie go kopiuje folder z %1$s do twojego folderu projektów, a jego pliki stają się pierwszym commitem kopii. Tam zostają tylko pliki wymienione w jego .gitignore. Folder na %1$s zostaje taki, jaki jest, i nie dostaje nic z pracy załogi.</string>
+    <string name="projectsSetupFolderOrigin">Jego origin, %1$s, to folder na %2$s, więc kopia zachowuje go jako zdalne repozytorium %3$s i zaczyna od trybu Scalenie lokalne.</string>
     <string name="projectsSetupLeftFolder">Jego folder nadal jest w twoim folderze projektów, więc dodanie go połączy ten folder, zamiast klonować drugą kopię.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="one">Jego pliki zawierają %1$s panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Panele.</item>
@@ -6670,6 +6676,7 @@
     <string name="settingsAddProjectAdd">Dodaj</string>
     <string name="settingsAddProjectAddFolder">Dodaj folder</string>
     <string name="settingsAddProjectAdded">Dodano projekt %1$s.</string>
+    <string name="settingsAddProjectAddedCopy">Dodano %2$s: jego folder z %1$s jest skopiowany do twojego folderu projektów, a folder tam zostaje taki, jaki jest.</string>
     <string name="settingsAddProjectAddedGit">Dodano projekt %1$s. W tym folderze uruchomiono git z pustym pierwszym commitem.</string>
     <string name="settingsAddProjectAddedLeftFolder">Dodano projekt %1$s. Jego folder nadal był w twoim folderze projektów, więc został podłączony zamiast ponownego klonowania.</string>
     <string name="settingsAddProjectAddedMark">dodano</string>
@@ -6679,6 +6686,7 @@
     <string name="settingsAddProjectClose">Zamknij</string>
     <string name="settingsAddProjectFind">Znajdź repozytorium</string>
     <string name="settingsAddProjectFirstmate">Przenieś konfigurację kunchenguid/firstmate</string>
+    <string name="settingsAddProjectFolderCopied">Dodanie go kopiuje folder do twojego folderu projektów z każdą gałęzią, każdym tagiem i każdą zmianą, która nie ma jeszcze commita. Pliki, które git pomija, zostają na %1$s, a folder tam zostaje taki, jaki jest.</string>
     <string name="settingsAddProjectFolderHere">Folder na tym komputerze</string>
     <string name="settingsAddProjectFolderOn">Folder na komputerze %1$s</string>
     <string name="settingsAddProjectFolderPathOn">Ścieżka folderu na komputerze %1$s</string>

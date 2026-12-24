@@ -4325,6 +4325,9 @@
 "projectSummaryRepositories" = "저장소";
 "projectsAddressDiffers" = "이 프로젝트 폴더에서 저장된 주소와 다른 주소를 찾았어요.";
 "projectsAddressKept" = "변경을 적용하기 전까지 프로젝트는 저장된 주소를 그대로 유지해요.";
+"projectsFolderHoldsSignIns" = "%1$@에는 앱 자체의 로그인이나 키가 있으며, 이는 절대 복사되지 않습니다. 이를 포함하지 않는 폴더를 지정하세요.";
+"projectsFolderIsFile" = "%1$@은(는) 폴더가 아니라 파일입니다. 프로젝트 폴더를 지정하세요.";
+"projectsFolderNotBundled" = "%1$@을(를) 번들로 만들 수 없습니다: %2$@.";
 "projectsForgeAccountUpdate" = "코드 호스트에서 여러 계정 중 하나를 쓰는 프로젝트에서 작업하려면 먼저 %1$@을(를) 업데이트해야 해요.";
 "projectsHost" = "프로젝트 호스트";
 "projectsMoveAfterNew" = "별도 프로젝트(%1$@)";
@@ -4359,6 +4362,9 @@
 "projectsSetupDeliveryDirectPr" = "끌어오기 요청";
 "projectsSetupDeliveryLocalOnly" = "로컬 병합";
 "projectsSetupDeliveryQueuePr" = "일괄 끌어오기 요청";
+"projectsSetupFolderElsewhere" = "추가하면 %1$@의 폴더를 프로젝트 폴더로 복사해요. 모든 분기와 태그, 그리고 마지막 커밋 이후 바뀐 파일이 함께 와요. .env처럼 git이 무시하는 파일은 그곳에 남아요. %1$@의 폴더는 그대로 남고 선원들의 작업은 전혀 들어가지 않아요.";
+"projectsSetupFolderElsewherePlain" = "추가하면 %1$@의 폴더를 프로젝트 폴더로 복사하고, 그 파일이 복사본의 첫 커밋이 돼요. 그 폴더의 .gitignore가 지정한 파일만 그곳에 남아요. %1$@의 폴더는 그대로 있고 크루의 작업은 하나도 가지 않아요.";
+"projectsSetupFolderOrigin" = "origin인 %1$@은(는) %2$@의 폴더라서, 복사본은 이를 원격 %3$@(으)로 남기고 로컬 병합으로 시작해요.";
 "projectsSetupLeftFolder" = "폴더가 아직 프로젝트 폴더에 남아 있어서, 추가하면 다시 복제하지 않고 그 폴더를 연결해요.";
 "projectsSetupWorkLead" = "\"시작\"을 누르면 %1$@을(를) 프로젝트에 추가하고 선원이 작업을 시작해요. \"시작\"을 누르기 전에는 아무것도 바뀌지 않아요.";
 "projectsSetupWorkLeadInto" = "\"시작\"을 누르면 저장소 %2$@을(를) %3$@(키 %1$@)에 추가하고 선원이 작업을 시작해요. \"시작\"을 누르기 전에는 아무것도 바뀌지 않아요.";
@@ -5329,6 +5335,7 @@
 "settingsAddProjectAdd" = "추가";
 "settingsAddProjectAddFolder" = "폴더 추가";
 "settingsAddProjectAdded" = "%1$@을(를) 추가했어요.";
+"settingsAddProjectAddedCopy" = "%2$@을(를) 추가했어요. %1$@의 폴더를 프로젝트 폴더로 복사했고, 그곳의 폴더는 그대로 남아요.";
 "settingsAddProjectAddedGit" = "%1$@을(를) 추가했어요. 이 폴더에서 빈 첫 커밋으로 git을 시작했어요.";
 "settingsAddProjectAddedLeftFolder" = "%1$@을(를) 추가했어요. 폴더가 프로젝트 폴더에 남아 있어서 다시 복제하지 않고 그 폴더를 연결했어요.";
 "settingsAddProjectAddedMark" = "추가됨";
@@ -5338,6 +5345,7 @@
 "settingsAddProjectClose" = "닫기";
 "settingsAddProjectFind" = "프로젝트 찾기";
 "settingsAddProjectFirstmate" = "kunchenguid/firstmate 설정 옮겨 오기";
+"settingsAddProjectFolderCopied" = "추가하면 모든 분기와 태그, 아직 커밋하지 않은 변경까지 폴더를 프로젝트 폴더로 복사해요. git이 무시하는 파일은 %1$@에 남고, 그곳의 폴더는 그대로 남아요.";
 "settingsAddProjectFolderHere" = "이 컴퓨터의 폴더";
 "settingsAddProjectFolderOn" = "%1$@의 폴더";
 "settingsAddProjectFolderPathOn" = "%1$@에 있는 폴더 경로";

@@ -4495,6 +4495,9 @@ public enum PhoneMessages {
     public static func `projectsAddressDiffers`() -> String { PhoneWords.format("projectsAddressDiffers", []) }
     public static func `projectsAddressKept`() -> String { PhoneWords.format("projectsAddressKept", []) }
     public static func `projectsContributionBuildLocally`(`count`: Int, `project`: String) -> String { PhoneWords.format("projectsContributionBuildLocally", [`count`, `project`]) }
+    public static func `projectsFolderHoldsSignIns`(`path`: String) -> String { PhoneWords.format("projectsFolderHoldsSignIns", [`path`]) }
+    public static func `projectsFolderIsFile`(`path`: String) -> String { PhoneWords.format("projectsFolderIsFile", [`path`]) }
+    public static func `projectsFolderNotBundled`(`path`: String, `reason`: String) -> String { PhoneWords.format("projectsFolderNotBundled", [`path`, `reason`]) }
     public static func `projectsForgeAccountUpdate`(`name`: String) -> String { PhoneWords.format("projectsForgeAccountUpdate", [`name`]) }
     public static func `projectsHost`() -> String { PhoneWords.format("projectsHost", []) }
     public static func `projectsMoveAfterNew`(`key`: String) -> String { PhoneWords.format("projectsMoveAfterNew", [`key`]) }
@@ -4540,6 +4543,9 @@ public enum PhoneMessages {
     public static func `projectsSetupDeliveryDirectPr`() -> String { PhoneWords.format("projectsSetupDeliveryDirectPr", []) }
     public static func `projectsSetupDeliveryLocalOnly`() -> String { PhoneWords.format("projectsSetupDeliveryLocalOnly", []) }
     public static func `projectsSetupDeliveryQueuePr`() -> String { PhoneWords.format("projectsSetupDeliveryQueuePr", []) }
+    public static func `projectsSetupFolderElsewhere`(`computer`: String) -> String { PhoneWords.format("projectsSetupFolderElsewhere", [`computer`]) }
+    public static func `projectsSetupFolderElsewherePlain`(`computer`: String) -> String { PhoneWords.format("projectsSetupFolderElsewherePlain", [`computer`]) }
+    public static func `projectsSetupFolderOrigin`(`address`: String, `computer`: String, `remote`: String) -> String { PhoneWords.format("projectsSetupFolderOrigin", [`address`, `computer`, `remote`]) }
     public static func `projectsSetupLeftFolder`() -> String { PhoneWords.format("projectsSetupLeftFolder", []) }
     public static func `projectsSetupPanels`(`count`: Int) -> String { PhoneWords.format("projectsSetupPanels", [`count`]) }
     public static func `projectsSetupRunbooks`(`count`: Int) -> String { PhoneWords.format("projectsSetupRunbooks", [`count`]) }
@@ -5557,6 +5563,7 @@ public enum PhoneMessages {
     public static func `settingsAddProjectAdd`() -> String { PhoneWords.format("settingsAddProjectAdd", []) }
     public static func `settingsAddProjectAddFolder`() -> String { PhoneWords.format("settingsAddProjectAddFolder", []) }
     public static func `settingsAddProjectAdded`(`name`: String) -> String { PhoneWords.format("settingsAddProjectAdded", [`name`]) }
+    public static func `settingsAddProjectAddedCopy`(`computer`: String, `name`: String) -> String { PhoneWords.format("settingsAddProjectAddedCopy", [`computer`, `name`]) }
     public static func `settingsAddProjectAddedGit`(`name`: String) -> String { PhoneWords.format("settingsAddProjectAddedGit", [`name`]) }
     public static func `settingsAddProjectAddedLeftFolder`(`name`: String) -> String { PhoneWords.format("settingsAddProjectAddedLeftFolder", [`name`]) }
     public static func `settingsAddProjectAddedMark`() -> String { PhoneWords.format("settingsAddProjectAddedMark", []) }
@@ -5566,6 +5573,7 @@ public enum PhoneMessages {
     public static func `settingsAddProjectClose`() -> String { PhoneWords.format("settingsAddProjectClose", []) }
     public static func `settingsAddProjectFind`() -> String { PhoneWords.format("settingsAddProjectFind", []) }
     public static func `settingsAddProjectFirstmate`() -> String { PhoneWords.format("settingsAddProjectFirstmate", []) }
+    public static func `settingsAddProjectFolderCopied`(`computer`: String) -> String { PhoneWords.format("settingsAddProjectFolderCopied", [`computer`]) }
     public static func `settingsAddProjectFolderHere`() -> String { PhoneWords.format("settingsAddProjectFolderHere", []) }
     public static func `settingsAddProjectFolderOn`(`computer`: String) -> String { PhoneWords.format("settingsAddProjectFolderOn", [`computer`]) }
     public static func `settingsAddProjectFolderPathOn`(`computer`: String) -> String { PhoneWords.format("settingsAddProjectFolderPathOn", [`computer`]) }
@@ -13818,6 +13826,9 @@ extension PhoneWords {
         "projectsAddressDiffers": [],
         "projectsAddressKept": [],
         "projectsContributionBuildLocally": ["count", "project"],
+        "projectsFolderHoldsSignIns": ["path"],
+        "projectsFolderIsFile": ["path"],
+        "projectsFolderNotBundled": ["path", "reason"],
         "projectsForgeAccountUpdate": ["name"],
         "projectsHost": [],
         "projectsMoveAfterNew": ["key"],
@@ -13863,6 +13874,9 @@ extension PhoneWords {
         "projectsSetupDeliveryDirectPr": [],
         "projectsSetupDeliveryLocalOnly": [],
         "projectsSetupDeliveryQueuePr": [],
+        "projectsSetupFolderElsewhere": ["computer"],
+        "projectsSetupFolderElsewherePlain": ["computer"],
+        "projectsSetupFolderOrigin": ["address", "computer", "remote"],
         "projectsSetupLeftFolder": [],
         "projectsSetupPanels": ["count"],
         "projectsSetupRunbooks": ["count"],
@@ -14880,6 +14894,7 @@ extension PhoneWords {
         "settingsAddProjectAdd": [],
         "settingsAddProjectAddFolder": [],
         "settingsAddProjectAdded": ["name"],
+        "settingsAddProjectAddedCopy": ["computer", "name"],
         "settingsAddProjectAddedGit": ["name"],
         "settingsAddProjectAddedLeftFolder": ["name"],
         "settingsAddProjectAddedMark": [],
@@ -14889,6 +14904,7 @@ extension PhoneWords {
         "settingsAddProjectClose": [],
         "settingsAddProjectFind": [],
         "settingsAddProjectFirstmate": [],
+        "settingsAddProjectFolderCopied": ["computer"],
         "settingsAddProjectFolderHere": [],
         "settingsAddProjectFolderOn": ["computer"],
         "settingsAddProjectFolderPathOn": ["computer"],

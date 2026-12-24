@@ -4823,6 +4823,9 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%1$s tác vụ trong %2$s hiện xây dựng cục bộ, không tạo pull request.</item>
     </plurals>
+    <string name="projectsFolderHoldsSignIns">%1$s chứa thông tin đăng nhập hoặc khóa riêng của ứng dụng, vốn không bao giờ được sao chép: hãy chỉ ra một thư mục không chứa chúng.</string>
+    <string name="projectsFolderIsFile">%1$s là một tệp, không phải thư mục: hãy chỉ ra thư mục của dự án.</string>
+    <string name="projectsFolderNotBundled">Không thể đóng gói %1$s: %2$s.</string>
     <string name="projectsForgeAccountUpdate">Cần cập nhật %1$s trước khi máy này có thể làm việc trên một dự án dùng một trong nhiều tài khoản trên máy chủ mã nguồn của dự án.</string>
     <string name="projectsHost">máy chủ dự án</string>
     <string name="projectsMoveAfterNew">Dự án riêng (%1$s)</string>
@@ -4890,6 +4893,9 @@
     <string name="projectsSetupDeliveryDirectPr">Pull request</string>
     <string name="projectsSetupDeliveryLocalOnly">Gộp cục bộ</string>
     <string name="projectsSetupDeliveryQueuePr">Pull request theo lô</string>
+    <string name="projectsSetupFolderElsewhere">Khi thêm, thư mục trên %1$s được sao chép vào thư mục dự án của bạn: mọi nhánh và tag, cùng các tệp đã thay đổi kể từ commit gần nhất. Các tệp git bỏ qua, như .env, vẫn ở lại đó. Thư mục trên %1$s vẫn giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.</string>
+    <string name="projectsSetupFolderElsewherePlain">Khi thêm, thư mục trên %1$s được sao chép vào thư mục dự án của bạn, các tệp của nó thành commit đầu tiên của bản sao. Chỉ các tệp mà .gitignore của nó nêu tên ở lại đó. Thư mục trên %1$s giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.</string>
+    <string name="projectsSetupFolderOrigin">origin của nó, %1$s, là một thư mục trên %2$s, nên bản sao giữ nó làm remote %3$s và bắt đầu với Gộp cục bộ.</string>
     <string name="projectsSetupLeftFolder">Thư mục của kho vẫn còn trong thư mục dự án của bạn, nên việc thêm sẽ liên kết tới thư mục đó thay vì clone thêm một bản thứ hai.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="other">Các tệp của nó có %1$s bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Bảng.</item>
@@ -6001,6 +6007,7 @@
     <string name="settingsAddProjectAdd">Thêm</string>
     <string name="settingsAddProjectAddFolder">Thêm thư mục</string>
     <string name="settingsAddProjectAdded">Đã thêm %1$s.</string>
+    <string name="settingsAddProjectAddedCopy">Đã thêm %2$s: thư mục trên %1$s đã được sao chép vào thư mục dự án của bạn, còn thư mục ở đó vẫn giữ nguyên.</string>
     <string name="settingsAddProjectAddedGit">Đã thêm %1$s. Đã khởi tạo git trong thư mục này với một commit đầu tiên trống.</string>
     <string name="settingsAddProjectAddedLeftFolder">Đã thêm %1$s. Thư mục của dự án vẫn còn trong thư mục dự án của bạn nên đã được liên kết thay vì clone lại.</string>
     <string name="settingsAddProjectAddedMark">đã thêm</string>
@@ -6010,6 +6017,7 @@
     <string name="settingsAddProjectClose">Đóng</string>
     <string name="settingsAddProjectFind">Tìm dự án</string>
     <string name="settingsAddProjectFirstmate">Chuyển thiết lập kunchenguid/firstmate sang đây</string>
+    <string name="settingsAddProjectFolderCopied">Khi thêm, thư mục được sao chép vào thư mục dự án của bạn cùng mọi nhánh, tag và thay đổi chưa commit. Các tệp git bỏ qua vẫn ở trên %1$s, còn thư mục ở đó vẫn giữ nguyên.</string>
     <string name="settingsAddProjectFolderHere">Thư mục trên máy tính này</string>
     <string name="settingsAddProjectFolderOn">Thư mục trên %1$s</string>
     <string name="settingsAddProjectFolderPathOn">Đường dẫn thư mục trên %1$s</string>

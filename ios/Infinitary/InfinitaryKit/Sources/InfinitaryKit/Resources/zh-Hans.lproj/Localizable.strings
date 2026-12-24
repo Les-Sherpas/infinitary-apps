@@ -4325,6 +4325,9 @@
 "projectSummaryRepositories" = "仓库";
 "projectsAddressDiffers" = "应用在此项目的文件夹中发现了与已保存地址不同的地址。";
 "projectsAddressKept" = "在你应用此更改之前，项目保留已保存的地址。";
+"projectsFolderHoldsSignIns" = "%1$@ 包含应用自己的登录信息或密钥，这些永远不会被复制：请指定不含它们的文件夹。";
+"projectsFolderIsFile" = "%1$@ 是文件，不是文件夹：请指定项目的文件夹。";
+"projectsFolderNotBundled" = "无法打包 %1$@：%2$@。";
 "projectsForgeAccountUpdate" = "必须先更新 %1$@，它才能处理在代码托管平台上使用多个账户之一的项目。";
 "projectsHost" = "项目的托管平台";
 "projectsMoveAfterNew" = "单独的项目（%1$@）";
@@ -4359,6 +4362,9 @@
 "projectsSetupDeliveryDirectPr" = "拉取请求";
 "projectsSetupDeliveryLocalOnly" = "本地合并";
 "projectsSetupDeliveryQueuePr" = "批量拉取请求";
+"projectsSetupFolderElsewhere" = "添加时会把 %1$@ 上的文件夹复制到你的项目文件夹：所有分支和标签，以及上次提交以来改动过的文件。git 忽略的文件（如 .env）留在那里。%1$@ 上的文件夹保持原样，船员们的工作不会写入其中。";
+"projectsSetupFolderElsewherePlain" = "添加时会把 %1$@ 上的文件夹复制到你的项目文件夹，其文件成为副本的第一次提交。只有它的 .gitignore 列出的文件留在那里。%1$@ 上的文件夹保持原样，船员们的工作不会写入其中。";
+"projectsSetupFolderOrigin" = "它的 origin %1$@ 是 %2$@ 上的文件夹，所以副本把它保留为远程 %3$@，并以本地合并开始。";
 "projectsSetupLeftFolder" = "它的文件夹还在你的项目文件夹中，所以添加时会关联这个文件夹，而不是再克隆一份。";
 "projectsSetupWorkLead" = "点击“开始”会将 %1$@ 添加到你的项目，并由一名船员开始这项工作。在你点击“开始”之前，不会更改任何内容。";
 "projectsSetupWorkLeadInto" = "点击“开始”会将仓库 %2$@ 添加到 %3$@（编号前缀 %1$@），并由一名船员开始这项工作。在你点击“开始”之前，不会更改任何内容。";
@@ -5329,6 +5335,7 @@
 "settingsAddProjectAdd" = "添加";
 "settingsAddProjectAddFolder" = "添加文件夹";
 "settingsAddProjectAdded" = "已添加 %1$@。";
+"settingsAddProjectAddedCopy" = "已添加 %2$@：它在 %1$@ 上的文件夹已复制到你的项目文件夹，那里的文件夹保持原样。";
 "settingsAddProjectAddedGit" = "已添加 %1$@。已在这个文件夹中初始化 git，并创建了一个空的首次提交。";
 "settingsAddProjectAddedLeftFolder" = "已添加 %1$@。它的文件夹还在你的项目文件夹中，所以直接关联了它，没有重新克隆。";
 "settingsAddProjectAddedMark" = "已添加";
@@ -5338,6 +5345,7 @@
 "settingsAddProjectClose" = "关闭";
 "settingsAddProjectFind" = "查找仓库";
 "settingsAddProjectFirstmate" = "迁移 kunchenguid/firstmate 配置";
+"settingsAddProjectFolderCopied" = "添加时会把文件夹连同所有分支、标签和尚未提交的改动复制到你的项目文件夹。git 忽略的文件留在 %1$@ 上，那里的文件夹保持原样。";
 "settingsAddProjectFolderHere" = "这台电脑上的文件夹";
 "settingsAddProjectFolderOn" = "%1$@ 上的文件夹";
 "settingsAddProjectFolderPathOn" = "该文件夹在 %1$@ 上的路径";

@@ -5318,6 +5318,9 @@
         <item quantity="many">%1$s úkolu v projektu %2$s se teď zpracuje lokálně, bez pull requestu.</item>
         <item quantity="other">%1$s úkolů v projektu %2$s se teď zpracuje lokálně, bez pull requestu.</item>
     </plurals>
+    <string name="projectsFolderHoldsSignIns">%1$s obsahuje vlastní přihlášení nebo klíče aplikace, které se nikdy nekopírují: zadejte složku, která je neobsahuje.</string>
+    <string name="projectsFolderIsFile">%1$s je soubor, ne složka: zadejte složku projektu.</string>
+    <string name="projectsFolderNotBundled">%1$s se nepodařilo zabalit: %2$s.</string>
     <string name="projectsForgeAccountUpdate">Počítač %1$s je třeba aktualizovat, než bude moct pracovat na projektu, který u svého hostitele používá jeden z několika účtů.</string>
     <string name="projectsHost">hostitel projektu</string>
     <string name="projectsMoveAfterNew">Samostatný projekt (%1$s)</string>
@@ -5418,6 +5421,9 @@
     <string name="projectsSetupDeliveryDirectPr">Pull requesty</string>
     <string name="projectsSetupDeliveryLocalOnly">Lokální sloučení</string>
     <string name="projectsSetupDeliveryQueuePr">Hromadné pull requesty</string>
+    <string name="projectsSetupFolderElsewhere">Přidáním se složka z počítače %1$s zkopíruje do vaší složky projektů: každá větev a každý tag a soubory změněné od posledního commitu. Soubory, které git ignoruje, například .env, zůstanou tam. Složka na počítači %1$s zůstane tak, jak je, a nedostane nic z práce posádky.</string>
+    <string name="projectsSetupFolderElsewherePlain">Přidáním se složka z počítače %1$s zkopíruje do vaší složky projektů a její soubory se stanou prvním commitem kopie. Tam zůstanou jen soubory uvedené v jejím .gitignore. Složka na počítači %1$s zůstane tak, jak je, a nedostane nic z práce posádky.</string>
+    <string name="projectsSetupFolderOrigin">Jeho origin, %1$s, je složka na počítači %2$s, takže si ho kopie ponechá jako vzdálený repozitář %3$s a začne s Lokálním sloučením.</string>
     <string name="projectsSetupLeftFolder">Jeho složka je stále ve vaší složce projektů, takže se při přidání tato složka propojí, místo aby se klonovala druhá kopie.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="one">Jeho soubory přinášejí %1$s panel ve vypnutém stavu; zapnete ho v Nastavení v části Panely.</item>
@@ -6670,6 +6676,7 @@
     <string name="settingsAddProjectAdd">Přidat</string>
     <string name="settingsAddProjectAddFolder">Přidat složku</string>
     <string name="settingsAddProjectAdded">Přidáno: %1$s.</string>
+    <string name="settingsAddProjectAddedCopy">Přidáno: %2$s. Jeho složka z počítače %1$s je zkopírovaná do vaší složky projektů a složka tam zůstane tak, jak je.</string>
     <string name="settingsAddProjectAddedGit">Přidáno: %1$s. V této složce byl založen git s prázdným prvním commitem.</string>
     <string name="settingsAddProjectAddedLeftFolder">Přidáno: %1$s. Jeho složka byla stále ve vaší složce projektů, takže se tato složka propojila, místo aby se znovu klonovala.</string>
     <string name="settingsAddProjectAddedMark">přidáno</string>
@@ -6679,6 +6686,7 @@
     <string name="settingsAddProjectClose">Zavřít</string>
     <string name="settingsAddProjectFind">Najít repozitář</string>
     <string name="settingsAddProjectFirstmate">Převést nastavení kunchenguid/firstmate</string>
+    <string name="settingsAddProjectFolderCopied">Přidáním se složka zkopíruje do vaší složky projektů s každou větví, každým tagem a každou změnou, která ještě nemá commit. Soubory, které git ignoruje, zůstanou na počítači %1$s a složka tam zůstane tak, jak je.</string>
     <string name="settingsAddProjectFolderHere">Složka na tomto počítači</string>
     <string name="settingsAddProjectFolderOn">Složka na počítači %1$s</string>
     <string name="settingsAddProjectFolderPathOn">Cesta ke složce na počítači %1$s</string>
