@@ -1,6 +1,7 @@
 {
   "CardHost.generated.js": [
     "ios/Infinitary/CardRuntime/cardHost.ts",
+    "ios/Infinitary/CardRuntime/pageScheme.ts",
     "ios/Infinitary/CardRuntime/phoneReads.ts",
     "ios/Infinitary/CardRuntime/pressRule.ts",
     "ios/Infinitary/CardRuntime/textSize.ts",
@@ -209,6 +210,7 @@
     "src/shared/zodRefusal.ts"
   ],
   "PanelHost.generated.js": [
+    "ios/Infinitary/CardRuntime/pageScheme.ts",
     "ios/Infinitary/CardRuntime/panelActions.ts",
     "ios/Infinitary/CardRuntime/panelHost.ts",
     "ios/Infinitary/CardRuntime/phoneReads.ts",

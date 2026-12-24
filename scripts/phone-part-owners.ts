@@ -432,6 +432,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PinnedTransport.swift",
   ] },
   { parts: [...family("cards"), ...family("panels")], files: ["scripts/generate-phone-cards.ts"] },
+  // The page behind a card's or a panel's frame in its color scheme.
+  { parts: [...family("cards"), ...family("panels")], files: ["ios/Infinitary/CardRuntime/pageScheme.ts"] },
   // A held press: both the cards and panels parts draw pictures in frames that carry the rule, and both scroll their
   // frames natively under the watch that tells the frame a press moved.
   { parts: [...family("cards"), ...family("panels")], files: [
