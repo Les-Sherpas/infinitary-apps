@@ -20,7 +20,7 @@ vi.mock("../../resources/runbooks/batches/panel/panel.css", () => ({ default: ""
  * is dragged, since a card's frame never scrolls sideways.
  *
  * Layer: the card component in a page with the panel's stylesheet, at the wide card's width and
- * the narrowest drag, with `batches.list` as a stand-in; the journey `tests/e2e/batch-panel.spec.ts` reads the rows through
+ * the narrowest drag, with `batches.list` as a stand-in; the journey `tests/e2e/batch-panel-controls.spec.ts` reads the rows through
  * the real app.
  */
 
