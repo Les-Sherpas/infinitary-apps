@@ -188,9 +188,12 @@ class PhoneTailscaleTest {
         assertEquals("hello", dials.computer.sent.first()["t"].text)
     }
 
-    /** The lead is 1.5 s (docs/android.md, "Tailscale in this app"), so an answer 1.4 s into the round is within it. */
+    /**
+     * The lead is 1.5 s (docs/android.md, "Tailscale in this app"). An address outside Tailscale's range is dialed
+     * 0.25 s into the round, so this one answers at 1.4 s, just within the lead.
+     */
     @Test fun aDirectAnswerWithinTheLeadWinsAndTheDeviceIsNeverAsked() = runTest {
-        val dials = Dials(directAnswers = true, answersAfterMs = 1_400)
+        val dials = Dials(directAnswers = true, answersAfterMs = 1_150)
         val route = Route(enabled = true)
         val session = session(dials, route)
         session.start()
