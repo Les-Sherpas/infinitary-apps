@@ -230,6 +230,12 @@ export class PlacedTasks {
     return placedTaskFolders(this.tasksDir, this.checked(task), this.worktreesDir);
   }
 
+  /** When the task last worked here, by the state each of its turns writes; null before its first. */
+  lastWorked(task: string): number | null {
+    const state = join(this.folders(task).root, "state.json");
+    return statSync(state, { throwIfNoEntry: false })?.mtimeMs ?? null;
+  }
+
   /**
    * The task's folders the resource sample reads (docs/helper.md, "Running
    * tasks' resource use"): its working copy only while one is there, as the

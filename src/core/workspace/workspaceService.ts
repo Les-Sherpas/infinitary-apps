@@ -1520,6 +1520,11 @@ export class WorkspaceService {
     if (this.seeds) void this.seeds.sweep().catch(() => {});
   }
 
+  /** The clean checkout kept for a working copy's repository, if there is one (`WorktreeSeeds.seedFor`). */
+  async cleanCheckout(work: string): Promise<string | null> {
+    return (await this.seeds?.seedFor(work)) ?? null;
+  }
+
   /** Resolves once every pool return started so far has finished: a reset waits on it before undoing a project's links, and tests do. */
   async poolSettled(): Promise<void> {
     await this.pool?.settled();

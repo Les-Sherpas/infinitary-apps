@@ -29,6 +29,7 @@ import { writePiece } from "../files/pieces";
 import type { KeyOwner } from "../forge/gitEndpoint/keys";
 import { isRepository } from "../forge/gitEndpoint/openGitRoute";
 import { KeyedTurns } from "../keyedTurns";
+import type { RestingTaskFilesOptions } from "../tasks/restingTaskFiles";
 import { adoptTaskBranch } from "../workspace/adoptTaskBranch";
 import { writeArtifact } from "../workspace/artifacts";
 import { bundleRef, commitOf, sha256Of, takeBundle } from "../workspace/bundles";
@@ -168,6 +169,7 @@ export class WorkingCopies {
   private readonly bundlesDir: string;
   private readonly artifactsDir: string;
   private readonly workspace: WorkspaceService;
+  private readonly trashDir: string;
   private readonly fetchTimeoutMs: number;
   private readonly freeBytes: (dir: string) => number;
   /** One clone of a project at a time. */
@@ -207,10 +209,11 @@ export class WorkingCopies {
     this.artifactsDir = join(dataDir, "artifacts");
     this.fetchTimeoutMs = options.fetchTimeoutMs ?? FETCH_TIMEOUT_MS;
     this.freeBytes = options.freeBytes ?? diskFreeBytes;
+    this.trashDir = join(dataDir, "worktree-trash");
     this.workspace = copyKeeper(
       {
         worktreesDir: this.worktreesDir,
-        worktreeTrashDir: join(dataDir, "worktree-trash"),
+        worktreeTrashDir: this.trashDir,
         worktreePoolDir: join(dataDir, "worktree-pool"),
         worktreeSeedsDir: join(dataDir, "worktree-seeds"),
         defaultWorkspaceDir: this.defaultWorkspaceDir,
@@ -335,6 +338,18 @@ export class WorkingCopies {
 
   private forgetBranch(task: string): Promise<void> {
     return rm(join(this.branchesDir, `${checked(task)}.json`), { force: true });
+  }
+
+  /** How this computer frees a resting task's files (`RestingTaskFiles`): the same owners as the home's. */
+  restingFiles(): Pick<
+    RestingTaskFilesOptions,
+    "cleanCheckout" | "trashDir" | "deleteInBackground"
+  > {
+    return {
+      cleanCheckout: (work) => this.workspace.cleanCheckout(work),
+      trashDir: this.trashDir,
+      deleteInBackground: (dir) => this.workspace.deleteInBackground(dir),
+    };
   }
 
   dir(task: string): string {

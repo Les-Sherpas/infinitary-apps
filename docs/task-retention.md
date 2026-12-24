@@ -124,7 +124,7 @@ Deliverables go in the project, the chosen output location, the report, or a ver
 A tool answer too long for the crewmate's model to read whole is saved in its `answers/` folder inside it, and the answer names the file (`docs/claude-client.md`, "Complete task reads through the tool-result cap").
 Files another task hands this one, and files its crewmate copies from another of the captain's computers (`docs/files.md`), arrive in its `handover/` folder inside it (`docs/helper.md`, "Handed files"), and the files this task hands on are kept in `crewmates/<taskId>/handover-out/` on this computer, outside this folder.
 Those stay past the close, so a steer after it still hands them, and go with the task's other leftover files on the week-long policy above.
-The folder stays while the task is working, idle, paused, or waiting for review or a merge.
+The folder stays while the task is working, idle, paused, or waiting for review or a merge; only caches their tools mark as rebuildable go sooner ("A resting task's files" below).
 A failure that leaves the task resumable does not remove it.
 When the task is done or dropped, including a merge, a discard, an answered task, or a cancellation or failure that closes the record, removal starts after the task's writers have stopped.
 There is no seven-day wait, and a live task built on this one does not hold the folder: anything a successor needs has to be in evidence before the close.
@@ -157,6 +157,25 @@ A folder that refuses removal leaves every other task, every row and the rest of
 The same purge removes the first mate's own transcripts: `firstmate/sessions/`, `firstmate/claude/` (the Claude seat's copies and sidecars) and a retired `supervision/sessions/` directory if one remains.
 The Claude client's own copies under `~/.claude/projects/`, and under `projects/` in each Claude account's own folder, stay; the client sweeps those after 30 days (`docs/claude-client.md`).
 `src/core/tasks/closedTaskFiles.test.ts` holds the rule over a scratch userData.
+
+## A resting task's files
+
+An open task keeps its working copy and temporary folder until it closes, so what a build left there would otherwise take disk for as long as the task waits.
+`RestingTaskFiles` (`src/core/tasks/restingTaskFiles.ts`) frees two kinds of file that lose nothing, on the home and on each computer that runs work, from one rule both build (`homeTaskFiles.ts`, `src/core/helper/conversations.ts`).
+
+- **Marked caches go.** A folder counts only by its own tool's mark, never by its name or age (`src/core/workspace/markedCaches.ts`): a `CACHEDIR.TAG` with the standard first line, which SwiftPM, Cargo, Gradle and others write; on a Mac, the attribute Xcode's build system sets on the folders its own clean may delete; and `node_modules/.cache`.
+  Inside a checkout the folder must also hold no tracked file and none `git status` would show.
+  A folder that holds a linked working copy or a mounted volume stays, and so does a marked Python environment, which nothing makes again by itself.
+  Each goes into `worktree-trash/` in one rename and is deleted in the background, so a task that wakes finds it whole or gone.
+- **Unchanged files share space again** (`src/core/workspace/sharedFiles.ts`, Macs only, since only they keep a clean checkout per project in `worktree-seeds/`).
+  A branch switch, a rebase or a second checkout writes whole files that a clone would have shared.
+  Each file of 16 KB or more whose bytes equal a clean file of the same name trades places, in one step, with a clone of it that carries its permissions, times and attributes.
+  The file that left its path is kept for a second: if a program that already had it open wrote to it meanwhile, it goes back, and if both versions were written, both stay.
+
+A task is at rest two hours after its last turn, with no turn, background job or client work running and no program holding either folder; a check that cannot be made counts as held.
+The pass runs every ten minutes, takes at most ten tasks, the longest at rest first, and looks at a task again only once it has worked since.
+A working copy the app did not make, such as a project's own folder, is never touched.
+Everything no tool marks stays whatever its size: installed packages, downloads, models, test results, and builds without a mark.
 
 ## Keeping working files longer
 

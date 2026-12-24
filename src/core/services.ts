@@ -1222,6 +1222,7 @@ export async function createServices(
     ticker,
     settings,
     outsideReads,
+    working: (id) => supervisor.sessions.conversationBusy(id) || jobs.hasRunningJobs(id),
   });
   const flagship = new Flagship({
     vault,

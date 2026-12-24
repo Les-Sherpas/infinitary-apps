@@ -35,6 +35,7 @@ import { type AccountPool, AccountSelector } from "../routing/accountRouter";
 import { exaFreeUrl } from "../search/exaSearch";
 import type { SessionBinding, SessionFactories } from "../session/session";
 import { placedLeftovers } from "../tasks/leftoverPrograms";
+import { RESTING_PASS_MS, RestingTaskFiles } from "../tasks/restingTaskFiles";
 import { sessionCommitName } from "../workspace/commitName";
 import type { ComputerAccounts } from "./accounts";
 import { ComputerBrowsers, type ComputerBrowsersOptions } from "./browsers";
@@ -560,6 +561,20 @@ export async function startConversations(options: {
     log,
   });
   const held = host;
+  const restingTaskFiles = new RestingTaskFiles({
+    tasks: () =>
+      tasks
+        .list()
+        .filter((task) => !tasks.state(task).closed)
+        .map((task) => {
+          const { work, temp } = tasks.folders(task);
+          return { id: task, work, temp, lastWorked: tasks.lastWorked(task) };
+        }),
+    working: (task) => held.working(task) || jobs.hasRunningJobs(task),
+    ...copies.restingFiles(),
+    now: ticker.now,
+  });
+  ticker.register("resting-task-files", RESTING_PASS_MS, () => restingTaskFiles.sweep());
   return {
     host: held,
     ...(browsers ? { browsers } : {}),

@@ -682,6 +682,12 @@ export class SessionHost {
     return { status, files: changed, ...(state ? { state } : {}) };
   }
 
+  /** Whether a turn, or background work of its client, runs for the task here now. */
+  working(task: string): boolean {
+    const held = this.held.get(task);
+    return held !== undefined && conversationWorking(this.facts(held));
+  }
+
   /**
    * What this computer knows of the conversation now, for the rules both
    * sides share (`conversationBusy`). Its live session follows Claude's or

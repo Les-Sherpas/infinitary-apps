@@ -652,6 +652,7 @@
         "!src/core/standby/standby.test.ts",
         "!src/core/standby/sealedSecrets.integration.test.ts",
         "!src/core/tasks/taskTemp.integration.test.ts",
+        "!src/core/tasks/restingTaskFiles.integration.test.ts",
         "!src/core/tasks/keptRunning.integration.test.ts",
         "!src/core/browser/pageStarts.integration.test.ts",
         "!src/core/helper/browsers.starts.integration.test.ts",

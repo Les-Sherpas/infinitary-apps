@@ -1,0 +1,299 @@
+import {
+  chmodSync,
+  closeSync,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  utimesSync,
+  writeFileSync,
+  writeSync,
+} from "node:fs";
+import { dirname, join } from "node:path";
+import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { appPathsFor } from "../paths";
+import { git } from "../workspace/git";
+import { unsharedBytes } from "../workspace/macFiles";
+import { cleanFiles, shareFiles } from "../workspace/sharedFiles";
+import { WorkspaceService } from "../workspace/workspaceService";
+import {
+  REST_MS,
+  type RestingTask,
+  RestingTaskFiles,
+  type RestingTaskFilesOptions,
+} from "./restingTaskFiles";
+
+// This file chains real git and is not about the utility-QoS clamp, so what
+// the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
+vi.mock("../utilityQos", async (importOriginal) =>
+  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
+);
+
+const KIB = 1024;
+
+/** The file written out again, as a branch switch or a second checkout writes it. */
+function rewrite(file: string): void {
+  const bytes = readFileSync(file);
+  writeFileSync(file, bytes);
+}
+
+/** What someone reading or listing the file sees. */
+function seen(file: string) {
+  const { mode, mtimeMs, size } = lstatSync(file);
+  return { mode, mtimeMs, size, bytes: readFileSync(file).toString("base64") };
+}
+
+const TAG = "Signature: 8a477f597d28d172789f06886806bc55\n# made by a build tool\n";
+const NOW = 1_800_000_000_000;
+
+function write(file: string, text = "x"): string {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, text);
+  return file;
+}
+
+/** A tool's cache at `dir`: its mark and one built file. */
+function cache(dir: string, tag = TAG): string {
+  write(join(dir, "CACHEDIR.TAG"), tag);
+  write(join(dir, "debug", "app.o"));
+  return dir;
+}
+
+async function setup(options: Partial<RestingTaskFilesOptions> & { task?: Partial<RestingTask> }) {
+  const root = realpathSync(scratchDir("infinitary-resting-"));
+  const work = join(root, "worktrees", "task-1");
+  const temp = join(root, "crewmates", "task-1", "temp");
+  mkdirSync(temp, { recursive: true });
+  mkdirSync(work, { recursive: true });
+  await git(work, ["init", "--quiet", "--initial-branch", "main"]);
+  write(join(work, ".gitignore"), "/target/\nnode_modules/\n");
+  write(join(work, "src", "main.rs"), "fn main() {}\n");
+  await git(work, ["add", "-A"]);
+  await git(work, [
+    ...["-c", "user.name=Test", "-c", "user.email=test@example.com"],
+    ...["commit", "--quiet", "-m", "first"],
+  ]);
+  const trashDir = join(root, "trash");
+  const { task, ...rest } = options;
+  const record: RestingTask = { id: "task-1", work, temp, lastWorked: NOW - REST_MS, ...task };
+  const files = new RestingTaskFiles({
+    tasks: () => [record],
+    working: () => false,
+    cleanCheckout: async () => null,
+    trashDir,
+    deleteInBackground: (dir) => rmSync(dir, { recursive: true }),
+    now: () => NOW,
+    holders: async () => ({ status: "checked", holders: [] }),
+    ...rest,
+  });
+  return { work, temp, trashDir, files, record };
+}
+
+describe("a resting task's marked caches", () => {
+  it("clears what tools mark in the working copy and the temporary folder, and nothing else", async () => {
+    const { work, temp, trashDir, files } = await setup({});
+    const gone = [
+      cache(join(work, "target")),
+      cache(join(temp, "swift-build")),
+      cache(join(temp, "before", ".build")),
+    ];
+    write(join(work, "node_modules", ".cache", "transform", "a.js"));
+    gone.push(join(work, "node_modules", ".cache"));
+    const kept = [
+      write(join(work, "node_modules", "left-pad", "index.js")),
+      write(join(work, "notes.txt"), "not committed\n"),
+      write(join(temp, "results", "run.log")),
+      write(join(temp, "build", "app.o")),
+    ];
+    writeFileSync(join(work, "src", "main.rs"), "fn main() { edited() }\n");
+
+    await files.sweep();
+
+    expect(gone.filter((dir) => existsSync(dir))).toEqual([]);
+    expect(kept.filter((file) => !existsSync(file))).toEqual([]);
+    expect(readFileSync(join(work, "src", "main.rs"), "utf8")).toContain("edited()");
+    expect(readdirSync(trashDir)).toEqual([]);
+  });
+
+  it("keeps a marked folder that holds work", async () => {
+    const { work, temp, files } = await setup({});
+    // Git shows its files: nobody ignored them, so they may be someone's work.
+    const shown = cache(join(work, "out"));
+    // A tracked file sits in the ignored folder.
+    const tracked = cache(join(work, "target"));
+    await git(work, ["add", "--force", "target/debug/app.o"]);
+    // A linked working copy sits in an ignored cache.
+    const shared = join(work, "node_modules", ".cache");
+    mkdirSync(shared, { recursive: true });
+    await git(work, ["worktree", "add", "--quiet", "--detach", join(shared, "before"), "HEAD"]);
+    // An installed Python environment, which nothing makes again by itself.
+    const environment = cache(join(temp, ".venv"));
+    write(join(environment, "pyvenv.cfg"));
+    // The name alone, without the standard first line.
+    const unsigned = cache(join(temp, "cache"), "a note of my own\n");
+
+    await files.sweep();
+
+    const dirs = [shown, tracked, shared, environment, unsigned];
+    expect(dirs.filter((dir) => !existsSync(dir))).toEqual([]);
+  });
+
+  it("never follows a link out of the task's folders", async () => {
+    const { temp, files } = await setup({});
+    const outside = cache(join(dirname(dirname(dirname(temp))), "someone-elses"));
+    symlinkSync(outside, join(temp, "linked"));
+    await files.sweep();
+    expect(existsSync(join(outside, "debug", "app.o"))).toBe(true);
+  });
+});
+
+describe("when a task's files may be freed", () => {
+  const holder = { pid: 7, started: "", name: "node" };
+  it.each<[string, Parameters<typeof setup>[0]]>([
+    ["worked less than two hours ago", { task: { lastWorked: NOW - REST_MS + 1 } }],
+    ["has no record of when it worked", { task: { lastWorked: null } }],
+    ["is working", { working: () => true }],
+    [
+      "has a program in its folders",
+      { holders: async () => ({ status: "checked", holders: [holder] }) },
+    ],
+    ["cannot be checked for programs", { holders: async () => ({ status: "unreadable" }) }],
+  ])("leaves a task that %s", async (_, options) => {
+    const { temp, files } = await setup(options);
+    const built = cache(join(temp, "swift-build"));
+    await files.sweep();
+    expect(existsSync(built)).toBe(true);
+  });
+
+  it("stops at the next cache when the task wakes", async () => {
+    let asked = 0;
+    // At rest when the pass starts and at its first cache, working from then on.
+    const { temp, files } = await setup({ working: () => ++asked > 2 });
+    cache(join(temp, "one"));
+    cache(join(temp, "two"));
+    await files.sweep();
+    expect(readdirSync(temp)).toHaveLength(1);
+  });
+
+  it("looks again only once the task has worked since", async () => {
+    const { temp, files, record } = await setup({});
+    await files.sweep();
+    const built = cache(join(temp, "swift-build"));
+    await files.sweep();
+    expect(existsSync(built)).toBe(true);
+    record.lastWorked = NOW - REST_MS - 1;
+    await files.sweep();
+    expect(existsSync(built)).toBe(false);
+  });
+});
+
+// Clones and the clean checkout they come from exist on a Mac's APFS only.
+describe.runIf(process.platform === "darwin")("a resting task's files on a Mac", () => {
+  it("shares unchanged files with the clean checkout again and leaves edits as they are", async () => {
+    const root = realpathSync(scratchDir("infinitary-resting-mac-"));
+    const repo = join(root, "project");
+    const names = ["model.bin", "voice.bin", "edited.bin"];
+    mkdirSync(join(repo, "assets"), { recursive: true });
+    await git(repo, ["init", "--quiet", "--initial-branch", "main"]);
+    await git(repo, ["config", "user.name", "Test"]);
+    await git(repo, ["config", "user.email", "test@example.com"]);
+    for (const [index, name] of names.entries())
+      writeFileSync(join(repo, "assets", name), Buffer.alloc(256 * KIB, index + 1));
+    await git(repo, ["add", "-A"]);
+    await git(repo, ["commit", "--quiet", "-m", "first"]);
+
+    const paths = appPathsFor(join(root, "data"));
+    const workspace = new WorkspaceService(paths, { pool: false });
+    const { cwd: work } = await workspace.createTaskWorktree(
+      "resting1",
+      repo,
+      undefined,
+      undefined,
+      "inf/resting",
+    );
+    const temp = join(paths.crewmatesDir, "resting1", "temp");
+    mkdirSync(temp, { recursive: true });
+    const second = join(temp, "before");
+    await git(work, ["worktree", "add", "--quiet", "--detach", second, "HEAD"]);
+
+    const model = join(work, "assets", "model.bin");
+    rewrite(model);
+    chmodSync(model, 0o755);
+    utimesSync(model, 1_700_000_000, 1_700_000_000);
+    rewrite(join(work, "assets", "voice.bin"));
+    const edited = join(work, "assets", "edited.bin");
+    writeFileSync(edited, Buffer.alloc(256 * KIB, 9));
+    const copies = [model, join(work, "assets", "voice.bin")].concat(
+      names.map((name) => join(second, "assets", name)),
+    );
+    const own = () => copies.map((file) => unsharedBytes(file));
+    expect(own()).toEqual(copies.map(() => 256 * KIB));
+    const before = [...copies, edited].map(seen);
+    const status = await git(work, ["status", "--porcelain"]);
+
+    const files = new RestingTaskFiles({
+      tasks: () => [{ id: "resting1", work, temp, lastWorked: 0 }],
+      working: () => false,
+      cleanCheckout: (dir) => workspace.cleanCheckout(dir),
+      trashDir: paths.worktreeTrashDir,
+      deleteInBackground: (dir) => workspace.deleteInBackground(dir),
+      now: () => REST_MS,
+      holders: async () => ({ status: "checked", holders: [] }),
+    });
+    await files.sweep();
+
+    expect(own()).toEqual(copies.map(() => 0));
+    expect([...copies, edited].map(seen)).toEqual(before);
+    expect(await git(work, ["status", "--porcelain"])).toBe(status);
+    expect(await git(second, ["status", "--porcelain"])).toBe("");
+    expect(readdirSync(paths.worktreeTrashDir)).toEqual([]);
+  });
+
+  /** Two files with a clean twin; `during` runs after the first was shared and before the second. */
+  async function shareWhile(during: (first: string) => void) {
+    const root = realpathSync(scratchDir("infinitary-sharing-"));
+    const dirs = ["clean", "copy"].map((name) => join(root, name));
+    for (const dir of dirs) {
+      mkdirSync(dir);
+      for (const name of ["a.bin", "b.bin"])
+        writeFileSync(join(dir, name), Buffer.alloc(32 * KIB, 1));
+    }
+    const [clean = "", copy = ""] = dirs;
+    const first = join(copy, readdirSync(copy)[0] ?? "");
+    const open = openSync(first, "r+");
+    let asked = 0;
+    await shareFiles(copy, await cleanFiles(clean), {
+      scratch: join(root, "scratch"),
+      goOn: () => {
+        if (++asked === 2) {
+          writeSync(open, "written late", 0);
+          during(first);
+        }
+        return true;
+      },
+    });
+    closeSync(open);
+    return { first, copy, clean };
+  }
+
+  it("puts back a file that a program with it open wrote to as it was shared", async () => {
+    const { first, copy, clean } = await shareWhile(() => undefined);
+    expect(readFileSync(first, "utf8").startsWith("written late")).toBe(true);
+    expect(readdirSync(copy)).toHaveLength(2);
+    expect(readFileSync(join(clean, "a.bin")).equals(Buffer.alloc(32 * KIB, 1))).toBe(true);
+  });
+
+  it("keeps both versions when the file at the path was written too", async () => {
+    const { first, copy } = await shareWhile((file) => writeFileSync(file, "saved at the path"));
+    expect(readFileSync(first, "utf8")).toBe("saved at the path");
+    const other = readdirSync(dirname(first)).filter((name) => !["a.bin", "b.bin"].includes(name));
+    expect(other).toHaveLength(1);
+    expect(readFileSync(join(copy, other[0] ?? ""), "utf8").startsWith("written late")).toBe(true);
+  });
+});
