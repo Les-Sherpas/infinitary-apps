@@ -1631,7 +1631,7 @@
   "settingsLiveVoiceThrough": "{provider} 経由の {model}",
   "settingsLiveVoiceTurnOn": "オンにする",
   "settingsLiveVoiceTurnOnTitle": "{model} で話す",
-  "settingsLiveVoiceUnavailable": "{model} · サインインまたはキーがなくなりました",
+  "settingsLiveVoiceUnavailable": "{model} · 利用不可。別の声を選んでください。",
   "settingsLiveVoiceUnlockBedrock": "Amazon Bedrock を接続",
   "settingsLiveVoiceUnlockGrok": "Grok にサインイン",
   "settingsLiveVoiceUnlockOpenai": "OpenAI キーを追加",

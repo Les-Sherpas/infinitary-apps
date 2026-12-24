@@ -32,7 +32,12 @@ import { CALL_SETUP, TEST_CALL_RESULT, TEST_CALL_WORDS } from "../prompts/liveVo
 import { requestHeaders } from "../quota/http";
 import type { SettingsStore } from "../storage/settingsStore";
 import { openGptLiveVoice } from "./gptLiveVoice";
-import { type GeminiLiveModel, type LiveVoiceKeys, TOKEN_LIFE_MS } from "./liveVoiceKeys";
+import {
+  type GeminiLiveModel,
+  geminiVoiceRemoved,
+  type LiveVoiceKeys,
+  TOKEN_LIFE_MS,
+} from "./liveVoiceKeys";
 import { openNovaVoice } from "./novaVoice";
 import { openQuietVoice, type QuietTimes, type VoiceLimits } from "./quietSession";
 import type { SpeechDetector } from "./speechDetector";
@@ -207,6 +212,16 @@ const namesTurns = (pick: LiveVoicePick): Pick<OpenedVoice, "namesTurns"> =>
   liveVoiceMoves(pick) === "full" ? { namesTurns: true } : {};
 
 const inUse = (account: VoiceAccount) => account.enabled && account.connected !== false;
+
+/**
+ * The pick a call may open. A saved pick on a Gemini version Live voice
+ * stopped offering reads as none: Google would still open it, and
+ * "unavailable" has a phone say its sign-in or key is gone. The pick itself
+ * stays saved, so Settings can name it.
+ */
+function callablePick({ pick }: LiveVoiceSettings): LiveVoicePick | null {
+  return pick?.source === "gemini" && geminiVoiceRemoved(pick.model) ? null : pick;
+}
 
 const refusalKey = (pick: LiveVoicePick) => `${pick.source}/${pick.model}`;
 
@@ -391,9 +406,9 @@ export class LiveVoiceModels {
 
   view(): LiveVoiceView {
     const settings = this.options.settings.getLiveVoice();
-    const pick = settings.pick;
+    const pick = callablePick(settings);
     return {
-      pick,
+      pick: settings.pick,
       state: !pick
         ? "none"
         : this.reachable(pick) && liveVoiceApproved(settings, pick.source)
@@ -473,7 +488,7 @@ export class LiveVoiceModels {
    */
   async open(setup: VoiceSetup, events: VoiceEvents): Promise<OpenedVoice> {
     const settings = this.options.settings.getLiveVoice();
-    const pick = settings.pick;
+    const pick = callablePick(settings);
     if (!pick) throw new NoVoice("no-model");
     if (!liveVoiceApproved(settings, pick.source)) throw new NoVoice("unavailable");
     const detector = await this.options.speech?.().catch(() => undefined);

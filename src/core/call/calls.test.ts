@@ -103,6 +103,7 @@ let standIn: VoiceStandIn;
 let grokUrl: string;
 let settings: SettingsStore;
 let models: LiveVoiceModels;
+let callsOptions: ConstructorParameters<typeof Calls>[0];
 let usage: { taskId: string; accountId?: string; model: { provider: string; id: string } }[];
 let listeners: ((event: FmEvent) => void)[];
 let asked: Converse[];
@@ -164,7 +165,7 @@ beforeEach(async () => {
   gone = undefined;
   models = modelsWith({});
   let asks = 0;
-  calls = new Calls({
+  callsOptions = {
     voices: models,
     firstMate: {
       converse: async (turn) => {
@@ -181,7 +182,8 @@ beforeEach(async () => {
       };
     },
     recordUsage: (input) => usage.push(input),
-  });
+  };
+  calls = new Calls(callsOptions);
 });
 
 afterEach(async () => {
@@ -616,6 +618,38 @@ describe("a call", () => {
     expect(await calls.start({}, listener)).toEqual({ started: false, reason: "unavailable" });
     expect(standIn.urls).toEqual([]);
   });
+
+  // Google still opens these, so only the app keeps a call off a pick saved before they left the list.
+  it.each(["gemini-2.5-flash-native-audio-latest", "gemini-3.1-flash-live-preview"])(
+    "calls nobody on a saved pick of %s, asks for a voice and keeps the pick saved",
+    async (model) => {
+      const pick = { source: "gemini", model } as const;
+      const kept = {
+        version: 1,
+        pick,
+        approvals: { gemini: LIVE_VOICE_APPROVAL_VERSION },
+      } as const;
+      settings.setLiveVoice(kept);
+      let tokens = 0;
+      const withKey = modelsWith({
+        keys: {
+          ...NO_GEMINI_KEY,
+          has: () => true,
+          models: async () => ({ ok: true, value: [{ model, name: model }] }),
+          token: async () => {
+            tokens += 1;
+            return { ok: false, why: "failed" };
+          },
+        },
+      });
+      await withKey.refresh();
+      expect(withKey.view()).toMatchObject({ pick, state: "none" });
+      const onKey = new Calls({ ...callsOptions, voices: withKey });
+      expect(await onKey.start({}, listener)).toEqual({ started: false, reason: "no-model" });
+      expect(tokens).toBe(0);
+      expect(settings.getLiveVoice()).toEqual(kept);
+    },
+  );
 
   // docs/live-voice.md, "A call that ends by itself": only a sign-in or key that is gone sends the
   // person to Settings; a call that could not start for another cause offers Try again.
