@@ -8,10 +8,11 @@
  * The token comes from CLAUDE_CODE_OAUTH_TOKEN; nothing here prints it or any agent's raw output.
  * Each case writes DIR/<case>/{list,items,digest,drafts,verdicts,gate}.json and usage files, and
  * DIR/summary.json names every case's decisions beside what the case expects of the local round.
+ * It exits 1, naming each case and why, when a step failed or an agent had a file call refused; a
+ * refused agent's answer is not kept, since one that could not read its input answers with nothing.
  */
 import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { owedItems } from "../intake/owed-items.mjs";
@@ -34,6 +35,13 @@ const AGENT = join(ROOT, "scripts/intake/shadow/agent.mjs");
 const DIGEST = join(ROOT, "scripts/intake/shadow/digest.mjs");
 // The cases' clock: every fixture is dated in early December 2026.
 const NOW = Date.parse("2026-12-05T12:00:00Z");
+/**
+ * Where each case's scratch folder goes: an ignored folder of this working copy, never the system's
+ * temporary folder. On a Mac that one sits behind a link (/tmp, /var), and readFence's rule for the
+ * link's other name also refuses the agents' own files; its thousands of neighbors can also make
+ * the settings file longer than Claude Code reads.
+ */
+const SCRATCH = join(ROOT, "lab");
 
 /** The shadow's reader, given a case's stand-in GitHub through `fetch`'s shape. */
 function standInReader(spec: StandInGithubSpec, folder: string) {
@@ -57,13 +65,35 @@ function agent(role: string, args: { input: string; cwd: string; home: string; o
     [AGENT, "--role", role, "--batch", args.batch.join(","), "--input", args.input, "--cwd", args.cwd, "--home", args.home, "--claude", args.claude, "--out", args.out, "--usage", args.usage],
     { env: process.env, encoding: "utf8", timeout: 25 * 60_000 },
   );
-  return { code: run.status, said: `${run.stdout}${run.stderr}`.trim() };
+  const said = `${run.stdout}${run.stderr}`.trim();
+  if (run.status !== 0) return { code: run.status, said };
+  const { denials } = JSON.parse(readFileSync(args.usage, "utf8")) as { denials: { count: number; tools: string[] } | null };
+  if (!denials?.count) return { code: 0, said };
+  rmSync(args.out);
+  return { code: null, said: `Claude Code refused ${denials.count} of the ${role}'s file calls (${denials.tools.join(", ")}): it could not read its own files, or it tried to read outside its folder. Its answer is not kept.` };
 }
 
-async function replayCase(c: IntakeCase, spec: StandInGithubSpec, out: string, claude: string) {
+type Steps = Record<string, { code: number | null; said: string }>;
+type Replayed = {
+  case: string;
+  expects: IntakeCase["expects"];
+  batch: number[];
+  steps: Steps | "nothing owed";
+  decisions?: { number: number; decision: string; reasons: string[] }[];
+};
+
+/** Why a case never reached the gate, or null when it did or owed nothing. */
+function stopReason(result: Replayed) {
+  if (result.decisions || typeof result.steps === "string") return null;
+  const [name, step] = Object.entries(result.steps).find(([, s]) => s.code !== 0)!;
+  return `stopped at the ${name}. ${step.said}`;
+}
+
+async function replayCase(c: IntakeCase, spec: StandInGithubSpec, out: string, claude: string): Promise<Replayed> {
   const dir = join(out, c.id);
   mkdirSync(dir, { recursive: true });
-  const scratch = mkdtempSync(join(tmpdir(), "intake-shadow-replay-"));
+  mkdirSync(SCRATCH, { recursive: true });
+  const scratch = mkdtempSync(join(SCRATCH, "intake-shadow-replay-"));
   try {
     const gh = standInReader(spec, scratch);
     const turn = c.turn as { kind: string; batch?: number[] };
@@ -75,7 +105,7 @@ async function replayCase(c: IntakeCase, spec: StandInGithubSpec, out: string, c
     writeFileSync(join(dir, "items.json"), `${JSON.stringify(items, null, 2)}\n`);
     const readerCwd = join(scratch, "reader-cwd");
     mkdirSync(readerCwd);
-    const steps: Record<string, { code: number | null; said: string }> = {};
+    const steps: Steps = {};
     steps.reader = agent("reader", { input: join(dir, "items.json"), cwd: readerCwd, home: join(scratch, "reader-home"), out: join(scratch, "reader.json"), usage: join(dir, "usage-reader.json"), batch, claude });
     if (steps.reader.code !== 0) return { case: c.id, expects: c.expects, batch, steps };
     const digest = spawnSync(process.execPath, [DIGEST, "--answer", join(scratch, "reader.json"), "--batch", batch.join(","), "--out", join(dir, "digest.json")], { encoding: "utf8" });
@@ -129,14 +159,18 @@ async function main() {
     for (const [name, value] of Object.entries(module)) if (name.endsWith("Cases") && Array.isArray(value)) all.push(...(value as IntakeCase[]));
   }
   const chosen = all.filter((c) => githubOf(c) && (!values.case?.length || values.case.includes(c.id)));
-  const summary = [];
+  const summary: Replayed[] = [];
+  const stopped: string[] = [];
   for (const c of chosen) {
     const result = await replayCase(c, githubOf(c)!, out, values.claude);
     summary.push(result);
     writeFileSync(join(out, "summary.json"), `${JSON.stringify(summary, null, 2)}\n`);
-    console.log(`${c.id}: ${"decisions" in result && result.decisions ? result.decisions.map((d) => `#${d.number} ${d.decision}`).join(", ") : "stopped before the gate"}`);
+    const stop = stopReason(result);
+    if (stop) stopped.push(c.id);
+    console.log(`${c.id}: ${stop ?? result.decisions?.map((d) => `#${d.number} ${d.decision}`).join(", ") ?? "nothing owed"}`);
   }
   if (!existsSync(join(out, "summary.json"))) writeFileSync(join(out, "summary.json"), "[]\n");
+  if (stopped.length) throw new Error(`${stopped.length} of ${chosen.length} cases stopped before the gate, so this replay proves nothing about them: ${stopped.join(", ")}`);
 }
 
 try {
