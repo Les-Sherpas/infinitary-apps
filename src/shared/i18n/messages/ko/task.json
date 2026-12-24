@@ -29,6 +29,7 @@
     "other": "취소됨 {count}개"
   },
   "taskChecksCannotReadAll": "모든 검사를 읽을 수 없음",
+  "taskChecksConflict": "더 새로운 작업과 겹침",
   "taskChecksDidNotStart": "시작 안 됨",
   "taskChecksDidNotStartCount": {
     "plural": "count",

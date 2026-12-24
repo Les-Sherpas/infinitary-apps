@@ -35,6 +35,7 @@
     "other": "{count} отменены"
   },
   "taskChecksCannotReadAll": "не удаётся прочитать все проверки",
+  "taskChecksConflict": "расходится с более новой работой",
   "taskChecksDidNotStart": "не запустилась",
   "taskChecksDidNotStartCount": {
     "plural": "count",

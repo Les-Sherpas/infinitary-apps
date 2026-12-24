@@ -293842,6 +293842,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `cannot read all checks`;
   }
+  function taskChecksConflict() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتعارض مع عمل أحدث`;
+      case "cs":
+        return `koliduje s novější prací`;
+      case "de":
+        return `kollidiert mit neuerer Arbeit`;
+      case "es":
+        return `choca con trabajo más reciente`;
+      case "fr":
+        return `ne s’accorde pas avec un travail plus récent`;
+      case "ja":
+        return `新しい作業と食い違いあり`;
+      case "ko":
+        return `더 새로운 작업과 겹침`;
+      case "pl":
+        return `rozmija się z nowszą pracą`;
+      case "pt-BR":
+        return `não combina com trabalho mais recente`;
+      case "ru":
+        return `расходится с более новой работой`;
+      case "vi":
+        return `không khớp với công việc mới hơn`;
+      case "zh-Hans":
+        return `与较新的工作有冲突`;
+      case "zh-Hant":
+        return `和較新的工作有衝突`;
+      case "en-XA":
+        return `[çöñƒļîçţš ŵîţĥ ñéŵéŕ ŵöŕķ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮conflicts with newer work‬`;
+    }
+    return `conflicts with newer work`;
+  }
   function taskChecksDidNotStart() {
     switch (currentLanguage()) {
       case "ar":
@@ -323518,6 +323553,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskChecksCancelled,
     taskChecksCancelledCount,
     taskChecksCannotReadAll,
+    taskChecksConflict,
     taskChecksDidNotStart,
     taskChecksDidNotStartCount,
     taskChecksError,
@@ -331561,6 +331597,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskChecksCancelled": [],
     "taskChecksCancelledCount": ["count"],
     "taskChecksCannotReadAll": [],
+    "taskChecksConflict": [],
     "taskChecksDidNotStart": [],
     "taskChecksDidNotStartCount": ["count"],
     "taskChecksError": [],
@@ -348959,7 +348996,14 @@ ${FRAME_KEYBOARD_SCRIPT}
     complete: boolean().optional(),
     /** Why part of this reading could not be obtained, not a sign-out inference. */
     problem: string().optional(),
-    absenceDeclared: boolean()
+    absenceDeclared: boolean(),
+    /**
+     * The host read the pull request as conflicting with its base at this
+     * version (#544, #1757): it cannot merge, and GitHub starts no
+     * `pull_request` workflow while it conflicts, so checks that passed are
+     * not the pull request's whole reading and none may be coming.
+     */
+    conflict: literal(true).optional()
   });
   object({
     sha: string(),

@@ -29,6 +29,7 @@
     "other": "{count} 項已取消"
   },
   "taskChecksCannotReadAll": "無法讀取所有檢查",
+  "taskChecksConflict": "和較新的工作有衝突",
   "taskChecksDidNotStart": "未開始",
   "taskChecksDidNotStartCount": {
     "plural": "count",

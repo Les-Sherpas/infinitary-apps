@@ -31,6 +31,7 @@
     "other": "{count} abgebrochen"
   },
   "taskChecksCannotReadAll": "nicht alle Überprüfungen lesbar",
+  "taskChecksConflict": "kollidiert mit neuerer Arbeit",
   "taskChecksDidNotStart": "nicht gestartet",
   "taskChecksDidNotStartCount": {
     "plural": "count",

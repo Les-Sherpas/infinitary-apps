@@ -772,7 +772,13 @@ export type CrewSupervisorOptions = {
     taskId: string,
   ) => Promise<
     | PrCiOverall
-    | { overall: PrCiOverall; recorded: boolean; problem?: string; blockedUnread?: true }
+    | {
+        overall: PrCiOverall;
+        recorded: boolean;
+        problem?: string;
+        blockedUnread?: true;
+        conflict?: { words: string };
+      }
   >;
   /**
    * The crewmate's own pair where the project lives (git integration PR

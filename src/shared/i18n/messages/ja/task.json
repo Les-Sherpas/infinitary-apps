@@ -29,6 +29,7 @@
     "other": "キャンセル {count}件"
   },
   "taskChecksCannotReadAll": "一部のチェックを取得できません",
+  "taskChecksConflict": "新しい作業と食い違いあり",
   "taskChecksDidNotStart": "開始されず",
   "taskChecksDidNotStartCount": {
     "plural": "count",
