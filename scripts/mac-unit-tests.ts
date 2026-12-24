@@ -84,9 +84,12 @@ export const MAC_UNIT_FILES = [
   // The live Mac catalog retains its existing offline/opt-in behavior; a merge
   // batch runs it apart, as a warning (LIVE_CATALOG_PROBE below).
   "src/core/pi/piCatalogProbe.test.ts",
-  // The installed Google Chrome's zoomed window in the Dock, which only a Mac's
-  // Chrome reads as maximized there; the file skips where Chrome is not installed.
+  // The installed Google Chrome: the full check's Linux machines have no display,
+  // so each file's Chrome cases skip there and run in this lane alone, among them
+  // the zoomed window in the Dock, which only a Mac's Chrome reads as maximized.
   "src/main/host/chrome/chromeEngine.integration.test.ts",
+  "src/main/host/chrome/chromeEngine.ownBrowser.integration.test.ts",
+  "src/main/host/chrome/chromeEngine.profiles.integration.test.ts",
 ] as const;
 
 /**
