@@ -42,6 +42,7 @@ import { unstepped } from "../freeze/passSteps";
 import { decidedCardWidth } from "../pi/cardWidth";
 import type { WritingModel } from "../session/session";
 import type { EmittedCardInput } from "../session/tools";
+import { chosenSpelling } from "../storage/cardRowEnding";
 import type {
   CardResolution,
   CardSearchRow,
@@ -432,10 +433,11 @@ export class CardService {
   /**
    * A card was answered: a Chrome choice (`action` is its id, the row's
    * resolution too), a script action (`script:<id>` on the row, not a captain
-   * resolution), the app's automatic choice (`host:<id>`), or the Chrome
-   * close (`close`). The card leaves the stack before any work its choice
-   * starts; returns whether its answer task closed on it. Answers to the
-   * body's questions go on the row and the task's `card_resolved` event.
+   * resolution) or the app's automatic choice (`host:<id>`); a note's Got it
+   * or Done goes through `pressNote`. The card leaves the stack before any
+   * work its choice starts; returns whether its answer task closed on it.
+   * Answers to the body's questions go on the row and the task's
+   * `card_resolved` event.
    */
   resolve(
     card: Card,
@@ -462,16 +464,18 @@ export class CardService {
     let observation: string | undefined;
     const shown = ends ? this.snapshot().find((entry) => entry.id === card.id) : undefined;
     let kept: Card | undefined;
+    // Only a mark that ends the card (`ends`) is an ending of the app's own;
+    // any other `action` is one the card declared, whatever its spelling.
+    // A put-off by reply is a choice of its one action, which carries its
+    // `until`, so the resolution keeps the card's task and row open as a
+    // Not until click does (`CardResolutions.record`).
+    const how = ends && !ends.putOff ? (ends.settled ? "settled" : "signed-off") : "chose";
     // Task writes the choice makes reach task listeners only once the card's
     // own write commits, never a write it rolls back.
     this.host.tasks.together(() => {
       // A script-fired action may close a card, but it is not a captain
       // resolution in the next context block or a replayed human click.
-      this.host.cardStore.resolve(
-        card.id,
-        by === "captain" ? resolution : `${by === "host" ? "host" : "script"}:${resolution}`,
-        answers,
-      );
+      this.host.cardStore.resolve(card.id, chosenSpelling(resolution, by), answers, { how, by });
       observation = this.evidence.noteAction(card, action, { closes: true, answers, by, evidence });
       alongside?.();
       if (by === "captain") this.host.captainResponded?.(card, "choice", action);
@@ -489,12 +493,6 @@ export class CardService {
     });
     this.drop(card.id);
     if (ends) this.ended.hold(card.id, kept);
-    // Only a mark that ends the card (`ends`) is an ending of the app's own;
-    // any other `action` is one the card declared, whatever its spelling.
-    // A put-off by reply is a choice of its one action, which carries its
-    // `until`, so the resolution keeps the card's task and row open as a
-    // Not until click does (`CardResolutions.record`).
-    const how = ends && !ends.putOff ? (ends.settled ? "settled" : "signed-off") : "chose";
     const closedAnswer = this.resolutions.record(
       card,
       { how, action },
@@ -527,29 +525,29 @@ export class CardService {
       this.finishAnswer(card.taskId, submission);
       return "done";
     }
-    this.readNote(card, GOT_IT, submission, true);
+    this.readNote(card, GOT_IT, submission, "note-read");
     return "got-it";
   }
 
   /**
    * The note leaves the stack as read, its past card naming the button the
-   * captain pressed. Only an ordinary read acknowledges its message; a marked
-   * saved answer's acknowledgement belongs to its Done.
+   * captain pressed. Only an ordinary read (`note-read`) acknowledges its
+   * message; a marked saved answer's acknowledgement belongs to its Done.
    */
   private readNote(
     card: Card,
     labelSaid: SaidPart,
     submission: unknown,
-    acknowledge: boolean,
+    how: "note-read" | "answer-done",
   ): void {
     this.host.cardStore.transaction(() => {
-      this.host.cardStore.resolve(card.id, "close");
+      this.host.cardStore.resolve(card.id, "close", undefined, { how, by: "captain" });
       this.evidence.noteAction(
         { ...card, actions: [{ id: NOTE_DONE_ACTION_ID, ...buttonLabel(labelSaid) }] },
         NOTE_DONE_ACTION_ID,
         { closes: true, by: "captain", evidence: { source: "chrome", submission } },
       );
-      if (acknowledge) this.host.captainResponded?.(card, "close");
+      if (how === "note-read") this.host.captainResponded?.(card, "close");
     });
     this.drop(card.id);
     this.scheduleBroadcast();
@@ -559,7 +557,7 @@ export class CardService {
   finishAnswer(taskId: string, submission?: unknown): boolean {
     const card = this.answerNoteForTask(taskId);
     if (!card) return false;
-    if (this.cards.has(card.id)) this.readNote(card, ANSWER_DONE, submission, false);
+    if (this.cards.has(card.id)) this.readNote(card, ANSWER_DONE, submission, "answer-done");
     this.host.captainResponded?.(card, "close");
     return this.resolutions.record(
       card,
@@ -1046,7 +1044,7 @@ export class CardService {
     let observation: string | undefined;
     let kept: Card | undefined;
     this.host.tasks.together(() => {
-      this.host.cardStore.resolve(id, why);
+      this.host.cardStore.resolve(id, why, undefined, { how: "author-withdrawal", by: actor.kind });
       kept = this.ended.end(shown, actor.kind, reason, this.host.now());
       observation = this.evidence.noteExit(card, actor.kind, "tool", {
         reason: "author-withdrawal",
@@ -1459,7 +1457,10 @@ export class CardService {
     const card = this.cards.get(id);
     if (!card) return;
     this.host.cardStore.transaction(() => {
-      this.host.cardStore.resolve(id, resolution);
+      this.host.cardStore.resolve(id, resolution, undefined, {
+        how: "host-withdrawal",
+        by: "host",
+      });
       this.evidence.noteExit(card, "host", "host", { reason: "host-withdrawal", note: resolution });
     });
     this.drop(id);
@@ -1584,7 +1585,7 @@ export class CardService {
         continue;
       }
       this.host.cardStore.transaction(() => {
-        this.host.cardStore.resolve(cardId, reason);
+        this.host.cardStore.resolve(cardId, reason, undefined, { how: "task-retired", by: "host" });
         this.evidence.noteExit(card, "host", "host", { reason: "task-retired", note: reason });
       });
       this.drop(cardId);
