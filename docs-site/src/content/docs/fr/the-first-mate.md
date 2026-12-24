@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "393e44ef19cb97f8"
+    "5a34e28f2c49d511"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,6 +106,7 @@ Pour changer la touche, ou désactiver la dictée, utilisez **Dictée** dans [R�
 
 Pendant un appel, vous parlez à voix haute avec votre second, et il vous répond à voix haute.
 Il sait quelle carte est devant vous et fait ce que vous demandez, comme pour un message tapé.
+Interrogez-le sur cette carte et il répond d’après ce qu’elle dit ; quand la partie qu’il entend ne le dit pas, par exemple ce que fera un bouton d’une longue carte, il consulte d’abord la carte et répond en quelques secondes, au lieu de dire qu’il ne sait pas.
 Lors d’un appel, il parcourt aussi vos cartes dès que vous le demandez : la carte suivante, précédente ou la prochaine nouvelle, une carte d’après son titre, faire défiler la carte devant vous, l’agrandir, son fil et les onglets d’une carte de tâche, et mettre la carte devant vous de côté ou ramener toutes les cartes.
 Il répond aussi pour toi à la carte au premier plan : il choisit des options, tape dans ses champs et sa zone de réponse, répond dans son fil et appuie sur un bouton en disant ses mots.
 Il n’appuie sur un bouton ou ne choisit une option que lorsque vous demandez exactement ce qu’il fait.
