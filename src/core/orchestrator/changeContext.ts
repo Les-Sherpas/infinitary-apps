@@ -77,6 +77,11 @@ export type ChangeDeliveryOptions = {
    * recorder (docs/freeze-recorder.md, "Work outside the pass"); absent, they only run.
    */
   step?: StepRunner;
+  /**
+   * Holds the board's push and the presentation refresh until the function it
+   * returns is called (`startHomeWorkPresentation`), for writes spread over turns.
+   */
+  holdUpdates?: () => () => void;
   prepareContribution?: (taskId: string) => Promise<string | undefined>;
   tasks: TaskService;
   repos: RepoRegistry;

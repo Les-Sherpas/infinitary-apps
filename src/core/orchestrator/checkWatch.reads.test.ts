@@ -8,6 +8,12 @@
  * ever had for the change's number alone. Each case runs the step as the
  * minute pass does, over a real CrewSupervisor and change delivery, and
  * counts what SQLite ran up to the step's first wait on the host.
+ *
+ * INF-17159 (filed from INF-17121's lab): the answers those readings wait
+ * for land together, and what each sets off ran back to back, so on the same
+ * record 48 readings held the main thread for a second, each reading its
+ * project's row over ten times. The last two cases hold that work to a turn
+ * of the event loop per reading and to one read of the project per record.
  */
 
 import { mkdirSync } from "node:fs";
@@ -17,8 +23,9 @@ import { freshDatabase } from "../../../tests/helpers/database";
 import { fakeBinding, fakeSessionFactory } from "../../../tests/helpers/fakeSession";
 import { FakeForge } from "../../../tests/helpers/prCiHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { statementsDuring } from "../../../tests/helpers/statementRuns";
+import { type StatementRun, statementsDuring } from "../../../tests/helpers/statementRuns";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import type { StepRunner } from "../freeze/passSteps";
 import { appPathsFor } from "../paths";
 import { CardStore } from "../storage/cardStore";
 import { InboxStore } from "../storage/inboxStore";
@@ -109,7 +116,16 @@ function world(turned: number, resting: number) {
     mediaDir: () => join(home, "media"),
     head: async () => "",
   });
+  /** What SQLite ran in each reading's record writes. */
+  const recorded: StatementRun[][] = [];
+  const step: StepRunner = (name, run) => {
+    if (name !== "evidence-record") return run();
+    const { result, runs } = statementsDuring(db, run);
+    recorded.push(runs);
+    return result;
+  };
   const delivery = createChangeDelivery({
+    step,
     tasks,
     repos,
     forgeFor: () => forge,
@@ -145,7 +161,7 @@ function world(turned: number, resting: number) {
   /** The versions whose checks the host was asked for, in order. */
   const checksRead = () =>
     forge.calls.filter((call) => call.startsWith("checks ")).map((call) => call.slice(7));
-  return { db, tasks, repos, supervisor, turnedIds, pushed, pass, checksRead };
+  return { db, tasks, repos, supervisor, turnedIds, pushed, pass, checksRead, recorded };
 }
 
 function counted(runs: readonly { source: string }[]) {
@@ -206,5 +222,52 @@ it("runs no statement for a pushed branch nothing asks it to read on this tick",
     await many.supervisor.disposeAll();
     few.db.close();
     many.db.close();
+  }
+});
+
+it("records each reading in an event-loop turn of its own when their answers land together", async () => {
+  const { db, tasks, supervisor, turnedIds, pushed, pass } = world(6, 0);
+  // Each turn of the event loop runs this once, before any immediate asked for later.
+  let turn = 0;
+  let counting: NodeJS.Immediate;
+  const count = () => {
+    turn += 1;
+    counting = setImmediate(count);
+  };
+  counting = setImmediate(count);
+  const written = new Map<number, Set<string>>();
+  const stop = tasks.onChange((change) => {
+    const inTurn = written.get(turn) ?? new Set<string>();
+    for (const id of change.taskIds) inTurn.add(id);
+    written.set(turn, inTurn);
+  });
+  try {
+    await pass().step;
+    expect(
+      turnedIds.map((id) => {
+        const delivery = tasks.get(id)?.delivery;
+        return { ci: delivery?.ci, head: delivery?.checks?.headSha };
+      }),
+    ).toEqual(turnedIds.map((id) => ({ ci: "pending", head: pushed.get(id) })));
+    expect(Math.max(...[...written.values()].map((ids) => ids.size))).toBe(1);
+  } finally {
+    clearImmediate(counting);
+    stop();
+    await supervisor.disposeAll();
+    db.close();
+  }
+});
+
+it("reads the project's row once in each reading's record writes", async () => {
+  const { db, repos, supervisor, pass, recorded } = world(3, 0);
+  try {
+    const [project] = statementsDuring(db, () => repos.get(PROJECT)).runs;
+    await pass().step;
+    expect(
+      recorded.map((runs) => runs.filter((run) => run.source === project?.source).length),
+    ).toEqual([1, 1, 1]);
+  } finally {
+    await supervisor.disposeAll();
+    db.close();
   }
 });

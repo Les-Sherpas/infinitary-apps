@@ -158,7 +158,7 @@ The same runner times it (`StepRunner`, `CoreServices.step`), so its stalls are 
 
 - `turn-end`: a crewmate turn's end (`CrewTurns.turnComplete`), and `firstmate-turn-end`, the first mate's (`FirstmateAgent.closeTurn` and the intake's turn end).
 - `message:<channel>`, tallied: every message on the app's connections, a window's, a phone's or another computer's, as the core's dispatcher starts answering it; a request queued behind others runs its handler later as `handler:<channel>`, tallied too.
-- `settle-facts` and `held-recheck`: the check watch's work once its reads came back, and `evidence-record`, a check reading's record writes (`ChangeChecks.readWatched`).
+- `settle-facts` and `held-recheck`: the check watch's work once its reads came back, and `evidence-record`, a check reading's record writes (`ChangeChecks.readWatched`), each reading's in an event-loop turn of its own.
 - `card-broadcast`, `card-presentation` and `card-order`: the card stack's broadcast timer, its presentation check, and its order check after a task change (`StackOrder`).
 - `crew-task-read`, tallied: a crewmate's `tasks` read (`CrewToolHooks.queryTasks`), each of its synchronous parts a run: its start, which builds a key read whole, a list's rows, built once the record's thread answers its page, and a review window page's token use and summary, built once the record's thread answers its ledger read (INF-14038, which found crew reads holding 44.7 s of an alpha's stalls against 7.9 s in a lab replay of the same reads).
 - `crew-conversation-read`, tallied: a crewmate's `conversation` read of a review window (`CrewToolHooks.readConversation`), one run that reads the page of the captain's rounds and marks a reader's card words.
