@@ -95,6 +95,28 @@ class WrittenWordsOwnDirectionTest(language: String, private val direction: Layo
         for (words in listOf(question, "Yes, mark it with its light.", latest)) readsToItsEnd(words, "card-thread")
     }
 
+    @Test fun aTasksRow() {
+        val title = "Which chart reads best?"
+        val recorded = StandInComputer.recorded("PhoneTaskList.generated.json")["readings"].list.single { it["name"].text == "several projects" }["board"]!!.jsonObject
+        // Its row says, in the app's words, that it was found on INF-2901.
+        val found = recorded["tasks"].list.single { it["id"].text == "t-2907" }.jsonObject
+        val asked = found + mapOf("id" to JsonPrimitive("t-asked"), "key" to JsonPrimitive("INF-2908"), "title" to JsonPrimitive(title), "foundOn" to JsonNull)
+        inReach(StandInComputer(mapOf(PhoneRequest.`board`.raw to JsonObject(recorded + ("tasks" to JsonArray(listOf(found, JsonObject(asked))))))))
+        compose.onNodeWithTag("tab-tasks").performClick()
+        compose.onNodeWithTag("tasks-list").performScrollToNode(hasTestTag("group-backlog"))
+        compose.onNodeWithTag("group-backlog").performClick()
+        fun row(id: String, words: String): DrawnWords {
+            compose.onNodeWithTag("tasks-list").performScrollToNode(hasTestTag("task-$id"))
+            return DrawnWords(compose.onNode(hasText(words, substring = true) and hasAnyAncestor(hasTestTag("task-$id")), useUnmergedTree = true))
+        }
+        row("t-asked", title).run {
+            assertEndsInItsDot(title, direction)
+            assertBeginsAtTheAppsSide(title)
+        }
+        // Arabic reads on to the key at the left, on a wrapped line too, where Android before 16 can lose the order.
+        if (direction == LayoutDirection.Rtl) row("t-2907", "Mend the harbour nets").assertWrapsToAnIAtTheLeft()
+    }
+
     @Test fun aTasksRecord() {
         val title = "Why does the crew summary cut the pull request's number?"
         val goal = "Say why the pull request's number is cut."

@@ -36,6 +36,15 @@ internal class DrawnWords(words: SemanticsNodeInteraction) {
         assertEquals("the ends of \"$words\" with a dot", listOf("right"), dottedEnds(lines.last()))
     }
 
+    /** Words that take more than one line end, on the last, in a capital I at the left: a bar thinner than any other character. */
+    fun assertWrapsToAnIAtTheLeft() = with(drawn.node.layoutInfo.density) {
+        // The dots under an Arabic letter take rows of their own.
+        val tall = lines.filter { it.count() > 8.dp.toPx() }
+        assertTrue("the words take ${tall.size} line", tall.size > 1)
+        val width = letters(tall.last()).first().count()
+        assertTrue("the last line's leftmost character is $width px wide", width <= 3.dp.toPx())
+    }
+
     /** Every line begins at the side the app's language reads from. */
     fun assertBeginsAtTheAppsSide(words: String) {
         for (line in lines) assertBeside("$words: the side it begins from", if (direction == LayoutDirection.Rtl) roomAtRight(line) else roomAtLeft(line))

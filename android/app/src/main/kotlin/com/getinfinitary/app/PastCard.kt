@@ -38,7 +38,7 @@ internal fun PastEnding(card: PhoneCard) {
     val words = card.endingWords ?: return
     val at = card.value["ending"]["at"].numeric
     Text(
-        if (at == null) words else "$words · ${PhoneWords.apart(PhoneFormats.dateTime(at))}", style = PhoneFonts.caption.ownDirectionFromLeading(), color = LocalPalette.current.secondary,
+        if (at == null) words else "$words · ${PhoneFormats.dateTime(at)}", style = PhoneFonts.caption, color = LocalPalette.current.secondary,
         modifier = Modifier.padding(horizontal = PhoneTheme.space4).padding(top = PhoneTheme.space2).testTag("past-ending"),
     )
 }

@@ -409,11 +409,12 @@ private fun TaskRow(
     val priority = PhoneTaskList.priority(task)
     var menu by remember { mutableStateOf(false) }
     val waiting = part.section == PhoneTaskList.Section.group(PhoneTaskGroup.waiting)
-    // The key and the state are set apart, so the title's own first letter gives the row its direction.
     val title = buildAnnotatedString {
-        withStyle(SpanStyle(color = palette.muted, fontFamily = PhoneFonts.data)) { append("${PhoneWords.apart(task.key)} ") }
-        withStyle(SpanStyle(color = if (waiting) palette.text else palette.secondary)) { append(task.title) }
-        if (word.isNotEmpty()) withStyle(SpanStyle(color = if (word == PhoneMessages.`phoneTaskFactsCouldNotStart`()) palette.warning else palette.muted)) { append(" · ${PhoneWords.apart(word)}") }
+        val said = PhoneWords.led(task.key, task.title)
+        val end = said.indexOf(' ', said.indexOf(task.key) + task.key.length) + 1
+        withStyle(SpanStyle(color = palette.muted, fontFamily = PhoneFonts.data)) { append(said.take(end)) }
+        withStyle(SpanStyle(color = if (waiting) palette.text else palette.secondary)) { append(said.drop(end)) }
+        if (word.isNotEmpty()) withStyle(SpanStyle(color = if (word == PhoneMessages.`phoneTaskFactsCouldNotStart`()) palette.warning else palette.muted)) { append(" · $word") }
     }
     val spoken = listOfNotNull(
         task.key, task.title, word.ifEmpty { null }, list.projectName(task).ifEmpty { null },
@@ -444,7 +445,7 @@ private fun TaskRow(
                         TaskPriorityMark(it, named = false, modifier = Modifier.padding(top = 5.dp))
                         Spacer(Modifier.width(PhoneTheme.space2))
                     }
-                    Text(title, style = PhoneFonts.body.ownDirectionFromLeading(), maxLines = 3, modifier = Modifier.weight(1f))
+                    Text(title, style = PhoneFonts.body, maxLines = 3, modifier = Modifier.weight(1f))
                     if (trailing.outOfReach) {
                         Spacer(Modifier.width(PhoneTheme.space2))
                         Text(trailing.reach, style = PhoneFonts.mono, color = if (trailing.connecting) palette.muted else palette.warning, maxLines = 1)

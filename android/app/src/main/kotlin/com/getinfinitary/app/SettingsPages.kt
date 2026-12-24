@@ -195,7 +195,7 @@ private fun AccountRow(row: PhoneIntelligencePage.Row, modifier: Modifier) {
             }
             row.group?.caption?.let { Text(it, style = PhoneFonts.micro, color = palette.muted, modifier = Modifier.testTag("intelligence-caption-${row.id}")) }
             Column(Modifier.alpha(if (row.group?.dimmed == true) 0.62f else 1f), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-                Text(listOf(row.name, PhoneWords.apart(row.sub)).filter { it.isNotEmpty() }.joinToString(" · "), style = PhoneFonts.mono.ownDirectionFromLeading(),
+                Text(if (row.sub.isEmpty()) PhoneWords.apart(row.name) else PhoneWords.led(row.name, row.sub, " · "), style = PhoneFonts.mono,
                     color = palette.secondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 for (meter in row.meters) AllowanceMeter(meter)
             }

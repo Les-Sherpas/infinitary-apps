@@ -60,7 +60,6 @@ import com.getinfinitary.kit.PhoneLastTurn
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneRequest
 import com.getinfinitary.kit.PhoneSession
-import com.getinfinitary.kit.PhoneWords
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonElement
@@ -332,7 +331,7 @@ private fun CardsView(
                 Tile(done.card.id, done.card.title, done.card.presentation, done.card.taskKey, openCard)
                 val act = if (done.round.kind == PhoneConversationRound.Kind.choice) PhoneMessages.`shellConversationYouChose`(`label` = done.round.you)
                 else PhoneMessages.`shellConversationYouReplied`(`words` = done.round.cue)
-                Text("$act · ${PhoneWords.apart(ConversationTime.whenAt(done.at))}", style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.muted, maxLines = 2,
+                Text("$act · ${ConversationTime.whenAt(done.at)}", style = PhoneFonts.caption, color = palette.muted, maxLines = 2,
                     overflow = TextOverflow.Ellipsis)
             }
         }

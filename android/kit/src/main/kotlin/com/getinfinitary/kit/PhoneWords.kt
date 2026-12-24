@@ -83,29 +83,31 @@ object PhoneWords {
 
     /**
      * One message as the app's resources word it. An Arabic line whose own first letter is not Arabic, one that opens
-     * with Infinitary's name or holds only words set apart, is led by a right-to-left mark (U+200F), so it keeps its
+     * with Infinitary's name or with words set apart, is led by a right-to-left mark (U+200F), so it keeps its
      * order in a text that takes its direction from its first letter.
      */
     private fun worded(name: String, fills: List<Any>, count: Int?): String {
         val line = words().format(name, fills, count)
-        return if (words().rightToLeft && line.any { readsRightToLeft(it.code) } && !opensRightToLeft(line)) "\u200F$line" else line
+        return if (words().rightToLeft && line.any { readsRightToLeft(it.code) == true } && readings(line).firstOrNull() != true) "\u200F$line" else line
     }
 
-    /** Whether the first letter outside anything set apart is a right-to-left one. */
-    private fun opensRightToLeft(line: String): Boolean {
+    /** Which way each letter outside anything set apart reads, true for right to left. */
+    private fun readings(line: String): List<Boolean> {
         var depth = 0
-        for (point in line.codePoints().toArray()) when {
-            point == 0x2068 -> depth++
-            point == 0x2069 -> depth--
-            depth == 0 && readsRightToLeft(point) -> return true
-            depth == 0 && Character.getDirectionality(point) == Character.DIRECTIONALITY_LEFT_TO_RIGHT -> return false
+        return line.codePoints().toArray().asList().mapNotNull { point ->
+            when (point) {
+                in 0x2066..0x2068 -> depth++
+                0x2069 -> depth--
+            }
+            if (depth == 0) readsRightToLeft(point) else null
         }
-        return false
     }
 
-    private fun readsRightToLeft(point: Int) = when (Character.getDirectionality(point)) {
+    /** Whether a letter reads right to left, or null for a character that is not a letter. */
+    private fun readsRightToLeft(point: Int): Boolean? = when (Character.getDirectionality(point)) {
         Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> true
-        else -> false
+        Character.DIRECTIONALITY_LEFT_TO_RIGHT -> false
+        else -> null
     }
 
     fun list(items: List<String>, or: Boolean = false): String = words().list(items.map(::apart), or)
@@ -115,9 +117,28 @@ object PhoneWords {
      * language, as the iPhone's `String(format:)` sets every name it fills in: an English title keeps its full stop, and
      * an Arabic line that opens with a name still reads as Arabic. What opens with a digit and holds no letter is a
      * number, a time or a range, whose signs and order are the language's own.
+     *
+     * Words all in the app's own script stay bare. Marks would change nothing in their reading, and would nest their
+     * numbers one level deeper, which Android before 16 can misorder on a wrapped line: `AndroidBidi.directions`
+     * looks a later line's levels up from the paragraph's start.
      */
-    fun apart(words: String): String =
-        if (!words().rightToLeft || words.isEmpty() || (words[0].isDigit() && words.none(Char::isLetter))) words else "\u2068$words\u2069"
+    fun apart(words: String): String = when {
+        !words().rightToLeft || words.isEmpty() || (words[0].isDigit() && words.none(Char::isLetter)) -> words
+        readings(words).let { it.isNotEmpty() && false !in it } -> words
+        else -> "\u2068$words\u2069"
+    }
+
+    /**
+     * Written words led by a key or a name, inside a line of the app's own: the words' own first letter gives the two
+     * their direction, never the lead's, so a task's English title reads left to right with its key and an Arabic one
+     * right to left. The line itself keeps the app's direction, since one that read left to right around the app's
+     * Arabic would meet the fault `apart` names.
+     */
+    fun led(lead: String, words: String, between: String = " "): String = when {
+        !words().rightToLeft -> "$lead$between$words"
+        readings(words).firstOrNull() == true -> "${apart(lead)}$between$words"
+        else -> "\u2066$lead$between$words\u2069"
+    }
 
     /**
      * Words led by a capital, as a heading reads the Mac's lowercase name of a group: its first letter in upper case,

@@ -458,12 +458,12 @@ private fun ThreadSettings(rows: List<PhoneThreadSettings.Row>) {
         }
         if (open) Column(Modifier.fillMaxWidth().testTag("thread-settings-rows"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             for (row in rows) {
-                // The setting's name is set apart, so its value's own first letter gives the row its direction.
+                val said = PhoneWords.led(row.key, row.value, "  ")
                 Text(buildAnnotatedString {
-                    withStyle(SpanStyle(color = palette.secondary)) { append(PhoneWords.apart(row.key)) }
-                    append("  ")
-                    append(row.value)
-                }, style = PhoneFonts.mono.ownDirectionFromLeading(), color = palette.text)
+                    val end = said.indexOf(row.key) + row.key.length
+                    withStyle(SpanStyle(color = palette.secondary)) { append(said.take(end)) }
+                    append(said.drop(end))
+                }, style = PhoneFonts.mono, color = palette.text)
             }
         }
     }
