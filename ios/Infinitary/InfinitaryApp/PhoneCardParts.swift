@@ -40,6 +40,19 @@ extension View {
     func phoneCardSurface() -> some View { modifier(PhoneCardSurface()) }
 }
 
+/// INF-16705: someone else's pull request, named by its author as the Mac's head names it, leads the head's first line,
+/// since the bar's key and controls leave it little width; a long handle shortens in the middle, so it keeps "pull request".
+struct PhoneTheirsChip: View {
+    let theirs: PhoneTheirs
+
+    var body: some View {
+        Text(theirs.label).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary).lineLimit(1).truncationMode(.middle)
+            .padding(.horizontal, 6).padding(.vertical, 2).overlay { Capsule().strokeBorder(PhoneTheme.line) }
+            .accessibilityElement(children: .ignore).accessibilityLabel(theirs.label).accessibilityHint(theirs.rest)
+            .accessibilityIdentifier("card-theirs")
+    }
+}
+
 /// INF-1524 piece 3, the captain's C: a merge card's risk as one row of seven dots, one per dimension in the Mac's
 /// order and in its level's color. A tap opens a sheet naming each dimension, its level's words and the crewmate's why.
 struct PhoneRiskDots: View {

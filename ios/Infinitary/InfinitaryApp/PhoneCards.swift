@@ -1583,15 +1583,7 @@ struct PhoneCardPane: View {
             let theirs = PhoneTheirs.of(card.value)
             if card.modelChip != nil || card.value["risk"]["declared"] != .null || theirs != nil {
                 PhoneFlowRow(spacing: PhoneTheme.space2, wrapOversize: theirs != nil || card.author == "firstmate" && card.modelChip != nil) {
-                    // INF-16705: someone else's pull request, named by its author as the Mac's head names it, leads the
-                    // head's first line, since the bar's key and controls leave it little width; a long handle shortens
-                    // in the middle, so it keeps "pull request".
-                    if let theirs {
-                        Text(theirs.label).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary).lineLimit(1).truncationMode(.middle)
-                            .padding(.horizontal, 6).padding(.vertical, 2).overlay { Capsule().strokeBorder(PhoneTheme.line) }
-                            .accessibilityElement(children: .ignore).accessibilityLabel(theirs.label).accessibilityHint(theirs.rest)
-                            .accessibilityIdentifier("card-theirs")
-                    }
+                    if let theirs { PhoneTheirsChip(theirs: theirs) }
                     if let model = card.modelChip {
                         Text(model).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary)
                             .padding(.horizontal, 6).padding(.vertical, 2)
