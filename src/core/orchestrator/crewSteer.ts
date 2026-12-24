@@ -48,6 +48,7 @@ import { isCaptainGuidance } from "./mergeAuthorization";
 import { crewmateFiles, filesRefusal, pictureHost, pictureSetRefusal } from "./messageHandover";
 import type { CardAuthorLane } from "./namedTaskWakes";
 import { HANDOVER_UPDATE_REFUSED, handOverFiles, handOverMore } from "./pictureHandover";
+import { markNoticesRead } from "./priorityNotice";
 import { noteSend } from "./repairConversations";
 import { reviewHandoffOf } from "./reportWakes";
 import { describeStatus } from "./settleService";
@@ -1394,6 +1395,7 @@ export class CrewSteer {
     task.turn.noteHeard(input);
     task.heardRows ??= new Set();
     for (const row of input.rows) task.heardRows.add(row);
+    markNoticesRead(this.core.options.inbox, input.rows);
     input.taken?.();
     // A prompt an earlier run handed has no words here: its read places it by its entry alone, and
     // one that names none is left unplaced.
