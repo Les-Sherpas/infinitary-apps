@@ -2473,6 +2473,20 @@ public enum PhoneMessages {
     public static func `integrationsConnectOfferNotNow`() -> String { PhoneWords.format("integrationsConnectOfferNotNow", []) }
     public static func `integrationsConnectOfferOpen`(`name`: String) -> String { PhoneWords.format("integrationsConnectOfferOpen", [`name`]) }
     public static func `integrationsConnectOfferTitle`(`name`: String) -> String { PhoneWords.format("integrationsConnectOfferTitle", [`name`]) }
+    public static func `integrationsDiscordActionDelete`() -> String { PhoneWords.format("integrationsDiscordActionDelete", []) }
+    public static func `integrationsDiscordActionEdit`() -> String { PhoneWords.format("integrationsDiscordActionEdit", []) }
+    public static func `integrationsDiscordActionListChannels`() -> String { PhoneWords.format("integrationsDiscordActionListChannels", []) }
+    public static func `integrationsDiscordActionListPins`() -> String { PhoneWords.format("integrationsDiscordActionListPins", []) }
+    public static func `integrationsDiscordActionListServers`() -> String { PhoneWords.format("integrationsDiscordActionListServers", []) }
+    public static func `integrationsDiscordActionListThreads`() -> String { PhoneWords.format("integrationsDiscordActionListThreads", []) }
+    public static func `integrationsDiscordActionReact`() -> String { PhoneWords.format("integrationsDiscordActionReact", []) }
+    public static func `integrationsDiscordActionReadMember`() -> String { PhoneWords.format("integrationsDiscordActionReadMember", []) }
+    public static func `integrationsDiscordActionReadMessage`() -> String { PhoneWords.format("integrationsDiscordActionReadMessage", []) }
+    public static func `integrationsDiscordActionReadMessages`() -> String { PhoneWords.format("integrationsDiscordActionReadMessages", []) }
+    public static func `integrationsDiscordActionSaveAttachment`() -> String { PhoneWords.format("integrationsDiscordActionSaveAttachment", []) }
+    public static func `integrationsDiscordActionSearch`() -> String { PhoneWords.format("integrationsDiscordActionSearch", []) }
+    public static func `integrationsDiscordActionSend`() -> String { PhoneWords.format("integrationsDiscordActionSend", []) }
+    public static func `integrationsDiscordActionStartThread`() -> String { PhoneWords.format("integrationsDiscordActionStartThread", []) }
     public static func `integrationsDiscordAddToAnother`() -> String { PhoneWords.format("integrationsDiscordAddToAnother", []) }
     public static func `integrationsDiscordAddToServer`() -> String { PhoneWords.format("integrationsDiscordAddToServer", []) }
     public static func `integrationsDiscordAlreadyConnected`(`name`: String) -> String { PhoneWords.format("integrationsDiscordAlreadyConnected", [`name`]) }
@@ -2480,6 +2494,7 @@ public enum PhoneMessages {
     public static func `integrationsDiscordBeforeChannels`() -> String { PhoneWords.format("integrationsDiscordBeforeChannels", []) }
     public static func `integrationsDiscordBeforeName`() -> String { PhoneWords.format("integrationsDiscordBeforeName", []) }
     public static func `integrationsDiscordBeforeReview`() -> String { PhoneWords.format("integrationsDiscordBeforeReview", []) }
+    public static func `integrationsDiscordChip`() -> String { PhoneWords.format("integrationsDiscordChip", []) }
     public static func `integrationsDiscordConnectedTitle`(`name`: String) -> String { PhoneWords.format("integrationsDiscordConnectedTitle", [`name`]) }
     public static func `integrationsDiscordDone`() -> String { PhoneWords.format("integrationsDiscordDone", []) }
     public static func `integrationsDiscordFileUnreadable`() -> String { PhoneWords.format("integrationsDiscordFileUnreadable", []) }
@@ -11396,6 +11411,20 @@ extension PhoneWords {
         "integrationsConnectOfferNotNow": [],
         "integrationsConnectOfferOpen": ["name"],
         "integrationsConnectOfferTitle": ["name"],
+        "integrationsDiscordActionDelete": [],
+        "integrationsDiscordActionEdit": [],
+        "integrationsDiscordActionListChannels": [],
+        "integrationsDiscordActionListPins": [],
+        "integrationsDiscordActionListServers": [],
+        "integrationsDiscordActionListThreads": [],
+        "integrationsDiscordActionReact": [],
+        "integrationsDiscordActionReadMember": [],
+        "integrationsDiscordActionReadMessage": [],
+        "integrationsDiscordActionReadMessages": [],
+        "integrationsDiscordActionSaveAttachment": [],
+        "integrationsDiscordActionSearch": [],
+        "integrationsDiscordActionSend": [],
+        "integrationsDiscordActionStartThread": [],
         "integrationsDiscordAddToAnother": [],
         "integrationsDiscordAddToServer": [],
         "integrationsDiscordAlreadyConnected": ["name"],
@@ -11403,6 +11432,7 @@ extension PhoneWords {
         "integrationsDiscordBeforeChannels": [],
         "integrationsDiscordBeforeName": [],
         "integrationsDiscordBeforeReview": [],
+        "integrationsDiscordChip": [],
         "integrationsDiscordConnectedTitle": ["name"],
         "integrationsDiscordDone": [],
         "integrationsDiscordFileUnreadable": [],

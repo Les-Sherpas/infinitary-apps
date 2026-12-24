@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { useOnSchema } from "./accountUseOn";
-import { DISCORD_ID } from "./discord";
+import { DISCORD_ID, DISCORD_NAME } from "./discord";
 import { isForgeSignInKey } from "./forgeAccounts";
 import {
   hostOfServerIntegration,
@@ -65,7 +65,7 @@ export const INTEGRATION_KIND_NAMES: Record<IntegrationKind, string> = {
   "github-enterprise": "GitHub Enterprise",
   bitbucket: "Bitbucket",
   google: "Google",
-  discord: "Discord",
+  discord: DISCORD_NAME,
   mcp: "MCP server",
   inbox: "Infinitary Inbox",
   "stand-in": "Stand-in",

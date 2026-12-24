@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   DISCORD_API,
@@ -8,6 +8,7 @@ import {
   DISCORD_NAME,
   messageContentOn,
 } from "@shared/discord";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationDiscordView } from "@shared/integrations";
 import { z } from "zod";
@@ -87,7 +88,7 @@ export type DiscordBinding = IntegrationBinding & {
   /** Keep a new token for a row whose token Discord refused; it must be the same bot's. */
   replaceToken: (id: string, token: string) => Promise<void>;
   /** Which member of the Discord team that owns the bot is the person. */
-  chooseYou: (id: string, member: string) => void;
+  chooseYou: (id: string, member: string) => Promise<void>;
 };
 
 export function discordIntegration(options: DiscordIntegrationOptions): DiscordBinding {
@@ -106,42 +107,59 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
   const serverOfChannel = new Map<string, string>();
 
   /**
-   * Every bot, none when there is no file yet, or undefined when the file is
-   * there but cannot be read whole - damaged, or written by a build that
-   * saves what this one does not know - so it is never written over and no
-   * other bot's row or token is lost (docs/saved-data-compatibility.md,
-   * "Discord bots").
+   * The bots file as this binding last read or wrote it. The binding is the
+   * file's only writer, so memory follows the file after the first read.
+   * `whole` is false when the file is there but cannot be read whole -
+   * damaged, or written by a build that saves what this one does not know -
+   * so it is never written over and no other bot's row or token is lost
+   * (docs/saved-data-compatibility.md, "Discord bots").
    */
-  const readWhole = (): SavedBot[] | undefined => {
+  let kept: { bots: SavedBot[]; whole: boolean; present: boolean } = {
+    bots: [],
+    whole: true,
+    present: false,
+  };
+  const loaded = (async () => {
     let raw: string;
     try {
-      raw = readFileSync(file, "utf8");
+      raw = await readFile(file, "utf8");
     } catch (error) {
-      return (error as NodeJS.ErrnoException).code === "ENOENT" ? [] : undefined;
-    }
-    try {
-      return fileSchema.parse(JSON.parse(raw)).bots;
-    } catch {
-      console.warn("[integrations] the Discord bots file could not be read; showing none");
-      return undefined;
-    }
-  };
-  const read = (): SavedBot[] => readWhole() ?? [];
-  const write = (bots: SavedBot[]) => {
-    if (readWhole() === undefined) throw new Error(m.integrationsDiscordFileUnreadable());
-    mkdirSync(options.root, { recursive: true, mode: 0o700 });
-    if (bots.length === 0) {
-      rmSync(file, { force: true });
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT")
+        kept = { bots: [], whole: false, present: true };
       return;
     }
-    const temp = `${file}.${process.pid}.tmp`;
-    writeFileSync(temp, `${JSON.stringify({ bots })}\n`, { mode: 0o600 });
-    renameSync(temp, file);
-  };
-  const update = (id: string, change: (bot: SavedBot) => SavedBot) => {
-    const bots = read();
-    write(bots.map((bot) => (bot.id === id ? change(bot) : bot)));
+    try {
+      kept = { bots: fileSchema.parse(JSON.parse(raw)).bots, whole: true, present: true };
+    } catch {
+      console.warn("[integrations] the Discord bots file could not be read; showing none");
+      kept = { bots: [], whole: false, present: true };
+    }
     options.changed();
+  })();
+  /** Writes in the order they were made, so a later one never lands under an earlier one. */
+  let saving: Promise<void> = Promise.resolve();
+  const read = (): SavedBot[] => kept.bots;
+  const write = (bots: SavedBot[]): Promise<void> => {
+    if (!kept.whole) throw new Error(m.integrationsDiscordFileUnreadable());
+    kept = { bots, whole: true, present: bots.length > 0 };
+    const written = saving.then(async () => {
+      await mkdir(options.root, { recursive: true, mode: 0o700 });
+      if (bots.length === 0) {
+        await rm(file, { force: true });
+        return;
+      }
+      const temp = `${file}.${process.pid}.tmp`;
+      await writeFile(temp, `${JSON.stringify({ bots })}\n`, { mode: 0o600 });
+      await rename(temp, file);
+    });
+    // The caller's promise carries a failed write; the queue only keeps the order.
+    saving = written.catch(() => undefined);
+    return written;
+  };
+  const update = (id: string, change: (bot: SavedBot) => SavedBot): Promise<void> => {
+    const written = write(read().map((bot) => (bot.id === id ? change(bot) : bot)));
+    options.changed();
+    return written;
   };
   const byId = (id: string): SavedBot => {
     const bot = read().find((each) => each.id === id);
@@ -181,6 +199,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       credentials: {
         token: {
           ref: bot.token,
+          // i18n-exempt: the HTTP authorization scheme Discord names for a bot
           delivery: { kind: "header" as const, name: "authorization", prefix: "Bot " },
         },
       },
@@ -222,6 +241,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
     // A use that ran and failed may have reached Discord; any other did not start.
     if (used.state === "unknown") throw new Error("the request to Discord failed on its way");
     if (!(response instanceof Response))
+      // i18n-exempt: words served to the crew, which stay English
       throw new DiscordNotSent("Secrets could not lend the bot's token, so nothing was sent");
     return response;
   };
@@ -231,7 +251,9 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
     signedOut: (connection) => read().find((bot) => bot.id === connection)?.signedOut === true,
     refused: (connection) => {
       holds.forget(connection);
-      update(connection, (bot) => ({ ...bot, signedOut: true }));
+      update(connection, (bot) => ({ ...bot, signedOut: true })).catch((error: unknown) =>
+        console.warn("[integrations] could not save a Discord bot's refused token", error),
+      );
     },
   };
 
@@ -241,6 +263,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
     try {
       response = await apiFetch(new URL(path, api).href, {
         headers: {
+          // i18n-exempt: the HTTP authorization scheme Discord names for a bot
           authorization: `Bot ${token}`,
           accept: "application/json",
           "user-agent": userAgent,
@@ -253,7 +276,11 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
     }
     if (response.status === 401) throw new Error(m.integrationsDiscordTokenRefused());
     if (!response.ok)
-      throw new Error(m.integrationsDiscordAnswered({ status: String(response.status) }));
+      throw new Error(
+        m.integrationsDiscordAnswered({
+          status: formatNumber(response.status, { useGrouping: false }),
+        }),
+      );
     return response.json();
   };
 
@@ -362,12 +389,13 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
     kind: "discord",
     fence: DISCORD_DATA_FENCE,
     connections: () => read().map(connectionOf),
-    saved: () => existsSync(file),
+    saved: () => kept.present,
     add: async (input, claim) => {
       const token = String((input as { token?: unknown }).token ?? "").trim();
       if (!token) throw new Error(m.integrationsDiscordTokenRefused());
       if (!options.keys.shown()) throw new Error(m.integrationsDiscordNoSecrets());
-      if (readWhole() === undefined) throw new Error(m.integrationsDiscordFileUnreadable());
+      await loaded;
+      if (!kept.whole) throw new Error(m.integrationsDiscordFileUnreadable());
       const found = await facts((path) => askWith(token, path));
       const same = read().find((bot) => bot.application === found.application);
       if (same) throw new Error(m.integrationsDiscordAlreadyConnected({ name: same.bot.name }));
@@ -384,11 +412,12 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
         value: Buffer.from(token, "utf8"),
       });
       if (!ref) throw new Error(m.integrationsDiscordNoSecrets());
-      write([...read(), { id, token: ref, ...found }]);
+      await write([...read(), { id, token: ref, ...found }]);
       options.changed();
       return id;
     },
     check: async (id) => {
+      await loaded;
       const bot = byId(id);
       if (bot.signedOut) return;
       const get = async (path: string) => {
@@ -399,7 +428,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       try {
         const found = await facts(get);
         unreachable.delete(id);
-        update(id, (saved) => ({
+        await update(id, (saved) => ({
           ...saved,
           ...found,
           // The person's pick of a team member stays while that member does.
@@ -415,9 +444,10 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       }
     },
     remove: async (id) => {
+      await loaded;
       const bot = read().find((each) => each.id === id);
       if (!bot) return;
-      write(read().filter((each) => each.id !== id));
+      await write(read().filter((each) => each.id !== id));
       holds.forget(id);
       unreachable.delete(id);
       // A forget refused now leaves the entry for Forget on the Secrets page.
@@ -425,6 +455,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       options.changed();
     },
     call: async (id, action, input) => {
+      await loaded;
       const bot = byId(id);
       const spec = DISCORD_ACTIONS.find((each) => each.name === action);
       // i18n-exempt: words served to the crew, which stay English
@@ -432,6 +463,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       return spec.run(context(bot), input as never);
     },
     replaceToken: async (id, token) => {
+      await loaded;
       const bot = byId(id);
       const value = token.trim();
       const found = await facts((path) => askWith(value, path));
@@ -444,10 +476,10 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       if (!ref) throw new Error(m.integrationsDiscordNoSecrets());
       holds.forget(id);
       unreachable.delete(id);
-      update(id, (saved) => {
-        const { signedOut: _out, ...kept } = saved;
+      await update(id, (saved) => {
+        const { signedOut: _out, ...rest } = saved;
         return {
-          ...kept,
+          ...rest,
           ...found,
           token: ref,
           ...(found.team && saved.team?.you
@@ -457,11 +489,12 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       });
       await options.keys.forgetHidden(bot.token).catch(() => false);
     },
-    chooseYou: (id, member) => {
+    chooseYou: async (id, member) => {
+      await loaded;
       const bot = byId(id);
       if (!bot.team?.members.some((each) => each.id === member))
         throw new Error(m.integrationsDiscordNoSuchMember());
-      update(id, (saved) =>
+      await update(id, (saved) =>
         saved.team ? { ...saved, team: { ...saved.team, you: member } } : saved,
       );
     },

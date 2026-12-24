@@ -20,6 +20,8 @@ import {
   CREW_LABELS,
   DEVICE_ADDS_BY_ADDRESS,
   DEVICE_SAVED_NAMES,
+  DISCORD_INTEGRATION,
+  DISCORD_UNREAD,
   FORGE_ACCOUNT_ADDRESS,
   FORGE_ACCOUNTS,
   FORGE_ACCOUNTS_UNREAD,
@@ -51,8 +53,6 @@ import {
   WORK_JOINS_HOME,
   WORK_UPDATE_SAVING,
   X_INTEGRATION,
-  DISCORD_INTEGRATION,
-  DISCORD_UNREAD,
 } from "./cardCompatibility";
 import { listsChange } from "./contractChanges";
 import { DEVICE_ABILITIES_CHANGE } from "./controlOff";

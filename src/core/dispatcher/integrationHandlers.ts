@@ -24,7 +24,7 @@ export function integrationHandlers(
         return services.integrations.add("discord", { token: request.token });
       if (request.ask === "token")
         await services.integrationDiscord.replaceToken(request.id, request.token);
-      else services.integrationDiscord.chooseYou(request.id, request.member);
+      else await services.integrationDiscord.chooseYou(request.id, request.member);
       return { view: services.integrations.changed() };
     },
     "inf:integrations:sign-in-again": (id) => services.integrations.signInAgain(id),

@@ -59,7 +59,9 @@ it("leaves Discord's rows and chip out for a view without the change", async () 
   expect(await older.invoke("inf:integrations:list", [])).toEqual(asOlder);
   expect(await current.invoke("inf:integrations:list", [])).toEqual(listed);
   at.events.emit("inf:integrations", listed);
-  expect((await older.push((push) => push.channel === "inf:integrations")).payload).toEqual(asOlder);
+  expect((await older.push((push) => push.channel === "inf:integrations")).payload).toEqual(
+    asOlder,
+  );
   expect((await current.push((push) => push.channel === "inf:integrations")).payload).toEqual(
     listed,
   );

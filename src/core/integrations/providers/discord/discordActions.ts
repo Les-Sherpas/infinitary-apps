@@ -5,6 +5,7 @@ import {
   isDiscordId,
   parseDiscordLink,
 } from "@shared/discord";
+import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationScope } from "@shared/writeAsk";
 import { z } from "zod";
 import type { IntegrationActionSpec, IntegrationAnswer } from "../../binding";
@@ -42,6 +43,7 @@ const id = (what: string) =>
   z
     .string()
     .trim()
+    // i18n-exempt: words served to the crew, which stay English
     .regex(/^\d{1,20}$/, `${what} is a Discord id, its digits`);
 
 /** A channel or thread by its id or a Discord link to it (a thread's link names the thread). */
@@ -53,6 +55,7 @@ const channelField = z
   .describe("A channel's or thread's id, or a Discord link to it or to a message in it");
 
 const pingField = z
+  // i18n-exempt: words served to the crew, which stay English
   .array(id("A member to ping"))
   .max(100)
   .optional()
@@ -106,6 +109,7 @@ export function deleteScope(input: unknown): IntegrationScope {
   const channel = typeof fields.channel === "string" ? channelOf(fields.channel) : undefined;
   const message = typeof fields.message === "string" ? fields.message : "";
   return {
+    // i18n-exempt: a scope key, never shown
     key: `exact ${JSON.stringify(input ?? null)}`,
     // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
     words: "exactly this message",
@@ -119,7 +123,9 @@ export function deleteScope(input: unknown): IntegrationScope {
   };
 }
 
+// i18n-exempt: Discord's own permission names, in refusals served to the crew
 const READ = ["View Channels", "Read Message History"] as const;
+// i18n-exempt: Discord's own permission names, in refusals served to the crew
 const POST = ["View Channels", "Send Messages"] as const;
 
 type Raw = Record<string, unknown>;
@@ -271,8 +277,11 @@ export function snowflakeOf(value: string): string | undefined {
 
 const listServers: DiscordAction = {
   name: "list_servers",
-  label: "List the bot's servers",
+  get label() {
+    return m.integrationsDiscordActionListServers();
+  },
   effect: "reads",
+  // i18n-exempt: words served to the crew, which stay English
   description: "Lists the servers the bot is in, by id and name.",
   input: z.strictObject({}),
   run: (context) =>
@@ -284,9 +293,12 @@ const listServers: DiscordAction = {
 const listChannelsInput = z.strictObject({ server: id("server") });
 const listChannels: DiscordAction = {
   name: "list_channels",
-  label: "List a server's channels",
+  get label() {
+    return m.integrationsDiscordActionListChannels();
+  },
   effect: "reads",
   description:
+    // i18n-exempt: words served to the crew, which stay English
     "Lists the text, announcement and forum channels the bot can see in one server, with each one's group (category), by id and name.",
   input: listChannelsInput,
   run: async (context, input: z.infer<typeof listChannelsInput>) => {
@@ -349,13 +361,17 @@ const readMessagesInput = z
   })
   .refine(
     (input) => [input.before, input.after, input.around].filter(Boolean).length <= 1,
+    // i18n-exempt: words served to the crew, which stay English
     "Give at most one of before, after and around.",
   );
 const readMessages: DiscordAction = {
   name: "read_messages",
-  label: "Read a channel's messages",
+  get label() {
+    return m.integrationsDiscordActionReadMessages();
+  },
   effect: "reads",
   description:
+    // i18n-exempt: words served to the crew, which stay English
     "Reads a channel's or thread's messages, newest first, up to 100: the newest, or those before, after or around one message id. Each names its author, time, words, link, files and thread.",
   input: readMessagesInput,
   run: async (context, input: z.infer<typeof readMessagesInput>) => {
@@ -405,9 +421,12 @@ const readMessageInput = z.strictObject({
 });
 const readMessage: DiscordAction = {
   name: "read_message",
-  label: "Read one message by its link",
+  get label() {
+    return m.integrationsDiscordActionReadMessage();
+  },
   effect: "reads",
   description:
+    // i18n-exempt: words served to the crew, which stay English
     "Reads one message by its link, https://discord.com/channels/<server>/<channel>/<message> (@me for a direct message).",
   input: readMessageInput,
   run: async (context, input: z.infer<typeof readMessageInput>) => {
@@ -439,9 +458,12 @@ const searchInput = z.strictObject({
 });
 const searchMessages: DiscordAction = {
   name: "search_messages",
-  label: "Search a server's messages",
+  get label() {
+    return m.integrationsDiscordActionSearch();
+  },
   effect: "reads",
   description:
+    // i18n-exempt: words served to the crew, which stay English
     "Searches one server's messages by words, author, a member they mention, channel, what they hold (has), and before or after a date or message id, newest first. Discord adds a message to its search some seconds after it is posted.",
   input: searchInput,
   run: async (context, input: z.infer<typeof searchInput>) => {
@@ -490,13 +512,17 @@ const threadsInput = z
   })
   .refine(
     (input) => (input.server === undefined) !== (input.channel === undefined),
+    // i18n-exempt: words served to the crew, which stay English
     "Give a server for its active threads, or a channel for its archived ones.",
   );
 const listThreads: DiscordAction = {
   name: "list_threads",
-  label: "List threads",
+  get label() {
+    return m.integrationsDiscordActionListThreads();
+  },
   effect: "reads",
   description:
+    // i18n-exempt: words served to the crew, which stay English
     "Lists a server's active threads (server), or a channel's archived public threads (channel), with each thread's id, name, channel and when it was last active. A thread's id is a channel id: read its messages with read_messages.",
   input: threadsInput,
   run: async (context, input: z.infer<typeof threadsInput>) => {
@@ -527,9 +553,12 @@ const listThreads: DiscordAction = {
 const memberInput = z.strictObject({ server: id("server"), member: id("member") });
 const readMember: DiscordAction = {
   name: "read_member",
-  label: "Read a member",
+  get label() {
+    return m.integrationsDiscordActionReadMember();
+  },
   effect: "reads",
   description:
+    // i18n-exempt: words served to the crew, which stay English
     "Reads one member of a server: their name there, their Discord name, whether a bot, their role ids and when they joined.",
   input: memberInput,
   run: (context, input: z.infer<typeof memberInput>) =>
@@ -555,8 +584,11 @@ const readMember: DiscordAction = {
 const pinsInput = z.strictObject({ channel: channelField });
 const listPins: DiscordAction = {
   name: "list_pins",
-  label: "List a channel's pins",
+  get label() {
+    return m.integrationsDiscordActionListPins();
+  },
   effect: "reads",
+  // i18n-exempt: words served to the crew, which stay English
   description: "Lists the messages pinned in a channel or thread.",
   input: pinsInput,
   run: async (context, input: z.infer<typeof pinsInput>) => {
@@ -592,9 +624,12 @@ export const ATTACHMENT_MAX = 50 * 1024 * 1024;
 
 const saveAttachment: DiscordAction = {
   name: "save_attachment",
-  label: "Save an attachment as a file",
+  get label() {
+    return m.integrationsDiscordActionSaveAttachment();
+  },
   effect: "reads",
   description:
+    // i18n-exempt: words served to the crew, which stay English
     "Saves one file attached to a message into your hand-over folder, by the message's link and the attachment's id or file name.",
   delivers: "file",
   input: attachmentInput,
@@ -693,11 +728,14 @@ const sendInput = z
   })
   .refine(
     (input) => (input.channel === undefined) !== (input.direct === undefined),
+    // i18n-exempt: words served to the crew, which stay English
     "Give a channel, or direct: true for the person's direct messages with the bot.",
   );
 const sendMessage: DiscordAction = {
   name: "send_message",
-  label: "Send a message",
+  get label() {
+    return m.integrationsDiscordActionSend();
+  },
   effect: "sends",
   description:
     "Posts a message under the bot's name to a channel or thread, or with direct: true to the person's direct messages with the bot; optionally as a reply. It pings only the members named in ping. A yes covers that one channel.",
@@ -746,9 +784,12 @@ const threadInput = z.strictObject({
 });
 const startThread: DiscordAction = {
   name: "start_thread",
-  label: "Start a thread or forum post",
+  get label() {
+    return m.integrationsDiscordActionStartThread();
+  },
   effect: "sends",
   description:
+    // i18n-exempt: words served to the crew, which stay English
     "Starts a public thread in a channel, from one of its messages or on its own, or a post in a forum channel, with an optional first message under the bot's name. It pings only the members named in ping. A yes covers that one channel.",
   input: threadInput,
   scope: discordChannelScope,
@@ -756,6 +797,7 @@ const startThread: DiscordAction = {
     const channel = channelOf(input.channel);
     if (!channel) return refuse(NO_CHANNEL);
     const server = serverOfLink(input.channel);
+    // i18n-exempt: Discord's own permission names, in refusals served to the crew
     const needs = { permissions: ["View Channels", "Create Public Threads"] };
     const out = (thread: unknown) => {
       const raw = asRaw(thread);
@@ -798,6 +840,7 @@ const startThread: DiscordAction = {
             message: { content: input.content, allowed_mentions: allowedMentions(input.ping) },
           },
         },
+        // i18n-exempt: Discord's own permission names, in refusals served to the crew
         { permissions: ["View Channels", "Send Messages"] },
         (data) => {
           const { server: _server, ...shown } = out(data);
@@ -841,6 +884,7 @@ async function startedWith(
       path: `channels/${thread.id}/messages`,
       body: { content: input.content, allowed_mentions: allowedMentions(input.ping) },
     },
+    // i18n-exempt: Discord's own permission names, in refusals served to the crew
     { permissions: ["Send Messages in Threads"] },
   );
   // i18n-exempt: words served to the crew, which stay English
@@ -886,8 +930,11 @@ const reactionInput = z.strictObject({
 });
 const addReaction: DiscordAction = {
   name: "add_reaction",
-  label: "Add a reaction",
+  get label() {
+    return m.integrationsDiscordActionReact();
+  },
   effect: "changes",
+  // i18n-exempt: words served to the crew, which stay English
   description: "Adds the bot's reaction to a message.",
   input: reactionInput,
   run: async (context, input: z.infer<typeof reactionInput>) => {
@@ -899,6 +946,7 @@ const addReaction: DiscordAction = {
         method: "PUT",
         path: `channels/${channel}/messages/${input.message}/reactions/${encodeURIComponent(input.emoji)}/@me`,
       },
+      // i18n-exempt: Discord's own permission names, in refusals served to the crew
       { permissions: ["Read Message History", "Add Reactions"] },
       // i18n-exempt: words served to the crew, which stay English
       () => ({ reacted: input.emoji }),
@@ -914,9 +962,12 @@ const editInput = z.strictObject({
 });
 const editMessage: DiscordAction = {
   name: "edit_message",
-  label: "Edit the bot's own message",
+  get label() {
+    return m.integrationsDiscordActionEdit();
+  },
   effect: "changes",
   description:
+    // i18n-exempt: words served to the crew, which stay English
     "Replaces the words of a message the bot sent. It pings only the members named in ping.",
   input: editInput,
   run: async (context, input: z.infer<typeof editInput>) => {
@@ -941,10 +992,13 @@ const editMessage: DiscordAction = {
 
 const deleteMessage: DiscordAction = {
   name: "delete_message",
-  label: "Delete the bot's own message",
+  get label() {
+    return m.integrationsDiscordActionDelete();
+  },
   effect: "changes",
   destructive: true,
   description:
+    // i18n-exempt: words served to the crew, which stay English
     "Deletes a message the bot sent. It cannot be undone, and each delete asks on its own.",
   input: messageInput,
   scope: deleteScope,

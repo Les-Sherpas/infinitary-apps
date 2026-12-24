@@ -178,7 +178,8 @@ export async function discordRequest(
     const permissions = needs?.refused
       ? ` ${needs.refused}`
       : needs?.permissions.length
-        ? ` This needs the bot's ${listed(needs.permissions)} permission${needs.permissions.length > 1 ? "s" : ""} there; someone who manages the server can give them to the bot's role or in the channel's settings.`
+        ? // i18n-exempt: words served to the crew, which stay English
+          ` This needs the bot's ${listed(needs.permissions)} permission${needs.permissions.length > 1 ? "s" : ""} there; someone who manages the server can give them to the bot's role or in the channel's settings.`
         : "";
     // i18n-exempt: words served to the crew, which stay English
     return refusal(`Discord refused it (403${said}).${permissions}`);
@@ -205,5 +206,6 @@ function discordSaid(error: DiscordError): string {
 function listed(names: readonly string[]): string {
   return names.length <= 1
     ? (names[0] ?? "")
-    : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+    : // i18n-exempt: joins Discord's permission names in refusals served to the crew
+      `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }

@@ -524,8 +524,8 @@ describe("a Discord row", () => {
     ).toEqual([S.owner.id, S.teammate.id]);
     const waiting = await world.call("send_message", { direct: true, content: "Done." });
     expect(waiting.refused).toBe("invalid");
-    expect(() => world.binding.chooseYou("discord", "1300000000000000001")).toThrow();
-    world.binding.chooseYou("discord", S.teammate.id);
+    await expect(world.binding.chooseYou("discord", "1300000000000000001")).rejects.toThrow();
+    await world.binding.chooseYou("discord", S.teammate.id);
     const before = world.reached();
     expect(
       (await world.call("send_message", { direct: true, content: "Done." })).refused,
@@ -601,6 +601,29 @@ describe("a Discord row", () => {
     expect(world.reached()).toBe(before);
   });
 
+  // docs/saved-data-compatibility.md, "Discord bots": a bot's row is kept in its file across restarts.
+  it("shows a saved bot's row again when the app starts on its file", async () => {
+    const world = await discordWorld();
+    await world.binding.add({ token: world.discord.token });
+    let told: () => void = () => {};
+    const read = new Promise<void>((done) => {
+      told = done;
+    });
+    const again = discordIntegration({
+      root: world.root,
+      keys: integrationKeys().keys,
+      now: () => Date.parse("2026-12-23T18:00:00Z"),
+      changed: () => told(),
+      version: "0.8.21-test",
+      reach: world.discord.url,
+    });
+    await read;
+    expect(again.connections().map((row) => [row.id, row.account])).toEqual([
+      ["discord", S.bot.username],
+    ]);
+    expect(again.saved?.()).toBe(true);
+  });
+
   it("never writes over a bots file it cannot read, and keeps no token for a refused Connect", async () => {
     const world = await discordWorld();
     await world.binding.add({ token: world.discord.token });
@@ -608,13 +631,24 @@ describe("a Discord row", () => {
     // As a later build might save it: a field this build does not know.
     const later = readFileSync(file, "utf8").replace('"bots":[{', '"bots":[{"voice":true,');
     writeFileSync(file, later);
-    expect(world.binding.connections()).toEqual([]);
-    const before = (await world.secrets.entries()).length;
-    await expect(world.binding.add({ token: world.discord.otherToken })).rejects.toThrow(
+    // This build starts again on the data the later build left.
+    const secrets = integrationKeys();
+    const again = discordIntegration({
+      root: world.root,
+      keys: secrets.keys,
+      now: () => Date.parse("2026-12-23T18:00:00Z"),
+      changed: () => {},
+      version: "0.8.21-test",
+      reach: world.discord.url,
+    });
+    const before = (await secrets.entries()).length;
+    await expect(again.add({ token: world.discord.otherToken })).rejects.toThrow(
       "Infinitary could not read its saved Discord bots, so it changed nothing. A newer version of Infinitary may have saved them.",
     );
+    expect(again.connections()).toEqual([]);
+    expect(again.saved?.()).toBe(true);
     expect(readFileSync(file, "utf8")).toBe(later);
-    expect((await world.secrets.entries()).length).toBe(before);
+    expect((await secrets.entries()).length).toBe(before);
   });
 
   it("forgets only the removed bot's token, and keeps a second bot's row and token", async () => {

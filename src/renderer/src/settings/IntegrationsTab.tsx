@@ -1255,7 +1255,7 @@ export function IntegrationsTab() {
                     onClick={openDiscordSetup}
                   >
                     {plusIcon}
-                    <span>{DISCORD_NAME}</span>
+                    <span>{m.integrationsDiscordChip()}</span>
                   </button>
                 )}
               </div>
