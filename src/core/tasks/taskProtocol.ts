@@ -264,7 +264,9 @@ export class TaskProtocol {
     // and its since date), so a language change rewords every shown row
     // (`refresh` compares each kept view's language) and pushes the board
     // under a new sequence, which a client's delta needs to apply.
-    const stopLanguage = onLanguageChange(() => options.tasks.invalidatePresentation("language"));
+    const stopLanguage = options.followLanguage
+      ? onLanguageChange(() => options.tasks.invalidatePresentation("language"))
+      : () => {};
     this.detach = () => {
       stopTasks();
       stopLanguage();

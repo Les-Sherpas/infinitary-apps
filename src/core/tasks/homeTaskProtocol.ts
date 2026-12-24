@@ -164,6 +164,7 @@ export function startHomeTaskProtocol({
     modelChoice: (record) => modelChoiceOf(record, ledger),
     // The one model-name lookup the renderer applies too (FI3-565 piece 2).
     modelLabel,
+    followLanguage: true,
     broadcastEvent,
     emit,
   });

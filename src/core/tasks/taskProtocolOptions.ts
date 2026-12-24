@@ -160,6 +160,13 @@ export type TaskProtocolOptions = {
   now?: () => number;
   coalesceMs?: number;
   /**
+   * Rewords and pushes the board when the process's language changes. The
+   * language is the process's own, so only a protocol whose owner disposes
+   * it with its record listens: one left undisposed over a closed record
+   * would throw inside every later language change.
+   */
+  followLanguage?: boolean;
+  /**
    * Runs a part of a board pushed from nothing on the main thread's next
    * turn (`setImmediate` by default) and answers how to call it off.
    */

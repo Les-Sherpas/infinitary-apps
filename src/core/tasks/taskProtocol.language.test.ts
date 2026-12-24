@@ -16,7 +16,7 @@ describe("the board after a language change", () => {
   afterEach(() => setCurrentLanguage(SOURCE_LANGUAGE));
 
   it("pushes every kept row worded in the new language, with no task written", async () => {
-    const f = taskProtocolFixture();
+    const f = taskProtocolFixture({ followLanguage: true });
     try {
       f.tasks.create({ id: "queued", title: "Tidy the release notes", prompt: "", repoId: "r1" });
       f.tasks.placement.setPlacementWait("queued", { ...UNCOMPARED_WAIT, since: f.clock() });
@@ -49,7 +49,7 @@ describe("the board after a language change", () => {
   });
 
   it("stops listening once disposed", async () => {
-    const f = taskProtocolFixture();
+    const f = taskProtocolFixture({ followLanguage: true });
     try {
       f.tasks.create({ id: "queued", title: "Q", prompt: "", repoId: "r1" });
       await f.settle();
