@@ -1452,7 +1452,7 @@ Undoing the migration drops the column, which no published view reads, and remov
 ## Saved button facts
 
 `CardEvidence` records the app's own button label as `labelSaid` beside its English on the action observation.
-The migration in `migrations.ts` adds the fact to closing note and sign-off presses in `card_observations.payload_json` only for the original action and label pairs, excluding actions the author offered.
+The migration in `cardSchemaMigrations.ts` adds the fact to closing note and sign-off presses in `card_observations.payload_json` only for the original action and label pairs, excluding actions the author offered.
 It never rewrites the label, a free note, or an offer.
 Views read no new column.
 The migration history guard refuses an older build.

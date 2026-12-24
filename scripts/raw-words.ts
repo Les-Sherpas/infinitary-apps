@@ -879,7 +879,11 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/storage/knowledgeStore.ts": 52,
   "src/core/storage/migrateAlwaysRoute.ts": 7,
   "src/core/storage/migrateModelSlots.ts": 5,
-  "src/core/storage/migrations.ts": 53,
+  "src/core/storage/migrations.ts": 35,
+  // Split out of migrations.ts with the words each held.
+  "src/core/storage/cardSchemaMigrations.ts": 7,
+  "src/core/storage/projectMigrations.ts": 5,
+  "src/core/storage/scheduleMigrations.ts": 5,
   "src/core/storage/schemaMigrations.ts": 8,
   "src/core/storage/moveLock.ts": 2,
   "src/core/storage/outsideDataScrub.ts": 1,
