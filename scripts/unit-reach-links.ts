@@ -1002,14 +1002,17 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "src/core/orchestrator/answerDelivery.ts",
     readers: ["src/core/orchestrator/firstmateAgent.deliveryCards.test.ts"],
   },
-  // These tests pin the refusal of a first mate's card beside a crewmate's card, which
-  // cardLint.ts words, more than two imports away through firstmateTools.ts and
-  // firstmateAgent.ts: a reworded one passed its branch check and failed merge batch #2659
-  // (INF-16917).
+  // These tests pin refusals that cardLint.ts words and reach it only through the first
+  // mate's or the crew's harness, past the import walk: a reworded refusal of a first
+  // mate's card beside a crewmate's card passed its branch check and failed merge batch
+  // #2659 (INF-16917). Its own test pins only some of the same words.
   {
     owns: (path) => path === "src/core/pi/cardLint.ts",
     readers: [
+      "src/core/orchestrator/cardActions.merge.test.ts",
+      "src/core/orchestrator/crewmateCards.completion.test.ts",
       "src/core/orchestrator/firstmateAgent.actions.test.ts",
+      "src/core/orchestrator/firstmateAgent.capture.test.ts",
       "src/core/orchestrator/firstmateAgent.delivery.test.ts",
       "src/core/orchestrator/firstmateAgent.deliveryCards.test.ts",
     ],
