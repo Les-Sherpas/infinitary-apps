@@ -1433,3 +1433,10 @@ The home's place in a computer's events keeps its stay in a `stay` file in the t
 A computer keeps the stay in the task's `state.json` as an optional `stay`; one written before has none, and the computer takes the first stay its home names as its own.
 An older build ignores both columns and both keys, so it reads every record and folder as before; going back to it drops the numbering, which starts again at the next build that keeps it.
 Dropping both columns reverses the migration.
+
+## A spoken message's call turn
+
+A migration adds nullable `captain_asks.call_turn`, the key of the call's turn a spoken message was said in (`docs/live-voice.md`, "Turns").
+It is null on every message saved before it, which reads as a message with no turn, and `AskStore` is its only writer; no published view reads it.
+The conversation and the last turn carry it as an optional `callTurn`, which an older view drops.
+An older build refuses the profile at the existing startup boundary, because its migration history names a migration it does not know ("Before services start"); dropping the column reverses it.
