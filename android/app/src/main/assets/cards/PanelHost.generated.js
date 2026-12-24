@@ -74837,6 +74837,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your first mate is starting a look on ${computer}. Its card will list what can go.`;
   }
+  function devicesMoveOverSsh(input2) {
+    const computer = input2.computer;
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يصل ${device} إلى نائب القبطان إلا عبر اتصال SSH من هذا الحاسوب، لذا يصبح خارج الوصول بمجرد أن يعمل نائب القبطان على ${computer}. أضف ${device} مرة أخرى من هناك بعد النقل.`;
+      case "cs":
+        return `Počítač ${device} se k vašemu prvnímu důstojníkovi dostane jen přes spojení SSH tohoto počítače, takže jakmile první důstojník poběží na počítači ${computer}, bude mimo dosah. Po přesunu počítač ${device} odtamtud přidejte znovu.`;
+      case "de":
+        return `${device} erreicht deinen ersten Offizier nur über die SSH-Verbindung dieses Computers und ist deshalb nicht mehr erreichbar, sobald dein erster Offizier auf ${computer} läuft. Füge ${device} nach dem Umzug von dort aus erneut hinzu.`;
+      case "es":
+        return `${device} llega a tu primer oficial solo a través de la conexión SSH de esta computadora, así que queda fuera de alcance en cuanto tu primer oficial se ejecute en ${computer}. Agrega ${device} de nuevo desde allí después de la mudanza.`;
+      case "fr":
+        return `${device} ne joint votre second que par la connexion SSH de cet ordinateur, il sera donc hors de portée dès que votre second tournera sur ${computer}. Ajoutez à nouveau ${device} depuis là-bas après le déplacement.`;
+      case "ja":
+        return `${device} はこのコンピューターの SSH 接続を通してのみ一等航海士に接続するため、一等航海士が ${computer} で動き始めると接続できなくなります。移動後、そこから ${device} をもう一度追加してください。`;
+      case "ko":
+        return `${device}은(는) 이 컴퓨터의 SSH 연결을 통해서만 일등항해사에 연결해요. 그래서 일등항해사가 ${computer}에서 실행되면 연결할 수 없어요. 이동 후 그곳에서 ${device}을(를) 다시 추가하세요.`;
+      case "pl":
+        return `Komputer ${device} łączy się z twoim pierwszym oficerem tylko przez połączenie SSH tego komputera, więc gdy pierwszy oficer zacznie działać na komputerze ${computer}, straci z nim połączenie. Po przeniesieniu dodaj stamtąd komputer ${device} ponownie.`;
+      case "pt-BR":
+        return `${device} só alcança seu imediato pela conexão SSH deste computador, então fica fora de alcance assim que seu imediato rodar em ${computer}. Adicione ${device} de novo a partir de lá depois da mudança.`;
+      case "ru":
+        return `Компьютер ${device} связывается со старпомом только через SSH-соединение этого компьютера, поэтому он станет недоступен, как только старпом заработает на компьютере ${computer}. После переноса добавьте компьютер ${device} снова оттуда.`;
+      case "vi":
+        return `${device} chỉ kết nối tới thuyền phó qua kết nối SSH của máy tính này, nên sẽ ngoài tầm với khi thuyền phó chạy trên ${computer}. Sau khi chuyển, hãy thêm lại ${device} từ đó.`;
+      case "zh-Hans":
+        return `${device} 只通过这台电脑的 SSH 连接与你的大副相连，所以一旦你的大副在 ${computer} 上运行，它就无法连接。搬移后请从那里重新添加 ${device}。`;
+      case "zh-Hant":
+        return `${device} 只透過這台電腦的 SSH 連線與你的大副相連，所以一旦你的大副在 ${computer} 上執行，它就無法連線。搬移後請從那裡重新加入 ${device}。`;
+      case "en-XA":
+        return `[${device} ŕéáçĥéš ýöûŕ ƒîŕšţ ɱáţé öñļý ţĥŕöûĝĥ ţĥîš çöɱþûţéŕ'š ŠŠĤ çöññéçţîöñ, šö îţ îš öûţ öƒ ŕéáçĥ öñçé ýöûŕ ƒîŕšţ ɱáţé ŕûñš öñ ${computer}. Åðð îţ áĝáîñ ƒŕöɱ ţĥéŕé áƒţéŕ ţĥé ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${device}‮ reaches your first mate only through this computer's SSH connection, so it is out of reach once your first mate runs on ‬${computer}‮. Add it again from there after the move.‬`;
+    }
+    return `${device} reaches your first mate only through this computer's SSH connection, so it is out of reach once your first mate runs on ${computer}. Add it again from there after the move.`;
+  }
   function devicesMovePanelBarLabel(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -296267,6 +296304,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesMoveLookOff,
     devicesMoveLookRoom,
     devicesMoveLookStarted,
+    devicesMoveOverSsh,
     devicesMovePanelBarLabel,
     devicesMovePanelBarText,
     devicesMovePanelBarTextLeft,
@@ -303753,6 +303791,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesMoveLookOff": [],
     "devicesMoveLookRoom": ["computer"],
     "devicesMoveLookStarted": ["computer"],
+    "devicesMoveOverSsh": ["computer", "device"],
     "devicesMovePanelBarLabel": ["computer"],
     "devicesMovePanelBarText": ["percent", "step"],
     "devicesMovePanelBarTextLeft": ["left", "percent", "step"],
