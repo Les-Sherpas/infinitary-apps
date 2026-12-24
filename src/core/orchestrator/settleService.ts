@@ -621,14 +621,17 @@ export class SettleService {
    * home, so it holds for every computer.
    */
   async reconcileLocalLand(taskId: string): Promise<boolean> {
-    const record = this.host.tasks.get(taskId);
+    // Every task with a crewmate's card open is asked this each minute. The
+    // cards are held in memory, so one that closes nothing ends the look
+    // before the task's record and delivery are read.
     const open = this.host.cards.openMergeAction(taskId, { review: undefined });
+    if (open?.after !== "close") return false;
+    const record = this.host.tasks.get(taskId);
     if (
       !record?.repoDir ||
       !record.branch ||
       TaskService.isClosed(record) ||
       opensPullRequest(this.host.taskDelivery(taskId)) ||
-      open?.after !== "close" ||
       typeof this.host.workspace.landedHead !== "function" ||
       this.locks.holder(taskId)
     )
