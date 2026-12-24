@@ -3,7 +3,7 @@ source:
   start:
     "5ffdeffef38e862c"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "eb71dabc5f87aeaf"
   "#name-your-accounts":
     "891f52ee74c926b6"
   "#more-than-one-claude-subscription":
@@ -67,6 +67,7 @@ Un punto tras el nombre de una computadora significa que una cuenta allí necesi
 
 1. Abre Configuración y elige **Inteligencia**.
 2. Al pie de **Suscripciones de IA**, en **Agregar cuenta**, elige tu proveedor: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter o Amazon Bedrock.
+   Si falta Claude Code o la CLI de Codex, pulsa **Instalar** junto al proveedor para iniciar una tarea que ejecuta su instalador en la computadora indicada sin permisos de administrador.
 3. Inicia sesión como te lo pida el proveedor.
    Algunos abren tu navegador, algunos muestran un código para escribir en su sitio, y algunos reciben una clave que pegas.
 4. Cuando termina el inicio de sesión, la nueva cuenta aparece en la lista.

@@ -77,19 +77,16 @@ const OFFLINE: Record<string, string> = {
 
 /**
  * The environment a boot reads beside `OFFLINE`, as the journeys' launcher
- * gives the app a throwaway HOME and a Claude client of the test's own
- * (tests/e2e/launch.ts): a home folder of its own, `userHome`, so the core
- * reads no Claude login of this computer's (`~/.claude`), and a Claude Code
- * that is not there, which the core takes as no client and never looks past
- * (`resolveClaudeExecutable`). So a home reads the same on a computer with
- * Claude Code as on one without, its Claude chip saying to install it, and
- * no boot runs this computer's own.
+ * gives the app a throwaway HOME (tests/e2e/launch.ts). Both client paths
+ * must be absent: the Subscriptions read checks both programs' versions,
+ * and without explicit overrides it could run this computer's own.
  */
 function bootEnv(userHome: string): Record<string, string> {
   return {
     ...OFFLINE,
     HOME: userHome,
     INFINITARY_CLAUDE_CLI: join(userHome, "no-claude-code", "claude"),
+    INFINITARY_CODEX_CLI: join(userHome, "no-codex-cli", "codex"),
   };
 }
 

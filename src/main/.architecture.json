@@ -197,6 +197,16 @@
       "from": "ipc",
       "to": "view",
       "why": "keeps administrator input local to the controlling window and its SSH session"
+    },
+    {
+      "from": "view",
+      "to": "the system",
+      "why": "reads just the files chosen for a task browser"
+    },
+    {
+      "from": "ipc",
+      "to": "the system",
+      "why": "opens Screen Sharing on the first mate’s Mac through its address"
     }
   ],
   "machines": [
