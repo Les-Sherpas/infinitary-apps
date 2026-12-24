@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { outsideDueSchema } from "./savedOutsideData.ts";
 
+/** The contract change a computer lists once it answers the order. */
+export const SET_ASIDE_WORDS_CHANGE = "set-aside-words";
+
 /**
  * The order the home sends a computer that runs work about the words from
  * outside in the task folders a move or join set aside there

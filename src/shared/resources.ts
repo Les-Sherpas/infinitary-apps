@@ -11,7 +11,6 @@ import { keptFilesOrders } from "./keptFiles";
 import { keptJobOrders } from "./keptJobs";
 import { leftBehindOrders } from "./leftoverPrograms";
 import { computerLoadReadingSchema, loadOrders } from "./load";
-import { setAsideWordsOrders } from "./outsideWordsSetAside";
 import type { PanelComputerResourceReading, PanelComputerResources } from "./personal/contracts";
 
 /** Resource facts are observations, never a promise or an enforced process limit. */
@@ -253,7 +252,6 @@ export const resourceOrders = {
   ...keptJobOrders,
   ...keptFilesOrders,
   ...awakeOrders,
-  ...setAsideWordsOrders,
   [DISK_ORDER]: {
     effect: "read",
     request: z.union([z.tuple([]), z.tuple([diskReceiptSchema])]),
