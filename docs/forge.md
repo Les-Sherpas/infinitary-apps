@@ -2696,6 +2696,7 @@ Preparation refuses the story while any fault's cause is `change`, so the crewma
 The answer stays with the `prepare_change` call on the task's record: the saved story keeps no `faults`, so the merge card and the pull request show the fixed pictures with no list, and the work order to the home is unchanged.
 When a live validation record exists, the author supplies `validationRows`: one public scenario and evidence account per scenario id, exactly once.
 Preparation fills the recorded order, results and live counts from `liveValidationSummary`, never from those public words, and refuses missing, repeated or unknown scenario ids.
+A record accepted as No running surface takes one row per recorded scenario id or none, so a story prepared while it awaited review shows after that review; it still refuses partial, repeated or unknown ids (`presentationValidation`).
 The open Live validation table starts Checked on both the merge card and the Markdown description, after any section ordered before it ("A section"), with Scenario, Result and Evidence columns; live is part of Result.
 Checked facts cover only checks and review outside those scenarios.
 The table is the app's default Live validation section ("A section"), and a runbook may redraw it.
