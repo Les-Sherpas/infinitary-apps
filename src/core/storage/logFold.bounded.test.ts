@@ -252,22 +252,37 @@ it("keeps every note of a record written while its real thread folds", async () 
     foldLog: (path, from) => (folding = sqliteThread().foldLog(path, from)),
   };
   const stop = foldLogOffThread(db, { repeat: clock.repeat, thread });
-  // Bursts of notes, as a crew writes them: each begins while the thread folds, and ends before the next look.
+  /** Waits until the thread has ended every fold asked of it, those that follow a crossed one too. */
+  const rested = async () => {
+    for (let last: typeof folding | null = null; last !== folding; ) {
+      last = folding;
+      await last;
+      await promisesRun();
+    }
+  };
+  // Bursts of 40 notes, each written on right behind a look, so the thread folds as they land.
+  // Every 200 notes, two logs' worth, the writes pause for a look of their own: a log that did not
+  // start over during them is then folded whole, however fast the thread is, and the next note
+  // starts it over.
   const lengths: number[] = [];
   for (let n = 1; n <= 1_200; n++) {
-    if (n % 40 === 1) {
-      await folding;
-      await promisesRun();
-      clock.look();
-    }
+    if (n % 40 === 1) clock.look();
     const { id } = crew[n % crew.length] as (typeof crew)[number];
     tasks.note(id, `Ran the release checks, pass ${n}: every suite passed.`, { news: false });
     lengths.push(logOf(db).frames);
     await promisesRun();
+    if (n % 200 === 0) {
+      await rested();
+      clock.look();
+      await rested();
+    }
   }
   await stop();
-  const startedOver = lengths.filter((frames, n) => frames < (lengths[n - 1] ?? 0)).length;
-  expect(startedOver).toBeGreaterThan(1);
+  const startedOver = lengths.flatMap((frames, n) => (frames < (lengths[n - 1] ?? 0) ? [n] : []));
+  for (const pause of [200, 400, 600, 800, 1_000]) {
+    const restarted = startedOver.some((n) => n > pause - 200 && n <= pause);
+    expect(restarted, `started over by the note after ${pause}`).toBe(true);
+  }
   const reader = new Database(db.name, { readonly: true });
   open.push(reader);
   expect(reader.pragma("integrity_check", { simple: true })).toBe("ok");
