@@ -45,7 +45,7 @@ const SLOTS: ModelSlotsView = {
       providerLabel: "Grok",
       id: "grok-5",
       label: "Grok 5",
-      slots: ["normal"],
+      slots: ["medium"],
     },
   ],
 };
