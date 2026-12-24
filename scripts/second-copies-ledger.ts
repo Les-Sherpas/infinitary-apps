@@ -266,7 +266,7 @@ export const LEDGER: Ledger = {
       merges: "restart-rules",
       sides: [
         { path: "src/core/orchestrator/crewToolHooks.ts", name: "follow" },
-        { path: "src/core/helper/sessionHost.ts", name: "held.following = await followCompletions(" },
+        { path: "src/core/helper/sessionHostOpen.ts", name: "held.following = await followCompletions(" },
       ],
     },
     "session-spec": {
@@ -275,7 +275,7 @@ export const LEDGER: Ledger = {
       sides: [
         { path: "src/core/orchestrator/crewSession.ts", name: "crewmateSessionSpec" },
         { path: "src/core/placed/placedSpecs.ts", name: "askedSpec" },
-        { path: "src/core/helper/sessionHost.ts", name: "sessionSpec" },
+        { path: "src/core/helper/sessionHostOpen.ts", name: "sessionSpec" },
       ],
     },
     "placed-card-shapes": {

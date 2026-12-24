@@ -8,8 +8,9 @@
  * It finds the stores by what the code declares:
  *
  *   task folder   each name a task's own folder holds on a computer that
- *                 runs work (`placedTaskFolders`, the names `PlacedTasks` and
- *                 `SessionHost` join onto its root) and on the first mate's
+ *                 runs work (`placedTaskFolders`, the names `PlacedTasks`,
+ *                 `SessionHost` and the owners split out of it join onto its
+ *                 root) and on the first mate's
  *                 computer (`crewmatesDir, <task>, "<name>"`), every
  *                 `*_KEPT_PARTS` set, and each file or folder name the task
  *                 modules (`src/core/tasks/`, `src/core/browser/`) export;
@@ -73,7 +74,7 @@ export function findStores(root: string = ROOT): { found: Found[]; sources: Sour
     "crewmatesDir joins in src/core": 0,
     "*_KEPT_PARTS sets in src/core": 0,
     "src/core/helper/placedTasks.ts": 0,
-    "src/core/helper/sessionHost.ts": 0,
+    "src/core/helper/sessionHost*.ts": 0,
     "file constants in src/core/tasks and src/core/browser": 0,
     "src/core/helper/cleanUp.ts ALWAYS": 0,
     "src/core/helper/cleanUp.ts CLONES": 0,
@@ -96,11 +97,13 @@ export function findStores(root: string = ROOT): { found: Found[]; sources: Sour
     add(matches(text, /crewmatesDir, [\w.]+, "([^"]+)"/g), "task folder", path, "crewmatesDir joins in src/core");
     for (const set of matches(text, /_KEPT_PARTS[^=\n]*= new Set\(\[([\s\S]*?)\]\)/g))
       add(matches(set, /"([^"]+)"/g), "task folder", path, "*_KEPT_PARTS sets in src/core");
-    if (/src\/core\/helper\/(placedTasks|sessionHost)\.ts$/.test(path))
+    const host = /src\/core\/helper\/(?:placedTasks|(sessionHost\w*))\.ts$/.exec(path);
+    if (host)
       add(
         matches(text, /join\((?:\w+\.)?(?:folders\(\w+\)\.root|folders\.root|root), "([^"]+)"/g),
         "task folder",
         path,
+        host[1] ? "src/core/helper/sessionHost*.ts" : path,
       );
     if (/^src\/core\/(tasks|browser)\//.test(path))
       add(

@@ -485,7 +485,10 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/helper/runAgent.ts": 1,
   "src/core/helper/runUpdates.ts": 2,
   "src/core/helper/secretUses.ts": 2,
-  "src/core/helper/sessionHost.ts": 7,
+  "src/core/helper/sessionHost.ts": 4,
+  // Split out of sessionHost.ts with the words they held.
+  "src/core/helper/sessionHostAsks.ts": 2,
+  "src/core/helper/sessionHostOpen.ts": 1,
   "src/core/helper/sessionHostOutbox.ts": 5,
   "src/core/helper/signIns.ts": 2,
   "src/core/helper/toolCallbacks.ts": 1,
