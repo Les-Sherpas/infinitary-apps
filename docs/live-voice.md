@@ -469,7 +469,10 @@ On iOS the session's `.defaultToSpeaker` alone may leave a voice-processing call
 `PhoneCallSoundKeeperTests` checks that an engine stopped while the sound opens listens again, that later changes make no new engine, and that the earpiece alone is moved to the loudspeaker.
 On Android the recorder and player keep running when the route changes and the app only picks the device, the headset while one is connected and otherwise the loudspeaker (`route`, `PhoneCallSound.kt`), so its sound needs no such step.
 Each phone tells the home where the voice plays, by kind alone, once its sound opens and on each change (`inf:call:output`), only to a home that lists `call-output`; the home keeps it only in the call trace ("The call trace").
-Speech leaves in pieces of 100 ms; past two seconds of pieces the home has not answered, new speech is dropped rather than heard late.
+Speech leaves in pieces of 100 ms, and none waits for the home's answer to an earlier one.
+Past two seconds of pieces the phone has not written out to the network, new speech is dropped rather than heard late (`unsentPieces` in `PhoneCall.swift`, `UNSENT_PIECES` in `PhoneCall.kt`); what the phone's system already took to send comes on top of those two seconds.
+A late answer says nothing of that: answers come in order behind whatever the home is sending the phone, so a task board of a few megabytes holds them back for seconds while the home hears each piece on time.
+On iOS the WebSocket's send returns once a piece is written out; OkHttp on Android says only how much still waits, which `PhoneSocket.written` reads until the piece has gone.
 
 **Mute.**
 While muted the phone sends one second of silence, so the voice answers what was said just before, and then nothing.
@@ -497,6 +500,7 @@ Picks and words the voice made show through the card's draft, as another screen'
 
 `PhoneCallTests` (iOS) and `PhoneCallTest` (Android) also try every order of up to three computers a phone reaches, one that offers calls, one that answers it offers none and one from before calls, and check that a call is offered only while the one in reach offers calls.
 `PhoneCallTests` and `PhoneCallTest` check that the voice's moves run in order and each is answered in the shape the home reads, that a move on a call that ended is not answered, that the lit button goes out with the call, and that Go to a card picks the title holding most of the spoken words; `CallScreensTest` (Android) runs a move on the phone's stack and pictures the lit button.
+`PhoneCallTests` and `PhoneCallTest` also check that every piece of speech leaves while the home's answers to it never come, and that past two seconds the network has not taken new speech is dropped until it does; `PhoneSocketTest` (Android) holds `written` against a computer that stops reading.
 `PhoneCallTests` (iOS, orders of up to three events from eight starting points) and `PhoneCallTest` (Android, up to four from seven) try every order of a call's nine events, and check that speech leaves only while the call is live and not muted, and that the microphone is shut after every end.
 
 ## The record and usage
@@ -528,7 +532,7 @@ Each line has `ms` since the call or the reopened session started:
 
 A trace with no `end` line belongs to a call still on, or to one the app stopped before it could write the end, as a crash does.
 
-These tell apart why a call's first words go missing, or why the person may not hear the voice's first reply: speech already loud in the first pieces was under way before the microphone opened; speech that stops and starts again within about a second, with the words heard split into two turns, is a turn the provider ended at a pause; loudness rising while the detector's score stays low is the microphone's own processing settling; a phone's `output` of `earpiece` is a voice played where a phone held at arm's length is not heard.
+These tell apart why a call's first words go missing, or why the person may not hear the voice's first reply: speech already loud in the first pieces was under way before the microphone opened; speech that stops and starts again within about a second, with the words heard split into two turns, is a turn the provider ended at a pause; loudness rising while the detector's score stays low is the microphone's own processing settling; a `piece` line whose `ms` comes much more than 0.1 s after the last one's, with no burst of pieces behind it, is speech a phone never sent; a phone's `output` of `earpiece` is a voice played where a phone held at arm's length is not heard.
 A trace never holds what the person or the voice said, or any audio, and is never sent anywhere; traces older than 7 days are deleted when a call starts and when the app starts, on every build, so a computer moved off alpha keeps none past its week.
 A stable build writes no trace (`buildCallTraces`).
 

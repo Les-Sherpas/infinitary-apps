@@ -471,7 +471,8 @@ import Observation
         return try await sendCall(channel, changes: changes, args: args, waits: waits)
     }
 
-    private func sendCall(_ channel: String, changes: Bool, args: [Any], waits: Bool) async throws -> Data {
+    /// One request ready to send on the connection it was asked for, or why this phone may not ask it now.
+    private func invocation(_ channel: String, changes: Bool, args: [Any]) throws -> (id: Int, text: String, socket: any PhoneSocket) {
         guard !Task.isCancelled, contact == "in-reach", let socket, !removed else { throw PhoneError.unavailable }
         if changes, let reason = changeRefusal, !(messagesWhileReading && Self.plainWords(channel, args)),
            !(homeUpdates && Self.homeUpdateAsk(channel, args)) {
@@ -481,6 +482,11 @@ import Observation
         let id = nextID
         let data = try JSONSerialization.data(withJSONObject: ["t": "invoke", "id": id, "channel": channel, "args": args])
         guard data.count <= PhoneContract.maxFrameBytes, let text = String(data: data, encoding: .utf8) else { throw PhoneError.invalidReply }
+        return (id, text, socket)
+    }
+
+    private func sendCall(_ channel: String, changes: Bool, args: [Any], waits: Bool) async throws -> Data {
+        let (id, text, socket) = try invocation(channel, changes: changes, args: args)
         // A cancelled read stops waiting at once and its late answer finds no call (`result` drops it), so a caller's
         // Cancel never waits on the computer. A change keeps waiting: its outcome is the computer's to report.
         return try await withTaskCancellationHandler {
@@ -1715,15 +1721,18 @@ import Observation
     }
 }
 
-/// The phone's call over the paired connection. A start, a card and an end are changes; speech is too, but one piece
-/// the home is slow to answer, or a voice slow to open, is never a home that stopped answering.
+/// The phone's call over the paired connection. A start, a card and an end are changes; speech is too, but nothing
+/// waits for a piece's answer, and a voice slow to open is never a home that stopped answering.
 extension ReadOnlySession: PhoneCallLink {
     public func liveVoiceState() async throws -> String { try await request(.liveVoice, as: PhoneLiveVoice.self).state }
     public func startCall(card: String?) async throws -> PhoneCallStarted {
         try await request(.callStart, args: [card.map { ["cardId": $0] } ?? [:]], as: PhoneCallStarted.self, waits: false)
     }
     public func sendSpeech(_ callID: String, _ pcm: Data) async throws {
-        _ = try await request(.callAudio, args: [callID, pcm.base64EncodedString()], as: PhoneJSON.self, waits: false)
+        let (_, text, socket) = try invocation(PhoneRequest.callAudio.rawValue, changes: PhoneRequest.callAudio.changes,
+                                               args: [callID, pcm.base64EncodedString()])
+        // The WebSocket's send returns once the bytes are written to the network.
+        try await socket.send(.string(text))
     }
     public func showOnCall(_ callID: String, card: String?) async throws {
         _ = try await request(.callCard, args: [callID, card ?? NSNull()], as: PhoneJSON.self)
