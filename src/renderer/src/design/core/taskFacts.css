@@ -105,22 +105,22 @@
 .fm-task-facts .cell .dot {
   flex: none;
 }
-/* The hover preview's footer (INF-2528): one row that never wraps. The
-   model's name gives way first, down to its label's width, then a long
-   branch name, each ending in an ellipsis; the badge and the checks'
-   state keep their width, and no label runs into the next. A review's
-   verdict takes its own row under it. */
+/* The hover preview's footer (INF-2528): one row that never wraps. A pull
+   request's number, the checks' dot and the checks' time are never cut
+   (INF-17251). Where the row is too narrow the model's name gives way first,
+   down to its label's width. Beside a pull request Difficulty is next, its
+   label and then its badge's word, down to the level's bars; beside a branch
+   the branch's name is next and Difficulty stays whole. The checks' state
+   word gives way last. Each ends in an ellipsis, and no label runs into the
+   next. A review's verdict takes its own row under it. */
 .fm-task-facts .cells.summary {
   flex-wrap: nowrap;
 }
 .fm-task-facts .cells + .cells {
   margin-top: var(--space-2);
 }
-.fm-task-facts .cells.summary .cell {
-  flex: none;
-}
 /* The model takes the room the other cells leave, no less than its label
-   and no more than its name; the change takes its whole width before it. */
+   and no more than its name; the others take their whole width before it. */
 .fm-task-facts .cells.summary .cell.model {
   flex: 1 1 0;
   min-width: min-content;
@@ -131,8 +131,19 @@
   display: grid;
   grid-template-columns: minmax(0, max-content);
 }
+/* Flex shares a shortfall out by these weights. An ellipsis draws at the first
+   fraction of a pixel lost, so a million to one: until a part is at its
+   narrowest, the next one's share rounds to nothing (Chromium lays out in
+   1/64 px). */
+.fm-task-facts .cells.summary .cell.level {
+  flex: 0 1000000 auto;
+  min-width: 18px; /* SlotBars' four bars */
+}
 .fm-task-facts .cells.summary .cell.change {
   flex: 0 1 auto;
+}
+.fm-task-facts .cells.summary:has(> .cell.change.branch) .cell.level {
+  flex-shrink: 0;
 }
 .fm-task-facts .cells.summary .value > * {
   flex: none;
@@ -140,6 +151,37 @@
 .fm-task-facts .cells.summary .value > :is([data-task-fact="model"], [data-task-fact="change"]) {
   flex: 0 1 auto;
   min-width: 0;
+}
+/* A pull request's number, unlike a branch's name, keeps its width. */
+.fm-task-facts .cells.summary .cell.change .value > * {
+  flex: none;
+}
+.fm-task-facts .cells.summary .cell.change.branch .value > :first-child {
+  flex: 0 1000000 auto;
+  min-width: 2ch;
+}
+.fm-task-facts .cells.summary .cell.level .value > *,
+.fm-task-facts .cells.summary .cell.change .value > .state,
+.fm-task-facts .cells.summary .state > .reading {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+/* The status row's own `.state` wraps; this one never does. */
+.fm-task-facts .cells.summary .state {
+  white-space: nowrap;
+}
+.fm-task-facts .cells.summary .reading {
+  display: flex;
+}
+.fm-task-facts .cells.summary .reading .time {
+  flex: none;
+  white-space: pre; /* keeps the space that parts it from the state */
+}
+.fm-task-facts .cells.summary :is(.label, .fm-slot-word, .reading .word) {
+  min-width: 0;
+  /* Clips across only: a label's line is its type's height, and marks over a capital reach past it. */
+  overflow-x: clip;
+  text-overflow: ellipsis;
 }
 .fm-task-facts .cell .state {
   display: inline-flex;

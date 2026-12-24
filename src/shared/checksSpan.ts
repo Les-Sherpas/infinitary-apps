@@ -98,8 +98,13 @@ export function checksDuration(ms: number): string {
   return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
 }
 
+/** The span alone, `after 9m`: a narrow row cuts the state's words and keeps this whole. */
+export function checksSpanTime(span: ChecksSpan, now: number): string {
+  return `${span.joint} ${checksDuration((span.finishedAt ?? now) - span.startedAt)}`;
+}
+
 export function checksSpanWords(words: string, span: ChecksSpan, now: number): string {
-  return `${words} ${span.joint} ${checksDuration((span.finishedAt ?? now) - span.startedAt)}`;
+  return `${words} ${checksSpanTime(span, now)}`;
 }
 
 /**
