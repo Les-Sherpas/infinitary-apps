@@ -516,6 +516,7 @@ export type CheckWatchOutcome =
   | "failed"
   | "not-green"
   | "timed-out"
+  | "conflict"
   | "gone"
   | "unreadable";
 
@@ -927,6 +928,9 @@ function renderChecksSettled(facts: ChecksSettledFacts): string {
         // i18n-exempt: a wake served to the crewmate, never shown to a person
         return `The checks on ${change}${head} have not started after ${formatDurationShort(facts.waitedMs ?? 0)}: ${queueWords(facts.waitedMs ?? 0, facts.queuedMs ?? 0)}${named ? `; ${named}` : ""}.${facts.batch ? ` ${facts.batch}` : ""} The app stopped watching them: read the project's runs and runners with ${appTool("read_workflow")}, and report a blocker if no machine takes them.`;
       return `The checks on ${change}${head} are still running after ${formatDurationShort(facts.waitedMs ?? 0)}${facts.queuedMs ? ` (${queueWords(facts.waitedMs ?? 0, facts.queuedMs)})` : ""}${named ? `: ${named}` : ""}.${facts.batch ? ` ${facts.batch}` : ""} The app stopped watching them: read them with ${appTool("check_change")}, and report a blocker if they never finish.`;
+    case "conflict":
+      // i18n-exempt: a wake served to the crewmate, never shown to a person
+      return `${change.charAt(0).toUpperCase()}${change.slice(1)} conflicts with its base${head}, so it cannot merge, and its checks do not read passed${named ? ` (${named})` : "; no check started"}. On GitHub a pull request gets no pull_request workflow while it conflicts, so the missing checks will not start. The app stopped watching it. Bring the branch up to date with its base, resolve the conflict and push; the app watches the new version's checks. Offer no merge card before a pushed version reads as mergeable, with its checks passed.`;
     case "gone":
       if (facts.branch)
         // i18n-exempt: a wake served to the crewmate, never shown to a person

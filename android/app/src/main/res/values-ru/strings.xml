@@ -10440,6 +10440,7 @@
         <item quantity="other">%1$s отменены</item>
     </plurals>
     <string name="taskChecksCannotReadAll">не удаётся прочитать все проверки</string>
+    <string name="taskChecksConflict">расходится с более новой работой</string>
     <string name="taskChecksDidNotStart">не запустилась</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="one">%1$s не запустилась</item>

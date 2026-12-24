@@ -8619,6 +8619,7 @@
 "taskChecksAllowedToFail" = "được phép thất bại";
 "taskChecksCancelled" = "đã hủy";
 "taskChecksCannotReadAll" = "không thể đọc hết các kiểm tra";
+"taskChecksConflict" = "không khớp với công việc mới hơn";
 "taskChecksDidNotStart" = "chưa khởi chạy";
 "taskChecksError" = "gặp sự cố";
 "taskChecksFailed" = "thất bại";

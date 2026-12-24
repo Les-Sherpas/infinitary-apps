@@ -135,6 +135,12 @@ export type WatchedReading =
       /** A complete reading where no check ran: none reported, or every one skipped. */
       noneStarted?: boolean;
       /**
+       * The pull request read beside it conflicts with its base at `head`
+       * (#1757): GitHub starts no `pull_request` workflow until it is
+       * brought up to date, so the watch wakes for that instead of waiting.
+       */
+      conflict?: true;
+      /**
        * A check of the version's own, not the batch's, already finished, so
        * its run started even while every pending check waits in its CI's queue.
        */
@@ -673,6 +679,24 @@ export class CheckWatcher {
       waiting,
       held,
     });
+    // A conflict ends the watch at once, finished or not (#544, #1757): the
+    // checks it lacks will not start until the branch is brought up to date.
+    if (
+      (read.kind === "pending" && read.conflict) ||
+      (read.kind === "finished" && read.readiness === "conflict")
+    )
+      return this.end(
+        taskId,
+        current,
+        {
+          outcome: "conflict",
+          change: read.change,
+          head: read.head,
+          checks:
+            read.kind === "finished" ? read.checks : [...read.pending, ...(read.failing ?? [])],
+        },
+        read.observationId,
+      );
     switch (read.kind) {
       case "pending": {
         if (!inBound) {

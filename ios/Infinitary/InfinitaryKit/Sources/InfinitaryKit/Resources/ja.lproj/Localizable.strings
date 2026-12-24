@@ -8619,6 +8619,7 @@
 "taskChecksAllowedToFail" = "失敗を許容";
 "taskChecksCancelled" = "キャンセル";
 "taskChecksCannotReadAll" = "一部のチェックを取得できません";
+"taskChecksConflict" = "新しい作業と食い違いあり";
 "taskChecksDidNotStart" = "開始されず";
 "taskChecksError" = "エラー";
 "taskChecksFailed" = "失敗";

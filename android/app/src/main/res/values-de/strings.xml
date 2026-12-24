@@ -9834,6 +9834,7 @@
         <item quantity="other">%1$s abgebrochen</item>
     </plurals>
     <string name="taskChecksCannotReadAll">nicht alle Überprüfungen lesbar</string>
+    <string name="taskChecksConflict">kollidiert mit neuerer Arbeit</string>
     <string name="taskChecksDidNotStart">nicht gestartet</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="one">%1$s nicht gestartet</item>

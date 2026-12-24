@@ -8619,6 +8619,7 @@
 "taskChecksAllowedToFail" = "autorisée à échouer";
 "taskChecksCancelled" = "annulée";
 "taskChecksCannotReadAll" = "impossible de lire toutes les vérifications";
+"taskChecksConflict" = "ne s’accorde pas avec un travail plus récent";
 "taskChecksDidNotStart" = "non démarrée";
 "taskChecksError" = "en anomalie";
 "taskChecksFailed" = "échouée";

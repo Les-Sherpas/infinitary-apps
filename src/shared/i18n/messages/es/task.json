@@ -33,6 +33,7 @@
     "other": "{count} canceladas"
   },
   "taskChecksCannotReadAll": "no se pueden leer todas las comprobaciones",
+  "taskChecksConflict": "choca con trabajo más reciente",
   "taskChecksDidNotStart": "no se inició",
   "taskChecksDidNotStartCount": {
     "plural": "count",

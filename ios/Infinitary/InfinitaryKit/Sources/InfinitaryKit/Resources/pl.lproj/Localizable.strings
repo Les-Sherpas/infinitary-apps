@@ -8619,6 +8619,7 @@
 "taskChecksAllowedToFail" = "może się nie powieść";
 "taskChecksCancelled" = "anulowana";
 "taskChecksCannotReadAll" = "nie można odczytać wszystkich kontroli";
+"taskChecksConflict" = "rozmija się z nowszą pracą";
 "taskChecksDidNotStart" = "nie uruchomiła się";
 "taskChecksError" = "z błędem";
 "taskChecksFailed" = "niezaliczona";

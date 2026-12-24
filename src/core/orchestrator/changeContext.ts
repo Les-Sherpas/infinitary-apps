@@ -189,6 +189,8 @@ export type CheckedChange = {
   project?: string;
   /** The review the pull request read with these checks carried, when it carried one. */
   review?: PullReview;
+  /** The pull request read with these checks was open and conflicting at their version (#544). */
+  conflict?: true;
 };
 
 /** The managed project a located change is in, as `CheckedChange.project` names it. */

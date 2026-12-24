@@ -10137,6 +10137,7 @@
         <item quantity="other">%1$s canceladas</item>
     </plurals>
     <string name="taskChecksCannotReadAll">no se pueden leer todas las comprobaciones</string>
+    <string name="taskChecksConflict">choca con trabajo más reciente</string>
     <string name="taskChecksDidNotStart">no se inició</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="one">%1$s no se inició</item>

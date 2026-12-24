@@ -9531,6 +9531,7 @@
         <item quantity="other">취소됨 %1$s개</item>
     </plurals>
     <string name="taskChecksCannotReadAll">모든 검사를 읽을 수 없음</string>
+    <string name="taskChecksConflict">더 새로운 작업과 겹침</string>
     <string name="taskChecksDidNotStart">시작 안 됨</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="other">시작 안 됨 %1$s개</item>

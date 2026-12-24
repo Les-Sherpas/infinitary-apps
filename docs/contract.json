@@ -93664,6 +93664,10 @@
                             },
                             "absenceDeclared": {
                               "type": "boolean"
+                            },
+                            "conflict": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -96157,6 +96161,10 @@
                       },
                       "absenceDeclared": {
                         "type": "boolean"
+                      },
+                      "conflict": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -98554,6 +98562,10 @@
                             },
                             "absenceDeclared": {
                               "type": "boolean"
+                            },
+                            "conflict": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -100927,6 +100939,10 @@
                             },
                             "absenceDeclared": {
                               "type": "boolean"
+                            },
+                            "conflict": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -109099,6 +109115,10 @@
                         },
                         "absenceDeclared": {
                           "type": "boolean"
+                        },
+                        "conflict": {
+                          "type": "boolean",
+                          "const": true
                         }
                       },
                       "required": [
@@ -111494,6 +111514,10 @@
                         },
                         "absenceDeclared": {
                           "type": "boolean"
+                        },
+                        "conflict": {
+                          "type": "boolean",
+                          "const": true
                         }
                       },
                       "required": [
@@ -189393,6 +189417,10 @@
                             },
                             "absenceDeclared": {
                               "type": "boolean"
+                            },
+                            "conflict": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
@@ -191837,6 +191865,10 @@
                             },
                             "absenceDeclared": {
                               "type": "boolean"
+                            },
+                            "conflict": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [

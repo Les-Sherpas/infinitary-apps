@@ -8619,6 +8619,7 @@
 "taskChecksAllowedToFail" = "необязательная";
 "taskChecksCancelled" = "отменена";
 "taskChecksCannotReadAll" = "не удаётся прочитать все проверки";
+"taskChecksConflict" = "расходится с более новой работой";
 "taskChecksDidNotStart" = "не запустилась";
 "taskChecksError" = "с ошибкой";
 "taskChecksFailed" = "не пройдена";

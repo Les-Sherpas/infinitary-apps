@@ -1,3 +1,4 @@
+import { currentCheckStatus } from "@shared/checkSnapshot";
 import { CONTRIBUTION_MERGE_REFUSAL } from "@shared/contributions";
 import { contributorDisclosureLine } from "@shared/contributorDisclosure";
 import { forgeOf, hasChangeRequests } from "@shared/forge";
@@ -197,6 +198,20 @@ export const BATCH_MERGE_WORDS = {
 } as const;
 
 /** A merge's refusal on the saved story names the soft hold the captain's words pass (INF-1365). */
+/** The merge's answer when the host reads its pull request as conflicting. */
+function conflictStop(forge: Forge, checksText: string): PrOutcome {
+  const { stop, plain } = readinessStops(forge.place ?? "GitHub").conflict;
+  // i18n-exempt: tool text the first mate reads, never shown to a person
+  return { ok: false, text: `Cannot merge yet - ${plain}. ${checksText}`, plain, stop };
+}
+
+/** Whether the recorded checks read passed once the host's conflict is set aside. */
+function greenApartFromConflict(delivery: Parameters<typeof currentCheckStatus>[0]): boolean {
+  if (!delivery?.checks) return false;
+  const { conflict: _conflict, ...checks } = delivery.checks;
+  return currentCheckStatus({ ...delivery, checks }) === "green";
+}
+
 function storyHeld(caught: unknown): never {
   const message = caught instanceof Error ? caught.message : String(caught);
   throw new Error(`${message} ${seatWords(softHoldWords("story", "firstmate"))}`);
@@ -417,7 +432,25 @@ export class ChangeMerge {
           ? undefined
           : (checked.forge.url(checked.change) ?? null),
       );
-    if (!checked || (!checksPassed && (!status.recorded || reading?.overall !== "green"))) {
+    // A conflict holds a merge that reads the host's readiness before it
+    // sends (the kept approval's unattended merge, a settle, a host whose
+    // merge names no version) whatever its checks read or an override passes:
+    // the host would refuse it, and on GitHub the checks it lacks never start
+    // while it conflicts (#544). The captain's own click with checks
+    // otherwise passed still goes to the host, whose refusal names the
+    // conflict in its own words.
+    if (
+      checked &&
+      status.conflict &&
+      (guard?.unattended || boundary?.unattended || settle || checked.forge.mergeNamesNoVersion)
+    )
+      return conflictStop(checked.forge, status.text);
+    const green =
+      reading?.overall === "green" ||
+      (checked !== undefined &&
+        status.conflict !== undefined &&
+        greenApartFromConflict(this.options.tasks.get(taskId)?.delivery));
+    if (!checked || (!checksPassed && (!status.recorded || !green))) {
       const problem = this.options.tasks.get(taskId)?.delivery?.checks?.problem;
       const plainSaid = problem
         ? saidPart("settleHoldChecksUnread", { problem })
@@ -732,6 +765,7 @@ export class ChangeMerge {
           ? branchCheckTarget(task, repo, checked.change.headSha, checked.change.branch)
           : (checked.forge.url(checked.change) ?? null),
       );
+    if (checked && status.conflict) return conflictStop(checked.forge, status.text);
     if (!checked || (!passed && (!status.recorded || reading?.overall !== "green"))) {
       const reason =
         reading?.overall === "red"

@@ -9531,6 +9531,7 @@
         <item quantity="other">キャンセル %1$s件</item>
     </plurals>
     <string name="taskChecksCannotReadAll">一部のチェックを取得できません</string>
+    <string name="taskChecksConflict">新しい作業と食い違いあり</string>
     <string name="taskChecksDidNotStart">開始されず</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="other">開始されず %1$s件</item>

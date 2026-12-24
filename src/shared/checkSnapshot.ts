@@ -136,6 +136,13 @@ export const checkSnapshotSchema = z.object({
   /** Why part of this reading could not be obtained, not a sign-out inference. */
   problem: z.string().optional(),
   absenceDeclared: z.boolean(),
+  /**
+   * The host read the pull request as conflicting with its base at this
+   * version (#544, #1757): it cannot merge, and GitHub starts no
+   * `pull_request` workflow while it conflicts, so checks that passed are
+   * not the pull request's whole reading and none may be coming.
+   */
+  conflict: z.literal(true).optional(),
 });
 export type CheckSnapshot = z.infer<typeof checkSnapshotSchema>;
 
@@ -199,6 +206,9 @@ export const CHECKS_ABSENT_WORDS = "no checks";
 export const CHECKS_UNREADABLE_WORDS = "cannot read all checks";
 /** What the checks say when the reading came back incomplete with no reason. */
 export const CHECKS_INCOMPLETE_WORDS = "reading incomplete";
+/** What the checks say of a pull request its host reads as conflicting with its base. */
+// i18n-exempt: the crew's words for a reading; a person reads taskChecksConflict
+export const CHECKS_CONFLICT_WORDS = "conflicts with newer work";
 
 /**
  * Whether a reading shows no check that ran (INF-3915): no check at all, or
@@ -243,6 +253,7 @@ export function checkSnapshotSummary(reading: CheckSnapshot): {
     .map((item) => item.words)
     .join(" · ");
   if (reading.items.length === 0) {
+    if (reading.conflict) return { ...problem, overall: "pending", words, dot: "warn" };
     const absent = reading.absenceDeclared && !incomplete;
     return {
       ...problem,
@@ -253,6 +264,9 @@ export function checkSnapshotSummary(reading: CheckSnapshot): {
   }
   if (reading.items.some((check) => isRedCheckState(check.state)))
     return { ...problem, overall: "red", words, dot: "failed" };
+  // A conflict never reads passed (#544): the checks GitHub could not start
+  // are missing from the reading, and the host would refuse the merge.
+  if (reading.conflict) return { ...problem, overall: "pending", words, dot: "warn" };
   if (incomplete || reading.items.some((check) => check.state === "pending"))
     return {
       ...problem,
@@ -286,7 +300,12 @@ function tallyOf(reading: CheckSnapshot): { words: string; said: SaidPart }[] {
         said: saidPart("taskChecksUnreadable", { problem: reading.problem }),
       }
     : { words: CHECKS_INCOMPLETE_WORDS, said: saidPart("taskChecksIncomplete") };
+  // The conflict leads: it is what holds the change, whatever the checks read.
+  const conflict = reading.conflict
+    ? [{ words: CHECKS_CONFLICT_WORDS, said: saidPart("taskChecksConflict") }]
+    : [];
   if (reading.items.length === 0) {
+    if (conflict.length > 0) return incomplete ? [...conflict, unknown] : conflict;
     if (reading.absenceDeclared && !incomplete)
       return [{ words: CHECKS_ABSENT_WORDS, said: saidPart("taskChecksNone") }];
     if (incomplete) return [unknown];
@@ -307,6 +326,7 @@ function tallyOf(reading: CheckSnapshot): { words: string; said: SaidPart }[] {
     counts.set(word, { count: (known?.count ?? 0) + 1, said: known?.said ?? itemSaid(check) });
   }
   return [
+    ...conflict,
     ...(waiting
       ? [{ words: checksWaitingForBatchWords(), said: saidPart("taskChecksWaitingForBatch") }]
       : []),
@@ -444,6 +464,8 @@ function stateOf(reading: CheckSnapshot): { words: string; said: SaidPart } {
     said: STATE_SAID[state].one(),
   });
   if (overall === "red") return of("failure");
+  if (reading.conflict)
+    return { words: m.taskChecksConflict(), said: saidPart("taskChecksConflict") };
   if (reading.problem)
     return { words: CHECKS_UNREADABLE_WORDS, said: saidPart("taskChecksCannotReadAll") };
   if (reading.items.length === 0) {

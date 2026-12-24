@@ -9531,6 +9531,7 @@
         <item quantity="other">%1$s 项已取消</item>
     </plurals>
     <string name="taskChecksCannotReadAll">无法读取全部检查</string>
+    <string name="taskChecksConflict">与较新的工作有冲突</string>
     <string name="taskChecksDidNotStart">未开始</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="other">%1$s 项未开始</item>

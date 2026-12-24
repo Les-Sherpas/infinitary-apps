@@ -8621,6 +8621,7 @@
 "taskChecksAllowedToFail" = "실패 허용";
 "taskChecksCancelled" = "취소됨";
 "taskChecksCannotReadAll" = "모든 검사를 읽을 수 없음";
+"taskChecksConflict" = "더 새로운 작업과 겹침";
 "taskChecksDidNotStart" = "시작 안 됨";
 "taskChecksError" = "오류";
 "taskChecksFailed" = "실패";

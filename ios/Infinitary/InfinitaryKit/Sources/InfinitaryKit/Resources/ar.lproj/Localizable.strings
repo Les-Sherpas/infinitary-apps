@@ -8619,6 +8619,7 @@
 "taskChecksAllowedToFail" = "مسموح بفشلها";
 "taskChecksCancelled" = "أُلغيت";
 "taskChecksCannotReadAll" = "تعذّرت قراءة كل الفحوصات";
+"taskChecksConflict" = "يتعارض مع عمل أحدث";
 "taskChecksDidNotStart" = "لم يبدأ";
 "taskChecksError" = "خطأ";
 "taskChecksFailed" = "فشلت";

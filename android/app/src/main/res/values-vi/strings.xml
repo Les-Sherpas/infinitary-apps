@@ -9531,6 +9531,7 @@
         <item quantity="other">%1$s đã hủy</item>
     </plurals>
     <string name="taskChecksCannotReadAll">không thể đọc hết các kiểm tra</string>
+    <string name="taskChecksConflict">không khớp với công việc mới hơn</string>
     <string name="taskChecksDidNotStart">chưa khởi chạy</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="other">%1$s chưa khởi chạy</item>

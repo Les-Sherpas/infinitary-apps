@@ -8619,6 +8619,7 @@
 "taskChecksAllowedToFail" = "pode falhar";
 "taskChecksCancelled" = "cancelada";
 "taskChecksCannotReadAll" = "não é possível ler todas as verificações";
+"taskChecksConflict" = "não combina com trabalho mais recente";
 "taskChecksDidNotStart" = "não iniciou";
 "taskChecksError" = "com erro";
 "taskChecksFailed" = "com falha";

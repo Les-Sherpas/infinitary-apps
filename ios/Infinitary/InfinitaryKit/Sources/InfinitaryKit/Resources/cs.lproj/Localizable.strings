@@ -8619,6 +8619,7 @@
 "taskChecksAllowedToFail" = "smí selhat";
 "taskChecksCancelled" = "zrušena";
 "taskChecksCannotReadAll" = "nelze načíst všechny kontroly";
+"taskChecksConflict" = "koliduje s novější prací";
 "taskChecksDidNotStart" = "nespustila se";
 "taskChecksError" = "chyba";
 "taskChecksFailed" = "selhala";

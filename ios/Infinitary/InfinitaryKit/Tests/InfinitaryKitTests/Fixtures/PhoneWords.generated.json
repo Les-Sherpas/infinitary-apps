@@ -8210,6 +8210,7 @@
   {"said":{"m":"taskChecksCancelledCount","a":{"count":2}},"words":"2 cancelled"},
   {"said":{"m":"taskChecksCancelledCount","a":{"count":1234}},"words":"1,234 cancelled"},
   {"said":{"m":"taskChecksCannotReadAll"},"words":"cannot read all checks"},
+  {"said":{"m":"taskChecksConflict"},"words":"conflicts with newer work"},
   {"said":{"m":"taskChecksDidNotStart"},"words":"did not start"},
   {"said":{"m":"taskChecksDidNotStartCount","a":{"count":0}},"words":"0 did not start"},
   {"said":{"m":"taskChecksDidNotStartCount","a":{"count":1}},"words":"1 did not start"},

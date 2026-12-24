@@ -11046,6 +11046,7 @@
         <item quantity="other">أُلغيت: %1$s</item>
     </plurals>
     <string name="taskChecksCannotReadAll">تعذّرت قراءة كل الفحوصات</string>
+    <string name="taskChecksConflict">يتعارض مع عمل أحدث</string>
     <string name="taskChecksDidNotStart">لم يبدأ</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="zero">لم يبدأ: %1$s</item>

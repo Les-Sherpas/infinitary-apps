@@ -8619,6 +8619,7 @@
 "taskChecksAllowedToFail" = "允许失败";
 "taskChecksCancelled" = "已取消";
 "taskChecksCannotReadAll" = "无法读取全部检查";
+"taskChecksConflict" = "与较新的工作有冲突";
 "taskChecksDidNotStart" = "未开始";
 "taskChecksError" = "出错";
 "taskChecksFailed" = "未通过";

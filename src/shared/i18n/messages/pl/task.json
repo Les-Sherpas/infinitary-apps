@@ -35,6 +35,7 @@
     "other": "{count} anulowanej"
   },
   "taskChecksCannotReadAll": "nie można odczytać wszystkich kontroli",
+  "taskChecksConflict": "rozmija się z nowszą pracą",
   "taskChecksDidNotStart": "nie uruchomiła się",
   "taskChecksDidNotStartCount": {
     "plural": "count",
