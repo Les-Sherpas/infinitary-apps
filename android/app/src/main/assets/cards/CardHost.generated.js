@@ -134315,6 +134315,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} min ago`;
     }
   }
+  function recordAgeShortAgo(input2) {
+    const age = input2.age;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل ${age}`;
+      case "cs":
+        return `před ${age}`;
+      case "de":
+        return `vor ${age}`;
+      case "es":
+        return `hace ${age}`;
+      case "fr":
+        return `il y a ${age}`;
+      case "ja":
+        return `${age}前`;
+      case "ko":
+        return `${age} 전`;
+      case "pl":
+        return `${age} temu`;
+      case "pt-BR":
+        return `há ${age}`;
+      case "ru":
+        return `${age} назад`;
+      case "vi":
+        return `${age} trước`;
+      case "zh-Hans":
+        return `${age}前`;
+      case "zh-Hant":
+        return `${age}前`;
+      case "en-XA":
+        return `[${age} áĝö ~~]`;
+      case "ar-XB":
+        return `${age}‮ ago‬`;
+    }
+    return `${age} ago`;
+  }
   function recordAgeShortDays(input2) {
     const days = input2.days;
     switch (currentLanguage()) {
@@ -309009,6 +309045,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary could not record the update's channel, so nothing was installed.`;
   }
+  function updateChecked(input2) {
+    const age = input2.age;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم التحقق قبل ${age}.`;
+      case "cs":
+        return `Zkontrolováno před ${age}.`;
+      case "de":
+        return `Vor ${age} geprüft.`;
+      case "es":
+        return `Comprobado hace ${age}.`;
+      case "fr":
+        return `Vérifié il y a ${age}.`;
+      case "ja":
+        return `${age}前に確認しました。`;
+      case "ko":
+        return `${age} 전에 확인함.`;
+      case "pl":
+        return `Sprawdzono ${age} temu.`;
+      case "pt-BR":
+        return `Verificado há ${age}.`;
+      case "ru":
+        return `Проверено ${age} назад.`;
+      case "vi":
+        return `Đã kiểm tra ${age} trước.`;
+      case "zh-Hans":
+        return `${age}前已检查。`;
+      case "zh-Hant":
+        return `${age}前已檢查。`;
+      case "en-XA":
+        return `[Çĥéçķéð ${age} áĝö. ~~~~~]`;
+      case "ar-XB":
+        return `‮Checked ‬${age}‮ ago.‬`;
+    }
+    return `Checked ${age} ago.`;
+  }
+  function updateCheckedNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم التحقق الآن.`;
+      case "cs":
+        return `Zkontrolováno právě teď.`;
+      case "de":
+        return `Gerade geprüft.`;
+      case "es":
+        return `Comprobado ahora mismo.`;
+      case "fr":
+        return `Vérifié à l’instant.`;
+      case "ja":
+        return `たった今確認しました。`;
+      case "ko":
+        return `방금 확인함.`;
+      case "pl":
+        return `Sprawdzono przed chwilą.`;
+      case "pt-BR":
+        return `Verificado agora mesmo.`;
+      case "ru":
+        return `Проверено только что.`;
+      case "vi":
+        return `Vừa kiểm tra xong.`;
+      case "zh-Hans":
+        return `刚刚已检查。`;
+      case "zh-Hant":
+        return `剛剛已檢查。`;
+      case "en-XA":
+        return `[Çĥéçķéð ĵûšţ ñöŵ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Checked just now.‬`;
+    }
+    return `Checked just now.`;
+  }
   function updateDownloadChecksum() {
     switch (currentLanguage()) {
       case "ar":
@@ -319070,6 +319177,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordAgeHours,
     recordAgeJustNow,
     recordAgeMinutes,
+    recordAgeShortAgo,
     recordAgeShortDays,
     recordAgeShortHours,
     recordAgeShortMinutes,
@@ -323621,6 +323729,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     updateAlreadyInstalling,
     updateCaskFailed,
     updateChannelNotRecorded,
+    updateChecked,
+    updateCheckedNow,
     updateDownloadChecksum,
     updateDownloadNoWrite,
     updateDownloadRefused,
@@ -327113,6 +327223,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordAgeHours": ["count"],
     "recordAgeJustNow": [],
     "recordAgeMinutes": ["count"],
+    "recordAgeShortAgo": ["age"],
     "recordAgeShortDays": ["days"],
     "recordAgeShortHours": ["hours"],
     "recordAgeShortMinutes": ["minutes"],
@@ -331664,6 +331775,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "updateAlreadyInstalling": [],
     "updateCaskFailed": ["command"],
     "updateChannelNotRecorded": [],
+    "updateChecked": ["age"],
+    "updateCheckedNow": [],
     "updateDownloadChecksum": [],
     "updateDownloadNoWrite": ["folder"],
     "updateDownloadRefused": ["status"],
