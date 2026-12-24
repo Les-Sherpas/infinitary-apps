@@ -3,7 +3,6 @@ import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { presentationCommitMessage } from "../../src/core/forge";
-import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
 import { MERGE_NOT_NOW_WORDS, MERGE_WORDS } from "../../src/shared/vocabulary";
@@ -506,10 +505,11 @@ test("an outside pull request approved on its saved-story card merges at the cre
     // One refused request and one accepted: never a merge sent twice.
     expect(github.mergeRequests()).toHaveLength(2);
     expect(github.comments(number).map((comment) => comment.id)).toEqual([story?.id]);
+    // The one card the task ever showed is the one clicked: no second ask.
     const cards = readSavedData(userDataDir, (savedDb) =>
-      new CardStore(savedDb).forTask(taskId).map((shown) => shown.title),
+      savedDb.prepare("SELECT title FROM cards WHERE task_id = ?").all(taskId),
     );
-    expect(cards).toEqual([CONTRIBUTOR_STORY_TITLE]);
+    expect(cards).toEqual([{ title: CONTRIBUTOR_STORY_TITLE }]);
     writeFileSync(
       test.info().outputPath("outside-update.json"),
       JSON.stringify(
