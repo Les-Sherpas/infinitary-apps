@@ -108,6 +108,20 @@
   "settingsAutomationClockHere": "Đồng hồ của máy tính này",
   "settingsAutomationClockThere": "Đồng hồ trên {where}",
   "settingsAutomationComesWith": "Đi kèm {runbook}",
+  "settingsAutomationCost": "Chi phí",
+  "settingsAutomationCostDay": {
+    "plural": "count",
+    "other": "Chạy khoảng {count} lần mỗi ngày. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi."
+  },
+  "settingsAutomationCostOnce": "Chạy một lần, là một lượt của thuyền phó.",
+  "settingsAutomationCostWatch": {
+    "plural": "count",
+    "other": "Kiểm tra mỗi {count} phút mà không tốn hạn mức của bạn. Mỗi thay đổi là một lượt của thuyền phó, tối đa {perHour} lượt mỗi giờ."
+  },
+  "settingsAutomationCostWeek": {
+    "plural": "count",
+    "other": "Chạy khoảng {count} lần mỗi tuần. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi."
+  },
   "settingsAutomationDateAndTime": "Ngày và giờ",
   "settingsAutomationDelete": "Xóa",
   "settingsAutomationDeleteForGood": "Xóa vĩnh viễn",

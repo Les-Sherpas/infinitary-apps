@@ -5016,6 +5016,8 @@
 "settingsAutomationClockHere" = "このコンピューターの時計";
 "settingsAutomationClockThere" = "%1$@ の時計";
 "settingsAutomationComesWith" = "「%1$@」に付属";
+"settingsAutomationCost" = "コスト";
+"settingsAutomationCostOnce" = "1回だけ実行します。一等航海士の1ターンです。";
 "settingsAutomationDateAndTime" = "日付と時刻";
 "settingsAutomationDelete" = "削除";
 "settingsAutomationDeleteForGood" = "完全に削除";

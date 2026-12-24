@@ -5649,6 +5649,17 @@
     <string name="settingsAutomationClockHere">Đồng hồ của máy tính này</string>
     <string name="settingsAutomationClockThere">Đồng hồ trên %1$s</string>
     <string name="settingsAutomationComesWith">Đi kèm %1$s</string>
+    <string name="settingsAutomationCost">Chi phí</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="other">Chạy khoảng %1$s lần mỗi ngày. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi.</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">Chạy một lần, là một lượt của thuyền phó.</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="other">Kiểm tra mỗi %1$s phút mà không tốn hạn mức của bạn. Mỗi thay đổi là một lượt của thuyền phó, tối đa %2$s lượt mỗi giờ.</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="other">Chạy khoảng %1$s lần mỗi tuần. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi.</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">Ngày và giờ</string>
     <string name="settingsAutomationDelete">Xóa</string>
     <string name="settingsAutomationDeleteForGood">Xóa vĩnh viễn</string>

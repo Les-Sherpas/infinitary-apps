@@ -9523,6 +9523,473 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The clock on ${where}`;
   }
+  function settingsAutomationCost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التكلفة`;
+      case "cs":
+        return `Cena`;
+      case "de":
+        return `Kosten`;
+      case "es":
+        return `Costo`;
+      case "fr":
+        return `Coût`;
+      case "ja":
+        return `コスト`;
+      case "ko":
+        return `비용`;
+      case "pl":
+        return `Koszt`;
+      case "pt-BR":
+        return `Custo`;
+      case "ru":
+        return `Стоимость`;
+      case "vi":
+        return `Chi phí`;
+      case "zh-Hans":
+        return `成本`;
+      case "zh-Hant":
+        return `成本`;
+      case "en-XA":
+        return `[Çöšţ ~~]`;
+      case "ar-XB":
+        return `‮Cost‬`;
+    }
+    return `Cost`;
+  }
+  function settingsAutomationCostDay(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `يعمل نحو ${count} مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+          case "one":
+            return `يعمل نحو مرة واحدة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+          case "two":
+            return `يعمل نحو مرتين في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+          case "few":
+            return `يعمل نحو ${count} مرات في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+          case "many":
+            return `يعمل نحو ${count} مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+          default:
+            return `يعمل نحو ${count} مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Běží asi jednou denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+          case "few":
+            return `Běží asi ${count}krát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+          case "many":
+            return `Běží asi ${count}krát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+          default:
+            return `Běží asi ${count}krát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Läuft etwa einmal am Tag. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.`;
+          default:
+            return `Läuft etwa ${count}-mal am Tag. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Se ejecuta una vez al día, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+          case "many":
+            return `Se ejecuta unas ${count} de veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+          default:
+            return `Se ejecuta unas ${count} veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `S’exécute environ une fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+          case "many":
+            return `S’exécute environ ${count} fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+          default:
+            return `S’exécute environ ${count} fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `1日に約${count}回実行します。何も変わっていなくても、実行のたびに一等航海士の1ターンになります。`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `하루에 약 ${count}번 실행돼요. 바뀐 게 없어도 실행할 때마다 일등항해사의 차례 한 번이에요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Uruchamia się mniej więcej raz dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+          case "few":
+            return `Uruchamia się około ${count} razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+          case "many":
+            return `Uruchamia się około ${count} razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+          default:
+            return `Uruchamia się około ${count} razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Executa cerca de uma vez por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+          case "many":
+            return `Executa cerca de ${count} vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+          default:
+            return `Executa cerca de ${count} vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Запускается примерно ${count} раз в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+          case "few":
+            return `Запускается примерно ${count} раза в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+          case "many":
+            return `Запускается примерно ${count} раз в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+          default:
+            return `Запускается примерно ${count} раза в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `Chạy khoảng ${count} lần mỗi ngày. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `每天约运行 ${count} 次。即使没有变化，每次运行也是大副的一轮。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `每天約執行 ${count} 次。即使沒有變化，每次執行也是大副的一輪。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[Ŕûñš áƀöûţ öñçé á ðáý. Éáçĥ ŕûñ îš á ƒîŕšţ ɱáţé ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ŕûñš áƀöûţ ${count} ţîɱéš á ðáý. Éáçĥ ŕûñ îš á ƒîŕšţ ɱáţé ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮Runs about once a day. Each run is a first mate turn, even when nothing changed.‬`;
+          default:
+            return `‮Runs about ‬${count}‮ times a day. Each run is a first mate turn, even when nothing changed.‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `Runs about once a day. Each run is a first mate turn, even when nothing changed.`;
+      default:
+        return `Runs about ${count} times a day. Each run is a first mate turn, even when nothing changed.`;
+    }
+  }
+  function settingsAutomationCostOnce() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل مرة واحدة، في جولة واحدة لنائب القبطان.`;
+      case "cs":
+        return `Proběhne jednou, jako jedno kolo vašeho prvního důstojníka.`;
+      case "de":
+        return `Läuft einmal, als ein Durchgang deines ersten Offiziers.`;
+      case "es":
+        return `Se ejecuta una vez, como un turno de tu primer oficial.`;
+      case "fr":
+        return `S’exécute une fois, soit un tour de votre second.`;
+      case "ja":
+        return `1回だけ実行します。一等航海士の1ターンです。`;
+      case "ko":
+        return `한 번 실행돼요. 일등항해사의 차례 한 번이에요.`;
+      case "pl":
+        return `Uruchamia się raz, jako jedna tura pierwszego oficera.`;
+      case "pt-BR":
+        return `Executa uma vez, como um turno do seu imediato.`;
+      case "ru":
+        return `Запускается один раз — это один ход старпома.`;
+      case "vi":
+        return `Chạy một lần, là một lượt của thuyền phó.`;
+      case "zh-Hans":
+        return `运行一次，即大副的一轮。`;
+      case "zh-Hant":
+        return `執行一次，即大副的一輪。`;
+      case "en-XA":
+        return `[Ŕûñš öñçé, áš öñé ƒîŕšţ ɱáţé ţûŕñ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runs once, as one first mate turn.‬`;
+    }
+    return `Runs once, as one first mate turn.`;
+  }
+  function settingsAutomationCostWatch(input) {
+    const count = formatNumber(input.count);
+    const perHour = input.perHour;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `يتحقق كل ${count} دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+          case "one":
+            return `يتحقق كل دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+          case "two":
+            return `يتحقق كل دقيقتين دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+          case "few":
+            return `يتحقق كل ${count} دقائق دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+          case "many":
+            return `يتحقق كل ${count} دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+          default:
+            return `يتحقق كل ${count} دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى ${perHour} في الساعة.`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Kontroluje každou minutu a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš ${perHour} za hodinu.`;
+          case "few":
+            return `Kontroluje každé ${count} minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš ${perHour} za hodinu.`;
+          case "many":
+            return `Kontroluje každých ${count} minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš ${perHour} za hodinu.`;
+          default:
+            return `Kontroluje každých ${count} minut a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš ${perHour} za hodinu.`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Schaut jede Minute nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines ersten Offiziers, höchstens ${perHour} pro Stunde.`;
+          default:
+            return `Schaut alle ${count} Minuten nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines ersten Offiziers, höchstens ${perHour} pro Stunde.`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Revisa cada minuto sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo ${perHour} por hora.`;
+          case "many":
+            return `Revisa cada ${count} de minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo ${perHour} por hora.`;
+          default:
+            return `Revisa cada ${count} minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo ${perHour} por hora.`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Vérifie chaque minute sans entamer votre quota. Chaque changement est un tour de votre second, ${perHour} par heure au plus.`;
+          case "many":
+            return `Vérifie toutes les ${count} minutes sans entamer votre quota. Chaque changement est un tour de votre second, ${perHour} par heure au plus.`;
+          default:
+            return `Vérifie toutes les ${count} minutes sans entamer votre quota. Chaque changement est un tour de votre second, ${perHour} par heure au plus.`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}分ごとに確認し、利用枠は使いません。変化があるたびに一等航海士の1ターンになり、1時間に最大${perHour}回です。`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}분마다 확인하고 사용 한도는 쓰지 않아요. 바뀔 때마다 일등항해사의 차례 한 번이며, 한 시간에 최대 ${perHour}번이에요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Sprawdza co minutę i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej ${perHour} na godzinę.`;
+          case "few":
+            return `Sprawdza co ${count} minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej ${perHour} na godzinę.`;
+          case "many":
+            return `Sprawdza co ${count} minut i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej ${perHour} na godzinę.`;
+          default:
+            return `Sprawdza co ${count} minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej ${perHour} na godzinę.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Verifica a cada minuto sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo ${perHour} por hora.`;
+          case "many":
+            return `Verifica a cada ${count} minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo ${perHour} por hora.`;
+          default:
+            return `Verifica a cada ${count} minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo ${perHour} por hora.`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Проверяет раз в ${count} минуту, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше ${perHour} в час.`;
+          case "few":
+            return `Проверяет раз в ${count} минуты, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше ${perHour} в час.`;
+          case "many":
+            return `Проверяет раз в ${count} минут, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше ${perHour} в час.`;
+          default:
+            return `Проверяет раз в ${count} минуты, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше ${perHour} в час.`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `Kiểm tra mỗi ${count} phút mà không tốn hạn mức của bạn. Mỗi thay đổi là một lượt của thuyền phó, tối đa ${perHour} lượt mỗi giờ.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `每 ${count} 分钟查看一次，不占用你的额度。每次变化是大副的一轮，每小时最多 ${perHour} 轮。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `每 ${count} 分鐘查看一次，不佔用你的額度。每次變化是大副的一輪，每小時最多 ${perHour} 輪。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[Ļööķš éṽéŕý ɱîñûţé áţ ñö çöšţ ţö ýöûŕ þļáñ. Éáçĥ çĥáñĝé îš öñé ƒîŕšţ ɱáţé ţûŕñ, áţ ɱöšţ ${perHour} áñ ĥöûŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ļööķš éṽéŕý ${count} ɱîñûţéš áţ ñö çöšţ ţö ýöûŕ þļáñ. Éáçĥ çĥáñĝé îš öñé ƒîŕšţ ɱáţé ţûŕñ, áţ ɱöšţ ${perHour} áñ ĥöûŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮Looks every minute at no cost to your plan. Each change is one first mate turn, at most ‬${perHour}‮ an hour.‬`;
+          default:
+            return `‮Looks every ‬${count}‮ minutes at no cost to your plan. Each change is one first mate turn, at most ‬${perHour}‮ an hour.‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `Looks every minute at no cost to your plan. Each change is one first mate turn, at most ${perHour} an hour.`;
+      default:
+        return `Looks every ${count} minutes at no cost to your plan. Each change is one first mate turn, at most ${perHour} an hour.`;
+    }
+  }
+  function settingsAutomationCostWeek(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `يعمل نحو ${count} مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+          case "one":
+            return `يعمل نحو مرة واحدة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+          case "two":
+            return `يعمل نحو مرتين في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+          case "few":
+            return `يعمل نحو ${count} مرات في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+          case "many":
+            return `يعمل نحو ${count} مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+          default:
+            return `يعمل نحو ${count} مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.`;
+        }
+      case "cs":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Běží asi jednou týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+          case "few":
+            return `Běží asi ${count}krát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+          case "many":
+            return `Běží asi ${count}krát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+          default:
+            return `Běží asi ${count}krát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Läuft etwa einmal pro Woche. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.`;
+          default:
+            return `Läuft etwa ${count}-mal pro Woche. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Se ejecuta una vez por semana, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+          case "many":
+            return `Se ejecuta unas ${count} de veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+          default:
+            return `Se ejecuta unas ${count} veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `S’exécute environ une fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+          case "many":
+            return `S’exécute environ ${count} fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+          default:
+            return `S’exécute environ ${count} fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `週に約${count}回実行します。何も変わっていなくても、実行のたびに一等航海士の1ターンになります。`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `일주일에 약 ${count}번 실행돼요. 바뀐 게 없어도 실행할 때마다 일등항해사의 차례 한 번이에요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Uruchamia się mniej więcej raz w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+          case "few":
+            return `Uruchamia się około ${count} razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+          case "many":
+            return `Uruchamia się około ${count} razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+          default:
+            return `Uruchamia się około ${count} razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Executa cerca de uma vez por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+          case "many":
+            return `Executa cerca de ${count} vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+          default:
+            return `Executa cerca de ${count} vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Запускается примерно ${count} раз в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+          case "few":
+            return `Запускается примерно ${count} раза в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+          case "many":
+            return `Запускается примерно ${count} раз в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+          default:
+            return `Запускается примерно ${count} раза в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `Chạy khoảng ${count} lần mỗi tuần. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `每周约运行 ${count} 次。即使没有变化，每次运行也是大副的一轮。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `每週約執行 ${count} 次。即使沒有變化，每次執行也是大副的一輪。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[Ŕûñš áƀöûţ öñçé á ŵééķ. Éáçĥ ŕûñ îš á ƒîŕšţ ɱáţé ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ŕûñš áƀöûţ ${count} ţîɱéš á ŵééķ. Éáçĥ ŕûñ îš á ƒîŕšţ ɱáţé ţûŕñ, éṽéñ ŵĥéñ ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮Runs about once a week. Each run is a first mate turn, even when nothing changed.‬`;
+          default:
+            return `‮Runs about ‬${count}‮ times a week. Each run is a first mate turn, even when nothing changed.‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `Runs about once a week. Each run is a first mate turn, even when nothing changed.`;
+      default:
+        return `Runs about ${count} times a week. Each run is a first mate turn, even when nothing changed.`;
+    }
+  }
   function settingsAutomationDeliveryCancelled() {
     switch (currentLanguage()) {
       case "ar":
@@ -31271,6 +31738,31 @@ ${events}` : prompt;
     const time2 = formatTime(device.asOf, { hour: "2-digit", minute: "2-digit" });
     return `${away} · ${settingsDevicesSignInsAsOf({ time: time2 })}`;
   }
+  const ANSWER_CHANGED = "answer_changed";
+  const WATCH_WAIT_RUNS_AN_HOUR = 4;
+  function automationCostWords(spec, listened) {
+    if (spec.kind === "once") return settingsAutomationCostOnce();
+    if (spec.kind === "event") {
+      if (spec.event !== ANSWER_CHANGED || !listened) return null;
+      const every = Math.max(1, listened.every);
+      const looks = Math.max(1, Math.floor(60 / every));
+      const perHour = (spec.filter?.burst ?? "wait-15") === "every" ? looks : Math.min(WATCH_WAIT_RUNS_AN_HOUR, looks);
+      return settingsAutomationCostWatch({ count: every, perHour: formatNumber(perHour) });
+    }
+    if (spec.kind === "weekly") {
+      return settingsAutomationCostWeek({
+        count: spec.days.length * automationTimes(spec).length
+      });
+    }
+    if (spec.kind === "daily") {
+      return settingsAutomationCostDay({ count: automationTimes(spec).length });
+    }
+    if (spec.minutes <= 24 * 60) {
+      return settingsAutomationCostDay({ count: Math.round(24 * 60 / spec.minutes) });
+    }
+    const perWeek = Math.round(7 * 24 * 60 / spec.minutes);
+    return perWeek >= 1 ? settingsAutomationCostWeek({ count: perWeek }) : null;
+  }
   function hereZone() {
     return Intl.DateTimeFormat().resolvedOptions().timeZone;
   }
@@ -31429,6 +31921,7 @@ ${events}` : prompt;
   }
   function reviewFacts(review, projects, where, { zoneNote: withZoneNote = false } = {}) {
     const { spec, listened } = review;
+    const cost = automationCostWords(spec, listened);
     const zone = automationZoneOf(spec);
     const next = review.dates.map((at) => automationDateWords(at, zone));
     const zoneFact = () => {
@@ -31453,11 +31946,12 @@ ${events}` : prompt;
       }) : [],
       ...spec.kind === "event" && spec.waitsFor ? [{ term: automationWaitsFor(), value: `${spec.waitsFor}. ${automationWaitsForNote()}` }] : [],
       { term: settingsAutomationProject(), value: ruleProjectWords(review.projectId, projects) },
-      spec.kind === "event" ? { term: settingsAutomationRuns(), value: eventRunsWords(listened?.every) } : {
+      spec.kind === "event" ? { term: settingsAutomationRuns(), value: cost ?? eventRunsWords(listened?.every) } : {
         term: spec.kind === "once" ? settingsAutomationRuns() : settingsAutomationNextRuns(),
         value: next.length === 0 ? settingsAutomationPassed() : next.join(" · "),
         ...next.length > 1 ? { lines: next } : {}
       },
+      ...spec.kind !== "event" && cost ? [{ term: settingsAutomationCost(), value: cost }] : [],
       { term: settingsAutomationFirstMateGets(), value: review.prompt, prompt: true },
       {
         term: settingsAutomationWhatItSends(),

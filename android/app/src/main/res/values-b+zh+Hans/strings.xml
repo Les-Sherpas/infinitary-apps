@@ -5649,6 +5649,17 @@
     <string name="settingsAutomationClockHere">这台电脑的时钟</string>
     <string name="settingsAutomationClockThere">%1$s 上的时钟</string>
     <string name="settingsAutomationComesWith">随 %1$s 提供</string>
+    <string name="settingsAutomationCost">成本</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="other">每天约运行 %1$s 次。即使没有变化，每次运行也是大副的一轮。</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">运行一次，即大副的一轮。</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="other">每 %1$s 分钟查看一次，不占用你的额度。每次变化是大副的一轮，每小时最多 %2$s 轮。</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="other">每周约运行 %1$s 次。即使没有变化，每次运行也是大副的一轮。</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">日期和时间</string>
     <string name="settingsAutomationDelete">删除</string>
     <string name="settingsAutomationDeleteForGood">永久删除</string>

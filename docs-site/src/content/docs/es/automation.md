@@ -7,9 +7,9 @@ source:
   "#make-an-automation":
     "668d20d1c7ca55d1"
   "#when-it-runs":
-    "ea93e138e9c5a831"
+    "c772938584093486"
   "#turn-it-on":
-    "daad71929ed133a3"
+    "9512d0298783cfe8"
   "#pause-change-or-delete":
     "2bb971b7ffeb666a"
   "#automations-from-a-projects-files":
@@ -76,6 +76,11 @@ No se envía nada.
 
 **Su respuesta cambia** vigila una lectura de algo que conectaste, como una ruta de GitHub, una herramienta de un servidor MCP o una lectura de Google, y se ejecuta solo cuando su respuesta difiere de la última vez que miró. Cada ejecución lista las líneas añadidas y cuántas desaparecieron. **Avisar cuando** elige cualquier cambio o solo líneas nuevas, y **Tras una ejecución** espera 15 minutos antes de volver a mirar o avisa de cada cambio. Infinitary mira cada minuto en GitHub y GitLab y cada 5 minutos en Bitbucket y Google, y espera lo que el servicio pida. Una lectura que te pregunta antes solo se hace cuando activas la automatización.
 
+En **Cuándo**, Infinitary dice cuánto cuesta una automatización.
+Cada ejecución de **Se repite**, **Todos los días**, **Los días elegidos** o **Una vez** es un turno de tu primer oficial, aunque nada haya cambiado: cada 15 minutos son unos 96 turnos al día.
+Una automatización con **Su respuesta cambia** revisa sin gastar tu cuota, y solo un cambio es un turno, como máximo 4 por hora con **Esperar 15 minutos**.
+Para enterarte de algo antes que cada 15 minutos, vigila su respuesta en lugar de repetir una revisión.
+
 Una automatización diaria o semanal conserva la **Zona horaria** que elijas, así que se ejecuta a la misma hora dondequiera que esté tu computadora.
 
 Cada botón de **Insertar** bajo la indicación pone un dato en ella, como la hora para la que estaba prevista.
@@ -91,6 +96,7 @@ Cuando eliges **Activar…**, la página muestra lo que pasará antes de que se 
 - cuándo se ejecuta y en qué zona horaria,
 - el proyecto y la indicación exactamente como los recibe tu primer oficial,
 - las próximas veces que se ejecuta,
+- cuánto cuesta en turnos de tu primer oficial,
 - lo que envía: la indicación y sus datos de programación van a tu suscripción de IA y se quedan en la conversación de tu primer oficial, y nada más obtiene acceso nuevo,
 - qué pasa con una hora perdida.
 

@@ -5016,6 +5016,8 @@
 "settingsAutomationClockHere" = "Hodiny tohoto počítače";
 "settingsAutomationClockThere" = "Hodiny počítače %1$@";
 "settingsAutomationComesWith" = "Dodává ji postup %1$@";
+"settingsAutomationCost" = "Cena";
+"settingsAutomationCostOnce" = "Proběhne jednou, jako jedno kolo vašeho prvního důstojníka.";
 "settingsAutomationDateAndTime" = "Datum a čas";
 "settingsAutomationDelete" = "Smazat";
 "settingsAutomationDeleteForGood" = "Trvale smazat";

@@ -6699,6 +6699,32 @@
     <string name="settingsAutomationClockHere">ساعة هذا الحاسوب</string>
     <string name="settingsAutomationClockThere">ساعة %1$s</string>
     <string name="settingsAutomationComesWith">يأتي مع %1$s</string>
+    <string name="settingsAutomationCost">التكلفة</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="zero">يعمل نحو %1$s مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+        <item quantity="one">يعمل نحو مرة واحدة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+        <item quantity="two">يعمل نحو مرتين في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+        <item quantity="few">يعمل نحو %1$s مرات في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+        <item quantity="many">يعمل نحو %1$s مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+        <item quantity="other">يعمل نحو %1$s مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">يعمل مرة واحدة، في جولة واحدة لنائب القبطان.</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="zero">يتحقق كل %1$s دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$s في الساعة.</item>
+        <item quantity="one">يتحقق كل دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$s في الساعة.</item>
+        <item quantity="two">يتحقق كل دقيقتين دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$s في الساعة.</item>
+        <item quantity="few">يتحقق كل %1$s دقائق دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$s في الساعة.</item>
+        <item quantity="many">يتحقق كل %1$s دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$s في الساعة.</item>
+        <item quantity="other">يتحقق كل %1$s دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$s في الساعة.</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="zero">يعمل نحو %1$s مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+        <item quantity="one">يعمل نحو مرة واحدة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+        <item quantity="two">يعمل نحو مرتين في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+        <item quantity="few">يعمل نحو %1$s مرات في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+        <item quantity="many">يعمل نحو %1$s مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+        <item quantity="other">يعمل نحو %1$s مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">التاريخ والوقت</string>
     <string name="settingsAutomationDelete">حذف</string>
     <string name="settingsAutomationDeleteForGood">حذف نهائي</string>

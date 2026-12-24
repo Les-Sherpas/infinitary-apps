@@ -108,6 +108,20 @@
   "settingsAutomationClockHere": "このコンピューターの時計",
   "settingsAutomationClockThere": "{where} の時計",
   "settingsAutomationComesWith": "「{runbook}」に付属",
+  "settingsAutomationCost": "コスト",
+  "settingsAutomationCostDay": {
+    "plural": "count",
+    "other": "1日に約{count}回実行します。何も変わっていなくても、実行のたびに一等航海士の1ターンになります。"
+  },
+  "settingsAutomationCostOnce": "1回だけ実行します。一等航海士の1ターンです。",
+  "settingsAutomationCostWatch": {
+    "plural": "count",
+    "other": "{count}分ごとに確認し、利用枠は使いません。変化があるたびに一等航海士の1ターンになり、1時間に最大{perHour}回です。"
+  },
+  "settingsAutomationCostWeek": {
+    "plural": "count",
+    "other": "週に約{count}回実行します。何も変わっていなくても、実行のたびに一等航海士の1ターンになります。"
+  },
   "settingsAutomationDateAndTime": "日付と時刻",
   "settingsAutomationDelete": "削除",
   "settingsAutomationDeleteForGood": "完全に削除",

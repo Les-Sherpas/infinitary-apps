@@ -5859,6 +5859,20 @@
     <string name="settingsAutomationClockHere">Die Uhr dieses Computers</string>
     <string name="settingsAutomationClockThere">Die Uhr auf %1$s</string>
     <string name="settingsAutomationComesWith">Gehört zu %1$s</string>
+    <string name="settingsAutomationCost">Kosten</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="one">Läuft etwa einmal am Tag. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.</item>
+        <item quantity="other">Läuft etwa %1$s-mal am Tag. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">Läuft einmal, als ein Durchgang deines ersten Offiziers.</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="one">Schaut jede Minute nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines ersten Offiziers, höchstens %2$s pro Stunde.</item>
+        <item quantity="other">Schaut alle %1$s Minuten nach, ohne dein Kontingent zu belasten. Jede Änderung ist ein Durchgang deines ersten Offiziers, höchstens %2$s pro Stunde.</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="one">Läuft etwa einmal pro Woche. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.</item>
+        <item quantity="other">Läuft etwa %1$s-mal pro Woche. Jeder Lauf ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat.</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">Datum und Uhrzeit</string>
     <string name="settingsAutomationDelete">Löschen</string>
     <string name="settingsAutomationDeleteForGood">Endgültig löschen</string>

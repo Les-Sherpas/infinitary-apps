@@ -19,7 +19,6 @@ import { focusWithRing } from "../design/focus";
 import { FileRulePending, FileRuleSource } from "./AutomationFileRule";
 import { WatchPreview } from "./AutomationWatchPreview";
 import {
-  ANSWER_CHANGED,
   Facts,
   FIELD_STYLE,
   LABEL_STYLE,
@@ -32,7 +31,9 @@ import {
   useWhere,
 } from "./automationParts";
 import {
+  ANSWER_CHANGED,
   AUTOMATION_MIN_MINUTES,
+  automationCostWords,
   eventRunsWords,
   hereZone,
   knownZones,
@@ -275,7 +276,7 @@ export function AutomationSetup({
     typeof spec === "string"
       ? spec
       : spec.kind === "event"
-        ? eventRunsWords(listened?.every)
+        ? (automationCostWords(spec, listened) ?? eventRunsWords(listened?.every))
         : shownDates === null
           ? ""
           : shown?.refused
@@ -287,6 +288,11 @@ export function AutomationSetup({
                     .map((at) => automationDateWords(at, automationZoneOf(spec)))
                     .join(" · "),
                 });
+  // A clock rule's cost sits under its next runs; a watch's is its caption.
+  const cost =
+    typeof spec === "string" || spec.kind === "event" || shown?.refused
+      ? null
+      : automationCostWords(spec, listened);
   const calendar = form.kind === "daily" || form.kind === "weekly";
   return (
     <form
@@ -361,6 +367,7 @@ export function AutomationSetup({
           where={where}
           calendar={calendar}
           caption={caption}
+          cost={cost}
         />
         <div style={FIELD_STYLE}>
           <label htmlFor="automation-prompt" style={LABEL_STYLE}>
@@ -521,7 +528,8 @@ function DeleteForGood({
 /**
  * When, as one group: the kind and its parameters on one line with the time
  * zone, the weekdays, an event's filters and Only if, and one caption that
- * says what is missing, else the next runs, else how often Infinitary looks.
+ * says what is missing, else the next runs, else how often Infinitary looks,
+ * with a clock rule's first mate turns under it.
  */
 function When({
   form,
@@ -532,6 +540,7 @@ function When({
   where,
   calendar,
   caption,
+  cost,
 }: {
   form: RuleForm;
   setForm: (form: RuleForm) => void;
@@ -541,6 +550,7 @@ function When({
   where: string | null;
   calendar: boolean;
   caption: string;
+  cost: string | null;
 }) {
   return (
     <fieldset
@@ -717,6 +727,11 @@ function When({
       <span data-automation-when-caption aria-live="polite" style={NOTE_STYLE}>
         {caption}
       </span>
+      {cost && (
+        <span data-automation-when-cost aria-live="polite" style={NOTE_STYLE}>
+          {cost}
+        </span>
+      )}
     </fieldset>
   );
 }

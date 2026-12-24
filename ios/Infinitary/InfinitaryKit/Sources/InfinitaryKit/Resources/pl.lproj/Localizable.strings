@@ -5016,6 +5016,8 @@
 "settingsAutomationClockHere" = "Zegar tego komputera";
 "settingsAutomationClockThere" = "Zegar komputera %1$@";
 "settingsAutomationComesWith" = "Część procedury %1$@";
+"settingsAutomationCost" = "Koszt";
+"settingsAutomationCostOnce" = "Uruchamia się raz, jako jedna tura pierwszego oficera.";
 "settingsAutomationDateAndTime" = "Data i godzina";
 "settingsAutomationDelete" = "Usuń";
 "settingsAutomationDeleteForGood" = "Usuń trwale";

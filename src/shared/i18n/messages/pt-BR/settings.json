@@ -112,6 +112,26 @@
   "settingsAutomationClockHere": "O relógio deste computador",
   "settingsAutomationClockThere": "O relógio de {where}",
   "settingsAutomationComesWith": "Vem com {runbook}",
+  "settingsAutomationCost": "Custo",
+  "settingsAutomationCostDay": {
+    "plural": "count",
+    "one": "Executa cerca de uma vez por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.",
+    "many": "Executa cerca de {count} vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou.",
+    "other": "Executa cerca de {count} vezes por dia. Cada execução é um turno do seu imediato, mesmo quando nada mudou."
+  },
+  "settingsAutomationCostOnce": "Executa uma vez, como um turno do seu imediato.",
+  "settingsAutomationCostWatch": {
+    "plural": "count",
+    "one": "Verifica a cada minuto sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo {perHour} por hora.",
+    "many": "Verifica a cada {count} minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo {perHour} por hora.",
+    "other": "Verifica a cada {count} minutos sem gastar seu limite. Cada mudança é um turno do seu imediato, no máximo {perHour} por hora."
+  },
+  "settingsAutomationCostWeek": {
+    "plural": "count",
+    "one": "Executa cerca de uma vez por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.",
+    "many": "Executa cerca de {count} vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou.",
+    "other": "Executa cerca de {count} vezes por semana. Cada execução é um turno do seu imediato, mesmo quando nada mudou."
+  },
   "settingsAutomationDateAndTime": "Data e horário",
   "settingsAutomationDelete": "Excluir",
   "settingsAutomationDeleteForGood": "Excluir de vez",

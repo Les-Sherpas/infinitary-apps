@@ -5859,6 +5859,20 @@
     <string name="settingsAutomationClockHere">This computer\'s clock</string>
     <string name="settingsAutomationClockThere">The clock on %1$s</string>
     <string name="settingsAutomationComesWith">Comes with %1$s</string>
+    <string name="settingsAutomationCost">Cost</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="one">Runs about once a day. Each run is a first mate turn, even when nothing changed.</item>
+        <item quantity="other">Runs about %1$s times a day. Each run is a first mate turn, even when nothing changed.</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">Runs once, as one first mate turn.</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="one">Looks every minute at no cost to your plan. Each change is one first mate turn, at most %2$s an hour.</item>
+        <item quantity="other">Looks every %1$s minutes at no cost to your plan. Each change is one first mate turn, at most %2$s an hour.</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="one">Runs about once a week. Each run is a first mate turn, even when nothing changed.</item>
+        <item quantity="other">Runs about %1$s times a week. Each run is a first mate turn, even when nothing changed.</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">Date and time</string>
     <string name="settingsAutomationDelete">Delete</string>
     <string name="settingsAutomationDeleteForGood">Delete for good</string>

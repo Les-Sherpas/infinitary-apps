@@ -5016,6 +5016,8 @@
 "settingsAutomationClockHere" = "O relógio deste computador";
 "settingsAutomationClockThere" = "O relógio de %1$@";
 "settingsAutomationComesWith" = "Vem com %1$@";
+"settingsAutomationCost" = "Custo";
+"settingsAutomationCostOnce" = "Executa uma vez, como um turno do seu imediato.";
 "settingsAutomationDateAndTime" = "Data e horário";
 "settingsAutomationDelete" = "Excluir";
 "settingsAutomationDeleteForGood" = "Excluir de vez";

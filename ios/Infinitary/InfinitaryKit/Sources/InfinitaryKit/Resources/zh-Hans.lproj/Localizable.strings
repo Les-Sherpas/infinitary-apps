@@ -5016,6 +5016,8 @@
 "settingsAutomationClockHere" = "这台电脑的时钟";
 "settingsAutomationClockThere" = "%1$@ 上的时钟";
 "settingsAutomationComesWith" = "随 %1$@ 提供";
+"settingsAutomationCost" = "成本";
+"settingsAutomationCostOnce" = "运行一次，即大副的一轮。";
 "settingsAutomationDateAndTime" = "日期和时间";
 "settingsAutomationDelete" = "删除";
 "settingsAutomationDeleteForGood" = "永久删除";

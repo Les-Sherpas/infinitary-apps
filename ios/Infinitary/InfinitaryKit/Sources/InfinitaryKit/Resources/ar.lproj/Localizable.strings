@@ -5016,6 +5016,8 @@
 "settingsAutomationClockHere" = "ساعة هذا الحاسوب";
 "settingsAutomationClockThere" = "ساعة %1$@";
 "settingsAutomationComesWith" = "يأتي مع %1$@";
+"settingsAutomationCost" = "التكلفة";
+"settingsAutomationCostOnce" = "يعمل مرة واحدة، في جولة واحدة لنائب القبطان.";
 "settingsAutomationDateAndTime" = "التاريخ والوقت";
 "settingsAutomationDelete" = "حذف";
 "settingsAutomationDeleteForGood" = "حذف نهائي";

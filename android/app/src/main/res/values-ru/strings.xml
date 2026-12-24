@@ -6279,6 +6279,26 @@
     <string name="settingsAutomationClockHere">Часы этого компьютера</string>
     <string name="settingsAutomationClockThere">Часы компьютера %1$s</string>
     <string name="settingsAutomationComesWith">Из руководства %1$s</string>
+    <string name="settingsAutomationCost">Стоимость</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="one">Запускается примерно %1$s раз в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</item>
+        <item quantity="few">Запускается примерно %1$s раза в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</item>
+        <item quantity="many">Запускается примерно %1$s раз в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</item>
+        <item quantity="other">Запускается примерно %1$s раза в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">Запускается один раз — это один ход старпома.</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="one">Проверяет раз в %1$s минуту, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$s в час.</item>
+        <item quantity="few">Проверяет раз в %1$s минуты, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$s в час.</item>
+        <item quantity="many">Проверяет раз в %1$s минут, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$s в час.</item>
+        <item quantity="other">Проверяет раз в %1$s минуты, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$s в час.</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="one">Запускается примерно %1$s раз в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</item>
+        <item quantity="few">Запускается примерно %1$s раза в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</item>
+        <item quantity="many">Запускается примерно %1$s раз в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</item>
+        <item quantity="other">Запускается примерно %1$s раза в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">Дата и время</string>
     <string name="settingsAutomationDelete">Удалить</string>
     <string name="settingsAutomationDeleteForGood">Удалить насовсем</string>

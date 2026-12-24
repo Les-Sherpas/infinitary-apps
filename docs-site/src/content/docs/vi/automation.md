@@ -7,9 +7,9 @@ source:
   "#make-an-automation":
     "668d20d1c7ca55d1"
   "#when-it-runs":
-    "ea93e138e9c5a831"
+    "c772938584093486"
   "#turn-it-on":
-    "daad71929ed133a3"
+    "9512d0298783cfe8"
   "#pause-change-or-delete":
     "2bb971b7ffeb666a"
   "#automations-from-a-projects-files":
@@ -76,6 +76,11 @@ Không có gì được gửi đi.
 
 **Câu trả lời của nó thay đổi** theo dõi một lần đọc từ thứ bạn đã kết nối, như một đường dẫn GitHub, một công cụ của máy chủ MCP hay một lần đọc Google, và chỉ chạy khi câu trả lời khác với lần xem trước. Mỗi lần chạy liệt kê các dòng được thêm và số dòng đã mất. **Báo khi** chọn mọi thay đổi hoặc chỉ dòng mới, và **Sau một lần chạy** chờ 15 phút trước lần xem tiếp theo hoặc báo mọi thay đổi. Infinitary xem mỗi phút trên GitHub và GitLab, mỗi 5 phút trên Bitbucket và Google, và chờ lâu như dịch vụ yêu cầu. Một lần đọc cần hỏi bạn trước chỉ được thực hiện khi bạn bật tự động hóa.
 
+Dưới **Khi nào**, Infinitary cho biết một tự động hóa tốn bao nhiêu.
+Mỗi lần chạy của **Lặp lại**, **Hằng ngày**, **Vào các ngày đã chọn** hoặc **Một lần** là một lượt của thuyền phó, kể cả khi không có gì thay đổi: mỗi 15 phút là khoảng 96 lượt mỗi ngày.
+Một tự động hóa trên **Câu trả lời của nó thay đổi** kiểm tra mà không tốn hạn mức của bạn, và chỉ một thay đổi mới là một lượt, tối đa 4 lượt mỗi giờ với **Chờ 15 phút**.
+Để biết điều gì đó sớm hơn mỗi 15 phút, hãy theo dõi câu trả lời của nó thay vì lặp lại một lần kiểm tra.
+
 Một tự động hóa hằng ngày hoặc hằng tuần giữ **Múi giờ** bạn chọn, để nó chạy cùng một giờ dù máy tính của bạn ở đâu.
 
 Mỗi nút **Chèn** bên dưới yêu cầu đặt một chi tiết vào đó, chẳng hạn thời điểm đã định cho lần chạy.
@@ -91,6 +96,7 @@ Khi bạn chọn **Bật…**, trang này cho thấy điều gì sẽ xảy ra t
 - khi nào nó chạy và theo múi giờ nào,
 - dự án và yêu cầu đúng như thuyền phó nhận được,
 - những lần chạy tiếp theo,
+- chi phí tính bằng lượt của thuyền phó,
 - những gì nó gửi đi: yêu cầu và chi tiết lịch của nó được gửi tới gói đăng ký AI của bạn và nằm lại trong cuộc trò chuyện của thuyền phó, và không thứ gì khác có thêm quyền truy cập mới,
 - điều gì xảy ra với một lần bị lỡ.
 

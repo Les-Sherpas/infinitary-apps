@@ -3783,6 +3783,60 @@
       <string>%1$@ · %2$ld necesitan iniciar sesión</string>
     </dict>
   </dict>
+  <key>settingsAutomationCostDay</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Se ejecuta una vez al día, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+      <key>many</key>
+      <string>Se ejecuta unas %1$ld de veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+      <key>other</key>
+      <string>Se ejecuta unas %1$ld veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWatch</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Revisa cada minuto sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo %2$@ por hora.</string>
+      <key>many</key>
+      <string>Revisa cada %1$ld de minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo %2$@ por hora.</string>
+      <key>other</key>
+      <string>Revisa cada %1$ld minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo %2$@ por hora.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Se ejecuta una vez por semana, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+      <key>many</key>
+      <string>Se ejecuta unas %1$ld de veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+      <key>other</key>
+      <string>Se ejecuta unas %1$ld veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+    </dict>
+  </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

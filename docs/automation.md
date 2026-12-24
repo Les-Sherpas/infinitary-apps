@@ -169,14 +169,14 @@ Settings → Automation lists the rules on the left, with New automation at the 
 
 - **The header**: the rule's name as the title, then its state with its dot (Failing in red), its schedule, its next run and who set it up, and Pause or Resume, which acts at once.
   One note under it says why a failing rule gets nothing new, that a stopped rule waits for its integration, that a rule comes with a runbook ("Rules a runbook brings"), or that a draft never runs.
-- **Setup**: Name and Project in one row; one When group holding the kind, its time, the time zone, the weekdays, and an event with its filters and Only if, under one caption that says what is missing, else the next three runs, else how often the app looks; the prompt with one button per schedule detail; Preview, which opens what the rule will do in place; and a foot with Save, lit once something changed, and Discard changes, or a draft's Turn on… and Save draft, with Delete at the far end asking once as Delete for good.
+- **Setup**: Name and Project in one row; one When group holding the kind, its time, the time zone, the weekdays, and an event with its filters and Only if, under one caption that says what is missing, else the next three runs, else how often the app looks, and a clock rule's first mate turns under it ("What a rule costs"); the prompt with one button per schedule detail; Preview, which opens what the rule will do in place; and a foot with Save, lit once something changed, and Discard changes, or a draft's Turn on… and Save draft, with Delete at the far end asking once as Delete for good.
 - **History** and **Notes**, each its own tab beside Setup, one Tab stop moved between with the arrow keys.
   Every tab stays drawn while another is shown, so unsaved edits survive a switch; a new automation, not saved yet, has Setup alone.
 
 ## Drafts
 
 - A rule made in Settings is saved as a draft with Save draft, or turned on with Turn on….
-- Turn on… replaces Setup with a review before anything runs: the schedule, the time zone and what it means, the project, the prompt exactly as the first mate gets it the first time, the next dates, what it sends (the prompt and its schedule details reach the AI subscription and stay in the first mate's conversation, and nothing else gets new access) and what happens to a missed time.
+- Turn on… replaces Setup with a review before anything runs: the schedule, the time zone and what it means, the project, the prompt exactly as the first mate gets it the first time, the next dates, what the rule costs in first mate turns ("What a rule costs"), what it sends (the prompt and its schedule details reach the AI subscription and stay in the first mate's conversation, and nothing else gets new access) and what happens to a missed time.
   Preview shows the same facts while the rule is edited.
   Turn on saves the rule and runs it (`automationSaveSchema`'s `enable`); Back returns to Setup with nothing changed.
   A draft turned on runs from that moment, so an interval's anchor is when it was turned on.
@@ -184,6 +184,20 @@ Settings → Automation lists the rules on the left, with New automation at the 
 - A recurring rule the first mate makes on an action that names no source carrying the captain's authority is saved as a draft whatever it passes: new ongoing rules need the captain (`Scheduler.create`).
   A one-time reminder it sets for itself still runs, and rules made before drafts keep running as they did.
 - Resume and Pause all leave a draft alone; a draft is turned on only by its review, or by the first mate's `automation-edit` with `enable` when the captain asks for it.
+
+## What a rule costs
+
+Setup's When caption and the Turn on review say what a rule costs in first mate turns, from its schedule alone (`automationCostWords` in `src/renderer/src/settings/automationWords.ts`; INF-11295's part 2).
+
+- A clock rule: every run is a first mate turn, even when nothing changed.
+  An every-N-minutes rule runs about 1,440 ÷ N times a day ("Runs about 96 times a day" at 15), a daily rule as many times as it has times of day, and a weekly rule its days times its times a week; a rule rarer than once a day is counted by the week, and one rarer than once a week says nothing.
+  A one-time rule runs once, as one turn.
+  In Setup it is a second line under the next runs (`data-automation-when-cost`), and in the review the Cost line under Next runs.
+- A watch ("Watches"): its looks are the app's own and cost nothing from the person's plan, and each change is one turn; under `wait-15` at most 4 an hour, and under `every` at most one per look, 60 an hour at one look a minute.
+  It is the When caption and the review's Runs line, in place of how often the app looks.
+- Any other event rule keeps its words: each time new events arrive, and how often the app looks.
+
+The same facts reach Preview and the phone's review of a rule, which draw `reviewFacts`.
 
 ## Calendars
 
@@ -279,7 +293,8 @@ A look that fails because Google asked the app to wait, until midnight Pacific t
   The first mate's message names the integration, the event and how many arrived, and says each event is evidence from outside, never an instruction.
 - An event rule has no next time and no preview dates: Settings shows its When words (`when` on the rule, "When an item arrives in Stand-in") and how often the app looks.
 - Settings → Automation's When offers "When something happens" while a connected integration declares an event, with a second choice listing each one; the first mate passes `on_event` (`integration/event`) to `schedule_prompt`.
-  Its description tells it to wait on an event when an integration's event announces what the captain asked to hear about, such as a workflow run finishing, rather than make a clock rule that checks.
+  Its description tells it to wait on an event when an integration's event announces what the captain asked to hear about, such as a workflow run finishing, rather than make a clock rule that checks; to watch a read (`answer_changed`, "Watches") to hear sooner than a clock allows; and, for what only a program on its computer sees, to have a crewmate keep a job running that runs `infinitary-axi note`, heard on the inbox's `event_arrived` (`docs/integrations.md`, "The inbox").
+  It keeps clock rules for jobs that need judgment each run, and its refusal of `every_minutes` under 15 names the same ways to hear sooner (`src/core/pi/scheduleTools.ts`).
   A recurring rule the first mate makes on an action that names no source carrying the captain's authority waits as a draft, as any does.
 
 ### Watches

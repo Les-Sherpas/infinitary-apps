@@ -7,9 +7,9 @@ source:
   "#make-an-automation":
     "668d20d1c7ca55d1"
   "#when-it-runs":
-    "ea93e138e9c5a831"
+    "c772938584093486"
   "#turn-it-on":
-    "daad71929ed133a3"
+    "9512d0298783cfe8"
   "#pause-change-or-delete":
     "2bb971b7ffeb666a"
   "#automations-from-a-projects-files":
@@ -76,6 +76,11 @@ Rien n’est envoyé.
 
 **Sa réponse change** surveille une lecture de quelque chose que vous avez connecté, comme un chemin GitHub, un outil d’un serveur MCP ou une lecture Google, et ne s’exécute que lorsque sa réponse diffère du dernier coup d’œil. Chaque exécution liste les lignes ajoutées et combien ont disparu. **Prévenir quand** choisit tout changement ou seulement les nouvelles lignes, et **Après une exécution** attend 15 minutes avant le coup d’œil suivant ou prévient à chaque changement. Infinitary regarde chaque minute sur GitHub et GitLab et toutes les 5 minutes sur Bitbucket et Google, et attend aussi longtemps que le service le demande. Une lecture qui vous demande d’abord n’est faite qu’une fois l’automatisation activée.
 
+Sous **Quand**, Infinitary indique ce que coûte une automatisation.
+Chaque exécution de **Se répète**, **Tous les jours**, **Les jours choisis** ou **Une fois** est un tour de votre second, même si rien n’a changé : toutes les 15 minutes, cela fait environ 96 tours par jour.
+Une automatisation sur **Sa réponse change** vérifie sans entamer votre quota, et seul un changement est un tour, 4 par heure au plus avec **Attendre 15 minutes**.
+Pour apprendre quelque chose plus tôt que toutes les 15 minutes, surveillez sa réponse au lieu de répéter une vérification.
+
 Une automatisation quotidienne ou hebdomadaire garde le **Fuseau horaire** que vous choisissez, pour s’exécuter à la même heure où que se trouve votre ordinateur.
 
 Chaque bouton **Insérer** sous la consigne y place un détail, comme l’heure prévue.
@@ -91,6 +96,7 @@ Quand vous choisissez **Activer…**, la page montre ce qui va se passer avant q
 - quand elle s’exécute et dans quel fuseau horaire,
 - le projet et la consigne exactement telle que votre second la reçoit,
 - ses prochaines exécutions,
+- ce qu’elle coûte en tours de votre second,
 - ce qu’elle envoie : la consigne et les détails de sa planification vont à votre abonnement d’IA et restent dans la conversation de votre second, et rien d’autre n’obtient de nouvel accès,
 - ce qu’il advient d’une exécution manquée.
 

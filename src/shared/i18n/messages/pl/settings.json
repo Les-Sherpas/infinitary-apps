@@ -114,6 +114,29 @@
   "settingsAutomationClockHere": "Zegar tego komputera",
   "settingsAutomationClockThere": "Zegar komputera {where}",
   "settingsAutomationComesWith": "Część procedury {runbook}",
+  "settingsAutomationCost": "Koszt",
+  "settingsAutomationCostDay": {
+    "plural": "count",
+    "one": "Uruchamia się mniej więcej raz dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.",
+    "few": "Uruchamia się około {count} razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.",
+    "many": "Uruchamia się około {count} razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.",
+    "other": "Uruchamia się około {count} razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło."
+  },
+  "settingsAutomationCostOnce": "Uruchamia się raz, jako jedna tura pierwszego oficera.",
+  "settingsAutomationCostWatch": {
+    "plural": "count",
+    "one": "Sprawdza co minutę i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej {perHour} na godzinę.",
+    "few": "Sprawdza co {count} minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej {perHour} na godzinę.",
+    "many": "Sprawdza co {count} minut i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej {perHour} na godzinę.",
+    "other": "Sprawdza co {count} minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej {perHour} na godzinę."
+  },
+  "settingsAutomationCostWeek": {
+    "plural": "count",
+    "one": "Uruchamia się mniej więcej raz w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.",
+    "few": "Uruchamia się około {count} razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.",
+    "many": "Uruchamia się około {count} razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.",
+    "other": "Uruchamia się około {count} razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło."
+  },
   "settingsAutomationDateAndTime": "Data i godzina",
   "settingsAutomationDelete": "Usuń",
   "settingsAutomationDeleteForGood": "Usuń trwale",

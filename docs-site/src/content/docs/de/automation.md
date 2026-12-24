@@ -7,9 +7,9 @@ source:
   "#make-an-automation":
     "668d20d1c7ca55d1"
   "#when-it-runs":
-    "ea93e138e9c5a831"
+    "c772938584093486"
   "#turn-it-on":
-    "daad71929ed133a3"
+    "9512d0298783cfe8"
   "#pause-change-or-delete":
     "2bb971b7ffeb666a"
   "#automations-from-a-projects-files":
@@ -76,6 +76,11 @@ Es wird nichts gesendet.
 
 **Die Antwort ändert sich** beobachtet eine Leseanfrage an etwas, das du verbunden hast, etwa einen GitHub-Pfad, ein Tool eines MCP-Servers oder eine Google-Leseanfrage, und läuft nur, wenn sich die Antwort seit dem letzten Blick unterscheidet. Jeder Lauf listet die hinzugekommenen Zeilen und wie viele weggefallen sind. **Melden, wenn** wählt jede Änderung oder nur neue Zeilen, und **Nach einem Lauf** wartet 15 Minuten bis zum nächsten Blick oder meldet jede Änderung. Infinitary schaut bei GitHub und GitLab jede Minute nach, bei Bitbucket und Google alle 5 Minuten, und wartet so lange, wie der Dienst verlangt. Eine Leseanfrage, die dich zuerst fragt, läuft erst, wenn du die Automatisierung einschaltest.
 
+Unter **Wann** sagt Infinitary, was eine Automatisierung kostet.
+Jeder Lauf von **Wiederholt**, **Jeden Tag**, **An gewählten Tagen** oder **Einmal** ist ein Durchgang deines ersten Offiziers, auch wenn sich nichts geändert hat: alle 15 Minuten sind etwa 96 Durchgänge am Tag.
+Eine Automatisierung auf **Die Antwort ändert sich** schaut nach, ohne dein Kontingent zu belasten, und nur eine Änderung ist ein Durchgang, mit **15 Minuten warten** höchstens 4 pro Stunde.
+Wenn du schneller als alle 15 Minuten von etwas hören willst, beobachte seine Antwort, statt eine Prüfung zu wiederholen.
+
 Eine tägliche oder wöchentliche Automatisierung behält die **Zeitzone**, die du wählst, und läuft deshalb zur selben Zeit, wo auch immer dein Computer steht.
 
 Jede **Einfügen**-Schaltfläche unter der Nachricht setzt eine Angabe hinein, etwa die Zeit, für die der Lauf geplant war.
@@ -91,6 +96,7 @@ Wenn du **Einschalten …** wählst, zeigt die Seite, was passieren wird, bevor 
 - wann sie läuft und in welcher Zeitzone,
 - das Projekt und die Nachricht genau so, wie dein erster Offizier sie bekommt,
 - die nächsten Zeitpunkte, zu denen sie läuft,
+- was sie an Durchgängen deines ersten Offiziers kostet,
 - was sie sendet: Die Nachricht und ihre Zeitplanangaben gehen an dein KI-Abo und bleiben in der Unterhaltung deines ersten Offiziers, und sonst bekommt nichts neuen Zugriff,
 - was mit einer verpassten Zeit geschieht.
 

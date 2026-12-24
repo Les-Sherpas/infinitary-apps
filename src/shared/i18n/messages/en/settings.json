@@ -110,6 +110,23 @@
   "settingsAutomationClockHere": "This computer's clock",
   "settingsAutomationClockThere": "The clock on {where}",
   "settingsAutomationComesWith": "Comes with {runbook}",
+  "settingsAutomationCost": "Cost",
+  "settingsAutomationCostDay": {
+    "plural": "count",
+    "one": "Runs about once a day. Each run is a first mate turn, even when nothing changed.",
+    "other": "Runs about {count} times a day. Each run is a first mate turn, even when nothing changed."
+  },
+  "settingsAutomationCostOnce": "Runs once, as one first mate turn.",
+  "settingsAutomationCostWatch": {
+    "plural": "count",
+    "one": "Looks every minute at no cost to your plan. Each change is one first mate turn, at most {perHour} an hour.",
+    "other": "Looks every {count} minutes at no cost to your plan. Each change is one first mate turn, at most {perHour} an hour."
+  },
+  "settingsAutomationCostWeek": {
+    "plural": "count",
+    "one": "Runs about once a week. Each run is a first mate turn, even when nothing changed.",
+    "other": "Runs about {count} times a week. Each run is a first mate turn, even when nothing changed."
+  },
   "settingsAutomationDateAndTime": "Date and time",
   "settingsAutomationDelete": "Delete",
   "settingsAutomationDeleteForGood": "Delete for good",

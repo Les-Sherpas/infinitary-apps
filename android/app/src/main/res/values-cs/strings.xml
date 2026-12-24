@@ -6279,6 +6279,26 @@
     <string name="settingsAutomationClockHere">Hodiny tohoto počítače</string>
     <string name="settingsAutomationClockThere">Hodiny počítače %1$s</string>
     <string name="settingsAutomationComesWith">Dodává ji postup %1$s</string>
+    <string name="settingsAutomationCost">Cena</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="one">Běží asi jednou denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</item>
+        <item quantity="few">Běží asi %1$skrát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</item>
+        <item quantity="many">Běží asi %1$skrát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</item>
+        <item quantity="other">Běží asi %1$skrát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">Proběhne jednou, jako jedno kolo vašeho prvního důstojníka.</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="one">Kontroluje každou minutu a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$s za hodinu.</item>
+        <item quantity="few">Kontroluje každé %1$s minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$s za hodinu.</item>
+        <item quantity="many">Kontroluje každých %1$s minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$s za hodinu.</item>
+        <item quantity="other">Kontroluje každých %1$s minut a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$s za hodinu.</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="one">Běží asi jednou týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</item>
+        <item quantity="few">Běží asi %1$skrát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</item>
+        <item quantity="many">Běží asi %1$skrát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</item>
+        <item quantity="other">Běží asi %1$skrát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">Datum a čas</string>
     <string name="settingsAutomationDelete">Smazat</string>
     <string name="settingsAutomationDeleteForGood">Trvale smazat</string>

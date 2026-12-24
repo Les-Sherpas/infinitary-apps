@@ -6279,6 +6279,26 @@
     <string name="settingsAutomationClockHere">Zegar tego komputera</string>
     <string name="settingsAutomationClockThere">Zegar komputera %1$s</string>
     <string name="settingsAutomationComesWith">Część procedury %1$s</string>
+    <string name="settingsAutomationCost">Koszt</string>
+    <plurals name="settingsAutomationCostDay">
+        <item quantity="one">Uruchamia się mniej więcej raz dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</item>
+        <item quantity="few">Uruchamia się około %1$s razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</item>
+        <item quantity="many">Uruchamia się około %1$s razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</item>
+        <item quantity="other">Uruchamia się około %1$s razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</item>
+    </plurals>
+    <string name="settingsAutomationCostOnce">Uruchamia się raz, jako jedna tura pierwszego oficera.</string>
+    <plurals name="settingsAutomationCostWatch">
+        <item quantity="one">Sprawdza co minutę i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej %2$s na godzinę.</item>
+        <item quantity="few">Sprawdza co %1$s minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej %2$s na godzinę.</item>
+        <item quantity="many">Sprawdza co %1$s minut i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej %2$s na godzinę.</item>
+        <item quantity="other">Sprawdza co %1$s minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej %2$s na godzinę.</item>
+    </plurals>
+    <plurals name="settingsAutomationCostWeek">
+        <item quantity="one">Uruchamia się mniej więcej raz w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</item>
+        <item quantity="few">Uruchamia się około %1$s razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</item>
+        <item quantity="many">Uruchamia się około %1$s razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</item>
+        <item quantity="other">Uruchamia się około %1$s razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</item>
+    </plurals>
     <string name="settingsAutomationDateAndTime">Data i godzina</string>
     <string name="settingsAutomationDelete">Usuń</string>
     <string name="settingsAutomationDeleteForGood">Usuń trwale</string>

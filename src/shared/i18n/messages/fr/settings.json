@@ -112,6 +112,26 @@
   "settingsAutomationClockHere": "L’horloge de cet ordinateur",
   "settingsAutomationClockThere": "L’horloge de {where}",
   "settingsAutomationComesWith": "Fournie par {runbook}",
+  "settingsAutomationCost": "Coût",
+  "settingsAutomationCostDay": {
+    "plural": "count",
+    "one": "S’exécute environ une fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.",
+    "many": "S’exécute environ {count} fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.",
+    "other": "S’exécute environ {count} fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé."
+  },
+  "settingsAutomationCostOnce": "S’exécute une fois, soit un tour de votre second.",
+  "settingsAutomationCostWatch": {
+    "plural": "count",
+    "one": "Vérifie chaque minute sans entamer votre quota. Chaque changement est un tour de votre second, {perHour} par heure au plus.",
+    "many": "Vérifie toutes les {count} minutes sans entamer votre quota. Chaque changement est un tour de votre second, {perHour} par heure au plus.",
+    "other": "Vérifie toutes les {count} minutes sans entamer votre quota. Chaque changement est un tour de votre second, {perHour} par heure au plus."
+  },
+  "settingsAutomationCostWeek": {
+    "plural": "count",
+    "one": "S’exécute environ une fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.",
+    "many": "S’exécute environ {count} fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.",
+    "other": "S’exécute environ {count} fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé."
+  },
   "settingsAutomationDateAndTime": "Date et heure",
   "settingsAutomationDelete": "Supprimer",
   "settingsAutomationDeleteForGood": "Supprimer définitivement",

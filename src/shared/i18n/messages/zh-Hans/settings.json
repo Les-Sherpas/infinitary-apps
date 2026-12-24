@@ -108,6 +108,20 @@
   "settingsAutomationClockHere": "这台电脑的时钟",
   "settingsAutomationClockThere": "{where} 上的时钟",
   "settingsAutomationComesWith": "随 {runbook} 提供",
+  "settingsAutomationCost": "成本",
+  "settingsAutomationCostDay": {
+    "plural": "count",
+    "other": "每天约运行 {count} 次。即使没有变化，每次运行也是大副的一轮。"
+  },
+  "settingsAutomationCostOnce": "运行一次，即大副的一轮。",
+  "settingsAutomationCostWatch": {
+    "plural": "count",
+    "other": "每 {count} 分钟查看一次，不占用你的额度。每次变化是大副的一轮，每小时最多 {perHour} 轮。"
+  },
+  "settingsAutomationCostWeek": {
+    "plural": "count",
+    "other": "每周约运行 {count} 次。即使没有变化，每次运行也是大副的一轮。"
+  },
   "settingsAutomationDateAndTime": "日期和时间",
   "settingsAutomationDelete": "删除",
   "settingsAutomationDeleteForGood": "永久删除",

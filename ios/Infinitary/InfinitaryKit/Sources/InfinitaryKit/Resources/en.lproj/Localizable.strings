@@ -5016,6 +5016,8 @@
 "settingsAutomationClockHere" = "This computer's clock";
 "settingsAutomationClockThere" = "The clock on %1$@";
 "settingsAutomationComesWith" = "Comes with %1$@";
+"settingsAutomationCost" = "Cost";
+"settingsAutomationCostOnce" = "Runs once, as one first mate turn.";
 "settingsAutomationDateAndTime" = "Date and time";
 "settingsAutomationDelete" = "Delete";
 "settingsAutomationDeleteForGood" = "Delete for good";

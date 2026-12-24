@@ -6,7 +6,7 @@ import type {
   AutomationSave,
   AutomationSpec,
 } from "@shared/automation";
-import { fillScheduleDetails } from "@shared/automation";
+import { automationTimes, fillScheduleDetails } from "@shared/automation";
 import {
   automationClockWords,
   automationDateWords,
@@ -14,6 +14,7 @@ import {
   automationZoneOf,
   automationZoneWords,
 } from "@shared/automationWords";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { runbookName } from "@shared/runbookWords";
 
@@ -24,6 +25,55 @@ import { runbookName } from "@shared/runbookWords";
  */
 
 export const AUTOMATION_MIN_MINUTES = 15;
+
+/**
+ * Every integration's watch (docs/automation.md, "Watches") tells under one
+ * event name with the same fields, so its words are kept once, not per kind.
+ */
+export const ANSWER_CHANGED = "answer_changed";
+
+/**
+ * The most runs a watch under `wait-15` makes in an hour: its next look
+ * comes 15 minutes after a run (`WATCH_REST_MS`, `answerWatch.ts`).
+ */
+const WATCH_WAIT_RUNS_AN_HOUR = 4;
+
+/**
+ * What a rule costs in first mate turns, from its schedule alone
+ * (docs/automation.md, "What a rule costs"): every clock run is a turn,
+ * even when nothing changed, while a watch's looks are the app's own and
+ * only a change is a turn. Null for another event rule, a watch whose
+ * integration is not listened to, and a clock rule rarer than once a week.
+ */
+export function automationCostWords(
+  spec: AutomationSpec,
+  listened: Pick<ListenedEvent, "every"> | undefined,
+): string | null {
+  if (spec.kind === "once") return m.settingsAutomationCostOnce();
+  if (spec.kind === "event") {
+    if (spec.event !== ANSWER_CHANGED || !listened) return null;
+    const every = Math.max(1, listened.every);
+    const looks = Math.max(1, Math.floor(60 / every));
+    const perHour =
+      (spec.filter?.burst ?? "wait-15") === "every"
+        ? looks
+        : Math.min(WATCH_WAIT_RUNS_AN_HOUR, looks);
+    return m.settingsAutomationCostWatch({ count: every, perHour: formatNumber(perHour) });
+  }
+  if (spec.kind === "weekly") {
+    return m.settingsAutomationCostWeek({
+      count: spec.days.length * automationTimes(spec).length,
+    });
+  }
+  if (spec.kind === "daily") {
+    return m.settingsAutomationCostDay({ count: automationTimes(spec).length });
+  }
+  if (spec.minutes <= 24 * 60) {
+    return m.settingsAutomationCostDay({ count: Math.round((24 * 60) / spec.minutes) });
+  }
+  const perWeek = Math.round((7 * 24 * 60) / spec.minutes);
+  return perWeek >= 1 ? m.settingsAutomationCostWeek({ count: perWeek }) : null;
+}
 
 export type RuleForm = {
   id?: string;
@@ -507,6 +557,8 @@ export function reviewFacts(
   { zoneNote: withZoneNote = false }: { zoneNote?: boolean } = {},
 ): ReviewFact[] {
   const { spec, listened } = review;
+  // A watch's cost says how often it looks, so it takes the Runs line's place.
+  const cost = automationCostWords(spec, listened);
   const zone = automationZoneOf(spec);
   const next = review.dates.map((at) => automationDateWords(at, zone));
   const zoneFact = (): ReviewFact => {
@@ -539,12 +591,13 @@ export function reviewFacts(
       : []),
     { term: m.settingsAutomationProject(), value: ruleProjectWords(review.projectId, projects) },
     spec.kind === "event"
-      ? { term: m.settingsAutomationRuns(), value: eventRunsWords(listened?.every) }
+      ? { term: m.settingsAutomationRuns(), value: cost ?? eventRunsWords(listened?.every) }
       : {
           term: spec.kind === "once" ? m.settingsAutomationRuns() : m.settingsAutomationNextRuns(),
           value: next.length === 0 ? m.settingsAutomationPassed() : next.join(" · "),
           ...(next.length > 1 ? { lines: next } : {}),
         },
+    ...(spec.kind !== "event" && cost ? [{ term: m.settingsAutomationCost(), value: cost }] : []),
     { term: m.settingsAutomationFirstMateGets(), value: review.prompt, prompt: true },
     {
       term: m.settingsAutomationWhatItSends(),

@@ -7,9 +7,9 @@ source:
   "#make-an-automation":
     "668d20d1c7ca55d1"
   "#when-it-runs":
-    "ea93e138e9c5a831"
+    "c772938584093486"
   "#turn-it-on":
-    "daad71929ed133a3"
+    "9512d0298783cfe8"
   "#pause-change-or-delete":
     "2bb971b7ffeb666a"
   "#automations-from-a-projects-files":
@@ -76,6 +76,11 @@ Nada é enviado.
 
 **A resposta muda** acompanha uma leitura de algo que você conectou, como um caminho do GitHub, uma ferramenta de um servidor MCP ou uma leitura do Google, e só roda quando a resposta difere da última olhada. Cada execução lista as linhas adicionadas e quantas saíram. **Avisar quando** escolhe qualquer mudança ou só linhas novas, e **Depois de uma execução** espera 15 minutos antes da próxima olhada ou avisa a cada mudança. O Infinitary olha a cada minuto no GitHub e no GitLab e a cada 5 minutos no Bitbucket e no Google, e espera o quanto o serviço pedir. Uma leitura que pergunta a você antes só é feita depois que você liga a automação.
 
+Em **Quando**, o Infinitary diz quanto uma automação custa.
+Cada execução de **Repete**, **Todo dia**, **Nos dias escolhidos** ou **Uma vez** é um turno do seu imediato, mesmo quando nada mudou: a cada 15 minutos são cerca de 96 turnos por dia.
+Uma automação em **A resposta muda** verifica sem gastar seu limite, e só uma mudança é um turno, no máximo 4 por hora com **Esperar 15 minutos**.
+Para saber de algo antes de 15 minutos, observe a resposta em vez de repetir uma verificação.
+
 Uma automação diária ou semanal mantém o **Fuso horário** que você escolher, então ela roda no mesmo horário onde quer que o seu computador esteja.
 
 Cada botão de **Inserir** abaixo do pedido põe um detalhe nele, como o horário para o qual ele estava previsto.
@@ -91,6 +96,7 @@ Quando você escolhe **Ativar…**, a página mostra o que vai acontecer antes q
 - quando ela roda e em qual fuso horário,
 - o projeto e o pedido exatamente como o seu imediato o recebe,
 - os próximos horários em que ela roda,
+- quanto custa em turnos do seu imediato,
 - o que ela envia: o pedido e os detalhes do agendamento vão para a sua assinatura de IA e ficam na conversa do seu imediato, e nada mais ganha novo acesso,
 - o que acontece com um horário perdido.
 

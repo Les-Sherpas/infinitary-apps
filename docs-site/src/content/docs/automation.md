@@ -49,6 +49,11 @@ Nothing is sent.
 
 **Its answer changes** watches a read from something you connected, such as a GitHub path, an MCP server's tool or a Google read, and runs only when its answer differs from the last look. Each run lists the lines that were added and how many went. **Tell when** picks any change or only new lines, and **After a run** waits 15 minutes before the next look or tells every change. Infinitary looks every minute on GitHub and GitLab and every 5 minutes on Bitbucket and Google, and waits as long as the service asks. A read that asks you first is read only once you turn the automation on.
 
+Under **When**, Infinitary says what an automation costs.
+Each run of **Repeats**, **Every day**, **On chosen days** or **Once** is one turn of your first mate, even when nothing changed: every 15 minutes is about 96 turns a day.
+An automation on **Its answer changes** looks at no cost to your plan, and only a change is a turn, at most 4 an hour with **Wait 15 minutes**.
+To hear about something sooner than every 15 minutes, watch its answer instead of repeating a check.
+
 A daily or weekly automation keeps the **Time zone** you pick, so it runs at the same time wherever your computer is.
 
 The **Insert** buttons under the prompt each put a detail in it, such as the time it was planned for.
@@ -64,6 +69,7 @@ When you choose **Turn on…**, the page shows what will happen before anything 
 - when it runs and in which time zone,
 - the project and the prompt exactly as your first mate gets it,
 - the next times it runs,
+- what it costs in your first mate's turns,
 - what it sends: the prompt and its schedule details go to your AI subscription and stay in your first mate's conversation, and nothing else gets new access,
 - what happens to a missed time.
 
