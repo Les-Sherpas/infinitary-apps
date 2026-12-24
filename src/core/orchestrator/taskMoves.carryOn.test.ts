@@ -162,6 +162,48 @@ describe("a carry-on move", () => {
     expect(h.opens).toHaveLength(1);
   });
 
+  // Review INF-17099 (carry-on-refusal-shown): a waiting carry-on refused at the turn's end
+  // writes its Activity line as a fact, worded in the reader's language.
+  it("refused at the turn's end, names the level and the reset in a line worded where it is shown", async () => {
+    const resetsAt = Date.now() + 7 * DAY;
+    const h = await startedOnGrok({
+      serveability: {
+        cutOff: (accountId) =>
+          accountId === "acct-grok"
+            ? { class: "no_headroom", since: Date.now(), resetsAt }
+            : undefined,
+        providerName: () => "xAI",
+      },
+    });
+    h.left.set(offeringKey(grok), 0);
+    const answer = await h.supervisor.moves.requestMove(h.taskId, {
+      by: "firstmate",
+      carryOn: true,
+    });
+    expect(answer.ok).toBe(true);
+    for (const model of [sol, sonnet]) h.left.set(offeringKey(model), 0);
+    const key = h.tasks.get(h.taskId)?.key;
+
+    h.opened[0]?.finishPrompt();
+
+    await vi.waitFor(() =>
+      expect(h.events).toContainEqual({
+        type: "firstmate_note",
+        taskId: h.taskId,
+        text: `No model for high work can take ${key} "Build the meter" now, so it stays where it runs and its allowance resets at ${formatServedLocalTime(resetsAt)}.`,
+        said: {
+          m: "crewmateCarryOnWaitsReset",
+          a: {
+            level: { m: "uiSlotHigh" },
+            task: `${key} "Build the meter"`,
+            time: { time: resetsAt },
+          },
+        },
+      }),
+    );
+    expect(h.tasks.get(h.taskId)?.model).toBe(offeringKey(grok));
+  });
+
   // Plan: "when another account serves the task's model with room (AccountSelector.runOutTarget), switch the account".
   it("switches to another account serving the same model with room before routing anywhere else", async () => {
     const asked: string[][] = [];

@@ -1,4 +1,4 @@
-import { englishOf, type SaidPart, said, saidPart } from "@shared/i18n/said";
+import { englishOf, type Said, type SaidPart, said, saidPart } from "@shared/i18n/said";
 import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { namesOffering, offeringKey, parseOfferingKey, type Slot } from "@shared/modelSlots";
 import type { ModelSwitch, ModelSwitchView, SwitchOptions } from "@shared/modelSwitch";
@@ -39,6 +39,7 @@ import {
   choiceKeptLine,
   keepsChoice,
   levelPart,
+  slotPart,
   switchLevelOf,
   switchOptionsOf,
 } from "./switchOptions";
@@ -58,6 +59,15 @@ const AUTO_OFF = "Automatic model choice is off, so the app cannot pick another 
 
 export type { ReadDestination, ReadMoveOptions } from "./computerMoves";
 export type { ModelWaitCause, OpenedOn, RerouteOutcome, RoutedAgain } from "./modelReroutes";
+
+/** A move that does not go ahead, in words for its asker. */
+type MoveRefusal = {
+  refused: string;
+  /** The refusal as a fact, for the Activity line a waiting carry-on's refusal writes. */
+  said?: Said;
+  already?: true;
+  choice?: { provider: string; id: string };
+};
 
 export type TaskMovesHost = {
   now(): number;
@@ -249,7 +259,10 @@ export class TaskMoves {
    */
   async planMove(taskId: string, model?: string, level?: Slot, mode?: "carry-on") {
     const source = this.modelMoveSource(taskId);
-    if ("refused" in source) return source;
+    if ("refused" in source) {
+      const refusal: MoveRefusal = source;
+      return refusal;
+    }
     const prepared = await this.prepareMoveRoute(taskId, source.record, model === undefined);
     return this.preparedMove(
       taskId,
@@ -513,7 +526,7 @@ export class TaskMoves {
     asked: { model?: string | undefined; level?: Slot | undefined; carryOn?: true },
     prepared: import("../routing/router").PreparedRouteOptions | undefined,
   ):
-    | { refused: string; already?: true; choice?: { provider: string; id: string } }
+    | MoveRefusal
     | {
         record: TaskRecord;
         from: string | undefined;
@@ -534,8 +547,11 @@ export class TaskMoves {
     // level its newest routing row served.
     const kept = carryOn ? router?.servedChoice(taskId)?.slot : undefined;
     if (carryOn && router && !kept)
-      // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
-      return { refused: `${handle} has no level on its record to carry on at.` };
+      return {
+        // i18n-exempt: the first mate's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
+        refused: `${handle} has no level on its record to carry on at.`,
+        said: said("crewmateCarryOnNoLevel", { task: handle }),
+      };
     const routes = model !== undefined || level !== undefined || carryOn === true;
     if (!routes && !from)
       return { refused: `${handle} has no provider on its record to move off.` };
@@ -551,8 +567,7 @@ export class TaskMoves {
     const choice = preview.result.choice;
     if (carryOn && kept) {
       const served = preview.result.servedBucket ?? preview.result.bucket;
-      if (!choice || isDowngrade(kept, served))
-        return { refused: this.carryOnRefused(taskId, handle, kept) };
+      if (!choice || isDowngrade(kept, served)) return this.carryOnRefused(taskId, handle, kept);
     }
     const named = choice && model ? (preview.named?.served ?? namesOffering(model, choice)) : true;
     if (!choice || !named)
@@ -573,15 +588,30 @@ export class TaskMoves {
   }
 
   /** A carry-on move that found nothing at the task's level: it waits, and the words name the reset. */
-  private carryOnRefused(taskId: string, handle: string, level: Slot): string {
+  private carryOnRefused(
+    taskId: string,
+    handle: string,
+    level: Slot,
+  ): { refused: string; said: Said } {
     const reset = this.host.allowanceReset(taskId);
-    // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
+    // i18n-exempt: the first mate's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
     const when =
       reset !== undefined
         ? `its allowance resets at ${formatServedLocalTime(reset)}`
         : "its allowance's reset is not known";
-    // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
-    return `No model for ${level} work can take ${handle} now, so it stays where it runs and ${when}.`;
+    const task = handle;
+    return {
+      // i18n-exempt: the first mate's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
+      refused: `No model for ${level} work can take ${handle} now, so it stays where it runs and ${when}.`,
+      said:
+        reset !== undefined
+          ? said("crewmateCarryOnWaitsReset", {
+              level: slotPart(level),
+              task,
+              time: { time: reset },
+            })
+          : said("crewmateCarryOnWaitsResetUnknown", { level: slotPart(level), task }),
+    };
   }
 
   /**
@@ -843,7 +873,13 @@ export class TaskMoves {
         const plan = await this.planAsked(taskId, ask);
         const refused = "refused" in plan ? plan.refused : this.offerGone(plan, ask);
         if (refused || "refused" in plan) {
-          this.options.broadcastEvent({ type: "firstmate_note", text: refused ?? "", taskId });
+          const words = "refused" in plan ? plan.said : undefined;
+          this.options.broadcastEvent({
+            type: "firstmate_note",
+            text: refused ?? "",
+            taskId,
+            ...(words ? { said: words } : {}),
+          });
           return;
         }
         if (busy()) return;
