@@ -1,7 +1,10 @@
 # The freeze recorder
 
 The freeze recorder notices when the app's main thread, which handles the captain's clicks and keys and runs the core, stops answering, and records where it was (INF-2061's plan, built as INF-2066).
-Its code is `src/core/freeze/freezeRecorder.ts`, its watchdog's is `src/core/freeze/watchdog.ts`, and the threads the watchdog starts are `src/core/freeze/recordWriter.ts`, `src/core/freeze/systemReader.ts` and `src/core/freeze/nativeSample.ts`.
+Its code is `src/core/freeze/freezeRecorder.ts`,
+its watchdog's is `src/core/freeze/watchdog.ts`,
+and the threads the watchdog starts are `src/core/freeze/recordWriter.ts`,
+`src/core/freeze/systemReader.ts` and `src/core/freeze/nativeSample.ts`.
 
 ## When it runs
 
@@ -17,16 +20,39 @@ It writes each beat's stamp and its speed probe ("The record") to memory the two
 That message carries `process.threadCpuUsage()`, the other readings of its own beat and of the beat before it, and the steps that ended between them ("The minute pass's steps"), so the watchdog notes the span before a stall from what the main thread took then, however long it rested before (INF-15537's plan, part quiet-heartbeat: a message every beat woke the watchdog a hundred times a second at rest).
 The watchdog looks the moment the main thread's silence would reach the line, and at least once each line's length, so it notices a stall within a millisecond or two of the line.
 When no heartbeat has come for 50 ms (`FREEZE_THRESHOLD_MS`, INF-2078's plan: the stall a person feels while typing or scrolling), the watchdog asks the main thread once for its call path, through the inspector (`inspector.Session.connectToMainThread()`).
-The watchdog asks first and hands on the incident's start right after, before it handles the answer or another heartbeat: a stall just past the line can end within milliseconds (INF-9755, which found a third of call paths read after their stall had ended while two rewrites of the record went ahead of the request).
+The watchdog asks first and hands on the incident's start right after,
+before it handles the answer or another heartbeat:
+a stall just past the line can end within milliseconds (INF-9755,
+which found a third of call paths read after their stall had ended while two rewrites of the record went ahead of the request).
 When the next heartbeat arrives, it completes the same incident with the processor time the main thread spent during it.
-A stall's length is the gap between the stamps of the heartbeat before it and the one that ended it, so nothing that happens after the watchdog notices the stall counts in it (INF-7493, which found stalls just past the line recorded 8 to 16 ms too long with a record an alpha user's size and, whatever its size, many never recorded).
-A gap the watchdog did not see while it lasted, such as one just past the line, is recorded complete when its ending heartbeat arrives, with no start, no call path and no capture times; a long one can still hold a native sample ("The native sample").
+A stall's length is the gap between the stamps of the heartbeat before it and the one that ended it,
+so nothing that happens after the watchdog notices the stall counts in it (INF-7493,
+which found stalls just past the line recorded 8 to 16 ms too long with a record an alpha user's size and,
+whatever its size,
+many never recorded).
+A gap the watchdog did not see while it lasted,
+such as one just past the line,
+is recorded complete when its ending heartbeat arrives,
+with no start,
+no call path and no capture times;
+a long one can still hold a native sample ("The native sample").
 Elapsed times use the monotonic clock; wall time labels the record only.
-A gap through which the watchdog itself did not run for 50 ms past its next look's due time is the whole process or computer pausing, such as for sleep, and is not recorded; its sleep until its next look never counts as such a pause.
+A gap through which the watchdog itself did not run for 50 ms past its next look's due time is the whole process or computer pausing,
+such as for sleep,
+and is not recorded;
+its sleep until its next look never counts as such a pause.
 
 The watchdog's thread does nothing that can hold it, because a stall that comes and goes while it is held gets no call path.
-INF-17252 counted 12 stalls of 250 ms or more lost that way in an hour of an alpha's use, 10.4 seconds in all: seven began while the watchdog's own write of the record waited on the disk, and five while it wrote the record or started `sysctl` or `ps`, which the record cannot tell apart.
-So the watchdog starts a thread for each kind of work that can wait, and only passes messages to it (INF-17299): one writes the record and the pass record ("The record"), one reads the system ("The system's memory"), and on a Mac one takes the native sample ("The native sample").
+INF-17252 counted 12 stalls of 250 ms or more lost that way in an hour of an alpha's use,
+10.4 seconds in all:
+seven began while the watchdog's own write of the record waited on the disk,
+and five while it wrote the record or started `sysctl` or `ps`,
+which the record cannot tell apart.
+So the watchdog starts a thread for each kind of work that can wait,
+and only passes messages to it (INF-17299):
+one writes the record and the pass record ("The record"),
+one reads the system ("The system's memory"),
+and on a Mac one takes the native sample ("The native sample").
 None of them can hold another, so a stuck program start never delays a stall's line, nor a stuck write a sample.
 
 The main thread answers where it is running, the next time V8 lets the inspector in: busy JavaScript answers within milliseconds, and a long built-in call or a wait on a file or another program answers once it returns.
@@ -54,14 +80,22 @@ A timer alone would not do it there: a timer set less than a beat after the last
 
 ## When the core stops
 
-The core's stop, as the app quits, stops the recorder and resolves only once each of its writers has ended: the memory reading being written, the tally's thread after its last write ("The per-version tally") and the watchdog's thread, which ends only once the threads it started have.
+The core's stop,
+as the app quits,
+stops the recorder and resolves only once each of its writers has ended:
+the memory reading being written,
+the tally's thread after its last write ("The per-version tally") and the watchdog's thread,
+which ends only once the threads it started have.
 So nothing the recorder started writes in the app's data folder after the core has stopped (INF-16197, which found a core's stop resolving while both threads still ran, and a check that removed the folder right after it meeting a late file).
 A memory reading still being taken is dropped, and a thread the system still holds in a file call 2 seconds after it was told to end (`WRITERS_END_WAIT_MS`) holds the quit no longer.
 
 ## The record
 
 The record is `freezes.jsonl` in the app's data folder (`AppPaths.freezeRecordPath`), read and written only by a thread of its own that the watchdog starts (`src/core/freeze/recordWriter.ts`).
-A write the disk holds delays only the lines after it, which then share the next write, and the main thread hears of a stall only once its line is written, so the tally never counts a completed stall that the next start finds unfinished.
+A write the disk holds delays only the lines after it,
+which then share the next write,
+and the main thread hears of a stall only once its line is written,
+so the tally never counts a completed stall that the next start finds unfinished.
 It keeps the newest 500 lines (`RECORD_MAX_LINES`) and drops older ones.
 Legacy lines remain readable and unchanged.
 New lines have an `incidentId` and a `status`: `started`, `completed` or `interrupted`.
@@ -94,7 +128,19 @@ A completion also notes `gc` when the main thread collected garbage between the 
 `ms` is the collections' whole time, `fullMs` the part in full collections (V8's mark-compact), and `count` how many ran.
 The main thread reads them from V8's collection profile at each heartbeat and sends them with the heartbeat that ends a stall; their time is part of the stall's `wallMs` and `cpuMs`, never added to it.
 A stall with no collection in it, and an old line, leave `gc` absent.
-Each line, started or completed, also carries `system`, the watchdog's newest reading of the whole computer's memory ("The system's memory"), and `scheduling`: the system's 1-, 5- and 15-minute load averages (`loadAvg`, on macOS and Linux), the core process's scheduling `priority` and `nice` (read via `/bin/ps` on macOS and `/proc/self/stat` on Linux, on the thread that reads the system's memory), the macOS QoS band matching that priority (`qos`), and on completed stalls the fraction of the stall's wall time the main thread spent on CPU (`cpuShare`, 0 to 1).
+Each line,
+started or completed,
+also carries `system`,
+the watchdog's newest reading of the whole computer's memory ("The system's memory"),
+and `scheduling`:
+the system's 1-,
+5- and 15-minute load averages (`loadAvg`,
+on macOS and Linux),
+the core process's scheduling `priority` and `nice` (read via `/bin/ps` on macOS and `/proc/self/stat` on Linux,
+on the thread that reads the system's memory),
+the macOS QoS band matching that priority (`qos`),
+and on completed stalls the fraction of the stall's wall time the main thread spent on CPU (`cpuShare`,
+0 to 1).
 A completed stall also carries `taskWrites`, the count of committed task writes between the heartbeat before the stall and the one that ended it.
 `build` preserves the recording computer's existing source identity (version, source commit or unknown, and whether its source is mutable), not the investigating checkout's identity.
 It reads that identity from the installed source index alone (`readSelfSourceIdentity`), never checking each indexed file, so reading it at a start reads two small files.
@@ -195,8 +241,14 @@ A step's own time leaves out the steps run inside it, so a board push inside a t
 The main thread keeps each run's own time until its next heartbeat and sends the runs with the heartbeat that ends a stall, so `ran` costs no message of its own and a stall's runs come from the main thread's own order.
 Its sum against the stall's `wallMs` is the share of the stall the steps account for; the rest ran in no step (INF-7202 found two thirds of the stall time there, and stalls that looked like several short pieces run back to back).
 
-The pass record is `minute-passes.jsonl` in the app's data folder (`AppPaths.passRecordPath`), written only by the record's thread, whose file calls for it are asynchronous, so a stall's line never waits for the disk to take a pass or a trim.
-It keeps at least the newest day of passes (`PASS_RECORD_MAX_LINES`): the thread appends each pass and, once the file is a tenth over, copies the newest day into a new file and puts it in the old one's place.
+The pass record is `minute-passes.jsonl` in the app's data folder (`AppPaths.passRecordPath`),
+written only by the record's thread,
+whose file calls for it are asynchronous,
+so a stall's line never waits for the disk to take a pass or a trim.
+It keeps at least the newest day of passes (`PASS_RECORD_MAX_LINES`):
+the thread appends each pass and,
+once the file is a tenth over,
+copies the newest day into a new file and puts it in the old one's place.
 It holds none of the record in memory and copies in pieces, because a day of passes measured 38 MB on one alpha user's computer and joining it into one text every minute ended the whole app while memory was short (INF-17458, `src/core/freeze/recordFile.ts`).
 A crash in a trim leaves the record as it was; a crash in an append can leave part of that one line at the end with no newline after it, which the next run's first pass removes, so a reader takes only lines a newline ends.
 Each line is one pass: when it began, the build identity, and every step run from its start to the next pass's start, board pushes and refreshes the crew set off included, each with when it started after the pass began (`startMs`), its synchronous time (`syncMs`), the main thread's own processor time in that (`cpuMs`), any `triggers` that set it off, and, for a step that returned a promise, when it settled after the step started (`workMs`), or `unsettled` when it had not by the next pass.
@@ -262,9 +314,20 @@ Other timers, such as the personal workspace's poll and the resource feed's idle
 ## The system's memory
 
 INF-7202 found that 35% of an alpha run's stall time fell in 38 minutes when macOS cut the core's resident memory to a quarter of its footprint, with stalls eleven to eighteen times as frequent at the same workload, and nothing in the records said what the system's memory was doing then.
-So a thread the watchdog starts reads the whole computer's memory every 5 seconds (`SYSTEM_READING_MS`) and again as each stall begins (`src/core/freeze/systemReader.ts`), and each stall line and memory reading carries the newest one as `system`, with when it was read (`readAt`):
+So a thread the watchdog starts reads the whole computer's memory every 5 seconds (`SYSTEM_READING_MS`) and again as each stall begins (`src/core/freeze/systemReader.ts`),
+and each stall line and memory reading carries the newest one as `system`,
+with when it was read (`readAt`):
 
-- On macOS, one `sysctl` that thread starts with `hostEnv()`: `pressure`, the kernel's memory pressure level (`normal`, `warn` or `critical`), `availablePercent`, the share of memory it counts as available, `compressedBytes`, what the memory compressor holds, and `swapUsedBytes` and `swapTotalBytes`.
+- On macOS,
+  one `sysctl` that thread starts with `hostEnv()`:
+  `pressure`,
+  the kernel's memory pressure level (`normal`,
+  `warn` or `critical`),
+  `availablePercent`,
+  the share of memory it counts as available,
+  `compressedBytes`,
+  what the memory compressor holds,
+  and `swapUsedBytes` and `swapTotalBytes`.
 - On Linux, `/proc/meminfo` and `/proc/pressure/memory`: `availablePercent`, MemAvailable over MemTotal, the swap figures, and `pressureStall`, the share of the last ten seconds in which some (`someAvg10`) or all (`fullAvg10`) tasks waited on memory.
 - On Windows, nothing; `system` is absent.
 
@@ -317,7 +380,9 @@ The tally's thread writes it every minute (`TALLY_WRITE_MS`) and when the record
 ## The first mate's offer
 
 Each completed or recovered interrupted incident is handed to the core and counted in the tally.
-When the app first starts on a new version, the record's thread first recovers the previous runs' unfinished stalls and says so (`{ recovered: true }`); the recorder then takes every earlier version out of the tally and hands each that had a stall to the core as that version's summary (`onVersionsEnded`).
+When the app first starts on a new version,
+the record's thread first recovers the previous runs' unfinished stalls and says so (`{ recovered: true }`);
+the recorder then takes every earlier version out of the tally and hands each that had a stall to the core as that version's summary (`onVersionsEnded`).
 When one of the captain's projects lives at Infinitary's own source on GitHub (`INFINITARY_SOURCE`, matched by where the project lives, not its name), the first mate hears each summary as a `freeze-recorded` wake, at most once per installed app version through the durable inbox's once-identity.
 The wake says how many runs and minutes awake the version had, how many times the main thread stopped and about how many a minute, their time and processor time in all and any that never finished, then every location, most time first, each with its count, time, processor time, longest, first and last seen and uncertain marks, and the longest stall's identity and capture timing.
 When the version had sampled stalls, their native stacks follow the locations, one line each with the stall's length, start and incident; a version with none says nothing of them.
