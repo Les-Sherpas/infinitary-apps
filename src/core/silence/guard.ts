@@ -175,8 +175,8 @@ export class SilenceGuard {
     await log(
       `the server ran nothing for ${Math.round(state.certainMs / 1_000)} s and is ended, unless one last look finds it running`,
     );
-    // Nothing may wake or ask the server from here on: a paused one hears neither, so either could
-    // only end one that had just come back.
+    // Nothing may wake or ask the server from here on: another wake could bring it back just as it
+    // is ended, and only a server that runs again could answer a request to stop.
     const last = await server.read();
     const stillPaused = last !== null && last !== "gone" && !last.held && last.used === state.used;
     if (this.silence === null || !stillPaused) return leave("it runs");
