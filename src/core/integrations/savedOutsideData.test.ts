@@ -7,7 +7,7 @@ import {
   readFileSync,
   writeFileSync,
 } from "node:fs";
-import { appendFile } from "node:fs/promises";
+import { appendFile, open, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { GOOGLE_DATA_KEPT, NOTICE_ACCEPTED } from "@shared/integrations";
 import { fencedAnswer, fencedSpans, GOOGLE_DATA_FENCE } from "@shared/outsideData";
@@ -49,6 +49,8 @@ import type { OutsideDue, PlacedOutsideVisit } from "./savedOutsideData";
 
 // Every node:fs call still runs; a test reads which synchronous writes the app made.
 vi.mock("node:fs", { spy: true });
+// And which files it opened to read.
+vi.mock("node:fs/promises", { spy: true });
 
 /** An agent's reason, which every call to Google carries (docs/integrations.md, "The rules"). */
 const CALL_REASON = "Find the invoice the captain asked about.";
@@ -664,6 +666,42 @@ describe("words from outside in saved conversations", () => {
     await w.saved.sweep();
     expect(readFileSync(firstmateFile, "utf8")).not.toContain(LENA.subject);
     expect(readFileSync(firstmateFile, "utf8")).toContain(NOTE);
+  });
+
+  // INF-17642: "a retry for a busy conversation reads only what is due". A
+  // first mate's record runs to gigabytes, and each minute's retry read all of it.
+  it("read only what is due once the turn that held a conversation off the last sweep ended", async () => {
+    const w = await world();
+    const read = await w.service.call(
+      { kind: "firstmate" },
+      "Google",
+      "read_message",
+      { id: w.google.deliver(LENA) },
+      CALL_REASON,
+    );
+    const due = join(w.paths.firstmateSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
+    const clear = join(w.paths.firstmateSessionsDir, "2026-09-21T10-30-00-000Z_4b7e.jsonl");
+    w.append(due, w.piTurn("call-1", read.text));
+    w.append(clear, w.piTurn("call-2", "Invoices/October/2214.pdf", "ls Invoices/October"));
+    /** Which of the two a sweep read. */
+    const readBySweep = async () => {
+      const calls = [open, readFile].map((call) => vi.mocked(call));
+      for (const call of calls) call.mockClear();
+      await w.saved.sweep();
+      const paths = new Set(calls.flatMap((call) => call.mock.calls.map(([path]) => String(path))));
+      return [due, clear].filter((file) => paths.has(file));
+    };
+
+    w.clock.now += 31 * DAY;
+    w.holding.add(FIRSTMATE_READER);
+    expect(await readBySweep()).toEqual([due, clear]);
+    expect(readFileSync(due, "utf8")).toContain(LENA.subject);
+
+    w.holding.delete(FIRSTMATE_READER);
+    w.clock.now += 60_000;
+    expect(await readBySweep()).toEqual([due]);
+    expect(readFileSync(due, "utf8")).not.toContain(LENA.subject);
+    expect(readFileSync(due, "utf8")).toContain(NOTE);
   });
 
   it("scrubs a first mate transcript in another login’s project folder", async () => {

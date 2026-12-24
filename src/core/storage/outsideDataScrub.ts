@@ -31,12 +31,12 @@ export type ScrubRule = {
 };
 
 /**
- * What a saved line holding a due span must contain, written as it is
- * saved: a mark's characters are none JSON escapes. Undefined when the rule
- * names no labels, so any line with a `[[` may hold one.
+ * What a saved line or text holding a due span must contain, written as it
+ * is saved: a mark's characters are none JSON escapes. Any `[[` may open
+ * one when the rule names no labels.
  */
-function fenceMarks(rule: ScrubRule): string[] | undefined {
-  return rule.labels?.flatMap((label) => [`[[${label} fence=`, `[[/${label} fence=`]);
+export function fenceMarks(rule: ScrubRule): string[] {
+  return rule.labels?.flatMap((label) => [`[[${label} fence=`, `[[/${label} fence=`]) ?? ["[["];
 }
 
 /**
@@ -249,46 +249,31 @@ function replacedCopy(copy: unknown, note: string): unknown {
 }
 
 /** What ends each whole line of a saved JSONL record. */
-const NEWLINE = 0x0a;
+export const NEWLINE = 0x0a;
 
-/** What every fenced span holds, and every call that fetched words before the fence, as bytes. */
-export const FENCE_HINT = Buffer.from("[[");
-export const CALL_HINTS = [
-  Buffer.from("use_integration"),
-  Buffer.from("infinitary-integrations-axi"),
-];
+/** What every call that fetched words before the fence names. */
+const CALL_HINTS = ["use_integration", "infinitary-integrations-axi"];
 
 /**
- * About how many bytes of a saved JSONL record one step decodes and reads:
- * a few milliseconds of main-thread work, where a first mate's whole
- * conversation runs to tens of megabytes.
+ * Bytes of a saved record and the text that takes their place: a changed
+ * line without its newline, or a text file whole.
  */
-export const JSON_LINE_STEP_BYTES = 1 << 20;
+export type SavedEdit = {
+  from: number;
+  to: number;
+  text: string;
+  /** How many spans and results it replaced. */
+  replaced: number;
+};
 
 /**
- * A saved JSONL record's whole lines, a step of about
- * `JSON_LINE_STEP_BYTES` at a time: `from` is where a step's first line
- * starts and `to` is past its last newline, a byte no UTF-8 character holds
- * inside it, so each step decodes on its own. The text after the record's
- * last newline is a line still being written and is never read.
- */
-export function* jsonLineSteps(bytes: Buffer): Generator<{ from: number; to: number }> {
-  const end = bytes.lastIndexOf(NEWLINE) + 1;
-  for (let from = 0; from < end; ) {
-    const to = bytes.indexOf(NEWLINE, Math.min(from + JSON_LINE_STEP_BYTES, end - 1)) + 1;
-    yield { from, to };
-    from = to;
-  }
-}
-
-/**
- * Reading a saved JSONL record's whole lines in order, a step at a time: a
+ * Reading a saved JSONL record's whole lines in order, some at a time: a
  * call that fetched a label's words before the fence is remembered until
- * its result comes.
+ * its result comes, however many lines are read between them.
  */
 export class JsonLineScrub {
   private readonly legacy: { label: string; names: Set<string>; ids: Set<string> }[];
-  private readonly marks: string[] | undefined;
+  private readonly marks: string[];
   private collected = false;
 
   constructor(
@@ -305,23 +290,25 @@ export class JsonLineScrub {
   }
 
   /**
-   * One step's lines, as their bytes up to its last newline: each line with
-   * something due replaced, by its place in the step, or undefined when no
-   * line is. A step holding no mark, no call and no awaited result is never
-   * decoded.
+   * The next whole lines, which start at `start` in the record: an edit for
+   * each with something due in it. Only a changed line's bytes are written
+   * again: the app's copy of a Claude transcript is rewritten apart from the
+   * client's and stays a byte prefix of it only while each line's bytes
+   * depend on that line alone. Lines holding no mark, no call and no awaited
+   * result are never decoded.
    */
-  step(bytes: Buffer): { lines: Map<number, string>; replaced: number } | undefined {
-    const watchesCalls = this.legacy.length > 0 && CALL_HINTS.some((hint) => bytes.includes(hint));
-    if (!this.collected && !watchesCalls && !bytes.includes(FENCE_HINT)) return undefined;
-    const lines = new Map<number, string>();
-    let replaced = 0;
-    for (const [index, line] of bytes.toString("utf8").split("\n").entries()) {
-      const done = this.line(line, watchesCalls);
-      if (done.replaced === 0) continue;
-      lines.set(index, done.value);
-      replaced += done.replaced;
+  edits(lines: Buffer, start: number): SavedEdit[] {
+    const watchesCalls = this.legacy.length > 0 && CALL_HINTS.some((hint) => lines.includes(hint));
+    if (!this.collected && !watchesCalls && !this.marks.some((mark) => lines.includes(mark)))
+      return [];
+    const edits: SavedEdit[] = [];
+    for (let from = 0; from < lines.length; ) {
+      const to = lines.indexOf(NEWLINE, from);
+      const { value, replaced } = this.line(lines.toString("utf8", from, to), watchesCalls);
+      if (replaced > 0) edits.push({ from: start + from, to: start + to, text: value, replaced });
+      from = to + 1;
     }
-    return replaced ? { lines, replaced } : undefined;
+    return edits;
   }
 
   /** One whole line, without its newline, with what is due in it replaced. */
@@ -329,14 +316,10 @@ export class JsonLineScrub {
     const unchanged = { value: line, replaced: 0 };
     const rule = this.rule;
     const legacy = this.legacy;
-    const marks = this.marks;
-    const marked =
-      line.includes("[[") && (marks === undefined || marks.some((mark) => line.includes(mark)));
+    const marked = this.marks.some((mark) => line.includes(mark));
     // A call that fetched a label's words names `use_integration` or the
     // integrations command; a result is read only once such a call was collected.
-    const calling =
-      watchesCalls &&
-      (line.includes("use_integration") || line.includes("infinitary-integrations-axi"));
+    const calling = watchesCalls && CALL_HINTS.some((hint) => line.includes(hint));
     const callish =
       calling ||
       (this.collected &&
@@ -378,53 +361,4 @@ export class JsonLineScrub {
     }
     return count === 0 ? unchanged : { value: JSON.stringify(next), replaced: count };
   }
-}
-
-/**
- * A saved JSONL record with its due words replaced. A line that changes is
- * written again; every other line, and a last line not yet ended, stays
- * byte for byte.
- */
-export function scrubJsonLines(
-  bytes: Buffer,
-  rule: ScrubRule,
-  options: { at: number; legacy?: readonly LegacyCalls[] },
-): Scrubbed<Buffer> {
-  const steps = scrubJsonLineSteps(bytes, rule, options);
-  for (;;) {
-    const next = steps.next();
-    if (next.done) return next.value;
-  }
-}
-
-/** `scrubJsonLines`, pausing after each step so its caller can let other work run. */
-export function* scrubJsonLineSteps(
-  bytes: Buffer,
-  rule: ScrubRule,
-  options: { at: number; legacy?: readonly LegacyCalls[] },
-): Generator<void, Scrubbed<Buffer>, void> {
-  const scrub = new JsonLineScrub(rule, options.at, options.legacy);
-  const parts: Buffer[] = [];
-  let kept = 0;
-  let replaced = 0;
-  for (const { from, to } of jsonLineSteps(bytes)) {
-    const done = scrub.step(bytes.subarray(from, to - 1));
-    if (done) {
-      let line = 0;
-      let start = from;
-      // Only a changed line's bytes are written again: the app's copy of a
-      // Claude transcript is rewritten apart from the client's and stays a
-      // byte prefix of it only while each line's bytes depend on that line alone.
-      for (const [index, value] of done.lines) {
-        for (; line < index; line += 1) start = bytes.indexOf(NEWLINE, start) + 1;
-        parts.push(bytes.subarray(kept, start), Buffer.from(value));
-        kept = bytes.indexOf(NEWLINE, start);
-      }
-      replaced += done.replaced;
-    }
-    yield;
-  }
-  if (replaced === 0) return { value: bytes, replaced: 0 };
-  parts.push(bytes.subarray(kept));
-  return { value: Buffer.concat(parts), replaced };
 }

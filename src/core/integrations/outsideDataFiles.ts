@@ -7,16 +7,16 @@ import {
   statSync,
   utimesSync,
 } from "node:fs";
-import { readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { type FileHandle, open, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join } from "node:path";
-import { setImmediate as nextTurn } from "node:timers/promises";
 import {
-  CALL_HINTS,
-  FENCE_HINT,
+  fenceMarks,
+  JsonLineScrub,
   type LegacyCalls,
+  NEWLINE,
+  type SavedEdit,
   type Scrubbed,
   type ScrubRule,
-  scrubJsonLineSteps,
   scrubText,
   scrubValue,
 } from "../storage/outsideDataScrub";
@@ -163,9 +163,68 @@ export function sessionIdsIn(dir: string): string[] {
     .filter((id) => SESSION_ID.test(id) && !id.includes("_"));
 }
 
+/**
+ * How much of a saved file is read at a time. A first mate keeps gigabytes
+ * of conversations, and what a read holds lies outside the JavaScript heap,
+ * where it is let go only at a full collection: files read whole added
+ * gigabytes to the app's memory within one pass.
+ */
+export const PIECE_BYTES = 1 << 20;
+
+/** A file opened to be read that could not be read to its end. */
+class Unreadable extends Error {}
+
+function unreadable(cause: unknown): never {
+  throw new Unreadable("a saved file could not be read to its end", { cause });
+}
+
+/**
+ * A saved JSONL record's whole lines, a piece at a time, each with where it
+ * starts in the record. Every piece is read into the same buffer, so one is
+ * gone once the next is asked for; only a line longer than the buffer makes
+ * it grow. A newline is a byte no UTF-8 character holds inside it, so each
+ * piece decodes on its own. The text after the record's last newline is a
+ * line still being written and is never given.
+ */
+async function* linePieces(source: FileHandle): AsyncGenerator<{ start: number; lines: Buffer }> {
+  let held = Buffer.allocUnsafe(PIECE_BYTES);
+  let filled = 0;
+  let start = 0;
+  for (;;) {
+    if (filled === held.length) held = Buffer.concat([held], held.length * 2);
+    const { bytesRead } = await source
+      .read(held, filled, held.length - filled, start + filled)
+      .catch(unreadable);
+    if (bytesRead === 0) return;
+    const newline = held.subarray(filled, filled + bytesRead).lastIndexOf(NEWLINE);
+    const whole = filled + newline + 1;
+    filled += bytesRead;
+    if (newline === -1) continue;
+    yield { start, lines: held.subarray(0, whole) };
+    held.copyWithin(0, whole, filled);
+    start += whole;
+    filled -= whole;
+  }
+}
+
+/** Whether a text file holds one of these marks, wherever a piece of it ends. */
+async function holdsMark(source: FileHandle, marks: readonly string[]): Promise<boolean> {
+  const overlap = Math.max(0, ...marks.map((mark) => mark.length - 1));
+  const held = Buffer.allocUnsafe(overlap + PIECE_BYTES);
+  let kept = 0;
+  for (let position = 0; ; ) {
+    const { bytesRead } = await source.read(held, kept, PIECE_BYTES, position).catch(unreadable);
+    if (bytesRead === 0) return false;
+    const text = held.subarray(0, kept + bytesRead);
+    if (marks.some((mark) => text.includes(mark))) return true;
+    position += bytesRead;
+    kept = Math.min(overlap, text.length);
+    held.copyWithin(0, text.length - kept, text.length);
+  }
+}
+
 /** A saved text file other than a JSONL record, with its due words replaced. */
-function scrubFile(file: string, bytes: Buffer, rule: ScrubRule, at: number): Scrubbed<string> {
-  const content = bytes.toString("utf8");
+function scrubFile(file: string, content: string, rule: ScrubRule, at: number): Scrubbed<string> {
   if (extname(file) === ".json") {
     try {
       const done = scrubValue(JSON.parse(content), rule, at);
@@ -179,32 +238,34 @@ function scrubFile(file: string, bytes: Buffer, rule: ScrubRule, at: number): Sc
   return scrubText(content, rule, at);
 }
 
-/**
- * A saved JSONL record with its due words replaced, a step at a time with
- * the main thread's other work let in between steps: a pass reads every
- * conversation, and the first mate's run to tens of megabytes.
- */
-async function scrubLetting(
-  bytes: Buffer,
+/** What is due in an open file, in the order it stands there. */
+async function* dueEdits(
+  file: string,
+  source: FileHandle,
   rule: ScrubRule,
   legacy: readonly LegacyCalls[],
   at: number,
-): Promise<Scrubbed<Buffer>> {
-  const steps = scrubJsonLineSteps(bytes, rule, { at, legacy });
-  for (;;) {
-    const next = steps.next();
-    if (next.done) return next.value;
-    await nextTurn();
+): AsyncGenerator<SavedEdit> {
+  if (extname(file) === ".jsonl") {
+    const scrub = new JsonLineScrub(rule, at, legacy);
+    for await (const { start, lines } of linePieces(source)) yield* scrub.edits(lines, start);
+    return;
   }
+  // A passage may run over any number of a text's lines, so one that holds a mark is read whole.
+  if (!(await holdsMark(source, fenceMarks(rule)))) return;
+  const bytes = await source.readFile().catch(unreadable);
+  const done = scrubFile(file, bytes.toString("utf8"), rule, at);
+  if (done.replaced > 0)
+    yield { from: 0, to: bytes.length, text: done.value, replaced: done.replaced };
 }
 
 /**
- * How much of what a pass would write it keeps for the rewrite, over the
- * files of one conversation it found something due in before letting it
- * go: two of a first mate's largest conversations. A delete can find every
- * file due at once, and the app's memory holds only so many.
+ * How much text a pass keeps for the rewrite, over the files of one
+ * conversation it found something due in before letting it go. It keeps
+ * only the lines that change, so this holds thousands of them; a delete can
+ * find every file due at once, and the app's memory holds only so many.
  */
-const KEPT_WRITES_MAX_BYTES = 128 * 1024 * 1024;
+const KEPT_WRITES_MAX_BYTES = 16 * 1024 * 1024;
 
 /** What a pass may still keep of what it would write, for one conversation's files. */
 export type KeptWrites = { bytes: number };
@@ -214,13 +275,14 @@ export function keptWrites(): KeptWrites {
 }
 
 /**
- * A file a pass found something due in: what it would be written as, when
- * the pass could keep it, and its size and change time when read. `writeDue`
- * writes what was kept only while the file is still that size and time.
+ * A file a pass found something due in: what takes the place of it, when
+ * the pass could keep it, and the file's size and change time when read.
+ * `writeDue` writes what was kept only while the file is still that size
+ * and time.
  */
 export type DueFile = {
   file: string;
-  written?: Buffer | string;
+  edits?: readonly SavedEdit[];
   replaced: number;
   size: number;
   mtimeMs: number;
@@ -228,7 +290,7 @@ export type DueFile = {
 
 /**
  * What is due in a file, read without changing it; undefined when nothing
- * is. What it would write is kept while `kept` has room for it.
+ * is. What takes its place is kept while `kept` has room for it.
  */
 export async function dueIn(
   file: string,
@@ -237,36 +299,102 @@ export async function dueIn(
   since: number | undefined,
   kept?: KeptWrites,
 ): Promise<DueFile | undefined> {
-  let facts: Awaited<ReturnType<typeof stat>>;
+  const read = await readFor(file, rule, legacy, since, kept);
+  return read && read.replaced > 0 ? read : undefined;
+}
+
+/** `dueIn` for a file whatever it holds; undefined for one last written before `since` or that cannot be read. */
+async function readFor(
+  file: string,
+  rule: ScrubRule,
+  legacy: readonly LegacyCalls[],
+  since: number | undefined,
+  kept: KeptWrites | undefined,
+): Promise<DueFile | undefined> {
+  const facts = await stat(file).catch(() => undefined);
+  if (!facts || (since !== undefined && facts.mtimeMs < since)) return undefined;
+  const source = await open(file).catch(() => undefined);
+  if (!source) return undefined;
   try {
-    facts = await stat(file);
-  } catch {
-    return undefined;
+    let replaced = 0;
+    let edits: SavedEdit[] | undefined = [];
+    let room = kept?.bytes ?? 0;
+    for await (const edit of dueEdits(file, source, rule, legacy, facts.mtimeMs)) {
+      replaced += edit.replaced;
+      room -= Buffer.byteLength(edit.text);
+      if (room < 0) edits = undefined;
+      edits?.push(edit);
+    }
+    if (kept && edits) kept.bytes = room;
+    return {
+      file,
+      ...(edits ? { edits } : {}),
+      replaced,
+      size: facts.size,
+      mtimeMs: facts.mtimeMs,
+    };
+  } catch (error) {
+    if (error instanceof Unreadable) return undefined;
+    throw error;
+  } finally {
+    await source.close();
   }
-  if (since !== undefined && facts.mtimeMs < since) return undefined;
-  let bytes: Buffer;
-  try {
-    bytes = await readFile(file);
-  } catch {
-    return undefined;
+}
+
+/**
+ * The files one visit to a conversation read and found nothing due in, kept
+ * until a visit finishes it: a visit that could not, because a turn came
+ * meanwhile, is tried again within a minute, and each try would read a
+ * first mate's gigabytes again. The next try opens a file only when it
+ * changed since or something left in it has come due. It holds no words,
+ * only each file's size and change time, and when the earliest words left
+ * in it were read.
+ */
+export class ClearedFiles {
+  private asked = "";
+  private readonly files = new Map<string, { size: number; mtimeMs: number; left: number }>();
+
+  /** What is due in a conversation's files, those last written before `since` left out. */
+  async dueIn(
+    files: readonly string[],
+    { kinds, legacy }: { kinds: readonly DueKind[]; legacy: readonly LegacyCalls[] },
+    since: number | undefined,
+  ): Promise<DueFile[]> {
+    const rule = dueRule(kinds);
+    // Another kind of words, or another name for the calls that fetched them, was not looked for.
+    const asked = JSON.stringify([rule.labels, legacy]);
+    if (asked !== this.asked) this.files.clear();
+    this.asked = asked;
+    const until = Math.max(...kinds.map((kind) => kind.until));
+    const kept = keptWrites();
+    const due: DueFile[] = [];
+    for (const file of files) {
+      if (await this.stillClear(file, until)) continue;
+      let left = Number.POSITIVE_INFINITY;
+      const noting: ScrubRule = {
+        ...rule,
+        due: (label, at, ...rest) => {
+          if (rule.due(label, at, ...rest)) return true;
+          if (rule.labels?.includes(label)) left = Math.min(left, at);
+          return false;
+        },
+      };
+      const read = await readFor(file, noting, legacy, since, kept);
+      if (!read) continue;
+      if (read.replaced > 0) due.push(read);
+      else this.files.set(file, { size: read.size, mtimeMs: read.mtimeMs, left });
+    }
+    return due;
   }
-  let done: Scrubbed<Buffer | string>;
-  if (extname(file) === ".jsonl") done = await scrubLetting(bytes, rule, legacy, facts.mtimeMs);
-  else {
-    const hinted =
-      bytes.includes(FENCE_HINT) ||
-      (legacy.length > 0 && CALL_HINTS.some((hint) => bytes.includes(hint)));
-    if (!hinted) return undefined;
-    done = scrubFile(file, bytes, rule, facts.mtimeMs);
+
+  private async stillClear(file: string, until: number): Promise<boolean> {
+    const cleared = this.files.get(file);
+    if (!cleared) return false;
+    const facts = cleared.left > until ? await stat(file).catch(() => undefined) : undefined;
+    if (facts?.size === cleared.size && facts.mtimeMs === cleared.mtimeMs) return true;
+    this.files.delete(file);
+    return false;
   }
-  if (done.replaced === 0) return undefined;
-  const due: DueFile = { file, replaced: done.replaced, size: facts.size, mtimeMs: facts.mtimeMs };
-  const size = typeof done.value === "string" ? Buffer.byteLength(done.value) : done.value.length;
-  if (kept && size <= kept.bytes) {
-    kept.bytes -= size;
-    due.written = done.value;
-  }
-  return due;
 }
 
 /**
@@ -287,7 +415,7 @@ export async function rewrite(
   return done.replaced;
 }
 
-/** Room for a file's whole result: what reads it this way holds one file's at a time. */
+/** Room for everything that changes in a file: what reads it this way holds one file's at a time. */
 function keptWhole(): KeptWrites {
   return { bytes: Number.POSITIVE_INFINITY };
 }
@@ -306,12 +434,12 @@ const WRITE_ROUNDS = 3;
 /**
  * Write the files `dueIn` found something due in with it replaced, keeping
  * their mode and their times. Each replacement is written beside its file
- * first, with the main thread let go between writes: as `dueIn` kept it
- * while the file is still the size and change time it was read at, and
- * otherwise read and replaced again. Then `held` is asked, and from it to
- * the last rename only each file's size and change time are read and the
- * files renamed into place, so no turn opens one between the check and its
- * rename. A file written since its replacement was read is left as it is
+ * first, a piece at a time with the main thread let go between pieces: from
+ * what `dueIn` kept while the file is still the size and change time it was
+ * read at, and otherwise from the file read again. Then `held` is asked, and
+ * from it to the last rename only each file's size and change time are read
+ * and the files renamed into place, so no turn opens one between the check
+ * and its rename. A file written since its replacement was read is left as it is
  * and read again, so nothing a writer added is lost.
  */
 export async function writeDue(
@@ -378,18 +506,47 @@ async function stage(
     return undefined;
   }
   const found =
-    read?.written !== undefined && facts.size === read.size && facts.mtimeMs === read.mtimeMs
+    read?.edits && facts.size === read.size && facts.mtimeMs === read.mtimeMs
       ? read
       : await dueIn(file, rule, legacy, undefined, keptWhole());
-  if (found?.written === undefined) return undefined;
+  if (!found?.edits) return undefined;
+  const source = await open(file).catch(() => undefined);
+  if (!source) return undefined;
   const temp = `${file}.${process.pid}.outside`;
   try {
-    await writeFile(temp, found.written, { mode: facts.mode & 0o777 });
+    await writeFile(temp, withEdits(source, found.edits), { mode: facts.mode & 0o777 });
   } catch (error) {
     await rm(temp, { force: true });
     throw error;
+  } finally {
+    await source.close();
   }
   return { file, temp, replaced: found.replaced, size: found.size, mtimeMs: found.mtimeMs };
+}
+
+/**
+ * A file's bytes from its start, each edit's text in place of what it
+ * replaces, a piece at a time. A file cut shorter since it was read ends
+ * there: `place` leaves it as it is.
+ */
+async function* withEdits(
+  source: FileHandle,
+  edits: readonly SavedEdit[],
+): AsyncGenerator<Buffer | string> {
+  const piece = Buffer.allocUnsafe(PIECE_BYTES);
+  let position = 0;
+  const end = { from: Number.POSITIVE_INFINITY, to: Number.POSITIVE_INFINITY, text: "" };
+  for (const { from, to, text } of [...edits, end]) {
+    while (position < from) {
+      const length = Math.min(piece.length, from - position);
+      const { bytesRead } = await source.read(piece, 0, length, position);
+      if (bytesRead === 0) return;
+      yield piece.subarray(0, bytesRead);
+      position += bytesRead;
+    }
+    yield text;
+    position = to;
+  }
 }
 
 /**

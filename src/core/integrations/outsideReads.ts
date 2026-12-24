@@ -64,7 +64,8 @@ export class OutsideReads {
 
   /**
    * A pass could not finish this conversation (it was working): the next
-   * sweep reads it again, every file of it, whatever their age.
+   * sweep looks at every file of it, whatever their age, and opens those the
+   * pass did not already find clear (`ClearedFiles`).
    */
   retry(reader: string): void {
     this.note(reader, 0);

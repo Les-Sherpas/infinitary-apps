@@ -269,8 +269,9 @@ Each span is dated by the moment in its own opening mark, so an older answer goe
 An answer saved before the fence existed carries no marks: a delete finds it by the call that fetched it, the first mate's `use_integration` or a crewmate's `infinitary-integrations-axi call` naming that integration, and replaces the whole answer.
 A kept conversation is rewritten line by line, keeping every other line byte for byte, through a temporary file and one rename, and keeps its file times: the live copy of a Claude conversation left in several login folders is the one written last (`docs/claude-client.md`), so a rewrite never dates a frozen copy now.
 A pass lists each Claude login folder's `projects/` once, the first time a conversation on this computer needs it, a folder at a time with the app's other work let in between reads, and asks whether a conversation is working before it lists anything (`ClaudeFiles.list`).
-A pass reads a conversation in steps of about 1 MiB, letting the app's other work run between them, and keeps what it would write (`src/core/integrations/outsideDataFiles.ts`).
-Once the conversation is let go, it writes each file's replacement beside it, letting the app's other work run between writes: what it kept while the file is still the size and change time it read, and otherwise the file read and replaced again (`writeDue`).
+A pass reads each file of a conversation 1 MiB at a time into one buffer, letting the app's other work run between pieces, and keeps only the lines it would change (`src/core/integrations/outsideDataFiles.ts`): a file read whole is held outside the JavaScript heap until a full collection, so a first mate's gigabytes of conversations would raise the app's memory by as much.
+A text file, such as a spilled output, is looked through the same way and read whole only when it holds a mark, since a passage in it may run over any number of lines.
+Once the conversation is let go, it writes each file's replacement beside it, a piece at a time: the file's own bytes with the kept lines in their places while the file is still the size and change time it read, and otherwise the file read and replaced again (`writeDue`).
 Only then does it ask whether a turn holds the conversation, and from that check to the last rename it reads only each file's size and change time and renames, so no turn opens a file between its check and its rename.
 A file written since its replacement was read keeps what was written: it is read and replaced again, up to three times in a pass, and otherwise the conversation is read again on a later sweep.
 A line the client is still writing is left as it is.
@@ -306,9 +307,10 @@ Where the words went is a ledger, `userData/integrations/outside-reads.json` (`O
 `IntegrationsService` writes an hour there whenever it fences an answer or a rule's event summary for a reader.
 A sweep on the shared ticker, once a minute, reads only the conversations holding an hour that is now due, and only the files written since then, so it never walks every saved session.
 A conversation in a turn is never rewritten under its writer.
-The pass lets go of it between turns, so its next turn opens it from its files, and one that is working is noted to be read whole on a later sweep.
+The pass lets go of it between turns, so its next turn opens it from its files, and one that is working is noted to be visited again on the next sweep, whatever its files' age.
+Until a visit finishes, the app keeps in memory which of the conversation's files a visit found nothing due in, each with its size, its change time and when the earliest words left in it were read (`ClearedFiles`): the next visit opens only a file that changed since, one whose words came due since, or one with something due.
 A computer that runs work reads every file of a conversation at each visit, since its clock is its own, and a task that no longer exists is dropped from the ledger.
-`src/core/storage/outsideDataScrub.test.ts` holds the replacement over lines as Pi and the Claude client save them, `src/core/integrations/savedOutsideData.test.ts` holds the pass over a scratch userData with the Google stand-in, and `src/core/placed/placedOutside.test.ts` holds it over a crewmate on a computer that runs work, across the real connection.
+`src/core/storage/outsideDataScrub.test.ts` holds the replacement over lines as Pi and the Claude client save them, `src/core/integrations/outsideDataPieces.bounded.test.ts` holds that it is the same wherever a read ends and that a visit tried again misses nothing due, `src/core/integrations/outsideDataFiles.test.ts` holds the memory a pass takes, `src/core/integrations/savedOutsideData.test.ts` holds the pass over a scratch userData with the Google stand-in, and `src/core/placed/placedOutside.test.ts` holds it over a crewmate on a computer that runs work, across the real connection.
 
 ## Notes moved from AGENTS.md
 

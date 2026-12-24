@@ -16,12 +16,10 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import {
   ClaudeFiles,
+  ClearedFiles,
   conversationFiles,
-  type DueFile,
   type DueKind,
-  dueIn,
   dueRule,
-  keptWrites,
   sessionIdsIn,
   textFilesUnder,
   writeDue,
@@ -129,6 +127,8 @@ type Visit = "changed" | "unchanged" | "waiting" | "gone" | Later;
 
 export class SavedOutsideData {
   private pass: Promise<unknown> = Promise.resolve();
+  /** What a visit still to be finished need not read again, by conversation. */
+  private readonly unfinished = new Map<string, ClearedFiles>();
 
   constructor(private readonly options: SavedOutsideDataOptions) {}
 
@@ -246,8 +246,11 @@ export class SavedOutsideData {
       if (visit === "changed" || visit === "unchanged") this.options.reads.settle(reader, cutoff);
       else if (visit === "gone") this.options.reads.forget(reader);
       // A conversation still working, one this pass could not finish, and
-      // one whose computer it could not ask are read again, whole, on the next sweep.
+      // one whose computer it could not ask are visited again on the next
+      // sweep, whatever their files' age.
       else this.options.reads.retry(reader);
+      if (visit === "changed" || visit === "unchanged" || visit === "gone")
+        this.unfinished.delete(reader);
       visits.push(visit);
     }
     return visits;
@@ -304,12 +307,9 @@ export class SavedOutsideData {
     if (this.options.conversations.busy(reader)) return "waiting";
     const files = filesOf(await claude());
     const since = full ? undefined : this.options.reads.earliestDue(reader, cutoff);
-    const dueFiles: DueFile[] = [];
-    const kept = keptWrites();
-    for (const file of files) {
-      const found = await dueIn(file, rule, legacy, since, kept);
-      if (found) dueFiles.push(found);
-    }
+    const cleared = this.unfinished.get(reader) ?? new ClearedFiles();
+    this.unfinished.set(reader, cleared);
+    const dueFiles = await cleared.dueIn(files, due, since);
     let changed = records;
     if (dueFiles.length > 0) {
       if (!(await this.options.conversations.release(reader))) return "waiting";
