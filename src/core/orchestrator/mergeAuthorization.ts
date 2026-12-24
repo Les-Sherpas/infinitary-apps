@@ -829,7 +829,7 @@ export function declareMergeGuidance(
       {
         news: true,
         feed: true,
-        data: { feedLine: true, mergeGuidance: declared },
+        data: { mergeGuidance: declared },
       },
     );
     return {
@@ -1179,7 +1179,7 @@ export function declareMergeRepair(
       ...(approvedReading || repairedReading ? { versionReadings } : {}),
       ...history,
     });
-    tasks.note(taskId, note, { news: true, feed, data: { feedLine: feed, mergeRepair: step } });
+    tasks.note(taskId, note, { news: true, feed, data: { mergeRepair: step } });
   };
   // The work changed: the approval no longer covers it, whatever the lineage.
   if (step.impact === "changed-work") {
@@ -1457,7 +1457,7 @@ export function decideMergeRepair(
   tasks.note(builderId, changedWorkNote(authorization, verdict, decider).said, {
     news: true,
     feed: true,
-    data: { feedLine: true, mergeRepair: assessed },
+    data: { mergeRepair: assessed },
   });
   return {
     decided: "ended",
