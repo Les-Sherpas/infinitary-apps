@@ -39,11 +39,13 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -89,6 +91,7 @@ fun CrewSummary(
     val project = listOfNotNull(board?.projects.orEmpty().firstOrNull { it.id == task.projectId }?.name, task.place?.where)
         .filter { it.isNotEmpty() }.joinToString(" · ")
     val plan = if (facts.status.mark == "done" || facts.status.mark == "dropped") null else facts.plan?.takeIf { it.items.isNotEmpty() }
+    val labels = widestLabel(task)
 
     Column(
         Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
@@ -122,16 +125,16 @@ fun CrewSummary(
                 }
             }
         }
-        if (task.program == true) Parts(task, tasks, show)
+        if (task.program == true) Parts(task, tasks, labels, show)
         Column(verticalArrangement = Arrangement.spacedBy(ROW_GAP)) {
-            FactRow(PhoneMessages.`uiTaskFactsTask`()) {
+            FactRow(PhoneMessages.`uiTaskFactsTask`(), labels) {
                 Text(facts.title, style = PhoneFonts.subheadline, fontWeight = FontWeight.Medium, color = palette.text, modifier = Modifier.testTag("crew-summary-task"))
             }
-            if (project.isNotEmpty()) FactRow(PhoneMessages.`uiTaskFactsProject`()) {
+            if (project.isNotEmpty()) FactRow(PhoneMessages.`uiTaskFactsProject`(), labels) {
                 Text(project, style = PhoneFonts.subheadline, fontWeight = FontWeight.Medium, color = palette.text, modifier = Modifier.testTag("crew-summary-project"))
             }
             // Held open while the record is read, so the sheet does not jump.
-            if (!facts.read || facts.now != null) FactRow(PhoneMessages.`uiTaskFactsNow`()) {
+            if (!facts.read || facts.now != null) FactRow(PhoneMessages.`uiTaskFactsNow`(), labels) {
                 Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
                     val current = facts.now
                     if (current != null) {
@@ -143,7 +146,7 @@ fun CrewSummary(
             }
             plan?.let { shownPlan ->
                 val counts = PhoneTaskFacts.planCounts(shownPlan.items)
-                FactRow(PhoneMessages.`uiTaskFactsProgress`()) {
+                FactRow(PhoneMessages.`uiTaskFactsProgress`(), labels) {
                     Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
                         Text(PhoneMessages.`uiTaskFactsPlanCount`(`done` = counts.done.toString(), `total` = counts.total.toString()), style = PhoneFonts.micro, color = palette.muted, maxLines = 1)
                         if (counts.skipped > 0) Text(PhoneMessages.`uiTaskFactsPlanSkipped`(`count` = counts.skipped), style = PhoneFonts.micro, color = palette.muted, maxLines = 1)
@@ -169,18 +172,36 @@ fun CrewSummary(
 /** The host's own name for a model the catalog does not name: the id after its provider. */
 internal fun modelTail(model: String): String = model.substringAfter('/')
 
-/** One fact: its small label in a fixed column on the first line of its value, as the iPhone sets it, its value beside it. */
+/** How wide the widest label is, in pixels, of every row this task can take, shown yet or not, so a row the record's read adds moves none of the others. */
 @Composable
-private fun FactRow(label: String, value: @Composable () -> Unit) {
+private fun widestLabel(task: PhoneTask): Int {
+    val measurer = rememberTextMeasurer()
+    val labels = listOf(PhoneMessages.`uiTaskFactsTask`(), PhoneMessages.`uiTaskFactsProject`(), PhoneMessages.`uiTaskFactsNow`(), PhoneMessages.`uiTaskFactsProgress`()) +
+        if (task.program == true) listOf(PhoneMessages.`crewSummaryParts`(), PhoneMessages.`crewSummaryRunning`()) else emptyList()
+    return labels.maxOf { measurer.measure(it.uppercase(), PhoneFonts.micro, maxLines = 1).size.width }
+}
+
+/**
+ * One fact: its small label in a side column on the first line of its value, its value beside it. The column is as wide
+ * as the `widest` label, so every value starts at one edge and no label loses its end (INF-17253). It keeps the desktop's
+ * 66 dp where the labels are shorter, and takes no more than a third of the row, where a longer label ends in an
+ * ellipsis, as the iPhone's `PhoneFactRow`.
+ */
+@Composable
+private fun FactRow(label: String, widest: Int, value: @Composable () -> Unit) {
+    val column = Modifier.layout { words, row ->
+        val placed = words.measure(Constraints.fixedWidth(max(LABEL_WIDTH.roundToPx(), min(widest, row.maxWidth / 3))))
+        layout(placed.width, placed.height) { placed.placeRelative(0, 0) }
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(LABEL_GAP)) {
-        FactLabel(label, Modifier.width(LABEL_WIDTH).alignByBaseline())
+        FactLabel(label, Modifier.alignByBaseline().then(column), TextOverflow.Ellipsis)
         Box(Modifier.weight(1f).alignByBaseline()) { value() }
     }
 }
 
 @Composable
-private fun FactLabel(text: String, modifier: Modifier = Modifier) {
-    Text(text.uppercase(), style = PhoneFonts.micro, color = LocalPalette.current.muted, maxLines = 1, modifier = modifier)
+private fun FactLabel(text: String, modifier: Modifier = Modifier, overflow: TextOverflow = TextOverflow.Clip) {
+    Text(text.uppercase(), style = PhoneFonts.micro, color = LocalPalette.current.muted, maxLines = 1, overflow = overflow, modifier = modifier)
 }
 
 /** Reviewing, Part of and Blocked by: a small label, then each key, which shows that task here. */
@@ -210,7 +231,7 @@ private fun KeyButton(key: String, show: () -> Unit) {
 /** A program's parts: the counts, one bar with each state's share, and each running part's key. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Parts(program: PhoneTask, tasks: List<PhoneTask>, show: (PhoneTask) -> Unit) {
+private fun Parts(program: PhoneTask, tasks: List<PhoneTask>, labels: Int, show: (PhoneTask) -> Unit) {
     val palette = LocalPalette.current
     val parts = tasks.filter { it.parentId == program.id && it.kind == "work" && it.reviewOf == null && it.status != "dropped" }
         .sortedWith(compareBy<PhoneTask>({ it.createdAt }, { it.key }))
@@ -220,25 +241,24 @@ private fun Parts(program: PhoneTask, tasks: List<PhoneTask>, show: (PhoneTask) 
     val total = finished + running.size + waiting
     if (total == 0) return
     Column(Modifier.padding(bottom = 10.dp)) {
-        FactRow(PhoneMessages.`crewSummaryParts`()) {
-            Text(
-                PhoneMessages.`crewPartsCount`(`finished` = finished.toString(), `running` = running.size.toString(), `waiting` = waiting.toString()),
-                style = PhoneFonts.subheadline, color = palette.secondary, modifier = Modifier.testTag("crew-program-counts"),
-            )
-        }
-        Row(
-            Modifier.fillMaxWidth().padding(start = LABEL_WIDTH + LABEL_GAP, top = 5.dp).height(3.dp).clearAndSetSemantics {},
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            for ((part, count) in listOf("finished" to finished, "running" to running.size, "waiting" to waiting).filter { it.second > 0 }) {
-                val shape = RoundedCornerShape(2.dp)
-                val bar = Modifier.weight(count.toFloat()).height(3.dp)
-                Box(if (part == "waiting") bar.border(1.dp, palette.lineStrong, shape) else bar.background(if (part == "finished") palette.muted else palette.accent, shape))
+        FactRow(PhoneMessages.`crewSummaryParts`(), labels) {
+            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(
+                    PhoneMessages.`crewPartsCount`(`finished` = finished.toString(), `running` = running.size.toString(), `waiting` = waiting.toString()),
+                    style = PhoneFonts.subheadline, color = palette.secondary, modifier = Modifier.testTag("crew-program-counts"),
+                )
+                Row(Modifier.fillMaxWidth().height(3.dp).clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    for ((part, count) in listOf("finished" to finished, "running" to running.size, "waiting" to waiting).filter { it.second > 0 }) {
+                        val shape = RoundedCornerShape(2.dp)
+                        val bar = Modifier.weight(count.toFloat()).height(3.dp)
+                        Box(if (part == "waiting") bar.border(1.dp, palette.lineStrong, shape) else bar.background(if (part == "finished") palette.muted else palette.accent, shape))
+                    }
+                }
             }
         }
         if (running.isNotEmpty()) {
             Spacer(Modifier.height(ROW_GAP))
-            FactRow(PhoneMessages.`crewSummaryRunning`()) {
+            FactRow(PhoneMessages.`crewSummaryRunning`(), labels) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     for (part in running) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
