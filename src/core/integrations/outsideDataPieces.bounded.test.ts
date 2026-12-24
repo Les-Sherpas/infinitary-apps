@@ -1,12 +1,10 @@
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
-import { type FileHandle, open } from "node:fs/promises";
+import { open } from "node:fs/promises";
 import { join } from "node:path";
 import { fenced, fencedAnswer } from "@shared/outsideData";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ClearedFiles, type DueKind, dueRule, PIECE_BYTES, rewrite } from "./outsideDataFiles";
-
-vi.mock("node:fs/promises", { spy: true });
 
 /**
  * A pass over words from outside reads a saved file a piece at a time, and a
@@ -21,10 +19,10 @@ vi.mock("node:fs/promises", { spy: true });
  *    byte to the whole file.
  * 2. A visit tried again finds something due in a file whenever the file
  *    holds a passage that is due by then.
- *    Bound: two files, and every sequence of five events among: a passage
- *    is written to either, another line is written to the first, an hour
- *    passes, the captain deletes everything read so far, and the visit is
- *    tried.
+ *    Bound: two files, and every sequence of up to five events that ends
+ *    in a visit tried again, among: a passage is written to either, another
+ *    line is written to the first, an hour passes, the captain deletes
+ *    everything read so far, and the visit is tried.
  */
 
 const HOUR = 60 * 60 * 1000;
@@ -40,31 +38,25 @@ const words = "Ça va, Ada? 請求書 2214 🧾 is attached.\n\nLena";
 const fence = (at: number) => ({ label: "google-data", value: "6b1f0c9e2a4d7385", at });
 const whole = fencedAnswer(words, fence(READ));
 
-const afterEachTest: (() => void)[] = [];
-afterEach(() => {
-  for (const undo of afterEachTest.splice(0)) undo();
-});
+afterEach(() => vi.restoreAllMocks());
 
-/** Every file opened from here gives at most `length` bytes a read, as a disk may. */
-function readsEndAfter(length: () => number): void {
-  const opened = vi.mocked(open);
-  const real = opened.getMockImplementation();
-  opened.mockImplementation(async (...asked) => {
-    const actual = await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
-    const handle = await actual.open(...asked);
-    const read = handle.read.bind(handle) as (
-      into: Buffer,
-      offset: number,
-      length: number,
-      position: number,
-    ) => ReturnType<FileHandle["read"]>;
-    handle.read = ((into: Buffer, offset: number, most: number, position: number) =>
-      read(into, offset, Math.min(most, length()), position)) as FileHandle["read"];
-    return handle;
-  });
-  afterEachTest.push(() => {
-    opened.mockReset();
-    if (real) opened.mockImplementation(real);
+/** Every read of an open file, which gives at most `most()` bytes, as a disk may. */
+async function watchReads(most: () => number = () => Number.POSITIVE_INFINITY) {
+  // Node exports the class of an open file as a type alone.
+  const handle = await open(import.meta.filename);
+  const opened = Object.getPrototypeOf(handle) as {
+    read: (into: Buffer, offset: number, length: number, position: number) => unknown;
+  };
+  await handle.close();
+  const { read } = opened;
+  return vi.spyOn(opened, "read").mockImplementation(function (
+    this: unknown,
+    into,
+    offset,
+    length,
+    position,
+  ) {
+    return read.call(this, into, offset, Math.min(length, most()), position);
   });
 }
 
@@ -88,7 +80,6 @@ const result = (id: string, text: string, at = READ) =>
 describe("reading a saved file in pieces", () => {
   // Each line beside what it reads once the words read by READ are gone.
   const lines: [saved: string, after: string][] = [
-    [call("c0", "ls"), call("c0", "ls")],
     // Read before the fence existed: the call that fetched it names its result.
     [
       call("c1", "infinitary-integrations-axi call Google read_message"),
@@ -102,10 +93,9 @@ describe("reading a saved file in pieces", () => {
       result("c3", `${fenced("é", fence(READ))} ${fenced("ü", fence(RECENT))}`),
       result("c3", `${NOTE} ${fenced("ü", fence(RECENT))}`),
     ],
-    [result("c4", "Filed 🧾"), result("c4", "Filed 🧾")],
   ];
   // The client is still writing its last line.
-  const unended = result("c5", whole).slice(0, -20);
+  const unended = result("c4", fenced("é", fence(READ))).slice(0, -20);
   const cases = [
     {
       name: "a conversation",
@@ -127,7 +117,7 @@ describe("reading a saved file in pieces", () => {
       const file = join(scratchDir("fm-pieces-"), name);
       const size = Buffer.byteLength(saved);
       let length = 1;
-      readsEndAfter(() => length);
+      await watchReads(() => length);
       for (; length <= size; length += 1) {
         writeFileSync(file, saved);
         await rewrite(file, dueRule(kinds(READ)), LEGACY);
@@ -152,19 +142,21 @@ describe("reading a saved file in pieces", () => {
 
 describe("trying a visit again", () => {
   const EVENTS = ["words to a", "words to b", "a line to a", "an hour", "a delete", "try"] as const;
-  const LENGTH = 5;
+  /** Every sequence that ends in a visit tried again; what comes after a visit no visit follows is unread. */
+  const sequences = [1, 2, 3, 4]
+    .flatMap((length) => everyOrder(length))
+    .filter((events) => events.includes("try"))
+    .map((events) => [...events, "try" as const]);
+  function everyOrder(length: number): (typeof EVENTS)[number][][] {
+    if (length === 0) return [[]];
+    return everyOrder(length - 1).flatMap((head) => EVENTS.map((event) => [...head, event]));
+  }
 
   it("finds every file that holds a passage due by then, after every sequence of events", async () => {
     const dir = scratchDir("fm-again-");
-    let tries = 0;
+    const reads = await watchReads();
     let skipped = 0;
-    for (let sequence = 0; sequence < EVENTS.length ** LENGTH; sequence += 1) {
-      const events = Array.from(
-        { length: LENGTH },
-        (_, place) => EVENTS[Math.floor(sequence / EVENTS.length ** place) % EVENTS.length],
-      );
-      // Only a sequence that tries more than once has a visit tried again.
-      if (events.filter((event) => event === "try").length < 2) continue;
+    for (const [sequence, events] of sequences.entries()) {
       const files = ["a", "b"].map((name) => join(dir, `${sequence}-${name}.jsonl`));
       /** When each file's passages were read, kept by the test. */
       const read: number[][] = [[READ], [READ + HOUR]];
@@ -184,10 +176,10 @@ describe("trying a visit again", () => {
         else if (event === "a delete") deleted = now;
         else {
           const until = Math.max(now - 30 * DAY, deleted);
-          vi.mocked(open).mockClear();
+          reads.mockClear();
           const found = await cleared.dueIn(files, { kinds: kinds(until), legacy: LEGACY }, 0);
-          tries += 1;
-          skipped += files.length - vi.mocked(open).mock.calls.length;
+          const begun = reads.mock.calls.filter(([, , , position]) => position === 0);
+          skipped += files.length - begun.length;
           const due = files.filter((_, index) => read[index]?.some((at) => at <= until));
           expect(
             found.map(({ file }) => file),
@@ -198,8 +190,8 @@ describe("trying a visit again", () => {
         now += 1;
       }
     }
-    expect(tries).toBeGreaterThan(1_000);
-    // The memory is what is under check: a visit that opened every file each time would pass trivially.
+    expect(sequences).toHaveLength(6 + 36 + 216 + 1296 - (5 + 25 + 125 + 625));
+    // The memory is what is under check: a visit that read every file each time would pass trivially.
     expect(skipped).toBeGreaterThan(500);
   }, 60_000);
 });

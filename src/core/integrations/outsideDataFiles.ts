@@ -175,7 +175,7 @@ export const PIECE_BYTES = 1 << 20;
 class Unreadable extends Error {}
 
 function unreadable(cause: unknown): never {
-  throw new Unreadable("a saved file could not be read to its end", { cause });
+  throw new Unreadable(undefined, { cause });
 }
 
 /**
