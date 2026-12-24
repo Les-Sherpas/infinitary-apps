@@ -908,8 +908,8 @@ export class CrewUpdates {
    * The tasks whose turn an update stopped and which have not started
    * again, by title, under the computer that update was of - this
    * computer's own under `LOCAL_MACHINE_ID` - read once for every
-   * computer's Resuming work. The devices list reads it again on each task
-   * write while a task resumes, so it reads only the inbox's turn-resumed
+   * computer's Resuming work. The devices list reads it again after each turn
+   * that wrote a task while one resumes, so it reads only the inbox's turn-resumed
    * rows (`allOfKind`, kept until the next inbox write) and each task's
    * title, never every row on every lane.
    */
