@@ -839,9 +839,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
     // Unstarted, both are the backlog's count (INF-1712); the tasks read
     // names the graph: the parent's open child, and the child's waits.
     const context = decodeContext(agent.buildContextBlock());
-    expect(context.backlog?.projects).toEqual([
-      expect.objectContaining({ project: "SCR", unstarted: 2 }),
-    ]);
+    expect(context.backlog).toEqual([expect.objectContaining({ project: "SCR", unstarted: 2 })]);
     expect(readTaskQueryText(await text("tasks", { key: "SCR-1" }))[0]).toMatchObject({
       children: "1 open of 1",
     });

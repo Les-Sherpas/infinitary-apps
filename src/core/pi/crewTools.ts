@@ -196,6 +196,8 @@ export type CrewStatusEntry = {
      * `line` words keep the count.
      */
     line?: { since: number; computer: string };
+    /** The gate's words with the time it runs from in place of how long, where they name one. */
+    gate?: string;
   };
 };
 
