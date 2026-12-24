@@ -207,6 +207,8 @@ export class TaskStore {
    * drops that task's kept record, which moves the stamp.
    */
   private readonly keptLists = new Map<string, { stamp: number; ids: string[] }>();
+  /** Each answer `keptUntilWrite` kept, at the kept copy's stamp before it was read. */
+  private readonly keptAnswers = new Map<string, { stamp: number; answer: unknown }>();
   private projection:
     | {
         records: ProjectedRecords;
@@ -322,6 +324,24 @@ export class TaskStore {
 
   private keep(record: TaskRecord): TaskRecord {
     return this.kept.keep(record, this.freeze);
+  }
+
+  /**
+   * What `read` answers, kept under `key` until any task's write or another
+   * connection's commit (`KeptTaskRecords.stamp`), and read afresh inside a
+   * transaction. Only for an answer drawn from task records alone, since no
+   * other change moves the stamp.
+   */
+  keptUntilWrite<T>(key: string, read: () => T): T {
+    const kept = this.keeping();
+    if (!kept) return read();
+    const stamp = kept.stamp();
+    const held = this.keptAnswers.get(key);
+    if (held?.stamp === stamp) return held.answer as T;
+    const answer = read();
+    // At the stamp before the read: a commit seen during it leaves this answer already old.
+    this.keptAnswers.set(key, { stamp, answer });
+    return answer;
   }
 
   /** Drops these tasks' kept records: a committed write named them. */

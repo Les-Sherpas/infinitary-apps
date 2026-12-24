@@ -366,7 +366,7 @@ export class LoadClaims {
   /** Whether the task is moving and this group holds no run its wrapper may have been told to start. */
   private leavesForMove(taskId: string, pid: number, started?: string): boolean {
     return (
-      this.host.options.moving?.(taskId) === true &&
+      this.host.options.moving?.().has(taskId) === true &&
       !this.host
         .held()
         .some(

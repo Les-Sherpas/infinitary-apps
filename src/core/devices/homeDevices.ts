@@ -295,7 +295,7 @@ export async function startHomeDevices(options: {
     crewCeiling: crewWatch.ceiling,
     crew: crewWatch.crew,
     overridden: loadOverridden,
-    moving: (taskId) => movingOffLine(tasks, RUNS_ON_THIS_MAC).includes(taskId),
+    moving: () => new Set(movingOffLine(tasks, RUNS_ON_THIS_MAC)),
     // Waiting runs start by their task's priority, then join time (docs/heavy-runs.md).
     priority: (taskId) => tasks.get(taskId)?.priority,
     // A place an app restart ended goes when its task closes (docs/heavy-runs.md).
@@ -363,7 +363,7 @@ export async function startHomeDevices(options: {
     overrides: (computerId) => tasks.passingOverridesForComputer(computerId, "load-line"),
     moving: (computerId) => movingOffLine(tasks, computerId),
     priority: (taskId) => tasks.get(taskId)?.priority,
-    priorities: (computerId) => placedPriorities(tasks.listLive(), computerId),
+    priorities: (computerId) => placedPriorities(tasks, computerId),
     // A run that left any line is kept on its task once (docs/heavy-runs.md, "A run that ended").
     ended: (computerId, runs, at) =>
       tasks.keepLoadRuns(

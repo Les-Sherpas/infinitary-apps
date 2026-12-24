@@ -55,6 +55,7 @@ It keeps every live task's record and the most recently read closed ones, at mos
 The live lists (`listByStatus`, `listLive`, `listOpen`, `listActive`, `listChildren`, `listLiveChildren`), the ready sweep's open-work lists (`listReady`, `listAwaitingApproval`, `listDeadBlocked`) and `getMany` select ids in their usual order and build only the records the copy lacks, in one read of their rows; `getAmong` answers held records from it.
 The open-work lists select those ids from `tasks`, not the `task_records` view, which composes each candidate's shape and history before the query can sort or drop its row.
 `listByStatus` also keeps the ids it selected and answers from them again while the copy has dropped nothing since (`KeptTaskRecords.stamp`), so the first mate's context, which reads the same lists on every turn, skips the select between writes.
+`TaskService.keptUntilWrite` keeps another answer drawn from task records alone by the same stamp, such as the tasks whose move takes their runs out of a computer's line (`src/core/tasks/movingOffLine.ts`), which every held run asks for when the line moves.
 A record's delivery facts are still composed on first read, and the composed value stays with the kept record until a write drops it.
 
 There is one copy per database connection, shared by every `TaskStore` and `TaskWriter` on it, and these drop records from it:

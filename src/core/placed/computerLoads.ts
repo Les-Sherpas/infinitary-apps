@@ -14,6 +14,7 @@ import {
 import { RESOURCE_MAX_AGE_MS, RESOURCE_READ_TIMEOUT_MS } from "@shared/resources";
 import { type StepRunner, unstepped } from "../freeze/passSteps";
 import type { BoundJob } from "../orchestrator/jobWakes";
+import type { TaskService } from "../tasks/taskService";
 import type { LoadLine } from "./loadLine";
 import type { WorkDevices } from "./workDevices";
 
@@ -69,7 +70,7 @@ export class ComputerLoads {
       work: Pick<WorkDevices, "ask" | "inReach" | "takesCurrentWork" | "onWorkDevice">;
       overrides: (computerId: string) => string[];
       /** Tasks whose move off this computer waits: their waiting runs leave its line. */
-      moving: (computerId: string) => string[];
+      moving: (computerId: string) => readonly string[];
       /** A task's priority as the home's record keeps it, 0 urgent to 3 low; unknown is normal (2). */
       priority?: (taskId: string) => number | undefined;
       /**
@@ -289,7 +290,7 @@ export class ComputerLoads {
       const request = work.ask(computerId, LOAD_ORDER, [
         {
           overrides: this.options.overrides(computerId),
-          moving: this.options.moving(computerId),
+          moving: [...this.options.moving(computerId)],
           // Only tasks not at normal, so an order for a line of normal runs reads as before.
           ...(priorities.size > 0 ? { priorities: Object.fromEntries(priorities) } : {}),
           ...(this.options.ended ? { endedKept: this.endedKept.get(computerId) ?? [] } : {}),
@@ -555,15 +556,16 @@ export class ComputerLoads {
 /**
  * The priority of each open or active task placed on that computer that is not
  * normal (2), by task id: what the home's order names, so a task's first run
- * there is ranked when it asks.
+ * there is ranked when it asks. It reads only that computer's tasks, since every
+ * task change asks it: reading each live task's record rebuilt all of them
+ * after another connection's commit (INF-17248).
  */
 export function placedPriorities(
-  records: readonly { id: string; deviceId?: string | null | undefined; priority?: number }[],
+  tasks: Pick<TaskService, "getMany" | "liveIdsOn">,
   computerId: string,
 ): Record<string, number> {
   const priorities: Record<string, number> = {};
-  for (const record of records) {
-    if (record.deviceId !== computerId) continue;
+  for (const record of tasks.getMany(tasks.liveIdsOn(computerId))) {
     const priority = loadPriority(record.priority);
     if (priority !== NORMAL_PRIORITY) priorities[record.id] = priority;
   }
