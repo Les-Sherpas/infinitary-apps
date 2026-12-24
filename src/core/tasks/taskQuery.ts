@@ -10,12 +10,7 @@ import { taskChangeOf } from "@shared/taskFacts";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";
 import type { TaskTime } from "@shared/taskTime";
 import { attachmentPath } from "../attachments";
-import {
-  readerResolvedEvent,
-  readerSavedAnswer,
-  readerTimeline,
-  servedTaskTitle,
-} from "../orchestrator/readerData";
+import { readerSavedAnswer, readerTimeline, servedTaskTitle } from "../orchestrator/readerData";
 import type { CardResolution } from "../storage/cardStore";
 import { currentReceipt } from "../storage/changeProjection";
 import type { TaskEventActor } from "../storage/taskEventStore";
