@@ -57,6 +57,10 @@ jobs:
       actions: read
     outputs:
       batches: ${{ steps.list.outputs.batches }}
+      # The attempt whose ledger counts these batches. Starting only a run's
+      # failed jobs again reuses these outputs and never runs this job, so
+      # agent.mjs starts no agent in an attempt other than this one.
+      attempt: ${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -141,6 +145,7 @@ jobs:
     env:
       ITEMS: ${{ matrix.batch.items }}
       INDEX: ${{ matrix.batch.index }}
+      LIST_ATTEMPT: ${{ needs.list.outputs.attempt }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -194,6 +199,7 @@ jobs:
     env:
       ITEMS: ${{ matrix.batch.items }}
       INDEX: ${{ matrix.batch.index }}
+      LIST_ATTEMPT: ${{ needs.list.outputs.attempt }}
     steps:
       # The whole project on main: the drafter reads its files.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -261,6 +267,7 @@ jobs:
     env:
       ITEMS: ${{ matrix.batch.items }}
       INDEX: ${{ matrix.batch.index }}
+      LIST_ATTEMPT: ${{ needs.list.outputs.attempt }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
