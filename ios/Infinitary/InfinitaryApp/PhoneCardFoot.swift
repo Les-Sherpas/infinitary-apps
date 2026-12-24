@@ -49,7 +49,7 @@ extension PhoneCardPane {
             // On an ask to keep a secret no plain field sits beside the masked ones: the reply is on the thread's back,
             // as on the Mac, where Chat opens the thread beside the card.
             if takesReply && pick == nil && PhoneSecretAsk.of(card) == nil {
-                replyField(.face).modifier(PhoneFaceOnly(angle: turnAngle))
+                PhoneCardReplyField(pane: self, side: .face).modifier(PhoneFaceOnly(angle: turnAngle))
                     // INF-3468: the field and the margin under it, the place a typing field in a scrolling card rests.
                     .background(alignment: .top) {
                         Color.clear.frame(height: replyHeight + PhoneTyping.margin).allowsHitTesting(false).id(Self.replyRest)
@@ -67,7 +67,7 @@ extension PhoneCardPane {
                 secretFields(ask).modifier(PhoneFaceOnly(angle: turnAngle))
             }
             if pick == nil { PhoneCarryLine(carry: carry).modifier(PhoneFaceOnly(angle: turnAngle)) }
-            if pick == nil { choiceRow(back: false).modifier(PhoneFaceOnly(angle: turnAngle)) }
+            if pick == nil { PhoneCardChoices(pane: self, back: false).modifier(PhoneFaceOnly(angle: turnAngle)) }
         }
         .padding(.horizontal, PhoneTheme.space4).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space3)
         .frame(maxWidth: .infinity, alignment: .leading)
