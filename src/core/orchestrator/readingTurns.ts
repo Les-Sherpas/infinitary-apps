@@ -1,11 +1,12 @@
 import { setImmediate } from "node:timers";
 
 /**
- * Hands the main thread to one check reading per event-loop turn, in the
- * order their answers came. The minute's readings ask the host together,
+ * Hands the main thread to one reading per event-loop turn, in the order
+ * their answers came: the minute's check readings and run watch readings
+ * share one line, since one tick sets both off. They ask the host together,
  * so the answers land together, and each sets off up to four record writes
- * and all that hears them: run back to back, 48 readings held the main thread
- * for a second on the captain's record (INF-17159).
+ * and all that hears them: run back to back, 48 check readings held the main
+ * thread for a second on the captain's record (INF-17159).
  *
  * The readings form one line because Node runs every immediate already queued
  * before it takes other work, so an immediate each would still run as one
@@ -41,6 +42,18 @@ export class ReadingTurns {
       this.start();
     }
     return Promise.resolve();
+  }
+
+  /**
+   * `answer`, handed on once `reading` has the turn. A failed one waits for
+   * it too: a host that is down fails every reading at once.
+   */
+  async after<T>(reading: object, answer: Promise<T>): Promise<T> {
+    try {
+      return await answer;
+    } finally {
+      await this.next(reading);
+    }
   }
 
   private start(): void {

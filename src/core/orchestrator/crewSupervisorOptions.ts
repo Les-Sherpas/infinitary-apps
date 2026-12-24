@@ -848,6 +848,11 @@ export type CrewSupervisorOptions = {
    */
   othersRunning?: CheckWatcherHost["othersRunning"];
   /**
+   * The line the minute's check readings and run watch readings share
+   * (`ChangeChecks.turns`). Absent means each goes on as its answer lands.
+   */
+  readingTurns?: CheckWatcherHost["turns"];
+  /**
    * The quiet refresh's comment reading (`PullComments.readTask`,
    * docs/forge.md "Comments on a pull request"): new comments on the task's
    * pull request wake its crewmate once. Absent means none are read.

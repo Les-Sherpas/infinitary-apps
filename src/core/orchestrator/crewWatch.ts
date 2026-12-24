@@ -125,6 +125,7 @@ export class CrewWatch {
           inbox: options.inbox,
           read: readRunWatch,
           ...(options.othersRunning ? { othersRunning: options.othersRunning } : {}),
+          ...(options.readingTurns ? { turns: options.readingTurns } : {}),
           steer: (taskId, wake) => this.core.steer.steerInternal(taskId, wake, SUPERVISOR_STEER),
           ...(options.readRunBatch ? { batchOf: options.readRunBatch } : {}),
         })
@@ -136,6 +137,7 @@ export class CrewWatch {
           inbox: options.inbox,
           read: readCheckWatch,
           ...(options.othersRunning ? { othersRunning: options.othersRunning } : {}),
+          ...(options.readingTurns ? { turns: options.readingTurns } : {}),
           ...(options.readComments ? { readComments: options.readComments } : {}),
           ...(options.readPull
             ? {

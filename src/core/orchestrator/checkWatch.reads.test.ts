@@ -12,8 +12,14 @@
  * INF-17159 (filed from INF-17121's lab): the answers those readings wait
  * for land together, and what each sets off ran back to back, so on the same
  * record 48 readings held the main thread for a second, each reading its
- * project's row over ten times. The last two cases hold that work to a turn
- * of the event loop per reading and to one read of the project per record.
+ * project's row over ten times. Two cases hold that work to a turn of the
+ * event loop per reading and to one read of the project per record.
+ *
+ * INF-17187 (filed from INF-17159's lab): the same tick's run watch readings
+ * still recorded back to back. The cases after those hold them to the same
+ * line, a turn each, whether they wait on their own run or, with their run
+ * and the check readings' runs queued in the CI, on one shared read of the
+ * project's running runs.
  */
 
 import { mkdirSync } from "node:fs";
@@ -25,11 +31,13 @@ import { FakeForge } from "../../../tests/helpers/prCiHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type StatementRun, statementsDuring } from "../../../tests/helpers/statementRuns";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { ForgeError } from "../forge/forge";
 import type { StepRunner } from "../freeze/passSteps";
 import { appPathsFor } from "../paths";
 import { CardStore } from "../storage/cardStore";
 import { InboxStore } from "../storage/inboxStore";
 import { SettingsStore } from "../storage/settingsStore";
+import type { TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { RepoRegistry } from "../workspace/repoRegistry";
@@ -38,6 +46,7 @@ import type { WorkspaceService } from "../workspace/workspaceService";
 import { createChangeDelivery } from "./changeDelivery";
 import { ChangePresentations } from "./changePresentations";
 import { CrewSupervisor } from "./crewSupervisor";
+import type { RunReading } from "./runWatch";
 
 const PROJECT = "meter";
 const MINUTE = 60_000;
@@ -47,8 +56,16 @@ const MINUTE = 60_000;
  * crewmate's turn ended after their pushed branch was last read and
  * `resting` tasks whose pushed branch nothing asks to read on this tick.
  * The host answers each branch at its pushed version, its checks running.
+ * `watched` adds that many tasks with a standing check watch and as many with
+ * a run watch, all due, which the host answers as `ci` says: still going,
+ * queued behind another run of the project, or not at all.
  */
-function world(turned: number, resting: number) {
+function world(
+  turned: number,
+  resting: number,
+  watched = 0,
+  ci: "running" | "queued" | "down" = "running",
+) {
   const db = freshDatabase();
   const start = Date.UTC(2026, 11, 23, 17, 0, 0);
   let clock = start;
@@ -78,6 +95,8 @@ function world(turned: number, resting: number) {
     Array.from({ length: count }, (_, n) => `${kind}${n}`.padEnd(8, "0"));
   const turnedIds = ids("t", turned);
   const restingIds = ids("r", resting);
+  const checkIds = ids("c", watched);
+  const runIds = ids("w", watched);
   /** Each task's newest pushed version. */
   const pushed = new Map<string, string>();
   // Each crewmate went idle at `start`. A turned task's branch was last read a minute
@@ -105,9 +124,78 @@ function world(turned: number, resting: number) {
   };
   for (const [n, id] of turnedIds.entries()) seeded(id, n, start - MINUTE);
   for (const [n, id] of restingIds.entries()) seeded(id, turned + n, start);
+  for (const [n, id] of checkIds.entries()) {
+    seeded(id, turned + resting + n, start);
+    seedDelivery(tasks, id, {
+      ciWatch: { head: pushed.get(id) ?? "", since: start, nextAt: start, tries: 0 },
+    });
+  }
+  for (const [n, id] of runIds.entries()) {
+    seeded(id, turned + resting + watched + n, start);
+    seedDelivery(tasks, id, {
+      runWatches: [
+        {
+          runId: n + 1,
+          name: "journeys",
+          attempt: 1,
+          since: start - MINUTE,
+          nextAt: start,
+          failureSeen: false,
+        },
+      ],
+    });
+  }
+  // The project's running runs, answered once every watch waits on that one read.
+  let answerRuns = () => {};
+  const askedRuns = new Promise<void>((resolve) => {
+    answerRuns = resolve;
+  });
+  let waitingOnRuns = 0;
   const forge = Object.assign(new FakeForge(), {
     branchHead: async (branch: string) => pushed.get(branch.replace("fm/task-", "")) ?? "",
+    runsRunning: async () => {
+      await askedRuns;
+      return [{ id: 900, head: head(900) }];
+    },
+    ...(ci === "queued"
+      ? {
+          checks: async () => ({
+            items: [{ name: "Code checks", state: "pending" as const, queued: true as const }],
+          }),
+        }
+      : {}),
   });
+  const down = new ForgeError("transient", "The host did not answer.");
+  if (ci === "down") forge.fail.checks = down;
+  const readRun = async (taskId: string, runId: number): Promise<RunReading> => {
+    if (ci === "down") throw down;
+    return {
+      run: {
+        id: runId,
+        name: "journeys",
+        headSha: pushed.get(taskId) ?? "",
+        branch: `fm/task-${taskId}`,
+        attempt: 1,
+        status: ci === "queued" ? "queued" : "in_progress",
+        conclusion: null,
+        url: `https://github.com/acme/meter/actions/runs/${runId}`,
+      },
+      list: {
+        // A run reads as going only once one of its jobs does.
+        jobs: [
+          {
+            id: runId * 10,
+            name: "journeys (1)",
+            status: ci === "queued" ? "queued" : "in_progress",
+            conclusion: null,
+            failedAt: null,
+          },
+        ],
+        total: 1,
+        complete: true,
+      },
+    };
+  };
   forge.change = null;
   forge.states = ["pending"];
   forge.names = ["Branch push · Code checks (Linux)"];
@@ -147,7 +235,13 @@ function world(turned: number, resting: number) {
     broadcastEvent: () => {},
     broadcastCards: () => {},
     readCheckWatch: (taskId, afterTurn) => delivery.checks.readWatched(taskId, afterTurn),
-    othersRunning: (taskId, own, at) => delivery.checks.othersRunning(taskId, own, at),
+    othersRunning: (taskId, own, at) => {
+      waitingOnRuns += 1;
+      if (waitingOnRuns === 2 * watched) answerRuns();
+      return delivery.checks.othersRunning(taskId, own, at);
+    },
+    readRunWatch: readRun,
+    readingTurns: delivery.checks.turns,
   });
   clock = start + MINUTE;
   /** The statements the step ran up to its first wait, and the step to wait on. */
@@ -161,7 +255,45 @@ function world(turned: number, resting: number) {
   /** The versions whose checks the host was asked for, in order. */
   const checksRead = () =>
     forge.calls.filter((call) => call.startsWith("checks ")).map((call) => call.slice(7));
-  return { db, tasks, repos, supervisor, turnedIds, pushed, pass, checksRead, recorded };
+  return {
+    db,
+    tasks,
+    repos,
+    supervisor,
+    turnedIds,
+    checkIds,
+    runIds,
+    pushed,
+    pass,
+    checksRead,
+    recorded,
+    due: clock + MINUTE,
+  };
+}
+
+/** The tasks written in each turn of the event loop, until `stop`. */
+function writtenByTurn(tasks: TaskService) {
+  // Each turn of the event loop runs this once, before any immediate asked for later.
+  let turn = 0;
+  let counting: NodeJS.Immediate;
+  const count = () => {
+    turn += 1;
+    counting = setImmediate(count);
+  };
+  counting = setImmediate(count);
+  const written = new Map<number, Set<string>>();
+  const off = tasks.onChange((change) => {
+    const inTurn = written.get(turn) ?? new Set<string>();
+    for (const id of change.taskIds) inTurn.add(id);
+    written.set(turn, inTurn);
+  });
+  return {
+    most: () => Math.max(...[...written.values()].map((ids) => ids.size)),
+    stop: () => {
+      clearImmediate(counting);
+      off();
+    },
+  };
 }
 
 function counted(runs: readonly { source: string }[]) {
@@ -227,20 +359,7 @@ it("runs no statement for a pushed branch nothing asks it to read on this tick",
 
 it("records each reading in an event-loop turn of its own when their answers land together", async () => {
   const { db, tasks, supervisor, turnedIds, pushed, pass } = world(6, 0);
-  // Each turn of the event loop runs this once, before any immediate asked for later.
-  let turn = 0;
-  let counting: NodeJS.Immediate;
-  const count = () => {
-    turn += 1;
-    counting = setImmediate(count);
-  };
-  counting = setImmediate(count);
-  const written = new Map<number, Set<string>>();
-  const stop = tasks.onChange((change) => {
-    const inTurn = written.get(turn) ?? new Set<string>();
-    for (const id of change.taskIds) inTurn.add(id);
-    written.set(turn, inTurn);
-  });
+  const written = writtenByTurn(tasks);
   try {
     await pass().step;
     expect(
@@ -249,10 +368,9 @@ it("records each reading in an event-loop turn of its own when their answers lan
         return { ci: delivery?.ci, head: delivery?.checks?.headSha };
       }),
     ).toEqual(turnedIds.map((id) => ({ ci: "pending", head: pushed.get(id) })));
-    expect(Math.max(...[...written.values()].map((ids) => ids.size))).toBe(1);
+    expect(written.most()).toBe(1);
   } finally {
-    clearImmediate(counting);
-    stop();
+    written.stop();
     await supervisor.disposeAll();
     db.close();
   }
@@ -271,3 +389,30 @@ it("reads the project's row once in each reading's record writes", async () => {
     db.close();
   }
 });
+
+/** What a watched reading left on its task: when it reads next, and what its wait counted as. */
+const watchKept = (record: TaskRecord | undefined) => {
+  const watch = record?.delivery?.ciWatch ?? record?.delivery?.runWatches?.[0];
+  return { nextAt: watch?.nextAt, waited: (watch?.queue?.waitedMs ?? 0) > 0 };
+};
+
+for (const [name, ci] of [
+  ["runs that still go", "running"],
+  ["one read of the project's runs, while theirs are queued", "queued"],
+  ["a host that is down", "down"],
+] as const)
+  it(`records run watch and check readings that wait on ${name} one to an event-loop turn`, async () => {
+    const { db, tasks, supervisor, checkIds, runIds, pass, due } = world(0, 0, 4, ci);
+    const written = writtenByTurn(tasks);
+    try {
+      await pass().step;
+      expect([...checkIds, ...runIds].map((id) => watchKept(tasks.get(id)))).toEqual(
+        [...checkIds, ...runIds].map(() => ({ nextAt: due, waited: ci === "queued" })),
+      );
+      expect(written.most()).toBe(1);
+    } finally {
+      written.stop();
+      await supervisor.disposeAll();
+      db.close();
+    }
+  });
