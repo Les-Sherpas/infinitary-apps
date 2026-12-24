@@ -40,6 +40,7 @@ import { guardReaderOffers } from "./readerOffersMigration";
 import { moveReleaseWaitsToTags } from "./releaseWaitMigration";
 import { retireKeepOpen } from "./retireKeepOpen";
 import { addReviewGateColumn } from "./reviewGateMigration";
+import { addRunbookRuleColumns } from "./runbookRuleMigration";
 import {
   addHousekeepingIndexes,
   addPluginKind,
@@ -1779,4 +1780,6 @@ export const MIGRATIONS: readonly Migration[] = [
        IN (('note-done', 'Got it'), ('note-done', 'Done'), ('signed-off', 'Done'))
      AND NOT EXISTS (SELECT 1 FROM card_observations AS offer, json_each(CASE WHEN json_valid(offer.payload_json) THEN offer.payload_json END, '$.actions') AS button
        WHERE offer.id = press.offer_id AND json_extract(button.value, '$.id') = json_extract(press.payload_json, '$.actionId'))`,
+  // The runbook a rule comes with; its own comment says what and how to undo it.
+  addRunbookRuleColumns,
 ];

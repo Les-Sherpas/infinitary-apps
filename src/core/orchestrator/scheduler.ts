@@ -26,7 +26,7 @@ import type {
 import { eventsFact, newItems } from "./automationEventItems";
 import { localTimeZone } from "./calendar";
 import { fileRuleRefusal } from "./fileRules";
-import { HEARTBEAT_LINE, HEARTBEAT_MINUTES, type HeartbeatBeat } from "./heartbeat";
+import type { HeartbeatBeat } from "./heartbeat";
 import { type LookHold, LookHolds } from "./lookHolds";
 import { checkNotesPage } from "./notesChecks";
 import {
@@ -36,6 +36,7 @@ import {
   ruleWordsUnderUseOn,
   stopUnderUseOn,
 } from "./ruleUseOn";
+import { broughtRuleRefusal, RunbookRuleKeeper, type RunbookRuleSet } from "./runbookRuleKeeper";
 import { type RunView, runView } from "./scheduleRunView";
 import type {
   EventFinder,
@@ -51,6 +52,7 @@ import {
   normalized,
   resumeFire,
   scheduleText,
+  specKey,
   timeZoneOf,
   validate,
 } from "./scheduleTimes";
@@ -84,14 +86,6 @@ export type SchedulerInbox = {
   withdraw(ids: readonly number[]): number[];
   revise(id: number, body: TypedWake): boolean;
 };
-
-/**
- * Why an edit or delete of a brought rule is refused: the runbook that
- * brought it owns it (docs/automation.md, "The heartbeat").
- */
-// i18n-exempt: served to the first mate's schedule tools; Settings offers no edit or delete for this rule
-export const BROUGHT_RULE_REFUSAL =
-  "This automation comes with the Heartbeat runbook, so it cannot be edited or deleted. Pause it, or turn the runbook off in Settings, Runbooks.";
 
 export type SchedulerOptions = {
   store: ScheduleStore;
@@ -160,11 +154,17 @@ export type SchedulerOptions = {
    */
   startedBy?: (taskId: string) => { ruleId: string; run?: number; at: number } | undefined;
   /**
-   * The beat due now for the rule the heartbeat wake brings
-   * (docs/automation.md, "The heartbeat"), or undefined when none is.
-   * Absent, that rule never runs.
+   * The beat due now for the rule the Heartbeat runbook brings
+   * (docs/automation.md, "The heartbeat"), opening with `line`, the rule's
+   * own prompt, or undefined when none is. Absent, that rule never runs.
    */
-  heartbeat?: (now: number) => HeartbeatBeat | undefined;
+  heartbeat?: (now: number, line: string) => HeartbeatBeat | undefined;
+  /**
+   * The runbooks that serve and the rules their folders bring
+   * (docs/automation.md, "Rules a runbook brings"), read at each keep.
+   * Absent, no runbook brings or keeps a rule.
+   */
+  runbookRules?: () => RunbookRuleSet;
   /** A repository by id, for the wake of a rule its project file declares. */
   repositoryOf?: (repoId: string) => { name: string } | undefined;
   /**
@@ -275,6 +275,7 @@ export class Scheduler {
   private readonly now: () => number;
   /** Ticks counted since start: an event rule looks every `every` of them. */
   private ticks = 0;
+  private readonly runbookKeeper: RunbookRuleKeeper;
   /** The tick each event rule last looked at. */
   private readonly looked = new Map<string, number>();
   private readonly looking = new Map<string, PendingLook>();
@@ -289,6 +290,18 @@ export class Scheduler {
   constructor(private readonly options: SchedulerOptions) {
     const now = options.now;
     this.now = now ? () => now() : () => Date.now();
+    this.runbookKeeper = new RunbookRuleKeeper({
+      store: options.store,
+      now: this.now,
+      rules: options.runbookRules,
+      recall: (id) => this.recall(id, "edited"),
+      announce: (text) => this.announce(text, {}),
+      words: {
+        created: (spec, prompt) => automationWords.created(false, spec, prompt),
+        saved: (spec, prompt) => automationWords.saved(false, spec, prompt),
+        cancelled: (prompt) => automationWords.cancelled(prompt),
+      },
+    });
   }
 
   /** Boot: one catch-up pass for fires missed while closed, then the tick. */
@@ -313,6 +326,8 @@ export class Scheduler {
    */
   tick(now: number, options: { catchUp?: boolean } = {}): void {
     this.reconcile(now);
+    // A personal copy's edit tells no switch's listeners, so each tick keeps the rules too.
+    this.keepRunbookRules({ trim: false });
     this.retire();
     this.ticks += 1;
     for (const id of this.failedLooks.keys())
@@ -329,7 +344,7 @@ export class Scheduler {
       }
       if (record.state !== "enabled" || record.nextFire > now) continue;
       if (record.source && this.options.fileRuleReady?.(record) === false) continue;
-      if (record.brought) {
+      if (record.id === HEARTBEAT_RULE_ID && record.runbook?.key) {
         this.beat(record, now, options.catchUp === true);
         continue;
       }
@@ -380,7 +395,7 @@ export class Scheduler {
       return;
     }
     if (this.options.store.waiting(record.id).length > 0) return;
-    const beat = this.options.heartbeat?.(now);
+    const beat = this.options.heartbeat?.(now, record.prompt);
     if (!beat) return;
     const fired = this.options.store.recordFire(
       {
@@ -402,37 +417,19 @@ export class Scheduler {
     if (fired) beat.seen();
   }
 
-  /**
-   * Keep the rule the heartbeat wake brings (docs/automation.md, "The
-   * heartbeat"): while `on`, one rule every 55 minutes, turned on and stamped
-   * as the captain's, since turning the runbook on is their click; once
-   * off, the rule goes and its runs stay under the 30-day rule. A rule
-   * already there keeps its state, so a paused one stays paused.
-   */
-  keepBrought(on: boolean): void {
-    const now = this.now();
-    this.options.store.trimRuns(HEARTBEAT_RULE_ID, now);
-    const record = this.options.store.get(HEARTBEAT_RULE_ID);
-    if (on && !record) {
-      const spec: ScheduleSpec = { kind: "every", minutes: HEARTBEAT_MINUTES };
-      this.options.store.insert({
-        id: HEARTBEAT_RULE_ID,
-        spec,
-        prompt: HEARTBEAT_LINE,
-        nextFire: computeNextFire(spec, now),
-        createdAt: now,
-        captainRequested: true,
-        // i18n-exempt: the runbook's name, as its manifest gives it
-        name: "Heartbeat",
-        state: "enabled",
-        revision: 1,
-      });
-      this.announce(automationWords.created(false, spec, HEARTBEAT_LINE), {});
-    } else if (!on && record) {
-      this.recall(record.id, "edited");
-      this.options.store.removeKeepingRuns(record.id);
-      this.announce(automationWords.cancelled(record.prompt), {});
-    }
+  /** Keep the rules the runbooks bring and tie (`RunbookRuleKeeper.keep`). */
+  keepRunbookRules(options: { trim?: boolean } = {}): void {
+    this.runbookKeeper.keep(options);
+  }
+
+  /** The name of the runbook a rule comes with, as the last keep read it. */
+  runbookName(record: Pick<ScheduleRecord, "runbook">): string | undefined {
+    return this.runbookKeeper.name(record);
+  }
+
+  /** Whether the runbook a rule comes with is the built-in itself (`RunbookRuleKeeper.builtin`). */
+  runbookIsBuiltin(record: Pick<ScheduleRecord, "runbook">): boolean {
+    return this.runbookKeeper.builtin(record);
   }
 
   /**
@@ -957,6 +954,8 @@ export class Scheduler {
       if (record.state !== "completed" || this.options.store.waiting(record.id).length > 0) {
         continue;
       }
+      // A once rule a runbook brings stays completed while it serves, or the next keep would bring it again.
+      if (record.runbook?.key) continue;
       this.options.store.delete(record.id);
       this.options.broadcastEvent({
         type: "firstmate_note",
@@ -1064,8 +1063,16 @@ export class Scheduler {
       standingStarts?: AutomationStandingStarts;
       /** The captain saves it in Settings, so a watch's read rests on their yes. */
       by?: "captain";
+      /**
+       * The runbook the rule comes with (docs/automation.md, "Rules a
+       * runbook brings"), by its id or name: it must serve now, and the
+       * rule goes once it stops serving.
+       */
+      runbook?: string;
     } & SaysChange = {},
   ): ScheduleRecord {
+    const runbook =
+      options.runbook === undefined ? undefined : this.runbookKeeper.serving(options.runbook);
     // A hold's rule hands what arrived to its task, whose own project its look reads.
     const { spec, connection, watch } = this.checkEvent(
       normalized(given),
@@ -1102,6 +1109,7 @@ export class Scheduler {
       ...(options.card ? { card: options.card } : {}),
       ...(options.task ? { task: options.task } : {}),
       ...(read.readYes && !draft ? { readYes: read.readYes } : {}),
+      ...(runbook ? { runbook: { id: runbook } } : {}),
     };
     this.options.store.insert(record);
     this.announce(automationWords.created(draft, spec, trimmed), options);
@@ -1124,7 +1132,7 @@ export class Scheduler {
     options: { enable?: boolean } & SaysChange = {},
   ): ScheduleRecord {
     const record = this.require(id);
-    if (record.brought) throw new Error(BROUGHT_RULE_REFUSAL);
+    if (record.runbook?.key) throw new Error(broughtRuleRefusal(this.runbookName(record) ?? ""));
     const refusal = record.source && fileRuleRefusal(record, changes);
     if (refusal) throw new Error(refusal);
     const now = this.now();
@@ -1214,6 +1222,7 @@ export class Scheduler {
       ...(record.task ? { task: record.task } : {}),
       ...(record.source ? { source: record.source } : {}),
       ...(readYes ? { readYes } : {}),
+      ...(record.runbook ? { runbook: record.runbook } : {}),
     };
     const recalled = edited ? this.recall(id, "edited") : 0;
     this.options.store.save(next);
@@ -1335,7 +1344,7 @@ export class Scheduler {
   cancel(id: string, options: SaysChange = {}): boolean {
     const record = this.options.store.get(id);
     if (!record) return false;
-    if (record.brought) throw new Error(BROUGHT_RULE_REFUSAL);
+    if (record.runbook?.key) throw new Error(broughtRuleRefusal(this.runbookName(record) ?? ""));
     if (record.source) throw new Error(fileRuleRefusal(record, { delete: true }) as string);
     return this.remove(record, options);
   }
@@ -1736,18 +1745,6 @@ function wakeOf(
     ...(repository ? { repository } : {}),
   };
   return { facts };
-}
-
-/**
- * A schedule as text that is the same for the same schedule whatever order
- * its keys came in: a saved rule and an edit of it build theirs differently.
- */
-function specKey(spec: ScheduleSpec): string {
-  return JSON.stringify(spec, (_key, value: unknown) =>
-    value && typeof value === "object" && !Array.isArray(value)
-      ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
-      : value,
-  );
 }
 
 /** A spec without what an event rule waits for: the schedule alone. */
