@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { baseRef } from "./check-changed.ts";
+import { changeBase } from "./check-changed.ts";
 import { printErrors } from "./github-errors.ts";
 
 /**
@@ -425,7 +425,7 @@ function main(args: string[]): number {
   const batch = process.env.GITHUB_HEAD_REF?.startsWith("infinitary-batch/");
   const unfinished = unfinishedFiles(
     root,
-    batch ? new Map() : changedLines(root, process.env.CHANGE_BASE || baseRef(root)),
+    batch ? new Map() : changedLines(root, process.env.CHANGE_BASE || changeBase(root).base),
   );
   if (write) {
     for (const { file, reflowed } of unfinished) writeFileSync(join(root, file), reflowed);

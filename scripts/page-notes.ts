@@ -18,7 +18,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { baseRef } from "./check-changed.ts";
+import { changeBase } from "./check-changed.ts";
 import { printErrors } from "./github-errors.ts";
 import { END, START } from "./move-crossing.ts";
 import { reflowMarkdown } from "./reflow-docs.ts";
@@ -66,7 +66,7 @@ function main(): number {
     return 0;
   }
   const root = process.cwd();
-  const problems = grownPages(root, process.env.CHANGE_BASE || baseRef(root));
+  const problems = grownPages(root, process.env.CHANGE_BASE || changeBase(root).base);
   if (problems.length) {
     printErrors(problems, { title: "A page that grows by files" });
     return 1;
