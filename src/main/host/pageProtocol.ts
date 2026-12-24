@@ -364,6 +364,7 @@ async function prepareDocument(
     await sendTo("Runtime.enable", {}, sessionId);
     await sendTo("DOM.enable", {}, sessionId);
   }
+  if (process.env.LAB_FIX === "1") await sendTo("Overlay.enable", {}, sessionId);
   await sendTo("Page.setInterceptFileChooserDialog", { enabled: true }, sessionId);
   await sendTo("Runtime.addBinding", { name: state.pickerBinding }, sessionId);
   await sendTo(
