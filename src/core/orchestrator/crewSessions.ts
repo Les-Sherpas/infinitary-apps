@@ -6,7 +6,12 @@ import { said, saidPart } from "@shared/i18n/said";
 import { NO_POLICY } from "@shared/managedPolicy";
 import { offeringKey, parseOfferingKey } from "@shared/modelSlots";
 import type { InterruptEventData } from "@shared/provenance";
-import { catalogEntry, isComingSoonProvider, isProviderOff } from "@shared/providers";
+import {
+  catalogEntry,
+  isComingSoonProvider,
+  isProviderOff,
+  speedOfferFor,
+} from "@shared/providers";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { isFolderRepair } from "@shared/routingPolicy";
 import { planOf, type TaskPlan } from "@shared/taskPlan";
@@ -265,7 +270,7 @@ export class CrewSessions {
       : crewmateSessionSpec(this.core.options.paths, served, binding);
     if (
       spec.speed &&
-      (binding.backend === "claude" || (spec.model && spec.model.provider !== "openai-codex"))
+      (binding.backend === "claude" || (spec.model && !speedOfferFor(spec.model.provider)))
     ) {
       const model = spec.model ?? { provider: "anthropic-claude", id: "This model" };
       const requested = await spec.speed.requested(model);
@@ -273,7 +278,7 @@ export class CrewSessions {
         spec.speed.record(model, {
           requested,
           sent: "standard",
-          reason: "this model and account do not offer Codex crew speeds",
+          reason: "this model's provider does not offer that speed",
         });
       delete spec.speed;
     }
