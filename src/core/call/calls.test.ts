@@ -20,13 +20,14 @@ import {
   cardPressedResult,
   coversEarlier,
   MOVE_UNANSWERED_RESULT,
+  moveRefusedResult,
   NOT_A_MOVE_RESULT,
   WORK_FAILED_RESULT,
 } from "../prompts/liveVoiceCall";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
-import { type CallFirstMate, Calls, LIVE_VOICE_CALL_PURPOSE } from "./calls";
+import { type CallFirstMate, Calls, callCapabilities, LIVE_VOICE_CALL_PURPOSE } from "./calls";
 import { callTraces } from "./callTrace";
 import type { LiveVoiceKeys } from "./liveVoiceKeys";
 import {
@@ -667,6 +668,47 @@ describe("a call's moves on the card stack", () => {
     calls.end(callId);
   });
 
+  // The approved voice switch requires both desktop capabilities and excludes phones.
+  for (const phone of [false, true]) {
+    for (const moves of [false, true]) {
+      for (const viewSwitch of [false, true]) {
+        it(`routes a view press with phone=${phone}, moves=${moves}, viewSwitch=${viewSwitch}`, async () => {
+          pickGrok();
+          const changes = [
+            ...(moves ? ["call-voice-moves"] : []),
+            ...(viewSwitch ? ["call-voice-view"] : []),
+          ];
+          const started = await calls.start(
+            {},
+            { ...listener, phone, ...callCapabilities(changes) },
+          );
+          if (!started.started) throw new Error(started.reason);
+          const id = standIn.press("cards.view", undefined, { value: "list" });
+          if (!phone && moves && viewSwitch) {
+            const move = await until(() => movesHeard()[0], "the view switch");
+            expect(move).toMatchObject({ move: "cards.view", value: "list", moveId: id });
+            calls.moved(started.callId, id, {
+              ran: true,
+              cardId: null,
+              view: "stack",
+              column: "list",
+            });
+            const result = await until(() => resultOf(id), "the focused column");
+            expect(result).toContain("side by side");
+            expect(result).toContain("list column has the keyboard");
+          } else {
+            const result = await until(() => resultOf(id), "the screen refusal");
+            // A work-only session never offers press or routes it to the move handler.
+            if (moves) expect(result).toBe(moveRefusedResult("This screen has no view switch"));
+            expect(movesHeard()).toEqual([]);
+          }
+          expect(asked).toEqual([]);
+          calls.end(started.callId);
+        });
+      }
+    }
+  }
+
   // Formal verification, bounded check, from the plan's words "Limit direct operations to UI
   // state only": a press runs without a first mate turn only a move that changes what the window
   // shows, or puts the card in front aside or brings cards back as the minus does. Checked over
@@ -718,7 +760,12 @@ describe("a call's moves on the card stack", () => {
     expect(new Set(pushed)).toEqual(new Set(UI_ONLY_MOVES));
     expect(pushed).toHaveLength(UI_ONLY_MOVES.length);
     for (const [id, name] of pressed)
-      if (!UI_ONLY_MOVES.includes(name)) expect(resultOf(id), name).toBe(NOT_A_MOVE_RESULT);
+      if (!UI_ONLY_MOVES.includes(name))
+        expect(resultOf(id), name).toBe(
+          name === "cards.view"
+            ? moveRefusedResult("This screen has no view switch")
+            : NOT_A_MOVE_RESULT,
+        );
     expect(asked).toEqual([]);
     calls.end(callId);
   });

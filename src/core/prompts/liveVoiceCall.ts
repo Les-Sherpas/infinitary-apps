@@ -70,6 +70,8 @@ export const WORK_TOOL: VoiceTool = {
 
 /** What each move does, as the press tool lists it. */
 export const VOICE_MOVE_WORDS: Readonly<Record<VoiceMove, string>> = {
+  "cards.view":
+    "show the cards as a list or a stack, or show the conversation, as the view switch does",
   "cards.next": "show the next card",
   "cards.previous": "show the previous card",
   "cards.next-new": "show the next new card",
@@ -129,7 +131,7 @@ export const PRESS_TOOL: VoiceTool = {
     },
     value: {
       description:
-        "For card.pick: the option's value, as the card note gives it; several checkbox values joined by |, or nothing to clear the pick.",
+        "For cards.view: list, stack or conversation. For card.pick: the option's value, as the card note gives it; several checkbox values joined by |, or nothing to clear the pick.",
       optional: true,
     },
     words: {
@@ -173,6 +175,7 @@ export const PRESS_TOOL: VoiceTool = {
  */
 export const PRESS_INSTRUCTIONS = `Moving through the cards:
 - These moves come before rule 1: to move through the cards on the captain's screen, call press, never work, even when the captain says show or open: show the next, previous or next new card, go to a card by its title, even one put aside, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside. Its result comes at once.
+- Switching views also comes before rule 1. To show the list, stack or conversation, call press, never work, with move cards.view and value list, stack or conversation. Saying "Showing the list" does not switch views. Wait for the press result before saying what is on screen.
 - After a press, say in a few words what moved, such as "Here's the next one: the release notes card." If its result says it did not happen, say why in a few words. If it says where the card was, such as put aside, say that too.
 
 Answering the card in front:
@@ -335,7 +338,14 @@ export function movedResult(
   move: VoiceMove,
   title: string | undefined,
   from?: VoiceMovePlace,
+  view?: string,
+  column?: string,
 ): string {
+  if (move === "cards.view" && view) {
+    if (column)
+      return `The views are side by side. The ${column} column has the keyboard. Say so in a few words.`;
+    return `The ${view} is showing. Say so in a few words.`;
+  }
   const front =
     title === undefined ? "No card is in front now." : `The card in front now: "${title}".`;
   const place = from ? ` ${PLACE_WORDS[from]} Say where it was.` : "";

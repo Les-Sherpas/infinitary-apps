@@ -8,10 +8,11 @@ import { bringForwardHeld } from "../app/bringForwardHeld";
 import { cardSearchRefusal } from "../app/cardSearchRows";
 import { cardReadyForCommands, scrollShownCard } from "../app/cardStage";
 import { runWindowCommand, windowCommandRefusal } from "../app/shellCommands";
-import { shownEntry } from "../app/stack";
+import { type CenterView, centerView, shownEntry } from "../app/stack";
 import { cardsPutAside } from "../app/stackActions";
 import { type ShellState, useShellStore } from "../app/store";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
+import { isCardOverlayPage } from "../overlay/overlayPage";
 
 /** What a voice move came to in this window: refused in the window's words, or ran. */
 export type VoiceMoveRun =
@@ -21,7 +22,15 @@ export type VoiceMoveRun =
    * `leaves` the card it puts aside and `brings` the cards it brings back, which move
    * only once the home saved them and the window read the cards again.
    */
-  | { ran: true; target?: string; from?: VoiceMovePlace; leaves?: string; brings?: string[] };
+  | {
+      ran: true;
+      view?: CenterView;
+      column?: CenterView;
+      target?: string;
+      from?: VoiceMovePlace;
+      leaves?: string;
+      brings?: string[];
+    };
 
 const refused = (refusal: string): VoiceMoveRun => ({ ran: false, refusal });
 const RAN: VoiceMoveRun = { ran: true };
@@ -30,14 +39,17 @@ const english = <T>(word: () => T): T => inLanguage(SOURCE_LANGUAGE, word);
 
 /**
  * A call's voice moving through this window's cards (docs/live-voice.md,
- * "Moving through the cards"): each move runs as its command does from a key
- * or command search, through the same refusals, so the voice can do nothing
- * the captain's own keys could not.
+ * "Moving through the cards"): the window's command refusals still apply.
+ * The voice names a specific view, so it presses the switch segment rather
+ * than toggling the saved preference with the keyboard command.
  */
 export async function runVoiceMove(
   move: VoiceMove,
   card: string | undefined,
+  value?: string,
 ): Promise<VoiceMoveRun> {
+  if (move === "cards.view" && isCardOverlayPage())
+    return refused(VOICE_MOVE_REFUSALS.noViewSwitch);
   // Settings refuses every stack move, and no key of the voice's closes it: a move
   // returns the window to its cards first, so a call never needs a hand to get back.
   if (useShellStore.getState().view !== "home") useShellStore.getState().setView("home");
@@ -51,6 +63,20 @@ export async function runVoiceMove(
   if (move === "cards.go-to") return goToCard(card ?? "");
   const refusal = english(() => windowCommandRefusal(move));
   if (refusal !== null) return refused(refusal);
+  if (move === "cards.view") {
+    if (value !== "list" && value !== "stack" && value !== "conversation")
+      return refused(VOICE_MOVE_REFUSALS.sayWhichView);
+    const before = useShellStore.getState();
+    before.showView(value);
+    const after = useShellStore.getState();
+    return {
+      ran: true,
+      view: centerView(after),
+      ...(after.columnFocus.seq !== before.columnFocus.seq
+        ? { column: after.columnFocus.view }
+        : {}),
+    };
+  }
   // The voice only brings cards back: on a full stage the key would put every card aside.
   if (move === "cards.minimize-all") {
     const shell = useShellStore.getState();

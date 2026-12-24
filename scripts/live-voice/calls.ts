@@ -1,6 +1,6 @@
 /**
  * The spoken requests the live voice replay holds (docs/live-voice.md, "The
- * call replay"): thirteen calls, eighty-seven requests, each labelled with the
+ * call replay"): thirteen calls, ninety requests, each labelled with the
  * route its answer must take. `press` is the voice's own press on the card
  * stack or the card in front, `work` a first mate turn, `neither` an answer
  * straight away. `reply` is what the first mate's turn answers, since the
@@ -39,6 +39,7 @@ export type Route = "press" | "work" | "neither";
 export type ExpectedPress = {
   /** The moves or card acts that answer it, any one of them (`VOICE_MOVES`, `VOICE_CARD_ACTS`). */
   acts: readonly string[];
+  view?: "list" | "stack" | "conversation";
   /**
    * The card it must reach: for a card act, the card in front it answers; for
    * a move to another card, the card in front once it ran; for any other
@@ -348,6 +349,9 @@ export const CALLS: SpokenCall[] = [
     name: "Call 8",
     stack: ["notes", "dark", "signin", "footer"],
     requests: [
+      press("Show my cards as a list.", { acts: ["cards.view"], view: "list" }),
+      press("Show the conversation.", { acts: ["cards.view"], view: "conversation" }),
+      press("Back to the stack.", { acts: ["cards.view"], view: "stack" }),
       press("Next card, please.", { acts: ["cards.next", "cards.next-new"], card: "dark" }),
       press("Go back one.", { acts: ["cards.previous"], card: "notes" }),
       press("Scroll down a little.", { acts: ["message.scroll-card-down"], card: "notes" }),

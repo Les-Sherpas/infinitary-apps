@@ -84781,6 +84781,22 @@
                       "aside",
                       "held-back"
                     ]
+                  },
+                  "view": {
+                    "type": "string",
+                    "enum": [
+                      "list",
+                      "stack",
+                      "conversation"
+                    ]
+                  },
+                  "column": {
+                    "type": "string",
+                    "enum": [
+                      "list",
+                      "stack",
+                      "conversation"
+                    ]
                   }
                 },
                 "required": [
@@ -199050,6 +199066,7 @@
                   "cards.previous",
                   "cards.next-new",
                   "cards.go-to",
+                  "cards.view",
                   "message.scroll-card-down",
                   "message.scroll-card-up",
                   "cards.maximize",
@@ -199065,6 +199082,14 @@
                   "cards.previous-tab",
                   "cards.minimize",
                   "cards.minimize-all"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "list",
+                  "stack",
+                  "conversation"
                 ]
               },
               "card": {
