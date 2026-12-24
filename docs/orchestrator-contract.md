@@ -305,7 +305,8 @@ Each input the first mate is served opens with one context, and a context carrie
   After a fold, the next context is complete and compact (INF-16820): the same sections as a new conversation's, with most rows as one line each, so it stays under 30,000 tokens on a record of 228 started tasks.
   A new or replacement conversation still gets every row whole (`ContextDelivery.reset`, `completeAs`).
   `crew` keeps the whole row of each task that is running or flagged, and `crew_lines` holds the rest: key, short title and what the task waits on, or that it sits in the backlog.
-  `open_card_lines` and `open_ask_lines` hold one line per open card and open message, every message included; `repo_lines` holds each project's repository id and merge policy, whose project `project_scopes` names; a personal workspace's row stays whole.
+  A line stands until its row changes, so it carries no elapsed time, and a wait on the task's open card ends with that card, which no change to the task's row would say.
+  `open_card_lines` and `open_ask_lines` hold one line per open card and open message, every message included; `repo_lines` holds each project's repository id, delivery, autonomy and set rigor, whose project `project_scopes` names and whose whole settings `app_state` reads with action `project-settings`; a personal workspace's row stays whole.
   Every other section goes as in a new conversation: directions whole, computers, models, schedules, integrations and the first mate's own tasks among them.
   The one home of how to read lines is the context's `delivery` words (`DELIVERY_COMPACT`): words in a line are cut short, and the first mate reads a row whole, a task by its key, a card or message by `open_work`, before it acts on one.
   A row held as a line comes whole, once, on its first change after the fold, and takes the line's place; `removed` takes a line away by the same id or by the key it is named by.

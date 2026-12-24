@@ -187,7 +187,7 @@ test("a fold is followed by one compact context that keeps every instruction, an
       expect.arrayContaining(["Fix the gauge", "Oil the hinge"]),
     );
     expect(rowsOf(folded, "crew_lines").find((row) => row.title === "Oil the hinge")).toMatchObject(
-      { waits_on: "the captain, on its card" },
+      { waits_on: "its open card" },
     );
     expect(rowsOf(folded, "open_card_lines")).toEqual([
       expect.objectContaining({ card_id: "card-hinge-oil", title: "Which oil for the hinge?" }),

@@ -593,7 +593,12 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     const fixture = setup({
       seedTasks: [{ id: "t1", title: "Steady the meter", status: "running" }],
     });
-    await fixture.repos.setup({ kind: "adopt", path: process.cwd() });
+    const { repo } = await fixture.repos.setup({ kind: "adopt", path: process.cwd() });
+    fixture.repos.configure(repo.id, {
+      delivery: "local-only",
+      autonomy: false,
+      rigor: "reviewed",
+    });
     await turn(fixture, "hello");
     expect(await turn(fixture, "again")).not.toHaveProperty("recovery");
 
@@ -602,7 +607,11 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     expect(folded.delivery).toBe(DELIVERY_COMPACT);
     expect(folded.recovery).toBe(FOLD_RECOVERY);
     expect(folded.crew.map((row) => row.task_id)).toEqual(["t1"]);
-    expect(folded).toHaveProperty("repo_lines");
+    expect(folded).toMatchObject({
+      repo_lines: [
+        { repo_id: repo.id, delivery: "local-only", autonomy: false, rigor: "reviewed" },
+      ],
+    });
 
     const next = await turn(fixture, "and then?");
     expect(next).not.toHaveProperty("recovery");
@@ -786,7 +795,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
       expect.arrayContaining([
         line("t2", "Fix the gauge", ""),
         line("t5", "Weigh the crates", ""),
-        line("t3", "Oil the hinge", "the captain, on its card"),
+        line("t3", "Oil the hinge", "its open card"),
       ]),
     );
     expect(folded).not.toHaveProperty("open_cards");
@@ -820,6 +829,61 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
       crew: { changed: object[] };
     };
     expect(Object.keys(again.crew.changed[0] ?? {}).sort()).toEqual(["task_id", "title"]);
+  });
+
+  // INF-16820's approved plan: a task's line says what it waits on. The line stands until the
+  // row changes, so what it says must stay true until then, or end with something else served.
+  it("words a line's wait so it stays true while the line stands", async () => {
+    const fixture = setup({
+      seedTasks: [
+        { id: "t1", title: "Oil the hinge", status: "idle" },
+        { id: "t2", title: "Pin the runner", status: "idle" },
+        { id: "t3", title: "Paint the case", status: "idle" },
+      ],
+      seedCards: [
+        {
+          ...crewCard("card-t1-1", "t1", "Which oil?", "<p>Two oils would do.</p>"),
+          actions: [
+            { id: "thin", label: "Thin oil", default: true },
+            { id: "thick", label: "Thick oil" },
+          ],
+        },
+      ],
+    });
+    const { tasks, supervisor, session } = fixture;
+    const park = (id: string, stop?: string) =>
+      tasks.starts.setQueued(id, "unqueue-task", {
+        actor: "crewmate",
+        reason: "Parked.",
+        ...(stop ? { stop: { by: "crewmate" as const, why: "No reply yet", until: stop } } : {}),
+      });
+    expect(park("t2", "a reply lands")).toMatchObject({ ok: true, changed: true });
+    expect(park("t3")).toMatchObject({ ok: true, changed: true });
+    await turn(fixture, "hello");
+    vi.setSystemTime(Date.now() + 3 * 3_600_000);
+    session.emit({ type: "context_compacted" });
+    const folded = (await turn(fixture, "after the fold")) as Record<string, unknown>;
+    const key = (id: string) => tasks.get(id)?.key || id;
+    const waits = Object.fromEntries(
+      (folded.crew_lines as { key: string; waits_on: string }[]).map((row) => [
+        row.key,
+        row.waits_on,
+      ]),
+    );
+    // Neither backlog line says how long it stood.
+    expect(waits).toEqual({
+      [key("t1")]: "its open card",
+      [key("t2")]: "backlog: a reply lands",
+      [key("t3")]: "backlog",
+    });
+    expect(folded.open_card_lines).toEqual([
+      expect.objectContaining({ card_id: "card-t1-1", kind: "decision", task: key("t1") }),
+    ]);
+
+    // The card's end is served by the card's id, which ends the wait on it.
+    supervisor.closeCard("card-t1-1", { kind: "crewmate", taskId: "t1" }, "Oiled it already");
+    const closed = (await turn(fixture, "and now?")) as Record<string, unknown>;
+    expect(closed.open_cards).toEqual({ removed: ["card-t1-1"] });
   });
 
   it("steers the recovery into a turn a fold interrupts, and never redelivers it as the captain's words", async () => {

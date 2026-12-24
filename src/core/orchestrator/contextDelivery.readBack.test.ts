@@ -326,7 +326,8 @@ describe("a reader of the compact context after a fold gets the crew back (bound
               quiet(atFold) &&
               decidedNow === decided(atFold ? { task_id: "t1", ...atFold } : undefined);
             const right = stale
-              ? decided(row) === decidedNow || (line && lineStands)
+              ? // A line beside part of a row is neither: its reader holds the stale part as the task.
+                decided(row) === decidedNow || (line && !row && lineStands)
               : lineStands
                 ? line && !row
                 : !line &&

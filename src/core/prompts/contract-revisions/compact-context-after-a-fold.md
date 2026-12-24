@@ -6,6 +6,7 @@ On the measured day each fold brought back about 126k tokens before the first an
 What the first mate is now told after a fold:
 
 - `delivery` is `DELIVERY_COMPACT`, the one home of how to read lines: `crew_lines`, `repo_lines`, `open_card_lines` and `open_ask_lines` hold one line each for the rows not listed whole; words in a line are cut short, so it reads a row whole before it acts on one; a row held as a line comes whole on its first change and takes the line's place; `removed` takes a line away too.
+  A task's wait on its open card lasts only while that card is listed, and a project's line gives its delivery, autonomy and set rigor, with its whole settings one `app_state` read away.
 - `recovery` (`FOLD_RECOVERY`) says to carry on from this context, not from the summary alone, and asks for no list read first.
 - `open_work` keeps `index` and its other reads, on demand.
 - The fold summary's instructions (`FIRSTMATE_SUMMARY_INSTRUCTIONS`) say what the host resends: most tasks and cards as one line each, and directions whole.
@@ -13,7 +14,7 @@ What the first mate is now told after a fold:
 What it still holds, unchanged: the system prompt, every tool description, and every section a new conversation's context carries, with the standing directions whole.
 A new or replacement conversation still gets every row whole, under `DELIVERY_COMPLETE`, whose words did not change.
 
-Token cost, on a record of 228 started tasks counted for Claude Opus 5.5: the context after a fold comes to about 29,700 tokens, 7,500 of them the standing directions; the open work index it no longer asks for came to up to 16,000 more.
+Token cost, on a record of 228 started tasks counted for Claude Opus 5.5: the context after a fold comes to about 29,800 tokens, 7,500 of them the standing directions; the open work index it no longer asks for came to up to 16,000 more.
 The fixed context shrinks by the clause cut below.
 
 Served sentences altered (`node scripts/served-sentences.ts`), first mate:

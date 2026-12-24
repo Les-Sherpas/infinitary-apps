@@ -419,7 +419,7 @@ describe("a fold in the first mate's conversation", () => {
           {
             key: expect.any(String),
             title: "Draw the December tide chart",
-            waits_on: "the captain, on its card",
+            waits_on: "its open card",
           },
         ],
         open_card_lines: [{ title: "Which colors for the tide chart?", state: "on_stack" }],
