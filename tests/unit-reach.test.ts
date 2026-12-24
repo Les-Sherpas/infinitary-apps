@@ -373,6 +373,8 @@ describe("local direct unit reach", () => {
     [".github/workflows/ci.yml", workflowReaders],
     [".github/workflows/release.yml", workflowReaders],
     ["src/core/storage/migrations.ts", migrationReaders],
+    // INF-17172: a new migration is a file of its own, further from the same readers.
+    ["src/core/storage/migration-steps/watch-read-yes.ts", migrationReaders],
     ["src/core/storage/queryIndexes.ts", migrationReaders],
     ["src/core/prompts/cardContract.ts", ["src/core/orchestrator/firstmateAgent.turns.test.ts"]],
     ["src/core/orchestrator/cardActions.ts", cardReplyReaders],

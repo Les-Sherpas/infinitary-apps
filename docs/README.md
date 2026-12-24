@@ -9,6 +9,17 @@ Git history keeps how a rule got there.
 Markdown in `docs/`, `primitives/` and the design skill is one sentence per line, so two edits to different sentences of a paragraph merge (`node scripts/reflow-docs.ts --write`).
 `pnpm check` runs `node scripts/agent-memory.ts`, which refuses a page this index does not list and a listed page that does not exist.
 
+## Pages that grow by files
+
+`live-voice.md`, `i18n.md` and `saved-data-compatibility.md` each have a folder, `live-voice/`, `i18n/` and `saved-data/`, because most changes added lines to them and clashed there with other changes waiting to merge.
+
+- What is new, a fact, a section or a kind of saved data, is a new file in the page's folder, named for its subject in lowercase words joined by hyphens, with one heading and the present tense of any page.
+- A fact that already has a file in the folder is edited there.
+- What the page already says is corrected or removed in the page, which never gets longer: `pnpm check` runs `node scripts/page-notes.ts`, which refuses a change that leaves it longer than its base had it.
+- Code and other pages point at a note by its path, such as `docs/saved-data/<name>.md`.
+
+New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
+
 ## The project and its rules
 
 - `principles.md`: the captain's standing product and build principles, in full.
