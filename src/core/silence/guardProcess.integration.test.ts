@@ -1,6 +1,6 @@
 import { type ChildProcess, fork } from "node:child_process";
 import { once } from "node:events";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import koffi from "koffi";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -33,13 +33,26 @@ beforeAll(async () => {
   built = await bundleGuard();
 });
 
+/** Keeps each start asked of it, as Windows' own `schtasks` would be asked for the home's entry. */
+function taskScheduler(dataDir: string): string {
+  const program = join(dataDir, "schtasks.cmd");
+  writeFileSync(program, `@echo %*>>"%~dp0starts.txt"\r\n`);
+  return program;
+}
+
 const servers: ChildProcess[] = [];
 afterAll(() => {
   for (const server of servers.splice(0)) server.kill("SIGKILL");
 });
 
 async function guarded(dataDir = scratchDir("infinitary-guarded-")) {
-  const child = fork(built.server, [built.guard, dataDir, String(SPEED), new Date().toISOString()]);
+  const child = fork(built.server, [
+    built.guard,
+    dataDir,
+    String(SPEED),
+    new Date().toISOString(),
+    ...(POSIX ? [] : [taskScheduler(dataDir)]),
+  ]);
   servers.push(child);
   const lines: { outcome: string; silentMs: number }[] = [];
   child.on("message", (message: { outcome?: string; silentMs?: number }) => {
@@ -84,6 +97,12 @@ describe.runIf(canPause())("a server the system pauses", () => {
     first.pauses().held();
     await expect.poll(first.running, { timeout: 180_000 }).toBe(false);
     if (POSIX) expect(first.child.signalCode).toBe("SIGKILL");
+    else {
+      const starts = join(first.dataDir, "starts.txt");
+      await expect
+        .poll(() => (existsSync(starts) ? readFileSync(starts, "utf8") : ""), { timeout: 60_000 })
+        .toContain(`/Run /TN "Infinitary guard's test"`);
+    }
     expect(first.noted().match(/is woken/g)?.length).toBeGreaterThanOrEqual(3);
 
     const next = await guarded(first.dataDir);

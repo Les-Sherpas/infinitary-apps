@@ -50,8 +50,12 @@ const COMPUTER = "Studio Mac";
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let standIn: ServiceManagerStandIn | null = null;
+/** Each guarded server's data folder, whose guard's notes say why it did or did not act. */
+const guardedFolders: string[] = [];
 test.afterEach(async () => {
   const testInfo = test.info();
+  for (const folder of guardedFolders.splice(0))
+    await testInfo.attach("guard.log", { body: guardLog(folder), contentType: "text/plain" });
   const kept = standIn;
   standIn = null;
   try {
@@ -130,6 +134,7 @@ test("a first mate the system pauses is woken with its turn still going, and one
   const provider = await startMockProvider({ scenarios: [heldMoveTurn] });
   try {
     const userDataDir = scratchDir("infinitary-silence-guard-");
+    guardedFolders.push(userDataDir);
     seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
     const homeDir = scratchDir("infinitary-silence-guard-home-");
     standIn = serviceManagerStandIn(homeDir);
@@ -177,7 +182,7 @@ test("a first mate the system pauses is woken with its turn still going, and one
         pauses.held();
         await sleep(PAST_THE_END);
         expect(manager.runs(LABEL)).toHaveLength(2);
-        expect(guardLog(userDataDir).match(/is ended/g)).toHaveLength(1);
+        expect(guardLog(userDataDir).match(/is ended/g), guardLog(userDataDir)).toHaveLength(1);
         const goesOn = pauses.letGo();
         pauses = undefined;
         if (!goesOn) return;
@@ -299,6 +304,7 @@ test("a computer that runs work is restarted once by its background when it stay
   try {
     const { page } = launched;
     const me = user();
+    guardedFolders.push(me.dataDir);
     const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
     const joined = await joinHome({
       text: link,
@@ -330,7 +336,7 @@ test("a computer that runs work is restarted once by its background when it stay
     const first = await begin(["--background"]);
     first.pauses.held();
     await Promise.race([first.exited, sleep(60_000 + 2 * TIMES.endAfter)]);
-    expect(first.child.signalCode).toBe("SIGKILL");
+    expect(first.child.signalCode, guardLog(me.dataDir)).toBe("SIGKILL");
     // The background starts it again, as launchd and systemd do.
     const next = await begin(["--background"]);
     await expect.poll(() => silentLines(page), { timeout: 60_000 }).toHaveLength(1);

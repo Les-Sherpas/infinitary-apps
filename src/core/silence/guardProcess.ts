@@ -1,12 +1,10 @@
-import { type ChildProcess, spawn } from "node:child_process";
 import { appendFile } from "node:fs/promises";
 import { endRunByForce } from "../helper/runForce";
-import { hostEnv } from "../hostEnv";
-import { encodedCommand, windowsPowerShell, windowsPowerShellEnv } from "../storage/ownerOnly";
 import { SilenceGuard } from "./guard";
-import type { FromGuard, GuardOrder, StartsAgain, ToGuard } from "./messages";
+import type { FromGuard, GuardOrder, ToGuard } from "./messages";
 import { folderAnswers, SilenceRecordFile } from "./record";
 import { serverProcess } from "./serverProcess";
+import { STARTS_ITSELF, startsByTask } from "./taskStart";
 
 /**
  * The guard's own process (docs/run.md, "When the system pauses it"), which
@@ -14,11 +12,6 @@ import { serverProcess } from "./serverProcess";
  * under Electron's `utilityProcess` in the app and under a plain `fork` in
  * tests, and it ends with the server, whichever way that goes.
  */
-
-/** How long Task Scheduler's helper may take to say it is up; past it the server is not ended. */
-const HELPER_READY_MS = 20_000;
-/** How long that helper waits for the server to be gone; past it, it starts nothing. */
-const HELPER_WAITS_MS = 60_000;
 
 let guard: SilenceGuard | undefined;
 /** What came while the guard was still beginning, in order. */
@@ -60,9 +53,10 @@ async function begin(order: GuardOrder): Promise<SilenceGuard | undefined> {
       server,
       record: await SilenceRecordFile.open(order.dataDir, order.run),
       folder: () => folderAnswers(order.dataDir),
-      startsAgain: order.startsAgain && {
-        ready: () => startsOnceGone(order.pid, order.startsAgain as StartsAgain),
-      },
+      startsAgain:
+        order.startsAgain?.by === "asked"
+          ? startsByTask(order.pid, order.startsAgain.schtasks, order.startsAgain.label)
+          : order.startsAgain && STARTS_ITSELF,
       force: order.force
         ? async (wake) => {
             const end = await endRunByForce(
@@ -84,69 +78,6 @@ async function begin(order: GuardOrder): Promise<SilenceGuard | undefined> {
     order.times,
   );
 }
-
-/**
- * Makes sure something starts the server once it is gone. Task Scheduler
- * leaves the home's entry ended, and this process ends with the server, so
- * there a program of its own waits for that one process to end and then asks
- * for the entry. It asks nothing when the server is still there a minute on.
- */
-async function startsOnceGone(pid: number, startsAgain: StartsAgain): Promise<boolean> {
-  if (startsAgain.by === "itself") return true;
-  const powershell = windowsPowerShell(process.env);
-  let helper: ChildProcess;
-  try {
-    helper = spawn(
-      powershell,
-      [
-        "-NoLogo",
-        "-NoProfile",
-        "-NonInteractive",
-        "-EncodedCommand",
-        encodedCommand(START_ONCE_GONE),
-      ],
-      {
-        detached: true,
-        windowsHide: true,
-        stdio: ["ignore", "pipe", "ignore"],
-        env: {
-          ...windowsPowerShellEnv(hostEnv(), powershell),
-          INFINITARY_SERVER: String(pid),
-          INFINITARY_SCHTASKS: startsAgain.schtasks,
-          INFINITARY_TASK_LABEL: startsAgain.label,
-          INFINITARY_WAIT_MS: String(HELPER_WAITS_MS),
-        },
-      },
-    );
-  } catch {
-    return false;
-  }
-  helper.unref();
-  return new Promise((resolve) => {
-    const answer = (ready: boolean) => {
-      clearTimeout(limit);
-      resolve(ready);
-    };
-    const limit = setTimeout(() => answer(false), HELPER_READY_MS);
-    helper.once("error", () => answer(false));
-    helper.once("exit", () => answer(false));
-    helper.stdout?.on("data", (chunk) => {
-      if (String(chunk).includes("ready")) answer(true);
-    });
-  });
-}
-
-/** Holds the process itself, by handle, before it says it is ready, so a later one under its number is not waited on. */
-const START_ONCE_GONE = String.raw`
-$ErrorActionPreference = 'Stop'
-$server = [System.Diagnostics.Process]::GetProcessById([int]$env:INFINITARY_SERVER)
-[void]$server.Handle
-[Console]::Out.WriteLine('ready')
-[Console]::Out.Flush()
-if ($server.WaitForExit([int]$env:INFINITARY_WAIT_MS)) {
-  & $env:INFINITARY_SCHTASKS /Run /TN $env:INFINITARY_TASK_LABEL
-}
-`;
 
 function connect(heard: (message: ToGuard) => void): (message: FromGuard) => void {
   const electronPort = (

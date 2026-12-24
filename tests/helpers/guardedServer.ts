@@ -4,15 +4,17 @@ import { forkChildProcess } from "../../src/core/sql/forkChildProcess";
 /**
  * A server with the app's own guard outside it, for a test to pause
  * (src/core/silence/guardProcess.integration.test.ts): it answers each
- * message by running it, and says each line its guard has for Activity.
+ * message by running it, and says each line its guard has for Activity. One
+ * given a program for Task Scheduler's is started again only by asking that.
  */
-const [, , guardEntry = "", dataDir = "", speed = "1", run = ""] = process.argv;
+const START_LABEL = "Infinitary guard's test";
+const [, , guardEntry = "", dataDir = "", speed = "1", run = "", schtasks] = process.argv;
 const guard = startServerGuard({
   host: { spawner: forkChildProcess(guardEntry), speed: Number(speed) },
   dataDir,
   run,
   force: false,
-  startsAgain: { by: "itself" },
+  startsAgain: schtasks ? { by: "asked", schtasks, label: START_LABEL } : { by: "itself" },
   log: `${dataDir}/guard.log`,
 });
 guard.tells(({ outcome, silentMs }) => process.send?.({ outcome, silentMs }) ?? false);

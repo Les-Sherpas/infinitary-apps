@@ -39,12 +39,22 @@ async function guarded(
   const dataDir = options.dataDir ?? scratchDir("infinitary-silence-");
   const restarts = () =>
     JSON.parse(readFileSync(join(dataDir, SILENCE_RECORD_FILE), "utf8")).restarts as number[];
-  const server: Server = { used: 1, wakes: 0, killed: false, onWake: () => {} };
+  const server: Server = {
+    used: 1,
+    system: 0,
+    wakes: 0,
+    killed: false,
+    startAsked: false,
+    onWake: () => {},
+  };
   const told: SilenceEvent[] = [];
   const guard = new SilenceGuard(
     {
       server: {
-        read: async () => (server.killed ? "gone" : { used: `${server.used}`, held: false }),
+        read: async () =>
+          server.killed
+            ? "gone"
+            : { used: `${server.used}+${server.system}`, own: `${server.used}`, held: false },
         wake: async () => {
           server.wakes += 1;
           server.onWake();
@@ -57,7 +67,7 @@ async function guarded(
       },
       record: await SilenceRecordFile.open(dataDir, options.run ?? "2026-12-24T07:00:00.000Z"),
       folder: async () => true,
-      startsAgain: { ready: async () => true },
+      startsAgain: startOf(server),
       force: null,
       tell: (events) => told.splice(0, told.length, ...events),
       done: () => {},
@@ -81,12 +91,27 @@ async function guarded(
 }
 type Server = {
   used: number;
+  /** What the system spent on it. */
+  system: number;
   wakes: number;
   killed: boolean;
+  /** Whether something waits to start it again once it is gone. */
+  startAsked: boolean;
   onWake: () => void;
   /** The restarts on disk at the moment it was ended. */
   restartsAtKill?: number[];
 };
+
+const startOf = (server: Server, meanwhile = () => {}) => ({
+  ready: async () => {
+    server.startAsked = true;
+    meanwhile();
+    return true;
+  },
+  withdraw: async () => {
+    server.startAsked = false;
+  },
+});
 
 it("wakes a paused server once after a minute, and Activity hears how long it was silent", async () => {
   const { server, told, guard, beat } = await guarded();
@@ -95,7 +120,8 @@ it("wakes a paused server once after a minute, and Activity hears how long it wa
   };
   await vi.advanceTimersByTimeAsync(50 * SECOND);
   expect(server.wakes).toBe(0);
-  await vi.advanceTimersByTimeAsync(10 * SECOND);
+  // Between two looks, so the beat below meets none half done.
+  await vi.advanceTimersByTimeAsync(8 * SECOND);
   expect(server.wakes).toBe(1);
   await beat();
   expect(told).toEqual([
@@ -128,18 +154,17 @@ it("ends a server that no wake brought back, once, and leaves the next within th
 
 /** Each way "100% sure" fails: the server is only woken, and no restart is kept. */
 const LEFT_ALONE: Record<string, Parameters<typeof guarded>[0]> = {
-  "nothing would start it again": { ports: () => ({ startsAgain: { ready: async () => false } }) },
+  "nothing would start it again": {
+    ports: () => ({ startsAgain: { ready: async () => false, withdraw: async () => {} } }),
+  },
   "a person started it by hand": { ports: () => ({ startsAgain: null }) },
   "its folder takes no file": { ports: () => ({ folder: async () => false }) },
   "its second thread was not ticking before": { ticks: false },
   "it runs again as it is about to be ended": {
     ports: (server) => ({
-      startsAgain: {
-        ready: async () => {
-          server.used += 1;
-          return true;
-        },
-      },
+      startsAgain: startOf(server, () => {
+        server.used += 1;
+      }),
     }),
   },
   "the force stop's own wakes made it run": {
@@ -155,6 +180,8 @@ it.each(Object.entries(LEFT_ALONE))("never ends a paused server when %s", async 
   const { server, told, restarts, beat } = await guarded(options);
   await vi.advanceTimersByTimeAsync(8 * MINUTE);
   expect(server.killed).toBe(false);
+  // A start still waiting would start a server the person stops a moment later.
+  expect(server.startAsked).toBe(false);
   expect(server.wakes).toBeGreaterThan(3);
   await beat();
   expect(told).toMatchObject([{ outcome: "woken" }]);
@@ -165,6 +192,19 @@ it("neither wakes nor ends a server whose processor time was never seen to move 
   const { server } = await guarded({ clockMoves: false });
   await vi.advanceTimersByTimeAsync(10 * MINUTE);
   expect(server).toMatchObject({ wakes: 0, killed: false });
+});
+
+it("ends a server whose force stop's wakes moved only the system's part of its time", async () => {
+  const { server } = await guarded({
+    ports: (paused) => ({
+      force: async () => {
+        paused.system += 1;
+        return false;
+      },
+    }),
+  });
+  await vi.advanceTimersByTimeAsync(6 * MINUTE);
+  expect(server.killed).toBe(true);
 });
 
 it("asks a run that reads a force stop to end itself, and kills it only without an answer", async () => {

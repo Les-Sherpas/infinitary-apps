@@ -26,6 +26,12 @@ export type ServerProcess = {
 export type ServerReading = {
   /** Its processor time at the system's full precision, compared only for equality. */
   used: string;
+  /**
+   * The part of it a wake alone never moves: on a Mac, delivering a continue
+   * signal to a paused server can add microseconds of system time, and none
+   * of its own.
+   */
+  own: string;
   /** Whether a signal or a debugger holds it stopped, as a person does. */
   held: boolean;
 };
@@ -54,7 +60,7 @@ export async function serverProcess(pid: number): Promise<ServerProcess | null> 
     read: async () => {
       const now = await read();
       if (now === null || now === "gone") return now;
-      return now.birth === birth.birth ? { used: now.used, held: now.held } : "gone";
+      return now.birth === birth.birth ? { used: now.used, own: now.own, held: now.held } : "gone";
     },
     wake: async () => {
       if ((await signal("SIGCONT")) && platform === "linux") await thaw(pid);
@@ -95,9 +101,11 @@ function macReader(pid: number): PosixReader {
     const times = Buffer.alloc(RUSAGE_BYTES);
     if (pidInfo(pid, PIDTBSDINFO, 0, info, BSDINFO_BYTES) !== BSDINFO_BYTES) return null;
     if (usage(pid, 0, times) !== 0) return null;
+    const own = `${times.readBigUInt64LE(RUSAGE.user)}`;
     return {
       birth: `${info.readBigUInt64LE(BSDINFO.startSeconds)}.${info.readBigUInt64LE(BSDINFO.startMicroseconds)}`,
-      used: `${times.readBigUInt64LE(RUSAGE.user)}+${times.readBigUInt64LE(RUSAGE.system)}`,
+      used: `${own}+${times.readBigUInt64LE(RUSAGE.system)}`,
+      own,
       held:
         info.readUInt32LE(BSDINFO.status) === STATUS_STOPPED ||
         (info.readUInt32LE(BSDINFO.flags) & FLAG_TRACED) !== 0,
@@ -119,14 +127,15 @@ function linuxReader(pid: number): PosixReader {
       const tracer = /^TracerPid:\s*(\d+)$/m.exec(status)?.[1];
       if (tracer === undefined) return null;
       const threads = (await readdir(`/proc/${pid}/task`)).sort();
-      const used = await Promise.all(
+      const ran = await Promise.all(
         threads.map(async (thread) => {
           // Nanoseconds the thread has run; `stat` counts whole clock ticks only.
           const schedstat = await readFile(`/proc/${pid}/task/${thread}/schedstat`, "utf8");
           return `${thread}:${schedstat.split(" ")[0]}`;
         }),
       );
-      return { birth, used: used.join(" "), held: /[Tt]/.test(state) || tracer !== "0" };
+      const used = ran.join(" ");
+      return { birth, used, own: used, held: /[Tt]/.test(state) || tracer !== "0" };
     } catch {
       return ended(pid) ? "gone" : null;
     }
@@ -157,7 +166,8 @@ function windowsServer(pid: number): ServerProcess | null {
     read: async () => {
       const now = readWindowsRun(pid, birth);
       if (now === "ended" || now === "other" || (now === null && ended(pid))) return "gone";
-      return now === null ? null : { used: String(now.cycles), held: now.debugged };
+      if (now === null) return null;
+      return { used: String(now.cycles), own: String(now.cycles), held: now.debugged };
     },
     wake: async () => {
       resumeWindowsRun(pid, birth);

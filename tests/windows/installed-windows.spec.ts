@@ -755,9 +755,12 @@ test("the Windows installer installs for this person, offers Git, starts the com
       .toContain("the server answers again");
     expect(runProcesses().map((run) => run.pid)).toEqual([guarded.pid]);
     suspended.held();
-    await expect.poll(() => stillRunning([guarded.pid]), { timeout: 8 * 60_000 }).toEqual([]);
-    await expectRunning("on");
-    keep("guard.log", guardNotes());
+    try {
+      await expect.poll(() => stillRunning([guarded.pid]), { timeout: 8 * 60_000 }).toEqual([]);
+      await expectRunning("on");
+    } finally {
+      keep("guard.log", guardNotes());
+    }
     expect(guardNotes().match(/and is ended/g)).toHaveLength(1);
 
     // Restart it and Start it here's force stop, on a running installed command (the review of

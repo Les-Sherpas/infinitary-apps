@@ -7,6 +7,7 @@ import {
   silenceBegins,
 } from "./rule";
 import type { ServerProcess, ServerReading } from "./serverProcess";
+import type { StartAgain } from "./taskStart";
 
 /** What the guard reaches, each a seam for its test. */
 export type GuardPorts = {
@@ -18,11 +19,10 @@ export type GuardPorts = {
   /** Whether the server's data folder takes a file and gives it back. */
   folder: () => Promise<boolean>;
   /**
-   * How the service manager starts the server again once it is gone: `ready`
-   * makes sure of that before the end and answers false where it cannot;
-   * null where nothing would start it, and then it is only woken.
+   * How the service manager starts the server again once it is gone; null
+   * where nothing would start it, and then it is only woken.
    */
-  startsAgain: { ready: () => Promise<boolean> } | null;
+  startsAgain: StartAgain | null;
   /** The existing force stop (`endRunByForce`), for a run that reads one: true once the server is gone. */
   force: ((wake: () => void) => Promise<boolean>) | null;
   /** Tells the server what Activity has not been told. */
@@ -157,35 +157,34 @@ export class SilenceGuard {
   }
 
   /** Ends the server its service manager starts again. False where it was left alone after all. */
-  private async end(
-    state: SilenceState,
-    startsAgain: { ready: () => Promise<boolean> },
-  ): Promise<boolean> {
+  private async end(state: SilenceState, startsAgain: StartAgain): Promise<boolean> {
     const { server, record, force, now, log } = this.ports;
     const restartedAt = now();
     const id = record.restarting(state.silentMs, restartedAt);
     if (id === null) return false;
-    const leave = (why: string) => {
+    const leave = async (why: string) => {
+      await startsAgain.withdraw();
       record.notRestarted(id, restartedAt);
       log(`the server is left as it is: ${why}`);
       return false;
     };
-    const paused = async () => {
-      const reading = await server.read();
-      return this.silence !== null && isStill(reading, state.used);
-    };
     if (!(await startsAgain.ready())) return leave("nothing would start it again");
-    if (!(await paused())) return leave("it runs");
+    const before = await stillPaused(server);
+    if (this.silence === null || before?.used !== state.used) return leave("it runs");
     log(`the server ran nothing for ${Math.round(state.certainMs / 1_000)} s and is ended`);
     if (force && (await force(() => void server.wake()))) return true;
     if ((await server.read()) === "gone") return true;
-    // The force stop woke it once a second while it waited, which may have worked.
-    if (!(await paused())) return leave("it runs");
+    // The force stop woke it once a second while it waited, which may have worked, and which by
+    // itself moves the total.
+    const after = await stillPaused(server);
+    if (this.silence === null || after?.own !== before.own) return leave("it runs");
     if (!(await server.kill())) return leave("the system would not end it");
     return true;
   }
 }
 
-function isStill(reading: ServerReading | "gone" | null, used: string | null): boolean {
-  return reading !== null && reading !== "gone" && !reading.held && reading.used === used;
+/** The server's reading, or null where it is gone, unread, or held by a person. */
+async function stillPaused(server: ServerProcess): Promise<ServerReading | null> {
+  const reading = await server.read();
+  return reading === null || reading === "gone" || reading.held ? null : reading;
 }
