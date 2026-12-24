@@ -620,7 +620,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "release.yml:upload",
     // INF-14511's goal: the shared card page's archive, built beside the release's other Linux jobs.
     "release.yml:share-page",
-    // Its browsers' system libraries install with sudo, which only GitHub's hosted machines give.
+    // Its browsers run in a container, and some of the project's own Linux machines are containers themselves.
     "share-page.yml:browsers",
     "ios-release.yml:resolve",
     // The Apple readiness job must not bring its credentials onto the fleet.
