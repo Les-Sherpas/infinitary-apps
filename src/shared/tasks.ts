@@ -1425,11 +1425,11 @@ export function boardDeltaMovesRecord(
 
 /**
  * Whether the open cards, pushed whole as `cards`, may have moved the record
- * of task `id` (`tasks.detail`) since `before`, the ones pushed last: one is
+ * of task `id` (`tasks.detail`) since `before`, the ones pushed last: one of
  * its own - filed under the task, or listed by the held record, as a decision
- * about it that names no task is - or was in `before`. An own card counts
- * whether or not it changed, since the record lists what the push does not
- * say of it, such as that the captain saw it. With no record held or no
+ * about it that names no task is - came, changed or left. A pushed card says
+ * whether the captain saw it (`Card.seen`, `Card.currentUpdateSeen`), so a
+ * sighting the record lists changes it too. With no record held or no
  * earlier push heard, every push may.
  *
  * Any card on the stack changing pushes them all, about once a minute on a
@@ -1443,7 +1443,9 @@ export function cardsMoveRecord(
 ): boolean {
   if (!held || !before) return true;
   const listed = new Set(held.cards.map((card) => card.id));
-  return [...cards, ...before].some((card) => card.taskId === id || listed.has(card.id));
+  const own = (all: readonly Card[]) =>
+    JSON.stringify(all.filter((card) => card.taskId === id || listed.has(card.id)));
+  return own(cards) !== own(before);
 }
 
 /** Whether a card's thread, pushed as a line lands on it, is of a card the held record lists. */

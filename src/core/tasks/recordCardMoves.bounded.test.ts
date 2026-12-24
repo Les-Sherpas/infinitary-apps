@@ -119,7 +119,22 @@ type Change = (w: World, cardId: string, taskId: string) => void;
 const line: Change = ({ cards }, id) =>
   void cards.addMessage(id, "captain", "Which one reads better?");
 const aside: Change = ({ cards }, id) => cards.setMinimized(id, true);
-const see: Change = ({ cards }, id) => cards.seen(id, cards.shown(id)?.offerId ?? "");
+// A window reports the released update it drew; one from before updates reports the version alone.
+const see: Change = ({ cards }, id) => {
+  const card = cards.snapshot().find((each) => each.id === id);
+  if (card?.lifecycleId && card.currentUpdateId)
+    cards.seenUpdate(id, card.lifecycleId, card.currentUpdateId);
+};
+const seeAsBefore: Change = ({ cards }, id) => cards.seen(id, cards.shown(id)?.offerId ?? "");
+const revise: Change = (w, id, taskId) => {
+  const more = {
+    body: "<p>The linear one fits better.</p>",
+    // A revision of a card with the captain's line waiting answers it, or is refused.
+    ...(w.cardStore.awaitingAuthor(id) ? { reply: "The linear one, as it now says." } : {}),
+  };
+  if (taskId === "chart") w.crewCard("chart", more);
+  else w.cards.addFirstmateCard({ ...decision, ...more });
+};
 const answer: Change = ({ cards }, id) => {
   const card = cards.get(id);
   if (card) cards.resolve(card, "linear", "linear");
@@ -127,6 +142,8 @@ const answer: Change = ({ cards }, id) => {
 const STATES: Record<string, Change[]> = {
   "just shown": [],
   "with a question under it": [line],
+  seen: [see],
+  "revised since it was seen": [see, revise],
   "put aside": [aside],
   answered: [answer],
 };
@@ -142,20 +159,13 @@ const CHANGES: Record<string, Change> = {
     if (card) cards.dismiss(card);
   },
   "taken down": ({ cards }, id) => cards.takeDown(id, "No longer needed"),
-  "shown again with other words": (w, id, taskId) => {
-    const more = {
-      body: "<p>The linear one fits better.</p>",
-      // A revision of a card with the captain's line waiting answers it, or is refused.
-      ...(w.cardStore.awaitingAuthor(id) ? { reply: "The linear one, as it now says." } : {}),
-    };
-    if (taskId === "chart") w.crewCard("chart", more);
-    else w.cards.addFirstmateCard({ ...decision, ...more });
-  },
+  "shown again with other words": revise,
   "another card beside it": (w) =>
     void w.crewCard("chart", { id: "which-color", title: "Which color?" }),
-  // A sighting pushes nothing itself: the next card push, whichever card it is for, brings it.
-  "seen, then another task's card shown": (w, id, taskId) => {
-    see(w, id, taskId);
+  seen: see,
+  // This report pushes nothing itself: the next card push, whichever card it is for, brings it.
+  "seen by an older window, then another task's card shown": (w, id, taskId) => {
+    seeAsBefore(w, id, taskId);
     w.crewCard("footer");
   },
 };
@@ -175,7 +185,7 @@ describe("a card change and an open task's record", () => {
         for (const [name, change] of Object.entries(CHANGES)) {
           const w = world();
           const { cardId, taskId } = show(w);
-          for (const before of earlier) before(w, cardId, taskId);
+          for (const step of earlier) step(w, cardId, taskId);
           const held = recordOf(w, taskId);
           try {
             const asked = w.asksAgain(held, () => change(w, cardId, taskId));
@@ -194,16 +204,18 @@ describe("a card change and an open task's record", () => {
     expect([...moving].sort()).toEqual(Object.keys(CHANGES).sort());
   });
 
-  it("asks for nothing of a task with no open card when other tasks' cards change", () => {
-    const w = world();
-    const own = w.crewCard("chart");
-    answer(w, own, "chart");
-    const held = recordOf(w, "chart");
-    const other = w.crewCard("footer", { id: "footer-words", title: "Which words?" });
-    const asked = Object.entries({ line, aside, answer }).filter(([, change]) =>
-      w.asksAgain(held, () => change(w, other, "footer")),
-    );
+  it("asks for nothing when only other tasks' cards change, its own card open or answered", () => {
+    const asked: string[] = [];
+    for (const [state, earlier] of Object.entries<Change[]>({ open: [], answered: [answer] })) {
+      const w = world();
+      const own = w.crewCard("chart");
+      for (const step of earlier) step(w, own, "chart");
+      const held = recordOf(w, "chart");
+      const other = w.crewCard("footer", { id: "footer-words", title: "Which words?" });
+      for (const [name, change] of Object.entries({ line, see, revise, aside, answer }))
+        if (w.asksAgain(held, () => change(w, other, "footer"))) asked.push(`${state}: ${name}`);
+      end(w);
+    }
     expect(asked).toEqual([]);
-    end(w);
   });
 });
