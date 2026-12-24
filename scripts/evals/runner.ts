@@ -56,9 +56,9 @@ import {
   type ToolArm,
 } from "./toolArm.ts";
 import type { ComparisonReceipt } from "./claudeCodeCompareRecords.ts";
-import { type CompareCase, type MeteredPhase, checkCompareRoles, comparisonMeter } from "./claudeCodeCompareRuntime.ts";
+import { type CompareCase, type MeteredPhase, checkCompareRoles, comparedSignIn, comparisonMeter } from "./claudeCodeCompareRuntime.ts";
 import { COMPARE_CLIENT_CHANGED, COMPARE_LIMITS } from "./claudeCodeCompareScore.ts";
-import { plainClaudeQuery, refusePlainAccount } from "./claudeCodeCompareClient.ts";
+import { infinitaryClaudeQuery, plainClaudeQuery, refusePlainAccount } from "./claudeCodeCompareClient.ts";
 import { sumUsage, type TokenUsage, tokenUsage, turnUsage } from "./usage.ts";
 
 export const hash = (value: unknown): string =>
@@ -923,7 +923,10 @@ export async function runEvaluation(
   // The pid lets the crewmate hold its turn until this process exits.
   write(out, "run-started.json", { sheetHash, pid: process.pid });
   const registryPath = join(userData, "accounts", "registry.json");
-  const registryHash = deps.registryHash ?? (() => hash(readFileSync(registryPath, "utf8")));
+  const registryHash = deps.registryHash ?? (() => {
+    const registry = readFileSync(registryPath, "utf8");
+    return hash(comparison ? comparedSignIn(registry, options.roles.builder.accountId) : registry);
+  });
   const before = registryHash();
   const responses: Record<string, EvalRun> = {};
   const caseUsages: TokenUsage[] = [];
@@ -1581,7 +1584,7 @@ export function claudeConnection(
   comparison = false,
 ): { factory: SessionFactory; binding: SessionBinding } {
   return {
-    factory: createClaudeSessionFactory({ configDir: folder, clock, env, ...(plain ? { query: plainClaudeQuery } : {}), ...(comparison ? { log: () => {} } : {}) }),
+    factory: createClaudeSessionFactory({ configDir: folder, clock, env, ...(plain ? { query: plainClaudeQuery } : comparison ? { query: infinitaryClaudeQuery } : {}), ...(comparison ? { log: () => {} } : {}) }),
     binding: { backend: "claude", accountId: role.accountId },
   };
 }
