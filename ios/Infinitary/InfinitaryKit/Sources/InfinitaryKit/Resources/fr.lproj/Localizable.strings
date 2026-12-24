@@ -6073,7 +6073,7 @@
 "settingsDevicesMapPrevious" = "Précédent";
 "settingsDevicesMapReconnectingSsh" = "Reconnexion par SSH";
 "settingsDevicesMapRestarting" = "Redémarrage";
-"settingsDevicesMapSigningIn" = "Connexion en cours";
+"settingsDevicesMapSigningIn" = "Connexion à Tailscale";
 "settingsDevicesMapTailscaleCount" = "%1$@ sur %2$@ sur Tailscale";
 "settingsDevicesMapTrying" = "Connexion en cours";
 "settingsDevicesMapUpdating" = "Mise à jour";

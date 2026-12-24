@@ -86,7 +86,7 @@ Un trait relie chaque appareil au centre, et ses mots disent où en est cette co
 - **Connecté**, sur un trait plein.
 - **Connexion en cours**, sur un trait en pointillé.
 - **Hors de portée**, sur un trait interrompu.
-- **Connexion en cours** aussi, sur un trait plein, pendant que cet appareil se connecte à Tailscale.
+- **Connexion à Tailscale**, pendant que cet appareil s’y connecte.
 - **Sans Tailscale**, en orange, quand cette connexion ne peut pas passer par Tailscale (voir [Tailscale intégré](#built-in-tailscale)).
 
 Un appareil peut en dire plus sous son nom, par exemple **Mise à jour**, **Redémarrage**, **Connecté · pas de nouveau travail** quand il lui faut une mise à jour avant de prendre du nouveau travail, ou **Fenêtre connectée · travail indisponible** tant qu’Infinitary y est ouvert et que son travail n’a pas démarré.
