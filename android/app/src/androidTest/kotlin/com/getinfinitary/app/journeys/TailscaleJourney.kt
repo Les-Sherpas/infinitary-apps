@@ -121,13 +121,8 @@ class TailscaleJourney : Journey() {
      * the device unasked.
      */
     private fun nothingKeptThroughTheDevice(since: Int) {
-        val deadline = SystemClock.uptimeMillis() + WAIT_MS
-        var held = socks.heldAfter(since)
-        while (held.isNotEmpty() && SystemClock.uptimeMillis() < deadline) {
-            SystemClock.sleep(250)
-            held = socks.heldAfter(since)
-        }
-        assertEquals("Nothing stays connected through the device", emptyList<String>(), held)
+        CardNodes.waitUntil(WAIT_MS) { socks.heldAfter(since).isEmpty() }
+        assertEquals("Nothing stays connected through the device", emptyList<String>(), socks.heldAfter(since))
     }
 
     /** The computer's own device list says this phone runs Tailscale in this app (`phone-tailscale`). */
