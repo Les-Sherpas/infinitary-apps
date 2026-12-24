@@ -1217,6 +1217,7 @@
 "cardWhyOnlyYou" = "Proč jen vy: %1$@";
 "cardWordingAfter" = "Navrhované znění";
 "cardWordingBefore" = "Současné znění";
+"cardWorkingCueLabel" = "Člen posádky pracuje, zobrazit jeho konverzaci";
 "closeYourFirstMate" = "Váš první důstojník: „%1$@“";
 "closedDropped" = "Úkol %1$@ vzdán";
 "closedFinished" = "Úkol %1$@ dokončen";

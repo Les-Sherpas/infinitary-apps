@@ -920,5 +920,6 @@
   "cardUseSavedResets": "Использовать сохранённые сбросы автоматически",
   "cardWhyOnlyYou": "Почему только вы: {reason}",
   "cardWordingAfter": "Предлагаемая формулировка",
-  "cardWordingBefore": "Текущая формулировка"
+  "cardWordingBefore": "Текущая формулировка",
+  "cardWorkingCueLabel": "Член экипажа работает, показать его разговор"
 }

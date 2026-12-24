@@ -830,5 +830,6 @@
   "cardUseSavedResets": "Gespeicherte Resets selbst einlösen",
   "cardWhyOnlyYou": "Warum nur du: {reason}",
   "cardWordingAfter": "Vorgeschlagene Formulierung",
-  "cardWordingBefore": "Aktuelle Formulierung"
+  "cardWordingBefore": "Aktuelle Formulierung",
+  "cardWorkingCueLabel": "Crewmitglied arbeitet, seine Unterhaltung anzeigen"
 }

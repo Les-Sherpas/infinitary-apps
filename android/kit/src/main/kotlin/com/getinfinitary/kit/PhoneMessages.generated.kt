@@ -1298,6 +1298,7 @@ object PhoneMessages {
     fun `cardWhyOnlyYou`(`reason`: String): String = PhoneWords.format("cardWhyOnlyYou", listOf(`reason`))
     fun `cardWordingAfter`(): String = PhoneWords.format("cardWordingAfter", listOf())
     fun `cardWordingBefore`(): String = PhoneWords.format("cardWordingBefore", listOf())
+    fun `cardWorkingCueLabel`(): String = PhoneWords.format("cardWorkingCueLabel", listOf())
     fun `closeYourFirstMate`(`sentence`: String): String = PhoneWords.format("closeYourFirstMate", listOf(`sentence`))
     fun `closedDropped`(`key`: String): String = PhoneWords.format("closedDropped", listOf(`key`))
     fun `closedFinished`(`key`: String): String = PhoneWords.format("closedFinished", listOf(`key`))

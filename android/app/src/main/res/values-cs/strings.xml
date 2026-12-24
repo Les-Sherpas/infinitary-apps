@@ -1676,6 +1676,7 @@
     <string name="cardWhyOnlyYou">Proč jen vy: %1$s</string>
     <string name="cardWordingAfter">Navrhované znění</string>
     <string name="cardWordingBefore">Současné znění</string>
+    <string name="cardWorkingCueLabel">Člen posádky pracuje, zobrazit jeho konverzaci</string>
     <string name="closeYourFirstMate">Váš první důstojník: „%1$s“</string>
     <string name="closedDropped">Úkol %1$s vzdán</string>
     <string name="closedFinished">Úkol %1$s dokončen</string>
