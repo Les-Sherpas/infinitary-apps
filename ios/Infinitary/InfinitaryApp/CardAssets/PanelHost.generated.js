@@ -196535,7 +196535,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `Iniciando sesión`;
       case "fr":
-        return `Connexion en cours`;
+        return `Authentification`;
       case "ja":
         return `サインイン中`;
       case "ko":
