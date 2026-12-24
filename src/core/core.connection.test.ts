@@ -13,7 +13,8 @@ import { fileURLToPath } from "node:url";
 import type { HandoverOffer } from "@shared/actions";
 import type { Card } from "@shared/cards";
 import { CONNECTION_CLOSE, CONNECTION_PORT, REPLACED_PUSH_CHANNEL } from "@shared/connection";
-import { deviceJoinedLine, PAIRING_LINK_PREFIX, parsePairingLink } from "@shared/devices";
+import { deviceJoinedLine } from "@shared/deviceJoined";
+import { PAIRING_LINK_PREFIX, parsePairingLink } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
 import { NOTICE_ACCEPTED } from "@shared/integrations";
 import {
