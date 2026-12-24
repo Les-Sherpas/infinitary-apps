@@ -557,7 +557,7 @@ export class SessionFollower {
    * each waits for its bytes off the thread, and a `read` made meanwhile
    * answers as it always does. A file that cannot be read is left to `read`.
    */
-  async readAhead(): Promise<void> {
+  async readAhead(slice = AHEAD_SLICE): Promise<void> {
     let file: FileHandle;
     try {
       file = await open(this.path, "r");
@@ -567,7 +567,7 @@ export class SessionFollower {
     try {
       const { ino, size } = await file.stat();
       if (!this.follows(ino, size)) return;
-      let span = AHEAD_SLICE;
+      let span = slice;
       while (this.offset < size) {
         const { offset, generation } = this;
         const buffer = Buffer.alloc(Math.min(span, size - offset));
@@ -579,7 +579,7 @@ export class SessionFollower {
         const lines = wholeLinesOf(buffer.subarray(0, bytesRead));
         if (lines.bytes > 0) {
           this.take(lines);
-          span = AHEAD_SLICE;
+          span = slice;
         } else if (offset + span >= size) return;
         else span *= 2;
       }

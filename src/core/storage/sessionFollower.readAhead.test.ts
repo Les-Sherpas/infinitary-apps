@@ -4,7 +4,7 @@
  * crewmate's sessions whole there held the main thread for as long as they
  * are. The read ahead takes the same lines in a slice at a time.
  */
-import { appendFileSync, renameSync, writeFileSync } from "node:fs";
+import { appendFileSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -42,9 +42,20 @@ function session(name: string, lines: readonly Line[]): string {
 /** What a follower that never read ahead answers for the same file. */
 const wholeRead = (path: string) => new SessionFollower(path).read().entries;
 
+/** What a read ahead alone took in: with the file gone, a read has nothing to add. */
+async function takenAhead(path: string) {
+  const follower = new SessionFollower(path);
+  await follower.readAhead();
+  renameSync(path, `${path}.away`);
+  const { entries } = follower.read();
+  renameSync(`${path}.away`, path);
+  return entries;
+}
+
 describe("a session read ahead of the read that needs it", () => {
   it("leaves the next read what one whole read answers, and nothing more to take in", async () => {
     const path = session("harbour", soundings(200, 12_000));
+    expect(await takenAhead(path)).toEqual(wholeRead(path));
     const follower = new SessionFollower(path);
     await follower.readAhead();
     const first = follower.read();
@@ -78,6 +89,7 @@ describe("a session read ahead of the read that needs it", () => {
       ...soundings(3, 400, 2),
     ]);
     appendFileSync(path, '{"type":"message","timestamp":"2026-12-01T18');
+    expect(await takenAhead(path)).toEqual(wholeRead(path));
     const follower = new SessionFollower(path);
     await follower.readAhead();
     const torn = follower.read();
@@ -118,5 +130,84 @@ describe("a session read ahead of the read that needs it", () => {
     const follower = new SessionFollower(path);
     await expect(follower.readAhead()).resolves.toBeUndefined();
     expect(follower.read()).toMatchObject({ entries: [], file: null });
+  });
+});
+
+/** A deterministic generator (mulberry32), so every run tries the same cases. */
+function generator(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4_294_967_296;
+  };
+}
+
+// Formal verification, the read-back rule: a session read ahead and then
+// read gives exactly the whole lines its file holds, once each and in order,
+// whatever their lengths and whatever is written or read meanwhile. Property
+// test, seed 17250: line lengths and the moments between slices are too many
+// to run every one. The expected answer is each whole line parsed alone.
+describe("a session read ahead gives back what its file holds", () => {
+  it("for 300 generated sessions written, read and replaced meanwhile", async () => {
+    const dir = scratchDir("infinitary-read-ahead-cases-");
+    const letters = ["a", "é", "≈", "🌊", '"', "\\"];
+    const wholeLines = (path: string) =>
+      readFileSync(path, "utf8")
+        .split("\n")
+        .slice(0, -1)
+        .map((line) => JSON.parse(line) as Line);
+    for (let n = 0; n < 300; n += 1) {
+      // Its own generator, since how many moments a case has follows its file reads.
+      const random = generator(17_250 + n);
+      const pick = (most: number) => Math.floor(random() * most);
+      let made = 0;
+      const line = (): Line => ({
+        type: "message",
+        id: `${n}-${made++}`,
+        message: { role: "user", content: (letters[pick(6)] ?? "a").repeat(pick(120)) },
+      });
+      const lines = (most: number) => Array.from({ length: pick(most) }, line);
+      const path = join(dir, `${n}.jsonl`);
+      writeFileSync(path, text([header(`case-${n}`), ...lines(12)]));
+      const follower = new SessionFollower(path);
+      if (random() < 0.3) follower.read();
+      const reads = (when: string) =>
+        expect(follower.read().entries, `case ${n} ${when}`).toEqual(wholeLines(path));
+      let torn = Buffer.alloc(0);
+      let replaced = false;
+      const meanwhile = () => {
+        const act = pick(5);
+        if (act === 0) {
+          appendFileSync(path, Buffer.concat([torn, Buffer.from(text([line(), ...lines(4)]))]));
+          torn = Buffer.alloc(0);
+        } else if (act === 1 && torn.length === 0) {
+          const whole = Buffer.from(text([line()]));
+          const cut = 1 + pick(whole.length - 1);
+          appendFileSync(path, whole.subarray(0, cut));
+          torn = whole.subarray(cut);
+        } else if (act === 2) {
+          appendFileSync(path, torn);
+          torn = Buffer.alloc(0);
+        } else if (act === 3 && !replaced) {
+          replaced = true;
+          torn = Buffer.alloc(0);
+          writeFileSync(`${path}.next`, text([header(`next-${n}`), ...lines(12)]));
+          renameSync(`${path}.next`, path);
+        } else if (act === 4) reads("meanwhile");
+      };
+      let ahead = true;
+      const reading = follower.readAhead(1 + pick(200)).finally(() => {
+        ahead = false;
+      });
+      while (ahead) {
+        await new Promise((resolve) => setImmediate(resolve));
+        if (random() < 0.6) meanwhile();
+      }
+      await reading;
+      reads("after");
+    }
   });
 });
