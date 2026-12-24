@@ -212,13 +212,32 @@ export const MOVE_CROSSING = {
     store: "The first mate's computer's place in that computer's events",
     where: { taskFolder: ["placed"], held: "PlacedSessions' kept place for the task" },
     computer: {
-      madeAgain: "set aside at the move's commit, so the new conversation counts from its start",
+      madeAgain:
+        "the place kept of the stay the commit ended is set aside at its next read, so the new conversation counts from its start",
     },
     home: {
-      madeAgain: "set aside at the move's commit, so the new conversation counts from its start",
+      madeAgain:
+        "the place kept of the stay the commit ended is set aside at its next read, so the new conversation counts from its start",
     },
     away: {
-      madeAgain: "set aside at the move's commit, so the new conversation counts from its start",
+      madeAgain:
+        "the place kept of the stay the commit ended is set aside at its next read, so the new conversation counts from its start",
+    },
+  },
+  stay: {
+    store: "The task's stay",
+    where: { record: ["stay", "stayOn"] },
+    computer: {
+      madeAgain:
+        "the move's commit begins the task's next stay where it lands; an order, event or report of the stay that ended is refused or dropped",
+    },
+    home: {
+      madeAgain:
+        "the move's commit begins the task's next stay where it lands; an order, event or report of the stay that ended is refused or dropped",
+    },
+    away: {
+      madeAgain:
+        "the move's commit begins the task's next stay where it lands; an order, event or report of the stay that ended is refused or dropped",
     },
   },
   modelAccount: {

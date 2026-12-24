@@ -495,16 +495,12 @@ export type CrewMachines = {
   /** Removes a working copy a move left there (`PlacedCopies.retireMoved`); `stay` names the move on each try. */
   retireMoved?(machine: string, taskId: string, stay: number): Promise<void>;
   /**
-   * A moved task's conversation starts over where it runs now: what this Mac
-   * kept of an earlier conversation on a computer that runs work - the newest
-   * event, the callbacks answered - is set aside, so the new one's numbers
-   * start fresh. Asked at every move, one off this Mac included, just
-   * before its commit: it refuses while that conversation is still held
-   * here, and answers the step that sets the place aside, taken only once
-   * the commit is written. A move that does not commit keeps the place, so
-   * the computer it stays on is read on from its next event.
+   * Refuses a move's commit while the task's conversation on the computer
+   * it leaves is still held here. Nothing is set aside: the commit begins
+   * the task's next stay, and what this Mac kept of the one before is set
+   * aside at its next read (`loadPlaced`, docs/helper.md "A task's stay").
    */
-  forgetExecution?(taskId: string): () => void;
+  heldForMove?(taskId: string): void;
   /**
    * A closed task's working copy there retired now, for a close that waits
    * on it (`PlacedSessions.retireClosedCopy`); `discard` is the person's own.

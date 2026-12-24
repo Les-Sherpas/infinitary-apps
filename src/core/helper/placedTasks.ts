@@ -31,6 +31,7 @@ import {
   workOrders,
 } from "@shared/work";
 import { placedSecretReceiptSchema } from "@shared/workSecrets";
+import { staySchema } from "@shared/workStay";
 import { z } from "zod";
 import { isCrewSignIn } from "../antigravity/antigravityHomes";
 import { writePiece } from "../files/pieces";
@@ -96,6 +97,12 @@ const taskStateSchema = z.object({
    * restarted, still reopens it there (`PlacedRosterTask.accountId`).
    */
   account: z.string().min(1).max(256).optional(),
+  /**
+   * The stay of the task this computer holds, as its home named it
+   * (docs/helper.md, "A task's stay"); absent for a task held from before
+   * stays were numbered, or from a home without them.
+   */
+  stay: staySchema.optional(),
 });
 export type PlacedTaskState = z.infer<typeof taskStateSchema>;
 
@@ -399,9 +406,7 @@ export class PlacedTasks {
     this.unsaved.set(task, state);
     const file = this.outboxFile(task);
     this.outboxes.state(file, join(dirname(file), "state.json"), `${JSON.stringify(state)}\n`);
-    if (!state.closed) return;
-    this.known?.open.delete(task);
-    this.known?.closed.add(task);
+    this.know(task, state);
   }
 
   /** Written whole, then moved into place, so a quit never leaves half a state. */
@@ -410,9 +415,14 @@ export class PlacedTasks {
     const temporary = join(root, "state.json.next");
     writeFileSync(temporary, `${JSON.stringify(state)}\n`, { mode: 0o600 });
     renameSync(temporary, join(root, "state.json"));
-    if (!state.closed) return;
-    this.known?.open.delete(task);
-    this.known?.closed.add(task);
+    this.know(task, state);
+  }
+
+  /** A later stay opens a task closed in an ended one again (`SessionHost`, "A task's stay"). */
+  private know(task: string, state: PlacedTaskState): void {
+    if (!this.known) return;
+    (state.closed ? this.known.open : this.known.closed).delete(task);
+    (state.closed ? this.known.closed : this.known.open).add(task);
   }
 
   /**
@@ -510,6 +520,15 @@ export class PlacedTasks {
   applied(task: string, orderId: string, answer: unknown): void {
     this.root(task);
     this.log(task, "orders.jsonl").append([{ orderId, answer }]);
+  }
+
+  /**
+   * Forgets every order the task applied here, on disk too: a stay that
+   * begins answers none of its fixed-id orders, such as `close:<task>`,
+   * from an ended stay's answers after a restart.
+   */
+  forgetOrders(task: string): Promise<void> {
+    return rm(join(this.folders(task).root, "orders.jsonl"), { force: true });
   }
 
   private log(task: string, name: "outbox.jsonl" | "orders.jsonl"): AppendLog {

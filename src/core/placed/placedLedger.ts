@@ -139,18 +139,67 @@ export class PlacedLedger {
    * the next open there opens anew instead of reattaching to it.
    */
   keepRefused(refused: boolean): void {
-    const file = join(this.dir, "refused");
-    if (!refused) {
+    this.keepMark("refused", refused ? "" : undefined);
+  }
+
+  /**
+   * The task's stay this ledger counts (docs/helper.md, "A task's stay"):
+   * a ledger kept before stays were numbered counts the stay a record from
+   * then reads as, the first.
+   */
+  stay(): number {
+    try {
+      const stay = Number.parseInt(readFileSync(join(this.dir, "stay"), "utf8"), 10);
+      return Number.isSafeInteger(stay) && stay > 0 ? stay : 1;
+    } catch {
+      return 1;
+    }
+  }
+
+  /** Marks the ledger as `stay`'s, before anything of that stay is kept in it. */
+  keepStay(stay: number): void {
+    this.keepMark("stay", `${stay}\n`);
+  }
+
+  /**
+   * Moves the whole ledger to `to`, or, when that fails, empties it in
+   * place; answers whether the ledger's folder is gone, with what failed
+   * logged.
+   */
+  leave(to: string, log: (problem: unknown) => void): boolean {
+    try {
+      if (existsSync(this.dir)) renameSync(this.dir, to);
+      return true;
+    } catch (caught) {
+      log(caught);
+    }
+    try {
+      rmSync(this.dir, { recursive: true, force: true });
+      return true;
+    } catch (caught) {
+      log(caught);
+      return false;
+    }
+  }
+
+  /** Writes a marker file holding `content`, or removes it when `content` is undefined. */
+  private keepMark(name: string, content: string | undefined): void {
+    const file = join(this.dir, name);
+    if (content === undefined) {
       rmSync(file, { force: true });
       return;
     }
     mkdirSync(this.dir, { recursive: true });
-    writeFileSync(file, "");
+    writeFileSync(file, content);
+  }
+
+  private hasMark(name: string): boolean {
+    return existsSync(join(this.dir, name));
   }
 
   /** Whether the conversation held there was refused words here (`keepRefused`). */
   refused(): boolean {
-    return existsSync(join(this.dir, "refused"));
+    return this.hasMark("refused");
   }
 
   /**
@@ -159,18 +208,12 @@ export class PlacedLedger {
    * this Mac's restarts, so a batch sent again then is taken, not skipped.
    */
   keepCounted(counted: boolean): void {
-    const file = join(this.dir, "counted");
-    if (!counted) {
-      rmSync(file, { force: true });
-      return;
-    }
-    mkdirSync(this.dir, { recursive: true });
-    writeFileSync(file, "");
+    this.keepMark("counted", counted ? "" : undefined);
   }
 
   /** Whether the place was taken up from that computer's count, with nothing taken since (`keepCounted`). */
   counted(): boolean {
-    return existsSync(join(this.dir, "counted"));
+    return this.hasMark("counted");
   }
 
   /**
@@ -179,18 +222,12 @@ export class PlacedLedger {
    * kept across this Mac's restarts until the next completion is taken.
    */
   keepObservationsLost(lost: boolean): void {
-    const file = join(this.dir, "observations-lost");
-    if (!lost) {
-      rmSync(file, { force: true });
-      return;
-    }
-    mkdirSync(this.dir, { recursive: true });
-    writeFileSync(file, "");
+    this.keepMark("observations-lost", lost ? "" : undefined);
   }
 
   /** Whether completions were lost before the next one taken (`keepObservationsLost`). */
   observationsLost(): boolean {
-    return existsSync(join(this.dir, "observations-lost"));
+    return this.hasMark("observations-lost");
   }
 
   /** A confirmed fresh shell sent without a browser; invalidated before dispatch can replace its grant. */

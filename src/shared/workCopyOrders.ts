@@ -23,6 +23,7 @@ import {
   placedTaskIdSchema,
   workingCopyBaseSchema,
 } from "./workIdentity";
+import { staySchema } from "./workStay";
 
 /**
  * The most kept files one `inf:working-copy:check-files` order names; the
@@ -563,6 +564,12 @@ export const workingCopyOrders = {
          * not read.
          */
         leftGoes: z.literal(true).optional(),
+        /**
+         * The stay the landing begins (docs/helper.md, "A task's stay"): what
+         * an earlier stay left here, such as its closed conversation, is that
+         * stay's to clear and refuses nothing.
+         */
+        stay: staySchema.optional(),
       }),
     ]),
     response: z.discriminatedUnion("outcome", [

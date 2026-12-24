@@ -243,7 +243,15 @@ export class LoadLine {
     joined?: number;
     since?: number;
     until: number;
+    /** The task's stay the home named on a place it gave back (`stay-numbers.md`). */
+    stay?: number;
   }[] = [];
+  /**
+   * The newest stay of each task this line heard of, from the session host
+   * here (`beganStay`) or a place the home gave back: a place of an earlier
+   * stay is an ended stay's, never taken.
+   */
+  private readonly stays = new Map<string, number>();
   /**
    * The home's places given back after a move (`takePlaces`) that the newest
    * order listed, kept or already taken, so an order sent again gives none twice.
@@ -878,6 +886,11 @@ export class LoadLine {
     let next = this.held;
     for (const place of fresh) {
       this.placesSeen.add(place.id);
+      if (place.stay !== undefined) {
+        // Given back, taken by nothing: an ended stay's run never rejoins.
+        if (place.stay < (this.stays.get(place.taskId) ?? 0)) continue;
+        this.stays.set(place.taskId, place.stay);
+      }
       const joined = Math.max(0, wall - place.waitedMs);
       const since = place.windowUsedMs === undefined ? undefined : now - place.windowUsedMs;
       const rejoined = rejoinBehind(
@@ -894,6 +907,7 @@ export class LoadLine {
           joined,
           ...(since === undefined ? {} : { since }),
           until: now + MOVED_PLACE_MS,
+          ...(place.stay === undefined ? {} : { stay: place.stay }),
         });
     }
     if (next !== this.held) {
@@ -906,6 +920,19 @@ export class LoadLine {
       this.notify();
     }
     return [...listed];
+  }
+
+  /**
+   * The task began `stay` on this computer (docs/helper.md, "A task's
+   * stay"): the places kept for its ended stays go, and a place the home
+   * gives back for one of them later is never taken.
+   */
+  beganStay(taskId: string, stay: number): void {
+    if (stay <= (this.stays.get(taskId) ?? 0)) return;
+    this.stays.set(taskId, stay);
+    this.kept = this.kept.filter(
+      (place) => place.taskId !== taskId || place.stay === undefined || place.stay >= stay,
+    );
   }
 
   /** Takes the oldest place kept for this task and declaration, in memory or saved (`RestartPlaces`). */
