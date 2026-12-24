@@ -87,6 +87,7 @@ extension PhoneCardPane {
                 discardOffer = nil
                 if confirm { sendChoice(discard) }
             }
+            .modifier(showsWhole(back: back))
         } else if shown, back == showsBack, !card.isPast, carefulOffer == PhoneSwipeCardVersion(card),
                   let careful = card.actions.first(where: { PhoneTheirs.carefulQuestion(card.value, action: $0) != nil }),
                   let words = PhoneTheirs.carefulQuestion(card.value, action: careful) {
@@ -97,9 +98,17 @@ extension PhoneCardPane {
                 carefulOffer = nil
                 if confirm { sendChoice(careful) }
             }
+            .modifier(showsWhole(back: back))
         } else {
             ordinaryChoices
         }
+    }
+
+    /// A question is taller than the choices it replaces, so in the face's scroller it opens with its buttons in view.
+    /// Keyed to the question's own height, never the card's: a fold opened or a body still growing while the question
+    /// waits must not move what the captain reads, and a question on the thread's back must not move the face behind it.
+    func showsWhole(back: Bool) -> PhoneLaidOut {
+        PhoneLaidOut { if !back { questionLaidOut += 1 } }
     }
 
     @ViewBuilder var ordinaryChoices: some View {
@@ -379,6 +388,14 @@ private struct DiscardQuestion: View {
         ConfirmQuestion(
             words: PhoneMessages.cardMergeDiscardConfirm(), yes: PhoneMessages.cardMergeDiscard(), style: .danger,
             identifier: "card-discard", enabled: enabled, answer: answer)
+    }
+}
+
+/// Tells once a view is laid out, and again only when its own height changes.
+struct PhoneLaidOut: ViewModifier {
+    let laidOut: () -> Void
+    func body(content: Content) -> some View {
+        content.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { _ in laidOut() }
     }
 }
 

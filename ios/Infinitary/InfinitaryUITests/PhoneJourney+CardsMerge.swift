@@ -20,6 +20,7 @@ extension PhoneJourney {
         try await verifyNextAfterClose()
         try await verifyThreadReadAcrossDrop()
         try await verifyTheirPullRequest()
+        try await verifyQuestionOnLongCard()
     }
 
     /// INF-16705's approved plan, part 1, from the captain: "I want to be able to very easily tell this is someone else's
@@ -54,6 +55,43 @@ extension PhoneJourney {
         tapOnPhone(cancel)
         XCTAssertTrue(careful.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(cancel.exists, "Cancel brings the choices back")
+    }
+
+    /// INF-16705's approved plan, part 1: Review carefully "should display a confirmation", which on a card longer than
+    /// the phone's room must open with its buttons in view. Data: the home's `their-long-card`, the same pull request
+    /// under a body longer than an iPhone's room, with a fold. Completion: the whole of both buttons shows inside the
+    /// card as the question opens, with no scroll from the captain; then, back up the card, opening the fold while the
+    /// question waits leaves the card where it is.
+    private func verifyQuestionOnLongCard() async throws {
+        let fixture = try await home("their-long-card")
+        showCard(try XCTUnwrap(fixture["title"] as? String))
+        waitForShownBodyRevealed()
+        let careful = app.buttons["card-action-review-carefully"]
+        reveal(careful); tapOnPhone(careful)
+        let cancel = app.buttons["card-careful-cancel"], confirm = app.buttons["card-careful-confirm"]
+        XCTAssertTrue(confirm.waitForPresence(timeout: 10), app.debugDescription)
+        // The question can move the choices from the card's foot into its scroller, which renames the card, so it is found on each read.
+        func card() -> CGRect {
+            let frame = app.descendants(matching: .any).matching(identifier: "card-frame").firstMatch
+            return phoneCardReadingBounds(frame.exists ? frame : app.scrollViews["card-scroll"], app: app)
+        }
+        // XCTest calls a button hittable while only its upper part shows, so its whole frame is compared.
+        let whole = NSPredicate { _, _ in card().contains(confirm.frame) && card().contains(cancel.frame) }
+        XCTAssertEqual(waitForPhonePredicate(whole, object: nil, timeout: 5), .completed,
+                       "The question's buttons at \(cancel.frame) and \(confirm.frame) open inside the card at \(card())")
+        picture("their-pull-request-long-confirm")
+        let body = app.webViews.matching(identifier: "card-body").firstMatch
+        let fold = body.descendants(matching: .any).matching(NSPredicate(format: "label == %@", try XCTUnwrap(fixture["fold"] as? String))).firstMatch
+        reveal(fold)
+        // Measured from the card's own top, so a card that grows on a large screen does not count as one that scrolled.
+        let height = body.frame.height, top = body.frame.minY - card().minY
+        tapOnPhone(fold)
+        let opened = NSPredicate { _, _ in body.frame.height > height + 1 }
+        XCTAssertEqual(waitForPhonePredicate(opened, object: nil, timeout: 10), .completed,
+                       "The fold opened: the body was \(height) tall and stands at \(body.frame)")
+        XCTAssertEqual(body.frame.minY - card().minY, top, accuracy: 1, "The card stays where the captain reads while the question waits")
+        reveal(cancel); tapOnPhone(cancel)
+        XCTAssertTrue(careful.waitForPresence(timeout: 10), app.debugDescription)
     }
 
     /// The captain, under a merge card that said "Your computer is out of reach" while the computer button said In reach:

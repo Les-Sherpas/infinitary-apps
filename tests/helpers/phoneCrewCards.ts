@@ -163,9 +163,14 @@ async function raiseCopyCard(core: Core): Promise<{ title: string; text: string 
  * GitHub sign-in whose number is not the author's, so the computer stamps the
  * card as someone else's; the author's handle is GitHub's longest, 39
  * characters, so the phone's top bar shows how it shortens beside its controls.
- * Answers the card's title and the author's handle.
+ * The long card's body runs past a phone's room and holds a fold, so the
+ * question opens where the choices scroll with the card.
+ * Answers the card's title, the author's handle and the long card's fold.
  */
-async function raiseTheirCard(core: Core): Promise<{ title: string; handle: string }> {
+async function raiseTheirCard(
+  core: Core,
+  long = false,
+): Promise<{ title: string; handle: string; fold: string }> {
   await clearPhoneCards(core);
   // GitHub's number for the captain's own sign-in. The token is invented; the phone home points GitHub at a closed
   // local port (scripts/test-phone.ts, scripts/phone-test-home.ts), so its health tick never sends it.
@@ -180,7 +185,7 @@ async function raiseTheirCard(core: Core): Promise<{ title: string; handle: stri
   const handle = "harbour-survey-launch-north-entrance-ab";
   const head = "038f9d4a6c1b2e3f4a5b6c7d8e9f0a1b2c3d4e5f";
   const task = seedTask(core.services.tasks, {
-    id: "phone-their-pull",
+    id: long ? "phone-their-long-pull" : "phone-their-pull",
     title: "Review the contributor's north entrance fix",
     status: "idle",
   });
@@ -207,13 +212,33 @@ async function raiseTheirCard(core: Core): Promise<{ title: string; handle: stri
     },
   });
   const cards = core.services.supervisor.cards;
-  const title = "Merge the contributor's north entrance fix";
+  const title = long
+    ? "Merge the contributor's tide table fix"
+    : "Merge the contributor's north entrance fix";
+  const fold = "How the entrance was checked";
+  const opening = "<p>The contributor's fix keeps the north entrance clear at every tide.</p>";
+  const soundings = [
+    "low water",
+    "the first of the flood",
+    "half flood",
+    "high water",
+    "half ebb",
+    "the last of the ebb",
+  ]
+    .map(
+      (tide) =>
+        `<p>At ${tide} the chart shows the channel, its two buoys and the depth a launch can count on.</p>`,
+    )
+    .join("");
+  const checks = `<p>The author sailed the entrance on the ebb and compared each depth with the chart.</p>`;
   cards.emitCrewmateCard(
     task.id,
     {
-      id: "their-merge",
+      id: long ? "their-long-merge" : "their-merge",
       title,
-      body: "<p>The contributor's fix keeps the north entrance clear at every tide.</p>",
+      body: long
+        ? `${opening}<details><summary>${fold}</summary>${checks}</details>${soundings}`
+        : opening,
       // The host words Review carefully only for a task whose project names its care; this task has no project, so
       // the card carries the button as the host words it (INF-562), as the swipe fixture carries its Discard.
       actions: [
@@ -225,7 +250,7 @@ async function raiseTheirCard(core: Core): Promise<{ title: string; handle: stri
   );
   cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
   cards.flushBroadcast();
-  return { title, handle };
+  return { title, handle, fold };
 }
 
 /**
@@ -413,7 +438,8 @@ export const CREW_CARD_FIXTURES: Record<string, (core: Core) => Promise<unknown>
   "reader-card": raiseReaderCard,
   "default-card": (core) => raiseDefaultCard(core),
   "copy-card": raiseCopyCard,
-  "their-card": raiseTheirCard,
+  "their-card": (core) => raiseTheirCard(core),
+  "their-long-card": (core) => raiseTheirCard(core, true),
   "preview-default-card": (core) => raiseDefaultCard(core, true),
   "plan-careful-card": raisePlanCarefulCard,
   "question-card": (core) => raiseSurveyQuestions(core, false),

@@ -880,6 +880,8 @@ struct PhoneCardPane: View {
     @State var discardOffer: PhoneSwipeCardVersion?
     /// INF-16705: Review carefully on someone else's pull request whose author's record covers this version asks first.
     @State var carefulOffer: PhoneSwipeCardVersion?
+    /// Counts each layout of a question on the card's face (showsWhole).
+    @State var questionLaidOut = 0
     @State var photoSelection: [NSItemProvider] = []
     @State var libraryOpen = false
     @State var look = PhonePhotoLook()
@@ -1408,10 +1410,7 @@ struct PhoneCardPane: View {
                 .onChange(of: revealedNote?.seq) {
                     withAnimation(reduceMotion ? nil : PhoneTheme.surfaceMove) { scroller.scrollTo(Self.noteReveal, anchor: .center) }
                 }
-                // A choice's question is taller than the choices it replaces, so in the scroller it opens with its buttons in view.
-                .onChange(of: discardOffer != nil || carefulOffer != nil ? contentHeight : nil) { _, asks in
-                    if asks != nil, !pinsFrame { scroller.scrollTo(Self.contentEnd, anchor: .bottom) }
-                }
+                .onChange(of: questionLaidOut) { if !pinsFrame { scroller.scrollTo(Self.contentEnd, anchor: .bottom) } }
                 .onChange(of: replyGrew) {
                     if !pinsFrame { scroller.scrollTo(restsWithChoices ? Self.contentEnd : Self.replyRest, anchor: .bottom) }
                 }
