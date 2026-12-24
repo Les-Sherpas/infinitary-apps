@@ -124,6 +124,8 @@ The move runs in this order, and writes its record, `folder-move.json`, before e
    A task held on another computer keeps its conversation file, which names that computer's file.
    Its project folder and working copy name this Mac's, and the move rewrites them with every other task's.
    A home that already moved, and so still names the older folder on those rows, is repaired the next time it opens, from the move's record.
+   A home moved from another kind of computer before the arrive read the old home's paths in their own form, such as a Windows home on Linux, still names the old data folder on its personal workspace, its tasks' working copies and its settings; it is repaired the next time it opens, from the old data folder its personal workspace's record names (`repairForeignHomePaths`).
+   Projects that landed in a folder named after their whole old path keep that folder, which their records already name.
    That computer's own move leaves its conversation naming the older folder until the next turn there ends, and the computer names its new folder in its place each time the home opens the conversation there (`docs/helper.md`, "Holding a conversation").
    Before its Pi conversation resumes there, the computer brings into its copy any turns an earlier version wrote to the older folder's copy after the move (`docs/helper.md`, "Holding a conversation").
    Prose keeps the paths it was written with, and Claude's transcript copies stay byte for byte.

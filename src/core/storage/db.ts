@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import Database from "better-sqlite3";
-import { repairMovedTaskFolders } from "../folderMove/taskFolders";
+import { repairForeignHomePaths, repairMovedTaskFolders } from "../folderMove/taskFolders";
 import {
   addCardAfterMerge,
   addCardAnswerer,
@@ -223,6 +223,9 @@ export function openCheckedDatabase(
   // elsewhere. The rewrite is idempotent, and a folder with no move record
   // is left alone (folderMove/taskFolders.ts).
   repairMovedTaskFolders(userDataDir, db);
+  // A home moved from another kind of computer before the arrive read its paths in their own
+  // form still names the old data folder (#1550). Idempotent (folderMove/taskFolders.ts).
+  repairForeignHomePaths(userDataDir, db);
   recordPersistedFormat(userDataDir);
   return db;
 }
