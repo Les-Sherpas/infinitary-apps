@@ -97,7 +97,7 @@ abstract class PhoneScreenFixture {
      * Whether the drawn `words` lose letters to an ellipsis or the side of their box. Height is not read: a 22 sp line in a
      * box rounded to whole pixels reads as overflowing by a fraction of a pixel with every letter drawn.
      */
-    protected fun cut(words: String): Boolean {
+    protected fun wordsCut(words: String): Boolean {
         val layouts = mutableListOf<TextLayoutResult>()
         compose.onNodeWithText(words, useUnmergedTree = true).fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
         val layout = layouts.single()
