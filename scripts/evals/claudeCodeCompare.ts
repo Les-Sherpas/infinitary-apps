@@ -9,6 +9,7 @@ import { COMPARE_LIMITS } from "./claudeCodeCompareScore.ts";
 import { atServedTime, NUMBER_LIKE_ID, volatile } from "./firstmateSignOff.ts";
 import { approvalHost, refuseOverlap } from "./host.ts";
 import { artifact, hash, type EvaluationModule, type WorkspaceHost } from "./runner.ts";
+import { sourceSeat } from "./sourceSeat.ts";
 import { caseFolders, caseFor, comparisonProjectEnv, type RestartCase, type RestartState, restartBrief, restartHost } from "./taskRestart.ts";
 
 const absolute = z.string().refine(isAbsolute, "Use an absolute path");
@@ -161,10 +162,19 @@ function grade(row: Trial, root: string, keep: string, head: string | undefined)
 /**
  * The first mate seat as the app serves a captain's message in a fresh conversation: the whole
  * context block, whose repos row names the case's project and repo id, then the words.
+ * The app's turn stays running and has read the message until the seat closes, so the seat may
+ * name it with `ask_id` as the app's own first mate does, while a message no step read is still
+ * refused.
  */
 async function servedFirstmate(test: ApprovalCase, words: string, dir: string, model: { provider: string; id: string },
   protectedDirs: readonly string[]) {
-  const host = await approvalHost(test, dir, model, protectedDirs);
+  const seat = sourceSeat();
+  const opened = await approvalHost(test, dir, model, protectedDirs, seat.client);
+  // The seat's prompt never returns on its own, so the held turn ends before the host closes.
+  const host = { ...opened, close: async () => {
+    seat.end();
+    await opened.close();
+  } };
   const project = host.repos.get(host.ids.PROJECT ?? "");
   if (!project) {
     await host.close();
@@ -177,14 +187,16 @@ async function servedFirstmate(test: ApprovalCase, words: string, dir: string, m
     host.tasks.capture.takeBack(ask.id);
   }
   await host.firstmate.reset();
-  const before = host.served.length;
-  await host.firstmate.converse(words);
-  for (let wait = 0; host.served.length === before && wait < 100; wait++)
-    await new Promise((resolve) => setTimeout(resolve, 20));
-  const turn = host.served.at(-1);
-  if (host.served.length === before || !turn) {
+  let accepted: Promise<void> = Promise.resolve();
+  const received = seat.receive(() => {
+    accepted = host.firstmate.converse(words);
+  });
+  let turn: string;
+  try {
+    [turn] = await Promise.all([received, accepted]);
+  } catch (error) {
     await host.close();
-    throw new Error("The case served the first mate no turn");
+    throw new Error("The case served the first mate no turn", { cause: error });
   }
   return { host, project, turn: atServedTime(turn), folder: dir };
 }
