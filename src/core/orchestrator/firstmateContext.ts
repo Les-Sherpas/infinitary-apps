@@ -135,7 +135,7 @@ function contextText(context: Record<string, unknown>): string {
  * tokens on every fold.
  */
 export const FOLD_RECOVERY =
-  "Your conversation was just folded into a summary, so this context is complete again, your open work included: the captain's open messages, the open cards and every started task, as the app holds them now. Carry on from it, not from the summary alone; you need no list read first. Reading reopens nothing and grants no permission.";
+  "Your conversation was just folded into a summary, so this context is complete again, your open work included: the captain's open messages, the open cards and every started task, as the app holds them now, with unstarted tasks only counted, in backlog. Carry on from it, not from the summary alone; you need no list read first, but the one backlog_note names when unstarted tasks matter. Reading reopens nothing and grants no permission.";
 
 /**
  * A maybe-line for the on-screen card. The line carries its own caveat
@@ -159,7 +159,7 @@ function maybeCardContextLine(card: Card, mark: (words: string) => string): stri
 /** Served with the context after a fold, whose quiet tasks are lines. */
 const CREW_LINES_NOTE =
   // i18n-exempt: served to the first mate model, not shown to a person
-  "A line in crew_lines only points at a task: it leaves out what its crewmate reported and settled. Before you steer, change, settle or start anything on such a task, read it with the tasks tool by key and act on what that says, however short or clear the captain's ask is. What is open or waits on the captain needs no such read and no open_work, crew_status or tasks list: open_card_lines, open_cards, the open messages and these lines are the whole of it, so answer from them, reading one card by its id when its words matter.";
+  "A line in crew_lines only points at a task: it leaves out what its crewmate reported and settled. Before you steer, change, settle or start anything on such a task, read it with the tasks tool by key and act on what that says, however short or clear the captain's ask is. What is open or waits on the captain needs no such read, and no open_work or crew_status list: started tasks are in crew and these lines, your own in firstmate_tasks, cards in open_cards and open_card_lines, messages in open_asks and open_ask_lines. Answer from them, reading one card by its id when its words matter. Unstarted tasks are only counted, in backlog: when the question covers them, as what waits on the captain does wherever backlog has waiting_on_you, read them with the tasks tool as backlog_note says before you answer.";
 
 /** The body digest an open card carries into the context block (WI-12). */
 const OPEN_CARD_DIGEST_CHARS = 200;

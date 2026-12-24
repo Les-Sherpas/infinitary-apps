@@ -7,9 +7,9 @@ What the first mate is now told after a fold:
 
 - `delivery` is `DELIVERY_COMPACT`, the one home of how to read lines: `crew_lines`, `repo_lines`, `open_card_lines` and `open_ask_lines` hold one line each for the rows not listed whole; words in a line are cut short, and whole rows beside lines share one set of fields, an empty one being one the row lacks; a row held as a line comes whole on its first change and takes the line's place; `removed` takes a line away too.
   A task's wait on its open card lasts only while that card is listed, and a project's line gives its delivery, autonomy and set rigor, with its whole settings one `app_state` read away.
-- `crew_lines_note` (`CREW_LINES_NOTE`), beside the lines: before it steers, changes, settles or starts anything on a task held as a line, it reads that task whole by key; what is open or waits on the captain it answers from the lines, with no list read.
+- `crew_lines_note` (`CREW_LINES_NOTE`), beside the lines: before it steers, changes, settles or starts anything on a task held as a line, it reads that task whole by key; what is open or waits on the captain it answers from the context's own sections, which the note names, with no list read but the unstarted tasks `backlog` only counts.
   With the first rule said only inside `delivery`, Claude Opus 5.6 steered from the line in three runs of three and read the open work list first in three of three; with the note, in none of six.
-- `recovery` (`FOLD_RECOVERY`) says to carry on from this context, not from the summary alone, and asks for no list read first.
+- `recovery` (`FOLD_RECOVERY`) says to carry on from this context, not from the summary alone, and asks for no list read first but the unstarted tasks when they matter.
 - `open_work` keeps `index` and its other reads, on demand.
 - The fold summary's instructions (`FIRSTMATE_SUMMARY_INSTRUCTIONS`) say what the host resends: most tasks and cards as one line each, and directions whole.
 

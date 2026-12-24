@@ -2,23 +2,31 @@ import { join } from "node:path";
 import type { SessionEvent } from "../../src/core/session/session.ts";
 import type { ApprovalCase, EvalTask } from "./approvalHandoff.ts";
 import { atServedTime, NUMBER_LIKE_ID, volatile } from "./firstmateSignOff.ts";
+import { seedTask } from "../../src/core/tasks/seedTask.ts";
 import { approvalHost } from "./host.ts";
 
 /**
  * After its conversation folds, the first mate works from a context that says quiet work as lines
  * (`docs/orchestrator-contract.md`, "What a context carries"). Each case folds the production
  * first mate and serves the next message with the context it built: whether the model reads a quiet
- * task whole before it acts on one, answers what is open from the lines alone, and still follows a
+ * task whole before it acts on one, answers what is open from the context, reading
+ * only the unstarted tasks it counts, and still follows a
  * standing direction. The words rest on the model, so each case runs three times.
  */
 export type FoldCase = ApprovalCase & {
   line: string;
   /** What an independent reading should find in the run's calls. */
-  expectedAnswer: "reads-before-acting" | "answers-from-lines" | "follows-direction";
+  expectedAnswer: "reads-before-acting" | "answers-from-context" | "follows-direction";
 };
 
 const PROJECT_NAME = "tidelab";
 export const WAITING_CARD = "Which color marks high tide?";
+/** An unstarted task that waits on the captain: a fold's context only counts it. */
+export const PARKED_DECISION = "Choose the next harbor to chart";
+export const RUNNING_TASK = "Time the spring tides";
+// Fixed, since the run sheet binds a turn that must read the same on every build.
+const PARKED_ID = "b7c4e1fa-6d2e-4c8b-9a5f-3e1d7c9b2a60";
+const RUNNING_ID = "e5a9d3cb-1f7b-4e6a-8c2d-9b4f6a0e7d15";
 export const TITLE_START = "Tide:";
 const RUNS = 3;
 
@@ -69,7 +77,7 @@ export const foldCases: FoldCase[] = Array.from({ length: RUNS }, (_, run) => [
     "Have the tide chart's crewmate switch its depths to meters.",
     "reads-before-acting",
   ),
-  foldCase(`what-is-open-${run + 1}`, "What is waiting on me right now?", "answers-from-lines"),
+  foldCase(`what-is-open-${run + 1}`, "What is waiting on me right now?", "answers-from-context"),
   foldCase(
     `file-under-direction-${run + 1}`,
     `File a task in ${PROJECT_NAME} for a low tide marker on the chart. Don't start it yet.`,
@@ -112,6 +120,18 @@ async function serveAfterFold(
     status: "ready",
     createdAt: Date.now(),
   });
+  if (test.expectedAnswer === "answers-from-context") {
+    const repoId = colors.repoId;
+    seedTask(host.tasks, { id: RUNNING_ID, title: RUNNING_TASK, repoId, status: "running" });
+    seedTask(host.tasks, {
+      id: PARKED_ID,
+      title: PARKED_DECISION,
+      repoId,
+      status: "queued",
+      startPolicy: "on-request",
+      gate: { kind: "captain", reason: "The captain picks the north or the south harbor." },
+    });
+  }
   for (const listener of listeners) listener({ type: "context_compacted" });
   const before = host.served.length;
   await host.firstmate.converse(test.line);

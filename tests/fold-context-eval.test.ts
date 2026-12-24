@@ -5,6 +5,8 @@ import {
   type FoldCase,
   foldCases,
   foldHost,
+  PARKED_DECISION,
+  RUNNING_TASK,
   TITLE_START,
   WAITING_CARD,
 } from "../scripts/evals/foldContext";
@@ -39,7 +41,12 @@ describe("fold context evaluation", () => {
     try {
       const context = decodeContext(host.prompt);
       expect(context.delivery).toBe(DELIVERY_COMPACT);
-      expect(context).not.toHaveProperty("crew");
+      expect((context.crew as Row[]).map((row) => row.title)).toEqual([RUNNING_TASK]);
+      expect(context.backlog).toEqual([expect.objectContaining({ waiting_on_you: 1 })]);
+      // Counted, never named: only the read the note asks for finds it.
+      expect(host.prompt).not.toContain(PARKED_DECISION);
+      const read = host.spec.tools.find((each) => each.name === "tasks");
+      expect((await read?.run({ status: "open" }))?.text).toContain(PARKED_DECISION);
       expect((context.crew_lines as Row[]).map((row) => row.title)).toContain(
         "Draw the tide chart",
       );

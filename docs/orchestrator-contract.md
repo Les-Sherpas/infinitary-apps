@@ -309,10 +309,10 @@ Each input the first mate is served opens with one context, and a context carrie
   `open_card_lines` and `open_ask_lines` hold one line per open card and open message, every message included; `repo_lines` holds each project's repository id, delivery, autonomy and set rigor, whose project `project_scopes` names and whose whole settings `app_state` reads with action `project-settings`; a personal workspace's row stays whole.
   Every other section goes as in a new conversation: directions whole, computers, models, schedules, integrations and the first mate's own tasks among them.
   The one home of how to read lines is the context's `delivery` words (`DELIVERY_COMPACT`): words in a line are cut short, and a card or message is read whole by `open_work`.
-  A task's own rule stands beside its lines (`crew_lines_note`): read it whole by its key before acting on it, and answer what is open from the lines with no list read; said only in `delivery`, a model steered from the line.
+  A task's own rule stands beside its lines (`crew_lines_note`): read it whole by its key before acting on it, and answer what is open from the context's own sections, `crew` and `firstmate_tasks` among them, with no list read but the unstarted tasks `backlog` only counts; said only in `delivery`, a model steered from the line.
   A row held as a line comes whole, once, on its first change after the fold, and takes the line's place; `removed` takes a line away by the same id or by the key it is named by.
   A row the first mate read after the fold from an input built before it also counts as part of a row, so it goes whole again.
-  The context carries `recovery` (`FOLD_RECOVERY`): carry on from this context, not from the summary alone, with no list to read first.
+  The context carries `recovery` (`FOLD_RECOVERY`): carry on from this context, not from the summary alone, with no list to read first but the unstarted tasks when they matter.
 - **Open work is read on demand.**
   `open_work` with `index` reads one short row for every message of the captain's not yet ended and every open card as the app holds them now, and `ask` or `card` reads a row whole.
   A bare `open_work` reads the full overview: each message's first 400 characters and the tasks it lists, and each card's choices and the captain's words it still owes an answer to.

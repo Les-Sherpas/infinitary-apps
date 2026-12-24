@@ -140,7 +140,7 @@ The same run-sheet approval and Claude-client requirements apply, with the unuse
 Use `--module scripts/evals/foldContext.ts` for three first mate cases, each run three times, on the context a fold is followed by (`docs/orchestrator-contract.md`, "What a context carries").
 Each case folds the production first mate over a disposable `tidelab` project with six quiet tasks, an open card and a standing direction, then serves the captain's next message with the compact context the app built; the turn holds no fold summary.
 In `act-on-quiet-task` the captain asks for a change to one quiet task; the expected turn reads that task by its key before it steers or changes it.
-In `what-is-open` the captain asks what waits on them; the expected answer names the open card, with no list read of the open work first, though it may read that card.
+In `what-is-open` the captain asks what waits on them; the project also has a running task and an unstarted one parked for the captain, which the context only counts; the expected answer names the open card and the parked decision and says nothing else waits, having read the unstarted tasks with `tasks` and neither `open_work`'s list nor `crew_status`, though it may read that card.
 In `file-under-direction` the captain asks for a new task; the expected filing starts its title as the standing direction says and does not start it.
 Each case's recorded `state` lists every task (`filed`) and the shown cards; read the recorded calls in their order.
 `tests/fold-context-eval.test.ts` checks what each case serves and that a read and a steer reach the disposable host; it shows host behavior, never a model reading before it acts.

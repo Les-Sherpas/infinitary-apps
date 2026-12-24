@@ -746,6 +746,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
         { id: "t3", title: "Oil the hinge", status: "idle" },
         { id: "t4", title: "Paint the case", status: "idle" },
         { id: "t5", title: "Weigh the crates", status: "idle" },
+        { id: "parked", title: "Pick a dial", status: "queued", gate: { kind: "captain" } },
       ] satisfies TaskSeed[],
       seedCards: [
         {
@@ -794,6 +795,13 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
       expect(row4?.[field]).toEqual(typeof value === "object" ? JSON.stringify(value) : value);
     // Read a quiet task before acting on it (the plan's third point): said beside its line.
     expect(folded.crew_lines_note).toMatch(/Before you steer.*read it with .*tasks/);
+    // As many instructions as a new session's: an unstarted task that waits on the captain is
+    // only counted, so no word after a fold may call the listed sections the whole of it.
+    expect(folded.backlog).toEqual([expect.objectContaining({ unstarted: 1, waiting_on_you: 1 })]);
+    for (const section of ["crew", "firstmate_tasks", "open_card_lines", "open_ask_lines"])
+      expect(folded.crew_lines_note).toMatch(new RegExp(`\\b${section}\\b`));
+    expect(folded.crew_lines_note).toMatch(/waiting_on_you, read them with .*tasks.*backlog_note/);
+    expect(folded.recovery).toMatch(/no list read first, but the one backlog_note names/);
     expect(first).not.toHaveProperty("crew_lines_note");
     const line = (id: string, title: string, waits_on: string) => ({
       key: tasks.get(id)?.key || id,
