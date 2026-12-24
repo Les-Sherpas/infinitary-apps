@@ -8,12 +8,11 @@ import androidx.test.uiautomator.UiObject2
 import com.getinfinitary.app.PhoneApp
 import com.getinfinitary.app.PhoneHome
 import com.getinfinitary.kit.PhoneReach
-import com.getinfinitary.kit.PhoneTailscaleRoutePolicy
 import com.getinfinitary.kit.PhoneTailscaleStandIn
 import com.getinfinitary.kit.PhoneTailscaleState
 import com.getinfinitary.kit.StandInSocks5
 import kotlinx.coroutines.MainScope
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -102,19 +101,20 @@ class TailscaleJourney : Journey() {
     private fun useStandIn() {
         instrumentation.runOnMainSync {
             val app = instrumentation.targetContext.applicationContext as PhoneApp
-            phone = PhoneHome(app, MainScope(), app.packageManager.getPackageInfo(app.packageName, 0).versionName, tailscaleBackend = tailscale, tailscaleLead = ::lead)
+            phone = PhoneHome(app, MainScope(), app.packageManager.getPackageInfo(app.packageName, 0).versionName, tailscaleBackend = tailscale, tailscaleTurn = ::directAnswer)
             PhoneApp::class.java.getDeclaredField("home").apply { isAccessible = true }.set(app, phone)
         }
     }
 
     /**
-     * The app's lead, then as long as a direct answer is still on its way: an emulator drawing Home brings one up to
-     * 1.8 s after the round began, past the lead, and the app then rightly dials the device beside it. A round that dials
-     * the device without waiting for its turn, or still does once the direct answer won, is counted as before.
+     * Holds the device's turn on the direct link until its direct answer arrives. An emulator drawing Home brings that
+     * answer up to 1.8 s after the round began, past the app's lead, and the app then rightly dials the device beside it.
+     * A device dialed without its turn, or still dialed once the direct answer won, is counted as before.
      */
-    private suspend fun lead() {
-        delay(PhoneTailscaleRoutePolicy.TAILSCALE_LEAD_MS)
-        while (answersDirectly && (phone.screen.value as? PhoneHome.Screen.Joined)?.session?.reach?.value != PhoneReach.InReach) delay(20)
+    private suspend fun directAnswer() {
+        if (!answersDirectly) return
+        val joined = phone.screen.first { it is PhoneHome.Screen.Joined } as PhoneHome.Screen.Joined
+        joined.session.reach.first { it == PhoneReach.InReach }
     }
 
     /** Tab moves through the first screen's controls until `target` holds the focus, then Enter presses it. */
