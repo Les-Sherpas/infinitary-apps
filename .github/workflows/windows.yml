@@ -53,6 +53,11 @@ on:
         required: false
         type: string
         default: ''
+      priority:
+        description: The requesting task's priority, whose queue the fresh Windows 11 jobs wait in; normal is the ordinary queue (docs/testing.md, "A check's place in line")
+        type: choice
+        options: [urgent, high, normal, low]
+        default: normal
   workflow_call:
     inputs:
       trigger:
@@ -755,10 +760,11 @@ jobs:
     # desktop, no Git installed, removed when the job ends (docs/windows.md,
     # "The checks"). The caller's queue picks the label: the PC's placement
     # service starts a release's first, then a merge batch's, then every
-    # other run's. Each queue needs a label of its own, since among jobs that
+    # other run's, by the priority a request names: MAC_QUEUES names a queue
+    # for urgent, high and low, and any other run takes the ordinary one. Each queue needs a label of its own, since among jobs that
     # share one label GitHub hands a new runner the oldest job, whichever job
     # the service started it for.
-    runs-on: ${{ vars.WINDOWS_CLEAN_RUNNER || (inputs.queue == 'release' && 'shell-pc-win11-release') || (inputs.queue == 'batch' && 'shell-pc-win11-batch') || 'shell-pc-win11' }}
+    runs-on: ${{ vars.WINDOWS_CLEAN_RUNNER || (inputs.queue == 'release' && 'shell-pc-win11-release') || (inputs.queue == 'batch' && 'shell-pc-win11-batch') || fromJSON(vars.MAC_QUEUES || '{}')[format('windows_11_{0}', inputs.priority)] || 'shell-pc-win11' }}
     # The installer journey's 45 minutes, or the card overlay's 20 after its
     # own install, with room.
     timeout-minutes: 80
@@ -1014,8 +1020,8 @@ jobs:
       matrix:
         round: ${{ fromJSON(needs.build.outputs.rounds) }}
         channel: [alpha, stable]
-    # The check job's label, by the same queue.
-    runs-on: ${{ vars.WINDOWS_CLEAN_RUNNER || (inputs.queue == 'release' && 'shell-pc-win11-release') || (inputs.queue == 'batch' && 'shell-pc-win11-batch') || 'shell-pc-win11' }}
+    # The check job's label, by the same queue and priority.
+    runs-on: ${{ vars.WINDOWS_CLEAN_RUNNER || (inputs.queue == 'release' && 'shell-pc-win11-release') || (inputs.queue == 'batch' && 'shell-pc-win11-batch') || fromJSON(vars.MAC_QUEUES || '{}')[format('windows_11_{0}', inputs.priority)] || 'shell-pc-win11' }}
     timeout-minutes: 100
     defaults:
       run:

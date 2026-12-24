@@ -1305,6 +1305,54 @@ it("sends a check dealt into one or two jobs to the small phone queue and every 
   expect(placed({})).toBe("mini-mac-phone");
 });
 
+// The captain's "i want the full priority order to be respected, not just one urgent lane": a request names its task's
+// priority, and each priority but normal has its own twin of the phone and small phone queues.
+describe("a phone request's priority", () => {
+  const queues = {
+    phone: "mini-mac-phone",
+    phone_urgent: "mini-mac-phone-urgent",
+    phone_high: "mini-mac-phone-high",
+    phone_low: "mini-mac-phone-low",
+    phone_small: "mini-mac-phone-small",
+    phone_small_urgent: "mini-mac-phone-small-urgent",
+    phone_small_high: "mini-mac-phone-small-high",
+    phone_small_low: "mini-mac-phone-small-low",
+    release_phone: "mini-mac-release-phone",
+  };
+  const placed = (inputs: Plain, small: boolean, named: Record<string, string> = queues) =>
+    workflowValue(workflow.jobs[NATIVE_JOB]["runs-on"], {
+      inputs,
+      needs: { request: { outputs: { small: String(small) } } },
+      vars: { MAC_QUEUES: JSON.stringify(named) },
+    });
+  it.each([
+    ["urgent", "mini-mac-phone-urgent", "mini-mac-phone-small-urgent"],
+    ["high", "mini-mac-phone-high", "mini-mac-phone-small-high"],
+    ["normal", "mini-mac-phone", "mini-mac-phone-small"],
+    ["low", "mini-mac-phone-low", "mini-mac-phone-small-low"],
+  ])("sends a request at %s to that priority's own queues", (priority, phone, small) => {
+    expect(placed({ priority }, false)).toBe(phone);
+    expect(placed({ priority }, true)).toBe(small);
+  });
+  it("keeps the ordinary queues for a request with no priority, and for every priority no queue is named for", () => {
+    expect(placed({}, false)).toBe("mini-mac-phone");
+    expect(placed({}, true)).toBe("mini-mac-phone-small");
+    const { phone, phone_small } = queues;
+    for (const priority of ["urgent", "high", "low"]) {
+      expect(placed({ priority }, false, { phone, phone_small })).toBe("mini-mac-phone");
+      expect(placed({ priority }, true, { phone, phone_small })).toBe("mini-mac-phone-small");
+    }
+  });
+  it("offers a request the four priorities, normal unless it names one, and a call none", () => {
+    expect(workflow.on.workflow_dispatch.inputs.priority).toMatchObject({
+      type: "choice",
+      options: ["urgent", "high", "normal", "low"],
+      default: "normal",
+    });
+    expect(workflow.on.workflow_call.inputs).not.toHaveProperty("priority");
+  });
+});
+
 // Release calls inherit their caller's dispatch event, but must never run manual preselection. INF-7079's fix 5 (the
 // captain's "Split TestFlight's every-device phone check into jobs of about 20 minutes that run side by side, as branch
 // phone checks already are"): the call's own steps deal every part on every device into jobs instead
