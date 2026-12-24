@@ -9672,6 +9672,7 @@
     <string name="taskBrowserStoppedIdle">остановлен после 30 минут простоя</string>
     <string name="taskBrowserStoppedQuit">остановлен при выходе из Infinitary</string>
     <string name="taskBrowserStoppedTaskClosed">остановлен при закрытии задачи</string>
+    <string name="taskCaptainPartActivity">Ваш старпом задал вам вопрос этой задачи на карточке: ответить на него можете только вы.</string>
     <string name="taskChecksAllowedToFail">необязательно</string>
     <plurals name="taskChecksAllowedToFailCount">
         <item quantity="one">%1$s необязательно</item>
@@ -9830,6 +9831,7 @@
     <string name="taskMoveCrashHeld">Приложение дважды неожиданно остановилось во время её хода, поэтому ваш старпом решает, как она продолжится.</string>
     <string name="taskMoveWithFirstmate">Задача у вашего старпома.</string>
     <string name="taskNextMoveCrewStopped">Член экипажа остановил её %1$s назад и перенёс в бэклог: %3$s. Она ждёт, пока %2$s, и ничего не вернётся на ревью, пока её не запустят.</string>
+    <string name="taskNextMoveFirstmateSilent">Вашему старпому сообщили дважды, и он не ответил.</string>
     <string name="taskNextMoveReviewStopped">Ревью %2$s остановило её %1$s назад и перенесло в бэклог: %4$s. Она ждёт, пока %3$s, и ничего не вернётся на ревью, пока её не запустят.</string>
     <string name="taskNoteReworkHeld">Карточка слияния «%1$s» придержана до конца проверок новой версии.</string>
     <string name="taskNoteSameFiles">В версии %1$s те же файлы, что и в %2$s, поэтому ревью и подтверждение той версии распространяются и на неё.</string>

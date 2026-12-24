@@ -163,7 +163,7 @@ describe("the task hold owner across readers", () => {
       const held =
         shape.ends === "app" || shape.ends === "captain" || (shape.ends === "allowance" && open);
       const merge = held && shape.name !== "a check-back" && shape.name !== "the merge story";
-      expect(gateOwnerWords(record)?.owner, label).toBe(expectedOwner(c));
+      expect(gateOwnerWords(record, () => true)?.owner, label).toBe(expectedOwner(c));
       expect(Boolean(gateHoldWords(record, passed)), label).toBe(merge);
       expect(tasks.graph.flagsOf(record).held, label).toBe(held);
       expect(

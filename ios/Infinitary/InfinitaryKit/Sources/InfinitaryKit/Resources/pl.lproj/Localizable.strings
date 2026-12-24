@@ -8001,6 +8001,7 @@
 "taskBrowserStoppedIdle" = "zatrzymana po 30 minutach nieużywania";
 "taskBrowserStoppedQuit" = "zatrzymana przy zamknięciu Infinitary";
 "taskBrowserStoppedTaskClosed" = "zatrzymana przy zamknięciu zadania";
+"taskCaptainPartActivity" = "Twój pierwszy oficer zadał ci pytanie tego zadania na karcie: tylko ty możesz na nie odpowiedzieć.";
 "taskChecksAllowedToFail" = "mogą się nie powieść";
 "taskChecksCancelled" = "anulowane";
 "taskChecksDidNotStart" = "nie uruchomiła się";
@@ -8057,6 +8058,7 @@
 "taskMoveCrashHeld" = "Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury, więc o dalszym ciągu decyduje twój pierwszy oficer.";
 "taskMoveWithFirstmate" = "Jest u twojego pierwszego oficera.";
 "taskNextMoveCrewStopped" = "Członek załogi zatrzymał je %1$@ temu i przeniósł do backlogu: %3$@. Czeka na: %2$@, a do recenzji nic nie wróci, dopóki się nie uruchomi.";
+"taskNextMoveFirstmateSilent" = "Twój pierwszy oficer został powiadomiony dwa razy i nie odpowiedział.";
 "taskNextMoveReviewStopped" = "Recenzja %2$@ zatrzymała je %1$@ temu i przeniosła do backlogu: %4$@. Czeka na: %3$@, a do recenzji nic nie wróci, dopóki się nie uruchomi.";
 "taskNoteReworkHeld" = "Wstrzymano pokazanie ci karty scalenia „%1$@”, dopóki nie zakończą się kontrole jej nowej wersji.";
 "taskNoteSameFiles" = "Wersja %1$@ ma te same pliki co %2$@, więc tamtejsza recenzja i potwierdzenie ją obejmują.";

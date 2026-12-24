@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "đã dừng sau 30 phút không dùng",
   "taskBrowserStoppedQuit": "đã dừng khi Infinitary thoát",
   "taskBrowserStoppedTaskClosed": "đã dừng khi tác vụ đóng",
+  "taskCaptainPartActivity": "Thuyền phó của bạn đã hỏi bạn câu hỏi của tác vụ này trên một thẻ: chỉ bạn mới trả lời được.",
   "taskChecksAllowedToFail": "được phép thất bại",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -141,6 +142,7 @@
   "taskMoveCrashHeld": "Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên thuyền phó của bạn chọn cách tiếp tục.",
   "taskMoveWithFirstmate": "Tác vụ đang ở chỗ thuyền phó của bạn.",
   "taskNextMoveCrewStopped": "Thủy thủ của tác vụ đã dừng nó {ago} trước và chuyển về Kho chờ: {why}. Đang chờ: {until}, và không có gì quay lại rà soát cho đến khi nó bắt đầu.",
+  "taskNextMoveFirstmateSilent": "Thuyền phó của bạn đã được báo hai lần và không trả lời.",
   "taskNextMoveReviewStopped": "Lượt rà soát {review} đã dừng nó {ago} trước và chuyển về Kho chờ: {why}. Đang chờ: {until}, và không có gì quay lại rà soát cho đến khi nó bắt đầu.",
   "taskNoteReworkHeld": "Đã giữ thẻ gộp “{title}” chưa gửi cho bạn cho đến khi các kiểm tra của phiên bản mới kết thúc.",
   "taskNoteSameFiles": "{head} có cùng các tệp với {reviewed}, nên lượt rà soát và bằng chứng ở đó vẫn áp dụng cho nó.",

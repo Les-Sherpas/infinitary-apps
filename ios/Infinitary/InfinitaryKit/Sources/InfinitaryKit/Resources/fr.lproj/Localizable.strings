@@ -8001,6 +8001,7 @@
 "taskBrowserStoppedIdle" = "arrêté après 30 min sans usage";
 "taskBrowserStoppedQuit" = "arrêté quand Infinitary a quitté";
 "taskBrowserStoppedTaskClosed" = "arrêté à la clôture de la tâche";
+"taskCaptainPartActivity" = "Votre second vous a posé la question de cette tâche sur une carte : vous seul pouvez y répondre.";
 "taskChecksAllowedToFail" = "échec autorisé";
 "taskChecksCancelled" = "annulé";
 "taskChecksDidNotStart" = "non démarrée";
@@ -8057,6 +8058,7 @@
 "taskMoveCrashHeld" = "L'app s'est arrêtée de façon inattendue deux fois pendant son tour, donc votre second choisit comment elle continue.";
 "taskMoveWithFirstmate" = "Elle est entre les mains de votre second.";
 "taskNextMoveCrewStopped" = "Son équipier l’a arrêtée il y a %1$@ et l’a déplacée dans Réserve : %3$@. Elle attend : %2$@, et rien ne retourne en revue avant qu’elle démarre.";
+"taskNextMoveFirstmateSilent" = "Votre second a été prévenu deux fois et n’a pas répondu.";
 "taskNextMoveReviewStopped" = "Sa revue %2$@ l’a arrêtée il y a %1$@ et l’a déplacée dans Réserve : %4$@. Elle attend : %3$@, et rien ne retourne en revue avant qu’elle démarre.";
 "taskNoteReworkHeld" = "Carte de fusion « %1$@ » gardée de côté jusqu’à la fin des vérifications de sa nouvelle version.";
 "taskNoteSameFiles" = "%1$@ a les mêmes fichiers que %2$@ : la revue et la preuve de cette version le couvrent.";

@@ -8838,6 +8838,7 @@
     <string name="taskBrowserStoppedIdle">30分間使われず停止しました</string>
     <string name="taskBrowserStoppedQuit">Infinitary の終了時に停止しました</string>
     <string name="taskBrowserStoppedTaskClosed">タスクの終了とともに停止しました</string>
+    <string name="taskCaptainPartActivity">一等航海士がこのタスクの質問をカードであなたに尋ねました。答えられるのはあなただけです。</string>
     <string name="taskChecksAllowedToFail">失敗を許容</string>
     <plurals name="taskChecksAllowedToFailCount">
         <item quantity="other">失敗を許容 %1$s件</item>
@@ -8945,6 +8946,7 @@
     <string name="taskMoveCrashHeld">このタスクのターン中にアプリが予期せず2回停止したため、続け方は一等航海士が選びます。</string>
     <string name="taskMoveWithFirstmate">一等航海士が担当しています。</string>
     <string name="taskNextMoveCrewStopped">担当の乗組員が %1$s 前に停止し、バックログに移動しました: %3$s。待っているもの: %2$s。開始されるまで、何もレビューに戻りません。</string>
+    <string name="taskNextMoveFirstmateSilent">一等航海士に 2 回伝えましたが、応答がありませんでした。</string>
     <string name="taskNextMoveReviewStopped">レビュー %2$s が %1$s 前に停止し、バックログに移動しました: %4$s。待っているもの: %3$s。開始されるまで、何もレビューに戻りません。</string>
     <string name="taskNoteReworkHeld">新しいバージョンのチェックが終わるまで、マージカード「%1$s」をあなたに戻さずにおきました。</string>
     <string name="taskNoteSameFiles">%1$s は %2$s と同じファイルなので、そこでのレビューと証明がこのバージョンにも適用されます。</string>

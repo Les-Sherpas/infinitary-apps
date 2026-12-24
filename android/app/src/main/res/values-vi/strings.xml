@@ -8838,6 +8838,7 @@
     <string name="taskBrowserStoppedIdle">đã dừng sau 30 phút không dùng</string>
     <string name="taskBrowserStoppedQuit">đã dừng khi Infinitary thoát</string>
     <string name="taskBrowserStoppedTaskClosed">đã dừng khi tác vụ đóng</string>
+    <string name="taskCaptainPartActivity">Thuyền phó của bạn đã hỏi bạn câu hỏi của tác vụ này trên một thẻ: chỉ bạn mới trả lời được.</string>
     <string name="taskChecksAllowedToFail">được phép thất bại</string>
     <plurals name="taskChecksAllowedToFailCount">
         <item quantity="other">%1$s được phép thất bại</item>
@@ -8945,6 +8946,7 @@
     <string name="taskMoveCrashHeld">Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên thuyền phó của bạn chọn cách tiếp tục.</string>
     <string name="taskMoveWithFirstmate">Tác vụ đang ở chỗ thuyền phó của bạn.</string>
     <string name="taskNextMoveCrewStopped">Thủy thủ của tác vụ đã dừng nó %1$s trước và chuyển về Kho chờ: %3$s. Đang chờ: %2$s, và không có gì quay lại rà soát cho đến khi nó bắt đầu.</string>
+    <string name="taskNextMoveFirstmateSilent">Thuyền phó của bạn đã được báo hai lần và không trả lời.</string>
     <string name="taskNextMoveReviewStopped">Lượt rà soát %2$s đã dừng nó %1$s trước và chuyển về Kho chờ: %4$s. Đang chờ: %3$s, và không có gì quay lại rà soát cho đến khi nó bắt đầu.</string>
     <string name="taskNoteReworkHeld">Đã giữ thẻ gộp “%1$s” chưa gửi cho bạn cho đến khi các kiểm tra của phiên bản mới kết thúc.</string>
     <string name="taskNoteSameFiles">%1$s có cùng các tệp với %2$s, nên lượt rà soát và bằng chứng ở đó vẫn áp dụng cho nó.</string>
