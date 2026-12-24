@@ -265,9 +265,11 @@ export const TYPECHECK_NEEDS: HeavyRunNeeds = { processors: 2, memoryMib: CHECK_
 
 /**
  * `pnpm build` (`scripts/build.ts`): a warm build measured 1.41 avg processors (83 s of CPU in 59 s) and a
- * peak of 5611 MiB summed over its processes on the Mac mini, under the 4 GiB heap bound each worker keeps.
+ * peak of 8095 MiB summed over its processes on a 48 GiB MacBook Pro, under its 6 GiB heap bound. A computer whose
+ * line gives one run less asks that most, since the line refuses a larger ask as one that could never start; there
+ * the build has been measured on Macs with 7 and 8 GiB, which compress what does not fit.
  */
-export const BUILD_NEEDS: HeavyRunNeeds = { processors: 2, memoryMib: 6144 };
+export const BUILD_NEEDS: HeavyRunNeeds = { processors: 2, memoryMib: Math.min(8192, oneRunMostMib()) };
 
 /** Default needs per kind; journeys, phone, check-changed, unit-repeats and vitest size to their actual scope/workers. */
 export const HEAVY_RUN_NEEDS: Record<HeavyRunKind, HeavyRunNeeds> = {
