@@ -3,9 +3,10 @@
    normally in a layer whose origin is the formation's centre, or in the
    window-wide layer when no clear place remains beside the rails. Neither
    layer scales with the crowded formation, so its type stays at size. The
-   status, task title, project and tags wrap in full. The other facts stay
-   one line, and a longer one ends in an ellipsis; the footnote under the
-   model may take a second line. Read-only, so it never takes the pointer. */
+   status, task title, project, tags and a program's counts wrap in full. The
+   other facts stay one line, and a longer one ends in an ellipsis; the
+   footnote under the model may take a second line. Read-only, so it never
+   takes the pointer. */
 .fm-crew-summary-layer {
   position: absolute;
   left: 50%; /* physical: the stage centre the orbit is measured from */
@@ -80,7 +81,8 @@
   line-height: 1.35;
 }
 /* Its rows are the shared task facts (design/core/taskFacts.css). Status,
-   task, project and tags wrap; the other facts stay one line. */
+   task, project, tags and a program's counts wrap; the other facts stay one
+   line. */
 .fm-crew-summary > div {
   white-space: nowrap;
 }
@@ -114,7 +116,8 @@
 .fm-crew-summary [data-task-fact="task"],
 .fm-crew-summary [data-task-fact="project"],
 .fm-crew-summary [data-task-fact="tags"],
-.fm-crew-summary [data-task-fact="filing-verdict"] {
+.fm-crew-summary [data-task-fact="filing-verdict"],
+.fm-crew-summary [data-crew-parts-count] {
   white-space: normal;
   overflow: visible;
   text-overflow: unset;
