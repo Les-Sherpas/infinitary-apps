@@ -1,5 +1,6 @@
 import { repairFixesOf, repairTrialOf } from "@shared/batches";
 import type { ChangePresentation } from "@shared/changePresentation";
+import type { CheckChangeInput } from "@shared/checkRepair";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { firedTimers } from "../../../tests/helpers/firedTimers";
 import { BRANCH, HEAD, home, REPO, STORY, TASK } from "../../../tests/helpers/ownBatchChangeHome";
@@ -58,7 +59,7 @@ function crewHome(where: Parameters<typeof home>[0] = {}) {
       requests.run(TASK, "open_change", "inf:work:open-change", () =>
         at.service.publication.open(TASK, { title: STORY.title, presentation }),
       ),
-    check: (batch: Parameters<typeof at.service.checkTool.checkForCrew>[1]["batch"]) =>
+    check: (batch: CheckChangeInput["batch"]) =>
       requests.run(TASK, "check_change", "inf:work:check-change", () =>
         at.service.checkTool.checkForCrew(TASK, { batch }),
       ),
