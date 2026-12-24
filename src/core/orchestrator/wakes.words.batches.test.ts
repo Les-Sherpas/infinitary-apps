@@ -303,8 +303,7 @@ const CASES: WordsCases<OwnBatchWakeKind> = {
           branch: "main",
           on: "2b8d4f6a0c1e3a5c7e9b1d3f5a7c9e1b3d5f7a9c",
           members: [],
-          approval:
-            "A new commit needs a new merge offer and a new decision once its checks pass.",
+          approval: "A new commit needs a new merge offer and a new decision once its checks pass.",
         },
       },
       words:
@@ -552,7 +551,7 @@ const CASES: WordsCases<OwnBatchWakeKind> = {
         },
       },
       words:
-        'MTR-12 "feat(meter): show the weekly window", the approved change your change at 3c7e9a1f5b2d8c4a0e6f1b9d3a7c5e2f8b4d0a6c clashed with in its batch, merged into the branch work goes into, so your change can be brought up to date now. No merge approval covers your change, so nothing puts it back in line on its own: bring only your own commits onto the branch work goes into, resolve the clash, run the checks your project\'s rules name for a change rebuilt or brought up to date like this, or your validation again if they name none, push and confirm its story, then put up a new merge card with show_merge_card. The captain\'s click puts it in line for the next batch.',
+        "MTR-12 \"feat(meter): show the weekly window\", the approved change your change at 3c7e9a1f5b2d8c4a0e6f1b9d3a7c5e2f8b4d0a6c clashed with in its batch, merged into the branch work goes into, so your change can be brought up to date now. No merge approval covers your change, so nothing puts it back in line on its own: bring only your own commits onto the branch work goes into, resolve the clash, run the checks your project's rules name for a change rebuilt or brought up to date like this, or your validation again if they name none, push and confirm its story, then put up a new merge card with show_merge_card. The captain's click puts it in line for the next batch.",
     },
     {
       // Review finding on INF-7706 piece B: the outside pull request is brought up to date on its
