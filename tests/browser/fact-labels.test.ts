@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { choosableLanguages } from "@shared/i18n/start";
 import { expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
+import { commands, userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, shown } from "./devicesTab";
@@ -93,6 +93,8 @@ test("every row label shows whole beside its value, in the record and the summar
   const home = subscribed(await seededHome());
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
+  // Each language opens two records, and a layout at rest is the same without their animations.
+  await commands.emulateReducedMotion("reduce");
   await openSize();
   await openWindow(bridge);
   await shown("[data-stage]");
@@ -117,18 +119,15 @@ test("every row label shows whole beside its value, in the record and the summar
     const pulls = await shown(
       `${SHOWN_ENTRY} [data-task-record="north"] [data-task-fact="pull-requests"]`,
     );
-    await shown(`${SHOWN_ENTRY} [data-task-record="north"] [data-record-fact="parent"]`);
+    const key = await shown(
+      `${SHOWN_ENTRY} [data-task-record="north"] [data-record-fact="parent"] [data-task-key-part="number"]`,
+    );
     await stageAtRest();
     const finished = pulls.closest("[data-task-facts]");
     expect(finished?.querySelector('[data-record-row="delivered"]')).not.toBeNull();
     read(`${tag} finished record`, finished);
 
-    // The task that waits on the program names it, and resting on its key opens the program's summary.
-    useShellStore.getState().openRecord("print", undefined, "info");
-    const key = await shown(
-      `${SHOWN_ENTRY} [data-task-record="print"] [data-record-fact="blocked-by"] [data-task-key-part="number"]`,
-    );
-    await stageAtRest();
+    // The part's record names its program, and resting on that key opens the program's summary.
     await userEvent.hover(key);
     const plan = await shown(
       '[data-key-summary]:not([aria-hidden]) [data-crew-summary="chart"] [data-task-fact="plan"]',
