@@ -13,6 +13,7 @@ import {
   powershellEnv,
   readPolicySources,
   registryObject,
+  sourceOf,
   systemPolicyIo,
 } from "./readPolicy";
 
@@ -168,6 +169,39 @@ describe("the policy file and its drop-in folder", () => {
       },
     ]);
   });
+});
+
+// The bug: macOS adds `_manualProfile` to the managed preferences of a profile
+// installed by hand, and Settings listed it as a setting this version does
+// not apply, as if the administrator had mistyped a key
+// (docs/managed-policy.md, "How each source holds a value").
+describe("the mark macOS adds to a profile installed by hand", () => {
+  type Kind = Parameters<typeof sourceOf>[0];
+  // A misspelled key, and one an administrator set aside with an underscore.
+  const WRITTEN = ["disableBrowsr", "_disableDiagnostics"];
+  const LISTED: Record<Kind, string[]> = {
+    "mac-profile": WRITTEN,
+    "mac-profile-user": WRITTEN,
+    "windows-machine": ["_manualProfile", ...WRITTEN],
+    "windows-user": ["_manualProfile", ...WRITTEN],
+    file: ["_manualProfile", ...WRITTEN],
+    "drop-in": ["_manualProfile", ...WRITTEN],
+  };
+
+  it.each(Object.entries(LISTED) as [Kind, string[]][])(
+    "lists every unknown key of a %s source, the mark too unless it is a Mac profile",
+    (kind, listed) => {
+      // macOS 26.6.2's own two keys as it left them for the admin guide's sample.
+      const source = sourceOf(kind, "a policy source", {
+        _manualProfile: true,
+        PayloadUUID: "EFD7980E-C6AB-42AA-B0DB-FCC3134E27B2",
+        disableBrowser: true,
+        disableBrowsr: true,
+        _disableDiagnostics: true,
+      });
+      expect(source.unknownKeys).toEqual(listed);
+    },
+  );
 });
 
 // The approved policy-locked-switches plan: Diagnostics' and the person's
