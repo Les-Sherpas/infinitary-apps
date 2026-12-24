@@ -146,7 +146,9 @@ const WAITING: Waiting[] = ["task-title", "task-legend", "task-rows", "task-head
 type Move =
   | { kind: "replaced"; taskId: Waiting }
   | { kind: "unapproved"; taskId: TaskId }
-  | { kind: "joins" | "batch merges" | "batch goes stale" };
+  | { kind: "joins" }
+  | { kind: "batch merges" }
+  | { kind: "batch goes stale" };
 
 const MOVES: Move[] = [
   ...WAITING.map((taskId): Move => ({ kind: "replaced", taskId })),
