@@ -121,9 +121,9 @@ describe("a crewmate's turns", () => {
     const turns = new CrewTurnSpans((task) =>
       transcripts.sessions(task).map((session) => ({
         path: session.path,
-        read: () => {
+        parts: () => {
           reads.push(session.path);
-          return session.read();
+          return session.parts();
         },
       })),
     );
